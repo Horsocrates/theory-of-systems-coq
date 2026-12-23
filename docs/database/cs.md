@@ -13,7 +13,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Topic.** Defines the second-order predicates ElementDrawn (a decision-criterion IS decidable) and RoleLimitDrawn (no total decider — a self-negating diagonal exists), then instantiates them on the discriminant-perfect-square test (number), halting (program) and Cantor (set).
 - **Role.** FLAGSHIP of vein A (decidable finitization boundary) + vein E (one diagonal). Imports cs.HaltingRoleLimit; reused by KolmogorovRoleLimit, ScaleFlowUndecidable, RecursionTheorem, ComputationModel.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat Bool Arith; cs.HaltingRoleLimit
+- **Imports.** Stdlib: PeanoNat, Bool; ToS: cs.HaltingRoleLimit
 - **E/R/R.** _Elements:_ конкретные критерии-разрезы (дискриминант Δ, halts, surjection-флаг); решатели dec: Dom->bool. _Roles:_ ElementDrawn / RoleLimitDrawn — роли ВТОРОГО порядка: классифицируют сами критерии; решатель = роль-оракул. _Rules:_ Side d <-> dec d = true (Element) против forall dec, exists d, Side d <-> dec d = false (диагональ). _P4:_ ОДНА граница, две стороны: разрешимое = Element (терминирует), самоотрицающая диагональ = role-limit; реифицировать role-limit в тотальный решатель = категориальная ошибка, запрещённая negb-диагональю.
 - **Classical counterpart.** Cantor's theorem / Lawvere's diagonal (the role-limit engine) and the decidability of perfect-square testing (the Element side) are both classical; NEW is bundling them as a SECOND-ORDER Element/role-limit classification of decision-criteria, with the discriminant as the Element coordinate.
 - **Tags.** diagonal, decidable, role-limit, vein-A, vein-E, P4, synthesis
@@ -238,7 +238,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Topic.** The finite base of vein B: a decidable existential over a list returns the FIRST witness (sound, complete, leftmost), giving decidable_list_choice; plus deterministic trajectories of a step function (unique, an R-chain).
 - **Role.** Vein B foundation (finite level). Reused by CountableSelectionFree, DecidableKonig, SelectionWithoutChoiceSynthesis. Generalises the EVT_idx argmax-by-index idea.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List PeanoNat Bool
+- **Imports.** Stdlib: List, PeanoNat
 - **E/R/R.** _Elements:_ конечный список-носитель; разрешимый предикат P; шаг-функция. _Roles:_ первый свидетель = роль по правилу (первый прошедший); траектория = детерминированная роль-цепь. _Rules:_ разрешимый ∃ над списком ⟹ вычислимый свидетель; порядок списка делает выбор «первым». _P4:_ конечный выбор — Element-сторона: детерминированный first_witness, 0 акс; основа лестницы, на которую опираются счётный/зависимый/König уровни.
 - **Classical counterpart.** Constructive choice over finite sets is standard; NEW is first_witness as the leftmost-canonical finite selector (generalizing EVT_idx argmax-by-index) - the axiom-free root of the no-AC ladder.
 - **Tags.** no-AC, finite-choice, vein-B, leftmost, argmax-by-index, P4
@@ -400,9 +400,9 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 **The Y-combinator in the real machine: step (fixpoint f) = Some (App f (fixpoint f))**
 
 - **Topic.** Constructs the Y/Curry fixpoint combinator in the grounded λ-machine and proves it actually unfolds: for closed f, fixpoint f steps to f (fixpoint f). Supporting well-scopedness lemmas (wf/closed, lift/subst invariance).
-- **Role.** Vein-E/grounding: realises recursion in the actual machine (the constructive counterpart to Kleene/Lawvere recursion). Imports cs.LambdaGrounding.
+- **Role.** Vein-E/grounding: realises recursion in the actual machine (the constructive counterpart to Kleene/Lawvere recursion). Imports cs.LambdaGrounding. Imports note (hand-written, moved from the imports field 2026-12-23): cs.LambdaGrounding (Term/step/lift/subst).
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib; cs.LambdaGrounding (Term/step/lift/subst)
+- **Imports.** Stdlib: PeanoNat, Lia; ToS: cs.LambdaGrounding
 - **E/R/R.** _Elements:_ термы; well-scoped предикат wf k t; Wf/fixpoint-конструкции. _Roles:_ fixpoint = роль-самопорождение (рекурсия как процесс); wf = роль-корректность области индексов. _Rules:_ Wf f = λx. f (x x); fixpoint f = (Wf f)(Wf f); шаг разворачивает рекурсию. _P4:_ рекурсия — процесс саморазворачивания, не завершённый объект: Y_step2 показывает ОДИН разворот, бесконечность — в итерации шага.
 - **Classical counterpart.** Curry's Y / fixed-point combinator is textbook; NEW is only its operational verification in the grounded machine, linking to the categorical recursion theorem.
 - **Tags.** Y-combinator, lambda-calculus, recursion, fixpoint, de-bruijn
@@ -439,9 +439,9 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 **Lawvere's fixed-point theorem — the categorical ROOT of every diagonal in the repo**
 
 - **Topic.** Proves Lawvere's fixed-point theorem (a point-surjection forces every endo a fixed point) and shows the cs diagonals (Cantor, ℕ→ℕ non-enumerable) are its instances — identifying the single root under all role-limits.
-- **Role.** ROOT of vein E. Imports cs.HaltingRoleLimit. Feeds RecursionTheorem (Kleene=Lawvere), TarskiUndefinability, RussellViaLawvere.
+- **Role.** ROOT of vein E. Imports cs.HaltingRoleLimit. Feeds RecursionTheorem (Kleene=Lawvere), TarskiUndefinability, RussellViaLawvere. Imports note (hand-written, moved from the imports field 2026-12-23): cs.HaltingRoleLimit (negb_no_fixpoint).
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib; cs.HaltingRoleLimit (negb_no_fixpoint)
+- **Imports.** Stdlib: Bool, Lia; ToS: cs.HaltingRoleLimit
 - **E/R/R.** _Elements:_ типы A, B; точка-сюръекция φ: A→(A→B); эндо-функции f: B→B. _Roles:_ point_surjective = роль-универсальность (всё представимо); неподвижная точка = вынужденная роль. _Rules:_ если φ точка-сюръективна, то любой f имеет неподвижную точку f b = b — диагональная конструкция. _P4:_ корень всех role-limit-граней: реификация role-limit (тотальный решатель/сюръекция) сталкивается с диагональю Ловера; negb — частный случай при B=bool, f=negb.
 - **Classical counterpart.** Lawvere's fixed-point theorem (1969) is classical; NEW is nothing in the theorem itself but the systematic identification of THIS repo's diagonals (Cantor/halting/Rice/Tarski/Russell) as its instances.
 - **Tags.** lawvere, fixpoint, diagonal, root, vein-E, unification
@@ -474,7 +474,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Topic.** Proves the DFA-prefix collision (two distinct a^i, a^j reach the same state) by pigeonhole over the finite state set, turning no_dfa_for_anbn into the unconditional no_dfa_for_anbn_unconditional.
 - **Role.** Tightening of PumpingRoleLimit (removes its collision hypothesis). Used by ChomskyHierarchy. Reuses RegularElementFloor.run.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List PeanoNat; cs.RegularElementFloor; cs.PumpingRoleLimit
+- **Imports.** Stdlib: List, Lia; ToS: cs.RegularElementFloor; ToS: cs.PumpingRoleLimit
 - **E/R/R.** _Elements:_ конечное множество состояний; префиксы word_a n; их образы под run. _Roles:_ коллизия состояний = вынужденная роль (голубятня); состояние = конечная память-роль. _Rules:_ среди \|Q\|+1 префиксов два дают одно состояние (pigeonhole) ⟹ pump. _P4:_ конечность памяти (Element-пол) ВЫНУЖДАЕТ коллизию — несрегулярность a^n b^n получается без гипотез, прямо из конечности.
 - **Classical counterpart.** The pigeonhole principle and the pumping lemma are classical; NEW is only discharging the pumping hypothesis to make a^n b^n unconditional.
 - **Tags.** pigeonhole, pumping, regular, automata, unconditional
@@ -506,7 +506,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Topic.** The pumping argument via letter-counting (cF/cT): pumping a loop preserves DFA acceptance but breaks the a/b balance, so {a^n b^n} escapes any finite-memory DFA — the first role-limit above the regular Element floor.
 - **Role.** Phase-3 role-limit step. Provides word_a/word_b/In_L reused by PumpingPigeonhole and ChomskyHierarchy. Reuses RegularElementFloor.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List PeanoNat; cs.RegularElementFloor
+- **Imports.** Stdlib: List, Bool, Lia; ToS: cs.RegularElementFloor
 - **E/R/R.** _Elements:_ слова над {a,b}; word_a/word_b; счётчики cF/cT. _Roles:_ язык {a^n b^n} = role-limit (требует неограниченной памяти-счёта); петля-pump = роль повторения. _Rules:_ repeat петли сохраняет принятие DFA; cF/cT считают буквы; баланс i=j. _P4:_ конечная память (Element) НЕ держит баланс a^n b^n — это role-limit над полом: бесконечность счёта не реифицируется в конечное состояние.
 - **Classical counterpart.** The pumping lemma for regular languages (a^n b^n not regular) is classical; NEW is only the 'first role-limit above the Element floor' framing.
 - **Tags.** pumping, non-regular, automata, role-limit, counting
@@ -550,7 +550,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Topic.** Frames verification as Element (a decidable check) and NP as bounded search: bounded NP-search is decidable, P⊆NP. Explicitly a framing exercise — the barriers (relativization etc.) are in comments, no resolution claimed.
 - **Role.** Honest framing file. Self-contained. Marks the limit of the Element/role-limit angle: it organises P/NP, does not decide it.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib
+- **Imports.** Stdlib: List, Bool
 - **E/R/R.** _Elements:_ входы Input; сертификаты Cert; верификатор v; решатель dec. _Roles:_ verifies = роль-проверка (Element); in_NP/in_P = роли-классы; поиск = роль-перебор. _Rules:_ verifies v; in_NP = ∃ верификатор; in_P = ∃ решатель; ограниченный поиск разрешим. _P4:_ проверка сертификата — Element (разрешима); НЕОГРАНИЧЕННЫЙ поиск сертификата — role-limit; ограниченный — снова Element (NP_bounded_search_decidable). P vs NP = где именно проходит граница, НЕ решается здесь.
 - **Classical counterpart.** P vs NP and the verifier-based NP definition are classical; NEW is NONE as a result - explicitly a framing exercise (bounded search decidable is trivial).
 - **Tags.** P-vs-NP, framing, bounded-search, element, role-limit, honest-scope
@@ -624,7 +624,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Classical counterpart.** DFA theory - decidable membership, product-automaton closure under intersection/union, complement - is classical; NEW is only the 'decidable Element floor' framing.
 - **Tags.** automata, regular, decidable, element, floor, boolean-closure
 
-**Lemmas (13):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
@@ -638,6 +638,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 | `intersection_spec` | Lemma | произведение-DFA даёт пересечение |
 | `union_spec` | Lemma | произведение-DFA даёт объединение |
 | `parity_delta` | Definition | пример: автомат чётности (xor) |
+| `parity_acc` | Definition |  |
 | `parity_accepts_empty` | Example | пустое слово принято (чётно) |
 | `parity_rejects_one` | Example | одна буква отвергнута |
 | `parity_accepts_two` | Example | две буквы приняты |
@@ -659,11 +660,11 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Topic.** Splits program properties: trivial ones are ElementDrawn (decidable), while a nontrivial SEMANTIC property admits the Rice diagonal against every decider — hence role-limit. No semantic decider.
 - **Role.** Vein-E face. Used by RecursionTheorem, SemanticRecursion. Reuses the BoundaryDecidability machinery.
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib; cs.BoundaryDecidability (Element/RoleLimit)
+- **Imports.** Stdlib: Bool; ToS: cs.BoundaryDecidability
 - **E/R/R.** _Elements:_ программы Prog; семантическое свойство P; решатели dec. _Roles:_ тривиальное свойство = Element-роль (разрешимо); нетривиальное семантическое = роль-ПРЕДЕЛ. _Rules:_ P_extensional; против каждого dec есть Rice-диагональ ⟹ RoleLimitDrawn. _P4:_ семантика программы — role-limit (зависит от поведения, не текста); тотальный семантический решатель = реификация = категориальная ошибка.
 - **Classical counterpart.** Rice's theorem is classical; NEW is casting it as a precise Element(trivial)/role-limit(nontrivial-semantic) dichotomy with the diagonal as an instance of the shared engine.
 - **Tags.** rice, semantic, role-limit, decidable, diagonal, vein-E
-- **Notes.** 15.12.2026 (аудит тома, Часть XV, 336-а): добавлен второй тривиальный случай. Свидетель против всякого решателя здесь — посылка; для определённого языка без посылок — WhileLanguage.no_program_decides_semantics.
+- **Notes.** 15.12.2026 (аудит тома, Часть XV, 336-а): добавлен второй тривиальный случай. Свидетель против всякого решателя здесь — посылка; для определённого языка без посылок — WhileLanguage.no_program_decides_semantics. Imports note (hand-written, moved from the imports field 2026-12-23): cs.BoundaryDecidability (Element/RoleLimit).
 
 **Lemmas (6):**
 
@@ -726,13 +727,13 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Topic.** Builds a monotone scale-flow g(c) counting non-halting steps; it is bounded (flow_element) iff the machine halts, unbounded (flow_role_limit) iff it diverges — so the Element/role-limit flow split is undecidable, linking the halting boundary to the InterLevelCalculus hierarchy branch.
 - **Role.** Cross-branch BRIDGE to «Иерархии и Каскады» (InterLevelCalculus). Replicates flow predicates locally (stale-vo avoidance). Reuses HaltingRoleLimit + BoundaryDecidability.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; cs.HaltingRoleLimit; cs.BoundaryDecidability (replicated flow predicates)
+- **Imports.** Stdlib: QArith, ZArith, Lia, Lqa; ToS: cs.HaltingRoleLimit; ToS: cs.BoundaryDecidability
 - **E/R/R.** _Elements:_ масштаб-поток ScaleFlow=nat→Q; счётчик не-остановленных шагов nh_count. _Roles:_ flow_element = ограниченный монотонный поток (Element); flow_role_limit = неограниченный (role-limit). _Rules:_ g(c) считает не-halted шаги; ограничен ⟺ останавливается, неограничен ⟺ расходится. _P4:_ та же граница Element/role-limit, что и halting, но в форме ограниченности масштаб-потока иерархии: bounded/unbounded НЕразрешимо, ибо эквивалентно halting.
 - **Classical counterpart.** Undecidability of boundedness of a computable monotone sequence (reducible to halting) is classical; NEW is the cross-branch bridge identifying it with the InterLevelCalculus scale-flow Element/role-limit boundary.
 - **Tags.** bridge, undecidable, scale-flow, hierarchy, halting, InterLevelCalculus, P4
-- **Notes.** 15.12.2026 (342-а): шапка говорит «при посылке»; без посылки — `PremiseCheck.no_program_decides_growth`.
+- **Notes.** 15.12.2026 (342-а): шапка говорит «при посылке»; без посылки — `PremiseCheck.no_program_decides_growth`. Imports note (hand-written, moved from the imports field 2026-12-23): cs.BoundaryDecidability (replicated flow predicates).
 
-**Lemmas (19):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
@@ -743,6 +744,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 | `arch_nat` | Lemma | архимедовость: любой Q превзойдён inject_Z натурального |
 | `Qle_of_nat_le` | Lemma | перенос ≤ с nat на Q (через Zle_Qle) |
 | `RoleLimitDrawn_iff` | Lemma | перенос RoleLimitDrawn по эквивалентности предикатов |
+| `not_halted` | Definition |  |
 | `nh_count` | Fixpoint | число не-остановленных шагов до n |
 | `g` | Definition | масштаб-поток-счётчик inject_Z(nh_count) |
 | `nh_count_step/mono` | Lemma | монотонность счётчика |
@@ -750,6 +752,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 | `nh_count_diverges` | Lemma | при расходимости счётчик растёт неограниченно |
 | `g_diverges_unbounded` | Lemma | расходимость ⟹ g неограничен |
 | `not_halts_diverges/diverges_iff_not_halts` | Lemma | связь halts/diverges |
+| `not_halted_zero` | Lemma |  |
 | `nh_count_const_after/le_N` | Lemma | после остановки счётчик постоянен/ограничен N |
 | `g_halts_bounded` | Lemma | остановка ⟹ g ограничен |
 | `flow_element_of_halts` | Lemma | остановка ⟹ flow_element g |
@@ -885,22 +888,27 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Tags.** dichotomy, vein-A, vein-E, P2, cantor, halting, discriminant, capstone
 - **Notes.** 15.12.2026 (342-а): в шапке — граница применимости посылки о всякой функции (`PremiseCheck.self_negation_fails`).
 
-**Lemmas (17):**
+**Lemmas (22):**
 
 | name | kind | role |
 |---|---|---|
-| `M2 / m_tr / m_det / m_disc` | Definition | 2x2 целочисленная матрица; след, определитель, дискриминант Δ=tr²−4·det |
+| `M2 / m_tr / m_det / m_disc` | Record/Definition | 2x2 целочисленная матрица; след, определитель, дискриминант Δ=tr²−4·det |
 | `integer_eigenvalue` | Definition | граница: есть ли ЦЕЛОЕ собственное значение (корень хар. полинома; по моничности = рациональное) |
+| `is_Zsquare` | Definition |  |
 | `eigenvalue_gives_square` | Lemma | λ ⟹ (2λ−tr)² = Δ — прямое направление |
 | `square_gives_eigenvalue` | Lemma | Δ=s² ⟹ λ=(t+s)/2 ∈ Z — чётностный аргумент (s≡t mod 2 автоматически) |
 | `integer_eigenvalue_iff_disc_square_Z` | Theorem | ★ целочисленная eigenvalue-эквивалентность (Z-сестра Q-теоремы foundation/DiscriminantCompleteEigenvalue) |
-| `is_squareZ / is_squareZ_iff` | Definition | Z-тест полного квадрата поверх nat-решателя is_square (#97); отрицательные — никогда не квадраты |
+| `is_squareZ / is_squareZ_iff` | Definition/Lemma | Z-тест полного квадрата поверх nat-решателя is_square (#97); отрицательные — никогда не квадраты |
+| `eigen_dec` | Definition |  |
 | `matrix_boundary_element_drawn` | Theorem | ★ числовая грань на НАСТОЯЩЕМ объекте: ElementDrawn integer_eigenvalue |
+| `golden_matrix` | Definition |  |
+| `boost345` | Definition |  |
+| `hadamard_like` | Definition |  |
 | `golden_role_limit / boost345_element / boost345_eigenvalue_nine / hadamard_role_limit` | Example | атлас: Δ=5 (φ) и Δ=8 (√2) — role-limit; Δ=64 — Element (собственные 9 и 1, ось 3-4-5) |
 | `SelfReflective` | Definition | Форма-2: для каждого dec есть d с Side d <-> dec d = false (расселовская форма) |
 | `self_reflective_role_limit` | Theorem | Форма-2 ⟹ RoleLimitDrawn (наименование гипотезы движка #97) |
 | `element_drawn_excludes_self_reflective` | Theorem | ★★ ДИХОТОМИЯ: две формы несовместимы (одно negb-семя) |
-| `diagonal_side / diagonal_boundary_element_drawn` | Lemma | диагональная граница ВСЕГДА Element-drawn (negb∘diag — её решатель) |
+| `diagonal_side / diagonal_boundary_element_drawn` | Definition/Lemma | диагональная граница ВСЕГДА Element-drawn (negb∘diag — её решатель) |
 | `surjective_diagonal_self_reflective` | Lemma | точечная сюръективность ⟹ та же граница само-отражённая |
 | `cantor_via_dichotomy` | Theorem | ★★ Кантор = коллизия двух форм (третий, ОБЪЯСНЯЮЩИЙ вывод в ветке) |
 | `self_programmable_gives_self_reflective` | Theorem | мост: SelfProgrammable (HaltingRoleLimit) ⟹ SelfReflective самоостановки |
@@ -1208,17 +1216,62 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Tags.** halting, Rice, Kolmogorov, diagonal, P4
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context.
 
-**Lemmas (7):**
+**Lemmas (52):**
 
 | name | kind | role |
 |---|---|---|
 | `data/prog/exec/Halts` | Inductive/Definition | язык: данные, программы, исполнение |
+| `hd` | Definition |  |
+| `tl` | Definition |  |
 | `exec_det/code_injective` | Lemma | исполнение однозначно; разные программы имеют разные коды |
+| `tt_` | Definition |  |
+| `ff_` | Definition |  |
+| `code` | Fixpoint |  |
+| `Loop` | Definition |  |
+| `loop_never` | Lemma |  |
+| `loop_diverges` | Lemma |  |
+| `seq_inv` | Lemma |  |
+| `fork_inv` | Lemma |  |
+| `id_inv` | Lemma |  |
+| `hd_inv` | Lemma |  |
+| `quote_inv` | Lemma |  |
+| `decides_halting` | Definition |  |
 | `diag/no_program_decides_halting` | Definition/Theorem | ★ ни одна программа не решает остановку: программа удваивает вход, спрашивает решателя и делает наперекор |
+| `same` | Definition |  |
+| `decides` | Definition |  |
+| `after` | Definition |  |
+| `after_inv` | Lemma |  |
+| `after_halts` | Lemma |  |
+| `Never` | Definition |  |
+| `never_diverges` | Lemma |  |
+| `after_diverges` | Lemma |  |
+| `build` | Definition |  |
+| `build_ok` | Lemma |  |
+| `Not` | Definition |  |
+| `not_tt` | Lemma |  |
+| `not_ff` | Lemma |  |
+| `decides_weakly` | Definition |  |
+| `no_program_decides_halting_weakly` | Theorem |  |
 | `no_program_decides_semantics` | Theorem | ★ Райс: нетривиальное свойство поведения ни одна программа не решает; сведение к остановке |
+| `sz` | Fixpoint |  |
+| `num` | Fixpoint |  |
+| `sz_num` | Lemma |  |
+| `num_injective` | Lemma |  |
 | `Complex/no_program_outputs_complex` | Definition/Theorem | ★ Берри: нет программы, выдающей по всякой границе объект с описанием длиннее границы |
+| `datas_bounded` | Lemma |  |
+| `progs_bounded` | Lemma |  |
+| `nn_all_below` | Lemma |  |
 | `no_program_decides_complexity` | Theorem | ★ ни одна программа не решает, длиннее ли границы кратчайшее описание |
 | `pigeon/not_all_numerals_short` | Lemma | коротких программ конечное число, поэтому объекты с длинным описанием есть |
+| `decides_complex` | Definition |  |
+| `attach` | Definition |  |
+| `body` | Definition |  |
+| `search` | Definition |  |
+| `attach_found` | Lemma |  |
+| `attach_next` | Lemma |  |
+| `loop_finds` | Lemma |  |
+| `a_complex_numeral` | Lemma |  |
+| `search_finds` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1243,15 +1296,21 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Tags.** P, NP, complexity, fuel
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context.
 
-**Lemmas (6):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
 | `runs/runs_exec/exec_runs/halts_iff_runs` | Inductive/Lemma/Theorem | исполнение с числом шагов совпадает с исполнением |
 | `run/run_complete/run_sound` | Fixpoint/Lemma | интерпретатор с горючим верен в обе стороны |
 | `halts_by/halts_by_decided/halts_iff_by` | Definition/Theorem | ★ остановка за n шагов разрешима; остановка = остановка за некоторое n |
+| `halts_by_dec` | Definition |  |
+| `poly` | Definition |  |
 | `in_P/in_NP/P_equals_NP` | Definition | классы с ценой; вопрос назван, ответа нет |
 | `P_subset_NP` | Theorem | P внутри NP |
+| `datas` | Fixpoint |  |
+| `in_datas` | Lemma |  |
+| `is_tt` | Definition |  |
+| `is_tt_iff` | Lemma |  |
 | `NP_decidable` | Theorem | ★ всякая задача из NP разрешима перебором сертификатов |
 
 **Key lemmas (deep):**
@@ -1276,14 +1335,29 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Tags.** Chomsky, regular, context-free, pumping
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context.
 
-**Lemmas (5):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
+| `sym` | Inductive |  |
 | `Grammar/gen/context_free` | Record/Inductive/Definition | класс контекстно-свободных языков |
+| `language` | Definition |  |
+| `gen_nil_inv` | Lemma |  |
+| `gen_char_inv` | Lemma |  |
+| `gen_rule_inv` | Lemma |  |
+| `gen_nt_inv` | Lemma |  |
+| `gen_nt` | Lemma |  |
+| `state_rules` | Definition |  |
+| `automaton_grammar` | Definition |  |
+| `rule_iff` | Lemma |  |
+| `automaton_grammar_spec` | Lemma |  |
 | `regular_is_context_free` | Theorem | ★ всякий регулярный язык контекстно-свободен |
+| `anbn_grammar` | Definition |  |
+| `anbn_grammar_spec` | Lemma |  |
 | `regular_strictly_inside_context_free` | Theorem | ★ включение строгое |
 | `regular_complement/regular_intersection/regular_union` | Theorem | регулярные языки замкнуты; число состояний остаётся конечным |
+| `prod_dec` | Definition |  |
+| `repetition` | Lemma |  |
 | `pumping_lemma` | Theorem | ★ лемма о накачке для любого регулярного языка |
 
 **Key lemmas (deep):**
@@ -1372,10 +1446,11 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Tags.** capstone, halting, diagonal, spectrum, P4
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context.
 
-**Lemmas (2):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
+| `bounded_run` | Definition |  |
 | `bounded_run_element_drawn` | Theorem | прогон с бюджетом нарисован терминирующим критерием |
 | `computation_boundary` | Theorem | ★ обе стороны границы в одном утверждении, посылок о языке нет |
 
@@ -1401,13 +1476,21 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Tags.** premises, decidability, P4
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
 
-**Lemmas (5):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
+| `decided_by_data` | Definition |  |
 | `two_axioms_decide/every_boundary_drawn` | Theorem | ★ две аксиомы вместе дают решатель всякой границе |
 | `self_negation_fails` | Theorem | ★ посылка о самоотрицании всякой функции с ними не выполняется |
+| `reduces_from_id` | Lemma |  |
+| `reduces_from_Omega` | Lemma |  |
+| `not_both` | Lemma |  |
 | `full_semantic_recursion_fails` | Theorem | ★ полная семантическая рекурсия невозможна |
+| `waiting` | Fixpoint |  |
+| `waits_without_bound` | Definition |  |
+| `halts_by_mono` | Lemma |  |
+| `waits_iff_never_halts` | Theorem |  |
 | `no_program_decides_growth` | Theorem | ★ ни одна программа не решает, ждёт ли прогон без границы |
 | `premise_check_capstone` | Theorem | ★ КАПСТОУН |
 
@@ -1428,20 +1511,51 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **Topic.** Few strings save c bits under any way of reading descriptions. For the programs of WhileLanguage stage s runs the first programs s steps each and takes the shortest that printed x: every stage is the length of a real description, the stages do not grow, and every description is counted at some stage. 'The shortest is longer than d' is a statement about all stages, and no program decides it.
 - **Role.** Gives Chapter 17.6 the process behind 'K from above'.
 - **Counts.** Qed 32 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat, Compare_dec, List, Lia, Bool, FinFun; ToS: cs.WhileLanguage; From ToS Require foundation.RoleLimitLadder.
+- **Imports.** Stdlib: PeanoNat, Compare_dec, List, Lia, Bool, FinFun; ToS: cs.WhileLanguage; ToS: foundation.RoleLimitLadder
 - **E/R/R.** _Elements:_ строки; программы языка; стадии перебора _Roles:_ длина кратчайшего описания — предел-роль; описание — Element _Rules:_ описаний короче n меньше, чем строк длины n; ступень учитывает первые программы _P4:_ каждая ступень вычисляется; правило, называющее последнюю, решало бы сложность
 - **Classical counterpart.** Kolmogorov complexity: incompressibility by counting, upper semicomputability — classical.
 - **Tags.** Kolmogorov, description length, undecidability, role-limit
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
 
-**Lemmas (7):**
+**Lemmas (38):**
 
 | name | kind | role |
 |---|---|---|
+| `strings` | Fixpoint |  |
+| `shorter` | Fixpoint |  |
+| `strings_in` | Lemma |  |
+| `strings_length` | Lemma |  |
+| `strings_nodup` | Lemma |  |
+| `shorter_in` | Lemma |  |
+| `shorter_length` | Lemma |  |
+| `described_are_not_more` | Lemma |  |
+| `described_strings_are_few` | Theorem |  |
 | `few_strings_save_c_bits/not_every_string_is_shortened` | Theorem | ★ счёт: почти все строки почти несжимаемы |
+| `same_string` | Definition |  |
+| `same_string_spec` | Lemma |  |
 | `some_string_is_not_shortened` | Theorem | ★ несжимаемая строка находится перебором |
+| `no_code_shortens_every_string` | Theorem |  |
+| `run` | Fixpoint |  |
+| `run_sound` | Lemma |  |
+| `run_more` | Lemma |  |
+| `run_complete` | Lemma |  |
+| `run_is_exec` | Theorem |  |
+| `datas` | Fixpoint |  |
+| `progs` | Fixpoint |  |
+| `datas_all` | Lemma |  |
+| `progs_all` | Lemma |  |
+| `data_eq_dec` | Definition |  |
+| `gives` | Definition |  |
+| `gives_spec` | Lemma |  |
+| `least` | Definition |  |
+| `least_le` | Lemma |  |
+| `least_in` | Lemma |  |
+| `least_reached` | Lemma |  |
 | `stage/stage_is_a_description/stage_does_not_grow/stage_reaches_every_description` | Fixpoint/Theorem | ★ процесс приближения сверху |
 | `complex_iff_every_stage` | Theorem | ★ сложность — утверждение обо всех ступенях |
+| `shortest` | Definition |  |
+| `settled_is_shortest` | Lemma |  |
+| `not_growing_settles` | Lemma |  |
 | `shortest_description_settles/shortest_description_not_not` | Theorem | цена последней ступени — LPO; без посылок — двойное отрицание |
 | `a_bound_for_settling_decides` | Theorem | ★ правило последней ступени решало бы сложность |
 | `description_length_is_a_role_limit` | Theorem | ★ КАПСТОУН |

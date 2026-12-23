@@ -68,13 +68,13 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Topic.** Defines the derivative over processes as f'(x)=st((f(x+δ)−f(x))/δ) with δ=1/(n+1): proves exact difference-quotient identities (x²→2x+δ, x³→3x²+3xδ+δ², x→1, c→0) where δ≠0 makes division legal, then takes the shadow (st via δ→0 Archimedes) to get f'(x²)=2x, f'(x³)=3x², f'(x)=1, f'(c)=0 — with the limit rational, so polynomial differentiation stays inside the finitization boundary.
 - **Role.** nonstandard-analysis file, climax of Part-XVIII Batch A. Self-contained (QArith/Lqa); replicates δ from GermInfinitesimal and converges from StandardPart (cited), uses QArith Archimedean. Application/capstone of the infinitesimal arc; the derivative along every infinitesimal and of every polynomial: DerivativeEveryInfinitesimal.v; the rules of the st-derivative: InfinitesimalCalculusAndTranscendentals.v.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Arith Lia Lqa
+- **Imports.** Stdlib: QArith, Qabs, Arith, Lia, Lqa
 - **E/R/R.** _Elements:_ GProc=nat→Q; delta=1/(n+1); diffquot; f_sq/f_cube/f_id/f_const; converges (двусторонняя, lra). _Roles:_ δ = роль-приращение (∞-малое, ненулевое); diffquot = роль-наклон-секущей; st = роль-тень; f' = касательная. _Rules:_ δ≠0 на каждом шаге ⟹ деление законно (нет 0/0); diffquot = производная + остаток·δ (точное тождество); st отбрасывает остаток (δ→0) ⟹ f' точна; f' полинома = Element. _P4:_ ★ всё конечно-глубинно (Element); δ→0 = Архимед (процесс, не завершённая малость); предел 2x рационален ⟹ дифференцирование полинома НЕ выходит за границу финитизации (контраст с √2-процессами → role-limit). Призрак Беркли = δₙ: ненулев на шаге (делим), исчезает лишь в тени. ЧЕСТНО: для куба тождество доказано, st-шаг (тень 3xδ+δ²) опущен; x²/x/const доказаны полностью.
 - **Classical counterpart.** The nonstandard-analysis definition of the derivative f'(x)=st((f(x+δ)−f(x))/δ) and its resolution of Berkeley's 'ghosts of departed quantities' are due to Robinson (1960s); the polynomial difference-quotient identities (x² → 2x+δ etc.) are elementary algebra. NEW is only the ToS re-grounding: δ as a concrete process 1/(n+1) (nowhere zero, vanishing only in the shadow st via Archimedes), and the boundary observation that a polynomial derivative converges INSIDE the Element side (rational limit) — contrast with √2-processes that converge to role-limit.
 - **Tags.** nonstandard, infinitesimal, derivative, berkeley, standard-part, element-side, finitization-boundary, P4
 - **Notes.** STATUS header says '12 Qed' but actual Qed. count is 6 (drift). cluster derived from path src/nonstandard/ → 'nonstandard'. Cube st-step honestly omitted (only exact identity dq_cube proved). 0 own axioms; δ→0 via standard QArith Archimedean. [15.12.2026: число Qed в карточке было 6, в файле 15 — найдено при сверке счётчиков страницы «Формализация».] 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): производная вдоль всякого приращения и все многочлены — `DerivativeEveryInfinitesimal.v`. 20.12.2026 (аудит тома, второй проход Части XX, 450-А; только шапка): снята оговорка «общий xⁿ — горизонт»: общий xⁿ — `DerivativeEveryInfinitesimal.v` (`power_has_one_shadow`), правила st-производной — `InfinitesimalCalculusAndTranscendentals.v`. 21.12.2026 (аудит тома, вопрос 475): название, описание и оговорки карточки приведены к шапке файла; файл не менялся.
 
-**Lemmas (21):**
+**Lemmas (24):**
 
 | name | kind | role |
 |---|---|---|
@@ -84,6 +84,8 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 | `delta` | Definition | бесконечно малое δ=1/(n+1) |
 | `delta_pos` | Lemma | 0<δ n (положительно на шаге) |
 | `delta_nonzero` | Lemma | ★ δ≠0 на КАЖДОМ шаге — деление на δ законно (нет 0/0) |
+| `Qdiv_pos` | Lemma |  |
+| `delta_le_1` | Lemma |  |
 | `converges` | Definition | двусторонняя сходимость процесса к L (реплика StandardPart) |
 | `delta_converges_0` | Lemma | ★ δ→0: для любого eps хвост 1/(n+1)<eps (Архимед) |
 | `diffquot` | Definition | разностное отношение (f(x+δ)−f(x))/δ как процесс |
@@ -98,6 +100,7 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 | `deriv_sq` | Lemma | ★★ ФЛАГМАН: f(x)=x² ⟹ f'(x)=2x (тень от 2x+δ) |
 | `deriv_id` | Lemma | f(x)=x ⟹ f'(x)=1 |
 | `deriv_const` | Lemma | f(x)=c ⟹ f'(x)=0 |
+| `deriv_cube` | Lemma |  |
 | `derivative_summary` | Theorem | ★ капстоун: δ≠0 ∧ dq_sq ∧ f'(x²)=2x ∧ f'(x)=1 ∧ f'(c)=0 |
 
 **Key lemmas (deep):**
@@ -237,7 +240,7 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Tags.** nonstandard, integral, standard-part, riemann-sum, gauss-sum, infinitesimal, process, calculus, element-side, finitization-boundary
 - **Notes.** Qed соответствует STATUS-шапке (10). 0 Admitted, 0 собственных Axiom/Parameter. δ/converges/Архимед — по образцу DerivativeViaInfinitesimal (парный файл, цитата); общий ∫ — RiemannIntegration (цитата). 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): интеграл всякого многочлена — `IntegralPowerShadow.v`. 20.12.2026 (аудит тома, второй проход Части XX, 450-А; только шапка): снята оговорка «общий ∫xⁿ — горизонт»: `IntegralPowerShadow.v` (`integral_of_a_power`, `integral_of_a_polynomial`).
 
-**Lemmas (17):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
@@ -245,18 +248,27 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 | `Qof` | Definition | инъекция ℕ→ℚ |
 | `Qof_add` | Lemma | аддитивность Qof |
 | `Qof_S` | Lemma | Qof(S m)=Qof m+1 |
+| `Qof_mul` | Lemma |  |
 | `Qof_pos` | Lemma | Qof(S m)>0 |
 | `sumk` | Fixpoint | сумма Гаусса Σ_{j<n} j над ℕ |
 | `sumk_closed_Q` | Lemma | ★ Гаусс в ℚ: 2·Qof(Σk)=Qof n·(Qof n−1) |
+| `sumk2` | Fixpoint |  |
+| `sumk2_closed_Q` | Lemma |  |
 | `rsumlin` | Fixpoint | термwise левая риманова сумма для f(x)=x |
 | `rsumlin_closed` | Lemma | ★ закрытая форма: rsumlin = Qof(Σk)·h² (настоящая сумма) |
+| `rsumquad` | Fixpoint |  |
+| `rsumquad_closed` | Lemma |  |
 | `integral_x` | Definition | интеграл-кандидат: рим. сумма n точек, сетка 1/n |
 | `integral_x_closed` | Lemma | ★ явный вид: ∫-сумма(S m)=1/2−(1/2)/n |
+| `integral_xsq` | Definition |  |
+| `integral_xsq_closed` | Lemma |  |
 | `converges` | Definition | ε-N сходимость процесса к L |
 | `delta` | Definition | ∞-малая сетка δ=1/(n+1) |
 | `delta_pos` | Lemma | δ>0 на каждом шаге |
+| `delta_le_1` | Lemma |  |
 | `delta_converges_0` | Lemma | δ→0 (Архимед) |
 | `integral_x_converges` | Lemma | ★ ФЛАГМАН: ∫₀¹ x = 1/2 через тень |
+| `integral_xsq_converges` | Lemma |  |
 | `hyperfinite_sum_summary` | Theorem | ★ КАПСТОУН: закрытая форма + явный вид + ∫x=1/2 |
 
 **Key lemmas (deep):**
@@ -679,25 +691,50 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Topic.** Processes of rationals modulo 'equal from some stage on' satisfy all ring laws; the infinitely small germs are an ideal of the finite ones, and not of all germs. A process that grows on even stages and is zero on odd ones is neither finite nor infinitely large. 'Invertible' and 'equal to a rational number' are independent questions. The shadow is a rational number, or a Cauchy process without a rational value, or there is none.
 - **Role.** Core of Chapter 19.1 and of the question 'boundary and invertibility' in Chapter 19.5; ties the germs to the numbers of Part IV.
 - **Counts.** Qed 31 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, Setoid, Morphisms, Ring; ToS: CauchyReal RealField stdlib.RefinementSqrt Sqrt2Processes; ToS: analysis.Sqrt2Irrational analysis.ElementByEquality; ToS: nonstandard.GermInfinitesimal; From ToS Require nonstandard.StandardPart.
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, Setoid, Morphisms, Ring; ToS: CauchyReal; ToS: RealField; ToS: stdlib.RefinementSqrt; ToS: Sqrt2Processes; ToS: analysis.Sqrt2Irrational; ToS: analysis.ElementByEquality; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.StandardPart
 - **E/R/R.** _Elements:_ ростки процессов ℕ→ℚ по модулю «равны с некоторой ступени» _Roles:_ конечное, бесконечно большое, бесконечно малое; обратимый росток; росток, равный рациональному числу _Rules:_ законы кольца проверяются почленно; бесконечно малые — идеал конечных ростков; тень забывает ровно бесконечно малую разность _P4:_ три роли ростков не исчерпывают; тень-число без рационального значения — роль-предел
 - **Classical counterpart.** The ring of sequences modulo the Frechet filter — Schmieden and Laugwitz (1958); Cauchy reals as a quotient by null sequences.
 - **Tags.** germ ring, infinitesimal, Cauchy reals, standard part, role-limit
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context.
 
-**Lemmas (11):**
+**Lemmas (36):**
 
 | name | kind | role |
 |---|---|---|
+| `gopp` | Definition |  |
+| `gsub` | Definition |  |
+| `pointwise_geq` | Lemma |  |
+| `geq_equivalence` | Instance |  |
+| `gadd_proper` | Instance |  |
+| `gmul_proper` | Instance |  |
+| `gopp_proper` | Instance |  |
 | `germs_are_a_ring` | Theorem | ★ все законы кольца |
 | `rationals_stand_in_the_ring` | Theorem | рациональные числа — постоянные ростки |
+| `gconst_finite` | Lemma |  |
+| `finite_add` | Lemma |  |
+| `finite_opp` | Lemma |  |
+| `finite_mul` | Lemma |  |
+| `infinitesimal_is_finite` | Lemma |  |
+| `infinitesimal_opp` | Lemma |  |
+| `infinitesimal_geq` | Lemma |  |
 | `infinitesimals_are_an_ideal_of_the_finite_germs` | Theorem | ★ идеал |
 | `infinitesimals_are_not_an_ideal_of_all_germs` | Theorem | без слова «конечных» неверно |
+| `infinite_is_not_finite` | Lemma |  |
 | `an_infinite_germ_has_an_infinitesimal_inverse` | Theorem | обратный к бесконечно большому |
+| `the_inverse_of_an_infinitesimal_is_infinite` | Theorem |  |
+| `jumps` | Definition |  |
 | `the_three_roles_do_not_exhaust_the_germs` | Theorem | ★ ω·E вне трёх ролей |
+| `unit_germ` | Definition |  |
+| `rational_germ` | Definition |  |
+| `delta_is_not_rational` | Lemma |  |
+| `even_ind_is_not_rational` | Lemma |  |
+| `even_ind_is_not_a_unit` | Lemma |  |
 | `invertible_and_finitely_given_are_two_questions` | Theorem | ★ четыре независимых случая |
 | `invertibility_depends_on_the_ring` | Theorem | ★ среди конечных ростков δ необратим |
+| `shadow_is_an_infinitesimal_difference` | Theorem |  |
 | `equal_numbers_iff_infinitesimal_difference` | Theorem | ★ связь с числами Части IV |
+| `shadow_is_rational_iff_number_is_an_element` | Theorem |  |
+| `a_cauchy_process_without_a_rational_shadow` | Theorem |  |
 | `three_cases_of_the_shadow` | Theorem | ★ три случая тени |
 | `the_ring_of_germs` | Theorem | ★ КАПСТОУН |
 
@@ -718,23 +755,45 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Topic.** For every given process of the part the answer is proved. The question about all germs is equivalent to LPO_omega, and so is the question whether every decidable set of stages is cofinite, finite or undecided. For an indicator three things are one: the Frechet filter decides the set, the germ is rational, the germ is 0 or a unit.
 - **Role.** Core of Chapters 19.3 and 19.5: the price of the far side of the boundary in the ring of germs.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lqa, Lia, Arith, Bool, Cantor; ToS: foundation.RoleLimitLadder foundation.QuantifierDepthLadder; ToS: nonstandard.GermInfinitesimal nonstandard.GermRing; From ToS Require nonstandard.UnitZeroDivisorBoundary nonstandard.StandardPart.
+- **Imports.** Stdlib: QArith, Lqa, Lia, Arith, Bool, Cantor; ToS: foundation.RoleLimitLadder; ToS: foundation.QuantifierDepthLadder; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.GermRing; ToS: nonstandard.UnitZeroDivisorBoundary; ToS: nonstandard.StandardPart
 - **E/R/R.** _Elements:_ разрешимое множество ступеней; росток; индикатор _Roles:_ коконечное, конечное, неразрешённое; обратимый росток, делитель нуля _Rules:_ росток обратим, когда его нули кончаются, и делитель нуля, когда не кончаются _P4:_ о данном ростке ответ бесплатен; о всяком — вопрос глубины два, цена LPO_ω
 - **Classical counterpart.** LPO_omega as 'finitely often or infinitely often'; idempotents of a ring of sequences.
 - **Tags.** LPO_omega, zero divisors, Frechet filter, germ ring, price
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context.
 
-**Lemmas (11):**
+**Lemmas (33):**
 
 | name | kind | role |
 |---|---|---|
+| `cofinite` | Definition |  |
+| `finite` | Definition |  |
+| `cofinal` | Definition |  |
+| `undecided` | Definition |  |
+| `HitsStopOrNot` | Definition |  |
+| `quiet` | Definition |  |
+| `quiet_false` | Lemma |  |
+| `quiet_true` | Lemma |  |
 | `hits_stop_or_not_is_LPO_omega` | Theorem | ★ кончаются ли попадания |
+| `ThreeAnswers` | Definition |  |
+| `finite_of_complement` | Lemma |  |
 | `three_answers_are_LPO_omega` | Theorem | ★ три ответа о множестве |
+| `the_three_answers_exclude_each_other` | Theorem |  |
 | `given_sets_have_free_answers` | Theorem | о данных множествах ответ бесплатен |
+| `UnitOrZeroDivisor` | Definition |  |
+| `zeros` | Definition |  |
+| `zeros_stop_iff_unit` | Lemma |  |
+| `zeros_do_not_stop_iff_zero_divisor` | Lemma |  |
 | `no_germ_is_both` | Theorem | обратимый росток не делитель нуля |
+| `hits_to_germ` | Definition |  |
+| `zeros_of_hits` | Lemma |  |
 | `unit_or_zero_divisor_is_LPO_omega` | Theorem | ★ обратим или делитель нуля |
 | `zero_or_not_is_LPO_omega` | Theorem | ★ нуль или отличен от нуля сколь угодно далеко |
+| `ind` | Definition |  |
+| `ind_square` | Lemma |  |
 | `germs_equal_to_their_square_are_indicators` | Theorem | идемпотенты — индикаторы |
+| `ind_rational_iff_decided` | Lemma |  |
+| `ind_unit_iff_cofinite` | Lemma |  |
+| `ind_zero_iff_finite` | Lemma |  |
 | `three_readings_of_a_decided_set` | Theorem | ★ три чтения решённого множества |
 | `undecided_iff_two_zero_divisors` | Theorem | ★ обратная дорога от делителя нуля |
 | `the_oscillator_has_no_shadow` | Theorem | ★ у осциллятора нет предела |
@@ -757,23 +816,43 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Topic.** Along one step the derivative is not defined: for the modulus at zero the steps 1/(n+1) and -1/(n+1) give the shadows 1 and -1. The epsilon-delta derivative gives one shadow along every nowhere-zero infinitely small step, without premises; the way back uses LPO_omega and a search over the rationals, not choice. Every polynomial has one shadow.
 - **Role.** Core of Chapter 19.2, the derivative.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List, Cantor, ConstructiveEpsilon; ToS: SeriesConvergence Differentiation; ToS: foundation.RoleLimitLadder; ToS: nonstandard.GermInfinitesimal; From ToS Require nonstandard.StandardPart.
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List, Cantor, ConstructiveEpsilon; ToS: SeriesConvergence; ToS: Differentiation; ToS: foundation.RoleLimitLadder; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.StandardPart
 - **E/R/R.** _Elements:_ функция f : ℚ→ℚ; приращения — бесконечно малые ростки, ненулевые на каждой ступени _Roles:_ разностное отношение; производная — одна тень вдоль всех приращений _Rules:_ обычная производная даёт одну тень; плохие приращения собираются в одно перебором дробей _P4:_ вопрос «есть ли сколь угодно малые плохие приращения» — посылка LPO_ω, выбора нет
 - **Classical counterpart.** Nonstandard definition of the derivative — Robinson (1961); sequential characterization of limits.
 - **Tags.** derivative, infinitesimal, polynomial, LPO_omega
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context.
 
-**Lemmas (9):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
+| `step` | Definition |  |
+| `quotient` | Definition |  |
 | `one_shadow` | Definition | одна тень вдоль всякого приращения |
+| `Qabs_pos_of_nonzero` | Lemma |  |
+| `nonzero_of_Qabs_pos` | Lemma |  |
+| `quotient_error` | Lemma |  |
 | `derivative_is_the_shadow_along_every_step` | Theorem | ★ от ε–δ к теням, без посылок |
+| `delta_positive` | Lemma |  |
+| `delta_step` | Lemma |  |
+| `minus_delta_step` | Lemma |  |
 | `the_one_shadow_is_unique` | Theorem | тень одна |
 | `one_step_does_not_define_the_derivative` | Theorem | ★ модуль в нуле |
+| `poly` | Fixpoint |  |
+| `padd` | Fixpoint |  |
+| `dpoly` | Fixpoint |  |
+| `poly_padd` | Lemma |  |
 | `polynomial_has_a_derivative` | Theorem | производная многочлена |
 | `polynomial_has_one_shadow` | Theorem | ★ одна тень у всякого многочлена |
 | `power_has_one_shadow` | Theorem | ★ степень: (n+1)x^n |
+| `fraction` | Definition |  |
+| `fraction_surjective` | Lemma |  |
+| `less` | Definition |  |
+| `less_iff` | Lemma |  |
+| `bad` | Definition |  |
+| `bad_spec` | Lemma |  |
+| `a_bad_step_is_found` | Lemma |  |
+| `bad_steps_break_the_shadow` | Lemma |  |
 | `one_shadow_gives_the_derivative` | Theorem | ★ обратно, с посылкой LPO_ω |
 | `the_derivative_in_infinitesimals` | Theorem | ★ КАПСТОУН |
 
@@ -793,20 +872,34 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Topic.** The sum of n+1 slices of a polynomial over [a, b] tends to F(b) - F(a), where F is found coefficient by coefficient. The integral of x^k from 0 to b is b^(k+1)/(k+1). The derivative of the integral in its upper end is the polynomial. For a uniformly continuous function the sums form a Cauchy process.
 - **Role.** Core of Chapter 19.2, the integral.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, ZArith, Lia, Arith, List; ToS: CauchyReal RealField EVT_idx SeriesConvergence Differentiation MeanValueTheorem RiemannIntegration; ToS: process.ProcessCore process.ProcessIntegral process.ProcessRiemannComplete; ToS: nonstandard.DerivativeEveryInfinitesimal; From ToS Require nonstandard.StandardPart.
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, ZArith, Lia, Arith, List; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: SeriesConvergence; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration; ToS: process.ProcessCore; ToS: process.ProcessIntegral; ToS: process.ProcessRiemannComplete; ToS: nonstandard.DerivativeEveryInfinitesimal; ToS: nonstandard.StandardPart
 - **E/R/R.** _Elements:_ многочлен — список коэффициентов; сумма n+1 долей по отрезку _Roles:_ интеграл — тень процесса сумм; многочлен, производная которого дана _Rules:_ коэффициент при x^k делится на k+1; сумма отличается от F(b)−F(a) на бесконечно малое _P4:_ тень многочлена — рациональное число; для равномерно непрерывной функции интеграл — число Части IV
 - **Classical counterpart.** The fundamental theorem of calculus for polynomials; Riemann integrability of uniformly continuous functions.
 - **Tags.** integral, Riemann sum, polynomial, fundamental theorem
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context.
 
-**Lemmas (8):**
+**Lemmas (22):**
 
 | name | kind | role |
 |---|---|---|
+| `over` | Definition |  |
+| `over_inv` | Lemma |  |
+| `next_int` | Lemma |  |
+| `shifted` | Fixpoint |  |
 | `prim` | Definition | многочлен, производная которого дана |
+| `shifted_law` | Lemma |  |
 | `derivative_of_prim` | Theorem | его производная — исходный многочлен |
+| `between_abs` | Lemma |  |
+| `Qabs_mult_le` | Lemma |  |
+| `poly_bounded` | Lemma |  |
+| `poly_increment` | Lemma |  |
 | `polynomial_is_differentiable_uniformly` | Theorem | равномерная оценка на отрезке |
+| `udiff_ext` | Lemma |  |
+| `poly_proper` | Lemma |  |
 | `integral_of_a_polynomial` | Theorem | ★ интеграл всякого многочлена |
+| `zeros_then_one` | Fixpoint |  |
+| `poly_power` | Lemma |  |
+| `shifted_power` | Lemma |  |
 | `integral_of_a_power` | Theorem | ★ интеграл степени |
 | `the_integral_and_the_derivative` | Theorem | ★ две операции взаимно обратны |
 | `the_integral_is_a_number` | Theorem | ★ интеграл — процесс Коши |
@@ -828,24 +921,55 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Topic.** An ultrafilter on decidable sets of stages is a two-valued finitely additive measure. 'Respects complement and is monotone' is less: the majority of three stages does both and is not closed under intersection. Principal ultrafilters are finite looks at one stage. A free one gives WLPO, with Markov's principle LPO, reads no finite beginning, and has a companion with the opposite answer about the even stages.
 - **Role.** Core of Chapter 19.4.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith, Lia, Bool; ToS: foundation.RoleLimitLadder foundation.TowerOfFloors; ToS: nonstandard.GermDichotomy; From ToS Require nonstandard.SeedMeasureBridge.
+- **Imports.** Stdlib: Arith, Lia, Bool; ToS: foundation.RoleLimitLadder; ToS: foundation.TowerOfFloors; ToS: nonstandard.GermDichotomy; ToS: nonstandard.SeedMeasureBridge
 - **E/R/R.** _Elements:_ разрешимые множества ступеней; правило, отвечающее «велико» или «не велико» _Roles:_ ультрафильтр — двузначная мера; главный — взгляд на одну ступень; свободный — всякое конечное мало _Rules:_ аддитивность необходима; перестановка соседних ступеней меняет ответ о чётных _P4:_ главные меры даны; роль-предел — «двузначная и свободная» вместе; свободная стоит посылкой
 - **Classical counterpart.** Ultrafilters as two-valued measures; non-constructivity of free ultrafilters.
 - **Tags.** ultrafilter, two-valued measure, WLPO, role-limit, non-canonicity
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context.
 
-**Lemmas (10):**
+**Lemmas (41):**
 
 | name | kind | role |
 |---|---|---|
+| `rule` | Definition |  |
+| `subset` | Definition |  |
+| `meet` | Definition |  |
+| `join` | Definition |  |
+| `compl` | Definition |  |
+| `all` | Definition |  |
+| `none` | Definition |  |
+| `ultrafilter` | Definition |  |
+| `weight` | Definition |  |
+| `two_valued_measure` | Definition |  |
+| `free` | Definition |  |
+| `uf_mono` | Lemma |  |
+| `uf_meet` | Lemma |  |
+| `uf_ext` | Lemma |  |
+| `uf_compl` | Lemma |  |
+| `uf_join` | Lemma |  |
+| `ultrafilter_is_a_measure` | Lemma |  |
+| `measure_is_an_ultrafilter` | Lemma |  |
 | `ultrafilter_iff_two_valued_measure` | Theorem | ★ фильтр и мера — одни правила |
+| `majority` | Definition |  |
 | `majority_respects_complement_and_is_not_an_ultrafilter` | Theorem | ★ голосование трёх ступеней |
+| `ultrafilter_respects_complement` | Lemma |  |
+| `look` | Definition |  |
 | `every_look_is_an_ultrafilter` | Theorem | ★ главные ультрафильтры |
+| `look_reads_a_beginning` | Lemma |  |
 | `two_valued_measures_are_given` | Theorem | двузначные меры даны |
+| `free_cofinite` | Lemma |  |
+| `free_of_eventually` | Lemma |  |
+| `seen` | Fixpoint |  |
+| `seen_spec` | Lemma |  |
 | `a_free_measure_gives_WLPO` | Theorem | ★ цена снизу |
 | `a_free_measure_and_markov_give_LPO` | Corollary | с принципом Маркова — LPO |
 | `a_free_measure_reads_no_beginning` | Theorem | ★ не читает конечного начала |
+| `swap` | Definition |  |
+| `swap_even` | Lemma |  |
+| `swap_large` | Lemma |  |
+| `swapped` | Definition |  |
 | `another_free_measure_disagrees` | Theorem | ★ другая свободная мера с другим ответом |
+| `no_free_measure_among_readings` | Theorem |  |
 | `no_free_measure_is_distinguished` | Corollary | канонической нет |
 | `what_an_ultrafilter_is_and_what_a_free_one_costs` | Theorem | ★ КАПСТОУН |
 
@@ -866,27 +990,65 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Topic.** With a measure every process is zero or invertible, any two are comparable, and a formula of the ordered field without quantifiers holds of processes exactly when the stages where it holds are large. 'From some stage on' passes through 'and' and stops at 'or'. Every bounded process gets a shadow. Where the shadow is given by the process, every free measure gives the same one.
 - **Role.** Core of Chapter 19.4: separates what the ultrafilter adds from what it leaves unchanged.
 - **Counts.** Qed 29 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List; ToS: CauchyReal; ToS: nonstandard.GermInfinitesimal nonstandard.GermRing nonstandard.GermDichotomy; ToS: nonstandard.UltrafilterMeasure; From ToS Require nonstandard.StandardPart.
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List; ToS: CauchyReal; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.GermRing; ToS: nonstandard.GermDichotomy; ToS: nonstandard.UltrafilterMeasure; ToS: nonstandard.StandardPart
 - **E/R/R.** _Elements:_ процессы ℕ→ℚ; формулы без кванторов; мера m _Roles:_ равенство по мере; тень по мере; перенесённое утверждение _Rules:_ истина формулы читается ступень за ступенью; деление отрезка пополам ведёт мера _P4:_ мера нужна для «или» и «не»; где тень дана процессом, мера ничего не меняет
 - **Classical counterpart.** Los' theorem (1955), quantifier-free part; ultraproducts of ordered fields.
 - **Tags.** Los theorem, transfer, ultrafilter, ordered field, standard part
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context.
 
-**Lemmas (12):**
+**Lemmas (50):**
 
 | name | kind | role |
 |---|---|---|
+| `Qlt_bool` | Definition |  |
+| `Qlt_bool_iff` | Lemma |  |
+| `Qlt_bool_false` | Lemma |  |
+| `term` | Inductive |  |
+| `formula` | Inductive |  |
+| `value` | Fixpoint |  |
+| `holds` | Fixpoint |  |
+| `at_stage` | Definition |  |
+| `process_of` | Definition |  |
+| `stages` | Definition |  |
+| `eventually` | Definition |  |
 | `eventually_passes_and` | Theorem | ★ «с некоторой ступени» проходит сквозь «и» |
+| `eventually_passes_conclusions` | Theorem |  |
+| `even_is_zero` | Definition |  |
+| `even_is_one` | Definition |  |
+| `even_stage` | Definition |  |
 | `eventually_stops_at_or` | Theorem | ★ и останавливается на «или» |
+| `meq` | Definition |  |
+| `mlt` | Definition |  |
+| `meq_refl` | Lemma |  |
+| `meq_sym` | Lemma |  |
+| `meq_trans` | Lemma |  |
+| `meq_add` | Lemma |  |
+| `meq_mul` | Lemma |  |
 | `with_a_measure_the_germs_are_a_field` | Theorem | ★ поле |
 | `with_a_measure_the_order_is_total` | Theorem | ★ порядок |
+| `true_of` | Fixpoint |  |
 | `truth_is_read_stage_by_stage` | Theorem | ★ теорема Лося без кванторов |
 | `transfer_without_quantifiers` | Theorem | ★ перенос |
+| `near` | Definition |  |
+| `mshadow` | Definition |  |
+| `mshadow_unique` | Lemma |  |
+| `between` | Definition |  |
+| `halves` | Fixpoint |  |
+| `half_power` | Fixpoint |  |
+| `half_power_pos` | Lemma |  |
+| `half_power_delta` | Lemma |  |
+| `halves_hold` | Lemma |  |
+| `halves_nest` | Lemma |  |
+| `left_end` | Definition |  |
+| `width_is_small` | Lemma |  |
+| `left_end_cauchy` | Lemma |  |
 | `a_bounded_process_gets_a_shadow` | Theorem | ★ тень ограниченному |
 | `the_shadow_does_not_depend_on_the_measure` | Theorem | ★ где тень есть, она та же |
 | `a_cauchy_process_is_its_own_shadow` | Theorem | ★ то же для процесса Коши |
+| `alt_shadow_for_a_measure` | Lemma |  |
 | `a_look_gives_the_rationals` | Theorem | главная мера даёт ℚ |
 | `the_shadow_of_the_oscillator_is_the_measure_s_own` | Theorem | ★ осциллятору — своё |
+| `the_field_is_not_archimedean` | Theorem |  |
 | `what_the_measure_adds_and_what_it_does_not` | Theorem | ★ КАПСТОУН |
 
 **Key lemmas (deep):**
@@ -912,15 +1074,24 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Tags.** negation, fixed point, Lawvere, Cantor, Russell
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context. 21.12.2026 (слово автора, продолжение решения 466): в первой строке заголовка файла «four prohibitions» заменено на «four exclusions»; название карточки, которое цитирует эту строку, приведено к ней. Код не менялся.
 
-**Lemmas (7):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
+| `turns_every_answer` | Definition |  |
 | `the_only_such_map_is_negation` | Theorem | ★ такое отображение одно |
+| `diagonal_is_no_row` | Definition |  |
 | `face_of_membership` | Theorem | ★ членство |
+| `no_list_has_the_turned_diagonal` | Definition |  |
 | `face_of_counting` | Theorem | ★ счёт |
+| `indicators_split_the_unit` | Definition |  |
 | `face_of_algebra` | Theorem | ★ индикаторы |
+| `undecided_split_gives_zero_divisors` | Theorem |  |
+| `respects` | Definition |  |
+| `measure_separates` | Definition |  |
 | `face_of_measure` | Theorem | ★ мера |
+| `answers` | Fixpoint |  |
+| `never_settles` | Definition |  |
 | `face_of_the_sequence` | Theorem | последовательность не останавливается |
 | `one_seed` | Theorem | ★ КАПСТОУН |
 
@@ -946,16 +1117,73 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Tags.** Banach-Tarski, free group, finitely additive measure, choice, rational rotations
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context.
 
-**Lemmas (9):**
+**Lemmas (66):**
 
 | name | kind | role |
 |---|---|---|
+| `set` | Definition |  |
+| `weight` | Definition |  |
+| `join` | Definition |  |
+| `minus` | Definition |  |
+| `none` | Definition |  |
+| `measure_kept_by_motions` | Definition |  |
+| `count` | Fixpoint |  |
+| `total` | Fixpoint |  |
+| `inside` | Definition |  |
+| `fill` | Definition |  |
+| `mu_none` | Lemma |  |
+| `inside_le` | Lemma |  |
+| `fill_eq` | Lemma |  |
+| `moved_total` | Lemma |  |
+| `total_app` | Lemma |  |
 | `a_doubled_set_has_measure_zero` | Theorem | ★ мера удвоенного множества — нуль |
+| `letter` | Inductive |  |
+| `inv` | Definition |  |
+| `same` | Definition |  |
+| `word` | Definition |  |
+| `reduced` | Fixpoint |  |
+| `mul` | Definition |  |
+| `reduced_tail` | Lemma |  |
+| `mul_reduced` | Lemma |  |
+| `mul_inverse` | Theorem |  |
+| `piece` | Definition |  |
+| `moved` | Definition |  |
+| `by_a_letter` | Definition |  |
+| `whole` | Definition |  |
+| `moved_piece` | Lemma |  |
 | `the_words_are_doubled` | Theorem | ★ удвоение слов |
 | `no_measure_is_kept_by_the_letters` | Theorem | ★ меры с весом 1 нет |
+| `point` | Definition |  |
+| `peq` | Definition |  |
+| `dot` | Definition |  |
+| `turn` | Definition |  |
 | `turns_are_motions_of_the_sphere` | Theorem | повороты сохраняют произведение |
+| `start` | Definition |  |
+| `place` | Fixpoint |  |
+| `turn_proper` | Lemma |  |
+| `peq_refl` | Lemma |  |
+| `peq_sym` | Lemma |  |
+| `peq_trans` | Lemma |  |
 | `the_word_moves_the_point` | Theorem | слово как движение |
 | `places_lie_on_the_sphere` | Theorem | точки лежат на сфере |
+| `zpoint` | Definition |  |
+| `zturn` | Definition |  |
+| `zplace` | Fixpoint |  |
+| `five` | Fixpoint |  |
+| `five_pos` | Lemma |  |
+| `scaled` | Definition |  |
+| `place_scaled` | Lemma |  |
+| `trace` | Definition |  |
+| `trace_step` | Lemma |  |
+| `trace_first` | Lemma |  |
+| `trace_of_word` | Lemma |  |
+| `trace_unique` | Lemma |  |
+| `divisible` | Definition |  |
+| `zplace_not_divisible` | Lemma |  |
+| `zturn_injective` | Lemma |  |
+| `five_divides` | Lemma |  |
+| `scaled_equal` | Lemma |  |
+| `equal_points_equal_lengths` | Lemma |  |
 | `different_words_give_different_points` | Theorem | ★ разные слова — разные точки |
 | `no_word_returns` | Corollary | непустое слово точку не возвращает |
 | `the_doubling_without_choice` | Theorem | ★ КАПСТОУН |
@@ -1207,7 +1435,7 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Topic.** converges_add / mul / inv; one_shadow_add, one_shadow_mul, one_shadow_inv, one_shadow_div, one_shadow_chain; locally_lipschitz_secant, lipschitz_secant_single_step_gives_derivative_0ax, polynomial_has_locally_lipschitz_secant; locally_convex_secant, convex_two_steps_give_derivative_0ax; MP_antitone_sigma1, mp_antitone_sigma1_gives_the_derivative; spike_fn, spike_derivative_iff_decided_stream, every_spike_differentiable_iff_LPO; exp_partial, ln1p_partial, exp_zero_hyperfinite_shadow, ln_one_hyperfinite_shadow, exp_partial_is_cauchy, exp_real, exp_true_quotient_shadow_is_exp_real.
 - **Role.** For Chapter 19.2: the rules of calculus stated on the shadow of the quotient itself; the premise LPO_omega of the converse in DerivativeEveryInfinitesimal.v is removed where the secant has a modulus and weakened for arbitrary f; the quotients of exp and ln are tied to the Cauchy processes of Part IV.
 - **Counts.** Qed 70 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List, ConstructiveEpsilon; ToS: CauchyReal; ToS: SeriesConvergence; ToS: Differentiation; ToS: foundation.RoleLimitLadder; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.GermRing; ToS: nonstandard.DerivativeEveryInfinitesimal
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List, ConstructiveEpsilon; ToS: CauchyReal; ToS: SeriesConvergence; ToS: Differentiation; ToS: foundation.RoleLimitLadder; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.GermRing; ToS: nonstandard.DerivativeEveryInfinitesimal; ToS: nonstandard.StandardPart; ToS: nonstandard.UltrafilterMeasure; ToS: nonstandard.GermFieldByMeasure
 - **E/R/R.** _Elements:_ функции f : Q -> Q; ненулевые бесконечно малые шаги h : GProc (step h); частичные суммы рядов exp_partial n x и ln1p_partial n u; процессы Коши CauchySeq Части IV. _Roles:_ one_shadow f x L — тень разностного отношения вдоль всякого шага; locally_lipschitz_secant и locally_convex_secant — условия на секущую, при которых обратный переход идёт без посылок о всеведении; spike_fn g — семейство функций с одной «иглой» на месте первого попадания нити g; exp_real x — процесс Коши частичных сумм экспоненты. _Rules:_ правила суммы, произведения, обратной величины, частного и композиции доказаны прямо для one_shadow; при липшицевой секущей сходимость отношения вдоль одного шага delta даёт has_derivative, при монотонной секущей хватает шагов +delta и -delta; для произвольной f обратный переход доказан при посылке MP_antitone_sigma1, которая следует из LPO_omega; «всякая spike_fn g имеет производную 0 в нуле» равносильно LPO; отношения рядов экспоненты в нуле и логарифма в единице имеют тень 1. _P4:_ правила доказаны на самих ростках отношений, без перехода к определению через эпсилон и дельту; там, где у секущей есть модуль, посылка о всеведении не используется. Для экспоненты в точке x отношение на стадии n взято по частичной сумме номера n + 1; доказано, что его разность с n-м членом exp_real x стремится к нулю.
 - **Classical counterpart.** Differentiation by standard parts of infinitesimal quotients (Robinson 1966; Keisler 1976), Caratheodory's form of the chain rule, Brouwerian counterexamples calibrating LPO (Bridges and Richman 1987; Ishihara), and the series of exp and ln(1+u) are classical. NEW in the corpus: 0-axiom formalization — the sum, product, reciprocal, quotient and chain rules proved directly on one_shadow of DerivativeEveryInfinitesimal.v; the converse one_shadow -> has_derivative without LPO_omega for functions with a locally Lipschitz secant (from the single step delta) and with monotone secant slopes (from the two steps +delta and -delta); for arbitrary f the premise weakened to MP_antitone_sigma1; a spike family whose differentiability at 0 is equivalent to LPO; the stage-coupled quotients of exp and ln.
 - **Tags.** infinitesimal derivative, standard part, chain rule, LPO, Brouwerian counterexample, exponential, logarithm, Part XIX, methods
@@ -1329,7 +1557,7 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **Topic.** count_up_to, hyperfinite_prob, loeb_premeasure with complement, disjoint additivity and singletons; evens_loeb_density_half, evens_undecided_by_frechet_yet_loeb_half, loeb_interval_is_length; is_loeb_shadow_m with loeb_measure_m_exists / unique / disjoint_additive / agrees_with_premeasure; zsum_window, folner_Z, folner_Z_shift_infinitesimal, no_paradoxical_doubling_on_Z_0ax; same_Q_coset, vitali_shifts_disjoint, vitali_arithmetic_core, cauchy_zero_decision_gives_WLPO, q_additive_is_linear_on_Q, no_continuous_hamel_projection_0ax.
 - **Role.** For Chapters 19.4-19.6: proves the density 1/2 of the even numbers named in Chapters 19.4 and 19.5; gives the shadow of the hyperfinite counting measure on internal sets; sets the translations of Z against the two rotations of ParadoxicalDoubling.v; gives machine anchors for the Vitali and Hamel entries of Chapter 19.6.
 - **Counts.** Qed 66 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List; ToS: CauchyReal; ToS: foundation.RoleLimitLadder; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.GermRing; ToS: nonstandard.GermDichotomy; ToS: nonstandard.UltrafilterMeasure; ToS: nonstandard.GermFieldByMeasure; ToS: nonstandard.DerivativeEveryInfinitesimal; ToS: nonstandard.InfinitesimalCalculusAndTranscendentals
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List; ToS: CauchyReal; ToS: foundation.RoleLimitLadder; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.GermRing; ToS: nonstandard.GermDichotomy; ToS: nonstandard.UltrafilterMeasure; ToS: nonstandard.GermFieldByMeasure; ToS: nonstandard.DerivativeEveryInfinitesimal; ToS: nonstandard.InfinitesimalCalculusAndTranscendentals; ToS: nonstandard.StandardPart
 - **E/R/R.** _Elements:_ внутренние множества A : nat -> nat -> bool на сетках {0, …, n}; разрешимые множества целых E : Z -> bool и окна [-n, n]; процессы Коши CauchySeq; аддитивные отображения Q -> Q и CauchySeq -> CauchySeq. _Roles:_ hyperfinite_prob A — доля точек сетки стадии n, попавших в A; loeb_premeasure A L — рациональная тень этой доли, когда доля сходится; is_loeb_shadow_m m A P — тень-процесс Коши при ультрафильтре m; folner_Z E — среднее по окну [-n, n]. _Rules:_ доля чётных сходится к 1/2, доля сеточного промежутка [a, b) — к b − a, без ультрафильтра; при всяком ультрафильтре m у каждого внутреннего множества есть тень-процесс Коши, единственная с точностью до cauchy_equiv и конечно-аддитивная, а при свободной мере она согласна с рациональной тенью; среднее по окну меняется при сдвиге на бесконечно малую, поэтому конечный набор непересекающихся разрешимых кусков Z сдвигами не удваивается. _P4:_ где доля на сетке сходится, тень дана самим процессом, без ультрафильтра (промежутки, чётные числа); где доля колеблется, сторону выбирает ультрафильтр — посылка теорем. Тень конечно-аддитивна; счётно-аддитивное продолжение Лёба в файле не строится. Сдвиги Z сохраняют среднее по окну; у двух вращений из ParadoxicalDoubling.v сохраняемой меры нет.
 - **Classical counterpart.** The Loeb construction from a hyperfinite counting measure (Loeb 1975), Folner sequences and the amenability of Z, which excludes paradoxical decompositions by translations (von Neumann 1929; Folner 1955; Tarski), the Vitali set (1905), and Cauchy's functional equation with Hamel bases (Cauchy 1821; Hamel 1905) are classical. NEW in the corpus: 0-axiom formalization — the counting ratio on the grids {0..n} converges to 1/2 for the even numbers and to b - a for a grid interval, with no ultrafilter; under any ultrafilter every internal set has a CauchySeq shadow of its counting ratio, unique and finitely additive; Folner averages on Z are shift-invariant up to an infinitesimal, so Z has no doubling of decidable pieces by translations; the arithmetic core of the Vitali argument, WLPO from deciding equality to zero, and the vanishing of an additive functional continuous at 0 that vanishes at 1.
 - **Tags.** Loeb measure, hyperfinite counting, asymptotic density, Folner, amenability, Vitali, Cauchy functional equation, Part XIX, methods

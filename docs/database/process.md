@@ -495,13 +495,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Defines a process derivative f'_K(x) = (f(x+h)-f(x))(K+1) with h=1/(K+1) and a process integral as a K-indexed Riemann sum, then re-derives the constant/identity/linearity/scale/product rules and a constant-function FTC entirely as exact Q computations indexed by the refinement parameter K.
 - **Role.** Phase-3 'Calculus as Process' entry file. Imports only process.ProcessCore (RealProcess := nat->Q). Standalone illustration layer: nothing else in the cluster reuses process_derivative/process_integral (the load-bearing calculus lives in src/analysis over CauchyReal); here the point is the P4 reframing.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Qabs Lqa Lia ZArith List; process.ProcessCore
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, QArith.Qabs, Lqa, List; ToS: process.ProcessCore; ToS: process.ProcessDerivative
 - **E/R/R.** _Elements:_ конкретные значения f(x+h), f(x) и сетка узлов i/(K+1); параметр уточнения K:nat. _Roles:_ process_derivative / process_integral — роль 'оператор-как-процесс'; K = роль-индекс уточнения (масштаб наблюдения). _Rules:_ f'_K(x)=(f(x+h)-f(x))(K+1), h=1/(K+1); S_K = (1/(K+1))*Sigma_{i=0..K} f(i/(K+1)); правила (линейность, Лейбниц) — алгебраические тождества над Q при каждом K. _P4:_ Производная ЕСТЬ процесс (nat->Q), а не его завершённый предел: каждый шаг K — конечное Q-вычисление (Element), точное значение f'(x)=2x — role-limit при K->inf, который не достигается. Никакой актуальной бесконечности / эпсилон-дельта.
 - **Classical counterpart.** Стандартное дифференциальное/интегральное исчисление: производная как предел разностного отношения, интеграл Римана как предел сумм, основная теорема анализа (FTC), правила линейности и Лейбница. Отличие здесь: НИКАКОГО предела/эпсилон-дельта и никаких завершённых вещественных — оператор отождествляется с самим nat->Q процессом, шаг сетки h остаётся явным наблюдаемым остатком, всё машинно-проверяемо над Q; интеграл/производная доказаны лишь для тривиальных функций (константа, тождество, x^2), общая теория отсутствует.
 - **Tags.** process, calculus, derivative, integral, FTC, P4, no-reals, exact-Q, new-framing
 - **Notes.** Заголовок не объявляет 'N Qed'; определение analysis_count := 22%nat — это декларированное число лемм/частей, а фактических Qed = 18 (header-vs-actual gap по этому счётчику).
 
-**Lemmas (23):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
@@ -522,11 +522,14 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `integral_one_K0` | Lemma | int(1) при K=0 == 1 |
 | `integral_one_K1` | Lemma | int(1) при K=1 == 1 |
 | `integral_one_K2` | Lemma | int(1) при K=2 == 1 |
+| `riemann_sum_one` | Lemma |  |
+| `integral_one_all_levels` | Theorem |  |
 | `integral_zero_K0` | Lemma | int(0) при K=0 == 0 |
 | `ftc_constant` | Lemma | FTC-частный случай: (c*y)'_K == c (производная первообразной cx) |
 | `ftc_linear` | Lemma | (x^2)'_K = 2x + 1/(K+1) — реэкспорт derivative_of_square как FTC для 2x |
 | `product_rule` | Lemma | ★ правило Лейбница: (fg)'_K = f(x)g'_K + g(x+h)f'_K (асимметричная конечно-разностная форма) |
 | `process_analysis_foundation` | Theorem | конъюнкция четырёх конкретных значений (квадрат/константа/тождество/интеграл) — итоговая витрина |
+| `process_derivative_agrees` | Lemma |  |
 | `analysis_count` | Definition | счётчик := 22%nat (декларированное число, НЕ число Qed) |
 
 **Key lemmas (deep):**
@@ -741,13 +744,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Вводит индуктивный тип DerivationStrength (5 ступеней) и классифицирует ключевые физические результаты репозитория (Паули, ρ=1, CP, Вайнберг, SM-группа, размерность) по силе вывода; декларирует, что вся математика зависит только от classic (L3), а L4_witness локализован в одном файле.
 - **Role.** Мета/аудит-файл Phase 36. Импортирует только process.ProcessCore. Не реиспользуется как библиотека (нет содержательных def для downstream); это самодостаточная честная декларация, дублирующая результат `Print Assumptions` в виде Coq-лемм.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; process.ProcessCore
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: process.ProcessCore; ToS: process.ProcessPauliExclusion; ToS: gauge.SpectralGapCorrect; ToS: process.ProcessWeinbergAngle; ToS: process.ProcessNonAbelianERR; ToS: process.ProcessReggeVariation; ToS: process.ProcessAnomalyCancel
 - **E/R/R.** _Elements:_ ступени силы (FullyDerived, DerivedWithInput, Constrained, ConsistentWith, ExternalInput) и счётчики n_*: nat — конкретные метки/числа (L1). _Roles:_ DerivationStrength — роль-классификатор результата; n_fully_derived и др. — роли-агрегаты; uses_classic — роль «единственной нелогической аксиомы». _Rules:_ правило приписывания силы каждому результату (reflexivity на метках); правило учёта 3+2+2+1=8; правило «classic ⟹ исключённое третье». _P4:_ финитный мета-факт: вся теория опирается на КОНЕЧНЫЙ список аксиом (classic + локализованный L4_witness); подсчёт результатов (8) и аксиом (1) — сам по себе финитно-актуальный объект, никакого скрытого бесконечного основания.
 - **Classical counterpart.** Не классический математический результат, а методологический мета-слой: классификация силы вывода (FullyDerived…ExternalInput) перекликается с эпистемологией провенанса теорий (Lakatos hard/soft core, derived-vs-postulated в основаниях физики) и с практикой `Print Assumptions` в Coq. Нового математического содержания нет — это честная инвентаризация уже доказанного в gauge/ и process/.
 - **Tags.** audit, provenance, honesty, axioms, classic, meta, P4
 - **Notes.** Шапка заявляет 13 Qed — совпадает с фактическими 13. Собственных Axiom/Parameter нет (0). Файл не объявляет classic сам, лишь описывает его как единственную нелогическую аксиому проекта.
 
-**Lemmas (27):**
+**Lemmas (28):**
 
 | name | kind | role |
 |---|---|---|
@@ -768,6 +771,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `n_constrained` | Definition | счётчик = 2 (SM-группа, размерность) |
 | `n_consistent_with` | Definition | счётчик = 1 (лоренцев знак) |
 | `total_classified` | Lemma | 3+2+2+1 = 8 (полнота классификации) |
+| `key_results_hold` | Definition |  |
 | `uses_classic` | Definition | единственная нелогическая аксиома = исключённое третье |
 | `classic_is_L3` | Lemma | uses_classic ⟹ ∀P, P∨¬P (classic = L3) |
 | `axiom_minimal` | Theorem | формализация «аксиомно-минимально»: только classic |
@@ -844,7 +848,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Определяет CHSH-корреляторы и значение S для составных состояний над ℚ[i], доказывает детерминированную границу |S|≤2 полным перебором 16 ±1-назначений, вычисляет конкретное нарушение для bell_state (50/49>1) и переосмысляет нарушение Белла как количественное выражение P1 («целое > суммы частей»), а не «жуткое дальнодействие».
 - **Role.** Файл Phase 46 (квант над ℚ). Импортирует ProcessGaussianQ (qi_norm2) и ProcessEntanglement (bell_state/bell_rule, is_entangled, entanglement_witness). Прикладной лист квантового подкластера; capstone phase_46_complete связывает запутанность и Цирельсон.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Qabs List; process.ProcessCore; process.ProcessGaussianQ; process.ProcessEntanglement
+- **Imports.** Stdlib: QArith, QArith_base, Qabs, Lqa, List; ToS: process.ProcessCore; ToS: process.ProcessGaussianQ; ToS: process.ProcessEntanglement
 - **E/R/R.** _Elements:_ рациональные исходы ±1 (meas_Z/X/minus), веса \|ψ(a,b)\|² через qi_norm2, конкретные корреляторы 50/49, граница 20/7 (L1). _Roles:_ correlator_2x2 = роль-корреляция пары; chsh_value = роль-комбинация S; pm1_measurement = роль-ограничение исходов; tsirelson_bound = роль-потолок. _Rules:_ S = ⟨AB⟩+⟨AB'⟩+⟨A'B⟩−⟨A'B'⟩; детерминированное правило a(b±b')⟹\|S\|≤2 (либо b+b'=0, либо b−b'=0); запутанное правило ⟹ \|S\|>2. _P4:_ классическая граница \|S\|≤2 — КОНЕЧНЫЙ перебор 16 случаев (P4: разрешимо, актуально); квантовый оптимум 2√2 = role-limit над ℚ (приближается 20/7, точно недостижим — иррациональная граница, граница финитизации H1).
 - **Classical counterpart.** Неравенство CHSH (Clauser-Horne-Shimony-Holt 1969): локально-сепарабельная граница \|S\|≤2; квантовая граница Цирельсона 2√2≈2.828. Здесь классическая граница \|S\|≤2 ДОКАЗАНА честно (перебор 16 детерминированных ±1-стратегий), а Цирельсон 2√2 лишь АППРОКСИМИРОВАН рациональным 20/7≈2.857 (над ℚ √2 недостижим — role-limit). Bell-state нормирован как 5/7≈1/√2.
 - **Tags.** chsh, bell, tsirelson, entanglement, P1, role-limit, rational, no-spooky-action
@@ -1349,7 +1353,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** bolzano-weierstrass, nested-intervals, process, cauchy, classic, new-framing
 - **Notes.** Header STATUS '9 Qed' matches actual (9). 0 Admitted. 0 OWN Axiom/Parameter declarations in this file, BUT header truthfully notes it inherits 'classic' from analysis.BolzanoWeierstrass (used for the pigeonhole half-choice) — so axioms=0 is THIS-file-local only, not transitive. 12 named declarations (3 Definition, 2 Theorem, rest Lemma).
 
-**Lemmas (12):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
@@ -1365,6 +1369,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `bw_is_process_construction` | Theorem | ★ BW как процесс: exists left/right с монотонностью+Коши+эквивалентностью |
 | `bw_convergence_rate` | Definition | скорость сходимости BW = 1#2 |
 | `bw_rate_valid` | Lemma | 0 < 1/2 < 1 |
+| `bw_rate_is_width_ratio` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1494,7 +1499,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Recasts a category not as a completed object collection but as a process of finite (level-bounded) subcategories at each stage n; develops level_bounded / at_stage with monotonicity, a ProcessFunctor type with identity+composition forming a strict monoid, and process natural-transformation components with the category laws (id units, associativity, compatibility).
 - **Role.** Process-side mirror of the SystemCategory/LevelFunctors/LevelAdjunction stack. Imports TheoryOfSystems_Core_ERR, UniversePolymorphism, SystemMorphism, SystemCategory, LevelFunctors, LevelAdjunction, process.ProcessCore, process.ProcessArithmetic. Inherits classic via that stack. A categorical building-block in the process cluster; reused conceptually, not a numeric hub.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List; TheoryOfSystems_Core_ERR; UniversePolymorphism; SystemMorphism; SystemCategory; LevelFunctors; LevelAdjunction; process.ProcessCore; process.ProcessArithmetic
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: SystemMorphism; ToS: SystemCategory; ToS: LevelFunctors; ToS: LevelAdjunction; ToS: process.ProcessCore; ToS: process.ProcessArithmetic
 - **E/R/R.** _Elements:_ конечно-ограниченные системы (sys_pos_bound = Finite n) на каждом уровне L; конкретные unit_system / embed_obj. _Roles:_ SystemCat-как-процесс {C_n} конечных подкатегорий; ProcessFunctor = роль-отображение систем; ProcessNatTransComponent = семейство морфизмов, индексированное уровнем. _Rules:_ level_bounded монотонна по стадии (n<=m); функторы образуют строгий моноид (assoc + id слева/справа, всё reflexivity); nat-trans подчиняются законам категории (морфизменное равенство morphism_eq). _P4:_ категория = НЕ завершённая коллекция объектов/морфизмов, а ПРОЦЕСС конечных подкатегорий: at_stage n даёт конечно-ограниченную грань, stage_monotone строит восходящую цепь (P4: колимит-интерпретация без актуальной бесконечности); Unbounded-системы исключены из всякой конечной стадии.
 - **Classical counterpart.** Standard category theory: a category as objects+morphisms, endofunctors forming a (strict) monoid under composition, and natural transformations obeying identity/associativity laws — plus the idea (filtered colimit / ind-object) of presenting a category as a directed system of finite subcategories. All laws are classical; what differs is the P4 reading (category = ascending chain {C_n} of FINITE level-bounded subcategories, no completed totality), the restriction to level-bounded ToS Systems, and the use of morphism_eq (pointwise) instead of Leibniz equality for the nat-transformation laws.
 - **Tags.** category, process, functor, natural-transformation, P4, finite-diagram, new-framing, system-morphism
@@ -1595,7 +1600,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** An audit/manifest file: assembles the claimed full chain from 'A = exists' (P1-P4) to the Standard Model as 13 links, where each link's theorem is proved by directly invoking ('exact') a specific already-proven theorem from another process/ or gauge/ file, then bundles four representative links into one capstone full_chain_verified.
 - **Role.** Phase-36 strengthen+audit manifest. Imports ~21 process/* files (ProcessFourPrinciples, ProcessERRDerived/Symmetry/Fermion, ProcessPauliExclusion, ProcessNonAbelianERR, ProcessP3Metric, ProcessReggeVariation, ProcessLorentzian, ProcessDimensionSelect, ProcessAnomalyCancel, ProcessRGFlow, ProcessAsymptoticFreedom, ProcessCPViolation, ProcessWeinbergAngle, ...) plus gauge.SpectralGapCorrect. Pure consolidation; sits ATOP the chain, nothing depends on it.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa List; process.ProcessFourPrinciples; process.ProcessERRDerived; process.ProcessERRSymmetry; process.ProcessERRFermion; process.ProcessPauliExclusion; process.ProcessNonAbelianERR; process.ProcessP3Metric; process.ProcessReggeVariation; process.ProcessLorentzian; process.ProcessDimensionSelect; process.ProcessAnomalyCancel; process.ProcessRGFlow; process.ProcessAsymptoticFreedom; process.ProcessCPViolation; process.ProcessWeinbergAngle; gauge.SpectralGapCorrect
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List; ToS: process.ProcessCore; ToS: process.ProcessFourPrinciples; ToS: process.ProcessERRDerived; ToS: process.ProcessERRSymmetry; ToS: process.ProcessERRFermion; ToS: process.ProcessPauliExclusion; ToS: process.ProcessNonAbelianERR; ToS: process.ProcessGeomCategory; ToS: process.ProcessP3Metric; ToS: process.ProcessReggeVariation; ToS: process.ProcessSpacetime; ToS: process.ProcessLorentzian; ToS: process.ProcessStability; ToS: process.ProcessDimensionSelect; ToS: process.ProcessAnomaly; ToS: process.ProcessAnomalyCancel; ToS: process.ProcessRGFlow; ToS: process.ProcessAsymptoticFreedom; ToS: process.ProcessCPViolation; ToS: process.ProcessWeinbergAngle; ToS: gauge.SpectralGapCorrect
 - **E/R/R.** _Elements:_ 12-13 'звеньев'-утверждений (P1-P4, E/R/R, калибровка, Паули, метрика, Эйнштейн, Лоренц, щель, аномалия, D=3, RG, CP, Вайнберг) — каждое = конкретная цитата. _Roles:_ каждое link_k играет роль 'шага вывода', несущего ССЫЛКУ на доказанную теорему; full_chain_verified играет роль капстоуна-манифеста. _Rules:_ правило файла = 'exact <теорема_из_другого_файла>' для каждого звена; никакой новой математики, только сборка цепи с Qed-ссылками. _P4:_ цель файла — АУДИТ честности: показать, что вся цепь A=exists -> СМ опирается на Qed-теоремы, ни одно звено не True и не Admitted; сам файл P4-нейтрален (мета-уровень: проверка, что нижележащие процессы действительно развёрнуты, а не постулированы).
 - **Classical counterpart.** No single classical counterpart — this is a meta/audit manifest, not a mathematical result. It mirrors the genre of a 'proof-of-derivation ledger': each link restates a result proven elsewhere (gauge invariance, Pauli exclusion, Regge/Einstein, mass gap, anomaly cancellation, asymptotic freedom, CP/3-generations, sin^2 theta_W = 3/13). The novelty, if any, is organizational (one file certifying the whole A=exists -> Standard Model chain consists only of Qed theorems, none True/Admitted); the substantive physics — and any honest fit-vs-derived caveats (esp. the Weinberg 3/13 riding on r_physical, the lattice-not-continuum mass gap) — resides in the imported files.
 - **Tags.** audit, manifest, chain, standard-model, consolidation, process, weinberg-angle, mass-gap, methods
@@ -2654,7 +2659,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** process, derivative, analysis, cauchy, epsilon-delta, P4, RealProcess, no-limit
 - **Notes.** STATUS header says 16 Qed; actual Qed. count = 17 (header UNDERcounts by 1). 0 Admitted, 0 own axioms. Most substantive of the five: deriv_process_converges is a real Q epsilon-delta proof.
 
-**Lemmas (20):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
@@ -2676,6 +2681,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `deriv_scale_process` | Theorem | правило скаляра (c*f)'=c*f' на процессах |
 | `deriv_product_process` | Theorem | правило произведения (f*g)'=f'g+fg' на процессах |
 | `derivative_is_process_construction` | Theorem | ★ E/R/R: производная -> существует Коши-процесс, эквивалентный const_process L |
+| `deriv_process_rate` | Theorem |  |
 | `deriv_convergence_rate` | Definition | скорость сходимости := 1/2 (декоративная константа) |
 | `deriv_rate_valid` | Lemma | 0 < 1/2 < 1 (валидность скорости) |
 
@@ -2948,7 +2954,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Assembles the chain 'A=exists → L4 sufficient-reason → δS=0 → Regge equations = discrete Einstein', upgrading Phase-19 inequality bounds to Phase-19.5 equalities; proves the vacuum solution (total deficit = 0 = flat = Rμν=0) and the matter/action structure, all by delegating to imported flat-lattice lemmas.
 - **Role.** Step-3 Phase-19.5 synthesis file (3 of 3). Heavy import surface: process.ProcessCore, ProcessRegge, ProcessL4Variational, ProcessReggeVariation, ProcessGaugeCategory, ProcessP3Metric/Dynamics/Gravity/Einstein/GravitySynthesis, ProcessBackReaction. Top-of-stack consolidator of the discrete-gravity sub-thread; every proof is `apply <imported lemma>`.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List; process.ProcessCore; process.ProcessRegge; process.ProcessL4Variational; process.ProcessReggeVariation; process.ProcessGaugeCategory; process.ProcessP3Metric; process.ProcessP3Dynamics; process.ProcessP3Gravity; process.ProcessP3Einstein; process.ProcessP3GravitySynthesis; process.ProcessBackReaction
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List; ToS: process.ProcessCore; ToS: process.ProcessRegge; ToS: process.ProcessL4Variational; ToS: process.ProcessReggeVariation; ToS: process.ProcessGaugeCategory; ToS: process.ProcessP3Metric; ToS: process.ProcessP3Dynamics; ToS: process.ProcessP3Gravity; ToS: process.ProcessP3Einstein; ToS: process.ProcessP3GravitySynthesis; ToS: process.ProcessBackReaction
 - **E/R/R.** _Elements:_ конкретные решёточные величины: total_deficit_sum K, uniform_regge_action K valences ℓ, regge_true_derivative — конечные ℚ на K-вершинной решётке (L1, P4). _Roles:_ L4 = роль «достаточного основания» (вариационный принцип); δS=0 = роль стационарности; Regge-уравнения = роль дискретного Эйнштейна; vacuum/matter = роли решений. _Rules:_ A→L4→δS/δℓ=0→Regge-уравнения=дискретный Эйнштейн; вакуум: total_deficit=0 ⟺ плоско ⟺ Rμν=0; материя: кривизна=производная материи. _P4:_ Всё на КОНЕЧНОЙ K-вершинной решётке над ℚ — дискретный Эйнштейн как P4-объект, не континуумный предел (континуум лишь цитируется). einstein_honest_assessment явно перечисляет ВХОДНОЕ (κ=8πG, неравномерные уравнения, лоренцева сигнатура, 3+1D) против ВЫВЕДЕННОГО (форма уравнения, вакуум-решение) — честная граница.
 - **Classical counterpart.** Regge calculus (discrete GR via deficit angles), the Regge equations ∂S/∂ℓ_e=0 as the discrete limit of Rμν−½gμνR=8πG Tμν, and the variational (least-action) route from a 'sufficient reason' principle to field equations are all classical (Regge 1961). NEW here is ONLY the framing 'L4 (sufficient reason) → variational → Regge = discrete Einstein' and the explicit DERIVED-vs-INPUT honesty ledger; the proofs reduce to imported flat-lattice facts.
 - **Tags.** process, physics, gravity, regge, discrete-einstein, variational, L4, honesty, P4, 1+1D
@@ -3829,7 +3835,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** EVT, process, cauchy, bridge, no-completed-sup, P4, new-framing
 - **Notes.** Header STATUS says 9 Qed; actual Qed. count = 9 (MATCHES, no drift). 0 Admitted, 0 own axioms (inherits classic via EVT_ERR). Bridge/re-expression file: core EVT work is in EVT_ERR.v.
 
-**Lemmas (10):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
@@ -3840,6 +3846,8 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `argmax_in_interval_process` | Lemma | argmax_process остаётся в [a,b] |
 | `process_EVT` | Theorem | EVT в типах ProcessCore: exists Cauchy sup_proc и максимизатор в [a,b] |
 | `evt_is_process_construction` | Theorem | EVT-паттерн: существует Cauchy sup-процесс |
+| `evt_lipschitz_rate` | Theorem |  |
+| `evt_step_halves_on_doubling` | Lemma |  |
 | `evt_convergence_rate` | Definition | скорость сходимости = 1/2 |
 | `evt_rate_valid` | Lemma | 0 < 1/2 < 1 |
 | `evt_p4_interpretation` | Theorem | ★ P4-чтение: const_process q всегда Cauchy (супремум = сам процесс) |
@@ -4494,7 +4502,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Grand catalogue file restating ~15 machine-checked rational numbers (mass gap 289/384, sin^2 theta_W=3/13, W/Z 10/13, RG fixed point 4, Hawking 7/880, beta_0 49/88, ...) and ~13 derivation links, all as `exact`-reexported theorems, capped by status conjunctions.
 - **Role.** Phase-43 capstone (File 1). Imports ~26 process/ + gauge/ modules (ProcessCore, ProcessFourPrinciples, SpectralGapCorrect, ProcessWeinbergAngle, ProcessRGFlow, ProcessStringTension, ProcessBlackHole, ProcessAnomalyCancel, ...). Adds NO new mathematics — a one-stop status board for the whole project.
 - **Counts.** Qed 46 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; ToS: process.ProcessCore; ToS: process.ProcessFourPrinciples; ToS: gauge.SpectralGapCorrect; ToS: process.ProcessWeinbergAngle; ToS: process.ProcessRGFlow; ToS: process.ProcessStringTension; ToS: process.ProcessBlackHole; ToS: process.ProcessAnomalyCancel; ToS: ~18 more process.* modules
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: process.ProcessCore; ToS: process.ProcessFourPrinciples; ToS: process.ProcessERRSymmetry; ToS: process.ProcessERRDerived; ToS: process.ProcessERRFermion; ToS: process.ProcessPauliExclusion; ToS: process.ProcessNonAbelianERR; ToS: gauge.SpectralGapCorrect; ToS: process.ProcessWeinbergAngle; ToS: process.ProcessRGFlow; ToS: process.ProcessStringTension; ToS: process.ProcessDerivedVsConsistent; ToS: process.ProcessSynthesisStrengthened; ToS: process.ProcessDimensionSelect; ToS: process.ProcessCPViolation; ToS: process.ProcessBlackHole; ToS: process.ProcessDimTransmutation; ToS: process.ProcessHiggsPotentialERR; ToS: process.ProcessFermionLoop; ToS: process.ProcessSimplex4D; ToS: process.ProcessVacuumEnergy; ToS: process.ProcessAsymptoticFreedom; ToS: process.ProcessAnomaly; ToS: process.ProcessAnomalyCancel; ToS: process.ProcessChainVerified; ToS: process.ProcessPhysicalSigma
 - **E/R/R.** _Elements:_ каждое вычисленное рациональное число (289/384, 3/13, 10/13, 7/880, 49/88, ...); каждый шаг деривации. _Roles:_ каталог = полная запись; оценка = честный счёт (count_forced/natural/chosen); каждая теорема ссылается на доказанный Qed. _Rules:_ каждое число — точное Q-равенство (exact или vm_compute); цепочка деривации = конъюнкция доказанных звеньев; классификация силы вывода 4/5/3. _P4:_ всё над Q, без аксиомы бесконечности и выбора; axiom_summary заявляет зависимость только от classic (L3). P4-родно: каждое число — конечный рациональный объект, ни одной завершённой бесконечности; 'статус при 10000 Qed' = снимок процесса формализации.
 - **Classical counterpart.** Нет единого классического аналога — это мета-каталог результатов проекта. Отдельные числа отражают: sin^2 theta_W (PDG ~0.231, тут 3/13~0.2308), m_W/m_Z, бета-функцию КХД (Гросс-Вильчек-Политцер), энтропию Бекенштейна-Хокинга, конфайнмент. ОТЛИЧИЕ: всё точные Q-рациональные значения, собранные в статус-теоремы; новизны содержания нет (чистая консолидация upstream).
 - **Tags.** capstone, status-board, catalogue, synthesis, standard-model, rational-numbers, honesty-flag
@@ -4840,7 +4848,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Formalizes the four ToS principles as Props (P1_formalized..P4_formalized), proves each holds by delegating to imported P1_holds/P2_holds/L1_lt_L2/const_process witnesses, then gathers them into one conjunction four_principles_complete and a grand_synthesis; also enumerates 12 concrete process-instance constructors and ties P3/P4 to the CIC universe tower and inductive types.
 - **Role.** Capstone/consolidation node of the process layer. Imports the categorical core (SystemCategory, LevelFunctors, LevelAdjunction, ERR_Categorical) and the process core (ProcessCore, ProcessArithmetic, ProcessBounds, ProcessCategory, ProcessAdjunction, ProcessWholeness, ProcessLimitColimit) and re-exports them as one statement. Pure aggregation: it proves nothing new — every clause is `exact <imported>`.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa Classical List; ToS: TheoryOfSystems_Core_ERR, UniversePolymorphism, SystemMorphism, SystemCategory, LevelFunctors, LevelAdjunction, ERR_Categorical; ToS: process.ProcessCore/ProcessArithmetic/ProcessBounds/ProcessCategory/ProcessAdjunction/ProcessWholeness/ProcessLimitColimit
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, Classical, List; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: SystemMorphism; ToS: SystemCategory; ToS: LevelFunctors; ToS: LevelAdjunction; ToS: ERR_Categorical; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: process.ProcessBounds; ToS: process.ProcessCategory; ToS: process.ProcessAdjunction; ToS: process.ProcessWholeness; ToS: process.ProcessLimitColimit; ToS: CauchyProcessBridge
 - **E/R/R.** _Elements:_ уровни L1/L2/L3, системы System L, конкретные процессы const_process 0, и 12-конструкторный перечень ProcessInstance (арифметика, произведение, эквалайзер, ряд, производная, интеграл, ODE, мера, спектр…). _Roles:_ P1=целостность (эмерджентность на каждом уровне), P2=дополнительность (сопряжение Embed⊣Forget), P3=иерархия (строгий L1≪L2≪L3), P4=процесс (nat→Q, Коши); каждый принцип — роль-структура над ядром. _Rules:_ L5: правила = сами законы P1–P4; иерархия иррефлексивна/транзитивна (level_lt_irrefl, L1_lt_L3); сопряжение даёт forget∘embed=Id; процессы замкнуты относительно суммы/произведения (Коши-сохранение). _P4:_ P4 здесь не выводится, а ДЕКЛАРИРУЕТСЯ как один из четырёх: «всё есть процесс nat→Q» свидетельствуется const_process 0 и алгеброй процессов — потенциальная развёртка, не завершённая бесконечность; 12 инстансов = конечный перечень шаблонов финитной актуальности, NoDup проверяется.
 - **Classical counterpart.** There is no single classical theorem here — the file restates the project's OWN four principles (P1 wholeness / P2 Embed⊣Forget adjunction / P3 strict universe hierarchy Set:Type0:Type1 / P4 nat→Q process) and assembles them. The only genuinely classical analogues are the categorical adjunction (standard Mac Lane), the strict CIC universe tower, and that nat is the canonical inductive type; NEW is only the bundling of all four as one 'crown-jewel' conjunction plus the named CIC↔Pi correspondences. No new mathematics.
 - **Tags.** four-principles, synthesis, capstone, P1, P2, P3, P4, adjunction, CIC, process, plumbing
@@ -4940,13 +4948,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Recasts the FTC under P4 as a family of finite Riemann-sum approximations to ∫f' linking derivative and integral processes; proves the integral of a constant derivative telescopes exactly to c·(b−a) (error process ≡0), and that the discrete integral is linear, scalar-homogeneous and interval-splittable. The general FTC error→0 is left as commentary.
 - **Role.** Bridge node connecting differentiation and integration processes. Imports the process pair (ProcessDerivative, ProcessIntegral) plus the analysis layer (Differentiation, MeanValueTheorem, RiemannIntegration) and rests its real work on integral_process_const/add/scale and deriv_process_cauchy from those files. Leaf-ish: delegates rather than being reused widely.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; ToS: process.ProcessCore/ProcessArithmetic/ProcessDerivative/ProcessIntegral; ToS: Differentiation, MeanValueTheorem, RiemannIntegration
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, Morphisms; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: process.ProcessDerivative; ToS: process.ProcessIntegral; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration
 - **E/R/R.** _Elements:_ сеточные суммы Римана integral_process f' a b n (конечные приближения к ∫f'), значения f(b)−f(a) над Q. _Roles:_ FTC как мост-роль, связывающий процесс производной и процесс интеграла; ftc_error_process = роль-невязка, отслеживающая близость RS(f') к f(b)−f(a). _Rules:_ L5: оценка ошибки ftc_grid из RiemannIntegration.v; линейность/масштаб/разбиение интеграла (integral_process_add/scale); для постоянной производной невязка телескопируется в 0. _P4:_ FTC не как одно тождество, а как ПРОЦЕСС приближений: на каждой стадии n RS(f',n+1) ≈ f(b)−f(a), ошибка убывает — потенциальная развёртка, бесконечный предел не нужен. НО сходимость (ошибка→0) лишь в комментарии; точное равенство достигнуто только для тривиального постоянного случая.
 - **Classical counterpart.** The Fundamental Theorem of Calculus ∫_a^b f'(x)dx = f(b)−f(a). Classically an exact equality (with a limit). Here it is re-cast as a PROCESS CONNECTION: a family of Riemann-sum approximations (integral_process) with an error process, plus linearity/scaling/splitting of the discrete integral. The actual FTC convergence (error→0) is NOT proved — only stated in comments — and the exact equality is only obtained for the trivial constant-derivative case where it telescopes.
 - **Tags.** calculus, ftc, process, new-framing, riemann-sum, duality, honest-gap
 - **Notes.** STATUS header says 8 Qed, actual count is 9 (extra Lemma in file). 0 own axioms/Admitted.
 
-**Lemmas (12):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
@@ -4961,7 +4969,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `ftc_convergence_rate` | Definition | скорость 1/2 (паттерн сходимости) |
 | `ftc_rate_valid` | Lemma | 0 < 1/2 < 1 (lra) |
 | `ftc_is_process_construction` | Theorem | ★ существует невязка-процесс err_proc n == integral_process f' a b n − (f b − f a) для любых f,f' |
+| `ftc_error_level_bound` | Theorem |  |
 | `derivative_integral_duality` | Theorem | производная (deriv_process Коши) и интеграл (integral_process) дуальны под P4 (часть — dummy-свидетель) |
+| `ftc_process_converges` | Theorem |  |
+| `ftc_integral_process_Cauchy` | Corollary |  |
+| `ftc_error_process_vanishes` | Corollary |  |
+| `integral_process_const_exact` | Lemma |  |
+| `ftc_error_const_exact` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -5019,7 +5033,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Bundles functional analysis under P4: proves a bounded-eigenvalue diagonal operator keeps an L²-element's partial norm bounded (diag_preserves_L2), bounds inner products via Cauchy–Schwarz, exhibits a positive spectral gap for separated eigenvalues, and restates norm/operator/spectrum/gap each as a Cauchy process — capped by the thesis that nine analysis constructions (IVT/EVT/BW/HB/diagonal/PMG/Picard/Lebesgue/spectral) are one process pattern over Q.
 - **Role.** Consolidation/thesis node of the process functional-analysis sub-stack. Imports the FA process tower (ProcessFiniteDim, ProcessL2, ProcessOperatorFA, ProcessSpectral) plus ProcessCore/Bounds/Arithmetic; the unified theorems mostly re-export their results (L2_norm_cauchy, operator_is_process, spectral_is_process, spectral_gap_cauchy). The one substantial own proof is diag_preserves_L2.
 - **Counts.** Qed 12 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; ToS: process.ProcessCore/ProcessBounds/ProcessArithmetic/ProcessFiniteDim/ProcessL2/ProcessOperatorFA/ProcessSpectral
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: process.ProcessCore; ToS: process.ProcessBounds; ToS: process.ProcessArithmetic; ToS: process.ProcessFiniteDim; ToS: process.ProcessL2; ToS: process.ProcessOperatorFA; ToS: process.ProcessSpectral
 - **E/R/R.** _Elements:_ элементы L² как процессы Q^n (in_L2 f B = ограниченные частичные суммы норм-квадратов); диагональные операторы; собственные значения eigenvals k. _Roles:_ оператор = процесс n×n; спектр = процесс множеств собственных значений; спектральная щель = процесс; норма = процесс; девять конструкций = инстансы одной роли «процесс→предел». _Rules:_ L5: ограниченность собственных значений ⟹ сохранение L² (диагональный случай); неравенство Коши–Шварца ограничивает скалярное произведение; разделённые собственные значения дают положительную щель. _P4:_ функциональный анализ без бесконечномерных пространств и завершённых спектров: всё конечно на каждом уровне n, всё над Q; девять инстансов = конечный перечень шаблонов «процесс над Q сходится к классическому объекту» — потенциальная развёртка, не актуальная бесконечность; тезис P4 заявлен (5 файлов, ~100 Qed).
 - **Classical counterpart.** Functional analysis on L² / bounded operators / spectral theory: that a bounded multiplication (diagonal) operator preserves L², the Cauchy–Schwarz inequality, the spectral gap of a self-adjoint operator. Classically these live on infinite-dimensional completed Hilbert spaces with completed spectra. Here every object is a PROCESS of finite Q^n data (in_L2 = bounded partial norm-squared sums, eigenvalue_process, spectral_gap_process), no infinite-dimensional space and no completed spectrum; the file consolidates these into a 'nine instances of one construction' P4 thesis.
 - **Tags.** functional-analysis, L2, spectral, process, new-framing, cauchy-schwarz, diagonal-operator, P4-thesis, re-export
@@ -5122,7 +5136,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Phase G8 — финальный синтез-фасад: переэкспортирует семь готовых connection-сводок (G1..G7: RG-rigor, континуальная щель, Millennium-YM, OS1-3, глобальная щель, точный спектр, SU(2)-детали) и доказывает две скрепляющие теоремы — счётную заглушку и реальную цепочку положительности щели.
 - **Role.** Капстоун-фасад gauge↔process. Импортирует семь Process*Connection файлов (RGRigor, ContinuumGap, Millennium, OS123, GlobalGap, ExactSpectrum, SU2Detail). Сам ничего нового не доказывает по существу; служит единой точкой входа ('83+ модулей доступны из process/').
 - **Counts.** Qed 2 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; process.ProcessCore; process.ProcessRGRigorConnection; process.ProcessContinuumGapConnection; process.ProcessMillenniumConnection; process.ProcessOS123Connection; process.ProcessGlobalGapConnection; process.ProcessExactSpectrumConnection; process.ProcessSU2DetailConnection
+- **Imports.** Stdlib: QArith, Lia; ToS: process.ProcessCore; ToS: process.ProcessRGRigorConnection; ToS: process.ProcessContinuumGapConnection; ToS: process.ProcessMillenniumConnection; ToS: process.ProcessOS123Connection; ToS: process.ProcessGlobalGapConnection; ToS: process.ProcessExactSpectrumConnection; ToS: process.ProcessSU2DetailConnection
 - **E/R/R.** _Elements:_ семь connection-сводок g1_summary..g7_summary (каждая = переэкспорт *_complete из своего файла); конкретные rg_gap 1/2 и su2_mass_gap β. _Roles:_ каждая gK_summary — роль-указатель на отдельный кластер доказательств; gauge_fully_connected — роль-'печать связности'; gauge_mass_gap_chain — роль-агрегатор положительности щели. _Rules:_ связность = одновременная доступность всех семи сводок из одного файла; цепочка щели = конъюнкция rg_gap_positive_1/2 и su2_mass_gap_positive для всех β∈(0,8). _P4:_ финитный фасад: единый файл агрегирует конечный список уже-доказанных кластеров; 'связность' выражена счётной заглушкой (83>0), а не самой структурой — Element-сторона (перечисление), не содержательная теорема.
 - **Classical counterpart.** Нет классического математического аналога самого файла — это инфраструктурный фасад (re-export hub) над решёточной калибровочной теорией и реконструкцией Остервальдера-Шрадера. Содержательные результаты, на которые он указывает (Banach fixed point для RG, OS-аксиомы, положительность щели), живут в импортируемых файлах, а не здесь.
 - **Tags.** infrastructure, facade, re-export, gauge, mass-gap, over-branding, honesty-flag
@@ -6745,7 +6759,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Casts position as geometry (total edge length) and momentum as gauge (sum of |link|), and defines uncertainty_product G := intrinsic_defect G, the information lost in the round trip geometry->gauge->geometry (all edges collapse to 1/2). Proves the defect is >=0, =0 on empty geometry, and >0 (=1/2) for the unit single-edge geometry, then interprets this as 'Dx*Dp>=hbar/2 with hbar = lattice constant'.
 - **Role.** Phase-44 capstone of the complementarity (P2) thread. Depends on the whole process geometry/gauge adjunction stack: ProcessCore, ProcessBounds, ProcessGeomCategory, ProcessGaugeCategory, ProcessGeomGaugeFunctor, ProcessGGAdjProcess, ProcessUniversalAdjunction, ProcessIntrinsicDefect. Mostly a thin re-labelling/interpretation layer over ProcessIntrinsicDefect; a leaf.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Qabs List; process.ProcessCore; process.ProcessBounds; process.ProcessGeomCategory; process.ProcessGaugeCategory; process.ProcessGeomGaugeFunctor; process.ProcessGGAdjProcess; process.ProcessUniversalAdjunction; process.ProcessIntrinsicDefect
+- **Imports.** Stdlib: QArith, QArith_base, Qabs, Lqa, List; ToS: process.ProcessCore; ToS: process.ProcessBounds; ToS: process.ProcessGeomCategory; ToS: process.ProcessGaugeCategory; ToS: process.ProcessGeomGaugeFunctor; ToS: process.ProcessGGAdjProcess; ToS: process.ProcessUniversalAdjunction; ToS: process.ProcessIntrinsicDefect
 - **E/R/R.** _Elements:_ рациональные длины рёбер (геометрия) и \|link\| (калибровка); конкретная единичная геометрия (L1+P4). _Roles:_ position_info = роль-позиция (геометрия); momentum_info = роль-импульс (калибровка); P2-комплементарность = роль-несовместность; intrinsic_defect = роль-потеря информации в круговом обходе. _Rules:_ L5: круговой обход G->F(G)->G(F(G)) сжимает все рёбра к 1/2 (fundamental_compression); defect = \|len(G)-len(round_trip G)\|; defect>=0; defect>0 для нетривиальной. _P4:_ ОДНА арена (геометрия) несёт обе комплементарные проекции; невосстановимость при обходе = минимальный дефект 1/2 = роль-предел совместного знания; точное одновременное знание позиции и импульса = категориальная невозможность (P2), а не предел измерения.
 - **Classical counterpart.** Heisenberg's uncertainty principle Dx*Dp>=hbar/2 (classically: positivity of a variance / Cauchy-Schwarz on non-commuting operators). Here it is NOT that theorem: it is the round-trip information defect of the geometry<->gauge adjunction (intrinsic_defect G = \|len(G)-len(round_trip G)\|) on a Q-lattice, with the defect 1/2 a structural constant of THAT particular functor pair, not a derived hbar/2.
 - **Tags.** heisenberg, uncertainty, adjunction-defect, P2, complementarity, geometry-gauge, new-framing, overclaim-flag
@@ -7350,7 +7364,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** analysis, integration, riemann-sum, RealProcess, process-ontology, no-R, P4, new-framing
 - **Notes.** Header STATUS says '11 Qed'; actual Qed = 12 (header undercounts by 1). admitted = 0, own axioms = 0. The core Riemann-sum algebra (riemann_sum_const/add/scale/monotone/nonneg, walk_point) is reused from RiemannIntegration.v; this file contributes the process wrapper + the vanishing-step Archimedean lemma.
 
-**Lemmas (15):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
@@ -7364,11 +7378,15 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `integral_process_scale` | Lemma | интеграл(c*f)=c*интеграл(f) поточечно |
 | `integral_step_vanishes` | Lemma | ★ для всякого delta>0 найдётся N с step<delta (сетка мельчает) |
 | `riemann_sum_nonneg_step` | Lemma | неотрицательность RS при неотриц. f на сетке |
+| `integral_step_halves_on_doubling` | Lemma |  |
+| `integral_step_eventually_small` | Lemma |  |
 | `integral_convergence_rate` | Definition | скорость сходимости 1/2 (E/R/R-аннотация) |
 | `integral_rate_valid` | Lemma | 0 < 1/2 < 1 (валидность скорости) |
 | `integral_is_process_construction` | Theorem | ★ интеграл существует как процесс с proc n = RS-стадией |
 | `integral_linearity_process` | Theorem | ★ линейность процесса: интеграл(c*f+g)=c*интеграл(f)+интеграл(g) |
 | `integral_monotone` | Lemma | f<=g на сетке => интеграл(f)<=интеграл(g) |
+| `integral_process_abs_bound` | Lemma |  |
+| `integral_process_global_bound` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -7448,7 +7466,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** IVT, bisection, cauchy, process-real, epsilon, P4, process, bridge
 - **Notes.** STATUS header says 13 Qed — matches actual 13 Qed. 0 own axioms (inherits classic transitively via IVT_ERR). 7 of 13 lemmas are pure definition-compatibility shims (cauchy/interval/equiv).
 
-**Lemmas (14):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
@@ -7466,6 +7484,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `ivt_is_process_construction` | Theorem | IVT совпадает с унифицированным паттерном процесса (= process_IVT) |
 | `ivt_convergence_rate` | Definition | скорость сходимости := 1/2 |
 | `ivt_rate_valid` | Lemma | 0 < 1/2 < 1 (скорость допустима) |
+| `ivt_rate_is_width_ratio` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -8730,13 +8749,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Pure plumbing file that imports 13 gauge/ Yang-Mills modules and re-binds 42 of their theorems under '_connected' aliases, ending with one trivial synthesis lemma (13>0). No new mathematics; it only wires the YM-completeness modules into the process framework's namespace.
 - **Role.** Infrastructure / namespace bridge from gauge/ (YM mass gap, OS axioms, proof-closure, wall-breach) into process/. Depends on the whole YM-completeness stack; nothing of substance reuses it (only the trivial millennium_fully_connected and the count constant).
 - **Counts.** Qed 0 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: QArith; process.ProcessCore; gauge.YMLevel4Complete; gauge.YMLevel5Complete; gauge.ProofClosure; gauge.MillenniumSynthesis; gauge.YangMillsProcess; gauge.YangMillsCorrected/Complete/Final/Sealed; gauge.YMWallBreach; gauge.WallTheorem; gauge.WallBreachSynthesis; gauge.YM3DComplete
+- **Imports.** Stdlib: QArith; ToS: process.ProcessCore; ToS: gauge.YMLevel4Complete; ToS: gauge.YMLevel5Complete; ToS: gauge.ProofClosure; ToS: gauge.MillenniumSynthesis; ToS: gauge.YangMillsProcess; ToS: gauge.YangMillsCorrected; ToS: gauge.YangMillsComplete; ToS: gauge.YangMillsFinal; ToS: gauge.YangMillsSealed; ToS: gauge.YMWallBreach; ToS: gauge.WallTheorem; ToS: gauge.WallBreachSynthesis; ToS: gauge.YM3DComplete
 - **E/R/R.** _Elements:_ имена-алиасы '_connected' — каждый указывает на уже доказанную теорему gauge-модуля; собственного содержания нет. _Roles:_ файл играет роль моста/реэкспорта: переносит gauge-теоремы (щель масс, OS-аксиомы, закрытие зазоров) в пространство имён process. _Rules:_ правило одно — Definition X_connected := Module.X; финальная лемма лишь констатирует 13>0 (число связанных модулей). _P4:_ P4-нагрузки нет: это сантехника пространства имён; ‘процессность’ только декларируется в комментариях, ни одного нового nat->Q объекта или конечно-актуального построения файл не вводит.
 - **Classical counterpart.** The Clay Yang-Mills mass-gap problem and the Osterwalder-Schrader axioms are the classical referents; this file proves nothing about them. It is a re-export shim: every '_connected' name is a Definition aliasing a theorem already proved in the gauge/ modules.
 - **Tags.** process, gauge-bridge, yang-mills, mass-gap, re-export, infrastructure, over-branding
 - **Notes.** Нет STATUS-заголовка с заявленным Qed. Фактически: 1 Qed (millennium_fully_connected = 13>0), 0 Admitted, 0 собственных axiom/parameter. 42 Definition-алиаса + 1 Theorem + 1 счётная Definition (g3_theorem_count:=35) — 44 деклараций; число 35 в константе не совпадает с числом алиасов (~40). 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `g3_theorem_count := 35` убрано — число не равнялось числу доказанных утверждений файла (0); на его месте комментарий.
 
-**Lemmas (42):**
+**Lemmas (44):**
 
 | name | kind | role |
 |---|---|---|
@@ -8772,6 +8791,8 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `yang_mills_mass_gap_connected` | Definition | алиас yang_mills_mass_gap |
 | `yang_mills_complete_summary_connected` | Definition | алиас yang_mills_complete_summary |
 | `yang_mills_complete_connected` | Definition | алиас yang_mills_complete |
+| `ym_lattice_os_bundle_connected` | Definition |  |
+| `ym_lattice_os_summary_connected` | Definition |  |
 | `yang_mills_SEALED_connected` | Definition | алиас yang_mills_SEALED |
 | `sealed_summary_connected` | Definition | алиас sealed_summary |
 | `yang_mills_wall_breach_connected` | Definition | алиас yang_mills_wall_breach |
@@ -9017,13 +9038,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Builds the decimal truncation process nine_raw n = 1 − 1/10^(n+1), proves every finite truncation is STRICTLY < 1 (Element level), yet the process names the SAME point as the constant 1 (role level: nine_raw ~~ const_process 1), and concludes 0.999… is a Cauchy real — dissolving 'the 0.999…<1 paradox' as a level confusion.
 - **Role.** Foundation pair file F-11 in the process cluster. Imports process.ProcessCore (RealProcess, ~~, is_Cauchy, const_process, q_archimedean) and process.ProcessArithmetic. Leaf demonstration of the process-equivalence machinery; sibling of the log2-as-process / BaseExpansion 'returns ⟺ rational' family. Axiom-free (verified by Print Assumptions).
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; process.ProcessCore; process.ProcessArithmetic
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: CauchyReal; ToS: CauchyProcessBridge
 - **E/R/R.** _Elements:_ процессы nine_raw (0,9; 0,99; …) и const_process 1 — РАЗНЫЕ носители; рациональные усечёнки 1−1/10^(n+1) на каждом шаге; ten_pow n = 10^n. _Roles:_ «значение 0,999…» и «единица как точка» = одна роль «приближаемое значение», занятая двумя разными процессами; ~~ = равенство по роли (одна точка). _Rules:_ process_equiv (~~): два процесса именуют одну точку ⟺ ∀ε>0 хвост ошибки < ε; правило записи усечёнки: n-я = 1−1/10^(n+1). _P4:_ ЯДРО: «0,999…» — НЕ завершённый десятичный объект (актуальная бесконечность), а ПРОЦЕСС порождения усечёнок (потенциальная nat→Q); «=1» — НЕ лейбницево тождество (nine_raw 0=0,9 ≠ 1), а равенство КАК ТОЧЕК. Парадокс «<1» = смешение уровня Элементов (поэлементно строго <1, ВЕРНО) с уровнем Роли (одна точка).
 - **Classical counterpart.** The classical identity 0.999… = 1 (limit of the geometric series Σ 9/10^k), and the construction of reals as equivalence classes of Cauchy sequences. Here the SAME fact is re-cast in the process / Element-vs-role-limit ontology: 0.999… is NOT a completed decimal object but the truncation PROCESS nine_raw n = 1−1/10^(n+1); '=1' is point-equality of processes (~~), explicitly NOT Leibniz equality (the processes differ at every finite stage). The convergence proof is the standard ε-Archimedean argument.
 - **Tags.** process-physics, real-as-process, point-equality, paradox-dissolution, 0.999, new-framing, P4, axiom-free
 - **Notes.** STATUS-заголовок: '6 Qed'; фактических Qed=6. Дрейфа нет. Собственных axioms/Parameter нет (0); 0 Admitted; файл явно axiom-free (Print Assumptions nine_equiv_one в конце).
 
-**Lemmas (9):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
@@ -9036,6 +9057,10 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `nine_equiv_one` | Theorem | ★★ Role-уровень: nine_raw ~~ const_process 1 (одна точка) — ядро файла |
 | `nine_raw_is_Cauchy` | Theorem | 0,999… — коши-реал (делит точку с 1, через equiv_cauchy_l) |
 | `nine_raw_0` | Example | вычислительная проверка: nine_raw 0 == 9/10 (reflexivity) |
+| `nine_process` | Definition |  |
+| `one_process` | Definition |  |
+| `nine_process_lt_one_stagewise` | Lemma |  |
+| `nine_process_equiv_one` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -10820,7 +10845,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** process, physics, general-relativity, post-newtonian, regge, precession, concrete
 - **Notes.** No STATUS header. Actual 4 Qed. Trailing marker `pn_count := 7` overstates (claims 7, file has 4 Qed / 7 named decls incl. 3 Definitions) -- counted ACTUAL 4. 0 Admitted, 0 local axioms.
 
-**Lemmas (7):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
@@ -10831,6 +10856,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `V_1pn_at_20` | Lemma | конкретное значение V_1pn_correction = -(1#16) |
 | `V_1pn_negative` | Lemma | 1PN-поправка < 0 (глубже потенциал -> теснее орбиты) |
 | `post_newtonian` | Theorem | ★ свод: разложение V_eff верно И 1PN-член отрицателен |
+| `pn_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -10855,7 +10881,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** process, physics, general-relativity, precession, regge, mercury, pi-rational, concrete
 - **Notes.** Actual 6 Qed (no STATUS header). Trailing marker `precession_count := 7` overstates (file has 6 Qed / 7 named decls incl. 1 Definition) -- counted ACTUAL 6. Mercury 0.04% comparison and factor-3 claim live in comments only, not lemmas. 0 Admitted, 0 local axioms.
 
-**Lemmas (7):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
@@ -10866,6 +10892,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `precession_pos` | Lemma | прецессия > 0 (на r=100ell) |
 | `precession_decreasing` | Lemma | delta_phi(100) > delta_phi(1000): убывает с расстоянием |
 | `precession_verified` | Theorem | ★ свод трёх точных значений 22/7, 33/35, 33/350 |
+| `precession_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -10884,7 +10911,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Connects the frequency process f(N)=k/N (a nat->Q process) to the Born rule P=|psi|^2 over Q[i]. Proves convergence basics (uniqueness of limit), frequency bounded in [0,1], a concrete 2-state Q[i] system (3/5, 4i/5) with norms 9/25, 16/25 summing to 1, and packages the 'derivation' as P=|psi|^2 forced by L3+P4+Q[i]+additivity.
 - **Role.** Application leaf bridging the frequency/Born machinery: imports ProcessCore, ProcessBounds, ProcessGaussianQ (Qi, qi_norm2, qi_add, ...), ProcessBornRule (frequency_process, count_true, norm2_additive_orthogonal, frequency_process_cauchy). Consumer, not a hub; the load-bearing lemmas it cites all live upstream.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Qabs List; process.ProcessCore; process.ProcessBounds; process.ProcessGaussianQ; process.ProcessBornRule
+- **Imports.** Stdlib: QArith, QArith_base, Qabs, Lqa, Lia, PeanoNat, List; ToS: process.ProcessCore; ToS: process.ProcessBounds; ToS: process.ProcessGaussianQ; ToS: process.ProcessBornRule
 - **E/R/R.** _Elements:_ конкретные Q[i]-состояния (3/5, 4i/5); частоты count_true s N / N как Q; outcome-последовательности bool. _Roles:_ frequency_process — роль-наблюдаемая вероятность (процесс, не предел); qi_norm2 = роль-мера (\|psi\|^2); converges_to = роль-сходимость к мишени Борна. _Rules:_ P = \|psi\|^2; аддитивность для ортогональных qi_norm2(z+w)==qi_norm2 z+qi_norm2 w; частота в [0,1]; сходимость единственна (Qabs(l1-l2)<=0). _P4:_ под P4 вероятность ЕСТЬ сам частотный процесс f(N)=k/N в Q, а не его предел (который может не существовать в Q); правило Борна задаёт мишень, к которой процесс приближается — Element-приближения против role-limit-предела.
 - **Classical counterpart.** The Born rule P = \|psi\|^2 (Born 1926, postulate; Gleason 1957 derivation from non-contextuality + dim>=3) and the frequentist interpretation of probability (relative frequency k/N -> P as N->infty, law of large numbers). NEW framing: states live in Q[i] (not a general Hilbert space), frequency is an explicit nat->Q process (not an actual limit), and \|psi\|^2 is singled out via additivity-for-orthogonal over Q[i]; explicitly contrasted with Gleason in-file. No new theorem -- the additivity facts are imported from ProcessBornRule.
 - **Tags.** process, physics, quantum-mechanics, born-rule, probability, frequentist, Q[i], gleason, framing, P4
@@ -10939,7 +10966,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** process, physics, P4, planck-length, energy-gap, entropy, harmonic, toy-model
 - **Notes.** Actual 10 Qed = STATUS header (no drift). 0 Admitted, 0 local axioms. Trailing marker `v1_theorem_count := 10` consistent. Note over-branding: 'physical predictions' are postulated/elementary toy rationals, not derivations.
 
-**Lemmas (14):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
@@ -10957,6 +10984,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `harmonic_5` | Lemma | H_5 == 137#60 (vm_compute) |
 | `harmonic_10_pos` | Lemma | 0 < H_10 |
 | `process_physics_summary` | Theorem | ★ свод: l_min_sq в (0,1), щель убывает, H_10 > 0 |
+| `v1_theorem_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -10981,12 +11009,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** process, projective-limit, P4, inverse-limit, cauchy, stub, bridge
 - **Notes.** Actual 2 Qed (no STATUS header), marker `projective_count := 2` consistent. 0 Admitted, 0 local axioms. The two theorems are identical statements (both proj_elem_eq x x via proj_elem_eq_refl); the RealProcess<->ProjElem correspondence is only commentary, not formalized.
 
-**Lemmas (2):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
 | `p4_projective_refl` | Theorem | proj_elem_eq x x (рефлексивность, exact proj_elem_eq_refl) |
 | `projective_foundation` | Theorem | то же утверждение под вторым именем (proj_elem_eq x x) |
+| `projective_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -12996,11 +13025,11 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Консолидирующий файл Фазы 58: собирает результаты Фаз 55-57 — SU(3) над 3x3-матрицами Q (Tr(I)=3, det(I)=1, 8 генераторов, цикличность следа), Вильсон-Дирак детерминант (det_2=m(m+2), det_wilson_4(1)=15, киральный предел det=0), эксп.значения (σ=11/20, угол Вайнберга, ξ·σ=1) и 'True cleanup'. Кульминационные теоремы заявляют всю цепочку 'от A=exists до квантовой гравитации, ~10500 Qed'.
 - **Role.** Синтез-узел Шага 12 (Фаза 58), самый широкий агрегатор группы. Импортирует ~21 модуль (ProcessSU3Matrix, ProcessFermionDet, gauge.ProcessMassGap, ProcessFourPrinciples, ...). Каждая лемма = exact/split импортированных фактов. Терминальный — наверх не переиспользуется.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa Classical List; process.ProcessCore; process.ProcessFourPrinciples; process.ProcessSU3Matrix; process.ProcessSU3Gauge; process.ProcessWilsonDirac; process.ProcessFermionDet; process.ProcessPhysicalSigma; process.ProcessRGTrajectory; process.ProcessCorrelationLength; gauge.ProcessMassGap; process.ProcessGeomGaugeFunctor; ... (+10 process-модулей)
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, Classical, List; ToS: process.ProcessCore; ToS: process.ProcessFourPrinciples; ToS: process.ProcessSU3Matrix; ToS: process.ProcessSU3Gauge; ToS: process.ProcessWilsonDirac; ToS: process.ProcessFermionDet; ToS: process.ProcessPhysicalSigma; ToS: process.ProcessRGTrajectory; ToS: process.ProcessCorrelationLength; ToS: process.ProcessGGAdjSynthesis; ToS: process.ProcessEmergencePhysics; ToS: process.ProcessPhysicsSynthesis; ToS: process.ProcessGrandUnification; ToS: gauge.ProcessMassGap; ToS: process.ProcessGeomGaugeFunctor; ToS: process.ProcessNonAbelianERR; ToS: process.ProcessGGAdjProcess; ToS: process.ProcessGeomCategory; ToS: process.ProcessGaugeCategory; ToS: process.ProcessQuantization
 - **E/R/R.** _Elements:_ SU(3)-матрицы 3x3 над Q (mat_id_3); коэффициенты детерминанта Вильсона-Дирака; рациональные эксп.значения (11/20, 3/8, ξ·σ=1). _Roles:_ роль файла = финальная сводка Шагов 11-12; матрицы/детерминанты/числа — роли 'проверенный результат фазы'. _Rules:_ склейка конъюнкциями + exact: Tr(I_3)=3 /\ det=1 /\ 8 генераторов; det_2(m)=m(m+2); P1-P4 formalized /\ adj_defect=0 /\ has_process_mass_gap. _P4:_ Element-сторона: все матричные следы/детерминанты и эксп.числа — конечные рациональные вычисления (vm/ring). Граница: заголовочные заявления ('квантовая гравитация', 'mass gap') опираются на su2_gap_process — КОНКРЕТНУЮ малую решётку, НЕ континуумную теорему; финитная актуальность тут именно в том, что 'mass gap' = положительность одного рационального числа на малой решётке, а не решение Millennium-задачи.
 - **Classical counterpart.** SU(3) как группа 3x3-матриц (8 генераторов = dim su(3) = 3^2-1), цикличность следа, действие Вильсона на плакетке, детерминант оператора Вильсона-Дирака с фермионным удвоением (det=0 при m=0 и m=-2), струнное натяжение и угол Вайнберга — всё стандартная решёточная калибровочная теория и КТП. НОВО лишь точные рациональные вычисления над Q и E/R/R-рамка. Ключевой honesty-якорь: 'mass gap' проекта = положительность щели на КОНКРЕТНОЙ малой решётке (а не континуумная Yang-Mills Millennium-теорема), 'квантовая гравитация' = нулевой дефект адъюнкции на пустой геометрии.
 - **Tags.** synthesis, aggregator, su3, wilson-dirac, mass-gap, over-branded, exposition, capstone
-- **Notes.** header says ~20 Qed, actual 14 (заметное расхождение). 0 Admitted (строка 277 '0 Admitted' — комментарий-баннер, не Admitted.), 0 собственных Axiom/Parameter (строка 278 'One axiom: classic' — комментарий). Импортирует Classical. Кульминационные комментарии (строки 242-279) — таблица предсказаний + проценты 'полноты' + лозунг 'от A=exists' — обрамление, подлежащее флагу по брифу кластера.
+- **Notes.** header says ~20 Qed, actual 14 (заметное расхождение). 0 Admitted (строка 277 '0 Admitted' — комментарий-баннер, не Admitted.), 0 собственных Axiom/Parameter (строка 278 'One axiom: classic' — комментарий). Импортирует Classical. Кульминационные комментарии (строки 242-279) — таблица предсказаний + проценты 'полноты' + лозунг 'от A=exists' — обрамление, подлежащее флагу по брифу кластера. Imports note (hand-written, moved from the imports field 2026-12-23): ... (+10 process-модулей).
 
 **Lemmas (13):**
 
@@ -14210,7 +14239,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** path-connected, interpolation, lipschitz, archimedean, cauchy, process, Q-topology, P4
 - **Notes.** STATUS-заголовок: «20 Qed» — фактический счёт Qed = 16 (drift). 0 Admitted, 0 собственных axioms/parameters (комментарий заголовка честно: «AXIOMS: none»). Самостоятельный файл — импортирует только ProcessCore и ProcessArithmetic.
 
-**Lemmas (20):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
@@ -14234,6 +14263,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `process_path_in_interval` | Lemma | процесс-путь остаётся в [a,b] при a≤b |
 | `archimedean_witness` | Lemma | ★ Архимедов свидетель: D/(k+1)<eps при k≥N (через Qceiling) |
 | `process_path_cauchy` | Lemma | ★ процесс-путь есть Cauchy (сходится к b) через свидетеля + неравенство треугольника |
+| `any_set_path_connected` | Lemma |  |
+| `LipPathIn` | Definition |  |
+| `is_lip_path_connected` | Definition |  |
+| `interval_lip_path_connected` | Theorem |  |
+| `lip_no_jump` | Lemma |  |
+| `two_points_not_lip_path_connected` | Theorem |  |
+| `process_path_converges` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -14308,7 +14344,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** topology, open-set, hausdorff, ball-cover, over-Q, process, P4, new-framing
 - **Notes.** Header STATUS says 20 Qed; actual Qed. count = 14 (the other 6 of the ~20 named declarations are Definitions/an OpenProcess type, not proofs). 0 axioms (header correct: 'AXIOMS: none').
 
-**Lemmas (21):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
@@ -14333,6 +14369,8 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `OpenProcess` | Definition | открытый процесс: nat -> QBallCover (последовательность конечных покрытий) |
 | `is_refining` | Definition | процесс уточняющий: больше покрытия на высших уровнях |
 | `p4_cover_finite` | Lemma | ★ P4-диагностика: каждое покрытие = nil или cons (конечная конструкторная структура списка) |
+| `cover_frame_bounded` | Lemma |  |
+| `refining_monotone` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -14482,7 +14520,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Computes the intrinsic adjunction defect (= uncertainty product) of single-edge lattice geometries as |l-1/2|: zero at l=1/2, growing for l>1/2, strictly positive away from 1/2; identifies hbar/2 with the minimum defect (hbar=1 in lattice units), proves the bound holds at EVERY resolution K (process view), and frames the commutator as the linearized defect.
 - **Role.** Heisenberg/uncertainty layer of the process-geometry/gauge adjunction stack (Phase 44). Imports the full adjunction tower: ProcessGeomCategory/GaugeCategory/GeomGaugeFunctor/UniversalAdjunction/IntrinsicDefect/Heisenberg (single_edge_geom, uncertainty_product, intrinsic_defect_nonneg, h_bar_lattice, heisenberg_bound/concrete). Leaf consolidation file.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Qabs List; process.ProcessCore; process.ProcessBounds; process.ProcessGeomCategory; process.ProcessGaugeCategory; process.ProcessGeomGaugeFunctor; process.ProcessUniversalAdjunction; process.ProcessIntrinsicDefect; process.ProcessHeisenberg
+- **Imports.** Stdlib: QArith, QArith_base, Qabs, Lqa, List; ToS: process.ProcessCore; ToS: process.ProcessBounds; ToS: process.ProcessGeomCategory; ToS: process.ProcessGaugeCategory; ToS: process.ProcessGeomGaugeFunctor; ToS: process.ProcessUniversalAdjunction; ToS: process.ProcessIntrinsicDefect; ToS: process.ProcessHeisenberg
 - **E/R/R.** _Elements:_ рациональные длины рёбер l; геометрии single_edge_geom l; разрешения K (nat); семейства геометрий nat->QGeometry. _Roles:_ uncertainty_product = роль-дефект сопряжения (Dx·Dp); h_bar_lattice=1/2 = роль-минимум; коммутатор [x,p] = роль-линеаризация дефекта; uncertainty_process = роль-процесс по K. _Rules:_ дефект = \|l-1/2\|; минимум 0 при l=1/2; растёт при l>1/2; hbar=2·defect_min; Dx·Dp>=hbar/2 на каждом K; коммутатор = производная дефекта в минимуме. _P4:_ неопределённость держится НА КАЖДОМ масштабе K, а не только в пределе (heisenberg_at_every_scale) — актуально-конечная граница на каждом уровне процесса, а не предельное свойство R.
 - **Classical counterpart.** Принцип неопределённости Гейзенберга Dx·Dp>=hbar/2, выводимый из коммутатора [x,p]=ihbar (Робертсон–Шрёдингер). Здесь — переинтерпретация: нижняя граница = дефект сопряжённой пары (категорная adjunction unit/counit) = \|l-1/2\|, минимизируемый при l=1/2, с hbar=2·defect_min; новизна онтологическая (граница на каждом масштабе процесса, коммутатор как линеаризация дефекта), а доказанные тела — рациональные тождества над Q, не новая физика.
 - **Tags.** heisenberg, uncertainty, adjunction-defect, hbar, per-scale, over-Q, P4, P2, new-framing, interpretation-over-proof
@@ -14577,19 +14615,23 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** unification, convergence-rate, P4, process, bisection, trisection, classification
 - **Notes.** Заголовок STATUS (строка 6) говорит 12 Qed — совпадает с фактом (12). ВНУТРЕННИЙ комментарий строки 21 ошибочно говорит «15 Qed» — расхождение шапки-комментария, факт 12. Собственных Axiom/Parameter нет (classic наследуется через обёртки).
 
-**Lemmas (16):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
 | `rates` | Definition | список четырёх ставок [ivt; evt; bw; diagonal] |
 | `all_rates_valid` | Lemma | каждая ставка из rates лежит в (0,1) |
 | `ivt_bw_same_rate` | Lemma | ivt_rate == bw_rate (обе бисекционные) |
+| `ivt_bw_same_stage_ratio` | Lemma |  |
 | `evt_bw_same_rate` | Lemma | evt_rate == bw_rate |
 | `diagonal_rate_smaller` | Lemma | 1/3 < 1/2 (трисекция сходится быстрее бисекции) |
 | `ProcessPattern` | Inductive | пять паттернов-теорем: PP_IVT/EVT/BW/HB/Diagonal |
 | `is_infinite_pattern` | Definition | булев флаг: всё кроме PP_HB бесконечно |
+| `is_geometric_pattern` | Definition |  |
+| `geometric_patterns_are_infinite` | Lemma |  |
 | `five_patterns` | Lemma | длина списка паттернов = 5 (reflexivity) |
 | `pattern_rate` | Definition | ставка для каждого паттерна (HB ↦ 0) |
+| `geometric_patterns_have_valid_rate` | Lemma |  |
 | `infinite_patterns_have_valid_rate` | Lemma | всякий бесконечный паттерн имеет rate в (0,1) |
 | `hb_is_finite` | Lemma | is_infinite_pattern PP_HB = false |
 | `only_hb_is_finite` | Lemma | HB — ЕДИНСТВЕННЫЙ конечный паттерн |
@@ -14755,7 +14797,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Computes the β=1, M=2 plaquette three independent ways — Wilson Bessel ratio I1/I0=217/486, cosine-action Taylor 1−cos≈331/720, strong-coupling string tension σ=3/4 — over ℚ by vm_compute, exhibiting lattice-action universality numerically.
 - **Role.** Small numeric cross-check / demonstration file. Imports gauge.CosineAction, gauge.StrongCoupling, process.ProcessPlaquette(+Curve); reuses plaquette_b1_M2 and string_tension. Leaf node, not a hub.
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia Lqa; process.ProcessCore; SeriesConvergence; PowerSeries; gauge.CosineAction; gauge.StrongCoupling; process.ProcessPlaquette; process.ProcessPlaquetteCurve
+- **Imports.** Stdlib: QArith, QArith_base, Lia, Lqa; ToS: process.ProcessCore; ToS: SeriesConvergence; ToS: PowerSeries; ToS: gauge.CosineAction; ToS: gauge.StrongCoupling; ToS: process.ProcessPlaquette; ToS: process.ProcessPlaquetteCurve
 - **E/R/R.** _Elements:_ конкретные рациональные значения действий при β=1, M=2: 217/486, 331/720, 3/4; индекс порядка Тейлора (L1+P4). _Roles:_ три действия (Wilson/cosine/strong-coupling) = три роли-наблюдателя ОДНОЙ плакетной энергии; β = роль-связь. _Rules:_ L5: каждое правило-действие даёт своё рациональное значение; универсальность = совпадение в континуальном пределе (здесь лишь численно при фикс. β). _P4:_ все три суммы КОНЕЧНЫ (усечённый Тейлор / частичные Бессель-суммы) ⟹ Element-вычислимы; универсальность как ПРЕДЕЛ при β→∞ — role-limit, в файле не берётся (только точка β=1).
 - **Classical counterpart.** Lattice-gauge UNIVERSALITY (Wilson 1974; Wilson vs heat-kernel/cosine actions flow to the same continuum theory) and the strong-coupling string-tension expansion σ≈3/(4β). NEW here is ONLY: doing all three actions in exact ℚ at one (β,M) point and noting the ~3% spread — the actual continuum-limit agreement is NOT proved (no β→∞ limit; the three values differ).
 - **Tags.** gauge, lattice, universality, plaquette, strong-coupling, cosine-action, numeric, P4
@@ -15136,7 +15178,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Формализует закон P1 («система больше суммы частей») как существование незабываемой системы на уровне LS L, чью структуру нельзя спустить на L. Вводит has_emergence, бинарную меру emergence_degree (0/1) и wholeness_process (nat->Q-семейство мер).
 - **Role.** Импортирует ProcessCore/ProcessArithmetic/ProcessAdjunction и категорный слой LevelFunctors/LevelAdjunction (witness_L_system, is_forgettable, embed_obj). Прикладной лист процессной категории: переводит P1_obstructs_total_forget в меру и в RealProcess; ниже по дереву не переиспользуется как хаб.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa Classical FunctionalExtensionality; ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism SystemCategory LevelFunctors LevelAdjunction; ToS: process.ProcessCore process.ProcessArithmetic process.ProcessAdjunction
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, Classical; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: SystemMorphism; ToS: SystemCategory; ToS: LevelFunctors; ToS: LevelAdjunction; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: process.ProcessAdjunction
 - **E/R/R.** _Elements:_ системы T на уровне LS L; конкретный свидетель witness_L_system L; вложенные системы embed_obj. _Roles:_ has_emergence (незабываемость) = роль-обструкция; emergence_degree ∈ {0,1} = бинарная роль-мера; уровень-свидетель crit_level_witness = роль-координата. _Rules:_ P1 = ~ is_forgettable; асимметрия unit(всегда iso)/counit(только для забываемых); wholeness_process n = inject_Z(emergence_degree (family n)). _P4:_ GAP = свидетель сидит НА уровне L, не ниже: эмерджентная структура актуальна на LS L и не имеет аналога-Element ниже. Незабываемость = role-limit (нельзя реифицировать спуском), забыть его = потребовать L<<L, запрещённое иррефлексивностью level_lt.
 - **Classical counterpart.** Категориальная формулировка эмерджентности: сопряжение Embed ⊣ Forget на категории систем НЕ есть эквивалентность (counit не изоморфизм). Классический аналог — любая неэквивалентная пара сопряжённых функторов (свободный/забывающий) и понятие «больше суммы частей» из теории сложных систем. НОВО здесь только привязка к закону P1 ToS и к уровню-свидетелю иерархии Level (crit_level_witness = L), а не к содержательной теореме.
 - **Tags.** P1, adjunction, emergence, process, P4, new-framing, category
@@ -15365,7 +15407,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** A consolidation shell that imports the gauge/* Yang-Mills development and re-states it as four parts: 7/7 Clay requirements, 9/9 closed proof gaps, Level-4 exact RG/eigenvalues, and a physical-interpretation block fixing the gap value matrix_mass_gap 1 1 0 == 289/384 > 0.
 - **Role.** Top-of-stack aggregator. Imports ~15 gauge/* modules (YMLevel5/4Complete, ExactMassGap, LatticeOS1-3, ReflectionPositivity, WightmanReconstruction, ContinuumGap, ...) plus process.ProcessCore; every theorem is `exact <imported-lemma>`. Terminal in the process cluster (nothing imports it) — it is the YM headline page, not a dependency.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; process.ProcessCore; gauge.YMLevel5Complete; gauge.YMLevel4Complete; gauge.YM3DComplete; gauge.ExactMassGap; gauge.LatticeOS1_Analyticity; gauge.LatticeOS2_Regularity; gauge.LatticeOS3_Covariance; gauge.ReflectionPositivity; gauge.WightmanReconstruction; gauge.ContinuumGap; gauge.CharacterTransfer
+- **Imports.** Stdlib: QArith, QArith_base, Lia, Lqa; ToS: process.ProcessCore; ToS: gauge.YMLevel5Complete; ToS: gauge.YMLevel4Complete; ToS: gauge.YM3DComplete; ToS: gauge.ProofClosure; ToS: gauge.TransferMatrixProof; ToS: gauge.ExactMassGap; ToS: gauge.LatticeOS1_Analyticity; ToS: gauge.LatticeOS2_Regularity; ToS: gauge.LatticeOS3_Covariance; ToS: gauge.ReflectionPositivity; ToS: gauge.GapRatio; ToS: gauge.LatticeCorrelations; ToS: gauge.WightmanReconstruction; ToS: gauge.CharacterTransfer; ToS: gauge.ContinuumGap
 - **E/R/R.** _Elements:_ конкретные Q-числа щели: matrix_mass_gap 1 1 0 = 289/384, matrix_mass_gap 1 2 0 = 1/24; собственные значения трансфер-матрицы transfer_eigenvalue; физическая энергия physical_energy. _Roles:_ теоремы-обёртки несут роль 'требование Клэя' / 'закрытая дыра'; gap_ratio / rg_ratio_step — роль RG-сжатия; файл целиком играет роль капстоуна-витрины. _Rules:_ каждое утверждение = exact <импортированная лемма>; правило-цепочка в комментарии A=exists -> L1-L5 -> SU(2) -> трансфер T -> Бессель t_j -> щель t0-t1=289/384 -> OS -> Wightman. _P4:_ под P4 'решётка ЕСТЬ физика' -> континуумная проблема растворяется; но это и есть честная цена: доказана РЕШЁТОЧНАЯ теория (конечная актуальность узлов), а не континуумный YM — гиперкуб != SO(4) признаётся в самом файле.
 - **Classical counterpart.** The Clay Yang-Mills existence-and-mass-gap problem (Jaffe-Witten) and the Osterwalder-Schrader -> Wightman reconstruction theorem. Here NOTHING new is proved: the file is a pure re-export shell that bundles already-proved gauge/* lattice results (matrix_mass_gap = 289/384, OS1-3, Wightman) into one '7/7 Clay + 9/9 gaps' headline. The decisive difference from the real Clay problem is stated in the file's own caveat: OS1-3 are STRUCTURAL on the lattice, hypercubic != SO(4), so this is the LATTICE theory, not continuum YM.
 - **Tags.** yang-mills, mass-gap, re-export, capstone, lattice, over-branding, clay, P4
@@ -15551,7 +15593,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** zeta, apery, partial-sums, rational, P4-process, convergence, methods, vm_compute
 - **Notes.** STATUS-заголовок: '10 Qed' — совпадает с фактическим 10 (дрейфа нет). 0 собственных аксиом. v1_theorem_count=10 согласуется. Параллель к ProcessZetaComputation (#1028, s=2).
 
-**Lemmas (12):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
@@ -15567,6 +15609,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `zeta_s4_lt_s3` | Lemma | zeta_5(4) < zeta_5(3) |
 | `error_s3_bound` | Lemma | 13/10 - zeta_5(3) < 1/5 (грубая оценка ошибки s=3) |
 | `zeta_values_summary` | Theorem | ★ сводка: 1<zeta_5_3<2, 1<zeta_5_4<2, zeta_5_4<zeta_5_3 |
+| `v1_theorem_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -15585,7 +15628,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Support-size functional on rational signals of length 2^k, discrete Hausdorff-Young and restricted Cauchy-Schwarz bounds, exact Donoho-Stark product/sum uncertainty inequalities, and sharpness on Dirac delta and constant DC signals for all k.
 - **Role.** Completes the harmonic-analysis core of Part VII.2/VII.5 and provides the formal anchor cited in Part XVII.7. Builds on ProcessWalsh.v and ProcessL2.v.
 - **Counts.** Qed 30 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; ToS: SeriesConvergence process.ProcessCore process.ProcessL2 process.ProcessWalsh
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, Bool, PeanoNat; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: process.ProcessMCT; ToS: process.ProcessFubiniGeneral; ToS: process.ProcessL2CauchySchwarz; ToS: process.ProcessCompactSpectral; ToS: process.ProcessSelfAdjointSpectral; ToS: process.ProcessL2BesselGeneral; ToS: process.ProcessPositionMomentum; ToS: process.ProcessWalshHadamard; ToS: process.ProcessFourierON
 - **E/R/R.** _Elements:_ конечные рациональные сигналы f : nat -> Q на диадической сетке 0..2^k-1, булев индикатор ненулевого отсчёта q_nonzero_b и счётчик носителя support_count. _Roles:_ носитель во времени и носитель по секвентности Уолша как сопряжённые ресурсы локализации; дельта-импульс и константа DC как экстремальные состояния. _Rules:_ равенство Парсеваля sum(Hf)^2 = 2^k sum f^2; квадратичная оценка Коши-Шварца (sum\|g\|)^2 <= \|supp g\| * sum g^2; поточечная граница \|(Hf)_w\| <= sum\|f\|. _P4:_ принцип неопределённости полностью конечен и конструктивен (Element-сторона на каждой диадической стадии 2^k, 0 аксиом) без привлечения трансцендентных exp/pi.
 - **Classical counterpart.** Donoho-Stark discrete uncertainty principle (1989) for DFT / unitary Hadamard matrices. Classical Fourier proofs use C, roots of unity e^(2pi i jk/N), and square roots for L2 norms; HERE proved purely over Q in squared/support form using +-1 Walsh signs.
 - **Tags.** harmonic-analysis, walsh-hadamard, uncertainty, compressed-sensing, 0-axioms
@@ -15647,7 +15690,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Common M*N grid-refinement estimates over Q establishing Riemann integrability of all uniformly continuous functions, sharp Lipschitz convergence rate, genuine interval additivity for rational subdivisions, Fundamental Theorem of Calculus Part 1, and the continuous 2D Fubini Theorem.
 - **Role.** Closes named open problem F-1 of Part V and upgrades Chapters V.5, V.6, V.7 to full constructive calculus theorems (0 axioms).
 - **Counts.** Qed 40 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; ToS: SeriesConvergence RiemannIntegration process.ProcessCore process.ProcessIntegral process.ProcessFubini
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, ZArith, Lia, Lqa, PeanoNat; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: process.ProcessDerivative; ToS: process.ProcessIntegral; ToS: process.ProcessMCT; ToS: process.ProcessFubiniGeneral; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration
 - **E/R/R.** _Elements:_ равномерные разбиения отрезка [a,b] на n частей, двумерные прямоугольные сетки m*n и конечные суммы Римана над Q. _Roles:_ модуль равномерной непрерывности delta(eps) как вычислимый свидетель интегрируемости; общее измельчение M*N как синхронизатор двух процессов. _Rules:_ блочное разбиение суммы q_sum_blocks; коммутативность конечных двойных сумм q_sum_swap; соизмеримость рациональных подотрезков. _P4:_ интеграл и повторные интегралы остаются процессами nat -> Q; равенство Фубини и производная верхнего предела доказаны как процессная эквивалентность без завершённой меры Лебега.
 - **Classical counterpart.** Cauchy/Riemann integrability of continuous functions on compact [a,b], FTC Part 1, and Fubini theorem on rectangles. Classical ZFC derives continuity -> uniform continuity via Heine-Borel (false on Q!) and general Fubini via Lebesgue L1 completion; HERE explicit uniform continuity ucont_on + synchronized M*N rational grids give all three for 0 axioms.
 - **Tags.** calculus, riemann, FTC, fubini, F-1, P4, 0-axioms
@@ -15726,7 +15769,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Concatenation and reversal of Lipschitz paths over Q, explicit quadratic path 2t^2 tunneling across x=1 via irrationality of sqrt(2), global Lipschitz path-connectedness of ([0,2] cap Q)\{1}, obstruction by positive-width rational gaps, and sealing of point punctures in CauchySeq.
 - **Role.** Provides a striking constructive topological diagnostic in Chapter V.2 separating Q-stage geometry from Cauchy role-limits.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; ToS: CauchyReal Irrationality IVT_ERR process.ProcessCore process.ProcessConnectedness
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, ZArith, Lia, Lqa; ToS: analysis.Sqrt2Irrational; ToS: CauchyReal; ToS: IVT_ERR; ToS: IVT_CauchyReal; ToS: process.ProcessCore; ToS: process.ProcessTopConnected
 - **E/R/R.** _Elements:_ рациональные липшицевы пути gamma : Q -> Q, проколотое множество ([0,2] cap Q)\{1} и интервальные щели (u,v). _Roles:_ иррациональная дыра 1/sqrt(2) как канал туннелирования над Q; пополнение Коши CauchySeq как запечатывающий role-limit. _Rules:_ склейка и обращение липшицевых путей; неразрешимость 2t^2 == 1 в Q (no_rational_sqrt2); конструктивная ТПЗ ivt_cauchy_real. _P4:_ наглядно разделяет три уровня: конечный шаг < рациональная траектория (пропускающая точечный прокол) < процессный континуум Коши (запечатывающий прокол).
 - **Classical counterpart.** Over completed R in ZFC, [0,2]\{1} is disconnected into two components by IVT, while Q in the subspace topology is totally disconnected. HERE for Lipschitz paths over Q, a point puncture does NOT disconnect [0,2] cap Q (quadratic tunneling through sqrt(2)/2!), whereas interval gaps do, and Cauchy completion restores classical disconnection.
 - **Tags.** topology, connectedness, tunneling, irrationality, IVT, P4, 0-axioms
@@ -15775,7 +15818,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Elimination of classic from bin_to_real_is_Cauchy, double binary representation of 1/2, Brouwerian impossibility of an extensional inverse into unsigned {0,1}^N, and constructive 0-axiom two-way signed-binary representation over {-1,0,+1}^N on [-1,1] and [0,1].
 - **Role.** Closes named open problem F-19 of Part IV.5 and removes the unnecessary L3 dependency noted in technical-debt item T-3.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; ToS: CauchyReal ProcessTypes process.ProcessCore process.ProcessArithmetic process.ProcessBinReal
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, PeanoNat; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: ProcessTypes; ToS: process.ProcessBinReal
 - **E/R/R.** _Elements:_ беззнаковые потоки BinProcess : nat -> bool, знаковые цифры SDigit in {SD_Neg, SD_Zero, SD_Pos} и частичные диадические суммы sdigit_partial. _Roles:_ диадическая середина 1/2 как точка склейки беззнаковых кодов; нулевая цифра SD_Zero как буфер перекрытия подотрезков. _Rules:_ жадный рациональный выбор знаковой цифры с порогом +-1/(2*2^(n+1)); оценка геометрического хвоста \|R_n - S_n\| <= 1/2^n. _P4:_ каждый префикс знакового потока вычисляется по конечному диадическому приближению R(n+2) за 0 аксиом без подглядывания в бесконечный хвост.
 - **Classical counterpart.** In classical ZFC, every x in [0,1] has a binary expansion in {0,1}^N by trisecting/bisecting with Excluded Middle (classic) at dyadic rationals 1/2 = 0.1000... = 0.0111... Constructively (Brouwer, Wiedmer, Avizienis), unsigned {0,1}^N has no continuous/extensional section, whereas signed digits {-1,0,+1}^N give an exact constructive isomorphism.
 - **Tags.** continuum, signed-binary, brouwer, F-19, T-3, 0-axioms
@@ -15930,7 +15973,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Constructive geometric tail bounds and Mertens convolution on Gaussian-rational plane Q2 = Q * Q lifting classic from PowerSeries.v and ExpFunctionalEquation.v, proving expt_process s ~~ exp_series s for all s in Q, explicit Euler harmonic oscillator convergence to (cos_series, -sin_series), and exact circle/probability/energy conservation with O(1/N^4) squared-L2 (O(1/N^2) amplitude) closeness for the Cayley-Crank-Nicolson Schrodinger propagator.
 - **Role.** Flagship P1.2 cross-part unification bridging Part IV (power series), Part VI.6 (quantum Cayley-Schrodinger evolution), and Part VIII.5 (ODE exponential ladder and harmonic oscillator).
 - **Counts.** Qed 62 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa PeanoNat; ToS: SeriesConvergence PowerSeries CauchyProduct process.ProcessCore process.ProcessArithmetic process.ProcessMCT process.ProcessCompactSpectral process.ProcessSelfAdjointSpectral process.ProcessExpProcess process.ProcessODESystem process.ProcessSchrodingerEvolution process.ProcessEnergyConservation process.ProcessOperatorSpectrumEvolution
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, PeanoNat; ToS: SeriesConvergence; ToS: PowerSeries; ToS: CauchyProduct; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: process.ProcessMCT; ToS: process.ProcessCompactSpectral; ToS: process.ProcessSelfAdjointSpectral; ToS: process.ProcessExpProcess; ToS: process.ProcessODESystem; ToS: process.ProcessSchrodingerEvolution; ToS: process.ProcessOperatorSpectrumEvolution
 - **E/R/R.** _Elements:_ рациональные усечения рядов exp_series, cos_series, sin_series, лестница Эйлера expt_process и sho_euler, а также шаги вращения Кэли cayley_unit на парах Q2 = Q * Q. _Roles:_ Q2 как единое фазовое пространство вещественного роста (s,0) и квантово-колебательной фазы (0,t); лестница Эйлера и ряд Тейлора как два представления одного role-limit; шаг Кэли как точный рациональный хранитель окружности, нормы и энергии. _Rules:_ конструктивный потолок qceil_nat и геометрический хвост; безаксиомная оценка Мертенса на Q2; телескоп степеней и сжимаемость кубического полинома Тейлора \|T_3(h)\|^2 <= 1 при \|h\|<=1. _P4:_ ни e^s, ни cos t / sin t, ни континуальная группа Стоуна exp(-iHt) не вводятся как завершённые объекты над R или C; их совпадение, групповой закон и скорость O(1/N^2) доказаны как точные соотношения между конечными рациональными процессами за 0 аксиом.
 - **Classical counterpart.** Euler limit (1+z/N)^N = sum z^k/k!, Mertens Cauchy product theorem, and Crank-Nicolson / Cayley second-order unitary approximation to Stone group exp(-iHt). Classical ZFC uses completed R/C, MCT (classic), and spectral calculus; HERE unified constructively on Q^2 with 0 axioms.
 - **Tags.** exponential, cayley-transform, schrodinger, harmonic-oscillator, power-series, mertens, P4, 0-axioms
@@ -16372,7 +16415,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** harmonic-analysis, cyclotomic-polynomials, DFT, Cooley-Tukey-FFT, Stechkin-theorem, nonlinear-approximation, quantization, Gray-code, Walsh-Paley, P4, 0-axioms
 - **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
 
-**Lemmas (268):**
+**Lemmas (289):**
 
 | name | kind | role |
 |---|---|---|
@@ -16407,6 +16450,16 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `qp_rem` | Definition | Definition qp_rem |
 | `qp_egcd` | Definition | Definition qp_egcd |
 | `qp_divides` | Definition | Definition qp_divides |
+| `qf_eq_equiv` | Instance |  |
+| `qf_add_proper` | Instance |  |
+| `qf_mul_proper` | Instance |  |
+| `qf_opp_proper` | Instance |  |
+| `qp_eq_equiv` | Instance |  |
+| `qp_add_proper` | Instance |  |
+| `qp_mul_proper` | Instance |  |
+| `qp_opp_proper` | Instance |  |
+| `qp_sub_proper` | Instance |  |
+| `qp_scale_proper` | Instance |  |
 | `qp_sth` | Lemma | Lemma qp_sth |
 | `qp_ext` | Lemma | Lemma qp_ext |
 | `qp_rth` | Lemma | Lemma qp_rth |
@@ -16417,6 +16470,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `qp_len_le_iff` | Lemma | Lemma qp_len_le_iff |
 | `qp_mul_coeff_top` | Lemma | Lemma qp_mul_coeff_top |
 | `qp_divides_compat` | Lemma | Lemma qp_divides_compat |
+| `qp_divides_proper` | Instance |  |
 | `qp_divides_refl` | Lemma | Lemma qp_divides_refl |
 | `qp_divides_trans` | Lemma | Lemma qp_divides_trans |
 | `qp_divides_add` | Lemma | Lemma qp_divides_add |
@@ -16441,8 +16495,10 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `qp_deriv` | Definition | Definition qp_deriv |
 | `qp_coeff_deriv` | Lemma | Lemma qp_coeff_deriv |
 | `qp_deriv_compat` | Lemma | Lemma qp_deriv_compat |
+| `qp_deriv_proper` | Instance |  |
 | `qp_deriv_add` | Lemma | Lemma qp_deriv_add |
 | `qp_deriv_scale` | Lemma | Lemma qp_deriv_scale |
+| `qp_shift_proper` | Instance |  |
 | `qp_deriv_shift` | Lemma | Lemma qp_deriv_shift |
 | `qp_deriv_mul` | Lemma | Lemma qp_deriv_mul |
 | `qp_sq_div_imp_deriv` | Lemma | Lemma qp_sq_div_imp_deriv |
@@ -16470,6 +16526,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `qp_rev_poly` | Definition | Definition qp_rev_poly |
 | `qp_coeff_rev_poly` | Lemma | Lemma qp_coeff_rev_poly |
 | `qp_rev_poly_compat` | Lemma | Lemma qp_rev_poly_compat |
+| `qp_rev_poly_proper` | Instance |  |
 | `qp_rev_poly_add` | Lemma | Lemma qp_rev_poly_add |
 | `qp_rev_poly_monom` | Lemma | Lemma qp_rev_poly_monom |
 | `qp_rev_poly_monom_mul` | Lemma | Lemma qp_rev_poly_monom_mul |
@@ -16481,12 +16538,19 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `zeta` | Definition | Definition zeta |
 | `c_pow` | Fixpoint | Fixpoint c_pow |
 | `c_sum` | Fixpoint | Fixpoint c_sum |
+| `cyclo_eq_equiv` | Instance |  |
 | `qp_eq_implies_cyclo` | Lemma | Lemma qp_eq_implies_cyclo |
 | `cyclo_add_compat` | Lemma | Lemma cyclo_add_compat |
 | `cyclo_opp_compat` | Lemma | Lemma cyclo_opp_compat |
 | `cyclo_sub_compat` | Lemma | Lemma cyclo_sub_compat |
 | `cyclo_mul_compat` | Lemma | Lemma cyclo_mul_compat |
+| `cyclo_add_proper` | Instance |  |
+| `cyclo_opp_proper` | Instance |  |
+| `cyclo_sub_proper` | Instance |  |
+| `cyclo_mul_proper` | Instance |  |
 | `c_pow_compat` | Lemma | Lemma c_pow_compat |
+| `c_pow_proper` | Instance |  |
+| `c_pow_qp_proper` | Instance |  |
 | `c_pow_add` | Lemma | Lemma c_pow_add |
 | `c_pow_mul` | Lemma | Lemma c_pow_mul |
 | `zeta_pow_is_monom` | Lemma | Lemma zeta_pow_is_monom |
@@ -16665,59 +16729,91 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Unordered finite cover subadditivity, 0-or-(d-c) outer measure dichotomy, binary tree mass conservation, singular trees, WWKL, and leftmost-branch WKL without AC
 - **Role.** flagship-synthesis
 - **Counts.** Qed 100 / Admitted 0 / axioms 0
-- **Imports.** process.ProcessCore; process.ProcessArithmetic; process.ProcessMCT; ProcessTypes; process.ProcessBinReal; process.ProcessSignedBinary; process.ProcessRationalsNull; process.ProcessCantorMeasure; process.ProcessNullCovers; process.ProcessMeasureIntervals; analysis.LebesgueMeasure
+- **Imports.** Stdlib: QArith, Qring, Qfield, Qabs, Setoid, Morphisms, ZArith, PArith.Pnat, Lia, Lqa, List, Bool, PeanoNat; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: process.ProcessMCT; ToS: ProcessTypes; ToS: process.ProcessBinReal; ToS: process.ProcessSignedBinary; ToS: process.ProcessRationalsNull; ToS: process.ProcessCantorMeasure; ToS: process.ProcessNullCovers; ToS: process.ProcessMeasureIntervals; ToS: analysis.LebesgueMeasure
 - **E/R/R.** _Elements:_ рациональные сегменты [a, b], неупорядоченные конечные покрытия, счётные покрытия (lo, hi : nat -> Q), разрешимые двоичные деревья T : list bool -> bool, битовые потоки BinProcess и процессы Коши RealProcess. _Roles:_ total_len l как конечный бюджет покрытия; композиция Кантора comp_lo/comp_hi как самоподобный усилитель коротких покрытий; tree_measure T n как доля выжившей диадической массы; Measure_Fan_Neg, WWKL и WKL как точные калибры положительности меры; LeftmostPrefix как детерминированный L5-селектор самой левой ветви. _Rules:_ total_len l >= d - c для любого конечного покрытия (c, d) cap Q; самоподобное усиление границы r < 1 со скоростью r^m -> 0 и дихотомия ~ null_set <-> NonSingularCoverOn; точный баланс массы мёртвых и выживших вершин = 1 на 2^(<N); Measure_Fan_Neg <-> ~ null_set coded_segment, Ю–Симпсон WWKL <-> ~ null_set над EM/BinRep и L3 + UC_bool -> WKL -> ~ null_set без произвольного выбора. _P4:_ положительность меры отрезка — правило о конечных и стадийных покрытиях без завершённой сигма-алгебры P(R): в отличие от множеств Витали (требующих произвольного выбора из несчётных классов), на дереве 2^(<N) порядок 0 < 1 (L5) однозначно фиксирует каждый бит самой левой бесконечной ветви.
 - **Classical counterpart.** Positive outer Lebesgue measure m*([c, d]) = d - c > 0, Kreisel-Lacombe-Shoenfield / Zaslavsky / Kucera singular coverings in recursive analysis, Yu & Simpson's theorem (1990) equating positive measure with Weak Weak Konig's Lemma (WWKL_0), and choice-free proof of WKL in ZF via leftmost branch selection. Classical ZFC treatments take infima over the completed powerset of open covers and invoke Heine-Borel without separating WWKL from WKL or arbitrary choice from unique witness extraction; HERE all 100 theorems hold in 0 global axioms.
 - **Tags.** lebesgue-measure, null-set, singular-cover, weak-konig-lemma, wwkl, reverse-mathematics, choice-free, 0-axioms
 - **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis.
 
-**Lemmas (100):**
+**Lemmas (161):**
 
 | name | kind | role |
 |---|---|---|
+| `valid_segs` | Definition |  |
+| `covers_open_rationals` | Definition |  |
 | `total_len_nonneg` | Lemma |  |
 | `total_len_app` | Lemma |  |
+| `q_min` | Definition |  |
+| `q_max` | Definition |  |
 | `qmin_le_compat` | Lemma |  |
 | `qmax_le_compat` | Lemma |  |
 | `clamp_interval_props` | Lemma |  |
 | `split_piece_len_le` | Lemma |  |
+| `clip_left` | Definition |  |
+| `clip_right` | Definition |  |
 | `clip_left_valid` | Lemma |  |
 | `clip_right_valid` | Lemma |  |
 | `clip_left_right_len_sum` | Lemma |  |
 | `finite_cover_length_lower_bound` | Theorem |  |
+| `seq_intervals` | Definition |  |
 | `seq_intervals_valid` | Lemma |  |
 | `seq_intervals_total_len` | Lemma |  |
 | `prefix_cover_q_sum_lower_bound` | Corollary |  |
+| `segment_points` | Definition |  |
+| `HB_open` | Definition |  |
 | `hb_open_implies_segment_not_null` | Theorem |  |
+| `tri_num` | Fixpoint |  |
+| `nat_pair` | Definition |  |
+| `unpair_walk` | Fixpoint |  |
 | `nat_pair_unpair` | Lemma |  |
 | `tri_num_mono_strict` | Lemma |  |
 | `nat_pair_inj` | Lemma |  |
 | `unpair_nat_pair` | Lemma |  |
 | `unpair_coords_le` | Lemma |  |
+| `sum_list_Q` | Fixpoint |  |
 | `sum_list_Q_seq` | Lemma |  |
+| `remove_one_nat` | Fixpoint |  |
 | `remove_one_nat_in_sum` | Lemma |  |
 | `remove_one_nat_nodup_not_in` | Lemma |  |
 | `remove_one_nat_preserves_other` | Lemma |  |
 | `sum_list_Q_sublist_nonneg` | Lemma |  |
+| `box_pairs_codes` | Definition |  |
 | `in_box_pairs_codes` | Lemma |  |
 | `sum_list_Q_app` | Lemma |  |
 | `sum_box_pairs_product` | Lemma |  |
+| `affine_proc` | Definition |  |
+| `inv_affine_proc` | Definition |  |
 | `affine_proc_Cauchy` | Lemma |  |
 | `inv_affine_proc_Cauchy` | Lemma |  |
 | `affine_proc_in_closed` | Lemma |  |
 | `inv_affine_proc_in_01` | Lemma |  |
 | `proc_in_closed_clamp_01` | Lemma |  |
+| `comp_lo` | Definition |  |
+| `comp_hi` | Definition |  |
 | `compose_covers_segment_01` | Lemma |  |
+| `qpow` | Fixpoint |  |
 | `qpow_nonneg` | Lemma |  |
 | `bernoulli_pow_pos` | Lemma |  |
 | `qpow_tends_to_zero` | Lemma |  |
+| `iter_cov_lo` | Fixpoint |  |
+| `iter_cov_hi` | Fixpoint |  |
 | `unit_trivial_cover` | Lemma |  |
 | `short_cover_amplifies_to_null_01` | Theorem |  |
 | `null_set_segment_affine_iff` | Lemma |  |
+| `NonSingularCoverOn` | Definition |  |
 | `segment_not_null_iff_non_singular_cover` | Theorem |  |
+| `is_bin_tree` | Definition |  |
+| `stream_prefix` | Fixpoint |  |
 | `stream_prefix_length` | Lemma |  |
 | `stream_prefix_S_app` | Lemma |  |
+| `all_bitlists` | Fixpoint |  |
 | `in_all_bitlists_iff` | Lemma |  |
+| `tree_surviving` | Definition |  |
+| `tree_measure` | Definition |  |
+| `bits_lo` | Fixpoint |  |
+| `bits_hi` | Definition |  |
+| `sub_lo` | Definition |  |
+| `sub_hi` | Definition |  |
 | `bits_lo_bounds` | Lemma |  |
 | `bits_lo_app` | Lemma |  |
 | `two_pow_inv_eq_half_pow` | Lemma |  |
@@ -16725,33 +16821,56 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `bits_lo_stream_prefix` | Lemma |  |
 | `bin_to_real_in_subcell` | Lemma |  |
 | `dyadic_cells_cover_rationals` | Lemma |  |
+| `Qle_b` | Definition |  |
 | `Qle_b_iff` | Lemma |  |
+| `cell_in_single` | Definition |  |
+| `avoid_cover_tree` | Definition |  |
 | `avoid_cover_tree_is_bin_tree` | Lemma |  |
 | `surviving_cells_total_len` | Lemma |  |
 | `avoid_cover_tree_measure_lower_bound` | Theorem |  |
+| `layer_dead` | Definition |  |
+| `min_dead_words` | Fixpoint |  |
+| `dyadic_weight_sum` | Fixpoint |  |
 | `dyadic_weight_sum_app` | Lemma |  |
 | `tree_surviving_S` | Lemma |  |
 | `partition_children_weight` | Lemma |  |
 | `tree_dead_plus_surviving_eq_1` | Theorem |  |
+| `pos_to_bits` | Fixpoint |  |
+| `bits_to_pos` | Fixpoint |  |
 | `pos_to_bits_inv` | Lemma |  |
 | `bits_to_pos_inv` | Lemma |  |
 | `pos_to_bits_len_le` | Lemma |  |
+| `decode_bits` | Definition |  |
+| `encode_bits` | Definition |  |
 | `decode_encode_bits` | Lemma |  |
 | `encode_decode_bits` | Lemma |  |
 | `decode_bits_len_le` | Lemma |  |
+| `is_min_dead_b` | Definition |  |
 | `is_min_dead_in_words` | Lemma |  |
+| `first_dead_len` | Fixpoint |  |
 | `first_dead_len_spec` | Lemma |  |
+| `coded_segment` | Definition |  |
 | `coded_segment_in_segment` | Lemma |  |
 | `null_set_coded_affine_iff` | Lemma |  |
+| `is_dead_chain_b` | Fixpoint |  |
+| `dead_chain_lo` | Definition |  |
+| `dead_chain_hi` | Definition |  |
+| `dead_chains_upto` | Fixpoint |  |
 | `dead_chains_upto_weight` | Lemma |  |
 | `is_dead_chain_in_upto` | Lemma |  |
 | `is_dead_chain_concat` | Lemma |  |
 | `stream_prefix_add` | Lemma |  |
 | `stream_hit_dead_chain` | Lemma |  |
+| `remove_one_word` | Fixpoint |  |
 | `remove_one_word_sum` | Lemma |  |
 | `dyadic_weight_sum_nonneg` | Lemma |  |
 | `dyadic_weight_sublist_le` | Lemma |  |
 | `singular_tree_yields_null_coded_segment` | Theorem |  |
+| `inf_bin_tree` | Definition |  |
+| `WKL` | Definition |  |
+| `WWKL` | Definition |  |
+| `WWKL_contrapos` | Definition |  |
+| `Measure_Fan_Neg` | Definition |  |
 | `wkl_implies_wwkl` | Theorem |  |
 | `wwkl_implies_contrapos` | Theorem |  |
 | `contrapos_implies_measure_fan_neg` | Theorem |  |
@@ -16762,12 +16881,18 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `wwkl_implies_segment_not_null` | Corollary |  |
 | `wkl_implies_segment_not_null` | Corollary |  |
 | `wwkl_implies_closed_not_null` | Corollary |  |
+| `L3_statement` | Definition |  |
+| `UC_bool` | Definition |  |
+| `DD_statement` | Definition |  |
+| `BinRep` | Definition |  |
 | `dd_implies_uc_bool` | Lemma |  |
 | `em_wwkl_iff_coded_segment_not_null` | Theorem |  |
 | `bin_rep_segment_iff_measure_fan` | Theorem |  |
 | `em_bin_rep_wwkl_iff_segment_not_null` | Corollary |  |
+| `inf_subtree` | Definition |  |
 | `tree_prefix_multi` | Lemma |  |
 | `inf_subtree_pigeonhole` | Lemma |  |
+| `LeftmostPrefix` | Inductive |  |
 | `lp_length` | Lemma |  |
 | `lp_unique` | Lemma |  |
 | `lp_exists` | Lemma |  |
@@ -18837,22 +18962,29 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Classical counterpart.** Uniqueness of the mediating map into a product; a uniformly Cauchy double sequence has its diagonal as limit; limits in a pseudometric space are unique up to distance zero — all classical. NEW: nothing in analysis; the content is the exact condition under which the page thesis «the colimit of a chain is the process itself (the diagonal)» is a theorem, and a counterexample outside it.
 - **Tags.** process, limit, colimit, product, Cauchy, exposition
 
-**Lemmas (13):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
 | `Qabs_dist_triangle/Qabs_dist_sym` | Lemma | неравенство треугольника и симметрия для расстояния \|a - b\| |
+| `pair_process_eq` | Definition |  |
 | `pair_process_eq_refl/_sym/_trans` | Lemma | постадийное равенство процессов пар — отношение эквивалентности |
 | `pairing_unique/pairing_unique_leibniz/two_pairings_agree` | Theorem | ★ спаривание единственно: процесс пар с данными проекциями постадийно совпадает с process_product |
 | `product_universal_property` | Theorem | универсальное свойство произведения: существование и единственность |
 | `pairing_respects_equiv` | Theorem | спаривание уважает эквивалентность процессов в обеих компонентах |
+| `coherent_chain` | Definition |  |
+| `eventually_within` | Definition |  |
+| `chain_tends_to` | Definition |  |
 | `process_equiv_eventually` | Lemma | эквивалентность процессов — «в конце концов ближе любого eps» |
 | `coherent_diagonal_cauchy/coherent_members_near_diagonal/coherent_chain_tends_to_diagonal` | Theorem | диагональ согласованной цепи — процесс Коши; дальние члены близки к ней; цепь к ней стремится |
 | `chain_limit_unique/chain_limit_respects_equiv` | Theorem | предел любой цепи единствен с точностью до эквивалентности; эквивалентный пределу — предел |
 | `diagonal_is_the_limit/coherent_limit_is_cauchy` | Theorem | ★ пределы согласованной цепи — ровно процессы, эквивалентные диагонали; всякий предел — Коши |
-| `stage_chain_diagonal/stage_chain_coherent_iff_cauchy/stages_tend_to_process_iff_cauchy` | Theorem | ★ процесс есть предел цепи своих стадий ровно тогда, когда он Коши |
-| `spike_chain_off_diagonal/spike_chain_diagonal/spike_chain_tends_to_zero/spike_diagonal_not_zero/spike_chain_not_coherent/diagonal_not_limit_without_coherence` | Theorem | граница: цепь с пределом, диагональ которой пределом не является |
-| `step_chain_late/step_chain_early/step_chain_diagonal/step_chain_tends_to_diagonal/step_chain_not_coherent/coherence_sufficient_not_necessary` | Theorem | согласованность достаточна и не необходима |
+| `stage_chain` | Definition |  |
+| `stage_chain_diagonal/stage_chain_coherent_iff_cauchy/stages_tend_to_process_iff_cauchy` | Lemma/Theorem | ★ процесс есть предел цепи своих стадий ровно тогда, когда он Коши |
+| `spike_chain` | Definition |  |
+| `spike_chain_off_diagonal/spike_chain_diagonal/spike_chain_tends_to_zero/spike_diagonal_not_zero/spike_chain_not_coherent/diagonal_not_limit_without_coherence` | Lemma/Theorem | граница: цепь с пределом, диагональ которой пределом не является |
+| `step_chain` | Definition |  |
+| `step_chain_late/step_chain_early/step_chain_diagonal/step_chain_tends_to_diagonal/step_chain_not_coherent/coherence_sufficient_not_necessary` | Lemma/Theorem | согласованность достаточна и не необходима |
 | `process_chain_limit_synthesis` | Theorem | свод |
 
 **Key lemmas (deep):**

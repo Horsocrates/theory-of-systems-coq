@@ -8,7 +8,7 @@
     "topic": "Squared Dirac eigenvalue and fermion propagator on a graph, the massless zero mode, a massive gap, heavy doublers, chirality from L2, Dirac antisymmetry, and an N=4 spectrum check.",
     "role": "Leaf of the fermions (SM-from-graph) branch. Self-contained (QArith). SM-from-distinction is OVER-BRANDED. June 2026 rollback: 2 True-stubs (chirality_from_L2, dirac_antisymmetric) REMOVED — need spinor structure; replaced by GENERAL bounds eigenvalue_sq_nonneg / eigenvalue_gap_general (m^2 <= E^2 at ALL momenta) / propagator_positive.",
     "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "решёточный оператор Дирака; собственные значения; пропагатор.",
       "roles": "нулевая мода = безмассовый фермион (роль); киральность из L2.",
@@ -18,6 +18,9 @@
     "lemmas": [
       {"name": "dirac_eigenvalue_sq/fermion_propagator_sq/massless_zero_mode/massive_gap/doubler_heavy", "kind": "Definition/Theorem", "role": "★ спектр Дирака, нулевая мода, дублёры June 2026 rollback: 2 True-stubs (chirality_from_L2, dirac_antisymmetric) REMOVED — need spinor structure; replaced by GENERAL bounds eigenvalue_sq_nonneg / eigenvalue_gap_general (m^2 <= E^2 at ALL momenta) / propagator_positive."},
       {"name": "eigenvalue_k1_N4/propagator_value/eigenvalue_grows_with_k/_with_mass/chirality_from_L2", "kind": "Theorem", "role": "рост собственных значений, киральность June 2026 rollback: 2 True-stubs (chirality_from_L2, dirac_antisymmetric) REMOVED — need spinor structure; replaced by GENERAL bounds eigenvalue_sq_nonneg / eigenvalue_gap_general (m^2 <= E^2 at ALL momenta) / propagator_positive."},
+      {"name": "eigenvalue_sq_nonneg", "kind": "Theorem", "role": ""},
+      {"name": "eigenvalue_gap_general", "kind": "Theorem", "role": ""},
+      {"name": "propagator_positive", "kind": "Theorem", "role": ""},
       {"name": "dirac_antisymmetric/n4_spectrum_check/dirac_on_graph_synthesis", "kind": "Theorem", "role": "антисимметрия, проверка спектра June 2026 rollback: 2 True-stubs (chirality_from_L2, dirac_antisymmetric) REMOVED — need spinor structure; replaced by GENERAL bounds eigenvalue_sq_nonneg / eigenvalue_gap_general (m^2 <= E^2 at ALL momenta) / propagator_positive."}
     ],
     "key_lemmas": [
@@ -40,7 +43,7 @@
     "topic": "A 4-mode gauge loop sum, gauge and self-energy contributions to the Higgs mass, the total correction and its sign, with gauge positive and top negative.",
     "role": "Leaf of the fermions/Higgs-correction branch (with TopLoop, HiggsDiagnostic). Self-contained.",
     "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa", "ToS: fermions.TopLoop"],
     "err": {
       "elements": "петлевые вклады в массу Хиггса (gauge/self/top).",
       "roles": "петля = роль-поправка; знак вклада как роль.",
@@ -72,7 +75,7 @@
     "topic": "The top loop drives the Higgs mass-squared negative, gauge drives positive, the total correction positive, a finite propagator, the mass hierarchy, Dirac spectrum from the graph, and Yukawa from L2.",
     "role": "Diagnostic leaf of the fermions/Higgs branch. Self-contained. June 2026 rollback: 2 True-stubs (dirac_spectrum_from_graph, yukawa_from_L2) REMOVED; replaced by re-statements of the real general facts: dirac_gap_at_all_momenta, yukawa_ratio_law.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa", "ToS: fermions.DiracOnGraph", "ToS: fermions.YukawaCoupling", "ToS: fermions.TopLoop", "ToS: fermions.GaugeLoops"],
     "err": {
       "elements": "вклады top/gauge в массу Хиггса; пропагатор.",
       "roles": "диагностика знака массы² Хиггса как роль.",
@@ -103,7 +106,7 @@
     "topic": "The number of colors N_c, a 4-mode top loop sum, the Higgs mass-squared correction, tree mass, the loop positive then the correction negative, growth with N_c, and the need for gauge loops.",
     "role": "Leaf of the fermions/Higgs-correction branch. Self-contained. June 2026 rollback: 2 True-stubs (grows_with_N — no N-parametric sum exists; need_gauge) REMOVED; replaced by loop_sum_decreasing_in_mass (DECOUPLING, general, via Qdiv_lt_pos) + top_alone_negative_mass (tree+top = -3/8 < 0 — the quantitative 'need gauge').",
     "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "цветовой фактор N_c; петлевая сумма top.",
       "roles": "top-петля = роль-поправка (∝ N_c); древесная масса.",
@@ -113,7 +116,10 @@
     "lemmas": [
       {"name": "N_c/top_loop_sum_4/delta_mH_sq/mH_sq_tree", "kind": "Definition", "role": "цвета, петлевая сумма, древесная масса June 2026 rollback: 2 True-stubs (grows_with_N — no N-parametric sum exists; need_gauge) REMOVED; replaced by loop_sum_decreasing_in_mass (DECOUPLING, general, via Qdiv_lt_pos) + top_alone_negative_mass (tree+top = -3/8 < 0 — the quantitative 'need gauge')."},
       {"name": "top_loop_positive/top_loop_value/top_loop_negative/top_correction_value/tree_plus_top", "kind": "Theorem", "role": "★ значение и знак top-поправки June 2026 rollback: 2 True-stubs (grows_with_N — no N-parametric sum exists; need_gauge) REMOVED; replaced by loop_sum_decreasing_in_mass (DECOUPLING, general, via Qdiv_lt_pos) + top_alone_negative_mass (tree+top = -3/8 < 0 — the quantitative 'need gauge')."},
-      {"name": "top_loop_at_m1/top_correction_at_m1/top_loop_positive_m1/grows_with_N/need_gauge/top_loop_synthesis", "kind": "Theorem", "role": "рост с N_c, нужны gauge-петли June 2026 rollback: 2 True-stubs (grows_with_N — no N-parametric sum exists; need_gauge) REMOVED; replaced by loop_sum_decreasing_in_mass (DECOUPLING, general, via Qdiv_lt_pos) + top_alone_negative_mass (tree+top = -3/8 < 0 — the quantitative 'need gauge')."}
+      {"name": "top_loop_at_m1/top_correction_at_m1/top_loop_positive_m1/grows_with_N/need_gauge/top_loop_synthesis", "kind": "Theorem", "role": "рост с N_c, нужны gauge-петли June 2026 rollback: 2 True-stubs (grows_with_N — no N-parametric sum exists; need_gauge) REMOVED; replaced by loop_sum_decreasing_in_mass (DECOUPLING, general, via Qdiv_lt_pos) + top_alone_negative_mass (tree+top = -3/8 < 0 — the quantitative 'need gauge')."},
+      {"name": "Qdiv_lt_pos", "kind": "Lemma", "role": ""},
+      {"name": "loop_sum_decreasing_in_mass", "kind": "Theorem", "role": ""},
+      {"name": "top_alone_negative_mass", "kind": "Theorem", "role": ""}
     ],
     "key_lemmas": [
       {"name": "grows_with_N", "analysis": "Top-поправка растёт с числом цветов N_c — корректный цветовой фактор одной петли над Q. Стандартный результат, не новый.", "tags": ["top-loop", "color-factor", "higgs"]}
@@ -135,7 +141,7 @@
     "topic": "Top/bottom Yukawa values as DATA inputs, dominance arithmetic, mass = y·v. June 2026: yukawa_is_L2:True REMOVED; added GENERAL mass_ratio_is_yukawa_ratio (v cancels) and yukawa_values_are_data (any 0<y<1/10 satisfies the same dominance facts — values are data-selected).",
     "role": "Leaf of the fermions branch (mass generation). June 2026 honesty rollback: 'mass hierarchy FROM distinction-graph' RETIRED — y_top=1, y_bottom=1/40 are hardcoded observation-shaped inputs; proven content = dominance/ratio arithmetic GIVEN the inputs + the general ratio law + value-underdetermination. Self-contained.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "Юкава-константы (top/bottom); массы фермионов.",
       "roles": "Юкава = роль-связь массы (из L2); top доминирует.",

@@ -16,7 +16,7 @@
       "p4": "рациональные повороты SO(3) — Element (точная Q-арифметика, ring); иррациональные углы — role-limit (вне образа Cayley)."
     },
     "lemmas": [
-      {"name": "M3/Meq/Mtrans/Mmul/Mscale/Mid/Mdet/orthogonal", "kind": "Definition", "role": "3x3 матрицы над Q и операции"},
+      {"name": "M3/Meq/Mtrans/Mmul/Mscale/Mid/Mdet/orthogonal", "kind": "Record/Definition", "role": "3x3 матрицы над Q и операции"},
       {"name": "cay_num", "kind": "Definition", "role": "числитель преобразования Кэли (x,y,z)"},
       {"name": "cay_orthogonal_scaled", "kind": "Theorem", "role": "★ Cayley-образ ортогонален (при масштабе)"},
       {"name": "cay_det_scaled", "kind": "Theorem", "role": "детерминант Cayley-образа (при масштабе)"},
@@ -83,7 +83,7 @@
     "topic": "L1 distance d1 on Q-points, polyline length plen, the triangle inequality, straight-is-geodesic and straight-is-shortest, geodesic insertion, and concrete examples (a midpoint refinement preserves length; a detour is strictly longer).",
     "role": "Discrete metric geometry over Q. Self-contained (QArith/Qabs).",
     "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, List"],
     "err": {
       "elements": "точки Q×Q; ломаные (списки точек); L1-расстояние d1.",
       "roles": "геодезическая = кратчайший путь (роль); длина ломаной plen как мера.",
@@ -98,6 +98,10 @@
       {"name": "plen_app/plen_ge", "kind": "Lemma/Theorem", "role": "длина ломаной аддитивна и ≥ прямого расстояния"},
       {"name": "straight_is_geodesic/straight_is_shortest", "kind": "Theorem", "role": "★ прямая — кратчайшая ломаная"},
       {"name": "geodesic_insert", "kind": "Theorem", "role": "вставка точки на отрезке не меняет длину"},
+      {"name": "A", "kind": "Definition", "role": ""},
+      {"name": "Mid", "kind": "Definition", "role": ""},
+      {"name": "B", "kind": "Definition", "role": ""},
+      {"name": "Up", "kind": "Definition", "role": ""},
       {"name": "straight_refinement_concrete/detour_strictly_longer", "kind": "Theorem", "role": "конкретные примеры (рефайнмент vs обход)"}
     ],
     "key_lemmas": [
@@ -121,7 +125,7 @@
     "topic": "3-vectors over Q, the cross-product bracket, the structure relations [e1,e2]=e3 (cyclic), bracket self-zero, antisymmetry, bilinearity, the Jacobi identity, and so(3) non-abelian.",
     "role": "Concrete Lie algebra over Q (the infinitesimal SO(3)). Self-contained (QArith).",
     "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Lqa"],
     "err": {
       "elements": "3-векторы V3 над Q; базис e1,e2,e3.",
       "roles": "скобка = роль-коммутатор (инфинитезимальная симметрия); структурные константы как роли.",
@@ -129,7 +133,7 @@
       "p4": "конечная алгебра Ли над Q, всё через ring (Element); so(3) неабелева = источник неабелевости SO(3)."
     },
     "lemmas": [
-      {"name": "V3/Veq/Vadd/Vscale/Vneg/Vzero/bracket", "kind": "Definition", "role": "3-векторы над Q и скобка (cross)"},
+      {"name": "V3/Veq/Vadd/Vscale/Vneg/Vzero/bracket", "kind": "Record/Definition", "role": "3-векторы над Q и скобка (cross)"},
       {"name": "e1/e2/e3", "kind": "Definition", "role": "базисные векторы"},
       {"name": "Veq_refl/sym/trans", "kind": "Lemma", "role": "Veq — эквивалентность"},
       {"name": "bracket_e1_e2/e2_e3/e3_e1", "kind": "Theorem", "role": "★ структурные соотношения [e_i,e_j]=e_k (циклически)"},
@@ -160,7 +164,7 @@
     "topic": "Inscribed polygons on the unit circle (square, dodecagon via 3-4-5 points), shoelace areas, refinement strictly grows the area while staying below the circumscribed bound, a half-power approximation sequence, no maximal stage, and 'manifold is a process'.",
     "role": "Vein C flagship (X = process) for geometry. Book Part XII flagship 'manifold = process'. Self-contained (QArith).",
     "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith List"],
+    "imports": ["Stdlib: QArith, Lqa, Lia, List"],
     "err": {
       "elements": "вписанные многоугольники (списки Q-точек на окружности); площади shoelace.",
       "roles": "многообразие = role-limit процесса рефайнмента; стадия n = вписанный многоугольник.",
@@ -173,7 +177,7 @@
       {"name": "square_on_circle/dodeca_on_circle", "kind": "Theorem", "role": "вершины лежат на окружности"},
       {"name": "square_area/dodeca_area", "kind": "Theorem", "role": "площади = 2 и 74/25 (точно над Q)"},
       {"name": "dodeca_more_vertices/refinement_grows_area/dodeca_below_circumscribed", "kind": "Theorem", "role": "★ рефайнмент строго растит площадь, оставаясь ниже описанной"},
-      {"name": "half_pow/half_pow_pos/approx", "kind": "Fixpoint/Definition", "role": "аппроксимационная последовательность 4−2·2^{−n}"},
+      {"name": "half_pow/half_pow_pos/approx", "kind": "Fixpoint/Lemma/Definition", "role": "аппроксимационная последовательность 4−2·2^{−n}"},
       {"name": "approx_0_is_square_area/approx_strict_incr/approx_bounded", "kind": "Theorem", "role": "приближения строго растут, ограничены 4"},
       {"name": "StrictlyIncreasing/BoundedBy", "kind": "Definition", "role": "строгий рост и ограниченность последовательности"},
       {"name": "no_maximal_stage", "kind": "Theorem", "role": "★ нет максимальной стадии рефайнмента"},
@@ -200,7 +204,7 @@
     "topic": "Quaternions H over Q with multiplication, conjugate, norm; i^2=j^2=k^2=-1, ij=k, non-commutativity, norm multiplicative, the conjugation action preserves the pure part and the norm (rotation), the double cover q and -q act identically, and a concrete order-3 rational rotation (qhalf).",
     "role": "Vein D-flavour: rational quaternion rotation group (Spin(3)). Self-contained (QArith).",
     "qed": 24, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Lqa"],
     "err": {
       "elements": "кватернионы H над Q; чистые кватернионы (векторы); единичные кватернионы.",
       "roles": "единичный кватернион = поворот SO(3) (через сопряжение); норма как роль-инвариант.",
@@ -208,7 +212,7 @@
       "p4": "рациональные кватернион-повороты = Element (точная Q-арифметика, норм-форма); иррациональные углы (напр. порядок 5) = role-limit (связь с RationalQuaternions/q-kinematics)."
     },
     "lemmas": [
-      {"name": "H/Heq/Hadd/Hneg/Hzero/Hone/Hmul/Hconj/Hnorm2/pureH", "kind": "Definition", "role": "кватернионы над Q и операции"},
+      {"name": "H/Heq/Hadd/Hneg/Hzero/Hone/Hmul/Hconj/Hnorm2/pureH", "kind": "Record/Definition", "role": "кватернионы над Q и операции"},
       {"name": "qi/qj/qk", "kind": "Definition", "role": "мнимые единицы"},
       {"name": "Heq_refl/sym/trans", "kind": "Lemma", "role": "Heq — эквивалентность"},
       {"name": "Hnorm2_mult", "kind": "Theorem", "role": "★ норма мультипликативна (Эйлер 4 квадрата)"},
@@ -252,7 +256,7 @@
       "p4": "рациональные повороты (из пифагоровых троек) = Element; конечный порядок 3 вычислим; иррациональные углы — role-limit."
     },
     "lemmas": [
-      {"name": "M3/Meq/Mtrans/Mmul/Mid/Mdet/orthogonal", "kind": "Definition", "role": "матрицы над Q и операции"},
+      {"name": "M3/Meq/Mtrans/Mmul/Mid/Mdet/orthogonal", "kind": "Record/Definition", "role": "матрицы над Q и операции"},
       {"name": "on_circle/rot_z", "kind": "Definition", "role": "точка окружности; поворот вокруг z"},
       {"name": "rot_z_orthogonal", "kind": "Theorem", "role": "★ rot_z ортогонален при c²+s²=1"},
       {"name": "rot_z_det", "kind": "Theorem", "role": "det(rot_z)=1"},

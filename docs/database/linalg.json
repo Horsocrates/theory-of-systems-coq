@@ -8,7 +8,7 @@
     "topic": "Localized diagonal eigenvalues, the power method finding eigenvalues, hydrogen eigenvalue bounds, the ground-state spectral gap, eigenvalue<->ionization connection, Rayleigh variational bound, Gershgorin for hydrogen, 2x2 verifications, and a verified/open list.",
     "role": "Synthesis node of the linalg branch, bridging to atomic ionization. Self-contained (QArith).",
     "qed": 14, "admitted": 0, "axioms": 1,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.SpinChain", "ToS: experimental.CoulombTower", "ToS: experimental.CoulombFull3D", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: linalg.GershgorinDiscs", "ToS: linalg.PowerMethod", "ToS: linalg.IonizationThreshold"],
     "err": {
       "elements": "собственные значения; диагональные матрицы; спектральный зазор.",
       "roles": "локализация = роль (Гершгорин/Рэлей); ионизация как роль-накопление спектра.",
@@ -40,7 +40,7 @@
     "topic": "Matrix-vector linearity, eigenvector/eigenvalue definitions, eigenvalues of diagonal/identity/zero/scaled/shifted matrices, the 2x2 determinant, characteristic polynomial and discriminant, symmetric 2x2 has real discriminant, and Pauli sigma_z/sigma_x eigenvalues.",
     "role": "Core eigenvalue definitions of the linalg branch. Self-contained (QArith).",
     "qed": 24, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.Orthogonality", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps"],
     "err": {
       "elements": "матрицы над Q; собственные векторы/значения.",
       "roles": "собственное значение = роль-инвариант действия; характеристический многочлен.",
@@ -49,9 +49,9 @@
     },
     "lemmas": [
       {"name": "mat_vec_mul_add/_scale/is_eigenvector/is_eigenvalue/eigenvector_nonzero", "kind": "Definition/Lemma", "role": "линейность, собственные векторы"},
-      {"name": "eigenvalue_of_diag/_of_id/eigenvectors_scale/eigenvalue_shift/_scale_mat/_of_zero_mat/zero_eigenvalue_kernel/eigenvectors_add_same", "kind": "Theorem", "role": "собственные значения базовых матриц"},
-      {"name": "det_2x2/char_poly_2x2/discriminant_2x2/det_2x2_id/_diag/_symmetric/symmetric_2x2_disc_nonneg", "kind": "Definition/Theorem", "role": "★ det, char poly, дискриминант"},
-      {"name": "qvec2/_nth_0/_nth_1/qmat2x2/eigenvalue_sigma_z_plus/_z_minus/_x_plus/_x_minus/eigenvalue_2x2_example_3/_1/diag_eigenstate_eigenvalue", "kind": "Definition/Theorem", "role": "Pauli-собственные значения"}
+      {"name": "eigenvalue_of_diag/_of_id/eigenvectors_scale/eigenvalue_shift/_scale_mat/_of_zero_mat/zero_eigenvalue_kernel/eigenvectors_add_same", "kind": "Lemma", "role": "собственные значения базовых матриц"},
+      {"name": "det_2x2/char_poly_2x2/discriminant_2x2/det_2x2_id/_diag/_symmetric/symmetric_2x2_disc_nonneg", "kind": "Definition/Lemma", "role": "★ det, char poly, дискриминант"},
+      {"name": "qvec2/_nth_0/_nth_1/qmat2x2/eigenvalue_sigma_z_plus/_z_minus/_x_plus/_x_minus/eigenvalue_2x2_example_3/_1/diag_eigenstate_eigenvalue", "kind": "Definition/Lemma", "role": "Pauli-собственные значения"}
     ],
     "key_lemmas": [
       {"name": "symmetric_2x2_disc_nonneg", "analysis": "Симметричная 2x2-матрица имеет неотрицательный дискриминант → вещественные собственные значения — точная Q-формализация спектральной теоремы в размерности 2. Связь дискриминанта (вена A) с симметрией.", "tags": ["discriminant", "symmetric", "spectral"]}
@@ -73,7 +73,7 @@
     "topic": "Existence of a nonzero eigenvector component, eigenvalue 2x2 equations, the Gershgorin disc containing the diagonal center, Gershgorin for identity/diagonal, a max helper, spectral-radius bound, strict diagonal dominance excludes zero eigenvalue, and eigenvalues in an interval.",
     "role": "Eigenvalue-localization leaf of the linalg branch (feeds EigenvalueSynthesis). Self-contained (QArith).",
     "qed": 19, "admitted": 0, "axioms": 1,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa, Classical", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.Orthogonality", "ToS: physics.QObservable", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory"],
     "err": {
       "elements": "2x2-матрицы; диски Гершгорина (центр+радиус).",
       "roles": "диск Гершгорина = роль-локализатор собственных значений.",
@@ -82,9 +82,9 @@
     },
     "lemmas": [
       {"name": "nonzero_component_exists/_positive_abs/eigenvalue_component/dot_product_2/eigenvalue_2x2_equations", "kind": "Lemma", "role": "компонента собственного вектора"},
-      {"name": "gershgorin_2x2/gershgorin_disc_contains_center/gershgorin_id/gershgorin_diag", "kind": "Theorem", "role": "★ диск Гершгорина содержит спектр"},
-      {"name": "Qmax2/_le_l/_le_r/spectral_radius_bound_2x2/_correct/is_strictly_diag_dominant_2x2/strictly_diag_dominant_no_zero_ev", "kind": "Definition/Theorem", "role": "★ спектральный радиус, диаг. доминирование"},
-      {"name": "eigenvalue_in_interval_2x2/gershgorin_2x2_example/gershgorin_shift_2x2/col_sum_equals_row_sum_symmetric/diag_dominant_positive_eigenvalues_2x2/gershgorin_summary", "kind": "Theorem", "role": "интервал собственных значений, итог"}
+      {"name": "gershgorin_2x2/gershgorin_disc_contains_center/gershgorin_id/gershgorin_diag", "kind": "Theorem/Lemma", "role": "★ диск Гершгорина содержит спектр"},
+      {"name": "Qmax2/_le_l/_le_r/spectral_radius_bound_2x2/_correct/is_strictly_diag_dominant_2x2/strictly_diag_dominant_no_zero_ev", "kind": "Definition/Lemma/Theorem", "role": "★ спектральный радиус, диаг. доминирование"},
+      {"name": "eigenvalue_in_interval_2x2/gershgorin_2x2_example/gershgorin_shift_2x2/col_sum_equals_row_sum_symmetric/diag_dominant_positive_eigenvalues_2x2/gershgorin_summary", "kind": "Theorem/Lemma", "role": "интервал собственных значений, итог"}
     ],
     "key_lemmas": [
       {"name": "strictly_diag_dominant_no_zero_ev", "analysis": "Строгая диагональная доминантность исключает нулевое собственное значение (матрица обратима) — классическое следствие Гершгорина, точно над Q. Локализация спектра без решения характеристического уравнения.", "tags": ["gershgorin", "diagonal-dominance", "invertible"]}
@@ -106,7 +106,7 @@
     "topic": "Ionization energy, bound vs free states, energy levels, all states bound below threshold, increasing energies, the ground-state minimum and gaps, decreasing spacing, ionization as a supremum, finitely many bound states, infinite accumulation, and an honest limitation.",
     "role": "Spectral leaf bridging linalg to atomic ionization. Self-contained (QArith).",
     "qed": 22, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.CoulombTower", "ToS: experimental.CoulombFull3D"],
     "err": {
       "elements": "уровни энергии; связанные/свободные состояния.",
       "roles": "порог ионизации = роль-граница (bound/free); ионизация как супремум.",
@@ -114,9 +114,9 @@
       "p4": "конечное число связанных состояний (Element); точка накопления спектра (континуум) — role-limit; honest_limitation фиксирует границу."
     },
     "lemmas": [
-      {"name": "ionization_energy/is_bound_state/is_free_state/energy_level/ionization_energy_value", "kind": "Definition/Theorem", "role": "энергия ионизации, дихотомия"},
-      {"name": "ground_state_energy/first_excited_energy/second_excited_energy/all_states_bound/ground_state_bound/energy_increasing/ground_state_minimum", "kind": "Theorem", "role": "уровни, минимум, монотонность"},
-      {"name": "energy_spacing_positive/ground_state_gap/first_excited_gap/energy_spacing_decreases/ionization_at_zero", "kind": "Theorem", "role": "зазоры убывают"},
+      {"name": "ionization_energy/is_bound_state/is_free_state/energy_level/ionization_energy_value", "kind": "Definition/Lemma", "role": "энергия ионизации, дихотомия"},
+      {"name": "ground_state_energy/first_excited_energy/second_excited_energy/all_states_bound/ground_state_bound/energy_increasing/ground_state_minimum", "kind": "Lemma/Theorem/Corollary", "role": "уровни, минимум, монотонность"},
+      {"name": "energy_spacing_positive/ground_state_gap/first_excited_gap/energy_spacing_decreases/ionization_at_zero", "kind": "Theorem/Lemma", "role": "зазоры убывают"},
       {"name": "ionization_is_supremum/finite_bound_states_below/infinite_accumulation/energy_3d_converges/centrifugal_vanishes/energy_ratio/spectral_transition/honest_limitation/ionization_main_theorem", "kind": "Theorem", "role": "★ ионизация=супремум; honest_limitation"}
     ],
     "key_lemmas": [
@@ -139,7 +139,7 @@
     "topic": "Zero matrix, columns, add/scale/sub (entrywise), commutativity/associativity, transpose (involutive, symmetric), matrix multiplication (id/zero/scale/distribute laws), trace (additive, scaling, of identity/diagonal), and a shift matrix.",
     "role": "Infrastructure of the linalg branch (matrix algebra). Self-contained (QArith).",
     "qed": 32, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.Orthogonality", "ToS: physics.QState", "ToS: physics.QObservable"],
     "err": {
       "elements": "матрицы над Q; строки/столбцы; след.",
       "roles": "операции-матрицы как роли-преобразования; транспонирование/умножение.",
@@ -147,10 +147,10 @@
       "p4": "конечные матрицы над Q, все законы алгебры (Element); чистая инфраструктура."
     },
     "lemmas": [
-      {"name": "zero_mat/_entry/mat_col/_nth/mat_add/_scale/_sub/_add_entry/_scale_entry/_sub_entry", "kind": "Definition/Theorem", "role": "нулевая матрица, поэлементные операции"},
-      {"name": "mat_add_comm/_assoc/mat_scale_one/_assoc/_distrib_add/mat_transpose/_entry/_involutive/_symmetric", "kind": "Theorem", "role": "★ законы сложения, транспонирование инволютивно"},
-      {"name": "mat_mul_row_vec/_nth/mat_mul/_entry/dot_product_ext/_r/mat_mul_id_l/_id_r/_zero_l/_zero_r/_scale_l/_distrib_r", "kind": "Definition/Theorem", "role": "★ умножение: id/zero/scale/распределение"},
-      {"name": "sum_Q/mat_trace/sum_Q_ext/_plus/_scale/mat_trace_add/_scale/_id/_diag/mat_shift/_entry/_symmetric", "kind": "Definition/Theorem", "role": "след: аддитивность, масштаб"}
+      {"name": "zero_mat/_entry/mat_col/_nth/mat_add/_scale/_sub/_add_entry/_scale_entry/_sub_entry", "kind": "Definition/Lemma", "role": "нулевая матрица, поэлементные операции"},
+      {"name": "mat_add_comm/_assoc/mat_scale_one/_assoc/_distrib_add/mat_transpose/_entry/_involutive/_symmetric", "kind": "Lemma/Definition", "role": "★ законы сложения, транспонирование инволютивно"},
+      {"name": "mat_mul_row_vec/_nth/mat_mul/_entry/dot_product_ext/_r/mat_mul_id_l/_id_r/_zero_l/_zero_r/_scale_l/_distrib_r", "kind": "Definition/Lemma", "role": "★ умножение: id/zero/scale/распределение"},
+      {"name": "sum_Q/mat_trace/sum_Q_ext/_plus/_scale/mat_trace_add/_scale/_id/_diag/mat_shift/_entry/_symmetric", "kind": "Fixpoint/Definition/Lemma", "role": "след: аддитивность, масштаб"}
     ],
     "key_lemmas": [
       {"name": "mat_mul_id_l", "analysis": "Единичная матрица — нейтраль умножения (id_l/id_r) с полным набором законов (zero/scale/distribute) — корректная Q-формализация матричной алгебры. Инфраструктура для остальной линалгебры.", "tags": ["matrix-algebra", "identity", "infrastructure"]}
@@ -172,7 +172,7 @@
     "topic": "The Rayleigh quotient (scale-invariant, of identity/diagonal basis), power iteration (zero/step/identity/diagonal/scale/add), the Rayleigh quotient constant on a diagonal basis, self-adjoint Rayleigh, a diagonal convergence-rate bound, and decreasing power ratios.",
     "role": "Iterative-eigenvalue leaf of the linalg branch. Self-contained (QArith).",
     "qed": 18, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: physics.BornRule", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory"],
     "err": {
       "elements": "степенные итерации; отношение Рэлея.",
       "roles": "степенной метод = роль-процесс приближения доминирующего собственного значения.",
@@ -181,7 +181,7 @@
     },
     "lemmas": [
       {"name": "rayleigh_quotient/_eigenvalue/_scale_invariant/_of_id/_of_diag_basis", "kind": "Definition/Theorem", "role": "★ отношение Рэлея, масштаб-инвариантность"},
-      {"name": "power_iterate/_zero/_step/_id/diag_row_dot_basis/_diag_basis/Qpow_nonzero", "kind": "Definition/Theorem", "role": "степенная итерация"},
+      {"name": "power_iterate/_zero/_step/_id/diag_row_dot_basis/_diag_basis/Qpow_nonzero", "kind": "Fixpoint/Lemma/Theorem", "role": "степенная итерация"},
       {"name": "rayleigh_diag_basis_constant/power_iterate_scale/_add/rayleigh_symmetric_selfadjoint/_nonneg_diag_basis", "kind": "Theorem", "role": "Рэлей постоянен на базисе, self-adjoint"},
       {"name": "convergence_rate_diag_bound/power_ratio_decreasing/power_method_summary", "kind": "Theorem", "role": "★ скорость сходимости"}
     ],

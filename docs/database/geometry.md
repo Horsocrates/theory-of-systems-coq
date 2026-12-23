@@ -22,7 +22,7 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 
 | name | kind | role |
 |---|---|---|
-| `M3/Meq/Mtrans/Mmul/Mscale/Mid/Mdet/orthogonal` | Definition | 3x3 матрицы над Q и операции |
+| `M3/Meq/Mtrans/Mmul/Mscale/Mid/Mdet/orthogonal` | Record/Definition | 3x3 матрицы над Q и операции |
 | `cay_num` | Definition | числитель преобразования Кэли (x,y,z) |
 | `cay_orthogonal_scaled` | Theorem | ★ Cayley-образ ортогонален (при масштабе) |
 | `cay_det_scaled` | Theorem | детерминант Cayley-образа (при масштабе) |
@@ -82,12 +82,12 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** L1 distance d1 on Q-points, polyline length plen, the triangle inequality, straight-is-geodesic and straight-is-shortest, geodesic insertion, and concrete examples (a midpoint refinement preserves length; a detour is strictly longer).
 - **Role.** Discrete metric geometry over Q. Self-contained (QArith/Qabs).
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs
+- **Imports.** Stdlib: QArith, Qabs, Lqa, List
 - **E/R/R.** _Elements:_ точки Q×Q; ломаные (списки точек); L1-расстояние d1. _Roles:_ геодезическая = кратчайший путь (роль); длина ломаной plen как мера. _Rules:_ d1 неотрицательна/симметрична, треугольное неравенство; прямая = кратчайшая. _P4:_ конечные ломаные полностью вычислимы (Element); кратчайшесть = теорема о длине, не предельный объект.
 - **Classical counterpart.** Geodesics as shortest paths and the triangle inequality are classical; NEW: only a discrete L1-metric formalization where 'straight is shortest' is a polyline-length theorem over Q, with concrete detour examples.
 - **Tags.** geodesic, L1-metric, discrete-geometry, methods
 
-**Lemmas (8):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
@@ -98,6 +98,10 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 | `plen_app/plen_ge` | Lemma/Theorem | длина ломаной аддитивна и ≥ прямого расстояния |
 | `straight_is_geodesic/straight_is_shortest` | Theorem | ★ прямая — кратчайшая ломаная |
 | `geodesic_insert` | Theorem | вставка точки на отрезке не меняет длину |
+| `A` | Definition |  |
+| `Mid` | Definition |  |
+| `B` | Definition |  |
+| `Up` | Definition |  |
 | `straight_refinement_concrete/detour_strictly_longer` | Theorem | конкретные примеры (рефайнмент vs обход) |
 
 **Key lemmas (deep):**
@@ -117,7 +121,7 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** 3-vectors over Q, the cross-product bracket, the structure relations [e1,e2]=e3 (cyclic), bracket self-zero, antisymmetry, bilinearity, the Jacobi identity, and so(3) non-abelian.
 - **Role.** Concrete Lie algebra over Q (the infinitesimal SO(3)). Self-contained (QArith).
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa
 - **E/R/R.** _Elements:_ 3-векторы V3 над Q; базис e1,e2,e3. _Roles:_ скобка = роль-коммутатор (инфинитезимальная симметрия); структурные константы как роли. _Rules:_ bracket = векторное произведение; [e1,e2]=e3 циклически; антисимметрия; Якоби. _P4:_ конечная алгебра Ли над Q, всё через ring (Element); so(3) неабелева = источник неабелевости SO(3).
 - **Classical counterpart.** The Lie algebra so(3) with its bracket, structure constants epsilon_ijk, antisymmetry and the Jacobi identity is classical; NEW: only the explicit Q-vector formalization (bracket bilinear, antisymmetric, Jacobi by ring) of so(3).
 - **Tags.** lie-algebra, so3, jacobi, rational, methods
@@ -126,7 +130,7 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 
 | name | kind | role |
 |---|---|---|
-| `V3/Veq/Vadd/Vscale/Vneg/Vzero/bracket` | Definition | 3-векторы над Q и скобка (cross) |
+| `V3/Veq/Vadd/Vscale/Vneg/Vzero/bracket` | Record/Definition | 3-векторы над Q и скобка (cross) |
 | `e1/e2/e3` | Definition | базисные векторы |
 | `Veq_refl/sym/trans` | Lemma | Veq — эквивалентность |
 | `bracket_e1_e2/e2_e3/e3_e1` | Theorem | ★ структурные соотношения [e_i,e_j]=e_k (циклически) |
@@ -153,7 +157,7 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Inscribed polygons on the unit circle (square, dodecagon via 3-4-5 points), shoelace areas, refinement strictly grows the area while staying below the circumscribed bound, a half-power approximation sequence, no maximal stage, and 'manifold is a process'.
 - **Role.** Vein C flagship (X = process) for geometry. Book Part XII flagship 'manifold = process'. Self-contained (QArith).
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, Lqa, Lia, List
 - **E/R/R.** _Elements:_ вписанные многоугольники (списки Q-точек на окружности); площади shoelace. _Roles:_ многообразие = role-limit процесса рефайнмента; стадия n = вписанный многоугольник. _Rules:_ shoelace-площадь; рефайнмент строго растит площадь; ограничен описанной. _P4:_ многообразие ЕСТЬ строго возрастающий ограниченный процесс рефайнмента (no_maximal_stage), не завершённый предел-объект — вена C; каждая стадия актуальна (Element).
 - **Classical counterpart.** Approximating a curved region by inscribed polygons and the area-as-limit construction are classical (Archimedes / exhaustion); NEW is only the P4 reframing: the manifold IS the strictly-increasing bounded refinement PROCESS (no maximal stage), not a completed limit object — vein C.
 - **Tags.** manifold, process-ontology, vein-C, exhaustion, P4, no-maximum
@@ -167,7 +171,7 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 | `square_on_circle/dodeca_on_circle` | Theorem | вершины лежат на окружности |
 | `square_area/dodeca_area` | Theorem | площади = 2 и 74/25 (точно над Q) |
 | `dodeca_more_vertices/refinement_grows_area/dodeca_below_circumscribed` | Theorem | ★ рефайнмент строго растит площадь, оставаясь ниже описанной |
-| `half_pow/half_pow_pos/approx` | Fixpoint/Definition | аппроксимационная последовательность 4−2·2^{−n} |
+| `half_pow/half_pow_pos/approx` | Fixpoint/Lemma/Definition | аппроксимационная последовательность 4−2·2^{−n} |
 | `approx_0_is_square_area/approx_strict_incr/approx_bounded` | Theorem | приближения строго растут, ограничены 4 |
 | `StrictlyIncreasing/BoundedBy` | Definition | строгий рост и ограниченность последовательности |
 | `no_maximal_stage` | Theorem | ★ нет максимальной стадии рефайнмента |
@@ -190,7 +194,7 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Quaternions H over Q with multiplication, conjugate, norm; i^2=j^2=k^2=-1, ij=k, non-commutativity, norm multiplicative, the conjugation action preserves the pure part and the norm (rotation), the double cover q and -q act identically, and a concrete order-3 rational rotation (qhalf).
 - **Role.** Vein D-flavour: rational quaternion rotation group (Spin(3)). Self-contained (QArith).
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa
 - **E/R/R.** _Elements:_ кватернионы H над Q; чистые кватернионы (векторы); единичные кватернионы. _Roles:_ единичный кватернион = поворот SO(3) (через сопряжение); норма как роль-инвариант. _Rules:_ Hmul ассоциативна; норма мультипликативна (Эйлер 4 квадрата); сопряжение сохраняет норму/чистоту; q и −q дают тот же поворот. _P4:_ рациональные кватернион-повороты = Element (точная Q-арифметика, норм-форма); иррациональные углы (напр. порядок 5) = role-limit (связь с RationalQuaternions/q-kinematics).
 - **Classical counterpart.** Quaternions, the multiplicative norm (Euler four-square), the conjugation action on pure quaternions, and the double cover SU(2)->SO(3) are classical; NEW: only the explicit Q-arithmetic formalization (associativity, norm multiplicative, double cover, an order-3 rational rotation) over Q.
 - **Tags.** quaternions, SO3, double-cover, norm-form, rational-rotation, new-framing
@@ -199,7 +203,7 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 
 | name | kind | role |
 |---|---|---|
-| `H/Heq/Hadd/Hneg/Hzero/Hone/Hmul/Hconj/Hnorm2/pureH` | Definition | кватернионы над Q и операции |
+| `H/Heq/Hadd/Hneg/Hzero/Hone/Hmul/Hconj/Hnorm2/pureH` | Record/Definition | кватернионы над Q и операции |
 | `qi/qj/qk` | Definition | мнимые единицы |
 | `Heq_refl/sym/trans` | Lemma | Heq — эквивалентность |
 | `Hnorm2_mult` | Theorem | ★ норма мультипликативна (Эйлер 4 квадрата) |
@@ -240,7 +244,7 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 
 | name | kind | role |
 |---|---|---|
-| `M3/Meq/Mtrans/Mmul/Mid/Mdet/orthogonal` | Definition | матрицы над Q и операции |
+| `M3/Meq/Mtrans/Mmul/Mid/Mdet/orthogonal` | Record/Definition | матрицы над Q и операции |
 | `on_circle/rot_z` | Definition | точка окружности; поворот вокруг z |
 | `rot_z_orthogonal` | Theorem | ★ rot_z ортогонален при c²+s²=1 |
 | `rot_z_det` | Theorem | det(rot_z)=1 |

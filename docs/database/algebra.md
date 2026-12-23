@@ -59,12 +59,12 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** eval_poly / poly_degree / poly_add / poly_scale over Q-coefficient lists; the minimal polynomials x^2-2 (degree 2) and x^3-2 (degree 3), non-root checks at rationals, and the concrete tower law 3*2=6.
 - **Role.** Foundational polynomial layer beneath the Galois cluster. Self-contained (QArith).
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, Lqa
 - **E/R/R.** _Elements:_ полиномы над Q (списки коэффициентов); рациональные точки. _Roles:_ степень расширения = степень минимального полинома; корень = роль обнуления. _Rules:_ eval_poly (Горнер), poly_add/scale, poly_degree = pred(length); is_root = eval ≡ 0. _P4:_ степень = конечные данные расширения; минимальный полином — конечный сертификат алгебраичности элемента.
 - **Classical counterpart.** Polynomial evaluation, minimal polynomials (x^2-2 of degree 2, x^3-2 of degree 3) and the tower law are standard field theory; NEW: nothing — foundational polynomial machinery supporting the Galois files.
 - **Tags.** polynomials, field-extension, minimal-polynomial, tower-law, infrastructure
 
-**Lemmas (22):**
+**Lemmas (24):**
 
 | name | kind | role |
 |---|---|---|
@@ -86,7 +86,9 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `cbrt2_poly` | Definition | минимальный полином ∛2 = [−2;0;0;1] |
 | `cbrt2_poly_at_x` | Lemma | значение x³−2 |
 | `five_fourths_not_root_cbrt2` | Lemma | 5/4 не корень x³−2 |
+| `ext_degree_sqrt2` | Definition |  |
 | `ext_degree_sqrt2_is_2` | Lemma | [Q[√2]:Q]=2 |
+| `ext_degree_cbrt2` | Definition |  |
 | `ext_degree_cbrt2_is_3` | Lemma | [Q[∛2]:Q]=3 |
 | `tower_law_concrete` | Lemma | конкретный tower law 3·2=6 |
 | `eval_poly_add/scale` | Lemma | eval гомоморфно по add/scale |
@@ -152,24 +154,35 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** galois, correspondence, abel-ruffini, quintic, count, new-framing
 - **Notes.** Header STATUS says 20 Qed; actual Qed count = 21. Drift flagged.
 
-**Lemmas (18):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
+| `z2_subgroup_count` | Definition |  |
 | `z2_subgroups` | Lemma | Z/2 имеет 2 подгруппы |
+| `quadratic_field_count` | Definition |  |
 | `quadratic_intermediate_fields` | Lemma | 2 промежуточных поля квадратичного |
 | `correspondence_quadratic` | Lemma | счёт подгрупп = счёт полей (Z/2) |
+| `v4_subgroup_count` | Definition |  |
 | `klein_four_subgroups` | Lemma | V4 имеет 5 подгрупп |
+| `v4_order` | Definition |  |
 | `v4_order_is_4` | Lemma | \|V4\|=4 |
+| `biquadratic_field_count` | Definition |  |
 | `biquadratic_fields` | Lemma | 5 промежуточных полей бикватичного |
 | `correspondence_biquadratic` | Lemma | ★ счёт подгрупп = счёт полей (V4=5) |
 | `order_equals_degree_quadratic/biquadratic` | Lemma | \|Gal\| = степень |
+| `is_abelian_group` | Definition |  |
 | `v4_is_abelian` | Lemma | 2·2=\|V4\| (абелевость через счёт) |
 | `normal_subgroup_galois_abelian` | Lemma | нормальность ↔ Галуа (абелев случай) |
+| `s5_order` | Definition |  |
 | `s5_order_is_120` | Lemma | \|S5\|=120 |
+| `a5_order` | Definition |  |
 | `a5_order_is_60` | Lemma | \|A5\|=60 |
+| `a5_normal_subgroup_count` | Definition |  |
 | `a5_is_simple` | Lemma | A5 проста (как счётчик нормальных подгрупп=2) |
+| `s5_is_solvable` | Definition |  |
 | `s5_not_solvable` | Lemma | S5 неразрешима (флаг) |
+| `quintic_galois_group_order` | Definition |  |
 | `quintic_group_is_s5` | Lemma | группа квинтики = S5 |
 | `quintic_not_solvable_by_radicals` | Lemma | ★ квинтика неразрешима в радикалах (вывод Абеля-Руффини на счётном уровне) |
 | `lagrange_v4_trivial/z2/full` | Lemma | Лагранж: делимость порядков подгрупп V4 |
@@ -228,23 +241,24 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Permutations as nat->nat: transpositions and 3-cycles of S3, S3 non-commutative, orders (|S3|=6, |Z2|=2), and the quadratic discriminant (disc[x^2-2], disc[x^2-3]).
 - **Role.** Concrete group-theory support beneath the Galois cluster. Self-contained.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, Lqa, PeanoNat
 - **E/R/R.** _Elements:_ перестановки nat→nat; транспозиции, 3-циклы. _Roles:_ элементы группы и их порядки; дискриминант как роль типа корней. _Rules:_ perm_compose, transpose; дискриминант b²−4c; орбиты-инволюции. _P4:_ конкретные конечные группы, всё вычислимо (Element); S3 неабелева = источник неразрешимости (связь с SolvableGroup).
 - **Classical counterpart.** The symmetric group S3 (transpositions, 3-cycles, non-commutativity) and the quadratic discriminant b^2-4c are textbook; NEW: nothing — concrete permutation-group computations supporting the Galois files.
 - **Tags.** group-theory, S3, permutations, discriminant, methods
 
-**Lemmas (15):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
 | `Perm/perm_id/perm_compose/transpose` | Definition | перестановки и операции |
-| `s3_*` | Definition | элементы S3 (id, транспозиции, 3-циклы) |
+| `s3_*` | Definition/Lemma | элементы S3 (id, транспозиции, 3-циклы) |
 | `perm_id_left/right` | Lemma | id — нейтраль композиции |
 | `transpose_self` | Lemma | транспозиция инволютивна |
 | `transpose_involution_concrete_12/13/23` | Lemma | конкретные инволюции |
 | `s3_non_commutative` | Lemma | ★ S3 неабелева |
 | `s3_12_23_at_1 / s3_23_12_at_1` | Lemma | свидетели некоммутативности (2 ≠ 3) |
 | `s3_order_is_factorial` | Lemma | \|S3\|=3·2·1=6 |
+| `z2_order` | Definition |  |
 | `gal_quadratic_order` | Lemma | \|Gal квадратичного\|=2 |
 | `gal_cubic_max_order` | Lemma | порядок кубической ≤ 6 |
 | `discriminant_quadratic` | Definition | b²−4c |
@@ -384,7 +398,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Classical counterpart.** Abel-Ruffini and the solvable-series theory are classical; NEW is the 0-axiom ABSTRACT formalization of the perfect=>not-solvable engine over an abstract GroupStr (no classic, no funext), honestly localizing the heavy A5-simplicity to an explicit premise rather than a global axiom.
 - **Tags.** abel-ruffini, solvable-group, perfect, derived-series, 0-axiom, P4
 
-**Lemmas (22):**
+**Lemmas (24):**
 
 | name | kind | role |
 |---|---|---|
@@ -394,6 +408,8 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `comm_eq_id` | Lemma | коммутирующие ⟹ коммутатор = e |
 | `SubGrp` | Record | подгруппа |
 | `fullS/trivialS` | Definition | вся группа / {e} |
+| `mem_equiv` | Definition |  |
+| `contains_comms` | Definition |  |
 | `IsDerived` | Definition | D = производная подгруппа H |
 | `AbelianS` | Definition | подгруппа абелева |
 | `abelian_IsDerived_trivial` | Lemma | абелева ⟹ производная = {e} |
@@ -409,7 +425,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `perfect_nonabelian_not_solvable` | Theorem | ★ perfect+неабелева ⟹ не разрешима |
 | `quintic_galois_group_not_solvable` | Theorem | ★ группа квинтики не разрешима (дано Perfect Quintic) |
 | `boolGroup` | Definition | конкретная Z/2 |
-| `boolGroup_abelian/solvable` | Lemma | Z/2 абелева ⟹ разрешима |
+| `boolGroup_abelian/solvable` | Lemma/Theorem | Z/2 абелева ⟹ разрешима |
 
 **Key lemmas (deep):**
 
@@ -426,9 +442,9 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 **The concrete splitting field of (x^2-2)(x^2-3): roots, generation, basis dimension 4**
 
 - **Topic.** All roots +-sqrt2, +-sqrt3, sqrt6 as elements of E; sqrt2*sqrt3=sqrt6 closure; root sums/products; the generation theorem (every element = combo of basis {1,sqrt2,sqrt3,sqrt6}); basis dimension 4.
-- **Role.** Concrete splitting field, companion to GaloisQ23. Self-contained.
+- **Role.** Concrete splitting field, companion to GaloisQ23. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): Stdlib: QArith (E from GaloisQ23-style 4-tuples).
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith (E from GaloisQ23-style 4-tuples)
+- **Imports.** Stdlib: QArith, Lqa; ToS: algebra.GaloisQ23
 - **E/R/R.** _Elements:_ корни ±√2,±√3,√6 в E; комбинации combo a b c d. _Roles:_ E как поле разложения; базис {1,√2,√3,√6}. _Rules:_ корневые уравнения, √2·√3=√6, generation; basis_dimension=4. _P4:_ конкретное конечное поле разложения, полностью актуально (Element).
 - **Classical counterpart.** Splitting fields are standard; NEW is the explicit construction for (x^2-2)(x^2-3) over Q with all roots +-sqrt2, +-sqrt3, sqrt6 named, the generation theorem, and basis dimension 4 — the concrete companion to GaloisQ23.
 - **Tags.** splitting-field, galois, vein-D, basis, concrete
@@ -525,16 +541,22 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** algebra, kronecker-field, tower-law, eisenstein, quintic, abel-ruffini, S5, P4, 0-axioms
 - **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis.
 
-**Lemmas (300):**
+**Lemmas (367):**
 
 | name | kind | role |
 |---|---|---|
+| `kf_eq_equiv` | Instance |  |
+| `kf_add_proper` | Instance |  |
+| `kf_mul_proper` | Instance |  |
+| `kf_opp_proper` | Instance |  |
+| `kf_inv_proper` | Instance |  |
 | `fp_coeff` | Fixpoint | Fixpoint fp_coeff |
 | `fp_eq` | Definition | Definition fp_eq |
 | `fp_eq_refl` | Lemma | Lemma fp_eq_refl |
 | `fp_eq_sym` | Lemma | Lemma fp_eq_sym |
 | `fp_eq_trans` | Lemma | Lemma fp_eq_trans |
 | `fp_sth` | Lemma | Lemma fp_sth |
+| `fp_eq_equiv` | Instance |  |
 | `fp_coeff_ge_len` | Lemma | Lemma fp_coeff_ge_len |
 | `fp_trim` | Fixpoint | Fixpoint fp_trim |
 | `fp_coeff_trim` | Lemma | Lemma fp_coeff_trim |
@@ -562,6 +584,12 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `fp_shift_compat` | Lemma | Lemma fp_shift_compat |
 | `fp_mul_compat` | Lemma | Lemma fp_mul_compat |
 | `fp_ext` | Lemma | Lemma fp_ext |
+| `fp_add_proper` | Instance |  |
+| `fp_mul_proper` | Instance |  |
+| `fp_opp_proper` | Instance |  |
+| `fp_sub_proper` | Instance |  |
+| `fp_shift_proper` | Instance |  |
+| `fp_scale_proper` | Instance |  |
 | `fp_add_0_l` | Lemma | Lemma fp_add_0_l |
 | `fp_add_comm` | Lemma | Lemma fp_add_comm |
 | `fp_add_assoc` | Lemma | Lemma fp_add_assoc |
@@ -620,6 +648,11 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `kron_root` | Definition | Definition kron_root |
 | `fp_eval_kron_id` | Lemma | Lemma fp_eval_kron_id |
 | `kron_adjoins_root` | Theorem | ★★ класс переменной x = [0;1] является точным корнем p(x) = 0 в F[x]/(p(x)) |
+| `fp_eq_global` | Instance |  |
+| `fp_add_global` | Instance |  |
+| `fp_mul_global` | Instance |  |
+| `fp_opp_global` | Instance |  |
+| `fp_scale_global` | Instance |  |
 | `is_field_hom` | Definition | Definition is_field_hom |
 | `field_hom_opp` | Lemma | Lemma field_hom_opp |
 | `field_hom_comp` | Lemma | Lemma field_hom_comp |
@@ -628,6 +661,14 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `spans` | Definition | Definition spans |
 | `lin_indep` | Definition | Definition lin_indep |
 | `is_basis` | Definition | Definition is_basis |
+| `la_f_equiv` | Instance |  |
+| `la_f_add` | Instance |  |
+| `la_f_mul` | Instance |  |
+| `la_f_opp` | Instance |  |
+| `la_e_equiv` | Instance |  |
+| `la_e_add` | Instance |  |
+| `la_e_mul` | Instance |  |
+| `la_e_opp` | Instance |  |
 | `iota_wd` | Lemma | Lemma iota_wd |
 | `lin_comb_zero_cs` | Lemma | Lemma lin_comb_zero_cs |
 | `lin_comb_add` | Lemma | Lemma lin_comb_add |
@@ -650,17 +691,34 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `prod_basis_cons` | Lemma | Lemma prod_basis_cons |
 | `length_prod_basis` | Lemma | Lemma length_prod_basis |
 | `comp_hom` | Definition | Definition comp_hom |
+| `tl_f_eq` | Instance |  |
+| `tl_l_eq` | Instance |  |
+| `tl_l_add` | Instance |  |
+| `tl_l_mul` | Instance |  |
+| `tl_l_opp` | Instance |  |
+| `tl_m_eq` | Instance |  |
+| `tl_m_add` | Instance |  |
+| `tl_m_mul` | Instance |  |
+| `tl_m_opp` | Instance |  |
 | `kappa_wd` | Lemma | Lemma kappa_wd |
 | `lin_comb_app` | Lemma | Lemma lin_comb_app |
 | `lin_comb_block` | Lemma | Lemma lin_comb_block |
 | `tower_product_basis` | Theorem | ★ произведение базисов образует базис составного расширения M/F |
 | `general_tower_law` | Theorem | ★★ общий закон башни степеней [M:F] = [M:L] * [L:F] для произвольных полей |
+| `kb_f_eq` | Instance |  |
+| `kb_f_add` | Instance |  |
+| `kb_f_mul` | Instance |  |
+| `kb_f_opp` | Instance |  |
 | `kron_of_is_field_hom` | Lemma | Lemma kron_of_is_field_hom |
 | `kron_pows` | Fixpoint | Fixpoint kron_pows |
 | `length_kron_pows` | Lemma | Lemma length_kron_pows |
 | `lin_comb_map_shift` | Lemma | Lemma lin_comb_map_shift |
 | `lin_comb_kron_pows` | Lemma | Lemma lin_comb_kron_pows |
 | `kron_power_basis` | Theorem | ★ степенной базис {1, alpha, ..., alpha^(d-1)} длины deg p для F[x]/(p(x)) |
+| `cs_f_eq` | Instance |  |
+| `cs_f_add` | Instance |  |
+| `cs_f_mul` | Instance |  |
+| `cs_f_opp` | Instance |  |
 | `vec_add` | Fixpoint | Fixpoint vec_add |
 | `vec_scale` | Definition | Definition vec_scale |
 | `vec_sub` | Definition | Definition vec_sub |
@@ -678,6 +736,18 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `vec_comb_add_cs` | Lemma | Lemma vec_comb_add_cs |
 | `vec_comb_scale_cs` | Lemma | Lemma vec_comb_scale_cs |
 | `vec_in_span_dec_prop` | Theorem | ★ конструктивный строковый алгоритм Гаусса проверки принадлежности линейной оболочке в F^m |
+| `sd_f_eq` | Instance |  |
+| `sd_f_add` | Instance |  |
+| `sd_f_mul` | Instance |  |
+| `sd_f_opp` | Instance |  |
+| `sd_l_eq` | Instance |  |
+| `sd_l_add` | Instance |  |
+| `sd_l_mul` | Instance |  |
+| `sd_l_opp` | Instance |  |
+| `sd_m_eq` | Instance |  |
+| `sd_m_add` | Instance |  |
+| `sd_m_mul` | Instance |  |
+| `sd_m_opp` | Instance |  |
 | `sd_kappa_wd` | Lemma | Lemma sd_kappa_wd |
 | `lin_comb_vec_add` | Lemma | Lemma lin_comb_vec_add |
 | `lin_comb_vec_eq` | Lemma | Lemma lin_comb_vec_eq |
@@ -687,10 +757,18 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `subextension_degree_divides` | Theorem | ★★ делимость степени промежуточного подполя [L:F] \| [M:F] |
 | `Q_field_nontrivial` | Lemma | Lemma Q_field_nontrivial |
 | `qx_is_field_hom` | Lemma | Lemma qx_is_field_hom |
+| `qxh_eq` | Instance |  |
+| `qxh_add` | Instance |  |
+| `qxh_mul` | Instance |  |
+| `qxh_opp` | Instance |  |
 | `qx_std_basis` | Lemma | Lemma qx_std_basis |
 | `quad_tower_has_pow2_basis` | Theorem | ★ базис размера 2^h на каждом h-м этаже квадратичной башни QuadTower |
 | `lead_nz_fp_len_Q` | Lemma | Lemma lead_nz_fp_len_Q |
 | `irreducible_Q_to_fp` | Lemma | Lemma irreducible_Q_to_fp |
+| `eh_eq` | Instance |  |
+| `eh_add` | Instance |  |
+| `eh_mul` | Instance |  |
+| `eh_opp` | Instance |  |
 | `eh_iota_wd` | Lemma | Lemma eh_iota_wd |
 | `fp_eval_ext_add` | Lemma | Lemma fp_eval_ext_add |
 | `fp_eval_ext_opp` | Lemma | Lemma fp_eval_ext_opp |
@@ -702,6 +780,10 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `quad_tower_irreducible_root_deg_divides_pow2` | Theorem | ★★ корень неприводимого многочлена f на h-м этаже QuadTower вынуждает deg f \| 2^h |
 | `odd_factor_not_div_pow2` | Lemma | Lemma odd_factor_not_div_pow2 |
 | `odd_degree_irreducible_no_root_in_quad_tower` | Theorem | ★★ ни один неприводимый многочлен с нечётным простым делителем степени не имеет корня в QuadTower |
+| `eoq_q_eq` | Instance |  |
+| `eoq_q_add` | Instance |  |
+| `eoq_q_mul` | Instance |  |
+| `eoq_q_opp` | Instance |  |
 | `zp_coeff` | Fixpoint | Fixpoint zp_coeff |
 | `zp_add` | Fixpoint | Fixpoint zp_add |
 | `zp_scale` | Definition | Definition zp_scale |
@@ -738,6 +820,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `quintic_field_degree_5_and_root` | Theorem | ★ базис длины 5 и точный присоединённый корень для QuinticField |
 | `quintic_x5m6x3_no_root_in_quad_tower` | Theorem | ★ неконструктивность корней x^5 - 6x + 3 в любой квадратичной башне QuadTower |
 | `q5_eval` | Definition | Definition q5_eval |
+| `q5_eval_proper` | Instance |  |
 | `q5_eval_eq_poly` | Lemma | Lemma q5_eval_eq_poly |
 | `q5_slope4` | Definition | Definition q5_slope4 |
 | `q5_diff_factor` | Lemma | Lemma q5_diff_factor |
@@ -850,59 +933,109 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Divided differences, squarefree reduction, Sturm chains, bivariate resultants, Kronecker factorization, Kronecker-Trager number-field splitting, and computable algebraic closure tower over Q
 - **Role.** flagship-synthesis
 - **Counts.** Qed 429 / Admitted 0 / axioms 0
-- **Imports.** stdlib.GroupTheory; stdlib.RingField; CauchyReal; algebra.FieldExtension; algebra.QuadraticExtension; algebra.IrreducibilityQ; algebra.QuadraticTower; algebra.KroneckerTowerQuintic; algebra.AlgebraicClosureProcess; Countability_Q; process.ProcessCore
+- **Imports.** Stdlib: QArith, Qabs, QArith.Qreduction, Lia, ZArith, Znumtheory, List, Bool, PeanoNat, Logic.Eqdep_dec, Lqa, Setoid, Morphisms, Ring, Ring_theory; ToS: stdlib.GroupTheory; ToS: stdlib.RingField; ToS: CauchyReal; ToS: algebra.FieldExtension; ToS: algebra.QuadraticExtension; ToS: algebra.IrreducibilityQ; ToS: algebra.QuadraticTower; ToS: algebra.KroneckerTowerQuintic; ToS: algebra.AlgebraicClosureProcess; ToS: Countability_Q; ToS: process.ProcessCore
 - **E/R/R.** _Elements:_ многочлены в Q[x] и Q[x, y], знаковые евклидовы цепи Штурма, рациональные изолирующие отрезки [a, b], процессы Коши R : nat -> Q, простые числовые поля Q[x]/(M(x)) и канонические Qred-нормализованные элементы ступеней Qbar_field n. _Roles:_ разделённая разность Delta_P(x, y) как точный свидетель наклона; бесквадратное ядро sf(P) = P/gcd(P, P') как порождающий радикала; разность знакоперемен V(a) - V(b) как счётчик корней; двумерный аннулятор c(G(x, y)) как результант; башня Qbar_tower : ACP.AlgTower как процессное алгебраическое замыкание Q. _Rules:_ P(x) - P(y) = (x - y)*Delta_P(x, y), P \| sf(P)^m и автоматическая фундаментальность \|P(R_n)\| -> 0 => is_Cauchy R на отделённом от нулей P' отрезке; евклидова изоляция Штурма ровно V(a) - V(b) корней с шагом Безу–Липшица delta > 0 без Гейне–Бореля; замкнутость подполя вещественных алгебраических процессов с безмарковским отделителем; полная факторизация Кронекера в Q[x], разложение Кронекера–Трагера над Q[x]/(M(x)) и полное расщепление каждого непостоянного многочлена над Q и над каждой конечной ступенью Qbar_field m. _P4:_ алгебраические числа и алгебраическое замыкание Q-bar не требуют ни дедекиндовых сечений, ни леммы Цорна / аксиомы выбора: каждый вещественный корень есть класс эквивалентности рациональных процессов под конечным полиномиальным правилом, а Q-bar есть открытая вычислимая башня конечномерных полей Qbar_field n с каноническим лейбницевским равенством, где каждый элемент и каждое разложение локализованы на конечной ступени.
 - **Classical counterpart.** Sturm's root-counting theorem (1829), univariate Hilbert Nullstellensatz (radical generation by squarefree core), Sylvester resultant arithmetic of algebraic numbers, Kronecker's polynomial factorization over Q[x] (1882), Kronecker-Trager primitive element splitting, and Steinitz's algebraic closure of Q (1910). Classical ZFC treatments prove root convergence via Dedekind completeness, Sturm's theorem via Heine-Borel compactness + LEM, algebraic subfield closure via embedding into C, real algebraic invertibility via Markov's principle or LEM, and the existence of Q-bar via Zorn's Lemma (Axiom of Choice) on maximal ideals; HERE all four layers hold constructively in 0 axioms over Q.
 - **Tags.** sturm-theorem, divided-differences, squarefree, resultant, algebraic-numbers, kronecker-factorization, primitive-element, algebraic-closure, zorn-free, 0-axioms
 - **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis.
 
-**Lemmas (427):**
+**Lemmas (844):**
 
 | name | kind | role |
 |---|---|---|
+| `qp_coeff` | Definition |  |
+| `qp_eq` | Definition |  |
+| `qp_trim` | Definition |  |
+| `qp_deg` | Definition |  |
+| `qp_add` | Definition |  |
+| `qp_opp` | Definition |  |
+| `qp_sub` | Definition |  |
+| `qp_scale` | Definition |  |
+| `qp_mul` | Definition |  |
+| `qp_div` | Definition |  |
+| `qp_gcd` | Definition |  |
+| `qp_qred` | Definition |  |
+| `qeq_equiv_inst` | Instance |  |
+| `qplus_proper_inst` | Instance |  |
+| `qmult_proper_inst` | Instance |  |
+| `qopp_proper_inst` | Instance |  |
+| `qminus_proper_inst` | Instance |  |
+| `qf_eq_equiv` | Instance |  |
+| `qf_add_proper` | Instance |  |
+| `qf_mul_proper` | Instance |  |
+| `qf_opp_proper` | Instance |  |
+| `qp_eq_equiv` | Instance |  |
+| `qp_add_proper` | Instance |  |
+| `qp_mul_proper` | Instance |  |
+| `qp_opp_proper` | Instance |  |
+| `qp_sub_proper` | Instance |  |
+| `qp_scale_proper` | Instance |  |
+| `qp_cons_proper` | Instance |  |
+| `qp_coeff_proper` | Instance |  |
+| `qfp_eq_equiv` | Instance |  |
+| `qfp_add_proper` | Instance |  |
+| `qfp_mul_proper` | Instance |  |
+| `qfp_opp_proper` | Instance |  |
+| `qfp_sub_proper` | Instance |  |
 | `qp_sth` | Lemma |  |
 | `qp_ext` | Lemma |  |
 | `qp_rth` | Lemma |  |
 | `sca_qabs_wd` | Lemma |  |
 | `qp_qred_eq` | Lemma |  |
 | `qp_len_qred` | Lemma |  |
+| `qp_eval` | Fixpoint |  |
 | `qp_eval_wd_x` | Lemma |  |
 | `qp_eval_nil_zero` | Lemma |  |
 | `qp_eval_compat` | Lemma |  |
+| `qp_eval_proper` | Instance |  |
 | `qp_eval_add` | Lemma |  |
 | `qp_eval_opp` | Lemma |  |
 | `qp_eval_sub` | Lemma |  |
 | `qp_eval_scale` | Lemma |  |
 | `qp_eval_mul` | Lemma |  |
 | `qp_eval_ext_Q` | Lemma |  |
+| `qp_deriv` | Fixpoint |  |
+| `qp_div_diff` | Fixpoint |  |
 | `qp_eval_diff_factor` | Theorem |  |
 | `qp_div_diff_diag` | Theorem |  |
 | `qp_div_diff_sym` | Lemma |  |
 | `qp_div_diff_zero_poly` | Lemma |  |
 | `qp_div_diff_compat` | Lemma |  |
+| `qp_div_diff_proper` | Instance |  |
 | `qp_coeff_deriv` | Lemma |  |
+| `qp_deriv_proper` | Instance |  |
 | `qp_deriv_add` | Lemma |  |
 | `qp_deriv_scale` | Lemma |  |
 | `qp_scale_eq_mul_const` | Lemma |  |
 | `qp_mul_const_const` | Lemma |  |
 | `qp_deriv_mul` | Lemma |  |
 | `qp_len_deriv` | Lemma |  |
+| `qp_box_bound` | Fixpoint |  |
 | `qp_box_bound_nonneg` | Lemma |  |
 | `qp_eval_le_box_bound` | Lemma |  |
+| `qp_div_diff_bound` | Fixpoint |  |
 | `qp_div_diff_bound_nonneg` | Lemma |  |
 | `qp_div_diff_le_bound` | Lemma |  |
+| `qp_lip_const` | Definition |  |
 | `qp_lip_const_pos` | Lemma |  |
 | `qp_eval_lipschitz` | Lemma |  |
+| `qp_slope_lip` | Fixpoint |  |
 | `qp_slope_lip_nonneg` | Lemma |  |
 | `qp_div_diff_lipschitz` | Lemma |  |
 | `qp_div_diff_near_deriv` | Lemma |  |
+| `box_radius` | Definition |  |
 | `box_radius_pos` | Lemma |  |
 | `in_interval_abs_le_radius` | Lemma |  |
+| `gives_alg_root` | Definition |  |
+| `sep_slope` | Definition |  |
 | `sep_slope_from_deriv_at_left` | Lemma |  |
 | `sep_slope_stability` | Lemma |  |
 | `alg_root_auto_Cauchy` | Theorem |  |
 | `alg_root_unique_class` | Theorem |  |
+| `alg_bisect` | Definition |  |
 | `alg_bisect_gives_root` | Theorem |  |
+| `qp_is_squarefree` | Definition |  |
+| `qp_squarefree` | Definition |  |
 | `qp_squarefree_bezout` | Lemma |  |
 | `irreducible_is_squarefree` | Lemma |  |
 | `squarefree_root_deriv_separated` | Theorem |  |
@@ -912,6 +1045,8 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `qp_gauss` | Lemma |  |
 | `qp_div_exact_of_divides` | Lemma |  |
 | `qp_divides_len_le` | Lemma |  |
+| `qp_pow` | Fixpoint |  |
+| `qp_pow_proper` | Instance |  |
 | `qp_deriv_pow` | Lemma |  |
 | `exists_squarefree_divisor` | Lemma |  |
 | `extract_coprime_power` | Lemma |  |
@@ -920,6 +1055,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `qp_pow_add` | Lemma |  |
 | `qp_sfg_divides_sfp` | Lemma |  |
 | `qp_divides_pow_squarefree` | Theorem |  |
+| `qpow` | Fixpoint |  |
 | `qp_eval_pow` | Lemma |  |
 | `qabs_qpow` | Lemma |  |
 | `qpow_pos` | Lemma |  |
@@ -927,21 +1063,38 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `qpow_mono_le` | Lemma |  |
 | `qpow_reflect_lt` | Lemma |  |
 | `gives_alg_root_iff_squarefree` | Theorem |  |
+| `q_sgn` | Definition |  |
 | `q_sgn_zero_iff` | Lemma |  |
 | `q_sgn_neg_iff` | Lemma |  |
 | `q_sgn_pos_iff` | Lemma |  |
 | `q_sgn_pm1_of_nz` | Lemma |  |
 | `q_sgn_wd` | Lemma |  |
 | `q_sgn_same_of_near` | Lemma |  |
+| `filter_nz_sgn` | Fixpoint |  |
+| `count_sign_changes` | Fixpoint |  |
+| `sign_variations` | Definition |  |
+| `sturm_eval_list` | Definition |  |
+| `sturm_var_chain` | Definition |  |
 | `filter_nz_sgn_all_pm1` | Lemma |  |
 | `count_sign_changes_cons2` | Lemma |  |
 | `parity_sign_changes` | Lemma |  |
 | `triple_opposite_var` | Lemma |  |
+| `is_firm_poly` | Definition |  |
+| `well_separated_chain` | Inductive |  |
 | `wsc_head_firm` | Lemma |  |
 | `firm_head_filter_cons` | Lemma |  |
 | `firm_chain_var_eq` | Theorem |  |
+| `sturm_tail` | Fixpoint |  |
+| `sturm_chain_sf` | Definition |  |
+| `sturm_chain` | Definition |  |
+| `sturm_var` | Definition |  |
+| `sturm_root_count` | Definition |  |
+| `adj_coprime` | Inductive |  |
+| `sturm_triples` | Inductive |  |
 | `sturm_tail_invariants` | Lemma |  |
 | `sturm_chain_sf_invariants` | Lemma |  |
+| `q_min` | Definition |  |
+| `q_max` | Definition |  |
 | `q_min_le_l` | Lemma |  |
 | `q_min_le_r` | Lemma |  |
 | `q_min_pos` | Lemma |  |
@@ -949,17 +1102,33 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `q_max_ge_r` | Lemma |  |
 | `qdiv_exact` | Lemma |  |
 | `qabs_pos_of_nz` | Lemma |  |
+| `pair_bezout_eta` | Definition |  |
 | `pair_bezout_eta_spec` | Lemma |  |
+| `chain_pair_eta` | Fixpoint |  |
+| `chain_eta_min` | Definition |  |
+| `chain_quot_max` | Fixpoint |  |
+| `chain_lip_max` | Fixpoint |  |
+| `adj_in` | Inductive |  |
+| `triple_in` | Inductive |  |
 | `chain_pair_eta_spec` | Lemma |  |
 | `chain_quot_max_spec` | Lemma |  |
 | `chain_lip_max_spec` | Lemma |  |
+| `sturm_step_delta` | Definition |  |
 | `sturm_suffix_well_separated` | Lemma |  |
 | `last_nonempty_irrel` | Lemma |  |
 | `sturm_params_spec` | Lemma |  |
 | `sturm_step_delta_pos` | Lemma |  |
 | `sturm_non_double_zero` | Lemma |  |
 | `sturm_local_dichotomy` | Theorem |  |
+| `q_ceil_nat` | Definition |  |
 | `q_ceil_nat_gt` | Lemma |  |
+| `sturm_partition_aux` | Fixpoint |  |
+| `sturm_partition` | Definition |  |
+| `sturm_roots_from_boxes` | Fixpoint |  |
+| `sturm_isolate_roots` | Definition |  |
+| `proc_strictly_lt` | Definition |  |
+| `strictly_ordered_procs` | Inductive |  |
+| `valid_sturm_mesh` | Inductive |  |
 | `sturm_partition_aux_valid` | Lemma |  |
 | `sturm_partition_valid` | Lemma |  |
 | `gives_alg_root_widen` | Lemma |  |
@@ -976,6 +1145,10 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `sturm_count_quintic_x5m6x3` | Example |  |
 | `sturm_count_x2_plus_1` | Example |  |
 | `sturm_count_multiple_x2m2_sq` | Example |  |
+| `qv_nth` | Definition |  |
+| `qv_lin_comb` | Fixpoint |  |
+| `qv_dot` | Fixpoint |  |
+| `qv_elim_vec` | Definition |  |
 | `qv_nth_map_seq` | Lemma |  |
 | `qv_elim_vec_nth` | Lemma |  |
 | `sca_firstn_len_exact` | Lemma |  |
@@ -985,11 +1158,21 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `qv_lin_comb_app_prefix` | Lemma |  |
 | `qv_lin_comb_app_exact` | Lemma |  |
 | `qv_lin_comb_all_zero` | Lemma |  |
+| `extract_pivot` | Fixpoint |  |
 | `extract_pivot_spec` | Lemma |  |
+| `min_dep_poly` | Fixpoint |  |
 | `last_app_nonempty` | Lemma |  |
 | `qv_elim_lin_comb` | Lemma |  |
 | `min_dep_poly_spec` | Theorem |  |
 | `min_dep_poly_nonconst` | Corollary |  |
+| `bp_eval` | Fixpoint |  |
+| `bp_add` | Fixpoint |  |
+| `bp_opp` | Definition |  |
+| `bp_sub` | Definition |  |
+| `bp_scale_x` | Definition |  |
+| `bp_mul` | Fixpoint |  |
+| `bp_pow` | Fixpoint |  |
+| `bp_of_y` | Definition |  |
 | `bp_eval_add` | Lemma |  |
 | `bp_eval_opp` | Lemma |  |
 | `bp_eval_sub` | Lemma |  |
@@ -997,6 +1180,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `bp_eval_mul` | Lemma |  |
 | `bp_eval_pow` | Lemma |  |
 | `bp_eval_of_y` | Lemma |  |
+| `bp_divmod_y` | Fixpoint |  |
 | `qp_eval_firstn_len` | Lemma |  |
 | `bp_eval_drop_last_zero` | Lemma |  |
 | `bp_nth_add` | Lemma |  |
@@ -1004,22 +1188,44 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `bp_nth_scale_of_y` | Lemma |  |
 | `bp_length_add` | Lemma |  |
 | `bp_divmod_y_spec` | Lemma |  |
+| `biv_divmod` | Definition |  |
+| `biv_red` | Definition |  |
+| `biv_flatten` | Definition |  |
 | `biv_divmod_spec` | Lemma |  |
 | `nth_concat_blocks` | Lemma |  |
 | `biv_flatten_nth` | Lemma |  |
+| `horner_sum_idx` | Fixpoint |  |
 | `horner_sum_zero` | Lemma |  |
 | `qp_eval_as_horner` | Lemma |  |
 | `bp_eval_as_horner` | Lemma |  |
+| `bp_lin_comb_eval` | Fixpoint |  |
 | `bp_lin_comb_reduced_zero` | Lemma |  |
+| `bp_lin_comb_poly` | Fixpoint |  |
 | `bp_eval_lin_comb_poly` | Lemma |  |
+| `biv_annihilator_cert` | Definition |  |
+| `biv_annihilator` | Definition |  |
 | `biv_red_one_entry00` | Lemma |  |
 | `qp_eval_lin_comb_pows` | Lemma |  |
 | `biv_annihilator_spec` | Theorem |  |
+| `bp_x_plus_y` | Definition |  |
+| `bp_x_minus_y` | Definition |  |
+| `bp_x_mul_y` | Definition |  |
 | `bp_eval_x_plus_y` | Lemma |  |
 | `bp_eval_x_minus_y` | Lemma |  |
 | `bp_eval_x_mul_y` | Lemma |  |
 | `biv_annihilator_sqrt2_plus_sqrt3` | Example |  |
 | `biv_annihilator_sqrt2_mul_sqrt3` | Example |  |
+| `proc_zero` | Definition |  |
+| `proc_one` | Definition |  |
+| `proc_of_Q` | Definition |  |
+| `proc_add` | Definition |  |
+| `proc_opp` | Definition |  |
+| `proc_sub` | Definition |  |
+| `proc_mul` | Definition |  |
+| `proc_inv` | Definition |  |
+| `proc_apart_zero` | Definition |  |
+| `is_alg_real_proc` | Definition |  |
+| `bp_box_bound` | Fixpoint |  |
 | `bp_box_bound_nonneg` | Lemma |  |
 | `bp_eval_le_box_bound` | Lemma |  |
 | `biv_annihilator_gives_root` | Lemma |  |
@@ -1037,61 +1243,100 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `alg_real_proc_mul` | Theorem |  |
 | `alg_real_proc_zero_or_apart` | Theorem |  |
 | `alg_real_proc_apart_iff_not_zero` | Corollary |  |
+| `qp_strip_zero_roots` | Fixpoint |  |
+| `qp_reciprocal_annihilator` | Definition |  |
 | `qp_eval_app` | Lemma |  |
 | `qpow_inv_cancel` | Lemma |  |
 | `qp_eval_rev_reciprocal` | Lemma |  |
 | `qp_strip_zero_roots_spec` | Lemma |  |
+| `prefix_max_abs` | Fixpoint |  |
 | `prefix_max_abs_ge` | Lemma |  |
 | `prefix_max_abs_nonneg` | Lemma |  |
 | `alg_real_proc_inv` | Theorem |  |
 | `algebraic_real_subfield_closure` | Theorem |  |
+| `smallest_div_from` | Fixpoint |  |
 | `smallest_div_from_spec` | Lemma |  |
 | `exists_prime_divisor_Z` | Lemma |  |
+| `zp_eval` | Fixpoint |  |
 | `zp_eval_to_Q` | Lemma |  |
 | `zp_eval_add` | Lemma |  |
 | `zp_eval_scale` | Lemma |  |
 | `zp_eval_mul` | Lemma |  |
+| `qp_to_prim_Z` | Definition |  |
 | `qp_to_prim_Z_spec` | Lemma |  |
 | `gauss_primitive_factorization` | Lemma |  |
+| `z_divisors` | Definition |  |
 | `z_divisors_complete` | Lemma |  |
+| `z_tuples` | Fixpoint |  |
 | `z_tuples_complete` | Lemma |  |
+| `qp_interp_pts_fuel` | Fixpoint |  |
+| `qp_interp_pts` | Definition |  |
 | `qp_interp_pts_spec` | Lemma |  |
 | `qp_len_linear` | Lemma |  |
 | `qp_factor_root` | Lemma |  |
 | `qp_zero_of_roots` | Lemma |  |
 | `qp_eq_of_agree_nat` | Lemma |  |
+| `qp_interp_nat` | Definition |  |
 | `qp_interp_nat_recover` | Lemma |  |
+| `qp_monic` | Definition |  |
 | `qp_monic_spec` | Lemma |  |
+| `qp_find_nat_root` | Fixpoint |  |
 | `qp_find_nat_root_spec` | Lemma |  |
+| `qp_search_candidates` | Fixpoint |  |
 | `qp_search_candidates_spec` | Lemma |  |
+| `qp_find_factor` | Definition |  |
 | `qp_find_factor_spec` | Theorem |  |
 | `qp_irreducible_dec` | Corollary |  |
+| `qp_factor_fuel` | Fixpoint |  |
+| `qp_factor` | Definition |  |
+| `qp_prod_list` | Fixpoint |  |
 | `qp_prod_list_app` | Lemma |  |
 | `qp_factor_spec` | Theorem |  |
 | `qp_factor_biquad_2_3` | Example |  |
 | `qp_factor_sqrt2_plus_sqrt3_irr` | Example |  |
 | `qp_factor_quintic_irr` | Example |  |
+| `SimpleNF` | Record |  |
+| `nf_field` | Definition |  |
+| `nf_dim` | Definition |  |
 | `nf_dim_pos` | Lemma |  |
 | `nf_eq_dec` | Lemma |  |
+| `nf_iota_Q` | Definition |  |
 | `nf_iota_is_hom` | Lemma |  |
 | `nf_nontrivial` | Lemma |  |
 | `qp_x_irreducible` | Lemma |  |
 | `qp_x_monic` | Lemma |  |
+| `nf_Q` | Definition |  |
+| `rsub` | Definition |  |
 | `cr_sth` | Lemma |  |
 | `cr_ext` | Lemma |  |
 | `cr_add_comm` | Lemma |  |
 | `cr_rth` | Lemma |  |
+| `is_q_ring_hom` | Definition |  |
 | `q_ring_hom_inj` | Lemma |  |
+| `qp_eval_ring` | Fixpoint |  |
+| `bp_eval_ring` | Fixpoint |  |
+| `bp_eq` | Definition |  |
+| `bp_comp_uni` | Fixpoint |  |
+| `bp_of_x` | Definition |  |
+| `bp_lift_y` | Definition |  |
 | `bp_eval_of_x` | Lemma |  |
 | `bp_eval_lift_y` | Lemma |  |
 | `bp_eval_comp_uni` | Lemma |  |
 | `qp_eq_of_eval_all_Q` | Lemma |  |
 | `bp_eval_as_poly_y` | Lemma |  |
 | `bp_eq_of_eval_all_Q` | Lemma |  |
+| `qp_div_diff_biv` | Fixpoint |  |
 | `bp_eval_div_diff_biv` | Lemma |  |
+| `bp_diag_poly` | Fixpoint |  |
 | `qp_eval_bp_diag` | Lemma |  |
+| `bp_div_diff_diag_y` | Fixpoint |  |
 | `bp_eval_div_diff_diag_y` | Lemma |  |
+| `qp_second_div_diff_biv` | Definition |  |
 | `qp_eval_second_div_diff` | Lemma |  |
+| `rep_eq` | Instance |  |
+| `rep_add` | Instance |  |
+| `rep_mul` | Instance |  |
+| `rep_opp` | Instance |  |
 | `qp_eval_ring_wd` | Lemma |  |
 | `qp_eval_ring_add` | Lemma |  |
 | `qp_eval_ring_scale` | Lemma |  |
@@ -1106,6 +1351,17 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `biv_annihilator_ring_zero` | Theorem |  |
 | `qp_div_diff_ring_factor` | Lemma |  |
 | `qp_deriv_minus_div_diff_ring` | Lemma |  |
+| `mcq_eq` | Instance |  |
+| `mcq_add` | Instance |  |
+| `mcq_mul` | Instance |  |
+| `mcq_opp` | Instance |  |
+| `rp_coeff` | Fixpoint |  |
+| `rp_eq` | Definition |  |
+| `rp_add` | Fixpoint |  |
+| `rp_opp` | Fixpoint |  |
+| `rp_sub` | Definition |  |
+| `rp_scale` | Fixpoint |  |
+| `rp_mul` | Fixpoint |  |
 | `rp_coeff_nil` | Lemma |  |
 | `rp_coeff_add` | Lemma |  |
 | `rp_coeff_opp` | Lemma |  |
@@ -1118,6 +1374,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `rp_cons_compat` | Lemma |  |
 | `rp_rth` | Lemma |  |
 | `rp_ext` | Lemma |  |
+| `rk_eq` | Definition |  |
 | `rk_refl` | Lemma |  |
 | `rk_sym` | Lemma |  |
 | `rk_trans` | Lemma |  |
@@ -1132,39 +1389,94 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `rp_mul_comm_grp` | Lemma |  |
 | `rp_mul_1_l_grp` | Lemma |  |
 | `rp_distrib_l_grp` | Lemma |  |
+| `KronGroup_comm` | Definition |  |
+| `KronRing_comm` | Definition |  |
+| `rp_shift_red` | Definition |  |
+| `rp_monic_red` | Fixpoint |  |
 | `rp_coeff_map_seq` | Lemma |  |
 | `rp_shift_red_coeff` | Lemma |  |
 | `rp_shift_red_compat` | Lemma |  |
+| `rp_shift_red_proper` | Instance |  |
 | `rp_shift_red_nil` | Lemma |  |
 | `rp_shift_red_add` | Lemma |  |
 | `rp_shift_red_scale` | Lemma |  |
 | `rp_monic_red_compat` | Lemma |  |
+| `rp_monic_red_proper` | Instance |  |
 | `rp_monic_red_add` | Lemma |  |
 | `rp_monic_red_scale` | Lemma |  |
 | `rp_monic_red_short` | Lemma |  |
+| `rp_monom_r` | Fixpoint |  |
 | `rp_app_monic_decomp` | Lemma |  |
 | `rp_monic_red_poly_zero` | Lemma |  |
 | `rp_monic_red_mul_poly_zero` | Lemma |  |
 | `monic_kron_nontrivial` | Theorem |  |
+| `rk_of` | Definition |  |
+| `rk_root` | Definition |  |
+| `rp_eval_at` | Fixpoint |  |
 | `rk_eval_poly_root` | Lemma |  |
 | `rk_q_ring_hom` | Lemma |  |
+| `fph_eq` | Instance |  |
+| `fph_add` | Instance |  |
+| `fph_mul` | Instance |  |
+| `fph_opp` | Instance |  |
+| `fph_inv` | Instance |  |
+| `fph_peq` | Instance |  |
+| `fph_padd` | Instance |  |
+| `fph_pmul` | Instance |  |
+| `fph_popp` | Instance |  |
+| `fp_monic_F` | Definition |  |
 | `fp_monic_F_spec` | Lemma |  |
+| `fp_deriv_F` | Fixpoint |  |
+| `nat_in_F` | Fixpoint |  |
 | `fp_coeff_deriv_F` | Lemma |  |
 | `fp_coprime_gauss` | Lemma |  |
 | `fp_divides_same_len` | Lemma |  |
 | `fp_factor_root_F` | Lemma |  |
+| `chd_eq` | Instance |  |
+| `chd_add` | Instance |  |
+| `chd_mul` | Instance |  |
+| `chd_opp` | Instance |  |
+| `chd_peq` | Instance |  |
+| `chd_padd` | Instance |  |
+| `chd_pmul` | Instance |  |
+| `chd_popp` | Instance |  |
+| `chd_pcons` | Instance |  |
+| `rp_horner_div` | Fixpoint |  |
 | `rp_horner_div_spec` | Lemma |  |
 | `rp_horner_div_monic` | Lemma |  |
 | `rp_cancel_monic_linear` | Lemma |  |
+| `NFExtData` | Record |  |
+| `qp_rem_q` | Definition |  |
+| `alg_vec` | Definition |  |
 | `fp_rem_len_lt` | Lemma |  |
 | `qp_rem_linear` | Lemma |  |
 | `alg_vec_zero_iff` | Lemma |  |
+| `av_feq` | Instance |  |
+| `av_fadd` | Instance |  |
+| `av_fmul` | Instance |  |
+| `av_fopp` | Instance |  |
+| `av_peq` | Instance |  |
+| `av_padd` | Instance |  |
+| `av_pmul` | Instance |  |
+| `av_popp` | Instance |  |
+| `av_pscale` | Instance |  |
 | `fp_rem_unique_F` | Lemma |  |
 | `alg_vec_entry` | Lemma |  |
 | `qp_rem_compat_M` | Lemma |  |
 | `alg_vec_compat` | Lemma |  |
 | `alg_vec_linear` | Lemma |  |
 | `alg_vec_one_entry0` | Lemma |  |
+| `is_fld_to_ring_hom` | Definition |  |
+| `fp_eval_in_ring` | Fixpoint |  |
+| `phe_feq` | Instance |  |
+| `phe_peq` | Instance |  |
+| `phe_fadd` | Instance |  |
+| `phe_fmul` | Instance |  |
+| `phe_fopp` | Instance |  |
+| `phe_req` | Instance |  |
+| `phe_radd` | Instance |  |
+| `phe_rmul` | Instance |  |
+| `phe_ropp` | Instance |  |
 | `phi_opp_hom` | Lemma |  |
 | `fld_to_ring_hom_inj` | Lemma |  |
 | `fp_eval_in_ring_wd` | Lemma |  |
@@ -1175,13 +1487,57 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `root_in_ring_induces_hom` | Lemma |  |
 | `q_ring_hom_iff_fld` | Lemma |  |
 | `qp_eval_ring_eq_fp` | Lemma |  |
+| `alg_ring` | Definition |  |
+| `alg_q_hom` | Definition |  |
+| `pows_from_A` | Fixpoint |  |
+| `pows_in_A` | Definition |  |
 | `length_pows_from_A` | Lemma |  |
+| `arp_feq` | Instance |  |
+| `arp_fadd` | Instance |  |
+| `arp_fmul` | Instance |  |
+| `arp_fopp` | Instance |  |
+| `arp_peq` | Instance |  |
+| `arp_padd` | Instance |  |
+| `arp_pmul` | Instance |  |
+| `arp_popp` | Instance |  |
 | `alg_q_hom_spec` | Lemma |  |
 | `alg_ring_nontrivial` | Lemma |  |
 | `alg_vec_lin_comb_eval` | Lemma |  |
+| `alg_mu` | Definition |  |
 | `alg_mu_annihilates` | Lemma |  |
+| `FactorScanResult` | Inductive |  |
+| `alg_scan_factors` | Fixpoint |  |
 | `qp_deg_prod_list_ge` | Lemma |  |
+| `ssp_feq` | Instance |  |
+| `ssp_fadd` | Instance |  |
+| `ssp_fmul` | Instance |  |
+| `ssp_fopp` | Instance |  |
+| `ssp_peq` | Instance |  |
+| `ssp_padd` | Instance |  |
+| `ssp_pmul` | Instance |  |
+| `ssp_popp` | Instance |  |
+| `ssp_pscale` | Instance |  |
 | `alg_scan_factors_spec` | Lemma |  |
+| `shift_gamma` | Definition |  |
+| `Ks_nf` | Definition |  |
+| `phi_s` | Definition |  |
+| `sa_feq` | Instance |  |
+| `sa_fadd` | Instance |  |
+| `sa_fmul` | Instance |  |
+| `sa_fopp` | Instance |  |
+| `sa_peq` | Instance |  |
+| `sa_padd` | Instance |  |
+| `sa_pmul` | Instance |  |
+| `sa_popp` | Instance |  |
+| `sa_pscale` | Instance |  |
+| `sa_fseq` | Instance |  |
+| `sa_fsadd` | Instance |  |
+| `sa_fsmul` | Instance |  |
+| `sa_fsopp` | Instance |  |
+| `sa_aeq` | Instance |  |
+| `sa_aadd` | Instance |  |
+| `sa_amul` | Instance |  |
+| `sa_aopp` | Instance |  |
 | `phi_s_is_hom` | Lemma |  |
 | `phi_s_inj` | Lemma |  |
 | `phi_s_q` | Lemma |  |
@@ -1191,12 +1547,44 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `fp_eval_t_A_id` | Lemma |  |
 | `gamma_plus_s_theta` | Lemma |  |
 | `alg_good_shift_extract` | Theorem |  |
+| `bs_feq` | Instance |  |
+| `bs_fadd` | Instance |  |
+| `bs_fmul` | Instance |  |
+| `bs_fopp` | Instance |  |
+| `bs_peq` | Instance |  |
+| `bs_padd` | Instance |  |
+| `bs_pmul` | Instance |  |
+| `bs_popp` | Instance |  |
+| `bs_pscale` | Instance |  |
+| `bs_fseq` | Instance |  |
+| `bs_fsadd` | Instance |  |
+| `bs_fsmul` | Instance |  |
+| `bs_fsopp` | Instance |  |
+| `bs_aeq` | Instance |  |
+| `bs_aadd` | Instance |  |
+| `bs_amul` | Instance |  |
+| `bs_aopp` | Instance |  |
+| `fs_pow` | Fixpoint |  |
+| `q_monom` | Definition |  |
+| `kt_monom` | Definition |  |
 | `phis_pow_u0` | Lemma |  |
 | `phis_kt_monom` | Lemma |  |
 | `alg_vec_kt_monom` | Lemma |  |
+| `fs_lin_comb` | Fixpoint |  |
 | `theta_not_in_im_of_lt_dim` | Theorem |  |
+| `nf_sep_cofactors` | Definition |  |
 | `nf_sep_bezout` | Lemma |  |
+| `R_bad` | Definition |  |
 | `R_bad_spec` | Lemma |  |
+| `rbl_eq` | Instance |  |
+| `rbl_add` | Instance |  |
+| `rbl_mul` | Instance |  |
+| `rbl_opp` | Instance |  |
+| `rbl_peq` | Instance |  |
+| `rbl_padd` | Instance |  |
+| `rbl_pmul` | Instance |  |
+| `rbl_popp` | Instance |  |
+| `rbl_pcons` | Instance |  |
 | `cr_add_0_l` | Lemma |  |
 | `cr_add_0_r` | Lemma |  |
 | `cr_mul_0_r` | Lemma |  |
@@ -1218,9 +1606,54 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `qp_eval_ring_at_phi` | Lemma |  |
 | `annihilator_chain_in_R` | Lemma |  |
 | `eval_biv_via_poly_ring` | Lemma |  |
+| `knl_feq` | Instance |  |
+| `knl_fadd` | Instance |  |
+| `knl_fmul` | Instance |  |
+| `knl_fopp` | Instance |  |
+| `knl_peq` | Instance |  |
+| `knl_padd` | Instance |  |
+| `knl_pmul` | Instance |  |
+| `knl_popp` | Instance |  |
 | `kron_nil_iff` | Lemma |  |
+| `bsv_feq` | Instance |  |
+| `bsv_fadd` | Instance |  |
+| `bsv_fmul` | Instance |  |
+| `bsv_fopp` | Instance |  |
+| `bsv_peq` | Instance |  |
+| `bsv_padd` | Instance |  |
+| `bsv_pmul` | Instance |  |
+| `bsv_popp` | Instance |  |
+| `bsv_fseq` | Instance |  |
+| `bsv_fsadd` | Instance |  |
+| `bsv_fsmul` | Instance |  |
+| `bsv_fsopp` | Instance |  |
+| `bsv_fsinv` | Instance |  |
+| `bsv_fpeq` | Instance |  |
+| `bsv_fpadd` | Instance |  |
+| `bsv_fpmul` | Instance |  |
+| `bsv_fpopp` | Instance |  |
+| `bsv_fpscale` | Instance |  |
+| `bsv_aeq` | Instance |  |
+| `bsv_aadd` | Instance |  |
+| `bsv_amul` | Instance |  |
+| `bsv_aopp` | Instance |  |
 | `eval_map_iota_Ks` | Lemma |  |
 | `nf_bad_shift_eval_zero` | Theorem |  |
+| `fp_linear_prod` | Definition |  |
+| `eht_eq1` | Instance |  |
+| `eht_add1` | Instance |  |
+| `eht_mul1` | Instance |  |
+| `eht_opp1` | Instance |  |
+| `eht_peq1` | Instance |  |
+| `eht_eq2` | Instance |  |
+| `eht_add2` | Instance |  |
+| `eht_mul2` | Instance |  |
+| `eht_opp2` | Instance |  |
+| `eht_peq2` | Instance |  |
+| `eht_padd2` | Instance |  |
+| `eht_pmul2` | Instance |  |
+| `eht_pscale2` | Instance |  |
+| `eht_kap_proper` | Instance |  |
 | `kap_opp` | Lemma |  |
 | `fp_coeff_map_hom` | Lemma |  |
 | `fp_map_hom_wd` | Lemma |  |
@@ -1235,9 +1668,23 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `fp_eval_ext_add_gen` | Lemma |  |
 | `fp_eval_ext_mul_gen` | Lemma |  |
 | `fp_eval_ext_wd_gen` | Lemma |  |
+| `dlp_eq` | Instance |  |
+| `dlp_add` | Instance |  |
+| `dlp_mul` | Instance |  |
+| `dlp_opp` | Instance |  |
+| `dlp_peq` | Instance |  |
+| `dlp_padd` | Instance |  |
+| `dlp_pmul` | Instance |  |
+| `dlp_popp` | Instance |  |
 | `fp_len_monic_lin_F` | Lemma |  |
 | `fp_len_linear_prod_F` | Lemma |  |
 | `fp_divisor_of_linear_prod_splits` | Theorem |  |
+| `nf_shift_loop` | Fixpoint |  |
+| `nf_adjoin_raw` | Fixpoint |  |
+| `frh_eq` | Instance |  |
+| `frh_add` | Instance |  |
+| `frh_mul` | Instance |  |
+| `frh_opp` | Instance |  |
 | `fld_mul_0_r_F` | Lemma |  |
 | `fld_mul_1_r_F` | Lemma |  |
 | `fld_lin_root_0_F` | Lemma |  |
@@ -1246,43 +1693,96 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 | `nf_adjoin_one_root` | Theorem |  |
 | `nf_split_linear_monic` | Lemma |  |
 | `nf_split_linear` | Theorem |  |
+| `tri_nat` | Fixpoint |  |
 | `tri_nat_ge_arg` | Lemma |  |
+| `pair_nat` | Definition |  |
+| `unpair_walk` | Fixpoint |  |
+| `unpair_nat` | Definition |  |
 | `unpair_walk_shift` | Lemma |  |
 | `unpair_walk_tri` | Lemma |  |
 | `unpair_walk_diag` | Lemma |  |
 | `unpair_pair_nat` | Lemma |  |
 | `pair_nat_ge_snd` | Lemma |  |
+| `encode_nat_list` | Fixpoint |  |
+| `decode_nat_list_fuel` | Fixpoint |  |
+| `decode_nat_list` | Definition |  |
 | `decode_encode_nat_list` | Lemma |  |
+| `encode_QPoly` | Definition |  |
+| `decode_QPoly` | Definition |  |
 | `decode_encode_QPoly` | Lemma |  |
 | `prime_2` | Lemma |  |
+| `eisenstein_az` | Definition |  |
+| `eisenstein_Q` | Definition |  |
 | `eisenstein_Q_irr_and_len` | Lemma |  |
 | `eisenstein_root_dim_bound` | Lemma |  |
 | `nf_adjoin_raw_irr` | Lemma |  |
 | `nf_adjoin_raw_monic` | Lemma |  |
+| `nf_adjoin_nf` | Definition |  |
+| `nf_adjoin_hom` | Definition |  |
+| `nf_adjoin_root` | Definition |  |
 | `nf_adjoin_step_spec` | Lemma |  |
+| `SplitPack` | Record |  |
+| `nf_build_split_monic` | Fixpoint |  |
 | `Q_leibniz_eq_dec` | Lemma |  |
+| `nf_canon` | Definition |  |
 | `qp_qred_trim_unique` | Lemma |  |
 | `nf_canon_equiv` | Lemma |  |
 | `nf_canon_unique` | Lemma |  |
 | `nf_canon_idem` | Lemma |  |
+| `nf_canon_car` | Definition |  |
+| `nf_to_canon` | Definition |  |
+| `nf_from_canon` | Definition |  |
 | `nf_canon_car_eq_iff` | Lemma |  |
 | `nf_canon_car_eq_dec` | Lemma |  |
+| `cfb_eq` | Instance |  |
+| `cfb_add` | Instance |  |
+| `cfb_mul` | Instance |  |
+| `cfb_opp` | Instance |  |
 | `fc_tc_equiv` | Lemma |  |
+| `nf_canon_add` | Definition |  |
+| `nf_canon_0` | Definition |  |
+| `nf_canon_opp` | Definition |  |
+| `nf_canon_mul` | Definition |  |
+| `nf_canon_1` | Definition |  |
+| `nf_canon_inv` | Definition |  |
+| `nf_canon_group` | Definition |  |
+| `nf_canon_ring` | Definition |  |
+| `nf_canon_field` | Definition |  |
 | `nf_canon_nontrivial` | Lemma |  |
 | `nf_to_canon_is_hom` | Lemma |  |
 | `nf_from_canon_is_hom` | Lemma |  |
 | `tc_fc_id` | Lemma |  |
+| `nf_canon_lift_hom` | Definition |  |
 | `nf_canon_lift_is_hom` | Lemma |  |
 | `nf_canon_lift_inj` | Lemma |  |
+| `enum_target_QPoly` | Definition |  |
 | `enum_target_QPoly_spec` | Lemma |  |
+| `RungStep` | Record |  |
 | `hom_commutes_iota_Q` | Lemma |  |
 | `map_hom_iota_Q` | Lemma |  |
 | `eval_ext_hom_iota_Q` | Lemma |  |
+| `build_rung_step` | Definition |  |
+| `Qbar_rung` | Fixpoint |  |
+| `Qbar_step_pack` | Definition |  |
+| `Qbar_field` | Definition |  |
+| `Qbar_eq_dec` | Definition |  |
+| `Qbar_cemb` | Definition |  |
+| `Qbar_tower` | Definition |  |
 | `Qbar_cemb_is_field_hom` | Theorem |  |
+| `Qbar_iota_Q` | Definition |  |
 | `Qbar_iota_Q_is_hom` | Lemma |  |
+| `Qbar_emb_shift` | Fixpoint |  |
 | `Qbar_emb_shift_is_field_hom` | Lemma |  |
 | `Qbar_rung_splits_target_from` | Lemma |  |
 | `Qbar_splits_every_Q_poly` | Theorem |  |
+| `eat_eq` | Instance |  |
+| `eat_add` | Instance |  |
+| `eat_mul` | Instance |  |
+| `eat_opp` | Instance |  |
+| `eat_peq` | Instance |  |
+| `eat_padd` | Instance |  |
+| `eat_pmul` | Instance |  |
+| `eat_popp` | Instance |  |
 | `fp_sub_nil_r_nf` | Lemma |  |
 | `qp_eval_ring_at_t_A_eq_map` | Lemma |  |
 | `Qbar_algebraically_closed_tower` | Theorem |  |
@@ -1309,7 +1809,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Explicit realization of the cubic extension Q[cbrt(2)] on rational triples Cbrt = (cb0, cb1, cb2) with multiplication rule t^3 = 2, cubic norm Cbnorm, adjugate Cbadj, and inverse Cbinv. Proves norm anisotropy over Q by parity descent, packages Qcbrt2_field : Field, establishes decidable equality, absence of zero divisors, Q-basis {1, t, t^2} of degree 3, and minimality of x^3 - 2.
 - **Role.** Concrete degree-3 radical rung for Chapter XI (cubic extensions beyond quadratic towers), contrasting with splitting field Q[sqrt(2), sqrt(3)] by lacking conjugate roots inside the real cubic field.
 - **Counts.** Qed 36 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia Lra ZArith Morphisms Setoid List; ToS: stdlib.GroupTheory stdlib.RingField algebra.FieldExtension
+- **Imports.** Stdlib: QArith, Lia, ZArith, Lqa, List, Setoid, Morphisms; ToS: stdlib.GroupTheory; ToS: stdlib.RingField; ToS: algebra.QuadraticExtension; ToS: algebra.FieldExtension; ToS: algebra.IrreducibilityQ
 - **E/R/R.** _Elements:_ Rational triples u = mkCbrt a b c representing a + b*t + c*t^2, generator cbt = (0, 1, 0), rational norm Cbnorm u, and adjugate Cbadj u. _Roles:_ cbt as formal cube root of 2; Cbnorm as anisotropic multiplicative determinant; Cbadj / Cbnorm as constructive reciprocal witness. _Rules:_ Multiplication modulo t^3 = 2; identity u * Cbadj u = Cbofq (Cbnorm u); parity descent norm3_descent => norm3_zero_Q => Cbnorm_zero => Cbinv_r. _P4:_ Irrationality of cbrt(2) requires no completed real limit: arithmetic in Q[cbrt(2)] operates finitely on exact Q-triples under the polynomial rule t^3 = 2.
 - **Classical counterpart.** Dedekind-Kronecker simple cubic number field Q(cbrt(2)) ~= Q[x]/(x^3 - 2) of degree 3 with cubic norm N(a + b*t + c*t^2) = a^3 + 2b^3 + 4c^3 - 6abc and adjugate inverse. Classical algebra derives invertibility abstractly from maximal ideals in Q[x]; here non-vanishing of the cubic norm on Q^3 \ {0} is proved directly by 2-adic parity descent on Z^3, yielding an explicit rational inverse formula without quotient types or axioms.
 - **Tags.** algebra, cubic-field, cbrt2, norm-descent, minimal-polynomial, P4, 0-axioms
@@ -1391,7 +1891,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Bridges the 4-coordinate carrier E = Q[sqrt(2), sqrt(3)] from GaloisQ23.v to the general iterated quadratic functor tower2_top Q_field 2 ... 3 ..., transporting the field inverse to obtain E_field : Field. Proves the concrete tower law 2*2=4, full root characterization of (x^2-2)(x^2-3), and that every Q-algebra endomorphism of E equals one of the four Klein maps {id, sigma, tau, sigma*tau}.
 - **Role.** Foundation for GaloisCorrespondenceQ23.v and Chapter XI's concrete Galois showcase: upgrades GaloisQ23.v from ring/coordinate calculations to a certified Field and proves exhaustiveness of the four Galois automorphisms.
 - **Counts.** Qed 48 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia Lra Morphisms Setoid; ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField algebra.GaloisQ23 algebra.IndependenceQ23 algebra.QuadraticExtension algebra.QuadraticFieldsQ
+- **Imports.** Stdlib: QArith, Lqa, Setoid, Morphisms; ToS: stdlib.GroupTheory; ToS: stdlib.RingField; ToS: algebra.QuadraticExtension; ToS: algebra.QuadraticFieldsQ; ToS: algebra.GaloisQ23; ToS: algebra.GaloisDegreeQ23; ToS: algebra.IndependenceQ23; ToS: analysis.Sqrt2Irrational
 - **E/R/R.** _Elements:_ 4-coordinate elements u = mkE a b c k in E representing a + b*sqrt(2) + c*sqrt(3) + k*sqrt(6); nested pairs ((a,b),(c,k)) in Qsqrt2_sqrt3_field; endomorphisms f : E -> E. _Roles:_ to_pairs / of_pairs as ring isomorphism with the two-story quadratic tower; inK as the intermediate subfield Q[sqrt(2)] = Fix(tau); Q_alg_endo as Q-fixing ring homomorphisms. _Rules:_ 3 is non-square in Q[sqrt(2)] (three_nonsquare_in_Qsqrt2); in an integral domain E, x^2 = 2 forces x = +-r2 and x^2 = 3 forces x = +-r3, pinning every Q_alg_endo to one of four V4 maps. _P4:_ Splitting field and Galois group are realized as exact 4-coordinate rational arithmetic and four explicit coordinate involutions, with no appeal to embedding into C.
 - **Classical counterpart.** Biquadratic splitting field Q(sqrt(2), sqrt(3)) of (x^2 - 2)(x^2 - 3) of degree [E:Q] = [E:Q(sqrt(2))][Q(sqrt(2)):Q] = 2*2 = 4 with Galois group Aut(E/Q) ~= V_4 (Klein four-group). Here the 4-tuple carrier E of GaloisQ23.v is endowed with a genuine Field structure via explicit isomorphism with the iterated quadratic extension tower2_top, and Aut(E/Q) = V_4 is proved for all Q-algebra endomorphisms without assuming bijectivity upfront.
 - **Tags.** algebra, biquadratic-field, splitting-field, galois-group, V4, tower-law, 0-axioms
@@ -1485,7 +1985,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Enumerates all 5 boolean subgroups of V4 = {id, sig, tau, st}, defines Fix and Stab, proves Stab(Fix(S)) = S, bidirectional inclusion reversal, strictness of all 6 lattice edges, subfield closure of Fix(S), and classifies every Q-subalgebra K with decided membership of r2, r3, r6 as one of the 5 fixed subfields, yielding Fix(Stab(K)) = K.
 - **Role.** Culminating concrete Galois correspondence module for Chapter XI, upgrading GaloisCorrespondence.v (numeric degree/order counts) and GaloisQ23.v (forward Fix table) to a full bidirectional lattice anti-isomorphism.
 - **Counts.** Qed 51 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia Lra Bool; ToS: algebra.GaloisQ23 algebra.FieldQ23
+- **Imports.** Stdlib: QArith, Lqa, Setoid, Morphisms, Bool; ToS: stdlib.GroupTheory; ToS: stdlib.RingField; ToS: algebra.QuadraticExtension; ToS: algebra.QuadraticFieldsQ; ToS: algebra.GaloisQ23; ToS: algebra.GaloisDegreeQ23; ToS: algebra.IndependenceQ23; ToS: algebra.FieldQ23; ToS: analysis.Sqrt2Irrational; ToS: analysis.Sqrt3Irrational
 - **E/R/R.** _Elements:_ Symmetry symbols V4 = {v_id, v_sig, v_tau, v_st}, boolean subsets S : V4 -> bool, coordinate predicates P_E, P_Q2, P_Q3, P_Q6, P_Q, and intermediate predicates K : E -> Prop. _Roles:_ Fix as invariant-locus functor from symmetry subgroups to subfields; Stab as symmetry-stabilizer functor from subalgebras to subgroups; r2, r3, r6 as separating witnesses on the 6 lattice edges. _Rules:_ v4_subgroups_exactly_five; Stab_Fix (Stab(Fix S) = S); galois_inclusion_reversing; intermediate_closed (Fix(Stab K) = K under decided membership of r2, r3, r6). _P4:_ Constructive honesty in subfield classification: instead of invoking excluded middle on arbitrary predicates K : E -> Prop, intermediate_classification states the exact 3-bit decision (K r2 \/ ~ K r2), (K r3 \/ ~ K r3), (K r6 \/ ~ K r6) needed to locate K in the lattice.
 - **Classical counterpart.** Fundamental Theorem of Galois Theory instantiated on Q(sqrt(2), sqrt(3)) / Q with Galois group V_4: order-reversing bijection H \|-> Fix(H) and K \|-> Stab(K) between the 5 subgroups of V_4 and the 5 intermediate fields {Q, Q(sqrt(2)), Q(sqrt(3)), Q(sqrt(6)), E}. Constructively, classification of an arbitrary Q-subalgebra K requires decidability of membership of the three radical generators r2, r3, r6 in K, stated explicitly as hypotheses.
 - **Tags.** algebra, galois-correspondence, V4, biquadratic-field, intermediate-fields, constructive-decidability, 0-axioms
@@ -1584,7 +2084,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Defines polynomial multiplication poly_mul and true irreducibility irreducible_Q (requiring nonzero leading coefficient lead_nz and non-factorizability into degree >= 1 factors), exposing why raw list length poly_degree fails under trailing zeros. Proves the iff between irreducibility and rootlessness in degrees 2 and 3, derives irrationality of sqrt(2), sqrt(3), sqrt(5), cbrt(2) uniformly from Q_nth_root_integer, proves irreducibility of x^2-2, x^3-2, x^2-x-1, and refutes the rootless criterion in degree 4 via x^4 - 4.
 - **Role.** Audit and algebraic backbone for Chapter XI.1-XI.2: replaces syntactic list-length proxies in FieldExtension.v with genuine polynomial factorization over Q[x], reused by QuadraticTower.v and SturmClosureAlgebraic.v.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith List Lia Lra; ToS: algebra.FieldExtension algebra.RationalRootTest
+- **Imports.** Stdlib: QArith, Lia, ZArith, Znumtheory, List, Lqa, Setoid, Morphisms, Qcanon; ToS: algebra.FieldExtension; ToS: algebra.RationalRootTest; ToS: analysis.Sqrt2Irrational; ToS: stdlib.CubicRoleLimit; ToS: stdlib.GoldenFibonacci
 - **E/R/R.** _Elements:_ Coefficient lists p : list Q (low-to-high degree), rational powers qpow r n, reference polynomials sqrt2_poly, cbrt2_poly, golden_poly, and quartic [-4; 0; 0; 0; 1]. _Roles:_ lead_nz as the canonical degree guard excluding trailing-zero padding; irreducible_Q as genuine multiplicative indivisibility; Q_nth_root_integer as uniform irrationality oracle. _Rules:_ Degree additivity factor_degrees under lead_nz; degree <= 3 split forces a degree-1 factor (hence a rational root); degree 4 splits as 2 + 2 without rational roots. _P4:_ Polynomials and divisibility tests operate on finite Q-lists and integer gcd/root bounds; irrationality is certified as absence of rational roots rather than construction of Dedekind cuts.
 - **Classical counterpart.** Irreducibility of degree-2 and degree-3 polynomials over Q[x] via absence of rational roots, the rational nth-root theorem (from Gauss's lemma), and the classic degree-4 counterexample x^4 - 4 = (x^2 - 2)(x^2 + 2) having no rational roots yet being reducible. Also audits the representation pitfall of list-based polynomials where trailing zeros inflate raw list length.
 - **Tags.** algebra, irreducibility, rational-root-test, polynomials, counterexample, 0-axioms
@@ -1652,7 +2152,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Unifies the unit spheres N(x)=1 across all four Hurwitz dimensions over Q: {+-1} in dim 1; abelian group SO(2,Q) ~= unit rung-2 pairs in dim 2, coupled with the 2x2 traceless symmetric matrix [[eps,del],[del,-eps]] whose rational eigenvalue existence is proved equivalent to ElementZ(4(eps^2+del^2)) (decidable on Z) and to rational circle normalization; non-abelian unit quaternion group in dim 4 with explicit order-3 rotation qhalf = (1/2,1/2,1/2,1/2) and impossibility of any order-5 rational quaternion rotation via the golden-ratio polynomial; and non-associative unit octonion Moufang loop in dim 8.
 - **Role.** Cross-chapter synthesis bridging Chapters VI/VIII/XI: connects TwoSquares.v, HurwitzTheorem.v, Quaternion.v, MenuMatrix.v, and Irrationality.ElementZ into a single ladder of norm-1 symmetries and rational-vs-role-limit gates.
 - **Counts.** Qed 62 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith Lia Lra; ToS: stdlib.TwoSquares stdlib.HurwitzTheorem stdlib.Quaternion stdlib.MenuMatrix stdlib.Irrationality algebra.IrreducibilityQ
+- **Imports.** Stdlib: QArith, Lia, Lqa, ZArith; ToS: stdlib.HurwitzTower; ToS: stdlib.RationalQuaternions; ToS: geometry.QuaternionRotation; ToS: stdlib.RationalRotationGroup; ToS: foundation.H1ConstructivityDecidable; ToS: foundation.DiscriminantCompleteEigenvalue; ToS: foundation.GapPythagoreanBoundary
 - **E/R/R.** _Elements:_ Rationals a in Q, 2x2 rational matrices Mat2 and circle pairs (x,y), rational quaternions H (including qhalf = (1/2,1/2,1/2,1/2)), and 8-coordinate rational octonions O8. _Roles:_ SO2Q / Hunit / Ounit as norm-preserving symmetry carriers at rungs 2, 4, 8; gap_matrix [[eps,del],[del,-eps]] as spectral probe whose rationality is gated by ElementZ; P5(a,\|v\|^2) as the 5-fold rotation obstruction. _Rules:_ Ladder of algebraic loss across 1-2-4-8: finite {+-1} -> infinite abelian group SO(2,Q) -> non-abelian group Hunit (admitting order-3 conjugation action but forbidding order 5 over Q because x^2=x+1 has no Q-root) -> non-associative Moufang loop Ounit. _P4:_ Whether a 2x2 integer interaction matrix [[eps,del],[del,-eps]] possesses an actual rational eigenvalue (Element) or only a role-limit quadratic surd is algorithmically decidable via gap_matrix_eigenvalue_decidable_Z; similarly, 5-fold spatial rotation is blocked over Q by the absence of the golden Element.
 - **Classical counterpart.** Hurwitz normed composition algebras in dimensions 1, 2, 4, 8 over Q (units {+-1}, rational circle group SO(2,Q), unit rational quaternions with crystallographic rotation orders vs forbidden order 5, and unit rational octonions forming a non-associative Moufang loop), together with the 2x2 traceless symmetric eigenvalue criterion det/discriminant squareness.
 - **Tags.** algebra, hurwitz-tower, SO2Q, quaternions, octonions, moufang-loop, ElementZ, golden-ratio, 0-axioms
@@ -1770,7 +2270,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Certifies that GaloisGroup.v's six maps on {1,2,3} exhaust all permutations and are closed under composition; strengthens SolvableGroup.v by proving Perfect G -> NonAbelianFull G -> ~ Solvable G without decidable equality and exhibiting the trivial-group counterexample when NonAbelianFull is dropped; constructs S5 (120 elements) and A5 (60 elements) as genuine GroupStr instances via sig-types on 5-tuples, and proves by reflection + group engine that [A5,A5]=A5, [S5,S5]=A5, ~Solvable A5, and ~Solvable S5.
 - **Role.** Concrete group-theoretic engine for Chapter XI (Abel-Ruffini), directly reused by QuinticUnsolvable.v and KroneckerTowerQuintic.v to certify non-solvability of transitive subgroups generated by a 5-cycle and a transposition.
 - **Counts.** Qed 49 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List Arith PeanoNat Lia Bool Logic.Eqdep_dec; ToS: algebra.GaloisGroup algebra.SolvableGroup
+- **Imports.** Stdlib: List, Lia, PeanoNat, Bool, Eqdep_dec; ToS: algebra.SolvableGroup; ToS: algebra.GaloisGroup
 - **E/R/R.** _Elements:_ 6 permutations of {1,2,3} in s3_all; 5-point set Pt5 = {f0..f4}, 5-tuples Perm5, sig-types gT S5 (120 perms) and gT A5 (60 even perms), and formal derived subgroup derivedS H. _Roles:_ isperm and evenperm as decidable membership guards; derivedS as universal intersection of commutator-containing subgroups; A5sub as the stalling floor of S5's derived series. _Rules:_ Every element of A5 is a single commutator [a,b] in A5 (A5_all_commutators), hence [A5,A5]=A5; [S5,S5]=A5; derived_perfect_not_solvable blocks any abelian tower from reaching {id}. _P4:_ Group orders 6, 60, 120 and commutator perfection of A5 are decided by finite boolean exhaustion over Pt5^5 (vm_compute), while Eqdep_dec.UIP_dec on bool gives proof-irrelevant sig-type equality with 0 axioms.
 - **Classical counterpart.** Symmetric and alternating groups S_3 (\|S_3\|=6) and A_5 < S_5 (\|S_5\|=120, \|A_5\|=60), perfection [A_5, A_5] = A_5, derived subgroup [S_5, S_5] = A_5, and non-solvability of A_5 and S_5 (the group-theoretic half of Abel-Ruffini). Removes the unused decidable-equality assumption from SolvableGroup.v's abstract obstruction theorem.
 - **Tags.** algebra, permutation-groups, S3, A5, S5, solvable-groups, abel-ruffini, reflection, 0-axioms
@@ -1884,7 +2384,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Constructs F_p for arbitrary prime p (modular_arithmetic.is_prime p) in two dual presentations: as a setoid RingField.Field on nat with equality cong p and inverse a^(p-2) (Fp_field), and on canonical residues 0..p-1 with fp_add, fp_mul (Fp_residues_field). Proves absence of zero divisors, exact residue class representatives, existence and uniqueness of multiplicative order is_order p a k for p ∤ a, divisibility k | (p-1), and instantiates F5, F7 with cyclic unit groups.
 - **Role.** General prime-characteristic field rung for Chapter XI: places F_p into the exact same RingField.Field record as Q and its algebraic extensions, while upgrading FiniteFieldFp.v from p=5,7 tables to all primes.
 - **Counts.** Qed 59 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith PeanoNat Lia; ToS: stdlib.GroupTheory stdlib.RingField numbertheory.ModularArithmetic algebra.FiniteFieldFp
+- **Imports.** Stdlib: Arith, PeanoNat, Lia; ToS: stdlib.GroupTheory; ToS: stdlib.RingField; ToS: stdlib.Primes; ToS: numbertheory.EulerFermat; ToS: algebra.FiniteFieldFp
 - **E/R/R.** _Elements:_ Natural numbers under modular congruence cong p a b (a mod p = b mod p), canonical residues 0..p-1, and exponents k in is_order p a k. _Roles:_ a^(p-2) as uniform constructive multiplicative inverse across all primes; least_pos_witness as L5 minimal-period extractor for multiplicative order. _Rules:_ Fermat congruence a^(p-1) = 1 (mod p) => a * a^(p-2) = 1 (mod p); Euclidean division of p-1 by the minimal period k forces k \| (p-1). _P4:_ Each F_p has finitely many residue classes 0..p-1 (Fp_exactly_p_classes), and multiplicative orders are bounded witnesses in 1..p-1 extracted by decidable search.
 - **Classical counterpart.** Finite prime field F_p = Z / pZ for every prime p >= 2, Fermat's little theorem inverse a^(-1) = a^(p-2) mod p, and Lagrange's divisibility ord_p(a) \| (p - 1) in the multiplicative group F_p^*. Unifies FiniteFieldFp.v's hard-coded tables for p=5,7 into a single parametric Field instance over all primes.
 - **Tags.** algebra, numbertheory, prime-field, fermat-little-theorem, multiplicative-order, finite-fields, 0-axioms
@@ -1980,7 +2480,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Builds the quadratic extension QuadExt F d Hd : Field on pairs K * K over an arbitrary RingField.Field F and non-square d (fld_nonsquare F d), without assuming decidable equality on F. Derives additive commutativity of any Field from ring distributivity, proves norm non-vanishing in constructive negated form (~ qx_eq z 0 -> ~ qx_norm z =f 0), establishes conjugation automorphism, basis {1, qx_root}, and iterates the functor once to obtain tower2_top with 4-element basis {1, sqrt(d), sqrt(e), sqrt(d)sqrt(e)}.
 - **Role.** Load-bearing algebraic functor reused across QuadraticFieldsQ.v, FieldQ23.v, QuadraticTower.v, RadicalTower.v, and SturmClosureAlgebraic.v.
 - **Counts.** Qed 43 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Ring Setoid Morphisms; ToS: stdlib.GroupTheory stdlib.RingField
+- **Imports.** Stdlib: Setoid, Morphisms, Ring, Ring_theory; ToS: stdlib.GroupTheory; ToS: stdlib.RingField
 - **E/R/R.** _Elements:_ Base field F : Field with carrier K, non-square parameter d : K, pairs (a, b) : K * K, norm qx_norm, conjugate qx_conj, and two-story elements ((a,b),(c,k)) in tower2_top. _Roles:_ fld_nonsquare F d as the exact irreducibility guard; qx_conj as base-fixing involution; QuadExt as endofunctor on Field enabling arbitrary iteration. _Rules:_ z * conj(z) = N(z) = a^2 - d*b^2; ~ (a=0 /\ b=0) with fld_nonsquare d implies ~ (N(z) = 0) constructively without case-splitting on b =? 0; iterating QuadExt multiplies basis size 2 * 2 = 4. _P4:_ Adjoining sqrt(d) is a uniform pair-rule functor on Field->Field requiring neither field completion nor excluded middle / equality decidability on the base field.
 - **Classical counterpart.** Quadratic field extension F(sqrt(d)) ~= F[x]/(x^2 - d) over an arbitrary field F when d is not a square in F, together with norm N(a + b*sqrt(d)) = a^2 - d*b^2, Galois conjugation, degree-2 basis {1, sqrt(d)}, and iterated biquadratic extension F(sqrt(d))(sqrt(e)) of degree 4. Notably proved over RingField.Field without assuming decidable equality on F.
 - **Tags.** algebra, quadratic-extension, field-functor, constructive-algebra, no-decidable-eq, 0-axioms
@@ -2083,7 +2583,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Specializes QuadraticExtension.QuadExt to Q_field to construct QD_field d Hd, Qsqrt2_field, Qsqrt3_field, Qsqrt6_field, Qi_field, and parametric QsqrtZ_field n Hn for every non-square integer n. Reconciles QD_field operations with stdlib/CliffordField.v, verifies inverse examples by vm_compute, and exhibits unit_field : Field with 1 = 0 while proving ~ (1 = 0) for every constructed QD_field.
 - **Role.** Concrete bridge between the abstract QuadExt functor and rational arithmetic modules (FieldQ23.v, QuadraticTower.v, RadicalTower.v, CliffordField.v), plus a formal record-hygiene audit on RingField.Field.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith Lia Lra; ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField algebra.GaloisGroup algebra.IndependenceQ23 algebra.IrreducibilityQ algebra.QuadraticExtension
+- **Imports.** Stdlib: QArith, Lqa; ToS: stdlib.GroupTheory; ToS: stdlib.RingField; ToS: algebra.QuadraticExtension; ToS: analysis.Sqrt2Irrational; ToS: analysis.Sqrt3Irrational; ToS: algebra.IndependenceQ23; ToS: stdlib.GeneralSqrt; ToS: stdlib.CliffordField
 - **E/R/R.** _Elements:_ Rational non-squares d : Q (2, 3, 6, -1, inject_Z n), pairs (a, b) : Q * Q, and the degenerate carrier unit. _Roles:_ QD_field as uniform factory of quadratic number fields over Q; unit_field as boundary witness showing RingField.Field alone permits 1 = 0. _Rules:_ Z_nonsquare_Q lifts integer non-squareness m^2 <> n to Qnonsquare (inject_Z n) via Q_nth_root_integer; QD_nontrivial certifies 1 != 0 in every QD_field. _P4:_ All field operations and reciprocals in Q[sqrt(d)] and Q[i] reduce directly to exact rational pair arithmetic computable by vm_compute.
 - **Classical counterpart.** Quadratic number fields Q(sqrt(d)) for rational non-squares d (specifically Q(sqrt(2)), Q(sqrt(3)), Q(sqrt(6)), Gaussian rationals Q(i), and Q(sqrt(n)) for any non-square integer n in Z), plus the standard algebraic audit observation that omitting 1 != 0 from field axioms admits the trivial one-element ring.
 - **Tags.** algebra, quadratic-fields, gaussian-rationals, specification-audit, 0-axioms
@@ -2138,7 +2638,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Defines the inductive family QuadTower F iota of arbitrary-height iterated quadratic extensions over Q (allowing non-squares d chosen from any floor F_k, e.g. Q[sqrt(sqrt(2))]). Proves cubic_root_descends over any Field via Vieta's sum-of-roots formula -(c2 + 2a*c3)/c3, lifts it by induction to cubic_no_root_in_tower, deduces no roots in any quadratic tower for x^3=2 (doubling the cube), y^3=3y+1 (60-degree trisection), and y^3+y^2=2y+1 (regular heptagon), and contrasts with the solvable pentagon equation x^2+x=1 on floor 1 (Q[sqrt(5)]).
 - **Role.** Upgrades Chapter XI's constructibility results from floor-0/floor-1 rational/single-quadratic checks (CubicRoleLimit.v, AngleTrisection.v) to arbitrary finite towers of genuine fields.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith Lia Lra Ring Setoid Morphisms; ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField stdlib.CubicRoleLimit stdlib.AngleTrisection stdlib.HeptagonAlgebraic algebra.GaloisGroup algebra.GaloisQ23 algebra.IrreducibilityQ algebra.QuadraticExtension algebra.QuadraticFieldsQ algebra.FieldQ23
+- **Imports.** Stdlib: QArith, Lqa, Setoid, Morphisms, Ring, Ring_theory; ToS: stdlib.GroupTheory; ToS: stdlib.RingField; ToS: algebra.QuadraticExtension; ToS: algebra.QuadraticFieldsQ; ToS: analysis.Sqrt2Irrational; ToS: algebra.GaloisQ23; ToS: algebra.FieldQ23; ToS: algebra.IrreducibilityQ; ToS: stdlib.AngleTrisection; ToS: stdlib.CubicRoleLimit; ToS: stdlib.CliffordField
 - **E/R/R.** _Elements:_ Floors (F, iota) of the inductive predicate QuadTower, cubic polynomial evaluations fld_cubic c0 c1 c2 c3 x, nested extensions Qsqrt2_sqrt3_field, Q4rt2_field, Qsqrt5_field. _Roles:_ QuadTower as algebraic universe of iterated square-root extractions; -(c2 + 2a*c3)/c3 as constructive descent witness from F[sqrt(d)] back to F. _Rules:_ cubic_root_descends: a root a + b*sqrt(d) of a cubic over F gives either a in F (if b=0) or Vieta's rational-in-F third root -(c2 + 2a*c3)/c3 (if b!=0), contradicting rootlessness in F without decidable equality. _P4:_ No finite sequence of quadratic extension steps (however deep, and with radicands chosen freely on intermediate floors) can turn cbrt(2), 2cos(20 deg), or 2cos(2pi/7) into an Element of a quadratic tower.
 - **Classical counterpart.** Wantzel's theorem (1837), algebraic half: an irreducible cubic over Q has no root in any finite tower of quadratic field extensions Q = F_0 subset F_1 subset ... subset F_m with [F_{k+1}:F_k] = 2 (proved by Vieta's third-root descent from F[sqrt(d)] to F), blocking the three classical Greek cubic equations (x^3=2, y^3=3y+1, y^3+y^2=2y+1) while admitting the regular pentagon quadratic x^2+x=1 in Q[sqrt(5)].
 - **Tags.** algebra, quadratic-tower, wantzel-theorem, doubling-the-cube, angle-trisection, heptagon, pentagon, 0-axioms
@@ -2199,7 +2699,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Proves over any Field F that if both t and -t are non-squares in F, then both w = sqrt(t) and -w remain non-squares in F[w] (root_nonsquare, root_opp_nonsquare). Iterates this invariant from Q with t_0 = 2 to construct the infinite sequence rung : nat -> Rung of genuine Field instances Q[2^(1/2^n)] with coherent injective homomorphisms raise, instantiates AlgebraicClosureProcess.AlgTower, proves no Greek cubic ever acquires a root on any rung, and builds the 3-floor multiquadratic tower Q[sqrt(2), sqrt(3), sqrt(5)].
 - **Role.** Upgrades AlgebraicClosureProcess.v from an abstract/toy carrier tower to a concrete infinite tower of certified RingField.Field instances, preparing the ground for full Q-bar splitting in SturmClosureAlgebraic.v.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith Lia Lra Ring Setoid Morphisms; ToS: stdlib.GroupTheory stdlib.RingField stdlib.CliffordField algebra.GaloisGroup algebra.GaloisQ23 algebra.QuadraticExtension algebra.QuadraticFieldsQ algebra.FieldQ23 algebra.QuadraticTower algebra.AlgebraicClosureProcess
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia, Setoid, Morphisms, Ring, Ring_theory; ToS: stdlib.GroupTheory; ToS: stdlib.RingField; ToS: algebra.QuadraticExtension; ToS: algebra.QuadraticFieldsQ; ToS: analysis.Sqrt2Irrational; ToS: algebra.GaloisQ23; ToS: algebra.FieldQ23; ToS: algebra.QuadraticTower; ToS: algebra.IrreducibilityQ; ToS: algebra.AlgebraicClosureProcess; ToS: stdlib.CliffordField
 - **E/R/R.** _Elements:_ Records Rung = (rF, rt, r_ns, r_ns') for n : nat representing Q[2^(1/2^n)] with distinguished generator t_n = 2^(1/2^n), lifting maps raise n d, and 3-floor field Qsqrt235_field. _Roles:_ Paired invariant (fld_nonsquare t, fld_nonsquare (-t)) as the self-perpetuating motor of infinite quadratic ascent; radical_tower as concrete AlgTower process. _Rules:_ If (a + b*w)^2 = +-w in F[w] then a^2 + t*b^2 = 0 and 2ab = +-1, forcing -t = (a/b)^2 in F (impossible by r_ns'); hence every step rung_step strictly doubles degree without ever terminating. _P4:_ Exemplifies an open potential-infinity tower of genuine fields: every element lives at a finite stage rung n and embeds unchanged into rung (d + n), there is no completed union field needed, yet even an infinite quadratic tower omits cbrt(2).
 - **Classical counterpart.** Infinite ascending dyadic radical tower Q subset Q(sqrt(2)) subset Q(2^(1/4)) subset ... subset Q(2^(1/2^n)) subset ... (each step of degree 2 by Karpilovsky/Capelli criterion since neither 2 nor -2 is a square in Q) and the multiquadratic tower Q subset Q(sqrt(2)) subset Q(sqrt(2),sqrt(3)) subset Q(sqrt(2),sqrt(3),sqrt(5)).
 - **Tags.** algebra, radical-tower, AlgTower, potential-infinity, P4, multiquadratic, 0-axioms
@@ -2270,15 +2770,60 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** formal series, ring, convolution, exp, log
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
 
-**Lemmas (5):**
+**Lemmas (50):**
 
 | name | kind | role |
 |---|---|---|
-| `fps_ring_theory` | Definition | ★ ряды — коммутативное кольцо |
+| `fps_eq_equivalence` | Instance |  |
+| `fps_add_proper` | Instance |  |
+| `fps_sub_proper` | Instance |  |
+| `fps_neg_proper` | Instance |  |
+| `fps_mul_proper` | Instance |  |
+| `fps_deriv_proper` | Instance |  |
+| `fps_scale_proper` | Instance |  |
+| `fps_mul_add_distr_l` | Lemma |  |
+| `fps_ring_theory` | Theorem | ★ ряды — коммутативное кольцо |
+| `fps_ring_ext` | Lemma |  |
+| `fps_const` | Definition |  |
+| `fps_scale_const` | Lemma |  |
+| `fps_const_0` | Lemma |  |
+| `fps_const_1` | Lemma |  |
+| `fps_const_add` | Lemma |  |
+| `fps_sum` | Fixpoint |  |
+| `fps_sum_coeff` | Lemma |  |
+| `fps_sum_ext` | Lemma |  |
+| `fps_X_mul` | Lemma |  |
+| `fps_X_mul_0` | Lemma |  |
+| `fps_X_pow_coeff` | Lemma |  |
+| `fps_pow_add` | Lemma |  |
+| `fps_trunc` | Definition |  |
+| `fps_trunc_coeff` | Lemma |  |
 | `SeriesProduct/conv_is_series_product/series_product_unique` | Record/Theorem | ★ свёртка — единственное умножение с тремя свойствами |
+| `sp_sum_l` | Lemma |  |
+| `sp_sum_r` | Lemma |  |
+| `sp_value` | Lemma |  |
+| `fps_deriv_add` | Lemma |  |
+| `fps_deriv_sub` | Lemma |  |
+| `fps_deriv_one` | Lemma |  |
+| `fps_deriv_X` | Lemma |  |
+| `fps_leibniz` | Lemma |  |
+| `inject_S_nonzero` | Lemma |  |
+| `fps_deriv_zero` | Lemma |  |
 | `fps_deriv_determines` | Lemma | ряд определён производной и первым коэффициентом |
+| `fps_compose_proper_l` | Lemma |  |
 | `fps_compose_add/fps_compose_mul/fps_compose_one` | Lemma/Theorem | ★ подстановка сохраняет сумму, произведение и единицу |
+| `fps_compose_sub` | Lemma |  |
+| `fps_compose_X` | Lemma |  |
+| `fps_chain` | Lemma |  |
+| `expneg_fps` | Definition |  |
+| `one_minus_expneg` | Definition |  |
+| `expneg_deriv` | Lemma |  |
+| `expneg_zero` | Lemma |  |
+| `exp_expneg` | Theorem |  |
+| `one_minus_expneg_zero` | Lemma |  |
+| `geom_inverse` | Lemma |  |
 | `log_of_exp/exp_of_log` | Theorem | ★ ряды −ln(1−x) и 1−e^(−x) взаимно обратны |
+| `formal_series_capstone` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2303,15 +2848,52 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Tags.** transcendence, formal series, exp, log, Element
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
 
-**Lemmas (6):**
+**Lemmas (43):**
 
 | name | kind | role |
 |---|---|---|
 | `nonzero_series/never_ends/is_rational_series/is_algebraic_series` | Definition | слои и их свидетели |
+| `relation_value` | Definition |  |
+| `never_ends_not_polynomial` | Lemma |  |
+| `geom_never_ends` | Lemma |  |
+| `exp_never_ends` | Lemma |  |
+| `log1m_never_ends` | Lemma |  |
+| `is_polynomial_ext` | Lemma |  |
+| `is_polynomial_zero` | Lemma |  |
+| `is_polynomial_add` | Lemma |  |
+| `is_polynomial_scale` | Lemma |  |
+| `is_polynomial_deriv` | Lemma |  |
+| `is_polynomial_neg` | Lemma |  |
+| `is_polynomial_sum` | Lemma |  |
+| `is_polynomial_X_pow` | Lemma |  |
 | `polynomial_is_rational/rational_is_algebraic` | Theorem | слои вложены |
 | `geom_is_rational` | Theorem | ★ 1/(1−x) рационален, коэффициенты без конца |
+| `fps_sum_head` | Lemma |  |
+| `fps_sum_mul_l` | Lemma |  |
+| `fps_sum_add` | Lemma |  |
+| `fps_sum_zero` | Lemma |  |
+| `fps_sum_deriv` | Lemma |  |
+| `fps_const_mul` | Lemma |  |
+| `fps_const_wd` | Lemma |  |
+| `qn` | Definition |  |
+| `qn_S` | Lemma |  |
+| `qn_lt` | Lemma |  |
+| `polynomial_eigen_zero` | Lemma |  |
+| `E_pow_zero` | Lemma |  |
+| `E_pow_deriv` | Lemma |  |
+| `step` | Definition |  |
+| `step_relation` | Lemma |  |
+| `relation_zero_drop` | Lemma |  |
 | `exponential_relation_zero/exp_not_algebraic` | Theorem | ★ экспонента не алгебраична |
+| `change_of_base` | Lemma |  |
+| `qpow_m1_nonzero` | Lemma |  |
+| `exp_not_rational` | Corollary |  |
+| `fps_compose_pow` | Lemma |  |
+| `fps_compose_sum` | Lemma |  |
+| `polynomial_compose` | Lemma |  |
+| `common_degree` | Lemma |  |
 | `one_minus_relation_zero/log1m_not_algebraic` | Theorem | ★ логарифм не алгебраичен |
+| `log1m_not_rational` | Corollary |  |
 | `layers_capstone` | Theorem | ★ КАПСТОУН: слои и место трёх рядов |
 
 **Key lemmas (deep):**
@@ -2330,7 +2912,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Constructive exact polynomial degree extraction nonzero_poly_exact_deg, parity degree separation square_exact_deg and one_minus_4X_mul_exact_deg, catalan_is_algebraic and catalan_not_rational, four_layers_strict_hierarchy, multiplicative unit theorem fps_invertible_iff with quotient derivative rule fps_inv_deriv, composition associativity fps_compose_assoc, formal inverse function theorem fps_comp_invertible_iff with inverse derivative formula fps_comp_inv_deriv and specialization comp_inv_of_log1m_is_one_minus_expneg, and general causal Cauchy problem solver fps_ode_solve_spec / fps_ode_unique (linear_ode_causal, polynomial_ode_causal).
 - **Role.** Closes audit gap XVI-P1 in Chapter 16.1 by separating rational from algebraic formal power series via catalan_series and completes the formal calculus of Chapters 16.2-16.3 with multiplicative units, compositional associativity/inversion, and general causal first-order formal ODEs.
 - **Counts.** Qed 57 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat; ToS: SeriesConvergence, CauchyProduct, ExpFunctionalEquation, PowerSeries, FormalPowerSeries; ToS: algebra.FormalSeriesRing, algebra.FormalSeriesLayers; ToS: combinatorics.CatalanSeries
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, List, Setoid, Morphisms, Ring; ToS: SeriesConvergence; ToS: PowerSeries; ToS: CauchyProduct; ToS: ExpFunctionalEquation; ToS: FormalPowerSeries; ToS: algebra.FormalSeriesRing; ToS: algebra.FormalSeriesLayers; ToS: Catalan; ToS: Catalan_recurrence; ToS: combinatorics.CatalanSeries
 - **E/R/R.** _Elements:_ рациональные коэффициенты формальных рядов c_n; точные степени ненулевых многочленов d : nat; конечные стадии стабилизирующихся приближений fps_inv_approx, fps_comp_inv_approx и fps_ode_approx. _Roles:_ производящий ряд Каталана catalan_series как свидетель разреза Rat ⊂≠ Alg; оператор мультипликативного обращения fps_inv; оператор композиционного обращения fps_comp_inv; причинный дифференциальный оператор fps_causal. _Rules:_ удвоение степени квадрата против нечётного сдвига при умножении на (1 - 4X); критерий обратимости f(0) <> 0; критерий композиционной обратимости g(0)=0 /\ g'(0) <> 0 и ассоциативность композиции; однозначная пошаговая развёртка задачи Коши h' = Phi(h), h(0) = c_0. _P4:_ все четыре строгих включения Poly ⊂≠ Rat ⊂≠ Alg ⊂≠ FPS, оба вида обращения формальных рядов и решение общих причинных ОДУ первого порядка построены конечными стабилизирующимися рекуррентностями над Q без пределов и без аксиом (68/68 объявлений замкнуты по Print Assumptions).
 - **Classical counterpart.** Algebraicity and irrationality of the Catalan generating series C(X) = (1 - sqrt(1 - 4X)) / (2X), the four-tier inclusion chain Poly < Rat < Alg < FPS over Q[[X]], multiplicative unit characterization f invertible <-> f_0 != 0, associativity of formal composition, the formal inverse function theorem g invertible under composition <-> g_1 != 0, and existence-uniqueness of first-order formal Cauchy ODEs h' = Phi(h) (Stanley, Enumerative Combinatorics, Vol. 2; Henrici, Applied and Computational Complex Analysis, Vol. 1) are classical formal power series algebra. NEW: 0-axiom constructive formalization directly over ToS FormalPowerSeries.FPS closing the missing middle strict inclusion Rat < Alg of Chapter 16.1 and unifying formal multiplicative/compositional inversion and causal ODEs of Chapters 16.2-16.3.
 - **Tags.** formal power series, Catalan series, algebraic series, compositional inverse, formal ODE, Part XVI, methods

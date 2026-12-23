@@ -1276,7 +1276,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** For the golden (A(1)), sqrt2 (A(2)) and sqrt3 (A(1)A(2)) period matrices, verifies by vm_compute that trace and 2x2 determinant match the corresponding golden_sft, and that tr_pow M K equals the SFT word counts (sqrt2: 2,6,14; sqrt3: 4,14; golden distinct at K=1), bundling them into two synthesis conjunctions.
 - **Role.** Capstone-ish leaf of the CF<->SFT strand of stdlib. Imports the period matrices (golden_period, sqrt2_period, sqrt3_period, cf_period_matrix, cf_product, cf_matrix) from stdlib.CFMatrixProduct (#1100) and golden_sft / tr_pow / det_2x2 from stdlib.SFTEntropyGeneral; also pulls (mostly unused here) physics + linalg + LagrangeTheorem. Nothing in-repo imports it (terminal node).
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: LinearAlgebra, CauchyReal, physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral, stdlib.CFMatrixProduct, stdlib.LagrangeTheorem
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: stdlib.SFTEntropyGeneral; ToS: stdlib.CFMatrixProduct; ToS: stdlib.LagrangeTheorem
 - **E/R/R.** _Elements:_ конкретные 2x2 целочисленные матрицы периода golden_period=A(1), sqrt2_period=A(2), sqrt3_period=A(1)A(2) над Q; их следы степеней tr_pow M K (L1+P4). _Roles:_ одна матрица играет ДВЕ роли: матрица периода непрерывной дроби И передаточная матрица SFT; tr(M^K) = роль «число K-периодических слов»; след/детерминант = роль «спектральные данные». _Rules:_ тождество ролей: период-матрица CF ЕСТЬ передаточная матрица SFT (не теорема, а совпадение определений); правило подсчёта tr_pow M K даёт счётные данные; различимость SFT по tr(M^1) in {1,2,4}. _P4:_ всё конечно-актуально: проверяются ЛИШЬ следы при K<=3 через vm_compute. Энтропия 2*ln(lambda_max) и скорость сходимости — НЕ актуализированы (потребовали бы предельного role-limit-процесса ln); поэтому 'мост' живёт только на Element-стороне конечных счётов слов, а спектральное равенство — переименование, а не вывод.
 - **Classical counterpart.** Two classical facts: (a) a purely periodic continued fraction [a1,...,ap] is a quadratic irrational whose convergents obey the recurrence given by the product of the matrices A(ai) = [[ai,1],[1,0]] (the standard CF matrix encoding); (b) for a subshift of finite type (SFT) the transfer matrix M counts admissible words, tr(M^K) = number of K-periodic points, and the topological entropy is ln(lambda_max) by Perron-Frobenius. NEW here is ONLY the observation that the CF period matrix and the SFT transfer matrix are literally the same 2x2 integer matrix (the file states 'this is not a theorem -- it is a definition that happens to work'), so golden/sqrt2/sqrt3 share spectral data with their SFTs. NOTHING about entropy = 2*ln(lambda) or convergence rate is actually computed; only finite traces tr(M^K) for K<=3 are vm_compute-checked.
 - **Tags.** continued-fractions, subshift-of-finite-type, transfer-matrix, trace-of-powers, golden, methods, over-branding
@@ -1353,7 +1353,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Builds a small Q-matrix library (list-of-list-Q with entry/rows/cols, zero matrix, row dot product, column extraction, matrix multiply), a ChainComplex2 record (cc_d2, cc_d1), proves d1.d2 = 0 entrywise for the explicit triangle boundary matrices (3 entries), and states Euler characteristics V-E+F and genus relations for tetrahedron/icosahedron/torus/sphere/genus-2 as integer equalities.
 - **Role.** Foundational-demo leaf in the algebraic-topology strand of stdlib; provides a self-contained Q-matrix multiply and a 'boundary squared zero' witness. Imports only Stdlib (QArith, ZArith, Lia, List); imports nothing from ToS and is imported by nothing in-repo (standalone terminal node).
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith List
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List
 - **E/R/R.** _Elements:_ Q-матрицы как list (list Q); конкретные граничные матрицы triangle_d1 (3x3), triangle_d2 (3x1); целые числа Эйлера V-E+F (L1+P4). _Roles:_ cc_d1/cc_d2 = роли граничных операторов C2->C1->C0; d1.d2 = роль «граница границы»; V-E+F = роль «эйлерова характеристика»; 2-2g = роль «род поверхности». _Rules:_ фундаментальное правило d1.d2 = 0 (проверено поэнтрийно для треугольника); эйлеровы тождества 4-6+4=2, 12-30+20=2, 7-21+14=0; chi=2-2g. _P4:_ конечно-актуально, но содержание тонкое: d^2=0 актуализирован ЛИШЬ на ОДНОМ объекте (2-симплекс), общая теорема не доказана; эйлеровы 'теоремы' — голые арифметические факты lia (4-6+4=2), не выведенные из комплекса и не подсчитанные из триангуляции. Гомологии ker/im, числа Бетти — отсутствуют (не актуализированы).
 - **Classical counterpart.** Simplicial/singular chain complexes in algebraic topology: a sequence ... -> C2 -d2-> C1 -d1-> C0 with the fundamental relation d1 . d2 = 0 (boundary of a boundary is zero), from which homology H = ker/im is defined; and the Euler characteristic chi = V - E + F (Euler's polyhedron formula), with chi = 2 - 2g for an orientable genus-g surface. Here only the simplest fragments are touched: d1.d2 = 0 is vm_compute-checked on ONE concrete object (the 2-simplex/triangle, three entries), and the Euler/genus 'theorems' (tetrahedron 4-6+4=2, icosahedron 12-30+20=2, torus 7-21+14=0, genus-2 -2) are BARE integer arithmetic identities (lia) NOT derived from any chain complex or counted from a triangulation. Homology groups, the general d^2=0 theorem, and Betti numbers are absent.
 - **Tags.** algebraic-topology, chain-complex, boundary-squared, euler-characteristic, q-matrix, methods
@@ -1458,7 +1458,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Defines char_poly_deriv_2x2, newton_step, newton_iterate / eigenvalue_newton_process on QMat 2 2, then computes exact iterates for the golden matrix (from x0=2: 5/3, 34/21, 1597/987) and the full-shift matrix (from x0=3: 9/4, 81/40), and shows the oscillation/gap shrinks for two consecutive steps in each case.
 - **Role.** Leaf in the linear-algebra / eigenvalue-process strand of stdlib. Imports linalg.MatrixOps + linalg.EigenvalueTheory (for QMat, char_poly_2x2, mat_trace, det_2x2, qmat2x2, mat_entry, mat_row, qvec2, sum_Q) plus LinearAlgebra/CauchyReal and several physics modules (mostly unused). No in-repo module imports it (terminal node).
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: LinearAlgebra, CauchyReal, physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps, linalg.EigenvalueTheory
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory
 - **E/R/R.** _Elements:_ точные рациональные итерации Ньютона newton_iterate M x0 K над QMat 2 2; конкретные значения golden {2,5/3,34/21,1597/987}, full {3,9/4,81/40}; характеристический полином p(lambda)=lambda^2-tr*lambda+det (L1+P4). _Roles:_ char_poly_2x2 = роль «детектор собственного значения» (нуль = eigenvalue); newton_step = роль «уточнение приближения»; eigenvalue_newton_process = роль «процесс собственного значения»; убывание \|x_{n+1}-x_n\| = роль «сходимость». _Rules:_ x_{n+1} = x_n - p(x_n)/p'(x_n) (точно в Q на каждом шаге); golden даёт отношения Фибоначчи F_{2^n}/... -> phi; full даёт -> 2. _P4:_ конечно-актуально и ТОЧНО (vm_compute, без округления) — это сильная Element-сторона: каждый рациональный итерат вычислен явно. Но phi и 2 НЕ достигаются (предел = role-limit, оставлен неявным), а 'сходимость' доказана ЛИШЬ как два последовательных убывающих зазора, не как предел и не как квадратичная оценка.
 - **Classical counterpart.** Newton-Raphson root finding x_{n+1} = x_n - p(x_n)/p'(x_n) applied to the characteristic polynomial of a 2x2 matrix p(lambda)=lambda^2 - tr(M) lambda + det(M), whose roots are the eigenvalues; for the golden matrix [[1,1],[1,0]] the iterates from x0=2 are the Fibonacci ratios 2, 5/3, 34/21, 1597/987 converging to phi. NEW here is nothing mathematical: the iterates are computed exactly over Q (no rounding) and 'convergence' is shown only as TWO consecutive shrinking gaps (\|x2-x1\| < \|x1-x0\|), not an actual limit or a quadratic-convergence bound; the 'eigenvalue process' label is the ToS gloss. phi and 2 are never reached (role-limit), which the file leaves implicit.
 - **Tags.** newton-method, characteristic-polynomial, eigenvalue, fibonacci, golden, exact-rational, methods, over-branding
@@ -5096,7 +5096,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Для 2x2-матрицы M вводит ζ-знаменатель det(I-zM)=1-tr(M)z+det(M)z² и орбито-считающий ряд Σ tr(M^n)z^n; считает его для золотого SFT (1-z-z², коэффициенты = числа Лукаса) и полного сдвига (1-2z), доказывая, что дзеты различны.
 - **Role.** Прикладной файл символической динамики над Q: импортирует stdlib.SFTEntropyGeneral (golden_sft/full_sft/tr_pow), LinearAlgebra/linalg (QMat, det_2x2, mat_trace) и тяжёлый куст physics.* (InnerProductSpace/QState/SpinChain и т.д.). Листовой; экспонирует zeta_det_2x2/zeta_eval/zeta_partial.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain; ToS: linalg.MatrixOps/EigenvalueTheory; ToS: stdlib.SFTEntropyGeneral
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: stdlib.SFTEntropyGeneral
 - **E/R/R.** _Elements:_ матрицы переходов SFT (golden_sft=[[1,1],[1,0]], full_sft=[[1,1],[1,1]]); следы tr(M^n); рациональные точки z (1/2, 1/10). _Roles:_ ζ(z)=1/det(I-zM) — роль-производящая функция счёта периодических орбит; коэффициенты Тейлора = tr(M^n) = число периодических точек. _Rules:_ det(I-zM)=1-tr(M)z+det(M)z² (2x2); zeta_partial(K)=Σ_{n<=K} tr(M^n)z^n; коэффициенты золотого = числа Лукаса 2,1,3,4,7,...; полного = 2^n. _P4:_ ζ вычисляется через КОНЕЧНЫЕ частичные суммы zeta_partial (актуально-конечно, vm_compute на рац. z), а не как формальный/аналитический ряд; различие дзет показано на конкретных конечных значениях.
 - **Classical counterpart.** Классика символической динамики: динамическая/Артина-Мазура дзета-функция ζ(z)=1/det(I-zA) подсдвига конечного типа, с коэффициентами tr(A^n)=число периодических точек; для золотого SFT знаменатель = 1-z-z² (минимальный многочлен φ), для полного — 1-2z. Всё стандартно; ОТЛИЧИЕ здесь — реализация над Q конкретными vm_compute на 2x2 и через КОНЕЧНЫЕ частичные суммы вместо формального ряда/аналитического продолжения.
 - **Tags.** dynamical-zeta, symbolic-dynamics, golden-mean, lucas-numbers, SFT, over-Q, methods
@@ -7532,12 +7532,12 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Defines finite normal-form games (Record Game with player count, per-player strategy count, payoff: profile -> player -> Q) and the predicates is_nash, strictly/weakly_dominated, pareto_optimal, is_zero_sum, is_symmetric_2p; proves the structural lemmas relating them and fully solves the 2-player Prisoner's Dilemma.
 - **Role.** Leaf module of stdlib Batch 5. Self-contained: depends only on Stdlib QArith/Lqa/Lia/List/FunctionalExtensionality. Header advertises a conceptual (not import) link to FixedPoint.v (Nash = best-response fixed point) and ConditionalProbability.v (mixed strategies = distributions), but neither is imported here. No known reuse inside the repo.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lqa Lia PeanoNat Bool List FunctionalExtensionality
+- **Imports.** Stdlib: QArith, Lqa, Lia, PeanoNat, Bool, List
 - **E/R/R.** _Elements:_ профили стратегий StrategyProfile = nat->nat (конкретные исходы); решения отдельных игроков si. _Roles:_ игрок i = DecisionMaker (роль); статусы профиля (Nash / доминируемый / Парето-оптимальный / нестабильный) = роли-классификаторы. _Rules:_ функция выигрыша gm_payoff = конституция игры (определяет игру); best-response: payoff(update i si) >= payoff(update i si') для всех si'. _P4:_ и игроки, и стратегии КОНЕЧНЫ (gm_players, gm_strategies n : nat) — арена финитна (P4); выигрыши точны над Q, без R; равновесие = устойчивая точка конечного перебора, наблюдаемо вычислимая (vm на PD).
 - **Classical counterpart.** Classical non-cooperative game theory: Nash equilibrium (best-response fixed point), strict/weak dominance, Pareto optimality, zero-sum/symmetric games and the canonical 2x2 Prisoner's Dilemma (defect is the unique Nash, cooperate is Pareto-optimal but not Nash). All standard; NEW here is only the E/R/R labelling (strategy profile = Element, player = role, payoff = Rule/constitution) and the fact that everything is over exact Q rather than R, with finite player/strategy counts.
 - **Tags.** game-theory, nash, prisoners-dilemma, pareto, rational-Q, P4, exposition
 
-**Lemmas (39):**
+**Lemmas (40):**
 
 | name | kind | role |
 |---|---|---|
@@ -7553,6 +7553,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `is_symmetric_2p` | Definition | 2-игроковая симметрия: payoff_0(p) == payoff_1(swap p) |
 | `update_profile_same` | Lemma | (update p i si) i = si |
 | `update_profile_other` | Lemma | update не трогает остальные координаты |
+| `profile_eq` | Definition |  |
 | `update_profile_overwrite` | Lemma | повторный update той же координаты = последний |
 | `update_profile_comm` | Lemma | update по разным координатам коммутируют |
 | `update_profile_id` | Lemma | update p i (p i) = p (тождество) |
@@ -7678,12 +7679,12 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Restates the three Osterwalder-Schrader closure propositions and a positive mass gap by exact-delegation to imported theorems; bundles them as gauge_os_strengthened (OS1/\OS2/\OS3) and gauge_nine_gaps (one gap, positive and == 289/384).
 - **Role.** Pure re-export / closure layer over the OS and gauge proof modules. Imports stdlib.OS1Closure/OS2Closure/OS3Closure/TheoremBundle and gauge.TransferMatrixProof/ProofClosure. Adds no own content; exists to surface a single 'gauge OS strengthened' fact. No downstream reuse observed.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.OS1Closure OS2Closure OS3Closure TheoremBundle; ToS: gauge.TransferMatrixProof gauge.ProofClosure
+- **Imports.** Stdlib: QArith, QArith_base, Lia, Lqa; ToS: stdlib.OS1Closure; ToS: stdlib.OS2Closure; ToS: stdlib.OS3Closure; ToS: gauge.TransferMatrixProof; ToS: gauge.ProofClosure; ToS: gauge.CorrelationProof; ToS: gauge.FormalAnalytic; ToS: gauge.FormalTempered; ToS: gauge.FormalSO4
 - **E/R/R.** _Elements:_ конкретные результаты OS (os*_proved Prop) и численное значение щели matrix_mass_gap 1 1 0 = 289/384 (Q). _Roles:_ OS1/OS2/OS3 = роли-аксиомы реконструкции (аналитичность / регулярность / ковариантность); щель массы = роль-инвариант спектра. _Rules:_ правило: каждый локальный результат = exact-делегат уже доказанной теоремы; свод = конъюнкция трёх OS. _P4:_ значение щели рационально и конкретно (289/384, P4) — вычислено на конечной решётке трансфер-матрицы; OS-результаты — суждения о конечно-усечённых объектах, не о полном континуальном пределе.
 - **Classical counterpart.** The Osterwalder-Schrader axioms (OS1 analyticity, OS2 regularity, OS3 Euclidean covariance) are the standard reconstruction conditions for a Euclidean QFT, and a positive spectral mass gap is the Yang-Mills Millennium target. Here NOTHING new is proved: the file is an aggregator that re-exports already-proved propositions os1_proved/os2_proved/os3_proved (from OS{1,2,3}Closure.v) and a concrete lattice transfer-matrix gap value 289/384 (from gauge/ProofClosure.v).
 - **Tags.** gauge, osterwalder-schrader, mass-gap, re-export, aggregator, over-branding, infrastructure
 
-**Lemmas (8):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
@@ -7694,6 +7695,10 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `gauge_gap` | Theorem | 0 < matrix_mass_gap 1 1 0 (положительность щели; делегат) |
 | `gauge_gap_value` | Theorem | matrix_mass_gap 1 1 0 == 289/384 (конкретное значение; делегат) |
 | `gauge_nine_gaps` | Theorem | положительность + значение ОДНОЙ щели (имя 'nine' вводит в заблуждение) |
+| `gauge_os1_real` | Theorem |  |
+| `gauge_os2_real` | Theorem |  |
+| `gauge_os3_real` | Theorem |  |
+| `gauge_os_real_bundle` | Theorem |  |
 | `gauge_os_count` | Definition | счётчик := 8 (НЕ совпадает с фактическими 7 Qed; см. notes) |
 
 **Key lemmas (deep):**
@@ -8642,7 +8647,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Classical counterpart.** The gapped-vs-gapless (critical) dichotomy of a graph/lattice Laplacian or adjacency spectrum (spectral gap = first nonzero eigenvalue), a standard notion in spectral graph theory and condensed-matter physics. WHAT DIFFERS: no spectrum is computed — classify_graph is an ad hoc Boolean threshold (gap<1/10) applied to hand-posited hbar literals from GraphZoo, the threshold itself is arbitrary, and the 2-vs-5 phase counts are constant Definitions, not derived from running the classifier over the zoo.
 - **Tags.** graph, classification, spectral-gap, threshold, exposition, P4
 
-**Lemmas (15):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
@@ -8655,6 +8660,8 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `complete_critical` | Lemma | classify_graph 0 = CriticalGraph (повторяет cycle_critical: оба на gap=0) |
 | `gap_positive_chain` | Lemma | 0 < 70/100 |
 | `gap_positive_ladder` | Lemma | 0 < 76/100 |
+| `gapped_count` | Definition |  |
+| `critical_count` | Definition |  |
 | `total_zoo_size` | Lemma | gapped_count + critical_count = 7 (2+5, reflexivity) |
 | `chain_gap_from_hbar` | Lemma | 1 - hbar_chain == 6/100 (щель цепочки из hbar зоопарка) |
 | `ladder_gap_from_hbar` | Lemma | hbar_ladder - 1 == 31/100 |
@@ -8844,7 +8851,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Bundles four finite-instance facts about GraphPropagator.chain_paths into a 'grand synthesis': return counts at even steps equal Catalan numbers (1,2,5), odd steps never return, the propagator reaches far sites, and there is a left-right path-count symmetry — all checked by vm_compute on a fixed lookup table.
 - **Role.** Thin synthesis/wrapper over stdlib.graph.GraphPropagator (its only ToS import); re-asserts that file's chain_paths facts as one capstone. Leaf of the graph-propagator cluster; not reused elsewhere.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** 
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith; ToS: stdlib.graph.GraphPropagator
 - **E/R/R.** _Elements:_ конкретные числа путей chain_paths n j на цепи-графе (таблица). _Roles:_ пропагатор G(n,j) = число блужданий длины n из 0 в j; числа Каталана как роль возвратных вероятностей. _Rules:_ возвраты (j=0) на чётных шагах = Каталан 1,2,5; нечётные шаги не возвращаются; симметрия chain_paths 2 0 == chain_paths 2 2. _P4:_ все факты — конечные точки таблицы (n<=7), полностью Element: vm_compute решает. Полный пропагатор как функция всех n был бы процессом (потенц. бесконечность), но здесь он лишь табулирован конечно — рекуррентность/предел не доказаны.
 - **Classical counterpart.** Random walk / tight-binding propagator on the integer chain: the number of length-n closed walks from the origin and the Catalan numbers C_k = 1,1,2,5,14 as return counts (classical combinatorics / lattice path counting). Here the walk counts come from a hardcoded lookup table (GraphPropagator.chain_paths), verified only at finitely many tabulated (n,j), not from a proven recurrence or convolution.
 - **Tags.** graph, propagator, catalan, random-walk, wrapper, exposition
@@ -9917,7 +9924,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Four worked instances on top of H3_PersistentHomology/ChainComplex: the filtration Euler characteristic of the icosahedron (χ=2) and of a triangulated torus (χ=0), the S2 β0-bar persistence (1000), and a concrete ∂2∘∂1=0 entry check on the triangle complex.
 - **Role.** Leaf example file. Imports stdlib.H3_PersistentHomology (filtration_euler, persistence, bd_S2_0) and stdlib.ChainComplex (mat_mul_entry, triangle_d1/d2, triangle_d2_zero_00). Nothing reuses it — purely illustrative.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith Lia Lqa; ToS: stdlib.H3_PersistentHomology; ToS: stdlib.ChainComplex
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa; ToS: stdlib.H3_PersistentHomology; ToS: stdlib.ChainComplex
 - **E/R/R.** _Elements:_ конкретные триангуляции (икосаэдр V12 E30 F20, тор V7 E21 F14); конкретный bar bd_S2_0 = (рождение 0, смерть 1000, dim 0); матрицы границ triangle_d1, triangle_d2. _Roles:_ Эйлерова характеристика χ = роль-инвариант фильтрации (V−E+F); persistence = роль «живучесть» bar (death−birth); проверка ∂²=0 = роль-свидетель корректности цепного комплекса. _Rules:_ filtration_euler V E F = V−E+F над Z; persistence bd = bd_death−bd_birth; mat_mul_entry triangle_d1 triangle_d2 0 0 == 0 (граница границы нулевая). _P4:_ Все четыре факта — Element-сторона: конкретные конечные триангуляции, χ и persistence вычисляются reflexivity/vm_compute за конечное число шагов. Никакого role-limit здесь нет — это вычисленные значения на актуально-конечных комплексах.
 - **Classical counterpart.** Классическая формула Эйлера для многогранников (V−E+F = 2−2g) и persistent homology (Edelsbrunner–Letscher–Zomorodian). Здесь — НЕ новые теоремы, а вычисленные инстансы над Q/Z: икосаэдр/тор χ и один S2-bar; persistence — простое death−birth, без алгоритма штрих-кода.
 - **Tags.** topology, persistent-homology, euler-characteristic, example, exposition
@@ -9949,7 +9956,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Defines a BirthDeath record and persistence (death−birth), the filtration Euler characteristic over Z, and verifies concrete S2/torus bars and the icosahedron χ=2. The minimal data-layer for H3_PersistentExamples.
 - **Role.** Lightweight foundation for the H3 example file. Imports only stdlib.ChainComplex. Reused by stdlib.H3_PersistentExamples (filtration_euler, persistence, bd_S2_0).
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith Lia List Lqa; ToS: stdlib.ChainComplex
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List; ToS: stdlib.ChainComplex
 - **E/R/R.** _Elements:_ записи BirthDeath {birth, death, dim}; конкретные bars bd_S2_0/bd_S2_2/bd_torus_1a; тройки (V,E,F). _Roles:_ persistence = роль-живучесть (death−birth); dim = роль-размерность гомологии bar; filtration_euler = роль-инвариант фильтрации. _Rules:_ persistence bd := bd_death − bd_birth (nat); filtration_euler V E F := V−E+F (Z); bd-поля читаются проекциями. _P4:_ Element-сторона целиком: bars — актуально-конечные записи, persistence и χ — конечные арифметические выражения, доказываемые reflexivity. Бесконечная фильтрация/предел не моделируются — берётся конечный масштаб (death=1000 как «∞-заглушка»).
 - **Classical counterpart.** Persistent homology / штрих-коды (Zomorodian–Carlsson; Edelsbrunner–Letscher–Zomorodian) и формула Эйлера. Отличие здесь: bars не вычисляются из фильтрации, а постулируются как конечные записи; persistence = простая разность; «∞» эмулируется конечным death=1000. То есть это датаслой, а не алгоритм персистенции.
 - **Tags.** topology, persistent-homology, betti, euler-characteristic, exposition
@@ -10034,7 +10041,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Builds the Hamiltonian as a diagonal process-operator (eigenvalues energy_from_eigenvalue, or explicit harmonic (2n+1)/2 and Coulomb -1/(2(n+1)^2)), proves it linear with discrete spectrum, and verifies the harmonic ladder E0=1/2,E1=3/2,E2=5/2 with unit gap and the first two Coulomb levels.
 - **Role.** Bridges the transfer-matrix-as-operator layer to physics spectra. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessOperatorF (diagonal_op, is_linear, is_eigenprocess, diagonal_*), stdlib.TransferAsOperator (energy_from_eigenvalue, energy_gap_positive). Leaf physics instance; no downstream reuse found.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith PeanoNat ZArith Lqa; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: stdlib.ProcessOperatorF; ToS: stdlib.TransferAsOperator
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, PeanoNat; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: stdlib.ProcessOperatorF; ToS: stdlib.TransferAsOperator
 - **E/R/R.** _Elements:_ диагональный оператор-процесс hamiltonian_op/harmonic_hamiltonian/coulomb_hamiltonian; собственно-процессы (индикаторы fun k => if k=n then 1 else 0); конкретные уровни энергии 1/2, 3/2, 5/2, −1/2, −1/8. _Roles:_ Гамильтониан = роль H=−ln(T) (порядок энергий из спектра трансфер-матрицы); диагональ = роль-спектр; собственный процесс = роль-состояние; gap = роль-разрыв уровней. _Rules:_ hamiltonian_op β M := diagonal_op (energy_from_eigenvalue · β M); линейность и дискретный спектр наследуются от diagonal_*; гармонические уровни (2n+1)/2 проверяются field; gap (3/2)−(1/2)=1 через ring. _P4:_ Element-сторона спектра: каждый уровень — отдельная диагональная запись, собственный процесс — индикатор одной координаты (актуально-конечная опора), значения вычислимы field/vm_compute. Бесконечная башня уровней — потенциальный процесс (nat-индекс), но любой КОНКРЕТНЫЙ уровень есть Element.
 - **Classical counterpart.** Спектр квантового гармонического осциллятора E_n=(n+1/2)ħω (равномерная лестница, gap=ħω) и водородный кулоновский спектр E_n=−1/(2n^2) Hartree (формула Бальмера/Ридберга). Отличие: уровни заданы диагональю над Q (точная арифметика, не R), оператор — ProcessOp (nat→Q), и H трактуется как −ln(T) из трансфер-матрицы. Спектры ПОСТУЛИРОВАНЫ как собственные значения диагонали, а не выведены из вариационного/дифференциального принципа.
 - **Tags.** physics, spectrum, harmonic-oscillator, coulomb, process-operator, methods, over-branding-risk
@@ -12402,7 +12409,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Wraps the I1 path-integral layer into a synthesis: defines sigma, plaquette and a gap-from-eigenvalues observable, bundles them in a Record PhysicsFromZ, and proves elementary algebraic relations (sigma + <P> = 1 to first order, gap <= 1, a concrete beta=1 instance).
 - **Role.** Top of the I1 mini-tower. Imports I1_FormalPathIntegral (exp_approx, partition_fn) and I1_CorrelationFromZ (plaquette_as_observable, sigma_from_observable); also ProcessCore, ProcessRing, SeriesConvergence. Capstone of the 'observables from Z' chain; reused by I2_Thermodynamics for the U/C definitions.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith; process.ProcessCore; stdlib.ProcessRing; SeriesConvergence; stdlib.I1_FormalPathIntegral; stdlib.I1_CorrelationFromZ
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, QArith.Qabs, Lqa; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: SeriesConvergence; ToS: stdlib.I1_FormalPathIntegral; ToS: stdlib.I1_CorrelationFromZ
 - **E/R/R.** _Elements:_ рациональные значения Z_J, Z_0, собственные числа lam0/lam1 трансфер-матрицы; наблюдаемые obs:Q. _Roles:_ sigma (натяжение струны), <P> (плакета), щель масс — три роли, все выводимые из одной функции Z; PhysicsFromZ = запись-носитель тройки. _Rules:_ наблюдаемая = функциональная производная ln Z (здесь имитируется алгебраически: plaquette=I1/I0, sigma=1-obs, gap=1-lam1/lam0); правило-связь sigma+<P>=1. _P4:_ всё конечно/рационально: Z усечена до порядка M (конечный процесс), наблюдаемые — арифметика над Q; 'derivative of ln Z' здесь НЕ предел, а первопорядковая конечная формула — Element-сторона, role-limit (истинный континуумный ln Z) лишь имитируется.
 - **Classical counterpart.** Lattice gauge theory: observables as functional derivatives of ln Z (Wilson loop / string tension sigma = -ln<P>, mass gap from transfer-matrix eigenvalue ratio -ln(lam1/lam0)). Here ALL of these are replaced by first-order rational surrogates (sigma=1-<P>, gap=1-lam1/lam0) on a single fixed truncation; no continuum derivative, no real ln, no transfer matrix is constructed — only the named algebraic shells and one concrete numeric instance.
 - **Tags.** lattice, partition-function, path-integral, string-tension, mass-gap, process, over-branding-risk
@@ -12441,7 +12448,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Builds elementary statistical mechanics on the process path integral: a first/second-order ln(1+x) approximation, a Boltzmann weight exp_approx(-beta*S)/Z, a quadratic entropy surrogate p*(1-p) with its two-state symmetrization, and a free-energy F=-(1/beta)ln(Z/Z_ref); proves non-negativity and vanishing-at-endpoints facts.
 - **Role.** Middle of the I2 layer. Imports I1_FormalPathIntegral (exp_approx, action_process) + ProcessCore/ProcessRing/SeriesConvergence. Supplies ln_ratio_approx, free_energy and the entropy surrogates reused by I2_Thermodynamics.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith; process.ProcessCore; stdlib.ProcessRing; SeriesConvergence; stdlib.I1_FormalPathIntegral
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, QArith.Qabs, Lqa; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: SeriesConvergence; ToS: stdlib.I1_FormalPathIntegral
 - **E/R/R.** _Elements:_ вероятности p, обратная температура beta, действие S(k) (action_process=RealProcess), статсумма Z, порядок усечения M. _Roles:_ вес Больцмана w(k)=exp(-beta S)/Z; энтропия S=-sum p ln p (имитируется p(1-p)); свободная энергия F=-ln Z/beta — три роли термодинамики. _Rules:_ p=exp(-beta S)/Z; энтропийный член неотрицателен на [0,1]; F=0 при Z=Z_ref; ln заменён конечными приближениями ln(1+x)~x и ln(a/b)~(a-b)/b. _P4:_ конечная актуальность: exp_approx усечён до M членов, ln — первопорядковая дробь, энтропия — многочлен; всё вычислимо над Q. Истинные ln/exp/энтропия = role-limit (нетерминирующие ряды), здесь взяты их конечные Element-срезы.
 - **Classical counterpart.** Canonical-ensemble statistical mechanics: Boltzmann distribution p=exp(-beta E)/Z, Gibbs/Shannon entropy S=-sum p ln p, Helmholtz free energy F=-(1/beta)ln Z. Here the logarithm is replaced by first-order surrogates (ln(1+x)~x, ln(a/b)~(a-b)/b) and entropy by the quadratic p(1-p); only non-negativity / endpoint / symmetry facts are proved — no Gibbs inequality, no concavity of entropy, no real F=U-TS.
 - **Tags.** statistical-mechanics, boltzmann, entropy, free-energy, process, approximation, over-branding-risk
@@ -12487,7 +12494,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Adds thermodynamics on top of I2_StatMech: internal energy U=beta*<obs>, a finite-difference heat capacity C=beta^2*(second diff)/h^2 with a convexity-based non-negativity proof, a 'crossover peak' definition (no true phase transition on a finite lattice), and temperature T=1/beta with concrete values.
 - **Role.** Top of the I2 layer. Imports I1_FormalPathIntegral, I1_CorrelationFromZ and I2_StatMech (plus ProcessCore/ProcessRing/SeriesConvergence). Connects its heat-capacity formula to ProcessSpecificHeat by a matching lemma; terminal consumer of the I1/I2 chain.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith; process.ProcessCore; stdlib.ProcessRing; SeriesConvergence; stdlib.I1_FormalPathIntegral; stdlib.I1_CorrelationFromZ; stdlib.I2_StatMech
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, QArith.Qabs, Lqa; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: SeriesConvergence; ToS: stdlib.I1_FormalPathIntegral; ToS: stdlib.I1_CorrelationFromZ; ToS: stdlib.I2_StatMech
 - **E/R/R.** _Elements:_ beta, наблюдаемая obs, узловые значения энергии U_plus/U_mid/U_minus, шаг h, температура T=1/beta. _Roles:_ внутренняя энергия U=<S>/beta (здесь U=beta*obs); теплоёмкость C=dU/dT (вторая разность); кроссовер = пик C на конечной решётке. _Rules:_ U=beta*obs; C=beta^2*(U_+ -2U_0 +U_-)/h^2; неотрицательность C при выпуклости U_0<=(U_+ +U_-)/2; на конечной решётке нет истинного фазового перехода — только кроссовер-пик. _P4:_ конечная решётка/конечные разности: производная заменена второй разностью (Element-сторона), 'фазовый переход' (сингулярность в термодинамическом пределе) недостижим — лишь гладкий кроссовер; истинный предел = role-limit, явно отмеченный как недостижимый.
 - **Classical counterpart.** Thermodynamics from the partition function: U=-d ln Z/d beta, heat capacity C=dU/dT=beta^2*Var(E)>=0, and the absence of true phase transitions in finite systems (only crossovers; Lee-Yang). Here derivatives are finite differences, U=beta*obs is a stand-in (not -d ln Z/d beta), C>=0 is conditioned on an ASSUMED convexity hypothesis rather than derived from positivity of energy variance, and 'phase crossover' is only a Prop definition (no actual C(beta) curve / peak is computed).
 - **Tags.** thermodynamics, heat-capacity, phase-transition, finite-lattice, process, finite-difference
@@ -12532,7 +12539,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** A four-line bridge file asserting the Atiyah-Singer slogan 'anomaly = index' by pairing two pre-existing facts from imported modules: dirac_index_1d 2 = 0 and is_anomaly_free sm_generation_chiral, plus their conjunction.
 - **Role.** Pure consolidation / cross-link. Imports H1_IndexTheorem, H1_LatticeDirac (dirac_index_1d, index_1d_2), process.ProcessAnomaly and process.ProcessAnomalyCancel (sm_generation_chiral, is_anomaly_free, sm_anomaly_cancels). Adds no new content; re-exports the two facts under unifying names.
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith; stdlib.H1_IndexTheorem; stdlib.H1_LatticeDirac; process.ProcessAnomaly; process.ProcessAnomalyCancel
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa; ToS: stdlib.H1_IndexTheorem; ToS: stdlib.H1_LatticeDirac; ToS: process.ProcessAnomaly; ToS: process.ProcessAnomalyCancel
 - **E/R/R.** _Elements:_ 1D-индекс Дирака dirac_index_1d 2 (значение 0, по определению =0%Z); киральный SM-набор sm_generation_chiral. _Roles:_ индекс как роль (топологический счётчик нулевых мод); 'аномалия' как роль (нарушение симметрии) — отождествляются. _Rules:_ правило-мост: anomaly = index (Atiyah-Singer); конкретно index_1d_2 (=0) и sm_anomaly_cancels (свобода от аномалии) объединяются конъюнкцией. _P4:_ обе стороны — конечные дискретные факты (целочисленный индекс, конечная сумма зарядов поколения); 'мост' = переименование двух готовых лемм. Element-факт без role-limit: ничего не аппроксимируется, всё решено reflexivity/exact в источниках.
 - **Classical counterpart.** Atiyah-Singer index theorem and the index/anomaly correspondence (gauge anomaly cancellation <-> vanishing topological index; Standard-Model generation is anomaly-free). Here NEITHER side is genuinely computed: dirac_index_1d is the constant 0 (a stub), so index_1d_2 holds by reflexivity, and the SM 'anomaly-free' fact is imported as-is. The file only conjoins two pre-proven statements under the slogan; no analytic index, no curvature integral, no chiral charge sum is performed in this file.
 - **Tags.** index-theorem, anomaly, bridge, standard-model, dirac, over-branding-risk, placeholder
@@ -14287,7 +14294,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** metric-space, cauchy, completeness, contraction, L-infinity, over-Q, infrastructure, methods
 - **Notes.** STATUS header says 18 Qed; actual 18 Qed (matches). No file-own axioms/parameters.
 
-**Lemmas (25):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
@@ -14302,6 +14309,8 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `contraction_nonneg_factor` | Lemma | коэффициент сжатия c>=0 |
 | `contraction_lt_one_factor` | Lemma | коэффициент сжатия c<1 |
 | `contraction_shrinks` | Lemma | применение сжатия не увеличивает расстояния: d(fx,fy)<=d(x,y) |
+| `const_limit_metric` | Lemma |  |
+| `const_cauchy_metric` | Lemma |  |
 | `Q_dist` | Definition | расстояние на Q: \|x-y\| (Qabs) |
 | `Q_dist_nonneg` | Lemma | 0<=\|x-y\| (аксиома 1 для Q) |
 | `Q_dist_zero` | Lemma | \|x-x\|==0 (аксиома 2 для Q) |
@@ -14316,6 +14325,10 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `list_max_dist_head_le` | Lemma | расстояние головной компоненты <= общего |
 | `list_max_dist_tail_le` | Lemma | расстояние хвоста <= общего |
 | `list_max_dist_triangle` | Lemma | ★ неравенство треугольника для L-infinity (для списков равной длины), через покомпонентное неравенство + Qmax-разбор |
+| `QVec_dist_nonneg` | Lemma |  |
+| `QVec_dist_zero` | Lemma |  |
+| `QVec_dist_sym` | Lemma |  |
+| `QVec_dist_triangle` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -16059,7 +16072,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Концретная теория Перрона-Фробениуса для 2x2-матриц над Q: вводит nonneg/positive-предикаты, золотую матрицу [[1,1],[1,0]] и full-shift [[1,1],[1,1]], и трактует наибольшее собственное значение как процесс рациональных Rayleigh-факторов R_K = <v_K, M v_K>/<v_K,v_K> по степенной итерации, сходящийся к phi.
 - **Role.** Лист stdlib над linalg (MatrixOps/EigenvalueTheory/PowerMethod) + physics (InnerProductSpace/SpinChain/BornRule). Экспортирует golden_mat, golden_pf_process, golden_pf_step_0..3, golden_discriminant, full_discriminant — переиспользуется PerronFrobeniusSynthesis.v.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: SeriesConvergence; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: linalg.PowerMethod; ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain/BornRule
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: physics.BornRule; ToS: SeriesConvergence; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: linalg.PowerMethod
 - **E/R/R.** _Elements:_ конкретные 2x2-матрицы (golden_mat, full_mat); стартовый вектор [1,0]; рациональные Rayleigh-факторы R_K на каждом шаге. _Roles:_ PF-собственное значение = спектральный радиус как процесс {R_K}; positive/nonneg = роль-условие на матрицу; степенная итерация = генератор последовательности. _Rules:_ char poly lambda^2 - lambda - 1 (golden) через trace=1, det=-1; Rayleigh-фактор по M^K[1,0]=[fib(K+1),fib(K)]; осцилляция \|R_{K+1}-R_K\| убывает. _P4:_ каждое R_K рационально и конечно-вычислимо (Element), но предел phi (корень lambda^2-lambda-1, иррационален, discriminant=5 не полный квадрат) НЕ достигается ни на каком конечном шаге = role-limit; финитный процесс, конечный предел вне Q.
 - **Classical counterpart.** Теорема Перрона-Фробениуса (доминирующее положительное собственное значение неотрицательной/положительной матрицы), степенной метод (Rayleigh-фактор -> spectral radius), и предел отношений Фибоначчи fib(n+1)/fib(n) -> phi = золотое сечение — всё классика линейной алгебры. НОВО лишь обрамление: собственное значение как рациональный процесс {R_K} с разрезом Element(достижимо в Q)/role-limit(phi вне Q), и дискриминант как дискриминатор рациональности.
 - **Tags.** perron-frobenius, linear-algebra, golden-ratio, fibonacci, power-method, process, role-limit, discriminant, 2x2
@@ -16113,7 +16126,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Синтез поверх PerronFrobenius.v: показывает, что ДВА разных вычислительных процесса (степенной метод/Rayleigh и метод Ньютона на char poly) сходятся к одному phi с РАЗНЫМИ скоростями (Ньютон квадратично), что зазор между маршрутами убывает, и связывает PF с энтропийным процессом отношений Фибоначчи.
 - **Role.** Лист-капстоун stdlib. Импортирует stdlib.PerronFrobenius (golden_pf_*), stdlib.CharacteristicPolynomial (eigenvalue_newton_process, golden_newton_*), stdlib.EntropyProcess (phi_process). Терминальный: ниже по графу не переиспользуется.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: SeriesConvergence; ToS: linalg.MatrixOps/EigenvalueTheory/PowerMethod; ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain/BornRule; ToS: stdlib.PerronFrobenius; ToS: stdlib.CharacteristicPolynomial; ToS: stdlib.EntropyProcess
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: physics.BornRule; ToS: SeriesConvergence; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: linalg.PowerMethod; ToS: stdlib.PerronFrobenius; ToS: stdlib.CharacteristicPolynomial; ToS: stdlib.EntropyProcess
 - **E/R/R.** _Elements:_ рациональные приближения phi из трёх источников: Rayleigh R_K, Ньютон x_K, Фибоначчи phi_K; spectral_gap_from_disc. _Roles:_ степенной метод и Ньютон = РАЗНЫЕ процессы с ОДНИМ пределом; скорость сходимости (линейная vs квадратичная) = новый различающий инвариант; дискриминант = носитель спектральной щели. _Rules:_ эквивалентность процессов: один предел, разные траектории; зазор \|R_K - x_K\| убывает; spectral gap = discriminant_2x2. _P4:_ две финитные траектории (обе целиком в Q на каждом шаге = Element) указывают на один конечный предел phi (role-limit); сама точка совпадения недостижима, но РАССТОЯНИЕ между маршрутами рационально и убывает — наблюдаемое схождение без достижения.
 - **Classical counterpart.** Степенной метод (линейная сходимость, скорость \|lambda_2/lambda_1\|), метод Ньютона (квадратичная сходимость к простому корню) и сходимость fib(n+1)/fib(n)->phi — стандартный численный анализ. НОВО лишь подача трёх классических итераций как ТРЁХ процессов к одному алгебраическому пределу с 'скоростью сходимости' в роли различающего инварианта и со спектральной щелью = дискриминантом.
 - **Tags.** perron-frobenius, newton-method, power-method, golden-ratio, process-equivalence, convergence-rate, synthesis, role-limit
@@ -17725,7 +17738,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Определяет решёточный импульс k(j,K)=2π·j/(K+1) (с π≈22/7), энергию уровня из собственного значения transfer-оператора, эффективную массу и дисперсионное отношение D=E/k², обёрнутые в RealProcess по разрешению K.
 - **Role.** Прикладной лист над gauge/transfer-инфраструктурой. Импортирует process.ProcessCore (RealProcess), stdlib.TransferAsOperator (energy_from_eigenvalue, ground_energy_zero, energy_gap_positive), gauge.CharacterTransfer, SeriesConvergence. Дисперсионный процесс никем дальше в каталоге не переиспользуется (терминальный).
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith Lia Lqa; process.ProcessCore; SeriesConvergence; stdlib.TransferAsOperator; gauge.CharacterTransfer
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa; ToS: process.ProcessCore; ToS: SeriesConvergence; ToS: stdlib.TransferAsOperator; ToS: gauge.CharacterTransfer
 - **E/R/R.** _Elements:_ конкретные рациональные числа: импульс k=2·(22/7)·j/(K+1), энергия E1=18496/21504, дискретные индексы уровня j и разрешение K. _Roles:_ transfer-собственное значение = роль-генератор энергии; разрешение K = роль-параметр процесса; дисперсия D=E/k² = роль-отношение энергия↔импульс. _Rules:_ k(0,K)=0 (нулевая мода), E(0)=0 при ненулевом λ (ground_energy_zero), E(1)=18496/21504>0 (щель), D>0 когда E>0 и k>0. _P4:_ вся дисперсия — конечный рациональный объект на каждом K (Element-сторона): импульс/энергия вычислимы как Q; континуумный предел k→0, K→∞ обёрнут в процесс dispersion_process, но НЕ берётся — предел остаётся role-limit'ом, файл живёт целиком на Element-стороне.
 - **Classical counterpart.** Решёточное дисперсионное соотношение E(k) и эффективная масса m*=ℏ²/(d²E/dk²) из физики твёрдого тела / решёточной КТП — классика. Здесь НЕ выводится непрерывная кривая E(k) и не берётся континуумный предел: даны лишь импульс-формула с π≈22/7 и единичные рациональные значения энергии (18496/21504) на одной решётке beta=1,M=0. Импорт переносит всю спектральную работу из transfer-оператора.
 - **Tags.** lattice, dispersion, transfer-matrix, effective-mass, rational-instance, over-branding-risk, P4
@@ -17766,7 +17779,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Несмотря на имя, файл доказывает лишь конечную перестановочность суммирования: жёстко выписанные суммы 2×2 и 3×3 равны при смене порядка (ij↔ji) через ring, плюс одна монотонность сумм. Доминируемая сходимость только прокомментирована («автоматична над Q»).
 - **Role.** Прикладной лист-заглушка про интегрирование процессов. Импортирует только process.ProcessCore и List. Переиспользуется ProcessMeasureSynthesis.v (#1490) — берёт оттуда fubini_2x2/sum_2x2_ij для своего синтеза.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith Lia Lqa List; process.ProcessCore
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List; ToS: process.ProcessCore
 - **E/R/R.** _Elements:_ конкретные конечные суммы f над сеткой 2×2 и 3×3 (9 точек), элементы — значения f i j : Q. _Roles:_ порядок суммирования (ij против ji) = роль-перестановка; границы a,b,c,d = роль-границы монотонности. _Rules:_ sum_ij == sum_ji (коммутативность+ассоциативность сложения Q через ring); a≤b ∧ c≤d ⟹ a+c≤b+d. _P4:_ ВСЁ конечно по построению (Element-сторона): «теорема Фубини» сводится к перестановке 4 или 9 слагаемых; бесконечный интеграл / предел сумм (где жил бы role-limit Лебега) НЕ формализован, лишь упомянут в комментарии «automatic over Q».
 - **Classical counterpart.** Теорема Фубини–Тонелли (перестановка порядка интегрирования), теоремы Лебега о монотонной и доминируемой сходимости. Здесь от всего этого остаётся ТОЛЬКО конечная перестановочность суммы фиксированного размера 2×2 / 3×3 через ring; ни мера, ни предел, ни бесконечная сумма не формализованы. Монотонная/доминируемая сходимость — комментарий, не лемма.
 - **Tags.** fubini, finite-sum, lebesgue, exposition, over-branding-risk, ring
@@ -17803,7 +17816,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Вводит Record ProcessManifold (размерность, число вершин/рёбер по разрешению K, длина ребра, суммарный угловой дефицит) и три предиката (измельчение, утончение, устойчивость кривизны), затем инстанцирует плоский тор (дефицит 0) и сферу (дефицит 176/7 ≈ 4π).
 - **Role.** Прикладной лист-каркас (геометрия из триангуляций в стиле Regge-исчисления). Импортирует только process.ProcessCore. Терминальный — никем дальше в каталоге не переиспользуется.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith Lia Lqa; process.ProcessCore
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa; ToS: process.ProcessCore
 - **E/R/R.** _Elements:_ конкретные триангуляции: число вершин (плоск. 4(K+1)², сфера 12+10K), рёбер, длина ребра 1/(K+1), угловой дефицит (0 или 176/7). _Roles:_ разрешение K = роль-уровень измельчения; угловой дефицit = роль-носитель кривизны (Gauss–Bonnet); предикаты refining/finer/curvature_stable = роли-инварианты процесса. _Rules:_ pm_refining: вершин не убывает; pm_finer: длина ребра не растёт; pm_curvature_stable: суммарный дефицит постоянен по K (топологический инвариант). _P4:_ каждая триангуляция — конечный комбинаторный объект (Element-сторона): вершины/рёбра/дефицит вычислимы как nat/Q на любом K; гладкое многообразие как ПРЕДЕЛ измельчения (где жил бы role-limit) НЕ строится — устойчивость дефицита (=4π) есть единственный перенесённый через процесс инвариант.
 - **Classical counterpart.** Regge-исчисление (кусочно-плоская гравитация, кривизна = угловой дефицит на симплексах) и дискретная теорема Гаусса–Бонне (Σ дефицитов = 2π·χ). Здесь дефицит ЗАДАН постоянной функцией, а не вычислен из триангуляции, так что устойчивость кривизны верна тривиально (reflexivity); гладкое многообразие как предел измельчения не строится. Значение 176/7 названо 4π, хотя численно ближе к 8π.
 - **Tags.** manifold, regge, triangulation, gauss-bonnet, curvature, over-branding-risk, P4
@@ -17887,7 +17900,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Определяет статсумму Z(K)=Σ_{i≤K} (1−S_i+S_i²/2) (exp(−S) усечён до 2-го порядка по Тейлору над Q) и синтезирует её с импортированными фактами (Фубини 2×2, тривиальный интеграл const, положительность Z для нулевого действия).
 - **Role.** Прикладной лист-синтез про интеграл по путям. Импортирует process.ProcessCore, stdlib.ProcessIntegration (process_integral_01, integral_const_0), stdlib.ProcessLebesgue (#1487: sum_2x2_ij, fubini_2x2). Терминальный синтез (капстоун мини-кластера интегрирования).
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith Lia Lqa List; process.ProcessCore; stdlib.ProcessIntegration; stdlib.ProcessLebesgue
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List; ToS: process.ProcessCore; ToS: stdlib.ProcessIntegration; ToS: stdlib.ProcessLebesgue
 - **E/R/R.** _Elements:_ конкретные рациональные значения: статсумма Z(K) как конечная fold_left-сумма Taylor-членов 1−S_i+S_i²/2, тривиальное действие S≡0, разрешение K. _Roles:_ действие S[config] = роль-вес конфигурации; exp(−S)≈1−S+S²/2 = роль-усечённый больцмановский фактор; статсумма Z(K) = роль-сумма по конфигурациям; разрешение K = роль-уровень процесса. _Rules:_ Z(0)=1−S_0+S_0²/2; при S≡0 имеем Z(0)=1>0; сумма по конфигурациям конечна на каждом K. _P4:_ интеграл по путям трактуется ЦЕЛИКОМ на Element-стороне (комментарий: «No measure theory needed! Just finite sums»): на каждом K конфигураций конечное число, exp усечён до многочлена, Z(K)∈Q вычислима; континуумный/бесконечно-точечный предел и точная exp (role-limit) НЕ берутся.
 - **Classical counterpart.** Фейнмановский интеграл по путям Z=∫Dφ e^{−S[φ]} и статсумма решёточной КТП Σ_configs e^{−S}. Здесь exp(−S) подменён 2-м тейлоровским усечением 1−S+S²/2 над Q, мера/континуум отброшены (явный комментарий «No measure theory needed»), и единственная числовая оценка дана для ТРИВИАЛЬНОГО действия S≡0 (Z(0)=1). Никакой нетривиальной системы, предела или сходимости.
 - **Tags.** path-integral, partition-function, taylor-truncation, finite-sum, synthesis, over-branding-risk, P4
@@ -23114,7 +23127,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Defines a single-channel cross section cross_section_j = (partial_wave)^2 from transfer-matrix partial waves, and bundles two j=0 facts (ground-state Regge energy = 0, ground cross section = 1) into one synthesis theorem; the Regge->Veneziano->string narrative is comments only.
 - **Role.** Top of the Regge mini-tower: imports stdlib.ReggeTrajectory (regge_energy, partial_wave, regge_ground, pw_j0), gauge.CharacterTransfer (transfer_eigenvalue) and process.ProcessPhysicalSigma. Leaf consolidator; nothing imports it.
 - **Counts.** Qed 2 / Admitted 0 / axioms 0
-- **Imports.** 
+- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa; ToS: stdlib.ReggeTrajectory; ToS: gauge.CharacterTransfer; ToS: process.ProcessPhysicalSigma
 - **E/R/R.** _Elements:_ собственные значения трансфер-матрицы t_j(β,M) (точные рациональные, из CharacterTransfer); парциальная волна j=0. _Roles:_ сечение cross_section_j = \|парциальная волна\|²; основное состояние j=0 = нормировочная опора (энергия 0, сечение 1). _Rules:_ cross_section_j = partial_wave²; при t_0>0 имеем pw_0=1 (ring) ⟹ сечение=1; regge_energy 0 = 0. _P4:_ содержательное вычисление — Element-сторона: при условии t_0>0 рациональные парциальные волны и сечения считаются точно за конечный акт. Линейность траектории / Венециано / струнная картина (α'=1/2πσ) — лишь комментарии; реальный предел j→∞ и континуум были бы role-limit, но НЕ берутся.
 - **Classical counterpart.** Теория Редже (Regge poles): спин j как функция энергии E_j, парциально-волновое разложение амплитуды рассеяния, и гипотетическая линейная траектория ⟹ амплитуда Венециано / струнное натяжение α'=1/(2πσ). Здесь формализован ТОЛЬКО нормировочный пол (j=0: E=0, σ=1) над рациональными собственными значениями трансфер-матрицы SU(2)-Wilson; линейность траектории, амплитуда Венециано и струнная связь — лишь комментарии, не доказаны.
 - **Tags.** regge, lattice-gauge, cross-section, transfer-matrix, synthesis, over-branding-risk
@@ -23515,7 +23528,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Для целочисленных переходных матриц подсдвигов конечного типа (SFT) показывает: при 2x2 пара следов tr(M), tr(M^2) однозначно задаёт det через тождество Ньютона det=(p1^2-p2)/2, а значит характеристический многочлен. Различает золотой/полный/чётный SFT по следам на конечном шаге (K=1 или K=2). Включает 3x3 even-shift (J-I) пример.
 - **Role.** Средний слой SFT-триптиха: импортирует stdlib.SFTEntropyGeneral (mat_pow, tr_pow, golden_sft, full_sft и их следы), добавляет det_from_traces + Ньютона + 3x3 even_sft; реиспользуется stdlib.SFTClassificationSynthesis (even_sft, det_from_traces, even_different_from_golden). Через MatrixOps/EigenvalueTheory тянет тяжёлый linalg-стек.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: LinearAlgebra CauchyReal; ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain; ToS: linalg.MatrixOps/EigenvalueTheory; ToS: stdlib.SFTEntropyGeneral
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: stdlib.SFTEntropyGeneral
 - **E/R/R.** _Elements:_ целочисленные 2x2/3x3 матрицы (golden_sft, full_sft, even_sft); их следы степеней tr_pow M K (рациональные/целые); det_2x2. _Roles:_ {tr(M^K)}_K — роль полного спектрального инварианта; det_from_traces — роль реконструктора det из следов; равенство/различие следов — роль критерия классификации SFT. _Rules:_ тождество Ньютона det_from_traces p1 p2 = (p1*p1 - p2)/2 == det_2x2 (newton_golden/full); same_traces_same_charpoly: tr1,tr2 совпали ⟹ det совпал; различие tr на K=1/2 ⟹ разные спектры. _P4:_ следы конечной целочисленной матрицы вычисляются ТОЧНО (vm_compute, Element), и классификация SFT решается на КОНЕЧНОМ шаге K без предельного перехода — энтропийный процесс финитен; роль-предел (h_top как единственное число) обходится, давая полный спектр через конечные следы.
 - **Classical counterpart.** Тождества Ньютона-Жирара (степенные суммы ↔ элементарные симметрические многочлены), характеристический многочлен 2x2 (λ^2-tr·λ+det), теория подсдвигов конечного типа и топологической энтропии h_top=ln(спектральный радиус) (Lind-Marcus). НОВОЕ: только переформулировка 'спектр = конечный процесс точных целых следов' над Q; матем. содержание классическое и низкоразмерное (n=2,3).
 - **Tags.** SFT, newton-identities, spectral-invariant, entropy, matrix-trace, methods, exact-Q
@@ -23559,7 +23572,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Синтез SFT-триптиха: diag(2,1) и diag(2,-1) имеют ОДИН λ_max=2 (то есть равную топологическую энтропию h_top=ln2), но РАЗНЫЕ последовательности следов — различимы уже на K=1 (tr=3 vs 1). Вывод: энтропийный процесс {h_K} строго тоньше единственного числа h_top. Плюс трёхчленная классификация golden/full/even.
 - **Role.** Вершина SFT-триптиха: импортирует stdlib.SFTEntropyGeneral + stdlib.SFTClassification (golden/full/even_sft, tr_pow, det_from_traces, newton_*) и stdlib.LyapunovProcess/EntropyProcess; добавляет diag_21/diag_2m1 как разделяющий пример. Терминальный — никто из каталогизированного на него не опирается.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: LinearAlgebra CauchyReal; ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain; ToS: linalg.MatrixOps/EigenvalueTheory; ToS: stdlib.LyapunovProcess/EntropyProcess/SFTEntropyGeneral/SFTClassification
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: stdlib.LyapunovProcess; ToS: stdlib.EntropyProcess; ToS: stdlib.SFTEntropyGeneral; ToS: stdlib.SFTClassification
 - **E/R/R.** _Elements:_ целочисленные диагональные матрицы diag(2,1), diag(2,-1) с равным λ_max=2; их следы tr_pow K (3/1 при K=1, 5/5 при K=2, 9/7 при K=3). _Roles:_ h_top (λ_max) — роль ГРУБОГО инварианта (одно число); {tr(M^K)}_K / энтропийный процесс — роль ТОНКОГО инварианта; различие следов — роль разделителя того, что h_top склеивает. _Rules:_ process_strictly_finer: mat_entry diag_21 0 0 == 2 ∧ mat_entry diag_2m1 0 0 == 2 ∧ ~(tr_pow diag_21 1 == tr_pow diag_2m1 1); следы 3≠1 на K=1. _P4:_ оба объекта конечны и их следы точно вычислимы (Element); процесс различает на конечном K=1 то, что предельная топологическая энтропия (роль-предел в одно число) теряет — финитный процесс СТРОГО информативнее своего предела.
 - **Classical counterpart.** Топологическая энтропия SFT h_top=ln(спектральный радиус) (Adler-Konheim-McAndrew, Lind-Marcus) — известно, что это НЕ полный инвариант сопряжённости (классически уточняется дзета-функцией / Bowen-Franks / полным спектром). НОВОЕ: лишь явная Q-формализация 'спектральный радиус склеивает то, что последовательность следов различает', на тривиальном diag-примере; матем. факт известен.
 - **Tags.** SFT, entropy-process, strictly-finer, h_top, spectral-invariant, new-framing, P4
@@ -23598,7 +23611,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Базовый слой SFT-триптиха: определяет mat_pow и tr_pow для Q-матриц, считает точные целые следы золотого сдвига (1,3,4,7,11 = числа Люка) и полного сдвига (2,4,8 = 2^K), и энтропийный процесс h_K=ln(tr(M^K))/K через рациональную Паде-аппроксимацию ln. Показывает golden<full на K=2.
 - **Role.** Корень SFT-триптиха (фундамент для #1622 SFTClassification и #1623 SFTClassificationSynthesis): экспортирует mat_pow, tr_pow, golden_sft, full_sft, h_sft_process и все их следы. Сам импортирует тяжёлый linalg+physics стек (MatrixOps/EigenvalueTheory, QState/SpinChain) и stdlib.LyapunovProcess/EntropyProcess.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: LinearAlgebra CauchyReal; ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain; ToS: linalg.MatrixOps/EigenvalueTheory; ToS: stdlib.LyapunovProcess/EntropyProcess
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: stdlib.LyapunovProcess; ToS: stdlib.EntropyProcess
 - **E/R/R.** _Elements:_ целочисленные 2x2-матрицы golden_sft=[[1,1],[1,0]], full_sft=[[1,1],[1,1]]; степени mat_pow M k; точные следы tr_pow (числа Люка 2,1,3,4,7,11 и степени двойки 2,4,8); Паде-приближение ln. _Roles:_ tr_pow — роль точного спектрального счётчика (∑λ_i^K); h_sft_process — роль энтропийного процесса (рац. оценка ln(tr)/K); golden vs full — роль сравниваемых динамик. _Rules:_ mat_pow M 0 = I, M^(S j)=M·M^j; tr_pow = mat_trace∘mat_pow; h_sft = (2(t-1)/(t+1))/K при t=tr(M^K) (Паде[1/1] для ln); golden_less_full_sft: h_golden(2)=1/2 < h_full(2)=3/5. _P4:_ следы целочисленной матрицы — ТОЧНЫЕ целые на каждом конечном K (Element, vm_compute), безо всякого предела; энтропия же ln(λ_max) — роль-предел, который файл лишь приближает рациональной Паде-дробью на конечном K (1/2, 3/5, 2/3), не достигая трансцендентного значения.
 - **Classical counterpart.** Степенные суммы Ньютона tr(M^K)=∑λ_i^K, числа Люка/Фибоначчи как следы золотой матрицы (L_K=φ^K+ψ^K), топологическая энтропия SFT h_top=ln(спектральный радиус) (Lind-Marcus), Паде-аппроксимация логарифма. НОВОГО матем. содержания нет; ново лишь обрамление 'энтропия как финитный рациональный процесс точных следов' над Q без библиотеки Reals.
 - **Tags.** SFT, matrix-trace, lucas-numbers, entropy-process, pade, methods, exact-Q, golden
@@ -26356,10 +26369,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** text-analysis, bag-of-words, information-retrieval, Q-arithmetic, exposition, applied, stdlib
 - **Notes.** STATUS header says 15 Qed; actual count is 16. 0 Admitted, 0 axioms confirmed. No ToS imports — pure Stdlib. count_token defined before Open Scope Q_scope so its '+' is nat addition (deliberate, per source comment).
 
-**Lemmas (22):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
+| `Document` | Definition |  |
 | `count_token` | Fixpoint | число вхождений токена в документ |
 | `doc_length` | Definition | длина документа = length |
 | `bow_vector` | Definition | вектор мешка слов: счётчики по словарю, инъецированные в Q |
@@ -26400,11 +26414,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** A pure aggregation file: imports the gauge / process / electroweak / fermion / gravity / spacetime modules and re-states 14 of their headline theorems under uniform bundle_* names, each proved by 'exact <original>'.
 - **Role.** Convenience facade over the heavy library. Imports 15 modules (gauge.ExactMassGap, gauge.ReflectionPositivity, process.ProcessWeinbergAngle, process.ProcessPauliExclusion, process.ProcessP3Gravity, process.ProcessSpacetime, etc.). Adds zero new content; gives downstream code / readers a single import for the marquee results.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lqa Lia; ToS gauge.* (CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ProofClosure, ReflectionPositivity); ToS process.* (ProcessPhysicalSigma, ProcessWeinbergAngle, ProcessERRSymmetry, ProcessERRDerived, ProcessERRFermion, ProcessPauliExclusion, ProcessRegge, ProcessSpacetime, ProcessP3Gravity)
+- **Imports.** Stdlib: QArith, QArith_base, Lia, Lqa; ToS: gauge.CharacterTransfer; ToS: gauge.ExactMassGap; ToS: gauge.GapRatio; ToS: gauge.TransferMatrixProof; ToS: gauge.ProofClosure; ToS: gauge.ReflectionPositivity; ToS: process.ProcessPhysicalSigma; ToS: process.ProcessWeinbergAngle; ToS: process.ProcessERRSymmetry; ToS: process.ProcessERRDerived; ToS: process.ProcessERRFermion; ToS: process.ProcessPauliExclusion; ToS: process.ProcessRegge; ToS: process.ProcessSpacetime; ToS: process.ProcessP3Gravity
 - **E/R/R.** _Elements:_ сами импортированные теоремы как готовые объекты; конкретные Q-значения (289/384, 3/13, 9/20). _Roles:_ bundle_* — роль витрины/реэкспорта; каждый bundle лишь делегирует exact оригиналу. _Rules:_ правило агрегации: один импорт открывает доступ ко всем ключевым результатам; bundle_count = 14 фиксирует размер витрины. _P4:_ файл не порождает новых сущностей — он финитный список ссылок; вся актуальность унаследована от импортируемых модулей, здесь только переименование.
 - **Classical counterpart.** No classical counterpart of its own — it is an index/facade module. The bundled statements mirror their source modules (lattice mass gap, reflection positivity / Osterwalder-Schrader, Weinberg angle, Pauli exclusion antisymmetry, Regge gravity deficit angle). WHAT differs from those sources: nothing — every proof is 'exact <original>'. The file's only function is name aggregation.
 - **Tags.** re-export, facade, infrastructure, aggregation, mass-gap, weinberg, over-branding-marker, stdlib
-- **Notes.** 14 Qed (= bundle_count), matches. 0 Admitted, 0 axioms in THIS file (imported modules may carry the project's domain axioms, but none are declared here). Comment at line 105 notes spacetime_asymmetry is 'True — OPEN' upstream and deliberately not bundled.
+- **Notes.** 14 Qed (= bundle_count), matches. 0 Admitted, 0 axioms in THIS file (imported modules may carry the project's domain axioms, but none are declared here). Comment at line 105 notes spacetime_asymmetry is 'True — OPEN' upstream and deliberately not bundled. Imports note (hand-written, moved from the imports field 2026-12-23): ToS gauge.* (CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ProofClosure, ReflectionPositivity) | ToS process.* (ProcessPhysicalSigma, ProcessWeinbergAngle, ProcessERRSymmetry, ProcessERRDerived, ProcessERRFermion, ProcessPauliExclusion, ProcessRegge, ProcessSpacetime, ProcessP3Gravity).
 
 **Lemmas (15):**
 
@@ -26871,7 +26885,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Classical counterpart.** Стандартная метрическая/точечная топология вещественной прямой: открытые шары, аксиомы открытых множеств (∅, всё, объединения, конечные пересечения), ε–δ-непрерывность = непрерывность прообразов, замкнутость интервалов. ОТЛИЧИЕ от учебника — носитель Q вместо R (нет полноты): теоремы, не требующие полноты (открытость, непрерывность, замкнутость интервалов), проходят дословно; компактность [a,b] (Гейне–Борель) здесь НЕ выводима и в файле отсутствует.
 - **Tags.** topology, point-set, continuity, open-set, rational-analysis, no-reals, methods, stdlib
 
-**Lemmas (27):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
@@ -26902,6 +26916,8 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `continuous_at_sum` | Lemma | сумма непрерывных-в-точке непрерывна (приём ε/2) |
 | `continuous_at_neg` | Lemma | отрицание непрерывной-в-точке непрерывно |
 | `continuous_at_bounded_near` | Lemma | непрерывная в точке локально ограничена |
+| `open_preimage_implies_continuous` | Lemma |  |
+| `continuous_iff_open_preimage` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -27988,7 +28004,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Classical counterpart.** 2-петлевые электрослабые предсказания для sin²θ_W, ρ/m_W²/m_Z² (PDG; точные расчёты — Awramik–Czakon–Freitas). ОТЛИЧИЕ И ПРЕДУПРЕЖДЕНИЕ: файл лишь СОБИРАЕТ ранее посаженные рациональные поправки (δsin²_2l из TwoLoopWeinberg, δρ_2l из TwoLoopMW) и добавляет «новую» поправку gap·κ²; ни одна не выведена из полевой теории — доказывается только их малость и монотонность. Таблица «Tree/1-loop/2-loop/Experiment» в комментарии — не теоремы.
 - **Tags.** stdlib, applied-physics, electroweak, weinberg-angle, W-mass, mass-gap, synthesis, over-branding, exposition
 
-**Lemmas (6):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
@@ -27998,6 +28014,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `gap_2loop_positive` | Lemma | 0 < поправка (через значение; lra) |
 | `two_loop_complete` | Theorem | ★ все три 2-петлевые поправки малы: δsin²<1/10⁶ ∧ δρ²<1/10⁴ ∧ gap·κ²<1/100 |
 | `loop_expansion_converges` | Theorem | ★ каждая 2-петлевая < своей 1-петлевой ∧ gap·κ²>0 (затухание ряда) |
+| `two_loop_synthesis_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -28956,7 +28973,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Для подсдвигов конечного типа (SFT) определяет orbit_count M n := tr(Mⁿ) = |Fix(σⁿ)| и проверяет на двух матрицах: золотой сдвиг даёт числа Люка (2,1,3,4,7), полный 2-сдвиг даёт 2ⁿ (2,2,4,8); примарные орбиты считаются конкретной Мёбиус-инверсией ((tr(M²)−tr(M))/2 и т.п.).
 - **Role.** Часть динамической дзета-нити stdlib (DynamicalZeta, SFTEntropyGeneral, ZetaSynthesis). Импортирует тяжёлый стек (LinearAlgebra, physics/*, linalg/*, DynamicalZeta) ради golden_sft/full_sft и tr_pow/golden_tr_*. Реиспользуется ZetaSynthesis.v как поставщик orbit_count-фактов.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: LinearAlgebra, CauchyReal, physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral, stdlib.DynamicalZeta
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: stdlib.SFTEntropyGeneral; ToS: stdlib.DynamicalZeta
 - **E/R/R.** _Elements:_ конкретные 2×2-матрицы переноса golden_sft, full_sft; счётчики орбит orbit_count M n ∈ ℚ; значения Люка/2ⁿ (L1+P4). _Roles:_ tr(Mⁿ) = роль-наблюдаемая «число n-периодических точек»; примарная орбита = роль (неразложимая на повторы короче); Мёбиус μ = роль-фильтр перехода полные→примарные. _Rules:_ orbit_count := tr_pow (след степени матрицы); конкретные значения через rewrite golden_tr_*/full_tr_* + reflexivity; примарные через (Σμ·tr)/n и vm_compute. _P4:_ всё КОНЕЧНО и точно над ℚ — никакой аппроксимации: орбиты считаются как следы конечных матриц (Element-сторона). Расхождение «золотой растёт как Lucas≈φⁿ vs полный как 2ⁿ» — конкретное, проверяемое; нетерминирующий предел (топ. энтропия log φ / log 2) здесь НЕ берётся.
 - **Classical counterpart.** Формула Артина–Мазура для дзета-функции SFT и подсчёт N_n=tr(Aⁿ) периодических точек, числа Люка Lₙ как следы матрицы золотого сдвига [[1,1],[1,0]], степени 2ⁿ для полного 2-сдвига, и Мёбиус-инверсия примарных орбит — всё классическое (Bowen–Lanford, Artin–Mazur). Здесь это конкретно вычислено над ℚ для n≤4 на двух матрицах; общая теорема (произвольная A, произвольный n) НЕ формализована, μ задана таблицей до 6.
 - **Tags.** symbolic-dynamics, SFT, periodic-orbits, transfer-matrix, lucas, mobius, dynamical-zeta, methods
@@ -29004,7 +29021,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Сводит трёхуровневую классификацию SFT (энтропия → спектр → дзета) к проверяемым ℚ-различиям золотого и полного сдвигов: они различаются на счётчике орбит при K=1, на частичной дзета-сумме при z=1/10, и на спектре (след 1 vs 2, детерминант −1 vs 0); orbit_determines_partial связывает частичную ζ с орбитами.
 - **Role.** Капстоун динамической дзета-нити stdlib. Импортирует ZetaPeriodicOrbits (#1778) + тот же тяжёлый стек (DynamicalZeta даёт zeta_partial/zeta_det_2x2/golden_full_different_zeta). Сам никем не реиспользуется — терминальный файл нити.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: LinearAlgebra, CauchyReal, physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral, stdlib.DynamicalZeta, stdlib.ZetaPeriodicOrbits
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: stdlib.SFTEntropyGeneral; ToS: stdlib.DynamicalZeta; ToS: stdlib.ZetaPeriodicOrbits
 - **E/R/R.** _Elements:_ конкретные SFT golden_sft, full_sft; счётчики орбит, частичные дзета-суммы zeta_partial при z=1/10, следы mat_trace, детерминанты det_2x2, значения zeta_det_2x2 (L1+P4). _Roles:_ дзета-функция = роль «полный динамический инвариант»; три уровня (энтропия/спектр/дзета) = иерархия ролей тонкости; «одинаковая ζ» = отношение эквивалентности-роль. _Rules:_ ζ финее спектра финее энтропии; различение через ¬(== ) на конкретных значениях (vm_compute/unfold Qeq+lia); orbit_determines_partial: zeta_partial = orbit₀+orbit₁·z (ring). _P4:_ вся классификация исполнена КОНЕЧНОЙ ℚ-арифметикой на 2×2: различия золотого и полного — наблюдаемые равенства/неравенства, не пределы. Тезис «ζ определяет всё» проверен лишь на конкретных уровнях (орбиты/спектр/частичная сумма), не как общая теорема о SFT.
 - **Classical counterpart.** Дзета-функция SFT/динамическая дзета (Artin–Mazur, Ruelle) как производящая функция периодических орбит и её связь с собственными значениями матрицы переноса ζ(z)=1/det(I−zM) — классика. Тезис «ζ тоньше топологической энтропии тоньше спектра» — стандартная иерархия инвариантов символической динамики. Здесь это лишь ПРОИЛЛЮСТРИРОВАНО на паре golden/full над ℚ; общая теорема (ζ как полный инвариант сопряжённости) не формализована.
 - **Tags.** symbolic-dynamics, SFT, dynamical-zeta, invariant, spectrum, transfer-matrix, synthesis, methods
@@ -29208,7 +29225,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** compression, lossless, integer-Haar, S-transform, plan-C2, 0-axioms
 - **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (первая пробная сдача по порядку «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все заданные утверждения стоят дословно; собрано вне дерева; все 29 объявлений Closed under the global context (Print Assumptions, прогон аудитора); 22 Qed.
 
-**Lemmas (14):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
@@ -29216,15 +29233,30 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `s_inv` | Definition | обратный шаг пары |
 | `haar_encode` | Fixpoint | преобразование на k уровней |
 | `haar_decode` | Fixpoint | обратное преобразование |
+| `firstn_app_exact` | Lemma |  |
+| `skipn_app_exact` | Lemma |  |
 | `s_inv_fwd` | Theorem | круговой ход шага пары |
 | `s_fwd_inv` | Theorem | обратный круговой ход: шаг пары — биекция |
 | `s_fwd_range` | Theorem | размах: среднее в пределах M, разность в пределах 2M |
+| `avgs` | Fixpoint |  |
+| `diffs` | Fixpoint |  |
+| `merge_inv` | Fixpoint |  |
+| `avgs_length` | Lemma |  |
+| `diffs_length` | Lemma |  |
+| `merge_inv_length` | Lemma |  |
+| `merge_inv_avgs_diffs` | Lemma |  |
+| `avgs_diffs_merge_inv` | Lemma |  |
+| `avgs_diffs_range` | Lemma |  |
 | `haar_encode_length` | Theorem | длина сохраняется |
+| `haar_decode_length` | Lemma |  |
 | `haar_roundtrip` | Theorem | decode (encode x) = x для всякого списка длины 2^k |
 | `haar_encode_decode` | Theorem | encode (decode c) = c: преобразование — биекция |
 | `haar_encode_injective` | Theorem | разные списки дают разные коэффициенты |
+| `avgs_repeat` | Lemma |  |
+| `diffs_repeat` | Lemma |  |
 | `haar_constant` | Theorem | постоянный список переходит в своё значение и нули |
 | `haar_range` | Theorem | коэффициенты в пределах 2M при входе в пределах M |
+| `haar_example_8_coeffs` | Example |  |
 | `haar_example_8` | Example | исполняемый пример на восьми целых |
 
 **Key lemmas (deep):**
@@ -29251,7 +29283,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** compression, lossless, prefix-code, Golomb-Rice, zigzag, plan-C3, 0-axioms
 - **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (первая пробная сдача по порядку «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все заданные утверждения стоят дословно; собрано вне дерева; все 44 объявления Closed under the global context (Print Assumptions, прогон аудитора); 27 Qed.
 
-**Lemmas (18):**
+**Lemmas (44):**
 
 | name | kind | role |
 |---|---|---|
@@ -29261,17 +29293,43 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `enc_prefix_free` | Theorem | код префиксный: закон чтения влечёт беспрефиксность |
 | `encode_list_injective` | Theorem | запись однозначна на списках равной длины |
 | `unary` | Definition | унарный код |
+| `dec_unary` | Fixpoint |  |
 | `dec_unary_unary` | Theorem | круговой ход унарного кода |
+| `unary_length` | Theorem |  |
+| `bin` | Fixpoint |  |
+| `dec_bin` | Fixpoint |  |
 | `dec_bin_bin` | Theorem | круговой ход k-значной двоичной записи при n < 2^k |
+| `bin_length` | Theorem |  |
 | `rice` | Definition | код Голомба — Райса с параметром k |
+| `dec_rice` | Definition |  |
 | `dec_rice_rice` | Theorem | круговой ход кода Райса для всех n |
 | `rice_length` | Theorem | длина кода Райса: n / 2^k + 1 + k |
+| `zig` | Definition |  |
+| `unzig` | Definition |  |
+| `half_double` | Lemma |  |
+| `half_double_plus_one` | Lemma |  |
+| `even_double` | Lemma |  |
+| `even_double_plus_one` | Lemma |  |
 | `unzig_zig` | Theorem | зигзаг обратим |
 | `zig_unzig` | Theorem | зигзаг — биекция Z и nat |
 | `zig_le_twice_abs` | Theorem | зигзаг не больше удвоенного модуля |
+| `len_code` | Definition |  |
+| `dec_len` | Definition |  |
+| `header_length` | Definition |  |
+| `lt_pow2_succ_log2` | Lemma |  |
+| `dec_len_len_code` | Lemma |  |
+| `len_code_length` | Lemma |  |
+| `enc_z` | Definition |  |
+| `dec_z` | Definition |  |
+| `dec_z_enc_z` | Lemma |  |
+| `encode_stream` | Definition |  |
+| `decode_stream` | Definition |  |
 | `stream_roundtrip` | Theorem | запись списка целых с заголовком читается обратно точно |
 | `stream_injective` | Theorem | разные списки дают разные записи |
+| `encode_list_enc_z_length` | Lemma |  |
 | `stream_length` | Theorem | длина записи явной формулой |
+| `stream_example_bits` | Example |  |
+| `stream_example_length` | Example |  |
 | `stream_example` | Example | исполняемый пример с отрицательными числами |
 
 **Key lemmas (deep):**
@@ -29298,7 +29356,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** compression, lossless, end-to-end, integer-Haar, Golomb-Rice, plan-C4, 0-axioms
 - **Notes.** Файл написан аудитором 04.12.2026 (шаг С4 плана, половина без потерь) поверх двух принятых файлов шагов С2 и С3. Собран вне дерева; все 21 объявление Closed under the global context (Print Assumptions); 17 Qed.
 
-**Lemmas (16):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
@@ -29307,6 +29365,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `compress` | Definition | запись: параметр, длина, поток коэффициентов Хаара |
 | `decompress` | Definition | чтение записи без внешних сведений |
 | `le_pow2_levels` | Lemma | n <= 2 ^ levels n |
+| `levels_pow2` | Lemma |  |
 | `pad_length` | Lemma | длина дополненных данных — степень двойки |
 | `firstn_pad` | Lemma | отсечение дополнения возвращает данные |
 | `pad_pow2` | Lemma | при длине 2^k дополнения нет |
@@ -29314,9 +29373,13 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `compress_injective` | Theorem | разные данные дают разные записи, даже при разных параметрах |
 | `compress_pow2` | Theorem | вид записи при длине 2^k |
 | `compress_length` | Theorem | точная длина записи в битах |
+| `list_sum_map_cons` | Lemma |  |
+| `list_sum_map_repeat` | Lemma |  |
+| `list_sum_map_le` | Lemma |  |
 | `compress_length_le` | Theorem | граница длины записи через размах данных |
 | `compress_constant_length` | Theorem | постоянный ряд из 2^k значений: один бит на значение сверх заголовков |
 | `lossless_example` | Example | исполняемый пример: семь значений с отрицательными числами |
+| `lossless_example_empty` | Example |  |
 | `lossless_example_constant` | Example | 1024 равных значения записаны в 1083 бита |
 
 **Key lemmas (deep):**
@@ -29343,7 +29406,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** compression, quantization, neural-network, perturbation-bound, ReLU, plan-K1, 0-axioms
 - **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (задание 28; порядок «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все 29 заданных определений и утверждений стоят дословно; собрано вне дерева прогоном аудитора; все 49 объявлений Closed under the global context (Print Assumptions, прогон аудитора); 38 Qed; доказательства прочитаны аудитором. Имя Statistics.weighted_sum во вспомогательных леммах стоит с квалификацией: NeuralNet.v подключает Statistics.v без Export.
 
-**Lemmas (25):**
+**Lemmas (49):**
 
 | name | kind | role |
 |---|---|---|
@@ -29358,15 +29421,39 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `net_forward` | Fixpoint | прямой проход сети: ReLU между слоями, последний слой линейный |
 | `close_net` | Fixpoint | две сети одной формы, слой l сдвинут в пределах допуска delta_l |
 | `net_bound` | Fixpoint | граница отклонения выхода: рекурсия по слоям |
+| `abs_bounds` | Lemma |  |
+| `abs_le_intro` | Lemma |  |
+| `abs_le_elim` | Lemma |  |
+| `abs_shift` | Lemma |  |
+| `abs_zero_le` | Lemma |  |
+| `sum_abs_nonneg` | Lemma |  |
+| `inject_nat_nonneg` | Lemma |  |
+| `inject_len_cons` | Lemma |  |
+| `prod3_nonneg` | Lemma |  |
+| `Forall2_map_intro` | Lemma |  |
 | `relu_nonexpansive` | Theorem | ReLU не увеличивает расстояний |
+| `relu_abs_le` | Theorem |  |
+| `layer_norm_nonneg` | Theorem |  |
+| `layer_norm_spec` | Theorem |  |
+| `layer_bias_nonneg` | Theorem |  |
+| `layer_bias_spec` | Theorem |  |
+| `step_box_nonneg` | Lemma |  |
+| `step_eps_nonneg` | Lemma |  |
 | `term_perturb` | Lemma | одно произведение: a*w - a'*w' = w*(a - a') + a'*(w - w') |
 | `ws_perturb` | Lemma | взвешенная сумма при сдвиге входа и весов |
+| `neuron_perturb` | Lemma |  |
+| `ws_box` | Lemma |  |
 | `layer_linear_perturbation` | Theorem | граница на линейном слое |
+| `layer_forward_relu` | Lemma |  |
+| `close_vec_relu` | Lemma |  |
 | `layer_forward_perturbation` | Theorem | граница на слое с ReLU |
+| `layer_linear_box` | Theorem |  |
 | `layer_forward_box` | Theorem | коробка переходит в коробку step_box |
 | `net_forward_two_layers` | Theorem | согласие с two_layer_forward из NeuralNet.v |
 | `net_perturbation_gen` | Theorem | общая теорема: сдвинуты и веса, и вход |
+| `close_vec_refl` | Lemma |  |
 | `net_perturbation` | Theorem | ★ сдвиг весов в допусках и вход в коробке дают отклонение выхода не больше net_bound |
+| `Forall2_close_net` | Lemma |  |
 | `net_perturbation_uniform` | Theorem | один допуск на все слои |
 | `net_bound_one_layer` | Theorem | формула границы для одного слоя: n*d*R + d |
 | `net_bound_two_layers` | Theorem | формула границы для двух слоёв |
@@ -29397,7 +29484,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** compression, quantization, neural-network, mixed-precision, half-step, plan-K2, 0-axioms
 - **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (задание 28; порядок «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все 15 заданных определений и утверждений стоят дословно; собрано вне дерева прогоном аудитора; все 17 объявлений Closed under the global context (Print Assumptions, прогон аудитора); 11 Qed; доказательства прочитаны аудитором. Лемма q_floor_bounds и ход доказательства оценки полшага перенесены из process/ProcessCyclotomicFFTCompression.v с пометкой; тот файл не импортируется.
 
-**Lemmas (14):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
@@ -29405,8 +29492,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `quantize_layer` | Definition | слой, округлённый с одним шагом |
 | `quantize_net` | Fixpoint | сеть, у каждого слоя свой шаг |
 | `half_steps` | Definition | допуски: половины шагов |
+| `demo_hidden` | Definition |  |
+| `demo_output` | Definition |  |
 | `q_floor_bounds` | Lemma | целая часть: floor y <= y < floor y + 1 (перенесено из ProcessCyclotomicFFTCompression.v) |
 | `quantize_error_le_half_step` | Theorem | округление к кратному шага сдвигает число не больше чем на полшага |
+| `close_vec_quantize` | Lemma |  |
 | `quantize_layer_close` | Theorem | округлённый слой близок к исходному в пределах полшага |
 | `quantize_net_close` | Theorem | округлённая сеть близка к исходной в допусках half_steps |
 | `quantized_net_bound` | Theorem | ★ отклонение выхода квантованной сети на всей коробке не больше net_bound (half_steps steps) |
@@ -29440,35 +29530,52 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** compression, error-bound, near-lossless, end-to-end, quantization, plan-C4, 0-axioms
 - **Notes.** Файл написан аудитором 04.12.2026 (шаг С4 плана, половина с границей ошибки) поверх LosslessCodec.v и оценки полшага из WeightQuantizationBound.v. Собран вне дерева; все 42 объявления Closed under the global context (Print Assumptions); 32 Qed.
 
-**Lemmas (25):**
+**Lemmas (42):**
 
 | name | kind | role |
 |---|---|---|
 | `q_floor_unique` | Lemma | целая часть — единственное целое z с z <= y < z + 1 |
 | `quantize_index_grid` | Lemma | узел сетки — сам себе ближайший узел |
+| `quantize_index_half` | Lemma |  |
 | `quantize_idempotent` | Theorem | повторное округление ничего не меняет |
 | `quantize_within_eps` | Theorem | сетка с шагом 2*eps держит число в пределах eps |
+| `midpoint_error` | Theorem |  |
 | `bound_attained` | Theorem | граница eps достигается: для числа eps ошибка равна eps |
 | `coarser_step_breaks_bound` | Theorem | сетка грубее 2*eps нарушает обещание в своей середине |
 | `indices` | Definition | номера ближайших узлов сетки |
 | `restore` | Definition | узлы обратно в числа |
+| `step_code` | Definition |  |
+| `dec_step` | Definition |  |
+| `step_header_length` | Definition |  |
 | `compress_eps` | Definition | запись: шаг сетки, затем запись номеров без потерь |
 | `decompress_eps` | Definition | чтение записи без внешних сведений |
+| `restore_indices` | Lemma |  |
+| `indices_restore` | Lemma |  |
+| `indices_length` | Lemma |  |
 | `dec_step_step_code` | Lemma | шаг читается из записи в точности |
+| `step_code_length` | Lemma |  |
 | `decompress_eps_compress_eps` | Theorem | что возвращает чтение: каждое число, сдвинутое в ближайший узел |
+| `pointwise_within_eps` | Theorem |  |
 | `bounded_error_roundtrip` | Theorem | ★ для всякого списка рациональных, всякого eps > 0 и всякого параметра кода каждое восстановленное число отстоит от исходного не больше чем на eps |
 | `decoded_within_eps` | Theorem | то же обещание в форме для проверщика |
+| `decoded_length` | Theorem |  |
 | `same_record_same_restored` | Theorem | два ряда с одной записью восстанавливаются в один ряд |
 | `recompress_stable` | Theorem | восстановленные данные при повторном сжатии возвращаются в точности |
+| `on_grid` | Definition |  |
 | `grid_data_exact` | Theorem | данные на сетке возвращаются в точности |
 | `integer_data_exact` | Theorem | целые при eps = 1/2: режим без потерь — частный случай |
+| `sq_error` | Fixpoint |  |
+| `square_le` | Lemma |  |
 | `sq_error_le` | Theorem | сумма квадратов ошибок не больше n * eps^2 |
 | `bounded_sq_error` | Theorem | то же для результата чтения |
+| `compress_eps_length` | Theorem |  |
 | `quantize_index_bound` | Lemma | число в пределах M шагов от нуля имеет узел в пределах M шагов |
 | `compress_eps_length_le` | Theorem | граница длины записи через отношение размаха данных к шагу |
+| `demo_series` | Definition |  |
 | `bounded_example` | Example | семь рациональных чисел при допуске 1/20 |
 | `tolerance_and_length` | Example | один ряд при трёх допусках: 49, 87 и 138 бит |
 | `bounded_example_sq_error` | Example | сумма квадратов ошибок примера сосчитана точно |
+| `integer_example` | Example |  |
 
 **Key lemmas (deep):**
 
@@ -29495,37 +29602,70 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** compression, quantization, neural-network, certificate, checker, interval-bounds, argmax, plan-K3, 0-axioms
 - **Notes.** Файл написан аудитором 04.12.2026 (шаг К3 плана) поверх принятых файлов шагов К1 и К2. Собран вне дерева; все 60 объявлений Closed under the global context (Print Assumptions); 39 Qed.
 
-**Lemmas (27):**
+**Lemmas (60):**
 
 | name | kind | role |
 |---|---|---|
+| `close_vec_length` | Lemma |  |
+| `close_vec_nth` | Lemma |  |
 | `wins` | Definition | выход i строго больше всех прочих |
 | `leads` | Definition | выход i опережает всякий другой больше чем на m |
+| `leads_wins` | Lemma |  |
 | `answer_preserved` | Theorem | ★ теорема о зазоре: выходы в пределах B и опережение больше 2*B оставляют победителя на месте |
 | `top_index` | Fixpoint | ответ как функция: номер наибольшего выхода |
+| `top_index_cons` | Lemma |  |
+| `top_index_lt` | Lemma |  |
 | `wins_top_index` | Theorem | у победителя номер top_index |
 | `answer_preserved_top` | Theorem | теорема о зазоре в форме ответа |
+| `ltb_Q` | Definition |  |
+| `ltb_Q_true` | Lemma |  |
+| `leads_from` | Fixpoint |  |
 | `leads_check` | Definition | проверщик зазора |
+| `leads_from_sound` | Lemma |  |
 | `leads_check_sound` | Theorem | проверщик зазора принимает только при выполненном зазоре |
 | `perturbed_answer_preserved` | Theorem | один вход: сеть со сдвинутыми весами даёт тот же ответ |
 | `quantized_answer_preserved` | Theorem | один вход: квантованная сеть даёт тот же ответ |
+| `IBox` | Definition |  |
 | `in_ibox` | Definition | вход в интервальной коробке |
+| `in_ibox_length` | Lemma |  |
+| `in_ibox_nth` | Lemma |  |
+| `ws_lo` | Fixpoint |  |
+| `ws_hi` | Fixpoint |  |
+| `mul_interval_nonneg` | Lemma |  |
+| `mul_interval_neg` | Lemma |  |
 | `ws_interval` | Lemma | концы взвешенной суммы над коробкой |
+| `layer_ibox` | Definition |  |
+| `layer_linear_ibox` | Lemma |  |
+| `relu_monotone` | Lemma |  |
+| `relu_ibox` | Definition |  |
+| `relu_ibox_sound` | Lemma |  |
+| `layer_forward_ibox` | Lemma |  |
 | `net_ibox` | Fixpoint | интервальные границы выходов сети над коробкой входов |
 | `net_ibox_sound` | Theorem | границы верны: выход сети лежит в них при всяком входе из коробки |
 | `ibox_leads` | Definition | над коробкой нижний конец выхода i выше верхних концов прочих больше чем на m |
+| `ibox_leads_leads` | Lemma |  |
+| `ibox_within` | Definition |  |
+| `ibox_within_in_box` | Lemma |  |
 | `region_answer_preserved` | Theorem | ★ вся коробка входов: обе сети дают ответ i |
 | `region_quantized_answer_preserved` | Theorem | вся коробка входов: исходная и квантованная сети дают ответ i |
+| `nth_map_snd` | Lemma |  |
+| `ibox_leads_check` | Definition |  |
+| `ibox_leads_check_sound` | Lemma |  |
+| `ibox_within_check` | Definition |  |
+| `ibox_within_check_sound` | Lemma |  |
 | `certify` | Definition | проверщик сертификата для коробки входов |
 | `certify_sound` | Theorem | ★ теорема о проверщике: если он принял, обе сети дают ответ i при всяком входе из коробки |
 | `certify_point` | Definition | проверщик сертификата для одного входа |
 | `certify_point_sound` | Theorem | теорема о проверщике для одного входа |
 | `margin_two_B_sharp` | Example | зазор 2*B точен: при опережении ровно 2*B победитель может потеряться |
+| `demo_classifier` | Definition |  |
+| `demo_box` | Definition |  |
 | `demo_certified` | Example | сеть 2-2-2, шаг 1/16, коробка вокруг (1, 0): сертификат выдан |
 | `demo_region` | Example | следствие: на всей коробке ответ обеих сетей — 0 |
 | `demo_networks_differ` | Example | сети различны: выходы в точке (1, 0) — 19/20 и 15/16 |
 | `demo_coarse_refused` | Example | шаг 1/8: сертификат не выдан |
 | `demo_wide_refused` | Example | широкая коробка у границы ответов: сертификат не выдан |
+| `demo_point_certified` | Example |  |
 
 **Key lemmas (deep):**
 
@@ -29551,7 +29691,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** compression, quantization, neural-network, certificate, trial, plan-K4, 0-axioms
 - **Notes.** Формулировки закреплены аудитором (задание 29), доказательства — исполнитель; принято 04.12.2026.
 
-**Lemmas (18):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
@@ -29564,14 +29704,28 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `box_certified` | Definition | коробка входов удостоверена для какого-нибудь из ответов |
 | `certified_boxes` | Definition | число удостоверенных коробок |
 | `points_ok` | Definition | проверщик посылок: входы в коробке и нужной длины |
+| `trial_R` | Definition |  |
+| `trial_dim` | Definition |  |
+| `trial_classes` | Definition |  |
+| `grid_lo` | Definition |  |
+| `grid_hi` | Definition |  |
 | `deviation_le` | Theorem | векторы в пределах B дают отклонение не больше B |
 | `net_bound_nonneg` | Lemma | граница неотрицательна при неотрицательных допусках |
+| `half_steps_nonneg` | Lemma |  |
 | `max_deviation_le_bound` | Theorem | ★ измеренное отклонение не превосходит доказанной границы |
 | `certified_point_agrees` | Theorem | вход с сертификатом — вход с совпавшим ответом |
 | `certified_le_agreeing` | Theorem | сертификатов не больше, чем совпавших ответов |
+| `agreeing_le_length` | Lemma |  |
 | `box_certified_sound` | Theorem | ★ удостоверенная коробка: ответы двух сетей равны при всяком её входе |
+| `certified_boxes_le_length` | Lemma |  |
 | `points_ok_sound` | Lemma | проверщик посылок принимает только при выполненных посылках |
+| `trial_boxes_count` | Example |  |
+| `trial_boxes_within` | Example |  |
+| `grid_cell` | Lemma |  |
 | `trial_boxes` | Definition | 256 коробок со стороной 1/8 на квадрате [-1,1]^2 |
+| `filter_length_mono` | Lemma |  |
+| `filter_length_le_length` | Lemma |  |
+| `deviation_nonneg` | Lemma |  |
 | `trial_boxes_cover` | Theorem | коробки покрывают квадрат: всякий вход лежит в какой-нибудь из них |
 
 **Key lemmas (deep):**
@@ -29625,27 +29779,60 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** compression, quantization, neural-network, certificate, trial, results, plan-K4, 0-axioms
 - **Notes.** Формулировки закреплены аудитором (задание 29), числа вычислены ядром; принято 04.12.2026.
 
-**Lemmas (17):**
+**Lemmas (50):**
 
 | name | kind | role |
 |---|---|---|
 | `trial_inputs` | Definition | 200 пробных входов |
 | `trial_steps` | Definition | семь шагов квантования от 1/16 до 1/1024 |
+| `trial_points_count` | Example |  |
 | `trial_points_ok` | Example | входы лежат в коробке и имеют нужную длину |
+| `trial_labels_ok` | Example |  |
 | `trial_net_shape` | Example | форма сети: 8 и 3 нейрона |
 | `trial_deviation_within_bound` | Theorem | ★ на каждом шаге измеренное отклонение не превосходит доказанной границы (из общей теоремы) |
 | `trial_correct_original` | Example | исходная сеть: 197 верных ответов из 200 |
 | `trial_bound_16` | Example | шаг 1/16: граница 399253/131072 ≈ 3,05 |
 | `trial_deviation_16` | Example | шаг 1/16: измеренное отклонение ≈ 0,344 |
 | `trial_certified_points_16` | Example | шаг 1/16: сертификат на 96 входах из 200 |
+| `trial_agreeing_points_16` | Example |  |
 | `trial_certified_boxes_16` | Example | шаг 1/16: сертификат на 102 коробках из 256 |
+| `trial_correct_quantized_16` | Example |  |
+| `trial_bound_32` | Example |  |
+| `trial_deviation_32` | Example |  |
+| `trial_certified_points_32` | Example |  |
+| `trial_agreeing_points_32` | Example |  |
+| `trial_certified_boxes_32` | Example |  |
+| `trial_correct_quantized_32` | Example |  |
 | `trial_bound_64` | Example | шаг 1/64: граница 396949/524288 ≈ 0,757 |
+| `trial_deviation_64` | Example |  |
 | `trial_certified_points_64` | Example | шаг 1/64: сертификат на 192 входах из 200 |
+| `trial_agreeing_points_64` | Example |  |
 | `trial_certified_boxes_64` | Example | шаг 1/64: сертификат на 194 коробках из 256 |
+| `trial_correct_quantized_64` | Example |  |
+| `trial_bound_128` | Example |  |
+| `trial_deviation_128` | Example |  |
+| `trial_certified_points_128` | Example |  |
+| `trial_agreeing_points_128` | Example |  |
+| `trial_certified_boxes_128` | Example |  |
+| `trial_correct_quantized_128` | Example |  |
+| `trial_bound_256` | Example |  |
+| `trial_deviation_256` | Example |  |
+| `trial_certified_points_256` | Example |  |
+| `trial_agreeing_points_256` | Example |  |
+| `trial_certified_boxes_256` | Example |  |
+| `trial_correct_quantized_256` | Example |  |
+| `trial_bound_512` | Example |  |
+| `trial_deviation_512` | Example |  |
+| `trial_certified_points_512` | Example |  |
+| `trial_agreeing_points_512` | Example |  |
+| `trial_certified_boxes_512` | Example |  |
+| `trial_correct_quantized_512` | Example |  |
 | `trial_bound_1024` | Example | шаг 1/1024: граница 396229/8388608 ≈ 0,047 |
+| `trial_deviation_1024` | Example |  |
 | `trial_certified_points_1024` | Example | шаг 1/1024: сертификат на 199 входах из 200 |
 | `trial_agreeing_points_1024` | Example | шаг 1/1024: ответ совпал на 200 входах из 200 |
 | `trial_certified_boxes_1024` | Example | шаг 1/1024: сертификат на 212 коробках из 256 |
+| `trial_correct_quantized_1024` | Example |  |
 
 **Key lemmas (deep):**
 
@@ -30284,14 +30471,33 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** finite sum, tools
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
 
-**Lemmas (4):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
 | `lsum` | Fixpoint | ★ сумма функции по списку |
+| `lsum_app` | Lemma |  |
 | `lsum_ext` | Lemma | равные слагаемые дают равные суммы |
+| `lsum_zero` | Lemma |  |
+| `lsum_plus` | Lemma |  |
+| `lsum_minus` | Lemma |  |
 | `lsum_scale` | Lemma | постоянный множитель выносится |
+| `lsum_scale_r` | Lemma |  |
+| `lsum_const` | Lemma |  |
+| `lsum_nonneg` | Lemma |  |
 | `lsum_le` | Lemma | монотонность |
+| `lsum_zero_terms` | Lemma |  |
+| `lsum_term_le` | Lemma |  |
+| `lsum_filter_split` | Lemma |  |
+| `lsum_filter` | Lemma |  |
+| `lsum_map` | Lemma |  |
+| `lsum_swap` | Lemma |  |
+| `lsum_prod` | Lemma |  |
+| `lsum_flat_map` | Lemma |  |
+| `lsum_indicator` | Lemma |  |
+| `Qsq_nonneg_l` | Lemma |  |
+| `Qsq_zero` | Lemma |  |
+| `lsum_squares_zero` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -30315,14 +30521,25 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** graph, reachability, LPO, Element
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
 
-**Lemmas (5):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
 | `walk/path` | Inductive/Definition | путь данной длины и путь |
+| `cycle_through` | Definition |  |
+| `neighbors_spec` | Lemma |  |
+| `met_spec` | Lemma |  |
+| `search_sound` | Lemma |  |
+| `walk_from_last` | Lemma |  |
 | `path_without_repetition` | Lemma | ★ путь укорачивается до пути без повторений |
+| `search_complete` | Lemma |  |
+| `walk_in_nodes` | Lemma |  |
 | `is_reachable_correct` | Theorem | ★ ответ поиска верен в обе стороны |
+| `reachability_is_decided` | Corollary |  |
 | `is_acyclic_correct` | Theorem | ★ то же для циклов |
+| `cycles_are_decided` | Corollary |  |
+| `arrives` | Inductive |  |
+| `arrives_spec` | Lemma |  |
 | `reachability_on_infinite_paths_is_LPO` | Theorem | ★ бесконечный путь: вопрос равносилен LPO |
 
 **Key lemmas (deep):**
@@ -30348,15 +30565,36 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** graph, Laplacian, connectedness
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
 
-**Lemmas (6):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
+| `edge_entry` | Definition |  |
 | `laplacian` | Definition | лапласиан списка рёбер |
+| `joins` | Definition |  |
+| `touches` | Definition |  |
+| `adjacency` | Definition |  |
+| `degree` | Definition |  |
 | `laplacian_is_degree_minus_adjacency/laplacian_symmetric/laplacian_row_sum_zero` | Theorem | строение матрицы |
+| `apply_laplacian` | Definition |  |
+| `indicator_sum` | Lemma |  |
+| `edge_row` | Lemma |  |
+| `apply_laplacian_edges` | Lemma |  |
+| `laplacian_total_zero` | Theorem |  |
+| `energy` | Definition |  |
 | `laplacian_energy` | Theorem | ★ энергия — сумма квадратов разностей |
+| `energy_nonneg` | Corollary |  |
 | `eigenvalues_are_nonnegative` | Theorem | ★ рациональные собственные значения неотрицательны |
+| `joined` | Inductive |  |
 | `zero_energy_is_constant_on_parts` | Theorem | нуль — у функций, постоянных на связных частях |
+| `connected` | Definition |  |
+| `connected_gives_only_constants` | Corollary |  |
+| `both_ways` | Definition |  |
+| `both_ways_edge` | Lemma |  |
+| `both_ways_well_formed` | Lemma |  |
+| `joined_is_path` | Lemma |  |
+| `joined_is_decided` | Corollary |  |
+| `joined_trans` | Lemma |  |
 | `connected_iff_only_constants` | Theorem | ★ связность узнаётся по нулю |
 
 **Key lemmas (deep):**
@@ -30375,21 +30613,46 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** A list of outcomes with non-negative rational weights of sum one. The rules of probability are theorems about it: monotony, addition, complement, total probability, Bayes; the conjunction is strictly less probable exactly when some weighted outcome lies in one event and not in the other; conditioning gives a model again.
 - **Role.** Derives for Chapter 17.3 what Probability.v takes as the premises of a section.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: stdlib.FiniteSums; ToS: Probability; From ToS Require stdlib.ConditionalProbability.; From ToS Require stdlib.ChebyshevLLN.
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: stdlib.FiniteSums; ToS: Probability; ToS: stdlib.ConditionalProbability; ToS: stdlib.ChebyshevLLN
 - **E/R/R.** _Elements:_ список исходов; рациональные веса _Roles:_ событие — разрешимый предикат; вероятность — вес события _Rules:_ веса неотрицательны, их сумма — единица _P4:_ исходов конечное число, всякая вероятность вычисляется
 - **Classical counterpart.** Finite probability spaces — classical.
 - **Tags.** probability, finite model, Bayes
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
 
-**Lemmas (6):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
+| `event` | Definition |  |
 | `prob` | Definition | вероятность события |
+| `e_all` | Definition |  |
+| `e_and` | Definition |  |
+| `e_or` | Definition |  |
+| `e_not` | Definition |  |
+| `prob_sum` | Lemma |  |
+| `prob_same` | Lemma |  |
+| `prob_monotone` | Lemma |  |
+| `prob_nonneg` | Lemma |  |
+| `prob_all` | Lemma |  |
+| `prob_le_one` | Lemma |  |
+| `prob_and_comm` | Lemma |  |
 | `conjunction_rule/inclusion_exclusion/complement_in_the_model/total_probability_in_the_model` | Theorem | ★ правила вероятности — следствия двух условий |
+| `conjunction_rule_right` | Lemma |  |
+| `prob_additive` | Lemma |  |
+| `prob_parts_disjoint` | Lemma |  |
+| `prob_parts_union` | Lemma |  |
 | `conjunction_is_strict_iff` | Theorem | ★ когда неравенство строгое |
+| `given` | Definition |  |
+| `given_in_unit` | Theorem |  |
 | `bayes_in_the_model/base_rate_in_the_model` | Theorem | ★ Байес и базовая ставка |
 | `conditioning_is_a_model` | Theorem | ★ условное распределение — снова модель |
+| `mean_of` | Definition |  |
+| `law_of` | Definition |  |
+| `mean_by_law` | Theorem |  |
+| `mean_plus` | Lemma |  |
+| `prob_is_mean_of_indicator` | Lemma |  |
+| `uniform_weight` | Definition |  |
+| `length_positive` | Lemma |  |
 | `uniform_model` | Theorem | равновероятные исходы |
 
 **Key lemmas (deep):**
@@ -30414,14 +30677,38 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** law of large numbers, independence, P4
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. Теоремы раздела берут данными список исходов и веса.
 
-**Lemmas (5):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
+| `qn` | Definition |  |
+| `qn_S` | Lemma |  |
+| `qn_pos` | Lemma |  |
 | `trials/weight/prob_n` | Fixpoint/Definition | ряды, их веса, вероятность |
+| `trials_step` | Lemma |  |
+| `weight_nonneg` | Lemma |  |
+| `trials_length` | Lemma |  |
+| `trials_product` | Lemma |  |
+| `trials_total` | Theorem |  |
+| `first_is` | Definition |  |
+| `rest_is` | Definition |  |
 | `trials_are_independent/past_does_not_matter` | Theorem | ★ независимость доказана; прошлое не меняет следующего исхода |
+| `rest_alone` | Lemma |  |
+| `mu` | Definition |  |
+| `sigma2` | Definition |  |
+| `total` | Fixpoint |  |
+| `centred_mean` | Lemma |  |
+| `sum_mean` | Theorem |  |
 | `sum_variance` | Theorem | ★ дисперсия суммы равна nσ² |
+| `sum_law` | Definition |  |
+| `tail_of_law` | Lemma |  |
+| `expect_of_law` | Lemma |  |
+| `deviates` | Definition |  |
+| `Qabs_le_sq` | Lemma |  |
+| `deviates_sq` | Lemma |  |
+| `deviation_bound` | Theorem |  |
 | `enough` | Definition | ступень, вычисленная по ε и δ |
+| `sigma2_nonneg` | Lemma |  |
 | `weak_law_of_large_numbers` | Theorem | ★ слабый закон больших чисел |
 
 **Key lemmas (deep):**
@@ -30440,22 +30727,60 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** For a doubly stochastic step on N states the sum of every convex function does not grow, the start majorizes the result, every distribution majorizes the uniform one, and the Pade entropy does not fall from any start and at any stage. For a stochastic matrix, purity not growing from the uniform start already forces double stochasticity. The equilibrium of a two-state chain is rational and is approached geometrically.
 - **Role.** General form of SecondLaw.v, MajorizationSchur.v and ChapmanKolmogorov.v for Chapter 17.4.
 - **Counts.** Qed 31 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Qminmax, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: SeriesConvergence; ToS: stdlib.FiniteSums; From ToS Require foundation.L1_DoublyStochastic.; From ToS Require stdlib.foundations.MajorizationSchur.
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Qminmax, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: SeriesConvergence; ToS: stdlib.FiniteSums; ToS: foundation.L1_DoublyStochastic; ToS: stdlib.foundations.MajorizationSchur
 - **E/R/R.** _Elements:_ рациональные распределения на N состояниях; матрицы шага _Roles:_ перемешивающий шаг; порядок мажоризации; мера перемешанности _Rules:_ строки и столбцы суммируются в единицу; выпуклость _P4:_ каждая ступень конечна; весь ход к равновесию — предел-роль
 - **Classical counterpart.** Hardy-Littlewood-Polya majorization, Schur-concavity, Chapman-Kolmogorov — classical.
 - **Tags.** majorization, entropy, Markov chain, second law
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
 
-**Lemmas (6):**
+**Lemmas (44):**
 
 | name | kind | role |
 |---|---|---|
+| `Mat` | Definition |  |
+| `ssum` | Definition |  |
+| `ssum_ext` | Lemma |  |
+| `ssum_swap` | Lemma |  |
+| `ssum_pick` | Lemma |  |
+| `mmul` | Definition |  |
+| `unit_mat` | Definition |  |
+| `steps` | Fixpoint |  |
+| `mmul_assoc` | Lemma |  |
+| `mmul_unit_l` | Lemma |  |
+| `mmul_ext_r` | Lemma |  |
 | `chapman_kolmogorov` | Theorem | ★ T^(m+n) = T^m·T^n для любого размера |
+| `move` | Definition |  |
+| `run` | Fixpoint |  |
+| `rows_one` | Definition |  |
+| `columns_one` | Definition |  |
+| `nonneg_mat` | Definition |  |
+| `fold_is_ssum` | Lemma |  |
+| `rows_one_is_row_stochastic` | Lemma |  |
+| `columns_one_is_col_stochastic` | Lemma |  |
+| `step_keeps_the_whole` | Theorem |  |
+| `step_nonneg` | Lemma |  |
+| `convex` | Record |  |
+| `jensen` | Lemma |  |
 | `mixing_lowers_convex_sums` | Theorem | ★ сумма выпуклой функции не растёт |
+| `convex_square` | Lemma |  |
+| `excess` | Definition |  |
+| `convex_excess` | Lemma |  |
+| `majorizes` | Definition |  |
 | `start_majorizes_the_step/uniform_is_majorized_by_all` | Theorem | ★ порядок мажоризации |
+| `purity_does_not_grow` | Theorem |  |
+| `pade_term` | Definition |  |
+| `pade_entropy` | Definition |  |
+| `pade_entropy_two_states` | Lemma |  |
+| `pade_term_proper` | Lemma |  |
+| `pade_term_closed` | Lemma |  |
+| `convex_pade` | Lemma |  |
 | `pade_entropy_does_not_fall/entropy_along_the_run` | Theorem | ★ рост меры от любого начала и на каждой ступени |
+| `run_nonneg` | Lemma |  |
 | `growth_from_the_uniform_iff` | Theorem | ★ условие на шаг нельзя снять |
+| `two_step` | Definition |  |
+| `two_run` | Fixpoint |  |
 | `two_state_equilibrium/two_state_distance/two_state_approach` | Theorem | равновесие рационально; приближение — процесс |
+| `Qabs_Qpow` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -30480,16 +30805,38 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Tags.** reduction atlas, discriminant, trace, finite order, decidability
 - **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context.
 
-**Lemmas (9):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
+| `Delta` | Definition |  |
+| `rational_eigenvalue` | Definition |  |
+| `integer_eigenvalue` | Definition |  |
+| `square` | Definition |  |
+| `integer_is_rational` | Lemma |  |
+| `rational_gives_square` | Lemma |  |
+| `square_gives_integer` | Lemma |  |
 | `the_eigenvalue_gate` | Theorem | ★ квадрат ⇔ рациональное ⇔ целое собственное значение |
+| `squareb` | Definition |  |
+| `squareb_spec` | Lemma |  |
 | `the_eigenvalue_gate_is_decided` | Theorem | вопрос решён |
+| `returns` | Definition |  |
+| `matrix_eq` | Lemma |  |
+| `trace_zero_returns` | Lemma |  |
+| `trace_minus_one_returns` | Lemma |  |
+| `trace_one_returns` | Lemma |  |
 | `the_return_gate` | Theorem | ★ когда степени возвращаются |
+| `same_matrix` | Definition |  |
+| `same_matrix_spec` | Lemma |  |
+| `returnsb` | Definition |  |
 | `the_return_gate_is_decided` | Theorem | вопрос решён |
+| `the_eigenvalue_gate_at_unit_determinant` | Theorem |  |
+| `shear` | Definition |  |
+| `sixth` | Definition |  |
+| `fibonacci` | Definition |  |
 | `the_two_gates_are_independent` | Theorem | ★ четыре сочетания |
 | `both_gates_open` | Corollary | когда открыты оба |
+| `root_matrix` | Definition |  |
 | `every_root_has_its_matrix` | Theorem | ★ у всякого корня своя матрица |
 | `the_four_indices_have_no_rational_eigenvalue` | Corollary | индексы 2, 3, 5, 8 |
 | `one_matrix_two_gates` | Theorem | ★ КАПСТОУН |

@@ -8,7 +8,7 @@
     "topic": "ln_pow2 k := k*ln2 and log2_pow2 := (k*ln2)/ln2; the flagship log2_pow2_eq : log2(2^k) ~~ k (Element-collapse via assoc + self-cancellation ln2/ln2 + unit); corollaries k=0,1,3; H2_fair_one : H(1/2) ~~ 1 (fair-coin entropy = exactly one bit, via double negation); the +-algebra (1-(x(+)y)=(1-x)(1-y)), L(0) ~~ 0 (additive identity); and the deep functional equation written as a Prop horizon.",
     "role": "Crest of the log2-as-process pair (builds on Log2Process). Vein C. Self-contained on CauchyReal/RealField/SeriesConvergence/LogZeta.",
     "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["ToS: CauchyReal", "RealField", "SeriesConvergence", "zeta.LogZeta", "Log2Process"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, ZArith", "ToS: CauchyReal", "ToS: RealField", "ToS: SeriesConvergence", "ToS: zeta.LogZeta", "ToS: Log2Process"],
     "err": {
       "elements": "процессы k·ln2, ln2, 1/ln2 — каждый Cauchy над Q, конечно-актуален на каждой стадии.",
       "roles": "log2 как роль ln/ln2; на диадическом 2ᵏ роль СХЛОПЫВАЕТСЯ в целое k (Element).",
@@ -23,7 +23,7 @@
       {"name": "log_series_term_zero/log_series_partial_zero/ln_proc_zero", "kind": "Lemma", "role": "★ L(0) ~~ 0 (аддитивная единица функц. уравнения)"},
       {"name": "cauchy_neg_neg", "kind": "Lemma", "role": "двойное отрицание процесса −(−a)~~a"},
       {"name": "H2_fair/H2_fair_one", "kind": "Definition/Theorem", "role": "★ H(½) ~~ 1 (энтропия честной монеты = 1 бит)"},
-      {"name": "ln_mul_functional_equation", "kind": "Definition (Prop)", "role": "★ глубокая половина креста как ДОКУМЕНТ (горизонт, не Admitted)"},
+      {"name": "ln_mul_functional_equation", "kind": "Definition", "role": "★ глубокая половина креста как ДОКУМЕНТ (горизонт, не Admitted)"},
       {"name": "log2_functional_synthesis", "kind": "Theorem", "role": "капстоун: log2(2ᵏ)=k ∀k + k=0,3 + H(½)=1"}
     ],
     "key_lemmas": [
@@ -49,7 +49,7 @@
     "topic": "ln_series_cauchy (the ln-series L(x)=Sum x^m/m is Cauchy over Q for 0<=x<1, via comparison with the geometric series + LogZeta domination, replaying exp_series_cauchy); ln_proc, ln2_process := L(1/2), ln3_process := L(2/3); a 1/2 lower bound (monotone); log2_of := /ln2; the flagship log2_two : log2(2) ~~ 1 (self-cancellation, k=1 base of the crest); and log2_3_process_not_wall — log2(3) IS a Cauchy process + the DyadicBits irrationality diagnostic.",
     "role": "Root of the log2-as-process pair. Reframes DyadicBits.v negatively-stated irrationality into a positive process object (vein C). Self-contained on CauchyReal/SeriesConvergence/RealField/LogZeta/DyadicBits.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["ToS: CauchyReal", "SeriesConvergence", "RealField", "zeta.LogZeta", "stdlib.DyadicBits"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: RealField", "ToS: zeta.LogZeta", "ToS: stdlib.DyadicBits"],
     "err": {
       "elements": "частичные суммы log_series_partial x M = Σ_{m=1}^M xᵐ/m — каждая стадия точна над Q; степени 2ᵏ; диадические аргументы.",
       "roles": "ln-процесс = роль-величина (−ln(1−x) как Cauchy-объект); log2 = роль ln/ln2. Element=диадическое (схлопывается), role-limit=не-диадическое (предел иррационален).",
@@ -107,6 +107,10 @@
       {"name": "partial_sum_S/partial_sum_le_ext", "kind": "Lemma", "role": "одношаговое разворачивание + поточечная монотонность до N"},
       {"name": "partial_sum_split", "kind": "Lemma", "role": "★ ВОСКРЕШЁННЫЙ partial_sum_tail: Σ_{i≤n} = Σ_{≤K} + хвост за K"},
       {"name": "mertens_error_bound", "kind": "Lemma", "role": "★ блочная оценка: голова(≤K)·b-блок + Mb·|a|-хвост(>K)"},
+      {"name": "abs_sums_bounded", "kind": "Lemma", "role": ""},
+      {"name": "mertens_difference_small", "kind": "Lemma", "role": ""},
+      {"name": "mertens_cauchy_abs", "kind": "Theorem", "role": ""},
+      {"name": "conv_cauchy_abs", "kind": "Lemma", "role": ""},
       {"name": "mertens_cauchy_product", "kind": "Theorem", "role": "★★★ МЕРТЕНС: series_limit(conv a b) ~~ (s_l a)·(s_l b)"}
     ],
     "key_lemmas": [
@@ -142,6 +146,7 @@
     "lemmas": [
       {"name": "is_cauchy_ext", "kind": "Lemma", "role": "перенос is_cauchy по поточечному Qeq"},
       {"name": "exp_term_abs/exp_term_nonneg/exp_abs_partial_bounded", "kind": "Lemma", "role": "|exp_term x k|=exp_term|x|k; неотрицательность; абс-границы (cauchy_bounded)"},
+      {"name": "exp_abs_series_cauchy", "kind": "Lemma", "role": ""},
       {"name": "exp_add_from_conv", "kind": "Lemma", "role": "★ проводка Мертенса к exp: conv-тождество ⟹ exp-гомоморфизм (весь анализ закрыт)"},
       {"name": "partial_sum_head", "kind": "Lemma", "role": "расщепление суммы с головы Σ_{≤S n}=f 0+Σ_{≤n}f(S i)"},
       {"name": "exp_term_0", "kind": "Lemma", "role": "exp_term x 0 = 1"},
@@ -190,6 +195,8 @@
       {"name": "exp_partial_lipschitz", "kind": "Lemma", "role": "★ ПИЛОН cross-closeness: Липшиц частичных сумм по аргументу (АКСИОМО-СВОБОДНА)"},
       {"name": "exp_pred_sum_bound", "kind": "Lemma", "role": "равномерная мажоранта Σexp_term B(pred k) ≤ exp_term B 0+MB"},
       {"name": "partial_sum_block_mono", "kind": "Lemma", "role": "блочная монотонность (Σf на (n,m]) ≤ (Σg на (n,m])"},
+      {"name": "exp_partial_tail_bound", "kind": "Lemma", "role": ""},
+      {"name": "exp_partial_tail_bound_sym", "kind": "Lemma", "role": ""},
       {"name": "exp_partial_tail_bound[_sym]", "kind": "Lemma", "role": "★ ПИЛОН equi-Cauchy: равномерный хвост exp над |·|≤B (АКСИОМО-СВОБОДНА)"},
       {"name": "exp_meta_cauchy", "kind": "Lemma", "role": "★★ СБОРКА: (fun n => exp_limit (P n)) — meta-Cauchy (оба пилона + Cauchy-модули)"},
       {"name": "exp_R", "kind": "Definition", "role": "★★★ ВЕЩЕСТВЕННАЯ ЭКСПОНЕНТА: exp_R P := diagonal_limit (fun n => exp_limit (P n))"},
@@ -197,7 +204,7 @@
       {"name": "exp_R_diag_mertens_bound", "kind": "Lemma", "role": "★ диагональный Мертенс: per-n разностная оценка с равномерн. мажорантами (АКСИОМО-СВОБОДНА)"},
       {"name": "exp_R_add", "kind": "Theorem", "role": "★★★ ТЕОРЕМА СЛОЖЕНИЯ: exp_R(P+R) ~~ exp_R(P)·exp_R(R) (гомоморфизм)"},
       {"name": "exp_R_wd", "kind": "Lemma", "role": "★ корректность на реалах: P~~R ⟹ exp_R P ~~ exp_R R (setoid-морфизм)"},
-      {"name": "exp_R_zero/exp_R_neg", "kind": "Theorem", "role": "★ единица E(0)~~1 + обратимость E(P)·E(−P)~~1 → ПОЛНЫЙ гомоморфизм групп"},
+      {"name": "exp_R_zero/exp_R_neg", "kind": "Lemma/Theorem", "role": "★ единица E(0)~~1 + обратимость E(P)·E(−P)~~1 → ПОЛНЫЙ гомоморфизм групп"},
       {"name": "exp_lower_bound", "kind": "Lemma", "role": "монотонная нижняя оценка Σexp_term t ≥ 1+t (t≥0)"},
       {"name": "exp_R_inj_kernel", "kind": "Theorem", "role": "★★ ядро инъективности: E(D)~~1 ⟹ D~~0 (через E(−D)~~1 + знак-расщепление)"},
       {"name": "exp_R_inj", "kind": "Theorem", "role": "★★★ ИНЪЕКТИВНОСТЬ: E(A)~~E(B) ⟹ A~~B"}
@@ -249,6 +256,7 @@
       {"name": "fps_deriv_mul", "kind": "Lemma", "role": "★ ПРАВИЛО ЛЕЙБНИЦА (a·b)'=a'·b+a·b' (фундамент цепного правила; Vandermonde как exp_conv_rec; аксиомо-своб.)"},
       {"name": "partial_sum_rev", "kind": "Lemma", "role": "разворот конечной суммы Σf(n−i)=Σf(i) (через partial_sum_head)"},
       {"name": "conv_comm", "kind": "Lemma", "role": "★ КОММУТАТИВНОСТЬ свёртки conv a b=conv b a (переиндекс i↦n−i); аксиомо-своб."},
+      {"name": "partial_sum_zero", "kind": "Lemma", "role": ""},
       {"name": "conv_one_l/conv_one_r", "kind": "Lemma", "role": "★ ЕДИНИЦА: conv fps_one f=f (fps_one — мультипликативная единица FPS)"},
       {"name": "partial_sum_triangle_swap", "kind": "Lemma", "role": "★ треугольный Fubini-своп ΣᵢΣⱼ≤ᵢ=ΣⱼΣₜ≤ₙ₋ⱼ (i=j+t); ядро ассоциативности"},
       {"name": "conv_assoc", "kind": "Lemma", "role": "★★ АССОЦИАТИВНОСТЬ свёртки (тройная сумма Коши Σ_{j+t≤n} a·b·c через triangle_swap); аксиомо-своб."},
@@ -309,6 +317,7 @@
       {"name": "Qpow_add", "kind": "Lemma", "role": "x^{i+j}=x^i·x^j (аддитивность степени)"},
       {"name": "eval_terms_mul", "kind": "Lemma", "role": "★ тождество (a·b)ₙxⁿ = conv(aᵢxⁱ)(bⱼxʲ)ₙ — мост к Мертенсу"},
       {"name": "geom_partial_bound/eval_abs_bound", "kind": "Lemma", "role": "Σxᵏ≤1/(1−x); Σ|aₖ|xᵏ≤B/(1−x) (абс-границы для Мертенса)"},
+      {"name": "eval_abs_cauchy", "kind": "Lemma", "role": ""},
       {"name": "conv_eval_cauchy", "kind": "Lemma", "role": "сходимость свёртки eval-рядов (Hconv): |conv|≤conv|·| + conv_cauchy"},
       {"name": "eval_mul", "kind": "Theorem", "role": "★★ eval МУЛЬТИПЛИКАТИВЕН: eval(a·b) ~~ eval a · eval b (через mertens_cauchy_product)"},
       {"name": "eval_exp", "kind": "Lemma", "role": "★ АНКЕР: eval exp_fps t ~~ exp_limit t (члены (1/n!)tⁿ=tⁿ(1/n!), Qmult_comm; для любого t)"},

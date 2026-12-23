@@ -13,16 +13,20 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Energy flux for transport/Burgers, the flux telescoping (sums cancel), advection energy conservation derived.
 - **Role.** NS (energy conservation of advection). Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.FiniteDifference
 - **E/R/R.** _Elements:_ поток энергии адвекции. _Roles:_ сохранение энергии адвекцией как роль. _Rules:_ transport/burgers_flux_telescopes; conserves_energy. _P4:_ телескоп потока даёт сохранение точно над Q (Element).
 - **Classical counterpart.** That the advection (transport/Burgers) term conserves energy (the flux telescopes) is standard NS structure; NEW: nothing — exact Q telescoping energy conservation.
 - **Tags.** navier-stokes, energy-conservation, advection, exposition
 
-**Lemmas (1):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
-| `energy_flux_transport/burgers transport_flux_telescopes burgers_conserves_energy advection_energy_conservation_derived` | Lemma | поток адвекции телескопирует ⟹ сохранение энергии |
+| `sum_ns_congr` | Lemma |  |
+| `energy_flux_transport/burgers transport_flux_telescopes burgers_conserves_energy advection_energy_conservation_derived` | Definition/Lemma/Theorem | поток адвекции телескопирует ⟹ сохранение энергии |
+| `burgers_flux_telescopes` | Lemma |  |
+| `transport_conserves_energy` | Theorem |  |
+| `transport_via_abel` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -40,16 +44,42 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Three attacks (splitting, Ep interpolation, helicity/conditional), unconditional 2D/energy/Gronwall results, the millennium gap precise, the alpha gap.
 - **Role.** NS (regularity attacks synthesis). Self-contained.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.GronwallAnalysis; ToS: navier_stokes.FrequencySplit; ToS: navier_stokes.EnergyConstraint; ToS: navier_stokes.Depletion
 - **E/R/R.** _Elements:_ три атаки на регулярность; безусловные/условные результаты. _Roles:_ синтез атак как роль; честный gap. _Rules:_ unconditional_2d; the_gap; millennium_gap_precise. _P4:_ безусловные результаты (2D, энергия) отделены от условного 3D — честный gap (Element).
 - **Classical counterpart.** Multiple proof 'attacks' on NS regularity (splitting, interpolation, depletion) with unconditional 2D and conditional 3D results is the standard regularity toolbox; NEW: only the honest synthesis bundling them + the explicit alpha-gap.
 - **Tags.** navier-stokes, attacks, honest, new-framing
 
-**Lemmas (1):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
+| `attack_a_splitting` | Theorem |  |
+| `attack_a_low_bounded` | Theorem |  |
+| `attack_a_high_controlled` | Theorem |  |
+| `attack_a_small_energy` | Theorem |  |
+| `attack_b_ep_interpolation` | Theorem |  |
+| `attack_b_norm_hierarchy` | Theorem |  |
+| `attack_b_young_preserves` | Theorem |  |
+| `attack_c_conditional` | Theorem |  |
+| `attack_c_2d_complete` | Theorem |  |
+| `attack_c_helicity` | Theorem |  |
 | `attack_a/b/c three_attacks_summary unconditional_energy/2d/gronwall the_gap millennium_gap_precise attack_synthesis_main` | Definition/Lemma | три атаки, безусловные результаты, точный gap |
+| `young_preserves_exponent` | Theorem |  |
+| `frequency_reduces_to_energy` | Theorem |  |
+| `energy_threshold_comparison` | Lemma |  |
+| `depletion_still_bounded` | Theorem |  |
+| `hierarchy_structure` | Theorem |  |
+| `alpha_2_robust` | Theorem |  |
+| `upper_bound_quadratic` | Theorem |  |
+| `fixed_K_bounded` | Theorem |  |
+| `rate_grows` | Theorem |  |
+| `blowup_sensitivity` | Theorem |  |
+| `growth_ge_1` | Lemma |  |
+| `blowup_positive` | Lemma |  |
+| `unconditional_monotone` | Theorem |  |
+| `unconditional_2d_enstrophy` | Theorem |  |
+| `unconditional_helicity` | Theorem |  |
+| `unconditional_alignment` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -67,16 +97,33 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Blowup vs no-blowup, the BKM integral (monotone, bounded => regularity), vorticity bounded, bootstrap, finite Galerkin BKM.
 - **Role.** NS (BKM criterion). Self-contained.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.FiniteDifference; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity
 - **E/R/R.** _Elements:_ BKM-интеграл; завихренность. _Roles:_ BKM как критерий регулярности. _Rules:_ bkm_bounded_implies_regularity; bkm_process_finite. _P4:_ BKM-интеграл конечен ⟹ регулярность (Element); галёркинский BKM финитен.
 - **Classical counterpart.** The Beale-Kato-Majda criterion (no blowup iff the vorticity time-integral is finite) is classical; NEW: nothing — exact Q BKM with a bootstrap and finite Galerkin BKM.
 - **Tags.** navier-stokes, BKM, vorticity, exposition
 
-**Lemmas (1):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
-| `blowup_at no_blowup bkm_integral bkm_bounded_implies_regularity vorticity_bounded_bkm bootstrap_regularity galerkin_bkm_finite bkm_main` | Definition/Lemma | BKM-критерий, bootstrap, финитность |
+| `blowup_at no_blowup bkm_integral bkm_bounded_implies_regularity vorticity_bounded_bkm bootstrap_regularity galerkin_bkm_finite bkm_main` | Definition/Theorem/Lemma | BKM-критерий, bootstrap, финитность |
+| `no_blowup_nonneg` | Lemma |  |
+| `no_blowup_bound` | Lemma |  |
+| `blowup_no_blowup_contra` | Theorem |  |
+| `bkm_integral_nonneg` | Lemma |  |
+| `bkm_integral_monotone` | Lemma |  |
+| `vorticity_bounded` | Definition |  |
+| `velocity_gradient_bound` | Definition |  |
+| `velocity_gradient_nonneg` | Lemma |  |
+| `bootstrap_bound` | Definition |  |
+| `bootstrap_bound_at_zero` | Lemma |  |
+| `bootstrap_bound_monotone` | Lemma |  |
+| `min_blowup_rate` | Definition |  |
+| `min_blowup_rate_positive` | Lemma |  |
+| `sublinear_implies_finite_bkm` | Theorem |  |
+| `galerkin_max_vort_bounded` | Theorem |  |
+| `bkm_from_2d` | Theorem |  |
+| `bkm_process_finite` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -94,16 +141,40 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Sobolev regularity/embedding, Serrin condition, uniqueness, the Clay initial data / nine steps, analyticity in time, higher regularity.
 - **Role.** NS (classical regularity, Clay). Self-contained.
 - **Counts.** Qed 30 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds; ToS: navier_stokes.GalerkinConvergence
 - **E/R/R.** _Elements:_ Соболев-регулярность; условие Серрина. _Roles:_ классическая регулярность как роль (Clay). _Rules:_ serrin_condition; solution_unique; clay_nine_steps. _P4:_ классическая регулярность собрана над Q; Clay-формулировка (Element).
 - **Classical counterpart.** Classical NS regularity (Sobolev embedding, Serrin condition, uniqueness, the Clay nine-step formulation) is the standard partial-regularity theory; NEW: nothing — a constructive Q assembly toward the Clay statement.
 - **Tags.** navier-stokes, regularity, clay, methods
 
-**Lemmas (1):**
+**Lemmas (25):**
 
 | name | kind | role |
 |---|---|---|
-| `sobolev_regularity/embedding_3d serrin_condition solution_unique clay_nine_steps clay_formulation analyticity_in_time higher_regularity classical_regularity_main` | Definition/Lemma | Соболев, Серрин, единственность, Clay |
+| `sobolev_regularity/embedding_3d serrin_condition solution_unique clay_nine_steps clay_formulation analyticity_in_time higher_regularity classical_regularity_main` | Definition/Theorem | Соболев, Серрин, единственность, Clay |
+| `sobolev_regularity_monotone` | Theorem |  |
+| `all_sobolev_implies_smooth` | Theorem |  |
+| `smooth_with_bound` | Theorem |  |
+| `limit_is_smooth` | Theorem |  |
+| `classical_derivatives_exist` | Theorem |  |
+| `serrin_at_infinity` | Theorem |  |
+| `linf_from_h2` | Theorem |  |
+| `serrin_condition_satisfied` | Theorem |  |
+| `full_sequence_converges` | Theorem |  |
+| `global_existence` | Theorem |  |
+| `limit_energy_inequality` | Theorem |  |
+| `limit_enstrophy_inequality` | Theorem |  |
+| `clay_initial_data` | Definition |  |
+| `clay_initial_valid` | Theorem |  |
+| `pressure_smooth` | Theorem |  |
+| `uniqueness_in_energy_class` | Theorem |  |
+| `high_mode_decay` | Theorem |  |
+| `full_galerkin_converges` | Theorem |  |
+| `energy_equality` | Theorem |  |
+| `continuous_dependence` | Theorem |  |
+| `backward_uniqueness` | Theorem |  |
+| `vorticity_maximum` | Theorem |  |
+| `regularity_at_zero` | Theorem |  |
+| `high_freq_decay` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -121,16 +192,34 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Max amplitude squared, single-mode energy bound, worst-pair forcing, uniform forcing bound, concentration does not help, conditional regularity.
 - **Role.** NS (concentration estimate). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound
 - **E/R/R.** _Elements:_ концентрация мод; форсинг. _Roles:_ оценка концентрации как роль. _Rules:_ concentration_does_not_help; uniform_forcing_bound. _P4:_ концентрация не помогает blowup'у (Element); равномерная оценка форсинга.
 - **Classical counterpart.** Bounding concentrated forcing / worst-case mode amplitude (concentration doesn't help blowup) is a standard regularity estimate; NEW: nothing — exact Q concentration bounds.
 - **Tags.** navier-stokes, concentration, regularity, exposition
 
-**Lemmas (1):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
-| `max_amplitude_sq single_mode_energy_bound worst_pair_forcing uniform_forcing_bound concentration_does_not_help conditional_regularity_theorem concentration_bound_main` | Definition/Lemma | оценка концентрации, равномерный форсинг |
+| `max_amplitude_sq single_mode_energy_bound worst_pair_forcing uniform_forcing_bound concentration_does_not_help conditional_regularity_theorem concentration_bound_main` | Definition/Lemma/Theorem | оценка концентрации, равномерный форсинг |
+| `max_amplitude_sq_nonneg` | Lemma |  |
+| `energy_split` | Lemma |  |
+| `active_modes_bound` | Definition |  |
+| `active_modes_bound_nonneg` | Lemma |  |
+| `threshold_sq_monotone` | Lemma |  |
+| `worst_pair_forcing_nonneg` | Lemma |  |
+| `worst_pair_forcing_linear` | Lemma |  |
+| `concentrated_forcing_bounded` | Lemma |  |
+| `amgm_mode_product` | Lemma |  |
+| `damping_forcing_ratio` | Definition |  |
+| `damping_forcing_ratio_grows` | Lemma |  |
+| `uniform_forcing_nonneg` | Lemma |  |
+| `uniform_forcing_linear` | Lemma |  |
+| `uniform_per_mode_is_per_mode` | Lemma |  |
+| `uniform_per_mode_positive` | Lemma |  |
+| `uniform_per_mode_decreasing` | Lemma |  |
+| `enstrophy_at_k_bounded` | Lemma |  |
+| `iterated_uniform` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -148,16 +237,29 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Alignment parameter, depletion factor, depleted stretching, conditional depletion regularity, modal helicity, full 2D depletion regularity.
 - **Role.** NS (depletion). Self-contained.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity
 - **E/R/R.** _Elements:_ выравнивание; фактор истощения. _Roles:_ истощение нелинейности как роль. _Rules:_ depleted_stretching; depletion_2d_regularity. _P4:_ истощение даёт 2D-регулярность над Q (Element).
 - **Classical counterpart.** Nonlinearity depletion (alignment reducing stretching, conditional regularity) and 2D depletion are standard; NEW: nothing — exact Q depletion factor and 2D regularity.
 - **Tags.** navier-stokes, depletion, regularity, exposition
 
-**Lemmas (1):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
-| `alignment_param depletion_factor depleted_stretching conditional_depletion_regularity modal_helicity depletion_2d_complete/regularity depletion_main` | Definition/Lemma | истощение, 2D-регулярность, спиральность |
+| `alignment_param depletion_factor depleted_stretching conditional_depletion_regularity modal_helicity depletion_2d_complete/regularity depletion_main` | Definition/Theorem | истощение, 2D-регулярность, спиральность |
+| `alignment_param_nonneg` | Lemma |  |
+| `alignment_param_le_1` | Lemma |  |
+| `alignment_param_zero` | Lemma |  |
+| `alignment_param_full` | Lemma |  |
+| `depletion_nonneg` | Lemma |  |
+| `depleted_le_full` | Lemma |  |
+| `depletion_rate` | Definition |  |
+| `critical_depletion` | Definition |  |
+| `critical_depletion_positive` | Lemma |  |
+| `depletion_below_critical` | Theorem |  |
+| `modal_helicity_nonneg` | Lemma |  |
+| `helicity_energy_bound` | Theorem |  |
+| `depletion_factor_2d` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -175,16 +277,34 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Enstrophy/energy/palinstrophy as inner products, Ep interpolation, palinstrophy lower bound, optimal Young, the full norm hierarchy, time-integrated enstrophy bound.
 - **Role.** NS (energy/enstrophy interpolation). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.EnstrophyProduction
 - **E/R/R.** _Elements:_ энергия/энстрофия/палинстрофия. _Roles:_ E-Ω-P интерполяция как роль. _Rules:_ ep_interpolation; full_norm_hierarchy. _P4:_ интерполяционные оценки точны над Q (Element).
 - **Classical counterpart.** The E-Omega-P interpolation triangle (Cauchy-Schwarz Omega^2<=EP, Young, the Sobolev hierarchy) is standard NS analysis; NEW: nothing — exact Q interpolation constraints.
 - **Tags.** navier-stokes, interpolation, enstrophy, exposition
 
-**Lemmas (1):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
-| `ep_interpolation palinstrophy_lower_bound optimal_young_parameter full_norm_hierarchy time_integrated_enstrophy_bound energy_constraint_main` | Definition/Lemma | E-Ω-P интерполяция, иерархия норм |
+| `two_enstrophy_as_inner` | Lemma |  |
+| `two_energy_as_norm` | Lemma |  |
+| `two_palinstrophy_as_norm` | Lemma |  |
+| `ep_interpolation palinstrophy_lower_bound optimal_young_parameter full_norm_hierarchy time_integrated_enstrophy_bound energy_constraint_main` | Theorem/Definition | E-Ω-P интерполяция, иерархия норм |
+| `ep_interpolation_with_bound` | Theorem |  |
+| `refined_effective_constant` | Definition |  |
+| `refined_constant_positive` | Lemma |  |
+| `refined_constant_eq` | Lemma |  |
+| `young_preserves_alpha2` | Theorem |  |
+| `hyperpalinstrophy` | Definition |  |
+| `hyperpalinstrophy_nonneg` | Lemma |  |
+| `palinstrophy_le_hyper` | Theorem |  |
+| `oh_interpolation` | Theorem |  |
+| `hierarchy_repeats` | Theorem |  |
+| `time_integrated_bound_nonneg` | Lemma |  |
+| `time_integrated_bound_positive` | Lemma |  |
+| `average_enstrophy_bound` | Definition |  |
+| `average_bound_positive` | Lemma |  |
+| `average_bound_decreasing` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -202,16 +322,47 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Time series energy (decreasing, bounded by initial, monotone), enstrophy, integrated enstrophy, 2D full regularity, dissipation rate, exponential decay.
 - **Role.** NS (energy estimate). Self-contained.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List; ToS: navier_stokes.GridFunction; ToS: navier_stokes.FiniteDifference; ToS: navier_stokes.GalerkinSystem
 - **E/R/R.** _Elements:_ энергия во времени; диссипация. _Roles:_ энергетическая оценка как роль. _Rules:_ energy_decreasing; dissipation_rate; energy_exponential_decay. _P4:_ энергия убывает, ограничена начальной над Q (Element).
 - **Classical counterpart.** The basic NS energy estimate (energy decreasing, bounded by initial, dissipation rate, exponential decay) is classical; NEW: nothing — exact Q energy/enstrophy estimates with telescoping.
 - **Tags.** navier-stokes, energy-estimate, exposition
 
-**Lemmas (1):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
+| `time_series` | Definition |  |
+| `energy_at` | Definition |  |
+| `energy_step` | Definition |  |
 | `energy_decreasing energy_bounded_by_initial enstrophy_decreasing_2d full_regularity_2d dissipation_rate energy_exponential_decay_rate energy_estimate_main` | Definition/Lemma | убывание энергии, диссипация, 2D-регулярность |
+| `energy_at_nonneg` | Lemma |  |
+| `energy_step_nonpos_iff` | Lemma |  |
+| `energy_decreasing_step` | Lemma |  |
+| `energy_monotone` | Theorem |  |
+| `energy_in_range` | Theorem |  |
+| `enstrophy_at` | Definition |  |
+| `enstrophy_at_nonneg` | Lemma |  |
+| `enstrophy_ge_energy_at` | Lemma |  |
+| `integrated_enstrophy` | Definition |  |
+| `integrated_enstrophy_nonneg` | Lemma |  |
+| `energy_telescope` | Lemma |  |
+| `sum_nonpos_steps` | Lemma |  |
+| `enstrophy_decreasing` | Definition |  |
+| `enstrophy_bounded_2d` | Theorem |  |
+| `enstrophy_monotone_2d` | Theorem |  |
+| `vortex_stretching_bound` | Definition |  |
+| `enstrophy_rate_3d` | Definition |  |
+| `enstrophy_rate_subcritical` | Lemma |  |
+| `conditionally_regular` | Definition |  |
+| `regularity_3d_small_data` | Theorem |  |
+| `galerkin_energy` | Definition |  |
+| `galerkin_energy_nonneg` | Lemma |  |
+| `galerkin_energy_zero` | Lemma |  |
+| `galerkin_enstrophy_bounds_energy` | Lemma |  |
+| `uniform_energy_structure` | Theorem |  |
+| `dissipation_rate_nonneg` | Lemma |  |
+| `energy_rate_is_neg_dissipation` | Lemma |  |
+| `dissipation_lower_bound` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -229,16 +380,44 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Enstrophy tail bound, partial enstrophy (monotone), bootstrap improving decay, thermalization time, self-consistent bound, convergence.
 - **Role.** NS (enstrophy convergence). Self-contained.
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound
 - **E/R/R.** _Elements:_ энстрофия; хвостовые оценки. _Roles:_ сходимость энстрофии как роль. _Rules:_ enstrophy_tail_bound; bootstrap_improves_decay. _P4:_ энстрофия сходится как процесс над Q (Element).
 - **Classical counterpart.** Enstrophy tail bounds, Cauchy diagnostics, thermalization-time and bootstrap decay are standard NS estimates; NEW: nothing — exact Q enstrophy convergence.
 - **Tags.** navier-stokes, enstrophy, convergence, exposition
 
-**Lemmas (1):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
-| `enstrophy_tail_bound partial_enstrophy_monotone bootstrap_improves_decay thermalization_time self_consistent_bound enstrophy_convergence_main` | Definition/Lemma | хвост энстрофии, bootstrap, сходимость |
+| `enstrophy_tail_bound partial_enstrophy_monotone bootstrap_improves_decay thermalization_time self_consistent_bound enstrophy_convergence_main` | Definition/Lemma/Theorem | хвост энстрофии, bootstrap, сходимость |
+| `tail_bound_nonneg` | Lemma |  |
+| `tail_bound_monotone_C` | Lemma |  |
+| `tail_numer_grows_slowly` | Lemma |  |
+| `inject_Z_pos` | Lemma |  |
+| `inject_Z_nonneg` | Lemma |  |
+| `inv_sq_sum` | Definition |  |
+| `inv_sq_sum_nonneg` | Lemma |  |
+| `enstrophy_term_nonneg` | Lemma |  |
+| `partial_enstrophy` | Definition |  |
+| `partial_enstrophy_nonneg` | Lemma |  |
+| `enstrophy_increment` | Definition |  |
+| `enstrophy_increment_nonneg` | Lemma |  |
+| `enstrophy_diff_bounded` | Theorem |  |
+| `tail_bounded_for_all_M` | Theorem |  |
+| `cauchy_diagnostic` | Theorem |  |
+| `sobolev_contribution` | Definition |  |
+| `sobolev_contribution_nonneg` | Lemma |  |
+| `sobolev_s1_is_enstrophy` | Lemma |  |
+| `nth_iteration_amplitude` | Definition |  |
+| `nth_iteration_nonneg` | Lemma |  |
+| `thermalization_time_pos` | Lemma |  |
+| `mode_therm_time` | Definition |  |
+| `mode_therm_time_pos` | Lemma |  |
+| `mode_denom_monotone` | Lemma |  |
+| `mode_therm_decreasing` | Lemma |  |
+| `denom_grows` | Lemma |  |
+| `post_thermalization_bound` | Theorem |  |
+| `enstrophy_convergence_summary` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -256,16 +435,33 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Stretching interpolation, the effective quadratic constant, the enstrophy ODE rhs, blowup time, the quadratic wall, small-energy regularity.
 - **Role.** NS (enstrophy production). Self-contained.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.FiniteDifference; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity
 - **E/R/R.** _Elements:_ производство энстрофии; квадратичная стена. _Roles:_ ODE энстрофии как роль. _Rules:_ the_quadratic_wall; small_energy_regularity. _P4:_ ODE энстрофии точна над Q; квадратичная стена (Element).
 - **Classical counterpart.** The enstrophy ODE (stretching interpolation, the quadratic wall, blowup time, small-energy regularity) is standard NS; NEW: nothing — exact Q enstrophy production ODE.
 - **Tags.** navier-stokes, enstrophy, quadratic-wall, new-framing
 
-**Lemmas (1):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
-| `stretching_interpolation effective_quadratic_constant enstrophy_ode_rhs ode_blowup_time the_quadratic_wall small_energy_regularity enstrophy_production_main` | Definition/Lemma | растяжение, квадратичная стена, малая энергия |
+| `stretching_interpolation effective_quadratic_constant enstrophy_ode_rhs ode_blowup_time the_quadratic_wall small_energy_regularity enstrophy_production_main` | Definition/Theorem | растяжение, квадратичная стена, малая энергия |
+| `stretching_interpolation_nonneg` | Lemma |  |
+| `stretching_interpolation_zero_omega` | Lemma |  |
+| `stretching_interpolation_zero_P` | Lemma |  |
+| `effective_constant_positive` | Lemma |  |
+| `effective_constant_nonneg` | Lemma |  |
+| `enstrophy_ode_rhs_nonneg` | Lemma |  |
+| `enstrophy_ode_rhs_zero` | Lemma |  |
+| `enstrophy_ode_rhs_monotone` | Lemma |  |
+| `ode_blowup_time_positive` | Lemma |  |
+| `critical_energy_cs` | Definition |  |
+| `critical_energy_positive` | Lemma |  |
+| `enstrophy_rate_coefficient` | Definition |  |
+| `small_energy_negative_rate` | Lemma |  |
+| `linear_rate_constant` | Definition |  |
+| `linear_rate_constant_nonneg` | Lemma |  |
+| `linear_rate_grows_with_K` | Lemma |  |
+| `enstrophy_at_fixed_K` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -283,16 +479,41 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Integrated enstrophy bound (uniform, all time), time-average enstrophy bounded, Markov fraction vanishing, blowup measure zero, a.e. regularity, stronger than Leray.
 - **Role.** NS (a.e./partial regularity). Self-contained.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction
 - **E/R/R.** _Elements:_ интегрированная энстрофия; мера blowup. _Roles:_ п.в.-регулярность как роль (мера 0). _Rules:_ blowup_measure_zero; ae_regularity. _P4:_ blowup имеет меру 0 (Element); регулярность почти всюду.
 - **Classical counterpart.** Almost-everywhere (Fatou/Markov) partial regularity — blowup set of measure zero — is classical (Caffarelli-Kohn-Nirenberg flavour); NEW: nothing — exact Q a.e.-regularity via Markov.
 - **Tags.** navier-stokes, fatou, ae-regularity, methods
 
-**Lemmas (1):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
-| `integrated_enstrophy_bound time_average_enstrophy markov_fraction fraction_vanishes blowup_measure_zero ae_regularity stronger_than_leray fatou_regularity_main` | Definition/Lemma | п.в.-регулярность, мера blowup 0 |
+| `Qdiv_pos` | Lemma |  |
+| `Qdiv_le_compat_pos` | Lemma |  |
+| `Qmult_lt_compat_l_local` | Lemma |  |
+| `Qdiv_lt_compat_pos` | Lemma |  |
+| `integrated_enstrophy_bound time_average_enstrophy markov_fraction fraction_vanishes blowup_measure_zero ae_regularity stronger_than_leray fatou_regularity_main` | Definition/Theorem | п.в.-регулярность, мера blowup 0 |
+| `integrated_bound_positive` | Theorem |  |
+| `integrated_bound_uniform` | Theorem |  |
+| `integrated_bound_all_time` | Theorem |  |
+| `energy_dissipation` | Theorem |  |
+| `time_avg_bounded` | Theorem |  |
+| `large_count_bound` | Definition |  |
+| `large_count_positive` | Theorem |  |
+| `count_large` | Fixpoint |  |
+| `count_large_S` | Lemma |  |
+| `count_large_le_N` | Lemma |  |
+| `inject_Z_nat_succ` | Lemma |  |
+| `markov_count_bound` | Lemma |  |
+| `markov_large_set_bounded` | Lemma |  |
+| `partial_regularity` | Theorem |  |
+| `regularity_most_times` | Theorem |  |
+| `large_enstrophy_fraction` | Definition |  |
+| `large_fraction_positive` | Theorem |  |
+| `fraction_example` | Theorem |  |
+| `fraction_decreases` | Theorem |  |
+| `enstrophy_rarely_large` | Theorem |  |
+| `time_avg_finite` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -310,16 +531,54 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** The difference operator fd (linear), the second difference dd, gradient norm, Abel summation, periodicity, Poincare constant, mode eigenvalue bounds.
 - **Role.** NS infrastructure (finite differences). Self-contained.
 - **Counts.** Qed 41 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List; ToS: navier_stokes.GridFunction
 - **E/R/R.** _Elements:_ конечные разности fd/dd; периодическая сетка. _Roles:_ разностный оператор как роль (машина NS). _Rules:_ fd_linear; abel_summation; poincare_const. _P4:_ конечные разности точны над Q (Element); машина для Galerkin/NS.
 - **Classical counterpart.** Finite differences (linearity, product rule, Abel summation, Poincare, mode eigenvalues) on a periodic grid are standard numerical analysis; NEW: nothing — the Q finite-difference machinery underlying the Galerkin/NS files.
 - **Tags.** navier-stokes, finite-difference, infrastructure, exposition
 
-**Lemmas (1):**
+**Lemmas (39):**
 
 | name | kind | role |
 |---|---|---|
-| `fd fd_linear dd discrete_product_rule abel_summation is_periodic poincare_const mode_eigenvalue_bound finite_difference_main` | Definition/Lemma | разности, Абель, Пуанкаре, моды |
+| `fd fd_linear dd discrete_product_rule abel_summation is_periodic poincare_const mode_eigenvalue_bound finite_difference_main` | Definition/Lemma/Theorem | разности, Абель, Пуанкаре, моды |
+| `fd_zero` | Lemma |  |
+| `fd_const` | Lemma |  |
+| `fd_add` | Lemma |  |
+| `fd_scale` | Lemma |  |
+| `fd_sub` | Lemma |  |
+| `fd_neg` | Lemma |  |
+| `sum_fd` | Lemma |  |
+| `sum_fd_periodic` | Lemma |  |
+| `dd_eq_fd_fd` | Lemma |  |
+| `dd_zero` | Lemma |  |
+| `dd_const` | Lemma |  |
+| `dd_add` | Lemma |  |
+| `dd_scale` | Lemma |  |
+| `dd_sub` | Lemma |  |
+| `dd_linear` | Lemma |  |
+| `gradient_norm_sq` | Definition |  |
+| `gradient_nonneg` | Lemma |  |
+| `gradient_zero_fn` | Lemma |  |
+| `gradient_const` | Lemma |  |
+| `gradient_scale` | Lemma |  |
+| `gradient_add_bound` | Lemma |  |
+| `abel_periodic` | Theorem |  |
+| `abel_self` | Lemma |  |
+| `abel_self_periodic` | Lemma |  |
+| `periodic_zero` | Lemma |  |
+| `periodic_const` | Lemma |  |
+| `periodic_add` | Lemma |  |
+| `periodic_scale` | Lemma |  |
+| `periodic_sub` | Lemma |  |
+| `value_from_diffs` | Lemma |  |
+| `value_from_diffs_zero` | Lemma |  |
+| `endpoint_bound` | Lemma |  |
+| `poincare_const_nonneg` | Lemma |  |
+| `mode_eigen_nonneg` | Lemma |  |
+| `mode_eigen_zero` | Lemma |  |
+| `mode_eigen_one` | Lemma |  |
+| `mode_eigen_monotone` | Lemma |  |
+| `mode_eigen_positive` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -337,16 +596,34 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Low/high enstrophy split, low-mode energy uniform/finite, high-mode viscous rate, critical frequency, high modes controlled, small-energy condition.
 - **Role.** NS (frequency split). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.EnstrophyProduction
 - **E/R/R.** _Elements:_ низкие/высокие моды энстрофии. _Roles:_ частотное разбиение как роль. _Rules:_ low_mode_uniform; high_modes_controlled. _P4:_ частотное разбиение точно над Q (Element).
 - **Classical counterpart.** Splitting enstrophy into low/high modes (low uniform, high viscously controlled) is standard NS analysis; NEW: nothing — exact Q frequency split.
 - **Tags.** navier-stokes, frequency-split, exposition
 
-**Lemmas (1):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
-| `enstrophy_low/high enstrophy_split low_mode_uniform high_mode_rate_viscosity critical_frequency high_modes_controlled frequency_split_main` | Definition/Lemma | низкие/высокие моды, вязкий контроль |
+| `enstrophy_low/high enstrophy_split low_mode_uniform high_mode_rate_viscosity critical_frequency high_modes_controlled frequency_split_main` | Definition/Theorem/Lemma | низкие/высокие моды, вязкий контроль |
+| `enstrophy_low_nonneg` | Lemma |  |
+| `enstrophy_high_nonneg` | Lemma |  |
+| `enstrophy_low_le` | Lemma |  |
+| `enstrophy_high_le` | Lemma |  |
+| `enstrophy_low_zero_cutoff` | Lemma |  |
+| `enstrophy_high_full_cutoff` | Lemma |  |
+| `low_mode_energy_bound` | Theorem |  |
+| `low_mode_finite` | Lemma |  |
+| `high_mode_rate` | Definition |  |
+| `high_mode_rate_at_zero` | Lemma |  |
+| `critical_frequency_nonneg` | Lemma |  |
+| `high_mode_rate_cutoff` | Lemma |  |
+| `freq_split_threshold` | Definition |  |
+| `freq_split_threshold_positive` | Lemma |  |
+| `freq_split_energy_condition` | Definition |  |
+| `freq_split_small_energy` | Theorem |  |
+| `freq_split_vs_phase2` | Theorem |  |
+| `phase2_stronger_for_large_C` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -364,17 +641,36 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** navier_stokes_regularity, per-mode bound stronger than energy, the key inequality driving regularity, the millennium regularity chain, 'argument is elementary'.
 - **Role.** NS (full regularity, conditional). Self-contained but rests on TriadicInteraction's coupling bound.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; TriadicInteraction (coupling bound)
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.ProcessNS
 - **E/R/R.** _Elements:_ per-mode оценки; цепь регулярности. _Roles:_ полная регулярность как роль (УСЛОВНАЯ). _Rules:_ key_inequality_drives_regularity; millennium_regularity_chain. _P4:_ полная регулярность собрана как per-mode процесс над Q — но УСЛОВНА (опирается на B_coeff_bounded).
 - **Classical counterpart.** The full (conditional) NS regularity chain (per-mode bound, self-consistency, the millennium statement) is the target theorem; NEW: only the per-mode/process framing — but the result is CONDITIONAL (rests on the coupling bound).
 - **Tags.** navier-stokes, full-regularity, conditional, methods
-- **Notes.** Conditional on TriadicInteraction's load-bearing axiom B_coeff_bounded; NOT an unconditional Millennium solution.
+- **Notes.** Conditional on TriadicInteraction's load-bearing axiom B_coeff_bounded; NOT an unconditional Millennium solution. Imports note (hand-written, moved from the imports field 2026-12-23): TriadicInteraction (coupling bound).
 
-**Lemmas (1):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
-| `navier_stokes_regularity key_inequality_drives_regularity per_mode_is_stronger millennium_regularity_chain millennium_statement argument_is_elementary full_regularity_main` | Definition/Lemma | per-mode регулярность, millennium-цепь |
+| `navier_stokes_regularity key_inequality_drives_regularity per_mode_is_stronger millennium_regularity_chain millennium_statement argument_is_elementary full_regularity_main` | Theorem | per-mode регулярность, millennium-цепь |
+| `regularity_implies_energy_bound` | Theorem |  |
+| `regularity_enstrophy_bound` | Theorem |  |
+| `regularity_per_mode` | Theorem |  |
+| `regularity_boundary_controlled` | Theorem |  |
+| `energy_can_be_large` | Theorem |  |
+| `our_approach_avoids_wall` | Theorem |  |
+| `self_consistency_well_defined` | Theorem |  |
+| `low_mode_count` | Definition |  |
+| `low_mode_count_positive` | Lemma |  |
+| `high_modes_in_region` | Theorem |  |
+| `low_modes_finite` | Theorem |  |
+| `low_modes_energy_bounded` | Theorem |  |
+| `smooth_always_finite_energy` | Theorem |  |
+| `general_smooth_regularity` | Theorem |  |
+| `rescaled_always_in_R` | Theorem |  |
+| `millennium_enstrophy_bounded` | Theorem |  |
+| `millennium_partial_enstrophy` | Theorem |  |
+| `regularity_process_view` | Theorem |  |
+| `uniform_in_K` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -392,16 +688,47 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Weak residual, the bilinear/nonlinear estimate, the limit solving NS, strong H1 convergence, the limit energy/enstrophy/Sobolev bounded, convergence rate.
 - **Role.** NS (Galerkin convergence). Self-contained.
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds
 - **E/R/R.** _Elements:_ галёркинская аппроксимация; слабое решение. _Roles:_ сходимость к слабому решению как роль. _Rules:_ limit_solves_ns; strong_h1_convergence. _P4:_ галёркинский предел решает NS над Q (Element).
 - **Classical counterpart.** Galerkin approximation converging to a weak NS solution (bilinear estimate, limit solves NS, energy/enstrophy bounded) is standard; NEW: nothing — exact Q Galerkin convergence.
 - **Tags.** navier-stokes, galerkin, convergence, exposition
 
-**Lemmas (1):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
+| `weak_residual_mode` | Definition |  |
+| `weak_residual_structure` | Theorem |  |
+| `damping_term_nonneg` | Theorem |  |
+| `inner_product_modal` | Definition |  |
+| `inner_product_zero` | Theorem |  |
+| `galerkin_zero_residual` | Theorem |  |
+| `weak_solution_well_defined` | Theorem |  |
+| `linear_term_converges` | Theorem |  |
+| `nonlinear_bound` | Theorem |  |
 | `weak_residual bilinear_estimate limit_solves_ns strong_h1_convergence limit_energy/enstrophy_bounded convergence_rate galerkin_convergence_main` | Definition/Lemma | галёркинская сходимость, предел решает NS |
+| `nonlinear_error_structure` | Theorem |  |
+| `time_derivative_converges` | Theorem |  |
+| `limit_energy_bounded` | Theorem |  |
+| `limit_per_mode` | Theorem |  |
+| `limit_sobolev_bounded` | Theorem |  |
+| `limit_all_sobolev_finite` | Theorem |  |
+| `process_classical_energy` | Theorem |  |
+| `process_classical_enstrophy` | Theorem |  |
+| `process_classical_regularity` | Theorem |  |
+| `classical_and_process_agree` | Theorem |  |
+| `limit_dissipation` | Theorem |  |
+| `limit_low_modes` | Theorem |  |
+| `limit_high_modes` | Theorem |  |
+| `weak_energy_inequality` | Theorem |  |
+| `nonlinear_well_defined` | Theorem |  |
+| `pressure_from_velocity` | Theorem |  |
+| `limit_initial_data` | Theorem |  |
+| `galerkin_error` | Theorem |  |
+| `galerkin_unique` | Theorem |  |
+| `projection_commutes` | Theorem |  |
+| `tail_energy_vanishes` | Theorem |  |
+| `limit_enstrophy_finite` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -419,17 +746,53 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Modal state/coefficient, modal energy/enstrophy, viscous decay, the nonlinear energy rate zero (via antisymmetry), energy rate = dissipation, Galerkin smooth/global — with B_antisym a Lemma (antisymmetrization, June 2026) and B_raw a parameter.
 - **Role.** NS (Galerkin ODE system). 0 axioms + 1 Parameter (B_raw) since June 2026: B_coeff := antisymmetrization of B_raw, B_antisym is a Lemma (ring). Self-contained otherwise.
 - **Counts.** Qed 31 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List; ToS: navier_stokes.GridFunction; ToS: navier_stokes.FiniteDifference
 - **E/R/R.** _Elements:_ модальное состояние; коэффициент mode. _Roles:_ галёркинская ODE как роль; антисимметрия B. _Rules:_ nonlinear_energy_zero (через B_antisym); energy_rate_equals_dissipation. _P4:_ ★ нелинейный член сохраняет энергию через антисимметрию ПО ПОСТРОЕНИЮ (June 2026: B_coeff = антисимметризация Parameter B_raw, B_antisym = Lemma); 1 допущение (Parameter B_raw).
 - **Classical counterpart.** The Galerkin ODE system for the modal coefficients (energy rate = dissipation, the advection antisymmetry conserving energy) is standard NS; the antisymmetry B(k,l,m)=-B(k,m,l) WAS an axiom until June 2026; now B_coeff := B_raw k l m - B_raw k m l (antisymmetrization of an abstract raw Parameter), so antisymmetry is a Lemma by ring — the file carries 1 assumption (Parameter B_raw).
 - **Tags.** navier-stokes, galerkin, axiom, methods
 - **Notes.** June 2026: axiom B_antisym ELIMINATED — B_coeff is now the antisymmetrization of Parameter B_raw, antisymmetry a Lemma (ring). Print Assumptions of NS millennium capstones: C_B_positive + Parameter C_B only. Remaining assumption here: Parameter B_raw. axioms=1.
 
-**Lemmas (1):**
+**Lemmas (37):**
 
 | name | kind | role |
 |---|---|---|
-| `modal_state mode_coeff modal_energy/enstrophy viscous_energy_decay nonlinear_energy_zero energy_rate_equals_dissipation galerkin_smooth/global critical_enstrophy galerkin_main` | Definition/Lemma | галёркинская ODE, антисимметрия, диссипация |
+| `modal_state mode_coeff modal_energy/enstrophy viscous_energy_decay nonlinear_energy_zero energy_rate_equals_dissipation galerkin_smooth/global critical_enstrophy galerkin_main` | Definition/Theorem | галёркинская ODE, антисимметрия, диссипация |
+| `ms_zero` | Definition |  |
+| `ms_scale` | Definition |  |
+| `ms_add` | Definition |  |
+| `ms_zero_coeff` | Lemma |  |
+| `ms_scale_coeff` | Lemma |  |
+| `ms_add_coeff` | Lemma |  |
+| `modal_energy_nonneg` | Lemma |  |
+| `modal_energy_zero` | Lemma |  |
+| `modal_energy_scale` | Lemma |  |
+| `modal_enstrophy_nonneg` | Lemma |  |
+| `modal_enstrophy_zero` | Lemma |  |
+| `enstrophy_ge_energy` | Theorem |  |
+| `viscous_energy_rate` | Definition |  |
+| `viscous_dissipation` | Theorem |  |
+| `NSCoupling` | Class |  |
+| `NSCoupling_inhabited` | Lemma |  |
+| `B_coeff` | Definition |  |
+| `B_antisym` | Lemma |  |
+| `sum_ns_swap` | Lemma |  |
+| `triple_sum` | Definition |  |
+| `inner_double_sum` | Definition |  |
+| `inner_term_neg` | Lemma |  |
+| `inner_double_sum_self_neg` | Lemma |  |
+| `nonlinear_energy_rate` | Definition |  |
+| `nonlinear_rate_zero` | Theorem |  |
+| `total_energy_rate` | Definition |  |
+| `energy_rate_nonpositive` | Theorem |  |
+| `energy_rate_decay` | Theorem |  |
+| `energy_rate_formula` | Theorem |  |
+| `energy_rate_at_zero` | Lemma |  |
+| `energy_rate_scale` | Lemma |  |
+| `enstrophy_energy_tradeoff` | Lemma |  |
+| `enstrophy_nonlinear_2d` | Definition |  |
+| `enstrophy_nonlinear_2d_zero` | Lemma |  |
+| `critical_enstrophy_positive` | Lemma |  |
+| `critical_enstrophy_increases_with_nu` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -447,16 +810,60 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** sum_ns machinery, grid functions (add/scale/mul, vector-space laws), the inner product/norm, Cauchy-Schwarz, the telescope.
 - **Role.** NS infrastructure (grid-function L2). Self-contained.
 - **Counts.** Qed 43 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List
 - **E/R/R.** _Elements:_ grid-функции; дискретное L2. _Roles:_ grid-L2 как роль (машина NS). _Rules:_ gf_inner; cauchy_schwarz_sq; sum_ns_telescope. _P4:_ дискретное L2 точно над Q (Element); машина NS.
 - **Classical counterpart.** Grid functions over Q with inner product, norm, Cauchy-Schwarz (the discrete L2 space) are standard; NEW: nothing — the Q grid-function L2 scaffolding for NS.
 - **Tags.** navier-stokes, grid-function, L2, infrastructure, exposition
 
-**Lemmas (1):**
+**Lemmas (45):**
 
 | name | kind | role |
 |---|---|---|
-| `grid_fn gf_add/scale/mul gf_inner gf_norm_sq cauchy_schwarz_sq sum_ns_telescope grid_function_main` | Definition/Lemma | grid-L2, скалярное произведение, CS |
+| `sum_Q_ns` | Fixpoint |  |
+| `sum_ns_0` | Lemma |  |
+| `sum_ns_S` | Lemma |  |
+| `sum_ns_1` | Lemma |  |
+| `sum_ns_zero_fn` | Lemma |  |
+| `sum_ns_add` | Lemma |  |
+| `sum_ns_scale` | Lemma |  |
+| `sum_ns_neg` | Lemma |  |
+| `sum_ns_nonneg` | Lemma |  |
+| `Qsq_nonneg` | Lemma |  |
+| `Qsq_eq_0` | Lemma |  |
+| `sum_ns_sq_nonneg` | Lemma |  |
+| `sum_ns_ext` | Lemma |  |
+| `sum_ns_le` | Lemma |  |
+| `grid_fn gf_add/scale/mul gf_inner gf_norm_sq cauchy_schwarz_sq sum_ns_telescope grid_function_main` | Definition/Theorem/Lemma | grid-L2, скалярное произведение, CS |
+| `gf_zero` | Definition |  |
+| `gf_const` | Definition |  |
+| `gf_sub` | Definition |  |
+| `gf_add_comm` | Lemma |  |
+| `gf_add_assoc` | Lemma |  |
+| `gf_add_zero_l` | Lemma |  |
+| `gf_add_zero_r` | Lemma |  |
+| `gf_scale_zero` | Lemma |  |
+| `gf_scale_one` | Lemma |  |
+| `gf_scale_assoc` | Lemma |  |
+| `gf_scale_add_distr` | Lemma |  |
+| `gf_sub_self` | Lemma |  |
+| `gf_scale_neg` | Lemma |  |
+| `gf_inner_sym` | Lemma |  |
+| `gf_norm_sq_nonneg` | Lemma |  |
+| `gf_norm_sq_zero` | Lemma |  |
+| `gf_inner_scale_l` | Lemma |  |
+| `gf_inner_scale_r` | Lemma |  |
+| `gf_inner_add_l` | Lemma |  |
+| `gf_inner_add_r` | Lemma |  |
+| `gf_inner_zero_l` | Lemma |  |
+| `gf_inner_zero_r` | Lemma |  |
+| `triangle_sq` | Theorem |  |
+| `norm_sq_expand` | Lemma |  |
+| `norm_sq_scale` | Lemma |  |
+| `norm_const` | Lemma |  |
+| `inner_N1` | Lemma |  |
+| `inner_N2` | Lemma |  |
+| `norm_N1` | Lemma |  |
+| `gf_scale_zero_fn` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -474,16 +881,34 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Growth factor, iterated growth (monotone), linear Gronwall bound, discrete Gronwall, blowup step, the exponent gap, log correction, corrected rate strictly better.
 - **Role.** NS (discrete Gronwall). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.EnstrophyProduction
 - **E/R/R.** _Elements:_ факторы роста; Гронуолл. _Roles:_ дискретный Гронуолл как роль. _Rules:_ discrete_gronwall; log_correction; the_exponent_gap. _P4:_ дискретный Гронуолл точен над Q (Element).
 - **Classical counterpart.** Discrete Gronwall (growth factors, iterated growth, blowup step, log-correction) is standard; NEW: nothing — exact Q discrete Gronwall with a log-corrected rate.
 - **Tags.** navier-stokes, gronwall, exposition
 
-**Lemmas (1):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
-| `growth_factor iterated_growth linear_gronwall_bound discrete_gronwall blowup_step the_exponent_gap log_correction corrected_strictly_better gronwall_main` | Definition/Lemma | Гронуолл, log-коррекция, exponent gap |
+| `growth_factor iterated_growth linear_gronwall_bound discrete_gronwall blowup_step the_exponent_gap log_correction corrected_strictly_better gronwall_main` | Definition/Fixpoint/Theorem | Гронуолл, log-коррекция, exponent gap |
+| `growth_factor_pos` | Lemma |  |
+| `growth_factor_ge_1` | Lemma |  |
+| `iterated_growth_0` | Lemma |  |
+| `iterated_growth_S` | Lemma |  |
+| `iterated_growth_pos` | Lemma |  |
+| `iterated_growth_monotone` | Lemma |  |
+| `iterated_growth_step_monotone` | Lemma |  |
+| `linear_gronwall_pos` | Lemma |  |
+| `linear_gronwall_monotone` | Lemma |  |
+| `blowup_step_positive` | Lemma |  |
+| `blowup_step_small_data` | Lemma |  |
+| `blowup_step_more_viscosity` | Lemma |  |
+| `k_dependent_rate` | Definition |  |
+| `fixed_K_no_blowup` | Theorem |  |
+| `rate_grows_with_K` | Theorem |  |
+| `log_correction_at_initial` | Lemma |  |
+| `log_correction_nonneg` | Lemma |  |
+| `corrected_rate` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -501,16 +926,33 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Three faces of the wall (alpha sharp, per-mode threshold, RDT failure), Young/CS/interpolation preserve the degree, Gronwall alpha 1 vs 2, the_alpha_gap, condition is sharp, solved vs not-solved, wall_is_structural.
 - **Role.** NS (honest meta-assessment). Self-contained.
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.GronwallAnalysis; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.TransientClosure
 - **E/R/R.** _Elements:_ три грани стены; alpha-gap. _Roles:_ оценка как честная роль (стена структурна). _Rules:_ the_alpha_gap; condition_is_sharp; wall_is_structural. _P4:_ ★ NS-стена СТРУКТУРНА (the_alpha_gap, alpha=2 sharp); честно: что решено (2D/условно) vs не решено (3D безусловно).
 - **Classical counterpart.** An honest assessment of the NS regularity 'wall' (the alpha-gap, three faces, what is/isn't solved) is meta-commentary; NEW is only the explicit honest ledger: the wall is STRUCTURAL, alpha=2 sharp, the alpha gap named, conditional vs unconditional.
 - **Tags.** navier-stokes, wall, alpha-gap, honest, synthesis
 
-**Lemmas (1):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
-| `wall_face_1_alpha alpha_two_sharp the_alpha_gap condition_is_sharp solved_results not_solved p4_contribution wall_is_structural honest_assessment_main` | Definition/Lemma | ★ три грани стены, alpha-gap, структурность |
+| `wall_face_1_alpha alpha_two_sharp the_alpha_gap condition_is_sharp solved_results not_solved p4_contribution wall_is_structural honest_assessment_main` | Theorem | ★ три грани стены, alpha-gap, структурность |
+| `wall_face_2_permode` | Theorem |  |
+| `threshold_exact` | Theorem |  |
+| `at_threshold` | Theorem |  |
+| `wall_face_3_rdt` | Theorem |  |
+| `rdt_failure_quantitative` | Theorem |  |
+| `rdt_excess_grows` | Theorem |  |
+| `three_faces_one_wall` | Theorem |  |
+| `young_preserves_degree` | Theorem |  |
+| `cauchy_schwarz_preserves` | Theorem |  |
+| `interpolation_preserves` | Theorem |  |
+| `gronwall_alpha_2` | Theorem |  |
+| `gronwall_alpha_1` | Theorem |  |
+| `need_cancellation` | Theorem |  |
+| `condition_type` | Theorem |  |
+| `vs_small_energy` | Theorem |  |
+| `vs_prodi_serrin` | Theorem |  |
+| `conditional_result_gives` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -528,16 +970,42 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** The invariant amplitude A_inv, the region (convex, contains zero), boundary damping/flow nonpositive, region invariant under the Euler step, region implies per-mode/energy bounds.
 - **Role.** NS (invariant region). Self-contained.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound
 - **E/R/R.** _Elements:_ инвариантная область; граничный поток. _Roles:_ инвариантная область как роль (условная регулярность). _Rules:_ boundary_flow_nonpositive; region_invariant. _P4:_ область инвариантна под Эйлер-шагом над Q (Element).
 - **Classical counterpart.** Constructing an invariant region (boundary flow nonpositive, region invariant under the Euler step) for conditional regularity is standard dynamical-systems analysis; NEW: nothing — exact Q invariant region.
 - **Tags.** navier-stokes, invariant-region, regularity, exposition
 
-**Lemmas (1):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
 | `A_inv in_region region_convex boundary_flow_nonpositive region_invariant euler_step invariance_by_induction region_implies_energy_bound invariant_region_main` | Definition/Lemma | инвариантная область, граничный поток, индукция |
+| `A_inv_positive` | Lemma |  |
+| `A_inv_nonneg` | Lemma |  |
+| `A_inv_scale` | Lemma |  |
+| `region_scale` | Lemma |  |
+| `region_contains_zero` | Theorem |  |
+| `in_region_mode_bound` | Lemma |  |
+| `forcing_in_region` | Definition |  |
+| `forcing_in_region_nonneg` | Lemma |  |
+| `A_inv_sq_simplify` | Lemma |  |
+| `boundary_damping` | Definition |  |
+| `boundary_velocity` | Definition |  |
+| `boundary_damping_positive` | Lemma |  |
+| `harmonic_vs_linear_2` | Lemma |  |
+| `harmonic_vs_linear_3` | Lemma |  |
+| `harmonic_vs_linear_4` | Lemma |  |
+| `two_div_Sn_le_1` | Lemma |  |
+| `harmonic_linear_bound` | Theorem |  |
+| `harmonic_bound_for_boundary` | Theorem |  |
+| `boundary_flow_mode_1` | Theorem |  |
+| `boundary_flow_all_modes` | Theorem |  |
+| `euler_damps` | Lemma |  |
+| `discrete_invariance_step` | Theorem |  |
+| `region_implies_per_mode` | Theorem |  |
+| `region_implies_sq_bound` | Theorem |  |
+| `sum_sq_nonneg` | Lemma |  |
+| `region_energy_bound` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -555,16 +1023,44 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** The energy ball (invariant, bounded), the finite ODE (energy preserved, global, smooth, no blowup), low/high mode complete, no finite-time singularity, low modes analytic.
 - **Role.** NS (low-mode control). Self-contained.
 - **Counts.** Qed 32 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.TransientClosure
 - **E/R/R.** _Elements:_ энергетический шар; низкие моды. _Roles:_ контроль низких мод как роль. _Rules:_ finite_ode_no_blowup; no_finite_time_singularity. _P4:_ низкие моды контролируются, конечная ODE без blowup над Q (Element).
 - **Classical counterpart.** Controlling low modes (energy ball invariant, finite ODE global/smooth, no finite-time singularity) is standard; NEW: nothing — exact Q low-mode control.
 - **Tags.** navier-stokes, low-mode, regularity, exposition
 
-**Lemmas (1):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
-| `in_energy_ball energy_ball_invariant finite_ode_global/smooth/no_blowup low_modes_energy_bounded no_finite_time_singularity low_modes_analytic low_mode_control_main` | Definition/Lemma | энергетический шар, конечная ODE без blowup |
+| `in_energy_ball energy_ball_invariant finite_ode_global/smooth/no_blowup low_modes_energy_bounded no_finite_time_singularity low_modes_analytic low_mode_control_main` | Definition/Theorem | энергетический шар, конечная ODE без blowup |
+| `energy_ball_contains_zero` | Theorem |  |
+| `energy_ball_nonneg` | Theorem |  |
+| `sum_Q_ns_nonneg` | Lemma |  |
+| `sum_Q_ns_term_le` | Lemma |  |
+| `energy_ball_bounded` | Theorem |  |
+| `rhs_bound` | Definition |  |
+| `rhs_bound_positive` | Theorem |  |
+| `rhs_bounded_on_ball` | Theorem |  |
+| `finite_ode_energy_preserved` | Theorem |  |
+| `finite_ode_energy_bounded` | Theorem |  |
+| `low_mode_bound` | Definition |  |
+| `low_mode_bound_positive` | Theorem |  |
+| `low_mode_amplitude` | Theorem |  |
+| `enstrophy_low_bound` | Definition |  |
+| `enstrophy_low_bound_nonneg` | Theorem |  |
+| `enstrophy_low_finite` | Theorem |  |
+| `total_enstrophy_bound` | Definition |  |
+| `total_enstrophy_bound_positive` | Theorem |  |
+| `unconditional_enstrophy_bound` | Theorem |  |
+| `energy_controls_all` | Theorem |  |
+| `low_high_complete` | Theorem |  |
+| `energy_ball_scale` | Theorem |  |
+| `energy_ball_region_compatible` | Theorem |  |
+| `low_mode_bound_tight` | Theorem |  |
+| `enstrophy_low_scales` | Theorem |  |
+| `total_bound_decomposition` | Theorem |  |
+| `rhs_decomposition` | Theorem |  |
+| `energy_ball_sum_bound` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -582,16 +1078,39 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** The phase/layer chain, ns_galerkin_bound_chain, the key inequality / integer minimum, A=exists, regularity unconditional? (with an explicit axiom_list and file_count), the thirty-file chain.
 - **Role.** NS (Millennium assembly, conditional). Lists its own axioms. Self-contained.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; NS chain
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.FullRegularity; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds; ToS: navier_stokes.GalerkinConvergence; ToS: navier_stokes.ClassicalRegularity; ToS: gauge.StripSpectrum; ToS: gauge.StripSynthesis; ToS: gauge.DimensionLadder; ToS: gauge.Continuum3DSynthesis
 - **E/R/R.** _Elements:_ фазовая/слойная цепь NS+YM. _Roles:_ Millennium-сборка как роль (УСЛОВНАЯ). _Rules:_ ns_galerkin_bound_chain; axiom_list; key_inequality. _P4:_ ★ Millennium-цепь собрана над Q с ЯВНЫМ axiom_list — NS-регулярность УСЛОВНА (зависит от B_coeff_bounded).
 - **Classical counterpart.** A complete NS+YM Millennium proof chain (phases, layers, key inequality, A=exists) is the target; NEW: only the assembled chain + the explicit axiom_list/file_count — but NS regularity is CONDITIONAL (the axiom list includes the load-bearing bound).
 - **Tags.** navier-stokes, millennium, conditional, honest, synthesis
 
-**Lemmas (1):**
+**Lemmas (24):**
 
 | name | kind | role |
 |---|---|---|
 | `chain_phase1..6 ns_galerkin_bound_chain key_inequality key_integer_minimum a_equals_exists axiom_list file_count thirty_file_chain millennium_reading2_capstone` | Definition/Lemma | Millennium-цепь, явный axiom_list |
+| `chain_phase23` | Theorem |  |
+| `layer1_energy` | Theorem |  |
+| `layer2_per_mode` | Theorem |  |
+| `layer3_invariant` | Theorem |  |
+| `layer4_bootstrap` | Theorem |  |
+| `layer5_classical` | Theorem |  |
+| `proof_architecture` | Theorem |  |
+| `ym_strip_gap_value` | Theorem |  |
+| `ns_harmonic_bound_final` | Theorem |  |
+| `phase_chain_complete` | Theorem |  |
+| `energy_monotone` | Theorem |  |
+| `enstrophy_bounded_final` | Theorem |  |
+| `low_mode_final` | Theorem |  |
+| `sobolev_final` | Theorem |  |
+| `both_elementary_final` | Theorem |  |
+| `two_walls_key_facts` | Theorem |  |
+| `process_perspective` | Theorem |  |
+| `regularity_bounds_positive` | Theorem |  |
+| `uniqueness_sobolev_positive` | Theorem |  |
+| `ym_gap_hierarchy` | Theorem |  |
+| `ns_harmonic_base` | Theorem |  |
+| `ns_harmonic_step` | Theorem |  |
+| `both_walls_positive_bounds` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -609,16 +1128,22 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Unconditional results (energy, 2D, integrated, Fatou, Galerkin, resolution), conditional results (invariant, bootstrap, Sobolev, Galerkin, smooth), the_wall, closing the gap, ns_axiom_count.
 - **Role.** NS (results ledger). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; NS files
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.FullRegularity; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds; ToS: navier_stokes.HonestAssessment; ToS: navier_stokes.FatouRegularity; ToS: navier_stokes.ResolutionRegularity; ToS: navier_stokes.AttackSynthesis; ToS: navier_stokes.ProcessNS; ToS: gauge.StripSpectrum
 - **E/R/R.** _Elements:_ безусловные/условные NS-результаты. _Roles:_ реестр результатов как честная роль. _Rules:_ ns_unconditional; ns_conditional; the_wall; ns_axiom_count. _P4:_ ★ безусловные (u1-u6) отделены от условных (c1-c5) и the_wall; ns_axiom_count явно — честный реестр.
 - **Classical counterpart.** Stating the NS results (unconditional u1-u6, conditional c1-c5, the wall, publication framing) is meta; NEW is only the explicit unconditional/conditional ledger + ns_axiom_count.
 - **Tags.** navier-stokes, ledger, wall, honest, synthesis
 
-**Lemmas (1):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
 | `ns_u1..u6 ns_unconditional ns_c1..c5 ns_conditional the_wall closing_the_gap ns_axiom_count ns_synthesis_main` | Definition/Lemma | ★ безусловное vs условное vs стена, счёт аксиом June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `proved_conditional` | Theorem |  |
+| `not_proved_wall` | Theorem |  |
+| `gap_identified` | Theorem |  |
+| `main_results` | Theorem |  |
+| `combined_with_ym` | Theorem |  |
+| `novelty` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -636,16 +1161,30 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** NS energy bounded/monotone as a process, 2D regular, 3D conditional, the quadratic bound, finite-K linear, attacks fail, finite-K well-behaved, K-limit difficulty, p4_process_is_physics.
 - **Role.** NS (P4 process view). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.GronwallAnalysis; ToS: navier_stokes.ProcessNS; ToS: navier_stokes.ProcessVorticity; ToS: navier_stokes.FrequencySplit; ToS: navier_stokes.EnergyConstraint; ToS: navier_stokes.Depletion; ToS: navier_stokes.AttackSynthesis
 - **E/R/R.** _Elements:_ NS-результаты как процесс. _Roles:_ P4-взгляд на NS как роль. _Rules:_ ns_process_energy; finite_K_wellbehaved; k_limit_difficulty. _P4:_ ★ NS как процесс: конечный-K хорошо ведёт себя (Element), K→∞ предел = трудность (role-limit); p4_process_is_physics.
 - **Classical counterpart.** Viewing the NS results through the P4 process lens (energy bounded, 2D regular, 3D conditional, finite-K well-behaved) is the project's framing; NEW: only the P4 process reading.
 - **Tags.** navier-stokes, P4, process, new-framing
 
-**Lemmas (1):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
-| `ns_energy_bounded ns_process_energy ns_2d_process ns_3d_process_smooth finite_K_wellbehaved k_limit_difficulty p4_process_is_physics navier_stokes_complete` | Definition/Lemma | NS как процесс, конечный-K vs K-предел |
+| `ns_energy_bounded ns_process_energy ns_2d_process ns_3d_process_smooth finite_K_wellbehaved k_limit_difficulty p4_process_is_physics navier_stokes_complete` | Theorem | NS как процесс, конечный-K vs K-предел |
+| `ns_energy_monotone` | Theorem |  |
+| `ns_2d_regular` | Theorem |  |
+| `ns_2d_enstrophy` | Theorem |  |
+| `ns_3d_conditional` | Theorem |  |
+| `ns_quadratic_bound` | Theorem |  |
+| `ns_fixed_K_linear` | Theorem |  |
+| `ns_rate_grows` | Theorem |  |
+| `ns_attacks_fail` | Theorem |  |
+| `ns_ep_constraint` | Theorem |  |
+| `ns_helicity_constraint` | Theorem |  |
+| `ym_comparison_process` | Theorem |  |
+| `wellformed_complete` | Theorem |  |
+| `wellformed_bounded` | Theorem |  |
+| `two_millennium_problems_one_principle` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -663,16 +1202,44 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Per-mode amplitude (positive, decreasing), enstrophy contribution, harmonic sums/bounds, convolution bound, self-consistent amplitude, bootstrap closing, iterated bound.
 - **Role.** NS (per-mode bound). Self-contained.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction
 - **E/R/R.** _Elements:_ per-mode амплитуды; гармонические суммы. _Roles:_ per-mode оценка как роль. _Rules:_ bootstrap_closes; self_consistent_amplitude. _P4:_ per-mode оценки точны над Q (Element).
 - **Classical counterpart.** Per-mode amplitude bounds (harmonic sums, convolution bound, bootstrap closing, self-consistent amplitude) are standard NS estimates; NEW: nothing — exact Q per-mode bounds.
 - **Tags.** navier-stokes, per-mode, bootstrap, exposition
 
-**Lemmas (1):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
-| `per_mode_amplitude enstrophy_contribution harmonic_sum/bound convolution_bound self_consistent_amplitude bootstrap_closes iterated_bound_crude per_mode_main` | Definition/Lemma | per-mode амплитуда, bootstrap, свёртка |
+| `per_mode_amplitude enstrophy_contribution harmonic_sum/bound convolution_bound self_consistent_amplitude bootstrap_closes iterated_bound_crude per_mode_main` | Definition/Fixpoint/Lemma/Theorem | per-mode амплитуда, bootstrap, свёртка |
+| `per_mode_amplitude_eq_ssb` | Lemma |  |
+| `per_mode_positive` | Lemma |  |
+| `per_mode_decreasing` | Lemma |  |
+| `per_mode_sq` | Definition |  |
+| `per_mode_sq_nonneg` | Lemma |  |
+| `enstrophy_contribution_nonneg` | Lemma |  |
+| `enstrophy_contribution_formula` | Lemma |  |
+| `first_iteration_enstrophy_constant` | Lemma |  |
+| `harmonic_sum_0` | Lemma |  |
+| `harmonic_sum_1` | Lemma |  |
+| `harmonic_term_nonneg` | Lemma |  |
+| `harmonic_sum_nonneg` | Lemma |  |
+| `harmonic_sum_monotone` | Lemma |  |
+| `harmonic_term_le_1` | Lemma |  |
+| `harmonic_bound_k` | Lemma |  |
+| `harmonic_bound_2k` | Lemma |  |
+| `convolution_sum` | Definition |  |
+| `convolution_sum_nonneg` | Lemma |  |
+| `self_consistent_positive` | Lemma |  |
+| `bootstrap_forcing` | Definition |  |
+| `bootstrap_forcing_nonneg` | Lemma |  |
+| `bootstrap_consistency` | Theorem |  |
+| `iterated_amplitude` | Definition |  |
+| `iterated_amplitude_nonneg` | Lemma |  |
+| `iterated_enstrophy_term` | Definition |  |
+| `iterated_enstrophy_nonneg` | Lemma |  |
+| `iterated_decays_comparison` | Theorem |  |
+| `per_mode_summary` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -690,16 +1257,42 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** The Galerkin process, energy bounded/monotone at each stage, smooth per stage, 2D regular, 3D conditional, well-formed energy/dissipation.
 - **Role.** NS (process view). Self-contained.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.FiniteDifference; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate
 - **E/R/R.** _Elements:_ галёркинский процесс {a_K}. _Roles:_ NS как процесс {a_K}. _Rules:_ process_smooth_per_stage; regularity_2d_full. _P4:_ NS как галёркинский процесс: каждая стадия гладкая/ограниченная (Element).
 - **Classical counterpart.** The Galerkin process {a_K} with bounded energy/enstrophy, 2D regular, 3D conditional, as a P4 process is the project framing; NEW: only the process reading.
 - **Tags.** navier-stokes, process, galerkin, new-framing
 
-**Lemmas (1):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
 | `galerkin_process process_energy_bounded process_smooth_per_stage regularity_2d_full process_conditionally_regular process_wellformed process_navier_stokes` | Definition/Lemma | галёркинский процесс, 2D-регулярность, условное 3D |
+| `process_initial` | Definition |  |
+| `process_energy_bounded_at` | Definition |  |
+| `process_energy` | Definition |  |
+| `process_initial_energy` | Definition |  |
+| `process_energy_le_initial` | Theorem |  |
+| `process_energy_nonneg` | Lemma |  |
+| `process_energy_range` | Theorem |  |
+| `process_energy_monotone` | Theorem |  |
+| `process_enstrophy` | Definition |  |
+| `process_enstrophy_nonneg` | Lemma |  |
+| `process_enstrophy_ge_energy` | Lemma |  |
+| `uniform_energy_bound` | Theorem |  |
+| `uniform_rate_formula` | Theorem |  |
+| `uniform_rate_nonpositive` | Theorem |  |
+| `uniform_dissipation` | Theorem |  |
+| `process_enstrophy_decreasing_at` | Definition |  |
+| `regularity_2d_enstrophy` | Theorem |  |
+| `regularity_2d_uniform` | Theorem |  |
+| `regularity_2d_monotone` | Theorem |  |
+| `process_conditionally_regular_at` | Definition |  |
+| `regularity_3d_conditional` | Theorem |  |
+| `regularity_3d_full` | Theorem |  |
+| `wellformed_energy_bounded` | Theorem |  |
+| `wellformed_dissipation` | Theorem |  |
+| `wellformed_exponential_decay` | Theorem |  |
+| `two_millennium_results` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -717,16 +1310,25 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Process vorticity norm/palinstrophy, the norm hierarchy, process BKM sum (bounded, 2D), the exponent gap, p4_vorticity_resolution.
 - **Role.** NS (process vorticity). Self-contained.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.BKMCriterion; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.GronwallAnalysis; ToS: navier_stokes.ProcessNS
 - **E/R/R.** _Elements:_ процессная завихренность/палинстрофия. _Roles:_ завихренность как процесс. _Rules:_ process_bkm_bounded; exponent_gap_summary. _P4:_ завихренность как процесс над Q (Element); 2D BKM ограничен.
 - **Classical counterpart.** Process vorticity/palinstrophy with a BKM sum and the exponent gap is the project framing; NEW: only the process reading.
 - **Tags.** navier-stokes, process-vorticity, new-framing
 
-**Lemmas (1):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
-| `process_vorticity_norm process_palinstrophy process_norm_hierarchy process_bkm_sum/bounded/2d exponent_gap_summary p4_vorticity_resolution` | Definition/Lemma | процессная завихренность, BKM, exponent gap |
+| `process_vorticity_norm process_palinstrophy process_norm_hierarchy process_bkm_sum/bounded/2d exponent_gap_summary p4_vorticity_resolution` | Definition/Theorem | процессная завихренность, BKM, exponent gap |
+| `process_vorticity_nonneg` | Lemma |  |
+| `process_palinstrophy_nonneg` | Lemma |  |
+| `process_vorticity_equals_enstrophy` | Theorem |  |
+| `process_vorticity_bounded` | Theorem |  |
+| `process_max_vorticity` | Definition |  |
+| `process_max_vorticity_nonneg` | Lemma |  |
+| `process_bkm_nonneg` | Lemma |  |
+| `two_millennium_enhanced` | Theorem |  |
+| `ns_phase2_complete` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -744,16 +1346,23 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** The per-mode chain (energy, forcing, self-consistent, iterated, enstrophy, monotone), balance point, cascade damping, BKM at level, Gronwall applies.
 - **Role.** NS (regularity synthesis). Self-contained.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.BKMCriterion; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.GronwallAnalysis; ToS: navier_stokes.ProcessNS; ToS: navier_stokes.ProcessVorticity; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.ConcentrationBound
 - **E/R/R.** _Elements:_ per-mode цепь регулярности. _Roles:_ синтез регулярности как роль. _Rules:_ cascade_damping; balance_point; per_mode_chain. _P4:_ per-mode цепь регулярности собрана над Q (Element).
 - **Classical counterpart.** Assembling the per-mode regularity chain (balance point, cascade damping, Gronwall) is the standard regularity synthesis; NEW: nothing — the assembled per-mode chain.
 - **Tags.** navier-stokes, regularity, synthesis, exposition
 
-**Lemmas (1):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
-| `chain_step1..7 per_mode_chain balance_point cascade_damping bkm_at_level gronwall_applies ns_final_assessment` | Definition/Lemma | per-mode цепь, баланс, каскад-затухание |
+| `chain_step1..7 per_mode_chain balance_point cascade_damping bkm_at_level gronwall_applies ns_final_assessment` | Theorem/Definition/Lemma | per-mode цепь, баланс, каскад-затухание |
+| `balance_point_nonneg` | Lemma |  |
+| `damping_quadratic` | Lemma |  |
+| `high_mode_damped` | Lemma |  |
+| `norm_hierarchy_preserved` | Theorem |  |
+| `enstrophy_2d_dissipation` | Theorem |  |
+| `per_mode_advantage` | Theorem |  |
+| `ns_phase4_complete` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -771,16 +1380,31 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Euler step/evolve (rational solution), refinement energy monotone, resolution convergence, the physicist's criterion, p4 global existence/smoothness, DNS validation.
 - **Role.** NS (resolution/DNS). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.ProcessNS; ToS: navier_stokes.FatouRegularity
 - **E/R/R.** _Elements:_ Эйлер-эволюция; разрешение DNS. _Roles:_ разрешение как процесс (точное рациональное решение). _Rules:_ solution_is_rational; resolution_convergence; p4_exact_solution. _P4:_ ★ на каждом разрешении решение ТОЧНО РАЦИОНАЛЬНО (Element); уточнение сходится — DNS как P4-процесс.
 - **Classical counterpart.** Resolution-by-Euler-method with rational arithmetic (physicist's DNS criterion, refinement convergence) is standard numerics; NEW: only the constructive 'exact rational solution at each resolution' framing.
 - **Tags.** navier-stokes, resolution, DNS, P4, new-framing
 
-**Lemmas (1):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
-| `euler_step/evolve solution_is_rational refinement_energy resolution_convergence p4_global_existence/smoothness p4_exact_solution dns_validation resolution_regularity_main` | Definition/Lemma | Эйлер-эволюция, точное рациональное решение, DNS June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `euler_step/evolve solution_is_rational refinement_energy resolution_convergence p4_global_existence/smoothness p4_exact_solution dns_validation resolution_regularity_main` | Definition/Fixpoint/Theorem | Эйлер-эволюция, точное рациональное решение, DNS June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `evolve_zero` | Theorem |  |
+| `evolve_succ` | Theorem |  |
+| `evolve_zero_initial` | Theorem |  |
+| `step_preserves_high` | Theorem |  |
+| `refinement_nonneg` | Theorem |  |
+| `refinement_sum_bounded` | Theorem |  |
+| `physicists_criterion` | Theorem |  |
+| `energy_monotone_refinement` | Theorem |  |
+| `p4_energy_bounded` | Theorem |  |
+| `p4_resolution_regularity` | Theorem |  |
+| `process_energy_decreasing` | Theorem |  |
+| `dns_error` | Theorem |  |
+| `dns_convergence` | Theorem |  |
+| `constructive_nature` | Theorem |  |
+| `process_classical_agreement` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -798,16 +1422,32 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Smooth/very-smooth initial data, finite energy/enstrophy, smooth in the region (high modes), rescaling puts in region, smooth stays smooth.
 - **Role.** NS (smooth initial data). Self-contained. June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms).
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.InvariantRegion
 - **E/R/R.** _Elements:_ гладкие начальные данные; область. _Roles:_ гладкие данные как роль (вход в область). _Rules:_ rescaling_puts_in_region; smooth_stays_smooth. _P4:_ гладкие данные конечно-энергичны, входят в область над Q (Element).
 - **Classical counterpart.** Smooth (Fourier-decaying) initial data entering the invariant region (after rescaling) is standard; NEW: nothing — exact Q smooth-data conditions.
 - **Tags.** navier-stokes, smooth-data, exposition
 
-**Lemmas (1):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
-| `smooth_initial very_smooth_implies_smooth smooth_has_finite_energy/enstrophy rescaling_puts_in_region smooth_stays_smooth smooth_initial_data_main` | Definition/Lemma | гладкие данные, вход в область, рескейлинг June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms). |
+| `smooth_initial very_smooth_implies_smooth smooth_has_finite_energy/enstrophy rescaling_puts_in_region smooth_stays_smooth smooth_initial_data_main` | Definition/Lemma/Theorem | гладкие данные, вход в область, рескейлинг June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms). |
+| `very_smooth_initial` | Definition |  |
+| `zero_is_smooth` | Lemma |  |
+| `smooth_in_region` | Theorem |  |
+| `smooth_scale` | Lemma |  |
+| `critical_mode_index` | Definition |  |
+| `smooth_in_region_high_modes` | Theorem |  |
+| `high_mode_in_region` | Theorem |  |
+| `low_modes_nonneg_energy` | Lemma |  |
+| `mode_sq_nonneg` | Lemma |  |
+| `rescale_factor` | Definition |  |
+| `rescale_factor_positive` | Lemma |  |
+| `rescaled_amplitude` | Lemma |  |
+| `rescaled_is_smooth` | Lemma |  |
+| `rescaled_in_region` | Theorem |  |
+| `smooth_data_in_region` | Theorem |  |
+| `general_smooth_argument` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -825,16 +1465,24 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Steps 1-7 (smooth enters region, invariant, per-mode, bootstrap, enstrophy converges, higher regularity, smooth for all time), all Sobolev bounded, the regularity chain.
 - **Role.** NS (transient closure, conditional). Self-contained. June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms).
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData
 - **E/R/R.** _Elements:_ 7-шаговая цепь регулярности. _Roles:_ замыкание переходного процесса как роль. _Rules:_ step7_smooth_for_all_time; regularity_chain. _P4:_ 7-шаговая цепь даёт гладкость на все времена над Q (УСЛОВНО).
 - **Classical counterpart.** The full conditional-regularity chain (smooth enters region, invariant, per-mode, bootstrap, enstrophy converges, higher regularity, smooth for all time) is the assembled argument; NEW: only the assembled transient-closure chain.
 - **Tags.** navier-stokes, transient-closure, conditional, methods
 
-**Lemmas (1):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
-| `step1..7 regularity_chain enstrophy_bounded_in_R all_sobolev_bounded energy_controls_enstrophy transient_closure_main` | Definition/Lemma | 7-шаговая цепь, гладкость на все времена |
+| `step1..7 regularity_chain enstrophy_bounded_in_R all_sobolev_bounded energy_controls_enstrophy transient_closure_main` | Theorem | 7-шаговая цепь, гладкость на все времена |
+| `enstrophy_bound_in_region` | Definition |  |
+| `enstrophy_bound_positive` | Lemma |  |
+| `enstrophy_uniform_in_K` | Theorem |  |
+| `enstrophy_term_in_region` | Lemma |  |
+| `palinstrophy_bounded_in_R` | Theorem |  |
+| `iterated_improvement` | Theorem |  |
+| `galerkin_convergence` | Theorem |  |
+| `partial_enstrophy_monotone` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -852,17 +1500,54 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Triad count/bound, coupling for sum-triad, the nonlinear term bounded, mode forcing, clean forcing bound, damping rate, steady-state bound, damping exceeds forcing — resting on B_coeff_bounded (load-bearing), C_B_positive, C_B.
 - **Role.** NS (triadic coupling). CARRIES the LOAD-BEARING axiom B_coeff_bounded + C_B_positive axiom + C_B parameter (3). The conditional-regularity linchpin.
 - **Counts.** Qed 37 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate
 - **E/R/R.** _Elements:_ триады; коэффициент связи B; форсинг. _Roles:_ триадная связь как роль; коэффициентная оценка (НЕСУЩАЯ). _Rules:_ coupling_bound; damping_exceeds_forcing; steady_state_bound. _P4:_ ★ вся условная регулярность NS ПОКОИТСЯ на B_coeff_bounded (\|B\|≤C_B·max(k,l,m)) — ПОСТУЛИРОВАНО (load-bearing axiom) + C_B_positive + C_B param; 3 допущения.
 - **Classical counterpart.** Triad counting, the coupling bound and the damping-exceeds-forcing steady state are standard NS spectral analysis; CRITICALLY the coupling bound \|B(k,l,m)\| <= C_B*max(k,l,m) is the LOAD-BEARING AXIOM (B_coeff_bounded) on which the whole conditional regularity rests, plus C_B_positive (harmless) and C_B (parameter) — 3 assumptions.
 - **Tags.** navier-stokes, triadic, load-bearing-axiom, conditional, methods
 - **Notes.** Declares B_coeff_bounded (LOAD-BEARING axiom — NS regularity is CONDITIONAL on it) + C_B_positive axiom + C_B parameter. axioms=3 per CLAUDE.md.
 
-**Lemmas (1):**
+**Lemmas (38):**
 
 | name | kind | role |
 |---|---|---|
-| `triad_count coupling_for_sum_triad nonlinear_term_bounded mode_forcing clean_forcing_bound damping_rate steady_state_bound damping_exceeds_forcing triadic_interaction_main` | Definition/Lemma | ★ триадная связь, демпфирование > форсинг (на B_coeff_bounded) |
+| `Qmult_le_l` | Lemma |  |
+| `sum_ns_const` | Lemma |  |
+| `qabs_sq` | Lemma |  |
+| `is_triad` | Definition |  |
+| `triad_count coupling_for_sum_triad nonlinear_term_bounded mode_forcing clean_forcing_bound damping_rate steady_state_bound damping_exceeds_forcing triadic_interaction_main` | Definition/Lemma/Theorem | ★ триадная связь, демпфирование > форсинг (на B_coeff_bounded) |
+| `triad_count_bound` | Lemma |  |
+| `sum_triad_count` | Definition |  |
+| `sum_triad_count_le_k` | Lemma |  |
+| `triad_count_tight` | Definition |  |
+| `triad_count_tight_bound` | Lemma |  |
+| `triad_count_by_k` | Lemma |  |
+| `triad_sym` | Lemma |  |
+| `sum_triad_parts_smaller` | Lemma |  |
+| `max_of_sum_triad` | Lemma |  |
+| `triad_zero_degenerate` | Lemma |  |
+| `sum_triad_nonempty` | Lemma |  |
+| `triad_count_monotone` | Lemma |  |
+| `B_coeff_bounded` | Lemma |  |
+| `coupling_bound_nonneg` | Lemma |  |
+| `coupling_monotone` | Lemma |  |
+| `coupling_at_zero` | Lemma |  |
+| `coupling_positive` | Lemma |  |
+| `qabs_product_bound` | Lemma |  |
+| `mode_forcing_nonneg` | Lemma |  |
+| `energy_as_sum` | Lemma |  |
+| `mode_amplitude_by_energy` | Lemma |  |
+| `qabs_amgm` | Lemma |  |
+| `product_sum_bound` | Lemma |  |
+| `forcing_bound` | Theorem |  |
+| `clean_forcing_nonneg` | Lemma |  |
+| `clean_forcing_linear` | Lemma |  |
+| `damping_rate_nonneg` | Lemma |  |
+| `damping_rate_positive` | Lemma |  |
+| `damping_grows_quadratic` | Lemma |  |
+| `steady_state_bound_positive` | Lemma |  |
+| `critical_mode` | Definition |  |
+| `critical_mode_positive` | Lemma |  |
+| `steady_state_decreasing` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -880,16 +1565,28 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** The YM key (gap positive, integer minimum), the NS key (amplitude positive, induction step), both elementary, the unified framework, both number theory.
 - **Role.** NS+YM (two-Millennium unification). Self-contained.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.FullRegularity; ToS: gauge.StripSpectrum; ToS: gauge.StripSynthesis; ToS: gauge.DimensionLadder; ToS: gauge.Continuum3DSynthesis
 - **E/R/R.** _Elements:_ два ключевых неравенства (YM gap, NS amplitude). _Roles:_ объединение двух Millennium как роль. _Rules:_ yang_mills_key; navier_stokes_key; both_number_theory. _P4:_ YM и NS сведены к двум элементарным неравенствам над Q (Element); оба УСЛОВНЫ.
 - **Classical counterpart.** Unifying YM (gap) and NS (regularity) under two key inequalities (both 'number theory', both elementary) is the project's framing; NEW: only the unified two-inequality view.
 - **Tags.** navier-stokes, two-millennium, unification, synthesis
 
-**Lemmas (1):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
-| `yang_mills_key yang_mills_gap_positive navier_stokes_key both_elementary unified_framework both_number_theory two_millennium_main` | Definition/Lemma | два ключевых неравенства, объединение |
+| `yang_mills_key yang_mills_gap_positive navier_stokes_key both_elementary unified_framework both_number_theory two_millennium_main` | Theorem | два ключевых неравенства, объединение |
+| `navier_stokes_amplitude_positive` | Theorem |  |
+| `ym_integer_minimum` | Theorem |  |
+| `ns_induction_step` | Theorem |  |
+| `ym_dimension_ladder` | Theorem |  |
+| `ns_regularity_chain` | Theorem |  |
+| `process_view` | Theorem |  |
+| `the_final_numbers` | Theorem |  |
+| `ym_gap_hierarchy` | Theorem |  |
+| `ns_enstrophy_convergence` | Theorem |  |
+| `ns_bootstrap` | Theorem |  |
+| `ns_enstrophy_bound` | Theorem |  |
+| `gap_and_bound` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -907,16 +1604,52 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Uniform energy/per-mode/enstrophy/palinstrophy/Sobolev bounds (independent of K), time-derivative bounds, equicontinuity, compactness, strong-convergence key.
 - **Role.** NS (uniform bounds for compactness). Self-contained.
 - **Counts.** Qed 37 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.LowModeControl
 - **E/R/R.** _Elements:_ равномерные оценки (energy/enstrophy/Sobolev). _Roles:_ равномерность по K как роль (компактность). _Rules:_ all_bounds_uniform; equicontinuity; compactness. _P4:_ оценки равномерны по K над Q (Element) ⟹ компактность.
 - **Classical counterpart.** Uniform-in-K bounds (energy, per-mode, enstrophy, palinstrophy, Sobolev, time-derivative, equicontinuity, compactness) for Galerkin compactness are standard; NEW: nothing — exact Q uniform bounds.
 - **Tags.** navier-stokes, uniform-bounds, compactness, exposition
 
-**Lemmas (1):**
+**Lemmas (37):**
 
 | name | kind | role |
 |---|---|---|
 | `uniform_energy uniform_per_mode uniform_enstrophy uniform_palinstrophy uniform_sobolev equicontinuity compactness all_bounds_uniform uniform_bounds_main` | Definition/Lemma | равномерные оценки, равностепенная непрерывность, компактность |
+| `uniform_energy_nonneg` | Theorem |  |
+| `uniform_per_mode_low` | Theorem |  |
+| `uniform_per_mode_high` | Theorem |  |
+| `combined_mode_bound` | Definition |  |
+| `combined_mode_bound_positive` | Theorem |  |
+| `uniform_enstrophy_independent` | Theorem |  |
+| `palinstrophy_bound` | Definition |  |
+| `sobolev_bound` | Definition |  |
+| `sobolev_uniform_in_K` | Theorem |  |
+| `time_deriv_bound` | Definition |  |
+| `time_deriv_bound_nonneg` | Theorem |  |
+| `uniform_time_derivative` | Theorem |  |
+| `second_time_deriv_bound` | Definition |  |
+| `second_time_deriv_positive` | Theorem |  |
+| `time_lipschitz_const` | Definition |  |
+| `time_lipschitz_positive` | Theorem |  |
+| `equicontinuity_uniform` | Theorem |  |
+| `compactness_const` | Definition |  |
+| `compactness_const_positive` | Theorem |  |
+| `strong_convergence_key` | Theorem |  |
+| `sobolev_bound_monotone` | Theorem |  |
+| `compactness_const_monotone` | Theorem |  |
+| `energy_ball_all_modes` | Theorem |  |
+| `sobolev_at_zero` | Theorem |  |
+| `sobolev_at_one` | Theorem |  |
+| `lipschitz_dominates` | Theorem |  |
+| `second_deriv_dominates` | Theorem |  |
+| `palinstrophy_dominates_enstrophy` | Theorem |  |
+| `combined_dominates` | Theorem |  |
+| `uniform_bootstrap` | Theorem |  |
+| `uniform_ainv` | Theorem |  |
+| `sobolev_hierarchy` | Theorem |  |
+| `lipschitz_always_positive` | Theorem |  |
+| `energy_ball_nesting` | Theorem |  |
+| `per_mode_sum_bounded` | Theorem |  |
+| `enstrophy_bound_monotone_k0` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -934,16 +1667,43 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Vorticity = enstrophy, palinstrophy, the norm hierarchy, 2D stretching vanishing, enstrophy production rate (2D dissipative), max vorticity bound, BKM sum.
 - **Role.** NS (vorticity). Self-contained.
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: navier_stokes.GridFunction; ToS: navier_stokes.FiniteDifference; ToS: navier_stokes.GalerkinSystem
 - **E/R/R.** _Elements:_ завихренность/палинстрофия. _Roles:_ завихренность как роль; 2D-растяжение исчезает. _Rules:_ stretching_vanishes_2d; enstrophy_dissipation_2d. _P4:_ 2D-растяжение исчезает ⟹ 2D-диссипация над Q (Element).
 - **Classical counterpart.** Vorticity/palinstrophy, the norm hierarchy, 2D stretching vanishing, the enstrophy production rate, max-vorticity/BKM are standard; NEW: nothing — exact Q vorticity analysis (2D stretching vanishes).
 - **Tags.** navier-stokes, vorticity, 2D, exposition
 
-**Lemmas (1):**
+**Lemmas (28):**
 
 | name | kind | role |
 |---|---|---|
-| `vorticity_equals_enstrophy palinstrophy norm_hierarchy stretching_vanishes_2d enstrophy_dissipation_2d max_vorticity_bound bkm_sum vorticity_main` | Definition/Lemma | завихренность, 2D-растяжение исчезает, BKM |
+| `vorticity_norm_sq` | Definition |  |
+| `vorticity_equals_enstrophy palinstrophy norm_hierarchy stretching_vanishes_2d enstrophy_dissipation_2d max_vorticity_bound bkm_sum vorticity_main` | Theorem/Definition | завихренность, 2D-растяжение исчезает, BKM |
+| `vorticity_norm_sq_nonneg` | Lemma |  |
+| `vorticity_norm_sq_zero` | Lemma |  |
+| `vorticity_ge_energy` | Lemma |  |
+| `palinstrophy_nonneg` | Lemma |  |
+| `palinstrophy_zero` | Lemma |  |
+| `k4_ge_k2` | Lemma |  |
+| `palinstrophy_ge_enstrophy` | Theorem |  |
+| `palinstrophy_scale` | Lemma |  |
+| `stretching_2d` | Definition |  |
+| `stretching_enstrophy_bound` | Definition |  |
+| `stretching_bound_nonneg` | Lemma |  |
+| `stretching_bound_zero` | Lemma |  |
+| `stretching_bound_monotone` | Lemma |  |
+| `stretching_bound_linf` | Definition |  |
+| `stretching_linf_nonneg` | Lemma |  |
+| `stretching_young` | Definition |  |
+| `stretching_young_nonneg` | Lemma |  |
+| `enstrophy_production_rate` | Definition |  |
+| `enstrophy_rate_2d` | Lemma |  |
+| `enstrophy_rate_quadratic` | Theorem |  |
+| `max_vorticity_bound_nonneg` | Lemma |  |
+| `max_vorticity_bound_zero` | Lemma |  |
+| `max_vorticity_finite` | Theorem |  |
+| `bkm_sum_nonneg` | Lemma |  |
+| `bkm_sum_bounded` | Theorem |  |
+| `poincare_chain` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -961,7 +1721,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Каждое конечное усечение K безусловно регулярно (энергия и энстрофия ограничены по времени); взрыв — только роль-предел K->oo. NS-глобальная регулярность = RegularLimit энстрофийной refinement-последовательности.
 - **Role.** Парный капстоун к foundation/RoleLimitSpecies.v (#1913). Переиспользует energy_bounded_by_initial (EnergyEstimate), modal_energy/modal_enstrophy + sum_ns_le/sum_ns_scale (GalerkinSystem/GridFunction), RegularLimit/SingularLimit/ns_is_classified (RoleLimitSpecies).
 - **Counts.** Qed 4 / Admitted 0 / axioms 1
-- **Imports.** Stdlib.QArith/Lia/ZArith; Lqa; ToS.foundation.RoleLimitSpecies; ToS.navier_stokes.GridFunction; ToS.navier_stokes.GalerkinSystem; ToS.navier_stokes.EnergyEstimate
+- **Imports.** Stdlib: QArith, Lia, ZArith, Lqa; ToS: foundation.RoleLimitSpecies; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate
 - **E/R/R.** _Elements:_ Конечно-ступенные размер-последовательности n\|->energy_at/enstrophy_at K u n — актуальные рациональные. _Roles:_ Энергия — всегда Вид I (равномерно по времени); энстрофия — Вид I при фиксированном K (потолок K^2*E0), но K-равномерность = Вид II = NS-регулярность. _Rules:_ triple_sum=0 (сохранение энергии нелинейностью) даёт energy_decreasing; вязкость диссипирует; вес K^2 = зазор на одну степень критичности. _P4:_ Конечное K регулярно (доказано: \|a_k\| и Omega_K ограничены); взрыв — роль-предел K->oo ТОЛЬКО. NS-стена = инстанс границы финитизации H1, Вид II.
 - **Classical counterpart.** Galerkin a priori energy bound E(t)<=E(0); finite-dim norm equivalence Sum (k+1)^2 a^2 <= K^2 Sum a^2 (K-dependent constant); 3D NS supercriticality. Ново: только мост к RoleLimitSpecies — конечно-K регулярность как Вид I, NS-стена = роль-предел Вида II.
 - **Tags.** navier-stokes, galerkin, role-limit, H1, P4, finite-regularity, millennium, no-overclaim
@@ -992,7 +1752,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Exact rational 2D and 3D Leray-Helmholtz projectors on Z^2 \ {0} and Z^3 \ {0} eliminating pressure gradients with 1D streamfunction parametrization in 2D vs 2 orthogonal polarizations in 3D; geometric derivation of both energy conservation and zero vortex stretching for arbitrary K on Z^2 \ {0} (in Kraichnan velocity form B_geo2d and Biot-Savart vorticity form B_vort2d), 3-4-5 Pythagorean 5-mode bridge into no_stretching_traj_apriori, and explicit 3D divergence-free triad generating positive stretching; exact partial-fraction convolution identity sum_{l=1}^{k-1} 1/(l(k-l)) == 2 H_{k-1}/k closing the 3D small-data trap |a_k| <= nu/(C_B k) under forward-triad selection l + m = k; and pivotless coercive Schur-Gauss Q-solver powering the semi-implicit Crank-Nicolson-Cayley integrator with exact discrete Leray-Hopf energy equality for all dt >= 0 and all K, uniform discrete Markov bad-time bound, and unconditional 2D vorticity enstrophy balance.
 - **Role.** Flagship P1.5 synthesis for Part IX Chapter 5 (Navier-Stokes and Synthesis), bridging wavevector geometry, triad selection, and defect-free semi-implicit time integration while preserving strict Millennium-Problem honesty.
 - **Counts.** Qed 69 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa PeanoNat Bool; ToS: navier_stokes.{GridFunction,GalerkinSystem,EnergyEstimate,TriadicInteraction,PerModeBound,InvariantRegion,FatouRegularity,GalerkinAdvection,GalerkinEnergyEstimate,GalerkinEnstrophyRegion,Vorticity}
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, Lqa, PeanoNat, Bool; ToS: navier_stokes.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.FatouRegularity; ToS: navier_stokes.GalerkinAdvection; ToS: navier_stokes.GalerkinEnergyEstimate; ToS: navier_stokes.GalerkinEnstrophyRegion; ToS: navier_stokes.Vorticity
 - **E/R/R.** _Elements:_ целочисленные волновые векторы Z^2 \ {0} и Z^3 \ {0}, рациональные модальные состояния скорости и завихренности и строго коэрцитивные K x K матрицы M = I + (dt/2)(nu D - L). _Roles:_ leray2 / leray3 как алгебраические проекторы несжимаемости (исключение давления); 1 функция тока в 2D против 2 ортогональных поляризаций в 3D как геометрический источник вытяжения вихрей; nl_triad_sel как правило отбора резонансных триад l + m = k; cn_cayley_step как бездефектный полунеявный шаг по времени. _Rules:_ ортогональное расщепление Гельмгольца \|\|v\|\|^2 = \|\|P(k)v\|\|^2 + \|k\|^2 p_k^2; циклическая симметрия k_l x k_m на k_i + k_l + k_m = 0 даёт E-сохранение и stretch_2D == 0 при всех K; разложение 1/(l(k-l)) = (1/k)(1/l + 1/(k-l)) и 2 H_{k-1} <= k замыкают 3D-ловушку малых данных; сохранение строгой коэрцитивности дополнением Шура даёт точное равенство E^{n+1} + 2 nu dt Omega = E^n при всех dt >= 0. _P4:_ вся динамика разворачивается над Q на конечном числе мод K и конечном числе шагов n за 0 аксиом; непрерывный предел K -> infty, dt -> 0 в пространствах Соболева и проблема тысячелетия при больших данных в 3D остаются честным роль-пределом и открытой границей.
 - **Classical counterpart.** Leray (1934) Helmholtz projection and Galerkin energy inequality, Kraichnan (1967) 2D energy-enstrophy dual cascade invariants, Ladyzhenskaya (1959) 2D global regularity, Fujita-Kato (1964) 3D small-data regularity, and semi-implicit Crank-Nicolson-Leray energy-conserving schemes. Classical ZFC uses Sobolev completions, Brouwer fixed-point / Aubin-Lions compactness (losing energy equality to an inequality in 3D); HERE proved constructively over Q for all finite K and dt >= 0 with 0 axioms.
 - **Tags.** navier-stokes, leray-projector, kraichnan-triads, enstrophy, small-data-trap, schur-complement, cayley-integrator, P4, 0-axioms

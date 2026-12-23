@@ -13,17 +13,19 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** An AIResult wrapping process/checking, ai_eval (and annotated), proofs that AI-verified outputs are well-typed and progress, errors mean ill-typed, end-to-end ai_generation_safe, and termination.
 - **Role.** Type-theory application (safe AI generation). Combines Evaluator. Imports it. June 2026 wave-4 tail: ai_pipeline_terminates was the vacuous exists r -> None-or-Some (T, v) option dichotomy.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** ToS Evaluator
+- **Imports.** Stdlib: Init.Nat, Lists.List; ToS: Expressions; ToS: Reduction; ToS: Typing_Expr; ToS: Progress; ToS: TypeSafety; ToS: TypeChecker; ToS: Evaluator
 - **E/R/R.** _Elements:_ AI-генерация программ; результат AIResult. _Roles:_ интерфейс как роль безопасной генерации (принятое ⟹ type-safe). _Rules:_ ai_verified_well_typed; ai_error_means_ill_typed; ai_generation_safe. _P4:_ ★ всякая ПРИНЯТАЯ AI-программа type-safe end-to-end (Element): ошибка ⟺ ill-typed; безопасность гарантирована проверкой, не доверием.
 - **Classical counterpart.** Wrapping a verified type-check-then-eval pipeline as a safe API (ill-typed => error, well-typed => safe result) is the standard 'verified frontend'; NEW is only the ToS framing: an AI-generation interface where every accepted program is type-safe end-to-end.
 - **Tags.** AI-interface, verified-safe, type-safety, application, methods
 
-**Lemmas (2):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
-| `AIResult/process_ai_expr/ann/ai_eval/ai_verified_well_typed/ann_well_typed/progress` | Definition/Lemma | ★ AI-результат верифицированно well-typed |
-| `ai_error_means_ill_typed/ai_eval_sound/progress/ann_sound/ai_generation_safe/pipeline_terminates` | Lemma | ★ ошибка ⟺ ill-typed; генерация безопасна end-to-end |
+| `AIResult/process_ai_expr/ann/ai_eval/ai_verified_well_typed/ann_well_typed/progress` | Inductive/Definition/Theorem | ★ AI-результат верифицированно well-typed |
+| `ai_eval_ann` | Definition |  |
+| `ai_error_means_ill_typed/ai_eval_sound/progress/ann_sound/ai_generation_safe/pipeline_terminates` | Theorem | ★ ошибка ⟺ ill-typed; генерация безопасна end-to-end |
+| `ai_ann_erasure_safe` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -41,17 +43,25 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Powers of 2 (monotone, unbounded, exceed any positive bound), the Archimedean width property, and that shrinking intervals are Cauchy -- the rate machinery beneath bisection/uncountability.
 - **Role.** Archimedean/rate foundation (uncountability + analysis). Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, PeanoNat, PArith.Pnat
 - **E/R/R.** _Elements:_ степени 2; ширины интервалов. _Roles:_ архимедовость как роль (нет бесконечно малых); скорость убывания. _Rules:_ pow2 неограничена; width_shrinks; shrinking_interval_Cauchy. _P4:_ архимедовость аксиомо-свободна; 2^n превосходит любую границу — Element-сторона скорости (никаких бесконечно малых).
 - **Classical counterpart.** The Archimedean property (no infinitesimals; 2^n exceeds any bound) is classical; NEW: nothing -- the pow2/Archimedean machinery (interval widths shrink, shrinking-interval Cauchy) underlying the uncountability/analysis files.
 - **Tags.** archimedean, pow2, rate, foundation, exposition
 
-**Lemmas (2):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
-| `pow2/Qpow2/pow2_mono/pow2_ge_Sn/pow2_exceeds_pos/pow2_unbounded` | Definition/Lemma | ★ степени 2 монотонны и неограничены |
-| `Archimedean/Archimedean_width/width_shrinks/shrinking_interval_Cauchy` | Lemma | ★ архимедова ширина; сужающиеся интервалы — Cauchy |
+| `pow2/Qpow2/pow2_mono/pow2_ge_Sn/pow2_exceeds_pos/pow2_unbounded` | Fixpoint/Definition/Lemma | ★ степени 2 монотонны и неограничены |
+| `Qpow2_pos` | Lemma |  |
+| `Qpow2_nonzero` | Lemma |  |
+| `pow2_mono_Z` | Lemma |  |
+| `Zmult_ge_1` | Lemma |  |
+| `Zmult_ge_r` | Lemma |  |
+| `Archimedean/Archimedean_width/width_shrinks/shrinking_interval_Cauchy` | Theorem/Lemma | ★ архимедова ширина; сужающиеся интервалы — Cauchy |
+| `RealProcess` | Definition |  |
+| `is_Cauchy` | Definition |  |
+| `Qlt_minus_pos` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -69,17 +79,19 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The is_Cauchy/is_cauchy equivalence, conversion to/from CauchySeq, process equivalence matching Cauchy equivalence, and process multiplication preserving Cauchy (commutative, associative).
 - **Role.** Bridge between the process and Cauchy presentations of reals. Imports CauchyReal/ProcessCore-style. Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; CauchyReal
+- **Imports.** Stdlib: QArith; ToS: process.ProcessCore; ToS: CauchyReal; ToS: RealField
 - **E/R/R.** _Elements:_ RealProcess и CauchySeq представления реала. _Roles:_ мост между двумя презентациями; умножение процессов. _Rules:_ is_Cauchy ⟺ is_cauchy; process_mul сохраняет Cauchy. _P4:_ две презентации реала-процесса эквивалентны; умножение замкнуто (Element).
 - **Classical counterpart.** Equivalence of two constructive-real presentations and lifting multiplication across them is routine; NEW: nothing -- a bridge between RealProcess (ProcessCore) and CauchySeq with multiplication preserving Cauchy.
 - **Tags.** bridge, real-process, cauchy, multiplication, exposition
 
-**Lemmas (2):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
-| `is_Cauchy_iff_is_cauchy/to_CauchySeq/process_equiv_iff_cauchy_equiv` | Lemma | ★ эквивалентность презентаций |
+| `is_Cauchy_iff_is_cauchy/to_CauchySeq/process_equiv_iff_cauchy_equiv` | Lemma/Definition | ★ эквивалентность презентаций |
+| `to_CauchySeq_seq` | Lemma |  |
 | `process_mul/mul_preserves_Cauchy/process_mul_comm/assoc` | Definition/Lemma | ★ умножение процессов сохраняет Cauchy |
+| `process_mul_compat` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -97,18 +109,24 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The Cauchy predicate and CauchySeq, equivalence (an equivalence relation), addition/negation/subtraction/constants preserving Cauchy and respecting equivalence, ordering, and rational approximation -- reals as processes, never importing Coq's Reals.
 - **Role.** THE definition of reals in ToS (vein C). RealProcess := nat->Q. Bottleneck for 333+ files via ProcessCore. Self-contained (QArith only).
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith
 - **E/R/R.** _Elements:_ последовательности nat→Q; их Cauchy-свойство. _Roles:_ реал = Cauchy-ПРОЦЕСС (не завершённый объект); эквивалентность = равенство реалов. _Rules:_ арифметика поточечная, сохраняет Cauchy и уважает эквивалентность. _P4:_ ★ RealProcess := nat→Q ЕСТЬ определение реала; ℝ — процесс потенциальной, не актуальной бесконечности; Coq Reals НИКОГДА не импортируется (вена C).
 - **Classical counterpart.** Constructive reals as Cauchy sequences of rationals (Bishop) are classical constructive analysis; NEW is only the ToS commitment: RealProcess := nat -> Q IS the definition of a real (no Coq Reals, ever), with arithmetic preserving the Cauchy property, 0-axiom.
 - **Tags.** cauchy-real, real-process, vein-C, P4, foundation
 
-**Lemmas (3):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
-| `is_cauchy/CauchySeq/cauchy_equiv/refl/sym/trans` | Definition/Lemma | Cauchy-предикат и эквивалентность реалов |
+| `is_cauchy/CauchySeq/cauchy_equiv/refl/sym/trans` | Definition/Record/Lemma | Cauchy-предикат и эквивалентность реалов |
+| `cauchy_add_is_cauchy` | Lemma |  |
 | `cauchy_add/neg/sub/const/add_compat/neg_compat/add_comm/assoc/zero_r/neg_r` | Definition/Lemma | ★ арифметика сохраняет Cauchy, уважает эквивалентность |
-| `cauchy_pos/le/le_of_equiv/le_refl/pos_not_zero/rational_approx/complete_self/subsequence` | Definition/Lemma | порядок, рациональное приближение, полнота-к-себе |
+| `cauchy_neg_is_cauchy` | Lemma |  |
+| `cauchy_const_is_cauchy` | Lemma |  |
+| `cauchy_pos/le/le_of_equiv/le_refl/pos_not_zero/rational_approx/complete_self/subsequence` | Definition/Lemma/Theorem | порядок, рациональное приближение, полнота-к-себе |
+| `cauchy_const_lt` | Lemma |  |
+| `cauchy_complete_self_lower` | Theorem |  |
+| `cauchy_complete_self_two_sided` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -126,18 +144,27 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Observable with finite-prefix observation, observational equivalence, observable maps preserving equivalence, no_complete_observation / observation_inexhaustibility (every observation is finite), and observables from functions.
 - **Role.** Type-theory/systems (coinductive, vein C). Defines Observable. Imports Core_ERR.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** Stdlib: PeanoNat, List, Lia; ToS: ProcessGeneral
 - **E/R/R.** _Elements:_ наблюдаемые Observable (потоки); их конечные префиксы. _Roles:_ наблюдение как роль; коиндуктивная неисчерпаемость. _Rules:_ obs_prefix/obs_equiv; no_complete_observation. _P4:_ ★ нет ПОЛНОГО наблюдения потока — каждое наблюдение конечно (observation_inexhaustibility); коиндукция = бесконечность как процесс (вена C).
 - **Classical counterpart.** Coinductive/observable streams with finite-prefix observation and bisimulation (observational equivalence) are standard; NEW is only the ToS framing: Observable with no complete observation (observation_inexhaustibility) -- the P4 'infinity is a process' view of streams.
 - **Tags.** coinductive, observable, vein-C, P4, new-framing
 
-**Lemmas (3):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
-| `Observable/obs_at/obs_prefix/obs_equiv/refl/sym/trans/obs_map` | Definition/Lemma | наблюдаемые и наблюдательная эквивалентность |
-| `no_complete_observation/obs_finite_prefix_exists/observation_inexhaustibility` | Theorem/Lemma | ★ нет полного наблюдения; каждое наблюдение конечно |
+| `Observable/obs_at/obs_prefix/obs_equiv/refl/sym/trans/obs_map` | Record/Definition/Lemma | наблюдаемые и наблюдательная эквивалентность |
+| `obs_at_well_defined` | Lemma |  |
+| `obs_prefix_length` | Lemma |  |
+| `obs_prefix_nth` | Lemma |  |
+| `obs_prefix_snoc` | Lemma |  |
+| `no_complete_observation/obs_finite_prefix_exists/observation_inexhaustibility` | Lemma | ★ нет полного наблюдения; каждое наблюдение конечно |
 | `obs_from_function/obs_constant/obs_map_preserves_equiv` | Definition/Lemma | наблюдаемые из функций; константы |
+| `obs_map_at` | Lemma |  |
+| `obs_from_function_at` | Lemma |  |
+| `obs_constant_at` | Lemma |  |
+| `obs_constant_equiv` | Lemma |  |
+| `obs_map_constant` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -155,18 +182,33 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Monotone endpoints Cauchy, nested-interval limits, a sup-bisection state machine (sup_bisect_iter) building the supremum as a Cauchy process, and a meta-Cauchy diagonal converging when each row is Cauchy.
 - **Role.** Calculus chain (completeness). Self-contained.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; CauchyReal
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat, PArith.Pnat; ToS: Archimedean_ERR; ToS: CauchyReal; ToS: RealField
 - **E/R/R.** _Elements:_ вложенные интервалы; sup-бисекционная машина; мета-Cauchy диагональ. _Roles:_ полнота как роль (sup существует как процесс); бисекция строит sup. _Rules:_ sup_bisect_iter сужает к sup; диагональ Cauchy при построчной Cauchy. _P4:_ полнота КОНСТРУКТИВНО: sup ЕСТЬ Cauchy-процесс бисекции (не аксиома полноты ℝ); вена C.
 - **Classical counterpart.** The completeness of the reals (monotone-bounded converges; sup via bisection; nested intervals) is classical; NEW is only the constructive form: a sup-bisection state machine producing the supremum as a Cauchy process, plus a meta-Cauchy diagonal -- completeness as a process, no real-line axiom.
 - **Tags.** completeness, sup-bisection, nested-intervals, vein-C, new-framing
 
-**Lemmas (3):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
+| `Qeq_Qle` | Lemma |  |
+| `Qabs_lt_bound` | Lemma |  |
+| `Qabs_le_bound` | Lemma |  |
 | `increasing_mono/left_right_endpoints_cauchy/endpoints_equiv/nested_interval_limit` | Lemma | вложенные интервалы сходятся |
-| `SupBisectState/sup_bisect_step/iter/valid/preserves_P/width_to_zero/cauchy` | Definition/Lemma | ★ sup-бисекция строит супремум как Cauchy-процесс |
-| `meta_cauchy/diagonal_is_cauchy/diagonal_limit/diagonal_converges/meta_cauchy_each_cauchy` | Definition/Lemma | ★ мета-Cauchy диагональ сходится |
+| `decreasing_mono` | Lemma |  |
+| `left_endpoints_cauchy` | Lemma |  |
+| `right_endpoints_cauchy` | Lemma |  |
+| `SupBisectState/sup_bisect_step/iter/valid/preserves_P/width_to_zero/cauchy` | Record/Definition/Fixpoint/Lemma/Theorem | ★ sup-бисекция строит супремум как Cauchy-процесс |
+| `sup_bisect_step_valid` | Lemma |  |
+| `sup_bisect_step_width` | Lemma |  |
+| `sup_bisect_left_inc` | Lemma |  |
+| `sup_bisect_right_dec` | Lemma |  |
+| `sup_bisect_iter_left_inc` | Lemma |  |
+| `sup_bisect_iter_right_dec` | Lemma |  |
+| `Qpow2_double_local` | Lemma |  |
+| `sup_bisect_width_bound` | Lemma |  |
+| `cauchy_close` | Definition |  |
+| `meta_cauchy/diagonal_is_cauchy/diagonal_limit/diagonal_converges/meta_cauchy_each_cauchy` | Definition/Lemma/Theorem | ★ мета-Cauchy диагональ сходится |
 
 **Key lemmas (deep):**
 
@@ -184,17 +226,25 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Decidable conjunction/disjunction/negation/implication/iff, nat/Q decidable constitutions, decidable systems being well-formed, L5 resolve on decidable, and sound/complete decidable filtering.
 - **Role.** Type-theory/decidability (constitution checking). Imports L5Resolution. Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** ToS L5Resolution
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia, Bool.Bool, Arith.Compare_dec, QArith.QArith; ToS: TheoryOfSystems_Core_ERR; ToS: IntensionalIdentity; ToS: L5Resolution
 - **E/R/R.** _Elements:_ разрешимые конституции (предикаты); комбинаторы. _Roles:_ конституция как разрешимая роль; L5-резолв на разрешимом. _Rules:_ dec_conjunction/disjunction/...; l5_resolve_on_decidable; dec_filter sound/complete. _P4:_ конституция системы РАЗРЕШИМА (Element): комбинаторы сохраняют разрешимость; L5-резолв и фильтр вычислимы.
 - **Classical counterpart.** Decidable propositional combinators (conjunction/disjunction/negation/implication) and decidable filtering are standard; NEW: nothing -- the ToS constitution checker (decidable systems, L5 resolve on decidable, decidable filters).
 - **Tags.** constitution, decidable, L5, filter, methods
 
-**Lemmas (2):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
+| `DecidableConstitution` | Class |  |
+| `BoolConstitution` | Class |  |
 | `dec_conjunction/disjunction/negation/implies_bool/dec_true/false_trivial` | Definition/Lemma | разрешимые комбинаторы |
-| `decidable_system/well_formed/l5_resolve_on_decidable/dec_filter/sound/complete/dec_iff` | Lemma | ★ разрешимая система well-formed; фильтр sound/complete |
+| `bool_implies_dec` | Lemma |  |
+| `dec_true_trivial` | Lemma |  |
+| `nat_eq_dec_constitution` | Lemma |  |
+| `nat_le_dec_constitution` | Lemma |  |
+| `Q_le_dec_constitution` | Lemma |  |
+| `decidable_system/well_formed/l5_resolve_on_decidable/dec_filter/sound/complete/dec_iff` | Definition/Lemma | ★ разрешимая система well-formed; фильтр sound/complete |
+| `dec_implication` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -212,7 +262,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** P3 convertibility (an equivalence), beta/eta laws for Pi and Sigma (surjective pairing), convertible systems share elements, P3 is not extensional, and deterministic L5 resolution preserves convertibility.
 - **Role.** Type-theory core (conversion). Self-contained / Core_ERR.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia; ToS: TheoryOfSystems_Core_ERR; ToS: IntensionalIdentity; ToS: SystemMorphism; ToS: DependentSystems; ToS: L5Resolution
 - **E/R/R.** _Elements:_ системы и их преобразования (beta/eta). _Roles:_ конвертируемость как роль-эквивалентность; P3 как интенсиональный критерий. _Rules:_ beta/eta для Pi/Sigma; surjective pairing; L5-резолв детерминирован. _P4:_ конвертируемые системы делят элементы, но P3 НЕ экстенсионален — конвертируемость уважает интенсиональную идентичность.
 - **Classical counterpart.** Beta/eta conversion for Pi/Sigma and convertibility as an equivalence are standard type theory; NEW is only the P3 angle: convertible systems share elements yet P3 is NOT extensional, with deterministic L5 resolution.
 - **Tags.** conversion, type-theory, beta-eta, P3, new-framing
@@ -221,9 +271,9 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 | name | kind | role |
 |---|---|---|
-| `P3_convertible/refl/sym/trans/P3_not_extensional/convertible_same_elements/conversion_chain` | Definition/Lemma | ★ конвертируемость = эквивалентность; не экстенсиональна |
+| `P3_convertible/refl/sym/trans/P3_not_extensional/convertible_same_elements/conversion_chain` | Definition/Lemma/Theorem | ★ конвертируемость = эквивалентность; не экстенсиональна |
 | `beta_pi/eta_pi/beta_sigma_fst/snd/sigma_surjective_pairing` | Lemma | beta/eta для Pi/Sigma, surjective pairing |
-| `l5_resolve_deterministic/system_eq_criterion/P3_convertible_element_transfer/same_level/beta_eta_pi_coherence` | Lemma | L5 детерминирован; перенос элементов; когерентность |
+| `l5_resolve_deterministic/system_eq_criterion/P3_convertible_element_transfer/same_level/beta_eta_pi_coherence` | Theorem/Lemma | L5 детерминирован; перенос элементов; когерентность |
 
 **Key lemmas (deep):**
 
@@ -241,17 +291,22 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** FormalDiff (pairs of nats), the equivalence a-b=c-d, conversion to/from Z, addition/negation/multiplication matching Z, the sign rule, and basic laws.
 - **Role.** Number foundation (Z from N). Self-contained.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: ZArith, Lia
 - **E/R/R.** _Elements:_ формальные разности FormalDiff (пары nat); их классы. _Roles:_ Z как фактор пар nat (конструкция Гротендика). _Rules:_ fd_equiv = (a−b=c−d); add/opp/mul соответствуют Z. _P4:_ Z построено из N как фактор пар (Element); арифметика уважает классы — Z как процесс/конструкция, не примитив.
 - **Classical counterpart.** The Grothendieck/formal-difference construction of Z from N (pairs up to a-b=c-d) with well-defined arithmetic is classical; NEW: nothing -- FormalDiff (Z as N-pairs) with add/opp/mul matching Z and the sign rule.
 - **Tags.** integers, grothendieck, formal-difference, exposition
 
-**Lemmas (2):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `FormalDiff/fd_to_Z/fd_equiv/refl/sym/trans/fd_equiv_iff_Z/fd_of_Z` | Definition/Lemma | формальные разности и их классы |
-| `fd_add/to_Z/fd_opp/fd_mul/to_Z/fd_sign_rule/add_comm/opp_involutive` | Definition/Lemma | ★ арифметика соответствует Z; правило знаков |
+| `FormalDiff/fd_to_Z/fd_equiv/refl/sym/trans/fd_equiv_iff_Z/fd_of_Z` | Record/Definition/Lemma | формальные разности и их классы |
+| `fd_to_of_Z` | Lemma |  |
+| `fd_add/to_Z/fd_opp/fd_mul/to_Z/fd_sign_rule/add_comm/opp_involutive` | Definition/Lemma/Corollary | ★ арифметика соответствует Z; правило знаков |
+| `fd_opp_to_Z` | Lemma |  |
+| `fd_zero` | Definition |  |
+| `fd_zero_to_Z` | Lemma |  |
+| `fd_add_zero_l` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -269,19 +324,44 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The Calkin-Wilf tree (left/right children, coprime nodes), an enumeration of Q+ that hits each positive rational exactly once in lowest terms, injectivity/surjectivity, the index_of_Q inverse, and the full Q bijection (interleaving positives/negatives/zero).
 - **Role.** Countability flagship (vein E counterpart). Provides Q_countable/Q_bijection. Self-contained.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qcanon, ZArith, PArith.Pnat, PeanoNat, Lia, List
 - **E/R/R.** _Elements:_ положительные рациональные QPos; узлы дерева Калкина-Вилфа. _Roles:_ счётность Q как ПРАВИЛО-биекция (дерево попадает в каждое q ровно раз). _Rules:_ cw_node coprime; enum_QPos сюръективно/инъективно; index_of_Q обратно. _P4:_ счётность Q аксиомо-свободно через ЯВНУЮ биекцию (дерево Калкина-Вилфа); счёт = правило-перечисление, каждое q — конечные данные (несократимая пара).
 - **Classical counterpart.** The countability of Q is classical; NEW is only the explicit Calkin-Wilf construction: a bijection nat <-> Q+ via the Calkin-Wilf tree (each positive rational appears exactly once in lowest terms), extended to all of Q, axiom-free.
 - **Tags.** countability, calkin-wilf, bijection, rationals, new-framing
 
-**Lemmas (4):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
-| `QPos/cw_left/right/root/cw_node/enum_QPos/index_of_QPos` | Definition | дерево Калкина-Вилфа и перечисление |
-| `cw_node_coprime/cw_left/right_injective/cw_node_injective/enum_injective` | Lemma | ★ узлы несократимы и инъективны |
-| `enum_surjective/Q_positive_countable/cw_node_path_roundtrip/index_of_QPos_enum` | Lemma | ★ перечисление сюръективно (каждое q+ ровно раз) |
-| `enum_Q/Q_countable/Q_bijection/index_of_Q/enum_Q_index_id/Qred_coprime` | Definition/Lemma | ★ полная биекция nat ↔ Q |
+| `QPos/cw_left/right/root/cw_node/enum_QPos/index_of_QPos` | Definition/Fixpoint | дерево Калкина-Вилфа и перечисление |
+| `qpos_to_Q` | Definition |  |
+| `qpos_eq_dec` | Definition |  |
+| `path_to_node_fuel` | Fixpoint |  |
+| `path_to_node` | Definition |  |
+| `gcd_cw_left` | Lemma |  |
+| `gcd_cw_right` | Lemma |  |
+| `cw_node_coprime/cw_left/right_injective/cw_node_injective/enum_injective` | Theorem/Definition/Lemma | ★ узлы несократимы и инъективны |
+| `enum_coprime` | Corollary |  |
+| `cw_left_injective` | Lemma |  |
+| `cw_left_right_disjoint` | Lemma |  |
+| `coprime_child_determinable` | Lemma |  |
+| `cw_node_pos` | Lemma |  |
+| `path_fuel_cw_node` | Lemma |  |
+| `path_cw_node_roundtrip` | Lemma |  |
+| `path_fuel_coprime_fuel_mono` | Lemma |  |
+| `enum_surjective/Q_positive_countable/cw_node_path_roundtrip/index_of_QPos_enum` | Theorem/Lemma | ★ перечисление сюръективно (каждое q+ ровно раз) |
+| `even_double` | Lemma |  |
+| `odd_double` | Lemma |  |
+| `enum_Q/Q_countable/Q_bijection/index_of_Q/enum_Q_index_id/Qred_coprime` | Definition/Theorem/Lemma | ★ полная биекция nat ↔ Q |
+| `enum_Q_hit_pos` | Lemma |  |
+| `enum_Q_hit_neg` | Lemma |  |
+| `enum_QPos_index` | Lemma |  |
+| `Qred_id_pos` | Lemma |  |
+| `Qred_id_neg` | Lemma |  |
+| `index_of_Q_enum_id` | Theorem |  |
+| `enum_Q_0` | Example |  |
+| `enum_Q_1` | Example |  |
+| `enum_Q_2` | Example |  |
 
 **Key lemmas (deep):**
 
@@ -297,9 +377,9 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Demo file (examples, 0 Qed)**
 
 - **Topic.** A demonstration file showcasing the framework; no proved theorems.
-- **Role.** Demonstration/exposition. 0 Qed.
+- **Role.** Demonstration/exposition. 0 Qed. Imports note (hand-written, moved from the imports field 2026-12-23): ToS (various).
 - **Counts.** Qed 0 / Admitted 0 / axioms 0
-- **Imports.** ToS (various)
+- **Imports.** Stdlib: Init.Nat, Lists.List; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: Expressions; ToS: Reduction; ToS: Typing_Expr; ToS: TypeChecker; ToS: Evaluator
 - **E/R/R.** _Elements:_ демонстрационные примеры. _Roles:_ демо как роль экспозиции. _Rules:_ иллюстрация фреймворка. _P4:_ только демонстрация; 0 теорем.
 - **Classical counterpart.** A demonstration/example file is exposition; NEW: nothing -- a demo file (0 Qed).
 - **Tags.** demo, exposition, infrastructure
@@ -325,18 +405,39 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** PiSystem with extensionality and application typing, SigmaElem with eta and pair injectivity, non-dependent Pi as a map, level preservation for Pi/Sigma projections, and respect for equivalence.
 - **Role.** Type-theory/systems (dependent types). Defines PiSystem/SigmaElem. Imports Core_ERR.
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia; ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism
 - **E/R/R.** _Elements:_ Pi-системы (зависимые функции); Sigma-элементы (зависимые пары). _Roles:_ Pi/Sigma как роли зависимых конструкций; уровень сохраняется. _Rules:_ pi_extensionality; sigma_eta/surjective pairing; level preservation. _P4:_ зависимые системы конечно-структурны; проекции сохраняют уровень — типовая дисциплина.
 - **Classical counterpart.** Pi (dependent function) and Sigma (dependent pair) types with eta/surjective-pairing and level preservation are standard dependent type theory; NEW is only the ToS framing: PiSystem/SigmaElem as systems with extensionality and level-preservation, P-graded.
 - **Tags.** dependent-types, pi-system, sigma, type-theory, methods
 
-**Lemmas (3):**
+**Lemmas (24):**
 
 | name | kind | role |
 |---|---|---|
-| `PiSystem/pi_eq/pi_app_well_typed/pi_extensionality/pi_compose/pi_const_preserves_level` | Definition/Lemma | ★ Pi-системы (экстенсиональность, уровень) |
+| `PiSystem/pi_eq/pi_app_well_typed/pi_extensionality/pi_compose/pi_const_preserves_level` | Record/Definition/Lemma | ★ Pi-системы (экстенсиональность, уровень) |
+| `pi_eq_refl` | Lemma |  |
+| `pi_eq_sym` | Lemma |  |
+| `pi_eq_trans` | Lemma |  |
+| `pi_funext_statement` | Definition |  |
+| `pi_extensionality_converse` | Lemma |  |
+| `const_fiber` | Definition |  |
+| `pi_id` | Definition |  |
+| `pi_id_action` | Lemma |  |
+| `pi_compose_action` | Lemma |  |
+| `sigma_fst_preserves_level` | Lemma |  |
+| `sigma_snd_preserves_level` | Lemma |  |
 | `SigmaElem/sigma_eq/sigma_eta/pair_injective/fst_snd_preserves_level/sigma_projections_roundtrip` | Definition/Lemma | ★ Sigma-элементы (eta, проекции) |
-| `fiber_equiv/pi_respects_equiv/sigma_respects_equiv/nat_pi_example/nat_sigma_example` | Lemma | уважение эквивалентности; примеры nat |
+| `sigma_eq_refl` | Lemma |  |
+| `sigma_eq_sym` | Lemma |  |
+| `sigma_eq_trans` | Lemma |  |
+| `sigma_fst_type` | Lemma |  |
+| `sigma_snd_type` | Lemma |  |
+| `pi_nondep_gives_map` | Lemma |  |
+| `map_gives_pi_nondep` | Lemma |  |
+| `fiber_equiv/pi_respects_equiv/sigma_respects_equiv/nat_pi_example/nat_sigma_example` | Definition/Lemma | уважение эквивалентности; примеры nat |
+| `fiber_equiv_inv` | Definition |  |
+| `nat_system_L2` | Definition |  |
+| `nat_pi_succ` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -354,19 +455,61 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Ternary expansions over Q, digit extraction, the ternary-flip diagonal differing structurally from each enumerated real, and uncountability -- the original digit approach later replaced by trisection intervals.
 - **Role.** Uncountability (digit form, deprecated path). Self-contained. Decision-log 2026-01-18: superseded by ShrinkingIntervals.
 - **Counts.** Qed 41 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Classical_Pred_Type, PeanoNat, Wf_nat, Lia, ZArith; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ троичные разложения над Q; цифры; диагональ ternary_flip. _Roles:_ несчётность через цифровую диагональ (исторический путь). _Rules:_ ternary_flip отличает диагональ от каждого E_n по цифре. _P4:_ несчётность через цифры; ЗАМЕНЁН трисекцией (ShrinkingIntervals) из-за нестабильности Qfloor над Q.
 - **Classical counterpart.** Cantor's diagonal on ternary digit expansions is classical; NEW: nothing -- a digit-based uncountability attempt SUPERSEDED by ShrinkingIntervals (the Qfloor digit instability over Q is why the interval/trisection form was adopted).
 - **Tags.** uncountability, diagonal, ternary, superseded, methods
 - **Notes.** Superseded by ShrinkingIntervals_ERR (trisection) per Decision Log 2026-01-18 (Qfloor digit instability over Q).
 
-**Lemmas (3):**
+**Lemmas (45):**
 
 | name | kind | role |
 |---|---|---|
-| `pow3/Qpow3/TernaryExp/digit_bounds/partial_sum/to_Q/tail_bound` | Definition/Lemma | троичные разложения и хвостовые оценки |
+| `pow3/Qpow3/TernaryExp/digit_bounds/partial_sum/to_Q/tail_bound` | Fixpoint/Definition/Record/Lemma | троичные разложения и хвостовые оценки |
+| `Qpow3_pos` | Lemma |  |
+| `Qpow3_nonzero` | Lemma |  |
+| `Qpow3_S` | Lemma |  |
+| `Qinv_pow3_pos` | Lemma |  |
+| `pow3_mono_strict` | Lemma |  |
+| `inv_pow3_mono` | Lemma |  |
+| `inv_pow3_step` | Lemma |  |
+| `three_over_pow3_S` | Lemma |  |
+| `Qminus_le_0` | Lemma |  |
+| `Qle_0_minus` | Lemma |  |
+| `digit_nonneg` | Lemma |  |
+| `partial_sum_0` | Lemma |  |
+| `partial_sum_S` | Lemma |  |
+| `partial_sum_nonneg` | Lemma |  |
+| `term_bound` | Lemma |  |
+| `partial_sum_mono` | Lemma |  |
+| `partial_sum_bound` | Lemma |  |
+| `partial_sum_in_unit` | Lemma |  |
+| `tail_bound_exact` | Lemma |  |
 | `Qfloor/extract_digit/ternary_flip/flip_valid/flip_differs/flip_diff_ge_1` | Definition/Lemma | ★ извлечение цифр и flip-диагональ |
-| `diagonal/diagonal_in_unit/diagonal_differs_structurally/diagonal_is_Cauchy/archimedean_pow3` | Definition/Lemma | ★ диагональ Cauchy, структурно отличается от E_n |
+| `extract_digit_range` | Lemma |  |
+| `ternary_flip_bounds` | Lemma |  |
+| `ternary_flip_diff_extreme` | Lemma |  |
+| `RealProcess` | Definition |  |
+| `is_Cauchy` | Definition |  |
+| `in_unit_interval` | Definition |  |
+| `equiv` | Definition |  |
+| `not_equiv` | Definition |  |
+| `Enumeration` | Definition |  |
+| `valid_enumeration` | Definition |  |
+| `diagonal_digit` | Definition |  |
+| `diagonal_digit_valid` | Lemma |  |
+| `diagonal_exp` | Definition |  |
+| `diagonal/diagonal_in_unit/diagonal_differs_structurally/diagonal_is_Cauchy/archimedean_pow3` | Definition/Theorem | ★ диагональ Cauchy, структурно отличается от E_n |
+| `diagonal_diff_ge_1` | Theorem |  |
+| `pow3_ge_Sn` | Lemma |  |
+| `pow3_ge_n` | Lemma |  |
+| `positive_nat_Z` | Lemma |  |
+| `pow3_exceeds_pos` | Lemma |  |
+| `pow3_unbounded` | Lemma |  |
+| `precision_buffer` | Definition |  |
+| `digit_contribution_diff` | Lemma |  |
+| `diagonal_structural_core` | Theorem |  |
+| `digit_contribution_core` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -384,18 +527,29 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** has_derivative and continuous_at, differentiation rules (const/id/scale/neg/sum/product/power), differentiability implies continuity, derivative uniqueness, the first-derivative test, and the gradient-step connection.
 - **Role.** Calculus chain (differentiation). Self-contained.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: SeriesConvergence; ToS: GradientDescent; ToS: stdlib.Topology
 - **E/R/R.** _Elements:_ функции Q→Q и производные has_derivative. _Roles:_ производная как роль локальной линеаризации; first-derivative test. _Rules:_ правила дифференцирования; diff ⟹ continuous; local_min ⟹ deriv=0. _P4:_ производная определена эпсилон-конструктивно над Q (Element); локальный минимум ⟹ нулевая производная (основа GradientDescent).
 - **Classical counterpart.** The derivative, differentiation rules (constant/identity/scale/sum/product/power), differentiability implies continuity, and the first-derivative test (local min => zero derivative) are classical; NEW is only the constructive Q form (has_derivative with explicit bounds).
 - **Tags.** differentiation, calculus, first-derivative-test, methods
 
-**Lemmas (3):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
 | `has_derivative/continuous_at/local_min/deriv_const/id/scale/neg/sum/sub` | Definition/Lemma | производная и базовые правила |
+| `has_derivative_ext` | Lemma |  |
+| `has_derivative_eq` | Lemma |  |
 | `deriv_implies_continuous/deriv_square/product/power_succ/deriv_unique/affine` | Lemma | ★ дифференцируемость ⟹ непрерывность; правила произведения/степени |
+| `continuous_bounded_near` | Lemma |  |
 | `local_min_zero_deriv/quadratic_loss_derivative/gradient_step_uses_derivative` | Lemma | ★ first-derivative test; связь с градиентным шагом |
+| `topo_continuous_implies_punctured` | Lemma |  |
+| `rep_fn` | Definition |  |
+| `rep_fn_shift` | Lemma |  |
+| `rep_fn_has_derivative` | Lemma |  |
+| `rep_fn_punctured_continuous` | Lemma |  |
+| `rep_fn_not_topo_continuous` | Lemma |  |
+| `derivative_does_not_give_topo_continuity` | Theorem |  |
+| `deriv_implies_topo_continuous` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -413,17 +567,69 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The E/R/R element/role/rule/status tags (decidable), the D1-D6 domain output records, gates and verdicts, the ASK and REFLECT outputs, the pipeline execution record, and well-formedness predicates.
 - **Role.** Reasoning-architecture pipeline schema (data types). Self-contained. Underlies DomainValidation.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib
+- **Imports.** Stdlib: Init.Nat, Lists.List, Bool.Bool
 - **E/R/R.** _Elements:_ типы данных конвейера рассуждения (D1-D6, gates, ASK/REFLECT). _Roles:_ схема конвейера как роль; теги E/R/R разрешимы. _Rules:_ записи D1-D6; gate_well_formed; pipeline_well_formed. _P4:_ схема конвейера рассуждения конечно-структурна (Element); теги E/R/R разрешимы.
 - **Classical counterpart.** Data types for a structured reasoning pipeline (domains D1-D6, gates, ASK/REFLECT outputs, decidable tags) are domain modelling; NEW is only the ToS reasoning-pipeline schema (the D1-D6 + gates + ASK/REFLECT record types), 0 axioms.
 - **Tags.** reasoning-pipeline, domain-types, schema, well-formedness, new-framing
 
-**Lemmas (2):**
+**Lemmas (54):**
 
 | name | kind | role |
 |---|---|---|
+| `ElemLevel` | Inductive |  |
 | `ERR_Element/Role/Rule/Status/D1..D6_Output/GateVerdict/ASK/REFLECT records` | Definition | типы данных конвейера D1-D6 |
-| `elemlevel_eq_dec/roletag_eq_dec/.../gate_well_formed/reflect_well_formed/pipeline_well_formed` | Lemma | ★ разрешимое равенство тегов; well-formedness конвейера |
+| `RoleTag` | Inductive |  |
+| `RuleSource` | Inductive |  |
+| `ERR_Dependency` | Record |  |
+| `StatusTag` | Inductive |  |
+| `D6_ASK_Output` | Record |  |
+| `CertaintyDegree` | Inductive |  |
+| `QuickGate` | Record |  |
+| `ERR_ChainCheck` | Record |  |
+| `DomainQuality` | Record |  |
+| `ReturnType` | Inductive |  |
+| `ReturnAssessment` | Record |  |
+| `BoundaryAudit` | Record |  |
+| `D6_REFLECT_Full` | Record |  |
+| `ConspectusEntry` | Record |  |
+| `TeamLeadState` | Record |  |
+| `PipelineExecution` | Record |  |
+| `elemlevel_eq_dec/roletag_eq_dec/.../gate_well_formed/reflect_well_formed/pipeline_well_formed` | Lemma/Definition | ★ разрешимое равенство тегов; well-formedness конвейера |
+| `rulesource_eq_dec` | Lemma |  |
+| `statustag_eq_dec` | Lemma |  |
+| `certaintydegree_eq_dec` | Lemma |  |
+| `gateverdict_eq_dec` | Lemma |  |
+| `returntype_eq_dec` | Lemma |  |
+| `count_nonzero` | Definition |  |
+| `reflect_class_ii_count` | Definition |  |
+| `extract_d1` | Definition |  |
+| `extract_d2` | Definition |  |
+| `extract_d3` | Definition |  |
+| `extract_d4` | Definition |  |
+| `gate_at_position` | Definition |  |
+| `ask_erfragte_specified` | Definition |  |
+| `ask_composition_valid` | Definition |  |
+| `pipeline_consistent` | Definition |  |
+| `forallb_In` | Lemma |  |
+| `ask_has_erfragte` | Lemma |  |
+| `ask_composition_sound` | Lemma |  |
+| `consistent_d5_has_d1` | Lemma |  |
+| `consistent_d5_has_d2` | Lemma |  |
+| `consistent_d5_has_d3` | Lemma |  |
+| `consistent_d5_has_d4` | Lemma |  |
+| `gate_pass_requires_all` | Lemma |  |
+| `gate_iterate_has_feedback` | Lemma |  |
+| `reflect_has_class_i` | Lemma |  |
+| `reflect_has_class_ii` | Lemma |  |
+| `reflect_return_valid` | Lemma |  |
+| `reflect_limitations_specific` | Lemma |  |
+| `reflect_confidence_has_reason` | Lemma |  |
+| `reflect_expanding_is_paradigm_shift` | Lemma |  |
+| `pipeline_has_ask` | Lemma |  |
+| `pipeline_has_all_gates` | Lemma |  |
+| `pipeline_has_reflect` | Lemma |  |
+| `pipeline_control_points` | Lemma |  |
+| `pipeline_complete` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -441,18 +647,40 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Boolean validators for D1-D6, the cumulative implications (D2=>D1, ..., D5=>D4), gate passing, ASK/REFLECT validation, pipeline implies ASK/gates/REFLECT, and lemmas catching empty elements / no challenge / no chain.
 - **Role.** Reasoning-architecture pipeline validation. Imports DomainTypes. Self-contained.
 - **Counts.** Qed 32 / Admitted 0 / axioms 0
-- **Imports.** ToS DomainTypes
+- **Imports.** Stdlib: Init.Nat, Lists.List, Bool.Bool; ToS: DomainTypes
 - **E/R/R.** _Elements:_ валидаторы D1-D6; gates; цепь. _Roles:_ валидация как роль (каждый этап требует предыдущего); ловля ошибок. _Rules:_ validate_d2_implies_d1...d5_implies_d4; pipeline_implies_ask/gates/reflect. _P4:_ валидация конвейера КУМУЛЯТИВНА и разрешима (Element): каждый этап требует предыдущего; ошибки (пустые элементы/нет цепи) ловятся.
 - **Classical counterpart.** Validating a staged pipeline (each stage requires the previous; gates; catches missing fields) is domain logic; NEW is only the ToS reasoning-pipeline validation: D2 requires D1, ..., D6 requires D5, gates, and the cumulative pipeline validity, with caught-error lemmas.
 - **Tags.** reasoning-pipeline, validation, cumulative, new-framing
 
-**Lemmas (3):**
+**Lemmas (25):**
 
 | name | kind | role |
 |---|---|---|
+| `reaches` | Fixpoint |  |
+| `is_acyclic_bool` | Definition |  |
+| `err_well_formed_bool` | Definition |  |
 | `validate_d1..d5_bool/gate/ask/reflect/pipeline_bool` | Definition | булевы валидаторы этапов |
+| `andb_false_right` | Lemma |  |
+| `validate_d1_has_elements` | Lemma |  |
+| `validate_d1_has_challenge` | Lemma |  |
+| `validate_d1_acyclic` | Lemma |  |
 | `validate_d2_implies_d1/d3_implies_d2/d4_implies_d3/d5_implies_d4/gate_pass_all_four/validation_cumulative` | Lemma | ★ кумулятивная валидация (этап требует предыдущего) |
+| `validate_d2_equivocation` | Lemma |  |
+| `validate_d3_objectivity` | Lemma |  |
+| `validate_d3_has_criteria` | Lemma |  |
+| `validate_d4_has_comparisons` | Lemma |  |
+| `validate_d5_has_chain` | Lemma |  |
+| `validate_d5_direction` | Lemma |  |
+| `ask_erfragte_valid` | Lemma |  |
+| `ask_has_sub_questions` | Lemma |  |
+| `reflect_class_i_valid` | Lemma |  |
+| `reflect_class_ii_valid` | Lemma |  |
+| `reflect_err_chain_valid` | Lemma |  |
+| `reflect_limitations_valid` | Lemma |  |
 | `pipeline_implies_ask/gates/reflect/controls/catches_empty_elements/no_challenge/no_chain` | Lemma | ★ конвейер ⟹ ASK/gates/REFLECT; ловля ошибок |
+| `catches_no_equivocation` | Lemma |  |
+| `catches_no_objectivity` | Lemma |  |
+| `catches_no_erfragte` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -470,19 +698,28 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** A relevance annotation (runtime/compile), the default E/R/R relevance (elements/rules runtime, roles compile-only), erase, erasure preserving runtime and removing compile-only, idempotence, and a length bound.
 - **Role.** Type-theory (erasure/extraction). Imports Core_ERR.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia, Bool.Bool; ToS: TheoryOfSystems_Core_ERR; ToS: Roles
 - **E/R/R.** _Elements:_ аннотированные компоненты; релевантность (runtime/compile). _Roles:_ ★ Элементы/Правила = runtime, Роли = compile-only (E/R/R erasure). _Rules:_ erase удаляет compile-only, сохраняет runtime; идемпотентна. _P4:_ стирание сохраняет поведение (runtime), убирает только compile-only Роли — E/R/R-релевантность как дисциплина извлечения.
 - **Classical counterpart.** Erasure of compile-time-only (irrelevant) annotations preserving runtime behaviour, idempotent, is standard in dependently-typed/irrelevance settings; NEW is only the E/R/R relevance assignment: Elements/Rules are runtime, Roles compile-only, erasure preserves runtime.
 - **Tags.** erasure, relevance, ERR, extraction, new-framing
 - **Notes.** PowerShell flagged Adm=1 but it is a comment mention; actual Admitted = 0.
 
-**Lemmas (3):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
-| `Relevance/relevance_dec/AnnotatedComponent/default_relevance/is_runtime/erase` | Definition | релевантность и стирание |
+| `Relevance/relevance_dec/AnnotatedComponent/default_relevance/is_runtime/erase` | Inductive/Lemma/Record/Definition | релевантность и стирание |
+| `relevance_eqb` | Definition |  |
+| `annotated_component_dec` | Lemma |  |
+| `erase_empty` | Lemma |  |
+| `erase_singleton_runtime` | Lemma |  |
+| `erase_singleton_compile` | Lemma |  |
+| `is_runtime_iff` | Lemma |  |
 | `elements_always_runtime/roles_always_compile/rules_always_runtime/erasure_preserves_runtime` | Lemma | ★ E/R/R-релевантность: Роли стираемы, Элементы/Правила — нет |
 | `erasure_removes_compile_only/idempotent/runtime_subset_of_full/default_role_erased` | Lemma | стирание идемпотентно, убирает Роли |
+| `erasure_preserves_length_bound` | Lemma |  |
+| `annotate_default` | Definition |  |
+| `default_element_survives` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -500,18 +737,25 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Elements as objects, morphisms as structure-preserving, P3_eq implies iso but iso does NOT imply P3, the faithful ElementsFunctor preserving/reflecting iso, the categorical P3-separation, and the err decomposition.
 - **Role.** Category-of-systems core (P3 categorical separation). Imports Core_ERR/SystemCategory.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR, SystemCategory
+- **Imports.** ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism; ToS: UniversePolymorphism; ToS: Roles; ToS: IntensionalIdentity; ToS: stdlib.Category; ToS: stdlib.Functor; ToS: SystemCategory; ToS: LevelFunctors
 - **E/R/R.** _Elements:_ элементы как объекты; морфизмы, сохраняющие структуру. _Roles:_ ElementsFunctor как роль-вложение; P3-сепарация категориально. _Rules:_ P3_eq ⟹ iso, но iso ⇏ P3 (P3 строго сильнее). _P4:_ P3 строго сильнее изоморфизма — категориальное выражение интенсиональности: одинаковая структура (iso) не делает системы P3-равными.
 - **Classical counterpart.** The category of elements / a faithful forgetful functor and iso-implies-equal-up-to-iso are standard category theory; NEW is only the P3 separation as a categorical statement: iso does NOT imply P3-equality (the Elements functor is faithful but P3 is strictly stronger than iso).
 - **Tags.** category, P3, elements-functor, separation, new-framing
 
-**Lemmas (3):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
-| `elements_are_objects/morphisms_are_structure_preserving/P3_eq_implies_iso/iso_implies_predicate_equiv/P3_strictly_stronger_than_iso` | Lemma | ★ P3 строго сильнее изоморфизма |
-| `ElementsFunctor/_obj/_mor/_faithful/_preserves_iso/iso_not_implies_P3/P3_separation_categorical` | Definition/Lemma | ★ верный Elements-функтор; категориальная P3-сепарация |
-| `embed_preserves_criterion*/embed_preserves_iso_categorical/reflects_iso/preserves_initial/err_decomposition` | Lemma | вложение сохраняет/отражает критерий и изо; E/R/R-декомпозиция |
+| `elements_are_objects/morphisms_are_structure_preserving/P3_eq_implies_iso/iso_implies_predicate_equiv/P3_strictly_stronger_than_iso` | Lemma/Theorem | ★ P3 строго сильнее изоморфизма |
+| `ElementsFunctor/_obj/_mor/_faithful/_preserves_iso/iso_not_implies_P3/P3_separation_categorical` | Definition/Lemma/Theorem | ★ верный Elements-функтор; категориальная P3-сепарация |
+| `iso_preserves_criterion_domain` | Theorem |  |
+| `P3_eq_implies_criterion_eq` | Lemma |  |
+| `criterion_diff_implies_not_P3` | Lemma |  |
+| `embed_preserves_criterion*/embed_preserves_iso_categorical/reflects_iso/preserves_initial/err_decomposition` | Lemma/Theorem | вложение сохраняет/отражает критерий и изо; E/R/R-декомпозиция |
+| `well_formed_iso_invariant` | Theorem |  |
+| `morphism_respects_predicate` | Theorem |  |
+| `position_bound_not_iso_invariant` | Theorem |  |
+| `iso_gives_element_bijection` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -529,18 +773,27 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** safe_eval (typecheck then eval), result classification (value/partial/error), soundness, safety, determinism, the verified_pipeline (typecheck => preservation + progress), and the annotated safe_eval_ann.
 - **Role.** Type-theory (verified evaluation pipeline). Combines TypeChecker + Reduction. Imports both. June 2026 wave-4 tail: safe_eval_terminates -> None-or-Some dichotomy; verified_pipeline_terminates -> valuehood decidability (both were vacuous exists r, _ = r).
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** ToS TypeChecker, Reduction
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, Lists.List; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: Expressions; ToS: Reduction; ToS: Typing_Expr; ToS: SubjectReduction; ToS: Progress; ToS: TypeSafety; ToS: TypeChecker
 - **E/R/R.** _Elements:_ safe_eval (проверка+вычисление); классификация результата. _Roles:_ верифицированный конвейер как роль (проверка ⟹ безопасное вычисление). _Rules:_ safe_eval_sound/safe; verified_pipeline; classify (value/partial/error). _P4:_ проверка типа ⟹ безопасное финитное вычисление (Element): verified_pipeline даёт preservation+progress end-to-end.
 - **Classical counterpart.** A safe evaluator that type-checks then evaluates, sound and progress-respecting, is the standard 'verified pipeline'; NEW: nothing -- safe_eval combining the ToS checker and fuel evaluator with end-to-end soundness.
 - **Tags.** evaluator, verified-pipeline, safe-eval, type-theory, methods
 
-**Lemmas (3):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
-| `safe_eval/typecheck_and_eval/classify_eval/safe_eval_sound/safe/terminates/deterministic` | Definition/Lemma | ★ безопасный вычислитель (sound, финитен) |
-| `verified_pipeline/terminates/deterministic/typecheck_implies_progress/type_safety` | Lemma | ★ верифицированный конвейер (проверка ⟹ progress+preservation) |
-| `safe_eval_ann/sound/safe/multi_step_type_preservation` | Lemma | аннотированный safe_eval |
+| `safe_eval/typecheck_and_eval/classify_eval/safe_eval_sound/safe/terminates/deterministic` | Definition/Theorem | ★ безопасный вычислитель (sound, финитен) |
+| `EvalResult` | Inductive |  |
+| `typecheck_and_eval_sound` | Theorem |  |
+| `classify_value_correct` | Theorem |  |
+| `classify_partial_correct` | Theorem |  |
+| `classify_error_correct` | Theorem |  |
+| `classify_deterministic` | Theorem |  |
+| `verified_pipeline/terminates/deterministic/typecheck_implies_progress/type_safety` | Theorem | ★ верифицированный конвейер (проверка ⟹ progress+preservation) |
+| `typecheck_eval_progress` | Theorem |  |
+| `safe_eval_ann/sound/safe/multi_step_type_preservation` | Definition/Theorem | аннотированный safe_eval |
+| `typecheck_ann_eval_sound` | Theorem |  |
+| `eval_value_fixed` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -558,19 +811,59 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Grid maximization by max-of-values (max_list/argmax_on_grid), the sup process, and EVT_complete -- the value-based approach later replaced by index-based argmax to avoid Qeq.
 - **Role.** EVT (value-based, deprecated path). Decision-log 2026-01-18: superseded by EVT_idx. Self-contained.
 - **Counts.** Qed 36 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; CauchyReal
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lia, ZArith, PeanoNat, PArith.Pnat, List; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ сетка; максимум по ЗНАЧЕНИЮ (Q). _Roles:_ argmax по значению как роль (исторический путь). _Rules:_ max_list/argmax_on_grid; sup_process. _P4:_ EVT по значению; ЗАМЕНЁН argmax-by-index из-за Qeq-vs-Leibniz (== не рефлексивно для выбора).
 - **Classical counterpart.** The extreme value theorem approximated on a grid is classical; NEW: nothing -- a value-based argmax version SUPERSEDED by EVT_idx (the Qeq-vs-Leibniz obstruction is why argmax-by-index was adopted).
 - **Tags.** EVT, argmax-by-value, superseded, methods
 - **Notes.** Superseded by EVT_idx (argmax-by-index) per Decision Log 2026-01-18 (Qeq vs Leibniz).
 
-**Lemmas (3):**
+**Lemmas (43):**
 
 | name | kind | role |
 |---|---|---|
-| `grid_point/grid_list/argmax_list/argmax_on_grid/max_list/max_on_grid/sup_process` | Definition | сетка и argmax по значению |
+| `ContinuousFunction` | Definition |  |
+| `RealProcess` | Definition |  |
+| `is_Cauchy` | Definition |  |
+| `uniformly_continuous_on` | Definition |  |
+| `grid_point/grid_list/argmax_list/argmax_on_grid/max_list/max_on_grid/sup_process` | Definition/Fixpoint | сетка и argmax по значению |
+| `grid_list_aux` | Fixpoint |  |
+| `argmax_process` | Definition |  |
+| `grid_point_0` | Lemma |  |
+| `grid_point_n` | Lemma |  |
+| `grid_point_in_interval` | Lemma |  |
+| `grid_spacing_alt` | Lemma |  |
+| `grid_spacing` | Lemma |  |
+| `grid_point_in_aux` | Lemma |  |
+| `grid_point_in_list` | Lemma |  |
+| `argmax_in_list` | Lemma |  |
 | `argmax_is_max/max_list_attained/attained_classical/max_on_grid_attained/f_bounded_by_grid_max` | Lemma | ★ максимум сетки достигается (по значению) |
-| `sup_process_is_Cauchy/EVT_complete` | Lemma/Theorem | ★ EVT по значению (sup Cauchy) |
+| `max_list_elem_le` | Lemma |  |
+| `max_list_le_bound` | Lemma |  |
+| `f_argmax_eq_max_list` | Lemma |  |
+| `grid_list_aux_in_interval` | Lemma |  |
+| `grid_list_in_interval` | Lemma |  |
+| `argmax_in_interval` | Lemma |  |
+| `grid_point_n_is_b` | Lemma |  |
+| `grid_point_mono` | Lemma |  |
+| `x_between_aux` | Lemma |  |
+| `x_between_grid_points` | Lemma |  |
+| `near_grid_point` | Lemma |  |
+| `pow2` | Fixpoint |  |
+| `Qpow2` | Definition |  |
+| `pow2_unbounded` | Lemma |  |
+| `Archimedean_nat` | Theorem |  |
+| `Qlt_minus_pos` | Lemma |  |
+| `max_list_upper` | Lemma |  |
+| `max_list_in_or_default` | Lemma |  |
+| `max_list_in_when_default_in` | Lemma |  |
+| `max_list_ge_default` | Lemma |  |
+| `grid_value_le_max` | Lemma |  |
+| `Qdiv_le_compat_l` | Lemma |  |
+| `Qabs_small_eq_zero` | Lemma |  |
+| `uc_implies_proper` | Lemma |  |
+| `sup_process_is_Cauchy/EVT_complete` | Theorem | ★ EVT по значению (sup Cauchy) |
+| `process_le` | Definition |  |
+| `apply_f` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -588,21 +881,41 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** A grid over [a,b], find_max_idx (argmax by nat index, not Q value), proven to maximize and within bound, the sup process Cauchy, x_between_grid_points (the grid cell is found by computation), and EVT_strong_process -- the grid maximizer as a process.
 - **Role.** Vein B FLAGSHIP (argmax-by-index, 0-axiom core). Defines grid_point/argmax_idx. The Qeq-vs-Leibniz avoidance. The whole chain is axiom-free since November 2026.
 - **Counts.** Qed 43 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; CauchyReal
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lia, ZArith, PeanoNat, List; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ сетка grid_point над [a,b]; индексы (nat) максимума. _Roles:_ argmax-по-ИНДЕКСУ как роль селекции (позиция, не значение); sup как процесс. _Rules:_ find_max_idx ищет ПОЗИЦИЮ max (nat) ⟹ выбор по Leibniz-reflexivity, минуя Qeq. _P4:_ ★ выбор максимума ДЕТЕРМИНИРОВАН по индексу (nat), не по значению (Q): «ищи позицию, не значение» обходит Qeq-vs-Leibniz препятствие — селекция правилом без AC (вена B); клетку сетки находит вычисление, вся цепочка без аксиом.
 - **Classical counterpart.** The extreme value theorem (a continuous function on a compact attains its max) is classical and over Q must be approximated; NEW is the argmax-BY-INDEX device: seek the POSITION of the grid-max (a nat) not its value (a Q), so the max is selected by Leibniz-equality reflexivity, dodging the Qeq-vs-Leibniz obstruction -- a deterministic no-AC selection (vein B).
 - **Tags.** EVT, argmax-by-index, vein-B, deterministic, qeq-avoidance, flagship
 
-**Lemmas (7):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
-| `grid_point/grid_list/uniformly_continuous_on/find_max_idx_acc/argmax_idx/max_on_grid/sup_process` | Definition | ★ сетка и argmax по индексу |
-| `find_max_idx_acc_invariant/bound/argmax_idx_bound/maximizes/max_on_grid_attained/grid_value_le_max` | Lemma | ★ argmax-индекс достигает максимума сетки |
-| `grid_point_in_interval/n_is_b/pow2_unbounded/Archimedean_nat/sup_process_is_Cauchy/argmax_process/max_is_f_of_argmax` | Lemma | сетка в интервале; sup-процесс Cauchy |
+| `ContinuousFunction` | Definition |  |
+| `RealProcess` | Definition |  |
+| `is_Cauchy` | Definition |  |
+| `grid_point/grid_list/uniformly_continuous_on/find_max_idx_acc/argmax_idx/max_on_grid/sup_process` | Definition/Fixpoint | ★ сетка и argmax по индексу |
+| `grid_list_aux` | Fixpoint |  |
+| `is_max_in_prefix` | Definition |  |
+| `find_max_idx_acc_invariant/bound/argmax_idx_bound/maximizes/max_on_grid_attained/grid_value_le_max` | Lemma/Theorem | ★ argmax-индекс достигает максимума сетки |
+| `grid_point_0` | Lemma |  |
+| `grid_point_in_interval/n_is_b/pow2_unbounded/Archimedean_nat/sup_process_is_Cauchy/argmax_process/max_is_f_of_argmax` | Lemma/Theorem/Definition | сетка в интервале; sup-процесс Cauchy |
+| `grid_point_in_aux` | Lemma |  |
+| `grid_point_in_list` | Lemma |  |
+| `grid_list_aux_in_interval` | Lemma |  |
+| `grid_list_in_interval` | Lemma |  |
+| `pow2` | Fixpoint |  |
+| `grid_spacing_alt` | Lemma |  |
+| `grid_spacing` | Lemma |  |
+| `x_between_aux` | Lemma |  |
+| `argmax_on_grid` | Definition |  |
+| `argmax_in_interval` | Lemma |  |
+| `EVT_idx_majorant` | Theorem |  |
 | `x_between_grid_points/near_grid_point/EVT_strong_process` | Lemma/Theorem | ★ EVT как процесс (без аксиом) |
-| `find_max_idx_acc_first/argmax_idx_first/argmax_idx_is_first_max/argmax_idx_const` | Lemma/Theorem | позиция максимума — первая из наибольших: до неё значения строго меньше; при равных значениях возвращается позиция 0 |
-| `grid_list_aux_length/grid_list_aux_nth/grid_list_length/grid_list_nth/argmax_idx_grid_bound/argmax_on_grid_is_grid_point/argmax_on_grid_first/argmax_on_grid_const` | Lemma/Theorem | сетка хранится от a к b: позиция k списка — узел k; максимум на сетке берётся в первом от a узле с наибольшим значением |
+| `Qdiv_le_compat_l` | Lemma |  |
+| `f_bounded_by_grid_max` | Lemma |  |
+| `Qlt_minus_pos` | Lemma |  |
+| `find_max_idx_acc_first/argmax_idx_first/argmax_idx_is_first_max/argmax_idx_const` | Lemma/Theorem/Corollary | позиция максимума — первая из наибольших: до неё значения строго меньше; при равных значениях возвращается позиция 0 |
+| `grid_list_aux_length/grid_list_aux_nth/grid_list_length/grid_list_nth/argmax_idx_grid_bound/argmax_on_grid_is_grid_point/argmax_on_grid_first/argmax_on_grid_const` | Lemma/Theorem/Corollary | сетка хранится от a к b: позиция k списка — узел k; максимум на сетке берётся в первом от a узле с наибольшим значением |
 | `argmax_first_of_equal/argmax_first_of_two_peaks/argmax_first_of_plateau` | Example | три вычисленных случая: равные значения, два разнесённых пика, плато |
 
 **Key lemmas (deep):**
@@ -622,18 +935,33 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The Expr syntax (var/lam/app/pair/fst/snd/const/system/elem/observe/resolve), is_value, an expr_size with subterm-smaller lemmas, shift and subst, decidable equality, and size-based induction.
 - **Role.** Type-theory core (the language's syntax). Defines Expr/step prerequisites. Self-contained. June 2026 wave-4 tail: expr_finite was the vacuous exists n, expr_size e = n -> successor form expr_size e = S n (via expr_size_positive).
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
-- **Imports.** Stdlib
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, micromega.Lia, Lists.List; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism
 - **E/R/R.** _Elements:_ выражения Expr (var/lam/app/pair/system/elem/observe). _Roles:_ значения is_value; размер как фундированная мера. _Rules:_ shift/subst; expr_size; subterm strictly smaller. _P4:_ термы конечны (expr_finite); размер фундирован ⟹ индукция по подтермам; синтаксис ToS-языка.
 - **Classical counterpart.** A lambda-calculus-style expression syntax with values, a size measure, shift/subst and decidable equality is standard PL metatheory; NEW: nothing -- the ToS language term syntax (with system/elem/observe/resolve) and well-founded subterm-size.
 - **Tags.** syntax, expressions, type-theory, well-founded, methods
 
-**Lemmas (3):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
-| `Expr/is_value/expr_size/shift/subst/expr_eq_dec/is_value_dec` | Inductive/Definition/Lemma | синтаксис, значения, shift/subst |
+| `Var` | Definition |  |
+| `Expr/is_value/expr_size/shift/subst/expr_eq_dec/is_value_dec` | Inductive/Fixpoint/Lemma | синтаксис, значения, shift/subst |
+| `value_not_var` | Lemma |  |
+| `value_not_app` | Lemma |  |
+| `value_not_fst` | Lemma |  |
+| `value_not_snd` | Lemma |  |
+| `value_not_elem` | Lemma |  |
+| `value_not_observe` | Lemma |  |
+| `expr_size_positive` | Lemma |  |
 | `app_fun_smaller/arg_smaller/lam_body_smaller/pair_fst_smaller/resolve_subterm_smaller` | Lemma | ★ подтермы строго меньше (фундированность) |
+| `pair_snd_smaller` | Lemma |  |
+| `fst_subterm_smaller` | Lemma |  |
+| `snd_subterm_smaller` | Lemma |  |
+| `elem_subterm_smaller` | Lemma |  |
 | `subst_const/system/pair/app/expr_finite/induction_size/lam_is_value/system_is_value` | Lemma | подстановка; индукция по размеру |
+| `value_const_inv` | Lemma |  |
+| `shift_zero_var` | Lemma |  |
+| `shift_preserves_size` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -651,7 +979,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Coq extraction directives configuring OCaml output for the ToS language / certified gap modules. No theorems.
 - **Role.** Build/extraction configuration. 0 Qed.
 - **Counts.** Qed 0 / Admitted 0 / axioms 0
-- **Imports.** Stdlib Extraction
+- **Imports.** Stdlib: Init.Nat, List, PeanoNat, QArith, Qabs, ExtrOcamlBasic, ExtrOcamlNatInt, ExtrOcamlZInt; ToS: TheoryOfSystems_Core_ERR; ToS: Roles; ToS: IntensionalIdentity; ToS: ProcessGeneral
 - **E/R/R.** _Elements:_ директивы извлечения. _Roles:_ конфигурация извлечения как роль инфраструктуры. _Rules:_ Extraction Language OCaml; inline-директивы. _P4:_ только конфигурация извлечения; 0 теорем (инфраструктура).
 - **Classical counterpart.** Coq extraction directives (Extraction Language / inline directives) producing OCaml are routine tooling; NEW: nothing -- extraction configuration only (0 Qed).
 - **Tags.** extraction, build, infrastructure
@@ -677,18 +1005,26 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** is_contraction (rate 0<r<1), iterates staying in interval, the iterate difference geometric bound, iterates Cauchy (Banach), approximate/unique fixed point, fixed-point independence of start, and composition of contractions.
 - **Role.** Convergence HUB (vein C). iterate_is_cauchy used by ReasoningConvergence/Regulus. Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence; ToS: SeriesConvergence
 - **E/R/R.** _Elements:_ сжимающее отображение (rate 0<r<1); итераты. _Roles:_ неподвижная точка как role-limit процесса итераций; сжатие как роль. _Rules:_ \|f(x)−f(y)\|≤r\|x−y\|; итераты Cauchy с геом. скоростью; точка единственна. _P4:_ неподвижная точка = ПРЕДЕЛ процесса итераций (role-limit); каждая итерация актуальна (Element); скорость явная (геометрическая) — вена C, движок сходимости.
 - **Classical counterpart.** The Banach fixed-point theorem (a contraction has a unique fixed point, geometric convergence) is classical; NEW is only the constructive Q form: contraction iterates are Cauchy with an explicit geometric rate, unique fixed point, composition of contractions -- the convergence hub.
 - **Tags.** banach, fixed-point, contraction, convergence, vein-C, hub
 
-**Lemmas (3):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
-| `is_contraction/iterate/iterate_in_interval/iterate_contraction/step_shrink` | Definition/Lemma | сжатие и его итераты |
-| `iterate_diff_bound/iterate_is_cauchy/banach_fixed_point/approximate_fixed_point` | Lemma | ★ итераты Cauchy (Банах), неподвижная точка |
+| `Qmult_le_compat_l` | Lemma |  |
+| `is_contraction/iterate/iterate_in_interval/iterate_contraction/step_shrink` | Definition/Fixpoint/Lemma | сжатие и его итераты |
+| `iterate_shift` | Lemma |  |
+| `qpow_le_mono` | Lemma |  |
+| `Qabs_0` | Lemma |  |
+| `iterate_diff_bound/iterate_is_cauchy/banach_fixed_point/approximate_fixed_point` | Lemma/Definition | ★ итераты Cauchy (Банах), неподвижная точка |
+| `Qabs_minus_sym` | Lemma |  |
 | `contraction_unique_fixed/fixed_point_independent/contraction_limit_in_interval/contraction_compose/iterate_is_contraction/geometric_ps_recurrence` | Lemma | ★ единственность, независимость от старта, композиция |
+| `iterate_add` | Lemma |  |
+| `contraction_monotone_iterate` | Lemma |  |
+| `perturbed_iterate_bound` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -707,17 +1043,22 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** System formation with a P1 check and an L4 role principle, Pi/Sigma formation, application/pairing/projection rules, P4 observe (no collect), layer formation/projection, the L5 resolve rule, weakening and substitution typing.
 - **Role.** Type-theory (formation rules). Imports Core_ERR.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: IntensionalIdentity; ToS: Judgments; ToS: DependentSystems; ToS: L5Resolution; ToS: InfoLayer; ToS: CoinductiveSystems
 - **E/R/R.** _Elements:_ правила формации конструкторов (Pi/Sigma/layer). _Roles:_ формация как роль построения типов; связана с P1/P4. _Rules:_ sys_form с p1_check; pi/sigma_form; p4_observe/no_collect; l5_res_rule. _P4:_ ★ формация уважает P1 (нет самочленства) и P4 (observe, НЕ collect — нельзя собрать в завершённый объект); L5-резолв как правило.
 - **Classical counterpart.** Formation rules for type constructors (Pi/Sigma/application/projection), weakening and substitution typing are standard; NEW: nothing -- the ToS formation rules tying constructor formation to P1/P4 and the L5 resolve rule.
 - **Tags.** formation, P1, P4, type-theory, new-framing
 
-**Lemmas (2):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `sys_form/p1_check/l4_role_principle/pi_form/sigma_form/pi_app_rule/sigma_pair_rule` | Definition/Lemma | ★ правила формации (Pi/Sigma) с p1_check |
+| `sys_form/p1_check/l4_role_principle/pi_form/sigma_form/pi_app_rule/sigma_pair_rule` | Lemma | ★ правила формации (Pi/Sigma) с p1_check |
+| `wf4_check` | Lemma |  |
+| `sigma_proj_fst_rule` | Lemma |  |
+| `sigma_proj_snd_rule` | Lemma |  |
 | `p4_observe/p4_no_collect/layer_form/l5_res_rule/weakening/substitution_type` | Lemma | ★ P4: observe не collect; L5-резолв |
+| `layer_project_rule` | Lemma |  |
+| `formation_preserves_equiv` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -735,17 +1076,25 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** A valid learning rate making the update a contraction, the error/weight/loss iterates Cauchy and converging (geometrically), the convergence rate, optimal-lr one-step, and cumulative error.
 - **Role.** Optimization (convergence, vein C). Builds on FixedPoint/Differentiation. Self-contained.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; FixedPoint
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: MonotoneConvergence; ToS: SeriesConvergence; ToS: PowerSeries
 - **E/R/R.** _Elements:_ веса, ошибка, потеря; learning rate. _Roles:_ градиентный шаг как сжатие (rate 1−eta); сходимость как role-limit. _Rules:_ valid_lr ⟹ contraction; gd_error_cauchy; optimal_lr. _P4:_ градиентный спуск = процесс сжатия (Element-итерации); сходимость к минимуму = role-limit с явной геом. скоростью (опирается на FixedPoint).
 - **Classical counterpart.** Gradient descent convergence for a strongly-convex/quadratic loss via a contraction with rate 1-eta and a geometric error bound is classical; NEW: nothing -- a constructive Q form (the weight iterates Cauchy, loss vanishes, convergence rate, optimal learning rate).
 - **Tags.** gradient-descent, optimization, contraction, convergence, methods
 
-**Lemmas (3):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
-| `valid_lr/contraction/gd_error/weight/loss/contraction_abs_lt_1` | Definition/Lemma | сжатие при валидном lr |
-| `gd_error_cauchy/weight_cauchy/converges/loss_decreasing/loss_converges_zero/convergence_rate` | Lemma | ★ итерации Cauchy, потеря →0 геометрически |
+| `valid_lr/contraction/gd_error/weight/loss/contraction_abs_lt_1` | Definition/Fixpoint/Lemma | сжатие при валидном lr |
+| `Qpow_square` | Lemma |  |
+| `cauchy_scale_const` | Lemma |  |
+| `gd_error_pow` | Lemma |  |
+| `gd_error_abs` | Lemma |  |
+| `gd_error_vanish` | Lemma |  |
+| `gd_error_cauchy/weight_cauchy/converges/loss_decreasing/loss_converges_zero/convergence_rate` | Theorem/Lemma | ★ итерации Cauchy, потеря →0 геометрически |
+| `gd_weight_eq` | Lemma |  |
+| `gd_loss_nonneg` | Lemma |  |
+| `gd_loss_as_pow` | Lemma |  |
 | `optimal_lr_contraction/one_step/gd_cumulative_error` | Lemma | оптимальный learning rate |
 
 **Key lemmas (deep):**
@@ -764,18 +1113,50 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Open covers and uniform covers over Q, a halving HBState, ball-covers-small-interval, coverability concatenation, and Heine-Borel by depth / uniform given a Lebesgue number -- with the genuine Q-non-compactness acknowledged.
 - **Role.** Analysis (Heine-Borel, honest ERR form). Pairs with analysis/HeineBorelComplete. Self-contained.
 - **Counts.** Qed 28 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qfield, Lia, ZArith, Setoid, List, Lqa; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ открытые покрытия над Q; HBState; число Лебега. _Roles:_ компактность как role-limit ([0,1]∩Q НЕ компактно); число Лебега = честная гипотеза. _Rules:_ hb_step делит; ball_covers_small_interval; Heine_Borel_by_depth. _P4:_ [0,1]∩Q genuinely НЕ компактно (role-limit); конечное подпокрытие — Element только при числе Лебега; ранее 2 Admitted, закрыты гипотезой (не подделкой).
 - **Classical counterpart.** Heine-Borel (finite subcover) is classical and FAILS for [0,1] over Q; NEW is only the honest depth/Lebesgue-number form: a finite subcover extracted by depth given a Lebesgue number, with [0,1] cap Q genuinely non-compact acknowledged (previously 2 Admitted, now closed by the hypothesis).
 - **Tags.** heine-borel, compactness, lebesgue-number, honest-limitation, new-framing
 
-**Lemmas (3):**
+**Lemmas (35):**
 
 | name | kind | role |
 |---|---|---|
+| `RealProcess` | Definition |  |
+| `is_Cauchy` | Definition |  |
+| `in_interval` | Definition |  |
 | `OpenCover/valid_cover/uniform_cover/covered_by/FiniteSubcover/has_lebesgue_number` | Definition | покрытия и число Лебега |
-| `HBState/hb_step/halves/hb_width/ball_covers_small_interval/coverable_concat/not_coverable_half` | Definition/Lemma | ★ делящая машина, покрываемость по ширине |
+| `is_covered` | Fixpoint |  |
+| `covers_interval` | Definition |  |
+| `pow2` | Fixpoint |  |
+| `Qpow2` | Definition |  |
+| `Qpow2_pos` | Lemma |  |
+| `Qpow2_nonzero` | Lemma |  |
+| `HBState/hb_step/halves/hb_width/ball_covers_small_interval/coverable_concat/not_coverable_half` | Record/Definition/Lemma | ★ делящая машина, покрываемость по ширине |
+| `hb_init` | Definition |  |
+| `Qpow2_S` | Lemma |  |
+| `Qabs_diff_le_width` | Lemma |  |
+| `pow2_S_eq` | Lemma |  |
+| `pow2_ge_Sn` | Lemma |  |
+| `pow2_exceeds_pos` | Lemma |  |
+| `pow2_eventually_large` | Lemma |  |
+| `coverable` | Definition |  |
+| `is_covered_app_l` | Lemma |  |
+| `is_covered_app_r` | Lemma |  |
+| `cover_concat` | Lemma |  |
+| `Qabs_diff_le` | Lemma |  |
+| `small_interval_coverable` | Lemma |  |
+| `interval_width_pos` | Lemma |  |
+| `div_half_pow2` | Lemma |  |
 | `Heine_Borel_by_depth/uniform/Heine_Borel/lipschitz_implies_uniform` | Theorem/Lemma | ★ Гейне-Борель по глубине при числе Лебега |
+| `ContinuousFunction` | Definition |  |
+| `pointwise_continuous` | Definition |  |
+| `continuous_on` | Definition |  |
+| `uniformly_continuous_on` | Definition |  |
+| `Qdiv_lt_0` | Lemma |  |
+| `uniform_cover_has_lebesgue` | Lemma |  |
+| `HB_lebesgue_by_depth` | Lemma |  |
+| `Heine_Borel_lebesgue` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -793,19 +1174,37 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** FinitelyGenerated systems (nat/list/BTree) with a depth measure, depth = id/length, no infinite depth (well-founded), structural induction completeness, constructor disjointness, and base/step as elements.
 - **Role.** Type-theory/systems (inductive). Defines FinitelyGenerated. Imports Core_ERR. June 2026 wave-4 tail: nat_no_infinite_depth was the vacuous exists k, nat_depth n = k -> zero-or-successor constructor dichotomy (genuine well-foundedness lives in nat_depth_pred_lt + induction completeness).
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia; ToS: TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ индуктивные системы (nat/list/BTree); их глубина. _Roles:_ FinitelyGenerated как роль (конечно-порождённость); глубина как мера. _Rules:_ nat_no_infinite_depth (фундированность); induction_complete; constructors_disjoint. _P4:_ индуктивные системы конечно-порождены и фундированы (нет бесконечной глубины) — P4-актуальность; база/шаг = элементы.
 - **Classical counterpart.** Inductive types (nat, list, binary trees) with a depth measure, structural induction completeness and constructor disjointness are standard; NEW is only the ToS framing: FinitelyGenerated systems with depth, base=element / step=element, well-founded depth.
 - **Tags.** inductive, finitely-generated, well-founded, type-theory, methods
 - **Notes.** PowerShell flagged Adm=1 but it is a comment mention; actual Admitted = 0 (verified by ^Admitted. grep returning none).
 
-**Lemmas (3):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
-| `FinitelyGenerated/nat_depth/nat_fg/nat_no_infinite_depth/nat_induction_complete/constructors_disjoint` | Definition/Lemma | ★ nat: конечно-порождён, фундирован |
-| `list_depth/fg/induction_complete/btree_depth/fg/induction_complete` | Definition/Lemma | list/BTree аналогично |
+| `FinitelyGenerated/nat_depth/nat_fg/nat_no_infinite_depth/nat_induction_complete/constructors_disjoint` | Record/Definition/Lemma | ★ nat: конечно-порождён, фундирован |
+| `nat_finitely_generated` | Lemma |  |
+| `nat_depth_eq_id` | Lemma |  |
+| `nat_zero_depth_zero` | Lemma |  |
+| `nat_succ_depth` | Lemma |  |
+| `list_depth/fg/induction_complete/btree_depth/fg/induction_complete` | Definition/Lemma/Fixpoint | list/BTree аналогично |
+| `list_finitely_generated` | Lemma |  |
+| `list_depth_eq_length` | Lemma |  |
+| `list_nil_depth_zero` | Lemma |  |
+| `list_cons_depth` | Lemma |  |
+| `list_constructors_disjoint` | Lemma |  |
+| `BTree` | Inductive |  |
+| `btree_finitely_generated` | Lemma |  |
+| `btree_leaf_depth` | Lemma |  |
+| `btree_node_depth` | Lemma |  |
 | `base_case_is_element_nat/step_case_is_element_nat/nat_depth_pred_lt/btree_depth_left_lt` | Lemma | база/шаг — элементы; глубина убывает |
+| `constructors_are_elements_nat` | Lemma |  |
+| `list_depth_tail_lt` | Lemma |  |
+| `btree_depth_right_lt` | Lemma |  |
+| `nat_depth_zero_is_base` | Lemma |  |
+| `btree_depth_zero_is_leaf` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -823,17 +1222,30 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** InfoLayer with layer equivalence, decidable membership, multi-layer elements, layer composition (commutative/associative/idempotent), and P3 separating same-substrate different-layer objects.
 - **Role.** ToS information-layer modelling. Imports Core_ERR/IntensionalIdentity. Self-contained.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR, IntensionalIdentity
+- **Imports.** Stdlib: List, Lia; ToS: TheoryOfSystems_Core_ERR; ToS: IntensionalIdentity
 - **E/R/R.** _Elements:_ информационные слои над субстратом; объекты в слоях. _Roles:_ слой как роль организации информации; P3 разделяет слои. _Rules:_ compose_layers коммут./ассоц./идемпотентна; in_layer разрешим. _P4:_ один субстрат несёт МНОГО слоёв; P3 разделяет одинаковый-субстрат-разный-слой — интенсиональность на уровне информации.
 - **Classical counterpart.** An information-layer view where one substrate carries multiple layers (with composition, decidable membership, P3 separation) is a modelling choice; NEW is only the ToS framing: layers over a substrate with P3 separating same-substrate different-layer objects.
 - **Tags.** info-layer, P3, substrate, new-framing
 
-**Lemmas (2):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
-| `InfoLayer/layer_equiv/in_layer/decidable/element_multi_layer/compose_layers` | Definition/Lemma | слои, членство разрешимо, композиция |
-| `compose_layers_comm/assoc/idempotent/same_substrate_different_layers/P3_layers_separation` | Lemma | ★ P3 разделяет одинаковый субстрат / разные слои |
+| `InfoLayer/layer_equiv/in_layer/decidable/element_multi_layer/compose_layers` | Record/Definition/Theorem | слои, членство разрешимо, композиция |
+| `layer_equiv_refl` | Lemma |  |
+| `layer_equiv_sym` | Lemma |  |
+| `layer_equiv_trans` | Lemma |  |
+| `layer_P3_distinct` | Theorem |  |
+| `compose_in_layer_iff` | Theorem |  |
+| `in_layer_compose_left` | Theorem |  |
+| `in_layer_compose_right` | Theorem |  |
+| `compose_layers_comm/assoc/idempotent/same_substrate_different_layers/P3_layers_separation` | Theorem | ★ P3 разделяет одинаковый субстрат / разные слои |
+| `compose_layers_decidable` | Theorem |  |
+| `LayeredObject` | Record |  |
+| `layer_count_positive` | Theorem |  |
+| `layer_all_L1` | Definition |  |
+| `layer_all_L2` | Definition |  |
+| `same_substrate_ext_equiv` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -851,17 +1263,28 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Product telescoping/decomposition, the increment-product bound, IBP (ftc_product / integration_by_parts) with bounds, and antiderivative uniqueness.
 - **Role.** Calculus chain (IBP applications). Self-contained.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration
 - **E/R/R.** _Elements:_ произведения функций; их приращения. _Roles:_ интегрирование по частям как роль (правило произведения для интегралов). _Rules:_ ftc_product; integration_by_parts с оценками; antiderivative_unique. _P4:_ IBP над Q в эпсилон-форме (Element); первообразная единственна с точностью до константы.
 - **Classical counterpart.** Integration by parts and the antiderivative-uniqueness corollary are classical; NEW: nothing -- a constructive Q IBP via the product rule with explicit error bounds.
 - **Tags.** IBP, integration, antiderivative, calculus, methods
 
-**Lemmas (2):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
-| `product_tele/decomp/triple_abs_bound/increment_product_bound/product_error_bound` | Lemma | телескоп и оценка произведения |
+| `Qeq_Qle` | Lemma |  |
+| `product_tele/decomp/triple_abs_bound/increment_product_bound/product_error_bound` | Fixpoint/Lemma | телескоп и оценка произведения |
+| `product_tele_collapse` | Lemma |  |
+| `riemann_sum_ext` | Lemma |  |
+| `increment_from_udiff` | Lemma |  |
+| `udiff_ext` | Lemma |  |
 | `udiff_product/square/ftc_product/integration_by_parts/ibp_bound/antiderivative_unique` | Lemma | ★ интегрирование по частям + единственность первообразной |
+| `ibp_self` | Lemma |  |
+| `udiff_negate` | Lemma |  |
+| `udiff_sub` | Lemma |  |
+| `ibp_identity` | Lemma |  |
+| `Qabs_le_all_eps_zero` | Lemma |  |
+| `antiderivative_unique_exact` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -879,18 +1302,22 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** CriterionOver and extensional equivalence, P3_eq implies ext_equiv but not conversely, a concrete counterexample (two criteria, same elements, different criterion), and that criterion fixes level.
 - **Role.** Core E/R/R (P3 intensional identity). Defines CriterionOver/ext_equiv/int_equiv. Imports Core_ERR.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** Stdlib: Init.Nat, List; ToS: TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ критерии CriterionOver; их экстенсионалы. _Roles:_ интенсиональная идентичность (по критерию) против экстенсиональной (по элементам). _Rules:_ P3_eq ⟹ ext_equiv, но ext_equiv ⇏ P3_eq (контрпример). _P4:_ система — это критерий, не множество элементов; P3-сепарация: одинаковый экстенсионал не делает системы тождественными.
 - **Classical counterpart.** Intensional vs extensional equality (same extension, different criterion) is a classical distinction (Frege sense/reference); NEW is only the P3 formalization: a CriterionOver with ext_equiv, proving extensional equality does NOT imply intensional (criterion) equality, with a concrete counterexample.
 - **Tags.** intensional-identity, P3, ERR, extensional, new-framing
 
-**Lemmas (3):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `CriterionOver/ext_equiv/ext_equiv_refl/sym/trans/ext_equiv_element_transfer` | Definition/Lemma | критерий и экстенсиональная эквивалентность |
+| `CriterionOver/ext_equiv/ext_equiv_refl/sym/trans/ext_equiv_element_transfer` | Record/Definition/Lemma | критерий и экстенсиональная эквивалентность |
 | `P3_eq_implies_ext/same_criterion_same_level/different_level_different_criterion` | Lemma | P3-равенство ⟹ экстенсиональное; критерий фиксирует уровень |
-| `ext_equiv_counterexample/P3_neq_counterexample/extensional_not_implies_intensional/system_P3_separation` | Lemma | ★ контрпример: экстенсионально равны, интенсионально различны |
+| `co_all_L1` | Definition |  |
+| `co_all_L2` | Definition |  |
+| `ext_equiv_counterexample/P3_neq_counterexample/extensional_not_implies_intensional/system_P3_separation` | Lemma/Theorem | ★ контрпример: экстенсионально равны, интенсионально различны |
+| `sys_all_nat_L1` | Definition |  |
+| `sys_all_nat_L2` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -908,17 +1335,20 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Bisection producing a Cauchy sequence in the interval, the composed function converging to zero, and the IVT real (ivt_cauchy_real) -- a CauchyReal where f is arbitrarily small, not an exact zero.
 - **Role.** Calculus (IVT, Cauchy-real form). Imports CauchyReal. Self-contained.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; CauchyReal
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith; ToS: Archimedean_ERR; ToS: IVT_ERR; ToS: CauchyReal
 - **E/R/R.** _Elements:_ бисекция при смене знака; составная функция. _Roles:_ IVT-корень как Cauchy-РЕАЛ (epsilon-корень), не точный нуль. _Rules:_ bisection_f_converges_to_zero; ivt_cauchy_real. _P4:_ точный f(x)=0 НЕВОЗМОЖЕН над Q (нет полноты); IVT даёт Cauchy-реал, где \|f\|<eps для любого eps — честный role-limit.
 - **Classical counterpart.** The intermediate value theorem (a sign change forces a root) is classical and FAILS to give an exact root over Q; NEW is the honest epsilon-IVT: bisection converges to a Cauchy real where \|f\|<eps for every eps (exact f(x)=0 is impossible over Q).
 - **Tags.** IVT, epsilon-root, cauchy-real, bisection, new-framing
 
-**Lemmas (2):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
-| `bisection_cauchy_seq/in_interval/continuous_compose_cauchy/compose_cauchy_seq` | Lemma | бисекция — Cauchy в интервале |
-| `bisection_f_converges_to_zero/ivt_cauchy_real/ivt_cauchy_real_equiv` | Lemma | ★ IVT-реал: \|f\| произвольно мал (не точный нуль) |
+| `is_Cauchy_to_is_cauchy` | Lemma |  |
+| `is_cauchy_to_is_Cauchy` | Lemma |  |
+| `equiv_to_converges` | Lemma |  |
+| `bisection_cauchy_seq/in_interval/continuous_compose_cauchy/compose_cauchy_seq` | Definition/Lemma | бисекция — Cauchy в интервале |
+| `bisection_f_converges_to_zero/ivt_cauchy_real/ivt_cauchy_real_equiv` | Lemma/Theorem/Corollary | ★ IVT-реал: \|f\| произвольно мал (не точный нуль) |
 
 **Key lemmas (deep):**
 
@@ -936,17 +1366,36 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** A bisection state machine choosing the sub-interval by sign (Qlt_le_dec), the process being Cauchy with halving width, sign preservation, and IVT_process producing the epsilon-root.
 - **Role.** Calculus (IVT, ERR/process form). Self-contained.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qfield, Lia, ZArith, Setoid; ToS: ToS_Axioms; ToS: Archimedean_ERR
 - **E/R/R.** _Elements:_ бисекционная машина; знак через Qlt_le_dec. _Roles:_ IVT как процесс бисекции; выбор половины по знаку. _Rules:_ bisection_step делит по знаку; ширина делится пополам; знаки сохраняются. _P4:_ IVT-корень = ПРОЦЕСС бисекции (epsilon-форма); выбор половины РАЗРЕШИМ (Qlt_le_dec) — детерминированно, не оракул.
 - **Classical counterpart.** The intermediate value theorem via bisection is classical; NEW is the ERR/process form: a bisection process (sign-decided via Qlt_le_dec) yielding an epsilon-root as a process, with explicit width control.
 - **Tags.** IVT, bisection, decidable, process, methods
 
-**Lemmas (2):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
-| `BisectionState/bisection_step/iter/process/step_halves/width/iter_bounds/nested` | Definition/Lemma | ★ бисекционная машина (ширина пополам) |
-| `bisection_in_interval/shrinks/is_Cauchy/preserves_signs_weak/IVT_process` | Lemma | ★ процесс Cauchy, сохраняет знаки, даёт epsilon-корень |
+| `in_interval` | Definition |  |
+| `equiv` | Definition |  |
+| `ContinuousFunction` | Definition |  |
+| `uniformly_continuous_on` | Definition |  |
+| `apply_to_process` | Definition |  |
+| `Qpow2_0` | Lemma |  |
+| `two_nonzero` | Lemma |  |
+| `div_1` | Lemma |  |
+| `div_2_mul` | Lemma |  |
+| `Qpow2_Sn` | Lemma |  |
+| `pow2_mono_strict` | Lemma |  |
+| `half_le_full` | Lemma |  |
+| `Qle_half_sum_l` | Lemma |  |
+| `Qle_half_sum_r` | Lemma |  |
+| `Qle_sub_r` | Lemma |  |
+| `Qle_sub_l` | Lemma |  |
+| `Qle_sub_trans` | Lemma |  |
+| `Qabs_between` | Lemma |  |
+| `BisectionState/bisection_step/iter/process/step_halves/width/iter_bounds/nested` | Record/Definition/Fixpoint/Lemma | ★ бисекционная машина (ширина пополам) |
+| `step_nested` | Lemma |  |
+| `bisection_in_interval/shrinks/is_Cauchy/preserves_signs_weak/IVT_process` | Lemma/Theorem | ★ процесс Cauchy, сохраняет знаки, даёт epsilon-корень |
 
 **Key lemmas (deep):**
 
@@ -964,18 +1413,32 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Context entries and well-formedness, lookup (decidable), the HasType/HasElem/SystemEquiv judgments, has_type implies P1, has_elem satisfies criterion, weakening, type uniqueness, and P2.
 - **Role.** Type-theory infrastructure (judgments). Imports Core_ERR. June 2026 wave-4 tail: ce_name_total was the vacuous exists n, ce_name e = n -> zero-or-successor dichotomy.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism
 - **E/R/R.** _Elements:_ контексты CtxEntry; суждения HasType/HasElem/SystemEquiv. _Roles:_ суждения как роли типизации/членства; контекст well-formed. _Rules:_ ctx_lookup; weakening; has_type ⟹ P1; has_elem ⟹ criterion. _P4:_ суждения связывают типизацию с принципами P1/P2; контекст конечно-проверяем (Element).
 - **Classical counterpart.** Typing/membership judgments with a well-formed context, lookup, weakening and equivalence are standard PL infrastructure; NEW: nothing -- the ToS judgments (HasType/HasElem/SystemEquiv) tying typing to P1/P2.
 - **Tags.** judgments, context, has-type, P1, type-theory, methods
 
-**Lemmas (3):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
-| `CtxEntry/Context/ctx_well_formed/ctx_lookup/wf_nil/cons/lookup_dec` | Definition/Lemma | контексты и lookup |
+| `CtxEntry/Context/ctx_well_formed/ctx_lookup/wf_nil/cons/lookup_dec` | Inductive/Definition/Fixpoint/Lemma | контексты и lookup |
+| `ce_name` | Definition |  |
+| `ce_level` | Definition |  |
+| `ce_name_total` | Lemma |  |
+| `ElemOf` | Definition |  |
 | `HasType/HasElem/SystemEquiv/has_type_implies_P1/has_elem_satisfies_criterion/has_type_P2` | Definition/Lemma | ★ суждения связаны с P1/P2 |
+| `ctx_lookup_in` | Lemma |  |
+| `nat_gt5_well_typed` | Example |  |
+| `nat_gt5_has_elem_7` | Example |  |
+| `nat_gt5_equiv_refl` | Example |  |
 | `system_equiv_refl/sym/trans/has_type_weakening/level_unique/system_equiv_same_level` | Lemma | эквивалентность; weakening; уникальность уровня |
+| `level_lt_in_context` | Lemma |  |
+| `has_type_in_empty_ctx` | Lemma |  |
+| `has_elem_weakening` | Lemma |  |
+| `system_equiv_preserves_has_type` | Lemma |  |
+| `has_type_tail` | Lemma |  |
+| `has_elem_tail` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -993,18 +1456,23 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** A general L5 resolve over a decidable total order (fold-left min), proven sound, minimal, deterministic, with the singleton/specialization lemmas -- the constitutive selection rule behind EVT_idx and the no-AC selection thread.
 - **Role.** Core L5 engine (vein B determinism). Defines DecTotalOrder/l5_resolve_gen. Reused by EVT_idx, Roles, ConstitutionChecking.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List
+- **Imports.** Stdlib: List, Arith, Lia; ToS: TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ список кандидатов; разрешимый тотальный порядок DecTotalOrder. _Roles:_ L5-резолв = роль конститутивного выбора (наименьший по порядку). _Rules:_ l5_resolve_gen = fold-left min; sound/minimal/deterministic. _P4:_ выбор разрешён ПРАВИЛОМ (наименьший = первый по порядку), детерминирован — движок вены B (argmax-by-index, no-AC селекция).
 - **Classical counterpart.** Selecting the least element of a decidable total order (a minimum/fold) is elementary; NEW is only the L5 framing: a deterministic constitutive-order resolve (l5_resolve_gen = fold-min) that is sound/minimal/deterministic, the engine behind argmax-by-index and no-AC selection.
 - **Tags.** L5, resolution, deterministic, fold-min, vein-B, constitutive-order
 
-**Lemmas (3):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
-| `dto_le_refl/l5_min_step/l5_resolve_gen/nat_dto/nat_le_total/antisym/trans` | Definition/Lemma | тотальный порядок и шаг-минимум |
-| `fold_left_min_le_init/elem/in/l5_resolve_gen_some/none_iff/in` | Lemma | fold-min корректен и попадает в список |
-| `l5_resolve_gen_minimal/deterministic/singleton/specializes` | Lemma | ★ резолв минимален, детерминирован, специализируется |
+| `DecTotalOrder` | Class |  |
+| `dto_le_refl/l5_min_step/l5_resolve_gen/nat_dto/nat_le_total/antisym/trans` | Lemma/Definition/Instance | тотальный порядок и шаг-минимум |
+| `l5_min_step_le_left` | Lemma |  |
+| `l5_min_step_le_right` | Lemma |  |
+| `nat_dto_le_is_le` | Lemma |  |
+| `fold_right_min_eq_default` | Lemma |  |
+| `fold_left_min_le_init/elem/in/l5_resolve_gen_some/none_iff/in` | Lemma/Theorem | fold-min корректен и попадает в список |
+| `l5_resolve_gen_minimal/deterministic/singleton/specializes` | Theorem | ★ резолв минимален, детерминирован, специализируется |
 
 **Key lemmas (deep):**
 
@@ -1022,18 +1490,31 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The forward/backward transpose, the level adjunction, unit and counit (natural), triangle identities, the counit an iso for forgettable systems, and embed faithful via the adjunction.
 - **Role.** Category-of-systems capstone (level adjunction). Defines adj_forward/backward/level_adjunction. Imports LevelFunctors.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** ToS LevelFunctors, SystemCategory
+- **Imports.** ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism; ToS: UniversePolymorphism; ToS: stdlib.Category; ToS: stdlib.Functor; ToS: SystemCategory; ToS: LevelFunctors
 - **E/R/R.** _Elements:_ системы на уровнях L и LS; транспонирования. _Roles:_ embed -\| forget как сопряжение уровней; unit/counit как роли. _Rules:_ adj_forward/backward — биекция; треугольные тождества; counit изо для забываемых. _P4:_ поднятие уровней СОПРЯЖЕНО забыванию (embed -\| forget); counit изо ровно на forgettable — структурная точность границы уровней.
 - **Classical counterpart.** An adjunction between an embedding and a forgetful functor (unit/counit, triangle identities) is standard category theory; NEW is only the ToS instance: embed -\| forget across the level hierarchy with the counit an iso exactly on forgettable systems.
 - **Tags.** category, adjunction, level, embed-forget, methods
 
-**Lemmas (3):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
 | `adj_forward/backward/forward_backward/backward_forward/level_adjunction/adj_bijection_compat` | Definition/Lemma | ★ транспонирование = биекция (сопряжение) |
-| `adjunction_unit_component/natural/is_iso/counit_component/natural/is_iso_for_forgettable` | Lemma | ★ unit/counit естественны; counit изо для забываемых |
+| `adj_backward` | Definition |  |
+| `adj_natural_S` | Lemma |  |
+| `adj_natural_T` | Lemma |  |
+| `adjunction_unit_component/natural/is_iso/counit_component/natural/is_iso_for_forgettable` | Definition/Lemma | ★ unit/counit естественны; counit изо для забываемых |
 | `triangle_identity_1/2/embed_faithful_via_adjunction/adj_preserves_iso/reflects_iso` | Lemma | треугольные тождества; embed верен через сопряжение |
+| `embed_reflects_iso` | Lemma |  |
+| `adjunction_unique_extension` | Lemma |  |
+| `forget_embed_adjunction_tight` | Lemma |  |
+| `adj_forward_id` | Lemma |  |
+| `adj_backward_id` | Lemma |  |
+| `counit_embed_is_id` | Lemma |  |
+| `embed_injective_on_elem_types` | Lemma |  |
+| `adj_forward_via_unit` | Lemma |  |
+| `adj_backward_via_counit` | Lemma |  |
+| `adj_naturality_square` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1051,18 +1532,40 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** An embed functor raising systems across levels (faithful, preserves embedding/surjection/iso), the forgettable predicate and forget functor, their roundtrips, and P1 obstructing total forgetting (a witness L-system that is not forgettable).
 - **Role.** Category-of-systems (level functors). Defines embed_obj/EmbedFunctor/forget_obj. Imports SystemCategory.
 - **Counts.** Qed 27 / Admitted 0 / axioms 0
-- **Imports.** ToS SystemCategory, LevelFunctors deps
+- **Imports.** ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism; ToS: UniversePolymorphism; ToS: stdlib.Category; ToS: stdlib.Functor; ToS: SystemCategory
 - **E/R/R.** _Elements:_ системы на разных уровнях; кросс-уровневые отображения. _Roles:_ EmbedFunctor (поднятие) и forget (забывание) как функторы между уровнями. _Rules:_ embed верен, сохраняет iso; forget_embed roundtrip; P1 препятствует тотальному забыванию. _P4:_ поднятие уровней верно и обратимо частично; P1 (нет самочленства) ОБСТРУКЦИЯ тотальному forget — структурная граница.
 - **Classical counterpart.** Functors between subcategories (an embedding and a forgetful), faithfulness and iso preservation are standard; NEW is only the ToS instance: an embed functor across levels and a forgetful one, with P1 obstructing total forgetting.
 - **Tags.** category, level-functor, forgetful, embedding, P1, methods
 
-**Lemmas (3):**
+**Lemmas (25):**
 
 | name | kind | role |
 |---|---|---|
 | `embed_obj/mor/faithful/preserves_embedding/surjection/EmbedFunctor/preserves_iso` | Definition/Lemma | ★ верный функтор-вложение уровней, сохраняет iso |
+| `embed_obj_elem_eq` | Lemma |  |
+| `embed_mor_compat` | Lemma |  |
+| `embed_mor_id` | Lemma |  |
+| `embed_mor_comp` | Lemma |  |
+| `EmbedFunctor_obj` | Lemma |  |
+| `embed_preserves_iso_pair` | Lemma |  |
+| `embed_preserves_iso` | Lemma |  |
 | `is_forgettable/forget_obj/forget_mor/forget_faithful/forget_embed_roundtrip/embed_forget_roundtrip` | Definition/Lemma | забывающий функтор и roundtrip'ы |
-| `witness_L_not_forgettable/P1_obstructs_total_forget/is_forgettable_dec/embed_empty_is_initial` | Lemma | ★ P1 препятствует тотальному забыванию |
+| `embed_is_forgettable` | Lemma |  |
+| `forget_obj_elem_eq` | Lemma |  |
+| `forget_mor_compat` | Lemma |  |
+| `forget_mor_id` | Lemma |  |
+| `forget_mor_comp` | Lemma |  |
+| `forget_preserves_embedding` | Lemma |  |
+| `forget_embed_mor_roundtrip` | Lemma |  |
+| `embed_forget_mor_roundtrip` | Lemma |  |
+| `embed_forget_elem_roundtrip` | Lemma |  |
+| `witness_L_system` | Definition |  |
+| `witness_L_not_forgettable/P1_obstructs_total_forget/is_forgettable_dec/embed_empty_is_initial` | Lemma/Theorem | ★ P1 препятствует тотальному забыванию |
+| `embed_obj_2` | Definition |  |
+| `embed_obj_2_elem_eq` | Lemma |  |
+| `embed_2_forgettable_to_LS` | Lemma |  |
+| `embed_2_forgettable_to_L` | Lemma |  |
+| `embed_2_forget_roundtrip` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1080,18 +1583,35 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** map2-based componentwise vector ops, QVec with add/scale/dot product (commutative, distributive, vector-space laws), and QMat matrix-vector multiplication.
 - **Role.** Linear algebra over Q (foundation for physics/spectral files). Self-contained.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, List, Lia
 - **E/R/R.** _Elements:_ Q-векторы QVec; матрицы QMat. _Roles:_ векторное пространство над Q; скалярное произведение/умножение матриц. _Rules:_ qv_add/scale/dot_product; vector-space laws; mat_vec_mul. _P4:_ конечномерная линейная алгебра над Q точна (Element).
 - **Classical counterpart.** Vectors/matrices over Q (componentwise ops, dot product, matrix-vector multiply) with the vector-space laws are standard; NEW: nothing -- a constructive Q vector/matrix library.
 - **Tags.** linear-algebra, vector-space, matrix, Q, exposition
 
-**Lemmas (3):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
-| `map2/QVec/qv_add/scale/dot_product/qv_eq` | Definition | Q-векторы и операции |
-| `qv_add_comm/assoc/scale_distrib/assoc/dot_product_comm/zero_right` | Lemma | ★ аксиомы векторного пространства |
-| `QMat/mat_vec_mul/mat_vec_mul_length` | Definition/Lemma | умножение матрица-вектор |
+| `map2/QVec/qv_add/scale/dot_product/qv_eq` | Fixpoint/Record/Definition | Q-векторы и операции |
+| `map2_length` | Lemma |  |
+| `map2_comm` | Lemma |  |
+| `map2_assoc` | Lemma |  |
+| `map_map2_distrib` | Lemma |  |
+| `map2_Qmult_zero_r` | Lemma |  |
+| `nth_map_Qeq` | Lemma |  |
+| `fold_left_Qplus_zeros` | Lemma |  |
+| `fold_left_Qplus_init_compat` | Lemma |  |
+| `fold_left_Qplus_Qeq` | Lemma |  |
+| `qv_nth` | Definition |  |
+| `qv_zero` | Definition |  |
+| `qv_eq_refl` | Lemma |  |
+| `qv_eq_sym` | Lemma |  |
+| `qv_eq_trans` | Lemma |  |
+| `qv_zero_nth` | Theorem |  |
+| `qv_add_comm/assoc/scale_distrib/assoc/dot_product_comm/zero_right` | Theorem | ★ аксиомы векторного пространства |
+| `qv_scale_zero` | Theorem |  |
+| `qv_scale_one` | Theorem |  |
+| `QMat/mat_vec_mul/mat_vec_mul_length` | Record/Definition/Theorem | умножение матрица-вектор |
 
 **Key lemmas (deep):**
 
@@ -1109,18 +1629,37 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** A walk over a grid with uniform-difference bounds, bounded-derivative-implies-bounded-increment, zero-derivative-near-constant, sign of derivative implies monotonicity, local Lipschitz, and a quadratic-midpoint MVT instance.
 - **Role.** Calculus chain (MVT, grid/constructive form). Self-contained.
 - **Counts.** Qed 29 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: Differentiation; ToS: analysis.Continuity
 - **E/R/R.** _Elements:_ функции и производные; прогулка walk по сетке. _Roles:_ MVT как роль связи среднего наклона и производной (приближённо над Q). _Rules:_ bounded_deriv ⟹ bounded_increment; pos_deriv ⟹ increases. _P4:_ MVT в эпсилон-форме над Q: точное равенство (∃c, f'(c)=среднее) невозможно над Q — приближённые оценки наклона (Element), не точная точка c.
 - **Classical counterpart.** The mean value theorem and its corollaries (zero derivative => constant, sign of derivative => monotonicity) are classical; NEW is only a constructive Q grid-MVT via a 'walk' with explicit bounds (exact equality is impossible over Q).
 - **Tags.** MVT, calculus, grid, monotonicity, methods
 
-**Lemmas (3):**
+**Lemmas (22):**
 
 | name | kind | role |
 |---|---|---|
-| `walk_point/udiff_on/walk_point_in_interval/walk_step_small/udiff_pointwise` | Definition/Lemma | прогулка по сетке с оценками разности |
+| `walk_point/udiff_on/walk_point_in_interval/walk_step_small/udiff_pointwise` | Fixpoint/Definition/Lemma | прогулка по сетке с оценками разности |
+| `walk_point_qeq` | Lemma |  |
+| `walk_step_pos` | Lemma |  |
+| `step_upper_bound` | Lemma |  |
+| `step_lower_bound` | Lemma |  |
 | `bounded_deriv_bounded_increment/zero_deriv_near_constant/pos_deriv_increases/neg_deriv_decreases` | Lemma | ★ MVT-следствия (монотонность, постоянство) |
+| `udiff_continuous_at` | Lemma |  |
+| `nonneg_deriv_approx_nondec` | Lemma |  |
 | `bounded_deriv_lipschitz_local/quadratic_udiff/mvt_quadratic_midpoint` | Lemma | локальный Липшиц; квадратичный MVT-инстанс |
+| `walk_endpoint_qeq` | Lemma |  |
+| `affine_udiff` | Lemma |  |
+| `Qabs_pos_of_neq` | Lemma |  |
+| `continuous_at_qeq_values` | Lemma |  |
+| `udiff_on_sub` | Lemma |  |
+| `bounded_deriv_increment_exact` | Theorem |  |
+| `bounded_deriv_lipschitz` | Theorem |  |
+| `bounded_deriv_Lipschitz_on` | Corollary |  |
+| `zero_deriv_constant` | Theorem |  |
+| `pos_deriv_strictly_increasing` | Theorem |  |
+| `udiff_respects_qeq` | Lemma |  |
+| `udiff_walk_endpoint_value` | Lemma |  |
+| `local_modulus_continuous_at` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1138,17 +1677,28 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Step functions, the step integral (additive/scalable/monotone/nonneg), total width, interval measure (nonneg, additive), and integral bounds.
 - **Role.** Calculus/measure (step integral). Pairs with analysis/StepIntegral. Self-contained.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, Qabs, List, Lqa, Lia
 - **E/R/R.** _Elements:_ ступенчатые функции; интеграл; мера интервала. _Roles:_ интеграл/мера как роли; аддитивность. _Rules:_ integral_step аддитивен/монотонен; interval_measure аддитивна. _P4:_ ступенчатый интеграл и мера интервала конечны над Q (Element); основа measure-from-integral.
 - **Classical counterpart.** The integral of step functions, additivity/monotonicity and measure of an interval are the classical start of measure theory; NEW: nothing -- a constructive Q step integral with interval measure and integral bounds.
 - **Tags.** measure, step-integral, interval-measure, methods
 
-**Lemmas (2):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
-| `StepFunc/integral_step/total_width/const_step/step_add/scale/neg/le/mono/nonneg` | Definition/Lemma | ★ ступенчатый интеграл (аддитивен/монотонен) |
+| `StepFunc/integral_step/total_width/const_step/step_add/scale/neg/le/mono/nonneg` | Definition/Fixpoint/Lemma | ★ ступенчатый интеграл (аддитивен/монотонен) |
+| `widths_nonneg` | Definition |  |
+| `integral_const_step` | Lemma |  |
+| `total_width_const` | Lemma |  |
+| `integral_step_add` | Lemma |  |
+| `integral_step_scale` | Lemma |  |
+| `integral_step_neg` | Lemma |  |
 | `interval_measure/measure_nonneg/additive/integral_constant/integral_bounds/abs_bound/app` | Definition/Lemma | ★ мера интервала (аддитивна) |
+| `zip_step` | Definition |  |
+| `lower_upper_bound` | Lemma |  |
+| `integral_step_abs_bound` | Lemma |  |
+| `integral_step_app` | Lemma |  |
+| `total_width_app` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1166,17 +1716,27 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Increasing/decreasing bounded sequences are Cauchy (via the Archimedean unbounded-jumps argument), the MCT limit as least upper bound, the squeeze theorem, and constant sequences.
 - **Role.** Calculus chain (MCT). Self-contained.
 - **Counts.** Qed 15 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: QArith; CauchyReal
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: ToS_Axioms; ToS: CauchyReal; ToS: Completeness
 - **E/R/R.** _Elements:_ монотонные ограниченные последовательности. _Roles:_ MCT как role-limit (ограниченная монотонная сходится); sup как наименьшая верхняя граница. _Rules:_ jumps_unbounded ⟹ ограниченная монотонная — Cauchy; squeeze. _P4:_ ограниченная монотонная — Cauchy-процесс (Element-стадии), предел = role-limit (sup); скорость через архимедовость.
 - **Classical counterpart.** The monotone convergence theorem (a bounded monotone sequence converges) and the squeeze theorem are classical; NEW: nothing -- a constructive Q form (bounded monotone => Cauchy, least upper bound, squeeze).
 - **Tags.** MCT, monotone, squeeze, convergence, methods
 
-**Lemmas (2):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
-| `inc_le/dec_le/nat_archimedean/jumps_unbounded/q_inc_bounded_cauchy/q_dec_bounded_cauchy` | Lemma | ★ ограниченная монотонная — Cauchy |
-| `mct_limit_inc/dec/inc_upper_bound/inc_least/squeeze_equiv/squeeze_cauchy_le` | Lemma | ★ MCT-предел = sup; squeeze |
+| `inc_le/dec_le/nat_archimedean/jumps_unbounded/q_inc_bounded_cauchy/q_dec_bounded_cauchy` | Lemma/Theorem | ★ ограниченная монотонная — Cauchy |
+| `mct_limit_inc/dec/inc_upper_bound/inc_least/squeeze_equiv/squeeze_cauchy_le` | Definition/Lemma | ★ MCT-предел = sup; squeeze |
+| `cauchy_le_trans` | Lemma |  |
+| `cauchy_le_antisym` | Lemma |  |
+| `mct_inc_limit_const` | Lemma |  |
+| `mct_const_seq` | Lemma |  |
+| `seq_increasing` | Definition |  |
+| `seq_decreasing` | Definition |  |
+| `seq_bounded_above` | Definition |  |
+| `seq_bounded_below` | Definition |  |
+| `seq_converges_to` | Definition |  |
+| `seq_increasing_le` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1194,18 +1754,27 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** A nat system at L2, nat-to-Q as a process, a list system as a sigma, a Cauchy reciprocal sequence as observable, decidable evenness, the nat system's erasure, and an integration check.
 - **Role.** Examples/exposition (instantiating the core). Imports many core files. Self-contained.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** ToS (Core_ERR, CoinductiveSystems, ErasureTheory, ...)
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia, Bool.Bool, QArith.QArith; ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism; ToS: DependentSystems; ToS: InductiveSystems; ToS: CoinductiveSystems; ToS: ProcessGeneral; ToS: ConstitutionChecking; ToS: ErasureTheory; ToS: Roles; ToS: UniversePolymorphism
 - **E/R/R.** _Elements:_ конкретные примеры систем (nat, list, Cauchy-поток). _Roles:_ примеры как роль экспозиции (инстансы ядра E/R/R). _Rules:_ nat_system_L2; cauchy_is_observable; nat_system_erasure. _P4:_ конкретные E/R/R-инстансы демонстрируют ядро (Element); связывают системы, процессы, наблюдаемость, стирание.
 - **Classical counterpart.** Worked examples instantiating the framework (a nat system, a list sigma, an observable Cauchy stream, erasure) are exposition; NEW: nothing -- concrete E/R/R instances demonstrating the core types.
 - **Tags.** examples, ERR, exposition
-- **Notes.** PowerShell flagged Adm=1 but it is a comment mention; actual Admitted = 0.
+- **Notes.** PowerShell flagged Adm=1 but it is a comment mention; actual Admitted = 0. Imports note (hand-written, moved from the imports field 2026-12-23): ToS (Core_ERR, CoinductiveSystems, ErasureTheory, ...).
 
-**Lemmas (2):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
 | `Q_system_L2/nat_to_Q/list_nat_system_L2/recip_seq/cauchy_is_observable/is_even` | Definition/Lemma | конкретные системы/процессы/наблюдаемые |
-| `nat_components/nat_system_erasure/finitely_generated_observable/integration_check/pi_system_level_depth` | Lemma | ★ E/R/R-инстансы (стирание, наблюдаемость) |
+| `nat_to_Q_is_pi` | Lemma |  |
+| `nat_list_is_sigma` | Lemma |  |
+| `even_is_decidable` | Lemma |  |
+| `nat_element_ac` | Definition |  |
+| `nat_role_ac` | Definition |  |
+| `nat_rule_ac` | Definition |  |
+| `nat_components/nat_system_erasure/finitely_generated_observable/integration_check/pi_system_level_depth` | Definition/Lemma | ★ E/R/R-инстансы (стирание, наблюдаемость) |
+| `nat_system_erasure_no_roles` | Lemma |  |
+| `nat_system_erasure_rules` | Lemma |  |
+| `observable_prefix_finite` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1223,17 +1792,34 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The Q ReLU, lower/upper linear relaxation bounds (sound for positive/negative/mixed cases), the CROWN backward propagation, and that CROWN is tighter than interval-bound-propagation (crown_tighter_ibp).
 - **Role.** Neural-net verification over Q (CROWN). Pairs with RoundingSafety. Self-contained.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Qfield, Lia, ZArith, Setoid
 - **E/R/R.** _Elements:_ ReLU над Q; линейные релаксации (нижняя/верхняя). _Roles:_ CROWN-границы как роль верификации нейросети; tighter than IBP. _Rules:_ relu_lower/upper_bound_sound; crown_backward_sound; crown_tighter_ibp. _P4:_ CROWN-границы ReLU КОРРЕКТНЫ и ТОЧНЕЕ IBP (Element): линейная релаксация точно над Q, верификация нейросети как доказательство.
 - **Classical counterpart.** CROWN-style linear relaxation bounds for ReLU networks (lower/upper affine bounds, backward propagation) are standard neural-net verification; NEW is only the constructive Q form: sound CROWN ReLU bounds proven tighter than interval-bound-propagation (IBP).
 - **Tags.** CROWN, relu, neural-verification, interval, methods
 
-**Lemmas (2):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
-| `relu_Q/relu_lower_pos/neg/mixed/lower_bound_sound/upper_bound_sound` | Definition/Lemma | ★ корректные нижние/верхние границы ReLU |
-| `crown_backward_nonneg/neg/sound/crown_width_le_ibp_width_mixed/crown_tighter_ibp` | Lemma | ★ CROWN backward; CROWN точнее IBP |
+| `relu_Q/relu_lower_pos/neg/mixed/lower_bound_sound/upper_bound_sound` | Definition/Lemma/Theorem | ★ корректные нижние/верхние границы ReLU |
+| `relu_Q_nonneg` | Lemma |  |
+| `relu_Q_pos` | Lemma |  |
+| `relu_Q_neg` | Lemma |  |
+| `relu_Q_le_x` | Lemma |  |
+| `relu_Q_ge_x` | Lemma |  |
+| `Qsub_pos` | Lemma |  |
+| `Qsub_nonneg` | Lemma |  |
+| `triangle_nonneg` | Lemma |  |
+| `Qmult_le_l_neg_local` | Lemma |  |
+| `Qmult_le_cancel_r_pos` | Lemma |  |
+| `relu_upper_mixed` | Lemma |  |
+| `relu_upper_pos` | Lemma |  |
+| `relu_upper_neg` | Lemma |  |
+| `linear_fn` | Definition |  |
+| `crown_backward_nonneg/neg/sound/crown_width_le_ibp_width_mixed/crown_tighter_ibp` | Lemma/Theorem | ★ CROWN backward; CROWN точнее IBP |
+| `Qmult_le_compat_r_neg` | Lemma |  |
+| `ibp_relu_width` | Definition |  |
+| `triangle_le_u` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1251,15 +1837,17 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Totality of the pipeline/ASK/gate validators, gate-passed iff pass, convergence and paradigm-shift decidable, and extraction completeness.
 - **Role.** Reasoning-architecture (extraction readiness). Imports PipelineSemantics/DomainValidation.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** ToS PipelineSemantics, DomainValidation
+- **Imports.** Stdlib: Init.Nat, Lists.List, Bool.Bool, Extraction; ToS: DomainTypes; ToS: DomainValidation; ToS: PipelineSemantics
 - **E/R/R.** _Elements:_ валидаторы конвейера. _Roles:_ тотальность/разрешимость как роль извлекаемости. _Rules:_ validate_*_is_total; has_converged_decidable; extraction_completeness. _P4:_ валидаторы тотальны и разрешимы (Element) ⟹ извлекаемы в исполнимый код.
 - **Classical counterpart.** That validators/decision procedures are total/decidable (extractable) is routine; NEW: nothing -- totality/decidability of the reasoning-pipeline validators for extraction.
 - **Tags.** extraction, pipeline, decidable, exposition
 
-**Lemmas (1):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
+| `validate_pipeline_is_total` | Lemma |  |
+| `validate_ask_is_total` | Lemma |  |
 | `validate_pipeline/ask/gate_is_total/gate_passed_iff_pass/has_converged_decidable/needs_paradigm_shift_decidable/extraction_completeness` | Lemma | ★ валидаторы тотальны и разрешимы (извлекаемы) |
 
 **Key lemmas (deep):**
@@ -1278,17 +1866,35 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** A PipelineProcess, the pe_distance, convergence and paradigm-shift detection, gate passing, a fuel-bounded run_pipeline, convergence monotonicity, expansion triggering a shift, and shift preserving validation.
 - **Role.** Reasoning-architecture pipeline operational semantics. Imports DomainTypes. Self-contained.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** ToS DomainTypes
+- **Imports.** Stdlib: Init.Nat, Lists.List, Bool.Bool, Arith.PeanoNat, micromega.Lia; ToS: DomainTypes; ToS: DomainValidation
 - **E/R/R.** _Elements:_ итеративный конвейер рассуждения; расстояние pe_distance. _Roles:_ семантика прогона как роль; сходимость/paradigm-shift. _Rules:_ run_pipeline_bounded; has_converged; expanding_triggers_shift. _P4:_ прогон конвейера ФИНИТЕН (топливо); сходимость детектируется; расширение запускает сдвиг — рассуждение как финитный процесс (Element).
 - **Classical counterpart.** Operational semantics for an iterative pipeline with convergence, gates, and a paradigm-shift trigger is domain modelling; NEW is only the ToS reasoning-pipeline run semantics (bounded fuel, convergence detection, shift on expansion).
 - **Tags.** reasoning-pipeline, semantics, convergence, new-framing
 
-**Lemmas (2):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
-| `PipelineProcess/pe_distance/has_converged/needs_paradigm_shift/run_pipeline/bounded` | Definition/Lemma | ★ финитный прогон конвейера |
+| `PipelineIteration` | Definition |  |
+| `PipelineProcess/pe_distance/has_converged/needs_paradigm_shift/run_pipeline/bounded` | Definition/Fixpoint/Lemma | ★ финитный прогон конвейера |
+| `pipeline_process` | Definition |  |
+| `shift_ask` | Definition |  |
+| `gate_passed` | Definition |  |
+| `all_gates_passed` | Definition |  |
+| `first_failing_gate_helper` | Fixpoint |  |
+| `first_failing_gate` | Definition |  |
+| `run_pipeline_zero_fuel` | Lemma |  |
+| `run_pipeline_converged` | Lemma |  |
+| `run_pipeline_positive` | Lemma |  |
+| `pe_distance_sym` | Lemma |  |
+| `pe_distance_self` | Lemma |  |
+| `converged_self` | Lemma |  |
 | `convergence_monotone/expanding_triggers_shift/shift_preserves_erfragte/bumps_complexity/all_gates_implies_each` | Lemma | ★ сходимость монотонна; расширение ⟹ сдвиг |
+| `shift_preserves_sub_questions` | Lemma |  |
+| `gate_failure_breaks_all` | Lemma |  |
+| `no_failing_gate_means_all_pass` | Lemma |  |
+| `valid_pipeline_answer_earned` | Lemma |  |
+| `shift_preserves_ask_validation` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1306,18 +1912,30 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Partial-sum manipulation, geometric domination, the ratio test, power-series convergence (Cauchy), and the exponential series exp_series converging via its ratio bound.
 - **Role.** Calculus chain (power series / exp). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: RealField; ToS: MonotoneConvergence; ToS: SeriesConvergence
 - **E/R/R.** _Elements:_ степенные ряды; частичные суммы; exp-ряд. _Roles:_ сходимость как role-limit; ratio test как роль критерия. _Rules:_ ratio_test_abs ⟹ Cauchy; геом. доминирование; exp_series сходится. _P4:_ степенной ряд = ПРОЦЕСС частичных сумм (Element-стадии); сходимость через геометрическую мажоранту, предел — role-limit.
 - **Classical counterpart.** Convergence of power series via the ratio test and the exponential series are classical; NEW: nothing -- a constructive Q ratio test with geometric domination, applied to the exp series, 0-axiom.
 - **Tags.** power-series, exp, ratio-test, convergence, methods
 - **Notes.** 15.12.2026 (аудит тома, Часть XVI, 341-а): утверждения прежние; доказательства идут по явной оценке хвоста, `classic` не нужен — все объявления Closed under the global context. Новая лемма `cauchy_from_tail`.
 
-**Lemmas (2):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
-| `partial_sum_scale/split/geometric_domination/ratio_test_abs/power_term_ratio_bound` | Lemma | ★ ratio test через геом. доминирование |
-| `power_series_converges/limit/Qfact/exp_term/exp_series/exp_ratio_bound/exp_series_cauchy/exp_limit` | Definition/Lemma | ★ exp-ряд сходится (Cauchy) |
+| `Qabs_Qpow` | Lemma |  |
+| `partial_sum_scale/split/geometric_domination/ratio_test_abs/power_term_ratio_bound` | Lemma/Theorem | ★ ratio test через геом. доминирование |
+| `partial_sum_Qeq` | Lemma |  |
+| `cauchy_from_tail` | Lemma |  |
+| `power_series_converges/limit/Qfact/exp_term/exp_series/exp_ratio_bound/exp_series_cauchy/exp_limit` | Theorem/Definition/Fixpoint/Lemma | ★ exp-ряд сходится (Cauchy) |
+| `is_cauchy_Qeq_compat` | Lemma |  |
+| `Qfact_pos` | Lemma |  |
+| `Qfact_nonzero` | Lemma |  |
+| `exp_term_ratio` | Lemma |  |
+| `exp_term_abs_ratio` | Lemma |  |
+| `exp_term_zero` | Lemma |  |
+| `exp_partial_sum_zero` | Lemma |  |
+| `exp_series_zero` | Lemma |  |
+| `exp_term_pos` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1335,17 +1953,18 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Conditional probability (nonneg, <=1), Bayes' rule, independence (symmetric), and the base-rate / conjunction / gambler's fallacies formalized as detectable absurdities.
 - **Role.** Probability + reasoning-architecture link (fallacy detection). Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lia, ZArith
 - **E/R/R.** _Elements:_ условные вероятности; независимость. _Roles:_ Байес/независимость как роли; ошибки рассуждения как обнаружимые нарушения. _Rules:_ bayes_rule; conjunction_fallacy_absurd (P(A&B)>P(A) абсурд). _P4:_ вероятностные ошибки формализованы как ОБНАРУЖИМЫЕ нарушения (Element-проверка); мост к Architecture_of_Reasoning.
 - **Classical counterpart.** Conditional probability, Bayes' rule, independence, and the base-rate/conjunction/gambler's fallacies are classical; NEW is only the ToS framing: the fallacies formalized as detectable violations (e.g. conjunction P(A&B)>P(A) is absurd), tying to the reasoning-architecture branch.
 - **Tags.** probability, bayes, fallacy-detection, reasoning, new-framing
 
-**Lemmas (2):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
-| `cond_prob/nonneg/le_one/bayes_rule/independent/sym/cond` | Definition/Lemma | ★ Байес и независимость |
-| `base_rate_fallacy_detected/conjunction_fallacy_detected/absurd/gamblers_fallacy_detected/absurd/bayes_asymmetry` | Lemma | ★ ошибки как обнаружимые абсурды |
+| `Qnonneg_nonzero_pos` | Lemma |  |
+| `cond_prob/nonneg/le_one/bayes_rule/independent/sym/cond` | Definition/Lemma/Theorem | ★ Байес и независимость |
+| `base_rate_fallacy_detected/conjunction_fallacy_detected/absurd/gamblers_fallacy_detected/absurd/bayes_asymmetry` | Theorem | ★ ошибки как обнаружимые абсурды |
 
 **Key lemmas (deep):**
 
@@ -1363,21 +1982,46 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Closed collections of binary processes as pruned trees; a closed non-enumerable collection contains a perfect subtree (Cantor-Bendixson flavour); the structural dichotomy (enumerable or perfect, no intermediate) and process_continuum_hypothesis.
 - **Role.** Uncountability/process capstone (vein C/E). Imports ProcessTypes/ProcessDiagonal. Uses ShrinkingIntervals exports.
 - **Counts.** Qed 41 / Admitted 0 / axioms 2
-- **Imports.** ToS ProcessTypes, ProcessDiagonal, ShrinkingIntervals_ERR
+- **Imports.** Stdlib: Init.Nat, List, PeanoNat, Compare_dec, Cantor, Wf_nat, Lia, Bool; ToS: ToS_Axioms; ToS: ProcessTypes; ToS: ProcessDiagonal
 - **E/R/R.** _Elements:_ замкнутые коллекции бинарных процессов как pruned-деревья; совершенные поддеревья. _Roles:_ счётность против совершенного поддерева как дихотомия типов процесса. _Rules:_ замкнутая не-счётная коллекция содержит совершенное поддерево; промежуточного типа нет. _P4:_ ПРОЦЕССНАЯ дихотомия (счётно XOR совершенно), РАЗРЕШИМАЯ структурно — НЕ ZFC CH (та независима); континуум как процессное дерево, не кардинальный объект.
 - **Classical counterpart.** The (set-theoretic) Continuum Hypothesis is independent of ZFC (Goedel/Cohen); NEW is a DIFFERENT, decidable statement: a structural dichotomy for binary-process collections -- every closed collection is either enumerable OR contains a perfect (non-enumerable) subtree, with no intermediate process-type. NOT the ZFC CH.
 - **Tags.** continuum-hypothesis, process, dichotomy, perfect-subtree, vein-C, vein-E
 - **Notes.** 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): снизу: дихотомия о всяком дереве даёт LPO — `foundation/DichotomyOfCollections.v`.
 
-**Lemmas (5):**
+**Lemmas (30):**
 
 | name | kind | role |
 |---|---|---|
 | `is_closed/closed_has_tree/countable_union_from_fam/not_enum_superset` | Definition/Lemma | замкнутые коллекции и деревья |
+| `countable_union_enum` | Lemma |  |
+| `enum_add_one` | Lemma |  |
+| `extends_prefix_app_cons` | Lemma |  |
+| `extends_prefix_app_val` | Lemma |  |
+| `extends_prefix_to_bp_prefix` | Lemma |  |
+| `paths_extending_parent` | Lemma |  |
+| `paths_split_lr` | Lemma |  |
+| `not_enum_paths_child` | Lemma |  |
+| `paths_extending_empty_if_not_in_tree` | Lemma |  |
 | `perf_subtree/in_tree/not_enum/nonempty/has_child/is_perfect` | Definition/Lemma | ★ совершенное поддерево не-счётно |
-| `chain/chain_process/chain_in_perf/pick_dir/perf_path_is_T_path` | Definition/Lemma | цепь-путь в совершенном поддереве |
-| `path_classification/no_split_implies_enum/not_enum_has_perfect_subset` | Lemma | ★ не-счётность ⟹ совершенное подмножество |
+| `perf_subtree_root` | Lemma |  |
+| `perf_subtree_prefix_closed` | Lemma |  |
+| `chain/chain_process/chain_in_perf/pick_dir/perf_path_is_T_path` | Fixpoint/Definition/Lemma | цепь-путь в совершенном поддереве |
+| `chain_length` | Lemma |  |
+| `chain_other_enum` | Lemma |  |
+| `chain_nth_sigma` | Lemma |  |
+| `chain_nth_pick` | Lemma |  |
+| `chain_followers_eq` | Lemma |  |
+| `follows_chain_eq` | Lemma |  |
+| `path_classification/no_split_implies_enum/not_enum_has_perfect_subset` | Lemma/Theorem | ★ не-счётность ⟹ совершенное подмножество |
+| `chain_starts_with_sigma` | Lemma |  |
+| `chain_is_sigma_app` | Lemma |  |
+| `perf_subtree_has_splitting` | Lemma |  |
+| `perf_subtree_is_tree` | Lemma |  |
 | `process_continuum_hypothesis/no_intermediate_process_type/PCH_structural_dichotomy` | Theorem | ★ дихотомия: счётно XOR совершенно, без промежуточного типа |
+| `full_not_enum_restated` | Lemma |  |
+| `full_collection_closed` | Lemma |  |
+| `full_has_perfect` | Theorem |  |
+| `empty_closed_enum` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1396,19 +2040,25 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The flip (negation) diagonal of an enumeration of binary processes, its involutivity and difference at the diagonal point, binary_processes_not_enumerable, and the not-enumerable closure under supersets/injections.
 - **Role.** Uncountability core (vein E). Defines diagonal/binary_processes_not_enumerable. Imports ProcessTypes.
 - **Counts.** Qed 20 / Admitted 0 / axioms 1
-- **Imports.** ToS ProcessTypes
+- **Imports.** Stdlib: Init.Nat, List, PeanoNat, Lia, Bool, Classical_Pred_Type; ToS: ToS_Axioms; ToS: ProcessTypes
 - **E/R/R.** _Elements:_ перечисления бинарных процессов (nat→BinProcess); диагональ flip. _Roles:_ несчётность как правило (диагональ не в перечислении); flip = самоотрицание. _Rules:_ diagonal n = flip ((enum n) n); отличается от каждого enum n в точке n. _P4:_ несчётность бинарных процессов аксиомо-свободно (то же negb-семя, что cs/halting); BinProcess = nat→bool — процесс, не завершённое множество; БЕЗ Аксиомы Бесконечности.
 - **Classical counterpart.** Cantor's diagonal showing 2^N uncountable is classical; NEW is only the axiom-free process form: binary processes (nat->bool) are not enumerable via the flip diagonal, with NO Axiom of Infinity -- the same negb seed as the cs branch.
 - **Tags.** uncountability, diagonal, process, vein-E, no-AoI
 
-**Lemmas (4):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
 | `flip/diagonal/flip_involutive/flip_neq/flip_eq_iff` | Definition/Lemma | flip-диагональ и её свойства |
+| `flip_true` | Lemma |  |
+| `flip_false` | Lemma |  |
 | `diagonal_at_n/diagonal_ne_at_n/diagonal_differs/diagonal_constructive` | Lemma | ★ диагональ отличается от enum n в точке n |
-| `binary_processes_not_enumerable/cantor_for_processes/full_collection_not_enumerable/subcollection_not_enumerable` | Theorem | ★ бинарные процессы не перечислимы (Кантор, 0-ax) |
+| `binary_processes_not_enumerable/cantor_for_processes/full_collection_not_enumerable/subcollection_not_enumerable` | Theorem/Lemma | ★ бинарные процессы не перечислимы (Кантор, 0-ax) |
+| `not_enum_surj` | Lemma |  |
+| `diagonal_prefix_determines` | Lemma |  |
 | `not_enum_superset/inject/enum_subset` | Lemma | не-перечислимость замкнута под надмножествами/инъекциями |
+| `enum_empty_fun` | Lemma |  |
+| `bp_eq_not_enum_witness` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1426,18 +2076,26 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** GenProcess with observe and prefixes, process equivalence, the is_cauchy_gen predicate bridging Cauchy-Q sequences to processes, process maps preserving equivalence/Cauchy, and constant processes.
 - **Role.** Process-ontology core (vein C). Defines GenProcess/observe. Bridges CauchyReal to processes.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: Init.Nat, List, PeanoNat, Lia, QArith, Qabs, Lqa; ToS: TheoryOfSystems_Core_ERR; ToS: CauchyReal
 - **E/R/R.** _Elements:_ общие процессы GenProcess; их конечные префиксы/наблюдения. _Roles:_ observe как роль наблюдения; процесс как роль (поток, не объект). _Rules:_ prefix/observe; process_equiv; is_cauchy_gen мостит Cauchy-Q. _P4:_ процесс наблюдается КОНЕЧНЫМИ префиксами (Element-стадии); общая абстракция вены C, связывающая Cauchy-Q с потоками.
 - **Classical counterpart.** A general 'process = observation stream' with finite-prefix observation and a Cauchy structure is the constructive view of streams/reals; NEW: nothing -- the GenProcess abstraction with observe and Cauchy-Q bridge underlying the process ontology.
 - **Tags.** process, observe, cauchy-bridge, vein-C, new-framing
 
-**Lemmas (3):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
-| `GenProcess/observe/prefix/process_map/const_process/prefix_length/nth` | Definition/Lemma | общий процесс, наблюдение, префиксы |
+| `GenProcess/observe/prefix/process_map/const_process/prefix_length/nth` | Definition/Fixpoint/Lemma | общий процесс, наблюдение, префиксы |
 | `process_equiv/refl/sym/trans/process_map_equiv` | Definition/Lemma | эквивалентность процессов |
 | `is_cauchy_gen/cauchy_seq_is_gen_process/process_map_cauchy/compose/id` | Definition/Lemma | ★ мост Cauchy-Q ↔ процесс |
+| `gen_monotone` | Definition |  |
+| `Qdist` | Definition |  |
+| `cauchy_Q_equiv` | Lemma |  |
+| `const_process_cauchy` | Lemma |  |
+| `observe_in_prefix` | Lemma |  |
+| `monotone_shift` | Lemma |  |
+| `const_process_equiv` | Lemma |  |
+| `prefix_const` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1455,19 +2113,30 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** BinProcess (nat->bool) with prefix agreement and decidable equality at depth, BinCollection enumerability/emptiness, PrunedTree with splitting/path/perfect/isolated, and the decidability of tree membership and splitting.
 - **Role.** Substrate for ProcessDiagonal/ProcessContinuumHypothesis. Defines BinProcess/BinCollection/PrunedTree. Self-contained.
 - **Counts.** Qed 29 / Admitted 0 / axioms 1
-- **Imports.** Stdlib
+- **Imports.** Stdlib: Init.Nat, List, PeanoNat, Lia, Bool; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ бинарные процессы BinProcess=nat→bool; pruned-деревья; пути. _Roles:_ коллекции/деревья как роли пространства Кантора; совершенство/изолированность. _Rules:_ bp_prefix/agree; is_splitting/is_path/is_perfect; разрешимость членства в дереве. _P4:_ процессы и деревья конечно-наблюдаемы по префиксам (Element); пространство Кантора как процессный субстрат, не завершённое множество.
 - **Classical counterpart.** Cantor space 2^N, pruned trees, perfect sets, paths and enumerability are classical descriptive set theory; NEW: nothing -- the constructive process/tree substrate (BinProcess, PrunedTree, is_perfect) underlying the process-uncountability files.
 - **Tags.** cantor-space, pruned-tree, binary-process, decidable, methods
 
-**Lemmas (4):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
 | `BinProcess/bp_eq/bp_prefix/bp_agree/BinCollection/is_enumerable/is_empty` | Definition | бинарные процессы и коллекции |
 | `PrunedTree/is_tree/has_left/right/is_splitting/is_path/is_perfect/has_perfect_subset/is_isolated` | Definition | ★ pruned-деревья (совершенство/пути) |
+| `extends_prefix` | Definition |  |
 | `bp_agree_*/bp_prefix_*/bp_eq_dec_at_n/tree_mem_dec/has_left_dec/is_splitting_dec` | Lemma | ★ префиксы и разрешимость членства/расщепления |
-| `enumerable_empty/singleton_enumerable/enum_union_enum/not_enum_union/paths_extending` | Lemma | перечислимость замкнута под объединением; пути |
+| `bool_eq_dec` | Lemma |  |
+| `has_right_dec` | Lemma |  |
+| `enumerable_empty/singleton_enumerable/enum_union_enum/not_enum_union/paths_extending` | Lemma/Definition | перечислимость замкнута под объединением; пути |
+| `bp_eq_refl` | Lemma |  |
+| `bp_eq_sym` | Lemma |  |
+| `bp_eq_trans` | Lemma |  |
+| `tree_root` | Lemma |  |
+| `path_prefix_in_tree` | Lemma |  |
+| `extends_prefix_nil` | Lemma |  |
+| `extends_prefix_bp_prefix` | Lemma |  |
+| `paths_extending_nil` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1485,17 +2154,23 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The progress result with a benign-stuck classification, no value has a process/layer type, benign-stuck not a value and no step, the general progress theorem, and per-construct progress (beta/fst/snd/resolve/observe).
 - **Role.** Type-theory core (progress). Imports Typing_Expr/Reduction.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** ToS Typing_Expr, Reduction
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat; ToS: Expressions; ToS: Reduction; ToS: Typing_Expr
 - **E/R/R.** _Elements:_ замкнутые типизированные термы. _Roles:_ progress как роль безопасности (значение или шаг); benign-stuck. _Rules:_ well-typed closed ⟹ value ∨ steps ∨ benign-stuck. _P4:_ типизированный замкнутый терм НЕ застревает аварийно (Element): значение, шаг, или benign-stuck (безопасная нередуцируемость).
 - **Classical counterpart.** Progress (a well-typed closed term is a value or steps) is the standard progress half of type safety; NEW: nothing -- progress for the ToS language with a 'benign stuck' classification for non-reducible-but-safe forms.
 - **Tags.** progress, type-safety, benign-stuck, type-theory, methods
 
-**Lemmas (2):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
-| `is_benign_stuck/progress_result/no_value_has_process_type/layer_type/benign_stuck_no_step` | Definition/Lemma | классификация benign-stuck |
+| `is_benign_stuck/progress_result/no_value_has_process_type/layer_type/benign_stuck_no_step` | Inductive/Definition/Lemma | классификация benign-stuck |
+| `empty_ctx_var_impossible` | Lemma |  |
+| `benign_stuck_not_value` | Lemma |  |
 | `progress_general/progress/no_unexpected_stuck/progress_beta/fst_pair/snd_pair/resolve_const/observe_value` | Theorem/Lemma | ★ прогресс по каждой конструкции |
+| `progress_const_ok` | Lemma |  |
+| `progress_system_ok` | Lemma |  |
+| `progress_lam_ok` | Lemma |  |
+| `progress_exclusive` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -1513,17 +2188,24 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Multiplication of Cauchy processes (bounded, preserves Cauchy, commutative/associative/distributive), the inverse of a positive (apart-from-zero) real, and the field laws.
 - **Role.** Calculus chain (field structure over CauchyReal). Self-contained.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; CauchyReal
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal
 - **E/R/R.** _Elements:_ Cauchy-процессы; их произведения/обратные. _Roles:_ поле реалов-процессов; обратный для apart-from-zero. _Rules:_ умножение сохраняет Cauchy; обратный для положительного; дистрибутивность. _P4:_ реалы-процессы образуют ПОЛЕ; обратный требует apart-from-zero (конструктивная положительность), не просто ≠0 — честная конструктивная граница.
 - **Classical counterpart.** That the constructive reals form a field (multiplication, inverse of an apart-from-zero real) is classical constructive analysis; NEW: nothing -- multiplication/inverse on Cauchy processes preserving Cauchy, the field structure over RealProcess.
 - **Tags.** real-field, multiplication, inverse, apartness, methods
 
-**Lemmas (2):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
-| `cauchy_bounded/cauchy_mul/mul_is_cauchy/mul_comm/assoc/one/distrib_l/distrib_r` | Lemma | ★ умножение сохраняет Cauchy, поле-законы |
-| `cauchy_inv_is_cauchy/inv_pos/mul_inv_r_pos/pos_add/pos_mul` | Lemma | ★ обратный для положительного (apart-from-zero) |
+| `Qabs_Qmult` | Lemma |  |
+| `Qdiv_lt_from_mul` | Lemma |  |
+| `cauchy_bounded/cauchy_mul/mul_is_cauchy/mul_comm/assoc/one/distrib_l/distrib_r` | Lemma/Definition | ★ умножение сохраняет Cauchy, поле-законы |
+| `cauchy_mul_compat` | Lemma |  |
+| `cauchy_mul_one_r` | Lemma |  |
+| `cauchy_mul_one_l` | Lemma |  |
+| `cauchy_mul_zero_r` | Lemma |  |
+| `cauchy_mul_neg_r` | Lemma |  |
+| `cauchy_inv_is_cauchy/inv_pos/mul_inv_r_pos/pos_add/pos_mul` | Lemma/Definition | ★ обратный для положительного (apart-from-zero) |
 
 **Key lemmas (deep):**
 
@@ -1541,16 +2223,29 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Cauchy operations (abs/sub) preserving Cauchy, the rp_dist distance well-defined on equivalence classes, nonnegativity, symmetry, dist=0 iff equal, and the triangle inequality.
 - **Role.** Real-point (quotient) metric. Imports CauchyReal. Self-contained.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; CauchyReal
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Setoid, Morphisms; ToS: CauchyReal; ToS: RealPointSetoid
 - **E/R/R.** _Elements:_ реал-точки (классы Cauchy-эквивалентности); расстояние rp_dist. _Roles:_ метрика на реал-точках как роль. _Rules:_ rp_dist корректна на классах; nonneg/sym/triangle/eq_zero_iff. _P4:_ метрика определена на классах Cauchy-процессов (Element); расстояние = Cauchy-процесс модуля разности.
 - **Classical counterpart.** The metric on constructive reals (distance well-defined on equivalence classes, nonneg/sym/triangle) is classical constructive analysis; NEW: nothing -- the rp_dist metric on RealPoint (Cauchy-real quotient) with the metric axioms.
 - **Tags.** metric, real-point, cauchy, methods
 
-**Lemmas (2):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
+| `cs_const` | Lemma |  |
+| `cs_add` | Lemma |  |
+| `cs_neg` | Lemma |  |
+| `cs_sub` | Lemma |  |
+| `Qabs_abs_sub_le` | Lemma |  |
 | `cs_abs/cauchy_abs_is_cauchy/rp_dist/cs_rp_dist/rp_dist_compat` | Definition/Lemma | расстояние корректно на классах |
+| `cauchy_abs` | Definition |  |
+| `cauchy_abs_compat` | Lemma |  |
+| `cauchy_equiv_pointwise` | Lemma |  |
+| `cauchy_sub_compat` | Lemma |  |
+| `dist_of_dists_le` | Lemma |  |
+| `cauchy_dist_is_cauchy` | Lemma |  |
+| `pointwise_dist_is_cauchy` | Lemma |  |
+| `rp_dist_Proper` | Instance |  |
 | `rp_dist_nonneg/sym/self_zero/eq_zero_iff/triangle` | Lemma | ★ аксиомы метрики (включая треугольное) |
 
 **Key lemmas (deep):**
@@ -1569,16 +2264,21 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** RealPoint (the Cauchy-real setoid) with addition and multiplication shown well-defined on equivalence classes.
 - **Role.** Real-point setoid (quotient structure). Imports CauchyReal. Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; CauchyReal
+- **Imports.** Stdlib: QArith, Setoid, Morphisms; ToS: process.ProcessCore; ToS: CauchyReal; ToS: RealField
 - **E/R/R.** _Elements:_ реал-точки как сетоид (фактор по Cauchy-эквивалентности). _Roles:_ RealPoint как сетоид; операции корректны на классах. _Rules:_ add/mul well-defined на классах. _P4:_ реал = класс эквивалентности Cauchy-процессов; арифметика уважает классы (сетоид).
 - **Classical counterpart.** Constructive reals as a setoid (quotient by Cauchy equivalence) with well-defined operations is classical; NEW: nothing -- RealPoint as a setoid with addition/multiplication well-defined on classes.
 - **Tags.** setoid, real-point, quotient, exposition
 
-**Lemmas (1):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `RealPoint/realpoint_add_well_defined/mul_well_defined` | Definition/Lemma | ★ арифметика корректна на классах эквивалентности |
+| `cauchy_equiv_Equivalence` | Instance |  |
+| `process_equiv_Equivalence` | Instance |  |
+| `RealPoint/realpoint_add_well_defined/mul_well_defined` | Definition/Example | ★ арифметика корректна на классах эквивалентности |
+| `cauchy_add_Proper` | Instance |  |
+| `cauchy_mul_Proper` | Instance |  |
+| `cauchy_neg_Proper` | Instance |  |
 
 **Key lemmas (deep):**
 
@@ -1596,16 +2296,24 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The rp_in_ball predicate well-defined on equivalence classes and the centre lying in its own ball.
 - **Role.** Real-point topology (balls). Imports RealPointMetric. Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; RealPointMetric
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, Setoid, Morphisms; ToS: CauchyReal; ToS: RealPointSetoid; ToS: RealPointMetric
 - **E/R/R.** _Elements:_ реал-точки; открытые шары rp_in_ball. _Roles:_ топология реал-точек (шары) как роль. _Rules:_ rp_in_ball корректен на классах; центр в своём шаре. _P4:_ топология на фактор-классах (Element); шар = Cauchy-условие на расстояние.
 - **Classical counterpart.** Open balls and membership well-defined on the real-point quotient is classical; NEW: nothing -- rp_in_ball well-defined on classes with the centre in its own ball.
 - **Tags.** topology, real-point, ball, exposition
 
-**Lemmas (1):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
+| `cauchy_le_compat` | Lemma |  |
+| `cauchy_le_Proper` | Instance |  |
 | `rp_in_ball/well_defined/centre` | Definition/Lemma | ★ шар корректен на классах; центр в своём шаре |
+| `rp_in_ball_contains_boundary` | Lemma |  |
+| `rp_in_open_ball` | Definition |  |
+| `rp_in_open_ball_well_defined` | Lemma |  |
+| `rp_in_open_ball_centre` | Lemma |  |
+| `rp_open_ball_excludes_boundary` | Lemma |  |
+| `rp_open_ball_is_open` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1623,18 +2331,30 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** A reasoning pipeline contraction, convergence to a unique fixed point, iteration bounds, start-independence, stall analysis (near fixed point), paradigm-shift resets, perturbation, and the confidence gap vanishing.
 - **Role.** Convergence application (Regulus bridge). Builds on FixedPoint. Self-contained.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; FixedPoint
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, QArith.Qminmax, micromega.Lqa, micromega.Lia, ZArith.ZArith, Arith.PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence; ToS: SeriesConvergence; ToS: FixedPoint
 - **E/R/R.** _Elements:_ конвейер рассуждения как итеративный процесс; уверенность. _Roles:_ сходимость к единственному ответу как role-limit; paradigm shift как сброс. _Rules:_ pipeline contraction ⟹ converges; stall ⟹ near fixpoint; confidence_gap_vanishes. _P4:_ рассуждение = процесс сжатия к единственному ответу (role-limit); итерации актуальны (Element); скорость и независимость от старта явны (FixedPoint).
 - **Classical counterpart.** A contraction-based iterative process converging to a unique fixed point (with stall/perturbation analysis) is classical; NEW is only the ToS application: a reasoning pipeline as a contraction converging to a unique answer, with paradigm-shift resets and confidence-gap vanishing.
 - **Tags.** reasoning, convergence, contraction, regulus, methods
 
-**Lemmas (3):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
+| `confidence_lo` | Definition |  |
+| `confidence_hi` | Definition |  |
 | `is_pipeline/pipeline_in_range/initial_displacement_bounded/pipeline_converges/limit` | Definition/Lemma | ★ конвейер сходится |
+| `pipeline_approximate_fixpoint` | Lemma |  |
+| `step_size_bound` | Lemma |  |
 | `convergence_iteration_bound/sufficient_iterations_exist/start_independent/unique_convergence/unique_fixpoint` | Lemma | ★ оценка итераций; единственный стартонезависимый предел |
+| `qpow_vanishes` | Lemma |  |
+| `pipeline_start_independent` | Lemma |  |
+| `stall_iterate_bound` | Lemma |  |
 | `stall_means_near_fixpoint/paradigm_shift_resets/in_range/perturbation/confidence_gap_vanishes` | Lemma | stall/paradigm-shift; уверенность сходится |
+| `pipeline_unique_convergence` | Lemma |  |
+| `pipeline_unique_fixpoint` | Lemma |  |
+| `pipeline_perturbation` | Lemma |  |
+| `pipeline_iterate_contraction` | Lemma |  |
+| `displacement_vanishes` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1652,18 +2372,35 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The step relation (beta, fst/snd of pairs, resolve), multi_step, a try_step fuel evaluator, eval_fuel terminating, step determinism, value-no-step, and multi-step congruences.
 - **Role.** Type-theory core (operational semantics). Defines step/eval_fuel. Imports Expressions. June 2026 wave-4 tail: eval_fuel_terminates was the vacuous exists v, eval_fuel fuel e = v -> valuehood decidability at every fuel stage (via is_value_dec).
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** ToS Expressions
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, micromega.Lia; ToS: Expressions
 - **E/R/R.** _Elements:_ шаги редукции step; топливная оценка eval_fuel. _Roles:_ малый шаг как роль вычисления; детерминизм. _Rules:_ beta/fst/snd/resolve; step_deterministic; value_no_step. _P4:_ вычисление детерминировано и финитно (eval_fuel terminates); значение не шагает — нормальная форма (Element).
 - **Classical counterpart.** Small-step operational semantics (beta, projections), fuel-based evaluation, determinism and value-no-step are standard; NEW: nothing -- the ToS language step relation with deterministic small-step and fuel evaluation that terminates.
 - **Tags.** reduction, operational-semantics, deterministic, fuel, type-theory, methods
 
-**Lemmas (3):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
-| `step/multi_step/try_step/eval_fuel/eval_fuel_terminates/eval_fuel_value` | Definition/Lemma | ★ малый шаг и топливная оценка (финитна) |
+| `step/multi_step/try_step/eval_fuel/eval_fuel_terminates/eval_fuel_value` | Inductive/Fixpoint/Lemma | ★ малый шаг и топливная оценка (финитна) |
+| `try_step_app_lam_rhs` | Definition |  |
+| `try_step_app_lam_eq` | Lemma |  |
+| `try_step_app_lam_val` | Lemma |  |
+| `try_step_app_lam_step` | Lemma |  |
+| `try_step_app_lam_stuck` | Lemma |  |
+| `try_step_app_nval_rhs` | Definition |  |
+| `try_step_value_none` | Lemma |  |
+| `eval_fuel_zero` | Lemma |  |
+| `try_step_fst_pair_rhs` | Definition |  |
+| `try_step_fst_pair_eq` | Lemma |  |
+| `try_step_fst_pair` | Lemma |  |
+| `try_step_snd_pair_rhs` | Definition |  |
+| `try_step_snd_pair_eq` | Lemma |  |
+| `try_step_snd_pair` | Lemma |  |
+| `try_step_some_step` | Lemma |  |
 | `step_deterministic/value_no_step_rel/try_step_none_value/l5_step_deterministic` | Lemma | ★ шаг детерминирован; значение не шагает |
+| `resolve_const_step` | Lemma |  |
 | `multi_step_app_fun/arg/pair_left/fst/snd/step_implies_not_value` | Lemma | конгруэнции multi-step |
+| `multi_step_pair_right` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1681,17 +2418,22 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Riemann sums (constant/add/scale/nonneg/monotone/abs-bound), the telescope collapse, a grid FTC (ftc_grid), affine/constant integrals, and linearity/comparison.
 - **Role.** Calculus chain (Riemann integration). Self-contained.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: Differentiation; ToS: MeanValueTheorem
 - **E/R/R.** _Elements:_ Риман-суммы на сетке над Q. _Roles:_ интеграл как предел Риман-сумм; телескоп связывает с FTC. _Rules:_ линейность/монотонность сумм; telescope_collapse; ftc_grid. _P4:_ Риман-сумма конечна (Element-стадия); интеграл — предел процесса; FTC через телескоп с явной ошибкой.
 - **Classical counterpart.** Riemann sums, their linearity/monotonicity/telescoping, and a grid FTC are classical; NEW: nothing -- a constructive Q Riemann sum with telescope-collapse FTC and explicit error bounds.
 - **Tags.** riemann, integration, FTC, telescope, methods
 
-**Lemmas (2):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `riemann_sum/tele_sum/const/add/scale/nonneg/monotone/abs_bound/width/global_bound` | Definition/Lemma | Риман-суммы и их свойства |
+| `riemann_sum/tele_sum/const/add/scale/nonneg/monotone/abs_bound/width/global_bound` | Fixpoint/Lemma | Риман-суммы и их свойства |
 | `telescope_collapse/rs_tele_error_bound/ftc_grid/ftc_constant/affine/nonneg_integral/linearity/comparison` | Lemma | ★ телескоп-коллапс; сеточный FTC |
+| `rs_tele_error_level` | Lemma |  |
+| `grid_step_antitone` | Lemma |  |
+| `ftc_grid_eventually` | Theorem |  |
+| `udiff_add` | Lemma |  |
+| `udiff_scale` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1709,21 +2451,72 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Role assignment grounded in L4 (no orphans), the E/R/R category separation, deterministic role resolution, status functions, acyclic dependencies, and the unification: circular_dep_is_paradox with Russell/Liar exhibited as circular status dependencies; negb_no_fixpoint the seed.
 - **Role.** Core E/R/R well-formedness + paradox unification (vein E). Defines RoleAssignment/ERR_WellFormed. Imports Core_ERR.
 - **Counts.** Qed 50 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** Stdlib: Init.Nat, List, PeanoNat, Lia, Classical_Pred_Type; ToS: ToS_Axioms; ToS: TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ роли, их кандидаты, назначения; статусы; зависимости. _Roles:_ RoleAssignment grounded в L4; ERR_WellFormed; статус как роль. _Rules:_ resolve_role детерминирован; зависимости ацикличны; circular status ⟹ парадокс. _P4:_ роль обоснована L4 (нет сирот); парадокс = циркулярная Status-зависимость s=f(s); negb_no_fixpoint — семя; реификация самоотрицающей роли запрещена.
 - **Classical counterpart.** That self-referential paradoxes (Russell, Liar) are fixed points of a negation/self-application is the Tarski-Lawvere insight; NEW is only the in-repo unification: every paradox = a circular STATUS dependency (s = f(s)), blocked by L4-grounded acyclic role assignment, with negb_no_fixpoint the seed.
 - **Tags.** roles, ERR, paradox, circular-status, L4, vein-E, well-formedness
 
-**Lemmas (7):**
+**Lemmas (58):**
 
 | name | kind | role |
 |---|---|---|
-| `ConcreteRoles/Plan/State/slot_zero_or_one/fill/fill_at/fill_other/release/release_at/release_other/essential_has_one/operational` | Module | ★ построение от роли: объявленная роль даёт одно место, 0 или 1 носитель; назначение и освобождение |
-| `RoleAssignment/positions_grounded/L4_grounded/grounded_unique_bearer/check_role_positions/unique_role_bearers_iff/concrete_assignments_grounded/L4_grounded_implies_no_orphans/ERR_Category/CategorizedComponent/categories_exclusive` | Definition/Lemma | проверка прежних записей: покрытие мест (positions_grounded) и единственность носителя роли при UniquePerRole; E/R/R-категории исключительны |
+| `ElemOf` | Definition |  |
+| `ConcreteRoles/Plan/State/slot_zero_or_one/fill/fill_at/fill_other/release/release_at/release_other/essential_has_one/operational` | Module/Record/Theorem/Definition/Lemma | ★ построение от роли: объявленная роль даёт одно место, 0 или 1 носитель; назначение и освобождение |
+| `eligible` | Definition |  |
+| `empty` | Definition |  |
+| `count` | Definition |  |
+| `key_eq` | Definition |  |
+| `staffed` | Definition |  |
+| `role_instances_per_level` | Lemma |  |
+| `RoleAssignment/positions_grounded/L4_grounded/grounded_unique_bearer/check_role_positions/unique_role_bearers_iff/concrete_assignments_grounded/L4_grounded_implies_no_orphans/ERR_Category/CategorizedComponent/categories_exclusive` | Record/Definition/Lemma/Theorem/Inductive | проверка прежних записей: покрытие мест (positions_grounded) и единственность носителя роли при UniquePerRole; E/R/R-категории исключительны |
+| `assignment_role_id` | Definition |  |
+| `unique_role_positions` | Definition |  |
+| `check_role_positions_spec` | Lemma |  |
+| `err_cat_eq_dec` | Lemma |  |
+| `err_element_not_rule` | Theorem |  |
+| `err_rule_not_element` | Theorem |  |
+| `role_level_valid` | Definition |  |
+| `role_instance_respects_P2` | Lemma |  |
+| `role_candidates` | Definition |  |
+| `wf_L5_from_structure` | Lemma |  |
 | `resolve_role/resolve_role_deterministic/resolve_role_le_all_candidates` | Definition/Lemma | ★ детерминированный резолв роли (минимум кандидатов) |
-| `StatusFunction/status_deterministic/status_context_independent/ERR_WellFormed/wf_has_L5` | Definition/Lemma | статус детерминирован; well-formedness |
+| `ElementStatus` | Inductive |  |
+| `StatusFunction/status_deterministic/status_context_independent/ERR_WellFormed/wf_has_L5` | Definition/Lemma/Record | статус детерминирован; well-formedness |
+| `concrete_assignments` | Definition |  |
 | `zero_role/successor_role/nat_role_coverage/nat_roles_disjoint/err_category_exhaustive` | Definition/Lemma | конкретные роли nat; покрытие/дизъюнктность |
+| `zero_fulfills_zero_role` | Lemma |  |
+| `succ_fulfills_successor_role` | Lemma |  |
+| `err_categories_distinct` | Lemma |  |
+| `RoleFilling` | Definition |  |
+| `filling_valid` | Definition |  |
+| `fillings_respect_levels` | Definition |  |
+| `filling_parent_differs` | Lemma |  |
+| `filling_three_levels` | Lemma |  |
+| `MathStatus` | Inductive |  |
+| `EpistemicStatus` | Inductive |  |
+| `math_status_eq_dec` | Lemma |  |
+| `ep_status_eq_dec` | Lemma |  |
+| `StatusAssignment` | Record |  |
+| `status_assignment_deterministic` | Lemma |  |
+| `DepDirection` | Inductive |  |
 | `Dependency/deps_acyclic/strongly_acyclic/vertical_deps_acyclic/wf4_no_self_dep` | Definition/Lemma | ацикличные зависимости |
+| `no_direct_loop` | Definition |  |
+| `ranked_by` | Definition |  |
+| `check_rank` | Definition |  |
+| `check_rank_spec` | Lemma |  |
+| `check_rank_sound` | Lemma |  |
+| `dep_path` | Inductive |  |
+| `deps_no_return` | Definition |  |
+| `path_lowers_rank` | Lemma |  |
+| `acyclic_no_return` | Theorem |  |
+| `no_return_no_loop` | Lemma |  |
+| `acyclic_no_direct_loop` | Lemma |  |
+| `reachable_in` | Fixpoint |  |
+| `ERR_WellFormed_Full` | Record |  |
+| `wf4_implies_category_separation` | Theorem |  |
+| `wf4_filling_below_parent` | Theorem |  |
+| `wf4_no_filling_in_own_level` | Theorem |  |
+| `wf4_no_return` | Theorem |  |
 | `circular_status/circular_dep_is_paradox/russell_is_circular_status/liar_is_circular_status/no_fixpoint_no_status/negb_no_fixpoint/well_formed_no_paradox` | Definition/Lemma | ★ парадокс = циркулярный статус; Рассел/Лжец унифицированы; negb-семя |
 
 **Key lemmas (deep):**
@@ -1743,17 +2536,24 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Interval widening (strictly larger, preserves containment), rounding-safe bounds, IBP rounding steps, CROWN-affine rounding, and double-rounding error -- sound numeric verification.
 - **Role.** Verified numerics (interval rounding). Pairs with PInterval_CROWN. Self-contained.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lqa
 - **E/R/R.** _Elements:_ интервалы; расширение (widening). _Roles:_ округление-безопасность как роль (расширение сохраняет вложение). _Rules:_ widen_strictly_larger; rounding_safe; interval_subset_widened. _P4:_ расширение интервала СОХРАНЯЕТ вложение (Element): округление безопасно (содержит истину), не теряет корректность.
 - **Classical counterpart.** Sound interval rounding (widening preserves containment, idempotent up to error) for verified numerics is standard interval arithmetic; NEW: nothing -- a constructive Q widening with rounding-safe bounds tying to the CROWN neural-net verification.
 - **Tags.** rounding-safety, interval-arithmetic, CROWN, verified-numerics, methods
 
-**Lemmas (2):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
 | `in_interval/widen_lo/hi/in_widened/widen_strictly_larger/interval_subset_widened` | Definition/Lemma | ★ расширение сохраняет вложение |
-| `rounding_safe/ibp_safe/rounding_step/crown_affine_rounding/double_rounding_error` | Lemma | ★ округление безопасно (CROWN-аффинное) |
+| `rounding_safe/ibp_safe/rounding_step/crown_affine_rounding/double_rounding_error` | Theorem/Definition/Lemma | ★ округление безопасно (CROWN-аффинное) |
+| `rounding_nonneg` | Lemma |  |
+| `ibp_rounding_base` | Lemma |  |
+| `ibp_two_steps` | Lemma |  |
+| `crown_affine_rounding_neg` | Lemma |  |
+| `widen_width` | Lemma |  |
+| `ibp_width_increase` | Lemma |  |
+| `rounding_idempotent_approx` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1771,18 +2571,38 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Partial inverses of two injections, the B-rooted depth classification of chains, the explicit bijection h built by the back-and-forth chain separation, and its injectivity/surjectivity.
 - **Role.** Cardinality (Schroeder-Bernstein, constructive). Pairs with settheory/CardinalityWithoutChoice. Self-contained.
 - **Counts.** Qed 22 / Admitted 0 / axioms 2
-- **Imports.** Stdlib
+- **Imports.** Stdlib: Classical_Pred_Type, Init.Nat, PeanoNat, Wf_nat; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ две инъекции f,g; цепи и их корневая глубина. _Roles:_ биекция h как роль, построенная back-and-forth; B-rooted глубина классифицирует цепи. _Rules:_ chain_separation по корню; h инъективна и сюръективна. _P4:_ Шрёдер-Бернштейн КОНСТРУКТИВНО (явная h через корневую глубину цепей), без выбора — Element-сторона кардинальности.
 - **Classical counterpart.** The Schroeder-Bernstein theorem (mutual injections => bijection) is classical; NEW is only the constructive back-and-forth (chain/rooted-depth) form over the ToS setting, with the bijection h built explicitly, no choice.
 - **Tags.** schroeder-bernstein, cardinality, back-and-forth, no-AC, new-framing
 
-**Lemmas (3):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
+| `em_inf` | Lemma |  |
+| `f_preimage_unique` | Lemma |  |
+| `g_preimage_unique` | Lemma |  |
 | `f_inv/g_inv/f_inv_spec/g_inv_spec/no_f_preimage/no_g_preimage` | Definition/Lemma | частичные обратные инъекций |
-| `B_rooted_depth/B_rooted/depth_A_to_B/B_to_A/g_preserves_B_rooted/chain_separation` | Definition/Lemma | ★ классификация цепей по корневой глубине |
+| `B_rooted_depth/B_rooted/depth_A_to_B/B_to_A/g_preserves_B_rooted/chain_separation` | Inductive/Definition/Lemma | ★ классификация цепей по корневой глубине |
+| `B_rooted_in_B_depth` | Inductive |  |
+| `B_rooted_in_B` | Definition |  |
+| `B_rooted_depth_has_g_preimage` | Lemma |  |
+| `B_rooted_has_g_preimage` | Lemma |  |
+| `depth_A_to_B_aux` | Lemma |  |
+| `B_rooted_in_B_implies_B_rooted_g` | Lemma |  |
+| `f_preimage_B_rooted` | Lemma |  |
 | `h/h_injective/h_surjective/Schroeder_Bernstein` | Definition/Theorem | ★ явная биекция h (инъективна+сюръективна) |
+| `back` | Inductive |  |
+| `A_stops` | Definition |  |
+| `B_stops` | Definition |  |
+| `never_stops` | Definition |  |
+| `back_extend` | Lemma |  |
+| `B_rooted_depth_back` | Lemma |  |
+| `back_B_rooted_depth` | Lemma |  |
+| `B_rooted_iff_B_stops` | Lemma |  |
+| `chain_trichotomy` | Theorem |  |
+| `Schroeder_Bernstein_definite` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -1800,18 +2620,30 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Qpow machinery (monotone, vanishing), Bernoulli's inequality, the geometric series Cauchy/limit, the comparison test, absolute convergence, and nonneg upper bounds.
 - **Role.** Calculus chain (series). Self-contained.
 - **Counts.** Qed 22 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence
 - **E/R/R.** _Elements:_ ряды; Qpow степени; частичные суммы. _Roles:_ сходимость как role-limit; comparison/absolute как критерии. _Rules:_ Qpow_vanish; geometric_series_cauchy; comparison_test. _P4:_ ряд = процесс частичных сумм (Element); геометрический ряд сходится с явной скоростью (Qpow_vanish).
 - **Classical counterpart.** Geometric series, the comparison test, absolute convergence and Bernoulli's inequality are classical; NEW: nothing -- a constructive Q treatment (Qpow machinery, geometric Cauchy, comparison/absolute convergence).
 - **Tags.** series, geometric, comparison-test, convergence, methods
 - **Notes.** 15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства сравнения и абсолютной сходимости — прямо из критерия Коши, без теоремы о монотонной последовательности; на `classic` осталась `partial_sum_nonneg_bound`.
 
-**Lemmas (2):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
-| `Qpow/nonneg/monotone_dec/vanish/cauchy/limit_zero/bernoulli_ineq` | Definition/Lemma | ★ Qpow убывает к нулю; неравенство Бернулли |
-| `geometric_sum_identity/partial_sum_bound/geometric_series_cauchy/comparison_test/absolute_convergence/series_limit/geometric_limit` | Lemma | ★ геом. ряд Cauchy; comparison/absolute |
+| `Qpow/nonneg/monotone_dec/vanish/cauchy/limit_zero/bernoulli_ineq` | Fixpoint/Lemma | ★ Qpow убывает к нулю; неравенство Бернулли |
+| `Qpow_bound_1` | Lemma |  |
+| `Qpow_wd` | Lemma |  |
+| `Qpow_1` | Lemma |  |
+| `Qpow_mul_distr` | Lemma |  |
+| `Qpow_inv_cancel` | Lemma |  |
+| `Qpow_pos` | Lemma |  |
+| `partial_sum` | Fixpoint |  |
+| `partial_sum_nonneg_inc` | Lemma |  |
+| `partial_sum_monotone` | Lemma |  |
+| `partial_sum_nonneg_bound` | Lemma |  |
+| `Qle_div_r` | Lemma |  |
+| `geometric_sum_identity/partial_sum_bound/geometric_series_cauchy/comparison_test/absolute_convergence/series_limit/geometric_limit` | Lemma/Theorem/Definition | ★ геом. ряд Cauchy; comparison/absolute |
+| `series_nonneg_upper_bound` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1827,23 +2659,179 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Uncountability of [0,1] cap Q via adaptive ternary trisection (axiom-free, no AoI)**
 
 - **Topic.** The flagship uncountability file (167 Qed): bisection and trisection interval processes over Q, the Archimedean/pow2/pow3 machinery, a smart trisection that adaptively avoids each enumerated real E_n keeping a 2*delta < w/3 gap, the diagonal interval process Cauchy and in [0,1], and unit_interval_uncountable_trisect_v2.
-- **Role.** Uncountability FLAGSHIP (vein E). Exports unit_interval_uncountable_trisect_v2 (used by PCH). Axiom-free. Invariant-heavy (~3600 lines).
+- **Role.** Uncountability FLAGSHIP (vein E). Exports unit_interval_uncountable_trisect_v2 (used by PCH). Axiom-free. Invariant-heavy (~3600 lines). Imports note (hand-written, moved from the imports field 2026-12-23): ToS_Axioms (classic).
 - **Counts.** Qed 166 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; ToS_Axioms (classic)
+- **Imports.** Stdlib: QArith, Qabs, Qfield, Lia, ZArith, PeanoNat, PArith.Pnat, Classical_Pred_Type; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ вложенные интервалы над Q; трисекции; перечисление E реалов-процессов. _Roles:_ несчётность как ПРАВИЛО (диагональ-интервал избегает каждого E_n); трисекция как роль уклонения. _Rules:_ smart_trisect выбирает треть, держа зазор 2*delta < w/3 от E_n; диагональ-интервал — Cauchy в [0,1]. _P4:_ несчётность БЕЗ завершённой ℝ и БЕЗ Аксиомы Бесконечности: диагональ — конечно-стадийный процесс уклонения над Q; «избегает каждого перечисленного» — правило, не объект.
 - **Classical counterpart.** Cantor's uncountability of [0,1] (a diagonal avoiding every enumerated point) is classical and usually phrased via decimal digits and the Axiom of Infinity; NEW is the ternary nested-interval form: a TRISECTION that adaptively avoids each enumerated real, axiom-free over Q (no completed real line, no AoI), with a synced 2*delta < w/3 invariant.
 - **Tags.** uncountability, trisection, no-AoI, vein-E, diagonal, cauchy, flagship
 
-**Lemmas (6):**
+**Lemmas (162):**
 
 | name | kind | role |
 |---|---|---|
-| `RealProcess/is_Regular_Cauchy/IntervalProcess/pow2/pow3/pow10/Archimedean*/width_shrinks` | Definition/Lemma | процессы, регулярность Коши, архимедова машина (степени 2/3/10) |
-| `BisectionState/bisect_*/bisect_is_Cauchy/midpoint_in_interval*` | Definition/Lemma | бисекционный процесс (Cauchy, вложенность) |
-| `TrisectChoice/trisect_left/middle/right/trisect_*_valid/nested/smart_trisect_choice` | Definition/Lemma | ★ трисекция и умный выбор трети |
+| `RealProcess/is_Regular_Cauchy/IntervalProcess/pow2/pow3/pow10/Archimedean*/width_shrinks` | Definition/Record/Fixpoint/Theorem/Lemma | процессы, регулярность Коши, архимедова машина (степени 2/3/10) |
+| `is_Cauchy` | Definition |  |
+| `regular_modulus` | Definition |  |
+| `midpoint_process` | Definition |  |
+| `Qplus_comm_le` | Lemma |  |
+| `Qle_plus_to_minus` | Lemma |  |
+| `Qpow2` | Definition |  |
+| `Qpow2_pos` | Lemma |  |
+| `Qpow2_double` | Lemma |  |
+| `pow2_mono` | Lemma |  |
+| `pow2_mono_Z` | Lemma |  |
+| `Qpow3` | Definition |  |
+| `Qpow3_pos` | Lemma |  |
+| `Qpow3_neq0` | Lemma |  |
+| `Qpow3_triple` | Lemma |  |
+| `pow3_pos` | Lemma |  |
+| `trisect_width_formula` | Lemma |  |
+| `trisect_delta_bound` | Lemma |  |
+| `pow3_ge_Sn` | Lemma |  |
+| `pow3_mono` | Lemma |  |
+| `Qpow3_inv_mono` | Lemma |  |
+| `pow2_ge_Sn` | Lemma |  |
+| `pow2_exceeds_pos` | Lemma |  |
+| `pow2_unbounded` | Lemma |  |
+| `pow2_nat_pos` | Lemma |  |
+| `pow2_nat_nonzero` | Lemma |  |
+| `pow2_eq_of_nat` | Lemma |  |
+| `inv_mono_pow2` | Lemma |  |
+| `Regular_implies_Cauchy` | Lemma |  |
+| `Qlt_minus_pos` | Lemma |  |
+| `halving_width` | Lemma |  |
+| `shrinking_interval_Cauchy` | Theorem |  |
+| `Qpow10` | Definition |  |
+| `Qpow10_pos` | Lemma |  |
+| `geometric_bound_eq` | Lemma |  |
+| `geometric_bound_step` | Lemma |  |
+| `digit_sum` | Fixpoint |  |
+| `digit_sum_closed` | Lemma |  |
+| `Qpow10_nonzero` | Lemma |  |
+| `digit_sum_bounded` | Lemma |  |
+| `pow10_S_eq` | Lemma |  |
+| `pow10_ge_n` | Lemma |  |
+| `pow10_exceeds` | Lemma |  |
+| `archimedean_pow10` | Lemma |  |
+| `Enumeration` | Definition |  |
+| `valid_enumeration` | Definition |  |
+| `valid_regular_enumeration` | Definition |  |
+| `valid_regular_implies_valid` | Lemma |  |
+| `equiv` | Definition |  |
+| `not_equiv` | Definition |  |
+| `BisectionState/bisect_*/bisect_is_Cauchy/midpoint_in_interval*` | Record/Definition/Lemma/Fixpoint/Theorem | бисекционный процесс (Cauchy, вложенность) |
+| `initial_width` | Definition |  |
+| `midpoint_ge_left` | Lemma |  |
+| `midpoint_le_right` | Lemma |  |
+| `midpoint_in_earlier_interval` | Lemma |  |
+| `points_in_interval_diff` | Lemma |  |
+| `midpoint_in_earlier_interval_indexed` | Lemma |  |
+| `precision_buffer` | Definition |  |
+| `adaptive_ref` | Definition |  |
+| `midpoint_left_gap` | Lemma |  |
+| `midpoint_right_gap` | Lemma |  |
+| `Z_triple` | Lemma |  |
+| `pos_expand` | Lemma |  |
+| `Qabs_nonneg_eq` | Lemma |  |
+| `Qabs_nonpos_eq` | Lemma |  |
+| `Qabs_Qle_condition` | Lemma |  |
+| `left_mid_le_parent_mid` | Lemma |  |
+| `parent_mid_le_right_mid` | Lemma |  |
+| `gap_left_identity` | Lemma |  |
+| `gap_right_identity` | Lemma |  |
+| `neg_gap_right` | Lemma |  |
+| `gap_left_simplified` | Lemma |  |
+| `gap_left_case` | Lemma |  |
+| `gap_right_case` | Lemma |  |
+| `gap_left_case_abs` | Lemma |  |
+| `Qge_Qeq_compat` | Lemma |  |
+| `Qle_compat_r` | Lemma |  |
+| `Qle_compat_l` | Lemma |  |
+| `gap_right_case_abs` | Lemma |  |
+| `exclusion_with_gap` | Lemma |  |
+| `D_ref_distance_from_boundary` | Lemma |  |
+| `TrisectChoice/trisect_left/middle/right/trisect_*_valid/nested/smart_trisect_choice` | Inductive/Definition/Lemma | ★ трисекция и умный выбор трети |
+| `trisect_step` | Definition |  |
+| `trisect_left_width` | Lemma |  |
+| `trisect_middle_width` | Lemma |  |
+| `trisect_right_width` | Lemma |  |
+| `Qminus_nonneg` | Lemma |  |
+| `Qdiv3_nonneg` | Lemma |  |
+| `Qdiv3_le` | Lemma |  |
+| `Qmult_2_nonneg` | Lemma |  |
+| `trisect_left_right_bound` | Lemma |  |
+| `trisect_middle_left_bound` | Lemma |  |
+| `trisect_middle_right_bound` | Lemma |  |
+| `trisect_right_left_bound` | Lemma |  |
+| `trisect_left_nested` | Lemma |  |
+| `trisect_middle_nested` | Lemma |  |
+| `trisect_right_nested` | Lemma |  |
+| `trisect_step_nested` | Lemma |  |
+| `Qle_diff_nonneg` | Lemma |  |
+| `Qplus_nonneg2` | Lemma |  |
+| `interval_diameter_bound` | Lemma |  |
+| `Qabs_gap_lower` | Lemma |  |
+| `Qabs_gap_lower_sym` | Lemma |  |
+| `in_interval_upper` | Lemma |  |
+| `in_interval_lower` | Lemma |  |
+| `confidence_interval` | Definition |  |
+| `conf_below` | Definition |  |
+| `conf_above` | Definition |  |
+| `Qle_minus_compat` | Lemma |  |
+| `Qlt_sub_iff` | Lemma |  |
+| `Qminus_lt_compat_r` | Lemma |  |
+| `Qlt_minus_to_plus` | Lemma |  |
+| `conf_below_gives_right` | Lemma |  |
+| `conf_above_gives_left` | Lemma |  |
+| `gap_when_right` | Lemma |  |
+| `gap_when_left` | Lemma |  |
+| `smart_choice_excludes_confidence` | Lemma |  |
+| `trisect_iter_smart` | Fixpoint |  |
+| `trisect_ref` | Definition |  |
 | `avoid_E_adaptive/diagonal_intervals_adaptive/E_n_excluded_from_next_interval*/diagonal_adaptive_in_interval` | Definition/Lemma | ★ адаптивное уклонение от E_n с зазором |
-| `trisect_delta/third_width_gt_6_delta/gap_gt_third_implies_ge_6delta/trisect_iter_v2/diagonal_trisect_v2` | Lemma/Definition | ★ синхро-инвариант зазора 2*delta < w/3 |
+| `avoid_E` | Definition |  |
+| `diagonal_intervals` | Definition |  |
+| `unit_interval_valid` | Lemma |  |
+| `unit_interval_valid_le` | Lemma |  |
+| `diagonal_intervals_is_Cauchy` | Theorem |  |
+| `diagonal_intervals_in_unit` | Theorem |  |
+| `avoid_E_adaptive_chose_right` | Lemma |  |
+| `avoid_E_adaptive_chose_left` | Lemma |  |
+| `interval_at_adaptive` | Definition |  |
+| `interval_width_at_adaptive` | Lemma |  |
+| `diagonal_adaptive_in_earlier_interval` | Lemma |  |
+| `adaptive_ref_exceeds_modulus` | Lemma |  |
+| `adaptive_ref_precision` | Lemma |  |
+| `regular_approx_close` | Lemma |  |
+| `regular_E_bounded_by_approx` | Lemma |  |
+| `avoid_E_chose_right` | Lemma |  |
+| `avoid_E_chose_left` | Lemma |  |
+| `interval_at` | Definition |  |
+| `interval_width_at` | Lemma |  |
+| `diagonal_in_interval` | Lemma |  |
+| `diagonal_in_earlier_interval` | Lemma |  |
+| `exclusion_gap` | Lemma |  |
+| `diagonal_strictly_inside` | Lemma |  |
+| `trisect_delta/third_width_gt_6_delta/gap_gt_third_implies_ge_6delta/trisect_iter_v2/diagonal_trisect_v2` | Definition/Lemma/Fixpoint | ★ синхро-инвариант зазора 2*delta < w/3 |
+| `trisect_delta_pos` | Lemma |  |
+| `gap_gt_third_implies_gt_6delta` | Lemma |  |
+| `trisect_iter_v2_width` | Lemma |  |
+| `diagonal_v2_in_interval` | Lemma |  |
+| `trisect_ref_delta_relation` | Lemma |  |
+| `inv_le` | Lemma |  |
+| `two_over_ref` | Lemma |  |
+| `regular_Cauchy_with_trisect_ref` | Lemma |  |
+| `Pos_of_nat_lt` | Lemma |  |
+| `one_over_lt` | Lemma |  |
+| `sum_lt_double` | Lemma |  |
+| `trisect_ref_pos` | Lemma |  |
+| `regular_Cauchy_strict` | Lemma |  |
+| `trisect_iter_v2_in_unit` | Lemma |  |
+| `diagonal_trisect` | Definition |  |
+| `regular_excluded_by_trisection_v2` | Lemma |  |
 | `diagonal_trisect_v2_is_Cauchy/in_unit/differs_from_E_n/unit_interval_uncountable_trisect_v2` | Lemma/Theorem | ★ диагональ Cauchy в [0,1], отличается от каждого E_n ⟹ несчётность |
+| `min_gap_eq_6_delta` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1862,17 +2850,21 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** A Q sum (nonneg, positive), order-preserving list comparison, the softmax probability soundness (bounds), and consistency of probability bounds.
 - **Role.** ML/probability (softmax over Q). Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, List, Lqa, Lia
 - **E/R/R.** _Elements:_ логиты; softmax-вероятности. _Roles:_ softmax как роль нормализации в распределение; монотонность. _Rules:_ Qsum положительна; softmax_probability_sound (границы). _P4:_ softmax над Q даёт корректное распределение (Element); границы вероятностей проверяемы.
 - **Classical counterpart.** That softmax outputs are nonnegative, sum to 1 and are order-preserving (monotone in logits) is standard; NEW: nothing -- a constructive Q softmax with probability-bounds soundness and monotonicity.
 - **Tags.** softmax, probability, ML, exposition
 
-**Lemmas (2):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `Qsum/app/nonneg/positive/list_le/length/nth/nonneg` | Definition/Lemma | Q-сумма и порядок списков |
-| `cross_mul_lower/upper/softmax_probability_sound/probability_bounds_consistent` | Lemma | ★ корректность softmax-вероятностей (границы) |
+| `Qsum/app/nonneg/positive/list_le/length/nth/nonneg` | Fixpoint/Lemma | Q-сумма и порядок списков |
+| `pos_implies_nonneg` | Lemma |  |
+| `Forall_nth_default` | Lemma |  |
+| `Qsum_le` | Lemma |  |
+| `Qmult_le_l` | Lemma |  |
+| `cross_mul_lower/upper/softmax_probability_sound/probability_bounds_consistent` | Lemma/Theorem | ★ корректность softmax-вероятностей (границы) |
 
 **Key lemmas (deep):**
 
@@ -1890,18 +2882,26 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Typing implies the level hierarchy, P2 and no-self-membership, hence safety; Russell's set and the Liar are untypable; circular dependencies blocked; preservation under P3/subsumption/weakening; type uniqueness; canonical forms.
 - **Role.** Type-theory capstone (paradox blocking via typing, vein E). Imports Typing_Expr/Core_ERR.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** ToS Typing_Expr, Core_ERR
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: IntensionalIdentity; ToS: Judgments; ToS: FormationRules; ToS: Conversion; ToS: Subtyping; ToS: Roles
 - **E/R/R.** _Elements:_ типизированные термы; парадоксальные конструкции (Рассел/Лжец). _Roles:_ типизация ⟹ безопасность; парадоксы как НЕтипизуемые. _Rules:_ typing ⟹ level hierarchy + no-self-membership; russell_untypable; liar_untypable. _P4:_ ★ Рассел и Лжец НЕТИПИЗУЕМЫ — система типов блокирует парадокс структурно (вена E); циркулярные зависимости заблокированы типизацией.
 - **Classical counterpart.** That a sound type system blocks paradoxical self-reference is the design goal; NEW is only the ToS theorems: typing implies level hierarchy/no-self-membership, Russell and the Liar are UNTYPABLE, circular dependencies blocked by typing.
 - **Tags.** soundness, paradox-blocking, russell-untypable, type-safety, vein-E
 
-**Lemmas (3):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
-| `typing_implies_level_hierarchy/P2/no_self_membership/safe` | Lemma | ★ типизация ⟹ иерархия + нет самочленства ⟹ безопасность |
-| `russell_untypable/liar_untypable/circular_dep_blocked/no_self_reference_by_P1` | Theorem/Lemma | ★ Рассел/Лжец НЕтипизуемы; циркулярность заблокирована |
+| `typing_implies_level_hierarchy/P2/no_self_membership/safe` | Lemma/Theorem | ★ типизация ⟹ иерархия + нет самочленства ⟹ безопасность |
+| `russell_untypable/liar_untypable/circular_dep_blocked/no_self_reference_by_P1` | Lemma | ★ Рассел/Лжец НЕтипизуемы; циркулярность заблокирована |
 | `preservation_under_P3/subsumption/weakening/type_uniqueness_P3/canonical_form/soundness_all_levels` | Lemma | preservation; уникальность типа; каноничность |
+| `well_typed_ctx_wf` | Lemma |  |
+| `soundness_composition` | Lemma |  |
+| `level_antisym_for_typed` | Lemma |  |
+| `typed_P2_always` | Lemma |  |
+| `typed_no_fixpoint_status` | Lemma |  |
+| `soundness_no_bool_paradox` | Lemma |  |
+| `example_nat_system_safe` | Example |  |
+| `example_nat_system_level` | Example |  |
 
 **Key lemmas (deep):**
 
@@ -1919,17 +2919,21 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Type preservation for each step rule (beta/fst/snd/resolve/observe/layer), the congruence (xi) cases, subject_reduction, multi_step_preservation, and eval_fuel_preservation.
 - **Role.** Type-theory core (preservation). Imports Typing_Expr/Reduction.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** ToS Typing_Expr, Reduction
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, micromega.Lia, Lists.List; ToS: Expressions; ToS: Reduction; ToS: Typing_Expr
 - **E/R/R.** _Elements:_ типизированные термы; их редукты. _Roles:_ сохранение типа как роль безопасности (preservation). _Rules:_ e:T и e→e' ⟹ e':T (по каждому правилу шага). _P4:_ тип СОХРАНЯЕТСЯ при редукции (preservation) — половина type-safety; multi-step и fuel сохраняют тип.
 - **Classical counterpart.** Subject reduction / type preservation (e:T and e->e' imply e':T) is the standard preservation half of type safety; NEW: nothing -- preservation for the ToS language step relation, multi-step and fuel evaluation.
 - **Tags.** subject-reduction, preservation, type-safety, type-theory, methods
 
-**Lemmas (2):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
 | `step_beta_type/fst/snd/resolve/observe_nat/layer_type/xi_app_fun/arg_type` | Lemma | сохранение типа по каждому правилу шага |
 | `subject_reduction/multi_step_preservation/eval_fuel_preservation/preservation_closed/reduces_to_value_preserves_type` | Theorem/Lemma | ★ сохранение типа (шаг/multi-step/fuel) |
+| `well_typed_value_no_step` | Lemma |  |
+| `const_type_nat` | Lemma |  |
+| `multi_step_preservation_closed` | Lemma |  |
+| `subject_reduction_chain` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1947,18 +2951,34 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The subsystem relation via embeddings (reflexive, transitive), subsumption, embedding preserves criterion/level, weak antisymmetry, Pi contravariant in domain, Sigma covariant, and a concrete nat-gt10 <: nat-gt5 example.
 - **Role.** Type-theory (subtyping). Imports SystemMorphism. Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** ToS SystemMorphism
+- **Imports.** Stdlib: Lists.List, Arith.PeanoNat, micromega.Lia; ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism; ToS: Judgments; ToS: DependentSystems
 - **E/R/R.** _Elements:_ подсистемы (вложения); subsumption. _Roles:_ subtyping как роль порядка систем; вариантность Pi/Sigma. _Rules:_ is_subsystem рефлексивен/транзитивен; Pi контравариантен, Sigma ковариантен. _P4:_ subtyping = вложение подсистем (Element); вариантность уважает направление стрелок.
 - **Classical counterpart.** Subtyping via subsystem embeddings, subsumption, reflexivity/transitivity, and Pi-contravariance/Sigma-covariance is standard; NEW: nothing -- the ToS subsystem order with embedding-based subtyping and variance.
 - **Tags.** subtyping, subsystem, variance, type-theory, methods
 
-**Lemmas (3):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
 | `is_subsystem/refl/trans/subsumption/embedding_preserves_criterion/preserves_level` | Definition/Lemma | ★ порядок подсистем + subsumption |
+| `id_is_embedding` | Lemma |  |
+| `subsystem_refl` | Lemma |  |
+| `compose_embedding` | Lemma |  |
+| `subsystem_trans` | Lemma |  |
+| `subsystem_respects_has_type` | Lemma |  |
+| `subsystem_preserves_level` | Lemma |  |
 | `iso_implies_subsystem/antisym_weak/pi_contravariant_domain/sigma_covariant` | Lemma | ★ Pi контравариантен, Sigma ковариантен |
-| `nat_gt10_subsystem_nat_gt5/gt10_to_gt5/embeds_in_gt5` | Lemma | конкретный пример подтипа |
+| `iso_implies_mutual_subsystem` | Lemma |  |
+| `subsystem_antisym_weak` | Lemma |  |
+| `subsystem_via_id` | Lemma |  |
+| `embedding_injective_elems` | Lemma |  |
+| `has_elem_subsystem_transfer` | Lemma |  |
+| `subsystem_compose_explicit` | Lemma |  |
+| `nat_gt5` | Definition |  |
+| `nat_gt10` | Definition |  |
+| `gt10_to_gt5_map` | Definition |  |
+| `gt10_to_gt5_preserves` | Lemma |  |
+| `nat_gt10_subsystem_nat_gt5/gt10_to_gt5/embeds_in_gt5` | Lemma/Definition | конкретный пример подтипа |
 
 **Key lemmas (deep):**
 
@@ -1976,18 +2996,40 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Systems at a level as objects, SystemMorphisms as arrows, SystemCat as a Category, iso iff isomorphism, embedding=>mono, surjection=>epi, the empty system initial, the unit terminal, and L1 vacuity.
 - **Role.** Category-of-systems core. Defines SystemCat/empty_system/unit_system. Imports SystemMorphism.
 - **Counts.** Qed 29 / Admitted 0 / axioms 0
-- **Imports.** ToS SystemMorphism, Core_ERR
+- **Imports.** ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism; ToS: UniversePolymorphism; ToS: stdlib.Category
 - **E/R/R.** _Elements:_ системы на уровне (объекты); морфизмы систем (стрелки). _Roles:_ SystemCat как категория; начальный/терминальный как универсальные роли. _Rules:_ композиция/тождество; iso ⟺ изоморфизм; пустая начальна, unit терминальна. _P4:_ системы образуют категорию; L1 вакуумен (нет системы с witness на L1) — типовая граница.
 - **Classical counterpart.** Building a category (objects, morphisms, identity/composition, mono/epi, initial/terminal, iso) is standard; NEW is only the instance: ToS systems at a level form a category SystemCat with an initial empty and terminal unit, and the L1-vacuity observation.
 - **Tags.** category, system-category, initial-terminal, methods
 
-**Lemmas (4):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
+| `compose_compat` | Lemma |  |
 | `SystemCat/SystemCat_valid/comp_is_compose/id_is_id/iso_iff_isomorphism` | Definition/Lemma | ★ категория систем |
+| `SystemCat_eq_is_morphism_eq` | Lemma |  |
+| `embedding_implies_SystemCat_mono` | Lemma |  |
+| `surjection_implies_SystemCat_epi` | Lemma |  |
+| `iso_pair_gives_SystemCat_iso` | Lemma |  |
+| `SystemCat_iso_gives_iso_pair` | Lemma |  |
+| `SystemCat_id_iso` | Lemma |  |
+| `SystemCat_iso_compose` | Lemma |  |
 | `embedding_implies_mono/surjection_implies_epi/iso_compose/comp_mono/comp_epi` | Lemma | вложение=моно, сюръекция=эпи |
 | `empty_system/empty_is_initial/unit_system/unit_is_terminal/initial_unique/terminal_unique` | Definition/Lemma | ★ начальный (пустой) и терминальный (unit) объекты |
+| `empty_morphism` | Definition |  |
+| `empty_morphism_unique` | Lemma |  |
+| `empty_system_LS` | Definition |  |
+| `empty_system_LS_is_initial` | Lemma |  |
+| `to_unit_morphism` | Definition |  |
+| `unit_morphism_unique` | Lemma |  |
+| `SystemCat_initial_unique` | Lemma |  |
+| `SystemCat_terminal_unique` | Lemma |  |
+| `SystemCat_iso_sym` | Lemma |  |
+| `SystemCat_iso_is_mono` | Lemma |  |
+| `SystemCat_iso_is_epi` | Lemma |  |
+| `SystemCat_comp_mono` | Lemma |  |
+| `SystemCat_comp_epi` | Lemma |  |
+| `SystemCat_iso_in_opposite` | Lemma |  |
 | `no_system_at_L1_with_witness/L1_criterion_absurd/SystemCat_L1_vacuous/LS_has_initial_and_terminal` | Lemma | L1-вакуумность |
 
 **Key lemmas (deep):**
@@ -2006,18 +3048,21 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** SystemMorphism with identity/composition (associative, unital), morphism equality, embeddings (injective) and surjections, isomorphism pairs and their symmetry, and predicate equivalence under iso.
 - **Role.** Foundation of SystemCat. Defines SystemMorphism/compose_morphism. Imports Core_ERR.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** ToS: TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ морфизмы систем; их композиции. _Roles:_ вложение (инъекция)/сюръекция/изоморфизм как роли морфизма. _Rules:_ композиция ассоциативна/унитальна; iso-пара симметрична. _P4:_ морфизмы конечно-структурны; изоморфизм = взаимное вложение+сюръекция.
 - **Classical counterpart.** Structure-preserving maps with identity/composition, embeddings (mono), surjections (epi) and isomorphism pairs are standard; NEW: nothing -- the morphism layer the system category is built on.
 - **Tags.** morphism, category, embedding, isomorphism, exposition
 
-**Lemmas (3):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `SystemMorphism/id_morphism/compose_morphism/morphism_eq/refl/sym/trans/compose_assoc/id_left/id_right` | Definition/Lemma | морфизмы, композиция (ассоц./унит.) |
-| `is_embedding/is_surjection/embedding_injective/compose/surjection_compose/id_embedding` | Definition/Lemma | вложения и сюръекции замкнуты под композицией |
-| `is_iso_pair/is_isomorphism/iso_pair_symmetric/iso_symmetric/iso_pair_implies_embedding/surjection/iso_pair_predicate_equiv` | Definition/Lemma | ★ изоморфизм-пары и их свойства |
+| `ElemOf` | Definition |  |
+| `SystemMorphism/id_morphism/compose_morphism/morphism_eq/refl/sym/trans/compose_assoc/id_left/id_right` | Record/Definition/Lemma/Theorem | морфизмы, композиция (ассоц./унит.) |
+| `is_embedding/is_surjection/embedding_injective/compose/surjection_compose/id_embedding` | Definition/Theorem | вложения и сюръекции замкнуты под композицией |
+| `id_surjection` | Theorem |  |
+| `is_iso_pair/is_isomorphism/iso_pair_symmetric/iso_symmetric/iso_pair_implies_embedding/surjection/iso_pair_predicate_equiv` | Definition/Theorem | ★ изоморфизм-пары и их свойства |
+| `id_iso_pair` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2035,16 +3080,22 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** First-order Taylor via FTC, the remainder bound, IBP-based remainder decomposition, Taylor convexity/concavity, the local-min (second-derivative) test, and the sandwich for constant-derivative.
 - **Role.** Calculus chain (Taylor). Self-contained.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration; ToS: IntegralApplications
 - **E/R/R.** _Elements:_ функции и производные; Тейлор-остаток. _Roles:_ Тейлор-приближение как роль локальной аппроксимации; остаток как роль ошибки. _Rules:_ taylor1_ftc; remainder bound; convexity из 2-й производной. _P4:_ Тейлор в эпсилон-форме над Q (Element): приближение с явным остатком, не бесконечный ряд.
 - **Classical counterpart.** Taylor's theorem with remainder, the remainder bound, convexity/concavity from the second derivative and the second-derivative test are classical; NEW: nothing -- a constructive Q first-order Taylor with explicit remainder bounds.
 - **Tags.** taylor, remainder, convexity, calculus, methods
 
-**Lemmas (2):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
 | `udiff_const/bmt/taylor_remainder_udiff/taylor1_ftc/bound/affine/quadratic` | Lemma | ★ Тейлор-1 с остатком |
+| `bmt_sq_udiff` | Lemma |  |
+| `ibp_taylor1_decomp` | Lemma |  |
+| `ibp_remainder_crude` | Lemma |  |
+| `rs_bmt_half_sq` | Lemma |  |
+| `taylor1_var_bound` | Lemma |  |
+| `taylor_nonneg_remainder` | Lemma |  |
 | `taylor_convexity/concavity/taylor_local_min/sandwich_const_deriv/sandwich` | Lemma | ★ выпуклость/тест второй производной |
 
 **Key lemmas (deep):**
@@ -2063,18 +3114,69 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Ternary expansions, partial sums bounded in [0,1], digit extraction via Qfloor/Qfrac, the approximation error formula, structural digit separation, and the ternary-flip diagonal pieces.
 - **Role.** Ternary substrate for DiagonalArgument_ERR. Self-contained.
 - **Counts.** Qed 54 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qfield, PeanoNat, Lia, ZArith; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ троичные разложения; цифры; частичные суммы. _Roles:_ троичное представление как роль кодирования реала в [0,1]. _Rules:_ partial_sum в [0,1]; extract_digit через Qfloor; structural separation. _P4:_ троичное представление — конечно-стадийный процесс над Q (Element); цифры извлекаются разрешимо.
 - **Classical counterpart.** Ternary (base-3) positional representation of reals in [0,1] and digit extraction are classical; NEW: nothing -- the ternary machinery (partial sums, digit extraction via Qfloor, structural digit separation) over Q, supporting the digit-diagonal.
 - **Tags.** ternary, representation, qfloor, digit-separation, methods
 
-**Lemmas (3):**
+**Lemmas (54):**
 
 | name | kind | role |
 |---|---|---|
-| `pow3/TernaryExp/partial_sum/to_Q/term_bound/partial_sum_in_unit/tail_bound_strong` | Definition/Lemma | троичные суммы в [0,1] |
+| `pow3/TernaryExp/partial_sum/to_Q/term_bound/partial_sum_in_unit/tail_bound_strong` | Fixpoint/Record/Definition/Lemma | троичные суммы в [0,1] |
+| `Qpow3` | Definition |  |
+| `Qpow3_pos` | Lemma |  |
+| `Qpow3_nonzero` | Lemma |  |
+| `Qpow3_S` | Lemma |  |
+| `Qinv_pow3_pos` | Lemma |  |
+| `inv_pow3_sum` | Lemma |  |
+| `inv_pow3_mono` | Lemma |  |
+| `digit_bounds` | Lemma |  |
+| `digit_nonneg` | Lemma |  |
+| `partial_sum_0` | Lemma |  |
+| `partial_sum_S` | Lemma |  |
+| `partial_sum_nonneg` | Lemma |  |
+| `partial_sum_arith_helper` | Lemma |  |
+| `partial_sum_bound_step` | Lemma |  |
+| `partial_sum_bound` | Lemma |  |
+| `partial_sum_mono` | Lemma |  |
+| `Z_identity_tail` | Lemma |  |
+| `Zpos_mul_assoc` | Lemma |  |
+| `term_eq_diff` | Lemma |  |
+| `Qminus_le_self` | Lemma |  |
+| `tail_bound_max` | Lemma |  |
 | `Qfloor/Qfrac/extract_digit/extract_digit_range/from_Q_raw/floor_approx_bound/extracted_equals_floor_exists` | Definition/Lemma | ★ извлечение цифр через Qfloor/Qfrac |
-| `digits_differ_by_two/structural_digit_separation/ternary_flip/diagonal_digit/diagonal_Q_separation_structural` | Lemma | ★ структурное разделение цифр; flip |
+| `Qfloor_le` | Lemma |  |
+| `Qfloor_lt` | Lemma |  |
+| `Qfrac_bounds` | Lemma |  |
+| `Qfloor_nonneg` | Lemma |  |
+| `digit_contribution` | Definition |  |
+| `extracted_partial_sum` | Fixpoint |  |
+| `scaled_frac` | Definition |  |
+| `scaled_frac_bounds` | Lemma |  |
+| `Z_over_pos_eq_div` | Lemma |  |
+| `floor_div_eq` | Lemma |  |
+| `approx_error_formula` | Lemma |  |
+| `digit_expansion_approx_weak` | Lemma |  |
+| `digit_diff_contribution` | Lemma |  |
+| `prefix_sum_eq` | Lemma |  |
+| `structural_bound_le` | Lemma |  |
+| `Q_sub_same_denom` | Lemma |  |
+| `two_minus_one_pow3` | Lemma |  |
+| `Qminus_le_nonneg` | Lemma |  |
+| `Qlt_minus_neg` | Lemma |  |
+| `Qge_minus_nonneg` | Lemma |  |
+| `abs_diff_bound` | Lemma |  |
+| `tail_nonneg` | Lemma |  |
+| `tail_diff_bound` | Lemma |  |
+| `digits_differ_by_two/structural_digit_separation/ternary_flip/diagonal_digit/diagonal_Q_separation_structural` | Lemma/Definition/Theorem | ★ структурное разделение цифр; flip |
+| `ternary_flip_valid` | Lemma |  |
+| `ternary_flip_differs` | Lemma |  |
+| `ternary_flip_diff_ge_1` | Lemma |  |
+| `diagonal_digit_valid` | Lemma |  |
+| `diagonal_exp` | Definition |  |
+| `diagonal_differs_structurally` | Theorem |  |
+| `diagonal_partial` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -2092,30 +3194,88 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Level (L1/LS) with the strict order level_lt; Criterion and System, whose label lies below their level; StructuredSystem, where one element has one place; generators whose step gives something other; the record FunctionalSystem with Elements, Roles and Rules. The theorems about the paradoxes say that no criterion carries the label of its own level.
 - **Role.** The foundational hub of the repo: 112 files import it directly, 350 depend on it. Defines Level, Criterion, System, StructuredSystem, FunctionalSystem. Imports ToS_Axioms, but no theorem of the file uses an axiom.
 - **Counts.** Qed 38 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; ToS_Axioms
+- **Imports.** Stdlib: Init.Nat, List, PeanoNat, Lia, Classical_Pred_Type, QArith, Qabs; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ Level (L1/LS); Criterion, System; позиции (nat) и элементы на них; шаг процесса — номер вместе со значением (process_steps). _Roles:_ место элемента в StructuredSystem; отношение в FunctionalSystem (get_Roles); роли-функции с требованиями — в Roles.v. _Rules:_ метка критерия строго ниже уровня системы (crit_level_valid); порядок уровней строгий (level_lt_irrefl, level_lt_trans); один элемент — одно место (ss_L5_valid); шаг генератора даёт не то, с чего начал (pgen_productive). _P4:_ генератор и процесс конечной глубины; башня уровней без последнего этажа. Собрание всех систем не формируется: критерий не несёт метку собственного уровня.
 - **Classical counterpart.** A strict order on labels of levels (ranks, types) against self-membership is a standard move. Here it stands in one set of records with places (one element, one place), generators of finite depth and the triad Elements / Roles / Rules.
 - **Tags.** core, ERR, level-hierarchy, P1, P2, P3, L4, L5, foundation
 - **Notes.** 15.12.2026 (аудит foundation, шаг 55, слово автора «Все А - делай»: 329-а … 332-а). Исправлен пример двух пустых систем (прежнему критерию отвечало число 4); L4_equiv_Difference доказано без classic; шаги процесса вместо значений; настоящее условие Коши; заглушка three_levels_of_being снята (теорема — foundation/ERRBeingAndStatus.v); слова об уровнях и о сущности — по страницам «Теория Систем» и «Тождество»; восстановлены знаки. Оценка 5 → 4. Определения Level, Criterion, System, StructuredSystem, FunctionalSystem не менялись.
 
-**Lemmas (14):**
+**Lemmas (72):**
 
 | name | kind | role |
 |---|---|---|
-| `Level/L2/L3/level_lt/level_depth` | Inductive/Definition | метки уровней и порядок на них |
+| `Level/L2/L3/level_lt/level_depth` | Inductive/Definition/Fixpoint | метки уровней и порядок на них |
+| `L4_level` | Definition |  |
 | `level_lt_irrefl/trans/level_lt_depth/L1_lt_L2/L2_lt_L3` | Lemma | ★ порядок уровней строгий: иррефлексивен и транзитивен |
+| `L1_lt_L3` | Lemma |  |
 | `P1_no_self_membership` | Theorem | ★ P1 об уровнях: никакой уровень не предшествует самому себе |
 | `russell_paradox_blocked/cantor_paradox_blocked_v1/no_self_level_elements/cantor_no_system_of_all_L2_systems` | Theorem | критерий не несёт метку собственного уровня; условие об области в доказательствах не участвует |
+| `QCriterion` | Definition |  |
+| `QSystem` | Definition |  |
+| `StepCriterion` | Definition |  |
+| `StepSystem` | Definition |  |
+| `Sequence` | Definition |  |
+| `total_to_assignment` | Definition |  |
 | `Criterion/P2_valid/P2_always_holds/System/example_nat_system` | Record/Definition/Lemma | критерии и системы; P2 — поле записи критерия |
+| `nat_gt_5_criterion` | Definition |  |
+| `PositionBound` | Inductive |  |
+| `UniquenessConstraint` | Inductive |  |
 | `systems_intensionally_equal/P3_two_empty_systems_differ` | Definition/Theorem | ★ P3: «чётные простые больше двух» и «круглые квадраты» пусты, и это две системы |
+| `even_primes_gt_2_crit` | Definition |  |
+| `PlaneFigure` | Inductive |  |
+| `round_squares_crit` | Definition |  |
+| `empty_even_primes` | Definition |  |
+| `empty_round_squares` | Definition |  |
+| `SystemL2Index` | Definition |  |
+| `SystemL2IndexCriterion` | Definition |  |
+| `MathematicalAnalysis` | Definition |  |
+| `RoleNecessity` | Inductive |  |
+| `RoleSpec` | Record |  |
+| `RoleInstance` | Record |  |
+| `Generator` | Record |  |
+| `Process` | Record |  |
+| `unfold_gen` | Fixpoint |  |
+| `Position` | Definition |  |
 | `L4_principle/Difference_Exists/L4_holds_by_place/L4_equiv_Difference` | Definition/Theorem/Lemma | ★ в системе с местами у всякого различия есть основание — место; без аксиом |
 | `StructuredSystem/element_at/PositionedAccess/access_determined_by_position/positioned_access_unique` | Record/Definition/Lemma | ★ место определяет элемент, элемент определяет место |
+| `position_occupied` | Definition |  |
+| `same_element_same_position` | Lemma |  |
 | `L5_resolve/L5_resolve_le_all/L5_resolve_le_default` | Definition/Lemma | наименьшее из кандидатов и умолчания |
+| `distinguishable_by_position` | Definition |  |
+| `distinguishable_by_predicate` | Definition |  |
+| `differentiated` | Definition |  |
 | `system_update/update_preserves_L5/update_preserves_L4/update_increases_size` | Definition/Lemma | допустимая вставка сохраняет места и прибавляет ровно один элемент |
-| `ProductiveGenerator/StructuredProcess/sp_L4_implies_grounded/unfold_productive` | Record/Definition/Lemma | генератор без холостого шага; повтор он не исключает (CoreRecordsDerived.v) |
+| `update_element_present` | Lemma |  |
+| `update_preserves_old` | Lemma |  |
+| `system_size` | Definition |  |
+| `filter_ext_in_nat` | Lemma |  |
+| `NoDup_seq_local` | Lemma |  |
+| `CompleteSystem` | Record |  |
+| `access_at` | Definition |  |
+| `ProductiveGenerator/StructuredProcess/sp_L4_implies_grounded/unfold_productive` | Record/Lemma/Fixpoint | генератор без холостого шага; повтор он не исключает (CoreRecordsDerived.v) |
+| `process_step_grounded` | Definition |  |
+| `ElemType` | Definition |  |
+| `position_free` | Definition |  |
+| `distinguishable_from_all` | Definition |  |
+| `InsertionValid` | Record |  |
+| `update_assignment` | Definition |  |
 | `constant_values_break_L5/injective_assignment_L5/functional_assignment_L5/process_steps/cauchy_like` | Lemma/Definition | ★ всякий процесс — система своих шагов; одних значений мало |
+| `step_assignment` | Definition |  |
+| `CauchyStructuredSystem` | Record |  |
+| `EnumerationCriterion` | Definition |  |
+| `Constitution` | Definition |  |
+| `TrivialConstitution` | Definition |  |
+| `EquivalenceConstitution` | Definition |  |
 | `FunctionalSystem/get_Elements/get_Roles/get_Rules/NatOrderFunctionalSystem` | Record/Definition | ★ запись E/R/R: область, отношение, конституция |
-| `ERR_Process/ERR_CauchyProcess/err_cauchy_equiv*/EnumerationFunctionalSystem/err_self_reference_blocked` | Definition/Lemma/Theorem | процессы и их перечисления как функциональные системы |
+| `ERR_Process/ERR_CauchyProcess/err_cauchy_equiv*/EnumerationFunctionalSystem/err_self_reference_blocked` | Definition/Record/Lemma/Theorem | процессы и их перечисления как функциональные системы |
+| `ERR_Q_close` | Definition |  |
+| `ERR_is_Cauchy` | Definition |  |
+| `RealProcessFunctionalSystem` | Definition |  |
+| `ERR_Enumeration` | Definition |  |
+| `err_enum_equiv` | Definition |  |
+| `err_enum_equiv_refl` | Lemma |  |
+| `err_enum_equiv_sym` | Lemma |  |
+| `err_enum_equiv_trans` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -2136,17 +3296,18 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The repo's exactly-two axioms centralized: classic (excluded middle, ToS law L3) re-exported from Distinction, L4_witness (ex -> sig constructive witness, P4), and NNPP derived from classic.
 - **Role.** Axiom centralization hub (foundation cluster). Imported wherever LEM or constructive witnesses are needed.
 - **Counts.** Qed 2 / Admitted 0 / axioms 2
-- **Imports.** foundation.Distinction (classic)
+- **Imports.** Stdlib: Logic.Classical_Prop
 - **E/R/R.** _Elements:_ две аксиомы как именованные сущности. _Roles:_ classic = роль L3 (исключённое третье); L4_witness = роль P4 (конструктивный свидетель). _Rules:_ ex ⟹ sig (L4_witness); NNPP выводится из classic. _P4:_ ровно ДВЕ аксиомы, помеченные законами ToS; всё остальное — 0-аксиомно; честная централизация цены логики.
 - **Classical counterpart.** Excluded middle (LEM) and the choice/constructive-indefinite-description bridge are classical logical axioms; NEW is only the deliberate MINIMALITY and ToS-law labelling: exactly two axioms (classic=L3, L4_witness=P4) centralized, with NNPP derived.
 - **Tags.** axioms, LEM, L3, P4, minimality, foundation
-- **Notes.** This file legitimately declares 2 axioms (the repo's only core axioms); axioms=2 here is correct, not a 0-axiom file.
+- **Notes.** This file legitimately declares 2 axioms (the repo's only core axioms); axioms=2 here is correct, not a 0-axiom file. Imports note (hand-written, moved from the imports field 2026-12-23): foundation.Distinction (classic).
 
-**Lemmas (2):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
-| `L3_informative/L4_definite` | Definition | законы-метки для двух аксиом |
+| `L4_witness` | Axiom |  |
+| `L3_informative/L4_definite` | Lemma | законы-метки для двух аксиом |
 | `NNPP_from_L3` | Lemma | ★ двойное отрицание выводится из classic (L3) |
 
 **Key lemmas (deep):**
@@ -2165,15 +3326,20 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Constructor-dichotomy computability of typecheck/typecheck_ann/eval/classify/safe_eval/erase (option None-or-Some, EvalResult trichotomy, valuehood decidability, erased-size successor); structural recursion is certified by Coq's termination checker, not restated in-logic.
 - **Role.** Type-theory (extraction readiness for the language). Imports TypeChecker/Evaluator. June 2026 wave-4 tail: all 6 computable-lemmas were the vacuous exists r, f x = r -> constructor dichotomies; the 2 structurally_recursive duplicates DELETED (vacuity documents nothing) — 8 Qed -> 6.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** ToS TypeChecker, Evaluator
+- **Imports.** Stdlib: Init.Nat, Lists.List, extraction.ExtrOcamlBasic, extraction.ExtrOcamlNatInt; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: Expressions; ToS: Reduction; ToS: Typing_Expr; ToS: TypeChecker; ToS: Evaluator
 - **E/R/R.** _Elements:_ проверяльщик/вычислитель ToS-языка. _Roles:_ вычислимость как конструкторная дихотомия результата (роль извлекаемости). _Rules:_ extraction_*_computable: option None-or-Some; EvalResult-трихотомия; разрешимость значения; размер стирания = successor. _P4:_ результат checker/evaluator инспектируем по конструкторам (Element) ⟹ извлекаемы в OCaml (tos_lang); структурная рекурсия сертифицируется при определении Fixpoint.
 - **Classical counterpart.** That a type checker/evaluator is computable and structurally recursive (hence extractable to OCaml) is routine; NEW: nothing -- the computability/structural-recursion witnesses for the ToS language checker/evaluator.
 - **Tags.** extraction, computable, type-checker, exposition
 
-**Lemmas (1):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
+| `extraction_typecheck_computable` | Lemma |  |
+| `extraction_typecheck_ann_computable` | Lemma |  |
+| `extraction_eval_computable` | Lemma |  |
+| `extraction_classify_computable` | Lemma |  |
+| `extraction_safe_eval_computable` | Lemma |  |
 | `extraction_typecheck/ann/eval/classify/safe_eval/erase_computable` | Lemma | ★ конструкторные дихотомии результатов checker/eval |
 
 **Key lemmas (deep):**
@@ -2192,18 +3358,30 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** typecheck (sound, deterministic) with inversion lemmas per construct, the annotated typecheck_ann over ExprAnn with erase_ann, soundness of the annotated checker, and worked examples.
 - **Role.** Type-theory (decidable checker). Defines typecheck/typecheck_ann. Imports Typing_Expr.
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** ToS Typing_Expr
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, Lists.List; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: Expressions; ToS: Typing_Expr
 - **E/R/R.** _Elements:_ проверяльщик типов typecheck; аннотированные ExprAnn. _Roles:_ type checker как разрешающая роль (Some T корректно); аннотации с erasure. _Rules:_ typecheck_sound; deterministic; typecheck_ann_sound с erase_ann. _P4:_ типизация РАЗРЕШИМА (typecheck вычислим, sound, детерминирован) — Element-сторона; аннотации стираемы (erase_ann).
 - **Classical counterpart.** A decidable bidirectional type checker, sound (typecheck=Some T => has type T) and deterministic, plus an annotated variant with erasure, is standard; NEW: nothing -- the ToS language checker (typecheck/typecheck_ann) sound and deterministic.
 - **Tags.** type-checker, decidable, sound, annotations, type-theory, methods
 
-**Lemmas (3):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
-| `typecheck/typecheck_sound/var/const/system/app_inversion/pair_inversion/deterministic` | Definition/Lemma | ★ проверяльщик sound и детерминирован |
-| `ExprAnn/erase_ann/typecheck_ann/typecheck_ann_sound/deterministic` | Definition/Lemma | ★ аннотированный проверяльщик + erasure |
-| `typecheck_identity/app_identity/pair_example/nested_lam/resolve_example` | Lemma | проработанные примеры |
+| `typecheck/typecheck_sound/var/const/system/app_inversion/pair_inversion/deterministic` | Fixpoint/Theorem/Lemma | ★ проверяльщик sound и детерминирован |
+| `typecheck_lam_none` | Lemma |  |
+| `typecheck_elem_none` | Lemma |  |
+| `typecheck_layer_none` | Lemma |  |
+| `typecheck_resolve` | Lemma |  |
+| `typecheck_fst_inversion` | Lemma |  |
+| `typecheck_snd_inversion` | Lemma |  |
+| `typecheck_observe_inversion` | Lemma |  |
+| `ExprAnn/erase_ann/typecheck_ann/typecheck_ann_sound/deterministic` | Inductive/Fixpoint/Theorem/Lemma | ★ аннотированный проверяльщик + erasure |
+| `typecheck_ann_var` | Lemma |  |
+| `typecheck_ann_const` | Lemma |  |
+| `typecheck_ann_system` | Lemma |  |
+| `typecheck_ann_lam` | Lemma |  |
+| `typecheck_identity/app_identity/pair_example/nested_lam/resolve_example` | Example | проработанные примеры |
+| `typecheck_fst_example` | Example |  |
 
 **Key lemmas (deep):**
 
@@ -2221,18 +3399,22 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The combined type safety (preservation + progress), P4 evaluation terminates, no stuck state, determinism/confluence, multi-step safety, the main theorem tos_lang_main_theorem, and safety_implies_no_paradox.
 - **Role.** Type-theory capstone. Combines SubjectReduction + Progress. Imports both. June 2026 wave-4 tail: P4_evaluation_terminates -> valuehood-decidability form, following the rewritten Reduction.eval_fuel_terminates.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** ToS SubjectReduction, Progress
+- **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat; ToS: Expressions; ToS: Reduction; ToS: Typing_Expr; ToS: SubjectReduction; ToS: Progress
 - **E/R/R.** _Elements:_ типизированные вычисления. _Roles:_ type-safety как роль (не застревает); безопасность ⟹ нет парадокса. _Rules:_ preservation + progress ⟹ safety; eval terminates; safety_implies_no_paradox. _P4:_ type-safe вычисление ФИНИТНО завершается без аварийного застревания (P4); безопасность ⟹ нет парадокса (стыковка с Soundness).
 - **Classical counterpart.** Type safety (well-typed terms don't get stuck; preservation + progress) is the standard syntactic-safety theorem; NEW is only the ToS capstone tos_lang_main_theorem and the tie safety => no paradox.
 - **Tags.** type-safety, main-theorem, no-paradox, type-theory, methods
 - **Notes.** PowerShell flagged Adm=1 but it is a comment mention; actual Admitted = 0. 15.12.2026 (аудит тома, Часть XV, 336-а): комментарий к P4_evaluation_terminates указывает, где доказано завершение типизированной программы, — TypedTermination.well_typed_terminates.
 
-**Lemmas (2):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `type_safety/P4_evaluation_terminates/no_stuck_state/eval_deterministic/step_confluence` | Theorem/Lemma | ★ type-safety (preservation+progress), финитность |
+| `type_safety/P4_evaluation_terminates/no_stuck_state/eval_deterministic/step_confluence` | Theorem | ★ type-safety (preservation+progress), финитность |
+| `safety_chain` | Theorem |  |
+| `multi_step_safety` | Theorem |  |
+| `eval_fuel_progress` | Theorem |  |
 | `tos_lang_main_theorem/safety_implies_no_paradox/value_is_normal_form/type_safety_strong` | Theorem | ★ главная теорема языка; безопасность ⟹ нет парадокса |
+| `preservation_two_steps` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2250,18 +3432,25 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** The Ty types (arrow/pair/nat/system), expr_has_type, canonical forms per type, type uniqueness, weakening, substitution preserves typing, and resolve/observe/app typing.
 - **Role.** Type-theory core (the typing relation). Defines expr_has_type. Imports Expressions.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** ToS Expressions
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, micromega.Lia, Lists.List; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: Expressions
 - **E/R/R.** _Elements:_ типы Ty (arrow/pair/nat/system); контексты. _Roles:_ отношение типизации; канонические формы; уникальность типа. _Rules:_ weakening; substitution_preserves_typing; canonical forms. _P4:_ типизация конечно-проверяема; канонические формы и уникальность типа — типовая дисциплина (Element).
 - **Classical counterpart.** A typing relation with arrow/pair/nat/system types, canonical forms, weakening and substitution-preserves-typing is standard; NEW: nothing -- the ToS language typing with system types and resolve/observe typing.
 - **Tags.** typing, type-theory, canonical-forms, substitution, methods
 
-**Lemmas (3):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
 | `Ty/TyCtx/expr_has_type/ty_eq_dec/const_has_type_nat/lam_has_type_arrow/system_has_type_system` | Inductive/Definition/Lemma | типы и отношение типизации |
 | `var_type_unique/canonical_arrow/pair/nat/system/value_has_type_inv` | Lemma | ★ канонические формы; уникальность типа |
+| `empty_ctx_no_var` | Lemma |  |
+| `typing_in_empty_ctx` | Lemma |  |
+| `nth_error_app_split` | Lemma |  |
+| `identity_well_typed` | Lemma |  |
 | `weakening_general/expr/substitution_preserves_typing/resolve_preserves_type/app_type_arrow/observe_type` | Lemma | ★ weakening; подстановка сохраняет тип |
+| `substitution_preserves_typing_general` | Lemma |  |
+| `fst_type_consistent` | Lemma |  |
+| `snd_type_consistent` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -2279,17 +3468,30 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Uniform vs pointwise convergence, uniform Cauchy, uniform limit of continuous is continuous, integral/derivative limit exchange, uniform limit preserves derivative bounds, and Dini's monotone theorem.
 - **Role.** Calculus chain (uniform convergence). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration; ToS: IntegralApplications
 - **E/R/R.** _Elements:_ последовательности функций; равномерная/точечная сходимость. _Roles:_ равномерный предел как роль (сохраняет непрерывность); обмен предела с интегралом/производной. _Rules:_ uniform_limit_continuous; integral/derivative_limit_exchange; Dini. _P4:_ равномерная сходимость с явным модулем (Element); обмен пределов обоснован равномерностью, не постулирован.
 - **Classical counterpart.** Uniform convergence, uniform limit of continuous is continuous, exchange of limit with integral/derivative, and Dini's theorem are classical; NEW: nothing -- a constructive Q treatment with explicit moduli.
 - **Tags.** uniform-convergence, continuity, dini, calculus, methods
 
-**Lemmas (2):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
-| `fun_seq/pointwise_converges/uniform_converges/uniform_cauchy/uniform_implies_pointwise/uniform_limit_unique` | Definition/Lemma | равномерная/точечная сходимость |
-| `uniform_limit_continuous_at/on/integral_limit_exchange/derivative_limit_exchange/uniform_deriv_preserves_bound/dini_monotone` | Lemma | ★ непрерывность предела; обмен с интегралом/производной; Dini |
+| `fun_seq/pointwise_converges/uniform_converges/uniform_cauchy/uniform_implies_pointwise/uniform_limit_unique` | Definition/Theorem | равномерная/точечная сходимость |
+| `pointwise_limit_const` | Theorem |  |
+| `uniform_limit_const` | Theorem |  |
+| `continuous_on` | Definition |  |
+| `uniform_limit_continuous_at/on/integral_limit_exchange/derivative_limit_exchange/uniform_deriv_preserves_bound/dini_monotone` | Theorem | ★ непрерывность предела; обмен с интегралом/производной; Dini |
+| `uniform_cauchy_of_convergent` | Theorem |  |
+| `uniform_cauchy_pointwise` | Theorem |  |
+| `riemann_sum_sub` | Lemma |  |
+| `riemann_sum_close` | Theorem |  |
+| `integral_uniform_cauchy` | Theorem |  |
+| `riemann_sum_uniform_bound` | Theorem |  |
+| `udiff_close` | Theorem |  |
+| `bounded_deriv_diff_increment` | Theorem |  |
+| `uniform_limit_add` | Theorem |  |
+| `finite_max_N` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -2307,18 +3509,26 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Level addition (assoc, monotone), level depth additive/injective, LS injective but not surjective, forall-levels quantification and induction, L1 minimal, and level trichotomy.
 - **Role.** Foundation (level/universe arithmetic). Imports Core_ERR.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** ToS Core_ERR
+- **Imports.** Stdlib: PeanoNat, Lia; ToS: TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ уровни и их арифметика (level_add). _Roles:_ сложение/преемник уровней как роли; L1 минимален. _Rules:_ level_add ассоц./монотонно; LS инъективен, не сюръективен; трихотомия. _P4:_ уровневая арифметика конечно-структурна; LS не сюръективен ⟹ иерархия растёт без верха (role-limit-узор).
 - **Classical counterpart.** Level/universe arithmetic (addition, monotonicity, a successor that is injective but not surjective, trichotomy) is standard; NEW is only the ToS level instance: level_add, LS not surjective, forall-levels induction, L1 minimal.
 - **Tags.** level-arithmetic, universe, successor, trichotomy, methods
 
-**Lemmas (3):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
-| `level_add/zero/succ/assoc/monotone/level_depth_add/injective` | Definition/Lemma | ★ сложение уровней (ассоц./монотонно) |
+| `level_add/zero/succ/assoc/monotone/level_depth_add/injective` | Fixpoint/Lemma | ★ сложение уровней (ассоц./монотонно) |
+| `level_depth_positive` | Lemma |  |
+| `level_lt_depth_gap` | Lemma |  |
+| `level_eq_dec` | Lemma |  |
 | `LS_injective/LS_not_surjective/level_lt_LS/L1_minimal/level_trichotomy/level_lt_dec` | Lemma | ★ LS инъективен не сюръективен; трихотомия; L1 минимален |
+| `level_pred_exists` | Lemma |  |
+| `level_lt_antisym` | Lemma |  |
+| `L1_lt_any_LS` | Lemma |  |
+| `any_LS_gt_L1` | Lemma |  |
 | `ForAllLevels/forall_levels_impl/conj/induction/LS_preserves_lt` | Definition/Lemma | квантификация и индукция по уровням |
+| `level_add_preserves_lt` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -2749,12 +3959,12 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Topic.** Builds an explicit open cover Uₖ = {x : |x²−2| > 1/(k+1)} of [1,2]∩ℚ (each open, union total since √2∉ℚ + Archimedes) and proves NO finite subfamily covers it: any largest index N is dodged by a Pell convergent xₙ with |xₙ²−2| ≤ 1/(k+1) for all k≤N. Compactness over ℚ genuinely fails.
 - **Role.** Honest 'ℚ не компактно' (V.2 §2.5 / FORMALIZATION-BACKLOG F-20) turned from stated limitation into a fact. Imports Sqrt2Approx (sqrt2_uncovered witness) and analysis.Sqrt2Irrational (no_rational_sqrt2). Companion to HeineBorel_ERR.v (Lebesgue-number replacement) and CantorHeineQ.v.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa ZArith Lia PeanoNat List; ToS.Sqrt2Approx; ToS.analysis.Sqrt2Irrational
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, PeanoNat, List, Qminmax; ToS: Sqrt2Approx; ToS: analysis.Sqrt2Irrational; ToS: stdlib.Topology; ToS: HeineBorel_ERR
 - **E/R/R.** _Elements:_ рациональные точки [1,2]∩ℚ; конечный список индексов L; приближения Пелля xₙ — все актуальны (P4). _Roles:_ √2 = role-limit (отсутствующая предельная точка); покрытия Uₖ = роль-окрестности; «компактность» = role-limit-свойство. _Rules:_ Uₖ покрывают (x²≠2 из иррациональности √2 + Архимед); конечного подпокрытия нет — xₙ у √2-зазора не попадает ни в один выбранный Uₖ. _P4:_ некомпактность ℚ — ДОКАЗАННЫЙ факт (свидетель xₙ), не дефект формализации; ToS-замена = число Лебега (операциональное измельчение, HeineBorel_ERR). Классическое «завершённое покрытие завершённого множества точек» реифицирует Element-тотальность = ошибка P4.
 - **Classical counterpart.** The fact that [a,b]∩ℚ is closed and bounded but not compact (and the Heine–Borel theorem it fails) is standard real analysis / constructive analysis folklore; NEW here is only the explicit Coq witness — a √2-dodging open cover whose finite-subcover failure is driven by a Pell convergent crowding the absent √2 — framed as the P4 'completed cover of a completed point-set' category error vs the Lebesgue-number replacement.
 - **Tags.** non-compactness, sqrt2, pell, heine-borel, lebesgue-number, P4, constructive-analysis
 
-**Lemmas (7):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
@@ -2765,6 +3975,18 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 | `covers` | Theorem | ★ покрытие покрывает всё [1,2]∩ℚ: каждый x лежит в некотором Uₖ (x²≠2 + Архимед) |
 | `no_finite_subcover` | Theorem | ★ для любого конечного L есть x∈[1,2]∩ℚ, не покрытый ни одним Uₖ, k∈L (свидетель Пелля) |
 | `Q_interval_not_compact` | Theorem | ★ КАПСТОУН: покрытие тотально ∧ конечного подпокрытия нет — [1,2]∩ℚ не компактно |
+| `U_open` | Lemma |  |
+| `gap` | Definition |  |
+| `C_gap` | Definition |  |
+| `gap_pos` | Lemma |  |
+| `C_gap_valid` | Lemma |  |
+| `covered_far_from_gap` | Lemma |  |
+| `inv_le_of` | Lemma |  |
+| `small_gap_level` | Lemma |  |
+| `is_covered_In` | Lemma |  |
+| `C_gap_no_finite_subcover` | Theorem |  |
+| `classical_Heine_Borel_fails_over_Q` | Theorem |  |
+| `C_gap_not_uniform` | Corollary |  |
 
 **Key lemmas (deep):**
 
@@ -2788,7 +4010,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Classical counterpart.** Apartness fields / Heyting fields (an element invertible iff apart from 0, a # b := ∃ separating gap) are standard in Bishop-style constructive analysis (Bishop, Bridges, Troelstra–van Dalen); NEW here is only the ToS framing — 'partiality of division' recast as the P4 ex→sig demand to EXHIBIT a gap, on the repo's own Cauchy-process reals built on RealField.v.
 - **Tags.** apartness, heyting-field, constructive-reals, inverse, ex-to-sig, P4, calculus-chain
 
-**Lemmas (8):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
@@ -2798,6 +4020,8 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 | `cauchy_apart` | Definition | апартность двух реалов = апартность их разности x+(−y) |
 | `apart0_sign` | Lemma | ★ апартный реал в конце концов ОДНОЗНАЧНО знаков: apart0 x ⟹ cauchy_pos x ∨ cauchy_pos(−x) |
 | `apart_has_inverse` | Theorem | ★ всякий apart0 x обратим: ∃y, x·y ~~ 1 (положит. = cauchy_inv_pos; отриц. = −((−x)⁻¹)) |
+| `inverse_implies_apart` | Theorem |  |
+| `invertible_iff_apart` | Theorem |  |
 | `apart0_zero_absurd` | Lemma | ★ ¬ apart0 0 — нельзя быть апартным от 0, будучи 0 (замена «≠0») |
 | `apartness_field` | Theorem | ★ КАПСТОУН: знак-резолюция ∧ тотальный обратный на апартных ∧ иррефлексивность в 0 = поле апартности |
 
@@ -3330,15 +4554,37 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **Tags.** types, termination, fuel, P4
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context.
 
-**Lemmas (6):**
+**Lemmas (28):**
 
 | name | kind | role |
 |---|---|---|
+| `typed_shift_id` | Lemma |  |
+| `typed_subst_id` | Lemma |  |
+| `typed_extend` | Lemma |  |
+| `close` | Fixpoint |  |
+| `closed_typed` | Definition |  |
+| `close_typed` | Lemma |  |
+| `subst_close` | Lemma |  |
 | `RV/Ends/good` | Fixpoint/Definition | отношение «годен для типа» и «завершается» |
+| `ms_trans` | Lemma |  |
+| `ms_one` | Lemma |  |
+| `ms_resolve` | Lemma |  |
+| `ms_observe` | Lemma |  |
+| `good_typed` | Lemma |  |
+| `ends_value` | Lemma |  |
+| `is_const` | Lemma |  |
 | `typed_ends` | Theorem | ★ всякий типизированный терм завершается |
+| `not_value_step` | Lemma |  |
 | `try_step_complete` | Lemma | функция шага находит всякий шаг |
+| `finished` | Definition |  |
+| `finished_no_step` | Lemma |  |
+| `fuel_reaches` | Lemma |  |
+| `close_nothing` | Lemma |  |
 | `well_typed_terminates` | Theorem | ★ есть запас горючего, после которого результат не меняется |
+| `self_apply` | Definition |  |
+| `ty_size` | Fixpoint |  |
 | `self_apply_has_no_type` | Lemma | ★ самоприменение не имеет типа ни в каком контексте: тип содержал бы сам себя |
+| `omega` | Definition |  |
 | `omega_runs_forever/omega_has_no_type` | Theorem/Corollary | терм без типа шагает в самого себя |
 
 **Key lemmas (deep):**

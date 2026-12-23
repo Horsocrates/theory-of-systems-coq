@@ -13,13 +13,13 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** Length-K games with strategies for I/II: weak_determinacy for any payoff at finite horizon, zero-length games trivially determined, decidable play outcomes, plus a transfer-matrix path-count layer. The unbounded (genuine Borel) determinacy is the role-limit.
 - **Role.** Set-theory determinacy at the finite/Element side. Self-contained (lists, Q). Re-declares the classic axiom (one of 4 textual copies in the repo).
 - **Counts.** Qed 19 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: List QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, Bool, Lqa, Classical_Prop
 - **E/R/R.** _Elements:_ состояния игры GameState=list nat; стратегии I/II; конечные партии play K. _Roles:_ детерминированность как роль-исход; полная борелевская детерминированность = role-limit. _Rules:_ play играет K ходов; wins_I; determined = у кого-то выигрышная стратегия. _P4:_ конечный горизонт K разрешим (Element, weak_determinacy/decidable_play_outcome); безграничная борелевская детерминированность = role-limit (Мартин, сильные аксиомы) — не подделана.
 - **Classical counterpart.** Borel determinacy (Martin) is classical and consumes large cardinals / strong axioms; HERE only FINITE-HORIZON determinacy (length-K games) is proven, axiom-free, plus a decidable-outcome layer. NEW: only the finite/role-limit split — full Borel determinacy stays a cited role-limit. (Re-declares classic locally.)
 - **Tags.** determinacy, games, finite-horizon, role-limit, P4
 - **Notes.** 19.12.2026 (слово автора «Все А»: 439-А): в итоговом комментарии счёт исправлен с 15 на 19 Qed; определение trivial_win и доказательства прежние.
 
-**Lemmas (17):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
@@ -29,16 +29,17 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 | `play_0/play_length/play_1/play_2` | Lemma | базовые свойства партии (длина=K и т.п.) |
 | `trivial_win/impossible_win` | Definition | тривиальные payoff'ы True/False |
 | `trivial_game_determined/impossible_game_determined` | Lemma | тривиальные игры детерминированы |
-| `first_move_game/first_move_determined` | Lemma | игра, решаемая первым ходом |
+| `first_move_game/first_move_determined` | Definition/Lemma | игра, решаемая первым ходом |
+| `play_cons_head` | Lemma |  |
 | `determined_weak` | Definition | слабая детерминированность |
 | `weak_determinacy` | Theorem | ★ конечный горизонт: всякий payoff слабо детерминирован |
 | `zero_game_determined` | Theorem | игры длины 0 детерминированы |
-| `decidable_W/decidable_play_outcome` | Lemma | разрешимый payoff ⟹ разрешимый исход |
-| `TransferMatrix/path_count` | Definition | матрица переходов и счёт путей (Q) |
+| `decidable_W/decidable_play_outcome` | Definition/Lemma | разрешимый payoff ⟹ разрешимый исход |
+| `TransferMatrix/path_count` | Definition/Fixpoint | матрица переходов и счёт путей (Q) |
 | `path_count_0/0_diag/0_off` | Lemma | базовые значения счёта путей |
 | `const_strategy/mirror_strategy` | Definition | константная и зеркальная стратегии |
 | `const_play_1/mirror_play_1` | Lemma | их поведение на 1 ходу |
-| `player_I_can_win/can_win_or_not` | Lemma | разрешимость «может ли I выиграть» |
+| `player_I_can_win/can_win_or_not` | Definition/Lemma | разрешимость «может ли I выиграть» |
 | `trivial_can_win/impossible_cannot_win` | Lemma | конкретные случаи |
 
 **Key lemmas (deep):**
@@ -58,12 +59,12 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** Isolated/accumulation points, the CB derivative CB_deriv, its finite and omega iterations, perfect and scattered predicates, the empty set perfect, a concrete finite scattered set (its derivative empties), and an ordinal CB step.
 - **Role.** Descriptive set theory over Q-point-sets. Self-contained (QArith/Qabs).
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, Lqa; ToS: foundation.Ordinal
 - **E/R/R.** _Elements:_ точечные множества PointSet=Q→Prop; изолированные/предельные точки. _Roles:_ производная Кантора-Бендиксона как правило-сгущение; perfect/scattered как роли множества. _Rules:_ CB_deriv = предельные точки; CB_iter итерирует; CB_omega = пересечение всех итераций. _P4:_ ранг КБ = процесс итерирования производной (role-limit для трансфинитного), каждая конечная итерация актуальна (Element); конкретное scattered множество опустошается за конечный шаг.
 - **Classical counterpart.** The Cantor-Bendixson derivative, perfect/scattered sets, and CB rank are classical descriptive set theory; NEW is only formalizing the derivative as an iterable RULE over Q-point-sets (CB_iter, CB_omega) with a concrete scattered finite set worked out, axiom-free.
 - **Tags.** cantor-bendixson, derivative, scattered, descriptive-set-theory, process
 
-**Lemmas (15):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
@@ -78,10 +79,27 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 | `empty_is_perfect/CB_deriv_empty/CB_omega_empty` | Lemma | пустое множество совершенно |
 | `S_finite` | Definition | конкретное конечное множество {0,1,2} |
 | `S_finite_near_0/1/2 + _isolated` | Lemma | каждая точка изолирована |
+| `S_finite_0_isolated` | Lemma |  |
+| `S_finite_1_isolated` | Lemma |  |
+| `S_finite_2_isolated` | Lemma |  |
 | `CB_deriv_finite_empty/CB_iter_finite_empty/CB_omega_finite_empty` | Lemma | производная конечного пуста |
 | `S_finite_scattered` | Lemma | ★ {0,1,2} рассеяно (scattered) |
 | `CB_ord_step` | Definition | трансфинитный шаг КБ (ординал) |
 | `CB_ord_omega_eq/CB_omega_accumulation_in_parent` | Lemma | связь ω-шага и ординального |
+| `CB_ord` | Fixpoint |  |
+| `CB_ord_subset` | Lemma |  |
+| `CB_ord_nat` | Lemma |  |
+| `CB_ord_omega` | Theorem |  |
+| `perfect_subset_in_iter` | Lemma |  |
+| `perfect_kernel_in_omega` | Theorem |  |
+| `omega_empty_scattered` | Theorem |  |
+| `in_list` | Definition |  |
+| `Qabs_pos_of_neq` | Lemma |  |
+| `finite_gap` | Lemma |  |
+| `finite_set_scattered` | Theorem |  |
+| `finite_set_deriv_empty` | Theorem |  |
+| `stable_from` | Lemma |  |
+| `stable_stage_is_perfect_kernel` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -100,7 +118,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** For an arbitrary type X, the diagonal predicate defeats any candidate surjection f : X -> (X -> bool): the diagonal differs from every f x at the point x, so no surjection exists; hence no maximal bool-power.
 - **Role.** Vein E (one diagonal) on the set side, axiom-free. The settheory mirror of cs/HaltingRoleLimit.cantor_no_surjection. Self-contained.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib
+- **Imports.** Stdlib: Bool
 - **E/R/R.** _Elements:_ произвольный тип X; кандидат-сюръекция f: X→(X→bool); диагональный предикат. _Roles:_ несчётность как ПРАВИЛО (нет сюръекции); диагональ = роль-самоотрицание. _Rules:_ cantor_diagonal x = negb (f x x); отличается от каждого f x в точке x. _P4:_ та же negb-диагональ, что halting/Russell; несчётность — правило, не объект; реификация сюръекции запрещена диагональю (вена E).
 - **Classical counterpart.** Cantor's theorem (no surjection X -> P(X)) is classical; NEW is only its axiom-free general form over an arbitrary X via the same negb-no-fixpoint diagonal that drives halting/Russell in the cs branch — vein E, one diagonal.
 - **Tags.** cantor, diagonal, vein-E, uncountability, 0-axiom
@@ -135,12 +153,12 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** injects/surjects/bijects as a preorder; cardinal_antisym (mutual injection => bijection, i.e. Schroeder-Bernstein) WITHOUT AC; no_maximal_cardinality. The converse surjection->injection (exactly AC) is deliberately omitted.
 - **Role.** Vein B flagship (no-AC cardinality). Pairs with ChoicePriceMap (which audits its axiom price = PL3_L4). Self-contained.
 - **Counts.** Qed 21 / Admitted 0 / axioms 2
-- **Imports.** Stdlib
+- **Imports.** ToS: SchroederBernstein_ERR; ToS: settheory.CantorTheoremGeneral; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ типы A,B; инъекции/сюръекции/биекции между ними. _Roles:_ кардинальное сравнение как предпорядок; антисимметрия = Шрёдер-Бернштейн. _Rules:_ injects both ways ⟹ bijects (без AC); surjection→injection (=AC) НЕ доказывается. _P4:_ Шрёдер-Бернштейн аксиомо-свободен (Element-сторона, цена PL3_L4 в ChoicePriceMap); surjection→injection = AC = role-limit, сознательно не пересечён.
 - **Classical counterpart.** Cardinal comparability and Schroeder-Bernstein are classical; NEW is proving cardinal antisymmetry (injects both ways => bijects) WITHOUT the Axiom of Choice, and deliberately NOT proving surjection->injection (which IS exactly AC) — vein B, the AC-localization made explicit.
 - **Tags.** cardinality, schroeder-bernstein, no-AC, vein-B, axiom-price
 
-**Lemmas (7):**
+**Lemmas (22):**
 
 | name | kind | role |
 |---|---|---|
@@ -151,6 +169,21 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 | `bijects_injects/bijects_both` | Lemma | биекция ⟹ инъекция (и сюръекция) |
 | `cardinal_antisym` | Theorem | ★ взаимная инъекция ⟹ биекция (Шрёдер-Бернштейн без AC) |
 | `no_maximal_cardinality` | Theorem | ★ нет максимальной мощности (Кантор-восхождение) |
+| `ExcludedMiddle` | Definition |  |
+| `UniqueWitness` | Definition |  |
+| `cardinal_antisym_definite` | Theorem |  |
+| `bijects_sym_definite` | Theorem |  |
+| `injects_into_bool_power_definite` | Theorem |  |
+| `no_maximal_in_injection_order_definite` | Theorem |  |
+| `bijects_sym` | Theorem |  |
+| `no_maximal_in_injection_order` | Theorem |  |
+| `surjection_has_section` | Theorem |  |
+| `surjects_injects_back` | Theorem |  |
+| `functional_choice` | Definition |  |
+| `surjections_split` | Definition |  |
+| `choice_gives_split` | Theorem |  |
+| `split_gives_choice` | Theorem |  |
+| `split_iff_choice` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -169,23 +202,43 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** An enumerated price function over the repo's set-theoretic results: general Cantor / countability of Q / transfinite-level = 0 axioms; Higman (pairs and every finite alphabet) = 0 axioms; Kruskal for finite trees = L3 (classic); Schroeder-Bernstein / cardinal antisymmetry = L3+L4; full AC = the boundary. Proven results sit below the boundary.
 - **Role.** Vein B meta-artifact: the honest AC-price ledger for the whole set-theory cluster. Machine-checked. Self-contained.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib
+- **Imports.** Stdlib: List
 - **E/R/R.** _Elements:_ имена результатов ResultName; цены AxiomPrice (PZero/PL3/PL3_L4/PBoundary). _Roles:_ цена аксиомы как роль-стоимость результата; граница AC как role-limit-порог. _Rules:_ price r = аксиоматическая стоимость; below_boundary отделяет доказанное от AC. _P4:_ результаты ниже границы AC = Element (доказуемы при L3/L4); полная AC = role-limit-порог; карта — машинно-проверенный честный реестр цены.
 - **Classical counterpart.** Reverse mathematics / the axiom-of-choice hierarchy is classical; NEW is a small AUDITED in-repo price table assigning each set-theoretic result its exact axiom cost (0 / L3 / L3+L4 / AC-boundary) and proving the proven results sit BELOW the AC boundary — vein B, the honesty ledger made machine-checked.
 - **Tags.** axiom-price, choice, no-AC, vein-B, audit, reverse-mathematics
 - **Notes.** 06.12.2026 (author's decision 106-a, after settheory/KruskalTheorem.v): the row RFullKruskal moved PHorizon -> PL3 (KruskalTheorem.kruskal_full rests on classic alone); new lemma full_kruskal_costs_classic; horizon_rows_exactly now says price r = PHorizon <-> r = RBorelDeterminacy (one row); proven_results_below_boundary lists three rows (RBorelDeterminacy, RPowerSetObject, RCompletedChoiceGraph). Qed 22, all closed under the global context. The file is imported by settheory/HigmanGeneralAlphabet.v only; it is rebuilt.
 
-**Lemmas (9):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
 | `AxiomPrice` | Inductive | цены: PZero \| PL3 \| PL3_L4 \| PBoundary |
+| `price_le` | Definition |  |
+| `pl3_pl4_incomparable` | Lemma |  |
+| `pl3_pl4_below_pl3_l4` | Lemma |  |
 | `ResultName` | Inductive | имена результатов репо |
 | `price` | Definition | функция стоимости результата |
 | `cantor_general_zero/countability_q_zero/transfinite_level_zero` | Lemma | ★ эти результаты = 0 аксиом |
+| `shrinking_intervals_zero` | Lemma |  |
+| `kruskal_families_zero` | Lemma |  |
 | `higman_costs_nothing` | Lemma | Хигман = 0 аксиом |
+| `higman_general_alphabet_costs_nothing` | Lemma |  |
+| `full_kruskal_costs_classic` | Lemma |  |
+| `sb_definite_costs_nothing` | Lemma |  |
+| `sb_uses_L3_L4` | Lemma |  |
 | `sb_uses_L3_L4_not_AC/cardinal_antisym_uses_L3_L4` | Lemma | Шрёдер-Бернштейн = L3+L4, не AC |
+| `surjection_bridge_costs_L4` | Lemma |  |
+| `ac_on_nat_costs_nothing` | Lemma |  |
+| `L4_statement` | Definition |  |
+| `L3_statement` | Definition |  |
+| `l4_statement_gives_functional_choice` | Lemma |  |
+| `l3_l4_statements_give_epsilon` | Lemma |  |
+| `AC_on_nat` | Definition |  |
+| `ac_on_nat_free` | Lemma |  |
 | `below_boundary` | Definition | цена строго ниже порога AC |
+| `boundary_rows_exactly` | Lemma |  |
+| `horizon_rows_exactly` | Lemma |  |
+| `power_set_object_is_boundary` | Lemma |  |
 | `full_AC_is_boundary` | Lemma | полная AC = граница |
 | `proven_results_below_boundary` | Lemma | ★ все доказанные результаты ниже границы AC |
 
@@ -206,18 +259,19 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** Finite trees FTree, the embedding relation tree_embed (reflexive, leaf embeds anything), concrete embeddings/non-embeddings, size and depth, and the chain/fork families with their successor embeddings.
 - **Role.** Combinatorial foundation beneath KruskalTree/KruskalFull/Higman. Self-contained.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List
+- **Imports.** Stdlib: List, Lia
 - **E/R/R.** _Elements:_ конечные деревья FTree (FLeaf/FNode); конкретные деревья t_1/t_2/chain/fork. _Roles:_ tree_embed = роль-вложение (порядок на деревьях); size/depth как роли-меры. _Rules:_ FLeaf вкладывается во всё; рефлексивность; list_embed для детей. _P4:_ конечные деревья — полностью актуальные данные (Element); порядок вложения вычислим.
 - **Classical counterpart.** Homeomorphic/tree embedding and the embedding order on finite trees are standard combinatorics; NEW: nothing — concrete finite-tree machinery (embedding, size, depth, chains, forks) supporting the Kruskal/Higman files.
 - **Tags.** finite-trees, embedding, wqo, infrastructure
 - **Notes.** 19.12.2026 (слово автора «Все А»: 438-А): в шапку добавлена строка STATUS (18 Qed, 0 Admitted, 0 axioms); код прежний.
 
-**Lemmas (10):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
 | `FTree` | Inductive | конечное дерево (лист/узел со списком детей) |
 | `tree_embed` | Inductive | отношение вложения деревьев |
+| `list_embed` | Inductive |  |
 | `t_leaf/t_1/t_2/t_chain2/t_chain3/t_fork` | Definition | конкретные деревья |
 | `embed_leaf_anything/tree_embed_refl/list_embed_refl` | Lemma | лист вкладывается во всё; рефлексивность |
 | `embed_1_in_2/embed_chain2_in_chain3` | Lemma | конкретные вложения |
@@ -244,19 +298,28 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** Well-quasi-order definition, the list embedding order list_le, Dickson's lemma for pairs of nat-sequences, wqo on nat/unit/bool, and Higman's lemma for lists over unit (by length).
 - **Role.** wqo theory at the concrete/finite side. Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List PeanoNat
+- **Imports.** Stdlib: List, Lia, Bool, PeanoNat
 - **E/R/R.** _Elements:_ wqo-структуры на nat/unit/bool; список-вложение list_le. _Roles:_ is_wqo как роль «нет бесконечной антицепи»; Хигман как подъём wqo на списки. _Rules:_ list_le; Диксон для пар; wqo по длине для unit. _P4:_ конкретные wqo (nat/unit/bool) разрешимы (Element); лемма Хигмана над всяким конечным алфавитом доказана без аксиом в HigmanGeneralAlphabet.v.
 - **Classical counterpart.** Higman's lemma (the embedding order on words over a wqo is a wqo) and Dickson's lemma are classical; NEW: only the concrete special cases (over unit, bool) proven directly, axiom-free.
 - **Tags.** higman, dickson, wqo, methods
 
-**Lemmas (9):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
 | `is_wqo` | Definition | well-quasi-order: всякая последовательность имеет вкладывающуюся пару |
 | `list_le` | Inductive | порядок вложения списков |
 | `list_le_nil_always` | Lemma | пустой вкладывается во всё |
+| `wqo_nat_le_bounded` | Lemma |  |
 | `wqo_nat_le` | Lemma | Nat.le — wqo |
+| `FChain` | Fixpoint |  |
+| `fchain_shift` | Lemma |  |
+| `fchain_exists_bounded` | Lemma |  |
+| `fchain_exists` | Lemma |  |
+| `fchain_dep_bounded` | Lemma |  |
+| `fchain_good_pair` | Lemma |  |
+| `dickson_pair_constructive` | Theorem |  |
+| `wqo_nat_pair` | Theorem |  |
 | `dickson_pair` | Lemma | Диксон: пары nat-последовательностей имеют вкл. пару |
 | `wqo_unit/wqo_bool` | Lemma | unit и bool — wqo |
 | `unit_list_embed_by_length` | Lemma | вложение списков unit по длине |
@@ -280,13 +343,13 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** Well-quasi-order of finite trees on structured subfamilies: depth-0, chains, monotone-growing, forks, depth-1 (grows with children count); the full Kruskal statement as a Prop, and L5_from_kruskal tying it to the L5 constitutive order.
 - **Role.** Kruskal at the structured/Element side. Builds on FiniteTreeEmbedding. Ties wqo to L5. Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List; settheory.FiniteTreeEmbedding
+- **Imports.** Stdlib: List, Lia, Bool, PeanoNat; ToS: settheory.FiniteTreeEmbedding; ToS: settheory.KruskalTree
 - **E/R/R.** _Elements:_ последовательности конечных деревьев f: nat→FTree; структурные подсемейства. _Roles:_ wqo как роль «нет бесконечной антицепи»; Kruskal как подъём на деревья. _Rules:_ depth0/chain/growing/fork/depth1 — структурные wqo; L5_from_kruskal связывает с L5. _P4:_ структурированные случаи разрешимы (Element); полный Kruskal — сильная теорема (role-limit), заявлена как Prop.
 - **Classical counterpart.** Kruskal's tree theorem (finite trees are well-quasi-ordered by embedding) is classical and proof-theoretically strong; NEW: only restricted/structured cases (depth-0, chains, growing, forks, depth-1) proven directly, with the full statement stated and tied to L5. 
 - **Tags.** kruskal, wqo, trees, L5, new-framing
 - **Notes.** 06.12.2026 (author's decision 107-a): comments only — the header and the comment before kruskal_full_statement now say that the full theorem is proved in settheory/KruskalTheorem.v (kruskal_full; price: classic). Statements and proofs unchanged. 19.12.2026 (слово автора «Все А»: 438-А): правлен только комментарий в шапке — пункт о деревьях ограниченной глубины указывает на settheory/ConstructiveHigmanAndBoundedKruskal.v (при каждой границе глубины, 0 аксиом). Формулировки и доказательства прежние. 21.12.2026 (аудит тома, вопрос 471): только комментарии — заголовок: особые последовательности и деревья глубины не больше 1; полная теорема здесь сформулирована (`kruskal_full_statement`), доказана в `KruskalTheorem.v`.
 
-**Lemmas (9):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
@@ -299,6 +362,8 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 | `depth1_grows_with_children/depth1_wqo` | Lemma | ★ глубина-1 — wqo (растёт с числом детей) |
 | `kruskal_full_statement` | Definition | полное утверждение Kruskal как Prop |
 | `L5_from_kruskal` | Theorem | ★ Kruskal ⟹ L5-конститутивный порядок |
+| `depth_le1` | Definition |  |
+| `depth_le1_wqo` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -317,7 +382,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** wqo and monotone-subsequence definitions; chain and fork embedding families with monotone witnesses; composition of strictly-increasing maps; seq_min and the no-infinite-descent lemma for nat; wqo of Nat.le; Kruskal for chains and forks.
 - **Role.** Kruskal infrastructure (subsequence/descent machinery). Self-contained.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List PeanoNat
+- **Imports.** Stdlib: List, Lia, Bool, PeanoNat, Arith, Wf_nat; ToS: settheory.FiniteTreeEmbedding
 - **E/R/R.** _Elements:_ последовательности; цепи/развилки; строго возрастающие отображения. _Roles:_ монотонная подпоследовательность как роль-свидетель wqo; seq_min как селектор минимума. _Rules:_ композиция строго возрастающих; нет бесконечного спуска на nat; wqo Nat.le. _P4:_ отсутствие бесконечного спуска на nat = Element (фундированность); монотонные подпоследовательности строятся детерминированно (seq_min).
 - **Classical counterpart.** Kruskal's tree theorem and the no-infinite-descent / monotone-subsequence machinery are classical; NEW: nothing beyond a direct constructive treatment of the building blocks (chains, forks, monotone subsequences, min-selection, no infinite descent on nat).
 - **Tags.** kruskal, wqo, well-founded, monotone-subsequence, methods
@@ -354,7 +419,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** level_depth is injective and order-reflecting, the Level order is total; well_orders/well_orderable defined; nat and Level are well-orderable from their intrinsic structure (no choice). The general well-ordering theorem (= AC) is not claimed.
 - **Role.** Vein B (no-AC well-ordering where structure permits). Ties to the ToS Level hierarchy. Self-contained.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib; ToS Level hierarchy
+- **Imports.** Stdlib: Wf_nat, PeanoNat, Lia; ToS: TheoryOfSystems_Core_ERR; ToS: foundation.TransfiniteInductionLevel
 - **E/R/R.** _Elements:_ носители nat, Level; их структурная глубина level_depth. _Roles:_ вполне-упорядоченность как роль, ДАННАЯ структурой (не выбором). _Rules:_ level_depth инъективна и отражает порядок ⟹ Level вполне-упорядочиваем; nat — тоже. _P4:_ структурированные носители вполне-упорядочиваемы аксиомо-свободно (Element); общая теорема о вполне-упорядочении = AC = role-limit, не заявлена.
 - **Classical counterpart.** The well-ordering theorem is equivalent to AC; NEW is showing that SPECIFIC structured carriers (nat, the ToS Level hierarchy) are well-orderable WITHOUT choice, via their intrinsic depth/structure — vein B, well-ordering for free where the structure provides it.
 - **Tags.** well-order, no-AC, vein-B, level, structure
@@ -643,7 +708,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 | `least_nat` | Lemma | принцип наименьшего числа (classic) |
 | `rseq/is_rseq/of_fun/of_fun_is_rseq/rgood/rwqo/rwqo_functions` | Definition/Lemma | история как правило; пара; хороший порядок для таких историй; переход к функциям |
 | `splice/splice_is_rseq/splice_starts_snoc` | Definition/Lemma | конечное начало, продолженное хвостом другой истории |
-| `Start/start_snoc_inv/start_unique/start_exists/run/run_is_rseq/start_nth_run/run_in_start` | Inductive/Lemma | однозначное правило шага разворачивается в один процесс |
+| `Start/start_snoc_inv/start_unique/start_exists/run/run_is_rseq/start_nth_run/run_in_start` | Inductive/Lemma/Definition | однозначное правило шага разворачивается в один процесс |
 | `in_dom/starts/extendable/extendable_nil/mstep/mstep_fun/extendable_next/mstep_tot/start_extendable/min_step_fun/min_step_tot` | Definition/Lemma | шаг наименьшей плохой истории: однозначность (L5) и существование (L3) |
 | `min_bad/min_bad_is_rseq/min_bad_in_dom/min_bad_is_bad/min_bad_minimal/min_bad_stage` | Definition/Theorem | наименьшая плохая история: история, плохая, каждая стадия наименьшая |
 | `part/parts_rwqo` | Definition/Theorem | лемма о наименьшей плохой истории: части её элементов хорошо упорядочены |
@@ -706,7 +771,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 | name | kind | role |
 |---|---|---|
 | `FTree_ind_children` | Lemma | индукция по дереву через список детей |
-| `tree_code/tree_code_leaf/tree_code_node/tree_code_inj/tree_code_child_lt` | Fixpoint/Theorem | закреплённый порядок на деревьях |
+| `tree_code/tree_code_leaf/tree_code_node/tree_code_inj/tree_code_child_lt` | Fixpoint/Lemma/Theorem | закреплённый порядок на деревьях |
 | `tree_embed_leaf_inv/tree_embed_node_inv/list_embed_nil_r_inv/list_embed_cons_r_inv` | Lemma | чтение вложения назад |
 | `embed_trans_both/tree_embed_trans/list_embed_trans/tree_embed_into_child` | Lemma/Theorem | транзитивность вложения деревьев и списков; вложение в ребёнка |
 
@@ -828,15 +893,40 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **Tags.** wqo, minimal bad sequence, LPO, WLPO, dependent choice
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context.
 
-**Lemmas (9):**
+**Lemmas (34):**
 
 | name | kind | role |
 |---|---|---|
 | `descent_ends_by_a_known_step` | Theorem | ★ над ℕ хорошая пара стоит не дальше известной ступени |
+| `measured_good_pair_by_a_known_step` | Corollary |  |
+| `a_reflecting_measure_makes_all_comparable` | Theorem |  |
+| `both_coordinates` | Definition |  |
 | `no_measure_reflects_the_order_of_pairs` | Theorem | ★ порядок пар не измерить одной мерой |
+| `quasi_order` | Definition |  |
+| `grows` | Definition |  |
+| `fired_by_mono` | Lemma |  |
+| `grows_quasi_order` | Lemma |  |
+| `grows_silent` | Lemma |  |
+| `good` | Definition |  |
+| `bad` | Definition |  |
+| `grows_fired` | Lemma |  |
 | `every_finite_stretch_is_settled` | Theorem | конечный участок решён |
 | `good_or_bad_is_LPO` | Theorem | ★ вопрос о всей последовательности — LPO |
 | `wqo_or_a_bad_sequence_gives_LPO` | Theorem | вопрос о порядке стоит не меньше |
+| `beginning` | Definition |  |
+| `goes_on_bad` | Definition |  |
+| `beginning_S` | Lemma |  |
+| `length_beginning` | Lemma |  |
+| `beginning_value` | Lemma |  |
+| `a_next_element_exists` | Lemma |  |
+| `least_next` | Definition |  |
+| `least_next_ok` | Lemma |  |
+| `least_next_least` | Lemma |  |
+| `stretch` | Fixpoint |  |
+| `minimal_bad` | Definition |  |
+| `stretch_is_a_beginning` | Lemma |  |
+| `minimal_bad_is_bad` | Lemma |  |
+| `minimal_bad_is_least` | Lemma |  |
 | `minimal_bad_sequence_from_a_rule` | Theorem | ★ минимально-плохая последовательность по правилу |
 | `the_minimal_bad_sequence_is_unique` | Theorem | ★ она одна |
 | `the_condition_on_a_step_gives_WLPO` | Theorem | ★ условие на шаге даёт WLPO |

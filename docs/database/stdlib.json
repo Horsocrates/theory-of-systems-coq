@@ -1361,7 +1361,7 @@
     "topic": "For the golden (A(1)), sqrt2 (A(2)) and sqrt3 (A(1)A(2)) period matrices, verifies by vm_compute that trace and 2x2 determinant match the corresponding golden_sft, and that tr_pow M K equals the SFT word counts (sqrt2: 2,6,14; sqrt3: 4,14; golden distinct at K=1), bundling them into two synthesis conjunctions.",
     "role": "Capstone-ish leaf of the CF<->SFT strand of stdlib. Imports the period matrices (golden_period, sqrt2_period, sqrt3_period, cf_period_matrix, cf_product, cf_matrix) from stdlib.CFMatrixProduct (#1100) and golden_sft / tr_pow / det_2x2 from stdlib.SFTEntropyGeneral; also pulls (mostly unused here) physics + linalg + LagrangeTheorem. Nothing in-repo imports it (terminal node).",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra, CauchyReal, physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral, stdlib.CFMatrixProduct, stdlib.LagrangeTheorem"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.CFMatrixProduct", "ToS: stdlib.LagrangeTheorem"],
     "err": {
       "elements": "конкретные 2x2 целочисленные матрицы периода golden_period=A(1), sqrt2_period=A(2), sqrt3_period=A(1)A(2) над Q; их следы степеней tr_pow M K (L1+P4).",
       "roles": "одна матрица играет ДВЕ роли: матрица периода непрерывной дроби И передаточная матрица SFT; tr(M^K) = роль «число K-периодических слов»; след/детерминант = роль «спектральные данные».",
@@ -1444,7 +1444,7 @@
     "topic": "Builds a small Q-matrix library (list-of-list-Q with entry/rows/cols, zero matrix, row dot product, column extraction, matrix multiply), a ChainComplex2 record (cc_d2, cc_d1), proves d1.d2 = 0 entrywise for the explicit triangle boundary matrices (3 entries), and states Euler characteristics V-E+F and genus relations for tetrahedron/icosahedron/torus/sphere/genus-2 as integer equalities.",
     "role": "Foundational-demo leaf in the algebraic-topology strand of stdlib; provides a self-contained Q-matrix multiply and a 'boundary squared zero' witness. Imports only Stdlib (QArith, ZArith, Lia, List); imports nothing from ToS and is imported by nothing in-repo (standalone terminal node).",
     "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith_base Lia ZArith List"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List"],
     "err": {
       "elements": "Q-матрицы как list (list Q); конкретные граничные матрицы triangle_d1 (3x3), triangle_d2 (3x1); целые числа Эйлера V-E+F (L1+P4).",
       "roles": "cc_d1/cc_d2 = роли граничных операторов C2->C1->C0; d1.d2 = роль «граница границы»; V-E+F = роль «эйлерова характеристика»; 2-2g = роль «род поверхности».",
@@ -1555,7 +1555,7 @@
     "topic": "Defines char_poly_deriv_2x2, newton_step, newton_iterate / eigenvalue_newton_process on QMat 2 2, then computes exact iterates for the golden matrix (from x0=2: 5/3, 34/21, 1597/987) and the full-shift matrix (from x0=3: 9/4, 81/40), and shows the oscillation/gap shrinks for two consecutive steps in each case.",
     "role": "Leaf in the linear-algebra / eigenvalue-process strand of stdlib. Imports linalg.MatrixOps + linalg.EigenvalueTheory (for QMat, char_poly_2x2, mat_trace, det_2x2, qmat2x2, mat_entry, mat_row, qvec2, sum_Q) plus LinearAlgebra/CauchyReal and several physics modules (mostly unused). No in-repo module imports it (terminal node).",
     "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra, CauchyReal, physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps, linalg.EigenvalueTheory"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory"],
     "err": {
       "elements": "точные рациональные итерации Ньютона newton_iterate M x0 K над QMat 2 2; конкретные значения golden {2,5/3,34/21,1597/987}, full {3,9/4,81/40}; характеристический полином p(lambda)=lambda^2-tr*lambda+det (L1+P4).",
       "roles": "char_poly_2x2 = роль «детектор собственного значения» (нуль = eigenvalue); newton_step = роль «уточнение приближения»; eigenvalue_newton_process = роль «процесс собственного значения»; убывание |x_{n+1}-x_n| = роль «сходимость».",
@@ -5468,7 +5468,7 @@
     "topic": "Для 2x2-матрицы M вводит ζ-знаменатель det(I-zM)=1-tr(M)z+det(M)z² и орбито-считающий ряд Σ tr(M^n)z^n; считает его для золотого SFT (1-z-z², коэффициенты = числа Лукаса) и полного сдвига (1-2z), доказывая, что дзеты различны.",
     "role": "Прикладной файл символической динамики над Q: импортирует stdlib.SFTEntropyGeneral (golden_sft/full_sft/tr_pow), LinearAlgebra/linalg (QMat, det_2x2, mat_trace) и тяжёлый куст physics.* (InnerProductSpace/QState/SpinChain и т.д.). Листовой; экспонирует zeta_det_2x2/zeta_eval/zeta_partial.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain", "ToS: linalg.MatrixOps/EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral"],
     "err": {
       "elements": "матрицы переходов SFT (golden_sft=[[1,1],[1,0]], full_sft=[[1,1],[1,1]]); следы tr(M^n); рациональные точки z (1/2, 1/10).",
       "roles": "ζ(z)=1/det(I-zM) — роль-производящая функция счёта периодических орбит; коэффициенты Тейлора = tr(M^n) = число периодических точек.",
@@ -8073,7 +8073,7 @@
     "topic": "Defines finite normal-form games (Record Game with player count, per-player strategy count, payoff: profile -> player -> Q) and the predicates is_nash, strictly/weakly_dominated, pareto_optimal, is_zero_sum, is_symmetric_2p; proves the structural lemmas relating them and fully solves the 2-player Prisoner's Dilemma.",
     "role": "Leaf module of stdlib Batch 5. Self-contained: depends only on Stdlib QArith/Lqa/Lia/List/FunctionalExtensionality. Header advertises a conceptual (not import) link to FixedPoint.v (Nash = best-response fixed point) and ConditionalProbability.v (mixed strategies = distributions), but neither is imported here. No known reuse inside the repo.",
     "qed": 25, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Lqa Lia PeanoNat Bool List FunctionalExtensionality"],
+    "imports": ["Stdlib: QArith, Lqa, Lia, PeanoNat, Bool, List"],
     "err": {
       "elements": "профили стратегий StrategyProfile = nat->nat (конкретные исходы); решения отдельных игроков si.",
       "roles": "игрок i = DecisionMaker (роль); статусы профиля (Nash / доминируемый / Парето-оптимальный / нестабильный) = роли-классификаторы.",
@@ -8093,6 +8093,7 @@
       {"name": "is_symmetric_2p", "kind": "Definition", "role": "2-игроковая симметрия: payoff_0(p) == payoff_1(swap p)"},
       {"name": "update_profile_same", "kind": "Lemma", "role": "(update p i si) i = si"},
       {"name": "update_profile_other", "kind": "Lemma", "role": "update не трогает остальные координаты"},
+      {"name": "profile_eq", "kind": "Definition", "role": ""},
       {"name": "update_profile_overwrite", "kind": "Lemma", "role": "повторный update той же координаты = последний"},
       {"name": "update_profile_comm", "kind": "Lemma", "role": "update по разным координатам коммутируют"},
       {"name": "update_profile_id", "kind": "Lemma", "role": "update p i (p i) = p (тождество)"},
@@ -8228,7 +8229,7 @@
     "topic": "Restates the three Osterwalder-Schrader closure propositions and a positive mass gap by exact-delegation to imported theorems; bundles them as gauge_os_strengthened (OS1/\\OS2/\\OS3) and gauge_nine_gaps (one gap, positive and == 289/384).",
     "role": "Pure re-export / closure layer over the OS and gauge proof modules. Imports stdlib.OS1Closure/OS2Closure/OS3Closure/TheoremBundle and gauge.TransferMatrixProof/ProofClosure. Adds no own content; exists to surface a single 'gauge OS strengthened' fact. No downstream reuse observed.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith_base Lia Lqa", "ToS: stdlib.OS1Closure OS2Closure OS3Closure TheoremBundle", "ToS: gauge.TransferMatrixProof gauge.ProofClosure"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, Lqa", "ToS: stdlib.OS1Closure", "ToS: stdlib.OS2Closure", "ToS: stdlib.OS3Closure", "ToS: gauge.TransferMatrixProof", "ToS: gauge.ProofClosure", "ToS: gauge.CorrelationProof", "ToS: gauge.FormalAnalytic", "ToS: gauge.FormalTempered", "ToS: gauge.FormalSO4"],
     "err": {
       "elements": "конкретные результаты OS (os*_proved Prop) и численное значение щели matrix_mass_gap 1 1 0 = 289/384 (Q).",
       "roles": "OS1/OS2/OS3 = роли-аксиомы реконструкции (аналитичность / регулярность / ковариантность); щель массы = роль-инвариант спектра.",
@@ -8243,6 +8244,10 @@
       {"name": "gauge_gap", "kind": "Theorem", "role": "0 < matrix_mass_gap 1 1 0 (положительность щели; делегат)"},
       {"name": "gauge_gap_value", "kind": "Theorem", "role": "matrix_mass_gap 1 1 0 == 289/384 (конкретное значение; делегат)"},
       {"name": "gauge_nine_gaps", "kind": "Theorem", "role": "положительность + значение ОДНОЙ щели (имя 'nine' вводит в заблуждение)"},
+      {"name": "gauge_os1_real", "kind": "Theorem", "role": ""},
+      {"name": "gauge_os2_real", "kind": "Theorem", "role": ""},
+      {"name": "gauge_os3_real", "kind": "Theorem", "role": ""},
+      {"name": "gauge_os_real_bundle", "kind": "Theorem", "role": ""},
       {"name": "gauge_os_count", "kind": "Definition", "role": "счётчик := 8 (НЕ совпадает с фактическими 7 Qed; см. notes)"}
     ],
     "key_lemmas": [
@@ -9272,6 +9277,8 @@
       {"name": "complete_critical", "kind": "Lemma", "role": "classify_graph 0 = CriticalGraph (повторяет cycle_critical: оба на gap=0)"},
       {"name": "gap_positive_chain", "kind": "Lemma", "role": "0 < 70/100"},
       {"name": "gap_positive_ladder", "kind": "Lemma", "role": "0 < 76/100"},
+      {"name": "gapped_count", "kind": "Definition", "role": ""},
+      {"name": "critical_count", "kind": "Definition", "role": ""},
       {"name": "total_zoo_size", "kind": "Lemma", "role": "gapped_count + critical_count = 7 (2+5, reflexivity)"},
       {"name": "chain_gap_from_hbar", "kind": "Lemma", "role": "1 - hbar_chain == 6/100 (щель цепочки из hbar зоопарка)"},
       {"name": "ladder_gap_from_hbar", "kind": "Lemma", "role": "hbar_ladder - 1 == 31/100"},
@@ -9541,6 +9548,7 @@
       "exposition"
     ],
     "qed": 4,
+    "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith", "ToS: stdlib.graph.GraphPropagator"],
     "admitted": 0,
     "axioms": 0
   },
@@ -10663,7 +10671,7 @@
     "topic": "Four worked instances on top of H3_PersistentHomology/ChainComplex: the filtration Euler characteristic of the icosahedron (χ=2) and of a triangulated torus (χ=0), the S2 β0-bar persistence (1000), and a concrete ∂2∘∂1=0 entry check on the triangle complex.",
     "role": "Leaf example file. Imports stdlib.H3_PersistentHomology (filtration_euler, persistence, bd_S2_0) and stdlib.ChainComplex (mat_mul_entry, triangle_d1/d2, triangle_d2_zero_00). Nothing reuses it — purely illustrative.",
     "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith ZArith Lia Lqa", "ToS: stdlib.H3_PersistentHomology", "ToS: stdlib.ChainComplex"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa", "ToS: stdlib.H3_PersistentHomology", "ToS: stdlib.ChainComplex"],
     "err": {
       "elements": "конкретные триангуляции (икосаэдр V12 E30 F20, тор V7 E21 F14); конкретный bar bd_S2_0 = (рождение 0, смерть 1000, dim 0); матрицы границ triangle_d1, triangle_d2.",
       "roles": "Эйлерова характеристика χ = роль-инвариант фильтрации (V−E+F); persistence = роль «живучесть» bar (death−birth); проверка ∂²=0 = роль-свидетель корректности цепного комплекса.",
@@ -10698,7 +10706,7 @@
     "topic": "Defines a BirthDeath record and persistence (death−birth), the filtration Euler characteristic over Z, and verifies concrete S2/torus bars and the icosahedron χ=2. The minimal data-layer for H3_PersistentExamples.",
     "role": "Lightweight foundation for the H3 example file. Imports only stdlib.ChainComplex. Reused by stdlib.H3_PersistentExamples (filtration_euler, persistence, bd_S2_0).",
     "qed": 5, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith ZArith Lia List Lqa", "ToS: stdlib.ChainComplex"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List", "ToS: stdlib.ChainComplex"],
     "err": {
       "elements": "записи BirthDeath {birth, death, dim}; конкретные bars bd_S2_0/bd_S2_2/bd_torus_1a; тройки (V,E,F).",
       "roles": "persistence = роль-живучесть (death−birth); dim = роль-размерность гомологии bar; filtration_euler = роль-инвариант фильтрации.",
@@ -10789,7 +10797,7 @@
     "topic": "Builds the Hamiltonian as a diagonal process-operator (eigenvalues energy_from_eigenvalue, or explicit harmonic (2n+1)/2 and Coulomb -1/(2(n+1)^2)), proves it linear with discrete spectrum, and verifies the harmonic ladder E0=1/2,E1=3/2,E2=5/2 with unit gap and the first two Coulomb levels.",
     "role": "Bridges the transfer-matrix-as-operator layer to physics spectra. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessOperatorF (diagonal_op, is_linear, is_eigenprocess, diagonal_*), stdlib.TransferAsOperator (energy_from_eigenvalue, energy_gap_positive). Leaf physics instance; no downstream reuse found.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith PeanoNat ZArith Lqa", "ToS: process.ProcessCore", "ToS: stdlib.ProcessRing", "ToS: stdlib.ProcessOperatorF", "ToS: stdlib.TransferAsOperator"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, PeanoNat", "ToS: process.ProcessCore", "ToS: stdlib.ProcessRing", "ToS: stdlib.ProcessOperatorF", "ToS: stdlib.TransferAsOperator"],
     "err": {
       "elements": "диагональный оператор-процесс hamiltonian_op/harmonic_hamiltonian/coulomb_hamiltonian; собственно-процессы (индикаторы fun k => if k=n then 1 else 0); конкретные уровни энергии 1/2, 3/2, 5/2, −1/2, −1/8.",
       "roles": "Гамильтониан = роль H=−ln(T) (порядок энергий из спектра трансфер-матрицы); диагональ = роль-спектр; собственный процесс = роль-состояние; gap = роль-разрыв уровней.",
@@ -13328,7 +13336,7 @@
     "topic": "Wraps the I1 path-integral layer into a synthesis: defines sigma, plaquette and a gap-from-eigenvalues observable, bundles them in a Record PhysicsFromZ, and proves elementary algebraic relations (sigma + <P> = 1 to first order, gap <= 1, a concrete beta=1 instance).",
     "role": "Top of the I1 mini-tower. Imports I1_FormalPathIntegral (exp_approx, partition_fn) and I1_CorrelationFromZ (plaquette_as_observable, sigma_from_observable); also ProcessCore, ProcessRing, SeriesConvergence. Capstone of the 'observables from Z' chain; reused by I2_Thermodynamics for the U/C definitions.",
     "qed": 6, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lqa Lia ZArith", "process.ProcessCore", "stdlib.ProcessRing", "SeriesConvergence", "stdlib.I1_FormalPathIntegral", "stdlib.I1_CorrelationFromZ"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, QArith.Qabs, Lqa", "ToS: process.ProcessCore", "ToS: stdlib.ProcessRing", "ToS: SeriesConvergence", "ToS: stdlib.I1_FormalPathIntegral", "ToS: stdlib.I1_CorrelationFromZ"],
     "err": {
       "elements": "рациональные значения Z_J, Z_0, собственные числа lam0/lam1 трансфер-матрицы; наблюдаемые obs:Q.",
       "roles": "sigma (натяжение струны), <P> (плакета), щель масс — три роли, все выводимые из одной функции Z; PhysicsFromZ = запись-носитель тройки.",
@@ -13370,7 +13378,7 @@
     "topic": "Builds elementary statistical mechanics on the process path integral: a first/second-order ln(1+x) approximation, a Boltzmann weight exp_approx(-beta*S)/Z, a quadratic entropy surrogate p*(1-p) with its two-state symmetrization, and a free-energy F=-(1/beta)ln(Z/Z_ref); proves non-negativity and vanishing-at-endpoints facts.",
     "role": "Middle of the I2 layer. Imports I1_FormalPathIntegral (exp_approx, action_process) + ProcessCore/ProcessRing/SeriesConvergence. Supplies ln_ratio_approx, free_energy and the entropy surrogates reused by I2_Thermodynamics.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lqa Lia ZArith", "process.ProcessCore", "stdlib.ProcessRing", "SeriesConvergence", "stdlib.I1_FormalPathIntegral"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, QArith.Qabs, Lqa", "ToS: process.ProcessCore", "ToS: stdlib.ProcessRing", "ToS: SeriesConvergence", "ToS: stdlib.I1_FormalPathIntegral"],
     "err": {
       "elements": "вероятности p, обратная температура beta, действие S(k) (action_process=RealProcess), статсумма Z, порядок усечения M.",
       "roles": "вес Больцмана w(k)=exp(-beta S)/Z; энтропия S=-sum p ln p (имитируется p(1-p)); свободная энергия F=-ln Z/beta — три роли термодинамики.",
@@ -13419,7 +13427,7 @@
     "topic": "Adds thermodynamics on top of I2_StatMech: internal energy U=beta*<obs>, a finite-difference heat capacity C=beta^2*(second diff)/h^2 with a convexity-based non-negativity proof, a 'crossover peak' definition (no true phase transition on a finite lattice), and temperature T=1/beta with concrete values.",
     "role": "Top of the I2 layer. Imports I1_FormalPathIntegral, I1_CorrelationFromZ and I2_StatMech (plus ProcessCore/ProcessRing/SeriesConvergence). Connects its heat-capacity formula to ProcessSpecificHeat by a matching lemma; terminal consumer of the I1/I2 chain.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lqa Lia ZArith", "process.ProcessCore", "stdlib.ProcessRing", "SeriesConvergence", "stdlib.I1_FormalPathIntegral", "stdlib.I1_CorrelationFromZ", "stdlib.I2_StatMech"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, QArith.Qabs, Lqa", "ToS: process.ProcessCore", "ToS: stdlib.ProcessRing", "ToS: SeriesConvergence", "ToS: stdlib.I1_FormalPathIntegral", "ToS: stdlib.I1_CorrelationFromZ", "ToS: stdlib.I2_StatMech"],
     "err": {
       "elements": "beta, наблюдаемая obs, узловые значения энергии U_plus/U_mid/U_minus, шаг h, температура T=1/beta.",
       "roles": "внутренняя энергия U=<S>/beta (здесь U=beta*obs); теплоёмкость C=dU/dT (вторая разность); кроссовер = пик C на конечной решётке.",
@@ -13467,7 +13475,7 @@
     "topic": "A four-line bridge file asserting the Atiyah-Singer slogan 'anomaly = index' by pairing two pre-existing facts from imported modules: dirac_index_1d 2 = 0 and is_anomaly_free sm_generation_chiral, plus their conjunction.",
     "role": "Pure consolidation / cross-link. Imports H1_IndexTheorem, H1_LatticeDirac (dirac_index_1d, index_1d_2), process.ProcessAnomaly and process.ProcessAnomalyCancel (sm_generation_chiral, is_anomaly_free, sm_anomaly_cancels). Adds no new content; re-exports the two facts under unifying names.",
     "qed": 3, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lqa Lia ZArith", "stdlib.H1_IndexTheorem", "stdlib.H1_LatticeDirac", "process.ProcessAnomaly", "process.ProcessAnomalyCancel"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa", "ToS: stdlib.H1_IndexTheorem", "ToS: stdlib.H1_LatticeDirac", "ToS: process.ProcessAnomaly", "ToS: process.ProcessAnomalyCancel"],
     "err": {
       "elements": "1D-индекс Дирака dirac_index_1d 2 (значение 0, по определению =0%Z); киральный SM-набор sm_generation_chiral.",
       "roles": "индекс как роль (топологический счётчик нулевых мод); 'аномалия' как роль (нарушение симметрии) — отождествляются.",
@@ -15370,6 +15378,8 @@
       {"name": "contraction_nonneg_factor", "kind": "Lemma", "role": "коэффициент сжатия c>=0"},
       {"name": "contraction_lt_one_factor", "kind": "Lemma", "role": "коэффициент сжатия c<1"},
       {"name": "contraction_shrinks", "kind": "Lemma", "role": "применение сжатия не увеличивает расстояния: d(fx,fy)<=d(x,y)"},
+      {"name": "const_limit_metric", "kind": "Lemma", "role": ""},
+      {"name": "const_cauchy_metric", "kind": "Lemma", "role": ""},
       {"name": "Q_dist", "kind": "Definition", "role": "расстояние на Q: |x-y| (Qabs)"},
       {"name": "Q_dist_nonneg", "kind": "Lemma", "role": "0<=|x-y| (аксиома 1 для Q)"},
       {"name": "Q_dist_zero", "kind": "Lemma", "role": "|x-x|==0 (аксиома 2 для Q)"},
@@ -15383,7 +15393,11 @@
       {"name": "list_max_dist_sym", "kind": "Lemma", "role": "симметрия L-infinity расстояния"},
       {"name": "list_max_dist_head_le", "kind": "Lemma", "role": "расстояние головной компоненты <= общего"},
       {"name": "list_max_dist_tail_le", "kind": "Lemma", "role": "расстояние хвоста <= общего"},
-      {"name": "list_max_dist_triangle", "kind": "Lemma", "role": "★ неравенство треугольника для L-infinity (для списков равной длины), через покомпонентное неравенство + Qmax-разбор"}
+      {"name": "list_max_dist_triangle", "kind": "Lemma", "role": "★ неравенство треугольника для L-infinity (для списков равной длины), через покомпонентное неравенство + Qmax-разбор"},
+      {"name": "QVec_dist_nonneg", "kind": "Lemma", "role": ""},
+      {"name": "QVec_dist_zero", "kind": "Lemma", "role": ""},
+      {"name": "QVec_dist_sym", "kind": "Lemma", "role": ""},
+      {"name": "QVec_dist_triangle", "kind": "Lemma", "role": ""}
     ],
     "key_lemmas": [
       {"name": "Q_cauchy_metric_equiv", "analysis": "Несущий мост файла: метрическое определение Коши над Q_dax совпадает с CauchyReal.is_cauchy. Тонкость в индексах — метрика использует N < m, CauchyReal другую границу — и обе стороны выравниваются сдвигом S N (lia). Именно это связывает абстрактную метрическую лексику с уже существующим аппаратом вещественных чисел-как-процессов в ToS, делая файл совместимым с RealProcess := nat->Q (никакого импорта Coq.Reals).", "tags": ["bridge", "cauchy", "over-Q", "definitional"]},
@@ -17252,7 +17266,7 @@
     "topic": "Концретная теория Перрона-Фробениуса для 2x2-матриц над Q: вводит nonneg/positive-предикаты, золотую матрицу [[1,1],[1,0]] и full-shift [[1,1],[1,1]], и трактует наибольшее собственное значение как процесс рациональных Rayleigh-факторов R_K = <v_K, M v_K>/<v_K,v_K> по степенной итерации, сходящийся к phi.",
     "role": "Лист stdlib над linalg (MatrixOps/EigenvalueTheory/PowerMethod) + physics (InnerProductSpace/SpinChain/BornRule). Экспортирует golden_mat, golden_pf_process, golden_pf_step_0..3, golden_discriminant, full_discriminant — переиспользуется PerronFrobeniusSynthesis.v.",
     "qed": 20, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: linalg.PowerMethod", "ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain/BornRule"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: physics.BornRule", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: linalg.PowerMethod"],
     "err": {
       "elements": "конкретные 2x2-матрицы (golden_mat, full_mat); стартовый вектор [1,0]; рациональные Rayleigh-факторы R_K на каждом шаге.",
       "roles": "PF-собственное значение = спектральный радиус как процесс {R_K}; positive/nonneg = роль-условие на матрицу; степенная итерация = генератор последовательности.",
@@ -17309,7 +17323,7 @@
     "topic": "Синтез поверх PerronFrobenius.v: показывает, что ДВА разных вычислительных процесса (степенной метод/Rayleigh и метод Ньютона на char poly) сходятся к одному phi с РАЗНЫМИ скоростями (Ньютон квадратично), что зазор между маршрутами убывает, и связывает PF с энтропийным процессом отношений Фибоначчи.",
     "role": "Лист-капстоун stdlib. Импортирует stdlib.PerronFrobenius (golden_pf_*), stdlib.CharacteristicPolynomial (eigenvalue_newton_process, golden_newton_*), stdlib.EntropyProcess (phi_process). Терминальный: ниже по графу не переиспользуется.",
     "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps/EigenvalueTheory/PowerMethod", "ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain/BornRule", "ToS: stdlib.PerronFrobenius", "ToS: stdlib.CharacteristicPolynomial", "ToS: stdlib.EntropyProcess"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: physics.BornRule", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: linalg.PowerMethod", "ToS: stdlib.PerronFrobenius", "ToS: stdlib.CharacteristicPolynomial", "ToS: stdlib.EntropyProcess"],
     "err": {
       "elements": "рациональные приближения phi из трёх источников: Rayleigh R_K, Ньютон x_K, Фибоначчи phi_K; spectral_gap_from_disc.",
       "roles": "степенной метод и Ньютон = РАЗНЫЕ процессы с ОДНИМ пределом; скорость сходимости (линейная vs квадратичная) = новый различающий инвариант; дискриминант = носитель спектральной щели.",
@@ -19048,7 +19062,7 @@
     "topic": "Определяет решёточный импульс k(j,K)=2π·j/(K+1) (с π≈22/7), энергию уровня из собственного значения transfer-оператора, эффективную массу и дисперсионное отношение D=E/k², обёрнутые в RealProcess по разрешению K.",
     "role": "Прикладной лист над gauge/transfer-инфраструктурой. Импортирует process.ProcessCore (RealProcess), stdlib.TransferAsOperator (energy_from_eigenvalue, ground_energy_zero, energy_gap_positive), gauge.CharacterTransfer, SeriesConvergence. Дисперсионный процесс никем дальше в каталоге не переиспользуется (терминальный).",
     "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith ZArith Lia Lqa", "process.ProcessCore", "SeriesConvergence", "stdlib.TransferAsOperator", "gauge.CharacterTransfer"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa", "ToS: process.ProcessCore", "ToS: SeriesConvergence", "ToS: stdlib.TransferAsOperator", "ToS: gauge.CharacterTransfer"],
     "err": {
       "elements": "конкретные рациональные числа: импульс k=2·(22/7)·j/(K+1), энергия E1=18496/21504, дискретные индексы уровня j и разрешение K.",
       "roles": "transfer-собственное значение = роль-генератор энергии; разрешение K = роль-параметр процесса; дисперсия D=E/k² = роль-отношение энергия↔импульс.",
@@ -19092,7 +19106,7 @@
     "topic": "Несмотря на имя, файл доказывает лишь конечную перестановочность суммирования: жёстко выписанные суммы 2×2 и 3×3 равны при смене порядка (ij↔ji) через ring, плюс одна монотонность сумм. Доминируемая сходимость только прокомментирована («автоматична над Q»).",
     "role": "Прикладной лист-заглушка про интегрирование процессов. Импортирует только process.ProcessCore и List. Переиспользуется ProcessMeasureSynthesis.v (#1490) — берёт оттуда fubini_2x2/sum_2x2_ij для своего синтеза.",
     "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith ZArith Lia Lqa List", "process.ProcessCore"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List", "ToS: process.ProcessCore"],
     "err": {
       "elements": "конкретные конечные суммы f над сеткой 2×2 и 3×3 (9 точек), элементы — значения f i j : Q.",
       "roles": "порядок суммирования (ij против ji) = роль-перестановка; границы a,b,c,d = роль-границы монотонности.",
@@ -19132,7 +19146,7 @@
     "topic": "Вводит Record ProcessManifold (размерность, число вершин/рёбер по разрешению K, длина ребра, суммарный угловой дефицит) и три предиката (измельчение, утончение, устойчивость кривизны), затем инстанцирует плоский тор (дефицит 0) и сферу (дефицит 176/7 ≈ 4π).",
     "role": "Прикладной лист-каркас (геометрия из триангуляций в стиле Regge-исчисления). Импортирует только process.ProcessCore. Терминальный — никем дальше в каталоге не переиспользуется.",
     "qed": 6, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith ZArith Lia Lqa", "process.ProcessCore"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa", "ToS: process.ProcessCore"],
     "err": {
       "elements": "конкретные триангуляции: число вершин (плоск. 4(K+1)², сфера 12+10K), рёбер, длина ребра 1/(K+1), угловой дефицит (0 или 176/7).",
       "roles": "разрешение K = роль-уровень измельчения; угловой дефицit = роль-носитель кривизны (Gauss–Bonnet); предикаты refining/finer/curvature_stable = роли-инварианты процесса.",
@@ -19222,7 +19236,7 @@
     "topic": "Определяет статсумму Z(K)=Σ_{i≤K} (1−S_i+S_i²/2) (exp(−S) усечён до 2-го порядка по Тейлору над Q) и синтезирует её с импортированными фактами (Фубини 2×2, тривиальный интеграл const, положительность Z для нулевого действия).",
     "role": "Прикладной лист-синтез про интеграл по путям. Импортирует process.ProcessCore, stdlib.ProcessIntegration (process_integral_01, integral_const_0), stdlib.ProcessLebesgue (#1487: sum_2x2_ij, fubini_2x2). Терминальный синтез (капстоун мини-кластера интегрирования).",
     "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith ZArith Lia Lqa List", "process.ProcessCore", "stdlib.ProcessIntegration", "stdlib.ProcessLebesgue"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List", "ToS: process.ProcessCore", "ToS: stdlib.ProcessIntegration", "ToS: stdlib.ProcessLebesgue"],
     "err": {
       "elements": "конкретные рациональные значения: статсумма Z(K) как конечная fold_left-сумма Taylor-членов 1−S_i+S_i²/2, тривиальное действие S≡0, разрешение K.",
       "roles": "действие S[config] = роль-вес конфигурации; exp(−S)≈1−S+S²/2 = роль-усечённый больцмановский фактор; статсумма Z(K) = роль-сумма по конфигурациям; разрешение K = роль-уровень процесса.",
@@ -24900,6 +24914,7 @@
     ],
     "notes": "Нет STATUS-заголовка. regge_synth_count := 2 совпадает с фактическим счётом (2 Qed). Весь Veneziano/string-нарратив — комментарии (строки 27-35), без лемм.",
     "qed": 2,
+    "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa", "ToS: stdlib.ReggeTrajectory", "ToS: gauge.CharacterTransfer", "ToS: process.ProcessPhysicalSigma"],
     "admitted": 0,
     "axioms": 0
   },
@@ -25308,7 +25323,7 @@
     "topic": "Для целочисленных переходных матриц подсдвигов конечного типа (SFT) показывает: при 2x2 пара следов tr(M), tr(M^2) однозначно задаёт det через тождество Ньютона det=(p1^2-p2)/2, а значит характеристический многочлен. Различает золотой/полный/чётный SFT по следам на конечном шаге (K=1 или K=2). Включает 3x3 even-shift (J-I) пример.",
     "role": "Средний слой SFT-триптиха: импортирует stdlib.SFTEntropyGeneral (mat_pow, tr_pow, golden_sft, full_sft и их следы), добавляет det_from_traces + Ньютона + 3x3 even_sft; реиспользуется stdlib.SFTClassificationSynthesis (even_sft, det_from_traces, even_different_from_golden). Через MatrixOps/EigenvalueTheory тянет тяжёлый linalg-стек.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra CauchyReal", "ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain", "ToS: linalg.MatrixOps/EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral"],
     "err": {
       "elements": "целочисленные 2x2/3x3 матрицы (golden_sft, full_sft, even_sft); их следы степеней tr_pow M K (рациональные/целые); det_2x2.",
       "roles": "{tr(M^K)}_K — роль полного спектрального инварианта; det_from_traces — роль реконструктора det из следов; равенство/различие следов — роль критерия классификации SFT.",
@@ -25355,7 +25370,7 @@
     "topic": "Синтез SFT-триптиха: diag(2,1) и diag(2,-1) имеют ОДИН λ_max=2 (то есть равную топологическую энтропию h_top=ln2), но РАЗНЫЕ последовательности следов — различимы уже на K=1 (tr=3 vs 1). Вывод: энтропийный процесс {h_K} строго тоньше единственного числа h_top. Плюс трёхчленная классификация golden/full/even.",
     "role": "Вершина SFT-триптиха: импортирует stdlib.SFTEntropyGeneral + stdlib.SFTClassification (golden/full/even_sft, tr_pow, det_from_traces, newton_*) и stdlib.LyapunovProcess/EntropyProcess; добавляет diag_21/diag_2m1 как разделяющий пример. Терминальный — никто из каталогизированного на него не опирается.",
     "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra CauchyReal", "ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain", "ToS: linalg.MatrixOps/EigenvalueTheory", "ToS: stdlib.LyapunovProcess/EntropyProcess/SFTEntropyGeneral/SFTClassification"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.LyapunovProcess", "ToS: stdlib.EntropyProcess", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.SFTClassification"],
     "err": {
       "elements": "целочисленные диагональные матрицы diag(2,1), diag(2,-1) с равным λ_max=2; их следы tr_pow K (3/1 при K=1, 5/5 при K=2, 9/7 при K=3).",
       "roles": "h_top (λ_max) — роль ГРУБОГО инварианта (одно число); {tr(M^K)}_K / энтропийный процесс — роль ТОНКОГО инварианта; различие следов — роль разделителя того, что h_top склеивает.",
@@ -25397,7 +25412,7 @@
     "topic": "Базовый слой SFT-триптиха: определяет mat_pow и tr_pow для Q-матриц, считает точные целые следы золотого сдвига (1,3,4,7,11 = числа Люка) и полного сдвига (2,4,8 = 2^K), и энтропийный процесс h_K=ln(tr(M^K))/K через рациональную Паде-аппроксимацию ln. Показывает golden<full на K=2.",
     "role": "Корень SFT-триптиха (фундамент для #1622 SFTClassification и #1623 SFTClassificationSynthesis): экспортирует mat_pow, tr_pow, golden_sft, full_sft, h_sft_process и все их следы. Сам импортирует тяжёлый linalg+physics стек (MatrixOps/EigenvalueTheory, QState/SpinChain) и stdlib.LyapunovProcess/EntropyProcess.",
     "qed": 16, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra CauchyReal", "ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain", "ToS: linalg.MatrixOps/EigenvalueTheory", "ToS: stdlib.LyapunovProcess/EntropyProcess"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.LyapunovProcess", "ToS: stdlib.EntropyProcess"],
     "err": {
       "elements": "целочисленные 2x2-матрицы golden_sft=[[1,1],[1,0]], full_sft=[[1,1],[1,1]]; степени mat_pow M k; точные следы tr_pow (числа Люка 2,1,3,4,7,11 и степени двойки 2,4,8); Паде-приближение ln.",
       "roles": "tr_pow — роль точного спектрального счётчика (∑λ_i^K); h_sft_process — роль энтропийного процесса (рац. оценка ln(tr)/K); golden vs full — роль сравниваемых динамик.",
@@ -28359,6 +28374,7 @@
       "p4": "все объекты конечно-актуальны: документ — конечный список, счётчики терминируют структурной рекурсией; bow_vector строится по конечному словарю — нет потенциальной бесконечности."
     },
     "lemmas": [
+      {"name": "Document", "kind": "Definition", "role": ""},
       {"name": "count_token", "kind": "Fixpoint", "role": "число вхождений токена в документ"},
       {"name": "doc_length", "kind": "Definition", "role": "длина документа = length"},
       {"name": "bow_vector", "kind": "Definition", "role": "вектор мешка слов: счётчики по словарю, инъецированные в Q"},
@@ -28404,7 +28420,7 @@
     "topic": "A pure aggregation file: imports the gauge / process / electroweak / fermion / gravity / spacetime modules and re-states 14 of their headline theorems under uniform bundle_* names, each proved by 'exact <original>'.",
     "role": "Convenience facade over the heavy library. Imports 15 modules (gauge.ExactMassGap, gauge.ReflectionPositivity, process.ProcessWeinbergAngle, process.ProcessPauliExclusion, process.ProcessP3Gravity, process.ProcessSpacetime, etc.). Adds zero new content; gives downstream code / readers a single import for the marquee results.",
     "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith_base Lqa Lia", "ToS gauge.* (CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ProofClosure, ReflectionPositivity)", "ToS process.* (ProcessPhysicalSigma, ProcessWeinbergAngle, ProcessERRSymmetry, ProcessERRDerived, ProcessERRFermion, ProcessPauliExclusion, ProcessRegge, ProcessSpacetime, ProcessP3Gravity)"],
+    "imports": ["Stdlib: QArith, QArith_base, Lia, Lqa", "ToS: gauge.CharacterTransfer", "ToS: gauge.ExactMassGap", "ToS: gauge.GapRatio", "ToS: gauge.TransferMatrixProof", "ToS: gauge.ProofClosure", "ToS: gauge.ReflectionPositivity", "ToS: process.ProcessPhysicalSigma", "ToS: process.ProcessWeinbergAngle", "ToS: process.ProcessERRSymmetry", "ToS: process.ProcessERRDerived", "ToS: process.ProcessERRFermion", "ToS: process.ProcessPauliExclusion", "ToS: process.ProcessRegge", "ToS: process.ProcessSpacetime", "ToS: process.ProcessP3Gravity"],
     "err": {
       "elements": "сами импортированные теоремы как готовые объекты; конкретные Q-значения (289/384, 3/13, 9/20).",
       "roles": "bundle_* — роль витрины/реэкспорта; каждый bundle лишь делегирует exact оригиналу.",
@@ -28440,7 +28456,7 @@
       "caveat": "Ноль нового содержания — каждая теорема доказана 'exact' оригиналом; это плумбинг/реэкспорт. Каталожный флаг: bundle_gap_* = КОНЕЧНО-решёточные Q-значения, НЕ континуумная масс-щель; bundle_weinberg = над-брендированное 3/13. Витрина их только переименовывает."
     },
     "tags": ["re-export", "facade", "infrastructure", "aggregation", "mass-gap", "weinberg", "over-branding-marker", "stdlib"],
-    "notes": "14 Qed (= bundle_count), matches. 0 Admitted, 0 axioms in THIS file (imported modules may carry the project's domain axioms, but none are declared here). Comment at line 105 notes spacetime_asymmetry is 'True — OPEN' upstream and deliberately not bundled."
+    "notes": "14 Qed (= bundle_count), matches. 0 Admitted, 0 axioms in THIS file (imported modules may carry the project's domain axioms, but none are declared here). Comment at line 105 notes spacetime_asymmetry is 'True — OPEN' upstream and deliberately not bundled. Imports note (hand-written, moved from the imports field 2026-12-23): ToS gauge.* (CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ProofClosure, ReflectionPositivity) | ToS process.* (ProcessPhysicalSigma, ProcessWeinbergAngle, ProcessERRSymmetry, ProcessERRDerived, ProcessERRFermion, ProcessPauliExclusion, ProcessRegge, ProcessSpacetime, ProcessP3Gravity)."
   },
   {
     "num": 1690,
@@ -28934,7 +28950,9 @@
       {"name": "closed_interval_closed", "kind": "Lemma", "role": "★ замкнутый интервал замкнут (разбор x<a / x>b)"},
       {"name": "continuous_at_sum", "kind": "Lemma", "role": "сумма непрерывных-в-точке непрерывна (приём ε/2)"},
       {"name": "continuous_at_neg", "kind": "Lemma", "role": "отрицание непрерывной-в-точке непрерывно"},
-      {"name": "continuous_at_bounded_near", "kind": "Lemma", "role": "непрерывная в точке локально ограничена"}
+      {"name": "continuous_at_bounded_near", "kind": "Lemma", "role": "непрерывная в точке локально ограничена"},
+      {"name": "open_preimage_implies_continuous", "kind": "Lemma", "role": ""},
+      {"name": "continuous_iff_open_preimage", "kind": "Theorem", "role": ""}
     ],
     "key_lemmas": [
       {"name": "continuous_preserves_open_preimage", "analysis": "Мост между ε–δ- и топологическим определениями непрерывности: прообраз открытого под непрерывной функцией открыт. Доказательство склеивает свидетеля открытости S в f(x) (радиус ε) со свидетелем непрерывности (δ по ε) — δ становится радиусом шара в прообразе. Это содержательная классическая теорема, корректно проведённая конструктивно над Q без полноты R.", "tags": ["continuity", "preimage", "open-set", "bridge"]},
@@ -30106,7 +30124,8 @@
       {"name": "gap_2loop_tiny", "kind": "Lemma", "role": "поправка < 1/100 (через значение; lra)"},
       {"name": "gap_2loop_positive", "kind": "Lemma", "role": "0 < поправка (через значение; lra)"},
       {"name": "two_loop_complete", "kind": "Theorem", "role": "★ все три 2-петлевые поправки малы: δsin²<1/10⁶ ∧ δρ²<1/10⁴ ∧ gap·κ²<1/100"},
-      {"name": "loop_expansion_converges", "kind": "Theorem", "role": "★ каждая 2-петлевая < своей 1-петлевой ∧ gap·κ²>0 (затухание ряда)"}
+      {"name": "loop_expansion_converges", "kind": "Theorem", "role": "★ каждая 2-петлевая < своей 1-петлевой ∧ gap·κ²>0 (затухание ряда)"},
+      {"name": "two_loop_synthesis_count", "kind": "Definition", "role": ""}
     ],
     "key_lemmas": [
       {"name": "two_loop_complete", "analysis": "Капстоун-конъюнкция: три наблюдаемые на 2-петлевом порядке имеют малые поправки (<1/10⁶, <1/10⁴, <1/100). Чистая сборка из delta_2loop_tiny (TwoLoopWeinberg), delta_rho_2l_tiny (TwoLoopMW) и локальной gap_2loop_tiny. Все три величины — посаженные/определённые рациональные числа; теорема констатирует их малость, а НЕ выводит их из 2-петлевой электрослабой+гравитационной теории. Ценность — аккуратная агрегация и честная таблица сравнения, но это экспозиция, не результат.", "tags": ["synthesis", "loop", "rational", "over-branding"]},
@@ -31134,7 +31153,7 @@
     "topic": "Для подсдвигов конечного типа (SFT) определяет orbit_count M n := tr(Mⁿ) = |Fix(σⁿ)| и проверяет на двух матрицах: золотой сдвиг даёт числа Люка (2,1,3,4,7), полный 2-сдвиг даёт 2ⁿ (2,2,4,8); примарные орбиты считаются конкретной Мёбиус-инверсией ((tr(M²)−tr(M))/2 и т.п.).",
     "role": "Часть динамической дзета-нити stdlib (DynamicalZeta, SFTEntropyGeneral, ZetaSynthesis). Импортирует тяжёлый стек (LinearAlgebra, physics/*, linalg/*, DynamicalZeta) ради golden_sft/full_sft и tr_pow/golden_tr_*. Реиспользуется ZetaSynthesis.v как поставщик orbit_count-фактов.",
     "qed": 18, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra, CauchyReal, physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral, stdlib.DynamicalZeta"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.DynamicalZeta"],
     "err": {
       "elements": "конкретные 2×2-матрицы переноса golden_sft, full_sft; счётчики орбит orbit_count M n ∈ ℚ; значения Люка/2ⁿ (L1+P4).",
       "roles": "tr(Mⁿ) = роль-наблюдаемая «число n-периодических точек»; примарная орбита = роль (неразложимая на повторы короче); Мёбиус μ = роль-фильтр перехода полные→примарные.",
@@ -31185,7 +31204,7 @@
     "topic": "Сводит трёхуровневую классификацию SFT (энтропия → спектр → дзета) к проверяемым ℚ-различиям золотого и полного сдвигов: они различаются на счётчике орбит при K=1, на частичной дзета-сумме при z=1/10, и на спектре (след 1 vs 2, детерминант −1 vs 0); orbit_determines_partial связывает частичную ζ с орбитами.",
     "role": "Капстоун динамической дзета-нити stdlib. Импортирует ZetaPeriodicOrbits (#1778) + тот же тяжёлый стек (DynamicalZeta даёт zeta_partial/zeta_det_2x2/golden_full_different_zeta). Сам никем не реиспользуется — терминальный файл нити.",
     "qed": 6, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra, CauchyReal, physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral, stdlib.DynamicalZeta, stdlib.ZetaPeriodicOrbits"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.DynamicalZeta", "ToS: stdlib.ZetaPeriodicOrbits"],
     "err": {
       "elements": "конкретные SFT golden_sft, full_sft; счётчики орбит, частичные дзета-суммы zeta_partial при z=1/10, следы mat_trace, детерминанты det_2x2, значения zeta_det_2x2 (L1+P4).",
       "roles": "дзета-функция = роль «полный динамический инвариант»; три уровня (энтропия/спектр/дзета) = иерархия ролей тонкости; «одинаковая ζ» = отношение эквивалентности-роль.",
@@ -31789,6 +31808,16 @@
         "role": "обратное преобразование"
       },
       {
+        "name": "firstn_app_exact",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "skipn_app_exact",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "s_inv_fwd",
         "kind": "Theorem",
         "role": "круговой ход шага пары"
@@ -31804,9 +31833,59 @@
         "role": "размах: среднее в пределах M, разность в пределах 2M"
       },
       {
+        "name": "avgs",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "diffs",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "merge_inv",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "avgs_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "diffs_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "merge_inv_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "merge_inv_avgs_diffs",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "avgs_diffs_merge_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "avgs_diffs_range",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "haar_encode_length",
         "kind": "Theorem",
         "role": "длина сохраняется"
+      },
+      {
+        "name": "haar_decode_length",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "haar_roundtrip",
@@ -31824,6 +31903,16 @@
         "role": "разные списки дают разные коэффициенты"
       },
       {
+        "name": "avgs_repeat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "diffs_repeat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "haar_constant",
         "kind": "Theorem",
         "role": "постоянный список переходит в своё значение и нули"
@@ -31832,6 +31921,11 @@
         "name": "haar_range",
         "kind": "Theorem",
         "role": "коэффициенты в пределах 2M при входе в пределах M"
+      },
+      {
+        "name": "haar_example_8_coeffs",
+        "kind": "Example",
+        "role": ""
       },
       {
         "name": "haar_example_8",
@@ -31933,9 +32027,29 @@
         "role": "унарный код"
       },
       {
+        "name": "dec_unary",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
         "name": "dec_unary_unary",
         "kind": "Theorem",
         "role": "круговой ход унарного кода"
+      },
+      {
+        "name": "unary_length",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "bin",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "dec_bin",
+        "kind": "Fixpoint",
+        "role": ""
       },
       {
         "name": "dec_bin_bin",
@@ -31943,9 +32057,19 @@
         "role": "круговой ход k-значной двоичной записи при n < 2^k"
       },
       {
+        "name": "bin_length",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
         "name": "rice",
         "kind": "Definition",
         "role": "код Голомба — Райса с параметром k"
+      },
+      {
+        "name": "dec_rice",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "dec_rice_rice",
@@ -31956,6 +32080,36 @@
         "name": "rice_length",
         "kind": "Theorem",
         "role": "длина кода Райса: n / 2^k + 1 + k"
+      },
+      {
+        "name": "zig",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "unzig",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "half_double",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "half_double_plus_one",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "even_double",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "even_double_plus_one",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "unzig_zig",
@@ -31973,6 +32127,61 @@
         "role": "зигзаг не больше удвоенного модуля"
       },
       {
+        "name": "len_code",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "dec_len",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "header_length",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "lt_pow2_succ_log2",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "dec_len_len_code",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "len_code_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "enc_z",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "dec_z",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "dec_z_enc_z",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "encode_stream",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "decode_stream",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "stream_roundtrip",
         "kind": "Theorem",
         "role": "запись списка целых с заголовком читается обратно точно"
@@ -31983,9 +32192,24 @@
         "role": "разные списки дают разные записи"
       },
       {
+        "name": "encode_list_enc_z_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "stream_length",
         "kind": "Theorem",
         "role": "длина записи явной формулой"
+      },
+      {
+        "name": "stream_example_bits",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "stream_example_length",
+        "kind": "Example",
+        "role": ""
       },
       {
         "name": "stream_example",
@@ -32085,6 +32309,11 @@
         "role": "n <= 2 ^ levels n"
       },
       {
+        "name": "levels_pow2",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "pad_length",
         "kind": "Lemma",
         "role": "длина дополненных данных — степень двойки"
@@ -32120,6 +32349,21 @@
         "role": "точная длина записи в битах"
       },
       {
+        "name": "list_sum_map_cons",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "list_sum_map_repeat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "list_sum_map_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "compress_length_le",
         "kind": "Theorem",
         "role": "граница длины записи через размах данных"
@@ -32133,6 +32377,11 @@
         "name": "lossless_example",
         "kind": "Example",
         "role": "исполняемый пример: семь значений с отрицательными числами"
+      },
+      {
+        "name": "lossless_example_empty",
+        "kind": "Example",
+        "role": ""
       },
       {
         "name": "lossless_example_constant",
@@ -32261,9 +32510,94 @@
         "role": "граница отклонения выхода: рекурсия по слоям"
       },
       {
+        "name": "abs_bounds",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "abs_le_intro",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "abs_le_elim",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "abs_shift",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "abs_zero_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sum_abs_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "inject_nat_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "inject_len_cons",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prod3_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Forall2_map_intro",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "relu_nonexpansive",
         "kind": "Theorem",
         "role": "ReLU не увеличивает расстояний"
+      },
+      {
+        "name": "relu_abs_le",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "layer_norm_nonneg",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "layer_norm_spec",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "layer_bias_nonneg",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "layer_bias_spec",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "step_box_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "step_eps_nonneg",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "term_perturb",
@@ -32276,14 +32610,39 @@
         "role": "взвешенная сумма при сдвиге входа и весов"
       },
       {
+        "name": "neuron_perturb",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ws_box",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "layer_linear_perturbation",
         "kind": "Theorem",
         "role": "граница на линейном слое"
       },
       {
+        "name": "layer_forward_relu",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "close_vec_relu",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "layer_forward_perturbation",
         "kind": "Theorem",
         "role": "граница на слое с ReLU"
+      },
+      {
+        "name": "layer_linear_box",
+        "kind": "Theorem",
+        "role": ""
       },
       {
         "name": "layer_forward_box",
@@ -32301,9 +32660,19 @@
         "role": "общая теорема: сдвинуты и веса, и вход"
       },
       {
+        "name": "close_vec_refl",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "net_perturbation",
         "kind": "Theorem",
         "role": "★ сдвиг весов в допусках и вход в коробке дают отклонение выхода не больше net_bound"
+      },
+      {
+        "name": "Forall2_close_net",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "net_perturbation_uniform",
@@ -32419,6 +32788,16 @@
         "role": "допуски: половины шагов"
       },
       {
+        "name": "demo_hidden",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "demo_output",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "q_floor_bounds",
         "kind": "Lemma",
         "role": "целая часть: floor y <= y < floor y + 1 (перенесено из ProcessCyclotomicFFTCompression.v)"
@@ -32427,6 +32806,11 @@
         "name": "quantize_error_le_half_step",
         "kind": "Theorem",
         "role": "округление к кратному шага сдвигает число не больше чем на полшага"
+      },
+      {
+        "name": "close_vec_quantize",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "quantize_layer_close",
@@ -32549,6 +32933,11 @@
         "role": "узел сетки — сам себе ближайший узел"
       },
       {
+        "name": "quantize_index_half",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "quantize_idempotent",
         "kind": "Theorem",
         "role": "повторное округление ничего не меняет"
@@ -32557,6 +32946,11 @@
         "name": "quantize_within_eps",
         "kind": "Theorem",
         "role": "сетка с шагом 2*eps держит число в пределах eps"
+      },
+      {
+        "name": "midpoint_error",
+        "kind": "Theorem",
+        "role": ""
       },
       {
         "name": "bound_attained",
@@ -32579,6 +32973,21 @@
         "role": "узлы обратно в числа"
       },
       {
+        "name": "step_code",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "dec_step",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "step_header_length",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "compress_eps",
         "kind": "Definition",
         "role": "запись: шаг сетки, затем запись номеров без потерь"
@@ -32589,14 +32998,39 @@
         "role": "чтение записи без внешних сведений"
       },
       {
+        "name": "restore_indices",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "indices_restore",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "indices_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "dec_step_step_code",
         "kind": "Lemma",
         "role": "шаг читается из записи в точности"
       },
       {
+        "name": "step_code_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "decompress_eps_compress_eps",
         "kind": "Theorem",
         "role": "что возвращает чтение: каждое число, сдвинутое в ближайший узел"
+      },
+      {
+        "name": "pointwise_within_eps",
+        "kind": "Theorem",
+        "role": ""
       },
       {
         "name": "bounded_error_roundtrip",
@@ -32609,6 +33043,11 @@
         "role": "то же обещание в форме для проверщика"
       },
       {
+        "name": "decoded_length",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
         "name": "same_record_same_restored",
         "kind": "Theorem",
         "role": "два ряда с одной записью восстанавливаются в один ряд"
@@ -32617,6 +33056,11 @@
         "name": "recompress_stable",
         "kind": "Theorem",
         "role": "восстановленные данные при повторном сжатии возвращаются в точности"
+      },
+      {
+        "name": "on_grid",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "grid_data_exact",
@@ -32629,6 +33073,16 @@
         "role": "целые при eps = 1/2: режим без потерь — частный случай"
       },
       {
+        "name": "sq_error",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "square_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "sq_error_le",
         "kind": "Theorem",
         "role": "сумма квадратов ошибок не больше n * eps^2"
@@ -32639,6 +33093,11 @@
         "role": "то же для результата чтения"
       },
       {
+        "name": "compress_eps_length",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
         "name": "quantize_index_bound",
         "kind": "Lemma",
         "role": "число в пределах M шагов от нуля имеет узел в пределах M шагов"
@@ -32647,6 +33106,11 @@
         "name": "compress_eps_length_le",
         "kind": "Theorem",
         "role": "граница длины записи через отношение размаха данных к шагу"
+      },
+      {
+        "name": "demo_series",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "bounded_example",
@@ -32662,6 +33126,11 @@
         "name": "bounded_example_sq_error",
         "kind": "Example",
         "role": "сумма квадратов ошибок примера сосчитана точно"
+      },
+      {
+        "name": "integer_example",
+        "kind": "Example",
+        "role": ""
       }
     ],
     "key_lemmas": [
@@ -32740,6 +33209,16 @@
     },
     "lemmas": [
       {
+        "name": "close_vec_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "close_vec_nth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "wins",
         "kind": "Definition",
         "role": "выход i строго больше всех прочих"
@@ -32748,6 +33227,11 @@
         "name": "leads",
         "kind": "Definition",
         "role": "выход i опережает всякий другой больше чем на m"
+      },
+      {
+        "name": "leads_wins",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "answer_preserved",
@@ -32760,6 +33244,16 @@
         "role": "ответ как функция: номер наибольшего выхода"
       },
       {
+        "name": "top_index_cons",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "top_index_lt",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "wins_top_index",
         "kind": "Theorem",
         "role": "у победителя номер top_index"
@@ -32770,9 +33264,29 @@
         "role": "теорема о зазоре в форме ответа"
       },
       {
+        "name": "ltb_Q",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "ltb_Q_true",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "leads_from",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
         "name": "leads_check",
         "kind": "Definition",
         "role": "проверщик зазора"
+      },
+      {
+        "name": "leads_from_sound",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "leads_check_sound",
@@ -32790,14 +33304,79 @@
         "role": "один вход: квантованная сеть даёт тот же ответ"
       },
       {
+        "name": "IBox",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "in_ibox",
         "kind": "Definition",
         "role": "вход в интервальной коробке"
       },
       {
+        "name": "in_ibox_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "in_ibox_nth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ws_lo",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "ws_hi",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "mul_interval_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "mul_interval_neg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "ws_interval",
         "kind": "Lemma",
         "role": "концы взвешенной суммы над коробкой"
+      },
+      {
+        "name": "layer_ibox",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "layer_linear_ibox",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "relu_monotone",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "relu_ibox",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "relu_ibox_sound",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "layer_forward_ibox",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "net_ibox",
@@ -32815,6 +33394,21 @@
         "role": "над коробкой нижний конец выхода i выше верхних концов прочих больше чем на m"
       },
       {
+        "name": "ibox_leads_leads",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ibox_within",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "ibox_within_in_box",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "region_answer_preserved",
         "kind": "Theorem",
         "role": "★ вся коробка входов: обе сети дают ответ i"
@@ -32823,6 +33417,31 @@
         "name": "region_quantized_answer_preserved",
         "kind": "Theorem",
         "role": "вся коробка входов: исходная и квантованная сети дают ответ i"
+      },
+      {
+        "name": "nth_map_snd",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ibox_leads_check",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "ibox_leads_check_sound",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ibox_within_check",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "ibox_within_check_sound",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "certify",
@@ -32850,6 +33469,16 @@
         "role": "зазор 2*B точен: при опережении ровно 2*B победитель может потеряться"
       },
       {
+        "name": "demo_classifier",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "demo_box",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "demo_certified",
         "kind": "Example",
         "role": "сеть 2-2-2, шаг 1/16, коробка вокруг (1, 0): сертификат выдан"
@@ -32873,6 +33502,11 @@
         "name": "demo_wide_refused",
         "kind": "Example",
         "role": "широкая коробка у границы ответов: сертификат не выдан"
+      },
+      {
+        "name": "demo_point_certified",
+        "kind": "Example",
+        "role": ""
       }
     ],
     "key_lemmas": [
@@ -32991,6 +33625,31 @@
         "role": "проверщик посылок: входы в коробке и нужной длины"
       },
       {
+        "name": "trial_R",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "trial_dim",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "trial_classes",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "grid_lo",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "grid_hi",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "deviation_le",
         "kind": "Theorem",
         "role": "векторы в пределах B дают отклонение не больше B"
@@ -32999,6 +33658,11 @@
         "name": "net_bound_nonneg",
         "kind": "Lemma",
         "role": "граница неотрицательна при неотрицательных допусках"
+      },
+      {
+        "name": "half_steps_nonneg",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "max_deviation_le_bound",
@@ -33016,9 +33680,19 @@
         "role": "сертификатов не больше, чем совпавших ответов"
       },
       {
+        "name": "agreeing_le_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "box_certified_sound",
         "kind": "Theorem",
         "role": "★ удостоверенная коробка: ответы двух сетей равны при всяком её входе"
+      },
+      {
+        "name": "certified_boxes_le_length",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "points_ok_sound",
@@ -33026,9 +33700,39 @@
         "role": "проверщик посылок принимает только при выполненных посылках"
       },
       {
+        "name": "trial_boxes_count",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_boxes_within",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "grid_cell",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "trial_boxes",
         "kind": "Definition",
         "role": "256 коробок со стороной 1/8 на квадрате [-1,1]^2"
+      },
+      {
+        "name": "filter_length_mono",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "filter_length_le_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "deviation_nonneg",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "trial_boxes_cover",
@@ -33157,9 +33861,19 @@
         "role": "семь шагов квантования от 1/16 до 1/1024"
       },
       {
+        "name": "trial_points_count",
+        "kind": "Example",
+        "role": ""
+      },
+      {
         "name": "trial_points_ok",
         "kind": "Example",
         "role": "входы лежат в коробке и имеют нужную длину"
+      },
+      {
+        "name": "trial_labels_ok",
+        "kind": "Example",
+        "role": ""
       },
       {
         "name": "trial_net_shape",
@@ -33192,9 +33906,49 @@
         "role": "шаг 1/16: сертификат на 96 входах из 200"
       },
       {
+        "name": "trial_agreeing_points_16",
+        "kind": "Example",
+        "role": ""
+      },
+      {
         "name": "trial_certified_boxes_16",
         "kind": "Example",
         "role": "шаг 1/16: сертификат на 102 коробках из 256"
+      },
+      {
+        "name": "trial_correct_quantized_16",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_bound_32",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_deviation_32",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_certified_points_32",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_agreeing_points_32",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_certified_boxes_32",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_correct_quantized_32",
+        "kind": "Example",
+        "role": ""
       },
       {
         "name": "trial_bound_64",
@@ -33202,9 +33956,19 @@
         "role": "шаг 1/64: граница 396949/524288 ≈ 0,757"
       },
       {
+        "name": "trial_deviation_64",
+        "kind": "Example",
+        "role": ""
+      },
+      {
         "name": "trial_certified_points_64",
         "kind": "Example",
         "role": "шаг 1/64: сертификат на 192 входах из 200"
+      },
+      {
+        "name": "trial_agreeing_points_64",
+        "kind": "Example",
+        "role": ""
       },
       {
         "name": "trial_certified_boxes_64",
@@ -33212,9 +33976,109 @@
         "role": "шаг 1/64: сертификат на 194 коробках из 256"
       },
       {
+        "name": "trial_correct_quantized_64",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_bound_128",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_deviation_128",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_certified_points_128",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_agreeing_points_128",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_certified_boxes_128",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_correct_quantized_128",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_bound_256",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_deviation_256",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_certified_points_256",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_agreeing_points_256",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_certified_boxes_256",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_correct_quantized_256",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_bound_512",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_deviation_512",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_certified_points_512",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_agreeing_points_512",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_certified_boxes_512",
+        "kind": "Example",
+        "role": ""
+      },
+      {
+        "name": "trial_correct_quantized_512",
+        "kind": "Example",
+        "role": ""
+      },
+      {
         "name": "trial_bound_1024",
         "kind": "Example",
         "role": "шаг 1/1024: граница 396229/8388608 ≈ 0,047"
+      },
+      {
+        "name": "trial_deviation_1024",
+        "kind": "Example",
+        "role": ""
       },
       {
         "name": "trial_certified_points_1024",
@@ -33230,6 +34094,11 @@
         "name": "trial_certified_boxes_1024",
         "kind": "Example",
         "role": "шаг 1/1024: сертификат на 212 коробках из 256"
+      },
+      {
+        "name": "trial_correct_quantized_1024",
+        "kind": "Example",
+        "role": ""
       }
     ],
     "key_lemmas": [
@@ -35497,9 +36366,29 @@
         "role": "★ сумма функции по списку"
       },
       {
+        "name": "lsum_app",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "lsum_ext",
         "kind": "Lemma",
         "role": "равные слагаемые дают равные суммы"
+      },
+      {
+        "name": "lsum_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_plus",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_minus",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "lsum_scale",
@@ -35507,9 +36396,84 @@
         "role": "постоянный множитель выносится"
       },
       {
+        "name": "lsum_scale_r",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_const",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "lsum_le",
         "kind": "Lemma",
         "role": "монотонность"
+      },
+      {
+        "name": "lsum_zero_terms",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_term_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_filter_split",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_filter",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_map",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_swap",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_prod",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_flat_map",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_indicator",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Qsq_nonneg_l",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Qsq_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lsum_squares_zero",
+        "kind": "Lemma",
+        "role": ""
       }
     ],
     "key_lemmas": [
@@ -35562,9 +36526,44 @@
         "role": "путь данной длины и путь"
       },
       {
+        "name": "cycle_through",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "neighbors_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "met_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "search_sound",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "walk_from_last",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "path_without_repetition",
         "kind": "Lemma",
         "role": "★ путь укорачивается до пути без повторений"
+      },
+      {
+        "name": "search_complete",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "walk_in_nodes",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "is_reachable_correct",
@@ -35572,9 +36571,29 @@
         "role": "★ ответ поиска верен в обе стороны"
       },
       {
+        "name": "reachability_is_decided",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
         "name": "is_acyclic_correct",
         "kind": "Theorem",
         "role": "★ то же для циклов"
+      },
+      {
+        "name": "cycles_are_decided",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "arrives",
+        "kind": "Inductive",
+        "role": ""
+      },
+      {
+        "name": "arrives_spec",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "reachability_on_infinite_paths_is_LPO",
@@ -35639,9 +36658,34 @@
     },
     "lemmas": [
       {
+        "name": "edge_entry",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "laplacian",
         "kind": "Definition",
         "role": "лапласиан списка рёбер"
+      },
+      {
+        "name": "joins",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "touches",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "adjacency",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "degree",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "laplacian_is_degree_minus_adjacency/laplacian_symmetric/laplacian_row_sum_zero",
@@ -35649,9 +36693,44 @@
         "role": "строение матрицы"
       },
       {
+        "name": "apply_laplacian",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "indicator_sum",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "edge_row",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "apply_laplacian_edges",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "laplacian_total_zero",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "energy",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "laplacian_energy",
         "kind": "Theorem",
         "role": "★ энергия — сумма квадратов разностей"
+      },
+      {
+        "name": "energy_nonneg",
+        "kind": "Corollary",
+        "role": ""
       },
       {
         "name": "eigenvalues_are_nonnegative",
@@ -35659,9 +36738,54 @@
         "role": "★ рациональные собственные значения неотрицательны"
       },
       {
+        "name": "joined",
+        "kind": "Inductive",
+        "role": ""
+      },
+      {
         "name": "zero_energy_is_constant_on_parts",
         "kind": "Theorem",
         "role": "нуль — у функций, постоянных на связных частях"
+      },
+      {
+        "name": "connected",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "connected_gives_only_constants",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "both_ways",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "both_ways_edge",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "both_ways_well_formed",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "joined_is_path",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "joined_is_decided",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "joined_trans",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "connected_iff_only_constants",
@@ -35707,8 +36831,8 @@
       "Stdlib: PeanoNat, ZArith, QArith, Lqa, Lia, List, Bool, Setoid, Morphisms",
       "ToS: stdlib.FiniteSums",
       "ToS: Probability",
-      "From ToS Require stdlib.ConditionalProbability.",
-      "From ToS Require stdlib.ChebyshevLLN."
+      "ToS: stdlib.ConditionalProbability",
+      "ToS: stdlib.ChebyshevLLN"
     ],
     "err": {
       "elements": "список исходов; рациональные веса",
@@ -35718,9 +36842,69 @@
     },
     "lemmas": [
       {
+        "name": "event",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "prob",
         "kind": "Definition",
         "role": "вероятность события"
+      },
+      {
+        "name": "e_all",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "e_and",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "e_or",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "e_not",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "prob_sum",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prob_same",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prob_monotone",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prob_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prob_all",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prob_le_one",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prob_and_comm",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "conjunction_rule/inclusion_exclusion/complement_in_the_model/total_probability_in_the_model",
@@ -35728,9 +36912,39 @@
         "role": "★ правила вероятности — следствия двух условий"
       },
       {
+        "name": "conjunction_rule_right",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prob_additive",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prob_parts_disjoint",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prob_parts_union",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "conjunction_is_strict_iff",
         "kind": "Theorem",
         "role": "★ когда неравенство строгое"
+      },
+      {
+        "name": "given",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "given_in_unit",
+        "kind": "Theorem",
+        "role": ""
       },
       {
         "name": "bayes_in_the_model/base_rate_in_the_model",
@@ -35741,6 +36955,41 @@
         "name": "conditioning_is_a_model",
         "kind": "Theorem",
         "role": "★ условное распределение — снова модель"
+      },
+      {
+        "name": "mean_of",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "law_of",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "mean_by_law",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "mean_plus",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prob_is_mean_of_indicator",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "uniform_weight",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "length_positive",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "uniform_model",
@@ -35795,9 +37044,59 @@
     },
     "lemmas": [
       {
+        "name": "qn",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "qn_S",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qn_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "trials/weight/prob_n",
         "kind": "Fixpoint/Definition",
         "role": "ряды, их веса, вероятность"
+      },
+      {
+        "name": "trials_step",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "weight_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "trials_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "trials_product",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "trials_total",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "first_is",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "rest_is",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "trials_are_independent/past_does_not_matter",
@@ -35805,14 +37104,84 @@
         "role": "★ независимость доказана; прошлое не меняет следующего исхода"
       },
       {
+        "name": "rest_alone",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "mu",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "sigma2",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "total",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "centred_mean",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sum_mean",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
         "name": "sum_variance",
         "kind": "Theorem",
         "role": "★ дисперсия суммы равна nσ²"
       },
       {
+        "name": "sum_law",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "tail_of_law",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "expect_of_law",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "deviates",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "Qabs_le_sq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "deviates_sq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "deviation_bound",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
         "name": "enough",
         "kind": "Definition",
         "role": "ступень, вычисленная по ε и δ"
+      },
+      {
+        "name": "sigma2_nonneg",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "weak_law_of_large_numbers",
@@ -35858,8 +37227,8 @@
       "Stdlib: PeanoNat, ZArith, QArith, Qabs, Qminmax, Lqa, Lia, List, Bool, Setoid, Morphisms",
       "ToS: SeriesConvergence",
       "ToS: stdlib.FiniteSums",
-      "From ToS Require foundation.L1_DoublyStochastic.",
-      "From ToS Require stdlib.foundations.MajorizationSchur."
+      "ToS: foundation.L1_DoublyStochastic",
+      "ToS: stdlib.foundations.MajorizationSchur"
     ],
     "err": {
       "elements": "рациональные распределения на N состояниях; матрицы шага",
@@ -35869,9 +37238,124 @@
     },
     "lemmas": [
       {
+        "name": "Mat",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "ssum",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "ssum_ext",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ssum_swap",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ssum_pick",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "mmul",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "unit_mat",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "steps",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "mmul_assoc",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "mmul_unit_l",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "mmul_ext_r",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "chapman_kolmogorov",
         "kind": "Theorem",
         "role": "★ T^(m+n) = T^m·T^n для любого размера"
+      },
+      {
+        "name": "move",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "run",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "rows_one",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "columns_one",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "nonneg_mat",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "fold_is_ssum",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rows_one_is_row_stochastic",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "columns_one_is_col_stochastic",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "step_keeps_the_whole",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "step_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "convex",
+        "kind": "Record",
+        "role": ""
+      },
+      {
+        "name": "jensen",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "mixing_lowers_convex_sums",
@@ -35879,9 +37363,64 @@
         "role": "★ сумма выпуклой функции не растёт"
       },
       {
+        "name": "convex_square",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "excess",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "convex_excess",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "majorizes",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "start_majorizes_the_step/uniform_is_majorized_by_all",
         "kind": "Theorem",
         "role": "★ порядок мажоризации"
+      },
+      {
+        "name": "purity_does_not_grow",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "pade_term",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "pade_entropy",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "pade_entropy_two_states",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "pade_term_proper",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "pade_term_closed",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "convex_pade",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "pade_entropy_does_not_fall/entropy_along_the_run",
@@ -35889,14 +37428,34 @@
         "role": "★ рост меры от любого начала и на каждой ступени"
       },
       {
+        "name": "run_nonneg",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "growth_from_the_uniform_iff",
         "kind": "Theorem",
         "role": "★ условие на шаг нельзя снять"
       },
       {
+        "name": "two_step",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "two_run",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
         "name": "two_state_equilibrium/two_state_distance/two_state_approach",
         "kind": "Theorem",
         "role": "равновесие рационально; приближение — процесс"
+      },
+      {
+        "name": "Qabs_Qpow",
+        "kind": "Lemma",
+        "role": ""
       }
     ],
     "key_lemmas": [
@@ -35955,9 +37514,54 @@
     },
     "lemmas": [
       {
+        "name": "Delta",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "rational_eigenvalue",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "integer_eigenvalue",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "square",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "integer_is_rational",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rational_gives_square",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "square_gives_integer",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "the_eigenvalue_gate",
         "kind": "Theorem",
         "role": "★ квадрат ⇔ рациональное ⇔ целое собственное значение"
+      },
+      {
+        "name": "squareb",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "squareb_spec",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "the_eigenvalue_gate_is_decided",
@@ -35965,14 +37569,74 @@
         "role": "вопрос решён"
       },
       {
+        "name": "returns",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "matrix_eq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "trace_zero_returns",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "trace_minus_one_returns",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "trace_one_returns",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "the_return_gate",
         "kind": "Theorem",
         "role": "★ когда степени возвращаются"
       },
       {
+        "name": "same_matrix",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "same_matrix_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "returnsb",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "the_return_gate_is_decided",
         "kind": "Theorem",
         "role": "вопрос решён"
+      },
+      {
+        "name": "the_eigenvalue_gate_at_unit_determinant",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "shear",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "sixth",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "fibonacci",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "the_two_gates_are_independent",
@@ -35983,6 +37647,11 @@
         "name": "both_gates_open",
         "kind": "Corollary",
         "role": "когда открыты оба"
+      },
+      {
+        "name": "root_matrix",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "every_root_has_its_matrix",

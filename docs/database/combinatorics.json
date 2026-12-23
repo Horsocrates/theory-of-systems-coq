@@ -11,8 +11,8 @@
     "admitted": 0,
     "axioms": 0,
     "imports": [
-      "Stdlib: Init.Nat PeanoNat List Bool Lia",
-      "ToS: combinatorics.CycleInPermutation"
+      "Stdlib: Init.Nat, Arith.PeanoNat, Lists.List, micromega.Lia",
+      "ToS: cs.MuRecursion"
     ],
     "err": {
       "elements": "Functions f : nat -> nat on [0..n), pair labelings (a, d) : (nat -> nat) * (nat -> nat), encoded values pair_encode s (a i - 1) (d i - 1).",
@@ -147,8 +147,8 @@
     "admitted": 0,
     "axioms": 0,
     "imports": [
-      "Stdlib: Init.Nat PeanoNat List Bool Lia Arith.Compare_dec",
-      "ToS: combinatorics.CycleInPermutation"
+      "Stdlib: Init.Nat, Arith.PeanoNat, Lists.List, micromega.Lia",
+      "ToS: cs.MuRecursion"
     ],
     "err": {
       "elements": "Family of finite nat-lists sets : list (list nat), list of already chosen elements used : list nat, candidate representative list rep : list nat.",
@@ -1259,6 +1259,76 @@
         "role": "набор одного цвета; граница; выдача"
       },
       {
+        "name": "selected",
+        "kind": "Inductive",
+        "role": ""
+      },
+      {
+        "name": "selected_nil",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "selected_in",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "selected_trans",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "selected_filter",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "selected_NoDup",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ramsey_bound_step",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ramsey_bound_0_r",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ramsey_bound_1_r",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ramsey_bound_3_3",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ramsey_bound_3_4",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ramsey_bound_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "one_colour_cons",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "filter_colour_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "ramsey_search",
         "kind": "Theorem",
         "role": "★ поиск возвращает набор вершин"
@@ -1322,14 +1392,59 @@
     },
     "lemmas": [
       {
+        "name": "times",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "times_split",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "leader",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "finite_pigeonhole_two_colours",
         "kind": "Theorem",
         "role": "★ на каждой стадии перевес вычисляется"
       },
       {
+        "name": "infinitely_often",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "InfinitePigeonhole",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "already",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "already_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "infinite_pigeonhole_gives_LPO",
         "kind": "Theorem",
         "role": "★ бесконечный Дирихле даёт LPO"
+      },
+      {
+        "name": "both_colours_cannot_stop",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "YesNoChoice",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "infinite_pigeonhole_is_LPO",
@@ -1342,9 +1457,109 @@
         "role": "без этого правила хватает следующей ступени"
       },
       {
+        "name": "excluded_middle_gives_infinite_pigeonhole",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "InfiniteRamsey",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "increasing_ge",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "infinite_ramsey_gives_pigeonhole",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
         "name": "infinite_ramsey_gives_LPO",
         "kind": "Corollary",
         "role": "★ бесконечный Рамсей даёт LPO"
+      },
+      {
+        "name": "Witness",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "unbounded",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "stage",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "pick_sig",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "pick",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "pick_in",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "part",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "one_part_unbounded",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "colour_sig",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "colour",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "next",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "run",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "run_later",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "pivots_increase",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "pivots_homogeneous",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ramsey_for_one_colouring",
+        "kind": "Theorem",
+        "role": ""
       },
       {
         "name": "infinite_ramsey_from_premises",
@@ -1418,9 +1633,24 @@
     },
     "lemmas": [
       {
+        "name": "q_of",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "catalan_series",
         "kind": "Definition",
         "role": "ряд чисел Каталана"
+      },
+      {
+        "name": "q_of_sum",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "catalan_square",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "catalan_generating_equation",
@@ -1428,14 +1658,29 @@
         "role": "★ C = 1 + x·C²"
       },
       {
+        "name": "solution_coefficients",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "catalan_series_is_the_only_solution",
         "kind": "Theorem",
         "role": "★ решение одно"
       },
       {
+        "name": "fps_two",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "catalan_discriminant",
         "kind": "Theorem",
         "role": "★ (1−2xC)² = 1−4x"
+      },
+      {
+        "name": "catalan_series_values",
+        "kind": "Example",
+        "role": ""
       }
     ],
     "key_lemmas": [

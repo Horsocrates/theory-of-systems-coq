@@ -11,9 +11,9 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 **Equivalence of categories: CatEquiv, fully-faithful + essentially-surjective**
 
 - **Topic.** The CatEquiv record (functors both ways with natural-iso unit/counit), components are isos, F and G essentially surjective, F preserves isos, and equivalence is symmetric.
-- **Role.** Constructive (setoid) category theory: equivalence. Builds on the setoid category core. 
+- **Role.** Constructive (setoid) category theory: equivalence. Builds on the setoid category core.  Imports note (hand-written, moved from the imports field 2026-12-23): ToS category core (Category/Functor/NaturalIso).
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** ToS category core (Category/Functor/NaturalIso)
+- **Imports.** ToS: stdlib.Category; ToS: stdlib.Functor; ToS: category.FunctorCategory; ToS: category.NaturalIsomorphism
 - **E/R/R.** _Elements:_ категории C,D; функторы F,G; естественные изоморфизмы unit/counit. _Roles:_ эквивалентность как роль-двусторонняя-обратимость; ess-surjective/full/faithful как роли функтора. _Rules:_ CatEquiv = F,G + natural iso unit/counit; компоненты — изо. _P4:_ эквивалентность конструктивна (setoid-равенство), без классических аксиом.
 - **Classical counterpart.** Equivalence of categories and its characterization (fully faithful + essentially surjective) are classical; NEW: nothing — a setoid-based constructive formalization (CatEquiv record, unit/counit natural isos, F essentially surjective).
 - **Tags.** category-theory, equivalence, setoid, constructive, methods
@@ -47,7 +47,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Natural-transformation equality, the functor category FunctorCat C D as a Category, morphism-equality iff componentwise, identity/composition components, and componentwise iso characterization.
 - **Role.** Constructive category theory: functor categories. Setoid-based.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** ToS category core
+- **Imports.** ToS: stdlib.Category; ToS: stdlib.Functor
 - **E/R/R.** _Elements:_ функторы C→D (объекты); естественные преобразования (морфизмы). _Roles:_ [C,D] как категория функторов; компонентное равенство как роль. _Rules:_ nt_eq покомпонентно; FunctorCat — категория; изо покомпонентно. _P4:_ функторная категория конструктивна (setoid-равенство преобразований).
 - **Classical counterpart.** The functor category [C,D] (functors as objects, natural transformations as morphisms) is classical; NEW: nothing — its setoid-based construction with componentwise iso characterization.
 - **Tags.** category-theory, functor-category, setoid, exposition
@@ -79,7 +79,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Natural transformations between the identity functor and its self-composition, the identity equivalence id_equiv as a CatEquiv, its unit components, and its essential surjectivity.
 - **Role.** Constructive category theory: a base CatEquiv instance. Setoid-based.
 - **Counts.** Qed 2 / Admitted 0 / axioms 0
-- **Imports.** ToS category core, EquivalenceOfCategories
+- **Imports.** ToS: stdlib.Category; ToS: stdlib.Functor; ToS: category.FunctorCategory; ToS: category.NaturalIsomorphism; ToS: category.EquivalenceOfCategories
 - **E/R/R.** _Elements:_ тождественный функтор и его самокомпозиция; естественные преобразования между ними. _Roles:_ id_equiv как базовая эквивалентность C~C. _Rules:_ nt между Id и Id∘Id; id_equiv — CatEquiv. _P4:_ тождественная эквивалентность конструктивна (базовый инстанс).
 - **Classical counterpart.** That a category is equivalent to itself (the identity equivalence) is trivial classical category theory; NEW: nothing — the explicit setoid construction of id_equiv as a CatEquiv.
 - **Tags.** category-theory, equivalence, identity, setoid, exposition
@@ -109,7 +109,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** NaturalIso between functors, identity/symmetry/transitivity, component characterization, components mono and epi, and that the componentwise inverse is itself natural.
 - **Role.** Constructive category theory: natural isos. Setoid-based. Used by equivalence/Yoneda.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** ToS category core
+- **Imports.** ToS: stdlib.Category; ToS: stdlib.Functor; ToS: category.FunctorCategory
 - **E/R/R.** _Elements:_ функторы F,G,H; естественные преобразования и их компоненты. _Roles:_ естественный изоморфизм как роль-обратимость в [C,D]; группоид функторов. _Rules:_ NaturalIso рефлексивен/симметричен/транзитивен; обратное естественно. _P4:_ естественные изо образуют группоид конструктивно (setoid).
 - **Classical counterpart.** Natural isomorphisms (componentwise-iso natural transformations) and their groupoid structure are classical; NEW: nothing — a setoid formalization (refl/sym/trans, mono/epi components, natural inverse is natural).
 - **Tags.** category-theory, natural-isomorphism, groupoid, setoid, exposition
@@ -139,9 +139,9 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 **Right adjoint preserves limits (terminal-object fragment)**
 
 - **Topic.** Adjunction unit naturality, the transpose roundtrip, and the proven fragment: a right adjoint preserves the terminal object.
-- **Role.** Constructive category theory: an RAPL fragment. Setoid-based. 
+- **Role.** Constructive category theory: an RAPL fragment. Setoid-based.  Imports note (hand-written, moved from the imports field 2026-12-23): ToS category core (Adjunction).
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
-- **Imports.** ToS category core (Adjunction)
+- **Imports.** ToS: stdlib.Category; ToS: stdlib.Functor; ToS: stdlib.Adjunction
 - **E/R/R.** _Elements:_ сопряжение C⊣D; unit/transpose; терминальный объект. _Roles:_ правый сопряжённый как сохраняющий пределы (здесь — терминал). _Rules:_ unit_natural; transpose roundtrip; правый сопряжённый сохраняет терминал. _P4:_ доказан фрагмент RAPL (терминал); общий RAPL для всех пределов — role-limit, не здесь.
 - **Classical counterpart.** RAPL (right adjoints preserve limits) is classical; NEW: only a fragment — right adjoint preserves the terminal object, via adjunction transpose roundtrip, setoid-based.
 - **Tags.** category-theory, adjunction, RAPL, terminal, methods
@@ -171,7 +171,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Setoid (carrier + equivalence), SetoidMor (equality-respecting maps), identity/composition, morphism equality, SetoidCat as a Category, and the discrete-setoid embedding of types.
 - **Role.** Foundational base of the whole category cluster (a constructive set-like topos). Self-contained.
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
-- **Imports.** Stdlib
+- **Imports.** ToS: stdlib.Category
 - **E/R/R.** _Elements:_ сетоиды (носитель + эквивалентность); сетоид-морфизмы. _Roles:_ SetoidCat как базовая категория множеств-с-равенством; дискретный сетоид как роль-вложение типов. _Rules:_ setoid_id/comp; SetoidMorEq покомпонентно; SetoidCat — категория. _P4:_ сетоид-равенство = конструктивная интенсиональная идентичность (ToS); основа без классики.
 - **Classical counterpart.** The category of setoids (sets-with-equivalence and equality-respecting maps) is classical constructive mathematics; NEW: nothing — the base SetoidCat construction the whole cluster builds on.
 - **Tags.** category-theory, setoid, base-category, constructive, methods
@@ -203,7 +203,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The Prop-valued omega_setoid, the true arrow, the characteristic map char of a predicate, the sub-setoid and inclusion, the classifier commuting square and the subobject universal property (mediator unique).
 - **Role.** Constructive topos ingredient (classifier). Builds on SetoidCategory.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** ToS SetoidCategory
+- **Imports.** ToS: stdlib.Category; ToS: category.SetoidCategory; ToS: category.SetoidProducts
 - **E/R/R.** _Elements:_ omega-сетоид (Prop); предикаты на сетоиде; подсетоиды. _Roles:_ Omega как классификатор подобъектов; характеристическая функция char как роль. _Rules:_ char P; подсетоид + включение; квадрат классификатора коммутирует; медиатор единствен. _P4:_ субобъект-классификатор Omega конструктивен (Prop-сетоид) — ингредиент setoid-топоса без классики.
 - **Classical counterpart.** The subobject classifier Omega and the subobject pullback square in a topos are classical; NEW: only its explicit setoid construction (Omega as a Prop-setoid, char map, subobject universal property), one ingredient of a constructive Setoid topos.
 - **Tags.** category-theory, topos, subobject-classifier, setoid, methods
@@ -236,7 +236,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The empty setoid (initial), the sum setoid with its relation, the two injections, the copairing mediator, and the coproduct universal property (beta laws + uniqueness).
 - **Role.** Constructive topos ingredient (coproducts/initial). Builds on SetoidCategory.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** ToS SetoidCategory
+- **Imports.** ToS: stdlib.Category; ToS: category.SetoidCategory
 - **E/R/R.** _Elements:_ пустой сетоид; сумма сетоидов; инъекции. _Roles:_ копроизведение/инициальный объект как универсальные роли. _Rules:_ inl/inr; copair-медиатор; beta-законы + единственность. _P4:_ копроизведения и инициальный объект конструктивны (setoid).
 - **Classical counterpart.** Coproducts and the initial object in the category of setoids are classical; NEW: nothing — explicit setoid coproduct (sum), initial (empty), injections and the copairing universal property.
 - **Tags.** category-theory, coproduct, initial, setoid, exposition
@@ -268,7 +268,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The equalizer setoid (points where f=g), its inclusion, the mediator from any equalizing map, that it equalizes, and the universal property (uniqueness).
 - **Role.** Constructive topos ingredient (equalizers => limits). Builds on SetoidCategory.
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
-- **Imports.** ToS SetoidCategory
+- **Imports.** ToS: stdlib.Category; ToS: category.SetoidCategory
 - **E/R/R.** _Elements:_ сетоиды A,B; пара морфизмов f,g; уравнитель (где f=g). _Roles:_ уравнитель как универсальный предел пары стрелок. _Rules:_ eq_setoid = {x: f x = g x}; включение; медиатор; единственность. _P4:_ уравнители конструктивны (подсетоид), дают конечные пределы топоса.
 - **Classical counterpart.** Equalizers in the category of setoids are classical; NEW: nothing — the explicit setoid equalizer (sub-setoid where f=g), inclusion, mediator and universal property.
 - **Tags.** category-theory, equalizer, limit, setoid, exposition
@@ -298,7 +298,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The exponential setoid of morphisms A->B, evaluation, currying of a map from C*A, and the exponential beta law and uniqueness (the CCC structure).
 - **Role.** Constructive topos ingredient (cartesian closure). Builds on SetoidProducts.
 - **Counts.** Qed 2 / Admitted 0 / axioms 0
-- **Imports.** ToS SetoidCategory, SetoidProducts
+- **Imports.** ToS: stdlib.Category; ToS: category.SetoidCategory; ToS: category.SetoidProducts
 - **E/R/R.** _Elements:_ сетоид экспоненты B^A; вычисление eval; каррирование. _Roles:_ экспонента как роль-внутренний-hom; CCC-структура. _Rules:_ setoid_eval; setoid_curry; beta + единственность. _P4:_ декартова замкнутость конструктивна (setoid-экспонента).
 - **Classical counterpart.** Exponential objects (cartesian closure) in the category of setoids are classical; NEW: nothing — the explicit exponential setoid B^A, evaluation, currying and the beta/uniqueness laws.
 - **Tags.** category-theory, exponential, CCC, setoid, methods
@@ -329,7 +329,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The unit setoid (terminal), the product setoid, the two projections, the pairing mediator, and the product universal property (beta laws + uniqueness).
 - **Role.** Constructive topos ingredient (products/terminal => with equalizers, all finite limits). Builds on SetoidCategory.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** ToS SetoidCategory
+- **Imports.** ToS: stdlib.Category; ToS: category.SetoidCategory
 - **E/R/R.** _Elements:_ unit-сетоид; произведение сетоидов; проекции. _Roles:_ произведение/терминальный объект как универсальные роли. _Rules:_ fst/snd; pair-медиатор; beta-законы + единственность. _P4:_ произведения и терминал конструктивны; с уравнителями — все конечные пределы.
 - **Classical counterpart.** Products and the terminal object in the category of setoids are classical; NEW: nothing — explicit product setoid, terminal (unit), projections and the pairing universal property.
 - **Tags.** category-theory, product, terminal, setoid, exposition
@@ -361,7 +361,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The Yoneda embedding on morphisms, its component description, and that it is faithful and full.
 - **Role.** Constructive category theory: Yoneda embedding. Builds on YonedaLemma/representables.
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
-- **Imports.** ToS category core, YonedaLemma
+- **Imports.** ToS: stdlib.Category; ToS: stdlib.Functor; ToS: category.SetoidCategory; ToS: category.YonedaLemma
 - **E/R/R.** _Elements:_ объекты категории; представимые функторы; морфизмы. _Roles:_ вложение Йонеды как полно-верный функтор C↪[C^op,Set]. _Rules:_ yoneda_embed_mor; верность и полнота. _P4:_ вложение Йонеды конструктивно полно-верно (setoid).
 - **Classical counterpart.** The Yoneda embedding and its full faithfulness are classical; NEW: nothing — the setoid formalization (the embedding on morphisms, faithful and full).
 - **Tags.** category-theory, yoneda, embedding, fully-faithful, setoid, methods
@@ -391,7 +391,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The hom-setoid, the representable functor, the two Yoneda transposes (to/from F x), the roundtrip isomorphisms and uniqueness.
 - **Role.** Constructive category theory: the Yoneda lemma. Builds on FunctorCategory/SetoidCategory.
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
-- **Imports.** ToS category core, FunctorCategory
+- **Imports.** ToS: stdlib.Category; ToS: stdlib.Functor; ToS: category.SetoidCategory
 - **E/R/R.** _Elements:_ hom-сетоид Hom(x,a); представимый функтор; элементы F x. _Roles:_ лемма Йонеды как естественный изоморфизм Nat(Hom(x,−),F) ≅ F x. _Rules:_ yoneda_to/from; roundtrip = id; единственность. _P4:_ лемма Йонеды конструктивна (setoid), естественный изоморфизм без классики.
 - **Classical counterpart.** The Yoneda lemma (Nat(Hom(x,-),F) ~ F x) is classical; NEW: nothing — the setoid formalization (representable functor, the two transposes, roundtrips and uniqueness).
 - **Tags.** category-theory, yoneda, representable, setoid, methods
@@ -420,25 +420,31 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 **Neighbouring levels: embed is full, faithful and (above the bottom) essentially surjective; the P1 obstruction lives at identity of the witness**
 
 - **Topic.** embed is full and faithful at every level; the total way down that replaces the witness (RewitnessFunctor); the two round trips are isomorphisms; CatEquiv between Sys(LS L) and Sys(LS (LS L)); no system and no equivalence at the bottom level; an unforgettable system is isomorphic to an embedded one and equal to none; up to identity the image of embed is exactly the forgettable part.
-- **Role.** Part XIV, step 1 of the audit (author decision 79-a): replaces the page claim «the level adjunction is not an equivalence because embed is not essentially surjective» by what the formalization proves.
+- **Role.** Part XIV, step 1 of the audit (author decision 79-a): replaces the page claim «the level adjunction is not an equivalence because embed is not essentially surjective» by what the formalization proves. Imports note (hand-written, moved from the imports field 2026-12-23): LevelFunctors.v (embed, forget, P1 obstruction) | category/EquivalenceOfCategories.v (CatEquiv, is_full, is_faithful, is_ess_surjective).
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** LevelFunctors.v (embed, forget, P1 obstruction); SystemCategory.v; category/EquivalenceOfCategories.v (CatEquiv, is_full, is_faithful, is_ess_surjective)
+- **Imports.** Stdlib: Eqdep_dec; ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism; ToS: UniversePolymorphism; ToS: stdlib.Category; ToS: stdlib.Functor; ToS: SystemCategory; ToS: LevelFunctors; ToS: category.EquivalenceOfCategories
 - **E/R/R.** _Elements:_ системы двух соседних уровней; свидетель уровня в критерии системы; морфизмы систем. _Roles:_ embed поднимает систему и сохраняет свидетеля; смена свидетеля (rewitness) опускает систему и ставит свидетелем уровень под ней; изоморфизм сравнивает носитель и предикат; тождество сравнивает ещё и свидетеля. _Rules:_ морфизм — отображение носителей, сохраняющее предикат; свидетель в нём не участвует; у вложенной системы свидетель строго ниже нижнего уровня (P1). _P4:_ свидетель — свободная метка системы (любой уровень ниже); носитель и предикат морфизм обязан уважать; поэтому свидетеля видит тождество и не видит изоморфизм.
 - **Classical counterpart.** A full, faithful and essentially surjective functor is an equivalence of categories — classical. NEW: nothing in category theory; the content concerns the ToS level hierarchy: a morphism of systems does not mention the level witness, so neighbouring levels above the bottom are equivalent categories, and the P1 obstruction to forgetting holds at the level of identity of the witness.
 - **Tags.** category-theory, levels, equivalence, P1, P3, methods
 
-**Lemmas (10):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
 | `embed_full/embed_faithful_functor` | Theorem | embed полон и верен на каждом уровне |
 | `rewitness_obj/rewitness_mor/RewitnessFunctor` | Definition | спуск со сменой свидетеля, определён на всех системах верхнего уровня |
+| `rewitness_obj_elem_eq` | Lemma |  |
+| `rewitness_obj_witness` | Lemma |  |
+| `up_down_mor` | Definition |  |
+| `up_down_inv` | Definition |  |
 | `embed_rewitness_iso/rewitness_embed_iso` | Theorem | оба круговых пути — изоморфизмы |
+| `down_up_mor` | Definition |  |
+| `down_up_inv` | Definition |  |
 | `embed_ess_surjective_above_bottom/rewitness_ess_surjective` | Theorem | ★ над дном embed достигает каждой системы с точностью до изоморфизма |
 | `level_equiv_above_bottom` | Definition | ★ CatEquiv соседних уровней над дном, с явными обратными |
 | `no_system_at_bottom/embed_not_ess_surjective_at_bottom/no_equivalence_at_bottom` | Theorem | на дне систем нет и эквивалентности нет |
-| `embed_obj_witness/embed_never_equals_unforgettable/embed_misses_witness_system` | Theorem | незабываемая система не равна ни одной вложенной |
-| `level_lt_proof_unique/embed_forget_obj_eq/embed_image_is_forgettable_part` | Theorem | доказательство порядка уровней единственно; вниз-и-вверх возвращает забываемую систему саму (равенство Лейбница); образ embed с точностью до тождества — ровно забываемая часть |
+| `embed_obj_witness/embed_never_equals_unforgettable/embed_misses_witness_system` | Lemma/Theorem | незабываемая система не равна ни одной вложенной |
+| `level_lt_proof_unique/embed_forget_obj_eq/embed_image_is_forgettable_part` | Lemma/Theorem | доказательство порядка уровней единственно; вниз-и-вверх возвращает забываемую систему саму (равенство Лейбница); образ embed с точностью до тождества — ровно забываемая часть |
 | `forgettable_not_iso_invariant/P1_obstruction_is_identity_level` | Theorem | ★ забываемость меняется при изоморфизме; обструкция P1 стоит на уровне тождества |
 | `level_embedding_synthesis` | Theorem | свод: полон, верен, над дном существенно сюръективен, на дне — нет |
 
@@ -465,25 +471,43 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Classical counterpart.** The category of finite labelled (coloured) structures with label-preserving maps; a structure whose points carry pairwise distinct labels is rigid; automorphisms permute points inside one label class — all classical. NEW: nothing in category theory; the content is that E/R/R is now an instance of the record Category with arrows between different objects, that the bound on arrows is forced by a counterexample, and that the automorphisms of the three seed objects, and of every object built from a nested distinction, are trivial.
 - **Tags.** category, E/R/R, automorphism, rigidity, exposition
 
-**Lemmas (16):**
+**Lemmas (34):**
 
 | name | kind | role |
 |---|---|---|
+| `ERRArrow` | Record |  |
+| `arrow_eq` | Definition |  |
+| `arrow_id` | Definition |  |
+| `arrow_comp` | Definition |  |
 | `arrow_id_map/arrow_comp_map` | Lemma | отображения тождества и композиции |
 | `arrow_eq_refl/_sym/_trans` | Lemma | равенство стрелок — отношение эквивалентности |
 | `arrow_comp_compat/arrow_comp_assoc/arrow_id_left/arrow_id_right` | Lemma | композиция уважает равенство; ассоциативность; единичные законы |
 | `ERRCat` | Definition | ★ E/R/R — экземпляр записи Category со стрелками между любыми двумя объектами |
+| `morphism_of_arrow` | Definition |  |
+| `cx_one` | Definition |  |
+| `cx_two_roles` | Definition |  |
+| `cx_out` | Definition |  |
+| `cx_incl` | Definition |  |
 | `unbounded_composite_breaks_roles/unbounded_morphisms_do_not_compose` | Theorem | ★ граница вынуждена: два морфизма без границы, композиция которых не является морфизмом |
+| `arrow_of_bmor` | Definition |  |
+| `bmor_of_arrow` | Definition |  |
 | `arrow_of_bmor_map/bmor_of_arrow_map/endo_round_trip_bmor/endo_round_trip_arrow` | Lemma | ограниченные эндоморфизмы прежнего файла и стрелки A -> A — одно и то же |
 | `endo_id_agrees/endo_compose_agrees` | Theorem | моноид ограниченных эндоморфизмов — моноид эндоморфизмов объекта в ERRCat |
 | `automorphism_is_iso/iso_gives_automorphism` | Theorem | автоморфизмы прежнего файла — в точности изоморфизмы A -> A категории |
-| `reflexive_into_ternary_map/no_arrow_primary_to_reflexive/no_arrow_ternary_to_primary/seeds_ordered_by_arrows` | Theorem | стрелки между семенами: reflexive -> primary -> ternary, обратных нет |
+| `automorphism_of_iso` | Definition |  |
+| `reflexive_into_primary` | Definition |  |
+| `primary_into_ternary` | Definition |  |
+| `reflexive_into_ternary_map/no_arrow_primary_to_reflexive/no_arrow_ternary_to_primary/seeds_ordered_by_arrows` | Lemma/Theorem | стрелки между семенами: reflexive -> primary -> ternary, обратных нет |
+| `roles_distinct` | Definition |  |
 | `arrows_into_distinct_roles_unique/distinct_roles_rigid` | Theorem | ★ в объект с попарно различными ролями ведёт не более одной стрелки; такой объект жёсток |
-| `primary_roles_distinct/ternary_roles_distinct/reflexive_roles_distinct/seed_automorphisms_trivial` | Theorem | у трёх семян роли различны; всякий их автоморфизм — тождество на носителе |
-| `identity_roles_distinct/objects_from_distinction_roles_distinct/objects_from_distinction_rigid/automorphisms_of_objects_from_distinction_trivial` | Theorem | ★ всякий объект, построенный из вложенного различения (nd_to_err), назначает каждому элементу свою роль; он жёсток, и всякий его автоморфизм тождествен на носителе |
+| `primary_roles_distinct/ternary_roles_distinct/reflexive_roles_distinct/seed_automorphisms_trivial` | Lemma/Theorem | у трёх семян роли различны; всякий их автоморфизм — тождество на носителе |
+| `identity_roles_distinct/objects_from_distinction_roles_distinct/objects_from_distinction_rigid/automorphisms_of_objects_from_distinction_trivial` | Lemma/Theorem | ★ всякий объект, построенный из вложенного различения (nd_to_err), назначает каждому элементу свою роль; он жёсток, и всякий его автоморфизм тождествен на носителе |
+| `swap` | Definition |  |
 | `generator_count_not_read_from_seed_automorphisms` | Theorem | aut_generator_count 3 = 8 по определению, а автоморфизмы тернарного семени тождественны |
 | `swap_left/swap_right/swap_other/swap_involutive/swap_bounded/swap_role` | Lemma | перестановка двух индексов |
+| `swap_arrow` | Definition |  |
 | `shared_role_gives_symmetry/uniform_pair_has_symmetry/symmetry_stays_within_a_role` | Theorem | ★ два элемента одной роли дают симметрию — нетождественную стрелку, обратную самой себе; симметрия не выходит за пределы роли |
+| `err_uniform` | Definition |  |
 | `err_category_record_synthesis` | Theorem | свод |
 
 **Key lemmas (deep):**
@@ -514,15 +538,15 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 
 | name | kind | role |
 |---|---|---|
-| `copresheaf_cat/copresheaf_cat_objects/copresheaf_cat_arrows` | Lemma | в сеансе FunctorCat категория функторов в сетоиды — объект записи Category; её объекты — функторы, стрелки — естественные преобразования |
+| `copresheaf_cat/copresheaf_cat_objects/copresheaf_cat_arrows` | Definition/Lemma | в сеансе FunctorCat категория функторов в сетоиды — объект записи Category; её объекты — функторы, стрелки — естественные преобразования |
 | `objects_at_arrow_level/arrows_at_object_level/setoids_at_object_level` | Definition | ограничения уровней, прочитанные как типизации |
 | `Fail hom_setoid_refused` | Fail | ★ стена: тело hom_setoid из YonedaLemma.v дословно — отказ компилятора (несовместимость уровней) |
-| `WideSetoid/hom_wide_setoid/hom_wide_setoid_eq` | Lemma | контроль: запись собственного уровня то же тело принимает |
-| `Fail wide_setoids_at_object_level; Fail categories_at_object_level; categories_one_level_up` | Fail | сетоиды, принявшие hom-множества, — не объекты категории; совокупность всех категорий — не уровень объектов |
-| `LCat/LSet/LSetMor/LSetCat/LFun/LNat/LFunCat/LOp/lhom/lrep` | Definition | записи с выписанными уровнями (данные: объекты, стрелки, равенство стрелок, тождество, композиция) |
-| `lyoneda/lyoneda_on_objects/lyoneda_on_arrows` | Lemma | ★ вложение Йонеды как один функтор C^op -> [C, Set] на данных; что он делает с объектом и со стрелкой |
-| `lyoneda_two_levels/lyoneda_two_levels_on_objects; Fail lyoneda_one_level` | Fail | ★ с двумя уровнями принято, с одним — отказ |
-| `functor_cat_one_level/hom_one_level/hom_one_level_carrier; Fail setoid_cat_one_level; setoid_cat_two_levels; Fail categories_at_own_level` | Fail | каждое требование порознь умещается в один уровень; категория принимающих сетоидов — нет; совокупность категорий стоит уровнем выше |
+| `WideSetoid/hom_wide_setoid/hom_wide_setoid_eq` | Record/Definition/Lemma | контроль: запись собственного уровня то же тело принимает |
+| `Fail wide_setoids_at_object_level; Fail categories_at_object_level; categories_one_level_up` | Fail/Definition | сетоиды, принявшие hom-множества, — не объекты категории; совокупность всех категорий — не уровень объектов |
+| `LCat/LSet/LSetMor/LSetCat/LFun/LNat/LFunCat/LOp/lhom/lrep` | Record/Definition | записи с выписанными уровнями (данные: объекты, стрелки, равенство стрелок, тождество, композиция) |
+| `lyoneda/lyoneda_on_objects/lyoneda_on_arrows` | Definition/Lemma | ★ вложение Йонеды как один функтор C^op -> [C, Set] на данных; что он делает с объектом и со стрелкой |
+| `lyoneda_two_levels/lyoneda_two_levels_on_objects; Fail lyoneda_one_level` | Definition/Lemma/Fail | ★ с двумя уровнями принято, с одним — отказ |
+| `functor_cat_one_level/hom_one_level/hom_one_level_carrier; Fail setoid_cat_one_level; setoid_cat_two_levels; Fail categories_at_own_level` | Definition/Lemma/Fail | каждое требование порознь умещается в один уровень; категория принимающих сетоидов — нет; совокупность категорий стоит уровнем выше |
 
 **Key lemmas (deep):**
 
@@ -547,22 +571,25 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Classical counterpart.** The Yoneda embedding y : C^op -> [C, Set] is a full and faithful functor (Mac Lane, CWM III.2); size: for a locally small C the functor category into small sets is large. In proof assistants the same is done with universe polymorphism (for example in the category-theory libraries of Coq and Lean). All classical. NEW: nothing in category theory; the content is the law-carrying construction inside this corpus beside its monomorphic record Category, with the level constraints named by the compiler and the refusals fixed by Fail, and the transport to every category of the corpus, the category of systems Sys(L) among them.
 - **Tags.** category, universe, Yoneda, functor, levels, exposition
 
-**Lemmas (12):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
-| `UCat/UOp/USetoid/USetoidMor/USetCat` | Definition | категория и сетоид с уровнями и законами; категория сетоидов уровня s — объекты на уровне t > s |
-| `UFunctor/UNat/un_eq/un_id/un_vcomp/UFunCat` | Definition | функтор и естественное преобразование с законами; категория функторов с полным набором законов |
+| `UCat/UOp/USetoid/USetoidMor/USetCat` | Record/Definition | категория и сетоид с уровнями и законами; категория сетоидов уровня s — объекты на уровне t > s |
+| `uset_id` | Definition |  |
+| `uset_comp` | Definition |  |
+| `uset_mor_eq` | Definition |  |
+| `UFunctor/UNat/un_eq/un_id/un_vcomp/UFunCat` | Record/Definition | функтор и естественное преобразование с законами; категория функторов с полным набором законов |
 | `un_id_natural/un_vcomp_natural` | Lemma | естественность тождественного преобразования и вертикальной композиции |
-| `uhom/upost/urep; urep_compat/urep_id/urep_comp` | Lemma | hom-сетоид; Hom(x,-) как функтор с тремя законами |
-| `upre/uy_mor; uy_natural` | Lemma | предкомпозиция как естественное преобразование; естественность = ассоциативность |
+| `uhom/upost/urep; urep_compat/urep_id/urep_comp` | Definition/Lemma | hom-сетоид; Hom(x,-) как функтор с тремя законами |
+| `upre/uy_mor; uy_natural` | Definition/Lemma | предкомпозиция как естественное преобразование; естественность = ассоциативность |
 | `uy_compat/uy_id/uy_comp` | Lemma | три закона функтора для вложения: согласованность с равенством, тождество, композиция |
 | `uyoneda` | Definition | ★ вложение Йонеды как ОДИН функтор C^op -> [C, Set_v] со всеми законами |
-| `uyl_to/uyl_from; uyl_from_natural/uyl_to_from/uyl_from_to/uyl_unique/uy_mor_is_uyl_from` | Lemma | лемма Йонеды с уровнями: два отображения взаимно обратны; преобразование определено значением в тождестве |
+| `uyl_to/uyl_from; uyl_from_natural/uyl_to_from/uyl_from_to/uyl_unique/uy_mor_is_uyl_from` | Definition/Lemma | лемма Йонеды с уровнями: два отображения взаимно обратны; преобразование определено значением в тождестве |
 | `uyoneda_faithful/uyoneda_full/uyoneda_fully_faithful` | Theorem | ★ вложение верно и полно |
-| `uyoneda_on_objects/uyoneda_two_levels/uyoneda_two_levels_on_arrows; Fail uyoneda_one_level; Fail urep_at_arrow_level` | Fail | ★ с двумя уровнями принято; с одним — отказ; место отказа — цель Hom(x,-) на уровне самих стрелок |
-| `of_Category/corpus_yoneda/corpus_yoneda_on_arrows/corpus_yoneda_fully_faithful` | Theorem | перенос на каждую категорию корпуса (запись Category): на стрелках — cat_comp C y x a g h |
-| `systems_yoneda/systems_yoneda_on_objects/systems_yoneda_fully_faithful` | Theorem | категория систем Sys(L) каждого уровня: стрелки T -> S и естественные преобразования Hom(S,-) => Hom(T,-) соответствуют друг другу |
+| `uyoneda_on_objects/uyoneda_two_levels/uyoneda_two_levels_on_arrows; Fail uyoneda_one_level; Fail urep_at_arrow_level` | Lemma/Definition/Fail | ★ с двумя уровнями принято; с одним — отказ; место отказа — цель Hom(x,-) на уровне самих стрелок |
+| `of_Category/corpus_yoneda/corpus_yoneda_on_arrows/corpus_yoneda_fully_faithful` | Definition/Lemma/Theorem | перенос на каждую категорию корпуса (запись Category): на стрелках — cat_comp C y x a g h |
+| `systems_yoneda/systems_yoneda_on_objects/systems_yoneda_fully_faithful` | Definition/Lemma/Theorem | категория систем Sys(L) каждого уровня: стрелки T -> S и естественные преобразования Hom(S,-) => Hom(T,-) соответствуют друг другу |
 
 **Key lemmas (deep):**
 

@@ -13,7 +13,7 @@ _Generated from `combinatorics.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Proves injective_bound (f : [0..n) -> [0..m) injective => n <= m), constructs the canonical earliest-collision extractor first_collision_j via mu_le for m < n (pigeonhole_via_L5), encodes pairs in [0..r)x[0..s) into [0..r*s) via pair_encode, and derives abstract_erdos_szekeres (distinct pairs (a_i, d_i) in [1..r]x[1..s] imply n <= r*s) together with constructive witness-extracting erdos_szekeres_contrapositive (n > r*s => exists i < n, a_i > r \/ d_i > s).
 - **Role.** Showcases two distinct constructive uses of mu_le in finite combinatorics: canonical earliest pigeonhole collision and LEM-free contrapositive witness extraction.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia; ToS: combinatorics.CycleInPermutation
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, Lists.List, micromega.Lia; ToS: cs.MuRecursion
 - **E/R/R.** _Elements:_ Functions f : nat -> nat on [0..n), pair labelings (a, d) : (nat -> nat) * (nat -> nat), encoded values pair_encode s (a i - 1) (d i - 1). _Roles:_ first_collision_j as L5 earliest-collision witness for pigeonhole; mu_le on (a i >? r) and (d i >? s) as constructive contrapositive witness extractor. _Rules:_ Injective map [0..n) -> [0..m) forces n <= m; distinct pair labels in [1..r]x[1..s] inject into [0..r*s), forcing n <= r*s; boolean search over i < n decides whether any label exceeds r or s without LEM. _P4:_ Replaces classical proof-by-contradiction / excluded middle in Erdos-Szekeres with bounded boolean search mu_le over the finite domain [0..n-1].
 - **Classical counterpart.** Erdos-Szekeres monotone subsequence theorem (1935), pigeonhole pair-labeling core: any injective pair-labeling i \|-> (a_i, d_i) into {1..r} x {1..s} on [0..n-1] forces n <= r*s; contrapositively, for n > r*s some index i violates a_i <= r or d_i <= s. Caveat: proves the abstract distinct-pair theorem; the concrete longest-increasing/decreasing subsequence DP on a sequence is left outside the file.
 - **Tags.** combinatorics, pigeonhole, erdos-szekeres, L5-mu, constructive-witness, 0-axioms
@@ -56,7 +56,7 @@ _Generated from `combinatorics.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** Defines Systems of Distinct Representatives is_sdr sets rep, builds the L5/mu selector find_unused s used picking the smallest element of s outside used (bounded by max(s)), and iterates it in greedy_sdr. Proves soundness greedy_sdr_correct whenever greedy_sdr returns Some rep, and proves completeness strong_hall_sdr_exists under strong_hall (each S_i is NoDup and satisfies |S_i| > i).
 - **Role.** Illustrates canonical smallest-unused L5/mu selection on set families in src/combinatorics/; serves as the greedy stepping stone toward full augmenting-path bipartite matching.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Init.Nat PeanoNat List Bool Lia Arith.Compare_dec; ToS: combinatorics.CycleInPermutation
+- **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, Lists.List, micromega.Lia; ToS: cs.MuRecursion
 - **E/R/R.** _Elements:_ Family of finite nat-lists sets : list (list nat), list of already chosen elements used : list nat, candidate representative list rep : list nat. _Roles:_ find_unused s used as L5 smallest-available representative selector; strong_hall as step-by-step size margin guaranteeing a fresh witness. _Rules:_ At step i, \|used\| = i while NoDup S_i and \|S_i\| > i force an unused element in S_i (find_unused_exists_long); mu_le up to fold_right max 0 S_i deterministically selects the smallest such element. _P4:_ Matching proceeds by bounded search up to max(S_i) over finite lists, with no choice principles.
 - **Classical counterpart.** Greedy System of Distinct Representatives (SDR) under the strong degree/size condition \|S_i\| > i (a direct pigeonhole special case of Hall's marriage theorem, sometimes called the triangular / Marshall Hall junior greedy bound). Caveat: does NOT prove classical Hall's marriage theorem \|Union_{i in I} S_i\| >= \|I\| via augmenting paths.
 - **Tags.** combinatorics, SDR, strong-hall, greedy-algorithm, pigeonhole, L5-mu, 0-axioms
@@ -407,11 +407,25 @@ _Generated from `combinatorics.json` by `generate.ps1` - do not edit by hand; ed
 - **Tags.** Ramsey, finite, search, Element
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
 
-**Lemmas (4):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
 | `one_colour/ramsey_bound/found` | Definition/Fixpoint | набор одного цвета; граница; выдача |
+| `selected` | Inductive |  |
+| `selected_nil` | Lemma |  |
+| `selected_in` | Lemma |  |
+| `selected_trans` | Lemma |  |
+| `selected_filter` | Lemma |  |
+| `selected_NoDup` | Lemma |  |
+| `ramsey_bound_step` | Lemma |  |
+| `ramsey_bound_0_r` | Lemma |  |
+| `ramsey_bound_1_r` | Lemma |  |
+| `ramsey_bound_3_3` | Lemma |  |
+| `ramsey_bound_3_4` | Lemma |  |
+| `ramsey_bound_pos` | Lemma |  |
+| `one_colour_cons` | Lemma |  |
+| `filter_colour_length` | Lemma |  |
 | `ramsey_search` | Theorem | ★ поиск возвращает набор вершин |
 | `finite_ramsey` | Theorem | ★ конечная теорема Рамсея |
 | `ramsey_on_numbers` | Corollary | то же на первых числах |
@@ -438,15 +452,44 @@ _Generated from `combinatorics.json` by `generate.ps1` - do not edit by hand; ed
 - **Tags.** pigeonhole, Ramsey, LPO, price, P4
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
 
-**Lemmas (7):**
+**Lemmas (36):**
 
 | name | kind | role |
 |---|---|---|
+| `times` | Fixpoint |  |
+| `times_split` | Lemma |  |
+| `leader` | Definition |  |
 | `finite_pigeonhole_two_colours` | Theorem | ★ на каждой стадии перевес вычисляется |
+| `infinitely_often` | Definition |  |
+| `InfinitePigeonhole` | Definition |  |
+| `already` | Fixpoint |  |
+| `already_spec` | Lemma |  |
 | `infinite_pigeonhole_gives_LPO` | Theorem | ★ бесконечный Дирихле даёт LPO |
+| `both_colours_cannot_stop` | Lemma |  |
+| `YesNoChoice` | Definition |  |
 | `infinite_pigeonhole_is_LPO` | Theorem | ★ при правиле записи ответов — равносильность |
 | `LPO_omega_gives_infinite_pigeonhole` | Theorem | без этого правила хватает следующей ступени |
+| `excluded_middle_gives_infinite_pigeonhole` | Corollary |  |
+| `InfiniteRamsey` | Definition |  |
+| `increasing_ge` | Lemma |  |
+| `infinite_ramsey_gives_pigeonhole` | Theorem |  |
 | `infinite_ramsey_gives_LPO` | Corollary | ★ бесконечный Рамсей даёт LPO |
+| `Witness` | Definition |  |
+| `unbounded` | Definition |  |
+| `stage` | Definition |  |
+| `pick_sig` | Definition |  |
+| `pick` | Definition |  |
+| `pick_in` | Lemma |  |
+| `part` | Definition |  |
+| `one_part_unbounded` | Lemma |  |
+| `colour_sig` | Definition |  |
+| `colour` | Definition |  |
+| `next` | Definition |  |
+| `run` | Fixpoint |  |
+| `run_later` | Lemma |  |
+| `pivots_increase` | Lemma |  |
+| `pivots_homogeneous` | Lemma |  |
+| `ramsey_for_one_colouring` | Theorem |  |
 | `infinite_ramsey_from_premises` | Theorem | ★ бесконечный Рамсей из двух названных посылок |
 | `pigeonhole_and_ramsey_across_the_boundary` | Theorem | ★ КАПСТОУН |
 
@@ -473,14 +516,20 @@ _Generated from `combinatorics.json` by `generate.ps1` - do not edit by hand; ed
 - **Tags.** Catalan, generating function, formal series
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
 
-**Lemmas (4):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
+| `q_of` | Definition |  |
 | `catalan_series` | Definition | ряд чисел Каталана |
+| `q_of_sum` | Lemma |  |
+| `catalan_square` | Lemma |  |
 | `catalan_generating_equation` | Theorem | ★ C = 1 + x·C² |
+| `solution_coefficients` | Lemma |  |
 | `catalan_series_is_the_only_solution` | Theorem | ★ решение одно |
+| `fps_two` | Definition |  |
 | `catalan_discriminant` | Theorem | ★ (1−2xC)² = 1−4x |
+| `catalan_series_values` | Example |  |
 
 **Key lemmas (deep):**
 

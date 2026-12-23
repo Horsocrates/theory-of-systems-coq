@@ -11,18 +11,19 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Bolzano-Weierstrass without Dependent Choice: deterministic bisection (vein B)**
 
 - **Topic.** A bounded sequence's cluster point is built by a deterministic bisection state machine (bw_step/bw_iter: always take the half with infinitely many terms), giving nested intervals whose endpoints are Cauchy; the limit is a cluster point. Monotone-bounded and decreasing-bounded Cauchy as corollaries.
-- **Role.** Vein B FLAGSHIP (no-DC selection). The strongest no-AC result in the repo (per uniqueness-map). Uses classic only for the pigeonhole (infinitely_many_in), NOT for the subsequence.
+- **Role.** Vein B FLAGSHIP (no-DC selection). The strongest no-AC result in the repo (per uniqueness-map). Uses classic only for the pigeonhole (infinitely_many_in), NOT for the subsequence. Imports note (hand-written, moved from the imports field 2026-12-23): CauchySeq (CauchyReal).
 - **Counts.** Qed 32 / Admitted 0 / axioms 2
-- **Imports.** Stdlib: QArith; CauchySeq (CauchyReal)
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat, Classical_Pred_Type; ToS: ToS_Axioms; ToS: Archimedean_ERR; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence
 - **E/R/R.** _Elements:_ ограниченная последовательность s; интервалы-состояния BWState (lo,hi). _Roles:_ точка сгущения как role-limit; выбор половины = роль ПРАВИЛА (а не DC-оракула). _Rules:_ bw_step: брать половину с бесконечно многими членами; bw_iter итерирует; ширина →0. _P4:_ подпоследовательность заменена ДЕТЕРМИНИРОВАННЫМ правилом (одна Fixpoint bw_iter), не выбором; честно: classic нужен для НЕРАЗРЕШИМОГО критерия «бесконечно много в [lo,hi]» (pigeonhole) — вена B локализует цену.
 - **Classical counterpart.** Bolzano-Weierstrass (every bounded sequence has a convergent subsequence) classically uses Dependent Choice to pick the subsequence; NEW is replacing DC by a DETERMINISTIC bisection rule ('go left if the left half holds infinitely many terms') -- one Fixpoint bw_iter, not a choice-extracted subsequence. Honest cost: classic for the undecidable 'infinitely-many-in' pigeonhole.
 - **Tags.** bolzano-weierstrass, no-DC, no-AC, vein-B, bisection, deterministic, P4
 
-**Lemmas (12):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
 | `bounded_seq/infinitely_many_in` | Definition | ограниченность; бесконечно много членов в интервале |
+| `bounded_seq_initial` | Lemma |  |
 | `infinite_pigeonhole` | Lemma | бесконечно много в [a,b] ⟹ в одной из половин (использует classic) |
 | `BWState/bw_mid/bw_step_left/bw_step/bw_iter` | Record/Definition/Fixpoint | ★ детерминированная машина бисекции |
 | `bw_step_valid/width/nested_left/nested_right/preserves_infinite` | Lemma | шаг корректен, делит ширину, вложен, сохраняет бесконечность |
@@ -30,7 +31,15 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 | `bw_left_mono/right_mono/width_bound/width_to_zero` | Lemma | концы монотонны, ширина →0 |
 | `bw_left_cauchy/right_cauchy/trapped_seq_cauchy/endpoints_equiv` | Lemma | ★ концы — последовательности Коши, эквивалентны |
 | `bw_infinitely_many/bw_term_exists` | Lemma | в каждом интервале есть член последовательности |
+| `gen_step` | Definition |  |
+| `gen_step_valid` | Lemma |  |
+| `gen_step_width` | Lemma |  |
+| `gen_step_nested` | Lemma |  |
+| `bw_step_is_gen_step` | Lemma |  |
 | `is_cluster_point` | Definition | точка сгущения как CauchySeq |
+| `is_cluster_point_weak` | Definition |  |
+| `cluster_point_implies_weak` | Lemma |  |
+| `cluster_point_invariant` | Lemma |  |
 | `bolzano_weierstrass` | Theorem | ★ всякая ограниченная последовательность имеет точку сгущения (без DC) |
 | `monotone_bounded_cauchy/decreasing_bounded_cauchy` | Theorem | монотонная ограниченная — Коши |
 | `bw_left_bounded/right_bounded` | Lemma | концы ограничены |
@@ -52,18 +61,19 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Dot product and squared norm on list Q, the Cauchy-Schwarz inequality via the nonnegative quadratic norm_sq(t u - v), and concrete 2D/3D examples.
 - **Role.** Analysis foundation (inner-product inequality over Q). Self-contained.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ рациональные векторы list Q; скалярное произведение dot. _Roles:_ норма/скалярное произведение как роли; CS-неравенство. _Rules:_ \|u−t·v\|²≥0 ⟹ дискриминантное CS-неравенство. _P4:_ конечномерные Q-векторы, всё вычислимо (Element); CS через неотрицательность квадрата.
 - **Classical counterpart.** The Cauchy-Schwarz inequality is classical; NEW: nothing -- an explicit Q-vector (list Q) proof via the discriminant of \|u - t v\|^2 >= 0, with concrete examples.
 - **Tags.** cauchy-schwarz, inner-product, Q-vectors, methods
 
-**Lemmas (6):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
 | `dot/norm_sq/scalar_mult/vec_sub/vec_add` | Fixpoint/Definition | операции над Q-векторами |
 | `sq_nonneg/norm_sq_nonneg/dot_nil_l/r/dot_comm` | Lemma | квадраты неотрицательны, dot коммутативен |
-| `length_scalar_mult/vec_sub/dot_scale/dot_sub_l/norm_sq_sub_expand` | Lemma | линейность и раскрытие нормы разности |
+| `length_scalar_mult/vec_sub/dot_scale/dot_sub_l/norm_sq_sub_expand` | Lemma/Fixpoint | линейность и раскрытие нормы разности |
+| `length_vec_sub` | Lemma |  |
 | `norm_sq_zero_dot_zero/Qmult_Qdiv_nonneg_helper` | Lemma | вспомогательные |
 | `cauchy_schwarz` | Theorem | ★ неравенство Коши-Шварца (через дискриминант) |
 | `cs_concrete_34_10/11_11/12_34/3d` | Lemma | конкретные примеры (включая 3-4-5) |
@@ -84,18 +94,23 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Linear operators as list-of-lists over Q, trace/det, self-adjointness, eigenpairs of diagonal and symmetric 2x2 matrices, orthogonal eigenvectors, and trace=sum/det=product of eigenvalues.
 - **Role.** Finite-dim spectral theory over Q (toward SpectralTheoremCompact). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ операторы list(list Q); 2x2 матрицы; собственные пары. _Roles:_ самосопряжённость как роль; собственное значение/вектор как роли спектра. _Rules:_ trace=сумма, det=произведение собственных значений; ортогональность собственных векторов. _P4:_ конечномерный спектр над Q вычислим точно (Element); связь дискриминанта 2x2 с рациональностью собственных значений (вена A).
 - **Classical counterpart.** Self-adjoint operators, real eigenvalues, orthogonal eigenvectors, and trace=sum/det=product of eigenvalues are classical; NEW: nothing -- explicit 2x2 Q-matrix eigenpairs (diagonal and symmetric) with computed orthogonality.
 - **Tags.** spectral, self-adjoint, eigenvalue, 2x2, methods
 
-**Lemmas (9):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
 | `l2_inner/l2_norm_sq/vec_scale/vec_add` | Fixpoint/Definition | L2 скалярное произведение над Q |
+| `l2_inner_nil_r` | Lemma |  |
+| `l2_inner_comm` | Lemma |  |
+| `nth_nil_default` | Lemma |  |
 | `LinOp/apply_op/mat_entry/mat_trace/det_2x2` | Definition | операторы, след, определитель 2x2 |
+| `trace_aux` | Fixpoint |  |
 | `is_self_adjoint/is_eigenpair_q` | Definition | самосопряжённость, собственная пара |
+| `apply_identity_2x2_concrete` | Lemma |  |
 | `trace_2x2/det_2x2_compute` | Lemma | вычисление следа/определителя |
 | `diagonal_self_adjoint/symmetric_self_adjoint` | Lemma | диагональные/симметричные самосопряжены |
 | `eigenvalue_diagonal_1/2/eigenvectors_orthogonal_diagonal` | Lemma | собственные пары диагональной + ортогональность |
@@ -119,7 +134,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Pointwise/uniform continuity and Lipschitz on an interval over Q; Lipschitz implies uniform continuity, identity is Lipschitz, constants/sums uniformly continuous.
 - **Role.** Analysis foundation (continuity over Q). Self-contained.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa
 - **E/R/R.** _Elements:_ функции Q→Q на интервале [a,b]; константы Липшица. _Roles:_ непрерывность/равномерная/Липшиц как роли регулярности. _Rules:_ Lipschitz_on K ⟹ uniformly_continuous; замкнутость по сумме. _P4:_ регулярность определена эпсилон-дельта над Q (Element); Липшиц даёт явный модуль.
 - **Classical counterpart.** Continuity, uniform continuity, the Lipschitz condition and Lipschitz=>uniform continuity are classical; NEW: nothing -- Q-formalized definitions and basic closure (sum, identity, constants).
 - **Tags.** continuity, lipschitz, uniform-continuity, exposition
@@ -148,22 +163,37 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Step functions over Q, their L1 integral/norm, boundedness and domination, L1 convergence/Cauchy, a dominated-convergence theorem for step functions, monotone-bounded L1-Cauchy, and a worked DCT example.
 - **Role.** Constructive integration over Q (DCT, step-function side). Self-contained.
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, Qabs, List, Lqa, Lia
 - **E/R/R.** _Elements:_ ступенчатые функции StepFun (list Step); их L1-интеграл/норма. _Roles:_ доминирование как роль-мажоранта; L1-сходимость как роль предела. _Rules:_ dominated M; l1_converges/l1_cauchy; DCT для ступенчатых. _P4:_ DCT на ступенчатых функциях конструктивен (Element); полный DCT для измеримых — role-limit.
 - **Classical counterpart.** Lebesgue's dominated convergence theorem is classical and measure-theoretic; NEW: only a step-function (constructive) version over Q with L1 convergence and a worked DCT instance.
 - **Tags.** DCT, integration, step-functions, L1, methods
 
-**Lemmas (7):**
+**Lemmas (22):**
 
 | name | kind | role |
 |---|---|---|
 | `Step/StepFun/step_integral/step_fun_integral/abs/norm/diff/bounded` | Record/Definition/Fixpoint | ступенчатые функции и L1-операции |
 | `dominated/l1_converges/l1_cauchy/integral_converges/integral_cauchy` | Definition | доминирование и сходимость |
-| `bounded_nil/singleton/step_integral/total_width/norm_bounded_by_width/norm_nonneg` | Lemma | оценки интеграла через ширину |
-| `constant_integral_converges/cauchy/constant_converges/dominated` | Lemma | константный случай сходится/доминирован |
+| `le_0_1` | Lemma |  |
+| `bounded_nil/singleton/step_integral/total_width/norm_bounded_by_width/norm_nonneg` | Lemma/Definition/Fixpoint | оценки интеграла через ширину |
+| `bounded_step_integral` | Lemma |  |
+| `total_width_nonneg` | Lemma |  |
+| `constant_integral_converges/cauchy/constant_converges/dominated` | Lemma/Definition | константный случай сходится/доминирован |
+| `constant_dominated` | Lemma |  |
 | `dominated_convergence_step` | Theorem | ★ DCT для ступенчатых функций |
 | `monotone_increasing/monotone_bounded_cauchy` | Definition/Lemma | монотонная ограниченная — L1-Коши |
 | `example_constant_convergence/dominated/integral_stable/example_dct/zero_fun_integral/bounded_zero_norm/integral_converges_refl` | Lemma | проработанные примеры |
+| `example_constant_dominated` | Lemma |  |
+| `one_step` | Definition |  |
+| `counterexample_dominated` | Lemma |  |
+| `counterexample_l1` | Lemma |  |
+| `counterexample_integrals` | Lemma |  |
+| `l1_convergence_alone_is_not_enough` | Theorem |  |
+| `aligned` | Definition |  |
+| `step_diff_bound` | Lemma |  |
+| `integral_diff_le_norm` | Lemma |  |
+| `l1_convergence_integral` | Theorem |  |
+| `l1_cauchy_integral_cauchy` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -181,19 +211,22 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** DFT-4 basis, heat-kernel eigenvalues per mode, the convolution-impulse identity, adjacency-squared eigenvalues, normalized heat kernel and the zero-mode spectral gap -- all exact over Q.
 - **Role.** Fourier sub-thread (DFT on Z/4 applications). Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ сигналы nat→Q на 4-цикле; ДПФ-базис phi_k. _Roles:_ собственные значения теплового ядра/смежности как роли мод. _Rules:_ dft_4; heat_eigenvalue; свёртка = умножение в частотной области. _P4:_ ДПФ на Z/4 — конечное точное вычисление над Q (Element).
 - **Classical counterpart.** The discrete Fourier transform on Z/4, the heat-kernel eigenvalues, convolution-as-multiplication and the impulse identity are classical signal processing; NEW: nothing -- exact Q computations on the 4-cycle.
 - **Tags.** fourier, DFT, heat-kernel, convolution, exposition
 
-**Lemmas (6):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
 | `cycle_eigenvalue_4/heat_eigenvalue_4/phi_0..3/inner4/dft_4/cycle_adj_4/adj_action_4` | Definition | ДПФ-4 базис, тепловое ядро, смежность |
+| `qpower` | Fixpoint |  |
 | `heat_eigen0_step1/2/eigen1_vanishes/eigen3_vanishes/eigen2_step1/2` | Lemma | собственные значения теплового ядра по модам |
 | `heat_impulse_4/heat_K0_is_impulse/K1_is_adj` | Definition/Lemma | тепловое ядро как импульс/смежность при малом K |
 | `conv_4/conv_impulse_identity` | Definition/Lemma | ★ свёртка с импульсом = тождество |
+| `f_test1` | Definition |  |
+| `f_test2` | Definition |  |
 | `adj2_action_4/adj_squared_eigen0/2/heat_K2_via_adj2` | Definition/Lemma | квадрат смежности |
 | `normalized_heat_4/normalized_heat_even_j0/spectral_gap_zero_modes` | Definition/Lemma | нормированное ядро, нулевая мода |
 
@@ -213,19 +246,22 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The four DFT modes phi_0..3, the adjacency eigenvalues per mode, pairwise orthogonality, norms, DFT of test signals, IDFT inverts DFT, adjacency symmetric, trace = sum of eigenvalues.
 - **Role.** Fourier sub-thread (the eigenbasis). Self-contained.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ ДПФ-моды phi_0..3 на Z/4; оператор смежности. _Roles:_ ДПФ-базис как собственный базис циркулянта; ортогональность. _Rules:_ adj_action; eigenvalue per mode; inner4 ортогональность. _P4:_ собственный базис конечен и точен над Q (Element).
 - **Classical counterpart.** The DFT eigenbasis of a circulant (adjacency) operator, orthogonality, Parseval and trace=sum-of-eigenvalues are classical; NEW: nothing -- exact Q verification on Z/4.
 - **Tags.** fourier, DFT, eigenbasis, orthogonality, exposition
 
-**Lemmas (5):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
 | `cycle_adj_4/adj_action_4/cycle_eigenvalue_4/phi_0..3/inner4/dft_4/idft_4` | Definition | смежность, ДПФ-базис, прямое/обратное ДПФ |
 | `eigenvalue_0_site0/1/all/eigenvalue_2/1/3_all` | Lemma | ★ phi_k — собственные векторы смежности |
 | `ortho_01..23/norm_phi0/1` | Lemma | ★ попарная ортогональность и нормы |
+| `const3` | Definition |  |
 | `dft_constant_3/alternating_1/idft_inverts_dft_concrete` | Lemma | ДПФ тестовых сигналов; обратимость |
+| `alt1` | Definition |  |
+| `test_f` | Definition |  |
 | `adj_symmetric/trace_equals_eigensum` | Lemma | смежность симметрична; след = сумма с.з. |
 
 **Key lemmas (deep):**
@@ -244,7 +280,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** A six-step synthesis (eigenvalues, Laplacian diagonalized, dispersion, vacuum, reconstruction, transfer) culminating in a grand synthesis theorem over the Fourier sub-branch.
 - **Role.** Fourier sub-thread synthesis (cites the other Fourier files). Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** ToS analysis.Fourier* files
+- **Imports.** Stdlib: QArith, Lia, Lqa; ToS: analysis.FourierBasis; ToS: analysis.FourierLaplacian; ToS: analysis.FourierDispersion; ToS: analysis.FourierVacuumEnergy; ToS: analysis.FourierSpectralDecomp; ToS: analysis.FourierCayleyConnection
 - **E/R/R.** _Elements:_ результаты Fourier-подветки. _Roles:_ синтез-цепочка как роль-сборка. _Rules:_ six steps собраны в grand synthesis. _P4:_ сборка уже доказанных конечных результатов (Element).
 - **Classical counterpart.** Assembling DFT diagonalization + dispersion + vacuum energy + reconstruction into one chain is exposition; NEW: nothing -- a synthesis theorem over the Fourier sub-branch results.
 - **Tags.** fourier, synthesis, exposition
@@ -272,7 +308,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The Cayley eigenvalue map, its values (rational, e.g. 3/5, -5/13), the 4-cycle relation, the transfer eigenvalue, a 2-circulant trace/det, the Green spectral function, and a synthesis.
 - **Role.** Fourier sub-thread bridge to Cayley (rational spectra). Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ собственные значения; Cayley-отображение лямбда. _Roles:_ Cayley-преобразование как мост лапласиан↔передача/Грин. _Rules:_ cayley_eigenvalue; transfer/green spectral. _P4:_ Cayley-образы РАЦИОНАЛЬНЫ (3/5, −5/13 — пифагоровы!) — Element; связь с RationalSO3/3-4-5.
 - **Classical counterpart.** The Cayley transform of an eigenvalue (lambda -> (1-lambda/...)) relating Laplacian and transfer/Green spectra is standard; NEW: only exact Q values linking the Fourier branch to the Cayley/SO transform.
 - **Tags.** fourier, cayley, rational-spectrum, new-framing
@@ -281,7 +317,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 | name | kind | role |
 |---|---|---|
-| `cayley_eigenvalue/qpow_conn/transfer_eigenvalue/circ2_ev_plus/minus/green_spectral` | Definition | Cayley, передача, Грин-спектр |
+| `cayley_eigenvalue/qpow_conn/transfer_eigenvalue/circ2_ev_plus/minus/green_spectral` | Definition/Fixpoint | Cayley, передача, Грин-спектр |
 | `cayley_zero/two/at_0_is_1/at_1/at_1_le_1/at_3/cycle4_0/1/2` | Lemma | ★ значения Cayley (3/5, −5/13 — рациональны) |
 | `transfer_K0/K1/circ2_trace/det/green_K0/K1` | Lemma | передача и Грин при малом K |
 | `fourier_cayley_synthesis` | Theorem | синтез связи |
@@ -302,7 +338,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** DFT-2 of delta/const/oscillating signals, DFT-2 squared, Parseval on Z/2, and the real/imag parts of i^n with period 4.
 - **Role.** Fourier sub-thread (smallest DFT + i-powers). Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ ДПФ-2 коэффициенты; степени i (re/im). _Roles:_ коэффициенты ДПФ; периодичность i^n. _Rules:_ dft2_apply; parseval_dft2; i_power period 4. _P4:_ ДПФ-2 и цикл i^n — конечные точные вычисления над Q (Element).
 - **Classical counterpart.** DFT-2 coefficients, Parseval, and the powers of i (period 4) are classical; NEW: nothing -- exact Q/integer computations on Z/2 and the i-power cycle.
 - **Tags.** fourier, DFT-2, parseval, exposition
@@ -333,7 +369,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** DFT-4 of test signals, Parseval for each, Bessel's inequality for partial frequency energy, exact DFT coefficients, time-energy nonnegativity, reconstruction, and DFT linearity.
 - **Role.** Fourier sub-thread (convergence/energy). Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ сигналы на Z/4; энергии во времени/частоте. _Roles:_ Парсеваль/Бессель как роли сохранения/оценки энергии. _Rules:_ time_energy=freq_energy (Парсеваль); partial ≤ total (Бессель). _P4:_ энергетические тождества точны над Q на конечном цикле (Element).
 - **Classical counterpart.** Parseval, Bessel's inequality and Fourier reconstruction are classical; NEW: nothing -- exact Q verification on Z/4 for several test signals.
 - **Tags.** fourier, parseval, bessel, exposition
@@ -365,7 +401,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** omega^2 per mode = Laplacian eigenvalue, the zero mode is massless, the Brillouin cutoff value, nonnegativity, a speed-squared proxy, and a zero mass gap.
 - **Role.** Fourier sub-thread (dispersion/physics). Builds on FourierLaplacian.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; ToS analysis.FourierLaplacian
+- **Imports.** Stdlib: QArith, Qabs, Lia, Lqa; ToS: analysis.FourierLaplacian; ToS: analysis.FourierBasis
 - **E/R/R.** _Elements:_ моды k на Z/4; omega²(k). _Roles:_ дисперсия как роль частота↔мода; нулевая мода = безмассовая. _Rules:_ omega²=лапласиан-собственное значение; mass_gap=omega²(0)=0. _P4:_ дисперсия точна над Q (Element); нулевая мода безмассова.
 - **Classical counterpart.** The lattice dispersion relation omega^2(k) from the Laplacian spectrum, the massless zero mode and the Brillouin cutoff are classical lattice physics; NEW: nothing -- exact Q values on Z/4.
 - **Tags.** fourier, dispersion, lattice, massless, exposition
@@ -395,7 +431,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** A general-N Signal type, inner product, DFT/IDFT, time/freq energy, the Hadamard basis with orthogonality, Parseval for N=2, adjacency-squared eigenvalues, and the cycle-4 eigenvalue list.
 - **Role.** Fourier sub-thread (general N). Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ сигналы nat→Q общей длины N; базис Адамара. _Roles:_ ДПФ/Адамар-базис общего N; ортогональность. _Rules:_ inner_N; had_basis ортогонален; Парсеваль N=2. _P4:_ общий N параметризует, но каждый конкретный N — конечное точное вычисление (Element).
 - **Classical counterpart.** The general-N DFT, the Hadamard/Walsh basis orthogonality, Parseval and circulant eigenvalues are classical; NEW: nothing -- a general-N signal type with N=2 Hadamard worked out exactly over Q.
 - **Tags.** fourier, DFT, hadamard, general-N, methods
@@ -426,7 +462,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The Z/4 Laplacian action and eigenvalues (0,2,4,2), the DFT modes as eigenvectors, row sums zero, eigenvalue sum, and trace = 2N.
 - **Role.** Fourier sub-thread (the Laplacian; feeds dispersion). Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, Lqa; ToS: analysis.FourierBasis
 - **E/R/R.** _Elements:_ лапласиан на Z/4; моды phi_k. _Roles:_ собственные значения лапласиана по модам; phi_k собственные. _Rules:_ laplacian_eigenvalue; row_sum_zero; trace=2N. _P4:_ лапласиан-спектр точен над Q (Element).
 - **Classical counterpart.** The discrete Laplacian on a cycle, its eigenvalues 2-2cos(2pi k/N), row sums zero and trace=2N are classical; NEW: nothing -- exact Q values on Z/4.
 - **Tags.** fourier, laplacian, spectrum, exposition
@@ -457,7 +493,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Staged signals, staged inner products and DFT coefficients shown finite, energy monotonicity, the DFT as a finite computation, P4 compatibility, and classical-vs-P4 contrast.
 - **Role.** Fourier sub-thread with explicit P4 framing. Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: process.ProcessCore
 - **E/R/R.** _Elements:_ поэтапные сигналы StagedSignal N; конечные суммы. _Roles:_ ДПФ как конечный поэтапный процесс (P4). _Rules:_ dft_process финитен; энергия монотонна; classical_vs_p4. _P4:_ ★ ДПФ — КОНЕЧНОЕ поэтапное вычисление, не бесконечная сумма (Element); явный P4-контраст с классикой.
 - **Classical counterpart.** The DFT as a finite computation (no infinite sums) is the constructive view; NEW is only the explicit P4 framing: the DFT is a finite staged process, contrasting classical-vs-P4.
 - **Tags.** fourier, DFT, P4, process, new-framing
@@ -488,7 +524,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Spectral components, reconstruction (identity), transfer spectral diagonal/offdiagonal, the Green spectral function, and a synthesis.
 - **Role.** Fourier sub-thread (spectral decomposition/resolvent). Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, Lqa; ToS: analysis.FourierBasis; ToS: analysis.FourierCayleyConnection
 - **E/R/R.** _Elements:_ спектральные компоненты; передаточная/Грин функции. _Roles:_ спектральное разложение/реконструкция; резольвента (Грин). _Rules:_ spectral_recon = тождество; transfer/green spectral. _P4:_ спектральное разложение точно над Q на конечном цикле (Element).
 - **Classical counterpart.** Spectral decomposition / reconstruction and the resolvent (Green function) of a circulant are classical; NEW: nothing -- exact Q reconstruction and transfer/Green values on Z/4.
 - **Tags.** fourier, spectral-decomposition, green-function, exposition
@@ -518,7 +554,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** A 2-circulant, its eigenvalues, the Green function and its growth, an Ising-circulant with concrete plus/minus eigenvalues, and a grand synthesis.
 - **Role.** Fourier sub-thread synthesis (2-circulant + Ising). Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ 2-циркулянт; Грин-функция; Изинг-передача. _Roles:_ собственные значения циркулянта; передаточная матрица Изинга. _Rules:_ circ2_eigenvalue; green_circ2 растёт; ising eigenvalue. _P4:_ циркулянт-спектр и Грин точны над Q (Element).
 - **Classical counterpart.** Circulant eigenvalues, the resolvent/Green function and the Ising transfer matrix are classical; NEW: nothing -- exact Q values tying a 2-circulant to an Ising-like transfer eigenvalue.
 - **Tags.** fourier, circulant, ising, exposition
@@ -527,7 +563,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 | name | kind | role |
 |---|---|---|
-| `circ2/circ2_eigenvalue_0/1/qpow/green_circ2` | Definition/Lemma | 2-циркулянт, собственные значения, Грин |
+| `circ2/circ2_eigenvalue_0/1/qpow/green_circ2` | Definition/Lemma/Fixpoint | 2-циркулянт, собственные значения, Грин |
 | `green_circ2_K0/K1/K2/grows` | Lemma | Грин растёт с K |
 | `ising_circ_a/b/ising_eigenvalue_plus/minus` | Definition/Lemma | Изинг-циркулянт собственные значения |
 | `fourier_grand_synthesis` | Theorem | ★ гранд-синтез |
@@ -548,17 +584,28 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The 2-point convolution conv2 with delta/const/oscillating cases.
 - **Role.** Fourier sub-thread (smallest convolution). Self-contained.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ 2-точечная свёртка conv2. _Roles:_ свёртка как роль; конкретные случаи. _Rules:_ conv2 на дельте/константе/осцилляции. _P4:_ 2-точечная свёртка — конечное точное вычисление (Element).
 - **Classical counterpart.** Cyclic convolution and its DFT diagonalization are classical; NEW: nothing -- a tiny 2-point convolution with concrete cases.
 - **Tags.** fourier, convolution, exposition
 
-**Lemmas (2):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
 | `conv2` | Definition | 2-точечная циклическая свёртка |
 | `conv2_delta/const/osc` | Lemma | ★ конкретные свёртки |
+| `convolution_theorem_0` | Lemma |  |
+| `convolution_theorem_1` | Lemma |  |
+| `idft2_apply` | Definition |  |
+| `dft2_roundtrip_0` | Lemma |  |
+| `dft2_roundtrip_1` | Lemma |  |
+| `roundtrip_concrete_0` | Lemma |  |
+| `roundtrip_concrete_1` | Lemma |  |
+| `dft2_preserves_inner` | Lemma |  |
+| `dft2_row_orthogonal` | Lemma |  |
+| `dft2_row_norms` | Lemma |  |
+| `fourier_transform_synthesis` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -574,9 +621,9 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Vacuum energy on Z/4 as a finite P4 process over Q**
 
 - **Topic.** The summed mode omega^2 (=2), nonzero mode count, average omega^2, the vacuum energy as a RealProcess of partial sums (monotone, finite at each stage), energy density, contrast with 1D Casimir, and P4 framing.
-- **Role.** Fourier sub-thread with P4 vacuum-energy framing. Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md.
+- **Role.** Fourier sub-thread with P4 vacuum-energy framing. Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. Imports note (hand-written, moved from the imports field 2026-12-23): RealProcess (ProcessCore-style).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; RealProcess (ProcessCore-style)
+- **Imports.** Stdlib: QArith, Qabs, Lia, Lqa; ToS: process.ProcessCore; ToS: analysis.FourierDispersion
 - **E/R/R.** _Elements:_ моды omega²; частичные суммы вакуумной энергии. _Roles:_ вакуумная энергия как RealProcess частичных сумм (P4). _Rules:_ partial_omega_sq_sum монотонна; vacuum_process финитен на стадии. _P4:_ ★ вакуумная энергия — КОНЕЧНЫЙ поэтапный процесс (Element), не завершённая расходящаяся сумма; контраст с 1D Casimir.
 - **Classical counterpart.** Zero-point (vacuum) energy as a sum of mode frequencies and energy density are classical; NEW is only the P4 framing: the vacuum energy is a finite staged process (partial sums), not a completed divergent sum, contrasted with 1D Casimir.
 - **Tags.** fourier, vacuum-energy, P4, process, new-framing
@@ -606,17 +653,24 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Lipschitz calculus (const/identity/scale/add/sub/compose), FTC increment bound, monotonicity from a nonnegative derivative, u-substitution (affine), and Riemann-sum manipulation -- all with explicit epsilon control over Q.
 - **Role.** Calculus chain core (FTC over Q). Self-contained.
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, Morphisms; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration; ToS: IntegralApplications
 - **E/R/R.** _Elements:_ функции Q→Q и их производные f'; константы Липшица; Риман-суммы. _Roles:_ ФТА как роль связи производной и приращения; Липшиц как роль регулярности. _Rules:_ ftc_increment_bound; монотонность из f'≥0; u-подстановка; epsilon-контроль. _P4:_ ФТА в эпсилон-форме над Q (Element): приближённое приращение с явной ошибкой, не точный интеграл.
 - **Classical counterpart.** The Fundamental Theorem of Calculus and the differentiation rules (sum, scale, chain, u-substitution) are classical; NEW is only the constructive Q form: FTC via Lipschitz increment bounds and Riemann sums with explicit epsilon error control, no real analysis.
 - **Tags.** FTC, calculus, lipschitz, riemann-sum, new-framing
 
-**Lemmas (7):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
 | `Lipschitz_on/uniformly_continuous_on` | Definition | Липшиц и равномерная непрерывность |
 | `lipschitz_const/identity/scale/add/sub/negate/compose/uniform_cont/bounded/affine` | Lemma | алгебра Липшица (замкнутость) |
+| `riemann_sum_deriv_nonneg_exact` | Lemma |  |
+| `nonneg_deriv_nondecreasing` | Theorem |  |
+| `udiff_increment_exact` | Lemma |  |
+| `udiff_bounded_deriv_lipschitz` | Theorem |  |
+| `udiff_bounded_on` | Theorem |  |
+| `riemann_sum_affine_subst` | Lemma |  |
+| `ftc_u_substitution_affine_neg` | Lemma |  |
 | `ftc_increment_bound/monotone/strict_monotone/difference/absolute_value_bound` | Lemma | ★ ФТА-оценки приращения и монотонность |
 | `ftc_sum_rule/constant_function/scale_rule` | Lemma | правила интегрирования |
 | `udiff_chain_affine/neg/ftc_u_substitution_affine/sub_interval` | Lemma | ★ u-подстановка (аффинная) |
@@ -640,21 +694,43 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** 1D and 2D step-function integrals over rectangles, iterated xy/yx integrals, Fubini on a single rectangle and on lists (iterated xy = yx = double), with concrete examples, plus a trace-commute synthesis.
 - **Role.** Constructive integration over Q (Fubini, step-function side). Self-contained.
 - **Counts.** Qed 30 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, Qabs, List, Lqa, Lia, Permutation
 - **E/R/R.** _Elements:_ 2D ступенчатые функции (списки прямоугольников); итерированные интегралы. _Roles:_ Фубини как роль перестановки порядка интегрирования. _Rules:_ iterated_xy = iterated_yx = double для прямоугольников и списков. _P4:_ Фубини на ступенчатых функциях точен над Q (Element); полный Фубини для измеримых — role-limit.
 - **Classical counterpart.** Fubini's theorem (iterated = double integral) is classical and measure-theoretic; NEW: only a step-function (2D rectangle) version over Q where iterated xy = iterated yx = double, exactly.
 - **Tags.** fubini, integration, step-functions, 2D, methods
 
-**Lemmas (6):**
+**Lemmas (28):**
 
 | name | kind | role |
 |---|---|---|
 | `Step/StepFun/step_integral/Rectangle/StepFun2D/rect_integral/integral_2d` | Record/Definition/Fixpoint | 1D/2D ступенчатые интегралы |
+| `step_fun_integral` | Fixpoint |  |
 | `iterated_xy/yx/_list` | Definition/Fixpoint | итерированные интегралы |
+| `iterated_xy_list` | Fixpoint |  |
 | `fubini_rectangle/iterated_eq_double/yx_eq_double` | Lemma | ★ Фубини на прямоугольнике |
 | `fubini_step/iterated_xy_eq_2d/yx_eq_2d` | Theorem/Lemma | ★ Фубини на списках прямоугольников |
+| `le_0_1` | Lemma |  |
+| `le_0_2` | Lemma |  |
+| `le_0_3` | Lemma |  |
+| `le_1_2` | Lemma |  |
 | `example_rect_integral/fubini_concrete/two_rects/fubini_two` | Lemma | конкретные примеры |
 | `integral_2d_nil/app/rect_integral_zero_val/width/trace_commute_scalar/fubini_and_trace` | Lemma/Theorem | аддитивность, вырожденные случаи, синтез |
+| `slice_x` | Definition |  |
+| `slice_y` | Definition |  |
+| `inner_x_then_y` | Definition |  |
+| `inner_y_then_x` | Definition |  |
+| `nested_xy` | Definition |  |
+| `nested_yx` | Definition |  |
+| `nested_xy_eq_iterated` | Lemma |  |
+| `nested_yx_eq_iterated` | Lemma |  |
+| `fubini_rectangle_nested` | Theorem |  |
+| `nested_eq_double` | Theorem |  |
+| `nested_list_xy` | Lemma |  |
+| `nested_list_yx` | Lemma |  |
+| `fubini_step_nested` | Theorem |  |
+| `integral_2d_perm` | Lemma |  |
+| `integral_2d_app_comm` | Lemma |  |
+| `fubini_step_perm` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -672,17 +748,40 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Partial sums of 1/n, the 2^k-block lower bound (each block >= 1/2), and divergence as the partial sums exceeding every bound.
 - **Role.** Series analysis over Q (a canonical divergence). Self-contained.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, Lqa, PeanoNat
 - **E/R/R.** _Elements:_ частичные суммы 1/n; 2^k-блоки. _Roles:_ расходимость как role-limit (нет конечной границы). _Rules:_ каждый блок [2^k,2^{k+1}) ≥ 1/2 ⟹ суммы неограничены. _P4:_ расходимость = role-limit-правило (превосходит любую границу); каждая частичная сумма актуальна (Element).
 - **Classical counterpart.** The divergence of the harmonic series (Oresme's 2^k-block argument) is classical; NEW: nothing -- an exact nat/Q formalization of the block lower bound, divergence as unboundedness.
 - **Tags.** harmonic-series, divergence, series, role-limit, methods
 
-**Lemmas (2):**
+**Lemmas (25):**
 
 | name | kind | role |
 |---|---|---|
 | `harmonic partial sums / block bounds` | Definition/Lemma | частичные суммы и блочные оценки (1/2 на блок) |
+| `H0` | Lemma |  |
+| `H1` | Lemma |  |
+| `H2` | Lemma |  |
+| `H3` | Lemma |  |
+| `H4` | Lemma |  |
+| `harmonic_term_pos` | Lemma |  |
+| `harmonic_nonneg` | Lemma |  |
+| `harmonic_monotone` | Lemma |  |
+| `harmonic_monotone_le` | Lemma |  |
+| `tail_sum` | Fixpoint |  |
+| `harmonic_plus_tail` | Lemma |  |
+| `tail_sum_lower_last` | Lemma |  |
+| `n_over_2n_eq` | Lemma |  |
+| `tail_sum_ge_half` | Lemma |  |
+| `harmonic_oresme` | Lemma |  |
+| `pow2` | Fixpoint |  |
+| `pow2_pos` | Lemma |  |
+| `harmonic_pow2_bound` | Lemma |  |
+| `archimedean_Q` | Lemma |  |
+| `inject_Z_half_bound` | Lemma |  |
 | `harmonic_diverges` | Theorem | ★ гармонический ряд расходится (превосходит любую границу) |
+| `is_cauchy_Q` | Definition |  |
+| `harmonic_gap` | Lemma |  |
+| `harmonic_not_cauchy` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -700,15 +799,48 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Epsilon-nets, open covers and intervals over Q; extracting a finite subcover from a grid given a Lebesgue-number hypothesis, with the genuine non-compactness of [0,1] cap Q acknowledged as the reason the hypothesis is needed.
 - **Role.** Analysis (Heine-Borel, honest Q version). Self-contained.
 - **Counts.** Qed 28 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat, List; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ эпсилон-сети; открытые покрытия интервалами над Q; число Лебега. _Roles:_ компактность как role-limit ([0,1]∩Q НЕ компактно); число Лебега как честная гипотеза. _Rules:_ при заданном числе Лебега из сетки извлекается конечное подпокрытие. _P4:_ [0,1]∩Q ГЕНУИННО не компактно (role-limit); конечное подпокрытие — Element ТОЛЬКО при числе Лебега (честная гипотеза, не хак).
 - **Classical counterpart.** Heine-Borel (every open cover of a compact set has a finite subcover) is classical and FAILS for [0,1] over Q (not complete); NEW is only the honest formalization: finite subcover EXTRACTED given a Lebesgue number, with the Q-non-compactness acknowledged.
 - **Tags.** heine-borel, compactness, lebesgue-number, honest-limitation, new-framing
 
-**Lemmas (3):**
+**Lemmas (36):**
 
 | name | kind | role |
 |---|---|---|
+| `Qmult_le_compat_l` | Lemma |  |
+| `Qmult_lt_l` | Lemma |  |
+| `eps_net` | Definition |  |
+| `totally_bounded` | Definition |  |
+| `Lipschitz_on` | Definition |  |
+| `uniformly_continuous_on` | Definition |  |
+| `grid_points` | Fixpoint |  |
+| `grid_points_length` | Lemma |  |
+| `grid_points_head` | Lemma |  |
+| `nat_archimedean_local` | Lemma |  |
+| `eps_net_nil` | Lemma |  |
+| `eps_net_singleton` | Lemma |  |
+| `eps_net_cons` | Lemma |  |
+| `grid_covers_aux` | Lemma |  |
+| `rational_eps_net` | Lemma |  |
+| `totally_bounded_interval` | Theorem |  |
+| `eps_net_length_bound` | Lemma |  |
+| `lipschitz_bounded_values` | Lemma |  |
+| `lipschitz_uniform_cont` | Theorem |  |
+| `uniform_cont_sum` | Lemma |  |
+| `uniform_cont_scale` | Lemma |  |
+| `uniform_cont_composition` | Lemma |  |
+| `grid_covers_interval` | Lemma |  |
+| `finite_cover_refinement` | Lemma |  |
+| `list_min_pos` | Lemma |  |
+| `list_forall_in` | Lemma |  |
+| `uniform_bound_from_finite_cover` | Lemma |  |
+| `udiff_lipschitz_bridge` | Lemma |  |
+| `udiff_uniform_cont` | Lemma |  |
+| `mono_bounded_is_cauchy` | Theorem |  |
+| `uniform_cont_bounded_lipschitz` | Lemma |  |
+| `identity_uniformly_continuous` | Lemma |  |
+| `constant_uniformly_continuous` | Lemma |  |
 | `epsilon-nets / open covers / Lebesgue number` | Definition | сети, покрытия, число Лебега над Q |
 | `finite subcover extraction (grid-based)` | Lemma | ★ извлечение конечного подпокрытия по сетке |
 | `heine_borel (with Lebesgue number)` | Theorem | ★ Гейне-Борель при гипотезе числа Лебега |
@@ -729,15 +861,38 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** A function f, damping lambda, the contraction iterates solving f=0 implicitly, and the convergence of the implicit solution as a process.
 - **Role.** Analysis (implicit function via fixed point). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence; ToS: SeriesConvergence; ToS: FixedPoint
 - **E/R/R.** _Elements:_ функция f; демпфирование lambda; итераты. _Roles:_ неявное решение как роль-неподвижная точка; демпфирование как роль сходимости. _Rules:_ демпфированная итерация — сжатие ⟹ сходится к неявному решению. _P4:_ неявное решение = ПРОЦЕСС итераций (Element-стадии), предел — role-limit.
 - **Classical counterpart.** The implicit function theorem is classical; NEW is only a constructive contraction-mapping (damped iteration) version over Q producing the implicit solution as a process.
 - **Tags.** implicit-function, contraction, fixed-point, process, methods
 
-**Lemmas (2):**
+**Lemmas (25):**
 
 | name | kind | role |
 |---|---|---|
+| `Qmult_le_compat_l` | Lemma |  |
+| `newton_step` | Definition |  |
+| `newton_iterate` | Definition |  |
+| `strongly_monotone` | Definition |  |
+| `newton_step_fixed_is_zero` | Lemma |  |
+| `newton_step_zero_is_fixed` | Lemma |  |
+| `newton_step_diff` | Lemma |  |
+| `newton_contraction_ordered` | Lemma |  |
+| `newton_contraction_bound` | Lemma |  |
+| `contraction_factor_lt_1` | Lemma |  |
+| `contraction_factor_nonneg` | Lemma |  |
+| `strongly_monotone_lipschitz` | Lemma |  |
+| `newton_self_map` | Lemma |  |
+| `newton_is_contraction` | Lemma |  |
+| `newton_converges` | Lemma |  |
+| `newton_limit_is_zero` | Lemma |  |
+| `strongly_monotone_injective` | Lemma |  |
+| `newton_unique_zero` | Lemma |  |
+| `newton_convergence_rate` | Lemma |  |
+| `newton_iterate_in_interval` | Lemma |  |
+| `optimal_lambda_factor` | Lemma |  |
+| `optimal_factor_lt_1` | Lemma |  |
+| `optimal_factor_nonneg` | Lemma |  |
 | `f / damping lambda / iterates` | Definition | функция, демпфирование, итераты |
 | `contraction / convergence of implicit solution` | Lemma/Theorem | ★ демпфированная итерация сжимает и сходится |
 
@@ -757,15 +912,44 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Step functions, the L1 norm, the triangle inequality, L1 Cauchy/convergence, and basic L1 structure over Q.
 - **Role.** Functional analysis over Q (L1). Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, Qabs, List, Lqa, Lia
 - **E/R/R.** _Elements:_ ступенчатые функции; L1-норма. _Roles:_ L1-пространство как роль; норма/сходимость как роли. _Rules:_ L1-норма, треугольное неравенство, L1-Коши. _P4:_ L1 на ступенчатых функциях конструктивен над Q (Element); полнота — процесс Коши.
 - **Classical counterpart.** The L1 space (integrable step functions, L1 norm, triangle inequality, completeness-as-Cauchy) is classical functional analysis; NEW: nothing -- a constructive step-function L1 over Q.
 - **Tags.** L1, functional-analysis, step-functions, methods
 
-**Lemmas (2):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
+| `Step` | Record |  |
+| `StepFun` | Definition |  |
+| `step_integral` | Definition |  |
+| `step_fun_integral` | Fixpoint |  |
+| `step_fun_abs` | Definition |  |
+| `step_fun_norm` | Definition |  |
+| `step_fun_diff` | Fixpoint |  |
+| `step_fun_add` | Fixpoint |  |
+| `step_fun_scale` | Definition |  |
+| `le_0_1` | Lemma |  |
+| `L1Process` | Record |  |
+| `l1_integral_approx` | Definition |  |
+| `integral_diff_le_norm_single` | Lemma |  |
+| `qabs_nn` | Lemma |  |
+| `norm_nn` | Lemma |  |
+| `l1_equiv` | Definition |  |
+| `diff_self_norm` | Lemma |  |
+| `l1_equiv_refl` | Lemma |  |
+| `l1_equiv_integral` | Lemma |  |
+| `step_to_l1` | Definition |  |
+| `step_to_l1_integral` | Lemma |  |
+| `step_integral_app` | Lemma |  |
+| `integral_empty` | Lemma |  |
+| `integral_fun_scale` | Lemma |  |
+| `norm_nil` | Lemma |  |
+| `norm_singleton` | Lemma |  |
+| `integral_unit` | Lemma |  |
+| `l1_constant_integral` | Lemma |  |
+| `l1_integral_constant_stable` | Lemma |  |
 | `step functions / L1 norm` | Definition | ступенчатые функции и L1-норма |
 | `L1 triangle inequality / L1 Cauchy / convergence` | Lemma | ★ норма-аксиомы, Коши/сходимость |
 
@@ -785,15 +969,39 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Step functions with an L2 inner product, the L2 norm, Cauchy-Schwarz, the triangle inequality, and L2 Cauchy structure over Q.
 - **Role.** Functional analysis over Q (L2/Hilbert). Self-contained.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ ступенчатые функции; L2-скалярное произведение/норма. _Roles:_ L2-гильбертово пространство как роль; скалярное произведение. _Rules:_ L2-норма, Коши-Шварц, треугольное неравенство. _P4:_ L2 на ступенчатых функциях конструктивен над Q (Element); полнота — процесс.
 - **Classical counterpart.** The L2 Hilbert space (inner product, L2 norm, Cauchy-Schwarz, completeness-as-Cauchy) is classical; NEW: nothing -- a constructive step-function L2 over Q.
 - **Tags.** L2, hilbert, functional-analysis, step-functions, methods
 
-**Lemmas (2):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
+| `l2_inner` | Fixpoint |  |
+| `l2_norm_sq` | Definition |  |
+| `vec_add` | Fixpoint |  |
+| `vec_scale` | Fixpoint |  |
+| `vec_sub` | Fixpoint |  |
+| `sq_nonneg` | Lemma |  |
+| `l2_inner_nil_l` | Lemma |  |
+| `l2_inner_nil_r` | Lemma |  |
+| `l2_inner_comm` | Lemma |  |
+| `l2_norm_sq_nonneg` | Lemma |  |
+| `l2_inner_scale_l` | Lemma |  |
+| `l2_inner_scale_r` | Lemma |  |
+| `l2_inner_add_l` | Lemma |  |
+| `l2_inner_sub_l` | Lemma |  |
+| `l2_norm_sq_scale` | Lemma |  |
+| `l2_norm_sq_add` | Lemma |  |
+| `l2_inner_orthogonal_basis` | Lemma |  |
+| `l2_norm_sq_345` | Lemma |  |
+| `l2_inner_symmetric_ortho` | Lemma |  |
+| `l2_norm_sq_unit` | Lemma |  |
+| `l2_norm_sq_zero` | Lemma |  |
+| `l2_inner_self_positive` | Lemma |  |
+| `l2_cauchy_schwarz_2d` | Lemma |  |
+| `l2_cauchy_schwarz_concrete` | Lemma |  |
 | `step functions / L2 inner product / norm` | Definition | ступенчатые функции, скалярное произведение, норма |
 | `L2 Cauchy-Schwarz / triangle inequality / Cauchy` | Lemma | ★ CS, треугольное неравенство, Коши |
 
@@ -813,15 +1021,43 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Step-function integrals, indicators of intervals, the measure of a set defined as the integral of its indicator, additivity, monotonicity, and the measure of concrete sets -- measure derived from integral, not prior to it.
 - **Role.** Vein C-flavour: measure-from-integral (uniqueness-map cites LebesgueMeasure). Self-contained.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, Qabs, List, Lqa, Lia
 - **E/R/R.** _Elements:_ ступенчатые интегралы; индикаторы интервалов; множества. _Roles:_ мера как роль, ПРОИЗВОДНАЯ от интеграла (мера = интеграл индикатора). _Rules:_ measure(S)=integral(indicator S); аддитивность, монотонность. _P4:_ мера ВЫВЕДЕНА из интеграла (Element), а не построена до него; конструктивно над Q — переворачивает классический порядок.
 - **Classical counterpart.** Lebesgue measure is classically built first (sigma-algebra, outer measure) then integration on top; NEW is the inversion: measure is DERIVED from the step-function integral (measure of a set = integral of its indicator), a constructive measure-from-integral over Q.
 - **Tags.** measure, measure-from-integral, lebesgue, vein-C, new-framing
 
-**Lemmas (3):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
+| `Step` | Record |  |
+| `StepFun` | Definition |  |
+| `step_integral` | Definition |  |
+| `step_fun_integral` | Fixpoint |  |
+| `characteristic_step` | Definition |  |
+| `characteristic_integral` | Lemma |  |
+| `measure_interval` | Definition |  |
+| `measure_interval_eq` | Lemma |  |
+| `le_0_1` | Lemma |  |
+| `le_0_half` | Lemma |  |
+| `le_half_1` | Lemma |  |
+| `le_0_2` | Lemma |  |
+| `le_1_3` | Lemma |  |
+| `le_0_0` | Lemma |  |
+| `measure_unit` | Lemma |  |
+| `measure_half` | Lemma |  |
+| `measure_double` | Lemma |  |
+| `measure_shift` | Lemma |  |
+| `measure_nonneg` | Lemma |  |
+| `measure_monotone` | Lemma |  |
+| `measure_additive` | Lemma |  |
+| `measure_point_zero` | Lemma |  |
+| `measure_zero_point` | Lemma |  |
+| `measure_scale` | Lemma |  |
+| `measure_translation` | Lemma |  |
+| `char_unit_integral` | Lemma |  |
+| `char_adjacent_sum` | Lemma |  |
+| `measure_from_integral_works` | Theorem |  |
 | `step integrals / indicators / measure` | Definition | интеграл, индикаторы, мера=интеграл индикатора |
 | `measure additivity / monotonicity` | Lemma | ★ аддитивность и монотонность меры |
 | `measure of concrete sets` | Lemma | мера конкретных интервалов/объединений |
@@ -842,15 +1078,42 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** The 0/0 ratio f/g near a point bounded by f'/g' via linear approximation, with explicit epsilon control over Q.
 - **Role.** Calculus over Q (L'Hopital). Self-contained.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ функции f,g и производные; отношение f/g у точки. _Roles:_ правило Лопиталя как роль связи отношений. _Rules:_ f/g ≈ f'/g' через линейное приближение + epsilon-контроль. _P4:_ Лопиталь в эпсилон-форме над Q (Element): отношение оценено с явной ошибкой.
 - **Classical counterpart.** L'Hopital's rule for 0/0 limits is classical; NEW is only a constructive Q form via Lipschitz/linear-approximation ratio bounds with explicit epsilon control.
 - **Tags.** lhopital, calculus, epsilon-control, methods
 
-**Lemmas (2):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
+| `limit_at` | Definition |  |
+| `deriv_at` | Definition |  |
+| `vanishes_at` | Definition |  |
+| `Qabs_zero_val` | Lemma |  |
+| `Qabs_eq_zero` | Lemma |  |
+| `Qne_from_abs` | Lemma |  |
+| `Qne_sub0` | Lemma |  |
+| `Qabs_sub_comm` | Lemma |  |
+| `limit_const` | Lemma |  |
+| `limit_id` | Lemma |  |
+| `limit_add_const` | Lemma |  |
+| `limit_unique` | Lemma |  |
+| `deriv_const` | Lemma |  |
+| `deriv_id` | Lemma |  |
+| `deriv_linear` | Lemma |  |
+| `deriv_square` | Lemma |  |
+| `lhopital_cancel` | Theorem |  |
+| `example_x2_over_x` | Lemma |  |
+| `example_x2m1_over_xm1` | Lemma |  |
+| `Qabs_sub0_eq` | Lemma |  |
+| `example_x3px_over_x` | Lemma |  |
+| `example_x2m4_over_xm2` | Lemma |  |
+| `example_x2m9_over_xm3` | Lemma |  |
+| `example_3x2p2x_over_5x` | Lemma |  |
+| `lhopital_agrees_x2m1` | Theorem |  |
+| `lhopital_agrees_x2_over_x` | Theorem |  |
+| `lhopital_summary` | Theorem |  |
 | `ratio f/g / linear approximation` | Definition | отношение и линейное приближение |
 | `lhopital ratio bound (epsilon)` | Lemma/Theorem | ★ f/g оценено через f'/g' с epsilon |
 
@@ -870,15 +1133,41 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** A synthesis tying together the step integral, measure-from-integral, Fubini and dominated convergence into one constructive measure-theory chain over Q.
 - **Role.** Analysis synthesis (measure thread). Cites StepIntegral/LebesgueMeasure/Fubini/DCT.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** ToS analysis measure files
+- **Imports.** Stdlib: QArith, Qabs, List, Lqa, Lia
 - **E/R/R.** _Elements:_ результаты конструктивной теории меры над Q. _Roles:_ синтез-цепочка теории меры. _Rules:_ интеграл → мера → Фубини → DCT собраны. _P4:_ сборка конструктивных конечных результатов (Element).
 - **Classical counterpart.** Assembling step-integral, measure-from-integral, Fubini, DCT into one measure-theory chain is exposition; NEW: nothing -- a synthesis over the constructive measure files.
 - **Tags.** measure-theory, synthesis, Q
 
-**Lemmas (1):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
+| `Step` | Record |  |
+| `StepFun` | Definition |  |
+| `step_integral` | Definition |  |
+| `step_fun_integral` | Fixpoint |  |
+| `characteristic_step` | Definition |  |
+| `measure_interval` | Definition |  |
+| `Rectangle` | Record |  |
+| `rect_integral` | Definition |  |
+| `le_0_1` | Lemma |  |
+| `le_0_half` | Lemma |  |
+| `le_half_1` | Lemma |  |
+| `le_0_2` | Lemma |  |
+| `le_1_3` | Lemma |  |
+| `calc_unit_integral` | Lemma |  |
+| `calc_double_integral` | Lemma |  |
+| `calc_measure_unit` | Lemma |  |
+| `calc_measure_additive` | Lemma |  |
+| `calc_rect_integral` | Lemma |  |
+| `calc_two_step` | Lemma |  |
+| `integration_first_measure_theory` | Theorem |  |
+| `measure_from_integral` | Theorem |  |
+| `measure_nonneg_from_integral` | Theorem |  |
+| `step_integral_linearity` | Theorem |  |
+| `fubini_scalar` | Theorem |  |
+| `point_indistinguishable` | Theorem |  |
+| `bishop_cheng_complete` | Theorem |  |
 | `measure theory chain synthesis` | Theorem | ★ синтез цепочки теории меры над Q |
 
 **Key lemmas (deep):**
@@ -897,15 +1186,46 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Euler-polygon approximate solutions of y'=f(y), their equicontinuity/boundedness, and the existence of a solution as the limit process -- existence without uniqueness (no Lipschitz).
 - **Role.** ODE analysis over Q (Peano existence). Self-contained.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ Эйлеровы ломаные приближения решения ОДУ. _Roles:_ существование решения как role-limit ломаных; без единственности (нет Липшица). _Rules:_ Эйлеровы ломаные равностепенно непрерывны/ограничены ⟹ предел-решение. _P4:_ решение существует как ПРОЦЕСС ломаных (Element-стадии); предел — role-limit; без Липшица — без единственности.
 - **Classical counterpart.** Peano's existence theorem (a continuous ODE has a solution, no uniqueness without Lipschitz) is classical and uses compactness/Arzela-Ascoli; NEW is only a constructive Euler-polygon existence over Q.
 - **Tags.** peano, ODE, euler-polygons, existence, new-framing
 
-**Lemmas (2):**
+**Lemmas (33):**
 
 | name | kind | role |
 |---|---|---|
+| `ODE_pe` | Definition |  |
+| `euler_step_pe` | Definition |  |
+| `grid_pe` | Definition |  |
+| `euler_pe` | Fixpoint |  |
+| `Qpow` | Fixpoint |  |
+| `f_exp_pe` | Definition |  |
+| `f_const_pe` | Definition |  |
+| `f_decay_pe` | Definition |  |
+| `euler_exact_Q` | Lemma |  |
+| `euler_bounded_one_step` | Lemma |  |
+| `euler_equicontinuous` | Lemma |  |
+| `euler_for_e_N1` | Lemma |  |
+| `euler_for_e_N2` | Lemma |  |
+| `euler_for_e_N4` | Lemma |  |
+| `euler_e_monotone_1_2` | Lemma |  |
+| `euler_e_monotone_2_4` | Lemma |  |
+| `euler_e_bounded_N4` | Lemma |  |
+| `euler_for_linear` | Lemma |  |
+| `euler_for_decay_N2` | Lemma |  |
+| `euler_for_decay_N4` | Lemma |  |
+| `euler_decay_positive` | Lemma |  |
+| `euler_decay_less_than_initial` | Lemma |  |
+| `euler_exp_decay_product` | Lemma |  |
+| `Qpow_0` | Lemma |  |
+| `Qpow_1` | Lemma |  |
+| `Qpow_concrete_4` | Lemma |  |
+| `euler_matches_Qpow` | Lemma |  |
+| `f_const_a` | Definition |  |
+| `euler_linear_exact_any_N` | Lemma |  |
+| `euler_step_pe_comm` | Lemma |  |
+| `euler_decay_monotone` | Lemma |  |
 | `Euler polygons / equicontinuity / boundedness` | Definition/Lemma | Эйлеровы ломаные и их компактность |
 | `peano_existence` | Theorem | ★ существование решения ОДУ (без единственности) |
 
@@ -925,15 +1245,48 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Picard iterates of a Lipschitz ODE, the contraction property, convergence to the unique solution, and the solution as a fixed-point process.
 - **Role.** ODE analysis over Q (Picard, unique solution). Self-contained.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ Пикаровы итераты Lipschitz-ОДУ. _Roles:_ единственное решение как роль-неподвижная точка; Липшиц даёт сжатие. _Rules:_ Пикарова итерация — сжатие ⟹ единственное решение (Банах). _P4:_ решение = ПРОЦЕСС Пикаровых итераций (Element-стадии), предел — role-limit; Липшиц ⟹ единственность.
 - **Classical counterpart.** The Picard-Lindelof theorem (Lipschitz ODE has a unique solution) via Banach fixed point is classical; NEW is only the constructive Q form: Picard iteration as an explicit contraction process.
 - **Tags.** picard-lindelof, ODE, contraction, uniqueness, new-framing
 
-**Lemmas (2):**
+**Lemmas (35):**
 
 | name | kind | role |
 |---|---|---|
+| `grid` | Definition |  |
+| `ODE` | Definition |  |
+| `euler_step` | Definition |  |
+| `euler_traj` | Fixpoint |  |
+| `f_identity` | Definition |  |
+| `f_const_one` | Definition |  |
+| `f_two_t` | Definition |  |
+| `is_lipschitz_y` | Definition |  |
+| `euler_step_concrete` | Lemma |  |
+| `euler_traj_0` | Lemma |  |
+| `euler_traj_exp_1` | Lemma |  |
+| `euler_traj_exp_2` | Lemma |  |
+| `euler_traj_exp_4` | Lemma |  |
+| `euler_traj_exp_converges` | Lemma |  |
+| `euler_traj_exp_lower` | Lemma |  |
+| `euler_traj_linear_1` | Lemma |  |
+| `euler_traj_linear_2` | Lemma |  |
+| `euler_traj_linear_4` | Lemma |  |
+| `euler_traj_quadratic_4` | Lemma |  |
+| `euler_quadratic_error` | Lemma |  |
+| `lipschitz_identity` | Lemma |  |
+| `lipschitz_const` | Lemma |  |
+| `picard_contraction_rate` | Lemma |  |
+| `euler_step_additive` | Lemma |  |
+| `euler_step_scaling` | Lemma |  |
+| `grid_0` | Lemma |  |
+| `euler_monotone_exp` | Lemma |  |
+| `euler_monotone_exp_2_4` | Lemma |  |
+| `euler_exp_sandwich` | Lemma |  |
+| `f_scaled` | Definition |  |
+| `lipschitz_scaled` | Lemma |  |
+| `f_const` | Definition |  |
+| `euler_linear_exact_2` | Lemma |  |
 | `Picard iterates / contraction` | Definition/Lemma | Пикаровы итераты и сжатие |
 | `picard_lindelof (existence + uniqueness)` | Theorem | ★ единственное решение Lipschitz-ОДУ |
 
@@ -953,15 +1306,44 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Self-adjoint finite-dim operators over Q, real eigenvalues, an orthogonal eigenbasis, and diagonalization -- the finite-dimensional core of the spectral theorem.
 - **Role.** Functional analysis over Q (spectral theorem, finite-dim). Builds on CompactOperator. Self-contained.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; ToS analysis.CompactOperator
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ конечномерные самосопряжённые операторы над Q; собственные пары. _Roles:_ спектральная теорема как роль-диагонализация; ортонормальный собственный базис. _Rules:_ самосопряжённый ⟹ вещественные с.з. + ортогональный собственный базис. _P4:_ конечномерная спектральная теорема точна над Q (Element); бесконечномерный компактный случай — role-limit.
 - **Classical counterpart.** The spectral theorem for compact self-adjoint operators (orthonormal eigenbasis, real eigenvalues) is classical and infinite-dimensional; NEW is only the finite-dimensional Q instance (symmetric matrices diagonalized with rational/real eigenvalues).
 - **Tags.** spectral-theorem, self-adjoint, finite-dim, new-framing
 
-**Lemmas (2):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
+| `l2_inner` | Fixpoint |  |
+| `l2_norm_sq` | Definition |  |
+| `vec_scale` | Fixpoint |  |
+| `vec_add` | Fixpoint |  |
+| `LinOp` | Definition |  |
+| `apply_op` | Definition |  |
+| `mat_entry` | Definition |  |
+| `nth_nil_default` | Lemma |  |
+| `outer_product` | Definition |  |
+| `mat_add` | Definition |  |
+| `mat_scale` | Definition |  |
+| `spectral_sum_2` | Definition |  |
+| `outer_product_e1` | Lemma |  |
+| `outer_product_e2` | Lemma |  |
+| `projectors_sum_identity` | Lemma |  |
+| `projector_e1_idempotent` | Lemma |  |
+| `spectral_diagonal` | Lemma |  |
+| `eigenvalue_sum_trace_diagonal` | Lemma |  |
+| `eigenvalue_prod_det_diagonal` | Lemma |  |
+| `spectral_symmetric_2x2` | Lemma |  |
+| `transfer_K1_equals_M` | Lemma |  |
+| `transfer_K2_diagonal` | Lemma |  |
+| `eigvecs_orthogonal` | Lemma |  |
+| `eigvecs_equal_norm` | Lemma |  |
+| `norm_sq_11` | Lemma |  |
+| `normalized_projector_entry` | Lemma |  |
+| `spectral_gap_exists` | Lemma |  |
+| `dominant_eigenvalue_ratio` | Lemma |  |
+| `spectral_preserves_trace` | Lemma |  |
 | `self-adjoint / eigenpairs / orthogonal eigenbasis` | Definition/Lemma | самосопряжённость, собственные пары, ортогональный базис |
 | `spectral_theorem (finite-dim)` | Theorem | ★ диагонализация самосопряжённого оператора |
 
@@ -981,18 +1363,30 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** no rational r with r^2=2, by infinite descent; the reusable sqrt2 role-limit witness for the q-kinematics surd thread (Pell process, T-gate, 45-degree).
 - **Role.** Irrationality core (reused by q-kinematics: MetallicRatios, MusicTemperament, BellTsirelson, etc.). Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, Lqa, Znumtheory, Zdiv
 - **E/R/R.** _Elements:_ рациональные кандидаты r с r²=2. _Roles:_ √2 как role-limit (нетерминирующий процесс), не Element. _Rules:_ бесконечный спуск: r²=2 невозможно над Q. _P4:_ √2 — role-limit (иррационален), его конечные приближения (Пелля) — Element-стадии; «√2 рационально?» — не-вопрос (P4).
 - **Classical counterpart.** The irrationality of sqrt2 is classical (Pythagoreans); NEW: nothing -- a clean infinite-descent Q proof, REUSED across the q-kinematics surd thread (T-gate/45-degree role-limit).
 - **Tags.** sqrt2, irrationality, role-limit, q-kinematics, new-framing
 
-**Lemmas (3):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
+| `sq_even_implies_even` | Lemma |  |
+| `sq_odd_of_odd` | Lemma |  |
+| `even_div2` | Lemma |  |
+| `odd_not_even` | Lemma |  |
+| `sq_eq_2sq_both_even` | Lemma |  |
+| `sq_eq_2sq_div2` | Lemma |  |
+| `descent_step` | Lemma |  |
+| `Zabs_sum_nonneg` | Lemma |  |
+| `descent_to_zero` | Lemma |  |
+| `sqrt2_irrational_Z` | Theorem |  |
 | `even/parity helpers` | Lemma | чётность для спуска |
 | `no_rational_sqrt2 / sqrt2_irrational` | Theorem | ★ нет r∈Q с r²=2 (бесконечный спуск) |
-| `sqrt2_not_in_Q (Z form)` | Lemma | целочисленная форма для downstream |
+| `sqrt2_not_in_Q (Z form)` | Corollary | целочисленная форма для downstream |
+| `sqrt2_irrational_pos` | Corollary |  |
+| `no_rational_sqrt2_leibniz` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1010,17 +1404,23 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** no rational r with r^2=3, by descent; the sqrt3 role-limit witness for the 60-degree point, Eisenstein/hexagonal thread and IndependenceQ23.
 - **Role.** Irrationality core (reused by IndependenceQ23, q-kinematics 60-degree/Eisenstein, RationalLorentz). Self-contained.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, Lqa, Znumtheory
 - **E/R/R.** _Elements:_ рациональные кандидаты r с r²=3. _Roles:_ √3 как role-limit (60°-точка запрещена для рациональных). _Rules:_ спуск: r²=3 невозможно над Q. _P4:_ √3 — role-limit; запрещает рациональную 60°-точку (④), Пелля-процесс x²−3y²=1 — Element-стадии.
 - **Classical counterpart.** The irrationality of sqrt3 is classical; NEW: nothing -- a descent Q proof, REUSED for the 60-degree / crystallographic-restriction role-limit in q-kinematics.
 - **Tags.** sqrt3, irrationality, role-limit, q-kinematics, new-framing
 
-**Lemmas (2):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
+| `prime_3` | Lemma |  |
+| `three_div_sq` | Lemma |  |
+| `sq_eq_3sq_div3` | Lemma |  |
+| `descent_step_3` | Lemma |  |
+| `descent_to_zero_3` | Lemma |  |
 | `mod-3 / parity helpers` | Lemma | вспомогательные для спуска |
 | `no_rational_sqrt3 / sqrt3_irrational / sqrt3_irrational_Z` | Theorem | ★ нет r∈Q с r²=3 |
+| `sqrt3_not_in_Q` | Corollary |  |
 
 **Key lemmas (deep):**
 
@@ -1038,17 +1438,24 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** no rational r with r^2=5, by descent; the sqrt5 role-limit witness for phi/Fibonacci, the icosahedron (forbidden order-5), and the pentagon thread.
 - **Role.** Irrationality core (reused by GoldenFibonacci, CrystallographicRestriction order-5, ConstructiblePolygons pentagon, MarkovTree). Self-contained.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, Lqa, Znumtheory
 - **E/R/R.** _Elements:_ рациональные кандидаты r с r²=5. _Roles:_ √5 как role-limit (порядок-5/икосаэдр запрещён для рациональных). _Rules:_ спуск: r²=5 невозможно над Q. _P4:_ √5 — role-limit; запрещает рациональный порядок 5/икосаэдр (④), φ/Фибоначчи-процесс — Element-стадии.
 - **Classical counterpart.** The irrationality of sqrt5 is classical; NEW: nothing -- a descent Q proof, REUSED for the golden ratio / icosahedron / pentagon role-limit in q-kinematics.
 - **Tags.** sqrt5, irrationality, role-limit, q-kinematics, golden-ratio, new-framing
 
-**Lemmas (2):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
+| `prime_5` | Lemma |  |
+| `five_div_sq` | Lemma |  |
+| `sq_eq_5sq_div5` | Lemma |  |
+| `descent_step_5` | Lemma |  |
+| `descent_to_zero_5` | Lemma |  |
+| `sqrt5_irrational_Z` | Theorem |  |
 | `mod-5 / parity helpers` | Lemma | вспомогательные для спуска |
 | `no_rational_sqrt5 / sqrt5_irrational` | Theorem | ★ нет r∈Q с r²=5 |
+| `sqrt5_not_in_Q` | Corollary |  |
 
 **Key lemmas (deep):**
 
@@ -1066,16 +1473,40 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Step functions, their integral, additivity over concatenation, monotonicity, linearity and basic bounds -- the foundation of the constructive measure thread.
 - **Role.** Foundation of the constructive integration/measure thread over Q (feeds Lebesgue/Fubini/DCT). Self-contained.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith List
+- **Imports.** Stdlib: QArith, Qabs, List, Lqa, Lia
 - **E/R/R.** _Elements:_ ступенчатые функции; их интеграл. _Roles:_ интеграл ступенчатых как первичная роль (мера выводится из него). _Rules:_ аддитивность, монотонность, линейность интеграла. _P4:_ ступенчатый интеграл конечен и точен над Q (Element); фундамент measure-from-integral.
 - **Classical counterpart.** The integral of step (simple) functions, additivity, monotonicity and linearity are the classical starting point of integration theory; NEW: nothing -- the constructive Q step integral the measure thread builds on.
 - **Tags.** step-integral, integration, foundation, methods
 
-**Lemmas (2):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
+| `Step` | Record |  |
+| `StepFun` | Definition |  |
 | `step functions / step integral` | Definition | ступенчатые функции и интеграл |
+| `step_fun_integral` | Fixpoint |  |
+| `le_0_1` | Lemma |  |
+| `le_0_half` | Lemma |  |
+| `le_half_1` | Lemma |  |
+| `le_0_3` | Lemma |  |
+| `integral_constant` | Lemma |  |
+| `integral_half_indicator` | Lemma |  |
+| `integral_two_step` | Lemma |  |
+| `step_fun_abs` | Definition |  |
+| `step_fun_norm` | Definition |  |
+| `step_fun_scale` | Definition |  |
+| `step_fun_diff` | Fixpoint |  |
+| `integral_nil` | Lemma |  |
+| `integral_singleton` | Lemma |  |
+| `integral_app` | Lemma |  |
+| `integral_scale` | Lemma |  |
+| `integral_monotone_step` | Lemma |  |
+| `step_integral_nonneg` | Lemma |  |
+| `Qabs_nonneg_local` | Lemma |  |
+| `norm_nonneg` | Lemma |  |
+| `norm_constant` | Lemma |  |
+| `integral_from_zero` | Lemma |  |
 | `integral additivity / monotonicity / linearity / bounds` | Lemma | ★ аддитивность, монотонность, линейность |
 
 **Key lemmas (deep):**
@@ -1094,15 +1525,46 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Polynomial approximation of continuous functions on a rational grid with explicit epsilon error bounds, the algebra of approximants, and density.
 - **Role.** Approximation theory over Q (Stone-Weierstrass). Self-contained.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ непрерывные функции; полиномиальные приближения на Q-сетке. _Roles:_ полиномы как плотная подалгебра (роль приближения). _Rules:_ приближение с epsilon-границей; алгебра приближений. _P4:_ приближение — ПРОЦЕСС с явной epsilon-ошибкой (Element-стадии), плотность — role-limit.
 - **Classical counterpart.** The Stone-Weierstrass theorem (polynomials/subalgebras dense in continuous functions) is classical; NEW is only a constructive Q form: explicit polynomial approximation with epsilon bounds on a rational grid.
 - **Tags.** stone-weierstrass, approximation, polynomial, new-framing
 
-**Lemmas (2):**
+**Lemmas (33):**
 
 | name | kind | role |
 |---|---|---|
+| `binom` | Fixpoint |  |
+| `binom_0_r` | Lemma |  |
+| `binom_gt` | Lemma |  |
+| `binom_n_n` | Lemma |  |
+| `qpower` | Fixpoint |  |
+| `qpower_0` | Lemma |  |
+| `qpower_1` | Lemma |  |
+| `qpower_S` | Lemma |  |
+| `bernstein_basis` | Definition |  |
+| `bernstein_1_0` | Lemma |  |
+| `bernstein_1_1` | Lemma |  |
+| `bernstein_2_0` | Lemma |  |
+| `bernstein_2_1` | Lemma |  |
+| `bernstein_2_2` | Lemma |  |
+| `bernstein_sum` | Fixpoint |  |
+| `partition_of_unity_1` | Lemma |  |
+| `partition_of_unity_2` | Lemma |  |
+| `bernstein_poly_aux` | Fixpoint |  |
+| `bernstein_poly` | Definition |  |
+| `bernstein_poly_1_linear` | Lemma |  |
+| `bernstein_reproduces_const_1` | Lemma |  |
+| `bernstein_reproduces_const_2` | Lemma |  |
+| `bernstein_reproduces_id_1` | Lemma |  |
+| `bernstein_reproduces_id_2` | Lemma |  |
+| `bernstein_x2_n2` | Lemma |  |
+| `Qsquare_nonneg` | Lemma |  |
+| `unit_interval_variance_bound` | Lemma |  |
+| `is_polynomial_approx` | Definition |  |
+| `qabs_zero_le` | Lemma |  |
+| `bernstein_1_exact_on_id` | Lemma |  |
+| `bernstein_1_exact_on_const` | Lemma |  |
 | `polynomial approximation / epsilon bounds` | Definition/Lemma | полиномиальное приближение с epsilon |
 | `stone_weierstrass (density)` | Theorem | ★ полиномы плотны (приближают с любой epsilon) |
 
@@ -1297,14 +1759,49 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Tags.** power series, evaluation, derivative, P4
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
 
-**Lemmas (6):**
+**Lemmas (41):**
 
 | name | kind | role |
 |---|---|---|
+| `stage` | Definition |  |
+| `stage_S` | Lemma |  |
+| `tail` | Definition |  |
+| `stage_head` | Lemma |  |
 | `geom_bounded/geom_bounded_converges` | Definition/Theorem | ★ оценка коэффициентов даёт значение |
+| `term_bound` | Lemma |  |
+| `scaled_geometric_cauchy` | Lemma |  |
+| `ratio_nonneg` | Lemma |  |
+| `geom_bounded_abs_converges` | Lemma |  |
+| `Qabs_pos_of_nonzero` | Lemma |  |
+| `factorial_fps` | Definition |  |
 | `factorial_series_diverges` | Theorem | ★ у Σ n!x^n значения нет ни в одной точке, кроме нуля |
+| `stage_bound` | Lemma |  |
+| `tail_geom_bounded` | Lemma |  |
+| `small_point` | Lemma |  |
+| `vanishes_near_zero` | Definition |  |
+| `first_coefficient_zero` | Lemma |  |
+| `tail_vanishes` | Lemma |  |
 | `identity_theorem/function_fixes_coefficients` | Theorem | ★ значения определяют коэффициенты |
+| `stage_sub` | Lemma |  |
+| `Qmult_le_l_nonneg` | Lemma |  |
+| `geom_bounded_weaken` | Lemma |  |
+| `geom_bounded_sub` | Lemma |  |
+| `pow_two_bound` | Lemma |  |
+| `partial_sum_const_bound` | Lemma |  |
+| `geom_bounded_mul` | Lemma |  |
 | `product_of_values_is_convolution` | Theorem | ★ закон умножения вынужден значениями |
+| `tri` | Fixpoint |  |
+| `inject_nat_nonneg` | Lemma |  |
+| `tri_nonneg` | Lemma |  |
+| `remainder` | Definition |  |
+| `remainder_step` | Lemma |  |
+| `abs_pow_le` | Lemma |  |
+| `square_abs` | Lemma |  |
+| `square_nonneg` | Lemma |  |
+| `remainder_bound` | Lemma |  |
+| `running_sum_bound` | Lemma |  |
+| `tri_sum_bound` | Lemma |  |
+| `stage_increment` | Theorem |  |
 | `formal_derivative_is_derivative` | Theorem | ★ формальная производная есть производная значений |
 | `evaluation_capstone` | Theorem | ★ КАПСТОУН |
 
@@ -1331,12 +1828,16 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Tags.** exp, positivity
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
 
-**Lemmas (4):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
+| `half` | Definition |  |
+| `half_twice` | Lemma |  |
 | `exp_R_square` | Lemma | значение есть квадрат |
-| `exp_R_positive/exp_R_not_zero` | Theorem | ★ всякое значение положительно |
+| `exp_R_positive/exp_R_not_zero` | Theorem/Corollary | ★ всякое значение положительно |
+| `geometric_limit_value` | Lemma |  |
+| `exp_R_onto_above_one` | Lemma |  |
 | `exp_R_onto_positive_rationals` | Theorem | ★ всякое положительное рациональное число есть значение |
 | `exponential_values_capstone` | Theorem | ★ КАПСТОУН |
 
@@ -1362,13 +1863,21 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Tags.** Element, role-limit, representation, P4
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
 
-**Lemmas (5):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
 | `number_element/stops` | Definition | равен рациональному; запись останавливается |
+| `number_element_by_equality` | Lemma |  |
+| `stops_is_element` | Lemma |  |
+| `record_cauchy` | Lemma |  |
+| `halving_record` | Definition |  |
+| `halving_record_gives` | Lemma |  |
+| `halving_record_decreases` | Lemma |  |
+| `halving_record_never_stops` | Lemma |  |
 | `both_records` | Theorem | ★ у всякого рационального есть запись с остановкой и запись без остановки |
 | `square_two_is_not_element/square_root_of_two_exists` | Theorem | ★ корень из двух дан процессом и не равен ни одному рациональному |
+| `series_of_list` | Definition |  |
 | `polynomial_is_finitely_given/polynomial_by_equality` | Theorem | ★ многочлен = равен конечному списку; свойство ряда, а не записи |
 | `element_by_equality` | Theorem | ★ КАПСТОУН |
 
@@ -1389,7 +1898,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Asymmetric Mertens Cauchy product theorem mertens_asymmetric_0ax, signed logarithmic process ln_signed on |z| < 1, two-sided Tannery bridge exp_R_ln_signed_is_inv_1mz, two-sided functional equation ln_mul_two_sided and dual sign cancellation ln_signed_dual_cancel, total rational logarithm ln_Q glued across 1 with uniform compact Lipschitz estimate ln_Q_lipschitz_compact, constructive real logarithm ln_R_pos via Completeness.diagonal_limit, full surjectivity exp_R_onto_positive_processes and bijection exp_R_bijection_onto_pos, group isomorphism ln_R_pos_mul, and strict order isomorphisms exp_R_strict_mono_iff / ln_R_pos_strict_mono_iff.
 - **Role.** Closes the asymmetric Mertens gap and the positive-process surjectivity horizon of Chapter 16.4, as well as the (-1, 1) vs [0, 1) domain gap XVI-P2 of Chapters 16.3 and 16.5, all with 0 axioms.
 - **Counts.** Qed 44 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal, RealField, Completeness, SeriesConvergence, CauchyProduct, PowerSeries, ExpFunctionalEquation; ToS: zeta.LogZeta, Log2Process, FormalPowerSeries, FPSEval, LnMulComposition, Tannery, ProcessExp, LnMulReduction, LnMulClosed; ToS: analysis.ExponentialPositive
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Setoid; ToS: CauchyReal; ToS: RealField; ToS: Completeness; ToS: SeriesConvergence; ToS: PowerSeries; ToS: CauchyProduct; ToS: ExpFunctionalEquation; ToS: zeta.LogZeta; ToS: Log2Process; ToS: Log2FunctionalEq; ToS: FormalPowerSeries; ToS: FPSEval; ToS: LnMulComposition; ToS: Tannery; ToS: ProcessExp; ToS: LnMulReduction; ToS: LnMulClosed; ToS: analysis.ExponentialPositive
 - **E/R/R.** _Elements:_ частичные суммы знакопеременных рядов на стадиях n; рациональные приближения положительного процесса P, усечённые снизу барьером q/2; компактный радиус мажорации rho(q, M) в (1/2, 1). _Roles:_ асимметричная свёртка Мертенса; двусторонний логарифм ln_signed на (-1, 1); рациональный логарифм ln_Q, склеенный в точке 1; вещественный логарифм ln_R_pos как двусторонний обратный оператор к exp_R. _Rules:_ оценка внедиагонального блока Мертенса через ограниченность простых частичных сумм и хвост модулей одного ряда; теорема Таннери с неотрицательной мажорантой в точке \|z\|; сквозная оценка Липшица ln_Q через точку r = 1 во всех четырёх знаковых режимах; диагональная полнота meta_cauchy. _P4:_ вещественный логарифм ln_R_pos строится как диагональный Коши-процесс по рациональным приближениям положительного процесса без аксиом исключённого третьего и выбора, замыкая биективный порядково-групповой изоморфизм между (CauchySeq, +) и положительными процессами (50/50 объявлений замкнуты по Print Assumptions).
 - **Classical counterpart.** Mertens' asymmetric Cauchy product theorem (Mertens 1875: one series absolutely convergent, the other merely convergent), the Taylor series -ln(1 - z) and its functional equation on the whole symmetric interval (-1, 1), and the constructive real logarithm ln : R_{>0} -> R establishing the order-preserving group isomorphism (R, +) <-> (R_{>0}, *) (Bishop & Bridges, Constructive Analysis, Ch. 2.5) are classical real analysis. NEW: 0-axiom formalization over ToS Q-Cauchy processes closing audit gap XVI-P2 (extending LnMulClosed from [0, 1) to (-1, 1)) and closing the explicit open horizon of Chapter 16.4 (surjectivity of exp_R onto all positive Cauchy processes).
 - **Tags.** Mertens theorem, logarithm, exponential, surjectivity, Cauchy process, Part XVI, methods
@@ -1471,7 +1980,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Record BishopFun a b with explicit modulus bf_mod, real process evaluation bf_eval and extensionality bf_eval_wd, compactness-free uniform boundedness bf_bounded, vector-space algebra and Lipschitz constructor mkLipschitzBishopFun, embedding of FPS stages fps_stage_to_bf, non-differentiable kink abs_half_bf with abs_half_not_differentiable_at_half and abs_half_not_power_series_on_unit_interval, Pascal master recurrence bernstein_master_step, all-degree moments bernstein_partition_of_unity_all, bernstein_first_moment_all, bernstein_variance_identity_all, FPS reification bernstein_fps with bernstein_fps_is_polynomial and bernstein_fps_stage_eq, and quantitative Weierstrass theorem bernstein_weierstrass_uniform_0ax.
 - **Role.** Closes the explicit Bishop-function horizon of Chapter 16.6 beyond the analytic FPS case and links the Element polynomial layer of Chapter 16.1 to uniform approximation of every BishopFun 0 1 (rational-valued at rational points) on [0, 1].
 - **Counts.** Qed 57 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal, RealField, SeriesConvergence, CauchyProduct, PowerSeries, FormalPowerSeries; ToS: analysis.SeriesEvaluation, analysis.StoneWeierstrass
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, List, Setoid; ToS: CauchyReal; ToS: RealField; ToS: SeriesConvergence; ToS: PowerSeries; ToS: CauchyProduct; ToS: ExpFunctionalEquation; ToS: FormalPowerSeries; ToS: ProcessExp; ToS: Tannery; ToS: FPSEval; ToS: algebra.FormalSeriesRing; ToS: algebra.FormalSeriesLayers; ToS: analysis.SeriesEvaluation; ToS: analysis.StoneWeierstrass
 - **E/R/R.** _Elements:_ рациональные значения f(x) на точках отрезка [a, b]; явный рациональный модуль непрерывности omega(eps) > 0; узловые значения f(k/n) и коэффициенты полиномиальных рядов bernstein_fps. _Roles:_ запись BishopFun a b — равномерно непрерывная функция Q → Q с модулем (значения в рациональных точках рациональны), за пределами аналитических рядов; функция излома abs_half_bf как свидетель выхода за FPS; оператор Бернштейна bernstein_fps как проектор в Element-слой многочленов. _Rules:_ рекуррентность Паскаля bernstein_master_step для моментов Бернштейна порядка 0, 1, 2 при всех n; количественное расщепление по дельта-окрестности с оценкой дисперсии 1 / (4 n); единственность коэффициентов степенного ряда по значениям. _P4:_ непрерывная функция за пределами аналитических рядов реифицирована парой (отображение на Q, модуль непрерывности), не является единым степенным рядом (свидетель \|x - 1/2\|), но равномерно приближается последовательностью конечных Element-многочленов bernstein_fps с вычислимой скоростью за 0 аксиом (78/78 объявлений замкнуты по Print Assumptions).
 - **Classical counterpart.** Bishop's constructive continuous functions on a compact interval equipped with an explicit modulus of uniform continuity, uniform boundedness without compactness axioms, non-analyticity of piecewise-linear kinks, and Bernstein's constructive proof (1912) of the Weierstrass uniform polynomial approximation theorem for all degrees n via the variance bound x(1 - x)/n <= 1/(4n) (Bishop & Bridges, Constructive Analysis, Ch. 2.4 & Ch. 4) are classical constructive analysis. NEW: 0-axiom record BishopFun in ToS (uniformly continuous Q -> Q with a modulus; rational values at rational points), separation from analytic FormalPowerSeries via \|x - 1/2\|, all-degree Pascal-Bernstein moment identities extending analysis/StoneWeierstrass.v beyond degrees <= 2, and reification of every Bernstein approximant directly inside the Element layer is_polynomial of FPS.
 - **Tags.** uniform continuity, modulus of continuity, Bernstein polynomials, Weierstrass approximation, non-analytic, Part XVI, methods
@@ -1580,7 +2089,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** Formal antiderivative fps_integ with formal FTC (fps_deriv_integ, fps_integ_deriv, fps_integ_geom_is_log1m, fps_integ_exp_is_expm1), Level-3 finitization predicate is_element_functional via finite weight lists list Q, Element witnesses delta0_is_element_functional and coeff_functional_is_element, sharp role-limit characterizations eval_functional_element_iff_zero and integ_functional_element_iff_zero, Record ProcessFunctional on BishopFun 0 1 with vector addition pf_plus, Bernstein approximation pf_bernstein_convergence_0ax, evaluation pf_eval_at, Riemann integral pf_riemann_01, quadrature convergence riemann_bernstein_quadrature_convergence_0ax, and analytic termwise power-series integration termwise_integration_power_series_0ax.
 - **Role.** Closes the explicit third-rung functional horizon of Chapter 16.1 (§16.1.5 table) and Chapter 16.6 (§16.6.4), establishing the Element/role-limit finitization boundary on functionals and connecting Chapter 5 Riemann integration with Chapter 16 formal power series.
 - **Counts.** Qed 40 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, List; ToS: CauchyReal, RealField, SeriesConvergence, CauchyProduct, PowerSeries, FormalPowerSeries, FPSEval, Tannery; ToS: process.ProcessDerivative, process.ProcessMCT, process.ProcessFubiniGeneral, RiemannIntegration, process.ProcessRiemannComplete; ToS: analysis.SeriesEvaluation, analysis.BishopFunctionAndWeierstrass
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, List, Setoid, Morphisms, Ring; ToS: CauchyReal; ToS: RealField; ToS: Completeness; ToS: SeriesConvergence; ToS: PowerSeries; ToS: CauchyProduct; ToS: ExpFunctionalEquation; ToS: FormalPowerSeries; ToS: ProcessExp; ToS: Tannery; ToS: FPSEval; ToS: LnMulReduction; ToS: algebra.FormalSeriesRing; ToS: algebra.FormalSeriesLayers; ToS: algebra.FormalSeriesStrictHierarchyAndInversion; ToS: analysis.SeriesEvaluation; ToS: analysis.StoneWeierstrass; ToS: analysis.RealLogarithmAndExpSurjectivity; ToS: analysis.BishopFunctionAndWeierstrass; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: process.ProcessDerivative; ToS: process.ProcessIntegral; ToS: process.ProcessMCT; ToS: process.ProcessFubiniGeneral; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration; ToS: process.ProcessRiemannComplete
 - **E/R/R.** _Elements:_ конечные списки рациональных весов w : list Q для финитных функционалов; левые суммы Римана на равномерных сетках; значения функционалов на полиномиальных аппроксимантах Бернштейна B_n(f). _Roles:_ формальная первообразная fps_integ; финитные Element-функционалы (delta_0 и k-й коэффициент Тейлора) против role-limit функционалов аналитической оценки и определённого интеграла при x_0 <> 0; запись ProcessFunctional на пространстве BishopFun 0 1. _Rules:_ лемма аннулирования конечного весового списка на мономах высокого порядка X^N; количественная оценка квадратуры монома через остаток Тейлора первого порядка; липшицева устойчивость функционалов в равномерной норме \|Phi(f) - Phi(g)\| <= \|\|Phi\|\| \|\|f - g\|\|_inf. _P4:_ третья ступень лестницы реификации (число -> функция -> функционал) подчиняется тому же разрезу P4: функционал является Element тогда и только тогда, когда он сводится к конечному списку весов (в точке x_0 == 0), а при 0 < \|x_0\| < 1 вычисление и интеграл суть role-limit процессы, сходящиеся вдоль полиномиальных приближений за 0 аксиом (54/54 объявлений замкнуты по Print Assumptions).
 - **Classical counterpart.** Formal antiderivatives of power series, Riesz/Bishop bounded linear functionals on C([0, 1]) in the uniform norm, convergence of Bernstein quadratures, and termwise Riemann integration of uniformly convergent power series inside their disk of convergence (Bishop & Bridges, Constructive Analysis, Ch. 2.6 & Ch. 4) are classical functional and real analysis. NEW: 0-axiom formalization of the third rung (number -> function -> functional) of the reification ladder of Chapters 16.1 and 16.6, proving sharp iff criteria for the Level-3 Element/role-limit boundary on evaluation and integration functionals and bridging ProcessRiemannComplete.integral_process with FormalPowerSeries via fps_integ.
 - **Tags.** functional, formal antiderivative, termwise integration, Bernstein quadrature, finitization boundary, Part XVI, methods
