@@ -1,5 +1,5 @@
 (* DiscreteCircle.v — Tables: lattice points in a disc, length of a stepped boundary *)
-(* E/R/R: Elements = lattice points, Roles = inside/boundary, Rules = R-ball containment *)
+(* E/R/R (intended): Elements = lattice points, Roles = inside/boundary, Rules = R-ball containment; in the file: two tables by radius *)
 
 From Coq Require Import ZArith.
 

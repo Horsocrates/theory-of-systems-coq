@@ -1,6 +1,6 @@
 (** * ProcessSeries.v — Series as Process Construction
     Elements: partial sums S_n = a_0 + a_1 + ... + a_n
-    Roles:    Cauchy process of partial sums
+    Roles:    Cauchy process of partial sums (the sum is a role-limit)
     Rules:    geometric_series_cauchy, comparison_test from SeriesConvergence.v
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms
@@ -16,7 +16,7 @@
 (*                                                                            *)
 (*  E/R/R:                                                                    *)
 (*    Elements: partial sums S_n                                             *)
-(*    Roles:    Cauchy process of partial sums                               *)
+(*    Roles:    Cauchy process of partial sums (the sum is a role-limit)     *)
 (*    Rules:    geometric convergence, comparison test                       *)
 (*                                                                            *)
 (*  STATUS: 13 Qed, 0 Admitted                                               *)
