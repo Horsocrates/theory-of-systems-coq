@@ -18,8 +18,8 @@ Proof.
   - exact weinberg_physical. - exact mW_mZ_ratio. - exact rho_is_one.
   - exact plaquette_b1_M1. - exact deficit_flat. - exact five_sixteenths_cubed.
 Qed.
-(** FREE parameters: α_EM ≈ 1/137, κ ≈ 1/10, P3 base ≈ 1/3 *)
-Definition n_derived := 20%nat.      (* observables derived from A=exists *)
+(** FREE parameters: α_EM ≈ 1/137, κ ≈ 1/10, P3 base ≈ 1/3, coupling ratio r = 3/10 *)
+Definition n_derived := 20%nat.      (* set by definition; no statement uses it *)
 Definition n_free_tos := 4%nat.      (* free parameters in ToS *)
 Definition n_free_sm := 19%nat.      (* free parameters in SM *)
 Lemma reduction_factor : (Nat.div n_free_sm n_free_tos = 4)%nat.

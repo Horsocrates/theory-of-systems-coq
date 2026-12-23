@@ -4,8 +4,8 @@ From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
 Open Scope Q_scope.
 
-(** Lambda_QCD = mu * exp(-1/(2*beta_0*g^2)) *)
-(** beta_0(SU3) = 49/88 *)
+(** The exponent of Lambda = mu * exp(-1/(2*beta_0*x)) *)
+(** beta_0 = 49/88 = 21/(12*pi), pi = 22/7, goes with x = alpha_s; the file puts x = g^2 = 3/2 *)
 
 Definition beta_0_su3 : Q := 49 # 88.
 Definition g_squared_at_Z : Q := 3 # 2.
@@ -18,7 +18,7 @@ Proof. unfold lambda_qcd_exponent, beta_0_su3, g_squared_at_Z. field. Qed.
 
 (** exp(-88/147) = exp(-0.599) ~ 0.549 *)
 (** Literature: Lambda_QCD/sqrt(sigma) ~ 0.503 *)
-(** Our 0.55 vs 0.50: 10% off — reasonable! *)
+(** The first number is Lambda/mu, the second Lambda/sqrt(sigma): not the same ratio *)
 
 Lemma exponent_negative : lambda_qcd_exponent < 0.
 Proof. rewrite exponent_value. unfold Qlt; simpl; lia. Qed.
