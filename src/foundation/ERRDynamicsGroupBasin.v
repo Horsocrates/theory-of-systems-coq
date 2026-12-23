@@ -23,7 +23,7 @@
       every power of a reversible dynamics can be undone (f^n has a left inverse); an orbit may RETURN
       (finite — Element: flip) or NEVER return (infinite ℤ-orbit — role-limit: shift); halving from 1
       APPROACHES 0 (ERRDynamicsArrow) and takes the value 0 at no step; only a zero start gives 0.
-    Roles (L4): reversible / the iterate-inverse (the group); reaches / the basin (forward);
+    Roles (L4): reversible / the iterate-inverse (backward); reaches / the basin (forward);
       shift / flip / collapse / halve (the witness dynamics).
     Elements (L1+P4): stages (nat); states (bool / ℤ / ℚ); the operators.
     P4 diagnostic (could it be otherwise?):

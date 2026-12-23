@@ -2,7 +2,7 @@
 
 _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**97 files / 2218 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=2
+**97 files / 2228 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=2
 
 ---
 
@@ -1705,7 +1705,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Role assignment grounded in L4 (no orphans), the E/R/R category separation, deterministic role resolution, status functions, acyclic dependencies, and the unification: circular_dep_is_paradox with Russell/Liar exhibited as circular status dependencies; negb_no_fixpoint the seed.
 - **Role.** Core E/R/R well-formedness + paradox unification (vein E). Defines RoleAssignment/ERR_WellFormed. Imports Core_ERR.
-- **Counts.** Qed 40 / Admitted 0 / axioms 0
+- **Counts.** Qed 50 / Admitted 0 / axioms 0
 - **Imports.** ToS Core_ERR
 - **E/R/R.** _Elements:_ роли, их кандидаты, назначения; статусы; зависимости. _Roles:_ RoleAssignment grounded в L4; ERR_WellFormed; статус как роль. _Rules:_ resolve_role детерминирован; зависимости ацикличны; circular status ⟹ парадокс. _P4:_ роль обоснована L4 (нет сирот); парадокс = циркулярная Status-зависимость s=f(s); negb_no_fixpoint — семя; реификация самоотрицающей роли запрещена.
 - **Classical counterpart.** That self-referential paradoxes (Russell, Liar) are fixed points of a negation/self-application is the Tarski-Lawvere insight; NEW is only the in-repo unification: every paradox = a circular STATUS dependency (s = f(s)), blocked by L4-grounded acyclic role assignment, with negb_no_fixpoint the seed.

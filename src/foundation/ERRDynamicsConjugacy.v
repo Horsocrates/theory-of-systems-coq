@@ -24,8 +24,8 @@
       preservation lemmas; flip_not_conjugate_collapse (the separation).
     Elements (L1+P4): the states; the relabeling maps φ/ψ; the dynamics.
     P4 diagnostic (could it be otherwise?):
-      the relabeling is a CONTINGENT bijection; whether two dynamics are conjugate is DECIDED by their
-      invariants — flip and collapse CANNOT be relabeled into each other (collapse has a fixed point,
+      the relabeling is a CONTINGENT bijection; a differing invariant RULES OUT conjugacy (the converse
+      is not claimed) — flip and collapse CANNOT be relabeled into each other (collapse has a fixed point,
       flip has none).  So the relation is not trivial: not "everything is the same".
     Honesty wall:
       SET-conjugacy = a state-bijection intertwining the step (NOT topological — no continuity; and NOT

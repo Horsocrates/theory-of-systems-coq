@@ -183,7 +183,7 @@
     "title": "Roles: L4-grounded role assignment, ERR well-formedness, paradox = circular status dependency",
     "topic": "Role assignment grounded in L4 (no orphans), the E/R/R category separation, deterministic role resolution, status functions, acyclic dependencies, and the unification: circular_dep_is_paradox with Russell/Liar exhibited as circular status dependencies; negb_no_fixpoint the seed.",
     "role": "Core E/R/R well-formedness + paradox unification (vein E). Defines RoleAssignment/ERR_WellFormed. Imports Core_ERR.",
-    "qed": 40, "admitted": 0, "axioms": 0,
+    "qed": 50, "admitted": 0, "axioms": 0,
     "imports": ["ToS Core_ERR"],
     "err": {
       "elements": "роли, их кандидаты, назначения; статусы; зависимости.",

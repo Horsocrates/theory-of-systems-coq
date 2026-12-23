@@ -2,8 +2,8 @@
       ℚ-valued energy that never increases) bounds the observed energy from above; STRICT descent
       rules out spurious recurrence.
 
-    A Lyapunov function is the classical certificate of stability: a quantity that the dynamics never
-    increases.  Over our ordered field ℚ:
+    A Lyapunov function in this file is a quantity that the dynamics never increases; stability of a
+    state is not claimed (a constant V qualifies for any dynamics).  Over our ordered field ℚ:
 
       ★ Lyapunov f V — V does not increase under the step (V (f x) <= V x).  Then along the orbit V is
         MONOTONE non-increasing (lyapunov_nonincreasing) and BOUNDED by the start (lyapunov_bounded).
@@ -154,7 +154,7 @@ Qed.
 (*  CAPSTONE                                                               *)
 (* ===================================================================== *)
 
-(** ★★★ LYAPUNOV STABILITY:
+(** ★★★ LYAPUNOV ENERGY — descent, upper bound, no return:
       (descent)     a Lyapunov energy is monotone non-increasing along the orbit;
       (bounded)     it is bounded by its starting value;
       (regular)     the energy sequence is a RegularLimit — bounded above (Species I, H1);
@@ -188,7 +188,7 @@ Print Assumptions err_dynamics_lyapunov.
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
 (*  11 Qed, 0 Admitted, 0 axioms.                                            *)
-(*  Deepens thread ②: LYAPUNOV stability.  Lyapunov f V (energy non-increasing *)
+(*  Deepens thread ②: LYAPUNOV functions.  Lyapunov f V (energy non-increasing *)
 (*  under the step); lyapunov_step / _bounded / _nonincreasing (monotone        *)
 (*  descent + bound by start); lyapunov_regular (the energy sequence is a       *)
 (*  RegularLimit — Species I of H1, bounded above).  StrictLyapunov             *)

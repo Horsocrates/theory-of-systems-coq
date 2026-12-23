@@ -263,7 +263,7 @@ Proof.
 Qed.
 
 (* ============================================================== *)
-(*  ESCAPE RADIUS:  if |c|^2 > 4 then c escapes immediately       *)
+(*  STEP 1:  if |c|^2 > 4 then z_1 = c is outside the radius      *)
 (* ============================================================== *)
 
 (** Iter at step 1 equals c (since (0)^2 + c = c). *)
@@ -335,7 +335,7 @@ Theorem mandelbrot_facts :
   (* c = 1 is outside the radius at step 4 *)
   escaped (mandelbrot_iter c_pos1 4) /\
   mod_sq (mandelbrot_iter c_pos1 4) == 676 /\
-  (* Escape radius: |c|^2 > 4 means immediate escape *)
+  (* Step 1: |c|^2 > 4 puts z_1 = c outside the radius; a later return is not excluded *)
   (forall c, 4 < mod_sq c -> escaped (mandelbrot_iter c 1)) /\
   (* Boundary -2 marginal *)
   mod_sq (mandelbrot_iter c_neg2 3) == 4.

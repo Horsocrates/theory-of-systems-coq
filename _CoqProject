@@ -2317,3 +2317,14 @@ src/foundation/QuestionPriceHierarchyAndCantorBendixson.v
 src/numbertheory/ContinuedFractionTerminationAndLagrange.v
 src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v
 src/foundation/ERRRuleConsistency.v
+src/foundation/ERREnsembleEntrance.v
+src/foundation/ERRSharedStart.v
+src/foundation/ERRObservedMoves.v
+src/foundation/ERRRuleBounds.v
+src/foundation/ERRRelationTransport.v
+src/foundation/ERRScorePolicy.v
+src/foundation/ERRHalvingZero.v
+src/foundation/ERRChessMeasure.v
+src/foundation/ERRDynamicsTransfer.v
+src/foundation/MandelbrotOrbitBounds.v
+src/foundation/StageProcessTiming.v
