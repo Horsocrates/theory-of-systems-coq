@@ -43,7 +43,7 @@ Definition su2_character (j : nat) (beta : Q) (M : nat) : Q :=
   transfer_eigenvalue j beta M.
 
 (** Value at j=0 (the trivial representation), beta=1, M=0 *)
-Lemma su2_fundamental_char :
+Lemma transfer_eigenvalue_j0_value :
   su2_character 0%nat 1 0%nat == 7 # 8.
 Proof. unfold su2_character. vm_compute. reflexivity. Qed.
 
@@ -54,7 +54,7 @@ Proof. unfold su2_character. vm_compute. reflexivity. Qed.
 
 (** At beta=1, M=0 the spectral gap is the absolute difference of the two values *)
 (** gap = |t_0 - t_1|; traces and Wilson loops are not in the formula *)
-Lemma su2_gap_is_wilson_gap :
+Lemma spectral_gap_as_difference_1_1_0 :
   spectral_gap 1 1 0%nat == Qabs (su2_character 0%nat 1 0%nat -
                                     su2_character 1%nat 1 0%nat).
 Proof.
@@ -67,14 +67,14 @@ Lemma su2_gap_positive :
 Proof. vm_compute. reflexivity. Qed.
 
 (** Two 2x2 matrices that do not commute; their determinants are 0, so they are not in SU(2) *)
-Theorem su2_is_non_abelian :
+Theorem test_matrices_do_not_commute :
   (* 2x2 matrix multiplication is non-commutative *)
   (* Concrete: test_A, test_B from ProcessNonAbelianERR *)
   ~ rules_commute_2 test_A test_B.
 Proof. apply test_system_non_abelian. Qed.
 
 (** Connection theorem *)
-Theorem su2_is_non_abelian_err :
+Theorem spectral_gap_1_1_0_pos :
   (* The formula: the gap at J = 1, beta = 1, M = 0 is positive *)
   (* The intended reading: Rules with na_dim = 2 *)
   (* Characters as traces of 2x2 matrices are not defined here *)
@@ -97,7 +97,7 @@ Definition gauge_dim_u1 : nat := 1%nat.
 Definition gauge_dim_su2 : nat := 2%nat.
 Definition gauge_dim_su3 : nat := 3%nat.
 
-Lemma u1_is_abelian :
+Lemma gauge_dim_u1_is_1 :
   (* na_dim = 1: 1x1 matrices = scalars = commutative *)
   gauge_dim_u1 = 1%nat.
 Proof. reflexivity. Qed.
@@ -131,7 +131,7 @@ Lemma sm_dim_value : sm_dim = 6%nat.
 Proof. reflexivity. Qed.
 
 (** SM = block-diagonal matrix E/R/R *)
-Theorem sm_as_matrix_err :
+Theorem sm_dim_as_sum :
   (* The statement: sm_dim is the sum of the three given dimensions *)
   (* The intended reading: a block-diagonal matrix E/R/R *)
   (* with blocks of size 3, 2, 1 *)
@@ -141,7 +141,7 @@ Theorem sm_as_matrix_err :
   sm_dim = (gauge_dim_su3 + gauge_dim_su2 + gauge_dim_u1)%nat.
 Proof. reflexivity. Qed.
 
-Theorem phase_32_complete :
+Theorem dims_3_2_1_sum_6 :
   (* The formula is 3 + 2 + 1 = 6; the lines below are a reading, not a part of it *)
   (* 2x2 matrix algebra: Tr(AB) = Tr(BA), AB != BA *)
   (* Wilson loop: ordered product, Tr invariant under conjugation *)

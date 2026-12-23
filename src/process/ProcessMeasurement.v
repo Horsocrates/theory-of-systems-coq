@@ -33,7 +33,7 @@ Definition state_definite (qp : QuantumProcess) (n : nat) : Prop :=
   exists amplitudes : list Qi, qp n = amplitudes.
 
 (** At EVERY step the state is some list; the witness is qp n itself, L3 is not used *)
-Theorem l3_definite_states : forall qp n,
+Theorem state_equals_some_list : forall qp n,
   state_definite qp n.
 Proof.
   intros qp n. unfold state_definite. exists (qp n). reflexivity.
@@ -179,14 +179,14 @@ Theorem no_measurement_problem :
   (is_measurement_step measurement_process 0).
 Proof.
   split.
-  - apply l3_definite_states.
+  - apply state_equals_some_list.
   - apply measurement_process_is_measurement.
 Qed.
 
 (** A reading, not a theorem: the problem is tied to a continuous equation, *)
 (** and that equation presupposes completed infinity; under P4 evolution *)
-(** goes by steps. The statement below repeats l3_definite_states *)
-Theorem measurement_problem_is_p4_artifact :
+(** goes by steps. The statement below repeats state_equals_some_list *)
+Theorem state_equals_some_list_restated :
   (* The reading: *)
   (* "Schrodinger eq is continuous" (assumes completed infinity) *)
   (* P4 says: NO completed infinity *)
@@ -195,7 +195,7 @@ Theorem measurement_problem_is_p4_artifact :
   (* The formula: at each step the state is some list *)
   (forall qp n, state_definite qp n).
 Proof.
-  apply l3_definite_states.
+  apply state_equals_some_list.
 Qed.
 
 (* ================================================================== *)
@@ -214,7 +214,7 @@ Theorem step10_complete :
   (forall s, in_interval 0 1 (frequency_process s)).
 Proof.
   split; [| split].
-  - apply l3_definite_states.
+  - apply state_equals_some_list.
   - apply measurement_process_is_measurement.
   - apply frequency_process_in_interval.
 Qed.
@@ -240,13 +240,13 @@ Theorem quantum_from_logic :
   (forall s, in_interval 0 1 (frequency_process s)).
 Proof.
   split; [| split].
-  - apply l3_definite_states.
+  - apply state_equals_some_list.
   - apply measurement_process_is_measurement.
   - apply frequency_process_in_interval.
 Qed.
 
 (** Project status theorem *)
-Theorem theory_of_systems_step10 :
+Theorem measurement_three_facts_restated :
   (* 10 Steps, 48 Phases *)
   (* The statement joins three facts of this file: *)
   (*   at each step the state is some list of amplitudes, *)
@@ -258,7 +258,7 @@ Theorem theory_of_systems_step10 :
   (is_measurement_step measurement_process 0).
 Proof.
   split; [| split].
-  - apply l3_definite_states.
+  - apply state_equals_some_list.
   - apply frequency_process_in_interval.
   - apply measurement_process_is_measurement.
 Qed.

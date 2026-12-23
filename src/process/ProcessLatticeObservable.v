@@ -54,7 +54,7 @@ Definition creutz_ratio (x : Q) (order : nat) : Q :=
   neg_ln_taylor x order.
 
 (** ★ The Creutz ratio IS the string tension on our lattice *)
-Lemma creutz_is_sigma : forall x order,
+Lemma neg_ln_alias_eq_string_tension : forall x order,
   creutz_ratio x order == string_tension_gap x order.
 Proof. intros. unfold creutz_ratio, string_tension_gap. reflexivity. Qed.
 
@@ -244,7 +244,7 @@ Qed.
       Physical  σ(β=1, M=1, exact)   = ln(20/9) ≈ 0.799 → 1% off exact 0.807
       Physical  σ(β=2, M=2, exact)   = ln(27/19) ≈ 0.352 → 2% off exact 0.360
     Proved below: the first number is positive. Confinement remains a horizon. *)
-Theorem w8_resolved :
+Theorem string_tension_order1_pos :
   0 < string_tension 1 1.
 Proof. exact sigma_order_1_positive. Qed.
 
@@ -259,7 +259,7 @@ Proof.
   - exact phys_lt_char_b1.
 Qed.
 
-Theorem phase_38_complete :
+Theorem gap_ratio_289_336_pos :
   (* neg_ln_taylor: rational −ln(1−x) to any order *)
   (* string_tension: σa² = −ln(1 − gap/t₀), exact Q at each order *)
   (* Uses gap/t₀ = 289/336 at β=1 (since t₀ = 7/8 ≠ 1) *)

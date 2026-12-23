@@ -110,7 +110,7 @@ Theorem gauge_gravity_parallel :
 Proof. exact gravity_gap_val. Qed.
 
 (** ★ K* is the Planck scale of the lattice *)
-Theorem planck_scale_meaning :
+Theorem below_crossing_restated :
   (* Below crossing: gravity dominates *)
   forall beta kappa L K,
     0 <= crossing_process beta kappa L K ->
@@ -124,7 +124,7 @@ Proof. exact below_crossing_gravity. Qed.
 (** ★ Path A gave us: F⊣G adjunction (geometry ↔ gauge)
     Path B gives us: crossing process (gravity ↔ gauge)
     Connection: BOTH detect scale-dependent transitions *)
-Theorem path_A_B_connection :
+Theorem combined_gap_nonneg_all :
   (* Path A-B connection: combined gap always non-negative *)
   forall beta kappa ell, 0 <= combined_gap beta kappa ell.
 Proof. exact combined_gap_nonneg. Qed.
@@ -149,7 +149,7 @@ Proof.
 Qed.
 
 (** ★ Phase 15B statistics *)
-Theorem phase_15B_stats :
+Theorem deficit_angle_6_zero :
   (* Phase 15B concrete: deficit angle at valence 6 is flat *)
   deficit_angle 6 == 0.
 Proof. exact deficit_flat. Qed.

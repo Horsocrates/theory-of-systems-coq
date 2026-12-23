@@ -33,7 +33,7 @@ Proof.
   - exact (diag_eigenvalue_3 a b c).
 Qed.
 
-Theorem linalg_connected :
+Theorem id_3_trace_det :
   mat_trace_3 mat_id_3 == 3 /\
   mat_det_3 mat_id_3 == 1.
 Proof. split; [exact trace_id_3 | exact det_id_3]. Qed.

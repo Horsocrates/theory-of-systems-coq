@@ -86,13 +86,13 @@ Definition g7_summary :=
 
 (* === Full Synthesis === *)
 
-(* NOTE (Nov 2026): gauge_fully_connected is a doc-theorem of the same kind
+(* NOTE (Nov 2026): eighty_three_positive is a doc-theorem of the same kind
    as the deleted millennium_fully_connected: its formal content is only the
    literal (83 > 0)%nat, the claims are comments.  The real content of this
    file is g1_summary..g7_summary and gauge_mass_gap_chain.  Kept (statement
    untouched; Lia imported so that it compiles under Rocq 9) pending the
    author's decision to delete it as was done in ProcessMillenniumConnection.v. *)
-Theorem gauge_fully_connected :
+Theorem eighty_three_positive :
   (* The formula below is 83 > 0; the list is not proved by it: *)
   (* G1: rg_gap 1 > 0 and rg_gap 2 > 0 *)
   (* G2: four given numbers are positive *)

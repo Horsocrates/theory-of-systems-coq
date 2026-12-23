@@ -126,7 +126,7 @@ Proof. apply correction_dominates_K8. Qed.
 (** lambda_tree ~ 0.005, so delta_lambda ~ 0.935 *)
 (** 147/1936 * log_factor ~ 0.935 -> log_factor ~ 12.3 *)
 (** In our approximation: K ~ 40+ gives log_factor > 12 *)
-Lemma large_K_approaches :
+Lemma tree_level_below_observed :
   2 * lambda_physical < mH2_mZ2_observed.
 Proof.
   rewrite lambda_value. unfold mH2_mZ2_observed. vm_compute. reflexivity.
@@ -142,7 +142,7 @@ Qed.
     At K ~ 500: matches experimental value
     Under P4: m_H IS this process, not a fixed number *)
 
-Theorem higgs_mass_is_process :
+Theorem lambda_physical_is_positive :
   (* The statement is one inequality: lambda_physical > 0. *)
   (* The sequence itself is mH_mZ_process above; *)
   (* its growth and agreement with experiment are not stated. *)
@@ -164,11 +164,11 @@ Theorem phase_35_5_improvement :
 Proof.
   split.
   - apply correction_dominates_K8.
-  - apply large_K_approaches.
+  - apply tree_level_below_observed.
 Qed.
 
 (** What's still missing *)
-Theorem higgs_remaining :
+Theorem loop_dominates_K8_restated :
   (* Higher-order loops (bottom, gauge boson contributions) *)
   (* Resummation (large logs need RG improvement) *)
   (* Which K is physical? (= hierarchy problem: why is Planck/EW ~ 10^17?) *)

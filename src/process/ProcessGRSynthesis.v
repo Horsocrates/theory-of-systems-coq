@@ -14,7 +14,7 @@ Open Scope Q_scope.
 (**
    The formulas are taken ready-made; their derivation remains a horizon.
 
-   gr_complete joins, for M = 5:
+   gr_six_equalities joins, for M = 5:
    f = 1−2M/r at r = 15 is 1/3                     (exact Q)
    c_gw = c (speed ratio = 1)                      (both set to 1)
    Precession 6πM/r at r = 1000 is 33/350          (π ≈ 22/7)
@@ -25,7 +25,7 @@ Open Scope Q_scope.
    r = 1/36 and n_s = 287/288 are in other files
 *)
 
-Theorem gr_complete :
+Theorem gr_six_equalities :
   (* Time dilation *)
   time_dilation_factor 5 1 14 == 1 # 3 /\
   (* GW speed *)

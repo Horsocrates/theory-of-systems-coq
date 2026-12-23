@@ -135,7 +135,7 @@ Lemma chern_trivial : chern_number 0 == 0.
 Proof. unfold chern_number. field. unfold pi_approx. lra. Qed.
 
 (** Single instanton: flux = pi -> Chern = 1/2 *)
-Lemma chern_one_instanton : chern_number pi_approx == 1 # 2.
+Lemma chern_number_at_pi : chern_number pi_approx == 1 # 2.
 Proof. unfold chern_number, pi_approx. field. Qed.
 
 (** Two instantons: flux = 2*pi -> Chern = 1 *)
@@ -152,19 +152,19 @@ Proof. unfold chern_number, pi_approx. field. Qed.
 (** chi = beta_0 - beta_1 + beta_2 *)
 
 (** S^2: beta_0=1, beta_1=0, beta_2=1 -> chi=2 *)
-Lemma betti_sphere : (1 - 0 + 1)%Z = 2%Z.
+Lemma euler_sum_sphere : (1 - 0 + 1)%Z = 2%Z.
 Proof. reflexivity. Qed.
 
 (** T^2: beta_0=1, beta_1=2, beta_2=1 -> chi=0 *)
-Lemma betti_torus : (1 - 2 + 1)%Z = 0%Z.
+Lemma euler_sum_torus : (1 - 2 + 1)%Z = 0%Z.
 Proof. reflexivity. Qed.
 
 (** Klein bottle: beta_0=1, beta_1=1, beta_2=0 -> chi=0 *)
-Lemma betti_klein : (1 - 1 + 0)%Z = 0%Z.
+Lemma euler_sum_klein : (1 - 1 + 0)%Z = 0%Z.
 Proof. reflexivity. Qed.
 
 (** RP^2: beta_0=1, beta_1=0, beta_2=0 -> chi=1 *)
-Lemma betti_rp2 : (1 - 0 + 0)%Z = 1%Z.
+Lemma euler_sum_rp2 : (1 - 0 + 0)%Z = 1%Z.
 Proof. reflexivity. Qed.
 
 (** genus g surface: chi = 2-2g *)

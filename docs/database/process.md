@@ -4693,7 +4693,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `rg_pos` | Theorem | 0<u<8 ⟹ 0<rg_step u: поток сохраняет положительность (делегирует rg_step_positive) |
 | `rg_below_fp` | Theorem | 0<u<4 ⟹ u<rg_step u: ниже 4 связь растёт (делегирует rg_increases_below_4) |
 | `rg_above_fp` | Theorem | u>4 ⟹ rg_step u<u: выше 4 связь убывает (делегирует rg_decreases_above_4) |
-| `af_and_confinement` | Theorem | rg_step 0==0 ∧ rg_step 4==4: асимптотическая свобода (UV) и конфайнмент (IR) вместе |
+| `rg_step_fixes_0_and_4` | Theorem | rg_step 0==0 ∧ rg_step 4==4: асимптотическая свобода (UV) и конфайнмент (IR) вместе |
 | `finite_rg_summary` | Theorem | сводка: квадратичное значение + орбитальный шаг + обе неподвижные точки в одной конъюнкции |
 | `finite_rg_count` | Definition | числовая метка := 18%nat (заявленный размер файла; фактически 13 Qed) |
 
@@ -4701,7 +4701,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **`rg_values`** - Капля P4-новизны файла: отображение РГ β↦4β/(1+β) вычислено ТОЧНО над Q на четырёх входах (1↦2, 3/2↦12/5, 4↦16/5, 100↦400/101) — никакого расходящегося интеграла, только рациональная дробь. Это Element-сторона потока: масштабное преобразование как конкретное вычислимое отображение Q→Q. Честно: значения тривиальны (подстановка), а сами факты делегированы в gauge.ExactRGProcess; ценность — постановка РГ как точечного рационального отображения, а не пертурбативного ряда. _(exact-Q, rg-map, no-divergence, P4)_
 - **`coupling_step_2`** - Орбита как процесс nat→Q, развёрнутая явно: coupling_at_step 1 2 == 175/64 доказывается прямым unfold rg_iterate/rg_step и Qeq;simpl;lia. Вместе с coupling_step_0/1 и coupling_increases даёт три точки траектории 1.000→1.750→2.734, монотонно приближающейся к неподвижной точке 4. Иллюстрирует тезис: РГ-поток = детерминированная итерация сжатия над Q (потенциальная развёртка), а не завершённый предел. _(orbit, process-sequence, monotone, fixed-point-approach)_
-- **`af_and_confinement`** - Сводит два качественно противоположных физических режима к двум неподвижным точкам ОДНОГО рационального отображения: rg_step 0==0 (УФ, асимптотическая свобода) и rg_step 4==4 (ИК, конфайнмент). Это re-framing, не теорема: оба факта делегированы (rg_step_zero, rg_fixed_point_4); новое — их совместная подача как двух концов потока. Континуум-предел между ними (само утверждение о сходимости к 4) здесь НЕ строится — это role-limit, отнесённый к импортированным Banach-результатам. _(asymptotic-freedom, confinement, fixed-points, re-framing)_
+- **`rg_step_fixes_0_and_4`** - Сводит два качественно противоположных физических режима к двум неподвижным точкам ОДНОГО рационального отображения: rg_step 0==0 (УФ, асимптотическая свобода) и rg_step 4==4 (ИК, конфайнмент). Это re-framing, не теорема: оба факта делегированы (rg_step_zero, rg_fixed_point_4); новое — их совместная подача как двух концов потока. Континуум-предел между ними (само утверждение о сходимости к 4) здесь НЕ строится — это role-limit, отнесённый к импортированным Banach-результатам. _(asymptotic-freedom, confinement, fixed-points, re-framing)_
 
 **Uniqueness - score 3 (new-framing).** РГ переосмыслена как сжатие на Q-последовательностях с ТОЧНЫМИ рациональными значениями орбиты (1→7/4→175/64) и именованными неподвижными точками 0/4 — без расходимостей, вычитаний и функционального интеграла (P4-форма ренормализации).
 > _Caveat:_ Вся РГ-теория (контракция, Banach-сходимость, асимптотическая свобода, конфайнмент, рост β) классична И делегирована импортам gauge.* — этот файл лишь специализирует их в таблицы точных значений. Континуум-предел потока не доказан здесь (role-limit). DRIFT: метка finite_rg_count := 18, фактически 13 Qed.
@@ -5043,7 +5043,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | name | kind | role |
 |---|---|---|
 | `diag_preserves_L2` | Lemma | ★ диагональный оператор с \|eigenvals\|≤Be сохраняет L²: in_L2 (eigenvals·f) (Be²·Bf) (длинная индукция + Коши-оценки) |
-| `op_zero_on_L2_zero` | Lemma | любой оператор на L2_zero == оператор на (fun _=>0) (reflexivity) |
+| `op_L2_zero_unfold` | Lemma | любой оператор на L2_zero == оператор на (fun _=>0) (reflexivity) |
 | `diag_on_zero` | Lemma | диагональный оператор на L2_zero == 0 |
 | `diag_eigenvalue_is_process` | Lemma | при k<n eigenvalue_process диагонали == eigenvals k (делегирует diag_eigenvalue) |
 | `diag_gap_positive` | Lemma | разделённые eigenvals 0≠1 ⟹ существует δ>0, ограничивающая spectral_gap_process снизу |
@@ -5137,7 +5137,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Role.** Капстоун-фасад gauge↔process. Импортирует семь Process*Connection файлов (RGRigor, ContinuumGap, Millennium, OS123, GlobalGap, ExactSpectrum, SU2Detail). Сам ничего нового не доказывает по существу; служит единой точкой входа ('83+ модулей доступны из process/').
 - **Counts.** Qed 2 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia; ToS: process.ProcessCore; ToS: process.ProcessRGRigorConnection; ToS: process.ProcessContinuumGapConnection; ToS: process.ProcessMillenniumConnection; ToS: process.ProcessOS123Connection; ToS: process.ProcessGlobalGapConnection; ToS: process.ProcessExactSpectrumConnection; ToS: process.ProcessSU2DetailConnection
-- **E/R/R.** _Elements:_ семь connection-сводок g1_summary..g7_summary (каждая = переэкспорт *_complete из своего файла); конкретные rg_gap 1/2 и su2_mass_gap β. _Roles:_ каждая gK_summary — роль-указатель на отдельный кластер доказательств; gauge_fully_connected — роль-'печать связности'; gauge_mass_gap_chain — роль-агрегатор положительности щели. _Rules:_ связность = одновременная доступность всех семи сводок из одного файла; цепочка щели = конъюнкция rg_gap_positive_1/2 и su2_mass_gap_positive для всех β∈(0,8). _P4:_ финитный фасад: единый файл агрегирует конечный список уже-доказанных кластеров; 'связность' выражена счётной заглушкой (83>0), а не самой структурой — Element-сторона (перечисление), не содержательная теорема.
+- **E/R/R.** _Elements:_ семь connection-сводок g1_summary..g7_summary (каждая = переэкспорт *_complete из своего файла); конкретные rg_gap 1/2 и su2_mass_gap β. _Roles:_ каждая gK_summary — роль-указатель на отдельный кластер доказательств; eighty_three_positive — роль-'печать связности'; gauge_mass_gap_chain — роль-агрегатор положительности щели. _Rules:_ связность = одновременная доступность всех семи сводок из одного файла; цепочка щели = конъюнкция rg_gap_positive_1/2 и su2_mass_gap_positive для всех β∈(0,8). _P4:_ финитный фасад: единый файл агрегирует конечный список уже-доказанных кластеров; 'связность' выражена счётной заглушкой (83>0), а не самой структурой — Element-сторона (перечисление), не содержательная теорема.
 - **Classical counterpart.** Нет классического математического аналога самого файла — это инфраструктурный фасад (re-export hub) над решёточной калибровочной теорией и реконструкцией Остервальдера-Шрадера. Содержательные результаты, на которые он указывает (Banach fixed point для RG, OS-аксиомы, положительность щели), живут в импортируемых файлах, а не здесь.
 - **Tags.** infrastructure, facade, re-export, gauge, mass-gap, over-branding, honesty-flag
 - **Notes.** 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `g8_theorem_count := 10` убрано — число не равнялось числу доказанных утверждений файла (2); на его месте комментарий.
@@ -5153,17 +5153,17 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `g5_summary` | Definition | переэкспорт tensor_gap_number_positive (щель >0 для всех β) |
 | `g6_summary` | Definition | переэкспорт t3_gap_value_positive (точные собственные значения при K=8) |
 | `g7_summary` | Definition | переэкспорт su2_detail_complete (кватернионы, характеры, поправки) |
-| `gauge_fully_connected` | Theorem | ★ скрепляющая 'печать': (83>0)%nat доказана lia (заглушка-маркер связности 83+ модулей) |
+| `eighty_three_positive` | Theorem | ★ скрепляющая 'печать': (83>0)%nat доказана lia (заглушка-маркер связности 83+ модулей) |
 | `gauge_mass_gap_chain` | Theorem | ★ реальная конъюнкция: 0<rg_gap 1, 0<rg_gap 2, и ∀β∈(0,8) 0<su2_mass_gap β |
 | `total_gauge_connection_count` | Definition | счётчик-метка := 210 (не теорема) |
 
 **Key lemmas (deep):**
 
 - **`gauge_mass_gap_chain`** - Единственная содержательная теорема файла: конъюнкция трёх уже-доказанных фактов положительности щели — rg_gap_positive_1, rg_gap_positive_2 и su2_mass_gap_positive (последний КВАНТИФИЦИРОВАН по всем β∈(0,8)). Реальный квантор по β делает её сильнее простой проверки точек; но всё содержание заимствовано из LatticeRG и SU2TransferMatrix — здесь только агрегация (exact ...). _(mass-gap, aggregation, quantified)_
-- **`gauge_fully_connected`** - ОБРАЗЕЦ ОВЕРБРЕНДИНГА: формулировка-комментарий заявляет 'complete 5-level YM argument', 'all 9 proof gaps closed', '~2000+ gauge Qed', а доказанное утверждение — (83 > 0)%nat, закрытое lia. Это маркер-заглушка, не математический факт о Янг-Миллсе. Честный читатель должен понимать: связность реальна (импорты компилируются), но ТЕОРЕМА здесь не несёт содержания Millennium. _(over-branding, placeholder, millennium, honesty-flag)_
+- **`eighty_three_positive`** - ОБРАЗЕЦ ОВЕРБРЕНДИНГА: формулировка-комментарий заявляет 'complete 5-level YM argument', 'all 9 proof gaps closed', '~2000+ gauge Qed', а доказанное утверждение — (83 > 0)%nat, закрытое lia. Это маркер-заглушка, не математический факт о Янг-Миллсе. Честный читатель должен понимать: связность реальна (импорты компилируются), но ТЕОРЕМА здесь не несёт содержания Millennium. _(over-branding, placeholder, millennium, honesty-flag)_
 
 **Uniqueness - score 0 (infrastructure).** Сводный фасад: единая точка входа, переэкспортирующая семь gauge-кластеров и агрегирующая положительность щели в одну конъюнкцию.
-> _Caveat:_ 0 нового содержания. gauge_fully_connected = (83>0) по lia — заглушка, а не теорема Янг-Миллса; комментарии ('Millennium fully connected', 'all 9 gaps closed', '2000+ Qed') ОВЕРБРЕНДЯТ — флаг честности. g8_theorem_count/total_gauge_connection_count — декоративные счётчики, не доказательства.
+> _Caveat:_ 0 нового содержания. eighty_three_positive = (83>0) по lia — заглушка, а не теорема Янг-Миллса; комментарии ('Millennium fully connected', 'all 9 gaps closed', '2000+ Qed') ОВЕРБРЕНДЯТ — флаг честности. g8_theorem_count/total_gauge_connection_count — декоративные счётчики, не доказательства.
 
 ---
 
@@ -5187,7 +5187,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `mixing_from_10` | Theorem | r_derived == 3/10 (exact r_derived_value) |
 | `weinberg_from_10` | Theorem | sin2_weinberg r_derived == 3/13 (exact weinberg_from_derived_r) |
 | `mass_ratio_from_10` | Theorem | 1 − sin²θ == 10/13 = m_W²/m_Z² (rewrite + lra) |
-| `planck_unification` | Theorem | ★ κ(0)==1/10 ∧ gut_coupling==1 (гравитация и калибровка одного порядка на Планке) |
+| `kappa0_and_gut_coupling_values` | Theorem | ★ κ(0)==1/10 ∧ gut_coupling==1 (гравитация и калибровка одного порядка на Планке) |
 | `planck_ratio` | Lemma | g²/κ(0) == 10 на Планке (field) — '10, не 10³⁸' |
 | `free_params_before` | Definition | число свободных параметров ДО := 4 (κ,r,α_EM,Λ) |
 | `free_params_after` | Definition | число свободных параметров ПОСЛЕ := 1 (только α_EM) |
@@ -5393,12 +5393,12 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `geom_gauge_has_elements` | Lemma | у системы Geom-Gauge есть Элементы (свидетель empty_geom 0) |
 | `geom_gauge_has_roles` | Lemma | есть две различимые роли-конфигурации (gc с 0 и !=0 вершинами) |
 | `geom_gauge_has_rules` | Lemma | законы функтора держатся (F сохраняет тождество) |
-| `geom_gauge_err_complete` | Lemma | E/R/R-полнота: все три компонента существуют |
+| `geom_gauge_inhabited_F_id` | Lemma | E/R/R-полнота: все три компонента существуют |
 | `F_preserves_level` | Lemma | F переносит geom_at_level n -> gauge_at_level n |
 | `G_preserves_level` | Lemma | G переносит gauge_at_level n -> geom_at_level n |
 | `both_functors_preserve_level` | Lemma | оба функтора сохраняют уровень (конъюнкция) |
 | `geom_gauge_information_loss` | Lemma | ★ оба круговых обхода теряют информацию (линки->1, длины->1/2) |
-| `complementarity_visible` | Lemma | ★ eff(1)=1/2 и F∘G теряет линки — комплементарные неполные виды |
+| `round_trip_values` | Lemma | ★ eff(1)=1/2 и F∘G теряет линки — комплементарные неполные виды |
 | `phase_13a_complete` | Theorem | ★ КАПСТОУН 13A: категории+функторы+E/R/R+потеря информации в одной теореме |
 
 **Key lemmas (deep):**
@@ -6091,18 +6091,18 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `phase_space_0` | Lemma | phase_space_factor 0 = 1 |
 | `phase_space_1` | Lemma | phase_space_factor 1 = 1/2 |
 | `phase_space_decreases` | Lemma | 1/2 < 1: вес моды убывает с K |
-| `graviton_scattering_finite` | Theorem | ★ σ(плоское)=0 ∧ фазовый объём убывает — «σ конечно» (на деле — нулевой+монотонность) |
-| `cross_section_is_Q` | Lemma | тривиальная рефлексивность σ == σ (σ есть Q при любых K) |
-| `first_finite_qg_scattering` | Theorem | ★ σ(плоское)=0 ∧ phase_space_factor 0 = 1 (over-branded «первое конечное КГ-сечение») |
+| `cross_section_flat_and_factor_drop` | Theorem | ★ σ(плоское)=0 ∧ фазовый объём убывает — «σ конечно» (на деле — нулевой+монотонность) |
+| `cross_section_refl` | Lemma | тривиальная рефлексивность σ == σ (σ есть Q при любых K) |
+| `cross_section_flat_and_factor_one` | Theorem | ★ σ(плоское)=0 ∧ phase_space_factor 0 = 1 (over-branded «первое конечное КГ-сечение») |
 | `graviton_scattering_count` | Definition | декоративный счётчик := 12 (НЕ совпадает с фактическими 11 Qed) |
 
 **Key lemmas (deep):**
 
-- **`graviton_scattering_finite`** - Заявленный флагман файла («σ ВСЕГДА конечно, в отличие от UV-катастрофы СМ»), но фактически доказывает лишь (a) σ=0 в ПЛОСКОМ пространстве (deficit=0 ⟹ всё зануляется тривиально) и (b) 1/2<1. Реальный физический контент — конструкция σ как рационального произведения конечной фазовой суммы 1/(K+1) вместо расходящегося интеграла; это переформулировка-наблюдение, не вычисленное сечение в искривлённой точке. Само-признание файла: «Even if the VALUE is wrong (lattice artifact), the FINITENESS IS the result». _(graviton, cross-section, finite, over-branded, flat-trivial)_
+- **`cross_section_flat_and_factor_drop`** - Заявленный флагман файла («σ ВСЕГДА конечно, в отличие от UV-катастрофы СМ»), но фактически доказывает лишь (a) σ=0 в ПЛОСКОМ пространстве (deficit=0 ⟹ всё зануляется тривиально) и (b) 1/2<1. Реальный физический контент — конструкция σ как рационального произведения конечной фазовой суммы 1/(K+1) вместо расходящегося интеграла; это переформулировка-наблюдение, не вычисленное сечение в искривлённой точке. Само-признание файла: «Even if the VALUE is wrong (lattice artifact), the FINITENESS IS the result». _(graviton, cross-section, finite, over-branded, flat-trivial)_
 - **`phase_space_factor`** - Единственный нетривиальный ингредиент: фазовый объём = 1/(K+1) — конечная per-mode сумма по решётке, а не ∫dΩ. ИМЕННО это несёт «конечность»: дискретная решётка ⟹ конечное число мод ⟹ Element-сторона границы финитизации. Классически = регуляризация обрезанием; здесь обрезание встроено в онтологию (P4), а не наложено. _(phase-space, finite-modes, P4, regularization)_
 
 **Uniqueness - score 2 (methods).** Рациональная схема σ(g+g→g+g) на конечной Regge-решётке, где фазовый объём = конечная сумма 1/(K+1) вместо расходящегося интеграла — конечность КГ-рассеяния как следствие финитной онтологии (P4).
-> _Caveat:_ Over-branded: имена «FIRST FINITE GRAVITON SCATTERING CROSS-SECTION EVER» / first_finite_qg_scattering НЕ подкреплены — доказан только тривиальный плоский случай σ=0 и монотонность 1/2<1. Никакого сечения в искривлённой точке не вычислено; значение само признано возможным артефактом решётки. Классика: пертурбативная КГ + Regge deficit. Дрейф: graviton_scattering_count:=12 при фактических 11 Qed.
+> _Caveat:_ Over-branded: имена «FIRST FINITE GRAVITON SCATTERING CROSS-SECTION EVER» / cross_section_flat_and_factor_one НЕ подкреплены — доказан только тривиальный плоский случай σ=0 и монотонность 1/2<1. Никакого сечения в искривлённой точке не вычислено; значение само признано возможным артефактом решётки. Классика: пертурбативная КГ + Regge deficit. Дрейф: graviton_scattering_count:=12 при фактических 11 Qed.
 
 ---
 
@@ -6490,7 +6490,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Complete GR summary: one theorem bundling 6 observables (dilation, GW speed, precession, deflection, deficit, Friedmann)**
 
-- **Topic.** A single capstone theorem gr_complete chaining six GR results — time dilation f=1−2M/r (=1/3), GW speed ratio 1, Mercury precession 6πM/r (=33/350), light deflection 4M/r (=1/50), flat Regge deficit 0, and the Friedmann relation 8π·ρ0(H)/3 = H² with π≈22/7 — each discharged by `exact` from a provider file, plus an explicit honest-limitations comment.
+- **Topic.** A single capstone theorem gr_six_equalities chaining six GR results — time dilation f=1−2M/r (=1/3), GW speed ratio 1, Mercury precession 6πM/r (=33/350), light deflection 4M/r (=1/50), flat Regge deficit 0, and the Friedmann relation 8π·ρ0(H)/3 = H² with π≈22/7 — each discharged by `exact` from a provider file, plus an explicit honest-limitations comment.
 - **Role.** Top-of-cluster narrative summary ('GR FROM THEORY OF SYSTEMS', the chain A=∃→P3→metric→Regge→Einstein). Imports ProcessCore plus six providers (ProcessGravRedshift, ProcessGWSpeed, ProcessPrecession, ProcessLightDeflection, ProcessFriedmann, ProcessRegge). One Qed, no new lemma; terminal exposition node.
 - **Counts.** Qed 1 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; ToS: process.ProcessCore; process.ProcessGravRedshift; process.ProcessGWSpeed; process.ProcessPrecession; process.ProcessLightDeflection; process.ProcessFriedmann; process.ProcessRegge
@@ -6502,12 +6502,12 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 | name | kind | role |
 |---|---|---|
-| `gr_complete` | Theorem | ★ синтез: 6 конъюнктов — дилатация 1/3; gw_em_ratio=1; прецессия 33/350; отклонение света 1/50; deficit=0; Фридман 8π·ρ0/3=H² |
+| `gr_six_equalities` | Theorem | ★ синтез: 6 конъюнктов — дилатация 1/3; gw_em_ratio=1; прецессия 33/350; отклонение света 1/50; deficit=0; Фридман 8π·ρ0/3=H² |
 | `gr_synthesis_count` | Definition | счётчик-метка := 1 (число теорем-синтезов) |
 
 **Key lemmas (deep):**
 
-- **`gr_complete`** - Единственная теорема и капстоун всей process/ GR-цепочки: шесть наблюдаемых GR в одной конъюнкции, каждая разряжена одним `exact` (dilation_at_15, gw_equals_em, precession_at_1000, deflection_at_1000, deficit_flat, friedmann_consistent). Содержательно ноль нового — сводка. Отличается от ProcessGRObservables набором величин: добавляет прецессию Меркурия 6πM/r и отклонение света 4M/r (формулы Эйнштейна/Эддингтона) и Фридмана. Ценен честной шапкой LIMITATIONS: κ=1/10 нефизично (физ. ≈10⁻³⁸), сильное поле r/M≈3-20, континуальный предел не формализован, π≈22/7 (0.04% ошибки) — это образец non-overclaim. _(synthesis, capstone, ledger, honest-limitations)_
+- **`gr_six_equalities`** - Единственная теорема и капстоун всей process/ GR-цепочки: шесть наблюдаемых GR в одной конъюнкции, каждая разряжена одним `exact` (dilation_at_15, gw_equals_em, precession_at_1000, deflection_at_1000, deficit_flat, friedmann_consistent). Содержательно ноль нового — сводка. Отличается от ProcessGRObservables набором величин: добавляет прецессию Меркурия 6πM/r и отклонение света 4M/r (формулы Эйнштейна/Эддингтона) и Фридмана. Ценен честной шапкой LIMITATIONS: κ=1/10 нефизично (физ. ≈10⁻³⁸), сильное поле r/M≈3-20, континуальный предел не формализован, π≈22/7 (0.04% ошибки) — это образец non-overclaim. _(synthesis, capstone, ledger, honest-limitations)_
 
 **Uniqueness - score 1 (exposition).** Единая машинно-проверенная сводка вывода GR из ToS: шесть наблюдаемых (дилатация, скорость ГВ, прецессия, отклонение света, deficit, Фридман) в одной теореме с явной цепочкой A=∃→P3→метрика→Регге→Эйнштейн.
 > _Caveat:_ Чистая агрегация: 1 теорема, каждый конъюнкт = `exact` импортированной леммы; все формулы классические (Шварцшильд/FRW/Эддингтон). НЕ оверклейм — файл сам перечисляет ограничения (κ=1/10 нефизично, сильное поле, континуальный предел не формализован, π≈22/7). Ценность чисто экспозиционная/нарративная.
@@ -6867,7 +6867,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные разрешения K (0,8,16,...), рациональные lambda_corrected(K) и наблюдаемое 1883/1000 (L1+P4). _Roles:_ lambda_corrected = роль-связь (древесная + петлевая); mH2 = роль-предсказание массы; delta_lambda(top loop) = роль-поправка; mH_mZ_process = роль-процесс по K. _Rules:_ L5: m_H^2 = 2*lambda_corrected K (m_Z^2=1); lambda_corrected = lambda_tree + delta_lambda; для K>=2 поправка положительна и >древесной; при K=8 петля доминирует. _P4:_ масса Хиггса = процесс по решёточному разрешению K, а не фиксированное число (P4): на каждом K — Q-значение, растущее с top-петлёй; совпадение с экспериментом при K~500 — выбор 'правильного' K (Планк/EW отношение), сам предел — роль-предел.
 - **Classical counterpart.** The tree-level Higgs mass relation m_H^2 = 2*lambda*v^2 and the leading top-quark loop correction to the quartic (delta_lambda ~ (m_t^4/v^4)*log) are standard EW / effective-potential physics, including the well-known fine-tuning / hierarchy sensitivity. NEW only as a Q-valued 'mass-as-process in lattice resolution K' framing; the agreement is a fitted log_factor(K).
 - **Tags.** higgs-mass, fermion-loop, top-quark, fit-vs-derived, process, fine-tuning, EW
-- **Notes.** Header 'STATUS: 14 Qed' matches actual 14 Qed. 0 Admitted, 0 own-axioms. Self-honest about gaps (higgs_remaining); the data-match is an inequality + a hand-cited K~500, so flagged as fit not derivation rather than over-branded.
+- **Notes.** Header 'STATUS: 14 Qed' matches actual 14 Qed. 0 Admitted, 0 own-axioms. Self-honest about gaps (loop_dominates_K8_restated); the data-match is an inequality + a hand-cited K~500, so flagged as fit not derivation rather than over-branded.
 
 **Lemmas (18):**
 
@@ -6887,15 +6887,15 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `K8_improves` | Lemma | при K=8 поправка уже помогает (>древесной) |
 | `correction_ratio_K8` | Lemma | отношение при K=8 = 2*(lambda_physical+delta_lambda 8) |
 | `loop_dominates_at_K8` | Lemma | при K=8 петля доминирует: lambda_physical < delta_lambda 8 |
-| `large_K_approaches` | Lemma | 2*lambda_physical < наблюдаемое 1883/1000 (vm_compute) |
-| `higgs_mass_is_process` | Theorem | ★ масса Хиггса = процесс по K (ядро: 0<lambda_physical) |
+| `tree_level_below_observed` | Lemma | 2*lambda_physical < наблюдаемое 1883/1000 (vm_compute) |
+| `lambda_physical_is_positive` | Theorem | ★ масса Хиггса = процесс по K (ядро: 0<lambda_physical) |
 | `phase_35_5_improvement` | Theorem | что улучшено: петля доминирует при K=8 и 2*lambda<наблюдаемое |
-| `higgs_remaining` | Theorem | что осталось (старшие петли, ресуммирование, почему K~500): lambda<delta 8 |
+| `loop_dominates_K8_restated` | Theorem | что осталось (старшие петли, ресуммирование, почему K~500): lambda<delta 8 |
 
 **Key lemmas (deep):**
 
 - **`phase_35_5_improvement`** - Сводка прогресса: top-петля delta_lambda(8) уже превосходит древесную lambda_physical, и 2*lambda_physical<1.883 (наблюдаемое). Честно по части МОНОТОННОСТИ/доминирования петли (доказано неравенствами), но согласие с экспериментом достигается лишь как 'дотягивание снизу': доказано неравенство 2*lambda_physical < observed, а не воспроизведение значения; 'matches at K~500' остаётся в комментариях, а K~500 = подгоночный параметр. Содержание (top-loop поправка к квартике) классично. _(loop-correction, fit, inequality-only)_
-- **`higgs_remaining`** - Образцовая честность файла: явно перечисляет пробелы — старшие петли (bottom, калибровочные бозоны), RG-ресуммирование больших логов, и 'почему K~500?' = сама проблема иерархии, плюс delta_lambda>>lambda_tree = тонкая подстройка. Это уравновешивает оверклейм-риск: файл сам признаёт, что точное число не выведено, а лишь ограничено снизу. _(honest-gaps, fine-tuning, open)_
+- **`loop_dominates_K8_restated`** - Образцовая честность файла: явно перечисляет пробелы — старшие петли (bottom, калибровочные бозоны), RG-ресуммирование больших логов, и 'почему K~500?' = сама проблема иерархии, плюс delta_lambda>>lambda_tree = тонкая подстройка. Это уравновешивает оверклейм-риск: файл сам признаёт, что точное число не выведено, а лишь ограничено снизу. _(honest-gaps, fine-tuning, open)_
 
 **Uniqueness - score 2 (methods).** Масса Хиггса как Q-процесс по решёточному разрешению K: m_H^2=2*lambda_corrected(K), доказаны положительность, превышение древесного уровня и доминирование top-петли при K=8; согласие с наблюдаемым 1.883 — как нижняя оценка.
 > _Caveat:_ Содержание классично (m_H^2=2*lambda*v^2 + top-петлевая поправка к квартике). Согласие = ПОДГОНКА log_factor/K (K~500 — свободный параметр, лишь в комментариях); доказано неравенство 2*lambda<observed, не воспроизведение значения. Файл честно перечисляет пробелы (старшие петли, RG, тонкая подстройка).
@@ -7171,11 +7171,11 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Group homomorphisms between process groups; kernel/image/Cayley/quotient as level-finite processes**
 
-- **Topic.** Defines maps f:Z->Z between process groups level-wise (bounded_hom: level n -> level (g n)), then casts kernel, image, the Cayley left-regular embedding, and the quotient Z/mZ each as a process that is FINITE at every level.
+- **Topic.** Defines maps f:Z->Z between process groups level-wise (level_bounded_map: level n -> level (g n)), then casts kernel, image, the Cayley left-regular embedding, and the quotient Z/mZ each as a process that is FINITE at every level.
 - **Role.** Depends on process.ProcessCore + ProcessArithmetic + ProcessGroup (uses Z_level, Z_inv_level, Z_id_level, Z_level_increasing). A leaf application file in the process-algebra strand; not reused by other catalogued process files.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa Classical; process.ProcessCore; process.ProcessArithmetic; process.ProcessGroup
-- **E/R/R.** _Elements:_ целые z на уровне n (Z_level n z, конечная оболочка \|z\|<=n); значения f z; элементы ядра/образа на уровне. _Roles:_ process_hom / bounded_hom — отображение групп как процесс конечных карт {f_n}; ядро, образ, Cayley-вложение, фактор Z/mZ — все РОЛИ процессов. _Rules:_ совместимость с уровнями (Z_level n z -> Z_level (g n) (f z)); аддитивность f(a+b)=f a+f b; ядро/образ монотонно растут с уровнем; фактор = z mod m ограничен m классами. _P4:_ Каждая алгебраическая конструкция (ядро, образ, Cayley S_{2n+1}, фактор) КОНЕЧНА на каждом уровне — нет завершённой бесконечной группы; группа = процесс уровней, поэтому Cayley/фактор тривиализируются (P4: актуальна только конечная оболочка).
+- **E/R/R.** _Elements:_ целые z на уровне n (Z_level n z, конечная оболочка \|z\|<=n); значения f z; элементы ядра/образа на уровне. _Roles:_ maps_into_some_level / level_bounded_map — отображение групп как процесс конечных карт {f_n}; ядро, образ, Cayley-вложение, фактор Z/mZ — все РОЛИ процессов. _Rules:_ совместимость с уровнями (Z_level n z -> Z_level (g n) (f z)); аддитивность f(a+b)=f a+f b; ядро/образ монотонно растут с уровнем; фактор = z mod m ограничен m классами. _P4:_ Каждая алгебраическая конструкция (ядро, образ, Cayley S_{2n+1}, фактор) КОНЕЧНА на каждом уровне — нет завершённой бесконечной группы; группа = процесс уровней, поэтому Cayley/фактор тривиализируются (P4: актуальна только конечная оболочка).
 - **Classical counterpart.** Cayley's theorem (every group embeds in a symmetric group), the quotient group Z/mZ, and the first-isomorphism-theorem notions of kernel/image — all standard group theory. What differs: nothing is proved at full strength; each is reduced to a level-finite (2n+1-element) slice under P4, so Cayley/quotient become finiteness-bookkeeping rather than structural theorems (no injective regular representation, no isomorphism theorem).
 - **Tags.** group-theory, homomorphism, cayley, quotient, kernel-image, P4, process-recast
 - **Notes.** Header says '~20 Qed' (approximate); actual Qed = 16. Header line 'AXIOMS: classic (for decidability)' refers to the imported Classical module — the file declares NO own Axiom/Parameter (own axioms = 0); classic is not actually used in any proof here. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]
@@ -7184,8 +7184,8 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 | name | kind | role |
 |---|---|---|
-| `process_hom` | Definition | f — процесс-гомоморфизм: каждый уровневый z уходит на НЕКОТОРЫЙ уровень f z |
-| `bounded_hom` | Definition | уровне-ограниченный гомоморфизм: уровень n -> уровень (g n) |
+| `maps_into_some_level` | Definition | f — процесс-гомоморфизм: каждый уровневый z уходит на НЕКОТОРЫЙ уровень f z |
+| `level_bounded_map` | Definition | уровне-ограниченный гомоморфизм: уровень n -> уровень (g n) |
 | `id_bounded_hom` | Lemma | тождество — ограниченный гомоморфизм (g=id) |
 | `neg_bounded_hom` | Lemma | Z.opp — ограниченный гомоморфизм (через Z_inv_level) |
 | `double_bounded_hom` | Lemma | удвоение z\|->2z поднимает уровень n->2n (\|2z\|=2\|z\|) |
@@ -7202,8 +7202,8 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `image_has_zero` | Lemma | 0 всегда в образе аддитивного f |
 | `Z_level_count` | Definition | число элементов на уровне n = 2n+1 (конечно) |
 | `Z_level_count_increasing` | Lemma | счётчик уровня монотонен |
-| `cayley_level_bound` | Lemma | оценка размера Cayley-вложения: count n <= count (2n) |
-| `cayley_process` | Theorem | ★ Cayley-вложение как процесс конечных карт (под P4 — тривиально) |
+| `level_count_le_double` | Lemma | оценка размера Cayley-вложения: count n <= count (2n) |
+| `level_count_has_upper` | Theorem | ★ Cayley-вложение как процесс конечных карт (под P4 — тривиально) |
 | `quotient_map` | Definition | фактор-карта z\|->z mod m |
 | `quotient_bounded` | Lemma | результат факторизации в {0..m-1} |
 | `quotient_classes_bounded` | Lemma | образ фактора лежит на уровне to_nat(m) (<=m классов) |
@@ -7211,7 +7211,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Key lemmas (deep):**
 
-- **`cayley_process`** - Теорема Кэли (всякая группа вкладывается в группу подстановок) переосмыслена под P4: на уровне n группа имеет 2n+1 элементов и вкладывается в конечную S_{2n+1}, поэтому утверждение СВОДИТСЯ к exists m, count n <= count m /\ n<=m и закрывается lia. Честно: это НЕ теорема Кэли в её содержательной силе — левое регулярное представление здесь не строится как инъективный гомоморфизм, а лишь констатируется конечность мишени на уровне. Ценность чисто рамочная: показать, что классическая 'бесконечная' конструкция распадается на конечные слои. _(cayley, process-recast, P4, finite-level)_
+- **`level_count_has_upper`** - Теорема Кэли (всякая группа вкладывается в группу подстановок) переосмыслена под P4: на уровне n группа имеет 2n+1 элементов и вкладывается в конечную S_{2n+1}, поэтому утверждение СВОДИТСЯ к exists m, count n <= count m /\ n<=m и закрывается lia. Честно: это НЕ теорема Кэли в её содержательной силе — левое регулярное представление здесь не строится как инъективный гомоморфизм, а лишь констатируется конечность мишени на уровне. Ценность чисто рамочная: показать, что классическая 'бесконечная' конструкция распадается на конечные слои. _(cayley, process-recast, P4, finite-level)_
 - **`quotient_is_process`** - Фактор-группа Z/mZ предъявлена как процесс: единая граница B = to_nat(m) такая, что образ z mod m на любом уровне лежит в Z_level B, т.е. классов всегда не больше m. Это корректное, но лёгкое наблюдение (Z.mod_pos_bound + Z2Nat.id); содержательной теории фактор-групп (корректность по классам, гомоморфизм теоремы об изоморфизме) нет — только конечная ограниченность образа. _(quotient, mod, bounded, process-recast)_
 
 **Uniqueness - score 2 (methods).** Стандартная теория групп (гомоморфизм/ядро/образ/Кэли/фактор) переписана в P4-онтологии 'группа = процесс конечных уровней', где Z_level n несёт ровно 2n+1 элементов.
@@ -7284,14 +7284,14 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `hvp_b1_increases` | Lemma | добавление члена увеличивает сумму (монотонность) |
 | `hvp_ratio_b1_b2` | Definition | межбетовое отношение (9/20)/(19/27) |
 | `hvp_ratio_value` | Lemma | ★ отношение = 243/380 (точное Q-значение) |
-| `hvp_geometric` | Lemma | положительность суммы при beta=1 |
-| `hvp_convergence` | Theorem | ★ конъюнкция: значение 9/20 + монотонность + отношение 243/380 |
+| `hvp_first_sum_positive` | Lemma | положительность суммы при beta=1 |
+| `hvp_first_steps_summary` | Theorem | ★ конъюнкция: значение 9/20 + монотонность + отношение 243/380 |
 | `hvp_conv_count` | Definition | счётчик-метка := 6 (не Qed-утверждение) |
 
 **Key lemmas (deep):**
 
 - **`hvp_ratio_value`** - Единственный нетривиальный численный факт файла: отношение одночленных HVP-сумм при beta=1 и beta=2 равно ТОЧНО 243/380, доказано через field на рациональных плакеточных значениях 9/20 и 19/27. Это аккуратная Q-арифметика на двух точках кривой связи; содержательной 'сходимости' в аналитическом смысле (как имя 'hvp_convergence' могло бы внушать) нет — лишь монотонность одного шага и точное отношение. _(cross-beta, exact-ratio, rational-arithmetic)_
-- **`hvp_convergence`** - Имя 'convergence' здесь означает не предельную сходимость ряда, а связку трёх конечных фактов: одночленное значение 9/20, монотонный рост при добавлении одного члена, и межбетовое отношение 243/380. Это честно мало по содержанию — over-branded название при по сути табличной проверке; реальная геометрическая сходимость лишь подразумевается (P<1) и не доказана. _(over-branded-name, monotone-step, framework-only)_
+- **`hvp_first_steps_summary`** - Имя 'convergence' здесь означает не предельную сходимость ряда, а связку трёх конечных фактов: одночленное значение 9/20, монотонный рост при добавлении одного члена, и межбетовое отношение 243/380. Это честно мало по содержанию — over-branded название при по сути табличной проверке; реальная геометрическая сходимость лишь подразумевается (P<1) и не доказана. _(over-branded-name, monotone-step, framework-only)_
 
 **Uniqueness - score 2 (methods).** Игрушечная HVP-сумма вычислена при нескольких beta с точным межбетовым отношением 243/380 и монотонным шагом — мини-вариант ProcessHVP с зависимостью от кривой связи.
 > _Caveat:_ Та же игрушечная 1+1D SU(2). Теорема 'hvp_convergence' over-branded: это связка одночленного значения + монотонности одного шага + одного отношения, а НЕ аналитическая сходимость ряда (она лишь подразумевается P<1). Метка hvp_conv_count:=6 НЕ совпадает с фактическими 5 Qed. Стандартная Q-арифметика, без физического предсказания.
@@ -8058,7 +8058,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | name | kind | role |
 |---|---|---|
 | `creutz_ratio` | Definition | Creutz-отношение := neg_ln_taylor x order (рациональное -ln(1-x) до order) |
-| `creutz_is_sigma` | Lemma | ★ Creutz-отношение == string_tension_gap x order (тождество техники и нашей sigma) |
+| `neg_ln_alias_eq_string_tension` | Lemma | ★ Creutz-отношение == string_tension_gap x order (тождество техники и нашей sigma) |
 | `creutz_beta_1` | Lemma | при beta=1 с аргументом gap/t0=289/336 даёт string_tension 1 |
 | `creutz_positive` | Lemma | Creutz > 0 при x>0, order>=1 |
 | `creutz_increasing` | Lemma | монотонно по order (taylor_increasing) |
@@ -8079,9 +8079,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `obs_process` | Definition | RealProcess наблюдаемой при фиксированном beta |
 | `sigma_obs_is_sigma_process` | Lemma | obs_process sigma 1 == sigma_process |
 | `observable_is_process` | Theorem | ★ наблюдаемая ЕСТЬ Коши-процесс под P4 |
-| `w8_resolved` | Theorem | 0 < string_tension 1 1 (конфайнмент: sigma>0) |
+| `string_tension_order1_pos` | Theorem | 0 < string_tension 1 1 (конфайнмент: sigma>0) |
 | `w8_physical_sigma` | Theorem | физ. sigma_phys 1 1 1 положительна и < character sigma (лучше точность) |
-| `phase_38_complete` | Theorem | сводка фазы; тело: 0 < 289/336 (vm_compute) |
+| `gap_ratio_289_336_pos` | Theorem | сводка фазы; тело: 0 < 289/336 (vm_compute) |
 
 **Key lemmas (deep):**
 
@@ -8142,12 +8142,12 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `gauss_bonnet_cube` | Lemma | total_deficit_cube == 2*pi*chi |
 | `chern_number` | Definition | chern = total_flux/(2*pi) |
 | `chern_trivial` | Lemma | chern 0 == 0 (field) |
-| `chern_one_instanton` | Lemma | chern(pi) == 1/2 |
+| `chern_number_at_pi` | Lemma | chern(pi) == 1/2 |
 | `chern_two_instantons` | Lemma | chern(2*pi) == 1 |
-| `betti_sphere` | Lemma | 1-0+1=2 (S^2) |
-| `betti_torus` | Lemma | 1-2+1=0 (T^2) |
-| `betti_klein` | Lemma | 1-1+0=0 (бутылка Клейна) |
-| `betti_rp2` | Lemma | 1-0+0=1 (RP^2) |
+| `euler_sum_sphere` | Lemma | 1-0+1=2 (S^2) |
+| `euler_sum_torus` | Lemma | 1-2+1=0 (T^2) |
+| `euler_sum_klein` | Lemma | 1-1+0=0 (бутылка Клейна) |
+| `euler_sum_rp2` | Lemma | 1-0+0=1 (RP^2) |
 | `genus_0` | Lemma | 2-2*0=2 |
 | `genus_1` | Lemma | 2-2*1=0 |
 | `genus_2` | Lemma | 2-2*2=-2 |
@@ -8158,7 +8158,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **`gauss_bonnet_ico`** - Самое содержательное: тождество sum(angle deficits) == 2*pi*chi доказано RING'ом над Q при pi=22/7. Трюк честный — обе стороны линейны по pi, так что равенство НЕ зависит от значения pi, и конечная реификация 22/7 ничего не теряет (gb_explicit/gb_rhs дают общий 88/7). Это иллюстрирует P4-тезис 'инвариант финитен': настоящее иррациональное pi (нетерминирующий процесс) обходится, потому что в инвариант входит алгебраически. _(gauss-bonnet, exact-Q, pi-finite, ring)_
 - **`topology_complete`** - Капстоун-сводка: Euler (tetra/torus/ico) + Gauss-Bonnet + Chern в одной конъюнкции — демонстрация, что ВЕСЬ топологический пакет проходит конечным вычислением (reflexivity/ring/field) без вещественных. Чистая экспозиция: каждый факт стандартен (Эйлер, Гаусс-Бонне, Чжэнь, Бетти, chi=2-2g), новизна нулевая — ценность лишь в P4-обрамлении 'topology is finite computation'. _(capstone, exposition, finite-computation)_
-- **`chern_one_instanton`** - Тонкое место честности: chern_number(pi)=1/2 — ДРОБНЫЙ Чжэнь. Комментарий признаёт, что для Z_2-инстантона flux=pi даёт 1/2, и что целочисленность Чжэня требует 'consistent gauge'. Т.е. файл не выдаёт топологическую квантованность за доказанную — она лишь утверждена в комментарии, а вычисляются нецелые промежуточные значения. _(chern, fractional, honest-gap)_
+- **`chern_number_at_pi`** - Тонкое место честности: chern_number(pi)=1/2 — ДРОБНЫЙ Чжэнь. Комментарий признаёт, что для Z_2-инстантона flux=pi даёт 1/2, и что целочисленность Чжэня требует 'consistent gauge'. Т.е. файл не выдаёт топологическую квантованность за доказанную — она лишь утверждена в комментарии, а вычисляются нецелые промежуточные значения. _(chern, fractional, honest-gap)_
 
 **Uniqueness - score 2 (methods).** Стандартные топологические инварианты (Эйлер, Гаусс-Бонне, Чжэнь, Бетти, chi=2-2g) предъявлены как ТОЧНЫЕ конечные вычисления над Z/Q с pi:=22/7 и доказательствами reflexivity/ring/field — иллюстрация P4-тезиса 'топология финитна, без завершённых вещественных'.
 > _Caveat:_ Всё содержание классическое и хрестоматийное; ни одной новой теоремы. chi считается на ОТДЕЛЬНЫХ комплексах (триангуляционная инвариантность лишь декларирована комментарием, не доказана); Чжэнь выходит дробным (целочисленность только в комментарии); 'topology_count:=30' не совпадает с фактическими 24 Qed (метка, не счётчик).
@@ -8372,13 +8372,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `det_id_3_imported` | Theorem | mat_det_3 mat_id_3 == 1 (exact det_id_3) |
 | `char_poly_identity` | Theorem | char_poly_3x3 I3 в точке 1 == 0 (exact identity_eigenvalue) |
 | `diag_spectrum` | Theorem | ★ диагональ diag(a,b,c): a,b,c суть корни char_poly (три diag_eigenvalue_i) |
-| `linalg_connected` | Theorem | конъюнкция след(I3)=3 ∧ det(I3)=1 |
+| `id_3_trace_det` | Theorem | конъюнкция след(I3)=3 ∧ det(I3)=1 |
 | `linalg_count` | Definition | счётчик = 6%nat (саморекламная; фактически 5 Qed) |
 
 **Key lemmas (deep):**
 
 - **`diag_spectrum`** - Единственное содержательное утверждение (остальные — точечные I3-факты): для diag(a,b,c) три диагональных элемента a,b,c суть корни характеристического многочлена 3x3, собранные split-ом из трёх импортированных diag_eigenvalue_i. Это Element-сторона спектральной теоремы над Q: для диагональной матрицы спектр выписывается явно, без поля разложения. Само доказательство — реэкспорт; новизны в файле нет, вся работа в ProcessSpectralTheoryQ. _(spectrum, diagonal, re-export, vein-A-flavor)_
-- **`linalg_connected`** - Капстоун-конъюнкция файла: связывает 'общую' (linalg/, аксиомы Q-векторного пространства) и 'специфическую' (process/, 2x2/3x3 операции) стороны двумя точечными фактами об I3. Чисто декларативный мост (split из trace_id_3/det_id_3); демонстрирует совместимость слоёв, не доказывает нового. _(bridge, connection, plumbing)_
+- **`id_3_trace_det`** - Капстоун-конъюнкция файла: связывает 'общую' (linalg/, аксиомы Q-векторного пространства) и 'специфическую' (process/, 2x2/3x3 операции) стороны двумя точечными фактами об I3. Чисто декларативный мост (split из trace_id_3/det_id_3); демонстрирует совместимость слоёв, не доказывает нового. _(bridge, connection, plumbing)_
 
 **Uniqueness - score 1 (exposition).** Тонкий мост, фиксирующий совместимость общей (linalg/) и конкретной (process 3x3) Q-линейной алгебры: I3-инварианты и явный диагональный спектр над Q.
 > _Caveat:_ Чистый реэкспорт: все 5 теорем доказаны exact/split из импортированных лемм, 0 нового содержания. Вся математика — в ProcessSU3Matrix/ProcessSpectralTheoryQ. Заголовок без STATUS-Qed; linalg_count=6 не совпадает с фактическими 5 Qed.
@@ -8603,10 +8603,10 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Role.** Phase-48 quantum-foundations capstone in process/. Imports ProcessCore, ProcessGaussianQ (Qi, qi_norm2, qi_one/zero), ProcessBornRule (frequency_process, frequency_process_in_interval). Underwent a documented June-2026 honesty rollback (Part IV theorems were 'True/\True...' vacuous bundles, now restate this file's real results). Largely standalone narrative; physics theorems (Heisenberg/Born/entanglement/no-cloning) live in OTHER files and are only cited.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Qabs Lia ZArith Lqa List; process.ProcessCore; process.ProcessGaussianQ; process.ProcessBornRule
-- **E/R/R.** _Elements:_ QuantumProcess = nat→list Qi; конкретные амплитуды (3/5, 4i/5); measurement_process (2 шага); state_norm2. _Roles:_ state_definite = роль определённости состояния (L3); суперпозиция/базисное состояние = роли до/после; шаг n→n+1 = роль «коллапса»; норма = роль нормировки. _Rules:_ L3 даёт определённое состояние на каждом шаге (l3_definite_states); коллапс = обычный процесс-шаг (суперпозиция → базисное); вероятности = \|ψ\|² (Born, цитируется). _P4:_ проблема измерения = артефакт ЗАВЕРШЁННОЙ бесконечности (непрерывное уравнение Шрёдингера = предел бесконечно многих шагов); P4: нет завершённой бесконечности ⇒ эволюция дискретна ⇒ «коллапс» = просто шаг ⇒ проблемы нет.
+- **E/R/R.** _Elements:_ QuantumProcess = nat→list Qi; конкретные амплитуды (3/5, 4i/5); measurement_process (2 шага); state_norm2. _Roles:_ state_definite = роль определённости состояния (L3); суперпозиция/базисное состояние = роли до/после; шаг n→n+1 = роль «коллапса»; норма = роль нормировки. _Rules:_ L3 даёт определённое состояние на каждом шаге (state_equals_some_list); коллапс = обычный процесс-шаг (суперпозиция → базисное); вероятности = \|ψ\|² (Born, цитируется). _P4:_ проблема измерения = артефакт ЗАВЕРШЁННОЙ бесконечности (непрерывное уравнение Шрёдингера = предел бесконечно многих шагов); P4: нет завершённой бесконечности ⇒ эволюция дискретна ⇒ «коллапс» = просто шаг ⇒ проблемы нет.
 - **Classical counterpart.** The quantum measurement problem and wave-function collapse (von Neumann projection postulate); the discrete vs continuous evolution tension. NEW is only the framing: treating each process step n→n+1 as the 'measurement' so 'collapse' = an ordinary step, with L3 (excluded middle) supplying a definite state at every step — dissolving the problem by DENYING completed-infinity (continuous Schrödinger evolution). No physics is computed; states are toy list-of-Q[i] amplitudes and the 'measurement process' is a hand-built 2-step example.
 - **Tags.** measurement-problem, quantum-foundations, collapse, L3, P4, over-branding, honesty-rollback, header-drift, methods
-- **Notes.** ДРИФТ: заголовок утверждает «22 Qed», фактически 13 Qed. Также заголовок объявляет AXIOMS: classic — это импортируемый L3, СВОИХ Axiom/Parameter в файле 0. June-2026 honesty rollback: Part IV ранее был 'True/\True/\True/\True/\True' (вакуумная связка), теперь теоремы переписаны на реальные результаты файла. Over-branding во ВНУТРЕННИХ названиях теорем (quantum_from_logic, theory_of_systems_step10), частично смягчённый HONEST SCOPE-комментариями. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]
+- **Notes.** ДРИФТ: заголовок утверждает «22 Qed», фактически 13 Qed. Также заголовок объявляет AXIOMS: classic — это импортируемый L3, СВОИХ Axiom/Parameter в файле 0. June-2026 honesty rollback: Part IV ранее был 'True/\True/\True/\True/\True' (вакуумная связка), теперь теоремы переписаны на реальные результаты файла. Over-branding во ВНУТРЕННИХ названиях теорем (quantum_from_logic, measurement_three_facts_restated), частично смягчённый HONEST SCOPE-комментариями. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]
 
 **Lemmas (21):**
 
@@ -8614,7 +8614,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 |---|---|---|
 | `QuantumProcess` | Definition | nat → list Qi (амплитуды Q[i] на каждом шаге) |
 | `state_definite` | Definition | состояние имеет определённые амплитуды на шаге n |
-| `l3_definite_states` | Theorem | ★ L3: состояние определено на КАЖДОМ шаге (тривиально: exists (qp n)) |
+| `state_equals_some_list` | Theorem | ★ L3: состояние определено на КАЖДОМ шаге (тривиально: exists (qp n)) |
 | `state_norm2` | Fixpoint | Σ \|amplitude_k\|² по списку |
 | `state_norm2_nonneg` | Lemma | норма ≥ 0 |
 | `is_normalized` | Definition | норма == 1 |
@@ -8629,18 +8629,18 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `measurement_process_is_measurement` | Lemma | этот процесс есть измерительный шаг на 0 |
 | `collapse_is_process_step` | Theorem | «коллапс» = процесс-шаг (= measurement_process_is_measurement) |
 | `no_measurement_problem` | Theorem | под P4+L3: ∀ определённость ∧ измерит. шаг — нет напряжения |
-| `measurement_problem_is_p4_artifact` | Theorem | проблема = артефакт завершённой бесконечности (доказуемо: ∀ state_definite) |
+| `state_equals_some_list_restated` | Theorem | проблема = артефакт завершённой бесконечности (доказуемо: ∀ state_definite) |
 | `step10_complete` | Theorem | Phase 48: определённость ∧ измерит. шаг ∧ частоты∈[0,1] (после honesty-rollback) |
 | `quantum_from_logic` | Theorem | ★ нарратив «КМ из логики»; РЕАЛЬНОЕ ядро = те же 3 факта (определённость, шаг, частоты∈[0,1]) |
-| `theory_of_systems_step10` | Theorem | проектный статус-нарратив (СМ+ОТО+КГ…); РЕАЛЬНОЕ ядро = те же 3 факта |
+| `measurement_three_facts_restated` | Theorem | проектный статус-нарратив (СМ+ОТО+КГ…); РЕАЛЬНОЕ ядро = те же 3 факта |
 
 **Key lemmas (deep):**
 
-- **`l3_definite_states`** - Несущая (и тривиальная) лемма всего файла: state_definite qp n доказывается через exists (qp n); reflexivity — т.е. «определённость» здесь означает лишь, что qp n ЕСТЬ некоторый список амплитуд, а не физический коллапс. Это и есть весь технический контент дисолюции: к L3 апеллируют все капстоун-теоремы (no_measurement_problem, quantum_from_logic, …). Честно: содержательной квантовой механики не доказывается; это онтологическая переформулировка, опирающаяся на тавтологию. _(L3, measurement, trivial, definite-state, dissolution)_
-- **`quantum_from_logic`** - Образцовый случай over-branding, ЧАСТИЧНО исправленный: название и комментарий обещают «КМ из логики» (L1=identity, L2=no-cloning, L3=Born, … P4=no measurement problem), но добавленный June-2026 HONEST SCOPE-комментарий явно признаёт, что доказываемая конъюнкция — лишь ТРИ факта ЭТОГО файла (определённость ∧ измерит.шаг ∧ частоты∈[0,1]); перечисленные law→phenomenon отображения доказаны (со своими оговорками) в ДРУГИХ файлах, не здесь. theory_of_systems_step10 (СМ+КМ+ОТО+квантовая гравитация «one principle, machine-checked, over Q») — тот же приём. Флаг оверклейма в названиях стоит зафиксировать, хотя сам код после rollback честен. _(over-branding, honesty-rollback, narrative, flag)_
+- **`state_equals_some_list`** - Несущая (и тривиальная) лемма всего файла: state_definite qp n доказывается через exists (qp n); reflexivity — т.е. «определённость» здесь означает лишь, что qp n ЕСТЬ некоторый список амплитуд, а не физический коллапс. Это и есть весь технический контент дисолюции: к L3 апеллируют все капстоун-теоремы (no_measurement_problem, quantum_from_logic, …). Честно: содержательной квантовой механики не доказывается; это онтологическая переформулировка, опирающаяся на тавтологию. _(L3, measurement, trivial, definite-state, dissolution)_
+- **`quantum_from_logic`** - Образцовый случай over-branding, ЧАСТИЧНО исправленный: название и комментарий обещают «КМ из логики» (L1=identity, L2=no-cloning, L3=Born, … P4=no measurement problem), но добавленный June-2026 HONEST SCOPE-комментарий явно признаёт, что доказываемая конъюнкция — лишь ТРИ факта ЭТОГО файла (определённость ∧ измерит.шаг ∧ частоты∈[0,1]); перечисленные law→phenomenon отображения доказаны (со своими оговорками) в ДРУГИХ файлах, не здесь. measurement_three_facts_restated (СМ+КМ+ОТО+квантовая гравитация «one principle, machine-checked, over Q») — тот же приём. Флаг оверклейма в названиях стоит зафиксировать, хотя сам код после rollback честен. _(over-branding, honesty-rollback, narrative, flag)_
 
 **Uniqueness - score 2 (methods).** Дисолюция проблемы измерения переформулировкой: шаг процесса n→n+1 = «коллапс», L3 даёт определённое состояние на каждом шаге, P4 убирает непрерывную (завершённо-бесконечную) шрёдингерову эволюцию; с конкретным 2-шаговым примером суперпозиция→базис над Q[i].
-> _Caveat:_ Физика не вычисляется: состояния — игрушечные списки Q[i], «измерит. процесс» — собранный вручную 2-шаговый пример, l3_definite_states тривиальна (exists (qp n)). Проблема измерения и коллапс — классика (фон Нейман). ОВЕР-БРЕНДИНГ в названиях (quantum_from_logic, theory_of_systems_step10 «СМ+ОТО+КГ»), но June-2026 honesty-rollback добавил честный SCOPE-комментарий и убрал вакуумные True-связки.
+> _Caveat:_ Физика не вычисляется: состояния — игрушечные списки Q[i], «измерит. процесс» — собранный вручную 2-шаговый пример, state_equals_some_list тривиальна (exists (qp n)). Проблема измерения и коллапс — классика (фон Нейман). ОВЕР-БРЕНДИНГ в названиях (quantum_from_logic, measurement_three_facts_restated «СМ+ОТО+КГ»), но June-2026 honesty-rollback добавил честный SCOPE-комментарий и убрал вакуумные True-связки.
 
 ---
 
@@ -8725,17 +8725,17 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `indicator_pattern_exists` | Lemma | индикаторный процесс неотрицателен и ограничен (b-a) — инстанс паттерна |
 | `lebesgue_pattern_exists` | Lemma | Лебег-процесс ограниченной f ограничен M*(b-a) — инстанс паттерна |
 | `measure_pattern_exists` | Lemma | measure_process неотрицателен и ограничен (b-a) — инстанс паттерна |
-| `eight_instances_summary` | Theorem | ★ мера/Лебег как 8-й инстанс: для ограниченной f существует процесс с \|proc n\|<=M*(b-a) |
-| `no_infinity_needed` | Theorem | вся аналитика использует только Q, nat->Q, Cauchy — свидетель: const-процесс по Коши |
+| `process_bounded_by_M_exists` | Theorem | ★ мера/Лебег как 8-й инстанс: для ограниченной f существует процесс с \|proc n\|<=M*(b-a) |
+| `const_process_cauchy_any_q` | Theorem | вся аналитика использует только Q, nat->Q, Cauchy — свидетель: const-процесс по Коши |
 | `measure_eq_indicator` | Theorem | measure_process == indicator_process (мера = индикаторный процесс) |
 | `lebesgue_eq_riemann` | Theorem | Лебег-процесс == Риман-процесс для ограниченной f |
 | `integral_indicator_eq_measure` | Theorem | интеграл индикатора [c,d] == мера (lebesgue_indicator_is_measure) |
 
 **Key lemmas (deep):**
 
-- **`eight_instances_summary`** - Капстоун-наблюдение файла: восемь существ-теорем библиотеки (IVT, EVT, BW, HB, диагональ, YM-щель, Пикар-ОДУ, мера) — это ОДНА схема process+Cauchy+bounded=существование, и мера/Лебег добавлены как восьмой инстанс. Само утверждение скромно (существует ограниченный Лебег-процесс), вся ценность — в таблице-унификации в комментарии. Уровень: синтез+наблюдение, не теорема; каждый кирпич доказан в импортируемых файлах. _(synthesis, process-pattern, measure, unification)_
+- **`process_bounded_by_M_exists`** - Капстоун-наблюдение файла: восемь существ-теорем библиотеки (IVT, EVT, BW, HB, диагональ, YM-щель, Пикар-ОДУ, мера) — это ОДНА схема process+Cauchy+bounded=существование, и мера/Лебег добавлены как восьмой инстанс. Само утверждение скромно (существует ограниченный Лебег-процесс), вся ценность — в таблице-унификации в комментарии. Уровень: синтез+наблюдение, не теорема; каждый кирпич доказан в импортируемых файлах. _(synthesis, process-pattern, measure, unification)_
 - **`lebesgue_eq_riemann`** - Совпадение Лебег=Риман для ограниченной f, переписанное как process_equiv двух процессов (делегирует lebesgue_riemann_equiv). Классический факт (ограниченная измеримая ⟹ интегралы совпадают) в процессной онтологии: оба интеграла — один и тот же nat->Q объект, а не два предела, которые надо сравнивать. _(lebesgue, riemann, process-equiv, new-framing)_
-- **`no_infinity_needed`** - Честный P4-манифест: вся аналитика опирается только на Q, процессы nat->Q и свойство Коши — без R, без завершённых бесконечных объектов; формальный свидетель — лишь is_Cauchy (const_process q). Утверждение узкое (один const-процесс), но фиксирует онтологическую установку всего кластера. _(P4, no-infinity, manifesto)_
+- **`const_process_cauchy_any_q`** - Честный P4-манифест: вся аналитика опирается только на Q, процессы nat->Q и свойство Коши — без R, без завершённых бесконечных объектов; формальный свидетель — лишь is_Cauchy (const_process q). Утверждение узкое (один const-процесс), но фиксирует онтологическую установку всего кластера. _(P4, no-infinity, manifesto)_
 
 **Uniqueness - score 4 (synthesis+observation).** Унифицирующий узел процессного анализа: восемь существ-теорем сведены к одной схеме process+Cauchy+bounded=существование, мера/интеграл встроены восьмым инстансом и переписаны как процессы (мера=индикатор, Лебег=Риман).
 > _Caveat:_ Все математические факты классичны (мера Лебега, Лебег=Риман для ограниченной f, MCT/Fatou/DCT) и доказаны в импортируемых файлах; этот файл их только агрегирует. Формальные утверждения скромны (существование ограниченного процесса), главная таблица из 8 инстансов живёт в комментарии. Header drift: STATUS заявляет 8 Qed, фактически 9.
@@ -8931,13 +8931,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `neutrino_process` | Definition | RealProcess d := suppression d |
 | `neutrino_process_start` | Lemma | process 0 == 1 |
 | `neutrino_process_decreasing` | Lemma | process (S d) <= process d |
-| `neutrino_mass_from_err` | Theorem | ★ suppression 15 == 1/14348907 (m_nu/m_D ~ 7e-8) |
+| `suppression_15_value` | Theorem | ★ suppression 15 == 1/14348907 (m_nu/m_D ~ 7e-8) |
 | `phase_C3_complete` | Theorem | ★ свод: Majorana ∧ suppression 6=1/729 ∧ suppression 15=1/14348907 ∧ убывание |
 
 **Key lemmas (deep):**
 
 - **`majorana_dirac_at_zero`** - Единственная структурно-содержательная лемма: при нулевой матрице правил система удовлетворяет ОБОИМ условиям — Majorana (симметрия) и Dirac (антисимметрия), т.к. 0=-0. Чисто формально честно фиксирует, что различие Majorana/Dirac невидимо в вырожденном (нулевом) случае; нетривиальное различение требует ненулевого правила, которого файл не строит. _(majorana, dirac, err-symmetry, degenerate)_
-- **`neutrino_mass_from_err`** - Капстоун-предсказание: на 'расстоянии' 15 подавление = 1/14348907 ≈ 7e-8, что комментарий сопоставляет с m_nu ~ 0.07 эВ ('matches observation order'). Но (1/3)^distance — ПОСТУЛИРОВАННЫЙ геометрический закон, а distance=15 выбрано так, чтобы попасть в наблюдаемый порядок: это подгонка показателя, а не вывод массы нейтрино из seesaw. Доказано лишь точное значение дроби (lia). _(neutrino, seesaw, prediction, numerology, fit)_
+- **`suppression_15_value`** - Капстоун-предсказание: на 'расстоянии' 15 подавление = 1/14348907 ≈ 7e-8, что комментарий сопоставляет с m_nu ~ 0.07 эВ ('matches observation order'). Но (1/3)^distance — ПОСТУЛИРОВАННЫЙ геометрический закон, а distance=15 выбрано так, чтобы попасть в наблюдаемый порядок: это подгонка показателя, а не вывод массы нейтрино из seesaw. Доказано лишь точное значение дроби (lia). _(neutrino, seesaw, prediction, numerology, fit)_
 - **`suppression_decreasing`** - Опорная монотонность всего файла (используется в suppression_le_1, neutrino_process_decreasing, phase_C3_complete): (1/3)^(d+1) <= (1/3)^d через Qpow_nonneg + Qmult_le_compat_nonneg. Стандартная геометрическая монотонность над Q; обеспечивает корректность 'нейтринного процесса' как убывающего ограниченного nat->Q объекта. _(monotone, geometric, process)_
 
 **Uniqueness - score 2 (methods).** Игрушечное E/R/R-кодирование seesaw: Majorana = симметричное Правило (vs Dirac = антисимметричное), подавление массы как монотонный убывающий процесс (1/3)^distance с машинно-точными значениями.
@@ -9108,11 +9108,11 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `linear_10_zero` | Lemma | \|10⟩-компонента линейного выхода всегда 0 |
 | `true_clone_10` | Lemma | \|10⟩-компонента истинного клона = αβ |
 | `no_cloning` | Theorem | ★★ NO-CLONING: \|αβ\|²>0 ⟹ \|01⟩-слоты линейного и истинного клона не равны |
-| `concrete_no_clone` | Lemma | конкретно α=β=5/7: \|αβ\|²=625/2401>0 |
-| `complex_no_clone` | Lemma | комплексная суперпозиция (3/5,4/5)·(1/2) тоже не клонируется |
+| `no_cloning_premise_5_7` | Lemma | конкретно α=β=5/7: \|αβ\|²=625/2401>0 |
+| `no_cloning_premise_complex` | Lemma | комплексная суперпозиция (3/5,4/5)·(1/2) тоже не клонируется |
 | `no_cloning_from_l2` | Theorem | ★ переформулировка из L2: линейность + клонирование суперпозиций = противоречие |
-| `no_cloning_from_err` | Theorem | из E/R/R-линейности правил (тело = concrete_no_clone) |
-| `phase_47_complete` | Theorem | сводка Фазы 47: no_cloning ∧ concrete_no_clone |
+| `no_cloning_premise_5_7_restated` | Theorem | из E/R/R-линейности правил (тело = no_cloning_premise_5_7) |
+| `phase_47_complete` | Theorem | сводка Фазы 47: no_cloning ∧ no_cloning_premise_5_7 |
 
 **Key lemmas (deep):**
 
@@ -9245,27 +9245,27 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | name | kind | role |
 |---|---|---|
 | `su2_character` | Definition | характер SU(2) := transfer_eigenvalue j beta M (Tr U^j) |
-| `su2_fundamental_char` | Lemma | chi_0 при beta=1,M=0 == 7#8 (vm_compute) |
+| `transfer_eigenvalue_j0_value` | Lemma | chi_0 при beta=1,M=0 == 7#8 (vm_compute) |
 | `su2_adjoint_char` | Lemma | chi_1 при beta=1,M=0 == 47#384 (vm_compute) |
-| `su2_gap_is_wilson_gap` | Lemma | spectral_gap == \|chi_0 - chi_1\| (щель = щель петли Вильсона) |
+| `spectral_gap_as_difference_1_1_0` | Lemma | spectral_gap == \|chi_0 - chi_1\| (щель = щель петли Вильсона) |
 | `su2_gap_positive` | Lemma | ★ 0 < spectral_gap 1 1 0 (щель масс существует, vm_compute) |
-| `su2_is_non_abelian` | Theorem | ~rules_commute_2 test_A test_B (SU(2) неабелева; тело test_system_non_abelian) |
-| `su2_is_non_abelian_err` | Theorem | ★ связка: gauge/-SU(2) = na_dim=2 E/R/R; утверждение 0<spectral_gap (тело su2_gap_positive) |
+| `test_matrices_do_not_commute` | Theorem | ~rules_commute_2 test_A test_B (SU(2) неабелева; тело test_system_non_abelian) |
+| `spectral_gap_1_1_0_pos` | Theorem | ★ связка: gauge/-SU(2) = na_dim=2 E/R/R; утверждение 0<spectral_gap (тело su2_gap_positive) |
 | `gauge_dim_u1` | Definition | размерность U(1) = 1 |
 | `gauge_dim_su2` | Definition | размерность SU(2) = 2 |
 | `gauge_dim_su3` | Definition | размерность SU(3) = 3 |
-| `u1_is_abelian` | Lemma | gauge_dim_u1 = 1 (1x1 = скаляры = коммутативны) |
+| `gauge_dim_u1_is_1` | Lemma | gauge_dim_u1 = 1 (1x1 = скаляры = коммутативны) |
 | `su2_is_dim_2` | Lemma | gauge_dim_su2 = 2 (reflexivity) |
 | `su3_is_dim_3` | Lemma | gauge_dim_su3 = 3 (reflexivity) |
 | `gauge_group_from_dim` | Theorem | 1+2+3=6: группа ОПРЕДЕЛЕНА числом внутренних состояний (reflexivity) |
 | `sm_dim` | Definition | размерность СМ = 3+2+1 |
 | `sm_dim_value` | Lemma | sm_dim = 6 |
-| `sm_as_matrix_err` | Theorem | СМ = блок-диагональ (3,2,1) = SU(3)xSU(2)xU(1) (reflexivity) |
-| `phase_32_complete` | Theorem | капстоун Фазы 32: 3+2+1=6 (reflexivity) |
+| `sm_dim_as_sum` | Theorem | СМ = блок-диагональ (3,2,1) = SU(3)xSU(2)xU(1) (reflexivity) |
+| `dims_3_2_1_sum_6` | Theorem | капстоун Фазы 32: 3+2+1=6 (reflexivity) |
 
 **Key lemmas (deep):**
 
-- **`su2_is_non_abelian_err`** - Заявленная связка: gauge/-библиотека SU(2)-решёточной теории (~2030 Qed) = ProcessNonAbelianERR при na_dim=2; характеры = следы 2x2-Rules; spectral_gap = щель спектра петли Вильсона. Но ФОРМАЛЬНОЕ содержание теоремы — лишь 0 < spectral_gap 1 1 0 (одна точка), а отождествление 'gauge SU(2) = na_dim=2 E/R/R' живёт только в комментарии, не в типе. Это наблюдение-мост, не доказанная эквивалентность; ценность = соединение двух частей репозитория одной онтологией. _(bridge, su2, mass-gap, framing, comment-level)_
+- **`spectral_gap_1_1_0_pos`** - Заявленная связка: gauge/-библиотека SU(2)-решёточной теории (~2030 Qed) = ProcessNonAbelianERR при na_dim=2; характеры = следы 2x2-Rules; spectral_gap = щель спектра петли Вильсона. Но ФОРМАЛЬНОЕ содержание теоремы — лишь 0 < spectral_gap 1 1 0 (одна точка), а отождествление 'gauge SU(2) = na_dim=2 E/R/R' живёт только в комментарии, не в типе. Это наблюдение-мост, не доказанная эквивалентность; ценность = соединение двух частей репозитория одной онтологией. _(bridge, su2, mass-gap, framing, comment-level)_
 - **`su2_gap_positive`** - 0 < spectral_gap 1 1 0 одним vm_compute — рациональная положительная щель \|7/8 - 47/384\| при beta=1,M=0. Element-сторона щели масс: конкретное вычислимое число > 0. ВНИМАНИЕ на оверклейминг: это щель в ОДНОЙ решёточной точке (фикс. beta,M), а не доказательство щели масс Янга-Миллса в континуальном пределе; настоящий результат о пределе живёт в gauge/SpectralGapCorrect, сюда лишь цитируется. _(mass-gap, spectral-gap, vm_compute, single-point, overclaim-watch)_
 - **`gauge_group_from_dim`** - Слоган-теорема 'калибровочная группа НЕ выбор, а определена числом внутренних состояний Role': 1->U(1), 2->SU(2), 3->SU(3). Формально доказывает лишь 1+2+3=6 (reflexivity) — арифметику, а не теорему теории представлений. Содержательное утверждение остаётся комментарием; это framing-капстоун, риторика поверх тождества чисел. _(standard-model, dimension-selector, reflexivity, slogan)_
 
@@ -9651,7 +9651,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные β=1,2; рациональные корреляционные границы correlation_bound; собств. значения transfer_eigenvalue; weighted_sum_sq — Element-свидетели каждой OS-аксиомы. _Roles:_ OS1-OS5 = роли-аксиомы евклидовой КТП; θ (отражение) = роль; energy_gap/physical_energy = роль-спектр; файл = роль-коннектор к процессной рамке. _Rules:_ OS1: 0<gap⟹0<gap (тривиально); OS2: corr≤1; OS3: corr(t+1)≤corr(t); OS4: 0≤⟨θf,f⟩; OS5: кластер; спектр: gap>0, ground=0, excited>0. _P4:_ OS-аксиомы выполнимы на КОНЕЧНОЙ решётке: всё ℚ-значно, никаких бесконечностей; OS1 (аналитичность) автоматична (конечный многочлен), OS4 (RP) и OS5 (кластер) — реально доказанные конечные факты при β=1,2; континуум-предел — роль-предел.
 - **Classical counterpart.** The Osterwalder-Schrader axioms OS0-OS5 (analyticity, regularity, Euclidean covariance, reflection positivity, cluster property) and the OS reconstruction theorem giving a Wightman QFT with a positive-energy Hilbert space. NEW here: only the P4 finite-lattice rendering — OS1 is trivial (finite Q-polynomials are analytic), correlations are exactly Q-valued (no infinities), and OS4/OS5 are discharged at the concrete couplings β=1,2 rather than for the continuum theory. The reconstruction itself is asserted (cited), not built in this file.
 - **Tags.** osterwalder-schrader, reflection-positivity, cluster-property, lattice-qft, wightman, mass-gap, spectral-gap, connector, process, P4, rational
-- **Notes.** HEADER DRIFT: STATUS header says '20 Qed', actual Qed. count = 16. 0 own Axiom/Parameter (the OS results are imported from gauge/). Several theorems are trivial connectors: os1_analytic = (0<gap -> 0<gap), rp_rg_preserved = (forall P, P -> P). RP/cluster/gap are established only at the concrete couplings beta=1 and beta=2.
+- **Notes.** HEADER DRIFT: STATUS header says '20 Qed', actual Qed. count = 16. 0 own Axiom/Parameter (the OS results are imported from gauge/). Several theorems are trivial connectors: os1_analytic = (0<gap -> 0<gap), prop_implies_itself = (forall P, P -> P). RP/cluster/gap are established only at the concrete couplings beta=1 and beta=2.
 
 **Lemmas (16):**
 
@@ -9659,7 +9659,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 |---|---|---|
 | `os1_analytic` | Theorem | OS1: аналитичность тривиальна на решётке (0<gap⟹0<gap) |
 | `os2_regular` | Theorem | OS2: корреляции ограничены (corr≤1) = correlation_bounded |
-| `os3_covariant` | Theorem | OS3: трансляционная ковариантность corr(S t)≤corr(t) |
+| `correlation_bound_nonincreasing` | Theorem | OS3: трансляционная ковариантность corr(S t)≤corr(t) |
 | `os4_reflection_positive_1` | Theorem | OS4: отражательная положительность при β=1 |
 | `os4_reflection_positive_2` | Theorem | OS4: отражательная положительность при β=2 |
 | `os5_cluster_property` | Theorem | OS5: кластерное свойство при β=1,2 |
@@ -9668,16 +9668,16 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `ground_is_zero` | Theorem | основная энергия = 0 (при t₀>0) |
 | `first_excited_pos_1` | Theorem | первое возбуждённое состояние >0 при β=1 |
 | `first_excited_pos_2` | Theorem | первое возбуждённое состояние >0 при β=2 |
-| `rp_rg_preserved` | Theorem | RP сохраняется под RG (тривиальная форма P⟹P) |
-| `os_axioms_complete` | Theorem | ★ все 5 OS-аксиом выполнены ⟹ строгая евклидова КТП |
+| `prop_implies_itself` | Theorem | RP сохраняется под RG (тривиальная форма P⟹P) |
+| `os_inequalities_summary` | Theorem | ★ все 5 OS-аксиом выполнены ⟹ строгая евклидова КТП |
 | `energy_spectrum_nonneg` | Theorem | спектр: возбуждённые состояния положительны при β=1,2 |
-| `os_to_wightman` | Theorem | ★ OS→Wightman: кластер ∧ щель>0 при β=1,2 (реконструкция даёт КТП) |
+| `gap_inequalities_beta_1_2` | Theorem | ★ OS→Wightman: кластер ∧ щель>0 при β=1,2 (реконструкция даёт КТП) |
 | `phase_E2_complete` | Theorem | маркер завершения Phase-E2 (кластер β=1,2) |
 
 **Key lemmas (deep):**
 
-- **`os_axioms_complete`** - Капстоун файла: одна теорема собирает OS2 (ограниченность) ∧ OS3 (ковариантность) ∧ OS4 (RP при β=1) ∧ OS5 (кластер), доказанная четырьмя exact из импортированных gauge-лемм. Реальное содержание (RP, кластер, спектральная щель) живёт в ReflectionPositivity/SpectralGapCorrect; здесь — агрегация под лозунгом «строгая евклидова КТП на решётке». Честно: OS1 здесь тривиальна (0<gap⟹0<gap), а RP/кластер проверены лишь при β=1,2 (две точки), не для всех β. _(capstone, OS-axioms, synthesis)_
-- **`os_to_wightman`** - Вторая капстоун-теорема: OS-данные (кластер β=1,2 ∧ щель>0 β=1,2) ⟹ Wightman-реконструкция даёт КТП. Доказательство — четыре exact (os5_at_beta_*, energy_gap_positive_*); сама реконструкция OS→Wightman лишь упоминается как сделанная в ProcessWightmanConnection.v. Это связка-объявление, а не построение гильбертова пространства здесь. Классический мост Остервальдера-Шрадера в конечно-решёточной P4-форме. _(os-wightman, reconstruction, lattice-qft)_
+- **`os_inequalities_summary`** - Капстоун файла: одна теорема собирает OS2 (ограниченность) ∧ OS3 (ковариантность) ∧ OS4 (RP при β=1) ∧ OS5 (кластер), доказанная четырьмя exact из импортированных gauge-лемм. Реальное содержание (RP, кластер, спектральная щель) живёт в ReflectionPositivity/SpectralGapCorrect; здесь — агрегация под лозунгом «строгая евклидова КТП на решётке». Честно: OS1 здесь тривиальна (0<gap⟹0<gap), а RP/кластер проверены лишь при β=1,2 (две точки), не для всех β. _(capstone, OS-axioms, synthesis)_
+- **`gap_inequalities_beta_1_2`** - Вторая капстоун-теорема: OS-данные (кластер β=1,2 ∧ щель>0 β=1,2) ⟹ Wightman-реконструкция даёт КТП. Доказательство — четыре exact (os5_at_beta_*, energy_gap_positive_*); сама реконструкция OS→Wightman лишь упоминается как сделанная в ProcessWightmanConnection.v. Это связка-объявление, а не построение гильбертова пространства здесь. Классический мост Остервальдера-Шрадера в конечно-решёточной P4-форме. _(os-wightman, reconstruction, lattice-qft)_
 
 **Uniqueness - score 3 (new-framing).** Все пять OS-аксиом (аналитичность/регулярность/ковариантность/отражательная положительность/кластер) сформулированы и доказаны на КОНЕЧНОЙ ℚ-решётке в процессной рамке, плюс положительность спектра (щель/основное/возбуждённое) и капстоун OS→Wightman.
 > _Caveat:_ Содержание классично (аксиомы и реконструкция Остервальдера-Шрадера). Этот файл — коннектор: почти все теоремы = exact импортированных gauge-лемм (RP/кластер/щель доказаны в ReflectionPositivity/SpectralGapCorrect). OS1 тривиальна (0<gap⟹0<gap); RP/кластер проверены лишь при β=1,2, не ∀β; реконструкция OS→Wightman цитируется, не построена здесь. HEADER DRIFT: шапка заявляет 20 Qed, фактически 16.
@@ -9924,16 +9924,16 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `large_scale_gravity` | Theorem | ниже пересечения гравитация доминирует (gauge_dominated) |
 | `small_scale_gauge` | Theorem | выше пересечения калибровка доминирует (gravity_dominated) |
 | `gauge_gravity_parallel` | Theorem | та же мат-структура: gravity_gap = κℓ² (alias gravity_gap_val) |
-| `planck_scale_meaning` | Theorem | K* как планковский масштаб: ниже него гравитация доминирует (alias below_crossing_gravity) |
-| `path_A_B_connection` | Theorem | ★ связь Path A (F⊣G) и Path B (crossing): combined_gap ≥ 0 всегда |
+| `below_crossing_restated` | Theorem | K* как планковский масштаб: ниже него гравитация доминирует (alias below_crossing_gravity) |
+| `combined_gap_nonneg_all` | Theorem | ★ связь Path A (F⊣G) и Path B (crossing): combined_gap ≥ 0 всегда |
 | `combined_mass_gap_prediction` | Theorem | ★ ключевое предсказание: min(gauge,gravity)>0 — ToS-версия щели Янга-Миллса |
 | `path_B_complete` | Theorem | ★ Path B завершён: плоское действие=0 ∧ комбинированная щель положительна |
-| `phase_15B_stats` | Theorem | статистика фазы 15B: deficit_angle 6 = 0 |
+| `deficit_angle_6_zero` | Theorem | статистика фазы 15B: deficit_angle 6 = 0 |
 
 **Key lemmas (deep):**
 
 - **`combined_mass_gap_prediction`** - Заявленный физический хайлайт файла: на конечной решётке min(gauge_gap, gravity_gap)>0, объявленный 'ToS-версией щели Янга-Миллса'. Честно: это положительность щели для КОНКРЕТНЫХ конечных ℚ-конфигураций (gauge=289/384 — константа, gravity=κℓ²>0), а НЕ доказательство Yang-Mills mass gap (континуальный предел, существование меры) — те остаются role-limit. Над-брендинг 'mass gap prediction'/'physics continuous' нужно держать на коротком поводке: гэп с настоящей проблемой Clay = весь континуальный переход. _(mass-gap, over-branding-flag, lattice, capstone)_
-- **`path_A_B_connection`** - Наблюдение-мост: Path A дал сопряжение F⊣G (геометрия↔калибровка), Path B — crossing-процесс (гравитация↔калибровка); общий инвариант combined_gap ≥ 0. Это синтез-наблюдение поверх существующих файлов, ценность — унификация двух веток в одну сцену 'масштабно-зависимых переходов', не новая теорема. _(synthesis, adjunction, crossing)_
+- **`combined_gap_nonneg_all`** - Наблюдение-мост: Path A дал сопряжение F⊣G (геометрия↔калибровка), Path B — crossing-процесс (гравитация↔калибровка); общий инвариант combined_gap ≥ 0. Это синтез-наблюдение поверх существующих файлов, ценность — унификация двух веток в одну сцену 'масштабно-зависимых переходов', не новая теорема. _(synthesis, adjunction, crossing)_
 
 **Uniqueness - score 3 (new-framing).** Капстоун-обрамление: gauge⊗gravity как единая комбинированная щель решёточного процесса, положительная на всех конечных масштабах, с детектором пересечения K* (планковский масштаб) и мостом к сопряжению Path A.
 > _Caveat:_ 0 нового содержания — все 14 теорем делегируют в ProcessRegge/Crossing/SpectralGapCorrect. Regge+решёточная щель классичны; 'mass gap'/'physics continuous across K*' = факты о КОНЕЧНЫХ ℚ-решётках, континуальный Yang-Mills mass gap НЕ доказан (role-limit). Над-брендинг физики помечен.

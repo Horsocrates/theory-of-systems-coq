@@ -40,7 +40,7 @@ Proof. exact correlation_bounded. Qed.
 
 (** OS3 slot: the bound r^t does not grow with t.
     C(t+1) ≤ C(t) is decay; translation invariance is not stated. *)
-Theorem os3_covariant :
+Theorem correlation_bound_nonincreasing :
   forall r t, 0 <= r -> r <= 1 ->
     correlation_bound (S t) r <= correlation_bound t r.
 Proof. exact correlation_decreasing. Qed.
@@ -91,7 +91,7 @@ Theorem first_excited_pos_2 : 0 < physical_energy 1 2.
 Proof. exact first_excited_positive_2. Qed.
 
 (** Tautology P -> P; RP and RG are not in the formula *)
-Theorem rp_rg_preserved :
+Theorem prop_implies_itself :
   forall (P : Prop), P -> P.
 Proof. intros P H. exact H. Qed.
 
@@ -100,7 +100,7 @@ Proof. intros P H. exact H. Qed.
 (* ================================================================== *)
 
 (** ★ Inequalities named after OS2-OS5 (OS4 at beta = 1); Euclidean QFT remains a horizon *)
-Theorem os_axioms_complete :
+Theorem os_inequalities_summary :
   (* OS2: bounded correlations *)
   (forall r t, 0<=r -> r<=1 -> correlation_bound t r <= 1) /\
   (* OS3 slot: the bound does not grow with t *)
@@ -131,7 +131,7 @@ Qed.
 (** ★ Four inequalities about the gap at beta = 1 and beta = 2.
     The passage OS → Wightman (reconstruction) is not proved here.
     See ProcessWightmanConnection.v for what is stated there. *)
-Theorem os_to_wightman :
+Theorem gap_inequalities_beta_1_2 :
   (* os5_cluster beta means 0 < gap_M0 beta *)
   (* Reconstruction of a QFT remains a horizon *)
   os5_cluster 1 /\ os5_cluster 2 /\
