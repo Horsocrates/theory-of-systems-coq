@@ -16,7 +16,7 @@ From ToS Require Import stdlib.qchem.GrapheneDOS.
 From ToS Require Import stdlib.qchem.GrapheneTopology.
 Open Scope Q_scope.
 
-(** Graphene is a gap_graphene_eq_E_at_K: gap = 0 *)
+(** Graphene is a semimetal: gap = 0 *)
 Theorem graphene_semimetal : gap_graphene == 0.
 Proof. vm_compute. reflexivity. Qed.
 
