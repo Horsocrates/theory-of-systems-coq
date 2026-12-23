@@ -11,8 +11,8 @@ OBSERVABLE              VALUE           EXACT/LIT       ERROR    CLASS
 ⟨P⟩(β=1,M=2)          217/486=0.4465   0.4466          0.02%   DERIVED
 ⟨P⟩(β=2,M=2)          19/27=0.704      0.6978          0.8%    DERIVED
 ⟨P⟩(β=4,M=3)          86/97=0.887      0.890           0.3%    DERIVED
-sin²θ_W                3/13=0.2308      0.2312          0.2%    DERIVED
-m_W²/m_Z²              10/13=0.769      0.777           1.0%    DERIVED
+sin²θ_W                3/13=0.2308      0.2312          0.2%    AT r=3/10
+m_W²/m_Z²              10/13=0.769      0.777           1.0%    AT r=3/10
 ρ parameter             1               1               exact   DERIVED
 ν Δm²₂₁/Δm²₃₂        125/4096=0.031   0.031           0.7%    DERIVED
 n_s (spectral)          287/288=0.997    0.965           3%      FORMULA

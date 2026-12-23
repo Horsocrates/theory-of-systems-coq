@@ -7,11 +7,11 @@
     Rules:    gap = smallest eigenvalue spacing, mass from spectral gap
     Status:   complete
 
-    A fermion on the lattice: an Element with antisymmetric Rules,
-    hopping between adjacent sites with amplitude from the Rule.
-    The hopping matrix = the antisymmetric part of the Rule matrix.
-    Its eigenvalues = fermion energy levels.
-    Gap between levels = fermion mass (like gauge gap = boson mass).
+    The spectrum here is a model: level k of a lattice with n sites
+    is the number k/n, set by the definition fermion_eigenvalue.
+    fermion_hopping is the diagonal operator with these numbers; it depends
+    on the number of sites only, err_rule does not enter its definition.
+    fermion_gap is the difference of the levels 1 and 0.
 
     STATUS: 11 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -33,7 +33,7 @@ From ToS Require Import process.ProcessSpectral.
 (*  Part I: Hopping Matrix  (~6 lemmas)                               *)
 (* ================================================================== *)
 
-(** The fermionic hopping matrix: antisymmetric part of Rules *)
+(** Model spectrum: the antisymmetric part of Rules is not used in it *)
 (** Eigenvalues of antisymmetric matrix are purely imaginary *)
 (** Over Q: we track |eigenvalue| *)
 
@@ -136,12 +136,12 @@ Theorem fermion_gap_scales :
   fermion_gap sys == fermion_eigenvalue (err_nsites sys) 1.
 Proof. intros. apply fermion_gap_eq. exact H. Qed.
 
-(** Fermion mass from E/R/R: if gap stays positive, fermion is massive *)
+(** Levels do not decrease with the number k *)
 Theorem fermion_mass_criterion :
-  (* fermion_has_mass <-> gap bounded away from 0 *)
-  (* Same criterion as PMG for gauge bosons *)
-  (* Unified mass generation mechanism *)
-  (* Concrete: eigenvalues increase with k *)
+  (* fermion_has_mass is only defined above: a positive lower bound *)
+  (* for the gaps of a family of lattices. The statement here does *)
+  (* not use it and gives no criterion of mass. *)
+  (* Proved: level k is at most level k+1 when n > 0 *)
   forall n k, (0 < n)%nat ->
   fermion_eigenvalue n k <= fermion_eigenvalue n (S k).
 Proof. intros. apply fermion_eigenvalue_increasing. exact H. Qed.
@@ -150,29 +150,29 @@ Proof. intros. apply fermion_eigenvalue_increasing. exact H. Qed.
 (*  Part III: Fermion-Gauge Coupling  (~5 lemmas)                     *)
 (* ================================================================== *)
 
-(** Fermions couple to gauge fields *)
+(** Every Rule is its symmetric part plus its antisymmetric part *)
 Theorem fermion_gauge_coupling :
-  (* Fermion hopping transforms under gauge like a link variable *)
-  (* This is the minimal coupling: D = d + A *)
-  (* Derived from E/R/R: gauge acts on ALL Rules *)
-  (* Concrete: R = S + A decomposition holds for any ERR system *)
+  (* No gauge transformation enters the statement. *)
+  (* The minimal coupling D = d + A is not formalized here. *)
+  (* Below, A is the antisymmetric part, not a gauge field. *)
+  (* Proved: R = S + A decomposition holds for any ERR system *)
   forall sys i j,
   err_rule sys i j == rule_symmetric sys i j + rule_antisymmetric sys i j.
 Proof. intros. apply rule_decomposition. Qed.
 
-(** The fermion determinant is finite on finite lattice *)
+(** The level k = 0 is zero for every n *)
 Theorem fermion_determinant_finite :
-  (* On finite lattice: det(H_F) is a finite rational number *)
-  (* No fermion doubling problem in 1+1D *)
-  (* Concrete: eigenvalue at k=0 is zero (ground state) *)
+  (* No determinant is defined in this file, *)
+  (* and fermion doubling is not treated in it. *)
+  (* Proved: eigenvalue at k=0 is zero (same as fermion_eigenvalue_0) *)
   forall n, fermion_eigenvalue n 0 == 0.
 Proof. exact fermion_eigenvalue_0. Qed.
 
-(** Fermion propagator: inverse of hopping matrix *)
+(** The antisymmetric part of the Rules vanishes on the diagonal *)
 Theorem fermion_propagator :
-  (* G_F(i,j) = (H_F)^{-1}(i,j) *)
-  (* Over Q: exact rational inverse (no numerical error) *)
-  (* Poles = fermion masses *)
-  (* Concrete: antisymmetric diagonal is zero *)
+  (* No inverse matrix is defined in this file. *)
+  (* fermion_hopping has the number 0 at k = 0 (fermion_eigenvalue_0). *)
+  (* The propagator of physics is not formalized here. *)
+  (* Proved: antisymmetric diagonal is zero *)
   forall sys i, rule_antisymmetric sys i i == 0.
 Proof. intros. apply antisymmetric_diagonal. Qed.

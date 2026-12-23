@@ -92,7 +92,7 @@ Proof. simpl. unfold Qeq. simpl. lia. Qed.
     With 4 gen: 3 phases → 3× more CP.
     Still probably not enough, but in right direction. *)
 
-(** Minimum CP for baryogenesis: need at least 3 (Sakharov) *)
+(** A threshold chosen by definition: at least 3 phases; not derived from baryogenesis *)
 Definition sufficient_cp (n_gen : nat) : bool :=
   Nat.leb 3 (n_cp_phases n_gen).
 

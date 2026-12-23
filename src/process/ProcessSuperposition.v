@@ -1,9 +1,9 @@
-(** * ProcessSuperposition.v — Superposition from P1
+(** * ProcessSuperposition.v — Linear Combination and a Cross Term over Q[i]
 
     Theory of Systems — Process Physics (Wave 5, Phase G5)
 
     Elements: superposition, interference_term, mixture_vs_super
-    Roles:    P1 (whole > sum) → superposition, not mixture
+    Roles:    sum of two norms compared with the same sum plus a cross term
     Rules:    interference ≠ 0 distinguishes superposition from mixture
     Status:   complete
 
@@ -91,14 +91,14 @@ Qed.
 (* ================================================================== *)
 
 (** Mixture: whole = sum of parts (no interference) *)
-(** Superposition: whole > sum (has interference) *)
-(** P1: physical states are superpositions because P1 requires whole > sum *)
+(** Superposition: a cross term is added; its sign depends on the amplitudes *)
+(** (24/25 for 3/5 and 4/5). P1 does not enter the statements below *)
 
 (** Mixture probability: |α|² + |β|² *)
 Definition mixture_prob (alpha beta : Qi) : Q :=
   qi_norm2 alpha + qi_norm2 beta.
 
-(** Superposition probability: |α|² + |β|² + interference *)
+(** |α|² + |β|² + cross term; 49/25 > 1 at 3/5, 4/5, so not a probability *)
 Definition super_prob (alpha beta : Qi) : Q :=
   qi_norm2 alpha + qi_norm2 beta + interference_term alpha beta.
 

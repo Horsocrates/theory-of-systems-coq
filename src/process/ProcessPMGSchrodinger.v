@@ -14,7 +14,7 @@
 (*  Eigenvalues of 1D Laplacian: 2 - 2cos(kπ/(n+1))                       *)
 (*  Rational approximation: E_k ≈ k²·10/(n+1)²                           *)
 (*  Gap = E₁ - E₀ ≈ 30/(n+1)² → 0 for free particle                    *)
-(*  With confinement: gap ≈ ω + corrections → PMG                         *)
+(*  PMG is proved for the chosen w + w·(1/2)^n, not for w + 30/(n+1)²     *)
 (*                                                                           *)
 (*  STATUS: 18 Qed, 0 Admitted                                             *)
 (*  AXIOMS: none                                                             *)
@@ -295,9 +295,9 @@ Proof.
   - apply confined_gap_geo_decreasing. exact Ho.
 Qed.
 
-(** Physical meaning: confinement creates mass *)
-(** Free particle: gap → 0, no PMG → massless *)
-(** Confined: gap → ω > 0, PMG → massive *)
+(** Two chosen sequences side by side: *)
+(** 30/(n+1)² has no PMG (free_particle_no_pmg); *)
+(** w + w·(1/2)^n has PMG for w > 0. A potential and a mass do not enter *)
 Theorem confinement_creates_mass : forall w,
   0 < w ->
   (has_process_mass_gap (confined_gap_geo w)) *

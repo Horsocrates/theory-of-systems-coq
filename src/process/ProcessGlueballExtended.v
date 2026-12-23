@@ -19,7 +19,7 @@ Open Scope Q_scope.
 (* ================================================================== *)
 
 (** From SpatialHamiltonian: H_spatial has *)
-(** E(j=0) = 0, E(j=1) = 2/3 (for d_sp=1) *)
+(** E(j=0) = 0, E(j=1) = d_sp·2/9: 2/9 for d_sp=1, 2/3 for d_sp=3 *)
 (** j=1 eigenvalue of transfer matrix: t0 * exp(-E1) ~ t0 / 3 *)
 
 Definition glueball_mass_j1 : Q := 2 # 3.

@@ -90,13 +90,13 @@ Theorem mass_equals_decay : forall beta,
 Proof. intros. unfold decay_rate. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part III: Confinement → Cluster (~4 Qed)                          *)
+(*  Part III: Gap and Cluster Decay (~4 Qed)                          *)
 (* ================================================================== *)
 
-(** ★ Confinement (σ > 0) IMPLIES cluster decomposition.
-    If quarks are confined: correlations decay exponentially.
-    = particles are independent at large distance.
-    = cluster decomposition satisfied. *)
+(** ★ Two facts side by side: the spectral gap is positive,
+    and powers of gap_ratio fall below any positive threshold.
+    That confinement (σ > 0) implies cluster decomposition
+    is not stated: σ does not occur in the theorems. *)
 
 Theorem confinement_cluster_1 :
   0 < spectral_gap 1 1 0 /\

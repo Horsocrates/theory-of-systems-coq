@@ -1,4 +1,4 @@
-(** * ProcessMassHierarchy.v — P3 Levels Explain the Fermion Mass Spectrum
+(** * ProcessMassHierarchy.v — Powers of One Base on Assigned Levels
 
     Theory of Systems — Phase 27: Mass Hierarchy from P3 (File 2)
 
@@ -7,11 +7,11 @@
     Rules:    equal level spacing + exponential coupling = geometric masses
     Status:   complete
 
-    The observed mass hierarchy: m_t >> m_b >> m_c >> ... >> m_e >> m_nu
-    spans ~12 orders of magnitude. From P3: n levels with base r gives
-    mass ratio = r^n. P3 explains WHY there IS a hierarchy (levels ordered)
-    and WHY it's roughly geometric (equal level spacings).
-    P3 does NOT predict the specific base r (parameter).
+    Model: the coupling is (1/3)^distance to the Higgs level, by definition.
+    The levels of tau, muon, electron (3, 2, 1) are assigned in the records;
+    the order of the three masses follows from this choice.
+    P3 is not a premise of the statements in this file. The base, the levels
+    and the observed masses are not derived here: horizon.
 
     STATUS: 13 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -101,7 +101,7 @@ Qed.
 
 (** The mass range spans r^5 = 243 for base 3 *)
 (** Observed: m_top/m_up ~ 75000, so base ~ 9 would give 9^5 = 59049 *)
-(** The STRUCTURE (geometric) is derived; the BASE is a parameter *)
+(** Both the power form and the base are set by definition in this model *)
 
 (** Mass ratios grow with level *)
 Lemma mass_ratio_grows : forall n,
@@ -150,15 +150,15 @@ Proof.
   intros n m. unfold quark_mass_ratio. apply qpow_additive.
 Qed.
 
-(** The mass hierarchy is explained by P3 *)
+(** For 0 < r < 1 the square of r is less than r *)
 Theorem mass_hierarchy_from_p3 :
-  (* P3 gives ordered levels *)
-  (* Yukawa = base^(-distance) from multiplicative composition *)
-  (* Mass = Yukawa * VEV *)
-  (* Therefore: mass hierarchy = P3 level hierarchy *)
-  (* DERIVED: the existence and geometric nature *)
-  (* NOT DERIVED: the base r (parameter) *)
-  (* NOT DERIVED: specific mass values *)
+  (* Levels, masses and P3 do not enter the statement. *)
+  (* In the model yukawa = base^(-distance) by definition, *)
+  (* and mass = yukawa * VEV by definition (fermion_mass). *)
+  (* That n+m levels give a product is exponential_from_composition. *)
+  (* Not derived, horizon: the base r, *)
+  (* the levels of the particles, *)
+  (* the specific mass values *)
   forall r : Q, 0 < r -> r < 1 -> r * r < r.
 Proof. intros r Hr1 Hr2. assert (H : r * r < 1 * r) by (apply Qmult_lt_compat_r; lra). lra. Qed.
 

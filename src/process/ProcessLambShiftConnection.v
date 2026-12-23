@@ -25,8 +25,8 @@ Proof.
   - exact energy_2P_at_3.
 Qed.
 
-(** Sign flip at K=9: splitting changes sign *)
-(** Physical: process CONVERGES — sign change = approaching limit *)
+(** The splitting is negative at K=3 and positive at K=9; it is 0 at K=7 *)
+(** Its limit 1/8 is a theorem of LambShiftTower.v, splitting_converges, not of this file *)
 Lemma sign_flip : lamb_splitting 3 < 0 /\ 0 < lamb_splitting 9.
 Proof.
   split.

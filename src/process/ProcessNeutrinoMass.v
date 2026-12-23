@@ -4,7 +4,7 @@
 
     Elements: Majorana condition, seesaw, P3 hierarchy, suppression
     Roles:    m_ν from seesaw mechanism in E/R/R framework
-    Rules:    m_ν/m_D = (1/3)^distance, distance = P3 level separation
+    Rules:    suppression factor (1/3)^distance; the base and the distance are chosen
     Status:   complete
 
     STATUS: 20 Qed, 0 Admitted, 0 axioms
@@ -194,7 +194,7 @@ Theorem phase_C3_complete :
   is_majorana trivial_err /\
   (* Seesaw from P3 levels *)
   neutrino_suppression 6 == 1 # 729 /\
-  (* distance 15: m_ν ≈ 0.07 eV — matches observation order *)
+  (* distance 15: the factor (1/3)^15; the mass itself remains a horizon *)
   neutrino_suppression 15 == 1 # 14348907 /\
   (* Suppression decreases *)
   (forall d, neutrino_suppression (S d) <= neutrino_suppression d).

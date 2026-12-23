@@ -5,7 +5,7 @@ From ToS Require Import process.ProcessWeinbergAngle. From ToS Require Import pr
 From ToS Require Import process.ProcessPlaquette. From ToS Require Import process.ProcessNeutrinoRatio.
 From ToS Require Import process.ProcessRegge.
 Open Scope Q_scope.
-(** DERIVED from E/R/R (no free parameters): *)
+(** Values from other files; 3/13 and 10/13 are taken at r_physical := 3/10 *)
 Theorem derived_observables :
   sin2_weinberg r_physical == 3 # 13 /\
   mW_sq_over_mZ_sq == 10 # 13 /\

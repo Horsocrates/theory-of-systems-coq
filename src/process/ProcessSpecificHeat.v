@@ -22,9 +22,9 @@ Open Scope Q_scope.
 Definition discrete_specific_heat (u_plus u_mid u_minus beta delta : Q) : Q :=
   beta * beta * (u_plus - 2 * u_mid + u_minus) / (delta * delta).
 
-(** Internal energies at integer beta values (from ProcessThermodynamics) *)
-(** u(1) = 9/20, u(2) = 38/27, u(4) = 344/97 *)
-(** Also need u(3) = 3 * plaquette(3, 2) = 3 * 489/578 = 1467/578 *)
+(** Internal energies at integer beta values (from ProcessThermodynamics): *)
+(** u(1) = 9/20 at M=1, u(2) = 38/27 at M=2, u(4) = 344/97 at M=3; *)
+(** u(3) = 3 * plaquette(3, 2) = 1467/578 at M=2: the cut-offs differ *)
 
 Definition u3 : Q := 3 * (489 # 578).
 
@@ -48,8 +48,8 @@ Lemma C_beta_2_value : C_beta_2 == 216296 # 312120.
 Proof. unfold C_beta_2. ring. Qed.
 
 (** 216296/312120 = 0.693 *)
-(** This is the specific heat at beta=2 *)
-(** Physical: no phase transition in 1+1D → C smooth *)
+(** The number at beta=2 combines u(1) at M=1 with u(2), u(3) at M=2 *)
+(** Smoothness of C and phase transitions are not stated in this file *)
 
 Lemma C_beta_2_positive : 0 < C_beta_2.
 Proof. unfold C_beta_2. unfold Qlt; simpl; lia. Qed.

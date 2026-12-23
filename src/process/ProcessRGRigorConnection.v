@@ -59,7 +59,7 @@ Definition gap_positive_all_steps_connected :=
   RGContraction.gap_positive_all_steps.
 
 (* Physical: beta increases under RG while artifacts decrease *)
-(* Double contraction: coupling flows to UV, artifacts to zero *)
+(* Artifacts are smaller at each step and positive; a limit 0 is not stated *)
 
 (* === HigherOrderRG connections === *)
 (* Quartic and sextic corrections are bounded *)
@@ -97,8 +97,8 @@ Definition anisotropy_controls_breaking_connected :=
 Definition irrelevant_operators_summary_connected :=
   IrrelevantOperators.irrelevant_operators_summary.
 
-(* Physical: lattice artifacts → 0 under RG iterations *)
-(* In Wilson classification: these operators are irrelevant *)
+(* Artifact size is positive and smaller at larger beta; no limit is stated *)
+(* artifact_dimension is a number greater than 4 (irrelevant_operators_summary) *)
 
 (* === LatticeRG connections === *)
 (* Lattice-specific RG: gap preserved, spacing halved *)
@@ -122,7 +122,7 @@ Definition lattice_rg_summary_connected :=
   LatticeRG.lattice_rg_summary.
 
 (* Physical: RG on lattice preserves physical mass gap *)
-(* Asymptotic freedom: coupling weakens at short distances *)
+(* asymptotic_freedom: b0*beta*beta > 0 for beta > 0; no scale enters it *)
 
 (* === RGFlow connections === *)
 (* Contraction, convergence, unique fixed point *)
@@ -143,7 +143,7 @@ Definition rg_gap_to_millennium_connected :=
   RGFlow.rg_gap_to_millennium.
 
 (* Physical: RG flow has unique IR fixed point *)
-(* Gap survives the flow → continuum mass gap exists *)
+(* The gap at the fixed point is positive; a continuum limit is not stated *)
 
 (* === RGConvergence connections === *)
 (* Process-theoretic RG convergence *)
@@ -174,8 +174,8 @@ Definition gap_robust_connected :=
 Definition perturbation_summary_connected :=
   PerturbationRG.perturbation_summary.
 
-(* Physical: mass gap survives all perturbative corrections *)
-(* The gap is structurally stable, not a fine-tuning artifact *)
+(* su2_mass_gap is positive on [2, 4]; the maps with a quartic and with *)
+(* a sextic term are treated one by one, not all corrections at once *)
 
 (* === Synthesis === *)
 

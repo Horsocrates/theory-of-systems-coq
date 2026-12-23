@@ -34,7 +34,7 @@ Proof. rewrite weinberg_from_derived_r. lra. Qed.
 (* ================================================================== *)
 
 (** At K=0 (Planck): κ(0) = 1/10, gut_coupling = 1 *)
-(** → gravity and gauge SAME ORDER at Planck! *)
+(** gut_coupling is 1 by definition, so their closeness is a choice, not a result *)
 Theorem planck_unification :
   kappa_at_resolution 0 == 1 # 10 /\
   gut_coupling == 1.
@@ -44,7 +44,7 @@ Proof.
   - unfold gut_coupling. reflexivity.
 Qed.
 
-(** Ratio at Planck: g²/κ = 1/(1/10) = 10 — NOT 10³⁸, just 10 *)
+(** Ratio of these two numbers: 1/(1/10) = 10; the observed 10³⁸ remains a horizon *)
 Lemma planck_ratio : gut_coupling / kappa_at_resolution 0 == 10.
 Proof. rewrite kappa_planck. unfold gut_coupling. field. Qed.
 
@@ -68,21 +68,21 @@ Proof. reflexivity. Qed.
 (*  Part IV: The Complete Picture                                       *)
 (* ================================================================== *)
 
-(** ★★★ FROM A = EXISTS TO ALL OF PHYSICS ★★★ *)
+(** ★★★ THE NUMBERS OF THE MODEL ★★★ *)
 (**
-   A = exists
-     → L1-L5, P1-P4, E/R/R
+   Intended reading, not proved in this file:
+     A = exists → L1-L5, P1-P4, E/R/R
      → N_roles ≥ 2 → SU(2) → dim(G) = 3
      → D_spatial = 3 → D_spacetime = 4 → metric_comp = 10
 
-     → κ = 1/10        (DERIVED: gravity coupling)
-     → r = 3/10         (DERIVED: electroweak mixing)
-     → sin²θ = 3/13     (DERIVED: Weinberg angle, 0.2% off)
-     → m_W²/m_Z² = 10/13 (DERIVED: mass ratio)
-     → hierarchy = K²    (DERIVED: gravity weak at high K)
+     → κ = 1/10        (from the given number 10)
+     → r = 3/10         (from 3 and the given number 10)
+     → sin²θ = 3/13     (r/(1+r); 0.2% from the measured value)
+     → 1 − sin²θ = 10/13 (read as m_W²/m_Z²; no masses in the formula)
+     → hierarchy = 10·(K+1)² (ProcessHierarchyResolution.v)
 
-   ONLY FREE PARAMETER: α_EM (absolute electromagnetic coupling)
-   Everything else: DERIVED from the structure of existence.
+   α_EM is not derived (absolute electromagnetic coupling).
+   Matching these numbers with measured quantities remains a horizon.
 *)
 
 Theorem gauge_gravity_unified :

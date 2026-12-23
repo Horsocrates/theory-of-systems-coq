@@ -4,7 +4,7 @@
 
     Elements: eft_coupling, eft_threshold, eft_tower
     Roles:    effective field theory as RG at different scales
-    Rules:    heavy modes decouple, EFT coupling runs differently at each scale
+    Rules:    one RG step repeated; thresholds given as a table; mode count = total - n
     Status:   complete
 
     STATUS: 20 Qed, 0 Admitted, 0 axioms

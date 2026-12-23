@@ -23,7 +23,7 @@ Open Scope Q_scope.
    stdlib/         Math library
    extraction/     OCaml code generation
 
-   25+ VERIFIED OBSERVABLES:
+   OBSERVABLES OF THE PROJECT (stated below: 3 values and 1 inequality):
    P at 7 beta values (0.01-0.8% accuracy)
    sin2(theta_W) = 3/13 (0.2%)
    m_W2/m_Z2 = 10/13 -> 0.7760 at 1-loop (0.12%)

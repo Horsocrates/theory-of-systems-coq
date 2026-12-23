@@ -49,11 +49,11 @@ From ToS Require Import process.ProcessRegge.
 Theorem step3_complete :
   (* Phase 18: E/R/R -> gauge invariance — same_role reflexive *)
   (forall (Sys : ERRSystem) i, same_role Sys i i) /\
-  (* Phase 19: P3 + P1 -> metric + gravity bounds — curvature nonneg *)
+  (* Phase 19: total_curvature, the number of edges of G, is nonnegative *)
   (forall G, 0 <= total_curvature G) /\
   (* Phase 19.5: L4 -> variational -> flat total deficit = 0 *)
   (forall K, total_deficit_sum K (fun _ => 6%nat) == 0) /\
-  (* Phase 20: D=3 spatial is minimum viable + most stable *)
+  (* Phase 20: viable_dimension fails at D=1 and D=2, holds at D=3 *)
   (~ viable_dimension 1 /\ ~ viable_dimension 2 /\ viable_dimension 3).
 Proof.
   split; [exact same_role_refl |
@@ -77,7 +77,7 @@ Proof. exact gauge_zero_identity. Qed.
 
 (** Phase 19 contribution *)
 Theorem step3_phase19 :
-  (* P3 -> metric -> gravity: graph distance is zero for self *)
+  (* graph_distance from i to itself is 0; the order F does not enter it *)
   forall (F : FiniteOrder) i, graph_distance F i i == 0.
 Proof. exact graph_dist_zero. Qed.
 
@@ -90,12 +90,12 @@ Proof. intros. apply flat_lattice_zero_action. Qed.
 
 (** Phase 20 contribution *)
 Theorem step3_phase20 :
-  (* D=3 spatial: minimum viable + most stable *)
+  (* The statement: spacetime_graviton_dof 3 = 2 *)
   (* 3+1D has 2 graviton DOF *)
   spacetime_graviton_dof 3 = 2%Z.
 Proof. rewrite sdof_3. reflexivity. Qed.
 
-(** Phase 20 concrete: D3 is optimal *)
+(** D=1 and D=2 are not viable, D=3 is; larger D are not compared *)
 Theorem step3_D3_optimal :
   ~ viable_dimension 1 /\
   ~ viable_dimension 2 /\
@@ -110,9 +110,9 @@ Qed.
 (*  Part II: What Is Derived — Complete List  (~6 lemmas)             *)
 (* ================================================================== *)
 
-(** Everything derived from A = exists *)
+(** Collected statements; A = exists is not a premise of this theorem *)
 Theorem everything_derived :
-  (* FROM A = exists: P1-P4 + vacuum flat + D3 optimal + mass gap > 0 *)
+  (* P1-P4 formalized; flat deficit 0; D=1, 2 not viable, 3 viable; 0 < 289/384 *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (forall K, total_deficit_sum K (fun _ => 6%nat) == 0) /\
   (~ viable_dimension 1 /\ ~ viable_dimension 2 /\ viable_dimension 3) /\

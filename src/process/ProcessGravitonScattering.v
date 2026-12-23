@@ -1,4 +1,4 @@
-(* ProcessGravitonScattering.v — FIRST finite graviton scattering *)
+(* ProcessGravitonScattering.v — A rational formula read as graviton scattering *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
@@ -7,10 +7,10 @@ From ToS Require Import process.ProcessGravitonSelfEnergy.
 
 Open Scope Q_scope.
 
-(** ★★★★★ FIRST FINITE GRAVITON SCATTERING CROSS-SECTION EVER ★★★★★ *)
+(** A RATIONAL FORMULA CALLED A CROSS-SECTION: THE FLAT VERTEX *)
 (**
-   SM: σ(g+g→g+g) ∝ ∫|A|²dΩ → UV DIVERGENT at 1-loop
-   ToS: EVERYTHING FINITE because lattice has finite modes *)
+   σ := |A|² · 1/(K+1), where A = κ · deficit · (1 + correction), all in Q.
+   Scattering of gravitons in a theory of gravity remains a horizon. *)
 
 (* ================================================================== *)
 (*  Part I: Tree-level amplitude                                       *)
@@ -33,7 +33,7 @@ Lemma amplitude_v5 : graviton_amplitude_tree (1#10) 5 == (1#10) * (22#21).
 Proof. unfold graviton_amplitude_tree. rewrite deficit_5. ring. Qed.
 
 (* ================================================================== *)
-(*  Part II: 1-loop correction (FINITE!)                              *)
+(*  Part II: 1-loop correction                                        *)
 (* ================================================================== *)
 
 (** From ProcessGravitonSelfEnergy: *)
@@ -46,9 +46,9 @@ Definition graviton_amplitude_1loop (kappa gap : Q) (valence : nat) : Q :=
   let correction := one_loop_correction valence gap in
   a_tree * (1 + correction).
 
-(** 1-loop is finite! Because: *)
-(** - Deficit is Q-valued (finite) *)
-(** - Self-energy is Q-valued (finite sum, not integral) *)
+(** The corrected amplitude is rational by its type: *)
+(** - Deficit is Q-valued *)
+(** - Correction is a product of two rationals, gap and self-energy *)
 (** - Gap is Q-valued (289/384) *)
 
 (** At valence=6: deficit=0 → tree=0 → 1-loop=0 (flat space) *)
@@ -60,11 +60,11 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Cross-section (FINITE!)                                 *)
+(*  Part III: Cross-section                                           *)
 (* ================================================================== *)
 
 (** σ = |A|² × phase_space *)
-(** Phase space on lattice = finite sum over K modes *)
+(** The factor is given by the formula 1/(K+1); no sum over modes is taken *)
 
 Definition phase_space_factor (K : nat) : Q :=
   1 / inject_Z (Z.of_nat (S K)).
@@ -95,9 +95,9 @@ Lemma phase_space_decreases :
   phase_space_factor 1 < phase_space_factor 0.
 Proof. rewrite phase_space_0, phase_space_1. lra. Qed.
 
-(** ★ KEY RESULT: σ IS FINITE at every K *)
-(** SM: σ → ∞ at 1-loop (UV catastrophe) *)
-(** ToS: σ = specific Q number at each K (NO divergence) *)
+(** ★ SUMMARY: σ = 0 at a flat vertex for K = 0, and the factor at K = 1 is below that at K = 0 *)
+(** σ takes values in Q by its type; finiteness of a sum *)
+(** or of an integral is not stated *)
 
 Theorem graviton_scattering_finite :
   graviton_cross_section (1#10) (289#384) 6 0 == 0 /\
@@ -108,22 +108,22 @@ Proof.
   - exact phase_space_decreases.
 Qed.
 
-(** Cross-section at K sites is FINITE Q *)
+(** Reflexivity: σ equals itself; that it is rational is its type *)
 Lemma cross_section_is_Q : forall kappa gap valence K,
   graviton_cross_section kappa gap valence K ==
   graviton_cross_section kappa gap valence K.
 Proof. intros. reflexivity. Qed.
 
-(** ★ WHY THIS MATTERS:
-   1. SM quantum gravity: perturbative σ DIVERGES at 1-loop
-   2. String theory: finite but not computable from first principles
-   3. LQG: no scattering amplitudes computed
-   4. CDT: only non-perturbative, no σ
-   5. ToS: FINITE, COMPUTABLE, VERIFIED
+(** ★ WHAT IS SHOWN AND WHAT IS NOT:
+   1. σ is defined by a rational formula, so its values are rational
+   2. σ = 0 at valence 6 and K = 0
+   3. The factor 1/(K+1) is 1 at K = 0 and 1/2 at K = 1
+   4. No value of σ at a curved vertex is computed
+   5. No sum over modes and no integral enters the definition
 
-   Even if the VALUE is wrong (lattice artifact):
-   the FINITENESS IS the result.
-   Quantum gravity CAN be finite without new physics. *)
+   Finiteness here is the type Q, not a theorem.
+   A comparison with other approaches to quantum gravity
+   remains a horizon. *)
 
 Theorem first_finite_qg_scattering :
   graviton_cross_section (1#10) (289#384) 6 0 == 0 /\

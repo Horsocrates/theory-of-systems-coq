@@ -15,10 +15,10 @@ Proof. unfold Qeq; simpl; lia. Qed.
 (** m_μ/m_τ: 1/3 ≈ 0.333 vs exp 1/17 ≈ 0.059 → 6× off *)
 Lemma muon_tau_off : ~((1#3) == 1 # 17).
 Proof. unfold Qeq; simpl; lia. Qed.
-(** WHY neutrino works but leptons don't:
+(** Where the number 5/16 comes from:
     5/16 = (1/3)·(15/16) = P3_base × gap₃D(2)
-    Neutrino masses involve ONLY the dimensional gap
-    Charged lepton masses involve Yukawa couplings = free parameters *)
+    Why a neutrino mass ratio should be its cube, and why
+    the charged leptons differ, is not derived: a horizon *)
 Theorem neutrino_from_gap : (1#3) * gap_formula 2 == 5 # 16.
 Proof. rewrite gap_formula_2. unfold Qeq; simpl; lia. Qed.
 (** HONEST: specific fermion mass ratios NOT explained by P3 alone *)
@@ -26,6 +26,6 @@ Proof. rewrite gap_formula_2. unfold Qeq; simpl; lia. Qed.
 Theorem fermion_mass_status :
   (5#16)*(5#16)*(5#16) == 125 # 4096 /\  (* neutrino: 0.7% ★ *)
   ~((1#3)*(1#3) == 1 # 207) /\            (* electron/muon: fails *)
-  (1#3) * gap_formula 2 == 5 # 16.        (* why neutrino works *)
+  (1#3) * gap_formula 2 == 5 # 16.        (* 5/16 through the gap *)
 Proof. split; [|split]; [exact neutrino_success|exact electron_muon_exp|exact neutrino_from_gap]. Qed.
 Definition fermion_mass_count := 7%nat.

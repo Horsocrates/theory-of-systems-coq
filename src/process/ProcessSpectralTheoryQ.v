@@ -119,8 +119,8 @@ Qed.
 
 (** ★ Eigenvalue as PROCESS: *)
 (** lambda(n) = midpoint of bisection interval at step n *)
-(** {lambda(n)} is a Cauchy process over Q *)
-(** The eigenvalue IS this process (P4 philosophy) *)
+(** Not proved here: {lambda(n)} is a Cauchy process over Q *)
+(** The eigenvalue as this process is the reading of P4, not a statement here *)
 
 (* ================================================================== *)
 (*  Part IV: Gershgorin Circles over Q                                *)

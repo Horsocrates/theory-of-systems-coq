@@ -10,19 +10,19 @@ From ToS Require Import process.ProcessFriedmann.
 From ToS Require Import process.ProcessRegge.
 Open Scope Q_scope.
 
-(** ★★★ GR FROM THEORY OF SYSTEMS ★★★ *)
+(** ★★★ SIX EQUALITIES FOR FORMULAS OF GRAVITY ★★★ *)
 (**
-   DERIVATION: A=exists → P3 → metric → Regge → Einstein
+   The formulas are taken ready-made; their derivation remains a horizon.
 
-   14 VERIFIED GR OBSERVABLES:
-   Time dilation f = 1−2M/r at 4 radii            (exact Q)
-   c_gw = c (speed ratio = 1)                      (GW170817)
-   GW polarizations = 2                            (LIGO/Virgo)
-   Precession = 6πM/r at 3 radii                   (Mercury formula)
-   Light deflection = 4M/r at 3 radii               (Eddington formula)
-   Friedmann H² = 8πρ/3                            (cosmology)
-   + Hawking, entropy, deficit (already computed)
-   + r = 1/36, n_s = 287/288 (cosmology)
+   gr_complete joins, for M = 5:
+   f = 1−2M/r at r = 15 is 1/3                     (exact Q)
+   c_gw = c (speed ratio = 1)                      (both set to 1)
+   Precession 6πM/r at r = 1000 is 33/350          (π ≈ 22/7)
+   Light deflection 4M/r at r = 1000 is 1/50       (exact Q)
+   Deficit angle at valence 6 is 0                 (flat vertex)
+   Friedmann H² = 8πρ/3, ρ defined as 21H²/176     (consistency check)
+   Other radii, polarizations, Hawking temperature,
+   r = 1/36 and n_s = 287/288 are in other files
 *)
 
 Theorem gr_complete :
@@ -52,6 +52,6 @@ Qed.
 (** κ = 1/10 chosen (physical ≈ 10⁻³⁸) *)
 (** Strong-field computations (r/M ≈ 3-20) *)
 (** Continuum limit not formalized *)
-(** π ≈ 22/7 (0.04% error in precession/deflection) *)
+(** π ≈ 22/7 (0.04% error in precession); no π in the deflection 4M/r *)
 
 Definition gr_synthesis_count := 1%nat.

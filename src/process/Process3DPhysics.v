@@ -4,7 +4,7 @@
 
     Elements: sigma_3d, dimension ladder, gap_formula connection
     Roles:    first 3D confinement from existing Gap3D results
-    Rules:    gap_3d = 15/16 -> sigma_3d ~ ln(16) ~ 2.773
+    Rules:    gap_3d = 15/16 -> sigma_3d = 15/16 at order 1
     Status:   complete
 
     STATUS: 13 Qed, 0 Admitted, 0 axioms
@@ -27,7 +27,7 @@ From ToS Require Import gauge.Gap3D.
 (* ================================================================== *)
 
 (** 3D string tension at beta=8: sigma_3d = neg_ln_taylor(15/16, N) *)
-(** gap_3d = 15/16 -> sigma = -ln(1/16) = ln(16) = 4*ln(2) ~ 2.773 *)
+(** Order 1 gives 15/16; ln(16) = 4*ln(2) ~ 2.773 is a role-limit, not stated here *)
 
 Definition sigma_3d (order : nat) : Q :=
   neg_ln_taylor (15 # 16) order.

@@ -66,8 +66,8 @@ Proof.
   unfold Qeq; simpl; lia.
 Qed.
 
-(** Order of magnitude: *)
-(** Leading: alpha^2 * P / (1-P)^2 *)
+(** Closed form for the weight t (the sum above has the weight t^2): *)
+(** alpha^2 * P / (1-P)^2 = alpha^2 * Sum_t t * P^t; not proved here *)
 Definition hvp_leading (P : Q) : Q :=
   alpha_em * alpha_em * P / ((1 - P) * (1 - P)).
 
@@ -97,7 +97,7 @@ Qed.
 (** 5. Our 1+1D SU(2) is NOT real QCD (3+1D SU(3)) *)
 (** 6. We compute a "HVP-like" quantity, not THE HVP *)
 
-(** The FRAMEWORK works: lattice HVP as convergent Q-valued sum *)
+(** Proved: the first values of this Q-valued sum; its convergence is not *)
 (** The NUMBERS need real QCD input for physics *)
 
 Theorem hvp_framework :

@@ -13,9 +13,9 @@
     Quantum gravity effects = departure from ground state (flat + vacuum)
     = nonzero physical_emergence = nonzero adjunction defect = P1
 
-    The "Planck scale" = where emergence becomes O(1)
-    Below Planck: emergence small = perturbative quantum gravity
-    At Planck: emergence O(1) = strong quantum gravity
+    planck_threshold is a definition: two neighbouring steps of a family lie
+    on the two sides of a chosen threshold. That such a step exists
+    is not proved for any family in this file.
 
     STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -89,10 +89,10 @@ Definition planck_threshold (G_family : nat -> QGeometry)
     weak_gravity (G_family n_planck) (gc_family n_planck) threshold /\
     strong_gravity (G_family (S n_planck)) (gc_family (S n_planck)) threshold.
 
-(** ★ The Planck scale = where emergence crosses threshold.
-    This is the same structure as the j=0 ↔ j=1 crossing:
-    find where a Q-valued process crosses a value.
-    Same method: look for level n where emergence_n < θ ≤ emergence_{n+1}. *)
+(** ★ For every configuration emergence is below the threshold or not
+    (same statement as weak_or_strong).
+    A level n with emergence_n < θ ≤ emergence_{n+1} is described by
+    planck_threshold; its existence is not proved here. *)
 Theorem planck_interpretation :
   forall G gc threshold,
     weak_gravity G gc threshold \/ strong_gravity G gc threshold.
@@ -135,25 +135,25 @@ Lemma perturbative_nonneg : forall G gc,
   0 <= perturbative_correction G gc.
 Proof. intros. unfold perturbative_correction. apply emergence_nonneg. Qed.
 
-(** At order 0 (emergence = 0): classical GR + classical fields.
-    At order 1 (small emergence): one-loop quantum gravity.
-    The process adjunction defect = the loop expansion parameter. *)
+(** physical_emergence is nonnegative. The premise with eps
+    is not needed for the conclusion; an expansion in loops
+    is not defined in this file. *)
 Theorem perturbative_regime : forall G gc eps,
   physical_emergence G gc < eps ->
-  (* GR and QFT decouple up to error eps *)
-  (* Strict adjunction holds approximately with defect < eps *)
+  (* GR and QFT do not enter the statement, *)
+  (* nor does an approximate form of the strict adjunction *)
   0 <= physical_emergence G gc.
 Proof. intros. apply emergence_nonneg. Qed.
 
-(** Connection to Yang-Mills result:
-    At flat geometry (emergence = 0): pure gauge theory.
-    Mass gap = 289/384 (from ProcessMassGap.v).
-    With small emergence: gap modified by O(emergence). *)
+(** A chosen formula: the number 289/384 (from ProcessMassGap.v)
+    minus quantization_strength G. The correction is set by definition,
+    not derived; beta does not enter the formula.
+    For a flat geometry the correction is 0 (corrected_gap_flat). *)
 
 Definition gravity_corrected_gap (beta : Q) (G : QGeometry) : Q :=
   (289#384) - quantization_strength G.
-  (* Leading correction: gap reduced by gravitational effects.
-     (Very simplified — real correction would be more complex.) *)
+  (* The sign and the size of the correction are a choice
+     made in this definition. *)
 
 (** Flat geometry: no correction, pure gauge gap *)
 Lemma corrected_gap_flat : forall beta n,
@@ -193,16 +193,16 @@ Theorem nonperturbative_still_defined : forall G gc,
   0 <= physical_emergence G gc.
 Proof. intros. apply emergence_nonneg. Qed.
 
-(** The process adjunction handles the non-perturbative regime
-    Where strict adjunction (classical unification) fails.
-    Process adjunction (P4 unification) succeeds.
-    Because: the defect is always FINITE (Q-valued). *)
+(** physical_emergence is nonnegative for every configuration.
+    That it is a rational number follows from its type Q.
+    An upper bound and a comparison with the strict adjunction
+    are not stated. *)
 Theorem p4_handles_planck :
-  (* At any scale n (including "Planck"):
-     adj_defect_unit is a finite rational number
-     adj_defect_counit is a finite rational number
-     The process adjunction gives a well-defined relationship
-     No infinities. No divergences. No completion. *)
+  (* The statement has no scale n and no bound from above:
+     for each G and gc
+     the value physical_emergence G gc
+     is a rational number by its type
+     and is at least 0 by the statement *)
   forall G gc, 0 <= physical_emergence G gc.
 Proof. intros. apply emergence_nonneg. Qed.
 
@@ -212,10 +212,10 @@ Lemma strong_still_finite : forall G gc threshold,
   0 <= physical_emergence G gc.
 Proof. intros. apply emergence_nonneg. Qed.
 
-(** ★ The key insight: no UV catastrophe under P4.
-    Classical QG diverges at Planck scale because R is assumed.
-    Under P4: everything is Q-valued, finite, computable.
-    The "Planck catastrophe" simply doesn't arise. *)
+(** ★ The same statement: physical_emergence is nonnegative.
+    It is the sum of quantization_strength and backreaction_strength.
+    Divergences of quantum gravity are not defined in this file,
+    and the statement says nothing about them. *)
 Theorem no_planck_catastrophe :
   forall G gc, 0 <= physical_emergence G gc.
 Proof. exact emergence_nonneg. Qed.
@@ -235,20 +235,20 @@ Proof. intros. apply quantization_nonneg. Qed.
 (*  Part IV: Black Hole Information  (~5 Qed)                         *)
 (* ================================================================== *)
 
-(** The information paradox through the lens of P1:
-    A black hole has large emergence (strong gravity).
-    The round trip Geom → Gauge → Geom loses metric information.
-    This loss IS the information paradox.
+(** The statement below is again: physical_emergence is nonnegative.
+    A black hole, a quantity of information and its loss
+    are not defined in this file; the word information
+    names here the number physical_emergence.
 
-    Under P4: the "lost" information isn't lost —
-    it's in the DEFECT (the gap between strict and process adjunction).
-    The defect is always a finite rational number.
-    Information is not destroyed — it's in the coupling. *)
+    That this number is the sum of quantization_strength and
+    backreaction_strength is info_preserved_in_adjunction below.
+    The information paradox of black holes
+    is not treated by these statements. *)
 
 Theorem information_in_defect : forall G gc,
-  (* The "missing" information from the round trip =
-     quantization_strength(G) + backreaction_strength(gc) =
-     physical_emergence = finite, well-defined, computable *)
+  (* physical_emergence(G, gc) =
+     quantization_strength(G) + backreaction_strength(gc),
+     a rational number by its type *)
   0 <= physical_emergence G gc.
 Proof. intros. apply emergence_nonneg. Qed.
 

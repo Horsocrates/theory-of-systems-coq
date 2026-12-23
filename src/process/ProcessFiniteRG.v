@@ -18,10 +18,10 @@ Open Scope Q_scope.
 (*  FINITE RENORMALIZATION GROUP                                       *)
 (*                                                                    *)
 (*  Standard: S(ℓ) divergent → regularize → subtract → finite        *)
-(*  P4: S(K) finite at every K → iterate contraction → converge      *)
+(*  P4: S(K) finite at every K → iterate a rational map step by step *)
 (*                                                                    *)
-(*  The RG IS a contraction mapping on Q sequences.                   *)
-(*  Fixed point = physical coupling. Banach → exists + unique.        *)
+(*  rg_step u = 2u - u^2/4: fixed points 0 and 4, direction of a step. *)
+(*  Contraction is not proved here; see gauge/NonlinearRG.v (4β/(1+β)). *)
 (* ================================================================== *)
 
 (* ================================================================== *)
@@ -31,7 +31,7 @@ Open Scope Q_scope.
 (** RG map: f(β) = 4β/(1+β) *)
 (** Not proved here: |f(β₁)−f(β₂)| ≤ (16/25)·|β₁−β₂| on [3/2, B], B ≥ 4; proved in gauge/NonlinearRG.v, rg_quad_is_contraction *)
 
-(** RG β grows unboundedly — artifacts vanish *)
+(** beta_after_n_steps is never below its start β₀, for β₀ > 0 *)
 (** From gauge/RGContraction: beta_after_n grows linearly *)
 Theorem beta_grows : forall beta0 n,
   0 < beta0 -> beta0 <= beta_after_n_steps beta0 n.
@@ -122,13 +122,13 @@ Proof. exact rg_decreases_above_4. Qed.
       Better: no divergences. But: functional integral undefined.
 
    3. P4 (process):
-      Finite sum at scale K → iterate contraction → converges
+      Finite sum at scale K → iterate a rational map step by step
       Best: no divergences, no functional integral.
-      The RG IS a well-defined map on Q^n.
-      Convergence PROVED (Banach). *)
+      Here: two maps of one rational number, rg_map_quadratic and rg_step.
+      Convergence of the steps is not proved in this file. *)
 
-(** Asymptotic freedom: g → 0 in UV (u → 0) *)
-(** Confinement: g → large in IR (u → 4) *)
+(** The two fixed points of rg_step. Asymptotic freedom is read at u = 0, *)
+(** confinement at u = 4; both readings remain a horizon *)
 Theorem af_and_confinement :
   rg_step 0 == 0 /\ rg_step 4 == 4.
 Proof.

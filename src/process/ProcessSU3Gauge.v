@@ -7,10 +7,10 @@
     Status:   complete
 
     SU(3) = gauge group for 3 Roles (colors).
-    E/R/R with nroles=3 gives 3x3 matrix Rules and SU(3) gauge invariance.
-    First SU(3) result: Wilson loop as ordered product of 3x3 matrices.
+    Here a link is any 3x3 matrix over Q; the trace of a product of four links
+    does not change under conjugation by one permutation matrix perm_cycle.
 
-    STATUS: ~20 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -173,12 +173,12 @@ Qed.
 (* ================================================================== *)
 
 Theorem phase_55_complete :
-  (* 3x3 matrix algebra: mul, trace, det *)
-  (* Trace cyclicity for 3x3 *)
-  (* Gauge invariance: Tr(G R Ginv) = Tr(R) for 3x3 *)
-  (* SU(3) Wilson loop gauge-invariant *)
-  (* 8 generators (N^2-1) *)
-  (* First SU(3) plaquette observable *)
+  (* The statement: trace of the unit matrix 3, its determinant 1, *)
+  (* and 3 * 3 - 1 = 8 (a number; generators are not defined as a basis). *)
+  (* Proved above: the trace of a product of four links *)
+  (* does not change under conjugation by perm_cycle *)
+  (* (su3_wilson_loop_invariant); *)
+  (* other gauge matrices are not treated *)
   mat_trace_3 mat_id_3 == 3 /\
   mat_det_3 mat_id_3 == 1 /\
   (su3_nroles * su3_nroles - 1 = 8)%nat.

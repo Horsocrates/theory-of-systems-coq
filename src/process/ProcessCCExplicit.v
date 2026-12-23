@@ -47,7 +47,7 @@ Proof. unfold vacuum_density_K0. rewrite E_vac_K0_value. field. Qed.
 
 (** Key: at K=0, density = 7/16 (in lattice units) *)
 (** At K=1: we add excited mode energy, but divide by 2 *)
-(** Density DECREASES with K *)
+(** By density_shrinks the density is K·e/(K+1); no decrease in K is stated *)
 
 (** Using total_fluctuation from ProcessVacuumEnergy *)
 (** Mode energy at order 1, β=1 *)
@@ -62,13 +62,13 @@ Proof. unfold total_fluctuation. simpl. ring. Qed.
 
 (** ★ The CC "problem" is a problem of INFINITY *)
 (** Standard: Σ_∞ → ∞ → mismatch *)
-(** P4: Σ_K → finite → finite/(K+1) → small *)
+(** P4: Σ_K → finite at every K *)
 (** No fine-tuning. No cancellation. Just FINITENESS. *)
 
-(** For large K: *)
-(** ρ_vac = total_fluctuation(K, e) / (K+1) *)
-(** e is finite, K grows → ρ_vac → e/K → 0 *)
-(** = CC naturally small because lattice has many sites *)
+(** The limit ρ_vac → 0 for large K: not proved here; the formula does not give it. *)
+(** ρ_vac = total_fluctuation(K, e) / (K+1) = K·e/(K+1) *)
+(** This is 0 at K = 0 and e/2 at K = 1, so it is not e/K. *)
+(** The small observed value of the constant remains a horizon *)
 
 Lemma density_shrinks : forall K e,
   0 < e -> 0 < inject_Z (Z.of_nat (S K)) ->
@@ -80,8 +80,8 @@ Qed.
 
 (** ★ Compare: ρ_observed / M_Planck⁴ ≈ 10⁻¹²² *)
 (** On lattice: ρ_vac / t₀ ≈ K/(K+1) · (e/t₀) for K modes *)
-(** If K ≈ 10¹²²: the ratio is naturally 10⁻¹²² *)
-(** = CC is small because lattice has MANY sites *)
+(** The factor K/(K+1) is at least 1/2 for K ≥ 1: it does not make the ratio small *)
+(** The observed value 10⁻¹²² remains a horizon *)
 
 Theorem cc_from_finiteness :
   0 < E_vac_K0 /\ E_vac_K0 == 7 # 16.
@@ -92,9 +92,9 @@ Proof.
 Qed.
 
 Theorem cc_naturally_small :
-  (* E_vac is FINITE at every K — no divergence *)
-  (* Density = E_vac / Volume → 0 as Volume → ∞ *)
-  (* No fine-tuning needed *)
+  (* Two positivity facts: E_vac at K=0 and one mode energy at β=1 *)
+  (* A limit of the density is not stated *)
+  (* Smallness of the constant is not stated: a horizon *)
   0 < E_vac_K0 /\ 0 < mode_energy 1 1.
 Proof.
   split.

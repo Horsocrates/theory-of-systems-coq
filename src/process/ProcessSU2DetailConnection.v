@@ -92,7 +92,7 @@ Definition su2_transfer_summary_connected :=
 Definition su2_transfer_main_connected :=
   SU2TransferMatrix.su2_transfer_main.
 
-(* Physical: SU(2) mass gap 3× larger than U(1) *)
+(* su2_gap_vs_u1: for 0 < beta < 8 the SU(2) gap is greater than the U(1) gap *)
 
 (* === SU2Synthesis connections === *)
 
@@ -110,7 +110,7 @@ Definition confinement_main_connected :=
 Definition three_mechanisms_missing_connected :=
   ConfinementCorrection.three_mechanisms_missing.
 
-(* Physical: corrections beyond leading-order confinement *)
+(* confinement_main: no map-compatible correction keeps the gap above m > 0 *)
 
 (* === InstantonEnhanced connections === *)
 
@@ -120,7 +120,7 @@ Definition instanton_main_connected :=
 Definition wall_is_artifact_connected :=
   InstantonEnhanced.wall_is_artifact.
 
-(* Physical: instanton contributions enhance the gap *)
+(* instanton_main: the gap plus the chosen tension_correction is positive *)
 
 (* === TopologicalObstruction connections === *)
 

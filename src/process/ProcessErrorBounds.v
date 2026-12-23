@@ -7,7 +7,7 @@ From ToS Require Import gauge.CharacterTransfer.
 From ToS Require Import process.ProcessPlaquette.
 Open Scope Q_scope.
 
-(** FIRST FORMALLY VERIFIED ERROR BOUNDS ON LATTICE QFT *)
+(** Sum of the next two terms after the cutoff; that it bounds the error is not stated *)
 
 Definition plaq_error_crude (beta : Q) (M : nat) : Q :=
   bessel_term 0 (S M) beta + bessel_term 1 (S M) beta.

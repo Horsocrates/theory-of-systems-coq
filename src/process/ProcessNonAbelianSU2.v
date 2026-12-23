@@ -36,13 +36,13 @@ From ToS Require Import gauge.SpectralGapCorrect.
 (*  Part I: SU(2) as 2x2 Matrix E/R/R  (~6 lemmas)                   *)
 (* ================================================================== *)
 
-(** SU(2) character from transfer eigenvalue *)
-(** Character of representation j: chi_j = Tr(U^j) *)
+(** Another name for the transfer eigenvalue *)
+(** (the character of a representation j is the trace of U in it; it is not defined here) *)
 (** In our formalization: transfer_eigenvalue j beta M *)
 Definition su2_character (j : nat) (beta : Q) (M : nat) : Q :=
   transfer_eigenvalue j beta M.
 
-(** The fundamental character (j=0) at beta=1, M=0 *)
+(** Value at j=0 (the trivial representation), beta=1, M=0 *)
 Lemma su2_fundamental_char :
   su2_character 0%nat 1 0%nat == 7 # 8.
 Proof. unfold su2_character. vm_compute. reflexivity. Qed.
@@ -52,8 +52,8 @@ Lemma su2_adjoint_char :
   su2_character 1%nat 1 0%nat == 47 # 384.
 Proof. unfold su2_character. vm_compute. reflexivity. Qed.
 
-(** The spectral gap IS the Wilson loop gap *)
-(** gap = |t_0 - t_1| = |Tr(Id) - Tr(U)| in character language *)
+(** At beta=1, M=0 the spectral gap is the absolute difference of the two values *)
+(** gap = |t_0 - t_1|; traces and Wilson loops are not in the formula *)
 Lemma su2_gap_is_wilson_gap :
   spectral_gap 1 1 0%nat == Qabs (su2_character 0%nat 1 0%nat -
                                     su2_character 1%nat 1 0%nat).
@@ -66,7 +66,7 @@ Lemma su2_gap_positive :
   0 < spectral_gap 1 1 0%nat.
 Proof. vm_compute. reflexivity. Qed.
 
-(** SU(2) IS non-abelian: 2x2 matrices don't commute *)
+(** Two 2x2 matrices that do not commute; their determinants are 0, so they are not in SU(2) *)
 Theorem su2_is_non_abelian :
   (* 2x2 matrix multiplication is non-commutative *)
   (* Concrete: test_A, test_B from ProcessNonAbelianERR *)
@@ -75,11 +75,11 @@ Proof. apply test_system_non_abelian. Qed.
 
 (** Connection theorem *)
 Theorem su2_is_non_abelian_err :
-  (* The gauge/ SU(2) lattice gauge theory (2030+ Qed) *)
-  (* = ProcessNonAbelianERR with na_dim = 2 *)
-  (* Characters = traces of 2x2 matrix Rules *)
-  (* transfer_eigenvalue = eigenvalue of character matrix *)
-  (* spectral_gap = gap in Wilson loop trace spectrum *)
+  (* The formula: the gap at J = 1, beta = 1, M = 0 is positive *)
+  (* The intended reading: Rules with na_dim = 2 *)
+  (* Characters as traces of 2x2 matrices are not defined here *)
+  (* spectral_gap is taken from gauge/SpectralGapCorrect.v *)
+  (* Wilson loops are not in the formula *)
   (* Mass gap > 0 for all rational beta > 0 (SpectralGapCorrect) *)
   0 < spectral_gap 1 1 0%nat.
 Proof. apply su2_gap_positive. Qed.
@@ -111,8 +111,8 @@ Lemma su3_is_dim_3 :
 Proof. reflexivity. Qed.
 
 Theorem gauge_group_from_dim :
-  (* The gauge group is NOT a choice - it is DETERMINED *)
-  (* by the number of internal states per Role *)
+  (* The intended reading: the gauge group is given by *)
+  (* the number of internal states per Role; proved is 1 + 2 + 3 = 6 *)
   (* 1 state -> U(1) (Phase 18 abelian gauge) *)
   (* 2 states (up/down) -> SU(2) (weak isospin) *)
   (* 3 states (red/green/blue) -> SU(3) (color) *)
@@ -132,17 +132,17 @@ Proof. reflexivity. Qed.
 
 (** SM = block-diagonal matrix E/R/R *)
 Theorem sm_as_matrix_err :
-  (* Standard Model gauge group *)
-  (* = block-diagonal matrix E/R/R *)
+  (* The statement: sm_dim is the sum of the three given dimensions *)
+  (* The intended reading: a block-diagonal matrix E/R/R *)
   (* with blocks of size 3, 2, 1 *)
   (* = SU(3) x SU(2) x U(1) *)
-  (* Each block is independently gauge-invariant *)
-  (* Wilson loops factorize by block *)
+  (* Gauge invariance of the blocks is not stated here *)
+  (* Factorization of Wilson loops is not stated here *)
   sm_dim = (gauge_dim_su3 + gauge_dim_su2 + gauge_dim_u1)%nat.
 Proof. reflexivity. Qed.
 
 Theorem phase_32_complete :
-  (* Non-abelian gauge from matrix-valued E/R/R Rules *)
+  (* The formula is 3 + 2 + 1 = 6; the lines below are a reading, not a part of it *)
   (* 2x2 matrix algebra: Tr(AB) = Tr(BA), AB != BA *)
   (* Wilson loop: ordered product, Tr invariant under conjugation *)
   (* SU(2) = na_dim=2, connects to gauge/ (2030+ Qed) *)

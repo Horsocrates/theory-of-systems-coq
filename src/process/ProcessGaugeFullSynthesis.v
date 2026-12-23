@@ -16,7 +16,7 @@ Open Scope Q_scope.
 (* === G1: RG Rigor === *)
 (* 8 modules: NonlinearRG, RGContraction, HigherOrderRG, IrrelevantOperators, *)
 (*            LatticeRG, RGFlow, RGConvergence, PerturbationRG *)
-(* Key: rigorous contraction mapping, Banach fixed point, gap stable *)
+(* Statement below: rg_gap 1 > 0 and rg_gap 2 > 0 *)
 
 Definition g1_summary :=
   ProcessRGRigorConnection.rg_rigor_complete.
@@ -25,7 +25,7 @@ Definition g1_summary :=
 (* 8 modules: ContinuumGap, ContinuumCharacter, ContinuumCovariance, *)
 (*            ContinuumOperator, ContinuumMatrix2D, ContinuumGap2D, *)
 (*            ContinuumSynthesis, Continuum3DSynthesis *)
-(* Key: gap survives continuum limit in all dimensions *)
+(* Statement below: four given numbers are positive (1/8, 3/4, 15/16, 1/18) *)
 
 Definition g2_summary :=
   ProcessContinuumGapConnection.continuum_gap_complete.
@@ -35,7 +35,7 @@ Definition g2_summary :=
 (*             MillenniumSynthesis, YangMillsProcess, YangMillsCorrected, *)
 (*             YangMillsComplete, YangMillsFinal, YangMillsSealed, *)
 (*             YMWallBreach, WallTheorem, WallBreachSynthesis, YM3DComplete *)
-(* Key: complete 5-level YM mass gap argument, all 9 proof gaps closed *)
+(* Statement below: nine facts about the transfer matrix at a finite cut-off, see ProofClosure.v *)
 
 (* Nov 2026: g3_summary used to alias
    ProcessMillenniumConnection.millennium_fully_connected, which was DELETED
@@ -53,7 +53,7 @@ Definition g3_summary :=
 (* 7 modules: LatticeOS1_Analyticity, LatticeOS2_Regularity, *)
 (*            LatticeOS3_Covariance, HilbertConstruction, *)
 (*            FormalAnalytic, FormalTempered, FormalSO4 *)
-(* Key: all 5 OS axioms rigorously proved *)
+(* Statement below: the three conditions OS1, OS2, OS3 as defined in those modules *)
 
 Definition g4_summary :=
   ProcessOS123Connection.os123_complete.
@@ -62,7 +62,7 @@ Definition g4_summary :=
 (* 9 modules: SpectralBound, GapBound, GapDecayRate, GlobalMassGap, *)
 (*            MassGapBound, MassGapProcess, NonperturbativeGap, *)
 (*            TensorGapBound, TridiagonalGap *)
-(* Key: gap > 0 for ALL β, not just tested values *)
+(* Statement below: the one number tensor_gap_3d is positive; beta is not in it *)
 
 Definition g5_summary :=
   ProcessGlobalGapConnection.global_gap_complete.
@@ -70,7 +70,7 @@ Definition g5_summary :=
 (* === G6: Exact Spectrum === *)
 (* 6 modules: KDependence, ExactEigenvalues, StripTransfer, *)
 (*            StripSpectrum, StripSynthesis, UniversalityClass *)
-(* Key: exact eigenvalues at K=8, universality established *)
+(* Statement below: 0 < 5/18; spectrum and universality are not in it *)
 
 Definition g6_summary :=
   ProcessExactSpectrumConnection.exact_spectrum_complete.
@@ -93,14 +93,14 @@ Definition g7_summary :=
    untouched; Lia imported so that it compiles under Rocq 9) pending the
    author's decision to delete it as was done in ProcessMillenniumConnection.v. *)
 Theorem gauge_fully_connected :
-  (* All 7 connection phases verified *)
-  (* G1: RG rigor — contraction mapping, Banach, gap stable *)
-  (* G2: Continuum — gap survives a→0 *)
-  (* G3: Millennium — complete 5-level YM argument *)
-  (* G4: OS1-3 — all Osterwalder-Schrader axioms *)
-  (* G5: Global gap — universal across all couplings *)
-  (* G6: Exact spectrum — eigenvalues at K=8, universality *)
-  (* G7: SU(2) detail — quaternions, characters, corrections *)
+  (* The formula below is 83 > 0; the list is not proved by it: *)
+  (* G1: rg_gap 1 > 0 and rg_gap 2 > 0 *)
+  (* G2: four given numbers are positive *)
+  (* G3: nine facts about the transfer matrix, ProofClosure.v *)
+  (* G4: OS1-3 as defined in those modules *)
+  (* G5: the one number tensor_gap_3d is positive *)
+  (* G6: 0 < 5/18 *)
+  (* G7: su2_mass_gap beta > 0 for 0 < beta < 8 *)
   (* *)
   (* 61 gauge modules connected through 7 connection files *)
   (* Combined with existing 22 direct connections: *)
@@ -110,10 +110,10 @@ Theorem gauge_fully_connected :
 Proof. lia. Qed.
 
 Theorem gauge_mass_gap_chain :
-  (* The complete chain: *)
-  (* Lattice → Transfer matrix → Eigenvalues → Gap > 0 *)
-  (* → RG contraction → Continuum limit → Physical mass *)
-  (* → OS axioms → Wightman reconstruction → QFT *)
+  (* The statement is the three inequalities below: *)
+  (* rg_gap at 1 and at 2, su2_mass_gap for 0 < beta < 8. *)
+  (* The OS conditions are in other files; continuum limit, *)
+  (* physical mass, reconstruction and QFT remain a horizon. *)
   0 < LatticeRG.rg_gap 1 /\
   0 < LatticeRG.rg_gap 2 /\
   (forall beta : Q, 0 < beta -> beta < 8 ->

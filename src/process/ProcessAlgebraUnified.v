@@ -3,7 +3,7 @@
     Roles:    unifying pattern: finite approx + increasing + bounded = existence
     Rules:    termination implies Cauchy (proved); Cauchy implies bounded is not stated here
     Status:   complete
-    STATUS: ~15 Qed, 0 Admitted, 0 axioms
+    STATUS: 12 Qed, 0 Admitted, 1 axiom (classic = L3): 2 use it, 10 are closed
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -18,7 +18,7 @@
 (*  New feature: TERMINATION (Noetherian) adds to the pattern.             *)
 (*  Not just "converges" but "reaches equilibrium in finite steps."         *)
 (*                                                                           *)
-(*  STATUS: ~15 Qed, 0 Admitted                                             *)
+(*  STATUS: 12 Qed, 0 Admitted                                              *)
 (*  AXIOMS: classic                                                          *)
 (* ========================================================================= *)
 

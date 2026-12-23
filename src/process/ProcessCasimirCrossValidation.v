@@ -1,4 +1,4 @@
-(* ProcessCasimirCrossValidation.v — Casimir from TWO methods *)
+(* ProcessCasimirCrossValidation.v — Two Casimir values and, separately, three partial sums *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.

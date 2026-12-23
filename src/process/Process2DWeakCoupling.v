@@ -110,7 +110,7 @@ Qed.
 
 (** 7/16 = 0.4375 *)
 
-(** Sigma decreasing with beta (weak coupling → 0) *)
+(** At order 1 sigma is larger at beta=2 than at beta=1 *)
 Lemma sigma_decreases_1_2 : sigma_2d_general 1 1 < sigma_2d_general 2 1.
 Proof. rewrite sigma_2d_b1_o1, sigma_2d_b2_o1. unfold Qlt; simpl; lia. Qed.
 
@@ -120,7 +120,7 @@ Proof. rewrite sigma_2d_b1_o1, sigma_2d_b2_o1. unfold Qlt; simpl; lia. Qed.
 (** Physical interpretation: larger beta = weaker coupling = LESS confining *)
 (** But 1-gamma^2 increases! The issue: neg_ln_taylor at order 1 is crude. *)
 
-(** What's really decreasing: the PHYSICAL string tension *)
+(** The same quantity before truncation of the series: *)
 (** sigma_phys = -ln(eigenvalue_q/eigenvalue_minus) = -ln(gamma^2) *)
 (** gamma^2 approaches 1 as beta→0, so -ln(gamma^2)→0 *)
 (** gamma^2 = 0 at beta=16, so sigma→infinity there *)
@@ -150,7 +150,7 @@ Proof. field. Qed.
 
 (** 37/16 = 2.3125 *)
 (** Literature (2+1D SU(2)): m_G/m_gap ~ 2.5 *)
-(** Our simple model: 2.31 — within 10%! *)
+(** Here the ratio is 2.3125 at beta=4 and 681/576 (about 1.18) at beta=2 *)
 
 (** At beta=2: first_gap = 1 - 7/16 = 9/16, second_gap = 1 - 343/1024 *)
 Lemma first_gap_at_2 : first_gap 2 == 9 # 16.

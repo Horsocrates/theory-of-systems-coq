@@ -53,7 +53,7 @@ Proof. unfold alpha_gut. lra. Qed.
 (*  Part II: Proton Lifetime Estimate (~7 Qed)                        *)
 (* ================================================================== *)
 
-(** Lifetime exponent: ≈ 10³⁴ years *)
+(** Lifetime exponent: the number 34, set by definition *)
 Definition proton_lifetime_exponent : nat := 34%nat.
 
 (** Proton lifetime schematic:
@@ -64,7 +64,7 @@ Definition proton_lifetime_exponent : nat := 34%nat.
 (** (2^46)⁴ = 2^184 ≈ 10⁵⁵ *)
 (** 1/α_GUT² ≈ 158 *)
 (** τ_p ∝ 10⁵⁵ · 158 ≈ 10⁵⁷·² *)
-(** In years: τ_p ≈ 10³⁴ years *)
+(** The step from this factor to 10³⁴ years is not written in this file *)
 
 (** The exponent is at/near current experimental bound *)
 Lemma lifetime_near_bound : proton_lifetime_exponent = 34%nat.
@@ -73,7 +73,7 @@ Proof. reflexivity. Qed.
 (** Hyper-K sensitivity: ~10³⁵ years *)
 Definition hyperk_sensitivity : nat := 35%nat.
 
-(** Our prediction is within reach *)
+(** 34 < 35: both numbers are set by definition above *)
 Lemma testable_prediction :
   (proton_lifetime_exponent < hyperk_sensitivity)%nat.
 Proof. unfold proton_lifetime_exponent, hyperk_sensitivity. lia. Qed.

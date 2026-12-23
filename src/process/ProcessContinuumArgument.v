@@ -21,7 +21,7 @@ Proof.
   - exact deflection_at_1000.
 Qed.
 (** WHAT IS NOT PROVED: general Σ deficit·area → ∫R√g d⁴x *)
-(** Under P4: lattice IS the physics → process view dissolves the question *)
+(** Under P4 the lattice process is primary; the general limit remains a horizon *)
 (** Deficit density = curvature *)
 Definition deficit_density (valence : nat) (area : Q) : Q :=
   deficit_angle valence / area.

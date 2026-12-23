@@ -1,16 +1,16 @@
-(** * ProcessCosmologicalConst.v — CC Density Decreases, P4 Resolution
+(** * ProcessCosmologicalConst.v — Vacuum Energy Density on Finite Lattices
     Theory of Systems - Phase 42: Vacuum Energy as Process (File 2)
 
     Elements: lattice_volume, vacuum_density, cc_process
-    Roles:    volume = K^D lattice sites, density = energy/volume
-    Rules:    density = O(K)/K^D = O(1/K^{D-1}), decreasing for D >= 2
+    Roles:    volume = (K+1)^D lattice sites, density = energy/volume
+    Rules:    density = K*e/(K+1)^D by definition; K = 5 compared with K = 2 at D = 3
     Status:   complete
 
     Standard QFT: E_vac diverges → CC problem (10^120 discrepancy)
-    Our lattice (P4): E_vac is FINITE → density decreases with K
-    Not zero, not divergent: just FINITE and SMALL.
+    Our lattice (P4): E_vac is FINITE at every K; at D = 3 density(K = 5) < density(K = 2)
+    Not divergent: FINITE. The observed small value remains a horizon.
 
-    STATUS: ~16 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -151,15 +151,15 @@ Qed.
 (* ================================================================== *)
 
 (** Standard QFT: Σ_∞ → Λ⁴ → DIVERGENT → 10^120 problem
-    Our lattice:  Σ_K → O(K) → FINITE → O(1/K^{D-1}) → small
+    Our lattice:  Σ_K = K*e → FINITE at every K
 
     NOT claimed: CC = 0
     NOT claimed: specific CC value
     CLAIMED: CC is FINITE (not divergent)
-    CLAIMED: CC density DECREASES with K (naturally small)
-    CLAIMED: P4 (no completed infinity) resolves the divergence *)
+    PROVED: CC density at K=5 is less than at K=2 (D=3)
+    READING: under P4 (no completed infinity) no divergent sum is formed *)
 
-(** ★ P4 resolves the cosmological constant problem *)
+(** ★ Four comparisons at K = 5 and K = 2; the value of the constant is a horizon *)
 Theorem p4_resolves_cc :
   (* 1. Vacuum energy is FINITE (not divergent) *)
   0 < total_fluctuation 5%nat (289#336) /\

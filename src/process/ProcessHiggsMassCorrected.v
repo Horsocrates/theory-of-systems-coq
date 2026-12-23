@@ -4,11 +4,11 @@
 
     Elements: mH2_corrected, mH2_over_mZ2_corrected, mH2_mZ2_observed
     Roles:    corrected mass prediction, comparison with experiment
-    Rules:    m_H^2 = 2 * lambda_corrected * v^2, matches at K ~ 500
+    Rules:    m_H^2 = 2 * lambda_corrected * v^2; agreement with experiment is not proved
     Status:   complete
 
     m_H^2 = 2 * lambda_corrected * v^2 with lambda_corrected = lambda_tree + delta_lambda.
-    The correction brings m_H/m_Z from 0.38 into the right ballpark.
+    At K = 0 the value is 2 * lambda = 0.0104...; for every K >= 2 it is larger.
 
     STATUS: 14 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -143,19 +143,19 @@ Qed.
     Under P4: m_H IS this process, not a fixed number *)
 
 Theorem higgs_mass_is_process :
-  (* m_H(K) = process in the lattice resolution *)
-  (* Increasing: tree-level + growing fermion loop *)
-  (* Matches experiment at specific K *)
-  (* The "right" K = physical Planck-to-EW ratio *)
+  (* The statement is one inequality: lambda_physical > 0. *)
+  (* The sequence itself is mH_mZ_process above; *)
+  (* its growth and agreement with experiment are not stated. *)
+  (* Which K is physical remains a horizon. *)
   0 < lambda_physical.
 Proof. unfold lambda_physical. vm_compute. reflexivity. Qed.
 
 (** What's improved *)
 Theorem phase_35_5_improvement :
   (* BEFORE (Phase 33 tree level): *)
-  (*   m_H/m_Z approx 0.38 (3.6x too small) *)
+  (*   m_H^2/m_Z^2 = 2 * lambda = 0.0104..., below the observed 1.883 *)
   (* AFTER (Phase 35.5 with top loop): *)
-  (*   m_H/m_Z = process, matches at K ~ 500 *)
+  (*   m_H^2/m_Z^2 = process in K; agreement with experiment is not stated *)
   (*   The dominant correction = top quark loop *)
   (*   delta_lambda = 147/1936 * log_factor(K) *)
   (* The HIERARCHY PROBLEM exhibited: m_H sensitive to UV (K) *)
@@ -171,7 +171,7 @@ Qed.
 Theorem higgs_remaining :
   (* Higher-order loops (bottom, gauge boson contributions) *)
   (* Resummation (large logs need RG improvement) *)
-  (* Why K ~ 500? (= hierarchy problem: why is Planck/EW ~ 10^17?) *)
+  (* Which K is physical? (= hierarchy problem: why is Planck/EW ~ 10^17?) *)
   (* Naturalness: delta_lambda >> lambda_tree = fine-tuning problem *)
   lambda_physical < delta_lambda 8.
 Proof. apply correction_dominates_K8. Qed.

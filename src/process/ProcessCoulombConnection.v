@@ -1,4 +1,4 @@
-(* ProcessCoulombConnection.v — Hydrogen spectrum from lattice *)
+(* ProcessCoulombConnection.v — Three lattice energies at N = 3 and two centrifugal values *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.

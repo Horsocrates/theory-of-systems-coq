@@ -1,10 +1,10 @@
-(** * ProcessHolographic.v — Holographic Bound from Adjunction
+(** * ProcessHolographic.v — Boundary and Bulk Powers of L Compared
 
     Theory of Systems — Process Physics (Wave 5, Phase D4)
 
     Elements: bulk_edges, boundary_edges, holographic_bound
-    Roles:    adjunction maps bulk ↔ boundary, info loss = holographic entropy
-    Rules:    S ≤ A/(4G), entropy ∝ area not volume
+    Roles:    L^(D-1) as the boundary count, L^D as the bulk count
+    Rules:    L^(D-1) ≤ L^D, strict for L, D ≥ 2; the weight 1/4 is a definition
     Status:   complete
 
     STATUS: 17 Qed, 0 Admitted, 0 axioms
@@ -150,7 +150,7 @@ Proof.
   assert (H := boundary_positive L 3 HL). lia.
 Qed.
 
-(** Area law: entropy scales as L^{D-1}, not L^D *)
+(** For L, D ≥ 2 and info > 0: L^{D-1} · info is strictly below L^D · info *)
 Theorem area_not_volume : forall L D info,
   (2 <= L)%nat -> (2 <= D)%nat -> 0 < info ->
   holographic_bound L D info < bulk_info L D info.
@@ -165,7 +165,7 @@ Proof.
   - apply Qle_refl.
 Qed.
 
-(** Holographic from P2: complementarity → adjunction → info loss *)
+(** Only the positivity of the constant 1/4 is stated; P2 does not enter it *)
 Theorem holographic_from_p2 :
   0 < info_per_planck_area.
 Proof. exact info_per_planck_pos. Qed.

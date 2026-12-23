@@ -2,9 +2,9 @@
 (*  MEASUREMENT — Process Step as State Determination (L3 + P4)             *)
 (*                                                                          *)
 (*  The measurement problem: how does superposition become definite?         *)
-(*  Answer: L3 (excluded middle) guarantees definite state at each step.    *)
-(*  P4 (process): transition n -> n+1 IS the measurement.                   *)
-(*  No collapse postulate. The process naturally determines outcomes.        *)
+(*  Here: at each step the value of the process is some list of amplitudes. *)
+(*  A measurement is DEFINED as a step from a superposition to a basis state. *)
+(*  One such step is constructed; how an outcome is chosen remains a horizon. *)
 (*                                                                          *)
 (*  STATUS: 13 Qed, 0 Admitted                                              *)
 (*  AXIOMS: none                                                            *)
@@ -27,12 +27,12 @@ Open Scope Q_scope.
 (** A quantum process: at each step n, a list of Q[i] amplitudes *)
 Definition QuantumProcess := nat -> list Qi.
 
-(** At each step: the state is DEFINITE (L3) *)
+(** At each step: the state is some list of amplitudes *)
 (** "Definite" = has well-defined Q[i] amplitudes *)
 Definition state_definite (qp : QuantumProcess) (n : nat) : Prop :=
   exists amplitudes : list Qi, qp n = amplitudes.
 
-(** L3 guarantees definite states at EVERY step *)
+(** At EVERY step the state is some list; the witness is qp n itself, L3 is not used *)
 Theorem l3_definite_states : forall qp n,
   state_definite qp n.
 Proof.
@@ -152,10 +152,10 @@ Qed.
     2. Measurement: psi jumps discontinuously
     3. When/how does the jump happen?
 
-    In ToS: there IS no problem because:
+    The reading proposed here (not a theorem):
     1. Evolution = process step (discrete, not continuous)
     2. "Jump" = normal process step (n -> n+1)
-    3. L3: outcome is definite at n+1. Period. *)
+    3. When and how an outcome is chosen remains a horizon. *)
 
 Theorem collapse_is_process_step :
   (* A measurement = a process step where: *)
@@ -169,12 +169,12 @@ Proof.
 Qed.
 
 Theorem no_measurement_problem :
-  (* Under P4 + L3: *)
+  (* Two facts of this file joined: *)
   (* Evolution: discrete steps (not continuous) *)
-  (* At each step: definite state (L3 = excluded middle) *)
+  (* At each step: the state is some list of amplitudes *)
   (* "Measurement" = a step where superposition -> basis *)
-  (* Probability: |psi|^2 from Born rule (Phase 45) *)
-  (* No tension. No extra postulate. No problem. *)
+  (* Probability is not part of the statement *)
+  (* How the outcome is chosen remains a horizon *)
   (forall qp n, state_definite qp n) /\
   (is_measurement_step measurement_process 0).
 Proof.
@@ -183,16 +183,16 @@ Proof.
   - apply measurement_process_is_measurement.
 Qed.
 
-(** The measurement problem is an artifact of COMPLETED INFINITY *)
-(** Continuous Schrodinger eq = limit of infinitely many steps *)
-(** P4: no completed infinity -> no continuous eq -> no problem *)
+(** A reading, not a theorem: the problem is tied to a continuous equation, *)
+(** and that equation presupposes completed infinity; under P4 evolution *)
+(** goes by steps. The statement below repeats l3_definite_states *)
 Theorem measurement_problem_is_p4_artifact :
-  (* The measurement problem arises from: *)
+  (* The reading: *)
   (* "Schrodinger eq is continuous" (assumes completed infinity) *)
   (* P4 says: NO completed infinity *)
   (* -> evolution is discrete *)
   (* -> measurement is just another step *)
-  (* -> no problem *)
+  (* The formula: at each step the state is some list *)
   (forall qp n, state_definite qp n).
 Proof.
   apply l3_definite_states.
@@ -248,11 +248,11 @@ Qed.
 (** Project status theorem *)
 Theorem theory_of_systems_step10 :
   (* 10 Steps, 48 Phases *)
-  (* From A = exists to: *)
-  (*   Standard Model + quantum mechanics + GR + quantum gravity *)
-  (*   + uncertainty + Born rule + entanglement + no-cloning *)
-  (*   + measurement dissolution *)
-  (* One principle. Machine-checked. Over Q. *)
+  (* The statement joins three facts of this file: *)
+  (*   at each step the state is some list of amplitudes, *)
+  (*   frequencies of a yes/no sequence lie in [0,1], *)
+  (*   one constructed step is a measurement step. *)
+  (* The other subjects of the branch are in their own files. *)
   (forall qp n, state_definite qp n) /\
   (forall s, in_interval 0 1 (frequency_process s)) /\
   (is_measurement_step measurement_process 0).

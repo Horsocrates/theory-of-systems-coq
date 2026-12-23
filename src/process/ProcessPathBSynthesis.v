@@ -4,7 +4,7 @@
 
     Elements: Regge lattice, gauge+gravity, crossing, Planck scale
     Roles:    unification of gauge and gravity sectors
-    Rules:    gap survives crossing, physics continuous across K*
+    Rules:    the minimum of two positive gaps is positive; sign change at K*
     Status:   complete
 
     Path B synthesizes:
@@ -15,8 +15,8 @@
     Key results:
     1. Gauge gap ≈ 289/384 (constant in K)
     2. Gravity gap = κ(L/K)² (decreasing in K)
-    3. Crossing at K* where they're equal
-    4. Combined gap > 0 at ALL scales (physics continuous)
+    3. Crossing K*: the difference is >= 0 at K* and < 0 at K*+1
+    4. Combined gap > 0 wherever both gaps are > 0
 
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -129,9 +129,9 @@ Theorem path_A_B_connection :
   forall beta kappa ell, 0 <= combined_gap beta kappa ell.
 Proof. exact combined_gap_nonneg. Qed.
 
-(** ★ The combined mass gap is the key physical prediction:
-    min(gauge_gap, gravity_gap) > 0 at every scale K.
-    This is the ToS version of the Yang-Mills mass gap. *)
+(** ★ The smaller of the two gaps, min(gauge_gap, gravity_gap),
+    is positive under the premises that both gaps are positive.
+    The Yang-Mills mass gap itself remains a horizon. *)
 Theorem combined_mass_gap_prediction : forall beta kappa ell,
   0 < spectral_gap 1%nat beta 0%nat ->
   0 < gravity_gap kappa ell ->
