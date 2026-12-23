@@ -8,9 +8,9 @@
     Status:   complete
 
     L4 (Sufficient Reason): if a state exists, there is a reason for it.
-    Applied to the geometry process: the geometry at step n+1 is not
-    arbitrary — it is the one that MINIMIZES the action given the matter
-    content. This IS the variational principle. δS = 0.
+    Reading for the geometry process: the reason for step n+1 is that the
+    action is stationary there. In this file it is a condition, defined as
+    L4_geometry_process and checked for the empty geometry only.
 
     STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -147,7 +147,7 @@ Proof.
   unfold Qdiv. ring.
 Qed.
 
-(** L4 gives variational principle *)
+(** Proved: a constant function has zero action_derivative. Below: a reading *)
 Theorem L4_gives_variational_principle :
   (* L4 says: geometry has sufficient reason *)
   (* Reason = minimizes action among neighbors *)
@@ -198,11 +198,11 @@ Proof.
   apply empty_satisfies_L4. exact Heps.
 Qed.
 
-(** Flat geometry is action-stationary *)
+(** The flat lattice has zero Regge action *)
 Theorem flat_is_stationary :
-  (* Regge action of flat lattice = 0 *)
-  (* Any perturbation: at least one deficit angle ≠ 0 → S > 0 *)
-  (* Therefore: flat is a minimum → stationary *)
+  (* Proved: the Regge action of the flat lattice = 0 *)
+  (* The sign of the action after a perturbation is not stated, *)
+  (* and that the flat lattice is a minimum is not claimed *)
   forall K ell Hpos,
   regge_action (mkRegge K (fun _ => 6%nat) ell Hpos) == 0.
 Proof. intros. apply flat_lattice_zero_action. Qed.
@@ -211,7 +211,7 @@ Proof. intros. apply flat_lattice_zero_action. Qed.
 Theorem L4_flat_regge : forall K ell Hpos eps,
   0 < Qabs eps ->
   (* The flat lattice with all valence 6 has S = 0 *)
-  (* This is a global minimum (S ≥ 0 for positive-curvature lattices) *)
+  (* That this is a minimum is not stated *)
   regge_action (mkRegge K (fun _ => 6%nat) ell Hpos) == 0.
 Proof.
   intros. apply flat_lattice_zero_action.

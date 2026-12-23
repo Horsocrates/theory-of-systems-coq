@@ -136,7 +136,7 @@ Lemma role_perm_id_right : forall Sys (sigma : RolePermutation Sys) i,
   rp_map Sys sigma i.
 Proof. intros. reflexivity. Qed.
 
-(** ★ Role permutations form a group *)
+(** ★ The identity permutation fixes every site; inverses are not constructed *)
 Theorem role_permutations_form_group : forall (Sys : ERRSystem) i,
   rp_map Sys (role_perm_id Sys) i = i.
 Proof. intros. apply role_perm_id_spec. Qed.
@@ -180,18 +180,18 @@ Qed.
 (*  Part IV: Symmetry Group Structure  (~4 lemmas)                    *)
 (* ================================================================== *)
 
-(** The symmetry group decomposes as direct product *)
+(** Left identity law: the identity composed with sigma acts as sigma *)
 Theorem symmetry_group_structure : forall (Sys : ERRSystem) (sigma : RolePermutation Sys) i,
   (* G ≅ S_{n₁} × S_{n₂} × ... × S_{n_k}: not proved here *)
   rp_map Sys (role_perm_compose Sys (role_perm_id Sys) sigma) i = rp_map Sys sigma i.
 Proof. intros. apply role_perm_id_left. Qed.
 
-(** Single role: all elements interchangeable → G = S_n *)
+(** The number of sites of role 0 is at most the number of all sites *)
 Theorem single_role_symmetric_group : forall (Sys : ERRSystem),
   err_nroles Sys = 1%nat -> (role_count Sys 0 <= err_nsites Sys)%nat.
 Proof. intros. apply role_count_bounded. Qed.
 
-(** Two roles: G = S_{n_up} × S_{n_down} — SU(2) structure *)
+(** The same bound; the premise of two roles is not used, SU(2) does not occur *)
 Theorem two_roles_product : forall (Sys : ERRSystem),
   err_nroles Sys = 2%nat -> (role_count Sys 0 <= err_nsites Sys)%nat.
 Proof. intros. apply role_count_bounded. Qed.

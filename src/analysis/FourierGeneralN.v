@@ -7,7 +7,7 @@
 
     KEY INSIGHT:
     Classical DFT uses e^{2πi/N} (complex roots of unity).
-    Over Q: roots of unity are NOT rational for N > 4.
+    Over Q: for N > 2 some of the N-th roots of unity are not rational.
 
     OUR APPROACH:
     DFT on graph G = eigenvectors of adjacency matrix A.
@@ -21,7 +21,7 @@
     (3) Inverse: f_j = Σ_k f̂_k · φ_k(j)
 
     (1) and (3) use only an orthogonal basis, (2) uses eigenvectors of A.
-    The "Fourier" part is that C_N gives equally-spaced eigenvalues.
+    The "Fourier" part is that the eigenvectors of C_N are Fourier modes.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.

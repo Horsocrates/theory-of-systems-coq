@@ -3,7 +3,7 @@
     Roles:    chain as process, Noetherian = process termination
     Rules:    bounded ascending stabilizes, termination ⊂ Cauchy
     Status:   complete
-    STATUS: ~22 Qed, 0 Admitted, 0 axioms
+    STATUS: 17 Qed, 0 Admitted; 5 of them use classic
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -14,7 +14,7 @@
 (*  Under P4: this is a PROCESS TERMINATION property.                       *)
 (*  The chain IS a process. Noetherian = the process reaches equilibrium.   *)
 (*                                                                           *)
-(*  STATUS: ~22 Qed, 0 Admitted                                             *)
+(*  STATUS: 17 Qed, 0 Admitted                                              *)
 (*  AXIOMS: classic (for excluded middle in stabilization)                   *)
 (* ========================================================================= *)
 

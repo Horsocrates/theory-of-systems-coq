@@ -1,17 +1,17 @@
-(** * ProcessP3Einstein.v — Constraints as Discrete Field Equations
+(** * ProcessP3Einstein.v — Three Conditions on a Geometry Process
 
     Theory of Systems — Step 3 Phase 19: P3 → Metric → Gravity (File 4)
 
     Elements: combined constraints, flat/vacuum solutions, Einstein comparison
     Roles:    satisfies_p1_gravity predicate, derived vs postulated
-    Rules:    C1+C2+C3 = weaker than Einstein but DERIVED from P1+P3
+    Rules:    C1+C2+C3 are given by a definition; examples satisfy them
     Status:   complete
 
-    Three constraints on geometry process:
-      C1. Triangle inequality (metric consistency from P1)
-      C2. Total curvature conserved (Gauss-Bonnet from topology)
-      C3. Change bounded by matter (back-reaction from Phase 15A)
-    Together: the discrete analog of Einstein's field equations.
+    Three conditions on geometry process:
+      C1. Every edge length is positive
+      C2. Every edge length is positive (the same formula as C1)
+      C3. Change of the total length is at most backreaction_strength
+    Together: one scalar inequality; field equations are not stated.
 
     STATUS: 10 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -41,7 +41,7 @@ Definition satisfies_p1_gravity (gp : GeometryProcess) (gc : GaugeConfig)
   : Prop :=
   (* C1: metrically consistent at every step *)
   always_consistent gp /\
-  (* C2: total curvature conserved (Gauss-Bonnet: nonneg curvature at each step) *)
+  (* C2: every edge length is positive, the same formula as C1 *)
   (forall n e, In e (geom_edges (gp n)) -> 0 < edge_length e) /\
   (* C3: geometry change bounded by field content *)
   (forall n : nat, metric_change_bound gp gc n).
@@ -82,29 +82,29 @@ Qed.
 (* ================================================================== *)
 
 (** Einstein's equation: Gμν = 8πG Tμν *)
-(** Our constraints:
-    C1 ~ metric is well-defined (prerequisite for Gμν)
-    C2 ~ Bianchi identity (∇·G = 0 → curvature constrained)
-    C3 ~ Einstein equation itself (curvature bounded by matter) *)
+(** Our conditions:
+    C1 ~ positive edge lengths
+    C2 ~ the same formula as C1
+    C3 ~ a bound on the change of the total length *)
 
-(** We get BOUNDS, not equalities *)
-(** This is STRICTLY WEAKER than Einstein's equation *)
-(** But: it's DERIVED, not postulated *)
+(** C3 is a BOUND, not an equality *)
+(** Einstein's equation is not a formula of this file; nothing is compared *)
+(** C1-C3 are given by a definition, not derived from P1 and P3 *)
 
 Theorem constraints_weaker_than_einstein :
-  (* Our C1-C3 are necessary conditions for Einstein's equation *)
-  (* Einstein → C1 ∧ C2 ∧ C3 *)
-  (* C1 ∧ C2 ∧ C3 ↛ Einstein (weaker) *)
-  (* But: C1-C3 follow from P1 + P3 alone *)
+  (* Not proved here: Einstein's equation implies C1, C2, C3,   *)
+  (* and C1, C2, C3 do not imply Einstein's equation *)
+  (* (the equation is not a formula of this file) *)
+  (* C1-C3 are given by a definition *)
   (* Concrete: flat vacuum satisfies all constraints *)
   forall G, satisfies_p1_gravity (constant_geometry G) empty_gauge.
 Proof. intros. apply flat_vacuum_satisfies. Qed.
 
 Theorem constraints_are_derived :
-  (* C1: from P1 (wholeness = consistency) *)
-  (* C2: from topology (discrete Gauss-Bonnet) *)
-  (* C3: from Phase 15A (back-reaction) *)
-  (* No external input needed *)
+  (* C1: every edge length is positive *)
+  (* C2: the same formula *)
+  (* C3: metric_change_bound, a definition *)
+  (* A derivation from P1 and P3 is not stated *)
   (* Concrete: P3 process is always consistent (C1 from P3) *)
   forall orders, always_consistent (P3_geometry_process orders).
 Proof. intros. apply p3_process_consistent. Qed.
@@ -123,7 +123,7 @@ Proof. intros. apply constant_satisfies_bound. Qed.
 
 (** ★ What P1 gives that Einstein doesn't *)
 Theorem p1_vs_einstein :
-  (* P1: DERIVED from first principles *)
+  (* P1: conditions given by a definition *)
   (* Einstein: postulated *)
   (* P1: works at any process level (discrete) *)
   (* Einstein: requires smooth manifold *)
@@ -133,21 +133,21 @@ Theorem p1_vs_einstein :
   backreaction_strength empty_gauge == 0.
 Proof. apply vacuum_no_backreaction. Qed.
 
-(** Synthesis: P1 constraints are the NECESSARY conditions *)
-(** that ANY theory of gravity must satisfy *)
+(** Proved: edge lengths of a P3 geometry are positive *)
+(** A condition on an arbitrary theory of gravity is not stated *)
 Theorem p1_constraints_necessary :
-  (* If a theory of gravity exists: *)
-  (* it must have a consistent metric (C1) *)
-  (* it must conserve total curvature topologically (C2) *)
-  (* it must connect curvature to energy (C3) *)
-  (* P1 derives ALL THREE from first principles *)
+  (* Motive, not a formula: a theory of gravity *)
+  (* has a consistent metric, *)
+  (* relates curvature to topology *)
+  (* and connects curvature to energy; *)
+  (* none of the three is derived here *)
   (* Concrete: P3 geometry is metrically consistent *)
   forall F, metrically_consistent (order_to_geometry F).
 Proof. intros. apply p3_geometry_consistent. Qed.
 
-(** Specifically: Einstein's equation satisfies our constraints *)
+(** Proved: backreaction_strength is nonnegative for any gauge config *)
 Theorem einstein_satisfies_p1 :
-  (* Gμν = 8πG Tμν implies: *)
+  (* Motive, not a formula: Gμν = 8πG Tμν suggests *)
   (* C1: metric is smooth → consistent *)
   (* C2: Bianchi identity → curvature conserved *)
   (* C3: Tμν bounds Gμν → change bounded by matter *)

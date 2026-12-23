@@ -179,12 +179,12 @@ Proof.
   reflexivity.
 Qed.
 
-(** Total action = sum of plaquette actions = gauge invariant *)
-(** This MATCHES gauge/GaugeField.v: action_gauge_invariant *)
-(** But here: derived from E/R/R telescoping, not from SU(2) *)
+(** The action of one triangle plaquette is gauge invariant *)
+(** A total action over plaquettes is not stated (cf. gauge/GaugeField.v) *)
+(** The proof: gauge terms telescope on a closed loop of three edges *)
 Theorem total_action_gauge_invariant :
-  (* Sum of all plaquette actions = gauge invariant *)
-  (* Because each plaquette is a closed loop *)
+  (* The sum of all plaquette actions does not occur in the statement *)
+  (* The plaquette is a closed loop of three edges *)
   (* Concrete: triangle plaquette action is gauge-invariant *)
   forall L g beta e0 e1 e2,
   lerr_edge_tgt L e0 = lerr_edge_src L e1 ->
@@ -198,7 +198,7 @@ Proof. intros. apply plaquette_gauge_invariant_tri; auto. Qed.
 (*  Part IV: E/R/R Gives Gauge  (~4 lemmas)                           *)
 (* ================================================================== *)
 
-(** ★ From global symmetry to local gauge symmetry *)
+(** ★ Proved: the zero shift changes no edge value. Below: a reading *)
 Theorem global_to_local :
   (* If Rules are relative (is_relative_rule): *)
   (* then BOTH global and local symmetries preserve loop sums *)
@@ -208,14 +208,14 @@ Theorem global_to_local :
   forall L k, apply_gauge L (fun _ => 0) k == lerr_edge_rule L k.
 Proof. intros. apply gauge_zero_identity. Qed.
 
-(** ★ THE MAIN THEOREM: E/R/R lattice implies gauge invariance *)
+(** ★ Main statement: the action of a square plaquette is gauge invariant *)
 Theorem err_lattice_implies_gauge_invariance :
-  (* Any LatticeERR with relative Rules has: *)
+  (* Reading, for a LatticeERR with relative Rules: *)
   (* 1. A symmetry group (Role permutations) *)
   (* 2. Local gauge transformations *)
   (* 3. Gauge-invariant loop sums (triangle_loop_invariant, square_loop_invariant) *)
   (* 4. Gauge-invariant plaquette action *)
-  (* This is gauge theory. Derived from E/R/R, not postulated. *)
+  (* Roles and is_relative_rule are not premises; apply_gauge is a definition *)
   (* Concrete: square plaquette action is gauge-invariant *)
   forall L g beta e0 e1 e2 e3,
   lerr_edge_tgt L e0 = lerr_edge_src L e1 ->
@@ -226,7 +226,7 @@ Theorem err_lattice_implies_gauge_invariance :
   err_plaquette_action L beta (e0 :: e1 :: e2 :: e3 :: nil).
 Proof. intros. apply plaquette_gauge_invariant_sq; auto. Qed.
 
-(** Connection: our existing gauge/GaugeField.v is an INSTANCE *)
+(** Proved: the change of one edge value. Below: a parallel with GaugeField.v *)
 Theorem gauge_field_is_instance :
   (* gauge/GaugeField.v proves plaquette_gauge_invariant *)
   (* for SU(2) lattice gauge theory *)

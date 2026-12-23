@@ -4,13 +4,13 @@
 
   File 6 of 6 in the Projective Systems module.
 
-  Shows that the projective system framework unifies existing
-  constructions: Cauchy sequences, quantum states, intervals,
-  fixed points, and levels are all instances of projective limits.
+  Collects facts about existing constructions that motivate the projective
+  view: Cauchy sequences, nested intervals, Banach iterations, total mass
+  of a process measure. No projective system is constructed in this file.
 
-  This is the mathematical content of P4: "infinity = process".
-  Every infinite object in the system is obtained as a projective
-  limit of finite approximations.
+  Motivation from P4: "infinity = process".
+  The general claim that every infinite object is a projective limit of
+  finite approximations is not stated as a theorem here.
 
   Depends on: all 5 projective files + CauchyReal + FixedPoint +
               Completeness + physics/QState
@@ -46,14 +46,14 @@ From ToS Require Import projective.ProcessMeasure.
 (* ========================================================================= *)
 
 (**
-  A Cauchy sequence of rationals is exactly a projective element
-  of the Q-tower: ... → Q → Q → Q with identity projections.
+  Motivation: a Cauchy sequence of rationals read as an element of the
+  Q-tower: ... → Q → Q → Q with identity projections.
 
-  The key insight: a Cauchy sequence (a_0, a_1, a_2, ...) satisfies
-  a compatibility condition — each a_n "projects" to a_{n-1} via
-  the identity (since in the Q-tower, all stages are Q).
+  With identity projections a compatible element is a constant sequence,
+  so a general Cauchy sequence (a_0, a_1, a_2, ...) is not compatible in
+  that sense. The lemmas below do not claim it.
 
-  The Cauchy condition ensures convergence in the Fréchet metric.
+  They state a_n = a_n, x = x and the Cauchy property of a CauchySeq.
 *)
 
 (** Reflexivity: a_n = a_n for every term of a CauchySeq *)
@@ -143,30 +143,30 @@ Qed.
 (* ========================================================================= *)
 
 (**
-  The ToS level hierarchy L1 < L2 < L3 (< L4 < L5) forms a
-  projective system. Each level "projects" to the one below
+  Motivation: the ToS level hierarchy L1 < L2 < L3 (< L4 < L5) read as a
+  projective system, where each level "projects" to the one below
   by forgetting structure.
 
   L3 (comparison) → L2 (clarification) → L1 (recognition)
 
-  This is a finite projective system with 3 stages (or 5 for full L5).
+  The lemmas below state only facts about the numbers 0, 1, 2, 3.
 *)
 
-(** Levels project via forgetful maps *)
+(** Arithmetic: 3 = S (S (S 0)); levels do not occur in the statement *)
 Lemma level_projection_obs :
-  (* Level hierarchy: 3 stages form a finite system *)
+  (* the numeral 3 written with successors *)
   (3 = S (S (S 0)))%nat.
 Proof. reflexivity. Qed.
 
-(** The level system is a finite projective system (3 stages) *)
+(** Inequalities of natural numbers: 0 < 1, 1 < 2, 2 < 3 *)
 Lemma levels_as_finite_proj_sys :
-  (* Finite projective system: 3 levels indexed by nat *)
+  (* the numbers stand for three levels *)
   (0 < 1)%nat /\ (1 < 2)%nat /\ (2 < 3)%nat.
 Proof. lia. Qed.
 
-(** Embed levels into the general projective framework *)
+(** The same three inequalities as one conjunction *)
 Theorem levels_as_projective :
-  (* Level hierarchy is well-ordered: L1 < L2 < L3 *)
+  (* 0 < 1 < 2 < 3 *)
   (0 < 1 /\ 1 < 2 /\ 2 < 3)%nat.
 Proof. lia. Qed.
 
@@ -175,17 +175,17 @@ Proof. lia. Qed.
 (* ========================================================================= *)
 
 (**
-  Nested intervals [a_n, b_n] where each contains the next form
-  a projective system. The limit is the intersection point.
+  For nested intervals [a_n, b_n], where each contains the next, the file
+  proves that the left ends and the right ends are Cauchy sequences.
 
   Connection: PInterval from PInterval.v gives interval arithmetic;
-  nested intervals from Completeness.v give completeness of R.
-  Both are projective limits.
+  the common limit of nested intervals is nested_interval_limit in
+  Completeness.v. No projective system is constructed here.
 *)
 
-(** Nested intervals form a projective system *)
+(** Reflexivity: x = x; intervals do not occur here *)
 Theorem intervals_as_projective :
-  (* Nested intervals: Q-tower elements are self-compatible *)
+  (* every rational number equals itself *)
   forall (x : Q), x == x.
 Proof. intros. reflexivity. Qed.
 
@@ -310,7 +310,7 @@ Qed.
 (**
   P4 is the foundational principle: there are no completed infinities.
   Every "infinite" object is obtained as the limit of a process
-  of finite approximations. Formally, this means:
+  of finite approximations. The intended reading, not proved here:
 
   1. Real numbers = limits of Cauchy sequences = proj. elements of Q-tower
   2. Quantum states = normalizable sequences = proj. elements of QVec-tower
@@ -318,15 +318,15 @@ Qed.
   4. Level resolution = finite-stage data = proj. element of level-tower
   5. Fixed points = iteration limits = proj. elements of contraction-tower
 
-  The projective system IS the mathematical content of P4.
+  The theorem below collects three facts; no projective system occurs in it.
 *)
 
-(** The P4 principle: all infinities are projective limits *)
+(** Three facts: CauchySeq, Banach iterations, total mass of a measure *)
 Theorem P4_is_projective :
-  (* P4: all infinite objects are projective limits *)
-  (* Cauchy sequences form compatible elements *)
+  (* no projective limit occurs in the statement *)
+  (* Every CauchySeq satisfies is_cauchy *)
   (forall (cs : CauchySeq), is_cauchy (cs_seq cs)) /\
-  (* Banach iterations converge *)
+  (* Banach iterations are Cauchy *)
   (forall f a b c x, is_contraction f a b c -> a <= x -> x <= b ->
     is_cauchy (fun n => iterate f x n)) /\
   (* Finite measures have constant total mass *)
@@ -338,16 +338,16 @@ Proof.
   exact pm_total_constant.
 Qed.
 
-(** The projective approach avoids paradoxes *)
+(** The total mass of a process measure is the same at all stages *)
 Theorem projective_avoids_paradoxes :
   (* Finite measure compatibility: total mass constant across stages *)
   forall (mu : ProcessMeasure),
     forall n m, fm_total (pm_at mu n) == fm_total (pm_at mu m).
 Proof. exact pm_total_constant. Qed.
 
-(** Summary theorem: the projective system framework is complete *)
+(** Summary: a CauchySeq is Cauchy, the total mass is the same at all stages *)
 Theorem projective_framework_summary :
-  (* 6 projective files: unification of Cauchy, Banach, measures *)
+  (* two facts from the parts above *)
   (forall (cs : CauchySeq), is_cauchy (cs_seq cs)) /\
   (forall (mu : ProcessMeasure) n m,
     fm_total (pm_at mu n) == fm_total (pm_at mu m)).

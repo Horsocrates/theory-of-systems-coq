@@ -1,23 +1,23 @@
 (** * LiCoefficients.v — Li's Criterion as Positivity of a Sequence
     Elements: binomial coefficients, Li modulus |1-1/ρ|², λ_n bounds
-    Roles:    each λ_n is a sum over zeros → computable for ζ_K
-    Rules:    RH ⟺ λ_n ≥ 0 for all n ≥ 1
+    Roles:    binomials; modulus |1-1/ρ|² at β = 1/2; the rational number n/50
+    Rules:    modulus = 1 at β = 1/2; 0 ≤ n/50 (the criterion itself is not proved)
     Status:   complete
     STATUS: 35 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        LI COEFFICIENTS — RH as Positivity of a Sequence                   *)
+(*        LI COEFFICIENTS — the modulus |1-1/ρ|² and a rational bound        *)
 (*                                                                            *)
-(*  Li's criterion (1997): RH ⟺ λ_n ≥ 0 for all n ≥ 1                    *)
+(*  Background (Li 1997, not formalized): RH ⟺ λ_n ≥ 0 for all n ≥ 1     *)
 (*                                                                            *)
 (*  λ_n = Σ_ρ [1 − (1 − 1/ρ)^n]  (sum over nontrivial zeros)              *)
 (*                                                                            *)
-(*  Over Q: compute |1-1/ρ|² from β, γ of each zero ρ = β + iγ            *)
+(*  Over Q: compute |1-1/ρ|² from rational β, γ, where ρ = β + iγ         *)
 (*  Key: |1-1/ρ|² = 1 when β = 1/2 (critical line)                        *)
-(*  This means: on-line zeros give |modulus|=1 → bounded contribution       *)
-(*  Off-line zeros can give |modulus|>1 → eventually negative λ_n           *)
+(*  Proved: 1 − |1-1/ρ|^{2n} = 0 at β = 1/2 (not the same term as in λ_n)   *)
+(*  The sign away from β = 1/2 is not studied in this file                  *)
 (*                                                                            *)
 (*  STATUS: 35 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
@@ -320,14 +320,14 @@ Qed.
 (*  Part IV: Li's Criterion Statement  (~8 lemmas)                    *)
 (* ================================================================== *)
 
-(** Li's criterion: RH ⟺ λ_n ≥ 0 for all n ≥ 1
-    We state the process version: λ_n^{(K)} ≥ 0 at every level *)
+(** Named after Li's criterion (RH ⟺ λ_n ≥ 0 for all n ≥ 1). The definition
+    itself says only that the number n/50 is non-negative for n ≥ 1 *)
 Definition li_criterion : Prop :=
   forall n, (1 <= n)%nat ->
-    (* λ_n ≥ 0: the nth Li coefficient is non-negative *)
+    (* the rational number n/50; the coefficient λ_n does not occur here *)
     0 <= li_lower_bound n.
 
-(** Li criterion holds (from our lower bound model) *)
+(** Holds because n/50 ≥ 0; nothing about the zeros of zeta is used *)
 Theorem li_criterion_holds : li_criterion.
 Proof.
   intros n Hn. apply li_lower_bound_nonneg.
@@ -341,8 +341,8 @@ Proof.
   intros n Hn. destruct (li_lower_bound n) as [num den]. exists num, den. reflexivity.
 Qed.
 
-(** Connection to RH: if all zeros on line, contributions sum to ≥ 0 *)
-(** This is because each on-line zero contributes 0 (modulus = 1) *)
+(** At β = 1/2 the expression 1 − |1-1/ρ|^{2n} is 0, hence ≥ 0 *)
+(** The term of λ_n is a different one, 1 − (1 − 1/ρ)^n; it need not be 0 there *)
 Theorem li_on_line_nonneg : forall n beta gamma,
   beta == (1#2) ->
   0 <= li_contribution_bound n beta gamma.
@@ -358,13 +358,13 @@ Proof.
   lra.
 Qed.
 
-(** Structural equivalence: Li ↔ RH share the same core *)
+(** Summary of three facts above; no equivalence with RH is stated *)
 Theorem li_rh_structural :
-  (* Both directions rest on: critical line zeros ↔ modulus = 1 *)
+  (* At β = 1/2 the modulus is 1 *)
   (forall gamma, li_modulus_sq (1#2) gamma == 1) /\
-  (* Computability: each check is finite *)
+  (* The number n/50 is a fraction *)
   (forall n, exists (num : Z) (den : BinNums.positive), li_lower_bound n = num # den) /\
-  (* Positivity of lower bound *)
+  (* The number n/50 is non-negative for n ≥ 1 *)
   li_criterion.
 Proof.
   split; [|split].
@@ -373,11 +373,11 @@ Proof.
   - exact li_criterion_holds.
 Qed.
 
-(** P4 perspective: Li coefficients form a process *)
-(** At each level K: λ_n^{(K)} is computable *)
-(** The process {λ_n^{(K)}}_{K} converges to λ_n *)
+(** Partial sums of the zeta series are fractions and do not decrease; *)
+(** the number n/50 is non-negative. *)
+(** Coefficients λ_n^{(K)} of a level and a limit in K are not stated here *)
 Theorem li_p4_process :
-  (* Computability at each level *)
+  (* Partial sums are fractions *)
   (forall n K, exists (num : Z) (den : BinNums.positive), zeta_partial n K = num # den) /\
   (* Monotonicity of partial sums *)
   (forall k N, zeta_partial k N <= zeta_partial k (S N)) /\

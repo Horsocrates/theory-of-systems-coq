@@ -8,7 +8,7 @@
      COMPUTED from the actual mult_adj/add_adj operators (was a hardcoded
      table; values verified to match), with the general law
      Tr([M,A]^2) <= 0 for every K (antisymmetry of the commutator of
-     symmetric operators); Mobius/Mertens values are real computations.
+     symmetric operators). Mobius/Mertens values: a table entered by hand.
    ANALOGY-DATA (framing, not derivation): Lee-Yang vs RH loci are enum
      labels (<> by discriminate), and the critical exponents
      (prime/walk/hydrogen/box) are literature CONSTANTS compared as Q

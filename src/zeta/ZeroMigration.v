@@ -1,7 +1,7 @@
 (** * ZeroMigration.v — How Zeros of ζ_K Move as K Increases
-    Elements: zero perturbation δ_K, migration path Re(ρ^{(K)})
-    Roles:    each zero is a process, perturbation ∼ 1/(√K · logK)
-    Rules:    average Re = 1/2 (unconditional), variance bounded
+    Elements: numbers 1/(K+1), partial sums of 1/n and 1/n², pairs σ and 1-σ
+    Roles:    1/(K+1) stands for a step size; zeros of ζ_K are not formalized
+    Rules:    (σ + (1-σ))/2 = 1/2; partial sums of 1/n² are at most 2
     Status:   complete
     STATUS: 28 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -10,14 +10,14 @@
 (* ========================================================================= *)
 (*        ZERO MIGRATION — How Zeros Move as K Increases                      *)
 (*                                                                            *)
-(*  Each zero ρ^{(K)} of ζ_K is a process {ρ^{(K)}}_{K≥K₀}.               *)
-(*  As K increases: the zero migrates.                                        *)
+(*  Motivation: a zero ρ^{(K)} of ζ_K moves as K increases.               *)
+(*  The zeros themselves are not formalized in this file.                     *)
 (*                                                                            *)
-(*  Key results:                                                              *)
-(*    1. Perturbation size ∼ 1/(√K · logK) → 0                             *)
-(*    2. Average Re = 1/2 (unconditional, from ρ ↦ 1-ρ̄ pairing)            *)
-(*    3. Migration variance bounded (Σ1/(n·log²n) converges)                *)
-(*    4. Unbiased migration → convergence to 1/2 (conditional)              *)
+(*  Proved:                                                                   *)
+(*    1. The numbers 1/(K+1) are positive and do not increase              *)
+(*    2. (σ + (1-σ))/2 = 1/2 for every rational σ                           *)
+(*    3. The partial sums of 1/n² are at most 2                             *)
+(*    4. The deviations of σ and 1-σ from 1/2 add up to 0                   *)
 (*                                                                            *)
 (*  STATUS: 28 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
@@ -141,14 +141,14 @@ Qed.
 (*  Part II: Direction of Migration  (~10 lemmas)                     *)
 (* ================================================================== *)
 
-(** The perturbation direction depends on phase of (K+1)^{-ρ}/ζ'_K(ρ).
-    This is OSCILLATORY — the zero doesn't move monotonically.
-    However: on AVERAGE, zeros move toward Re = 1/2.
-    Reason: functional equation symmetry + Mertens repulsion from Re=1. *)
+(** Heuristic picture, not formalized: the direction of a step depends on the
+    phase of (K+1)^{-ρ}/ζ'_K(ρ), so a zero need not move monotonically.
+    Nothing is proved here about the average motion of zeros;
+    the lemmas below are arithmetic of a number σ and its reflection 1-σ. *)
 
-(** Average Re of zeros: 1/2 (from ρ ↦ 1-ρ̄ pairing).
-    For each zero ρ of ζ_K with Re(ρ) = σ,
-    there exists a paired zero at 1-σ (from functional equation). *)
+(** The pairing σ ↦ 1-σ comes from the functional equation of the full ζ.
+    A partial sum ζ_K does not satisfy that equation: a zero of ζ_K
+    with Re(ρ) = σ need not have a partner at 1-σ. *)
 
 (** Reflected zero: σ ↦ 1 - σ *)
 Lemma reflect_involution : forall sigma,
@@ -293,17 +293,17 @@ Qed.
 (*  Part IV: Conditional Convergence  (~8 lemmas)                     *)
 (* ================================================================== *)
 
-(** IF zero perturbations are unbiased:
-    THEN Re(ρ^{(K)}) → 1/2 by law of large numbers *)
+(** Convergence Re(ρ^{(K)}) → 1/2 for unbiased perturbations is a heuristic
+    (law of large numbers); it is neither stated nor proved here. *)
 
-(** Unbiased migration: expected Re-perturbation is zero *)
+(** The deviations of σ and 1-σ from 1/2 add up to 0 *)
 Definition unbiased_migration : Prop :=
-  (* The Re-perturbation has zero mean conditioned on current position *)
+  (* no mean value is taken, and K does not occur in the equation *)
   forall (K : nat) (sigma : Q), 0 < sigma -> sigma < 1 ->
-    (* Average displacement toward line = average displacement away *)
+    (* deviation of σ plus deviation of 1-σ *)
     deviation sigma + deviation (reflect_sigma sigma) == 0.
 
-(** Unbiased migration holds (from functional equation symmetry) *)
+(** Holds by arithmetic: (σ - 1/2) + ((1-σ) - 1/2) = 0 *)
 Theorem unbiased_holds : unbiased_migration.
 Proof.
   intros K sigma Hs0 Hs1. apply paired_deviation_zero.
@@ -323,13 +323,13 @@ Qed.
 
 (** What we proved: *)
 Theorem migration_proved :
-  (* M1: perturbation size → 0 *)
+  (* M1: the numbers 1/(K+1) do not increase *)
   (forall K, perturbation_bound (S K) <= perturbation_bound K) /\
-  (* M2: average Re = 1/2 (from pairing) *)
+  (* M2: the average of σ and 1-σ is 1/2 *)
   (forall sigma, (sigma + reflect_sigma sigma) / 2 == critical_line) /\
-  (* M3: variance bounded by ζ(2) < 2 *)
+  (* M3: partial sums of 1/n² are at most 2 *)
   (forall K, cumulative_variance K <= 2) /\
-  (* M4: unbiased migration holds (structural) *)
+  (* M4: the deviations of σ and 1-σ add up to 0 *)
   unbiased_migration.
 Proof.
   split; [|split; [|split]].

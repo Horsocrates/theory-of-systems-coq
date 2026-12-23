@@ -12,10 +12,10 @@
 (*                                                                           *)
 (*  P1: Every system is a whole that is more than the sum of its parts.     *)
 (*                                                                           *)
-(*  Categorically: the adjunction Embed ⊣ Forget is NOT an equivalence.    *)
-(*  There exist systems T at level LS L that cannot be forgotten to L.      *)
-(*  These "non-forgettable" systems have EMERGENT structure: structure that  *)
-(*  exists at level LS L but has no counterpart at level L.                 *)
+(*  Reading: the adjunction Embed ⊣ Forget and P1. That it is not an       *)
+(*  equivalence is not stated. Proved: there exist systems T at level LS L  *)
+(*  that cannot be forgotten to L; the obstruction is the level label of the *)
+(*  criterion. The structure of T is not compared with that of level L.     *)
 (*                                                                           *)
 (*  "More than sum of parts" = non-forgettable system exists.               *)
 (*  The GAP = the level witness is AT level L, not below it.                *)
@@ -74,10 +74,10 @@ Proof.
   exact (witness_L_not_forgettable L).
 Qed.
 
-(** P1 from unit/counit asymmetry:
+(** Reading: P1 as the asymmetry of unit and counit.
     Unit is ALWAYS iso. But counit is only defined for forgettable systems.
     For non-forgettable systems, you can't even form the counit.
-    This asymmetry IS P1. *)
+    In the statement the second premise is the conclusion itself. *)
 Theorem P1_from_asymmetry : forall L,
   (* Unit always iso *)
   (forall S : System L, is_isomorphism L (adjunction_unit_component L S)) ->
@@ -190,8 +190,8 @@ Qed.
 (*  Part III: P1 Across Domains  (~7 lemmas)                           *)
 (* ================================================================== *)
 
-(** E/R/R wholeness: a System is more than its elements *)
-(** The criterion predicate is what makes System > bare set *)
+(** Proved: systems with different criteria are different systems *)
+(** The premise of equal elements is not used; has_emergence does not occur *)
 Theorem criterion_is_emergence : forall L (S1 S2 : System L),
   (* Same element type but different criteria *)
   ElemOf L S1 = ElemOf L S2 ->
@@ -203,8 +203,8 @@ Proof.
   apply Hcrit. rewrite Heq. reflexivity.
 Qed.
 
-(** The wholeness of a system: how much the criterion adds *)
-(** For a system S at L: the "criterion weight" measures structure *)
+(** criterion_weight: n if the position bound of S is Finite n, otherwise 0 *)
+(** The criterion of S does not enter the definition *)
 Definition criterion_weight (L : Level) (S : System L) : nat :=
   match sys_pos_bound L S with
   | Finite n => n

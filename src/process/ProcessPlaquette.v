@@ -60,8 +60,8 @@ Lemma plaquette_eq_ratio : forall beta M,
   plaquette beta M == I1_partial beta M / I0_partial beta M.
 Proof. intros. reflexivity. Qed.
 
-(** Plaquette curve: monotonically increasing in β *)
-(** Stronger coupling → more ordered → higher ⟨P⟩ *)
+(** Proved: plaquette 1 1 < plaquette 2 1; growth for all β is not stated *)
+(** Larger β is weaker coupling, see the reading below *)
 Lemma plaquette_increases_b1_b2 :
   plaquette 1 1 < plaquette 2 1.
 Proof.

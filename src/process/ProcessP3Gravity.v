@@ -3,14 +3,14 @@
     Theory of Systems — Step 3 Phase 19: P3 → Metric → Gravity (File 3)
 
     Elements: metric consistency, curvature bounds, energy constraints
-    Roles:    P1 wholeness → triangle inequality, Gauss-Bonnet, back-reaction
-    Rules:    constraints on geometry evolution = discrete field equations
+    Roles:    positive edge lengths, number of edges, bound on the change
+    Rules:    three definitions and their simplest consequences
     Status:   complete
 
     P1 (Wholeness): geometry must be consistent as a system.
-    Constraint 1: Triangle inequality (metric consistency)
-    Constraint 2: Total curvature bounded (Gauss-Bonnet analog)
-    Constraint 3: Change bounded by "energy" (back-reaction)
+    Constraint 1: every edge length is positive (metrically_consistent)
+    Constraint 2: total_curvature, the number of edges, is nonnegative
+    Constraint 3: metric_change_bound, a definition used as a premise
 
     STATUS: 11 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -36,7 +36,7 @@ From ToS Require Import process.ProcessP3Dynamics.
 (* ================================================================== *)
 
 (** P1: the whole is more than the sum of parts *)
-(** For a geometry: edge lengths must satisfy triangle inequality *)
+(** For a geometry: every edge length is positive; no triangle inequality here *)
 
 Definition metrically_consistent (G : QGeometry) : Prop :=
   forall e, In e (geom_edges G) -> 0 < edge_length e.
@@ -75,8 +75,8 @@ Qed.
 (*  Part II: Curvature Bound (Gauss-Bonnet)  (~5 lemmas)              *)
 (* ================================================================== *)
 
-(** Total curvature of a geometry (sum of deficit angles) *)
-(** For a P3 geometry with uniform edges: curvature = sum of deficits *)
+(** total_curvature is defined as the number of edges of the geometry *)
+(** Deficit angles are not computed *)
 
 Definition total_curvature (G : QGeometry) : Q :=
   inject_Z (Z.of_nat (length (geom_edges G))).
@@ -95,7 +95,7 @@ Proof.
   intros. unfold total_curvature, Qle, inject_Z. simpl. lia.
 Qed.
 
-(** ★ P1 constraint: if topology doesn't change, total curvature is preserved *)
+(** ★ Proved: total_curvature (the number of edges) is nonnegative *)
 Theorem p1_curvature_constraint : forall G,
   (* Not proved here: if topology doesn't change between steps, *)
   (* total_curvature(gp(n)) equals total_curvature(gp(n+1)): *)
@@ -103,7 +103,7 @@ Theorem p1_curvature_constraint : forall G,
   0 <= total_curvature G.
 Proof. intros. apply curvature_nonneg. Qed.
 
-(** Gauss-Bonnet analog: curvature tied to topology *)
+(** Proved: the empty geometry has no edges, so total_curvature is 0 *)
 Theorem discrete_gauss_bonnet :
   (* Σ deficit_angle(v) = 2π·χ(surface): not proved here; *)
   (* the case of the flat torus (χ=0, total deficit = 0): not proved either *)
@@ -132,7 +132,7 @@ Proof.
   - rewrite vacuum_no_backreaction. lra.
 Qed.
 
-(** ★ Discrete Einstein: geometry change bounded by field content *)
+(** ★ Proved: backreaction_strength is nonnegative. Below: a reading *)
 Theorem discrete_einstein_bound : forall gc,
   (* Geometry change between steps is controlled by matter content *)
   (* More fields → more allowed curvature change *)

@@ -74,7 +74,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  PARSEVAL FOR DFT₂                                                 *)
 (* ================================================================== *)
 
-(** Parseval: Σ|c_k|² = (1/N)·Σ|f_j|² *)
+(** Parseval for coefficients taken without 1/N: Σ|c_k|² = N·Σ|f_j|² *)
 (** For DFT₂: |c₀|² + |c₁|² = 2·(|f₀|² + |f₁|²) *)
 
 Lemma parseval_dft2 : forall a b,

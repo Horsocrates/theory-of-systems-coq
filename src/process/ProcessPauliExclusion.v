@@ -8,8 +8,8 @@
     Status:   complete
 
     For antisymmetric Rule: R(e,e) = -R(e,e) -> 2R(e,e) = 0 -> R(e,e) = 0.
-    Two identical fermions at the same site have zero interaction.
-    = they CANNOT coexist = Pauli exclusion principle.
+    Proved: an antisymmetric Rule is zero on the diagonal, R(i,i) = 0.
+    Reading: the Pauli principle; particles do not occur in the statement.
 
     STATUS: 16 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -104,8 +104,8 @@ Qed.
 (* ================================================================== *)
 
 (** At each site: how many same-Role elements can coexist? *)
-(** Fermionic: at most 1 per Role (R(e,e) = 0 -> no self-interaction) *)
-(** Bosonic: unlimited *)
+(** Fermionic: the bound is defined as the number of Roles, not derived *)
+(** Bosonic: no bound is defined *)
 
 Definition max_occupation_fermionic (sys : ERRSystem) : nat :=
   err_nroles sys.
@@ -136,11 +136,11 @@ Qed.
 Theorem shell_structure :
   (* For atomic orbitals: Role = (n, l, ml, ms) quantum numbers *)
   (* n Roles at each site -> max n fermions per site *)
-  (* This IS the periodic table structure *)
+  (* The statement unfolds the definition; the periodic table is a reading *)
   forall sys, max_occupation_fermionic sys = err_nroles sys.
 Proof. intros. apply n_role_max_n. Qed.
 
-(** Bosonic occupation: no limit *)
+(** Proved: the constant Rule is nonzero on the diagonal. Below: a reading *)
 Theorem bosonic_no_limit :
   (* For bosonic systems: R(e,e) != 0 in general *)
   (* No exclusion, unlimited occupation *)
@@ -188,20 +188,20 @@ Proof.
   intros. unfold fermionic_path_weight. simpl. ring.
 Qed.
 
-(** Fermionic Wilson loop picks up a sign *)
+(** The weight of a two-site path is the value of the Rule *)
 Theorem fermionic_wilson_sign :
   (* Not proved here: if a loop has an odd number of edge reversals, *)
   (* its weight is negative, if even, positive; *)
   (* the sign = (-1)^(number of exchanges) *)
-  (* This is the fermionic determinant in lattice QFT *)
+  (* The fermionic determinant of lattice QFT does not occur here *)
   forall sys x y,
   fermionic_path_weight sys [x; y] == err_rule sys x y.
 Proof. intros. apply path_weight_two. Qed.
 
 (** Connection to lattice fermion determinant *)
 Theorem fermion_path_sum_finite :
-  (* On finite lattice: sum over all paths is finite *)
-  (* = rational number (no divergence) *)
-  (* This is the discrete fermionic path integral *)
+  (* Proved: the weight of the empty path is 1 *)
+  (* A sum over paths is not defined in this file *)
+  (* The discrete fermionic path integral is a reading *)
   forall sys, fermionic_path_weight sys [] == 1.
 Proof. intros. apply path_weight_empty. Qed.

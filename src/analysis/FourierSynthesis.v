@@ -81,7 +81,7 @@ Proof. unfold Qlt. vm_compute. reflexivity. Qed.
     periodic boundary conditions → circulant transfer matrix →
     DFT = eigenbasis → exact spectral decomposition. *)
 
-(** Concrete: at β=1 with Padé exp(1)≈65/24, exp(-1)≈3/8 *)
+(** Concrete: β=1, Taylor sums up to degree 4: exp(1)≈65/24, exp(-1)≈3/8 *)
 Definition ising_circ_a := 65#24.
 Definition ising_circ_b := 3#8.
 

@@ -143,7 +143,7 @@ Proof. vm_compute. discriminate. Qed.
 (* Energy of specific DFT coefficients                                       *)
 (* ========================================================================= *)
 
-(* 8. DFT of impulse: all coefficients = 1/4 or 1/2 *)
+(* 8. DFT of impulse: coefficient 0 is 1/4, coefficient 1 is 1/2 *)
 Lemma dft_impulse_0 : dft_4 f_impulse 0%nat == 1 # 4.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -216,4 +216,4 @@ Proof. vm_compute. reflexivity. Qed.
     - 2 energy non-negativity
     - 3 perfect reconstruction (impulse, ramp, mixed)
     - 1 linearity check
-    Total: 15 Qed, 0 Admitted *)
+    Total: 16 Qed, 0 Admitted *)

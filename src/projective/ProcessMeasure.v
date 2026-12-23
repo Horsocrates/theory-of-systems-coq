@@ -410,11 +410,11 @@ Proof. exact (@fm_cell_nonneg). Qed.
 (* ========================================================================= *)
 
 (**
-  An important consequence of the projective approach:
-  Banach-Tarski cannot arise because:
+  Motivation; the theorem below states only that the total mass is constant.
+  The Banach-Tarski construction does not form in this setting, because:
   1. We only work with finitely-additive measures on finite partitions
   2. All cells are explicitly constructed (no axiom of choice for partitions)
-  3. The projective limit is obtained via Cauchy completion, not AC
+  3. No completed projective limit is used, only the finite stages
 
   This is a P4 observation: "infinity = process" means we never have
   a completed infinite partition, only finite approximations.
@@ -479,7 +479,7 @@ Lemma uniform_pm_exists_obs :
   forall n x, In x (uniform_weights n) -> 0 <= x.
 Proof. exact uniform_weights_nonneg. Qed.
 
-(** P4 interpretation: measures are processes of finite approximations *)
+(** The total mass is the same at all stages; repeats pm_total_constant *)
 Lemma P4_measure_as_process :
   forall (mu : ProcessMeasure) n m,
     fm_total (pm_at mu n) == fm_total (pm_at mu m).

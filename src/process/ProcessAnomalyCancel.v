@@ -7,9 +7,9 @@
     Rules:    anomaly = 0 constrains which matter contents are physical
     Status:   complete
 
-    Solutions to the anomaly equations over Q are highly constrained.
-    Vector-like (q, -q) pairs always work; chiral solutions are rare.
-    The Standard Model is a specific chiral solution.
+    Vector-like (q, -q) pairs make the cubic and the linear sums zero.
+    The five entered species of the Standard Model make them zero too.
+    Solutions are not enumerated; how rare they are is not stated.
 
     STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -154,8 +154,8 @@ Proof.
   - exact sm_linear_anomaly.
 Qed.
 
-(** SM quadratic anomaly does NOT vanish (this is normal — only cubic and
-    gravitational anomalies need to cancel for consistency) *)
+(** SM quadratic sum does NOT vanish. The mixed conditions with SU(2) and
+    SU(3) are not treated in this file. *)
 Lemma sm_quadratic_nonzero :
   ~ quadratic_anomaly sm_generation_chiral == 0.
 Proof.
@@ -163,7 +163,7 @@ Proof.
   unfold Qeq. simpl. lia.
 Qed.
 
-(** SM is chiral: not vector-like *)
+(** Proved: 5 > 2. That the SM content is chiral is not stated *)
 Theorem sm_is_chiral :
   (* The SM has 5 species with different charges and multiplicities *)
   (* It is NOT of the form (q,-q) pairs: not proved here *)

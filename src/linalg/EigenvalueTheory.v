@@ -5,7 +5,7 @@
 (*  Key results: diagonal eigenvalues, eigenvector algebra, determinant     *)
 (*  of a diagonal 2×2 matrix, symmetric discriminant ≥ 0, 2×2 examples.    *)
 (*                                                                          *)
-(*  STATUS: ~25 Qed, 0 Admitted                                            *)
+(*  STATUS: 24 Qed, 0 Admitted                                             *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -393,5 +393,5 @@ Lemma diag_eigenstate_eigenvalue : forall {n} (eigenvals : QVec n) j,
 Proof. intros n eigenvals j Hj. exact (eigenvalue_of_diag eigenvals j Hj). Qed.
 
 (* ========================================================================= *)
-(*  SUMMARY: 25 Qed, 0 Admitted                                             *)
+(*  SUMMARY: 24 Qed, 0 Admitted                                             *)
 (* ========================================================================= *)

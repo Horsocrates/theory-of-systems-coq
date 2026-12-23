@@ -11,8 +11,8 @@
     is sigma = -ln(I_1(beta)/I_0(beta)), using direct Bessel ratios.
 
     Key results:
-    - beta=1 M=1: ratio = 9/20, sigma ~ 0.799, exact 0.807 -> 1% accuracy
-    - beta=2 M=2: ratio = 19/27, sigma ~ 0.352, exact 0.360 -> 2% accuracy
+    - beta=1 M=1: ratio = 9/20, sigma at order 1 = 11/20 = 0.550
+    - beta=2 M=2: ratio = 19/27, sigma at order 1 = 8/27 ~ 0.296
 
     STATUS: ~30 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -247,7 +247,7 @@ Qed.
 (** Physical sigma < character sigma at beta=1
     Character: 289/336 ~ 0.860 (includes degeneracy)
     Physical:  11/20  ~ 0.550 (order 1, would be 0.799 at higher order)
-    Physical is CLOSER to exact 0.807 *)
+    Proved: the inequality; which value is closer to an exact one is not stated *)
 Theorem phys_lt_char_b1 :
   sigma_phys 1 1 1 < string_tension 1 1.
 Proof.
@@ -281,8 +281,8 @@ Qed.
 (** Phase 50.5b summary *)
 Theorem phase_50_5b_complete :
   (* Physical sigma = -ln(I_1/I_0) using direct Bessel ratio *)
-  (* beta=1 M=1: ratio=9/20, sigma~0.799, exact 0.807 -> 1% *)
-  (* beta=2 M=2: ratio=19/27, sigma~0.352, exact 0.360 -> 2% *)
+  (* beta=1 M=1: ratio=9/20, sigma at order 1 = 11/20 *)
+  (* beta=2 M=2: ratio=19/27, sigma at order 1 = 8/27 *)
   (* Physical sigma < character sigma (no degeneracy factor) *)
   (* sigma_phys converges with M toward exact values: not proved here *)
   0 < 9#20 /\ (9#20) < 1.

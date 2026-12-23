@@ -4,7 +4,7 @@
 (*  Extends LinearAlgebra.v with matrix-matrix operations needed for        *)
 (*  eigenvalue algorithms and quantum mechanics.                             *)
 (*                                                                          *)
-(*  STATUS: ~28 Qed, 0 Admitted                                            *)
+(*  STATUS: 32 Qed, 0 Admitted                                             *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -499,7 +499,7 @@ Proof.
 Qed.
 
 (* ========================================================================= *)
-(*  SUMMARY: 28 Qed, 0 Admitted                                             *)
+(*  SUMMARY: 32 Qed, 0 Admitted                                             *)
 (*  Definitions: zero_mat, mat_col, mat_add, mat_scale, mat_sub,            *)
 (*    mat_transpose, mat_mul, sum_Q, mat_trace, mat_shift                    *)
 (*  Lemmas: zero_mat_entry, mat_col_nth, mat_add_entry, mat_scale_entry,    *)

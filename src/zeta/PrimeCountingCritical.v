@@ -1,8 +1,8 @@
 (* PrimeCountingCritical.v *)
 (* Arithmetic Heisenberg: Critical exponent hierarchy *)
 (* E/R/R: Elements = counting functions (pi, walk, hydrogen, box),
-   Roles = growth exponents as critical indices,
-   Rules = prime counting is slowest critical phenomenon *)
+   Roles = four exponents given by definition,
+   Rules = order of the four numbers: 1/2 < 3/2 < 2 < 4 *)
 
 From Coq Require Import QArith.
 From Coq Require Import Lia.

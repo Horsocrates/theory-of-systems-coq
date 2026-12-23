@@ -9,10 +9,10 @@
 
     At each finite level, F and G have an "adjunction defect":
     how far the unit/counit are from being exact.
-    The defect vanishes as a Cauchy process → adjunction in the limit.
+    Proved: the defect divided by n+1 is a Cauchy sequence of values >= 0.
 
-    Under P4: this process adjunction IS the adjunction.
-    The defect at each stage IS the quantum gravity correction.
+    Reading by P4: F and G are studied through this sequence. An adjunction
+    is not stated; some G have no strict unit (ProcessGGAdjStrict.v).
 
     STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -279,8 +279,8 @@ Qed.
 (*  Part III: Process Adjunction Record  (~5 Qed)                      *)
 (* ================================================================== *)
 
-(** A process adjunction: adjunction that holds approximately,
-    with defect vanishing as a Cauchy process *)
+(** ProcessAdjunction: two maps and two families of Cauchy sequences;
+    no field links the families to the maps *)
 Record ProcessAdjunction := mkProcessAdj {
   pa_F : QGeometry -> GaugeConfig;
   pa_G : GaugeConfig -> QGeometry;
@@ -307,7 +307,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Defect Characterizes Coupling  (~4 Qed)                   *)
+(*  Part IV: Defects after a Round Trip  (~4 Qed)                      *)
 (* ================================================================== *)
 
 (** The adjunction defect already incorporates the round trip *)
@@ -322,17 +322,17 @@ Proof.
   - apply defect_counit_FG.
 Qed.
 
-(** ★ Physical interpretation:
-    Small defect = GR and QFT approximately adjoint = weak coupling.
-    Large defect = strong coupling = adjunction breaks.
-    The defect IS the coupling strength between GR and QFT. *)
+(** ★ Proved: after the round trip G(F(G)) the unit defect is zero.
+    Reading, not a formula: the defect as a measure of coupling between
+    GR and QFT. The defect of the initial geometry and a coupling strength
+    do not occur in the statement. *)
 Theorem defect_physical_meaning :
   forall G, adj_defect_unit (G_obj (F_obj G)) == 0.
 Proof. exact defect_unit_GF. Qed.
 
-(** ★ Under P4: the process adjunction IS the adjunction.
-    No "exact" adjunction needed — the process IS the relationship.
-    The defect at each stage IS the quantum correction. *)
+(** ★ Proved: after a round trip both defects are zero.
+    Reading by P4: the relation of F and G is taken as a process.
+    An adjunction of functors is not stated here. *)
 Theorem process_adjunction_is_P4 :
   forall G gc, adj_defect_unit (G_obj (F_obj G)) == 0 /\
                adj_defect_counit (F_obj (G_obj gc)) == 0.

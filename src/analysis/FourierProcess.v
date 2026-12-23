@@ -25,9 +25,9 @@
 
     WHAT P4 CHANGES:
     — No L² completeness needed (each stage is Q^N)
-    — No Riesz-Fischer (Parseval is finite sum identity)
+    — No Riesz-Fischer (finite sums only; Parseval is not stated in this file)
     — No measure theory for integration (finite sums only)
-    — Convergence = Cauchy condition on DFT coefficients as N grows
+    — Convergence of the coefficients as N grows is not stated in this file
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -174,9 +174,9 @@ Qed.
 (** Classical needs: ∫_{-∞}^{∞} |f(t)|² dt (requires R, Lebesgue measure)
     P4 has: Σ_{j=0}^{N-1} |f(j)|² (finite Q sum, always terminates)
 
-    Same theorem (Parseval), different ontology:
-    Classical: identity in L²(R) (completed Hilbert space)
-    P4: identity in Q^N (finite-dimensional, each N) *)
+    Proved below for the finite sums only: each is a fraction, is nonneg,
+    and grows by f(N)² when a sample is added. Parseval's identity and the
+    classical side are not stated in this file. *)
 
 Lemma classical_vs_p4 :
   (* P4 time energy exists at every stage *)

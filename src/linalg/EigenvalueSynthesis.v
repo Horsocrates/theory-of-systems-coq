@@ -9,7 +9,7 @@
 (*  - IonizationThreshold (energy spectrum accumulation)                    *)
 (*  - CoulombTower / CoulombFull3D (hydrogen spectrum)                      *)
 (*                                                                          *)
-(*  STATUS: ~16 Qed, 0 Admitted                                            *)
+(*  STATUS: 14 Qed, 0 Admitted; 3 of them use classic                      *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 
@@ -58,7 +58,7 @@ Proof.
   exact (rayleigh_of_diag_basis eigenvals j Hj Hns).
 Qed.
 
-(** Hydrogen eigenvalues are all bound (negative) *)
+(** The numbers energy_level n = -1/(4(n+1)) are negative; no operator here *)
 Theorem hydrogen_eigenvalues_bound : forall n,
   energy_level n < 0.
 Proof.
@@ -225,7 +225,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~16 Qed, 0 Admitted                                                    *)
+(*  14 Qed, 0 Admitted                                                     *)
 (*                                                                          *)
 (*  Part I: eigenvalue_localized_diag, power_method_finds_eigenvalue,       *)
 (*          hydrogen_eigenvalues_bound, spectral_gap_ground                 *)
