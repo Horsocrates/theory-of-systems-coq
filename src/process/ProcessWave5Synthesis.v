@@ -188,7 +188,7 @@ Proof. lia. Qed.
     16. Exact rational numbers
 *)
 
-Theorem derivation_chain_complete :
+Theorem spectral_gap_1_1_0_pos_restated :
   0 < spectral_gap 1 1 0.
 Proof. exact gap_positive. Qed.
 

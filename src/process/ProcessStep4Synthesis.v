@@ -2,7 +2,7 @@
 
     Theory of Systems — Step 4 Phase 23 (File 5)
 
-    Elements: theory_of_systems_physics_complete, final_statistics
+    Elements: step4_ten_facts_summary, step4_fraction_289_384_positive
     Roles:    one summary theorem and its parts
     Rules:    the parts repeat lemmas of neighbouring files; the last part is 0 < 289/384
     Status:   complete
@@ -42,7 +42,7 @@ From ToS Require Import process.ProcessERRSymmetry.
 (* ================================================================== *)
 
 (** SUMMARY OF EARLIER FACTS OF THE PHYSICS LINE *)
-Theorem theory_of_systems_physics_complete :
+Theorem step4_ten_facts_summary :
   (* Deriving them from A = exists is the plan of the program: horizon *)
 
   (* STRUCTURE: P1-P4 complete — four_principles_complete (proxy for L1-L5) *)
@@ -134,7 +134,7 @@ Proof. intros. apply defect_unit_empty. Qed.
 (*  Part III: The Final Numbers  (~4 lemmas)                          *)
 (* ================================================================== *)
 
-Theorem final_statistics :
+Theorem step4_fraction_289_384_positive :
   (* The fraction 289/384 is positive; no statistics is stated *)
   0 < 289 # 384.
 Proof. lra. Qed.

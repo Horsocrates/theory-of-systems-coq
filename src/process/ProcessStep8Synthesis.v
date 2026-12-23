@@ -1,7 +1,7 @@
 (** * ProcessStep8Synthesis.v — Step 8 Complete: W1-W10 Status
     Theory of Systems - Phase 39: Step 8 Synthesis
 
-    Elements: step8_complete, final_statistics_step8
+    Elements: step8_complete, step8_gap_tension_and_cauchy
     Roles:    an earlier fact next to each of seven weak points
     Rules:    W1, W3, W4, W7, W8, W9, W10; W2, W5, W6 have no statement here
     Status:   complete
@@ -15,7 +15,7 @@
     - W9: axiom audit → see ProcessAxiomAudit.v; not in the formula (Phase 36)
     - W10: circularity → see ProcessChainVerified.v; not in the formula (Phase 36)
 
-    STATUS: 13 Qed, 0 Admitted; w8_status, final_statistics_step8 use classic
+    STATUS: 13 Qed, 0 Admitted; w8_status, step8_gap_tension_and_cauchy use classic
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -139,7 +139,7 @@ Proof. exact w7_resolved. Qed.
 (* ================================================================== *)
 
 (** Two positive numbers and one Cauchy sequence *)
-Theorem final_statistics_step8 :
+Theorem step8_gap_tension_and_cauchy :
   (* Concrete: gap > 0 AND sigma > 0 AND Cauchy *)
   (0 < spectral_gap 1 1 0) /\
   (0 < string_tension 1 1) /\
@@ -152,7 +152,7 @@ Qed.
 (** The plan of the derivation chain (a reading, not the statement):
     P1-P4 → E/R/R → gauge invariance → transfer matrix →
     spectral gap → mass gap → string tension → experiment *)
-Theorem derivation_chain_complete :
+Theorem step8_string_tension_positive :
   (* P1-P4: axioms (4 principles) *)
   (* E/R/R: derived (FORCED) *)
   (* Gauge: derived (NATURAL) *)

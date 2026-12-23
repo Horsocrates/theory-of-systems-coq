@@ -66,7 +66,7 @@ Proof. rewrite ip_pythagoras. lra. Qed.
 Lemma eigenvalue_count_4 : length laplacian_eigenvalues = 4%nat.
 Proof. reflexivity. Qed.
 
-Lemma trace_equals_eigensum :
+Lemma zero_two_four_two_sum_8 :
   0 + 2 + 4 + 2 == 8.
 Proof. ring. Qed.
 

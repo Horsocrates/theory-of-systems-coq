@@ -1,5 +1,5 @@
 (** * ContinuumConvergence.v — the sequence C/(K+1)²: positive, decreasing, small
-    Elements: convergence_at_K, error_process, W9_closed
+    Elements: convergence_at_K, error_process, inverse_square_and_two_equalities
     Roles:    C/(K+1)² is taken as the error; no Regge quantity is compared with it
     Rules:    Bounds for C = 1; the limit Regge → Einstein is a horizon
     Status:   Stdlib (Gap C.2)
@@ -190,7 +190,7 @@ Proof. unfold schwarzschild_factor_cc, shell_radius_cc. vm_compute. reflexivity.
 (* ================================================================== *)
 
 (** ★ Three facts on 1/(K+1)² and two equalities; the limit Regge → Einstein is a horizon *)
-Theorem W9_closed :
+Theorem inverse_square_and_two_equalities :
   (* Error at each K: positive *)
   (forall K, 0 < convergence_at_K 1 K) /\
   (* Error decreasing *)

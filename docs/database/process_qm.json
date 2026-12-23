@@ -12,13 +12,13 @@
     "err": {
       "elements": "состояния с N компонентами (конечны); спектр.",
       "roles": "гильбертово пространство = роль-процесс; спектр растёт со стадией.",
-      "rules": "state_is_finite; trace_equals_eigensum; list_length_2_lt_4.",
+      "rules": "state_is_finite; zero_two_four_two_sum_8; list_length_2_lt_4.",
       "p4": "состояние конечно на каждой стадии (Element); гильбертово пространство — процесс (role-limit)."
     },
     "lemmas": [
       {"name": "state_has_N_components/state_is_finite", "kind": "Lemma", "role": "★ состояние конечно"},
       {"name": "ip_commutativity/ip_pythagoras/ip_nonneg_self_concrete", "kind": "Lemma", "role": "аксиомы скалярного произведения"},
-      {"name": "eigenvalue_count_4/trace_equals_eigensum/spectrum_N2/spectrum_N4/list_length_2_lt_4/inner_product_and_lists_summary", "kind": "Lemma/Theorem", "role": "★ trace=сумма с.з., спектр растёт"}
+      {"name": "eigenvalue_count_4/zero_two_four_two_sum_8/spectrum_N2/spectrum_N4/list_length_2_lt_4/inner_product_and_lists_summary", "kind": "Lemma/Theorem", "role": "★ trace=сумма с.з., спектр растёт"}
     ],
     "key_lemmas": [
       {"name": "state_is_finite", "analysis": "Квантовое состояние конечно на каждой стадии, гильбертово пространство = процесс (list_length_2_lt_4) — вена C для КМ. Бесконечномерность не актуальна, а предельна.", "tags": ["hilbert", "process", "finite", "vein-C"]}

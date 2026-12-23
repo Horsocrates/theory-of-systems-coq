@@ -44,7 +44,7 @@ Proof. unfold tent_map. vm_compute. reflexivity. Qed.
 
 (** Cantor dimension is fractal *)
 Lemma grand_cantor_fractal :
-  0 < hausdorff_dim_cantor /\ hausdorff_dim_cantor < 1.
+  0 < cantor_log_ratio_approx /\ cantor_log_ratio_approx < 1.
 Proof. exact dim_is_fractal. Qed.
 
 (** Golden mean < full shift *)
@@ -67,8 +67,8 @@ Theorem symbolic_grand_connection :
   tent_lyapunov == h_top_tent /\
   0 < tent_lyapunov /\
   tent_map (2#7) == 4#7 /\
-  0 < hausdorff_dim_cantor /\
-  hausdorff_dim_cantor < 1 /\
+  0 < cantor_log_ratio_approx /\
+  cantor_log_ratio_approx < 1 /\
   h_golden_mean < h_top_tent.
 Proof.
   split; [|split; [|split; [|split; [|split]]]].

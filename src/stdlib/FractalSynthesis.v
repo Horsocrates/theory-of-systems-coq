@@ -51,9 +51,9 @@ Proof. split; [exact ifs_right_0 | exact ifs_right_1]. Qed.
     dim(Cantor) = ln2/ln3 ≈ 2/3 — strictly between 0 and 1. *)
 
 Theorem fractal_synthesis :
-  hausdorff_dim_cantor == 2#3 /\
-  0 < hausdorff_dim_cantor /\
-  hausdorff_dim_cantor < 1 /\
+  cantor_log_ratio_approx == 2#3 /\
+  0 < cantor_log_ratio_approx /\
+  cantor_log_ratio_approx < 1 /\
   ifs_left 0 == 0 /\
   ifs_right 0 == 2#3.
 Proof.

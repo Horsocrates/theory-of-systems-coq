@@ -50,7 +50,7 @@ Qed.
 
 Definition predicted_delta_w3 : Q := (beta_c_exact - beta_c_w2) * (2#3).
 
-Lemma fss_prediction :
+Lemma predicted_delta_w3_unfold :
   predicted_delta_w3 == (beta_c_exact - beta_c_w2) * (2#3).
 Proof. reflexivity. Qed.
 

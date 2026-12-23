@@ -41,7 +41,7 @@ Proof. exact bundle_deficit_flat. Qed.
 
 (** Three OS-type facts for simple models; lattice model: stdlib/GaugeOSClosure.v *)
 Theorem synth_os_simple_models_summary :
-  os1_small_facts /\ os2_toy_facts /\ os3_covariance_proved.
+  os1_small_facts /\ os2_toy_facts /\ os3_toy_facts.
 Proof.
   split; [|split].
   - exact os1_small_facts_hold.

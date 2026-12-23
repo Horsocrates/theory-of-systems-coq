@@ -1566,7 +1566,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `trivial_gap_value` | Lemma | ssh_gap_at_pi 1 (1/2) = 1/4 (тривиальная фаза) |
 | `topo_gap_value` | Lemma | ssh_gap_at_pi (1/2) 1 = 1/4 (топологическая фаза) — ТА ЖЕ величина |
 | `edge_count_id` | Definition | число краевых мод := c1 (тождественная функция от числа Чёрна) |
-| `trivial_no_edge` | Lemma | edge_count_id 0 = 0 |
+| `edge_count_id_0` | Lemma | edge_count_id 0 = 0 |
 | `edge_count_id_1` | Lemma | edge_count_id 1 = 1 |
 | `hall_0` | Lemma | hall_conductance 0 = 0 (через hall_trivial) |
 | `hall_1` | Lemma | hall_conductance 1 = 7/44 (через hall_topological) |
@@ -3733,17 +3733,17 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `error_process_decreasing` | Lemma | процесс-ошибка строго убывает |
 | `deficit_flat_cc` | Lemma | плоское пространство: deficit_angle_cc 6 == 0 ТОЧНО |
 | `schwarz_K14` | Lemma | schwarzschild_factor_cc 5 1 14 == 1/3 (vm_compute) |
-| `W9_closed` | Theorem | ★ W9: континуумный предел — позитивность ∧ убывание ∧ eventually-small ∧ плоский точно ∧ Шварцшильд точно |
+| `inverse_square_and_two_equalities` | Theorem | ★ W9: континуумный предел — позитивность ∧ убывание ∧ eventually-small ∧ плоский точно ∧ Шварцшильд точно |
 | `inverse_square_values_and_flat_angle` | Theorem | сводка: скорость 1/(K+1)² ∧ монотонность ∧ плоский точно |
 | `continuum_convergence_count` | Definition | счётчик := 20%nat (НЕВЕРЕН: фактически 18 Qed) |
 
 **Key lemmas (deep):**
 
 - **`convergence_decreasing`** - Несущая лемма: error C/(K+1)² строго убывает по K. Доказательство — общая Qdiv_lt_when_denom_larger (бо́льший знаменатель = меньшая дробь) поверх SK_sq_increasing (квадраты растут, nia). Вместе с conv_positive и eventually-small это формализует «континуум как сходящийся процесс уточнений»: каждая решётка Element-конечна, ошибка строго убывает, но точный предел — role-limit. Сама скорость O(l²) = O(1/K²) ПОСТУЛИРОВАНА (это определение convergence_at_K), а не выведена из геометрии Редже — честный зазор: файл доказывает СВОЙСТВА заявленной скорости, не её происхождение. _(convergence, monotone, rate, process, continuum-limit)_
-- **`W9_closed`** - Капстоун-бандл закрытия зазора C.2: пятёрка фактов — позитивность ошибки, строгое убывание, eventually < 1/100, плоское пространство точно (дефицит=0 при валентности 6), один шварцшильдов фактор точно (1/3). Это НЕ доказательство сходимости Редже→Эйнштейн в строгом смысле: предел показан только через eventually-small для двух рациональных порогов, скорость 1/(K+1)² задана определением, а «плоский/Шварцшильд» — два изолированных vm_compute-значения, не общая теорема ОТО. Честно: машинно-проверенная иллюстрация заявленной скорости, не вывод уравнений Эйнштейна. _(capstone, W9, regge, schwarzschild, illustration)_
+- **`inverse_square_and_two_equalities`** - Капстоун-бандл закрытия зазора C.2: пятёрка фактов — позитивность ошибки, строгое убывание, eventually < 1/100, плоское пространство точно (дефицит=0 при валентности 6), один шварцшильдов фактор точно (1/3). Это НЕ доказательство сходимости Редже→Эйнштейн в строгом смысле: предел показан только через eventually-small для двух рациональных порогов, скорость 1/(K+1)² задана определением, а «плоский/Шварцшильд» — два изолированных vm_compute-значения, не общая теорема ОТО. Честно: машинно-проверенная иллюстрация заявленной скорости, не вывод уравнений Эйнштейна. _(capstone, W9, regge, schwarzschild, illustration)_
 
 **Uniqueness - score 2 (methods).** Скорость сходимости Редже→континуум оформлена как убывающий процесс nat→Q C/(K+1)²: позитивна, строго монотонна, eventually-small для рациональных порогов, плюс точный плоский дефицит и одна точная шварцшильдова оболочка — бандл закрытия зазора C.2 (W9).
-> _Caveat:_ Стандартная Редже-сходимость O(l²); ничего нового в геометрии. ОВЕРБРЕНДИНГ-РИСК: имена W9_closed/«Regge→Einstein/continuum limit» обещают вывод предела ОТО, тогда как файл лишь доказывает арифметические СВОЙСТВА ПОСТУЛИРОВАННОЙ скорости 1/(K+1)² + два изолированных vm_compute-значения; уравнения Эйнштейна и происхождение O(l²) НЕ затронуты. ДРЕЙФ: STATUS-заголовок и continuum_convergence_count заявляют 20 Qed, фактически 18.
+> _Caveat:_ Стандартная Редже-сходимость O(l²); ничего нового в геометрии. ОВЕРБРЕНДИНГ-РИСК: имена inverse_square_and_two_equalities/«Regge→Einstein/continuum limit» обещают вывод предела ОТО, тогда как файл лишь доказывает арифметические СВОЙСТВА ПОСТУЛИРОВАННОЙ скорости 1/(K+1)² + два изолированных vm_compute-значения; уравнения Эйнштейна и происхождение O(l²) НЕ затронуты. ДРЕЙФ: STATUS-заголовок и continuum_convergence_count заявляют 20 Qed, фактически 18.
 
 ---
 
@@ -3921,7 +3921,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `cornell_sigma_i4` | Lemma | sigma=1/10,i=4: V=-79/20 |
 | `cornell_sigma_i9` | Lemma | sigma=1/10,i=9: V=-19/10 |
 | `cornell_confining_val` | Lemma | sigma=1/10,i=99 (r=10): V=4/5 |
-| `cornell_confining` | Lemma | при большом r и sigma>0: V>0 (отталкивание/удержание) |
+| `cornell_pos_at_r10` | Lemma | при большом r и sigma>0: V>0 (отталкивание/удержание) |
 | `cornell_coulomb_large` | Lemma | sigma=0,i=99: V=-1/5 |
 | `cornell_coulomb_negative_i0` | Lemma | чистый Coulomb всегда <0 (i=0) |
 | `cornell_coulomb_negative_i9` | Lemma | чистый Coulomb <0 (i=9) |
@@ -3933,7 +3933,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Key lemmas (deep):**
 
 - **`sigma_crossover`** - Единственный 'теоремный' результат: при sigma=1/10 существуют узлы, где V<0 (i=9) и V>0 (i=99). Честно это НЕ доказательство непрерывного корня V(r0)=0 — над дискретной рациональной сеткой утверждается только разный знак в двух точках (exists по nat-индексам), что мгновенно следует из двух vm_compute. Содержание = иллюстрация качественной картины funnel-потенциала, не теорема о связанных состояниях или конфайнменте. _(crossover, sign-change, finite-grid, vm_compute)_
-- **`cornell_confining`** - Несёт всю физ-наррацию файла ('sigma делает V растущим на больших r'): но это одно неравенство 4/5>0 после переписывания конкретного значения. Демонстрирует, что линейный член доминирует на выбранном дальнем узле — локальное рациональное наблюдение, а не асимптотика. _(confinement, instance, Q)_
+- **`cornell_pos_at_r10`** - Несёт всю физ-наррацию файла ('sigma делает V растущим на больших r'): но это одно неравенство 4/5>0 после переписывания конкретного значения. Демонстрирует, что линейный член доминирует на выбранном дальнем узле — локальное рациональное наблюдение, а не асимптотика. _(confinement, instance, Q)_
 
 **Uniqueness - score 1 (exposition).** Рациональная табуляция Cornell-потенциала на фиксированной решётке (M=10) с примерами значений и наблюдаемым изменением знака при включении конфайнинг-члена.
 > _Caveat:_ OVER-BRANDING RISK: имя обещает 'Cornell потенциал', но файл устанавливает лишь значения формулы в ~8 заданных рациональных точках и разность знаков в двух из них — НЕ конфайнмент, НЕ спектр кваркония, НЕ корень. Классический funnel-потенциал (Eichten 1978); здесь только арифметические образцы. Header заявляет 15 Qed, фактически 16 (drift).
@@ -4173,13 +4173,13 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `delta_C` | Definition | потеря C за шаг = C_rg_step_0−C_rg_step_1 |
 | `delta_C_positive` | Theorem | 0≤delta_C (потеря неотрицательна) |
 | `delta_C_value` | Lemma | delta_C==2/3 (точное рациональное значение) |
-| `c_theorem_with_coupling` | Theorem | ★ связь растёт (1→7/4) И C падает вдоль того же потока UV→IR (конъюнкция четырёх фактов) |
+| `coupling_step_and_C_comparison` | Theorem | ★ связь растёт (1→7/4) И C падает вдоль того же потока UV→IR (конъюнкция четырёх фактов) |
 | `C_value_table` | Theorem | таблица C на K=0..4: 0, 2/3, 1, 6/5, 4/3 (приближение log снизу) |
 | `C_step_1_lt_C_step_0` | Theorem | строгая версия: C_rg_step_1<C_rg_step_0 |
 
 **Key lemmas (deep):**
 
-- **`c_theorem_with_coupling`** - Несущая теорема файла: совмещает два монотонных потока на одной RG-траектории — связь растёт (coupling_local 1 0=1 < coupling_local 1 1=7/4, асимптотическая свобода) и C падает (C(4→1)). Честно: это НЕ теорема Замолодчикова — C_function есть конечная Падэ-аппроксимация log на крошечной решётке (K≤4), а не континуумная центральная функция 2D CFT; «c-теорема» здесь — рациональная монотонность таблицы, доказанная lra. Значение — машинная проверка монотонности на инстансе, не общий c-теорема-результат. _(c-theorem, RG, asymptotic-freedom, over-branding, finite-instance)_
+- **`coupling_step_and_C_comparison`** - Несущая теорема файла: совмещает два монотонных потока на одной RG-траектории — связь растёт (coupling_local 1 0=1 < coupling_local 1 1=7/4, асимптотическая свобода) и C падает (C(4→1)). Честно: это НЕ теорема Замолодчикова — C_function есть конечная Падэ-аппроксимация log на крошечной решётке (K≤4), а не континуумная центральная функция 2D CFT; «c-теорема» здесь — рациональная монотонность таблицы, доказанная lra. Значение — машинная проверка монотонности на инстансе, не общий c-теорема-результат. _(c-theorem, RG, asymptotic-freedom, over-branding, finite-instance)_
 
 **Uniqueness - score 2 (methods).** Машинно-проверенная над ℚ монотонность решёточной C-функции под одним RG-шагом одновременно с ростом связи (AF), сведённые в одну конъюнкцию; точное delta_C=2/3.
 > _Caveat:_ OVER-BRANDING: имя «c-theorem»/Замолодчиков/центральный заряд переоценивает содержание. Установлено лишь: рациональная Падэ-таблица log на ≤4-узловой решётке монотонна, а подобранная связь растёт 1→7/4 — конечный численный ИНСТАНС, не теорема Замолодчикова. Совпадение C(2)=1 с c свободного бозона — артефакт Падэ (см. #1169). DRIFT: заголовок STATUS заявляет 8 Qed, фактически 6.
@@ -5241,7 +5241,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `einstein_process` | Definition | G как процесс по k (= einstein_G) |
 | `deficit_flat` | Lemma | ★ дефицит при валентности 6 == 0 (плоское пространство) |
 | `deficit_curved` | Lemma | дефицит при валентности 5 == 22/21 (положительная кривизна) |
-| `einstein_equation_vacuum` | Theorem | ★ вакуумное уравнение = deficit_flat (Ricci-плоскость) |
+| `deficit_angle_at_valence_6_again` | Theorem | ★ вакуумное уравнение = deficit_flat (Ricci-плоскость) |
 | `einstein_with_matter` | Definition | G = 8πκM при k=k_source, иначе 0 |
 | `vacuum_outside_source` | Lemma | вне источника (k≠ks) G == 0 |
 | `matter_at_source` | Lemma | в источнике G == 8πκM |
@@ -5257,7 +5257,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 - **`deficit_flat`** - Содержательное ядро дискретной ОТО: при валентности 6 (плоская триангуляция) дефицит угла зануляется, что и есть вакуумное уравнение Эйнштейна (Ricci-плоскостность) по Regge. Но равенство держится только потому, что 2π приближено как 44/7 и угол равностороннего как 22/21: 6·(22/21)=132/21=44/7 ТОЧНО. Это честная дискретизация Regge, но 'дефицит ровно 0' — артефакт согласованного выбора рациональных π и угла, а не геометрический факт о настоящем 2π. _(regge, deficit-angle, vacuum-einstein, rational-pi)_
 - **`einstein_G`** - G_tt(k)=2M/r³ как рациональное число на каждой оболочке + проверки убывания G(k+1)<G(k) на конкретных парах через vm_compute. Это Element-сторона ОТО: тензор кривизны существует как конечно-вычислимый процесс по оболочкам, а не как предел. Классический Шварцшильдов G∝2M/r³ воспроизведён точно, но лишь поточечно (несколько k), не как непрерывное поле; монотонность доказана для двух пар, не вообще. _(einstein-tensor, schwarzschild, process, pointwise)_
-- **`einstein_equation_vacuum`** - Объявлено 'вакуумным уравнением Эйнштейна', но содержательно = deficit_flat, т.е. одно рациональное равенство 44/7 - 6·22/21 = 0. Over-branding-точка файла: имя обещает уравнение поля G_μν=0, доказывается обнуление дефицита на одной валентности. Связь дефицит↔Ricci↔вакуум постулируется рамкой Regge, а не выводится. _(vacuum, branding-risk, single-equation)_
+- **`deficit_angle_at_valence_6_again`** - Объявлено 'вакуумным уравнением Эйнштейна', но содержательно = deficit_flat, т.е. одно рациональное равенство 44/7 - 6·22/21 = 0. Over-branding-точка файла: имя обещает уравнение поля G_μν=0, доказывается обнуление дефицита на одной валентности. Связь дефицит↔Ricci↔вакуум постулируется рамкой Regge, а не выводится. _(vacuum, branding-risk, single-equation)_
 
 **Uniqueness - score 2 (methods).** Тензор Эйнштейна и фактор Шварцшильда как конечно-вычислимые Q-процессы на оболочках Regge: G∝2M/r³ поточечно, убывание, горизонт при k=9, вакуум через нулевой дефицит угла — финитистская дискретная ОТО над Q без вещественных чисел.
 > _Caveat:_ Содержание КЛАССИЧНО (Regge calculus, Шварцшильд, G=8πκT); ново только формализм над Q. 'Вакуумное уравнение' = одно рациональное равенство (дефицит 0 при валентности 6), держащееся лишь из-за согласованных π=22/7, угол=22/21 — НЕ доказательство G_μν=0. Убывание G и значения проверены поточечно (несколько k), не как теоремы о всех k. κ=1/10 — выбранная константа, не выведенная. Over-branding: имена ('Einstein tensor', 'vacuum equation') шире доказанного арифметического каркаса.
@@ -5646,14 +5646,14 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `gap_entropy_positive` | Lemma | 0 < gap_as_entropy(1) |
 | `gap_entropy_process` | Definition | процесс энтропии-щели по сетке β = 1 + K/10 |
 | `gap_entropy_process_0` | Lemma | gap_entropy_process(0) == gap_as_entropy(1) (база сетки) |
-| `entropy_unifies_gauge_and_dynamics` | Theorem | ★ конъюнкция: Ляпунов=энтропия (по опр.), щель>0, энтропия полного сдвига = Ляпунов |
+| `ln2_constants_equal_and_gap_1_pos` | Theorem | ★ конъюнкция: Ляпунов=энтропия (по опр.), щель>0, энтропия полного сдвига = Ляпунов |
 | `gap_entropy_at_2` | Lemma | gap_as_entropy(2) == 1/12 (vm_compute) |
 | `gap_entropy_decreases` | Theorem | gap_as_entropy(2) < gap_as_entropy(1) — энтропия падает с ростом связи |
 | `transfer_entropy_synthesis` | Theorem | ★ сводка: gap(1)=289/336, >0, убывает к gap(2) |
 
 **Key lemmas (deep):**
 
-- **`entropy_unifies_gauge_and_dynamics`** - Заявленный «глубокий мост»: Ляпунов интервальной карты, щель масс калибровки и энтропия полного сдвига — якобы одна математика. ЧЕСТНО: два из трёх конъюнктов (tent_lyapunov==h_top_tent и h_full_process(0)==tent_lyapunov) доказаны reflexivity — то есть это совпадения литералов в импортируемых файлах, а не структурный изоморфизм; третий — просто положительность усечённой щели. Никакого общего трансфер-операторного утверждения не формализовано; «унификация» риторическая, на уровне совпадения чисел. _(synthesis, bridge, gauge-dynamics, overbranding)_
+- **`ln2_constants_equal_and_gap_1_pos`** - Заявленный «глубокий мост»: Ляпунов интервальной карты, щель масс калибровки и энтропия полного сдвига — якобы одна математика. ЧЕСТНО: два из трёх конъюнктов (tent_lyapunov==h_top_tent и h_full_process(0)==tent_lyapunov) доказаны reflexivity — то есть это совпадения литералов в импортируемых файлах, а не структурный изоморфизм; третий — просто положительность усечённой щели. Никакого общего трансфер-операторного утверждения не формализовано; «унификация» риторическая, на уровне совпадения чисел. _(synthesis, bridge, gauge-dynamics, overbranding)_
 - **`gap_entropy_at_1_value`** - Точное рациональное значение щели 289/336 при β=1 на M=0-усечении. Это Element-сторона (вычислимо точно), но число load-bearing-сомнительно: gap_as_entropy = 1 − λ1/λ0 — ЛИНЕАРИЗАЦИЯ настоящей щели −ln(λ1/λ0), а M=0-усечение само по себе грубо (см. родственный ExactPartitionFunction: ~58% ошибки). Значение честно как «точная Q-арифметика на игрушечной матрице», НЕ как предсказание физической щели. _(mass-gap, rational, truncation, element)_
 
 **Uniqueness - score 2 (methods).** Переименование спектральной щели трансфер-матрицы в «энтропию» с точными рациональными значениями (289/336, 1/12) и монотонностью по β, связывающее калибровочный и динамический кластеры.
@@ -6388,7 +6388,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ рациональные beta_c_exact=4407/10000, beta_c_w2=55/126; точные критические индексы ν,γ,β_mag,η (Изинг) и ν,γ,β (Поттс-3). _Roles:_ beta_c_process(W) — роль критической точки как процесса по ширине полосы W; индексы — роли универсальных показателей; скейлинговые соотношения — роли тождеств между ними. _Rules:_ FSS: β_c(W)-β_c(∞) ~ A·W^{-1/ν}; Rushbrooke α+2β+γ=2; Fisher γ=ν(2-η); hyperscaling 2-α=dν. _P4:_ каждая ширина W — конечная актуальная полоса (Element); истинный β_c(∞)=½ln(1+√2) — role-limit (иррациональный предел), замещён рациональным 4407/10000 и значением W≥3 как placeholder.
 - **Classical counterpart.** Теория конечно-размерного скейлинга (Fisher–Barber 1972), точное решение Онзагера β_c=½ln(1+√2), изинговские индексы ν=1,γ=7/4,β=1/8,η=1/4 и соотношения Рашбрука/Фишера/гиперскейлинга, индексы Поттса-3 (Баксведер) — всё классика. НОВОГО нет: индексы внесены как константы и их тождества проверены рациональной арифметикой; β_c(W=2) — внесённая середина брекета, не вычисленная оценка.
 - **Tags.** ising, potts, finite-size, critical-exponents, scaling-relations, rational, exposition, over-branding
-- **Notes.** DRIFT: STATUS header claims 15 Qed, actual count is 9 Qed. Also beta_c_process(W>=3) is an explicit placeholder (= beta_c_exact) and fss_prediction is a reflexivity tautology — flagged in caveat.
+- **Notes.** DRIFT: STATUS header claims 15 Qed, actual count is 9 Qed. Also beta_c_process(W>=3) is an explicit placeholder (= beta_c_exact) and predicted_delta_w3_unfold is a reflexivity tautology — flagged in caveat.
 
 **Lemmas (20):**
 
@@ -6399,7 +6399,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `beta_c_w2_lt_exact` | Lemma | β_c(W=2) < β_c (недооценка) |
 | `beta_c_w2_close` | Lemma | β_c - β_c(W=2) < 1/100 (близко) |
 | `predicted_delta_w3` | Definition | предсказанное отклонение при W=3 = δ(W=2)·(2/3) |
-| `fss_prediction` | Lemma | тавтологичное равенство для predicted_delta_w3 (reflexivity) |
+| `predicted_delta_w3_unfold` | Lemma | тавтологичное равенство для predicted_delta_w3 (reflexivity) |
 | `beta_c_process` | Definition | β_c как процесс по W (W=2→55/126, W≥3→exact placeholder) |
 | `beta_c_w2_near_exact` | Lemma | β_c - β_c_process(2) < 1/100 |
 | `ising_nu` | Definition | индекс корр. длины ν=1 (Изинг) |
@@ -6421,7 +6421,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **`beta_c_w2_close`** - Несущее физ-утверждение: грубая оценка β_c по полосе W=2 (середина брекета (3/7,4/9)=55/126) отличается от рационализированного Онзагера 4407/10000 менее чем на 1/100. Демонстрирует, что даже узкая полоса даёт ~2% точность — Element-сторона FSS. Но β_c(W=2)=55/126 не вычислен из трансфер-матрицы внутри файла, а внесён как середина заявленного брекета; β_c_process при W≥3 — буквально placeholder = exact. _(finite-size, critical-point, instance, placeholder)_
 
 **Uniqueness - score 1 (exposition).** Рациональная проверка точных скейлинговых соотношений Изинга и Поттса-3 и грубой полосовой оценки β_c(W=2)≈Онзагер, оформленных как процесс β_c(W).
-> _Caveat:_ Классическая статфизика целиком; все индексы и β_c_exact ВНЕСЕНЫ как константы (не выведены), соотношения — проверка совместности через lra. β_c(W=2)=55/126 — заявленная середина брекета, НЕ вычисленная из трансфер-матрицы; beta_c_process при W≥3 явно placeholder=exact; fss_prediction тавтологична (reflexivity). Название 'extracting β_c and exponents' over-branded: ничего не извлекается, всё проверяется.
+> _Caveat:_ Классическая статфизика целиком; все индексы и β_c_exact ВНЕСЕНЫ как константы (не выведены), соотношения — проверка совместности через lra. β_c(W=2)=55/126 — заявленная середина брекета, НЕ вычисленная из трансфер-матрицы; beta_c_process при W≥3 явно placeholder=exact; predicted_delta_w3_unfold тавтологична (reflexivity). Название 'extracting β_c and exponents' over-branded: ничего не извлекается, всё проверяется.
 
 ---
 
@@ -7438,14 +7438,14 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Cantor set as an IFS (x/3, x/3+2/3) tied to the trisection proof; dim = 2/3 in (0,1)**
 
-- **Topic.** Defines the two Cantor IFS maps ifs_left(x)=x/3 and ifs_right(x)=x/3+2/3, checks they send the [0,1] endpoints to [0,1/3] and [2/3,1], and bundles this with HausdorffDimension's hausdorff_dim_cantor == 2/3 (strictly between 0 and 1) as a synthesis with the ShrinkingIntervals trisection proof.
+- **Topic.** Defines the two Cantor IFS maps ifs_left(x)=x/3 and ifs_right(x)=x/3+2/3, checks they send the [0,1] endpoints to [0,1/3] and [2/3,1], and bundles this with HausdorffDimension's cantor_log_ratio_approx == 2/3 (strictly between 0 and 1) as a synthesis with the ShrinkingIntervals trisection proof.
 - **Role.** Small connector between stdlib.HausdorffDimension (the Cantor-dimension constant + dim_is_fractal) and the trisection/uncountability thread (ShrinkingIntervals, cited in prose). No file imports it; leaf node.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; ToS: stdlib.HausdorffDimension
-- **E/R/R.** _Elements:_ две сжимающие аффинные карты ifs_left/ifs_right (фактор 1/3); рациональная константа hausdorff_dim_cantor. _Roles:_ IFS-карты = правила самоподобия канторова множества (Роль-генераторы фрактала); размерность = Роль-инвариант масштабирования. _Rules:_ ifs_left: [0,1]->[0,1/3], ifs_right: [0,1]->[2/3,1] (проверено на концах ring); dim ∈ (0,1) и == 2/3. _P4:_ канторово множество дано как КОНЕЧНАЯ система из двух карт (Element-генераторы); сам фрактал = предел итерации, не актуализирован; 'размерность 2/3' — рациональная подмена настоящего иррационального ln2/ln3 (см. caveat).
-- **Classical counterpart.** The middle-thirds Cantor set as the attractor of the IFS {x/3, x/3+2/3} (Hutchinson 1981) with Hausdorff dimension log2/log3 ~ 0.6309 (Moran/Hausdorff). DIFFERS critically: hausdorff_dim_cantor is DEFINED as ln2_q/ln3_q where ln2_q, ln3_q are rational constants rigged so the quotient == 2/3 EXACTLY — so the file's '2/3' is a rational stand-in, NOT the true irrational log2/log3; and only the endpoints of the IFS maps are checked, not the set-image or the attractor/dimension theorem itself.
+- **E/R/R.** _Elements:_ две сжимающие аффинные карты ifs_left/ifs_right (фактор 1/3); рациональная константа cantor_log_ratio_approx. _Roles:_ IFS-карты = правила самоподобия канторова множества (Роль-генераторы фрактала); размерность = Роль-инвариант масштабирования. _Rules:_ ifs_left: [0,1]->[0,1/3], ifs_right: [0,1]->[2/3,1] (проверено на концах ring); dim ∈ (0,1) и == 2/3. _P4:_ канторово множество дано как КОНЕЧНАЯ система из двух карт (Element-генераторы); сам фрактал = предел итерации, не актуализирован; 'размерность 2/3' — рациональная подмена настоящего иррационального ln2/ln3 (см. caveat).
+- **Classical counterpart.** The middle-thirds Cantor set as the attractor of the IFS {x/3, x/3+2/3} (Hutchinson 1981) with Hausdorff dimension log2/log3 ~ 0.6309 (Moran/Hausdorff). DIFFERS critically: cantor_log_ratio_approx is DEFINED as ln2_q/ln3_q where ln2_q, ln3_q are rational constants rigged so the quotient == 2/3 EXACTLY — so the file's '2/3' is a rational stand-in, NOT the true irrational log2/log3; and only the endpoints of the IFS maps are checked, not the set-image or the attractor/dimension theorem itself.
 - **Tags.** cantor, ifs, fractal, hausdorff-dimension, synthesis, trisection, honesty-flag, header-drift
-- **Notes.** Header drift: STATUS line claims '8 Qed', actual Qed count is 7. Also: hausdorff_dim_cantor is rationally rigged to ==2/3 (true value log2/log3 is irrational) in the imported HausdorffDimension.v; and only IFS-map endpoints are verified, not the full image claimed in the header.
+- **Notes.** Header drift: STATUS line claims '8 Qed', actual Qed count is 7. Also: cantor_log_ratio_approx is rationally rigged to ==2/3 (true value log2/log3 is irrational) in the imported HausdorffDimension.v; and only IFS-map endpoints are verified, not the full image claimed in the header.
 
 **Lemmas (9):**
 
@@ -7467,7 +7467,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **`ifs_left_maps_0_to_third`** - Типичная 'граничная' лемма: показывает, что левая карта переводит концы [0,1] в [0,1/3]. Вместе с правой-картой-леммой это весь содержательный костяк самоподобия первого уровня. ВАЖНО: проверены только КОНЦЫ отрезка (ring на 0 и 1), а не образ всего интервала; 'IFS maps [0,1]->[0,1/3]∪[2/3,1]' в заголовке сильнее, чем доказано. _(ifs, endpoints-only, self-similarity, honesty-flag)_
 
 **Uniqueness - score 2 (methods).** Канторово множество предъявлено как конечная IFS из двух сжимающих карт фактора 1/3, явно сшитое с трисекционным доказательством несчётности; размерность подана как лежащая в (0,1).
-> _Caveat:_ Размерность 2/3 — РАЦИОНАЛЬНАЯ подмена: hausdorff_dim_cantor:=ln2_q/ln3_q с подогнанными рациональными ln2_q/ln3_q, тогда как настоящая dim=log2/log3≈0.6309 иррациональна (это в HausdorffDimension.v, не здесь). Проверены лишь концы карт, не образ и не теорема об аттракторе. IFS-Кантор/Хатчинсон классичны; ново — только сшивка с трисекцией. DRIFT: заголовок 'STATUS: 8 Qed', фактически 7.
+> _Caveat:_ Размерность 2/3 — РАЦИОНАЛЬНАЯ подмена: cantor_log_ratio_approx:=ln2_q/ln3_q с подогнанными рациональными ln2_q/ln3_q, тогда как настоящая dim=log2/log3≈0.6309 иррациональна (это в HausdorffDimension.v, не здесь). Проверены лишь концы карт, не образ и не теорема об аттракторе. IFS-Кантор/Хатчинсон классичны; ново — только сшивка с трисекцией. DRIFT: заголовок 'STATUS: 8 Qed', фактически 7.
 
 ---
 
@@ -10057,7 +10057,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `harmonic_E0` | Lemma | основной уровень E0 == 1/2 |
 | `harmonic_E1` | Lemma | первый уровень E1 == 3/2 |
 | `harmonic_E2` | Lemma | второй уровень E2 == 5/2 |
-| `harmonic_gap` | Lemma | разрыв (3/2)−(1/2) == 1 (равномерная лестница ħω) |
+| `three_halves_minus_half` | Lemma | разрыв (3/2)−(1/2) == 1 (равномерная лестница ħω) |
 | `harmonic_eigenprocess` | Lemma | индикатор n — собственный процесс с собств. значением (2n+1)/2 (для всех n) |
 | `coulomb_hamiltonian` | Definition | кулон/водород: диагональ −1/(2(n+1)^2) |
 | `coulomb_E1` | Lemma | первый кулоновский уровень == −1/2 (основное состояние H) |
@@ -10196,11 +10196,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Cantor-set 'Hausdorff dimension' as a constant process = 2/3 (rationally rigged surrogate)**
 
-- **Topic.** Models the Cantor middle-third set's self-similar data (2^n intervals of width 3^{-n}) and defines a 'Hausdorff dimension' hausdorff_dim_cantor := ln2_q/ln3_q with HAND-PICKED rational logs ln2_q=2/3, ln3_q=1, yielding d=2/3; proves d is in (0,1) (fractal) and is a constant process over the refinement index K (the K cancels).
+- **Topic.** Models the Cantor middle-third set's self-similar data (2^n intervals of width 3^{-n}) and defines a 'Hausdorff dimension' cantor_log_ratio_approx := ln2_q/ln3_q with HAND-PICKED rational logs ln2_q=2/3, ln3_q=1, yielding d=2/3; proves d is in (0,1) (fractal) and is a constant process over the refinement index K (the K cancels).
 - **Role.** Applied fractal-geometry leaf supplying the Cantor-dimension constant. Imported by a Cantor-IFS synthesis file (#stdlib_34 CantorIFS-family) that ties dim_is_fractal to the ShrinkingIntervals trisection / uncountability thread. Imports only Stdlib.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa
-- **E/R/R.** _Elements:_ счётчик интервалов cantor_count(n)=2^n; ширина cantor_width(n)=3^{-n}; подобранные рациональные ln2_q=2/3, ln3_q=1. _Roles:_ hausdorff_dim_cantor = роль показателя самоподобия (log count / log (1/width)); dim_process(K) = тот же показатель как процесс по уровню измельчения K. _Rules:_ на шаге n: 2^n кусков ширины 3^{-n}; d = ln2/ln3; K сокращается ⟹ процесс константен; 0<d<1. _P4:_ каждый уровень K — конечный объект (2^K кусков, рациональная ширина 3^{-K}); 'размерность' = инвариант процесса измельчения, постоянный по K; истинная d=log2/log3 иррациональна (role-limit), здесь подменена рациональным 2/3 — конечный Element вместо недостижимого предела.
+- **E/R/R.** _Elements:_ счётчик интервалов cantor_count(n)=2^n; ширина cantor_width(n)=3^{-n}; подобранные рациональные ln2_q=2/3, ln3_q=1. _Roles:_ cantor_log_ratio_approx = роль показателя самоподобия (log count / log (1/width)); dim_process(K) = тот же показатель как процесс по уровню измельчения K. _Rules:_ на шаге n: 2^n кусков ширины 3^{-n}; d = ln2/ln3; K сокращается ⟹ процесс константен; 0<d<1. _P4:_ каждый уровень K — конечный объект (2^K кусков, рациональная ширина 3^{-K}); 'размерность' = инвариант процесса измельчения, постоянный по K; истинная d=log2/log3 иррациональна (role-limit), здесь подменена рациональным 2/3 — конечный Element вместо недостижимого предела.
 - **Classical counterpart.** The classical Hausdorff/similarity dimension of the Cantor middle-third set, dim = log2/log3 ≈ 0.6309 (an IRRATIONAL number). Differs sharply here: ln2_q and ln3_q are hand-chosen RATIONALS (2/3 and 1) so the 'dimension' comes out exactly 2/3 — a 5.7% caricature (the file itself states 'True value 0.6309, our Pade 0.6667, Error 5.7%'). No log function, no covering/measure infimum, no genuine Hausdorff outer measure is involved.
 - **Tags.** fractal, cantor, hausdorff-dimension, process, rational-Q, applied, over-branding, header-drift
 - **Notes.** Header drift: STATUS line claims '12 Qed', actual Qed count is 9 (6 numeric lemmas + hausdorff_cantor_value + dim_process_constant + dim_is_fractal; the 3 Definitions are not Qed). The dimension value 2/3 is rationally rigged (ln2_q:=2/3, ln3_q:=1) — true Cantor dimension log2/log3 is irrational; the file honestly flags the 5.7% error in a comment. Sibling CantorIFS (stdlib_34) reuses dim_is_fractal and re-flags the same rigging.
@@ -10219,7 +10219,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `cantor_width_2` | Lemma | width(2)=1/9 |
 | `ln2_q` | Definition | ПОДОБРАННОЕ рациональное приближение ln2 := 2/3 |
 | `ln3_q` | Definition | ПОДОБРАННОЕ рациональное приближение ln3 := 1 |
-| `hausdorff_dim_cantor` | Definition | d := ln2_q/ln3_q (= 2/3) |
+| `cantor_log_ratio_approx` | Definition | d := ln2_q/ln3_q (= 2/3) |
 | `hausdorff_cantor_value` | Lemma | d == 2/3 (значение подменённой размерности) |
 | `dim_process` | Definition | размерность как процесс по уровню K (константа = d) |
 | `dim_process_constant` | Theorem | ★ dim_process K1 == dim_process K2: размерность не зависит от K (процесс константен) |
@@ -10231,7 +10231,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **`dim_is_fractal`** - 0 < d < 1 через field_simplify+lra на подменённом значении 2/3. Содержательно тривиально, поскольку d жёстко задано рациональным 2/3; настоящее утверждение 'размерность Кантора нецелая' держится на рациональной подмене ln2/ln3, а не на оценке логарифмов. Используется сиблингом CantorIFS как мост фрактал↔трисекция↔несчётность. _(fractal, bound, rigged-value)_
 
 **Uniqueness - score 2 (methods).** Размерность самоподобного множества как K-инвариант процесса измельчения (сокращение K ⟹ размерность постоянна по уровню) — небольшое процесс-обрамление фрактальной размерности над Q.
-> _Caveat:_ Размерность РАЦИОНАЛЬНО ПОДДЕЛАНА: hausdorff_dim_cantor:=ln2_q/ln3_q с подобранными ln2_q=2/3, ln3_q=1, тогда как истинная dim=log2/log3≈0.6309 иррациональна (ошибка 5.7%, признана в файле). Канторово множество/размерность подобия классичны; ново лишь скромное обрамление 'размерность=инвариант процесса', и K-сокращение лишь прокомментировано, не доказано. DRIFT: заголовок 'STATUS: 12 Qed', фактически 9.
+> _Caveat:_ Размерность РАЦИОНАЛЬНО ПОДДЕЛАНА: cantor_log_ratio_approx:=ln2_q/ln3_q с подобранными ln2_q=2/3, ln3_q=1, тогда как истинная dim=log2/log3≈0.6309 иррациональна (ошибка 5.7%, признана в файле). Канторово множество/размерность подобия классичны; ново лишь скромное обрамление 'размерность=инвариант процесса', и K-сокращение лишь прокомментировано, не доказано. DRIFT: заголовок 'STATUS: 12 Qed', фактически 9.
 
 ---
 
@@ -10961,10 +10961,10 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Eigenvalue band of the commutator trace: tr([X,P]^2)=(K-1)/2, RMS->1/2, gap->0**
 
 - **Topic.** Rational closed-form summaries of the spectrum of the lattice commutator on a K-site chain: trace of the square (K-1)/2, the RMS eigenvalue (K-1)/(2K) approaching 1/2, the bandwidth 2 and the inter-eigenvalue gap 2/K, each checked at concrete K.
-- **Role.** Base of the band-structure pair: defines tr_comm_sq / rms_eigenvalue / bandwidth_chain / eigenvalue_gap and proves the concrete instances; UncertaintyBandSynthesis.v (num 1327) reuses every lemma here as exact witnesses. Standalone (imports only QArith/Lqa).
+- **Role.** Base of the band-structure pair: defines tr_comm_sq / mean_square_formula / bandwidth_chain / eigenvalue_gap and proves the concrete instances; UncertaintyBandSynthesis.v (num 1327) reuses every lemma here as exact witnesses. Standalone (imports only QArith/Lqa).
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia Lqa
-- **E/R/R.** _Elements:_ рациональные сводки спектра K-цепочки: tr_comm_sq K = (K-1)/2, rms_eigenvalue K = (K-1)/(2K), bandwidth_chain=2, eigenvalue_gap K = 2/K. _Roles:_ K (число узлов) = масштаб-роль; tr/rms/gap — наблюдаемые-роли распределения собственных значений; bandwidth = фиксированная ширина-роль. _Rules:_ vm_compute проверяет каждое значение при конкретном K; монотонность rms(10)<rms(100)<rms(1000) и сжатие gap(100)<gap(10) — арифметические сравнения над Q. _P4:_ каждое K — конечный Element (значение вычисляемо точно в Q); предел rms->1/2 и gap->0 при K->infinity = role-limit (недостижимый процесс), наблюдаемый только через дефицит 1/2 - rms(K) = 1/(2K), уменьшающийся, но никогда не нулевой.
+- **E/R/R.** _Elements:_ рациональные сводки спектра K-цепочки: tr_comm_sq K = (K-1)/2, mean_square_formula K = (K-1)/(2K), bandwidth_chain=2, eigenvalue_gap K = 2/K. _Roles:_ K (число узлов) = масштаб-роль; tr/rms/gap — наблюдаемые-роли распределения собственных значений; bandwidth = фиксированная ширина-роль. _Rules:_ vm_compute проверяет каждое значение при конкретном K; монотонность rms(10)<rms(100)<rms(1000) и сжатие gap(100)<gap(10) — арифметические сравнения над Q. _P4:_ каждое K — конечный Element (значение вычисляемо точно в Q); предел rms->1/2 и gap->0 при K->infinity = role-limit (недостижимый процесс), наблюдаемый только через дефицит 1/2 - rms(K) = 1/(2K), уменьшающийся, но никогда не нулевой.
 - **Classical counterpart.** Зонная (band) структура спектра дискретного оператора и его континуальный предел — стандартная физика твёрдого тела / численного анализа (спектр дискретного лапласиана на цепочке = 2-2cos(k), ширина 2). НОВОГО содержания нет: здесь лишь рациональные замкнутые формулы (K-1)/2, (K-1)/(2K), 2/K проверяются при конкретных K; диагонализации нет.
 - **Tags.** heisenberg, spectrum, band, rational, limit, P4, exposition
 
@@ -10977,13 +10977,13 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `tr_comm_sq_8` | Lemma | tr_comm_sq 8 == 7#2 |
 | `tr_comm_sq_20` | Lemma | tr_comm_sq 20 == 19#2 |
 | `tr_comm_sq_100` | Lemma | tr_comm_sq 100 == 99#2 |
-| `rms_eigenvalue` | Definition | RMS собственное значение = (K-1)/(2K) |
-| `rms_eigenvalue_100_value` | Lemma | rms_eigenvalue 100 == 99#200 (близко к 1/2) |
-| `rms_eigenvalue_1000_value` | Lemma | rms_eigenvalue 1000 == 999#2000 |
-| `rms_eigenvalue_10` | Lemma | rms_eigenvalue 10 == 9#20 |
-| `rms_eigenvalue_4` | Lemma | rms_eigenvalue 4 == 3#8 |
-| `rms_eigenvalue_10_lt_100` | Lemma | rms(10) < rms(100): монотонный рост к 1/2 |
-| `rms_eigenvalue_100_lt_1000` | Lemma | rms(100) < rms(1000) |
+| `mean_square_formula` | Definition | RMS собственное значение = (K-1)/(2K) |
+| `mean_square_formula_100_value` | Lemma | mean_square_formula 100 == 99#200 (близко к 1/2) |
+| `mean_square_formula_1000_value` | Lemma | mean_square_formula 1000 == 999#2000 |
+| `mean_square_formula_10` | Lemma | mean_square_formula 10 == 9#20 |
+| `mean_square_formula_4` | Lemma | mean_square_formula 4 == 3#8 |
+| `mean_square_formula_10_lt_100` | Lemma | rms(10) < rms(100): монотонный рост к 1/2 |
+| `mean_square_formula_100_lt_1000` | Lemma | rms(100) < rms(1000) |
 | `bandwidth_chain` | Definition | ширина полосы собственных значений = 2 (от -1 до +1) |
 | `bandwidth_is_2` | Lemma | bandwidth_chain == 2 (lra) |
 | `eigenvalue_gap` | Definition | зазор между соседними собственными значениями ~ 2/K |
@@ -10994,7 +10994,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`rms_eigenvalue`** - Несущая определение файла: (K-1)/(2K) = 1/2 - 1/(2K). Монотонная последовательность рациональных чисел, формально сходящаяся к 1/2, но достигающая его лишь в пределе K->infinity. Это и есть Element/role-limit диагностика спектра: каждый член — конечный Element в Q, само 1/2 — role-limit процесса. Честно: это арифметика над замкнутой формулой, а не вычисленный спектр матрицы (диагонализация не проводится в этом файле). _(rms, limit, rational, role-limit)_
+- **`mean_square_formula`** - Несущая определение файла: (K-1)/(2K) = 1/2 - 1/(2K). Монотонная последовательность рациональных чисел, формально сходящаяся к 1/2, но достигающая его лишь в пределе K->infinity. Это и есть Element/role-limit диагностика спектра: каждый член — конечный Element в Q, само 1/2 — role-limit процесса. Честно: это арифметика над замкнутой формулой, а не вычисленный спектр матрицы (диагонализация не проводится в этом файле). _(rms, limit, rational, role-limit)_
 - **`tr_comm_sq`** - (K-1)/2 заявлено как след квадрата коммутатора, но в этом файле это ПОСТУЛИРОВАННАЯ замкнутая формула, проверяемая лишь как рациональное равенство при конкретных K — реальный матричный след tr([X,P]^2) НЕ собирается здесь из XP_comm (это делает соседний HeisenbergReturn/FiniteSize, и там диагональ [X,P]=0, а норма ошибки = 3K-2). Значение файла — компактная сводка-предсказание, не вывод из матрицы. _(trace, closed-form, posited)_
 
 **Uniqueness - score 1 (exposition).** Чисто экспозиционные рациональные сводки спектральной полосы K-цепочки (след, RMS, ширина, зазор) с конкретной проверкой и монотонностью к пределу 1/2.
@@ -11006,7 +11006,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Synthesis of the eigenvalue-band facts; deficit 1/2 - rms(K) = 1/(2K) shrinking**
 
-- **Topic.** Bundles the band-structure results of UncertaintyBand.v into conjunctive theorems (trace values, RMS convergence, monotone approach, gap convergence) and adds the explicit deficit identity 1/2 - rms_eigenvalue(K) = 1/(2K) with its shrinking at K=10,100,1000.
+- **Topic.** Bundles the band-structure results of UncertaintyBand.v into conjunctive theorems (trace values, RMS convergence, monotone approach, gap convergence) and adds the explicit deficit identity 1/2 - mean_square_formula(K) = 1/(2K) with its shrinking at K=10,100,1000.
 - **Role.** Terminal synthesis of the band pair: imports stdlib.heisenberg.UncertaintyBand and re-packages its lemmas as exact witnesses; adds 4 new deficit lemmas. Not reused further (leaf collector).
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.heisenberg.UncertaintyBand
@@ -11019,7 +11019,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | name | kind | role |
 |---|---|---|
 | `band_grand` | Theorem | конъюнкция tr_comm_sq при K=4,8,20,100 (сборка) |
-| `rms_convergence` | Theorem | конъюнкция rms_eigenvalue при K=4,10,100,1000 |
+| `rms_convergence` | Theorem | конъюнкция mean_square_formula при K=4,10,100,1000 |
 | `monotone_approach` | Theorem | rms(10)<rms(100)<rms(1000): монотонный подход к 1/2 |
 | `gap_convergence` | Theorem | значения зазора 1/5, 1/50 и их сжатие в одной конъюнкции |
 | `half_minus_rms_10` | Lemma | 1/2 - rms(10) == 1#20 (дефицит = 1/(2K)) |
@@ -11304,11 +11304,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Bekenstein-Hawking entropy S=A/l_P² over Q; the factor 4=2² read as binary distinctions**
 
-- **Topic.** Sets rationalized constants (sphere coefficient 4, G_newton=1/100, planck_area=4G=1/25), defines bekenstein_entropy(area)=area/planck_area, and proves it is positive-on-positive, additive, area-linear, equals n for n Planck cells, and that the coefficient 4 = 2×2 (binary-distinction reading via DistinctionAsBoundary).
+- **Topic.** Sets rationalized constants (sphere coefficient 4, G_newton=1/100, four_G_newton=4G=1/25), defines bekenstein_entropy(area)=area/planck_area, and proves it is positive-on-positive, additive, area-linear, equals n for n Planck cells, and that the coefficient 4 = 2×2 (binary-distinction reading via DistinctionAsBoundary).
 - **Role.** Base of the holographic mini-thread — bottom layer the other Holographic* files build on. Imports stdlib.DistinctionAsBoundary (reuses info_per_distinction). Reused by HolographicBound (#1333) and HolographicSynthesis.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.DistinctionAsBoundary
-- **E/R/R.** _Elements:_ рационализованные константы (sphere_area_coefficient=4, G_newton=1/100, planck_area=1/25); площадь area; число ячеек n. _Roles:_ энтропия пропорциональна площади/планковской ячейке; коэффициент 4 ← бинарные различения (2 измерения на 2-сфере); каждая планк-ячейка = единица энтропии. _Rules:_ bekenstein_entropy area := area/planck_area; аддитивность через field; линейность по площади; entropy_counts_cells: n ячеек → ровно n. _P4:_ энтропия = ПОДСЧЁТ конечных граничных ячеек (entropy_counts_cells: n·planck_area ↦ n) — Element-сторона: голографическая информация дискретна и считается точно над Q; коэффициент 4 не подгонка, а 2² от бинарного различения (мост к DistinctionAsBoundary).
+- **E/R/R.** _Elements:_ рационализованные константы (sphere_area_coefficient=4, G_newton=1/100, four_G_newton=1/25); площадь area; число ячеек n. _Roles:_ энтропия пропорциональна площади/планковской ячейке; коэффициент 4 ← бинарные различения (2 измерения на 2-сфере); каждая планк-ячейка = единица энтропии. _Rules:_ bekenstein_entropy area := area/planck_area; аддитивность через field; линейность по площади; entropy_counts_cells: n ячеек → ровно n. _P4:_ энтропия = ПОДСЧЁТ конечных граничных ячеек (entropy_counts_cells: n·four_G_newton ↦ n) — Element-сторона: голографическая информация дискретна и считается точно над Q; коэффициент 4 не подгонка, а 2² от бинарного различения (мост к DistinctionAsBoundary).
 - **Classical counterpart.** Bekenstein-Hawking entropy S = A/(4G) = A/l_P² (area law). HERE the 1/4 is rationalized as 4=2² 'from binary distinctions', G=κ²=1/100, l_P²=4G=1/25, and entropy is an exact Q-valued, additive, area-linear function with a 'one cell = one unit' counting lemma; the physical area law / its statistical-mechanical derivation is NOT established.
 - **Tags.** holographic, bekenstein-hawking, entropy, distinction, binary, new-framing, rationalized-constants
 
@@ -11320,22 +11320,22 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `G_newton` | Definition | G=κ²=(1/10)²=1/100 (рационализованные единицы) |
 | `G_newton_value` | Lemma | G_newton == 1/100 |
 | `G_newton_positive` | Lemma | 0 < G_newton |
-| `planck_area` | Definition | l_P²=4G=1/25 (планковская площадь) |
-| `four_G_newton_value` | Lemma | planck_area == 1/25 |
-| `four_G_newton_positive` | Lemma | 0 < planck_area |
-| `bekenstein_entropy` | Definition | S = area / planck_area |
+| `four_G_newton` | Definition | l_P²=4G=1/25 (планковская площадь) |
+| `four_G_newton_value` | Lemma | four_G_newton == 1/25 |
+| `four_G_newton_positive` | Lemma | 0 < four_G_newton |
+| `bekenstein_entropy` | Definition | S = area / four_G_newton |
 | `entropy_unit_sphere` | Lemma | S(1) == 25 |
 | `entropy_zero` | Lemma | S(0) == 0 |
 | `entropy_nonneg_area` | Lemma | a≥0 ⟹ S(a)≥0 (через Qle_shift_div_l) |
 | `entropy_scaling` | Lemma | S(4) == 4·S(1) (линейность) |
 | `area_law_factor_eq_2x2` | Lemma | ★ sphere_area_coefficient == 2·2 (бинарное происхождение 4) |
 | `entropy_additive` | Lemma | S(a+b) == S(a)+S(b) (через field) |
-| `entropy_counts_cells` | Lemma | ★ S(n·planck_area) == n — n ячеек дают ровно n единиц |
-| `holographic_constants_summary` | Theorem | ★ свод: info_per_distinction=1 ∧ coeff=4 ∧ planck_area>0 |
+| `entropy_counts_cells` | Lemma | ★ S(n·four_G_newton) == n — n ячеек дают ровно n единиц |
+| `holographic_constants_summary` | Theorem | ★ свод: info_per_distinction=1 ∧ coeff=4 ∧ four_G_newton>0 |
 
 **Key lemmas (deep):**
 
-- **`entropy_counts_cells`** - Сердце ToS-обрамления: bekenstein_entropy(n·planck_area)==n для любого натурального n. Энтропия = буквальный ПОДСЧЁТ граничных планк-ячеек, дискретная и точная над Q. Это даёт area-law не как предел, а как конечный счёт — Element-сторона голографии. Содержательно тривиально (деление обращается), но именно постановка «энтропия = счёт различений» связывает файл с веной различения. _(counting, discrete-entropy, boundary-cells)_
+- **`entropy_counts_cells`** - Сердце ToS-обрамления: bekenstein_entropy(n·four_G_newton)==n для любого натурального n. Энтропия = буквальный ПОДСЧЁТ граничных планк-ячеек, дискретная и точная над Q. Это даёт area-law не как предел, а как конечный счёт — Element-сторона голографии. Содержательно тривиально (деление обращается), но именно постановка «энтропия = счёт различений» связывает файл с веной различения. _(counting, discrete-entropy, boundary-cells)_
 - **`area_law_factor_eq_2x2`** - ToS-специфическая интерпретация: канонический множитель 1/4 в S=A/(4G) переписан как 4=2² и доказан равным inject_Z(2*2), с прозой «2 измерения различения на 2-сфере». Это НЕ вывод (4 задано в sphere_area_coefficient), а переобрамление известной константы в язык бинарных различений — честный new-framing-жест, но без новой физики. _(binary-distinction, framing, factor-four)_
 
 **Uniqueness - score 3 (new-framing).** Энтропия Бекенштейна-Хокинга переосмыслена как точный рациональный ПОДСЧЁТ граничных планк-ячеек (entropy_counts_cells: n ячеек → n), с множителем 4=2² от бинарных различений (мост к DistinctionAsBoundary).
@@ -11391,7 +11391,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Role.** Pure synthesis/consolidation of the four holographic modules; no new content of its own. Imports stdlib.DistinctionAsBoundary, HolographicEntropy, HolographicBound, HolographicKac and re-exports their lemmas as a single chain. Terminal in the holographic sub-thread; not itself reused.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.DistinctionAsBoundary; ToS: stdlib.HolographicEntropy; ToS: stdlib.HolographicBound; ToS: stdlib.HolographicKac
-- **E/R/R.** _Elements:_ конкретные размерности (4->3->2), площадь сферы, planck_area=1/25, массы M=1,2, узлы решётки (boundary/interior/total sites при N=3). _Roles:_ граница = codim-1 роль различения; энтропия = роль, живущая на границе; чёрная дыра = роль-сатуратор бекенштейновского предела; коэффициент 4 = роль бинарного различения (2*2). _Rules:_ различение понижает размерность на 1; S=A/l_P^2; bekenstein_entropy 1 = 25; BH насыщает голографический предел; на решётке граница доминирует при малом N. _P4:_ вся цепочка — конкретные рациональные/натуральные ИНСТАНСЫ (M=1, N=3, l_P^2=1/25), а не общая теорема голографии; финитная актуальность: каждый шаг проверен на одном выбранном значении, континуальная BH-термодинамика лишь иллюстрируется этими точками.
+- **E/R/R.** _Elements:_ конкретные размерности (4->3->2), площадь сферы, four_G_newton=1/25, массы M=1,2, узлы решётки (boundary/interior/total sites при N=3). _Roles:_ граница = codim-1 роль различения; энтропия = роль, живущая на границе; чёрная дыра = роль-сатуратор бекенштейновского предела; коэффициент 4 = роль бинарного различения (2*2). _Rules:_ различение понижает размерность на 1; S=A/l_P^2; bekenstein_entropy 1 = 25; BH насыщает голографический предел; на решётке граница доминирует при малом N. _P4:_ вся цепочка — конкретные рациональные/натуральные ИНСТАНСЫ (M=1, N=3, l_P^2=1/25), а не общая теорема голографии; финитная актуальность: каждый шаг проверен на одном выбранном значении, континуальная BH-термодинамика лишь иллюстрируется этими точками.
 - **Classical counterpart.** Bekenstein-Hawking black-hole entropy S = A/(4 l_P^2) and 't Hooft/Susskind holographic principle (information on a codim-1 boundary). Here NOTHING of the physics is derived: it is a numerical re-encoding over Q on single chosen instances (M=1, N=3, l_P^2 fixed to 1/25 by convention), with 'factor 4 = 2*2 binary distinction' as an interpretive label, not a theorem about gravity.
 - **Tags.** holography, bekenstein, entropy, boundary, synthesis, over-branding-risk, applied-physics
 
@@ -11401,10 +11401,10 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 |---|---|---|
 | `chain_step1_boundary` | Theorem | различение codim-1: boundary_dim 4 = 3 и boundary_dim 3 = 2 (reflexivity) |
 | `chain_step2_four_from_binary` | Theorem | коэффициент площади сферы = 2*2 = 4 (фактор Бекенштейна из бинарного различения) |
-| `chain_step3_entropy` | Theorem | planck_area = 1/25 и bekenstein_entropy 1 = 25 (энтропия = площадь/планк-площадь) |
+| `chain_step3_entropy` | Theorem | four_G_newton = 1/25 и bekenstein_entropy 1 = 25 (энтропия = площадь/планк-площадь) |
 | `chain_step4_saturation` | Theorem | ЧД при M=1 удовлетворяет голографическому пределу (satisfies_holographic_bound) |
 | `chain_step5_lattice` | Theorem | при N=3 граница доминирует над внутренностью; boundary+interior=total |
-| `holographic_grand_synthesis` | Theorem | ★ пятичастная конъюнкция всей картины (codim-1 ∧ 1 бит ∧ planck_area=1/25 ∧ рост S с массой ∧ доминирование границы) |
+| `holographic_grand_synthesis` | Theorem | ★ пятичастная конъюнкция всей картины (codim-1 ∧ 1 бит ∧ four_G_newton=1/25 ∧ рост S с массой ∧ доминирование границы) |
 | `information_on_boundaries` | Theorem | ★ для всех n: entropy_from_area(boundary_area n)=boundary_area n и энтропия считает n планк-ячеек |
 
 **Key lemmas (deep):**
@@ -15402,8 +15402,8 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `os3_B3` | Theorem | \|B_3\| = 2^3*3! = 48 (= B3_size) |
 | `os3_B4` | Theorem | \|B_4\| = 2^4*4! = 384 (= B4_size) |
 | `os3_sum_commutative` | Theorem | a+b==b+a: сумма по плакетам коммутативна (ring) |
-| `os3_covariance_proved` | Definition | ★ предикат-замена: by-type конечность собств. значений AND \|B_4\|=384 AND положительность собств. значения |
-| `os3_toy_facts_hold` | Theorem | ★ доказательство os3_covariance_proved |
+| `os3_toy_facts` | Definition | ★ предикат-замена: by-type конечность собств. значений AND \|B_4\|=384 AND положительность собств. значения |
+| `os3_toy_facts_hold` | Theorem | ★ доказательство os3_toy_facts |
 | `os3_closure_count` | Definition | = 12: ЗАЯВЛЕННОЕ число пунктов OS3 (но Qed=11; см. notes) |
 
 **Key lemmas (deep):**
@@ -23573,7 +23573,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Role.** Вершина SFT-триптиха: импортирует stdlib.SFTEntropyGeneral + stdlib.SFTClassification (golden_sft/full_sft/no_repeat_sft, tr_pow, det_from_traces, newton_*) и stdlib.LyapunovProcess/EntropyProcess; добавляет diag_21/diag_2m1 как разделяющий пример. Терминальный — никто из каталогизированного на него не опирается.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: stdlib.LyapunovProcess; ToS: stdlib.EntropyProcess; ToS: stdlib.SFTEntropyGeneral; ToS: stdlib.SFTClassification
-- **E/R/R.** _Elements:_ целочисленные диагональные матрицы diag(2,1), diag(2,-1) с равным λ_max=2; их следы tr_pow K (3/1 при K=1, 5/5 при K=2, 9/7 при K=3). _Roles:_ h_top (λ_max) — роль ГРУБОГО инварианта (одно число); {tr(M^K)}_K / энтропийный процесс — роль ТОНКОГО инварианта; различие следов — роль разделителя того, что h_top склеивает. _Rules:_ process_strictly_finer: mat_entry diag_21 0 0 == 2 ∧ mat_entry diag_2m1 0 0 == 2 ∧ ~(tr_pow diag_21 1 == tr_pow diag_2m1 1); следы 3≠1 на K=1. _P4:_ оба объекта конечны и их следы точно вычислимы (Element); процесс различает на конечном K=1 то, что предельная топологическая энтропия (роль-предел в одно число) теряет — финитный процесс СТРОГО информативнее своего предела.
+- **E/R/R.** _Elements:_ целочисленные диагональные матрицы diag(2,1), diag(2,-1) с равным λ_max=2; их следы tr_pow K (3/1 при K=1, 5/5 при K=2, 9/7 при K=3). _Roles:_ h_top (λ_max) — роль ГРУБОГО инварианта (одно число); {tr(M^K)}_K / энтропийный процесс — роль ТОНКОГО инварианта; различие следов — роль разделителя того, что h_top склеивает. _Rules:_ diag_traces_differ_same_top_entry: mat_entry diag_21 0 0 == 2 ∧ mat_entry diag_2m1 0 0 == 2 ∧ ~(tr_pow diag_21 1 == tr_pow diag_2m1 1); следы 3≠1 на K=1. _P4:_ оба объекта конечны и их следы точно вычислимы (Element); процесс различает на конечном K=1 то, что предельная топологическая энтропия (роль-предел в одно число) теряет — финитный процесс СТРОГО информативнее своего предела.
 - **Classical counterpart.** Топологическая энтропия SFT h_top=ln(спектральный радиус) (Adler-Konheim-McAndrew, Lind-Marcus) — известно, что это НЕ полный инвариант сопряжённости (классически уточняется дзета-функцией / Bowen-Franks / полным спектром). НОВОЕ: лишь явная Q-формализация 'спектральный радиус склеивает то, что последовательность следов различает', на тривиальном diag-примере; матем. факт известен.
 - **Tags.** SFT, entropy-process, strictly-finer, h_top, spectral-invariant, new-framing, P4
 - **Notes.** Header STATUS says 10 Qed; actual Qed = 9 (drift; diag_21/diag_2m1 — Definition без Qed). 0 own axioms. Тройка SFT (golden/full/even) и tr_pow/det_from_traces импортированы из SFTClassification/SFTEntropyGeneral.
@@ -23590,13 +23590,13 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `diag_2m1_tr_2` | Lemma | tr(diag_2m1^2) == 5 (совпадение на K=2) |
 | `diag_21_tr_3` | Lemma | tr(diag_21^3) == 9 |
 | `diag_2m1_tr_3` | Lemma | tr(diag_2m1^3) == 7 (снова различие на K=3) |
-| `process_strictly_finer` | Theorem | ★ равный λ_max=2, но процессы различны на K=1 — {h_K} строго тоньше h_top |
+| `diag_traces_differ_same_top_entry` | Theorem | ★ равный λ_max=2, но процессы различны на K=1 — {h_K} строго тоньше h_top |
 | `three_sft_classification` | Theorem | golden/full/even имеют разные tr(M^1) (1/2/0) + Ньютон + строгая тонкость |
 | `no_repeat_tr_4_and_full_det` | Theorem | ★ гранд-синтез: 3x3 even tr4==18 ∧ строгая тонкость ∧ Ньютон для full |
 
 **Key lemmas (deep):**
 
-- **`process_strictly_finer`** - Содержательный гвоздь триптиха: diag(2,1) и diag(2,-1) имеют ОДИНАКОВЫЙ спектральный радиус 2, значит равную топологическую энтропию h_top=ln2, но различную последовательность следов — различимы уже на первом шаге (3 vs 1). Это честно показывает, что h_top (одно число) теряет информацию, которую несёт весь набор {tr(M^K)}. Оговорка: пример с λ_2 ∈ {1,-1} и diag-матрицами тривиален (следы = 2^K ± 1^K), и 'строго тоньше' доказано как СУЩЕСТВОВАНИЕ одной различающей пары, а не как теорема о полном инварианте сопряжённости. _(strictly-finer, entropy-process, h_top, spectral)_
+- **`diag_traces_differ_same_top_entry`** - Содержательный гвоздь триптиха: diag(2,1) и diag(2,-1) имеют ОДИНАКОВЫЙ спектральный радиус 2, значит равную топологическую энтропию h_top=ln2, но различную последовательность следов — различимы уже на первом шаге (3 vs 1). Это честно показывает, что h_top (одно число) теряет информацию, которую несёт весь набор {tr(M^K)}. Оговорка: пример с λ_2 ∈ {1,-1} и diag-матрицами тривиален (следы = 2^K ± 1^K), и 'строго тоньше' доказано как СУЩЕСТВОВАНИЕ одной различающей пары, а не как теорема о полном инварианте сопряжённости. _(strictly-finer, entropy-process, h_top, spectral)_
 - **`no_repeat_tr_4_and_full_det`** - Капстоун-конъюнкция, собирающая три факта триптиха: точный 3x3-след even (18), строгая тонкость процесса над h_top, тождество Ньютона для full. Чистая агрегация уже доказанного из SFTClassification/SFTEntropyGeneral — ценность в формулировке тезиса 'в стандартной теории h_top даёт ОДНО число, в процессной — полный спектр', а не в новом вычислении. _(synthesis, capstone, aggregation)_
 
 **Uniqueness - score 3 (new-framing).** Энтропийный ПРОЦЕСС {tr(M^K)/h_K} переосмыслен как строго более тонкий инвариант, чем единственное число h_top, с машинной парой (diag(2,1) vs diag(2,-1)) равного λ_max но различных следов на K=1.
@@ -25996,7 +25996,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Role.** Top synthesis leaf of the chaos cluster (Lyapunov/entropy/Li-Yorke/symbolic/fractal/graph 'all = ln 2 ≈ 2/3'). Imports five stdlib chaos modules and re-exports their lemmas; nearly all conjuncts are `exact <prior lemma>`. Leaf; no downstream importers.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; ToS: stdlib.SymbolicDynamics, stdlib.TopologicalEntropy, stdlib.LyapunovProcess, stdlib.LiYorkeSensitivity, stdlib.HausdorffDimension
-- **E/R/R.** _Elements:_ рац. суррогаты: tent_lyapunov, h_top_tent, h_golden_mean, hausdorff_dim_cantor; конкретные точки x0,y0,2/7 (L1+P4). _Roles:_ каждое из 6 направлений (Ляпунов/энтропия/Ли-Йорке/символьное/фрактал/граф) = роль-проекция одного хаоса тент-отображения; «= ln 2» = роль-инвариант, связывающий проекции. _Rules:_ связки: tent_lyapunov == h_top_tent; positivity; tent_map(2/7)==4/7; 0<dim_cantor<1; h_gm < h_top_tent; чувствительность по орбитам. _P4:_ все величины — конечные рац. суррогаты, равенства/неравенства закрываются reflexivity/lra/exact; это унификация уже доказанного, а не новое содержание; «ALL = ln 2» — на уровне рациональных приближений, истинные ln-величины остаются role-limit-процессами.
+- **E/R/R.** _Elements:_ рац. суррогаты: tent_lyapunov, h_top_tent, h_golden_mean, cantor_log_ratio_approx; конкретные точки x0,y0,2/7 (L1+P4). _Roles:_ каждое из 6 направлений (Ляпунов/энтропия/Ли-Йорке/символьное/фрактал/граф) = роль-проекция одного хаоса тент-отображения; «= ln 2» = роль-инвариант, связывающий проекции. _Rules:_ связки: tent_lyapunov == h_top_tent; positivity; tent_map(2/7)==4/7; 0<dim_cantor<1; h_gm < h_top_tent; чувствительность по орбитам. _P4:_ все величины — конечные рац. суррогаты, равенства/неравенства закрываются reflexivity/lra/exact; это унификация уже доказанного, а не новое содержание; «ALL = ln 2» — на уровне рациональных приближений, истинные ln-величины остаются role-limit-процессами.
 - **Classical counterpart.** For the tent map: Lyapunov exponent λ = ln 2, topological entropy h_top = ln 2, Li-Yorke chaos (Sharkovskii period-3 ⟹ chaos), the Cantor middle-thirds dimension ln2/ln3, and the golden-mean subshift entropy ln φ — standard one-dimensional dynamics. NEW here is only the UNIFYING re-bundling into one theorem; the equalities (e.g. λ = h_top) hold by DEFINITION of shared rational surrogates rather than being derived (Pesin-type results), and the entropies are Padé/rational stand-ins, not the true logarithms.
 - **Tags.** stdlib, symbolic-dynamics, chaos, synthesis, consolidation, lyapunov, entropy, fractal, re-export, exposition
 
@@ -26007,7 +26007,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `grand_lyap_eq_entropy` | Lemma | tent_lyapunov == h_top_tent (Ляпунов = энтропия; reflexivity по построению суррогатов) |
 | `grand_lyap_pos` | Lemma | 0 < tent_lyapunov (exact tent_lyapunov_positive) |
 | `grand_period3` | Lemma | tent_map(2/7) == 4/7 (существует точка периода 3; vm_compute) |
-| `grand_cantor_fractal` | Lemma | 0 < hausdorff_dim_cantor < 1 (фрактальная размерность; exact dim_is_fractal) |
+| `grand_cantor_fractal` | Lemma | 0 < cantor_log_ratio_approx < 1 (фрактальная размерность; exact dim_is_fractal) |
 | `grand_golden_less` | Lemma | h_golden_mean < h_top_tent (золотое среднее < полный сдвиг; lra над суррогатами) |
 | `grand_itin` | Lemma | itinerary_at(2/7) 0 = 0 (кодирование работает; exact itin_2_7_step0) |
 | `grand_sensitivity` | Lemma | орбиты расходятся: \|T²x0−T²y0\| > \|x0−y0\| (exact tent_distance_step2_gt_start) |
@@ -26820,12 +26820,12 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `h_top_process` | Definition | процессная оценка: ln2_approx·log2(lap K)/(K+1) |
 | `h_top_tent_at_1` | Lemma | h_top_process tent_lap 1 == 1#3 (vm_compute) |
 | `h_top_tent_at_2` | Lemma | h_top_process tent_lap 2 == 4#9 (vm_compute) |
-| `entropy_classification` | Theorem | ★ свод: h_top тента=ln2_approx, идентичности=0, тент>0 |
+| `h_top_constants_values` | Theorem | ★ свод: h_top тента=ln2_approx, идентичности=0, тент>0 |
 
 **Key lemmas (deep):**
 
 - **`tent_lap_double`** - Единственный содержательный структурный факт файла: lap-число тента ровно удваивается за итерацию (отсюда lap(T^n)=2^n, и в пределе h_top=ln2). Доказательство — unfold+lia. Это корректное счётное ядро энтропии (Мизюревич–Шленк / Рохлин); всё остальное в файле висит на этой рекурсии 2^n. _(lap-number, doubling, structural)_
-- **`entropy_classification`** - Свод: тент имеет положительную энтропию (=ln2), идентичность нулевую. ЧЕСТНО: «ln2» здесь = ln2_approx = 2#3, грубая рациональная замена (истинный ln2 ≈ 0.693, 2/3 ≈ 0.667). h_top_process на K=1,2 даёт 1/3, 4/9 — это значения формулы ln2·log2(lap)/(K+1), НЕ приближение к ln2: для тента log2(2^K)/(K+1)=K/(K+1)→1, так что процесс→ln2_approx·1=2/3, т.е. сходится к константе-заглушке, а не к настоящему ln2. Содержательная часть свода — только знак (положительность) и контраст с нулём. _(entropy, classification, over-branding-risk, rational-stub)_
+- **`h_top_constants_values`** - Свод: тент имеет положительную энтропию (=ln2), идентичность нулевую. ЧЕСТНО: «ln2» здесь = ln2_approx = 2#3, грубая рациональная замена (истинный ln2 ≈ 0.693, 2/3 ≈ 0.667). h_top_process на K=1,2 даёт 1/3, 4/9 — это значения формулы ln2·log2(lap)/(K+1), НЕ приближение к ln2: для тента log2(2^K)/(K+1)=K/(K+1)→1, так что процесс→ln2_approx·1=2/3, т.е. сходится к константе-заглушке, а не к настоящему ln2. Содержательная часть свода — только знак (положительность) и контраст с нулём. _(entropy, classification, over-branding-risk, rational-stub)_
 
 **Uniqueness - score 2 (methods).** Счётное ядро топологической энтропии тента (lap-число = 2^n, строго удваивается) формализовано над Q; энтропия как рациональный процесс h_top_process с конкретными значениями.
 > _Caveat:_ Классическая теория (lap-число, формула Мизюревича, h_top(тент)=ln2, вариационный принцип). ОВЕРБРЕНДИНГ-риск: 'ln2'=ln2_approx=2#3 — грубая заглушка (импорт из LyapunovProcess), а h_top_process НЕ приближает истинный ln2 (значения 1/3,4/9 — артефакт формулы, предел = та же константа 2/3). Доказан только знак энтропии и рекурсия 2^n; реального вычисления ln2 нет.
@@ -28678,12 +28678,12 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Wasserstein-1 distance as a process: concrete W1 metric facts on the K=2 lattice over Q**
 
-- **Topic.** Computes the optimal-transport cost W1 for specific transport plans on the (K+1)-point lattice with exact Q arithmetic, and packages W1 as a process indexed by resolution K (W1_at_K). Checks the metric axioms on concrete instances: self=0, nonneg, symmetry (via plan transpose), one triangle instance.
-- **Role.** Sits atop stdlib.ProcessOptimalTransport (which supplies transport_cost, lattice_cost, identity_plan, the named plans and their cost lemmas). Part of the optimal_transport cluster (ProcessOptimalTransport -> Wasserstein{Convergence,Process,Refinement} -> ConvergenceSynthesis). Consumes the cost lemmas of OT; exposes transpose_plan and W1_at_K downstream.
+- **Topic.** Computes the optimal-transport cost W1 for specific transport plans on the (K+1)-point lattice with exact Q arithmetic, and packages W1 as a process indexed by resolution K (plan_cost_at_K). Checks the metric axioms on concrete instances: self=0, nonneg, symmetry (via plan transpose), one triangle instance.
+- **Role.** Sits atop stdlib.ProcessOptimalTransport (which supplies transport_cost, lattice_cost, identity_plan, the named plans and their cost lemmas). Part of the optimal_transport cluster (ProcessOptimalTransport -> Wasserstein{Convergence,Process,Refinement} -> ConvergenceSynthesis). Consumes the cost lemmas of OT; exposes transpose_plan and plan_cost_at_K downstream.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia ZArith List Lqa; ToS: stdlib.ProcessOptimalTransport
-- **E/R/R.** _Elements:_ конкретные транспортные планы (plan_delta_0_to_2, plan_uniform_to_delta1, plan_delta_0_to_1, identity_plan); решёточная стоимость lattice_cost; значения W1 — точные Q. _Roles:_ W1 играет роль метрики-подобной функции (неотриц., self=0, симметрична); transpose_plan — роль свидетеля симметрии; W1_at_K — роль процесса, индексированного разрешением K. _Rules:_ transport_cost(plan, lattice_cost, K) считает стоимость; transpose pi i j := pi j i переносит стоимость при симметричной цене; W1_at_K pp K := transport_cost(pp K) lattice_cost K. _P4:_ каждое W1(K) — конечно-актуальное рациональное число BY TYPE (W1_process_defined: всякое значение есть num # den); процесс = последовательность таких Element-значений по K, не завершённый континуум-предел; метрические аксиомы проверены на КОНЕЧНОМ наборе образцов, не общим доказательством.
-- **Classical counterpart.** Classical: the Wasserstein-1 (Kantorovich / earth-mover) distance and its metric axioms (nonneg, identity of indiscernibles, symmetry, triangle inequality) on a metric measure space. WHAT DIFFERS: nothing is proved in general — only specific transport plans on a 3-point lattice are evaluated by exact-Q vm_compute, the metric axioms are checked on a finite handful of instances (not the optimal cost, not for all measures), and W1 is re-cast as a resolution-indexed process W1_at_K rather than a single distance.
+- **E/R/R.** _Elements:_ конкретные транспортные планы (plan_delta_0_to_2, plan_uniform_to_delta1, plan_delta_0_to_1, identity_plan); решёточная стоимость lattice_cost; значения W1 — точные Q. _Roles:_ W1 играет роль метрики-подобной функции (неотриц., self=0, симметрична); transpose_plan — роль свидетеля симметрии; plan_cost_at_K — роль процесса, индексированного разрешением K. _Rules:_ transport_cost(plan, lattice_cost, K) считает стоимость; transpose pi i j := pi j i переносит стоимость при симметричной цене; plan_cost_at_K pp K := transport_cost(pp K) lattice_cost K. _P4:_ каждое W1(K) — конечно-актуальное рациональное число BY TYPE (W1_process_defined: всякое значение есть num # den); процесс = последовательность таких Element-значений по K, не завершённый континуум-предел; метрические аксиомы проверены на КОНЕЧНОМ наборе образцов, не общим доказательством.
+- **Classical counterpart.** Classical: the Wasserstein-1 (Kantorovich / earth-mover) distance and its metric axioms (nonneg, identity of indiscernibles, symmetry, triangle inequality) on a metric measure space. WHAT DIFFERS: nothing is proved in general — only specific transport plans on a 3-point lattice are evaluated by exact-Q vm_compute, the metric axioms are checked on a finite handful of instances (not the optimal cost, not for all measures), and W1 is re-cast as a resolution-indexed process plan_cost_at_K rather than a single distance.
 - **Tags.** optimal-transport, wasserstein, process, rational-Q, metric, finite-instance
 
 **Lemmas (15):**
@@ -28696,8 +28696,8 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `transpose_plan` | Definition | транспонирование плана: pi i j := pi j i |
 | `transpose_012_cost` | Lemma | стоимость транспонированного plan_delta_0_to_2 = 2 (vm_compute) |
 | `W1_symmetric_012` | Lemma | симметрия на примере: стоимость(план)=стоимость(транспонир.) для plan_delta_0_to_2 |
-| `W1_at_K` | Definition | ★ W1 как процесс: W1_at_K pp K := transport_cost (pp K) lattice_cost K |
-| `W1_process_defined` | Theorem | ★ корректность типа: всякое W1_at_K pp K есть конечное отношение num # den (BY TYPE; ранее было вакуозное exists q, _==q) |
+| `plan_cost_at_K` | Definition | ★ W1 как процесс: plan_cost_at_K pp K := transport_cost (pp K) lattice_cost K |
+| `W1_process_defined` | Theorem | ★ корректность типа: всякое plan_cost_at_K pp K есть конечное отношение num # den (BY TYPE; ранее было вакуозное exists q, _==q) |
 | `W1_delta_02` | Lemma | W1(delta0,delta2)=2 на K=2 (делегирует plan_012_cost) |
 | `W1_uniform_delta` | Lemma | W1(uniform,delta1)=2/3 на K=2 |
 | `plan_delta_0_to_1` | Definition | план delta0->delta1 (единичная масса i=0->j=1) |
@@ -28708,10 +28708,10 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`W1_at_K`** - Единственная подлинно ToS-обрамляющая декларация файла: расстояние Вассерштейна-1 переопределено как ПРОЦЕСС W1_at_K: nat -> Q, индексированный разрешением решётки K, а не как одно число на фиксированном пространстве. Это процессное прочтение optimal transport (в духе RealProcess := nat->Q репо). Само определение тривиально (один transport_cost), вся содержательная работа — в импортируемом ProcessOptimalTransport; здесь только постановка как процесса. _(process, wasserstein, framing, optimal-transport)_
-- **`W1_process_defined`** - Делает процесс честно определённым: всякое значение W1_at_K pp K есть конечное рациональное num # den ПО ТИПУ (деструктуризация Q). Комментарий честно отмечает, что прежняя формулировка была вакуозной (exists q, _ == q — истинна для любого q). Содержательно это лишь утверждение «Q есть num#den», но в контексте процесса фиксирует P4: каждый член — конечно-актуальный Element, а не предельный объект. _(P4, well-defined, finite-actuality)_
+- **`plan_cost_at_K`** - Единственная подлинно ToS-обрамляющая декларация файла: расстояние Вассерштейна-1 переопределено как ПРОЦЕСС plan_cost_at_K: nat -> Q, индексированный разрешением решётки K, а не как одно число на фиксированном пространстве. Это процессное прочтение optimal transport (в духе RealProcess := nat->Q репо). Само определение тривиально (один transport_cost), вся содержательная работа — в импортируемом ProcessOptimalTransport; здесь только постановка как процесса. _(process, wasserstein, framing, optimal-transport)_
+- **`W1_process_defined`** - Делает процесс честно определённым: всякое значение plan_cost_at_K pp K есть конечное рациональное num # den ПО ТИПУ (деструктуризация Q). Комментарий честно отмечает, что прежняя формулировка была вакуозной (exists q, _ == q — истинна для любого q). Содержательно это лишь утверждение «Q есть num#den», но в контексте процесса фиксирует P4: каждый член — конечно-актуальный Element, а не предельный объект. _(P4, well-defined, finite-actuality)_
 
-**Uniqueness - score 2 (methods).** Стандартное расстояние Вассерштейна-1 переоформлено как процесс W1_at_K: nat->Q над точной Q-решёткой, с проверкой метрических аксиом на конкретных планах точным vm_compute.
+**Uniqueness - score 2 (methods).** Стандартное расстояние Вассерштейна-1 переоформлено как процесс plan_cost_at_K: nat->Q над точной Q-решёткой, с проверкой метрических аксиом на конкретных планах точным vm_compute.
 > _Caveat:_ Содержание классично (Канторович/earth-mover + аксиомы метрики). НЕ доказано в общем: вычисляется СТОИМОСТЬ фиксированных планов (не оптимум по всем планам), аксиомы метрики проверены лишь на нескольких примерах K=2, неравенство треугольника — один инстанс. W1_process_defined формально лишь говорит «Q = num#den». Уникально только процессное обрамление и точная Q-арифметика.
 
 ---

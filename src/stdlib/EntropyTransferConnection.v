@@ -1,5 +1,5 @@
 (** * EntropyTransferConnection.v -- the number 1 - t1/t0 at beta = 1 and beta = 2
-    Elements: gap_as_entropy, entropy_unifies_gauge_and_dynamics
+    Elements: gap_as_entropy, ln2_constants_equal_and_gap_1_pos
     Roles:    gap_as_entropy is a name; equality with an entropy is not proved
     Rules:    1 - t1/t0 = 289/336 at beta = 1 and 1/12 at beta = 2
     Status:   Stdlib
@@ -81,7 +81,7 @@ Qed.
     Gauge theory and interval maps
     are linked here by names only. *)
 
-Theorem entropy_unifies_gauge_and_dynamics :
+Theorem ln2_constants_equal_and_gap_1_pos :
   (* Both sides are ln2_approx by definition *)
   tent_lyapunov == h_top_tent /\
   (* 1 - t1/t0 at beta = 1 is positive *)

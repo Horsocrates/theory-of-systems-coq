@@ -1,5 +1,5 @@
 (** * CTheoremRG.v — values of C_function next to values of the RG coupling
-    Elements: C_rg_step, delta_C, c_theorem_with_coupling
+    Elements: C_rg_step, delta_C, coupling_step_and_C_comparison
     Roles:    C_function 1 < C_function 4; coupling_local 1 0 < coupling_local 1 1
     Rules:    No map between the coupling and K is given; the c-theorem is a horizon
     Status:   Stdlib
@@ -53,7 +53,7 @@ Qed.
 
 (** Four facts side by side: one step of the coupling and one comparison
     of C_function values; no link between them is stated *)
-Theorem c_theorem_with_coupling :
+Theorem coupling_step_and_C_comparison :
   (* The coupling grows from step 0 to step 1 *)
   coupling_local 1 0 < coupling_local 1 1 /\
   (* C_function 1 against C_function 4 *)

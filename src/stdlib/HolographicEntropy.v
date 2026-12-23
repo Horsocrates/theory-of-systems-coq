@@ -1,5 +1,5 @@
 (** * HolographicEntropy.v — The Bekenstein-Hawking Area Formula S = A / (4G) over Q
-    Elements: sphere_area_coefficient, G_newton, planck_area, bekenstein_entropy
+    Elements: sphere_area_coefficient, G_newton, four_G_newton, bekenstein_entropy
     Roles:    entropy is the area divided by 4G; the number 4 is set by definition
     Rules:    S = A / (4G) with the chosen value G = 1/100; computations over Q
     Status:   complete
@@ -30,30 +30,30 @@ Lemma G_newton_positive : 0 < G_newton.
 Proof. unfold G_newton. reflexivity. Qed.
 
 (** 4G, the denominator of S = A / (4G); the usual Planck area is G (hbar = c = 1). *)
-Definition planck_area : Q := sphere_area_coefficient * G_newton.
+Definition four_G_newton : Q := sphere_area_coefficient * G_newton.
 
-Lemma four_G_newton_value : planck_area == 1 # 25.
-Proof. unfold planck_area, sphere_area_coefficient, G_newton. vm_compute. reflexivity. Qed.
+Lemma four_G_newton_value : four_G_newton == 1 # 25.
+Proof. unfold four_G_newton, sphere_area_coefficient, G_newton. vm_compute. reflexivity. Qed.
 
-Lemma four_G_newton_positive : 0 < planck_area.
-Proof. unfold planck_area, sphere_area_coefficient, G_newton. reflexivity. Qed.
+Lemma four_G_newton_positive : 0 < four_G_newton.
+Proof. unfold four_G_newton, sphere_area_coefficient, G_newton. reflexivity. Qed.
 
 (* ================================================================== *)
 (*  Part II: Bekenstein-Hawking Entropy                                *)
 (* ================================================================== *)
 
-(** The area formula, set by definition: S = A / (4G) = A / planck_area. *)
-Definition bekenstein_entropy (area : Q) : Q := area / planck_area.
+(** The area formula, set by definition: S = A / (4G) = A / four_G_newton. *)
+Definition bekenstein_entropy (area : Q) : Q := area / four_G_newton.
 
 Lemma entropy_unit_sphere : bekenstein_entropy 1 == 25.
 Proof.
-  unfold bekenstein_entropy, planck_area, sphere_area_coefficient, G_newton.
+  unfold bekenstein_entropy, four_G_newton, sphere_area_coefficient, G_newton.
   vm_compute. reflexivity.
 Qed.
 
 Lemma entropy_zero : bekenstein_entropy 0 == 0.
 Proof.
-  unfold bekenstein_entropy, planck_area, sphere_area_coefficient, G_newton.
+  unfold bekenstein_entropy, four_G_newton, sphere_area_coefficient, G_newton.
   vm_compute. reflexivity.
 Qed.
 
@@ -73,7 +73,7 @@ Qed.
 (** One case of linearity: area 4 against area 1 (general: entropy_additive). *)
 Lemma entropy_scaling : bekenstein_entropy 4 == 4 * bekenstein_entropy 1.
 Proof.
-  unfold bekenstein_entropy, planck_area, sphere_area_coefficient, G_newton.
+  unfold bekenstein_entropy, four_G_newton, sphere_area_coefficient, G_newton.
   vm_compute. reflexivity.
 Qed.
 
@@ -85,7 +85,7 @@ Lemma entropy_additive : forall a b : Q,
   bekenstein_entropy (a + b) == bekenstein_entropy a + bekenstein_entropy b.
 Proof.
   intros a b. unfold bekenstein_entropy. field.
-  unfold planck_area, sphere_area_coefficient, G_newton.
+  unfold four_G_newton, sphere_area_coefficient, G_newton.
   discriminate.
 Qed.
 
@@ -95,16 +95,16 @@ Qed.
 
 (** Each Planck-area cell on the boundary contributes one unit of entropy. *)
 Lemma entropy_counts_cells : forall (n : nat),
-  bekenstein_entropy (inject_Z (Z.of_nat n) * planck_area) == inject_Z (Z.of_nat n).
+  bekenstein_entropy (inject_Z (Z.of_nat n) * four_G_newton) == inject_Z (Z.of_nat n).
 Proof.
   intros n. unfold bekenstein_entropy. field.
-  unfold planck_area, sphere_area_coefficient, G_newton. discriminate.
+  unfold four_G_newton, sphere_area_coefficient, G_newton. discriminate.
 Qed.
 
 Theorem holographic_constants_summary :
   info_per_distinction == 1 /\
   sphere_area_coefficient == 4 /\
-  0 < planck_area.
+  0 < four_G_newton.
 Proof.
   split.
   - unfold info_per_distinction. reflexivity.

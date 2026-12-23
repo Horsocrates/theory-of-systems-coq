@@ -25,7 +25,7 @@ From ToS Require Import gauge.FormalTempered.
 From ToS Require Import gauge.FormalSO4.
 
 (** ContinuumCovariance True → OS3 results *)
-Theorem gauge_covariance : os3_covariance_proved.
+Theorem gauge_covariance : os3_toy_facts.
 Proof. exact os3_toy_facts_hold. Qed.
 
 (** Analyticity from OS1 *)
@@ -40,7 +40,7 @@ Proof. exact os2_toy_facts_hold. Qed.
 Theorem gauge_os_strengthened :
   os1_small_facts /\
   os2_toy_facts /\
-  os3_covariance_proved.
+  os3_toy_facts.
 Proof.
   split; [|split].
   - exact os1_small_facts_hold.

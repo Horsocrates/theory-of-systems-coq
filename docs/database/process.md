@@ -11077,11 +11077,11 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Иерархия масс из размерной трансмутации: m_p как процесс Λ_QCD(K), структура выведена, значение — нет**
 
-- **Topic.** Определяет m_p/M_GUT = lambda_qcd = exp(−1/(2β₀g²)) и строит массу протона как процесс proton_mass_process K = Λ_QCD при g²(K) из RG-потока; показывает, что иерархия мала, положительна и экспоненциально подавлена (не fine-tuned), но абсолютное значение требует g на обрезании.
+- **Topic.** Определяет m_p/M_GUT = lambda_qcd = exp(−1/(2β₀g²)) и строит массу протона как процесс lambda_qcd_along_rg_flow K = Λ_QCD при g²(K) из RG-потока; показывает, что иерархия мала, положительна и экспоненциально подавлена (не fine-tuned), но абсолютное значение требует g на обрезании.
 - **Role.** Файл 2 фазы 41 (структура массы протона). Импортирует ProcessCore, ProcessArithmetic, ProcessRGFlow, ProcessRegge, ProcessDimTransmutation (вся работа делегирована lambda_qcd-леммам оттуда); терминальный — переиспользования вниз не видно.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; process.ProcessCore; process.ProcessArithmetic; process.ProcessRGFlow; process.ProcessRegge; process.ProcessDimTransmutation
-- **E/R/R.** _Elements:_ конкретные рациональные отношения масс: lambda_qcd 3 6 (4/9)=49/148≈0.33, Λ_QCD(1/4)=49/225; RealProcess proton_mass_process / hierarchy_process. _Roles:_ mass_ratio — роль отношения m_p/M_GUT; proton_mass_process/hierarchy_process — роль разрешение-зависимой массы (Element на уровне K, role-limit в пределе); g²(K) — роль связи на масштабе. _Rules:_ m_p/M_GUT = exp(−1/(2β₀g²)) (через lambda_qcd); g²(K) = rg_iterate 1 K / 4; iterated_ratio = Qpower; правила-неравенства 0<ratio<1/2. _P4:_ масса протона — НЕ завершённое число, а процесс nat→Q: на каждом разрешении K даёт рациональное Λ_QCD(K) (Element); абсолютное m_p было бы пределом (role-limit), не достигается — структура иерархии выводима по конечным шагам, точка-значение требует данных (g на обрезании).
+- **E/R/R.** _Elements:_ конкретные рациональные отношения масс: lambda_qcd 3 6 (4/9)=49/148≈0.33, Λ_QCD(1/4)=49/225; RealProcess lambda_qcd_along_rg_flow / hierarchy_process. _Roles:_ mass_ratio — роль отношения m_p/M_GUT; lambda_qcd_along_rg_flow/hierarchy_process — роль разрешение-зависимой массы (Element на уровне K, role-limit в пределе); g²(K) — роль связи на масштабе. _Rules:_ m_p/M_GUT = exp(−1/(2β₀g²)) (через lambda_qcd); g²(K) = rg_iterate 1 K / 4; iterated_ratio = Qpower; правила-неравенства 0<ratio<1/2. _P4:_ масса протона — НЕ завершённое число, а процесс nat→Q: на каждом разрешении K даёт рациональное Λ_QCD(K) (Element); абсолютное m_p было бы пределом (role-limit), не достигается — структура иерархии выводима по конечным шагам, точка-значение требует данных (g на обрезании).
 - **Classical counterpart.** Размерная трансмутация и иерархия масс из exp(−1/(2β₀g²)) (asymptotic freedom, Λ_QCD ~ μ·exp(−1/(2β₀g²)), Gross-Wilczek-Politzer; naturalness à la Wilson/'t Hooft). НОВО только переоформление 'масса протона = процесс nat→Q (m_p(K)=Λ_QCD(K) по RG-потоку)' и честное разграничение выведенной СТРУКТУРЫ иерархии от невыведенного абсолютного ЗНАЧЕНИЯ.
 - **Tags.** physics, mass-hierarchy, dimensional-transmutation, process-ontology, RealProcess, naturalness, P4, new-framing
 - **Notes.** STATUS-заголовок заявляет '~18 Qed'; фактически 14 Qed (Grep 'Qed\.'). Дрейф зафиксирован (заголовок приблизительный, '~'). 0 Admitted, 0 собственных axiom/parameter.
@@ -11098,11 +11098,11 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `iterated_ratio` | Definition | ratio^k = k порядков иерархии через Qpower |
 | `iterated_ratio_0` | Lemma | iterated_ratio ... 0 == 1 |
 | `iterated_ratio_1` | Lemma | iterated_ratio ... 1 == mass_ratio |
-| `proton_mass_process` | Definition | ★ масса протона как процесс: K ↦ Λ_QCD(N_c,N_f,g²(K)) |
+| `lambda_qcd_along_rg_flow` | Definition | ★ масса протона как процесс: K ↦ Λ_QCD(N_c,N_f,g²(K)) |
 | `proton_mass_at_0` | Lemma | при K=0 (g²=1/4): == lambda_qcd 3 6 (1/4) |
 | `lambda_qcd_at_quarter` | Lemma | lambda_qcd 3 6 (1/4) == 49/225 (vm_compute) |
-| `proton_mass_0_positive` | Lemma | 0 < proton_mass_process ... 0 |
-| `proton_mass_0_small` | Lemma | proton_mass_process ... 0 < 1 (в решёточных единицах) |
+| `proton_mass_0_positive` | Lemma | 0 < lambda_qcd_along_rg_flow ... 0 |
+| `proton_mass_0_small` | Lemma | lambda_qcd_along_rg_flow ... 0 < 1 (в решёточных единицах) |
 | `hierarchy_process` | Definition | ★ процесс иерархии: отношение на каждом масштабе K |
 | `hierarchy_at_0` | Lemma | hierarchy_process ... 0 == lambda_qcd 3 6 (1/4) |
 | `model_ratio_positive_su3` | Theorem | P3-уровни дают РАТИО, размерная трансмутация — ШКАЛУ (0<ratio) |
@@ -11111,7 +11111,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Key lemmas (deep):**
 
-- **`proton_mass_process`** - Ядро P4-переоформления: масса протона определена не как число, а как RealProcess (nat→Q), m_p(K)=Λ_QCD при g²(K)=rg_iterate 1 K/4. Это и есть тезис кластера 'наблюдаемое = процесс, не завершённая актуальность': на любом разрешении K — конечное рациональное значение (Element), точка-предел была бы role-limit. Содержание (Λ_QCD из RG) классическое; ново только онтологическое оформление массы как незавершённого разворачивания. _(process-ontology, RealProcess, mass-hierarchy, P4)_
+- **`lambda_qcd_along_rg_flow`** - Ядро P4-переоформления: масса протона определена не как число, а как RealProcess (nat→Q), m_p(K)=Λ_QCD при g²(K)=rg_iterate 1 K/4. Это и есть тезис кластера 'наблюдаемое = процесс, не завершённая актуальность': на любом разрешении K — конечное рациональное значение (Element), точка-предел была бы role-limit. Содержание (Λ_QCD из RG) классическое; ново только онтологическое оформление массы как незавершённого разворачивания. _(process-ontology, RealProcess, mass-hierarchy, P4)_
 - **`model_ratio_between_0_and_1`** - Образцовая честность: теорема доказывает РОВНО 0<mass_ratio<1 (иерархия мала и положительна = подавлена exp, не fine-tuned), а в комментарии явно перечисляет НЕвыведенное (конкретное m_p, почему g имеет своё значение). Сильная сторона файла — не оверклеймить: 'структура иерархии выведена, значение — нет'. Сама экспоненциальная natural-иерархия — классика asymptotic freedom. _(honesty, structure-vs-value, naturalness)_
 - **`hierarchy_value`** - mass_ratio 3 6 (4/9) == 49/148 — единственное конкретное число; делегирует lambda_qcd_su3. Показывает рациональную выразимость отношения масс на решётке, но g²=4/9 и (N_c,N_f)=(3,6) выбраны; 49/148≈0.33 — иллюстрация порядка, не предсказание измеряемой величины. _(rational-value, delegated)_
 
@@ -13106,20 +13106,20 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Шаг 4: финальный агрегатор 'от A=exists к СМ+ОТО+КГ'; одна теорема со всей цепочкой (OVER-BRANDED)**
 
-- **Topic.** Завершающий консолидирующий файл Фазы 23: одна большая теорема theory_of_systems_physics_complete склеивает всю цепочку вывода — P1-P4, анома-свободность СМ, Паули-исключение из антисимметрии, неотрицательность кривизны (P3), необратимость времени пустого пространства-времени, нулевой дефект адъюнкции, 3 поколения = 1 CP-фаза, виабельность D=3, положительность щели масс 289/384. Все члены — exact импортированных фактов.
+- **Topic.** Завершающий консолидирующий файл Фазы 23: одна большая теорема step4_ten_facts_summary склеивает всю цепочку вывода — P1-P4, анома-свободность СМ, Паули-исключение из антисимметрии, неотрицательность кривизны (P3), необратимость времени пустого пространства-времени, нулевой дефект адъюнкции, 3 поколения = 1 CP-фаза, виабельность D=3, положительность щели масс 289/384. Все члены — exact импортированных фактов.
 - **Role.** Файл 5 Шага 4 (Фаза 23), терминальный капстоун всей физической ветки. Импортирует ProcessStep3Synthesis (т.е. сидит над агрегатором #974) + ProcessStandardModel (#971) + ProcessFermionSynthesis / ProcessLorentzianSynthesis / ProcessCPViolation / ProcessSpacetime / ProcessDimensionSelect и др. Наверх не переиспользуется.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; process.ProcessCore; process.ProcessBounds; process.ProcessFourPrinciples; process.ProcessGrandUnification; process.ProcessStep3Synthesis; process.ProcessFermionSynthesis; process.ProcessLorentzianSynthesis; process.ProcessStandardModel; process.ProcessAnomaly; process.ProcessAnomalyCancel; process.ProcessGeomCategory; process.ProcessGeomGaugeFunctor; process.ProcessGGAdjProcess; process.ProcessCPViolation; process.ProcessPauliExclusion; process.ProcessERRFermion; process.ProcessP3Gravity; process.ProcessSpacetime; process.ProcessDimensionSelect; process.ProcessERRSymmetry
 - **E/R/R.** _Elements:_ финальные результаты всех шагов: P1-P4-флаги, is_anomaly_free sm_generation_chiral, err_rule i i, edge_count_Q, time_irreversible, adj_defect_unit, n_cp_phases, viable_dimension, 289/384. _Roles:_ роль файла = финальная цепочка вывода; каждый импортированный факт играет роль 'звено A=exists -> физика'. _Rules:_ склейка большой конъюнкцией + exact: P1-P4 /\ анома-свободность /\ Паули(err_rule i i=0) /\ кривизна>=0 /\ необратимость времени /\ дефект=0 /\ CP-фаза=1 /\ D3 /\ щель>0. _P4:_ Element-сторона: каждое звено — конечная проверка над Q (анома-сокращение=0, err_rule диагональ=0, дефект=0, 289/384>0). Граница/честность: 'необратимость времени' и 'дефект адъюнкции=0' доказаны на ПУСТЫХ структурах (empty_stlattice, empty_geom); 'щель масс' = положительность одного рационального числа. Финитная актуальность — вся 'цепочка к КГ' редуцирована к конечному набору точных равенств/неравенств, а не к континуумным теоремам.
 - **Classical counterpart.** Сокращение аномалий СМ, связь спин-статистика/Паули-исключение (антисимметрия волновой функции -> нулевая диагональ), счёт CP-фаз матрицы CKM (1 фаза для 3 поколений), степени свободы гравитона и стрела времени — всё стандартная физика частиц/КТП/ОТО. НОВО только точные рациональные проверки над Q и E/R/R-обрамление. Honesty-якорь: 'необратимость времени' и 'нулевой дефект адъюнкции' доказаны на ПУСТЫХ структурах, 'mass gap' = положительность 289/384 на малой решётке (не Yang-Mills Millennium), число поколений и 1 CP-фаза взяты как структурный счёт.
 - **Tags.** synthesis, aggregator, standard-model, capstone, from-existence, mass-gap, over-branded, exposition
-- **Notes.** STATUS-заголовок '12 Qed' = фактически 12 (без расхождения). 0 Admitted, 0 собственных Axiom/Parameter. Сидит над двумя другими ассигнованными агрегаторами (#974 ProcessStep3Synthesis, #971 ProcessStandardModel). theory_of_systems_physics_complete содержит дубль-конъюнкт P1-P4 (строки 49 и 52) — оба доказываются одним four_principles_complete.
+- **Notes.** STATUS-заголовок '12 Qed' = фактически 12 (без расхождения). 0 Admitted, 0 собственных Axiom/Parameter. Сидит над двумя другими ассигнованными агрегаторами (#974 ProcessStep3Synthesis, #971 ProcessStandardModel). step4_ten_facts_summary содержит дубль-конъюнкт P1-P4 (строки 49 и 52) — оба доказываются одним four_principles_complete.
 
 **Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
-| `theory_of_systems_physics_complete` | Theorem | ★ ВСЯ цепочка в одной 10-членной конъюнкции (P1-P4, СМ, Паули, гравитация, время, адъюнкция, CP, D3, щель) |
+| `step4_ten_facts_summary` | Theorem | ★ ВСЯ цепочка в одной 10-членной конъюнкции (P1-P4, СМ, Паули, гравитация, время, адъюнкция, CP, D3, щель) |
 | `step4_four_principles` | Theorem | Шаг 1: P1-P4 formalized |
 | `step4_empty_geometry_defect_zero` | Theorem | Шаг 2: adj_defect_unit(empty_geom)=0 |
 | `step4_generation_anomaly_free` | Theorem | Шаг 3: анома-свободность СМ |
@@ -13128,13 +13128,13 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `step4_empty_defect_zero_repeat` | Theorem | дефект адъюнкции=0 (название 'not derived', но доказывает факт) |
 | `concrete_sm_verification` | Theorem | is_anomaly_free sm_generation_chiral (повтор) |
 | `concrete_adjunction` | Theorem | adj_defect_unit(empty_geom)=0 (повтор) |
-| `final_statistics` | Theorem | 289/384>0 (щель масс, lra) |
+| `step4_fraction_289_384_positive` | Theorem | 289/384>0 (щель масс, lra) |
 | `phase_23_complete` | Theorem | анома-свободность /\ CP-фаза=1 (повтор) |
 | `step4_principles_anomaly_and_fraction` | Theorem | ★ P1-P4 /\ анома-свободность /\ щель>0 (финальный лозунг) |
 
 **Key lemmas (deep):**
 
-- **`theory_of_systems_physics_complete`** - Заявленная ГЛАВНАЯ теорема проекта: 10-членная конъюнкция, склеивающая P1-P4 (дважды!), анома-свободность СМ, Паули-исключение (err_rule i i=0 для фермионных систем), неотрицательность кривизны, необратимость времени, нулевой дефект адъюнкции, 3 поколения=1 CP-фаза, виабельность D=3 и положительность 289/384. Каждый член — exact/apply импортированного факта. КРИТИЧЕСКИЙ honesty-флаг: P1-P4 повторён двумя членами подряд; 'необратимость времени' и 'дефект=0' — на ПУСТЫХ структурах (empty_stlattice, empty_geom); 'mass gap' = одно неравенство 289/384>0. Это индекс-сводка с риторикой 'A=exists -> квантовая гравитация', не новый вывод. _(capstone, over-branded, empty-structures, aggregator, duplicate-conjunct)_
+- **`step4_ten_facts_summary`** - Заявленная ГЛАВНАЯ теорема проекта: 10-членная конъюнкция, склеивающая P1-P4 (дважды!), анома-свободность СМ, Паули-исключение (err_rule i i=0 для фермионных систем), неотрицательность кривизны, необратимость времени, нулевой дефект адъюнкции, 3 поколения=1 CP-фаза, виабельность D=3 и положительность 289/384. Каждый член — exact/apply импортированного факта. КРИТИЧЕСКИЙ honesty-флаг: P1-P4 повторён двумя членами подряд; 'необратимость времени' и 'дефект=0' — на ПУСТЫХ структурах (empty_stlattice, empty_geom); 'mass gap' = одно неравенство 289/384>0. Это индекс-сводка с риторикой 'A=exists -> квантовая гравитация', не новый вывод. _(capstone, over-branded, empty-structures, aggregator, duplicate-conjunct)_
 - **`step4_principles_anomaly_and_fraction`** - Финальный лозунг-теорема: P1-P4 /\ анома-свободность СМ /\ 289/384>0, склейка split (последний член — lra). Самая компактная формулировка 'от существования к Стандартной Модели'. Честно: анома-свободность доказана (sm_anomaly_cancels), но связь 'A=exists => эти три факта' — риторическая рамка, а не логическая импликация в теореме; 289/384 — значение щели на конкретной решётке, не вывод массового спектра. _(from-existence, standard-model, over-branded, mass-gap-value)_
 
 **Uniqueness - score 1 (exposition).** Терминальный капстоун физической ветки: вся цепочка вывода (P1-P4, СМ-аномалии, Паули, гравитация, стрела времени, адъюнкция, CP-фаза, D=3, щель масс) собрана в одну обзорную теорему над точными рациональными значениями.
@@ -13208,8 +13208,8 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `w10_string_tension_positive` | Theorem | W10 (циркулярность ⟹ честная классификация): 0 < string_tension 1 1 |
 | `step8_complete` | Theorem | ★ КАПСТОУН: конъюнкт всех 7 формализуемых W (gap, elf, defect, 4/5/3, σ>0, gap, σ>0) |
 | `step8_weak_point_summary` | Theorem | резюме W7: 4 forced + 5 natural + 3 chosen = 12 выводов |
-| `final_statistics_step8` | Theorem | финальная статистика: gap>0 ∧ σ>0 ∧ sigma_process Cauchy |
-| `derivation_chain_complete` | Theorem | цепь P1-P4→E/R/R→gauge→T→gap→σ→эксперимент: σ>0 (с честной оговоркой о переоценке) |
+| `step8_gap_tension_and_cauchy` | Theorem | финальная статистика: gap>0 ∧ σ>0 ∧ sigma_process Cauchy |
+| `step8_string_tension_positive` | Theorem | цепь P1-P4→E/R/R→gauge→T→gap→σ→эксперимент: σ>0 (с честной оговоркой о переоценке) |
 | `phase_39_complete` | Theorem | Фаза 39: string_tension 1 1 == 289#336 |
 
 **Key lemmas (deep):**
@@ -13425,16 +13425,16 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Role.** Wave-2/Phase-C1 physics-narrative leaf. Imports ProcessCore + gauge (CharacterTransfer, ExactMassGap) but uses them only nominally; the actual content is self-contained Q-arithmetic on winding numbers and quadratic energies. No downstream dependents. Parallels the cosmological-constant 'finite sum' resolution explicitly in comments.
 - **Counts.** Qed 39 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa List; process.ProcessCore; gauge.CharacterTransfer; gauge.ExactMassGap
-- **E/R/R.** _Elements:_ число намотки winding_number (тривиально =0), max_winding K, сектора {-K..K}, чи_top, theta-квадрат, инстантонная граница K^d. _Roles:_ число секторов 2K+1 = роль-ёмкость конечной решётки; chi_top = роль-восприимчивость; E(theta) = роль-энергия-вакуума; theta = роль-параметр. _Rules:_ конечная решётка → конечно секторов (lia); E(theta)=E(0)+chi*theta^2/2, минимум при theta=0 (Q-квадрат ≥0); density \|Q\|/V → 0; добавление theta≠0 требует дополнительного члена. _P4:_ P4-аргумент: бесконечная сумма по инстантонам (континуум) делает theta произвольным = role-limit; усечение до конечного K (Element-сторона) → конечный полином E(theta) → выделенный минимум theta=0; то же 'Σ_∞ расходится / Σ_K конечно' что у космологической постоянной.
+- **E/R/R.** _Elements:_ число намотки zero_winding_number (тривиально =0), max_winding K, сектора {-K..K}, чи_top, theta-квадрат, инстантонная граница K^d. _Roles:_ число секторов 2K+1 = роль-ёмкость конечной решётки; chi_top = роль-восприимчивость; E(theta) = роль-энергия-вакуума; theta = роль-параметр. _Rules:_ конечная решётка → конечно секторов (lia); E(theta)=E(0)+chi*theta^2/2, минимум при theta=0 (Q-квадрат ≥0); density \|Q\|/V → 0; добавление theta≠0 требует дополнительного члена. _P4:_ P4-аргумент: бесконечная сумма по инстантонам (континуум) делает theta произвольным = role-limit; усечение до конечного K (Element-сторона) → конечный полином E(theta) → выделенный минимум theta=0; то же 'Σ_∞ расходится / Σ_K конечно' что у космологической постоянной.
 - **Classical counterpart.** Сильная CP-проблема, theta-вакуум КХД, топологическая восприимчивость chi_top=<Q^2>/V и анзац энергии E(theta)=E(0)+chi*theta^2/2 — стандартная физика (Peccei-Quinn, 't Hooft instantons, Witten-Veneziano для chi_top). НОВО только P4-обрамление 'конечная решётка ⟹ конечные сектора ⟹ theta=0 естественно', параллельное собственному 'финитному' разрешению космологической постоянной. ОТЛИЧИЕ от классики НЕ в пользу новизны: квадратичность E(theta) постулирована, winding тождественно 0, chi>0 — гипотеза; настоящего механизма (почему theta наблюдаемо ~0) файл не даёт — Печчеи-Куинн/аксион не воспроизведены.
 - **Tags.** process, strong-CP, topology, winding, P4, overbrand, posited-ansatz, header-drift
-- **Notes.** Header says 45 Qed, actual 39 (drift). 0 own axioms. OVER-BRANDING flag: winding_number is identically 0 and E(theta) quadratic form is posited, so 'strong CP dissolved' is a narrative claim, not a derived mechanism.
+- **Notes.** Header says 45 Qed, actual 39 (drift). 0 own axioms. OVER-BRANDING flag: zero_winding_number is identically 0 and E(theta) quadratic form is posited, so 'strong CP dissolved' is a narrative claim, not a derived mechanism.
 
 **Lemmas (46):**
 
 | name | kind | role |
 |---|---|---|
-| `winding_number` | Definition | число намотки конфигурации = 0 (только тривиальный вакуум реализован) |
+| `zero_winding_number` | Definition | число намотки конфигурации = 0 (только тривиальный вакуум реализован) |
 | `max_winding` | Definition | max_winding K = Z.of_nat K (граница сектора) |
 | `two_K_plus_1_positive` | Lemma | 2K+1>0 (конечно секторов) |
 | `two_K_plus_1_is_succ` | Lemma | 2K+1 = S(2K) |
@@ -13484,11 +13484,11 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 **Key lemmas (deep):**
 
 - **`theta_zero_strict_minimum`** - Математическое ядро 'растворения': для chi>0 и theta<>0 величина chi*theta^2/2 строго положительна — то есть параболическая энергия E(0)+chi*theta^2/2 имеет строгий минимум в theta=0. Доказательство — честная Q-арифметика (положительность квадрата разбором знака + сдвиг деления). Но физическая нагрузка целиком в АНЗАЦЕ E(theta)=E(0)+chi*theta^2/2: квадратичность по theta здесь постулирована комментарием, не выведена; лемма доказывает лишь школьный факт 'парабола с положит. коэффициентом имеет минимум в нуле'. _(theta, minimum, quadratic, posited-ansatz)_
-- **`sectors_form_winding_facts`** - Заявленный капстоун: конечность секторов (2K+1>0) ∧ theta=0-минимум ∧ winding[0;0]=0. Здесь и проступает оверклейм: winding_number ТОЖДЕСТВЕННО 0 (Definition := 0%Z), поэтому 'топологический заряд = 0' доказан тривиально-по-определению, а не как свойство динамики; и chi>0 берётся как гипотеза, тогда как реальная сила/слабость strong-CP — почему именно chi и theta таковы. P4-обрамление (Σ_∞ role-limit / Σ_K Element) концептуально интересно, но формальное содержание — конечная комбинаторика секторов + парабола. _(strong-CP, capstone, overbrand, trivial-winding)_
+- **`sectors_form_winding_facts`** - Заявленный капстоун: конечность секторов (2K+1>0) ∧ theta=0-минимум ∧ winding[0;0]=0. Здесь и проступает оверклейм: zero_winding_number ТОЖДЕСТВЕННО 0 (Definition := 0%Z), поэтому 'топологический заряд = 0' доказан тривиально-по-определению, а не как свойство динамики; и chi>0 берётся как гипотеза, тогда как реальная сила/слабость strong-CP — почему именно chi и theta таковы. P4-обрамление (Σ_∞ role-limit / Σ_K Element) концептуально интересно, но формальное содержание — конечная комбинаторика секторов + парабола. _(strong-CP, capstone, overbrand, trivial-winding)_
 - **`zero_winding_le_volume`** - \|winding(repeat 0 (S K))\| <= max_winding(S K): поскольку намотка тождественно 0, это 0<=K — разбавление 'доказано' опять тривиальностью реализованного вакуума. Иллюстрирует общий паттерн файла: структурные неравенства верны, но проверены на единственной (нулевой) конфигурации, так что физический контент остаётся нарративным. _(dilution, winding, trivial-instance)_
 
 **Uniqueness - score 3 (new-framing).** Переобрамление сильной CP-проблемы как артефакта континуума: конечный набор секторов намотки (P4 Element-сторона) + параболический минимум theta=0, по той же 'Σ_∞→Σ_K' схеме, что и финитное разрешение космологической постоянной.
-> _Caveat:_ ОВЕРБРЕНД: 'dissolved/resolves strong CP' сильно превышает содержание. winding_number := 0 тождественно (заряд=0 по определению, не по динамике); E(theta)=E(0)+chi theta^2/2 и chi>0 ПОСТУЛИРОВАНЫ, минимум-в-нуле = школьная парабола; механизм наблюдаемого theta≈0 (Печчеи-Куинн/аксион) НЕ воспроизведён. Заголовок: '45 Qed', фактически 39 (drift).
+> _Caveat:_ ОВЕРБРЕНД: 'dissolved/resolves strong CP' сильно превышает содержание. zero_winding_number := 0 тождественно (заряд=0 по определению, не по динамике); E(theta)=E(0)+chi theta^2/2 и chi>0 ПОСТУЛИРОВАНЫ, минимум-в-нуле = школьная парабола; механизм наблюдаемого theta≈0 (Печчеи-Куинн/аксион) НЕ воспроизведён. Заголовок: '45 Qed', фактически 39 (drift).
 
 ---
 
@@ -15055,7 +15055,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные Q/nat-значения предсказаний из 10 файлов (boundary/bulk-рёбра, planck_length_sq, alpha_gut, e_fold_count, remaining_coherence_factor, survival_prob, spectral_gap 289/384, mw_mz=10/13). _Roles:_ файл = роль-синтез (сборка); каждая wave5_*-теорема = роль-витрина одного импортированного факта; решателя/нового содержания нет. _Rules:_ L5: 'каждый импорт проверен, каждая теорема машинно-проверена' — правило сборки, а не вывода; доказательства = exact <лемма> либо lia/lra. _P4:_ P4-нагрузки в самом файле нет: он не строит новых конечных объектов, а лишь переэкспортирует уже доказанные. Диагностика финитности живёт в импортируемых файлах; здесь — повествовательная консолидация (Element-перечень готовых результатов).
 - **Classical counterpart.** No classical mathematical result — this is a project-internal SYNTHESIS/capstone. It re-asserts, by `exact`-citing prior lemmas, a grab-bag of physics narratives (holographic/Bekenstein bound, Planck-length minimal scale, GUT proton decay, slow-roll inflation e-folds, environmental decoherence, quantum Zeno, superposition linearity, lattice→continuum, the Yang-Mills spectral gap 289/384, Weinberg ratios). Each is the classical physics story; nothing new is derived here — every theorem is `exact <imported lemma>` or a trivial `lia`/`lra`.
 - **Tags.** process, synthesis, capstone, physics, re-export, over-branding, exposition, wave-5, mass-gap, weinberg
-- **Notes.** DRIFT: STATUS-заголовок заявляет 15 Qed, фактически 14 Qed (Grep). 0 Admitted, 0 собственных аксиом. Все 14 теорем делегируют exact'ом импортированным леммам либо закрыты lia/lra; новых определений-носителей нет. derivation_chain_complete и wave5_gap_positive доказывают один и тот же факт (0<spectral_gap). Встроенная статистика в комментарии (TOTAL 11070 Qed) — снимок марта 2026, не сверять с текущими счётчиками.
+- **Notes.** DRIFT: STATUS-заголовок заявляет 15 Qed, фактически 14 Qed (Grep). 0 Admitted, 0 собственных аксиом. Все 14 теорем делегируют exact'ом импортированным леммам либо закрыты lia/lra; новых определений-носителей нет. spectral_gap_1_1_0_pos_restated и wave5_gap_positive доказывают один и тот же факт (0<spectral_gap). Встроенная статистика в комментарии (TOTAL 11070 Qed) — снимок марта 2026, не сверять с текущими счётчиками.
 
 **Lemmas (14):**
 
@@ -15073,7 +15073,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `wave5_gap_positive` | Theorem | 0 < spectral_gap (exact gap_positive) |
 | `wave5_five_inequalities` | Theorem | сводка '10 фаз' конъюнкцией пяти ранее доказанных фактов |
 | `one_gt_zero_nat` | Theorem | (1>0)%nat — буквально lia (символический 'milestone') |
-| `derivation_chain_complete` | Theorem | 0 < spectral_gap (повтор gap_positive под другим именем) |
+| `spectral_gap_1_1_0_pos_restated` | Theorem | 0 < spectral_gap (повтор gap_positive под другим именем) |
 | `boundary_alpha_lifetime_inequalities` | Theorem | сводка фазы A6: голография + alpha_gut>0 + тестируемость протона (exact-конъюнкция) |
 
 **Key lemmas (deep):**

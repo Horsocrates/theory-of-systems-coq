@@ -35,7 +35,7 @@ Proof.
   unfold bekenstein_entropy, Qdiv.
   apply Qmult_le_compat_r.
   - exact Ha.
-  - unfold Qle, Qinv, planck_area, sphere_area_coefficient, G_newton.
+  - unfold Qle, Qinv, four_G_newton, sphere_area_coefficient, G_newton.
     simpl. lia.
 Qed.
 
@@ -97,7 +97,7 @@ Lemma bh_bound_M1 :
   satisfies_holographic_bound (bh_entropy 1) (bh_horizon_area 1).
 Proof.
   unfold satisfies_holographic_bound, bekenstein_entropy, bh_entropy,
-         bh_horizon_area, planck_area, sphere_area_coefficient, G_newton.
+         bh_horizon_area, four_G_newton, sphere_area_coefficient, G_newton.
   unfold Qle, Qdiv. simpl. lia.
 Qed.
 
@@ -106,7 +106,7 @@ Lemma bh_bound_M2 :
   satisfies_holographic_bound (bh_entropy 2) (bh_horizon_area 2).
 Proof.
   unfold satisfies_holographic_bound, bekenstein_entropy, bh_entropy,
-         bh_horizon_area, planck_area, sphere_area_coefficient, G_newton.
+         bh_horizon_area, four_G_newton, sphere_area_coefficient, G_newton.
   unfold Qle, Qdiv. simpl. lia.
 Qed.
 
