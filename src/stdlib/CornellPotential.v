@@ -114,7 +114,7 @@ Proof.
 Qed.
 
 (** Summary: V at i = 0 for sigma = 0 and 1/10, and V > 0 at r = 10 for sigma = 1/10 *)
-Theorem confinement_summary :
+Theorem cornell_three_facts_i0_i99 :
   cornell_potential 1 0 10 O == -(20) /\
   cornell_potential 1 (1#10) 10 O == -(1999#100) /\
   cornell_potential 1 (1#10) 10 nat99 > 0.

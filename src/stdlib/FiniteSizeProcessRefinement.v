@@ -76,7 +76,7 @@ Proof. unfold significant_threshold, Qlt. vm_compute. reflexivity. Qed.
 (*  SYNTHESIS                                                          *)
 (* ================================================================== *)
 
-Theorem finite_size_matters :
+Theorem five_threshold_checks :
   (21952 * 100 > 43 * 50653)%Z /\
   (17210368 * 100 > 24 * 69343957)%Z /\
   (79 * 20 > 1296)%Z /\

@@ -108,7 +108,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Not treated here: f = 1, f(x) = 1-x, and the measurement           *)
 (* ================================================================== *)
 
-Theorem deutsch_one_query :
+Theorem deutsch_amplitudes_two_oracles :
   deutsch_const (S O) == 4 /\ deutsch_const (S (S (S O))) == 0 /\
   deutsch_balanced (S O) == 0 /\ deutsch_balanced (S (S (S O))) == 4.
 Proof.

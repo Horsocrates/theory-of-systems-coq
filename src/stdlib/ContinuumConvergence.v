@@ -214,7 +214,7 @@ Qed.
 (*  SUMMARY                                                            *)
 (* ================================================================== *)
 
-Theorem continuum_convergence_summary :
+Theorem inverse_square_values_and_flat_angle :
   (* Convergence rate: 1/(K+1)² *)
   convergence_at_K 1 10 < 1 # 100 /\
   convergence_at_K 1 100 < 1 # 10000 /\

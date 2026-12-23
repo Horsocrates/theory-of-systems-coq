@@ -123,7 +123,7 @@ Proof. reflexivity. Qed.
 (*  SYNTHESIS                                                           *)
 (* ================================================================== *)
 
-Theorem quaternion_from_distinction_synthesis :
+Theorem quat_squares_00_and_planes_3 :
   planes_from_sides 3 = 3%nat /\
   mat4_mul quat_i quat_i O O == -(1) /\
   mat4_mul quat_j quat_j O O == -(1) /\

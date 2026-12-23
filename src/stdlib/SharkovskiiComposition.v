@@ -1,6 +1,6 @@
 (** * SharkovskiiComposition.v — Composition of coverings and iterated maps
     Elements: iterated function compositions, periodic orbit points
-    Roles:    n-fold composition; covering_chain_length m := m
+    Roles:    n-fold composition; covering_chain_length_id m := m
     Rules:    six rational points return after 1..6 steps; least periods are not proved here
     Uses SharkovskiiCovering concepts — replicated locally where needed.
     STATUS: 12 Qed, 0 Admitted, 0 axioms
@@ -75,16 +75,16 @@ Proof. unfold iterate_Q, f_pl. vm_compute. reflexivity. Qed.
 (** Part 7: Covering chain length *)
 (** ================================================================ *)
 
-(** covering_chain_length m is m by definition. The covering lemma and the
+(** covering_chain_length_id m is m by definition. The covering lemma and the
     chain I_{i_0} -> I_{i_1} -> ... -> I_{i_m} = I_{i_0} for an orbit of
     period m are not proved here. *)
 
-Definition covering_chain_length (m : nat) : nat := m.
+Definition covering_chain_length_id (m : nat) : nat := m.
 
-Lemma chain_length_period3 : covering_chain_length 3 = 3%nat.
+Lemma chain_length_id_3 : covering_chain_length_id 3 = 3%nat.
 Proof. reflexivity. Qed.
 
-Lemma chain_length_period5 : covering_chain_length 5 = 5%nat.
+Lemma chain_length_id_5 : covering_chain_length_id 5 = 5%nat.
 Proof. reflexivity. Qed.
 
 (** ================================================================ *)

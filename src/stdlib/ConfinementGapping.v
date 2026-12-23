@@ -68,11 +68,11 @@ Lemma coulomb_critical : gap_ratio 0%nat < 1#4.
 Proof. rewrite gap_coulomb. lra. Qed.
 
 (** The entry 100 is above 1/2 *)
-Lemma quark_confined : gap_ratio 100%nat > 1#2.
+Lemma gap_ratio_100_gt_half : gap_ratio 100%nat > 1#2.
 Proof. rewrite gap_strong. lra. Qed.
 
 (** The entry 0 is below 1/4: the statement of coulomb_critical again *)
-Lemma electron_free : gap_ratio 0%nat < 1#4.
+Lemma gap_ratio_0_lt_quarter_again : gap_ratio 0%nat < 1#4.
 Proof. rewrite gap_coulomb. lra. Qed.
 
 (** The listed entries pass 1/2 between sigma_100 = 10 and 25, sigma = 0.10 and 0.25 *)

@@ -1072,7 +1072,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Role.** Foundational leaf (combinatorial growth / inexhaustibility). Self-contained (QArith).
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
-- **E/R/R.** _Elements:_ ширина внимания; потенциал; зазор. _Roles:_ комбинаторный рост = роль (зазор растёт сверхлинейно). _Rules:_ gap_grows; ratio_grows; inexhaustible. _P4:_ конечные значения над Q (Element); потенциал растёт сверхлинейно (неисчерпаем).
+- **E/R/R.** _Elements:_ ширина внимания; потенциал; зазор. _Roles:_ комбинаторный рост = роль (зазор растёт сверхлинейно). _Rules:_ pow2_8_minus_30_gt_pow2_6_minus_30; ratio_grows; inexhaustible. _P4:_ конечные значения над Q (Element); потенциал растёт сверхлинейно (неисчерпаем).
 - **Classical counterpart.** That a combinatorial potential grows super-linearly (the gap widens, ratio grows, 'inexhaustible') is elementary; here a small Q instance about attention width.
 - **Tags.** foundation, combinatorial-growth, exposition
 

@@ -75,7 +75,7 @@ Proof. rewrite bell_entropy_2, bell_entropy_3. lra. Qed.
 
 (** ★ THE EMPTY SUM: order N = 0 at x = 1/2 *)
 (** The case λ = 1 of a product state is entropy_at_1_order1 *)
-Lemma product_zero_entropy : bell_entropy 0 == 0.
+Lemma bell_entropy_order_0 : bell_entropy 0 == 0.
 Proof. unfold bell_entropy, neg_x_ln_x, neg_x_ln_x_aux. field. Qed.
 
 (** ★ AREA LAW: a horizon, not proved here *)
@@ -83,7 +83,7 @@ Proof. unfold bell_entropy, neg_x_ln_x, neg_x_ln_x_aux. field. Qed.
 (** The number 289/384 (gap_at_beta_1 in gauge/ExactMassGap.v) is not used. *)
 (** The summary below collects the values at orders 0, 1, 2, 3. *)
 
-Theorem entanglement_entropy_complete :
+Theorem bell_entropy_orders_0_to_3 :
   bell_entropy 0 == 0 /\
   bell_entropy 1 == 1 # 2 /\
   bell_entropy 2 == 5 # 8 /\
@@ -91,7 +91,7 @@ Theorem entanglement_entropy_complete :
   0 < bell_entropy 1.
 Proof.
   split; [|split; [|split; [|split]]].
-  - exact product_zero_entropy.
+  - exact bell_entropy_order_0.
   - exact bell_entropy_1.
   - exact bell_entropy_2.
   - exact bell_entropy_3.

@@ -115,7 +115,7 @@ Qed.
     Every trace computed in this file is an exact rational number,
     and no limit is used. *)
 
-Theorem grand_classification_synthesis :
+Theorem no_repeat_tr_4_and_full_det :
   (* 3×3 exact *)
   tr_pow no_repeat_sft 4 == 18 /\
   (* The traces of diag_21 and diag_2m1 differ *)

@@ -71,23 +71,23 @@
       {"name": "is_proper_ideal", "kind": "Definition", "role": "предикат собственного идеала: 0 in I, +-замкнут, поглощает *, 1 not in I"},
       {"name": "eval_ideal_is_proper", "kind": "Theorem", "role": "★ eval_ideal K — собственный идеал для каждого K"},
       {"name": "spec_points_distinct", "kind": "Lemma", "role": "K1<>K2 => есть процесс, разделяющий идеалы (свидетель)"},
-      {"name": "eval_ideal_maximal", "kind": "Lemma", "role": "слабая максимальность: f(K)<>0 => g(K) выразимо через a*f+b*g в стадии K"},
+      {"name": "eval_combination_at_stage", "kind": "Lemma", "role": "слабая максимальность: f(K)<>0 => g(K) выразимо через a*f+b*g в стадии K"},
       {"name": "spec_point", "kind": "Definition", "role": "точка Spec := eval_ideal K"},
       {"name": "spec_injective", "kind": "Lemma", "role": "★ K1|->ideal инъективно: равные идеалы => K1=K2"},
-      {"name": "spec_surjective", "kind": "Lemma", "role": "каждый K даёт собственный идеал (Spec >= N)"},
+      {"name": "spec_point_is_proper", "kind": "Lemma", "role": "каждый K даёт собственный идеал (Spec >= N)"},
       {"name": "eval_additive", "kind": "Lemma", "role": "вычисление аддитивно: (f+g) K == f K + g K"},
       {"name": "eval_multiplicative", "kind": "Lemma", "role": "вычисление мультипликативно: (f*g) K == f K * f K... == f K * g K"},
       {"name": "spec_process_ring_count", "kind": "Definition", "role": "самосчёт := 15 (НЕ Qed; фактических Qed = 13)"}
     ],
     "key_lemmas": [
       {"name": "spec_injective", "analysis": "Несущий факт мини-нити: отображение K |-> eval_ideal K инъективно, поэтому Spec(ProcessRing) содержит хотя бы N различных точек. Доказательство опирается на spec_points_distinct, где явный свидетель = характеристическая функция (0 в K1, 1 в K2). Это процессное прочтение классической биекции 'точка <-> идеал обнуления'; различие — база дискретна (N), а 'максимальность' лишь приближается слабым свидетелем, а не полным 'факторкольцо = поле'.", "tags": ["spec", "injective", "evaluation-ideal", "points"]},
-      {"name": "eval_ideal_is_proper", "analysis": "Собирает четыре свойства (0 in I, +-замкнутость, поглощение умножением, исключение 1) в один предикат is_proper_ideal — каждое доказано тривиально через unfold + lra/ring, поскольку условие f K == 0 линейно по f. Честно: это самые элементарные кольцевые проверки; ценность только в том, что они инстанцируют 'точку Spec' над nat->Q. Настоящая максимальность (Spec = MaxSpec) НЕ доказана — eval_ideal_maximal даёт лишь стадийный свидетель.", "tags": ["proper-ideal", "ring", "elementary"]}
+      {"name": "eval_ideal_is_proper", "analysis": "Собирает четыре свойства (0 in I, +-замкнутость, поглощение умножением, исключение 1) в один предикат is_proper_ideal — каждое доказано тривиально через unfold + lra/ring, поскольку условие f K == 0 линейно по f. Честно: это самые элементарные кольцевые проверки; ценность только в том, что они инстанцируют 'точку Spec' над nat->Q. Настоящая максимальность (Spec = MaxSpec) НЕ доказана — eval_combination_at_stage даёт лишь стадийный свидетель.", "tags": ["proper-ideal", "ring", "elementary"]}
     ],
     "uniqueness": {
       "score": 2,
       "level": "methods",
       "claim": "Спектр процессного кольца nat->Q отождествлён со счётным набором стадий N через идеалы обнуления eval_ideal K, с доказанной собственностью идеалов и инъективностью точек.",
-      "caveat": "Классическая алгебраическая геометрия (Spec, идеалы точек обнуления, Nullstellensatz-словарь). База дискретна и тривиальна; 'максимальность' дана лишь слабым стадийным свидетелем (eval_ideal_maximal), а не как 'факторкольцо — поле'; сюръективность Spec на ВСЕ простые/максимальные идеалы НЕ установлена. Заголовок STATUS заявляет 15 Qed, фактически 13 (spec_process_ring_count:=15 — не Qed)."
+      "caveat": "Классическая алгебраическая геометрия (Spec, идеалы точек обнуления, Nullstellensatz-словарь). База дискретна и тривиальна; 'максимальность' дана лишь слабым стадийным свидетелем (eval_combination_at_stage), а не как 'факторкольцо — поле'; сюръективность Spec на ВСЕ простые/максимальные идеалы НЕ установлена. Заголовок STATUS заявляет 15 Qed, фактически 13 (spec_process_ring_count:=15 — не Qed)."
     },
     "tags": ["spec", "algebraic-geometry", "ideal", "process", "ProcessRing", "P4", "methods"],
     "notes": "Header says 15 Qed, actual 13 (the trailing 'spec_process_ring_count := 15' is a self-reported tally, not a proof). 0 own axioms/parameters. eval_multiplicative's stated body uses 'f K * g K' (correct); the source proof goes via process_mul/ring."
@@ -230,12 +230,12 @@
     "cluster": "stdlib",
     "title": "Spectral gap without eigenvalues: trace-ratio test tr(M^2)*N > tr(M)^2",
     "topic": "Proves a spectral gap exists for a matrix via the trace inequality tr(M^2)*N > tr(M)^2 (equality iff all eigenvalues equal), demonstrated on concrete 2x2 diagonal matrices and a finite-truncation Ising transfer matrix at beta=1/2.",
-    "role": "Path-B (abstract) leg of the gap analysis. Imports stdlib.MatN, stdlib.TransferAlgebra (has_gap, traceN, matN_mul, is_positive, all_ones_3). Reused by AbstractSynthesis.v (#1077), which bundles it with the concrete Path-A block computation.",
+    "role": "Path-B (abstract) leg of the gap analysis. Imports stdlib.MatN, stdlib.TransferAlgebra (trace_sq_test, traceN, matN_mul, is_positive, all_ones_3). Reused by AbstractSynthesis.v (#1077), which bundles it with the concrete Path-A block computation.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: stdlib.MatN", "ToS: stdlib.TransferAlgebra"],
     "err": {
       "elements": "конкретные матрицы (diag_equal, diag_unequal, ising_2x2 при рациональном beta); следы traceN и traceN(M*M).",
-      "roles": "has_gap = роль-предикат (есть спектральная щель); is_positive = роль положительности; тест tr(M^2)*N vs tr(M)^2 = роль-критерий.",
+      "roles": "trace_sq_test = роль-предикат (есть спектральная щель); is_positive = роль положительности; тест tr(M^2)*N vs tr(M)^2 = роль-критерий.",
       "rules": "правило-неравенство: tr(M^2)*N > tr(M)^2 <-> собственные значения не все равны <-> щель; равенство достигается ровно при равных lambda_i (тождество Ньютона/вариация).",
       "p4": "щель проверяется vm_compute на КОНЕЧНЫХ рациональных матрицах (Element-сторона: тест терминирует и решает); общая теорема «любая положительная => щель» лишь оформлена как Prop и НЕ доказана — её свидетели только примеры (role-limit: общий случай не вычислен)."
     },
@@ -243,20 +243,20 @@
       {"name": "diag_equal", "kind": "Definition", "role": "2x2 матрица с равной диагональю (diag(3,3)) — нет щели"},
       {"name": "diag_equal_trace", "kind": "Lemma", "role": "traceN 2 diag_equal == 6 (vm_compute)"},
       {"name": "diag_equal_trace_sq", "kind": "Lemma", "role": "traceN 2 (M*M) == 18 (vm_compute)"},
-      {"name": "diag_equal_no_gap", "kind": "Lemma", "role": "18*2=36=6^2 => ~ has_gap 2 diag_equal (равенство в тесте)"},
+      {"name": "diag_equal_no_gap", "kind": "Lemma", "role": "18*2=36=6^2 => ~ trace_sq_test 2 diag_equal (равенство в тесте)"},
       {"name": "diag_unequal", "kind": "Definition", "role": "2x2 матрица diag(4,2) — есть щель"},
       {"name": "diag_unequal_trace", "kind": "Lemma", "role": "traceN 2 diag_unequal == 6"},
       {"name": "diag_unequal_trace_sq", "kind": "Lemma", "role": "traceN 2 (M*M) == 20"},
-      {"name": "diag_unequal_has_gap", "kind": "Lemma", "role": "20*2=40>36 => has_gap 2 diag_unequal"},
+      {"name": "diag_unequal_has_gap", "kind": "Lemma", "role": "20*2=40>36 => trace_sq_test 2 diag_unequal"},
       {"name": "ising_2x2", "kind": "Definition", "role": "2x2 трансфер-матрица Изинга: диагональ exp(beta), внедиаг. exp(-beta) (exp_QN — рациональное усечение)"},
       {"name": "ising_entry_diff", "kind": "Lemma", "role": "при beta=1 диагональ != внедиагональ (exp(1)!=exp(-1))"},
-      {"name": "ising_has_gap_half", "kind": "Lemma", "role": "★ has_gap 2 (ising_2x2 (1#2) 3) — щель у конкретного рационального усечения Изинга"},
-      {"name": "gap_exists_positive", "kind": "Definition", "role": "Prop-обёртка: is_positive N M -> has_gap N M (общее утверждение, НЕ теорема)"},
+      {"name": "ising_has_gap_half", "kind": "Lemma", "role": "★ trace_sq_test 2 (ising_2x2 (1#2) 3) — щель у конкретного рационального усечения Изинга"},
+      {"name": "gap_exists_positive", "kind": "Definition", "role": "Prop-обёртка: is_positive N M -> trace_sq_test N M (общее утверждение, НЕ теорема)"},
       {"name": "ones3_gap_from_positive", "kind": "Lemma", "role": "gap_exists_positive 3 all_ones_3 — инстанс только на all-ones 3x3"},
-      {"name": "abstract_gap_synthesis", "kind": "Theorem", "role": "★ конъюнкция четырёх фактов: нет щели(равн.)/есть щель(неравн.)/Изинг/положительная-3x3"}
+      {"name": "trace_sq_test_four_examples", "kind": "Theorem", "role": "★ конъюнкция четырёх фактов: нет щели(равн.)/есть щель(неравн.)/Изинг/положительная-3x3"}
     ],
     "key_lemmas": [
-      {"name": "diag_unequal_has_gap", "analysis": "Сердце «теста без собственных значений»: tr(M^2)*N > tr(M)^2 решается vm_compute (40>36) и даёт has_gap, не вычисляя сами lambda. Это рациональная конечная инстанс классического факта: для симметричной NxN дисперсия собственных значений N*tr(M^2)-tr(M)^2 >= 0 с равенством ⟺ все равны (Коши-Шварц / тождество Ньютона p2 = e1^2 - 2e2). Честно: сам критерий классичен и доказан лишь на 2x2; общего доказательства «N*tr(M^2) >= tr(M)^2» в файле нет.", "tags": ["spectral-gap", "trace-test", "cauchy-schwarz", "finite-instance"]},
+      {"name": "diag_unequal_has_gap", "analysis": "Сердце «теста без собственных значений»: tr(M^2)*N > tr(M)^2 решается vm_compute (40>36) и даёт trace_sq_test, не вычисляя сами lambda. Это рациональная конечная инстанс классического факта: для симметричной NxN дисперсия собственных значений N*tr(M^2)-tr(M)^2 >= 0 с равенством ⟺ все равны (Коши-Шварц / тождество Ньютона p2 = e1^2 - 2e2). Честно: сам критерий классичен и доказан лишь на 2x2; общего доказательства «N*tr(M^2) >= tr(M)^2» в файле нет.", "tags": ["spectral-gap", "trace-test", "cauchy-schwarz", "finite-instance"]},
       {"name": "ising_has_gap_half", "analysis": "Прикладной риск over-branding: имя обещает «Ising has gap», но доказано для ОДНОГО рационального beta=1/2 и усечения exp_QN _ 3 (3 члена ряда), а матрица — 2x2 (две конфигурации спина), не настоящая ширинная трансфер-матрица. Значения 79/48, 29/48 — рациональные приближения exp(+-1/2). Это машинная проверка конкретного конечного примера, НЕ утверждение о фазовом переходе модели Изинга.", "tags": ["ising", "over-branding", "rational-truncation", "finite-only"]}
     ],
     "classical_counterpart": "Variance-of-eigenvalues / Cauchy-Schwarz bound N*tr(M^2) >= tr(M)^2 with equality iff the spectrum is constant (Newton's identity p2 = e1^2 - 2e2); and the transfer-matrix spectral gap of the 1D Ising model. WHAT DIFFERS: only concrete 2x2 (and one 3x3) rational instances are machine-checked; the general 'positive => gap' statement is a stated-but-unproven Prop, and the Ising case is a 3-term rational truncation of exp at a single beta, not the model's actual gap.",
@@ -287,8 +287,8 @@
     "lemmas": [
       {"name": "path_a_disc", "kind": "Lemma", "role": "0 < w3_block_disc (1#2) 3 (реэкспорт w3_disc_positive) — щель блока"},
       {"name": "path_a_symmetry", "kind": "Lemma", "role": "block_ee_a == block_ee_c (реэкспорт block_symmetry) — симметрия блоков a/c"},
-      {"name": "path_b_gap", "kind": "Lemma", "role": "has_gap 2 (ising_2x2 (1#2) 3) (реэкспорт ising_has_gap_half)"},
-      {"name": "path_b_no_gap", "kind": "Lemma", "role": "~ has_gap 2 (matN_id 2) (реэкспорт id2_no_gap) — у тождества щели нет"},
+      {"name": "path_b_gap", "kind": "Lemma", "role": "trace_sq_test 2 (ising_2x2 (1#2) 3) (реэкспорт ising_has_gap_half)"},
+      {"name": "path_b_no_gap", "kind": "Lemma", "role": "~ trace_sq_test 2 (matN_id 2) (реэкспорт id2_no_gap) — у тождества щели нет"},
       {"name": "path_b_eigenprocess", "kind": "Lemma", "role": "is_eigenprocess shift_op (geometric_process (8#5)) (8#5) — геом. последовательность = собственный процесс сдвига"},
       {"name": "w3_block_gap_confirmed", "kind": "Lemma", "role": "0 < w3_block_disc (1#2) 3 (дубль path_a_disc как «мост»)"},
       {"name": "path_ab_grand_synthesis", "kind": "Theorem", "role": "★ конъюнкция семи фактов: disc>0, симметрия, Изинг-щель, тождество-без-щели, собств.процесс, две инволюции (spin_flip, reflect)"}
@@ -483,7 +483,7 @@
       "p4": "файл проверяет КОНЕЧНЫЕ Element-инстансы (три рациональных числа) и НЕ устанавливает общий area law; 'унификация' — комментарий-наблюдение над импортированными фактами, сам объект здесь — конъюнкция трёх неравенств."
     },
     "lemmas": [
-      {"name": "product_has_zero_entropy", "kind": "Theorem", "role": "bell_entropy 0 == 0 (продукт-состояние без запутанности); делегирует product_zero_entropy"},
+      {"name": "product_has_zero_entropy", "kind": "Theorem", "role": "bell_entropy 0 == 0 (продукт-состояние без запутанности); делегирует bell_entropy_order_0"},
       {"name": "bell_has_maximal_entropy", "kind": "Theorem", "role": "0 < bell_entropy 3 (Bell-состояние); из трёх импортированных лемм монотонности через lra"},
       {"name": "bh_has_positive_entropy", "kind": "Theorem", "role": "0 < bh_entropy 5 (энтропия ЧД положительна); через bh_entropy_at_5 + положительность произведения"},
       {"name": "area_law_unified", "kind": "Theorem", "role": "★ конъюнкция трёх фактов выше (единая 'картина area law')"},
@@ -528,7 +528,7 @@
       {"name": "He_H_gap_ratio_23", "kind": "Lemma", "role": "atomic_gap 2 2 == 4 * atomic_gap 1 2 (Z^2-масштаб на 2->3)"},
       {"name": "gap_decreases_H_12_23", "kind": "Lemma", "role": "atomic_gap 1 1 > atomic_gap 1 2 (убывание по n)"},
       {"name": "gap_decreases_H_23_34", "kind": "Lemma", "role": "atomic_gap 1 2 > atomic_gap 1 3 (убывание по n)"},
-      {"name": "gap_vanishes_n10", "kind": "Lemma", "role": "atomic_gap 1 10 < 1#100 (исчезновение ~1/n^3 при больших n)"}
+      {"name": "atomic_gap_1_10_lt_hundredth", "kind": "Lemma", "role": "atomic_gap 1 10 < 1#100 (исчезновение ~1/n^3 при больших n)"}
     ],
     "key_lemmas": [
       {"name": "He_H_gap_ratio_12", "analysis": "Самый содержательный факт: щель гелия = 4 * щель водорода на тех же уровнях, что есть прямое vm_compute-свидетельство Z^2-масштабирования (Z=2 => фактор 4). Классическая бороровская зависимость E ~ Z^2; здесь — конкретная рациональная проверка в одной паре уровней, не доказательство масштабирования для всех Z. Честно конечно-инстансное.", "tags": ["Z-scaling", "finite-instance", "hydrogenic"]},
@@ -794,7 +794,7 @@
     "err": {
       "elements": "конкретные размеры решётки L (3,5,10); счётчики границы (4L) и объёма (L²); рациональные константы 289/384, 71/250.",
       "roles": "граница считает поверхностные узлы, объём — массу (bulk); отношение собственных значений трансфер-матрицы = роль щели (tanh β).",
-      "rules": "grid_boundary=4L, grid_volume=L²; 4L<L² при L≥5; ising_ratio_beta1=289/384∈(0,1); bekenstein_entropy_bound=boundary·ξ.",
+      "rules": "grid_boundary=4L, grid_volume=L²; 4L<L² при L≥5; ising_ratio_beta1=289/384∈(0,1); boundary_times_xi=boundary·ξ.",
       "p4": "все факты конечно-актуальны (lia/vm_compute на конкретных L и рациональных константах). Константы 289/384 (≈tanh 1) и 71/250 (≈ξ⁻¹) — РУЧНОЙ Element-ввод (Padé/закодированные приближения), а не выведенные из трансфер-матрицы; «энтропия»/«закон площади» не определены формально."
     },
     "lemmas": [
@@ -812,13 +812,13 @@
       {"name": "volume_exceeds_boundary_5", "kind": "Lemma", "role": "grid_boundary 5 < grid_volume 5 (20<25)"},
       {"name": "volume_exceeds_boundary_10", "kind": "Lemma", "role": "grid_boundary 10 < grid_volume 10 (40<100)"},
       {"name": "ising_ratio_beta1", "kind": "Definition", "role": "отношение собств. значений при β=1 = 289/384 (Padé для tanh 1)"},
-      {"name": "area_law_gapped_ising", "kind": "Lemma", "role": "0 < ising_ratio_beta1"},
+      {"name": "ising_ratio_beta1_pos", "kind": "Lemma", "role": "0 < ising_ratio_beta1"},
       {"name": "ising_ratio_lt_1", "kind": "Lemma", "role": "ising_ratio_beta1 < 1 (наличие щели)"},
       {"name": "xi_inv_beta1", "kind": "Definition", "role": "обратная длина корреляции ξ⁻¹ = 71/250 (закодировано)"},
       {"name": "xi_inv_positive", "kind": "Lemma", "role": "0 < xi_inv_beta1 (конечная корреляционная длина)"},
-      {"name": "bekenstein_entropy_bound", "kind": "Definition", "role": "оценка энтропии = boundary·ξ (Z.of_nat boundary · xi)"},
-      {"name": "bekenstein_1d_path", "kind": "Lemma", "role": "bound(path_boundary 10, ξ⁻¹) == 71/125 (2·71/250)"},
-      {"name": "bekenstein_lattice_summary", "kind": "Theorem", "role": "сборка: граница<объём ∧ 0<ratio<1 (щель) ∧ 0<ξ⁻¹"}
+      {"name": "boundary_times_xi", "kind": "Definition", "role": "оценка энтропии = boundary·ξ (Z.of_nat boundary · xi)"},
+      {"name": "path_10_boundary_times_xi_inv", "kind": "Lemma", "role": "bound(path_boundary 10, ξ⁻¹) == 71/125 (2·71/250)"},
+      {"name": "boundary_volume_ising_constants", "kind": "Theorem", "role": "сборка: граница<объём ∧ 0<ratio<1 (щель) ∧ 0<ξ⁻¹"}
     ],
     "key_lemmas": [
       {"name": "volume_exceeds_boundary_10", "analysis": "Содержательное ядро «закона площади»: для L=10 граница 4L=40 строго меньше объёма L²=100, доказано lia. Это — арифметический факт 4L<L² при L≥5, иллюстрирующий «граница сублинейна относительно объёма». Но это НЕ закон Бекенштейна и НЕ энтропийный закон площади: ни энтропия, ни её масштабирование не определены; показано лишь, что периметр квадрата растёт линейно, а площадь квадратично.", "tags": ["area-law-toy", "perimeter-vs-area", "lia"]},
@@ -1655,7 +1655,7 @@
     "path": "src/stdlib/ChernInsulator.v",
     "cluster": "stdlib",
     "title": "SSH gaps + a rational 'Hall conductance' stand-in (toy 2-band topological model)",
-    "topic": "On top of the 2-band Bloch model, shows the SSH gap at k=π takes the SAME value (1/4) in the t1>t2 and t2>t1 phases yet they differ topologically, defines edge_state_count as the identity on the Chern number, and computes a rational hall_conductance = c1/(2·22/7) = 7·c1/44 for c1=0,1,2.",
+    "topic": "On top of the 2-band Bloch model, shows the SSH gap at k=π takes the SAME value (1/4) in the t1>t2 and t2>t1 phases yet they differ topologically, defines edge_count_id as the identity on the Chern number, and computes a rational hall_conductance = c1/(2·22/7) = 7·c1/44 for c1=0,1,2.",
     "role": "Thin application layer over stdlib.BlochHamiltonian (which supplies ssh_gap_at_pi, band_energy_sq, hall_conductance and the ssh_*/hall_* lemmas). Re-exports them as a labelled 'Chern insulator' bundle; nothing imports this file's own lemmas downstream.",
     "qed": 8,
     "admitted": 0,
@@ -1663,32 +1663,32 @@
     "imports": ["Stdlib: QArith QArith_base Lia Lqa", "ToS: stdlib.BlochHamiltonian"],
     "err": {
       "elements": "конкретные параметры (t1,t2)∈ℚ²; целое число Чёрна c1∈ℕ; значения проводимости 7c1/44.",
-      "roles": "ssh_gap_at_pi = роль «энергетическая щель»; c1 (edge_state_count) = роль «топологический заряд / число краевых мод»; hall_conductance = роль «квантованный отклик».",
-      "rules": "щель = band_energy_sq(t1−t2,0,0)=(t1−t2)²; край = тождество edge_state_count c1 := c1; отклик = c1/(2·(22/7)).",
+      "roles": "ssh_gap_at_pi = роль «энергетическая щель»; c1 (edge_count_id) = роль «топологический заряд / число краевых мод»; hall_conductance = роль «квантованный отклик».",
+      "rules": "щель = band_energy_sq(t1−t2,0,0)=(t1−t2)²; край = тождество edge_count_id c1 := c1; отклик = c1/(2·(22/7)).",
       "p4": "число Чёрна c1 — конечный целочисленный Element (ℕ), отсюда «квантованность»; но winding d-вектора (откуда c1=0 vs 1) НЕ вычислен — задан комментарием; π подменён рациональным 22/7, так что «квантованный e²/h» здесь — рациональная конструкция-по-определению, а не вывод TKNN."
     },
     "lemmas": [
       {"name": "trivial_gap_value", "kind": "Lemma", "role": "ssh_gap_at_pi 1 (1/2) = 1/4 (тривиальная фаза)"},
       {"name": "topo_gap_value", "kind": "Lemma", "role": "ssh_gap_at_pi (1/2) 1 = 1/4 (топологическая фаза) — ТА ЖЕ величина"},
-      {"name": "edge_state_count", "kind": "Definition", "role": "число краевых мод := c1 (тождественная функция от числа Чёрна)"},
-      {"name": "trivial_no_edge", "kind": "Lemma", "role": "edge_state_count 0 = 0"},
-      {"name": "topo_one_edge", "kind": "Lemma", "role": "edge_state_count 1 = 1"},
+      {"name": "edge_count_id", "kind": "Definition", "role": "число краевых мод := c1 (тождественная функция от числа Чёрна)"},
+      {"name": "trivial_no_edge", "kind": "Lemma", "role": "edge_count_id 0 = 0"},
+      {"name": "edge_count_id_1", "kind": "Lemma", "role": "edge_count_id 1 = 1"},
       {"name": "hall_0", "kind": "Lemma", "role": "hall_conductance 0 = 0 (через hall_trivial)"},
       {"name": "hall_1", "kind": "Lemma", "role": "hall_conductance 1 = 7/44 (через hall_topological)"},
       {"name": "hall_2", "kind": "Lemma", "role": "hall_conductance 2 = 7/22 (field)"},
-      {"name": "chern_insulator", "kind": "Theorem", "role": "★ сводка: щель замыкается при t1=t2, открыта иначе, проводимость 0,7/44,7/22"},
+      {"name": "ssh_gap_and_hall_values", "kind": "Theorem", "role": "★ сводка: щель замыкается при t1=t2, открыта иначе, проводимость 0,7/44,7/22"},
       {"name": "chern_count", "kind": "Definition", "role": "счётчик := 9 (метаданные, не математика)"}
     ],
     "key_lemmas": [
       {"name": "trivial_gap_value", "analysis": "Содержательное наблюдение пары trivial_gap_value/topo_gap_value: обе фазы (t1>t2 и t2>t1) дают ОДИНАКОВУЮ щель 1/4 при k=π, т.е. локальная спектральная величина не различает топологию — различает её только глобальный инвариант (число намотки/Чёрна). Это корректная иллюстрация идеи «топология ≠ локальный спектр». Но само число намотки здесь не вычисляется: c1=0 vs 1 утверждается комментарием, не леммой.", "tags": ["ssh", "topology", "gap", "same-value-different-phase"]},
       {"name": "hall_2", "analysis": "hall_conductance c1 = c1/(2·(22/7)) = 7c1/44 — целочисленно-кратный отклик ПО ПОСТРОЕНИЮ (c1∈ℕ в числителе). Заголовочный комментарий «Integer quantum Hall σ_xy=n·e²/h» — оверклеймовый: это не вывод квантования Холла (TKNN/Чёрн-формула из интеграла кривизны Берри), а рациональная подмена 2π→2·(22/7); «квантованность» тривиально следует из того, что c1 целое, а не из физики.", "tags": ["hall", "rational-pi", "over-branding", "quantization-by-construction"]}
     ],
-    "classical_counterpart": "Classical: SSH model phases, the bulk-boundary correspondence (Chern number = #edge modes), and the TKNN integer quantum Hall σ_xy=(e²/h)·C. DIFFERS here: the Chern number is an input (c1:nat), edge_state_count is literally the identity on it, π is replaced by 22/7 so 'quantization' holds by construction; no Berry-curvature integral, no winding computation — the file demonstrates the 'same gap, different topology' slogan but proves none of the topological invariants.",
+    "classical_counterpart": "Classical: SSH model phases, the bulk-boundary correspondence (Chern number = #edge modes), and the TKNN integer quantum Hall σ_xy=(e²/h)·C. DIFFERS here: the Chern number is an input (c1:nat), edge_count_id is literally the identity on it, π is replaced by 22/7 so 'quantization' holds by construction; no Berry-curvature integral, no winding computation — the file demonstrates the 'same gap, different topology' slogan but proves none of the topological invariants.",
     "uniqueness": {
       "score": 2,
       "level": "methods",
       "claim": "Рациональная (над ℚ) иллюстрация SSH: одинаковая щель в обеих фазах при k=π, плюс целочисленно-кратная «холловская проводимость» 7c1/44 для c1=0,1,2.",
-      "caveat": "Стандартная физика топологических изоляторов (SSH, bulk-boundary, IQHE). Число Чёрна и число краевых мод — ВХОДЫ, не выводы (edge_state_count = тождество); π→22/7. Заголовок «Integer quantum Hall σ_xy=n·e²/h» оверклеймовый: квантование по построению, не выведено. Вся реальная работа — в импортируемом BlochHamiltonian.v. Файл без STATUS-заголовка."
+      "caveat": "Стандартная физика топологических изоляторов (SSH, bulk-boundary, IQHE). Число Чёрна и число краевых мод — ВХОДЫ, не выводы (edge_count_id = тождество); π→22/7. Заголовок «Integer quantum Hall σ_xy=n·e²/h» оверклеймовый: квантование по построению, не выведено. Вся реальная работа — в импортируемом BlochHamiltonian.v. Файл без STATUS-заголовка."
     },
     "tags": ["physics", "topology", "ssh", "chern", "quantum-hall", "rational-pi", "over-branding", "toy-model"]
   },
@@ -2375,16 +2375,16 @@
       {"name": "mult_cost_2_10", "kind": "Lemma", "role": "2^10 = 1024"},
       {"name": "add_cost_15_10", "kind": "Lemma", "role": "15*10 = 150"},
       {"name": "product_dominates", "kind": "Lemma", "role": "2^10 > 15*10 (экспонента доминирует над линией)"},
-      {"name": "ivt_is_bridge", "kind": "Lemma", "role": "ivt_cost 10 < 2^10 (10 шагов вместо 1024)"},
+      {"name": "ivt_cost_10_lt_1024", "kind": "Lemma", "role": "ivt_cost 10 < 2^10 (10 шагов вместо 1024)"},
       {"name": "ivt_matches_log", "kind": "Lemma", "role": "Nat.log2 1024 = 10 (бисекция = log2 пространства)"},
       {"name": "mult_cost_3_5", "kind": "Lemma", "role": "3^5 = 243 (ветвление 3)"},
       {"name": "mult_base", "kind": "Lemma", "role": "b^0 = 1 для всех b (база)"},
       {"name": "add_zero", "kind": "Lemma", "role": "c*0 = 0"},
       {"name": "mult_mono_depth", "kind": "Lemma", "role": "1<=b -> b^n <= b^(n+1) (монотонность по глубине)"},
       {"name": "add_mono_size", "kind": "Lemma", "role": "c*m <= c*(m+1) (монотонность по размеру)"},
-      {"name": "gap_grows_with_n", "kind": "Lemma", "role": "2^10 - 15*10 > 800 (разрыв экспонента/линия велик)"},
-      {"name": "ivt_transforms", "kind": "Lemma", "role": "ivt_cost(log2 1024)=10 И 2^10=1024 (трансформация поиска)"},
-      {"name": "branching_is_hardness", "kind": "Theorem", "role": "★ 2^5>3*5 И 2^8>3*8 (ветвление = ядро вычислительной трудности)"}
+      {"name": "mult_minus_add_at_10_gt_800", "kind": "Lemma", "role": "2^10 - 15*10 > 800 (разрыв экспонента/линия велик)"},
+      {"name": "ivt_cost_log2_1024_is_10", "kind": "Lemma", "role": "ivt_cost(log2 1024)=10 И 2^10=1024 (трансформация поиска)"},
+      {"name": "pow2_gt_3n_at_5_and_8", "kind": "Theorem", "role": "★ 2^5>3*5 И 2^8>3*8 (ветвление = ядро вычислительной трудности)"}
     ],
     "key_lemmas": [
       {"name": "ivt_matches_log", "analysis": "Смысловой центр файла: бисекция стоит log2 от пространства поиска (log2 1024 = 10), то есть IVT-подобный мост превращает экспоненциальный перебор в линейный по глубине. Это и есть P-vs-NP-мотив кластера ('есть ли максимально информативный оракул'). Но формализован лишь конкретный Nat.log2 1024=10; общая связь IVT<->log не доказана, 'IVT' здесь — имя стоимости, а не теорема о промежуточном значении.", "tags": ["bisection", "log-bridge", "IVT-motif"]},
@@ -2734,11 +2734,11 @@
       {"name": "ising_rate_bounded", "kind": "Lemma", "role": "ising_decay_rate < 1"},
       {"name": "sat_critical_above_4", "kind": "Lemma", "role": "sat_critical_ratio > 4"},
       {"name": "ising_critical_above_2", "kind": "Lemma", "role": "ising_critical_temp > 2"},
-      {"name": "sat_harder_than_ising", "kind": "Theorem", "role": "★ конъюнкция: sat<ising ∧ оба>0 (итоговое E/R/R-утверждение)"}
+      {"name": "sat_ising_rates_ordered_pos", "kind": "Theorem", "role": "★ конъюнкция: sat<ising ∧ оба>0 (итоговое E/R/R-утверждение)"}
     ],
     "key_lemmas": [
       {"name": "sat_slower", "analysis": "Единственное содержательное утверждение файла: 137/1000 < 278/1000, доказано lra. Интерпретируется как «SAT труднее Изинга, ибо корреляции спадают медленнее». Само неравенство тривиально; вся нагрузка — в ВЫБОРЕ двух констант, который НЕ выводится из какой-либо модели внутри файла. Это аннотированное сравнение чисел, не результат о вычислительной сложности.", "tags": ["rational-instance", "comparison", "over-branding"]},
-      {"name": "sat_harder_than_ising", "analysis": "Капстоун-конъюнкция, переупаковывающая sat_slower + положительность в одно «E/R/R»-утверждение. Нулевое новое содержание сверх лемм. Имя обещает связь сложности с физикой, но доказано лишь неравенство между двумя постулированными рациональными константами.", "tags": ["capstone", "conjunction", "trivial"]}
+      {"name": "sat_ising_rates_ordered_pos", "analysis": "Капстоун-конъюнкция, переупаковывающая sat_slower + положительность в одно «E/R/R»-утверждение. Нулевое новое содержание сверх лемм. Имя обещает связь сложности с физикой, но доказано лишь неравенство между двумя постулированными рациональными константами.", "tags": ["capstone", "conjunction", "trivial"]}
     ],
     "classical_counterpart": "Порог случайного 3-SAT (alpha_c ≈ 4.267, Mézard–Parisi–Zecchina) и фазовый переход 2D-модели Изинга с точной T_c = 2/ln(1+√2) (Онзагер) — классика; экспоненциальное затухание корреляций вне критической точки стандартно. ЗДЕСЬ НЕ доказано ничего из этого: константы просто записаны как Q, доказаны лишь арифметические неравенства между ними; аналогия SAT↔Изинг декларативна.",
     "uniqueness": {
@@ -2862,15 +2862,15 @@
       {"name": "ramanujan_is_linear", "kind": "Lemma", "role": "∀m, ramanujan_cost m = m (тождество)"},
       {"name": "normal_doubles", "kind": "Lemma", "role": "★ normal_cost (S n) = 2·normal_cost n (удвоение)"},
       {"name": "normal_at_least_1", "kind": "Lemma", "role": "∀n, 1 ≤ normal_cost n (индукция)"},
-      {"name": "gap_grows", "kind": "Lemma", "role": "разрыв normal−ramanujan растёт с n (vm_compute)"},
+      {"name": "pow2_8_minus_30_gt_pow2_6_minus_30", "kind": "Lemma", "role": "разрыв normal−ramanujan растёт с n (vm_compute)"},
       {"name": "normal_dominates_at_6", "kind": "Lemma", "role": "ramanujan_cost 20 < normal_cost 6 — far обгоняет уже при n=6"},
       {"name": "ramanujan_mono", "kind": "Lemma", "role": "ramanujan_cost монотонна"},
       {"name": "normal_mono", "kind": "Lemma", "role": "normal_cost монотонна (через 1 ≤ 2^n)"},
-      {"name": "structure_makes_polynomial", "kind": "Theorem", "role": "★ итог: ramanujan_cost 100 < normal_cost 8 (структура ⟹ полиномиальность)"}
+      {"name": "cost_100_lt_pow2_8", "kind": "Theorem", "role": "★ итог: ramanujan_cost 100 < normal_cost 8 (структура ⟹ полиномиальность)"}
     ],
     "key_lemmas": [
       {"name": "normal_doubles", "analysis": "Единственная общая (∀n) структурная лемма: normal_cost (S n) = 2·normal_cost n — рекуррентность 2^n. Вместе с normal_mono / normal_at_least_1 (индукция) это полностью характеризует экспоненциальный край. Содержательно тривиально, но это самое «теоремное» утверждение файла; всё прочее — точки.", "tags": ["recurrence", "exponential", "definitional"]},
-      {"name": "structure_makes_polynomial", "analysis": "Капстоун-лозунг «структура делает поиск полиномиальным» сведён к сравнению ramanujan_cost 100 = 100 < normal_cost 8 = 256 на одной точке (vm_compute, lia). Это иллюстрация m ≪ 2^n, а НЕ доказательство, что графы Рамануджана/спектральная щель дают полиномиальный поиск: ни expander, ни задача в Coq не присутствуют. Имя сильно опережает содержание.", "tags": ["over-branding", "instance", "slogan"]}
+      {"name": "cost_100_lt_pow2_8", "analysis": "Капстоун-лозунг «структура делает поиск полиномиальным» сведён к сравнению ramanujan_cost 100 = 100 < normal_cost 8 = 256 на одной точке (vm_compute, lia). Это иллюстрация m ≪ 2^n, а НЕ доказательство, что графы Рамануджана/спектральная щель дают полиномиальный поиск: ни expander, ни задача в Coq не присутствуют. Имя сильно опережает содержание.", "tags": ["over-branding", "instance", "slogan"]}
     ],
     "classical_counterpart": "Графы Рамануджана (Любоцкий–Филлипс–Сарнак, оптимальная спектральная щель) и ускорение поиска/перемешивания за счёт expander-структуры против экспоненциального брутфорса 2^n — классика спектральной теории графов и сложности. ЗДЕСЬ формализованы лишь две функции (m и 2^n) и их сравнение; ни граф, ни щель, ни связь структуры с полиномиальностью не доказаны — только наименованы.",
     "uniqueness": {
@@ -2905,7 +2905,7 @@
       {"name": "interval_entry", "kind": "Definition", "role": "запись для Interval (true, класс 0=log)"},
       {"name": "circle_entry", "kind": "Definition", "role": "запись для Circle (false, класс 1=linear)"},
       {"name": "tree_entry", "kind": "Definition", "role": "запись для Tree (true, класс 0=log)"},
-      {"name": "gradient_has_ivt", "kind": "Lemma", "role": "has_ivt Interval = true"},
+      {"name": "interval_has_ivt", "kind": "Lemma", "role": "has_ivt Interval = true"},
       {"name": "circle_no_ivt", "kind": "Lemma", "role": "has_ivt Circle = false"},
       {"name": "tree_has_ivt", "kind": "Lemma", "role": "has_ivt Tree = true"},
       {"name": "interval_search_logN", "kind": "Lemma", "role": "topology_search_cost Interval 256 = 9"},
@@ -2915,20 +2915,20 @@
       {"name": "tree_beats_circle", "kind": "Lemma", "role": "Tree(256) < Circle(256)"},
       {"name": "interval_entry_consistent", "kind": "Lemma", "role": "ce_has_ivt = has_ivt(ce_topology) для interval_entry"},
       {"name": "circle_entry_consistent", "kind": "Lemma", "role": "та же согласованность карточки для circle_entry"},
-      {"name": "ivt_implies_efficient", "kind": "Lemma", "role": "★ has_ivt Interval=true ⟹ Interval(128) < Circle(128)"},
-      {"name": "no_ivt_linear", "kind": "Lemma", "role": "has_ivt Circle=false ⟹ Circle(64) = 64 (линейный скан)"},
-      {"name": "topology_determines_complexity", "kind": "Theorem", "role": "★ итог: Interval<Circle ∧ has_ivt Interval=true ∧ has_ivt Circle=false"}
+      {"name": "interval_lt_circle_at_128", "kind": "Lemma", "role": "★ has_ivt Interval=true ⟹ Interval(128) < Circle(128)"},
+      {"name": "circle_cost_at_64", "kind": "Lemma", "role": "has_ivt Circle=false ⟹ Circle(64) = 64 (линейный скан)"},
+      {"name": "interval_lt_circle_256_and_marks", "kind": "Theorem", "role": "★ итог: Interval<Circle ∧ has_ivt Interval=true ∧ has_ivt Circle=false"}
     ],
     "key_lemmas": [
-      {"name": "ivt_implies_efficient", "analysis": "Самое «теоремное» утверждение: из has_ivt Interval = true выводится Interval(128) < Circle(128). Но импликация фиктивна — гипотеза разрешается reflexivity, а вывод — vm_compute на конкретном n; IVT нигде не используется в доказательстве цены, лишь сопоставлен ей определением. Это иллюстрация «бинпоиск (log) дешевле линейного скана», обёрнутая в язык IVT, а не теорема, связывающая теорему о промежуточном значении со сложностью.", "tags": ["ivt", "vacuous-hypothesis", "instance"]},
-      {"name": "topology_determines_complexity", "analysis": "Итог: Interval дешевле Circle, и флаги IVT противоположны. Конъюнкция трёх ранее доказанных фактов (vm_compute + два reflexivity). Капстоун-наблюдение «доступность IVT определяет сложность поиска» — назначено таблицей has_ivt↔topology_search_cost, не выведено. Связь с Шарковским только декларирована в шапке (файл намеренно standalone).", "tags": ["capstone", "conjunction", "sharkovskii-cited"]}
+      {"name": "interval_lt_circle_at_128", "analysis": "Самое «теоремное» утверждение: из has_ivt Interval = true выводится Interval(128) < Circle(128). Но импликация фиктивна — гипотеза разрешается reflexivity, а вывод — vm_compute на конкретном n; IVT нигде не используется в доказательстве цены, лишь сопоставлен ей определением. Это иллюстрация «бинпоиск (log) дешевле линейного скана», обёрнутая в язык IVT, а не теорема, связывающая теорему о промежуточном значении со сложностью.", "tags": ["ivt", "vacuous-hypothesis", "instance"]},
+      {"name": "interval_lt_circle_256_and_marks", "analysis": "Итог: Interval дешевле Circle, и флаги IVT противоположны. Конъюнкция трёх ранее доказанных фактов (vm_compute + два reflexivity). Капстоун-наблюдение «доступность IVT определяет сложность поиска» — назначено таблицей has_ivt↔topology_search_cost, не выведено. Связь с Шарковским только декларирована в шапке (файл намеренно standalone).", "tags": ["capstone", "conjunction", "sharkovskii-cited"]}
     ],
     "classical_counterpart": "Теорема о промежуточном значении ⟹ метод бисекции (поиск корня за O(log) на отрезке, невозможный на окружности без IVT) и теорема Шарковского о порядке периодов на интервале (период 3 ⟹ все периоды) — классика анализа и одномерной динамики. ЗДЕСЬ ни IVT, ни упорядочение Шарковского не формализованы: топология — это булев тег has_ivt, привязанный к выбранной функции стоимости; доказаны лишь сравнения log2 n+1 против n на точках.",
     "uniqueness": {
       "score": 1,
       "level": "exposition",
       "claim": "Табличная привязка «есть IVT ⟹ логарифмический поиск, нет IVT ⟹ линейный» по трём топологиям, с записью-классификатором и согласованностью карточек.",
-      "caveat": "Over-branding: имя отсылает к Шарковскому, но его порядок не импортирован и не доказан (явно standalone); IVT присутствует лишь как булев флаг has_ivt, в доказательствах цен не участвует (гипотеза в ivt_implies_efficient вакуумна). Доказаны тривиальные nat-сравнения log2 n+1 / n / 2·log на точках. Чистая иллюстрация, не результат о сложности."
+      "caveat": "Over-branding: имя отсылает к Шарковскому, но его порядок не импортирован и не доказан (явно standalone); IVT присутствует лишь как булев флаг has_ivt, в доказательствах цен не участвует (гипотеза в interval_lt_circle_at_128 вакуумна). Доказаны тривиальные nat-сравнения log2 n+1 / n / 2·log на точках. Чистая иллюстрация, не результат о сложности."
     },
     "tags": ["complexity", "p-vs-np", "ivt", "sharkovskii", "dynamics", "search-cost", "over-branding", "exposition"],
     "notes": "STATUS header says 15 Qed; actual count is 13 (1 Inductive + 1 Record + 5 Definitions carry no Qed; 12 Lemmas + 1 Theorem = 13). Gap of 2 vs header."
@@ -3625,19 +3625,19 @@
       {"name": "classify_free_val", "kind": "Lemma", "role": "186/1000 ⟹ Free (vm_compute)"},
       {"name": "classify_transition_val", "kind": "Lemma", "role": "371/1000 ⟹ Transition"},
       {"name": "classify_confined_val", "kind": "Lemma", "role": "658/1000 ⟹ Confined"},
-      {"name": "electron_is_free", "kind": "Lemma", "role": "электрон (186/1000) ⟹ Free"},
-      {"name": "quark_is_confined", "kind": "Lemma", "role": "кварк (658/1000) ⟹ Confined"},
+      {"name": "classify_186_of_1000_is_Free", "kind": "Lemma", "role": "электрон (186/1000) ⟹ Free"},
+      {"name": "classify_658_of_1000_is_Confined", "kind": "Lemma", "role": "кварк (658/1000) ⟹ Confined"},
       {"name": "mass_gap_289_384", "kind": "Lemma", "role": "YM щель массы 289/384 > 0 (lra)"},
-      {"name": "hydrogen_gap_shrinks", "kind": "Lemma", "role": "щель водорода убывает: 5/36 < 3/4"},
-      {"name": "hydrogen_gap_1", "kind": "Lemma", "role": "gap(1)=3/4 > 0"},
+      {"name": "ratio_5_36_lt_3_4", "kind": "Lemma", "role": "щель водорода убывает: 5/36 < 3/4"},
+      {"name": "ratio_3_4_pos", "kind": "Lemma", "role": "gap(1)=3/4 > 0"},
       {"name": "hydrogen_gap_2_positive", "kind": "Lemma", "role": "gap(2)=5/36 > 0"},
       {"name": "confinement_exceeds_half", "kind": "Lemma", "role": "658/1000 > 1/2 (значит Confined)"},
       {"name": "transition_bounds", "kind": "Lemma", "role": "порядок порогов: 1/4 < 1/2"},
-      {"name": "one_framework", "kind": "Theorem", "role": "★ свод: электрон=Free, кварк=Confined, YM gap>0, H-щель убывает"}
+      {"name": "two_classes_and_two_inequalities", "kind": "Theorem", "role": "★ свод: электрон=Free, кварк=Confined, YM gap>0, H-щель убывает"}
     ],
     "key_lemmas": [
       {"name": "classify_confinement", "analysis": "Ядро файла: трёхзначный порог-классификатор через Qle_bool, заданный ДО Open Scope Q_scope (чтобы 1#4 читались как Q). Разрешим и тотален — Element-сторона. Содержательно это просто два сравнения; пороги 1/4 и 1/2 заданы вручную, не выведены из какой-либо динамики конфайнмента.", "tags": ["threshold", "decidable", "three-way"]},
-      {"name": "one_framework", "analysis": "Заявочная теорема: «одна решёточная рамка описывает и атомную физику, и КХД». Фактически доказано лишь, что ОДНА классификационная функция, применённая к четырём захардкоженным числам (электрон, кварк, YM 289/384, H 5/36<3/4), даёт ожидаемые ярлыки — это совпадение схемы, а НЕ вывод КХД-конфайнмента или связи с водородом. Сильный over-branding: имя обещает единую теорию, содержание = четыре vm_compute/lra факта.", "tags": ["synthesis", "over-branding", "instance"]}
+      {"name": "two_classes_and_two_inequalities", "analysis": "Заявочная теорема: «одна решёточная рамка описывает и атомную физику, и КХД». Фактически доказано лишь, что ОДНА классификационная функция, применённая к четырём захардкоженным числам (электрон, кварк, YM 289/384, H 5/36<3/4), даёт ожидаемые ярлыки — это совпадение схемы, а НЕ вывод КХД-конфайнмента или связи с водородом. Сильный over-branding: имя обещает единую теорию, содержание = четыре vm_compute/lra факта.", "tags": ["synthesis", "over-branding", "instance"]}
     ],
     "classical_counterpart": "QCD colour confinement (quarks confined, leptons free) and the Yang–Mills mass-gap positivity, plus the hydrogen Rydberg level spacing E_n∝1/n². None of these physical results is derived here: the file only sorts pre-chosen rational numbers by two fixed thresholds and checks a few inequalities; the 'connection' is nominal, not a theorem about either theory.",
     "uniqueness": {
@@ -3677,8 +3677,8 @@
       {"name": "gap_200_val", "kind": "Lemma", "role": "gap_ratio 200 == 698/1000"},
       {"name": "gap_ultra", "kind": "Lemma", "role": "gap_ratio 500 == 736/1000 (ультрасильный)"},
       {"name": "coulomb_critical", "kind": "Lemma", "role": "gap_ratio 0 < 1/4 (кулоновская щель мала)"},
-      {"name": "quark_confined", "kind": "Lemma", "role": "gap_ratio 100 > 1/2 (связанное состояние)"},
-      {"name": "electron_free", "kind": "Lemma", "role": "gap_ratio 0 < 1/4 (дубль coulomb_critical, 'электрон свободен')"},
+      {"name": "gap_ratio_100_gt_half", "kind": "Lemma", "role": "gap_ratio 100 > 1/2 (связанное состояние)"},
+      {"name": "gap_ratio_0_lt_quarter_again", "kind": "Lemma", "role": "gap_ratio 0 < 1/4 (дубль coulomb_critical, 'электрон свободен')"},
       {"name": "gapping_below_half", "kind": "Lemma", "role": "gap_ratio 10 < 1/2 (ниже порога)"},
       {"name": "gapping_above_half", "kind": "Lemma", "role": "gap_ratio 25 > 1/2 (выше порога)"},
       {"name": "gapping_transition", "kind": "Lemma", "role": "конъюнкция: 10<1/2, 25>1/2, 100>1/2 (переход локализован 10→25)"},
@@ -3693,7 +3693,7 @@
       "score": 1,
       "level": "exposition",
       "claim": "Девять рациональных gap-ratio (след решёточной диагонализации) уложены в одну Q-таблицу с машинно-проверенной монотонностью и пересечением порога 1/2 (Coulomb→confined).",
-      "caveat": "НЕ доказывает физику конфайнмента: gap_ratio — зашитая lookup-таблица, диагонализация вне файла. 'Монотонность'/'переход' = упорядочение и сравнение 9 констант с 1/2. Над-брендинг в именах (quark_confined, electron_free) — это ярлыки на числах, не вывод. Header 'STATUS: 18 Qed' завышен: 18 = число объявлений (1 Definition + 17 лемм), фактических Qed 17."
+      "caveat": "НЕ доказывает физику конфайнмента: gap_ratio — зашитая lookup-таблица, диагонализация вне файла. 'Монотонность'/'переход' = упорядочение и сравнение 9 констант с 1/2. Над-брендинг в именах (gap_ratio_100_gt_half, gap_ratio_0_lt_quarter_again) — это ярлыки на числах, не вывод. Header 'STATUS: 18 Qed' завышен: 18 = число объявлений (1 Definition + 17 лемм), фактических Qed 17."
     },
     "tags": ["confinement", "lookup-table", "finite-data", "monotone", "over-branding", "Q-arithmetic"],
     "notes": "Header says 18 Qed, actual 17 (header counts the 18 named declarations: gap_ratio Definition + 17 Qed lemmas). 0 Admitted, 0 axioms verified by grep."
@@ -3803,11 +3803,11 @@
       {"name": "I_neq_neg_i", "kind": "Lemma", "role": "I≠−i по (1,0): 0≠−1"},
       {"name": "i_neq_neg_I", "kind": "Lemma", "role": "i≠−I по (0,0): 0≠−1"},
       {"name": "neg_I_neq_neg_i", "kind": "Lemma", "role": "−I≠−i по (0,1): 0≠1"},
-      {"name": "connection_generates_circle", "kind": "Theorem", "role": "★ I≠i ∧ i²=−I ∧ planes_from_sides 2 = 1 (i порождает Z₄-окружность из бинарного)"}
+      {"name": "i_facts_and_one_plane", "kind": "Theorem", "role": "★ I≠i ∧ i²=−I ∧ planes_from_sides 2 = 1 (i порождает Z₄-окружность из бинарного)"}
     ],
     "key_lemmas": [
       {"name": "i_pow_4_is_identity", "analysis": "Период-4: тройное матричное произведение C_i·C_i·C_i·C_i равно C_one на всех элементах (r,c≤1). Доказано перебором destruct r/c + vm_compute — классический факт i⁴=1, реализованный поэлементно над ℚ-матрицами. Конкретная Element-сторона: вся группа Z₄ возникает как конечная орбита одной матрицы, проверяемо вычислением.", "tags": ["period-4", "Z4", "rational-matrix", "finite-order"]},
-      {"name": "connection_generates_circle", "analysis": "Связующая теорема файла: соединяет три факта — четыре точки различны (I≠i), i²=−I (i_sq_00, импорт), и planes_from_sides 2 = 1 (одна плоскость от двух сторон различения). Это формальный носитель E/R/R-тезиса 'бинарное различение порождает одну плоскость, а её вращение — i/Z₄'. Содержание классично; ново только связывание с planes_from_sides из теории различения.", "tags": ["synthesis", "distinction-to-i", "framing"]}
+      {"name": "i_facts_and_one_plane", "analysis": "Связующая теорема файла: соединяет три факта — четыре точки различны (I≠i), i²=−I (i_sq_00, импорт), и planes_from_sides 2 = 1 (одна плоскость от двух сторон различения). Это формальный носитель E/R/R-тезиса 'бинарное различение порождает одну плоскость, а её вращение — i/Z₄'. Содержание классично; ново только связывание с planes_from_sides из теории различения.", "tags": ["synthesis", "distinction-to-i", "framing"]}
     ],
     "uniqueness": {
       "score": 2,
@@ -3998,7 +3998,7 @@
       {"name": "deficit_flat_cc", "kind": "Lemma", "role": "плоское пространство: deficit_angle_cc 6 == 0 ТОЧНО"},
       {"name": "schwarz_K14", "kind": "Lemma", "role": "schwarzschild_factor_cc 5 1 14 == 1/3 (vm_compute)"},
       {"name": "W9_closed", "kind": "Theorem", "role": "★ W9: континуумный предел — позитивность ∧ убывание ∧ eventually-small ∧ плоский точно ∧ Шварцшильд точно"},
-      {"name": "continuum_convergence_summary", "kind": "Theorem", "role": "сводка: скорость 1/(K+1)² ∧ монотонность ∧ плоский точно"},
+      {"name": "inverse_square_values_and_flat_angle", "kind": "Theorem", "role": "сводка: скорость 1/(K+1)² ∧ монотонность ∧ плоский точно"},
       {"name": "continuum_convergence_count", "kind": "Definition", "role": "счётчик := 20%nat (НЕВЕРЕН: фактически 18 Qed)"}
     ],
     "key_lemmas": [
@@ -4210,7 +4210,7 @@
       {"name": "crossover_negative", "kind": "Lemma", "role": "V<0 при r=1, sigma=1/10"},
       {"name": "crossover_positive", "kind": "Lemma", "role": "V>0 при r=10, sigma=1/10"},
       {"name": "sigma_crossover", "kind": "Theorem", "role": "★ exists i_neg,i_pos: V<0 в малом r и V>0 в большом r"},
-      {"name": "confinement_summary", "kind": "Theorem", "role": "сводка трёх значений (-20, -1999/100, >0) одной конъюнкцией"}
+      {"name": "cornell_three_facts_i0_i99", "kind": "Theorem", "role": "сводка трёх значений (-20, -1999/100, >0) одной конъюнкцией"}
     ],
     "key_lemmas": [
       {"name": "sigma_crossover", "analysis": "Единственный 'теоремный' результат: при sigma=1/10 существуют узлы, где V<0 (i=9) и V>0 (i=99). Честно это НЕ доказательство непрерывного корня V(r0)=0 — над дискретной рациональной сеткой утверждается только разный знак в двух точках (exists по nat-индексам), что мгновенно следует из двух vm_compute. Содержание = иллюстрация качественной картины funnel-потенциала, не теорема о связанных состояниях или конфайнменте.", "tags": ["crossover", "sign-change", "finite-grid", "vm_compute"]},
@@ -4350,7 +4350,7 @@
       {"name": "valid_feature_clamp", "kind": "Lemma", "role": "clamp_01 x — валидный признак"},
       {"name": "valid_feature_zero", "kind": "Lemma", "role": "0 валиден"},
       {"name": "valid_feature_one", "kind": "Lemma", "role": "1 валиден"},
-      {"name": "credit_decide_deterministic", "kind": "Lemma", "role": "детерминизм решения (тривиально reflexivity)"},
+      {"name": "credit_decide_refl", "kind": "Lemma", "role": "детерминизм решения (тривиально reflexivity)"},
       {"name": "concrete_model_approve", "kind": "Lemma", "role": "пример: веса[1;1],признаки[1;1],балл 2 => Approved"},
       {"name": "concrete_model_deny", "kind": "Lemma", "role": "пример: признаки[0;0],балл 0 => Denied"},
       {"name": "concrete_model_review", "kind": "Lemma", "role": "пример: признаки[1/2;1/2],балл 1 => Review"}
@@ -4479,7 +4479,7 @@
       {"name": "delta_C_value", "kind": "Lemma", "role": "delta_C==2/3 (точное рациональное значение)"},
       {"name": "c_theorem_with_coupling", "kind": "Theorem", "role": "★ связь растёт (1→7/4) И C падает вдоль того же потока UV→IR (конъюнкция четырёх фактов)"},
       {"name": "C_value_table", "kind": "Theorem", "role": "таблица C на K=0..4: 0, 2/3, 1, 6/5, 4/3 (приближение log снизу)"},
-      {"name": "c_theorem_strict", "kind": "Theorem", "role": "строгая версия: C_rg_step_1<C_rg_step_0"}
+      {"name": "C_step_1_lt_C_step_0", "kind": "Theorem", "role": "строгая версия: C_rg_step_1<C_rg_step_0"}
     ],
     "key_lemmas": [
       {"name": "c_theorem_with_coupling", "analysis": "Несущая теорема файла: совмещает два монотонных потока на одной RG-траектории — связь растёт (coupling_local 1 0=1 < coupling_local 1 1=7/4, асимптотическая свобода) и C падает (C(4→1)). Честно: это НЕ теорема Замолодчикова — C_function есть конечная Падэ-аппроксимация log на крошечной решётке (K≤4), а не континуумная центральная функция 2D CFT; «c-теорема» здесь — рациональная монотонность таблицы, доказанная lra. Значение — машинная проверка монотонности на инстансе, не общий c-теорема-результат.", "tags": ["c-theorem", "RG", "asymptotic-freedom", "over-branding", "finite-instance"]}
@@ -4640,7 +4640,7 @@
       {"name": "area_law_from_gap", "kind": "Theorem", "role": "★ 0<ising_ratio<1 ∧ grid_boundary 10 < grid_volume 10 ∧ 0<eigen_ratio<1"},
       {"name": "entanglement_from_transfer", "kind": "Theorem", "role": "p(L=1)=65/74 ∧ существует положительная энтропия запутанности"},
       {"name": "cut_holography_grand_synthesis", "kind": "Theorem", "role": "★ 5-частный свод: симметрия P4 + энтропия<рёбра + gap + запутанность + граница<объём"},
-      {"name": "bekenstein_concrete", "kind": "Theorem", "role": "bekenstein_entropy_bound(path_boundary 10, xi)= 71/125 (vm_compute)"},
+      {"name": "bekenstein_concrete", "kind": "Theorem", "role": "boundary_times_xi(path_boundary 10, xi)= 71/125 (vm_compute)"},
       {"name": "c3_vs_p4_connectivity", "kind": "Theorem", "role": "cut_size(P4) < cut_size(C3): цикл связнее пути"},
       {"name": "p4_holographic_connection", "kind": "Theorem", "role": "★ рёбра P4/C3/K4=3/3/6 ∧ 0<xi_inv ∧ убывание qpow_ent (P4-обрамление)"}
     ],
@@ -4744,7 +4744,7 @@
       {"name": "cauchy_gap_0", "kind": "Lemma", "role": "зазор 0 (1/10) == 1/10"},
       {"name": "cauchy_gap_1", "kind": "Lemma", "role": "зазор 1 (1/10) == 1/200"},
       {"name": "cauchy_gap_shrinks", "kind": "Lemma", "role": "★ зазор 1 < зазор 0 (Коши-сжатие)"},
-      {"name": "loop_convergence_framework", "kind": "Theorem", "role": "★ свод: монотонность 01,12 + S_3<1106/1000 + зазор сжимается"},
+      {"name": "loop_sums_tenth_comparisons", "kind": "Theorem", "role": "★ свод: монотонность 01,12 + S_3<1106/1000 + зазор сжимается"},
       {"name": "loop_convergence_count", "kind": "Definition", "role": "счётчик := 15 (расходится с фактическими 14 Qed)"}
     ],
     "key_lemmas": [
@@ -5024,11 +5024,11 @@
       {"name": "deutsch_const_3", "kind": "Lemma", "role": "постоянный: амплитуда на |11⟩ = 0"},
       {"name": "deutsch_balanced_1", "kind": "Lemma", "role": "★ сбалансированный: амплитуда на |01⟩ = 0"},
       {"name": "deutsch_balanced_3", "kind": "Lemma", "role": "сбалансированный: амплитуда на |11⟩ = 4 (≠0)"},
-      {"name": "deutsch_one_query", "kind": "Theorem", "role": "★ все 4 амплитуды: постоянный (4,0) vs сбалансированный (0,4) на (|01⟩,|11⟩)"},
+      {"name": "deutsch_amplitudes_two_oracles", "kind": "Theorem", "role": "★ все 4 амплитуды: постоянный (4,0) vs сбалансированный (0,4) на (|01⟩,|11⟩)"},
       {"name": "deutsch_algorithm_synthesis", "kind": "Theorem", "role": "синтез: постоянный |01⟩=4 ∧ сбалансированный |01⟩=0 — различимы одним запросом"}
     ],
     "key_lemmas": [
-      {"name": "deutsch_one_query", "analysis": "Капстоун: одна и та же схема H⊗H·U_f·H⊗H на |01⟩ даёт для постоянного оракула амплитуды (4,0) на (|01⟩,|11⟩), а для сбалансированного — (0,4); измерение первого кубита различает f за ОДИН запрос, тогда как классически нужно 2 вычисления f. Это учебный алгоритм Дойча (1985), полностью классическая КМ; вклад здесь — ТОЧНОЕ конечно-рациональное вычисление всех амплитуд vm_compute без R и без ℂ (масштаб ×2 убирает 1/√2). Честно: только d=1 случай (1 кубит данных), общий Дойча–Йожа и n кубитов НЕ формализованы.", "tags": ["deutsch", "query-complexity", "quantum-advantage", "rational-QM", "vm_compute"]},
+      {"name": "deutsch_amplitudes_two_oracles", "analysis": "Капстоун: одна и та же схема H⊗H·U_f·H⊗H на |01⟩ даёт для постоянного оракула амплитуды (4,0) на (|01⟩,|11⟩), а для сбалансированного — (0,4); измерение первого кубита различает f за ОДИН запрос, тогда как классически нужно 2 вычисления f. Это учебный алгоритм Дойча (1985), полностью классическая КМ; вклад здесь — ТОЧНОЕ конечно-рациональное вычисление всех амплитуд vm_compute без R и без ℂ (масштаб ×2 убирает 1/√2). Честно: только d=1 случай (1 кубит данных), общий Дойча–Йожа и n кубитов НЕ формализованы.", "tags": ["deutsch", "query-complexity", "quantum-advantage", "rational-QM", "vm_compute"]},
       {"name": "HH", "analysis": "Ключевой инженерный приём: Адамар H=(1/√2)[[1,1],[1,−1]] иррационален, но схема Дойча использует H⊗H дважды, так что общий множитель (1/√2)⁴=1/4 — рационален. Файл работает с 2·H⊗H (целые ±1), и иррациональная нормировка полностью вынесена, отчего амплитуды выходят 4, а не 1. Это Gottesman-Knill в действии: Клиффордова схема (H,CNOT) вычислима над ℚ. Тот же приём, что в SuperdenseCoding/QuantumErrorCorrection.", "tags": ["hadamard", "normalization", "gottesman-knill", "clifford", "element"]}
     ],
     "classical_counterpart": "Алгоритм Дойча (Deutsch 1985) и его обобщение Дойча–Йожа: квантовая сложность запросов 1 против классических 2 для различения постоянной/сбалансированной булевой функции. ОТЛИЧИЕ здесь: всё над ℚ на явных 4×4-матрицах (никакого ℂ, никакого гильбертова пространства), амплитуды вычислены vm_compute; иррациональный множитель Адамара 1/√2 устранён масштабированием 2·H⊗H (поэтому амплитуды 4, а не 1) — иллюстрация Gottesman-Knill (Клиффордовы схемы моделируемы классически/рационально). Формализован ТОЛЬКО случай 1 кубита данных; общий Дойча–Йожа на n кубитах не доказан.",
@@ -5532,17 +5532,17 @@
       {"name": "edge_in_gap_upper", "kind": "Lemma", "role": "0 < max (краевая мода ниже верха щели)"},
       {"name": "edge_count_m1", "kind": "Definition", "role": "число краевых мод при m=1 = 1"},
       {"name": "chern_abs_m1", "kind": "Definition", "role": "|число Черна| при m=1 = 1"},
-      {"name": "bulk_boundary_m1", "kind": "Lemma", "role": "★ edge_count_m1 = chern_abs_m1 (соответствие при m=1)"},
+      {"name": "entered_counts_m1_equal", "kind": "Lemma", "role": "★ edge_count_m1 = chern_abs_m1 (соответствие при m=1)"},
       {"name": "edge_count_m3", "kind": "Definition", "role": "число краевых мод при m=3 = 0"},
       {"name": "chern_abs_m3", "kind": "Definition", "role": "|число Черна| при m=3 = 0"},
-      {"name": "bulk_boundary_m3", "kind": "Lemma", "role": "edge_count_m3 = chern_abs_m3 (тривиальный случай m=3)"},
+      {"name": "entered_counts_m3_equal", "kind": "Lemma", "role": "edge_count_m3 = chern_abs_m3 (тривиальный случай m=3)"},
       {"name": "gap_open", "kind": "Definition", "role": "предикат открытости щели через знак Qnum"},
       {"name": "gap_open_4", "kind": "Lemma", "role": "gap_open 4 = true (открытая щель)"},
       {"name": "gap_closed_0", "kind": "Lemma", "role": "gap_open 0 = false (закрытая щель)"},
       {"name": "edge_states_synthesis", "kind": "Theorem", "role": "★ конъюнкция: щель=4, мода в щели, edge=|Chern| для m1 и m3"}
     ],
     "key_lemmas": [
-      {"name": "bulk_boundary_m1", "analysis": "Ядро файла, но проверяется reflexivity: 1 = 1. Несёт ВСЮ содержательную нагрузку (нетривиальный случай соответствия объём-граница), но как декларация значений, а не вывод: edge_count_m1 и chern_abs_m1 оба ОПРЕДЕЛЕНЫ равными 1, так что равенство — тавтология констант. Классическая теорема (число защищённых краевых мод = топологический инвариант объёма) здесь не доказывается, а постулируется через совпадающие nat-литералы.", "tags": ["bulk-boundary", "chern", "reflexivity", "instance-only"]},
+      {"name": "entered_counts_m1_equal", "analysis": "Ядро файла, но проверяется reflexivity: 1 = 1. Несёт ВСЮ содержательную нагрузку (нетривиальный случай соответствия объём-граница), но как декларация значений, а не вывод: edge_count_m1 и chern_abs_m1 оба ОПРЕДЕЛЕНЫ равными 1, так что равенство — тавтология констант. Классическая теорема (число защищённых краевых мод = топологический инвариант объёма) здесь не доказывается, а постулируется через совпадающие nat-литералы.", "tags": ["bulk-boundary", "chern", "reflexivity", "instance-only"]},
       {"name": "edge_states_synthesis", "analysis": "Капстоун-конъюнкция пяти фактов: ширина щели 4, нулевая мода строго внутри [-1,3], и два равенства счёта. Демонстрирует Element-сторону (всё конечно/рационально/решаемо), но именно как скелет: связь между объёмной полосой и краевым счётом задана руками, а не выведена из гамильтониана или интеграла кривизны Берри.", "tags": ["synthesis", "rational-gap", "element-side"]}
     ],
     "uniqueness": {
@@ -5778,12 +5778,12 @@
       {"name": "bell_entropy_positive", "kind": "Lemma", "role": "0 < S_белл(1)"},
       {"name": "bell_entropy_increasing", "kind": "Lemma", "role": "S_белл(1) < S_белл(2) (рост к ln 2)"},
       {"name": "bell_entropy_increasing2", "kind": "Lemma", "role": "S_белл(2) < S_белл(3)"},
-      {"name": "product_zero_entropy", "kind": "Lemma", "role": "S_белл(0) = 0 — произведённое (незапутанное) состояние"},
-      {"name": "entanglement_entropy_complete", "kind": "Theorem", "role": "★ свод: значения S_белл при N=0..3 + положительность в одной конъюнкции"},
+      {"name": "bell_entropy_order_0", "kind": "Lemma", "role": "S_белл(0) = 0 — произведённое (незапутанное) состояние"},
+      {"name": "bell_entropy_orders_0_to_3", "kind": "Theorem", "role": "★ свод: значения S_белл при N=0..3 + положительность в одной конъюнкции"},
       {"name": "entropy_count", "kind": "Definition", "role": "самоучётный счётчик := 14 (НЕ Qed; реальный Qed=15)"}
     ],
     "key_lemmas": [
-      {"name": "entanglement_entropy_complete", "analysis": "Капстоун файла: четыре точных рациональных значения энтропии Белла S(0)=0, S(1)=1/2, S(2)=5/8, S(3)=2/3 плюс положительность, собранные в одну конъюнкцию. Содержательно: незапутанное произведение даёт S=0, максимально запутанный белл даёт растущую к ln(2)≈0.693 последовательность. Это машинно-проверенная иллюстрация 'энтропия как процесс', а НЕ доказательство сходимости к ln 2 (предел лишь комментируется).", "tags": ["entropy", "bell-state", "process", "rational"]},
+      {"name": "bell_entropy_orders_0_to_3", "analysis": "Капстоун файла: четыре точных рациональных значения энтропии Белла S(0)=0, S(1)=1/2, S(2)=5/8, S(3)=2/3 плюс положительность, собранные в одну конъюнкцию. Содержательно: незапутанное произведение даёт S=0, максимально запутанный белл даёт растущую к ln(2)≈0.693 последовательность. Это машинно-проверенная иллюстрация 'энтропия как процесс', а НЕ доказательство сходимости к ln 2 (предел лишь комментируется).", "tags": ["entropy", "bell-state", "process", "rational"]},
       {"name": "half_entropy_3", "analysis": "-(1/2)ln(1/2) на порядке 3 = 1/3, тогда как истинное значение (1/2)ln2≈0.3466. Один член ряда Тейлора ln вокруг x=1, вычисленный vm_compute. Несущий кирпич: всё bell_entropy = удвоение этого. Честно: ряд -x ln x = x Σ (1-x)^k/k классичен (Меркатор/Тейлор для ln(1-(1-x))), новизны в самой формуле нет.", "tags": ["taylor", "ln", "vm_compute"]}
     ],
     "classical_counterpart": "Классика: формула фон Неймана S=-Tr(ρ ln ρ), энтропия запутанности белловского состояния = ln 2, и разложение Меркатора ln(1+t)=Σ(-1)^{k+1}t^k/k (здесь t=-(1-x)). Здесь НИЧЕГО нового в физике/анализе: лишь конкретное усечение ряда над Q для одной матрицы 2x2 с λ=1/2, поданное под рубрикой 'энтропия = конечный процесс'.",
@@ -5829,7 +5829,7 @@
       {"name": "p_L1_gt_half", "kind": "Lemma", "role": "1/2 < p(L=1) (чётность преобладает)"},
       {"name": "p_L1_le_1", "kind": "Lemma", "role": "p(L=1) < 1"},
       {"name": "qpow_ratio_decreases", "kind": "Lemma", "role": "r^2 < r^1 (степени убывают при r<1 → S убывает с L)"},
-      {"name": "entanglement_green_summary", "kind": "Theorem", "role": "★ свод: r∈(0,1), p(L=1)=65/74, S(L=1)>0"}
+      {"name": "ratio_28_37_entropy_summary", "kind": "Theorem", "role": "★ свод: r∈(0,1), p(L=1)=65/74, S(L=1)>0"}
     ],
     "key_lemmas": [
       {"name": "S_L1", "analysis": "Единственное содержательное утверждение про энтропию: при p=65/74 двучленно-Паде-приближённая бинарная энтропия СУЩЕСТВУЕТ как рациональное число и положительна (доказано vm_compute). Экзистенциальная форма (exists S1, S1==... /\\ 0<S1) — слабая: она не сравнивает с истинной энтропией и не контролирует ошибку Паде. Честно: при p близком к 1 двучленное Паде ln может сильно врать, так что 'энтропия' здесь — лишь знак-положительная рациональная заглушка, а не приближение с гарантией.", "tags": ["entropy", "pade", "existential", "positive"]},
@@ -6819,10 +6819,10 @@
       {"name": "box_K2_above_threshold", "kind": "Lemma", "role": "(79#1296) > 1/20"},
       {"name": "walk_P3_above_threshold", "kind": "Lemma", "role": "(5#16) > 1/20 (случайное блуждание P(3))"},
       {"name": "spacing_K5_above_threshold", "kind": "Lemma", "role": "(101#560) > 1/20 (спектральный зазор K=5, ~18%)"},
-      {"name": "finite_size_matters", "kind": "Theorem", "role": "★ сводка: все пять поправок превышают порог"}
+      {"name": "five_threshold_checks", "kind": "Theorem", "role": "★ сводка: все пять поправок превышают порог"}
     ],
     "key_lemmas": [
-      {"name": "finite_size_matters", "analysis": "Капстоун-конъюнкция: собирает пять разнородных проверок (Изинг N=3/N=5, ящик, блуждание, спектр) в одно утверждение «конечно-размерные эффекты значимы (>5%)». Это мотивирующий аргумент в пользу уточнения, а не теорема: каждая величина — заранее посчитанное число, проверяемое lia/vm_compute против фиксированного порога 1/20. Ценность чисто экспозиционная — обоснование необходимости FSS-семейства файлов.", "tags": ["finite-size", "threshold", "motivation", "synthesis-of-instances"]},
+      {"name": "five_threshold_checks", "analysis": "Капстоун-конъюнкция: собирает пять разнородных проверок (Изинг N=3/N=5, ящик, блуждание, спектр) в одно утверждение «конечно-размерные эффекты значимы (>5%)». Это мотивирующий аргумент в пользу уточнения, а не теорема: каждая величина — заранее посчитанное число, проверяемое lia/vm_compute против фиксированного порога 1/20. Ценность чисто экспозиционная — обоснование необходимости FSS-семейства файлов.", "tags": ["finite-size", "threshold", "motivation", "synthesis-of-instances"]},
       {"name": "ising_N3_above_threshold", "analysis": "Наиболее наглядная: при N=3 изинговская поправка 21952/50653≈43% — на порядок выше 5%-порога, т.е. малые системы далеки от предела. Значение 21952/50653 совпадает с r^3 из FiniteSizeMagnetization (r=28/37), что связывает файлы. Доказательство — целочисленное неравенство, демонстрирующее Element-разрешимость порогового теста.", "tags": ["ising", "threshold", "decidable-check"]}
     ],
     "classical_counterpart": "Утверждение «конечно-размерные поправки велики при малых N и должны учитываться» — общее место теории конечно-размерного скейлинга (Fisher–Barber). Здесь нет нового результата: пять конкретных магнитуд проверены на превышение произвольно выбранного 5%-порога целочисленной/рациональной арифметикой.",
@@ -23686,11 +23686,11 @@
       {"name": "dim2_one_plane", "kind": "Lemma", "role": "planes_from_sides 2 = 1 (комплексные числа)"},
       {"name": "dim3_three_planes", "kind": "Lemma", "role": "★ planes_from_sides 3 = 3 (три мнимые единицы H)"},
       {"name": "dim4_six_planes", "kind": "Lemma", "role": "planes_from_sides 4 = 6"},
-      {"name": "quaternion_from_distinction_synthesis", "kind": "Theorem", "role": "★ planes 3=3 + i^2=j^2=k^2=-1 (диагональ 00) в одной теореме"}
+      {"name": "quat_squares_00_and_planes_3", "kind": "Theorem", "role": "★ planes 3=3 + i^2=j^2=k^2=-1 (диагональ 00) в одной теореме"}
     ],
     "key_lemmas": [
       {"name": "dim3_three_planes", "analysis": "Единственная 'распределительная' идея файла: число мнимых единиц кватернионов (3) отождествлено с planes_from_sides 3 = C(3,2) = 3 — числом 2-плоскостей среди 3 осей; 2 оси -> 1 плоскость -> комплексные числа, 3 -> 3 -> H, 4 -> 6. В ToS-обрамлении это 'i = связь в плоскости', три плоскости из тернарного различения. Честно: формула C(n,2) тривиальна и НЕ объясняет, почему алгебра замыкается именно на 4-мерной H (а не, скажем, обрывается до октонионов при n=4, где 6 != 7); связь 'число плоскостей = число мнимых единиц' выполняется лишь при n=3 и носит мнемонический характер.", "tags": ["distinction", "planes", "quaternion", "mnemonic", "framing"]},
-      {"name": "quaternion_from_distinction_synthesis", "analysis": "Итоговая теорема: planes_from_sides 3 = 3 вместе с i^2=j^2=k^2=-1 (записи 00). Соотношения Гамильтона — стандарт; проверка идёт ТОЧЕЧНО (одна диагональная запись на единицу), что устанавливает соотношения лишь на проверенных координатах, а не как полное равенство матриц. Это экспозиция кватернионного умножения над Q с тонким ToS-ярлыком, а не вывод алгебры из различения.", "tags": ["hamilton-relations", "spot-check", "synthesis", "exposition"]}
+      {"name": "quat_squares_00_and_planes_3", "analysis": "Итоговая теорема: planes_from_sides 3 = 3 вместе с i^2=j^2=k^2=-1 (записи 00). Соотношения Гамильтона — стандарт; проверка идёт ТОЧЕЧНО (одна диагональная запись на единицу), что устанавливает соотношения лишь на проверенных координатах, а не как полное равенство матриц. Это экспозиция кватернионного умножения над Q с тонким ToS-ярлыком, а не вывод алгебры из различения.", "tags": ["hamilton-relations", "spot-check", "synthesis", "exposition"]}
     ],
     "classical_counterpart": "Hamilton's quaternions and their left-regular 4x4 real (here rational) matrix representation, with i^2=j^2=k^2=ijk=-1 — entirely classical (Hamilton 1843). The 'from distinction' framing maps the three imaginary units to C(3,2)=3 rotation planes; NEW is only that mnemonic ontological label, plus the choice to verify the relations entry-by-entry over Q rather than as full matrix identities. The relations themselves are standard and only spot-checked.",
     "uniqueness": {
@@ -25388,11 +25388,11 @@
       {"name": "diag_2m1_tr_3", "kind": "Lemma", "role": "tr(diag_2m1^3) == 7 (снова различие на K=3)"},
       {"name": "process_strictly_finer", "kind": "Theorem", "role": "★ равный λ_max=2, но процессы различны на K=1 — {h_K} строго тоньше h_top"},
       {"name": "three_sft_classification", "kind": "Theorem", "role": "golden/full/even имеют разные tr(M^1) (1/2/0) + Ньютон + строгая тонкость"},
-      {"name": "grand_classification_synthesis", "kind": "Theorem", "role": "★ гранд-синтез: 3x3 even tr4==18 ∧ строгая тонкость ∧ Ньютон для full"}
+      {"name": "no_repeat_tr_4_and_full_det", "kind": "Theorem", "role": "★ гранд-синтез: 3x3 even tr4==18 ∧ строгая тонкость ∧ Ньютон для full"}
     ],
     "key_lemmas": [
       {"name": "process_strictly_finer", "analysis": "Содержательный гвоздь триптиха: diag(2,1) и diag(2,-1) имеют ОДИНАКОВЫЙ спектральный радиус 2, значит равную топологическую энтропию h_top=ln2, но различную последовательность следов — различимы уже на первом шаге (3 vs 1). Это честно показывает, что h_top (одно число) теряет информацию, которую несёт весь набор {tr(M^K)}. Оговорка: пример с λ_2 ∈ {1,-1} и diag-матрицами тривиален (следы = 2^K ± 1^K), и 'строго тоньше' доказано как СУЩЕСТВОВАНИЕ одной различающей пары, а не как теорема о полном инварианте сопряжённости.", "tags": ["strictly-finer", "entropy-process", "h_top", "spectral"]},
-      {"name": "grand_classification_synthesis", "analysis": "Капстоун-конъюнкция, собирающая три факта триптиха: точный 3x3-след even (18), строгая тонкость процесса над h_top, тождество Ньютона для full. Чистая агрегация уже доказанного из SFTClassification/SFTEntropyGeneral — ценность в формулировке тезиса 'в стандартной теории h_top даёт ОДНО число, в процессной — полный спектр', а не в новом вычислении.", "tags": ["synthesis", "capstone", "aggregation"]}
+      {"name": "no_repeat_tr_4_and_full_det", "analysis": "Капстоун-конъюнкция, собирающая три факта триптиха: точный 3x3-след even (18), строгая тонкость процесса над h_top, тождество Ньютона для full. Чистая агрегация уже доказанного из SFTClassification/SFTEntropyGeneral — ценность в формулировке тезиса 'в стандартной теории h_top даёт ОДНО число, в процессной — полный спектр', а не в новом вычислении.", "tags": ["synthesis", "capstone", "aggregation"]}
     ],
     "classical_counterpart": "Топологическая энтропия SFT h_top=ln(спектральный радиус) (Adler-Konheim-McAndrew, Lind-Marcus) — известно, что это НЕ полный инвариант сопряжённости (классически уточняется дзета-функцией / Bowen-Franks / полным спектром). НОВОЕ: лишь явная Q-формализация 'спектральный радиус склеивает то, что последовательность следов различает', на тривиальном diag-примере; матем. факт известен.",
     "uniqueness": {
@@ -25516,7 +25516,7 @@
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "stdlib.SharkovskiiCovering (f_pl)"],
     "err": {
       "elements": "точки периодических орбит (рациональные: 2/3, 1/3, 0, 2/9, 1/9, 1/5); конкретная кусочно-линейная карта f_pl над Q.",
-      "roles": "iterate_Q n = n-кратная композиция (роль-итератор/L5-шаг); covering_chain_length m = длина цепи накрытий орбиты периода m.",
+      "roles": "iterate_Q n = n-кратная композиция (роль-итератор/L5-шаг); covering_chain_length_id m = длина цепи накрытий орбиты периода m.",
       "rules": "f^n(x) == x проверяется vm_compute (рациональная орбита замыкается за n шагов); iterate_S/shift — алгебраические тождества итерации.",
       "p4": "каждая орбита — КОНЕЧНЫЙ объект (n рациональных точек, n явно мало): период проверяется точным конечным вычислением. Это Element-сторона; общая теорема Шарковского (бесконечная сила period-3) НЕ формализована — лишь её конечные свидетели."
     },
@@ -25531,9 +25531,9 @@
       {"name": "iterate4_period4", "kind": "Lemma", "role": "f_pl^4(2/9) == 2/9 (период-4)"},
       {"name": "iterate5_period5", "kind": "Lemma", "role": "f_pl^5(1/9) == 1/9 (период-5)"},
       {"name": "iterate6_period6", "kind": "Lemma", "role": "f_pl^6(1/5) == 1/5 (период-6)"},
-      {"name": "covering_chain_length", "kind": "Definition", "role": "длина цепи накрытий орбиты периода m = m (тривиально)"},
-      {"name": "chain_length_period3", "kind": "Lemma", "role": "covering_chain_length 3 = 3 (reflexivity)"},
-      {"name": "chain_length_period5", "kind": "Lemma", "role": "covering_chain_length 5 = 5 (reflexivity)"},
+      {"name": "covering_chain_length_id", "kind": "Definition", "role": "длина цепи накрытий орбиты периода m = m (тривиально)"},
+      {"name": "chain_length_id_3", "kind": "Lemma", "role": "covering_chain_length_id 3 = 3 (reflexivity)"},
+      {"name": "chain_length_id_5", "kind": "Lemma", "role": "covering_chain_length_id 5 = 5 (reflexivity)"},
       {"name": "iterate_shift", "kind": "Lemma", "role": "f^(S n)(x) = f^n(f x) (разворот внутрь, индукция по n)"},
       {"name": "composition_periods_1_to_6", "kind": "Theorem", "role": "★ конъюнкция: f_pl имеет точку каждого периода 1..6"}
     ],
@@ -25580,7 +25580,7 @@
       {"name": "orbit4_d", "kind": "Lemma", "role": "период-4: f_pl 8/9 == 2/9 (замыкание)"},
       {"name": "orbit4_period", "kind": "Lemma", "role": "f4_pl 2/9 == 2/9 (период-4 через композицию, = fp4_verify)"},
       {"name": "orbit5_a", "kind": "Lemma", "role": "период-5 частично: f_pl 1/9 == 11/18"},
-      {"name": "orbit_in_unit", "kind": "Lemma", "role": "граничная проверка: f_pl 0 и f_pl 1 лежат в [0,1]"},
+      {"name": "f_pl_values_at_0_and_1", "kind": "Lemma", "role": "граничная проверка: f_pl 0 и f_pl 1 лежат в [0,1]"},
       {"name": "sharkovskii_concrete_witness", "kind": "Theorem", "role": "★ конъюнкция периодов 1,2,3,4 через fp/fp2/fp3/fp4_verify"}
     ],
     "key_lemmas": [
@@ -26305,14 +26305,14 @@
       {"name": "secular_det", "kind": "Definition", "role": "секулярный определитель 2×2: (F_11-ES_11)(F_22-ES_22)-(F_12-ES_12)²"},
       {"name": "secular_at_0_neg", "kind": "Lemma", "role": "secular_det(0)<0"},
       {"name": "secular_at_m1_pos", "kind": "Lemma", "role": "secular_det(-1)>0 (смена знака)"},
-      {"name": "eigenvalue_exists_in_interval", "kind": "Lemma", "role": "★ знаки на концах противоположны ⟹ корень в (-1,0)"},
-      {"name": "two_basis_improves", "kind": "Lemma", "role": "secular_det(E_1basis)<0: 2-базисный корень глубже 1-базисной энергии"},
+      {"name": "secular_det_opposite_signs", "kind": "Lemma", "role": "★ знаки на концах противоположны ⟹ корень в (-1,0)"},
+      {"name": "secular_det_neg_at_E_1basis", "kind": "Lemma", "role": "secular_det(E_1basis)<0: 2-базисный корень глубже 1-базисной энергии"},
       {"name": "energy_consistency", "kind": "Lemma", "role": "E_1basis_M3 == energy_1basis из SlaterMatrix (согласованность)"},
-      {"name": "variational_principle_concrete", "kind": "Lemma", "role": "конкретный вариационный факт: E>-1/2"},
+      {"name": "E_1basis_gt_minus_half", "kind": "Lemma", "role": "конкретный вариационный факт: E>-1/2"},
       {"name": "energy_in_range", "kind": "Lemma", "role": "★ -1/2<E<0: правильное качественное поведение"}
     ],
     "key_lemmas": [
-      {"name": "eigenvalue_exists_in_interval", "analysis": "Дискретная теорема о промежуточном значении для секулярного определителя: secular_det(-1)>0 и secular_det(0)<0, значит между ними определитель обнуляется — собственное значение существует в (-1,0). Существование доказывается ДВУМЯ знаковыми вычислениями (vm_compute), но сам корень (иррациональный над Q в общем случае) НЕ извлекается — это role-limit. Аккуратная финитная замена непрерывной диагонализации.", "tags": ["secular", "sign-change", "eigenvalue", "IVT-discrete"]},
+      {"name": "secular_det_opposite_signs", "analysis": "Дискретная теорема о промежуточном значении для секулярного определителя: secular_det(-1)>0 и secular_det(0)<0, значит между ними определитель обнуляется — собственное значение существует в (-1,0). Существование доказывается ДВУМЯ знаковыми вычислениями (vm_compute), но сам корень (иррациональный над Q в общем случае) НЕ извлекается — это role-limit. Аккуратная финитная замена непрерывной диагонализации.", "tags": ["secular", "sign-change", "eigenvalue", "IVT-discrete"]},
       {"name": "energy_in_range", "analysis": "Капстоун-проверка качества модели: вычисленная решёточная энергия лежит в физически верном коридоре -1/2<E<0 (связано, но выше точного -1/2 хартри водорода — как и положено вариационной оценке с грубым базисом M=3). Честно: это НЕ предсказание -0.5 Ha, а лишь правильный знак и грубая граница; конкретное число зависит от M и Падэ-суррогата.", "tags": ["variational", "range", "qualitative"]}
     ],
     "classical_counterpart": "Метод Рэлея-Ритца / Рутаана (обобщённая задача F·c=E·S·c) и вариационный принцип для атома водорода — стандарт квантовой химии; точная энергия E=-1/2 Ha. Здесь НЕ воспроизводится -1/2: при ζ=1, M=3 получается лишь качественно верный коридор -1/2<E<0, а корень секулярного уравнения только свидетельствуется сменой знака, не вычисляется.",
@@ -29493,14 +29493,14 @@
     "path": "src/stdlib/TransferAlgebra.v",
     "cluster": "stdlib",
     "title": "Spectral-gap detection without eigenvalues: trace-of-square Cauchy-Schwarz test on N-by-N matrices over Q",
-    "topic": "Defines positivity/symmetry/inequality predicates on MatN and a has_gap test tr(M^2)*N > tr(M)^2 (Cauchy-Schwarz for eigenvalue sums) that detects a spectral gap WITHOUT computing eigenvalues; verifies it on all_ones_3 (gap), golden_N (gap) and the identity (no gap).",
-    "role": "Applied linear-algebra helper in stdlib root; imports stdlib.MatN (provides MatN, traceN, matN_mul, matN_id, golden_N, all_ones_3). Companion to the transfer-matrix / mass-gap thread (gauge/, TransferAsOperator). Reusable has_gap predicate but no downstream importer seen.",
+    "topic": "Defines positivity/symmetry/inequality predicates on MatN and a trace_sq_test test tr(M^2)*N > tr(M)^2 (Cauchy-Schwarz for eigenvalue sums) that detects a spectral gap WITHOUT computing eigenvalues; verifies it on all_ones_3 (gap), golden_N (gap) and the identity (no gap).",
+    "role": "Applied linear-algebra helper in stdlib root; imports stdlib.MatN (provides MatN, traceN, matN_mul, matN_id, golden_N, all_ones_3). Companion to the transfer-matrix / mass-gap thread (gauge/, TransferAsOperator). Reusable trace_sq_test predicate but no downstream importer seen.",
     "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List", "Stdlib: Lqa", "ToS: stdlib.MatN"],
     "err": {
       "elements": "конкретные матрицы (golden_N, all_ones_3, matN_id 2), их следы traceN и след квадрата traceN(M*M) над Q.",
-      "roles": "is_positive/is_symmetric/is_unequal — структурные роли-предикаты; has_gap — детектор спектральной щели (роль-критерий без диагонализации); traceN — наблюдаемая.",
-      "rules": "положительность+симметрия дают tr>0; has_gap := tr(M^2)*N > tr(M)^2 (неравенство Коши–Буняковского для сумм собственных значений: строгое <=> не все равны).",
+      "roles": "is_positive/is_symmetric/is_unequal — структурные роли-предикаты; trace_sq_test — детектор спектральной щели (роль-критерий без диагонализации); traceN — наблюдаемая.",
+      "rules": "положительность+симметрия дают tr>0; trace_sq_test := tr(M^2)*N > tr(M)^2 (неравенство Коши–Буняковского для сумм собственных значений: строгое <=> не все равны).",
       "p4": "щель детектируется БЕЗ вычисления собственных значений — через следы (конечные рациональные суммы, vm_compute). Element-сторона: критерий разрешим на конкретных матрицах; общий спектр (иррациональные собств. значения, напр. phi у golden_N) НЕ вычисляется — обходится трейс-инвариантом."
     },
     "lemmas": [
@@ -29517,7 +29517,7 @@
       {"name": "trace3_def", "kind": "Lemma", "role": "traceN 3 M == M00+M11+M22"},
       {"name": "positive_trace_2", "kind": "Lemma", "role": "положительная 2x2 => tr>0"},
       {"name": "positive_trace_3", "kind": "Lemma", "role": "положительная 3x3 => tr>0"},
-      {"name": "has_gap", "kind": "Definition", "role": "★ детектор щели: tr(M^2)*N > tr(M)^2 (Коши–Буняковский)"},
+      {"name": "trace_sq_test", "kind": "Definition", "role": "★ детектор щели: tr(M^2)*N > tr(M)^2 (Коши–Буняковский)"},
       {"name": "ones3_trace_sq", "kind": "Lemma", "role": "traceN 3 (ones3^2)==9"},
       {"name": "ones3_has_gap", "kind": "Lemma", "role": "all_ones_3 имеет щель (27*3=81>9)"},
       {"name": "golden_trace_sq", "kind": "Lemma", "role": "traceN 2 (golden_N^2)==3"},
@@ -29527,15 +29527,15 @@
       {"name": "transfer_algebra_synthesis", "kind": "Theorem", "role": "капстоун: положит.tr>0 + golden щель + I без щели + ones3 щель"}
     ],
     "key_lemmas": [
-      {"name": "has_gap", "analysis": "Содержательное ядро файла: спектральная щель (не все собственные значения равны) детектируется неравенством tr(M^2)*N > (tr M)^2. Это в точности Коши–Буняковский / разброс собственных значений: tr(M^2)/N - (tr M/N)^2 = дисперсия спектра >= 0, строгая <=> спектр не вырожден. Ключевая выгода — щель устанавливается БЕЗ диагонализации, через рациональные следы; это обходит иррациональные собственные значения (напр. phi у golden_N) — Element-сторона трейс-инварианта против role-limit-стороны самих собств. значений.", "tags": ["spectral-gap", "cauchy-schwarz", "trace", "no-eigenvalues"]},
-      {"name": "golden_has_gap", "analysis": "Показательный инстанс: матрица golden_N (companion-форма с собственными значениями phi и -1/phi, оба иррациональны) тем не менее имеет МАШИННО-проверяемую щель через целочисленные следы tr=1, tr(M^2)=3, 3*2>1^2. Демонстрирует именно то, ради чего has_gap введён: качественный спектральный факт без выхода в иррациональности. golden_N связывает файл с золотым/фибоначчиевым role-limit-веном репо.", "tags": ["golden", "irrational-eigenvalues", "gap", "instance"]}
+      {"name": "trace_sq_test", "analysis": "Содержательное ядро файла: спектральная щель (не все собственные значения равны) детектируется неравенством tr(M^2)*N > (tr M)^2. Это в точности Коши–Буняковский / разброс собственных значений: tr(M^2)/N - (tr M/N)^2 = дисперсия спектра >= 0, строгая <=> спектр не вырожден. Ключевая выгода — щель устанавливается БЕЗ диагонализации, через рациональные следы; это обходит иррациональные собственные значения (напр. phi у golden_N) — Element-сторона трейс-инварианта против role-limit-стороны самих собств. значений.", "tags": ["spectral-gap", "cauchy-schwarz", "trace", "no-eigenvalues"]},
+      {"name": "golden_has_gap", "analysis": "Показательный инстанс: матрица golden_N (companion-форма с собственными значениями phi и -1/phi, оба иррациональны) тем не менее имеет МАШИННО-проверяемую щель через целочисленные следы tr=1, tr(M^2)=3, 3*2>1^2. Демонстрирует именно то, ради чего trace_sq_test введён: качественный спектральный факт без выхода в иррациональности. golden_N связывает файл с золотым/фибоначчиевым role-limit-веном репо.", "tags": ["golden", "irrational-eigenvalues", "gap", "instance"]}
     ],
     "classical_counterpart": "Cauchy-Schwarz / power-sum (Newton) inequality for eigenvalues: sum(lambda_i^2)*N >= (sum lambda_i)^2 with equality iff all eigenvalues equal; equivalently spectral variance >= 0. Классика. НОВОГО результата нет; формализована стандартная неравенство-детекция щели над Q на трёх конкретных матрицах. 'Без собственных значений' — известный приём (следы вместо диагонализации), здесь аккуратно реализован.",
     "uniqueness": {
       "score": 2,
       "level": "methods",
       "claim": "Спектральная щель N-матрицы детектируется рациональным трейс-инвариантом tr(M^2)*N>tr(M)^2 без вычисления (возможно иррациональных) собственных значений — Element-сторона трейса против role-limit-стороны спектра.",
-      "caveat": "Сам критерий = классический Коши–Буняковский/Ньютон для спектра (равенство <=> все собств. значения равны); никакой новой теоремы. Проверено лишь на 3 матрицах 2x2/3x3; общая теорема has_gap <-> неравные собств. значения НЕ доказана (только определение + инстансы). 'Mass gap'-обрамление: щель здесь чисто линейно-алгебраическая, не физическая."
+      "caveat": "Сам критерий = классический Коши–Буняковский/Ньютон для спектра (равенство <=> все собств. значения равны); никакой новой теоремы. Проверено лишь на 3 матрицах 2x2/3x3; общая теорема trace_sq_test <-> неравные собств. значения НЕ доказана (только определение + инстансы). 'Mass gap'-обрамление: щель здесь чисто линейно-алгебраическая, не физическая."
     },
     "tags": ["linalg", "spectral-gap", "cauchy-schwarz", "trace", "no-eigenvalues", "golden", "methods"]
   },
@@ -30313,7 +30313,7 @@
       {"name": "uniform_growth_2_3", "kind": "Lemma", "role": "★ равномерное ожидание растёт 2→3 (1 < 4/3)"},
       {"name": "uniform_growth_3_4", "kind": "Lemma", "role": "равномерное растёт 3→4 (4/3 < 3/2)"},
       {"name": "uniform_growth_4_5", "kind": "Lemma", "role": "равномерное растёт 4→5 (3/2 < 8/5)"},
-      {"name": "uncertainty_bounds_synthesis", "kind": "Theorem", "role": "★ свод: 4 равномерных значения + 2 локализованных нуля + один шаг роста"}
+      {"name": "tridiag_expectation_table", "kind": "Theorem", "role": "★ свод: 4 равномерных значения + 2 локализованных нуля + один шаг роста"}
     ],
     "key_lemmas": [
       {"name": "uniform_growth_2_3", "analysis": "Несущий структурный факт: для равномерного состояния среднее соседской матрицы растёт с длиной цепи (1 < 4/3 < 3/2 < 8/5, доказано как четыре отдельных шага change+lia). Это конкретная решёточная тенденция — делокализованное (зонное) состояние накапливает больше соседских вкладов с ростом K, тогда как локализованные дают 0. Element-табуляция конечных значений, НЕ предел при K→∞.", "tags": ["tight-binding", "adjacency", "growth", "concrete"]},

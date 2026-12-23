@@ -58,4 +58,4 @@ Lemma synthesis_atoms_differ :
 Proof. exact H_He_potential_differ. Qed.
 
 Lemma synthesis_gap_vanishes : atomic_gap 1 10 < 1#100.
-Proof. exact gap_vanishes_n10. Qed.
+Proof. exact atomic_gap_1_10_lt_hundredth. Qed.
