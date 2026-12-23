@@ -1,10 +1,10 @@
 (** * CorrelationProof.v — OS1 (Analyticity) + OS2 (Regularity)
-    Elements: full_correlation, correlation_ratio, os1_analytic, os2_regular
+    Elements: full_correlation, correlation_ratio, os1_analytic_proved, os2_regular_at_1, os2_regular_at_2
     Roles:    proves correlations are ratios of positive terms (OS1)
               and bounded by 1 (OS2)
     Rules:    full proof terms from transfer matrix eigenvalues
     Status:   complete
-    STATUS: ~35 Qed, 0 Admitted, 0 axioms
+    STATUS: 24 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
