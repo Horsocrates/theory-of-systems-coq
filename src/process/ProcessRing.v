@@ -232,7 +232,7 @@ Qed.
 
 (** Under P4: a polynomial is read as the process of its truncations *)
 (** Same statement as poly_process_cauchy; the ring Q[x] is not defined here *)
-Theorem polynomial_ring_is_process : forall coeffs x,
+Theorem poly_truncation_values_cauchy : forall coeffs x,
   is_Cauchy (poly_process coeffs x).
 Proof. exact poly_process_cauchy. Qed.
 
@@ -299,7 +299,7 @@ Proof.
 Qed.
 
 (** The count at level n is at most the number of generators *)
-Lemma ideal_dimension_bounded : forall gens n,
+Lemma generator_count_le_length : forall gens n,
   (generator_count_at_level gens n <= length gens)%nat.
 Proof.
   intros gens n. unfold generator_count_at_level.
@@ -307,7 +307,7 @@ Proof.
 Qed.
 
 (** From some level on all generators are counted; no span or ideal is built *)
-Theorem ideal_is_process : forall gens,
+Theorem generator_count_eventually_all : forall gens,
   exists N, forall n, (N <= n)%nat ->
     generator_count_at_level gens n = length gens.
 Proof.
@@ -318,7 +318,7 @@ Proof.
                  generator_count_at_level gens n)%nat).
   { clear HN. induction Hn; [lia |].
     assert (H := generator_count_increasing gens m). lia. }
-  assert (Hub := ideal_dimension_bounded gens n).
+  assert (Hub := generator_count_le_length gens n).
   lia.
 Qed.
 
@@ -330,6 +330,6 @@ Check poly_eval. Check eval_add. Check eval_scale.
 Check poly_at_level. Check poly_level_increasing.
 Check poly_add_at_level. Check poly_scale_at_level.
 Check poly_process. Check poly_process_cauchy.
-Check polynomial_ring_is_process.
+Check poly_truncation_values_cauchy.
 Check generator_count_at_level. Check generator_count_increasing.
-Check generators_eventually_all. Check ideal_is_process.
+Check generators_eventually_all. Check generator_count_eventually_all.

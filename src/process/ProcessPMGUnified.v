@@ -66,7 +66,7 @@ Inductive PMG_Failure :=
 (** 2. Cauchy: |R(m) - R(n)| ≤ C·r^min(m,n) *)
 (** 3. Monotone decreasing: R(S n) ≤ R(n) *)
 
-Theorem pmg_universality :
+Theorem every_const_process_cauchy :
   (* Proved here only: every constant process is Cauchy *)
   (* The record itself is applied to the domains below: *)
   (* Markov: markov_success_example *)
@@ -77,7 +77,7 @@ Theorem pmg_universality :
 Proof. intros. apply const_is_Cauchy. Qed.
 
 (** The PMG is a process-level criterion, independent of domain *)
-Lemma pmg_domain_independent : forall R,
+Lemma pmg_implies_positive_terms : forall R,
   has_process_mass_gap R ->
   (* PMG only depends on the sequence R, not its physical origin *)
   forall n, 0 < R n.
@@ -181,7 +181,7 @@ Qed.
 (* ================================================================== *)
 
 Check PMG_Domain. Check PMG_Failure.
-Check pmg_universality. Check pmg_domain_independent.
+Check every_const_process_cauchy. Check pmg_implies_positive_terms.
 Check markov_success_example. Check quantum_success_example.
 Check schrodinger_success_example. Check pmg_positive_all. Check pmg_implies_convergent.
 Check markov_failure_example. Check schrodinger_failure_example.

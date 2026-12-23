@@ -125,7 +125,7 @@ Proof.
   unfold sm_quarks, sm_leptons, n_tastes. simpl. reflexivity.
 Qed.
 
-Theorem phase_35_complete :
+Theorem pow_2_4_is_16_and_3_times_4_is_12 :
   (* 3+1D doubling: 16 species per naive fermion *)
   (* The Nielsen-Ninomiya obstruction is not part of this statement *)
   (* Nor are the Wilson, staggered and domain wall constructions *)

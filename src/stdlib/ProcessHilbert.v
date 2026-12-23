@@ -99,26 +99,26 @@ Lemma embed_preserves_norm : forall psi,
   norm_sq (embed psi) == norm_sq psi.
 Proof. intros. unfold norm_sq. apply embed_preserves_inner. Qed.
 
-(** ---- Qutrit states; ghz_3 is (1,0,1), not the three-qubit GHZ state ---- *)
+(** ---- Qutrit states; qutrit_0_plus_2 is (1,0,1), not the three-qubit GHZ state ---- *)
 
 Definition ket_0_3 : PState := [1; 0; 0].
 Definition ket_1_3 : PState := [0; 1; 0].
 Definition ket_2_3 : PState := [0; 0; 1].
-Definition ghz_3 : PState := [1; 0; 1].
+Definition qutrit_0_plus_2 : PState := [1; 0; 1].
 
 Lemma qutrit_orthogonal : inner ket_0_3 ket_1_3 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma ghz_norm : norm_sq ghz_3 == 2.
+Lemma ghz_norm : norm_sq qutrit_0_plus_2 == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma ghz_born_0 : born_prob ket_0_3 ghz_3 == (1#2).
+Lemma ghz_born_0 : born_prob ket_0_3 qutrit_0_plus_2 == (1#2).
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma ghz_born_1 : born_prob ket_1_3 ghz_3 == 0.
+Lemma ghz_born_1 : born_prob ket_1_3 qutrit_0_plus_2 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma ghz_born_2 : born_prob ket_2_3 ghz_3 == (1#2).
+Lemma ghz_born_2 : born_prob ket_2_3 qutrit_0_plus_2 == (1#2).
 Proof. vm_compute. reflexivity. Qed.
 
 (** Synthesis *)
@@ -126,7 +126,7 @@ Theorem process_hilbert_synthesis :
   inner ket_0 ket_1 == 0 /\
   born_prob ket_0 ket_plus + born_prob ket_1 ket_plus == 1 /\
   (forall psi phi, inner (embed psi) (embed phi) == inner psi phi) /\
-  norm_sq ghz_3 == 2.
+  norm_sq qutrit_0_plus_2 == 2.
 Proof.
   split. exact inner_01.
   split. exact born_total.

@@ -105,7 +105,7 @@ Qed.
 (*  VALUE AT ORIGIN: pade22(0) = 1 (repeats pade_at_0)                *)
 (* ================================================================== *)
 
-Lemma pade_symmetry : pade22 0 == 1.
+Lemma pade_at_origin : pade22 0 == 1.
 Proof. exact pade_at_0. Qed.
 
 (* ================================================================== *)

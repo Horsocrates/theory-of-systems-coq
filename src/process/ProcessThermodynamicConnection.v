@@ -87,14 +87,14 @@ Qed.
 (** Peierls argument (local cost bounds global gap): not proved here *)
 (** The statement below repeats wall_costs_positive; volume does not enter *)
 
-Theorem gap_survives_infinite_volume :
+Theorem wall_costs_positive_repeat :
   0 < domain_wall_cost 2 /\
   0 < domain_wall_cost 4 /\
   0 < domain_wall_cost 8.
 Proof. exact wall_costs_positive. Qed.
 
 (** The number 1 - 1/4 = 3/4; n does not occur in the equality *)
-Theorem peierls_gap_is_uniform :
+Theorem one_minus_quarter_is_3_4 :
   forall n, (2 <= n)%nat ->
   1 - quarter_power 1 == 3 # 4.
 Proof. exact peierls_gap_uniform. Qed.
@@ -112,7 +112,7 @@ Proof. exact peierls_gap_uniform. Qed.
 (** Its positivity in infinite volume is not proved here: horizon *)
 (** Nor is the confinement of quarks stated *)
 
-Theorem confinement_is_real :
+Theorem wall_costs_positive_zero_at_0 :
   (* Wall cost > 0 at beta=2,4,8 *)
   (* The gap, sigma and confinement are not part of the statement *)
   0 < domain_wall_cost 2 /\

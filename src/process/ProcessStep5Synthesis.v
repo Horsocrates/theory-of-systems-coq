@@ -38,7 +38,7 @@ From ToS Require Import process.ProcessMassHierarchy.
 (* ================================================================== *)
 
 (** Phase 24: the statement repeats the count n_propagating = 2 *)
-Theorem phase24_higgs :
+Theorem phase24_n_propagating_is_2 :
   (* Role differentiation and symmetry breaking are not stated here *)
   (* Nor are the masses of W, Z and the photon: horizon *)
   n_propagating = 2%nat.  (* reuse a concrete fact *)
@@ -103,7 +103,7 @@ Proof.
   split; [reflexivity | apply yukawa_tau]]].
 Qed.
 
-Theorem not_derived_after_step5 :
+Theorem quark_mass_ratio_5_is_243 :
   (* The fifth mass ratio; the statement lists nothing underived *)
   quark_mass_ratio 5%nat == 243.
 Proof. apply mass_ratio_5. Qed.
@@ -112,7 +112,7 @@ Proof. apply mass_ratio_5. Qed.
 (*  Part III: The Ceiling  (~5 lemmas)                                *)
 (* ================================================================== *)
 
-Theorem derive_ceiling :
+Theorem qpow_exponents_add_step5 :
   (* Exponents add under Qpow; no ceiling is stated *)
   forall r n m, Qpow r (n + m) == Qpow r n * Qpow r m.
 Proof. exact qpow_additive. Qed.

@@ -104,7 +104,7 @@ Proof.
 Qed.
 
 (** The two Bessel ratios once more; accuracy is not stated *)
-Theorem step11_accuracy :
+Theorem step11_bessel_ratio_values :
   (* Bessel ratios at two beta values *)
   I1_partial 1 1 / I0_partial 1 1 == 9 # 20 /\
   I1_partial 2 2 / I0_partial 2 2 == 19 # 27.
@@ -124,7 +124,7 @@ Proof.
 Qed.
 
 (** Two correlation lengths and the position of 3/13 *)
-Theorem step11_comparison :
+Theorem step11_xi_values_and_3_13_position :
   (* No value from the literature enters the statement *)
   corr_length 1 1 1 == 20 # 11 /\
   corr_length 2 2 1 == 27 # 8 /\
@@ -141,13 +141,13 @@ Qed.
 (* ================================================================== *)
 
 (** Same statement as confinement_2d_beta1 *)
-Theorem step11_phases :
+Theorem step11_sigma_2d_beta1_gt_0 :
   (* The 2D tension is positive at beta=1 *)
   0 < sigma_2d 1 1.
 Proof. exact sigma_2d_positive_1. Qed.
 
 (** One correlation length is positive *)
-Theorem step11_qed_count :
+Theorem step11_xi_beta1_gt_0 :
   (* Step 11: xi is positive at beta=1 *)
   0 < corr_length 1 1 1.
 Proof. exact xi_positive_beta1. Qed.

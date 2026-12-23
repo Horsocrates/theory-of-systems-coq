@@ -289,7 +289,7 @@ Proof.
 Qed.
 
 (** Phase 50.5 summary *)
-Theorem phase_50_5_complete :
+Theorem qeq_reflexive_phase_50_5 :
   (* The statement is q == q; the results are in other lemmas of the file: *)
   (* t0, t1 at M=1: t0_M1_beta_1, t1_M1_beta_1, t0_M1_beta_2, t1_M1_beta_2 *)
   (* the sign of t0 at beta=3: m1_extends_validity *)

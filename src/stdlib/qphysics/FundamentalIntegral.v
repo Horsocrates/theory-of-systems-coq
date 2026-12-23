@@ -68,7 +68,7 @@ Proof. vm_compute. reflexivity. Qed.
 
 (** Slater integrals always produce Q values (trivial by definition:
     qfact and qpow both return Q, and Q is closed under division) *)
-Lemma slater_vs_gaussian :
+Lemma slater_integral_is_fraction :
   forall n alpha, exists (p : Z) (q : positive),
     slater_integral n alpha == (p # q).
 Proof.

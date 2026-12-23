@@ -165,7 +165,7 @@ Qed.
 (* ================================================================== *)
 
 (** Three facts of earlier files *)
-Theorem step12_true_cleanup :
+Theorem step12_principles_defect_and_gap :
   (* The statement does not count replaced placeholders. Its parts: *)
   (* the four principles, the zero defect of the empty geometry, *)
   (* the mass-gap condition has_process_mass_gap for su2_gap_process 1 *)
@@ -205,7 +205,7 @@ Proof.
 Qed.
 
 (** Three earlier facts in one theorem *)
-Theorem project_stats_step12 :
+Theorem step12_principles_gap_and_empty_emergence :
   (* The principles, the gap condition, zero emergence for the empty geometry *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   has_process_mass_gap (su2_gap_process 1) /\

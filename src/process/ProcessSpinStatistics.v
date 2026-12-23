@@ -77,7 +77,7 @@ Lemma pauli_from_antisymmetry : forall sys i,
 Proof. intros. apply pauli_exclusion; assumption. Qed.
 
 (** Bosonic case: the statement has the form x == x, true for every rule *)
-Lemma no_pauli_for_bosons : forall sys i,
+Lemma bosonic_diagonal_reflexive : forall sys i,
   is_bosonic sys -> (i < err_nsites sys)%nat ->
   err_rule sys i i == err_rule sys i i.
 Proof. intros. reflexivity. Qed.
@@ -174,7 +174,7 @@ Qed.
 (*  Part IV: Summary                                                    *)
 (* ================================================================== *)
 
-Theorem spin_statistics_connection :
+Theorem symmetric_antisymmetric_rule_summary :
   (* Decomposition: rule = symmetric + antisymmetric *)
   (forall sys i j, err_rule sys i j ==
     rule_symmetric sys i j + rule_antisymmetric sys i j) /\

@@ -16,7 +16,7 @@ From ToS Require Import process.ProcessSpacetime.
 From ToS Require Import process.ProcessRegge.
 
 (** LorentzianSynthesis: two conditions on the empty lattice *)
-Theorem synth_spacetime :
+Theorem synth_empty_lattice_reversibility :
   space_reversible empty_stlattice /\ time_irreversible empty_stlattice.
 Proof.
   split; [exact bundle_space_reversible | exact bundle_time_irreversible].
@@ -40,7 +40,7 @@ Theorem synth_pathb_deficit : deficit_angle 6 == 0.
 Proof. exact bundle_deficit_flat. Qed.
 
 (** Three OS-type facts for simple models; lattice model: stdlib/GaugeOSClosure.v *)
-Theorem synth_os_complete :
+Theorem synth_os_simple_models_summary :
   os1_analyticity_proved /\ os2_regularity_proved /\ os3_covariance_proved.
 Proof.
   split; [|split].

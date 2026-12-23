@@ -31,7 +31,7 @@ Lemma weinberg_tree_level : sin2_weinberg r_physical == (3#13).
 Proof. apply weinberg_physical. Qed.
 
 (** Step 5: the plaquette value at beta = 2, M = 2 *)
-Lemma plaquette_accuracy_recall :
+Lemma plaquette_b2_M2_value_recall :
   plaquette 2 2 == (19#27).
 Proof. apply plaquette_b2_M2. Qed.
 

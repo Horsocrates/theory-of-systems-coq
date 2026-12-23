@@ -45,7 +45,7 @@ Proof. unfold f_pl. vm_compute. reflexivity. Qed.
 
 (** Three values of f: f(0)=1/2, f(1/2)=1, f(1)=0 *)
 (** That f maps [0,1] onto [0,1] is not proved here *)
-Lemma f_pl_invariant_check :
+Lemma f_pl_three_values :
   f_pl 0 == 1#2 /\ f_pl (1#2) == 1 /\ f_pl 1 == 0.
 Proof.
   split; [exact f_pl_0|].
@@ -66,7 +66,7 @@ Proof. unfold f3_pl, f2_pl, f_pl. vm_compute. reflexivity. Qed.
 
 (** Two boundary values and the fixed point 2/3: f(2/3) = 2/3 *)
 (** The covering principle itself (a fixed point from covering) is not proved here *)
-Theorem covering_implies_fp :
+Theorem f_pl_ends_and_fixed_point :
   f_pl 0 == 1#2 /\ f_pl 1 == 0 /\ f_pl (2#3) == 2#3.
 Proof.
   split; [exact f_pl_0|].

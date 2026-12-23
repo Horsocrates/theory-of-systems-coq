@@ -91,12 +91,12 @@ Proof.
 Qed.
 
 (** W9: axiom audit — the statement repeats the positive gap of W1 *)
-Theorem w9_resolved : 0 < spectral_gap 1 1 0.
+Theorem w9_spectral_gap_positive : 0 < spectral_gap 1 1 0.
   (* The audit itself is in ProcessAxiomAudit.v, not in this formula *)
 Proof. exact gap_verified. Qed.
 
 (** W10: circularity — the statement repeats the positive tension of W8 *)
-Theorem w10_resolved : 0 < string_tension 1 1.
+Theorem w10_string_tension_positive : 0 < string_tension 1 1.
   (* Derivation chains are in ProcessChainVerified.v, not in this formula *)
 Proof. exact sigma_order_1_positive. Qed.
 

@@ -4791,7 +4791,7 @@
       {"name": "loop_decreasing_12", "kind": "Lemma", "role": "★ lc 2 < lc 1 при g=1/10 (2-петля < 1-петля)"},
       {"name": "loop_decreasing_23", "kind": "Lemma", "role": "lc 3 < lc 2 при g=1/10"},
       {"name": "derived_vs_loop_at_0", "kind": "Lemma", "role": "correction_level 0 1 == lc 0 (1/10) (мост к D1_DerivedFunctor)"},
-      {"name": "loop_bounded_by_coupling", "kind": "Lemma", "role": "lc 1 (1/10) <= 1/10 (1-петля ограничена связью)"},
+      {"name": "term_1_at_tenth_le_tenth", "kind": "Lemma", "role": "lc 1 (1/10) <= 1/10 (1-петля ограничена связью)"},
       {"name": "loop_expansion_framework", "kind": "Theorem", "role": "★ свод: R^0=1, R^1=1/10, R^2<R^1, R^3<R^2"},
       {"name": "loop_expansion_count", "kind": "Definition", "role": "счётчик := 16 (расходится с фактическими 13 Qed)"}
     ],
@@ -5293,7 +5293,7 @@
       {"name": "one_plane_from_binary", "kind": "Lemma", "role": "★ planes_from_sides 2 = 1 (бинарное различение -> ровно одна плоскость)"},
       {"name": "three_planes_from_ternary", "kind": "Lemma", "role": "planes_from_sides 3 = 3 (контраст: тернарное -> три плоскости)"},
       {"name": "zero_planes_from_unary", "kind": "Lemma", "role": "planes_from_sides 1 = 0 (одна ось -> нет плоскости)"},
-      {"name": "connection_not_division", "kind": "Lemma", "role": "distinction_sides = 2 (связь, не деление)"},
+      {"name": "distinction_sides_is_2", "kind": "Lemma", "role": "distinction_sides = 2 (связь, не деление)"},
       {"name": "i_sends_A_to_notA", "kind": "Lemma", "role": "i·(1,0): мнимая часть = 1 (ось A -> ось ¬A)"},
       {"name": "i_sends_notA_to_negA", "kind": "Lemma", "role": "i·(0,1): вещественная часть = -1 (¬A -> -A)"},
       {"name": "i_squared_is_negation", "kind": "Lemma", "role": "★ mat2_mul C_i C_i = complex_mat (-1) 0 для всех r,c<=1 (i²=-I)"},
@@ -16948,7 +16948,7 @@
       {"name": "pade_at_2", "kind": "Lemma", "role": "pade22 2 = 1/7"},
       {"name": "pade_positive_half", "kind": "Lemma", "role": "0 < pade22 (1/2)"},
       {"name": "pade_decreasing", "kind": "Lemma", "role": "pade22 1 < pade22 (1/2) (локальное убывание)"},
-      {"name": "pade_symmetry", "kind": "Lemma", "role": "pade22 0 = 1 (= pade_at_0, переименование)"},
+      {"name": "pade_at_origin", "kind": "Lemma", "role": "pade22 0 = 1 (= pade_at_0, переименование)"},
       {"name": "pade_at_tenth", "kind": "Lemma", "role": "pade22 (1/10) = 1141/1261 ~ 0.9048 ~ exp(-0.1)"}
     ],
     "key_lemmas": [
@@ -17512,7 +17512,7 @@
       {"name": "sqrt6_step0", "kind": "Lemma", "role": "sqrt_newton 6 2 0 == 2 (начальное условие)"},
       {"name": "sqrt6_step1", "kind": "Lemma", "role": "sqrt_newton 6 2 1 == 5#2"},
       {"name": "sqrt6_step2", "kind": "Lemma", "role": "sqrt_newton 6 2 2 == 49#20 (√6≈2.449, ошибка 0.02%)"},
-      {"name": "sqrt6_converges", "kind": "Lemma", "role": "монотонное убывание сверху: step1 > step2"},
+      {"name": "sqrt6_step2_lt_step1", "kind": "Lemma", "role": "монотонное убывание сверху: step1 > step2"},
       {"name": "sqrt4_exact", "kind": "Lemma", "role": "sqrt_newton 4 2 1 == 2 (точный корень совершенного квадрата)"},
       {"name": "pi_sq_process", "kind": "Definition", "role": "π²-процесс = 6·zeta2_partial K (базельский множитель)"},
       {"name": "pi_sq_1", "kind": "Lemma", "role": "pi_sq_process 1 == 6"},
@@ -18882,7 +18882,7 @@
     "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List"],
     "err": {
-      "elements": "PState = список рациональных амплитуд; базисные кеты ket_0/ket_1/ket_plus, кутриты ket_*_3, ghz_3.",
+      "elements": "PState = список рациональных амплитуд; базисные кеты ket_0/ket_1/ket_plus, кутриты ket_*_3, qutrit_0_plus_2.",
       "roles": "inner — роль скалярного произведения (мера перекрытия); norm_sq — самоперекрытие; born_prob — роль вероятности исхода; embed — роль изометрического вложения в следующую размерность.",
       "rules": "рекурсия inner (a::ψ',b::φ')=a*b+inner ψ' φ'; правило Борна |<a|ψ>|²/<ψ|ψ>; embed ψ = ψ++[0]; на разных длинах списков inner добивается нулём.",
       "p4": "пространство состояний — финитное (конечномерные списки над Q, точная арифметика); вложение embed строит ВОСХОДЯЩУЮ башню размерностей (процесс), но каждый шаг — конечный Element с сохранением скалярного произведения; никакое бесконечномерное гильбертово пространство не реифицируется."
@@ -18914,9 +18914,9 @@
       {"name": "ket_0_3", "kind": "Definition", "role": "кутрит |0>=[1;0;0]"},
       {"name": "ket_1_3", "kind": "Definition", "role": "кутрит |1>=[0;1;0]"},
       {"name": "ket_2_3", "kind": "Definition", "role": "кутрит |2>=[0;0;1]"},
-      {"name": "ghz_3", "kind": "Definition", "role": "состояние [1;0;1] (GHZ-подобное в d=3)"},
+      {"name": "qutrit_0_plus_2", "kind": "Definition", "role": "состояние [1;0;1] (GHZ-подобное в d=3)"},
       {"name": "qutrit_orthogonal", "kind": "Lemma", "role": "<0_3|1_3> == 0"},
-      {"name": "ghz_norm", "kind": "Lemma", "role": "norm_sq ghz_3 == 2"},
+      {"name": "ghz_norm", "kind": "Lemma", "role": "norm_sq qutrit_0_plus_2 == 2"},
       {"name": "ghz_born_0", "kind": "Lemma", "role": "P(0|ghz) == 1/2"},
       {"name": "ghz_born_1", "kind": "Lemma", "role": "P(1|ghz) == 0"},
       {"name": "ghz_born_2", "kind": "Lemma", "role": "P(2|ghz) == 1/2"},
@@ -19352,7 +19352,7 @@
       {"name": "is_self_adjoint", "kind": "Definition", "role": "<Af,g> = <f,Ag> на N компонентах"},
       {"name": "diagonal_self_adjoint_0", "kind": "Lemma", "role": "диагональный оператор самосопряжён при N=0"},
       {"name": "diagonal_self_adjoint_1", "kind": "Lemma", "role": "диагональный оператор самосопряжён при N=1"},
-      {"name": "self_adjoint_real_eigenvalues", "kind": "Theorem", "role": "★ собственное значение = num # den (над Q «вещественность» тривиальна)"},
+      {"name": "rational_is_num_over_den", "kind": "Theorem", "role": "★ собственное значение = num # den (над Q «вещественность» тривиальна)"},
       {"name": "zero_op", "kind": "Definition", "role": "нулевой оператор"},
       {"name": "zero_op_linear", "kind": "Lemma", "role": "нулевой оператор линеен"},
       {"name": "id_op", "kind": "Definition", "role": "тождественный оператор"},
@@ -19362,7 +19362,7 @@
       {"name": "process_op_count", "kind": "Definition", "role": "внутренний счётчик-маркер := 18 (НЕ заголовок; не совпадает с факт. 13 Qed)"}
     ],
     "key_lemmas": [
-      {"name": "self_adjoint_real_eigenvalues", "analysis": "Самая показательная для аудита: теорема утверждает «самосопряжённый ⟹ собственные значения вещественны», но над Q это ПУСТО — λ имеет тип Q, т.е. УЖЕ есть num # den, и доказательство буквально `destruct lambda; exists num, den; reflexivity`. Сам файл помечает её «(trivial!)». Классическая спектральная теорема (эрмитов ⟹ вещественный спектр) имеет содержание ТОЛЬКО над C; перенос на Q её обнуляет. Гипотеза самосопряжённости вообще не используется. Флаг оверклейма: имя обещает спектральную теорему, доказывается тавтология типа.", "tags": ["spectral", "trivial-over-Q", "overbranding", "vacuous-hypothesis"]},
+      {"name": "rational_is_num_over_den", "analysis": "Самая показательная для аудита: теорема утверждает «самосопряжённый ⟹ собственные значения вещественны», но над Q это ПУСТО — λ имеет тип Q, т.е. УЖЕ есть num # den, и доказательство буквально `destruct lambda; exists num, den; reflexivity`. Сам файл помечает её «(trivial!)». Классическая спектральная теорема (эрмитов ⟹ вещественный спектр) имеет содержание ТОЛЬКО над C; перенос на Q её обнуляет. Гипотеза самосопряжённости вообще не используется. Флаг оверклейма: имя обещает спектральную теорему, доказывается тавтология типа.", "tags": ["spectral", "trivial-over-Q", "overbranding", "vacuous-hypothesis"]},
       {"name": "diagonal_has_spectrum", "analysis": "Содержательное ядро файла (вместе с diagonal_eigenprocess): для диагонального оператора предъявлен ЯВНЫЙ счётный собственный базис — Kronecker-дельты e_n с λ_n=d(n). Это конструктивная, P4-совместимая форма «дискретного спектра»: спектр не постулируется, а строится поэлементно. Математически стандартно (диагональная матрица диагональна в своём базисе), но честно конструктивно и без всякого предела.", "tags": ["discrete-spectrum", "constructive", "diagonal", "eigenbasis"]}
     ],
     "classical_counterpart": "The spectral theorem (self-adjoint/Hermitian operators have real eigenvalues and an orthonormal eigenbasis) and the trivial diagonalisability of diagonal operators. WHAT DIFFERS: over Q the 'real eigenvalues' claim is VACUOUS (Q is already a subfield of R; the proof ignores the self-adjointness hypothesis), and only the diagonal operator's spectrum is exhibited — no general diagonalisation, no off-diagonal/continuous spectrum.",
@@ -19370,10 +19370,10 @@
       "score": 2,
       "level": "methods",
       "claim": "Операторы на процессном пространстве с КОНСТРУКТИВНЫМ дискретным спектром диагонального оператора (явный Kronecker-базис), формализовано над Q без Coq-Reals.",
-      "caveat": "Стандартная линейная алгебра/спектральная теория. Ключевая теорема self_adjoint_real_eigenvalues ПУСТА над Q (λ:Q уже num#den; гипотеза самосопряжённости не используется) — её имя оверклеймит спектральную теорему, которая содержательна лишь над C. Маркер process_op_count:=18 не совпадает с факт. 13 Qed."
+      "caveat": "Стандартная линейная алгебра/спектральная теория. Ключевая теорема rational_is_num_over_den ПУСТА над Q (λ:Q уже num#den; гипотеза самосопряжённости не используется) — её имя оверклеймит спектральную теорему, которая содержательна лишь над C. Маркер process_op_count:=18 не совпадает с факт. 13 Qed."
     },
     "tags": ["operator", "spectrum", "eigenvalue", "self-adjoint", "process", "overbranding", "P4"],
-    "notes": "No STATUS header. Internal marker process_op_count := 18 does not match actual 13 Qed. self_adjoint_real_eigenvalues is vacuous over Q (file itself comments '(trivial!)') and never uses its is_self_adjoint hypothesis — over-branding flag. 0 own axioms."
+    "notes": "No STATUS header. Internal marker process_op_count := 18 does not match actual 13 Qed. rational_is_num_over_den is vacuous over Q (file itself comments '(trivial!)') and never uses its is_self_adjoint hypothesis — over-branding flag. 0 own axioms."
   },
   {
     "num": 1493,
@@ -21888,7 +21888,7 @@
       "elements": "рациональные примитивы qfact n (n! как Q), qpow base n (base^n как Q); конкретные интегралы slater_integral n α как точные дроби.",
       "roles": "qfact = роль-числитель (n!), qpow = роль-знаменатель (α^{n+1}); slater_integral = радиальный интеграл-значение; n = степень радиальной переменной, α = экспонента затухания.",
       "rules": "slater_integral n α := qfact n / qpow α (S n) — точная замкнутая форма ∫_0^∞ r^n e^{-αr} dr = n!/α^{n+1}; все значения через vm_compute; qpow_1_n индукцией.",
-      "p4": "Element-сторона: при ФИКСИРОВАННЫХ (n,α∈Q) интеграл — завершённое рациональное число (n!/α^{n+1}), считается конечно. Сам интеграл бесконечнопредельный (∫_0^∞), но его ТОЧНОЕ значение рационально — поэтому представимо как Element без R. slater_vs_gaussian формализует именно эту Q-замкнутость."
+      "p4": "Element-сторона: при ФИКСИРОВАННЫХ (n,α∈Q) интеграл — завершённое рациональное число (n!/α^{n+1}), считается конечно. Сам интеграл бесконечнопредельный (∫_0^∞), но его ТОЧНОЕ значение рационально — поэтому представимо как Element без R. slater_integral_is_fraction формализует именно эту Q-замкнутость."
     },
     "lemmas": [
       {"name": "qfact", "kind": "Fixpoint", "role": "рациональный факториал n! : Q (рекурсия inject_Z(S k)·qfact k)"},
@@ -21902,13 +21902,13 @@
       {"name": "si_3_half", "kind": "Lemma", "role": "∫r³ e^{-r/2} = 3!/(1/2)⁴ == 96"},
       {"name": "si_3_1", "kind": "Lemma", "role": "∫r³ e^{-r} = 3! == 6"},
       {"name": "si_4_1", "kind": "Lemma", "role": "∫r⁴ e^{-r} = 4! == 24"},
-      {"name": "slater_vs_gaussian", "kind": "Lemma", "role": "★ всякий slater_integral n α представим как p#q (Q-замкнутость, тривиальна по типу)"},
+      {"name": "slater_integral_is_fraction", "kind": "Lemma", "role": "★ всякий slater_integral n α представим как p#q (Q-замкнутость, тривиальна по типу)"},
       {"name": "qpow_1_n", "kind": "Lemma", "role": "qpow 1 n == 1 для всех n (индукция)"},
       {"name": "qpow_2_3", "kind": "Lemma", "role": "qpow 2 3 == 8"},
       {"name": "si_0_1_positive", "kind": "Lemma", "role": "0 < slater_integral 0 1 (положительность)"}
     ],
     "key_lemmas": [
-      {"name": "slater_vs_gaussian", "analysis": "Содержательное (по намерению) утверждение файла: ЛЮБОЙ слэтеровский интеграл при рациональном α представим как дробь p#q, т.е. лежит в Q. Доказательство тривиально (qfact/qpow возвращают Q, Q замкнут по делению — exists Qnum/Qden), но идея — мост к GaussianVsSlater: слэтеровский базис сохраняет Q-вычислимость, тогда как гауссов требует √π. Это Element-сторона границы «рациональность базиса»; имя slater_vs_gaussian обещает сравнение, но здесь доказана лишь Q-сторона, гауссова сторона — только комментарий в файле-соседе.", "tags": ["exact-Q", "closure", "slater", "boundary-hint"]},
+      {"name": "slater_integral_is_fraction", "analysis": "Содержательное (по намерению) утверждение файла: ЛЮБОЙ слэтеровский интеграл при рациональном α представим как дробь p#q, т.е. лежит в Q. Доказательство тривиально (qfact/qpow возвращают Q, Q замкнут по делению — exists Qnum/Qden), но идея — мост к GaussianVsSlater: слэтеровский базис сохраняет Q-вычислимость, тогда как гауссов требует √π. Это Element-сторона границы «рациональность базиса»; имя slater_integral_is_fraction обещает сравнение, но здесь доказана лишь Q-сторона, гауссова сторона — только комментарий в файле-соседе.", "tags": ["exact-Q", "closure", "slater", "boundary-hint"]},
       {"name": "factorial_values", "analysis": "Опорная проверка корректности примитива qfact: 0!..4! = 1,1,2,6,24 одним repeat split; vm_compute. Несущая, потому что все конкретные si_* инстансы получают числитель именно отсюда. Чисто инфраструктурная (определение факториала над Q вместо nat ради единого типа с qpow и делением).", "tags": ["factorial", "primitive", "plumbing"]}
     ],
     "classical_counterpart": "Стандартный гамма-интеграл ∫_0^∞ r^n e^{-αr} dr = Γ(n+1)/α^{n+1} = n!/α^{n+1} (целое n) — табличный результат, фундамент радиальных матричных элементов слэтеровского базиса в квантовой химии. НОВОГО математического содержания нет: формула классическая. Отличие — реализация над Q (qfact/qpow как Q-фикспойнты) и наблюдение Q-замкнутости результата при рациональном α; это подготовка к слэтер-vs-гаусс тезису, а не новый интеграл.",
@@ -21916,7 +21916,7 @@
       "score": 2,
       "level": "methods",
       "claim": "Классический слэтеровский/гамма-интеграл n!/α^{n+1} реализован над Q (рациональные факториал и степень) с проверкой Q-замкнутости результата — примитивный слой для рациональной квантовой химии He.",
-      "caveat": "Формула ∫r^n e^{-αr}=n!/α^{n+1} классическая (табличный гамма-интеграл). Балл 2 (не 1) — за выбор формализации целиком в Q и явную Q-замкнутость как мостик к границе слэтер/гаусс; само утверждение slater_vs_gaussian тривиально по типу и НЕ сравнивает с гауссовым (та сторона лишь в комментарии соседнего файла). Над-брендинг имени «vs_gaussian» отмечен."
+      "caveat": "Формула ∫r^n e^{-αr}=n!/α^{n+1} классическая (табличный гамма-интеграл). Балл 2 (не 1) — за выбор формализации целиком в Q и явную Q-замкнутость как мостик к границе слэтер/гаусс; само утверждение slater_integral_is_fraction тривиально по типу и НЕ сравнивает с гауссовым (та сторона лишь в комментарии соседнего файла). Над-брендинг имени «vs_gaussian» отмечен."
     },
     "tags": ["qphysics", "qchem", "slater-integral", "exact-Q", "factorial", "methods", "radial"]
   },
@@ -25677,21 +25677,21 @@
       {"name": "f_pl_0", "kind": "Lemma", "role": "f_pl 0 == 1/2 (левый конец)"},
       {"name": "f_pl_half", "kind": "Lemma", "role": "f_pl 1/2 == 1 (вершина)"},
       {"name": "f_pl_1", "kind": "Lemma", "role": "f_pl 1 == 0 (правый конец)"},
-      {"name": "f_pl_invariant_check", "kind": "Lemma", "role": "три концевых значения ⟹ [0,1] f-инвариантен"},
+      {"name": "f_pl_three_values", "kind": "Lemma", "role": "три концевых значения ⟹ [0,1] f-инвариантен"},
       {"name": "f2_pl_0", "kind": "Lemma", "role": "f2_pl 0 == 1"},
       {"name": "f2_pl_1", "kind": "Lemma", "role": "f2_pl 1 == 1/2"},
       {"name": "f3_pl_half", "kind": "Lemma", "role": "f3_pl 1/2 == 1/2 (точка орбиты периода-3)"},
-      {"name": "covering_implies_fp", "kind": "Theorem", "role": "★ концы + неподвижная точка: свидетель «накрытие [0,1]⟹ FP 2/3»"}
+      {"name": "f_pl_ends_and_fixed_point", "kind": "Theorem", "role": "★ концы + неподвижная точка: свидетель «накрытие [0,1]⟹ FP 2/3»"}
     ],
     "key_lemmas": [
       {"name": "fp3_verify", "analysis": "Сердце кластера: f3_pl 0 == 0 — конкретная точка периода 3 у f_pl, проверенная vm_compute по тройной развёртке покусочной формулы. Период-3 — порождающий элемент порядка Шарковского (вынуждает все периоды), и именно он реиспользуется во всех четырёх файлах-сиблингах. Но здесь это лишь СВИДЕТЕЛЬ существования периода-3, а не запуск форсинга; форсинг-теорема в репозитории не формализована.", "tags": ["sharkovskii", "period-3", "vm_compute", "shared-base"]},
-      {"name": "covering_implies_fp", "analysis": "Теорема-капстоун файла: f_pl 0==1/2 ∧ f_pl 1==0 ∧ f_pl 2/3==2/3. Имя обещает «накрытие ⟹ неподвижная точка», но содержимое — концевые значения плюс готовый рациональный корень; импликация (континуумный IVT-шаг) не доказана, а проиллюстрирована. Это базовый разделяемый свидетель, на который ссылаются Continuous/Concrete.", "tags": ["covering", "fixed-point", "witness-only"]}
+      {"name": "f_pl_ends_and_fixed_point", "analysis": "Теорема-капстоун файла: f_pl 0==1/2 ∧ f_pl 1==0 ∧ f_pl 2/3==2/3. Имя обещает «накрытие ⟹ неподвижная точка», но содержимое — концевые значения плюс готовый рациональный корень; импликация (континуумный IVT-шаг) не доказана, а проиллюстрирована. Это базовый разделяемый свидетель, на который ссылаются Continuous/Concrete.", "tags": ["covering", "fixed-point", "witness-only"]}
     ],
     "uniqueness": {
       "score": 1,
       "level": "exposition",
       "claim": "Полностью явная рациональная PL-карта f_pl и её итерации f^2..f^4 с машинно-проверенными неподвижной/периодическими точками — общая база данных кластера Шарковского.",
-      "caveat": "Голые определения + vm_compute на одной карте; ни теорема Шарковского, ни IVT не доказаны (covering_implies_fp лишь предъявляет рациональный корень). Стандартная PL-карта над Q, конкретные инстансы. Header без счёта Qed; фактически 12."
+      "caveat": "Голые определения + vm_compute на одной карте; ни теорема Шарковского, ни IVT не доказаны (f_pl_ends_and_fixed_point лишь предъявляет рациональный корень). Стандартная PL-карта над Q, конкретные инстансы. Header без счёта Qed; фактически 12."
     },
     "tags": ["sharkovskii", "dynamics", "PL-map", "fixed-point", "periodic-orbit", "vm_compute", "rational", "shared-base", "exposition"],
     "notes": "No Qed count in header; actual Qed = 12. 16 top-level declarations (4 Definition + 12 Lemma/Theorem). This file is the shared base imported by SharkovskiiComposition/Concrete/Continuous (#1626/1627/1628). 0 Admitted, 0 own axioms/parameters."
