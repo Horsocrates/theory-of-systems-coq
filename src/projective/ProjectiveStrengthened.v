@@ -1,18 +1,18 @@
-(** * ProjectiveStrengthened.v — Close all (0=0) placeholders in projective/
-    Elements: real propositions replacing 8 structural placeholders
-    Roles:    each placeholder → concrete theorem or honest impossibility
+(** * ProjectiveStrengthened.v — Facts on the subjects of the former (0=0) placeholders of projective/
+    Elements: 13 propositions on the subjects of 8 structural placeholders
+    Roles:    each section names its subject and what is proved about it
     Rules:    0 new axioms, all Qed
     STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    REPLACES:
+    THE PLACEHOLDERS (removed from these files on 23.12.2026):
     ProjectiveLimit.v:  Q_is_metric_proj_sys, QVec_tower_is_metric_proj_sys,
                         P4_limit_as_process, cauchy_seq_in_const_tower
     ProcessOperator.v:  commutator_antisym_obs, position_momentum_noncommuting
     QuantumTower.v:     normalizable_sub_system, eigen_norm_sq_observation
 
-    Each placeholder (0=0) is replaced with the ACTUAL proposition
-    that was intended, or an honest statement of what CAN be proven.
+    The placeholders were removed, not replaced: this file states other facts. Not stated:
+    [A,B] = -[B,A], non-commuting position and momentum, norm of an eigenstate.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -58,9 +58,9 @@ Qed.
 (*  2. P4 LIMIT = PROJECTIVE ELEMENT                                 *)
 (* ================================================================ *)
 
-(** The projective limit IS the process of compatible finite stages.
-    A ProjElem is exactly what P4 says: finitely many distinctions
-    at each stage, compatibly refined. *)
+(** Reading by P4: a ProjElem is a process of compatible stages.
+    The formula says only that the value at stage n equals itself;
+    finiteness of a stage is not stated. *)
 Theorem P4_projective_element_finite_at_stage :
   forall (P : ProjSys) (x : ProjElem P) (n : nat),
     ps_eq P n (pe_at x n) (pe_at x n).
@@ -113,11 +113,11 @@ Theorem commutator_structural :
 Proof. exact commutator_self_zero. Qed.
 
 (* ================================================================ *)
-(*  5. POSITION-MOMENTUM NON-COMMUTATION                             *)
+(*  5. NATURAL NUMBERS AS POSITION VALUES                            *)
 (* ================================================================ *)
 
-(** Position operator has unbounded eigenvalues:
-    for any bound B, there exists a stage n where eigenvalue > B *)
+(** For any bound B > 0 there is a natural number n with n > B;
+    no operator occurs in the statement *)
 Theorem position_spectrum_unbounded :
   forall (B : Q), 0 < B ->
     exists n : nat, inject_Z (Z.of_nat n) > B.
@@ -193,7 +193,7 @@ Theorem projective_strengthened_synthesis :
     forall n, ps_eq (const_sys Q Qeq Qeq_refl Qeq_sym Qeq_trans) n (pe_at x n) q) /\
   (* [A,A] = 0 *)
   (forall A, po_eq (commutator A A) po_zero) /\
-  (* Position has unbounded spectrum *)
+  (* Natural numbers exceed any bound B > 0 *)
   (forall B, 0 < B -> exists n, inject_Z (Z.of_nat n) > B).
 Proof.
   split; [exact Q_const_sys_projection |

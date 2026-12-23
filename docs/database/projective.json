@@ -78,8 +78,8 @@
     "classical_counterpart": "Linear operators on Hilbert space, the CCR [x,p]=i, unbounded position/momentum, and the operator algebra are standard QM; NEW only as a projective/process formalization over Q where operators act stagewise and unboundedness is a role-limit.",
     "title": "Operators as processes over Q: CCR, unbounded position/momentum, operator algebra",
     "topic": "Process operators with apply/eq/zero/id/scale/add, observables as process operators, position (unbounded, symmetric) and momentum (unbounded) operators, the commutator (antisymmetric, linear, Jacobi), CCR structure, position-momentum non-commutation, bounded operators, and P4_operators_are_processes.",
-    "role": "Operator-theory leaf of the projective branch; parallels physics/QObservable. Self-contained (QArith).",
-    "qed": 29, "admitted": 0, "axioms": 0,
+    "role": "Operator-theory leaf of the projective branch; parallels physics/QObservable. Self-contained (QArith). Dec 2026: three lemmas that stated 0 = 0 or True (commutator_antisym_obs, position_momentum_noncommuting, tobs_is_process_op) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that.",
+    "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Qminmax, ZArith, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral", "ToS: SeriesConvergence", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower"],
     "err": {
       "elements": "процессные операторы (действуют постадийно); наблюдаемые.",
@@ -93,12 +93,12 @@
       {"name": "obs_to_po/diag_po/obs_to_po_action", "kind": "Definition/Lemma", "role": "наблюдаемые как операторы"},
       {"name": "pos_eigenval/pos_eigenvec/position_op/pos_eigenval_nonneg/position_unbounded/_symmetric", "kind": "Definition/Lemma", "role": "★ позиция: неограничена, симметрична"},
       {"name": "momentum_scale/_nonneg/momentum_unbounded", "kind": "Definition/Lemma", "role": "★ импульс неограничен"},
-      {"name": "commutator/_antisym_obs/map2_plus_neg_zero/_self_zero/_linear_obs/jacobi_identity_observation/ccr_structural/position_momentum_noncommuting", "kind": "Definition/Lemma", "role": "★ коммутатор, CCR, некоммутативность x,p"},
-      {"name": "is_bounded_op/zero_bounded/id_bounded/scale_bounded/tobs_is_process_op/bounded_preserves_normalizable/P4_operators_are_processes/process_op_algebra", "kind": "Definition/Lemma", "role": "★ операторы=процессы"}
+      {"name": "commutator/map2_plus_neg_zero/_self_zero/_linear_obs/jacobi_identity_observation/ccr_structural", "kind": "Definition/Lemma", "role": "★ коммутатор; [A,A] = 0. Dec 2026: леммы commutator_antisym_obs и position_momentum_noncommuting утверждали 0 = 0 и убраны из файла (553-А); антисимметрия и некоммутативность x, p в файле не доказаны"},
+      {"name": "is_bounded_op/zero_bounded/id_bounded/scale_bounded/bounded_preserves_normalizable/P4_operators_are_processes/process_op_algebra", "kind": "Definition/Lemma", "role": "★ операторы=процессы"}
     ],
     "key_lemmas": [
       {"name": "P4_operators_are_processes", "analysis": "Операторы действуют ПОСТАДИЙНО на процессных состояниях — ограниченные операторы суть Element, тогда как неограниченные (позиция/импульс) корректно живут как role-limit (растущая норма). CCR [x,p] выражается структурно без завершённого бесконечномерного гильбертова пространства.", "tags": ["operator", "process", "P4", "CCR"]},
-      {"name": "position_momentum_noncommuting", "analysis": "Позиция и импульс не коммутируют (ccr_structural) — источник принципа неопределённости, формализованный над Q постадийно. Перекликается с heisenberg/ кластером и physics/InnerProductSpace.", "tags": ["non-commuting", "uncertainty", "CCR"]}
+      {"name": "position_momentum_noncommuting", "analysis": "[Dec 2026: the lemma stated 0 = 0 and is REMOVED from src (decision 553-A of 2026-12-23). Noncommutation of position and momentum is not proved in the file; proved there: [A,A] = 0 (ccr_structural). The text describes the earlier reading.] Позиция и импульс не коммутируют (ccr_structural) — источник принципа неопределённости, формализованный над Q постадийно. Перекликается с heisenberg/ кластером и physics/InnerProductSpace.", "tags": ["non-commuting", "uncertainty", "CCR"]}
     ],
     "uniqueness": {
       "score": 2,
@@ -115,8 +115,8 @@
     "classical_counterpart": "The projective (inverse) limit of a metric/Frechet system and the Banach fixed-point principle on it are classical; NEW is the explicit Q construction where the Frechet partial distances are Cauchy, the limit element converges stagewise, and the Banach principle is proven on the projective system itself.",
     "title": "Projective limit over Q: Frechet metric system, stagewise convergence, Banach on the limit",
     "topic": "Metric projective systems with non-expanding projections, a per-stage and Frechet (weighted-sum) distance proven to be a metric, Cauchy/convergence in the projective sense, the limit element converging downward, projective contractions with a Banach principle and unique fixed point, and Q/QVec towers as instances.",
-    "role": "Core construction of the projective branch; consumed by ConnectionTheorems, QuantumTower. Self-contained (QArith).",
-    "qed": 39, "admitted": 0, "axioms": 0,
+    "role": "Core construction of the projective branch; consumed by ConnectionTheorems, QuantumTower. Self-contained (QArith). Dec 2026: four lemmas that stated 0 = 0 (Q_is_metric_proj_sys, QVec_tower_is_metric_proj_sys, P4_limit_as_process, cauchy_seq_in_const_tower) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that.",
+    "qed": 35, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, List", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: SeriesConvergence", "ToS: projective.ProjectiveSystem"],
     "err": {
       "elements": "метрические проективные системы; стадии с неэкспансивными проекциями.",
@@ -137,11 +137,11 @@
       {"name": "proj_dist_partial_tail", "kind": "Lemma", "role": ""},
       {"name": "proj_limit_elem/_converges/stage_convergence_downward/compat_limit_from_above/proj_shrinks_distance/frechet_bounds_stages/_tail_vanishes/agree_term_zero/agree_up_to_N_close", "kind": "Definition/Lemma", "role": "★ предельный элемент сходится постадийно"},
       {"name": "ProjContraction/pc_iterate/_contract/_compat/_commute/_elem/_stagewise_cauchy/proj_banach_principle/proj_fixed_unique", "kind": "Record/Fixpoint/Lemma/Definition", "role": "★ Банах на проективной системе"},
-      {"name": "Q_is_metric_proj_sys/QVec_tower_is_metric_proj_sys/P4_limit_as_process/cauchy_seq_in_const_tower", "kind": "Lemma", "role": "Q/QVec как инстансы; P4-предел=процесс"}
+      {"name": "Q_is_metric_proj_sys/QVec_tower_is_metric_proj_sys/P4_limit_as_process/cauchy_seq_in_const_tower", "kind": "(deleted)", "role": "Dec 2026: the four lemmas stated 0 = 0 and are REMOVED from src (decision 553-A); notes with pointers to ProjectiveStrengthened.v are left in their place. Before: Q/QVec как инстансы; P4-предел=процесс"}
     ],
     "key_lemmas": [
       {"name": "proj_banach_principle", "analysis": "Принцип Банаха ДОКАЗАН на проективной системе: проективное сжатие имеет единственную неподвижную точку, построенную как Cauchy-процесс совместимых стадий. Переносит теорию неподвижной точки в процессную онтологию (ср. FixedPoint.v, RH=fixed-point в zeta/).", "tags": ["banach", "fixed-point", "projective", "process"]},
-      {"name": "P4_limit_as_process", "analysis": "Проективный предел ЕСТЬ процесс: Fréchet-метрика контролирует стадии (frechet_controls_stage), предельный элемент сходится сверху без завершённого предела. Математическое ядро вены C — формальная замена «предел-объект» на «совместимый процесс».", "tags": ["projective-limit", "process", "frechet", "vein-C"]}
+      {"name": "P4_limit_as_process", "analysis": "[Dec 2026: the lemma stated 0 = 0 and is REMOVED from src (decision 553-A of 2026-12-23). What is proved on the subject: frechet_controls_stage in this file and P4_projective_compatibility in ProjectiveStrengthened.v. The text describes the earlier reading.] Проективный предел ЕСТЬ процесс: Fréchet-метрика контролирует стадии (frechet_controls_stage), предельный элемент сходится сверху без завершённого предела. Математическое ядро вены C — формальная замена «предел-объект» на «совместимый процесс».", "tags": ["projective-limit", "process", "frechet", "vein-C"]}
     ],
     "uniqueness": {
       "score": 3,
@@ -229,8 +229,8 @@
     "classical_counterpart": "Hilbert space as a completion/inverse limit of finite-dimensional spaces, with Cauchy-Schwarz and self-adjoint observables, is standard; NEW only as the explicit Q 'tower' with a capped truncation metric making the QM Hilbert space a projective process.",
     "title": "Quantum tower over Q: Hilbert space as a projective process with a capped metric",
     "topic": "A capped truncation distance on QVec (a metric: nonneg, sym, triangle, bounded), infinite vectors with stable nth, tower inner products and norms, normalizability, tower Cauchy-Schwarz, tower quantum states and observables (self-adjoint), eigenstates, and that the QVec tower is a projective system.",
-    "role": "Quantum-Hilbert leaf of the projective branch; uses ProjectiveSystem/Limit. Self-contained (QArith).",
-    "qed": 35, "admitted": 0, "axioms": 0,
+    "role": "Quantum-Hilbert leaf of the projective branch; uses ProjectiveSystem/Limit. Self-contained (QArith). Dec 2026: two lemmas that stated 0 = 0 (normalizable_sub_system, eigen_norm_sq_observation) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that.",
+    "qed": 33, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: stdlib.MetricSpace", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit"],
     "err": {
       "elements": "QVec-башня; бесконечные векторы; усечения.",
@@ -244,7 +244,7 @@
       {"name": "tower_ip_at/tower_norm_sq_at/_sym/_nonneg/_zero/is_normalizable/zero_is_normalizable/norm_sq_seq_nonneg", "kind": "Definition/Lemma", "role": "скалярное произведение и норма башни"},
       {"name": "tower_cauchy_schwarz/Qsq_abs/Qabs_le_sq_plus_1/tower_ip_bounded", "kind": "Lemma", "role": "★ Коши-Шварц башни"},
       {"name": "TowerQState/tqs_ip_at/_bounded/tqs_equiv/_refl/_sym/_trans", "kind": "Record/Definition/Lemma", "role": "состояния башни"},
-      {"name": "TowerObservable/tobs_action_at/is_tower_eigenstate/tobs_self_adjoint_observation/qvec_tower_is_proj_sys/normalizable_sub_system/dim1_tower_is_cauchy/tqs_zero/_zero_ip/zero_eigenstate_observation/eigen_norm_sq_observation", "kind": "Record/Definition/Lemma", "role": "★ наблюдаемые, башня=проективная система"}
+      {"name": "TowerObservable/tobs_action_at/is_tower_eigenstate/tobs_self_adjoint_observation/qvec_tower_is_proj_sys/dim1_tower_is_cauchy/tqs_zero/_zero_ip/zero_eigenstate_observation", "kind": "Record/Definition/Lemma", "role": "★ наблюдаемые, башня=проективная система"}
     ],
     "key_lemmas": [
       {"name": "qvec_tower_is_proj_sys", "analysis": "Гильбертово пространство КМ построено как проективная башня конечномерных Q-пространств — capped_QVec_dist даёт метрику, tower_cauchy_schwarz и self-adjoint наблюдаемые живут постадийно. Конкретизация вены C для квантовой механики: бесконечномерность — role-limit, не завершённый объект.", "tags": ["hilbert", "tower", "projective", "vein-C"]},

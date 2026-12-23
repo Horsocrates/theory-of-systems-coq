@@ -3444,7 +3444,7 @@
   "lines": [
    186
   ],
-  "file_sha": "55a70feb1aafc93ce2a0791cf2bfcc0d72024a0f"
+  "file_sha": "13f123e8213f62f3b8051dda5d3efb1fca7a9cb3"
  },
  {
   "batch": "audit-part-12",
@@ -3483,7 +3483,7 @@
   "verdict": "ok",
   "checked": "2026-12-01",
   "note": "MetricProjSys (:41), is_cauchy_proj (:247), converges_proj (:254) — определения есть. Цена: с 01.12 все 48 объявлений файла без аксиом — доказательство frechet_partials_cauchy (:295) заменено явной оценкой хвоста (proj_dist_partial_tail, :279); прежде две леммы стояли на Classical_Prop.classic. Экземпляр MetricProjSys построен: Q_metric_tower (projective/ProjectiveLimitConstructive.v:168). Четыре леммы прежнего файла с утверждением (0 = 0)%nat (:762–:777) остаются — вне главы.",
-  "file_sha": "55a70feb1aafc93ce2a0791cf2bfcc0d72024a0f"
+  "file_sha": "13f123e8213f62f3b8051dda5d3efb1fca7a9cb3"
  },
  {
   "batch": "audit-part-12",
@@ -10624,7 +10624,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (вопрос 3 — вариант 1; формализацией, текст не менялся): frechet_partials_cauchy (ProjectiveLimit.v:295): forall M (x y : ProjElem (mps_sys M)), is_cauchy (proj_dist_partial M x y) — с 01.12 доказана явной оценкой хвоста (proj_dist_partial_tail, :279); прежде стояла на Classical_Prop.classic через q_inc_bounded_cauchy. frechet_tail_modulus (ProjectiveLimitConstructive.v:127): при N <= k хвост частичных сумм не больше Qpow (1 # 2) N. Print Assumptions всех 48 объявлений ProjectiveLimit.v — Closed under the global context (_p12step3/VerifyStep3.v). Две леммы, стоявшие на classic (frechet_partials_cauchy и frechet_tail_vanishes, :493), теперь закрыты; остальные 579 объявлений 41 файла кластера были закрыты при первой вычитке.",
   "lines": [],
-  "file_sha": "55a70feb1aafc93ce2a0791cf2bfcc0d72024a0f"
+  "file_sha": "13f123e8213f62f3b8051dda5d3efb1fca7a9cb3"
  },
  {
   "batch": "audit-part-12",
@@ -12207,7 +12207,7 @@
    135
   ],
   "auto": true,
-  "file_sha": "55a70feb1aafc93ce2a0791cf2bfcc0d72024a0f"
+  "file_sha": "13f123e8213f62f3b8051dda5d3efb1fca7a9cb3"
  },
  {
   "batch": "audit-part-12",
@@ -40559,7 +40559,7 @@
   "lines": [
    576
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-05",
@@ -40583,7 +40583,7 @@
    1014
   ],
   "auto": true,
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-05",
@@ -41956,43 +41956,22 @@
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/04 Производная.md",
   "line": 1013,
-  "claim": "лемма `partial_sum_tail` в `SeriesConvergence.v` оставлена незавершённой через `Abort` (с авторским комментарием, что прямая формулировка телескопа неудобна и свойство Коши доказывается иначе)",
+  "claim": "лемма `partial_sum_tail` в `SeriesConvergence.v` не доказана — попытка убрана, на её месте стоит пометка (с авторским комментарием, что прямая формулировка телескопа неудобна и свойство Коши доказывается иначе)",
   "theorem": "partial_sum_tail",
   "file": "src/SeriesConvergence.v",
-  "file_line": 319,
+  "file_line": null,
   "file_num": 1057,
   "kind": "Lemma",
   "statement": "Lemma partial_sum_tail : forall (a : nat -> Q) (m n : nat), (m <= n)%nat -> partial_sum a n - partial_sum a m == partial_sum (fun k => a (S m + k)%nat) (n - S m).",
-  "assumptions": "не константа или не найдена: The reference ToS.SeriesConvergence.partial_sum_tail was not found in the current environment.",
+  "assumptions": "не применимо: попытка убрана из файла 23.12.2026 (решение 550-Б), на её месте стоит пометка",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "SeriesConvergence.v:313–320: объявление начато и снято командой Abort; комментарий: «This is tricky to state cleanly. Instead, prove the Cauchy property directly.» В окружении имени нет (Print Assumptions: reference not found); на счёт Qed файла (22) не влияет.",
+  "note": "SeriesConvergence.v:313–320: объявление начато и снято командой Abort; комментарий: «This is tricky to state cleanly. Instead, prove the Cauchy property directly.» В окружении имени нет (Print Assumptions: reference not found); на счёт Qed файла (22) не влияет. [23.12.2026, решение 550-Б: попытка убрана из файла, на её месте стоит пометка с тем же комментарием; фраза страницы исправлена.]",
   "lines": [
    1014
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
- },
- {
-  "batch": "audit-part-05",
-  "chapter": "05 Топология и анализ процессов/04 Производная.md",
-  "line": 1015,
-  "claim": "незавершённой через `Abort` (с авторским комментарием, что",
-  "theorem": "Abort",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "ключевое слово",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "ключевое слово Rocq, не имя",
-  "lines": [
-   1015
-  ],
-  "auto": true
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-05",
@@ -113351,7 +113330,7 @@
    314,
    318
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-08",
@@ -113801,7 +113780,7 @@
   "checked": "2026-11-18",
   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): имя `classic` со страницы снято. «Доказана через неравенство Бернулли и свойство Архимеда»: bernoulli_ineq (SeriesConvergence.v:126) — неравенство Бернулли над Q; на него и на свойство Архимеда опирается доказательство Qpow_vanish (:164). Closed under the global context.",
   "lines": [],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-08",
@@ -113887,7 +113866,7 @@
    314
   ],
   "auto": true,
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-08",
@@ -113953,7 +113932,7 @@
    314,
    318
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-08",
@@ -114513,7 +114492,7 @@
    314,
    318
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-08",
@@ -115422,7 +115401,7 @@
   "lines": [
    315
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-08",
@@ -115732,7 +115711,7 @@
   "lines": [
    315
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-08",
@@ -116396,7 +116375,7 @@
    315
   ],
   "auto": true,
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-08",
@@ -116526,7 +116505,7 @@
   "lines": [
    315
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-08",
@@ -127042,7 +127021,7 @@
    673
   ],
   "auto": true,
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127476,7 +127455,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "EVT_ERR.v — 35 Qed (шапка называет 34), пометка DEPRECATED в строке 6; EVT_idx.v — 26 Qed, одна локальная аксиома; ProcessEVT.v — 9 Qed, подключает EVT_ERR.",
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127495,7 +127474,7 @@
   "checked": "2026-11-12",
   "note": "EVT_ERR.v:68 (то же в EVT_idx.v:40); блок совпадает. Сетка шага n процесса — grid_list a b (S n): n+1 отрезок, узлы перечисляются от b к a (проверено вычислением).",
   "lines": [],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127516,7 +127495,7 @@
   "lines": [
    806
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127538,7 +127517,7 @@
    820,
    953
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127559,7 +127538,7 @@
   "lines": [
    822
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127581,7 +127560,7 @@
    826
   ],
   "auto": true,
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127590,7 +127569,7 @@
   "claim": "*Процесс значений* — `sup_process` — сходится. Файл доказывает `sup_process_is_Cauchy`: последовательность наибольших значений по всё более густым сеткам есть процесс Коши.",
   "theorem": "sup_process_is_Cauchy",
   "file": "src/EVT_ERR.v",
-  "file_line": 775,
+  "file_line": 759,
   "file_num": 135,
   "kind": "Theorem",
   "statement": "Theorem sup_process_is_Cauchy : forall f a b, a < b -> uniformly_continuous_on f a b -> is_Cauchy (sup_process f a b).",
@@ -127602,7 +127581,7 @@
   "lines": [
    827
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127625,7 +127604,7 @@
    842,
    1160
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127674,7 +127653,7 @@
   "claim": "теорему об экстремуме. В `EVT_ERR.v` она записана так:",
   "theorem": "EVT_complete",
   "file": "src/EVT_ERR.v",
-  "file_line": 899,
+  "file_line": 883,
   "file_num": 135,
   "kind": "Theorem",
   "statement": "Theorem EVT_complete : forall f a b, a < b -> uniformly_continuous_on f a b -> exists (M : RealProcess) (c : RealProcess), is_Cauchy M /\\ (forall n, a <= c n <= b) /\\ (forall n, apply_f f c n == M n) /\\ (forall x, a <= x <= b -> process_le (fun _ => f x) M).",
@@ -127692,7 +127671,7 @@
    1149,
    1155
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127701,7 +127680,7 @@
   "claim": "Утверждается: $M$ есть процесс Коши; $c$ лежит в $[a,b]$; на каждом шаге $f(c)$ совпадает с $M$; и $M$ *мажорирует* $f$ — значение $f$ в любой точке отрезка не превосходит $M$ (с точностью до процессного $\\le$).",
   "theorem": "EVT_complete",
   "file": "src/EVT_ERR.v",
-  "file_line": 899,
+  "file_line": 883,
   "file_num": 135,
   "kind": "Theorem",
   "statement": "Theorem EVT_complete : forall f a b, a < b -> uniformly_continuous_on f a b -> exists (M : RealProcess) (c : RealProcess), is_Cauchy M /\\ (forall n, a <= c n <= b) /\\ (forall n, apply_f f c n == M n) /\\ (forall x, a <= x <= b -> process_le (fun _ => f x) M).",
@@ -127719,7 +127698,7 @@
    1149,
    1155
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127728,7 +127707,7 @@
   "claim": "именно так `EVT_complete` в репозитории и сформулирована (комментарий файла отмечает это ослабление прямо)",
   "theorem": "EVT_complete",
   "file": "src/EVT_ERR.v",
-  "file_line": 899,
+  "file_line": 883,
   "file_num": 135,
   "kind": "Theorem",
   "statement": "Theorem EVT_complete : forall f a b, a < b -> uniformly_continuous_on f a b -> exists (M : RealProcess) (c : RealProcess), is_Cauchy M /\\ (forall n, a <= c n <= b) /\\ (forall n, apply_f f c n == M n) /\\ (forall x, a <= x <= b -> process_le (fun _ => f x) M).",
@@ -127746,7 +127725,7 @@
    1149,
    1155
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127764,50 +127743,28 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "EVT_ERR.v:6: «*** DEPRECATED: Use EVT_idx.v instead (0 Admitted, cleaner proofs) ***».",
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/03 Непрерывность.md",
   "line": 913,
-  "claim": "одна лемма — `max_list_attained` — обрывается командой `Abort`; доказать её в задуманном виде не удалось",
+  "claim": "одну лемму — `max_list_attained` — доказать в задуманном виде не удалось; попытка убрана, на её месте стоит пометка с причиной",
   "theorem": "max_list_attained",
   "file": "src/EVT_ERR.v",
-  "file_line": 545,
+  "file_line": null,
   "file_num": 135,
   "kind": "Lemma",
   "statement": "Lemma max_list_attained : forall d l, l <> [] -> exists x, In x l /\\ max_list d l == x.",
-  "assumptions": "не константа или не найдена: The reference ToS.EVT_ERR.max_list_attained was not found in the current environment.",
+  "assumptions": "не применимо: попытка убрана из файла 23.12.2026 (решение 550-Б), на её месте стоит пометка",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "EVT_ERR.v:575–594: объявление открыто и закрыто командой Abort, константы в окружении нет. Уточнение: в задуманном виде утверждение неверно (если запасное значение d больше всех элементов списка, максимум равен d и в списке не лежит) — комментарий файла :587–590.",
+  "note": "EVT_ERR.v:575–594: объявление открыто и закрыто командой Abort, константы в окружении нет. Уточнение: в задуманном виде утверждение неверно (если запасное значение d больше всех элементов списка, максимум равен d и в списке не лежит) — комментарий файла :587–590. [23.12.2026, решение 550-Б: попытка убрана из файла, на её месте стоит пометка с причиной (при d больше всех элементов максимум равен d и в списке не лежит); фраза страницы исправлена.]",
   "lines": [
    914
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
- },
- {
-  "batch": "audit-part-05",
-  "chapter": "05 Топология и анализ процессов/03 Непрерывность.md",
-  "line": 914,
-  "claim": "`max_list_attained` — обрывается командой `Abort`;",
-  "theorem": "Abort",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "ключевое слово",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "ключевое слово Rocq, не имя",
-  "lines": [
-   914,
-   917
-  ],
-  "auto": true
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127816,7 +127773,7 @@
   "claim": "и в дело пошёл обходной вариант `max_list_attained_classical`.",
   "theorem": "max_list_attained_classical",
   "file": "src/EVT_ERR.v",
-  "file_line": 579,
+  "file_line": 563,
   "file_num": 135,
   "kind": "Lemma",
   "statement": "Lemma max_list_attained_classical : forall d l, l <> [] -> exists x, (x == d \\/ In x l) /\\ max_list d l == x.",
@@ -127828,7 +127785,7 @@
   "lines": [
    916
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -127871,7 +127828,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "grid_point_0 (EVT_ERR.v:124): n > 0 -> grid_point a b n 0 == a; пояснение в файле :631–634; посылка f (grid_point a b n 0) == f a в max_on_grid_attained (EVT_ERR.v:635) выводится из равномерной непрерывности леммой uc_implies_proper (:788).",
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -128653,7 +128610,7 @@
   "claim": "Теорема о промежуточном значении и теорема об экстремуме доказаны без допущений (`IVT_process`, `process_IVT`, `ivt_cauchy_real`; `EVT_strong_process`, `EVT_complete`): и выбор половины в бисекции, и поиск ячейки сетки вычислимы.",
   "theorem": "EVT_complete",
   "file": "src/EVT_ERR.v",
-  "file_line": 899,
+  "file_line": 883,
   "file_num": 135,
   "kind": "Theorem",
   "statement": "Theorem EVT_complete : forall f a b, a < b -> uniformly_continuous_on f a b -> exists (M : RealProcess) (c : RealProcess), is_Cauchy M /\\ (forall n, a <= c n <= b) /\\ (forall n, apply_f f c n == M n) /\\ (forall x, a <= x <= b -> process_le (fun _ => f x) M).",
@@ -128671,7 +128628,7 @@
    1149,
    1155
   ],
-  "file_sha": "21fdd1ddecdc51f461cc8cf7b1cb3edd83205631"
+  "file_sha": "5abcea28caccbc75fb27774e1603995f7f9b5067"
  },
  {
   "batch": "audit-part-05",
@@ -176612,7 +176569,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Место 7.1. 05.12.2026, первая вычитка. Место П9 таблицы. В foundation/ERRCategory.v доказаны законы тождества и ассоциативности для ограниченных отображений одного объекта в себя (ERRBMorphism A); это моноид эндоморфизмов у каждого объекта. Стрелок между разными объектами нет (две попытки композиции оставлены под Abort), экземпляра записи Category нет. Страница ниже (строки 31–36) этот объём называет сама; заголовочный тезис «сама E/R/R есть категория» говорит больше файла. Шаг 3 плана: собрать E/R/R как запись Category со стрелками между разными объектами. [05.12.2026, шаг 3 (решение автора 81-а): новый файл src/category/ERRCategoryRecord.v (44 Qed, все объявления замкнуты по компилятору): ERRCat — экземпляр записи Category со стрелками между любыми двумя объектами (ERRArrow: отображение попадает в носитель цели и сохраняет роли и правила; равенство — совпадение на носителе источника); граница вынуждена (unbounded_morphisms_do_not_compose); ограниченные эндоморфизмы прежнего файла — стрелки A -> A этой категории (endo_id_agrees, endo_compose_agrees), автоморфизмы — её изоморфизмы A -> A (automorphism_is_iso, iso_gives_automorphism); стрелки между семенами идут в одну сторону (seeds_ordered_by_arrows). Тезис страницы теперь имеет опору в формализации. Слово автора 86-а (05.12.2026): страницы приведены к доказанному — 8 правок внесены (правки-часть-XIV/шаг-03-категория-ERR.txt). Место закрыто.]"
+  "note": "Место 7.1. 05.12.2026, первая вычитка. Место П9 таблицы. В foundation/ERRCategory.v доказаны законы тождества и ассоциативности для ограниченных отображений одного объекта в себя (ERRBMorphism A); это моноид эндоморфизмов у каждого объекта. Стрелок между разными объектами нет (две попытки композиции оставлены под Abort), экземпляра записи Category нет. Страница ниже (строки 31–36) этот объём называет сама; заголовочный тезис «сама E/R/R есть категория» говорит больше файла. Шаг 3 плана: собрать E/R/R как запись Category со стрелками между разными объектами. [05.12.2026, шаг 3 (решение автора 81-а): новый файл src/category/ERRCategoryRecord.v (44 Qed, все объявления замкнуты по компилятору): ERRCat — экземпляр записи Category со стрелками между любыми двумя объектами (ERRArrow: отображение попадает в носитель цели и сохраняет роли и правила; равенство — совпадение на носителе источника); граница вынуждена (unbounded_morphisms_do_not_compose); ограниченные эндоморфизмы прежнего файла — стрелки A -> A этой категории (endo_id_agrees, endo_compose_agrees), автоморфизмы — её изоморфизмы A -> A (automorphism_is_iso, iso_gives_automorphism); стрелки между семенами идут в одну сторону (seeds_ordered_by_arrows). Тезис страницы теперь имеет опору в формализации. Слово автора 86-а (05.12.2026): страницы приведены к доказанному — 8 правок внесены (правки-часть-XIV/шаг-03-категория-ERR.txt). Место закрыто.] [23.12.2026, решение 550-Б: обе попытки композиции убраны из foundation/ERRCategory.v, на их месте стоят пометки; фраза страницы (строки 38–39) исправлена.]"
  },
  {
   "batch": "audit-part-14",
@@ -176664,7 +176621,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -176689,7 +176646,7 @@
    181
   ],
   "auto": true,
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -176712,7 +176669,7 @@
    30
   ],
   "auto": true,
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -176735,7 +176692,7 @@
    30
   ],
   "auto": true,
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -176809,7 +176766,7 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
   "line": 38,
-  "claim": "(`unbounded_morphisms_do_not_compose`); на этом останавливались ранние попытки, оставленные в",
+  "claim": "(`unbounded_morphisms_do_not_compose`); на этом останавливались ранние попытки: из исходного",
   "theorem": "unbounded_morphisms_do_not_compose",
   "file": "src/category/ERRCategoryRecord.v",
   "file_line": 203,
@@ -176831,31 +176788,10 @@
   "batch": "audit-part-14",
   "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
   "line": 39,
-  "claim": "исходном файле под `Abort`. Ограниченные эндоморфизмы исходного файла (`ERRBMorphism`) — это",
-  "theorem": "Abort",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "ключевое слово",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-05",
-  "note": "ключевое слово Rocq, не имя",
-  "lines": [
-   39
-  ],
-  "auto": true
- },
- {
-  "batch": "audit-part-14",
-  "chapter": "14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md",
-  "line": 39,
-  "claim": "исходном файле под `Abort`. Ограниченные эндоморфизмы исходного файла (`ERRBMorphism`) — это",
+  "claim": "файла они убраны, на их месте стоят пометки. Ограниченные эндоморфизмы исходного файла (`ERRBMorphism`) — это",
   "theorem": "ERRBMorphism",
   "file": "src/foundation/ERRCategory.v",
-  "file_line": 113,
+  "file_line": 82,
   "file_num": 244,
   "kind": "Record",
   "statement": "Record ERRBMorphism (A : ERRObject) := mkERRBMor { ebm_map : nat -> nat; ebm_bounded : forall i, (i < eo_size A)%nat -> (ebm_map i < eo_size A)%nat; ebm_preserves_roles : forall i, (i < eo_size A)%nat -> eo_role A (ebm_map i) = eo_role A i; ebm_preserves_rules : forall i j, (i < eo_size A)%nat -> (j < eo_size A)%nat -> eo_rule A i j = true -> eo_rule A (ebm_map i) (ebm_map j) = true; }.",
@@ -176869,7 +176805,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -177199,7 +177135,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -178100,7 +178036,7 @@
   "claim": "[^1]: `src/foundation/ERRCategory.v` (13 `Qed`, 0 `Admitted`, **0 аксиом** — файл импортирует лишь `Stdlib`, без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`, `err_bid_right`, `err_c",
   "theorem": "err_bcompose",
   "file": "src/foundation/ERRCategory.v",
-  "file_line": 138,
+  "file_line": 107,
   "file_num": 244,
   "kind": "Definition",
   "statement": "Definition err_bcompose (A : ERRObject) (g f : ERRBMorphism A) : ERRBMorphism A.",
@@ -178113,7 +178049,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -178122,7 +178058,7 @@
   "claim": "[^1]: `src/foundation/ERRCategory.v` (13 `Qed`, 0 `Admitted`, **0 аксиом** — файл импортирует лишь `Stdlib`, без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`, `err_bid_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте. Категория со стрелками между разными объектами — `src/category/ERRCategoryRecord.v` (44 `Qed`, 0 `Admitted`; все 63 объявления замкнуты по `Print Assumptions`): `ERRArrow`, `arrow_eq`, `arrow_comp`, `ERRCat`, `unbounded_morphisms_do_not_compose`, `endo_compose_agrees`, `automorphism_is_iso`, `iso_gives_automorphism`, `seeds_ordered_by_arrows`, `distinct_roles_rigid`, `seed_automorphisms_trivial`, `automorphisms_of_objects_from_distinction_trivial`, `shared_role_gives_symmetry`. В `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом) доказана биективная характеризация изоморфизмов `err_uniform` (`uniform_iso_iff_bounded_bijection`), исчерпывающая классификация неабелевой группы $S_3$ из ровно шести автоморфизмов трёхэлементного объекта `err_uniform` ($n=3$: `s3_all_six_are_isos`, `err_uniform_3_aut_nonabelian`, `err_uniform_3_aut_exactly_six`, `s3_six_pairwise_distinct`) и построен полный и верный функтор `UniformERRFunctor` (`uniform_err_functor_full_and_faithful`). Параллельная категорная и 2-категорная линия функциональных систем `FunctionalSystem` развёрнута в `src/foundation/` (`ERRSubobjectClassifier.v`, 7 `Qed`; `ERR2Category.v`, 11 `Qed`; `ERR2CategoryHom.v`, 10 `Qed`; `ERRSystemBridge.v`, 6 `Qed`; все замкнуты по `Print Assumptions`).",
   "theorem": "err_bcompose_assoc",
   "file": "src/foundation/ERRCategory.v",
-  "file_line": 165,
+  "file_line": 134,
   "file_num": 244,
   "kind": "Lemma",
   "statement": "Lemma err_bcompose_assoc : forall A (f g h : ERRBMorphism A) i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i.",
@@ -178134,7 +178070,7 @@
   "lines": [
    217
   ],
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -178143,7 +178079,7 @@
   "claim": "[^1]: `src/foundation/ERRCategory.v` (13 `Qed`, 0 `Admitted`, **0 аксиом** — файл импортирует лишь `Stdlib`, без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`, `err_bid_right`, `err_c",
   "theorem": "err_bid",
   "file": "src/foundation/ERRCategory.v",
-  "file_line": 126,
+  "file_line": 95,
   "file_num": 244,
   "kind": "Definition",
   "statement": "Definition err_bid (A : ERRObject) : ERRBMorphism A.",
@@ -178156,7 +178092,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -178165,7 +178101,7 @@
   "claim": "[^1]: `src/foundation/ERRCategory.v` (13 `Qed`, 0 `Admitted`, **0 аксиом** — файл импортирует лишь `Stdlib`, без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`, `err_bid_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте. Категория со стрелками между разными объектами — `src/category/ERRCategoryRecord.v` (44 `Qed`, 0 `Admitted`; все 63 объявления замкнуты по `Print Assumptions`): `ERRArrow`, `arrow_eq`, `arrow_comp`, `ERRCat`, `unbounded_morphisms_do_not_compose`, `endo_compose_agrees`, `automorphism_is_iso`, `iso_gives_automorphism`, `seeds_ordered_by_arrows`, `distinct_roles_rigid`, `seed_automorphisms_trivial`, `automorphisms_of_objects_from_distinction_trivial`, `shared_role_gives_symmetry`. В `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом) доказана биективная характеризация изоморфизмов `err_uniform` (`uniform_iso_iff_bounded_bijection`), исчерпывающая классификация неабелевой группы $S_3$ из ровно шести автоморфизмов трёхэлементного объекта `err_uniform` ($n=3$: `s3_all_six_are_isos`, `err_uniform_3_aut_nonabelian`, `err_uniform_3_aut_exactly_six`, `s3_six_pairwise_distinct`) и построен полный и верный функтор `UniformERRFunctor` (`uniform_err_functor_full_and_faithful`). Параллельная категорная и 2-категорная линия функциональных систем `FunctionalSystem` развёрнута в `src/foundation/` (`ERRSubobjectClassifier.v`, 7 `Qed`; `ERR2Category.v`, 11 `Qed`; `ERR2CategoryHom.v`, 10 `Qed`; `ERRSystemBridge.v`, 6 `Qed`; все замкнуты по `Print Assumptions`).",
   "theorem": "err_bid_left",
   "file": "src/foundation/ERRCategory.v",
-  "file_line": 170,
+  "file_line": 139,
   "file_num": 244,
   "kind": "Lemma",
   "statement": "Lemma err_bid_left : forall A (f : ERRBMorphism A) i, ebm_map A (err_bcompose A (err_bid A) f) i = ebm_map A f i.",
@@ -178177,7 +178113,7 @@
   "lines": [
    217
   ],
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -178186,7 +178122,7 @@
   "claim": "[^1]: `src/foundation/ERRCategory.v` (13 `Qed`, 0 `Admitted`, **0 аксиом** — файл импортирует лишь `Stdlib`, без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`, `err_bid_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте. Категория со стрелками между разными объектами — `src/category/ERRCategoryRecord.v` (44 `Qed`, 0 `Admitted`; все 63 объявления замкнуты по `Print Assumptions`): `ERRArrow`, `arrow_eq`, `arrow_comp`, `ERRCat`, `unbounded_morphisms_do_not_compose`, `endo_compose_agrees`, `automorphism_is_iso`, `iso_gives_automorphism`, `seeds_ordered_by_arrows`, `distinct_roles_rigid`, `seed_automorphisms_trivial`, `automorphisms_of_objects_from_distinction_trivial`, `shared_role_gives_symmetry`. В `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом) доказана биективная характеризация изоморфизмов `err_uniform` (`uniform_iso_iff_bounded_bijection`), исчерпывающая классификация неабелевой группы $S_3$ из ровно шести автоморфизмов трёхэлементного объекта `err_uniform` ($n=3$: `s3_all_six_are_isos`, `err_uniform_3_aut_nonabelian`, `err_uniform_3_aut_exactly_six`, `s3_six_pairwise_distinct`) и построен полный и верный функтор `UniformERRFunctor` (`uniform_err_functor_full_and_faithful`). Параллельная категорная и 2-категорная линия функциональных систем `FunctionalSystem` развёрнута в `src/foundation/` (`ERRSubobjectClassifier.v`, 7 `Qed`; `ERR2Category.v`, 11 `Qed`; `ERR2CategoryHom.v`, 10 `Qed`; `ERRSystemBridge.v`, 6 `Qed`; все замкнуты по `Print Assumptions`).",
   "theorem": "err_bid_right",
   "file": "src/foundation/ERRCategory.v",
-  "file_line": 174,
+  "file_line": 143,
   "file_num": 244,
   "kind": "Lemma",
   "statement": "Lemma err_bid_right : forall A (f : ERRBMorphism A) i, ebm_map A (err_bcompose A f (err_bid A)) i = ebm_map A f i.",
@@ -178198,7 +178134,7 @@
   "lines": [
    217
   ],
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -178207,7 +178143,7 @@
   "claim": "[^1]: `src/foundation/ERRCategory.v` (13 `Qed`, 0 `Admitted`, **0 аксиом** — файл импортирует лишь `Stdlib`, без `Distinction` и `Classical`): `ERRObject`, `ERRBMorphism`, `err_bid`, `err_bcompose`, `err_bcompose_assoc`, `err_bid_left`, `err_bid_right`, `err_category_synthesis` — моноид ограниченных эндоморфизмов на каждом объекте. Категория со стрелками между разными объектами — `src/category/ERRCategoryRecord.v` (44 `Qed`, 0 `Admitted`; все 63 объявления замкнуты по `Print Assumptions`): `ERRArrow`, `arrow_eq`, `arrow_comp`, `ERRCat`, `unbounded_morphisms_do_not_compose`, `endo_compose_agrees`, `automorphism_is_iso`, `iso_gives_automorphism`, `seeds_ordered_by_arrows`, `distinct_roles_rigid`, `seed_automorphisms_trivial`, `automorphisms_of_objects_from_distinction_trivial`, `shared_role_gives_symmetry`. В `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом) доказана биективная характеризация изоморфизмов `err_uniform` (`uniform_iso_iff_bounded_bijection`), исчерпывающая классификация неабелевой группы $S_3$ из ровно шести автоморфизмов трёхэлементного объекта `err_uniform` ($n=3$: `s3_all_six_are_isos`, `err_uniform_3_aut_nonabelian`, `err_uniform_3_aut_exactly_six`, `s3_six_pairwise_distinct`) и построен полный и верный функтор `UniformERRFunctor` (`uniform_err_functor_full_and_faithful`). Параллельная категорная и 2-категорная линия функциональных систем `FunctionalSystem` развёрнута в `src/foundation/` (`ERRSubobjectClassifier.v`, 7 `Qed`; `ERR2Category.v`, 11 `Qed`; `ERR2CategoryHom.v`, 10 `Qed`; `ERRSystemBridge.v`, 6 `Qed`; все замкнуты по `Print Assumptions`).",
   "theorem": "err_category_synthesis",
   "file": "src/foundation/ERRCategory.v",
-  "file_line": 204,
+  "file_line": 173,
   "file_num": 244,
   "kind": "Theorem",
   "statement": "Theorem err_category_synthesis : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i) /\\ (forall A f i, ebm_map A (err_bcompose A (err_bid A) f) i = ebm_map A f i) /\\ (forall A f i, ebm_map A (err_bcompose A f (err_bid A)) i = ebm_map A f i).",
@@ -178219,7 +178155,7 @@
   "lines": [
    217
   ],
-  "file_sha": "dce666fe29fe8c0937b87ae2988a516cad01d863"
+  "file_sha": "8cbc2285f28aaef010a67eda7c33cc268329c662"
  },
  {
   "batch": "audit-part-14",
@@ -187609,7 +187545,7 @@
   "claim": "знак — `src/SeriesConvergence.v` (22 `Qed`: `geometric_series_cauchy`, `comparison_test`, `absolute_convergence`; **0 аксиом**). Произведение Коши — `src/CauchyProduct.v` (23 `Qed`, 0 `Admitted`): `mertens_cauchy_abs` — пр",
   "theorem": "absolute_convergence",
   "file": "src/SeriesConvergence.v",
-  "file_line": 445,
+  "file_line": 440,
   "file_num": 1057,
   "kind": "Theorem",
   "statement": "Theorem absolute_convergence : forall (a : nat -> Q) (b : nat -> Q), (forall n, Qabs (a n) <= b n) -> is_cauchy (partial_sum b) -> is_cauchy (partial_sum a).",
@@ -187621,7 +187557,7 @@
   "lines": [
    174
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-16",
@@ -187678,7 +187614,7 @@
   "claim": "а и мажорантный признак — `src/SeriesConvergence.v` (22 `Qed`: `geometric_series_cauchy`, `comparison_test`, `absolute_convergence`; **0 аксиом**). Произведение Коши — `src/CauchyProduct.v` (23 `Qed`, 0 `Admitted`): `",
   "theorem": "comparison_test",
   "file": "src/SeriesConvergence.v",
-  "file_line": 421,
+  "file_line": 416,
   "file_num": 1057,
   "kind": "Theorem",
   "statement": "Theorem comparison_test : forall (a b : nat -> Q), (forall n, 0 <= a n) -> (forall n, 0 <= b n) -> (forall n, a n <= b n) -> is_cauchy (partial_sum b) -> is_cauchy (partial_sum a).",
@@ -187690,7 +187626,7 @@
   "lines": [
    174
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-16",
@@ -187699,7 +187635,7 @@
   "claim": "димость геометрического ряда и мажорантный признак — `src/SeriesConvergence.v` (22 `Qed`: `geometric_series_cauchy`, `comparison_test`, `absolute_convergence`; **0 аксиом**). Произведение Коши — `src/CauchyProduct.v` (23 `Qed",
   "theorem": "geometric_series_cauchy",
   "file": "src/SeriesConvergence.v",
-  "file_line": 395,
+  "file_line": 390,
   "file_num": 1057,
   "kind": "Theorem",
   "statement": "Theorem geometric_series_cauchy : forall (r : Q), 0 <= r -> r < 1 -> is_cauchy (partial_sum (fun k => Qpow r k)).",
@@ -187711,7 +187647,7 @@
   "lines": [
    174
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-16",
@@ -187820,7 +187756,7 @@
    181
   ],
   "auto": true,
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-16",
@@ -189298,7 +189234,7 @@
   "claim": " из `src/MonotoneConvergence.v` (15 `Qed`) и то, что из неё выводится; в файлах Части это `partial_sum_nonneg_bound`, `conv_cauchy`, `partial_sum_abs_cauchy` и `mertens_cauchy_product`.",
   "theorem": "partial_sum_nonneg_bound",
   "file": "src/SeriesConvergence.v",
-  "file_line": 329,
+  "file_line": 324,
   "file_num": 1057,
   "kind": "Lemma",
   "statement": "Lemma partial_sum_nonneg_bound : forall (a : nat -> Q) (B : Q), (forall n, 0 <= a n) -> (forall n, partial_sum a n <= B) -> is_cauchy (partial_sum a).",
@@ -189310,7 +189246,7 @@
   "lines": [
    140
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-16",
@@ -190109,7 +190045,7 @@
   "claim": "- Теорема Таннери в нашей системе *аксиомо-свободна* — «Closed under the global context», — и таков же конечный Фубини. Аналитический клей, лицензирующий перестановку, вполне конструктивен, как и конструкции, которые он соединяет (`series_limit`, $\\exp_{ℝ}$).",
   "theorem": "series_limit",
   "file": "src/SeriesConvergence.v",
-  "file_line": 591,
+  "file_line": 586,
   "file_num": 1057,
   "kind": "Definition",
   "statement": "Definition series_limit (a : nat -> Q) (H : is_cauchy (partial_sum a)) : CauchySeq := mkCauchy (partial_sum a) H.",
@@ -190122,7 +190058,7 @@
    106
   ],
   "auto": true,
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-16",
@@ -193940,7 +193876,7 @@
   "claim": "[^8]: `q_inc_bounded_cauchy` в `src/MonotoneConvergence.v`; на ней же стоят `partial_sum_nonneg_bound` (`src/SeriesConvergence.v`) и `mertens_cauchy_product`. Аксиома одна — `Classical_Pr",
   "theorem": "partial_sum_nonneg_bound",
   "file": "src/SeriesConvergence.v",
-  "file_line": 329,
+  "file_line": 324,
   "file_num": 1057,
   "kind": "Lemma",
   "statement": "Lemma partial_sum_nonneg_bound : forall (a : nat -> Q) (B : Q), (forall n, 0 <= a n) -> (forall n, partial_sum a n <= B) -> is_cauchy (partial_sum a).",
@@ -193952,7 +193888,7 @@
   "lines": [
    181
   ],
-  "file_sha": "fb6e2ba8f2a4b220b03b1ced046261a2d186483e"
+  "file_sha": "e4457df551ae75b48cd702f5f9ca1249e1bdacf5"
  },
  {
   "batch": "audit-part-16",

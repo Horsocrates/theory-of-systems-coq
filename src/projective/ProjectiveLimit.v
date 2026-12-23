@@ -13,7 +13,7 @@
 (*  - Contraction fixed points                                               *)
 (*                                                                            *)
 (*  Part of: Theory of Systems — Projective Systems (P4 Frontier)            *)
-(*  STATUS: ?? Qed (+?? Defined), 0 Admitted                                 *)
+(*  STATUS: 35 Qed (+1 Defined), 0 Admitted                                  *)
 (*  AXIOMS: none (since 2026-12-01; before: classic via MonotoneConvergence)  *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
@@ -754,35 +754,35 @@ Qed.
 (*                    PART VII: STRUCTURAL OBSERVATIONS                       *)
 (* ========================================================================= *)
 
-(** Q with Qdist is a MetricProjSys (via const_sys) *)
+(** Q with Qdist as a MetricProjSys (via const_sys): not built in this file. *)
 (** Note: Qdist is NOT bounded, so we'd need to cap it.
-    This is a structural observation. *)
-(** Q_is_metric_proj_sys: const_sys Q has identity projection.
-    REAL PROOF: see ProjectiveStrengthened.v: Q_const_sys_projection *)
-Lemma Q_is_metric_proj_sys : (0 = 0)%nat.
-Proof. reflexivity. Qed.
+    This is a remark, not a statement. *)
+(** Q_is_metric_proj_sys: removed 23.12.2026 - the lemma stated 0 = 0.
+    Proved on const_sys Q: Q_const_sys_projection (ProjectiveStrengthened.v),
+    the projection of the constant system is the identity. No lemma stands
+    here now. *)
 
-(** QVec_tower MetricProjSys: proved structurally in QuantumTower.v.
-    REAL PROOF: see ProjectiveStrengthened.v: norm_sq_nonneg_at *)
-Lemma QVec_tower_is_metric_proj_sys : (0 = 0)%nat.
-Proof. reflexivity. Qed.
+(** QVec_tower_is_metric_proj_sys: removed 23.12.2026 - the lemma stated
+    0 = 0. A MetricProjSys on the QVec tower is not built here. Proved on
+    the tower: norm_sq_nonneg_at (ProjectiveStrengthened.v), the squared
+    norm of a stage is nonnegative. *)
 
-(** P4 limit = ProjElem (compatible sequence of finite stages).
-    REAL PROOF: see ProjectiveStrengthened.v: P4_projective_element_finite_at_stage *)
-Lemma P4_limit_as_process : (0 = 0)%nat.
-Proof. reflexivity. Qed.
+(** P4_limit_as_process: removed 23.12.2026 - the lemma stated 0 = 0.
+    Reading: a P4 limit is a ProjElem, a compatible sequence of finite
+    stages. Proved: P4_projective_compatibility (ProjectiveStrengthened.v),
+    the stage n+1 projects to the stage n. *)
 
-(** Cauchy seq in const tower: constant process is ProjElem.
-    REAL PROOF: see ProjectiveStrengthened.v: const_process_is_proj_elem *)
-Lemma cauchy_seq_in_const_tower : (0 = 0)%nat.
-Proof. reflexivity. Qed.
+(** cauchy_seq_in_const_tower: removed 23.12.2026 - the lemma stated 0 = 0.
+    Proved: const_process_is_proj_elem (ProjectiveStrengthened.v), for every
+    rational q there is a ProjElem of the constant system equal to q at
+    every stage. Cauchy sequences do not occur in that statement. *)
 
 (* ========================================================================= *)
 (*                    SUMMARY                                                 *)
 (* ========================================================================= *)
 
 (**
-  STATUS: 39 Qed, 0 Defined, 0 Admitted
+  STATUS: 35 Qed, 1 Defined, 0 Admitted
   AXIOMS: none (since 2026-12-01: frechet_partials_cauchy is proved by the
   explicit tail bound proj_dist_partial_tail; before: classic via
   MonotoneConvergence)
@@ -819,6 +819,6 @@ Proof. reflexivity. Qed.
     proj_banach_principle, proj_fixed_unique
 
   Part VII — Structural Observations:
-    Q_is_metric_proj_sys, QVec_tower_is_metric_proj_sys,
-    P4_limit_as_process, cauchy_seq_in_const_tower
+    no lemmas: four lemmas that stated 0 = 0 were removed on 23.12.2026
+    (see the notes in Part VII of the file)
 *)

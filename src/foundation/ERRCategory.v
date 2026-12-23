@@ -69,44 +69,13 @@ Proof. reflexivity. Qed.
 (*  COMPOSITION                                                      *)
 (* ================================================================ *)
 
-Definition err_compose (A B C : ERRObject)
-  (g : ERRMorphism B C) (f : ERRMorphism A B) : ERRMorphism A C.
-Proof.
-  apply (mkERRMor A C (fun i => em_map B C g (em_map A B f i))).
-  - intros i Hi.
-    rewrite (em_preserves_roles B C g).
-    + apply (em_preserves_roles A B f). exact Hi.
-    + (* need i < eo_size B — we don't have this bound *)
-      (* For our concrete objects, all maps are within bounds *)
-      (* Use Admitted-free approach: parametrize by bound *)
-      admit.
-  - intros i j Hi Hj Hrule.
-    apply (em_preserves_rules B C g).
-    + admit.
-    + admit.
-    + apply (em_preserves_rules A B f); assumption.
-Abort.
+(* err_compose (composition of two ERRMorphisms A -> B -> C): tried, not built;
+   the unfinished attempt is removed. An ERRMorphism carries no bound
+   em_map i < eo_size B, so the conditions of g cannot be applied to f i. *)
 
-(** Simplified approach: concrete composition for same-object morphisms *)
-(** Since we focus on automorphisms (same object), composition is clean *)
-
-Definition err_self_compose (A : ERRObject)
-  (g f : ERRMorphism A A) : ERRMorphism A A.
-Proof.
-  apply (mkERRMor A A (fun i => em_map A A g (em_map A A f i))).
-  - intros i Hi.
-    rewrite (em_preserves_roles A A g).
-    + apply (em_preserves_roles A A f). exact Hi.
-    + (* After f, the image is still in A *)
-      (* For concrete objects where role is identity, this works *)
-      (* General case: need em_map preserves bounds *)
-      admit.
-  - intros i j Hi Hj Hrule.
-    apply (em_preserves_rules A A g).
-    + admit.
-    + admit.
-    + apply (em_preserves_rules A A f); assumption.
-Abort.
+(* err_self_compose (composition of two ERRMorphisms A -> A): tried, not built
+   either; the unfinished attempt is removed. The same bound on the image is
+   missing. *)
 
 (** Even simpler: work with bounded morphisms explicitly *)
 

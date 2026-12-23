@@ -1816,7 +1816,7 @@
     ],
     "uniqueness": {"score": 2, "level": "methods", "claim": "Сходимость рядов над Q (геометрический Cauchy, comparison, absolute, Бернулли) конструктивно.", "caveat": "Тесты сходимости классичны; вклад — конструктивное Q-исполнение."},
     "tags": ["series", "geometric", "comparison-test", "convergence", "methods"],
-    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства сравнения и абсолютной сходимости — прямо из критерия Коши, без теоремы о монотонной последовательности; на `classic` осталась `partial_sum_nonneg_bound`."
+    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства сравнения и абсолютной сходимости — прямо из критерия Коши, без теоремы о монотонной последовательности; на `classic` осталась `partial_sum_nonneg_bound`. Dec 2026: the aborted attempt partial_sum_tail is removed from the file (decision 550-B of 2026-12-23); a note stands in its place; earlier mentions of Abort in this record describe the state before that."
   },
   {
     "num": 611, "path": "src/MonotoneConvergence.v", "cluster": "src",
@@ -2091,7 +2091,7 @@
       {"name": "grid_point_in_aux", "kind": "Lemma", "role": ""},
       {"name": "grid_point_in_list", "kind": "Lemma", "role": ""},
       {"name": "argmax_in_list", "kind": "Lemma", "role": ""},
-      {"name": "argmax_is_max/max_list_attained/attained_classical/max_on_grid_attained/f_bounded_by_grid_max", "kind": "Lemma", "role": "★ максимум сетки достигается (по значению)"},
+      {"name": "argmax_is_max/max_list_attained_classical/max_on_grid_attained/f_bounded_by_grid_max", "kind": "Lemma", "role": "★ максимум сетки достигается (по значению)"},
       {"name": "max_list_elem_le", "kind": "Lemma", "role": ""},
       {"name": "max_list_le_bound", "kind": "Lemma", "role": ""},
       {"name": "f_argmax_eq_max_list", "kind": "Lemma", "role": ""},
@@ -2125,7 +2125,7 @@
     ],
     "uniqueness": {"score": 2, "level": "methods", "claim": "EVT через argmax по значению над Q — рабочий, но замещённый путь (индексный надёжнее из-за Qeq-vs-Leibniz).", "caveat": "EVT-аппроксимация стандартна; СУПЕРСЕДЕД EVT_idx (decision-log 2026-01-18). Ценность — контекст дизайн-решения вены B."},
     "tags": ["EVT", "argmax-by-value", "superseded", "methods"],
-    "notes": "Superseded by EVT_idx (argmax-by-index) per Decision Log 2026-01-18 (Qeq vs Leibniz)."
+    "notes": "Superseded by EVT_idx (argmax-by-index) per Decision Log 2026-01-18 (Qeq vs Leibniz). Dec 2026: the aborted attempt max_list_attained is removed from the file (decision 550-B of 2026-12-23); a note with the reason stands in its place; earlier mentions of Abort in this record describe the state before that."
   },
   {
     "num": 1048, "path": "src/RealPointMetric.v", "cluster": "src",
