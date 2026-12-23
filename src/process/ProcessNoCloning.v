@@ -154,14 +154,14 @@ Qed.
 
 (** Concrete: alpha = beta = 5/7 *)
 (** alpha * beta = (25/49, 0), norm^2 = 625/2401 > 0 *)
-Lemma concrete_no_clone :
+Lemma no_cloning_premise_5_7 :
   qi_norm2 (qi_mul (mkQi (5 # 7) 0) (mkQi (5 # 7) 0)) > 0.
 Proof.
   unfold qi_norm2, qi_mul. simpl. lra.
 Qed.
 
 (** Complex superposition also can't be cloned *)
-Lemma complex_no_clone :
+Lemma no_cloning_premise_complex :
   qi_norm2 (qi_mul (mkQi (3 # 5) (4 # 5)) (mkQi (1 # 2) 0)) > 0.
 Proof.
   unfold qi_norm2, qi_mul. simpl. lra.
@@ -193,14 +193,14 @@ Qed.
 (** The intended reading (not proved): Rules are Q[i]-linear functions, *)
 (** so an operation built from Rules is linear and does not clone. *)
 (** The statement below: the squared modulus of (5/7)*(5/7) is positive *)
-Theorem no_cloning_from_err :
+Theorem no_cloning_premise_5_7_restated :
   (* Rules and their sequences are not objects of this file *)
   (* Linearity of Rules is not stated here *)
   (* The inequality is the premise of no_cloning *)
   (* for alpha = beta = 5/7 *)
   (qi_norm2 (qi_mul (mkQi (5 # 7) 0) (mkQi (5 # 7) 0)) > 0).
 Proof.
-  apply concrete_no_clone.
+  apply no_cloning_premise_5_7.
 Qed.
 
 Theorem phase_47_complete :
@@ -214,5 +214,5 @@ Theorem phase_47_complete :
 Proof.
   split.
   - apply no_cloning.
-  - apply concrete_no_clone.
+  - apply no_cloning_premise_5_7.
 Qed.

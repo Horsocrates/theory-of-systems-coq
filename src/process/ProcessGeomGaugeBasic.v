@@ -62,7 +62,7 @@ Lemma geom_gauge_has_rules :
 Proof. intros. apply F_preserves_id. Qed.
 
 (** E/R/R completeness: all three components exist *)
-Lemma geom_gauge_err_complete :
+Lemma geom_gauge_inhabited_F_id :
   (exists G : QGeometry, True) /\
   (exists gc : GaugeConfig, True) /\
   (forall G, gauge_mor_eq (F_obj G) (F_obj G)
@@ -121,7 +121,7 @@ Proof.
 Qed.
 
 (** ★ F and G give complementary (incomplete) views *)
-Lemma complementarity_visible :
+Lemma round_trip_values :
   effective_length 1 == 1 # 2 /\
   (forall gc k, (k < length (gc_edges (F_obj (G_obj gc))))%nat ->
     gc_nth_link (F_obj (G_obj gc)) k == 1).

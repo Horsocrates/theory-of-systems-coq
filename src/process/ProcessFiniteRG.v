@@ -129,7 +129,7 @@ Proof. exact rg_decreases_above_4. Qed.
 
 (** The two fixed points of rg_step. Asymptotic freedom is read at u = 0, *)
 (** confinement at u = 4; both readings remain a horizon *)
-Theorem af_and_confinement :
+Theorem rg_step_fixes_0_and_4 :
   rg_step 0 == 0 /\ rg_step 4 == 4.
 Proof.
   split.

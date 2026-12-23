@@ -184,7 +184,7 @@ Proof. exact suppression_decreasing. Qed.
 (* ================================================================== *)
 
 (** ★ Neutrino mass from E/R/R seesaw *)
-Theorem neutrino_mass_from_err :
+Theorem suppression_15_value :
   (* At distance 15: m_ν/m_D ≈ 7×10⁻⁸ *)
   neutrino_suppression 15 == 1 # 14348907.
 Proof. exact nu_at_15. Qed.

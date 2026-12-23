@@ -4987,14 +4987,14 @@
       {"name": "rg_pos", "kind": "Theorem", "role": "0<u<8 ⟹ 0<rg_step u: поток сохраняет положительность (делегирует rg_step_positive)"},
       {"name": "rg_below_fp", "kind": "Theorem", "role": "0<u<4 ⟹ u<rg_step u: ниже 4 связь растёт (делегирует rg_increases_below_4)"},
       {"name": "rg_above_fp", "kind": "Theorem", "role": "u>4 ⟹ rg_step u<u: выше 4 связь убывает (делегирует rg_decreases_above_4)"},
-      {"name": "af_and_confinement", "kind": "Theorem", "role": "rg_step 0==0 ∧ rg_step 4==4: асимптотическая свобода (UV) и конфайнмент (IR) вместе"},
+      {"name": "rg_step_fixes_0_and_4", "kind": "Theorem", "role": "rg_step 0==0 ∧ rg_step 4==4: асимптотическая свобода (UV) и конфайнмент (IR) вместе"},
       {"name": "finite_rg_summary", "kind": "Theorem", "role": "сводка: квадратичное значение + орбитальный шаг + обе неподвижные точки в одной конъюнкции"},
       {"name": "finite_rg_count", "kind": "Definition", "role": "числовая метка := 18%nat (заявленный размер файла; фактически 13 Qed)"}
     ],
     "key_lemmas": [
       {"name": "rg_values", "analysis": "Капля P4-новизны файла: отображение РГ β↦4β/(1+β) вычислено ТОЧНО над Q на четырёх входах (1↦2, 3/2↦12/5, 4↦16/5, 100↦400/101) — никакого расходящегося интеграла, только рациональная дробь. Это Element-сторона потока: масштабное преобразование как конкретное вычислимое отображение Q→Q. Честно: значения тривиальны (подстановка), а сами факты делегированы в gauge.ExactRGProcess; ценность — постановка РГ как точечного рационального отображения, а не пертурбативного ряда.", "tags": ["exact-Q", "rg-map", "no-divergence", "P4"]},
       {"name": "coupling_step_2", "analysis": "Орбита как процесс nat→Q, развёрнутая явно: coupling_at_step 1 2 == 175/64 доказывается прямым unfold rg_iterate/rg_step и Qeq;simpl;lia. Вместе с coupling_step_0/1 и coupling_increases даёт три точки траектории 1.000→1.750→2.734, монотонно приближающейся к неподвижной точке 4. Иллюстрирует тезис: РГ-поток = детерминированная итерация сжатия над Q (потенциальная развёртка), а не завершённый предел.", "tags": ["orbit", "process-sequence", "monotone", "fixed-point-approach"]},
-      {"name": "af_and_confinement", "analysis": "Сводит два качественно противоположных физических режима к двум неподвижным точкам ОДНОГО рационального отображения: rg_step 0==0 (УФ, асимптотическая свобода) и rg_step 4==4 (ИК, конфайнмент). Это re-framing, не теорема: оба факта делегированы (rg_step_zero, rg_fixed_point_4); новое — их совместная подача как двух концов потока. Континуум-предел между ними (само утверждение о сходимости к 4) здесь НЕ строится — это role-limit, отнесённый к импортированным Banach-результатам.", "tags": ["asymptotic-freedom", "confinement", "fixed-points", "re-framing"]}
+      {"name": "rg_step_fixes_0_and_4", "analysis": "Сводит два качественно противоположных физических режима к двум неподвижным точкам ОДНОГО рационального отображения: rg_step 0==0 (УФ, асимптотическая свобода) и rg_step 4==4 (ИК, конфайнмент). Это re-framing, не теорема: оба факта делегированы (rg_step_zero, rg_fixed_point_4); новое — их совместная подача как двух концов потока. Континуум-предел между ними (само утверждение о сходимости к 4) здесь НЕ строится — это role-limit, отнесённый к импортированным Banach-результатам.", "tags": ["asymptotic-freedom", "confinement", "fixed-points", "re-framing"]}
     ],
     "uniqueness": {
       "score": 3,
@@ -5365,7 +5365,7 @@
     },
     "lemmas": [
       {"name": "diag_preserves_L2", "kind": "Lemma", "role": "★ диагональный оператор с |eigenvals|≤Be сохраняет L²: in_L2 (eigenvals·f) (Be²·Bf) (длинная индукция + Коши-оценки)"},
-      {"name": "op_zero_on_L2_zero", "kind": "Lemma", "role": "любой оператор на L2_zero == оператор на (fun _=>0) (reflexivity)"},
+      {"name": "op_L2_zero_unfold", "kind": "Lemma", "role": "любой оператор на L2_zero == оператор на (fun _=>0) (reflexivity)"},
       {"name": "diag_on_zero", "kind": "Lemma", "role": "диагональный оператор на L2_zero == 0"},
       {"name": "diag_eigenvalue_is_process", "kind": "Lemma", "role": "при k<n eigenvalue_process диагонали == eigenvals k (делегирует diag_eigenvalue)"},
       {"name": "diag_gap_positive", "kind": "Lemma", "role": "разделённые eigenvals 0≠1 ⟹ существует δ>0, ограничивающая spectral_gap_process снизу"},
@@ -5468,7 +5468,7 @@
     "imports": ["Stdlib: QArith, Lia", "ToS: process.ProcessCore", "ToS: process.ProcessRGRigorConnection", "ToS: process.ProcessContinuumGapConnection", "ToS: process.ProcessMillenniumConnection", "ToS: process.ProcessOS123Connection", "ToS: process.ProcessGlobalGapConnection", "ToS: process.ProcessExactSpectrumConnection", "ToS: process.ProcessSU2DetailConnection"],
     "err": {
       "elements": "семь connection-сводок g1_summary..g7_summary (каждая = переэкспорт *_complete из своего файла); конкретные rg_gap 1/2 и su2_mass_gap β.",
-      "roles": "каждая gK_summary — роль-указатель на отдельный кластер доказательств; gauge_fully_connected — роль-'печать связности'; gauge_mass_gap_chain — роль-агрегатор положительности щели.",
+      "roles": "каждая gK_summary — роль-указатель на отдельный кластер доказательств; eighty_three_positive — роль-'печать связности'; gauge_mass_gap_chain — роль-агрегатор положительности щели.",
       "rules": "связность = одновременная доступность всех семи сводок из одного файла; цепочка щели = конъюнкция rg_gap_positive_1/2 и su2_mass_gap_positive для всех β∈(0,8).",
       "p4": "финитный фасад: единый файл агрегирует конечный список уже-доказанных кластеров; 'связность' выражена счётной заглушкой (83>0), а не самой структурой — Element-сторона (перечисление), не содержательная теорема."
     },
@@ -5480,20 +5480,20 @@
       {"name": "g5_summary", "kind": "Definition", "role": "переэкспорт tensor_gap_number_positive (щель >0 для всех β)"},
       {"name": "g6_summary", "kind": "Definition", "role": "переэкспорт t3_gap_value_positive (точные собственные значения при K=8)"},
       {"name": "g7_summary", "kind": "Definition", "role": "переэкспорт su2_detail_complete (кватернионы, характеры, поправки)"},
-      {"name": "gauge_fully_connected", "kind": "Theorem", "role": "★ скрепляющая 'печать': (83>0)%nat доказана lia (заглушка-маркер связности 83+ модулей)"},
+      {"name": "eighty_three_positive", "kind": "Theorem", "role": "★ скрепляющая 'печать': (83>0)%nat доказана lia (заглушка-маркер связности 83+ модулей)"},
       {"name": "gauge_mass_gap_chain", "kind": "Theorem", "role": "★ реальная конъюнкция: 0<rg_gap 1, 0<rg_gap 2, и ∀β∈(0,8) 0<su2_mass_gap β"},
       {"name": "total_gauge_connection_count", "kind": "Definition", "role": "счётчик-метка := 210 (не теорема)"}
     ],
     "key_lemmas": [
       {"name": "gauge_mass_gap_chain", "analysis": "Единственная содержательная теорема файла: конъюнкция трёх уже-доказанных фактов положительности щели — rg_gap_positive_1, rg_gap_positive_2 и su2_mass_gap_positive (последний КВАНТИФИЦИРОВАН по всем β∈(0,8)). Реальный квантор по β делает её сильнее простой проверки точек; но всё содержание заимствовано из LatticeRG и SU2TransferMatrix — здесь только агрегация (exact ...).", "tags": ["mass-gap", "aggregation", "quantified"]},
-      {"name": "gauge_fully_connected", "analysis": "ОБРАЗЕЦ ОВЕРБРЕНДИНГА: формулировка-комментарий заявляет 'complete 5-level YM argument', 'all 9 proof gaps closed', '~2000+ gauge Qed', а доказанное утверждение — (83 > 0)%nat, закрытое lia. Это маркер-заглушка, не математический факт о Янг-Миллсе. Честный читатель должен понимать: связность реальна (импорты компилируются), но ТЕОРЕМА здесь не несёт содержания Millennium.", "tags": ["over-branding", "placeholder", "millennium", "honesty-flag"]}
+      {"name": "eighty_three_positive", "analysis": "ОБРАЗЕЦ ОВЕРБРЕНДИНГА: формулировка-комментарий заявляет 'complete 5-level YM argument', 'all 9 proof gaps closed', '~2000+ gauge Qed', а доказанное утверждение — (83 > 0)%nat, закрытое lia. Это маркер-заглушка, не математический факт о Янг-Миллсе. Честный читатель должен понимать: связность реальна (импорты компилируются), но ТЕОРЕМА здесь не несёт содержания Millennium.", "tags": ["over-branding", "placeholder", "millennium", "honesty-flag"]}
     ],
     "classical_counterpart": "Нет классического математического аналога самого файла — это инфраструктурный фасад (re-export hub) над решёточной калибровочной теорией и реконструкцией Остервальдера-Шрадера. Содержательные результаты, на которые он указывает (Banach fixed point для RG, OS-аксиомы, положительность щели), живут в импортируемых файлах, а не здесь.",
     "uniqueness": {
       "score": 0,
       "level": "infrastructure",
       "claim": "Сводный фасад: единая точка входа, переэкспортирующая семь gauge-кластеров и агрегирующая положительность щели в одну конъюнкцию.",
-      "caveat": "0 нового содержания. gauge_fully_connected = (83>0) по lia — заглушка, а не теорема Янг-Миллса; комментарии ('Millennium fully connected', 'all 9 gaps closed', '2000+ Qed') ОВЕРБРЕНДЯТ — флаг честности. g8_theorem_count/total_gauge_connection_count — декоративные счётчики, не доказательства."
+      "caveat": "0 нового содержания. eighty_three_positive = (83>0) по lia — заглушка, а не теорема Янг-Миллса; комментарии ('Millennium fully connected', 'all 9 gaps closed', '2000+ Qed') ОВЕРБРЕНДЯТ — флаг честности. g8_theorem_count/total_gauge_connection_count — декоративные счётчики, не доказательства."
     },
     "tags": ["infrastructure", "facade", "re-export", "gauge", "mass-gap", "over-branding", "honesty-flag"]
   },
@@ -5517,7 +5517,7 @@
       {"name": "mixing_from_10", "kind": "Theorem", "role": "r_derived == 3/10 (exact r_derived_value)"},
       {"name": "weinberg_from_10", "kind": "Theorem", "role": "sin2_weinberg r_derived == 3/13 (exact weinberg_from_derived_r)"},
       {"name": "mass_ratio_from_10", "kind": "Theorem", "role": "1 − sin²θ == 10/13 = m_W²/m_Z² (rewrite + lra)"},
-      {"name": "planck_unification", "kind": "Theorem", "role": "★ κ(0)==1/10 ∧ gut_coupling==1 (гравитация и калибровка одного порядка на Планке)"},
+      {"name": "kappa0_and_gut_coupling_values", "kind": "Theorem", "role": "★ κ(0)==1/10 ∧ gut_coupling==1 (гравитация и калибровка одного порядка на Планке)"},
       {"name": "planck_ratio", "kind": "Lemma", "role": "g²/κ(0) == 10 на Планке (field) — '10, не 10³⁸'"},
       {"name": "free_params_before", "kind": "Definition", "role": "число свободных параметров ДО := 4 (κ,r,α_EM,Λ)"},
       {"name": "free_params_after", "kind": "Definition", "role": "число свободных параметров ПОСЛЕ := 1 (только α_EM)"},
@@ -5735,12 +5735,12 @@
       {"name": "geom_gauge_has_elements", "kind": "Lemma", "role": "у системы Geom-Gauge есть Элементы (свидетель empty_geom 0)"},
       {"name": "geom_gauge_has_roles", "kind": "Lemma", "role": "есть две различимые роли-конфигурации (gc с 0 и !=0 вершинами)"},
       {"name": "geom_gauge_has_rules", "kind": "Lemma", "role": "законы функтора держатся (F сохраняет тождество)"},
-      {"name": "geom_gauge_err_complete", "kind": "Lemma", "role": "E/R/R-полнота: все три компонента существуют"},
+      {"name": "geom_gauge_inhabited_F_id", "kind": "Lemma", "role": "E/R/R-полнота: все три компонента существуют"},
       {"name": "F_preserves_level", "kind": "Lemma", "role": "F переносит geom_at_level n -> gauge_at_level n"},
       {"name": "G_preserves_level", "kind": "Lemma", "role": "G переносит gauge_at_level n -> geom_at_level n"},
       {"name": "both_functors_preserve_level", "kind": "Lemma", "role": "оба функтора сохраняют уровень (конъюнкция)"},
       {"name": "geom_gauge_information_loss", "kind": "Lemma", "role": "★ оба круговых обхода теряют информацию (линки->1, длины->1/2)"},
-      {"name": "complementarity_visible", "kind": "Lemma", "role": "★ eff(1)=1/2 и F∘G теряет линки — комплементарные неполные виды"},
+      {"name": "round_trip_values", "kind": "Lemma", "role": "★ eff(1)=1/2 и F∘G теряет линки — комплементарные неполные виды"},
       {"name": "phase_13a_complete", "kind": "Theorem", "role": "★ КАПСТОУН 13A: категории+функторы+E/R/R+потеря информации в одной теореме"}
     ],
     "key_lemmas": [
@@ -6474,13 +6474,13 @@
       {"name": "phase_space_0", "kind": "Lemma", "role": "phase_space_factor 0 = 1"},
       {"name": "phase_space_1", "kind": "Lemma", "role": "phase_space_factor 1 = 1/2"},
       {"name": "phase_space_decreases", "kind": "Lemma", "role": "1/2 < 1: вес моды убывает с K"},
-      {"name": "graviton_scattering_finite", "kind": "Theorem", "role": "★ σ(плоское)=0 ∧ фазовый объём убывает — «σ конечно» (на деле — нулевой+монотонность)"},
-      {"name": "cross_section_is_Q", "kind": "Lemma", "role": "тривиальная рефлексивность σ == σ (σ есть Q при любых K)"},
-      {"name": "first_finite_qg_scattering", "kind": "Theorem", "role": "★ σ(плоское)=0 ∧ phase_space_factor 0 = 1 (over-branded «первое конечное КГ-сечение»)"},
+      {"name": "cross_section_flat_and_factor_drop", "kind": "Theorem", "role": "★ σ(плоское)=0 ∧ фазовый объём убывает — «σ конечно» (на деле — нулевой+монотонность)"},
+      {"name": "cross_section_refl", "kind": "Lemma", "role": "тривиальная рефлексивность σ == σ (σ есть Q при любых K)"},
+      {"name": "cross_section_flat_and_factor_one", "kind": "Theorem", "role": "★ σ(плоское)=0 ∧ phase_space_factor 0 = 1 (over-branded «первое конечное КГ-сечение»)"},
       {"name": "graviton_scattering_count", "kind": "Definition", "role": "декоративный счётчик := 12 (НЕ совпадает с фактическими 11 Qed)"}
     ],
     "key_lemmas": [
-      {"name": "graviton_scattering_finite", "analysis": "Заявленный флагман файла («σ ВСЕГДА конечно, в отличие от UV-катастрофы СМ»), но фактически доказывает лишь (a) σ=0 в ПЛОСКОМ пространстве (deficit=0 ⟹ всё зануляется тривиально) и (b) 1/2<1. Реальный физический контент — конструкция σ как рационального произведения конечной фазовой суммы 1/(K+1) вместо расходящегося интеграла; это переформулировка-наблюдение, не вычисленное сечение в искривлённой точке. Само-признание файла: «Even if the VALUE is wrong (lattice artifact), the FINITENESS IS the result».", "tags": ["graviton", "cross-section", "finite", "over-branded", "flat-trivial"]},
+      {"name": "cross_section_flat_and_factor_drop", "analysis": "Заявленный флагман файла («σ ВСЕГДА конечно, в отличие от UV-катастрофы СМ»), но фактически доказывает лишь (a) σ=0 в ПЛОСКОМ пространстве (deficit=0 ⟹ всё зануляется тривиально) и (b) 1/2<1. Реальный физический контент — конструкция σ как рационального произведения конечной фазовой суммы 1/(K+1) вместо расходящегося интеграла; это переформулировка-наблюдение, не вычисленное сечение в искривлённой точке. Само-признание файла: «Even if the VALUE is wrong (lattice artifact), the FINITENESS IS the result».", "tags": ["graviton", "cross-section", "finite", "over-branded", "flat-trivial"]},
       {"name": "phase_space_factor", "analysis": "Единственный нетривиальный ингредиент: фазовый объём = 1/(K+1) — конечная per-mode сумма по решётке, а не ∫dΩ. ИМЕННО это несёт «конечность»: дискретная решётка ⟹ конечное число мод ⟹ Element-сторона границы финитизации. Классически = регуляризация обрезанием; здесь обрезание встроено в онтологию (P4), а не наложено.", "tags": ["phase-space", "finite-modes", "P4", "regularization"]}
     ],
     "classical_counterpart": "Perturbative quantum-gravity graviton scattering (1-loop UV divergence, 't Hooft-Veltman 1974 non-renormalizability) and Regge-calculus deficit angle. NEW here: nothing computed at a curved vertex — only the OBSERVATION that a finite Regge lattice gives a rational (finite) σ by construction; the headline lemmas evaluate the trivial flat-space (deficit=0) case to zero. The 'cross-section' is a schematic A²·(1/(K+1)) product, not a matched QG amplitude.",
@@ -6488,7 +6488,7 @@
       "score": 2,
       "level": "methods",
       "claim": "Рациональная схема σ(g+g→g+g) на конечной Regge-решётке, где фазовый объём = конечная сумма 1/(K+1) вместо расходящегося интеграла — конечность КГ-рассеяния как следствие финитной онтологии (P4).",
-      "caveat": "Over-branded: имена «FIRST FINITE GRAVITON SCATTERING CROSS-SECTION EVER» / first_finite_qg_scattering НЕ подкреплены — доказан только тривиальный плоский случай σ=0 и монотонность 1/2<1. Никакого сечения в искривлённой точке не вычислено; значение само признано возможным артефактом решётки. Классика: пертурбативная КГ + Regge deficit. Дрейф: graviton_scattering_count:=12 при фактических 11 Qed."
+      "caveat": "Over-branded: имена «FIRST FINITE GRAVITON SCATTERING CROSS-SECTION EVER» / cross_section_flat_and_factor_one НЕ подкреплены — доказан только тривиальный плоский случай σ=0 и монотонность 1/2<1. Никакого сечения в искривлённой точке не вычислено; значение само признано возможным артефактом решётки. Классика: пертурбативная КГ + Regge deficit. Дрейф: graviton_scattering_count:=12 при фактических 11 Qed."
     },
     "tags": ["graviton", "scattering", "regge", "quantum-gravity", "finite", "over-branded", "P4", "process"],
     "notes": "No STATUS Qed header; decorative tail graviton_scattering_count := 12 disagrees with actual Qed = 11 (counted). 0 own axioms."
@@ -6902,7 +6902,7 @@
     "path": "src/process/ProcessGRSynthesis.v",
     "cluster": "process",
     "title": "Complete GR summary: one theorem bundling 6 observables (dilation, GW speed, precession, deflection, deficit, Friedmann)",
-    "topic": "A single capstone theorem gr_complete chaining six GR results — time dilation f=1−2M/r (=1/3), GW speed ratio 1, Mercury precession 6πM/r (=33/350), light deflection 4M/r (=1/50), flat Regge deficit 0, and the Friedmann relation 8π·ρ0(H)/3 = H² with π≈22/7 — each discharged by `exact` from a provider file, plus an explicit honest-limitations comment.",
+    "topic": "A single capstone theorem gr_six_equalities chaining six GR results — time dilation f=1−2M/r (=1/3), GW speed ratio 1, Mercury precession 6πM/r (=33/350), light deflection 4M/r (=1/50), flat Regge deficit 0, and the Friedmann relation 8π·ρ0(H)/3 = H² with π≈22/7 — each discharged by `exact` from a provider file, plus an explicit honest-limitations comment.",
     "role": "Top-of-cluster narrative summary ('GR FROM THEORY OF SYSTEMS', the chain A=∃→P3→metric→Regge→Einstein). Imports ProcessCore plus six providers (ProcessGravRedshift, ProcessGWSpeed, ProcessPrecession, ProcessLightDeflection, ProcessFriedmann, ProcessRegge). One Qed, no new lemma; terminal exposition node.",
     "qed": 1, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "ToS: process.ProcessCore", "process.ProcessGravRedshift", "process.ProcessGWSpeed", "process.ProcessPrecession", "process.ProcessLightDeflection", "process.ProcessFriedmann", "process.ProcessRegge"],
@@ -6913,11 +6913,11 @@
       "p4": "все шесть наблюдаемых — точные конечные рациональные значения на конкретных параметрах (M=5, r≈999): P4-витрина 'GR-предсказание = конечно-вычислимая величина'; континуальный предел и физическое κ честно вынесены в LIMITATIONS."
     },
     "lemmas": [
-      {"name": "gr_complete", "kind": "Theorem", "role": "★ синтез: 6 конъюнктов — дилатация 1/3; gw_em_ratio=1; прецессия 33/350; отклонение света 1/50; deficit=0; Фридман 8π·ρ0/3=H²"},
+      {"name": "gr_six_equalities", "kind": "Theorem", "role": "★ синтез: 6 конъюнктов — дилатация 1/3; gw_em_ratio=1; прецессия 33/350; отклонение света 1/50; deficit=0; Фридман 8π·ρ0/3=H²"},
       {"name": "gr_synthesis_count", "kind": "Definition", "role": "счётчик-метка := 1 (число теорем-синтезов)"}
     ],
     "key_lemmas": [
-      {"name": "gr_complete", "analysis": "Единственная теорема и капстоун всей process/ GR-цепочки: шесть наблюдаемых GR в одной конъюнкции, каждая разряжена одним `exact` (dilation_at_15, gw_equals_em, precession_at_1000, deflection_at_1000, deficit_flat, friedmann_consistent). Содержательно ноль нового — сводка. Отличается от ProcessGRObservables набором величин: добавляет прецессию Меркурия 6πM/r и отклонение света 4M/r (формулы Эйнштейна/Эддингтона) и Фридмана. Ценен честной шапкой LIMITATIONS: κ=1/10 нефизично (физ. ≈10⁻³⁸), сильное поле r/M≈3-20, континуальный предел не формализован, π≈22/7 (0.04% ошибки) — это образец non-overclaim.", "tags": ["synthesis", "capstone", "ledger", "honest-limitations"]}
+      {"name": "gr_six_equalities", "analysis": "Единственная теорема и капстоун всей process/ GR-цепочки: шесть наблюдаемых GR в одной конъюнкции, каждая разряжена одним `exact` (dilation_at_15, gw_equals_em, precession_at_1000, deflection_at_1000, deficit_flat, friedmann_consistent). Содержательно ноль нового — сводка. Отличается от ProcessGRObservables набором величин: добавляет прецессию Меркурия 6πM/r и отклонение света 4M/r (формулы Эйнштейна/Эддингтона) и Фридмана. Ценен честной шапкой LIMITATIONS: κ=1/10 нефизично (физ. ≈10⁻³⁸), сильное поле r/M≈3-20, континуальный предел не формализован, π≈22/7 (0.04% ошибки) — это образец non-overclaim.", "tags": ["synthesis", "capstone", "ledger", "honest-limitations"]}
     ],
     "classical_counterpart": "Textbook Schwarzschild/FRW GR: gravitational time dilation 1−2M/r, perihelion precession Δφ=6πGM/(c²r) per orbit (Mercury), Einstein/Eddington light deflection 4GM/(c²r), c_gw=c, flat-vertex zero deficit, and the Friedmann equation H²=8πGρ/3. NEW is nothing mathematical — the file only assembles values proved in sibling process/ files into one summary; it differs from the classical statements by the chosen unphysical κ=1/10, strong-field radii, the rational π≈22/7 (0.04% error), and the absence of a formalized continuum limit (all stated explicitly in the file's LIMITATIONS note).",
     "uniqueness": {
@@ -7326,14 +7326,14 @@
       {"name": "K8_improves", "kind": "Lemma", "role": "при K=8 поправка уже помогает (>древесной)"},
       {"name": "correction_ratio_K8", "kind": "Lemma", "role": "отношение при K=8 = 2*(lambda_physical+delta_lambda 8)"},
       {"name": "loop_dominates_at_K8", "kind": "Lemma", "role": "при K=8 петля доминирует: lambda_physical < delta_lambda 8"},
-      {"name": "large_K_approaches", "kind": "Lemma", "role": "2*lambda_physical < наблюдаемое 1883/1000 (vm_compute)"},
-      {"name": "higgs_mass_is_process", "kind": "Theorem", "role": "★ масса Хиггса = процесс по K (ядро: 0<lambda_physical)"},
+      {"name": "tree_level_below_observed", "kind": "Lemma", "role": "2*lambda_physical < наблюдаемое 1883/1000 (vm_compute)"},
+      {"name": "lambda_physical_is_positive", "kind": "Theorem", "role": "★ масса Хиггса = процесс по K (ядро: 0<lambda_physical)"},
       {"name": "phase_35_5_improvement", "kind": "Theorem", "role": "что улучшено: петля доминирует при K=8 и 2*lambda<наблюдаемое"},
-      {"name": "higgs_remaining", "kind": "Theorem", "role": "что осталось (старшие петли, ресуммирование, почему K~500): lambda<delta 8"}
+      {"name": "loop_dominates_K8_restated", "kind": "Theorem", "role": "что осталось (старшие петли, ресуммирование, почему K~500): lambda<delta 8"}
     ],
     "key_lemmas": [
       {"name": "phase_35_5_improvement", "analysis": "Сводка прогресса: top-петля delta_lambda(8) уже превосходит древесную lambda_physical, и 2*lambda_physical<1.883 (наблюдаемое). Честно по части МОНОТОННОСТИ/доминирования петли (доказано неравенствами), но согласие с экспериментом достигается лишь как 'дотягивание снизу': доказано неравенство 2*lambda_physical < observed, а не воспроизведение значения; 'matches at K~500' остаётся в комментариях, а K~500 = подгоночный параметр. Содержание (top-loop поправка к квартике) классично.", "tags": ["loop-correction", "fit", "inequality-only"]},
-      {"name": "higgs_remaining", "analysis": "Образцовая честность файла: явно перечисляет пробелы — старшие петли (bottom, калибровочные бозоны), RG-ресуммирование больших логов, и 'почему K~500?' = сама проблема иерархии, плюс delta_lambda>>lambda_tree = тонкая подстройка. Это уравновешивает оверклейм-риск: файл сам признаёт, что точное число не выведено, а лишь ограничено снизу.", "tags": ["honest-gaps", "fine-tuning", "open"]}
+      {"name": "loop_dominates_K8_restated", "analysis": "Образцовая честность файла: явно перечисляет пробелы — старшие петли (bottom, калибровочные бозоны), RG-ресуммирование больших логов, и 'почему K~500?' = сама проблема иерархии, плюс delta_lambda>>lambda_tree = тонкая подстройка. Это уравновешивает оверклейм-риск: файл сам признаёт, что точное число не выведено, а лишь ограничено снизу.", "tags": ["honest-gaps", "fine-tuning", "open"]}
     ],
     "uniqueness": {
       "score": 2,
@@ -7342,7 +7342,7 @@
       "caveat": "Содержание классично (m_H^2=2*lambda*v^2 + top-петлевая поправка к квартике). Согласие = ПОДГОНКА log_factor/K (K~500 — свободный параметр, лишь в комментариях); доказано неравенство 2*lambda<observed, не воспроизведение значения. Файл честно перечисляет пробелы (старшие петли, RG, тонкая подстройка)."
     },
     "tags": ["higgs-mass", "fermion-loop", "top-quark", "fit-vs-derived", "process", "fine-tuning", "EW"],
-    "notes": "Header 'STATUS: 14 Qed' matches actual 14 Qed. 0 Admitted, 0 own-axioms. Self-honest about gaps (higgs_remaining); the data-match is an inequality + a hand-cited K~500, so flagged as fit not derivation rather than over-branded."
+    "notes": "Header 'STATUS: 14 Qed' matches actual 14 Qed. 0 Admitted, 0 own-axioms. Self-honest about gaps (loop_dominates_K8_restated); the data-match is an inequality + a hand-cited K~500, so flagged as fit not derivation rather than over-branded."
   },
   {
     "num": 840,
@@ -7632,19 +7632,19 @@
     "path": "src/process/ProcessHomomorphism.v",
     "cluster": "process",
     "title": "Group homomorphisms between process groups; kernel/image/Cayley/quotient as level-finite processes",
-    "topic": "Defines maps f:Z->Z between process groups level-wise (bounded_hom: level n -> level (g n)), then casts kernel, image, the Cayley left-regular embedding, and the quotient Z/mZ each as a process that is FINITE at every level.",
+    "topic": "Defines maps f:Z->Z between process groups level-wise (level_bounded_map: level n -> level (g n)), then casts kernel, image, the Cayley left-regular embedding, and the quotient Z/mZ each as a process that is FINITE at every level.",
     "role": "Depends on process.ProcessCore + ProcessArithmetic + ProcessGroup (uses Z_level, Z_inv_level, Z_id_level, Z_level_increasing). A leaf application file in the process-algebra strand; not reused by other catalogued process files.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa Classical", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessGroup"],
     "err": {
       "elements": "целые z на уровне n (Z_level n z, конечная оболочка |z|<=n); значения f z; элементы ядра/образа на уровне.",
-      "roles": "process_hom / bounded_hom — отображение групп как процесс конечных карт {f_n}; ядро, образ, Cayley-вложение, фактор Z/mZ — все РОЛИ процессов.",
+      "roles": "maps_into_some_level / level_bounded_map — отображение групп как процесс конечных карт {f_n}; ядро, образ, Cayley-вложение, фактор Z/mZ — все РОЛИ процессов.",
       "rules": "совместимость с уровнями (Z_level n z -> Z_level (g n) (f z)); аддитивность f(a+b)=f a+f b; ядро/образ монотонно растут с уровнем; фактор = z mod m ограничен m классами.",
       "p4": "Каждая алгебраическая конструкция (ядро, образ, Cayley S_{2n+1}, фактор) КОНЕЧНА на каждом уровне — нет завершённой бесконечной группы; группа = процесс уровней, поэтому Cayley/фактор тривиализируются (P4: актуальна только конечная оболочка)."
     },
     "lemmas": [
-      {"name": "process_hom", "kind": "Definition", "role": "f — процесс-гомоморфизм: каждый уровневый z уходит на НЕКОТОРЫЙ уровень f z"},
-      {"name": "bounded_hom", "kind": "Definition", "role": "уровне-ограниченный гомоморфизм: уровень n -> уровень (g n)"},
+      {"name": "maps_into_some_level", "kind": "Definition", "role": "f — процесс-гомоморфизм: каждый уровневый z уходит на НЕКОТОРЫЙ уровень f z"},
+      {"name": "level_bounded_map", "kind": "Definition", "role": "уровне-ограниченный гомоморфизм: уровень n -> уровень (g n)"},
       {"name": "id_bounded_hom", "kind": "Lemma", "role": "тождество — ограниченный гомоморфизм (g=id)"},
       {"name": "neg_bounded_hom", "kind": "Lemma", "role": "Z.opp — ограниченный гомоморфизм (через Z_inv_level)"},
       {"name": "double_bounded_hom", "kind": "Lemma", "role": "удвоение z|->2z поднимает уровень n->2n (|2z|=2|z|)"},
@@ -7661,15 +7661,15 @@
       {"name": "image_has_zero", "kind": "Lemma", "role": "0 всегда в образе аддитивного f"},
       {"name": "Z_level_count", "kind": "Definition", "role": "число элементов на уровне n = 2n+1 (конечно)"},
       {"name": "Z_level_count_increasing", "kind": "Lemma", "role": "счётчик уровня монотонен"},
-      {"name": "cayley_level_bound", "kind": "Lemma", "role": "оценка размера Cayley-вложения: count n <= count (2n)"},
-      {"name": "cayley_process", "kind": "Theorem", "role": "★ Cayley-вложение как процесс конечных карт (под P4 — тривиально)"},
+      {"name": "level_count_le_double", "kind": "Lemma", "role": "оценка размера Cayley-вложения: count n <= count (2n)"},
+      {"name": "level_count_has_upper", "kind": "Theorem", "role": "★ Cayley-вложение как процесс конечных карт (под P4 — тривиально)"},
       {"name": "quotient_map", "kind": "Definition", "role": "фактор-карта z|->z mod m"},
       {"name": "quotient_bounded", "kind": "Lemma", "role": "результат факторизации в {0..m-1}"},
       {"name": "quotient_classes_bounded", "kind": "Lemma", "role": "образ фактора лежит на уровне to_nat(m) (<=m классов)"},
       {"name": "quotient_is_process", "kind": "Theorem", "role": "★ Z/mZ как процесс: на каждом уровне конечно много классов (граница B)"}
     ],
     "key_lemmas": [
-      {"name": "cayley_process", "analysis": "Теорема Кэли (всякая группа вкладывается в группу подстановок) переосмыслена под P4: на уровне n группа имеет 2n+1 элементов и вкладывается в конечную S_{2n+1}, поэтому утверждение СВОДИТСЯ к exists m, count n <= count m /\\ n<=m и закрывается lia. Честно: это НЕ теорема Кэли в её содержательной силе — левое регулярное представление здесь не строится как инъективный гомоморфизм, а лишь констатируется конечность мишени на уровне. Ценность чисто рамочная: показать, что классическая 'бесконечная' конструкция распадается на конечные слои.", "tags": ["cayley", "process-recast", "P4", "finite-level"]},
+      {"name": "level_count_has_upper", "analysis": "Теорема Кэли (всякая группа вкладывается в группу подстановок) переосмыслена под P4: на уровне n группа имеет 2n+1 элементов и вкладывается в конечную S_{2n+1}, поэтому утверждение СВОДИТСЯ к exists m, count n <= count m /\\ n<=m и закрывается lia. Честно: это НЕ теорема Кэли в её содержательной силе — левое регулярное представление здесь не строится как инъективный гомоморфизм, а лишь констатируется конечность мишени на уровне. Ценность чисто рамочная: показать, что классическая 'бесконечная' конструкция распадается на конечные слои.", "tags": ["cayley", "process-recast", "P4", "finite-level"]},
       {"name": "quotient_is_process", "analysis": "Фактор-группа Z/mZ предъявлена как процесс: единая граница B = to_nat(m) такая, что образ z mod m на любом уровне лежит в Z_level B, т.е. классов всегда не больше m. Это корректное, но лёгкое наблюдение (Z.mod_pos_bound + Z2Nat.id); содержательной теории фактор-групп (корректность по классам, гомоморфизм теоремы об изоморфизме) нет — только конечная ограниченность образа.", "tags": ["quotient", "mod", "bounded", "process-recast"]}
     ],
     "classical_counterpart": "Cayley's theorem (every group embeds in a symmetric group), the quotient group Z/mZ, and the first-isomorphism-theorem notions of kernel/image — all standard group theory. What differs: nothing is proved at full strength; each is reduced to a level-finite (2n+1-element) slice under P4, so Cayley/quotient become finiteness-bookkeeping rather than structural theorems (no injective regular representation, no isomorphism theorem).",
@@ -7749,13 +7749,13 @@
       {"name": "hvp_b1_increases", "kind": "Lemma", "role": "добавление члена увеличивает сумму (монотонность)"},
       {"name": "hvp_ratio_b1_b2", "kind": "Definition", "role": "межбетовое отношение (9/20)/(19/27)"},
       {"name": "hvp_ratio_value", "kind": "Lemma", "role": "★ отношение = 243/380 (точное Q-значение)"},
-      {"name": "hvp_geometric", "kind": "Lemma", "role": "положительность суммы при beta=1"},
-      {"name": "hvp_convergence", "kind": "Theorem", "role": "★ конъюнкция: значение 9/20 + монотонность + отношение 243/380"},
+      {"name": "hvp_first_sum_positive", "kind": "Lemma", "role": "положительность суммы при beta=1"},
+      {"name": "hvp_first_steps_summary", "kind": "Theorem", "role": "★ конъюнкция: значение 9/20 + монотонность + отношение 243/380"},
       {"name": "hvp_conv_count", "kind": "Definition", "role": "счётчик-метка := 6 (не Qed-утверждение)"}
     ],
     "key_lemmas": [
       {"name": "hvp_ratio_value", "analysis": "Единственный нетривиальный численный факт файла: отношение одночленных HVP-сумм при beta=1 и beta=2 равно ТОЧНО 243/380, доказано через field на рациональных плакеточных значениях 9/20 и 19/27. Это аккуратная Q-арифметика на двух точках кривой связи; содержательной 'сходимости' в аналитическом смысле (как имя 'hvp_convergence' могло бы внушать) нет — лишь монотонность одного шага и точное отношение.", "tags": ["cross-beta", "exact-ratio", "rational-arithmetic"]},
-      {"name": "hvp_convergence", "analysis": "Имя 'convergence' здесь означает не предельную сходимость ряда, а связку трёх конечных фактов: одночленное значение 9/20, монотонный рост при добавлении одного члена, и межбетовое отношение 243/380. Это честно мало по содержанию — over-branded название при по сути табличной проверке; реальная геометрическая сходимость лишь подразумевается (P<1) и не доказана.", "tags": ["over-branded-name", "monotone-step", "framework-only"]}
+      {"name": "hvp_first_steps_summary", "analysis": "Имя 'convergence' здесь означает не предельную сходимость ряда, а связку трёх конечных фактов: одночленное значение 9/20, монотонный рост при добавлении одного члена, и межбетовое отношение 243/380. Это честно мало по содержанию — over-branded название при по сути табличной проверке; реальная геометрическая сходимость лишь подразумевается (P<1) и не доказана.", "tags": ["over-branded-name", "monotone-step", "framework-only"]}
     ],
     "classical_counterpart": "Same as ProcessHVP: lattice-QCD HVP for muon g-2, here sampled at two gauge couplings (beta=1,2) via the plaquette curve. What differs: identical toy 1+1D SU(2) setting; the 'convergence' theorem proves only a one-step monotone increase and an exact cross-beta ratio (243/380), not analytic series convergence and not any continuum/physical limit. Standard rational arithmetic on two curve points.",
     "uniqueness": {
@@ -8577,7 +8577,7 @@
     },
     "lemmas": [
       {"name": "creutz_ratio", "kind": "Definition", "role": "Creutz-отношение := neg_ln_taylor x order (рациональное -ln(1-x) до order)"},
-      {"name": "creutz_is_sigma", "kind": "Lemma", "role": "★ Creutz-отношение == string_tension_gap x order (тождество техники и нашей sigma)"},
+      {"name": "neg_ln_alias_eq_string_tension", "kind": "Lemma", "role": "★ Creutz-отношение == string_tension_gap x order (тождество техники и нашей sigma)"},
       {"name": "creutz_beta_1", "kind": "Lemma", "role": "при beta=1 с аргументом gap/t0=289/336 даёт string_tension 1"},
       {"name": "creutz_positive", "kind": "Lemma", "role": "Creutz > 0 при x>0, order>=1"},
       {"name": "creutz_increasing", "kind": "Lemma", "role": "монотонно по order (taylor_increasing)"},
@@ -8598,9 +8598,9 @@
       {"name": "obs_process", "kind": "Definition", "role": "RealProcess наблюдаемой при фиксированном beta"},
       {"name": "sigma_obs_is_sigma_process", "kind": "Lemma", "role": "obs_process sigma 1 == sigma_process"},
       {"name": "observable_is_process", "kind": "Theorem", "role": "★ наблюдаемая ЕСТЬ Коши-процесс под P4"},
-      {"name": "w8_resolved", "kind": "Theorem", "role": "0 < string_tension 1 1 (конфайнмент: sigma>0)"},
+      {"name": "string_tension_order1_pos", "kind": "Theorem", "role": "0 < string_tension 1 1 (конфайнмент: sigma>0)"},
       {"name": "w8_physical_sigma", "kind": "Theorem", "role": "физ. sigma_phys 1 1 1 положительна и < character sigma (лучше точность)"},
-      {"name": "phase_38_complete", "kind": "Theorem", "role": "сводка фазы; тело: 0 < 289/336 (vm_compute)"}
+      {"name": "gap_ratio_289_336_pos", "kind": "Theorem", "role": "сводка фазы; тело: 0 < 289/336 (vm_compute)"}
     ],
     "key_lemmas": [
       {"name": "sigma_in_range", "analysis": "Главный числовой результат: M=0 струнное натяжение при beta=1 для любого order>=2 заключено в [1, 289/47] над Q — точные рациональные границы, никакой плавающей арифметики. Нижняя через индукцию + sigma_increasing, верхняя через геометрическую мажоранту. Ценность не в новизне (Creutz-отношение и площадной закон классичны), а в ТОЧНОМ рациональном бракетинге и в честной приписке: это границы на M=0 ПРИБЛИЖЕНИЕ, переоценивающее физическое sigma ~2.5x.", "tags": ["string-tension", "rational-bracket", "exact-Q", "honest"]},
@@ -8664,12 +8664,12 @@
       {"name": "gauss_bonnet_cube", "kind": "Lemma", "role": "total_deficit_cube == 2*pi*chi"},
       {"name": "chern_number", "kind": "Definition", "role": "chern = total_flux/(2*pi)"},
       {"name": "chern_trivial", "kind": "Lemma", "role": "chern 0 == 0 (field)"},
-      {"name": "chern_one_instanton", "kind": "Lemma", "role": "chern(pi) == 1/2"},
+      {"name": "chern_number_at_pi", "kind": "Lemma", "role": "chern(pi) == 1/2"},
       {"name": "chern_two_instantons", "kind": "Lemma", "role": "chern(2*pi) == 1"},
-      {"name": "betti_sphere", "kind": "Lemma", "role": "1-0+1=2 (S^2)"},
-      {"name": "betti_torus", "kind": "Lemma", "role": "1-2+1=0 (T^2)"},
-      {"name": "betti_klein", "kind": "Lemma", "role": "1-1+0=0 (бутылка Клейна)"},
-      {"name": "betti_rp2", "kind": "Lemma", "role": "1-0+0=1 (RP^2)"},
+      {"name": "euler_sum_sphere", "kind": "Lemma", "role": "1-0+1=2 (S^2)"},
+      {"name": "euler_sum_torus", "kind": "Lemma", "role": "1-2+1=0 (T^2)"},
+      {"name": "euler_sum_klein", "kind": "Lemma", "role": "1-1+0=0 (бутылка Клейна)"},
+      {"name": "euler_sum_rp2", "kind": "Lemma", "role": "1-0+0=1 (RP^2)"},
       {"name": "genus_0", "kind": "Lemma", "role": "2-2*0=2"},
       {"name": "genus_1", "kind": "Lemma", "role": "2-2*1=0"},
       {"name": "genus_2", "kind": "Lemma", "role": "2-2*2=-2"},
@@ -8679,7 +8679,7 @@
     "key_lemmas": [
       {"name": "gauss_bonnet_ico", "analysis": "Самое содержательное: тождество sum(angle deficits) == 2*pi*chi доказано RING'ом над Q при pi=22/7. Трюк честный — обе стороны линейны по pi, так что равенство НЕ зависит от значения pi, и конечная реификация 22/7 ничего не теряет (gb_explicit/gb_rhs дают общий 88/7). Это иллюстрирует P4-тезис 'инвариант финитен': настоящее иррациональное pi (нетерминирующий процесс) обходится, потому что в инвариант входит алгебраически.", "tags": ["gauss-bonnet", "exact-Q", "pi-finite", "ring"]},
       {"name": "topology_complete", "analysis": "Капстоун-сводка: Euler (tetra/torus/ico) + Gauss-Bonnet + Chern в одной конъюнкции — демонстрация, что ВЕСЬ топологический пакет проходит конечным вычислением (reflexivity/ring/field) без вещественных. Чистая экспозиция: каждый факт стандартен (Эйлер, Гаусс-Бонне, Чжэнь, Бетти, chi=2-2g), новизна нулевая — ценность лишь в P4-обрамлении 'topology is finite computation'.", "tags": ["capstone", "exposition", "finite-computation"]},
-      {"name": "chern_one_instanton", "analysis": "Тонкое место честности: chern_number(pi)=1/2 — ДРОБНЫЙ Чжэнь. Комментарий признаёт, что для Z_2-инстантона flux=pi даёт 1/2, и что целочисленность Чжэня требует 'consistent gauge'. Т.е. файл не выдаёт топологическую квантованность за доказанную — она лишь утверждена в комментарии, а вычисляются нецелые промежуточные значения.", "tags": ["chern", "fractional", "honest-gap"]}
+      {"name": "chern_number_at_pi", "analysis": "Тонкое место честности: chern_number(pi)=1/2 — ДРОБНЫЙ Чжэнь. Комментарий признаёт, что для Z_2-инстантона flux=pi даёт 1/2, и что целочисленность Чжэня требует 'consistent gauge'. Т.е. файл не выдаёт топологическую квантованность за доказанную — она лишь утверждена в комментарии, а вычисляются нецелые промежуточные значения.", "tags": ["chern", "fractional", "honest-gap"]}
     ],
     "classical_counterpart_note": "see classical_counterpart",
     "uniqueness": {
@@ -8908,12 +8908,12 @@
       {"name": "det_id_3_imported", "kind": "Theorem", "role": "mat_det_3 mat_id_3 == 1 (exact det_id_3)"},
       {"name": "char_poly_identity", "kind": "Theorem", "role": "char_poly_3x3 I3 в точке 1 == 0 (exact identity_eigenvalue)"},
       {"name": "diag_spectrum", "kind": "Theorem", "role": "★ диагональ diag(a,b,c): a,b,c суть корни char_poly (три diag_eigenvalue_i)"},
-      {"name": "linalg_connected", "kind": "Theorem", "role": "конъюнкция след(I3)=3 ∧ det(I3)=1"},
+      {"name": "id_3_trace_det", "kind": "Theorem", "role": "конъюнкция след(I3)=3 ∧ det(I3)=1"},
       {"name": "linalg_count", "kind": "Definition", "role": "счётчик = 6%nat (саморекламная; фактически 5 Qed)"}
     ],
     "key_lemmas": [
       {"name": "diag_spectrum", "analysis": "Единственное содержательное утверждение (остальные — точечные I3-факты): для diag(a,b,c) три диагональных элемента a,b,c суть корни характеристического многочлена 3x3, собранные split-ом из трёх импортированных diag_eigenvalue_i. Это Element-сторона спектральной теоремы над Q: для диагональной матрицы спектр выписывается явно, без поля разложения. Само доказательство — реэкспорт; новизны в файле нет, вся работа в ProcessSpectralTheoryQ.", "tags": ["spectrum", "diagonal", "re-export", "vein-A-flavor"]},
-      {"name": "linalg_connected", "analysis": "Капстоун-конъюнкция файла: связывает 'общую' (linalg/, аксиомы Q-векторного пространства) и 'специфическую' (process/, 2x2/3x3 операции) стороны двумя точечными фактами об I3. Чисто декларативный мост (split из trace_id_3/det_id_3); демонстрирует совместимость слоёв, не доказывает нового.", "tags": ["bridge", "connection", "plumbing"]}
+      {"name": "id_3_trace_det", "analysis": "Капстоун-конъюнкция файла: связывает 'общую' (linalg/, аксиомы Q-векторного пространства) и 'специфическую' (process/, 2x2/3x3 операции) стороны двумя точечными фактами об I3. Чисто декларативный мост (split из trace_id_3/det_id_3); демонстрирует совместимость слоёв, не доказывает нового.", "tags": ["bridge", "connection", "plumbing"]}
     ],
     "classical_counterpart": "Линейная алгебра: tr(I)=n, det(I)=1, спектральная теорема (для диагональной матрицы собственные значения = диагональные элементы, корни характеристического многочлена det(A - lambda I)). Все стандартны. Здесь — НИЧЕГО нового: файл лишь реэкспортирует эти факты для 3x3 над Q из соседних process-файлов, подчёркивая Element-сторону (явный спектр над Q без завершённого алгебраического замыкания).",
     "uniqueness": {
@@ -9164,13 +9164,13 @@
     "err": {
       "elements": "QuantumProcess = nat→list Qi; конкретные амплитуды (3/5, 4i/5); measurement_process (2 шага); state_norm2.",
       "roles": "state_definite = роль определённости состояния (L3); суперпозиция/базисное состояние = роли до/после; шаг n→n+1 = роль «коллапса»; норма = роль нормировки.",
-      "rules": "L3 даёт определённое состояние на каждом шаге (l3_definite_states); коллапс = обычный процесс-шаг (суперпозиция → базисное); вероятности = |ψ|² (Born, цитируется).",
+      "rules": "L3 даёт определённое состояние на каждом шаге (state_equals_some_list); коллапс = обычный процесс-шаг (суперпозиция → базисное); вероятности = |ψ|² (Born, цитируется).",
       "p4": "проблема измерения = артефакт ЗАВЕРШЁННОЙ бесконечности (непрерывное уравнение Шрёдингера = предел бесконечно многих шагов); P4: нет завершённой бесконечности ⇒ эволюция дискретна ⇒ «коллапс» = просто шаг ⇒ проблемы нет."
     },
     "lemmas": [
       {"name": "QuantumProcess", "kind": "Definition", "role": "nat → list Qi (амплитуды Q[i] на каждом шаге)"},
       {"name": "state_definite", "kind": "Definition", "role": "состояние имеет определённые амплитуды на шаге n"},
-      {"name": "l3_definite_states", "kind": "Theorem", "role": "★ L3: состояние определено на КАЖДОМ шаге (тривиально: exists (qp n))"},
+      {"name": "state_equals_some_list", "kind": "Theorem", "role": "★ L3: состояние определено на КАЖДОМ шаге (тривиально: exists (qp n))"},
       {"name": "state_norm2", "kind": "Fixpoint", "role": "Σ |amplitude_k|² по списку"},
       {"name": "state_norm2_nonneg", "kind": "Lemma", "role": "норма ≥ 0"},
       {"name": "is_normalized", "kind": "Definition", "role": "норма == 1"},
@@ -9185,22 +9185,22 @@
       {"name": "measurement_process_is_measurement", "kind": "Lemma", "role": "этот процесс есть измерительный шаг на 0"},
       {"name": "collapse_is_process_step", "kind": "Theorem", "role": "«коллапс» = процесс-шаг (= measurement_process_is_measurement)"},
       {"name": "no_measurement_problem", "kind": "Theorem", "role": "под P4+L3: ∀ определённость ∧ измерит. шаг — нет напряжения"},
-      {"name": "measurement_problem_is_p4_artifact", "kind": "Theorem", "role": "проблема = артефакт завершённой бесконечности (доказуемо: ∀ state_definite)"},
+      {"name": "state_equals_some_list_restated", "kind": "Theorem", "role": "проблема = артефакт завершённой бесконечности (доказуемо: ∀ state_definite)"},
       {"name": "step10_complete", "kind": "Theorem", "role": "Phase 48: определённость ∧ измерит. шаг ∧ частоты∈[0,1] (после honesty-rollback)"},
       {"name": "quantum_from_logic", "kind": "Theorem", "role": "★ нарратив «КМ из логики»; РЕАЛЬНОЕ ядро = те же 3 факта (определённость, шаг, частоты∈[0,1])"},
-      {"name": "theory_of_systems_step10", "kind": "Theorem", "role": "проектный статус-нарратив (СМ+ОТО+КГ…); РЕАЛЬНОЕ ядро = те же 3 факта"}
+      {"name": "measurement_three_facts_restated", "kind": "Theorem", "role": "проектный статус-нарратив (СМ+ОТО+КГ…); РЕАЛЬНОЕ ядро = те же 3 факта"}
     ],
     "key_lemmas": [
-      {"name": "l3_definite_states", "analysis": "Несущая (и тривиальная) лемма всего файла: state_definite qp n доказывается через exists (qp n); reflexivity — т.е. «определённость» здесь означает лишь, что qp n ЕСТЬ некоторый список амплитуд, а не физический коллапс. Это и есть весь технический контент дисолюции: к L3 апеллируют все капстоун-теоремы (no_measurement_problem, quantum_from_logic, …). Честно: содержательной квантовой механики не доказывается; это онтологическая переформулировка, опирающаяся на тавтологию.", "tags": ["L3", "measurement", "trivial", "definite-state", "dissolution"]},
-      {"name": "quantum_from_logic", "analysis": "Образцовый случай over-branding, ЧАСТИЧНО исправленный: название и комментарий обещают «КМ из логики» (L1=identity, L2=no-cloning, L3=Born, … P4=no measurement problem), но добавленный June-2026 HONEST SCOPE-комментарий явно признаёт, что доказываемая конъюнкция — лишь ТРИ факта ЭТОГО файла (определённость ∧ измерит.шаг ∧ частоты∈[0,1]); перечисленные law→phenomenon отображения доказаны (со своими оговорками) в ДРУГИХ файлах, не здесь. theory_of_systems_step10 (СМ+КМ+ОТО+квантовая гравитация «one principle, machine-checked, over Q») — тот же приём. Флаг оверклейма в названиях стоит зафиксировать, хотя сам код после rollback честен.", "tags": ["over-branding", "honesty-rollback", "narrative", "flag"]}
+      {"name": "state_equals_some_list", "analysis": "Несущая (и тривиальная) лемма всего файла: state_definite qp n доказывается через exists (qp n); reflexivity — т.е. «определённость» здесь означает лишь, что qp n ЕСТЬ некоторый список амплитуд, а не физический коллапс. Это и есть весь технический контент дисолюции: к L3 апеллируют все капстоун-теоремы (no_measurement_problem, quantum_from_logic, …). Честно: содержательной квантовой механики не доказывается; это онтологическая переформулировка, опирающаяся на тавтологию.", "tags": ["L3", "measurement", "trivial", "definite-state", "dissolution"]},
+      {"name": "quantum_from_logic", "analysis": "Образцовый случай over-branding, ЧАСТИЧНО исправленный: название и комментарий обещают «КМ из логики» (L1=identity, L2=no-cloning, L3=Born, … P4=no measurement problem), но добавленный June-2026 HONEST SCOPE-комментарий явно признаёт, что доказываемая конъюнкция — лишь ТРИ факта ЭТОГО файла (определённость ∧ измерит.шаг ∧ частоты∈[0,1]); перечисленные law→phenomenon отображения доказаны (со своими оговорками) в ДРУГИХ файлах, не здесь. measurement_three_facts_restated (СМ+КМ+ОТО+квантовая гравитация «one principle, machine-checked, over Q») — тот же приём. Флаг оверклейма в названиях стоит зафиксировать, хотя сам код после rollback честен.", "tags": ["over-branding", "honesty-rollback", "narrative", "flag"]}
     ],
     "uniqueness": {
       "score": 2,
       "level": "methods",
       "claim": "Дисолюция проблемы измерения переформулировкой: шаг процесса n→n+1 = «коллапс», L3 даёт определённое состояние на каждом шаге, P4 убирает непрерывную (завершённо-бесконечную) шрёдингерову эволюцию; с конкретным 2-шаговым примером суперпозиция→базис над Q[i].",
-      "caveat": "Физика не вычисляется: состояния — игрушечные списки Q[i], «измерит. процесс» — собранный вручную 2-шаговый пример, l3_definite_states тривиальна (exists (qp n)). Проблема измерения и коллапс — классика (фон Нейман). ОВЕР-БРЕНДИНГ в названиях (quantum_from_logic, theory_of_systems_step10 «СМ+ОТО+КГ»), но June-2026 honesty-rollback добавил честный SCOPE-комментарий и убрал вакуумные True-связки."
+      "caveat": "Физика не вычисляется: состояния — игрушечные списки Q[i], «измерит. процесс» — собранный вручную 2-шаговый пример, state_equals_some_list тривиальна (exists (qp n)). Проблема измерения и коллапс — классика (фон Нейман). ОВЕР-БРЕНДИНГ в названиях (quantum_from_logic, measurement_three_facts_restated «СМ+ОТО+КГ»), но June-2026 honesty-rollback добавил честный SCOPE-комментарий и убрал вакуумные True-связки."
     },
-    "notes": "ДРИФТ: заголовок утверждает «22 Qed», фактически 13 Qed. Также заголовок объявляет AXIOMS: classic — это импортируемый L3, СВОИХ Axiom/Parameter в файле 0. June-2026 honesty rollback: Part IV ранее был 'True/\\True/\\True/\\True/\\True' (вакуумная связка), теперь теоремы переписаны на реальные результаты файла. Over-branding во ВНУТРЕННИХ названиях теорем (quantum_from_logic, theory_of_systems_step10), частично смягчённый HONEST SCOPE-комментариями. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]",
+    "notes": "ДРИФТ: заголовок утверждает «22 Qed», фактически 13 Qed. Также заголовок объявляет AXIOMS: classic — это импортируемый L3, СВОИХ Axiom/Parameter в файле 0. June-2026 honesty rollback: Part IV ранее был 'True/\\True/\\True/\\True/\\True' (вакуумная связка), теперь теоремы переписаны на реальные результаты файла. Over-branding во ВНУТРЕННИХ названиях теорем (quantum_from_logic, measurement_three_facts_restated), частично смягчённый HONEST SCOPE-комментариями. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]",
     "tags": ["measurement-problem", "quantum-foundations", "collapse", "L3", "P4", "over-branding", "honesty-rollback", "header-drift", "methods"]
   },
   {
@@ -9287,16 +9287,16 @@
       {"name": "indicator_pattern_exists", "kind": "Lemma", "role": "индикаторный процесс неотрицателен и ограничен (b-a) — инстанс паттерна"},
       {"name": "lebesgue_pattern_exists", "kind": "Lemma", "role": "Лебег-процесс ограниченной f ограничен M*(b-a) — инстанс паттерна"},
       {"name": "measure_pattern_exists", "kind": "Lemma", "role": "measure_process неотрицателен и ограничен (b-a) — инстанс паттерна"},
-      {"name": "eight_instances_summary", "kind": "Theorem", "role": "★ мера/Лебег как 8-й инстанс: для ограниченной f существует процесс с |proc n|<=M*(b-a)"},
-      {"name": "no_infinity_needed", "kind": "Theorem", "role": "вся аналитика использует только Q, nat->Q, Cauchy — свидетель: const-процесс по Коши"},
+      {"name": "process_bounded_by_M_exists", "kind": "Theorem", "role": "★ мера/Лебег как 8-й инстанс: для ограниченной f существует процесс с |proc n|<=M*(b-a)"},
+      {"name": "const_process_cauchy_any_q", "kind": "Theorem", "role": "вся аналитика использует только Q, nat->Q, Cauchy — свидетель: const-процесс по Коши"},
       {"name": "measure_eq_indicator", "kind": "Theorem", "role": "measure_process == indicator_process (мера = индикаторный процесс)"},
       {"name": "lebesgue_eq_riemann", "kind": "Theorem", "role": "Лебег-процесс == Риман-процесс для ограниченной f"},
       {"name": "integral_indicator_eq_measure", "kind": "Theorem", "role": "интеграл индикатора [c,d] == мера (lebesgue_indicator_is_measure)"}
     ],
     "key_lemmas": [
-      {"name": "eight_instances_summary", "analysis": "Капстоун-наблюдение файла: восемь существ-теорем библиотеки (IVT, EVT, BW, HB, диагональ, YM-щель, Пикар-ОДУ, мера) — это ОДНА схема process+Cauchy+bounded=существование, и мера/Лебег добавлены как восьмой инстанс. Само утверждение скромно (существует ограниченный Лебег-процесс), вся ценность — в таблице-унификации в комментарии. Уровень: синтез+наблюдение, не теорема; каждый кирпич доказан в импортируемых файлах.", "tags": ["synthesis", "process-pattern", "measure", "unification"]},
+      {"name": "process_bounded_by_M_exists", "analysis": "Капстоун-наблюдение файла: восемь существ-теорем библиотеки (IVT, EVT, BW, HB, диагональ, YM-щель, Пикар-ОДУ, мера) — это ОДНА схема process+Cauchy+bounded=существование, и мера/Лебег добавлены как восьмой инстанс. Само утверждение скромно (существует ограниченный Лебег-процесс), вся ценность — в таблице-унификации в комментарии. Уровень: синтез+наблюдение, не теорема; каждый кирпич доказан в импортируемых файлах.", "tags": ["synthesis", "process-pattern", "measure", "unification"]},
       {"name": "lebesgue_eq_riemann", "analysis": "Совпадение Лебег=Риман для ограниченной f, переписанное как process_equiv двух процессов (делегирует lebesgue_riemann_equiv). Классический факт (ограниченная измеримая ⟹ интегралы совпадают) в процессной онтологии: оба интеграла — один и тот же nat->Q объект, а не два предела, которые надо сравнивать.", "tags": ["lebesgue", "riemann", "process-equiv", "new-framing"]},
-      {"name": "no_infinity_needed", "analysis": "Честный P4-манифест: вся аналитика опирается только на Q, процессы nat->Q и свойство Коши — без R, без завершённых бесконечных объектов; формальный свидетель — лишь is_Cauchy (const_process q). Утверждение узкое (один const-процесс), но фиксирует онтологическую установку всего кластера.", "tags": ["P4", "no-infinity", "manifesto"]}
+      {"name": "const_process_cauchy_any_q", "analysis": "Честный P4-манифест: вся аналитика опирается только на Q, процессы nat->Q и свойство Коши — без R, без завершённых бесконечных объектов; формальный свидетель — лишь is_Cauchy (const_process q). Утверждение узкое (один const-процесс), но фиксирует онтологическую установку всего кластера.", "tags": ["P4", "no-infinity", "manifesto"]}
     ],
     "uniqueness": {
       "score": 4,
@@ -9505,12 +9505,12 @@
       {"name": "neutrino_process", "kind": "Definition", "role": "RealProcess d := suppression d"},
       {"name": "neutrino_process_start", "kind": "Lemma", "role": "process 0 == 1"},
       {"name": "neutrino_process_decreasing", "kind": "Lemma", "role": "process (S d) <= process d"},
-      {"name": "neutrino_mass_from_err", "kind": "Theorem", "role": "★ suppression 15 == 1/14348907 (m_nu/m_D ~ 7e-8)"},
+      {"name": "suppression_15_value", "kind": "Theorem", "role": "★ suppression 15 == 1/14348907 (m_nu/m_D ~ 7e-8)"},
       {"name": "phase_C3_complete", "kind": "Theorem", "role": "★ свод: Majorana ∧ suppression 6=1/729 ∧ suppression 15=1/14348907 ∧ убывание"}
     ],
     "key_lemmas": [
       {"name": "majorana_dirac_at_zero", "analysis": "Единственная структурно-содержательная лемма: при нулевой матрице правил система удовлетворяет ОБОИМ условиям — Majorana (симметрия) и Dirac (антисимметрия), т.к. 0=-0. Чисто формально честно фиксирует, что различие Majorana/Dirac невидимо в вырожденном (нулевом) случае; нетривиальное различение требует ненулевого правила, которого файл не строит.", "tags": ["majorana", "dirac", "err-symmetry", "degenerate"]},
-      {"name": "neutrino_mass_from_err", "analysis": "Капстоун-предсказание: на 'расстоянии' 15 подавление = 1/14348907 ≈ 7e-8, что комментарий сопоставляет с m_nu ~ 0.07 эВ ('matches observation order'). Но (1/3)^distance — ПОСТУЛИРОВАННЫЙ геометрический закон, а distance=15 выбрано так, чтобы попасть в наблюдаемый порядок: это подгонка показателя, а не вывод массы нейтрино из seesaw. Доказано лишь точное значение дроби (lia).", "tags": ["neutrino", "seesaw", "prediction", "numerology", "fit"]},
+      {"name": "suppression_15_value", "analysis": "Капстоун-предсказание: на 'расстоянии' 15 подавление = 1/14348907 ≈ 7e-8, что комментарий сопоставляет с m_nu ~ 0.07 эВ ('matches observation order'). Но (1/3)^distance — ПОСТУЛИРОВАННЫЙ геометрический закон, а distance=15 выбрано так, чтобы попасть в наблюдаемый порядок: это подгонка показателя, а не вывод массы нейтрино из seesaw. Доказано лишь точное значение дроби (lia).", "tags": ["neutrino", "seesaw", "prediction", "numerology", "fit"]},
       {"name": "suppression_decreasing", "analysis": "Опорная монотонность всего файла (используется в suppression_le_1, neutrino_process_decreasing, phase_C3_complete): (1/3)^(d+1) <= (1/3)^d через Qpow_nonneg + Qmult_le_compat_nonneg. Стандартная геометрическая монотонность над Q; обеспечивает корректность 'нейтринного процесса' как убывающего ограниченного nat->Q объекта.", "tags": ["monotone", "geometric", "process"]}
     ],
     "uniqueness": {
@@ -9694,11 +9694,11 @@
       {"name": "linear_10_zero", "kind": "Lemma", "role": "|10⟩-компонента линейного выхода всегда 0"},
       {"name": "true_clone_10", "kind": "Lemma", "role": "|10⟩-компонента истинного клона = αβ"},
       {"name": "no_cloning", "kind": "Theorem", "role": "★★ NO-CLONING: |αβ|²>0 ⟹ |01⟩-слоты линейного и истинного клона не равны"},
-      {"name": "concrete_no_clone", "kind": "Lemma", "role": "конкретно α=β=5/7: |αβ|²=625/2401>0"},
-      {"name": "complex_no_clone", "kind": "Lemma", "role": "комплексная суперпозиция (3/5,4/5)·(1/2) тоже не клонируется"},
+      {"name": "no_cloning_premise_5_7", "kind": "Lemma", "role": "конкретно α=β=5/7: |αβ|²=625/2401>0"},
+      {"name": "no_cloning_premise_complex", "kind": "Lemma", "role": "комплексная суперпозиция (3/5,4/5)·(1/2) тоже не клонируется"},
       {"name": "no_cloning_from_l2", "kind": "Theorem", "role": "★ переформулировка из L2: линейность + клонирование суперпозиций = противоречие"},
-      {"name": "no_cloning_from_err", "kind": "Theorem", "role": "из E/R/R-линейности правил (тело = concrete_no_clone)"},
-      {"name": "phase_47_complete", "kind": "Theorem", "role": "сводка Фазы 47: no_cloning ∧ concrete_no_clone"}
+      {"name": "no_cloning_premise_5_7_restated", "kind": "Theorem", "role": "из E/R/R-линейности правил (тело = no_cloning_premise_5_7)"},
+      {"name": "phase_47_complete", "kind": "Theorem", "role": "сводка Фазы 47: no_cloning ∧ no_cloning_premise_5_7"}
     ],
     "key_lemmas": [
       {"name": "no_cloning", "analysis": "Настоящее ядро и единственная нетривиальная теорема файла. Для |αβ|²>0 доказывает, что |01⟩-компонента линейного выхода (всегда 0, lemma linear_01_zero) не может равняться |01⟩-компоненте истинного клона (=αβ, lemma true_clone_01): из предполагаемого равенства транзитивностью выводится re(αβ)=0 и im(αβ)=0, откуда qi_norm2(αβ)=0, противоречие с гипотезой >0 (lra). Аргумент классический (Wootters-Zurek-Dieks), НО исполнен полностью над рациональным гауссовым полем Q[i] через ring/lra — континуум амплитуд не нужен. Это честный «Element-side» вариант: одна рациональная пара α=β=5/7 уже реализует запрет.", "tags": ["no-cloning", "Q[i]", "cross-term", "rational-QM", "real-content"]},
@@ -9840,26 +9840,26 @@
     },
     "lemmas": [
       {"name": "su2_character", "kind": "Definition", "role": "характер SU(2) := transfer_eigenvalue j beta M (Tr U^j)"},
-      {"name": "su2_fundamental_char", "kind": "Lemma", "role": "chi_0 при beta=1,M=0 == 7#8 (vm_compute)"},
+      {"name": "transfer_eigenvalue_j0_value", "kind": "Lemma", "role": "chi_0 при beta=1,M=0 == 7#8 (vm_compute)"},
       {"name": "su2_adjoint_char", "kind": "Lemma", "role": "chi_1 при beta=1,M=0 == 47#384 (vm_compute)"},
-      {"name": "su2_gap_is_wilson_gap", "kind": "Lemma", "role": "spectral_gap == |chi_0 - chi_1| (щель = щель петли Вильсона)"},
+      {"name": "spectral_gap_as_difference_1_1_0", "kind": "Lemma", "role": "spectral_gap == |chi_0 - chi_1| (щель = щель петли Вильсона)"},
       {"name": "su2_gap_positive", "kind": "Lemma", "role": "★ 0 < spectral_gap 1 1 0 (щель масс существует, vm_compute)"},
-      {"name": "su2_is_non_abelian", "kind": "Theorem", "role": "~rules_commute_2 test_A test_B (SU(2) неабелева; тело test_system_non_abelian)"},
-      {"name": "su2_is_non_abelian_err", "kind": "Theorem", "role": "★ связка: gauge/-SU(2) = na_dim=2 E/R/R; утверждение 0<spectral_gap (тело su2_gap_positive)"},
+      {"name": "test_matrices_do_not_commute", "kind": "Theorem", "role": "~rules_commute_2 test_A test_B (SU(2) неабелева; тело test_system_non_abelian)"},
+      {"name": "spectral_gap_1_1_0_pos", "kind": "Theorem", "role": "★ связка: gauge/-SU(2) = na_dim=2 E/R/R; утверждение 0<spectral_gap (тело su2_gap_positive)"},
       {"name": "gauge_dim_u1", "kind": "Definition", "role": "размерность U(1) = 1"},
       {"name": "gauge_dim_su2", "kind": "Definition", "role": "размерность SU(2) = 2"},
       {"name": "gauge_dim_su3", "kind": "Definition", "role": "размерность SU(3) = 3"},
-      {"name": "u1_is_abelian", "kind": "Lemma", "role": "gauge_dim_u1 = 1 (1x1 = скаляры = коммутативны)"},
+      {"name": "gauge_dim_u1_is_1", "kind": "Lemma", "role": "gauge_dim_u1 = 1 (1x1 = скаляры = коммутативны)"},
       {"name": "su2_is_dim_2", "kind": "Lemma", "role": "gauge_dim_su2 = 2 (reflexivity)"},
       {"name": "su3_is_dim_3", "kind": "Lemma", "role": "gauge_dim_su3 = 3 (reflexivity)"},
       {"name": "gauge_group_from_dim", "kind": "Theorem", "role": "1+2+3=6: группа ОПРЕДЕЛЕНА числом внутренних состояний (reflexivity)"},
       {"name": "sm_dim", "kind": "Definition", "role": "размерность СМ = 3+2+1"},
       {"name": "sm_dim_value", "kind": "Lemma", "role": "sm_dim = 6"},
-      {"name": "sm_as_matrix_err", "kind": "Theorem", "role": "СМ = блок-диагональ (3,2,1) = SU(3)xSU(2)xU(1) (reflexivity)"},
-      {"name": "phase_32_complete", "kind": "Theorem", "role": "капстоун Фазы 32: 3+2+1=6 (reflexivity)"}
+      {"name": "sm_dim_as_sum", "kind": "Theorem", "role": "СМ = блок-диагональ (3,2,1) = SU(3)xSU(2)xU(1) (reflexivity)"},
+      {"name": "dims_3_2_1_sum_6", "kind": "Theorem", "role": "капстоун Фазы 32: 3+2+1=6 (reflexivity)"}
     ],
     "key_lemmas": [
-      {"name": "su2_is_non_abelian_err", "analysis": "Заявленная связка: gauge/-библиотека SU(2)-решёточной теории (~2030 Qed) = ProcessNonAbelianERR при na_dim=2; характеры = следы 2x2-Rules; spectral_gap = щель спектра петли Вильсона. Но ФОРМАЛЬНОЕ содержание теоремы — лишь 0 < spectral_gap 1 1 0 (одна точка), а отождествление 'gauge SU(2) = na_dim=2 E/R/R' живёт только в комментарии, не в типе. Это наблюдение-мост, не доказанная эквивалентность; ценность = соединение двух частей репозитория одной онтологией.", "tags": ["bridge", "su2", "mass-gap", "framing", "comment-level"]},
+      {"name": "spectral_gap_1_1_0_pos", "analysis": "Заявленная связка: gauge/-библиотека SU(2)-решёточной теории (~2030 Qed) = ProcessNonAbelianERR при na_dim=2; характеры = следы 2x2-Rules; spectral_gap = щель спектра петли Вильсона. Но ФОРМАЛЬНОЕ содержание теоремы — лишь 0 < spectral_gap 1 1 0 (одна точка), а отождествление 'gauge SU(2) = na_dim=2 E/R/R' живёт только в комментарии, не в типе. Это наблюдение-мост, не доказанная эквивалентность; ценность = соединение двух частей репозитория одной онтологией.", "tags": ["bridge", "su2", "mass-gap", "framing", "comment-level"]},
       {"name": "su2_gap_positive", "analysis": "0 < spectral_gap 1 1 0 одним vm_compute — рациональная положительная щель |7/8 - 47/384| при beta=1,M=0. Element-сторона щели масс: конкретное вычислимое число > 0. ВНИМАНИЕ на оверклейминг: это щель в ОДНОЙ решёточной точке (фикс. beta,M), а не доказательство щели масс Янга-Миллса в континуальном пределе; настоящий результат о пределе живёт в gauge/SpectralGapCorrect, сюда лишь цитируется.", "tags": ["mass-gap", "spectral-gap", "vm_compute", "single-point", "overclaim-watch"]},
       {"name": "gauge_group_from_dim", "analysis": "Слоган-теорема 'калибровочная группа НЕ выбор, а определена числом внутренних состояний Role': 1->U(1), 2->SU(2), 3->SU(3). Формально доказывает лишь 1+2+3=6 (reflexivity) — арифметику, а не теорему теории представлений. Содержательное утверждение остаётся комментарием; это framing-капстоун, риторика поверх тождества чисел.", "tags": ["standard-model", "dimension-selector", "reflexivity", "slogan"]}
     ],
@@ -10277,7 +10277,7 @@
     "lemmas": [
       {"name": "os1_analytic", "kind": "Theorem", "role": "OS1: аналитичность тривиальна на решётке (0<gap⟹0<gap)"},
       {"name": "os2_regular", "kind": "Theorem", "role": "OS2: корреляции ограничены (corr≤1) = correlation_bounded"},
-      {"name": "os3_covariant", "kind": "Theorem", "role": "OS3: трансляционная ковариантность corr(S t)≤corr(t)"},
+      {"name": "correlation_bound_nonincreasing", "kind": "Theorem", "role": "OS3: трансляционная ковариантность corr(S t)≤corr(t)"},
       {"name": "os4_reflection_positive_1", "kind": "Theorem", "role": "OS4: отражательная положительность при β=1"},
       {"name": "os4_reflection_positive_2", "kind": "Theorem", "role": "OS4: отражательная положительность при β=2"},
       {"name": "os5_cluster_property", "kind": "Theorem", "role": "OS5: кластерное свойство при β=1,2"},
@@ -10286,15 +10286,15 @@
       {"name": "ground_is_zero", "kind": "Theorem", "role": "основная энергия = 0 (при t₀>0)"},
       {"name": "first_excited_pos_1", "kind": "Theorem", "role": "первое возбуждённое состояние >0 при β=1"},
       {"name": "first_excited_pos_2", "kind": "Theorem", "role": "первое возбуждённое состояние >0 при β=2"},
-      {"name": "rp_rg_preserved", "kind": "Theorem", "role": "RP сохраняется под RG (тривиальная форма P⟹P)"},
-      {"name": "os_axioms_complete", "kind": "Theorem", "role": "★ все 5 OS-аксиом выполнены ⟹ строгая евклидова КТП"},
+      {"name": "prop_implies_itself", "kind": "Theorem", "role": "RP сохраняется под RG (тривиальная форма P⟹P)"},
+      {"name": "os_inequalities_summary", "kind": "Theorem", "role": "★ все 5 OS-аксиом выполнены ⟹ строгая евклидова КТП"},
       {"name": "energy_spectrum_nonneg", "kind": "Theorem", "role": "спектр: возбуждённые состояния положительны при β=1,2"},
-      {"name": "os_to_wightman", "kind": "Theorem", "role": "★ OS→Wightman: кластер ∧ щель>0 при β=1,2 (реконструкция даёт КТП)"},
+      {"name": "gap_inequalities_beta_1_2", "kind": "Theorem", "role": "★ OS→Wightman: кластер ∧ щель>0 при β=1,2 (реконструкция даёт КТП)"},
       {"name": "phase_E2_complete", "kind": "Theorem", "role": "маркер завершения Phase-E2 (кластер β=1,2)"}
     ],
     "key_lemmas": [
-      {"name": "os_axioms_complete", "analysis": "Капстоун файла: одна теорема собирает OS2 (ограниченность) ∧ OS3 (ковариантность) ∧ OS4 (RP при β=1) ∧ OS5 (кластер), доказанная четырьмя exact из импортированных gauge-лемм. Реальное содержание (RP, кластер, спектральная щель) живёт в ReflectionPositivity/SpectralGapCorrect; здесь — агрегация под лозунгом «строгая евклидова КТП на решётке». Честно: OS1 здесь тривиальна (0<gap⟹0<gap), а RP/кластер проверены лишь при β=1,2 (две точки), не для всех β.", "tags": ["capstone", "OS-axioms", "synthesis"]},
-      {"name": "os_to_wightman", "analysis": "Вторая капстоун-теорема: OS-данные (кластер β=1,2 ∧ щель>0 β=1,2) ⟹ Wightman-реконструкция даёт КТП. Доказательство — четыре exact (os5_at_beta_*, energy_gap_positive_*); сама реконструкция OS→Wightman лишь упоминается как сделанная в ProcessWightmanConnection.v. Это связка-объявление, а не построение гильбертова пространства здесь. Классический мост Остервальдера-Шрадера в конечно-решёточной P4-форме.", "tags": ["os-wightman", "reconstruction", "lattice-qft"]}
+      {"name": "os_inequalities_summary", "analysis": "Капстоун файла: одна теорема собирает OS2 (ограниченность) ∧ OS3 (ковариантность) ∧ OS4 (RP при β=1) ∧ OS5 (кластер), доказанная четырьмя exact из импортированных gauge-лемм. Реальное содержание (RP, кластер, спектральная щель) живёт в ReflectionPositivity/SpectralGapCorrect; здесь — агрегация под лозунгом «строгая евклидова КТП на решётке». Честно: OS1 здесь тривиальна (0<gap⟹0<gap), а RP/кластер проверены лишь при β=1,2 (две точки), не для всех β.", "tags": ["capstone", "OS-axioms", "synthesis"]},
+      {"name": "gap_inequalities_beta_1_2", "analysis": "Вторая капстоун-теорема: OS-данные (кластер β=1,2 ∧ щель>0 β=1,2) ⟹ Wightman-реконструкция даёт КТП. Доказательство — четыре exact (os5_at_beta_*, energy_gap_positive_*); сама реконструкция OS→Wightman лишь упоминается как сделанная в ProcessWightmanConnection.v. Это связка-объявление, а не построение гильбертова пространства здесь. Классический мост Остервальдера-Шрадера в конечно-решёточной P4-форме.", "tags": ["os-wightman", "reconstruction", "lattice-qft"]}
     ],
     "classical_counterpart": "The Osterwalder-Schrader axioms OS0-OS5 (analyticity, regularity, Euclidean covariance, reflection positivity, cluster property) and the OS reconstruction theorem giving a Wightman QFT with a positive-energy Hilbert space. NEW here: only the P4 finite-lattice rendering — OS1 is trivial (finite Q-polynomials are analytic), correlations are exactly Q-valued (no infinities), and OS4/OS5 are discharged at the concrete couplings β=1,2 rather than for the continuum theory. The reconstruction itself is asserted (cited), not built in this file.",
     "uniqueness": {
@@ -10304,7 +10304,7 @@
       "caveat": "Содержание классично (аксиомы и реконструкция Остервальдера-Шрадера). Этот файл — коннектор: почти все теоремы = exact импортированных gauge-лемм (RP/кластер/щель доказаны в ReflectionPositivity/SpectralGapCorrect). OS1 тривиальна (0<gap⟹0<gap); RP/кластер проверены лишь при β=1,2, не ∀β; реконструкция OS→Wightman цитируется, не построена здесь. HEADER DRIFT: шапка заявляет 20 Qed, фактически 16."
     },
     "tags": ["osterwalder-schrader", "reflection-positivity", "cluster-property", "lattice-qft", "wightman", "mass-gap", "spectral-gap", "connector", "process", "P4", "rational"],
-    "notes": "HEADER DRIFT: STATUS header says '20 Qed', actual Qed. count = 16. 0 own Axiom/Parameter (the OS results are imported from gauge/). Several theorems are trivial connectors: os1_analytic = (0<gap -> 0<gap), rp_rg_preserved = (forall P, P -> P). RP/cluster/gap are established only at the concrete couplings beta=1 and beta=2."
+    "notes": "HEADER DRIFT: STATUS header says '20 Qed', actual Qed. count = 16. 0 own Axiom/Parameter (the OS results are imported from gauge/). Several theorems are trivial connectors: os1_analytic = (0<gap -> 0<gap), prop_implies_itself = (forall P, P -> P). RP/cluster/gap are established only at the concrete couplings beta=1 and beta=2."
   },
 {
     "num": 901,
@@ -10560,15 +10560,15 @@
       {"name": "large_scale_gravity", "kind": "Theorem", "role": "ниже пересечения гравитация доминирует (gauge_dominated)"},
       {"name": "small_scale_gauge", "kind": "Theorem", "role": "выше пересечения калибровка доминирует (gravity_dominated)"},
       {"name": "gauge_gravity_parallel", "kind": "Theorem", "role": "та же мат-структура: gravity_gap = κℓ² (alias gravity_gap_val)"},
-      {"name": "planck_scale_meaning", "kind": "Theorem", "role": "K* как планковский масштаб: ниже него гравитация доминирует (alias below_crossing_gravity)"},
-      {"name": "path_A_B_connection", "kind": "Theorem", "role": "★ связь Path A (F⊣G) и Path B (crossing): combined_gap ≥ 0 всегда"},
+      {"name": "below_crossing_restated", "kind": "Theorem", "role": "K* как планковский масштаб: ниже него гравитация доминирует (alias below_crossing_gravity)"},
+      {"name": "combined_gap_nonneg_all", "kind": "Theorem", "role": "★ связь Path A (F⊣G) и Path B (crossing): combined_gap ≥ 0 всегда"},
       {"name": "combined_mass_gap_prediction", "kind": "Theorem", "role": "★ ключевое предсказание: min(gauge,gravity)>0 — ToS-версия щели Янга-Миллса"},
       {"name": "path_B_complete", "kind": "Theorem", "role": "★ Path B завершён: плоское действие=0 ∧ комбинированная щель положительна"},
-      {"name": "phase_15B_stats", "kind": "Theorem", "role": "статистика фазы 15B: deficit_angle 6 = 0"}
+      {"name": "deficit_angle_6_zero", "kind": "Theorem", "role": "статистика фазы 15B: deficit_angle 6 = 0"}
     ],
     "key_lemmas": [
       {"name": "combined_mass_gap_prediction", "analysis": "Заявленный физический хайлайт файла: на конечной решётке min(gauge_gap, gravity_gap)>0, объявленный 'ToS-версией щели Янга-Миллса'. Честно: это положительность щели для КОНКРЕТНЫХ конечных ℚ-конфигураций (gauge=289/384 — константа, gravity=κℓ²>0), а НЕ доказательство Yang-Mills mass gap (континуальный предел, существование меры) — те остаются role-limit. Над-брендинг 'mass gap prediction'/'physics continuous' нужно держать на коротком поводке: гэп с настоящей проблемой Clay = весь континуальный переход.", "tags": ["mass-gap", "over-branding-flag", "lattice", "capstone"]},
-      {"name": "path_A_B_connection", "analysis": "Наблюдение-мост: Path A дал сопряжение F⊣G (геометрия↔калибровка), Path B — crossing-процесс (гравитация↔калибровка); общий инвариант combined_gap ≥ 0. Это синтез-наблюдение поверх существующих файлов, ценность — унификация двух веток в одну сцену 'масштабно-зависимых переходов', не новая теорема.", "tags": ["synthesis", "adjunction", "crossing"]}
+      {"name": "combined_gap_nonneg_all", "analysis": "Наблюдение-мост: Path A дал сопряжение F⊣G (геометрия↔калибровка), Path B — crossing-процесс (гравитация↔калибровка); общий инвариант combined_gap ≥ 0. Это синтез-наблюдение поверх существующих файлов, ценность — унификация двух веток в одну сцену 'масштабно-зависимых переходов', не новая теорема.", "tags": ["synthesis", "adjunction", "crossing"]}
     ],
     "classical_counterpart": "Regge calculus (discrete GR) и решёточная калибровочная теория со щелью масс — классика; континуальный Yang-Mills mass gap — открытая проблема Clay. NEW здесь лишь обрамление E/R/R (gauge/gravity как два сектора одной комбинированной щели, K* как 'планковский масштаб решётки') + сведе́ние в один капстоун. Само содержание щелей доказано в импортируемых файлах, не здесь.",
     "uniqueness": {

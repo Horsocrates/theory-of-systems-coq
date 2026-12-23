@@ -35,7 +35,7 @@ Proof. rewrite weinberg_from_derived_r. lra. Qed.
 
 (** At K=0 (Planck): κ(0) = 1/10, gut_coupling = 1 *)
 (** gut_coupling is 1 by definition, so their closeness is a choice, not a result *)
-Theorem planck_unification :
+Theorem kappa0_and_gut_coupling_values :
   kappa_at_resolution 0 == 1 # 10 /\
   gut_coupling == 1.
 Proof.

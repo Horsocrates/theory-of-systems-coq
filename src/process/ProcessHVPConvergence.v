@@ -26,10 +26,10 @@ Definition hvp_ratio_b1_b2 : Q := hvp_sum (9#20) 0 / hvp_sum (19#27) 0.
 Lemma hvp_ratio_value : hvp_ratio_b1_b2 == 243 # 380.
 Proof. unfold hvp_ratio_b1_b2, hvp_sum, hvp_sum_aux, hvp_kernel, inject_Z. simpl. field. Qed.
 
-Lemma hvp_geometric : 0 < hvp_sum (9#20) 0.
+Lemma hvp_first_sum_positive : 0 < hvp_sum (9#20) 0.
 Proof. rewrite hvp_1. lra. Qed.
 
-Theorem hvp_convergence :
+Theorem hvp_first_steps_summary :
   hvp_sum (9#20) 0 == 9 # 20 /\ hvp_sum (9#20) 0 < hvp_sum (9#20) 1 /\ hvp_ratio_b1_b2 == 243 # 380.
 Proof. split; [|split]; [exact hvp_1|exact hvp_b1_increases|exact hvp_ratio_value]. Qed.
 

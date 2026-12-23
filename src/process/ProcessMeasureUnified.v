@@ -129,7 +129,7 @@ Qed.
 (** Stated below: a process with |proc n| <= M*(b-a) exists *)
 (** Under P4: all eight ARE the mathematical objects they approximate *)
 
-Theorem eight_instances_summary :
+Theorem process_bounded_by_M_exists :
   (* Of the eight, only the last one stands behind this statement: *)
   (* a process bounded by M*(b-a) exists, *)
   (* the witness is lebesgue_process f a b. *)
@@ -153,7 +153,7 @@ Qed.
 (** No Axiom of Choice used *)
 (** Only classic (L3) for BW pigeonhole *)
 
-Theorem no_infinity_needed :
+Theorem const_process_cauchy_any_q :
   (* The statement: every constant process is Cauchy. *)
   (* IVT, EVT, BW, HB, Diagonal, PMG, ODE are in other files. *)
   (* The objects used in this file: *)

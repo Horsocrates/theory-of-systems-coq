@@ -34,27 +34,27 @@ From ToS Require Import process.ProcessGroup.
 (* ================================================================== *)
 
 (** A process homomorphism: f maps level-n elements to some level *)
-Definition process_hom (f : Z -> Z) : Prop :=
+Definition maps_into_some_level (f : Z -> Z) : Prop :=
   forall n z, Z_level n z -> exists m, Z_level m (f z).
 
 (** Level-bounded homomorphism: f maps level n to level (g n) *)
-Definition bounded_hom (f : Z -> Z) (g : nat -> nat) : Prop :=
+Definition level_bounded_map (f : Z -> Z) (g : nat -> nat) : Prop :=
   forall n z, Z_level n z -> Z_level (g n) (f z).
 
 (** Identity is a bounded homomorphism *)
-Lemma id_bounded_hom : bounded_hom (fun z => z) (fun n => n).
+Lemma id_bounded_hom : level_bounded_map (fun z => z) (fun n => n).
 Proof.
   intros n z Hz. exact Hz.
 Qed.
 
 (** Negation is a bounded homomorphism *)
-Lemma neg_bounded_hom : bounded_hom Z.opp (fun n => n).
+Lemma neg_bounded_hom : level_bounded_map Z.opp (fun n => n).
 Proof.
   intros n z Hz. apply Z_inv_level. exact Hz.
 Qed.
 
 (** Doubling (z ↦ 2z) is a bounded homomorphism *)
-Lemma double_bounded_hom : bounded_hom (fun z => 2 * z)%Z (fun n => 2 * n)%nat.
+Lemma double_bounded_hom : level_bounded_map (fun z => 2 * z)%Z (fun n => 2 * n)%nat.
 Proof.
   intros n z Hz. unfold Z_level in *.
   assert (Z.abs (2 * z) = 2 * Z.abs z)%Z.
@@ -64,8 +64,8 @@ Qed.
 
 (** Composition of bounded homomorphisms *)
 Lemma compose_bounded_hom : forall f1 f2 g1 g2,
-  bounded_hom f1 g1 -> bounded_hom f2 g2 ->
-  bounded_hom (fun z => f2 (f1 z)) (fun n => g2 (g1 n)).
+  level_bounded_map f1 g1 -> level_bounded_map f2 g2 ->
+  level_bounded_map (fun z => f2 (f1 z)) (fun n => g2 (g1 n)).
 Proof.
   intros f1 f2 g1 g2 H1 H2 n z Hz.
   apply H2. apply H1. exact Hz.
@@ -73,7 +73,7 @@ Qed.
 
 (** Bounded hom is a process hom *)
 Lemma bounded_is_process_hom : forall f g,
-  bounded_hom f g -> process_hom f.
+  level_bounded_map f g -> maps_into_some_level f.
 Proof.
   intros f g Hbnd n z Hz.
   exists (g n). apply Hbnd. exact Hz.
@@ -165,12 +165,12 @@ Proof. intros n. unfold Z_level_count. lia. Qed.
 (** Motivation: a sum of two numbers of level n *)
 (** has level 2n; a map into permutations *)
 (** is not constructed here *)
-Lemma cayley_level_bound : forall n,
+Lemma level_count_le_double : forall n,
   (Z_level_count n <= Z_level_count (2 * n))%nat.
 Proof. intros n. unfold Z_level_count. lia. Qed.
 
 (** For every n there is m >= n whose number 2m+1 is at least 2n+1 *)
-Theorem cayley_process : forall n,
+Theorem level_count_has_upper : forall n,
   exists m, (Z_level_count n <= Z_level_count m)%nat /\ (n <= m)%nat.
 Proof.
   intros n. exists n. split; [lia | lia].
@@ -221,10 +221,10 @@ Qed.
 (*  Checks                                                              *)
 (* ================================================================== *)
 
-Check process_hom. Check bounded_hom.
+Check maps_into_some_level. Check level_bounded_map.
 Check id_bounded_hom. Check neg_bounded_hom. Check double_bounded_hom.
 Check compose_bounded_hom. Check bounded_is_process_hom.
 Check is_additive. Check additive_preserves_id.
 Check kernel_at_level. Check kernel_increasing. Check kernel_has_zero.
 Check image_at_level. Check image_increasing. Check image_has_zero.
-Check cayley_process. Check quotient_is_process.
+Check level_count_has_upper. Check quotient_is_process.

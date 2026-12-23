@@ -99,7 +99,7 @@ Proof. rewrite phase_space_0, phase_space_1. lra. Qed.
 (** σ takes values in Q by its type; finiteness of a sum *)
 (** or of an integral is not stated *)
 
-Theorem graviton_scattering_finite :
+Theorem cross_section_flat_and_factor_drop :
   graviton_cross_section (1#10) (289#384) 6 0 == 0 /\
   phase_space_factor 1 < phase_space_factor 0.
 Proof.
@@ -109,7 +109,7 @@ Proof.
 Qed.
 
 (** Reflexivity: σ equals itself; that it is rational is its type *)
-Lemma cross_section_is_Q : forall kappa gap valence K,
+Lemma cross_section_refl : forall kappa gap valence K,
   graviton_cross_section kappa gap valence K ==
   graviton_cross_section kappa gap valence K.
 Proof. intros. reflexivity. Qed.
@@ -125,7 +125,7 @@ Proof. intros. reflexivity. Qed.
    A comparison with other approaches to quantum gravity
    remains a horizon. *)
 
-Theorem first_finite_qg_scattering :
+Theorem cross_section_flat_and_factor_one :
   graviton_cross_section (1#10) (289#384) 6 0 == 0 /\
   phase_space_factor 0 == 1.
 Proof.
