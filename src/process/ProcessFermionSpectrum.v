@@ -4,12 +4,12 @@
 
     Elements: hopping_entry, sin_approx, lattice_momentum, fermion_eigenvalue_Q
     Roles:    hopping matrix on K sites, eigenvalues via rational sine
-    Rules:    antisymmetric H, eigenvalue = sin(pi k/K) over Q, doubling
+    Rules:    antisymmetric entries of H; fermion_eigenvalue_Q uses sin(pi k/K) over Q
     Status:   complete
 
     The hopping matrix for a free fermion on K sites:
     H(i,i+1) = 1/2, H(i+1,i) = -1/2 (antisymmetric nearest-neighbor).
-    Eigenvalues: |lambda_k| = |sin(pi k/K)| approximated over Q.
+    fermion_eigenvalue_Q: |sin(pi k/K)| over Q, by definition; no theorem links it to H.
 
     STATUS: 20 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -106,7 +106,7 @@ Proof. intros K. unfold lattice_momentum, pi_approx. simpl.
   unfold Qdiv. ring.
 Qed.
 
-(** Fermion eigenvalue magnitude: |lambda_k| = |sin(p_k)| *)
+(** |sin(p_k)| by a Taylor polynomial of sin; the link to the matrix H is not stated *)
 Definition fermion_eigenvalue_Q (k K : nat) (order : nat) : Q :=
   let p := lattice_momentum k K in
   match order with
@@ -212,8 +212,8 @@ Definition fermion_mass_process : RealProcess :=
 (** m(n+1) = m(n)/2 for every n: not proved here (K = 8, 16: mass_halving) *)
 (** The Cauchy condition and the role-limit 0: not proved here *)
 Theorem fermion_mass_vanishes :
-  (* The fermion mass process approaches 0 as K -> infinity *)
-  (* This means the lattice fermion is massless in the continuum limit *)
-  (* Consistent with chiral symmetry *)
+  (* Stated: the value of the mass process at n = 0 *)
+  (* Masslessness as the role-limit of growing K is not in the statement *)
+  (* (nor is chiral symmetry) *)
   fermion_mass_process 0%nat == 11 # 28.
 Proof. unfold fermion_mass_process. simpl. apply mass_K8. Qed.

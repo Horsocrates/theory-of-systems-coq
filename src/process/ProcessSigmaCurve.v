@@ -83,9 +83,9 @@ Proof. rewrite t0_beta_4. lra. Qed.
 Lemma t0_decreasing_1_2 : t0_M0 1 > t0_M0 2.
 Proof. rewrite t0_beta_1. rewrite t0_beta_2. lra. Qed.
 
-(** ★ M=0 approximation valid only for β ≤ 2
-    At β ≥ 3: t₀(M=0) < 0, transfer matrix eigenvalue meaningless
-    Need higher M (more Bessel terms) for strong coupling *)
+(** ★ Signs of t₀ at M=0: positive at β=1 and β=2, negative at β=3
+    (a negative t₀ is meaningless as a transfer matrix eigenvalue).
+    Larger β (weak coupling) needs higher M, that is, more Bessel terms *)
 Theorem m0_validity_range :
   0 < t0_M0 1 /\ 0 < t0_M0 2 /\ t0_M0 3 < 0.
 Proof.

@@ -4,12 +4,12 @@
 
     Elements: D-dimensional gravity gap, lattice spacing, gauge independence
     Roles:    gravity_gap_D = κℓ^D, gauge gap D-independent
-    Rules:    gap scales with dimension, higher D → faster decrease
+    Rules:    for ℓ ≥ 1 the gap κℓ^D does not fall as D grows
     Status:   complete
 
-    In D spatial dimensions, the gravity spectral gap scales as κℓ^D.
-    The gauge gap is dimension-independent (character expansion works in any D).
-    So the crossing behavior depends on D.
+    In D spatial dimensions, the gravity gap is defined as κℓ^D.
+    gauge_gap_any_D ignores D by definition: its independence is built in.
+    Another gauge quantity, gap_formula in gauge/Gap3D.v, grows with dimension.
 
     STATUS: 13 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -166,8 +166,8 @@ Qed.
 
 (** The key asymmetry *)
 Theorem gauge_gravity_asymmetry :
-  (* Gauge gap: dimension-independent (character expansion) *)
-  (* Gravity gap: dimension-dependent (κℓ^D) *)
+  (* Gauge gap: gauge_gap_any_D ignores D by definition *)
+  (* Gravity gap κℓ^D depends on D; it does not occur in the statement *)
   forall beta D1 D2 K,
   gauge_gap_any_D beta D1 K == gauge_gap_any_D beta D2 K.
 Proof. intros. apply gauge_gap_D_independent. Qed.

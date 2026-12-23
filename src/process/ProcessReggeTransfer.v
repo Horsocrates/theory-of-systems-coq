@@ -185,13 +185,13 @@ Proof.
   lra.
 Qed.
 
-(** Gravity gap satisfies PMG at fixed κ, ℓ *)
+(** Gravity gap at fixed κ, ℓ: positive and equal to κℓ² *)
 Theorem gravity_has_pmg : forall kappa ell,
   0 < kappa -> 0 < ell ->
-  (* The gravity gap process satisfies PMG at fixed κ, ℓ:
-     PMG1: gap > 0 (gravity_gap_pos)
-     PMG2: gap process is Cauchy (constant for fixed ℓ)
-     PMG3: gap bounded below by κℓ² *)
+  (* Two facts at fixed κ, ℓ:
+     gap > 0 (gravity_gap_pos)
+     gap = κℓ² (gravity_gap_val)
+     The predicate PMG and a Cauchy condition are not in the statement *)
   0 < gravity_gap kappa ell /\ gravity_gap kappa ell == kappa * ell * ell.
 Proof.
   intros. split.

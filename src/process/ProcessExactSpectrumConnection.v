@@ -32,7 +32,7 @@ Definition k_dependence_main_connected :=
 Definition k_dependence_result_connected :=
   KDependence.k_dependence_result.
 
-(* Physical: 3×3 transfer matrix at K=8 *)
+(* 3×3 transfer matrix (K=3) at β=8 *)
 (* t3_gap = 5/18 — the wall is a K=2 artifact *)
 
 (* === ExactEigenvalues connections === *)
@@ -114,13 +114,13 @@ Definition continuum_limit_well_defined_connected :=
 Definition universality_summary_connected :=
   UniversalityClass.universality_summary.
 
-(* Physical: results are lattice-independent — universality *)
+(* Proved there: in_same_class is reflexive and symmetric; artifact bounds at β=42, 100 *)
 
 (* === Synthesis === *)
 
 Theorem exact_spectrum_complete :
   (* 6 gauge modules connected *)
-  (* Exact spectrum at K=8, universality established *)
+  (* In the statement: 0 < 5/18, the gap of the K=3 matrix at β=8 *)
   0 < 5 # 18.
 Proof. exact KDependence.t3_gap_at_8_positive. Qed.
 

@@ -4,7 +4,7 @@
 
     Elements: hawking_temperature, bh_entropy, evaporation_process
     Roles:    Hawking radiation, Bekenstein-Hawking entropy, information
-    Rules:    T_H = 7/(176 M), S_BH = (88/7) M^2, no info paradox under P4
+    Rules:    T_H = 7/(176 M), S_BH = (88/7) M^2, bh_emergence >= 0
     Status:   complete
 
     Hawking temperature: T_H = 1/(8 pi M) over Q with pi = 22/7.
@@ -110,9 +110,9 @@ Qed.
 (** Because: thermal partition function Z = Tr(exp(-H/T)) *)
 (** On lattice: Z = Tr(T^N) where T = transfer matrix *)
 Lemma hawking_lattice_connection :
-  (* For M = 5, ell = 1: horizon at k = 9 *)
-  (* Time edge vanishes: tau(9) = 0 *)
-  (* Hawking temperature T = 7/880 *)
+  (* Two separate equalities for M = 5, ell = 1: *)
+  (* the time edge at k = 19 is 1/2, the temperature is T = 7/880 *)
+  (* (the horizon is at k = 9: there schwarzschild_factor 5 1 9 == 0) *)
   schwarz_time_edge 5 1 1 19 == 1 # 2 /\
   hawking_temperature 5 == 7 # 880.
 Proof.
@@ -239,13 +239,13 @@ Proof.
   lra.
 Qed.
 
-(** No information paradox under P4 *)
+(** Stated: the absolute value of a rational is nonnegative *)
 Theorem no_information_paradox :
-  (* Under P4: *)
-  (* BH information = bh_emergence = finite Q number *)
-  (* Evaporation: M decreases, emergence decreases *)
-  (* At M = 0: emergence = 0, all info accounted for *)
-  (* No paradox: info was never "lost", it was in the defect *)
+  (* Mass, emergence and information do not occur in the statement *)
+  (* In the file: bh_emergence is nonnegative (bh_emergence_finite), *)
+  (* the evaporation process decreases (evaporation_decreasing); *)
+  (* how emergence behaves along it is not stated *)
+  (* The question of information is left open here *)
   forall q : Q, 0 <= Qabs q.
 Proof. intros. apply Qabs_nonneg. Qed.
 
@@ -255,8 +255,8 @@ Theorem phase_29_complete :
   (* Horizon at kH where time edge = 0 *)
   (* Hawking temperature = 7/(176M) *)
   (* BH entropy = (88/7) M^2 *)
-  (* No singularity (P4: lattice finite) *)
-  (* No information paradox (info in finite defect) *)
+  (* Stated for M = 5: the factor is 0 at k = 9, T = 7/880, entropy > 0 *)
+  (* Singularity and information do not occur in the statement *)
   schwarzschild_factor 5 1 9 == 0 /\
   hawking_temperature 5 == 7 # 880 /\
   0 < bh_entropy 5.

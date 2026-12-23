@@ -68,7 +68,7 @@ Proof. rewrite kappa_K9, kappa_K99. lra. Qed.
 (*  Part II: Hierarchy = Resolution                                     *)
 (* ================================================================== *)
 
-(** Gauge-gravity ratio: how much stronger gauge is than gravity *)
+(** Hierarchy ratio: the inverse of κ at resolution K (gauge strength is not in it) *)
 Definition hierarchy_ratio (K : nat) : Q :=
   1 / kappa_at_resolution K.
   (* = 10 · (K+1)² *)
@@ -82,15 +82,15 @@ Proof. unfold hierarchy_ratio. rewrite kappa_K9. field. Qed.
 Lemma hierarchy_K99 : hierarchy_ratio 99 == 100000.
 Proof. unfold hierarchy_ratio. rewrite kappa_K99. field. Qed.
 
-(** ★ Physical hierarchy: *)
-(** M_Planck / m_proton ≈ 10¹⁹ → K_physical ≈ 10¹⁹ *)
+(** ★ Physical hierarchy (a reading, not proved here): *)
+(** M_Planck / m_proton ≈ 10¹⁹ is observed; K_physical ≈ 10¹⁹ is chosen by it *)
 (** → hierarchy = 10 · (10¹⁹)² = 10³⁹ *)
-(** → G_physical ≈ 10⁻³⁹ in natural units → MATCHES observed G_Newton ✓ *)
+(** → G_physical ≈ 10⁻³⁹ in natural units: agreement by this choice, not a prediction *)
 
 (** ★ WHY IS GRAVITY WEAK? *)
-(** Answer: we observe at resolution K ≈ 10¹⁹. *)
-(** At Planck (K=0): κ = 1/10 ≈ g² — SAME ORDER. *)
-(** The hierarchy is NOT fundamental — it's observational resolution. *)
+(** Reading: we observe at resolution K ≈ 10¹⁹. *)
+(** At Planck (K=0): κ = 1/10; comparison with g² is not stated in this file. *)
+(** The law κ/(K+1)² is a definition; that weakness is resolution remains a reading. *)
 
 (* ================================================================== *)
 (*  Part III: Process Statement                                         *)
@@ -113,7 +113,7 @@ Proof.
   - exact hierarchy_K0.
 Qed.
 
-(** Hierarchy grows: 10 → 1000 → 100000 → ... → 10³⁹ at physical K *)
+(** Hierarchy grows: 10 → 1000 → 100000 at K = 0, 9, 99 *)
 Theorem hierarchy_grows :
   hierarchy_ratio 0 < hierarchy_ratio 9 /\
   hierarchy_ratio 9 < hierarchy_ratio 99.

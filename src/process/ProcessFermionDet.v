@@ -3,13 +3,13 @@
 
     Elements: det_process, wilson_dirac_2_gauge, chiral_limit
     Roles:    fermion path integral = det(D_W), gauge dependence
-    Rules:    det factorizes over modes, vanishes at m=0, gauge-independent for K=2
+    Rules:    det (K=2) and the K=4 polynomial vanish at m=0; det (K=2) depends on u
     Status:   complete
 
-    det(D_W) = fermion path integral = product over eigenvalue modes.
+    Reading: det(D_W) = fermion path integral = product over eigenvalue modes.
     Over Q: exact polynomial in m.
-    Gauge-dependent version: D_W with link variables.
-    For K=2 in 1D: det is gauge-INDEPENDENT (trivial Wilson loop).
+    Gauge-dependent version: D_W with a link variable u in one entry.
+    For K=2: det = (m+1)^2 - u, it changes with u (det_gauge_2, det_gauge_nontrivial).
 
     STATUS: ~18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -91,12 +91,12 @@ Proof.
   split; [exact det_wilson_2_massless | exact det_w4_m0].
 Qed.
 
-(** Physical interpretation: m=0 zero mode = massless fermion *)
+(** Reading: m=0 zero mode = massless fermion; the statement itself is 0 * 1 = 0 *)
 Theorem zero_mode_interpretation :
-  (* det(D_W) vanishes at m=0: the operator has a zero eigenvalue *)
-  (* This zero eigenvalue = massless fermion mode *)
-  (* In QCD: up and down quarks are approximately massless *)
-  (* Chiral symmetry: det -> 0 as m -> 0 *)
+  (* det vanishes at m=0: proved in chiral_limit above *)
+  (* Reading: this zero = massless fermion mode *)
+  (* Reading, QCD: up and down quarks are approximately massless *)
+  (* The behaviour of det as m -> 0 is not stated *)
   0 * 1 == 0.
 Proof. ring. Qed.
 

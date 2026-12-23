@@ -2,16 +2,16 @@
 
     Theory of Systems - Phase 30: Fermion Spectrum (File 2)
 
-    Elements: laplacian_entry, wilson_eigenvalue, fermion_propagator
-    Roles:    Wilson term lifts doublers, physical mode stays light
-    Rules:    doubler mass proportional to r, physical correction O(p^2)
+    Elements: laplacian_eigenvalue, wilson_eigenvalue, fermion_propagator
+    Roles:    Wilson term r*|mu_k|/2 is added to the fermion eigenvalue
+    Rules:    wilson_eigenvalue is nonnegative for r >= 0, zero at the zero mode
     Status:   complete
 
     Problem: lattice fermion spectrum has minima at p=0 AND p=pi,
     giving 2^D species instead of 1 in D dimensions.
     Wilson's fix: add -(r/2)*Laplacian to Hamiltonian.
-    Doublers get mass proportional to r (heavy, decouple).
-    Physical mode gets correction O(p^2) (small, stays light).
+    Expected, not proved here: doublers get mass proportional to r (heavy, decouple),
+    physical mode gets correction O(p^2) (small, stays light).
 
     STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -114,7 +114,7 @@ Proof.
   unfold wilson_eigenvalue, Qdiv. ring.
 Qed.
 
-(** Mode 4 (doubler) has larger eigenvalue than mode 1 (physical) *)
+(** At K=8 mode 4 (p near pi/2) has larger eigenvalue than mode 1; no Wilson term *)
 Lemma doubler_larger_than_physical :
   fermion_eigenvalue_Q 1%nat 8%nat 3%nat < fermion_eigenvalue_Q 4%nat 8%nat 3%nat.
 Proof.
@@ -169,8 +169,8 @@ Theorem fermion_spectrum_complete :
   (* Hopping matrix: antisymmetric, K x K *)
   (* Eigenvalues: |sin(pi k/K)| over Q *)
   (* Doubling: modes at k and K-k have related energies *)
-  (* Wilson fix: doublers massive, physical mode light *)
-  (* Propagator: 1/eigenvalue, peaked at physical mode *)
+  (* Wilson fix, expected and not proved here: doublers massive, physical mode light *)
+  (* Propagator: 1/eigenvalue, 0 at the zero mode; its maximum is not stated *)
   fermion_eigenvalue_Q 1%nat 8%nat 3%nat < fermion_eigenvalue_Q 4%nat 8%nat 3%nat /\
   doublers_in_D 3%nat = 8%nat.
 Proof.
@@ -180,8 +180,8 @@ Proof.
 Qed.
 
 Theorem lattice_fermion_technology :
-  (* Wilson: add -(r/2) Laplacian, removes all doublers, breaks chiral symmetry *)
+  (* The statement itself is only m + r - r = m; known methods, not formalized here: *)
+  (* Wilson: add -(r/2) Laplacian, removes doublers, breaks chiral symmetry *)
   (* Staggered: distribute components across sites, keeps some chiral *)
-  (* Both: well-defined over Q, all masses rational *)
   forall m r : Q, m + r - r == m.
 Proof. intros. ring. Qed.

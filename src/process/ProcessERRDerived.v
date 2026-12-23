@@ -4,12 +4,12 @@
 
     Elements: HasParts, HasInteractions, HasAspects, err_from_principles
     Roles:    P1 -> Elements+Rules, P2 -> Roles, P3 -> recursive E/R/R
-    Rules:    E/R/R is NOT an independent framework — it is a theorem of P1+P2+P3
+    Rules:    an ERRSystem is assembled from parts, interaction and aspects
     Status:   complete
 
-    BEFORE: A = exists -> P1-P4 } + E/R/R (separate) } -> physics
-    AFTER:  A = exists -> P1-P4 -> E/R/R -> physics
-    ONE chain. No side inputs. Everything from A = exists.
+    Premises: the records HasParts, HasInteractions, HasAspects.
+    They are a reading of P1 (parts, interaction) and P2 (aspects);
+    the principles P1-P4 themselves do not occur in the statements.
 
     STATUS: 16 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -129,7 +129,7 @@ Definition err_from_principles (hp : HasParts) (hi : HasInteractions hp)
     (hi_interaction hp hi)
     (ha_valid hp ha).
 
-(** THE MAIN THEOREM: P1+P2 -> E/R/R *)
+(** The assembled system keeps the counts: nodes = parts, roles = aspects *)
 Theorem err_is_derived :
   forall (hp : HasParts) (hi : HasInteractions hp) (ha : HasAspects hp),
     let sys := err_from_principles hp hi ha in
@@ -166,7 +166,7 @@ Proof. intros. simpl. exact (hi_nontrivial hp hi). Qed.
 (* ================================================================== *)
 
 (** P3 adds: E/R/R at level L becomes an Element at level L+1 *)
-(** A collection of ERRSystems is itself an ERRSystem *)
+(** Built here: the number of systems in a list, as a number of parts *)
 
 Definition meta_err_nparts (systems : list ERRSystem) : nat := length systems.
 
@@ -180,11 +180,11 @@ Proof.
   reflexivity.
 Qed.
 
-(** P3: E/R/R applies to itself *)
+(** Towards P3: a nonempty list of ERRSystems gives a record HasParts *)
 Theorem err_is_recursive :
-  (* A collection of ERRSystems is itself describable as an ERRSystem *)
-  (* Elements = systems, Roles = system types, Rules = inter-system relations *)
-  (* This is P3 hierarchy applied to E/R/R *)
+  (* Stated: its number of parts is the length of the list *)
+  (* Roles and Rules of the next level are not built here *)
+  (* Reading: the P3 hierarchy applied to E/R/R *)
   forall (systems : list ERRSystem),
   (0 < length systems)%nat ->
   exists hp : HasParts, hp_nparts hp = length systems.
@@ -206,19 +206,19 @@ Qed.
 (*  Part V: The Complete Chain  (~4 lemmas)                            *)
 (* ================================================================== *)
 
-(** A = EXISTS -> E/R/R (NO SIDE INPUTS) *)
+(** The rule of the assembled system takes a nonzero value *)
 Theorem err_from_A_equals_exists :
-  (* A = exists *)
-  (*   -> distinction (A/not-A) *)
-  (*   -> L1-L5 (logic) *)
-  (*   -> P1: system > sum of parts -> Elements + Rules *)
-  (*   -> P2: complementary aspects -> Roles *)
-  (*   -> P3: hierarchy -> recursive E/R/R *)
-  (*   -> P4: process -> finite E/R/R at each stage *)
-  (*   -> E/R/R framework: DERIVED *)
+  (* Stated: some pair of nodes has err_rule <> 0 *)
+  (* It is the field hi_nontrivial of the premise hi *)
   (*                                                    *)
-  (* Then: E/R/R -> gauge + fermions + gravity + SM *)
-  (* The ENTIRE chain from A = exists. No side inputs. *)
+  (* Reading, outside the statement: *)
+  (*   A = exists -> distinction (A/not-A) -> L1-L5 *)
+  (*   -> P1: parts and interaction -> Elements + Rules *)
+  (*   -> P2: complementary aspects -> Roles *)
+  (*   -> P3: hierarchy; P4: finite at each stage *)
+  (*                                                    *)
+  (* Gauge, fermions, gravity and SM *)
+  (* belong to other files *)
   forall hp hi ha,
   exists i j,
     (i < err_nsites (err_from_principles hp hi ha))%nat /\
@@ -241,22 +241,22 @@ Theorem principle_to_err_map :
   (2 <= err_nroles sys)%nat.
 Proof. intros. apply err_is_derived. Qed.
 
-(** The foundation is CLOSED *)
-(** A = exists -> P1-P4 -> E/R/R -> physics *)
-(** One principle. One chain. No external frameworks. *)
+(** Summary: three properties of the assembled system *)
+(** nodes > 0, roles >= 2, a nonzero value of the rule. *)
+(** Each one is a field of a premise: hp, ha or hi. *)
 Theorem foundation_closed :
-  (* four_principles_complete: P1 /\ P2 /\ P3 /\ P4 *)
-  (* err_is_derived: P1+P2 -> E/R/R *)
-  (* err_is_recursive: P3 -> E/R/R hierarchical *)
-  (* err_is_finite_process: P4 -> E/R/R finite *)
+  (* Related statements of the file: *)
+  (* err_is_derived: the counts of nodes and roles *)
+  (* err_is_recursive: a HasParts record for a list of systems *)
+  (* err_is_finite_process: nodes > 0 and roles >= 2 *)
   (*                                              *)
-  (* gauge_from_first_principles: E/R/R -> gauge *)
-  (* fermions_from_first_principles: E/R/R -> fermions *)
-  (* lorentzian_from_first_principles: P4 -> signature *)
-  (* sm_anomaly_cancels: anomaly -> SM *)
+  (* Related statements of other files: *)
+  (* gauge_from_first_principles, fermions_from_first_principles, *)
+  (* lorentzian_from_first_principles, *)
+  (* sm_anomaly_cancels *)
   (*                                              *)
-  (* ALL from A = exists. Chain is CLOSED. *)
-  (* Synthesis: err_is_derived gives all four properties *)
+  (* Programme: A = exists -> P1-P4 -> E/R/R -> physics; *)
+  (* no statement of this file asserts that chain *)
   forall hp hi ha,
   let sys := err_from_principles hp hi ha in
   (0 < err_nsites sys)%nat /\

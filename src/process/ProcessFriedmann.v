@@ -1,10 +1,10 @@
-(* ProcessFriedmann.v — Discrete Friedmann from Regge *)
+(* ProcessFriedmann.v — Linear scale factor and the Friedmann equality at t=0 *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
 Open Scope Q_scope.
 
-(** ★ FRIEDMANN FROM HOMOGENEOUS REGGE LATTICE *)
+(** ★ LINEAR SCALE FACTOR; THE FRIEDMANN EQUALITY AT t=0 *)
 (** Scale factor process: ℓ(t) = ℓ₀(1 + Ht) *)
 
 Definition scale_factor (ell0 H : Q) (t : nat) : Q :=

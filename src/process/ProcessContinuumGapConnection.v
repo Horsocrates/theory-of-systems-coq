@@ -18,7 +18,7 @@ From ToS Require Import gauge.Continuum3DSynthesis.
 Open Scope Q_scope.
 
 (* === ContinuumGap connections === *)
-(* Physical mass survives continuum limit *)
+(* Physical mass is positive at every lattice spacing a > 0 *)
 
 Definition continuum_mass_gap_3d_connected :=
   ContinuumGap.continuum_mass_gap_3d.
@@ -38,7 +38,7 @@ Definition mass_from_gap_connected :=
 Definition continuum_gap_summary_connected :=
   ContinuumGap.continuum_gap_summary.
 
-(* Physical: lattice mass gap persists in the continuum *)
+(* Proved there: positive at every a > 0 and after any number of RG steps; no limit a→0 *)
 
 (* === ContinuumCharacter connections === *)
 (* Character-based gap analysis across dimensions *)
@@ -64,7 +64,7 @@ Definition continuum_character_summary_connected :=
 (* Physical: gap enhanced in higher dimensions *)
 
 (* === ContinuumCovariance connections === *)
-(* Euclidean covariance restored in continuum *)
+(* Bound on so4_violation at large beta (reading: Euclidean covariance) *)
 
 Definition so4_restored_at_fixed_point_connected :=
   ContinuumCovariance.so4_restored_at_fixed_point.
@@ -78,8 +78,8 @@ Definition continuum_mass_gap_positive_connected :=
 Definition continuum_covariance_summary_connected :=
   ContinuumCovariance.continuum_covariance_summary.
 
-(* Physical: SO(4) invariance restored at RG fixed point *)
-(* All 5 OS axioms hold in the continuum theory *)
+(* Proved there: so4_violation beta < 1/40 for beta >= 42 (reading: SO(4) restored) *)
+(* all_os_in_continuum: five facts named after OS1-OS5; no continuum theory in them *)
 
 (* === ContinuumOperator connections === *)
 (* Continuum transfer matrix structure *)
@@ -156,14 +156,14 @@ Definition all_gaps_positive_connected :=
 Definition continuum_3d_main_connected :=
   Continuum3DSynthesis.continuum_3d_main.
 
-(* Physical: gap positive in all spatial dimensions 1D, 2D, 3D *)
-(* Lattice results are NOT artifacts — gap persists as a→0 *)
+(* Proved there: the gap values chosen for 1D, 2D, 3D are positive numbers *)
+(* The limit a→0 is not stated; persistence of the gap in it is a reading *)
 
 (* === Synthesis === *)
 
 Theorem continuum_gap_complete :
   (* 8 continuum gauge modules connected *)
-  (* Gap survives continuum limit in all dimensions *)
+  (* Four positive numbers: 1/8 and the 2D, 3D and tensor gap values *)
   0 < 1 # 8 /\
   0 < Gap2D.mass_gap_2d_at_8 /\
   0 < Gap3D.mass_gap_3d_at_8 /\

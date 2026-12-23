@@ -3,16 +3,16 @@
     Theory of Systems — Step 3 Phase 18: E/R/R → Gauge Invariance (File 5)
 
     Elements: the complete derivation chain
-    Roles:    6-layer argument from E/R/R to confinement
+    Roles:    six separate facts, one per layer: from roles to edge sums
     Rules:    what is derived vs what is input, SU(2) as instance
     Status:   complete
 
-    The complete argument:
+    The programme (a reading; the layers are proved as separate facts):
     A = exists → E/R/R → same-Role equivalence → symmetry group
     → local symmetry on lattice → gauge transformation
     → relative Rules invariant → Wilson loop → confinement (if PMG)
 
-    Gauge theory is not postulated — it follows from E/R/R.
+    The lattice, the edge rule and the shift are records and definitions.
 
     STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -35,7 +35,7 @@ From ToS Require Import process.ProcessERRGaugeGroup.
 (*  Part I: The Derivation  (~8 lemmas)                               *)
 (* ================================================================== *)
 
-(** ★★★ GAUGE THEORY FROM FIRST PRINCIPLES ★★★ *)
+(** ★★★ SIX SEPARATE FACTS, ONE PER LAYER ★★★ *)
 Theorem gauge_from_first_principles :
   (* Layer 1: E/R/R — nsites is well-defined *)
   (forall (Sys : ERRSystem), (0 <= err_nsites Sys)%nat) /\
@@ -57,7 +57,7 @@ Theorem gauge_from_first_principles :
     path_gauged_sum L g (e0 :: e1 :: e2 :: nil) ==
     path_rule_sum L (e0 :: e1 :: e2 :: nil)) /\
 
-  (* Layer 6: Confinement — factorial always positive *)
+  (* Layer 6: 0! is positive; confinement does not occur here *)
   (0 < fact 0)%nat.
 Proof.
   split; [intros; lia |
@@ -103,7 +103,7 @@ Proof. intros. apply triangle_loop_invariant; auto. Qed.
 (* ================================================================== *)
 
 Theorem what_is_derived :
-  (* DERIVED: gauge symmetry, group structure, Wilson loops, confinement *)
+  (* Of the programme this statement covers one item: the group order *)
   (* Concrete: single role → group order = n! *)
   forall (Sys : ERRSystem),
     err_nroles Sys = 1%nat ->

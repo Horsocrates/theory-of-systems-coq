@@ -4,12 +4,12 @@
 
     Elements: higgs_potential, higgs_vev_approx, higgs_mass_sq
     Roles:    Mexican hat potential, VEV, Higgs mass, L4 selection
-    Rules:    V(h) = -μ²h² + λh⁴, minimum at h ≠ 0, L4 selects broken vacuum
+    Rules:    V(h) = -μ²h² + λh⁴; V(1/2) < V(0) at μ² = λ = 1
     Status:   complete
 
     The Higgs field h controls the breaking strength.
     h = 0: unbroken, h ≠ 0: broken, h = h₀: equilibrium (VEV).
-    L4 (Sufficient Reason) selects the broken vacuum (lower energy).
+    L4 (Sufficient Reason) as the choice of the lower energy: a reading, not a theorem.
 
     STATUS: 13 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -39,7 +39,7 @@ Proof.
   intros. unfold higgs_potential. ring.
 Qed.
 
-(** VEV approximation (linearized): h₀ ≈ μ²/(2λ) *)
+(** μ²/(2λ): the value of h² (not of h) at the minimum of V *)
 Definition higgs_vev_approx (mu_sq lambda : Q) : Q :=
   mu_sq / (2 * lambda).
 
@@ -92,9 +92,9 @@ Qed.
 (*  Part II: Higgs Mass  (~5 lemmas)                                  *)
 (* ================================================================== *)
 
-(** Higgs mass² = d²V/dh² at h = h₀ *)
-(** V''(h) = -2μ² + 12λh² *)
-(** Leading approximation: m_H² ∝ μ² *)
+(** Higgs mass² is taken as 2μ², by definition *)
+(** V''(h) = -2μ² + 12λh², which equals 4μ² at h² = μ²/(2λ) *)
+(** Both are proportional to μ²; no derivative is defined here *)
 Definition higgs_mass_sq (mu_sq lambda : Q) : Q :=
   2 * mu_sq.
 
@@ -142,10 +142,10 @@ Proof.
   - apply higgs_mass_positive; auto.
 Qed.
 
-(** L4 (Sufficient Reason) selects the broken vacuum *)
+(** At μ² = λ = 1 the value V(1/2) is below V(0) *)
 Theorem L4_selects_breaking :
-  (* L4 → system minimizes energy → chooses V(h₀) over V(0) *)
-  (* → symmetry MUST break → Higgs mechanism is FORCED by L4 *)
+  (* A reading through L4: system minimizes energy → V(h₀) over V(0) *)
+  (* The law L4 and the necessity of breaking are not in the statement *)
   higgs_potential 1 1 (1#2) < higgs_potential 1 1 0.
 Proof. apply breaking_preferred_concrete. Qed.
 
@@ -169,11 +169,11 @@ Proof. intros. apply potential_factored. Qed.
 
 (** Phase 24 File 3 complete *)
 Theorem higgs_mechanism_from_err :
-  (* E/R/R system with symmetric Rules *)
-  (* + L4 energy minimization *)
-  (* → V(h) has minimum at h ≠ 0 *)
-  (* → Roles MUST be distinguished *)
+  (* Stated: V(0) = 0 and V(1/2) < 0 at μ² = λ = 1 *)
+  (* The potential V is taken by definition; its minimum is not located *)
+  (* Roles, symmetric Rules and L4 do not occur in the statement *)
+  (* A reading: Roles are distinguished *)
   (* → symmetry breaks → Goldstones → massive gauge bosons *)
-  (* The Higgs mechanism is DERIVED, not postulated *)
+  (* A derivation of the Higgs mechanism from E/R/R: horizon *)
   higgs_potential 1 1 0 == 0 /\ higgs_potential 1 1 (1#2) < 0.
 Proof. split; [apply potential_at_zero | apply potential_at_vev_concrete]. Qed.

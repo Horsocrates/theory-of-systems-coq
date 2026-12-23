@@ -13,7 +13,7 @@
     N=3: 3 angles, 1 phase -> CP VIOLATION (CKM matrix).
 
     The 1 irreducible phase = the CP-violating phase.
-    Its EXISTENCE is derived from 3 generations + chirality.
+    Stated, as two separate facts: n_cp_phases 3 = 1; weak_chiral_err is CP-violating.
     Its VALUE is a parameter (not derived).
 
     STATUS: 15 Qed, 0 Admitted
@@ -98,9 +98,9 @@ Proof. unfold n_cp_phases. simpl. reflexivity. Qed.
 Lemma three_gen_one_phase : n_cp_phases 3 = 1%nat.
 Proof. unfold n_cp_phases. simpl. reflexivity. Qed.
 
-(** The existence of CP violation = consequence of N_gen >= 3 *)
-(** The VALUE of the phase = parameter (not derived) *)
-(** But: CP violation EXISTS because 3 >= 3 -> structural *)
+(** The phase count is positive for N_gen >= 3, by the formula (N-1)(N-2)/2 *)
+(** The VALUE of the phase = parameter; its derivation is a horizon *)
+(** Reading: from three generations on CP violation is possible *)
 
 (** For any N >= 3: at least one CP phase *)
 Lemma sufficient_gen_has_phase : forall n,
@@ -153,10 +153,10 @@ Qed.
 
 (** What's derived vs what's not *)
 Theorem cp_violation_derived :
-  (* DERIVED: *)
-  (* CP violation POSSIBLE (from chirality + 3 gen) *)
-  (* 1 irreducible phase (from N=3 parameter counting) *)
-  (* CP violation GENERIC (not fine-tuned) *)
+  (* STATED, as two separate facts: *)
+  (* the phase count at N=3 is 1, by the formula (N-1)(N-2)/2 *)
+  (* weak_chiral_err satisfies is_cp_violating *)
+  (* The mixing matrix itself is not built in the file *)
   (*                                                    *)
   (* NOT DERIVED: *)
   (* Value of delta (= CKM phase ~ 1.2 radians) *)
@@ -173,8 +173,8 @@ Qed.
 Theorem phase_34_complete :
   (* Q[i] arithmetic formalized (exact over Q) *)
   (* Chiral E/R/R: left != right Rules -> parity violation *)
-  (* 3 generations -> 1 irreducible phase -> CP violation *)
-  (* CKM structure derived. Phase value = parameter. *)
+  (* 3 generations -> the phase count is 1; reading: CP violation *)
+  (* The CKM matrix does not occur in the statement. Phase value = parameter. *)
   (* 3 generations → 1 irreducible phase = (3-1)*(3-2)/2 = 1 *)
   ((3 - 1) * (3 - 2) / 2 = 1)%nat.
 Proof. reflexivity. Qed.

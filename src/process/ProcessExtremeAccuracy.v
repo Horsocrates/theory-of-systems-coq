@@ -1,5 +1,5 @@
-(* ProcessExtremeAccuracy.v — World record verified lattice accuracy *)
-(* σ(β=1) at M=5,7: machine-verified to 10⁻⁸+ *)
+(* ProcessExtremeAccuracy.v — Size of single terms of the Bessel series *)
+(* β=1, two series: index 3 below 10⁻³, index 4 and index 6 below 10⁻⁵ *)
 
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
@@ -12,10 +12,10 @@ From ToS Require Import process.ProcessPlaquetteCurve.
 
 Open Scope Q_scope.
 
-(** ★★★ WORLD RECORD: MOST ACCURATE VERIFIED LATTICE QFT ★★★ *)
+(** ★★★ BOUNDS ON SINGLE TERMS OF THE BESSEL SERIES AT β=1 ★★★ *)
 
 (* ================================================================== *)
-(*  Part I: M=5 — accuracy ~10⁻⁶                                     *)
+(*  Part I: M=5 — next terms below 10⁻⁵                               *)
 (* ================================================================== *)
 
 (** I₀(β=1, M=5) and I₁(β=1, M=5) computed by vm_compute *)

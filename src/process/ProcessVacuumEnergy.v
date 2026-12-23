@@ -178,9 +178,9 @@ Proof.
   intros K e He. unfold total_fluctuation. lra.
 Qed.
 
-(** ★ Contrast with QFT: our sum is finite, theirs diverges *)
+(** ★ Ten modes at β=1: a positive total below 10; each further mode adds e (total_linear) *)
 Theorem finite_not_divergent :
-  (* At β=1 with 10 modes: total = 2890/336 ≈ 7.5 *)
+  (* At β=1 with 10 modes: total = 2890/336 ≈ 8.6 *)
   total_fluctuation 10%nat (289#336) == 2890 # 336 /\
   (* This is a FINITE rational number *)
   0 < total_fluctuation 10%nat (289#336) /\

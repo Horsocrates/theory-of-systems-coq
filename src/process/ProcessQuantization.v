@@ -11,7 +11,7 @@
     quantum vacuum fluctuations produce on it.
     For flat: η(flat) = flat. For curved: η(curved) = 1/2-flat.
 
-    STATUS: 16 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted (0 own axioms; quantization_cauchy uses classic)
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -42,7 +42,7 @@ From ToS Require Import process.ProcessGGAdjWeak.
 Definition quantization_strength (G : QGeometry) : Q :=
   adj_defect_unit G.
 
-(** Flat geometry: quantization strength = 0 *)
+(** empty_geom n (vertices without edges): quantization strength = 0 *)
 Lemma flat_no_quantization : forall n,
   quantization_strength (empty_geom n) == 0.
 Proof. intros. unfold quantization_strength. apply defect_unit_empty. Qed.
@@ -96,7 +96,7 @@ Lemma vacuum_energy_nonneg : forall G,
   0 <= vacuum_energy G.
 Proof. intros. unfold vacuum_energy. apply quantization_nonneg. Qed.
 
-(** Vacuum energy vanishes on flat space *)
+(** Vacuum energy vanishes on empty_geom n: vertices without edges *)
 Lemma vacuum_energy_flat : forall n,
   vacuum_energy (empty_geom n) == 0.
 Proof. intros. unfold vacuum_energy. apply flat_no_quantization. Qed.
@@ -106,17 +106,17 @@ Lemma vacuum_energy_GF : forall G,
   vacuum_energy (G_obj (F_obj G)) == 0.
 Proof. intros. unfold vacuum_energy, quantization_strength. apply defect_unit_GF. Qed.
 
-(** ★ No UV divergence: vacuum energy is always a finite rational.
-    Under P4, the lattice IS the physics — no continuum limit needed.
-    The lattice regulates automatically: no renormalization required. *)
+(** ★ Stated: the quantization strength is nonnegative.
+    Its value is a rational number for each geometry (type Q); no bound
+    from above is stated. Reading under P4: the lattice IS the physics. *)
 Theorem no_uv_divergence : forall (G : QGeometry),
   0 <= quantization_strength G.
 Proof. intros. apply quantization_nonneg. Qed.
 
-(** ★ Cosmological constant connection:
-    Total vacuum energy = quantization_strength(G).
-    For K-vertex uniform lattice: ∝ K · |ℓ − 1/2|.
-    FINITE, COMPUTABLE number at every lattice resolution. *)
+(** ★ Total vacuum energy = quantization_strength(G), by definition.
+    Stated here: it is 0 for empty_geom n, a geometry without edges.
+    A uniform lattice with K vertices is not treated in the file.
+    Reading: a link to the cosmological constant. *)
 Theorem vacuum_energy_physical :
   forall n, vacuum_energy (empty_geom n) == 0.
 Proof. exact vacuum_energy_flat. Qed.

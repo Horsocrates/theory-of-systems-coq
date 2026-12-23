@@ -3,14 +3,14 @@
     Theory of Systems — Process Physics (Phase 14A, File 1)
 
     Elements: unit η, counit ε, round-trip compositions
-    Roles:    strict adjunction (does NOT exist)
+    Roles:    strict unit G → G(F(G)) (obstructed), round trips
     Rules:    length/link preservation blocks natural transformations
     Status:   complete
 
-    RESULT: Strict adjunction F ⊣ G does NOT exist.
+    RESULT: a geometry with an edge ≠ 1/2 has no GeomMorphism G → G(F(G)).
     REASON: Unit η requires length-preserving G → G(F(G)),
             but G(F(G)) has all lengths 1/2 regardless of G.
-    SIGNIFICANCE: The obstruction IS the quantum gravity problem.
+    READING: no strict adjunction F ⊣ G; the obstruction as quantum gravity.
 
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -113,7 +113,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: The Counit Cannot Exist (in general)  (~6 Qed)           *)
+(*  Part II: Links after the Round Trip F(G(gc))  (~6 Qed)            *)
 (* ================================================================== *)
 
 (** A link-preserving morphism F(G(gc)) → gc requires all links = 1 *)
@@ -127,7 +127,7 @@ Lemma FG_all_links_one : forall gc k,
   gc_nth_link (F_obj (G_obj gc)) k == 1.
 Proof. intros. apply FG_loses_links. exact H. Qed.
 
-(** Reformulated: no counit that is surjective on edges *)
+(** If gc has a link ≠ 1, its link values do not all occur in F(G(gc)); eps is not used *)
 Theorem no_strict_counit : forall gc,
   (exists k, (k < length (gc_edges gc))%nat /\ ~ gc_nth_link gc k == 1) ->
   ~ exists (eps : GaugeMorphism (F_obj (G_obj gc)) gc),
@@ -193,11 +193,11 @@ Theorem obstruction_is_physical :
   exists G, ~ unit_requires_half G.
 Proof. exact exists_non_half_geometry. Qed.
 
-(** ★ Strict adjunction fails: both unit and counit are obstructed *)
+(** ★ Four facts behind the reading that a strict adjunction fails *)
 Theorem strict_adjunction_fails :
-  (* 1. There exist geometries where the unit fails *)
+  (* 1. There is a geometry with an edge length other than 1/2 *)
   (exists G, ~ unit_requires_half G) /\
-  (* 2. There exist gauge configs where the counit fails *)
+  (* 2. There is a gauge config with a link other than 1 *)
   (exists gc k, (k < length (gc_edges gc))%nat /\ ~ gc_nth_link gc k == 1) /\
   (* 3. F always loses metric info *)
   (forall G k, (k < length (geom_edges G))%nat -> gc_nth_link (F_obj G) k == 1) /\

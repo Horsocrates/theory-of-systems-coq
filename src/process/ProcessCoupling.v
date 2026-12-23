@@ -8,7 +8,7 @@
     Status:   complete
 
     The adjunction defect at level n = effective coupling at scale n.
-    Defect(n) → 0: asymptotic freedom (gravity weakens at small scales).
+    Stated: for a constant family the process is Cauchy; Defect(n) → 0 is not stated.
 
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -64,7 +64,7 @@ Qed.
 
 (** ★ Physical: the coupling process tracks how the geometry-gauge
     interaction strength varies across resolution levels.
-    Asymptotic freedom: coupling → 0 at high resolution. *)
+    Asymptotic freedom would be coupling → 0; it is not stated here. *)
 Theorem coupling_interpretation :
   forall G, is_Cauchy (coupling_process (fun _ => G)).
 Proof. exact coupling_const_cauchy. Qed.
@@ -137,9 +137,9 @@ Proof.
   apply pure_gauge_limit.
 Qed.
 
-(** ★ Gravity modifies the RG flow: the combined coupling captures
-    the gravitational correction to gauge theory. When β ≥ 0:
-    combined_coupling = β × defect ≥ 0, and Qabs = itself. *)
+(** ★ When β ≥ 0: combined_coupling = β × defect ≥ 0,
+    and Qabs = itself. The blocking step does not occur here.
+    Reading: a gravitational correction to the gauge coupling. *)
 Theorem gravity_modifies_rg : forall beta G,
   0 <= beta ->
   Qabs (combined_coupling beta G) == beta * adj_defect_unit G.
@@ -163,9 +163,9 @@ Proof.
 Qed.
 
 (** ★ Physical: in gauge/, eigenvalue ratio r → r² under blocking.
-    Here: the combined coupling modifies this flow.
-    Gravity adds a correction proportional to defect.
-    The RG flow process converges for constant families. *)
+    Here: rg_flow is the product β × defect along a family;
+    a correction to the blocking step itself is not stated.
+    The RG flow process is Cauchy for constant families. *)
 Theorem rg_flow_physical :
   forall beta G, is_Cauchy (rg_flow beta (fun _ => G)).
 Proof. exact rg_flow_const_cauchy. Qed.

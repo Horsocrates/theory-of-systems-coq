@@ -67,7 +67,7 @@ Definition su2_gap_positive_all_k_connected :=
 Definition gap_decay_main_connected :=
   GapDecayRate.gap_decay_main.
 
-(* Physical: SU(2) gap positive at all scales *)
+(* For 0 < β < 8: gap positive at every step k, and below any ε > 0 at some step *)
 
 (* === GlobalMassGap connections === *)
 
@@ -80,7 +80,7 @@ Definition the_complete_chain_connected :=
 Definition steps_8_9_synthesis_connected :=
   GlobalMassGap.steps_8_9_synthesis.
 
-(* Physical: gap > 0 for ALL β (not just tested values) *)
+(* For every β > 0: gap positive at each RG iterate from n = 1 on *)
 
 (* === MassGapBound connections === *)
 
@@ -116,7 +116,7 @@ Definition gap_positive_all_stages_connected :=
 Definition nonperturbative_main_connected :=
   NonperturbativeGap.nonperturbative_main.
 
-(* Physical: gap survives non-perturbative analysis *)
+(* For 0 < β < 8: gap positive at each stage; common bound only under millennium_criterion *)
 
 (* === TensorGapBound connections === *)
 
@@ -145,7 +145,7 @@ Definition tridiagonal_gap_summary_connected :=
 
 Theorem global_gap_complete :
   (* 9 gauge modules connected *)
-  (* Mass gap universal: holds at every coupling *)
+  (* In the statement: one number, tensor_gap_3d = 1/18 > 0 *)
   0 < TensorGapBound.tensor_gap_3d.
 Proof.
   exact TensorGapBound.tensor_gap_3d_positive.

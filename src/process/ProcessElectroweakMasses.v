@@ -8,7 +8,7 @@
     Status:   complete
 
     All masses expressed as multiples of the Higgs VEV v.
-    m_W = g*v/2, m_Z = m_W/cos(theta_W), m_H = sqrt(2*mu^2)*v.
+    m_W = g*v/2, m_Z = m_W/cos(theta_W), m_H^2 = 2*lambda*v^2.
     Over Q: ratios are exact rationals.
 
     STATUS: 20 Qed, 0 Admitted
@@ -224,10 +224,10 @@ Proof. unfold concrete_spectrum, physical_spectrum_from_r, g2_value, r_physical.
   vm_compute. reflexivity.
 Qed.
 
-(** Three mass predictions from TWO parameters (g, r) *)
-(** m_W, m_Z, m_H determined. m_gamma = 0 forced. *)
-(** Plus: rho = 1 (automatic from 2 Roles). *)
-(** That's 4 outputs from 2 inputs = 2 predictions. *)
+(** Values at the chosen inputs g^2 = 4/9 and r = 3/10: *)
+(** m_W^2/v^2 = 1/9, m_Z^2/v^2 = 13/90; m_gamma = 0 by definition. *)
+(** m_H^2/v^2 = 2*lambda needs a third input (lambda = 1/4 in concrete_spectrum). *)
+(** rho = 1 is not in the statement. *)
 
 Theorem electroweak_predictions :
   ew_mW2 concrete_spectrum == 1 # 9 /\
@@ -239,10 +239,10 @@ Proof.
   apply photon_mass_zero.
 Qed.
 
-(** Weinberg angle from E/R/R: *)
+(** Weinberg angle at r_physical = 3/10: *)
 Theorem weinberg_from_err :
-  (* r = g'^2/g^2 = ratio of Role coupling strengths *)
+  (* r = g'^2/g^2; r_physical is set by definition to 3/10 *)
   (* sin^2(theta_W) = r/(1+r) = 3/13 ~ 0.231 (observed: 0.231) *)
-  (* This is a QUANTITATIVE prediction from E/R/R structure *)
+  (* A derivation of the value r from E/R/R structure: horizon *)
   sin2_weinberg r_physical == 3 # 13.
 Proof. apply weinberg_physical. Qed.

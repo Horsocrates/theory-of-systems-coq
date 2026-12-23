@@ -5,7 +5,7 @@
 (*  Position (Geom) and momentum (Gauge) are complementary.                 *)
 (*  The adjunction defect between them = uncertainty bound.                 *)
 (*                                                                          *)
-(*  Dx * Dp >= defect_min > 0: derived, not postulated.                     *)
+(*  Proved: defect >= 0 always, and 1/2 for one edge of length 1.          *)
 (*                                                                          *)
 (*  STATUS: 22 Qed, 0 Admitted                                              *)
 (*  AXIOMS: none                                                            *)
@@ -106,9 +106,9 @@ Qed.
 (*  Part II: The Uncertainty Product  (~10 lemmas)                     *)
 (* ================================================================== *)
 
-(** The uncertainty product = intrinsic defect *)
-(** defect = |G - round_trip(G)| = info lost in position -> momentum -> position *)
-(** This IS Dx * Dp in appropriate units *)
+(** uncertainty_product is another name for intrinsic_defect *)
+(** defect = |length G - length round_trip(G)| = info lost in the round trip *)
+(** Reading: the counterpart of Dx * Dp; no product of two quantities is formed *)
 Definition uncertainty_product (G : QGeometry) : Q :=
   intrinsic_defect G.
 
@@ -153,17 +153,17 @@ Proof.
 Qed.
 
 (** ★★★ THE HEISENBERG BOUND ★★★ *)
-(** For non-trivial geometry: uncertainty_product > 0 *)
-(** This means: you CANNOT simultaneously have perfect position
-    AND perfect momentum. There is always a minimum defect. *)
+(** For one edge of length 1: uncertainty_product > 0 *)
+(** The value depends on the geometry: for one edge of length 1/2 it is 0
+    (uncertainty_single_edge), so there is no common positive minimum. *)
 Theorem heisenberg_bound :
   0 < uncertainty_product (single_edge_geom 1 q_one_pos).
 Proof.
   unfold uncertainty_product. apply defect_nontrivial.
 Qed.
 
-(** The minimum uncertainty = 1/2 in lattice units *)
-(** In physical units: Dx * Dp >= hbar/2 where hbar = lattice constant *)
+(** For one edge of length 1 the value is 1/2 in lattice units (it is not a minimum) *)
+(** Reading (horizon): the counterpart of hbar/2 in Dx * Dp >= hbar/2 *)
 Definition h_bar_lattice : Q := 1 # 2.
 
 Theorem heisenberg_concrete :
@@ -186,13 +186,13 @@ Qed.
 (* ================================================================== *)
 
 (** Standard Heisenberg: Dx * Dp >= hbar/2
-    Our version:         defect(G) >= 1/2 for unit edge
+    Our version:         defect(G) = 1/2 for one edge of length 1
 
-    The correspondence:
+    The correspondence (a reading, not a statement of this file):
     Dx = position imprecision = info in Geom not recoverable from Gauge
     Dp = momentum imprecision = info in Gauge not recoverable from Geom
-    Dx * Dp = total info lost in round trip = intrinsic_defect
-    hbar/2 = minimum defect = structural constant of the adjunction *)
+    Dx * Dp ~ info lost in round trip = intrinsic_defect
+    hbar/2 ~ 1/2, which comes from effective_length v = 1/(1 + |v|) at v = 1 *)
 
 Theorem heisenberg_interpretation :
   (* Geom = position space *)
@@ -200,11 +200,11 @@ Theorem heisenberg_interpretation :
   (* F: Geom -> Gauge = extract momentum from geometry *)
   (* G: Gauge -> Geom = reconstruct position from momentum *)
   (* G(F(G)) != G = information lost = uncertainty *)
-  (* min(info lost) = 1/2 = adjunction defect *)
+  (* Proved: for one edge of length 1 the info lost is 1/2 *)
   (*                                                    *)
-  (* This is NOT an analogy. It IS the uncertainty principle. *)
-  (* The adjunction defect measures EXACTLY the same thing *)
-  (* as Dx*Dp: the minimum info lost between complementary views. *)
+  (* That this loss is the uncertainty of quantum mechanics is a reading: *)
+  (* the statement contains only the defect, *)
+  (* without Dx, Dp and their product. *)
   (0 < intrinsic_defect (single_edge_geom 1 q_one_pos)) /\
   (intrinsic_defect (single_edge_geom 1 q_one_pos) == 1 # 2).
 Proof.
@@ -215,17 +215,17 @@ Proof.
     rewrite H. rewrite Qabs_pos; lra.
 Qed.
 
-(** Derivation strength: FORCED *)
-(** P2 -> complementary aspects exist (axiom) *)
-(** Complementary = adjunction (math structure) *)
+(** What is proved and what is chosen *)
+(** P2 -> complementary aspects exist (principle, not in the statement) *)
+(** Complementary = adjunction (reading) *)
 (** Adjunction has defect >= 0 (proven, Phase 14A) *)
-(** Defect > 0 for non-trivial (proven, Phase 37) *)
+(** Defect > 0 for one edge of length 1 (proven, Phase 37) *)
 (** Defect = uncertainty (interpretation) *)
-(** NO choices made. Entirely from P2. *)
+(** Chosen: effective_length v = 1/(1 + |v|); the value 1/2 comes from this formula. *)
 
 Theorem heisenberg_derivation_strength :
-  (* P2 (complementarity) -> adjunction -> defect > 0 = Heisenberg *)
-  (* Strength: FullyDerived *)
+  (* Proved: defect >= 0, = 0 on empty geometries, > 0 for one edge of length 1 *)
+  (* P2 is not in the statement; the link to it is a reading *)
   (forall G, 0 <= intrinsic_defect G) /\
   (forall n, intrinsic_defect (empty_geom n) == 0) /\
   (0 < intrinsic_defect (single_edge_geom 1 q_one_pos)).
@@ -240,22 +240,22 @@ Qed.
 (*  Part IV: Connection to Physics  (~5 lemmas)                        *)
 (* ================================================================== *)
 
-(** Energy-time uncertainty: same structure *)
+(** Energy-time uncertainty: a reading by analogy, not formalized here *)
 (** E and t are complementary (P2) *)
-(** Adjunction between energy-space and time-space *)
-(** Defect = DE * Dt >= hbar/2 *)
+(** An adjunction between energy-space and time-space is not built in this file *)
+(** Expected relation: DE * Dt >= hbar/2 *)
 
-(** Position-momentum and energy-time: BOTH from P2 *)
-(** Different complementary PAIRS, same adjunction structure *)
-(** All uncertainty relations = P2 applied to different aspects *)
+(** Programme: position-momentum and energy-time, both read from P2 *)
+(** Different complementary PAIRS; the same adjunction structure is expected *)
+(** Proved below: only the value for one edge of length 1 *)
 
 Theorem all_uncertainty_from_p2 :
-  (* Dx*Dp >= hbar/2 -- position/momentum complementarity *)
+  (* In view (horizon): Dx*Dp >= hbar/2 -- position/momentum complementarity *)
   (* DE*Dt >= hbar/2 -- energy/time complementarity *)
   (* DJ_x*DJ_y >= 1/2|<J_z>| -- angular momentum complementarity *)
-  (* ALL from P2: each pair of complementary observables *)
-  (* has a minimum adjunction defect > 0 *)
-  (* Here we prove the structure for position/momentum *)
+  (* Proved here: 1/2 is positive and equals the defect *)
+  (* of one edge of length 1; *)
+  (* the other pairs and a common minimum are not stated *)
   (0 < h_bar_lattice) /\
   (uncertainty_product (single_edge_geom 1 q_one_pos) == h_bar_lattice).
 Proof.
@@ -294,9 +294,9 @@ Proof.
 Qed.
 
 Theorem phase_44_heisenberg_complete :
-  (* Heisenberg uncertainty = adjunction defect from P2 *)
-  (* Minimum uncertainty = 1/2 in lattice units *)
-  (* FullyDerived: no choices, purely from P2 *)
+  (* Reading: Heisenberg uncertainty = adjunction defect *)
+  (* Proved: 1/2 for one edge of length 1, >= 0 always, 0 on empty geometries *)
+  (* P2 is not in the statement *)
   (0 < uncertainty_product (single_edge_geom 1 q_one_pos)) /\
   (uncertainty_product (single_edge_geom 1 q_one_pos) == h_bar_lattice) /\
   (forall G, 0 <= uncertainty_product G) /\

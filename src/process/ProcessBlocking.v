@@ -3,8 +3,8 @@
     Theory of Systems — Step 5 Phase 25: Lattice Blocking → RG Flow (File 1)
 
     Elements: blocked_eigenvalue, n_blocked_eigenvalue, blocking_process
-    Roles:    eigenvalue squaring, iterated blocking, convergence to gap=1
-    Rules:    blocking squares T → eigenvalues squared → gap grows in IR
+    Roles:    eigenvalue squaring, iterated blocking
+    Rules:    blocking squares T → eigenvalues squared; a value in [0,1] does not grow
     Status:   complete
 
     Blocking: K sites → K/2 sites by combining pairs.
@@ -83,7 +83,7 @@ Qed.
 (** blocked_gap = |t₀² − t₁²| = spectral_gap · (t₀ + t₁) *)
 Lemma blocked_gap_structure :
   (* The blocked gap = original_gap × (t₀ + t₁) *)
-  (* Since t₀ + t₁ > 1 when both are positive: blocked_gap > original_gap *)
+  (* At β=1, M=0: t₀ + t₁ = 7/8 + 47/384 = 383/384 < 1, the blocked gap is smaller *)
   forall beta M,
   blocked_eigenvalue 0 beta M - blocked_eigenvalue 1 beta M ==
   (transfer_eigenvalue 0 beta M - transfer_eigenvalue 1 beta M) *
@@ -179,12 +179,12 @@ Qed.
 (* ================================================================== *)
 
 (** Blocking = going to larger scale (IR) *)
-(** t₁ → t₁² → t₁⁴ → ... → 0 *)
-(** Gap → |1 − 0| = 1 (maximum) at large scales *)
-(** = strong coupling in IR = CONFINEMENT *)
+(** t₁ → t₁² → t₁⁴ → ...: a value in [0,1] does not grow *)
+(** A limit gap |1 − 0| = 1 would need t₀ = 1; at β=1, M=0 it is 7/8 *)
+(** Reading: strong coupling in IR, confinement *)
 Theorem blocking_is_ir_flow :
-  (* Blocking (coarsening) drives system toward strong coupling *)
-  (* Gap increases → confinement strengthens *)
+  (* Stated: one squaring does not increase the tracked value t₁ *)
+  (* The gap does not occur in the statement *)
   forall beta n,
   0 <= blocking_process beta n ->
   blocking_process beta n <= 1 ->

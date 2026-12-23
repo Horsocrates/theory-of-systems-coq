@@ -40,8 +40,8 @@ Proof. rewrite precession_at_100, precession_at_1000. lra. Qed.
 (** GR exact: 6π/10⁷ ≈ 1.885×10⁻⁶ rad/orbit *)
 (** Error from π≈22/7: 0.04% *)
 
-(** ★ KEY: coefficient 6π is REPRODUCED by Regge calculus *)
-(** Not 2π (Newtonian) — the factor 3 comes from GR curvature *)
+(** ★ The factor 6 and the value 22/7 for π are entered in the definition above: *)
+(** they come from the GR formula 6πM/r and are not obtained from the lattice here *)
 
 Theorem precession_verified :
   precession_per_orbit 5 1 29 == 22 # 7 /\

@@ -171,7 +171,7 @@ Theorem xi_interpretation :
   (* xi = 1/sigma: inverse string tension *)
   (* Short xi = deep confinement (quarks tightly bound) *)
   (* Long xi = near continuum (quarks loosely bound) *)
-  (* xi diverges at continuum limit (sigma to 0) *)
+  (* xi as sigma goes to 0 (a role-limit) is not in the statement *)
   (* Our values: xi ~ 1.8 to 3.4 lattice units *)
   (* Physical: a few lattice spacings at strong coupling *)
   0 < 20#11.
@@ -181,7 +181,7 @@ Theorem phase_53a_complete :
   (* xi = 1/sigma_phys: exact Q at each (beta, M, order) *)
   (* beta=1 M=0: xi = 2, M=1: xi = 20/11 ~ 1.82 *)
   (* beta=2 M=1: xi = 4, M=2: xi = 27/8 = 3.375 *)
-  (* xi increases toward continuum limit *)
+  (* xi at beta=1, M=1 is below xi at beta=2, M=2 (xi_grows) *)
   (* xi * sigma = 1 by construction *)
   (20#11) * (11#20) == 1.
 Proof. vm_compute. reflexivity. Qed.

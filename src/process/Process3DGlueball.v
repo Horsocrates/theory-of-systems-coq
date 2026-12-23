@@ -4,7 +4,7 @@
 
     Elements: eigenvalue_minus, eigenvalue_q, E₁, E₂, glueball mass
     Roles:    2+1D mass spectrum from transfer matrix eigenvalues
-    Rules:    m_G = E₂ − E₁ = σ₂D in simplified model (m_G/σ = 1)
+    Rules:    m_G = E₂ − E₁; at β=4, order 1: m_G = 21/64, σ₂D = 1/4, m_G/σ₂D = 21/16
     Status:   complete
 
     STATUS: 15 Qed, 0 Admitted, 0 axioms

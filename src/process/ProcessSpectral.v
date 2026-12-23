@@ -14,8 +14,8 @@
 (*  It is the PROCESS of eigenvalue sets at each truncation level:           *)
 (*    spectrum_n(A) = {λ₁^(n), ..., λ_n^(n)}                               *)
 (*                                                                            *)
-(*  Spectral gap = PMG applied to eigenvalue difference process.             *)
-(*  This UNIFIES spectral theory with our Yang-Mills result.                 *)
+(*  Spectral gap: the eigenvalue difference process; its PMG condition is    *)
+(*  the one of process/ProcessBounds.v, not of gauge/ProcessMassGap.v.       *)
 (*                                                                            *)
 (*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
@@ -280,10 +280,10 @@ Proof. unfold spectral_convergence_rate. split; lra. Qed.
 
 (** E/R/R: Spectral theory under P4 *)
 Theorem spectral_is_process :
-  (* Under P4: the spectrum of a bounded operator is a PROCESS *)
-  (* At level n: finitely many eigenvalues of A_n *)
-  (* The process {eigenvalues of A_n} IS the spectrum *)
-  (* No infinite-dimensional spectral theory needed *)
+  (* Stated for diagonal operators: each eigenvalue process is Cauchy *)
+  (* In general eigenvalue_process is the k-th diagonal entry of A_n *)
+  (* Reading under P4: the process {eigenvalues of A_n} is the spectrum *)
+  (* Bounded operators of general form are not treated here *)
   forall eigenvals k,
     is_Cauchy (eigenvalue_process (diag_operator eigenvals) k).
 Proof.

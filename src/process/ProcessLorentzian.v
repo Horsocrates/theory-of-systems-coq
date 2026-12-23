@@ -4,7 +4,7 @@
 
     Elements: edge_sign, signed_length_sq, spacetime_interval
     Roles:    space = +1, time = -1, Minkowski interval
-    Rules:    reversible -> positive, irreversible -> negative
+    Rules:    space edge -> positive, time edge -> negative (by definition)
     Status:   complete
 
     Space edges contribute POSITIVELY to the interval.
@@ -109,11 +109,11 @@ Proof.
   rewrite Heq. ring.
 Qed.
 
-(** Time "round trip" would also be positive — but it's IMPOSSIBLE *)
+(** An identity: -tau^2 + ell^2 = ell^2 - tau^2 *)
 Theorem sign_from_irreversibility :
-  (* Space: reversible -> positive contribution -> round trips have interval > 0 *)
-  (* Time: irreversible -> negative contribution -> no round trips possible *)
-  (* The sign difference = the arrow of time encoded metrically *)
+  (* Edges and reversibility do not occur in the statement *)
+  (* In the file: space edges count +1, time edges count -1 (edge_sign) *)
+  (* Reading: the sign difference = the arrow of time encoded metrically *)
   forall tau ell : Q, -(tau*tau) + ell*ell == ell*ell - tau*tau.
 Proof. intros. ring. Qed.
 
@@ -128,12 +128,12 @@ Proof.
   unfold signed_length_sq, edge_sign. rewrite Ht. rewrite Hs. ring.
 Qed.
 
-(** THIS is the Lorentzian interval: ds^2 = -dt^2 + dx^2 *)
+(** An identity for the interval ds^2 = -dt^2 + dx^2 *)
 Theorem lorentzian_signature :
-  (* For a path with time edges (length tau) and space edges (length ell): *)
-  (* ds^2 = -n_time * tau^2 + n_space * ell^2 *)
-  (* The minus sign on time comes from irreversibility *)
-  (* The plus sign on space comes from reversibility *)
+  (* For equal numbers n of time edges (length tau) and space edges (length ell): *)
+  (* -n * tau^2 + n * ell^2 = n * (ell^2 - tau^2) *)
+  (* The signs are set by the definition edge_sign *)
+  (* Reading: minus on time = irreversible, plus on space = reversible *)
   forall n tau ell : Q, -n*tau*tau + n*ell*ell == n*(ell*ell - tau*tau).
 Proof. intros. ring. Qed.
 

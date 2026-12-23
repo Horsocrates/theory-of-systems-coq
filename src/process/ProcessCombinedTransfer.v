@@ -101,8 +101,8 @@ Proof. exact combined_selfadjoint. Qed.
 (*  Part II: Combined Gap  (~7 Qed)                                   *)
 (* ================================================================== *)
 
-(** The combined spectral gap: min of gauge gap and gravity gap.
-    (The smaller gap determines the overall mass gap.) *)
+(** combined_gap: by definition, the smaller of the gauge gap and the gravity gap.
+    (Its relation to the products t_j · λ_k is not stated.) *)
 
 Definition combined_gap (beta kappa ell : Q) : Q :=
   Qmin (spectral_gap 1%nat beta 0%nat) (gravity_gap kappa ell).
@@ -146,8 +146,8 @@ Qed.
 Definition combined_gap_process (beta kappa L : Q) : RealProcess :=
   fun K => combined_gap beta kappa (L / inject_Z (Z.of_nat (S K))).
 
-(** ★ The combined mass gap tells us: the system is gapped at every scale.
-    Both gauge and gravity sectors contribute. *)
+(** ★ The combined gap is nonneg for all β, κ, ℓ;
+    it is positive when both sector gaps are positive (combined_gap_pos). *)
 Theorem combined_gap_physical :
   forall beta kappa ell,
     0 <= combined_gap beta kappa ell.

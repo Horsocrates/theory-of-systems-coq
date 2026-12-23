@@ -115,24 +115,24 @@ Qed.
 (*  Part II: P1 Requires Entanglement  (~6 lemmas)                     *)
 (* ================================================================== *)
 
-(** Separable system: whole = sum of parts (product) *)
+(** Separable system: the composite Rule is a product of two Rules *)
 (** If R is separable: all correlations are products of local ones *)
 (** => knowing A and B separately determines everything about AB *)
-(** => system IS just the sum of its parts => VIOLATES P1 *)
+(** Reading: such a system is only its parts taken together, against P1 *)
 
 Theorem separable_violates_p1 :
-  (* If a composite Rule is separable: *)
-  (* the composite system = product of subsystems *)
-  (* = the whole EQUALS the sum of parts *)
-  (* P1 says: whole > sum of parts *)
-  (* Therefore: P1 requires non-separable = ENTANGLED Rules *)
-  (* Demonstrated: bell_rule is entangled *)
+  (* Reading, P1 is not in the statement: *)
+  (* for a separable Rule the composite system = product of subsystems, *)
+  (* so the whole adds nothing to its parts; *)
+  (* P1 says: whole > sum of parts; *)
+  (* so P1 is read as asking for non-separable = ENTANGLED Rules *)
+  (* Proved: bell_rule is entangled *)
   is_entangled bell_rule 2%nat 2%nat.
 Proof.
   apply bell_rule_entangled.
 Qed.
 
-(** P1 implies entanglement MUST exist *)
+(** The same fact again: bell_rule is entangled (that P1 implies it is a reading) *)
 Theorem p1_implies_entanglement :
   is_entangled bell_rule 2%nat 2%nat.
 Proof.
@@ -340,13 +340,13 @@ Proof.
     rewrite Hsimp in H11r. lra.
 Qed.
 
-(** Entanglement strength: how far from separable *)
+(** Entanglement witness: a nonzero value excludes separability *)
 Definition entanglement_witness (psi : CompositeState) : Q :=
   qi_norm2 (psi 0%nat 0%nat) * qi_norm2 (psi 1%nat 1%nat) -
   qi_norm2 (psi 0%nat 1%nat) * qi_norm2 (psi 1%nat 0%nat).
 
-(** For separable pure states, this witness is 0 *)
-(** For entangled states, it is nonzero *)
+(** For separable pure states, this witness is 0 (no lemma here) *)
+(** The converse fails: the state 1, 1, 1, -1 is entangled and has witness 0 *)
 Lemma bell_state_witness :
   entanglement_witness bell_state == (5 # 7) * (5 # 7) * ((5 # 7) * (5 # 7)).
 Proof.
@@ -365,7 +365,7 @@ Qed.
 
 Theorem phase_46_entanglement_complete :
   (* Entanglement = non-factorization of composite Rules/states *)
-  (* P1 requires entanglement (separable = whole = sum, violates P1) *)
+  (* Reading: P1 asks for non-separable Rules; P1 itself is not in the statement *)
   (* Bell state: concrete entangled state over Q[i] *)
   is_entangled bell_rule 2%nat 2%nat /\
   state_entangled bell_state 2%nat 2%nat.

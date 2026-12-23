@@ -4,10 +4,10 @@
 
     Elements: electroweak_err, electric_charge, w_mass, z_mass_sq
     Roles:    3 Roles (up, down, hypercharge), breaking SU(2), U(1)_em survival
-    Rules:    Higgs distinguishes up from down → 3 Goldstones → W+, W−, Z massive
+    Rules:    W, Z mass formulas (by definition) are positive for g, vev > 0
     Status:   complete
 
-    Concrete application of symmetry breaking to electroweak theory:
+    Reading of symmetry breaking for electroweak theory (horizon, not proved here):
       E/R/R with 3 Roles → S₂ × S₁ ≈ SU(2) × U(1)
       Higgs breaks S₂ → U(1)_em survives → photon massless
 
@@ -124,9 +124,9 @@ Qed.
 (** So role_symmetric vacuously holds (no two sites share a Role). *)
 (** In the physical theory, breaking distinguishes WITHIN the weak doublet. *)
 Theorem ew_breaking_physical :
-  (* In full EW: n_up = n_down = N sites each *)
-  (* Breaking picks one site among the N up-type sites *)
-  (* → remaining N-1 are Goldstone directions *)
+  (* Proved: the unbroken electroweak_err is role-symmetric *)
+  (* Reading for full EW (n_up = n_down = N), not formalized: breaking picks *)
+  (* one site, the remaining N-1 are Goldstone directions *)
   (* → 3 massive gauge bosons (W+, W−, Z) *)
   is_role_symmetric electroweak_err.
 Proof. apply ew_is_symmetric. Qed.
@@ -187,11 +187,11 @@ Proof.
   apply Qmult_lt_0_compat; auto.
 Qed.
 
-(** Photon is massless: the unbroken U(1)_em has massless gauge boson *)
+(** The mass formula at zero strength gives 0 (reading: the photon is massless) *)
 Theorem photon_massless :
-  (* The generator Q_em = T₃ + Y/2 commutes with the Higgs VEV *)
+  (* Reading, not formalized: Q_em = T₃ + Y/2 commutes with the Higgs VEV *)
   (* → unbroken → associated gauge boson (photon) stays massless *)
-  (* mass_photon = gauge_boson_mass 0 e = 0 *)
+  (* Proved: gauge_boson_mass 0 1 = |0 * 1| = 0 *)
   gauge_boson_mass 0 1 == 0.
 Proof.
   apply massless_before.
@@ -201,13 +201,13 @@ Qed.
 (*  Part IV: Synthesis  (~3 lemmas)                                   *)
 (* ================================================================== *)
 
-(** The electroweak breaking derived from E/R/R + L4 *)
+(** Outline of electroweak breaking from E/R/R + L4: a reading, not a derivation *)
 Theorem electroweak_from_err :
   (* E/R/R with 3 Roles (up, down, hypercharge) *)
-  (* L4 selects broken vacuum (lower energy) *)
-  (* Breaking distinguishes up from down → SU(2) broken *)
-  (* 3 Goldstones eaten → W+, W−, Z massive *)
-  (* U(1)_em survives → photon massless *)
+  (* Reading: L4 selects broken vacuum (lower energy) *)
+  (* Reading: breaking distinguishes up from down → SU(2) broken *)
+  (* Reading: 3 Goldstones eaten → W+, W−, Z massive *)
+  (* Proved: gauge_boson_mass 0 1 = 0, the same equality as photon_massless *)
   gauge_boson_mass 0 1 == 0.
 Proof. apply massless_before. Qed.
 

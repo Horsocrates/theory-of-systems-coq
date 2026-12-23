@@ -134,7 +134,7 @@ Lemma lambda_qcd_positive :
   0 < lambda_qcd 3%nat 6%nat (4#9).
 Proof. rewrite lambda_qcd_su3. unfold Qlt. simpl. lia. Qed.
 
-(** Λ_QCD < 1: exponentially suppressed compared to cutoff *)
+(** Λ_QCD < 1 at g²=4/9 (the value is 49/148) *)
 Lemma lambda_qcd_small :
   lambda_qcd 3%nat 6%nat (4#9) < 1.
 Proof. rewrite lambda_qcd_su3. unfold Qlt. simpl. lia. Qed.
@@ -144,7 +144,7 @@ Lemma lambda_qcd_less_half :
   lambda_qcd 3%nat 6%nat (4#9) < 1 # 2.
 Proof. rewrite lambda_qcd_su3. unfold Qlt. simpl. lia. Qed.
 
-(** ★ Λ_QCD is exponentially small compared to cutoff *)
+(** ★ Λ_QCD at g²=4/9 lies strictly between 0 and 1 *)
 Theorem proton_mass_exponentially_small :
   0 < lambda_qcd 3%nat 6%nat (4#9) /\
   lambda_qcd 3%nat 6%nat (4#9) < 1.
@@ -174,7 +174,7 @@ Theorem dim_transmutation_complete :
   beta_0 3%nat 6%nat == 49 # 88 /\
   (* Exponent = 99/49 ≈ 2.02 *)
   dim_trans_exponent 3%nat 6%nat (4#9) == 99 # 49 /\
-  (* Λ_QCD = 49/148 ≈ 0.33: exponentially small *)
+  (* Λ_QCD = 49/148 ≈ 0.33: between 0 and 1 *)
   0 < lambda_qcd 3%nat 6%nat (4#9) /\
   lambda_qcd 3%nat 6%nat (4#9) < 1.
 Proof.

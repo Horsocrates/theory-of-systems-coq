@@ -2,9 +2,9 @@
 
     Theory of Systems — Process Physics (Wave 5, Phase G2)
 
-    Elements: decoherence_strength, coherence_process, traced_rule
-    Roles:    environment tracing → loss of quantum coherence
-    Rules:    more environment → faster decoherence, coherence → 0
+    Elements: decoherence_strength, coherence_at, coherence_process
+    Roles:    n_env = size of environment, 1/(n_env+1) = strength (by definition)
+    Rules:    larger n_env → smaller strength, below 1/100 at n_env = 999
     Status:   complete
 
     STATUS: 13 Qed, 0 Admitted, 0 axioms
@@ -97,10 +97,10 @@ Qed.
 (*  Part III: Connection to Measurement (~6 Qed)                      *)
 (* ================================================================== *)
 
-(** Decoherence + L3 = measurement *)
-(** Decoherence: off-diagonal → 0 (via environment tracing) *)
+(** Reading (horizon, not proved here): decoherence + L3 = measurement *)
+(** Decoherence: the off-diagonal factor is taken as 1/(n_env+1) *)
 (** L3: definite outcome (excluded middle) *)
-(** Together: quantum → classical → definite *)
+(** Proved below: the factor at n_env = 999 is below 1/100 *)
 
 (** Large environment → near-zero coherence *)
 Lemma large_env_decoherence :

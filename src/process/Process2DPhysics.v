@@ -3,15 +3,15 @@
 
     Elements: sigma_2d from eigenvalue ratio, correlation length
     Roles:    2D confinement from spatial plaquettes
-    Rules:    2D gap > 0 for all beta in (0,8) -- always confined
+    Rules:    sigma_2D > 0 at beta = 1, 2, 4, 8 (first order)
     Status:   complete
 
     Connects existing gauge/2D infrastructure (125 Qed in 7 files)
-    to physical observables. Key result: going from 1D to 2D,
-    spatial plaquettes CREATE confinement where 1D fails.
+    to physical observables. Proved: at beta=8 the 1D gap is 0 and
+    the 2D gap is 3/4. Reading: confinement in 2D where 1D has none.
 
     sigma_2D(beta) = -ln(gamma^2) where gamma = 1 - beta/16
-    Concrete: sigma_2D(8) = 2*ln(2) ~ 1.386, sigma_2D(1) ~ 0.121
+    First order, proved: sigma_2D(8) = 3/4, sigma_2D(1) = 31/256
 
     STATUS: ~35 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -134,7 +134,7 @@ Proof. rewrite sigma_2d_at_2_order1. lra. Qed.
 Lemma sigma_2d_positive_4 : 0 < sigma_2d 4 1.
 Proof. rewrite sigma_2d_at_4_order1. lra. Qed.
 
-(** sigma_2D increases with beta (stronger coupling = more confinement) *)
+(** sigma_2D at beta=1 is below sigma_2D at beta=8 (first order) *)
 Lemma sigma_2d_increases : sigma_2d 1 1 < sigma_2d 8 1.
 Proof.
   rewrite sigma_2d_at_1_order1. rewrite sigma_2d_at_8_order1. lra.
@@ -155,11 +155,11 @@ Qed.
 (*  Part III: Dimension Comparison  (~5 lemmas)                       *)
 (* ================================================================== *)
 
-(** THE KEY RESULT: 2D creates confinement where 1D fails
+(** THE KEY RESULT: at beta=8 the 1D gap is zero and sigma_2D is positive
 
-    1D at beta=8: mass_gap_2x2 8 = 0 (deconfined)
-    2D at beta=8: gap_antisymmetric 8 = 3/4 > 0 (still confined!)
-    The spatial plaquette term CREATES confinement. *)
+    1D at beta=8: mass_gap_2x2 8 = 0 (reading: deconfined)
+    2D at beta=8: gap_antisymmetric 8 = 3/4 > 0 (reading: confined)
+    That the spatial plaquette term is the cause is a reading, not a statement. *)
 
 Theorem dimension_upgrade_sigma :
   (* 1D: gap = 0 at beta=8 -> sigma_1D = 0 *)
@@ -195,7 +195,7 @@ Proof.
           assert (H := gap_anti_at_8); lra]].
 Qed.
 
-(** Gap positive at beta=1 (both 1D and 2D confined) *)
+(** At beta=1 the 2D gap and sigma_2D are positive (the 1D gap is not in the statement) *)
 Theorem both_confined_at_1 :
   0 < gap_antisymmetric 1 /\ 0 < sigma_2d 1 1.
 Proof.
@@ -212,8 +212,8 @@ Qed.
 Definition corr_length_inv_2d (beta : Q) (order : nat) : Q :=
   sigma_2d beta order.
 
-(** xi(beta=8) ~ 1/ln(4) ~ 0.72 lattice units (deeply confined) *)
-(** xi(beta=1) ~ 1/0.121 ~ 8.26 lattice units (weakly confined) *)
+(** xi = 1/sigma at first order, beta=8: 4/3 ~ 1.33 lattice units *)
+(** xi = 1/sigma at first order, beta=1: 256/31 ~ 8.26 lattice units *)
 
 (** Inverse correlation length at beta=8 > at beta=1 *)
 Lemma corr_length_inv_comparison :
@@ -261,12 +261,12 @@ Qed.
 
 (** Phase 51 summary *)
 Theorem phase_51_complete :
-  (* 2D string tension from existing gauge/2D eigenvalues *)
-  (* sigma_2D = -ln(gamma^2) where gamma = 1-beta/16 *)
-  (* Concrete: sigma_2D(1)~0.12, sigma_2D(8)=ln(4)~1.39 *)
-  (* Confinement at ALL beta=1,2,4,8 -- no phase transition *)
-  (* Dimension upgrade: 1D gap=0 at beta=8, 2D gap=3/4 *)
-  (* Correlation length: xi = 1/sigma, decreases with beta *)
-  (* 4-point curve: monotonically increasing sigma_2D(beta) *)
+  (* The statement itself is only 0 < 3/4; elsewhere in the file: *)
+  (* sigma_2D = -ln(gamma^2) where gamma = 1-beta/16, taken to first order *)
+  (* sigma_2d_curve: 31/256, 15/64, 7/16, 3/4 at beta = 1, 2, 4, 8 *)
+  (* confinement_2d_always: all four are positive; phase transition is not stated *)
+  (* dimension_upgrade_sigma: at beta=8 the 1D gap is 0, sigma_2D is positive *)
+  (* corr_length_inv_comparison: 1/xi at beta=1 is below 1/xi at beta=8 *)
+  (* sigma_2d_monotone: the four values increase with beta *)
   0 < 3#4.
 Proof. vm_compute. reflexivity. Qed.

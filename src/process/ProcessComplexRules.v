@@ -7,9 +7,9 @@
     Rules:    L != R -> parity violation, CP maps L <-> R
     Status:   complete
 
-    When left-handed and right-handed fermions couple differently,
-    the effective Rule is complex: R = R_L + i*R_R in Q[i].
-    The imaginary part encodes the parity violation.
+    The left and right Rules are combined into one: R = R_L + i*R_R in Q[i].
+    The real part is the left Rule, the imaginary part is the right Rule.
+    Parity violation is the difference of the two parts: L != R.
 
     STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -125,9 +125,9 @@ Qed.
 (*  Part III: CP from Chirality  (~6 lemmas)                          *)
 (* ================================================================== *)
 
-(** C (charge conjugation): particle <-> antiparticle *)
-(** P (parity): left <-> right *)
-(** CP: both simultaneously *)
+(** Reading: C (charge conjugation) = transposition i <-> j *)
+(** Reading: P (parity) = left <-> right *)
+(** is_cp_conserving below uses both; cp_transform performs only the exchange L <-> R *)
 
 (** CP transform swaps left and right Rules *)
 Definition cp_transform (sys : ChiralERR) : ChiralERR :=

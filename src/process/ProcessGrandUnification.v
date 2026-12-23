@@ -4,9 +4,9 @@
 
     Elements: grand_unification (6 layers), P1-P4 contributions,
               physical program, theory_of_systems_complete
-    Roles:    crown theorem: the complete chain from first principle to QG
-    Rules:    A = exists -> L1-L5 -> P1-P4 -> categories -> adjunction ->
-              physics -> emergence = quantum gravity
+    Roles:    summary theorems: conjunctions of facts from neighbouring files
+    Rules:    the chain A = exists -> L1-L5 -> P1-P4 -> categories -> adjunction
+              -> physics -> emergence is a reading, not a statement
     Status:   complete (True replaced with actual propositions, Phase 57)
 
     STATUS: 22 Qed, 0 Admitted, 0 axioms
@@ -105,9 +105,9 @@ Proof.
   - exact su2_gap_at_0.
 Qed.
 
-(** The derivation is complete and machine-checked *)
+(** Three of the facts in one conjunction *)
 Theorem derivation_complete :
-  (* All 6 layers are proven *)
+  (* P1-P4 formalized, zero defect on empty data, the SU(2) gap process *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (forall n, adj_defect_unit (empty_geom n) == 0) /\
   has_process_mass_gap (su2_gap_process 1).
@@ -118,7 +118,7 @@ Proof.
   - exact su2_has_process_mass_gap.
 Qed.
 
-(** The full 6-layer chain *)
+(** Six facts, one per layer, in one conjunction *)
 Theorem grand_unification :
   (* L1: Principles *) (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (* L2: Functors *) (forall G, gc_nvertices (F_obj G) = geom_nvertices G) /\
@@ -185,9 +185,9 @@ Proof.
   - exact emergence_after_feedback.
 Qed.
 
-(** All four principles needed *)
+(** The four principles, with the definition of emergence unfolded *)
 Theorem all_four_needed :
-  (* Each principle contributes a distinct aspect *)
+  (* That each principle is necessary is not stated *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (forall G gc, physical_emergence G gc ==
     quantization_strength G + backreaction_strength gc).
@@ -239,9 +239,9 @@ Proof. exact emergence_ground_state. Qed.
 (*  Part IV: Grand Summary  (~3 Qed)                                  *)
 (* ================================================================== *)
 
-(** THE THEORY OF SYSTEMS -- COMPLETE *)
+(** Summary: four facts of the geometry-gauge branch *)
 Theorem theory_of_systems_complete :
-  (* The crown theorem: from A = exists to quantum gravity *)
+  (* P1-P4 formalized, zero defect on empty data, the SU(2) gap, zero emergence *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (forall n, adj_defect_unit (empty_geom n) == 0) /\
   has_process_mass_gap (su2_gap_process 1) /\

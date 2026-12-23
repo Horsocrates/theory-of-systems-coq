@@ -172,7 +172,7 @@ Proof.
   field. lra.
 Qed.
 
-(** The mass hierarchy IS the P3 hierarchy *)
+(** Neighbouring mass ratios equal yukawa_base; levels and base are set by definition *)
 Theorem hierarchy_is_p3 : forall vev,
   0 < vev ->
   fermion_mass top_quark vev / fermion_mass bottom_quark vev == yukawa_base /\

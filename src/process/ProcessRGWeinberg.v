@@ -2,7 +2,7 @@
     Theory of Systems - Phase 40: RG Running of sin²θ_W (File 1)
 
     Elements: rg_hyper_mild, dual_rg, ratio_process
-    Roles:    dual RG flow — SU(2) grows, U(1) shrinks
+    Roles:    dual RG flow — u_w and u_y both grow, their ratio falls
     Rules:    r = u_y/u_w decreases from GUT to IR
     Status:   complete
 
@@ -233,7 +233,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** sin²θ runs: 3/8 = 0.375 (GUT) → 12/37 ≈ 0.324 (step 1) → ... → 3/13 ≈ 0.231 *)
+(** sin²θ falls on the first step: 3/8 = 0.375 (GUT) → 12/37 ≈ 0.324 *)
 Lemma sin2_decreases :
   sin2_weinberg (ratio_process gut_u_w gut_u_y 1%nat) <
   sin2_weinberg (ratio_process gut_u_w gut_u_y 0%nat).
@@ -246,13 +246,13 @@ Proof.
   rewrite H1, H2. unfold Qlt. simpl. lia.
 Qed.
 
-(** ★ r runs from 3/5 (GUT) toward ~3/10 (observed) *)
+(** ★ r falls on the first step: 3/5 (GUT) → 12/25 *)
 Theorem weinberg_from_rg :
   (* At GUT scale: sin²θ = 3/8 (SU(5) prediction) *)
   sin2_weinberg (3#5) == 3 # 8 /\
   (* After RG running: ratio decreases *)
   ratio_process gut_u_w gut_u_y 1%nat < ratio_process gut_u_w gut_u_y 0%nat /\
-  (* sin²θ decreases toward observed value *)
+  (* sin²θ decreases on the same step: 3/8 → 12/37 *)
   sin2_weinberg (ratio_process gut_u_w gut_u_y 1%nat) <
   sin2_weinberg (ratio_process gut_u_w gut_u_y 0%nat).
 Proof.

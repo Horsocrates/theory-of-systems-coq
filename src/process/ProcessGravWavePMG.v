@@ -3,13 +3,13 @@
     Theory of Systems — Phase 26: 3+1D Regge → Gravitational Waves (File 4)
 
     Elements: grav_wave_amplitude, grav_wave_process, grav_wave_damping_3d
-    Roles:    wave amplitude decays with gravity gap, PMG for waves
+    Roles:    wave amplitude decays with gravity gap
     Rules:    damping rate = 1 - gravity_gap_D(3), wave IS the process
     Status:   complete
 
     Gravitational wave amplitude propagates on the Regge lattice.
     At each resolution K: wave amplitude is Q-valued.
-    The amplitude process satisfies PMG if gravity has a gap.
+    With 0 < gap < 1 the amplitude falls at every step; has_process_mass_gap is not stated.
 
     STATUS: 13 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -156,13 +156,13 @@ Qed.
 (*  Part III: Connection to Physics  (~5 lemmas)                      *)
 (* ================================================================== *)
 
-(** Under P4: the wave IS the process {h(K)} *)
+(** Reading under P4: the wave is the process {h(K)}, grav_wave_process above *)
 (** No "continuous wave on R^3" — just the process *)
 (** At each K: a Q-valued amplitude, exact, finite *)
 Theorem grav_wave_is_process :
-  (* Gravitational wave = RealProcess *)
-  (* 2 polarizations x amplitude at each K *)
-  (* All Q-valued, all finite, all computable *)
+  (* The statement itself is only n_propagating = 2 *)
+  (* Reading: 2 polarizations x amplitude at each K *)
+  (* The count 10 - 4 - 4 = 2 is in ProcessGravWave.v *)
   n_propagating = 2%nat.
 Proof. reflexivity. Qed.
 
@@ -172,7 +172,7 @@ Theorem phase_26_complete :
   (* ProcessRegge4D: deficit at triangles, Regge action in 4D *)
   (* ProcessGravWave: DOF counting 10-4-4=2, h+ and hx modes *)
   (* ProcessGravWavePMG: wave amplitude decays with gravity gap *)
-  (* Gravitational waves DERIVED in 3+1D Regge *)
+  (* In the statement: n_propagating = 2 and a positive dihedral value *)
   n_propagating = 2%nat /\
   0 < equilateral_dihedral_4d.
 Proof.
@@ -194,6 +194,6 @@ Proof. reflexivity. Qed.
 Theorem phase_20_match :
   (* Phase 20: spacetime_graviton_dof 3 = 2 *)
   (* Phase 26: n_propagating = 2 *)
-  (* Same number from different derivations *)
+  (* Only the second number is in the statement; the comparison is a reading *)
   n_propagating = 2%nat.
 Proof. reflexivity. Qed.

@@ -5,13 +5,13 @@ From ToS Require Import process.ProcessCore.
 From ToS Require Import process.ProcessGravWave.
 Open Scope Q_scope.
 
-(** ★ GW SPEED = c ON LATTICE *)
-(** Perturbation propagates at 1 edge per time step *)
-(** EM propagates at 1 edge per time step *)
-(** → c_gw = c_em EXACTLY *)
+(** ★ TWO LATTICE SPEEDS, BOTH SET TO 1 *)
+(** GW speed: 1 edge per time step, by definition *)
+(** EM speed: 1 edge per time step, by definition *)
+(** → c_gw/c_em = 1 *)
 
 (** GW170817: |c_gw/c − 1| < 10⁻¹⁵ *)
-(** Our prediction: c_gw/c = 1 EXACTLY *)
+(** A derivation of c_gw = c from propagation on the lattice: horizon *)
 
 Definition gw_speed_lattice : Q := 1.
 Definition em_speed_lattice : Q := 1.

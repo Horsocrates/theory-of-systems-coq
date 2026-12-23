@@ -10,7 +10,7 @@
 
     Abstract P1 (Phase 9): has_emergence = counit not iso
     Physical P1 (this file): adj_defect > 0 = round trip loses information
-    Connection: they are THE SAME for the Geom-Gauge system
+    Reading: the second is a case of the first; no formula here links the two
 
     Emergence degree = quantization_strength + backreaction_strength
                      = total information lost in both round trips
@@ -138,21 +138,21 @@ Proof. intros. unfold physical_emergence. reflexivity. Qed.
     The "properties" = the coupling between geometry and fields.
     The "shadow" = either the geometric or gauge description alone. *)
 
-(** ★ P1 IS the quantum gravity coupling.
+(** ★ Reading: P1 as the coupling of geometry and fields.
     Wholeness (system > parts) = geometry+fields > geometry + fields.
     The excess = their interaction = quantum gravity. *)
 Theorem P1_equals_quantum_gravity :
-  (* Emergence of Geom-Gauge system =
-     what you can't see from GR alone or QFT alone =
-     the quantum gravity correction *)
+  (* Stated: after a round trip physical_emergence is 0.
+     Neither P1 nor quantum gravity
+     occurs in the statement *)
   forall G gc, physical_emergence (G_obj (F_obj G)) (F_obj (G_obj gc)) == 0.
 Proof. intros. apply emergence_after_feedback. Qed.
 
-(** Physical P1: nonzero emergence means the combined system
-    has more than either part alone *)
+(** Positive emergence is nonnegative: 0 < x gives 0 <= x.
+    Reading of the premise: the whole has more than either part alone *)
 Theorem physical_P1 : forall G gc,
   0 < physical_emergence G gc ->
-  (* The combined system (G, gc) has MORE than G alone or gc alone *)
+  (* No comparison of (G, gc) with G alone or gc alone is stated *)
   0 <= physical_emergence G gc.
 Proof. intros. lra. Qed.
 
@@ -171,10 +171,10 @@ Theorem feedback_kills_emergence : forall G gc,
   physical_emergence (G_obj (F_obj G)) (F_obj (G_obj gc)) == 0.
 Proof. intros. apply emergence_after_feedback. Qed.
 
-(** ★ The key connection: P1 emergence (abstract) =
-    physical_emergence (concrete). Both measure "what the system
-    has that its parts don't". In the Geom-Gauge system, this is
-    precisely the quantum gravity coupling. *)
+(** ★ Stated: after a round trip physical_emergence is 0
+    (the same statement as emergence_after_feedback).
+    The link to the abstract P1 of ProcessWholeness.v is a reading;
+    no formula of this file equates the two. *)
 Theorem P1_physical_connection :
   forall G gc, physical_emergence (G_obj (F_obj G)) (F_obj (G_obj gc)) == 0.
 Proof. exact feedback_kills_emergence. Qed.

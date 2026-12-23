@@ -3,7 +3,7 @@
 
     Elements: t₂ (second eigenvalue), energy levels, geometric check
     Roles:    glueball = second excited state of transfer matrix
-    Rules:    E_j = j·σ in exact 1+1D; M=0 deviates (honest)
+    Rules:    E_j := j·σ (linear model); the computed t_j at M=0 deviate from it
     Status:   complete
 
     The glueball mass comes from t₂ = transfer_eigenvalue 2 β 0.
@@ -102,7 +102,7 @@ Qed.
 (*  Part II: Geometric Spectrum Check (~8 lemmas)                     *)
 (* ================================================================== *)
 
-(** In exact 1+1D: t_j/t₀ = (t₁/t₀)^j (geometric spectrum).
+(** Geometric spectrum would mean t_j/t₀ = (t₁/t₀)^j.
     Check at M=0: is t₂/t₀ = (t₁/t₀)² ?
 
     t₁/t₀ = 47/336 (at β=1)
@@ -191,10 +191,10 @@ Qed.
 (*  Part III: Linear Spectrum Model (~10 lemmas)                      *)
 (* ================================================================== *)
 
-(** Although M=0 spectrum is NOT geometric, the exact 1+1D result
-    IS: E_j = j·σ. We define this as a MODEL and compare. *)
+(** The M=0 spectrum is NOT geometric. The linear law E_j = j·σ
+    is taken here by definition, as a MODEL, and compared with it. *)
 
-(** Energy level: E_j = j · σ (1+1D prediction) *)
+(** Energy level of the linear model: E_j = j · σ *)
 Definition energy_level (j : nat) (beta : Q) (order : nat) : Q :=
   inject_Z (Z.of_nat j) * string_tension beta order.
 
@@ -254,7 +254,7 @@ Proof.
   field. lra.
 Qed.
 
-(** ★ The 1+1D prediction: E₂/E₁ = 2 (exact)
+(** ★ In the linear model E₂/E₁ = 2, by definition of energy_level.
     In 2+1D: ratio ≈ 4.7 (transverse modes contribute)
     In 3+1D: ratio ≈ 3.5 *)
 Theorem glueball_to_string_1d :
@@ -341,9 +341,9 @@ Proof. reflexivity. Qed.
 Theorem phase_50_complete :
   (* t₂ computed: 119/46080 at β=1, 29/720 at β=2 *)
   (* Hierarchy: t₀ > t₁ > t₂ > 0 at β=1,2 *)
-  (* Geometric check: FAILS at M=0 (expected) *)
-  (* Linear spectrum E_j = j·σ: exact in 1+1D, model defined *)
-  (* Glueball-to-string = 2 in 1+1D (E₂/E₁ = 2) *)
-  (* M=0 only reliable for first gap; higher modes need higher M *)
+  (* Geometric check: FAILS at M=0 *)
+  (* Linear spectrum E_j = j·σ: a model, by definition *)
+  (* Glueball-to-string = 2 in the model (E₂/E₁ = 2) *)
+  (* Higher M (more Bessel terms) is not checked in this file *)
   (119#46080) < (29#720).
 Proof. vm_compute. reflexivity. Qed.

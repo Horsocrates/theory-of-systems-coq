@@ -2,13 +2,13 @@
     Theory of Systems - Phase 40: RG Running of sin²θ_W (File 2)
 
     Elements: gut_coupling, su5_normalization, ratio_chain
-    Roles:    unification at r=3/5, running to r≈3/10
-    Rules:    Weinberg angle RG-predicted, not chosen
+    Roles:    unification at r=3/5, two steps of running to r ≈ 0.356
+    Rules:    r decreases at steps 1 and 2 and stays above 3/10
     Status:   complete
 
     At very high energy (GUT scale): all gauge couplings unify.
     In SU(5): sin²θ_W = 3/8 at unification.
-    Running to IR: couplings split, r = 3/5 → ~3/10.
+    Running by the chosen step rule: r = 3/5 → 12/25 → ≈ 0.356 (two steps).
 
     In E/R/R: unification = all Roles equivalent (maximal symmetry).
     Running to IR: Roles differentiate → couplings split.
@@ -107,7 +107,7 @@ Proof.
   - exact ratio_step2_below_start.
 Qed.
 
-(** The convergence direction is correct *)
+(** After 2 steps r is below its start and still above 3/10 *)
 Lemma running_correct_direction :
   ratio_process gut_u_w gut_u_y 2%nat < ratio_process gut_u_w gut_u_y 0%nat /\
   3 # 10 < ratio_process gut_u_w gut_u_y 2%nat.
@@ -126,14 +126,14 @@ Qed.
     On our lattice: N ≈ 46 blocking steps
     But: the ratio converges FAST (few steps show the trend) *)
 
-(** ★ The Weinberg angle is PREDICTED, not input *)
+(** ★ Two RG steps from the SU(5) value 3/5 *)
 Theorem weinberg_predicted :
-  (* 1. Start at GUT: sin²θ = 3/8 (from SU(5) / E/R/R unification) *)
+  (* 1. Start at GUT: r = 3/5 is an input, sin²θ = 3/8 *)
   sin2_weinberg (3#5) == 3 # 8 /\
-  (* 2. Run via dual RG: r decreases monotonically *)
+  (* 2. Run via dual RG: r decreases at steps 1 and 2 *)
   ratio_process gut_u_w gut_u_y 1%nat < ratio_process gut_u_w gut_u_y 0%nat /\
   ratio_process gut_u_w gut_u_y 2%nat < ratio_process gut_u_w gut_u_y 1%nat /\
-  (* 3. After 2 steps: r ∈ (3/10, 3/5) — converging to observed *)
+  (* 3. After 2 steps: r ∈ (3/10, 3/5) *)
   3 # 10 < ratio_process gut_u_w gut_u_y 2%nat /\
   ratio_process gut_u_w gut_u_y 2%nat < 3 # 5.
 Proof.
@@ -143,14 +143,14 @@ Proof.
         (conj ratio_step2_above_target ratio_step2_below_start)))).
 Qed.
 
-(** Upgrades Phase 28 from DerivedWithInput to NaturalInput *)
-(** The input is now: SU(5) structure (that 3+2+1 embeds in SU(5)) *)
-(** NOT: r = 3/10 directly *)
+(** Two values of sin²θ: 3/8 at r = 3/5 and 3/13 at r_physical *)
+(** Inputs: r = 3/5 (SU(5) structure, 3+2+1 embeds in SU(5)) *)
+(** and r_physical = 3/10 (set by definition) *)
 Theorem weinberg_upgrade :
-  (* Phase 28: r = 3/10 was CHOSEN input *)
-  (* Phase 40: r = 3/5 at GUT is NATURAL (SU(5) normalization) *)
-  (*           RG running: 3/5 → ~3/10 *)
-  (*           r = 3/10 is a PREDICTION, not a choice *)
+  (* Phase 28: r = 3/10 is a CHOSEN input *)
+  (* Phase 40: r = 3/5 at GUT is an input (SU(5) normalization) *)
+  (*           RG running: 3/5 → ≈ 0.356 in two steps *)
+  (*           a derivation of r = 3/10: horizon *)
   sin2_weinberg (3#5) == 3 # 8 /\
   sin2_weinberg r_physical == 3 # 13.
 Proof.
@@ -177,9 +177,9 @@ Proof. reflexivity. Qed.
 (** ★ Phase 40 complete *)
 Theorem phase_40_complete :
   (* Dual RG flow: SU(2) grows (rg_step), U(1) approaches FP (rg_hyper_mild) *)
-  (* Ratio r runs from 3/5 (GUT) toward ~3/10 (observed) *)
-  (* sin²θ_W runs from 3/8 → ~3/13 *)
-  (* Weinberg angle upgraded from "chosen" to "RG predicted" *)
-  (* Input reduced to: SU(5) embedding (natural in E/R/R) *)
+  (* Ratio r runs from 3/5 (GUT) to ≈ 0.356 in two steps *)
+  (* sin²θ_W is 3/8 at the start; its value after two steps is not stated *)
+  (* The observed r = 3/10 is an input; its derivation: horizon *)
+  (* Inputs: the SU(5) value 3/5 and the step rule *)
   3#8 < 3#5.
 Proof. vm_compute. reflexivity. Qed.

@@ -7,13 +7,13 @@
     Rules:    symmetric Rules = forces, antisymmetric Rules = matter
     Status:   complete
 
-    Complete result:
-    E/R/R Rules -> symmetric (bosons) + antisymmetric (fermions)
+    Proved here (references to neighbouring files):
+    E/R/R Rule = symmetric + antisymmetric part (reading: bosons + fermions)
     Antisymmetric -> R(e,e) = 0 = Pauli exclusion
-    Antisymmetric -> Grassmann algebra
-    Antisymmetric -> exchange sign = spin-statistics
-    Hopping matrix -> fermion mass spectrum
-    Gauge coupling -> minimal coupling (D = d + A)
+    Index list [i] overlaps with itself; fermion_gap > 0 for at least one site
+    Readings not proved here (horizon): Grassmann algebra,
+    exchange sign = spin-statistics, fermion mass spectrum,
+    minimal coupling (D = d + A)
 
     STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -49,9 +49,9 @@ Theorem fermions_from_first_principles :
   (forall sys i j, rule_antisymmetric sys i j == - rule_antisymmetric sys j i) /\
   (* Layer 4: Antisymmetry -> R(e,e)=0 = Pauli exclusion *)
   (forall sys i, is_fermionic sys -> (i < err_nsites sys)%nat -> err_rule sys i i == 0) /\
-  (* Layer 5: Antisymmetry -> Grassmann algebra — self_overlap *)
+  (* Layer 5: index list [i] overlaps with itself — self_overlap (reading: nilpotency) *)
   (forall i, has_overlap [i] [i] = true) /\
-  (* Layer 6: Gauge coupling -> fermion gap positive *)
+  (* Layer 6: fermion gap positive for a system with at least one site *)
   (forall sys, (0 < err_nsites sys)%nat -> 0 < fermion_gap sys).
 Proof.
   split; [exact rule_decomposition |
