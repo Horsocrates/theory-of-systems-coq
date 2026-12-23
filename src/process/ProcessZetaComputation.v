@@ -2,9 +2,9 @@
 
     Theory of Systems — Step 5: Deep Physics (File 2)
 
-    Elements: zeta_term, zeta_partial_2, zeta_5_2, zeta_10_2
+    Elements: zeta_1_2, zeta_2_2, zeta_3_2, zeta_5_2, zeta_10_2
     Roles:    exact rational partial sums of Riemann zeta
-    Rules:    zeta_K(s) = sum_{n=1}^{K} 1/n^s, computed over Q
+    Rules:    five entered fractions; zeta_2_2 and zeta_3_2 are tied to sums
     Status:   complete
 
     STATUS: 15 Qed, 0 Admitted
@@ -33,10 +33,10 @@ Definition zeta_2_2 : Q := (5#4).
 (** zeta_3(2) = 5/4 + 1/9 = 49/36 *)
 Definition zeta_3_2 : Q := (49#36).
 
-(** zeta_5(2) = 1 + 1/4 + 1/9 + 1/16 + 1/25 = 5269/3600 *)
+(** 5269/3600 is entered; that it is 1 + 1/4 + 1/9 + 1/16 + 1/25 is proved in stdlib/PiBasel.v (zeta2_5), not here *)
 Definition zeta_5_2 : Q := (5269#3600).
 
-(** zeta_10(2) = sum_{n=1}^{10} 1/n^2 = 1968329/1270080 *)
+(** 1968329/1270080 is entered; that it is sum_{n=1}^{10} 1/n^2 is not proved here *)
 Definition zeta_10_2 : Q := (1968329#1270080).
 
 Lemma zeta_2_2_eq : zeta_2_2 == 1 + (1#4).
@@ -81,7 +81,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Bounds and convergence  (~5 lemmas)                     *)
+(*  Part III: Bounds for two partial sums  (~5 lemmas)                *)
 (* ================================================================== *)
 
 (** zeta(2) = pi^2/6 ~ 1.6449... We show partial sums are below 2 *)

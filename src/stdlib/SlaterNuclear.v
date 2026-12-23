@@ -1,6 +1,6 @@
 (** * SlaterNuclear.v — Nuclear Attraction Integrals for Slater Basis
     Elements: Nuclear potential -Z/r, attraction integral V_ab, lattice Coulomb
-    Roles:    Compute ⟨φ_a|-Z/r|φ_b⟩ on discrete lattice; always negative
+    Roles:    A lattice sum in place of ⟨φ_a|-Z/r|φ_b⟩; negative in four cases, zero at Z = 0
     Rules:    V_ab = -(Z/M) Σ_i φ_a(i)·φ_b(i)/(i+1); V_11 < 0
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms

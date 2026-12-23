@@ -1,7 +1,7 @@
 (** * ProcessUnified.v — Unified Process View of Classical Theorems
     Elements: all five theorem-as-process constructions
     Roles:    unified P4 interface for IVT, EVT, BW, HB, Uncountable
-    Rules:    each theorem is a process construction with convergence rate
+    Rules:    three constructions carry a rate: 1/2 (IVT, BW), 1/3 (diagonal)
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -15,8 +15,8 @@
 (*    1. All convergence rates are valid (in (0,1))                          *)
 (*    2. IVT and BW share bisection-type rate 1/2; EVT is a grid, no ratio  *)
 (*    3. Diagonal uses trisection rate 1/3                                   *)
-(*    4. Every infinite process construction produces Cauchy processes        *)
-(*    5. P4 interpretation: theorems ARE their constructions                  *)
+(*    4. Cauchy is proved in the IVT, BW and diagonal wrappers, not here      *)
+(*    5. Reading through P4: a theorem is its construction                    *)
 (*                                                                            *)
 (*  STATUS: 13 Qed, 0 Admitted                                               *)
 (*  AXIOMS: classic (inherited from wrappers)                                *)
@@ -103,7 +103,7 @@ Inductive ProcessPattern :=
   | PP_HB        (* finite: compact cover *)
   | PP_Diagonal. (* trisection: uncountability *)
 
-(** Every infinite pattern produces Cauchy processes *)
+(** A table: every pattern but PP_HB is marked infinite *)
 Definition is_infinite_pattern (p : ProcessPattern) : bool :=
   match p with
   | PP_HB => false
@@ -173,12 +173,12 @@ Proof. intros p Hp. destruct p; simpl in Hp; try discriminate. reflexivity. Qed.
 
     No completed infinite objects are invoked. *)
 
-(** Bisection rate: width at step n = (b-a)/2^n *)
+(** The bisection rate is the number 1/2; for widths see ivt_bw_same_stage_ratio *)
 Theorem ivt_convergence_interpretation :
   ivt_convergence_rate == 1 # 2.
 Proof. unfold ivt_convergence_rate. reflexivity. Qed.
 
-(** Trisection rate: width at step n = (b-a)/3^n *)
+(** The trisection rate is the number 1/3; no width is stated for it *)
 Theorem diagonal_convergence_interpretation :
   diagonal_convergence_rate == 1 # 3.
 Proof. unfold diagonal_convergence_rate. reflexivity. Qed.

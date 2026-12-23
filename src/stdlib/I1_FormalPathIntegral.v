@@ -110,11 +110,11 @@ Fixpoint partition_fn (S_action : action_process) (M : nat) (N : nat) : Q :=
   | S k => partition_fn (S_action) M k + partition_fn_term S_action M (S k)
   end.
 
-(** Z as a RealProcess: index = truncation order *)
+(** Z as a RealProcess: index N = number of the last configuration added *)
 Definition Z_process (S_action : action_process) (M : nat) : RealProcess :=
   fun N => partition_fn S_action M N.
 
-(** Z at order 0 = number of configs + 1 (each exp_approx(-S,0) = 1) *)
+(** Z at N = 0 is the single term exp_approx(-S(0), M) *)
 Lemma Z_single_config : forall S_action M,
   partition_fn S_action M 0 == exp_approx (- S_action 0%nat) M.
 Proof. intros. unfold partition_fn, partition_fn_term. reflexivity. Qed.
@@ -139,7 +139,7 @@ Lemma Z_monotone_concrete :
 Proof. rewrite Z_value_00, Z_value_01. lra. Qed.
 
 (* ================================================================== *)
-(*  Part IV: Bounded action implies Cauchy                             *)
+(*  Part IV: Concrete values (the Cauchy property is not proved here)  *)
 (* ================================================================== *)
 
 (** Exp term at concrete values *)

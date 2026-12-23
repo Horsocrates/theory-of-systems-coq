@@ -19,12 +19,12 @@ Open Scope Q_scope.
 (*  GAP FROM TRACE RATIO                                               *)
 (* ================================================================== *)
 
-(** If tr(M²)/tr(M)² > 1/N, then M has spectral gap.
-    Equivalently: tr(M²)·N > tr(M)² → gap > 0.
+(** has_gap says tr(M²)·N > tr(M)²; for tr(M) <> 0 this is
+    tr(M²)/tr(M)² > 1/N.
 
-    Proof idea: if all eigenvalues λ_i = λ, then
+    Idea, not proved here: if all eigenvalues λ_i = λ, then
     tr(M²) = N·λ², tr(M) = N·λ, so tr(M²)·N = N²·λ² = tr(M)².
-    Equality. If inequality strict → not all equal → gap exists. *)
+    A strict inequality then means that the λ_i are not all equal. *)
 
 (** Concrete demonstration with 2×2 matrices *)
 
@@ -72,12 +72,12 @@ Qed.
 (*  ISING MODEL: abstract gap argument                                 *)
 (* ================================================================== *)
 
-(** For ANY Ising model at β > 0:
-    T(s,s) ≠ T(s,s') for some s' (because coupling ≠ 0 for β > 0)
-    → unequal entries → has_gap.
+(** That ising_2x2 beta M satisfies has_gap for every β > 0
+    is not proved here. Unequal entries alone do not give has_gap:
+    see diag_equal_no_gap above.
 
-    We demonstrate concretely:
-    Ising 2×2 at β=1, M=3: entries exp(β) ≠ exp(-β) *)
+    Two concrete checks:
+    β=1, M=3: the entries differ; β=1/2, M=3: has_gap holds *)
 
 Definition ising_2x2 (beta : Q) (M : nat) : MatN :=
   fun i j =>
@@ -89,7 +89,7 @@ Definition ising_2x2 (beta : Q) (M : nat) : MatN :=
   | _, _ => 0
   end.
 
-(** ising at β=1 has gap: exp(1) ≠ exp(-1) → diagonal ≠ off-diagonal → gap *)
+(** ising at β=1, M=3: the diagonal entry differs from the off-diagonal one *)
 Lemma ising_entry_diff : ~ (ising_2x2 1 3 0%nat 0%nat == ising_2x2 1 3 0%nat 1%nat).
 Proof.
   intro H. vm_compute in H. unfold Qeq in H. simpl in H. lia.
@@ -124,7 +124,7 @@ Qed.
     - β = β_c: gap(W) → 0 as W → ∞
     - β > β_c: gap(W) → 0 exponentially as W → ∞ *)
 
-(** Abstract statement: for ANY positive matrix, gap exists *)
+(** A property of one matrix M: if M is positive, then has_gap N M *)
 Definition gap_exists_positive (N : nat) (M : MatN) : Prop :=
   is_positive N M -> has_gap N M.
 
@@ -142,7 +142,7 @@ Theorem abstract_gap_synthesis :
   has_gap 2 diag_unequal /\
   (* Ising at β=1 has gap *)
   has_gap 2 (ising_2x2 (1#2) 3) /\
-  (* Positive matrices have gap *)
+  (* The positive matrix all_ones_3 has gap *)
   gap_exists_positive 3 all_ones_3.
 Proof.
   split; [|split; [|split]].

@@ -1,9 +1,9 @@
-(** * GeneralCbrt.v — the degree-3 surd theorem: ∛n is rational ⟺ n is a perfect cube.
+(** * GeneralCbrt.v — the degree-3 surd theorem: ∛n rational ⟹ n is a perfect cube.
       One degree up from GeneralSqrt.v, by the SAME coprimality engine (a reduced fraction whose
       cube is an integer is itself an integer), showing the finitization engine is DEGREE-UNIFORM:
       the boundary at degree k is "n is a perfect k-th power".  Completes the degree-3 picture of
       CubicRoleLimit.v (which gave ∛2 ∉ ℚ and ∛2 ∉ ℚ[√2]) by putting EVERY non-cube on the
-      role-limit side, and opens ∛2,∛3,∛4,∛5,∛6,∛7,∛9,∛10.
+      role-limit side; separate theorems stand for ∛2, ∛3, ∛5, ∛9.
 
     Elements: a reduced fraction (a,b) with gcd a b = 1; the perfect cubes m³; concrete ∛8 = 2
               (Element), ∛2 (role-limit, the same ∛2 as CubicRoleLimit) (L1 + P4)
@@ -13,7 +13,7 @@
     Rules:    reduce r=p/q (gcd p q = 1); r³=n ⟹ p³=n·q³ ⟹ q | p³; coprimality preserved under
               CUBING (gcd q p³ = 1, rel_prime_mult applied twice) ⟹ q | 1 ⟹ q = 1 ⟹ n = p³
 
-    THE DEEP POINT — the engine is degree-uniform.  "Is ∛n rational?" is the DECIDABLE
+    THE DEEP POINT — the engine is degree-uniform.  "Is ∛n rational?" leads to the
     Element-question "is n a perfect cube?".  `reduced_cube_integer`: a reduced fraction whose
     cube is an integer is an integer (b=1) — the SAME mechanism as the square case, only with one
     more `rel_prime_mult` (p³ = (p·p)·p, so coprimality propagates through three factors).  The
@@ -22,7 +22,7 @@
     (`rational_cube_is_perfect_cube`), so n NOT a perfect cube ⟹ ∛n irrational
     (`not_perfect_cube_irrational`).  ∛2 here is the SAME degree-3 role-limit as CubicRoleLimit's
     (which additionally showed it escapes the degree-2 tier ℚ[√2]) — this file supplies the
-    "∛n ∈ ℚ ⟺ cube" side, CubicRoleLimit the "degree-3 ∉ degree-2 extension" side; together the
+    "∛n ∈ ℚ ⟹ cube" side, CubicRoleLimit the "degree-3 ∉ degree-2 extension" side; together the
     finitization boundary is STRATIFIED BY DEGREE (H8), the coprimality engine holding at each.
     Element = n a perfect cube; role-limit = n a non-cube (∛n a non-terminating process).
 
@@ -32,7 +32,7 @@
       Roles (L4): Element = n полный куб (8,27) ⟹ ∛n∈ℚ; role-limit = n не куб (2,3,4,5,6,7,9,10)
                   ⟹ ∛n∉ℚ (нетерминирующий); семь role-limits подряд между кубами 1 и 8.
       Elements  : приведённая дробь (a,b) gcd=1; полные кубы m³; ∛8=2 (Element), ∛2 (role-limit).
-    ДИАГНОСТИКА (P4): «рационален ли ∛n?» = «n полный куб?» — РАЗРЕШИМЫЙ Element-вопрос про n. Движок
+    ДИАГНОСТИКА (P4): «рационален ли ∛n?» ⟹ «n полный куб?» — Element-вопрос про n. Движок
     ОДНОРОДЕН ПО СТЕПЕНИ: квадрат (GeneralSqrt) и куб — k=2,3 одного аргумента; граница на степени k =
     «n полная k-я степень». ∛2 = тот же degree-3 role-limit, что в CubicRoleLimit (где ещё ∛2∉ℚ[√2]); вместе
     граница финитизации СТРАТИФИЦИРОВАНА ПО СТЕПЕНИ (H8), движок взаимной простоты держит её на каждой степени.

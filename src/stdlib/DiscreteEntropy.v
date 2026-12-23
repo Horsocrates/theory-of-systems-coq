@@ -1,7 +1,7 @@
 (** * DiscreteEntropy.v — Shannon entropy on finite distributions over Q
     Elements: log2_approx, entropy_term, discrete_entropy
     Roles:    Entropy of Q-valued distributions on finite lattice
-    Rules:    Entropy(delta)=0, Entropy(uniform)=max, entropy as process
+    Rules:    Entropy(delta)=0 and Entropy(uniform)=1 on three points, entropy as process
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -45,9 +45,9 @@ Proof.
   - lra.
 Qed.
 
-(** Shannon entropy of a discrete distribution
-    H(μ) = −Σ μᵢ log(μᵢ)
-    Using log2_approx: H_approx(μ) = −Σ μᵢ · log2_approx(μᵢ) *)
+(** Entropy of a discrete distribution with the rational logarithm above:
+    H_approx(μ) = −Σ μᵢ · log2_approx(μᵢ);
+    closeness to the Shannon entropy −Σ μᵢ log(μᵢ) is not proved here *)
 
 Definition entropy_term (p : Q) : Q :=
   if Qle_bool p 0 then 0
@@ -56,7 +56,7 @@ Definition entropy_term (p : Q) : Q :=
 Definition discrete_entropy (mu : list Q) : Q :=
   fold_left (fun acc p => acc + entropy_term p) mu 0.
 
-(** Entropy of delta = 0 (minimum: no uncertainty)
+(** Entropy of delta = 0 on three points (that 0 is the minimum is not proved here)
     delta has one 1 and rest 0s. entropy_term(1) = −1·log(1) = 0 *)
 Lemma entropy_delta_2_0 :
   discrete_entropy (delta 2 0) == 0.
@@ -78,7 +78,7 @@ Lemma entropy_uniform_2 :
   discrete_entropy (uniform 2) == 1.
 Proof. unfold discrete_entropy, uniform, entropy_term, log2_approx. vm_compute. reflexivity. Qed.
 
-(** Uniform has MORE entropy than delta *)
+(** The uniform distribution on three points has a larger value than delta 2 1 *)
 Theorem entropy_uniform_gt_delta :
   discrete_entropy (delta 2 1) < discrete_entropy (uniform 2).
 Proof.
@@ -86,8 +86,8 @@ Proof.
 Qed.
 
 (** ENTROPY AS PROCESS
-    H(K) = entropy of the system at resolution K
-    As K grows (more distinctions), entropy can increase *)
+    H(K) = entropy of the system at resolution K, by definition;
+    how H(K) changes as K grows is not proved here *)
 Definition entropy_at_K (state : nat -> list Q) (K : nat) : Q :=
   discrete_entropy (state K).
 

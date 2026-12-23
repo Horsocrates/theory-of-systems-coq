@@ -44,7 +44,7 @@ From ToS Require Import process.ProcessQuantization.
 (*  Part I: SU(3) Results (Phase 55)                                  *)
 (* ================================================================== *)
 
-(** SU(3) from 3x3 matrices over Q *)
+(** The 3x3 identity matrix over Q and the number 3*3 - 1 *)
 Theorem step12_su3 :
   (* Tr(I_3) = 3 *)
   mat_trace_3 mat_id_3 == 3 /\
@@ -59,7 +59,7 @@ Proof.
   - reflexivity.
 Qed.
 
-(** Trace cyclicity for SU(3) *)
+(** Trace cyclicity for any 3x3 matrices *)
 Theorem step12_trace_cyclic :
   forall A B : QMatrix 3,
   mat_trace_3 (mat_mul_3 A B) == mat_trace_3 (mat_mul_3 B A).
@@ -85,7 +85,7 @@ Qed.
 Theorem step12_fermion_det :
   (* K=2: det = m(m+2) *)
   (forall m, det_2 (wilson_dirac_2 m) == m * m + 2 * m) /\
-  (* K=4: det = m(m+2)(m^2+2m+2) *)
+  (* K=4: the polynomial det_wilson_4 at m=1; no 4x4 matrix is built *)
   (det_wilson_4 1 == 15) /\
   (* Chiral limit: det = 0 at m = 0 *)
   det_2 (wilson_dirac_2 0) == 0.
@@ -138,9 +138,9 @@ Proof.
   - exact sigma_phys_b1_increases.
 Qed.
 
-(** Weinberg angle crossing *)
+(** Weinberg angle: values of the process *)
 Theorem step12_weinberg :
-  (* sin2 at step 0 = 3/8, crossing between steps 2 and 3 *)
+  (* sin2 at step 0 = 3/8; at step 3 it is less than at step 2 *)
   sin2_at_step 0%nat == 3 # 8 /\
   sin2_at_step 3%nat < sin2_at_step 2%nat.
 Proof.
@@ -185,14 +185,14 @@ Qed.
 
 (** Step 12 Results *)
 Theorem step12_summary :
-  (* Phase 55: SU(3) -- 3x3 matrices, trace cyclicity, gauge invariance *)
+  (* Phase 55: trace and determinant of the 3x3 identity, 3*3 - 1 = 8 *)
   mat_trace_3 mat_id_3 == 3 /\
   mat_det_3 mat_id_3 == 1 /\
   (3 * 3 - 1 = 8)%nat /\
   (* Phase 56: Fermion det -- D_W explicit, det = m(m+2) for K=2 *)
   det_wilson_4 1 == 15 /\
   det_2 (wilson_dirac_2 0) == 0 /\
-  (* Phase 57: True theorems reduced *)
+  (* Phase 57: the four statements P1_formalized, ..., P4_formalized *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized).
 Proof.
   split; [| split; [| split; [| split; [| split]]]].

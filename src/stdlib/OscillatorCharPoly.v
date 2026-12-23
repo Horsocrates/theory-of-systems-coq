@@ -24,7 +24,7 @@ Open Scope Q_scope.
 Definition elem_sym_e2 (K : nat) : Q :=
   (osc_tr_2 K * osc_tr_2 K - osc_tr_4 K) / 2.
 
-(** e4 from Newton's identities (lookup) *)
+(** e4: a table of values (3 at K=4, 15 at K=5); not derived from the traces *)
 Definition elem_sym_e4 (K : nat) : Q :=
   match K with
   | O => 0 | S O => 0 | S (S O) => 0 | S (S (S O)) => 0
@@ -39,8 +39,8 @@ Definition elem_sym_e4 (K : nat) : Q :=
 Lemma e2_K2 : elem_sym_e2 2 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** K=2: char poly = lambda^2 - 1, eigenvalues +/- 1 *)
-(** Discriminant = 4*e2 = 4 *)
+(** K=2, not proved here: char poly = lambda^2 - 1, eigenvalues +/- 1 *)
+(** disc_K2 is the number 4*e2 = 4 *)
 Definition disc_K2 : Q := 4 * elem_sym_e2 2.
 
 Lemma disc_K2_value : disc_K2 == 4.

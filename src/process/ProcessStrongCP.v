@@ -27,8 +27,8 @@ From ToS Require Import gauge.ExactMassGap.
 (* ================================================================== *)
 
 (** Topological charge density at site x: q(x) ∈ Q.
-    On 1+1D lattice: q = winding of link configuration.
-    For trivial vacuum (U=1): winding = 0. *)
+    In this file winding_number is 0 for every list of links;
+    the winding of a general configuration is not defined. *)
 
 Definition winding_number (links : list Q) : Z :=
   0%Z. (* Trivial vacuum has Q=0 *)
@@ -37,12 +37,12 @@ Definition winding_number (links : list Q) : Z :=
     possible winding numbers: Q ∈ {-K, ..., 0, ..., K} *)
 Definition max_winding (K : nat) : Z := Z.of_nat K.
 
-(** Finite lattice → finite number of topological sectors *)
+(** The number 2K+1 is positive *)
 Lemma finite_topological_sectors : forall K : nat,
   (2 * K + 1 > 0)%nat.
 Proof. lia. Qed.
 
-(** Sector count is exactly 2K+1 *)
+(** Arithmetic: 2K+1 is the successor of 2K *)
 Lemma sector_count : forall K : nat,
   (2 * K + 1 = S (2 * K))%nat.
 Proof. lia. Qed.
@@ -144,7 +144,7 @@ Proof.
   intros. unfold topological_susceptibility. simpl. field.
 Qed.
 
-(** χ_top decreases with volume (dilution):
+(** χ_top decreases with volume; for general K this is not proved here:
     avg_Q2 / (S(S K)) ≤ avg_Q2 / (S K)  when avg_Q2 ≥ 0 *)
 (** Concrete: at avg_Q2=1, K=0 gives 1, K=1 gives 1/2 *)
 Lemma chi_top_at_1_K0 : topological_susceptibility 0 1 == 1.
@@ -185,7 +185,7 @@ Proof.
   apply Qle_shift_div_l. lra. lra.
 Qed.
 
-(** θ=0 gives strictly lower energy than any θ≠0 *)
+(** For θ≠0 and χ > 0 the form χ·θ²/2 is strictly positive *)
 Lemma Q_square_pos : forall q : Q, ~(q == 0) -> 0 < q * q.
 Proof.
   intros q Hne. destruct (Qlt_le_dec q 0).
@@ -215,7 +215,7 @@ Theorem action_real_at_theta_zero :
   forall S_gauge : Q, S_gauge == S_gauge + 0.
 Proof. intros. ring. Qed.
 
-(** Adding θ ≠ 0 requires an ADDITIONAL term *)
+(** Adding θ ≠ 0 changes the number *)
 Theorem theta_is_additional :
   forall S_gauge theta : Q,
   ~(theta == 0) ->
@@ -260,7 +260,7 @@ Lemma p4_trunc_1 : forall series,
   p4_truncation 1 series == series 0%nat.
 Proof. intros. unfold p4_truncation. simpl. ring. Qed.
 
-(** Topology dilutes: |Q|/V → 0 *)
+(** |Q| ≤ K+1 for the winding number, which is 0 by definition *)
 Theorem topology_dilutes :
   forall K, (Z.abs (winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z.
 Proof.
@@ -281,10 +281,10 @@ Qed.
 (*  Part IV: Concrete Topological Charge (~11 Qed)                   *)
 (* ================================================================== *)
 
-(** Instanton action: S_inst = 8π²/g² ≈ large *)
-(** On finite lattice: number of instantons ≤ K^D *)
-(** Each instanton contributes |q_i| = 1 to Q *)
-(** Total |Q| ≤ K^D: bounded by volume *)
+(** Background, not formalized here: instanton action S_inst = 8π²/g² *)
+(** instanton_bound K d is K^d by definition *)
+(** Instantons and their charges are not defined in this file *)
+(** Proved below: growth of K^d in K and three values *)
 
 Definition instanton_bound (K d : nat) : nat := Nat.pow K d.
 
@@ -307,7 +307,7 @@ Proof. reflexivity. Qed.
 Lemma inst_K3_d3 : instanton_bound 3 3 = 27%nat.
 Proof. reflexivity. Qed.
 
-(** Instanton density = K^D / K^(D+1) = 1/K → 0 *)
+(** The fraction 1/(K+1) is at most 1; its limit 0 is not proved here *)
 Theorem instanton_density_suppressed : forall K,
   (1 <= K)%nat ->
   1 / inject_Z (Z.of_nat (S K)) <= 1.
@@ -320,7 +320,7 @@ Proof.
     lra.
 Qed.
 
-(** θ-dependence is a finite polynomial of degree ≤ 2K *)
+(** The statement has the form 2K <= 2K; no polynomial in θ is defined *)
 Lemma theta_polynomial_degree : forall K,
   (2 * K <= 2 * K)%nat.
 Proof. lia. Qed.

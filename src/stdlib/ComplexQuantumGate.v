@@ -121,7 +121,7 @@ Lemma CNOT_sq_01 : mat4_mul CNOT CNOT 0%nat 1%nat == 0.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  CNOT IS SELF-INVERSE (off-diagonal zero check)                     *)
+(*  OFF-DIAGONAL ZERO CHECKS: CNOT^2 (2,3), (1,0); S^2 (1,0)           *)
 (* ================================================================== *)
 
 Lemma CNOT_sq_23 : mat4_mul CNOT CNOT 2%nat 3%nat == 0.

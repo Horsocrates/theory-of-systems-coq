@@ -106,7 +106,7 @@ Proof.
   lra.
 Qed.
 
-(** Gain is at most 1 *)
+(** The gain of each of the two examples is at most 1 *)
 Lemma gain_le_1_concrete :
   compression_gain constant_system <= 1.
 Proof. rewrite constant_gain. lra. Qed.

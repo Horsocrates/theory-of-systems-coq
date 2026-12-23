@@ -92,7 +92,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(* At E=-1: secular det > 0 (sign change → root exists in (-1, 0)) *)
+(* At E=-1: secular det > 0; together with E=0 this gives opposite signs *)
 Lemma secular_at_m1_pos : 0 < secular_det (-(1)).
 Proof.
   unfold secular_det, F_11_val, F_12_val, F_22_val, fock_element,
@@ -104,7 +104,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  ROOT EXISTENCE: secular det changes sign → eigenvalue exists       *)
+(*  OPPOSITE SIGNS at -1 and 0; a root between them is not proved here *)
 (* ================================================================== *)
 
 Lemma eigenvalue_exists_in_interval :
@@ -117,7 +117,7 @@ Qed.
 
 (* ================================================================== *)
 (*  2-BASIS ENERGY: secular_det(E_1basis) < 0                          *)
-(*  This means 2-basis root is more negative than 1-basis energy       *)
+(*  Where the 2-basis roots lie is not proved here                     *)
 (* ================================================================== *)
 
 Lemma two_basis_improves : secular_det E_1basis_M3 < 0.

@@ -101,7 +101,7 @@ Lemma process_scale_one : forall f K,
   process_scale 1 f K == f K.
 Proof. intros. unfold process_scale. ring. Qed.
 
-(** ★ Summary: RealProcess is a commutative ring *)
+(** ★ Summary: four ring laws in one statement; the others are lemmas above *)
 Theorem process_is_comm_ring :
   forall f g K,
   process_add f g K == process_add g f K /\
@@ -116,7 +116,7 @@ Proof.
   - apply process_mul_one_r.
 Qed.
 
-(** Concrete: const embeds Q into ProcessRing *)
+(** Concrete: constant processes add and multiply as rational numbers *)
 Lemma const_add : forall p q K,
   process_add (const_process p) (const_process q) K == p + q.
 Proof. intros. unfold process_add, const_process. ring. Qed.

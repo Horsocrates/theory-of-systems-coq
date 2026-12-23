@@ -65,7 +65,7 @@ Lemma speedup_general : forall n, (2 <= n)%nat ->
 Proof. intros. unfold classical_queries, quantum_queries. lia. Qed.
 
 (* ================================================================== *)
-(*  LINEARITY OF f_s                                                    *)
+(*  VALUES OF f_s: x = 0 for every s; s = 5 at x = 0, 1                 *)
 (* ================================================================== *)
 
 Lemma bv_zero_input : forall s, bv_f s 0 = 0.

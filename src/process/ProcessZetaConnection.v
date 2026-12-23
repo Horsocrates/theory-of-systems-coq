@@ -16,8 +16,8 @@ Proof. split; [exact casimir_1d_verified | exact casimir_3d_verified]. Qed.
 (** zeta(-5) = -1/252 = 5D Casimir *)
 
 (** Zeta as P4 process: zeta_K(s) = Sum_{n=1}^K 1/n^s *)
-(** The PROCESS {zeta_K(s)} converges for Re(s) > 1 *)
-(** Under P4: zeta IS the process, not the limit *)
+(** Convergence of {zeta_K(s)} for Re(s) > 1 is not proved here *)
+(** Reading through P4: zeta is the process, not the limit *)
 
 (** Li criterion: lambda_n > 0 for all n <-> RH *)
 (** From zeta/LiProcess: li_process computes lambda_n *)

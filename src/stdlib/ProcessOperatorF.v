@@ -25,7 +25,7 @@ Definition is_linear (A : ProcessOp) : Prop :=
   is_linear_add A /\ is_linear_scale A.
 
 (* ================================================================== *)
-(*  Part II: Eigenvalue Problem                                         *)
+(*  Part II: A f = lambda f (a zero f is not excluded)                  *)
 (* ================================================================== *)
 
 Definition is_eigenprocess (A : ProcessOp) (f : RealProcess) (lambda : Q) : Prop :=
@@ -105,7 +105,7 @@ Proof.
   intros d f g. unfold process_inner, process_inner_aux, diagonal_op. ring.
 Qed.
 
-(** Self-adjoint over Q -> eigenvalues already real (trivial!) *)
+(** Every rational lambda is num # den; the two premises are not used *)
 Theorem self_adjoint_real_eigenvalues :
   forall A N lambda f,
   is_self_adjoint A N -> is_eigenprocess A f lambda ->

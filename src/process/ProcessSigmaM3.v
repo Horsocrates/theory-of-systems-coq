@@ -50,7 +50,7 @@ Proof. native_compute. reflexivity. Qed.
 Lemma sigma_M3_nonneg : 0 <= sigma_phys 1 3 1.
 Proof. apply Qle_bool_iff. exact sigma_M3_nonneg_bool. Qed.
 
-(** M=3 exceeds M=2 (convergence) — proved via Z comparison *)
+(** M=3 exceeds M=2 — proved via Z comparison *)
 Lemma sigma_M3_exceeds_M2_aux :
   Qle_bool (sigma_phys 1 2 1) (sigma_phys 1 3 1) = true.
 Proof. vm_compute. reflexivity. Qed.
@@ -88,7 +88,7 @@ Qed.
 (*  Part II: Convergence Table (~5 Qed)                               *)
 (* ================================================================== *)
 
-(** Convergence: M=0 → M=1 → M=2 → M=3 *)
+(** Values at M=0 and M=1; increase M=0 → M=1 → M=2 → M=3 *)
 Theorem sigma_convergence_M3 :
   sigma_phys 1 0 1 == 1 # 2 /\
   sigma_phys 1 1 1 == 11 # 20 /\
@@ -106,7 +106,7 @@ Proof.
   - exact sigma_M3_exceeds_M2.
 Qed.
 
-(** Ratio table: I₁/I₀ at each M *)
+(** Ratio table: I₁/I₀ at M=0 and M=1 *)
 Theorem ratio_convergence :
   I1_partial 1 0 / I0_partial 1 0 == 1 # 2 /\
   I1_partial 1 1 / I0_partial 1 1 == 9 # 20.
@@ -124,7 +124,7 @@ Proof. exact ratio_beta1_M2. Qed.
 (*  Part III: Summary (~5 Qed)                                        *)
 (* ================================================================== *)
 
-(** Monotone convergence: σ increases with M *)
+(** σ increases over M = 0, 1, 2, 3 *)
 Theorem sigma_monotone :
   sigma_phys 1 0 1 < sigma_phys 1 1 1 /\
   sigma_phys 1 1 1 < sigma_phys 1 2 1 /\
@@ -134,7 +134,7 @@ Proof.
   exact (conj H1 (conj H2 H3)).
 Qed.
 
-(** σ at all M values *)
+(** σ at M=0 and M=1 *)
 Theorem sigma_all_M :
   sigma_phys 1 0 1 == 1 # 2 /\
   sigma_phys 1 1 1 == 11 # 20.

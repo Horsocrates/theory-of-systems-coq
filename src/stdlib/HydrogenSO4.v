@@ -65,7 +65,7 @@ Proof. reflexivity. Qed.
 Lemma angular_sum_3 : angular_sum 3 = 9%nat.
 Proof. reflexivity. Qed.
 
-(** Key identity: angular_sum n = n² *)
+(** The identity angular_sum n = n² is checked at n = 1, 2, 3 only *)
 Lemma angular_is_degeneracy_1 : angular_sum 1 = degeneracy 1.
 Proof. reflexivity. Qed.
 

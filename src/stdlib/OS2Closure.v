@@ -1,9 +1,9 @@
 (* OS2Closure.v — Close regularity True *)
 (* June 2026 HONEST SCOPE: "Closure" = closing the repo's True-placeholder
    backlog with TOY specializations (zero-distribution temperedness, gap-ratio
-   bounds, concrete Qpow decay).  The REAL lattice-model OS2 — temperedness of
-   the full correlation — is gauge/FormalTempered.v (os2_formal_at_1), bridged
-   in stdlib/GaugeOSClosure.v (gauge_os2_real). *)
+   bounds, concrete Qpow decay).  The lattice-model OS2 — temperedness of
+   the correlation at beta = 1, M = 0, j = 0, 1 — is gauge/FormalTempered.v
+   (os2_formal_at_1), bridged in stdlib/GaugeOSClosure.v (gauge_os2_real). *)
 From Stdlib Require Import QArith QArith_base QArith.Qabs Lia ZArith.
 From Stdlib Require Import Lqa.
 Open Scope Q_scope.

@@ -101,11 +101,11 @@ Proof. vm_compute. reflexivity. Qed.
 (*  STRUCTURAL PROPERTIES                                               *)
 (* ================================================================== *)
 
-(** Localized states always have zero adjacency expectation *)
+(** The one-site state [1;0] has zero adjacency expectation *)
 Lemma localized_zero_K2 : tridiag_expectation 2 [1;0] == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Delocalized (uniform) expectation grows with K *)
+(** The value on the uniform state increases along K = 2, 3, 4, 5 *)
 Lemma uniform_growth_2_3 : tridiag_expectation 2 [1;1] < tridiag_expectation 3 [1;1;1].
 Proof.
   change (tridiag_expectation 2 [1;1]) with (2#2).

@@ -62,7 +62,7 @@ Proof.
   rewrite Hv. lra.
 Qed.
 
-(** E/R/R verification *)
+(** Summary: four inequalities between the constants *)
 Theorem he_energy_ladder_err :
   he_E_exact < he_E_HF_limit /\
   he_E_HF_limit < he_E_1slater /\

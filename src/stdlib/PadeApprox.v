@@ -1,6 +1,6 @@
 (** * PadeApprox.v — Padé [2,2] Approximant for exp(-x)
     Elements: Padé numerator P(x), denominator Q(x), rational approximant
-    Roles:    Provide accurate rational approximation to exp(-x) for screening
+    Roles:    A rational function used in place of exp(-x); closeness is not proved here
     Rules:    pade22(x) = (12 - 6x + x²)/(12 + 6x + x²); pade22(0) = 1
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
@@ -92,7 +92,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  MONOTONE DECREASE: pade22(1) < pade22(1/2)                         *)
+(*  ONE COMPARISON: pade22(1) < pade22(1/2)                            *)
 (* ================================================================== *)
 
 Lemma pade_decreasing : pade22 1 < pade22 (1#2).
@@ -102,15 +102,15 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  SYMMETRY AT ORIGIN: pade22(0) = 1 = exp(0)                        *)
+(*  VALUE AT ORIGIN: pade22(0) = 1 (repeats pade_at_0)                *)
 (* ================================================================== *)
 
 Lemma pade_symmetry : pade22 0 == 1.
 Proof. exact pade_at_0. Qed.
 
 (* ================================================================== *)
-(*  ACCURACY: pade22(1/10) = 1141/1261 ≈ 0.9048                       *)
-(*  exp(-0.1) ≈ 0.9048                                                *)
+(*  VALUE: pade22(1/10) = 1141/1261 ≈ 0.9048                          *)
+(*  exp(-0.1) ≈ 0.9048 (numerical value, not a theorem)               *)
 (* ================================================================== *)
 
 Lemma pade_at_tenth : pade22 (1#10) == 1141 # 1261.

@@ -72,7 +72,7 @@ Proof. unfold tr_pow, mat_pow, golden_sft. vm_compute. reflexivity. Qed.
 Lemma golden_tr_5 : tr_pow golden_sft 5 == 11.
 Proof. unfold tr_pow, mat_pow, golden_sft. vm_compute. reflexivity. Qed.
 
-(** tr(M^K) = Lucas numbers: 2, 1, 3, 4, 7, 11, 18, 29, ... *)
+(** tr(M^K) = 2, 1, 3, 4, 7, 11 for K = 0..5 (proved above); Lucas numbers for all K: not proved here *)
 
 (* ================================================================== *)
 (*  FULL SHIFT SFT: M = [[1,1],[1,1]]                                 *)
@@ -144,7 +144,7 @@ Qed.
 
 (** SYNTHESIS *)
 Theorem sft_entropy_synthesis :
-  (* tr(M^K) exact: golden Lucas, full powers of 2 *)
+  (* Two traces: 7 for the golden matrix at K = 4, 8 for the full one at K = 3 *)
   tr_pow golden_sft 4 == 7 /\
   tr_pow full_sft 3 == 8 /\
   (* Entropy process: distinguishable at finite step *)

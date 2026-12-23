@@ -70,7 +70,7 @@ Definition orbit_25 (s : nat) : bool :=
 Definition orbit_1346 (s : nat) : bool :=
   match s with 1 | 3 | 4 | 6 => true | _ => false end%nat.
 
-(** Orbits are disjoint and cover all 8 states *)
+(** The orbits cover all 8 states; disjointness is proved for 07 and 25 only *)
 Lemma orbits_cover : forall s, (s <= 7)%nat ->
   orbit_07 s = true \/ orbit_25 s = true \/ orbit_1346 s = true.
 Proof.
@@ -159,7 +159,7 @@ Definition block_disc (B : MatN) : Q :=
   block_trace B * block_trace B - 4 * block_det B.
 
 (** Eigenvalues of 2×2 block: λ± = (trace ± √disc)/2 *)
-(** √disc computed as Newton process — exact Q at each step *)
+(** The square root of the discriminant is not computed in this file *)
 
 (** ★ THE KEY THEOREM: 8×8 decomposes into four 2×2 blocks *)
 (** We state this as: the total trace = sum of block traces *)

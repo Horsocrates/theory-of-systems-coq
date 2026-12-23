@@ -59,9 +59,9 @@ Proof. rewrite ip_pythagoras. lra. Qed.
 (*  SPECTRAL THEOREM = FINITE DIAGONALIZATION                        *)
 (* ================================================================ *)
 
-(** For 4x4: Laplacian eigenvalues {0,2,4,2} *)
-(** Spectral decomposition: M = Sum lambda_k |k><k| *)
-(** At each N: N eigenvalues, N eigenvectors *)
+(** laplacian_eigenvalues is the entered list {0,2,4,2} *)
+(** Spectral decomposition M = Sum lambda_k |k><k| is not proved here *)
+(** Stated: the list has length 4, and 0 + 2 + 4 + 2 = 8 *)
 
 Lemma eigenvalue_count_4 : length laplacian_eigenvalues = 4%nat.
 Proof. reflexivity. Qed.
@@ -70,28 +70,28 @@ Lemma trace_equals_eigensum :
   0 + 2 + 4 + 2 == 8.
 Proof. ring. Qed.
 
-(** "Continuous spectrum" at N: doesn't exist. Always discrete. *)
-(** "Continuous spectrum" = eigenvalues become dense as N -> infinity *)
-(** But at each N: FINITE, DISCRETE *)
+(** Continuous spectrum, eigenvalues dense as N -> infinity: *)
+(** not proved here (horizon) *)
+(** The two lists below, [0; 4] and laplacian_eigenvalues, have lengths 2 and 4 *)
 
 (* ================================================================ *)
 (*  PROCESS VIEW: N INCREASES                                        *)
 (* ================================================================ *)
 
-(** At N=2: 2 eigenvalues *)
+(** The list [0; 4] has length 2 *)
 Lemma spectrum_N2 : length [0; 4] = 2%nat.
 Proof. reflexivity. Qed.
 
-(** At N=4: 4 eigenvalues *)
+(** The list laplacian_eigenvalues has length 4 *)
 Lemma spectrum_N4 : length laplacian_eigenvalues = 4%nat.
 Proof. reflexivity. Qed.
 
-(** More vertices → more modes (spectral resolution improves) *)
+(** 2 < 4: the lengths of the two lists *)
 Lemma spectrum_grows :
   (length ((0:Q) :: (4:Q) :: nil) < length laplacian_eigenvalues)%nat.
 Proof. simpl. lia. Qed.
 
-(** Uncertainty decreases with N (from MeasurementProcess) *)
+(** Uncertainty: MeasurementProcess.v compares N = 8 with N = 4 *)
 
 (* ================================================================ *)
 (*  SYNTHESIS                                                        *)
@@ -104,9 +104,9 @@ Theorem hilbert_as_process_synthesis :
   (forall psi phi, inner_product psi phi == inner_product phi psi) /\
   (* Pythagoras: |[3,4]|^2 = 25 *)
   inner_product [3; 4] [3; 4] == 25 /\
-  (* Spectrum is finite at each N *)
+  (* The entered list of eigenvalues has length 4 *)
   length laplacian_eigenvalues = 4%nat /\
-  (* More vertices → more modes *)
+  (* 2 < 4: the lengths of the two lists *)
   (length ((0:Q) :: (4:Q) :: nil) < length laplacian_eigenvalues)%nat.
 Proof.
   split; [exact state_is_finite |

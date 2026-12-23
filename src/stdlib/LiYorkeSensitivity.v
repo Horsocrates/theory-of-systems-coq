@@ -1,7 +1,7 @@
-(** * LiYorkeSensitivity.v -- Li-Yorke pairs and sensitivity on [0,1]
+(** * LiYorkeSensitivity.v -- Distances of one pair of points under the tent map
     Elements: orbits_approach, orbits_separate, is_sensitive, x0, y0
-    Roles:    Li-Yorke pairs from exponential divergence under tent map
-    Rules:    |f^n(x) - f^n(y)| = 2^n · |x-y| (before folding)
+    Roles:    x0 = 1/4 and y0 = 26/100; the three Prop definitions enter no theorem
+    Rules:    |f^n(x0) - f^n(y0)| = 2^n · |x0-y0| checked at n = 1, 2, 3
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -17,7 +17,7 @@ Open Scope Q_scope.
 (*  LI-YORKE DEFINITIONS                                               *)
 (* ================================================================== *)
 
-(** (x,y) is Li-Yorke if orbits approach and separate *)
+(** Approach and separation at some step k <= K; a Li-Yorke pair itself is not defined here *)
 
 Definition orbits_approach (f : Q -> Q) (x y : Q) (K : nat) : Prop :=
   exists k, (k <= K)%nat /\
@@ -76,7 +76,7 @@ Definition is_sensitive (f : Q -> Q) (eps : Q) : Prop :=
   exists y n, Qabs (x - y) < delta /\
   eps < Qabs (iterate f x n - iterate f y n).
 
-(** Exponential divergence: after 2 steps, distance grew *)
+(** After 2 steps the distance is greater than at the start *)
 Theorem tent_sensitive_example :
   Qabs (iterate tent_map x0 2 - iterate tent_map y0 2) >
   Qabs (x0 - y0).
@@ -84,7 +84,7 @@ Proof.
   rewrite step2_diverge, initial_close. lra.
 Qed.
 
-(** Distance grows each step (before folding) *)
+(** The distance grows at step 1 and at step 2 *)
 Theorem tent_divergence_chain :
   Qabs (x0 - y0) < Qabs (tent_map x0 - tent_map y0) /\
   Qabs (tent_map x0 - tent_map y0) < Qabs (iterate tent_map x0 2 - iterate tent_map y0 2).
@@ -92,7 +92,7 @@ Proof.
   rewrite initial_close, step1_diverge, step2_diverge. lra.
 Qed.
 
-(** Divergence factor = 2 (= |T'|) *)
+(** At step 1 the distance doubles; the next lemma says the same for step 2 *)
 Lemma divergence_factor_step1 :
   Qabs (tent_map x0 - tent_map y0) == 2 * Qabs (x0 - y0).
 Proof.

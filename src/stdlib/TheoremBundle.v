@@ -102,8 +102,8 @@ Proof. exact curvature_nonneg. Qed.
 (*  SPACETIME + LORENTZIAN                                             *)
 (* ================================================================== *)
 
-(* successor_never_zero is True — OPEN: multi-concept *)
-(* Use concrete Lorentzian lemmas instead *)
+(* successor_never_zero (S n <> 0) is a theorem elsewhere, not repeated here *)
+(* The two statements below are taken for the lattice without edges *)
 
 Theorem bundle_space_reversible : space_reversible empty_stlattice.
 Proof. exact empty_space_reversible. Qed.

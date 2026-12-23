@@ -70,7 +70,7 @@ Qed.
 (*  Part III: Scaling and Binary Origin                                *)
 (* ================================================================== *)
 
-(** Entropy scales linearly with area. *)
+(** One case of linearity: area 4 against area 1 (general: entropy_additive). *)
 Lemma entropy_scaling : bekenstein_entropy 4 == 4 * bekenstein_entropy 1.
 Proof.
   unfold bekenstein_entropy, planck_area, sphere_area_coefficient, G_newton.

@@ -65,7 +65,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PART IV: PHASE ROTATION PRESERVES NORM (concrete instances)        *)
+(*  PART IV: EQUAL NORMS, TWO INSTANCES (products only in comments)    *)
 (* ================================================================== *)
 
 (* |i · (1+0i)|² = |0+1i|² = 1 = |1+0i|² *)
@@ -79,7 +79,7 @@ Lemma phase_preserves_norm_2 :
 Proof. unfold complex_mod_sq. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART V: i POWER CYCLE (period 4)                                   *)
+(*  PART V: POWERS OF i (entries 00 and 01 of i³ and i⁴)               *)
 (* ================================================================== *)
 
 (* i¹ = i: diagonal entry *)

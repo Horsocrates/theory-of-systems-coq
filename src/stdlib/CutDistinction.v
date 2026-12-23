@@ -32,7 +32,7 @@ Proof. reflexivity. Qed.
 Lemma max_cuts_K4 : max_independent_cuts 4 = 3%nat.
 Proof. reflexivity. Qed.
 
-(** * Entropy bounded by vertex count minus 1 *)
+(** * Entropy equals vertex count minus 1, by definition *)
 
 Lemma entropy_bound : forall N : nat,
   graph_entropy N = Nat.pred N.
@@ -70,7 +70,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma ratio_K4 : edge_entropy_ratio (num_edges K4_edges) (graph_entropy 4) == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** * Complete graphs are least efficient: ratio >= 1 for small cases *)
+(** * The ratio is at least 1 for P4 and for K4 *)
 
 Lemma ratio_ge_1_P4 : 1 <= edge_entropy_ratio (num_edges P4_edges) (graph_entropy 4).
 Proof. vm_compute. discriminate. Qed.

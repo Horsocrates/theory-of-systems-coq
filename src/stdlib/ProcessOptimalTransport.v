@@ -44,7 +44,7 @@ Qed.
 Lemma uniform_sum_2 : fold_left Qplus (uniform 2) 0 == 1.
 Proof. unfold uniform. vm_compute. reflexivity. Qed.
 
-(** Delta sum when k <= K *)
+(** Delta is non-negative *)
 Lemma delta_nonneg : forall K k i, In i (delta K k) -> 0 <= i.
 Proof.
   intros K k i Hin. unfold delta in Hin.
@@ -102,7 +102,7 @@ Definition CostMatrix := nat -> nat -> Q.
 (*  TRANSPORT PLAN                                                     *)
 (* ================================================================== *)
 
-(** A transport plan: function from (i,j) to Q *)
+(** A transport plan: function from (i,j) to Q; its marginals are not checked here *)
 Definition TransportPlan := nat -> nat -> Q.
 
 (** Transport cost for a given plan *)
@@ -148,7 +148,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Example 3: identity plan (mu = nu) has cost 0 *)
+(** Example 3: identity plan for mu = (1/3, 1/3, 1/3) has cost 0 *)
 Definition identity_plan (mu : list Q) : TransportPlan :=
   fun i j => if Nat.eqb i j then nth i mu 0 else 0.
 

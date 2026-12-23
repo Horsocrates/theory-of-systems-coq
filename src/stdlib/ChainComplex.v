@@ -66,7 +66,7 @@ Definition mat_mul (A B : QMat) : QMat :=
 (* ================================================================== *)
 
 (** Chain complex: C_2 ->d2 C_1 ->d1 C_0 *)
-(** d1 . d2 = 0 *)
+(** The record holds two matrices; d1 . d2 = 0 is boundary_sq_zero below *)
 
 Record ChainComplex2 := mkChain2 {
   cc_d2 : QMat;  (* boundary from C_2 to C_1 *)
@@ -104,7 +104,7 @@ Definition triangle_d2 : QMat :=
 Definition triangle_chain : ChainComplex2 :=
   mkChain2 triangle_d2 triangle_d1.
 
-(** ★ d1 . d2 = 0 for triangle *)
+(** ★ The three entries of d1 . d2 for the triangle are 0 *)
 Lemma triangle_d2_zero_00 :
   mat_mul_entry triangle_d1 triangle_d2 0 0 == 0.
 Proof.
@@ -126,7 +126,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Euler characteristic: V - E + F = 3 - 3 + 1 = 1 *)
+(** Arithmetic: 3 - 3 + 1 = 1; V, E, F are not counted from the matrices *)
 Lemma triangle_euler : (3 - 3 + 1 = 1)%nat.
 Proof. lia. Qed.
 
@@ -134,8 +134,8 @@ Proof. lia. Qed.
 (*  Part IV: Concrete — Tetrahedron                                    *)
 (* ================================================================== *)
 
-(** Tetrahedron: 4 vertices, 6 edges, 4 triangles *)
-(** Euler: 4 - 6 + 4 = 2 *)
+(** Equalities of integers named after tetrahedron, icosahedron, torus, genus; *)
+(** the solids and the surfaces are not defined in this file *)
 Lemma tetrahedron_euler : (4 - 6 + 4 = 2)%Z.
 Proof. lia. Qed.
 

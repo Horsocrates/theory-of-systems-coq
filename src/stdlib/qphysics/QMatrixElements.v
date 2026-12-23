@@ -71,7 +71,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part IV: Structural properties                                     *)
 (* ================================================================== *)
 
-(** All s-wave matrix elements are rational (by construction) *)
+(** Four s-wave values at exponent 1 written as fractions *)
 Lemma all_s_wave_rational :
   exists (sp sq : Z) (sd : positive)
          (tp tq : Z) (td : positive)

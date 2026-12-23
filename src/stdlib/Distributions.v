@@ -4,7 +4,7 @@
 
     Elements: outcomes with associated probabilities
     Roles:    pmf -> Measure, mean -> Expectation, variance -> Spread
-    Rules:    probabilities sum to 1, non-negative (constitution)
+    Rules:    Bernoulli: sum 1, non-negative; geometric: value at 0 (non-negative), recurrence only
     Status:   valid_distribution | degenerate | undefined
 
     Connection: Probability.v (basic probability axioms)

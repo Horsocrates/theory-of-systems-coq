@@ -49,8 +49,8 @@ Proof. unfold C_function, uniform. vm_compute. reflexivity. Qed.
 Lemma C_at_4 : C_function 4 == 4 # 3.
 Proof. unfold C_function, uniform. vm_compute. reflexivity. Qed.
 
-(** C-FUNCTION IS MONOTONICALLY NON-DECREASING IN K
-    More resolution → more states → more entropy capacity *)
+(** THE FIRST FIVE VALUES DO NOT DECREASE
+    Four inequalities, for K = 0, 1, 2, 3, 4 *)
 Theorem C_monotone_01 : C_function 0 <= C_function 1.
 Proof. rewrite C_at_0. rewrite C_at_1. lra. Qed.
 

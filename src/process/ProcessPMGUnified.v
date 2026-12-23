@@ -136,7 +136,7 @@ Theorem schrodinger_failure_example :
   has_process_mass_gap schrodinger_gap_process -> False.
 Proof. exact free_particle_no_pmg. Qed.
 
-(** Essential: continuous spectrum → no PMG *)
+(** Essential: the sequence 1/(n+2) → no PMG *)
 Theorem essential_failure_example :
   has_process_mass_gap vanishing_gap_process -> False.
 Proof. exact continuous_spectrum_no_pmg. Qed.

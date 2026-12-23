@@ -37,7 +37,7 @@ Proof.
   rewrite corr_K1. split; lra.
 Qed.
 
-(** Correlation DECAY: |⟨σ₀σ_K⟩| decreasing *)
+(** One step of decay at β=1, M=4: K=2 is below K=1 *)
 Lemma corr_decay_12 : ising_correlator 1 4 2 < ising_correlator 1 4 1.
 Proof. rewrite corr_K1, corr_K2. lra. Qed.
 

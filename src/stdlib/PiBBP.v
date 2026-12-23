@@ -49,7 +49,7 @@ Lemma bbp_0_bounds : 3 < pi_bbp 0 /\ pi_bbp 0 < 4.
 Proof. rewrite pi_bbp_0. split; lra. Qed.
 
 (* ================================================================== *)
-(*  GEOMETRIC CONVERGENCE                                              *)
+(*  THE FACTOR (1/16)^k AT k = 0, 1, 2; ONE STEP BOUND                 *)
 (* ================================================================== *)
 
 Lemma bbp_factor_0 : qpow_bb (1#16) 0 == 1.

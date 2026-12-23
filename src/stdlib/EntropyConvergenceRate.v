@@ -61,7 +61,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Oscillations DECREASE: system is converging *)
+(** The first three differences decrease; convergence is not stated here *)
 Theorem golden_osc_decreasing :
   entropy_oscillation h_golden_process 1 <
   entropy_oscillation h_golden_process 0.
@@ -77,7 +77,7 @@ Lemma golden_osc_positive_0 : 0 < entropy_oscillation h_golden_process 0.
 Proof. rewrite golden_osc_0. lra. Qed.
 
 (* ================================================================== *)
-(*  METRIC ON ENTROPY PROCESSES                                        *)
+(*  WEIGHTED SUM OF DIFFERENCES                                        *)
 (* ================================================================== *)
 
 (** d(h_A, h_B) = Σ_{k=0}^{N} |h_A(k) - h_B(k)| / 2^k *)
@@ -86,7 +86,7 @@ Definition entropy_distance (h1 h2 : nat -> Q) (N : nat) : Q :=
     acc + Qabs (h1 k - h2 k) / inject_Z (Z.of_nat (Nat.pow 2 k)))
     (seq 0 (S N)) 0.
 
-(** Full shift vs golden mean: always distinguishable *)
+(** Full shift vs golden mean: the sum is positive at N = 1 *)
 (** At step 0: h_full(0) = h_golden(0) = 2/3. Agree!
     At step 1: h_full(1) = 2/3 ≠ h_golden(1) = 2/5. Distinguishable! *)
 Theorem full_golden_distinguishable :
@@ -134,7 +134,7 @@ Theorem convergence_rate_synthesis :
   (* Oscillations decrease *)
   entropy_oscillation h_golden_process 1 <
   entropy_oscillation h_golden_process 0 /\
-  (* Distinguishable by metric at step 1 *)
+  (* The weighted sum at N = 1 is positive *)
   0 < entropy_distance h_full_process h_golden_process 1.
 Proof.
   split; [|split; [|split]].

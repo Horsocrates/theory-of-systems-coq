@@ -1,7 +1,7 @@
 (* NailedSets.v *)
 (* Elements: NailedSet inductive type, three interpretations *)
 (* Roles: BB_nail (Boltzmann Brain), PH_nail (Past Hypothesis), TwoNail *)
-(* Rules: distinctness, same kernel, Occam razor *)
+(* Rules: distinctness, comparison of assigned numbers *)
 
 From Coq Require Import QArith Lia Lqa.
 
@@ -39,7 +39,7 @@ Lemma nailed_set_cases : forall x : NailedSet,
   x = BB_nail \/ x = PH_nail \/ x = TwoNail.
 Proof. destruct x; auto. Qed.
 
-(* --- Same kernel: all use the same T matrix --- *)
+(* --- Placeholder: uses_same_kernel is True by definition; no matrix here --- *)
 
 Definition uses_same_kernel (n : NailedSet) : Prop := True.
 

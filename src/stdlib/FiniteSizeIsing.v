@@ -14,8 +14,8 @@ Open Scope Q_scope.
 
 (* ================================================================== *)
 (*  ISING RATIO: lambda2/lambda1 at beta=1                            *)
-(*  lambda1 = 2*cosh(1) approx, lambda2 = 2*sinh(1) approx           *)
-(*  Ratio approx 28/37 (from lattice eigenvalue computation)          *)
+(*  lambda1 = 37/12, lambda2 = 7/3: order-4 Taylor sums (Ising1D.v)  *)
+(*  of 2cosh(1), 2sinh(1). Ratio 28/37: ratio_value in IsingAsZeta.v  *)
 (* ================================================================== *)
 
 Definition ising_ratio : Q := 28#37.

@@ -87,7 +87,7 @@ Proof. unfold alpha_fine. lra. Qed.
 Lemma radius_ratio_3_1 : orbital_radius 3 / orbital_radius 1 == 9.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Energy-radius product is constant: E_n · r_n = -1/2 for all n *)
+(** Energy times radius is -1/2 at n = 1 and n = 2 *)
 Lemma energy_radius_product :
   E_n_Bohr 1 * orbital_radius 1 == -(1#2) /\
   E_n_Bohr 2 * orbital_radius 2 == -(1#2).

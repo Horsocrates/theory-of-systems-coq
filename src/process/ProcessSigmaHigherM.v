@@ -83,9 +83,9 @@ Lemma t0_M1_positive_beta_2 : 0 < t0_M1 2.
 Proof. rewrite t0_M1_beta_2. lra. Qed.
 
 (** t0(beta=3, M=1) = 41/32 > 0.
-    M=1 EXTENDS validity range.
-    t0(beta=3, M=0) = -1/8 < 0 (invalid).
-    With two Bessel terms the correction fixes the sign. *)
+    The second Bessel term changes the sign of t0:
+    t0(beta=3, M=0) = -1/8 < 0.
+    The sign of the gap t0 - t1 at beta=3 is not stated here. *)
 Lemma t0_M1_beta_3 : t0_M1 3 == 41 # 32.
 Proof.
   unfold t0_M1, transfer_eigenvalue.
@@ -96,7 +96,7 @@ Qed.
 Lemma t0_M1_beta_3_positive : 0 < t0_M1 3.
 Proof. rewrite t0_M1_beta_3. lra. Qed.
 
-(** M=1 extends validity: beta=3 now valid (was invalid at M=0) *)
+(** At beta=3: t0 is negative at M=0 and positive at M=1 *)
 Theorem m1_extends_validity :
   t0_M0 3 < 0 /\ 0 < t0_M1 3.
 Proof.
@@ -169,7 +169,7 @@ Proof.
   lra.
 Qed.
 
-(** rel_gap < 1 at both couplings (Taylor converges) *)
+(** rel_gap < 1 at both couplings *)
 Lemma rel_gap_M1_lt_1 :
   rel_gap_M1 1 < 1 /\ rel_gap_M1 2 < 1.
 Proof.
@@ -274,11 +274,11 @@ Proof.
   - rewrite sigma_M_at_1. exact sigma_M1_beta_2_order_1.
 Qed.
 
-(** Validity range comparison *)
+(** Signs of t0 at M=0 and at M=1 *)
 Theorem validity_comparison :
-  (* M=0: valid for beta=1,2; invalid at beta=3 *)
+  (* M=0: t0 > 0 for beta=1,2; t0 < 0 at beta=3 *)
   0 < t0_M0 1 /\ 0 < t0_M0 2 /\ t0_M0 3 < 0 /\
-  (* M=1: valid for beta=1,2,3 *)
+  (* M=1: t0 > 0 for beta=1,2,3 *)
   0 < t0_M1 1 /\ 0 < t0_M1 2 /\ 0 < t0_M1 3.
 Proof.
   split; [exact t0_beta_1_pos |

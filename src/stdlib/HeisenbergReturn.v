@@ -34,7 +34,7 @@ Definition XP_comm (K : nat) (i j : nat) : Q :=
     (seq 0 K) 0.
 
 (* ================================================================== *)
-(*  K=3: FULL COMMUTATOR MATRIX                                        *)
+(*  K=3: COMMUTATOR MATRIX, 7 OF 9 ENTRIES                             *)
 (* ================================================================== *)
 
 Lemma comm_3_00 : XP_comm 3 0 0 == 0.
@@ -94,7 +94,7 @@ Proof. repeat split; vm_compute; reflexivity. Qed.
 (* ================================================================== *)
 
 Theorem heisenberg_return_synthesis :
-  (* Off-diagonal: [X,P]_{i,i+1} = -1 for all verified K *)
+  (* Off-diagonal: [X,P]_{i,i+1} = -1 at K = 3 and K = 4 *)
   XP_comm 3 0 1 == -(1) /\
   XP_comm 4 0 1 == -(1) /\
   XP_comm 4 2 3 == -(1) /\

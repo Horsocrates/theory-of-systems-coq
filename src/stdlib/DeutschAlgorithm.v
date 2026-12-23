@@ -34,7 +34,7 @@ Definition I_4 : mat4 := fun r c =>
 
 (* H ⊗ H = Hadamard on each qubit *)
 (* H = (1/√2)[[1,1],[1,-1]], so H⊗H = (1/2)[[1,1,1,1],[1,-1,1,-1],[1,1,-1,-1],[1,-1,-1,1]] *)
-(* We work with 2*H⊗H to avoid fractions, then normalize at end *)
+(* We work with 2*H⊗H to avoid fractions; no division follows, so 4 stands for 1 *)
 Definition HH : mat4 := fun r c =>
   match r, c with
   | O, O => 1 | O, S O => 1 | O, S (S O) => 1 | O, S (S (S O)) => 1

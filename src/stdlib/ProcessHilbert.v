@@ -1,5 +1,5 @@
 (* ProcessHilbert.v *)
-(* Process Hilbert Space: States as Lists over Q *)
+(* States as lists over Q with an inner product; completeness is not claimed *)
 (* E: PState = list Q, inner product, Born probabilities *)
 (* R: Structural role — quantum states as rational vectors *)
 (* R: Norm, orthogonality, Born rule, embedding preservation *)
@@ -26,7 +26,7 @@ Definition ket_0 : PState := [1; 0].
 Definition ket_1 : PState := [0; 1].
 Definition ket_plus : PState := [1; 1].
 
-(** Born probability: |<a|psi>|^2 / <psi|psi> *)
+(** Born probability for a of norm 1: <a|psi>^2 / <psi|psi> *)
 Definition born_prob (a psi : PState) : Q :=
   (inner a psi) * (inner a psi) / norm_sq psi.
 
@@ -99,7 +99,7 @@ Lemma embed_preserves_norm : forall psi,
   norm_sq (embed psi) == norm_sq psi.
 Proof. intros. unfold norm_sq. apply embed_preserves_inner. Qed.
 
-(** ---- Qutrit states ---- *)
+(** ---- Qutrit states; ghz_3 is (1,0,1), not the three-qubit GHZ state ---- *)
 
 Definition ket_0_3 : PState := [1; 0; 0].
 Definition ket_1_3 : PState := [0; 1; 0].

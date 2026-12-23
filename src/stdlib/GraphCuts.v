@@ -1,7 +1,7 @@
 (* GraphCuts.v *)
 (* Elements: graphs (P4, C3, K4), cuts (vertex subsets), adjacency matrices *)
 (* Roles: cut_size counts crossing edges, adjacency encodes structure *)
-(* Rules: min-cut = graph connectivity, every singleton cut has size = degree *)
+(* Rules: cut_size is computed on edge lists; minima over all cuts are not treated *)
 
 From Stdlib Require Import QArith.
 From Stdlib Require Import List.
@@ -80,7 +80,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma cut_C3_01 : cut_size S_01 C3_edges == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** * P4 minimum cut = 1 (path graph connectivity) *)
+(** * P4: three cuts of size 1; the other cuts are not considered *)
 
 Theorem P4_min_cut_is_1 :
   cut_size S_0 P4_edges == 1 /\
@@ -90,7 +90,7 @@ Proof.
   repeat split; vm_compute; reflexivity.
 Qed.
 
-(** * C3 minimum cut = 2 (cycle connectivity) *)
+(** * C3: the cut S_0 has size 2 *)
 
 Theorem C3_min_cut_ge_2 :
   cut_size S_0 C3_edges == 2.
@@ -111,7 +111,7 @@ Definition K4_edges : list (nat * nat) :=
   [(0%nat,1%nat); (0%nat,2%nat); (0%nat,3%nat);
    (1%nat,2%nat); (1%nat,3%nat); (2%nat,3%nat)].
 
-(** Singleton cut in K4 has size 3 = degree *)
+(** The cut of vertex 0 in K4 has size 3 *)
 
 Definition K4_S0 (v : nat) : bool :=
   match v with O => true | _ => false end.
@@ -175,13 +175,13 @@ Qed.
 (** * Summary: cut theory for small graphs *)
 
 Theorem graph_cuts_summary :
-  (* P4 has min-cut 1 *)
+  (* P4: the cut S_0 has size 1 *)
   cut_size S_0 P4_edges == 1 /\
-  (* C3 has min-cut 2 *)
+  (* C3: the cut S_0 has size 2 *)
   cut_size S_0 C3_edges == 2 /\
-  (* K4 singleton cut = degree = 3 *)
+  (* K4: the cut of vertex 0 has size 3 *)
   cut_size K4_S0 K4_edges == 3 /\
-  (* All adjacencies are symmetric *)
+  (* The adjacencies of P4 and C3 are symmetric *)
   (forall i j, P4_adj i j == P4_adj j i) /\
   (forall i j, C3_adj i j == C3_adj j i).
 Proof.

@@ -50,7 +50,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part II: Monotonicity and Bounds                                   *)
 (* ================================================================== *)
 
-(** Partial sums are increasing for positive coupling *)
+(** The four partial sums at g = 1/10 do not decrease *)
 Lemma lps_monotone_01 :
   loop_partial_sum 0 (1 # 10) <= loop_partial_sum 1 (1 # 10).
 Proof. rewrite lps_0_tenth, lps_1_tenth. lra. Qed.
@@ -72,8 +72,8 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part III: Cauchy-like Property                                     *)
 (* ================================================================== *)
 
-(** The difference S_{n+1} - S_n = loop_correction (n+1) decreases *)
-(** This gives the Cauchy property *)
+(** The difference S_{n+1} - S_n = loop_correction (n+1); compared here at n = 0 and 1 *)
+(** The Cauchy property is not proved here; see exp_series_cauchy in PowerSeries.v *)
 
 Definition loop_cauchy_gap (n : nat) (g : Q) : Q :=
   loop_correction (S n) g.

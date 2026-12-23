@@ -1,7 +1,7 @@
 (** * MatN.v -- Generic N×N matrix operations over Q
     Elements: MatN, matN_mul, matN_pow, traceN, greenN, exp_QN
     Roles:    Unified matrix framework for arbitrary-size transfer matrices
-    Rules:    All exact Q arithmetic, verified against 2×2 golden mean
+    Rules:    All exact Q arithmetic; values for the 2×2 golden mean and two 3×3 matrices
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -55,7 +55,7 @@ Fixpoint exp_QN (x : Q) (M : nat) : Q :=
   end.
 
 (* ================================================================== *)
-(*  VERIFICATION: N=2 matches GreenFunction.v golden mean              *)
+(*  CONCRETE VALUES: N=2, golden mean (redefined; cf. GreenFunction.v) *)
 (* ================================================================== *)
 
 Definition golden_N : MatN := fun i j =>
@@ -96,11 +96,11 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma traceN_ones_2 : traceN 3 (matN_pow 3 all_ones_3 2) == 9.
 Proof. vm_compute. reflexivity. Qed.
 
-(** N×N identity: trace = N *)
+(** 2×2 identity: trace = 2 *)
 Lemma traceN_id_2 : traceN 2 (matN_id 2) == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Rayleigh quotient from trace ratio *)
+(** Ratio of the traces of two consecutive powers *)
 Definition rayleigh_trace (N : nat) (M : MatN) (K : nat) : Q :=
   traceN N (matN_pow N M (S K)) / traceN N (matN_pow N M K).
 

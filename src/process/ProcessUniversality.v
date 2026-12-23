@@ -14,8 +14,8 @@ Open Scope Q_scope.
 (*  Part I: SU(2) Characters — Chebyshev U_n                         *)
 (* ================================================================== *)
 
-(** SU(2) characters = Chebyshev polynomials of second kind *)
-(** dim(j) = U_j(1) = j+1 *)
+(** Chebyshev polynomials of second kind (SU(2) characters) at the point 1 *)
+(** Five values are stated: 1, 2, 3, 4, 5; the rule j+1 for every j is not *)
 Theorem character_dimensions :
   chebyshev_U 0 1 == 1 /\
   chebyshev_U 1 1 == 2 /\
@@ -46,7 +46,7 @@ Proof.
   - exact U_3.
 Qed.
 
-(** U_0(0) = 1 (dimension of trivial rep) *)
+(** U_0(0) = 1 *)
 Lemma U0_at_zero : chebyshev_U 0 0 == 1.
 Proof. rewrite U_0. reflexivity. Qed.
 
@@ -62,7 +62,7 @@ Proof. rewrite U_2. ring. Qed.
 (*  Part II: SU(2) Group = Quaternions                                *)
 (* ================================================================== *)
 
-(** SU(2) group structure from quaternion algebra *)
+(** Quaternion multiplication: the unit on both sides, associativity *)
 Theorem quaternion_group :
   (forall q, qeq (qmul qid q) q) /\
   (forall q, qeq (qmul q qid) q) /\
@@ -109,7 +109,7 @@ Proof.
   - apply Qinv_lt_0_compat. exact Hb.
 Qed.
 
-(** σ_SC decreasing in β *)
+(** One comparison: σ_SC(2) < σ_SC(1) *)
 Lemma sigma_sc_decreasing :
   string_tension 2 < string_tension 1.
 Proof.

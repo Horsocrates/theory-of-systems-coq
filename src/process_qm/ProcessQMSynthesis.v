@@ -47,7 +47,7 @@ Qed.
 
 (** Branch C: Process QM *)
 Theorem branch_quantum :
-  (* Born rule works *)
+  (* The probability of place 0 in ground_state is 1 *)
   measurement_probability ground_state 0 == 1 /\
   (* Orthogonality *)
   inner_product ground_state mode1_state == 0 /\
@@ -78,9 +78,9 @@ Theorem three_branches_one_root :
     measurement_probability ground_state 3 == 1 /\
   (* SHARED: all use same eigenvalues *)
   length laplacian_eigenvalues = 4%nat /\
-  (* SHARED: inner product exact over Q *)
+  (* QM: one inner product, exact over Q *)
   inner_product [3; 4] [3; 4] == 25 /\
-  (* SHARED: uncertainty from finite N *)
+  (* QM: 1/(2N) at N = 8 is below its value at N = 4 *)
   min_uncertainty 8 < min_uncertainty 4.
 Proof.
   split; [exact pure_tone_one_active |

@@ -39,7 +39,7 @@ Open Scope Q_scope.
     This is not a theorem — it's a definition that happens to work. *)
 
 (** Golden: period matrix = A(1) = golden_sft *)
-(** Golden period matrix entries match golden SFT *)
+(** The two matrices have equal traces *)
 Lemma golden_cf_trace : mat_trace golden_period == mat_trace golden_sft.
 Proof. unfold golden_period, cf_period_matrix, cf_product, cf_matrix, golden_sft.
   vm_compute. reflexivity. Qed.
@@ -55,7 +55,7 @@ Proof. unfold tr_pow, mat_pow, golden_period, cf_period_matrix, cf_product, cf_m
   vm_compute. reflexivity. Qed.
 
 (** √2: period matrix = A(2) *)
-(** tr(A(2)^K) gives counting data for √2 SFT *)
+(** tr(A(2)^K) for K = 1, 2, 3; the count of words is not proved here *)
 Lemma sqrt2_tr_1 : tr_pow sqrt2_period 1 == 2.
 Proof. unfold tr_pow, mat_pow, sqrt2_period, cf_period_matrix, cf_product, cf_matrix.
   vm_compute. reflexivity. Qed.
@@ -99,7 +99,7 @@ Qed.
 
 (** SYNTHESIS *)
 Theorem cf_sft_bridge_synthesis :
-  (* Golden CF and golden SFT have same spectral data *)
+  (* Golden CF and golden SFT have equal traces *)
   mat_trace golden_period == mat_trace golden_sft /\
   (* √2 traces: 2, 6, 14 (= (1+√2)^K + (1-√2)^K) *)
   tr_pow sqrt2_period 2 == 6 /\

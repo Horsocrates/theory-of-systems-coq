@@ -7,9 +7,9 @@
     Rules:    16 -> 4 tastes, splitting vanishes, SM on lattice
     Status:   complete
 
-    Staggered fermions: distribute the 4 Dirac spinor components
-    across 2^D = 16 lattice sites (in 3+1D). Each site carries
-    one component. Result: 16 doublers -> 4 "tastes."
+    Background, not formalized here: the 4 Dirac spinor components are
+    distributed across 2^D = 16 lattice sites (in 3+1D), one component
+    per site. Result: 16 doublers -> 4 tastes.
 
     STATUS: 11 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -45,7 +45,7 @@ Proof. unfold n_tastes. simpl. reflexivity. Qed.
 Lemma tastes_4D : n_tastes 4 = 4%nat.
 Proof. unfold n_tastes. simpl. reflexivity. Qed.
 
-(** Reduction factor: 2^D / n_tastes = 2^{D/2} *)
+(** Reduction factor at D = 4: 2^4 / n_tastes 4 = 4 *)
 Lemma staggered_reduction_4D :
   (Nat.pow 2 4 / n_tastes 4 = 4)%nat.
 Proof. unfold n_tastes. simpl. reflexivity. Qed.
@@ -63,7 +63,7 @@ Qed.
 (* ================================================================== *)
 
 (** Taste splitting: mass difference between tastes *)
-(** On lattice of size K: splitting proportional to 1/K^2 *)
+(** On lattice of size K: taken as 1/(K+1)^2 by definition *)
 Definition taste_splitting (K : nat) : Q :=
   1 / inject_Z (Z.of_nat (S K * S K)).
 

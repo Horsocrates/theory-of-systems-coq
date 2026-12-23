@@ -26,7 +26,7 @@ Definition i_pow (n : nat) : Mat2 :=
   | S (S O) => fun r c => mat2_mul C_i C_i r c
   | S (S (S O)) => fun r c =>
       mat2_mul C_i (fun r' c' => mat2_mul C_i C_i r' c') r c
-  | _ => C_one  (* wraps around mod 4, but we only use 0..3 *)
+  | _ => C_one  (* every n >= 4 gives C_one; only 0..3 are meant *)
   end.
 
 (* ================================================================== *)

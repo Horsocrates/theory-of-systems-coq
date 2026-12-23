@@ -1,5 +1,5 @@
 (* ProcessOperatorH.v *)
-(* Process Operators on Hilbert Space *)
+(* 2x2 Matrices Acting on Finite Lists of Rationals *)
 (* E: Matrix operators as (nat -> nat -> Q), apply_op *)
 (* R: Pauli matrices, Hadamard, operator application *)
 (* R: Concrete action on basis states, commutator nonzero *)
@@ -98,7 +98,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma identity_ket1 : apply_op identity_op 2 ket_1 = ket_1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** ---- Sigma_x is its own inverse ---- *)
+(** ---- Sigma_x applied twice to ket_0 returns ket_0 ---- *)
 
 Lemma sigma_x_squared : apply_op sigma_x 2 (apply_op sigma_x 2 ket_0) = ket_0.
 Proof. vm_compute. reflexivity. Qed.

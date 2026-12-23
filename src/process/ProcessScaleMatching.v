@@ -36,11 +36,11 @@ Proof.
   - exact kappa_positive.
 Qed.
 
-(** Hawking: T·M = 7/176 (κ cancels in product) *)
+(** Formulas not proved in this file. Hawking: T·M = 7/176 (κ cancels in product) *)
 (** Precession: δφ = 6πM/r (geometric, κ in M definition) *)
 (** c_gw = c (structural, κ-independent) *)
 
-(** ★ κ-DEPENDENT predictions (require scale fixing): *)
+(** Quantities that need a choice of κ (formulas, not proved here): *)
 (** m_Planck / m_proton = 1/√κ *)
 (** Λ_CC / M_P⁴ = vacuum_energy · κ² *)
 (** Newton's G = κ · ℓ² *)

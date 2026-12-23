@@ -57,8 +57,8 @@ Proof. unfold phi_process. simpl. reflexivity. Qed.
 Lemma phi_5 : phi_process 5 == 21#13.
 Proof. unfold phi_process. simpl. reflexivity. Qed.
 
-(** φ process oscillates and converges:
-    2, 1.5, 1.667, 1.6, 1.625, 1.615, ... → φ ≈ 1.618 *)
+(** φ process: the values 2, 1.5, 1.667, 1.6, 1.625, 1.615 (rounded) for K = 0..5,
+    three comparisons are stated below; convergence to φ is not proved here *)
 
 Lemma phi_oscillates : phi_process 0 > phi_process 1 /\
                        phi_process 1 < phi_process 2 /\
@@ -99,7 +99,7 @@ Definition h_full_process (K : nat) : Q := ln2_approx.
 Definition h_id_process (K : nat) : Q := 0.
 
 (* ================================================================== *)
-(*  COMPARISONS: decidable at finite step                              *)
+(*  COMPARISONS: values at a single step                               *)
 (* ================================================================== *)
 
 (** h(golden) < h(full): decidable at step 1 *)
@@ -107,7 +107,7 @@ Theorem golden_less_than_full_at_1 :
   h_golden_process 1 < h_full_process 1.
 Proof. rewrite h_golden_1. unfold h_full_process, ln2_approx. lra. Qed.
 
-(** h(golden) > h(identity): decidable at step 0 *)
+(** At step 0 the golden value is above the constant 0 *)
 Theorem golden_positive_at_0 :
   h_id_process 0 < h_golden_process 0.
 Proof. rewrite h_golden_0. unfold h_id_process. lra. Qed.

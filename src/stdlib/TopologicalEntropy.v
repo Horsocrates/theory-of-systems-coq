@@ -17,9 +17,9 @@ Open Scope Q_scope.
 (*  LAP NUMBER                                                         *)
 (* ================================================================== *)
 
-(** lap(f) = number of monotone pieces.
-    Tent: lap(T) = 2 (increasing on [0,1/2], decreasing on [1/2,1])
-    T^n: lap = 2^n *)
+(** Reading: lap(f) = number of monotone pieces.
+    The tent map is not defined in this file;
+    tent_lap n is the number 2^n by definition *)
 
 Definition tent_lap (n : nat) : nat := Nat.pow 2 n.
 
@@ -51,10 +51,10 @@ Definition h_top_tent : Q := ln2_approx.
 Theorem tent_positive_entropy : 0 < h_top_tent.
 Proof. unfold h_top_tent, ln2_approx. lra. Qed.
 
-(** Identity: lap = 1 for all n → h_top = 0 *)
+(** The constant 0, named after the identity map; laps are not counted *)
 Definition h_top_identity : Q := 0.
 
-(** Doubling: lap(D^n) = 2^n → h_top = ln(2) *)
+(** The constant 2/3, named after the doubling map; laps are not counted *)
 Definition h_top_doubling : Q := ln2_approx.
 
 (* ================================================================== *)
@@ -77,8 +77,8 @@ Proof. unfold h_top_process, tent_lap, ln2_approx. vm_compute. reflexivity. Qed.
 (*  CLASSIFICATION                                                     *)
 (* ================================================================== *)
 
-(** Variational principle: h_top(f) = sup_μ h_μ(f).
-    For tent: h_top = h_Lebesgue = ln(2). *)
+(** Variational principle h_top(f) = sup_μ h_μ(f): not proved here.
+    The theorem below gives two constants and one sign. *)
 
 Theorem entropy_classification :
   h_top_tent == ln2_approx /\

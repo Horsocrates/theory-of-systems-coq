@@ -1,7 +1,7 @@
 (** * CFMatrixProduct.v -- CF digits as matrix products
-    Elements: cf_matrix, cf_product, convergent_from_matrix
+    Elements: cf_matrix, cf_product, convergent_p, convergent_q
     Roles:    CF digit a_n → matrix A(a_n) = [[a,1],[1,0]]
-    Rules:    Π A(a_k) = [[p_{K+1}, p_K],[q_{K+1}, q_K]], det = (-1)^K
+    Rules:    first column of Π A(a_k) = (p, q) on eight lists; det A(a) = -1 at a = 1, 2, 3
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -145,7 +145,7 @@ Qed.
 
 (** SYNTHESIS *)
 Theorem cf_matrix_synthesis :
-  det_2x2 (cf_matrix 1) == -(1) /\  (* det = -1 for any CF digit *)
+  det_2x2 (cf_matrix 1) == -(1) /\  (* det = -1 for the digit 1 *)
   det_2x2 (cf_matrix 2) == -(1) /\
   convergent_p [1;1;1;1;1]%Z / convergent_q [1;1;1;1;1]%Z == phi_process 3 /\
   convergent_p [1;2;2;2]%Z == 17 /\

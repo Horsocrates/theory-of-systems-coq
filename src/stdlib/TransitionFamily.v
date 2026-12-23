@@ -124,7 +124,7 @@ Theorem transition_family_synthesis :
   det_eps 0 == 0 /\
   det_eps (1#2) == -(1) /\
   det_eps 1 == -(2) /\
-  (* Discriminant always ≥ 4 (concrete) *)
+  (* Discriminant at three values of ε *)
   discriminant_eps 0 == 4 /\
   discriminant_eps (1#2) == 5 /\
   discriminant_eps 1 == 8.

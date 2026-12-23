@@ -23,7 +23,7 @@ Definition natural_nail : NailedSet := PH_nail.
 Lemma natural_nail_is_PH : natural_nail = PH_nail.
 Proof. reflexivity. Qed.
 
-(* Extra assumptions count *)
+(* Numbers of extra assumptions, assigned by definition *)
 Definition PH_extra_assumptions : nat := 0%nat.
 Definition BB_extra_assumptions : nat := 1%nat.
 Definition TwoNail_extra_assumptions : nat := 2%nat.
@@ -43,7 +43,7 @@ Lemma occam_prefers_PH_over_TwoNail :
   (PH_extra_assumptions < TwoNail_extra_assumptions)%nat.
 Proof. unfold PH_extra_assumptions, TwoNail_extra_assumptions. lia. Qed.
 
-(* PH is minimal: no nail has fewer assumptions *)
+(* The number assigned to PH_nail is the least of the three assigned numbers *)
 Lemma PH_is_minimal : forall n : NailedSet,
   (extra_assumptions PH_nail <= extra_assumptions n)%nat.
 Proof.

@@ -34,7 +34,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma zeta2_5 : zeta2_partial 5 == 5269#3600.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Monotonically increasing *)
+(** One comparison: the sum of one term is less than the sum of two *)
 Lemma zeta2_increasing : zeta2_partial 1 < zeta2_partial 2.
 Proof. rewrite zeta2_1, zeta2_2. lra. Qed.
 
@@ -57,8 +57,8 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma sqrt6_step2 : sqrt_newton 6 2 2 == 49#20.
 Proof. vm_compute. reflexivity. Qed.
 
-(** √6 ≈ 2.449. Step 2: 49/20 = 2.45. Error 0.02%. *)
-(** Newton converges quadratically: error² per step *)
+(** Step 2: 49/20 = 2.45 (sqrt6_step2). √6 ≈ 2.449, error 0.02%: numerical values, not a theorem *)
+(** Quadratic convergence of the Newton process is not proved here *)
 
 Lemma sqrt6_converges :
   sqrt_newton 6 2 1 > sqrt_newton 6 2 2.
@@ -87,16 +87,16 @@ Definition pi_basel (K_zeta K_newton : nat) : Q :=
 Lemma pi_basel_1_1 : pi_basel 1 1 == 5#2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** pi_sq(1) = 6. √6 from 3: (3+6/3)/2 = (3+2)/2 = 5/2.
-    Wait, that's 5/2 not 3. Let me check... *)
-(** Actually: pi_basel 1 1 = sqrt_newton 6 3 1 = (3 + 6/3)/2 = (3+2)/2 = 5/2 *)
+(** pi_sq(1) = 6 (pi_sq_1). One Newton step for √6 from 3:
+    (3 + 6/3)/2 = (3+2)/2 = 5/2. *)
+(** So pi_basel 1 1 = sqrt_newton 6 3 1 = 5/2 (pi_basel_1_1) *)
 
 (** SYNTHESIS *)
 Theorem pi_basel_synthesis :
   (* ζ₂ partial sums *)
   zeta2_partial 1 == 1 /\
   zeta2_partial 5 == 5269#3600 /\
-  (* √ convergence *)
+  (* √6: the second Newton step *)
   sqrt_newton 6 2 2 == 49#20 /\
   (* π² process *)
   pi_sq_process 1 == 6 /\

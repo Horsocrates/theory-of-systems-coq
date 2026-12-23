@@ -1,5 +1,5 @@
 (** * ErrorComposition.v — Error propagation through compression pipeline
-    Elements: spectral_error, quant_error, total_error
+    Elements: spectral_err, quant_error, compress_pipeline
     Roles:    triangle inequality composes stage errors
     Rules:    |f - f'| ≤ |f - f_trunc| + |f_trunc - f'|
     STATUS:   11 Qed, 0 Admitted, 0 new axioms

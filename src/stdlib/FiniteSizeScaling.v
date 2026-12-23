@@ -46,7 +46,7 @@ Qed.
 (** Fisher-Barber (1972): β_c(W) - β_c(∞) = A·W^{-1/ν}
     For Ising: ν = 1 (exact, from Onsager/CFT)
     So: β_c(W) - β_c(∞) ~ A/W
-    Prediction: β_c(W=3) deviation ≈ (2/3)·β_c(W=2) deviation *)
+    The number below is 2/3 of the W=2 deviation; the case W=3 is not computed here *)
 
 Definition predicted_delta_w3 : Q := (beta_c_exact - beta_c_w2) * (2#3).
 
@@ -62,7 +62,7 @@ Definition beta_c_process (W : nat) : Q :=
   | _ => beta_c_exact  (* W≥3: use exact as placeholder *)
   end.
 
-(** Process converges: each step closer to β_c *)
+(** At W = 2 the deviation is below 1/100; for W >= 3 the value is a placeholder *)
 Lemma beta_c_w2_near_exact :
   beta_c_exact - beta_c_process 2 < 1#100.
 Proof. simpl. exact beta_c_w2_close. Qed.

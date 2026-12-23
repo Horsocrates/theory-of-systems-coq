@@ -43,7 +43,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma trap_cost_8 : zone_search_cost Trap 8 = 256.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Gradient is the best zone *)
+(** At n = 256 the Gradient cost is below the Plateau cost *)
 Lemma gradient_best :
   zone_search_cost Gradient 256 < zone_search_cost Plateau 256.
 Proof. vm_compute. lia. Qed.

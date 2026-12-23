@@ -1,6 +1,6 @@
 (** * FundamentalIntegral.v -- Slater-type integrals over Q
     Elements: qfact, qpow, slater_integral, factorial values
-    Roles:    Radial integrals for hydrogen-like atoms stay in Q
+    Roles:    Closed form of the radial integrals for hydrogen-like atoms, as numbers in Q
     Rules:    slater_integral n alpha = n!/alpha^(n+1), all computed exactly
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
@@ -26,7 +26,7 @@ Fixpoint qpow (base : Q) (n : nat) : Q :=
   | S k => base * qpow base k
   end.
 
-(** The fundamental Slater integral: int_0^inf r^n e^{-alpha r} dr = n! / alpha^{n+1} *)
+(** n! / alpha^{n+1}; that this is int_0^inf r^n e^{-alpha r} dr is not proved here *)
 Definition slater_integral (n : nat) (alpha : Q) : Q :=
   qfact n / qpow alpha (S n).
 
@@ -78,7 +78,7 @@ Proof.
   unfold Qeq. simpl. lia.
 Qed.
 
-(** qpow computes correctly *)
+(** Powers of 1 are equal to 1 *)
 Lemma qpow_1_n : forall n, qpow 1 n == 1.
 Proof.
   induction n as [|k IH].

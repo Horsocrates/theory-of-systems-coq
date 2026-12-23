@@ -61,7 +61,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma volume_n16 : ball_volume 16 = 137%nat.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Ball volume grows quadratically *)
+(** The volume at length 8 is below the volume at length 16 *)
 Lemma volume_grows : (ball_volume 8 < ball_volume 16)%nat.
 Proof. vm_compute. lia. Qed.
 

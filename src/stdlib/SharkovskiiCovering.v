@@ -1,5 +1,5 @@
-(** SharkovskiiCovering.v — Covering implies fixed point (concrete verification) *)
-(** E/R/R: Elements = PL map values; Roles = interval covering; Rules = fixed point existence *)
+(** SharkovskiiCovering.v — A piecewise linear map: fixed and periodic points by computation *)
+(** E/R/R: Elements = PL map values; Roles = points returning in 1 to 4 steps; Rules = evaluation *)
 From Stdlib Require Import QArith Qabs Lia ZArith.
 From Stdlib Require Import Lqa.
 Open Scope Q_scope.
@@ -43,8 +43,8 @@ Proof. unfold f_pl. vm_compute. reflexivity. Qed.
 Lemma f_pl_1 : f_pl 1 == 0.
 Proof. unfold f_pl. vm_compute. reflexivity. Qed.
 
-(** Image of [0,1] under f is [0,1]: f(0)=1/2, f(1/2)=1, f(1)=0 *)
-(** So [0,1] is f-invariant *)
+(** Three values of f: f(0)=1/2, f(1/2)=1, f(1)=0 *)
+(** That f maps [0,1] onto [0,1] is not proved here *)
 Lemma f_pl_invariant_check :
   f_pl 0 == 1#2 /\ f_pl (1#2) == 1 /\ f_pl 1 == 0.
 Proof.
@@ -64,8 +64,8 @@ Proof. unfold f2_pl, f_pl. vm_compute. reflexivity. Qed.
 Lemma f3_pl_half : f3_pl (1#2) == 1#2.
 Proof. unfold f3_pl, f2_pl, f_pl. vm_compute. reflexivity. Qed.
 
-(** Covering principle: f([0,1]) contains [0,1], so fixed point exists *)
-(** Concretely verified: f(2/3) = 2/3 *)
+(** Two boundary values and the fixed point 2/3: f(2/3) = 2/3 *)
+(** The covering principle itself (a fixed point from covering) is not proved here *)
 Theorem covering_implies_fp :
   f_pl 0 == 1#2 /\ f_pl 1 == 0 /\ f_pl (2#3) == 2#3.
 Proof.

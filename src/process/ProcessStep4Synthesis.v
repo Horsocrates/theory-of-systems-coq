@@ -48,7 +48,7 @@ Theorem theory_of_systems_physics_complete :
   (* STRUCTURE: P1-P4 complete — four_principles_complete (proxy for L1-L5) *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
 
-  (* STRUCTURE: P1-P4 — four_principles_complete *)
+  (* STRUCTURE: the same conjunct once more *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
 
   (* GAUGE THEORY: E/R/R -> gauge invariance — sm_anomaly_cancels *)
@@ -102,7 +102,7 @@ Theorem derivation_chain_step3 :
 Proof. exact sm_anomaly_cancels. Qed.
 
 Theorem derivation_chain_step4 :
-  (* Step 4: Full Derive — CP phases + anomaly *)
+  (* Step 4: one CP phase for three generations + anomaly cancellation *)
   (n_cp_phases 3 = 1)%nat /\
   is_anomaly_free sm_generation_chiral.
 Proof. split; [exact three_gen_one_phase | exact sm_anomaly_cancels]. Qed.
@@ -117,7 +117,7 @@ Theorem what_is_derived_final :
 Proof. split; [exact sm_anomaly_cancels | exact three_gen_one_phase]. Qed.
 
 Theorem what_is_not_derived_final :
-  (* NOT derived: but adjunction defect is zero for empty geom *)
+  (* Repeats derivation_chain_step2; it lists nothing underived *)
   forall n, adj_defect_unit (empty_geom n) == 0.
 Proof. exact defect_unit_empty. Qed.
 
@@ -135,7 +135,7 @@ Proof. intros. apply defect_unit_empty. Qed.
 (* ================================================================== *)
 
 Theorem final_statistics :
-  (* Statistics concrete: mass gap > 0 *)
+  (* The fraction 289/384 is positive; no statistics is stated *)
   0 < 289 # 384.
 Proof. lra. Qed.
 

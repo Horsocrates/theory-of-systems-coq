@@ -25,7 +25,7 @@ From ToS Require Import process.ProcessPauliExclusion.
 (*  Part I: Exchange Sign (~8 Qed)                                    *)
 (* ================================================================== *)
 
-(** Exchange sign: +1 for bosons, -1 for fermions *)
+(** Symmetric part minus antisymmetric part: a fraction, not a sign +1 or -1 *)
 Definition exchange_sign (sys : ERRSystem) (i j : nat) : Q :=
   rule_symmetric sys i j - rule_antisymmetric sys i j.
 
@@ -76,7 +76,7 @@ Lemma pauli_from_antisymmetry : forall sys i,
   err_rule sys i i == 0.
 Proof. intros. apply pauli_exclusion; assumption. Qed.
 
-(** Bosonic: no Pauli constraint *)
+(** Bosonic case: the statement has the form x == x, true for every rule *)
 Lemma no_pauli_for_bosons : forall sys i,
   is_bosonic sys -> (i < err_nsites sys)%nat ->
   err_rule sys i i == err_rule sys i i.
@@ -95,7 +95,7 @@ Proof.
   lra.
 Qed.
 
-(** Self-exchange for bosons: twice the symmetric part *)
+(** Self-exchange for bosons: equal to the rule itself *)
 Lemma self_exchange_bosonic : forall sys i,
   is_bosonic sys -> (i < err_nsites sys)%nat ->
   exchange_sign sys i i == err_rule sys i i.
@@ -113,11 +113,11 @@ Proof. intros. apply pauli_abs; assumption. Qed.
 (*  Part III: Partition Function (~9 Qed)                             *)
 (* ================================================================== *)
 
-(** Partition function contribution: Σ exp(-β·E)
-    For bosons: all states contribute (unlimited occupation)
-    For fermions: only states with ≤1 particle per site *)
+(** Two short sums in the place of partition functions; no energy enters.
+    For bosons: the first terms of the geometric series in x
+    For fermions: 1 + x, at most one particle per site *)
 
-(** Bosonic partition: geometric series 1/(1-x) ≈ 1 + x + x² *)
+(** Bosonic partition: at most the three terms 1 + x + x² *)
 Definition bosonic_partition (x : Q) (n_terms : nat) : Q :=
   match n_terms with
   | 0%nat => 0
@@ -142,7 +142,7 @@ Lemma fermion_boson_2 : forall x,
   fermionic_partition x == bosonic_partition x 2.
 Proof. intros. unfold fermionic_partition, bosonic_partition. ring. Qed.
 
-(** Bosonic has more states at 3 terms *)
+(** The bosonic sum of 3 terms is greater than the fermionic sum *)
 Lemma bosonic_more_states : forall x,
   0 < x ->
   fermionic_partition x < bosonic_partition x 3.
@@ -181,7 +181,7 @@ Theorem spin_statistics_connection :
   (* Pauli exclusion for fermions *)
   (forall sys i, is_fermionic sys -> (i < err_nsites sys)%nat ->
     err_rule sys i i == 0) /\
-  (* Bosonic partition > fermionic partition (more states) *)
+  (* Bosonic sum of 3 terms > fermionic sum *)
   (forall x, 0 < x -> fermionic_partition x < bosonic_partition x 3).
 Proof.
   split; [|split].

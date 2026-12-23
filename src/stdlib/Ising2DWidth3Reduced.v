@@ -39,8 +39,8 @@ Definition row_energy (s : nat) : Z :=
 (** Column coupling: number of aligned spins between rows s and s'
     (σ₁σ₁' + σ₂σ₂' + σ₃σ₃') *)
 
-(** For the BLOCK approach, we don't need the full 8×8 matrix.
-    We compute block entries directly from exp sums. *)
+(** Only three sums of exponentials (a, b, c) are computed; the full 8×8 matrix is not built,
+    and row_energy does not enter these sums. *)
 
 (** Block even-even: basis {|0⟩+|7⟩, |2⟩+|5⟩}
     a = T(0,0)+T(0,7): coupling between +++ and {+++, ---}
@@ -105,7 +105,7 @@ Proof.
   reflexivity.
 Qed.
 
-(** a - b ≠ 0 → eigenvalue gap exists *)
+(** a and b differ at β=1/2, M=3 *)
 Lemma a_neq_b :
   ~ (block_ee_a (1#2) 3 == block_ee_b (1#2) 3).
 Proof.
@@ -145,7 +145,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  β=0 CHECK: all couplings equal → no gap                           *)
+(*  β=0 CHECK: a = b = c = 2                                          *)
 (* ================================================================== *)
 
 Lemma block_ee_a_zero : block_ee_a 0 3 == 2.

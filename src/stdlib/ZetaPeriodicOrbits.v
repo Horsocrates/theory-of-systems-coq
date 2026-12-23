@@ -129,7 +129,7 @@ Qed.
 (*  ORBIT GROWTH: golden vs full                                       *)
 (* ================================================================== *)
 
-(** Full shift orbits grow faster than golden *)
+(** At n = 3 the trace for the full shift is greater than for golden *)
 Lemma full_more_orbits_3 :
   orbit_count golden_sft 3 < orbit_count full_sft 3.
 Proof.
@@ -137,7 +137,7 @@ Proof.
   unfold Qlt. simpl. lia.
 Qed.
 
-(** Orbit counts are always positive for golden (Lucas ≥ 1) *)
+(** The trace for golden at n = 1 is positive *)
 Lemma golden_orbit_positive_1 : 0 < orbit_count golden_sft 1.
 Proof. rewrite golden_orbit_1. unfold Qlt. simpl. lia. Qed.
 

@@ -2,7 +2,7 @@
     Elements: Padé [2,2] approximant, STO-1s, STO-2s basis functions, lattice sites
     Roles:    Provide rational wavefunction basis for quantum chemistry on finite lattice
     Rules:    φ_1s(i) = pade22(ζ·(i+1)/M); φ_2s(i) = (i+1)/M · φ_1s(i);
-              pade22(x) = (12-6x+x²)/(12+6x+x²) ≈ exp(-x)
+              pade22(x) = (12-6x+x²)/(12+6x+x²); closeness to exp(-x) is not proved here
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -66,7 +66,7 @@ Lemma sto_1s_val_2 : sto_1s 1 3 (S (S O)) == 7 # 19.
 Proof. unfold sto_1s, pade22_local. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  POSITIVITY: pade22(x) > 0 for 0 <= x <= 1                        *)
+(*  POSITIVITY: numerator for 0 <= x <= 1, denominator for 0 <= x    *)
 (*  Numerator 12 - 6x + x² = (x-3)² + 3 > 0 always                  *)
 (*  Denominator 12 + 6x + x² = (x+3)² + 3 > 0 always                *)
 (* ================================================================== *)
@@ -98,7 +98,7 @@ Lemma sto_2s_val_2 : sto_2s 1 3 (S (S O)) == 7 # 19.
 Proof. unfold sto_2s, sto_1s, pade22_local. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  DECAY: sto_1s decreases along lattice (monotone decay)            *)
+(*  DECAY: sto_1s at three sites, ζ = 1, M = 3                        *)
 (* ================================================================== *)
 
 Lemma sto_1s_decay_01 : sto_1s 1 3 (S O) < sto_1s 1 3 O.
@@ -108,7 +108,7 @@ Lemma sto_1s_decay_12 : sto_1s 1 3 (S (S O)) < sto_1s 1 3 (S O).
 Proof. unfold sto_1s, pade22_local. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  NORMALIZATION: sum of sto_1s values is strictly positive           *)
+(*  SUM: three values of sto_1s add up to a positive number            *)
 (* ================================================================== *)
 
 Definition sto_1s_sum3 : Q :=

@@ -1,7 +1,7 @@
-(** * GreenSpectral.v -- Spectral decomposition of Green's functions
-    Elements: char_p, char_q, golden_char, mode_ratio
-    Roles:    Characteristic polynomial encodes eigenvalues; recurrence from trace/det
-    Rules:    G(K+2) = trace*G(K+1) - det*G(K) is Cayley-Hamilton for 2x2
+(** * GreenSpectral.v -- Trace, determinant and recurrence of Green's functions
+    Elements: char_p (trace), char_q (determinant), golden_char
+    Roles:    trace and determinant of a 2x2 matrix enter the recurrence for its powers
+    Rules:    G(K+2) = trace*G(K+1) - det*G(K), checked at single K for two matrices
     Status:   Stdlib
     STATUS: 18 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -84,7 +84,7 @@ Lemma cayley_hamilton_golden_2 :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  FULL SHIFT: trace=2, det=0 → G(K+2) = 2*G(K+1)                    *)
+(*  FULL SHIFT: trace=2, det=0; G(K+2) = 2*G(K+1) at K = 1 and 2      *)
 (* ================================================================== *)
 
 Lemma full_char_p : char_p full_mat2 == 2.

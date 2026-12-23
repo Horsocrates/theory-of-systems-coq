@@ -110,7 +110,7 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 Theorem oscillator_traces_synthesis :
-  (* tr(X^2) = K(K-1) verified for K=2..6 *)
+  (* osc_tr_2 K = K(K-1): values at K = 2, 3, 5, 10 *)
   osc_tr_2 2 == 2 /\
   osc_tr_2 3 == 6 /\
   osc_tr_2 5 == 20 /\
@@ -118,7 +118,7 @@ Theorem oscillator_traces_synthesis :
   (* tr(X^4) concrete values *)
   osc_tr_4 3 == 18 /\
   osc_tr_4 5 == 140 /\
-  (* Ratio = 1/2 for small K *)
+  (* Ratio = 1/2 at K = 2 *)
   trace_ratio 2 == 1#2.
 Proof.
   repeat split; vm_compute; reflexivity.

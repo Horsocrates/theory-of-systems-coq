@@ -55,7 +55,7 @@ Lemma total_bound_value : total_bound_16 == 7983#1000.
 Proof. unfold total_bound_16, bit_comm_max. lra. Qed.
 
 (* ================================================================== *)
-(*  Part IV: Cancellation Analysis                                     *)
+(*  Part IV: Bit 0 against the Total                                   *)
 (* ================================================================== *)
 
 Lemma cancellation : bit_comm_max 4 0 < total_bound_16.

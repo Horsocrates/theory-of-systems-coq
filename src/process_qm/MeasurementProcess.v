@@ -30,12 +30,12 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma post_meas_normalized : is_normalized (post_measurement 4 0).
 Proof. unfold is_normalized, norm_sq. vm_compute. reflexivity. Qed.
 
-(** Post-measurement: probability 1 for measured mode *)
+(** Post-measurement, N = 4 and k = 2: probability 1 at place 2 *)
 Lemma post_meas_certain :
   measurement_probability (post_measurement 4 2) 2 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Post-measurement: probability 0 for other modes *)
+(** Post-measurement, N = 4 and k = 2: probability 0 at place 0 *)
 Lemma post_meas_zero_other :
   measurement_probability (post_measurement 4 2) 0 == 0.
 Proof. vm_compute. reflexivity. Qed.
@@ -73,7 +73,7 @@ Proof. unfold min_uncertainty. vm_compute. reflexivity. Qed.
 Lemma uncertainty_N8 : min_uncertainty 8 == 1 # 16.
 Proof. unfold min_uncertainty. vm_compute. reflexivity. Qed.
 
-(** Finer grid → smaller uncertainty *)
+(** One comparison: 1/16 at N = 8 is below 1/8 at N = 4 *)
 Lemma finer_less_uncertainty :
   min_uncertainty 8 < min_uncertainty 4.
 Proof. vm_compute. reflexivity. Qed.
@@ -88,7 +88,7 @@ Theorem measurement_synthesis :
   measurement_probability (post_measurement 4 2) 0 == 0 /\
   (* Orthogonal modes give ip = 0 *)
   inner_product ground_state mode1_state == 0 /\
-  (* Uncertainty decreases with N *)
+  (* One comparison: N = 8 and N = 4 *)
   min_uncertainty 8 < min_uncertainty 4.
 Proof.
   split; [exact post_meas_certain |

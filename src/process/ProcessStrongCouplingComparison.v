@@ -48,10 +48,10 @@ Qed.
 
 (** Our sigma_phys(M=1, order 1) = 11/20 = 0.55 *)
 (** Strong coupling sigma_sc = 3/4 = 0.75 *)
-(** Exact ~ 0.807 *)
+(** Exact ~ 0.807 (numerical value, not a theorem) *)
 (** Both are BELOW exact. *)
 (** sigma_sc is CLOSER at order 1... *)
-(** But our FULL sum = ln(20/9) ~ 0.799 is closer to 0.807 than 0.750 *)
+(** The FULL sum ln(20/9) ~ 0.799 is a numerical value; not compared here *)
 
 Lemma sc_exceeds_phys_order1_beta1 :
   sigma_phys 1 1 1 < sigma_sc 1.
@@ -60,7 +60,7 @@ Proof.
 Qed.
 
 (** At M=2: sigma_phys(M=2, order 1) = 269/486 ~ 0.553 *)
-(** Still below SC at order 1, but full sum ~ 0.807 is much better *)
+(** Still below SC at order 1 (full sum ~ 0.807: numerical value, not a theorem) *)
 Lemma sc_exceeds_phys_M2_order1 :
   sigma_phys 1 2 1 < sigma_sc 1.
 Proof.
@@ -82,7 +82,7 @@ Qed.
 
 (** sigma_sc(beta=2) = 3/8 = 0.375 *)
 (** sigma_phys(beta=2, M=2) order 1 = 8/27 ~ 0.296 *)
-(** Exact ~ 0.360 *)
+(** Exact ~ 0.360 (numerical value, not a theorem) *)
 
 Lemma sc_exceeds_phys_beta2 :
   sigma_phys 2 2 1 < sigma_sc 2.
@@ -122,10 +122,10 @@ Qed.
 Theorem phase_A3_complete :
   (* Strong coupling: sigma_sc = 3/4 at beta=1 *)
   sigma_sc 1 == 3 # 4 /\
-  (* Our sigma converges: M=0 < M=1 < M=2 *)
+  (* Our sigma grows: M=0 < M=1 < M=2 *)
   sigma_phys 1 0 1 < sigma_phys 1 1 1 /\
   sigma_phys 1 1 1 < sigma_phys 1 2 1 /\
-  (* SC is fixed, ours improves *)
+  (* At M=1, order 1, our value is below SC *)
   sigma_phys 1 1 1 < sigma_sc 1.
 Proof.
   split; [| split; [| split]].

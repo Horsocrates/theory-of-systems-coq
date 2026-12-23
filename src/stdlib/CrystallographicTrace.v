@@ -1,19 +1,19 @@
 (** * CrystallographicTrace.v — the integer-trace (lattice) form of the crystallographic
-      restriction.  A finite-order integer rotation M (Mⁿ=I, det 1) has trace t with
-      |t| ≤ 2, hence t ∈ {−2,−1,0,1,2} and order n ∈ {1,2,3,4,6}.  Pure ℤ, no matrices:
-      the trace-of-powers sequence aₖ = tr(Mᵏ) satisfies aₖ₊₂ = t·aₖ₊₁ − aₖ (Cayley–
-      Hamilton, det 1), with a₀=2, a₁=t; Mⁿ=I forces aₙ = tr(I) = 2.  For |t| ≥ 3 the
-      sequence grows without bound and NEVER returns to 2 — no finite order.  This is the
-      general n behind LatticePolygons.v (n≥7 barred by the trace), complementing the
+      restriction.  The file studies the integer sequence aₖ₊₂ = t·aₖ₊₁ − aₖ with a₀=2, a₁=t.
+      Pure ℤ, no matrices: that aₖ = tr(Mᵏ) for an integer 2×2 matrix M with det 1, and
+      that a finite order of M is then one of {1,2,3,4,6}, is proved in CrystallographicOrders.v
+      (tr_pow_cheb, sl2z_order_trace).  Here: for |t| ≥ 3 the sequence NEVER returns to 2
+      (cheb_ne2), and for t ∈ {−2,−1,0,1,2} it takes the value 2 at k = 2,3,4,6,1
+      (cheb_realizable).  This is the trace side of LatticePolygons.v, complementing the
       SO(3,ℚ)/Niven form in CrystallographicRestriction.v.
 
-    Elements: the integer trace sequence cheb t k; the five returning traces {−2,−1,0,1,2}
-              at orders {1,2,3,4,6}; the unbounded growth for |t|≥3 (L1 + P4)
-    Roles:    Element side = the FINITE set of allowed traces that return to 2 (realizable
-              lattice rotations); role-limit/forbidden = |t|≥3 where the trace grows and
-              never returns (no finite order — a non-terminating growth); the integer trace
-              t = 2cos(2π/n) IS the crystallographic constraint
-    Rules:    Cayley–Hamilton M²=tM−I ⟹ aₖ₊₂=t·aₖ₊₁−aₖ; Mⁿ=I ⟹ aₙ=tr(I)=2; the growth law
+    Elements: the integer trace sequence cheb t k; the five traces {−2,−1,0,1,2}, for which
+              it takes the value 2 at k = 2,3,4,6,1; the growth for t ≥ 3 (L1 + P4)
+    Roles:    Element side = the FINITE set of traces for which the sequence returns to 2;
+              role-limit/forbidden = |t|≥3, where it never returns to 2 (a non-terminating
+              growth of the absolute value); matrices and their orders stay outside the
+              file, see CrystallographicOrders.v
+    Rules:    the recurrence aₖ₊₂ = t·aₖ₊₁ − aₖ with a₀=2, a₁=t; the growth law for t ≥ 3
 
     THE DEEP POINT — a lattice rotation is finite-actual ⟺ its trace returns to 2 ⟺ |t|≤2.
     The trace of the k-th power, aₖ = tr(Mᵏ), follows the Chebyshev-like recurrence
@@ -159,11 +159,11 @@ Proof. intros k Hk. apply (cheb_ne2 3); [ left; lia | exact Hk ]. Qed.
 (*  Synthesis                                                             *)
 (* ===================================================================== *)
 
-(** The lattice crystallographic restriction in trace form:
-      (a) FORBIDDEN — |trace| ≥ 3 ⟹ the trace never returns to 2 (no finite order);
-      (b) ALLOWED — the five traces {2,−2,−1,0,1} return to 2 at orders {1,2,3,4,6};
-      (c) the trace-of-powers recurrence (Cayley–Hamilton, det 1).
-    Hence a finite-order integer rotation has trace ∈ {−2,−1,0,1,2}, order ∈ {1,2,3,4,6}. *)
+(** The crystallographic restriction on the trace sequence:
+      (a) FORBIDDEN — |t| ≥ 3 ⟹ the sequence never returns to 2;
+      (b) ALLOWED — for the traces {2,−2,−1,0,1} it takes the value 2 at k = 1,2,3,4,6;
+      (c) the recurrence that the traces of powers obey (Cayley–Hamilton, det 1).
+    The step to matrices and to their orders {1,2,3,4,6} is in CrystallographicOrders.v. *)
 Theorem crystallographic_trace_synthesis :
   (forall t, (3 <= t \/ t <= -3) -> forall k, (1 <= k)%nat -> cheb t k <> 2)
   /\ (cheb 2 1 = 2 /\ cheb (-2) 2 = 2 /\ cheb (-1) 3 = 2 /\ cheb 0 4 = 2 /\ cheb 1 6 = 2)

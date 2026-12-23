@@ -103,9 +103,9 @@ Proof.
           exact xi_grows]]]]].
 Qed.
 
-(** Accuracy assessment *)
+(** The two Bessel ratios once more; accuracy is not stated *)
 Theorem step11_accuracy :
-  (* Accuracy: Bessel ratios at two beta values *)
+  (* Bessel ratios at two beta values *)
   I1_partial 1 1 / I0_partial 1 1 == 9 # 20 /\
   I1_partial 2 2 / I0_partial 2 2 == 19 # 27.
 Proof.
@@ -123,9 +123,9 @@ Proof.
   split; [exact sigma_phys_b2_M2_order1 | exact xi_grows]].
 Qed.
 
-(** Comparison with literature *)
+(** Two correlation lengths and the position of 3/13 *)
 Theorem step11_comparison :
-  (* Comparison: xi values AND Weinberg crosses *)
+  (* No value from the literature enters the statement *)
   corr_length 1 1 1 == 20 # 11 /\
   corr_length 2 2 1 == 27 # 8 /\
   3 # 13 < sin2_at_step 2%nat /\
@@ -140,20 +140,20 @@ Qed.
 (*  Part III: Step 11 Complete (~4 lemmas)                            *)
 (* ================================================================== *)
 
-(** Step 11 phases *)
+(** Same statement as confinement_2d_beta1 *)
 Theorem step11_phases :
-  (* Phases 49-53: 2D confinement at beta=1 *)
+  (* The 2D tension is positive at beta=1 *)
   0 < sigma_2d 1 1.
 Proof. exact sigma_2d_positive_1. Qed.
 
-(** Step 11 Qed count *)
+(** One correlation length is positive *)
 Theorem step11_qed_count :
   (* Step 11: xi is positive at beta=1 *)
   0 < corr_length 1 1 1.
 Proof. exact xi_positive_beta1. Qed.
 
 Theorem step11_complete :
-  (* Step 11 complete: all key numbers computed *)
+  (* One ratio and two positive numbers *)
   (I1_partial 1 1 / I0_partial 1 1 == 9 # 20) /\
   (0 < sigma_2d 1 1) /\
   (0 < corr_length 1 1 1).
