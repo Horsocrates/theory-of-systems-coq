@@ -13,7 +13,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Topic.** divisors as a list, tau/sigma/phi defined from it, the divisors spec, concrete values (tau 12=6, sigma 12=28, phi 12=4) and multiplicativity examples on coprime arguments.
 - **Role.** Number-theory foundation (divisor functions). Self-contained (nat). Feeds MobiusDirichlet, book Part XIII.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith List
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia; ToS: stdlib.Primes; ToS: stdlib.GCD; ToS: numbertheory.PrimeFactorization
 - **E/R/R.** _Elements:_ натуральные n; список делителей divisors n. _Roles:_ tau/sigma/phi как роли-меры числа (счёт/сумма делителей, тотиент). _Rules:_ divisors через перебор; tau=length, sigma=sum, phi=счёт взаимно простых. _P4:_ арифметические функции вычислимы конечным перебором (Element, vm_compute); мультипликативность проверена на конкретных coprime парах.
 - **Classical counterpart.** The arithmetic functions tau (divisor count), sigma (divisor sum), phi (Euler totient) and their multiplicativity are classical; NEW: nothing — a clean computational nat formalization with vm_compute examples, 0 axioms.
 - **Tags.** arithmetic-functions, totient, divisors, computational, exposition
@@ -48,7 +48,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Topic.** Modular inverse existence for coprime moduli, CRT existence and uniqueness mod m*n, the CRT pairing bijection, and phi(m*n)=phi(m)*phi(n) for coprime m,n; concrete examples.
 - **Role.** Number theory (CRT). Self-contained (nat). Supplies phi multiplicativity to ArithmeticFunctions.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith List Permutation
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation; ToS: stdlib.Primes; ToS: stdlib.GCD; ToS: numbertheory.PrimeFactorization; ToS: numbertheory.ArithmeticFunctions; ToS: numbertheory.EulerFermat; ToS: numbertheory.EulerTheorem
 - **E/R/R.** _Elements:_ вычеты по m, n, m·n; пары вычетов. _Roles:_ CRT-биекция между Z/mn и Z/m × Z/n; обратимость как роль. _Rules:_ coprime ⟹ существует обратный; CRT существование+единственность; phi мультипликативна. _P4:_ CRT конструктивен (Element, вычислимый обратный); мультипликативность phi — счёт биекции.
 - **Classical counterpart.** The Chinese Remainder Theorem (existence + uniqueness) and multiplicativity of Euler's totient are classical; NEW: nothing — a constructive nat formalization (modular inverse, CRT bijection => phi multiplicative), 0 axioms.
 - **Tags.** CRT, totient, modular-inverse, constructive, methods
@@ -83,9 +83,9 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 **Euclid's infinitude of primes**
 
 - **Topic.** A prime divides n! for primes up to n; hence there is a prime above any N (via factorial+1), and no finite list contains all primes; example: a prime above 100.
-- **Role.** Number theory (Euclid). Self-contained (nat, uses is_prime/divides/fact).
+- **Role.** Number theory (Euclid). Self-contained (nat, uses is_prime/divides/fact). Imports note (hand-written, moved from the imports field 2026-12-23): stdlib primes (is_prime, fact).
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith List; stdlib primes (is_prime, fact)
+- **Imports.** Stdlib: List, PeanoNat, Lia, Arith, ArithRing, Factorial; ToS: stdlib.Primes; ToS: numbertheory.PrimeFactorization
 - **E/R/R.** _Elements:_ простые числа; факториал fact n; конечные списки простых. _Roles:_ бесконечность простых как ПРАВИЛО (нет конечного списка-всех). _Rules:_ p\|fact n для p≤n; простое выше N через fact+1; нет конечного списка всех простых. _P4:_ бесконечность простых = role-limit-правило (всегда есть больший), каждый конкретный больший простой актуален (Element).
 - **Classical counterpart.** Euclid's theorem (infinitely many primes) is classical (c. 300 BC); NEW: nothing — a clean nat formalization (a prime above N via N!+1, primes not contained in any finite list), 0 axioms.
 - **Tags.** euclid, primes, infinitude, no-maximum, exposition
@@ -117,7 +117,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Topic.** The product of residues a*x over x=1..p-1 is a permutation of 1..p-1 (cancellation by coprimality), giving a^(p-1) = 1 mod p; corollary a^p = a; concrete examples (3^6 mod 7, etc.).
 - **Role.** Number theory (Fermat, full proof). Self-contained (nat, Permutation).
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith List Permutation; stdlib primes
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation; ToS: stdlib.Primes; ToS: numbertheory.PrimeFactorization
 - **E/R/R.** _Elements:_ вычеты 1..p-1; произведения a·x mod p. _Roles:_ умножение на a = перестановка вычетов (роль-биекция); Ферма как её следствие. _Rules:_ a·x mod p — перестановка ⟹ произведение инвариантно ⟹ a^(p−1)=1. _P4:_ Ферма доказана конечным перестановочным аргументом (Element, vm_compute примеры).
 - **Classical counterpart.** Fermat's little theorem (a^(p-1) = 1 mod p) is classical; NEW: nothing — a full nat proof via the permuted-residues product argument, 0 axioms, plus computational examples.
 - **Tags.** fermat, primes, permutation-argument, methods
@@ -152,7 +152,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Topic.** The units mod n (coprime residues) as a list, phi = length of units, units closed under multiplication-cancellation, and Euler's theorem a^phi(n)=1 mod n for coprime a; examples (2^phi(9) mod 9, etc.).
 - **Role.** Number theory (Euler, generalizing Fermat). Self-contained (nat).
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith List Permutation
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation; ToS: stdlib.Primes; ToS: stdlib.GCD; ToS: numbertheory.PrimeFactorization; ToS: numbertheory.ArithmeticFunctions; ToS: numbertheory.EulerFermat
 - **E/R/R.** _Elements:_ единицы mod n (взаимно простые вычеты); их список units n. _Roles:_ группа единиц как роль; умножение на a — перестановка единиц. _Rules:_ phi = \|units\|; умножение на coprime a переставляет единицы ⟹ a^phi=1. _P4:_ Эйлер доказан через конечную группу единиц (Element); обобщает Ферма с простого на любое n.
 - **Classical counterpart.** Euler's theorem (a^phi(n) = 1 mod n for coprime a,n) generalizing Fermat is classical; NEW: nothing — a nat proof via the group of units, 0 axioms, with examples.
 - **Tags.** euler, units, totient, methods
@@ -185,12 +185,12 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Topic.** Dirichlet convolution dconv, its commutativity (via divisor-complement pairing), the Mobius function mu from squarefree factorization, the unit/epsilon/id/phi arithmetic functions, Mobius inversion and Gauss totient sum as examples.
 - **Role.** Number theory (Mobius/Dirichlet). Self-contained (nat/Z). Builds on factorization.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith ZArith List Permutation
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, ZArith, Permutation; ToS: stdlib.Primes; ToS: numbertheory.ArithmeticFunctions
 - **E/R/R.** _Elements:_ арифметические функции nat→Z; делители и их дополнения. _Roles:_ свёртка Дирихле как роль-произведение функций; mu как знак по squarefree. _Rules:_ dconv f g n = sum по делителям; коммутативна через парность делителей; mu по факторизации. _P4:_ свёртка и mu вычислимы конечным перебором делителей (Element, vm_compute).
 - **Classical counterpart.** The Mobius function, Dirichlet convolution, Mobius inversion and the totient/divisor identities are classical; NEW: nothing — a computational nat/Z formalization (Dirichlet convolution commutative, divisor pairing, mu via squarefree factorization), 0 axioms.
 - **Tags.** mobius, dirichlet-convolution, totient, computational, methods
 
-**Lemmas (9):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
@@ -201,6 +201,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 | `factorize_aux/factorize/no_dup_bool/mu` | Fixpoint/Definition | факторизация и функция Мёбиуса |
 | `arith_one/eps/id/phi_Z` | Definition | функции 1, eps, id, phi как nat→Z |
 | `factorize_12/30/mu_1/2/6/30/4/12` | Example | конкретные факторизации и значения mu |
+| `mu_2` | Example |  |
 | `mobius_sum_identity/gauss_totient_sum/mobius_inversion_phi` | Example | ★ тождества Мёбиуса и Гаусса |
 | `mobius_id_comm/gauss_comm/dconv_one_r/dconv_mu_one_12` | Theorem/Lemma/Example | коммутативность сверток, свертка с 1 |
 
@@ -221,7 +222,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Topic.** pi(x) = length of the sieve up to x, concrete computed values (pi 10=4, pi 100=25, pi 1000=168), the sieve membership spec, monotonicity, and pi(x)>=1 for x>=2.
 - **Role.** Number theory (prime counting, computational). Self-contained (nat, uses sieve).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith List; stdlib sieve
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia; ToS: stdlib.Primes
 - **E/R/R.** _Elements:_ решето sieve x; простые ≤ x. _Roles:_ pi(x) как роль-счётчик простых до x. _Rules:_ pi = длина решета; монотонность по x. _P4:_ pi(x) вычислима решетом для конкретных x (Element, vm_compute: pi 1000=168); асимптотика (ТРПЧ) — role-limit, не здесь.
 - **Classical counterpart.** The prime-counting function pi(x) and concrete values (pi(1000)=168) are classical; NEW: nothing — a computational sieve-based pi with verified values and monotonicity, 0 axioms.
 - **Tags.** prime-counting, sieve, computational, exposition
@@ -254,7 +255,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Topic.** prod_list, Euclid's lemma (p|ab => p|a or p|b), existence of a prime factor and of a full factorization, and uniqueness of the prime factorization up to permutation; the FTA and a concrete example.
 - **Role.** Number theory (FTA, full proof). Self-contained (nat). Foundational for the cluster.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith List Permutation
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation, Wf_nat; ToS: stdlib.Primes; ToS: stdlib.GCD
 - **E/R/R.** _Elements:_ натуральные n; списки простых множителей. _Roles:_ разложение на простые как роль-представление; единственность = роль-каноничность. _Rules:_ лемма Евклида p\|ab⟹p\|a∨p\|b; существование разложения; единственность до перестановки. _P4:_ разложение существует и единственно (Element, конструктивно); каждое разложение — конечные данные.
 - **Classical counterpart.** The Fundamental Theorem of Arithmetic (existence + uniqueness of prime factorization) and Euclid's lemma are classical; NEW: nothing — a full constructive nat proof (factor existence, Euclid's lemma, uniqueness up to permutation), 0 axioms.
 - **Tags.** FTA, factorization, euclid-lemma, primes, methods
@@ -291,18 +292,19 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Topic.** Prime-power detection, Lambda in exponent form (the prime if n is a prime power), the multiplicative mangoldt_prod = n identity (log-free), psi in exponent form, and verified values.
 - **Role.** Number theory (von Mangoldt/Chebyshev, log-free). Self-contained (nat). Bridges toward the zeta/PNT material.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith List
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia; ToS: stdlib.Primes; ToS: numbertheory.ArithmeticFunctions
 - **E/R/R.** _Elements:_ натуральные n; степени простых; экспонент-форма Lambda. _Roles:_ Lambda как роль «n=степень простого ⟹ это простое»; psi как сумматорная роль. _Rules:_ is_prime_power_bool; mangoldt_prod = произведение = n (лог-свободно); psi_exp. _P4:_ Lambda/psi в ЭКСПОНЕНТ-форме избегают вещественного log (Element, vm_compute); связь с дзета/ТРПЧ — role-limit.
 - **Classical counterpart.** The von Mangoldt function Lambda, the Chebyshev psi function and the identity prod_{d\|n} = n (log form sum_{d\|n} Lambda = log n) are classical; NEW: nothing — an exponent-form nat formalization avoiding logs, with verified values, 0 axioms.
 - **Tags.** von-mangoldt, chebyshev-psi, log-free, prime-power, methods
 
-**Lemmas (5):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
 | `is_pow_aux/is_prime_power_bool` | Fixpoint/Definition | детектор степени простого |
 | `Lambda_exp/mangoldt_prod/psi_exp` | Definition | Lambda, мультипликативная форма, psi (экспоненты) |
 | `Lambda_1/2/3/4/8/9/6/12` | Example | ★ значения Lambda (степени простых vs составные) |
+| `Lambda_2` | Example |  |
 | `mangoldt_prod_12/8/mangoldt_identity_upto_20` | Example | ★ тождество произведения = n |
 | `psi_exp_1/4/10/psi_exp_grows` | Example | значения psi и рост |
 
@@ -633,7 +635,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Topic.** Completes the deferred gcd uniqueness/commutativity items from Bezout.v, constructs computable Bézout coefficients ext_gcd over Z, proves identity and general associativity of Dirichlet convolution dconv, establishes the divisor-product bijection on coprime arguments and equality of multiplicative functions from prime powers, proves mu_multiplicative, general mobius_sum_general, two-sided mobius_inversion_iff, and general gauss_totient_sum_general for all n >= 1.
 - **Role.** Completes the elementary and algebraic number-theory foundation of Part XIII (Chapter 13.1 & 13.7), upgrading MobiusDirichlet.v from finite examples (n <= 12) to universal theorems for all n >= 1 with 0 axioms.
 - **Counts.** Qed 51 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith, ZArith, Lia, List, Bool, Permutation; ToS: stdlib.Primes, numbertheory.PrimeFactorization, numbertheory.PrimesAsAlgorithm, numbertheory.FTA, numbertheory.Bezout, numbertheory.ArithmeticFunctions, numbertheory.ChineseRemainder, numbertheory.MobiusDirichlet, zeta.MobiusSpin
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ZArith, Permutation; ToS: stdlib.Primes; ToS: stdlib.GCD; ToS: numbertheory.PrimeFactorization; ToS: numbertheory.PrimesAsAlgorithm; ToS: numbertheory.ArithmeticFunctions; ToS: numbertheory.EulerFermat; ToS: numbertheory.EulerTheorem; ToS: numbertheory.ChineseRemainder; ToS: numbertheory.MobiusDirichlet; ToS: numbertheory.MangoldtIdentity; ToS: numbertheory.Bezout; ToS: zeta.MobiusSpin
 - **E/R/R.** _Elements:_ Натуральные числа n >= 1, конечные списки делителей divisors n, пары делителей dconv_pairs_L/R и вычислимые пары коэффициентов Безу (u, v) in Z * Z. _Roles:_ Единица кольца Дирихле arith_eps как нейтральная роль свёртки, функция Мёбиуса mu как мультипликативный инвертор суммирования по делителям и функция Эйлера phi_Z как вес взаимно простых классов. _Rules:_ Соотношение Безу u*a + v*b = gcd(a,b), ассоциативность свёртки Дирихле dconv_assoc, определение мультипликативной функции её значениями на степенях простых и двустороннее обращение Мёбиуса g = f * 1 <-> f = g * mu. _P4:_ Все тождества кольца Дирихле и обращение Мёбиуса работают на конечных перечислимых носителях divisors n без бесконечных рядов Дирихле и без аксиом (56/56 Closed).
 - **Classical counterpart.** Extended Euclidean algorithm (Bézout coefficients), commutative Dirichlet convolution ring (identity, associativity, preservation of multiplicativity), general Möbius identity sum_{d\|n} mu(d) = eps(n), Möbius inversion g = f * 1 <-> f = g * mu, and Gauss totient sum sum_{d\|n} phi(d) = n; formalized constructively over nat/Z with 0 axioms.
 - **Tags.** dirichlet-convolution, mobius-inversion, bezout, gauss-totient, multiplicative-functions, constructive
@@ -720,7 +722,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Topic.** Constructs computable p-adic valuation vp with full additivity vp_mul and local-to-global divisibility divides_from_vp, proves Legendre factorial formula legendre_vp_fact, derives (2n+1)*C(2n,n) | psi_exp(2n+1) and 4^n <= psi_exp(2n+1), proves Erdős primorial bound primorial x <= 4^x, establishes explicit log2 Chebyshev lower and upper bounds on pi(x), and proves Bertrand postulate for all n >= 1 (combining Erdős prime-power splitting at n >= 900 with Landau 12-prime chain below 900) yielding next_prime n <= 2n.
 - **Role.** Bridges elementary prime counting (Chapter 13.1) and exponentiated von Mangoldt function psi_exp (Chapter 13.6) with genuine quantitative non-asymptotic prime distribution theorems and sharpens next_prime from factorial N!+1 to linear 2N.
 - **Counts.** Qed 75 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith, Lia, List, Bool; ToS: stdlib.Primes, numbertheory.PrimeFactorization, numbertheory.EuclidInfinitude, numbertheory.PrimesAsAlgorithm, numbertheory.PrimeCounting, numbertheory.VonMangoldt, numbertheory.MangoldtIdentity, numbertheory.PsiExpLcm
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, Factorial; ToS: stdlib.Primes; ToS: numbertheory.PrimeFactorization; ToS: numbertheory.EuclidInfinitude; ToS: numbertheory.PrimeCounting; ToS: numbertheory.PrimesAsAlgorithm; ToS: numbertheory.VonMangoldt; ToS: numbertheory.MangoldtIdentity; ToS: numbertheory.PsiExpLcm
 - **E/R/R.** _Elements:_ Натуральные числа, вычислимые p-адические показатели vp p n, биномиальные коэффициенты binom (2n) n, праймориалы primorial x, значения psi_exp x и конечная цепочка простых Ландау landau_chain. _Roles:_ vp как локальный детектор кратности атома p; psi_exp x = НОК(1..x) как экспоненцированный чебышёвский вес; primorial x как произведение простых решета; pi(x) как роль-счётчик простых. _Rules:_ Формула Лежандра legendre_vp_fact, локально-глобальная делимость divides_from_vp, оценка праймориала primorial x <= 4^x, двусторонний коридор Чебышёва порядка x / log2 x для pi(x) и правило Бертрана next_prime n <= 2n. _P4:_ Асимптотический закон распределения простых здесь не постулируется через вещественный логарифм: на каждой конечной стадии x действуют явные целочисленные неравенства с Nat.log2 и Nat.sqrt и линейная граница поиска следующего простого <= 2n (81/81 Closed).
 - **Classical counterpart.** Legendre formula for v_p(n!), Chebyshev–Nair divisibility (2n+1)C(2n,n) \| lcm(1..2n+1), Erdős primorial bound prod_{p<=x} p <= 4^x, quantitative two-sided Chebyshev bounds c_1 x / log x <= pi(x) <= c_2 x / log x, and Erdős–Chebyshev proof of Bertrand postulate (n < p <= 2n); proved constructively over nat with 0 axioms.
 - **Tags.** chebyshev-bounds, bertrand-postulate, legendre-formula, primorial, psi-exp, prime-counting
@@ -838,15 +840,39 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 - **Tags.** Pell equation, Lagrange, square root, role-limit, granular floor
 - **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context.
 
-**Lemmas (9):**
+**Lemmas (33):**
 
 | name | kind | role |
 |---|---|---|
+| `product_below` | Lemma |  |
+| `product_above` | Lemma |  |
+| `sum_below` | Lemma |  |
+| `sum_above` | Lemma |  |
+| `two_places_one_value` | Lemma |  |
+| `low` | Definition |  |
+| `low_spec` | Lemma |  |
+| `low_unique` | Lemma |  |
+| `bin` | Definition |  |
+| `bin_range` | Lemma |  |
+| `mul_pos_one` | Lemma |  |
+| `close_pair_arith` | Lemma |  |
 | `a_close_pair` | Lemma | пара с малой щелью |
+| `good` | Definition |  |
+| `good_beyond_every_bound` | Lemma |  |
+| `a_growing_table` | Lemma |  |
+| `gap` | Definition |  |
+| `W` | Definition |  |
+| `code` | Definition |  |
+| `code_parts` | Lemma |  |
+| `code_range` | Lemma |  |
+| `base_digits` | Lemma |  |
+| `code_tells` | Lemma |  |
+| `divides_by_remainders` | Lemma |  |
 | `two_pairs_compose` | Lemma | ★ две пары дают решение |
 | `a_nontrivial_solution` | Theorem | ★ решение есть |
 | `solutions_beyond_every_bound` | Theorem | ★ решения за всякой границей |
 | `every_floor_is_beaten` | Theorem | ★ всякий пол побит |
+| `gap_over_Q` | Lemma |  |
 | `the_process_leaves_every_floor` | Theorem | то же в рациональных числах |
 | `the_process_ends_iff_the_equation_is_trivial` | Theorem | ★ корень рационален ⇔ решения только тривиальные |
 | `bounded_resolution_and_the_process` | Theorem | ★ КАПСТОУН: ограниченное разрешение и процесс |

@@ -6,9 +6,9 @@
     "classical_counterpart": "Equivalence of categories and its characterization (fully faithful + essentially surjective) are classical; NEW: nothing — a setoid-based constructive formalization (CatEquiv record, unit/counit natural isos, F essentially surjective).",
     "title": "Equivalence of categories: CatEquiv, fully-faithful + essentially-surjective",
     "topic": "The CatEquiv record (functors both ways with natural-iso unit/counit), components are isos, F and G essentially surjective, F preserves isos, and equivalence is symmetric.",
-    "role": "Constructive (setoid) category theory: equivalence. Builds on the setoid category core. ",
+    "role": "Constructive (setoid) category theory: equivalence. Builds on the setoid category core.  Imports note (hand-written, moved from the imports field 2026-12-23): ToS category core (Category/Functor/NaturalIso).",
     "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["ToS category core (Category/Functor/NaturalIso)"],
+    "imports": ["ToS: stdlib.Category", "ToS: stdlib.Functor", "ToS: category.FunctorCategory", "ToS: category.NaturalIsomorphism"],
     "err": {
       "elements": "категории C,D; функторы F,G; естественные изоморфизмы unit/counit.",
       "roles": "эквивалентность как роль-двусторонняя-обратимость; ess-surjective/full/faithful как роли функтора.",
@@ -45,7 +45,7 @@
     "topic": "Natural-transformation equality, the functor category FunctorCat C D as a Category, morphism-equality iff componentwise, identity/composition components, and componentwise iso characterization.",
     "role": "Constructive category theory: functor categories. Setoid-based.",
     "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["ToS category core"],
+    "imports": ["ToS: stdlib.Category", "ToS: stdlib.Functor"],
     "err": {
       "elements": "функторы C→D (объекты); естественные преобразования (морфизмы).",
       "roles": "[C,D] как категория функторов; компонентное равенство как роль.",
@@ -80,7 +80,7 @@
     "topic": "Natural transformations between the identity functor and its self-composition, the identity equivalence id_equiv as a CatEquiv, its unit components, and its essential surjectivity.",
     "role": "Constructive category theory: a base CatEquiv instance. Setoid-based.",
     "qed": 2, "admitted": 0, "axioms": 0,
-    "imports": ["ToS category core, EquivalenceOfCategories"],
+    "imports": ["ToS: stdlib.Category", "ToS: stdlib.Functor", "ToS: category.FunctorCategory", "ToS: category.NaturalIsomorphism", "ToS: category.EquivalenceOfCategories"],
     "err": {
       "elements": "тождественный функтор и его самокомпозиция; естественные преобразования между ними.",
       "roles": "id_equiv как базовая эквивалентность C~C.",
@@ -113,7 +113,7 @@
     "topic": "NaturalIso between functors, identity/symmetry/transitivity, component characterization, components mono and epi, and that the componentwise inverse is itself natural.",
     "role": "Constructive category theory: natural isos. Setoid-based. Used by equivalence/Yoneda.",
     "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["ToS category core"],
+    "imports": ["ToS: stdlib.Category", "ToS: stdlib.Functor", "ToS: category.FunctorCategory"],
     "err": {
       "elements": "функторы F,G,H; естественные преобразования и их компоненты.",
       "roles": "естественный изоморфизм как роль-обратимость в [C,D]; группоид функторов.",
@@ -146,9 +146,9 @@
     "classical_counterpart": "RAPL (right adjoints preserve limits) is classical; NEW: only a fragment — right adjoint preserves the terminal object, via adjunction transpose roundtrip, setoid-based.",
     "title": "Right adjoint preserves limits (terminal-object fragment)",
     "topic": "Adjunction unit naturality, the transpose roundtrip, and the proven fragment: a right adjoint preserves the terminal object.",
-    "role": "Constructive category theory: an RAPL fragment. Setoid-based. ",
+    "role": "Constructive category theory: an RAPL fragment. Setoid-based.  Imports note (hand-written, moved from the imports field 2026-12-23): ToS category core (Adjunction).",
     "qed": 3, "admitted": 0, "axioms": 0,
-    "imports": ["ToS category core (Adjunction)"],
+    "imports": ["ToS: stdlib.Category", "ToS: stdlib.Functor", "ToS: stdlib.Adjunction"],
     "err": {
       "elements": "сопряжение C⊣D; unit/transpose; терминальный объект.",
       "roles": "правый сопряжённый как сохраняющий пределы (здесь — терминал).",
@@ -181,7 +181,7 @@
     "topic": "Setoid (carrier + equivalence), SetoidMor (equality-respecting maps), identity/composition, morphism equality, SetoidCat as a Category, and the discrete-setoid embedding of types.",
     "role": "Foundational base of the whole category cluster (a constructive set-like topos). Self-contained.",
     "qed": 3, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib"],
+    "imports": ["ToS: stdlib.Category"],
     "err": {
       "elements": "сетоиды (носитель + эквивалентность); сетоид-морфизмы.",
       "roles": "SetoidCat как базовая категория множеств-с-равенством; дискретный сетоид как роль-вложение типов.",
@@ -216,7 +216,7 @@
     "topic": "The Prop-valued omega_setoid, the true arrow, the characteristic map char of a predicate, the sub-setoid and inclusion, the classifier commuting square and the subobject universal property (mediator unique).",
     "role": "Constructive topos ingredient (classifier). Builds on SetoidCategory.",
     "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["ToS SetoidCategory"],
+    "imports": ["ToS: stdlib.Category", "ToS: category.SetoidCategory", "ToS: category.SetoidProducts"],
     "err": {
       "elements": "omega-сетоид (Prop); предикаты на сетоиде; подсетоиды.",
       "roles": "Omega как классификатор подобъектов; характеристическая функция char как роль.",
@@ -252,7 +252,7 @@
     "topic": "The empty setoid (initial), the sum setoid with its relation, the two injections, the copairing mediator, and the coproduct universal property (beta laws + uniqueness).",
     "role": "Constructive topos ingredient (coproducts/initial). Builds on SetoidCategory.",
     "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["ToS SetoidCategory"],
+    "imports": ["ToS: stdlib.Category", "ToS: category.SetoidCategory"],
     "err": {
       "elements": "пустой сетоид; сумма сетоидов; инъекции.",
       "roles": "копроизведение/инициальный объект как универсальные роли.",
@@ -287,7 +287,7 @@
     "topic": "The equalizer setoid (points where f=g), its inclusion, the mediator from any equalizing map, that it equalizes, and the universal property (uniqueness).",
     "role": "Constructive topos ingredient (equalizers => limits). Builds on SetoidCategory.",
     "qed": 3, "admitted": 0, "axioms": 0,
-    "imports": ["ToS SetoidCategory"],
+    "imports": ["ToS: stdlib.Category", "ToS: category.SetoidCategory"],
     "err": {
       "elements": "сетоиды A,B; пара морфизмов f,g; уравнитель (где f=g).",
       "roles": "уравнитель как универсальный предел пары стрелок.",
@@ -320,7 +320,7 @@
     "topic": "The exponential setoid of morphisms A->B, evaluation, currying of a map from C*A, and the exponential beta law and uniqueness (the CCC structure).",
     "role": "Constructive topos ingredient (cartesian closure). Builds on SetoidProducts.",
     "qed": 2, "admitted": 0, "axioms": 0,
-    "imports": ["ToS SetoidCategory, SetoidProducts"],
+    "imports": ["ToS: stdlib.Category", "ToS: category.SetoidCategory", "ToS: category.SetoidProducts"],
     "err": {
       "elements": "сетоид экспоненты B^A; вычисление eval; каррирование.",
       "roles": "экспонента как роль-внутренний-hom; CCC-структура.",
@@ -354,7 +354,7 @@
     "topic": "The unit setoid (terminal), the product setoid, the two projections, the pairing mediator, and the product universal property (beta laws + uniqueness).",
     "role": "Constructive topos ingredient (products/terminal => with equalizers, all finite limits). Builds on SetoidCategory.",
     "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["ToS SetoidCategory"],
+    "imports": ["ToS: stdlib.Category", "ToS: category.SetoidCategory"],
     "err": {
       "elements": "unit-сетоид; произведение сетоидов; проекции.",
       "roles": "произведение/терминальный объект как универсальные роли.",
@@ -389,7 +389,7 @@
     "topic": "The Yoneda embedding on morphisms, its component description, and that it is faithful and full.",
     "role": "Constructive category theory: Yoneda embedding. Builds on YonedaLemma/representables.",
     "qed": 3, "admitted": 0, "axioms": 0,
-    "imports": ["ToS category core, YonedaLemma"],
+    "imports": ["ToS: stdlib.Category", "ToS: stdlib.Functor", "ToS: category.SetoidCategory", "ToS: category.YonedaLemma"],
     "err": {
       "elements": "объекты категории; представимые функторы; морфизмы.",
       "roles": "вложение Йонеды как полно-верный функтор C↪[C^op,Set].",
@@ -422,7 +422,7 @@
     "topic": "The hom-setoid, the representable functor, the two Yoneda transposes (to/from F x), the roundtrip isomorphisms and uniqueness.",
     "role": "Constructive category theory: the Yoneda lemma. Builds on FunctorCategory/SetoidCategory.",
     "qed": 3, "admitted": 0, "axioms": 0,
-    "imports": ["ToS category core, FunctorCategory"],
+    "imports": ["ToS: stdlib.Category", "ToS: stdlib.Functor", "ToS: category.SetoidCategory"],
     "err": {
       "elements": "hom-сетоид Hom(x,a); представимый функтор; элементы F x.",
       "roles": "лемма Йонеды как естественный изоморфизм Nat(Hom(x,−),F) ≅ F x.",
@@ -454,14 +454,20 @@
     "classical_counterpart": "A full, faithful and essentially surjective functor is an equivalence of categories — classical. NEW: nothing in category theory; the content concerns the ToS level hierarchy: a morphism of systems does not mention the level witness, so neighbouring levels above the bottom are equivalent categories, and the P1 obstruction to forgetting holds at the level of identity of the witness.",
     "title": "Neighbouring levels: embed is full, faithful and (above the bottom) essentially surjective; the P1 obstruction lives at identity of the witness",
     "topic": "embed is full and faithful at every level; the total way down that replaces the witness (RewitnessFunctor); the two round trips are isomorphisms; CatEquiv between Sys(LS L) and Sys(LS (LS L)); no system and no equivalence at the bottom level; an unforgettable system is isomorphic to an embedded one and equal to none; up to identity the image of embed is exactly the forgettable part.",
-    "role": "Part XIV, step 1 of the audit (author decision 79-a): replaces the page claim «the level adjunction is not an equivalence because embed is not essentially surjective» by what the formalization proves.",
+    "role": "Part XIV, step 1 of the audit (author decision 79-a): replaces the page claim «the level adjunction is not an equivalence because embed is not essentially surjective» by what the formalization proves. Imports note (hand-written, moved from the imports field 2026-12-23): LevelFunctors.v (embed, forget, P1 obstruction) | category/EquivalenceOfCategories.v (CatEquiv, is_full, is_faithful, is_ess_surjective).",
     "qed": 20,
     "admitted": 0,
     "axioms": 0,
     "imports": [
-      "LevelFunctors.v (embed, forget, P1 obstruction)",
-      "SystemCategory.v",
-      "category/EquivalenceOfCategories.v (CatEquiv, is_full, is_faithful, is_ess_surjective)"
+      "Stdlib: Eqdep_dec",
+      "ToS: TheoryOfSystems_Core_ERR",
+      "ToS: SystemMorphism",
+      "ToS: UniversePolymorphism",
+      "ToS: stdlib.Category",
+      "ToS: stdlib.Functor",
+      "ToS: SystemCategory",
+      "ToS: LevelFunctors",
+      "ToS: category.EquivalenceOfCategories"
     ],
     "err": {
       "elements": "системы двух соседних уровней; свидетель уровня в критерии системы; морфизмы систем.",
@@ -481,9 +487,39 @@
         "role": "спуск со сменой свидетеля, определён на всех системах верхнего уровня"
       },
       {
+        "name": "rewitness_obj_elem_eq",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "rewitness_obj_witness",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "up_down_mor",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "up_down_inv",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "embed_rewitness_iso/rewitness_embed_iso",
         "kind": "Theorem",
         "role": "оба круговых пути — изоморфизмы"
+      },
+      {
+        "name": "down_up_mor",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "down_up_inv",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "embed_ess_surjective_above_bottom/rewitness_ess_surjective",
@@ -502,12 +538,12 @@
       },
       {
         "name": "embed_obj_witness/embed_never_equals_unforgettable/embed_misses_witness_system",
-        "kind": "Theorem",
+        "kind": "Lemma/Theorem",
         "role": "незабываемая система не равна ни одной вложенной"
       },
       {
         "name": "level_lt_proof_unique/embed_forget_obj_eq/embed_image_is_forgettable_part",
-        "kind": "Theorem",
+        "kind": "Lemma/Theorem",
         "role": "доказательство порядка уровней единственно; вниз-и-вверх возвращает забываемую систему саму (равенство Лейбница); образ embed с точностью до тождества — ровно забываемая часть"
       },
       {
@@ -589,6 +625,26 @@
     },
     "lemmas": [
       {
+        "name": "ERRArrow",
+        "kind": "Record",
+        "role": ""
+      },
+      {
+        "name": "arrow_eq",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "arrow_id",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "arrow_comp",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "arrow_id_map/arrow_comp_map",
         "kind": "Lemma",
         "role": "отображения тождества и композиции"
@@ -609,9 +665,44 @@
         "role": "★ E/R/R — экземпляр записи Category со стрелками между любыми двумя объектами"
       },
       {
+        "name": "morphism_of_arrow",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "cx_one",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "cx_two_roles",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "cx_out",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "cx_incl",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "unbounded_composite_breaks_roles/unbounded_morphisms_do_not_compose",
         "kind": "Theorem",
         "role": "★ граница вынуждена: два морфизма без границы, композиция которых не является морфизмом"
+      },
+      {
+        "name": "arrow_of_bmor",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "bmor_of_arrow",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "arrow_of_bmor_map/bmor_of_arrow_map/endo_round_trip_bmor/endo_round_trip_arrow",
@@ -629,9 +720,29 @@
         "role": "автоморфизмы прежнего файла — в точности изоморфизмы A -> A категории"
       },
       {
+        "name": "automorphism_of_iso",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "reflexive_into_primary",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "primary_into_ternary",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "reflexive_into_ternary_map/no_arrow_primary_to_reflexive/no_arrow_ternary_to_primary/seeds_ordered_by_arrows",
-        "kind": "Theorem",
+        "kind": "Lemma/Theorem",
         "role": "стрелки между семенами: reflexive -> primary -> ternary, обратных нет"
+      },
+      {
+        "name": "roles_distinct",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "arrows_into_distinct_roles_unique/distinct_roles_rigid",
@@ -640,13 +751,18 @@
       },
       {
         "name": "primary_roles_distinct/ternary_roles_distinct/reflexive_roles_distinct/seed_automorphisms_trivial",
-        "kind": "Theorem",
+        "kind": "Lemma/Theorem",
         "role": "у трёх семян роли различны; всякий их автоморфизм — тождество на носителе"
       },
       {
         "name": "identity_roles_distinct/objects_from_distinction_roles_distinct/objects_from_distinction_rigid/automorphisms_of_objects_from_distinction_trivial",
-        "kind": "Theorem",
+        "kind": "Lemma/Theorem",
         "role": "★ всякий объект, построенный из вложенного различения (nd_to_err), назначает каждому элементу свою роль; он жёсток, и всякий его автоморфизм тождествен на носителе"
+      },
+      {
+        "name": "swap",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "generator_count_not_read_from_seed_automorphisms",
@@ -659,9 +775,19 @@
         "role": "перестановка двух индексов"
       },
       {
+        "name": "swap_arrow",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "shared_role_gives_symmetry/uniform_pair_has_symmetry/symmetry_stays_within_a_role",
         "kind": "Theorem",
         "role": "★ два элемента одной роли дают симметрию — нетождественную стрелку, обратную самой себе; симметрия не выходит за пределы роли"
+      },
+      {
+        "name": "err_uniform",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "err_category_record_synthesis",
@@ -743,7 +869,7 @@
     "lemmas": [
       {
         "name": "copresheaf_cat/copresheaf_cat_objects/copresheaf_cat_arrows",
-        "kind": "Lemma",
+        "kind": "Definition/Lemma",
         "role": "в сеансе FunctorCat категория функторов в сетоиды — объект записи Category; её объекты — функторы, стрелки — естественные преобразования"
       },
       {
@@ -758,32 +884,32 @@
       },
       {
         "name": "WideSetoid/hom_wide_setoid/hom_wide_setoid_eq",
-        "kind": "Lemma",
+        "kind": "Record/Definition/Lemma",
         "role": "контроль: запись собственного уровня то же тело принимает"
       },
       {
         "name": "Fail wide_setoids_at_object_level; Fail categories_at_object_level; categories_one_level_up",
-        "kind": "Fail",
+        "kind": "Fail/Definition",
         "role": "сетоиды, принявшие hom-множества, — не объекты категории; совокупность всех категорий — не уровень объектов"
       },
       {
         "name": "LCat/LSet/LSetMor/LSetCat/LFun/LNat/LFunCat/LOp/lhom/lrep",
-        "kind": "Definition",
+        "kind": "Record/Definition",
         "role": "записи с выписанными уровнями (данные: объекты, стрелки, равенство стрелок, тождество, композиция)"
       },
       {
         "name": "lyoneda/lyoneda_on_objects/lyoneda_on_arrows",
-        "kind": "Lemma",
+        "kind": "Definition/Lemma",
         "role": "★ вложение Йонеды как один функтор C^op -> [C, Set] на данных; что он делает с объектом и со стрелкой"
       },
       {
         "name": "lyoneda_two_levels/lyoneda_two_levels_on_objects; Fail lyoneda_one_level",
-        "kind": "Fail",
+        "kind": "Definition/Lemma/Fail",
         "role": "★ с двумя уровнями принято, с одним — отказ"
       },
       {
         "name": "functor_cat_one_level/hom_one_level/hom_one_level_carrier; Fail setoid_cat_one_level; setoid_cat_two_levels; Fail categories_at_own_level",
-        "kind": "Fail",
+        "kind": "Definition/Lemma/Fail",
         "role": "каждое требование порознь умещается в один уровень; категория принимающих сетоидов — нет; совокупность категорий стоит уровнем выше"
       }
     ],
@@ -854,12 +980,27 @@
     "lemmas": [
       {
         "name": "UCat/UOp/USetoid/USetoidMor/USetCat",
-        "kind": "Definition",
+        "kind": "Record/Definition",
         "role": "категория и сетоид с уровнями и законами; категория сетоидов уровня s — объекты на уровне t > s"
       },
       {
-        "name": "UFunctor/UNat/un_eq/un_id/un_vcomp/UFunCat",
+        "name": "uset_id",
         "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "uset_comp",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "uset_mor_eq",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "UFunctor/UNat/un_eq/un_id/un_vcomp/UFunCat",
+        "kind": "Record/Definition",
         "role": "функтор и естественное преобразование с законами; категория функторов с полным набором законов"
       },
       {
@@ -869,12 +1010,12 @@
       },
       {
         "name": "uhom/upost/urep; urep_compat/urep_id/urep_comp",
-        "kind": "Lemma",
+        "kind": "Definition/Lemma",
         "role": "hom-сетоид; Hom(x,-) как функтор с тремя законами"
       },
       {
         "name": "upre/uy_mor; uy_natural",
-        "kind": "Lemma",
+        "kind": "Definition/Lemma",
         "role": "предкомпозиция как естественное преобразование; естественность = ассоциативность"
       },
       {
@@ -889,7 +1030,7 @@
       },
       {
         "name": "uyl_to/uyl_from; uyl_from_natural/uyl_to_from/uyl_from_to/uyl_unique/uy_mor_is_uyl_from",
-        "kind": "Lemma",
+        "kind": "Definition/Lemma",
         "role": "лемма Йонеды с уровнями: два отображения взаимно обратны; преобразование определено значением в тождестве"
       },
       {
@@ -899,17 +1040,17 @@
       },
       {
         "name": "uyoneda_on_objects/uyoneda_two_levels/uyoneda_two_levels_on_arrows; Fail uyoneda_one_level; Fail urep_at_arrow_level",
-        "kind": "Fail",
+        "kind": "Lemma/Definition/Fail",
         "role": "★ с двумя уровнями принято; с одним — отказ; место отказа — цель Hom(x,-) на уровне самих стрелок"
       },
       {
         "name": "of_Category/corpus_yoneda/corpus_yoneda_on_arrows/corpus_yoneda_fully_faithful",
-        "kind": "Theorem",
+        "kind": "Definition/Lemma/Theorem",
         "role": "перенос на каждую категорию корпуса (запись Category): на стрелках — cat_comp C y x a g h"
       },
       {
         "name": "systems_yoneda/systems_yoneda_on_objects/systems_yoneda_fully_faithful",
-        "kind": "Theorem",
+        "kind": "Definition/Lemma/Theorem",
         "role": "категория систем Sys(L) каждого уровня: стрелки T -> S и естественные преобразования Hom(S,-) => Hom(T,-) соответствуют друг другу"
       }
     ],

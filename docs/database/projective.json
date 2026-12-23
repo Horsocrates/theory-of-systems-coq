@@ -6,9 +6,9 @@
     "classical_counterpart": "Inverse/projective limits in topology and category theory are classical; NEW is the unifying observation that ToS's Cauchy reals, quantum states, level hierarchy, intervals AND Banach iterations are ALL instances of one projective (P4) system — and that this is why P4 avoids the actual-infinity paradoxes.",
     "title": "Everything is a projective system: Cauchy reals, Q-states, levels, intervals, Banach — one P4 framing",
     "topic": "Connection theorems showing the major ToS process-constructions are projective: Cauchy sequences are projective-compatible, the Q-tower is complete, quantum states/normalization are projective observables, the level hierarchy and nested intervals are projective systems, Banach iterations are projective-Cauchy, and P4_is_projective / projective_avoids_paradoxes.",
-    "role": "Synthesis hub of the projective branch (vein C): unifies CauchyReal, QState, Level, Banach under one projective umbrella. Self-contained.",
+    "role": "Synthesis hub of the projective branch (vein C): unifies CauchyReal, QState, Level, Banach under one projective umbrella. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): ToS: projective modules (local).",
     "qed": 22, "admitted": 0, "axioms": 1,
-    "imports": ["Stdlib: QArith", "ToS: projective modules (local)"],
+    "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: SeriesConvergence", "ToS: FixedPoint", "ToS: Completeness", "ToS: stdlib.MetricSpace", "ToS: MonotoneConvergence", "ToS: Measure", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower", "ToS: projective.ProcessOperator", "ToS: projective.ProcessMeasure"],
     "err": {
       "elements": "проективные системы; совместимые семейства (Cauchy, состояния, уровни, интервалы).",
       "roles": "проективный предел = роль (X как процесс); проекции связывают стадии.",
@@ -16,11 +16,11 @@
       "p4": "P4 ЕСТЬ проективная система: каждая стадия конечна/актуальна (Element), объект — совместимый процесс (role-limit); projective_avoids_paradoxes — почему нет актуальной бесконечности."
     },
     "lemmas": [
-      {"name": "cauchy_is_proj_compatible/Q_tower_id_proj/cauchy_as_projective/Q_tower_complete/cauchy_equivuiv_is_proj_equiv", "kind": "Theorem", "role": "★ числа Коши как проективная система"},
-      {"name": "qstate_as_projective_obs/ip_agrees_at_dim/qstate_normalization_obs", "kind": "Theorem", "role": "квантовые состояния как проективные наблюдаемые"},
-      {"name": "level_projection_obs/levels_as_finite_proj_sys/levels_as_projective", "kind": "Theorem", "role": "иерархия уровней как проективная система"},
-      {"name": "intervals_as_projective/interval_arithmetic_consistent/nested_interval_inc_cauchy/dec_cauchy", "kind": "Theorem", "role": "вложенные интервалы как проективные"},
-      {"name": "banach_iterations_cauchy_obs/_cauchy/banach_as_projective/fixed_point_uniqueness_projective", "kind": "Theorem", "role": "итерации Банаха как проективные"},
+      {"name": "cauchy_is_proj_compatible/Q_tower_id_proj/cauchy_as_projective/Q_tower_complete/cauchy_equivuiv_is_proj_equiv", "kind": "Lemma/Theorem", "role": "★ числа Коши как проективная система"},
+      {"name": "qstate_as_projective_obs/ip_agrees_at_dim/qstate_normalization_obs", "kind": "Theorem/Lemma", "role": "квантовые состояния как проективные наблюдаемые"},
+      {"name": "level_projection_obs/levels_as_finite_proj_sys/levels_as_projective", "kind": "Lemma/Theorem", "role": "иерархия уровней как проективная система"},
+      {"name": "intervals_as_projective/interval_arithmetic_consistent/nested_interval_inc_cauchy/dec_cauchy", "kind": "Theorem/Lemma", "role": "вложенные интервалы как проективные"},
+      {"name": "banach_iterations_cauchy_obs/_cauchy/banach_as_projective/fixed_point_uniqueness_projective", "kind": "Theorem/Lemma", "role": "итерации Банаха как проективные"},
       {"name": "P4_is_projective/projective_avoids_paradoxes/projective_framework_summary", "kind": "Theorem", "role": "★ P4=проективно; избегает парадоксов"}
     ],
     "key_lemmas": [
@@ -44,7 +44,7 @@
     "topic": "Finite measures with cells and totals, uniform/point measures, pair-summing under dyadic refinement preserving the total, a compatible ProcessMeasure with constant total, stage integrals (monotone, scale, Lipschitz, Cauchy), finite additivity, and an explicit no_banach_tarski.",
     "role": "Measure/integration leaf of the projective branch (vein C). Self-contained (QArith).",
     "qed": 32, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Qminmax, ZArith, Lqa, Lia, List", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: SeriesConvergence", "ToS: Measure", "ToS: projective.ProjectiveSystem"],
     "err": {
       "elements": "конечные меры (ячейки+тотал); дискретные веса; рефайнмент-разбиения.",
       "roles": "мера = роль-предел процесса рефайнмента; интеграл как предел ступенчатых.",
@@ -52,12 +52,12 @@
       "p4": "каждая стадия меры конечна и точна (Element); мера — совместимый процесс рефайнмента (role-limit); no_banach_tarski — нет неизмеримых множеств/парадоксов выбора."
     },
     "lemmas": [
-      {"name": "pow2/_pos/_S/FiniteMeasure/fm_total/fm_cell/_nonneg", "kind": "Definition/Lemma", "role": "конечная мера, ячейки"},
-      {"name": "uniform_weights/_length/_nonneg/uniform_measure/point_weights/_length/_nonneg/point_measure", "kind": "Definition/Theorem", "role": "равномерная и точечная меры"},
-      {"name": "sum_pairs/_nonneg/_half_length/_pow2_length/refine_proj/fold_left_Qplus_app/_cons/sum_pairs_total/refine_preserves_total", "kind": "Definition/Theorem", "role": "★ рефайнмент сохраняет тотал"},
-      {"name": "fm_compatible/ProcessMeasure/pm_total_consistent/_constant", "kind": "Definition/Theorem", "role": "★ совместимая мера-процесс, тотал постоянен"},
-      {"name": "sample_values/_length/stage_integral/_scale/_const_obs/_mono_obs/is_lipschitz/integral_diff_bound_obs/process_integral_cauchy_obs/_nonneg_obs", "kind": "Definition/Theorem", "role": "интеграл как процесс (Коши)"},
-      {"name": "no_banach_tarski/refine_monotone/fm_to_step/_widths_nonneg/fm_step_integral_obs/uniform_compatible_obs/uniform_pm_exists_obs/P4_measure_as_process/finite_additivity/pm_convex_obs", "kind": "Theorem", "role": "★ нет Банаха-Тарского; мера=процесс; конечная аддитивность"}
+      {"name": "pow2/_pos/_S/FiniteMeasure/fm_total/fm_cell/_nonneg", "kind": "Fixpoint/Lemma/Record/Definition", "role": "конечная мера, ячейки"},
+      {"name": "uniform_weights/_length/_nonneg/uniform_measure/point_weights/_length/_nonneg/point_measure", "kind": "Definition/Lemma", "role": "равномерная и точечная меры"},
+      {"name": "sum_pairs/_nonneg/_half_length/_pow2_length/refine_proj/fold_left_Qplus_app/_cons/sum_pairs_total/refine_preserves_total", "kind": "Fixpoint/Lemma/Definition/Theorem", "role": "★ рефайнмент сохраняет тотал"},
+      {"name": "fm_compatible/ProcessMeasure/pm_total_consistent/_constant", "kind": "Definition/Record/Theorem", "role": "★ совместимая мера-процесс, тотал постоянен"},
+      {"name": "sample_values/_length/stage_integral/_scale/_const_obs/_mono_obs/is_lipschitz/integral_diff_bound_obs/process_integral_cauchy_obs/_nonneg_obs", "kind": "Definition/Lemma", "role": "интеграл как процесс (Коши)"},
+      {"name": "no_banach_tarski/refine_monotone/fm_to_step/_widths_nonneg/fm_step_integral_obs/uniform_compatible_obs/uniform_pm_exists_obs/P4_measure_as_process/finite_additivity/pm_convex_obs", "kind": "Theorem/Lemma/Definition", "role": "★ нет Банаха-Тарского; мера=процесс; конечная аддитивность"}
     ],
     "key_lemmas": [
       {"name": "P4_measure_as_process", "analysis": "Мера ЕСТЬ процесс рефайнмента с совместимыми (сохраняющими тотал) стадиями — вена C. Интеграл — Cauchy-процесс ступенчатых функций. Никаких сигма-алгебр/полной аддитивности как завершённых объектов: только конечная аддитивность на актуальных стадиях.", "tags": ["measure", "process", "vein-C", "refinement"]},
@@ -80,7 +80,7 @@
     "topic": "Process operators with apply/eq/zero/id/scale/add, observables as process operators, position (unbounded, symmetric) and momentum (unbounded) operators, the commutator (antisymmetric, linear, Jacobi), CCR structure, position-momentum non-commutation, bounded operators, and P4_operators_are_processes.",
     "role": "Operator-theory leaf of the projective branch; parallels physics/QObservable. Self-contained (QArith).",
     "qed": 29, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Qminmax, ZArith, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral", "ToS: SeriesConvergence", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower"],
     "err": {
       "elements": "процессные операторы (действуют постадийно); наблюдаемые.",
       "roles": "оператор = роль-преобразование процесса; коммутатор как роль-некоммутативность.",
@@ -88,13 +88,13 @@
       "p4": "ограниченные операторы — Element (действуют на каждой стадии); неограниченность позиции/импульса — role-limit (растёт со стадией); CCR постадийно."
     },
     "lemmas": [
-      {"name": "ProcessOp/po_apply/po_eq/_refl/_sym/_trans/po_zero/po_id/po_scale/po_add", "kind": "Definition/Lemma", "role": "процессные операторы и операции"},
-      {"name": "po_id_action/_zero_action/_scale_zero/_scale_one/_add_comm/_scale_distrib", "kind": "Theorem", "role": "алгебра операторов"},
-      {"name": "obs_to_po/diag_po/obs_to_po_action", "kind": "Definition/Theorem", "role": "наблюдаемые как операторы"},
-      {"name": "pos_eigenval/pos_eigenvec/position_op/pos_eigenval_nonneg/position_unbounded/_symmetric", "kind": "Definition/Theorem", "role": "★ позиция: неограничена, симметрична"},
-      {"name": "momentum_scale/_nonneg/momentum_unbounded", "kind": "Definition/Theorem", "role": "★ импульс неограничен"},
-      {"name": "commutator/_antisym_obs/map2_plus_neg_zero/_self_zero/_linear_obs/jacobi_identity_observation/ccr_structural/position_momentum_noncommuting", "kind": "Definition/Theorem", "role": "★ коммутатор, CCR, некоммутативность x,p"},
-      {"name": "is_bounded_op/zero_bounded/id_bounded/scale_bounded/tobs_is_process_op/bounded_preserves_normalizable/P4_operators_are_processes/process_op_algebra", "kind": "Definition/Theorem", "role": "★ операторы=процессы"}
+      {"name": "ProcessOp/po_apply/po_eq/_refl/_sym/_trans/po_zero/po_id/po_scale/po_add", "kind": "Record/Definition/Lemma", "role": "процессные операторы и операции"},
+      {"name": "po_id_action/_zero_action/_scale_zero/_scale_one/_add_comm/_scale_distrib", "kind": "Lemma", "role": "алгебра операторов"},
+      {"name": "obs_to_po/diag_po/obs_to_po_action", "kind": "Definition/Lemma", "role": "наблюдаемые как операторы"},
+      {"name": "pos_eigenval/pos_eigenvec/position_op/pos_eigenval_nonneg/position_unbounded/_symmetric", "kind": "Definition/Lemma", "role": "★ позиция: неограничена, симметрична"},
+      {"name": "momentum_scale/_nonneg/momentum_unbounded", "kind": "Definition/Lemma", "role": "★ импульс неограничен"},
+      {"name": "commutator/_antisym_obs/map2_plus_neg_zero/_self_zero/_linear_obs/jacobi_identity_observation/ccr_structural/position_momentum_noncommuting", "kind": "Definition/Lemma", "role": "★ коммутатор, CCR, некоммутативность x,p"},
+      {"name": "is_bounded_op/zero_bounded/id_bounded/scale_bounded/tobs_is_process_op/bounded_preserves_normalizable/P4_operators_are_processes/process_op_algebra", "kind": "Definition/Lemma", "role": "★ операторы=процессы"}
     ],
     "key_lemmas": [
       {"name": "P4_operators_are_processes", "analysis": "Операторы действуют ПОСТАДИЙНО на процессных состояниях — ограниченные операторы суть Element, тогда как неограниченные (позиция/импульс) корректно живут как role-limit (растущая норма). CCR [x,p] выражается структурно без завершённого бесконечномерного гильбертова пространства.", "tags": ["operator", "process", "P4", "CCR"]},
@@ -117,7 +117,7 @@
     "topic": "Metric projective systems with non-expanding projections, a per-stage and Frechet (weighted-sum) distance proven to be a metric, Cauchy/convergence in the projective sense, the limit element converging downward, projective contractions with a Banach principle and unique fixed point, and Q/QVec towers as instances.",
     "role": "Core construction of the projective branch; consumed by ConnectionTheorems, QuantumTower. Self-contained (QArith).",
     "qed": 39, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, List", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: SeriesConvergence", "ToS: projective.ProjectiveSystem"],
     "err": {
       "elements": "метрические проективные системы; стадии с неэкспансивными проекциями.",
       "roles": "проективный предел = роль-объект; Fréchet-метрика как роль-расстояние.",
@@ -125,13 +125,19 @@
       "p4": "каждая стадия конечна (Element); предел — Cauchy-процесс совместимых элементов (role-limit); Банах на самой проективной системе."
     },
     "lemmas": [
-      {"name": "MetricProjSys/mps_proj_nonexpand_iter/mps_dist_eq_zero/mps_elem_dist_zero", "kind": "Definition/Lemma", "role": "метрическая проективная система"},
-      {"name": "proj_dist_term/_partial/_nonneg/_bounded/_sym/_triangle/_zero/_compat", "kind": "Definition/Theorem", "role": "★ Fréchет-метрика на системе"},
-      {"name": "proj_dist_partial_nonneg/_inc/_bounded/_sym/partial_sum_plus/_triangle/_zero", "kind": "Theorem", "role": "свойства частичной метрики"},
-      {"name": "is_cauchy_proj/converges_proj/convergent_is_cauchy_proj/frechet_partials_cauchy/stage_dist_le_frechet/frechet_controls_stage", "kind": "Definition/Theorem", "role": "★ Cauchy/сходимость в проективном смысле"},
-      {"name": "proj_limit_elem/_converges/stage_convergence_downward/compat_limit_from_above/proj_shrinks_distance/frechet_bounds_stages/_tail_vanishes/agree_term_zero/agree_up_to_N_close", "kind": "Theorem", "role": "★ предельный элемент сходится постадийно"},
-      {"name": "ProjContraction/pc_iterate/_contract/_compat/_commute/_elem/_stagewise_cauchy/proj_banach_principle/proj_fixed_unique", "kind": "Definition/Theorem", "role": "★ Банах на проективной системе"},
-      {"name": "Q_is_metric_proj_sys/QVec_tower_is_metric_proj_sys/P4_limit_as_process/cauchy_seq_in_const_tower", "kind": "Theorem", "role": "Q/QVec как инстансы; P4-предел=процесс"}
+      {"name": "MetricProjSys/mps_proj_nonexpand_iter/mps_dist_eq_zero/mps_elem_dist_zero", "kind": "Record/Lemma", "role": "метрическая проективная система"},
+      {"name": "proj_dist_term/_partial/_nonneg/_bounded/_sym/_triangle/_zero/_compat", "kind": "Definition/Lemma", "role": "★ Fréchет-метрика на системе"},
+      {"name": "proj_dist_term_nonneg", "kind": "Lemma", "role": ""},
+      {"name": "proj_dist_term_bounded", "kind": "Lemma", "role": ""},
+      {"name": "proj_dist_term_sym", "kind": "Lemma", "role": ""},
+      {"name": "proj_dist_term_triangle", "kind": "Lemma", "role": ""},
+      {"name": "proj_dist_term_zero", "kind": "Lemma", "role": ""},
+      {"name": "proj_dist_partial_nonneg/_inc/_bounded/_sym/partial_sum_plus/_triangle/_zero", "kind": "Lemma", "role": "свойства частичной метрики"},
+      {"name": "is_cauchy_proj/converges_proj/convergent_is_cauchy_proj/frechet_partials_cauchy/stage_dist_le_frechet/frechet_controls_stage", "kind": "Definition/Lemma", "role": "★ Cauchy/сходимость в проективном смысле"},
+      {"name": "proj_dist_partial_tail", "kind": "Lemma", "role": ""},
+      {"name": "proj_limit_elem/_converges/stage_convergence_downward/compat_limit_from_above/proj_shrinks_distance/frechet_bounds_stages/_tail_vanishes/agree_term_zero/agree_up_to_N_close", "kind": "Definition/Lemma", "role": "★ предельный элемент сходится постадийно"},
+      {"name": "ProjContraction/pc_iterate/_contract/_compat/_commute/_elem/_stagewise_cauchy/proj_banach_principle/proj_fixed_unique", "kind": "Record/Fixpoint/Lemma/Definition", "role": "★ Банах на проективной системе"},
+      {"name": "Q_is_metric_proj_sys/QVec_tower_is_metric_proj_sys/P4_limit_as_process/cauchy_seq_in_const_tower", "kind": "Lemma", "role": "Q/QVec как инстансы; P4-предел=процесс"}
     ],
     "key_lemmas": [
       {"name": "proj_banach_principle", "analysis": "Принцип Банаха ДОКАЗАН на проективной системе: проективное сжатие имеет единственную неподвижную точку, построенную как Cauchy-процесс совместимых стадий. Переносит теорию неподвижной точки в процессную онтологию (ср. FixedPoint.v, RH=fixed-point в zeta/).", "tags": ["banach", "fixed-point", "projective", "process"]},
@@ -154,7 +160,7 @@
     "topic": "Strengthening lemmas: the constant Q-system projection is identity, P4 projective elements are finite at each stage and compatible, constant processes are projective elements, the self-commutator is zero, position spectrum is unbounded with growing eigenvalues, and norm-boundedness at stages.",
     "role": "Auxiliary strengthening leaf for the projective branch. Self-contained (QArith). June 2026 wave-4 tail: position_eigenvalues_grow was the vacuous exists lambda == inject_Z n (never stated growth) -> strict monotone growth inject_Z n < inject_Z (S n).",
     "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower", "ToS: projective.ProcessOperator", "ToS: LinearAlgebra"],
     "err": {
       "elements": "проективные элементы (конечны на стадии); постоянные процессы.",
       "roles": "усиливающие леммы — роль-поддержка системы.",
@@ -162,11 +168,11 @@
       "p4": "проективный элемент конечен на каждой стадии (Element); неограниченный спектр позиции — role-limit."
     },
     "lemmas": [
-      {"name": "Q_const_sys_projection/const_sys_proj_id", "kind": "Definition/Theorem", "role": "проекция постоянной системы = id"},
+      {"name": "Q_const_sys_projection/const_sys_proj_id", "kind": "Theorem", "role": "проекция постоянной системы = id"},
       {"name": "P4_projective_element_finite_at_stage/_compatibility/const_process_is_proj_elem", "kind": "Theorem", "role": "★ проективный элемент конечен на стадии"},
       {"name": "commutator_self_is_zero/_structural", "kind": "Theorem", "role": "[a,a]=0, структура"},
       {"name": "position_spectrum_unbounded/position_eigenvalues_grow", "kind": "Theorem", "role": "★ спектр позиции неограничен"},
-      {"name": "is_norm_bounded/norm_sq_nonneg_at/zero_norm_at/eigenstate_at_stage/projective_strengthened_synthesis", "kind": "Definition/Theorem", "role": "ограниченность нормы, итог"}
+      {"name": "is_norm_bounded/norm_sq_nonneg_at/zero_norm_at/eigenstate_at_stage/projective_strengthened_synthesis", "kind": "Definition/Lemma/Theorem", "role": "ограниченность нормы, итог"}
     ],
     "key_lemmas": [
       {"name": "P4_projective_element_finite_at_stage", "analysis": "Усиление: каждый проективный (P4) элемент конечен на любой стадии и совместим между стадиями — формальная гарантия, что вена C никогда не требует завершённого бесконечного объекта.", "tags": ["P4", "finite-stage", "projective"]}
@@ -188,7 +194,7 @@
     "topic": "Projective systems and elements with a setoid equality, observe_at, projective morphisms with identity/composition/associativity, constant/trivial/product/shift systems, the Q-tower and Cauchy-as-projective-element, truncations, an InfVec type with stable nth, interval/level towers as projective, fixed points as projective elements, and the P4_projective_principle.",
     "role": "Root/definitional file of the projective branch (vein C); every other projective file builds on it. Self-contained (QArith).",
     "qed": 41, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral"],
     "err": {
       "elements": "проективные системы ProjSys; элементы ProjElem; морфизмы ProjMor.",
       "roles": "категория проективных систем — роль-каркас; observe_at = наблюдение стадии.",
@@ -196,13 +202,13 @@
       "p4": "проективный элемент = совместимое семейство конечных стадий (Element-процесс); P4_projective_principle — формальное ядро онтологии процесса (вена C)."
     },
     "lemmas": [
-      {"name": "ProjSys/ProjElem/proj_elem_eq/_refl/_sym/_trans/observe_at/ps_proj_iter/_compat/pe_compat_iter", "kind": "Definition/Lemma", "role": "проективные системы и элементы (сетоид)"},
-      {"name": "ProjMor/proj_id/proj_compose/proj_mor_eq/_refl/_sym/_trans/_compose_id_l/_id_r/_assoc/proj_mor_apply/_elem_compat/_compose_apply/_id_apply", "kind": "Definition/Theorem", "role": "★ морфизмы: категориальные законы"},
-      {"name": "const_sys/const_elem/_all_eq/_eq/trivial_sys/trivial_elem/process_is_trivial_elem", "kind": "Definition/Theorem", "role": "постоянная/тривиальная системы"},
-      {"name": "prod_sys/prod_elem/prod_fst/_snd/_fst_elem/_snd_elem/shift_sys/shift_elem_observation", "kind": "Definition/Theorem", "role": "произведение и сдвиг систем"},
-      {"name": "Q_tower/Q_const_elem/cauchy_is_proj_elem/cauchy_first_term_elem/firstn_length_eq/nth_firstn_eq/qvec_truncate/_nth/_compat/nth_map2_Qplus/qv_add_nth_eq", "kind": "Definition/Theorem", "role": "★ Q-башня, Cauchy как проективный элемент"},
-      {"name": "QVec_tower/InfVec/infvec_nth/_stable/_eq_iff_nth/_zero/_zero_nth/_add/_add_nth/qv_scale_nth_eq/infvec_scale/_scale_nth", "kind": "Definition/Theorem", "role": "башня QVec, бесконечные векторы"},
-      {"name": "interval_sys/level_tower_is_projective/intervals_are_projective/endo_sys/fixed_point_is_proj_elem/observation_coherent/mor_observation_commute/prod_observe/P4_projective_principle", "kind": "Definition/Theorem", "role": "★ уровни/интервалы/неподвижные точки как проективные; P4-принцип"}
+      {"name": "ProjSys/ProjElem/proj_elem_eq/_refl/_sym/_trans/observe_at/ps_proj_iter/_compat/pe_compat_iter", "kind": "Record/Definition/Lemma/Fixpoint", "role": "проективные системы и элементы (сетоид)"},
+      {"name": "ProjMor/proj_id/proj_compose/proj_mor_eq/_refl/_sym/_trans/_compose_id_l/_id_r/_assoc/proj_mor_apply/_elem_compat/_compose_apply/_id_apply", "kind": "Record/Definition/Lemma", "role": "★ морфизмы: категориальные законы"},
+      {"name": "const_sys/const_elem/_all_eq/_eq/trivial_sys/trivial_elem/process_is_trivial_elem", "kind": "Definition/Lemma", "role": "постоянная/тривиальная системы"},
+      {"name": "prod_sys/prod_elem/prod_fst/_snd/_fst_elem/_snd_elem/shift_sys/shift_elem_observation", "kind": "Definition/Lemma", "role": "произведение и сдвиг систем"},
+      {"name": "Q_tower/Q_const_elem/cauchy_is_proj_elem/cauchy_first_term_elem/firstn_length_eq/nth_firstn_eq/qvec_truncate/_nth/_compat/nth_map2_Qplus/qv_add_nth_eq", "kind": "Definition/Lemma", "role": "★ Q-башня, Cauchy как проективный элемент"},
+      {"name": "QVec_tower/InfVec/infvec_nth/_stable/_eq_iff_nth/_zero/_zero_nth/_add/_add_nth/qv_scale_nth_eq/infvec_scale/_scale_nth", "kind": "Definition/Lemma", "role": "башня QVec, бесконечные векторы"},
+      {"name": "interval_sys/level_tower_is_projective/intervals_are_projective/endo_sys/fixed_point_is_proj_elem/observation_coherent/mor_observation_commute/prod_observe/P4_projective_principle", "kind": "Definition/Lemma", "role": "★ уровни/интервалы/неподвижные точки как проективные; P4-принцип"}
     ],
     "key_lemmas": [
       {"name": "P4_projective_principle", "analysis": "Корневой принцип ветви: P4-объект = проективный элемент = совместимое семейство конечных наблюдений observe_at. Даёт ToS-онтологии процесса формальную категориальную опору — обратный предел. Все остальные projective-файлы и связь с CauchyReal/Level/интервалами идут отсюда.", "tags": ["P4", "projective-principle", "vein-C", "root"]},
@@ -225,7 +231,7 @@
     "topic": "A capped truncation distance on QVec (a metric: nonneg, sym, triangle, bounded), infinite vectors with stable nth, tower inner products and norms, normalizability, tower Cauchy-Schwarz, tower quantum states and observables (self-adjoint), eigenstates, and that the QVec tower is a projective system.",
     "role": "Quantum-Hilbert leaf of the projective branch; uses ProjectiveSystem/Limit. Self-contained (QArith).",
     "qed": 35, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: stdlib.MetricSpace", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit"],
     "err": {
       "elements": "QVec-башня; бесконечные векторы; усечения.",
       "roles": "гильбертово пространство = роль-предел башни; наблюдаемая как self-adjoint роль.",
@@ -233,12 +239,12 @@
       "p4": "каждое усечение конечномерно (Element); гильбертово пространство — проективный процесс (role-limit); нормируемость постадийно."
     },
     "lemmas": [
-      {"name": "firstn_length_le/qvec_trunc/_nth/capped_QVec_dist/_nonneg/_sym/_bounded/_zero_refl/qmin1_triangle/_triangle/list_max_dist_firstn_le/trunc_nonexpand/_compat_eq", "kind": "Definition/Theorem", "role": "★ усечённая метрика (метрические аксиомы)"},
-      {"name": "InfVec/iv_nth/_stable/iv_zero/iv_eq/_refl/_sym/_trans", "kind": "Definition/Lemma", "role": "бесконечные векторы (сетоид)"},
-      {"name": "tower_ip_at/tower_norm_sq_at/_sym/_nonneg/_zero/is_normalizable/zero_is_normalizable/norm_sq_seq_nonneg", "kind": "Definition/Theorem", "role": "скалярное произведение и норма башни"},
-      {"name": "tower_cauchy_schwarz/Qsq_abs/Qabs_le_sq_plus_1/tower_ip_bounded", "kind": "Theorem", "role": "★ Коши-Шварц башни"},
-      {"name": "TowerQState/tqs_ip_at/_bounded/tqs_equiv/_refl/_sym/_trans", "kind": "Definition/Lemma", "role": "состояния башни"},
-      {"name": "TowerObservable/tobs_action_at/is_tower_eigenstate/tobs_self_adjoint_observation/qvec_tower_is_proj_sys/normalizable_sub_system/dim1_tower_is_cauchy/tqs_zero/_zero_ip/zero_eigenstate_observation/eigen_norm_sq_observation", "kind": "Definition/Theorem", "role": "★ наблюдаемые, башня=проективная система"}
+      {"name": "firstn_length_le/qvec_trunc/_nth/capped_QVec_dist/_nonneg/_sym/_bounded/_zero_refl/qmin1_triangle/_triangle/list_max_dist_firstn_le/trunc_nonexpand/_compat_eq", "kind": "Lemma/Definition", "role": "★ усечённая метрика (метрические аксиомы)"},
+      {"name": "InfVec/iv_nth/_stable/iv_zero/iv_eq/_refl/_sym/_trans", "kind": "Record/Definition/Lemma", "role": "бесконечные векторы (сетоид)"},
+      {"name": "tower_ip_at/tower_norm_sq_at/_sym/_nonneg/_zero/is_normalizable/zero_is_normalizable/norm_sq_seq_nonneg", "kind": "Definition/Lemma", "role": "скалярное произведение и норма башни"},
+      {"name": "tower_cauchy_schwarz/Qsq_abs/Qabs_le_sq_plus_1/tower_ip_bounded", "kind": "Lemma", "role": "★ Коши-Шварц башни"},
+      {"name": "TowerQState/tqs_ip_at/_bounded/tqs_equiv/_refl/_sym/_trans", "kind": "Record/Definition/Lemma", "role": "состояния башни"},
+      {"name": "TowerObservable/tobs_action_at/is_tower_eigenstate/tobs_self_adjoint_observation/qvec_tower_is_proj_sys/normalizable_sub_system/dim1_tower_is_cauchy/tqs_zero/_zero_ip/zero_eigenstate_observation/eigen_norm_sq_observation", "kind": "Record/Definition/Lemma", "role": "★ наблюдаемые, башня=проективная система"}
     ],
     "key_lemmas": [
       {"name": "qvec_tower_is_proj_sys", "analysis": "Гильбертово пространство КМ построено как проективная башня конечномерных Q-пространств — capped_QVec_dist даёт метрику, tower_cauchy_schwarz и self-adjoint наблюдаемые живут постадийно. Конкретизация вены C для квантовой механики: бесконечномерность — role-limit, не завершённый объект.", "tags": ["hilbert", "tower", "projective", "vein-C"]},

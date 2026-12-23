@@ -8,7 +8,7 @@
     "topic": "divisors as a list, tau/sigma/phi defined from it, the divisors spec, concrete values (tau 12=6, sigma 12=28, phi 12=4) and multiplicativity examples on coprime arguments.",
     "role": "Number-theory foundation (divisor functions). Self-contained (nat). Feeds MobiusDirichlet, book Part XIII.",
     "qed": 23, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith List"],
+    "imports": ["Stdlib: List, PeanoNat, Bool, Lia", "ToS: stdlib.Primes", "ToS: stdlib.GCD", "ToS: numbertheory.PrimeFactorization"],
     "err": {
       "elements": "натуральные n; список делителей divisors n.",
       "roles": "tau/sigma/phi как роли-меры числа (счёт/сумма делителей, тотиент).",
@@ -46,7 +46,7 @@
     "topic": "Modular inverse existence for coprime moduli, CRT existence and uniqueness mod m*n, the CRT pairing bijection, and phi(m*n)=phi(m)*phi(n) for coprime m,n; concrete examples.",
     "role": "Number theory (CRT). Self-contained (nat). Supplies phi multiplicativity to ArithmeticFunctions.",
     "qed": 17, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith List Permutation"],
+    "imports": ["Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation", "ToS: stdlib.Primes", "ToS: stdlib.GCD", "ToS: numbertheory.PrimeFactorization", "ToS: numbertheory.ArithmeticFunctions", "ToS: numbertheory.EulerFermat", "ToS: numbertheory.EulerTheorem"],
     "err": {
       "elements": "вычеты по m, n, m·n; пары вычетов.",
       "roles": "CRT-биекция между Z/mn и Z/m × Z/n; обратимость как роль.",
@@ -84,9 +84,9 @@
     "classical_counterpart": "Euclid's theorem (infinitely many primes) is classical (c. 300 BC); NEW: nothing — a clean nat formalization (a prime above N via N!+1, primes not contained in any finite list), 0 axioms.",
     "title": "Euclid's infinitude of primes",
     "topic": "A prime divides n! for primes up to n; hence there is a prime above any N (via factorial+1), and no finite list contains all primes; example: a prime above 100.",
-    "role": "Number theory (Euclid). Self-contained (nat, uses is_prime/divides/fact).",
+    "role": "Number theory (Euclid). Self-contained (nat, uses is_prime/divides/fact). Imports note (hand-written, moved from the imports field 2026-12-23): stdlib primes (is_prime, fact).",
     "qed": 5, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith List", "stdlib primes (is_prime, fact)"],
+    "imports": ["Stdlib: List, PeanoNat, Lia, Arith, ArithRing, Factorial", "ToS: stdlib.Primes", "ToS: numbertheory.PrimeFactorization"],
     "err": {
       "elements": "простые числа; факториал fact n; конечные списки простых.",
       "roles": "бесконечность простых как ПРАВИЛО (нет конечного списка-всех).",
@@ -121,7 +121,7 @@
     "topic": "The product of residues a*x over x=1..p-1 is a permutation of 1..p-1 (cancellation by coprimality), giving a^(p-1) = 1 mod p; corollary a^p = a; concrete examples (3^6 mod 7, etc.).",
     "role": "Number theory (Fermat, full proof). Self-contained (nat, Permutation).",
     "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith List Permutation", "stdlib primes"],
+    "imports": ["Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation", "ToS: stdlib.Primes", "ToS: numbertheory.PrimeFactorization"],
     "err": {
       "elements": "вычеты 1..p-1; произведения a·x mod p.",
       "roles": "умножение на a = перестановка вычетов (роль-биекция); Ферма как её следствие.",
@@ -159,7 +159,7 @@
     "topic": "The units mod n (coprime residues) as a list, phi = length of units, units closed under multiplication-cancellation, and Euler's theorem a^phi(n)=1 mod n for coprime a; examples (2^phi(9) mod 9, etc.).",
     "role": "Number theory (Euler, generalizing Fermat). Self-contained (nat).",
     "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith List Permutation"],
+    "imports": ["Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation", "ToS: stdlib.Primes", "ToS: stdlib.GCD", "ToS: numbertheory.PrimeFactorization", "ToS: numbertheory.ArithmeticFunctions", "ToS: numbertheory.EulerFermat"],
     "err": {
       "elements": "единицы mod n (взаимно простые вычеты); их список units n.",
       "roles": "группа единиц как роль; умножение на a — перестановка единиц.",
@@ -195,7 +195,7 @@
     "topic": "Dirichlet convolution dconv, its commutativity (via divisor-complement pairing), the Mobius function mu from squarefree factorization, the unit/epsilon/id/phi arithmetic functions, Mobius inversion and Gauss totient sum as examples.",
     "role": "Number theory (Mobius/Dirichlet). Self-contained (nat/Z). Builds on factorization.",
     "qed": 21, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith ZArith List Permutation"],
+    "imports": ["Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, ZArith, Permutation", "ToS: stdlib.Primes", "ToS: numbertheory.ArithmeticFunctions"],
     "err": {
       "elements": "арифметические функции nat→Z; делители и их дополнения.",
       "roles": "свёртка Дирихле как роль-произведение функций; mu как знак по squarefree.",
@@ -210,6 +210,7 @@
       {"name": "factorize_aux/factorize/no_dup_bool/mu", "kind": "Fixpoint/Definition", "role": "факторизация и функция Мёбиуса"},
       {"name": "arith_one/eps/id/phi_Z", "kind": "Definition", "role": "функции 1, eps, id, phi как nat→Z"},
       {"name": "factorize_12/30/mu_1/2/6/30/4/12", "kind": "Example", "role": "конкретные факторизации и значения mu"},
+      {"name": "mu_2", "kind": "Example", "role": ""},
       {"name": "mobius_sum_identity/gauss_totient_sum/mobius_inversion_phi", "kind": "Example", "role": "★ тождества Мёбиуса и Гаусса"},
       {"name": "mobius_id_comm/gauss_comm/dconv_one_r/dconv_mu_one_12", "kind": "Theorem/Lemma/Example", "role": "коммутативность сверток, свертка с 1"}
     ],
@@ -234,7 +235,7 @@
     "topic": "pi(x) = length of the sieve up to x, concrete computed values (pi 10=4, pi 100=25, pi 1000=168), the sieve membership spec, monotonicity, and pi(x)>=1 for x>=2.",
     "role": "Number theory (prime counting, computational). Self-contained (nat, uses sieve).",
     "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith List", "stdlib sieve"],
+    "imports": ["Stdlib: List, PeanoNat, Bool, Lia", "ToS: stdlib.Primes"],
     "err": {
       "elements": "решето sieve x; простые ≤ x.",
       "roles": "pi(x) как роль-счётчик простых до x.",
@@ -270,7 +271,7 @@
     "topic": "prod_list, Euclid's lemma (p|ab => p|a or p|b), existence of a prime factor and of a full factorization, and uniqueness of the prime factorization up to permutation; the FTA and a concrete example.",
     "role": "Number theory (FTA, full proof). Self-contained (nat). Foundational for the cluster.",
     "qed": 21, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith List Permutation"],
+    "imports": ["Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation, Wf_nat", "ToS: stdlib.Primes", "ToS: stdlib.GCD"],
     "err": {
       "elements": "натуральные n; списки простых множителей.",
       "roles": "разложение на простые как роль-представление; единственность = роль-каноничность.",
@@ -310,7 +311,7 @@
     "topic": "Prime-power detection, Lambda in exponent form (the prime if n is a prime power), the multiplicative mangoldt_prod = n identity (log-free), psi in exponent form, and verified values.",
     "role": "Number theory (von Mangoldt/Chebyshev, log-free). Self-contained (nat). Bridges toward the zeta/PNT material.",
     "qed": 15, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith List"],
+    "imports": ["Stdlib: List, PeanoNat, Bool, Lia", "ToS: stdlib.Primes", "ToS: numbertheory.ArithmeticFunctions"],
     "err": {
       "elements": "натуральные n; степени простых; экспонент-форма Lambda.",
       "roles": "Lambda как роль «n=степень простого ⟹ это простое»; psi как сумматорная роль.",
@@ -321,6 +322,7 @@
       {"name": "is_pow_aux/is_prime_power_bool", "kind": "Fixpoint/Definition", "role": "детектор степени простого"},
       {"name": "Lambda_exp/mangoldt_prod/psi_exp", "kind": "Definition", "role": "Lambda, мультипликативная форма, psi (экспоненты)"},
       {"name": "Lambda_1/2/3/4/8/9/6/12", "kind": "Example", "role": "★ значения Lambda (степени простых vs составные)"},
+      {"name": "Lambda_2", "kind": "Example", "role": ""},
       {"name": "mangoldt_prod_12/8/mangoldt_identity_upto_20", "kind": "Example", "role": "★ тождество произведения = n"},
       {"name": "psi_exp_1/4/10/psi_exp_grows", "kind": "Example", "role": "значения psi и рост"}
     ],
@@ -1514,8 +1516,19 @@
     "admitted": 0,
     "axioms": 0,
     "imports": [
-      "Stdlib: Arith, ZArith, Lia, List, Bool, Permutation",
-      "ToS: stdlib.Primes, numbertheory.PrimeFactorization, numbertheory.PrimesAsAlgorithm, numbertheory.FTA, numbertheory.Bezout, numbertheory.ArithmeticFunctions, numbertheory.ChineseRemainder, numbertheory.MobiusDirichlet, zeta.MobiusSpin"
+      "Stdlib: List, PeanoNat, Bool, Lia, Arith, ZArith, Permutation",
+      "ToS: stdlib.Primes",
+      "ToS: stdlib.GCD",
+      "ToS: numbertheory.PrimeFactorization",
+      "ToS: numbertheory.PrimesAsAlgorithm",
+      "ToS: numbertheory.ArithmeticFunctions",
+      "ToS: numbertheory.EulerFermat",
+      "ToS: numbertheory.EulerTheorem",
+      "ToS: numbertheory.ChineseRemainder",
+      "ToS: numbertheory.MobiusDirichlet",
+      "ToS: numbertheory.MangoldtIdentity",
+      "ToS: numbertheory.Bezout",
+      "ToS: zeta.MobiusSpin"
     ],
     "err": {
       "elements": "Натуральные числа n >= 1, конечные списки делителей divisors n, пары делителей dconv_pairs_L/R и вычислимые пары коэффициентов Безу (u, v) in Z * Z.",
@@ -1880,8 +1893,15 @@
     "admitted": 0,
     "axioms": 0,
     "imports": [
-      "Stdlib: Arith, Lia, List, Bool",
-      "ToS: stdlib.Primes, numbertheory.PrimeFactorization, numbertheory.EuclidInfinitude, numbertheory.PrimesAsAlgorithm, numbertheory.PrimeCounting, numbertheory.VonMangoldt, numbertheory.MangoldtIdentity, numbertheory.PsiExpLcm"
+      "Stdlib: List, PeanoNat, Bool, Lia, Arith, Factorial",
+      "ToS: stdlib.Primes",
+      "ToS: numbertheory.PrimeFactorization",
+      "ToS: numbertheory.EuclidInfinitude",
+      "ToS: numbertheory.PrimeCounting",
+      "ToS: numbertheory.PrimesAsAlgorithm",
+      "ToS: numbertheory.VonMangoldt",
+      "ToS: numbertheory.MangoldtIdentity",
+      "ToS: numbertheory.PsiExpLcm"
     ],
     "err": {
       "elements": "Натуральные числа, вычислимые p-адические показатели vp p n, биномиальные коэффициенты binom (2n) n, праймориалы primorial x, значения psi_exp x и конечная цепочка простых Ландау landau_chain.",
@@ -2383,9 +2403,124 @@
     },
     "lemmas": [
       {
+        "name": "product_below",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "product_above",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sum_below",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sum_above",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "two_places_one_value",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "low",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "low_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "low_unique",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "bin",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "bin_range",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "mul_pos_one",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "close_pair_arith",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "a_close_pair",
         "kind": "Lemma",
         "role": "пара с малой щелью"
+      },
+      {
+        "name": "good",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "good_beyond_every_bound",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "a_growing_table",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "gap",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "W",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "code",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "code_parts",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "code_range",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "base_digits",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "code_tells",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "divides_by_remainders",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "two_pairs_compose",
@@ -2406,6 +2541,11 @@
         "name": "every_floor_is_beaten",
         "kind": "Theorem",
         "role": "★ всякий пол побит"
+      },
+      {
+        "name": "gap_over_Q",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "the_process_leaves_every_floor",

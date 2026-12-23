@@ -8,7 +8,7 @@
     "topic": "Abel-damped partial sums, geometric closed forms (half/third powers), and the consistency check that Abel regularization agrees with the Bernoulli/Casimir value in 1D and 3D.",
     "role": "Regularization-consistency leaf of the experimental (Casimir) branch. Self-contained (QArith).",
     "qed": 23, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.BernoulliNumbers", "ToS: experimental.ZetaNegative", "ToS: experimental.CasimirProcess"],
     "err": {
       "elements": "Abel-демпфированные частичные суммы; геометрические хвосты.",
       "roles": "регуляризатор = роль, превращающая расходящуюся сумму в конечное Q-число.",
@@ -44,7 +44,7 @@
     "topic": "A tiny synthesis tying the atomic-physics leaves together: hydrogen is bound, atoms have ionization energy, repulsion at the nucleus.",
     "role": "Summary leaf of the atomic sub-branch. Self-contained.",
     "qed": 5, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.CoulombTower", "ToS: experimental.TwoParticleLattice", "ToS: experimental.HeliumLattice", "ToS: experimental.LithiumLattice"],
     "err": {
       "elements": "связанные состояния атомов; энергия ионизации.",
       "roles": "узел-синтез, собирающий результаты атомной ветви.",
@@ -52,7 +52,7 @@
       "p4": "конечные оценки энергий (Element); чисто резюмирующий файл."
     },
     "lemmas": [
-      {"name": "hydrogen_bound/atoms_are_bound/atoms_have_ionization", "kind": "Theorem", "role": "атомы связаны, есть ионизация"},
+      {"name": "hydrogen_bound/atoms_are_bound/atoms_have_ionization", "kind": "Lemma/Theorem", "role": "атомы связаны, есть ионизация"},
       {"name": "repulsion_at_nucleus/atomic_physics_summary", "kind": "Theorem", "role": "отталкивание у ядра; итог"}
     ],
     "key_lemmas": [
@@ -75,7 +75,7 @@
     "topic": "Rational Bernoulli numbers B0..B8 via the binomial recursion, odd Bernoulli vanish (B3=B5=B7=0), sign pattern, Faulhaber power sums, and negative-argument zeta values zeta(-0..-3).",
     "role": "Arithmetic engine of the Casimir/zeta-regularization branch (feeds CasimirProcess, ZetaNegative, VacuumEnergy). Self-contained (QArith).",
     "qed": 37, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, List, PeanoNat", "ToS: stdlib.Combinatorics", "ToS: SeriesConvergence", "ToS: CauchyReal", "ToS: MonotoneConvergence"],
     "err": {
       "elements": "рациональные числа Бернулли B_n; биномы/факториалы.",
       "roles": "B_n как коэффициенты-роли в Фаульхабере и zeta(-n).",
@@ -84,13 +84,13 @@
     },
     "lemmas": [
       {"name": "qbinom/qfact/qfact_pos/qbinom_0_r/_n_n/_gt", "kind": "Definition/Lemma", "role": "рациональные биномы и факториалы"},
-      {"name": "bernoulli_list/bernoulli/bernoulli_list_length", "kind": "Definition", "role": "список чисел Бернулли"},
-      {"name": "B0_value..B8_value", "kind": "Theorem", "role": "значения B0..B8"},
-      {"name": "B_odd_3/_5/_7", "kind": "Theorem", "role": "★ нечётные числа Бернулли = 0"},
-      {"name": "B2_pos/B4_neg/B6_pos", "kind": "Theorem", "role": "знаковый паттерн"},
+      {"name": "bernoulli_list/bernoulli/bernoulli_list_length", "kind": "Fixpoint/Definition/Lemma", "role": "список чисел Бернулли"},
+      {"name": "B0_value..B8_value", "kind": "Lemma", "role": "значения B0..B8"},
+      {"name": "B_odd_3/_5/_7", "kind": "Lemma", "role": "★ нечётные числа Бернулли = 0"},
+      {"name": "B2_pos/B4_neg/B6_pos", "kind": "Lemma", "role": "знаковый паттерн"},
       {"name": "bernoulli_recursion_1..4", "kind": "Theorem", "role": "рекурсия Бернулли"},
-      {"name": "power_sum/power_sum_1_example/faulhaber_1/power_sum_grows_1/_3/qpow_ge_1/power_sum_diverges", "kind": "Definition/Theorem", "role": "степенные суммы Фаульхабера, расходимость"},
-      {"name": "bernoulli_plus/bernoulli_plus_1/bernoulli_plus_eq/zeta_neg/zeta_neg_0/zeta_neg_ordinary/zeta_neg_1/_2/_3", "kind": "Definition/Theorem", "role": "★ zeta(-n) через Бернулли"}
+      {"name": "power_sum/power_sum_1_example/faulhaber_1/power_sum_grows_1/_3/qpow_ge_1/power_sum_diverges", "kind": "Definition/Lemma/Theorem", "role": "степенные суммы Фаульхабера, расходимость"},
+      {"name": "bernoulli_plus/bernoulli_plus_1/bernoulli_plus_eq/zeta_neg/zeta_neg_0/zeta_neg_ordinary/zeta_neg_1/_2/_3", "kind": "Definition/Lemma/Theorem", "role": "★ zeta(-n) через Бернулли"}
     ],
     "key_lemmas": [
       {"name": "zeta_neg_1", "analysis": "zeta(-1) = -B2/2 = -1/12 как ТОЧНОЕ Q-число через числа Бернулли — расходящаяся сумма 1+2+3+... регуляризуется в рациональное значение. Питает Casimir/Vacuum-ветвь. P4: правило (Бернулли) даёт Element там, где наивная сумма — role-limit.", "tags": ["zeta-negative", "bernoulli", "-1/12"]},
@@ -113,7 +113,7 @@
     "topic": "Casimir energies in 1D/3D as rational multiples of zeta(-3); the raw vacuum sum diverges (exceeds 1000), the regularized Casimir value is exactly rational; sign/force (1D negative, 3D positive, attractive), the 240/720 factors, and dimensional vanishing at d=5,9.",
     "role": "Flagship of the experimental Casimir branch; consumes BernoulliNumbers, parallels VacuumEnergy. Self-contained (QArith).",
     "qed": 33, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.BernoulliNumbers", "ToS: experimental.ZetaNegative"],
     "err": {
       "elements": "моды вакуума; сырая энергия (расходящаяся); регуляризованная энергия Казимира.",
       "roles": "регуляризация = роль; zeta(-3)/Бернулли как источник конечного значения.",
@@ -122,12 +122,13 @@
     },
     "lemmas": [
       {"name": "casimir_1d/casimir_3d/casimir_rational_factor", "kind": "Definition", "role": "энергии Казимира и рациональный множитель"},
-      {"name": "casimir_1d_verified/_3d_verified/six_times_zeta_neg_3/casimir_720_factor/_rational_factor_verified", "kind": "Theorem", "role": "значения через zeta(-3), факторы 240/720"},
+      {"name": "casimir_1d_verified/_3d_verified/six_times_zeta_neg_3/casimir_720_factor/_rational_factor_verified", "kind": "Theorem/Lemma", "role": "значения через zeta(-3), факторы 240/720"},
       {"name": "raw_energy_1d/_3d/_diverges/_3d_diverges/raw_1d_exceeds_1000/_at_3/_3d_at_3/_1d_at_9", "kind": "Definition/Theorem", "role": "★ сырая энергия расходится"},
-      {"name": "casimir_process_1d/_3d/casimir_is_bernoulli_1d/_3d/casimir_1d_is_rational/_3d_is_rational", "kind": "Definition/Theorem", "role": "★ Казимир как процесс = Бернулли, рационален"},
-      {"name": "linear_damping/damping_nonneg/_at_0/damped_energy_1d/damped_1d_example", "kind": "Definition/Theorem", "role": "демпфирование"},
-      {"name": "casimir_ratio_3d_1d/_1d_negative/_3d_positive/casimir_force_attractive/casimir_240_from_zeta", "kind": "Theorem", "role": "знаки, притягивающая сила"},
-      {"name": "energy_vanishes_d5/_d9/energy_nonzero_d3/_d7/zeta_neg_1_sign/_3_sign/_5_sign", "kind": "Theorem", "role": "зануление по размерности; знаки zeta(-n)"},
+      {"name": "raw_energy_1d_diverges", "kind": "Theorem", "role": ""},
+      {"name": "casimir_process_1d/_3d/casimir_is_bernoulli_1d/_3d/casimir_1d_is_rational/_3d_is_rational", "kind": "Theorem/Lemma", "role": "★ Казимир как процесс = Бернулли, рационален"},
+      {"name": "linear_damping/damping_nonneg/_at_0/damped_energy_1d/damped_1d_example", "kind": "Definition/Lemma", "role": "демпфирование"},
+      {"name": "casimir_ratio_3d_1d/_1d_negative/_3d_positive/casimir_force_attractive/casimir_240_from_zeta", "kind": "Lemma", "role": "знаки, притягивающая сила"},
+      {"name": "energy_vanishes_d5/_d9/energy_nonzero_d3/_d7/zeta_neg_1_sign/_3_sign/_5_sign", "kind": "Theorem/Lemma", "role": "зануление по размерности; знаки zeta(-n)"},
       {"name": "casimir_main_theorem", "kind": "Theorem", "role": "★ итог ветви Казимира"}
     ],
     "key_lemmas": [
@@ -151,7 +152,7 @@
     "topic": "Scaled 3D Coulomb energies with a centrifugal term, the hydrogen limit, the n^2 degeneracy as a sum, energy ordering by angular momentum, convergence of the s-wave, ionization, and an explicit honest limitation that accidental degeneracy is only partial on the lattice.",
     "role": "Atomic leaf (3D Coulomb) of the experimental branch; parallels CoulombTower. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.",
     "qed": 50, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.CoulombTower"],
     "err": {
       "elements": "масштабированные энергии 3D-Кулона; центробежный член l(l+1).",
       "roles": "предел сетки = роль (водородный спектр); вырождение n² как роль-кратность.",
@@ -159,13 +160,14 @@
       "p4": "конечная сетка точна (Element); водородный спектр — role-limit процесса (degeneracy_is_cauchy → 0); ПОЛНОЕ (случайное) вырождение НЕ воспроизводится — честное ограничение."
     },
     "lemmas": [
-      {"name": "centrifugal_scaled/scaled_energy_3d/hydrogen_limit_3d/principal_n/degeneracy_process/sum_nat", "kind": "Definition", "role": "энергии, центробежный член, кратность June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "centrifugal_scaled_l0/_nonneg/_positive/_at_l1/_at_l2", "kind": "Theorem", "role": "свойства центробежного члена June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "degeneracy_sum_1/_2/_3/_general", "kind": "Theorem", "role": "★ кратность уровня = n² June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "energy_3d_3_0_0/_3_0_1/_3_1_0/_9_0_1/hydrogen_limit_3d_ground/_eq_1d", "kind": "Theorem", "role": "значения энергий, предел = 1D June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "partial_degeneracy/no_false_degeneracy/limit_3d_negative/s_wave_ratios/angular_momentum_raises/energy_ordering_s_wave/ground_state_minimum/ground_negative_3d", "kind": "Theorem", "role": "вырождение, упорядочение по l June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "p4_finiteness_3d/finite_splitting/principal_n_examples/energy_at_principal/deviation_3d_formula/_positive", "kind": "Theorem", "role": "конечность, расщепление, отклонение June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "degeneracy_process_formula/_l0/_positive/centrifugal_upper_bound/Q_bound_over_K/convergence_3d/splitting_vanishes/splitting_rate/degeneracy_is_cauchy/degeneracy_limit_zero/convergence_3d_s_wave", "kind": "Theorem", "role": "★ сходимость спектра как процесс"},
+      {"name": "centrifugal_scaled/scaled_energy_3d/hydrogen_limit_3d/principal_n/degeneracy_process/sum_nat", "kind": "Definition/Fixpoint", "role": "энергии, центробежный член, кратность June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "centrifugal_scaled_l0/_nonneg/_positive/_at_l1/_at_l2", "kind": "Lemma", "role": "свойства центробежного члена June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "scaled_energy_3d_l0", "kind": "Lemma", "role": ""},
+      {"name": "degeneracy_sum_1/_2/_3/_general", "kind": "Lemma", "role": "★ кратность уровня = n² June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "energy_3d_3_0_0/_3_0_1/_3_1_0/_9_0_1/hydrogen_limit_3d_ground/_eq_1d", "kind": "Lemma", "role": "значения энергий, предел = 1D June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "partial_degeneracy/no_false_degeneracy/limit_3d_negative/s_wave_ratios/angular_momentum_raises/energy_ordering_s_wave/ground_state_minimum/ground_negative_3d", "kind": "Theorem/Lemma", "role": "вырождение, упорядочение по l June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "p4_finiteness_3d/finite_splitting/principal_n_examples/energy_at_principal/deviation_3d_formula/_positive", "kind": "Lemma/Theorem", "role": "конечность, расщепление, отклонение June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "degeneracy_process_formula/_l0/_positive/centrifugal_upper_bound/Q_bound_over_K/convergence_3d/splitting_vanishes/splitting_rate/degeneracy_is_cauchy/degeneracy_limit_zero/convergence_3d_s_wave", "kind": "Theorem/Lemma", "role": "★ сходимость спектра как процесс"},
       {"name": "ionization_3d/coulomb_3d_summary/coulomb_3d_honest_limitation/principal_energy_ratio/no_accidental_degeneracy/partial_vs_full_degeneracy/coulomb_3d_complete/process_view_degeneracy/coulomb_3d_main_theorem", "kind": "Theorem", "role": "★ ионизация, ЧЕСТНОЕ ограничение про вырождение"}
     ],
     "key_lemmas": [
@@ -189,7 +191,7 @@
     "topic": "A grid Coulomb Hamiltonian with kinetic/Coulomb coefficients, optimal grid length, scaled energies, the hydrogen limit matching textbook -1/n^2 with positive but decreasing deviation, ionization, and explicit diagonal-limitation honesty.",
     "role": "Atomic leaf (1D Coulomb tower); parallels CoulombFull3D. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.",
     "qed": 42, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence"],
     "err": {
       "elements": "сеточный гамильтониан Кулона; диагональные энергии.",
       "roles": "башня сеток = роль (водородный предел); оптимальная длина сетки.",
@@ -199,11 +201,11 @@
     "lemmas": [
       {"name": "inject_Z_S_pos/_neq_0/pos_Q_mul_nonzero/four_n_neq_0/Q_div_swap", "kind": "Lemma", "role": "Q-арифметические леммы June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
       {"name": "grid_dx/kinetic_coeff/coulomb_coeff/diag_energy/optimal_L/energy_at_opt/scaled_energy/hydrogen_limit/textbook_hydrogen", "kind": "Definition", "role": "сетка, коэффициенты, энергии June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "grid_dx_example/diag_energy_2_9_0/optimal_L_2/energy_at_opt_2_0/scaled_energy_1_0/_3_0/_9_0/_3_1/_formula", "kind": "Theorem", "role": "конкретные значения June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "ground_scaled/_negative/excited_scaled/energy_increases_with_n/_closer_with_N", "kind": "Theorem", "role": "основное/возбуждённые, монотонность June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "deviation_formula/_positive/_decreases/convergence_general/_uniform", "kind": "Theorem", "role": "★ отклонение убывает, равномерная сходимость June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "hydrogen_limit_ground/_excited/_n2/limit_negative/_increases/ionization/limit_ratio/textbook_ground/_excited/_ratio", "kind": "Theorem", "role": "★ водородный предел = учебный −1/n² June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "diagonal_honest/both_ground_negative/p4_finiteness/hydrogen_convergence_theorem/diagonal_limitation_theorem/hydrogen_summary/coulomb_tower_complete/process_well_defined", "kind": "Theorem", "role": "★ честность диагональной аппроксимации June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."}
+      {"name": "grid_dx_example/diag_energy_2_9_0/optimal_L_2/energy_at_opt_2_0/scaled_energy_1_0/_3_0/_9_0/_3_1/_formula", "kind": "Lemma/Theorem", "role": "конкретные значения June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "ground_scaled/_negative/excited_scaled/energy_increases_with_n/_closer_with_N", "kind": "Lemma", "role": "основное/возбуждённые, монотонность June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "deviation_formula/_positive/_decreases/convergence_general/_uniform", "kind": "Theorem/Lemma", "role": "★ отклонение убывает, равномерная сходимость June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "hydrogen_limit_ground/_excited/_n2/limit_negative/_increases/ionization/limit_ratio/textbook_ground/_excited/_ratio", "kind": "Lemma/Theorem", "role": "★ водородный предел = учебный −1/n² June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "diagonal_honest/both_ground_negative/p4_finiteness/hydrogen_convergence_theorem/diagonal_limitation_theorem/hydrogen_summary/coulomb_tower_complete/process_well_defined", "kind": "Theorem/Lemma", "role": "★ честность диагональной аппроксимации June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."}
     ],
     "key_lemmas": [
       {"name": "hydrogen_convergence_theorem", "analysis": "Водородный спектр −1/n² восстанавливается как РАВНОМЕРНО СХОДЯЩИЙСЯ процесс измельчения сетки (deviation_decreases, convergence_uniform) — вена C. Спектр — role-limit правила-диагонализации, не платонистский объект.", "tags": ["process", "convergence", "hydrogen", "vein-C"]},
@@ -226,7 +228,7 @@
     "topic": "A Z=2 diagonal Coulomb estimate for helium: ground-state energy at small grids, ionization energy, and that adding repulsion raises the energy.",
     "role": "Atomic leaf (helium). Self-contained (QArith).",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.TwoParticleLattice"],
     "err": {
       "elements": "Z=2 диагональные энергии гелия; отталкивание электронов.",
       "roles": "оценка основного состояния как роль; ионизация.",
@@ -235,10 +237,10 @@
     },
     "lemmas": [
       {"name": "Z_He/he_diagonal", "kind": "Definition", "role": "заряд, диагональ гамильтониана"},
-      {"name": "he_diag_K3_00/_11/_02", "kind": "Theorem", "role": "элементы диагонали"},
-      {"name": "he_ground_estimate/he_ground_K3/_K4", "kind": "Definition/Theorem", "role": "оценка основного состояния"},
-      {"name": "he_ionization/_K3/_positive_K3/he_ground_below_ion", "kind": "Theorem", "role": "ионизация положительна"},
-      {"name": "he_no_repulsion/_K3/repulsion_raises_energy/he_first_verified", "kind": "Theorem", "role": "★ отталкивание повышает энергию"}
+      {"name": "he_diag_K3_00/_11/_02", "kind": "Lemma", "role": "элементы диагонали"},
+      {"name": "he_ground_estimate/he_ground_K3/_K4", "kind": "Definition/Lemma", "role": "оценка основного состояния"},
+      {"name": "he_ionization/_K3/_positive_K3/he_ground_below_ion", "kind": "Definition/Lemma", "role": "ионизация положительна"},
+      {"name": "he_no_repulsion/_K3/repulsion_raises_energy/he_first_verified", "kind": "Definition/Lemma/Theorem", "role": "★ отталкивание повышает энергию"}
     ],
     "key_lemmas": [
       {"name": "repulsion_raises_energy", "analysis": "Электрон-электронное отталкивание повышает энергию гелия (he_no_repulsion vs с отталкиванием) — простое, но корректное следствие на конечной сетке. Содержательной уникальности нет.", "tags": ["helium", "repulsion"]}
@@ -260,7 +262,7 @@
     "topic": "2S/2P energies and their splitting as a convergent process; the splitting is order-one and nonzero, but the file explicitly argues it is an artifact of breaking accidental degeneracy on the diagonal lattice — the off-diagonal coupling that would give the real Lamb shift is zero.",
     "role": "Atomic leaf (Lamb shift) with an explicit honest-assessment; phase-3 experimental. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.",
     "qed": 42, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.CoulombTower", "ToS: experimental.CoulombFull3D"],
     "err": {
       "elements": "энергии 2S/2P; расщепление как процесс.",
       "roles": "расщепление = роль; но здесь — АРТЕФАКТ снятия случайного вырождения, не физический сдвиг Лэмба.",
@@ -269,11 +271,11 @@
     },
     "lemmas": [
       {"name": "energy_2S/energy_2P/lamb_splitting/splitting_limit/off_diagonal_coupling", "kind": "Definition", "role": "энергии, расщепление, вне-диагональный член June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "energy_2S_at_3/2P_at_3/splitting_at_1/_3/_9/_19/_0/_computable/_limit_value", "kind": "Theorem", "role": "значения расщепления June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "centrifugal_01/splitting_formula/_deviation/_converges/_is_cauchy/_nonzero/_monotone", "kind": "Theorem", "role": "★ сходимость расщепления June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "energy_2S_converges/2P_converges/limits_differ/2S_nonpositive/splitting_deviation_abs/_rate_bound/our_splitting_is_order_one", "kind": "Theorem", "role": "сходимость энергий, порядок величины June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "textbook_2S_2P_degenerate/diagonal_breaks_accidental/splitting_artifact_not_lamb_shift/off_diagonal_is_zero/full_hamiltonian_needed", "kind": "Theorem", "role": "★ ЧЕСТНО: расщепление = артефакт, не сдвиг Лэмба June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "p4_splitting_computable/energy_gap_shrinks/splitting_crosses_zero/framework_established/lamb_shift_convergence_theorem/_honest_assessment/_process_view/_framework_theorem", "kind": "Theorem", "role": "★ честная оценка, рамка June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "energy_2S_at_3/2P_at_3/splitting_at_1/_3/_9/_19/_0/_computable/_limit_value", "kind": "Lemma", "role": "значения расщепления June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "centrifugal_01/splitting_formula/_deviation/_converges/_is_cauchy/_nonzero/_monotone", "kind": "Lemma/Theorem", "role": "★ сходимость расщепления June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "energy_2S_converges/2P_converges/limits_differ/2S_nonpositive/splitting_deviation_abs/_rate_bound/our_splitting_is_order_one", "kind": "Theorem/Lemma", "role": "сходимость энергий, порядок величины June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "textbook_2S_2P_degenerate/diagonal_breaks_accidental/splitting_artifact_not_lamb_shift/off_diagonal_is_zero/full_hamiltonian_needed", "kind": "Theorem/Lemma", "role": "★ ЧЕСТНО: расщепление = артефакт, не сдвиг Лэмба June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "p4_splitting_computable/energy_gap_shrinks/splitting_crosses_zero/framework_established/lamb_shift_convergence_theorem/_honest_assessment/_process_view/_framework_theorem", "kind": "Lemma/Theorem", "role": "★ честная оценка, рамка June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
       {"name": "phase3_verified_results/phase3_open_questions/lamb_shift_complete/experimental_phase3_main/verification_table_entry_partial_degeneracy/_centrifugal_splitting", "kind": "Theorem", "role": "верифицированное vs открытое"}
     ],
     "key_lemmas": [
@@ -297,7 +299,7 @@
     "topic": "Z=3 lithium with Slater 1s screening, an inner-electron count, effective charge Z_eff, outer/inner/total energies (all negative) and a positive ionization energy.",
     "role": "Atomic leaf (lithium). Self-contained (QArith).",
     "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat"],
     "err": {
       "elements": "Z=3; экранирование Слейтера; эффективный заряд Z_eff.",
       "roles": "экранирование = роль (уменьшает эффективный заряд внешнего электрона).",
@@ -306,9 +308,9 @@
     },
     "lemmas": [
       {"name": "Z_Li/slater_1s_screen/n_inner_Li/sigma_Li/Z_effective_Li", "kind": "Definition", "role": "заряд, экранирование, Z_eff"},
-      {"name": "Z_eff_Li_value/_positive", "kind": "Theorem", "role": "значение Z_eff"},
-      {"name": "li_outer_energy/_value/li_inner_energy/_value/li_total_energy", "kind": "Definition/Theorem", "role": "энергии внешнего/внутреннего/всего"},
-      {"name": "li_inner_negative/li_outer_negative/li_ionization/_positive", "kind": "Theorem", "role": "знаки энергий, ионизация"}
+      {"name": "Z_eff_Li_value/_positive", "kind": "Lemma", "role": "значение Z_eff"},
+      {"name": "li_outer_energy/_value/li_inner_energy/_value/li_total_energy", "kind": "Definition/Lemma", "role": "энергии внешнего/внутреннего/всего"},
+      {"name": "li_inner_negative/li_outer_negative/li_ionization/_positive", "kind": "Lemma/Definition", "role": "знаки энергий, ионизация"}
     ],
     "key_lemmas": [
       {"name": "Z_eff_Li_value", "analysis": "Эффективный заряд лития Z_eff = Z − sigma по Слейтеру — стандартная оценка экранирования над Q. Уникальности нет.", "tags": ["lithium", "screening", "z-eff"]}
@@ -330,7 +332,7 @@
     "topic": "A two-particle Coulomb lattice: the product dimension (quadratic in grid), an injective flatten index, nuclear potential at center, electron repulsion (same-site/adjacent), and per-particle kinetic energy.",
     "role": "Atomic-composition infrastructure (two-electron). Self-contained (QArith).",
     "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence"],
     "err": {
       "elements": "двухчастичное пространство (тензор); индекс flatten.",
       "roles": "flatten = роль-кодирование пары в один индекс; потенциалы как роли.",
@@ -339,9 +341,9 @@
     },
     "lemmas": [
       {"name": "two_particle_dim/flatten/nat_dist/nuclear_potential/electron_repulsion/kinetic_per_particle/two_particle_diag", "kind": "Definition", "role": "размерность, индекс, потенциалы"},
-      {"name": "dim_K3/_K4/_K5/dim_quadratic", "kind": "Theorem", "role": "размерность = K²"},
-      {"name": "flatten_bound/_injective/_origin", "kind": "Theorem", "role": "★ flatten инъективен"},
-      {"name": "nuclear_He_at_center/repulsion_same/_adjacent/_same_site/_symmetric/kinetic_at_K3/nat_dist_sym", "kind": "Theorem", "role": "потенциалы, симметрия"}
+      {"name": "dim_K3/_K4/_K5/dim_quadratic", "kind": "Lemma", "role": "размерность = K²"},
+      {"name": "flatten_bound/_injective/_origin", "kind": "Lemma", "role": "★ flatten инъективен"},
+      {"name": "nuclear_He_at_center/repulsion_same/_adjacent/_same_site/_symmetric/kinetic_at_K3/nat_dist_sym", "kind": "Lemma", "role": "потенциалы, симметрия"}
     ],
     "key_lemmas": [
       {"name": "flatten_injective", "analysis": "Инъективное кодирование пары частиц в один индекс (flatten) — корректная тензорная индексация над конечной сеткой. Инфраструктура для двухэлектронных оценок.", "tags": ["tensor", "flatten", "injective"]}
@@ -363,7 +365,7 @@
     "topic": "Zero-point energy in 1D/3D as half a power sum: the raw vacuum energy is increasing and NOT Cauchy (diverges), but it equals the Casimir/Bernoulli rational value after regularization; 'the vacuum-energy problem is dissolved' and 'no infinity' are proven.",
     "role": "Companion to CasimirProcess; the 'problem dissolution' statement of the vacuum branch. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.",
     "qed": 44, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.BernoulliNumbers", "ToS: experimental.ZetaNegative", "ToS: experimental.CasimirProcess"],
     "err": {
       "elements": "нулевая энергия (ZPE) 1D/3D; половина степенной суммы.",
       "roles": "регуляризация = роль; Казимир/Бернулли как конечное значение.",
@@ -372,12 +374,16 @@
     },
     "lemmas": [
       {"name": "Qpow_exp_1/partial_sum_scale_local/_ext/Qle_Qabs", "kind": "Lemma", "role": "Q-арифметические леммы June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "zpe_1d/vacuum_energy_1d/zpe_3d/vacuum_energy_3d/find_stage_1d", "kind": "Definition", "role": "ZPE и вакуумная энергия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "vacuum_1d_at_0/_1/_2/_9/3d_at_0/_3/zpe_1d_pos/3d_nonneg/_pos", "kind": "Theorem", "role": "значения, положительность June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "zpe_1d/vacuum_energy_1d/zpe_3d/vacuum_energy_3d/find_stage_1d", "kind": "Definition/Fixpoint", "role": "ZPE и вакуумная энергия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "vacuum_1d_at_0/_1/_2/_9/3d_at_0/_3/zpe_1d_pos/3d_nonneg/_pos", "kind": "Lemma", "role": "значения, положительность June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
       {"name": "vacuum_1d_is_half_power_sum/3d_is_half_power_sum/_increasing/_nonneg/_diverges/3d_diverges/1d_faulhaber", "kind": "Theorem", "role": "★ ½ степенной суммы; расходится June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "vacuum_1d_increasing", "kind": "Lemma", "role": ""},
+      {"name": "vacuum_1d_nonneg", "kind": "Lemma", "role": ""},
+      {"name": "vacuum_1d_diverges", "kind": "Theorem", "role": ""},
+      {"name": "find_stage_example", "kind": "Lemma", "role": ""},
       {"name": "vacuum_1d_not_cauchy/3d_not_cauchy", "kind": "Theorem", "role": "★ сырая ZPE НЕ Коши June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "vacuum_casimir_1d/3d/vacuum_finite_1d/3d/vacuum_step_zpe_1d/3d/vacuum_three_level_1d/3d/vacuum_casimir_bridge/1d_positive/3d_positive", "kind": "Theorem", "role": "★ регуляризованное = Казимир, конечно June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
-      {"name": "vacuum_problem_dissolved/_proof/dissolution_1d/3d/no_infinity_1d/3d/vacuum_energy_summary_1d/3d/vacuum_main_theorem", "kind": "Theorem", "role": "★ ПРОБЛЕМА РАСТВОРЕНА, нет бесконечности June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."}
+      {"name": "vacuum_casimir_1d/3d/vacuum_finite_1d/3d/vacuum_step_zpe_1d/3d/vacuum_three_level_1d/3d/vacuum_casimir_bridge/1d_positive/3d_positive", "kind": "Lemma/Theorem", "role": "★ регуляризованное = Казимир, конечно June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."},
+      {"name": "vacuum_problem_dissolved/_proof/dissolution_1d/3d/no_infinity_1d/3d/vacuum_energy_summary_1d/3d/vacuum_main_theorem", "kind": "Definition/Theorem", "role": "★ ПРОБЛЕМА РАСТВОРЕНА, нет бесконечности June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md."}
     ],
     "key_lemmas": [
       {"name": "vacuum_problem_dissolved", "analysis": "Флагман: «проблема вакуумной энергии растворена» как ТЕОРЕМА. Связка vacuum_1d_not_cauchy (сырая ZPE расходится = role-limit) + vacuum_casimir (регуляризованное значение рационально = Element) делает «нет бесконечности» доказанным фактом, а не риторикой. Чистая вена C: правило-сумма заменяет завершённый расходящийся объект.", "tags": ["vacuum-dissolved", "no-infinity", "vein-C"]},
@@ -400,7 +406,7 @@
     "topic": "zeta(-4..-8) via Bernoulli, the trivial zeros at -2,-4,-6,-8 (from odd Bernoulli vanishing), Faulhaber power sums, the contrast that naive natural/cube sums diverge while zeta(-1),zeta(-3) are finite, and that zeta(-1),zeta(-3) are nonzero.",
     "role": "Companion to BernoulliNumbers; the trivial-zeros leaf. Self-contained (QArith).",
     "qed": 32, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.BernoulliNumbers", "ToS: zeta.ZetaProcess"],
     "err": {
       "elements": "значения zeta(-n); числа Бернулли B_{n+1}.",
       "roles": "тривиальный нуль = роль (zeta(-2k)=0 из B_odd=0); регуляризованное конечное значение.",
@@ -408,12 +414,12 @@
       "p4": "наивные суммы — role-limit (расходятся); zeta(-n) — конечный Element через Бернулли; тривиальные нули — точные рациональные нули."
     },
     "lemmas": [
-      {"name": "zeta_neg_4/_5/_6/_7/_8/B9_odd_zero", "kind": "Theorem", "role": "значения zeta(-4..-8)"},
-      {"name": "trivial_zero_at_2/_4/_6/_8/_via_bernoulli_3/_5/_7", "kind": "Theorem", "role": "★ тривиальные нули из B_odd=0"},
-      {"name": "power_sum_2_example/faulhaber_2_at_3/3_at_2/3_square/3_square_5", "kind": "Theorem", "role": "суммы Фаульхабера"},
-      {"name": "harmonic_diverges/sum_of_naturals_diverges/sum_of_cubes_diverges/naive_sum_exceeds_100", "kind": "Theorem", "role": "★ наивные суммы расходятся"},
-      {"name": "zeta_neg_1_is_finite/_3_is_finite/zeta_2_converges/_3_converges/_neg_1_uses_B2/_neg_3_uses_B4/zeta_2_bounded", "kind": "Theorem", "role": "★ регуляризованные конечны"},
-      {"name": "zeta_neg_1_nonzero/_neg_3_nonzero/_neg_5_nonzero", "kind": "Theorem", "role": "zeta(-1),(-3),(-5) ≠ 0"}
+      {"name": "zeta_neg_4/_5/_6/_7/_8/B9_odd_zero", "kind": "Theorem/Lemma", "role": "значения zeta(-4..-8)"},
+      {"name": "trivial_zero_at_2/_4/_6/_8/_via_bernoulli_3/_5/_7", "kind": "Lemma", "role": "★ тривиальные нули из B_odd=0"},
+      {"name": "power_sum_2_example/faulhaber_2_at_3/3_at_2/3_square/3_square_5", "kind": "Lemma", "role": "суммы Фаульхабера"},
+      {"name": "harmonic_diverges/sum_of_naturals_diverges/sum_of_cubes_diverges/naive_sum_exceeds_100", "kind": "Theorem/Lemma", "role": "★ наивные суммы расходятся"},
+      {"name": "zeta_neg_1_is_finite/_3_is_finite/zeta_2_converges/_3_converges/_neg_1_uses_B2/_neg_3_uses_B4/zeta_2_bounded", "kind": "Theorem/Lemma", "role": "★ регуляризованные конечны"},
+      {"name": "zeta_neg_1_nonzero/_neg_3_nonzero/_neg_5_nonzero", "kind": "Lemma", "role": "zeta(-1),(-3),(-5) ≠ 0"}
     ],
     "key_lemmas": [
       {"name": "trivial_zero_at_2", "analysis": "Тривиальный нуль zeta(-2)=0 выводится из зануления нечётных чисел Бернулли (B3=0) — точный рациональный нуль, а не приближение. Связывает арифметику Бернулли с нулями дзеты (ср. zeta/ кластер).", "tags": ["trivial-zero", "bernoulli", "zeta"]},

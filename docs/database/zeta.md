@@ -13,16 +13,49 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** is_approx_zero of partial zeta, an approx-zero tree (decidable, monotone, thin), margins decreasing, and strip_three_forms_equiv (zeros <-> process <-> fixed-point).
 - **Role.** Zeta/RH (epsilon framing). Self-contained. Book Part XIII.
 - **Counts.** Qed 34 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Bool, Qround, List, Classical_Pred_Type; ToS: CauchyReal; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ZetaExplicitModulus; ToS: zeta.ZetaZeros; ToS: zeta.RH_Statement; ToS: zeta.ZeroStructure; ToS: stdlib.TComplex
 - **E/R/R.** _Elements:_ частичные суммы дзеты; приближённые нули. _Roles:_ Три эквивалентные формы утверждения о процессах полосы (нули/процесс/неподвижная точка). _Rules:_ approx_zero_tree decidable/monotone; strip_three_forms_equiv. _P4:_ Разрешимое дерево приближённых нулей частичных сумм + три эквивалентные формы утверждения о процессах полосы; margins убывают как процесс.
 - **Classical counterpart.** Approximate zeros of partial zeta sums and an epsilon-RH are an analytic-number-theory device; NEW is only the P4 framing: a decidable tree of approximate zeros and three equivalent forms (zeros / process / fixed-point) of a statement about strip processes, strip_three_forms_equiv, axiom-free.
 - **Tags.** zeta, RH, three-equivalence, fixed-point, new-framing
 
-**Lemmas (1):**
+**Lemmas (34):**
 
 | name | kind | role |
 |---|---|---|
-| `is_approx_zero approx_zero_tree_decidable approx_zeros_enumerable strip_three_forms_equiv margin_decreasing/vanishes zeta_partial_positive integer_zeta_not_zero` | Definition/Lemma | приближённые нули, дерево, RH-эквивалентность |
+| `inject_Z_pos` | Lemma |  |
+| `inject_Z_le` | Lemma |  |
+| `Qpow_pos` | Lemma |  |
+| `is_approx_zero approx_zero_tree_decidable approx_zeros_enumerable strip_three_forms_equiv margin_decreasing/vanishes zeta_partial_positive integer_zeta_not_zero` | Definition/Lemma/Theorem | приближённые нули, дерево, RH-эквивалентность |
+| `approx_zero_tree` | Definition |  |
+| `Qpow_1_l` | Lemma |  |
+| `zeta_partial_at_0` | Lemma |  |
+| `approx_zero_tree_root` | Lemma |  |
+| `approx_zero_collection` | Definition |  |
+| `approx_zero_weaken` | Lemma |  |
+| `zeta_k2_not_approx_zero` | Lemma |  |
+| `zeta_1_unbounded` | Lemma |  |
+| `zeta_1_no_approx_zero` | Lemma |  |
+| `approx_tree_root_alive` | Lemma |  |
+| `approx_collection_well_defined` | Lemma |  |
+| `approx_tree_monotone` | Lemma |  |
+| `approx_collection_monotone` | Lemma |  |
+| `approx_zeros_enumerable_structural` | Lemma |  |
+| `approx_collection_thin` | Lemma |  |
+| `zeta_partial_0` | Lemma |  |
+| `zeta_lower_bound` | Lemma |  |
+| `margin_positive` | Lemma |  |
+| `zeta_k_at_0_in_tree` | Lemma |  |
+| `is_critical_epsilon` | Definition |  |
+| `critical_epsilon_concept` | Lemma |  |
+| `critical_epsilon_bracketed` | Lemma |  |
+| `zero_vs_approx` | Lemma |  |
+| `strip_on_line_implies_re_to_half` | Lemma |  |
+| `strip_re_to_half_implies_self_reflect` | Lemma |  |
+| `strip_self_reflect_implies_on_line` | Lemma |  |
+| `tree_depth` | Definition |  |
+| `margin_at_depth` | Definition |  |
+| `margin_at_depth_pos` | Lemma |  |
+| `zeta_partial_k0_grows` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -40,16 +73,35 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Finite matrix calculus on K-node truncations (sum_nodes/mat_mul_at), the commutator of mult_adj and add_adj, symmetry of both adjacencies, commutator antisymmetry, the general law Tr([M,A]^2) <= 0 for every K, and the concrete values -128/-268/-476 now DERIVED by vm_compute.
 - **Role.** Zeta (arithmetic commutator, derived). Imports DivisibilityGraph (the real operators). June 2026 forward-fix: the hardcoded value table replaced by the actual matrix computation — values matched; + general theorem tr_comm_sq_nonpos.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Arith, Bool, Qabs, Lqa; ToS: zeta.DivisibilityGraph
 - **E/R/R.** _Elements:_ арифметический коммутатор. _Roles:_ некоммутативность как аналогия Гейзенберга. _Rules:_ comm_grows; noncomm; comm_monotone. _P4:_ след коммутатора ВЫЧИСЛЕН из настоящих операторов на конечном обрезе (P4); негативность — ОБЩАЯ теорема из антисимметрии; Гейзенберг-фрейминг остаётся аналогией (без неравенства неопределённости).
 - **Classical counterpart.** Tr([M,A]^2) <= 0 for symmetric real matrices is standard linear algebra; NEW: nothing mathematically — but since June 2026 the file is honest machinery: the trace is COMPUTED from the actual divisibility/successor adjacency operators (was a hardcoded lookup; values verified to match: -128/-268/-476), with the general nonpositivity law derived from commutator antisymmetry.
 - **Tags.** zeta, commutator, derived, methods
 
-**Lemmas (1):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
+| `sum_nodes` | Fixpoint |  |
+| `mat_mul_at` | Definition |  |
+| `comm_at` | Definition |  |
 | `tr_comm_sq_arith comm_12/20/30 comm_grows noncomm comm_negative comm_monotone` | Definition/Lemma | коммутатор, рост, некоммутативность |
+| `sum_nodes_ext` | Lemma |  |
+| `mult_adj_symmetric` | Lemma |  |
+| `add_adj_symmetric` | Lemma |  |
+| `mat_mul_swap` | Lemma |  |
+| `comm_antisymmetric` | Lemma |  |
+| `sum_nodes_nonpos` | Lemma |  |
+| `tr_comm_sq_nonpos` | Theorem |  |
+| `comm_grows_20_30` | Lemma |  |
+| `comm_grows_12_20` | Lemma |  |
+| `arithmetic_larger_20` | Lemma |  |
+| `arithmetic_larger_12` | Lemma |  |
+| `noncomm_12` | Lemma |  |
+| `noncomm_20` | Lemma |  |
+| `comm_negative_12` | Lemma |  |
+| `comm_negative_20` | Lemma |  |
+| `comm_trivial` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -67,16 +119,20 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** A synthesis tying noncommutative arithmetic, commutator growth, Mobius spin types, the critical hierarchy, Ising structure, and Mertens oscillation.
 - **Role.** Zeta synthesis (Heisenberg analogies). Self-contained. June 2026 honest layering: commutator core DERIVED (real operators + general nonpositivity law, +commutator_trace_nonpositive), Mobius/Mertens real computations; Lee-Yang loci and critical exponents remain ANALOGY-DATA (enum labels + literature constants).
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** ToS zeta files
+- **Imports.** Stdlib: QArith, ZArith, Lia, Arith, Qabs; ToS: zeta.DivisibilityGraph; ToS: zeta.ArithmeticCommutator; ToS: zeta.MobiusSpin; ToS: zeta.LeeYangAnalogy; ToS: zeta.PrimeCountingCritical
 - **E/R/R.** _Elements:_ арифметические аналогии Гейзенберга. _Roles:_ синтез как роль сборки аналогий. _Rules:_ commutator_growth; mobius_spin; mertens_oscillation. _P4:_ сборка аналогий (Element); эвристика.
 - **Classical counterpart.** Bundling the arithmetic-Heisenberg analogies (Mobius spin, commutator growth, Mertens) is exposition; NEW: nothing — a synthesis of the zeta toy-analogies.
 - **Tags.** zeta, synthesis, heisenberg, exposition
 
-**Lemmas (1):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
 | `arithmetic_heisenberg_synthesis noncommutative_arithmetic commutator_growth mobius_spin_types critical_hierarchy ising_structure mertens_oscillation` | Theorem | синтез Гейзенберг-аналогий |
+| `commutator_trace_nonpositive` | Theorem |  |
+| `zero_theorem_analogy` | Theorem |  |
+| `pnt_accuracy` | Theorem |  |
+| `hub_structure` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -94,16 +150,38 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** TComplex, harmonic = zeta(1) (divergent), zeta at integers (real, bounded, in [1,2]), pole strength unbounded, the zeta dichotomy (bounded process vs divergent at 1).
 - **Role.** Zeta (complex values/pole). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 29 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, ZArith.ZArith, Arith.PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: stdlib.TComplex; ToS: zeta.ZetaProcess; ToS: zeta.ZetaExplicitModulus
 - **E/R/R.** _Elements:_ комплексная дзета TComplex; гармонический ряд. _Roles:_ дзета как процесс; полюс в 1 как role-limit. _Rules:_ harmonic_diverges; zeta_integer bounded; zeta_dichotomy. _P4:_ дзета — процесс частичных сумм; полюс в s=1 (harmonic_diverges) = role-limit; иначе ограничен (Element).
 - **Classical counterpart.** Zeta at integer points (harmonic divergence at 1, convergence and bounds elsewhere) is classical; NEW: nothing — exact Q complex-zeta values with a pole-strength dichotomy.
 - **Tags.** zeta, complex, pole, process, new-framing
 
-**Lemmas (1):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
+| `harmonic_sum` | Fixpoint |  |
 | `TComplex harmonic_eq_zeta_1 harmonic_diverges zeta_complex_at_integer zeta_integer_real/bounded zeta_dichotomy zeta_process_bounded zeta_1_unbounded pole_strength complex_zeta_summary` | Definition/Lemma | комплексная дзета, полюс, дихотомия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `harmonic_sum_0` | Lemma |  |
+| `harmonic_sum_1` | Lemma |  |
+| `harmonic_sum_pos` | Lemma |  |
+| `harmonic_sum_nonneg` | Lemma |  |
+| `harmonic_sum_increasing` | Lemma |  |
+| `zeta_integer_re` | Lemma |  |
+| `zeta_integer_norm` | Lemma |  |
+| `zeta_partial_ge_1` | Theorem |  |
+| `zeta_partial_le_2` | Theorem |  |
+| `zeta_partial_positive` | Theorem |  |
+| `zeta_at_1_is_harmonic` | Lemma |  |
+| `harmonic_ge_1` | Lemma |  |
+| `harmonic_sum_2` | Lemma |  |
+| `harmonic_sum_4_ge_2` | Lemma |  |
+| `harmonic_monotone` | Lemma |  |
+| `pole_unbounded` | Theorem |  |
+| `zeta_computable` | Lemma |  |
+| `pole_gap_nonneg` | Lemma |  |
+| `pole_gap_grows` | Lemma |  |
+| `zeta_2_in_interval` | Theorem |  |
+| `modulus_bound_integer` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -121,16 +199,61 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** A Euclidean critical metric, reflect_isometry and reflect_not_contraction_euclidean, a weighted distance, a corrected reflect-iterate moving toward Re=1/2, and the critical line minimizing reflect-distance.
 - **Role.** Zeta/RH FLAGSHIP (vein C/E sharp observation). Book Part XIII flagship. Self-contained. June 2026: with the upstream FE axiom eliminated, reflect_zero_nontrivial / strip_on_line_symmetric are Closed under the global context (verified).
 - **Counts.** Qed 43 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: stdlib.TComplex; ToS: zeta.ZetaZeros; ToS: zeta.ZetaProcess; ToS: zeta.FunctionalEquation; ToS: zeta.RH_Statement; ToS: FixedPoint
 - **E/R/R.** _Elements:_ критическая метрика; отражение reflect (s↦1−s). _Roles:_ отражение как ИЗОМЕТРИЯ (не сжатие); критическая линия как ось симметрии. _Rules:_ reflect_isometry; reflect_not_contraction_euclidean; critical_line_minimizes_reflect_dist. _P4:_ ★ отражение — ИЗОМЕТРИЯ, НЕ сжатие ⟹ RH НЕ наивная задача неподвижной точки/Банаха; критическая линия минимизирует reflect-расстояние.
 - **Classical counterpart.** The functional-equation reflection s -> 1-s pairing zeros, and the critical line as the symmetry axis, are classical; NEW is the sharp observation: the reflection is an ISOMETRY (not a contraction) in the Euclidean metric, so RH is NOT a naive fixed-point/Banach problem — reflect_not_contraction_euclidean, with a corrected metric where the critical line minimizes reflect-distance.
 - **Tags.** zeta, RH, isometry, fixed-point, sharp-observation, flagship
 
-**Lemmas (1):**
+**Lemmas (46):**
 
 | name | kind | role |
 |---|---|---|
-| `euclidean_dist_triangle reflect_isometry reflect_not_contraction_euclidean weighted_dist no_L1_contraction critical_line_minimizes_reflect_dist re_fixed_point_half reflect_critical_line corrected_re_moves_toward_half` | Definition/Lemma | ★ отражение изометрия не сжатие; критическая линия минимизирует |
+| `euclidean_dist` | Definition |  |
+| `euclidean_dist_nonneg` | Lemma |  |
+| `Qabs_minus_sym` | Lemma |  |
+| `euclidean_dist_sym` | Lemma |  |
+| `euclidean_dist_self` | Lemma |  |
+| `Qabs_triangle` | Lemma |  |
+| `euclidean_dist_triangle reflect_isometry reflect_not_contraction_euclidean weighted_dist no_L1_contraction critical_line_minimizes_reflect_dist re_fixed_point_half reflect_critical_line corrected_re_moves_toward_half` | Lemma/Theorem/Definition | ★ отражение изометрия не сжатие; критическая линия минимизирует |
+| `CriticalMetric` | Record |  |
+| `euclidean_metric` | Definition |  |
+| `euclidean_dist_pos_witness` | Lemma |  |
+| `reflect_not_contractive_isometric` | Theorem |  |
+| `tc_re_nat` | Definition |  |
+| `zeta_weight` | Definition |  |
+| `zeta_weight_nonneg` | Lemma |  |
+| `weighted_denom_pos` | Lemma |  |
+| `weighted_dist_nonneg` | Lemma |  |
+| `weighted_dist_sym` | Lemma |  |
+| `weighted_dist_le_euclidean` | Lemma |  |
+| `contraction_ratio` | Definition |  |
+| `ratio_at_known_zero_14` | Lemma |  |
+| `ratio_functional_eq` | Lemma |  |
+| `corrected_reflect` | Definition |  |
+| `corrected_iterate` | Fixpoint |  |
+| `re_corrected` | Definition |  |
+| `corrected_im_unchanged` | Lemma |  |
+| `corrected_re_bounded_change` | Lemma |  |
+| `re_corrected_contraction_test` | Lemma |  |
+| `corrected_double_differs_re` | Lemma |  |
+| `corrected_iterate_0` | Lemma |  |
+| `corrected_iterate_S` | Lemma |  |
+| `reflect_preserves_strip_width` | Lemma |  |
+| `reflect_re_formula` | Lemma |  |
+| `reflect_im_formula` | Lemma |  |
+| `dist_to_reflect` | Lemma |  |
+| `re_corrected_fn` | Definition |  |
+| `re_corrected_at_half_sym` | Lemma |  |
+| `contraction_approx_fixed` | Lemma |  |
+| `strip_on_line_pointwise` | Lemma |  |
+| `reflect_zero_nontrivial` | Lemma |  |
+| `strip_on_line_near_reflect` | Lemma |  |
+| `strip_on_line_symmetric` | Lemma |  |
+| `critical_line_dist_im_only` | Lemma |  |
+| `dist_to_conj` | Lemma |  |
+| `weighted_dist_self` | Lemma |  |
+| `tc_re_nat_ge_2` | Lemma |  |
+| `zeta_weight_positive` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -149,16 +272,34 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Multiplication/addition adjacency, 1 as a hub, prime divisibility, chains, symmetry, degrees.
 - **Role.** Zeta (arithmetic graph). Self-contained.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith
+- **Imports.** Stdlib: QArith, Lia, Lra, Arith
 - **E/R/R.** _Elements:_ граф делимости/умножения; узел 1 как хаб. _Roles:_ делимость как роль рёбер. _Rules:_ one_hub; prime_div; chain. _P4:_ граф делимости конечно-проверяем (Element).
 - **Classical counterpart.** A divisibility/multiplication graph on integers (1 as a hub, prime edges) is elementary; NEW: nothing — exact Q/nat divisibility-graph adjacency.
 - **Tags.** zeta, divisibility, graph, exposition
 
-**Lemmas (1):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
 | `divides mult_adj add_adj one_hub prime_div chain degree mult_symmetric coprime` | Definition/Lemma | граф делимости, хаб, цепи |
+| `one_hub_1` | Lemma |  |
+| `one_hub_4` | Lemma |  |
+| `one_hub_9` | Lemma |  |
+| `no_div` | Lemma |  |
+| `chain_01` | Lemma |  |
+| `chain_12` | Lemma |  |
+| `chain_not` | Lemma |  |
+| `mult_symmetric_2_4` | Lemma |  |
+| `degree_one_5` | Lemma |  |
+| `degree_two_6` | Lemma |  |
+| `one_hub_2` | Lemma |  |
+| `one_hub_3` | Lemma |  |
+| `three_divides_six` | Lemma |  |
+| `coprime_5_7` | Lemma |  |
+| `chain_23` | Lemma |  |
+| `chain_34` | Lemma |  |
+| `mult_no_self` | Lemma |  |
+| `add_no_self` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -176,16 +317,63 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Euler factor process, partial products (monotone, bounded, < 2), no real zeros, oscillation vanishing, the generalized Euler process Cauchy.
 - **Role.** Zeta (Euler product process). Self-contained.
 - **Counts.** Qed 46 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, List; ToS: CauchyReal; ToS: MonotoneConvergence; ToS: SeriesConvergence; ToS: ProcessGeneral; ToS: stdlib.Primes; ToS: zeta.ZetaProcess; ToS: zeta.EulerProduct
 - **E/R/R.** _Elements:_ эйлеровы множители; частичные произведения. _Roles:_ эйлеров продукт как процесс; нет вещественных нулей. _Rules:_ euler_partial monotone/bounded; no_real_zeros; euler_gen_cauchy. _P4:_ эйлеров продукт — процесс частичных произведений (Element); сходится (Cauchy), нет вещественных нулей.
 - **Classical counterpart.** The Euler product partial sums (factor monotonicity, bounded deviation, no real zeros, oscillation) are classical analytic number theory; NEW: nothing — exact Q Euler-product process with Cauchy generation.
 - **Tags.** zeta, euler-product, process, methods
 
-**Lemmas (1):**
+**Lemmas (48):**
 
 | name | kind | role |
 |---|---|---|
+| `euler_process_at` | Definition |  |
+| `euler_factor_1` | Lemma |  |
+| `euler_partial_1_lower` | Lemma |  |
+| `inject_Z_S` | Lemma |  |
+| `full_factor_product` | Fixpoint |  |
+| `seq_snoc` | Lemma |  |
+| `sieve_step` | Lemma |  |
+| `Qprod_app_singleton` | Lemma |  |
+| `Qprod_app_nil` | Lemma |  |
+| `euler_partial_step` | Lemma |  |
 | `euler_process euler_partial_mono/lt_2 no_real_zeros euler_oscillation/vanishes euler_gen_cauchy full_factor_formula` | Definition/Lemma | эйлеров продукт-процесс, нет нулей, Cauchy |
+| `euler_factor_2_val` | Lemma |  |
+| `full_factor_formula_cross` | Lemma |  |
+| `full_factor_lt_2` | Lemma |  |
+| `euler_partial_le_full` | Lemma |  |
+| `full_factor_pos` | Lemma |  |
+| `full_factor_step` | Lemma |  |
+| `cross_step` | Lemma |  |
+| `euler_ratio_le_full` | Lemma |  |
+| `euler_partial_nondecreasing` | Lemma |  |
+| `stage_gap_algebra` | Lemma |  |
+| `euler_stage_error` | Theorem |  |
+| `euler_modulus` | Definition |  |
+| `euler_modulus_spec` | Lemma |  |
+| `euler_gap_lt` | Lemma |  |
+| `euler_process_cauchy_explicit` | Theorem |  |
+| `euler_convergent_k2` | Theorem |  |
+| `euler_partial_1_at_2` | Lemma |  |
+| `euler_partial_1_at_3` | Lemma |  |
+| `euler_1_exceeds_k2_bound` | Lemma |  |
+| `euler_1_at_least_3` | Lemma |  |
+| `euler_process_type_transition` | Theorem |  |
+| `euler_growth` | Definition |  |
+| `euler_growth_pos` | Lemma |  |
+| `euler_growth_at_prime` | Lemma |  |
+| `euler_growth_at_composite` | Lemma |  |
+| `euler_growth_bounded` | Lemma |  |
+| `euler_lower_bound` | Definition |  |
+| `lower_bound_positive` | Lemma |  |
+| `lower_bound_increasing` | Lemma |  |
+| `oscillation_nonneg` | Lemma |  |
+| `oscillation_vanishes` | Theorem |  |
+| `oscillation_convergent_k2` | Lemma |  |
+| `euler_k2_bounded_deviation` | Lemma |  |
+| `full_product_value_2` | Lemma |  |
+| `full_product_value_3` | Lemma |  |
+| `full_product_lt_2_tight` | Lemma |  |
+| `euler_gen_extension` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -203,16 +391,39 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Qprod machinery, Euler factors (>1, <=2, monotone), partial products zero-free, the Euler process.
 - **Role.** Zeta (Euler product core). Self-contained.
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, List; ToS: CauchyReal; ToS: SeriesConvergence; ToS: ProcessGeneral; ToS: stdlib.Primes; ToS: zeta.ZetaProcess
 - **E/R/R.** _Elements:_ эйлеровы множители; Qprod. _Roles:_ эйлеров продукт как роль (бесконечное произведение). _Rules:_ euler_factor_gt_1; zero_free_partial. _P4:_ эйлеровы множители > 1, частичные продукты zero-free (Element).
 - **Classical counterpart.** The Euler product factors (>1, bounded, monotone in prime/exponent) are classical; NEW: nothing — exact Q Euler factors with zero-free partial products.
 - **Tags.** zeta, euler-product, exposition
 
-**Lemmas (1):**
+**Lemmas (24):**
 
 | name | kind | role |
 |---|---|---|
 | `Qprod euler_factor euler_factor_gt_1/le_2 euler_partial zero_free_partial euler_factor_p/k_monotone euler_gen_process` | Definition/Lemma | эйлеровы множители, zero-free продукты |
+| `Qprod_nil` | Lemma |  |
+| `fold_left_Qmult_pos` | Lemma |  |
+| `Qprod_pos` | Lemma |  |
+| `fold_left_Qmult_ge_1` | Lemma |  |
+| `Qprod_ge_1` | Lemma |  |
+| `Qprod_singleton` | Lemma |  |
+| `fold_left_Qmult_app` | Lemma |  |
+| `nat_power_ge_2` | Lemma |  |
+| `euler_factor_denom_pos` | Lemma |  |
+| `euler_factor_pos` | Lemma |  |
+| `euler_factor_ge_1` | Lemma |  |
+| `euler_process` | Definition |  |
+| `sieve_all_ge_2` | Lemma |  |
+| `euler_partial_pos` | Lemma |  |
+| `euler_partial_ge_1` | Lemma |  |
+| `euler_partial_0` | Lemma |  |
+| `euler_partial_1` | Lemma |  |
+| `euler_partial_nonzero` | Theorem |  |
+| `euler_factor_2_2` | Lemma |  |
+| `euler_factor_3_2` | Lemma |  |
+| `euler_factor_5_2` | Lemma |  |
+| `euler_factor_p_monotone` | Lemma |  |
+| `euler_partial_bound_monotone` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -230,16 +441,44 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Zero contributions, RH vs de la Vallee-Poussin error (RH strictly better), pole correction, RH implies PNT-optimal implies half-line, zeros toward 1/2, and an axiom check.
 - **Role.** Zeta/RH (explicit formula). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, ZArith.ZArith, Arith.PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.PartialSumZeros; ToS: zeta.ZeroFreeRegion
 - **E/R/R.** _Elements:_ вклады нулей; ошибка ТРПЧ. _Roles:_ RH как критическая-линия-оптимальность. _Rules:_ rh_better_than_dvp; strip_sigma_half_implies_pnt_optimal; critical_line_optimal. _P4:_ RH ⟺ оптимальная ошибка ТРПЧ (критическая линия); explicit_formula_axiom_check — честный статус.
 - **Classical counterpart.** The explicit formula linking zeros to the PNT error, and that RH gives the optimal (sqrt) error, is classical; NEW is only the framing: RH = critical-line-optimal, with an axiom_check showing the formula's status.
 - **Tags.** zeta, explicit-formula, RH, PNT, new-framing
 
-**Lemmas (1):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
-| `zero_contribution rh_contribution pnt_rh_error dvp_pnt_error rh_better_than_dvp strip_sigma_half_implies_pnt_optimal critical_line_optimal explicit_formula_axiom_check` | Definition/Lemma | вклады нулей, RH=оптимальная ошибка June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `zero_contribution rh_contribution pnt_rh_error dvp_pnt_error rh_better_than_dvp strip_sigma_half_implies_pnt_optimal critical_line_optimal explicit_formula_axiom_check` | Definition/Lemma/Theorem | вклады нулей, RH=оптимальная ошибка June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `zero_contribution_nonneg` | Lemma |  |
+| `zero_contribution_at_0` | Lemma |  |
+| `zero_contribution_half` | Lemma |  |
+| `zero_contribution_one` | Lemma |  |
+| `zero_contribution_monotone_beta` | Lemma |  |
+| `rh_contribution_nonneg` | Lemma |  |
+| `rh_contribution_eq` | Lemma |  |
+| `pnt_rh_error_nonneg` | Lemma |  |
+| `dvp_pnt_error_nonneg` | Lemma |  |
+| `rh_strictly_better` | Lemma |  |
+| `dvp_error_at_0` | Lemma |  |
+| `rh_error_at_0` | Lemma |  |
+| `dvp_error_uses_boundary` | Lemma |  |
+| `explicit_formula_level` | Definition |  |
+| `explicit_formula_computable` | Lemma |  |
+| `pole_correction` | Definition |  |
+| `pole_correction_positive` | Lemma |  |
+| `pole_correction_grows` | Lemma |  |
+| `pole_correction_unbounded` | Lemma |  |
+| `truncated_zero_count` | Lemma |  |
+| `explicit_formula_step` | Lemma |  |
+| `explicit_formula_step_bound` | Lemma |  |
+| `strip_sigma_is_half` | Definition |  |
+| `pnt_optimal` | Definition |  |
+| `pnt_optimal_implies_half_line` | Theorem |  |
+| `zero_symmetry` | Lemma |  |
+| `zeros_toward_half` | Lemma |  |
+| `explicit_formula_summary` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -257,17 +496,24 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** The reflection s -> 1-s (involutive), reflect on zeros, RH iff reflect-equiv, the zero quadruple {rho, 1-rho, conj} collapsing on the critical line — FE structure a 2-line Lemma since June 2026 (was the branch's one axiom).
 - **Role.** Zeta/RH (functional equation). 0 axioms since June 2026: functional_equation_structure is a 2-line Lemma (in_strip_cauchy = Cauchy + strip, both reflection-stable); the analytic FE stays in prose. Self-contained otherwise.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: stdlib.TComplex; ToS: zeta.ZetaZeros; ToS: zeta.RH_Statement
 - **E/R/R.** _Elements:_ отражение reflect (s↦1−s); нули. _Roles:_ функциональное уравнение как роль симметрии; четвёрка нулей. _Rules:_ reflect_involutive; strip_on_line_iff_reflect_equiv; strip_on_line_quadruple_collapses. _P4:_ ★ functional_equation_structure — ЛЕММА с June 2026 (in_strip_cauchy = Коши∧полоса, оба отражательно-устойчивы; аналитическое ФУ о занулении — в прозе); четвёрка нулей коллапсирует на критической линии.
 - **Classical counterpart.** The Riemann functional equation pairing a nontrivial zero rho with 1-rho (and the reflection involution) is classical; the structure WAS an axiom until June 2026; now a 2-line LEMMA — in_strip_cauchy is formally Cauchy + critical strip (no vanishing condition), both conjuncts reflection-stable; the ANALYTIC FE (about actual zeta vanishing) stays unformalized in prose; NEW: only the P4 reading (zero quadruple collapses on the critical line).
 - **Tags.** zeta, functional-equation, reflection, axiom, new-framing
 - **Notes.** June 2026: axiom ELIMINATED — functional_equation_structure is a 2-line Lemma (Cauchy+strip both reflection-stable; the NAME promised the analytic FE, the statement was free). Print Assumptions of the reflection layer: Closed under the global context. axioms=0.
 
-**Lemmas (1):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
-| `reflect reflect_involutive reflect_re/im on_critical_line_reflect_re strip_on_line_iff_reflect_equiv zero_quadruple quadruple_all_nontrivial strip_on_line_quadruple_collapses reflect_conj_commute` | Definition/Lemma | ★ отражение, RH⟺reflect-equiv, четвёрка нулей |
+| `reflect reflect_involutive reflect_re/im on_critical_line_reflect_re strip_on_line_iff_reflect_equiv zero_quadruple quadruple_all_nontrivial strip_on_line_quadruple_collapses reflect_conj_commute` | Definition/Lemma/Theorem | ★ отражение, RH⟺reflect-equiv, четвёрка нулей |
+| `reflect_zero` | Definition |  |
+| `reflect_zero_involutive` | Lemma |  |
+| `reflect_fixed_re` | Lemma |  |
+| `reflect_fixed_iff` | Lemma |  |
+| `reflect_zero_cauchy` | Lemma |  |
+| `reflect_zero_critical_strip` | Lemma |  |
+| `functional_equation_structure` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -285,16 +531,32 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Lee-Yang locus vs RH locus, product types (finite Ising vs infinite zeta), both codimension-1, Lee-Yang proven but RH open, different geometry.
 - **Role.** Zeta/RH (Lee-Yang analogy). Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Arith
 - **E/R/R.** _Elements:_ Lee-Yang locus; RH locus; Изинг. _Roles:_ аналогия RH↔Lee-Yang как роль. _Rules:_ both_codim_1; ly_proven; rh_open; different_geometry. _P4:_ аналогия точна над Q; Lee-Yang доказан, RH open — честно разделено.
 - **Classical counterpart.** The Lee-Yang theorem (Ising partition zeros on the unit circle) as an analogy for RH (zeros on a line) is a known heuristic; NEW: nothing — exact Q Lee-Yang vs RH comparison (different geometry, finite vs infinite product).
 - **Tags.** zeta, lee-yang, RH, analogy, new-framing
 
-**Lemmas (1):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
-| `ZeroLocus lee_yang_locus rh_locus ly_product rh_product both_codim_1 ly_proven rh_open different_geometry ising_Z lee_yang_theorem riemann_zero_statement analogy_structure` | Definition/Lemma | Lee-Yang vs RH, геометрия, статус |
+| `ZeroLocus lee_yang_locus rh_locus ly_product rh_product both_codim_1 ly_proven rh_open different_geometry ising_Z lee_yang_theorem riemann_zero_statement analogy_structure` | Inductive/Definition/Lemma | Lee-Yang vs RH, геометрия, статус |
+| `random_locus` | Definition |  |
+| `ProductType` | Inductive |  |
+| `Positivity` | Inductive |  |
+| `ly_positivity` | Definition |  |
+| `rh_positivity` | Definition |  |
+| `both_restricted` | Lemma |  |
+| `ly_finite_product` | Lemma |  |
+| `rh_infinite_product` | Lemma |  |
+| `product_type_differs` | Lemma |  |
+| `ising_lambda_plus` | Definition |  |
+| `ising_lambda_minus` | Definition |  |
+| `ising_Z_2` | Definition |  |
+| `ising_Z_1_positive` | Lemma |  |
+| `ising_Z_2_positive` | Lemma |  |
+| `transfer_ratio_less_1` | Lemma |  |
+| `ZeroTheorem` | Record |  |
 
 **Key lemmas (deep):**
 
@@ -312,16 +574,51 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Binomials, Li modulus bounds, Li nonneg on the critical line, lambda lower bounds growing, the Li criterion (holds, computable), Li as a P4 process.
 - **Role.** Zeta/RH (Li criterion). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.ExplicitFormula
 - **E/R/R.** _Elements:_ коэффициенты Ли; биномы. _Roles:_ критерий Ли как RH-эквивалент. _Rules:_ li_on_line_nonneg; li_criterion_holds/computable. _P4:_ критерий Ли РАЗРЕШИМ (li_criterion_computable) над Q; Li-коэффициенты неотрицательны на линии (Element).
 - **Classical counterpart.** Li's criterion (RH iff all Li coefficients nonnegative) is a classical equivalent of RH; NEW: nothing — exact Q Li-coefficient bounds, nonneg on the line, computable, structural.
 - **Tags.** zeta, li-criterion, RH, computable, new-framing
 
-**Lemmas (1):**
+**Lemmas (36):**
 
 | name | kind | role |
 |---|---|---|
 | `binom li_modulus_sq li_contribution_bound li_bound_on_line lambda_lower li_growth_rate li_criterion li_criterion_holds/computable li_on_line_nonneg li_p4_process` | Definition/Lemma | ★ коэффициенты Ли, RH-критерий, разрешимость June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `binom_0_r` | Lemma |  |
+| `binom_gt` | Lemma |  |
+| `binom_n_n` | Lemma |  |
+| `binom_0_l` | Lemma |  |
+| `pascal` | Lemma |  |
+| `binom_1_r` | Lemma |  |
+| `binom_pos_nat` | Lemma |  |
+| `binom_Q` | Definition |  |
+| `binom_Q_nonneg` | Lemma |  |
+| `binom_Q_pos` | Lemma |  |
+| `binom_Q_0_r` | Lemma |  |
+| `rho_norm_sq` | Definition |  |
+| `Qsq_nonneg` | Lemma |  |
+| `rho_norm_sq_nonneg` | Lemma |  |
+| `li_modulus_sq_at_half` | Lemma |  |
+| `li_modulus_sq_at_origin` | Lemma |  |
+| `li_bound_at_0` | Lemma |  |
+| `li_bound_at_1` | Lemma |  |
+| `Qpow_modulus_half` | Lemma |  |
+| `Qpow_1` | Lemma |  |
+| `Qpow_nonneg_local` | Lemma |  |
+| `li_bound_modulus_1` | Lemma |  |
+| `li_bound_step` | Lemma |  |
+| `li_bound_recursive` | Lemma |  |
+| `lambda_1_lower` | Definition |  |
+| `lambda_2_lower` | Definition |  |
+| `lambda_1_lower_pos` | Lemma |  |
+| `lambda_2_lower_pos` | Lemma |  |
+| `lambda_growth_first` | Lemma |  |
+| `li_growth_rate_pos` | Lemma |  |
+| `li_lower_bound` | Definition |  |
+| `li_lower_bound_nonneg` | Lemma |  |
+| `li_lower_bound_increasing` | Lemma |  |
+| `li_rh_structural` | Theorem |  |
+| `li_coefficients_summary` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -339,16 +636,33 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** li_process (rational, nonneg on the line), YM/RH checks decidable, the process Cauchy, P4 Li computable/verified.
 - **Role.** Zeta/RH (Li as process). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Lists.List; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.ExplicitFormula; ToS: zeta.LiCoefficients; ToS: zeta.ZeroCountingProcess; ToS: zeta.PartialSumZeros
 - **E/R/R.** _Elements:_ li_process; RH/YM проверки. _Roles:_ Li как процесс; разрешимые проверки. _Rules:_ li_process_value_rational; ym_decidable; process_cauchy. _P4:_ Li как Cauchy-процесс с РАЗРЕШИМЫМИ RH/YM проверками (Element).
 - **Classical counterpart.** Li coefficients as a process (nonneg on the line, decidable RH/YM checks) is the P4 view; NEW: only the framing: li_process as a Cauchy process with decidable RH/YM checks.
 - **Tags.** zeta, li-process, RH, decidable, new-framing
 
-**Lemmas (1):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
 | `li_process li_nonneg_if_on_line ym_check rh_check ym/li_process_value_rational process_cauchy p4_li_computable/verified li_process_summary` | Definition/Lemma | Li-процесс, разрешимые проверки, Cauchy June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `li_process_nil` | Lemma |  |
+| `li_process_single` | Lemma |  |
+| `li_process_rational` | Lemma |  |
+| `li_process_at_0` | Lemma |  |
+| `li_process_add_on_line` | Lemma |  |
+| `fold_left_on_line_nonneg` | Lemma |  |
+| `small_K_li_nonneg_1` | Theorem |  |
+| `ym_check_passes` | Lemma |  |
+| `rh_check_on_line` | Lemma |  |
+| `ym_decidable` | Lemma |  |
+| `process_zeta_grows` | Lemma |  |
+| `process_bounded` | Lemma |  |
+| `process_zero_count` | Lemma |  |
+| `process_step_size` | Lemma |  |
+| `process_step_decreases` | Lemma |  |
+| `p4_li_holds` | Definition |  |
+| `p4_deterministic` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -366,16 +680,47 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Harmonic/log approximation, the log series, sum over primes / prime-power sum, the Euler-log leading term, the Mertens combination, log-zeta process.
 - **Role.** Zeta (log zeta). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 30 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Lists.List; ToS: SeriesConvergence; ToS: stdlib.Primes; ToS: zeta.EulerProduct; ToS: zeta.ZetaProcess
 - **E/R/R.** _Elements:_ log zeta; сумма по простым. _Roles:_ log zeta как процесс; Мертенс. _Rules:_ euler_log_leading; mertens_via_primes; log_zeta_process. _P4:_ log zeta как процесс (Element); сумма по простым, тождество Мертенса.
 - **Classical counterpart.** log zeta via the prime-power sum (Mertens identity, harmonic/log approximation) is classical; NEW: nothing — exact Q log-zeta process (nonneg, increasing).
 - **Tags.** zeta, log-zeta, mertens, exposition
 
-**Lemmas (1):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
-| `harmonic log_approx log_series_partial sum_over_primes prime_power_sum euler_log_leading log_zeta_process mertens_via_primes prime_sum_mertens_identity` | Definition/Lemma | log zeta, сумма по простым, Мертенс |
+| `harmonic log_approx log_series_partial sum_over_primes prime_power_sum euler_log_leading log_zeta_process mertens_via_primes prime_sum_mertens_identity` | Fixpoint/Definition/Theorem | log zeta, сумма по простым, Мертенс |
+| `harmonic_0` | Lemma |  |
+| `harmonic_1` | Lemma |  |
+| `harmonic_step` | Lemma |  |
+| `harmonic_nonneg` | Lemma |  |
+| `harmonic_increasing` | Lemma |  |
+| `harmonic_positive` | Lemma |  |
+| `log_approx_nonneg` | Lemma |  |
+| `log_approx_positive` | Lemma |  |
+| `log_approx_increasing` | Lemma |  |
+| `log_series_term` | Definition |  |
+| `log_series_term_0` | Lemma |  |
+| `log_series_term_nonneg` | Lemma |  |
+| `log_series_partial_step` | Lemma |  |
+| `log_series_partial_nonneg` | Lemma |  |
+| `log_series_partial_increasing` | Lemma |  |
+| `log_series_term_le_power` | Lemma |  |
+| `fold_left_add_nonneg` | Lemma |  |
+| `sum_over_primes_nonneg` | Lemma |  |
+| `inv_nat_power_nonneg` | Lemma |  |
+| `prime_power_sum_nonneg` | Lemma |  |
+| `euler_log_leading_pos` | Lemma |  |
+| `log_zeta_approx` | Definition |  |
+| `log_zeta_approx_nonneg` | Lemma |  |
+| `log_zeta_approx_mono_M` | Lemma |  |
+| `log_series_partial_0` | Lemma |  |
+| `mertens_log_combination` | Definition |  |
+| `mertens_log_nonneg` | Lemma |  |
+| `mertens_log_factor` | Lemma |  |
+| `log_zeta_process_nonneg` | Lemma |  |
+| `log_zeta_process_increasing` | Lemma |  |
+| `log_zeta_summary` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -393,16 +738,25 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Mobius values, Mertens at 10/20/30, bounded |mu|, up/down/zero counts (spin partition), Mertens sign change.
 - **Role.** Zeta (Mobius/Mertens). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: QArith, ZArith, Lia, Arith
 - **E/R/R.** _Elements:_ Мёбиус mu (спин ±1/0); Мертенс. _Roles:_ Мёбиус как спин; Мертенс как роль. _Rules:_ mobius_bounded; mertens_sign_change; spin_partition. _P4:_ Мёбиус/Мертенс точны над Q (Element); спин-аналогия.
 - **Classical counterpart.** The Mobius function as a +-1/0 'spin', Mertens function and its sign changes, are classical; NEW: nothing — exact Q Mobius/Mertens values with a spin-partition analogy.
 - **Tags.** zeta, mobius, mertens, exposition
 
-**Lemmas (1):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
-| `mobius_val mertens mobius_1/2/4/6/30 mertens_10/20/30 mobius_bounded count_up/down/zero spin_partition_10 mertens_sign_change` | Definition/Lemma | Мёбиус-спин, Мертенс, смена знака |
+| `mobius_val mertens mobius_1/2/4/6/30 mertens_10/20/30 mobius_bounded count_up/down/zero spin_partition_10 mertens_sign_change` | Definition/Fixpoint/Lemma | Мёбиус-спин, Мертенс, смена знака |
+| `mertens_abs_10` | Lemma |  |
+| `mertens_abs_20` | Lemma |  |
+| `mertens_abs_30` | Lemma |  |
+| `mobius_bounded_1` | Lemma |  |
+| `mobius_bounded_4` | Lemma |  |
+| `mobius_bounded_2` | Lemma |  |
+| `count_up_10` | Lemma |  |
+| `count_down_10` | Lemma |  |
+| `count_zero_10` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -420,16 +774,38 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Lower bound on zeta for Re>=2 (no zeros), zeta monotone/strict interval, crude/refined zero counts, the reflection involution, zero squeeze.
 - **Role.** Zeta/RH (partial-sum zeros). Self-contained.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Arith.PeanoNat, Lists.List; ToS: SeriesConvergence; ToS: zeta.ComplexZeta; ToS: zeta.ZetaProcess
 - **E/R/R.** _Elements:_ частичные суммы дзеты; нули. _Roles:_ нули частичных сумм; отражение. _Rules:_ no_zeros_re_gt_2; reflect_involution; zero_squeeze. _P4:_ нет нулей при Re>2 (Element); отражение-инволюция, зажатие нулей.
 - **Classical counterpart.** Bounding zeros of partial zeta sums (no zeros for Re>2, reflection symmetry) is an analytic device; NEW: nothing — exact Q partial-sum zero bounds with reflection involution.
 - **Tags.** zeta, zero-free, reflection, exposition
 
-**Lemmas (1):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
 | `zeta_lower_at_2 no_zeros_re_gt_2 zeta_in_interval crude/refined_zero_count reflect_involution critical_line_fixed zero_squeeze` | Definition/Lemma | нет нулей Re>2, отражение, зажатие |
+| `zeta_partial_2_strict` | Lemma |  |
+| `zeta_lower_decreasing` | Lemma |  |
+| `zeta_lower_bounded` | Lemma |  |
+| `zeta_k_monotone` | Lemma |  |
+| `nat_power_1` | Lemma |  |
+| `zeta_first_term` | Lemma |  |
+| `zeta_partial_monotone_N` | Lemma |  |
+| `zeta_strict_interval` | Theorem |  |
+| `crude_zero_count` | Definition |  |
+| `zero_count_monotone` | Lemma |  |
+| `zero_count_nonneg` | Lemma |  |
+| `refined_count_nonneg` | Lemma |  |
+| `refined_count_grows` | Lemma |  |
+| `new_term` | Definition |  |
+| `new_term_positive` | Lemma |  |
+| `new_term_nonneg` | Lemma |  |
+| `perturbation_decreasing` | Lemma |  |
+| `zero_process_computable` | Theorem |  |
+| `critical_line` | Definition |  |
+| `reflect_sigma` | Definition |  |
+| `reflection_distance` | Lemma |  |
+| `partial_sum_zeros_summary` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -447,16 +823,26 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Box/hydrogen/walk/prime exponents (prime slowest, all positive), pi values, the PNT (li approximation) error small at 100/1000.
 - **Role.** Zeta (prime counting). Self-contained.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Arith
 - **E/R/R.** _Elements:_ показатели роста; pi(x); ошибка ТРПЧ. _Roles:_ критические показатели как роли. _Rules:_ prime_sublinear; pnt_error_small. _P4:_ показатели и pi точны над Q (Element).
 - **Classical counterpart.** Comparing growth exponents (prime counting sublinear, PNT error small) is classical; NEW: nothing — exact Q exponent comparison (primes slowest) and pi/PNT values.
 - **Tags.** zeta, prime-counting, PNT, exposition
 
-**Lemmas (1):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
+| `box_exponent` | Definition |  |
+| `hydrogen_exponent` | Definition |  |
+| `walk_exponent` | Definition |  |
 | `prime_exponent primes_slowest prime_sublinear pi_10/100/1000 li_approx pnt_error error_small_100/1000` | Definition/Lemma | показатели, pi, ошибка ТРПЧ |
+| `all_critical_positive` | Lemma |  |
+| `walk_superlinear` | Lemma |  |
+| `pi_val` | Definition |  |
+| `pi_growth` | Lemma |  |
+| `pnt_error_10` | Lemma |  |
+| `pnt_error_100` | Lemma |  |
+| `pnt_error_1000` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -474,16 +860,42 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Prime count <= N, prime reciprocal sum <= harmonic, Chebyshev theta bounds, PNT deviation, prime-zero duality.
 - **Role.** Zeta (prime sums). Self-contained.
 - **Counts.** Qed 27 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Lists.List, Arith.PeanoNat; ToS: SeriesConvergence; ToS: stdlib.Primes; ToS: zeta.ZetaProcess; ToS: zeta.EulerProduct; ToS: zeta.LogZeta; ToS: zeta.ComplexZeta
 - **E/R/R.** _Elements:_ счёт простых; обратные простых; Чебышёв theta. _Roles:_ простые суммы как роли; prime-zero дуальность. _Rules:_ prime_recip_le_harmonic; chebyshev_theta; prime_zero_duality. _P4:_ простые суммы и theta точны над Q (Element).
 - **Classical counterpart.** Prime-counting and prime-reciprocal/Chebyshev-theta bounds, and a prime-zero duality, are classical; NEW: nothing — exact Q prime-sum bounds.
 - **Tags.** zeta, prime-sum, chebyshev, exposition
 
-**Lemmas (1):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
-| `prime_count prime_recip prime_recip_le_harmonic chebyshev_theta pnt_deviation prime_zero_duality prime_zero_duality_holds` | Definition/Lemma | счёт простых, обратные, theta, дуальность |
+| `prime_count prime_recip prime_recip_le_harmonic chebyshev_theta pnt_deviation prime_zero_duality prime_zero_duality_holds` | Definition/Lemma/Theorem | счёт простых, обратные, theta, дуальность |
+| `prime_count_nonneg` | Lemma |  |
+| `sieve_length_le` | Lemma |  |
+| `prime_count_le_N` | Lemma |  |
+| `prime_count_0` | Lemma |  |
+| `prime_count_1` | Lemma |  |
+| `prime_count_3` | Lemma |  |
+| `prime_count_6` | Lemma |  |
+| `primes_ge_2` | Lemma |  |
+| `prime_recip_nonneg` | Lemma |  |
+| `fold_left_add_le` | Lemma |  |
+| `fold_left_add_init_le` | Lemma |  |
+| `fold_left_recip_le_length` | Lemma |  |
+| `prime_recip_le_N` | Lemma |  |
+| `prime_recip_0` | Lemma |  |
+| `prime_recip_1` | Lemma |  |
+| `prime_recip_3` | Lemma |  |
+| `chebyshev_theta_nonneg` | Lemma |  |
+| `chebyshev_theta_0` | Lemma |  |
+| `chebyshev_theta_1` | Lemma |  |
+| `pnt_deviation_nonneg` | Lemma |  |
+| `chebyshev_theta_upper` | Lemma |  |
+| `chebyshev_theta_3` | Lemma |  |
+| `pnt_rh_error` | Definition |  |
+| `pnt_rh_error_nonneg` | Lemma |  |
+| `chebyshev_le_rh_error` | Lemma |  |
+| `prime_sum_bounds_summary` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -501,16 +913,33 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Proved items (Li computable/nonneg on line, Weil-Li equiv, variance bounded, zeta converges, Mertens nonneg), the conditional RH, strip_rational_is_half, and the three-problems-one-framework view.
 - **Role.** Zeta/RH (honest meta-assessment). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** ToS zeta files
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Lists.List; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.ExplicitFormula; ToS: zeta.LiCoefficients; ToS: zeta.LiProcess; ToS: zeta.WeilPositivity; ToS: zeta.ZeroMigration; ToS: zeta.ZeroCountingProcess; ToS: zeta.PartialSumZeros; ToS: zeta.TrigInequality; ToS: zeta.RH_Phase1_Synthesis; ToS: zeta.RH_Phase2_Synthesis
 - **E/R/R.** _Elements:_ доказанные пункты к RH; честный пробел. _Roles:_ оценка как честная роль (что доказано/не доказано). _Rules:_ li_nonneg_on_line_proved; strip_rational_is_half. _P4:_ ★ честный реестр: доказано (Li-вычислимость, неотрицательность на линии), conditional RH, strip_rational_is_half явно назван.
 - **Classical counterpart.** An honest assessment of what is and isn't proven toward RH (with YM/NS as siblings) is meta-commentary; NEW is only the explicit honest ledger: what is proved (Li computable, nonneg on line, ...), the conditional RH, and strip_rational_is_half.
 - **Tags.** zeta, RH, honest-gap, assessment, synthesis
 
-**Lemmas (1):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
-| `proved_li_computable/nonneg_on_line proved_weil_li_equiv proved_variance_bounded li_nonneg_on_line strip_rational_is_half three_problems_one_framework zeta_grand_summary` | Definition/Lemma | ★ честный реестр доказанного и пробела June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `proved_li_computable/nonneg_on_line proved_weil_li_equiv proved_variance_bounded li_nonneg_on_line strip_rational_is_half three_problems_one_framework zeta_grand_summary` | Theorem/Definition | ★ честный реестр доказанного и пробела June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `proved_unbiased` | Theorem |  |
+| `proved_zeta_converges` | Theorem |  |
+| `proved_mertens_nonneg` | Theorem |  |
+| `li_nonneg_on_line_proved` | Theorem |  |
+| `p4_each_check_passes` | Theorem |  |
+| `ym_gap` | Definition |  |
+| `ym_gap_positive` | Lemma |  |
+| `ns_energy_bound` | Definition |  |
+| `ns_bound_positive` | Lemma |  |
+| `rh_li_bound` | Definition |  |
+| `rh_li_bound_nonneg` | Lemma |  |
+| `millennium_check` | Definition |  |
+| `all_millennium_checks_pass` | Theorem |  |
+| `tos_rh_elements` | Definition |  |
+| `tos_rh_roles` | Definition |  |
+| `tos_rh_rules` | Definition |  |
+| `tos_zeta_err_verified` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -528,16 +957,22 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Left/right walls, the squeeze, rh_gap approaching 1/2, model_gap_to_zero, P4 computability, three-millennium link.
 - **Role.** Zeta/RH (phase-1 squeeze). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** ToS zeta files
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia; ToS: zeta.ZeroFreeRegion; ToS: zeta.PartialSumZeros; ToS: zeta.TrigInequality; ToS: zeta.ComplexZeta; ToS: zeta.ZetaProcess; ToS: CauchyReal
 - **E/R/R.** _Elements:_ левая/правая стены; зазор к 1/2. _Roles:_ зажатие к критической линии как роль. _Rules:_ squeeze; model_gap_to_zero. _P4:_ зажатие как процесс; model_gap_to_zero честно — нужен предел зазора 0.
 - **Classical counterpart.** A squeeze toward the critical line (left/right walls, gap to 1/2) is a heuristic; NEW: nothing — exact Q phase-1 squeeze with honest 'requires gap to zero'.
 - **Tags.** zeta, RH, squeeze, honest, new-framing
 
-**Lemmas (1):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `left_wall right_wall squeeze rh_gap rh_gap_approaches_half model_gap_to_zero p4_computability three_millennium zeta_phase1_complete` | Definition/Lemma | зажатие, зазор, честное требование June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `left_wall right_wall squeeze rh_gap rh_gap_approaches_half model_gap_to_zero p4_computability three_millennium zeta_phase1_complete` | Theorem/Definition/Lemma | зажатие, зазор, честное требование June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `rh_gap_positive` | Lemma |  |
+| `p4_deterministic` | Theorem |  |
+| `p4_monotone` | Theorem |  |
+| `ym_elementary_inequality` | Theorem |  |
+| `ns_uses_mertens` | Theorem |  |
+| `rh_uses_mertens` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -555,16 +990,32 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Three faces of RH (PNT error, critical value, reflection symmetry), unconditional results (zero-free Re=1, squeeze, Mertens, log-zeta nonneg), and the_wall / wall_holds.
 - **Role.** Zeta/RH (phase-2 unconditional + wall). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** ToS zeta files
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.TrigInequality; ToS: zeta.ComplexZeta; ToS: zeta.ZeroFreeRegion; ToS: zeta.PartialSumZeros; ToS: zeta.RH_Phase1_Synthesis; ToS: zeta.LogZeta; ToS: zeta.PrimeSumBounds; ToS: zeta.ZeroCountingProcess; ToS: zeta.ExplicitFormula
 - **E/R/R.** _Elements:_ безусловные результаты; стена. _Roles:_ три грани RH; безусловное vs стена. _Rules:_ unconditional_*; the_wall; wall_holds. _P4:_ ★ безусловные результаты (zero-free Re=1, Мертенс) отделены от the_wall (RH-остаток) — честно.
 - **Classical counterpart.** Listing unconditional results (zero-free Re=1, Mertens, log-zeta nonneg) and the remaining 'wall' is meta; NEW: only the explicit unconditional/wall ledger (three faces of RH).
 - **Tags.** zeta, RH, unconditional, wall, new-framing
 
-**Lemmas (1):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
-| `three_faces_combined unconditional_zero_free_re1 unconditional_squeeze unconditional_mertens unconditional_log_zeta_nonneg the_wall wall_holds wall_breaker zeta_phase2_complete` | Definition/Lemma | ★ три грани, безусловное, стена June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `face2_axis_is_half` | Definition |  |
+| `face3_axis_is_half` | Definition |  |
+| `face2_critical_value` | Lemma |  |
+| `face3_reflection_symmetry` | Lemma |  |
+| `face2_consistent` | Lemma |  |
+| `three_faces_combined unconditional_zero_free_re1 unconditional_squeeze unconditional_mertens unconditional_log_zeta_nonneg the_wall wall_holds wall_breaker zeta_phase2_complete` | Theorem/Lemma/Definition | ★ три грани, безусловное, стена June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `unconditional_mertens_via_primes` | Lemma |  |
+| `unconditional_prime_sum_nonneg` | Lemma |  |
+| `unconditional_zeta_positive` | Lemma |  |
+| `zeta_phase2_unconditional` | Theorem |  |
+| `gap_what_we_proved` | Lemma |  |
+| `gap_current_limit` | Lemma |  |
+| `wall_vs_breaker` | Lemma |  |
+| `p4_zeros_computable` | Lemma |  |
+| `p4_zeta_deterministic` | Lemma |  |
+| `p4_zeta_monotone` | Lemma |  |
+| `p4_log_zeta_monotone` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -582,16 +1033,17 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** strip_processes_on_line / strip_processes_re_to_half / strip_processes_re_self_reflect, their equivalences (strip_forms_equivalent), conjugate on the line, Re-Cauchy, the deviation bound, critical strip width.
 - **Role.** Zeta/RH (the statement, P4 form). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: stdlib.TComplex; ToS: zeta.ZetaZeros
 - **E/R/R.** _Elements:_ формулировки RH (нули/процесс/неподвижная точка). _Roles:_ RH как тройная эквивалентность. _Rules:_ strip_on_line_iff_re_to_half; strip_re_to_half_implies_self_reflect; strip_forms_equivalent. _P4:_ ★ RH переформулирована как нули⟺процесс⟺неподвижная точка (strip_forms_equivalent), аксиомо-свободно — вена C/E.
 - **Classical counterpart.** The Riemann Hypothesis statement (all nontrivial zeros on Re=1/2) is classical; NEW is only the P4 reformulation: RH as the equivalence zeros <-> process <-> fixed-point (strip_forms_equivalent), axiom-free.
 - **Tags.** zeta, RH, three-equivalence, fixed-point, exposition
 
-**Lemmas (1):**
+**Lemmas (2):**
 
 | name | kind | role |
 |---|---|---|
-| `strip_processes_on_line strip_processes_re_to_half strip_processes_re_self_reflect strip_on_line_iff_re_to_half strip_re_to_half_implies_self_reflect strip_self_reflect_implies_re_to_half strip_forms_equivalent strip_on_line_conj_on_line strip_on_line_re_cauchy strip_on_line_deviation_bound` | Definition/Lemma | три записи утверждения о процессах полосы и их эквивалентность |
+| `strip_processes_on_line strip_processes_re_to_half strip_processes_re_self_reflect strip_on_line_iff_re_to_half strip_re_to_half_implies_self_reflect strip_self_reflect_implies_re_to_half strip_forms_equivalent strip_on_line_conj_on_line strip_on_line_re_cauchy strip_on_line_deviation_bound` | Definition/Lemma/Theorem | три записи утверждения о процессах полосы и их эквивалентность |
+| `critical_strip_width` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -609,16 +1061,45 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** The Mertens function f, its trig form, the algebraic inequality (via a square), double-angle form, weighted Mertens nonneg, the product lower bound, Mertens preventing a zero.
 - **Role.** Zeta (zero-free trig inequality). Self-contained.
 - **Counts.** Qed 34 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Lists.List
 - **E/R/R.** _Elements:_ триг-неравенство; Мертенс f. _Roles:_ неравенство как роль zero-free региона. _Rules:_ trig_inequality_algebraic (через квадрат); mertens_prevents_zero. _P4:_ триг-неравенство доказано АЛГЕБРАИЧЕСКИ (через квадрат ≥0) над Q (Element); полюс бьёт ноль.
 - **Classical counterpart.** The classical 3+4cos+cos2theta>=0 trig inequality behind the zero-free region (and a Mertens form) is classical; NEW: nothing — exact Q algebraic/double-angle proof of the inequality.
 - **Tags.** zeta, trig-inequality, zero-free, algebraic, methods
 
-**Lemmas (1):**
+**Lemmas (30):**
 
 | name | kind | role |
 |---|---|---|
-| `mertens_f trig_form_eq_mertens trig_inequality_algebraic mertens_f_nonneg double_angle_form trig_inequality_double_angle weighted_mertens_nonneg product_lower_bound mertens_prevents_zero pole_beats_zero_order` | Definition/Lemma | ★ триг-неравенство (через квадрат), Мертенс ≥0 |
+| `mertens_f trig_form_eq_mertens trig_inequality_algebraic mertens_f_nonneg double_angle_form trig_inequality_double_angle weighted_mertens_nonneg product_lower_bound mertens_prevents_zero pole_beats_zero_order` | Definition/Lemma/Theorem | ★ триг-неравенство (через квадрат), Мертенс ≥0 |
+| `mertens_f_expanded` | Lemma |  |
+| `Qsquare_nonneg` | Lemma |  |
+| `mertens_f_at_0` | Lemma |  |
+| `mertens_f_at_1` | Lemma |  |
+| `mertens_f_at_neg1` | Lemma |  |
+| `Qsquare_zero` | Lemma |  |
+| `mertens_f_zero_implies_neg1` | Lemma |  |
+| `neg1_implies_mertens_f_zero` | Lemma |  |
+| `mertens_f_zero_iff` | Theorem |  |
+| `mertens_f_positive` | Theorem |  |
+| `in_cos_range` | Definition |  |
+| `mertens_f_cos_range_upper` | Lemma |  |
+| `mertens_f_cos_min` | Lemma |  |
+| `mertens_f_cos_max` | Lemma |  |
+| `mertens_f_symmetric` | Lemma |  |
+| `double_angle_at_1` | Lemma |  |
+| `double_angle_at_0` | Lemma |  |
+| `double_angle_at_neg1` | Lemma |  |
+| `sum_mertens` | Fixpoint |  |
+| `sum_mertens_nonneg` | Lemma |  |
+| `weighted_sum_mertens` | Fixpoint |  |
+| `weighted_sum_mertens_nonneg` | Lemma |  |
+| `Qinv_le_compat_local` | Lemma |  |
+| `product_lower_bound_upper` | Lemma |  |
+| `mertens_gap` | Theorem |  |
+| `three_inequalities` | Theorem |  |
+| `mertens_exact` | Theorem |  |
+| `mertens_factored` | Theorem |  |
+| `mertens_f_monotone_right` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -636,16 +1117,34 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Weil entries (symmetric, rational), 1x1/diagonal PSD, PSD on the line, Weil = Li, PSD computable, the three-criteria equivalence.
 - **Role.** Zeta/RH (Weil positivity = Li). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Lists.List; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.ExplicitFormula; ToS: zeta.LiCoefficients; ToS: zeta.LiProcess; ToS: zeta.ZeroCountingProcess
 - **E/R/R.** _Elements:_ Weil-форма; PSD-условие. _Roles:_ Weil-позитивность как RH-эквивалент (=Li). _Rules:_ weil_equals_li; psd_on_line; p4_weil_deterministic. _P4:_ Weil-критерий РАЗРЕШИМ (p4_weil_deterministic) над Q; PSD на линии; Weil=Li (три эквивалентных критерия).
 - **Classical counterpart.** Weil's positivity criterion (RH iff a certain quadratic form is positive semidefinite), equivalent to Li, is classical; NEW: nothing — exact Q Weil entries, PSD-on-line, Weil=Li, computable.
 - **Tags.** zeta, weil, li, RH, new-framing
 
-**Lemmas (1):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
-| `weil_entry weil_symmetric psd_diagonal psd_on_line weil_equals_li psd_computable three_criteria_equivalence p4_weil_on_line/deterministic weil_positivity_summary` | Definition/Lemma | ★ Weil-форма PSD, =Li, разрешимо June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `weil_entry weil_symmetric psd_diagonal psd_on_line weil_equals_li psd_computable three_criteria_equivalence p4_weil_on_line/deterministic weil_positivity_summary` | Definition/Lemma/Theorem | ★ Weil-форма PSD, =Li, разрешимо June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `weil_diagonal` | Lemma |  |
+| `weil_entry_rational` | Lemma |  |
+| `weil_entry_0_j` | Lemma |  |
+| `weil_entry_0_0` | Lemma |  |
+| `psd_1x1` | Definition |  |
+| `psd_diagonal_implies_1x1` | Lemma |  |
+| `psd_trivial_0` | Lemma |  |
+| `psd_empty` | Lemma |  |
+| `weil_entry_bounded` | Lemma |  |
+| `weil_trace` | Definition |  |
+| `weil_trace_0` | Lemma |  |
+| `weil_trace_rational` | Lemma |  |
+| `fold_seq_nonneg` | Lemma |  |
+| `psd_trace_nonneg` | Lemma |  |
+| `ym_psd_parallel` | Definition |  |
+| `ym_psd_parallel_on_line` | Lemma |  |
+| `p4_weil_check` | Definition |  |
+| `weil_zeta_connection` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -663,16 +1162,45 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Zero-count bounds (monotone, asymptotic, linear), density exponents, zero pairs averaging to 1/2, pair involution, RH = zero variance (no deviation), zero count computable.
 - **Role.** Zeta/RH (zero counting, P4). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Arith.PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.PartialSumZeros; ToS: zeta.LogZeta
 - **E/R/R.** _Elements:_ счёт нулей; пары нулей. _Roles:_ счёт нулей как процесс; RH = нулевая дисперсия. _Rules:_ pair_average_half; strip_beta_is_half; zero_count_computable. _P4:_ ★ счёт нулей как процесс; RH ⟺ нулевая дисперсия отклонения пар от 1/2 (strip_beta_is_half) над Q.
 - **Classical counterpart.** Riemann-von Mangoldt zero-counting bounds and density, with zero pairs averaging to 1/2 (RH = zero variance), are classical; NEW: only the P4 framing: zero count as a process, RH = zero variance of the pair-deviation.
 - **Tags.** zeta, RH, zero-counting, variance, new-framing
 
-**Lemmas (1):**
+**Lemmas (30):**
 
 | name | kind | role |
 |---|---|---|
 | `zero_count_bound zero_count_asymptotic density_exponent zero_pair_re pair_average_half pair_involution strip_beta_is_half strip_beta_half_implies_no_deviation zero_count_process zero_count_computable` | Definition/Lemma | ★ счёт нулей-процесс, RH=нулевая дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `zero_count_bound_nonneg` | Lemma |  |
+| `zero_count_bound_0` | Lemma |  |
+| `zero_count_bound_pos` | Lemma |  |
+| `zero_count_bound_mono_K` | Lemma |  |
+| `zero_count_bound_mono_T` | Lemma |  |
+| `zero_count_bound_T0` | Lemma |  |
+| `zero_count_bound_linear` | Lemma |  |
+| `zero_count_asymptotic_nonneg` | Lemma |  |
+| `crude_count_le_K` | Lemma |  |
+| `crude_count_mono` | Lemma |  |
+| `density_exponent_nonneg` | Lemma |  |
+| `density_at_half` | Lemma |  |
+| `density_at_one` | Lemma |  |
+| `density_at_zero` | Lemma |  |
+| `density_exponent_mono` | Lemma |  |
+| `zero_free_density` | Theorem |  |
+| `density_exponent_reflect_sum` | Lemma |  |
+| `density_exponent_sum_symmetric` | Lemma |  |
+| `pair_sum_one` | Lemma |  |
+| `pair_in_strip` | Lemma |  |
+| `pair_deviation_symmetric` | Lemma |  |
+| `average_deviation_zero` | Lemma |  |
+| `zero_count_process_nonneg` | Lemma |  |
+| `zero_count_process_le_K` | Lemma |  |
+| `zero_count_process_mono` | Lemma |  |
+| `reflect_fixed_point` | Lemma |  |
+| `zeros_in_strip` | Lemma |  |
+| `zero_count_K1` | Lemma |  |
+| `zero_counting_summary` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -690,16 +1218,32 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Pole lower bound (unbounded), Mertens from trig, zeta cube unbounded, DVP width decreasing toward 1, pole drives repulsion, zeta positive on integers.
 - **Role.** Zeta/RH (zero-free region). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Arith.PeanoNat; ToS: zeta.TrigInequality; ToS: zeta.ComplexZeta; ToS: zeta.ZetaProcess
 - **E/R/R.** _Elements:_ полюс; DVP-ширина; отталкивание. _Roles:_ zero-free регион как роль (отталкивание полюсом). _Rules:_ pole_drives_repulsion; dvp_boundary_approaches_1. _P4:_ полюс отталкивает нули (zero-free) над Q (Element); три элементарных неравенства.
 - **Classical counterpart.** The de la Vallee-Poussin zero-free region (pole repulsion, three elementary inequalities) is classical; NEW: nothing — exact Q zero-free region via pole repulsion.
 - **Tags.** zeta, zero-free, DVP, exposition
 
-**Lemmas (1):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
-| `pole_lower_bound pole_large mertens_from_trig zeta_cube_unbounded dvp_width dvp_boundary_approaches_1 pole_drives_repulsion zeta_positive_all three_elementary_inequalities` | Definition/Lemma | полюс отталкивает, DVP-граница |
+| `pole_lower_bound pole_large mertens_from_trig zeta_cube_unbounded dvp_width dvp_boundary_approaches_1 pole_drives_repulsion zeta_positive_all three_elementary_inequalities` | Definition/Theorem/Lemma | полюс отталкивает, DVP-граница |
+| `pole_lower_bound_nonneg` | Lemma |  |
+| `pole_lower_bound_zero` | Lemma |  |
+| `pole_lower_bound_monotone` | Lemma |  |
+| `pole_bound_unbounded` | Theorem |  |
+| `mertens_combination` | Definition |  |
+| `mertens_product_bound` | Lemma |  |
+| `zeta_at_2_bounded` | Lemma |  |
+| `zeta_at_2_positive` | Lemma |  |
+| `dvp_width_positive` | Lemma |  |
+| `dvp_width_decreasing` | Lemma |  |
+| `dvp_boundary` | Definition |  |
+| `dvp_boundary_lt_1` | Lemma |  |
+| `gap_unbounded` | Theorem |  |
+| `repulsion_strengthens` | Lemma |  |
+| `integer_zero_free` | Corollary |  |
+| `zero_free_region_summary` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -717,16 +1261,41 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Perturbation bounds (decreasing), cumulative perturbation, pair deviation antisymmetric, paired deviation zero, variance bounded, unbiased migration centered at 1/2.
 - **Role.** Zeta/RH (zero migration process). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.PartialSumZeros; ToS: zeta.ZeroCountingProcess; ToS: zeta.LogZeta
 - **E/R/R.** _Elements:_ миграция нулей; отклонение пар. _Roles:_ миграция как процесс; несмещённость к 1/2. _Rules:_ paired_deviation_zero; unbiased_migration; cumulative_variance_bounded. _P4:_ миграция нулей как процесс с НЕСМЕЩЁННЫМ (к 1/2) отклонением и ограниченной дисперсией над Q.
 - **Classical counterpart.** Tracking how perturbed zeros migrate (bounded perturbation, pairs centered at 1/2, unbiased migration) is a heuristic; NEW: only the P4 framing: zero migration as a process with unbiased (centered-at-1/2) deviation and bounded cumulative variance.
 - **Tags.** zeta, zero-migration, unbiased, new-framing
 
-**Lemmas (1):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
-| `perturbation_bound cumulative_perturbation reflect_involution average_is_half deviation_antisymmetric paired_deviation_zero variance_term cumulative_variance_bounded unbiased_migration/holds/centered` | Definition/Lemma | миграция, несмещённость, ограниченная дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `perturbation_size` | Definition |  |
+| `perturbation_bound cumulative_perturbation reflect_involution average_is_half deviation_antisymmetric paired_deviation_zero variance_term cumulative_variance_bounded unbiased_migration/holds/centered` | Definition/Lemma/Theorem | миграция, несмещённость, ограниченная дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `perturbation_bound_pos` | Lemma |  |
+| `perturbation_bound_nonneg` | Lemma |  |
+| `perturbation_bound_eq` | Lemma |  |
+| `perturbation_decreasing` | Lemma |  |
+| `cumulative_grows` | Lemma |  |
+| `cumulative_positive` | Lemma |  |
+| `cumulative_unbounded` | Lemma |  |
+| `step_size_decreases` | Lemma |  |
+| `migration_step` | Definition |  |
+| `migration_step_nonneg` | Lemma |  |
+| `reflect_distance_symmetric` | Lemma |  |
+| `deviation` | Definition |  |
+| `deviation_sq_symmetric` | Lemma |  |
+| `deviation_at_half` | Lemma |  |
+| `variance_term_nonneg` | Lemma |  |
+| `variance_term_eq` | Lemma |  |
+| `variance_le_perturbation` | Lemma |  |
+| `cumulative_variance` | Definition |  |
+| `cumulative_variance_nonneg` | Lemma |  |
+| `cumulative_variance_increasing` | Lemma |  |
+| `variance_step_nonneg` | Lemma |  |
+| `variance_step_bounded` | Lemma |  |
+| `migration_proved` | Theorem |  |
+| `zero_migration_summary` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -744,16 +1313,24 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** A zero collection, its dichotomy (empty enumerable / singleton discrete / continuum has perfect subset), encoding, conjugate/bp-closed, zero classification.
 - **Role.** Zeta/RH (zero structure, vein C/E). Reuses ProcessTypes dichotomy. Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 12 / Admitted 0 / axioms 2
-- **Imports.** Stdlib: QArith; ProcessTypes-style dichotomy
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Bool, List; ToS: CauchyReal; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis; ToS: stdlib.TComplex; ToS: zeta.ZetaZeros; ToS: zeta.RH_Forms
 - **E/R/R.** _Elements:_ коллекция нулей; её тип (пусто/дискретно/континуум). _Roles:_ структура нулей как дихотомия (как PCH). _Rules:_ zero_dichotomy; continuum_has_perfect; discrete_is_enumerable. _P4:_ структура нулей подчиняется ТОЙ ЖЕ дихотомии (счётно/совершенно), что ProcessContinuumHypothesis — связь RH с процессной несчётностью.
 - **Classical counterpart.** Classifying a zero collection as empty/discrete/continuum (with a perfect-subset dichotomy) mirrors descriptive set theory; NEW is only the link to the process-uncountability dichotomy (zeros empty/enumerable/perfect).
 - **Tags.** zeta, zero-structure, dichotomy, vein-C, new-framing
 
-**Lemmas (1):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
-| `zero_collection zero_dichotomy empty_zeros_enumerable singleton_zero_discrete zero_collection_conj zero_structure discrete_is_enumerable continuum_has_perfect` | Definition/Lemma | дихотомия нулей (пусто/дискретно/континуум) |
+| `zero_collection zero_dichotomy empty_zeros_enumerable singleton_zero_discrete zero_collection_conj zero_structure discrete_is_enumerable continuum_has_perfect` | Definition/Theorem/Lemma | дихотомия нулей (пусто/дискретно/континуум) |
+| `singleton_enumerable` | Lemma |  |
+| `zero_collection_encode` | Lemma |  |
+| `zero_collection_bp_closed` | Lemma |  |
+| `ZC_Empty_prop` | Definition |  |
+| `ZC_Discrete_prop` | Definition |  |
+| `ZC_Continuum_prop` | Definition |  |
+| `zero_classification` | Theorem |  |
+| `classify_empty` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -771,16 +1348,42 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Zeta term/partial/process, terms positive/<=1/monotone, shifted-telescope bound, partial bounded, the process Cauchy, zeta_1 not Cauchy (diverges), the generalized zeta process.
 - **Role.** Zeta (zeta as process, vein C). Self-contained.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat, List; ToS: CauchyReal; ToS: MonotoneConvergence; ToS: SeriesConvergence; ToS: ProcessGeneral
 - **E/R/R.** _Elements:_ дзета-члены; частичные суммы; процесс. _Roles:_ дзета как Cauchy-процесс; полюс в 1 как role-limit. _Rules:_ zeta_process_cauchy; zeta_diverges_at_1. _P4:_ ★ дзета ЕСТЬ процесс частичных сумм (Element); Cauchy для Re≥2, расходится при s=1 (полюс, role-limit).
 - **Classical counterpart.** Zeta(s) as a Cauchy process of partial sums (convergent for s>=2, divergent at 1) is the constructive view; NEW is only the P4 framing: zeta IS a process, monotone, Cauchy for Re>=2, diverging at 1.
 - **Tags.** zeta, process, cauchy, vein-C, new-framing
 
-**Lemmas (1):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
-| `zeta_term zeta_partial zeta_process zeta_term_le_1 zeta_partial_bounded inv_succ zeta_tail_tele zeta_stage_error zeta_modulus zeta_process_cauchy_explicit zeta_process_cauchy zeta_process_monotone_k zeta_1_not_cauchy zeta_diverges_at_1 zeta_gen_cauchy` | Definition/Lemma | ★ дзета-процесс Cauchy, расходимость при 1 |
+| `Qinv_le_compat` | Lemma |  |
+| `nat_power` | Definition |  |
+| `inject_Z_Sn_pos` | Lemma |  |
+| `inject_Z_Sn_neq_0` | Lemma |  |
+| `nat_power_Sn_pos` | Lemma |  |
+| `nat_power_Sn_neq_0` | Lemma |  |
+| `nat_power_Sn_ge_1` | Lemma |  |
+| `zeta_term zeta_partial zeta_process zeta_term_le_1 zeta_partial_bounded inv_succ zeta_tail_tele zeta_stage_error zeta_modulus zeta_process_cauchy_explicit zeta_process_cauchy zeta_process_monotone_k zeta_1_not_cauchy zeta_diverges_at_1 zeta_gen_cauchy` | Definition/Lemma/Theorem | ★ дзета-процесс Cauchy, расходимость при 1 |
+| `zeta_term_pos` | Lemma |  |
+| `zeta_term_nonneg` | Lemma |  |
+| `zeta_term_k_monotone` | Lemma |  |
+| `zeta_term_0_eq_1` | Lemma |  |
+| `sq_ge_consec_product` | Lemma |  |
+| `shifted_tele` | Lemma |  |
+| `zeta_term_2_le_shifted_tele` | Lemma |  |
+| `inv_succ_pos` | Lemma |  |
+| `inv_succ_antitone` | Lemma |  |
+| `zeta_term_tele` | Lemma |  |
+| `zeta_tail_nonneg` | Lemma |  |
+| `inv_succ_modulus_lt` | Lemma |  |
+| `zeta_real` | Definition |  |
+| `zeta_ge_1` | Lemma |  |
+| `zeta_partial_increasing` | Lemma |  |
+| `harmonic_term_eq` | Lemma |  |
+| `harmonic_block_lower_bound` | Lemma |  |
+| `zeta_gen_process` | Definition |  |
+| `zeta_gen_monotone` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -798,16 +1401,33 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** CauchyComplex, is_cauchy_complex, nontrivial/trivial zeros, the critical strip and line, conjugate zeros (involutive), trivial zeros real.
 - **Role.** Zeta/RH (zeros as Cauchy-complex). Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: ProcessGeneral; ToS: stdlib.TComplex; ToS: zeta.ZetaProcess
 - **E/R/R.** _Elements:_ комплексные Коши-числа; нули. _Roles:_ нули как Cauchy-комплексные; критическая полоса/линия. _Rules:_ in_strip_cauchy; on_critical_line; conj_zero_involutive. _P4:_ нули как Cauchy-комплексные процессы над Q (Element); сопряжённый ноль — инволюция.
 - **Classical counterpart.** Nontrivial/trivial zeros, the critical strip/line, and conjugate symmetry over Cauchy-complex numbers are classical; NEW is only the constructive Q form: zeros as Cauchy-complex with decidable critical-strip/line predicates.
 - **Tags.** zeta, zeros, cauchy-complex, exposition
 
-**Lemmas (1):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
 | `CauchyComplex is_cauchy_complex in_strip_cauchy on_critical_line trivial_zero conj_zero conj_zero_involutive trivial_zero_real` | Definition/Lemma | Cauchy-комплексные нули, полоса/линия |
+| `cc_re` | Definition |  |
+| `cc_im` | Definition |  |
+| `cc_equiv` | Definition |  |
+| `cc_equiv_refl` | Lemma |  |
+| `cc_equiv_sym` | Lemma |  |
+| `cc_equiv_trans` | Lemma |  |
+| `cc_const` | Definition |  |
+| `cc_const_cauchy` | Lemma |  |
+| `in_critical_strip` | Definition |  |
+| `nontrivial_zero_cauchy` | Lemma |  |
+| `on_critical_line_re_cauchy` | Lemma |  |
+| `trivial_zero_cauchy` | Lemma |  |
+| `trivial_zero_not_nontrivial` | Lemma |  |
+| `conj_zero_cauchy` | Lemma |  |
+| `conj_zero_critical_strip` | Lemma |  |
+| `conj_zero_nontrivial` | Lemma |  |
+| `conj_zero_critical_line` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1187,7 +1807,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Defines finite lists of ps-smooth numbers smooth_numbers ps D, proves NoDup via Euclid lemma, establishes exact expansion wsum_smooth_eq_prod_geom of finite geometric products, applies rational Bernoulli inequality to bound truncation defects, proves the explicit two-sided stage bound 0 <= euler_partial k (N+1) - zeta_partial k N < 2/(N+1) for all k >= 2, derives direct unshifted Cauchy convergence euler_unshifted_cauchy, and proves cauchy_equiv (zeta_real k Hk) (euler_real k Hk).
 - **Role.** Closes the central formalization horizon of Chapter 13.3 for integer exponents k >= 2: joins EulerSumProduct.v (one-sided sieve inequality) with PrimeFactorization.v (uniqueness) to prove equality of the Cauchy-real limits of the zeta sum and the Euler product with 0 axioms.
 - **Counts.** Qed 34 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Arith, PeanoNat, List, Bool; ToS: CauchyReal, SeriesConvergence, stdlib.Primes, numbertheory.PrimeFactorization, zeta.ZetaProcess, zeta.EulerProduct, zeta.EulerExtension, zeta.EulerSumProduct
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, Arith, List; ToS: CauchyReal; ToS: SeriesConvergence; ToS: stdlib.Primes; ToS: numbertheory.PrimeFactorization; ToS: numbertheory.PrimeCounting; ToS: numbertheory.PrimesAsAlgorithm; ToS: numbertheory.MangoldtIdentity; ToS: zeta.ZetaProcess; ToS: zeta.EulerProduct; ToS: zeta.EulerExtension; ToS: zeta.EulerSumProduct
 - **E/R/R.** _Elements:_ Конечные списки гладких натуральных чисел smooth_numbers (sieve B) D, рациональные частичные суммы zeta_partial k N и частичные произведения euler_partial k (N+1). _Roles:_ zeta_real k как аддитивный роль-процесс суммирования по всем числам; euler_real k как мультипликативный роль-процесс произведения по простым атомам; 2/(N+1) как явная мера дефекта перекодировки на стадии N. _Rules:_ Однозначность разложения на простые исключает повторы в раскрытии произведения (smooth_numbers_NoDup); решето даёт нижнюю границу, гладкие числа и неравенство Бернулли — верхнюю; cauchy_equiv отождествляет оба процесса при k >= 2. _P4:_ Бесконечное тождество Эйлера при целых k >= 2 выражено строго в онтологии P4: не как равенство актуально завершённых бесконечных объектов, а как эквивалентность Коши двух вычислимых рациональных процессов с явной скоростью сближения 2/(N+1) (38/38 Closed).
 - **Classical counterpart.** Euler product formula sum_{n>=1} n^(-k) = prod_p (1 - p^(-k))^(-1) for integer exponents k >= 2, proved via finite expansion over P-smooth numbers, uniqueness of prime factorization, and explicit tail bounds.
 - **Tags.** euler-product, zeta-function, cauchy-equivalence, smooth-numbers, explicit-modulus, constructive
@@ -1256,7 +1876,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Builds monotone dyadic rational q-th root brackets root_lo/root_hi via exact integer roots int_qroot, proves finite Leibniz alternating bounds, constructs the diagonal Dirichlet eta Cauchy process eta_real_process p q with explicit modulus eta_modulus for all rational p/q > 0, proves the exact bridge eta(k) == (1 - 2^(1-k)) zeta(k) for integers k >= 2, establishes strict positivity eta(p/q) > 0 and strict negativity of continued real zeta_strip_real on (0, 1) cap Q (no zero at a rational point), and defines StripEvaluator + is_zero_of_eval excluding all rational constants p/q in (0, 1) including quarter = 1/4.
 - **Role.** Provides the first actual 0-axiom analytic continuation of zeta inside the critical strip (on the real rational axis (0,1) cap Q) in the repository, and supplies an honest non-degenerate zero predicate interface for Chapters 13.2, 13.5, and 13.7.
 - **Counts.** Qed 62 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Arith, PeanoNat, PArith.Pnat, Morphisms; ToS: CauchyReal, SeriesConvergence, stdlib.TComplex, zeta.ZetaProcess, zeta.ZetaZeros, zeta.RH_Forms
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, Arith, List, Morphisms; ToS: CauchyReal; ToS: SeriesConvergence; ToS: stdlib.TComplex; ToS: numbertheory.MangoldtIdentity; ToS: zeta.ZetaProcess; ToS: zeta.ZetaZeros; ToS: zeta.RH_Statement; ToS: zeta.RH_Forms
 - **E/R/R.** _Elements:_ Целые корни int_qroot q M, двоично-рациональные вилки root_lo/root_hi ширины 2^(-m), конечные знакочередующиеся суммы eta_real_process p q N и постоянные комплексные процессы rat_strip_const p q. _Roles:_ eta_real p q как сходящийся знакочередующийся процесс при всех sigma = p/q > 0; zeta_strip_real p q как роль согласованного аналитического продолжения дзеты внутрь интервала (0, 1); StripEvaluator как интерфейс комплексного продолжения в полосе. _Rules:_ Признак Лейбница leibniz_alt_block_bounds с диагональным расписанием точности m(N) = 2N+4, тождество связи eta(k) = (1 - 2^(1-k)) zeta(k) при k >= 2, строгая отрицательность zeta_strip_real < 0 на (0, 1) cap Q и запрет вещественных рациональных нулей. _P4:_ Дробные степени n^(-p/q) не требуют готового континуума R: на стадии N вычисляются точные целочисленные корни q-й степени на сетке 2^(-(2N+4)), сохраняющие монотонность членов по n и дающие явный модуль Коши ((2*(den(eps)+1))^q) без аксиом (83/83 Closed).
 - **Classical counterpart.** Dirichlet alternating eta series eta(s) = sum_{n>=1} (-1)^(n-1) n^(-s) converging for Re s > 0, analytic continuation formula eta(s) = (1 - 2^(1-s)) zeta(s), strict negativity zeta(sigma) < 0 on (0, 1), and absence of real zeros in (0, 1); formalized constructively over Q for all rational sigma = p/q > 0 with 0 axioms.
 - **Tags.** dirichlet-eta, analytic-continuation, critical-strip, leibniz-series, qth-root, real-zeros
@@ -1370,7 +1990,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Parametrizes exact rational points on the unit circle in TComplex via Cayley transform cayley_unit, proves De Moivre double-angle identity Re(w^2) == 2(Re w)^2 - 1 and harmonic power identity Re((z^2)^m) == double_angle_form(Re(z^m)), defines truncated complex prime-harmonic series re_log_euler matching LogZeta.log_zeta_approx at t = 0, proves the exact Mertens 3-4-1 identity and nonnegativity for arbitrary unit phases (specialized to integer sigma = k and rational sigma = p_s/q_s), and derives the quantitative deep-dip repulsion barrier mertens_repels_deep_dip.
 - **Role.** Connects the previously disconnected building blocks of Chapter 13.5 and 13.6 (TrigInequality.v, LogZeta.v, ZeroFreeRegion.v, and DirichletEtaCriticalStrip.v) into one 0-axiom complex-phase Dirichlet-Euler assembly over TComplex.
 - **Counts.** Qed 41 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, List; ToS: SeriesConvergence, stdlib.Primes, stdlib.TComplex, zeta.TrigInequality, zeta.LogZeta, zeta.DirichletEtaCriticalStrip, zeta.ZeroFreeRegion
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, List; ToS: SeriesConvergence; ToS: stdlib.Primes; ToS: stdlib.TComplex; ToS: zeta.ZetaProcess; ToS: zeta.EulerProduct; ToS: zeta.TrigInequality; ToS: zeta.LogZeta; ToS: zeta.DirichletEtaCriticalStrip; ToS: zeta.ZeroFreeRegion
 - **E/R/R.** _Elements:_ Точки единичной окружности Кэли cayley_unit tau в TComplex, степени комплексных фаз tc_pow (u p) j и усечённые двойные суммы re_log_euler w u M B по простым p <= B и гармоникам j <= M+1. _Roles:_ cayley_phase tau как точный рациональный носитель осциллирующей фазы p^(-it) без трансцендентных sin/cos; trivial_phase как вещественная ось (полюсный член); double_phase u как гармоника удвоенной мнимой частоты 2t. _Rules:_ Формула удвоенного угла на единичной окружности unit_circle_double_angle, почленное и суммарное тождество Мертенса 3–4–1 mertens_dirichlet_log_identity и правило барьера отталкивания mertens_repels_deep_dip. _P4:_ Комплексная фаза на единичной окружности задана точными рациональными дробями Кэли над Q, поэтому неравенство 3*L(sigma) + 4*L(sigma, u) + L(sigma, u^2) >= 0 выполняется точно на каждой конечной ступени усечения (M, B) без предельного перехода и без аксиом (53/53 Closed).
 - **Classical counterpart.** Mertens (1898) and de la Vallée-Poussin (1899) complex Euler-logarithm inequality 3 log\|zeta(sigma)\| + 4 log\|zeta(sigma+it)\| + log\|zeta(sigma+2it)\| >= 0 and quantitative zero-repulsion bound from the pole at s = 1; formalized algebraically over TComplex via rational Cayley unit phases with 0 axioms.
 - **Tags.** mertens-3-4-1, cayley-unit-circle, log-zeta, zero-free-region, TComplex, constructive
@@ -1454,7 +2074,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** Refutes ZeroStructure.ZC_Empty_prop (~ ZC_Empty_prop), parametrizes zero_collection_of over any zero predicate is_zero (recovering ZeroStructure.zero_collection at in_strip_cauchy), proves symmetry closures under conjugation, central reflection, and line reflection, isolates local PCH as an explicit premise without global axioms, builds exact Cantor pairing nat_pair/nat_unpair, and proves 0-axiom constructive enumerability box_certified_zeros_enumerable (genuinely using encode_compat) together with equivalence of stage-by-stage box verification with all four forms of RH.
 - **Role.** Resolves the structural audit findings on ZeroStructure.v for Chapters 13.1, 13.4, 13.6, and 13.7 without touching existing files: eliminates global classic + L4_witness for isolated/box-certified zeros while preserving compatibility with ZeroStructure.v.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, Bool, List; ToS: CauchyReal, ProcessTypes, ProcessContinuumHypothesis, stdlib.TComplex, zeta.ZetaZeros, zeta.FunctionalEquation, zeta.RH_Forms, zeta.LineReflection, zeta.DirichletEtaCriticalStrip, zeta.ZeroStructure
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, Bool, List; ToS: CauchyReal; ToS: ProcessTypes; ToS: stdlib.TComplex; ToS: zeta.ZetaZeros; ToS: zeta.FunctionalEquation; ToS: zeta.RH_Statement; ToS: zeta.RH_Forms; ToS: zeta.LineReflection; ToS: zeta.DirichletEtaCriticalStrip; ToS: zeta.ZeroStructure
 - **E/R/R.** _Elements:_ Двоичные коды процессов BinProcess, пары натуральных индексов (высота коробки T, номер нуля idx), кодируемые функцией Кантора nat_pair, и конечные коробочные списки zeros_in_box T. _Roles:_ zero_collection_of is_zero encode как параметрическое собрание кодов нулей для произвольного предиката нуля; box_enumerator как явный диагональный перечислитель кодов по растущим коробкам критической полосы. _Rules:_ Совместимость кодировки encode_compat с эквивалентностью Коши cc_equiv, биекция распаривания nat_unpair_pair, конструктивная перечислимость box_certified_zeros_enumerable и эквивалентность коробочной проверки на прямой всем четырём формам RH (box_on_line_iff_RH_four_forms). _P4:_ Вместо применения неконструктивной континуум-гипотезы (classic + L4_witness) ко всем процессам полосы разом, аналитическая изолированность нулей выражена конечным коробочным исчерпанием по стадиям высоты T, что даёт перечислимость кодов нулей за 0 аксиом (36/36 Closed).
 - **Classical counterpart.** Countability/enumerability of isolated zeros of an analytic function via exhaustion by compact boxes in the critical strip, and parametric descriptive classification of zero sets.
 - **Tags.** zero-structure, enumerability, cantor-pairing, parametric-RH, zero-axioms, audit

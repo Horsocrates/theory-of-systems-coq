@@ -8,7 +8,7 @@
     "topic": "Defines the second-order predicates ElementDrawn (a decision-criterion IS decidable) and RoleLimitDrawn (no total decider — a self-negating diagonal exists), then instantiates them on the discriminant-perfect-square test (number), halting (program) and Cantor (set).",
     "role": "FLAGSHIP of vein A (decidable finitization boundary) + vein E (one diagonal). Imports cs.HaltingRoleLimit; reused by KolmogorovRoleLimit, ScaleFlowUndecidable, RecursionTheorem, ComputationModel.",
     "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: PeanoNat Bool Arith", "cs.HaltingRoleLimit"],
+    "imports": ["Stdlib: PeanoNat, Bool", "ToS: cs.HaltingRoleLimit"],
     "err": {
       "elements": "конкретные критерии-разрезы (дискриминант Δ, halts, surjection-флаг); решатели dec: Dom->bool.",
       "roles": "ElementDrawn / RoleLimitDrawn — роли ВТОРОГО порядка: классифицируют сами критерии; решатель = роль-оракул.",
@@ -443,7 +443,7 @@
     "topic": "The finite base of vein B: a decidable existential over a list returns the FIRST witness (sound, complete, leftmost), giving decidable_list_choice; plus deterministic trajectories of a step function (unique, an R-chain).",
     "role": "Vein B foundation (finite level). Reused by CountableSelectionFree, DecidableKonig, SelectionWithoutChoiceSynthesis. Generalises the EVT_idx argmax-by-index idea.",
     "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List PeanoNat Bool"],
+    "imports": ["Stdlib: List, PeanoNat"],
     "err": {
       "elements": "конечный список-носитель; разрешимый предикат P; шаг-функция.",
       "roles": "первый свидетель = роль по правилу (первый прошедший); траектория = детерминированная роль-цепь.",
@@ -675,9 +675,9 @@
     "classical_counterpart": "Curry's Y / fixed-point combinator is textbook; NEW is only its operational verification in the grounded machine, linking to the categorical recursion theorem.",
     "title": "The Y-combinator in the real machine: step (fixpoint f) = Some (App f (fixpoint f))",
     "topic": "Constructs the Y/Curry fixpoint combinator in the grounded λ-machine and proves it actually unfolds: for closed f, fixpoint f steps to f (fixpoint f). Supporting well-scopedness lemmas (wf/closed, lift/subst invariance).",
-    "role": "Vein-E/grounding: realises recursion in the actual machine (the constructive counterpart to Kleene/Lawvere recursion). Imports cs.LambdaGrounding.",
+    "role": "Vein-E/grounding: realises recursion in the actual machine (the constructive counterpart to Kleene/Lawvere recursion). Imports cs.LambdaGrounding. Imports note (hand-written, moved from the imports field 2026-12-23): cs.LambdaGrounding (Term/step/lift/subst).",
     "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib", "cs.LambdaGrounding (Term/step/lift/subst)"],
+    "imports": ["Stdlib: PeanoNat, Lia", "ToS: cs.LambdaGrounding"],
     "err": {
       "elements": "термы; well-scoped предикат wf k t; Wf/fixpoint-конструкции.",
       "roles": "fixpoint = роль-самопорождение (рекурсия как процесс); wf = роль-корректность области индексов.",
@@ -717,9 +717,9 @@
     "classical_counterpart": "Lawvere's fixed-point theorem (1969) is classical; NEW is nothing in the theorem itself but the systematic identification of THIS repo's diagonals (Cantor/halting/Rice/Tarski/Russell) as its instances.",
     "title": "Lawvere's fixed-point theorem — the categorical ROOT of every diagonal in the repo",
     "topic": "Proves Lawvere's fixed-point theorem (a point-surjection forces every endo a fixed point) and shows the cs diagonals (Cantor, ℕ→ℕ non-enumerable) are its instances — identifying the single root under all role-limits.",
-    "role": "ROOT of vein E. Imports cs.HaltingRoleLimit. Feeds RecursionTheorem (Kleene=Lawvere), TarskiUndefinability, RussellViaLawvere.",
+    "role": "ROOT of vein E. Imports cs.HaltingRoleLimit. Feeds RecursionTheorem (Kleene=Lawvere), TarskiUndefinability, RussellViaLawvere. Imports note (hand-written, moved from the imports field 2026-12-23): cs.HaltingRoleLimit (negb_no_fixpoint).",
     "qed": 5, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib", "cs.HaltingRoleLimit (negb_no_fixpoint)"],
+    "imports": ["Stdlib: Bool, Lia", "ToS: cs.HaltingRoleLimit"],
     "err": {
       "elements": "типы A, B; точка-сюръекция φ: A→(A→B); эндо-функции f: B→B.",
       "roles": "point_surjective = роль-универсальность (всё представимо); неподвижная точка = вынужденная роль.",
@@ -755,7 +755,7 @@
     "topic": "Proves the DFA-prefix collision (two distinct a^i, a^j reach the same state) by pigeonhole over the finite state set, turning no_dfa_for_anbn into the unconditional no_dfa_for_anbn_unconditional.",
     "role": "Tightening of PumpingRoleLimit (removes its collision hypothesis). Used by ChomskyHierarchy. Reuses RegularElementFloor.run.",
     "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List PeanoNat", "cs.RegularElementFloor", "cs.PumpingRoleLimit"],
+    "imports": ["Stdlib: List, Lia", "ToS: cs.RegularElementFloor", "ToS: cs.PumpingRoleLimit"],
     "err": {
       "elements": "конечное множество состояний; префиксы word_a n; их образы под run.",
       "roles": "коллизия состояний = вынужденная роль (голубятня); состояние = конечная память-роль.",
@@ -790,7 +790,7 @@
     "topic": "The pumping argument via letter-counting (cF/cT): pumping a loop preserves DFA acceptance but breaks the a/b balance, so {a^n b^n} escapes any finite-memory DFA — the first role-limit above the regular Element floor.",
     "role": "Phase-3 role-limit step. Provides word_a/word_b/In_L reused by PumpingPigeonhole and ChomskyHierarchy. Reuses RegularElementFloor.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List PeanoNat", "cs.RegularElementFloor"],
+    "imports": ["Stdlib: List, Bool, Lia", "ToS: cs.RegularElementFloor"],
     "err": {
       "elements": "слова над {a,b}; word_a/word_b; счётчики cF/cT.",
       "roles": "язык {a^n b^n} = role-limit (требует неограниченной памяти-счёта); петля-pump = роль повторения.",
@@ -840,7 +840,7 @@
     "admitted": 0,
     "axioms": 0,
     "imports": [
-      "Stdlib"
+      "Stdlib: List, Bool"
     ],
     "err": {
       "elements": "входы Input; сертификаты Cert; верификатор v; решатель dec.",
@@ -1038,6 +1038,7 @@
       {"name": "intersection_spec", "kind": "Lemma", "role": "произведение-DFA даёт пересечение"},
       {"name": "union_spec", "kind": "Lemma", "role": "произведение-DFA даёт объединение"},
       {"name": "parity_delta", "kind": "Definition", "role": "пример: автомат чётности (xor)"},
+      {"name": "parity_acc", "kind": "Definition", "role": ""},
       {"name": "parity_accepts_empty", "kind": "Example", "role": "пустое слово принято (чётно)"},
       {"name": "parity_rejects_one", "kind": "Example", "role": "одна буква отвергнута"},
       {"name": "parity_accepts_two", "kind": "Example", "role": "две буквы приняты"}
@@ -1066,8 +1067,8 @@
     "admitted": 0,
     "axioms": 0,
     "imports": [
-      "Stdlib",
-      "cs.BoundaryDecidability (Element/RoleLimit)"
+      "Stdlib: Bool",
+      "ToS: cs.BoundaryDecidability"
     ],
     "err": {
       "elements": "программы Prog; семантическое свойство P; решатели dec.",
@@ -1142,7 +1143,7 @@
       "diagonal",
       "vein-E"
     ],
-    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): добавлен второй тривиальный случай. Свидетель против всякого решателя здесь — посылка; для определённого языка без посылок — WhileLanguage.no_program_decides_semantics."
+    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): добавлен второй тривиальный случай. Свидетель против всякого решателя здесь — посылка; для определённого языка без посылок — WhileLanguage.no_program_decides_semantics. Imports note (hand-written, moved from the imports field 2026-12-23): cs.BoundaryDecidability (Element/RoleLimit)."
   },
   {
     "num": 115,
@@ -1189,7 +1190,7 @@
     "topic": "Builds a monotone scale-flow g(c) counting non-halting steps; it is bounded (flow_element) iff the machine halts, unbounded (flow_role_limit) iff it diverges — so the Element/role-limit flow split is undecidable, linking the halting boundary to the InterLevelCalculus hierarchy branch.",
     "role": "Cross-branch BRIDGE to «Иерархии и Каскады» (InterLevelCalculus). Replicates flow predicates locally (stale-vo avoidance). Reuses HaltingRoleLimit + BoundaryDecidability.",
     "qed": 17, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith", "cs.HaltingRoleLimit", "cs.BoundaryDecidability (replicated flow predicates)"],
+    "imports": ["Stdlib: QArith, ZArith, Lia, Lqa", "ToS: cs.HaltingRoleLimit", "ToS: cs.BoundaryDecidability"],
     "err": {
       "elements": "масштаб-поток ScaleFlow=nat→Q; счётчик не-остановленных шагов nh_count.",
       "roles": "flow_element = ограниченный монотонный поток (Element); flow_role_limit = неограниченный (role-limit).",
@@ -1204,6 +1205,7 @@
       {"name": "arch_nat", "kind": "Lemma", "role": "архимедовость: любой Q превзойдён inject_Z натурального"},
       {"name": "Qle_of_nat_le", "kind": "Lemma", "role": "перенос ≤ с nat на Q (через Zle_Qle)"},
       {"name": "RoleLimitDrawn_iff", "kind": "Lemma", "role": "перенос RoleLimitDrawn по эквивалентности предикатов"},
+      {"name": "not_halted", "kind": "Definition", "role": ""},
       {"name": "nh_count", "kind": "Fixpoint", "role": "число не-остановленных шагов до n"},
       {"name": "g", "kind": "Definition", "role": "масштаб-поток-счётчик inject_Z(nh_count)"},
       {"name": "nh_count_step/mono", "kind": "Lemma", "role": "монотонность счётчика"},
@@ -1211,6 +1213,7 @@
       {"name": "nh_count_diverges", "kind": "Lemma", "role": "при расходимости счётчик растёт неограниченно"},
       {"name": "g_diverges_unbounded", "kind": "Lemma", "role": "расходимость ⟹ g неограничен"},
       {"name": "not_halts_diverges/diverges_iff_not_halts", "kind": "Lemma", "role": "связь halts/diverges"},
+      {"name": "not_halted_zero", "kind": "Lemma", "role": ""},
       {"name": "nh_count_const_after/le_N", "kind": "Lemma", "role": "после остановки счётчик постоянен/ограничен N"},
       {"name": "g_halts_bounded", "kind": "Lemma", "role": "остановка ⟹ g ограничен"},
       {"name": "flow_element_of_halts", "kind": "Lemma", "role": "остановка ⟹ flow_element g"},
@@ -1228,7 +1231,7 @@
       "caveat": "Неразрешимость ограниченности монотонного потока следует из halting; ценность — именно мост-обрамление между двумя ветками репо, а не новая неразрешимость."
     },
     "tags": ["bridge", "undecidable", "scale-flow", "hierarchy", "halting", "InterLevelCalculus", "P4"],
-    "notes": "15.12.2026 (342-а): шапка говорит «при посылке»; без посылки — `PremiseCheck.no_program_decides_growth`."
+    "notes": "15.12.2026 (342-а): шапка говорит «при посылке»; без посылки — `PremiseCheck.no_program_decides_growth`. Imports note (hand-written, moved from the imports field 2026-12-23): cs.BoundaryDecidability (replicated flow predicates)."
   },
   {
     "num": 117,
@@ -1414,18 +1417,23 @@
       "p4": "Асимметрия граней — теорема, не наблюдение: разрешимость = критерий-снизу (терминирует, не квантифицирует по решателям своего домена); неразрешимость = критерий-на-своём-уровне (само-отражение). Кантор = коллизия форм на диагональной границе. ∃-форма SelfReflective (не code-функция) вынуждена дисциплиной вены B (функция-кодировщик потребовала бы выбора)."
     },
     "lemmas": [
-      {"name": "M2 / m_tr / m_det / m_disc", "kind": "Definition", "role": "2x2 целочисленная матрица; след, определитель, дискриминант Δ=tr²−4·det"},
+      {"name": "M2 / m_tr / m_det / m_disc", "kind": "Record/Definition", "role": "2x2 целочисленная матрица; след, определитель, дискриминант Δ=tr²−4·det"},
       {"name": "integer_eigenvalue", "kind": "Definition", "role": "граница: есть ли ЦЕЛОЕ собственное значение (корень хар. полинома; по моничности = рациональное)"},
+      {"name": "is_Zsquare", "kind": "Definition", "role": ""},
       {"name": "eigenvalue_gives_square", "kind": "Lemma", "role": "λ ⟹ (2λ−tr)² = Δ — прямое направление"},
       {"name": "square_gives_eigenvalue", "kind": "Lemma", "role": "Δ=s² ⟹ λ=(t+s)/2 ∈ Z — чётностный аргумент (s≡t mod 2 автоматически)"},
       {"name": "integer_eigenvalue_iff_disc_square_Z", "kind": "Theorem", "role": "★ целочисленная eigenvalue-эквивалентность (Z-сестра Q-теоремы foundation/DiscriminantCompleteEigenvalue)"},
-      {"name": "is_squareZ / is_squareZ_iff", "kind": "Definition", "role": "Z-тест полного квадрата поверх nat-решателя is_square (#97); отрицательные — никогда не квадраты"},
+      {"name": "is_squareZ / is_squareZ_iff", "kind": "Definition/Lemma", "role": "Z-тест полного квадрата поверх nat-решателя is_square (#97); отрицательные — никогда не квадраты"},
+      {"name": "eigen_dec", "kind": "Definition", "role": ""},
       {"name": "matrix_boundary_element_drawn", "kind": "Theorem", "role": "★ числовая грань на НАСТОЯЩЕМ объекте: ElementDrawn integer_eigenvalue"},
+      {"name": "golden_matrix", "kind": "Definition", "role": ""},
+      {"name": "boost345", "kind": "Definition", "role": ""},
+      {"name": "hadamard_like", "kind": "Definition", "role": ""},
       {"name": "golden_role_limit / boost345_element / boost345_eigenvalue_nine / hadamard_role_limit", "kind": "Example", "role": "атлас: Δ=5 (φ) и Δ=8 (√2) — role-limit; Δ=64 — Element (собственные 9 и 1, ось 3-4-5)"},
       {"name": "SelfReflective", "kind": "Definition", "role": "Форма-2: для каждого dec есть d с Side d <-> dec d = false (расселовская форма)"},
       {"name": "self_reflective_role_limit", "kind": "Theorem", "role": "Форма-2 ⟹ RoleLimitDrawn (наименование гипотезы движка #97)"},
       {"name": "element_drawn_excludes_self_reflective", "kind": "Theorem", "role": "★★ ДИХОТОМИЯ: две формы несовместимы (одно negb-семя)"},
-      {"name": "diagonal_side / diagonal_boundary_element_drawn", "kind": "Lemma", "role": "диагональная граница ВСЕГДА Element-drawn (negb∘diag — её решатель)"},
+      {"name": "diagonal_side / diagonal_boundary_element_drawn", "kind": "Definition/Lemma", "role": "диагональная граница ВСЕГДА Element-drawn (negb∘diag — её решатель)"},
       {"name": "surjective_diagonal_self_reflective", "kind": "Lemma", "role": "точечная сюръективность ⟹ та же граница само-отражённая"},
       {"name": "cantor_via_dichotomy", "kind": "Theorem", "role": "★★ Кантор = коллизия двух форм (третий, ОБЪЯСНЯЮЩИЙ вывод в ветке)"},
       {"name": "self_programmable_gives_self_reflective", "kind": "Theorem", "role": "мост: SelfProgrammable (HaltingRoleLimit) ⟹ SelfReflective самоостановки"},
@@ -2398,9 +2406,79 @@
         "role": "язык: данные, программы, исполнение"
       },
       {
+        "name": "hd",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "tl",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "exec_det/code_injective",
         "kind": "Lemma",
         "role": "исполнение однозначно; разные программы имеют разные коды"
+      },
+      {
+        "name": "tt_",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "ff_",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "code",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "Loop",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "loop_never",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "loop_diverges",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "seq_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "fork_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "id_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "hd_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "quote_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "decides_halting",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "diag/no_program_decides_halting",
@@ -2408,14 +2486,124 @@
         "role": "★ ни одна программа не решает остановку: программа удваивает вход, спрашивает решателя и делает наперекор"
       },
       {
+        "name": "same",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "decides",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "after",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "after_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "after_halts",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Never",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "never_diverges",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "after_diverges",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "build",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "build_ok",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "Not",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "not_tt",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "not_ff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "decides_weakly",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "no_program_decides_halting_weakly",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
         "name": "no_program_decides_semantics",
         "kind": "Theorem",
         "role": "★ Райс: нетривиальное свойство поведения ни одна программа не решает; сведение к остановке"
       },
       {
+        "name": "sz",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "num",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "sz_num",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "num_injective",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "Complex/no_program_outputs_complex",
         "kind": "Definition/Theorem",
         "role": "★ Берри: нет программы, выдающей по всякой границе объект с описанием длиннее границы"
+      },
+      {
+        "name": "datas_bounded",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "progs_bounded",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nn_all_below",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "no_program_decides_complexity",
@@ -2426,6 +2614,51 @@
         "name": "pigeon/not_all_numerals_short",
         "kind": "Lemma",
         "role": "коротких программ конечное число, поэтому объекты с длинным описанием есть"
+      },
+      {
+        "name": "decides_complex",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "attach",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "body",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "search",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "attach_found",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "attach_next",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "loop_finds",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "a_complex_numeral",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "search_finds",
+        "kind": "Lemma",
+        "role": ""
       }
     ],
     "key_lemmas": [
@@ -2499,6 +2732,16 @@
         "role": "★ остановка за n шагов разрешима; остановка = остановка за некоторое n"
       },
       {
+        "name": "halts_by_dec",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "poly",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "in_P/in_NP/P_equals_NP",
         "kind": "Definition",
         "role": "классы с ценой; вопрос назван, ответа нет"
@@ -2507,6 +2750,26 @@
         "name": "P_subset_NP",
         "kind": "Theorem",
         "role": "P внутри NP"
+      },
+      {
+        "name": "datas",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "in_datas",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "is_tt",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "is_tt_iff",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "NP_decidable",
@@ -2561,14 +2824,79 @@
     },
     "lemmas": [
       {
+        "name": "sym",
+        "kind": "Inductive",
+        "role": ""
+      },
+      {
         "name": "Grammar/gen/context_free",
         "kind": "Record/Inductive/Definition",
         "role": "класс контекстно-свободных языков"
       },
       {
+        "name": "language",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "gen_nil_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "gen_char_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "gen_rule_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "gen_nt_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "gen_nt",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "state_rules",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "automaton_grammar",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "rule_iff",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "automaton_grammar_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "regular_is_context_free",
         "kind": "Theorem",
         "role": "★ всякий регулярный язык контекстно-свободен"
+      },
+      {
+        "name": "anbn_grammar",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "anbn_grammar_spec",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "regular_strictly_inside_context_free",
@@ -2579,6 +2907,16 @@
         "name": "regular_complement/regular_intersection/regular_union",
         "kind": "Theorem",
         "role": "регулярные языки замкнуты; число состояний остаётся конечным"
+      },
+      {
+        "name": "prod_dec",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "repetition",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "pumping_lemma",
@@ -2778,6 +3116,11 @@
     },
     "lemmas": [
       {
+        "name": "bounded_run",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "bounded_run_element_drawn",
         "kind": "Theorem",
         "role": "прогон с бюджетом нарисован терминирующим критерием"
@@ -2841,6 +3184,11 @@
     },
     "lemmas": [
       {
+        "name": "decided_by_data",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "two_axioms_decide/every_boundary_drawn",
         "kind": "Theorem",
         "role": "★ две аксиомы вместе дают решатель всякой границе"
@@ -2851,9 +3199,44 @@
         "role": "★ посылка о самоотрицании всякой функции с ними не выполняется"
       },
       {
+        "name": "reduces_from_id",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "reduces_from_Omega",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "not_both",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "full_semantic_recursion_fails",
         "kind": "Theorem",
         "role": "★ полная семантическая рекурсия невозможна"
+      },
+      {
+        "name": "waiting",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "waits_without_bound",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "halts_by_mono",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "waits_iff_never_halts",
+        "kind": "Theorem",
+        "role": ""
       },
       {
         "name": "no_program_decides_growth",
@@ -2910,7 +3293,7 @@
     "imports": [
       "Stdlib: PeanoNat, Compare_dec, List, Lia, Bool, FinFun",
       "ToS: cs.WhileLanguage",
-      "From ToS Require foundation.RoleLimitLadder."
+      "ToS: foundation.RoleLimitLadder"
     ],
     "err": {
       "elements": "строки; программы языка; стадии перебора",
@@ -2920,14 +3303,154 @@
     },
     "lemmas": [
       {
+        "name": "strings",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "shorter",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "strings_in",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "strings_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "strings_nodup",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "shorter_in",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "shorter_length",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "described_are_not_more",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "described_strings_are_few",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
         "name": "few_strings_save_c_bits/not_every_string_is_shortened",
         "kind": "Theorem",
         "role": "★ счёт: почти все строки почти несжимаемы"
       },
       {
+        "name": "same_string",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "same_string_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "some_string_is_not_shortened",
         "kind": "Theorem",
         "role": "★ несжимаемая строка находится перебором"
+      },
+      {
+        "name": "no_code_shortens_every_string",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "run",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "run_sound",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "run_more",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "run_complete",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "run_is_exec",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "datas",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "progs",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "datas_all",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "progs_all",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "data_eq_dec",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "gives",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "gives_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "least",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "least_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "least_in",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "least_reached",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "stage/stage_is_a_description/stage_does_not_grow/stage_reaches_every_description",
@@ -2938,6 +3461,21 @@
         "name": "complex_iff_every_stage",
         "kind": "Theorem",
         "role": "★ сложность — утверждение обо всех ступенях"
+      },
+      {
+        "name": "shortest",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "settled_is_shortest",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "not_growing_settles",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "shortest_description_settles/shortest_description_not_not",

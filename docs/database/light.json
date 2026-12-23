@@ -8,7 +8,7 @@
     "topic": "Edge-mode counts and frequencies on small graphs, color identified with frequency, white as all modes, blackbody and 'vision as graph Fourier transform'.",
     "role": "Leaf of the light-from-graph branch. Self-contained. June 2026 rollback: 4 True-stubs REMOVED (blackbody/vision_as_GFT RETIRED — no statistics/GFT layer); real layer: mode_frequency_increasing (color=frequency injective), literal mode_list + white_contains_every_mode, n_edge_modes_monotone (general).",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "рёберные моды графа; частоты.",
       "roles": "цвет = частота (роль); белый = все моды.",
@@ -18,6 +18,11 @@
     "lemmas": [
       {"name": "n_edge_modes/mode_frequency/blackbody/vision_as_GFT", "kind": "Definition", "role": "моды, частоты, вид как GFT June 2026 rollback: 4 True-stubs REMOVED (blackbody/vision_as_GFT RETIRED — no statistics/GFT layer); real layer: mode_frequency_increasing (color=frequency injective), literal mode_list + white_contains_every_mode, n_edge_modes_monotone (general)."},
       {"name": "five_vertices_four_colors/eight_vertices_seven_colors/more_vertices_more_colors", "kind": "Theorem", "role": "★ больше вершин — больше цветов June 2026 rollback: 4 True-stubs REMOVED (blackbody/vision_as_GFT RETIRED — no statistics/GFT layer); real layer: mode_frequency_increasing (color=frequency injective), literal mode_list + white_contains_every_mode, n_edge_modes_monotone (general)."},
+      {"name": "mode_frequency_increasing", "kind": "Theorem", "role": ""},
+      {"name": "mode_list", "kind": "Definition", "role": ""},
+      {"name": "white_mode_count", "kind": "Theorem", "role": ""},
+      {"name": "white_contains_every_mode", "kind": "Theorem", "role": ""},
+      {"name": "n_edge_modes_monotone", "kind": "Theorem", "role": ""},
       {"name": "color_is_frequency/white_is_all_modes/color_spectrum_synthesis", "kind": "Theorem", "role": "цвет=частота; белый=все моды June 2026 rollback: 4 True-stubs REMOVED (blackbody/vision_as_GFT RETIRED — no statistics/GFT layer); real layer: mode_frequency_increasing (color=frequency injective), literal mode_list + white_contains_every_mode, n_edge_modes_monotone (general)."}
     ],
     "key_lemmas": [
@@ -40,7 +45,7 @@
     "topic": "Edge oscillators on a chain, an impulse, a zero (dark) field, a wave step, edge counts, period-4 oscillation, causal propagation, and that more vertices give more edges.",
     "role": "Leaf of the light-from-graph branch (the field carrier). Self-contained.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "рёберные осцилляторы; импульс; нулевое поле.",
       "roles": "свет = рёберное поле (роль); тьма = нулевое поле.",
@@ -48,7 +53,7 @@
       "p4": "конечная цепочка рёбер (Element); распространение причинно (конечная скорость)."
     },
     "lemmas": [
-      {"name": "n_edges_chain/edge_oscillator/edge_impulse/edge_zero_field/edge_wave_step/darkness", "kind": "Definition", "role": "рёберное поле, импульс, тьма"},
+      {"name": "n_edges_chain/edge_oscillator/edge_impulse/edge_zero_field/edge_wave_step/darkness", "kind": "Definition/Theorem", "role": "рёберное поле, импульс, тьма"},
       {"name": "edge_count/edge_oscillates/edge_period4/edge_propagates/edge_causal", "kind": "Theorem", "role": "★ осцилляция (период 4), причинность"},
       {"name": "impulse_at_zero/impulse_away/zero_field_is_zero/more_vertices_more_edges/edge_field_synthesis", "kind": "Theorem", "role": "импульс, нулевое поле, итог"}
     ],
@@ -72,7 +77,7 @@
     "topic": "Transverse modes in 3D, light spin-1 vs gravity spin-2, edge wave speed, the causal limit, graviton speed, two polarizations, both massless at c, and a Kaluza-Klein hint.",
     "role": "Leaf relating the light and gravity sub-branches. Self-contained. June 2026 rollback: 3 True-stubs REMOVED (transverse/longitudinal need mode decomposition; kaluza_klein_hint needs a 5th dimension — RETIRED); real replacement: same_speed_different_spin.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "поперечные моды; спины 1 и 2.",
       "roles": "свет = поперечная роль (spin-1); гравитация = метрическая роль (spin-2).",
@@ -80,8 +85,9 @@
       "p4": "конечные моды (Element); безмассовость = распространение на причинном пределе."
     },
     "lemmas": [
-      {"name": "n_transverse_3d/light_spin/gravity_spin/edge_wave_speed_low_k/causal_limit/graviton_speed/two_polarizations", "kind": "Definition", "role": "поперечные моды, спины, скорости June 2026 rollback: 3 True-stubs REMOVED (transverse/longitudinal need mode decomposition; kaluza_klein_hint needs a 5th dimension — RETIRED); real replacement: same_speed_different_spin."},
+      {"name": "n_transverse_3d/light_spin/gravity_spin/edge_wave_speed_low_k/causal_limit/graviton_speed/two_polarizations", "kind": "Definition/Theorem", "role": "поперечные моды, спины, скорости June 2026 rollback: 3 True-stubs REMOVED (transverse/longitudinal need mode decomposition; kaluza_klein_hint needs a 5th dimension — RETIRED); real replacement: same_speed_different_spin."},
       {"name": "light_spin_one/gravity_spin_two/both_massless/graviton_at_c/spin_difference", "kind": "Theorem", "role": "★ спин-1 vs спин-2, оба безмассовы June 2026 rollback: 3 True-stubs REMOVED (transverse/longitudinal need mode decomposition; kaluza_klein_hint needs a 5th dimension — RETIRED); real replacement: same_speed_different_spin."},
+      {"name": "same_speed_different_spin", "kind": "Theorem", "role": ""},
       {"name": "transverse_is_light/longitudinal_is_metric/kaluza_klein_hint/light_gravity_synthesis", "kind": "Theorem", "role": "поперечное=свет; продольное=метрика June 2026 rollback: 3 True-stubs REMOVED (transverse/longitudinal need mode decomposition; kaluza_klein_hint needs a 5th dimension — RETIRED); real replacement: same_speed_different_spin."}
     ],
     "key_lemmas": [
@@ -104,7 +110,7 @@
     "topic": "An 8-lemma grand synthesis tying the light leaves: light is an edge field, has polarization, propagates at the causal speed, obeys Maxwell, conserves energy, darkness is zero.",
     "role": "Summary node of the light branch. Self-contained.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa", "ToS: light.EdgeField", "ToS: light.Polarization", "ToS: light.SpeedOfLight", "ToS: light.MaxwellFromGraph"],
     "err": {
       "elements": "сводимые результаты ветви света.",
       "roles": "узел-синтез ветви света.",
@@ -135,7 +141,7 @@
     "topic": "Face-curl and vertex-sum operators; GENERAL identities: curl_uniform_zero, curl_antisymmetric, curl_superposition (linearity), curl_of_gradient_zero (d∘d=0 — gradient fields curl-free), gauss_additive, gauss_two_balanced_iff (charge = imbalance); concrete instances. June 2026: faraday / wave_from_maxwell / maxwell_not_postulated / charge_as_source True-stubs REMOVED (no time layer ⟹ no dynamics claims).",
     "role": "Central leaf of the light-from-graph branch. June 2026 honesty rollback: the 'Maxwell not postulated / derived' claim RETIRED — four `True`-stubs removed (they violated the 0-True rule), replaced by real general identities incl. d∘d=0; honest scope = Maxwell-SHAPED statics, no dynamics. Self-contained.",
     "qed": 15, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "поля E,B на графе; заряд как источник.",
       "roles": "уравнения Максвелла = роли (Гаусс, Фарадей, волна) на графе.",
@@ -144,6 +150,13 @@
     },
     "lemmas": [
       {"name": "magnetic_from_electric/gauss_electric_sum/gauss_zero_no_charge/gauss_positive_charge", "kind": "Definition/Theorem", "role": "закон Гаусса на графе"},
+      {"name": "curl_uniform_zero", "kind": "Theorem", "role": ""},
+      {"name": "curl_antisymmetric", "kind": "Theorem", "role": ""},
+      {"name": "curl_superposition", "kind": "Theorem", "role": ""},
+      {"name": "curl_of_gradient_zero", "kind": "Theorem", "role": ""},
+      {"name": "gauss_sum_shift", "kind": "Lemma", "role": ""},
+      {"name": "gauss_additive", "kind": "Theorem", "role": ""},
+      {"name": "gauss_two_balanced_iff", "kind": "Theorem", "role": ""},
       {"name": "magnetic_zero_uniform/magnetic_nonzero_curl/curl_antisymmetric_concrete/_concrete2/gauss_three_edges", "kind": "Theorem", "role": "★ антисимметричный curl, магнитная дивергенция"},
       {"name": "faraday/wave_from_maxwell/maxwell_not_postulated/charge_as_source/maxwell_from_graph_synthesis", "kind": "Theorem", "role": "★ Фарадей, волна, заряд-источник"}
     ],
@@ -168,7 +181,7 @@
     "topic": "Polarized energy, horizontal/vertical polarization, Malus's law, polarizer halves unpolarized light, crossed polarizers block, Malus at aligned/crossed/45 degrees, orthogonal polarizations.",
     "role": "Leaf of the light branch. Self-contained.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "поляризованные состояния; энергия.",
       "roles": "поляризатор = роль-проектор; закон Малюса как роль-затухание.",
@@ -200,7 +213,7 @@
     "topic": "Reflection/transmission coefficients, no reflection at matched impedance, concrete reflection values, full reflection at large mismatch, R+T energy conservation, total internal reflection, diffraction.",
     "role": "Leaf of the light branch. Self-contained. June 2026 rollback: 2 True-stubs REMOVED (TIR needs Snell, diffraction needs aperture — RETIRED); real general layer: energy_conserved_general (R+T=1 forall), reflection_symmetric_general, reflection_below_one.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "коэффициенты отражения/прохождения; импедансы.",
       "roles": "граница раздела = роль; R,T как роли-доли энергии.",
@@ -210,7 +223,10 @@
     "lemmas": [
       {"name": "reflection_coeff/transmission_coeff/no_reflection_matched", "kind": "Definition/Theorem", "role": "коэффициенты Френеля June 2026 rollback: 2 True-stubs REMOVED (TIR needs Snell, diffraction needs aperture — RETIRED); real general layer: energy_conserved_general (R+T=1 forall), reflection_symmetric_general, reflection_below_one."},
       {"name": "reflection_1_2/_1_3/full_reflection_large_mismatch/transmission_complement", "kind": "Theorem", "role": "значения, полное отражение June 2026 rollback: 2 True-stubs REMOVED (TIR needs Snell, diffraction needs aperture — RETIRED); real general layer: energy_conserved_general (R+T=1 forall), reflection_symmetric_general, reflection_below_one."},
-      {"name": "energy_conserved/reflection_symmetric/total_internal_reflection/diffraction/refraction_diffraction_synthesis", "kind": "Theorem", "role": "★ R+T=1, полное внутреннее отражение June 2026 rollback: 2 True-stubs REMOVED (TIR needs Snell, diffraction needs aperture — RETIRED); real general layer: energy_conserved_general (R+T=1 forall), reflection_symmetric_general, reflection_below_one."}
+      {"name": "energy_conserved/reflection_symmetric/total_internal_reflection/diffraction/refraction_diffraction_synthesis", "kind": "Theorem", "role": "★ R+T=1, полное внутреннее отражение June 2026 rollback: 2 True-stubs REMOVED (TIR needs Snell, diffraction needs aperture — RETIRED); real general layer: energy_conserved_general (R+T=1 forall), reflection_symmetric_general, reflection_below_one."},
+      {"name": "energy_conserved_general", "kind": "Theorem", "role": ""},
+      {"name": "reflection_symmetric_general", "kind": "Theorem", "role": ""},
+      {"name": "reflection_below_one", "kind": "Theorem", "role": ""}
     ],
     "key_lemmas": [
       {"name": "energy_conserved", "analysis": "Сохранение энергии R+T=1 на границе раздела как точное Q-тождество — корректная формализация Френеля. Учебная волновая оптика.", "tags": ["fresnel", "energy-conservation"]}
@@ -232,7 +248,7 @@
     "topic": "The causal limit, edge/vertex wave speeds, massless (linear) vs massive (sub-c) dispersion, heavier is slower, c as a graph property, and 'why nothing is faster'.",
     "role": "Leaf of the light branch (kinematics). Self-contained. June 2026 rollback: 2 True-stubs REMOVED + 1 FAKE theorem fixed (old massive_dispersion_bigger concluded 0<1, hypothesis discarded); real general layer: massive_dispersion_bigger (actual statement), speed_bounded_by_c (v<=c forall m, omega>0), massive_strictly_slower.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "дисперсионные соотношения; скорости волн.",
       "roles": "c = причинный предел графа (роль); масса как роль-замедление.",
@@ -242,7 +258,9 @@
     "lemmas": [
       {"name": "causal_limit/edge_wave_speed_low_k/vertex_wave_speed_approx/dispersion_massless/dispersion_massive_sq", "kind": "Definition", "role": "дисперсия, причинный предел June 2026 rollback: 2 True-stubs REMOVED + 1 FAKE theorem fixed (old massive_dispersion_bigger concluded 0<1, hypothesis discarded); real general layer: massive_dispersion_bigger (actual statement), speed_bounded_by_c (v<=c forall m, omega>0), massive_strictly_slower."},
       {"name": "edge_at_c/massive_slower/massless_at_c/speed_ratio/heavier_is_slower", "kind": "Theorem", "role": "★ безмассовое на c, массивное медленнее June 2026 rollback: 2 True-stubs REMOVED + 1 FAKE theorem fixed (old massive_dispersion_bigger concluded 0<1, hypothesis discarded); real general layer: massive_dispersion_bigger (actual statement), speed_bounded_by_c (v<=c forall m, omega>0), massive_strictly_slower."},
-      {"name": "massless_dispersion_linear/massive_dispersion_bigger/c_is_graph_property/why_nothing_faster/speed_of_light_synthesis", "kind": "Theorem", "role": "c как свойство графа June 2026 rollback: 2 True-stubs REMOVED + 1 FAKE theorem fixed (old massive_dispersion_bigger concluded 0<1, hypothesis discarded); real general layer: massive_dispersion_bigger (actual statement), speed_bounded_by_c (v<=c forall m, omega>0), massive_strictly_slower."}
+      {"name": "massless_dispersion_linear/massive_dispersion_bigger/c_is_graph_property/why_nothing_faster/speed_of_light_synthesis", "kind": "Theorem", "role": "c как свойство графа June 2026 rollback: 2 True-stubs REMOVED + 1 FAKE theorem fixed (old massive_dispersion_bigger concluded 0<1, hypothesis discarded); real general layer: massive_dispersion_bigger (actual statement), speed_bounded_by_c (v<=c forall m, omega>0), massive_strictly_slower."},
+      {"name": "speed_bounded_by_c", "kind": "Theorem", "role": ""},
+      {"name": "massive_strictly_slower", "kind": "Theorem", "role": ""}
     ],
     "key_lemmas": [
       {"name": "c_is_graph_property", "analysis": "Скорость света отождествлена с причинным пределом графа; безмассовые моды движутся на c, массивные медленнее (heavier_is_slower) — корректная дисперсия дискретной модели. Формулировка «почему ничего не быстрее» — переобрамление, не вывод СТО.", "tags": ["speed-of-light", "dispersion", "framing"]}

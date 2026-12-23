@@ -8,7 +8,7 @@
     "topic": "Initial graph size/energy/density (all finite), density over time, an entropy proxy, no singularity, the big bang as the first distinction, density decreasing, entropy increasing, and the arrow from growth.",
     "role": "Leaf of the cosmology extension (vein-C-adjacent: no singular initial object). Self-contained.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "начальный граф (конечный размер/энергия/плотность).",
       "roles": "Большой взрыв = первое различение (роль); рост графа как стрела времени.",
@@ -40,7 +40,7 @@
     "topic": "Vacuum density, lambda from vacuum, matter density, total energy, expansion rate, lambda positive, inflation from a small graph, no fine tuning, vacuum dominates at large N.",
     "role": "Leaf of the cosmology extension. Self-contained.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "плотности вакуума/материи; Lambda.",
       "roles": "Lambda = роль (тёмная энергия); вакуум доминирует при большом N.",
@@ -72,7 +72,7 @@
     "topic": "A Hubble proxy, cosmological matter/vacuum/total densities, positive expansion, matter dilutes, vacuum constant, dark energy dominates late while matter dominates early, and vacuum fraction grows.",
     "role": "Leaf of the cosmology extension. Self-contained.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "плотности материи/вакуума; параметр Хаббла.",
       "roles": "расширение = роль; материя разбавляется, вакуум постоянен.",
@@ -104,7 +104,7 @@
     "topic": "A coupled step vs no flow when uncoupled, energy flow under coupling, the gap decreasing, entropy before/after coupling, entropy increasing, and equilibrium with zero variance and no flow.",
     "role": "Leaf of the thermal branch (parallels physics/ThermodynamicArrow). Self-contained.",
     "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: thermal.ThermalFromModes"],
     "err": {
       "elements": "связанные моды; энергетический поток; энтропия.",
       "roles": "второй закон = роль-монотонность энтропии; равновесие как роль-фикс.",
@@ -112,9 +112,9 @@
       "p4": "конечные шаги над Q (Element); энтропия монотонна; равновесие — нулевой поток."
     },
     "lemmas": [
-      {"name": "coupled_step/uncoupled_no_flow/coupled_flow/gap_decreases", "kind": "Definition/Theorem", "role": "связанный шаг, поток, зазор падает"},
-      {"name": "before_coupling_entropy/after_coupling_entropy/entropy_increases", "kind": "Theorem", "role": "★ энтропия растёт при связывании"},
-      {"name": "equilibrium_zero_variance/equilibrium_no_flow/second_law_synthesis", "kind": "Theorem", "role": "равновесие: нулевой поток"}
+      {"name": "coupled_step/uncoupled_no_flow/coupled_flow/gap_decreases", "kind": "Definition/Lemma", "role": "связанный шаг, поток, зазор падает"},
+      {"name": "before_coupling_entropy/after_coupling_entropy/entropy_increases", "kind": "Lemma", "role": "★ энтропия растёт при связывании"},
+      {"name": "equilibrium_zero_variance/equilibrium_no_flow/second_law_synthesis", "kind": "Lemma/Theorem", "role": "равновесие: нулевой поток"}
     ],
     "key_lemmas": [
       {"name": "entropy_increases", "analysis": "Энтропия растёт при связывании мод, равновесие = нулевой поток/дисперсия — корректная Q-формализация второго начала на малой модели. Стандартная термодинамика.", "tags": ["second-law", "entropy", "equilibrium"]}
@@ -136,7 +136,7 @@
     "topic": "Total mode energy, temperature, a pure tone vs a thermal spread, active-mode counting, more active modes = more entropy, energy variance, low (thermal) vs high (pure tone) variance, temperature from energy, and same energy / different distribution.",
     "role": "Leaf of the thermal branch. Self-contained.",
     "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "энергии мод; температура; занятость мод.",
       "roles": "температура = роль (средняя энергия); энтропия из числа активных мод.",
@@ -144,9 +144,9 @@
       "p4": "конечные распределения мод над Q (Element); температура/энтропия как роли."
     },
     "lemmas": [
-      {"name": "total_energy_modes/temperature/pure_tone_4/thermal_4/omega_4/active_modes_aux/active_modes/sum_sq/sum_list/energy_variance_simple", "kind": "Definition", "role": "энергия, температура, занятость, дисперсия"},
-      {"name": "pure_tone_one_active/thermal_all_active/more_active_more_entropy", "kind": "Theorem", "role": "★ больше активных мод — больше энтропии"},
-      {"name": "thermal_low_variance/pure_tone_high_variance/variance_ordering/temperature_from_energy/temperature_zero/pure_tone_energy/thermal_energy/same_energy_different_distribution/thermal_from_modes_synthesis", "kind": "Theorem", "role": "дисперсия, температура, одна энергия — разные распределения"}
+      {"name": "total_energy_modes/temperature/pure_tone_4/thermal_4/omega_4/active_modes_aux/active_modes/sum_sq/sum_list/energy_variance_simple", "kind": "Fixpoint/Definition", "role": "энергия, температура, занятость, дисперсия"},
+      {"name": "pure_tone_one_active/thermal_all_active/more_active_more_entropy", "kind": "Lemma", "role": "★ больше активных мод — больше энтропии"},
+      {"name": "thermal_low_variance/pure_tone_high_variance/variance_ordering/temperature_from_energy/temperature_zero/pure_tone_energy/thermal_energy/same_energy_different_distribution/thermal_from_modes_synthesis", "kind": "Lemma/Theorem", "role": "дисперсия, температура, одна энергия — разные распределения"}
     ],
     "key_lemmas": [
       {"name": "same_energy_different_distribution", "analysis": "Одна и та же энергия может иметь разное распределение по модам (чистый тон vs термальное) → разная энтропия — корректная стат-мех картина над Q. Иллюстративно.", "tags": ["temperature", "entropy", "distribution"]}
@@ -168,7 +168,7 @@
     "topic": "A tiny grand synthesis: heat is equilibrium sound, zero-point energy is positive.",
     "role": "Summary node of the thermal branch. Self-contained.",
     "qed": 3, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: thermal.ThermalFromModes", "ToS: thermal.SecondLaw"],
     "err": {
       "elements": "результаты термальной ветви.",
       "roles": "узел-синтез: тепло = равновесный звук.",
@@ -176,7 +176,7 @@
       "p4": "агрегатор (Element); собственного содержания нет."
     },
     "lemmas": [
-      {"name": "thermal_grand_synthesis/zero_point_4/zero_point_positive/heat_is_equilibrium_sound", "kind": "Theorem", "role": "★ тепло = равновесный звук"}
+      {"name": "thermal_grand_synthesis/zero_point_4/zero_point_positive/heat_is_equilibrium_sound", "kind": "Theorem/Definition/Lemma", "role": "★ тепло = равновесный звук"}
     ],
     "key_lemmas": [
       {"name": "heat_is_equilibrium_sound", "analysis": "Узел-агрегатор: тепло отождествлено с равновесным звуком (модами). Собственной уникальности нет.", "tags": ["summary", "thermal"]}
@@ -198,7 +198,7 @@
     "topic": "A certificate guaranteeing the gap is positive and improves, a strictly decreasing error bound (3-step example), universality over beta, the gap always above epsilon, multi-beta positivity, convergence, and an interval bracket.",
     "role": "Certified-numerics leaf bridging the gauge mass-gap to OCaml extraction (with GapCompute/GapExtraction). Self-contained.",
     "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.TransferMatrixProof", "ToS: gauge.SpectralGapCorrect", "ToS: gauge.ProcessMassGap", "ToS: extraction.GapCompute"],
     "err": {
       "elements": "сертификат зазора; убывающая граница ошибки.",
       "roles": "сертификат = роль-гарантия положительности зазора.",
@@ -206,9 +206,9 @@
       "p4": "конечный вычислимый сертификат над Q (Element); зазор как role-limit с гарантированной нижней границей."
     },
     "lemmas": [
-      {"name": "cert_guarantees_positive/cert_improves/error_bound_strict_decrease/error_bound_3steps", "kind": "Theorem", "role": "★ сертификат гарантирует положительность"},
-      {"name": "cert_pmg_universal/gap_always_above_eps/multi_beta_gap_pos/gap_converges", "kind": "Theorem", "role": "универсальность по beta, зазор > eps"},
-      {"name": "gap_upper_bound/gap_in_interval/error_at_0/_5/_10", "kind": "Theorem", "role": "интервальная скобка зазора"}
+      {"name": "cert_guarantees_positive/cert_improves/error_bound_strict_decrease/error_bound_3steps", "kind": "Theorem/Lemma", "role": "★ сертификат гарантирует положительность"},
+      {"name": "cert_pmg_universal/gap_always_above_eps/multi_beta_gap_pos/gap_converges", "kind": "Lemma", "role": "универсальность по beta, зазор > eps"},
+      {"name": "gap_upper_bound/gap_in_interval/error_at_0/_5/_10", "kind": "Lemma", "role": "интервальная скобка зазора"}
     ],
     "key_lemmas": [
       {"name": "gap_always_above_eps", "analysis": "Сертификат гарантирует, что масс-зазор всегда выше epsilon с убывающей границей ошибки — сертифицированная нижняя оценка зазора (role-limit) над Q, готовая к извлечению. Привязка к gauge/ массовому зазору.", "tags": ["mass-gap", "certificate", "positive"]}
@@ -230,7 +230,7 @@
     "topic": "A compute_gap function (nonneg, equals the process, positive at beta=1), a quarter-power error bound (nonneg, telescoping, strong/valid/abs), Cauchy step, lower bound, monotonicity, and a gap certificate from the process.",
     "role": "Computational core of the extraction branch (mass gap). Self-contained.",
     "qed": 25, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.TransferMatrixProof", "ToS: gauge.SpectralGapCorrect", "ToS: gauge.ProcessMassGap"],
     "err": {
       "elements": "compute_gap; граница ошибки (степени 1/4).",
       "roles": "вычисление зазора = роль-процесс; граница ошибки как роль-контроль.",
@@ -238,9 +238,9 @@
       "p4": "каждый шаг вычисления конечен над Q (Element); зазор = Cauchy-процесс с телескопической границей."
     },
     "lemmas": [
-      {"name": "compute_gap/_beta1_M0/_nonneg/_eq_process/_pos/_beta1_M1/_beta1_M2", "kind": "Definition/Theorem", "role": "★ compute_gap = процесс, положителен"},
-      {"name": "error_bound/_nonneg/_quarter/_0/_1/_2/step_le_error_bound/compute_gap_cauchy_step/_lower_bound/_monotone/qpow_quarter_le/_telescoping/_diff_nonneg/step_eq_error_diff/error_bound_strong/_valid/_abs", "kind": "Theorem", "role": "★ граница ошибки (1/4), Cauchy-шаг"},
-      {"name": "GapCertificate/cert_value_positive/try_certify/cert_from_pmg/cert_pmg_valid/gap_minus_small_error/cert_beta1_pmg", "kind": "Definition/Theorem", "role": "сертификат из процесса"}
+      {"name": "compute_gap/_beta1_M0/_nonneg/_eq_process/_pos/_beta1_M1/_beta1_M2", "kind": "Definition/Lemma", "role": "★ compute_gap = процесс, положителен"},
+      {"name": "error_bound/_nonneg/_quarter/_0/_1/_2/step_le_error_bound/compute_gap_cauchy_step/_lower_bound/_monotone/qpow_quarter_le/_telescoping/_diff_nonneg/step_eq_error_diff/error_bound_strong/_valid/_abs", "kind": "Definition/Lemma/Theorem", "role": "★ граница ошибки (1/4), Cauchy-шаг"},
+      {"name": "GapCertificate/cert_value_positive/try_certify/cert_from_pmg/cert_pmg_valid/gap_minus_small_error/cert_beta1_pmg", "kind": "Record/Lemma/Definition", "role": "сертификат из процесса"}
     ],
     "key_lemmas": [
       {"name": "compute_gap_eq_process", "analysis": "Вычислимая функция compute_gap СОВПАДАЕТ с процессом масс-зазора и Cauchy-сходится с телескопической границей ошибки (степени 1/4) — делает зазор исполнимо вычислимым над Q с гарантией. Питает извлечение в OCaml.", "tags": ["mass-gap", "compute", "cauchy", "error-bound"]}
@@ -262,7 +262,7 @@
     "topic": "A gap calculator and certified gap, calculator values/error/nonneg/positive/consistency at beta=1, and extraction-ready compute/error/calc with exact arithmetic.",
     "role": "Extraction wrapper of the mass-gap branch (OCaml-ready). Self-contained.",
     "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, Extraction", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.TransferMatrixProof", "ToS: gauge.SpectralGapCorrect", "ToS: gauge.ProcessMassGap", "ToS: extraction.GapCompute", "ToS: extraction.GapCertificate"],
     "err": {
       "elements": "калькулятор зазора; сертифицированный зазор.",
       "roles": "извлекаемая обёртка = роль (OCaml); точная Q-арифметика.",
@@ -271,7 +271,8 @@
     },
     "lemmas": [
       {"name": "gap_calculator/certified_gap/gap_calculator_beta1_M0/_error/_nonneg/_pos/_consistent/_beta1_error", "kind": "Definition/Theorem", "role": "★ калькулятор зазора, согласованность"},
-      {"name": "extraction_ready_compute/_error/_calc/exact_arithmetic", "kind": "Theorem", "role": "★ готово к извлечению, точная арифметика"}
+      {"name": "gap_calculator_error", "kind": "Lemma", "role": ""},
+      {"name": "extraction_ready_compute/_error/_calc/exact_arithmetic", "kind": "Lemma", "role": "★ готово к извлечению, точная арифметика"}
     ],
     "key_lemmas": [
       {"name": "extraction_ready_calc", "analysis": "Калькулятор масс-зазора готов к извлечению в OCaml с точной рациональной арифметикой — делает сертифицированный зазор исполнимой программой. Чисто инфраструктурная обёртка над GapCompute.", "tags": ["extraction", "mass-gap", "ocaml", "exact"]}
@@ -293,7 +294,7 @@
     "topic": "An 8-lemma synthesis tying error-correction, ionization, general-relativity and cosmology branches into one full-physics tree.",
     "role": "Summary node connecting physics sub-branches. Self-contained.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa", "ToS: error_correction.ModeProtection", "ToS: ionization.CoulombOnGraph", "ToS: gravity.CurvatureFromGraph", "ToS: cosmology_ext.ExpandingGraph"],
     "err": {
       "elements": "ветви физики (4 направления).",
       "roles": "узел-синтез: четыре направления — одно дерево.",
@@ -324,7 +325,7 @@
     "topic": "A 7-lemma synthesis tying decoherence, cosmological, arrow-of-time, entanglement and information branches to one physics-information root.",
     "role": "Summary node connecting physics/information sub-branches. Self-contained.",
     "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: decoherence.DecoherenceFromModes", "ToS: cosmological.LambdaFromGraph", "ToS: arrow.ArrowFromModes", "ToS: entanglement.EntanglementFromModes", "ToS: information.InformationFromModes"],
     "err": {
       "elements": "пять расширений (декогеренция, космология, стрела, запутанность, информация).",
       "roles": "узел-синтез: пять расширений — один корень.",
@@ -355,7 +356,7 @@
     "topic": "Repetition and Hamming code sizes/data/rate, Hamming distance, a general code distance, repetition detects 1 error, Hamming has a better rate, bounded rates, positive distance, a compression-error-correction duality, redundancy, and the Singleton bound.",
     "role": "Leaf of the error-correction branch. Self-contained.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "коды (повторения/Хэмминга); скорость/расстояние.",
       "roles": "код = роль-защита; расстояние/скорость как роли-параметры.",
@@ -387,7 +388,7 @@
     "topic": "Boundary overlap, code distance/rate, distance as a rational, low modes protected, more redundancy = more protection, the rate-distance tradeoff, protection monotone, bounded overlap, and positive distance.",
     "role": "Leaf of the error-correction branch. Self-contained.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "перекрытие границы; расстояние/скорость кода.",
       "roles": "защита мод = роль; компромисс скорость-расстояние.",
@@ -419,7 +420,7 @@
     "topic": "Sum of squares, a normalized state, Born probability at a mode, the Born total, a spectral fraction, energy above a cutoff, compression error, measurement miss, a normalized example, Born = spectral fraction, Born sums to one, Parseval is normalization, and compression-error = measurement-miss.",
     "role": "Leaf of the crown branch (the Born<->Parseval identity). Self-contained.",
     "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Bool, Lqa"],
     "err": {
       "elements": "нормированное состояние; вероятности Борна; спектральная доля.",
       "roles": "правило Борна = роль = равенство Парсеваля = нормировка.",
@@ -427,9 +428,9 @@
       "p4": "конечные суммы квадратов над Q (Element); Борн ≡ Парсеваль ≡ нормировка — точное тождество."
     },
     "lemmas": [
-      {"name": "sum_sq/normalized_state/born_prob_at/born_total/spectral_fraction/energy_above/compression_error/measurement_miss", "kind": "Definition", "role": "квадраты, Борн, спектральная доля"},
-      {"name": "psi_35_45/psi_normalized/psi_is_normalized/born_mode0/born_mode1/spectral_mode0/spectral_mode1", "kind": "Theorem", "role": "пример, значения Борна/спектра"},
-      {"name": "born_equals_spectral/born_sums_to_one/parseval_is_normalization/comp_error_M1/meas_miss_M1/error_equals_miss/born_is_parseval_synthesis", "kind": "Theorem", "role": "★ Борн=Парсеваль=нормировка; ошибка=промах"}
+      {"name": "sum_sq/normalized_state/born_prob_at/born_total/spectral_fraction/energy_above/compression_error/measurement_miss", "kind": "Fixpoint/Definition", "role": "квадраты, Борн, спектральная доля"},
+      {"name": "psi_35_45/psi_normalized/psi_is_normalized/born_mode0/born_mode1/spectral_mode0/spectral_mode1", "kind": "Definition/Lemma", "role": "пример, значения Борна/спектра"},
+      {"name": "born_equals_spectral/born_sums_to_one/parseval_is_normalization/comp_error_M1/meas_miss_M1/error_equals_miss/born_is_parseval_synthesis", "kind": "Theorem/Lemma", "role": "★ Борн=Парсеваль=нормировка; ошибка=промах"}
     ],
     "key_lemmas": [
       {"name": "parseval_is_normalization", "analysis": "Правило Борна ≡ тождество Парсеваля ≡ нормировка состояния — одно равенство квадратов амплитуд, точно над Q. Плюс compression_error = measurement_miss: спектральная доля выше отсечки = вероятность «промаха» измерения. Аккуратное тождество-наблюдение (вена-C-смежно: измерение=сжатие), не новый результат.", "tags": ["born-parseval", "normalization", "identity"]}
@@ -451,7 +452,7 @@
     "topic": "Compression as a process, compression = physical process, physics energy = compression energy, physics spectrum = compression spectrum, sound and light same type, all four same N, and resolution levels.",
     "role": "Leaf of the crown branch (the compression<->physics framing). Self-contained.",
     "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Bool, Lqa", "ToS: foundation.PhysicalProcess"],
     "err": {
       "elements": "процесс сжатия как PhysicalProcess; энергия/спектр.",
       "roles": "сжатие = роль-процесс = физический процесс (отождествление).",
@@ -459,9 +460,9 @@
       "p4": "конечные соответствия над Q (Element); отождествление-переобрамление."
     },
     "lemmas": [
-      {"name": "compression_process/compression_is_pp", "kind": "Definition/Theorem", "role": "★ сжатие как физический процесс"},
-      {"name": "physics_energy/compression_energy/energy_is_energy/physics_spectrum/compression_spectrum/sound_and_light_same_type", "kind": "Theorem", "role": "энергия=энергия, спектр=спектр"},
-      {"name": "all_four_same_N/resolution/half_resolution/full_resolution/compression_is_physics_synthesis", "kind": "Theorem", "role": "уровни разрешения"}
+      {"name": "compression_process/compression_is_pp", "kind": "Definition/Lemma", "role": "★ сжатие как физический процесс"},
+      {"name": "physics_energy/compression_energy/energy_is_energy/physics_spectrum/compression_spectrum/sound_and_light_same_type", "kind": "Definition/Lemma", "role": "энергия=энергия, спектр=спектр"},
+      {"name": "all_four_same_N/resolution/half_resolution/full_resolution/compression_is_physics_synthesis", "kind": "Lemma/Definition/Theorem", "role": "уровни разрешения"}
     ],
     "key_lemmas": [
       {"name": "compression_is_pp", "analysis": "Сжатие отождествлено с физическим процессом через словарь (энергия=энергия, спектр=спектр) — переобрамление-аналогия над Q, не вывод. Иллюстративно (связь с crown/BornIsParseval).", "tags": ["compression", "physics", "framing"]}
@@ -483,7 +484,7 @@
     "topic": "A power helper, a decohere step, coherence after steps, no decoherence without coupling, full coupling instant, partial decoherence monotone, the diagonal element preserved, and n-step decay.",
     "role": "Leaf of the decoherence branch (parallels physics/Decoherence). Self-contained.",
     "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
       "elements": "когерентность; вне-диагональные элементы; связь.",
       "roles": "декогеренция = роль-затухание вне-диагонали; диагональ сохраняется.",
@@ -491,9 +492,9 @@
       "p4": "конечные шаги затухания над Q (Element); декогеренция как процесс затухания вне-диагонали."
     },
     "lemmas": [
-      {"name": "qpow/_0/_1/decohere_step/coherence_after", "kind": "Definition", "role": "шаг декогеренции, когерентность"},
-      {"name": "no_coupling_no_decoherence/no_coupling_after_3/_preserves/full_coupling_instant/_after_1/partial_step1/_step2/partial_monotone", "kind": "Theorem", "role": "★ нет связи — нет декогеренции; полная — мгновенно"},
-      {"name": "diagonal_element/diagonal_preserved/n_step_decay/decoherence_from_modes_synthesis", "kind": "Theorem", "role": "★ диагональ сохраняется, n-шаговое затухание"}
+      {"name": "qpow/_0/_1/decohere_step/coherence_after", "kind": "Fixpoint/Lemma/Definition", "role": "шаг декогеренции, когерентность"},
+      {"name": "no_coupling_no_decoherence/no_coupling_after_3/_preserves/full_coupling_instant/_after_1/partial_step1/_step2/partial_monotone", "kind": "Lemma", "role": "★ нет связи — нет декогеренции; полная — мгновенно"},
+      {"name": "diagonal_element/diagonal_preserved/n_step_decay/decoherence_from_modes_synthesis", "kind": "Definition/Lemma/Theorem", "role": "★ диагональ сохраняется, n-шаговое затухание"}
     ],
     "key_lemmas": [
       {"name": "diagonal_preserved", "analysis": "Декогеренция гасит вне-диагональные элементы (n_step_decay), сохраняя диагональ — корректная картина открытой квантовой системы над Q. Стандартное содержание.", "tags": ["decoherence", "off-diagonal", "diagonal-preserved"]}
@@ -515,7 +516,7 @@
     "topic": "Decoherence rate from coupling, stronger coupling = faster decay, trace preserved, irreversible, decoherence connects to damping, and decoherence is damping.",
     "role": "Summary node of the decoherence branch. Self-contained.",
     "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: decoherence.DecoherenceFromModes"],
     "err": {
       "elements": "скорость декогеренции; связь; затухание.",
       "roles": "узел-синтез: декогеренция = затухание.",
@@ -523,8 +524,8 @@
       "p4": "агрегатор (Element); декогеренция отождествлена с затуханием."
     },
     "lemmas": [
-      {"name": "decoherence_rate_from_coupling/stronger_coupling_faster_decay/decoherence_preserves_trace", "kind": "Theorem", "role": "скорость из связи, след сохраняется"},
-      {"name": "decoherence_irreversible/decoherence_connects_to_damping/decoherence_grand_synthesis/decoherence_is_damping", "kind": "Theorem", "role": "★ декогеренция = затухание, необратима"}
+      {"name": "decoherence_rate_from_coupling/stronger_coupling_faster_decay/decoherence_preserves_trace", "kind": "Lemma", "role": "скорость из связи, след сохраняется"},
+      {"name": "decoherence_irreversible/decoherence_connects_to_damping/decoherence_grand_synthesis/decoherence_is_damping", "kind": "Lemma/Theorem", "role": "★ декогеренция = затухание, необратима"}
     ],
     "key_lemmas": [
       {"name": "decoherence_is_damping", "analysis": "Узел-синтез: декогеренция отождествлена с затуханием (необратима, сохраняет след). Собственной уникальности нет — агрегатор.", "tags": ["summary", "decoherence", "damping"]}
@@ -546,7 +547,7 @@
     "topic": "Product states, a matrix element, the 2x2 determinant, rank-1 vs entangled, a Bell state, product states have zero determinant (separable), the Bell determinant nonzero (entangled), Schmidt rank 2x2, and product = rank 1, Bell = rank 2.",
     "role": "Leaf of the entanglement branch (parallels physics/Entanglement). Self-contained.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
       "elements": "состояния (произведение/Белл); 2x2 определитель.",
       "roles": "запутанность = роль-нефакторизуемость; det как роль-свидетель сепарабельности.",
@@ -555,8 +556,8 @@
     },
     "lemmas": [
       {"name": "ProductState/mat_elem/det2/is_rank1/is_entangled/bell_state/product_00/product_plus", "kind": "Definition", "role": "состояния, определитель, ранг"},
-      {"name": "bell_det/bell_not_rank1/bell_entangled/product_00_det/product_separable/product_plus_det/product_plus_separable", "kind": "Theorem", "role": "★ Белл запутан (det≠0), произведение сепарабельно"},
-      {"name": "schmidt_rank_2x2/schmidt_rank_product/schmidt_rank_bell/entanglement_from_modes_synthesis", "kind": "Theorem", "role": "★ ранг Шмидта: произведение=1, Белл=2"}
+      {"name": "bell_det/bell_not_rank1/bell_entangled/product_00_det/product_separable/product_plus_det/product_plus_separable", "kind": "Lemma", "role": "★ Белл запутан (det≠0), произведение сепарабельно"},
+      {"name": "schmidt_rank_2x2/schmidt_rank_product/schmidt_rank_bell/entanglement_from_modes_synthesis", "kind": "Definition/Lemma/Theorem", "role": "★ ранг Шмидта: произведение=1, Белл=2"}
     ],
     "key_lemmas": [
       {"name": "bell_entangled", "analysis": "Состояние Белла имеет ненулевой 2x2 определитель (ранг Шмидта 2) → запутано, тогда как произведение сепарабельно (det=0) — точный определительный критерий запутанности над Q. Стандартная картина.", "tags": ["entanglement", "bell", "schmidt-rank", "determinant"]}
@@ -578,7 +579,7 @@
     "topic": "Partial entanglement (determinant, entangled), nearly-separable states (small determinant, separable), observation collapses, and the determinant as a witness.",
     "role": "Summary node of the entanglement branch. Self-contained.",
     "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: entanglement.EntanglementFromModes"],
     "err": {
       "elements": "частично запутанные/почти сепарабельные состояния; определитель.",
       "roles": "узел-синтез: det = свидетель запутанности.",
@@ -586,8 +587,8 @@
       "p4": "агрегатор (Element); определитель как непрерывный свидетель."
     },
     "lemmas": [
-      {"name": "partial_ent/_det/_entangled/nearly_sep/_det/_separable", "kind": "Theorem", "role": "частичная запутанность, почти сепарабельность"},
-      {"name": "observation_collapses/det_is_witness/entanglement_grand_synthesis", "kind": "Theorem", "role": "★ det = свидетель; наблюдение коллапсирует"}
+      {"name": "partial_ent/_det/_entangled/nearly_sep/_det/_separable", "kind": "Definition/Lemma", "role": "частичная запутанность, почти сепарабельность"},
+      {"name": "observation_collapses/det_is_witness/entanglement_grand_synthesis", "kind": "Lemma/Theorem", "role": "★ det = свидетель; наблюдение коллапсирует"}
     ],
     "key_lemmas": [
       {"name": "det_is_witness", "analysis": "Узел-синтез: определитель — непрерывный свидетель запутанности (от почти-сепарабельных до сильно запутанных). Собственной уникальности нет — агрегатор EntanglementFromModes.", "tags": ["summary", "entanglement", "witness"]}
@@ -609,7 +610,7 @@
     "topic": "Four effective energies, the nth energy, counting negatives, a bound count, ionization energy, the ground state negative, excited positive, a Coulomb potential whose magnitude decreases, ordered energies, and positive ionization.",
     "role": "Leaf of the ionization branch (parallels linalg/IonizationThreshold). Self-contained.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "эффективные энергии; кулоновский потенциал.",
       "roles": "связанное (E<0) / свободное (E>0) = роли; ионизация как роль-порог.",
@@ -617,7 +618,7 @@
       "p4": "конечные уровни над Q (Element); связанность = отрицательная энергия."
     },
     "lemmas": [
-      {"name": "effective_energies_4/nth_energy/count_negatives/n_bound/ionization_energy/coulomb_potential", "kind": "Definition", "role": "энергии, счёт связанных, потенциал"},
+      {"name": "effective_energies_4/nth_energy/count_negatives/n_bound/ionization_energy/coulomb_potential", "kind": "Definition/Fixpoint", "role": "энергии, счёт связанных, потенциал"},
       {"name": "ground_state_negative/excited_positive/potential_magnitude_decreases/potential_at_origin/n_bound_is_1/ionization_energy_half", "kind": "Theorem", "role": "★ основное E<0, возбуждённое E>0"},
       {"name": "energies_ordered/second_excited_positive/ionization_positive/coulomb_on_graph_synthesis", "kind": "Theorem", "role": "упорядочение, ионизация>0"}
     ],
@@ -641,7 +642,7 @@
     "topic": "A threshold, is_bound/is_free, a decidable bound test, ionization cost, the threshold separating bound from free, bound needs energy, a concrete ionization, free already ionized, bound/free complementary and exclusive, and deeper = more energy.",
     "role": "Leaf of the ionization branch with a decidable boundary. Self-contained.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "порог; связанное/свободное; стоимость ионизации.",
       "roles": "порог = роль-граница; РАЗРЕШИМЫЙ тест связанности.",
@@ -673,7 +674,7 @@
     "topic": "Energy density, densities at C2/C4/C8, the density converging, the process at N=2/4/8, linear growth, and the Casimir coefficient.",
     "role": "Leaf of the casimir_branch (parallels experimental/CasimirProcess). Self-contained.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: casimir_branch.CasimirFromGraph"],
     "err": {
       "elements": "плотность энергии; число мод.",
       "roles": "плотность Казимира = роль-предел процесса по числу мод.",
@@ -681,8 +682,8 @@
       "p4": "конечные плотности над Q (Element); плотность как сходящийся процесс."
     },
     "lemmas": [
-      {"name": "energy_density/density_C2/_C4/_C8/process_N2/_N4/_N8/casimir_coefficient", "kind": "Definition", "role": "плотности, процесс, коэффициент"},
-      {"name": "density_converges/linear_growth/casimir_convergence_synthesis", "kind": "Theorem", "role": "★ плотность сходится"}
+      {"name": "energy_density/density_C2/_C4/_C8/process_N2/_N4/_N8/casimir_coefficient", "kind": "Definition/Lemma", "role": "плотности, процесс, коэффициент"},
+      {"name": "density_converges/linear_growth/casimir_convergence_synthesis", "kind": "Lemma/Theorem", "role": "★ плотность сходится"}
     ],
     "key_lemmas": [
       {"name": "density_converges", "analysis": "Плотность энергии Казимира сходится с ростом числа мод (C2→C4→C8) над Q — корректный сходящийся процесс. Стандартное содержание (ср. experimental/CasimirProcess).", "tags": ["casimir", "convergence", "density"]}
@@ -704,7 +705,7 @@
     "topic": "Vacuum energy squared, squared frequencies at C2/C4/C8, vacuum energies, positivity, vacuum grows, the Casimir energy and force approximation, the C4-C2 and C8-C4 differences, and vacuum always finite.",
     "role": "Leaf of the casimir_branch (vacuum-finiteness framing). Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
       "elements": "вакуумная энергия (квадраты частот); моды графа.",
       "roles": "Казимир = роль-разность энергий; вакуум всегда конечен.",
@@ -712,9 +713,9 @@
       "p4": "конечные вакуумные энергии над Q (Element); «вакуум всегда конечен» — нет расходимости на графе."
     },
     "lemmas": [
-      {"name": "vacuum_energy_sq/omega_sq_C4/_C2/_C8_approx/E_vac_C2/_C4/_C8", "kind": "Definition", "role": "вакуумная энергия, частоты June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
-      {"name": "vacuum_positive_C4/vacuum_grows/vacuum_grows_more/casimir_energy/casimir_force_approx", "kind": "Theorem", "role": "вакуум растёт, сила Казимира June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
-      {"name": "casimir_C4_C2/_C8_C4/vacuum_always_finite/_C8/casimir_from_graph_synthesis", "kind": "Theorem", "role": "★ вакуум всегда конечен June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."}
+      {"name": "vacuum_energy_sq/omega_sq_C4/_C2/_C8_approx/E_vac_C2/_C4/_C8", "kind": "Fixpoint/Definition/Lemma", "role": "вакуумная энергия, частоты June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
+      {"name": "vacuum_positive_C4/vacuum_grows/vacuum_grows_more/casimir_energy/casimir_force_approx", "kind": "Lemma/Definition", "role": "вакуум растёт, сила Казимира June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
+      {"name": "casimir_C4_C2/_C8_C4/vacuum_always_finite/_C8/casimir_from_graph_synthesis", "kind": "Lemma/Theorem", "role": "★ вакуум всегда конечен June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."}
     ],
     "key_lemmas": [
       {"name": "vacuum_always_finite", "analysis": "Вакуумная энергия на графе ВСЕГДА конечна (vacuum_always_finite_C8) — нет расходимости, сила Казимира из разности энергий. Перекликается с experimental/VacuumEnergy (там расходимость снимается регуляризацией; здесь граф конечен по построению). Вена-C-смежно.", "tags": ["casimir", "vacuum-finite", "force"]}
@@ -736,7 +737,7 @@
     "topic": "Average degree, curvature at a vertex, scalar curvature, cycle-4 vs dense degrees, regular = flat, mass creates curvature, total curvature zero on a 4-cycle, denser = more curved, deficit = negative curvature, curvature detects inhomogeneity, and the handshaking lemma.",
     "role": "Leaf of the gravity branch (discrete curvature). Self-contained.",
     "qed": 15, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "степени вершин; кривизна; скалярная кривизна.",
       "roles": "кривизна = роль из степеней; масса как роль-источник кривизны.",
@@ -768,7 +769,7 @@
     "topic": "Geodesic length along a path vs a cycle, metric deviation, a frequency ratio, flat geodesic, the cycle shorter, zero deviation when flat, curvature shortens, the local equivalence principle, gravitational redshift, and no shift at equal curvature.",
     "role": "Leaf of the gravity branch (geodesics/redshift analogy). Self-contained.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "длины геодезических; метрическое отклонение; частотное отношение.",
       "roles": "кривизна = роль-укорачиватель; красное смещение как роль.",
@@ -800,7 +801,7 @@
     "topic": "Sum of squared probabilities, sum of probabilities, purity, linear entropy, a pure state (purity 1, zero entropy), a uniform state (max entropy), a partial state, mixed = higher entropy, uniform = max entropy, the entropy ordering, and purity one for pure.",
     "role": "Leaf of the information branch. Self-contained.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
       "elements": "вероятности; чистота; линейная энтропия.",
       "roles": "энтропия = роль-мера смешанности; чистота как роль.",
@@ -808,9 +809,9 @@
       "p4": "конечные распределения над Q (Element); энтропия/чистота вычислимы точно."
     },
     "lemmas": [
-      {"name": "sum_sq_probs/sum_probs/purity/linear_entropy", "kind": "Definition", "role": "чистота, линейная энтропия"},
-      {"name": "pure_state_4/pure_purity/pure_zero_entropy/uniform_state_4/uniform_purity/uniform_entropy/partial_state_4/partial_purity/partial_entropy", "kind": "Theorem", "role": "чистое/равномерное/частичное состояния"},
-      {"name": "mixed_higher_entropy/uniform_max_entropy/entropy_ordering/purity_one_for_pure/information_from_modes_synthesis", "kind": "Theorem", "role": "★ упорядочение энтропии, чистота=1 для чистого"}
+      {"name": "sum_sq_probs/sum_probs/purity/linear_entropy", "kind": "Fixpoint/Definition", "role": "чистота, линейная энтропия"},
+      {"name": "pure_state_4/pure_purity/pure_zero_entropy/uniform_state_4/uniform_purity/uniform_entropy/partial_state_4/partial_purity/partial_entropy", "kind": "Definition/Lemma", "role": "чистое/равномерное/частичное состояния"},
+      {"name": "mixed_higher_entropy/uniform_max_entropy/entropy_ordering/purity_one_for_pure/information_from_modes_synthesis", "kind": "Lemma/Theorem", "role": "★ упорядочение энтропии, чистота=1 для чистого"}
     ],
     "key_lemmas": [
       {"name": "entropy_ordering", "analysis": "Упорядочение энтропии (чистое < частичное < равномерное/максимальное) и purity=1 для чистого состояния над Q — корректная квантово-информационная картина. Стандартное содержание.", "tags": ["entropy", "purity", "ordering"]}
@@ -832,7 +833,7 @@
     "topic": "A Landauer cost, erasure energy (positive), erasure scales, cost proportional to temperature, zero cost at zero temperature, erasure uniform->pure and partial->pure.",
     "role": "Leaf of the information branch bridging to thermodynamics. Self-contained.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: information.InformationFromModes"],
     "err": {
       "elements": "стоимость Ландауэра; энергия стирания; температура.",
       "roles": "стирание = роль-затрата (∝ T); связь информации и термодинамики.",
@@ -840,8 +841,8 @@
       "p4": "конечная стоимость над Q (Element); стирание = термодинамическая затрата."
     },
     "lemmas": [
-      {"name": "landauer_cost/erasure_energy/erasure_positive/_concrete/erasure_scales", "kind": "Definition/Theorem", "role": "стоимость, энергия стирания"},
-      {"name": "cost_proportional_to_T/zero_temp_zero_cost/erasure_uniform_to_pure/erasure_partial_to_pure/landauer_connection_synthesis", "kind": "Theorem", "role": "★ стоимость ∝ T, ноль при T=0"}
+      {"name": "landauer_cost/erasure_energy/erasure_positive/_concrete/erasure_scales", "kind": "Definition/Lemma", "role": "стоимость, энергия стирания"},
+      {"name": "cost_proportional_to_T/zero_temp_zero_cost/erasure_uniform_to_pure/erasure_partial_to_pure/landauer_connection_synthesis", "kind": "Lemma/Theorem", "role": "★ стоимость ∝ T, ноль при T=0"}
     ],
     "key_lemmas": [
       {"name": "cost_proportional_to_T", "analysis": "Стоимость стирания пропорциональна температуре (ноль при T=0) — принцип Ландауэра над Q, связывающий информацию с термодинамикой. Стандартное содержание.", "tags": ["landauer", "erasure", "thermodynamics"]}
@@ -863,7 +864,7 @@
     "topic": "A vacuum density, densities at N=2/4/8 (all bounded), the density converging, no vacuum catastrophe, and 'P4 resolves'.",
     "role": "Leaf of the cosmological branch (vacuum-catastrophe dissolution, vein-C-adjacent). Self-contained.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
       "elements": "плотность вакуума; число мод графа.",
       "roles": "Lambda = роль-плотность вакуума; P4 как роль-разрешитель катастрофы.",
@@ -871,9 +872,9 @@
       "p4": "плотность вакуума ОГРАНИЧЕНА и сходится над Q (Element); катастрофа вакуума РАСТВОРЕНА — расходимости нет (вена C)."
     },
     "lemmas": [
-      {"name": "vacuum_density/density_2/_4/_8", "kind": "Definition/Theorem", "role": "плотность вакуума по N"},
-      {"name": "density_positive_concrete/density_bounded_2/_4/_8/density_converges", "kind": "Theorem", "role": "★ плотность ограничена и сходится"},
-      {"name": "no_vacuum_catastrophe/P4_resolves/lambda_from_graph_synthesis", "kind": "Theorem", "role": "★ нет катастрофы вакуума; P4 разрешает"}
+      {"name": "vacuum_density/density_2/_4/_8", "kind": "Definition/Lemma", "role": "плотность вакуума по N"},
+      {"name": "density_positive_concrete/density_bounded_2/_4/_8/density_converges", "kind": "Lemma", "role": "★ плотность ограничена и сходится"},
+      {"name": "no_vacuum_catastrophe/P4_resolves/lambda_from_graph_synthesis", "kind": "Lemma/Theorem", "role": "★ нет катастрофы вакуума; P4 разрешает"}
     ],
     "key_lemmas": [
       {"name": "no_vacuum_catastrophe", "analysis": "«Нет катастрофы вакуума»: плотность вакуума на графе ограничена и сходится (density_bounded, density_converges) → P4_resolves растворяет расходимость космологической постоянной. Вена-C-смежно: вакуум как конечный сходящийся процесс, не расходящийся объект. Модельное, но честно сформулированное растворение.", "tags": ["vacuum-catastrophe", "lambda", "P4-resolves", "vein-C"]}
@@ -895,7 +896,7 @@
     "topic": "Counting modes above a cutoff, total modes, information loss, tracked entropy, a full state, all modes tracked = reversible, partial tracking = irreversible, minimal tracking loss, the arrow as compression, and entropy monotone.",
     "role": "Leaf of the arrow-of-time branch (parallels physics/ThermodynamicArrow). Self-contained.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
       "elements": "моды выше отсечки; отслеживаемая энтропия; потеря информации.",
       "roles": "стрела времени = роль из потери информации (сжатия); полное отслеживание обратимо.",
@@ -903,9 +904,9 @@
       "p4": "конечное число мод над Q (Element); стрела времени = необратимость огрубления (сжатия)."
     },
     "lemmas": [
-      {"name": "count_above/total_modes/info_loss/tracked_entropy/full_state", "kind": "Definition", "role": "счёт мод, потеря информации, энтропия"},
-      {"name": "all_modes_tracked/total_modes_full/all_tracked_reversible/partial_tracked_irreversible/minimal_tracking_loss", "kind": "Theorem", "role": "★ полное=обратимо, частичное=необратимо"},
-      {"name": "arrow_is_compression/entropy_monotone/arrow_from_modes_synthesis", "kind": "Theorem", "role": "★ стрела = сжатие; энтропия монотонна"}
+      {"name": "count_above/total_modes/info_loss/tracked_entropy/full_state", "kind": "Fixpoint/Definition", "role": "счёт мод, потеря информации, энтропия"},
+      {"name": "all_modes_tracked/total_modes_full/all_tracked_reversible/partial_tracked_irreversible/minimal_tracking_loss", "kind": "Lemma", "role": "★ полное=обратимо, частичное=необратимо"},
+      {"name": "arrow_is_compression/entropy_monotone/arrow_from_modes_synthesis", "kind": "Lemma/Theorem", "role": "★ стрела = сжатие; энтропия монотонна"}
     ],
     "key_lemmas": [
       {"name": "arrow_is_compression", "analysis": "Стрела времени отождествлена со сжатием/огрублением: полное отслеживание мод обратимо, частичное (потеря информации) необратимо → монотонная энтропия. Содержательное переобрамление «стрела=сжатие» над Q (связь с crown/CompressionIsPhysics), не вывод.", "tags": ["arrow-of-time", "compression", "irreversible", "entropy"]}
@@ -2968,9 +2969,9 @@
     "imports": [
       "Stdlib: PeanoNat, ZArith, QArith, Qabs, Qround, Lqa, Lia, List, Bool, Setoid, Morphisms",
       "ToS: information.ShannonUniqueness",
-      "From ToS Require stdlib.DyadicBits.",
-      "From ToS Require numbertheory.PrimeFactorization.",
-      "From ToS Require numbertheory.ChebyshevPsiBounds."
+      "ToS: stdlib.DyadicBits",
+      "ToS: numbertheory.PrimeFactorization",
+      "ToS: numbertheory.ChebyshevPsiBounds"
     ],
     "err": {
       "elements": "числа исходов; двоичные длины степеней",
@@ -2979,6 +2980,31 @@
       "p4": "рациональной меры нет, процесс есть; погрешность каждой ступени известна"
     },
     "lemmas": [
+      {
+        "name": "qn",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "qn_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qn_lt",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qn_plus",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "qn_mult",
+        "kind": "Lemma",
+        "role": ""
+      },
       {
         "name": "no_rational_measure",
         "kind": "Theorem",
@@ -2990,9 +3016,54 @@
         "role": "★ двух правил мало: f(3) свободно"
       },
       {
+        "name": "width",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "width_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "lg/lg_settles",
         "kind": "Definition/Theorem",
         "role": "★ процесс и его погрешность"
+      },
+      {
+        "name": "qn_width_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "digits_between",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "digits_of_power",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lg_power_of_two",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "lg_le",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lg_additive",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "below",
+        "kind": "Definition",
+        "role": ""
       },
       {
         "name": "lg_compared_with_a_fraction",
@@ -3000,9 +3071,49 @@
         "role": "★ сравнение с дробью за один шаг"
       },
       {
+        "name": "bernoulli_nat",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lg_gap",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "same_limit",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "Measure/lg_is_a_measure/measure_is_unique",
         "kind": "Record/Theorem",
         "role": "★ мера есть, и она одна"
+      },
+      {
+        "name": "width_grows",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "one_over_width",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "measure_of_power",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "measure_is_trapped",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "every_measure_is_lg",
+        "kind": "Corollary",
+        "role": ""
       },
       {
         "name": "no_rational_fills_log_three",
@@ -3066,9 +3177,89 @@
     },
     "lemmas": [
       {
+        "name": "same_limit_refl",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "same_limit_sym",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "same_limit_trans",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "same_limit_ext",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "same_limit_plus",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "same_limit_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "same_limit_lsum",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lg_one",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "counts",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "whole",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "even",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "whole_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "whole_even",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "share",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "shares_sum_to_one",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "Entropy",
         "kind": "Record",
         "role": "четыре правила"
+      },
+      {
+        "name": "entropy_is_forced",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "entropy_is_unique",
@@ -3079,6 +3270,16 @@
         "name": "shannon/shannon_is_an_entropy",
         "kind": "Definition/Theorem",
         "role": "★ она существует"
+      },
+      {
+        "name": "shannon_even",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "measure_transfer",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "shannon_is_the_only_one",
@@ -3142,6 +3343,76 @@
     },
     "lemmas": [
       {
+        "name": "nsum",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "nprod",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "nsum_cons",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nprod_cons",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nsum_scale",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nsum_plus",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nsum_ext",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nprod_ext",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nprod_mult",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nprod_pow_const",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nprod_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nprod_pos_inv",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nprod_rigid",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nsum_zero",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "gibbs/gibbs_equality",
         "kind": "Theorem",
         "role": "★ неравенство Гиббса и случай равенства"
@@ -3150,6 +3421,71 @@
         "name": "uniform_is_greatest/uniform_is_the_only_greatest",
         "kind": "Theorem",
         "role": "★ наибольшая — у равномерного, и только у него"
+      },
+      {
+        "name": "uniform_attains",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "nsum_prod",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nprod_prod",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nsum_swap",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "nprod_swap",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "row",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "col",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "total",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "cells",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "total_by_columns",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sum_cc",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "sum_ww",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "prod_cc",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "mutual_information_nonneg/mutual_information_zero_iff",
@@ -3162,9 +3498,29 @@
         "role": "пара не больше суммы"
       },
       {
+        "name": "self_powers",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "self_powers_pos",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "lg_self_powers",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "entropy_is_one_comparison/entropy_at_most_even",
         "kind": "Theorem",
         "role": "★ перенос на процесс энтропии"
+      },
+      {
+        "name": "entropy_nonneg",
+        "kind": "Theorem",
+        "role": ""
       }
     ],
     "key_lemmas": [
@@ -3217,9 +3573,34 @@
     },
     "lemmas": [
       {
+        "name": "odd_part",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "odd_part_unique",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "ratio_is_a_power_of_two",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "self_powers_at_most",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "is_exact/exactness_is_decided",
         "kind": "Definition/Theorem",
         "role": "★ критерий вычисляется"
+      },
+      {
+        "name": "lg_tells_apart",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "entropy_value",
@@ -3301,9 +3682,49 @@
     },
     "lemmas": [
       {
+        "name": "fold_is_lsum",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "kraft_from_depth",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "kraft_equality_every_tree",
         "kind": "Theorem",
         "role": "★ равенство Крафта для всякого дерева"
+      },
+      {
+        "name": "height",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "depth_bound",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "kraft_whole",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "leaves",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "record_length",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "leaves_counts",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "tree_is_not_shorter_than_entropy",
@@ -3373,9 +3794,19 @@
     },
     "lemmas": [
       {
+        "name": "pow2_is",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
         "name": "places/frequencies",
         "kind": "Definition",
         "role": "сколько мест и частот не нуль"
+      },
+      {
+        "name": "both_are_there",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "questions_for_place_and_frequency",

@@ -38,10 +38,10 @@ pwsh docs/database/generate.ps1     # or: powershell -File docs\database\generat
 | `title` | string | ≤ ~80-char headline of what the file delivers |
 | `topic` | string | 1–2 sentences: what it is about |
 | `role` | string | role in the architecture — what it depends on, who reuses it |
-| `qed` / `admitted` / `axioms` | int | counts (qed = actual `Qed.` count; **flag drift vs header in `notes`**) |
-| `imports` | string[] | key imports (Stdlib / cs / ToS modules) |
+| `qed` / `admitted` / `axioms` | int | counts written from the code by a program (qed = actual `Qed.` count; admitted = `Admitted.` count; axioms = how many axioms the statements of the file rest on, imports included, by `Print Assumptions`; **flag drift vs header in `notes`**) |
+| `imports` | string[] | the full list of imports, written from the code (Stdlib / ToS modules) |
 | `err` | object | E/R/R разбор: `{elements, roles, rules, p4}` (P4 = the finite-actuality diagnostic) |
-| `lemmas` | object[] | **full inventory**: `{name, kind, role}` for every named declaration (one line each) |
+| `lemmas` | object[] | **full inventory**: `{name, kind, role}` for every named declaration (one line each); names and kinds are checked against the code, an empty `role` marks a declaration not yet described |
 | `key_lemmas` | object[] | 2–5 deep dives: `{name, analysis, tags}` — where the uniqueness lives |
 | `classical_counterpart` | string | named classical result(s) the file / its key lemmas mirror, and precisely WHAT differs here (honesty anchor + Task-2 raw material) |
 | `uniqueness` | object | `{score, level, claim, caveat}` (see rubric) |

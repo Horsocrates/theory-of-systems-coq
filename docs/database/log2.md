@@ -13,7 +13,7 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** ln_pow2 k := k*ln2 and log2_pow2 := (k*ln2)/ln2; the flagship log2_pow2_eq : log2(2^k) ~~ k (Element-collapse via assoc + self-cancellation ln2/ln2 + unit); corollaries k=0,1,3; H2_fair_one : H(1/2) ~~ 1 (fair-coin entropy = exactly one bit, via double negation); the +-algebra (1-(x(+)y)=(1-x)(1-y)), L(0) ~~ 0 (additive identity); and the deep functional equation written as a Prop horizon.
 - **Role.** Crest of the log2-as-process pair (builds on Log2Process). Vein C. Self-contained on CauchyReal/RealField/SeriesConvergence/LogZeta.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** ToS: CauchyReal; RealField; SeriesConvergence; zeta.LogZeta; Log2Process
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: SeriesConvergence; ToS: zeta.LogZeta; ToS: Log2Process
 - **E/R/R.** _Elements:_ процессы k·ln2, ln2, 1/ln2 — каждый Cauchy над Q, конечно-актуален на каждой стадии. _Roles:_ log2 как роль ln/ln2; на диадическом 2ᵏ роль СХЛОПЫВАЕТСЯ в целое k (Element). _Rules:_ ассоц. ·; самосокращение a·a⁻¹~~1; единица a·1~~a; функц. уравнение ln(ab)~~ln a+ln b (горизонт); 1−(x⊕y)=(1−x)(1−y). _P4:_ log2(2ᵏ)=k — Element-сторона границы финитизации: процесс-частное сходится к ЦЕЛОМУ, т.к. ln2 точно сокращается. 0-аксиомно (только classic).
 - **Classical counterpart.** log(ab)=log a+log b and log2(2^k)=k are elementary; NEW is their formulation as Cauchy-PROCESS equalities over Q (~~): the Element-collapse (k*ln2)/ln2 ~~ k is PROVEN, while the deep series-additivity (Cauchy product / Mertens) is honestly written as a Prop (ln_mul_functional_equation), NOT faked with Admitted.
 - **Tags.** log2, process, functional-equation, entropy, vein-C, new-framing
@@ -30,7 +30,7 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `log_series_term_zero/log_series_partial_zero/ln_proc_zero` | Lemma | ★ L(0) ~~ 0 (аддитивная единица функц. уравнения) |
 | `cauchy_neg_neg` | Lemma | двойное отрицание процесса −(−a)~~a |
 | `H2_fair/H2_fair_one` | Definition/Theorem | ★ H(½) ~~ 1 (энтропия честной монеты = 1 бит) |
-| `ln_mul_functional_equation` | Definition (Prop) | ★ глубокая половина креста как ДОКУМЕНТ (горизонт, не Admitted) |
+| `ln_mul_functional_equation` | Definition | ★ глубокая половина креста как ДОКУМЕНТ (горизонт, не Admitted) |
 | `log2_functional_synthesis` | Theorem | капстоун: log2(2ᵏ)=k ∀k + k=0,3 + H(½)=1 |
 
 **Key lemmas (deep):**
@@ -51,7 +51,7 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Topic.** ln_series_cauchy (the ln-series L(x)=Sum x^m/m is Cauchy over Q for 0<=x<1, via comparison with the geometric series + LogZeta domination, replaying exp_series_cauchy); ln_proc, ln2_process := L(1/2), ln3_process := L(2/3); a 1/2 lower bound (monotone); log2_of := /ln2; the flagship log2_two : log2(2) ~~ 1 (self-cancellation, k=1 base of the crest); and log2_3_process_not_wall — log2(3) IS a Cauchy process + the DyadicBits irrationality diagnostic.
 - **Role.** Root of the log2-as-process pair. Reframes DyadicBits.v negatively-stated irrationality into a positive process object (vein C). Self-contained on CauchyReal/SeriesConvergence/RealField/LogZeta/DyadicBits.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** ToS: CauchyReal; SeriesConvergence; RealField; zeta.LogZeta; stdlib.DyadicBits
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia; ToS: CauchyReal; ToS: SeriesConvergence; ToS: RealField; ToS: zeta.LogZeta; ToS: stdlib.DyadicBits
 - **E/R/R.** _Elements:_ частичные суммы log_series_partial x M = Σ_{m=1}^M xᵐ/m — каждая стадия точна над Q; степени 2ᵏ; диадические аргументы. _Roles:_ ln-процесс = роль-величина (−ln(1−x) как Cauchy-объект); log2 = роль ln/ln2. Element=диадическое (схлопывается), role-limit=не-диадическое (предел иррационален). _Rules:_ ряд L(x)=Σxᵐ/m; доминирование log_series_term ≤ Qpow → сравнение → Cauchy; монотонность; рациональные границы. _P4:_ бит-мера ТОЧНА ⟺ диадическая (вена A), но не-диадическая сторона — именованный ПРОЦЕСС (вена C), не дыра. 0-аксиомно (только classic через SeriesConvergence).
 - **Classical counterpart.** That log2(odd) is irrational (no a/b with 2^a=n^b) is classical (DyadicBits.v states it negatively, as a wall); NEW is supplying the POSITIVE object — log2 as a Cauchy PROCESS over Q (ln-series), so the irrationality becomes a role-limit DIAGNOSTIC of an actual process, not a non-existence statement. Vein C.
 - **Tags.** log2, process, irrationality-as-process, vein-C, dyadicbits, new-framing
@@ -93,7 +93,7 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Tags.** mertens, cauchy-product, process, vein-C, constructive-over-Q, methods, resurrected-abort
 - **Notes.** 15.12.2026 (аудит тома, Часть XVI, 341-а): новые леммы `abs_sums_bounded`, `mertens_difference_small`, `mertens_cauchy_abs`, `conv_cauchy_abs`: теорема Мертенса при данном процессе Коши сумм модулей — без аксиом. На `classic` остались `conv_cauchy`, `partial_sum_abs_cauchy`, `mertens_cauchy_product`, чья посылка — лишь ограниченность сумм.
 
-**Lemmas (12):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
@@ -108,6 +108,10 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `partial_sum_S/partial_sum_le_ext` | Lemma | одношаговое разворачивание + поточечная монотонность до N |
 | `partial_sum_split` | Lemma | ★ ВОСКРЕШЁННЫЙ partial_sum_tail: Σ_{i≤n} = Σ_{≤K} + хвост за K |
 | `mertens_error_bound` | Lemma | ★ блочная оценка: голова(≤K)·b-блок + Mb·\|a\|-хвост(>K) |
+| `abs_sums_bounded` | Lemma |  |
+| `mertens_difference_small` | Lemma |  |
+| `mertens_cauchy_abs` | Theorem |  |
+| `conv_cauchy_abs` | Lemma |  |
 | `mertens_cauchy_product` | Theorem | ★★★ МЕРТЕНС: series_limit(conv a b) ~~ (s_l a)·(s_l b) |
 
 **Key lemmas (deep):**
@@ -134,12 +138,13 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Tags.** exp-addition, mertens-application, process, vein-C, constructive-over-Q, methods, central-domino
 - **Notes.** 15.12.2026 (аудит тома, Часть XVI, 341-а): утверждения прежние; доказательства идут по явной оценке хвоста, `classic` не нужен — все объявления Closed under the global context. Новая лемма `exp_abs_series_cauchy`.
 
-**Lemmas (12):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
 | `is_cauchy_ext` | Lemma | перенос is_cauchy по поточечному Qeq |
 | `exp_term_abs/exp_term_nonneg/exp_abs_partial_bounded` | Lemma | \|exp_term x k\|=exp_term\|x\|k; неотрицательность; абс-границы (cauchy_bounded) |
+| `exp_abs_series_cauchy` | Lemma |  |
 | `exp_add_from_conv` | Lemma | ★ проводка Мертенса к exp: conv-тождество ⟹ exp-гомоморфизм (весь анализ закрыт) |
 | `partial_sum_head` | Lemma | расщепление суммы с головы Σ_{≤S n}=f 0+Σ_{≤n}f(S i) |
 | `exp_term_0` | Lemma | exp_term x 0 = 1 |
@@ -175,7 +180,7 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Tags.** process-exp, real-exponential, process, vein-C, constructive-over-Q, methods, completeness, diagonal-limit
 - **Notes.** 15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства файла прежние; после правки файлов ниже по цепочке `classic` снят — все объявления Closed under the global context.
 
-**Lemmas (17):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
@@ -185,6 +190,8 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `exp_partial_lipschitz` | Lemma | ★ ПИЛОН cross-closeness: Липшиц частичных сумм по аргументу (АКСИОМО-СВОБОДНА) |
 | `exp_pred_sum_bound` | Lemma | равномерная мажоранта Σexp_term B(pred k) ≤ exp_term B 0+MB |
 | `partial_sum_block_mono` | Lemma | блочная монотонность (Σf на (n,m]) ≤ (Σg на (n,m]) |
+| `exp_partial_tail_bound` | Lemma |  |
+| `exp_partial_tail_bound_sym` | Lemma |  |
 | `exp_partial_tail_bound[_sym]` | Lemma | ★ ПИЛОН equi-Cauchy: равномерный хвост exp над \|·\|≤B (АКСИОМО-СВОБОДНА) |
 | `exp_meta_cauchy` | Lemma | ★★ СБОРКА: (fun n => exp_limit (P n)) — meta-Cauchy (оба пилона + Cauchy-модули) |
 | `exp_R` | Definition | ★★★ ВЕЩЕСТВЕННАЯ ЭКСПОНЕНТА: exp_R P := diagonal_limit (fun n => exp_limit (P n)) |
@@ -192,7 +199,7 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `exp_R_diag_mertens_bound` | Lemma | ★ диагональный Мертенс: per-n разностная оценка с равномерн. мажорантами (АКСИОМО-СВОБОДНА) |
 | `exp_R_add` | Theorem | ★★★ ТЕОРЕМА СЛОЖЕНИЯ: exp_R(P+R) ~~ exp_R(P)·exp_R(R) (гомоморфизм) |
 | `exp_R_wd` | Lemma | ★ корректность на реалах: P~~R ⟹ exp_R P ~~ exp_R R (setoid-морфизм) |
-| `exp_R_zero/exp_R_neg` | Theorem | ★ единица E(0)~~1 + обратимость E(P)·E(−P)~~1 → ПОЛНЫЙ гомоморфизм групп |
+| `exp_R_zero/exp_R_neg` | Lemma/Theorem | ★ единица E(0)~~1 + обратимость E(P)·E(−P)~~1 → ПОЛНЫЙ гомоморфизм групп |
 | `exp_lower_bound` | Lemma | монотонная нижняя оценка Σexp_term t ≥ 1+t (t≥0) |
 | `exp_R_inj_kernel` | Theorem | ★★ ядро инъективности: E(D)~~1 ⟹ D~~0 (через E(−D)~~1 + знак-расщепление) |
 | `exp_R_inj` | Theorem | ★★★ ИНЪЕКТИВНОСТЬ: E(A)~~E(B) ⟹ A~~B |
@@ -222,7 +229,7 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Classical counterpart.** Formal power series and the identity (1-x)*(1/(1-x))=1 are classical. NEW: their use to REIFY an analytic function as a coefficient-PROCESS (nat->Q) inside the ToS process-ontology — the first step of H59's program (functions = the next finitization frontier), lifting the H1 Element/role-limit boundary one level up the object hierarchy number->function->functional (polynomial=Element, transcendental=role-limit).
 - **Tags.** function-as-process, formal-power-series, coefficient-process, H59, vein-C, new-framing, element-role-limit
 
-**Lemmas (28):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
@@ -240,6 +247,7 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `fps_deriv_mul` | Lemma | ★ ПРАВИЛО ЛЕЙБНИЦА (a·b)'=a'·b+a·b' (фундамент цепного правила; Vandermonde как exp_conv_rec; аксиомо-своб.) |
 | `partial_sum_rev` | Lemma | разворот конечной суммы Σf(n−i)=Σf(i) (через partial_sum_head) |
 | `conv_comm` | Lemma | ★ КОММУТАТИВНОСТЬ свёртки conv a b=conv b a (переиндекс i↦n−i); аксиомо-своб. |
+| `partial_sum_zero` | Lemma |  |
 | `conv_one_l/conv_one_r` | Lemma | ★ ЕДИНИЦА: conv fps_one f=f (fps_one — мультипликативная единица FPS) |
 | `partial_sum_triangle_swap` | Lemma | ★ треугольный Fubini-своп ΣᵢΣⱼ≤ᵢ=ΣⱼΣₜ≤ₙ₋ⱼ (i=j+t); ядро ассоциативности |
 | `conv_assoc` | Lemma | ★★ АССОЦИАТИВНОСТЬ свёртки (тройная сумма Коши Σ_{j+t≤n} a·b·c через triangle_swap); аксиомо-своб. |
@@ -283,7 +291,7 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Tags.** eval-bridge, formal-to-analytic, E-circ-L, function-as-process, H59, vein-C, new-framing, cauchy-real
 - **Notes.** 15.12.2026 (аудит тома, Часть XVI, 341-а): утверждения прежние; доказательства идут по явной оценке хвоста, `classic` не нужен — все объявления Closed under the global context. Новая лемма `eval_abs_cauchy`.
 
-**Lemmas (23):**
+**Lemmas (24):**
 
 | name | kind | role |
 |---|---|---|
@@ -298,6 +306,7 @@ _Generated from `log2.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `Qpow_add` | Lemma | x^{i+j}=x^i·x^j (аддитивность степени) |
 | `eval_terms_mul` | Lemma | ★ тождество (a·b)ₙxⁿ = conv(aᵢxⁱ)(bⱼxʲ)ₙ — мост к Мертенсу |
 | `geom_partial_bound/eval_abs_bound` | Lemma | Σxᵏ≤1/(1−x); Σ\|aₖ\|xᵏ≤B/(1−x) (абс-границы для Мертенса) |
+| `eval_abs_cauchy` | Lemma |  |
 | `conv_eval_cauchy` | Lemma | сходимость свёртки eval-рядов (Hconv): \|conv\|≤conv\|·\| + conv_cauchy |
 | `eval_mul` | Theorem | ★★ eval МУЛЬТИПЛИКАТИВЕН: eval(a·b) ~~ eval a · eval b (через mertens_cauchy_product) |
 | `eval_exp` | Lemma | ★ АНКЕР: eval exp_fps t ~~ exp_limit t (члены (1/n!)tⁿ=tⁿ(1/n!), Qmult_comm; для любого t) |

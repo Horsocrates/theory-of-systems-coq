@@ -13,7 +13,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A coupled chain (step/impulse/zero), squared frequencies for a 4-chain, ground proxy, mode spectrum (fundamental, max, degenerate modes), the level ladder, causal wavefront propagation, and faster coupling.
 - **Role.** E/R/R single-system re-derivation (acoustic). Part of the three-formula physics layer. Self-contained (QArith).
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa; ToS: foundation.SHOThreeFormulas
 - **E/R/R.** _Elements:_ моды цепочки; импульс; основная частота. _Roles:_ акустическая система = роль (фонон); причинный фронт как роль. _Rules:_ omega_sq_chain4; mode ladder; wavefront_causal. _P4:_ конечная цепочка мод над Q (Element); акустика в E/R/R-форме трёх формул.
 - **Classical counterpart.** The 1D harmonic chain / phonon spectrum and causal wavefront propagation are standard; NEW only as an E/R/R three-formula re-derivation over Q (modes, ladder, causal wavefront from one chain).
 - **Tags.** foundation, acoustic, three-formula, err, methods
@@ -23,7 +23,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | name | kind | role |
 |---|---|---|
 | `chain_step/chain_impulse/chain_zero/omega_sq_chain4/chain4_ground_proxy/_value/_positive` | Definition/Theorem | цепочка, частоты, основное состояние |
-| `mode0_has_no_zero_point/mode_spectrum_chain4/fundamental_is_mode1/max_freq_is_mode2/modes_1_3_degenerate/mode_level/mode1_level0/_level1/mode1_spacing/mode2_spacing/degenerate_modes_same_ladder` | Theorem | ★ спектр мод, лестница уровней |
+| `mode0_has_no_zero_point/mode_spectrum_chain4/fundamental_is_mode1/max_freq_is_mode2/modes_1_3_degenerate/mode_level/mode1_level0/_level1/mode1_spacing/mode2_spacing/degenerate_modes_same_ladder` | Theorem/Definition | ★ спектр мод, лестница уровней |
 | `impulse_propagates/wavefront_causal/source_after_step/faster_coupling/acoustic_chain_three_formulas` | Theorem | причинный фронт |
 
 **Key lemmas (deep):**
@@ -42,7 +42,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Morse levels as SHO plus a negative anharmonic correction, H2 omega/x_e and gaps (0-1, 1-2, overtone, ratio below 2), and CO omega/x_e gaps — concrete rational predictions.
 - **Role.** E/R/R single-system re-derivation (anharmonic oscillator) with numerical molecular predictions. Self-contained (QArith).
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa; ToS: foundation.SHOThreeFormulas
 - **E/R/R.** _Elements:_ уровни Морса; ангармоническая поправка; H2/CO константы. _Roles:_ ангармонизм = роль-поправка к SHO; молекула как система. _Rules:_ morse_is_sho_plus_correction; correction_negative; H2_gap_decreases. _P4:_ конечные рациональные предсказания над Q (Element); ангармонизм в E/R/R-форме.
 - **Classical counterpart.** The Morse oscillator, anharmonic correction and H2/CO vibrational gaps are standard molecular spectroscopy; NEW only as exact rational predictions in E/R/R form.
 - **Tags.** foundation, morse, anharmonic, prediction, methods
@@ -52,8 +52,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | name | kind | role |
 |---|---|---|
 | `morse_level/anharm_correction/morse_is_sho_plus_correction/correction_negative/morse_below_harmonic` | Definition/Theorem | ★ Морс = SHO + отрицательная поправка |
-| `H2_omega/H2_xe/H2_morse_0/H2_harmonic_gap/H2_morse_gap_01/_value/_12/H2_gap_decreases/_01_numeric/H2_overtone_gap/_value/_numeric/_ratio_below_2` | Theorem | ★ предсказания H2 (gaps, обертон) |
-| `CO_omega/CO_xe/CO_gap_01_numeric/anharmonic_predictions` | Theorem | предсказания CO |
+| `H2_omega/H2_xe/H2_morse_0/H2_harmonic_gap/H2_morse_gap_01/_value/_12/H2_gap_decreases/_01_numeric/H2_overtone_gap/_value/_numeric/_ratio_below_2` | Definition/Theorem | ★ предсказания H2 (gaps, обертон) |
+| `CO_omega/CO_xe/CO_gap_01_numeric/anharmonic_predictions` | Definition/Theorem | предсказания CO |
 
 **Key lemmas (deep):**
 
@@ -71,7 +71,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** SM hypercharges Y, color/weak/grav/cubic anomalies, the Witten anomaly, all anomalies cancel, hypercharges forced, the SM Vieta relation, electric charges quantized, and proton/neutron charges.
 - **Role.** SM-physics leaf (anomaly cancellation). SM-from-distinction is OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: ZArith, Lia, Arith
 - **E/R/R.** _Elements:_ гиперзаряды Y; аномалии (color/weak/grav/cubic). _Roles:_ сокращение аномалий = роль, фиксирующая гиперзаряды. _Rules:_ all_anomalies_cancel; hypercharges_forced; charges_quantized. _P4:_ конечная проверка над Q (Element); SM-из-различения OVER-BRANDED — доказано лишь сокращение аномалий, не вывод СМ из онтологии.
 - **Classical counterpart.** Gauge/gravitational anomaly cancellation forcing SM hypercharge quantization (Witten, charge quantization) is well-known particle theory; NEW only as an exact rational Coq check — and the 'from distinction' framing is OVER-BRANDED.
 - **Tags.** foundation, anomaly, charge-quantization, over-branded, methods
@@ -80,9 +80,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `YQ/Yu/Yd/YL/Ye/anomaly_color/_weak/_grav/_cubic/n_doublets/anomaly_witten` | Definition/Theorem | гиперзаряды, аномалии |
-| `all_anomalies_cancel/hypercharges_forced/split_forced/sm_vieta` | Theorem | ★ аномалии сокращаются, гиперзаряды фиксированы |
-| `Qem_up/_down/_elec/_nu/charges_quantized/proton_neutron/anomaly_charge_quantization` | Theorem | ★ электрозаряды квантованы |
+| `YQ/Yu/Yd/YL/Ye/anomaly_color/_weak/_grav/_cubic/n_doublets/anomaly_witten` | Definition/Lemma | гиперзаряды, аномалии |
+| `all_anomalies_cancel/hypercharges_forced/split_forced/sm_vieta` | Lemma | ★ аномалии сокращаются, гиперзаряды фиксированы |
+| `Qem_up/_down/_elec/_nu/charges_quantized/proton_neutron/anomaly_charge_quantization` | Definition/Lemma/Theorem | ★ электрозаряды квантованы |
 
 **Key lemmas (deep):**
 
@@ -100,7 +100,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Linear and cubic anomaly conditions, the SM Y5 value satisfying both, the all-equal trivial case, and several named alternatives failing the cubic condition; SM unique among tested.
 - **Role.** SM-physics leaf (anomaly SAMPLE check). June 2026 honesty rollback: 'exhaustive search' RETIRED — ~5 tested alternatives, Y1 fixed; SUPERSEDED by AnomalyLatticeDial.v (#1861): true box-exhaustion 1317 -> 11 -> exactly {SM, u<->d swap}. Self-contained (QArith).
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ линейное/кубическое условия аномалий; альтернативные присвоения. _Roles:_ условие аномалии = роль-фильтр присвоений. _Rules:_ sm_satisfies_linear/_cubic; alternatives fail cubic; sm_unique_among_tested. _P4:_ конечный перебор присвоений над Q (Element); СМ-уникальность среди ПРОВЕРЕННЫХ (не доказана глобальная единственность).
 - **Classical counterpart.** That the SM hypercharge assignment is essentially the unique anomaly-free chiral solution is known; NEW only as an exhaustive rational check that named alternatives fail the cubic condition.
 - **Tags.** foundation, anomaly, uniqueness, over-branded, methods
@@ -109,8 +109,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `linear_cond/cubic_cond/check_anomaly/sm_Y5_value/sm_satisfies_linear/_cubic/sm_is_solution` | Definition/Theorem | условия аномалий, СМ их удовлетворяет |
-| `all_equal_trivial/alt_000_fails_cubic/alt_m1_1_0_Y5/_fails_cubic/alt_third_mthird_0_fails_cubic/sm_unique_among_tested` | Theorem | ★ альтернативы проваливают кубическое; СМ уникальна среди тестов |
+| `linear_cond/cubic_cond/check_anomaly/sm_Y5_value/sm_satisfies_linear/_cubic/sm_is_solution` | Definition/Lemma/Theorem | условия аномалий, СМ их удовлетворяет |
+| `all_equal_trivial/alt_000_fails_cubic/alt_m1_1_0_Y5/_fails_cubic/alt_third_mthird_0_fails_cubic/sm_unique_among_tested` | Theorem/Lemma | ★ альтернативы проваливают кубическое; СМ уникальна среди тестов |
 
 **Key lemmas (deep):**
 
@@ -128,7 +128,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Cubic-after-linear, the SM cubic zero, an SM permutation works, and a systematic scan of Y2 and Y4 candidate values all failing.
 - **Role.** SM-physics leaf (1-D SAMPLE scan: Y2 over ~10 points, Y3=Y4=0). June 2026 honesty rollback: 'systematic'/'unique among Z/6' RETIRED; SUPERSEDED by AnomalyLatticeDial.v (#1861) box-exhaustion. Self-contained (QArith).
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, Qabs, Lqa
 - **E/R/R.** _Elements:_ кандидаты Y2/Y4; кубическое условие. _Roles:_ систематический скан = роль-перебор. _Rules:_ sm_cubic_zero; test_Y2_*_fails; test_sm_Y4_*_fails. _P4:_ конечный скан кандидатов над Q (Element); большинство проваливаются.
 - **Classical counterpart.** Systematic scanning of hypercharge candidates against anomaly conditions is standard; NEW only as a rational enumeration where many Y2/Y4 values fail.
 - **Tags.** foundation, anomaly, scan, over-branded, exposition
@@ -137,8 +137,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `cubic_after_linear/sm_cubic_zero/sm_permuted_works` | Theorem | СМ-кубическое = 0, перестановка работает |
-| `test_Y2_0_fails/_1_6_fails/_1_3_fails/_neg1_3_fails/_1_2_fails/_neg1_2_fails/_2_3_fails/_neg2_3_fails/_1_fails/_neg1_fails/test_sm_Y4_0_fails/_1_3_fails/_neg1_3_fails/_1_6_fails/anomaly_systematic_summary` | Theorem | ★ скан Y2/Y4: все проваливаются |
+| `cubic_after_linear/sm_cubic_zero/sm_permuted_works` | Definition/Lemma | СМ-кубическое = 0, перестановка работает |
+| `test_Y2_0_fails/_1_6_fails/_1_3_fails/_neg1_3_fails/_1_2_fails/_neg1_2_fails/_2_3_fails/_neg2_3_fails/_1_fails/_neg1_fails/test_sm_Y4_0_fails/_1_3_fails/_neg1_3_fails/_1_6_fails/anomaly_systematic_summary` | Lemma/Theorem | ★ скан Y2/Y4: все проваливаются |
 
 **Key lemmas (deep):**
 
@@ -156,7 +156,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Source attracts, antigravity iff conditions, three spatial dimensions, the equation of state, a zero threshold, dust/radiation/positive-pressure attract, lambda antigravity, antigravity needs tension, realizable.
 - **Role.** Gravity/cosmology leaf. Self-contained (QArith).
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa
 - **E/R/R.** _Elements:_ источник; уравнение состояния; давление/натяжение. _Roles:_ антигравитация = роль (нарушение SEC); натяжение как роль-источник отталкивания. _Rules:_ antigravity_needs_tension; dust/radiation attracts; lambda_antigravity. _P4:_ конечные оценки над Q (Element); антигравитация требует натяжения.
 - **Classical counterpart.** The strong-energy-condition violation (negative pressure / tension drives repulsive gravity; dust and radiation attract) is standard GR; here a small Q instance.
 - **Tags.** foundation, antigravity, gravity, exposition
@@ -165,8 +165,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `source/attracts/antigravity/attracts_iff/antigravity_iff/three_is_spatial_dims/source_eos/threshold_zero` | Definition/Theorem | источник, уравнение состояния |
-| `dust_attracts/radiation_attracts/positive_pressure_attracts/lambda_antigravity/antigravity_needs_tension/antigravity_realizable/antigravity_structure` | Theorem | ★ антигравитация требует натяжения |
+| `source/attracts/antigravity/attracts_iff/antigravity_iff/three_is_spatial_dims/source_eos/threshold_zero` | Definition/Lemma | источник, уравнение состояния |
+| `dust_attracts/radiation_attracts/positive_pressure_attracts/lambda_antigravity/antigravity_needs_tension/antigravity_realizable/antigravity_structure` | Lemma/Theorem | ★ антигравитация требует натяжения |
 
 **Key lemmas (deep):**
 
@@ -184,7 +184,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Inverse cubes, partial sums of zeta(3) (s1..s5), bounds (s5 above 1.185 / below 1.186), Apery convergents, the bracket a3 in (1.202, 1.203), and that zeta(3) brackets the observed value.
 - **Role.** Numerical-constant leaf (E/R/R, machine-verified bracket). Self-contained (QArith).
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa
 - **E/R/R.** _Elements:_ частичные суммы zeta(3); обратные кубы. _Roles:_ константа Апери = role-limit процесса частичных сумм. _Rules:_ apery_3_above_1202; apery_3_below_1203; apery_3_brackets_observed. _P4:_ частичные суммы конечны над Q (Element); zeta(3) — role-limit с машинно-проверенной рациональной скобкой [1.202,1.203].
 - **Classical counterpart.** zeta(3) = Apery's constant ~1.202 and its rational convergents are classical; NEW only as a machine-verified rational bracket placing zeta(3) in [1.202, 1.203] over Q.
 - **Tags.** foundation, apery, zeta3, numerical, methods
@@ -193,8 +193,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `inv_cube/zeta3_partial/zeta3_s1/_s2/_s3/_s4/_s5/_s5_above_1185/_s5_below_1186/_s5_below_6_5/_s3_below_s4` | Definition/Theorem | частичные суммы и оценки |
-| `apery_1/_2/_3/_2_value/_3_value/_2_above_1197/_2_below_1198/_3_above_1202/_3_below_1203` | Theorem | ★ скобка a3 ∈ (1.202,1.203) |
+| `inv_cube/zeta3_partial/zeta3_s1/_s2/_s3/_s4/_s5/_s5_above_1185/_s5_below_1186/_s5_below_6_5/_s3_below_s4` | Definition/Fixpoint/Theorem | частичные суммы и оценки |
+| `apery_1/_2/_3/_2_value/_3_value/_2_above_1197/_2_below_1198/_3_above_1202/_3_below_1203` | Definition/Theorem | ★ скобка a3 ∈ (1.202,1.203) |
 | `standard_s3_below_apery_3/_below_12/apery_3_brackets_observed/apery_constant_err` | Theorem | ★ zeta(3) скобит наблюдаемое |
 
 **Key lemmas (deep):**
@@ -213,7 +213,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Shell capacities 2,8,18,32 and the 2n^2 capacity law, actual atomic periods carrying Aufbau doubling, an application-kind classifier, and the honest finding that not all applications are genuine.
 - **Role.** Honesty/meta leaf auditing the application claims. Periodic-table 2n^2 is OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: Arith, Lia, List
 - **E/R/R.** _Elements:_ ёмкости оболочек (2,8,18,32); виды приложений. _Roles:_ аудит = роль-классификатор подлинности приложений. _Rules:_ capacities_are_2n2; is_genuine; not_all_genuine. _P4:_ конечный аудит над Q (Element); ЧЕСТНО: не все приложения подлинны; 2n² OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — an internal HONESTY audit classifying which applications are genuine derivations vs not, plus the 2,8,18,32 shell capacities (2n^2, which is OVER-BRANDED).
 - **Tags.** foundation, honesty, audit, over-branded, methods
@@ -222,8 +222,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `shell_capacity/capacities_2_8_18_32/capacity_law/capacities_are_2n2/actual_periods/periods_carry_aufbau_doubling` | Definition/Theorem | ёмкости 2,8,18,32 = 2n² |
-| `AppKind/App/app_kind/all_apps/is_genuine/n_genuine/kinds_classified/not_all_genuine/applications_audit` | Definition/Theorem | ★ ЧЕСТНО: не все приложения подлинны |
+| `shell_capacity/capacities_2_8_18_32/capacity_law/capacities_are_2n2/actual_periods/periods_carry_aufbau_doubling` | Definition/Lemma | ёмкости 2,8,18,32 = 2n² |
+| `AppKind/App/app_kind/all_apps/is_genuine/n_genuine/kinds_classified/not_all_genuine/applications_audit` | Inductive/Definition/Lemma/Theorem | ★ ЧЕСТНО: не все приложения подлинны |
 
 **Key lemmas (deep):**
 
@@ -241,19 +241,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A time step, the initial moment with nothing before it, time going forward, no cycles, entropy increasing (second law, monotone), a time process with an arrow, pred cannot undo succ, no negative time, and thermodynamic = cosmological arrow.
 - **Role.** Distinction-spine leaf (arrow of time). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Qabs, Lia, Lqa, List; ToS: foundation.Distinction; ToS: foundation.AsymmetricDistinction; ToS: foundation.VacuumNecessity; ToS: foundation.DistinctionGrowth
 - **E/R/R.** _Elements:_ временной шаг; начальный момент; энтропия. _Roles:_ стрела времени = роль из асимметрии различения; succ необратим pred. _Rules:_ distinction_creates_arrow; second_law; arrows_agree. _P4:_ конечные временные шаги (Element); стрела времени = асимметрия succ/pred, не дополнительный постулат.
 - **Classical counterpart.** The thermodynamic/cosmological arrow of time from monotone entropy and irreversibility is standard; NEW is the framing that the arrow arises from the asymmetry of distinction itself (pred cannot undo succ), with thermo and cosmo arrows agreeing.
 - **Tags.** foundation, arrow-of-time, distinction, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 216-а, 220-а): слова приведены к формулам на 48 строках. Что держат формулы: time_step := nat, initial_moment := 0; no_before_initial, time_goes_forward, no_time_cycles, no_negative_time — свойства натурального ряда, верные для индекса любого процесса, постоянного тоже. entropy t := t: entropy_increases — t < S t; second_law — t1 ≤ t2 → t1 ≤ t2 (second_law_is_the_order_of_steps); thermodynamic_arrow повторяет entropy_increases под вторым именем. has_arrow P — «значения на двух соседних шагах различны»; направление не читается: процесс и он же с обратным знаком проходят проверку вместе (has_arrow_does_not_read_the_direction). distinction_creates_arrow отбрасывает посылку (intros _); заключение — vacuum_has_arrow (cc_process 0 и cc_process 1 различны, вписанная формула VacuumNecessity.v); посылка «различение дано» верна и для постоянного процесса, а стрелы у него нет (a_distinction_does_not_give_an_arrow_of_a_constant_process; посылка записана как inhabited Distinction) — какой процесс дан, данные. arrows_agree — два вычисления (0 < 1 и cc_process 1 < cc_process 0), одно растёт, другое убывает, формулы их не связывают. AsymmetricDistinction.v подключён и ни в одно доказательство не входит. С содержанием счёт различений стоит на деревьях: вдоль истории, растущей различениями, число частей не убывает (parts_never_decrease_along_a_history_of_distinctions; в новом разделе подключён foundation/DistinctionGrowth.v), шаг добавляет ровно одну часть и назад не идёт. Что время есть последовательность различений и что стрела читается с асимметрии различения — чтение комментариев; в формулах файла направление — порядок nat. Слова «dissolves», «cannot be reversed without destroying both sides» заменены. Счётчик arrow_theorem_count 16 → 20. Qed 16 → 20, все 20 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора.
 
-**Lemmas (3):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
 | `time_step/initial_moment/no_before_initial/time_goes_forward/no_time_cycles` | Definition/Theorem | временной шаг, нет начала до начала |
-| `entropy/_initial/entropy_increases/second_law/entropy_monotone/time_process/has_arrow/vacuum_has_arrow/constant_no_arrow` | Theorem | ★ энтропия растёт, второй закон |
-| `distinction_creates_arrow/pred_cannot_undo_succ_at_zero/no_negative_time/thermodynamic_arrow/cosmological_arrow/arrows_agree/arrow_from_distinction_summary/arrow_theorem_count` | Theorem | ★ различение создаёт стрелу; стрелы согласованы |
+| `entropy/_initial/entropy_increases/second_law/entropy_monotone/time_process/has_arrow/vacuum_has_arrow/constant_no_arrow` | Definition/Theorem | ★ энтропия растёт, второй закон |
+| `distinction_creates_arrow/pred_cannot_undo_succ_at_zero/no_negative_time/thermodynamic_arrow/cosmological_arrow/arrows_agree/arrow_from_distinction_summary/arrow_theorem_count` | Theorem/Definition | ★ различение создаёт стрелу; стрелы согласованы |
+| `second_law_is_the_order_of_steps` | Theorem |  |
+| `has_arrow_does_not_read_the_direction` | Theorem |  |
+| `a_distinction_does_not_give_an_arrow_of_a_constant_process` | Theorem |  |
+| `parts_never_decrease_along_a_history_of_distinctions` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -271,7 +275,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A generation count with monotone arrow, a trajectory where direction is not the sign, generations up but entropy down, a peak start giving no increase, an arrow-aspect/grounding split, and the honest split of what is grounded.
 - **Role.** Honesty/descent leaf for the arrow of time (separates grounded from posited). Uses local section hypothesis (discharged), axioms=0. Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Arith, Lia, List
 - **E/R/R.** _Elements:_ счётчик поколений; траектория; пик. _Roles:_ обоснование = роль; аспект стрелы vs обоснование = разделение. _Rules:_ direction_not_sign; peak_start_no_increase; aspect_grounding/the_split. _P4:_ конечный счётчик (Element); ЧЕСТНО разделяет обоснованное (направление энтропии) и постулированное (знак).
 - **Classical counterpart.** No direct counterpart — an internal 'descent' file separating what is grounded (entropy direction) from what is not (the sign convention), honest about the gap.
 - **Tags.** foundation, honesty, arrow, descent, exposition
@@ -280,8 +284,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `gen_count/gen_arrow_monotone/W_traj/direction_not_sign/gen_up_but_entropy_down/peak/low_start_has_room/peak_start_no_increase` | Definition/Theorem | траектория, направление≠знак |
-| `ArrowAspect/Grounding/aspect_grounding/the_split/arrow_grounding_descent` | Definition/Theorem | ★ разделение обоснованного и постулированного |
+| `gen_count/gen_arrow_monotone/W_traj/direction_not_sign/gen_up_but_entropy_down/peak/low_start_has_room/peak_start_no_increase` | Definition/Lemma | траектория, направление≠знак |
+| `ArrowAspect/Grounding/aspect_grounding/the_split/arrow_grounding_descent` | Inductive/Definition/Lemma/Theorem | ★ разделение обоснованного и постулированного |
 
 **Key lemmas (deep):**
 
@@ -299,19 +303,21 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** The negative depends on the positive, the positive is given, negation presupposes affirmation, swap (involution) changes positive/reverses direction, the marked > unmarked order, one precedes zero, positive has content / negative vacuous, before/after exclusive and exhaustive, and asymmetry inherent.
 - **Role.** Distinction-spine root (the asymmetry of L2). Foundational framing. Self-contained.
 - **Counts.** Qed 18 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Qabs, Lia, List; ToS: foundation.Distinction
 - **E/R/R.** _Elements:_ положительная/отрицательная стороны различения; метка. _Roles:_ асимметрия = роль (positive дан, negative зависим); swap как инволюция-разворот. _Rules:_ negation_presupposes_affirmation; marked_greater_than_unmarked; asymmetry_inherent. _P4:_ конечное различение (Element); асимметрия ВСТРОЕНА — отрицание presupposes утверждение, не симметричная пара.
 - **Classical counterpart.** Spencer-Brown's 'Laws of Form' (a distinction has a marked/unmarked asymmetry) and that negation presupposes affirmation are philosophical; NEW is the formal Q/Coq statement that the distinction is inherently asymmetric (swap is an involution that reverses direction).
 - **Tags.** foundation, distinction, asymmetry, L2-root, new-framing
 - **Notes.** 07.12.2026 (аудит foundation, шаг 11, слово автора «А - делай»: 128-а): «стороны неравноправны» получило формулу — way_back_is_excluded_middle : (forall P, P <-> ~ ~ P) <-> (forall P, P \/ ~ P), без аксиом: в канонической паре (P, ~P) отрицательная сторона есть отрицание положительной по определению, а обратный путь сразу для всех P равносилен исключённому третьему. Три пустые леммы получили содержательные формулы под прежними именами: negation_presupposes_affirmation (путь туда свободен, обратно открыт там, где A решено), direction_stable (направление сохраняется двойной перестановкой и меняется одиночной), asymmetry_inherent (swap_distinction D <> D для всякого D). Лемма positive_has_content снята (формула верна для любого высказывания и стороны не сравнивает). Чтения автора («1 прежде 0», стрела, источник двоичности) оставлены и названы чтениями; mark и unmark — константы 1 и 0, порядок записан парой, before и after — другие имена сторон. Прежние 218 строк остались на своих номерах; раздел с теоремой и итоговая заметка — в конце файла. Цена по компилятору: classic — только под asymmetric_distinction_summary (через distinction_of). Счётчик 25 -> 18.
 
-**Lemmas (3):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
-| `negative_depends_on_positive/positive_is_given/negation_presupposes_affirmation/swap_distinction/swap_changes_positive/swap_involution_positive/_negative/distinction_asymmetric` | Theorem | ★ отрицание presupposes утверждение; swap инволютивен |
+| `negative_depends_on_positive/positive_is_given/negation_presupposes_affirmation/swap_distinction/swap_changes_positive/swap_involution_positive/_negative/distinction_asymmetric` | Theorem/Definition | ★ отрицание presupposes утверждение; swap инволютивен |
+| `swap_changes_positive_of_any` | Theorem |  |
 | `mark/unmark/marked_greater_than_unmarked/distinction_order/one_precedes_zero_in_distinction/positive_has_content/negative_vacuous_when_positive` | Definition/Theorem | ★ метка > не-метка; порядок различения |
-| `distinction_direction/direction_stable/direction_reversed_by_swap/before/after/before_after_exclusive/_exhaustive/asymmetry_inherent/asymmetric_distinction_summary/_theorem_count` | Theorem | направление, before/after исчерпывают |
+| `distinction_direction/direction_stable/direction_reversed_by_swap/before/after/before_after_exclusive/_exhaustive/asymmetry_inherent/asymmetric_distinction_summary/_theorem_count` | Definition/Theorem | направление, before/after исчерпывают |
+| `way_back_is_excluded_middle` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -329,19 +335,21 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A pi approximation, beta_0 (and SU(3)), the AF condition for SU(3)/SU(2)/SU(N) with 3 generations, monotonicity in N_c, the SU(3)/SU(2) bounds (fail at 9/6 generations), max generations, three is the minimum non-binary, and N_strong=3.
 - **Role.** SM-physics leaf (asymptotic freedom). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Lqa
 - **E/R/R.** _Elements:_ beta_0; число цветов N_c; число поколений. _Roles:_ асимптотическая свобода = роль (знак beta); граница поколений. _Rules:_ af_su3_3gen; af_su3_fails_9; N_strong_is_3. _P4:_ конечные оценки beta над Q (Element); граница max-поколений из знака beta; SM-framing OVER-BRANDED.
 - **Classical counterpart.** The one-loop beta-function sign (asymptotic freedom for SU(N) with few generations, the 11N/3 - 2nf/3 bound) is standard QCD; NEW only as a rational instance bounding the max generations and identifying N_strong=3.
 - **Tags.** foundation, asymptotic-freedom, qcd, over-branded, methods
 - **Notes.** 08.12.2026 (аудит foundation, шаг 35, слово автора «Все А - делай»: 198-а): слова приведены к формулам на 10 строках. Что держат формулы: af_condition N_c n_gen — неравенство 4 * n_gen < 11 * N_c; при заданном N_c оно ограничивает число поколений сверху (8 при N_c = 3, 5 при N_c = 2), при трёх поколениях — N_c снизу. Число цветов условие не выделяет: при трёх поколениях оно выполнено для 2, 4, 5 и всякого N_c >= 2; N_strong_is_3 — имя, формула держит три факта о числе 3. three_is_min_nonbinary — факт о натуральных числах (3 — наименьшее число, большее 2); порог «больше двух» и выбор наименьшего — посылки, названными посылками они стоят в GaugePositReduction.v (no_repeat_binary, L4_minimal_level1, min_level1_is_3). Вложенное различение, конфайнмент и L4 ни в одну формулу файла не входят. Новый раздел (два утверждения, без аксиом): beta_0_pos_iff_af (при двух сортах кварков на поколение beta_0 положителен тогда и только тогда, когда условие выполнено — для всех N_c и n_gen; прежде связь была проверена в одной точке) и af_three_gen_iff (при трёх поколениях условие выполнено тогда и только тогда, когда N_c >= 2). В конце файла — итоговая заметка. Счёт: 19 Qed (было 17), все без аксиом.
 
-**Lemmas (3):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
-| `pi_approx/beta_0/beta_0_su3/af_condition/af_su3_3gen/af_su2_3gen/af_any_N_3gen/af_monotone_Nc` | Definition/Theorem | условие АС, монотонность по N_c |
-| `af_su3_bound/af_su3_fails_9/af_su2_bound/af_su2_fails_6/max_gen_su3/max_gen_su2/three_is_min_nonbinary/N_strong_is_3` | Theorem | ★ граница поколений, N_strong=3 |
-| `af_su4_3gen/af_su5_3gen/af_all_above_3/af_summary/af_theorem_count` | Theorem | АС для SU(4/5) |
+| `pi_approx/beta_0/beta_0_su3/af_condition/af_su3_3gen/af_su2_3gen/af_any_N_3gen/af_monotone_Nc` | Definition/Lemma | условие АС, монотонность по N_c |
+| `af_su3_bound/af_su3_fails_9/af_su2_bound/af_su2_fails_6/max_gen_su3/max_gen_su2/three_is_min_nonbinary/N_strong_is_3` | Lemma/Theorem | ★ граница поколений, N_strong=3 |
+| `af_su4_3gen/af_su5_3gen/af_all_above_3/af_summary/af_theorem_count` | Lemma/Theorem/Definition | АС для SU(4/5) |
+| `beta_0_pos_iff_af` | Theorem |  |
+| `af_three_gen_iff` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -359,18 +367,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Interval cardinality, geometry from order, geometry tracks order, a metric (symmetric, depending on roles), and relational not fixed-background.
 - **Role.** Foundational leaf (relational geometry, vein-C-flavoured). Self-contained.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa, Arith, Lia, List; ToS: foundation.CausalOrderGeometry
 - **E/R/R.** _Elements:_ интервалы; порядок; метрика. _Roles:_ геометрия = роль из порядка/отношений, не из фиксированного фона. _Rules:_ geometry_from_order; metric_depends_on_roles; relational_not_fixed_background. _P4:_ конечные интервалы (Element); геометрия реляционна (из ролей), фон не постулируется.
 - **Classical counterpart.** Background independence (geometry from relations/order, not a fixed background) is a GR/quantum-gravity principle; NEW only as a small Q instance where the metric depends on roles and geometry tracks order.
 - **Tags.** foundation, background-independence, relational, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 43, слово автора «Все А - делай»: 232-а): слова приведены к формулам на 23 строках. Что держат формулы: interval_card lo hi := hi - lo - 1 — вычитание двух чисел, geometry_from_order и geometry_tracks_order — два его значения (3, и 3 <> 1); metric — скалярное произведение на Q^3 с заданными коэффициентами 1, 1, 1: симметрично, два значения различны, не постоянная функция. Добавлено четыре утверждения: interval_card_is_the_count_of_points_strictly_between (вычитание равно числу положений строго между двумя данными), the_two_interval_cards_coincide (мост: это счёт файла CausalOrderGeometry.v; файл подключён без Import, только для этого утверждения), a_shift_of_both_positions_leaves_the_count (сдвиг обоих положений счёта не меняет), every_nonzero_fixed_form_is_not_a_constant (всякая форма с заданными заранее коэффициентами, не всеми нулевыми, тоже не постоянная функция: relational_not_fixed_background не отличает скалярное произведение от формы, заданной заранее). Счёт и скалярное произведение формулой не связаны: стоят рядом. Тезис «метрика (Правило) строится из Ролей и не задана до них (L5, P4)» назван чтением; Роли, Правила, L5 и P4 в формулы файла не входят. Файл над nat и Q; слов «геометрия из порядка» формулой держит только счёт между двумя положениями. Имена прежних утверждений не менялись.
 
-**Lemmas (2):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `interval_card/geometry_from_order/geometry_tracks_order` | Definition/Theorem | геометрия из порядка |
-| `metric/metric_symmetric/metric_depends_on_roles/relational_not_fixed_background/background_independence` | Theorem | ★ метрика из ролей, фон-независимость |
+| `interval_card/geometry_from_order/geometry_tracks_order` | Definition/Lemma | геометрия из порядка |
+| `metric/metric_symmetric/metric_depends_on_roles/relational_not_fixed_background/background_independence` | Definition/Lemma/Theorem | ★ метрика из ролей, фон-независимость |
+| `interval_card_is_the_count_of_points_strictly_between` | Theorem |  |
+| `the_two_interval_cards_coincide` | Theorem |  |
+| `a_shift_of_both_positions_leaves_the_count` | Theorem |  |
+| `fixed_form` | Definition |  |
+| `every_nonzero_fixed_form_is_not_a_constant` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -388,7 +401,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An open box and boundary-kind classifier, the Jarlskog value and sphaleron as role-limits, departure as a different arena, counting role-limits, two finitization walls, a box-status with all-element-derived vs Jarlskog/sphaleron element-derived.
 - **Role.** Baryogenesis-boundary leaf (honest element/role-limit audit, vein-A-flavoured). Self-contained.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Arith, Lia, ZArith, QArith, Lqa; ToS: foundation.EtaFromLattice; ToS: foundation.SphaleronWinding
 - **E/R/R.** _Elements:_ величины бариогенезиса (Jarlskog, сфалерон); статусы. _Roles:_ граница = роль-классификатор (element-derived vs role-limit). _Rules:_ jvalue_role_limit; two_finitization_walls; all_element_derived. _P4:_ конечная классификация (Element); ДВЕ стены финитизации — что выводимо как Element vs остаётся role-limit (честный аудит).
 - **Classical counterpart.** Baryogenesis quantities (Jarlskog, sphaleron rate) are standard; NEW is the ToS framing that classifies which are element-derived vs role-limit ('two finitization walls'), an honest boundary audit.
 - **Tags.** foundation, baryogenesis, finitization-boundary, vein-A, new-framing
@@ -397,8 +410,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `OpenBox/BoundaryKind/boundary_kind/jvalue_role_limit/sphaleron_role_limit/departure_different_arena/is_role_limit/n_role_limits/two_finitization_walls` | Definition/Theorem | ★ две стены финитизации |
-| `BoxStatus/box_status/all_element_derived/jvalue_element_derived/sphaleron_element_derived/baryogenesis_boundary` | Definition/Theorem | статусы element-derived |
+| `OpenBox/BoundaryKind/boundary_kind/jvalue_role_limit/sphaleron_role_limit/departure_different_arena/is_role_limit/n_role_limits/two_finitization_walls` | Inductive/Definition/Lemma | ★ две стены финитизации |
+| `BoxStatus/box_status/all_element_derived/jvalue_element_derived/sphaleron_element_derived/baryogenesis_boundary` | Record/Definition/Lemma/Theorem | статусы element-derived |
 
 **Key lemmas (deep):**
 
@@ -416,7 +429,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A bottom type and convergence relation, bottoms/angle/exp/finite converge, all bottoms converge, a perfect-square criterion, non-termination derived, and bottom-3 is a framework law.
 - **Role.** Baryogenesis-boundary leaf (convergence + square criterion, vein-A). Self-contained.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa, Arith, Lia, List; ToS: foundation.SphaleronRateDescent; ToS: foundation.PositFloor
 - **E/R/R.** _Elements:_ дны (bottoms) бариогенезиса; критерий квадрата. _Roles:_ сходимость дна = роль; квадратный критерий как роль-решатель. _Rules:_ all_bottoms_converge; bottom1_square_criterion; bottom2_nontermination_derived. _P4:_ конечные дны (Element); сходимость + перфект-квадрат критерий (вена A).
 - **Classical counterpart.** No direct counterpart — a ToS audit showing baryogenesis 'bottoms' converge, with a perfect-square criterion and non-termination derived (vein-A-flavoured boundary).
 - **Tags.** foundation, baryogenesis, square-criterion, vein-A, new-framing
@@ -425,8 +438,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Bottom/ConvergesTo/bottom_converges/angle_converges/exp_converges/finite_converges/all_bottoms_converge` | Definition/Theorem | ★ все дны сходятся |
-| `is_square/bottom1_square_criterion/bottom2_nontermination_derived/bottom3_is_framework_law/boundary_convergence` | Definition/Theorem | ★ квадратный критерий, нетерминация выведена |
+| `Bottom/ConvergesTo/bottom_converges/angle_converges/exp_converges/finite_converges/all_bottoms_converge` | Inductive/Definition/Lemma | ★ все дны сходятся |
+| `is_square/bottom1_square_criterion/bottom2_nontermination_derived/bottom3_is_framework_law/boundary_convergence` | Definition/Lemma/Theorem | ★ квадратный критерий, нетерминация выведена |
 
 **Key lemmas (deep):**
 
@@ -444,7 +457,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** CP/B-violation/non-equilibrium factors (all positive), eta transport positive, refining the Jarlskog estimate, eta at 0/1, decreasing, and needing non-equilibrium.
 - **Role.** Baryogenesis leaf (transport/Sakharov product). Self-contained (QArith).
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: foundation.EtaFromLattice; ToS: foundation.SakharovERR; ToS: foundation.SphaleronWinding
 - **E/R/R.** _Elements:_ факторы CP/B-наруш/неравновесия; eta. _Roles:_ перенос = роль-произведение трёх факторов Сахарова. _Rules:_ eta_transport_pos; eta_transport_refines_jarlskog; eta_transport_needs_noneq. _P4:_ конечные факторы над Q (Element); eta как произведение трёх условий Сахарова.
 - **Classical counterpart.** Baryogenesis as a product of CP, B-violation and out-of-equilibrium factors (Sakharov), refining the Jarlskog estimate, is standard; here a rational instance.
 - **Tags.** foundation, baryogenesis, sakharov, methods
@@ -453,8 +466,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `cp_factor/bviol_factor/noneq_factor/eta_transport/cp_factor_pos/bviol_factor_pos/noneq_factor_pos/bviol_face_active` | Definition/Theorem | три фактора Сахарова, положительны |
-| `eta_transport_pos/_refines_jarlskog/_at_0/_at_1/_decreasing/_needs_noneq/baryogenesis_transport` | Theorem | ★ eta>0, нужно неравновесие |
+| `cp_factor/bviol_factor/noneq_factor/eta_transport/cp_factor_pos/bviol_factor_pos/noneq_factor_pos/bviol_face_active` | Definition/Lemma | три фактора Сахарова, положительны |
+| `eta_transport_pos/_refines_jarlskog/_at_0/_at_1/_decreasing/_needs_noneq/baryogenesis_transport` | Lemma/Theorem | ★ eta>0, нужно неравновесие |
 
 **Key lemmas (deep):**
 
@@ -472,7 +485,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A Jarlskog estimate (3-gen positive, 2-gen vanishing, dilution), a coupling kappa, an eta estimate (positive, small), and a five-step chain: distinction asymmetric -> balance impossible -> CP needs 3 gen -> Jarlskog nonzero -> eta positive (Sakharov from distinction).
 - **Role.** Baryogenesis leaf (the foundation->baryon chain). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 14 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, Lqa; ToS: foundation.Distinction; ToS: foundation.AsymmetricDistinction; ToS: foundation.MatterAsymmetry; ToS: foundation.GenerationsFromL4
 - **E/R/R.** _Elements:_ Jarlskog; eta; шаги цепочки. _Roles:_ цепочка = роль (различение → асимметрия барионов); 3 поколения нужны для CP. _Rules:_ step3_cp_requires_3gen; step4_jarlskog_nonzero; sakharov_from_distinction. _P4:_ конечные оценки над Q (Element); цепочка различение→барион OVER-BRANDED (Jarlskog≠0 для 3 поколений — реальный факт, вывод из онтологии — нет).
 - **Classical counterpart.** The Jarlskog invariant, its vanishing for <3 generations, and the Sakharov chain to a baryon asymmetry are standard; NEW only as a rational chain from 'distinction asymmetry' to a positive eta (the 'from distinction' framing is OVER-BRANDED).
 - **Tags.** foundation, baryogenesis, jarlskog, over-branded, methods
@@ -481,8 +494,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `jarlskog_estimate/_3gen/_positive/_2gen/_dilution/kappa_coupling/eta_estimate/_value/_positive/_small` | Definition/Theorem | Jarlskog (3gen>0, 2gen=0), eta |
-| `step1_distinction_asymmetric/step2_balance_impossible/step3_cp_requires_3gen/step4_jarlskog_nonzero/step5_eta_positive/sakharov_from_distinction/baryon_asymmetry_summary/baryon_theorem_count` | Theorem | ★ пятишаговая цепочка различение→барион |
+| `jarlskog_estimate/_3gen/_positive/_2gen/_dilution/kappa_coupling/eta_estimate/_value/_positive/_small` | Definition/Lemma/Theorem | Jarlskog (3gen>0, 2gen=0), eta |
+| `step1_distinction_asymmetric/step2_balance_impossible/step3_cp_requires_3gen/step4_jarlskog_nonzero/step5_eta_positive/sakharov_from_distinction/baryon_asymmetry_summary/baryon_theorem_count` | Theorem/Definition | ★ пятишаговая цепочка различение→барион |
 
 **Key lemmas (deep):**
 
@@ -500,7 +513,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Curvature components (can be nonzero), a second boundary, boundary-of-boundary = 0, and the Bianchi identity as a theorem.
 - **Role.** Gravity/geometry leaf (Bianchi from dd=0). Self-contained.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa
 - **E/R/R.** _Elements:_ компоненты кривизны; граница. _Roles:_ тождество Бианки = роль-следствие ∂∂=0. _Rules:_ boundary_of_boundary=0; bianchi_identity; bianchi_is_a_theorem. _P4:_ конечные компоненты (Element); Бианки как ТЕОРЕМА из ∂∂=0, не постулат.
 - **Classical counterpart.** The Bianchi identity as a consequence of 'boundary of a boundary is zero' (dd=0) is standard differential geometry (Misner-Thorne-Wheeler); NEW only as a small Q instance making it a theorem.
 - **Tags.** foundation, bianchi, geometry, methods
@@ -509,8 +522,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `curv_F0/F1/F2/F3/curvature_can_be_nonzero/boundary2/boundary_of_boundary` | Definition/Theorem | кривизна, ∂∂ |
-| `bianchi/bianchi_identity/bianchi_is_a_theorem` | Theorem | ★ Бианки как теорема из ∂∂=0 |
+| `curv_F0/F1/F2/F3/curvature_can_be_nonzero/boundary2/boundary_of_boundary` | Definition/Lemma | кривизна, ∂∂ |
+| `bianchi/bianchi_identity/bianchi_is_a_theorem` | Definition/Lemma/Theorem | ★ Бианки как теорема из ∂∂=0 |
 
 **Key lemmas (deep):**
 
@@ -528,19 +541,22 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A two-sided distinction (L2 exclusive, L3 exhaustive), exactly two sides, powers of two (monotone, positive, strict), microstates, more distinctions = more states, and a new distinction doubles the count.
 - **Role.** Distinction-spine leaf (binarity -> 2^n). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, Bool, Lqa
 - **E/R/R.** _Elements:_ две стороны различения; микросостояния. _Roles:_ бинарность = роль (L2 исключающая, L3 исчерпывающая); удвоение состояний. _Rules:_ exactly_two_sides; new_dist_doubles; microstates=2^n. _P4:_ конечное число различений (Element); каждое новое различение УДВАИВАЕТ микросостояния (2^n).
 - **Classical counterpart.** That a binary distinction yields 2^n microstates (information/entropy = bit count) is elementary; NEW only as the ToS statement that each new distinction doubles the state count (L2 exclusive, L3 exhaustive).
 - **Tags.** foundation, binarity, distinction, new-framing
 - **Notes.** 08.12.2026 (аудит foundation, шаг 28, слово автора «Все А - делай»: 165-а): слова файла приведены к формулам; 7 строк изменены на месте, прежние 82 строки на своих номерах, имена и формулы прежних лемм не менялись (на них ссылаются том и пять файлов-импортёров). Что держат формулы: тип Side объявлен с двумя конструкторами, L2_exclusive и L3_exhaustive читают это объявление — двоичность в файле вложена объявлением типа; exactly_two_sides повторяет L3_exhaustive. microstates n по определению есть two_pow n; new_dist_doubles и pow_double — определяющее равенство функции; состояния в файле не перечисляются. Настоящий счёт записей из K сторон (ровно two_pow K при любом перечислении; ещё одна сторона удваивает) стоит в BitStringCount.v; связь стороны с завершённым актом различения — exactly_one_side_holds в DistinctionSideRole.v. Новое (3 леммы без аксиом): соседние значения различаются строго (pow_strict_step), строгая монотонность (pow_strict_mono), значение определяет число сторон (pow_injective); прежняя pow_strict_monotone сравнивает K с K+2. В прозе, без формулы в файле: Ландауэр, энтропия, закон L5. Цена: все 20 утверждений замкнуты. [15.12.2026, решение автора 307-а: оценка 2 (new-framing) → 1 (exposition). Основание: формулы держат тип из двух значений и арифметику степеней двойки; счёт двоичных записей — в BitStringCount.v, «ровно одна сторона держится» — в DistinctionSideRole.v.]
 
-**Lemmas (3):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `Side/L2_exclusive/L3_exhaustive/exactly_two_sides` | Definition/Theorem | ★ ровно две стороны (L2/L3) |
-| `two_pow/pow_0/_1/_2/_3/_4/_5/_6/_10/pow_monotone/_positive/_double/_strict_monotone` | Definition/Theorem | степени двойки |
-| `microstates/more_dist_more_states/new_dist_doubles` | Theorem | ★ новое различение удваивает состояния |
+| `Side/L2_exclusive/L3_exhaustive/exactly_two_sides` | Inductive/Lemma | ★ ровно две стороны (L2/L3) |
+| `two_pow/pow_0/_1/_2/_3/_4/_5/_6/_10/pow_monotone/_positive/_double/_strict_monotone` | Fixpoint/Lemma | степени двойки |
+| `pow_strict_step` | Lemma |  |
+| `pow_strict_mono` | Lemma |  |
+| `pow_injective` | Lemma |  |
+| `microstates/more_dist_more_states/new_dist_doubles` | Definition/Lemma | ★ новое различение удваивает состояния |
 
 **Key lemmas (deep):**
 
@@ -558,7 +574,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Powers of two, the binarity-relativity synthesis, exact binarity, each bit doubles, entropy is count, the cone is causal, simultaneity relative, and the interval invariant.
 - **Role.** Synthesis leaf joining binarity and causal structure. Self-contained (QArith).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, Bool, Lqa
 - **E/R/R.** _Elements:_ степени двойки; причинный конус; интервал. _Roles:_ узел-синтез: бинарность ↔ относительность. _Rules:_ entropy_is_count; simultaneity_relative; interval_invariant. _P4:_ конечные состояния (Element); связывает бинарность и причинную структуру.
 - **Classical counterpart.** Entropy = bit count, relative simultaneity and interval invariance are standard; here a small synthesis tying binarity to a causal/relativistic cone over Q.
 - **Tags.** foundation, binarity, synthesis, exposition
@@ -567,8 +583,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `tpow/binarity_relativity_synthesis/binarity_exact/each_bit_doubles/entropy_is_count` | Definition/Theorem | энтропия=счёт, удвоение |
-| `cone_is_causal/simultaneity_relative/interval_invariant/tpow_monotone/_positive` | Theorem | ★ конус причинен, интервал инвариантен |
+| `tpow/binarity_relativity_synthesis/binarity_exact/each_bit_doubles/entropy_is_count` | Fixpoint/Theorem/Lemma | энтропия=счёт, удвоение |
+| `cone_is_causal/simultaneity_relative/interval_invariant/tpow_monotone/_positive` | Lemma | ★ конус причинен, интервал инвариантен |
 
 **Key lemmas (deep):**
 
@@ -586,7 +602,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Side binarity (a side is binary), all sides complete with length, a Bit and BitString type, length, adding a bit increments length, a one-bit string, positive bit count, and nonempty bit-string induction.
 - **Role.** Distinction-spine infrastructure (bit strings). Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Bool, Lia; ToS: foundation.Binarity
 - **E/R/R.** _Elements:_ биты; битовые строки; стороны. _Roles:_ сторона = бинарная роль; строка как последовательность различений. _Rules:_ side_is_binary; add_bit_increments_length; nonempty_bitstring_ind. _P4:_ конечные битовые строки (Element); сторона различения бинарна.
 - **Classical counterpart.** Bit strings and their lengths are elementary; here only the ToS framing that a side is binary and bit strings build up by adding bits.
 - **Tags.** foundation, bit-string, infrastructure
@@ -596,8 +612,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `side_binarity/side_is_binary/all_sides/_complete/_length` | Definition/Theorem | сторона бинарна |
-| `Bit/BitString/bit_length/add_bit/add_bit_increments_length/one_bit/_length/positive_bit_count/nonempty_positive_count/nonempty_bitstring_ind` | Definition/Theorem | битовые строки, индукция |
+| `side_binarity/side_is_binary/all_sides/_complete/_length` | Definition/Lemma | сторона бинарна |
+| `Bit/BitString/bit_length/add_bit/add_bit_increments_length/one_bit/_length/positive_bit_count/nonempty_positive_count/nonempty_bitstring_ind` | Definition/Lemma | битовые строки, индукция |
 
 **Key lemmas (deep):**
 
@@ -615,7 +631,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An antisymmetric i-block (squared, determinant), a 2-block M, the Cayley unitary U_block (column norms, orthogonality), the Gamma block (row/col sums, doubly-stochastic), concrete theta-angle instances, a 3-block, and 'connection makes quantum' / real-vs-block Cayley.
 - **Role.** Vein-D-flavoured foundation leaf (Cayley -> unistochastic, the L1 doubly-stochastic root). One of the larger foundation files (Q20). Self-contained (QArith).
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ антисимметричный блок; Cayley-унитарий U; Gamma=\|U\|² (бистохастика). _Roles:_ преобразование Кэли = роль (блок→унитарий); унистохастика как роль-вероятности. _Rules:_ U_block_2_orth; Gamma_block_DS; connection_makes_quantum. _P4:_ конечные блоки над Q (Element); Кэли превращает антисимметричный блок в бистохастическую (квантовую) матрицу — вена D.
 - **Classical counterpart.** The Cayley transform from a skew/antisymmetric block to a unitary, and unistochastic (doubly-stochastic from \|U_ij\|^2) matrices, are classical; NEW is the explicit Q-arithmetic block instance tying an antisymmetric block via Cayley to a doubly-stochastic matrix ('connection makes quantum').
 - **Tags.** foundation, cayley, unistochastic, vein-D, new-framing
@@ -624,9 +640,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `i_block/_antisym/_sq/_det/M_block_2/_antisym/U_block_2/sq_nonneg/denom_pos/_neq_0` | Definition/Theorem | антисимметричный блок, Cayley |
-| `U_block_2_row0_norm/_orth_01/block_mod_sq/Gamma_block_row_sum/_col_sum/_DS` | Theorem | ★ U унитарен, Gamma бистохастична |
-| `U_block_theta2_00/_03/Gamma_block_theta2/_theta2_DS/_theta1/_theta1_DS/M_block_3/_antisym` | Theorem | конкретные theta-инстансы, 3-блок |
+| `i_block/_antisym/_sq/_det/M_block_2/_antisym/U_block_2/sq_nonneg/denom_pos/_neq_0` | Definition/Lemma | антисимметричный блок, Cayley |
+| `U_block_2_row0_norm/_orth_01/block_mod_sq/Gamma_block_row_sum/_col_sum/_DS` | Lemma/Definition | ★ U унитарен, Gamma бистохастична |
+| `U_block_theta2_00/_03/Gamma_block_theta2/_theta2_DS/_theta1/_theta1_DS/M_block_3/_antisym` | Lemma/Definition | конкретные theta-инстансы, 3-блок |
 | `block_cayley_unistochastic/real_vs_block_cayley/connection_makes_quantum` | Theorem | ★ связь делает квантовым (унистохастика) |
 
 **Key lemmas (deep):**
@@ -646,7 +662,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** The right-neutrino hypercharge (SM-neutral), B-L charges for all fermions, B-L color/weak/grav/cubic anomalies, the grav and cubic deficits, nu_R cancels both, and nu_R forced.
 - **Role.** SM-physics leaf (B-L / right neutrino). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: ZArith, Lia
 - **E/R/R.** _Elements:_ B-L заряды; правый нейтрино nu_R. _Roles:_ сокращение B-L аномалий = роль, требующая nu_R. _Rules:_ bl_grav_deficit; bl_cubic_deficit; nuR_cancels_both; nuR_forced. _P4:_ конечная проверка над Q (Element); nu_R вынужден сокращением grav+cubic дефицитов; SM-framing OVER-BRANDED.
 - **Classical counterpart.** That a right-handed neutrino with the right B-L charge cancels the residual gravitational and cubic anomalies (B-L gauge anomaly cancellation) is standard; NEW only as a rational check that nu_R is forced.
 - **Tags.** foundation, b-minus-l, anomaly, over-branded, methods
@@ -655,8 +671,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `YnuR/nuR_sm_neutral/BLq/BLu/BLd/BLl/BLe/BLnu/bl_color/_weak/_grav/_cubic` | Definition/Theorem | B-L заряды, аномалии |
-| `bl_grav_deficit/bl_cubic_deficit/nuR_cancels_both/nuR_forced/b_minus_l_forces_neutrino` | Theorem | ★ nu_R вынужден (сокращает grav+cubic) |
+| `YnuR/nuR_sm_neutral/BLq/BLu/BLd/BLl/BLe/BLnu/bl_color/_weak/_grav/_cubic` | Definition/Lemma | B-L заряды, аномалии |
+| `bl_grav_deficit/bl_cubic_deficit/nuR_cancels_both/nuR_forced/b_minus_l_forces_neutrino` | Lemma/Theorem | ★ nu_R вынужден (сокращает grav+cubic) |
 
 **Key lemmas (deep):**
 
@@ -674,7 +690,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** The square preserved on the unit circle, the 1-norm growing/shrinking, only the square conserved, a Born-aspect/grounding split, and the honest split.
 - **Role.** Honesty/descent leaf for the Born rule (exponent 2). Self-contained (QArith).
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs
 - **E/R/R.** _Elements:_ норма (квадрат vs 1-норма); единичная окружность. _Roles:_ правило Борна = роль; обоснованное (квадрат сохраняется) vs постулированное. _Rules:_ only_square_conserved; one_norm_grows/shrinks; the_split. _P4:_ конечные значения над Q (Element); ЧЕСТНО: квадрат — единственная сохраняемая норма (показатель 2 обоснован).
 - **Classical counterpart.** That the squared modulus (not \|.\|^1 or \|.\|^4) is the unique norm conserved under unitary evolution (Born exponent 2) is standard; here an internal 'descent' separating the grounded part (square conserved) from the posited part.
 - **Tags.** foundation, born-rule, descent, methods
@@ -683,8 +699,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `square_preserved/on_unit_circle/one_norm_grows/one_norm_shrinks/only_square_conserved` | Theorem | ★ только квадрат сохраняется |
-| `BornAspect/Grounding/aspect_grounding/the_split/born_rule_descent` | Definition/Theorem | разделение обоснованного/постулированного |
+| `square_preserved/on_unit_circle/one_norm_grows/one_norm_shrinks/only_square_conserved` | Lemma | ★ только квадрат сохраняется |
+| `BornAspect/Grounding/aspect_grounding/the_split/born_rule_descent` | Inductive/Definition/Lemma/Theorem | разделение обоснованного/постулированного |
 
 **Key lemmas (deep):**
 
@@ -702,7 +718,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An inner product, squared norm, Born probability at level K, basis states, a superposition, overlaps, Born certain/impossible/half, and that Born probabilities sum to one.
 - **Role.** E/R/R leaf (Born rule from a finite process). Self-contained (QArith).
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, Qabs, Lqa, List
 - **E/R/R.** _Elements:_ скалярное произведение; базисные состояния; суперпозиция. _Roles:_ правило Борна = роль (квадраты перекрытий); вероятности как роли. _Rules:_ born_certain; born_impossible; born_sum_to_one. _P4:_ конечный процесс над Q (Element); вероятности Борна суммируются в 1.
 - **Classical counterpart.** The Born rule (probabilities = squared overlaps, summing to one, certain/impossible on basis states) is standard QM; NEW only as a derivation over a finite Q process.
 - **Tags.** foundation, born-rule, process, methods
@@ -711,8 +727,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `inner_K/norm_sq_K/born_prob_K/basis_0/basis_1/superpos/inner_00/_11/_01/_ss/_s0/_s1` | Definition/Theorem | скалярное произведение, базис, перекрытия |
-| `born_certain/born_impossible/born_half/born_half_other/born_sum_to_one/born_rule_derived` | Theorem | ★ Борн: уверенно/невозможно/половина, сумма=1 |
+| `inner_K/norm_sq_K/born_prob_K/basis_0/basis_1/superpos/inner_00/_11/_01/_ss/_s0/_s1` | Fixpoint/Definition/Lemma | скалярное произведение, базис, перекрытия |
+| `born_certain/born_impossible/born_half/born_half_other/born_sum_to_one/born_rule_derived` | Lemma/Theorem | ★ Борн: уверенно/невозможно/половина, сумма=1 |
 
 **Key lemmas (deep):**
 
@@ -730,19 +746,21 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Carbon Z=6, 1s/2s/2p counts (total 6), subshell capacities, full/partial subshells, p orientations and the 2n^2 capacity formula, Hund's rule (triplet over singlet ground), the 6th ionization (beats Li/He), Slater screening, Z_eff for 2p, valence count, and tetravalence.
 - **Role.** E/R/R atomic-structure leaf (carbon). 2n^2 shells OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 31 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa; ToS: foundation.HydrogenThreeFormulas; ToS: foundation.HydrogenStructure; ToS: foundation.HeliumStructure; ToS: foundation.LithiumStructure
 - **E/R/R.** _Elements:_ оболочки 1s/2s/2p; ёмкости; экранирование Слейтера. _Roles:_ правило Хунда = роль (триплет); валентность как роль. _Rules:_ hund_triplet_over_singlet; c_tetravalent; capacity_formula=2n². _P4:_ конечные оценки над Q (Element); углерод в E/R/R-форме; 2n²-ёмкости OVER-BRANDED как «предсказание».
 - **Classical counterpart.** Carbon's electron configuration, shell capacities (2n^2), Hund's rule (triplet ground), Slater screening, tetravalence and the steep 6th ionization are textbook chemistry; NEW only as an exact rational instance (2n^2 shells are OVER-BRANDED).
 - **Tags.** foundation, carbon, atomic, over-branded, methods
 
-**Lemmas (4):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
 | `Z_C/c_1s_count/c_2s_count/c_2p_count/c_total/c_total_is_6/s_subshell_capacity/p_subshell_capacity/d_subshell_capacity/c_*_within_capacity/c_*_is_full/c_2p_is_partial` | Definition/Theorem | конфигурация, ёмкости |
+| `c_n2_total` | Theorem |  |
+| `c_n2_half_full` | Theorem |  |
 | `p_m_orientations/p_capacity_formula/c_2p_free/c_has_4_free_p_slots/spin_state/singlet/triplet/hund_prefers/hund_triplet_over_singlet/hund_triplet_at_max/c_ground_spin/c_ground_is_triplet/c_hund_ground` | Definition/Theorem | ★ правило Хунда (триплет) |
-| `c_5plus_E/_ground/_n2/_n3/_scales_36x/c_sixth_ionization/_value/_beats_li_third/_beats_he_second` | Theorem | 6-я ионизация (масштаб 36×) |
-| `slater_same_shell/c_slater_sigma/_value/c_Z_eff_2p/_value/c_2p_binding_slater/_value/c_first_ionization_slater/_value/slater_overestimates/c_valence_count/c_has_4_valence/c_bond_capacity/c_tetravalent/h_valence/li_valence/c_valence/c_has_most_valence_so_far/carbon_structure_complete` | Theorem | ★ Слейтер, тетравалентность |
+| `c_5plus_E/_ground/_n2/_n3/_scales_36x/c_sixth_ionization/_value/_beats_li_third/_beats_he_second` | Definition/Theorem | 6-я ионизация (масштаб 36×) |
+| `slater_same_shell/c_slater_sigma/_value/c_Z_eff_2p/_value/c_2p_binding_slater/_value/c_first_ionization_slater/_value/slater_overestimates/c_valence_count/c_has_4_valence/c_bond_capacity/c_tetravalent/h_valence/li_valence/c_valence/c_has_most_valence_so_far/carbon_structure_complete` | Definition/Theorem | ★ Слейтер, тетравалентность |
 
 **Key lemmas (deep):**
 
@@ -760,7 +778,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Dyadic/enstrophy nonnegativity, shell and total NS enstrophy, enstrophy monotone (with witness), a cascade-side type, the truncation side vs closure side, disjoint, and a cascade finitization boundary.
 - **Role.** NS/cascade leaf with a finitization boundary (vein-A). Links to navier_stokes. Self-contained (QArith).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, QArith.Qabs, ZArith, Lia, Lqa; ToS: foundation.ScaleHierarchyTransfer; ToS: foundation.ShellCascadeNS
 - **E/R/R.** _Elements:_ энстрофия оболочек; стороны каскада. _Roles:_ граница финитизации = роль (truncation vs closure). _Rules:_ enstrophy_monotone; h1_cascade_disjoint; cascade_finitization_boundary. _P4:_ конечные оболочки энстрофии над Q (Element); граница каскада разделяет усечение и замыкание (вена A).
 - **Classical counterpart.** The turbulent energy cascade and enstrophy monotonicity are standard fluid dynamics; NEW is the ToS framing of a 'finitization boundary' splitting the truncation side from the closure side (vein-A-flavoured).
 - **Tags.** foundation, cascade, finitization-boundary, vein-A, new-framing
@@ -769,8 +787,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `kdyad_nonneg/wdyad_nonneg/q_sq_nonneg/shell_enstrophy_nonneg/total_ns_enstrophy_nonneg/enstrophy_monotone/_witness` | Lemma/Theorem | энстрофия неотрицательна, монотонна |
-| `CascadeSide/truncation_side/closure_side/h1_cascade_disjoint/cascade_finitization_boundary` | Definition/Theorem | ★ граница каскада (усечение vs замыкание) |
+| `kdyad_nonneg/wdyad_nonneg/q_sq_nonneg/shell_enstrophy_nonneg/total_ns_enstrophy_nonneg/enstrophy_monotone/_witness` | Lemma/Theorem/Example | энстрофия неотрицательна, монотонна |
+| `CascadeSide/truncation_side/closure_side/h1_cascade_disjoint/cascade_finitization_boundary` | Inductive/Definition/Lemma/Theorem | ★ граница каскада (усечение vs замыкание) |
 
 **Key lemmas (deep):**
 
@@ -788,7 +806,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Bernoulli numbers B0/B1/B2/B4 with recursions, zeta(-1) and zeta(-3), and the partial sums diverging.
 - **Role.** Numerical leaf (Bernoulli/Casimir, parallels experimental/BernoulliNumbers). Self-contained (QArith).
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia
 - **E/R/R.** _Elements:_ числа Бернулли; zeta(-1),(-3). _Roles:_ регуляризация = роль; Бернулли как источник конечного значения. _Rules:_ zeta_minus_one=−1/12; zeta_minus_three; partial_sums_diverge. _P4:_ Бернулли — точные Q-числа (Element); наивные суммы расходятся (role-limit).
 - **Classical counterpart.** zeta(-1)=-1/12, zeta(-3)=1/120 via Bernoulli numbers and the divergence of the naive sums are classical; here a tiny Q instance.
 - **Tags.** foundation, bernoulli, zeta-negative, exposition
@@ -797,8 +815,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `B0/B1/B2/B4/bernoulli_B2_recursion/_B4_recursion` | Definition/Theorem | числа Бернулли, рекурсии |
-| `zeta_m1/zeta_minus_one/zeta_m3/zeta_minus_three/partial_sums_diverge/casimir_bernoulli` | Theorem | ★ zeta(-1)=−1/12, суммы расходятся |
+| `B0/B1/B2/B4/bernoulli_B2_recursion/_B4_recursion` | Definition/Lemma | числа Бернулли, рекурсии |
+| `zeta_m1/zeta_minus_one/zeta_m3/zeta_minus_three/partial_sums_diverge/casimir_bernoulli` | Definition/Lemma/Theorem | ★ zeta(-1)=−1/12, суммы расходятся |
 
 **Key lemmas (deep):**
 
@@ -816,7 +834,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An event, the future cone (self in cone, nearby future, far not in cone, on boundary), past not future, transitivity, a symmetric site, the cone widening, and spacelike separation.
 - **Role.** Causal-structure leaf (the light cone). Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ события; будущий конус. _Roles:_ причинный конус = роль-структура порядка; пространственноподобность как роль. _Rules:_ self_in_cone; cone_transitive; spacelike_separation. _P4:_ конечные события (Element); причинный конус как порядок, расширяется со стадией.
 - **Classical counterpart.** The causal (future/past light) cone, its transitivity and spacelike separation are standard relativity; here a small Q/graph instance.
 - **Tags.** foundation, causal-cone, relativity, exposition
@@ -825,8 +843,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Event/in_future_cone/self_in_cone/nearby_future/far_not_in_cone/on_boundary/past_not_future` | Definition/Theorem | будущий конус |
-| `cone_transitive_ex/symmetric_site/cone_widens/spacelike_separation` | Theorem | ★ транзитивность, пространственноподобность |
+| `Event/in_future_cone/self_in_cone/nearby_future/far_not_in_cone/on_boundary/past_not_future` | Definition/Lemma | будущий конус |
+| `cone_transitive_ex/symmetric_site/cone_widens/spacelike_separation` | Lemma | ★ транзитивность, пространственноподобность |
 
 **Key lemmas (deep):**
 
@@ -844,7 +862,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A causal-before relation (irreflexive, transitive, antisymmetric), an interval with cardinality, order says connected, number adds scale, relabeling preserves order, translation preserves count, and order+number = frame-free geometry.
 - **Role.** Causal-structure leaf (causal-set geometry, vein-C-flavoured). Self-contained.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Arith, List, Lia
 - **E/R/R.** _Elements:_ причинный порядок; интервал; кардинальность. _Roles:_ геометрия = роль из порядка+числа; перемаркировка/трансляция как симметрии. _Rules:_ relabel_preserves_order; translate_preserves_count; order_plus_number_is_frame_free_geometry. _P4:_ конечные интервалы (Element); геометрия из порядка+счёта, без фоновых координат (вена-C-смежно).
 - **Classical counterpart.** Causal-set theory (geometry from a partial order + counting) and the slogan 'order + number = geometry' are known (Sorkin et al.); NEW only as a small Q instance where relabeling preserves order and translation preserves count (frame-free geometry).
 - **Tags.** foundation, causal-set, frame-free, vein-C, new-framing
@@ -853,8 +871,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `cprec/causally_before/chain_irrefl/_trans/_antisym/interval/interval_card/_0_4/_0_2` | Definition/Theorem | причинный порядок, интервал |
-| `order_says_connected/number_adds_scale/relabel_preserves_order/translate_preserves_count/order_plus_number_is_frame_free_geometry` | Theorem | ★ порядок+число = фон-свободная геометрия |
+| `cprec/causally_before/chain_irrefl/_trans/_antisym/interval/interval_card/_0_4/_0_2` | Definition/Lemma | причинный порядок, интервал |
+| `order_says_connected/number_adds_scale/relabel_preserves_order/translate_preserves_count/order_plus_number_is_frame_free_geometry` | Lemma/Theorem | ★ порядок+число = фон-свободная геометрия |
 
 **Key lemmas (deep):**
 
@@ -872,7 +890,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A causal edge type and sign, a squared interval, space same-stage/reversible/symmetric/positive, time forward/irreversible/negative, the Lorentzian signature in d dimensions, signature 3+1, counting negatives, and one time dimension.
 - **Role.** Causal-structure leaf (Lorentzian signature). Self-contained (QArith).
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ причинные рёбра (знак); интервал. _Roles:_ сигнатура = роль из знаков рёбер; время необратимо, пространство симметрично. _Rules:_ space_positive; time_negative; one_time_dimension; signature_3plus1. _P4:_ конечные рёбра над Q (Element); лоренцева сигнатура 3+1 из знаков (одно время).
 - **Classical counterpart.** The Lorentzian (3+1) signature with one time dimension (time irreversible, space reversible) is standard; NEW is deriving the signature from a causal edge-sign (space symmetric/positive, time forward/negative) over Q.
 - **Tags.** foundation, lorentzian, signature, causal, new-framing
@@ -881,8 +899,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `CEdgeType/cedge_sign/interval_sq/space_same_stage/space_reversible_by_definition/space_symmetric/time_forward/time_irreversible` | Definition/Theorem | знаки рёбер, пространство/время |
-| `space_positive/time_negative/space_interval_positive/time_interval_negative/lorentzian_signature_d/signature_3plus1/is_neg/count_negative/one_time_dimension/causal_signature_synthesis` | Theorem | ★ сигнатура 3+1, одно время |
+| `CEdgeType/cedge_sign/interval_sq/space_same_stage/space_reversible_by_definition/space_symmetric/time_forward/time_irreversible` | Inductive/Definition/Lemma | знаки рёбер, пространство/время |
+| `space_positive/time_negative/space_interval_positive/time_interval_negative/lorentzian_signature_d/signature_3plus1/is_neg/count_negative/one_time_dimension/causal_signature_synthesis` | Lemma/Definition/Theorem | ★ сигнатура 3+1, одно время |
 
 **Key lemmas (deep):**
 
@@ -900,18 +918,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Step 1 L5 to partial order, step 2 not a total order, step 3 causal to signature, step 4 one time dimension / signature 3+1, L5 to causal to Lorentzian, no backward causation, not Euclidean.
 - **Role.** Synthesis leaf joining L5 to the Lorentzian signature. Self-contained.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, ZArith, PeanoNat, List, Lqa; ToS: foundation.L5CausalOrder; ToS: foundation.CausalSignature
 - **E/R/R.** _Elements:_ L5-порядок; причинная структура; сигнатура. _Roles:_ узел-синтез: L5 → причинность → лоренцева структура. _Rules:_ L5_to_causal_to_lorentzian; no_backward_causation; not_euclidean. _P4:_ конечная цепочка (Element); L5 → лоренцева 3+1 (не евклидова).
 - **Classical counterpart.** The chain from a partial causal order to a Lorentzian (3+1, no backward causation, not Euclidean) structure is standard; here a synthesis tying L5 to the signature.
 - **Tags.** foundation, L5, lorentzian, synthesis, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 41, слово автора «Все А - делай»: 223-а): слова приведены к формулам на 30 строках. Что держат формулы: события — пары (место, стадия) с одной координатой места; causally_precedes (стадия не убывает, сдвиг по месту не больше сдвига по стадии) — частичный порядок, и он не тотален: это теоремы. Знаки cedge_sign (−1 у временного ребра, +1 у пространственного) и список lorentzian_signature_d d := (−1) :: repeat 1 d — определения; step4_signature_3plus1 имеет вид x = x; L5_to_causal_to_lorentzian — семь фактов рядом, ни один не используется для другого; четыре утверждения повторяют утверждения L5CausalOrder.v и CausalSignature.v под вторыми именами. Добавлено без аксиом: определения site_step, stage_step; causal_precedence_is_the_sign_of_the_interval (для пары с упорядоченными стадиями «раньше» равносильно неположительному интервалу, где сдвиг по месту стоит под знаком пространства, а сдвиг по стадии — под знаком времени), the_form_with_equal_signs_does_not_give_the_causal_order (с двумя знаками +1 форма порядка не даёт), one_negative_entry_for_every_d (в списке один отрицательный член при любом d). Граница светового конуса стоит в определении порядка; число 3 — аргумент списка, с порядком (одна координата места) не связано. Законы L5 и P4 в формулы файла не входят: «сигнатура Минковского вынуждена L5 и P4» — чтение шапки. Имена прежних утверждений не менялись.
 
-**Lemmas (2):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
 | `step1_L5_to_partial_order/step2_not_total_order/step3_causal_to_signature/step4_one_time_dimension/step4_signature_3plus1` | Theorem | шаги L5→сигнатура |
 | `L5_to_causal_to_lorentzian/no_backward_causation/not_euclidean` | Theorem | ★ L5 → лоренцева, нет обратной причинности |
+| `site_step` | Definition |  |
+| `stage_step` | Definition |  |
+| `causal_precedence_is_the_sign_of_the_interval` | Theorem |  |
+| `the_form_with_equal_signs_does_not_give_the_causal_order` | Theorem |  |
+| `one_negative_entry_for_every_d` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -929,7 +952,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Color/weak/grav/cubic anomalies, Y_L/ud-sum/Y_e forced, family anomalies, a ud-discriminant-square condition, family ud sum/product, unique ud roots, the SM anomaly-free, a framework posit and a normalization posit, charges just/grounded on two posits.
 - **Role.** SM-physics leaf (charge lattice) with explicit honest posits. SM-from-distinction OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa; ToS: foundation.GaugePositReduction
 - **E/R/R.** _Elements:_ гиперзаряды; аномалии; дискриминант ud. _Roles:_ сокращение аномалий = роль-фиксатор; ДВА явных постулата (framework+normalization). _Rules:_ ud_discriminant_square; sm_anomaly_free; charges_two_posits. _P4:_ конечная решётка зарядов над Q (Element); ЧЕСТНО: заряды опираются на 2 постулата, не чистый вывод; перфект-квадрат дискриминант (вена A).
 - **Classical counterpart.** The hypercharge lattice fixed by anomaly cancellation (with a discriminant-square condition for rational roots) is standard; NEW is the HONEST framing that the charges rest on two explicit posits (framework + normalization), not a pure derivation.
 - **Tags.** foundation, charge-lattice, anomaly, honest-posits, vein-A, methods
@@ -938,9 +961,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `anom_su3/_su2/_grav/_cubic/yl_forced/ud_sum_forced/ye_forced/family_anom_su3/_su2/_grav/_cubic` | Definition/Theorem | аномалии, вынужденные заряды |
-| `ud_discriminant_square/family_ud_sum/_product/ud_unique_roots/sm_anomaly_free` | Theorem | ★ дискриминант-квадрат → рациональные корни ud |
-| `framework_posit/normalization_posit/charges_just/charges_grounded/charges_two_posits/charge_lattice` | Theorem | ★ ЧЕСТНО: заряды на 2 постулатах |
+| `anom_su3/_su2/_grav/_cubic/yl_forced/ud_sum_forced/ye_forced/family_anom_su3/_su2/_grav/_cubic` | Definition/Lemma | аномалии, вынужденные заряды |
+| `ud_discriminant_square/family_ud_sum/_product/ud_unique_roots/sm_anomaly_free` | Lemma | ★ дискриминант-квадрат → рациональные корни ud |
+| `framework_posit/normalization_posit/charges_just/charges_grounded/charges_two_posits/charge_lattice` | Definition/Lemma/Theorem | ★ ЧЕСТНО: заряды на 2 постулатах |
 
 **Key lemmas (deep):**
 
@@ -958,7 +981,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Trace, second invariant, determinant, characteristic coefficients, the characteristic homogeneous form equals the matrix's, a rational 3x3 eigenvalue is an integer, and a diag(2,3,5) example with integer eigenvalue 2.
 - **Role.** Vein-A-flavoured leaf (rational-root theorem for 3x3). Self-contained (QArith/ZArith).
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith ZArith
+- **Imports.** Stdlib: ZArith, Lia, Znumtheory, List; ToS: algebra.RationalRootTest; ToS: foundation.MonicRationalRoot
 - **E/R/R.** _Elements:_ характеристический многочлен 3x3; собственные значения. _Roles:_ рациональный корень монического целого многочлена = роль (обязан быть целым). _Rules:_ rational_eigenvalue_3x3_is_integer; charhom_eq_mhom. _P4:_ конечные 3x3 над Z/Q (Element); рациональное собственное значение целочисленно (рациональный корень = вена A).
 - **Classical counterpart.** That a rational eigenvalue of a 3x3 integer matrix (monic integer characteristic polynomial) must be an integer is the rational-root theorem; NEW only as an explicit Q/Z 3x3 instance (vein-A-flavoured).
 - **Tags.** foundation, rational-root, eigenvalue, vein-A, methods
@@ -967,7 +990,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `tr3/m2_3/det3A/charcoeffs/charhom/charhom_eq_mhom` | Definition/Theorem | характеристические коэффициенты |
+| `tr3/m2_3/det3A/charcoeffs/charhom/charhom_eq_mhom` | Definition/Lemma | характеристические коэффициенты |
 | `rational_eigenvalue_3x3_is_integer/diag235_eig2/diag235_rational_eig_integer/determinant/charpoly_eigenvalue_3x3` | Theorem | ★ рациональное с.з. = целое |
 
 **Key lemmas (deep):**
@@ -986,7 +1009,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** General 321 content, linear/cubic conditions, the SM satisfies both and is a general 321, charge quantization gives/has the SM, the trivial vectorlike solution, scaling preserves anomaly-freedom, SM unique chiral, charge quantization determines SM, SM cubic nontrivial.
 - **Role.** SM-physics leaf (chiral anomaly uniqueness). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Lqa, List; ToS: process.ProcessAnomaly; ToS: process.ProcessAnomalyCancel; ToS: foundation.ChiralityFromL2
 - **E/R/R.** _Elements:_ 321-содержание; линейное/кубическое условия; вектороподобные решения. _Roles:_ хиральность = роль (нетривиальное анти-аномальное решение); квантование зарядов фиксирует СМ. _Rules:_ sm_unique_chiral; charge_quantization_determines_sm; scaled_sm_anomaly_free. _P4:_ конечная проверка над Q (Element); СМ-уникальность хирального решения; SM-framing OVER-BRANDED.
 - **Classical counterpart.** That the SM hypercharge content is essentially the unique chiral anomaly-free 321 solution (up to scaling), with charge quantization determining it, is known; NEW only as a rational Coq check (the 'from distinction' framing is OVER-BRANDED).
 - **Tags.** foundation, chiral, anomaly, uniqueness, over-branded, methods
@@ -995,9 +1018,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `general_321_content/linear_condition/cubic_condition/sm_satisfies_linear/_cubic/sm_is_general_321/charge_quantization/cq_gives_sm/sm_has_cq` | Definition/Theorem | 321-содержание, квантование→СМ |
-| `trivial_satisfies_linear/_cubic/trivial_solution_anomaly_free/trivial_is_vectorlike/scaling_preserves_linear/_cubic/scaled_sm_anomaly_free` | Theorem | тривиальное вектороподобное, масштаб |
-| `sm_unique_chiral/charge_quantization_determines_sm/sm_cubic_nontrivial/chiral_anomaly_summary/_theorem_count` | Theorem | ★ СМ — уникальное хиральное решение |
+| `general_321_content/linear_condition/cubic_condition/sm_satisfies_linear/_cubic/sm_is_general_321/charge_quantization/cq_gives_sm/sm_has_cq` | Definition/Lemma/Theorem | 321-содержание, квантование→СМ |
+| `trivial_satisfies_linear/_cubic/trivial_solution_anomaly_free/trivial_is_vectorlike/scaling_preserves_linear/_cubic/scaled_sm_anomaly_free` | Lemma/Theorem | тривиальное вектороподобное, масштаб |
+| `sm_unique_chiral/charge_quantization_determines_sm/sm_cubic_nontrivial/chiral_anomaly_summary/_theorem_count` | Theorem/Definition | ★ СМ — уникальное хиральное решение |
 
 **Key lemmas (deep):**
 
@@ -1015,18 +1038,22 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Having an unpaired charge, the SM is strongly chiral, vectorlike is not chiral, L2 implies chirality, chirality is L2 and respects L2, vectorlike rejected, SM passes chirality, and several unpaired/paired charge checks.
 - **Role.** Distinction->SM bridge leaf (chirality as L2). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, Lqa, List; ToS: foundation.Distinction; ToS: foundation.LawsFromDistinction; ToS: process.ProcessAnomaly; ToS: process.ProcessAnomalyCancel
 - **E/R/R.** _Elements:_ непарные/парные заряды; вектороподобное содержание. _Roles:_ хиральность = L2-роль (непарный заряд); вектороподобное отвергается. _Rules:_ chirality_is_L2; vectorlike_rejected; sm_passes_chirality. _P4:_ конечная проверка зарядов над Q (Element); хиральность = L2-свойство; SM-framing OVER-BRANDED.
 - **Classical counterpart.** That the SM is chiral (fermions have unpaired gauge charges; vectorlike content is non-chiral) is standard; NEW is the ToS framing that chirality IS the L2 (exclusive-distinction) property — vectorlike content is rejected.
 - **Tags.** foundation, chirality, L2, over-branded, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 39, слово автора «Все А - делай»: 212-а, 214-а): слова приведены к формулам на 22 строках. Что держат формулы: has_unpaired_charge — проверка списка пар (заряд, кратность): есть вид, у которого нет пары с противоположным зарядом и той же кратностью; левого и правого в типе нет, один вид с ненулевым зарядом проверку проходит (nonzero_single_chiral). Таблица Стандартной модели проверку проходит (sm_is_chiral_strong), вектороподобная пара — нет (vectorlike_not_chiral): оба — вычисления на вписанных списках (ProcessAnomalyCancel.v). Закон L2 ни в одно доказательство не входит: L2_implies_chirality отбрасывает посылку (intros _), а посылка верна сама по себе (the_premise_of_L2_implies_chirality_holds — связка с L2_canonical); для вектороподобной пары та же импликация неверна (L2_does_not_give_chirality_of_a_vectorlike_pair) — закон верен для обоих видов списков, какой список дан — данные. chirality_is_L2 — has_unpaired_charge, записанное развёрнуто; chirality_respects_L2 имеет вид A → A (chirality_is_L2_unfolds); vectorlike_rejected и sm_passes_chirality повторяют vectorlike_not_chiral и sm_is_chiral_strong под вторыми именами. sm_all_unpaired: для каждого вида НЕКОТОРЫЙ вид не его пара (свидетель — сам вид); сильная форма: ни у одного вида таблицы нет вида с противоположным зарядом при любой кратности (sm_no_species_has_an_antipartner). Что вектороподобная теория «смешивает A и не-A» и что хиральность — «L2, ставший физикой», — чтение комментариев, в формулах его нет; имена с L2 — метки. Слова «VIOLATES distinction asymmetry», «violates the spirit of L2» заменены. Qed 17 → 21, все 21 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки со словами «chirality IS the L2 property» описывают прежнее чтение и ждут слова автора.
 
-**Lemmas (2):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `has_unpaired_charge/sm_is_chiral_strong/vectorlike_not_chiral/L2_implies_chirality/chirality_is_L2/chirality_respects_L2/vectorlike_rejected/sm_passes_chirality` | Theorem | ★ хиральность = L2, вектороподобное отвергнуто |
-| `empty_not_chiral/nonzero_single_chiral/different_mult_chiral/charge_1_6_unpaired/charge_1_unpaired/charge_neg23_unpaired/sm_all_unpaired/vectorlike_1_3_not_chiral/_1_not_chiral/_0_not_chiral/chirality_summary/_theorem_count` | Theorem | проверки непарности зарядов |
+| `has_unpaired_charge/sm_is_chiral_strong/vectorlike_not_chiral/L2_implies_chirality/chirality_is_L2/chirality_respects_L2/vectorlike_rejected/sm_passes_chirality` | Definition/Theorem | ★ хиральность = L2, вектороподобное отвергнуто |
+| `empty_not_chiral/nonzero_single_chiral/different_mult_chiral/charge_1_6_unpaired/charge_1_unpaired/charge_neg23_unpaired/sm_all_unpaired/vectorlike_1_3_not_chiral/_1_not_chiral/_0_not_chiral/chirality_summary/_theorem_count` | Theorem/Lemma/Definition | проверки непарности зарядов |
+| `the_premise_of_L2_implies_chirality_holds` | Theorem |  |
+| `L2_does_not_give_chirality_of_a_vectorlike_pair` | Theorem |  |
+| `chirality_is_L2_unfolds` | Theorem |  |
+| `sm_no_species_has_an_antipartner` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -1044,7 +1071,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An attention width, a potential, a gap (at 3/5/10/20, growing), ratios growing, and inexhaustibility at 6/10/20.
 - **Role.** Foundational leaf (combinatorial growth / inexhaustibility). Self-contained (QArith).
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ ширина внимания; потенциал; зазор. _Roles:_ комбинаторный рост = роль (зазор растёт сверхлинейно). _Rules:_ gap_grows; ratio_grows; inexhaustible. _P4:_ конечные значения над Q (Element); потенциал растёт сверхлинейно (неисчерпаем).
 - **Classical counterpart.** That a combinatorial potential grows super-linearly (the gap widens, ratio grows, 'inexhaustible') is elementary; here a small Q instance about attention width.
 - **Tags.** foundation, combinatorial-growth, exposition
@@ -1053,8 +1080,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `attention_width/pot/gap/gap_3/_5/_10/_20/gap_grows_3_5/_5_10/_10_20` | Definition/Theorem | зазор растёт |
-| `ratio_5/_10/ratio_grows/inexhaustible_6/_10/_20` | Theorem | ★ отношение растёт, неисчерпаемость |
+| `attention_width/pot/gap/gap_3/_5/_10/_20/gap_grows_3_5/_5_10/_10_20` | Definition/Lemma | зазор растёт |
+| `ratio_5/_10/ratio_grows/inexhaustible_6/_10/_20` | Lemma | ★ отношение растёт, неисчерпаемость |
 
 **Key lemmas (deep):**
 
@@ -1072,19 +1099,28 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A doubly-stochastic 2x2/3x3 test, uniform DS matrices, U2/U3 column norms and orthogonality, Gamma2/Gamma3 rows/cols doubly-stochastic, a history with different/intermediate paths, indivisibility, complete N=2/N=3 chains, and a grand synthesis.
 - **Role.** Vein-D-flavoured leaf (DS from connection, with BlockCayleyUnistochastic). Self-contained (QArith).
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, Lqa; ToS: foundation.UnistochasticFromGraph; ToS: foundation.GraphUnitary; ToS: foundation.GraphTransitionN2
 - **E/R/R.** _Elements:_ бистохастические матрицы; история путей. _Roles:_ связь = роль, замыкающая бистохастическую цепь; неделимость как роль. _Rules:_ Gamma2_is_DS; Gamma3_is_DS; paths_indivisible. _P4:_ конечные DS-матрицы над Q (Element); связь замыкает полную цепь (вена D).
 - **Classical counterpart.** Doubly-stochastic matrices from a unitary (\|U_ij\|^2) and indivisibility of a chain are standard; NEW is the Q instance tying a 'connection' to a complete DS chain ('grand synthesis') with intermediate-via paths.
 - **Tags.** foundation, doubly-stochastic, connection, vein-D, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 44, слово автора «Все А - делай»: 236-а): слова приведены к формулам на 39 строках. Что держат формулы частей 1–6: is_DS_2x2 — предикат на четырёх числах (суммы строк и столбцов равны 1, числа неотрицательны), проверен на двух таблицах (четыре половины; 9/25, 16/25); суммы вписанных дробей — две формулы части 2 стоят под шестью именами, три формулы части 3 под девятью; история — список чисел, indivisible — предикат на двух списках (у них есть два разных промежуточных элемента); «полная цепь» и «великий синтез» — доказанные факты, поставленные рядом. Матрицы, преобразования Кэли и связи i в частях 1–6 нет; последняя строка файла говорила «18 Qed» при 27. Добавлена часть 7 — определение Id3 и восемь утверждений: a_doubly_stochastic_2x2_table_is_one_number (бистохастическая таблица 2×2 задана одним числом между 0 и 1); a_row_stochastic_2x2_table_that_keeps_the_uniform_is_doubly_stochastic (связка: фраза части 1 формулой для N = 2; для любого N — L1_doubly_stochastic в L1_DoublyStochastic.v; посылка — сохранение равномерного распределения, L1 — её чтение); the_written_in_2x2_table_is_the_graph_transition_at_one (связка: 9/25, 16/25 суть Gamma_graph файла GraphTransitionN2.v при theta = 1); the_written_in_3x3_numbers_are_the_table_of_the_graph_file (связка: числа части 3 суть Gamma3 файла UnistochasticFromGraph.v, поэлементный квадрат U3); the_3x3_matrix_is_the_cayley_transform_of_the_chain_graph (новое по содержанию: U3 (I − M/2) = I + M/2 для графа-цепочки GraphUnitary.M_3 при theta = 1; комментарий части 3 называл граф циклом); a_history_with_two_intermediates_is_indivisible_with_itself (список «неделим» сам с собой); the_only_intermediate_of_three и histories_through_one_intermediate_are_not_indivisible (два списка с разными концами и одним общим промежуточным элементом не «неделимы»). Неделимость таблиц переходов (двухшаговая не равна произведению одношаговых) доказана в GraphTransitionN2.v (two_step_transition_indivisible), для N = 2. Файл подключает без Import foundation.UnistochasticFromGraph, foundation.GraphUnitary, foundation.GraphTransitionN2. Тезис «L1 + связь i (L2 + L3) + L5 = аксиомы Барандеса; квантовая теория — следствие Теории Систем» назван чтением; L1, L2, L3, L5, связь i и аксиомы Барандеса в формулы файла не входят. Имена прежних утверждений не менялись.
 
-**Lemmas (3):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
-| `is_DS_2x2/uniform_2_sum/DS_uniform_2x2/U2_col0_norm/_col1_norm/U2_orthogonality/Gamma2_row0/_row1/_col0/_col1/Gamma2_is_DS` | Definition/Theorem | ★ Gamma2 бистохастична |
+| `is_DS_2x2/uniform_2_sum/DS_uniform_2x2/U2_col0_norm/_col1_norm/U2_orthogonality/Gamma2_row0/_row1/_col0/_col1/Gamma2_is_DS` | Definition/Lemma | ★ Gamma2 бистохастична |
 | `U3_col0_norm/_col1_norm/_col2_norm/U3_ortho_01/Gamma3_row0/_row1/_row2/_col0/_col1/_col2/Gamma3_is_DS` | Theorem | ★ Gamma3 бистохастична |
-| `History/diff_histories/has_intermediate/indivisible/history_12/intermediate_via_2/_via_4/paths_indivisible/complete_chain_N2/_N3/grand_synthesis` | Definition/Theorem | неделимые пути, полная цепь |
+| `History/diff_histories/has_intermediate/indivisible/history_12/intermediate_via_2/_via_4/paths_indivisible/complete_chain_N2/_N3/grand_synthesis` | Definition/Lemma/Theorem | неделимые пути, полная цепь |
+| `a_doubly_stochastic_2x2_table_is_one_number` | Theorem |  |
+| `a_row_stochastic_2x2_table_that_keeps_the_uniform_is_doubly_stochastic` | Theorem |  |
+| `the_written_in_2x2_table_is_the_graph_transition_at_one` | Theorem |  |
+| `the_written_in_3x3_numbers_are_the_table_of_the_graph_file` | Theorem |  |
+| `Id3` | Definition |  |
+| `the_3x3_matrix_is_the_cayley_transform_of_the_chain_graph` | Theorem |  |
+| `a_history_with_two_intermediates_is_indivisible_with_itself` | Theorem |  |
+| `the_only_intermediate_of_three` | Lemma |  |
+| `histories_through_one_intermediate_are_not_indivisible` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -1102,7 +1138,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A Pell determinant equality and sign, sign from product, a consecutive gap, r above/below, brackets root, and a gap example; the continuum limit is real.
 - **Role.** Vein-C leaf (continuum as bracketing process). Self-contained (QArith).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: foundation.ContinuumLimitRoleLimit
 - **E/R/R.** _Elements:_ Pell-детерминант; рациональные приближения; скобка корня. _Roles:_ континуум-предел = role-limit процесса скобок. _Rules:_ brackets_root; sign_from_product; continuum_limit_is_real. _P4:_ рациональные приближения конечны (Element); континуум-предел РЕАЛЕН как процесс скобок (role-limit, вена C).
 - **Classical counterpart.** Bracketing an irrational (Pell/sqrt) root by rational approximants with a sign-change criterion is classical; NEW is the vein-C framing that the continuum limit is REAL as a bracketing process.
 - **Tags.** foundation, continuum, bracket, vein-C, new-framing
@@ -1111,8 +1147,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `pell_det_eq/pell_det_pm/sign_from_product/consecutive_gap/r_above/r_below` | Definition/Theorem | Pell-детерминант, скобки |
-| `brackets_root/ex_gap/continuum_limit_is_real` | Theorem | ★ скобки зажимают корень; континуум реален |
+| `pell_det_eq/pell_det_pm/sign_from_product/consecutive_gap/r_above/r_below` | Lemma | Pell-детерминант, скобки |
+| `brackets_root/ex_gap/continuum_limit_is_real` | Lemma/Theorem | ★ скобки зажимают корень; континуум реален |
 
 **Key lemmas (deep):**
 
@@ -1130,7 +1166,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An unbounded positive kq, a volume estimate (upper/lower), a continuum-limit error, an example (low/exact/error), and the continuum limit constructive.
 - **Role.** Vein-C leaf (continuum as constructive process). Self-contained (QArith).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qround, Lqa, ZArith, Lia
 - **E/R/R.** _Elements:_ оценка объёма; граница ошибки. _Roles:_ континуум-предел = role-limit конструктивного процесса. _Rules:_ vol_estimate_upper/lower; continuum_limit_error; continuum_limit_constructive. _P4:_ конечные оценки над Q (Element); континуум-предел конструктивен с явной границей ошибки (вена C).
 - **Classical counterpart.** Constructive approximation of a continuum quantity (a volume) with an explicit error bound is classical; NEW is the vein-C framing of the continuum limit as a constructive process.
 - **Tags.** foundation, continuum, constructive, vein-C, new-framing
@@ -1139,8 +1175,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `kq/kq_pos/kq_unbounded/vol_estimate/_upper/_lower/continuum_limit_error` | Definition/Theorem | оценка объёма, ошибка |
-| `ex_low/ex_exact/ex_error/continuum_limit_constructive` | Theorem | ★ континуум-предел конструктивен |
+| `kq/kq_pos/kq_unbounded/vol_estimate/_upper/_lower/continuum_limit_error` | Definition/Lemma | оценка объёма, ошибка |
+| `ex_low/ex_exact/ex_error/continuum_limit_constructive` | Lemma/Theorem | ★ континуум-предел конструктивен |
 
 **Key lemmas (deep):**
 
@@ -1158,7 +1194,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Pell sequences (px, py with successors), Pell values, sqrt2 never reached, a positivity, an injectivity, r^2 close to but not equal to 2, and the continuum limit as a role-limit.
 - **Role.** Vein-C flagship leaf (sqrt2 as role-limit, the sharp 'never reached'). Self-contained (QArith).
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia
 - **E/R/R.** _Elements:_ последовательности Пелля (px,py); приближения r к √2. _Roles:_ √2 = role-limit (приближается, никогда не достигается). _Rules:_ sqrt2_never_reached; r_sq_close; r_sq_ne_2. _P4:_ каждое приближение r рационально и конечно (Element); √2 — role-limit (r²≠2 всегда, sqrt2_never_reached) — РЕЗКАЯ вена C.
 - **Classical counterpart.** That sqrt(2) is irrational and is only approached (never equalled) by rational Pell convergents is classical; NEW is the SHARP vein-C statement 'sqrt2_never_reached' — the continuum value is a role-limit, never an actual rational element.
 - **Tags.** foundation, sqrt2, role-limit, vein-C, new-framing
@@ -1167,8 +1203,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `pell/px/py/pell_S/px_succ/py_succ/pell_1/_3/pell_val/_0/_neg/_pm/_nonzero/_sq` | Definition/Theorem | последовательности Пелля, значения |
-| `sqrt2_never_reached/pxy_pos/py_ge/r/py_inject_ne/r_sq_close/r_sq_ne_2/continuum_limit_role_limit` | Theorem | ★ √2 НИКОГДА не достигается (r²≠2) |
+| `pell/px/py/pell_S/px_succ/py_succ/pell_1/_3/pell_val/_0/_neg/_pm/_nonzero/_sq` | Fixpoint/Definition/Lemma | последовательности Пелля, значения |
+| `sqrt2_never_reached/pxy_pos/py_ge/r/py_inject_ne/r_sq_close/r_sq_ne_2/continuum_limit_role_limit` | Lemma/Definition/Theorem | ★ √2 НИКОГДА не достигается (r²≠2) |
 
 **Key lemmas (deep):**
 
@@ -1187,7 +1223,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A count-kind and derivation type, mechanisms cover, distinct count mechanisms, all derivations exact, charge derivations, an H1-side wall type, and the counting side disjoint from the H1 side.
 - **Role.** Synthesis/meta leaf (counting-side vs H1-wall classification). Self-contained.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List
 - **E/R/R.** _Elements:_ механизмы счёта; стороны (counting vs H1-wall). _Roles:_ узел-синтез: счётная сторона (точная) vs H1-стена. _Rules:_ all_derivations_exact; h1_disjoint; counting_side_synthesis. _P4:_ конечная классификация (Element); счётная сторона точна, дизъюнктна со стеной H1.
 - **Classical counterpart.** No direct counterpart — an internal synthesis classifying the 'counting side' derivation mechanisms (all exact) vs the H1 wall side (disjoint).
 - **Tags.** foundation, counting-side, synthesis, exposition
@@ -1196,8 +1232,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `CountKind/Derivation/mechanism/mechanisms_cover/count_mechanisms_distinct/is_exact/all_derivations_exact/all_derivations/is_charge/two_charge_derivations` | Definition/Theorem | ★ механизмы счёта точны |
-| `H1Side/count_side/WallType/wall_side/h1_disjoint/counting_side_synthesis` | Definition/Theorem | ★ счётная сторона дизъюнктна H1 |
+| `CountKind/Derivation/mechanism/mechanisms_cover/count_mechanisms_distinct/is_exact/all_derivations_exact/all_derivations/is_charge/two_charge_derivations` | Inductive/Definition/Lemma | ★ механизмы счёта точны |
+| `H1Side/count_side/WallType/wall_side/h1_disjoint/counting_side_synthesis` | Inductive/Definition/Lemma/Theorem | ★ счётная сторона дизъюнктна H1 |
 
 **Key lemmas (deep):**
 
@@ -1215,7 +1251,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An equal-diagonal discriminant, a symmetric-equal-diagonal square/element, Yang-Mills is symmetric-equal-diagonal, the discriminant excess is a gap square, a lever equal-diagonal element, and a broken-diagonal role-limit.
 - **Role.** Vein-A leaf (discriminant forces element). Self-contained (QArith).
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Lqa; ToS: foundation.RealCouplingSpectrum
 - **E/R/R.** _Elements:_ симметричная матрица с равной диагональю; дискриминант. _Roles:_ равная диагональ = роль, форсирующая Element (перфект-квадрат); сломанная диагональ = role-limit. _Rules:_ symmetric_equal_diag_square; disc_excess_is_gap_square; lever_broken_diag_role_limit. _P4:_ конечные матрицы над Q (Element); равная диагональ → перфект-квадрат дискриминант → Element; сломанная → role-limit (вена A).
 - **Classical counterpart.** That a symmetric matrix with equal diagonal has a perfect-square discriminant (a real/rational element) is elementary; NEW is the vein-A framing that 'equal-diagonal forces an element' while a broken diagonal is a role-limit.
 - **Tags.** foundation, discriminant, element-role-limit, vein-A, new-framing
@@ -1224,8 +1260,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `equal_diag_disc/symmetric_equal_diag_square/symmetric_equal_diag_element/ym_is_symmetric_equal_diag/disc_excess_is_gap_square` | Theorem | ★ равная диагональ → квадрат-дискриминант → Element |
-| `lever_equal_diag_element/lever_broken_diag_role_limit/coupling_element_forcing` | Theorem | ★ сломанная диагональ → role-limit |
+| `equal_diag_disc/symmetric_equal_diag_square/symmetric_equal_diag_element/ym_is_symmetric_equal_diag/disc_excess_is_gap_square` | Lemma | ★ равная диагональ → квадрат-дискриминант → Element |
+| `lever_equal_diag_element/lever_broken_diag_role_limit/coupling_element_forcing` | Example/Theorem | ★ сломанная диагональ → role-limit |
 
 **Key lemmas (deep):**
 
@@ -1243,17 +1279,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Squared couplings, sin^2 from couplings, a cancellation constant C, sin^2 is a DOF ratio, wrong-if-g-not-g2 / wrong-if-g4 checks, alpha_EM tree, alpha_inv tree, and a general C cancellation.
 - **Role.** SM-physics leaf (Weinberg angle as DOF ratio). sin^2(theta_W)=3/13 OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ константы связи (квадраты); sin²θ_W. _Roles:_ угол Вайнберга = роль (отношение степеней свободы). _Rules:_ sin2_is_DOF_ratio; C_cancels; alpha_inv_tree. _P4:_ конечные константы над Q (Element); sin²θ_W как DOF-отношение; sin²θ_W=3/13 OVER-BRANDED.
 - **Classical counterpart.** That the Weinberg angle sin^2(theta_W) can be written as a degree-of-freedom ratio (and the tree-level value) is a known relation; NEW only as a rational E/R/R instance — and sin^2(theta_W)=3/13 is OVER-BRANDED.
 - **Tags.** foundation, weinberg-angle, dof-ratio, over-branded, methods
 
-**Lemmas (2):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
-| `coupling_sq/sin2_from_couplings/C_cancels/sin2_is_DOF_ratio/wrong_if_g_not_g2/wrong_if_g4` | Definition/Theorem | ★ sin² = DOF-отношение |
-| `alpha_EM_tree/alpha_inv_tree/inject_Z_nat_pos/C_cancels_general/coupling_from_ERR_synthesis` | Theorem | alpha tree, общее сокращение C |
+| `coupling_sq/sin2_from_couplings/C_cancels/sin2_is_DOF_ratio/wrong_if_g_not_g2/wrong_if_g4` | Definition/Lemma | ★ sin² = DOF-отношение |
+| `alpha_EM_tree/alpha_inv_tree/inject_Z_nat_pos/C_cancels_general/coupling_from_ERR_synthesis` | Lemma/Theorem | alpha tree, общее сокращение C |
+| `sin2_rank6` | Lemma |  |
+| `sin2_rank20` | Lemma |  |
+| `sin2_3_13_forced_modulo_rank_choice` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -1271,7 +1310,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An n-mixing, three-generation mixing and CP, a Jarlskog product, concrete Jarlskog values (3-4-5 and 5-12-13, rational and positive), and a J-value descent.
 - **Role.** Baryogenesis/CP leaf (Jarlskog magnitudes). Self-contained (QArith).
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa, Arith, Lia; ToS: foundation.EtaFromLattice
 - **E/R/R.** _Elements:_ смешивание (n-gen); Jarlskog-произведение. _Roles:_ CP-магнитуда = роль (Jarlskog для 3 поколений). _Rules:_ three_gen_cp; jarlskog_345_positive; jvalue_descent. _P4:_ конечные Jarlskog-значения над Q (Element); CP-магнитуда из 3 поколений (Пифагоровы тройки).
 - **Classical counterpart.** The Jarlskog invariant as a product of mixing factors (nonzero for 3 generations) is standard; here a small rational 'descent' computing concrete Jarlskog values.
 - **Tags.** foundation, jarlskog, cp, exposition
@@ -1280,8 +1319,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `n_mixing/three_gen_mixing/three_gen_cp/jarlskog_prod/jarlskog_345/_345_rational/_345_positive` | Definition/Theorem | Jarlskog для 3-4-5 |
-| `jarlskog_5_12_13/_5_12_13_rational/jvalue_descent` | Theorem | ★ Jarlskog 5-12-13, descent |
+| `n_mixing/three_gen_mixing/three_gen_cp/jarlskog_prod/jarlskog_345/_345_rational/_345_positive` | Definition/Lemma | Jarlskog для 3-4-5 |
+| `jarlskog_5_12_13/_5_12_13_rational/jvalue_descent` | Definition/Lemma/Theorem | ★ Jarlskog 5-12-13, descent |
 
 **Key lemmas (deep):**
 
@@ -1299,7 +1338,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A creation synthesis, two distinct mechanisms, a super-linear potential, surplus at steps 5-6/9-10/19-20, step grows, matter exceeds consciousness, and void constructive.
 - **Role.** Synthesis/meta leaf (creation mechanisms). Self-contained (QArith).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, Bool, Lqa
 - **E/R/R.** _Elements:_ механизмы творения; излишек. _Roles:_ узел-синтез: два механизма творения; пустота конструктивна. _Rules:_ two_mechanisms_distinct; potential_superlinear; void_constructive. _P4:_ конечные шаги над Q (Element); пустота конструктивна (рождает излишек).
 - **Classical counterpart.** No direct counterpart — an internal synthesis on two creation mechanisms (super-linear potential, surplus growth) and 'void constructive'.
 - **Tags.** foundation, creation, synthesis, exposition
@@ -1308,8 +1347,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `creation_synthesis/two_mechanisms_distinct/potential_superlinear/surplus_step_5_6/_9_10/_19_20/step_grows` | Theorem | ★ два механизма, сверхлинейный излишек |
-| `matter_exceeds_consciousness/void_constructive` | Theorem | пустота конструктивна |
+| `creation_synthesis/two_mechanisms_distinct/potential_superlinear/surplus_step_5_6/_9_10/_19_20/step_grows` | Theorem/Lemma | ★ два механизма, сверхлинейный излишек |
+| `matter_exceeds_consciousness/void_constructive` | Lemma | пустота конструктивна |
 
 **Key lemmas (deep):**
 
@@ -1327,7 +1366,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Being mode-3, elements at modes 1/2/3, a cube gives a rational mode, cubic-two reduces, a square gives element-2, a degree-2 golden role-limit, a boundary-degree type, degree stratified, and a cubic spectral boundary.
 - **Role.** Vein-A leaf (degree-stratified element/role-limit boundary). Self-contained (QArith).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Lqa; ToS: foundation.RealCouplingSpectrum
 - **E/R/R.** _Elements:_ моды (кубические/квадратичные); степень. _Roles:_ степень = роль-стратификатор границы (куб → Element, deg-2 золотое → role-limit). _Rules:_ cube_gives_rational_mode; deg2_role_limit_golden; cubic_spectral_boundary. _P4:_ конечные моды над Q (Element); куб даёт рациональную моду (Element), deg-2 золотое сечение — role-limit (вена A по степени).
 - **Classical counterpart.** That a cubic gives a rational mode while degree-2 (golden-ratio) is irrational is elementary algebra; NEW is the vein-A framing of a degree-stratified 'spectral boundary' (cubic element vs deg-2 role-limit).
 - **Tags.** foundation, cubic, degree-stratified, vein-A, new-framing
@@ -1336,8 +1375,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `is_mode3/elt3_mode_1/_2/_3/cube_gives_rational_mode/cubic_two_reduces/square_gives_element2/deg2_role_limit_golden` | Definition/Theorem | ★ куб → рациональная мода; deg-2 → золотое role-limit |
-| `BoundaryDegree/boundary_degree_stratified/cubic_spectral_boundary` | Definition/Theorem | ★ граница, стратифицированная по степени |
+| `is_mode3/elt3_mode_1/_2/_3/cube_gives_rational_mode/cubic_two_reduces/square_gives_element2/deg2_role_limit_golden` | Definition/Lemma/Example | ★ куб → рациональная мода; deg-2 → золотое role-limit |
+| `BoundaryDegree/boundary_degree_stratified/cubic_spectral_boundary` | Inductive/Lemma/Theorem | ★ граница, стратифицированная по степени |
 
 **Key lemmas (deep):**
 
@@ -1355,7 +1394,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** is_square over Z (boolean, reflection), a discriminant over Z, a coupling element (boolean, decidable), deciding the diagonal element, deciding the golden role-limit, and a decidable finitization boundary.
 - **Role.** Vein-A flagship (the decidable finitization boundary over Z). Self-contained (ZArith).
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: ZArith, Lia, Bool
 - **E/R/R.** _Elements:_ дискриминант над Z; перфект-квадрат тест. _Roles:_ is_square = РАЗРЕШИМАЯ роль-решатель (Element vs role-limit). _Rules:_ coupling_element_decidable; decide_diagonal_element; decide_golden_role_limit. _P4:_ конечный разрешимый тест над Z (Element); is_square РЕШАЕТ границу финитизации (диагональ=Element, золотое=role-limit) — ФЛАГМАН вены A.
 - **Classical counterpart.** Deciding whether an integer is a perfect square (hence whether a discriminant gives a rational root) is classical; NEW is the vein-A flagship framing: a DECIDABLE finitization boundary where is_square decides element vs role-limit (the golden case).
 - **Tags.** foundation, decidable, is-square, finitization-boundary, vein-A, new-framing
@@ -1365,7 +1404,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | name | kind | role |
 |---|---|---|
 | `is_square_Z/is_square_Z_b/is_square_Z_reflect/disc_Z/coupling_element/coupling_element_b/coupling_element_decidable` | Definition/Theorem | ★ is_square разрешим (булев + рефлексия) |
-| `decide_diagonal_element/decide_golden_role_limit/decidable_finitization_boundary` | Theorem | ★ РЕШАЕТ Element (диагональ) vs role-limit (золотое) |
+| `decide_diagonal_element/decide_golden_role_limit/decidable_finitization_boundary` | Example/Theorem | ★ РЕШАЕТ Element (диагональ) vs role-limit (золотое) |
 
 **Key lemmas (deep):**
 
@@ -1383,7 +1422,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A relatively-prime square, a square quotient, is_square_Q (boolean), Z<->Q square bridges, reflection, deciding the quarter element (a square), the half role-limit, and a decidable finitization boundary over Q.
 - **Role.** Vein-A flagship (the decidable finitization boundary over Q, lifting DecidableBoundary to rationals). Self-contained (QArith).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: ZArith, Lia, Bool, QArith, Znumtheory; ToS: foundation.DecidableBoundary
 - **E/R/R.** _Elements:_ рациональный перфект-квадрат тест (числитель/знаменатель). _Roles:_ is_square_Q = РАЗРЕШИМАЯ роль-решатель над Q. _Rules:_ is_square_Q_reflect; quarter_is_square; half_is_role_limit. _P4:_ конечный разрешимый тест над Q (Element); is_square_Q РЕШАЕТ границу (1/4=Element, 1/2=role-limit) — ФЛАГМАН вены A над Q.
 - **Classical counterpart.** Deciding whether a rational is a perfect square (reduced numerator and denominator both squares) is classical; NEW is the vein-A flagship over Q: is_square_Q decides element (quarter) vs role-limit (half).
 - **Tags.** foundation, decidable, is-square-Q, finitization-boundary, vein-A, new-framing
@@ -1392,8 +1431,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `rel_prime_sqr/square_quotient/is_square_Q/is_square_Q_b/is_square_Z_to_Q/is_square_Q_to_Z/is_square_Q_reflect` | Definition/Theorem | ★ is_square_Q разрешим (Z↔Q мосты) |
-| `decide_quarter_element/quarter_is_square/half_is_role_limit/decidable_finitization_boundary_Q` | Theorem | ★ РЕШАЕТ: 1/4=Element, 1/2=role-limit |
+| `rel_prime_sqr/square_quotient/is_square_Q/is_square_Q_b/is_square_Z_to_Q/is_square_Q_to_Z/is_square_Q_reflect` | Lemma/Definition/Theorem | ★ is_square_Q разрешим (Z↔Q мосты) |
+| `decide_quarter_element/quarter_is_square/half_is_role_limit/decidable_finitization_boundary_Q` | Example/Lemma/Theorem | ★ РЕШАЕТ: 1/4=Element, 1/2=role-limit |
 
 **Key lemmas (deep):**
 
@@ -1420,8 +1459,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `deg2_preserved/deg2_at_point/deg1_broken/deg3_broken/deg4_broken/Degree/preserved` | Definition/Theorem | степень 2 сохраняется, другие ломаются |
-| `only_deg2_preserved/degree_two_special` | Theorem | ★ только степень 2 сохраняется |
+| `deg2_preserved/deg2_at_point/deg1_broken/deg3_broken/deg4_broken/Degree/preserved` | Lemma/Inductive/Definition | степень 2 сохраняется, другие ломаются |
+| `only_deg2_preserved/degree_two_special` | Lemma/Theorem | ★ только степень 2 сохраняется |
 
 **Key lemmas (deep):**
 
@@ -1439,7 +1478,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A warrant strength and classifier, counts of rung-2/rung-3/numerology/falsified/non-empirical, genuine-confirmed, a warrant total, ToS never fully forced, ToS reaches rung 2, and the summit is rung 2.
 - **Role.** Honesty/demarcation meta leaf. Self-contained.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, List, Bool; ToS: foundation.PhysicsDemarcation; ToS: foundation.DerivedVsNumerological; ToS: foundation.SinThetaWDerivationStatus
 - **E/R/R.** _Elements:_ уровни обоснования (warrant rungs); счётчики. _Roles:_ демаркация = роль-классификатор; ToS достигает rung-2, не форсирована полностью. _Rules:_ tos_never_fully_forced; tos_summit_is_rung_2; count_numerology. _P4:_ конечная классификация (Element); ЧЕСТНО: ToS на rung-2, не полностью вынуждена (калибровка против over-claim).
 - **Classical counterpart.** No direct counterpart — an internal demarcation audit (Popper-flavoured warrant rungs) honestly classifying ToS claims and concluding 'ToS reaches rung 2, is never fully forced'.
 - **Tags.** foundation, honesty, demarcation, methods
@@ -1448,8 +1487,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Warrant/strength/warrant_of/warrant_eqb/count_warrant/count_rung2/_rung3/_numerology/_falsified/_nonempirical/genuine_confirmed/_eq/warrant_total` | Definition/Theorem | уровни обоснования, счётчики |
-| `tos_never_fully_forced/tos_reaches_rung2/tos_summit_is_rung_2/demarcation_closure` | Theorem | ★ ToS на rung-2, не полностью вынуждена |
+| `Warrant/strength/warrant_of/warrant_eqb/count_warrant/count_rung2/_rung3/_numerology/_falsified/_nonempirical/genuine_confirmed/_eq/warrant_total` | Inductive/Definition/Lemma | уровни обоснования, счётчики |
+| `tos_never_fully_forced/tos_reaches_rung2/tos_summit_is_rung_2/demarcation_closure` | Lemma/Theorem | ★ ToS на rung-2, не полностью вынуждена |
 
 **Key lemmas (deep):**
 
@@ -1467,7 +1506,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A q-sum, a departure partial (at 0, stabilizes, terminates, finite value), a boundary-kind, departure-kind, and departure not a role-limit.
 - **Role.** Wall-taxonomy leaf (departure terminates = element). Self-contained (QArith).
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa, Arith, Lia, List
 - **E/R/R.** _Elements:_ departure-сумма; частичные суммы. _Roles:_ departure = роль, терминирующая к конечному значению (Element). _Rules:_ departure_stabilizes; departure_terminates; departure_not_role_limit. _P4:_ конечные суммы (Element); departure терминирует → Element, НЕ role-limit.
 - **Classical counterpart.** No direct counterpart — a ToS audit showing a 'departure' quantity terminates to a finite value (an element, not a role-limit).
 - **Tags.** foundation, departure, wall-taxonomy, methods
@@ -1476,8 +1515,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `qsum/departure_partial/_0/departure_stabilizes/departure_terminates/departure_finite_value` | Definition/Theorem | ★ departure терминирует к конечному значению |
-| `BoundaryKind3/departure_kind/departure_not_role_limit/departure_descent` | Definition/Theorem | departure = Element, не role-limit |
+| `qsum/departure_partial/_0/departure_stabilizes/departure_terminates/departure_finite_value` | Fixpoint/Definition/Lemma | ★ departure терминирует к конечному значению |
+| `BoundaryKind3/departure_kind/departure_not_role_limit/departure_descent` | Inductive/Definition/Lemma/Theorem | departure = Element, не role-limit |
 
 **Key lemmas (deep):**
 
@@ -1495,7 +1534,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A departure process (terminates, value determined), an exp process (never stabilizes), a wall type, is-fundamental-wall, departure not fundamental, departure is the fourth type, and genuine walls are fundamental.
 - **Role.** Wall-taxonomy leaf (departure = 4th non-fundamental wall). Self-contained (QArith).
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: Arith, Lia
 - **E/R/R.** _Elements:_ departure/exp процессы; типы стен. _Roles:_ стена = роль-тип; departure — 4-й НЕ фундаментальный тип. _Rules:_ departure_terminates; exp_never_stabilizes; departure_not_fundamental. _P4:_ конечные процессы (Element); departure терминирует (не фундаментальная стена), exp не стабилизируется (фундаментальная).
 - **Classical counterpart.** No direct counterpart — a ToS wall-taxonomy audit classifying 'departure' as a fourth, non-fundamental wall type (genuine walls are fundamental).
 - **Tags.** foundation, wall-taxonomy, departure, methods
@@ -1504,8 +1543,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `K_dep/dep_process/dep_terminates/dep_value_determined/exp_process/exp_never_stabilizes` | Definition/Theorem | departure терминирует, exp не стабилизируется |
-| `Wall/WallType/wall_type/is_fundamental_wall/departure_not_fundamental/departure_is_fourth_type/genuine_walls_are_fundamental/departure_descent` | Definition/Theorem | ★ departure = 4-й не фундаментальный тип стены |
+| `K_dep/dep_process/dep_terminates/dep_value_determined/exp_process/exp_never_stabilizes` | Definition/Lemma | departure терминирует, exp не стабилизируется |
+| `Wall/WallType/wall_type/is_fundamental_wall/departure_not_fundamental/departure_is_fourth_type/genuine_walls_are_fundamental/departure_descent` | Inductive/Definition/Lemma/Theorem | ★ departure = 4-й не фундаментальный тип стены |
 
 **Key lemmas (deep):**
 
@@ -1523,17 +1562,19 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Regions, gauge/endo dimensions, depths 0-3 (depth-3/4 fixpoints), the gauge groups SU2/SU3/U1 at depth 3, total gauge, an endo fixpoint, no new beyond 2, SM predicted, binary at depth 0, ternary at depth 1, and fixpoint stability.
 - **Role.** Distinction->SM leaf (depth fixpoint -> gauge group). SM-from-distinction OVER-BRANDED. Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Lia
 - **E/R/R.** _Elements:_ глубины вложенности; калибровочные размерности. _Roles:_ фиксточка глубины = роль (SM на глубине 3); нет нового за глубиной 2. _Rules:_ depth3_fixpoint; no_new_beyond_2; SM_predicted. _P4:_ конечные глубины (Element); SM-калибровка на глубине-3 фиксточке; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS nesting-depth fixpoint argument concluding the SM gauge group (SU3xSU2xU1) at depth 3 with no new structure beyond depth 2 (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, depth-fixpoint, gauge-group, over-branded, methods
 
-**Lemmas (2):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
 | `regions/gauge_dim/endo_dim/depth0/_1/_2/depth3_fixpoint/depth4_fixpoint` | Definition/Theorem | глубины, фиксточки |
-| `gauge_SU2/_SU3/_U1/gauge_depth3/total_gauge/endo_fixpoint/no_new_beyond_2/SM_predicted/binary_at_depth0/ternary_at_depth1/fixpoint_stability` | Theorem | ★ SM-калибровка на глубине 3, нет нового за 2 |
+| `depth1` | Lemma |  |
+| `depth2` | Lemma |  |
+| `gauge_SU2/_SU3/_U1/gauge_depth3/total_gauge/endo_fixpoint/no_new_beyond_2/SM_predicted/binary_at_depth0/ternary_at_depth1/fixpoint_stability` | Lemma | ★ SM-калибровка на глубине 3, нет нового за 2 |
 
 **Key lemmas (deep):**
 
@@ -1551,17 +1592,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Depth sufficient for matter (depths 1/2 insufficient, 3 sufficient), CP requires depth 3, depth bounded by terminal, SM depth is 3, depth exactly three (minimum sufficient), the gauge group unique from minimality, repetition kills uniqueness, three generations from depth 3, and depth 3 enables CP.
 - **Role.** Distinction->SM leaf (depth-3 necessity). SM-from-distinction OVER-BRANDED. Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, PeanoNat, List; ToS: foundation.Distinction; ToS: foundation.NestedDistinction; ToS: foundation.GenerationsFromL4; ToS: foundation.DistinctionRepetition
 - **E/R/R.** _Elements:_ глубина вложенности; материя/CP/поколения. _Roles:_ глубина-3 = роль-необходимость (материя, CP, 3 поколения). _Rules:_ depth_exactly_three; cp_requires_depth3; three_gen_from_depth3. _P4:_ конечная глубина (Element); глубина=3 как минимум для материи/CP; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS argument that nesting depth must be exactly 3 (for matter/CP/3 generations), with the gauge group from minimality (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, depth-three, over-branded, methods
 
-**Lemmas (2):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
-| `depth_sufficient_for_matter/depth_1_insufficient/depth_2_insufficient/depth_3_sufficient/cp_requires_depth3/depth_bounded_by_terminal/sm_depth_bounded/sm_depth_is_3/terminal_stops_nesting` | Theorem | глубина-3 достаточна, 1/2 нет |
+| `depth_sufficient_for_matter/depth_1_insufficient/depth_2_insufficient/depth_3_sufficient/cp_requires_depth3/depth_bounded_by_terminal/sm_depth_bounded/sm_depth_is_3/terminal_stops_nesting` | Definition/Lemma | глубина-3 достаточна, 1/2 нет |
 | `depth_exactly_three/depth_3_is_minimum_sufficient/gauge_group_unique/_from_minimality/repetition_kills_uniqueness/three_gen_from_depth3/depth3_enables_cp/depth_three_necessity_summary/_count` | Theorem | ★ глубина ровно 3, 3 поколения, CP |
+| `gauge_structure_from_231` | Theorem |  |
+| `gauge_group_not_forced` | Theorem |  |
+| `gauge_group_from_minimality` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -1579,7 +1623,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A match always available, the neutrino value with a non-unique match, sin^2 selected, an evidence/confirmed-prediction classifier, counts of evidence, n derived vs n numerological.
 - **Role.** Honesty/meta leaf (derived vs numerological audit). Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa, Lia, List
 - **E/R/R.** _Elements:_ константы; совпадения (derived vs numerological). _Roles:_ аудит = роль-классификатор подлинности вывода. _Rules:_ neutrino_match_nonunique; n_derived; n_numerological. _P4:_ конечная классификация (Element); ЧЕСТНО: часть «совпадений» нумерологичны (neutrino_match_nonunique), не выводы.
 - **Classical counterpart.** No direct counterpart — an internal HONESTY audit distinguishing genuinely derived constants from numerological matches (e.g. the neutrino value match is non-unique).
 - **Tags.** foundation, honesty, numerological, methods
@@ -1588,8 +1632,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `match_always_available/neutrino_value/neutrino_match_nonunique/sin2_selected` | Definition/Theorem | совпадение всегда доступно, нейтрино неуникально |
-| `Evidence/ConfPred/evidence/all_confpred/evidence_eqb/count_evidence/n_derived/n_numerological/derived_vs_numerological` | Definition/Theorem | ★ счёт derived vs numerological |
+| `match_always_available/neutrino_value/neutrino_match_nonunique/sin2_selected` | Lemma | совпадение всегда доступно, нейтрино неуникально |
+| `Evidence/ConfPred/evidence/all_confpred/evidence_eqb/count_evidence/n_derived/n_numerological/derived_vs_numerological` | Inductive/Definition/Lemma/Theorem | ★ счёт derived vs numerological |
 
 **Key lemmas (deep):**
 
@@ -1607,7 +1651,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Scalars, minors, cofactors, a fold determinant, a determinant congruence mod b, the characteristic matrix, a general-n rational-eigenvalue-is-integer theorem, a diag(2,3) eigenvalue-2 example, and 'determinant closes general n'.
 - **Role.** Vein-A leaf (rational-root theorem, general n). Generalizes CharPolyEigenvalue3. Self-contained.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: ZArith, Lia, Znumtheory, List, Arith; ToS: algebra.RationalRootTest; ToS: foundation.GeneralEigenvalueIntegral
 - **E/R/R.** _Elements:_ n×n целые матрицы; характеристический многочлен; миноры. _Roles:_ рациональный корень монического char-многочлена = роль (обязан быть целым). _Rules:_ rational_eigenvalue_nxn_is_integer; det_congr_mod_b; determinant_closes_general_n. _P4:_ конечные n×n матрицы над Z (Element); рациональное собственное значение целочисленно для ЛЮБОГО n (вена A).
 - **Classical counterpart.** The rational-root theorem generalized to n x n integer matrices (a rational eigenvalue of an integer matrix is an integer, via the monic characteristic polynomial) is classical; NEW only as a general-n Coq instance (vein-A-flavoured).
 - **Tags.** foundation, rational-root, general-n, vein-A, methods
@@ -1616,8 +1660,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `scalar/minor/cof/detf/fold_all_zero/div_fold_add/fold_map_sub/detf_ext/minor_scalar0/det_scalar/det_congr_mod_b/charmat` | Definition/Theorem | детерминант, миноры, конгруэнция |
-| `rational_eigenvalue_nxn_is_integer/det2_diag23_eig2/determinant_closes_general_n` | Theorem | ★ рациональное с.з. целочисленно для общего n |
+| `scalar/minor/cof/detf/fold_all_zero/div_fold_add/fold_map_sub/detf_ext/minor_scalar0/det_scalar/det_congr_mod_b/charmat` | Definition/Fixpoint/Lemma | детерминант, миноры, конгруэнция |
+| `rational_eigenvalue_nxn_is_integer/det2_diag23_eig2/determinant_closes_general_n` | Theorem/Example | ★ рациональное с.з. целочисленно для общего n |
 
 **Key lemmas (deep):**
 
@@ -1635,18 +1679,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A relation, an order isomorphism, number/order relabel invariance, an antichain, three points, a swap (an order iso, involutive), concrete number invariance, the head label not invariant, and diffeo = relabel invariance.
 - **Role.** Relational-geometry leaf (diffeo = relabeling, vein-C-flavoured). Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Arith, Lia
 - **E/R/R.** _Elements:_ отношения порядка; точки; перестановки (swap). _Roles:_ диффеоморфизм = роль-перемаркировка (сохраняет порядок/число). _Rules:_ order_relabel_invariant; number_invariant_concrete; diffeo_is_relabel_invariance. _P4:_ конечные точки (Element); диффео = перемаркировка — порядок/число инвариантны, метки нет (вена C).
 - **Classical counterpart.** That a diffeomorphism is a relabeling (gauge) preserving order/number but not labels — the relational/background-independent view — is standard; NEW only as a small Q instance (an order isomorphism via swaps).
 - **Tags.** foundation, diffeomorphism, relabeling, vein-C, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 43, слово автора «Все А - делай»: 233-а): слова приведены к формулам на 24 строках. Что держат формулы: Relation := nat -> nat -> bool; order_iso sigma R — sigma сохраняет и отражает R (что sigma взаимно однозначно, в определение не входит); number_relabel_invariant — длина списка сохраняется при любом отображении; order_relabel_invariant — развёрнутое определение order_iso; antichain — пустое отношение, поэтому swap02_iso ничего не читает из swap02; swap02 — собственное обратное, при нём длина списка 0, 1, 2 сохраняется, первая метка меняется. Добавлено пять утверждений: every_map_preserves_the_empty_relation (пустое отношение сохраняет любое отображение), the_swap_does_not_preserve_the_chain (порядок чисел перестановка 0 и 2 не сохраняет: на непустом отношении условие ограничивает), order_iso_holds_for_identity_composition_and_inverse (отображения, сохраняющие отношение, содержат тождественное, замкнуты относительно композиции и обращения — слово Aut формулой), the_length_stays_under_a_map_that_merges_all_labels (длина сохраняется и при склейке всех меток в одну), a_map_with_an_inverse_keeps_the_points_distinct (отображение с обратным различные точки оставляет различными). Группа как объект, калибровочные группы и ERRAutomorphism.v в файл не входят. Тезис «диффеоморфная инвариантность = инвариантность Правил при переименовании Ролей; та же Aut, что даёт калибровочные группы; основание P3 + L5» назван чтением; диффеоморфизмы, Правила, Роли, P3 и L5 в формулы файла не входят. Файл над nat (в прежнем названии карточки стояло «over Q»). Имена прежних утверждений не менялись.
 
-**Lemmas (2):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `Relation/order_iso/number_relabel_invariant/order_relabel_invariant/antichain/pts3/swap02/_iso/_involutive` | Definition/Theorem | порядок-изоморфизм, swap |
-| `number_invariant_concrete/head_label_not_invariant/diffeo_is_relabel_invariance` | Theorem | ★ диффео = перемаркировка (число инвариантно, метка нет) |
+| `Relation/order_iso/number_relabel_invariant/order_relabel_invariant/antichain/pts3/swap02/_iso/_involutive` | Definition/Lemma | порядок-изоморфизм, swap |
+| `number_invariant_concrete/head_label_not_invariant/diffeo_is_relabel_invariance` | Lemma/Theorem | ★ диффео = перемаркировка (число инвариантно, метка нет) |
+| `every_map_preserves_the_empty_relation` | Theorem |  |
+| `the_swap_does_not_preserve_the_chain` | Theorem |  |
+| `order_iso_holds_for_identity_composition_and_inverse` | Theorem |  |
+| `the_length_stays_under_a_map_that_merges_all_labels` | Theorem |  |
+| `a_map_with_an_inverse_keeps_the_points_distinct` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -1664,17 +1713,21 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Spin-1 dimension bounds, max d for stability, spatial/spacetime dimension, a derived metric DOF, force exponent, stable orbits, n_metric at d, sin^2 at d, spin-1 needs 3, stability needs <=3, d=3, D=4, n_metric=10, and constraints agree.
 - **Role.** Dimension-derivation leaf (d=3 from spin/stability). June 2026 honesty rollback: 'uniquely determined' RETIRED (renamed dimension_consistency_record); d=3 = INTERSECTION of two posited bounds (stable_iff_le3 derives d<=3 given the orbit model; spin-1 lower bound is a bare posit); unique_given_bounds + uniqueness_lives_in_the_posits added. Self-contained (QArith).
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ размерности (пространственная/пространство-время); спин-1; стабильность. _Roles:_ размерность = роль (d=3 из спина-1 + стабильности орбит). _Rules:_ spin1_needs_3; stability_needs_le3; d_is_3/D_is_4. _P4:_ конечные размерности (Element); d=3 из совпадения ограничений; «uniquely determined» OVER-BRANDED.
 - **Classical counterpart.** Arguments that 3 spatial dimensions are special (spin-1 needs 3, stable orbits need <=3, inverse-square in d=3) are classic anthropic/dimensional-analysis results; NEW only as a Q instance concluding d=3, D=4 (the 'uniquely determined' framing is OVER-BRANDED).
 - **Tags.** foundation, dimension, spin, over-branded, methods
 
-**Lemmas (2):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `spin1_dim/min_d_for_spin1/max_d_for_stability/spatial_dim/spacetime_dim/n_metric_derived/force_exponent/stable_orbits/n_metric_at_d/sin2_at_d` | Definition/Theorem | размерности, метрика, сила |
+| `spin1_dim/min_d_for_spin1/max_d_for_stability/spatial_dim/spacetime_dim/n_metric_derived/force_exponent/stable_orbits/n_metric_at_d/sin2_at_d` | Definition | размерности, метрика, сила |
 | `spin1_needs_3/stability_needs_le3/d_is_3/D_is_4/n_metric_is_10/force_exp_d3/_d4/stable_d3/_d4/wrong_d2/_d4/correct_d3/dimension_uniquely_determined/stability_excludes_d4_and_above/constraints_agree` | Theorem | ★ d=3, D=4 из спина+стабильности |
+| `dimension_consistency_record` | Lemma |  |
+| `stable_iff_le3` | Lemma |  |
+| `unique_given_bounds` | Lemma |  |
+| `uniqueness_lives_in_the_posits` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -1692,7 +1745,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Triangular numbers, the metric DOF as triangular, D=4 derived/clamped, a stability posit, D=4 just/grounded, D=4 one new posit, an ERR-level for dimension/DOF-model, and the DOF model bundling both.
 - **Role.** Honesty/posit-reduction leaf for dimension. Self-contained.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa, Arith, Lia; ToS: foundation.GaugePositReduction; ToS: foundation.StableDimension; ToS: foundation.KappaPositReduction
 - **E/R/R.** _Elements:_ треугольные числа; метрические DOF; D=4. _Roles:_ редукция постулатов = роль; D=4 на ОДНОМ новом постулате (стабильность). _Rules:_ metric_dof_triangular; D4_one_new_posit; stability_posit. _P4:_ конечные DOF (Element); ЧЕСТНО: D=4 опирается на 1 явный постулат стабильности, не чистый вывод.
 - **Classical counterpart.** No direct counterpart — an HONEST posit-reduction showing D=4 rests on one new posit (a stability posit), the metric DOF being triangular.
 - **Tags.** foundation, honesty, posit-reduction, dimension, methods
@@ -1701,8 +1754,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `triangular/triangular_4/triangular_double/metric_dof_triangular/D4_is_derived/D4_clamped/stability_posit` | Definition/Theorem | треугольные DOF, D=4 выведено/закреплено |
-| `D4_just/D4_just_grounded/D4_one_new_posit/ERRLevel/dim_level/dofmodel_level/residual_levels_distinct/dof_model_bundles_both/dimension_posit_reduction` | Theorem | ★ D=4 на одном явном постулате |
+| `triangular/triangular_4/triangular_double/metric_dof_triangular/D4_is_derived/D4_clamped/stability_posit` | Fixpoint/Lemma/Definition | треугольные DOF, D=4 выведено/закреплено |
+| `D4_just/D4_just_grounded/D4_one_new_posit/ERRLevel/dim_level/dofmodel_level/residual_levels_distinct/dof_model_bundles_both/dimension_posit_reduction` | Definition/Lemma/Inductive/Theorem | ★ D=4 на одном явном постулате |
 
 **Key lemmas (deep):**
 
@@ -1720,7 +1773,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Dimension is an element (16, 8), a between-powers role-limit (5, 7), and dimension is a finitization boundary.
 - **Role.** Vein-A/C leaf (dimension as finitization boundary). Self-contained (QArith).
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: Arith, Lia
 - **E/R/R.** _Elements:_ размерности (степени vs между-степенные). _Roles:_ целая размерность = Element (степень); между-степенная = role-limit. _Rules:_ dim_is_element; between_powers_role_limit; dimension_is_finitization_boundary. _P4:_ конечные размерности (Element); целая размерность=Element, дробная между степенями=role-limit — размерность как граница финитизации (вена A/C).
 - **Classical counterpart.** No classical counterpart — the vein-A/C statement that an integer dimension is an element (a perfect power) while a value between powers is a role-limit (dimension is a finitization boundary).
 - **Tags.** foundation, dimension, role-limit, vein-A, vein-C, new-framing
@@ -1729,7 +1782,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `dim_is_element/dim_element_16/dim_element_8/between_powers_role_limit/dim_role_limit_5/dim_role_limit_7/dimension_is_finitization_boundary` | Definition/Theorem | ★ целая размерность=Element, между=role-limit |
+| `dim_is_element/dim_element_16/dim_element_8/between_powers_role_limit/dim_role_limit_5/dim_role_limit_7/dimension_is_finitization_boundary` | Definition/Lemma/Theorem | ★ целая размерность=Element, между=role-limit |
 
 **Key lemmas (deep):**
 
@@ -1747,7 +1800,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A Fin (finite) flag, a discriminant-is-square test, a boost-345 finite element vs a boost-P finite role-limit, a compact disc not square, type doesn't fix Fin, a dimension locus with rank-preserving up-iteration, and three axes.
 - **Role.** Dimension-classification leaf (with a vein-A discriminant test). Self-contained (QArith).
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: foundation.GRQFTDiscriminantBridge; ToS: foundation.DimensionTwoAxes; ToS: analysis.Sqrt2Irrational
 - **E/R/R.** _Elements:_ типы преобразований (compact/noncompact/null); дискриминант. _Roles:_ тип = роль (rotation/boost/shear); finite-test через перфект-квадрат. _Rules:_ boost345_fin_element; boostP_fin_rolelimit; disc_is_square. _P4:_ конечные преобразования над Q (Element); finite-статус через перфект-квадрат дискриминант (вена A): boost345=Element, boostP=role-limit.
 - **Classical counterpart.** Classifying transformations as compact/noncompact/null (rotation/boost/shear) preserving definite/indefinite forms is standard Lie-group geometry; NEW only as a Q instance with a discriminant-square 'finite element' test.
 - **Tags.** foundation, dimension, compact-noncompact, vein-A, methods
@@ -1756,8 +1809,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Fin/disc_is_square/q_sqr_nonneg/boost345_fin_element/boostP_fin_rolelimit/compact_disc_not_square/type_does_not_fix_fin` | Definition/Theorem | ★ finite через перфект-квадрат (boost345 vs boostP) |
-| `DimLocus/dl_up/_rank/dl_up_preserves_type/_preserves_fin/dl_iter/dl_reach/dimension_three_axes` | Definition/Theorem | локус размерностей, ранг-сохранение |
+| `Fin/disc_is_square/q_sqr_nonneg/boost345_fin_element/boostP_fin_rolelimit/compact_disc_not_square/type_does_not_fix_fin` | Inductive/Definition/Lemma/Theorem | ★ finite через перфект-квадрат (boost345 vs boostP) |
+| `DimLocus/dl_up/_rank/dl_up_preserves_type/_preserves_fin/dl_iter/dl_reach/dimension_three_axes` | Record/Definition/Lemma/Fixpoint/Theorem | локус размерностей, ранг-сохранение |
 
 **Key lemmas (deep):**
 
@@ -1775,7 +1828,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A DimType (compact/noncompact/null), rotation compact / boost noncompact / shear null, compact preserves definite / noncompact indefinite, a locus with step up/down/flip-type, nesting changes rank but preserves type, type preserves rank, axes commute, and flip-type involutive.
 - **Role.** Dimension-classification leaf (type vs rank, two axes). Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa, Arith, Lia; ToS: foundation.NestedDimensionsOpenTower; ToS: foundation.GRQFTDiscriminantBridge
 - **E/R/R.** _Elements:_ типы преобразований; ранг; локус. _Roles:_ тип (compact/noncompact/null) и ранг = две независимые оси. _Rules:_ nesting_changes_rank; nesting_preserves_type; axes_commute. _P4:_ конечные локусы (Element); тип и ранг — две коммутирующие оси классификации.
 - **Classical counterpart.** Classifying transformation types (compact/noncompact/null) preserving definite/indefinite/degenerate forms, with a nesting that preserves type but changes rank, is standard; here a Q instance.
 - **Tags.** foundation, dimension, type-rank, methods
@@ -1784,8 +1837,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `DimType/is_compact/is_noncompact/is_null/rotation_is_compact/boost_is_noncompact/shear_is_null/compact_preserves_definite/noncompact_preserves_indefinite` | Definition/Theorem | типы (compact/noncompact/null) |
-| `Locus/step_up/_down/flip_type/locus_of/ascend_is_step_up/nesting_changes_rank/_preserves_type/type_preserves_rank/type_flip_changes/axes_commute/flip_type_involutive/iter_up/reach_grid/dimension_two_axes` | Definition/Theorem | ★ тип и ранг — две коммутирующие оси |
+| `DimType/is_compact/is_noncompact/is_null/rotation_is_compact/boost_is_noncompact/shear_is_null/compact_preserves_definite/noncompact_preserves_indefinite` | Inductive/Definition/Lemma | типы (compact/noncompact/null) |
+| `Locus/step_up/_down/flip_type/locus_of/ascend_is_step_up/nesting_changes_rank/_preserves_type/type_preserves_rank/type_flip_changes/axes_commute/flip_type_involutive/iter_up/reach_grid/dimension_two_axes` | Record/Definition/Lemma/Fixpoint/Theorem | ★ тип и ранг — две коммутирующие оси |
 
 **Key lemmas (deep):**
 
@@ -1803,7 +1856,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Minimal Clifford dimension at d=1/2/3, the Dirac dimension, dirac_d3 is 4, a 2x2 matrix algebra, sigma1/sigma3, anticommutator, sigma13 anticommutator components, and Pauli anticommute.
 - **Role.** Spin/Dirac leaf (Clifford dimension). Self-contained.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, Lqa; ToS: foundation.SpinFromChirality
 - **E/R/R.** _Elements:_ алгебра Клиффорда; матрицы Паули sigma1/sigma3. _Roles:_ размерность Дирака = роль (минимальный спинор); антикоммутатор как роль. _Rules:_ dirac_d3_is_4; pauli_anticommute; clifford_min_dim. _P4:_ конечные 2×2 матрицы (Element); минимальная размерность Дирака = 4 в d=3+1.
 - **Classical counterpart.** The minimal Clifford-algebra / Dirac spinor dimension in d dimensions (4 in d=3+1) and Pauli-matrix anticommutation are standard; here a Q instance.
 - **Tags.** foundation, dirac, clifford, methods
@@ -1812,8 +1865,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `clifford_min_dim/clifford_d1/_d2/_d3/dirac_dim/dirac_d3_is_4` | Definition/Theorem | ★ минимальная размерность Дирака = 4 |
-| `M2/mat_mul/mat_add/mat_zero/mat_id/sigma1/sigma3/anticomm/sigma13_ac_00/_01/_10/_11/pauli_anticommute/dirac_from_spin_synthesis` | Definition/Theorem | ★ Паули антикоммутируют |
+| `clifford_min_dim/clifford_d1/_d2/_d3/dirac_dim/dirac_d3_is_4` | Definition/Lemma | ★ минимальная размерность Дирака = 4 |
+| `M2/mat_mul/mat_add/mat_zero/mat_id/sigma1/sigma3/anticomm/sigma13_ac_00/_01/_10/_11/pauli_anticommute/dirac_from_spin_synthesis` | Definition/Lemma/Theorem | ★ Паули антикоммутируют |
 
 **Key lemmas (deep):**
 
@@ -1831,7 +1884,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A 2x2 matrix and determinant, a hopping term, the Wilson-Dirac 2-determinant (factored), a zero mode at m=0, a doubler at m=-2, only two zeros, and a nonzero kernel vector.
 - **Role.** Lattice-fermion leaf (Wilson-Dirac doubling). Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, Lqa
 - **E/R/R.** _Elements:_ решёточный оператор Вильсона-Дирака; детерминант. _Roles:_ нулевая мода = роль (m=0); дублёр = роль (m=-2). _Rules:_ zero_mode_at_m0; doubler_at_m_neg2; only_two_zeros. _P4:_ конечная 2×2 решётка (Element); нулевая мода m=0 и дублёр m=-2 (удвоение фермионов).
 - **Classical counterpart.** The Wilson-Dirac operator on a lattice with a massless zero mode and a doubler at m=-2 (fermion doubling) is standard lattice gauge theory; here a 2x2 Q instance.
 - **Tags.** foundation, dirac, lattice, methods
@@ -1840,8 +1893,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `M2/mat2_det/hop_2/wd_2/wd_2_det/wd_2_det_factored` | Definition/Theorem | Вильсон-Дирак детерминант |
-| `zero_mode_at_m0/doubler_at_m_neg2/only_two_zeros/kernel_vec_m0/kernel_check_0/_1/kernel_nonzero/dirac_on_lattice_synthesis` | Theorem | ★ нулевая мода m=0, дублёр m=-2 |
+| `M2/mat2_det/hop_2/wd_2/wd_2_det/wd_2_det_factored` | Definition/Lemma | Вильсон-Дирак детерминант |
+| `zero_mode_at_m0/doubler_at_m_neg2/only_two_zeros/kernel_vec_m0/kernel_check_0/_1/kernel_nonzero/dirac_on_lattice_synthesis` | Lemma/Definition/Theorem | ★ нулевая мода m=0, дублёр m=-2 |
 
 **Key lemmas (deep):**
 
@@ -1859,7 +1912,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Metric/conformal/volume DOF (all 4), order+number DOF = 4, a discrete-geometry/chain-geometry, a claim-status type, the Hauptvermutung is open, and three pieces proven.
 - **Role.** Synthesis/meta leaf (discrete geometry) with an honest open-problem flag. Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Arith, Lia, List; ToS: foundation.CausalOrderGeometry; ToS: foundation.NumberIsVolume
 - **E/R/R.** _Elements:_ DOF (метрика/конформ/объём); порядок+число. _Roles:_ узел-синтез: геометрия из порядка+числа; Hauptvermutung ОТКРЫТА. _Rules:_ order_plus_number_dof_4; hauptvermutung_is_open; three_pieces_proven. _P4:_ конечные DOF (Element); ЧЕСТНО: 3 части доказаны, Hauptvermutung открыта (не over-claim).
 - **Classical counterpart.** Reconstructing geometry from order + number (metric/conformal/volume DOF) is the causal-set program; NEW only as a synthesis that HONESTLY flags the Hauptvermutung as open (three pieces proven).
 - **Tags.** foundation, discrete-geometry, honest, methods
@@ -1868,8 +1921,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `metric_dof/conformal_dof/volume_dof/metric_dof_4/conformal_dof_4/order_plus_number_dof_4/order_plus_number_dof/DiscreteGeometry/chain_geometry` | Definition/Theorem | DOF = 4 из порядка+числа |
-| `ClaimStatus/Claim/status/hauptvermutung_is_open/three_pieces_proven/discrete_geometry_synthesis` | Definition/Theorem | ★ ЧЕСТНО: Hauptvermutung открыта |
+| `metric_dof/conformal_dof/volume_dof/metric_dof_4/conformal_dof_4/order_plus_number_dof_4/order_plus_number_dof/DiscreteGeometry/chain_geometry` | Definition/Lemma/Record | DOF = 4 из порядка+числа |
+| `ClaimStatus/Claim/status/hauptvermutung_is_open/three_pieces_proven/discrete_geometry_synthesis` | Inductive/Definition/Lemma/Theorem | ★ ЧЕСТНО: Hauptvermutung открыта |
 
 **Key lemmas (deep):**
 
@@ -1887,7 +1940,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A characteristic value, has-rational-eigenvalue, a Q-discriminant, the discriminant-is-square, the eig<->square bridge both ways, rational-eigenvalue-iff-disc-square, a decision procedure over Z, boost-345 has an eigenvalue, and Fibonacci has none.
 - **Role.** Vein-A leaf (discriminant decides rational eigenvalue, the 'iff'). Self-contained (QArith).
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: foundation.H1ConstructivityDecidable
 - **E/R/R.** _Elements:_ дискриминант 2×2; собственные значения. _Roles:_ перфект-квадрат дискриминант = роль-решатель (рациональное с.з. ⟺ квадрат). _Rules:_ rational_eigenvalue_iff_disc_square; decide_rational_eigenvalue_Z; fibonacci_no_eig. _P4:_ конечные дискриминанты над Q (Element); рациональное с.з. ⟺ дискриминант-квадрат (РЕШАЕМО): boost345 имеет, Фибоначчи (золотое) — нет (вена A, ⟺).
 - **Classical counterpart.** That a 2x2 matrix has a rational eigenvalue iff its discriminant is a perfect square is elementary; NEW is the vein-A 'complete' framing with a decision procedure and a sharp contrast (boost-345 has an eigenvalue, Fibonacci/golden does not).
 - **Tags.** foundation, discriminant, eigenvalue, vein-A, new-framing
@@ -1896,8 +1949,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `charval/has_rat_eig/discQ/disc_is_square_Q/eig_to_square/square_to_eig/rational_eigenvalue_iff_disc_square/disc_bridge` | Definition/Theorem | ★ рациональное с.з. ⟺ дискриминант-квадрат |
-| `decide_rational_eigenvalue_Z/boost345_has_eig/fibonacci_no_eig/discriminant_complete_eigenvalue` | Theorem | ★ решатель; boost345 имеет, Фибоначчи нет |
+| `charval/has_rat_eig/discQ/disc_is_square_Q/eig_to_square/square_to_eig/rational_eigenvalue_iff_disc_square/disc_bridge` | Definition/Lemma/Theorem | ★ рациональное с.з. ⟺ дискриминант-квадрат |
+| `decide_rational_eigenvalue_Z/boost345_has_eig/fibonacci_no_eig/discriminant_complete_eigenvalue` | Lemma/Example/Theorem | ★ решатель; boost345 имеет, Фибоначчи нет |
 
 **Key lemmas (deep):**
 
@@ -1915,7 +1968,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** The Distinction type and distinction_of, every prop distinguishes, L1 stability (negative stable), L2 exclusivity, L3 totality, L4 self-grounding (contrapositive), a distinction count (zero/one/two, successor), co-constitution, true/false distinctions, decidability, and the five properties of a distinction.
 - **Role.** ROOT of the entire foundation chain (Distinction -> ERR -> SM -> L5). Sole-source of the L3 axiom 'classic' (CLAUDE.md). 53+ files depend on this lineage. Self-contained. June 2026 wave-4 tail: co_constitution was vacuous ((P -> exists Q, Q = ~P) with hypotheses unused) -> one-act simultaneity: positive (distinction_of P) = P and negative = ~P, both by reflexivity from the SINGLE act (statement-only change; .vo not rebuilt in place, text verified via temp copy).
 - **Counts.** Qed 20 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, List, Classical_Prop
 - **E/R/R.** _Elements:_ примитив Distinction; положительная/отрицательная стороны. _Roles:_ различение = корневая роль; L1-L4 как роли-свойства различения. _Rules:_ L1_stability; L2_exclusivity; L3_totality; L4_self_grounding. _P4:_ конечный счётчик различений (Element); НЕСЁТ аксиому classic (L3=исключённое третье) — единственный источник; корень всей foundation.
 - **Classical counterpart.** Spencer-Brown's 'Laws of Form' (the primitive act of distinction) and the law of excluded middle are the conceptual ancestors; NEW is the formalization of a Distinction primitive carrying the five ToS laws (L1 stability, L2 exclusivity, L3 totality, L4 self-grounding) AND being the sole source of the project's L3 axiom 'classic'.
 - **Tags.** foundation, distinction, L1-L4, classic-axiom, root, synthesis+observation
@@ -1925,10 +1978,10 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Distinction/distinction_of/every_prop_distinguishes` | Definition/Theorem | примитив различения |
+| `Distinction/distinction_of/every_prop_distinguishes` | Record/Definition/Theorem | примитив различения |
 | `L1_stability/L1_negative_stable/L2_exclusivity/L3_totality/L4_self_grounding/L4_contrapositive` | Theorem | ★ пять законов L1-L4 как свойства различения |
-| `distinction_count/zero_distinctions/one_distinction_exists/two_distinctions_exist/distinction_count_succ/_any/co_constitution` | Definition/Theorem | счётчик различений, со-конституция |
-| `true_distinction_positive/_negative/false_distinction_positive/distinction_decidable/distinction_and/distinction_or/five_properties_of_distinction/distinction_theorem_count` | Theorem | ★ разрешимость, пять свойств различения |
+| `distinction_count/zero_distinctions/one_distinction_exists/two_distinctions_exist/distinction_count_succ/_any/co_constitution` | Definition/Lemma | счётчик различений, со-конституция |
+| `true_distinction_positive/_negative/false_distinction_positive/distinction_decidable/distinction_and/distinction_or/five_properties_of_distinction/distinction_theorem_count` | Lemma/Theorem/Definition | ★ разрешимость, пять свойств различения |
 
 **Key lemmas (deep):**
 
@@ -1947,18 +2000,19 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Distinction sharpness (at 0/1/2, bounded), coherence (positive, plus sharpness), measurement completing (at 9, 99, eventually, concrete), valid/complementary weights, and the Born rule as the distinction weight.
 - **Role.** Core process file (in CLAUDE.md key defs: distinction_sharpness, coherence). Vein-C bridge distinction->QM. Self-contained (QArith).
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, Lqa; ToS: foundation.Distinction
 - **E/R/R.** _Elements:_ острота различения (sharpness); когерентность. _Roles:_ различение = процесс (sharpness+coherence); измерение = роль-завершение. _Rules:_ measurement_eventually_completes; coherence_plus_sharpness; born_rule_is_distinction_weight. _P4:_ каждая стадия остроты конечна (Element); измерение ЗАВЕРШАЕТСЯ как процесс (role-limit); правило Борна = вес различения (вена C).
 - **Classical counterpart.** Modelling measurement as a sharpening process and the Born weights as complementary is standard QM intuition; NEW is the vein-C framing that a distinction is a PROCESS (sharpness + coherence) whose measurement eventually completes, with the Born rule as the distinction weight.
 - **Tags.** foundation, distinction-process, born-rule, vein-C, new-framing
 
-**Lemmas (3):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
-| `distinction_sharpness/sharpness_0/_1/_2/sharpness_bounded_0/_1/_2/coherence/coherence_at_0/_1/_2/coherence_positive/coherence_plus_sharpness` | Definition/Theorem | ★ острота + когерентность |
+| `distinction_sharpness/sharpness_0/_1/_2/sharpness_bounded_0/_1/_2/coherence/coherence_at_0/_1/_2/coherence_positive/coherence_plus_sharpness` | Definition/Lemma/Theorem | ★ острота + когерентность |
 | `measurement_complete/measurement_at_9/_99/measurement_eventually_completes/_concrete` | Theorem | ★ измерение завершается (процесс) |
-| `valid_weight/complementary_weights/born_rule_is_distinction_weight/distinction_process_summary/_theorem_count` | Theorem | ★ правило Борна = вес различения |
+| `measurement_completes_concrete` | Theorem |  |
+| `valid_weight/complementary_weights/born_rule_is_distinction_weight/distinction_process_summary/_theorem_count` | Definition/Theorem | ★ правило Борна = вес различения |
 
 **Key lemmas (deep):**
 
@@ -1977,18 +2031,27 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Repeats-at / no-repetition, SM no repetition, minimal ND, SM is minimal, nontrivial depth, depth-2/3 nontrivial/terminal, the minimal depth-2 is 3, uniqueness 321 (strong), SM total is 6, SM unique minimal, all different, and uniqueness gives generators.
 - **Role.** Distinction->SM leaf (321 from minimal distinction). SM-from-distinction OVER-BRANDED. Self-contained.
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, PeanoNat, List; ToS: foundation.Distinction; ToS: foundation.NestedDistinction; ToS: foundation.LawsFromDistinction; ToS: foundation.ERRFromDistinction; ToS: foundation.GaugePositReduction
 - **E/R/R.** _Elements:_ вложенные различения; глубина; повторение. _Roles:_ минимальное не-повторяющееся различение = роль (321); генераторы из уникальности. _Rules:_ sm_unique_minimal; uniqueness_321; three_gen_from... _P4:_ конечная глубина (Element); 321 из минимального не-повторяющегося различения; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS argument that the minimal non-repeating nested distinction has depth-2 structure 3-2-1 giving the SM '321', uniquely (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, distinction, 321, over-branded, methods
 - **Notes.** 08.12.2026 (аудит foundation, шаг 38, слово автора «Все А - делай»: 206-а, 209-а): слова приведены к формулам на 22 строках. Что держат формулы: repeats_at и no_repetition — определения о числах ролей; законы L1 и L4 в формулы не входят («без повтора числа ролей» — посылка файла о числах; по слову автора о двух вариантах нового различения у двух уровней может быть по две стороны). is_minimal_nd минимальности не содержит: при трёх уровнях это ровно три числовых условия — 2, не меньше 3, 1 (is_minimal_nd_at_depth3), строка «без повторения» из них следует, и набор [2,4,1] определение проходит (alt_passes_is_minimal_nd). Граница «не меньше трёх» следует из «без повтора», двоичного первого уровня и нетривиального второго (no_repetition_gives_the_bound — связка с depth2_no_repeat_is_two_premises корневого файла). depth2_minimum_is_3 — третий конъюнкт посылки; minimal_depth2_is_3 держит «= 3» среди посылок. Ровно три доказано при добавочной посылке «всего ролей шесть» (forced_321_given_total6); при ограничениях файла и трёх уровнях она равносильна посылке «берётся наименьшее» файла GaugePositReduction.v (total6_iff_the_least_is_taken). repeats_at не читает глубину (repeats_at_does_not_read_the_depth). Счёт 12 = 8 + 3 + 1 — с отдельной константой для U(1); групп в файле нет. Добавлено пять утверждений, все «Closed under the global context»; имена прежних не менялись; в новом разделе подключён GaugePositReduction.v. Строка 33 (запись L1 «A = A») не менялась.
 
-**Lemmas (2):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
-| `repeats_at/no_repetition/sm_no_repetition/constant_repeats/primary_no_repetition/is_minimal_nd/sm_is_minimal/nontrivial_at/depth2_nontrivial/depth1_nontrivial/depth3_terminal` | Definition/Theorem | минимальное не-повторяющееся различение |
+| `repeats_at/no_repetition/sm_no_repetition/constant_repeats/primary_no_repetition/is_minimal_nd/sm_is_minimal/nontrivial_at/depth2_nontrivial/depth1_nontrivial/depth3_terminal` | Definition/Lemma/Theorem | минимальное не-повторяющееся различение |
 | `depth2_not_2/depth3_not_2/depth3_ne_depth2/minimal_depth2_is_3/depth2_minimum_is_3/uniqueness_321/_strong/sm_total_is_6/sm_unique_minimal/sm_all_different/sm_depth_order/uniqueness_gives_generators/distinction_repetition_summary/_count` | Theorem | ★ 321 из уникального минимального различения |
+| `roles_given_minimal_weak` | Theorem |  |
+| `forced_321_given_total6` | Theorem |  |
+| `sm_roles_given_total6` | Corollary |  |
+| `total_6_is_the_deciding_posit` | Theorem |  |
+| `is_minimal_nd_at_depth3` | Theorem |  |
+| `alt_passes_is_minimal_nd` | Theorem |  |
+| `no_repetition_gives_the_bound` | Theorem |  |
+| `total6_iff_the_least_is_taken` | Theorem |  |
+| `repeats_at_does_not_read_the_depth` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2006,18 +2069,27 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Dimension D, metric/gauge/total DOF (10/3/13), sin^2/kappa/alpha from DOF, sin^2 = 3/13, kappa = 1/10, alpha_EM = 3/130, alpha_inv > 43, sin^2 matches experiment, error < 1 per-mille.
 - **Role.** SM-physics leaf (DOF-ratio constants). sin^2(theta_W)=3/13 OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, Lqa, Qabs
 - **E/R/R.** _Elements:_ степени свободы (метрика 10 / калибровка 3 / всего 13). _Roles:_ константы = роли-отношения DOF (sin²θ_W, kappa, alpha). _Rules:_ sin2_is_3_over_13; kappa_is_1_over_10; alpha_EM_is_3_over_130. _P4:_ конечный подсчёт DOF (Element); sin²θ_W=3/13 OVER-BRANDED (древесная оценка ~0.19% от PDG, не предсказание).
 - **Classical counterpart.** Writing sin^2(theta_W) and alpha as degree-of-freedom ratios at tree level is a known relation; NEW only as a rational instance — and sin^2(theta_W)=3/13, kappa=1/10, alpha=3/130 are OVER-BRANDED tree estimates.
 - **Tags.** foundation, weinberg-angle, 3/13, over-branded, methods
 - **Notes.** 09.12.2026 (аудит foundation, шаг 51, слово автора «Все А - делай»: 264-а): слова приведены к формулам на 11 строках. Что держат формулы: D = 4, n_metric = 10, n_gauge = 3, n_total = 13 — определения, леммы их вычисляют; sin2_from_DOF есть n_gauge / n_total по определению — форма a/(a+b) вписана в определение; закон L1 в формулы не входит, L1 стоит только в имени rank_underdetermined_by_L1 (литералы 6, 10, 20 дают 1/3, 3/13, 3/23); kappa_from_DOF и alpha_EM_from_DOF заданы определениями, alpha_EM_inv_gt_43 сравнивает два литерала; сравнения с измеренным значением alpha нет. Новое (всё без аксиом): sin2_at_rank_frac — значение на ранге b есть 3/(3+b); the_value_determines_the_rank — разные ранги дают разные значения, для всех рангов; three_thirteenths_exactly_at_rank_ten — 3/13 стоит ровно на ранге 10: значение и ранг фиксируют друг друга; sin2_from_DOF_is_the_value_at_rank_n_metric — связка двух определений; the_rank_ten_value_is_within_one_permille_of_the_datum — модуль разности с 2312/10000 меньше 1/1000, одной формулой; the_inverse_of_alpha_from_DOF — обратная к alpha_EM_from_DOF равна 130/3 и больше 43. В формулы файла не входят: числа 6 и 20 как счёты 4D-метрики и отбор по данным среди трёх рангов (стоят в MetricDOFJustification.v), локальность, счёт постулатов (stdlib/JustificationRegress.v не подключён) — это чтение. В новом разделе подключён Qabs стандартной библиотеки. Утверждений 12 → 18, все «Closed under the global context».
 
-**Lemmas (2):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
-| `D/n_metric/n_gauge/n_total/sin2_from_DOF/kappa_from_DOF/alpha_EM_from_DOF/n_metric_is_10/n_gauge_is_3/n_total_is_13` | Definition/Theorem | DOF 10/3/13 |
-| `sin2_is_3_over_13/kappa_is_1_over_10/alpha_EM_is_3_over_130/alpha_EM_inv_gt_43/sin2_match_experiment/error_less_than_one_permille/DOF_counting_synthesis` | Theorem | ★ sin²θ_W=3/13 (OVER-BRANDED) |
+| `D/n_metric/n_gauge/n_total/sin2_from_DOF/kappa_from_DOF/alpha_EM_from_DOF/n_metric_is_10/n_gauge_is_3/n_total_is_13` | Definition/Lemma | DOF 10/3/13 |
+| `sin2_is_3_over_13/kappa_is_1_over_10/alpha_EM_is_3_over_130/alpha_EM_inv_gt_43/sin2_match_experiment/error_less_than_one_permille/DOF_counting_synthesis` | Lemma/Theorem | ★ sin²θ_W=3/13 (OVER-BRANDED) |
+| `sin2_at_rank` | Definition |  |
+| `rank_underdetermined_by_L1` | Lemma |  |
+| `sin2_3_13_is_forced_given_a_data_selected_rank` | Theorem |  |
+| `sin2_at_rank_frac` | Lemma |  |
+| `the_value_determines_the_rank` | Theorem |  |
+| `three_thirteenths_exactly_at_rank_ten` | Theorem |  |
+| `sin2_from_DOF_is_the_value_at_rank_n_metric` | Theorem |  |
+| `the_rank_ten_value_is_within_one_permille_of_the_datum` | Theorem |  |
+| `the_inverse_of_alpha_from_DOF` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2035,7 +2107,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A scale-flow (nondecreasing, bounded-above/unbounded), a flow element vs role-limit, a linear flow (element/role-limit sides, correct), a boundary representation, static/structured-flow decidable, and general-flow undecidable.
 - **Role.** Vein-A leaf (the DYNAMIC decidable boundary, with an honest undecidable case). Self-contained (QArith).
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, ZArith, Lia, Lqa
 - **E/R/R.** _Elements:_ потоки (scale-flow); ограниченные/неограниченные. _Roles:_ динамическая граница = роль-решатель (поток→Element vs role-limit). _Rules:_ structured_flow_decidable; general_flow_undecidable; flow_element/flow_role_limit. _P4:_ конечные потоки над Q (Element); СТРУКТУРИРОВАННЫЕ потоки решаемы (Element vs role-limit), ОБЩИЕ — честно неразрешимы (вена A, динамическая граница).
 - **Classical counterpart.** Deciding whether a bounded monotone sequence converges is constructively non-trivial; NEW is the vein-A framing of a DYNAMIC finitization boundary: structured flows are decidable (element vs role-limit), but general flows are honestly undecidable.
 - **Tags.** foundation, dynamic-boundary, decidable, vein-A, new-framing
@@ -2044,9 +2116,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `ScaleFlow/nondecreasing/bounded_above/unbounded/flow_element/flow_role_limit/arch_nat/Qle_of_nat_le` | Definition/Theorem | потоки, Element vs role-limit |
-| `lin/lin_nondecreasing/lin_element/lin_role_limit/lin_side_element_b/lin_side_correct_element/_role_limit/BoundaryRep` | Definition/Theorem | линейный поток решаем |
-| `boundary_decidable/static_value_decidable/structured_flow_decidable/general_flow_undecidable/dynamic_boundary_frontier` | Theorem | ★ структурир. решаемы, ОБЩИЕ неразрешимы |
+| `ScaleFlow/nondecreasing/bounded_above/unbounded/flow_element/flow_role_limit/arch_nat/Qle_of_nat_le` | Definition/Lemma | потоки, Element vs role-limit |
+| `lin/lin_nondecreasing/lin_element/lin_role_limit/lin_side_element_b/lin_side_correct_element/_role_limit/BoundaryRep` | Definition/Lemma/Inductive | линейный поток решаем |
+| `boundary_decidable/static_value_decidable/structured_flow_decidable/general_flow_undecidable/dynamic_boundary_frontier` | Definition/Lemma/Theorem | ★ структурир. решаемы, ОБЩИЕ неразрешимы |
 
 **Key lemmas (deep):**
 
@@ -2064,7 +2136,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A nat-flow (nondecreasing, bounded, eventually-const, monotone), eventually-const bounded, ge-id unbounded, const/id flows, a flow-kind, a decidable side, eventually-const/dominates-id decidable, and general r.e. undecidable.
 - **Role.** Vein-A leaf (decidability frontier of flows, the honest boundary). Self-contained.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Arith, Lia
 - **E/R/R.** _Elements:_ nat-потоки (eventually-const / dominates-id). _Roles:_ фронтир разрешимости = роль; решаемая сторона vs общий r.e. случай. _Rules:_ ev_const_decidable; dominates_id_decidable; general_re_undecidable. _P4:_ конечные потоки (Element); фронтир: eventually-const/dominates-id РЕШАЕМЫ, общий r.e. — неразрешим (вена A).
 - **Classical counterpart.** Constructive frontier of decidability for monotone sequences; NEW is the vein-A framing where eventually-constant / dominates-id flows are decidable but the general r.e. case is undecidable.
 - **Tags.** foundation, dynamic-boundary, frontier, vein-A, new-framing
@@ -2073,8 +2145,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `NatFlow/nf_nondecreasing/nf_bounded/nf_eventually_const/nf_mono/ev_const_bounded/ge_id_unbounded/const_flow/const_nondecreasing/const_element/id_flow/id_nondecreasing/id_role_limit` | Definition/Theorem | потоки, const=Element, id=role-limit |
-| `FlowKind/decidable_side/ev_const_decidable/dominates_id_decidable/general_re_undecidable/dynamic_boundary_frontier_nat` | Definition/Theorem | ★ фронтир: решаемая сторона vs общий r.e. |
+| `NatFlow/nf_nondecreasing/nf_bounded/nf_eventually_const/nf_mono/ev_const_bounded/ge_id_unbounded/const_flow/const_nondecreasing/const_element/id_flow/id_nondecreasing/id_role_limit` | Definition/Lemma | потоки, const=Element, id=role-limit |
+| `FlowKind/decidable_side/ev_const_decidable/dominates_id_decidable/general_re_undecidable/dynamic_boundary_frontier_nat` | Inductive/Definition/Lemma/Theorem | ★ фронтир: решаемая сторона vs общий r.e. |
 
 **Key lemmas (deep):**
 
@@ -2092,7 +2164,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A nat-flow (nondecreasing, bounded, eventually-const, monotone), LPO, MCT_nat, any-true (monotone, last, spec), an LPO flow, MCT implies LPO and LPO implies MCT, and the boundary frontier is LPO.
 - **Role.** Vein-A flagship (the dynamic boundary = LPO, the sharp constructive characterization). Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Arith, Lia, Bool
 - **E/R/R.** _Elements:_ nat-потоки; LPO; MCT. _Roles:_ динамическая граница = роль, ЭКВИВАЛЕНТНАЯ LPO. _Rules:_ mct_implies_lpo; lpo_implies_mct; boundary_frontier_is_lpo. _P4:_ конечные потоки (Element); ДИНАМИЧЕСКАЯ граница финитизации ⟺ LPO — резкая конструктивная характеризация (вена A).
 - **Classical counterpart.** The Limited Principle of Omniscience (LPO) and the Monotone Convergence Theorem are constructive-analysis staples; NEW is the SHARP identification that the dynamic finitization boundary (deciding if a bounded monotone flow is element vs role-limit) IS equivalent to LPO.
 - **Tags.** foundation, LPO, dynamic-boundary, MCT, vein-A, new-framing
@@ -2101,8 +2173,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `NatFlow/nf_nondecreasing/nf_bounded/nf_eventually_const/nf_mono/LPO/MCT_nat/any_true/_mono/_last/_spec` | Definition/Theorem | потоки, LPO, MCT, any_true |
-| `f_lpo/f_lpo_nondecreasing/_bounded/mct_implies_lpo/lpo_implies_mct/boundary_frontier_is_lpo` | Theorem | ★ граница ⟺ LPO (MCT⟺LPO) |
+| `NatFlow/nf_nondecreasing/nf_bounded/nf_eventually_const/nf_mono/LPO/MCT_nat/any_true/_mono/_last/_spec` | Definition/Lemma/Fixpoint | потоки, LPO, MCT, any_true |
+| `f_lpo/f_lpo_nondecreasing/_bounded/mct_implies_lpo/lpo_implies_mct/boundary_frontier_is_lpo` | Definition/Lemma/Theorem | ★ граница ⟺ LPO (MCT⟺LPO) |
 
 **Key lemmas (deep):**
 
@@ -2120,7 +2192,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Gauge roles/generators, gauge terminates, is-element-finite, gauge bounded, gauge not monotone, total roles/generators, a gauge flux that telescopes, and the flux total.
 - **Role.** Distinction->SM leaf (gauge hierarchy as element-finite flow). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Lqa
 - **E/R/R.** _Elements:_ калибровочная иерархия (роли/генераторы); поток flux. _Roles:_ калибровка = роль-поток (терминирующий, ограниченный = Element). _Rules:_ gauge_is_element_finite; gauge_flux_telescopes; gauge_terminates. _P4:_ конечная калибровочная иерархия (Element); калибровка = element-finite поток (терминирует); SM-framing OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS argument that the gauge hierarchy is an element-finite (terminating, bounded) flow whose flux telescopes (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, gauge-hierarchy, over-branded, methods
@@ -2129,8 +2201,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `gauge_roles/gauge_gens/gauge_terminates/is_element_finite/gauge_is_element_finite/gauge_bounded/gauge_not_monotone` | Definition/Theorem | ★ калибровка = element-finite поток |
-| `gauge_total_roles/gauge_total_gens/gauge_flux/gauge_flux_telescopes/gauge_flux_total/dynamized_gauge_hierarchy` | Theorem | поток flux телескопирует |
+| `gauge_roles/gauge_gens/gauge_terminates/is_element_finite/gauge_is_element_finite/gauge_bounded/gauge_not_monotone` | Definition/Lemma | ★ калибровка = element-finite поток |
+| `gauge_total_roles/gauge_total_gens/gauge_flux/gauge_flux_telescopes/gauge_flux_total/dynamized_gauge_hierarchy` | Lemma/Definition/Theorem | поток flux телескопирует |
 
 **Key lemmas (deep):**
 
@@ -2148,7 +2220,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A symmetric 2-tensor, Einstein preserves symmetry, a field with divergence and scaling, divergence scales, conservation from Bianchi, and Einstein is a rule-element coupling.
 - **Role.** Gravity leaf (Einstein equation as ERR coupling). Self-contained.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa
 - **E/R/R.** _Elements:_ симметричный 2-тензор; поле; дивергенция. _Roles:_ уравнение Эйнштейна = роль-связь правило↔элемент; сохранение из Бианки. _Rules:_ einstein_preserves_symmetry; conservation_from_bianchi; einstein_is_rule_element_coupling. _P4:_ конечные тензоры (Element); сохранение из тождества Бианки (∂∂=0); Эйнштейн как ERR-связь.
 - **Classical counterpart.** That the Einstein tensor is symmetric and divergence-free (conservation from the Bianchi identity) is standard GR; NEW only as the ToS framing of Einstein's equation as a rule-element coupling.
 - **Tags.** foundation, einstein, gravity, ERR, methods
@@ -2157,8 +2229,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Tensor2/symmetric/einstein_preserves_symmetry/Field/ddiv/scale/ddiv_scale` | Definition/Theorem | тензор, дивергенция |
-| `conservation_from_bianchi/einstein_is_rule_element_coupling` | Theorem | ★ сохранение из Бианки; Эйнштейн = ERR-связь |
+| `Tensor2/symmetric/einstein_preserves_symmetry/Field/ddiv/scale/ddiv_scale` | Definition/Lemma | тензор, дивергенция |
+| `conservation_from_bianchi/einstein_is_rule_element_coupling` | Lemma/Theorem | ★ сохранение из Бианки; Эйнштейн = ERR-связь |
 
 **Key lemmas (deep):**
 
@@ -2176,7 +2248,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A 2x2 matrix (trace, determinant), hydrogen/helium kinetic matrices and energies (diagonal, negative), distinct energies, helium lower, trace = eigenvalue sum, determinant = eigenvalue product, content determines trace, and various trace identities.
 - **Role.** E/R/R atomic-energy leaf (energy from matrix content). Self-contained (QArith).
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia
 - **E/R/R.** _Elements:_ 2×2 матрицы (H/He); след/детерминант. _Roles:_ энергия = роль из содержания матрицы (след=сумма с.з.). _Rules:_ trace_is_eigenvalue_sum; content_determines_trace; helium_lower. _P4:_ конечные 2×2 матрицы над Q (Element); энергия из следа (содержания матрицы).
 - **Classical counterpart.** That a diagonal Hamiltonian's trace is the eigenvalue sum and the determinant the product (energy from the matrix content) is elementary linear algebra; here a Q instance for H/He.
 - **Tags.** foundation, energy, trace, err, exposition
@@ -2185,8 +2257,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Mat2/trace_M/det_M/T_hydrogen/_trace/_det/E_hydrogen/_is_diagonal/_negative/T_helium/E_helium/_trace/_det/_is_diagonal/_negative/energies_distinct/helium_lower` | Definition/Theorem | H/He энергии из следа |
-| `trace_is_eigenvalue_sum/det_is_eigenvalue_product/content_determines_trace/T_zero/zero_trace/zero_det/T_identity/identity_trace/_det/T_traceless/traceless_trace/trace_additive_diag/distinct_diagonal_distinct_trace` | Theorem | ★ след=сумма с.з., содержание определяет след |
+| `Mat2/trace_M/det_M/T_hydrogen/_trace/_det/E_hydrogen/_is_diagonal/_negative/T_helium/E_helium/_trace/_det/_is_diagonal/_negative/energies_distinct/helium_lower` | Record/Definition/Lemma | H/He энергии из следа |
+| `trace_is_eigenvalue_sum/det_is_eigenvalue_product/content_determines_trace/T_zero/zero_trace/zero_det/T_identity/identity_trace/_det/T_traceless/traceless_trace/trace_additive_diag/distinct_diagonal_distinct_trace` | Lemma/Definition | ★ след=сумма с.з., содержание определяет след |
 
 **Key lemmas (deep):**
 
@@ -2204,7 +2276,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A 2x2 energy matrix, e-trace, energy from content, energy from trace, distinct energies, zero content = zero energy, trace additive, energy scales, H/He energies, He lower than H, a unique ground state, and trace invariant.
 - **Role.** Synthesis leaf (energy from trace). Self-contained (QArith).
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia
 - **E/R/R.** _Elements:_ энергетическая матрица; след. _Roles:_ узел-синтез: энергия = след содержания. _Rules:_ synth_energy_from_trace; synth_He_lower_than_H; synth_trace_invariant_diag. _P4:_ конечные матрицы над Q (Element); энергия из следа, инвариантного к диагонали.
 - **Classical counterpart.** Energy as the trace of a content matrix (additive, scaling, He below H, trace invariant) is elementary; here a synthesis over Q.
 - **Tags.** foundation, synthesis, energy, exposition
@@ -2213,8 +2285,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `EMat2/e_trace/E_from_content/synth_energy_from_trace/synth_distinct_energies/synth_zero_content_zero_energy/e_add/synth_trace_additive/e_scale/synth_energy_scales` | Definition/Theorem | энергия из следа, аддитивность |
-| `synth_H/synth_He/synth_H_energy/synth_He_energy/synth_He_lower_than_H/synth_ground_state_unique/synth_grand_energy/synth_trace_invariant_diag` | Theorem | ★ He ниже H, след инвариантен |
+| `EMat2/e_trace/E_from_content/synth_energy_from_trace/synth_distinct_energies/synth_zero_content_zero_energy/e_add/synth_trace_additive/e_scale/synth_energy_scales` | Record/Definition/Lemma | энергия из следа, аддитивность |
+| `synth_H/synth_He/synth_H_energy/synth_He_energy/synth_He_lower_than_H/synth_ground_state_unique/synth_grand_energy/synth_trace_invariant_diag` | Definition/Lemma | ★ He ниже H, след инвариантен |
 
 **Key lemmas (deep):**
 
@@ -2232,7 +2304,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Powers of two over Q, Ising counts 1-5, Ising doubles, step counts, and positivity.
 - **Role.** Thermodynamic leaf (exact entropy = bit count). Self-contained (QArith).
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ Изинг-микросостояния; степени двойки. _Roles:_ энтропия = роль-счёт (удваивается на спин). _Rules:_ ising_doubles; pow_Q_positive. _P4:_ конечные степени двойки над Q (Element); энтропия = точный счёт (2^n).
 - **Classical counterpart.** That an Ising/binary system's microstate count doubles per spin (entropy = bit count, 2^n) is elementary statistical mechanics; here a tiny Q instance.
 - **Tags.** foundation, entropy, ising, exposition
@@ -2241,7 +2313,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `two_pow_Q/ising_1/_2/_3/_4/_5/ising_doubles/step_1/_2/_3/_4/_5/pow_Q_positive_1/_5/_3` | Definition/Theorem | ★ Изинг удваивается (2^n) |
+| `two_pow_Q/ising_1/_2/_3/_4/_5/ising_doubles/step_1/_2/_3/_4/_5/pow_Q_positive_1/_5/_3` | Fixpoint/Lemma | ★ Изинг удваивается (2^n) |
 
 **Key lemmas (deep):**
 
@@ -2259,7 +2331,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An equal-pair uniform, sectors partition, an indistinguishability posit, an equivariance posit, indifference opened/grounded (two parts), sectors/locality posits, reference opened/grounded, an ERR-law atom, equivariance shadows L2, locality shadows P1, and atoms are framework-affine.
 - **Role.** Honesty/bedrock leaf for equipartition (explicit posits). Self-contained.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa, Arith, Lia; ToS: foundation.GaugePositReduction; ToS: foundation.KappaPositReduction
 - **E/R/R.** _Elements:_ секторы; постулаты (неразличимость, эквивариантность). _Roles:_ равнораспределение = роль на ЯВНЫХ постулатах, «тенящих» L1/L2/P1. _Rules:_ indistinguishability_posit; equivariance_shadows_L2; locality_shadows_P1. _P4:_ конечные секторы (Element); ЧЕСТНО: равнораспределение опирается на явные постулаты (тени законов), не чистый вывод.
 - **Classical counterpart.** The principle of indifference / equipartition (uniform over indistinguishable sectors) is classical; NEW is the HONEST framing that it rests on explicit posits (indistinguishability, equivariance) that 'shadow' L1/L2/P1.
 - **Tags.** foundation, honesty, equipartition, methods
@@ -2268,8 +2340,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `equal_pair_uniform/sectors_partition/indistinguishability_posit/equivariance_posit/indifference_opened/_grounded/_two_parts/sectors_posit/locality_posit/reference_opened/_grounded/_two_parts` | Definition/Theorem | постулаты равнораспределения |
-| `ERRLaw/Atom/atom_shadows/equivariance_shadows_L2/locality_shadows_P1/atoms_are_framework_affine/equipartition_bedrock` | Definition/Theorem | ★ постулаты «тенят» L2/P1 (честно) |
+| `equal_pair_uniform/sectors_partition/indistinguishability_posit/equivariance_posit/indifference_opened/_grounded/_two_parts/sectors_posit/locality_posit/reference_opened/_grounded/_two_parts` | Lemma/Definition | постулаты равнораспределения |
+| `ERRLaw/Atom/atom_shadows/equivariance_shadows_L2/locality_shadows_P1/atoms_are_framework_affine/equipartition_bedrock` | Inductive/Definition/Lemma/Theorem | ★ постулаты «тенят» L2/P1 (честно) |
 
 **Key lemmas (deep):**
 
@@ -2287,7 +2359,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Equipartition quantum, weight forced, equipartition normalizes, kappa is quantum, sin^2 is a multiple, metric-4 nonzero, kappa forced by indifference, an indifference posit and a reference posit, and the DOF rule just/grounded (two parts).
 - **Role.** Honesty leaf for the equipartition/DOF rule (two posits). sin^2 context OVER-BRANDED. Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa, Arith, Lia; ToS: foundation.GaugePositReduction; ToS: foundation.KappaPositReduction
 - **E/R/R.** _Elements:_ квант равнораспределения; вес; kappa. _Roles:_ правило DOF = роль на ДВУХ постулатах (безразличие, опорная точка). _Rules:_ kappa_forced_by_indifference; dof_rule_two_parts; weight_forced. _P4:_ конечные веса (Element); ЧЕСТНО: правило DOF опирается на 2 постулата; sin² контекст OVER-BRANDED.
 - **Classical counterpart.** Equipartition fixing a uniform quantum weight (and kappa, sin^2 multiples) is the principle of indifference applied; NEW is the HONEST framing that the DOF rule rests on two posits (indifference, reference).
 - **Tags.** foundation, honesty, equipartition, methods
@@ -2297,7 +2369,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | name | kind | role |
 |---|---|---|
 | `from/equipart_quantum/weight_forced/equipart_quantum_normalizes/kappa_is_quantum/sin2w_is_multiple/metric4_nonzero/kappa_forced_by_indifference` | Definition/Theorem | ★ kappa вынужден безразличием |
-| `indifference_posit/reference_posit/dof_rule_just/dof_rule_grounded/dof_rule_two_parts/equipartition_rule_structure` | Theorem | ★ правило DOF на 2 постулатах (честно) |
+| `indifference_posit/reference_posit/dof_rule_just/dof_rule_grounded/dof_rule_two_parts/equipartition_rule_structure` | Definition/Lemma/Theorem | ★ правило DOF на 2 постулатах (честно) |
 
 **Key lemmas (deep):**
 
@@ -2315,17 +2387,18 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An ERR automorphism, identity (is id), composition (map, id-left/right, associative), inverse (inv-left), automorphism generator counts (1/2/3 gen, U1/SM total), and an automorphism synthesis.
 - **Role.** ERR-machinery leaf (automorphisms = gauge). SM-from-distinction OVER-BRANDED. Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, PeanoNat, Lia, Bool; ToS: foundation.ERRCategory
 - **E/R/R.** _Elements:_ ERR-автоморфизмы; генераторы. _Roles:_ автоморфизм ERR = роль-калибровка (генераторы SM). _Rules:_ err_aut_compose; aut_compose_assoc; sm_aut_total. _P4:_ конечная группа автоморфизмов (Element); ERR-автоморфизмы = калибровочные генераторы; SM-framing OVER-BRANDED.
 - **Classical counterpart.** That automorphisms of a structure form a group (identity, composition, associativity, inverse) and gauge symmetries are automorphisms is standard; NEW is the ToS framing that the ERR automorphisms generate the SM gauge generators (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, ERR, automorphism, over-branded, methods
 
-**Lemmas (2):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
-| `ERRAutomorphism/err_aut_id/_is_id/err_aut_compose/aut_compose_map/aut_id_left/_right/aut_compose_assoc/err_aut_inv/aut_inv_left` | Definition/Theorem | ★ автоморфизмы образуют группу |
-| `aut_generator_count/aut_1_gen/u1_aut_generators/aut_2_gen/aut_3_gen/sm_aut_total/err_automorphism_synthesis` | Theorem | генераторы = SM |
+| `ERRAutomorphism/err_aut_id/_is_id/err_aut_compose/aut_compose_map/aut_id_left/_right/aut_compose_assoc/err_aut_inv/aut_inv_left` | Record/Definition/Lemma | ★ автоморфизмы образуют группу |
+| `aut_generator_count/aut_1_gen/u1_aut_generators/aut_2_gen/aut_3_gen/sm_aut_total/err_automorphism_synthesis` | Definition/Lemma/Theorem | генераторы = SM |
+| `u1_not_from_automorphism` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -2343,7 +2416,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Physics-to-ERR (well-formed, has all three), sound/QM well-formed ERR, compression as physics (well-formed), DFT is DFT, a gamma process (zero preserves, one kills, half partial), decoherence = damping, observer/compressor keep, observer = compressor (discarded modes), and four bijections.
 - **Role.** ERR-machinery leaf (cross-domain ERR bijections). Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Bool, Lqa; ToS: foundation.ERRProcess; ToS: foundation.ERRWellFormedness; ToS: foundation.PhysicalProcess
 - **E/R/R.** _Elements:_ системы (физика/звук/сжатие/DFT); ERR-структура. _Roles:_ узел-биекция: разные системы = одна well-formed ERR. _Rules:_ physics_to_err_well_formed; decoherence_eq_damping; observer_eq_compressor. _P4:_ конечные системы (Element); физика/сжатие/наблюдатель — все well-formed ERR (четыре биекции).
 - **Classical counterpart.** No classical counterpart — a ToS file showing several systems (physics, sound, compression, DFT, decoherence/damping, observer/compressor) are all well-formed ERR, via four bijections.
 - **Tags.** foundation, ERR, bijections, new-framing
@@ -2352,8 +2425,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `physics_to_err/_well_formed/physics_has_all_three/sound_is_well_formed_err/qm_is_well_formed_err/compression_as_physics/compression_is_physical_process/_is_well_formed/dft_is_dft` | Theorem | системы как well-formed ERR |
-| `gamma_process/gamma_zero_preserves/_one_kills/_half_partial/decoherence_eq_damping/observer_keeps/compressor_keeps/observer_eq_compressor/discarded_modes/observer_discards_eq_compressor_discards/four_bijections` | Theorem | ★ декогеренция=затухание, наблюдатель=компрессор |
+| `physics_to_err/_well_formed/physics_has_all_three/sound_is_well_formed_err/qm_is_well_formed_err/compression_as_physics/compression_is_physical_process/_is_well_formed/dft_is_dft` | Definition/Lemma | системы как well-formed ERR |
+| `gamma_process/gamma_zero_preserves/_one_kills/_half_partial/decoherence_eq_damping/observer_keeps/compressor_keeps/observer_eq_compressor/discarded_modes/observer_discards_eq_compressor_discards/four_bijections` | Definition/Lemma/Theorem | ★ декогеренция=затухание, наблюдатель=компрессор |
 
 **Key lemmas (deep):**
 
@@ -2371,7 +2444,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** ERR objects (primary/ternary/reflexive), morphisms (identity, map, composition, self-compose), block morphisms (bid is id, bcompose, associative, id-left/right), and object sizes/role-counts.
 - **Role.** ERR-machinery leaf (the ERR category). Parallels category/ cluster. Self-contained.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, PeanoNat, Lia, Bool
 - **E/R/R.** _Elements:_ ERR-объекты (primary/ternary/reflexive); морфизмы. _Roles:_ категория = роль-каркас ERR-объектов. _Rules:_ err_bcompose_assoc; err_bid_left/right; err_category_synthesis. _P4:_ конечные ERR-объекты (Element); образуют категорию (id/композиция/ассоциативность).
 - **Classical counterpart.** That objects with identity/composition/associativity form a category is standard; NEW only as the ToS instance where ERR objects (primary/ternary/reflexive) with their morphisms form a category.
 - **Tags.** foundation, ERR, category, methods
@@ -2380,8 +2453,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `ERRObject/err_primary/_ternary/_reflexive/ERRMorphism/err_id/_id_map/err_compose/err_self_compose` | Definition/Theorem | ERR-объекты и морфизмы |
-| `ERRBMorphism/err_bid/_is_id/err_bcompose/_map/_assoc/err_bid_left/_right/err_primary_size/_nroles/err_ternary_size/_nroles/err_reflexive_size/_nroles/err_category_synthesis` | Definition/Theorem | ★ блок-морфизмы: категориальные законы |
+| `ERRObject/err_primary/_ternary/_reflexive/ERRMorphism/err_id/_id_map/err_compose/err_self_compose` | Record/Definition/Lemma | ERR-объекты и морфизмы |
+| `ERRBMorphism/err_bid/_is_id/err_bcompose/_map/_assoc/err_bid_left/_right/err_primary_size/_nroles/err_ternary_size/_nroles/err_reflexive_size/_nroles/err_category_synthesis` | Record/Definition/Lemma/Theorem | ★ блок-морфизмы: категориальные законы |
 
 **Key lemmas (deep):**
 
@@ -2399,17 +2472,18 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** ERR is Wilson (matches at 1/2), an observable count, a chain length starting at ERR, a gap from ERR (positive, sub-1), and sin^2 from ERR (positive, sub-half).
 - **Role.** ERR-machinery leaf (ERR<->Wilson computation, with ERRWilsonBridge). Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Lqa; ToS: foundation.ERRWilsonBridge
 - **E/R/R.** _Elements:_ ERR-наблюдаемая; Wilson-действие; зазор. _Roles:_ ERR = роль-вычисление (= Wilson); зазор из ERR. _Rules:_ err_is_wilson; gap_from_err; gap_positive. _P4:_ конечная ERR-цепь над Q (Element); ERR=Wilson, зазор положителен (<1).
 - **Classical counterpart.** No classical counterpart — a ToS bridge equating the ERR observable to the Wilson action, yielding a positive sub-1 gap and a sub-half sin^2.
 - **Tags.** foundation, ERR, wilson, methods
 
-**Lemmas (2):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
-| `err_is_wilson/err_matches_wilson_1/_2/observable_count/chain_length/chain_starts_at_err` | Theorem | ERR=Wilson, цепь |
+| `err_is_wilson/err_matches_wilson_1/_2/observable_count/chain_length/chain_starts_at_err` | Theorem/Definition | ERR=Wilson, цепь |
 | `gap_from_err/gap_positive/gap_less_than_1/sin2_from_err/sin2_positive/sin2_less_than_half/err_computation_summary/_count` | Theorem | ★ зазор из ERR положителен (<1) |
+| `err_computation_bridge_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -2427,18 +2501,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** ERR element/role/rule counts, a distinction has two elements/two roles, minimum two roles, L1 for elements / L2 for roles / L3 for completeness / L4 rules ground roles / L5 ERR hierarchy, extended/SM roles, SU2/SU3 generators from distinction, a complete foundation, and ERR well-formed/balanced.
 - **Role.** ERR-machinery core (ERR derived from distinction). SM-roles OVER-BRANDED. Self-contained.
 - **Counts.** Qed 21 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Lia; ToS: foundation.Binarity; ToS: foundation.DistinctionSideRole; ToS: foundation.Distinction; ToS: foundation.LawsFromDistinction; ToS: TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ ERR-счётчики; два элемента/две роли различения. _Roles:_ ERR-триада = роль из различения; L1-L5 размечают компоненты ERR. _Rules:_ L1_for_elements; L4_rules_ground_roles; su2_from_distinction. _P4:_ конечная ERR-триада (Element); ERR выведена из различения, L1-L5 размечают; SM-роли OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS file deriving the ERR (Elements/Roles/Rules) triad from a distinction, with the SM roles/SU2/SU3 generators (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, ERR, distinction, over-branded, new-framing
 - **Notes.** 07.12.2026 (аудит foundation, шаг 12, слово автора «Все А - делай»: 129-а): триада акта различения получила формулы. Прежде она стояла как три константы, равные двум (err_element_count, err_role_count, err_rule_count не читают D), а теоремы о ней были арифметикой этих констант. В конце файла добавлены: err_roles (список двух ролей — значений типа сторон Side), roles_are_exactly_two (список содержит каждую роль и без повторов), role_count_is_number_of_roles, rules_iff_exactly_one_role (два правила записи вместе равносильны «занята ровно одна из двух ролей», для любой пары высказываний) и сводная distinction_gives_ERR: роли перечислены без повторов, элементы — по одному на роль (err_elements D = map (side_holds D) err_roles), занята ровно одна роль. Имя distinction_gives_ERR шапка файла называла и раньше, теоремы под ним не было. err_well_formed получила содержательную формулу под прежним именем; foundation_summary больше не опирается на аксиому (свидетель собран из полей записи); счётчик 22 → 21. Чтения (иерархия «Правила > Роли > Элементы», шаг от двух ролей к SU(2) и к Стандартной модели) оставлены и названы чтениями: L5_err_hierarchy — порядок трёх уровней типа Level, триада уровням формулой не сопоставлена; sm_roles, su2_generators, su3_generators — арифметика числовых литералов. Связь с общей триадой системы (Roles.v: RoleAssignment, ERR_WellFormed) формулой не установлена — горизонт. Имена и формулы, на которые ссылаются том и другие файлы, прежние; прежние 225 строк на своих номерах. Цена по Print Assumptions: classic только под complete_foundation (через distinction_of), остальные 20 утверждений закрыты. Число Qed в карточке исправлено: 2 → 21 (до шага в файле было 17). 07.12.2026 (аудит foundation, шаг 14, слово автора «Все А - делай»: 131-а, место 11): в итоговую заметку файла (пункт 1) добавлена отсылка на основание числа «два», стоящее в PrinciplesFromLawsDerived.v: two_distinct_elements (два элемента различны) и two_positions_needed (любая разметка сторон требует двух позиций). Формулы и число утверждений прежние (21).
 
-**Lemmas (2):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
 | `err_element_count/err_role_count/err_rule_count/err_elements/distinction_has_two_elements/_two_roles/minimum_two_roles/L1_for_elements/L2_for_roles/L3_for_completeness/L4_rules_ground_roles/L5_err_hierarchy` | Definition/Theorem | ★ ERR из различения, L1-L5 разметка |
-| `extended_roles/sm_roles/su2_from_distinction/su2_generators/su3_generators/complete_foundation/err_well_formed/_balanced/err_complete_spec/foundation_summary/err_distinction_theorem_count` | Theorem | SM-роли, SU2/SU3 генераторы |
+| `extended_roles/sm_roles/su2_from_distinction/su2_generators/su3_generators/complete_foundation/err_well_formed/_balanced/err_complete_spec/foundation_summary/err_distinction_theorem_count` | Definition/Lemma/Theorem | SM-роли, SU2/SU3 генераторы |
+| `err_roles` | Definition |  |
+| `roles_are_exactly_two` | Theorem |  |
+| `role_count_is_number_of_roles` | Theorem |  |
+| `rules_iff_exactly_one_role` | Theorem |  |
+| `distinction_gives_ERR` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2456,7 +2535,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Nested-distinction-to-ERR (primary/ternary/reflexive), automorphism = gauge, SM generators via automorphism, distinction is a category, gauge is automorphism, and generators match the SM.
 - **Role.** ERR-machinery synthesis (distinction->ERR->gauge). SM-from-distinction OVER-BRANDED. Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: PeanoNat, Lia; ToS: foundation.ERRCategory; ToS: foundation.ERRAutomorphism; ToS: foundation.NestedDistinction
 - **E/R/R.** _Elements:_ вложенное различение; ERR; автоморфизмы. _Roles:_ узел-синтез: различение→ERR, автоморфизм=калибровка. _Rules:_ aut_eq_gauge; gauge_is_automorphism; generators_match_sm. _P4:_ конечная конструкция (Element); различение→ERR→калибровка; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** That gauge symmetry is the automorphism group of a structure is standard; NEW only as a synthesis mapping nested distinction -> ERR and automorphism -> gauge generators (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, ERR, gauge, over-branded, methods
@@ -2465,7 +2544,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `nd_to_err/nd_to_err_primary/_ternary/_reflexive/aut_eq_gauge/sm_generators_via_aut` | Definition/Theorem | различение→ERR, автоморфизм=калибровка |
+| `nd_to_err/nd_to_err_primary/_ternary/_reflexive/aut_eq_gauge/sm_generators_via_aut` | Definition/Lemma | различение→ERR, автоморфизм=калибровка |
 | `distinction_is_category/gauge_is_automorphism/generators_match_sm/err_gauge_synthesis` | Theorem | ★ калибровка=автоморфизм, генераторы=SM |
 
 **Key lemmas (deep):**
@@ -2484,19 +2563,57 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** No-rules-no-roles, invalid has no weight, generative order, role-type/unique-status, deterministic candidate/invalid, weight-update rules, status preservation, system levels (logic/generation/concrete), constitution from previous, L2/L3 well-formedness, ERR aspects (roundtrip), number contains predecessors, proper-system vs mere-collection, and the logic-math-physics chain.
 - **Role.** ERR-machinery hub (the largest ERR file, Q11). Self-contained. June 2026 wave-4 vacuity rollback: L2_exclusive was cat1 <> cat2 -> True (vacuous Definition) -> real uniqueness (no entity equals two different categories) + L2_exclusive_holds.
 - **Counts.** Qed 46 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, PeanoNat, Bool, Lqa; ToS: foundation.ERRProcess; ToS: foundation.ERRWellFormedness; ToS: foundation.StatusFromERR
 - **E/R/R.** _Elements:_ ERR-статусы; уровни системы (logic/math/physics). _Roles:_ база знаний = роль (логика статусов ERR, иерархия конституций). _Rules:_ constitution_from_previous; logic_math_physics_chain; L2_L3_ground_well_formedness. _P4:_ конечная база статусов (Element); трёхуровневая цепь логика→математика→физика конституций.
 - **Classical counterpart.** No classical counterpart — a ToS knowledge-base file laying out the ERR status logic, the L2/L3 well-formedness, and a three-level (logic/math/physics) constitution chain.
 - **Tags.** foundation, ERR, logic-math-physics, new-framing
 - **Notes.** 08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): в шапке файла счёт «20 Qed» заменён на «36 Qed» (в файле тридцать шесть строк Qed.); формулы не менялись. 09.12.2026 (аудит foundation, шаг 45, слово автора «Все А - делай»: 240-а): слова приведены к формулам на 37 строках; цитаты из Базы знаний не тронуты. Что держат формулы: Fix 1 — два факта о process_entity при непройденных воротах (статус Invalid, вес 0); общие факты — в StructuralPath.v; «ворота — Правило, статус — Роль, сущность — Элемент» — чтение. Fix 2 — role_type_of есть вписанная таблица, only_primary_is_unique читает её. Fix 3 — has_sufficient_reason_to_update есть булево «строго меньше», status_preservation — его спецификация. Fix 4 — три вписанные записи уровней, леммы читают числа 0, 0, 1; поля sl_has_* не читает ни одно утверждение. Fix 5 — L2_exclusive верно в любом типе, L3_exhaustive — разбор типа с тремя конструкторами; законы L2 и L3 в формулы не входят. Fix 6 и 10 — числа 0, 1, 2 под именами; Fix 7 — две таблицы, переименовывающие три конструктора; Fix 8 — order_from_generation и number_contains_predecessors суть одно утверждение «n < m влечёт n <= m»; Fix 9 — has_common_function спрашивает, есть ли компонент категории Роль. Добавлены определение level_by_the_predecessor_rule и десять утверждений без аксиом: compare_entities_is_the_strict_test_with_a_tie_break (сравнение статусной машины есть строгий тест этого файла либо равные веса и более ранний номер создания), the_three_written_in_levels_are_values_of_the_predecessor_rule, under_the_predecessor_rule_only_level_zero_is_its_own_constitution, the_exclusion_statement_holds_in_every_type, every_category_is_exactly_one_of_three, iterating_the_unit_n_times_gives_n, the_construction_of_m_passes_through_every_n_not_above (построение m проходит через всякое n, не большее m), err_cat_eqb_role, has_common_function_iff_some_component_is_a_role, a_system_of_one_role_has_a_common_function. Файл подключает foundation.StatusFromERR без Import. Чтение: файл закрывает десять расхождений между Базой знаний и формализацией. Утверждений 46 (было 36), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были.
 
-**Lemmas (3):**
+**Lemmas (41):**
 
 | name | kind | role |
 |---|---|---|
-| `no_rules_no_roles/invalid_has_no_weight/generative_order/RoleType/role_type_of/is_unique_status/primary_is_unique/candidate_is_deterministic/has_sufficient_reason_to_update/higher_weight_updates/status_preservation` | Definition/Theorem | логика статусов, обновление весов June 2026 wave-4 vacuity rollback: L2_exclusive was cat1 <> cat2 -> True (vacuous Definition) -> real uniqueness (no entity equals two different categories) + L2_exclusive_holds. |
-| `SystemLevel/level_0_logic/_1_generation/_2_concrete/constitution_from_previous/L2_exclusive/L3_exhaustive/L2_L3_ground_well_formedness/three_level_hierarchy` | Definition/Theorem | ★ уровни системы, L2/L3 обосновывают well-formedness June 2026 wave-4 vacuity rollback: L2_exclusive was cat1 <> cat2 -> True (vacuous Definition) -> real uniqueness (no entity equals two different categories) + L2_exclusive_holds. |
-| `ERRAspect/category_to_aspect/aspect_roundtrip/proper_system/collection_no_function/system_has_function/Mathematics_Level/Physics_Level/math_constitution_is_logic/physics_constitution_is_math/logic_math_physics_chain/err_knowledge_base_full_synthesis` | Definition/Theorem | ★ цепь логика→математика→физика June 2026 wave-4 vacuity rollback: L2_exclusive was cat1 <> cat2 -> True (vacuous Definition) -> real uniqueness (no entity equals two different categories) + L2_exclusive_holds. |
+| `no_rules_no_roles/invalid_has_no_weight/generative_order/RoleType/role_type_of/is_unique_status/primary_is_unique/candidate_is_deterministic/has_sufficient_reason_to_update/higher_weight_updates/status_preservation` | Lemma/Theorem/Inductive/Definition | логика статусов, обновление весов June 2026 wave-4 vacuity rollback: L2_exclusive was cat1 <> cat2 -> True (vacuous Definition) -> real uniqueness (no entity equals two different categories) + L2_exclusive_holds. |
+| `invalid_is_deterministic` | Lemma |  |
+| `only_primary_is_unique` | Theorem |  |
+| `equal_weight_no_update` | Lemma |  |
+| `lower_weight_no_update` | Lemma |  |
+| `SystemLevel/level_0_logic/_1_generation/_2_concrete/constitution_from_previous/L2_exclusive/L3_exhaustive/L2_L3_ground_well_formedness/three_level_hierarchy` | Record/Definition/Lemma/Theorem | ★ уровни системы, L2/L3 обосновывают well-formedness June 2026 wave-4 vacuity rollback: L2_exclusive was cat1 <> cat2 -> True (vacuous Definition) -> real uniqueness (no entity equals two different categories) + L2_exclusive_holds. |
+| `level_0_self_grounding` | Lemma |  |
+| `constitution_is_not_fourth_component` | Theorem |  |
+| `L2_exclusive_holds` | Lemma |  |
+| `L3_every_category_covered` | Lemma |  |
+| `L2_element_not_rule` | Lemma |  |
+| `L2_role_not_element` | Lemma |  |
+| `Logic_Level` | Definition |  |
+| `Generation_Level` | Definition |  |
+| `Concrete_Level` | Definition |  |
+| `logic_is_foundation` | Lemma |  |
+| `generation_depends_on_logic` | Lemma |  |
+| `concrete_depends_on_generation` | Lemma |  |
+| `err_knowledge_base_synthesis` | Theorem |  |
+| `ERRAspect/category_to_aspect/aspect_roundtrip/proper_system/collection_no_function/system_has_function/Mathematics_Level/Physics_Level/math_constitution_is_logic/physics_constitution_is_math/logic_math_physics_chain/err_knowledge_base_full_synthesis` | Inductive/Definition/Lemma/Theorem | ★ цепь логика→математика→физика June 2026 wave-4 vacuity rollback: L2_exclusive was cat1 <> cat2 -> True (vacuous Definition) -> real uniqueness (no entity equals two different categories) + L2_exclusive_holds. |
+| `aspect_to_category` | Definition |  |
+| `aspect_roundtrip_inv` | Lemma |  |
+| `nat_rules_count` | Definition |  |
+| `nat_roles_for` | Definition |  |
+| `order_from_generation` | Lemma |  |
+| `successor_is_application` | Lemma |  |
+| `number_contains_predecessors` | Lemma |  |
+| `has_common_function` | Definition |  |
+| `mere_collection` | Definition |  |
+| `no_function_no_system` | Theorem |  |
+| `compare_entities_is_the_strict_test_with_a_tie_break` | Theorem |  |
+| `level_by_the_predecessor_rule` | Definition |  |
+| `the_three_written_in_levels_are_values_of_the_predecessor_rule` | Theorem |  |
+| `under_the_predecessor_rule_only_level_zero_is_its_own_constitution` | Theorem |  |
+| `the_exclusion_statement_holds_in_every_type` | Theorem |  |
+| `every_category_is_exactly_one_of_three` | Theorem |  |
+| `iterating_the_unit_n_times_gives_n` | Theorem |  |
+| `the_construction_of_m_passes_through_every_n_not_above` | Theorem |  |
+| `err_cat_eqb_role` | Lemma |  |
+| `has_common_function_iff_some_component_is_a_role` | Theorem |  |
+| `a_system_of_one_role_has_a_common_function` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2514,18 +2631,33 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An ERR-law type, category<->law roundtrips, an ERR-law bijection, L1 provides identity/reflexivity, L4 provides justification, L5 provides structure, fully-determinate, roles-no-rules indeterminate, rules-no-roles pointless, and L4/L5 complementarity.
 - **Role.** ERR-machinery leaf (ERR<->laws bijection). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, PeanoNat, Bool, Lqa; ToS: foundation.ERRWellFormedness
 - **E/R/R.** _Elements:_ ERR-компоненты; законы L1/L4/L5. _Roles:_ соответствие = роль-биекция ERR↔законы; L4/L5 комплементарны. _Rules:_ err_law_bijection; L4_L5_complementarity; roles_no_rules_indeterminate. _P4:_ конечная биекция (Element); ERR↔законы взаимно-однозначно; роли без правил неопределённы, правила без ролей бессмысленны.
 - **Classical counterpart.** No classical counterpart — a ToS bijection between ERR components/aspects and the laws (L1 identity, L4 justification, L5 structure), with roles-without-rules indeterminate and rules-without-roles pointless.
 - **Tags.** foundation, ERR, laws, new-framing
 - **Notes.** Audit of the foundation layer, 06.12.2026 (author's decision 93-a): the two definitions formerly written as True (L4_provides_justification, L5_provides_structure) now state that every fully determinate system of the model carries a Role / carries a Rule and is well-formed; added fully_determinate_iff (full determinacy = Role present, Rule present, well-formed), no_role_not_determinate, no_rule_not_determinate, existsb_seq_witness, err_cat_eqb_eq. Qed 16 (the card said 3, the file had 11); all closed under the global context. 09.12.2026 (аудит foundation, шаг 52, слово автора «Все А - делай»: 270-а): слова приведены к формулам на 11 строках. Что держат формулы: category_law и law_category — две таблицы, записанные рукой, err_law_bijection говорит, что они обращают друг друга; L1_provides_identity (лемма L1_reflexivity) — формула x = x для терма любого типа; is_fully_determinate определено в этом файле как «есть Роль, есть Правило, система правильно построена», fully_determinate_iff переводит определение из bool в Prop, а L4_provides_justification и L5_provides_structure (леммы L4_justification, L5_structure) — проекции его конъюнктов. Добавлено пять определений (other_pairing, other_pairing_back, has_cat, role_and_rule_only, self_ref_pair) и четыре утверждения без аксиом: another_pairing_is_also_one_to_one (другое соответствие тех же имён, Элемент <-> L4 и Роль <-> L1, тоже взаимно однозначно — обратимость соответствие не выделяет); full_determinacy_does_not_ask_for_an_element (система из одной Роли и одного Правила полностью определена; Элемента определение не требует); nat_system_is_fully_determinate_with_no_reference_at_all (пример файла полностью определён без единой ссылки между компонентами); each_of_the_three_conditions_can_fail_alone (три условия независимы). Какой закон основывает какую категорию — довод статьи автора; файл его не выводит и не опровергает. Определение полной определённости оставлено как есть: менять ли его — слово автора. Утверждений 16 -> 20. Имена прежних утверждений не менялись. Название карточки заменено по 273-а. Поля topic, role, classical_counterpart и uniqueness оставлены как есть до слова автора. [15.12.2026, решение автора 307-а: оценка 3 (new-framing) → 2 (new-framing). Основание: формулы держат таблицу трёх имён с обратной к ней и определение полной определённости; какой закон основывает какую категорию — довод статьи автора.]
 
-**Lemmas (2):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
-| `ERRLaw/category_law/law_category/category_law_roundtrip/law_category_roundtrip/err_law_bijection` | Definition/Theorem | ★ биекция ERR↔законы |
-| `L1_provides_identity/L1_reflexivity/L4_provides_justification/L4_justification/L5_provides_structure/L5_structure/is_fully_determinate/roles_no_rules/_indeterminate/rules_no_roles/_pointless/L4_L5_complementarity/err_laws_correspondence_synthesis` | Theorem | ★ L1/L4/L5 ↔ ERR; L4/L5 комплементарны |
+| `ERRLaw/category_law/law_category/category_law_roundtrip/law_category_roundtrip/err_law_bijection` | Inductive/Definition/Lemma/Theorem | ★ биекция ERR↔законы |
+| `L1_provides_identity/L1_reflexivity/L4_provides_justification/L4_justification/L5_provides_structure/L5_structure/is_fully_determinate/roles_no_rules/_indeterminate/rules_no_roles/_pointless/L4_L5_complementarity/err_laws_correspondence_synthesis` | Definition/Lemma/Theorem | ★ L1/L4/L5 ↔ ERR; L4/L5 комплементарны |
+| `existsb_seq_witness` | Lemma |  |
+| `err_cat_eqb_eq` | Lemma |  |
+| `fully_determinate_iff` | Theorem |  |
+| `no_role_not_determinate` | Theorem |  |
+| `no_rule_not_determinate` | Theorem |  |
+| `nat_fully_determinate` | Lemma |  |
+| `other_pairing` | Definition |  |
+| `other_pairing_back` | Definition |  |
+| `another_pairing_is_also_one_to_one` | Theorem |  |
+| `has_cat` | Definition |  |
+| `role_and_rule_only` | Definition |  |
+| `full_determinacy_does_not_ask_for_an_element` | Theorem |  |
+| `nat_system_is_fully_determinate_with_no_reference_at_all` | Theorem |  |
+| `self_ref_pair` | Definition |  |
+| `each_of_the_three_conditions_can_fail_alone` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2543,7 +2675,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Gate signals, raw scores, a status, an integrity gate (compute, valid), a weight, an ERR entity, valid signals/scores/gate (passes, positive weight), invalid (fails, zero weight), a zero-gate law, self-ref fails (zero weight), order-violation fails, and valid entity is a candidate.
 - **Role.** ERR-machinery leaf (the integrity-gate process, vein-E-adjacent: self-ref blocked). Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, PeanoNat, Bool, Lqa
 - **E/R/R.** _Elements:_ ERR-сущность; сигналы/оценки; вес. _Roles:_ интегрити-гейт = роль-вентиль (валидное→вес>0, само-ссылка→0). _Rules:_ valid_gate_passes; self_ref_zero_weight; order_violation_fails. _P4:_ конечный вентиль (Element); валидная ERR→положительный вес, само-ссылка/нарушение порядка→0 (вена-E-смежно).
 - **Classical counterpart.** No classical counterpart — a ToS integrity-gate process that assigns a weight to an ERR entity (valid passes/positive weight, invalid/self-ref/order-violation fail with zero weight).
 - **Tags.** foundation, ERR, self-reference, vein-E, methods
@@ -2552,8 +2684,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `GateSignals/RawScores/Status/IntegrityGate/compute_gate/gate_valid/compute_weight/ERREntity/valid_signals/_scores/_gate/_gate_passes/valid_weight/_positive/_value` | Definition/Theorem | ★ валидное проходит (вес>0) |
-| `invalid_signals/_gate/_gate_fails/_weight/_weight_zero/zero_gate_law/self_ref_signals/_fails/_zero_weight/order_violation_signals/_fails/process_entity/valid_entity_is_candidate/invalid_entity_is_invalid/err_process_synthesis` | Theorem | ★ само-ссылка/нарушение → вес 0 |
+| `GateSignals/RawScores/Status/IntegrityGate/compute_gate/gate_valid/compute_weight/ERREntity/valid_signals/_scores/_gate/_gate_passes/valid_weight/_positive/_value` | Record/Inductive/Definition/Lemma | ★ валидное проходит (вес>0) |
+| `invalid_signals/_gate/_gate_fails/_weight/_weight_zero/zero_gate_law/self_ref_signals/_fails/_zero_weight/order_violation_signals/_fails/process_entity/valid_entity_is_candidate/invalid_entity_is_invalid/err_process_synthesis` | Definition/Lemma/Theorem | ★ само-ссылка/нарушение → вес 0 |
 
 **Key lemmas (deep):**
 
@@ -2571,7 +2703,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An ERR category with equality, an ERR system, no-self-reference, rules-above-elements, is-well-formed, nat/Russell/Liar/Grelling systems, nat/chess well-formed, Russell/Liar/Grelling ill-formed, well-formed implies no self-ref, and decidable well-formedness.
 - **Role.** Vein-E leaf (paradoxes ill-formed, decidably; the ERR analogue of Soundness.russell_untypable). Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, PeanoNat, Bool, Lqa
 - **E/R/R.** _Elements:_ ERR-системы (nat/chess vs Russell/Liar/Grelling). _Roles:_ well-formedness = роль (нет само-ссылки, правила над элементами); РАЗРЕШИМА. _Rules:_ no_self_reference; russell_ill_formed; well_formedness_decidable. _P4:_ конечные ERR-системы (Element); парадоксальные (Russell/Liar/Grelling) ill-formed, разрешимо (вена E).
 - **Classical counterpart.** Russell's paradox, the Liar and Grelling-Nelson are resolved by type/level stratification (no self-reference); NEW is the DECIDABLE ERR well-formedness check that classifies nat/chess as well-formed and Russell/Liar/Grelling as ill-formed.
 - **Tags.** foundation, well-formedness, russell, decidable, vein-E, new-framing
@@ -2581,8 +2713,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `ERRCategory/err_cat_eqb/ERRSystem/no_self_reference/rules_above_elements/is_well_formed/nat_system/russell_system/liar_system/grelling_system` | Definition | ERR-системы, well-formedness |
-| `nat_well_formed/russell_ill_formed/liar_ill_formed/grelling_ill_formed/well_formed_no_self_ref/nat_has_all_three/chess_system/chess_well_formed/well_formedness_decidable/err_well_formedness_synthesis` | Theorem | ★ Russell/Liar/Grelling ill-formed, РАЗРЕШИМО |
+| `ERRCategory/err_cat_eqb/ERRSystem/no_self_reference/rules_above_elements/is_well_formed/nat_system/russell_system/liar_system/grelling_system` | Inductive/Definition/Record | ERR-системы, well-formedness |
+| `nat_well_formed/russell_ill_formed/liar_ill_formed/grelling_ill_formed/well_formed_no_self_ref/nat_has_all_three/chess_system/chess_well_formed/well_formedness_decidable/err_well_formedness_synthesis` | Lemma/Definition/Theorem | ★ Russell/Liar/Grelling ill-formed, РАЗРЕШИМО |
 
 **Key lemmas (deep):**
 
@@ -2600,7 +2732,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A gauge config, a 2cos approximation, an ERR path-sum-2 and scaled ERR/Wilson actions, agreement at N=0/1/2 (vacuum both zero, ERR equals Wilson), 2cos even/zero/bounded, and 2-2cos.
 - **Role.** ERR-machinery leaf (ERR<->Wilson action, with ERRComputationBridge). Links to gauge/. Self-contained.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Lqa, List
 - **E/R/R.** _Elements:_ калибровочная конфигурация; ERR path-sum; Wilson-действие. _Roles:_ ERR path-sum = роль (= масштаб. Wilson-действие). _Rules:_ err_equals_wilson_N1; err_equals_wilson_N2; two_minus_two_cos. _P4:_ конечные конфигурации над Q (Element); ERR path-sum = масштабированное Wilson-действие на N=0/1/2.
 - **Classical counterpart.** The Wilson lattice gauge action (2-2cos plaquette) is standard; NEW is the ToS bridge equating an ERR path-sum to the (scaled) Wilson action at concrete lattice sizes.
 - **Tags.** foundation, ERR, wilson, methods
@@ -2609,8 +2741,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `GConfig/zero_gconfig/two_cos_approx/err_path_sum_2/err_action_scaled/wilson_action_scaled/two_cos_at_0/err_path_sum_2_N0/wilson_scaled_N0/err_scaled_N0/vacuum_both_zero` | Definition/Theorem | ERR/Wilson действия, вакуум=0 |
-| `err_path_sum_2_N1/err_scaled_N1/wilson_scaled_N1/err_equals_wilson_N1/err_path_sum_2_N2/err_scaled_N2/wilson_scaled_N2/err_equals_wilson_N2/two_cos_even/_zero/two_minus_two_cos/two_cos_bounded/err_wilson_bridge_summary/_count` | Theorem | ★ ERR = Wilson на N=1,2 |
+| `GConfig/zero_gconfig/two_cos_approx/err_path_sum_2/err_action_scaled/wilson_action_scaled/two_cos_at_0/err_path_sum_2_N0/wilson_scaled_N0/err_scaled_N0/vacuum_both_zero` | Definition/Lemma/Theorem | ERR/Wilson действия, вакуум=0 |
+| `err_path_sum_2_N1/err_scaled_N1/wilson_scaled_N1/err_equals_wilson_N1/err_path_sum_2_N2/err_scaled_N2/wilson_scaled_N2/err_equals_wilson_N2/two_cos_even/_zero/two_minus_two_cos/two_cos_bounded/err_wilson_bridge_summary/_count` | Lemma/Theorem/Definition | ★ ERR = Wilson на N=1,2 |
 
 **Key lemmas (deep):**
 
@@ -2628,7 +2760,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Local CP phases, CP phase exists/derived, two-gen no CP, three-gen one CP, a Jarlskog estimate (positive, decreasing), eta from Jarlskog (positive derived), and eta as a transport asymmetry.
 - **Role.** Baryogenesis leaf (eta from Jarlskog). Self-contained (QArith).
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ CP-фазы; Jarlskog; eta. _Roles:_ eta = роль из Jarlskog (асимметрия переноса); 3 поколения для CP. _Rules:_ three_gen_one_cp; eta_from_jarlskog; eta_positive_derived. _P4:_ конечные Jarlskog-оценки над Q (Element); eta из Jarlskog (3 поколения).
 - **Classical counterpart.** That CP requires 3 generations (Jarlskog nonzero) and the baryon asymmetry eta follows from it as a transport asymmetry is standard; here a rational instance.
 - **Tags.** foundation, baryogenesis, jarlskog, methods
@@ -2637,8 +2769,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `n_cp_phases_local/cp_phase_exists/_derived/two_gen_no_cp/three_gen_one_cp/pos_cube/jarlskog_estimate/jarlskog_at_0/_1/_2/jarlskog_pos_0/_1/_2/jarlskog_positive/jarlskog_decreasing` | Definition/Theorem | CP из 3 поколений, Jarlskog |
-| `eta_from_jarlskog/eta_positive_derived/eta_as_transport_asymmetry` | Theorem | ★ eta из Jarlskog (асимметрия переноса) |
+| `n_cp_phases_local/cp_phase_exists/_derived/two_gen_no_cp/three_gen_one_cp/pos_cube/jarlskog_estimate/jarlskog_at_0/_1/_2/jarlskog_pos_0/_1/_2/jarlskog_positive/jarlskog_decreasing` | Definition/Theorem/Lemma | CP из 3 поколений, Jarlskog |
+| `eta_from_jarlskog/eta_positive_derived/eta_as_transport_asymmetry` | Definition/Theorem | ★ eta из Jarlskog (асимметрия переноса) |
 
 **Key lemmas (deep):**
 
@@ -2656,7 +2788,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** chi, chi of a cube, all Platonic solids are spheres, chi invariant under edge split / diagonal add, chi genus, chi determines genus, and sphere/torus distinct.
 - **Role.** Topology leaf (Euler characteristic). Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: ZArith, Lia
 - **E/R/R.** _Elements:_ эйлерова характеристика chi; род. _Roles:_ chi = роль-инвариант (определяет род). _Rules:_ chi_determines_genus; sphere_torus_distinct; chi_split_edge. _P4:_ конечные комплексы (Element); chi инвариантна, определяет род (сфера≠тор).
 - **Classical counterpart.** The Euler characteristic chi, its invariance under edge splits / diagonal adds, and chi determining genus (sphere vs torus) are classical topology; here a Q instance.
 - **Tags.** foundation, euler-characteristic, topology, methods
@@ -2665,8 +2797,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `chi/chi_cube/platonic_all_sphere/chi_split_edge/chi_add_diagonal/chi_genus` | Definition/Theorem | chi инвариантна |
-| `chi_determines_genus/sphere_torus_distinct/euler_topology` | Theorem | ★ chi определяет род (сфера≠тор) |
+| `chi/chi_cube/platonic_all_sphere/chi_split_edge/chi_add_diagonal/chi_genus` | Definition/Lemma | chi инвариантна |
+| `chi_determines_genus/sphere_torus_distinct/euler_topology` | Lemma/Theorem | ★ chi определяет род (сфера≠тор) |
 
 **Key lemmas (deep):**
 
@@ -2684,7 +2816,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A rational factorial, an e-partial, scaling, a scaled bridge, e excludes a rational, 3/2 excluded, the e-process is a role-limit, and e is a role-limit.
 - **Role.** Vein-C leaf (e as role-limit, sibling of ContinuumLimitRoleLimit/sqrt2). Self-contained (QArith).
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa, Lia, ZArith, Arith, Factorial
 - **E/R/R.** _Elements:_ частичные факториальные суммы e; приближения. _Roles:_ e = role-limit (приближается, не достигает рационального). _Rules:_ e_excludes_rational; three_halves_excluded; e_is_role_limit. _P4:_ каждая частичная сумма рациональна и конечна (Element); e — role-limit (исключает рациональные, three_halves_excluded) — вена C.
 - **Classical counterpart.** That e (Euler's number) is irrational — its partial factorial-sum approximations never equal a rational like 3/2 — is classical; NEW is the vein-C statement 'e is a role-limit' (the process approaches but never reaches a rational).
 - **Tags.** foundation, euler-e, role-limit, vein-C, new-framing
@@ -2693,8 +2825,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `qfact/epart/inject_pos/scale_lt/qfact_pos/qfact_nat/inject_Z_lt_inv/escaled/escaled_bridge` | Definition/Theorem | факториальные частичные суммы e |
-| `e_excludes_rational/three_halves_excluded/e_process_is_role_limit/e_is_role_limit/euler_process_role_limit` | Theorem | ★ e исключает рациональные (role-limit) |
+| `qfact/epart/inject_pos/scale_lt/qfact_pos/qfact_nat/inject_Z_lt_inv/escaled/escaled_bridge` | Fixpoint/Lemma | факториальные частичные суммы e |
+| `e_excludes_rational/three_halves_excluded/e_process_is_role_limit/e_is_role_limit/euler_process_role_limit` | Theorem/Example/Definition/Lemma | ★ e исключает рациональные (role-limit) |
 
 **Key lemmas (deep):**
 
@@ -2712,7 +2844,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A logistic step/iteration, fixed points at r=2/3/7.2, a period-72 cycle (period-2 at 7.2), period-4 consistency, the first bifurcation exact, a period-2 discriminant (a rational square at 7.2), no period-2 below 3 / exists above 3, and delta loose/tight brackets (delta in (4,5)).
 - **Role.** Numerical/chaos leaf (Feigenbaum, with a vein-A discriminant). Self-contained (QArith).
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa
 - **E/R/R.** _Elements:_ логистическое отображение; неподвижные точки; дискриминант period-2. _Roles:_ бифуркация = роль (period-2 при r>3); delta как role-limit с рациональной скобкой. _Rules:_ first_bifurcation_exact; period_2_exists_above_3; disc_at_72_is_rational_square. _P4:_ конечные итерации над Q (Element); первая бифуркация точна (r=3), delta зажата в (4,5); period-2 решается дискриминантом (вена A).
 - **Classical counterpart.** The logistic-map period-doubling, the first bifurcation at r=3 and the Feigenbaum constant delta~4.669 are classical chaos theory; NEW is the vein-A touch (the period-2 discriminant is a rational square above r=3) plus a machine-verified rational bracket delta in (4,5).
 - **Tags.** foundation, feigenbaum, discriminant, vein-A, methods
@@ -2721,8 +2853,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `logistic_step/logistic_iter/iter_0/_1/fixed_pt_r2/_r3/_r72/_zero/cycle_72_step1/_step2/period_2_at_72_from_three_sevenths/_six_sevenths/period_4_consistency/cycle_elements_distinct/cycle_distinct_from_fixed` | Definition/Theorem | логистическое отображение, цикл period-2 |
-| `r_bif_1/first_bifurcation_exact/period2_discriminant/disc_at_3/_at_72/disc_at_72_is_rational_square/no_period_2_below_3/period_2_exists_above_3` | Theorem | ★ первая бифуркация r=3, дискриминант period-2 |
+| `logistic_step/logistic_iter/iter_0/_1/fixed_pt_r2/_r3/_r72/_zero/cycle_72_step1/_step2/period_2_at_72_from_three_sevenths/_six_sevenths/period_4_consistency/cycle_elements_distinct/cycle_distinct_from_fixed` | Definition/Fixpoint/Theorem | логистическое отображение, цикл period-2 |
+| `r_bif_1/first_bifurcation_exact/period2_discriminant/disc_at_3/_at_72/disc_at_72_is_rational_square/no_period_2_below_3/period_2_exists_above_3` | Definition/Theorem | ★ первая бифуркация r=3, дискриминант period-2 |
 | `delta_loose_lower/_upper/delta_tight_lower/_upper/tight_inside_loose_lower/_upper/tight_bracket_valid/delta_in_4_5/feigenbaum_facts/at` | Theorem | ★ delta зажата в (4,5) |
 
 **Key lemmas (deep):**
@@ -2742,7 +2874,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A source/audit, is-posited, n-posited, rides-on-model, gauge-group/generation-count audits, gauge-group/generation ride, audit upgraded (implies old), upgraded gauge/generation, and a posited-flag resolves.
 - **Role.** Honesty/posit-audit leaf (the named framework floor). Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Arith, Lia; ToS: foundation.GaugePositReduction; ToS: foundation.GenerationsPositReduction; ToS: foundation.PositFloor
 - **E/R/R.** _Elements:_ источники; постулаты (калибровка, число поколений). _Roles:_ аудит = роль-классификатор постулатов (что постулировано до upgrade). _Rules:_ gauge_group_rides; generation_rides; posited_flag_resolves. _P4:_ конечный аудит (Element); ЧЕСТНО: калибровка и число поколений постулированы (ride on model), пока не upgraded.
 - **Classical counterpart.** No classical counterpart — an internal posit audit naming the framework 'floor': the gauge group and generation count are posited (ride on a model) until upgraded.
 - **Tags.** foundation, honesty, posit-audit, methods
@@ -2751,8 +2883,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Source/Audit/is_posited/n_posited/rides_on_model/gauge_group_audit/generation_count_audit/gauge_group_rides/generation_rides` | Definition/Theorem | ★ калибровка/поколения постулированы |
-| `audit_upgraded/upgraded_implies_old/gauge_group_upgraded/generation_upgraded/posited_flag_resolves/foundation_audit_named_floor` | Theorem | upgrade разрешает флаг постулата |
+| `Source/Audit/is_posited/n_posited/rides_on_model/gauge_group_audit/generation_count_audit/gauge_group_rides/generation_rides` | Inductive/Record/Definition/Lemma | ★ калибровка/поколения постулированы |
+| `audit_upgraded/upgraded_implies_old/gauge_group_upgraded/generation_upgraded/posited_flag_resolves/foundation_audit_named_floor` | Definition/Lemma/Theorem | upgrade разрешает флаг постулата |
 
 **Key lemmas (deep):**
 
@@ -2770,7 +2902,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A lattice trace, lattice compatibility, lattice traces are integers, order-5 has no integer trace / is not a lattice, the crystallographic orders, lattice invariant under / count invariant under, frame-free, count is frame-free, lattice not frame-free, lattice symmetry partial vs count symmetry total, and 'the refutation shows the path'.
 - **Role.** Vein-A/D leaf (crystallographic restriction; HIGHLIGHTS H2 'sqrt5/order-5 forbidden symmetry'). Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: ZArith, Lia
 - **E/R/R.** _Elements:_ решёточные следы; кристаллографические порядки. _Roles:_ счёт = роль-полная симметрия (frame-free); решётка — частичная. _Rules:_ lattice_traces_are_integers; order5_not_lattice; count_is_frame_free. _P4:_ конечные следы (Element); порядок-5 НЕ имеет целого следа (запрещён кристаллографией), счёт frame-free, решётка частична (вена A/D).
 - **Classical counterpart.** The crystallographic restriction (only orders 1,2,3,4,6 have integer lattice traces; order-5 is forbidden) is classical; NEW is the vein-A/D framing that counting is frame-free (total symmetry) while the lattice is only partial — 'the refutation shows the path'.
 - **Tags.** foundation, crystallographic, order-5-forbidden, sqrt5, vein-A, vein-D, new-framing
@@ -2779,8 +2911,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `lattice_trace/lattice_compatible/lattice_traces_are_integers/order5_no_integer_trace/order5_not_lattice/crystallographic_orders` | Definition/Theorem | ★ кристалл. порядки, order-5 запрещён |
-| `lattice_invariant_under/count_invariant_under/frame_free/count_is_frame_free/lattice_not_frame_free/lattice_symmetry_is_partial/count_symmetry_is_total/refutation_shows_the_path` | Definition/Theorem | ★ счёт frame-free (полная симметрия), решётка частична |
+| `lattice_trace/lattice_compatible/lattice_traces_are_integers/order5_no_integer_trace/order5_not_lattice/crystallographic_orders` | Definition/Lemma | ★ кристалл. порядки, order-5 запрещён |
+| `lattice_invariant_under/count_invariant_under/frame_free/count_is_frame_free/lattice_not_frame_free/lattice_symmetry_is_partial/count_symmetry_is_total/refutation_shows_the_path` | Definition/Lemma/Theorem | ★ счёт frame-free (полная симметрия), решётка частична |
 
 **Key lemmas (deep):**
 
@@ -2799,7 +2931,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A framework element, the framework floor (size, nonempty), a descent, descent bottoms, kappa/eta terminate, every descent terminates in the framework, P4 in both, irreducible axioms, and framework convergence.
 - **Role.** Synthesis/meta leaf (descents converge to the floor). Self-contained.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Arith, Lia
 - **E/R/R.** _Elements:_ элементы фреймворка; спуски (kappa, eta). _Roles:_ сходимость = роль (всякий спуск терминирует в полу фреймворка). _Rules:_ every_descent_terminates_in_framework; kappa_terminates; irreducible_axioms. _P4:_ конечный пол фреймворка (Element); всякий спуск терминирует в неприводимых аксиомах (P4 в обоих).
 - **Classical counterpart.** No classical counterpart — a ToS audit that every descent (kappa, eta) terminates in the framework floor, with P4 in both and irreducible axioms.
 - **Tags.** foundation, framework, convergence, methods
@@ -2808,8 +2940,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `FrameworkElement/framework_floor/_size/_nonempty/Descent/descent_bottoms/kappa_terminates/eta_terminates` | Definition/Theorem | пол фреймворка, спуски терминируют |
-| `every_descent_terminates_in_framework/P4_in_both/irreducible_axioms/framework_convergence` | Theorem | ★ всякий спуск терминирует в полу |
+| `FrameworkElement/framework_floor/_size/_nonempty/Descent/descent_bottoms/kappa_terminates/eta_terminates` | Inductive/Definition/Lemma | пол фреймворка, спуски терминируют |
+| `every_descent_terminates_in_framework/P4_in_both/irreducible_axioms/framework_convergence` | Theorem/Lemma | ★ всякий спуск терминирует в полу |
 
 **Key lemmas (deep):**
 
@@ -2827,7 +2959,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A decay step, decay after, gamma-zero (eternal), gamma-one (instant), gamma-half (monotone), decoherence/damping/compression steps, three are one, and a quantum-classical spectrum.
 - **Role.** Synthesis leaf (decoherence=damping=compression). Self-contained.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Bool, Lqa
 - **E/R/R.** _Elements:_ затухание (gamma); декогеренция/демпфирование/сжатие. _Roles:_ узел-синтез: три процесса = один gamma-распад. _Rules:_ three_are_one; decoherence_step=damping_step=compression_step. _P4:_ конечные шаги затухания (Element); декогеренция=затухание=сжатие (один gamma).
 - **Classical counterpart.** That decoherence, damping and lossy compression are the same exponential-decay process (gamma) is a known analogy; NEW only as a Q instance ('three are one').
 - **Tags.** foundation, gamma, decoherence, new-framing
@@ -2836,8 +2968,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `decay_step/decay_after/gamma_zero_step/_eternal/gamma_one_step/_instant/gamma_half_step1/_step2/_step3/_monotone` | Definition/Theorem | gamma-распад (0 вечен, 1 мгновенен) |
-| `decoherence_step/damping_step/compression_step/three_are_one/quantum_classical_spectrum` | Theorem | ★ три процесса = один gamma |
+| `decay_step/decay_after/gamma_zero_step/_eternal/gamma_one_step/_instant/gamma_half_step1/_step2/_step3/_monotone` | Definition/Fixpoint/Lemma | gamma-распад (0 вечен, 1 мгновенен) |
+| `decoherence_step/damping_step/compression_step/three_are_one/quantum_classical_spectrum` | Definition/Lemma/Theorem | ★ три процесса = один gamma |
 
 **Key lemmas (deep):**
 
@@ -2855,18 +2987,24 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** SM gauge from distinction, valid ND, SM is valid / minimal depth-2, the decomposition is SM, roles match ERR, SU2 from primary / SU3 from nested / U1 from reflexive, and zero free parameters in gauge.
 - **Role.** Distinction->SM synthesis. SM-from-distinction OVER-BRANDED. Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Lia, List, PeanoNat; ToS: foundation.NestedDistinction; ToS: foundation.ERRFromDistinction; ToS: foundation.GaugePositReduction
 - **E/R/R.** _Elements:_ вложенное различение; SM-калибровка. _Roles:_ узел-синтез: SU2/SU3/U1 из primary/nested/reflexive различения. _Rules:_ sm_gauge_from_distinction; zero_free_parameters_in_gauge. _P4:_ конечная конструкция (Element); SM-калибровка из различения; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS synthesis claiming the SM gauge group SU3xSU2xU1 from nested distinction (SU2 from primary, SU3 from nested, U1 from reflexive) with zero free parameters (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, gauge, distinction, over-branded, methods
 - **Notes.** 08.12.2026 (аудит foundation, шаг 37, слово автора «все А - делай»: 202-а): слова приведены к формулам на 23 строках. Что держат формулы: sm_gauge_from_distinction, decomposition_is_sm, su2_from_primary, su3_from_nested, u1_from_reflexive, zero_free_parameters_in_gauge, gauge_from_distinction_summary считывают числа, вписанные в sm_distinction, и считают n*n − 1; имя zero_free_parameters_in_gauge — метка (комментарий над теоремой говорит, что формула «ноль параметров» не доказывает). valid_nd — три ограничения NestedDistinction.v и глубина не меньше трёх; sm_minimal_depth2 распаковывает ограничение (граница 3 стоит в посылке). valid_nd набор [2,3,1] не вынуждает: проходит и [2,4,1] (valid_nd_does_not_force_231), и четырёхуровневый [2,3,1,5] (depth_three_premise_is_needed) — обрыв на третьем уровне есть постулат, а не вывод. [2,3,1] доказан при четырёх посылках (four_premises_give_231, мост к gauge_unique из GaugePositReduction.v для записи корневого файла): первое число 2, второе — наименьшее из тех, что не меньше двух и не равны двум, третье 1, уровней три; первое и третье числа заключения — сами посылки, доказано среднее. Посылки о наименьшем и о глубине обе нужны. Шаг «не повторять число ролей первого уровня» назван постулатом о числах (не L1). Отображение в группы — счёт n*n − 1 с отдельной константой для U(1); N ролей → SU(N) — постулат. Имена прежних утверждений не менялись; итоговая заметка в конце файла. 14 Qed (было 12), все замкнуты по Print Assumptions.
 
-**Lemmas (2):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
-| `sm_gauge_from_distinction/valid_nd/sm_is_valid/sm_minimal_depth2/decomposition_is_sm/roles_match_err` | Theorem | SM из вложенного различения |
+| `sm_gauge_from_distinction/valid_nd/sm_is_valid/sm_minimal_depth2/decomposition_is_sm/roles_match_err` | Theorem/Definition | SM из вложенного различения |
+| `valid_nd_does_not_force_231` | Theorem |  |
+| `gauge_map_is_arithmetic_not_derivation` | Theorem |  |
 | `su2_from_primary/su3_from_nested/u1_from_reflexive/zero_free_parameters_in_gauge/gauge_from_distinction_summary/_theorem_count` | Theorem | ★ SU2/SU3/U1 из primary/nested/reflexive |
+| `gauge_synthesis_theorem_count` | Definition |  |
+| `four_premises_give_231` | Theorem |  |
+| `deep_distinction` | Definition |  |
+| `depth_three_premise_is_needed` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2884,17 +3022,21 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An i-block (order not 2, i^4, i != -i, det 1, unitary columns/cross), a swap block, and gauge group minimality.
 - **Role.** Distinction->SM leaf (minimal gauge generator). Self-contained (QArith).
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ i-блок; swap-блок. _Roles:_ минимальный калибровочный генератор = роль (i-блок, порядок 4). _Rules:_ i_order_not_2; i_det_one; i_unitary. _P4:_ конечные блоки над Q (Element); i-блок = минимальный неабелев генератор (порядок 4, унитарен).
 - **Classical counterpart.** That the imaginary-unit block i (order 4, det 1, unitary) is the minimal nonabelian gauge generator is standard SU(2) algebra; here a Q instance.
 - **Tags.** foundation, gauge, su2, methods
 
-**Lemmas (2):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `i_00/i_10/i_sq_00/_11/_01/_10/i_order_not_2/i4_00/_11/sw_00/_10/swap_sq_00/_11` | Definition/Theorem | i-блок, порядок |
-| `i_neq_minus_i/i_det_one/i_unitary_col0/_col1/_cross/gauge_group_minimality` | Theorem | ★ i-блок: det=1, унитарен (минимален) |
+| `i_00/i_10/i_sq_00/_11/_01/_10/i_order_not_2/i4_00/_11/sw_00/_10/swap_sq_00/_11` | Definition/Lemma | i-блок, порядок |
+| `i_01` | Definition |  |
+| `i_11` | Definition |  |
+| `sw_01` | Definition |  |
+| `sw_11` | Definition |  |
+| `i_neq_minus_i/i_det_one/i_unitary_col0/_col1/_cross/gauge_group_minimality` | Lemma/Theorem | ★ i-блок: det=1, унитарен (минимален) |
 
 **Key lemmas (deep):**
 
@@ -2912,18 +3054,21 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A distinction-level, is-endpoint / participates-in-mixing, SU2/U1 endpoints, SU3 not endpoint, SU2/U1 mix, SU3 separated, exactly two mix, separation not confinement, and separation is structural.
 - **Role.** Distinction->SM leaf (gauge level separation). SM-from-distinction OVER-BRANDED. Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ уровни различения; калибровочные факторы. _Roles:_ разделение = роль (SU3 структурно отделена, SU2/U1 смешиваются). _Rules:_ exactly_two_mix; SU3_separated; separation_is_structural. _P4:_ конечные уровни (Element); ровно два фактора смешиваются (SU2/U1), SU3 отделена структурно; SM-framing OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS argument that exactly two of the three gauge factors mix (SU2/U1 endpoints) and SU3 is separated structurally (not by confinement).
 - **Tags.** foundation, gauge, separation, over-branded, methods
 - **Notes.** 09.12.2026 (аудит foundation, шаг 41, слово автора «Все А - делай»: 225-а): слова приведены к формулам на 17 строках. Что держат формулы: DistinctionLevel — три конструктора; is_endpoint — вписанная таблица (true, false, true); participates_in_mixing := is_endpoint — определение: правило «смешиваются края иерархии» записано этим определением. Группы SU(2), SU(3), U(1) стоят в комментариях и в именах лемм, в формулах групп нет; энергия, конфайнмент и асимптотическая свобода в формулы не входят. separation_not_confinement: переменная energy в заключение не входит, утверждение совпадает с SU3_separated. Добавлено без аксиом: определение level_position; endpoint_iff_first_or_last (таблица «края» совпадает с первым и последним местом порядка трёх уровней), separation_not_confinement_does_not_read_the_energy (утверждение с посылкой об энергии и без неё равносильны). Порядок SU(2), SU(3), U(1) — порядок глубин NestedDistinction.v (соответствие группам там — допущение); это не уровни LevelStructure.v, где U(1) поставлена на Level0_Pointwise. «Разделение уровней заменяет конфайнмент» и «иерархия L5 определяет, какие группы смешиваются» — чтение шапки и комментариев. Имена прежних утверждений не менялись.
 
-**Lemmas (2):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
-| `DistinctionLevel/is_endpoint/participates_in_mixing/all_levels/SU2_endpoint/SU3_not_endpoint/U1_endpoint/SU2_mixes/SU3_separated/U1_mixes` | Definition/Theorem | уровни, конечные точки |
-| `exactly_two_mix/separation_not_confinement/separation_is_structural/gauge_level_separation_synthesis` | Theorem | ★ ровно два смешиваются, SU3 структурно отделена |
+| `DistinctionLevel/is_endpoint/participates_in_mixing/all_levels/SU2_endpoint/SU3_not_endpoint/U1_endpoint/SU2_mixes/SU3_separated/U1_mixes` | Inductive/Definition/Lemma | уровни, конечные точки |
+| `exactly_two_mix/separation_not_confinement/separation_is_structural/gauge_level_separation_synthesis` | Lemma/Theorem | ★ ровно два смешиваются, SU3 структурно отделена |
+| `level_position` | Definition |  |
+| `endpoint_iff_first_or_last` | Theorem |  |
+| `separation_not_confinement_does_not_read_the_energy` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2941,18 +3086,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A depth-3 decomposition, genuine distinction, no-repeat-binary, primary binary, is-minimal, L4 minimal level-1, reflexive terminal, the minimal level-1 is 3, gauge unique, SM f/primary/reflexive/L4, generators, three posits (L1/L4/reflexive), and gauge just/grounded.
 - **Role.** Honesty/posit-reduction leaf for the gauge group. Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Arith, Lia, List
 - **E/R/R.** _Elements:_ декомпозиция глубины-3; постулаты (L1/L4/reflexive). _Roles:_ редукция постулатов = роль; калибровка на ТРЁХ постулатах. _Rules:_ gauge_three_posits; gauge_unique; min_level1_is_3. _P4:_ конечная декомпозиция (Element); ЧЕСТНО: калибровка опирается на 3 постулата (L1/L4/reflexive).
 - **Classical counterpart.** No classical counterpart — an HONEST posit-reduction showing the gauge group rests on three posits (L1, L4, reflexive) after the minimal depth-2 derivation.
 - **Tags.** foundation, honesty, posit-reduction, gauge, methods
 - **Notes.** 08.12.2026 (аудит foundation, шаг 38, слово автора «Все А - делай»: 208-а, 209-а): слова приведены к формулам на 34 строках. Что держат формулы: gauge_unique — при трёх посылках список равен [2;3;1]; первое и третье число — посылки primary_binary и reflexive_terminal дословно, выводится среднее (min_level1_is_3). Каждая из трёх посылок нужна: без неё две оставшиеся пропускают другой набор — 5, 3, 1; 2, 4, 1; 2, 3, 5 (each_premise_of_gauge_unique_is_needed). Средняя посылка L4_minimal_level1 держит три условия — не меньше двух ролей, не число 2, наименьшее такое; для числа три нужны оба первых: без «не число 2» наименьшее равно двум, без «не меньше двух» — нулю (the_middle_three_needs_both_conditions). «Не число 2» — посылка о числах ролей; закон L1 в формулу не входит (по слову автора о двух вариантах нового различения у двух уровней может быть по две стороны). gauge_just — дерево, набранное вручную; gauge_three_posits считает его листья (три условия, которые файл называет постулатами), gauge_grounded раскрывается в три True; с посылками gauge_unique дерево формулой не связано (primary_binary и genuine_distinction среди листьев нет). За пределами файла: посылка «уровней ровно три» (мост к записи NestedDistinction.v — four_premises_give_231 и depth_three_premise_is_needed в GaugeFromDistinctionSynthesis.v) и соответствие N ролей → SU(N). Добавлено два утверждения, все «Closed under the global context»; файл подключает только стандартную библиотеку; имена прежних не менялись.
 
-**Lemmas (2):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
-| `decomp3/genuine_distinction/no_repeat_binary/primary_binary/is_minimal/L4_minimal_level1/reflexive_terminal/min_level1_is_3/gauge_unique/sm_f/sm_primary/sm_reflexive/sm_L4/sm_decomp_forced/gens/sm_total_generators` | Definition/Theorem | декомпозиция, калибровка |
-| `Just/grounded/n_posits/L1_posit/L4_posit/refl_posit/gauge_just/gauge_grounded/gauge_three_posits/gauge_posit_reduction` | Theorem | ★ калибровка на 3 постулатах (честно) |
+| `decomp3/genuine_distinction/no_repeat_binary/primary_binary/is_minimal/L4_minimal_level1/reflexive_terminal/min_level1_is_3/gauge_unique/sm_f/sm_primary/sm_reflexive/sm_L4/sm_decomp_forced/gens/sm_total_generators` | Definition/Lemma/Theorem/Corollary | декомпозиция, калибровка |
+| `Just/grounded/n_posits/L1_posit/L4_posit/refl_posit/gauge_just/gauge_grounded/gauge_three_posits/gauge_posit_reduction` | Inductive/Fixpoint/Definition/Lemma/Theorem | ★ калибровка на 3 постулатах (честно) |
+| `each_premise_of_gauge_unique_is_needed` | Theorem |  |
+| `the_middle_three_needs_both_conditions` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -2970,7 +3117,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A general eigenvalue-integral, the monic-mod-b characteristic homogeneous form, a monic root via the general argument, n=4/n=7 examples, and general eigenvalue integrality.
 - **Role.** Vein-A leaf (rational-root, general n; with DeterminantModB). Self-contained.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: ZArith, Lia, Znumtheory, List; ToS: algebra.RationalRootTest; ToS: foundation.MonicRationalRoot
 - **E/R/R.** _Elements:_ char-многочлен общего n; собственные значения. _Roles:_ рациональный корень монического char-многочлена = роль (целочислен). _Rules:_ monic_root_via_general; general_eigenvalue_integrality. _P4:_ конечные char-многочлены (Element); рациональное с.з. целочисленно для общего n (вена A).
 - **Classical counterpart.** The rational-root theorem for the monic characteristic polynomial (a rational eigenvalue of an integer matrix is an integer) at general n is classical; here a Q instance via mod-b.
 - **Tags.** foundation, rational-root, general-n, vein-A, methods
@@ -2979,7 +3126,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `eigenvalue_integral_general/mhom_monic_mod_b/monic_root_via_general/eig_n4/eig_n7/general_eigenvalue_integrality` | Theorem | ★ рациональное с.з. целочисленно (общий n) |
+| `eigenvalue_integral_general/mhom_monic_mod_b/monic_root_via_general/eig_n4/eig_n7/general_eigenvalue_integrality` | Theorem/Lemma/Corollary/Example | ★ рациональное с.з. целочисленно (общий n) |
 
 **Key lemmas (deep):**
 
@@ -2997,7 +3144,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A general Hermitian H (symmetric, extends the block, diagonal freedom), iH (antisymmetric, reduces to block), parameter counts (N=2/N=3/general, N(N-1)/2), concrete entries, different from block Cayley, Cayley levels, general covers block, Cayley dense in U(N), and P4 all-unistochastic.
 - **Role.** Vein-D leaf (general Hermitian Cayley, dense in U(N); generalizes BlockCayleyUnistochastic). One of the larger foundation files (Q12). Self-contained (QArith).
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ общая эрмитова H; iH (антисимметрична); Cayley-параметры. _Roles:_ общий Cayley = роль (плотен в U(N)); унистохастика как роль. _Rules:_ cayley_dense_in_UN; p4_all_unistochastic; general_covers_block. _P4:_ конечные параметры над Q (Element); общий Cayley плотен в U(N), ВСЕ унистохастичны — вена D (обобщение блочного).
 - **Classical counterpart.** The Cayley transform of a general Hermitian (here antisymmetric/imaginary) matrix to a unitary, and unistochastic matrices being dense in the doubly-stochastic ones, are classical; NEW is the explicit Q parametrization with a parameter count and 'P4: all unistochastic / Cayley dense in U(N)'.
 - **Tags.** foundation, cayley, unistochastic, vein-D, new-framing
@@ -3006,8 +3153,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `i_block/H_general/_symmetric/_extends_block/_diagonal_freedom/iH_general/_antisym/iH_reduces_to_block/param_count_N2/_N3/div2_even/param_count_general` | Definition/Theorem | общая эрмитова H, счёт параметров |
-| `H_concrete_entry_02/_03/_symmetric/iH_concrete_antisym/different_from_block_cayley/CayleyLevel/levels_of_cayley/general_covers_block/general_has_N2_params/cayley_dense_in_UN/p4_all_unistochastic/general_hermitian_synthesis` | Definition/Theorem | ★ Cayley плотен в U(N), все унистохастичны |
+| `i_block/H_general/_symmetric/_extends_block/_diagonal_freedom/iH_general/_antisym/iH_reduces_to_block/param_count_N2/_N3/div2_even/param_count_general` | Definition/Lemma | общая эрмитова H, счёт параметров |
+| `H_concrete_entry_02/_03/_symmetric/iH_concrete_antisym/different_from_block_cayley/CayleyLevel/levels_of_cayley/general_covers_block/general_has_N2_params/cayley_dense_in_UN/p4_all_unistochastic/general_hermitian_synthesis` | Lemma/Inductive | ★ Cayley плотен в U(N), все унистохастичны |
 
 **Key lemmas (deep):**
 
@@ -3025,18 +3172,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** n_cp_phases, has_cp_violation, no CP for 1/2 generations, yes CP for 3/4, min generations for CP, three is minimum, L4 stops at 3, no CP below 3, CP from 3, phase counts grow, and three generations match experiment.
 - **Role.** Distinction->SM leaf (generations from L4; CLAUDE.md key defs n_cp_phases/min_generations_for_cp). CP-needs-3 real, count-cap OVER-BRANDED. Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, PeanoNat; ToS: foundation.LawsFromDistinction
 - **E/R/R.** _Elements:_ число CP-фаз; число поколений. _Roles:_ поколения = роль; L4 ограничивает 3; CP требует ≥3. _Rules:_ min_generations_for_cp; three_is_minimum; L4_stops_at_3. _P4:_ конечный счёт фаз (Element); CP требует ≥3 поколений (РЕАЛЬНО); L4-ограничение сверху OVER-BRANDED.
 - **Classical counterpart.** That CP violation requires >=3 fermion generations (the Jarlskog/CKM phase needs 3) is standard particle physics; NEW is the ToS framing that L4 caps the count at 3 (the SM-from-distinction part is OVER-BRANDED, but CP-needs-3 is real).
 - **Tags.** foundation, generations, cp, over-branded, methods
 - **Notes.** 08.12.2026 (аудит foundation, шаг 35, слово автора «Все А - делай»: 195-а): слова приведены к формулам на 14 строках. Что держат формулы: формула n_cp_phases n = (n-1)(n-2)/2 взята из физики определением; доказано, что нарушения CP нет при n <= 2 (no_cp_below_3) и есть от трёх (cp_from_3), то есть нижняя граница «не меньше трёх». Закон L4 («остановиться на наименьшем достаточном») стоит в комментариях и ни в одну формулу не входит: L4_stops_at_3 — имя, формула держит пять сосчитанных значений; четвёртое поколение счётом не исключено (yes_cp_4gen); импорт LawsFromDistinction не использован ни одним утверждением. Константа min_generations_for_cp — число 3 по определению. Опытное число (LEP) стоит в комментарии, в формулы не входит. Новый раздел (два утверждения, без аксиом): cp_violation_iff_at_least_3 (нарушение CP есть тогда и только тогда, когда поколений не меньше трёх: нижняя граница и открытость всех чисел от трёх) и min_generations_is_least (константа — наименьшее число с нарушением CP). Итог: «ровно три» = нижняя граница (доказана) + берётся наименьшее (посылка; названной посылкой она стоит в GenerationsPositReduction.v). В конце файла — итоговая заметка. Счёт: 14 Qed (было 12), все без аксиом.
 
-**Lemmas (2):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
-| `n_cp_phases/has_cp_violation/no_cp_1gen/no_cp_2gen/yes_cp_3gen/yes_cp_4gen/min_generations_for_cp` | Definition/Theorem | ★ CP требует ≥3 поколений |
-| `three_is_minimum/L4_stops_at_3/no_cp_below_3/cp_from_3/phase_counts/phases_grow/three_generations_match_experiment/generations_summary/_theorem_count` | Theorem | ★ 3 — минимум; L4 ограничивает сверху |
+| `n_cp_phases/has_cp_violation/no_cp_1gen/no_cp_2gen/yes_cp_3gen/yes_cp_4gen/min_generations_for_cp` | Definition/Lemma | ★ CP требует ≥3 поколений |
+| `three_is_minimum/L4_stops_at_3/no_cp_below_3/cp_from_3/phase_counts/phases_grow/three_generations_match_experiment/generations_summary/_theorem_count` | Theorem/Definition | ★ 3 — минимум; L4 ограничивает сверху |
+| `cp_violation_iff_at_least_3` | Theorem |  |
+| `min_generations_is_least` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -3054,18 +3203,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** n_cp_phases, CP false at 2 / true at 3, no CP below 3, a generations lower bound, L4 minimal generations, generations unique, three is L4-minimal, a framework posit and an L4-min posit, count just, exactly-3 just (two posits), and exactly costs one more posit.
 - **Role.** Honesty/posit-reduction leaf for generations. Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Arith, Lia; ToS: foundation.GaugePositReduction
 - **E/R/R.** _Elements:_ CP-фазы; число поколений; постулаты. _Roles:_ редукция = роль; «ровно 3» на ДВУХ постулатах (framework + L4-min). _Rules:_ exactly3_two_posits; generations_lower_bound; exactly_costs_one_more_posit. _P4:_ конечный счёт (Element); ЧЕСТНО: нижняя граница 3 обоснована, «ровно 3» стоит +1 постулат.
 - **Classical counterpart.** No classical counterpart — an HONEST posit-reduction showing 'exactly 3 generations' rests on two posits (framework + L4-minimality) beyond the CP lower bound.
 - **Tags.** foundation, honesty, generations, posit-reduction, methods
 - **Notes.** 08.12.2026 (аудит foundation, шаг 35, слово автора «Все А - делай»: 197-а): слова приведены к формулам на 9 строках. Что держат формулы: generations_lower_bound (для нарушения CP нужно не меньше трёх поколений), generations_unique (наименьшее число поколений с нарушением CP равно трём) и three_is_L4_minimal; L4-минимальность входит посылкой, определённой как наименьший элемент множества (is_minimal), из закона L4 она формулой не выводится. Слова «цена постулата сосчитана» приведены к «записана в ведомость»: count_just и exactly3_just — два дерева, записанные рукой, леммы считают их листья (2 = 1 + 1); деревья не связаны с теоремами файла никаким отношением, а framework_posit и L4min_posit — один и тот же терм Posit. Новый раздел (два утверждения, без аксиом): cp_4_true (при четырёх поколениях нарушение CP есть) и minimality_premise_is_needed (с посылкой минимальности число равно трём; без неё из нарушения CP «три» не следует) — утверждение о самой посылке, а не о ведомости. В конце файла — итоговая заметка. Счёт: 12 Qed (было 10), все без аксиом.
 
-**Lemmas (2):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
-| `n_cp_phases/has_cp_violation/cp_2_false/cp_3_true/no_cp_below_3/generations_lower_bound/L4_minimal_generations/generations_unique/three_is_L4_minimal` | Definition/Theorem | нижняя граница 3 (CP) |
-| `framework_posit/L4min_posit/count_just/exactly3_just/count_one_posit/exactly3_two_posits/exactly_costs_one_more_posit/generations_posit_reduction` | Theorem | ★ «ровно 3» = +1 постулат (честно) |
+| `n_cp_phases/has_cp_violation/cp_2_false/cp_3_true/no_cp_below_3/generations_lower_bound/L4_minimal_generations/generations_unique/three_is_L4_minimal` | Definition/Lemma/Theorem | нижняя граница 3 (CP) |
+| `framework_posit/L4min_posit/count_just/exactly3_just/count_one_posit/exactly3_two_posits/exactly_costs_one_more_posit/generations_posit_reduction` | Definition/Lemma/Theorem | ★ «ровно 3» = +1 постулат (честно) |
+| `cp_4_true` | Lemma |  |
+| `minimality_premise_is_needed` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -3083,17 +3234,18 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Three generations derived, the derivation chain, three-gen physics, two-gen insufficient, four-gen unnecessary, and experimental match.
 - **Role.** Distinction->SM synthesis (three generations). SM-from-distinction OVER-BRANDED. Self-contained.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Lia, PeanoNat; ToS: foundation.GenerationsFromL4
 - **E/R/R.** _Elements:_ поколения; цепочка вывода. _Roles:_ узел-синтез: три поколения «выведены». _Rules:_ three_generations_derived; two_gen_insufficient; four_gen_unnecessary. _P4:_ конечная цепочка (Element); три поколения; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a synthesis claiming three generations derived (two insufficient, four unnecessary) matching experiment (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, generations, synthesis, over-branded, methods
 - **Notes.** 08.12.2026 (аудит foundation, шаг 35, слово автора «Все А - делай»: 196-а): слова приведены к формулам на 16 строках. Что держат формулы: семь прежних утверждений — значения счёта при n от 1 до 4 и константа min_generations_for_cp, равная трём по определению; three_generations_derived и experimental_match — имена (первое держит 3 = 3 и два значения, второе — 3 = 3). В цепочке шапки шаги 2–4 доказаны (GenerationsFromL4.v), шаг 1 (асимметрия требует нарушения CP) и шаг 5 (L4: остановиться на наименьшем достаточном) ни в одну формулу файла не входят; four_gen_unnecessary показывает, что нарушение CP есть и при трёх, и при четырёх — запрета четвёртого поколения в формулах нет; three_gen_physics держит одну фазу и сумму 1 + 3 = 4; опытное число стоит в комментарии. Ссылка шапки исправлена: balance_impossible стоит в MatterAsymmetry.v. Новое утверждение (без аксиом): generations_forced_open_selected — вынуждено (для нарушения CP нужно не меньше трёх поколений), открыто (счёт не исключает ни одного числа от трёх), выбрано (если число поколений — наименьшее с нарушением CP, оно равно трём; посылка «берётся наименьшее» — шаг 5 цепочки, здесь не выводится). В конце файла — итоговая заметка. Счёт: 8 Qed (было 7), все без аксиом.
 
-**Lemmas (1):**
+**Lemmas (2):**
 
 | name | kind | role |
 |---|---|---|
-| `three_generations_derived/generation_derivation_chain/three_gen_physics/two_gen_insufficient/four_gen_unnecessary/experimental_match/generations_complete/generations_synthesis_theorem_count` | Theorem | ★ три поколения (2 мало, 4 лишне) |
+| `three_generations_derived/generation_derivation_chain/three_gen_physics/two_gen_insufficient/four_gen_unnecessary/experimental_match/generations_complete/generations_synthesis_theorem_count` | Theorem/Definition | ★ три поколения (2 мало, 4 лишне) |
+| `generations_forced_open_selected` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -3111,17 +3263,19 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An antisymmetric M_2, Cayley_2 (orthogonal rows/cols), a Gamma_2, concrete entries, an antisymmetric M_3, U_3 Cayley (orthogonal rows), and Gamma_3 rows/cols.
 - **Role.** Vein-D leaf (graph -> unitary via Cayley; with BlockCayleyUnistochastic/GeneralHermitianCayley). Self-contained (QArith).
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ антисимметричная M (граф); Cayley-унитарий; Gamma=\|U\|². _Roles:_ граф = роль (связность); Cayley превращает в унитарий. _Rules:_ cayley_2_orth; U_3_orth_row; Gamma бистохастична. _P4:_ конечные графы над Q (Element); Cayley антисимметричного графа → унитарий → бистохастика (вена D).
 - **Classical counterpart.** The Cayley transform of an antisymmetric graph adjacency to a unitary, with the resulting \|U\|^2 doubly-stochastic, is classical; NEW only as an explicit Q 2x2/3x3 instance (vein D).
 - **Tags.** foundation, graph, cayley, vein-D, new-framing
 
-**Lemmas (2):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
-| `M_2/M_2_antisym/cayley_2/sq_nonneg/inv4_pos/denom_pos/_neq_0/cayley_2_orth_00/_11/_01/_col_orth_00/gamma_2_row_0/_row_1/cayley_2_at_1_00/_01/_10/_11` | Definition/Theorem | ★ Cayley_2 ортогонален |
-| `M_3/M_3_antisym/U_3_cayley/Gamma_3/U_3_orth_row0/_row1/_row2/_01/Gamma_3_row0/_row1/_col0/_col1` | Theorem | ★ U_3 ортогонален, Gamma_3 бистохастична |
+| `M_2/M_2_antisym/cayley_2/sq_nonneg/inv4_pos/denom_pos/_neq_0/cayley_2_orth_00/_11/_01/_col_orth_00/gamma_2_row_0/_row_1/cayley_2_at_1_00/_01/_10/_11` | Definition/Lemma | ★ Cayley_2 ортогонален |
+| `sq_div4_nonneg` | Lemma |  |
+| `four_plus_sq_neq_0` | Lemma |  |
+| `M_3/M_3_antisym/U_3_cayley/Gamma_3/U_3_orth_row0/_row1/_row2/_01/Gamma_3_row0/_row1/_col0/_col1` | Definition/Lemma | ★ U_3 ортогонален, Gamma_3 бистохастична |
 
 **Key lemmas (deep):**
 
@@ -3139,7 +3293,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A gravity object/side, gravity richly formalized, the continuum is a role-limit, a pathology side, all pathologies are continuum, graviton self-energy/UV dissolves, singularity dissolves, vacuum density / lambda dissolves.
 - **Role.** Gravity leaf (pathologies as role-limits, vein-C). Honest reframing. Self-contained.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia, List
 - **E/R/R.** _Elements:_ гравитационные объекты; патологии (UV/сингулярность/Lambda). _Roles:_ континуум = role-limit; патологии живут на стороне континуума. _Rules:_ continuum_is_role_limit; uv_dissolves; singularity_dissolves; lambda_dissolves. _P4:_ конечная (element) сторона гравитации (Element); патологии (UV/сингулярность/Lambda) суть континуум-role-limit, РАСТВОРЯЮТСЯ в финитном (вена C) — переобрамление, не решение.
 - **Classical counterpart.** The UV divergence of perturbative quantum gravity, the singularity and the cosmological-constant problem are real open problems; NEW is the P4/vein-C framing that these pathologies are continuum role-limits that 'dissolve' in the finite (element) picture — honest reframing, not a solution.
 - **Tags.** foundation, gravity, continuum-role-limit, vein-C, new-framing
@@ -3148,8 +3302,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `GravObject/Side/grav_side/all_grav/is_element/n_element/gravity_richly_formalized/continuum_is_role_limit` | Definition/Theorem | ★ континуум = role-limit |
-| `Pathology/pathology_side/pathologies_all_continuum/graviton_self_energy/uv_dissolves/shell_radius/inject_succ_pos/singularity_dissolves/vacuum_density/lambda_dissolves/gravity_finitization` | Definition/Theorem | ★ UV/сингулярность/Lambda растворяются |
+| `GravObject/Side/grav_side/all_grav/is_element/n_element/gravity_richly_formalized/continuum_is_role_limit` | Inductive/Definition/Lemma | ★ континуум = role-limit |
+| `Pathology/pathology_side/pathologies_all_continuum/graviton_self_energy/uv_dissolves/shell_radius/inject_succ_pos/singularity_dissolves/vacuum_density/lambda_dissolves/gravity_finitization` | Inductive/Definition/Lemma/Theorem | ★ UV/сингулярность/Lambda растворяются |
 
 **Key lemmas (deep):**
 
@@ -3167,7 +3321,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An observable, a cutoff, bounded/unbounded, cutoff unbounded, dominates-cutoff unbounded, bounded/unbounded exclusive, Newton/vac-density/UV/lambda/singularity observables, UV/lambda/singularity unbounded, an H1 pathology UV, a sort (disjoint), and gravity sort.
 - **Role.** Vein-A leaf (gravity pathology sort by boundedness; with GravityFinitization). Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, ZArith, Lia
 - **E/R/R.** _Elements:_ гравитационные наблюдаемые; cutoff. _Roles:_ сортировка = роль (bounded=Element vs unbounded=патология). _Rules:_ uv_unbounded; lambda_unbounded; sing_unbounded; sort_disjoint. _P4:_ конечные наблюдаемые (Element); UV/Lambda/сингулярность НЕОГРАНИЧЕНЫ (role-limit), Newton ограничен (Element) — вена A сортировка.
 - **Classical counterpart.** No classical counterpart — a vein-A sort of gravity observables into bounded (element) vs unbounded (role-limit/pathology), classifying UV/lambda/singularity as unbounded.
 - **Tags.** foundation, gravity, bounded-unbounded, vein-A, new-framing
@@ -3176,8 +3330,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Obs/cutoff/Bounded/Unbounded/arch_nat/cutoff_unbounded/dominates_cutoff_unbounded/bounded_unbounded_exclusive/const_bounded/cutoff_prefix_bounded` | Definition/Theorem | bounded vs unbounded |
-| `newton_obs/vac_density_obs/uv_obs/lambda_obs/sing_obs/uv_unbounded/lambda_unbounded/sing_unbounded/h1_pathology_uv/Side/classified/sort_disjoint/gravity_sort` | Definition/Theorem | ★ UV/Lambda/сингулярность неограничены |
+| `Obs/cutoff/Bounded/Unbounded/arch_nat/cutoff_unbounded/dominates_cutoff_unbounded/bounded_unbounded_exclusive/const_bounded/cutoff_prefix_bounded` | Definition/Lemma | bounded vs unbounded |
+| `newton_obs/vac_density_obs/uv_obs/lambda_obs/sing_obs/uv_unbounded/lambda_unbounded/sing_unbounded/h1_pathology_uv/Side/classified/sort_disjoint/gravity_sort` | Definition/Lemma/Inductive/Theorem | ★ UV/Lambda/сингулярность неограничены |
 
 **Key lemmas (deep):**
 
@@ -3195,7 +3349,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A physical system with gravitational/inertial charge and gauge coupling, several systems, the equivalence principle, universal free fall, gravity universal / no screening, gauge selective / signed / ratio not universal, neutral still gravitates, and gravity is a rule not a role.
 - **Role.** Gravity leaf (equivalence principle as rule-universality). Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa
 - **E/R/R.** _Elements:_ физические системы; гравитационный/калибровочный заряды. _Roles:_ гравитация = ПРАВИЛО (универсальна), калибровка = роль (селективна). _Rules:_ universal_free_fall; gravity_no_screening; gravity_is_rule_not_role. _P4:_ конечные системы (Element); гравитация универсальна (правило), калибровка селективна/знаковая (роль).
 - **Classical counterpart.** The equivalence principle (universal free fall, gravity couples to everything, no screening) vs selective/signed gauge coupling is standard GR; NEW is the ToS framing 'gravity is a rule, not a role'.
 - **Tags.** foundation, gravity, equivalence-principle, ERR, new-framing
@@ -3204,8 +3358,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `PhysSystem/grav_charge/inertial/gauge_coupling/sysA/sysB/sysNeutral/sysNeg/equivalence_principle/universal_free_fall` | Definition/Theorem | принцип эквивалентности |
-| `gravity_universal/gravity_no_screening/gauge_selective/neutral_still_gravitates/gauge_ratio_not_universal/gauge_signed/gravity_is_rule_not_role` | Theorem | ★ гравитация = правило, калибровка = роль |
+| `PhysSystem/grav_charge/inertial/gauge_coupling/sysA/sysB/sysNeutral/sysNeg/equivalence_principle/universal_free_fall` | Record/Definition/Lemma | принцип эквивалентности |
+| `gravity_universal/gravity_no_screening/gauge_selective/neutral_still_gravitates/gauge_ratio_not_universal/gauge_signed/gravity_is_rule_not_role` | Lemma/Theorem | ★ гравитация = правило, калибровка = роль |
 
 **Key lemmas (deep):**
 
@@ -3223,7 +3377,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A triangular number, symmetric/antisymmetric square dimensions, spin-2/1/0 dimensions, the tensor splits, sym^2(3) is graviton + dilaton, antisym^2(3) is so(3), and kappa.
 - **Role.** Gravity leaf (graviton as sym-square gauge; the 'double copy' hypothesis H3). Uses a local section hypothesis (discharged), axioms=0. Self-contained.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Arith, Lia, QArith, ZArith
 - **E/R/R.** _Elements:_ тензорное произведение спин-1; симм/антисимм квадрат. _Roles:_ симметричный квадрат = роль (гравитон+дилатон); double-copy гипотеза H3. _Rules:_ sym2_3_is_graviton_plus_dilaton; antisym2_3_is_so3; gravity_is_sym_square_gauge. _P4:_ конечные размерности (Element); гравитон = симм. квадрат калибровки (H3 — локальная гипотеза, разряжена, axioms=0).
 - **Classical counterpart.** That the symmetric square of a spin-1 (vector) gives spin-2 (graviton) + spin-0 (dilaton) — the 'double copy' / tensor decomposition — is standard; NEW only as a small Q instance (uses a local section hypothesis H3, discharged; axioms=0).
 - **Tags.** foundation, gravity, double-copy, methods
@@ -3232,8 +3386,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `tri/dim_sym2/dim_antisym2/spin2_dim/spin1_dim/spin0_dim/tri_double/sym2_dof/tensor_splits/dim_sym2_4/dim_antisym2_4/split_4` | Definition/Theorem | размерности симм/антисимм квадрата |
-| `sym2_3_is_graviton_plus_dilaton/antisym2_3_is_so3/vector_tensor_3/kappa/kappa_4/gravity_is_sym_square_gauge` | Theorem | ★ симм²(3) = гравитон+дилатон |
+| `tri/dim_sym2/dim_antisym2/spin2_dim/spin1_dim/spin0_dim/tri_double/sym2_dof/tensor_splits/dim_sym2_4/dim_antisym2_4/split_4` | Fixpoint/Definition/Lemma | размерности симм/антисимм квадрата |
+| `sym2_3_is_graviton_plus_dilaton/antisym2_3_is_so3/vector_tensor_3/kappa/kappa_4/gravity_is_sym_square_gauge` | Lemma/Definition/Theorem | ★ симм²(3) = гравитон+дилатон |
 
 **Key lemmas (deep):**
 
@@ -3251,17 +3405,34 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Trace/det/discriminant (tr^2-4det), several SL(2) elements (rot-345/90, boost-345/P, parabolic), elliptic/hyperbolic/parabolic types, rotations preserve Euclid / boosts preserve Minkowski, on-circle/on-hyperbola, isometries, boost-345 discriminant a square, 32 not a square, timelike/null/spacelike-345, and GR-QFT one discriminant.
 - **Role.** Vein-A leaf (one discriminant unifies GR/QFT transformation types). Comment 'HYPOTHESIS' false-positive (axioms=0). Self-contained (QArith).
 - **Counts.** Qed 27 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia
 - **E/R/R.** _Elements:_ SL(2)-элементы; дискриминант tr²−4det. _Roles:_ дискриминант = роль-классификатор (elliptic/hyperbolic/parabolic = rotation/boost/null). _Rules:_ boost345_disc_square; rot345_elliptic; boost345_hyperbolic; gr_qft_one_discriminant. _P4:_ конечные SL(2)-элементы над Q (Element); ОДИН дискриминант классифицирует и поворот (QFT/евклид) и буст (GR/Минковский) — вена A.
 - **Classical counterpart.** The classification of SL(2) elements as elliptic/hyperbolic/parabolic by the trace discriminant (tr^2-4det), with rotations elliptic (Euclidean isometries) and boosts hyperbolic (Minkowski isometries), is classical; NEW is the vein-A bridge that one discriminant unifies GR (boost/Minkowski) and QFT (rotation/Euclidean), e.g. boost-345 has a square discriminant.
 - **Tags.** foundation, discriminant, sl2, vein-A, gr-qft, new-framing
 
-**Lemmas (2):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
-| `mtr/mdet/mdisc/disc_is_tr2_minus_4det/r_a/r_c/q_a/.../rot345_sl2/rot90_sl2/boost345_sl2/boostP_sl2/par_sl2/rot345_elliptic/rot90_elliptic/boost345_hyperbolic/boostP_hyperbolic/par_parabolic` | Definition/Theorem | ★ дискриминант классифицирует elliptic/hyperbolic/parabolic |
-| `rotation_preserves_euclid/boost_preserves_mink/rot345_on_circle/boost345_on_hyperbola/rot345_euclid_isometry/boost345_mink_isometry/boost345_disc/_disc_square/boost345_eigs/boostP_disc/thirtytwo_not_square/mink/euclid/timelike_345/null_on_cone/spacelike_345/euclid_no_null_offorigin/gr_qft_one_discriminant` | Theorem | ★ один дискриминант объединяет GR (буст) и QFT (поворот) |
+| `mtr/mdet/mdisc/disc_is_tr2_minus_4det/r_a/r_c/q_a/.../rot345_sl2/rot90_sl2/boost345_sl2/boostP_sl2/par_sl2/rot345_elliptic/rot90_elliptic/boost345_hyperbolic/boostP_hyperbolic/par_parabolic` | Definition/Lemma | ★ дискриминант классифицирует elliptic/hyperbolic/parabolic |
+| `r_b` | Definition |  |
+| `r_d` | Definition |  |
+| `q_b` | Definition |  |
+| `q_c` | Definition |  |
+| `q_d` | Definition |  |
+| `b_a` | Definition |  |
+| `b_b` | Definition |  |
+| `b_c` | Definition |  |
+| `b_d` | Definition |  |
+| `p_a` | Definition |  |
+| `p_b` | Definition |  |
+| `p_c` | Definition |  |
+| `p_d` | Definition |  |
+| `n_a` | Definition |  |
+| `n_b` | Definition |  |
+| `n_c` | Definition |  |
+| `n_d` | Definition |  |
+| `rotation_preserves_euclid/boost_preserves_mink/rot345_on_circle/boost345_on_hyperbola/rot345_euclid_isometry/boost345_mink_isometry/boost345_disc/_disc_square/boost345_eigs/boostP_disc/thirtytwo_not_square/mink/euclid/timelike_345/null_on_cone/spacelike_345/euclid_no_null_offorigin/gr_qft_one_discriminant` | Lemma/Corollary/Definition/Theorem | ★ один дискриминант объединяет GR (буст) и QFT (поворот) |
 
 **Key lemmas (deep):**
 
@@ -3279,7 +3450,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A sector/plane, involves-time, plane sectors, is-boost/is-rot, n-boosts/n-rots, Lorentz 6 generators, three boosts + three rotations, boost iff time, boost sector hyperbolic/Minkowski, rotation sector elliptic/Euclid, rotations are SU(2) generators, SU(2) compact and gauge, and the lightcone boundary.
 - **Role.** Synthesis leaf (Lorentz = GR boosts + QFT rotations; with GRQFTDiscriminantBridge). Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia, List; ToS: foundation.GRQFTDiscriminantBridge; ToS: foundation.TwoSU2OneQuaternion
 - **E/R/R.** _Elements:_ секторы Лоренца; бусты/повороты. _Roles:_ узел-синтез: 6 генераторов = 3 буста (GR) + 3 поворота (QFT/SU2). _Rules:_ lorentz_6_generators; boost_iff_time; rotations_are_su2_generators. _P4:_ конечные секторы (Element); Лоренц = 3 буста (гиперболич./Минковский) + 3 поворота (эллиптич./евклид/SU2).
 - **Classical counterpart.** That the Lorentz group has 6 generators (3 boosts, 3 rotations), boosts involve time (hyperbolic/Minkowski), rotations are SU(2) (elliptic/Euclidean/compact gauge) is standard; here a synthesis over Q.
 - **Tags.** foundation, lorentz, gr-qft, new-framing
@@ -3288,8 +3459,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Sector/Plane/involves_time/plane_sector/all_planes/is_boost/is_rot/n_boosts/n_rots/lorentz_6_generators/three_boosts_three_rotations` | Definition/Theorem | ★ 6 генераторов = 3 буста + 3 поворота |
-| `boost_iff_time/boost_sector_hyperbolic/_mink/rotation_sector_elliptic/_euclid/rotations_are_su2_generators/su2_is_compact_and_gauge/su2_rotates_space/lightcone_boundary/gr_qft_synthesis` | Theorem | ★ бусты=GR/Минковский, повороты=QFT/SU2 |
+| `Sector/Plane/involves_time/plane_sector/all_planes/is_boost/is_rot/n_boosts/n_rots/lorentz_6_generators/three_boosts_three_rotations` | Inductive/Definition/Lemma | ★ 6 генераторов = 3 буста + 3 поворота |
+| `boost_iff_time/boost_sector_hyperbolic/_mink/rotation_sector_elliptic/_euclid/rotations_are_su2_generators/su2_is_compact_and_gauge/su2_rotates_space/lightcone_boundary/gr_qft_synthesis` | Lemma/Theorem | ★ бусты=GR/Минковский, повороты=QFT/SU2 |
 
 **Key lemmas (deep):**
 
@@ -3307,7 +3478,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A z-sequence and membership, divide-abs-le, gcd-1/relatively-prime bridges, root candidates, a boolean decider (sound, complete), decide-algebraic-element, and concrete cases (quad true, sqrt(1/2) false, cubic true).
 - **Role.** Vein-A H1 flagship (the constructivity-boundary decider; HIGHLIGHTS H1 'finitization boundary = constructivity boundary'). Self-contained.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: ZArith, Znumtheory, Lia, List, Bool; ToS: foundation.H1AlgebraicElement
 - **E/R/R.** _Elements:_ кандидаты корней; целочисленные последовательности. _Roles:_ decider = РАЗРЕШИМАЯ роль (алгебраический Element vs role-limit). _Rules:_ decideb_sound; decideb_complete; decide_alg_element. _P4:_ конечные кандидаты (Element); ПОЛНЫЙ+КОРРЕКТНЫЙ решатель: квадрат=Element, sqrt(1/2)=role-limit, куб=Element — вена A H1 (граница конструктивности).
 - **Classical counterpart.** The rational-root test (a decidable procedure for whether a polynomial has a rational/algebraic root via bounded candidate denominators) is classical; NEW is the H1 vein-A flagship framing: a sound+complete DECIDER for 'is this an algebraic element vs a role-limit' (quad yes, sqrt(1/2) no, cubic yes).
 - **Tags.** foundation, H1, decider, constructivity-boundary, vein-A, new-framing
@@ -3316,8 +3487,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `zseq/in_zseq_lower/in_zseq/divide_abs_le/gcd1_rp/rp_gcd1/root_candidates/decideb/decideb_sound/decideb_complete` | Definition/Theorem | ★ решатель корректен И полон |
-| `decide_alg_element/decideb_quad_true/decideb_sqrt_half_false/decideb_cubic_true/h1_algebraic_decider` | Theorem | ★ квадрат=Element, sqrt(1/2)=role-limit, куб=Element |
+| `zseq/in_zseq_lower/in_zseq/divide_abs_le/gcd1_rp/rp_gcd1/root_candidates/decideb/decideb_sound/decideb_complete` | Definition/Lemma | ★ решатель корректен И полон |
+| `decide_alg_element/decideb_quad_true/decideb_sqrt_half_false/decideb_cubic_true/h1_algebraic_decider` | Definition/Example/Theorem | ★ квадрат=Element, sqrt(1/2)=role-limit, куб=Element |
 
 **Key lemmas (deep):**
 
@@ -3335,7 +3506,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A polynomial-homomorphism, length-snoc, p divides trail, lead/q-div-lead, a rational root, the rational-root criterion, a bounded denominator, an AlgElement, relatively-prime 1/2, quad is element, and sqrt(1/2) is a role-limit.
 - **Role.** Vein-A H1 leaf (the algebraic element boundary; with H1AlgebraicDecider). Self-contained.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: ZArith, Znumtheory, Lia, List; ToS: algebra.RationalRootTest
 - **E/R/R.** _Elements:_ алгебраические значения; кандидаты корней. _Roles:_ алгебраический Element = роль (проходит рациональный-корневой критерий). _Rules:_ rational_root_criterion; denominator_bounded; sqrt_half_role_limit. _P4:_ конечные кандидаты (Element); алгебраическое значение = Element ⟺ проходит критерий: квадрат=Element, sqrt(1/2)=role-limit (вена A H1).
 - **Classical counterpart.** The rational-root criterion (numerator divides the constant, denominator divides the lead) bounding algebraic roots is classical; NEW is the H1 vein-A framing that an algebraic value is an 'element' iff it passes (quad is element, sqrt(1/2) is a role-limit).
 - **Tags.** foundation, H1, algebraic-element, vein-A, new-framing
@@ -3344,8 +3515,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `phom/len_snoc/p_div_trail/phom_lead_mod/q_div_lead/rat_root/rational_root_criterion/denominator_bounded` | Definition/Theorem | ★ рациональный-корневой критерий, ограниченный знаменатель |
-| `AlgElement/rel_prime_1_2/quad_is_element/sqrt_half_role_limit/h1_algebraic_boundary` | Theorem | ★ квадрат=Element, sqrt(1/2)=role-limit |
+| `phom/len_snoc/p_div_trail/phom_lead_mod/q_div_lead/rat_root/rational_root_criterion/denominator_bounded` | Fixpoint/Lemma/Definition/Theorem | ★ рациональный-корневой критерий, ограниченный знаменатель |
+| `AlgElement/rel_prime_1_2/quad_is_element/sqrt_half_role_limit/h1_algebraic_boundary` | Definition/Lemma/Example/Theorem | ★ квадрат=Element, sqrt(1/2)=role-limit |
 
 **Key lemmas (deep):**
 
@@ -3363,7 +3534,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A boolean is-element-b (correct, reflected), a boolean is-role-limit-b (correct), the Z-discriminant, a sort-matrix, sorts of boost-345/Fibonacci/Pell/order-6, runs at 36/5, and H1 sort is computable.
 - **Role.** Vein-A H1 leaf (computable element-sort with reflection). Self-contained.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: ZArith, Lia, QArith, Bool; ToS: foundation.SortDecidable; ToS: stdlib.GeneralSqrt; ToS: foundation.H1ConstructivityDecidable
 - **E/R/R.** _Elements:_ матрицы (boost345/Fibonacci/Pell/order6); дискриминанты. _Roles:_ computable-тест = роль (Element vs role-limit, булева рефлексия). _Rules:_ is_element_b_correct; is_element_reflect; H1_sort_is_computable. _P4:_ конечные матрицы (Element); ВЫЧИСЛИМЫЙ тест с рефлексией сортирует boost345/Fibonacci/Pell/order6 на Element vs role-limit (вена A H1).
 - **Classical counterpart.** Boolean-reflected decidability of perfect-square / integer-trace tests is standard; NEW is the H1 vein-A framing of a COMPUTABLE element-test with reflection that sorts boost-345/Fibonacci/Pell/order-6 matrices into element vs role-limit.
 - **Tags.** foundation, H1, computable, vein-A, new-framing
@@ -3372,8 +3543,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `is_element_b/is_element_b_correct/is_element_reflect/is_role_limit_b/_correct/mdiscZ/sort_matrix` | Definition/Theorem | ★ вычислимый тест (булева рефлексия) |
-| `sort_boost345/sort_fibonacci/sort_pell/sort_order6/run_36/run_5/H1_sort_is_computable` | Theorem | ★ сортировка матриц вычислима |
+| `is_element_b/is_element_b_correct/is_element_reflect/is_role_limit_b/_correct/mdiscZ/sort_matrix` | Definition/Lemma | ★ вычислимый тест (булева рефлексия) |
+| `sort_boost345/sort_fibonacci/sort_pell/sort_order6/run_36/run_5/H1_sort_is_computable` | Example/Theorem | ★ сортировка матриц вычислима |
 
 **Key lemmas (deep):**
 
@@ -3391,18 +3562,19 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An ElementZ and role-limit, a decide-elementZ, element-or-role-limit, not-both, element-36, role-limit-5/32/-3, and the H1 constructive half is a theorem.
 - **Role.** Vein-A H1 flagship (the constructive dichotomy as a theorem). Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: ZArith, Lia, QArith; ToS: foundation.SortDecidable; ToS: stdlib.GeneralSqrt
 - **E/R/R.** _Elements:_ целые (Element=квадрат vs role-limit). _Roles:_ разрешимость = роль (Element ∨ role-limit, не оба). _Rules:_ decide_elementZ; element_or_rolelimit; not_both. _P4:_ конечные целые (Element); «Element ИЛИ role-limit (и не оба)» — ТЕОРЕМА (36=Element, 5/32/-3=role-limit); конструктивная половина H1 доказана.
 - **Classical counterpart.** Deciding whether an integer is a perfect square is classical; NEW is the H1 vein-A flagship statement that the 'constructive half' (element OR role-limit, not both) is a THEOREM (36 element, 5/32/-3 role-limit).
 - **Tags.** foundation, H1, decidable, dichotomy, vein-A, new-framing
 - **Notes.** 08.12.2026 (аудит foundation, шаг 31, слово автора «Все А - делай»: 179-а): слова приведены к формулам на четырёх строках; имя итоговой теоремы оставлено как ярлык. Что держат формулы: decide_elementZ — для всякого целого D вопрос «есть ли у D рациональный квадратный корень» решён без аксиом, обе стороны доказаны конструктивно; места, где исключённое третье становится аксиомой, ни одна формула файла не называет (эта часть H1 стоит в комментариях); not_both по форме «не (A и не-A)», потому что role_limit D определён как ~ ElementZ D; комментарии к примерам называют матрицы, леммы — о числах 36, 5, 32 и −3 (матрицы входят в формулы в H1ConstructivityComputable.v). Новая лемма ElementZ_iff_integer_square: «D — элемент» ровно тогда, когда D — квадрат целого числа. Счёт: шапка называла 11 Qed при 8 утверждениях; стало 9, все без аксиом (Print Assumptions). В конце файла — итоговая заметка. 20.12.2026 (аудит тома, второй проход Части XX, 457-А; только шапка): граница финитизации и граница конструктивности названы двумя линиями; вопрос о данном D решается без аксиом, цена входит с вопросом о всяком процессе сразу — `foundation/QuestionsAboutANumber.v`.
 
-**Lemmas (2):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
-| `ElementZ/role_limit/decide_elementZ/element_or_rolelimit/not_both` | Definition/Theorem | ★ Element ∨ role-limit (не оба) — теорема |
-| `element_36/rolelimit_5/rolelimit_32/rolelimit_neg3/H1_constructive_half_is_theorem` | Theorem | ★ 36=Element, 5/32/-3=role-limit |
+| `ElementZ/role_limit/decide_elementZ/element_or_rolelimit/not_both` | Definition/Lemma | ★ Element ∨ role-limit (не оба) — теорема |
+| `element_36/rolelimit_5/rolelimit_32/rolelimit_neg3/H1_constructive_half_is_theorem` | Lemma/Theorem | ★ 36=Element, 5/32/-3=role-limit |
+| `ElementZ_iff_integer_square` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -3420,18 +3592,21 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A CubeElement vs cube-role-limit, cubeelement-iff-int-cube, a boolean is-cube-nat (correct), Z-to-nat cube, int-cube-iff-abs, decide-cubeelement, cube-element-or-role-limit, cube-not-both, cube-element-8, and cube-role-limits 2/3/5/9.
 - **Role.** Vein-A H1 leaf (cube version of the boundary). Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: ZArith, Lia, QArith, List, Bool; ToS: stdlib.GeneralCbrt; ToS: stdlib.GeneralSqrt
 - **E/R/R.** _Elements:_ целые (Element=куб vs role-limit). _Roles:_ куб-разрешимость = роль (cube-Element ∨ role-limit). _Rules:_ decide_cubeelement; cube_element_or_rolelimit; cube_not_both. _P4:_ конечные целые (Element); перфект-куб граница: 8=Element, 2/3/5/9=role-limit (вена A H1, степень 3).
 - **Classical counterpart.** Deciding whether an integer is a perfect cube is classical; NEW is the H1 vein-A extension to cubes (cube-element vs role-limit, 8 element, 2/3/5/9 role-limit).
 - **Tags.** foundation, H1, cube, vein-A, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 53, слово автора «Все А - делай»: 275-а): слова приведены к формулам на 8 строках; русский разбор шапки не менялся. Что держат формулы: CubeElement D — у D есть рациональный кубический корень; мост к целым — GeneralCbrt.rational_cube_is_perfect_cube (cubeelement_iff_intcube); решатель — перебор по |D| и шаг знака (is_cube_nat, intcube_iff_abs), отсюда decide_cubeelement и cube_element_or_rolelimit. cube_role_limit определён как отрицание CubeElement, поэтому cube_not_both читает определение. Добавлено три утверждения без аксиом: the_cubic_sort_as_a_boolean (сорт в обе стороны — ответ перебора), cube_element_neg8 (отрицательный радиканд), the_square_class_and_the_cube_class_do_not_contain_each_other (9 — квадрат рационального и не куб, 8 — куб и не квадрат: классы степеней 2 и 3 не содержат друг друга; в конце файла подключён stdlib.GeneralSqrt). H1, H8 и слово «стратифицировано» в формулы не входят — чтение; общий решатель степени k стоит в H1GeneralDegreeConstructivity.v. Утверждений 13 → 16, все замкнуты в глобальном контексте.
 
-**Lemmas (2):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
-| `CubeElement/cube_role_limit/cubeelement_iff_intcube/is_cube_nat/_correct/Z2Nat_cube/intcube_iff_abs/decide_cubeelement` | Definition/Theorem | ★ перфект-куб разрешим |
-| `cube_element_or_rolelimit/cube_not_both/cube_element_8/cube_rolelimit_2/_3/_5/_9/H1_cubic_constructive_half` | Theorem | ★ 8=Element, 2/3/5/9=role-limit |
+| `CubeElement/cube_role_limit/cubeelement_iff_intcube/is_cube_nat/_correct/Z2Nat_cube/intcube_iff_abs/decide_cubeelement` | Definition/Lemma | ★ перфект-куб разрешим |
+| `cube_element_or_rolelimit/cube_not_both/cube_element_8/cube_rolelimit_2/_3/_5/_9/H1_cubic_constructive_half` | Lemma/Theorem | ★ 8=Element, 2/3/5/9=role-limit |
+| `the_cubic_sort_as_a_boolean` | Theorem |  |
+| `cube_element_neg8` | Theorem |  |
+| `the_square_class_and_the_cube_class_do_not_contain_each_other` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -3449,18 +3624,25 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A z-power-abs, z-power-ge-base, a root-abs bound, root candidates (membership), is-kth-power (correct), decide-perfect-power, perfect-power-or-not, and concrete cases (sq-36 yes / sq-5 no, cube-8 yes / cube-2 no / cube-(-8) yes, quart-16 yes / quart-5 no).
 - **Role.** Vein-A H1 leaf (uniform-degree perfect-power decider). Self-contained.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith
+- **Imports.** Stdlib: ZArith, Lia, List, Bool; ToS: stdlib.GeneralRoot
 - **E/R/R.** _Elements:_ целые (Element=перфект-k-степень vs role-limit); все степени. _Roles:_ uniform-решатель = роль (одна процедура для всех степеней). _Rules:_ is_kth_power_correct; decide_perfect_power; perfect_power_or_not. _P4:_ конечные кандидаты (Element); ОДИН решатель перфект-k-степени для ВСЕХ степеней (sq/cube/quart): 36/8/16=Element, 5/2/5=role-limit (вена A H1).
 - **Classical counterpart.** Deciding whether an integer is a perfect k-th power is classical; NEW is the H1 vein-A UNIFORM result: one decision procedure handles all degrees (square/cube/quartic), bounding roots.
 - **Tags.** foundation, H1, general-degree, vein-A, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 53, слово автора «Все А - делай»: 276-а): слова приведены к формулам на 5 строках; русский разбор шапки не менялся. Что держат формулы: корень уравнения m^(k+1) = D по модулю не больше |D| (root_abs_bound), поэтому перебор кандидатов обоих знаков конечен (root_cands, In_root_cands); is_kth_power_correct связывает ответ перебора с предикатом на каждой степени; отсюда decide_perfect_power и perfect_power_or_not. Свод H1_degree_uniform_decidable держит единое исключённое третье и пять прогонов; прогоны для −8 и для 5 на степени 4 — отдельные примеры pp_cube_neg8 и pp_quart_5. Добавлено семь утверждений без аксиом: a_power_of_degree_a_times_b_is_a_power_of_degree_b (делимость степеней даёт вложение классов), the_classes_of_degrees_two_and_three_do_not_contain_each_other (на степенях 2 и 3 ни один класс не содержит другого), a_negative_integer_is_not_a_power_of_even_degree, at_degree_one_every_integer_is_a_power (граница начинается со степени 2), вспомогательные zpow_add, zpow_zpow, zpow_nonneg. Общее обратное (без делимости вложения нет никогда) не доказано. Это целочисленный уровень; связь с рациональными на каждой степени — в H1RationalDegreeUniform.v. H1, H8, Element, role-limit в формулы не входят — чтение предиката. Утверждений 15 → 22, все замкнуты в глобальном контексте.
 
-**Lemmas (2):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
-| `zpow_abs/zpow_ge_base/root_abs_bound/root_cands/In_root_cands/is_kth_power/_correct/decide_perfect_power/perfect_power_or_not` | Definition/Theorem | ★ uniform решатель перфект-k-степени |
-| `pp_sq_36/pp_sq_5/pp_cube_8/pp_cube_2/pp_cube_neg8/pp_quart_16/pp_quart_5/H1_degree_uniform_decidable` | Theorem | ★ все степени: 36/8/16=Element, 5/2/5=role-limit |
+| `zpow_abs/zpow_ge_base/root_abs_bound/root_cands/In_root_cands/is_kth_power/_correct/decide_perfect_power/perfect_power_or_not` | Lemma/Definition | ★ uniform решатель перфект-k-степени |
+| `pp_sq_36/pp_sq_5/pp_cube_8/pp_cube_2/pp_cube_neg8/pp_quart_16/pp_quart_5/H1_degree_uniform_decidable` | Example/Theorem | ★ все степени: 36/8/16=Element, 5/2/5=role-limit |
+| `zpow_add` | Lemma |  |
+| `zpow_zpow` | Lemma |  |
+| `a_power_of_degree_a_times_b_is_a_power_of_degree_b` | Theorem |  |
+| `the_classes_of_degrees_two_and_three_do_not_contain_each_other` | Theorem |  |
+| `zpow_nonneg` | Lemma |  |
+| `a_negative_integer_is_not_a_power_of_even_degree` | Theorem |  |
+| `at_degree_one_every_integer_is_a_power` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -3478,18 +3660,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A q-power (numerator/denominator/morphism/inject), rational-kth-power-is-perfect, a QkthElement (iff int power), decide-QkthElement, Qkth-element-or-not, and cases (sqrt-36 yes, cbrt-8 yes, cbrt-2 no, sqrt-5 no, quart-5 no).
 - **Role.** Vein-A H1 leaf (the boundary lifted to Q, uniform degree; caps the H1 cluster). Self-contained (QArith).
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, ZArith, Lia, Qcanon; ToS: stdlib.GeneralRoot; ToS: foundation.H1GeneralDegreeConstructivity
 - **E/R/R.** _Elements:_ рациональные (Element=перфект-k-степень над Q vs role-limit). _Roles:_ uniform-решатель над Q = роль (числитель И знаменатель — k-степени). _Rules:_ rational_kth_power_is_perfect; decide_QkthElement; Qkth_element_or_not. _P4:_ конечные рациональные (Element); H1-граница ПОДНЯТА на Q, равномерно по степени: sqrt(36)/cbrt(8)=Element, cbrt(2)/sqrt(5)/quart(5)=role-limit (вена A).
 - **Classical counterpart.** That a rational is a perfect k-th power iff its reduced numerator and denominator both are is classical; NEW is the H1 vein-A LIFT to Q with a uniform decider (sqrt-36 yes, cbrt-8 yes, cbrt-2 no, sqrt-5 no, quart-5 no).
 - **Tags.** foundation, H1, rational, vein-A, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 53, слово автора «Все А - делай»: 277-а): слова приведены к формулам на 2 строках; русский разбор шапки не менялся. Что держат формулы: rational_kth_power_is_perfect — если (k+1)-я степень рационального есть целое n, то n — (k+1)-я степень целого (через qpow_num, qpow_den и GeneralRoot.perfect_kth_power_criterion); QkthElement_iff_intpower — то же в обе стороны; decide_QkthElement и Qkth_element_or_not переносят решатель H1GeneralDegreeConstructivity.v на рациональные на каждой степени. Свод H1_rational_degree_uniform держит мост, равносильность, единое исключённое третье и четыре прогона; корень четвёртой степени из 5 — отдельный пример qkth_quart5_no. Добавлено пять утверждений без аксиом: both_sides_are_inhabited_at_every_degree_from_two (на каждой степени от второй 1 — Element, 2 — нет: корень любой степени от второй из двух не рационален), at_degree_two_the_uniform_predicate_is_the_quadratic_one и at_degree_three_the_uniform_predicate_is_the_cubic_one (связки с предикатами соседних файлов), at_degree_one_every_integer_is_an_element, вспомогательное two_is_not_a_perfect_power_from_degree_two. Радиканд — целое число; о рациональном радиканде утверждений нет. H1 и нужда в classic для другой стороны в формулы не входят (шапка сама называет это направление открытым). Утверждений 14 → 19, все замкнуты в глобальном контексте.
 
-**Lemmas (2):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `qpow/qpow_num/_den/_morphism/_inject/rational_kth_power_is_perfect/QkthElement/_iff_intpower/decide_QkthElement` | Definition/Theorem | ★ перфект-k-степень над Q разрешима |
-| `Qkth_element_or_not/qkth_sqrt36/qkth_cbrt8/qkth_cbrt2_no/qkth_sqrt5_no/qkth_quart5_no/H1_rational_degree_uniform` | Theorem | ★ sqrt36/cbrt8=Element, cbrt2/sqrt5/quart5=role-limit |
+| `qpow/qpow_num/_den/_morphism/_inject/rational_kth_power_is_perfect/QkthElement/_iff_intpower/decide_QkthElement` | Fixpoint/Lemma/Definition | ★ перфект-k-степень над Q разрешима |
+| `Qkth_element_or_not/qkth_sqrt36/qkth_cbrt8/qkth_cbrt2_no/qkth_sqrt5_no/qkth_quart5_no/H1_rational_degree_uniform` | Lemma/Example/Theorem | ★ sqrt36/cbrt8=Element, cbrt2/sqrt5/quart5=role-limit |
+| `at_degree_two_the_uniform_predicate_is_the_quadratic_one` | Theorem |  |
+| `at_degree_three_the_uniform_predicate_is_the_cubic_one` | Theorem |  |
+| `at_degree_one_every_integer_is_an_element` | Theorem |  |
+| `two_is_not_a_perfect_power_from_degree_two` | Lemma |  |
+| `both_sides_are_inhabited_at_every_degree_from_two` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -3507,17 +3694,22 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A domain-axiom and axiom-kind, a wall, axiom-wall/kind/eliminable, all axioms, heavy walls carry axioms, walls correct, axioms classified, is-eliminable / is-load-bearing, counts of eliminable / load-bearing.
 - **Role.** Honesty anchor (the axiom audit; mirrors CLAUDE.md's HeavyWallAudit). Self-contained. June 2026 update: the 2 eliminable axioms WERE eliminated (B_antisym -> antisymmetrization Lemma in GalerkinSystem; functional_equation_structure -> 2-line Lemma in FunctionalEquation); post-elimination section added with machine-checked closure: eliminated_iff_eliminable (the eliminated set = the predicted eliminable set), n_remaining = 2 (C_B_positive input + B_coeff_bounded load-bearing), load_bearing_not_eliminated.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Arith
 - **E/R/R.** _Elements:_ доменные аксиомы (NS, zeta); тяжёлые стены. _Roles:_ аудит = роль-классификатор (eliminable vs load-bearing). _Rules:_ heavy_walls_carry_axioms; is_eliminable; is_load_bearing. _P4:_ конечная классификация (Element); ЧЕСТНО: тяжёлые стены (NS/zeta) несут аксиомы (eliminable vs load-bearing), foundation = 0-аксиом.
 - **Classical counterpart.** No classical counterpart — an internal HONEST audit (matching CLAUDE.md) classifying the heavy-wall domain axioms (Navier-Stokes, zeta) as eliminable vs load-bearing, and confirming the foundation is 0-axiom.
 - **Tags.** foundation, honesty, axiom-audit, synthesis+observation
 
-**Lemmas (2):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
 | `of/DomainAxiom/AxKind/Wall/ax_wall/ax_kind/ax_eliminable/all_axioms` | Definition/Theorem | доменные аксиомы, классификация |
-| `heavy_walls_carry_axioms/walls_correct/axioms_classified/is_eliminable/is_load_bearing/n_eliminable/n_load_bearing/n_eliminable_eq/n_load_bearing_eq/heavy_wall_audit` | Theorem | ★ eliminable vs load-bearing (честный счёт) |
+| `heavy_walls_carry_axioms/walls_correct/axioms_classified/is_eliminable/is_load_bearing/n_eliminable/n_load_bearing/n_eliminable_eq/n_load_bearing_eq/heavy_wall_audit` | Lemma/Definition/Theorem | ★ eliminable vs load-bearing (честный счёт) |
+| `ax_eliminated` | Definition |  |
+| `eliminated_iff_eliminable` | Lemma |  |
+| `n_remaining` | Definition |  |
+| `n_remaining_eq` | Lemma |  |
+| `load_bearing_not_eliminated` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -3535,7 +3727,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A diagonal-spectrum element, hydrogen-like (element), a He CI matrix and discriminant, the He CI eigenvalue is rational iff a square, the He square iff 117, helium role-limit, and the helium-vs-hydrogen boundary.
 - **Role.** Vein-A atomic leaf (He spectral boundary via discriminant). Self-contained (QArith).
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa; ToS: foundation.ThreeFormulaMethod; ToS: foundation.ThreeFormulaBoundary
 - **E/R/R.** _Elements:_ спектр гелия (CI); дискриминант. _Roles:_ перфект-квадрат дискриминант = роль (He с.з. рационально ⟺ квадрат). _Rules:_ heCI_eigenvalue_iff_square; helium_role_limit; helium_vs_hydrogen_boundary. _P4:_ конечная CI-матрица He над Q (Element); He с.з. рационально ⟺ дискриминант-квадрат (He=role-limit, H=Element) — вена A.
 - **Classical counterpart.** That a CI helium eigenvalue is rational iff its discriminant is a perfect square (else a role-limit) is an instance of the rational-eigenvalue criterion; NEW is the vein-A application to the He vs H spectral boundary.
 - **Tags.** foundation, helium, discriminant, vein-A, new-framing
@@ -3544,8 +3736,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `diagonal_spectrum_element/hydrogenlike/hydrogenlike_element/heCI/heCI_disc/heCI_eigenvalue_iff_square/he_square_iff_117` | Definition/Theorem | ★ He с.з. рационально ⟺ квадрат дискриминанта |
-| `helium_role_limit/helium_vs_hydrogen_boundary` | Theorem | ★ He=role-limit, H=Element |
+| `diagonal_spectrum_element/hydrogenlike/hydrogenlike_element/heCI/heCI_disc/heCI_eigenvalue_iff_square/he_square_iff_117` | Lemma/Definition | ★ He с.з. рационально ⟺ квадрат дискриминанта |
+| `helium_role_limit/helium_vs_hydrogen_boundary` | Lemma/Theorem | ★ He=role-limit, H=Element |
 
 **Key lemmas (deep):**
 
@@ -3563,7 +3755,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Z=2, He+ energies (ground/excited/scaled), screening sigma and Z_eff, a variational energy (below -2, above -3, above the naive sum), a positive correlation correction, second/first ionization, first < second, ionization ratio > 2, Pauli-allowed states, He 1s^2 same-spin forbidden, ortho/para He, and Pauli symmetric.
 - **Role.** E/R/R atomic-structure leaf (helium). Self-contained (QArith).
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa; ToS: foundation.HydrogenThreeFormulas; ToS: foundation.HydrogenStructure
 - **E/R/R.** _Elements:_ He (Z=2); вариационная энергия; экранирование. _Roles:_ правило Паули = роль (1s² антисимметрия); ионизация как роль. _Rules:_ he_1s2_same_spin_forbidden; ionization_ratio_above_2; correlation_is_positive. _P4:_ конечные оценки над Q (Element); гелий в E/R/R-форме (вариация, Паули, ионизация).
 - **Classical counterpart.** Helium structure — variational ground state, screening/Z_eff, correlation correction, the two ionization energies, Pauli (para/ortho), the ionization ratio > 2 — is textbook; NEW only as an exact rational instance.
 - **Tags.** foundation, helium, atomic, pauli, methods
@@ -3573,7 +3765,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | name | kind | role |
 |---|---|---|
 | `Z_He/he_plus_E/_ground/_excited/_n3/_scaled_n1/_n2/_n3/screening_sigma/Z_eff/_value/he_variational/_value/_below_minus_2/_above_minus_3/variational_above_naive_sum/he_correlation_correction/correlation_is_positive` | Definition/Theorem | вариационная энергия, экранирование |
-| `second_ionization/_value/first_ionization/_value/_positive/first_less_than_second/ionization_ratio_above_2/same_quantum_state/pauli_allowed/he_1s2_allowed/he_1s2_same_spin_forbidden/ortho_he_allowed/para_he_allowed/pauli_symmetric/helium_structure_complete` | Theorem | ★ Паули, ионизация (ratio>2) |
+| `second_ionization/_value/first_ionization/_value/_positive/first_less_than_second/ionization_ratio_above_2/same_quantum_state/pauli_allowed/he_1s2_allowed/he_1s2_same_spin_forbidden/ortho_he_allowed/para_he_allowed/pauli_symmetric/helium_structure_complete` | Definition/Theorem | ★ Паули, ионизация (ratio>2) |
 
 **Key lemmas (deep):**
 
@@ -3591,7 +3783,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A Laplacian trace/determinant/discriminant, an eigenvalue, is-square-Q, the spectrum is rational iff the discriminant is a square, a Laplacian diagonal element, a Laplacian golden discriminant, a spectrum side, and the spectrum H1 disjoint.
 - **Role.** Vein-A leaf (Laplacian spectral boundary). Self-contained (QArith).
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Lqa
 - **E/R/R.** _Elements:_ граф-лапласиан; дискриминант спектра. _Roles:_ перфект-квадрат дискриминант = роль (спектр рационален ⟺ квадрат). _Rules:_ spectrum_rational_iff_disc_square; laplacian_golden_disc; spectrum_h1_disjoint. _P4:_ конечный лапласиан над Q (Element); спектр рационален ⟺ дискриминант-квадрат (диагональ=Element, золотой=role-limit) — вена A.
 - **Classical counterpart.** That a graph-Laplacian's spectrum is rational iff its discriminant is a perfect square (else a golden/irrational role-limit) is an instance of the rational-eigenvalue criterion; NEW is the vein-A framing of the Laplacian spectral boundary disjoint from the H1 wall.
 - **Tags.** foundation, laplacian, discriminant, vein-A, new-framing
@@ -3600,8 +3792,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `cl_tr/cl_det/cl_disc/cl_disc_eq/is_eigenvalue/is_square_Q/spectrum_rational_iff_disc_square` | Definition/Theorem | ★ спектр рационален ⟺ дискриминант-квадрат |
-| `laplacian_diagonal_element/laplacian_golden_disc/SpectrumSide/spectrum_h1_disjoint/hierarchy_laplacian_spectrum` | Definition/Theorem | ★ диагональ=Element, золотой=role-limit |
+| `cl_tr/cl_det/cl_disc/cl_disc_eq/is_eigenvalue/is_square_Q/spectrum_rational_iff_disc_square` | Definition/Lemma/Theorem | ★ спектр рационален ⟺ дискриминант-квадрат |
+| `laplacian_diagonal_element/laplacian_golden_disc/SpectrumSide/spectrum_h1_disjoint/hierarchy_laplacian_spectrum` | Example/Inductive/Lemma/Theorem | ★ диагональ=Element, золотой=role-limit |
 
 **Key lemmas (deep):**
 
@@ -3619,7 +3811,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Free/bound/binding energies, bound below free, positive binding, atom is emergent (emergent info = binding), angular states, degeneracy at n=1..4/10, degeneracy is n^2, total states with spin, the periodic row, and selection rules (s->p/p->s/p->d/d->p allowed, s->s/s->d/p->p/s->f forbidden).
 - **Role.** E/R/R atomic-structure leaf (hydrogen). Self-contained.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa; ToS: foundation.HydrogenThreeFormulas
 - **E/R/R.** _Elements:_ уровни водорода; угловые состояния. _Roles:_ вырождение = роль (n²); правила отбора как роли. _Rules:_ degeneracy_is_n_squared; s_to_p_allowed; s_to_s_forbidden. _P4:_ конечные уровни (Element); n²-вырождение, правила отбора; атом эмерджентен (binding=emergent info).
 - **Classical counterpart.** Hydrogen structure — binding energy, n^2 degeneracy, selection rules (s->p allowed, s->s forbidden), the periodic row — is textbook; NEW only as an exact rational instance with 'atom is emergent'.
 - **Tags.** foundation, hydrogen, atomic, err, methods
@@ -3629,8 +3821,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | name | kind | role |
 |---|---|---|
 | `E_free/E_bound/E_binding/bound_below_free/binding_value/binding_positive/atom_is_emergent/emergent_info/emergent_equals_binding` | Definition/Theorem | связь, эмерджентность атома |
-| `angular_states/degen_n1/_n2/_n3/_n4/degeneracy_is_n_squared/degen_n10/total_states_with_spin/_n2/_n3/periodic_row_4` | Theorem | ★ вырождение = n² |
-| `allowed_transition/s_to_p_allowed/p_to_s_allowed/p_to_d_allowed/d_to_p_allowed/s_to_s_forbidden/s_to_d_forbidden/p_to_p_forbidden/s_to_f_forbidden/allowed_symmetric/hydrogen_structure_complete` | Theorem | ★ правила отбора (Δl=±1) |
+| `angular_states/degen_n1/_n2/_n3/_n4/degeneracy_is_n_squared/degen_n10/total_states_with_spin/_n2/_n3/periodic_row_4` | Fixpoint/Theorem/Definition | ★ вырождение = n² |
+| `allowed_transition/s_to_p_allowed/p_to_s_allowed/p_to_d_allowed/d_to_p_allowed/s_to_s_forbidden/s_to_d_forbidden/p_to_p_forbidden/s_to_f_forbidden/allowed_symmetric/hydrogen_structure_complete` | Definition/Theorem | ★ правила отбора (Δl=±1) |
 
 **Key lemmas (deep):**
 
@@ -3648,7 +3840,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Hydrogen energy levels, the ground minimum, ionization, transitions (Lyman alpha/beta/gamma, Balmer alpha/beta), the 2-1 level ratio, Lyman alpha is 75% of ionization, and the Balmer/Lyman wavelength ratio.
 - **Role.** E/R/R single-system leaf (hydrogen spectrum, verifiable ratios per CLAUDE.md). Self-contained.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa; ToS: foundation.SHOThreeFormulas
 - **E/R/R.** _Elements:_ уровни водорода; переходы (Lyman/Balmer). _Roles:_ спектральная серия = роль; отношения длин волн как роли. _Rules:_ lyman_alpha_is_75pct_ionization; balmer_lyman_wavelength_ratio; level_ratio_2_1. _P4:_ конечные уровни (Element); Lyman/Balmer отношения точны над Q (верифицируемо: CLAUDE.md Lyman/Balmer=27/5).
 - **Classical counterpart.** The hydrogen spectrum, Lyman/Balmer series and their wavelength ratios are textbook; NEW only as exact rational ratios (e.g. Lyman/Balmer) in E/R/R form (a verifiable prediction per CLAUDE.md).
 - **Tags.** foundation, hydrogen, lyman-balmer, methods
@@ -3676,18 +3868,22 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Pseudo-distinctions lacking exclusivity/exhaustivity, all four necessary, exclusive/exhaustive essential, positive determines negative, exactly one side, a pair without rules contradictory, distinction indivisible, the count is natural / always nonneg, no fractional distinctions, an increment, quantization from distinction, and the process domain forced.
 - **Role.** Distinction-spine leaf (indivisibility -> quantization, vein-C). Self-contained. June 2026 wave-4 vacuity rollback: count_is_natural -> count ADDITIVITY over ++; quantization conjunct -> finite-ratio by type; process_domain_forced -> domain discreteness (0 or successor).
 - **Counts.** Qed 22 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, Lqa; ToS: foundation.Distinction; ToS: foundation.LawsFromDistinction
 - **E/R/R.** _Elements:_ различения (неделимые); счётчик различений (натуральный). _Roles:_ неделимость = роль (квантование); все 4 свойства необходимы. _Rules:_ distinction_indivisible; no_fractional_distinctions; quantization_from_distinction. _P4:_ счётчик различений натурален (Element); НЕТ дробных различений → квантование; процессный домен ВЫНУЖДЕН (вена C).
 - **Classical counterpart.** That a count is a natural number (no fractional distinctions) and quantization follows from indivisibility is a foundational intuition; NEW is the formal statement that all four distinction properties are necessary and the count being natural forces the process domain (quantization from distinction).
 - **Tags.** foundation, distinction, quantization, vein-C, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 248-а): слова приведены к формулам на 9 строках (шапка и заголовки частей). Что держат формулы: all_four_necessary говорит, что всякое высказывание есть положительная сторона некоторого Distinction — это исключённое третье в другой записи (DistinctionCoDefinition.every_prop_distinguishes_iff_EM), опирается на classic через distinction_of; что часть записи не есть различение, доказано в DistinctionCoDefinition.v (part_of_structure_is_no_distinction, exclusive_alone_is_no_distinction, exhaustive_alone_is_no_distinction). exclusive_essential и exhaustive_essential — два поля записи; exactly_one_side и distinction_indivisible — их следствие (то же содержание — DistinctionSideRole.exactly_one_side_holds). pair_without_rules_contradictory и without_exclusive_anything верны для любого высказывания; without_exhaustive_gap — classic через distinction_of. Определения pseudo_distinction_no_excl и pseudo_distinction_no_exh не использует ни одно утверждение. distinction_count_nat — длина списка; count_is_natural, distinction_increment, zero_distinctions, one_distinction полей различения не читают; no_fractional_distinctions и process_domain_forced — факты о nat; quantization_from_distinction — два факта о nat и один о Q, различения в утверждении нет. Добавлены четыре утверждения без аксиом (часть V, единица счёта): additive_count_of_nil; an_additive_count_with_unit_one_is_the_count_by_naturals (вынуждено при условии: аддитивный счёт со значениями в Q, у которого единицей взято одно различение, есть счёт натуральными числами); additivity_does_not_choose_the_unit (не вынуждено: аддитивный счёт с единицей одна вторая); no_list_of_distinctions_counts_to_one_half. Соседи названы и не повторяются: CountingStages.length_is_the_count, BitStringCount.every_list_has_exactly_one_record, QuantizationSynthesis.spacing_underdetermined_by_discreteness. Чтение: различение нельзя разделить пополам; домен P4 дискретен, потому что различения атомарны; квантование из логики. Утверждений 22 (было 18); на classic опираются три прежних (all_four_necessary, without_exhaustive_gap, indivisible_distinction_summary), остальные 19 — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были.
 
-**Lemmas (2):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `pseudo_distinction_no_excl/_no_exh/all_four_necessary/exclusive_essential/exhaustive_essential/positive_determines_negative/exactly_one_side/pair_without_rules_contradictory/distinction_indivisible/without_exclusive_anything/without_exhaustive_gap` | Theorem | ★ все 4 свойства необходимы, различение неделимо June 2026 wave-4 vacuity rollback: count_is_natural -> count ADDITIVITY over ++; quantization conjunct -> finite-ratio by type; process_domain_forced -> domain discreteness (0 or successor). |
-| `distinction_count_nat/count_is_natural/count_always_nonneg/no_fractional_distinctions/distinction_increment/zero_distinctions/one_distinction/quantization_from_distinction/process_domain_forced/indivisible_distinction_summary` | Theorem | ★ квантование из неделимости; процессный домен вынужден June 2026 wave-4 vacuity rollback: count_is_natural -> count ADDITIVITY over ++; quantization conjunct -> finite-ratio by type; process_domain_forced -> domain discreteness (0 or successor). |
+| `pseudo_distinction_no_excl/_no_exh/all_four_necessary/exclusive_essential/exhaustive_essential/positive_determines_negative/exactly_one_side/pair_without_rules_contradictory/distinction_indivisible/without_exclusive_anything/without_exhaustive_gap` | Definition/Theorem/Lemma | ★ все 4 свойства необходимы, различение неделимо June 2026 wave-4 vacuity rollback: count_is_natural -> count ADDITIVITY over ++; quantization conjunct -> finite-ratio by type; process_domain_forced -> domain discreteness (0 or successor). |
+| `distinction_count_nat/count_is_natural/count_always_nonneg/no_fractional_distinctions/distinction_increment/zero_distinctions/one_distinction/quantization_from_distinction/process_domain_forced/indivisible_distinction_summary` | Definition/Theorem/Lemma | ★ квантование из неделимости; процессный домен вынужден June 2026 wave-4 vacuity rollback: count_is_natural -> count ADDITIVITY over ++; quantization conjunct -> finite-ratio by type; process_domain_forced -> domain discreteness (0 or successor). |
+| `additive_count_of_nil` | Lemma |  |
+| `an_additive_count_with_unit_one_is_the_count_by_naturals` | Theorem |  |
+| `additivity_does_not_choose_the_unit` | Theorem |  |
+| `no_list_of_distinctions_counts_to_one_half` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -3705,7 +3901,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A scale-flow (nondecreasing, bounded/unbounded), flow element vs role-limit, element excludes role-limit, a constant-element flow, an interaction (foundational), a finite side vs closure side, every interaction has a boundary, and directions distinct.
 - **Role.** Vein-A leaf (inter-level boundary calculus). Self-contained (QArith).
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lia, Lqa
 - **E/R/R.** _Elements:_ межуровневые взаимодействия; потоки. _Roles:_ граница = роль (всякое взаимодействие имеет границу: finite vs closure). _Rules:_ every_interaction_has_boundary; flow_element; flow_role_limit. _P4:_ конечные потоки над Q (Element); ВСЯКОЕ межуровневое взаимодействие имеет границу (finite=Element vs closure=role-limit) — вена A.
 - **Classical counterpart.** No classical counterpart — a vein-A 'inter-level calculus' where every interaction between levels has a boundary (finite side vs closure side; element vs role-limit flow).
 - **Tags.** foundation, inter-level, boundary, vein-A, new-framing
@@ -3714,8 +3910,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `ScaleFlow/nondecreasing/bounded_above/unbounded/flow_element/flow_role_limit/element_excludes_role_limit/flow_element_const` | Definition/Theorem | потоки Element/role-limit |
-| `Interaction/Foundational/Side/finite_side/closure_side/every_interaction_has_boundary/Direction/directions_distinct/inter_level_calculus` | Definition/Theorem | ★ всякое взаимодействие имеет границу |
+| `ScaleFlow/nondecreasing/bounded_above/unbounded/flow_element/flow_role_limit/element_excludes_role_limit/flow_element_const` | Definition/Theorem/Lemma | потоки Element/role-limit |
+| `Interaction/Foundational/Side/finite_side/closure_side/every_interaction_has_boundary/Direction/directions_distinct/inter_level_calculus` | Inductive/Definition/Lemma/Theorem | ★ всякое взаимодействие имеет границу |
 
 **Key lemmas (deep):**
 
@@ -3733,7 +3929,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** n-angles/n-phases, CP count derived, CKM params for 3 gen, a wall type, J is a bare hierarchy, J same as lambda, and the taxonomy closed under J.
 - **Role.** Wall-taxonomy leaf (J-factor). Self-contained.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Arith, Lia
 - **E/R/R.** _Elements:_ J-фактор (Jarlskog); CKM-параметры. _Roles:_ J = роль-стена (bare hierarchy, как lambda). _Rules:_ j_is_bare_hierarchy; j_same_as_lambda; taxonomy_closed_under_j. _P4:_ конечные параметры (Element); J-фактор = bare-hierarchy стена, таксономия замкнута под J.
 - **Classical counterpart.** No classical counterpart — a ToS wall-taxonomy audit placing the Jarlskog J-factor as a 'bare hierarchy' wall (same as lambda), closing the taxonomy under J.
 - **Tags.** foundation, wall-taxonomy, jarlskog, exposition
@@ -3742,8 +3938,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `n_angles/n_phases/cp_count_derived/ckm_params_3gen/Wall/WallType/wall_type` | Definition/Theorem | CKM-параметры, тип стены |
-| `j_is_bare_hierarchy/j_same_as_lambda/taxonomy_closed_under_j/j_factor_descent` | Theorem | ★ J = bare-hierarchy стена |
+| `n_angles/n_phases/cp_count_derived/ckm_params_3gen/Wall/WallType/wall_type` | Definition/Lemma/Inductive | CKM-параметры, тип стены |
+| `j_is_bare_hierarchy/j_same_as_lambda/taxonomy_closed_under_j/j_factor_descent` | Lemma/Theorem | ★ J = bare-hierarchy стена |
 
 **Key lemmas (deep):**
 
@@ -3761,7 +3957,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A K-leaf, a kappa chain, a D4 chain, is-extra, named-in-floor, kappa one extra, D4 zero extra, stability carried by P4, kappa laws in the floor, and the chain never zero.
 - **Role.** Honesty/posit-chain leaf (kappa). Self-contained.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Arith, Lia; ToS: foundation.PositFloor
 - **E/R/R.** _Elements:_ kappa-цепь; D4-цепь; постулаты. _Roles:_ цепь = роль (kappa = +1 постулат, D4 = 0 лишних). _Rules:_ kappa_one_extra; d4_zero_extra; stability_carried_by_P4. _P4:_ конечная цепь (Element); ЧЕСТНО: kappa — один лишний постулат, стабильность несёт P4.
 - **Classical counterpart.** No classical counterpart — a ToS posit-chain audit showing kappa is one extra posit while D4 is zero-extra, with stability carried by P4 and kappa's laws in the floor.
 - **Tags.** foundation, honesty, kappa, methods
@@ -3770,7 +3966,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `KLeaf/kappa_chain/d4_chain/is_extra/named_in_floor/kappa_one_extra/d4_zero_extra/stability_carried_by_P4/kappa_laws_in_floor/chain_never_zero/kappa_framework_chain` | Definition/Theorem | ★ kappa = +1 постулат (честно) |
+| `KLeaf/kappa_chain/d4_chain/is_extra/named_in_floor/kappa_one_extra/d4_zero_extra/stability_carried_by_P4/kappa_laws_in_floor/chain_never_zero/kappa_framework_chain` | Inductive/Definition/Lemma/Theorem | ★ kappa = +1 постулат (честно) |
 
 **Key lemmas (deep):**
 
@@ -3788,7 +3984,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Metric/gauge DOF (4/3), DOF sum, kappa, kappa-4, sin^2w, a D4 posit and a DOF-model posit, kappa just/grounded, and kappa two posits.
 - **Role.** Honesty/posit-reduction leaf (kappa). sin^2w context OVER-BRANDED. Self-contained.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lqa, Arith, Lia; ToS: foundation.GaugePositReduction
 - **E/R/R.** _Elements:_ метрические/калибровочные DOF; kappa. _Roles:_ редукция = роль; kappa на ДВУХ постулатах (D4 + DOF-модель). _Rules:_ kappa_two_posits; D4_posit; dof_model_posit. _P4:_ конечные DOF (Element); ЧЕСТНО: kappa опирается на 2 постулата; sin²w-контекст OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — an HONEST posit-reduction showing kappa=1/10 rests on two posits (D4 + DOF model) beyond the metric/gauge DOF.
 - **Tags.** foundation, honesty, kappa, methods
@@ -3797,8 +3993,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `metric_dof/gauge_dof/metric_dof_4/gauge_dof_3/dof_sum_4/kappa/kappa_4/sin2w/sin2w_4` | Definition/Theorem | DOF, kappa |
-| `D4_posit/dof_model_posit/kappa_just/kappa_grounded/kappa_two_posits/kappa_posit_reduction` | Theorem | ★ kappa на 2 постулатах (честно) |
+| `metric_dof/gauge_dof/metric_dof_4/gauge_dof_3/dof_sum_4/kappa/kappa_4/sin2w/sin2w_4` | Definition/Lemma | DOF, kappa |
+| `D4_posit/dof_model_posit/kappa_just/kappa_grounded/kappa_two_posits/kappa_posit_reduction` | Definition/Lemma/Theorem | ★ kappa на 2 постулатах (честно) |
 
 **Key lemmas (deep):**
 
@@ -3816,18 +4012,32 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A matrix, row/col sums, row/col-stochastic, doubly-stochastic, uniform, is-stationary, L1 doubly-stochastic, L1 implies DS (2x2/3x3), concrete T_2x2/T_3x3/T_sym (all DS) and T_asym (not col-stochastic).
 - **Role.** Vein-D root (L1 -> doubly-stochastic; feeds the Cayley/unistochastic thread). One of the larger foundation files (Q22). Self-contained (QArith).
 - **Counts.** Qed 27 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ переходные матрицы; строчные/столбцовые суммы. _Roles:_ L1 (стабильность) = роль, влекущая бистохастичность; равномерное стационарно. _Rules:_ L1_implies_DS; uniform_stationary; doubly_stochastic. _P4:_ конечные матрицы над Q (Element); L1 (стабильность) ⟹ бистохастика (равномерное стационарно) — корень вены D.
 - **Classical counterpart.** That a transition matrix with uniform stationary distribution is doubly-stochastic (Birkhoff) is classical; NEW is the ToS framing that L1 (stability) IMPLIES doubly-stochasticity, with concrete 2x2/3x3/symmetric instances (vein D root).
 - **Tags.** foundation, L1, doubly-stochastic, vein-D, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 51, слово автора «Все А - делай»: 265-а): слова приведены к формулам на 3 строках. Что держат формулы: L1_doubly_stochastic — если равномерное распределение стационарно для T (N > 0), суммы столбцов равны 1; посылка row_stochastic доказательством не читается; L1_implies_DS переносит посылку о строках в заключение; примеры T_2x2 и T_3x3 бистохастичны (каждый показан дважды), T_sym a бистохастична при всяком a, T_asym имеет суммы строк 1 и не имеет сумм столбцов 1. Новое (всё без аксиом): uniform_pos; keeping_the_uniform_is_exactly_column_sums_one — при N > 0 равномерное распределение стационарно тогда и только тогда, когда суммы столбцов равны 1 (без посылки о строках); doubly_stochastic_iff_rows_and_keeping_the_uniform — теорема файла как равносильность; T_asym_does_not_keep_the_uniform; T_asym_t и keeping_the_uniform_does_not_give_the_rows — транспонированная матрица сохраняет равномерное распределение, а суммы её строк 12/10 и 8/10: две посылки друг друга не заменяют. Чтение: L1 (нет привилегированного узла) даёт стационарность равномерного распределения; этот шаг в формулы файла не входит — стационарность есть посылка. Соседи: equipartition_of_undistinguished (EquipartitionFromL4.v — равные веса с суммой 1 суть 1/N, посылка там прочитана как L4), случай 2x2 в ConnectionClosesGap.v, таблица вилки в DoublyStochasticForkBridge.v. Утверждений 22 → 27, все «Closed under the global context».
 
-**Lemmas (2):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
-| `Mat/row_sum/col_sum/row_stochastic/col_stochastic/doubly_stochastic/uniform/is_stationary/fold_left_scalar/Qmult_cancel_l/L1_doubly_stochastic/L1_implies_DS/L1_doubly_stochastic_2/_3` | Definition/Theorem | ★ L1 ⟹ бистохастика |
-| `T_2x2/_row_stochastic/_uniform_stationary/_col_stochastic/_doubly_stochastic/L1_implies_DS_2x2/T_3x3/.../L1_implies_DS_3x3/T_sym/.../T_asym/T_asym_row_stochastic/T_asym_not_col_stochastic` | Theorem | ★ конкретные 2x2/3x3/sym бистохастичны |
+| `Mat/row_sum/col_sum/row_stochastic/col_stochastic/doubly_stochastic/uniform/is_stationary/fold_left_scalar/Qmult_cancel_l/L1_doubly_stochastic/L1_implies_DS/L1_doubly_stochastic_2/_3` | Definition/Lemma/Theorem | ★ L1 ⟹ бистохастика |
+| `T_2x2/_row_stochastic/_uniform_stationary/_col_stochastic/_doubly_stochastic/L1_implies_DS_2x2/T_3x3/.../L1_implies_DS_3x3/T_sym/.../T_asym/T_asym_row_stochastic/T_asym_not_col_stochastic` | Definition/Lemma/Corollary | ★ конкретные 2x2/3x3/sym бистохастичны |
+| `T_3x3_row_stochastic` | Lemma |  |
+| `T_3x3_uniform_stationary` | Lemma |  |
+| `T_3x3_col_stochastic` | Lemma |  |
+| `T_3x3_doubly_stochastic` | Lemma |  |
+| `T_sym_row_stochastic` | Lemma |  |
+| `T_sym_uniform_stationary` | Lemma |  |
+| `T_sym_col_stochastic` | Lemma |  |
+| `T_sym_doubly_stochastic` | Lemma |  |
+| `uniform_pos` | Lemma |  |
+| `keeping_the_uniform_is_exactly_column_sums_one` | Theorem |  |
+| `doubly_stochastic_iff_rows_and_keeping_the_uniform` | Theorem |  |
+| `T_asym_does_not_keep_the_uniform` | Theorem |  |
+| `T_asym_t` | Definition |  |
+| `keeping_the_uniform_does_not_give_the_rows` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -3845,18 +4055,21 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Chain steps L2-to-chirality, chirality-to-spin, spin-to-Dirac, lattice-zero-mode; no-chirality-no-Dirac, wrong dimension, integer vs half, the L2-to-Dirac chain, and each step necessary.
 - **Role.** Distinction->SM synthesis (L2->Dirac). SM-from-distinction OVER-BRANDED. Self-contained.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, Lqa, PeanoNat; ToS: foundation.SpinFromChirality; ToS: foundation.DiracFromSpin; ToS: foundation.DiracOnLattice
 - **E/R/R.** _Elements:_ цепочка L2→хиральность→спин→Дирак. _Roles:_ узел-синтез: L2 порождает структуру Дирака. _Rules:_ L2_to_dirac_chain; no_chirality_no_dirac; chain_each_step_necessary. _P4:_ конечная цепочка (Element); L2→Дирак; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** The chain L2(chirality)->spin->Dirac->lattice-zero-mode is a re-telling of how chirality forces the Dirac structure; NEW only as a ToS synthesis (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, L2, dirac, over-branded, methods
 - **Notes.** 09.12.2026 (аудит foundation, шаг 39, слово автора «Все А - делай»: 213-а, 214-а): слова приведены к формулам на 29 строках. Что держат формулы: L2_to_dirac_chain — конъюнкция пяти вычислений, ни одно не выведено из другого (доказательство — пять ссылок). Шаг 1 — «1 < 2»: min_chiral_dim := 2 вписано (SpinFromChirality.v); L2 и ChiralityFromL2.v не подключены и ни в одну формулу файла не входят. Что по формулам необходимо: спин 1/2 бывает при размерности 2 и только при ней (spin_half_iff_dim_two); что хиральности нужна размерность 2 — вписанная константа. dirac_dim спина не читает; dirac_dim d = 4 ровно при d = 2 и d = 3 (dirac_dim_four_iff) — четыре компоненты размерность три не выделяют. Числа шапки 1 и 4 при d = 1 и d = 5 — значения clifford_min_dim; dirac_dim даёт там 2 и 8 (dimensions_at_d1_and_d5). Решёточный шаг: определитель матрицы 2×2 равен нулю при m = 0 и при m = −2 (doubler_at_m_neg2, only_two_zeros в DiracOnLattice.v); слово «chiral» для этого нуля — чтение. chain_each_step_necessary — три вычисления о других константах; «каждый шаг необходим» — чтение. В новом разделе подключён Stdlib PeanoNat. Qed 9 → 12, все 12 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки со словами о цепи «L2 → … → Dirac» описывают прежнее чтение и ждут слова автора.
 
-**Lemmas (2):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
 | `chain_step1_L2_to_chirality/chain_step2_chirality_to_spin/chain_step3_spin_to_dirac/chain_step4_lattice_zero_mode/no_chirality_no_dirac/wrong_dimension/integer_vs_half` | Theorem | ★ цепочка L2→Дирак |
 | `L2_to_dirac_chain/chain_each_step_necessary` | Theorem | каждый шаг необходим |
+| `spin_half_iff_dim_two` | Theorem |  |
+| `dirac_dim_four_iff` | Theorem |  |
+| `dimensions_at_d1_and_d5` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -3874,18 +4087,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A stage (undifferentiated, first distinction), a distinction set with membership/subset, L5 preservation, arrow forward, nothing before undifferentiated, cannot unmake a distinction, arrow strictly forward, no backward from start, minimal start entropy, arrow composes / never returns, no universal backward, arrow preserves info, stage well-founded, and arrow iteration strictly increasing.
 - **Role.** L5-law leaf (L5 -> arrow of time; with ArrowFromDistinction). Self-contained.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Nat, Arith, Lia, QArith
 - **E/R/R.** _Elements:_ стадии; множества различений. _Roles:_ L5 = конститутивный порядок; стрела = роль (различения нельзя отменить). _Rules:_ cannot_unmake_distinction; arrow_strictly_forward; stage_well_founded. _P4:_ конечные стадии (Element); стрела времени из L5 (различения необратимы, well-founded), строго возрастает.
 - **Classical counterpart.** The thermodynamic arrow as monotone, well-founded, irreversible accumulation is standard; NEW is deriving it from L5 (the constitutive order): distinctions cannot be unmade, so the arrow is strictly forward.
 - **Tags.** foundation, L5, arrow, new-framing
 - **Notes.** Аудит foundation, шаг 6 (07.12.2026, слово автора «Все А — делай», вопрос 120-а). Два утверждения приведены к обещанному, без аксиом. (1) no_universal_backward: прежняя формула «для f с f (S K) = K верно f (S K) < S K» заменена на «нет g с arrow_forward (g K) = K для всех K» — у начала нет более ранней стадии; комментарий оговаривает, что предыдущая стадия как число существует (Nat.pred), а необратимость содержания — cannot_unmake_distinction. (2) arrow_preserves_info: прежняя формула повторяла посылку; теперь неубывание выведено из сохранения — L5_pres D, NoDup (D K) => entropy' (D K) <= entropy' (D (arrow_forward K)); добавлена лемма has_dist'_In. Счёт Qed: 14 (было 13). Все утверждения файла — Closed under the global context.
 
-**Lemmas (2):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
-| `stage/undifferentiated/first_distinction/DistSet'/has_dist'/dist_subset'/L5_pres/arrow_forward/nothing_before_undifferentiated` | Definition/Theorem | стадии, L5-сохранение |
-| `cannot_unmake_distinction/arrow_strictly_forward/no_arrow_backward_from_start/D_start/entropy_start/start_minimal/entropy_start_minimal/arrow_compose/arrow_never_returns/no_universal_backward/arrow_preserves_info/stage_well_founded/arrow_iter/_adds/_strictly_increasing` | Theorem | ★ стрела строго вперёд (L5), well-founded |
+| `stage/undifferentiated/first_distinction/DistSet'/has_dist'/dist_subset'/L5_pres/arrow_forward/nothing_before_undifferentiated` | Definition/Lemma | стадии, L5-сохранение |
+| `cannot_unmake_distinction/arrow_strictly_forward/no_arrow_backward_from_start/D_start/entropy_start/start_minimal/entropy_start_minimal/arrow_compose/arrow_never_returns/no_universal_backward/arrow_preserves_info/stage_well_founded/arrow_iter/_adds/_strictly_increasing` | Lemma/Definition/Fixpoint | ★ стрела строго вперёд (L5), well-founded |
+| `entropy'` | Definition |  |
+| `has_dist'_In` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -3903,18 +4118,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A distinction history (nat -> FTree); a preservation pair and a monotone subsequence: with the premise of growth (the identity subsequence); with no premise for chains, forks, trees of depth <= 1; in general — Kruskal's theorem (preservation_pair_any_history, any_history_has_monotone_subsequence).
 - **Role.** States what is proved about L5-PRESERVATION. The general case comes from settheory/KruskalTheorem.v. Imported by no other file.
 - **Counts.** Qed 19 / Admitted 0 / axioms 2
-- **Imports.** Stdlib: basic; settheory.FiniteTreeEmbedding; settheory.KruskalTree; settheory.KruskalFull; settheory.KruskalTheorem
+- **Imports.** Stdlib: List, Lia, Bool, PeanoNat; ToS: settheory.FiniteTreeEmbedding; ToS: settheory.KruskalTree; ToS: settheory.KruskalFull; ToS: settheory.KruskalTheorem
 - **E/R/R.** _Elements:_ истории различений (nat -> FTree); пары i < j с вложением D i в D j; монотонные подпоследовательности. _Roles:_ посылка роста (каждый шаг сохраняет); семейства с доказанным хорошим порядком (цепи, вилки, глубина не больше единицы); общий случай — теорема Крускала. _Rules:_ во всякой истории конечных деревьев более раннее дерево вложено в более позднее (preservation_pair_any_history; classic); есть монотонная подпоследовательность (any_history_has_monotone_subsequence; classic и L4_witness); при посылке роста она тождественная. _P4:_ каждое D(K) — конечное дерево; на месте выбора — один закреплённый порядок на деревьях (L5); сохранение на каждом шаге остаётся посылкой; L5-ORDER — постулат.
 - **Classical counterpart.** Kruskal's tree theorem (1960): finite trees are well-quasi-ordered under homeomorphic embedding. Here it is read as preservation in a history of distinctions.
 - **Tags.** foundation, L5, kruskal, preservation, new-framing
 - **Notes.** Audit of the foundation layer, 06.12.2026 (author's decision 100-a): the header states what is proved; three theorems with NO premise of growth added (preservation_pair_any_chains, preservation_pair_any_forks, preservation_pair_depth_le1: any history of chains / forks / trees of depth <= 1 contains an earlier tree embedded into a later one; from wqo_nat_le); three names renamed to what their formulas say, formulas unchanged (P4_implies_L5_chain -> growing_chain_has_pair, P4_implies_L5_tree -> growing_history_has_pair, P4_implies_L5_full -> growing_history_has_monotone_subsequence). The theorems with the premise of growth return the premise (the identity subsequence); Kruskal's theorem for arbitrary finite trees is not used and is the horizon of the file. New import: settheory.KruskalFull. Qed 13, all closed under the global context. 06.12.2026 (author's decisions 104-a, 105-a, after settheory/KruskalTheorem.v): two theorems added — preservation_pair_any_history (ANY history of finite trees contains an earlier tree embedded into a later one; Classical_Prop.classic) and any_history_has_monotone_subsequence (Classical_Prop.classic and ToS_Axioms.L4_witness; as a rule the sub-history exists on classic alone — KruskalTheorem.kruskal_ascending_functions). Item (c) of the header: the general case is proved; preservation at every step stays the premise of item (a). New import: settheory.KruskalTheorem. Qed 15: 13 closed, 1 on classic, 1 on classic and L4_witness. The fields classical_counterpart, title, topic, role, err, lemmas, key_lemmas, uniqueness, tags of this card are rewritten by what is proved. Аудит foundation, шаг 7 (07.12.2026, слово автора «Все А - делай», вопрос 123-а). Изменён только заключительный комментарий, формулы прежние. Прежние строки записывали равенство «L5-PRESERVATION = Kruskal (existence) + L5-Resolution (selection)» как итог и называли обе части теоремами внутри L5-ORDER; ни одна формула файла этого равенства не держит, а шапка (пункт (c)) говорит, что сохранение на каждом шаге не выведено. Теперь комментарий говорит: разрыв между под-историей по Крускалу и сохранением на каждом шаге в файле не закрыт, сохранение на каждом шаге остаётся посылкой; равенство оставлено с пометкой «чтение, не теорема файла». Счёт Qed прежний: 15. 08.12.2026 (аудит foundation, шаг 29, слово автора «Все А - делай»: 172-а): остаток находок чтения. Сказано, что деревья FTree без меток: tree_embed сравнивает форму двух деревьев, а «сделанное различение остаётся различённым» — чтение этой формулы. Комментарии к L5_from_chains, L5_from_forks, L5_constant, L5_resolution_exists говорят, что держат формулы (каждая из первых двух — об одной заданной истории; третья — рефлексивность вложения; четвёртая — формула growing_history_has_pair под прежним именем, о выборе в ней ничего нет); имена оставлены, потому что их цитирует том. Новый раздел, определение и четыре утверждения без аксиом: leaf_step_preserves, back_and_forth (история «туда и обратно»: на чётных шагах дерево из одного узла, на нечётных лист), back_and_forth_loses_at_even_steps, back_and_forth_has_monotone_subsequence, subsequence_does_not_give_every_step — монотонная под-история не даёт сохранения на каждом шаге. Заключительный комментарий называет разрыв настоящим и ссылается на теорему; сохранение на каждом шаге остаётся посылкой. Итоговая заметка в конце файла. Счёт: 15 → 19; 17 без аксиом, preservation_pair_any_history — на classic, any_history_has_monotone_subsequence — на classic и L4_witness (как было). Прежние строки, имена и формулы на месте.
 
-**Lemmas (3):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
-| `DistinctionHistory/has_monotone_subsequence/L5_from_consecutive/L5_from_chains/L5_from_forks` | Definition/Theorem | сохранение при посылке роста: тождественная подпоследовательность |
-| `growing_chain_has_pair/growing_history_has_pair/growing_history_has_monotone_subsequence/L5_constant/monotone_gives_pair/L5_resolution_exists/l5_as_theorem_synthesis/preservation_pair_any_chains/preservation_pair_any_forks/preservation_pair_depth_le1` | Theorem | сохранение: с посылкой роста и без неё для цепей, вилок, деревьев глубины не больше единицы |
+| `DistinctionHistory/has_monotone_subsequence/L5_from_consecutive/L5_from_chains/L5_from_forks` | Definition/Lemma | сохранение при посылке роста: тождественная подпоследовательность |
+| `growing_chain_has_pair/growing_history_has_pair/growing_history_has_monotone_subsequence/L5_constant/monotone_gives_pair/L5_resolution_exists/l5_as_theorem_synthesis/preservation_pair_any_chains/preservation_pair_any_forks/preservation_pair_depth_le1` | Theorem/Lemma | сохранение: с посылкой роста и без неё для цепей, вилок, деревьев глубины не больше единицы |
+| `leaf_step_preserves` | Lemma |  |
+| `back_and_forth` | Definition |  |
+| `back_and_forth_loses_at_even_steps` | Lemma |  |
+| `back_and_forth_has_monotone_subsequence` | Lemma |  |
+| `subsequence_does_not_give_every_step` | Theorem |  |
 | `preservation_pair_any_history/any_history_has_monotone_subsequence` | Theorem | общий случай: теорема Крускала (classic; classic и L4_witness) |
 
 **Key lemmas (deep):**
@@ -3934,18 +4154,24 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A distinction set with membership/subset, L5 preservation, conserved, L5 conservation, an energy distinction (10 at 0/1/2, 20 at 1, preserved, grows), info never lost, a charge distinction (conserved), a momentum distinction (conserved), and conservation monotone.
 - **Role.** L5-law leaf (L5 -> conservation laws). Self-contained.
 - **Counts.** Qed 30 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Nat, Arith, Lia, Bool
 - **E/R/R.** _Elements:_ множества различений (энергия/заряд/импульс). _Roles:_ L5-сохранение = роль; сохраняемые величины = L5-сохранённые. _Rules:_ L5_conservation; info_never_lost; charge_conserved. _P4:_ конечные множества (Element); законы сохранения (энергия/заряд/импульс, информация) из L5 (сохранение различений).
 - **Classical counterpart.** Conservation laws (energy/charge/momentum, information never lost) as monotone invariants are standard; NEW is deriving them from L5 (preservation of distinctions): conserved quantities are exactly the L5-preserved ones.
 - **Tags.** foundation, L5, conservation, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 48, слово автора «Все А - делай»: 252-а): слова приведены к формулам на 9 строках. Что держат формулы: CDistSet — список чисел, chas — вхождение, L5_pres — посылка «каждый список цепочки содержится в следующем»; L5_conservation — при этой посылке число, вошедшее на этапе K0, есть на всех следующих этапах (L5_pres_multi — то же для всех чисел разом; тот же факт на своих копиях определений — distinction_permanent в L5_Preservation.v, cannot_unmake_distinction в L5_Arrow.v, perm' в L5_CoreSynthesis.v, history_in_current в L5_Indivisible.v). D_energy, D_charge, D_momentum — цепочки списков чисел, имена — подписи. D_energy_grows и info_never_lost сравнивают длины списков; conservation_monotone свою посылку L5_pres не читает; conserved_weaken — вторая часть определения conserved. Новое (всё без аксиом): energy_pres_from_3, energy_pres — вся цепочка D_energy монотонна; energy_conserved_10 — теорема применена к D_energy; conservation_of_all_that_is_present_is_the_premise — «всякое вошедшее число сохраняется» равносильно посылке L5_pres; growing_length_does_not_keep_the_members — длины растут, а цепочка вхождение не хранит; a_conserved_number_stays_conserved_from_a_later_stage — conservation_monotone без нечитаемой посылки. Величины, неизменной при динамике, и унитарности в формулах файла нет; закон L5 входит посылкой L5_pres; «L5 preservation implies conservation laws» названо чтением. Итоговая заметка в конце файла. 24 -> 30 Qed.
 
-**Lemmas (2):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
-| `CDistSet/chas/c_subset/L5_pres/conserved/L5_conservation/D_energy/energy_has_10_at_0/_1/_2/_20_at_1/energy_pres_0_1/_1_2/D_energy_grows/info_never_lost` | Definition/Theorem | ★ L5-сохранение, информация не теряется |
-| `D_charge/charge_pres/charge_conserved/D_momentum/momentum_pres/momentum_conserved_5/_3/conservation_monotone/c_subset_refl/_trans/chas_cons/chas_head/chas_nil/L5_pres_multi/energy_has_10_at_3/conserved_weaken/energy_pres_2_3` | Theorem | ★ заряд/импульс сохраняются |
+| `CDistSet/chas/c_subset/L5_pres/conserved/L5_conservation/D_energy/energy_has_10_at_0/_1/_2/_20_at_1/energy_pres_0_1/_1_2/D_energy_grows/info_never_lost` | Definition/Theorem/Lemma | ★ L5-сохранение, информация не теряется |
+| `D_charge/charge_pres/charge_conserved/D_momentum/momentum_pres/momentum_conserved_5/_3/conservation_monotone/c_subset_refl/_trans/chas_cons/chas_head/chas_nil/L5_pres_multi/energy_has_10_at_3/conserved_weaken/energy_pres_2_3` | Definition/Lemma | ★ заряд/импульс сохраняются |
+| `energy_pres_from_3` | Lemma |  |
+| `energy_pres` | Theorem |  |
+| `energy_conserved_10` | Theorem |  |
+| `conservation_of_all_that_is_present_is_the_premise` | Theorem |  |
+| `growing_length_does_not_keep_the_members` | Theorem |  |
+| `a_conserved_number_stays_conserved_from_a_later_stage` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -3963,17 +4189,21 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A distinction set with membership/subset, L5 preservation, permutations, sub-chains 01/12/23/34, membership at various stages, lengths, and the L5 grand synthesis.
 - **Role.** L5-law synthesis node. Self-contained.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Nat, Arith, Lia
 - **E/R/R.** _Elements:_ множества различений; цепи подмножеств. _Roles:_ узел-синтез: L5-монотонное сохранение. _Rules:_ L5_pres'; L5_grand_synthesis. _P4:_ конечные множества (Element); агрегат L5-сохранения.
 - **Classical counterpart.** No classical counterpart — a synthesis node tying the L5 monotone-preservation results (membership, subset chains, permutations) into one grand statement.
 - **Tags.** foundation, L5, synthesis, exposition
 - **Notes.** 09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 217-а, 220-а): слова приведены к формулам на 14 строках. Что держат формулы: DS, has_d, ds_subset, L5_pres' повторяют DistSet, has_dist, dist_subset, L5_preservation файла L5_Preservation.v под другими именами; цепочка Ds — его D0 … D4 одной функцией. L5_grand_synthesis — семнадцать вычислений на этой вписанной цепочке (четыре шага вложения, четыре сравнения длин, четыре проверки принадлежности, пять длин); лемма perm' в синтез не входит. Цепочка удовлетворяет посылке на каждом шаге (Ds_is_L5_preserving), и perm' к ней применима (every_member_of_the_chain_stays — связка); с шага 4 цепочка стоит (the_chain_stands_still_from_step_four). L5_pres' — посылка о данной истории: история, которая теряет запись, ей не удовлетворяет (a_history_that_drops_a_member_is_not_L5_preserving; тот же вывод для списков стоит в L5_Preservation.v — list_history_without_preserving_pair). Что проведённое различение остаётся — эта посылка; здесь она не выводится (выведено: L5_as_Theorem.v и settheory/KruskalTheorem.v — для деревьев, вдоль подыстории, цена classic). Счёт: длины 0 … 4 вычислены для цепочки; для общей истории счёт не убывает при записи без повторов и может упасть с повторами (L5_Preservation.v). Стрела времени и второй закон — чтение комментария. Qed 15 → 19, все 19 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора.
 
-**Lemmas (1):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
-| `DS/has_d/ds_subset/L5_pres'/Ds/perm'/sub_01/_12/_23/_34/has_d_1_in_1/_1_in_2/_3_in_2/_5_in_3/_7_in_4/len_01/_12/_23/_34/L5_grand_synthesis` | Definition/Theorem | ★ L5-монотонное сохранение (синтез) |
+| `DS/has_d/ds_subset/L5_pres'/Ds/perm'/sub_01/_12/_23/_34/has_d_1_in_1/_1_in_2/_3_in_2/_5_in_3/_7_in_4/len_01/_12/_23/_34/L5_grand_synthesis` | Definition/Lemma/Theorem | ★ L5-монотонное сохранение (синтез) |
+| `Ds_is_L5_preserving` | Theorem |  |
+| `every_member_of_the_chain_stays` | Theorem |  |
+| `the_chain_stands_still_from_step_four` | Theorem |  |
+| `a_history_that_drops_a_member_is_not_L5_preserving` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -3991,18 +4221,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A distinction set (included), a history with L5-monotone, included refl/trans, history in current, a state (same config different D), two monotone histories H1/H2, same initial/final but different intermediate, a distinction-sensitive transition, a path value (path-dependent example), indivisible, L5 implies indivisible, initial persists, and intermediate states.
 - **Role.** L5-law leaf (L5 -> indivisibility/path-dependence; with IndivisibleDistinction). Self-contained.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, Lia, ZArith, List, Bool, Lqa
 - **E/R/R.** _Elements:_ множества различений; истории (H1/H2). _Roles:_ L5 = роль (неделимость); пути зависят от истории. _Rules:_ L5_implies_indivisible; path_dependent_example; initial_persists. _P4:_ конечные истории (Element); L5 ⟹ неделимость (разрешение не расщепить); пути зависят от истории (одинаковые концы, разные середины).
 - **Classical counterpart.** Path-dependence and that the initial state persists under a monotone history are standard order-theory facts; NEW is the ToS statement that L5 implies indivisibility (the resolution cannot be split; histories are path-dependent).
 - **Tags.** foundation, L5, indivisible, path-dependent, new-framing
 - **Notes.** 06.12.2026 (author's decision 102-a): comment only — the NOTE of the header: L5_monotone is a premise of the theorems of this file; derived is preservation along a sub-history (Kruskal's theorem, settheory/KruskalTheorem.v; price: classic), not preservation at every step. Statements and proofs unchanged. 09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 218-а): слова приведены к формулам на 10 строках. Что держат формулы: L5_monotone — посылка об истории; она даёт вложение ранней записи в позднюю (history_in_current, initial_persists, monotone_compose). indivisible T Ha Hb: если истории совпадают на шаге 0 и на некотором N ≥ 2, то на некотором шаге K > 0 значения пути различны; K числом N в формуле не ограничен. L5_implies_indivisible не использует обе посылки о монотонности: заключение следует из чувствительности перехода на шаге 1, где H1 и H2 различаются. Общая форма: indivisible_from_a_differing_step (различающийся шаг и чувствительный на нём переход; монотонности среди посылок нет). То же заключение верно для пары с немонотонной историей H_drop (indivisible_with_a_non_monotone_history): в формулах зависимость от пути идёт не от монотонности L5. Чувствительность — посылка о переходе: такой переход есть (a_sensitive_transition_exists), а для постоянного перехода H1 и H2 неделимыми не являются (a_constant_transition_is_not_indivisible). H1 и H2 вписаны. Что монотонность L5 создаёт зависящие от пути процессы — чтение заголовка и комментариев. Qed 20 → 24, все 24 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора.
 
-**Lemmas (2):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `DSet/dset_included/History/L5_monotone/dset_included_refl/_trans/history_in_current/State/same_config_diff_D/H1/H2/H1_monotone/H2_monotone/same_initial/same_final/diff_intermediate` | Definition/Theorem | истории, одинаковые концы/разные середины |
-| `Transition/distinction_sensitive/path_value/path_dependent_example/indivisible/L5_implies_indivisible/initial_persists/monotone_compose/states_at_intermediate/H1_has_2_at_1/H2_lacks_2_at_1/H2_has_3_at_1/H1_lacks_3_at_1/empty_history_monotone/const_history_monotone/L5_indivisible_synthesis` | Theorem | ★ L5 ⟹ неделимость, путь-зависимость |
+| `DSet/dset_included/History/L5_monotone/dset_included_refl/_trans/history_in_current/State/same_config_diff_D/H1/H2/H1_monotone/H2_monotone/same_initial/same_final/diff_intermediate` | Definition/Lemma | истории, одинаковые концы/разные середины |
+| `Transition/distinction_sensitive/path_value/path_dependent_example/indivisible/L5_implies_indivisible/initial_persists/monotone_compose/states_at_intermediate/H1_has_2_at_1/H2_lacks_2_at_1/H2_has_3_at_1/H1_lacks_3_at_1/empty_history_monotone/const_history_monotone/L5_indivisible_synthesis` | Definition/Lemma | ★ L5 ⟹ неделимость, путь-зависимость |
+| `indivisible_from_a_differing_step` | Theorem |  |
+| `a_sensitive_transition_exists` | Theorem |  |
+| `a_constant_transition_is_not_indivisible` | Theorem |  |
+| `H_drop` | Definition |  |
+| `indivisible_with_a_non_monotone_history` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -4020,18 +4255,19 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A Level type, level-to-nat / nat-to-level (roundtrips), levels 0/1/2, Peano zero, successor injective, base not successor, level order/size, hierarchy irreflexive/transitive, decidable equality, and the order 0<1<2.
 - **Role.** L5-law leaf (nat from the level hierarchy; with L5/Core). Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Nat, Arith, Lia
 - **E/R/R.** _Elements:_ уровни (Level); натуральные числа. _Roles:_ иерархия уровней = роль (изоморфна nat: Пеано). _Rules:_ level_nat_level; lsucc_injective; level_lt_trans. _P4:_ конечные уровни (Element); nat ВЫВОДИТСЯ из иерархии уровней L5 (Пеано: 0, инъективный succ, строгий порядок).
 - **Classical counterpart.** That a well-founded level hierarchy is isomorphic to the naturals (Peano: zero, injective successor, strict order) is standard; NEW is deriving nat FROM the L5 distinction hierarchy.
 - **Tags.** foundation, L5, nat, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 48, слово автора «Все А - делай»: 253-а): слова приведены к формулам на 4 строках (строка разметки шапки не менялась). Что держат формулы: Level в этом файле — собственный индуктивный тип (начало LBase и следующий LSucc, объявление того же вида, что nat); level_nat_level и nat_level_nat — два перевода взаимно обратны; level_0_nat и peano_zero — одна формула после раскрытия level_0; lsucc_injective и base_not_succ — свойства конструкторов индуктивного типа; level_lt_size даёт одно направление (порядок уровней переходит в порядок чисел); hierarchy_irrefl и level_lt_trans — порядок иррефлексивен и транзитивен. Тип уровней ядра (L1, LS) — другое объявление; два типа отождествлены в LevelNatIso.v (core_to_hier, hier_to_core, core_to_hier_order); порядок в обе стороны — LevelNatIso.level_lt_iff_nat_lt, отсутствие бесконечного спуска — level_lt_wf (MetaPairStrength.v, TransfiniteInductionLevel.v), единственность счёта — LevelNatIso.level_count_is_unique. Новое (без аксиом): level_size_is_level_to_nat — два счётчика уровня суть одна функция. Закон L5 в формулы файла не входит; «натуральные числа из иерархии уровней (L5)» названо чтением. Итоговая заметка в конце файла. 15 -> 16 Qed.
 
-**Lemmas (2):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
-| `Level/level_to_nat/nat_to_level/level_nat_level/nat_level_nat/level_0/_1/_2/level_0_nat/_1_nat/_2_nat` | Definition/Theorem | Level ↔ nat (изоморфизм) |
-| `peano_zero/lsucc_injective/base_not_succ/level_lt/level_size/level_lt_size/hierarchy_irrefl/level_lt_trans/level_eq_dec/lt_0_1/lt_1_2/lt_0_2` | Theorem | ★ Пеано из иерархии уровней |
+| `Level/level_to_nat/nat_to_level/level_nat_level/nat_level_nat/level_0/_1/_2/level_0_nat/_1_nat/_2_nat` | Inductive/Fixpoint/Lemma/Definition | Level ↔ nat (изоморфизм) |
+| `peano_zero/lsucc_injective/base_not_succ/level_lt/level_size/level_lt_size/hierarchy_irrefl/level_lt_trans/level_eq_dec/lt_0_1/lt_1_2/lt_0_2` | Lemma/Fixpoint | ★ Пеано из иерархии уровней |
+| `level_size_is_level_to_nat` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -4049,17 +4285,19 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A synthesis aspect, phase-3 duality, conserved, phase-4 conservation (concrete), phase-5 energy (commutative, distinct), resolve, phase-6 resolution (total, deterministic), the L5 phases grand synthesis, and phases consistent.
 - **Role.** L5-law synthesis node. Self-contained.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: QArith, List, Nat, Arith, Lia
 - **E/R/R.** _Elements:_ фазы L5 (дуальность/сохранение/энергия/разрешение). _Roles:_ узел-синтез: фазы L5 согласованы. _Rules:_ L5_phases_grand_synthesis; phases_consistent. _P4:_ конечные фазы (Element); агрегат фаз L5.
 - **Classical counterpart.** No classical counterpart — a synthesis node tying the L5 'phases' (duality, conservation, energy, resolution) into one consistent statement.
 - **Tags.** foundation, L5, synthesis, exposition
 - **Notes.** 09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 219-а): слова приведены к формулам на 11 строках. Что держат формулы: четыре отдельных факта, по одному под каждым именем фазы — фаза 3: у типа SynthAspect два конструктора, и они различны; фаза 4: synth_conserved f K0 говорит, что f истинна начиная с K0 (пример — постоянная истина); фаза 5: сложение рациональных чисел коммутативно, a + 0 сохраняет различие; фаза 6: synth_resolve возвращает голову списка. Файлы с этими именами (VoidLogicDuality.v, L5_Conservation.v, EnergyFromContent.v, L5_StructurePreservation.v, L5_ResolutionGeneral.v) не подключены: четыре определения местные. L5_phases_grand_synthesis — конъюнкция четырёх фактов, ни один не используется для другого. Первый конъюнкт synth_conserved покрыт вторым (synth_conserved_iff). synth_ph6_resolution_deterministic имеет вид x = x. phases_consistent: первая посылка не используется, заключение — вычисление, верное без посылок (phases_consistent_needs_no_premise). Что фазы согласованы и ни одна не противоречит другой — чтение комментариев. Qed 8 → 10, все 10 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора.
 
-**Lemmas (1):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
-| `SynthAspect/synth_ph3_duality/synth_conserved/synth_ph4_conservation_concrete/synth_ph5_energy_commutative/_distinct/synth_resolve/synth_ph6_resolution_total/_deterministic/L5_phases_grand_synthesis/phases_consistent` | Definition/Theorem | ★ фазы L5 согласованы |
+| `SynthAspect/synth_ph3_duality/synth_conserved/synth_ph4_conservation_concrete/synth_ph5_energy_commutative/_distinct/synth_resolve/synth_ph6_resolution_total/_deterministic/L5_phases_grand_synthesis/phases_consistent` | Inductive/Lemma/Definition/Theorem | ★ фазы L5 согласованы |
+| `synth_conserved_iff` | Theorem |  |
+| `phases_consistent_needs_no_premise` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -4077,18 +4315,26 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A distinction set, count, membership/subset, L5 preservation, distinctions permanent, concrete D0..D4 with L5 at each step, count non-decreasing, entropy non-decreasing, the second law from L5, L5 implies reliable (forever), info conservation, and all conserved.
 - **Role.** L5-law leaf (L5 -> second law; with L5_Conservation). Self-contained.
 - **Counts.** Qed 29 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Nat, Arith, Lia, QArith
 - **E/R/R.** _Elements:_ множества различений; энтропия=счёт различений. _Roles:_ L5-сохранение = роль (различения постоянны); второй закон. _Rules:_ distinction_permanent; second_law_from_L5; info_conservation. _P4:_ конечные множества (Element); второй закон (энтропия не убывает) из L5 (различения постоянны).
 - **Classical counterpart.** The second law (monotone non-decreasing entropy) and information conservation are standard; NEW is deriving the second law FROM L5 (distinctions are permanent), with entropy = distinction count.
 - **Tags.** foundation, L5, second-law, new-framing
 - **Notes.** 06.12.2026 (author's decision 102-a): comment only — the NOTE at the top: L5-PRESERVATION is a premise of the theorems of this file; derived is preservation along a sub-history (Kruskal's theorem, settheory/KruskalTheorem.v; price: classic), not preservation at every step. Statements and proofs unchanged. Аудит foundation, шаг 6 (07.12.2026, слово автора «Все А — делай», вопрос 120-а). (1) Прежняя лемма second_law_from_L5 (цепочка 0 <= 1 <= 2 <= 3 <= 4 на пяти заданных списках) названа entropy_chain_example; имя second_law_from_L5 теперь несёт общий закон: L5_preservation D, NoDup (D K), K <= K' => entropy (D K) <= entropy (D K'); счётная форма — count_nondecreasing_from_L5; вспомогательные has_dist_In, dist_subset_incl. (2) Условие «без повторов» нужно: count_can_drop_with_repeats (запись [1; 1] сохраняется в [1], счёт убывает). (3) Заметка шапки уточнена: теорема Крускала — о деревьях; для списочной записи этого файла сохранение вдоль под-истории не теорема — list_history_without_preserving_pair (история D K := [K]). Счёт Qed: 29 (было 23). Все утверждения файла — Closed under the global context.
 
-**Lemmas (2):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
-| `DistSet/dist_count/has_dist/dist_subset/L5_preservation/distinction_permanent/D0/D1/D2/D3/D4/L5_concrete_01/_12/_23/_34/count_nondecr_01/_12/_23/_34` | Definition/Theorem | L5-сохранение, различения постоянны |
-| `entropy/entropy_nondecr_01/_12/_23/_34/second_law_from_L5/L5_implies_reliable/_forever/info_conservation/L5_all_conserved/dist_subset_refl/_trans/L5_multi_step/empty_subset/count_chain` | Theorem | ★ второй закон из L5 |
+| `DistSet/dist_count/has_dist/dist_subset/L5_preservation/distinction_permanent/D0/D1/D2/D3/D4/L5_concrete_01/_12/_23/_34/count_nondecr_01/_12/_23/_34` | Definition/Lemma | L5-сохранение, различения постоянны |
+| `entropy/entropy_nondecr_01/_12/_23/_34/second_law_from_L5/L5_implies_reliable/_forever/info_conservation/L5_all_conserved/dist_subset_refl/_trans/L5_multi_step/empty_subset/count_chain` | Definition/Lemma/Theorem | ★ второй закон из L5 |
+| `entropy_chain_example` | Lemma |  |
+| `has_dist_In` | Lemma |  |
+| `dist_subset_incl` | Lemma |  |
+| `count_nondecreasing_from_L5` | Theorem |  |
+| `D_repeat` | Definition |  |
+| `count_can_drop_with_repeats` | Theorem |  |
+| `D_fresh` | Definition |  |
+| `list_history_without_preserving_pair` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -4106,17 +4352,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** L5 resolve, L5 total, L5 deterministic (eq), L5 constructive, L5 empty, examples 1/2/3, no Banach-Tarski, L5 prepend, L5 singleton idempotent, and L5 resolve cons.
 - **Role.** L5-law leaf (the general L5 resolution; vein-B deterministic selection without AC). All Definitions (Q0). Self-contained.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: List, Nat, Arith, Lia
 - **E/R/R.** _Elements:_ разрешение L5 (выбор); конечные множества. _Roles:_ L5-разрешение = роль (тотальный детерминированный выбор БЕЗ AC). _Rules:_ L5_total; L5_deterministic; no_banach_tarski. _P4:_ конечные множества (Element); L5-разрешение тотально/детерминированно/конструктивно БЕЗ аксиомы выбора (вена B); no_banach_tarski.
 - **Classical counterpart.** A deterministic, total selection (resolution) over a finite set without invoking the axiom of choice is the constructive selection; NEW is the L5 general resolution: total, deterministic, constructive, with no Banach-Tarski (vein B).
 - **Tags.** foundation, L5, no-AC, vein-B, new-framing
 - **Notes.** Аудит foundation, шаг 7 (07.12.2026, слово автора «Все А - делай», вопрос 122-а). Файл — модель «роль получает первый кандидат списка»; пустые по форме леммы заменены содержательными, без аксиом. (1) L5_deterministic (равенство вещи самой себе) и L5_deterministic_eq (из l1 = l2 следует равенство результатов) сняты; на их месте пять утверждений: L5_defined_iff_nonempty — роль назначена ровно для непустого списка; L5_resolve_spec — носитель есть первый кандидат (L5_resolve l = Some x <-> exists xs, l = x :: xs); L5_bearer_unique — носитель один; L5_order_decides — те же два кандидата в другом порядке дают другого носителя; L5_tail_irrelevant — хвост списка на назначение не влияет. (2) no_banach_tarski (L5_resolve [] <> Some 0) заменена на L5_nothing_from_empty (forall x, L5_resolve [] <> Some x). (3) Шапка говорит, что это модель на списках чисел, и отсылает к общему случаю (L5Resolution.v, l5_resolve_gen); три заголовка-комментария названы частными случаями L5_total. Счёт Qed: 12 -> 15. Файл никем не импортируется; снятые имена вне файла не используются.
 
-**Lemmas (1):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
 | `L5_resolve/L5_total/L5_deterministic/L5_deterministic_eq/L5_constructive/L5_empty/L5_example_1/_2/_3/no_banach_tarski/L5_prepend/L5_singleton_idem/L5_resolve_cons` | Definition | ★ тотальный детерминированный выбор без AC |
+| `L5_defined_iff_nonempty` | Lemma |  |
+| `L5_resolve_spec` | Lemma |  |
+| `L5_bearer_unique` | Lemma |  |
+| `L5_order_decides` | Lemma |  |
+| `L5_tail_irrelevant` | Lemma |  |
+| `L5_nothing_from_empty` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -4134,7 +4386,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** An effective hbar (at 0/1/2/3), RG monotone (01/12/23), hbar positive, a classical-limit bound (small), an RG fixed point, RG preserves positivity, RG ratios, and hbar bounded below.
 - **Role.** L5-law leaf (L5 <-> RG flow). Self-contained (QArith).
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Nat, Arith, Lia
 - **E/R/R.** _Elements:_ эффективный hbar; RG-поток. _Roles:_ RG-поток = роль (hbar к классическому пределу); фиксточка. _Rules:_ rg_monotone; classical_limit_small; rg_fixed_point. _P4:_ конечные значения hbar над Q (Element); hbar монотонно бежит к классическому пределу (RG-фиксточка, положителен).
 - **Classical counterpart.** An effective hbar running monotonically toward a classical limit (RG fixed point, positivity) is a standard semiclassical picture; here a small Q instance connecting L5 to RG flow.
 - **Tags.** foundation, L5, rg-flow, methods
@@ -4143,7 +4395,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `hbar_eff/hbar_0/_1/_2/_3/rg_monotone_01/_12/_23/hbar_positive/classical_limit_bound/classical_limit_small` | Definition/Theorem | hbar монотонен к пределу |
+| `hbar_eff/hbar_0/_1/_2/_3/rg_monotone_01/_12/_23/hbar_positive/classical_limit_bound/classical_limit_small` | Definition/Lemma | hbar монотонен к пределу |
 | `rg_fixed_point/rg_preserves_positive/rg_ratio_01/_12/hbar_bounded_below/L5_RGConnection` | Theorem | ★ RG-фиксточка, классический предел |
 
 **Key lemmas (deep):**
@@ -4162,18 +4414,22 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A structured distinction (level/index/finer/coarse/fine/finest), finer-than relations, finer transitive/irreflexive/asymmetric, structure preserved, identity/shift/compose preserve, an object-map preserving monotone, decidable equality, const not preserving, and shift-zero identity.
 - **Role.** L5-law leaf (structure preservation under refinement). Self-contained.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: Nat, Arith, Lia, List
 - **E/R/R.** _Elements:_ структурированные различения (finer/coarser); порядок измельчения. _Roles:_ сохранение структуры = роль (порядок измельчения сохраняется отображениями). _Rules:_ struct_preserved; sd_finer_trans; shift_preserves. _P4:_ конечные различения (Element); порядок измельчения (строгий частичный) сохраняется структурными отображениями (id/shift/compose).
 - **Classical counterpart.** That a refinement (finer-than) order is a strict partial order preserved by structure-maps (identity, shift, compose) is standard order theory; NEW only as the L5 structure-preservation instance.
 - **Tags.** foundation, L5, refinement-order, methods
 - **Notes.** 09.12.2026 (аудит foundation, шаг 48, слово автора «Все А - делай»: 254-а): слова приведены к формулам на 3 строках (в шапке «functor» заменено на «closure»). Что держат формулы: SDistinction — пара чисел (уровень, индекс); sd_finer сравнивает уровни и индекса не читает — отношение транзитивно, иррефлексивно, асимметрично; struct_preserved f — отображение f хранит отношение sd_finer: тождество, сдвиг, композиция и удвоение его хранят, постоянное отображение — нет. Категория и функтор в файле не определены: id_preserves и compose_preserves — замкнутость struct_preserved относительно тождества и композиции. Новое (всё без аксиом): two_distinctions_of_one_level_are_not_comparable — два различения одного уровня несравнимы при любых индексах; sd_finer_is_not_a_linear_order — порядок строгий и частичный; a_level_map_preserves_structure_iff_it_is_strictly_monotone — для отображения уровней «хранить структуру» есть строгая монотонность, в точности (обращение sd_map_preserves_monotone); a_structure_preserving_map_keeps_levels_apart — хранящее отображение уровней не склеивает. Закон L5 в формулы файла не входит; «L5 как сохранение структуры» названо чтением. Итоговая заметка в конце файла. 15 -> 19 Qed.
 
-**Lemmas (2):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `SDistinction/sd_level/sd_index/sd_finer/sd_coarse/sd_fine/sd_finest/fine_finer_than_coarse/finest_finer_than_fine/_coarse/sd_finer_trans/_irrefl` | Definition/Theorem | порядок измельчения (строгий частичный) |
-| `struct_preserved/id_preserves/level_shift/shift_preserves/compose_preserves/sd_map_obj/sd_map_preserves_monotone/double_preserves/sd_eq_dec/const_not_preserves/sd_finer_asymm/shift_zero_id/shift_compose` | Theorem | ★ структура сохраняется отображениями |
+| `SDistinction/sd_level/sd_index/sd_finer/sd_coarse/sd_fine/sd_finest/fine_finer_than_coarse/finest_finer_than_fine/_coarse/sd_finer_trans/_irrefl` | Definition/Lemma | порядок измельчения (строгий частичный) |
+| `struct_preserved/id_preserves/level_shift/shift_preserves/compose_preserves/sd_map_obj/sd_map_preserves_monotone/double_preserves/sd_eq_dec/const_not_preserves/sd_finer_asymm/shift_zero_id/shift_compose` | Definition/Lemma | ★ структура сохраняется отображениями |
+| `two_distinctions_of_one_level_are_not_comparable` | Theorem |  |
+| `sd_finer_is_not_a_linear_order` | Theorem |  |
+| `a_level_map_preserves_structure_iff_it_is_strictly_monotone` | Theorem |  |
+| `a_structure_preserving_map_keeps_levels_apart` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -4191,18 +4447,31 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** A causal event, causally-precedes, reflexive/antisymmetric/transitive, causal is a partial order, no backward, origin/far event, spacelike not causal / incomparable, a next event, timelike causal, and the L5 causal synthesis.
 - **Role.** L5-law leaf (L5 -> causal partial order; with CausalStructureSynthesis). Self-contained.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: basic
+- **Imports.** Stdlib: PeanoNat, Lia, ZArith, Relation_Operators
 - **E/R/R.** _Elements:_ причинные события; причинное предшествование. _Roles:_ L5 = роль (причинный частичный порядок); пространственноподобные несравнимы. _Rules:_ causal_is_partial_order; no_backward; spacelike_incomparable. _P4:_ конечные события (Element); причинное предшествование — частичный порядок (рефлексивен/антисимметричен/транзитивен) из L5; нет обратной причинности.
 - **Classical counterpart.** That causal precedence is a partial order (reflexive, antisymmetric, transitive) with spacelike events incomparable and no backward causation is standard causal-set theory; NEW is deriving it from L5.
 - **Tags.** foundation, L5, causal-order, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 49, слово автора «Все А - делай»: 256-а): слова приведены к формулам на 11 строках. Что держат формулы: событие — пара (узел, этап); causally_precedes задано определением — этап не убывает и сдвиг по узлам не больше сдвига по этапам (конус скорости 1 на прямой из узлов); обе части вписаны, L5 и P4 — чтение двух частей. Теоремы: отношение — частичный порядок (causal_is_partial_order) и не полон (spacelike_incomparable); no_backward — отрицание первой части определения. Новое (всё без аксиом): ce_eq, causal_antisymmetric_eq — антисимметрия как равенство событий; ce_spacelike и spacelike_is_incomparability — два события несравнимы ровно тогда, когда сдвиг по узлам больше сдвига по этапам; unit_step, unit_step_precedes, cone_is_reached_in_n_steps и causal_precedence_is_reachability_by_unit_steps — предшествование равносильно достижимости конечным числом единичных шагов (один этап вперёд, не больше одного узла в сторону): граница конуса есть то, что порождает местное правило шага, выбором остаётся правило; cone_of_speed, causally_precedes_is_the_cone_of_speed_one, every_speed_gives_a_partial_order, the_partial_order_properties_do_not_choose_the_speed — конус любой скорости есть частичный порядок, отношение файла есть конус скорости 1, конусы различаются. Перехода от закона L5 к этому отношению в формулах файла нет; «L5 order IS the causal structure» названо чтением. Соседи: causal_precedence_is_the_sign_of_the_interval (CausalStructureSynthesis.v), causal_le_is_causally_precedes (ObserverSystemTime.v). Итоговая заметка в конце файла. 10 -> 20 Qed.
 
-**Lemmas (2):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
-| `CausalEvent/causally_precedes/causal_reflexive/causal_antisymmetric/causal_transitive/causal_is_partial_order/no_backward` | Definition/Theorem | ★ причинный частичный порядок |
-| `origin/far_event/spacelike_not_causal/_rev/spacelike_incomparable/next_event/timelike_causal/l5_causal_synthesis` | Theorem | ★ пространственноподобные несравнимы, нет обратной причинности |
+| `CausalEvent/causally_precedes/causal_reflexive/causal_antisymmetric/causal_transitive/causal_is_partial_order/no_backward` | Record/Definition/Lemma/Theorem | ★ причинный частичный порядок |
+| `origin/far_event/spacelike_not_causal/_rev/spacelike_incomparable/next_event/timelike_causal/l5_causal_synthesis` | Definition/Lemma/Theorem | ★ пространственноподобные несравнимы, нет обратной причинности |
+| `ce_eq` | Lemma |  |
+| `causal_antisymmetric_eq` | Theorem |  |
+| `ce_spacelike` | Definition |  |
+| `spacelike_is_incomparability` | Theorem |  |
+| `origin_and_far_event_are_spacelike` | Theorem |  |
+| `unit_step` | Definition |  |
+| `unit_step_precedes` | Lemma |  |
+| `cone_is_reached_in_n_steps` | Lemma |  |
+| `causal_precedence_is_reachability_by_unit_steps` | Theorem |  |
+| `cone_of_speed` | Definition |  |
+| `causally_precedes_is_the_cone_of_speed_one` | Theorem |  |
+| `every_speed_gives_a_partial_order` | Theorem |  |
+| `the_partial_order_properties_do_not_choose_the_speed` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -4220,7 +4489,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Equation-of-state parameters (matter/radiation/lambda/threshold), matter positive / lambda negative, antigravity iff w, a Newton G, accelerations (matter/lambda), lambda acceleration positive, the acceleration ratio, and lambda antigravity computed.
 - **Role.** Gravity/cosmology leaf (lambda antigravity). Self-contained (QArith).
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Lqa
 - **E/R/R.** _Elements:_ параметры уравнения состояния; ускорение. _Roles:_ Lambda = роль (антигравитация при w<−1/3). _Rules:_ antigravity_iff_w; accel_lambda_positive; lambda_antigravity_computed. _P4:_ конечные параметры над Q (Element); Lambda даёт положительное (отталкивающее) ускорение.
 - **Classical counterpart.** That a negative-pressure (w<-1/3) component gives positive (repulsive) acceleration while matter/radiation give negative is standard FRW dynamics; here a small Q instance for lambda.
 - **Tags.** foundation, lambda, antigravity, exposition
@@ -4229,8 +4498,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `q_param/q_matter/q_radiation/q_lambda/q_threshold/q_matter_positive/q_lambda_negative/antigravity_iff_w` | Definition/Theorem | уравнение состояния, порог |
-| `G_newton/accel/accel_matter/accel_lambda/accel_lambda_positive/accel_ratio/lambda_antigravity_computed` | Theorem | ★ Lambda даёт положительное ускорение |
+| `q_param/q_matter/q_radiation/q_lambda/q_threshold/q_matter_positive/q_lambda_negative/antigravity_iff_w` | Definition/Lemma | уравнение состояния, порог |
+| `G_newton/accel/accel_matter/accel_lambda/accel_lambda_positive/accel_ratio/lambda_antigravity_computed` | Definition/Lemma/Theorem | ★ Lambda даёт положительное ускорение |
 
 **Key lemmas (deep):**
 
@@ -4248,7 +4517,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** kappa, lambda at scale K, kappa^2, lambda at K0/K1, lambda always positive / never zero / decreasing, a lambda hierarchy, lambda from scale, different lambda, and the lambda structure.
 - **Role.** Cosmology leaf (lambda prediction). Self-contained (QArith).
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
+- **Imports.** Stdlib: QArith, Qabs, Lia, Lqa, ZArith; ToS: foundation.VacuumNecessity
 - **E/R/R.** _Elements:_ kappa; Lambda на масштабе K. _Roles:_ Lambda = роль (всегда положительна, бежит с масштабом). _Rules:_ lambda_always_positive; lambda_never_zero; lambda_hierarchy. _P4:_ конечные значения Lambda над Q (Element); Lambda всегда положительна, убывает, бежит с масштабом.
 - **Classical counterpart.** Predicting a small positive cosmological constant that runs with scale is standard cosmology; NEW only as a kappa^2-based Q instance (lambda always positive, never zero, decreasing, hierarchy).
 - **Tags.** foundation, lambda, cosmology, methods
@@ -4257,8 +4526,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `kappa/lambda_at_K/kappa_sq/lambda_K0/_K1/lambda_always_positive/lambda_never_zero/lambda_decreasing_01` | Definition/Theorem | ★ Lambda положительна, убывает |
-| `lambda_hierarchy/lambda_from_scale/different_lambda/lambda_structure/lambda_prediction_summary/_theorem_count` | Theorem | Lambda-иерархия, бег с масштабом |
+| `kappa/lambda_at_K/kappa_sq/lambda_K0/_K1/lambda_always_positive/lambda_never_zero/lambda_decreasing_01` | Definition/Lemma/Theorem | ★ Lambda положительна, убывает |
+| `lambda_hierarchy/lambda_from_scale/different_lambda/lambda_structure/lambda_prediction_summary/_theorem_count` | Theorem/Definition | Lambda-иерархия, бег с масштабом |
 
 **Key lemmas (deep):**
 
@@ -4287,7 +4556,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 |---|---|---|
 | `vac_bound/divergence_solved` | Definition/Lemma | O(1) граница вакуума; расходимость решена (<=1) |
 | `smallness_not_from_finiteness/finiteness_picks_no_value` | Lemma | конечность != малость; не выбирает значение (1/1000 и 1/10^6 оба ниже) |
-| `Wall/WallType/wall_type/has_derived_invariant` | Definition | таксономия стен: SymmetryChoice vs BareHierarchy |
+| `Wall/WallType/wall_type/has_derived_invariant` | Inductive/Definition | таксономия стен: SymmetryChoice vs BareHierarchy |
 | `lambda_is_bare_hierarchy/two_wall_types/lambda_smallness_descent` | Lemma/Theorem | Lambda = BareHierarchy; паттерн-из-двух сломан; капстоун |
 
 **Key lemmas (deep):**
@@ -4316,7 +4585,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | name | kind | role |
 |---|---|---|
 | `decimate/decimate_fixed_disorder/decimate_fixed_critical` | Definition/Lemma | правило u->u^2; неподвижные точки 0 и 1 |
-| `decimate_iter/decimate_iter_S` | Definition/Lemma | N-шаговая итерация; per-step пересчёт |
+| `decimate_iter/decimate_iter_S` | Fixpoint/Lemma | N-шаговая итерация; per-step пересчёт |
 | `decimate_compose` | Lemma | ★ RG-полугруппа: шаги складываются 2^a+2^b=2^(a+b) |
 | `decimate_flow_1/decimate_flow_3/real_flow_differs_from_1overN/lattice_decimation_rg` | Lemma/Theorem | двойно-экспонент. поток; ★ контраст 1/256 != 1/3; капстоун |
 
@@ -4336,13 +4605,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Each of the five ToS laws is stated as a lemma over the Distinction structure: identity (reflexivity), non-contradiction, excluded middle (= classic), sufficient reason (self-grounding), and hierarchy (level order irreflexive/transitive), unified in five_laws_from_distinction.
 - **Role.** Foundation file 2/4 of the Distinction chain. Imports Distinction.v + Core_ERR; reused by NestedDistinction.v and the SM-from-distinction chain. Defines laws_theorem_count := 22. June 2026 wave-4 vacuity rollback: L5_no_infinite_descent was exists n, depth l = n (vacuous) -> STRICT depth decrease along << (Core_ERR level_lt_depth) = genuine well-foundedness.
 - **Counts.** Qed 25 / Admitted 0 / axioms 1
-- **Imports.** ToS: foundation.Distinction; ToS: TheoryOfSystems_Core_ERR
+- **Imports.** ToS: foundation.Distinction; ToS: TheoryOfSystems_Core_ERR; ToS: foundation.MetaPairStrength
 - **E/R/R.** _Elements:_ Distinction (positive/negative); Level (L1,L2,L3...). _Roles:_ каждый закон = аспект ОДНОЙ структуры различения, не отдельная аксиома. _Rules:_ L1=A=A; L2 исключительность; L3=classic; L4 самообоснование; L5 иерархия (irrefl/trans). _P4:_ L1-L5 как СЛЕДСТВИЯ структуры Distinction; конструктивные части — над конечным Level; L3 честно = classic (1 аксиома).
 - **Classical counterpart.** Laws of identity, non-contradiction, excluded middle, sufficient reason, and a well-founded order are classical logic; NEW only as a framing that presents L1-L5 as theorems 'about the Distinction record' rather than independent axioms (L3 = the classic axiom; the rest are essentially reflexivity / standard logic).
 - **Tags.** foundation, distinction, five-laws, logic, exposition
 - **Notes.** Audit of the foundation layer, 06.12.2026 (author's decision 99-a): added L4_for_sides_is_exclusivity (for the sides of one distinction the L4 shape is the same formula as L2), L4_grounds_are_founded (the own content of L4: no infinite regress of grounds on the hierarchy of levels; from foundation/MetaPairStrength.v), laws_by_own_content (L2 and L3 -- the fields of the record; L4 -- groundedness; L5 -- strict order; L4 is a surplus over L5). New import: foundation.MetaPairStrength. Former names and formulas are unchanged. Qed 25: 23 closed under the global context, 2 on Classical_Prop.classic (Law_of_ExcludedMiddle, L4_double_negation). 07.12.2026 (аудит foundation, шаг 13, слово автора «А - делай»: 130-а): слова файла приведены к формулам; ни одна формула не изменена, новых теорем нет (том ссылается на каждое из 25 утверждений и на счётчик). Шапка: заголовок «The five laws over Distinction: what is given and what is proved»; первой названа laws_by_own_content, five_laws_from_distinction названа связкой. Старый слой («каждый закон — ТЕОРЕМА о записи», «пять сторон ОДНОЙ структуры») оставлен как чтение; рядом сказано, что файл говорит о двух структурах (запись Distinction и тип Level с порядком), формулой здесь не связанных; L2 и L3 для сторон даны вместе с записью (её два правила), L4 по собственному содержанию и L5 — теоремы о порядке уровней. Над L4_double_negation сказано, что доказательство читает только classic; над L5_no_infinite_descent — что формула есть рост глубины, а отсутствие спуска в собственном виде стоит под L4_grounds_are_founded и на уровнях выводится из этой меры (MetaPairStrength.v, level_lt_wf); laws_consistent — совместная выполнимость двух правил записи; L3_independence — исключительность не даёт исчерпания; L2_canonical — второе имя формулы Law_of_NonContradiction. Блок L1 (три утверждения о Тождестве) не тронут: ждёт отдельного слова автора. Итоговая заметка — в конце файла; прежние 283 строки на своих номерах. Цена по Print Assumptions прежняя: classic под Law_of_ExcludedMiddle и L4_double_negation, остальные 23 закрыты.
 
-**Lemmas (6):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
@@ -4351,6 +4620,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `Law_of_ExcludedMiddle/L3_from_distinction/L3_independence` | Theorem | L3: исключённое третье = classic June 2026 wave-4 vacuity rollback: L5_no_infinite_descent was exists n, depth l = n (vacuous) -> STRICT depth decrease along << (Core_ERR level_lt_depth) = genuine well-foundedness. |
 | `Law_of_SufficientReason/L4_contra/L4_canonical/L4_double_negation` | Theorem | L4: достаточное основание + двойное отрицание June 2026 wave-4 vacuity rollback: L5_no_infinite_descent was exists n, depth l = n (vacuous) -> STRICT depth decrease along << (Core_ERR level_lt_depth) = genuine well-foundedness. |
 | `L5_hierarchy/L5_transitivity/L5_concrete/L5_chain/L5_no_infinite_descent` | Theorem | L5: иерархия уровней (irrefl, trans, цепь) June 2026 wave-4 vacuity rollback: L5_no_infinite_descent was exists n, depth l = n (vacuous) -> STRICT depth decrease along << (Core_ERR level_lt_depth) = genuine well-foundedness. |
+| `L4_for_sides_is_exclusivity` | Theorem |  |
+| `L4_grounds_are_founded` | Theorem |  |
+| `laws_by_own_content` | Theorem |  |
 | `five_laws_from_distinction/laws_consistent/L1_L2_combined/L3_L4_combined/laws_theorem_count` | Theorem/Definition | ★ объединение всех пяти законов; совместность June 2026 wave-4 vacuity rollback: L5_no_infinite_descent was exists n, depth l = n (vacuous) -> STRICT depth decrease along << (Core_ERR level_lt_depth) = genuine well-foundedness. |
 
 **Key lemmas (deep):**
@@ -4369,7 +4641,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Defines ord_le and proves nat order lifts to ord_lt, nat trichotomy/comparability, embedding preserves and reflects order, all finite ordinals below omega, ord_lt irreflexivity (via well-foundedness), and monotonicity under ord_add — plus concrete ToS-domain (D1..D6) comparisons.
 - **Role.** Imports foundation.Ordinal + foundation.TransfiniteInduction. Provides comparability lemmas for the ordinal/Level layer; reused by transfinite/domain-level files.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** ToS: foundation.Ordinal; ToS: foundation.TransfiniteInduction; Stdlib: Lia/ZArith/List/Bool
+- **Imports.** Stdlib: Lia, ZArith, List, Bool; ToS: foundation.Ordinal; ToS: foundation.TransfiniteInduction
 - **E/R/R.** _Elements:_ nat_to_ord, omega; конкретные ординалы (D1..D6). _Roles:_ ord_le/сравнение/вложение/трихотомия как роли порядка. _Rules:_ структурная индукция по nat; конструкторы ord_lt; well_founded_ind для irrefl. _P4:_ сравнимы только КОНКРЕТНЫЕ ординалы (Element); общий ord_lt a (OSucc a) для предельных не выводим — честная граница.
 - **Classical counterpart.** Comparability/trichotomy of ordinals and the nat embedding into ordinals are classical ordinal theory; NEW only as a constructive Coq development restricted to CONCRETE ordinals (nat, omega) over the project's own Ord type, honestly noting general ord_lt a (OSucc a) is not provable from the chosen constructors.
 - **Tags.** foundation, ordinal, comparability, constructive, methods
@@ -4407,13 +4679,15 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, dof, weinberg-angle, overbranded, methods
 - **Notes.** 09.12.2026 (аудит foundation, шаг 41, слово автора «Все А - делай»: 224-а): слова приведены к формулам на 4 строках шапки. Что держат формулы: DOF_at_level — три вписанные формулы счёта компонент (D(D+1)/2, D²(D+1)/2, D²(D²−1)/12); U1_level := Level0_Pointwise — определение (что местная симметрия действует на уровне 0 — чтение); n_ambient = 10 — значение первой формулы при вписанном D = 4. Добавлено без аксиом: ten_at_level0_iff_D_is_4 (на уровне 0 число 10 получается при D = 4 и только при нём), level1_D4 (средний уровень при D = 4 даёт 40). Какой счёт брать, не выводится: три ранга (6, 10, 20) сравнены в MetricDOFJustification.v (rank_underdetermined), выбор делают данные (only_symmetric_in_window). Уровни этого файла — порядок производной; это не уровни GaugeLevelSeparation.v, где чтение ставит U(1) на Level2. Закон L5 в формулы файла не входит. Имена прежних утверждений не менялись.
 
-**Lemmas (3):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
-| `GeometricLevel/DOF_at_level/U1_level/n_ambient` | Definition | уровни и формулы DOF; n_ambient=DOF(4,Level0) |
+| `GeometricLevel/DOF_at_level/U1_level/n_ambient` | Inductive/Definition | уровни и формулы DOF; n_ambient=DOF(4,Level0) |
 | `level0_D4/level2_D4/U1_is_level0/n_ambient_is_10` | Lemma | DOF(4,L0)=10; DOF(4,L2)=20; U1=L0; n_ambient=10 |
 | `level_structure_synthesis` | Theorem | синтез: 10/20/n_ambient=10 |
+| `ten_at_level0_iff_D_is_4` | Theorem |  |
+| `level1_D4` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -4431,7 +4705,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Builds the rational partial sums S_n=Sum 1/2^(k!) with denominator q_n=2^(n!), proves the super-exponential law q_{n+1}=q_n^(n+1), the Liouville gap S_{n+1}-S_n < 1/q_n^n at every n, and that S_n=p_n/q_n with p_n integer — the finitary part of 'L is transcendental'.
 - **Role.** Self-contained (ZArith/QArith/Lqa/Lia/Factorial). Extends the project's finitization-boundary layer past H1AlgebraicDecider (algebraic=decidable) into the transcendental layer. No downstream dependents.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith/QArith/Lqa/Lia/Arith/Factorial
+- **Imports.** Stdlib: ZArith, QArith, Lqa, Lia, Arith, Factorial
 - **E/R/R.** _Elements:_ стадии S_n=Sum 1/2^(k!) (рациональные); q_n=2^(n!); p_n=q_n*S_n in Z (конвергента). _Roles:_ L = роль-предел; 'алгебраично ли L' — следующий слой границы за разрешимым алгебраическим. _Rules:_ суперэкспонента q_{n+1}=q_n^(n+1) => зазор 1/q_n^(n+1) < 1/q_n^n на КАЖДОМ n => (Лиувилль) не алгебраично. _P4:_ L аппроксимируется рациональными p_n/q_n ДО ВСЕХ порядков (подпись); только процесс/стадии, без готового L.
 - **Classical counterpart.** Liouville's construction L = Sum 1/2^(k!) and Liouville's approximation theorem (algebraic numbers are not approximable to all orders) are classical (1844); NEW only as a constructive, 0-axiom Coq formalization of the Liouville SIGNATURE (super-exponential gap + integer convergent) over the rational stages, citing (not re-proving) the transcendence conclusion.
 - **Tags.** foundation, liouville, transcendence, finitization-boundary, new-framing
@@ -4440,7 +4714,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `qden/lterm/lsum` | Definition | знаменатель 2^(n!); член; частичная сумма |
+| `qden/lterm/lsum` | Definition/Fixpoint | знаменатель 2^(n!); член; частичная сумма |
 | `qden_pos/qden_ne/qden_superexp/qden_ge2/qden_pow_n_lt` | Lemma | ★ суперэкспонента q_{n+1}=q_n^(n+1); q_n^n < q_{n+1} |
 | `Qinv_lt_pos/liouville_gap` | Lemma/Theorem | ★★ зазор S_{n+1}-S_n < 1/q_n^n (подпись Лиувилля) |
 | `lsum_integer` | Lemma | ★ целая конвергента: q_n*S_n in Z |
@@ -4462,19 +4736,22 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Hydrogen-like energy E_n(Z)=-Z^2/(2n^2) recovering H/He+, Li2+ third ionization exactly -9/2 Hartree, shell capacity 2n^2 (proved via SO(4) degeneracy), Pauli forcing a second shell, core/valence separation, and Slater sigma=17/10, Z_eff=13/10 giving first ionization 169/800 Hartree.
 - **Role.** Imports foundation.HydrogenThreeFormulas/HydrogenStructure/HeliumStructure. Part of the atomic E/R/R composition chain (H->He->Li->C); reuses degeneracy_is_n_squared.
 - **Counts.** Qed 27 / Admitted 0 / axioms 0
-- **Imports.** ToS: foundation.HydrogenThreeFormulas/HydrogenStructure/HeliumStructure; Stdlib: QArith/Qabs/ZArith/List/PeanoNat/Lia/Lqa
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa; ToS: foundation.HydrogenThreeFormulas; ToS: foundation.HydrogenStructure; ToS: foundation.HeliumStructure
 - **E/R/R.** _Elements:_ уровни E_n(Z); ёмкости оболочек 2n^2; Slater sigma=17/10; Z_eff=13/10. _Roles:_ ядро (1s^2) vs валентность (2s^1) = разные роли; экранирование = роль-зависимая связь. _Rules:_ Z^2-скейлинг; Pauli форсирует 2-ю оболочку; Slater: sigma=2*(17/20); Z_eff=Z-sigma. _P4:_ конечные точные Q-предсказания; внутренняя связь (полностью ободранный ион) ТОЧНА, внешняя (Slater) ~6.6% — честная граница точности.
 - **Classical counterpart.** Hydrogen-like Z^2 scaling, Pauli shell filling 2n^2, Slater screening, and lithium ionization energies are textbook atomic physics; NEW only as exact rational predictions in E/R/R form, with the third ionization exact and valence/Slater values honestly flagged as ~6.6% approximate.
 - **Tags.** foundation, atomic, lithium, prediction, overbranded, methods
 
-**Lemmas (7):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
 | `hydrogenic_E/hydrogenic_Z1_matches_H/hydrogenic_Z2_matches_Heplus/Z_Li/li_2plus_E` | Definition/Theorem | Z^2-скейлинг; согласование с H, He+ |
 | `li_2plus_ground/_n2/_n3/li_scales_9x_hydrogen_n1/_n2` | Theorem | ★ Li2+ основное = -9/2; = 9*H (точно) |
 | `shell_capacity/shell1_2/shell2_8/shell3_18/shell_capacity_is_2n_sq` | Definition/Theorem | ёмкость 2n^2 через SO(4)-вырождение |
-| `li_requires_shell_2/li_ground_*/li_has_3_electrons/li_1s_full` | Theorem | Pauli форсирует 2-ю оболочку |
+| `shell1_capacity` | Theorem |  |
+| `shell2_capacity` | Theorem |  |
+| `shell3_capacity` | Theorem |  |
+| `li_requires_shell_2/li_ground_*/li_has_3_electrons/li_1s_full` | Theorem/Definition | Pauli форсирует 2-ю оболочку |
 | `li_core_count/li_valence_count/core_plus_valence/core_is_full_shell/valence_is_partial` | Definition/Theorem | разделение ядро/валентность |
 | `slater_per_inner_electron/li_slater_sigma/_value/li_Z_eff_valence/_value/li_2s_binding_slater/_value` | Definition/Theorem | ★ Slater sigma=17/10; Z_eff=13/10; связь 2s |
 | `li_first_ionization/_value/_positive/li_third_ionization/_value/third_*/third_over_first_ratio/lithium_structure_complete` | Definition/Theorem | иерархия ионизаций; капстоун |
@@ -4495,7 +4772,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Posits 1 distinction = the atom of existence, proves trivial nat facts (atom is minimum, unsplittable, void unique), then frames integer gauge dimension SU(N)=N^2-1 and half-integer spin as consequences of distinctions being indivisible whole counts.
 - **Role.** Imports foundation.Distinction/IndivisibleDistinction/ERRFromDistinction. Philosophical/foundation framing file; no downstream dependents. June 2026 wave-4 vacuity rollback: vacuous exists replaced: gauge_dimension_integer = INJECTIVITY of N->N^2-1 on positives (no two ladders share a dimension); spin_quantization = exclusive Even/Odd dichotomy; boson/fermion = real parity facts.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** ToS: foundation.Distinction/IndivisibleDistinction/ERRFromDistinction; Stdlib: Lia/PeanoNat
+- **Imports.** Stdlib: Lia, PeanoNat; ToS: foundation.Distinction; ToS: foundation.IndivisibleDistinction; ToS: foundation.ERRFromDistinction
 - **E/R/R.** _Elements:_ logical_atom=1; logical_void=0; число различений = натуральное. _Roles:_ различение = неделимый атом существования; стороны различения = ориентации (спин). _Rules:_ нельзя ниже 1; SU(N)=N^2-1 (N=натуральное); спин 1/2 = одна сторона одного различения. _P4:_ существование атомарно (Element=натуральный счёт различений); нет SU(2.5), т.к. 2.5 различения невозможно.
 - **Classical counterpart.** The integrality of SU(N) generator counts (N^2-1) and that natural quantities are >= 1 are trivial; the 'logical atom = distinction' is a philosophical analogy (Democritus/Leibniz). NEW only as a framing tying integer gauge dimension and spin half-integrality to 'distinction = indivisible unit'.
 - **Tags.** foundation, distinction, gauge-dimension, philosophical, exposition
@@ -4525,21 +4802,29 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Implements complex arithmetic in Q*Q and the Mandelbrot iteration from z_0=0; verifies exact orbits at c=0 (period-1), -1 (period-2), -2 (pre-period-1), i (pre-period-2), 1 (escapes step 4), and the escape-radius theorem |c|^2>4 => escape at step 1.
 - **Role.** Self-contained (QArith/Qabs/ZArith/List/PeanoNat/Lia/Lqa). E/R/R 'classifier' exemplar alongside Apery/Feigenbaum P4 cases. No downstream dependents.
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith/Qabs/ZArith/List/PeanoNat/Lia/Lqa
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa
 - **E/R/R.** _Elements:_ c in Q*Q; итерации z_n точно вычислимы; mod_sq in Q. _Roles:_ M = КЛАССИФИКАТОР (период-k / escape), не множество-Element; поведение = роль c. _Rules:_ z_{n+1}=z_n^2+c, z_0=0; escape если \|z\|^2>4; одно правило, параметризованное c. _P4:_ per-step факты (escape на шаге n, периодичность) разрешимы; 'c in M' требует ВСЕ n => канонная P4-преграда (нет Element-формы).
 - **Classical counterpart.** The Mandelbrot iteration z->z^2+c, its periodic/escape orbits and the escape radius \|c\|>2 are classical complex dynamics; NEW only as an exact Q[i]=Q^2 treatment framing M as an R-process classifier (not a set Element) with per-step decidable orbit facts, the canonical P4 obstruction.
 - **Tags.** foundation, mandelbrot, complex-dynamics, p4-obstruction, new-framing
 
-**Lemmas (6):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
 | `C/c_eq/c_zero/c_one/c_i/c_add/c_mul/c_sq/mod_sq` | Definition | комплексная арифметика в Q*Q |
-| `mod_sq_zero/mod_sq_i/mandelbrot_step/mandelbrot_iter/escaped` | Definition/Theorem | итерация и предикат escape |
-| `step_preserves_zero/orbit_at_zero_forever/c_zero_never_escapes` | Theorem | c=0 период-1 навсегда |
+| `mod_sq_zero/mod_sq_i/mandelbrot_step/mandelbrot_iter/escaped` | Theorem/Definition/Fixpoint | итерация и предикат escape |
+| `step_preserves_zero/orbit_at_zero_forever/c_zero_never_escapes` | Lemma/Theorem | c=0 период-1 навсегда |
+| `mod_sq_eq_zero` | Lemma |  |
+| `c_neg1` | Definition |  |
 | `orbit_neg1_at_1..4/c_neg1_period_2_evidence` | Theorem | c=-1 период-2 цикл 0<->-1 |
+| `c_neg2` | Definition |  |
+| `c_two` | Definition |  |
 | `orbit_neg2_*/c_neg2_mod_at_3/orbit_i_*/c_i_pre_period_2/orbit_pos1_*/mod_sq_pos1_at_4/c_pos1_escapes_at_4` | Theorem | пред-периоды; escape c=1 на шаге 4 |
+| `c_minus1_plus_i` | Definition |  |
+| `c_neg_i` | Definition |  |
+| `c_pos1` | Definition |  |
 | `iter_at_1/escape_radius_step1/c_3_escapes_at_1/c_3i_escapes_at_1/c_neg2_marginal_at_3/_not_escaped/mandelbrot_facts` | Lemma/Theorem | ★ радиус escape \|c\|^2>4; граничные точки; капстоун |
+| `c_neg2_not_escaped_at_3` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -4557,12 +4842,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Defines an asymmetry parameter eta(K)=1/(1+K^2), proves eta>0 always and perfect balance impossible, ties matter/antimatter weight to the marked/unmarked side of a Distinction, and frames the Sakharov conditions as aspects of distinction — header admits eta's form is a placeholder, not derived.
 - **Role.** Imports foundation.Distinction/AsymmetricDistinction. Foundation 'physics from distinction' framing file; no downstream dependents.
 - **Counts.** Qed 10 / Admitted 0 / axioms 1
-- **Imports.** ToS: foundation.Distinction/AsymmetricDistinction; Stdlib: QArith/Qabs/Lia/Lqa
+- **Imports.** Stdlib: QArith, Qabs, Lia, Lqa; ToS: foundation.Distinction; ToS: foundation.AsymmetricDistinction
 - **E/R/R.** _Elements:_ параметр асимметрии eta(K)=1/(1+K^2); вес материи/антиматерии. _Roles:_ материя = маркированная (positive) сторона; антиматерия = unmark; асимметрия различения -> асимметрия материи. _Rules:_ eta>0 всегда; баланс невозможен; материя > антиматерии (marked > unmarked). _P4:_ eta — процесс (nat-индексирован, не статичен); конкретная форма 1/(1+K^2) — ЗАГЛУШКА, не выведена (честно помечено).
 - **Classical counterpart.** Baryogenesis and the Sakharov conditions are real open physics; NEW only as a philosophical claim that matter>antimatter follows from distinction asymmetry, with eta(K)=1/(1+K^2) an ADMITTEDLY placeholder model (positive, decreasing, never zero) — honestly flagged as not derived.
 - **Tags.** foundation, baryogenesis, distinction, placeholder, methods
 
-**Lemmas (4):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
@@ -4570,6 +4855,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `eta_always_positive/balance_impossible` | Theorem | ★ eta>0; идеальный баланс невозможен |
 | `matter_weight/antimatter_weight/matter_exceeds_antimatter/asymmetry_from_distinction` | Definition/Theorem | материя > антиматерии из marked>unmarked |
 | `eta_not_constant/eta_decreasing_concrete/C_violation_from_asymmetry/matter_asymmetry_summary` | Theorem | eta убывает; C-нарушение; сводка |
+| `matter_asymmetry_theorem_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -4587,18 +4873,19 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Defines measurement_at_K = distinction_sharpness K, proves it starts at 0 and increases, defines quantum (coherent) vs classical (decoherent) by coherence>1/2 vs <=1/2 with a smooth transition (K=0 quantum, K=1 boundary, K=2 classical), and asserts there is no sharp quantum/classical boundary.
 - **Role.** Imports foundation.Distinction/DistinctionProcess (all values come from DistinctionProcess sharpness/coherence). Foundation 'physics dissolution' file; no downstream dependents.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** ToS: foundation.Distinction/DistinctionProcess; Stdlib: QArith/Lia/Lqa
+- **Imports.** Stdlib: QArith, Lia, Lqa; ToS: foundation.Distinction; ToS: foundation.DistinctionProcess
 - **E/R/R.** _Elements:_ measurement_at_K = distinction_sharpness K; coherence K. _Roles:_ измерение = процесс различения; суперпозиция = нерешённое различение; квант=низкий K, классика=высокий K. _Rules:_ нет постулата коллапса/ветвления; коллапс = различение завершено (L3 A v ~A решено); Борн = вес различения. _P4:_ граница квант/классика = просто разрешение K (не резкая); измерение = ТО ЖЕ различение, что основывает логику (процесс, не состояние).
 - **Classical counterpart.** The quantum measurement problem and decoherence are real foundational physics; NEW only as a philosophical 'dissolution' reframing measurement as a distinction-sharpening process (coherence->0), with concrete values borrowed from DistinctionProcess.v — no collapse postulate, but no new physics either.
 - **Tags.** foundation, measurement, decoherence, dissolution, methods
 
-**Lemmas (3):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
 | `measurement_at_K/measurement_starts_undecided/measurement_progresses/measurement_approaches_1` | Definition/Theorem | измерение стартует с 0 и растёт |
 | `is_quantum/is_classical/K0_is_quantum/K1_is_boundary/K2_is_classical` | Definition/Theorem | квант/классика по coherence vs 1/2 |
 | `no_sharp_boundary/measurement_unified` | Theorem | ★ нет резкой границы; сводка |
+| `measurement_synthesis_theorem_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -4616,21 +4903,33 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Proves the 4D DOF counts (sym=10, Riemann=20, Lorentz=6), computes sin2_with_ambient(3,ambient) for each, and argues only ambient=10 gives 3/13 ~ 0.2308 within 1% of the observed 0.2312, plus a kappa-chain alpha_EM/kappa = sin^2(theta_W).
 - **Role.** Self-contained (QArith/Qabs/Lia/ZArith/Lqa). Companion to LevelStructure.v; the numerical core of the project's most over-branded physics claim. No downstream dependents.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith/Qabs/Lia/ZArith/Lqa
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, Lqa
 - **E/R/R.** _Elements:_ sym_tensor_dim/riemann_dim/lorentz_dim; sin2_with_ambient; kappa, alpha_EM. _Roles:_ U(1)_Y действует на КОМПОНЕНТЫ метрики (симм. тензор), не на производные/изометрии. _Rules:_ локальная симметрия поточечна => Level 0 => ambient=10; только 10 даёт 3/13. _P4:_ конечные Q-вычисления (Element); 'только метрика совпадает с опытом' — подгонка ambient под желаемое число.
 - **Classical counterpart.** Symmetric-tensor (10), Riemann (20), Lorentz (6) DOF counts and a Weinberg-angle ratio are standard; this file's sin^2(theta_W)=3/13 'matching experiment' is an OVER-BRANDED numerical coincidence — the ambient count 10 is hand-picked precisely because only it yields 3/13.
 - **Tags.** foundation, weinberg-angle, 3/13, overbranded, methods
 - **Notes.** 09.12.2026 (аудит foundation, шаг 51, слово автора «Все А - делай»: 266-а): слова приведены к формулам на 10 строках; рамка шапки сохранила ширину. Что держат формулы: sym_tensor_dim, riemann_dim, lorentz_dim — три формулы от D, при D = 4 дают 10, 20, 6; допустимость трёх рангов предикатом не записана — ранги заданы списком; sin2_with_ambient a b есть a/(a+b) по определению, sin2_rank b — его значение при a = 3; закон L1 в формулы не входит, числитель 3 — литерал (его отбор по данным: only_su2_selected в SinThetaWDerivationStatus.v); три ранга дают три значения 1/3, 3/13, 3/23; only_symmetric_in_window — из списка 6, 10, 20 в окно 1/100 вокруг 2312/10000 попадает только 10; SU2_inside_Lorentz — неравенство 3 <= 6; alpha_over_kappa_is_identity — тождество определений. Новое (всё без аксиом): sin2_with_ambient_frac; among_all_ranks_only_ten_is_in_the_window — при числителе 3 окно выбирает ранг 10 среди всех натуральных чисел; the_value_3_13_fixes_the_ratio_and_nothing_more — форма даёт 3/13 ровно тогда, когда 10 a = 3 b: значение фиксирует отношение двух счётов 3 : 10 и ничего больше; the_two_other_counts_together_give_3_13 — два других счёта файла, 6 и 20, взятые парой, дают то же значение: 6/26 = 3/13. Чтение: L1 даёт форму, ранг сводится локальностью, постулаты считаются (stdlib/JustificationRegress.v не подключён); шапка словами говорит и «ранг — отождествление, выбранное данными», и «ранг сводится локальностью» — утверждения о локальности среди формул нет. Утверждений 20 → 24, все «Closed under the global context».
 
-**Lemmas (5):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
 | `sym_tensor_dim/sym_dim_2/3/4` | Definition/Lemma | симм.тензор D(D+1)/2; D=4 -> 10 |
 | `riemann_dim/riemann_dim_4/lorentz_dim/lorentz_dim_4` | Definition/Lemma | Риман=20; Лоренц=6 (альтернативы) |
 | `sin2_with_ambient/sin2_metric/sin2_riemann/sin2_lorentz` | Definition/Lemma | sin^2 для каждого выбора ambient (3/13, 3/23, 1/3) |
+| `sin2_rank` | Definition |  |
+| `three_ranks_distinct_values` | Lemma |  |
+| `three_ranks_pairwise_apart` | Lemma |  |
+| `rank_underdetermined` | Theorem |  |
 | `sin2_observed/metric_error_small/metric_error_lt_1pct/riemann_too_small/lorentz_too_large/SU2_inside_Lorentz` | Definition/Lemma | ★ только метрика в пределах 1%; альтернативы мимо |
+| `in_window` | Definition |  |
+| `only_symmetric_in_window` | Lemma |  |
 | `kappa/alpha_EM/alpha_EM_value/alpha_over_kappa/metric_DOF_justification` | Definition/Lemma/Theorem | ★ kappa-цепь; alpha/kappa=sin^2; капстоун |
+| `alpha_over_kappa_is_identity` | Lemma |  |
+| `ten_is_data_selected_not_rule_forced` | Theorem |  |
+| `sin2_with_ambient_frac` | Lemma |  |
+| `among_all_ranks_only_ten_is_in_the_window` | Theorem |  |
+| `the_value_3_13_fixes_the_ratio_and_nothing_more` | Theorem |  |
+| `the_two_other_counts_together_give_3_13` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -4657,10 +4956,10 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `MProblem/Honesty/MStatus/status` | Definition | три задачи; статус каждой (R2/R1/честность) |
+| `MProblem/Honesty/MStatus/status` | Inductive/Record/Definition | три задачи; статус каждой (R2/R1/честность) |
 | `no_reading1_proved/all_reading2_proved` | Lemma | ★ R1 открыто для всех; R2 доказано для всех |
 | `overclaimers_located/riemann_is_honest/ns_not_unconditional` | Lemma | ★ YM/NS оверклеймят; RH честен; NS 'unconditional' ложно |
-| `Reading/Side/reading_side/millennium_gap_is_finitization/millennium_honesty` | Definition/Lemma/Theorem | зазор R2->R1 = граница финитизации; капстоун |
+| `Reading/Side/reading_side/millennium_gap_is_finitization/millennium_honesty` | Inductive/Definition/Lemma/Theorem | зазор R2->R1 = граница финитизации; капстоун |
 
 **Key lemmas (deep):**
 
@@ -4690,7 +4989,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `effect/scaling_param_free/one_anchor_determines/ex_scaling` | Definition/Lemma | ★ масштабирование l-независимо; один якорь => вся кривая |
 | `scale_not_derived` | Lemma | ★ размерный масштаб не выводим (разные l различны) |
 | `lattice_coeff/causal_set_leading_coeff/coeff_realization_dependent` | Definition/Lemma | коэффициент зависит от реализации (1/24 vs 0) |
-| `Aspect/Tag/audit/audit_verdict/minimal_length_derivation` | Definition/Lemma/Theorem | теги Derived/Posited/RealizationDependent; капстоун |
+| `Aspect/Tag/audit/audit_verdict/minimal_length_derivation` | Inductive/Definition/Lemma/Theorem | теги Derived/Posited/RealizationDependent; капстоун |
 
 **Key lemmas (deep):**
 
@@ -4780,7 +5079,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 |---|---|---|
 | `unit_is_length_of_one/structure_determined_by_unit` | Lemma | ★ карта длины определена единицей L(1) (форма вынуждена) |
 | `value_is_gauge` | Lemma | значение калибровочно (из ratio_g_invariant) |
-| `Component/Source/source/is_new_physical_posit/no_new_posit` | Definition/Lemma | ★ ни один компонент не новый физ. постулат |
+| `Component/Source/source/is_new_physical_posit/no_new_posit` | Inductive/Definition/Lemma | ★ ни один компонент не новый физ. постулат |
 | `minimal_length_no_new_posit` | Theorem | капстоун: нет нового поста сверх P4 |
 
 **Key lemmas (deep):**
@@ -4799,7 +5098,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Represents a monic polynomial by its lower coefficients cs, defines the cleared value mhom=a^n+g where g is the lower homogenized sum, proves b|g, and concludes a rational root a/b (lowest terms) of any monic integer polynomial has b=1 (integer), subsuming x^2-2 and x^3-2 (Delian cube root).
 - **Role.** Builds on algebra.RationalRootTest (coprime_div_pow_unit / Gauss). Supersedes the pure-root form of RationalRootEigenvalue.v with the arbitrary-monic case; framed for the eigenvalue-rationality criterion.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** ToS: algebra.RationalRootTest; Stdlib: ZArith/Lia/Znumtheory/List
+- **Imports.** Stdlib: ZArith, Lia, Znumtheory, List; ToS: algebra.RationalRootTest
 - **E/R/R.** _Elements:_ монический полином = младшие коэфф. cs (ведущий x^n неявно), n=length cs; mhom=a^n+g. _Roles:_ рациональный корень a/b <=> mhom=0; критерий = делимость на b. _Rules:_ g (младшая сумма) делится на b (каждый член b^{>=1}) => a^n=-g делится на b => (Гаусс) b=+-1 => b=1. _P4:_ рациональный корень ПРОИЗВОЛЬНОГО монического => ЦЕЛЫЙ = общий n*n критерий рациональности собств. значения; решается конечным перебором кандидатов.
 - **Classical counterpart.** The rational root theorem (a rational root of a monic integer polynomial is an integer) and Gauss's lemma are classical; NEW only as a fresh, list-coefficient Coq formulation avoiding List.last/length-1 pitfalls, framed as the n*n eigenvalue-rationality criterion building on algebra.RationalRootTest.
 - **Tags.** foundation, rational-root, gauss, divisibility, new-framing
@@ -4808,7 +5107,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `zpow_S/g/g_cons/g_div_b` | Lemma/Definition | ★ младшая сумма g делится на b (каждый член несёт b^{>=1}) |
+| `zpow_S/g/g_cons/g_div_b` | Lemma/Fixpoint | ★ младшая сумма g делится на b (каждый член несёт b^{>=1}) |
 | `mhom/rational_root_monic_is_integer` | Definition/Theorem | ★★ рациональный корень монического => целый (b=1) |
 | `mhom_x2_minus_2/sqrt2_root_is_integer` | Lemma/Corollary | x^2-2 (Delta=8) подчинён общему |
 | `mhom_x3_minus_2/cbrt2_root_is_integer/monic_rational_root_criterion` | Lemma/Corollary/Theorem | x^3-2 (делийский корень); капстоун |
@@ -4834,15 +5133,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** Atomic spectra discreteness, the Fermi-LAT GRB 090510 bound M_QG,1/M_Planck>1.2, near-flat curvature, the ~10^-122 cosmological constant, and the Bekenstein bound are real observational/theoretical facts; NEW only as a machine-checked ledger letting the data REFUTE the naive regular-lattice realization of P4.
 - **Tags.** foundation, finitization, fermi-lat, honesty, new-framing
 
-**Lemmas (5):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
-| `Window/Verdict/verdict/verdicts_assigned` | Definition/Lemma | пять окон и их вердикты |
+| `Window/Verdict/verdict/verdicts_assigned` | Inductive/Definition/Lemma | пять окон и их вердикты |
 | `naive_lattice_ratio/fermi_lower_bound/naive_lattice_excluded/naive_lattice_ruled_out` | Definition/Lemma | ★ Fermi-LAT 6/5 > наивное 1 => решётка исключена |
 | `hydrogen_ratio_2_1/hydrogen_ratio_rational/sho_gap/sho_gap_0/sho_gap_1` | Definition/Lemma | квантование: водород 1/4; SHO лестница 2n+1 (Element) |
 | `lambda_not_explained/bekenstein/bekenstein_finite` | Lemma/Definition | Lambda не объяснена; голографическая конечность |
 | `all_windows/is_supports/is_refutes/n_supports/n_refutes/_eq/nature_disciplines_boundary` | Definition/Lemma/Theorem | ★ баланс 2 support/1 refute; капстоун |
+| `n_supports_eq` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -4866,15 +5166,25 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, nesting, dimension, open-process, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 49, слово автора «Все А - делай»: 257-а): слова приведены к формулам на 8 строках. Что держат формулы: Level здесь — копия типа уровней ядра, dimension — второе имя глубины; порядок строго растёт с глубиной (level_lt_depth), над каждым уровнем есть следующий (can_always_ascend), ниже L1 ничего нет (floor_L1), наибольшего уровня нет (no_maximal_level), каждый уровень получается из L1 за число шагов, равное глубине (reached_from_base). Те же факты на уровнях ядра: no_universal_level (TransfiniteInductionLevel.v); level_is_iterated_LS, LS_is_next_level, ascent_has_no_top, level_lt_iff_depth_lt (LevelAscent.v). descend_ascend — односторонняя обратность descend (ascend l) = l (descend_LS — та же формула); категорий и функторов в файле нет. Новое (всё без аксиом): tower_le («не выше»); вспомогательные depth_injective, depth_lt_level_lt, tower_le_iff_depth_le, depth_descend; descend_is_below_iff_below_ascend — на порядке уровней спуск от l не выше m ровно тогда, когда l не выше подъёма от m (в этом направлении пара сопряжена); ascend_below_is_not_below_descend_at_the_floor — в другом направлении условие у дна не выполняется; ascend_has_no_upper_adjoint — у подъёма нет верхнего сопряжённого вовсе; ascend_descend_above_the_floor, ascend_descend_moves_the_floor — вторая композиция возвращает уровень выше дна и сдвигает дно. Сопряжённость embed ⊣ forget систем соседних уровней — предмет LevelAdjunction.v (поточечно, для систем, допускающих забывание). «Башня измерений — открытый процесс» названо чтением; физический механизм перехода не заявлен. Итоговая заметка в конце файла. 12 -> 21 Qed.
 
-**Lemmas (5):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
-| `Level/level_lt/depth/dimension` | Definition | башня; порядок; глубина = измерение |
+| `Level/level_lt/depth/dimension` | Inductive/Fixpoint/Definition | башня; порядок; глубина = измерение |
 | `ascend/descend/ascend_dim/descend_ascend/descend_LS` | Definition/Lemma | ★ embed/forget; descend.ascend=id (единица адъюнкции) |
 | `level_lt_depth` | Lemma | ★ содержание строго монотонно по глубине (P1) |
 | `can_always_ascend/floor_L1/no_maximal_level` | Lemma | ★★ всегда вверх; L1 — дно; НЕТ максимума (role-limit) |
-| `iterLS/iterLS_dim/reached_from_base/dimension_L1/dimension_three/nested_dimensions_open_tower` | Definition/Lemma/Theorem | ★★ конечная достижимость из базы (Element); капстоун |
+| `iterLS/iterLS_dim/reached_from_base/dimension_L1/dimension_three/nested_dimensions_open_tower` | Fixpoint/Lemma/Theorem | ★★ конечная достижимость из базы (Element); капстоун |
+| `tower_le` | Definition |  |
+| `depth_injective` | Lemma |  |
+| `depth_lt_level_lt` | Lemma |  |
+| `tower_le_iff_depth_le` | Lemma |  |
+| `depth_descend` | Lemma |  |
+| `descend_is_below_iff_below_ascend` | Theorem |  |
+| `ascend_below_is_not_below_descend_at_the_floor` | Theorem |  |
+| `ascend_has_no_upper_adjoint` | Theorem |  |
+| `ascend_descend_above_the_floor` | Theorem |  |
+| `ascend_descend_moves_the_floor` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -4892,21 +5202,27 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Defines a NestedDistinction (depth + roles-at-level), the SM distinction sm_distinction with decomposition [2,3,1], total 6 roles and 12 gauge generators, and three constraints (depth1 binary, depth2>=3 no-repeat, depth3 reflexive) it claims [2,3,1] uniquely satisfies — header admits the constraints are 'reasonable but partially interpretive'.
 - **Role.** Foundation file 10/14 of the SM-from-distinction chain. Imports Distinction/ERRFromDistinction/LawsFromDistinction; defines nested_distinction_theorem_count := 25. Bottleneck per CLAUDE.md (sm_distinction, gauge_generators).
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** ToS: foundation.Distinction/ERRFromDistinction/LawsFromDistinction; Stdlib: QArith/Lia/List/PeanoNat
+- **Imports.** Stdlib: QArith, Lia, List, PeanoNat; ToS: foundation.Distinction; ToS: foundation.ERRFromDistinction; ToS: foundation.LawsFromDistinction
 - **E/R/R.** _Elements:_ NestedDistinction (depth, roles_at); декомпозиция [2,3,1]; всего 6 ролей. _Roles:_ depth1=бинарно(SU(2)); depth2=тернарно(SU(3)); depth3=рефлексивно(U(1)). _Rules:_ sm_distinction; gauge_generators=N^2-1; sm_total=6; генераторы 8+3+1=12. _P4:_ [2,3,1] — 'единственное' решение под ограничениями (no-repeat/минимальность/терминал-3), но ограничения ЧАСТИЧНО ИНТЕРПРЕТАТИВНЫ (header честно).
 - **Classical counterpart.** The SM gauge group SU(3)xSU(2)xU(1) with 8+3+1=12 generators is empirical fact; this file's 'derivation' of [3,2,1] from nested distinctions rests on partially-interpretive constraints (no-repetition, minimality, terminal-at-3) the header itself flags as not forced — an over-branded 'SM from distinction' claim.
 - **Tags.** foundation, standard-model, nested-distinction, overbranded, methods
 - **Notes.** 08.12.2026 (аудит foundation, шаг 37, слово автора «все А - делай»: 201-а, 203-а): слова приведены к формулам на 18 строках. Что держат формулы: числа 2, 3, 1 и глубина 3 вписаны в sm_distinction, леммы их считывают; три ограничения — определения, законы L1 и L4 ни в одну формулу не входят, ни одно доказательство не вызывает импортированную лемму. Граница второго уровня «не меньше трёх» есть ровно две посылки — «ролей не меньше двух» и «число не равно числу первого уровня» (depth2_no_repeat_is_two_premises); одной второй посылки мало (no_repeat_alone_does_not_give_the_bound). Вторая посылка — постулат файла о числах: тезис комментария «деление надвое на втором уровне — копия бинарного различения, нарушение L1» снят по слову автора от 08.12.2026 («Два варианта нового различения: новое в рамках данной системы (различие новой планеты в рамках Солнечной Системы) или различие внутри уже различенного (различие внутри атома выводит на новый уровень)»); два примера на натуральных числах: new_distinction_within_the_system_adds_a_part и distinction_inside_the_distinguished_is_new. sm_satisfies_constraints — проверка согласованности: [2,4,1] проходит те же ограничения (constraints_do_not_force_231); ровно три — при посылке о наименьшем (GaugePositReduction.v; для записи этого файла — four_premises_give_231 в GaugeFromDistinctionSynthesis.v). sm_beyond_depth3 верна по последней ветви вписанной функции; обрыв на третьем уровне — постулат. Групп в файле нет: gauge_generators — счёт n*n − 1, для U(1) отдельная константа; N ролей → SU(N) — постулат. Имена прежних утверждений не менялись; итоговая заметка в конце файла. 22 Qed (было 18), все замкнуты по Print Assumptions.
 
-**Lemmas (5):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
 | `NestedDistinction/primary_nd/primary_roles/nd_decomposition/nd_total_roles/primary_decomp/primary_total` | Record/Definition/Lemma | вложенное различение; декомпозиция и сумма ролей |
 | `depth1_is_binary/depth2_no_repeat/depth3_is_reflexive/sm_distinction` | Definition | ★ три ограничения; SM-различение [2,3,1] |
 | `sm_depth/sm_depth1/2/3/sm_decomp_is_231/sm_total/sm_satisfies_constraints` | Lemma/Theorem | ★ [2,3,1], всего 6; удовлетворяет ограничениям |
+| `alt_distinction` | Definition |  |
+| `constraints_do_not_force_231` | Theorem |  |
 | `depth_terminal/sm_terminal_at_depth3/sm_beyond_depth3` | Definition/Theorem | терминал на глубине 3 (рефлексивно) |
 | `gauge_generators/su3_gen/su2_gen/u1_generators/sm_generators/sm_generators_from_decomp/nested_distinction_summary/nested_distinction_theorem_count` | Definition/Lemma/Theorem | ★ генераторы 8+3+1=12; сводка |
+| `depth2_no_repeat_is_two_premises` | Theorem |  |
+| `no_repeat_alone_does_not_give_the_bound` | Theorem |  |
+| `new_distinction_within_the_system_adds_a_part` | Theorem |  |
+| `distinction_inside_the_distinguished_is_new` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -4933,11 +5249,11 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `WTree/wval/wval_node` | Definition/Lemma | ★ дерево; содержание; родитель=сумма детей |
-| `leaves/qsum/qsum_app/wval_is_leafsum` | Definition/Lemma/Theorem | ★ содержание = сумма листьев (независимо от вложенности) |
+| `WTree/wval/wval_node` | Inductive/Fixpoint/Lemma | ★ дерево; содержание; родитель=сумма детей |
+| `leaves/qsum/qsum_app/wval_is_leafsum` | Fixpoint/Lemma/Theorem | ★ содержание = сумма листьев (независимо от вложенности) |
 | `content_nesting_independent/wval_rebracket` | Corollary/Lemma | ★ одинаковые листья => одинаковое содержание; перегруппировка сохраняет |
-| `tree_nonneg/wval_nonneg/subtree_le_parent_left` | Definition/Lemma | монотонность: подсистема <= объемлющая (для >=0) |
-| `tree_witness/NestSide/nest_h1_disjoint/nested_hierarchy_conservation` | Example/Definition/Lemma/Theorem | конкретный свидетель 7/4; H1-стороны; капстоун |
+| `tree_nonneg/wval_nonneg/subtree_le_parent_left` | Fixpoint/Lemma | монотонность: подсистема <= объемлющая (для >=0) |
+| `tree_witness/NestSide/nest_h1_disjoint/nested_hierarchy_conservation` | Example/Inductive/Lemma/Theorem | конкретный свидетель 7/4; H1-стороны; капстоун |
 
 **Key lemmas (deep):**
 
@@ -4961,7 +5277,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, su(n), standard-model, elementary, methods
 - **Notes.** 08.12.2026 (аудит foundation, шаг 38, слово автора «Все А - делай»: 207-а, 209-а): слова приведены к формулам на 16 строках. Что держат формулы: su_generators N — счёт N*N − 1 (групп в файле нет); nontrivial_group N — «хотя бы один генератор», и это ровно N ≥ 2 (nontrivial_iff_at_least_2). depth1_N0, depth2_min_N1, depth3_min_N2, depth4_minimum_N3 — константы 2, 3, 1, 4; depth2_forced, depth3_terminal, depth4_wasteful проверяют эти константы (среди конъюнктов 3 = 3 и 4 = 4). Наименьшесть тройки доказана отдельно: три — наименьшее нетривиальное число, отличное от двух (three_is_the_least_nontrivial_other_than_two); четыре проходит те же два условия (four_passes_the_same_two_conditions), поэтому «ровно три» стоит на трёх посылках — нетривиальность, «число не равно числу первого уровня» (посылка о числах) и «берётся наименьшее» (чтение L4, посылка). Законы L1 и L4 в формулы не входят: файл подключает только стандартную библиотеку. На третьем уровне взято тривиальное N = 1; почему требование нетривиальности там снято и почему ряд обрывается на третьем уровне — посылки без формулы. Счёт здесь 11 = 8 + 3 + 0 (SU(1) даёт ноль), у трёх соседних файлов 12 (для U(1) отдельная единица). nontrivial_forces_321 — пять замкнутых вычислений, имя — метка. Добавлено три утверждения, все «Closed under the global context»; имена прежних не менялись.
 
-**Lemmas (4):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
@@ -4969,6 +5285,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `nontrivial_group/su1_not_nontrivial/su2_is_nontrivial/su3_is_nontrivial/nontrivial_at_least_2` | Definition/Theorem | ★ нетривиальность => N>=2 |
 | `depth1_N0/depth2_min_N1/depth3_min_N2/depth4_minimum_N3/depth2_forced/depth3_terminal/depth4_wasteful` | Definition/Theorem | депт-ограничения [3,2,1] |
 | `nontrivial_forces_321` | Theorem | ★ синтез: SU(1)=0, SU(2)/SU(3) нетривиальны, депт-аргумент |
+| `nontrivial_iff_at_least_2` | Theorem |  |
+| `three_is_the_least_nontrivial_other_than_two` | Theorem |  |
+| `four_passes_the_same_two_conditions` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -5119,7 +5438,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, observer, list-algebra, L5, methods
 - **Notes.** 09.12.2026 (аудит foundation, шаг 50, слово автора «Все А - делай»: 261-а): слова приведены к формулам на 10 строках. Что держат формулы: наблюдатель — запись с одним полем, списком чисел; observe приписывает число в голову списка; рост длины (observe_grows, state_monotone) и сохранность прежних чисел (obs_preserves) — свойства этого определения; законы L1 и L5 в формулы не входят — они чтение определения; observe_adds и self_witness — одна формула; число — номер различения, а не наблюдатель; self_witness_permanent — сохранность через один следующий акт; first_obs_nonempty — после первого акта список не пуст, времени в формулах нет. Новое (всё без аксиом): acts_put_the_history_in_front, the_state_is_the_history_newest_first — от начального наблюдателя состояние есть история актов, новейший впереди; the_state_holds_exactly_what_was_observed — в состоянии ровно то, что наблюдалось; an_observer_is_determined_by_its_state, every_observer_is_reached_by_its_own_history, different_histories_give_different_observers — наблюдатели и истории соответствуют взаимно однозначно. Соседи (на копиях определений): a_record_stays_after_any_acts, a_repeated_act_adds_a_record_and_no_distinction (ObserverSynthesis.v), moment_of (TimeFromObservation.v). «Свидетель, возникающий из различения» — чтение; файлы слоя не подключены. Утверждений 14 → 20, все «Closed under the global context».
 
-**Lemmas (6):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
@@ -5129,6 +5448,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `obs_A/obs_B/observers_differ/shared_distinction/private_distinction` | Definition/Lemma | разные наблюдатели, общие/частные различия |
 | `first_obs_nonempty/two_obs_both/cumulative_3` | Lemma | первое наблюдение создаёт время; кумулятивность |
 | `observer_foundation_synthesis` | Theorem | капстоун-синтез наблюдателя |
+| `acts_put_the_history_in_front` | Lemma |  |
+| `the_state_is_the_history_newest_first` | Theorem |  |
+| `the_state_holds_exactly_what_was_observed` | Theorem |  |
+| `an_observer_is_determined_by_its_state` | Lemma |  |
+| `every_observer_is_reached_by_its_own_history` | Theorem |  |
+| `different_histories_give_different_observers` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -5152,7 +5477,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, observer, synthesis, exposition
 - **Notes.** 09.12.2026 (аудит foundation, шаг 42, слово автора «Все А - делай»: 227-а): слова приведены к формулам на 8 строках. Что держат формулы: определения повторяют ObserverFoundation.v с буквой S (состояние — список чисел, sobs приписывает число в начало, shas — принадлежность); observer_grand_synthesis — тринадцать замкнутых вычислений рядом (девятое и десятое — о натуральном ряде, одиннадцатое–тринадцатое — о двух вписанных списках), ни одно не используется для другого; void_unchanged имеет вид x = x; слова void, logic, witness, creation стоят только в именах. Добавлено без аксиом: a_record_stays_after_any_acts (запись остаётся после любого числа актов), the_length_is_the_number_of_acts (длина состояния — число актов), a_repeated_act_adds_a_record_and_no_distinction (повторный акт удлиняет запись и не меняет ответов shas: состояние — список актов, а не множество различённого). Время и L5 в формулы файла не входят: «синтез наблюдателя, времени и L5» — чтение шапки. Имена прежних утверждений не менялись.
 
-**Lemmas (4):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
@@ -5160,6 +5485,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `sobs_adds/sobs_preserves` | Lemma | вспомогательные: добавление и сохранение |
 | `observer_grand_synthesis` | Theorem | 13-конъюнктный гранд-синтез |
 | `void_unchanged/logic_unchanged/witness_indestructible/three_acts_three_moments/observation_is_creation` | Lemma | дополнительные тривиальные факты |
+| `a_record_stays_after_any_acts` | Theorem |  |
+| `the_length_is_the_number_of_acts` | Theorem |  |
+| `a_repeated_act_adds_a_record_and_no_distinction` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -5208,17 +5536,22 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Inductive Ord with OLim:(nat->Ord), nat embedding, omega, ord_add/mul/exp by recursion on b, the omega-tower, epsilon_0 = OLim omega_tower, an ord_lt relation, plus arithmetic identities and concrete computations.
 - **Role.** Foundational ordinal type; replicated (partially) into P4_Eliminates_ATR.v. Self-contained (Lia/FunctionalExtensionality).
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Lia, ZArith, List, FunctionalExtensionality
+- **Imports.** Stdlib: Lia, ZArith, List
 - **E/R/R.** _Elements:_ Ord (OZero/OSucc/OLim); nat_to_ord; omega; epsilon_0. _Roles:_ OLim f = предел процесса f: nat->Ord; ord_lt = порядок. _Rules:_ структурная рекурсия по второму аргументу; ord_add/mul/exp; omega_tower. _P4:_ ординалы = ПРОЦЕССЫ; epsilon_0 = предел башни omega,omega^omega,... -- потенциальный, не завершённый объект.
 - **Classical counterpart.** Constructive ordinal notations (OZero/OSucc/OLim), ordinal +/*/exp by recursion on the second argument, omega, the omega-tower, and epsilon_0 are textbook ordinal arithmetic (Cantor normal form notations); NEW only as the P4 'ordinals = processes, OLim = limit of nat->Ord' reading.
 - **Tags.** foundation, ordinals, epsilon_0, constructive, methods
 
-**Lemmas (6):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
 | `Ord/nat_to_ord/omega/ord_add/ord_mul/ord_exp/omega_tower/epsilon_0/ord_lt` | Inductive/Fixpoint/Definition | тип ординалов и арифметика |
 | `ord_add_zero_r/succ_r/zero_l/mul_zero_r/mul_one_r/exp_zero` | Lemma | арифметические тождества |
+| `ord_eq` | Inductive |  |
+| `ord_eq_refl` | Lemma |  |
+| `ord_eq_sym` | Lemma |  |
+| `ord_eq_trans` | Lemma |  |
+| `ord_eq_of_eq` | Lemma |  |
 | `ord_succ_injective/succ_ne_zero/nat_to_ord_injective` | Lemma | свойства конструкторов и вложения |
 | `nat_to_ord_lt_succ/nat_lt_omega/ord_lt_zero_one` | Lemma | факты порядка; n<omega |
 | `omega_is_limit/epsilon_0_is_limit/ord_zero_ne_omega` | Lemma | omega,epsilon_0 -- предельные |
@@ -5246,7 +5579,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, axiom-of-choice, L5, finite-choice, methods
 - **Notes.** Аудит foundation, шаг 9 (07.12.2026, слово автора «Делай», вопрос 126-а). Цитируемые томом имена и формулы не менялись. (1) Шапка получила абзац «WHAT THE FORMULAS HOLD»: доказан выбор головы из непустых списков; аксиома выбора для множеств, заданных без перечисления, в файле не сформулирована и не выведена; цена выбора по отношению — L4_witness (settheory/ChoicePriceMap.v); один факт стоит под несколькими именами, имена сохранены ради ссылок тома. (2) L5_choice_deterministic: прежнее равенство вещи самой себе заменено на «выбор из непустого списка определён самим списком» (l <> nil -> L5_choose l d = L5_choose l d'). (3) Новое: head_of_nonempty, head_of_nonempty_in, list_choice_any_type — функция выбора для семейства непустых списков над любым типом и с любым типом индексов, без аксиом. (4) Раздел о Банахе—Тарском и Витали переименован в «FINITE LISTS: EVERY DECIDABLE PART HAS A COUNT, COUNTS ADD UP»; добавлены part_and_complement_add_up и no_doubling_of_finite_list (непустой конечный список не делится на две части, каждая длиной с целое); сказано, что измеримость, шар и множество Витали в формулы файла не входят. (5) Заголовок о «лемме Цорна» говорит «наибольшее число списка» и отсылает к finite_zorn_general. (6) Комментарий к P4_eliminates_AC называет формулу и чтение P4 раздельно. Счёт Qed: 17 -> 21; все без аксиом.
 
-**Lemmas (7):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
@@ -5255,8 +5588,15 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `process_choice/process_choice_valid` | Definition/Lemma | постадийный выбор из N-приближения |
 | `list_max/list_max_in/list_max_is_max/finite_zorn` | Fixpoint/Lemma | финитный Цорн = максимум списка |
 | `AC_is_L5/finite_decomposition_preserves_length/decidable_subset_finite` | Lemma | AC=L5; конечные разбиения, разрешимые подмножества |
+| `head_of_nonempty` | Definition |  |
+| `head_of_nonempty_in` | Lemma |  |
+| `list_choice_any_type` | Theorem |  |
+| `part_and_complement_add_up` | Lemma |  |
+| `no_doubling_of_finite_list` | Theorem |  |
 | `choice_singleton/choice_cons` | Lemma | выбор на синглтоне/cons |
 | `P4_eliminates_AC/P4_eliminates_AC_finite` | Theorem | AC как теорема финитной комбинаторики; явная финитная версия |
+| `finite_zorn_general` | Theorem |  |
+| `finite_zorn_nat_from_general` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -5279,7 +5619,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** ATR0 (arithmetical transfinite recursion) is a genuine subsystem of reverse mathematics; here transfinite iteration of a predicate operator along an ordinal NOTATION is a Coq Fixpoint on the inductive Ord. This is NOT ATR0 (which concerns recursion along arbitrary well-orderings / hyperarithmetic sets), only iteration along built-in ordinal notations.
 - **Tags.** foundation, ATR0, transfinite-recursion, reverse-math, over-claim, methods
 
-**Lemmas (7):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
@@ -5290,6 +5630,11 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `CB_is_iterate_pointwise/finite_iterate/iterate_identity` | Lemma | CB=iterate поточечно; финитное развёртывание |
 | `succ_stage_monotone/lim_below_all` | Lemma | монотонность преемника; предел ниже всех |
 | `P4_eliminates_ATR0` | Theorem | капстоун: ATR0 = определение (zero/succ уравнения) |
+| `CB_step_idempotent` | Lemma |  |
+| `CB_step_mono` | Lemma |  |
+| `CB_transfinite_sandwich` | Lemma |  |
+| `CB_transfinite_succ_stage` | Theorem |  |
+| `CB_transfinite_omega` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -5312,15 +5657,18 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** That nat is an inductive type with induction/recursion built in (not the set-theoretic Axiom of Infinity) is standard type theory; strong induction, factorial, partial sums, and finite-list boundedness are elementary. The 'P4 eliminates Infinity' framing is philosophical.
 - **Tags.** foundation, axiom-of-infinity, nat-inductive, type-theory, methods
 
-**Lemmas (6):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
 | `nat_induction_works/each_n_finite` | Lemma | индукция как правило; каждый n конечен |
 | `partial_sum/partial_sum_zero/partial_sum_3` | Fixpoint/Lemma | частичная сумма без бесконечного множества |
 | `converges/const_converges` | Definition/Lemma | сходимость = forall-exists над nat (Prop) |
+| `converges_iff_stabilizes` | Lemma |  |
+| `converges_unique` | Lemma |  |
 | `strong_ind_aux/strong_induction` | Lemma | сильная индукция через вспом. предикат |
 | `factorial/factorial_5/finite_list_bounded` | Fixpoint/Lemma | рекурсия=Fixpoint; конечный список ограничен |
+| `no_finite_stage_exhausts_nat` | Theorem |  |
 | `P4_eliminates_Infinity` | Theorem | капстоун: индукция/факториал/сумма без аксиомы бесконечности |
 
 **Key lemmas (deep):**
@@ -5344,16 +5692,18 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** The claim 'every function nat->nat is a program code, so Pi-1-1 collapses to arithmetic' is FALSE classically (Pi-1-1 / hyperarithmetic hierarchy is a genuine proper hierarchy; not every function is computable). This file uses an abstract Parameter eval_program and only restricts quantification to its range — it does NOT collapse the real hierarchy.
 - **Tags.** foundation, pi-1-1, hyperarithmetic, reverse-math, parameter, over-claim, methods
 
-**Lemmas (7):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
-| `Program/eval_program/P4_forall_functions/P4_exists_function` | Definition/Parameter | функции как коды программ |
+| `Program/eval_program/P4_forall_functions/P4_exists_function` | Definition/Variable | функции как коды программ |
 | `P4_functions_are_nat/pi11_to_arithmetic/sigma11_to_arithmetic` | Lemma | Pi/Sigma-1-1 как forall/exists над nat |
 | `program_exists/function_space_indexed_by_nat` | Lemma | коды существуют; пространство функций индексировано nat |
-| `pi11_negation/pi11_set/pi11_set_is_arithmetic` | Lemma | отрицание (classic); множество Pi-1-1 арифметично |
+| `pi11_negation/pi11_set/pi11_set_is_arithmetic` | Lemma/Definition | отрицание (classic); множество Pi-1-1 арифметично |
 | `compose_programs/compose_is_nat_function/pi11_conjunction/sigma11_disjunction` | Definition/Lemma | композиция; замкнутость по конъюнкции/дизъюнкции |
-| `decidable_lift/pi11_witness/pi11_hierarchy_collapse` | Lemma | подъём разрешимости; свидетель; 'коллапс' иерархии |
+| `decidable_lift/pi11_witness/pi11_hierarchy_collapse` | Lemma/Theorem | подъём разрешимости; свидетель; 'коллапс' иерархии |
+| `no_table_covers_all_functions` | Theorem |  |
+| `codes_reading_is_weaker` | Theorem |  |
 | `const_zero/const_zero_property/P4_eliminates_Pi11` | Definition/Lemma/Theorem | капстоун: Pi-1-1 = forall-nat над range eval_program |
 
 **Key lemmas (deep):**
@@ -5377,7 +5727,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** The 'contradiction' is engineered: a CompletedInfSet (every n holds) plus a bridge forcing all members 'actual at stage 0' plus a stage-0 bound trivially clashes. This is not a deep result about infinity — it is a definitional inconsistency between three chosen predicates. Potential vs actual infinity is a classical philosophical distinction.
 - **Tags.** foundation, completed-infinity, potential-infinity, P4, methods
 
-**Lemmas (6):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
@@ -5387,6 +5737,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `potential_inf_exists/potential_compatible_with_P4` | Lemma | потенциальная ∞ совместима с P4 |
 | `prohibition_stronger/nat_as_completed/nat_would_be_completed/nat_not_completed_under_P4` | Theorem/Definition/Lemma | запрет сильнее переинтерпретации; nat не завершён под P4 |
 | `p4_completed_infinity_synthesis` | Theorem | капстоун-синтез запрета |
+| `potential_process_compatible_with_P4` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -5440,15 +5791,25 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** AC-on-nat is consistent with ZF (and follows from countable choice / is weak); the 'choice graph is a completed infinite set, hence prohibited' argument is an engineered clash with P4CompletedInfinity, not a real inconsistency of AC. Finite L5 choice being constructive is trivial.
 - **Tags.** foundation, axiom-of-choice, completed-infinity, P4, methods
 
-**Lemmas (5):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
 | `AC_on_nat/choice_graph/choice_graph_completed` | Definition/Lemma | AC-на-nat и его граф как завершённое множество |
+| `graph_indices` | Definition |  |
+| `choice_graph_functional` | Lemma |  |
+| `AC_gives_completed_graph` | Definition |  |
 | `ac_implies_completed` | Theorem | AC-на-nat ⟹ завершённый бесконечный объект |
+| `completed_graph_contradicts_P4` | Theorem |  |
+| `ac_completed_graph_contradicts_P4` | Theorem |  |
 | `L5_choose/L5_choose_in/finite_choice/finite_choice_works` | Definition/Lemma | финитный выбор через голову списка работает |
+| `AC_on_nat_as_rule` | Lemma |  |
 | `P4_prohibits_AC/L5_choose_deterministic/L5_choose_is_head` | Theorem/Lemma | P4 запрещает AC, сохраняет финитный детерминир. выбор |
 | `p4_ac_synthesis` | Theorem | капстоун-синтез |
+| `rule_reading` | Definition |  |
+| `choice_as_rule_compatible_with_P4` | Theorem |  |
+| `P4_cuts_completed_keeps_rule` | Theorem |  |
+| `completed_reading_strictly_stronger` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -5471,7 +5832,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** Russell's paradox and its resolution by a cumulative hierarchy / type stratification (irreflexive membership) is the textbook foundations result; the 'P4 prohibits impredicativity because all-sets is a completed totality' framing is philosophical, and the actual proofs are the standard Russell derivation.
 - **Tags.** foundation, russell, impredicativity, hierarchy, P4, methods
 
-**Lemmas (4):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
@@ -5479,6 +5840,10 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `P1_blocks_russell/russell_contradiction_without_P1` | Theorem | P1 блокирует Russell; без P1 -- противоречие |
 | `nat_is_inductive/nat_staged_actual/nat_staged_bounded/nat_eventually_actual` | Lemma/Definition | nat индуктивен, постадийно ограничен и совместим с P4 |
 | `P4_dissolves_russell/p4_impredicative_synthesis` | Theorem | капстоуны: P4 растворяет Russell, индуктивные типы совместимы |
+| `russell_collector_escapes` | Theorem |  |
+| `russell_needs_incomplete_range` | Theorem |  |
+| `staged_russell_collector_exists` | Theorem |  |
+| `russell_requires_completed_totality` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -5570,7 +5935,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `PhysicalProcess/pp_energy/pp_well_formed/zero_field_pp/impulse_pp/inner_pp/const_basis/alt_basis` | Record/Definition | общая запись и хелперы June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. (pp_well_formed Definition was always-true; now by-type form.) |
+| `PhysicalProcess/pp_energy/pp_well_formed/zero_field_pp/impulse_pp/inner_pp/const_basis/alt_basis` | Record/Fixpoint/Definition | общая запись и хелперы June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. (pp_well_formed Definition was always-true; now by-type form.) |
 | `sound_process/sound_ground_zero/sound_well_formed` | Definition/Lemma | звук: волновое ур-ние c^2=1/4 June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. (pp_well_formed Definition was always-true; now by-type form.) |
 | `light_process/light_ground_zero` | Definition/Lemma | свет: реберное ур-ние c^2=1 June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. (pp_well_formed Definition was always-true; now by-type form.) |
 | `qm_process/qm_born_rule` | Definition/Lemma | QM: Born \|A\|^2=1/4 June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. (pp_well_formed Definition was always-true; now by-type form.) |
@@ -5636,8 +6001,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `FieldOnGraph/zero_field/impulse_field/field_energy/zero_field_zero_energy/impulse_has_energy` | Definition/Lemma | E-формула: поле и энергия на графе |
-| `inner_product_N/spectral_coeff/mode_energy/basis_const/basis_alt/const_mode_of_impulse/alt_mode_of_impulse` | Definition/Lemma | R-формула: спектральное разложение (DFT) |
+| `FieldOnGraph/zero_field/impulse_field/field_energy/zero_field_zero_energy/impulse_has_energy` | Definition/Fixpoint/Lemma | E-формула: поле и энергия на графе |
+| `inner_product_N/spectral_coeff/mode_energy/basis_const/basis_alt/const_mode_of_impulse/alt_mode_of_impulse` | Fixpoint/Definition/Lemma | R-формула: спектральное разложение (DFT) |
 | `evolve_single/evolve_chain/oscillation_period4/propagation_causal` | Definition/Lemma | R-формула: эволюция, осцилляция период 4, причинное распространение |
 | `E_from_L1/sound_step/born_probability/born_normalized_example/thermal_energy` | Lemma/Definition | E↔L1; инстансы звук/QM/термал |
 | `physics_err_chain` | Theorem | капстоун: цепь A=exists→E/R/R→физика (на примерах N=4) |
@@ -5825,7 +6190,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `NamedPosit/framework_floor/gauge_floor/gen_floor/sm_floor` | Definition | перечисление постулатов и собранный пол |
+| `NamedPosit/framework_floor/gauge_floor/gen_floor/sm_floor` | Inductive/Definition | перечисление постулатов и собранный пол |
 | `sm_floor_explicit/sm_floor_size/framework_irreducible/gen_reuses_gauge` | Lemma | ★ пол = 5 названных; поколения переиспользуют L4Min |
 | `rides_on_named_floor/named_floor_implies_model/sm_rides_on_named_floor` | Definition/Lemma | новый ярус честности уточняет старый rides_on_model |
 | `sm_structure_just/sm_structure_grounded/sm_structure_posit_count` | Definition/Lemma | дерево обоснования заземлено, счёт листьев = 5 |
@@ -5856,7 +6221,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Verdict/Pred/verdict/all_preds/is_failure/is_success/n_failures/n_success` | Definition | тип вердиктов, карта предсказаний, счётчики |
+| `Verdict/Pred/verdict/all_preds/is_failure/is_success/n_failures/n_success` | Inductive/Definition | тип вердиктов, карта предсказаний, счётчики |
 | `electron_muon_fails/electron_muon_factor_23` | Lemma | ★ e/mu: 1/9 != 1/207, ровно фактор 23 (vm_compute) |
 | `muon_tau_fails/muon_tau_factor` | Lemma | ★ mu/tau: 1/3 != 1/17, фактор 17/3 (~6x) |
 | `neutrino_success_value` | Lemma | ★ нейтрино (5/16)^3 = 125/4096 — успех |
@@ -5879,12 +6244,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Counting from distinctions starts at 1 (one distinction), 0 is the conceptually posterior absence; successor = a new distinction; 1 is the Q unit and generates Q. The numerical order 0<1 and the conceptual order are stated as dual.
 - **Role.** Builds on foundation.Distinction and foundation.AsymmetricDistinction (distinction_of). Philosophical-foundation file (File 6 of 9); supplies the 1-before-0 framing reused in narrative layers.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia List PeanoNat; ToS: foundation.Distinction, foundation.AsymmetricDistinction
+- **Imports.** Stdlib: QArith, Lia, List, PeanoNat; ToS: foundation.Distinction; ToS: foundation.AsymmetricDistinction; ToS: foundation.DistinctionCoDefinition
 - **E/R/R.** _Elements:_ ToS_nat; счёт различений; 1 = первое различение, 0 = отсутствие. _Roles:_ 1 = первый акт (positive\|negative); 0 = отрицание/отсутствие, логически позднее. _Rules:_ one_is_first; zero_is_absence; succ = новое различение; 1 порождает Q. _P4:_ счёт начинается с конечного 1 различения (Element); 0 требует объяснения ОТСУТСТВИЯ — концептуально позже; каждый nat конечен.
 - **Classical counterpart.** Standard arithmetic builds nat from 0 (Peano: 0 first, 1 = S 0) and treats 1 as the multiplicative unit / generator of Q. NEW only as a philosophical reframing ('1 conceptually prior to 0' from distinction); the math content is elementary nat/Q facts.
 - **Tags.** foundation, distinction, nat, philosophy, rational, exposition, qed-drift
 
-**Lemmas (6):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
@@ -5893,7 +6258,14 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `add_distinction_increments/succ_is_new_distinction/positive_nat_is_distinction_count` | Theorem | преемник = новое различение; всякое n>=1 есть счёт |
 | `one_is_unit/zero_is_additive_identity/one_generates_Q/unit_interval_bound` | Theorem | 1 = единица Q, порождает Q; границы [0,1] |
 | `numerical_ordering/tos_ordering/orderings_dual` | Theorem | числовой 0<1 и концептуальный порядок дуальны |
+| `tos_conceptual_ordering` | Definition |  |
+| `number_ordering` | Definition |  |
+| `distinction_order_is_conceptual` | Theorem |  |
+| `number_ordering_is_numerical` | Theorem |  |
+| `conceptual_ordering_reverses_numerical` | Theorem |  |
+| `orderings_dual_pairs` | Theorem |  |
 | `primality_summary` | Theorem | синтез пяти пунктов; primality_theorem_count := 20 |
+| `primality_theorem_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -5949,7 +6321,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, principles, laws, irreflexivity, identity, methods, qed-drift
 - **Notes.** 07.12.2026 (аудит foundation, шаг 14, слово автора «Все А - делай»: 131-а): слова файла приведены к формулам; ни одна формула не изменена, новых теорем нет (том ссылается на 18 из 20 утверждений). Заголовок «P1-P4 as properties of the kernel types (their derivation from L1-L5: the text)»; тезис «P1–P4 ВЫВЕДЕНЫ из L1–L5» и «цепь вывода» оставлены как чтение статьи. Рядом сказано: ни один закон не входит ни в формулу, ни в доказательство утверждений этого файла (проверено: файл собирается и без импорта файлов с законами); каждое утверждение — свойство типа ядра: P1 — нерефлексивность порядка уровней (под тремя именами одна формула), P2 — поле crit_level_valid записи Criterion, P3 — три посылки дают свою конъюнкцию, P4 — свойства выбранного типа процесса. Вывод с законами-посылками стоит в PrinciplesFromLawsDerived.v: P1 выведен из L1 и L5 (P1_from_L1_and_L5) с контрмоделями на каждую посылку (P1_needs_L1, P1_needs_L5); P2, P3, P4 там не выведены. Счётчик principles_theorem_count 22 → 20, в STATUS вписано число. Итоговая заметка — в конце файла; прежние строки на своих номерах (34 изменены на месте). Цена по Print Assumptions: все 20 утверждений закрыты. [15.12.2026, решение автора 307-а: оценка 2 (methods) → 1 (exposition). Основание: формулы — свойства типов ядра (порядок уровней, поле записи критерия, равенство записей, дробь); вывода P1–P4 из законов L1–L5 в них нет, вывод P1 с законами в посылках стоит в PrinciplesFromLawsDerived.v.]
 
-**Lemmas (5):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
@@ -5958,6 +6330,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `P3_reflexivity/P3_symmetry/P3_transitivity/P3_from_L1_L4` | Theorem | P3 = интенсиональное тождество (эквивалентность) June 2026 wave-4 vacuity rollback: P4 conjuncts were VACUOUS (exists q, R n = q); now P4 = finite-ratio BY TYPE (num#den) + discrete domain + DECIDABLE stage-equality (Qeq_dec); honest note: P4 holds by type-construction, constructive content lives in L4_witness. |
 | `P4_from_L5/P4_no_completed_infinity/P4_determinate_stages/P4_finite_at_each_stage/P4_nat_finite` | Theorem | P4 = конечная актуальность каждой стадии June 2026 wave-4 vacuity rollback: P4 conjuncts were VACUOUS (exists q, R n = q); now P4 = finite-ratio BY TYPE (num#den) + discrete domain + DECIDABLE stage-equality (Qeq_dec); honest note: P4 holds by type-construction, constructive content lives in L4_witness. |
 | `four_principles_from_five_laws/derivation_chain` | Theorem | ★ объединение: все четыре P из конкретных L June 2026 wave-4 vacuity rollback: P4 conjuncts were VACUOUS (exists q, R n = q); now P4 = finite-ratio BY TYPE (num#den) + discrete domain + DECIDABLE stage-equality (Qeq_dec); honest note: P4 holds by type-construction, constructive content lives in L4_witness. |
+| `principles_theorem_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -5975,13 +6348,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Three architectural links (F-2,F-3,F-4): E/R/R's own triad passes its well-formedness criterion (self-application, stratified), unlike Russell's self-membership; principles correspond (not derive) to E/R/R; a Distinction is typed by E/R/R at its OWN level, not embedded as a System L.
 - **Role.** Builds on TheoryOfSystems_Core_ERR, foundation.Distinction, foundation.PrinciplesFromLaws, foundation.ERRWellFormedness (ERRSystem, is_well_formed, russell_system). Connecting layer only; the core is untouched (runs Print Assumptions).
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Bool PeanoNat; ToS: TheoryOfSystems_Core_ERR, foundation.Distinction, foundation.PrinciplesFromLaws, foundation.ERRWellFormedness
+- **Imports.** Stdlib: Bool, PeanoNat, Lia; ToS: TheoryOfSystems_Core_ERR; ToS: foundation.Distinction; ToS: foundation.PrinciplesFromLaws; ToS: foundation.ERRWellFormedness
 - **E/R/R.** _Elements:_ err_meta_system (Element/Role/Rule-категории); distinction_meta_system (две стороны, positive/negative, exclusive/exhaustive). _Roles:_ само-ПРИМЕНЕНИЕ (стратифицировано, благое) vs само-ЧЛЕНСТВО (Рассел, ill-formed) — критерий-различитель. _Rules:_ is_well_formed(E/R/R)=true, is_well_formed(russell)=false; принципы <-> E/R/R = соответствие, НЕ вывод. _P4:_ Distinction (генеративный АКТ) первичнее System L (организованный продукт); втиснуть его в System L = ИНВЕРСИЯ уровней (ошибка семейства P4); поэтому типизируем на РОДНОМ уровне.
 - **Classical counterpart.** Mirrors the type-theoretic distinction between self-APPLICATION (stratified, fine) and self-MEMBERSHIP (Russell, ill-formed), and Russell's paradox. NEW only as the explicit E/R/R well-formedness discriminator and the honest refusal to fake a principles=>E/R/R entailment.
 - **Tags.** foundation, err, russell, self-reference, well-formedness, architecture, new-framing
 - **Notes.** 07.12.2026 (аудит foundation, шаг 15, слово автора «133 - б ; делай ; затем коммит и пуш»: 133-б): слова файла приведены к формулам, в конец добавлены раздел «P1 как лемма» и итоговая заметка; формулы семи прежних утверждений не изменены, прежние 152 строки на своих номерах (21 изменена на месте). Что держат прежние формулы: err_self_well_formed и distinction_err_well_formed — вычисленные значения булевой проверки is_well_formed на двух таблицах, записанных рукой; self_application_not_self_membership — два вычисленных значения (таблица из трёх строк проходит проверку, таблица Рассела нет), уровней и стратификации в формуле нет; слова «критерий — в точности различитель» сняты: проверка пропускает взаимную ссылку двух строк (two_cycle_well_formed), различающее свойство — стратификация (ERRStratification.v); principles_err_correspondence — три факта рядом без общей переменной, законы посылками не стоят, «два параллельных следствия законов» названо чтением текста; every_distinction_err_well_formed говорит о данном различении то же, что два его поля. Новое (5 теорем, без аксиом): references_descend lvl S — всякая ссылка таблицы идёт строго вниз по уровню, который lvl даёт категории строки; P1_gives_criterion_conditions — в такой таблице нет ссылки строки на себя и нет ссылки Правила на Правило (доказано запретом самопринадлежности P1; это два условия проверки); err_meta_descends_iff и distinction_meta_descends_iff — для обеих таблиц файла «ссылки идут вниз» равносильно «уровень Элемента под уровнем Роли, уровень Роли под уровнем Правила»; triad_tables_descend_along_some_levels — условие выполнимо в типе Level (L1 << L2 << L3); russell_descends_along_no_levels — у таблицы Рассела ссылки не идут вниз ни при каком назначении уровней. Ядро довода повторяет stratified_well_formed (ERRStratification.v) с уровнями ядра на месте чисел 0, 1, 2; новое — что леммой служит P1 и что порядок категорий получен равносильностью. Это вывод двух свойств таблицы из P1 и посылки о ссылках, не вывод триады из принципов. Знак << в ядре читается двояко («организуемое ниже организующего» и «ближе к основанию»); теоремы говорят только о порядке. Решение текста «различение не вкладывается в System L» (F-4) оставлено как есть. Цена по Print Assumptions: все 12 утверждений закрыты. Число Qed: 7 → 12.
 
-**Lemmas (4):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
@@ -5989,6 +6362,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `err_self_well_formed/self_application_not_self_membership/err_meta_has_all_three` | Theorem | ★ E/R/R само-применима и well-formed, Рассел нет |
 | `principles_err_correspondence` | Theorem | ★ P1 (level) <-> no_self_reference (E/R/R) — соответствие |
 | `distinction_err_well_formed/every_distinction_err_well_formed/distinction_has_all_three` | Theorem | ★ Distinction типизируется E/R/R на своём уровне |
+| `distinction_content` | Definition |  |
+| `references_descend` | Definition |  |
+| `P1_gives_criterion_conditions` | Theorem |  |
+| `err_meta_descends_iff` | Theorem |  |
+| `distinction_meta_descends_iff` | Theorem |  |
+| `triad_tables_descend_along_some_levels` | Theorem |  |
+| `russell_descends_along_no_levels` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -6015,7 +6395,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `stage_diff/proc_dist_N/is_process_cauchy/diagonal_process` | Definition | стадийная дистанция, кумулятивная метрика, Коши, диагональ |
+| `stage_diff/proc_dist_N/is_process_cauchy/diagonal_process` | Definition/Fixpoint | стадийная дистанция, кумулятивная метрика, Коши, диагональ |
 | `stage_diff_nonneg/stage_diff_self/proc_dist_N_self/proc_dist_N_nonneg/proc_dist_mono` | Lemma | свойства метрики: неотриц., self=0, монотонность |
 | `stagewise_cauchy` | Lemma | ★ процесс-Коши => каждая стадия k Коши в Q |
 | `process_completeness` | Theorem | ★★ диагональ приближает каждое стадийное значение |
@@ -6049,7 +6429,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `process_finite_at_stage/const_process_compatible` | Lemma | стадия конечна; константы Коши June 2026 wave-4 vacuity rollback: process_finite_at_stage was exists q, R n = q (vacuous) -> finite ratio num#den BY TYPE. |
 | `pillar1_prohibition/pillar2_potential/pillar3_completeness` | Theorem | ★ три столпа: запрет / потенциальная / полнота June 2026 wave-4 vacuity rollback: process_finite_at_stage was exists q, R n = q (vacuous) -> finite ratio num#den BY TYPE. |
 | `process_equiv/process_equiv_refl/const_equiv` | Definition/Lemma | эквивалентность процессов = равенство действ. чисел June 2026 wave-4 vacuity rollback: process_finite_at_stage was exists q, R n = q (vacuous) -> finite ratio num#den BY TYPE. |
-| `GenProcess/gp_observe/gp_prefix/gp_prefix_length` | Definition/Lemma | nat->A поток без коиндукции; префикс конечен June 2026 wave-4 vacuity rollback: process_finite_at_stage was exists q, R n = q (vacuous) -> finite ratio num#den BY TYPE. |
+| `GenProcess/gp_observe/gp_prefix/gp_prefix_length` | Definition/Fixpoint/Lemma | nat->A поток без коиндукции; префикс конечен June 2026 wave-4 vacuity rollback: process_finite_at_stage was exists q, R n = q (vacuous) -> finite ratio num#den BY TYPE. |
 | `process_p4_grand_synthesis` | Theorem | ★ grand: запрет + потенц. + метрика + полнота + префикс June 2026 wave-4 vacuity rollback: process_finite_at_stage was exists q, R n = q (vacuous) -> finite ratio num#den BY TYPE. |
 
 **Key lemmas (deep):**
@@ -6068,20 +6448,22 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Chain distinction-indivisible -> count=nat -> discrete process domain -> quantization. Packages: atom unsplittable, N^2-1 gauge dimensions integer, minimum nonzero = 1 (mass-gap-as-logical-minimum). Explicitly does NOT derive hbar or Hamiltonian-dependent level values.
 - **Role.** Builds on foundation.Distinction, foundation.IndivisibleDistinction, foundation.LogicalAtom (logical_atom, atom_is_minimum, atom_unsplittable). Summary/synthesis file for the indivisibility-quantization arc. June 2026 vacuity rollback: two VACUOUS exists-conjuncts replaced by real content (gauge-dimension ladder strictly increasing; integer/half-integer parity dichotomy); physical_consequences RENAMED arithmetic_consequences; NEW spacing_underdetermined_by_discreteness — discreteness does NOT fix the step/hbar, the old prose gap is now a theorem (two discrete spectra, steps 1 vs 2).
 - **Counts.** Qed 6 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: Lia QArith; ToS: foundation.Distinction, foundation.IndivisibleDistinction, foundation.LogicalAtom
+- **Imports.** Stdlib: Lia, Arith, ZArith, QArith, Lqa; ToS: foundation.Distinction; ToS: foundation.IndivisibleDistinction; ToS: foundation.LogicalAtom
 - **E/R/R.** _Elements:_ logical_atom; различение (positive/negative); счёт = nat. _Roles:_ неделимость различения = роль, порождающая дискретность счёта. _Rules:_ неделимо -> nat -> дискретный домен -> квантование (логическое, не физическое). _P4:_ минимум ненулевого = 1 различение (Element); даёт ДИСКРЕТНОСТЬ; физическое квантование (hbar, уровни) требует физики — честно не выводится.
 - **Classical counterpart.** No specific classical result — a chain from logical indivisibility to discreteness. The cited consequences (SU(2)=3, SU(3)=8 generators, mass gap, half-integer spin) are standard physics; the file HONESTLY disclaims deriving hbar or specific levels.
 - **Tags.** foundation, quantization, indivisibility, gauge, mass-gap, methods, qed-drift, over-branded-flag
 
-**Lemmas (5):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
 | `logical_quantization` | Theorem | различения неделимы; атом; целые gauge-размерности; минимум 1 |
 | `quantization_chain` | Theorem | ★ цепь: различение -> неделимо -> nat -> домен процесса |
 | `mass_gap_logical` | Theorem | ★ масс-щель как логический минимум (atom_is_minimum) |
+| `arithmetic_consequences` | Theorem |  |
 | `physical_consequences` | Theorem | SU(2)=3, SU(3)=8, спин=sides/2, щель=1 |
 | `indivisibility_grand_synthesis` | Theorem | ★ grand: основание + неделимость + неразбиваемость + целый gauge |
+| `spacing_underdetermined_by_discreteness` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -6105,16 +6487,22 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, quantum-gravity, renormalization, category-error, irreflexivity, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 43, слово автора «Все А - делай»: 234-а): слова приведены к формулам на 29 строках. Что держат формулы: ERRLevel — три конструктора, rank нумерует их 0, 1, 2, below — rank a < rank b; quantizable_on — below под другим именем; gauge_field := LRole, spacetime := LRule, gravity := LRule вписаны (что гравитация стоит на уровне Правила — определение файла); gravity_as_role_illformed — below_irrefl при LRule; category_error_is_irreflexivity после развёртки имеет вид A <-> A; renormalizable delta — 0 <= delta, числа dim_gauge := 0 и dim_gravity := -2 вписаны, gravity_nonrenormalizable — «0 <= -2 неверно». Добавлено определение dim_by_rank (правило из комментария файла: каждый лишний ранг сдвигает размерность на -2; правило вписано) и пять утверждений: the_category_error_statement_holds_for_every_level (то же верно для любого уровня на месте Правила), quantizable_on_the_rule_level_iff_not_a_rule (на уровне Правила «квантуется» всякий уровень, кроме самого Правила, уровень Элемента тоже), source_rank_is_rank (вторая таблица повторяет первую), under_the_shift_rule_renormalizable_iff_quantizable (при правиле сдвига два вписанных числа — его значения, и перенормируемость совпадает с квантуемостью на уровне Правила), the_two_numbers_do_not_fix_the_rule (два числа правило не определяют: с другим правилом через те же числа совпадение пропадает на уровне Элемента). Связь двух половин файла, уровней и размерностей, условна и держится на вписанном правиле. Тезис «квантовать гравитацию как калибровочное поле — категорная ошибка, иррефлексивность P1, что у Рассела и Кантора; верное квантование (P4) — на уровне Правила» назван чтением; поля, квантование, контрчлены, P1 и P4 в формулы файла не входят. Имена прежних утверждений не менялись.
 
-**Lemmas (6):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
-| `ERRLevel/rank/below/quantizable_on/gauge_field/spacetime/gravity/renormalizable/dim_gauge/dim_gravity/source_rank` | Definition | уровни E/R/R, отношение below, квантуемость, размерности |
+| `ERRLevel/rank/below/quantizable_on/gauge_field/spacetime/gravity/renormalizable/dim_gauge/dim_gravity/source_rank` | Inductive/Definition | уровни E/R/R, отношение below, квантуемость, размерности |
 | `h_ER/h_RR/h_ERR/below_irrefl` | Lemma | иерархия Element<Role<Rule; P1-иррефлексивность |
 | `gauge_quantizable/gravity_as_role_illformed` | Lemma | ★ калибровка well-formed; гравитация-как-калибровка нет |
 | `category_error_is_irreflexivity` | Lemma | ★★ кат. ошибка <=> ~(Rule<Rule) (блок Рассела/Кантора) |
 | `gauge_renormalizable/gravity_nonrenormalizable/gravity_source_rank2/gauge_source_rank1` | Lemma | размерная тень: dim 0 vs -2; ранг-2 vs ранг-1 источник |
 | `quantum_gravity_is_rule_quantization` | Theorem | capstone: иерархия + P1 + калибровка/гравитация + размерности |
+| `the_category_error_statement_holds_for_every_level` | Theorem |  |
+| `quantizable_on_the_rule_level_iff_not_a_rule` | Theorem |  |
+| `source_rank_is_rank` | Theorem |  |
+| `dim_by_rank` | Definition |  |
+| `under_the_shift_rule_renormalizable_iff_quantizable` | Theorem |  |
+| `the_two_numbers_do_not_fix_the_rule` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -6202,7 +6590,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** Standard 2x2 eigenvalue theory (rational eigenvalues iff discriminant is a perfect square) and the lattice transfer-matrix spectrum. NEW only as the OBSERVATION that the YM mass-gap wall is the continuum closure, NOT a spectral surd — a classification, not a continuum-limit theorem.
 - **Tags.** foundation, yang-mills, transfer-matrix, discriminant, mass-gap, cascade, synthesis
 
-**Lemmas (7):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
@@ -6211,6 +6599,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `transfer_disc_is_square/transfer_spectrum_element` | Theorem | ★ disc(T(beta)) = квадрат для всех beta => Element-спектр |
 | `transfer_mode_ground/transfer_mode_excited/tm_mass_gap_value` | Lemma | две явные рациональные моды и щель 2-beta/4 |
 | `golden_coupling_disc` | Example | контраст: disc([[0,1],[1,1]])=5 (сурд, role-limit) |
+| `WallLocation` | Inductive |  |
 | `wall_not_spectral` | Lemma | ★ стена щели масс = континуум-замыкание, не спектральный сурд |
 | `real_coupling_spectrum` | Theorem | capstone: квадрат + моды + щель + контраст + локация стены |
 
@@ -6235,11 +6624,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** Minkowski spacetime: simultaneity, the (+,-) interval ds^2 = dt^2 - dx^2, light cone / causal structure. NEW only as a toy 'observer = distinction-sequence' discrete model where simultaneity = shared distinction and the signature emerges from reachability.
 - **Tags.** foundation, relativity, simultaneity, minkowski, toy, exposition, no-status-header
 
-**Lemmas (5):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
 | `ObsSeq/rhas/O1_K1../O2_K3/simultaneous/graph_distance/causally_connected/interval` | Definition | истории наблюдателей, одновременность, причинность, интервал |
+| `O1_K1` | Definition |  |
+| `O1_K2` | Definition |  |
+| `O1_K3` | Definition |  |
+| `O2_K1` | Definition |  |
+| `O2_K2` | Definition |  |
 | `different_K1/different_K2/different_K3` | Lemma | истории наблюдателей различны |
 | `K1_not_simultaneous/K2_simultaneous/cross_simultaneous` | Lemma | ★ одновременность = общее различение |
 | `causal_32/not_causal_13/lightlike_22` | Lemma | причинная связь dx<=dt |
@@ -6266,15 +6660,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** Block-spin / real-space renormalization-group decimation and its fixed-point flow (trivial/critical fixed points, sub/super-critical basins) is standard statistical physics. NEW only as a genuinely multi-step Q model (t'=t^2) contrasting the repo's faked 1/N rescaling (ExactRGProcess), with the Element/role-limit boundary at t=1.
 - **Tags.** foundation, renormalization, block-spin, cascade, fixed-point, honesty-fix, new-framing
 
-**Lemmas (6):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `rg_step/rg_iterate` | Definition | карта децимации t^2 и итерация t^(2^n) |
+| `rg_step/rg_iterate` | Definition/Fixpoint | карта децимации t^2 и итерация t^(2^n) |
 | `rg_iterate_S/rg_fixed_0/rg_fixed_1` | Lemma | ★ многошаг t_{n+1}=t_n^2; неподвижные 0,1 |
 | `rg_iterate_in_unit/rg_sub_decreasing` | Lemma/Theorem | ★ докритический поток сжимается в [0,1] (Element) |
 | `rg_iterate_ge_1/rg_super_increasing` | Lemma/Theorem | ★ надкритический поток убегает >=1 (role-limit) |
 | `rg_subcritical_decays/rg_supercritical_grows/rg_h1_disjoint` | Example/Lemma | 1/2->1/256; 2->256; две стороны границы дизъюнктны |
+| `RGSide` | Inductive |  |
 | `rg_cascade_real` | Theorem | capstone: многошаг + неподв. + сжатие + убегание |
 
 **Key lemmas (deep):**
@@ -6367,7 +6762,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `RoleLimitKind/Decidability/decidability/all_kinds/dec_eqb/count_decidability` | Definition | таксономия пяти механизмов и ось разрешимости |
+| `RoleLimitKind/Decidability/decidability/all_kinds/dec_eqb/count_decidability` | Inductive/Definition | таксономия пяти механизмов и ось разрешимости |
 | `algebraic_pole` | Theorem | ★★ алгебр. полюс: РЕШАТЕЛЬ существует (decide_alg_element, Sumbool) |
 | `diagonal_pole` | Theorem | ★★ диагональ. полюс: универсального решателя НЕТ (Лоувер) |
 | `transcendental_middle` | Theorem | ★ конструктивная середина: e-процесс — role-limit |
@@ -6399,7 +6794,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `SakharovCondition/ERRLevel/sakharov_err/eta_triad` | Definition | три условия, три уровня, отображение, триадное произведение |
+| `SakharovCondition/ERRLevel/sakharov_err/eta_triad` | Inductive/Definition | три условия, три уровня, отображение, триадное произведение |
 | `sakharov_err_injective/sakharov_err_surjective` | Lemma | ★ биекция условия <-> уровни E/R/R |
 | `eta_zero_if_no_cp/eta_zero_if_no_bviol/eta_zero_if_no_noneq` | Lemma | ★ необходимость: убери грань => eta=0 (ящик схлопывается) |
 | `eta_pos_needs_cp/_bviol/_noneq/eta_pos_needs_all` | Lemma | положительный eta => все три грани >0 |
@@ -6431,7 +6826,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `ScaleFlow/flow_nondecreasing/flow_nonincreasing/FlowSide` | Definition | монотонный scale-поток и две стороны замыкания |
+| `ScaleFlow/flow_nondecreasing/flow_nonincreasing/FlowSide` | Definition/Inductive | монотонный scale-поток и две стороны замыкания |
 | `flow_h1_disjoint` | Lemma | ConvergentElement <> RunawayRoleLimit (стороны дизъюнктны) |
 | `cascade_enstrophy_is_flow` | Lemma | ★ NS-энстрофия = неубывающий scale-поток |
 | `rg_subcritical_is_flow` | Lemma | ★ РГ докритич. = невозрастающий (Element) |
@@ -6463,7 +6858,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `shell_scale/shell_sum/shell_sum_S` | Definition/Lemma | дядическая лестница 2^n + сумма по оболочкам |
+| `shell_scale/shell_sum/shell_sum_S` | Definition/Fixpoint/Lemma | дядическая лестница 2^n + сумма по оболочкам |
 | `shell_sum_congr` | Lemma | экстенсиональность суммы (реюз для инстансов) |
 | `shell_telescope` | Lemma | телескопирующее тождество = генератор всех законов сохранения |
 | `shell_energy/total_energy` | Definition | энергия оболочки a_n^2 и суммарная |
@@ -6641,7 +7036,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `obs_lo/obs_hi/in_window/only_su2_selected` | Definition/Lemma | опора-3: только SU(2) попадает в окно (единственность отбора) |
 | `derived_modulo_bridge` | Theorem | опора-4: при r=3/10 sin^2=3/13 вынуждено |
 | `bridge_from_structural_integers` | Lemma | мост 3/10 = dim SU(2)/метрика (r_weinberg) |
-| `Pillar/sin2_pillars/neutrino_pillars/pillar_gap` | Definition/Lemma | счёт опор: 4 vs 0 |
+| `Pillar/sin2_pillars/neutrino_pillars/pillar_gap` | Inductive/Definition/Lemma | счёт опор: 4 vs 0 |
 | `sin2thetaW_derived_modulo_one_choice` | Theorem | капстоун аудита |
 
 **Key lemmas (deep):**
@@ -6774,7 +7169,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `p_surd2/surd2_at_1/surd2_at_m1` | Definition/Example | golden x^2-x-1: нет рацион. корня (surd) |
 | `p_rad3/rad3_at_1/rad3_at_2` | Definition/Example | x^3-2: нет рацион. корня (radical, cbrt2) |
 | `p_quintic/quintic_at_1/quintic_at_m1` | Definition/Example | x^5-x-1: нет рацион. корня (radical-inexpressible) |
-| `RoleLimitDepth/radical_expressible` | Definition | три страта + предикат radical-выразимости |
+| `RoleLimitDepth/radical_expressible` | Inductive/Definition | три страта + предикат radical-выразимости |
 | `deg5_not_radical/deg2_is_radical/depths_distinct` | Lemma | deg5 не radical, deg2 radical, страты различны |
 | `spectral_solvability_stratification` | Theorem | капстоун: стратификация по разрешимости |
 
@@ -6803,7 +7198,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `fact/qpow/exp_term/exp_partial` | Definition | факториал, степень, k-й член, частичная сумма |
+| `fact/qpow/exp_term/exp_partial` | Fixpoint/Definition | факториал, степень, k-й член, частичная сумма |
 | `one_over_fact_pos/qpow_pos/exp_term_pos` | Lemma | положительность членов |
 | `exp_partial_increasing` | Lemma | частичные суммы строго возрастают (x>0) |
 | `exp_partial_never_stabilizes` | Lemma | процесс никогда не стабилизируется (сигнатура role-limit) |
@@ -6955,15 +7350,17 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** Ehrenfest (1917) orbital stability and Tangherlini (1963) hydrogen bound states: stable orbits / bound states exist iff D_spatial <= 3; SU(2)/SO(3) needs D >= 3. Standard dimensional-stability arguments. NEW only as the ToS chain D=4 => n_metric=10 => kappa=1/10 => sin^2=3/13.
 - **Tags.** foundation, dimension, D=4, sin2, 3/13, over-branded, methods
 
-**Lemmas (8):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
 | `stable_orbits/D1..D5_stable/unstable` | Definition/Theorem | стабильные орбиты <=> D<=3 (Эренфест) |
+| `D4_unstable` | Theorem |  |
+| `D5_unstable` | Theorem |  |
 | `force_exponent/force_exp_at_3/at_4` | Definition/Lemma | показатель силы D-1 |
 | `hydrogen_bound_states/hydrogen_D3/D4_fails` | Definition/Theorem | связанные состояния <=> D<=3 (Tangherlini) |
 | `min_dim_for_SU2/SU2_needs_at_least_3` | Definition/Theorem | SU(2)/SO(3) => D>=3 |
-| `D_spatial_unique/D_spacetime_derived/D_is_4` | Theorem | D_spatial=3 уникально => D=4 |
+| `D_spatial_unique/D_spacetime_derived/D_is_4` | Theorem/Definition | D_spatial=3 уникально => D=4 |
 | `n_metric_derived/n_metric_is_10/kappa_from_dimension/kappa_is_one_tenth` | Definition/Theorem | n_metric=10, kappa=1/10 |
 | `su2_generators/r_from_dimension/r_is_3_over_10/sin2_from_dimension/sin2_is_3_over_13` | Definition/Theorem | r=3/10, sin^2=3/13 |
 | `dimension_chain_complete` | Theorem | капстоун: вся цепь D=4 -> sin^2 |
@@ -6990,17 +7387,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, status-machine, L5, argmax, regulus, methods
 - **Notes.** 09.12.2026 (аудит foundation, шаг 45, слово автора «Все А - делай»: 241-а): слова приведены к формулам на 15 строках. Что держат формулы: compare_entities — больший вес, при равных весах меньший номер создания; find_primary сворачивает им список допущенных сущностей (что он возвращает, доказано в StructuralPath.v: find_primary_spec, find_primary_none, find_primary_exists); assign_status читает ворота сущности, затем номер и вес выбранной. Теорема uniqueness своих посылок о списке и о find_primary не использует: она говорит «сущность с другим номером не PrimaryMax». stability и zero_gate_implies_invalid имеют одну посылку — непройденные ворота; в венце конъюнкт с пометкой Uniqueness был теоремой stability. Вес при непройденных воротах — zero_gate_law в ERRProcess.v. Добавлены шесть утверждений без аксиом: assign_status_gives_four_statuses_of_five (статус HistoricalMax не даёт ни одна ветвь), an_admitted_entity_of_equal_weight_and_another_id_is_secondary, distinct_ids_make_the_id_decide_the_entity, with_distinct_ids_the_primary_status_singles_out_one_entity (в списке с различными номерами допущенная сущность есть PrimaryMax тогда и только тогда, когда она и есть выбранная), with_equal_ids_two_entities_are_primary (при равных номерах PrimaryMax получают две сущности), the_status_of_an_entity_depends_on_the_other_entities. Чтение: вес и номер создания суть L5-разрешение; L5 в формулы файла не входит; соответствие с файлом Python в формулы не входит. Утверждений 17 (было 11), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были.
 
-**Lemmas (7):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
-| `compare_entities/find_primary/assign_status` | Definition | L5-сравнение; поиск примари; назначение статуса |
+| `compare_entities/find_primary/assign_status` | Definition/Fixpoint | L5-сравнение; поиск примари; назначение статуса |
 | `entity_A/B/C/test_entities/weight_A/B/C` | Definition/Lemma | пример: веса 45,28,0(invalid) |
 | `primary_is_A/A_is_primary/B_is_candidate/C_is_invalid` | Lemma | A побеждает; статусы назначены |
 | `uniqueness` | Theorem | инвариант 1: не более одного PrimaryMax |
 | `stability` | Theorem | инвариант 2: Invalid не может быть PrimaryMax |
 | `zero_gate_implies_invalid` | Theorem | инвариант 3: gate=0 => Invalid |
 | `status_from_err_synthesis` | Theorem | капстоун: пример + инварианты |
+| `assign_status_gives_four_statuses_of_five` | Theorem |  |
+| `an_admitted_entity_of_equal_weight_and_another_id_is_secondary` | Theorem |  |
+| `distinct_ids_make_the_id_decide_the_entity` | Lemma |  |
+| `with_distinct_ids_the_primary_status_singles_out_one_entity` | Theorem |  |
+| `with_equal_ids_two_entities_are_primary` | Theorem |  |
+| `the_status_of_an_entity_depends_on_the_other_entities` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -7056,17 +7459,22 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, teleportation, quantum-info, carrier-swap, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 44, слово автора «Все А - делай»: 237-а): слова приведены к формулам на 21 строке. Что держат формулы: qstate := Q * Q, qst_eq — равенство == по обеим компонентам; pI, pX, pZ, pXZ, pZX — отображения пары (тождественное, перестановка, знак второй компоненты, две композиции); bob_pre o вписано определением как одно из pI, pX, pZ, pXZ, bob_correct o — как обратное; teleportation_recovers — обратное отменяет прямое при любом состоянии и любом из четырёх индексов. Located — пара «номер, состояние»; teleport ставит номер B по определению. correction_needs_bits — одна неверная пара индексов на одном состоянии (1, 0). Состояния Белла, измерения, Алисы и запутанности в формулах файла нет. Добавлено пять утверждений: the_correction_is_a_two_sided_inverse (два отображения взаимно обратны при каждом индексе); a_wrong_correction_does_not_recover_the_state_one_two (на состоянии (1, 2) не восстанавливает ни одна из двенадцати неверных пар); a_wrong_correction_recovers_a_state_on_the_axis (на (1, 0) неверная пара o10, o00 состояние восстанавливает: «биты существенны» зависит от состояния); the_result_does_not_depend_on_the_outcome (результат teleport от индекса не зависит); the_same_input_goes_to_two_carriers (один вход отправляется на два разных носителя, оба результата несут его состояние: что вход расходуется, в формулах файла нет; продолжение — TeleportationResourceNoClone.v). Тезис «телепортация — смена носителя, переход системы в систему; состояние — наблюдаемый класс (P3), носитель — Элемент, Роль переназначается; перенос, а не копия» назван чтением; Элементы, Роли, P3, запутанность и классический канал в формулы файла не входят. Имена прежних утверждений не менялись; TeleportationResourceNoClone.v собирается.
 
-**Lemmas (7):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
 | `qstate/qst_eq/qst_eq_refl` | Definition/Lemma | кубит-состояние; равенство по наблюдаемым (P3) |
 | `pI/pX/pZ/pXZ/pZX` | Definition | четыре Паули как целочисленные матрицы |
-| `Outcome/bob_pre/bob_correct` | Definition | 2 бита; пред-состояние Боба; коррекция |
+| `Outcome/bob_pre/bob_correct` | Inductive/Definition | 2 бита; пред-состояние Боба; коррекция |
 | `teleportation_recovers` | Theorem | полная identity: коррекция восстанавливает \|psi> для всех входов/исходов |
 | `Located/teleport/teleport_preserves_state/sets_carrier/swaps_element` | Record/Definition/Lemma | носитель; сохранение состояния; смена Элемента |
 | `correction_needs_bits` | Lemma | неверная коррекция НЕ восстанавливает (биты существенны, нет FTL) |
 | `teleport_example/teleportation_is_carrier_swap` | Example/Theorem | конкретный перенос + капстоун |
+| `the_correction_is_a_two_sided_inverse` | Theorem |  |
+| `a_wrong_correction_does_not_recover_the_state_one_two` | Theorem |  |
+| `a_wrong_correction_recovers_a_state_on_the_axis` | Theorem |  |
+| `the_result_does_not_depend_on_the_outcome` | Theorem |  |
+| `the_same_input_goes_to_two_carriers` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -7125,10 +7533,10 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `binom/binom_gt` | Definition/Lemma | биномиальная кратность; ноль выше диагонали |
+| `binom/binom_gt` | Fixpoint/Lemma | биномиальная кратность; ноль выше диагонали |
 | `profile_0..profile_4` | Lemma | 4-битный профиль 1,4,6,4,1 |
 | `equilibrium_is_peak/peak_strict/total_configs/typicality_peak_beats_tail` | Lemma | равновесие = пик; пик строго доминирует; сумма 16; типичность |
-| `Claim/Status/claim_status/all_claims/is_derived` | Definition | классификация утверждений derived/posited |
+| `Claim/Status/claim_status/all_claims/is_derived` | Inductive/Definition | классификация утверждений derived/posited |
 | `n_derived/the_one_posit/structure_all_derived` | Lemma | 3 из 4 выведены; единственный посит = низкоэнтропийное прошлое |
 | `thermo_arrow_audit` | Theorem | капстоун аудита |
 
@@ -7154,7 +7562,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, theta, L2L3, sin2, 3/13, new-framing
 - **Notes.** 08.12.2026 (аудит foundation, шаг 36, слово автора «Все А - делай»: 199-а, 200-а): слова приведены к формулам на 23 строках. Что держат формулы: файл не импортирует ни одного файла проекта, законы L2 и L3 не входят ни в одну формулу; в шапке они стоят как чтение одной посылки — «возврат точен», -(θ²) = -1. Доказано: θ > 0 и θ² = 1 дают θ = 1 (theta_is_one, L2_L3_force_theta_one); L2_L3_force_theta_one — имя, у формулы две посылки (точный возврат и θ > 0), то есть прежний постулат θ = 1 стоит теперь посылкой θ² = 1 вместе с θ > 0. i_squared_is_neg_identity — арифметика одной выписанной матрицы; theta_less_than_one_gap и theta_greater_than_one_overlap — неравенства о квадрате числа. sin2_is_deductive — имя: четыре независимых конъюнкта (теорема о θ и три числовых тождества 1/10, 3/10, 0,3/1,3 = 3/13); κ, D, r и угол в файле не определены; статус числа 3/13 («выведено по модулю одной идентификации», мост r = 3/10) — SinThetaWDerivationStatus.v. Слова «violates L3 / L2» в шапке заменены по канону автора (закон логики нарушить нельзя): «excluded by L3 / L2: not a distinction». Новый раздел (два утверждения, без аксиом): scaled_square_is_neg_identity_iff (при θ > 0 квадрат матрицы θ·i равен -I тогда и только тогда, когда θ = 1; леммы scaled_sq_00 и scaled_sq_11 впервые входят в доказательство) и positive_orientation_is_needed (посылку θ > 0 опустить нельзя: θ = -1 даёт такой же точный возврат). В конце файла — итоговая заметка. Счёт: 15 Qed (было 13), все без аксиом.
 
-**Lemmas (8):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
@@ -7166,6 +7574,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `L2_L3_force_theta_one` | Theorem | одношагово: L2+L3 => theta=1 (реюзится как опора 1) |
 | `theta_less_than_one_gap/theta_greater_than_one_overlap` | Lemma | theta<1 зазор (L3); theta>1 перекрытие (L2) |
 | `sin2_is_deductive` | Theorem | капстоун: вся цепь L2+L3 -> sin^2=3/13 дедуктивна |
+| `scaled_square_is_neg_identity_iff` | Theorem |  |
+| `positive_orientation_is_needed` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -7251,17 +7661,18 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** End-to-end consistency between SHOThreeFormulas/QubitThreeFormulas/NumericalPredictions and the pre-existing library: ho_energy = sho_level at omega=1, sin2_weinberg = weinberg_prediction = 3/13, qubit components, RG chain 3/8 > 12/37 > 3/13, acoustic modes as SHOs, photon = edge field at c^2=1.
 - **Role.** Glue/consistency layer. Imports many ToS physics + foundation modules. Reused as the 'pull up / push down' traceability spine between pure-Q and QVec forms.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs ZArith List PeanoNat Lia Lqa; ToS: foundation.SHOThreeFormulas/QubitThreeFormulas/NumericalPredictions/WeinbergAngleDerivation/AcousticChainThreeFormulas/PhotonThreeFormulas; ToS: physics.HarmonicOscillator/QState/Qubit; ToS: LinearAlgebra, process.ProcessRGWeinberg, light.EdgeField
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa; ToS: foundation.SHOThreeFormulas; ToS: foundation.QubitThreeFormulas; ToS: foundation.NumericalPredictions; ToS: foundation.WeinbergAngleDerivation; ToS: physics.HarmonicOscillator; ToS: LinearAlgebra; ToS: physics.QState; ToS: physics.Qubit; ToS: process.ProcessRGWeinberg; ToS: foundation.AcousticChainThreeFormulas; ToS: foundation.PhotonThreeFormulas; ToS: light.EdgeField
 - **E/R/R.** _Elements:_ пары значений из двух представлений (ho_energy/sho_level, qubit-компоненты, sin2). _Roles:_ мост = роль согласования; каждое представление = роль одной системы. _Rules:_ ho_energy_is_sho_level_at_one; sin2_weinberg_is_our_prediction; weinberg_rg_chain; chain_mode_is_sho; edge_oscillator_is_sho_evolve. _P4:_ оба представления конечны над Q; мост = конечная проверка согласованности (Element); цепочка A->законы->E/R/R->числа->библиотека->эксперимент прослеживается.
 - **Classical counterpart.** Consistency/bridge file: re-proves agreement between the pure-Q three-formula files and the heavier QVec/QState library (HarmonicOscillator, Qubit, Weinberg, RG, acoustics, light). No new physics; pure traceability.
 - **Tags.** foundation, bridge, three-formula, consistency, exposition
 
-**Lemmas (7):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
 | `ho_energy_is_sho_level_at_one/ho_ground_is_sho_ground_at_one/ho_level_spacing_from_three_formulas/ho_E1_is_three_E0/ho_E2_is_five_E0/ho_E3_is_seven_E0/ho_zero_point_half_of_gap` | Theorem | мост 1: SHO <-> HarmonicOscillator |
 | `sin2_weinberg_is_our_prediction/sin2_weinberg_lower_from_three_formulas/_upper/cos2_weinberg_complements_prediction/cos2_is_10_13_from_three_formulas` | Theorem | мост 2: Weinberg 3/13 |
+| `sin2_weinberg_upper_from_three_formulas` | Theorem |  |
 | `qubit_ground_bridge_comp0/_comp1/qubit_excited_bridge_comp0/_comp1/pauli_z_eigenval_matches_ground/_excited/born_bridge_ground/_never_excited` | Theorem | мост 3: Qubit (QVec) <-> Q*Q |
 | `gut_above_prediction/rg_step1_above_prediction/rg_running_toward_prediction/weinberg_rg_chain` | Theorem | мост 4: RG-бег 3/8->12/37->3/13 |
 | `oscillation_matches_sho_k2/waveprop_matches_chain/spectrum_matches/chain_mode_is_sho` | Theorem | мост 5: акустика |
@@ -7293,7 +7704,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `ForeignHyp/DescentVerdict/TierThree/descent` | Definition | типы вердиктов и карта descent |
+| `ForeignHyp/DescentVerdict/TierThree/descent` | Inductive/Definition | типы вердиктов и карта descent |
 | `kappa_converges/eta_existence_converges/su5_foreign/eta_value_open` | Lemma | четыре вердикта |
 | `not_universal/convergence_partial` | Lemma | ★ сходимость НЕ универсальна (есть чужеродный атом) |
 | `dof_route_saves_sin2w/eta_existence_rides_on_generations` | Lemma | ★ каждое подтверждённое число имеет сходящийся маршрут |
@@ -7322,15 +7733,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, time, arrow, process, methods
 - **Notes.** 09.12.2026 (аудит foundation, шаг 42, слово автора «Все А - делай»: 229-а): слова приведены к формулам на 10 строках. Что держат формулы: определения повторяют ObserverFoundation.v с буквой T; moment := nat и before_time := 0 — определения; no_before_first, moments_ordered, no_highest_level — факты о натуральном ряде, наблюдателя в них нет; before_time_state и outside_time_empty — одно утверждение под двумя именами; state_at_0 … state_at_3 — вписанные списки. Добавлено без аксиом: определение moment_of (момент наблюдателя — длина его состояния); the_moment_is_the_number_of_acts (до первого акта момент равен before_time, каждый акт сдвигает его на единицу, после списка актов он равен длине списка), before_time_iff_nothing_observed (момент равен before_time ровно тогда, когда ничего не наблюдалось), the_written_states_are_the_states_of_three_acts (связка: вписанные списки суть состояния после нуля, одного, двух и трёх актов). Что время не предшествует наблюдению — чтение: moment определён как nat раньше любого наблюдателя; moment_of читает момент с состояния. Имена прежних утверждений не менялись.
 
-**Lemmas (5):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
-| `TObsState/thas/TObs/tinitial/tobserve/moment/before_time/first_obs` | Definition | наблюдатель и моменты |
+| `TObsState/thas/TObs/tinitial/tobserve/moment/before_time/first_obs` | Definition/Record | наблюдатель и моменты |
 | `before_time_state/first_moment_nonempty/no_before_first/moments_ordered` | Lemma | до первого акта — нет времени |
+| `state_at_0` | Definition |  |
+| `state_at_1` | Definition |  |
+| `state_at_2` | Definition |  |
+| `state_at_3` | Definition |  |
 | `growth_01/growth_12/growth_23/preserved_1_in_2/preserved_1_in_3` | Lemma | стрела: длина растёт, прошлое сохраняется |
 | `outside_time_empty/no_highest_level` | Lemma | вне времени пусто; нет высшего уровня |
 | `time_from_observation_synthesis` | Theorem | синтез |
+| `moment_of` | Definition |  |
+| `the_moment_is_the_number_of_acts` | Theorem |  |
+| `before_time_iff_nothing_observed` | Theorem |  |
+| `the_written_states_are_the_states_of_three_acts` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -7386,7 +7805,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, level, burali-forti, set-theory, new-framing
 - **Notes.** 08.12.2026 (аудит foundation, шаг 29, слово автора «Все А - делай»: 168): слова о парадоксе Бурали-Форти приведены к формулам — «dissolves structurally» и «(Burali-Forti, dissolved)» заменены на «impossible by construction (an analogue of Burali-Forti)»: у каждого уровня есть следующий, уровня всех уровней нет; совокупность всех ординалов в файле не строится. Теорема criterion_label_is_free, предложенная в варианте А, НЕ добавлена: при внесении найдено, что её содержание уже стоит в PrinciplesFromLawsDerived.v (level_label_is_free, более общая); вместо неё в итоговой заметке ссылка на существующую теорему. Итоговая заметка в конце файла: индукция по уровням — сильная индукция натуральных чисел (уровни — натуральный ряд под другим именем: LevelNatIso.v, LevelAscent.v); criterion_label_never_own_level читает поле crit_level_valid и иррефлексивность, а метка — свободное поле; russell_blocked_every_level — диагональ, верная на любом типе, а сама иерархия исключает уровень ниже самого себя (P1_no_self_membership); level_foundation_form наименьшего элемента не выдаёт. Счёт: в базе стояло 6, в файле 9 утверждений (как было до шага); все без аксиом. Прежние строки, имена и формулы на месте. 08.12.2026 (аудит foundation, шаг 30, слово автора «Все А - делай»: 173-а и 176-а): теорема criterion_label_is_free в файл не добавляется (173-а); в итоговой заметке указатель переведён на новую теорему level_label_is_free_of_content в PrinciplesFromLawsDerived.v — она говорит обо всём содержании критерия, области и предикате (прежний указатель level_label_is_free говорит только об области). Утверждений 9, все без аксиом.
 
-**Lemmas (5):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
@@ -7395,6 +7814,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `level_lt_succ/succ_not_le` | Lemma | L < LS L; преемник не ниже/равен |
 | `level_no_top` | Theorem | ★ для любого кандидата-верха есть убегающий уровень |
 | `no_universal_level` | Theorem | ★ нет универсального уровня (Burali-Forti растворён) |
+| `criterion_label_never_own_level` | Theorem |  |
+| `russell_blocked_every_level` | Theorem |  |
+| `level_foundation_form` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -7452,7 +7874,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Quat/qmul/qconj/qneg/qnorm/qpure` | Definition | кватернионы и операции |
+| `Quat/qmul/qconj/qneg/qnorm/qpure` | Record/Definition | кватернионы и операции |
 | `qnorm_mult/qconj_norm` | Lemma | ★ мультипликативность нормы = четыре квадрата |
 | `rotate/rotate_pure/rotate_norm/rotate_unit_isometry/double_cover` | Definition/Lemma/Corollary | ★ присоединённое: вращение R^3, изометрия, 2:1 покрытие |
 | `M_trace/M_det/M_disc/M_det_is_norm/M_disc_eq` | Definition/Lemma | фундаментальная матрица 2x2 (det=норма) |
@@ -7523,7 +7945,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `lawvere_diagonal` | Corollary | ★ no-go: fixed-point-free g блокирует сюръекцию |
 | `negb_fixed_point_free` | Lemma | negb без неподвижной точки |
 | `cantor/no_universal_decider/russell` | Corollary | ★ Cantor=halting=Russell идентичными доказательствами (B=bool,g=negb) |
-| `DiagonalParadox/endomap_is_negb/three_share_negb/godel_uses_negation` | Definition/Lemma | четыре парадокса; три делят negb, Goedel = логич. отрицание (цитата) |
+| `DiagonalParadox/endomap_is_negb/three_share_negb/godel_uses_negation` | Inductive/Definition/Lemma | четыре парадокса; три делят negb, Goedel = логич. отрицание (цитата) |
 | `universal_diagonal` | Theorem | капстоун: универсальная диагональ объединяет парадоксы |
 
 **Key lemmas (deep):**
@@ -7553,9 +7975,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 |---|---|---|
 | `ScaleFlow/nondecreasing/nonincreasing/bounded_above/unbounded_above/flow_element_up/flow_role_limit_up` | Definition | потоки и режимы Element/role-limit |
 | `element_excludes_role_limit` | Theorem | ★ дихотомия (reused): не оба Element и role-limit |
-| `Direction/direction_sign/directions_distinct` | Definition/Lemma | ★ две направленности = два знака монотонности |
-| `step/step_iter/generation_up_escapes/convergence_down_to_floor/boundary_fixed` | Definition/Lemma | ★ конкретика u=u^2 (256, 1/256, фикс 1) |
-| `Direction5/Verdict/direction_verdict/h2_element_only/h1_both_sides` | Definition/Lemma | регистр пяти направлений и вердикты |
+| `Direction/direction_sign/directions_distinct` | Inductive/Definition/Lemma | ★ две направленности = два знака монотонности |
+| `step/step_iter/generation_up_escapes/convergence_down_to_floor/boundary_fixed` | Definition/Fixpoint/Lemma | ★ конкретика u=u^2 (256, 1/256, фикс 1) |
+| `Direction5/Verdict/direction_verdict/h2_element_only/h1_both_sides` | Inductive/Definition/Lemma | регистр пяти направлений и вердикты |
 | `universal_inter_level_calculus` | Theorem | капстоун |
 
 **Key lemmas (deep):**
@@ -7583,7 +8005,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Qpow/fact_Q/fact_prod/bessel_term/bessel_partial/transfer_eig` | Definition | реплика собственного значения переноса (Бессель) |
+| `Qpow/fact_Q/fact_prod/bessel_term/bessel_partial/transfer_eig` | Fixpoint/Definition | реплика собственного значения переноса (Бессель) |
 | `E_vac_transfer/E_vac_b1_M0/E_vac_positive_b1/E_vac_b2_M0/E_vac_monotone` | Definition/Lemma/Theorem | ★ E_vac=1-lambda0; 1/8, 1/2; положительна, растёт |
 | `lambda_from_transfer/lambda_b1_M0/lambda_positive/lambda_b2_M0` | Definition/Lemma/Theorem | Lambda = E_vac*(1/100) (1/800, 1/200) |
 | `vacuum_from_transfer_synthesis` | Theorem | синтез |
@@ -7672,7 +8094,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, regge, einstein, variational, new-framing
 - **Notes.** 09.12.2026 (аудит foundation, шаг 52, слово автора «Все А - делай»: 272-а): слова приведены к формулам на 9 строках; русский разбор шапки не менялся. Что держат формулы: action — модельное квадратичное действие над Q (шапка: не вывод полного действия из геометрии); field_equation — невязка равна нулю тогда и только тогда, когда delta = kappa*m; vacuum_flat проверяет одну точку; einstein_is_minimum (через action_above_min) — delta = kappa*m есть глобальный минимум. Кривизна, материя и закон L4 в формулы не входят — чтение; ProcessReggeVariation назван, не импортирован. Добавлено шесть утверждений без аксиом: the_minimum_is_attained_only_at_the_solution (минимум достигается только при delta = kappa*m); a_configuration_minimizes_the_action_iff_it_is_stationary (минимизировать действие и быть стационарной — одно и то же); in_vacuum_stationary_iff_flat (при m = 0 стационарность равносильна delta = 0); the_minimal_value_of_the_action (значение минимума: -(kappa*m)^2); the_action_reads_kappa_and_m_only_through_their_product (действие читает kappa и m только через произведение: «уравнение» вписано слагаемым связи); вспомогательная q_sq_zero. Вывод действия из геометрии — горизонт. Утверждений 8 -> 14. Имена прежних утверждений не менялись. Название карточки заменено по 273-а. Поля topic, role, classical_counterpart и uniqueness оставлены как есть до слова автора.
 
-**Lemmas (4):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
@@ -7680,6 +8102,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `field_equation/vacuum_flat/sourced_einstein` | Lemma | ★ стационарность <=> delta=kappa*m; вакуум и источник |
 | `q_sq_nonneg/action_above_min/einstein_is_minimum` | Lemma | ★ delta=kappa*m — глобальный минимум (квадрат>=0) |
 | `variational_einstein` | Theorem | капстоун |
+| `q_sq_zero` | Lemma |  |
+| `in_vacuum_stationary_iff_flat` | Theorem |  |
+| `the_minimum_is_attained_only_at_the_solution` | Theorem |  |
+| `a_configuration_minimizes_the_action_iff_it_is_stationary` | Theorem |  |
+| `the_minimal_value_of_the_action` | Theorem |  |
+| `the_action_reads_kappa_and_m_only_through_their_product` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -7736,7 +8164,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Aspect/void_potential/form_at_stage/DSet/actualize` | Definition | аспекты, пустота (=True), форма, D |
+| `Aspect/void_potential/form_at_stage/DSet/actualize` | Inductive/Definition | аспекты, пустота (=True), форма, D |
 | `content_is_not_form/void_inexhaustible/void_unchanging/form_unchanging/D_grows/void_still_full/form_still_same` | Lemma | дуальность (на тривиальных пропозициях) |
 | `D_0/D_1/D_2/D_3/D_grows_01/_12/_23` | Definition/Lemma | конкретная цепочка D растёт |
 | `content_in_form_stable/both_needed/void_needs_form/form_needs_void/actualize_preserves_void/_form/D_chain_increasing` | Lemma | дуальность взаимна, сохраняется |
@@ -7767,7 +8195,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `Asp/asp_void_potential/asp_form_at/asp_DSet/asp_actualize` | Definition | переименованные аспекты, пустота (=True), D |
+| `Asp/asp_void_potential/asp_form_at/asp_DSet/asp_actualize` | Inductive/Definition | переименованные аспекты, пустота (=True), D |
 | `synth_aspects_distinct/synth_void_inexhaustible/synth_form_invariant/synth_D_grows/synth_both_needed/synth_duality_closed` | Lemma | восемь 'синтез'-лемм (тривиальны) |
 | `synth_D0/D1/D2/synth_chain_grows/synth_existence_requires_both` | Definition/Lemma | цепочка D растёт; существование требует обоих |
 | `synth_grand_duality/synth_self_preserving` | Lemma | ★ большая дуальность; самосохранение (reflexivity) |
@@ -7800,7 +8228,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `vol_D/vol_is_count/vol_1_linear/vol_4` | Definition/Lemma | число = объём в D измерениях (s^D) |
 | `dimension_from_scaling/scaling_1D/scaling_4D` | Lemma | ★ размерность из масштабирования счёта (Мирхейм-Мейер) |
 | `metric_dof/dim4_dof10` | Definition/Lemma | та же D даёт DOF D(D+1)/2 (4->10) |
-| `Q3Claim/Status/q3_status/hauptvermutung_open/core_proven` | Definition/Lemma | ядро доказано, Hauptvermutung открыта |
+| `Q3Claim/Status/q3_status/hauptvermutung_open/core_proven` | Inductive/Definition/Lemma | ядро доказано, Hauptvermutung открыта |
 | `number_is_volume_3plus1D` | Theorem | капстоун |
 
 **Key lemmas (deep):**
@@ -7828,10 +8256,10 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `WallType/MissingInput/lacks` | Definition | 4 типа стен <-> 4 недостающих входа |
+| `WallType/MissingInput/lacks` | Inductive/Definition | 4 типа стен <-> 4 недостающих входа |
 | `bijection_injective/bijection_surjective` | Lemma | ★ биекция типы<->входы (выведенное ядро) |
-| `Magnitude/checked/coverage_empirical` | Definition/Lemma | ★ покрытие эмпирично (6 проверено, не все) |
-| `TaxonomyAspect/MetaStatus/aspect_status/self_classification` | Definition/Lemma | биекция=ядро, исчерпываемость=край |
+| `Magnitude/checked/coverage_empirical` | Inductive/Definition/Lemma | ★ покрытие эмпирично (6 проверено, не все) |
+| `TaxonomyAspect/MetaStatus/aspect_status/self_classification` | Inductive/Definition/Lemma | биекция=ядро, исчерпываемость=край |
 | `taxonomy_own_wall_type/self_application` | Definition/Lemma | ★ собственный край = HardStructure (lacks AProof) |
 | `taxonomy_reflexive` | Theorem | капстоун: рефлексивный вердикт |
 
@@ -7860,9 +8288,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `WallType/MissingInput/lacks` | Definition | 4 типа <-> 4 входа (структура/значение/доказательство/ничего) |
+| `WallType/MissingInput/lacks` | Inductive/Definition | 4 типа <-> 4 входа (структура/значение/доказательство/ничего) |
 | `lacks_injective/lacks_surjective` | Lemma | ★ биекция типы<->входы |
-| `Magnitude/mag_type/mag_classification` | Definition/Lemma | 6 магнитуд классифицированы по типу |
+| `Magnitude/mag_type/mag_classification` | Inductive/Definition/Lemma | 6 магнитуд классифицированы по типу |
 | `wt_eqb/all_mags/type_count/type_counts` | Definition/Lemma | счётчики типов 2,2,1,1 |
 | `is_genuine/all_types/three_genuine/one_deflationary` | Definition/Lemma | ★ 3 настоящих стены + 1 дефляционная |
 | `wall_taxonomy_synthesis` | Theorem | капстоун: исправленный H1 |
@@ -7919,17 +8347,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** The Weinberg angle sin^2(theta_W); HERE 'derived' as a DOF fraction dim(SU2)/(dim(SU2)+n_metric)=3/13 via three structural identifications (U(1)_Y geometric, SU(3) confined, P1 equal-weight g^2 ~ 1/dim). Numerically 0.231 (~0.2% from observed) but the identifications are NOT standard electroweak theory.
 - **Tags.** foundation, weinberg, dof-counting, over-branded, methods
 
-**Lemmas (7):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
-| `DistinctionDepth/GaugeOrigin/gauge_origin/U1_is_geometric/SU2_is_intrinsic/SU3_is_intrinsic` | Definition/Lemma | ★ шаг 1: U(1)_Y геометрический (рефлексивная глубина 2) |
-| `ConfinementStatus/confinement/SU3_confined/SU2_unconfined/participates_in_EW_mixing/SU2_mixes/SU3_doesnt_mix/U1_mixes` | Definition/Lemma | ★ шаг 2: SU(3) конфайнирован, вне смешивания |
+| `DistinctionDepth/GaugeOrigin/gauge_origin/U1_is_geometric/SU2_is_intrinsic/SU3_is_intrinsic` | Inductive/Definition/Lemma | ★ шаг 1: U(1)_Y геометрический (рефлексивная глубина 2) |
+| `ConfinementStatus/confinement/SU3_confined/SU2_unconfined/participates_in_EW_mixing/SU2_mixes/SU3_doesnt_mix/U1_mixes` | Inductive/Definition/Lemma | ★ шаг 2: SU(3) конфайнирован, вне смешивания |
 | `D_spacetime/n_metric/dim_SU2/dim_SU3/dim_U1/n_metric_is_10/dim_SU2_is_3` | Definition/Lemma | размерности (n_metric=10, dim SU2=3) |
 | `r_weinberg/r_is_3_over_10/sin2_weinberg/sin2_is_3_over_13` | Definition/Lemma | ★ шаг 3: r=3/10, sin^2=3/13 |
 | `cos2_weinberg/cos2_is_10_over_13/sin2_cos2_sum/sin2_observed/prediction_matches/prediction_error_small` | Definition/Lemma | cos^2=10/13; сравнение с 0.2312 (ошибка<0.1%) |
 | `wrong_su3/wrong_u1/wrong_no_gravity/wrong_su5` | Lemma | другие DOF-выборы промахиваются (8/18,1/11,3/4,3/8) |
 | `weinberg_angle_derivation` | Theorem | капстоун: грандиозный синтез |
+| `sin2_at_rank` | Definition |  |
+| `rank_underdetermined_by_L1` | Lemma |  |
+| `sin2_forced_modulo_identifications` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -7947,15 +8378,18 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** The universal gap Hamiltonian [[eps,del],[del,-eps]] (graphene/BCS/SSH/Ising) is traceless with disc=4(eps^2+del^2); its gap is a rational Element iff eps^2+del^2 is a perfect square iff (eps,del,gap/2) is a Pythagorean triple - vein A's rational_eigenvalue_iff_disc_square specialised to tr=0; decidable for integer (eps,del).
 - **Role.** Cross-cluster bridge: vein A (DiscriminantCompleteEigenvalue) -> the physics gap cluster (graphene/BCS/SSH/Ising). Imports foundation.DiscriminantCompleteEigenvalue + H1ConstructivityDecidable.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** ToS: foundation.DiscriminantCompleteEigenvalue; ToS: foundation.H1ConstructivityDecidable; Stdlib: QArith, Lqa, ZArith
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: foundation.H1ConstructivityDecidable; ToS: foundation.DiscriminantCompleteEigenvalue
 - **E/R/R.** _Elements:_ бесследовая симметричная 2x2 H(eps,del)=[[eps,del],[del,-eps]]; инварианты tr=0, det=-(eps^2+del^2), disc=4(eps^2+del^2); щель G=2sqrt(eps^2+del^2). _Roles:_ off-diagonal del = связь/coupling (хоппинг/спаривание); G = спектральная наблюдаемая/масса; рацио-щель = Element, иррацио = role-limit; полный-квадрат = вентиль вены A. _Rules:_ gap_element_iff_pythagorean (G in Q <=> eps^2+del^2 квадрат); gap_element_iff_disc_square (литеральный мост к вене A); gap_element_decidable_Z (целые => разрешимо). _P4:_ Element-щели = рациональные точки окружности eps^2+del^2=кв (мера 0, плотны, разрешимы); почти все физ-щели = континуум-role-limit; физика наследует вену A.
 - **Classical counterpart.** Completing-the-square criterion for rational eigenvalues of a 2x2 is elementary; the rational-circle / Pythagorean-triple parametrization is classical number theory. NEW only as the observation that the universal traceless-2x2 gap Hamiltonian inherits vein A's perfect-square boundary, unifying the physics gap cluster with q-kinematics.
 - **Tags.** foundation, vein-A, gap, pythagorean, discriminant, q-kinematics, synthesis+observation, H62
 
-**Lemmas (7):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
+| `gap_tr` | Definition |  |
+| `gap_det` | Definition |  |
+| `gap_normsq` | Definition |  |
 | `gap_tr_zero/gap_det_value/gap_disc_value` | Lemma | инварианты бесследовой 2x2: tr=0, det=-(eps^2+del^2), disc=4(eps^2+del^2) |
 | `gap_chareq` | Lemma | характеристическое уравнение x^2=eps^2+del^2 |
 | `gap_element_iff_pythagorean` | Theorem | ★ щель Element <=> (eps,del,G/2) пифагорова |
@@ -7980,7 +8414,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** cayley_eigenvalue (analysis/FourierCayleyConnection) and Re_cayley (lattice/MassFromSpectrum) are byte-identical with no shared import; this file proves they coincide, so the lattice mass gap is a function of the Fourier eigenvalue, and Re^2+Im^2=1 (rational unit circle) makes the Z^3 masses Pythagorean (-3/5,-15/17,-35/37).
 - **Role.** Cross-cluster bridge (analysis <-> lattice <-> geometry): the spectral arm of the candidate 6th (Cayley) vein. Imports analysis.FourierCayleyConnection + lattice.MassFromSpectrum (both stdlib-only).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** ToS: analysis.FourierCayleyConnection; ToS: lattice.MassFromSpectrum; Stdlib: QArith, Qabs, Lqa
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia; ToS: analysis.FourierCayleyConnection; ToS: lattice.MassFromSpectrum
 - **E/R/R.** _Elements:_ единая функция C(l)=(4-l^2)/(4+l^2); Fourier-имя cayley_eigenvalue, lattice-имя Re_cayley; мнимая часть cayley_im=4l/(4+l^2); опорные l in {0,4,8,12}. _Roles:_ C(l)=Кэли-образ собств. значения связи l; Fourier-роль=собств. значение трансфера; lattice-роль=вход масс-щели m=-ln\|C(l)\|; (C,Im)=рацио-точка единичной окружности (q-kinematics). _Rules:_ cayley_fourier_is_mass (cayley_eigenvalue=Re_cayley); mass_proxy_via_fourier; cayley_on_unit_circle (C^2+Im^2=1); массы пифагоровы. _P4:_ масс-щель решётки = функция Fourier-собств-значения через одно Кэли; нулевая мода=безмассовая (неподвижная точка C(0)=1); массы=рацио-точки окружности => пифагоровы => Element (вена A/H62).
 - **Classical counterpart.** The Cayley transform (1846), tangent-half-angle / rational-unit-circle parametrization, transfer-eigenvalue powers, and mass=-ln\|transfer eigenvalue\| are all classical. NEW only as the cross-cluster observation that one Cayley map is simultaneously the Fourier transfer eigenvalue, the lattice mass-gap input, and a rational circle point.
 - **Tags.** foundation, vein-6-cayley, vein-A, fourier, mass-gap, pythagorean, q-kinematics, cross-cluster, synthesis+observation, H63
@@ -8013,7 +8447,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** The number 3/5 was proved three times in three clusters: cayley_at_1 (analysis), U00/born_rule_p2 (physics), and the 3-4-5 Schrodinger rotation cosine (process, cited). This file states once that they are the same number and (3/5)^2+(4/5)^2=1 is simultaneously Cayley-on-circle, Born p=2 normalization, and Schrodinger isometry.
 - **Role.** Cross-cluster observation tying analysis/physics/process via 3/5; strengthens H63 (6th Cayley vein). Imports analysis.FourierCayleyConnection + physics.BornRuleFromUnitarity.
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** ToS: analysis.FourierCayleyConnection; ToS: physics.BornRuleFromUnitarity; Stdlib: QArith, Qabs, Lqa
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia; ToS: analysis.FourierCayleyConnection; ToS: physics.BornRuleFromUnitarity
 - **E/R/R.** _Elements:_ число 3/5 (= U00 Борна = cayley_eigenvalue 1 = косинус 3-4-5 поворота); пифагоров партнёр 4/5; тождество (3/5)^2+(4/5)^2=1. _Roles:_ 3/5 в роли Born-амплитуды U00; Cayley-образа C(1); косинуса Шрёдингер-поворота (изометрия); 4/5=пифагоров партнёр. _Rules:_ born_entry_is_cayley_at_1 (U00=C(1)); one_identity_three_readings (тождество=Cayley-окружность=Born p=2=Шрёдингер-изометрия). _P4:_ одно рацио-число и одно пифагорово тождество несут три физ-роли (Борн/Кэли/Шрёдингер) в трёх кластерах; ранее трижды независимо, теперь сшито.
 - **Classical counterpart.** The (3,4,5) Pythagorean triple and (3/5)^2+(4/5)^2=1 are elementary. Purely the observation that one number/identity carries the Born rule, the Cayley transfer eigenvalue, and the Schrodinger isometry across three clusters.
 - **Tags.** foundation, vein-6-cayley, born, schrodinger, cayley, pythagorean, observation, H63
@@ -8044,18 +8478,24 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Two real physics 2x2 eigenvalues connected to rational_eigenvalue_iff_disc_square: the PF/golden spectral radius phi (Delta=5, role-limit/sqrt5) with Element foil [[1,1],[1,1]] (Delta=4), and the Helium CI ground-state energy (Delta=117/65536, role-limit since 117 not a square) - replacing the manual 117=9*13 remark at HeCIEigenvalue.v:21.
 - **Role.** Cross-cluster bridge: vein A (DiscriminantCompleteEigenvalue) -> spectral physics (PerronFrobenius, qphysics HeCI). The vein-A physics-reach audit's deliverable. Imports foundation.DiscriminantCompleteEigenvalue + H1ConstructivityDecidable + stdlib.GeneralSqrt.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** ToS: foundation.DiscriminantCompleteEigenvalue; ToS: foundation.H1ConstructivityDecidable; ToS: stdlib.GeneralSqrt; Stdlib: QArith, Lqa, ZArith
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: foundation.H1ConstructivityDecidable; ToS: foundation.DiscriminantCompleteEigenvalue; ToS: stdlib.GeneralSqrt
 - **E/R/R.** _Elements:_ два реальных физических 2x2 - golden/PF [[1,1],[1,0]] (tr 1, det -1, disc=5) и He CI (tr -1449/256, det 524871/65536, disc=117/65536); Element-фойл full_mat [[1,1],[1,1]] (disc=4). _Roles:_ собств. значение = спектральная наблюдаемая (phi; основная энергия He CI); рацио=Element, иррацио=role-limit; disc-перфект-квадрат = вентиль вены A. _Rules:_ has_rat_eig tr det <=> disc перфект-квадрат; golden_eigenvalue_role_limit (disc=5, rolelimit_5); heci_eigenvalue_role_limit (disc=117/65536, rolelimit_117); full_matrix_element (disc=4=2^2). _P4:_ разрешитель вены A выносит вердикт рациональности реальных физ-собств-значений (phi, He CI), заменяя ручную пометку 117=9*13 (HeCIEigenvalue.v:21). Узость: вена A покрывает ровно 2x2/квадратичные спектры.
 - **Classical counterpart.** The discriminant criterion for rational eigenvalues, the irrationality of sqrt5, and the He CI 2x2 are standard. NEW only as connecting real physics eigenvalues (PF golden phi, He CI ground state) to the canonical vein-A 0-axiom decider, replacing hand-written role-limit verdicts.
 - **Tags.** foundation, vein-A, helium, perron-frobenius, eigenvalue, role-limit, discriminant, cross-cluster, synthesis+observation, H64
 
-**Lemmas (6):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
+| `golden_tr` | Definition |  |
+| `golden_det` | Definition |  |
 | `golden_disc_is_5` | Lemma | Delta(golden)=tr^2-4det=5 (= golden_discriminant, PerronFrobenius.v:84) |
 | `golden_eigenvalue_role_limit` | Theorem | ★ PF/golden phi role-limit (5 не квадрат, rolelimit_5) |
+| `full_tr` | Definition |  |
+| `full_det` | Definition |  |
 | `full_matrix_element` | Theorem | Element-фойл [[1,1],[1,1]] (Delta=4, собств. 0,2) |
+| `heci_tr` | Definition |  |
+| `heci_det` | Definition |  |
 | `heci_disc_is_117/rolelimit_117` | Lemma | Delta(He CI)=117/65536; 117 не перфект-квадрат (10^2<117<11^2) |
 | `heci_eigenvalue_role_limit` | Theorem | ★ He CI основная энергия role-limit (заменяет ручную пометку HeCIEigenvalue.v:21) |
 | `physics_eigenvalue_vein_A` | Theorem | капстоун |
@@ -8077,7 +8517,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** The spectral Cayley point (Re_cayley l, cayley_im l) = ((4-l^2)/(4+l^2), 4l/(4+l^2)) is the SO(2,Q) tangent-half-angle rotation chart at s=l/2; it lies on the unit circle and composes/doubles inside SO(2,Q). Concretely the l=4 lattice mass point is the rotation (-3/5,4/5) = the geometry Cayley chart at t=2, doubling to (-7/25,-24/25).
 - **Role.** Cross-cluster bridge (lattice/analysis spectral arm <-> geometry rational-rotation arm) of the candidate 6th (Cayley) vein. Imports lattice.MassFromSpectrum + stdlib.RationalRotationGroup.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** ToS: lattice.MassFromSpectrum; ToS: stdlib.RationalRotationGroup; Stdlib: QArith, Qabs, Lqa
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia; ToS: lattice.MassFromSpectrum; ToS: stdlib.RationalRotationGroup
 - **E/R/R.** _Elements:_ спектральная Кэли-точка (Re_cayley l, cayley_im l)=((4-l^2)/(4+l^2),4l/(4+l^2)); геом. 2D Кэли-карта SO(2,Q) ((1-s^2)/(1+s^2),2s/(1+s^2)); связь s=l/2; инстанс l=4 (масс-точка решётки). _Roles:_ спектральная роль = собств. значение трансфера/масс-щель; геом. роль = элемент SO(2,Q) (рациональные вращения); единый объект = рациональная точка окружности. _Rules:_ spectral_point_on_circle (Re^2+Im^2=1); spectral_composes_in_SO2Q (rcompose замкнут => точка in SO(2,Q)); mass_4_is_rotation (l=4 = карта при t=2 = (-3/5,4/5)); mass_4_doubles ((-7/25,-24/25)). _P4:_ спектральная рука (Fourier/масс) и геом. рука (рациональные вращения) вены F = ОДНА Кэли-карта (t=l/2); масс-щель решётки = косинус рационального вращения; обе руки сшиты.
 - **Classical counterpart.** The Cayley transform (1846), the tangent-half-angle parametrization of SO(2,Q), and the two-square (Brahmagupta) closure are classical. NEW only as the cross-cluster observation that the spectral transfer eigenvalue and the rational rotation are ONE Cayley map (t=lambda/2).
 - **Tags.** foundation, vein-6-cayley, so2q, rotation, spectral, mass-gap, pythagorean, q-kinematics, cross-cluster, synthesis+observation, H65
@@ -8110,13 +8550,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** T(t)=[[1-t,t],[t,1-t]] (apply_T t a=(1-t)a+t(1-a)) forced by L1: conserves total probability; at t=(4/5)^2=16/25 it is the unistochastic |U|^2 of the 3-4-5 unitary (transition probs 9/25,16/25 = |U00|^2,|U01|^2, sum 1 = Born); and it fixes uniform + strictly increases entropy (second law, no Past Hypothesis). One doubly-stochastic object = both Born and the second law.
 - **Role.** Cross-cluster bridge (foundation L1 -> thermodynamics second law AND QM Born) — candidate 7th (doubly-stochastic) vein, unifying vein D's unistochastic->Born arm with the majorization->second-law arm. Imports stdlib.foundations.MajorizationSchur + physics.BornRuleFromUnitarity.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** ToS: stdlib.foundations.MajorizationSchur; ToS: physics.BornRuleFromUnitarity; Stdlib: QArith, Lqa, ZArith
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: stdlib.foundations.MajorizationSchur; ToS: physics.BornRuleFromUnitarity; ToS: foundation.L1_DoublyStochastic; ToS: stdlib.foundations.DoublyStochastic
 - **E/R/R.** _Elements:_ симметричная бистохастическая 2x2 T(t)=[[1-t,t],[t,1-t]] (apply_T t a=(1-t)a+t(1-a)); распределение (a,1-a); бинарная энтропия S2; 3-4-5 объект t=(4/5)^2=16/25. _Roles:_ бистохастичность = сохранение полной вероятности (нормировка Борна); T=\|U\|^2 (унистохастика) = правило Борна (QM-ветвь); смешивание к 1/2 (мажоризация) = второе начало (термо-ветвь); единый объект = L1-вынужденная бистохастика. _Rules:_ apply_T_conserves_probability (apply_T t a + apply_T t (1-a)=1); apply_T_is_born (apply_T(16/25) 1=U00^2=9/25, 0=U01^2=16/25, sum 1); uniform_is_fixed + entropy_increases (второе начало). _P4:_ ОДНА бистохастическая структура (вынужденная L1) даёт И правило Борна (\|U\|^2 при t=квадрат — QM), И второе начало (мажоризация к равномерному, рост энтропии — термо). Необратимость и квантовая вероятность = две грани одного L1-объекта; crystallized на 3-4-5.
 - **Classical counterpart.** Birkhoff (doubly-stochastic = convex hull of permutations), Schur-convexity => entropy non-decrease, and unistochastic => Born are classical; the thermo facts here are concrete (vm_compute) not a general Schur theorem. NEW only as the unification: one L1-forced doubly-stochastic matrix is simultaneously Born (its square-parameter case = \|U\|^2) AND the second-law mixing, crystallised on the 3-4-5 object.
 - **Tags.** foundation, vein-G-doublystochastic, born, second-law, L1, unistochastic, majorization, arrow-of-time, 3-4-5, cross-cluster, synthesis+observation, H66
 - **Notes.** 09.12.2026 (аудит foundation, шаг 44, слово автора «Все А - делай»: 238-а): слова приведены к формулам на 13 строках. Что держат формулы шести прежних утверждений: apply_T t a := (1−t)a + t(1−a) — отображение двух чисел (MajorizationSchur.v), матрицы в них нет; apply_T_conserves_probability верно при любом t, и вне отрезка от 0 до 1; U00 := 3/5 и U01 := 4/5 — два вписанных числа, apply_T_is_born есть 1 − 16/25 = 9/25; термо-ветвь — неподвижная точка 1/2 и один числовой пример entropy_increases (t = 1/3, a = 3/4); S2 построена на ln_pade — приближении Паде логарифма (рациональная функция); две ветви стояли при разных параметрах (16/25 и 1/3). Добавлено двенадцать утверждений (восемь основных и четыре леммы): apply_T_at_the_basis_states (на 1 и 0 значения 1 − t и t при любом t); the_born_arm_holds_at_every_point_of_the_circle (ветвь Борна в любой рациональной точке окружности, параметр t = s² подставлен вручную); apply_T_is_the_action_of_the_table (связка: apply_T t есть действие таблицы T_distinction t файла stdlib/foundations/DoublyStochastic.v на пару (a, 1 − a)); the_table_keeps_the_uniform_and_is_doubly_stochastic_by_the_L1_theorem (связка: таблица сохраняет равномерное распределение и по L1_implies_DS файла L1_DoublyStochastic.v бистохастична; посылка — сохранение равномерного, L1 — её чтение); mixing_contracts_the_distance_to_the_uniform (расстояние до 1/2 умножается на 1 − 2t); S2_closed_form (S2 a = 6 a(1−a) / (2 + a(1−a)) на отрезке); the_pade_entropy_does_not_decrease_under_mixing (общее: при 0 ≤ t ≤ 1, 0 ≤ a ≤ 1 верно S2 a ≤ S2 (apply_T t a)); at_the_born_parameter_the_entropy_of_a_basis_state_rises (две ветви на одном параметре 16/25); леммы the_product_is_nonnegative_on_the_unit_interval, apply_T_stays_in_the_unit_interval, mixing_raises_the_product, the_closed_form_is_monotone. Файл подключает без Import foundation.L1_DoublyStochastic и stdlib.foundations.DoublyStochastic. Тезис «одна L1-вынужденная бистохастическая матрица — общий корень правила Борна и второго начала; без гипотезы о прошлом» назван чтением; L1, время, унитарная матрица и логарифм в формулы файла не входят. Имена прежних утверждений не менялись.
 
-**Lemmas (6):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
@@ -8126,6 +8566,18 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `uniform_is_fixed` | Theorem | термо-ветвь: равномерное (1/2) — неподвижная точка смешивания |
 | `entropy_increases` | Theorem | ★ термо-ветвь: S2 строго растёт под смешиванием (второе начало, без Past Hypothesis) |
 | `doubly_stochastic_fork` | Theorem | капстоун: один бистохастический объект -> и Борн, и второе начало |
+| `apply_T_at_the_basis_states` | Theorem |  |
+| `the_born_arm_holds_at_every_point_of_the_circle` | Theorem |  |
+| `apply_T_is_the_action_of_the_table` | Theorem |  |
+| `the_table_keeps_the_uniform_and_is_doubly_stochastic_by_the_L1_theorem` | Theorem |  |
+| `mixing_contracts_the_distance_to_the_uniform` | Theorem |  |
+| `the_product_is_nonnegative_on_the_unit_interval` | Lemma |  |
+| `S2_closed_form` | Theorem |  |
+| `apply_T_stays_in_the_unit_interval` | Lemma |  |
+| `mixing_raises_the_product` | Lemma |  |
+| `the_closed_form_is_monotone` | Lemma |  |
+| `the_pade_entropy_does_not_decrease_under_mixing` | Theorem |  |
+| `at_the_born_parameter_the_entropy_of_a_basis_state_rises` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -8144,7 +8596,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** two_square at unit norm = SO(2,Q) closure (= rotation_compose_closed; the n=2 rung carrying vein F's geometry arm + the 3-4-5 object); four_square at unit norm = unit-quaternion/SU(2) closure (Spin(3), double cover of SO(3,Q)); eight_square = octonion Moufang loop. By Hurwitz only n=1,2,4,8 -- the Element-side rotation-group construction terminates at the octonions (dims 3,5,6,7 have no normed multiplication), a meta-finitization.
 - **Role.** Cross-cluster bridge (stdlib HurwitzTower norm-form tower <-> rational rotation groups SO(2,Q)/SU(2)) -- candidate 8th thread; ties q-kinematics and vein F. Imports stdlib.HurwitzTower + stdlib.RationalRotationGroup.
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** ToS: stdlib.HurwitzTower; ToS: stdlib.RationalRotationGroup; Stdlib: QArith, Lqa, ZArith
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: stdlib.HurwitzTower; ToS: stdlib.RationalRotationGroup
 - **E/R/R.** _Elements:_ тождества суммы n квадратов (n=1,2,4,8); единичные элементы R/C/H/O; конкретные единицы (3/5,4/5) при n=2 и (1/2,1/2,1/2,1/2) при n=4. _Roles:_ норм-форма мультипликативна = ЗАМЫКАНИЕ группы вращений на каждой размерности; n=2 -> SO(2,Q), n=4 -> SU(2)/Spin(3), n=8 -> октонионный Moufang-loop; {1,2,4,8} = конечный список Element-размерностей. _Rules:_ n2_rung_is_SO2Q_closure (two_square\|unit = rotation_compose_closed); unit_quaternion_closed (four_square\|unit = SU(2)); Гурвиц => только n=1,2,4,8 (мета-финитизация, терминус O). _P4:_ Element-конструкция групп вращений из норм-форм существует РОВНО в dim 1,2,4,8 (Гурвиц) — конечная башня, обрывающаяся на октонионах; dim 3,5,6,7 — role-limit (нет норм-деления). Тот же n=2-рунг несёт вену F (Cayley-точка in SO(2,Q)) и 3-4-5.
 - **Classical counterpart.** The two/four/eight-square identities (Brahmagupta/Euler/Degen), Hurwitz's theorem (normed division algebras only in dim 1,2,4,8), and the R->C->H->O ladder are classical; HurwitzTower.v already proves the identities. NEW only as the literal identification of each Hurwitz rung with the rational-rotation closure law + unification with vein F / q-kinematics.
 - **Tags.** foundation, norm-form, hurwitz, so2q, quaternion, octonion, rotation, vein-F, q-kinematics, meta-finitization, cross-cluster, synthesis+observation, H67
@@ -8212,11 +8664,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** Banach's contraction (r<1 -> unique fixed point), isometries (r=1), and Lawvere/Cantor's diagonal (no fixed point) are classical; each is already a separate thread in the repo. NEW only as the unification under one classifier (the Lipschitz ratio / negb anti-flip) tying veins C/E + zeta.
 - **Tags.** foundation, fixed-point, banach, isometry, lawvere, lipschitz, taxonomy, vein-C, vein-E, zeta, cross-vein, synthesis+observation, H71
 
-**Lemmas (5):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
+| `half_map` | Definition |  |
 | `half_lipschitz/half_fixed_zero` | Lemma | ★ (1) сжатие r=1/2 -> притягивающая неподвижная точка 0 (движок сходимости) |
+| `reflect` | Definition |  |
 | `reflect_isometry/reflect_fixed_half/reflect_period2` | Lemma | ★ (2) изометрия r=1 -> неподвижная точка 1/2, период-2 осцилляция (RH-отражение) |
 | `reflect_not_contraction` | Lemma | изометрия НЕ сжатие (анти-Банах, RH) |
 | `negb_no_fixpoint` | Lemma | ★ (3) диагональ -> НЕТ неподвижной точки (Ловер/Кантор) |
@@ -8255,7 +8709,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `dynamical_forces_nonvacuum_exponent` | Theorem | при w_dom/=-1 H^2-чтение даёт не-вакуумное масштабирование (инверсия) |
 | `Omega_L_correct/Omega_correct_now/Omega_correct_early_val` | Definition/Theorem | исправленная доля; 0.7 сейчас, 7/3007 рано |
 | `Omega_correct_evolves` | Theorem | исправленная Omega_Lambda эволюционирует (совпадает с данными) |
-| `Reading/respects_vacuum_role/readings_verdict` | Definition/Theorem | DynamicalHsquared нарушает Роль, VacuumConst уважает |
+| `Reading/respects_vacuum_role/readings_verdict` | Inductive/Definition/Theorem | DynamicalHsquared нарушает Роль, VacuumConst уважает |
 | `lambda_level_inversion_diagnosis` | Theorem | капстоун: диагноз+исправление |
 
 **Key lemmas (deep):**
@@ -8292,7 +8746,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `omega_dyn_constant` | Theorem | Omega_Lambda эпохо-независима |
 | `Omega_obs_recomb/Omega_obs_now/observed_omega_evolves` | Definition/Theorem | наблюдаемая Omega эволюционирует (10^-9 /= 0.7) |
 | `refuted_at_recombination` | Theorem | матч к 0.7 сейчас => 0.7 при рекомбинации, где было 10^-9 |
-| `Reading/Verdict/verdict/confrontation_verdict` | Definition/Theorem | Snapshot=Consistent, Dynamical=Refuted |
+| `Reading/Verdict/verdict/confrontation_verdict` | Inductive/Definition/Theorem | Snapshot=Consistent, Dynamical=Refuted |
 | `lambda_running_vacuum_confrontation` | Theorem | капстоун конфронтации |
 
 **Key lemmas (deep):**
@@ -8330,7 +8784,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `K_cosmo/lambda_denom/K_cosmo_squared` | Definition/Theorem | bignum: (10^61)^2 = 10^122 (vm_compute) |
 | `c_oom/lambda_ratio/lambda_ratio_10/lambda_ratio_100` | Definition/Lemma | закон Lambda(K)=c/K^2, рациональные значения |
 | `lambda_decays` | Theorem | Lambda убывает со счётом (running-vacuum) |
-| `Wall/WallType/old_wall_type/new_wall_type/reclassified` | Definition/Theorem | реклассификация BareHierarchy -> DerivedExponent |
+| `Wall/WallType/old_wall_type/new_wall_type/reclassified` | Inductive/Definition/Theorem | реклассификация BareHierarchy -> DerivedExponent |
 | `lambda_smallness_exponent` | Theorem | капстоун |
 
 **Key lemmas (deep):**
@@ -8386,13 +8840,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Spacetime-as-process carries two time-projections: proper time = actualized stage-count (monotone, no inverse) and system time = relabelable Role on the causal partial order. Every relabeling preserves the arrow; acyclicity blocks the grandfather paradox by the same irreflexivity (P1) that blocks Russell.
 - **Role.** CAPSTONE synthesis drawing on ArrowGroundingDescent.v, DiffeoIsRelabeling.v, CausalStructure(Synthesis).v. Self-contained (Arith/Lia).
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith, Lia
+- **Imports.** Stdlib: Arith, Lia, ZArith, Relations; ToS: foundation.L5CausalOrder
 - **E/R/R.** _Elements:_ события (стадия, сайт); счёт собственного времени fst; spacelike-свидетели. _Roles:_ собственное время = Роль наблюдателя (необратимая стрела P4); системное время = переразмечаемая Роль кадра (частичный порядок); spacelike = навигируемая свобода. _Rules:_ причинный частичный порядок (световой конус); переразметки его сохраняют; у преемства S нет инверсии; ацикличность => нет само-предка. _P4:_ наблюдатель НЕ может двигаться в собственном времени (монотонно), но МОЖЕТ в системе; стрела инвариантна под переразметкой, порядок ацикличен — парадокс деда блокирован той же иррефлексивностью P1, что и Рассел.
 - **Classical counterpart.** Proper time vs coordinate time, the causal (light-cone) partial order, acyclicity blocking closed timelike curves, and frame relabeling as an order-isomorphism are standard relativity/causal-set theory. NEW only as an E/R/R synthesis tying the arrow to P4 + irreflexivity (P1).
 - **Tags.** foundation, spacetime, time, causal-order, proper-time, paradox, synthesis, new-framing
 - **Notes.** Qed count 11 matches header. 09.12.2026 (аудит foundation, шаг 42, слово автора «Все А - делай»: 228-а): слова приведены к формулам на 13 строках. Что держат формулы: событие — пара (стадия, место) с одной координатой места; causal_le (стадия не убывает, расстояние между местами не больше сдвига стадии; граница светового конуса стоит в определении); несравнимые события существуют; relabel — сдвиг на натуральные числа, сохраняющий порядок в обе стороны (вложение, а не изоморфизм); proper_irreversible и cannot_move_back — первая половина определения causal_le; no_causal_loop читает только неравенство e <> f, вписанное в causal_lt. Добавлено без аксиом: causal_le_antisym, causal_le_trans (с прежней рефлексивностью — частичный порядок), causal_lt_trans, the_causal_order_is_acyclic (никакая цепочка строгих шагов не возвращает событие к самому себе — ацикличность для цепочек любой длины), no_causal_loop_reads_only_the_written_in_inequality, causal_le_is_causally_precedes (мост: порядок файла есть порядок L5CausalOrder.v с переставленными компонентами). В новом разделе подключены Stdlib ZArith, Stdlib Relations и foundation/L5CausalOrder.v; остальные файлы, названные в шапке, не подключены. P1 и P4 в формулы не входят: «петлю дедушки закрывает та же иррефлексивность P1, что у Рассела» — чтение. Имена прежних утверждений не менялись.
 
-**Lemmas (10):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
@@ -8406,6 +8860,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `relabel_preserves_causal` | Theorem | переразметка = изоморфизм причинного порядка |
 | `no_causal_loop` | Theorem | ацикличность: нет само-предка (парадокс деда блокирован) |
 | `observer_system_time` | Theorem | капстоун дуальности двух времён |
+| `causal_le_antisym` | Theorem |  |
+| `causal_le_trans` | Theorem |  |
+| `causal_lt_trans` | Theorem |  |
+| `the_causal_order_is_acyclic` | Theorem |  |
+| `no_causal_loop_reads_only_the_written_in_inequality` | Theorem |  |
+| `causal_le_is_causally_precedes` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -8463,13 +8923,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** The role-limit side of the finitization boundary is a graded ladder of omniscience principles (LLPO<-WLPO<-LPO<-LPO_omega, LPO->MP), proved 0-axiom as Prop-implications; the grading is CONSTRUCTIVE (LEM collapses every rung). Adds the cascade rung LPO_omega (Pi^0_2) and maps ToS boundary-objects to rungs.
 - **Role.** Places DynamicBoundaryLPO.v (N1++, MCT<->LPO) on a ladder; cites constructive RM (Bishop/Ishihara) and disclaims overlap with P4_Eliminates_*. Self-contained (Arith/Lia).
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith, Lia
+- **Imports.** Stdlib: Arith, Lia; ToS: foundation.DynamicBoundaryLPO
 - **E/R/R.** _Elements:_ булева последовательность g; пара (a,b); поток-потоков a:nat->nat->bool; предикат fires; конечный поиск. _Roles:_ каждая ступень = сколько завершённой бесконечности требует вопрос; LEM = схлопывающий оракул; квантовая глубина вопроса = номер ступени. _Rules:_ LPO_omega->LPO->WLPO->LLPO, LPO->MP (конструктивный подъём); LEM->LPO, LEM->LPO_omega (классич. схлопывание); строгость = нужна модель (цитата, стоп). _P4:_ глубина видна ТОЛЬКО конструктивно/через P4 — классически лестница плоская. 'P4 тоньше классики' = известный мета-факт, машинно проверен через LEM->..., не открыт.
 - **Classical counterpart.** Constructive reverse mathematics: LPO -> WLPO -> LLPO, LPO -> MP (Bishop, Ishihara) and 'classically all collapse' are standard. NEW only as: a cascade rung LPO_omega with LPO_omega->LPO, and a boundary-object -> rung MAP for the ToS finitization program.
 - **Tags.** foundation, constructive-reverse-math, LPO, omniscience, finitization-boundary, synthesis, new-framing
 - **Notes.** Qed count 9 matches header. 08.12.2026 (аудит foundation, шаг 31, слово автора «Все А - делай»: 180-а): слова приведены к формулам на шести строках. Что держат формулы: следования LPO_omega -> LPO -> WLPO -> LLPO, LPO -> MP, LEM -> LPO, LEM -> LPO_omega, все без аксиом (LEM — посылка); строгость ступеней формулой не доказана и в шапке названа цитатой — слова «strictly more» и «genuinely ABOVE» заменены на «at least as much» и «not below»; недоказанные обращения в шапке были названы в обратную сторону, исправлено (LPO -/-> LPO_omega, WLPO -/-> LPO, LLPO -/-> WLPO). Новый раздел (пять утверждений, без аксиом): lpo_iff_wlpo_and_mp (LPO есть в точности WLPO вместе с MP), lem_gives_every_rung (под LEM держатся все пять принципов), LPO_is_the_LPO_of_the_dynamic_boundary (LPO этого файла и LPO файла DynamicBoundaryLPO.v — одно определение), single_flow_rung_is_LPO (MCT_nat <-> LPO: перенос теоремы boundary_frontier_is_lpo), cascade_rung_gives_single_flow (LPO_omega -> MCT_nat). Последние три — связка с уже доказанным в соседнем файле, не новый результат; у файла новая зависимость: From ToS Require foundation.DynamicBoundaryLPO. Счёт: 9 -> 14, все без аксиом. В конце файла — итоговая заметка.
 
-**Lemmas (10):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
@@ -8483,6 +8943,11 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `lpo_omega_lpo` | Lemma | каскад строго ВЫШЕ: LPO_omega -> LPO |
 | `lem_lpo/lem_lpo_omega` | Lemma | LEM->LPO и LEM->LPO_omega (классич. коллапс, лестница плоская) |
 | `role_limit_ladder` | Theorem | капстоун: подъём + классич. коллапс |
+| `lpo_iff_wlpo_and_mp` | Lemma |  |
+| `lem_gives_every_rung` | Lemma |  |
+| `LPO_is_the_LPO_of_the_dynamic_boundary` | Lemma |  |
+| `single_flow_rung_is_LPO` | Theorem |  |
+| `cascade_rung_gives_single_flow` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -8511,9 +8976,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `ZFCAxiom/ERRLaw/ToSStatus/tos_verdict` | Definition | 9 аксиом, 9 законов, 3 вердикта, классификатор |
+| `ZFCAxiom/ERRLaw/ToSStatus/tos_verdict` | Inductive/Definition | 9 аксиом, 9 законов, 3 вердикта, классификатор |
 | `verdict_infinity/verdict_choice/verdict_foundation/verdict_separation` | Lemma | анкеры: Infinity->P4, Choice->L5, Foundation->P1, Separation->P4 |
-| `bitvectors` | Definition (Fixpoint) | все подмножества [0,n) как битовые векторы |
+| `bitvectors` | Fixpoint | все подмножества [0,n) как битовые векторы |
 | `bitvectors_length` | Lemma | конечный powerset = ровно 2^n (Element) |
 | `only_powerset_is_role_limit` | Lemma | Powerset — ЕДИНСТВЕННАЯ аксиома на role-limit |
 | `eight_axioms_eliminated` | Lemma | восемь не-Powerset устранены |
@@ -8542,20 +9007,21 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** The 2n^2 shell-capacity count (sum over l<n of 2(2l+1)) is textbook quantum mechanics; NEW only as the machine-checked counting chain (orientations -> subshell -> shell, plus the LITERAL state lists) closing the audit flag '2n^2 asserted, not proven'.
 - **Tags.** foundation, 2n2, periodic-table, counting, audit-closure, honesty
 
-**Lemmas (10):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
-| `sum_below / orientations / subshell_capacity / shell_capacity_counted` | Definition | счётная цепочка: Σ_{i<k}, 2l+1, 2(2l+1), Σ по l<n |
+| `sum_below / orientations / subshell_capacity / shell_capacity_counted` | Fixpoint/Definition | счётная цепочка: Σ_{i<k}, 2l+1, 2(2l+1), Σ по l<n |
 | `orientations_sum` | Lemma | Σ_{l<n}(2l+1) = n² (сумма нечётных) |
 | `shell_capacity_2n2` | Theorem | ★ ёмкость оболочки = 2n² — ДОКАЗАНО, не определено |
 | `capacities_2_8_18_32` | Lemma | инстансы аудита: 2, 8, 18, 32 |
-| `m_values / m_values_count / m_values_bounded` | Lemma | литеральные m: 2l+1 значений, \|m\|≤l |
-| `spin / spin_binary` | Definition | спин = L2-бинарный фактор (единственная ToS-точка счёта) |
-| `subshell_states / subshell_states_count` | Lemma | литеральная подоболочка = m × спин, длина 2(2l+1) |
+| `m_values / m_values_count / m_values_bounded` | Definition/Lemma | литеральные m: 2l+1 значений, \|m\|≤l |
+| `spin / spin_binary` | Definition/Lemma | спин = L2-бинарный фактор (единственная ToS-точка счёта) |
+| `subshell_states / subshell_states_count` | Definition/Lemma | литеральная подоболочка = m × спин, длина 2(2l+1) |
+| `shell_states` | Definition |  |
 | `length_flat_map_seq / sum_below_ext` | Lemma | генерические леммы счёта flat_map/Σ |
 | `shell_states_count` | Theorem | ★★ ЛИТЕРАЛЬНЫЙ список состояний оболочки имеет длину 2n² |
-| `shell1_is_1s / shell2_count / shell4_count` | Example | 1s литерально; n=2 → 8; n=4 → 32 |
+| `shell1_is_1s / shell2_count / shell4_count` | Lemma | 1s литерально; n=2 → 8; n=4 → 32 |
 
 **Key lemmas (deep):**
 
@@ -8579,19 +9045,29 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** Anomaly-freedom pinning the SM hypercharges (up to u<->d swap, given Y_Q normalization) is known QFT; NEW only as a TRUE machine-exhausted box scan with the per-rule freedom QUANTIFIED (1317 -> 11 -> 2) and the normalization proven load-bearing (zq=0 family).
 - **Tags.** foundation, anomaly, exhaustive-scan, dial, honesty, vm_compute, vein-A-adjacent
 
-**Lemmas (10):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
 | `g_color/g_weak/g_grav/g_cubic` | Definition | условия аномалий, обобщённые по нормировке q |
-| `box / tuples / box_size` | Definition | объявленный бокс [−8..8] и решётка 17⁴ кортежей |
+| `zq` | Definition |  |
+| `a_color` | Definition |  |
+| `a_weak` | Definition |  |
+| `a_grav` | Definition |  |
+| `a_cubic` | Definition |  |
+| `box / tuples / box_size` | Definition/Lemma | объявленный бокс [−8..8] и решётка 17⁴ кортежей |
+| `zeqb` | Definition |  |
+| `pass_grav` | Definition |  |
+| `pass_grav_cubic` | Definition |  |
+| `pass_all` | Definition |  |
 | `dial_grav` | Theorem | ступень 1: grav-линейное условие → 1317 решений в боксе |
 | `dial_grav_cubic` | Theorem | ступень 2: +кубическое → 11 решений |
 | `dial_all_exact` | Theorem | ★★ ступень 3: все 4 условия → ЛИТЕРАЛЬНО [(−4,2,−3,6); (2,−4,−3,6)] — исчерпание бокса |
+| `dial_all_count` | Corollary |  |
 | `dial_strictly_narrows` | Theorem | дайл строго сужает: 2 < 11 < 1317 |
 | `exotic_killed` | Theorem | ★ (−1,−1,0,0) проходит grav+cubic, убита неабелевым color — пиннинг делают неабелевы |
 | `zq0_family_passes` | Theorem | ★ нормировка несущая: при zq=0 семейство (t,−t,0,0) проходит ВСЕ условия для любого t |
-| `sm_passes_all / swap_passes_all / matches_charge_quantization_pattern` | Lemma | выжившие = SM-паттерн AnomalyChargeQuantization и u↔d-своп |
+| `sm_passes_all / swap_passes_all / matches_charge_quantization_pattern` | Theorem | выжившие = SM-паттерн AnomalyChargeQuantization и u↔d-своп |
 | `anomaly_lattice_dial` | Theorem | ★ capstone: счётчики + точный список + zq=0-семейство |
 
 **Key lemmas (deep):**
@@ -8686,13 +9162,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Stage 3 of the Process-Hierarchy direction: the finite/clopen rung is decided 0-axiom by backward induction (mover_wins total), the step finite->infinite ('does player I ever win') is proven EXACTLY equivalent to LPO (every boolean process is a leaf-game value-process), LEM collapses it, and the rung index is the ordinal-process omega with unbounded rungs — so determinacy is an ordinal-indexed generating ascent, not a wall.
 - **Role.** Process-Hierarchy stage 3 (after ProcessHierarchyCore stages 1-2 + HierarchyDepthLadder). Imports foundation.Ordinal (Ord/omega/OLim/nat_to_ord), FiniteGameDeterminacy (GameTree/mover_wins/GLeaf/finite_game_determined), RoleLimitLadder (LPO/LEM/lem_lpo). Reuses the omniscience-ladder floor-1 rung; companion to WqoOverDecidable / FormerWalls ledger.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith Lia Bool; foundation.Ordinal; foundation.FiniteGameDeterminacy; foundation.RoleLimitLadder
+- **Imports.** Stdlib: Arith, Lia, Bool, List; ToS: foundation.Ordinal; ToS: foundation.FiniteGameDeterminacy; ToS: foundation.RoleLimitLadder
 - **E/R/R.** _Elements:_ процесс конечных игр gp : nat -> GameTree; value-процесс open_value K = mover_wins (gp K); рунг-индекс determinacy_rank_index = nat_to_ord n. _Roles:_ конечный этап = игра (Element, разрешима обратной индукцией, рунг 0); «выиграет ли I когда-нибудь» = Sigma^0_1-вопрос (рунг всеведения); индекс рунга = omega-процесс. _Rules:_ конечный этап разрешим без оракула (0 ax); дихотомия eventual_decided <-> LPO (один рунг всеведения); LEM схлопывает; подъём порождающ (нет максимального рунга), высота = omega = OLim. _P4:_ ДИАГНОСТИКА: подъём ПОТЕНЦИАЛЕН (каждый рунг — процесс), не завершён; аксиома (LPO/LEM) входит НЕ как стена, а ТОЧНО на шаге финит->инфинит, локализована; полная борелевская детерминированность (Мартин) = consistency-strength ГОРИЗОНТ выше, открытый подъём, а НЕ бинарная стена. LPO/LEM здесь — Prop-ГИПОТЕЗЫ, не аксиомы файла (0 axioms).
 - **Classical counterpart.** Gale-Stewart determinacy of open games, Borel determinacy (Martin, consistency-strength ~omega_1 iterations of powerset), backward induction for finite games, and the constructive-reverse-math fact that the clopen/open value-dichotomy of decidable games is LPO-equivalent (Bishop/Ishihara) are all classical; NEW is only placing this on an ordinal-PROCESS ascent (height = omega = OLim, no maximal rung) and bridging the finite rung to backward induction (mover_wins), recasting determinacy as a localized role-limit ascent rather than a binary wall.
 - **Tags.** foundation, process-hierarchy, determinacy, LPO, ordinal, no-AC, role-limit, new-framing, not-a-wall
 - **Notes.** 09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 249-а): слова приведены к формулам на 18 строках. Что держат формулы: finite_depth_decidable — значение mover_wins g есть true или false (разбор булева значения; обратная индукция стоит в определении mover_wins; стратегии — FiniteGameDeterminacy.finite_game_strategically_determined). eventual_decided_is_LPO: gp — любая последовательность конечных деревьев, связи между gp K и gp (S K) определение не требует, доказательство берёт листья. determinacy_ascent_height_is_omega — omega = OLim nat_to_ord, записанное через determinacy_rank_index (то же равенство — ProcessHierarchyCore.tower_height_is_limit_process); игр формула не читает. determinacy_ranks_unbounded — над всяким натуральным есть большее. Добавлены пять определений (seen_by_mover, truncated_game, open_truncation, open_condition, fired_by) и восемь утверждений без аксиом: every_finite_stretch_of_stages_is_decided_without_a_premise (связка с RoleLimitLadder.finite_search: вопрос о первых N этапах решён без посылки; LPO входит на шаге от первых N этапов ко всем); the_eventual_dichotomy_in_terms_of_winning (связка со стратегиями Win и Lose); seen_by_mover_negb, seen_by_mover_twice, truncation_of_a_length_condition, fired_by_spec (вспомогательные); a_length_condition_gives_any_boolean_process (всякий булев процесс есть процесс значений усечений одной игры на двоичном дереве ходов); the_eventual_dichotomy_over_truncations_of_open_games_is_LPO (дихотомия уже по усечениям игр с открытым условием равносильна LPO: сужение класса цену не снижает). В хвосте подключён List стандартной библиотеки. В формулах файла два рунга: конечный отрезок и «когда-нибудь» (LPO); семейства рунгов, занумерованного ординалами, нет. Чтение: детерминированность — ординал-индексированный подъём, а не стена. Выигрышная стратегия одного из игроков в открытой игре (Гейл — Стюарт) и борелевская детерминированность — горизонт. Утверждений 14 (было 6), все — Closed under the global context; LEM и LPO — посылки-высказывания. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были. 15.12.2026 (аудит тома, Часть XVIII, 352-а; только шапка): стратегии в открытых играх с двумя ходами на шаге и их цена — `OpenGameStrategies.v`; горизонт — бесконечный выбор на шаге и борелевские игры. 19.12.2026 (слово автора «Все А»: 438-А): правлен только итоговый комментарий — выигрышные стратегии в открытых играх названы по файлам OpenGameStrategies.v и FinitelyBranchingAndClosedGames.v (LPO при YesNoChoice); борелевская детерминированность остаётся горизонтом. Формулировки и доказательства прежние.
 
-**Lemmas (9):**
+**Lemmas (22):**
 
 | name | kind | role |
 |---|---|---|
@@ -8705,6 +9181,19 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `determinacy_ascent_height_is_omega` | Theorem | omega = OLim determinacy_rank_index — высота подъёма = ОРДИНАЛ-ПРОЦЕСС, не число |
 | `determinacy_ranks_unbounded` | Theorem | рунги неограниченны (forall B, exists n>B) — порождающий подъём, замыкание = role-limit |
 | `determinacy_is_ordinal_process_ascent` | Theorem | ★ КАПСТОУН: конечный рунг решён + открытый рунг=LPO + LEM схлопывает + высота=omega + нет максимального рунга |
+| `every_finite_stretch_of_stages_is_decided_without_a_premise` | Theorem |  |
+| `the_eventual_dichotomy_in_terms_of_winning` | Theorem |  |
+| `seen_by_mover` | Fixpoint |  |
+| `seen_by_mover_negb` | Lemma |  |
+| `seen_by_mover_twice` | Lemma |  |
+| `truncated_game` | Fixpoint |  |
+| `open_truncation` | Definition |  |
+| `open_condition` | Definition |  |
+| `truncation_of_a_length_condition` | Lemma |  |
+| `a_length_condition_gives_any_boolean_process` | Theorem |  |
+| `fired_by` | Fixpoint |  |
+| `fired_by_spec` | Lemma |  |
+| `the_eventual_dichotomy_over_truncations_of_open_games_is_LPO` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -8832,19 +9321,25 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Digs under the equipartition residual of EnergyAsActualizationRate.v: indifference (undistinguished configs carry equal weight) is derived constructively as the contrapositive of L4 via decidability of Qeq (no classic), and normalization gives the equipartition VALUE 1/N. So equipartition is not a soft separate bottom — its qualitative half IS L4.
 - **Role.** Reduction file in the spacetime/arrow descent: closes the qualitative->quantitative gap EquipartitionBedrock.v flagged. Self-contained (Stdlib QArith only; uses Qeq decidability, NOT classic). Sibling of EquipartitionRule.v / EquipartitionBedrock.v / TierThreeUniversality.v.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lqa Lia
+- **Imports.** Stdlib: QArith, Lqa, Lia, List, ZArith
 - **E/R/R.** _Elements:_ конфиги Config; вес weight : Config -> Q (априорная плотность); отношение distinguishes : Config -> Config -> Prop. _Roles:_ L4 = различие веса требует различающей причины (distinguishes); индифферентность = его контрапозиция; нормировка = веса в сумме 1. _Rules:_ L4: ~(weight a == weight b) -> distinguishes a b; индифферентность (выведена): ~distinguishes a b -> weight a == weight b; нормировка: k равных весов в сумме 1 => каждый = 1/k. _P4:_ равнораспределение <= L4 (Достаточное основание) + нормировка — ЯДРОВОЙ закон, не мягкое дно. Качественная половина = L4 (взвесить a над b = провести различение A>B; без основания запрещено). ОСТАТКИ (честно): (1) различимые микросостояния равновероятны нужно равновесие = конец P4-стрелы; (2) энергия=темп — L5/Нётер, спекулятивнее, НЕ формализую; (3) глубоко в интерпретации, тугой ранней структуры тут нет.
 - **Classical counterpart.** The principle of indifference / a-priori equiprobability (Laplace, Jaynes) and statistical-mechanics equipartition are classical; NEW is recasting the QUALITATIVE half as the contrapositive of L4 (Sufficient Reason) — undistinguished alternatives carry equal weight because a weight-difference would require a distinguishing reason — with the 1/N value from normalization.
 - **Tags.** foundation, equipartition, L4, sufficient-reason, indifference, no-classic, reduction, arrow, P4
 - **Notes.** 08.12.2026 (аудит foundation, шаг 18, слово автора «Все А - вноси»: 137-а): слова файла приведены к формулам, в конец добавлен раздел из пяти утверждений и итоговая заметка; прежние формулы не изменены; прежние 93 строки на своих номерах (16 изменены на месте). Заголовок: «indifference as the contrapositive of a premise about weights (L4: the text)». Что держат формулы. «L4» в файле — посылка секции Indifference, записанная прямо о весах: разница весов требует различающего основания; Config, distinguishes и weight произвольны; закон L4 проекта (LawsFromDistinction.v) в формулах файла не стоит, и то, что посылка есть L4 для весов, — чтение текста. indifference_from_L4 — контрапозиция посылки (Qeq разрешимо, без аксиом). Новое: indifference_gives_reason_up_to_double_negation (из безразличия посылка следует с точностью до двойного отрицания); reason_premise_iff_indifference (при разрешимом отношении distinguishes посылка и безразличие равносильны); reason_premise_can_fail (посылка — условие: есть веса, для которых она неверна); total_of_equal_weights и equipartition_of_undistinguished (при посылке, если в конечном списке никакие две альтернативы не различены и веса списка в сумме дают 1, каждый вес равен 1/N; доказано из indifference_from_L4 и equipartition_value — две половины файла соединены настоящей суммой). equipartition_value — формула k * w = 1 -> w = 1/k. Вне формул, как и сказано в шапке: равновероятность различимых микросостояний, равновесие, «энергия = темп». Счётчик: было 3 Qed, стало 8. Цена по Print Assumptions: все 8 утверждений закрыты. Поля title, topic, role и classical_counterpart карточки написаны до шага («Equipartition reduced to L4», «closes the qualitative->quantitative gap»): читать вместе с этой заметкой. [15.12.2026, решение автора 307-а: оценка 3 (new-framing) → 2 (new-framing). Основание: закон L4 проекта в формулы не входит (это чтение посылки о весах); посылка и безразличие — одно утверждение в двух видах; соседние файлы той же линии имеют 2.]
 
-**Lemmas (3):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
 | `indifference_from_L4` | Theorem | ★ ИНДИФФЕРЕНТНОСТЬ = контрапозиция L4: ~distinguishes a b -> weight a == weight b; конструктивно через Qeq_dec (0 аксиом, без classic) |
 | `equipartition_value_2` | Theorem | конкретный N=2: два равных веса в сумме 1 => каждый = 1/2 |
 | `equipartition_value` | Theorem | ★ общий N: k равных весов в сумме 1 => каждый = 1/k (значение равнораспределения из нормировки, field; lra) |
+| `indifference_gives_reason_up_to_double_negation` | Theorem |  |
+| `reason_premise_iff_indifference` | Theorem |  |
+| `reason_premise_can_fail` | Theorem |  |
+| `total_weight` | Fixpoint |  |
+| `total_of_equal_weights` | Lemma |  |
+| `equipartition_of_undistinguished` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -8868,7 +9363,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Classical counterpart.** Borel determinacy (Martin's theorem) classically climbs a COMPLETED tower of iterated power sets (Borel hierarchy up to ~omega_1); the finite-tree case here is the elementary BACKWARD-INDUCTION / Zermelo theorem (every finite game is determined). NEW is only the P4 framing: the completed tower is a ZFC-packaging artifact, not a P4 wall.
 - **Tags.** foundation, determinacy, backward-induction, former-wall, process-hierarchy, finite, no-tower, P4
 
-**Lemmas (4):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
@@ -8876,6 +9371,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `mover_wins` | Fixpoint | ★ обратная индукция: ход выигрышен, если есть ребёнок, после которого противник проигрывает (вложенный fix any по списку); тотальная вычислимая bool |
 | `finite_game_determined` | Theorem | ★ детерминированность: mover_wins g = true \/ = false (победитель определён, без завершённой башни) |
 | `game_mover_wins` | Example | конкретный счёт: mover_wins (GNode [GLeaf false; GLeaf true]) = true (vm-вычисление) |
+| `Win` | Inductive |  |
+| `Lose` | Inductive |  |
+| `any_neg` | Fixpoint |  |
+| `mover_wins_node` | Lemma |  |
+| `GameTree_ind'` | Lemma |  |
+| `any_neg_true` | Lemma |  |
+| `any_neg_false` | Lemma |  |
+| `backward_induction_sound` | Theorem |  |
+| `win_lose_exclusive` | Theorem |  |
+| `finite_game_strategically_determined` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -9040,13 +9545,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Stage 2 of the Process-Hierarchy direction: gives the DEPTH of the ascending role-type tower (Level n) — floor 0 (Level 0=nat) has decidable equality (rung 0, Element); floor 1 (Level 1=nat->bool) decision 'fires or never' is EXACTLY LPO; LEM decides floor 1 (rung collapses classically); LPO_omega->LPO (higher floor strictly stronger). The grading is constructive — visible only without LEM (i.e. via P4).
 - **Role.** Part of the foundation PROCESS-HIERARCHY/DETERMINACY work; stage 2 above ProcessHierarchyCore.v (the ascending role-type tower Level n) and over RoleLimitLadder.v (the omniscience rungs LPO/LPO_omega/LEM). Imports both. Establishes the floor<->rung correspondence's lower rungs + grading direction; NOT a full floor_n<->rung_n isomorphism.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith Lia; ToS: foundation.ProcessHierarchyCore; ToS: foundation.RoleLimitLadder
+- **Imports.** Stdlib: Arith, Lia, Bool; ToS: foundation.ProcessHierarchyCore; ToS: foundation.RoleLimitLadder
 - **E/R/R.** _Elements:_ булева g : Level 1 (роль-тип nat->bool); равенство на Level 0 = nat. _Roles:_ этаж = вопрос данной кванторной глубины; рунг = требуемое всеведение (завершённая бесконечность); LEM = оракул-схлоп. _Rules:_ этаж 0 разрешим (рунг 0, Element); этаж 1 = LPO (Sigma^0_1); LEM схлопывает этаж 1; LPO_omega -> LPO (выше строго сильнее). _P4:_ ГЛУБИНА этажа башни = РУНГ всеведения: сколько завершённой бесконечности требует вопрос на этом этаже. Градация КОНСТРУКТИВНА — классически (LEM) этаж 1 решается, рунг СХЛОПЫВАЕТСЯ, глубина плоская; видна лишь без LEM, то есть через P4. Честно: LEM/LPO — Prop-ГИПОТЕЗЫ, не аксиомы (0 аксиом); строятся НИЖНИЕ рунги (0=разрешимо, 1=LPO), полный изоморфизм этаж_n<->рунг_n не строится. Уровень: новое обрамление.
 - **Classical counterpart.** The constructive reverse-mathematics fact that 'does a binary sequence ever fire, or never?' (forall n, g n=false vs exists n, g n=true) is exactly LPO (the limited principle of omniscience), and that LEM decides it / classically it collapses, with LPO_omega strictly above LPO — all standard constructive RM (Bishop/Bridges); NEW is only the Element/role-limit 'depth = omniscience rung' framing tying a tower-floor (Level n role-type) to a rung of completed infinity.
 - **Tags.** foundation, process-hierarchy, LPO, omniscience, constructive, role-limit, P4, new-framing, determinacy-ascent
 - **Notes.** 09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 250-а): слова приведены к формулам на 10 строках. Что держат формулы: level0_decidable — равенство натуральных чисел разрешимо (Nat.eq_dec); decide_level1 — формула LPO, записанная через Level 1 (Level 1 раскрывается в nat -> bool), level1_decision_is_LPO верна по определению; lem_decides_level1 — то же, что RoleLimitLadder.lem_lpo; что без LEM этаж 1 не решается, формулы не утверждают (LPO здесь посылка, её отрицание не доказывается); LPO_omega -> LPO — факт лестницы (lpo_omega_lpo), вопроса об этаже 2 в формулах нет, строгость рунгов не доказывается. Добавлены три утверждения без аксиом: the_level1_question_is_the_LPO_formula (decide_level1 = LPO: равенство двух высказываний); equality_on_level1_with_a_witness_is_LPO (вопрос этажа 0 — равенство — на этаже 1 со свидетелем равносилен LPO); equality_on_level1_without_a_witness_is_WLPO (тот же вопрос без свидетеля равносилен WLPO). Вместе: один вопрос этажом выше стоит рунг. В хвосте подключён Bool стандартной библиотеки. Сами равносильности известны в конструктивной обратной математике; здесь они записаны на башне Level. Чтение: глубина этажа = рунг всеведения; градация видна лишь через P4. Утверждений 7 (было 4), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были. 15.12.2026 (аудит тома, Часть XVIII, 352-а; только шапка): рунг отвечает глубине вопроса, а не высоте этажа; рунг для всякой глубины — `QuantifierDepthLadder.v`.
 
-**Lemmas (5):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
@@ -9055,6 +9560,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `level1_decision_is_LPO` | Lemma | ★ это РОВНО LPO: decide_level1 <-> LPO (этаж 1 = рунг Sigma^0_1) |
 | `lem_decides_level1` | Lemma | градация конструктивна: LEM -> decide_level1 (классически рунг схлопывается) |
 | `hierarchy_depth_is_omniscience_grading` | Theorem | ★ КАПСТОУН: этаж 0 разрешим + этаж 1=LPO + LEM схлопывает + LPO_omega->LPO (восходящая градация, видимая лишь через P4) |
+| `the_level1_question_is_the_LPO_formula` | Theorem |  |
+| `equality_on_level1_with_a_witness_is_LPO` | Theorem |  |
+| `equality_on_level1_without_a_witness_is_WLPO` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -9073,13 +9581,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Models a binary distinction (2 branches, 1 committed) and the unchosen branch's fate (retained-inaccessible if permanent, else annihilated=0), with entropy_cost = the inaccessible count; proves the floor value = branches-committed = 1 bit (binarity L2), is positive iff permanent, and that annihilation (the only free option) is ~P4. The header then CORRECTS itself: positivity actually rests on RECORDING (present encodes the fact), not on P4-determinacy.
 - **Role.** Part of the foundation GRAVITY-ARROW/thermodynamics descent (Landauer* node); an honest 'reduces to ToS laws vs imported principle' analysis that flags its own irreducible import. Self-contained (Stdlib only); cross-references RecordingVsDeterminacy.v for the correction that splits metaphysical determinacy (P4) from physical recording.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith Lia
+- **Imports.** Stdlib: Arith, Lia; ToS: foundation.RecordingFromP4
 - **E/R/R.** _Elements:_ 2 ветви (бинарно, L2); зафиксированная ветвь (1); судьба невыбранной ветви; счёт недоступных различений. _Roles:_ постоянство (P4-флаг permanent) = судьба 'удержана-недоступной'; бинарность = счёт (2-1); энтропия = счёт. _Rules:_ P4 => удержана; бинарность => удержано = 2-1 = 1; энтропия=счёт => cost=1; аннигиляция (=~P4) => 0; cost>0 <=> permanent. _P4:_ ВОПРОС (разобран, не пред-решён): сводится ли пол Ландауэра к P4? Значение(=1) <= бинарность L2; единица <= прокси энтропия=счёт. ИЗНАЧАЛЬНО заявлено: положительность <= P4 (аннигиляция=~P4 бесплатна). КОРРЕКЦИЯ (RecordingVsDeterminacy.v): это ПЕРЕОЦЕНКА — смешаны метафизическая определённость (P4: прошлое — фиксированный факт) и физическая ЗАПИСЬ (настоящее кодирует факт = ландауэровский бит); определённое прошлое может быть НЕ записано. Значит положительность опирается на ЗАПИСЬ (отдельный принцип), НЕ на P4. Уровень: редукция импорта к основанию + честный (само-исправленный) остаток.
 - **Classical counterpart.** Landauer's principle (>=k_B ln2 per irreversible bit erasure; floor = 1 bit = log2(2)) is a fundamental result of the physics of information (Landauer 1961; Bennett); NEW is only the E/R/R decomposition of the floor into ToS laws (value <= binarity L2, unit <= entropy=count proxy) and the self-corrected analysis of WHETHER its positivity reduces to P4-permanence — the file itself concludes (via a CORRECTION) that positivity rests on RECORDING, a separate principle, NOT on P4.
 - **Tags.** foundation, landauer, information-physics, P4, recording, import-vs-derived, honest-residual, self-correction, new-framing, thermodynamics-descent
 - **Notes.** Аудит foundation, шаг 8 (07.12.2026, слово автора «Все А - делай», вопросы 124-а, 125-а). Шапка: прежняя поправка получила номер 1, добавлена поправка 2 (по RecordingFromP4.v запись следует из P4 в чтении «только дописывание»: положительность <= запись <= P4-как-дописывание) и абзац «WHAT THE FORMULAS OF THIS FILE HOLD» (цена задана флагом; P4 в формулы файла не входит). Комментарии к определению, шести теоремам и итогу приведены к формулам; имена и формулы прежние. Новый последний раздел связывает флаг с моделью дописывания (импорт foundation.RecordingFromP4): step (сохранённое прошлое дописывает выбор, стёртое оставляет запись прежней); cost_is_record_growth (цена шага равна приросту записи); kept_step_encodes_choice; floor_positive_iff_choice_recorded (цена положительна ровно тогда, когда две ветви выбора дают два разных настоящих). Без аксиом. Граница: сохранить или стереть задано флагом; что прошлое сохраняется, формулой не выведено. Счёт Qed: 6 -> 9.
 
-**Lemmas (10):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
@@ -9093,6 +9601,10 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `floor_positive_from_permanence` | Theorem | ★ пол ПОЛОЖИТЕЛЕН для постоянного прошлого (0 < entropy_cost true) — изначально приписано P4, исправлено на ЗАПИСЬ |
 | `floor_iff_permanent` | Theorem | ★ cost>0 <=> permanent: пол СУЩЕСТВУЕТ ровно из-за постоянства (аннигиляция = ~P4) |
 | `landauer_floor_reduced` | Theorem | ★ КАПСТОУН: значение=L2 + =1 + положителен + free=~P4 + iff-permanent (редукция по модулю прокси R1 и чтения R2) |
+| `step` | Definition |  |
+| `cost_is_record_growth` | Theorem |  |
+| `kept_step_encodes_choice` | Theorem |  |
+| `floor_positive_iff_choice_recorded` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -9216,7 +9728,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** P4, append-only, recording, arrow-of-time, correction, new-framing, spacetime-gravity
 - **Notes.** Аудит foundation, шаг 8 (07.12.2026, слово автора «Все А - делай», вопросы 124-а, 125-а). К модели «актуализация = дописывание» добавлены утверждения с содержанием, без аксиом: actualize_adds_one_entry (шаг добавляет ровно одну запись); past_is_beginning_of_present и past_stays_beginning_at_all_later_stages (прошлое остаётся началом настоящего после любого числа дальнейших шагов; вспомогательная actualize_many_is_append); actualize_loses_nothing (по настоящему восстанавливаются прошлое и выбор) и actualize_encodes_choice (две ветви дают два разных настоящих). Имя forgetting_not_actualization теперь несёт общее утверждение (если начало b отличается от прошлого a, никакая актуализация не ведёт из a в b); прежняя формула о двух списках оставлена как forgetting_witness. Итог recording_from_p4: четвёртый конъюнкт — общий, добавлен пятый (ничто не теряется). Шапка получила абзац «WHAT THE FORMULAS HOLD»: дописывание — определение модели; что это верное чтение P4 — довод прозой. Счёт Qed: 5 -> 12.
 
-**Lemmas (7):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
@@ -9224,7 +9736,14 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `actualize` | Definition | P4-актуализация = append выбранной ветви: a ++ [choice] (никогда не удаляет) |
 | `actualize_conserves_past` | Theorem | ★ прошлое = дословный префикс настоящего: exists s, actualize a c = a ++ s (записано) |
 | `actualize_keeps_oldest` | Theorem | древнейшее различие остаётся в голове: hd_error (actualize a c) = hd_error a (a<>[]) |
+| `actualize_adds_one_entry` | Theorem |  |
+| `past_is_beginning_of_present` | Theorem |  |
+| `actualize_many_is_append` | Lemma |  |
+| `past_stays_beginning_at_all_later_stages` | Theorem |  |
+| `actualize_loses_nothing` | Theorem |  |
+| `actualize_encodes_choice` | Theorem |  |
 | `forgetting_not_actualization` | Theorem | ★ перезапись прошлого не есть append: ~ exists s, [false] = [true] ++ s (=~P4) |
+| `forgetting_witness` | Theorem |  |
 | `actualize_only_appends` | Theorem | всякая актуализация — только добавление вперёд: actualize a c = a ++ [c] |
 | `recording_from_p4` | Theorem | ★ капстоун: запись редуцируется к P4-как-append (сохранение+древнейшее+append+забывание=~P4) |
 
@@ -9324,7 +9843,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, su-n, born-rule, L2, potentiality, role-limit, interference, P4, synthesis
 - **Notes.** STATUS header says '14 Qed' but actual Qed. count is 10 (drift). 0 own axioms (imports no ToS axiom module here; uses only QArith). Born p=2 uniqueness is delegated to BornRuleDescent (cited, not in-file). 08.12.2026 (аудит foundation, шаг 17, слово автора «Все А - вноси»: 136-а): слова файла приведены к формулам, в конец добавлен раздел из 17 утверждений и итоговая заметка; прежние формулы и метки таблицы status не изменены; прежние 261 строка на своих номерах (47 изменены на месте). Заголовок: «two roles, rational amplitudes: potential and poles (the way to SU(N): the text)». Что держат формулы. Модель: состояние — пара рациональных амплитуд над двумя ролями; L2_holds_on_actualized, superposition_is_potential_not_both, resolution_actualizes следуют сразу из определений «актуализованный полюс» и «в потенциале»; запись Distinction не импортируется. Показатель: rotation_invariant_exponent_is_two — при натуральном p >= 1 вес |a|^p + |b|^p сохраняется всеми вращениями ровно при p = 2 (свидетель only_exponent_two_preserved: вращение (3/5, 4/5) на полюсе (1, 0); вес 7/5 при p = 1, 1 при p = 2, меньше 1 от p = 3); что вес обязан сохраняться вращениями — вход (BornRuleDescent: NormChoice = PositedInput), вес как вероятность — горизонт. Определитель: form_preserving_det_square — матрица, сохраняющая dist_form, имеет det·det = 1; form_preservers_have_both_det_signs — у вращений det = 1, у swap det = −1, у смены знака (global_phase) det = 1; в модели det = 1 — дополнительный отбор, чтение «общая фаза выносится из U(N)» относится к комплексным амплитудам. Интерференция в терминах модели: signed_potentials_sum_to_a_pole — сумма состояний в потенциале (1, 1) и (1, −1) есть актуализованный полюс; nonneg_potentials_stay_potential — при неотрицательных амплитудах сумма остаётся в потенциале. Таблица status записана рукой: linearity_is_potentiality_not_posit, no_antilaw_posit и третий конъюнкт born_exponent_is_derived читают её метки; о строке Continuity формулы в файле нет. N ролей, комплексные амплитуды, группа SU(N) — горизонт. Счётчик: было 14 Qed (в карточке стояло 10), стало 31. Цена по Print Assumptions: все 31 утверждение закрыты. Поля title, topic и classical_counterpart карточки написаны до шага и говорят больше формул («derives unitarity/det=1», «Born exponent 2 = unique rotation invariant»): читать вместе с этой заметкой.
 
-**Lemmas (32):**
+**Lemmas (54):**
 
 | name | kind | role |
 |---|---|---|
@@ -9360,6 +9879,28 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `no_antilaw_posit` | Theorem | ★ ни одно требование не есть Posit — ¬L2-чтение снято |
 | `born_exponent_is_derived` | Theorem | ★ показатель Борна 2 ВЫВЕДЕН: 2-норма хранится, 1-норма ломается ⟹ status=Derived |
 | `role_to_SUN_attempt` | Theorem | ★ капстоун: L2-сохранение ∧ потенциал ∧ унитарность ∧ фаза ∧ интерференция ∧ нет постулата |
+| `qpow` | Fixpoint |  |
+| `pow_weight` | Definition |  |
+| `qpow_comp` | Lemma |  |
+| `qpow_pos` | Lemma |  |
+| `pow_weight_two` | Lemma |  |
+| `square_weight_preserved` | Theorem |  |
+| `pow_weight_rotated_pole` | Lemma |  |
+| `pow_weight_pole` | Lemma |  |
+| `rotated_pole_weight_decreases` | Lemma |  |
+| `rotated_pole_weight_below_one` | Lemma |  |
+| `only_exponent_two_preserved` | Theorem |  |
+| `rotation_invariant_exponent_is_two` | Theorem |  |
+| `det2` | Definition |  |
+| `form_preserving_det_square` | Theorem |  |
+| `rot_det_one` | Lemma |  |
+| `swap_det_minus_one` | Lemma |  |
+| `global_phase_det_one` | Lemma |  |
+| `form_preservers_have_both_det_signs` | Theorem |  |
+| `add_states` | Definition |  |
+| `signed_potentials_sum_to_a_pole` | Theorem |  |
+| `nonneg_state` | Definition |  |
+| `nonneg_potentials_stay_potential` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -9414,13 +9955,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Размер-последовательность N:nat->Q (норма на конечной ступени). RegularLimit = sup ограничен (Вид I), SingularLimit = неограничен (Вид II). Дайл = отношение роста: c<1->I, r>1->II, r=1 критично (оба вида). NS-энстрофия = r=1 член.
 - **Role.** Капстоун нити NS/zeta-стен. Переиспользует is_cauchy (CauchyReal) и iterate_is_cauchy/is_contraction (FixedPoint) как Вид-I сертификат без дублирования. Импортируется navier_stokes/GalerkinFiniteRegularity.v (#1914).
 - **Counts.** Qed 46 / Admitted 0 / axioms 1
-- **Imports.** Stdlib.QArith/Qabs/Lia/ZArith/Arith; Lqa; ToS.ToS_Axioms (classic=L3); ToS.CauchyReal (is_cauchy); ToS.FixedPoint (is_contraction,iterate,iterate_is_cauchy)
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Arith, Lqa; ToS: ToS_Axioms; ToS: CauchyReal; ToS: FixedPoint
 - **E/R/R.** _Elements:_ Конечные ступени N n — актуальные рациональные нормы (энстрофия Omega_K, частичная сумма, модуль итерата); хвост (моды >K) — ещё не актуальная часть. _Roles:_ RegularLimit/SingularLimit — два слоя границы финитизации H1; дайл (отношение роста) делает членство разрешимым-в-принципе; Вид II — честный контейнер открытого аналитического слоя. _Rules:_ Исчерпываемость species_dichotomy = L3 (исключённое третье на ограниченности, через classic; De Morgan-проталкивание не-через-forall). Сертификаты: c<1 (decay_regular), r>1 (growth_singular); r=1 — дайл молчит, решает тонкая структура. _P4:_ Конечные ступени ограничены (вынуждено); равномерная-над-ступенями граница = роль-предел = потенциальна. NS = r=1 критич. член, классифицирован L3, какой вид — Millennium-зазор.
 - **Classical counterpart.** Bolzano-Weierstrass / Banach (contraction r<1) / convergence-vs-boundedness (pointwise vs uniform); harmonic series divergence (2^m doubling); Basel sum<2 (telescope); bounded-vs-unbounded = excluded middle. Ново: только E/R/R-стратификация границы финитизации H1 на два вида с явным дайлом, и наблюдение что флагман 'процесс, а не стена' покрывает лишь Вид I.
 - **Tags.** role-limit, H1, finitization-boundary, P4, L3, navier-stokes, cauchy, banach, harmonic, basel, no-overclaim
-- **Notes.** 09.12.2026 (аудит foundation, шаг 53, слово автора «Все А - делай»: 278-а): слова приведены к формулам на 23 строках. Что держат формулы: RegularLimit N — одна граница на все ступени, SingularLimit N — всякая граница превзойдена; они исключают друг друга без аксиом (regular_not_singular). Исчерпаемость (not_regular_singular, species_dichotomy) стоит на classic — это достаточность; добавлена цена снизу: the_dichotomy_over_all_sequences_gives_LPO (из дихотомии для всех последовательностей следует LPO; та же формула носит имя LPO в DynamicBoundaryLPO.v и RoleLimitLadder.v). Что дихотомия ЕСТЬ L3 — чтение; обратное (из LPO следует дихотомия) не доказано. Признаки: decay_regular (от c < 1 читается только невозрастание — a_nonincreasing_sequence_is_regular), growth_singular, cauchy_regular, contraction_regular. Граница: отношение r в файле не определено, r = 1 — чтение; формулой — neither_certificate_holds_for_cap_or_its_shifts и neither_certificate_holds_for_lin_or_its_shifts (ни один из двух признаков не выполняется для cap, для lin и для их сдвигов); cap ограничена, lin нет (cap_regular, lin_singular). NS: ns_regular — другое имя RegularLimit, ns_is_classified — species_dichotomy для любой последовательности; энстрофии, усечения K и уравнения в формулах нет; последовательность по K не построена ни здесь, ни в navier_stokes/GalerkinFiniteRegularity.v; какого она вида — горизонт. Добавлены определение seen_true и семь утверждений (среди них вспомогательные seen_true_spec, seen_true_at, cap_increases). Утверждений 39 → 46; на classic четыре (not_regular_singular, species_dichotomy, ns_is_classified, role_limit_species_capstone), остальные 42 замкнуты в глобальном контексте.
+- **Notes.** 09.12.2026 (аудит foundation, шаг 53, слово автора «Все А - делай»: 278-а): слова приведены к формулам на 23 строках. Что держат формулы: RegularLimit N — одна граница на все ступени, SingularLimit N — всякая граница превзойдена; они исключают друг друга без аксиом (regular_not_singular). Исчерпаемость (not_regular_singular, species_dichotomy) стоит на classic — это достаточность; добавлена цена снизу: the_dichotomy_over_all_sequences_gives_LPO (из дихотомии для всех последовательностей следует LPO; та же формула носит имя LPO в DynamicBoundaryLPO.v и RoleLimitLadder.v). Что дихотомия ЕСТЬ L3 — чтение; обратное (из LPO следует дихотомия) не доказано. Признаки: decay_regular (от c < 1 читается только невозрастание — a_nonincreasing_sequence_is_regular), growth_singular, cauchy_regular, contraction_regular. Граница: отношение r в файле не определено, r = 1 — чтение; формулой — neither_certificate_holds_for_cap_or_its_shifts и neither_certificate_holds_for_lin_or_its_shifts (ни один из двух признаков не выполняется для cap, для lin и для их сдвигов); cap ограничена, lin нет (cap_regular, lin_singular). NS: ns_regular — другое имя RegularLimit, ns_is_classified — species_dichotomy для любой последовательности; энстрофии, усечения K и уравнения в формулах нет; последовательность по K не построена ни здесь, ни в navier_stokes/GalerkinFiniteRegularity.v; какого она вида — горизонт. Добавлены определение seen_true и семь утверждений (среди них вспомогательные seen_true_spec, seen_true_at, cap_increases). Утверждений 39 → 46; на classic четыре (not_regular_singular, species_dichotomy, ns_is_classified, role_limit_species_capstone), остальные 42 замкнуты в глобальном контексте. Imports note (hand-written, moved from the imports field 2026-12-23): ToS.ToS_Axioms (classic=L3) | ToS.CauchyReal (is_cauchy) | ToS.FixedPoint (is_contraction,iterate,iterate_is_cauchy).
 
-**Lemmas (27):**
+**Lemmas (56):**
 
 | name | kind | role |
 |---|---|---|
@@ -9430,27 +9971,56 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `not_regular_singular` | Lemma | не-Вид-I -> Вид II (через classic) |
 | `species_dichotomy` | Theorem | исчерпываемость двух видов = L3 |
 | `decays_geometrically` | Definition | субкритический дайл c<1 |
+| `decay_monotone` | Lemma |  |
 | `decay_regular` | Lemma | c<1 -> Вид I |
 | `qmax/maxabs/maxabs_ge` | Definition/Fixpoint/Lemma | конечный max-помощник для моста Cauchy |
+| `qmax_l` | Lemma |  |
+| `qmax_r` | Lemma |  |
 | `cauchy_regular` | Lemma | МОСТ: is_cauchy (CauchyReal) -> RegularLimit |
 | `contraction_regular` | Theorem | сжатие -> Вид I, через iterate_is_cauchy (Банах проекта) |
 | `Q_unbounded_nat` | Lemma | nat неограничен в Q (Архимед) |
+| `injZ_S_pos` | Lemma |  |
+| `injZ_S_succ` | Lemma |  |
+| `halfpow` | Fixpoint |  |
+| `halfpow_nonneg` | Lemma |  |
+| `half_nonneg` | Lemma |  |
+| `half_lt_one` | Lemma |  |
+| `halfpow_step` | Lemma |  |
+| `halfpow_decay` | Lemma |  |
 | `halfpow_regular` | Lemma | свидетель (1/2)^n: субкр. Вид I |
+| `cap` | Definition |  |
 | `cap_regular` | Lemma | свидетель 2-1/(n+1): маргин. r=1 Вид I |
+| `lin` | Definition |  |
 | `lin_singular` | Lemma | свидетель n: маргин. r=1 Вид II |
 | `grows_geometrically` | Definition | суперкритический дайл r>1 |
 | `grow_additive/grow_ge_init/grow_pos` | Lemma | аддитивная нижняя граница r^n роста |
 | `growth_singular` | Lemma | r>1 -> Вид II |
+| `pow2` | Fixpoint |  |
+| `pow2_grows` | Lemma |  |
 | `pow2_singular` | Lemma | свидетель 2^n: суперкр. Вид II |
 | `Qinv_antitone` | Lemma | инверсия антитонна на положительных (общий помощник) |
+| `basel` | Fixpoint |  |
+| `basel_S` | Lemma |  |
 | `basel_bound` | Lemma | Sum 1/n^2 <= 2-1/n (телескоп) |
 | `basel_regular` | Lemma | свидетель Sum 1/n^2: канонический сходящийся Вид I |
+| `harmonic` | Fixpoint |  |
+| `harmonic_S` | Lemma |  |
 | `harmonic_block` | Lemma | блок (p,p+k] добавляет >= k/(p+k) |
+| `twopow` | Fixpoint |  |
+| `twopow_pos` | Lemma |  |
 | `harmonic_double` | Lemma | H(2^m) >= 1+m/2 (удвоение) |
 | `harmonic_singular` | Lemma | свидетель Sum 1/n: канонический расходящийся Вид II |
 | `ns_regular/ns_is_classified` | Definition/Theorem | NS-регулярность = RegularLimit Omega; классифицирована L3 |
 | `canonical_witnesses` | Theorem | Sum 1/n^2 (Вид I) /\ Sum 1/n (Вид II) — классическая пара через порог p=1 |
 | `role_limit_species_capstone` | Theorem | капстоун: дихотомия + взаимоискл + оба сертификата + мост + оба вида на r=1 |
+| `a_nonincreasing_sequence_is_regular` | Theorem |  |
+| `seen_true` | Fixpoint |  |
+| `seen_true_spec` | Lemma |  |
+| `seen_true_at` | Lemma |  |
+| `the_dichotomy_over_all_sequences_gives_LPO` | Theorem |  |
+| `cap_increases` | Lemma |  |
+| `neither_certificate_holds_for_cap_or_its_shifts` | Theorem |  |
+| `neither_certificate_holds_for_lin_or_its_shifts` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -9470,7 +10040,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Polynomial Bezout identity for homogeneous evaluation phom, explicit Liouville rational-approximation barrier for irrational algebraic processes, algebraic identity between Newton sqrt steps and dyadic Pell doubling, and full 0-axiom transcendence of the Liouville factorial series over Z[x].
 - **Role.** Flagship bridge between Part III.4 (Pell/Newton over Q) and Part XI.2/XI.6 (algebraic degree barrier vs transcendental role-limits). Builds on H1AlgebraicElement.v and LiouvilleBeyondAlgebraic.v.
 - **Counts.** Qed 51 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa List; ToS: CauchyReal foundation.H1AlgebraicElement foundation.LiouvilleBeyondAlgebraic
+- **Imports.** Stdlib: ZArith, Znumtheory, QArith, Qabs, Lia, Lqa, List, Arith, Factorial, Wf_nat, Setoid, Morphisms; ToS: algebra.RationalRootTest; ToS: foundation.H1AlgebraicElement; ToS: foundation.LiouvilleBeyondAlgebraic; ToS: process.ProcessCore
 - **E/R/R.** _Elements:_ целочисленные многочлены list Z, рациональные приближения p/q, частичные суммы Лиувилля lsum n и диадические пары Пелля (x_k, y_k). _Roles:_ алгебраический корень степени d как role-limit со степенным барьером 1/q^d; ряд Лиувилля как трансцендентный role-limit за пределами всех степеней. _Rules:_ тождество Безу q^d P(x) = (qx-p)Q(x) + phom(P,p,q); оценка \|phom\| >= 1 вне рациональных корней; удвоение нормы Пелля x_k^2 - D y_k^2 = 1. _P4:_ вся трансцендентность выражена как невозможность зануления P(lsum n) -> 0 на конечных рациональных стадиях без привлечения завершённого поля R или несчётности.
 - **Classical counterpart.** Liouville theorem (1844) on Diophantine approximation of algebraic numbers and transcendence of Liouville constant; Newton-Raphson / Pell doubling equivalence. Classical ZFC textbooks often prove existence of transcendentals non-constructively via Cantor uncountability of R; HERE concrete transcendence of the entire ~~-class of sum 2^(-k!) is proved constructively over Q with 0 axioms.
 - **Tags.** transcendence, liouville, pell, newton, diophantine, P4, 0-axioms
@@ -9706,13 +10276,14 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** P4, L5, L1, finite-actuality, potential-infinity, F-18, 0-axioms
 - **Notes.** Файл написан при сверке 04.12.2026 по слову автора «Давай выведем из L5»: собран вне дерева, все 22 объявления Closed under the global context (Print Assumptions); 15 Qed + 2 Defined.
 
-**Lemmas (22):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
 | `SequentialActSystem` | Record | система актов, стоящих в ряд: история, уровень, тождественность, правило «уровень завершается раньше следующего» |
 | `performed_by` | Definition | акт совершён к моменту t |
 | `sid_actual_at` | Definition | элемент с номером n актуален на стадии |
+| `opt_list` | Definition |  |
 | `performed_upto` | Fixpoint | список актов, совершённых к моменту t |
 | `performed_upto_complete` | Lemma | всякий совершённый к моменту t акт стоит в списке |
 | `performed_upto_length` | Lemma | длина списка не больше t+1 |
@@ -9820,7 +10391,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, distinction, excluded-middle, binarity, totality, classic
 - **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 14 объявлений 11 Closed under the global context; опираются на аксиомы (3): classic_decides, totality_completes, distinction_of_is_actualization. Локально в файле вводится двухэлементный тип Side := Pos | Neg (отличный по именам конструкторов от Side := Marked | Unmarked в Binarity.v). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 28, слово автора «Все А - делай»: 166-а): слова файла приведены к формулам; 20 строк изменены на месте, прежние 217 строк на своих номерах, имена и формулы прежних теорем не менялись (на них ссылаются том, страница «Формализация» и два файла-импортёра). Что держат формулы: L3_binarity верна для всякого высказывания и посылок не читает; pending_binarity читает одну половину со-определения и есть L3_binarity для положительной стороны (pending_sides_are_P_or_not_P); запись PendingDistinction — высказывание вместе со вторым, равносильным его отрицанию, и «незавершённость» полем записи не выражена. Новый раздел 7 (7 утверждений без аксиом): тип двух клеток Side связан с актами — завершённый акт занимает ровно одну клетку (completed_occupies_exactly_one_cell), незавершённый никогда не две (pending_never_two_cells; читает поле p_exclusive), а «ни одной клетки» для него опровержимо (pending_no_cell_is_refutable); исключительность следует из со-определения (codef_gives_exclusive); клетка незавершённого акта находится ровно тогда, когда его положительная сторона решена (pending_cell_iff_decided); «у каждого незавершённого акта клетка уже есть» равносильно закону исключённого третьего, обе стороны без аксиомы (every_pending_has_cell_iff_excluded_middle). Недоказуемость тотальности в исчислении и модели Крипке — ссылка на внешний факт, не утверждение файла; формула, опровергнутая в TotalityNow.v, classic не содержит. Цена: classic_decides, totality_completes и distinction_of_is_actualization — на Classical_Prop.classic; остальные 13 утверждений замкнуты.
 
-**Lemmas (14):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
@@ -9838,6 +10409,15 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `classic_decides` | Lemma | Переформулировка аксиомы classic: каждое высказывание P удовлетворяет предикату decided |
 | `totality_completes` | Theorem | Теорема (через classic): каждое PendingDistinction допускает завершение до Distinction с теми же сторонами |
 | `distinction_of_is_actualization` | Theorem | Дефиниционное равенство distinction_of P = actualize (pending_of P) (classic P) |
+| `cell_of_completed` | Definition |  |
+| `cell_of_pending` | Definition |  |
+| `completed_occupies_exactly_one_cell` | Theorem |  |
+| `pending_never_two_cells` | Theorem |  |
+| `pending_no_cell_is_refutable` | Theorem |  |
+| `codef_gives_exclusive` | Theorem |  |
+| `pending_sides_are_P_or_not_P` | Theorem |  |
+| `pending_cell_iff_decided` | Theorem |  |
+| `every_pending_has_cell_iff_excluded_middle` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -9927,7 +10507,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, comparison, data-levels, boolean-model, 0-axioms
 - **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Имена category_mistake_iff и switch_invalidates звучат содержательнее своих формулировок: первая является свойством andb_false_iff, вторая — проверкой неравенства первых компонент двух первых пар в списке (nat * nat). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 22, слово автора 147-а; правка передана чатом линии И): слова над comparable_downward приведены к формуле — стороны, сравнимые на уровне, сравнимы на каждом более общем уровне, вплоть до данных (в файле меньший rank — данные); формулы не менялись. 09.12.2026 (аудит foundation, шаг 50, слово автора «Все А - делай»: 262-а): слова приведены к формулам на 3 строках; канон АР4 в шапке не менялся, имена прежних утверждений не менялись. Что держат формулы: лестница вписана посылкой wellformed (у профиля с ярусом есть все нижние); char_needs_quality, quality_needs_info, info_needs_data — её частные случаи; comparable_at — конъюнкция двух ярусов, category_mistake_iff её развёртывает, comparable_downward переносит сравнимость на нижние ярусы для правильных сторон; valid — у каждой записи мерило первой; switch_invalidates — смена мерила на второй записи. Новое (всё без аксиом): top_only и the_ladder_is_the_premise_not_a_fact_about_every_profile — профиль с одним верхним ярусом правильным не является: лестница в формулах — посылка о профиле; a_wellformed_profile_is_a_threshold — правильный профиль есть порог, в точности ярусы ниже некоторой высоты; uniform_iff — однородность, прочитанная по записям; valid_iff_one_measure — список действителен ровно тогда, когда на всех записях одно мерило; a_switch_of_measure_anywhere_invalidates — смена мерила в любом месте делает список недействительным. Утверждений 10 → 15, все «Closed under the global context».
 
-**Lemmas (18):**
+**Lemmas (24):**
 
 | name | kind | role |
 |---|---|---|
@@ -9949,6 +10529,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `uniform_valid` | Theorem | Список пар с единым тегом меры m на всём протяжении корректен (valid = true) |
 | `switch_invalidates` | Theorem | Смена тега меры между первым и вторым элементами (m1 <> m2) делает список некорректным (valid = false) |
 | `comparison_canon` | Theorem | Итоговая конъюнкция трёх свойств: спуск от LCharacteristic к LData, критерий ошибки этажа и инвалидация при смене меры |
+| `top_only` | Definition |  |
+| `the_ladder_is_the_premise_not_a_fact_about_every_profile` | Theorem |  |
+| `a_wellformed_profile_is_a_threshold` | Theorem |  |
+| `uniform_iff` | Lemma |  |
+| `valid_iff_one_measure` | Theorem |  |
+| `a_switch_of_measure_anywhere_invalidates` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -10130,7 +10716,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, distinction, co-definition, excluded-middle, potentiality, classic
 - **Notes.** Фактический счёт: 40 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 46 объявлений 41 Closed under the global context; опираются на аксиомы (5): distinction_proof_fields_irrelevant, distinction_determined_by_sides, every_distinction_canonical_up_to_iff, distinction_of_by_steps, distinction_of_by_steps_eq. В шапке честно указано: 40 Qed (плюс 1 тактическое определение distinction_of_by_steps через Defined) и ровно один изолированный классический блок (раздел 6, где 5 деклараций зависят от Classical_Prop.classic; в комментарии шапки написано «four statements», так как вспомогательная лемма distinction_proof_fields_irrelevant посчитана вместе со следствием). Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 30, слово автора «Все А - делай»: 174-а): шапка и комментарий раздела 3 говорят теперь, что L2_from_codefinition и L4_from_codefinition читают прямую половину со-определения (n -> ~ p), а она и есть непересечение в другой записи; L2 и L4 в перечне — одно утверждение (L4_form_iff_L2_form); шаг вывода делает бинарность, из обратной половины. Тезис автора от 13.11.2026 о трёх случаях (различение есть, его нет, есть потенциал) оставлен в шапке дословно. Добавлен раздел 8 (пять утверждений, без аксиом): codefinition_is_nonoverlap_and_return — со-определение есть в точности «непересечение» и «отрицание одной стороны возвращает другую»; binarity_from_backward_half — бинарность читает только обратную половину; is_or_is_not_irrefutable — «различение есть или его нет» нельзя опровергнуть; is_or_is_not_everywhere_iff_EM — выдать этот выбор для всякой пары сторон равносильно исключённому третьему; every_distinction_canonical_closed — прежняя теорема о каноническом различении в записи без аксиомы. Итоговая заметка в конце файла говорит, что держат формулы: формула потенциала potential_on есть со-определение сторон и условия «сторона не назначена» не ставит; potential_cannot_be_absent и no_partial_distinction — одно утверждение в двух записях; в формулах потенциал — место, где выбор между «есть» и «нет» ещё не дан (чтение аудита, так и помечено). Утверждений 45: 41 без аксиом, четыре утверждения раздела 6 — на Classical_Prop.classic, как было.
 
-**Lemmas (46):**
+**Lemmas (51):**
 
 | name | kind | role |
 |---|---|---|
@@ -10180,6 +10766,11 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `exhaustive_alone_is_no_distinction` | Theorem | Существование исчерпывающей пары (True, True), не дающей ни потенциала, ни актуального различения |
 | `potential_is_actual_iff_decided` | Theorem | При наличии потенциала его актуальность равносильна разрешённости положительной стороны (p \/ ~p) |
 | `every_potential_completes_iff_EM` | Theorem | Утверждение «всякий потенциал актуализируется» конструктивно эквивалентно закону исключённого третьего |
+| `codefinition_is_nonoverlap_and_return` | Theorem |  |
+| `binarity_from_backward_half` | Theorem |  |
+| `is_or_is_not_irrefutable` | Theorem |  |
+| `is_or_is_not_everywhere_iff_EM` | Theorem |  |
+| `every_distinction_canonical_closed` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -10360,13 +10951,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Replaces prose/True placeholders in Core_ERR and Roles.v with two small Stdlib-only models: a strictly nested three-step predicate chain (functioning -> belonging -> existence) witnessed on nat (0, 1, 2), and status defined as rule application status rule e := rule e.
 - **Role.** Standalone clarifying supplement closing interpretive placeholders from TheoryOfSystems_Core_ERR (§9.6-9.7) and Roles.v without ToS imports.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat, Lia
+- **Imports.** Stdlib: PeanoNat, Lia; ToS: TheoryOfSystems_Core_ERR; ToS: Roles
 - **E/R/R.** _Elements:_ Abstract carrier E (with concrete witness nat: 0, 1, 2) and status codomain St (witness bool) _Roles:_ Membership predicate member, role predicate role_filter, and status-assigning rule E -> St _Rules:_ L5 presupposition hypothesis (forall e, role_filter e -> member e) and functional determination of status by (rule, element) _P4:_ Minimalist finite/elementary predicate encoding; explicitly disclaims ontological depth beyond strict implication and relationality
 - **Classical counterpart.** Nested unary predicates (role_filter -> member -> True) with a 3-point nat separating model, and plain function application (rule : E -> St).
 - **Tags.** foundation, ERR, levels-of-being, status, exposition, 0-axioms
 - **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Философские имена err_three_levels_of_being и err_status_derived заметно громче своих Coq-формулировок (предикат True + посылка импликации и обычное применение функции rule e), хотя сам автор честно предупреждает об этом в шапке файла. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 45, слово автора «Все А - делай»: 242-а): слова приведены к формулам на 14 строках. Что держат формулы: being_exists есть True по определению; being_belongs и being_functions — два данных предиката под новыми именами; functioning_presupposes_belonging — посылка раздела role_needs_member, belonging_presupposes_existence имеет заключением True. Модель: члены — n >= 1, функционирующие — n >= 2, строгие свидетельства 0, 1, 2. Часть B: status rule e := rule e — применение функции; status_determined — равные аргументы дают равные значения, status_realizable — всякая функция есть статус самой себя, status_needs_rule — две постоянные функции различаются на одном элементе. Добавлены три утверждения без аксиом: in_the_model_the_premise_holds (модель выполняет посылку), without_the_premise_the_ladder_fails (тремя определениями лестница не вынуждена: без посылки есть элемент, который функционирует и не принадлежит), in_a_well_formed_system_the_premise_is_the_field_wf_L4 (связка с ядром: в правильно построенной системе посылка лестницы есть поле wf_L4 записи ERR_WellFormed из Roles.v). Последний раздел подключает TheoryOfSystems_Core_ERR и Roles без Import; части A и B остаются на стандартной библиотеке. До 15.12.2026 в файле ядра стояла метка three_levels_of_being := True; теперь ядро ссылается на этот файл (329-а). Чтение: три уровня бытия, лестница предполагания; статус производен. L1, L4, L5 и P4 в формулы файла не входят. Утверждений 14 (было 11), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были.
 
-**Lemmas (17):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
@@ -10387,6 +10978,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `status_realizable` | Lemma | Всякое приписывание статусов assign : E -> St реализуется самим этим отображением как правилом |
 | `status_needs_rule` | Lemma | Реляционность статуса: один и тот же элемент true получает разные статусы при константных правилах true и false |
 | `err_status_derived` | Theorem | Сводная теорема части B: детерминированность парой (правило, элемент), отсутствие нового примитива и реляционность статуса |
+| `in_the_model_the_premise_holds` | Theorem |  |
+| `without_the_premise_the_ladder_fails` | Theorem |  |
+| `in_a_well_formed_system_the_premise_is_the_field_wf_L4` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -10642,7 +11236,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, dynamics, iteration, irreversibility, 0-axioms
 - **Notes.** Фактический счёт: 6 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 50, слово автора «Все А - делай»: 259-а): слова приведены к формулам на 24 строках. Что держат формулы: динамика — эндоморфизм системы, то есть отображение элементов, сохраняющее отношение Ролей; evolve — n-кратная итерация; trajectory_is_process — два уравнения определения; evolve_compose — шаги складываются; evolution_preserves_roles — отношение Ролей сохраняется вдоль эволюции (Правила системы, fs_constitution, в формулы файла не входят: морфизм ERRComposition.v несёт отображение и сохранение Ролей); equilibrium_stays — неподвижная точка остаётся; collapse_irreversible — один пример: постоянное отображение на двух состояниях не имеет обратного. Новое (всё без аксиом): the_trajectory_is_determined_by_its_two_equations — два уравнения задают траекторию однозначно; a_dynamics_that_merges_two_states_is_irreversible — динамика, склеивающая два разных состояния, обратной не имеет; on_two_states_reversible_iff_the_states_stay_apart — на двух состояниях динамика обратима ровно тогда, когда держит состояния порознь. Слова generically в формулах нет; L5_Arrow.v не подключён, «стрела L5» — чтение. Соседи: reversible_power_invertible (ERRDynamicsGroupBasin.v); траектория как GenProcess — ERRProcessBridge.v. Утверждений 6 → 9, все «Closed under the global context».
 
-**Lemmas (14):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
@@ -10660,6 +11254,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `collapse` | Definition | Схлопывающий внутренний оператор на SB, переводящий любое булево состояние в true |
 | `collapse_irreversible` | Lemma | Необратимость схлопывающей динамики collapse ввиду неинъективности константного отображения |
 | `err_dynamics` | Theorem | Итоговая теорема, собирающая рекуррентность траектории, сложение времен, сохранение ролей, инвариантность равновесий и необратимость collapse |
+| `the_trajectory_is_determined_by_its_two_equations` | Theorem |  |
+| `a_dynamics_that_merges_two_states_is_irreversible` | Theorem |  |
+| `on_two_states_reversible_iff_the_states_stay_apart` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -10722,13 +11319,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Contrasts contingent state-space reversibility and periodicity (flip vs collapse) with unconditional stage progression from L5_Arrow, and classifies rational halving and doubling trajectories into mutually exclusive RegularLimit (bounded) and SingularLimit (escaping) regimes.
 - **Role.** Connects ERRDynamics with foundation.L5_Arrow and RoleLimitSpecies, providing witness operators flip, halve, and double reused across downstream dynamics modules.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lia; ToS: TheoryOfSystems_Core_ERR, foundation.ERRComposition, foundation.ERRDynamics, foundation.L5_Arrow, RoleLimitSpecies
+- **Imports.** Stdlib: QArith, Lia, Lqa; ToS: TheoryOfSystems_Core_ERR; ToS: foundation.ERRComposition; ToS: foundation.ERRDynamics; ToS: foundation.L5_Arrow; ToS: foundation.RoleLimitSpecies
 - **E/R/R.** _Elements:_ Discrete stages, boolean states in SB, and rational states q : Q in SQ. _Roles:_ Periodicity predicate periodic, boolean involution flip, rational operators halve/double, and orbit regimes bounded_orbit/escaping_orbit. _Rules:_ Periodic state orbits close at multiples of the period while stages strictly advance; RegularLimit and SingularLimit orbit size regimes are constructively mutually exclusive. _P4:_ Long-run attractor vs escape behavior is expressed over finite rational stage values via RegularLimit and SingularLimit without invoking classical dichotomy.
 - **Classical counterpart.** Periodic vs contracting/expanding discrete dynamical orbits (x -> x/2 vs x -> 2x over Q) contrasted with an irreversible monotone discrete clock n -> n + 1.
 - **Tags.** foundation, dynamics, arrow-of-time, role-limit, 0-axioms
 - **Notes.** Фактический счёт: 11 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Переоценка в именовании и комментариях: (1) state_recurs_time_does_not заявляет единство динамики состояний и стрелы времени L5, но является простой конъюнкцией несвязанных фактов flip_period2 и arrow_never_returns; (2) bounded_orbit с тождественным весом fun q => q означает лишь ограниченность сверху exists M, x_n <= M (RegularLimit), чему удовлетворяет даже убегающая в -бесконечность последовательность. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 50, слово автора «Все А - делай»: 260-а): слова приведены к формулам на 21 строке. Что держат формулы: periodic_closes — периодическая орбита возвращается на каждом кратном периода; flip — своя обратная, период 2; state_recurs_time_does_not — два факта рядом: flip возвращается через два шага, и arrow_forward K <> K, где arrow_forward K по определению (L5_Arrow.v) есть S K — факт о числе, динамики он не называет; bounded_orbit — RegularLimit размера орбиты (существует верхняя граница); halve_orbit_bounded, double_orbit_escapes, attractor_excludes_escape — halfpow_regular, pow2_singular, regular_not_singular на орбитах. Новое (всё без аксиом): a_periodic_orbit_repeats_at_different_stages — состояние на шаге n + p то же, что на шаге n, а шаги разные; halve_has_no_equilibrium_in_the_strict_sense — equilibrium записано равенством записей, деление пополам удваивает знаменатель, и в строгом смысле у halve неподвижной точки нет; the_only_equilibrium_of_halve_up_to_Qeq_is_zero — с точностью до Qeq неподвижная точка есть, и это только ноль; the_doubling_orbit_from_minus_one_is_bounded_and_runs_away (с traj_double_minus_one) — верхняя граница ещё не аттрактор: орбита ограничена сверху и уходит вниз; the_halving_orbit_tends_to_zero (с halfpow_times_pow2, halfpow_antitone) — орбита деления пополам из единицы стремится к нулю. Понятие аттрактора в файле не определено; «стрела времени — стрела L5» и «долгий ход — роль-предел, аттрактор» — чтение. Соседи: halve_arrival_only_zero (ERRDynamicsGroupBasin.v); полная дизъюнкция — species_dichotomy (RoleLimitSpecies.v, на classic), здесь не используется. В новом разделе подключён Lqa стандартной библиотеки. Утверждений 11 → 19, все «Closed under the global context».
 
-**Lemmas (18):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
@@ -10750,6 +11347,14 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `double_orbit_escapes` | Lemma | Принадлежность траектории удвоения из 1 режиму убегающей орбиты escaping_orbit |
 | `attractor_excludes_escape` | Lemma | Конструктивная взаимная исключительность режимов bounded_orbit и escaping_orbit для одной орбиты |
 | `err_dynamics_deepened` | Theorem | Сводная теорема о необратимости collapse, обратимости flip, двух стрелах и разделении ограниченного и убегающего режимов |
+| `a_periodic_orbit_repeats_at_different_stages` | Theorem |  |
+| `halve_has_no_equilibrium_in_the_strict_sense` | Theorem |  |
+| `the_only_equilibrium_of_halve_up_to_Qeq_is_zero` | Theorem |  |
+| `traj_double_minus_one` | Lemma |  |
+| `the_doubling_orbit_from_minus_one_is_bounded_and_runs_away` | Theorem |  |
+| `halfpow_times_pow2` | Lemma |  |
+| `halfpow_antitone` | Lemma |  |
+| `the_halving_orbit_tends_to_zero` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -12387,7 +12992,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, well-founded, grounding-order, meta-pair, 0-axioms
 - **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 11 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 30, слово автора «Все А - делай»: 177-а): заголовок и тезисы автора в комментариях оставлены; что держат формулы, говорит итоговая заметка в конце файла: посылка одна (well_founded dep), L4 и L5 в ней раздельно не стоят; N-образные утверждения — иррефлексивность, асимметрия, отсутствие циклов; T-образные — различие концов ребра и «тождество, согласованное со структурой, не соединяет концы ребра»; формул A = A и ~ (A /\ ~ A) среди утверждений файла нет, как и оговаривает шапка; конечный спуск — утверждение, которому нужна сама обоснованность (пункт (i) шапки доказан в MetaPairStrength.v). Добавлены два утверждения (без аксиом): ground_neq_iff_no_self_ground — для любого отношения «концы ребра различны» и «ничто не стоит на себе» суть один факт; identity_cannot_cross_edges_of_irreflexive — T-образное требование берёт из посылки одну иррефлексивность. Комментарий к cycle_breaks_foundedness: слова «a single loop already destroys the meta-pair» заменены на «a relation with a single loop is not founded» — по слову автора от 08.12.2026 (закон логики «сломать» нельзя); имя теоремы оставлено. Утверждений 13, все без аксиом.
 
-**Lemmas (11):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
@@ -12402,6 +13007,8 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `levels_no_self` | Theorem | Инстанциация иррефлексивности на канонической модели уровней (nat, lt) |
 | `levels_asym` | Theorem | Инстанциация асимметричности на канонической модели уровней (nat, lt) |
 | `levels_finite_descent` | Theorem | Отсутствие бесконечно убывающих последовательностей натуральных чисел как инстанциация no_infinite_descent через lt_wf |
+| `ground_neq_iff_no_self_ground` | Theorem |  |
+| `identity_cannot_cross_edges_of_irreflexive` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -12422,13 +13029,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Defines has_answer t as content t \/ ~ content t, proves answer_exists and valid_question_has_answer from classic (L3), and combines them with KnowledgeProcess lemmas showing every stage is witnessed at budget S m while the completed totality fails.
 - **Role.** Short epistemic corollary module complementing KnowledgeInquiry and KnowledgeProcess with the ontological L3 reading of determinate targets.
 - **Counts.** Qed 10 / Admitted 0 / axioms 1
-- **Imports.** ToS.foundation.Distinction (classic); ToS.foundation.KnowledgeInquiry (well_founded_question); ToS.foundation.KnowledgeProcess (process_not_wall_epistemic, every_stage_knowable, known_along_the_way, known_as_object, GenProcess, witnessed)
+- **Imports.** ToS: foundation.Distinction; ToS: foundation.KnowledgeInquiry; ToS: foundation.KnowledgeProcess; ToS: foundation.BinarityVsTotality
 - **E/R/R.** _Elements:_ Target type T, sharp propositional content : T -> Prop, process p : GenProcess A, and finite observation budget S m. _Roles:_ Determinate answer (has_answer), reachability road along the way (witnessed p (S m) m), and unobjectifiable totality (~ known_as_object p). _Rules:_ L3 (classic) guarantees content t \/ ~ content t; R1 guarantees concrete stage reachability at budget S m; ~exists-forall bars completed totality. _P4:_ Models sharp distinctions via Prop + classic while keeping epistemic traversal strictly processual and step-bounded.
 - **Classical counterpart.** Law of Excluded Middle (P \/ ~P) for propositional determinacy paired with constructive prefix reachability (forall m exists N) vs non-compactness (~ exists N forall m) on streams.
 - **Tags.** foundation, knowledge, excluded-middle, classic, process
-- **Notes.** Фактический счёт: 4 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 5 объявлений 2 Closed under the global context; опираются на аксиомы (3): answer_exists, valid_question_has_answer, answer_road_but_not_totality. Заметное превышение имени над формулировкой: answer_exists буквально применяет classic к произвольному предикату content t, а valid_question_has_answer игнорирует посылку well_founded_question resolved delineable t (доказательство: intros t _. apply answer_exists). Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 25, слово автора «Все А - делай»: 153-а): слова файла приведены к формулам; 14 строк изменены на месте, прежняя 121 строка на своих номерах, имена и формулы прежних теорем не менялись (их называют страница «Формализация» и карточка H81 свода). Что держат формулы: has_answer читает только содержание цели (content t \/ ~ content t); answer_exists — classic, применённый к содержанию; условие «вопрос правильный» в доказательстве valid_question_has_answer не используется. road_is_concrete и known_along_the_way говорят о номерах стадий; цель и ответ в них не входят; две половины answer_road_but_not_totality не имеют общего предмета. В конец добавлены раздел из шести утверждений (все закрыты) и итоговая заметка: answer_sides_exclusive и answer_not_absent (применение BinarityVsTotality.L2_constructive и L3_binarity к содержанию цели: ответ двоичен и отсутствовать не может — без аксиом); answer_exists_for_all_contents_iff_excluded_middle («одна из сторон выполнена» для всех содержаний равносильно закону исключённого третьего); decided_content_has_answer (содержание, решаемое проверкой, имеет ответ без аксиом); every_met_target_is_witnessed (если процесс встречает каждую цель, каждая достигнута на конечном бюджете); no_process_meets_all_binary_targets (эта посылка выполняется не всегда: диагональ). Фактический счёт: 10 Qed; по Print Assumptions три прежних утверждения стоят на Classical_Prop.classic, семь закрыты. «Сеть знания — одно связное целое» и «оборванный маршрут не делает ответ недостижимым» стоят в прозе. Слова полей title, topic, role, err и роли в списке lemmas этой карточки написаны до сверки и оставлены как были.
+- **Notes.** Фактический счёт: 4 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 5 объявлений 2 Closed under the global context; опираются на аксиомы (3): answer_exists, valid_question_has_answer, answer_road_but_not_totality. Заметное превышение имени над формулировкой: answer_exists буквально применяет classic к произвольному предикату content t, а valid_question_has_answer игнорирует посылку well_founded_question resolved delineable t (доказательство: intros t _. apply answer_exists). Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 25, слово автора «Все А - делай»: 153-а): слова файла приведены к формулам; 14 строк изменены на месте, прежняя 121 строка на своих номерах, имена и формулы прежних теорем не менялись (их называют страница «Формализация» и карточка H81 свода). Что держат формулы: has_answer читает только содержание цели (content t \/ ~ content t); answer_exists — classic, применённый к содержанию; условие «вопрос правильный» в доказательстве valid_question_has_answer не используется. road_is_concrete и known_along_the_way говорят о номерах стадий; цель и ответ в них не входят; две половины answer_road_but_not_totality не имеют общего предмета. В конец добавлены раздел из шести утверждений (все закрыты) и итоговая заметка: answer_sides_exclusive и answer_not_absent (применение BinarityVsTotality.L2_constructive и L3_binarity к содержанию цели: ответ двоичен и отсутствовать не может — без аксиом); answer_exists_for_all_contents_iff_excluded_middle («одна из сторон выполнена» для всех содержаний равносильно закону исключённого третьего); decided_content_has_answer (содержание, решаемое проверкой, имеет ответ без аксиом); every_met_target_is_witnessed (если процесс встречает каждую цель, каждая достигнута на конечном бюджете); no_process_meets_all_binary_targets (эта посылка выполняется не всегда: диагональ). Фактический счёт: 10 Qed; по Print Assumptions три прежних утверждения стоят на Classical_Prop.classic, семь закрыты. «Сеть знания — одно связное целое» и «оборванный маршрут не делает ответ недостижимым» стоят в прозе. Слова полей title, topic, role, err и роли в списке lemmas этой карточки написаны до сверки и оставлены как были. Imports note (hand-written, moved from the imports field 2026-12-23): ToS.foundation.Distinction (classic) | ToS.foundation.KnowledgeInquiry (well_founded_question) | ToS.foundation.KnowledgeProcess (process_not_wall_epistemic, every_stage_knowable, known_along_the_way, known_as_object, GenProcess, witnessed).
 
-**Lemmas (5):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
@@ -12437,6 +13044,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `valid_question_has_answer` | Corollary | Следствие о наличии ответа у каждого корректно поставленного вопроса well_founded_question (посылка корректности в доказательстве опускается) |
 | `answer_road_but_not_totality` | Theorem | Конъюнкция существования ответа (через classic) с достижимостью каждого этапа вдоль процесса и невозможностью завершённого свода из KnowledgeProcess |
 | `road_is_concrete` | Theorem | Конструктивная переформулировка every_stage_knowable: этап m любого процесса p засвидетельствован при бюджете S m |
+| `answer_sides_exclusive` | Theorem |  |
+| `answer_not_absent` | Theorem |  |
+| `answer_exists_for_all_contents_iff_excluded_middle` | Theorem |  |
+| `decided_content_has_answer` | Theorem |  |
+| `every_met_target_is_witnessed` | Theorem |  |
+| `no_process_meets_all_binary_targets` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -12462,7 +13075,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, knowledge, belief, append-only, overclaim, 0-axioms
 - **Notes.** Фактический счёт: 13 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 24 объявлений Closed under the global context. Теорема belief_equals_hypothesis доказывается раскрытием синонима Definition is_belief (h : H) := is_hypothesis h (tauto), а verify определён как синоним actual_class. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 52, слово автора «Все А - делай»: 268-а): слова приведены к формулам на 3 строках; шапка с двумя исправлениями автора от 13.06.2026 не менялась. Что держат формулы: no_correction_of_past — свойство определения (запись есть начальный отрезок процесса, knowledge_how); is_belief есть is_hypothesis по определению, belief_equals_hypothesis раскрывается в A <-> A; three_ground_classes — покрытие (включающее «или»); overclaim — одна клетка (заявлено знание, проверено убеждение). Добавлено определение class_rank и семь утверждений без аксиом: the_record_reads_the_holdings_below_the_budget_and_nothing_later (связка с record_holds_exactly_the_stages_below из KnowledgeProcess.v: запись бюджета n одна у двух процессов ровно тогда, когда они совпадают ниже n); actual_class_groundless (третья клетка классификатора); exactly_one_ground_class (при пороге гипотезы <= порога знания выполняется ровно один из трёх классов); with_the_thresholds_swapped_groundless_and_knowledge_overlap (эта посылка нужна: при переставленных порогах одна структура и «без основания», и «знание»); the_class_grows_with_the_ground (класс не падает с ростом основания); an_overclaim_is_not_an_honest_claim; a_groundless_claimed_as_knowledge_is_not_honest_and_not_an_overclaim (определение overclaim уже слов KnowledgeError.v — оставлено автору). Утверждений 13 -> 20. Имена прежних утверждений не менялись. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как есть до слова автора.
 
-**Lemmas (24):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
@@ -12490,6 +13103,14 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `belief_claimed_as_knowledge_is_error` | Theorem | Теорема о том, что выдача убеждения is_belief h за CKnowledge образует overclaim и нарушает honest_claim |
 | `honest_belief_classification` | Theorem | Честность классификации убеждения своим собственным классом CBelief |
 | `belief_knowledge_capstone` | Theorem | Сводная теорема, объединяющая тождество веры и гипотезы, трихотомию, дизъюнктность и критерий overclaim |
+| `the_record_reads_the_holdings_below_the_budget_and_nothing_later` | Theorem |  |
+| `actual_class_groundless` | Theorem |  |
+| `exactly_one_ground_class` | Theorem |  |
+| `class_rank` | Definition |  |
+| `the_class_grows_with_the_ground` | Theorem |  |
+| `an_overclaim_is_not_an_honest_claim` | Theorem |  |
+| `a_groundless_claimed_as_knowledge_is_not_honest_and_not_an_overclaim` | Theorem |  |
+| `with_the_thresholds_swapped_groundless_and_knowledge_overlap` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -12733,7 +13354,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, knowledge, distinction, three-valued-semantics, constructive-split, 0-axioms
 - **Notes.** Фактический счёт: 12 Qed + 1 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. В конце файла вызывается Print Assumptions distinction_of (из Distinction.v, использующий classic) исключительно для контраста с собственными теоремами файла, все 14 деклараций которого полностью замкнуты (0 аксиом). Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 46, слово автора «Все А - делай»: 245-а): слова приведены к формулам на 27 строках. Что держат формулы: claims s D читает состояние (None даёт True, Some true — positive D, Some false — negative D); unknown_claims_nothing, positive_side_claimed, negative_side_claimed верны по этому определению; settled_no_both есть поле exclusive, claim_grounds_exclusion — то же поле в каррированной записи; knowable_in_principle — поле exhaustive; knowable_not_yet_known — поле exhaustive и True; settled_knowledge_persists — determinate_stays под новым именем, различение в утверждение не входит; bit_distinction построено без classic (общий случай решённого высказывания — distinction_of_decided в DistinctionCoDefinition.v). Добавлены семь утверждений без аксиом: the_no_both_statement_and_the_exclusion_statement_are_one (две записи суть одно утверждение для любых двух высказываний), every_distinction_has_exactly_one_true_settlement (два поля вместе: у всякого различения ровно одно верное установление; содержание exactly_one_side_holds из DistinctionSideRole.v, прочитанное через claims), the_true_settlement_of_a_bit_is_the_bit, a_distinction_is_knowable_while_a_resolution_never_settles (у различения есть сторона, а непроведённый процесс есть разрешение), every_distinction_has_a_resolution_that_settles_its_true_side, a_false_settlement_is_a_resolution_too (устойчивость различения не читает: неверное установление тоже сохраняется), a_true_settlement_stays_a_true_claim. Чтение: знать значит провести различение; атомы ветви суть структура различения. L2, L3, L4, R5 и H1 — имена чтения, в формулы файла не входят. Утверждений 19 (было 12), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были.
 
-**Lemmas (14):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
@@ -12751,6 +13372,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `bit_distinction_negative` | Lemma | Вычислительное равенство отрицательной стороны bit_distinction b высказыванию (b = false) |
 | `decidable_fact_distinguished_constructively` | Example | Конкретный пример конструктивно проведённого различения при b = true без использования аксиомы classic |
 | `knowledge_is_distinction` | Theorem | Сводная теорема моста «знание = различение», объединяющая свойства claims, L2, L4, L3, конструктивный bit_distinction и необратимость R5 |
+| `the_no_both_statement_and_the_exclusion_statement_are_one` | Theorem |  |
+| `every_distinction_has_exactly_one_true_settlement` | Theorem |  |
+| `the_true_settlement_of_a_bit_is_the_bit` | Theorem |  |
+| `a_distinction_is_knowable_while_a_resolution_never_settles` | Theorem |  |
+| `every_distinction_has_a_resolution_that_settles_its_true_side` | Theorem |  |
+| `a_false_settlement_is_a_resolution_too` | Theorem |  |
+| `a_true_settlement_stays_a_true_claim` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -12975,7 +13603,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, epistemology, failure-modes, synthesis, bottleneck, deadline, 0-axioms
 - **Notes.** Фактический счёт: 14 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 15 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 21, слово автора «Все А - вноси»: 145-а, 146-а): слова файла приведены к формулам и к слову автора от 08.12.2026 о тождестве (тождество — закон логики, «сломать» его нельзя; при иной сути следующая стадия — не та же система): пятый режим назван «NOT THE SAME SYSTEM», слова «DESTRUCTION», «breaks A=A», «A ceases», «terminal» сняты; 36 строк слов изменены на месте, прежние 252 строки на своих номерах. В конец добавлены раздел из восьми утверждений и итоговая заметка: mode1_shortfall_iff; mode1_remedy_exists_mode2_none (противопоставление режимов 1 и 2 одним утверждением); mode3_never_completes; mode3_no_time_mode4_some_time (противопоставление 3 и 4); mode4_sufficient_time_is_beyond_window; mode4_variant_window (окно конфигурации из слов режима 4); mode4_essence_window (окно сути, соединённое со сроком: его закрывает шаг режима 5); mode5_speaks_about_one_step. Имена заменены (146-а): mode5_destruction_terminal → mode5_not_same_system, mode4_persists_mode5_ceases → mode4_same_system_mode5_not_same. Фактический счёт: 22 Qed, все закрыты (Print Assumptions). Файл никто не импортирует. Что прочитано обратно из определений и что повторено из других файлов — в итоговой заметке файла. Слова полей err, role и analysis этой карточки написаны до сверки и оставлены как были; в списках lemmas и key_lemmas заменены только имена. 08.12.2026 (слово автора 148-а, «Все А - делай»): в словах карточки заменены шесть мест с прежней формулой («terminal», «destruction as loss of A = A», «breaks same_system», «разрушение», «разрушает», «нарушение») — поля topic, err.roles, err.rules, роли теорем mode5_not_same_system и mode4_same_system_mode5_not_same, разбор последней. Основание — слово автора от 08.12.2026 о тождестве: при иной сути следующая стадия — не та же система; закон тождества не нарушается. Счёт прежний (22 Qed). Остальные слова карточки не менялись.
 
-**Lemmas (15):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
@@ -12994,6 +13622,14 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `mode5_not_same_system` | Theorem | Пятый режим (не та же система): при иной сути на шаге t стадии t и S t — не одна система; повтор теоремы KnowledgeMutability.essence_change_is_not_same_system |
 | `mode4_same_system_mode5_not_same` | Theorem | Режимы 4 и 5 на одном шаге: после смены проявления следующая стадия — та же система; при иной сути — не та же система |
 | `five_failure_modes` | Theorem | Сводная теорема-конъюнкция пяти структурно различных режимов сбоя познания системы A |
+| `mode1_shortfall_iff` | Theorem |  |
+| `mode1_remedy_exists_mode2_none` | Theorem |  |
+| `mode3_never_completes` | Theorem |  |
+| `mode3_no_time_mode4_some_time` | Theorem |  |
+| `mode4_sufficient_time_is_beyond_window` | Theorem |  |
+| `mode4_variant_window` | Theorem |  |
+| `mode4_essence_window` | Theorem |  |
+| `mode5_speaks_about_one_step` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -13021,7 +13657,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, epistemology, finitization, H1-boundary, trit, 0-axioms
 - **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 24, слово автора «Все А - делай»: 150-а): слова файла приведены к формулам; 37 строк изменены на месте, прежняя 151 строка на своих номерах, имена и формулы прежних определений и теорем не менялись (файл импортирует KnowledgeSynthesis.v). Заглавное «граница обучаемости ЕСТЬ граница финитизации» и «обучаемость = финитизация = конструктивность» названы чтением: формулы держат два хода в одну сторону и непересечение сторон. В конец добавлены раздел из одиннадцати утверждений с одной леммой и итоговая заметка: sides_not_exhaustive (стороны всех пар не покрывают); learnable_beyond_element_side и unlearnable_beyond_role_limit_side (ни у одного хода нет обратного); role_limit_caught_only_at_start, role_limit_strict_start_not_learnable (на стороне роль-предела поле догоняется только на нулевой стадии); learnable_is_one_touch (learnable — одно касание: есть пара, которая одновременно learnable и unlearnable_as_totality); определение caught_for_good (догнано с некоторой стадии и далее; сборка аудита, не формула автора), caught_for_good_learnable, element_side_caught_for_good, prefix_bounded, caught_for_good_excludes_divergence, boundary_with_the_stable_notion (с устойчивым понятием две стороны противоположны); as_object_counts_stages (known_as_object процесс не читает: один номер стадии больше всех номеров; ложно для всякого процесса). Фактический счёт: 18 Qed, все закрыты (Print Assumptions). Слово «роль-предел» называет в файле три не связанные формулами вещи (сторона, стадии, трит); связь с границами других ветвей — в прозе. Слова полей title, topic, role, err и роли в списке lemmas этой карточки написаны до сверки и оставлены как были.
 
-**Lemmas (10):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
@@ -13035,6 +13671,19 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `totality_is_role_limit` | Theorem | Переэкспорт диагонального запрета завершённой тотальности процесса ~ known_as_object p |
 | `trit_is_role_limit` | Theorem | Следствие из log2_3_irrational: не существует натурального n со свойством 2^n = 3 |
 | `learnability_is_finitization` | Theorem | Сводная конъюнкция четырёх утверждений, отождествляющая границу познаваемости с границей финитизации H1 |
+| `sides_not_exhaustive` | Theorem |  |
+| `learnable_beyond_element_side` | Theorem |  |
+| `unlearnable_beyond_role_limit_side` | Theorem |  |
+| `role_limit_caught_only_at_start` | Theorem |  |
+| `role_limit_strict_start_not_learnable` | Theorem |  |
+| `learnable_is_one_touch` | Theorem |  |
+| `caught_for_good` | Definition |  |
+| `caught_for_good_learnable` | Theorem |  |
+| `element_side_caught_for_good` | Theorem |  |
+| `prefix_bounded` | Lemma |  |
+| `caught_for_good_excludes_divergence` | Theorem |  |
+| `boundary_with_the_stable_notion` | Theorem |  |
+| `as_object_counts_stages` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -13060,7 +13709,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, epistemology, knowledge-gap, phase-transition, rate-race, 0-axioms
 - **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 32, слово автора «Все А - делай»: 183-а): слова приведены к формулам на тринадцати строках; тезис автора §8 («догнать нельзя по построению») в шапке оставлен дословно. Что держат формулы: считаются три режима — поле обгоняет (при r <= g знание не обгоняет поле: deficit_never_vanishes; при r < g зазор расходится: deficit_diverges), ограниченное поле достигается на каком-то шаге (knowledge_completes_when_bounded), при самоуглублении зазор не меньше начального. Новая часть V (семь утверждений, без аксиом) ставит порог g = r с обеих сторон: deficit_strictly_positive_forever (строгий старт и r <= g — дефицит строго положителен на каждом шаге, и при r = g), acquisition_faster_catches_for_good (пол приобретения r, потолок роста g, g < r — поле поймано с некоторого шага), gap_constant_at_threshold (равные скорости — зазор стоит), linear_race_threshold (три случая одной формулой для линейной гонки), self_deepening_gap_step (зазор не падает ни на одном шаге), self_deepening_open_gap_stays_open (открытый зазор остаётся открытым), self_deepening_admits_level_race (ровный старт допускает ровную гонку и над неограниченным полем). «Завершается» в формуле — одно касание; устойчивое понятие «поймано насовсем» стоит в KnowledgeFinitization.v — в заметке указатели. Перекрёстные ссылки шапки — проза: файл импортирует одну стандартную библиотеку. Счёт: 9 -> 16, все без аксиом.
 
-**Lemmas (10):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
@@ -13074,6 +13723,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `self_deepening_gap_nondecreasing` | Theorem | Неубывание зазора независимо от скорости: если каждый прирост known открывает не меньше нового поля, то field 0 - known 0 <= field n - known n |
 | `knowledge_race_phase_transition` | Theorem | Сводная теорема фазового перехода между сверхкритическим расхождением (r < g) и докритическим завершением (field n <= Fcap) |
 | `knowledge_gap_synthesis` | Theorem | Полная сводка §8: самоуглубление без сужения зазора, расходимость при r < g и завершение на ограниченном поле |
+| `deficit_strictly_positive_forever` | Theorem |  |
+| `acquisition_faster_catches_for_good` | Theorem |  |
+| `gap_constant_at_threshold` | Theorem |  |
+| `linear_race_threshold` | Theorem |  |
+| `self_deepening_gap_step` | Theorem |  |
+| `self_deepening_open_gap_stays_open` | Theorem |  |
+| `self_deepening_admits_level_race` | Lemma |  |
 
 **Key lemmas (deep):**
 
@@ -13100,7 +13756,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, ontology, identity, ship-of-theseus, modal-square, roles, 0-axioms
 - **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 38 объявлений Closed under the global context. Теорема essence_layer_stable (forall fill, layer_of RNecessary fill = LNecessary) выполняется даже при fill = None, поскольку в определении layer_of образец RNecessary сопоставляется с подчёркиванием без проверки well_manifested. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 19, слово автора «Все А - вноси»: 139-а, 140-а): слова файла приведены к формулам, в конец добавлен раздел из девяти утверждений и итоговая заметка; прежние формулы и имена не изменены; прежние 256 строк на своих номерах (29 изменены на месте). Прежняя формула слов «another A / other A» (запись нити «Тождество» 21.07.2026) приведена к слову автора 29.11.2026: «not-A taken for A» («не-А, принятое за А»); имена change_necessary_is_other_A и essence_change_is_other_A оставлены как метки (140-а: переименование — вместе с переносом ветки в main). Что держат формулы. Модель: конституция даёт каждой роли статус (необходимая / разрешённая / запрещённая); наполнение ставит в роль элемент или ничего; well_manifested — ОПРЕДЕЛЕНИЕ: необходимые роли заняты, запрещённые пусты; same_A сравнивает две конституции роль за ролью и наполнений не берёт. Прочитано обратно из определений: essence_always_manifest и forbidden_never_manifest — две половины well_manifested; square_covered и essence_layer_stable — строки таблицы layer_of. critical_mutable_impossible, change_necessary_is_other_A, essence_change_is_other_A утверждают ~ same_A: конституция с иным статусом необходимой роли — не то же А; формула верна для роли любого статуса (новое: status_change_is_not_same_A). Новое о том, чем выделена необходимая роль: emptying_permitted_keeps_manifestation (разрешённую роль можно опустошить, проявление остаётся), emptying_necessary_breaks_manifestation (с пустой необходимой ролью наполнение не есть проявление А), refilling_keeps_manifestation (другой элемент в занятой роли любого статуса сохраняет проявление); one_constitution_two_manifestations (одна конституция, два разных проявления); square_on_one_constitution (четыре слоя на одной конституции human_c); potential_only_for_permitted (потенциальный слой — только у разрешённой пустой роли); служебные set_fill_same, set_fill_other. Корабль: hobbes_table, verdict_depends_on_criterion, process_identity, elements_flow вычислены из полей записи Ship; continuous и recognized — флажки, выставленные рукой; запись Ship не связана с Constitution / same_A, и то, что четыре критерия суть четыре конституции над одним субстратом, — чтение текста. Счётчик: было 17 Qed, стало 26. Цена по Print Assumptions: все 26 утверждений закрыты. Поля title, topic, role, err и classical_counterpart карточки написаны до шага («proves altering a necessary role produ…», «rejecting essence-mutation of the same A»): читать вместе с этой заметкой. [15.12.2026, решение автора 309-а: теоремы переименованы — change_necessary_is_other_A → change_necessary_is_not_A, essence_change_is_other_A → essence_change_is_not_A; формулировки и доказательства прежние.]
 
-**Lemmas (38):**
+**Lemmas (48):**
 
 | name | kind | role |
 |---|---|---|
@@ -13142,6 +13798,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `process_identity` | Theorem | Сохранение структурного и функционального тождества ship_at t с ship_at 0 при любом t |
 | `elements_flow` | Theorem | Вычисление материального различия material_same (ship_at 1) (ship_at 0) = false при смене досок |
 | `essence_change_is_not_A` | Theorem | Конъюнкция ~ same_A human_c other_c и существования роли, на которой конституции расходятся |
+| `set_fill` | Definition |  |
+| `set_fill_same` | Lemma |  |
+| `set_fill_other` | Lemma |  |
+| `refilling_keeps_manifestation` | Theorem |  |
+| `emptying_permitted_keeps_manifestation` | Theorem |  |
+| `emptying_necessary_breaks_manifestation` | Theorem |  |
+| `status_change_is_not_same_A` | Theorem |  |
+| `one_constitution_two_manifestations` | Theorem |  |
+| `square_on_one_constitution` | Theorem |  |
+| `potential_only_for_permitted` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -13337,13 +14003,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Models objective witness-free traces as step-indexed functions status : nat -> D -> option bool under an append-only hypothesis, proving stability of presented values, irreversibility of the potential-to-presented (None -> Some) boundary, universal non-contradiction, linkage to L5_Arrow.cannot_unmake_distinction, and compatibility of universal determinacy with distinct tiered rules.
 - **Role.** Structural interaction module in foundation importing L5_Arrow and deepening the source-trace hook of KnowledgeInformation without claiming a derivation of quantum mechanics.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List, PeanoNat, Lia; ToS: foundation.L5_Arrow (DistSet', L5_pres, has_dist', cannot_unmake_distinction)
+- **Imports.** Stdlib: List, PeanoNat, Lia; ToS: foundation.L5_Arrow; ToS: foundation.KnowledgeInteractionResolution
 - **E/R/R.** _Elements:_ Distinction domain D, trace history status : nat -> D -> option bool, finite trace sets traced : nat -> DistSet', and abstract Tier carrier with rules and determinate predicates. _Roles:_ Some b as determinate classical trace; None as un-presented quantum potential; presents as one-way tier boundary; L5_Arrow as irreversibility anchor. _Rules:_ Hypothesis trace_append_only preserves status n d = Some b at S n; status is single-valued (never Some true and Some false); universal determinacy coexists with distinct tier rules. _P4:_ Reads un-presented potentiality as None ("neither yet") rather than contradictory "both true and false", keeping logic invariant while rules vary by tier.
 - **Classical counterpart.** Decoherence / irreversible measurement-record models (pointer states vs pre-measurement indefiniteness) and non-reductive physicalism (supervenience/emergence); here abstracted to append-only option bool histories and section hypotheses.
 - **Tags.** foundation, epistemology, interaction, trace, irreversibility, emergence, 0-axioms
-- **Notes.** Фактический счёт: 13 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 16 объявлений Closed under the global context. В части III теоремы laws_universal, rules_tiered и determinacy_underdetermines_rules не выводят универсальность законов или эмерджентность из структуры ярусов, а принимают (forall t, determinate t) и (exists t1 t2, rules t1 <> rules t2) в качестве секционных гипотез. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 46, слово автора «Все А - делай»: 244-а): слова приведены к формулам на 41 строке; строки со словом break (17 и 111) заменены. Что держат формулы: часть I — status n d есть None или Some b; посылка trace_append_only говорит, что Some b остаётся на следующем шаге; trace_value_stable, presentation_irreversible, trace_awaits_witness, boundary_one_way — эта посылка, пронесённая по шагам; classical_value_determinate — булево значение есть true или false; non_contradiction — у функции одно значение, посылок не читает; potential_not_both — None отлично от Some true и от Some false. Часть II — cannot_unmake_distinction из L5_Arrow.v под новыми именами. Часть III — laws_universal и rules_tiered суть две посылки раздела, determinacy_underdetermines_rules — их конъюнкция. Добавлены определение trace_net и девять утверждений без аксиом: the_potential_is_closed_downward, the_boundary_is_crossed_at_most_once (у различения не более одного шага предъявления), the_append_only_premise_is_the_resolution_of_every_distinction (посылка части I равносильна монотонному разрешению из KnowledgeInteractionResolution.v для каждого различения), without_the_append_only_premise_a_presented_distinction_returns_to_the_potential (стрела есть посылка), the_append_only_premise_does_not_force_presentation, trace_net_spec и the_trace_net_of_an_append_only_status_grows (список предъявленных номеров, прочитанный из статуса части I, удовлетворяет посылке части II), two_tiers_with_a_common_law_and_different_rules (сложение и умножение разделяют ассоциативность и различны), a_common_law_holds_also_where_the_rules_coincide (условие, выполненное на каждом ярусе, различия правил не вынуждает и не запрещает). Файл подключает foundation.KnowledgeInteractionResolution без Import. Чтение: след как запись без свидетеля; классическое и квантовое как два яруса с границей предъявления; пять законов универсальны, правила ярусны. Свидетель, пять законов, P4 и квантовая механика в формулы файла не входят. Утверждений 22 (было 13), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были.
+- **Notes.** Фактический счёт: 13 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 16 объявлений Closed under the global context. В части III теоремы laws_universal, rules_tiered и determinacy_underdetermines_rules не выводят универсальность законов или эмерджентность из структуры ярусов, а принимают (forall t, determinate t) и (exists t1 t2, rules t1 <> rules t2) в качестве секционных гипотез. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 46, слово автора «Все А - делай»: 244-а): слова приведены к формулам на 41 строке; строки со словом break (17 и 111) заменены. Что держат формулы: часть I — status n d есть None или Some b; посылка trace_append_only говорит, что Some b остаётся на следующем шаге; trace_value_stable, presentation_irreversible, trace_awaits_witness, boundary_one_way — эта посылка, пронесённая по шагам; classical_value_determinate — булево значение есть true или false; non_contradiction — у функции одно значение, посылок не читает; potential_not_both — None отлично от Some true и от Some false. Часть II — cannot_unmake_distinction из L5_Arrow.v под новыми именами. Часть III — laws_universal и rules_tiered суть две посылки раздела, determinacy_underdetermines_rules — их конъюнкция. Добавлены определение trace_net и девять утверждений без аксиом: the_potential_is_closed_downward, the_boundary_is_crossed_at_most_once (у различения не более одного шага предъявления), the_append_only_premise_is_the_resolution_of_every_distinction (посылка части I равносильна монотонному разрешению из KnowledgeInteractionResolution.v для каждого различения), without_the_append_only_premise_a_presented_distinction_returns_to_the_potential (стрела есть посылка), the_append_only_premise_does_not_force_presentation, trace_net_spec и the_trace_net_of_an_append_only_status_grows (список предъявленных номеров, прочитанный из статуса части I, удовлетворяет посылке части II), two_tiers_with_a_common_law_and_different_rules (сложение и умножение разделяют ассоциативность и различны), a_common_law_holds_also_where_the_rules_coincide (условие, выполненное на каждом ярусе, различия правил не вынуждает и не запрещает). Файл подключает foundation.KnowledgeInteractionResolution без Import. Чтение: след как запись без свидетеля; классическое и квантовое как два яруса с границей предъявления; пять законов универсальны, правила ярусны. Свидетель, пять законов, P4 и квантовая механика в формулы файла не входят. Утверждений 22 (было 13), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были. Imports note (hand-written, moved from the imports field 2026-12-23): ToS: foundation.L5_Arrow (DistSet', L5_pres, has_dist', cannot_unmake_distinction).
 
-**Lemmas (16):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
@@ -13363,6 +14029,16 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `rules_tiered` | Theorem | Прямой повтор секционной гипотезы emergence: существуют два яруса с различными правилами взаимодействия |
 | `determinacy_underdetermines_rules` | Theorem | Конъюнкция двух секционных гипотез: существуют два яруса, оба determinate, но с неравными правилами rules t1 <> rules t2 |
 | `interaction_capstone` | Theorem | Сводная замкнутая теорема о необратимости следа, функциональной непротиворечивости и недоопределённости правил детерминированностью |
+| `the_potential_is_closed_downward` | Theorem |  |
+| `the_boundary_is_crossed_at_most_once` | Theorem |  |
+| `the_append_only_premise_is_the_resolution_of_every_distinction` | Theorem |  |
+| `without_the_append_only_premise_a_presented_distinction_returns_to_the_potential` | Theorem |  |
+| `the_append_only_premise_does_not_force_presentation` | Theorem |  |
+| `trace_net` | Definition |  |
+| `trace_net_spec` | Lemma |  |
+| `the_trace_net_of_an_append_only_status_grows` | Theorem |  |
+| `two_tiers_with_a_common_law_and_different_rules` | Theorem |  |
+| `a_common_law_holds_also_where_the_rules_coincide` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -13535,7 +14211,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, knowledge, mutability, identity, process, 0-axioms
 - **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 24 объявлений Closed under the global context. В constant_essence_completes имя обещает свойство сущности системы, но формулировка (forall c eknown, (forall n, n <= eknown n) -> exists N, c <= eknown N) не упоминает inv_of и сводится к тривиальной оценке на константной функции; variant_diverges буквально переэкспортирует KnowledgeGap.deficit_diverges. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 20, слово автора: 142-а с поправкой о тождестве, 143-а, 144-а): слова файла приведены к формулам, в конец добавлен раздел из девяти утверждений и итоговая заметка; прежние формулы и имена не изменены; прежние 337 строк на своих номерах (62 изменены на месте). Слово автора 08.12.2026: тождество — закон логики, «сломать» его невозможно; у природной системы изменение сути невозможно; у созданной суть (цель) возникает из построения (цель → правила → роли → элементы) и может быть перерешена — тогда это уже не та система, что была в начале. Поэтому слова «breaks identity», «destruction of A», «A is DESTROYED» из комментариев убраны; имя essence_change_breaks_identity оставлено меткой (его использует KnowledgeFailure.v). Что держат формулы. Постоянство сути стоит посылкой invariant_fixed; закон тождества формальным объектом файла не является и в доказательствах не участвует. Прочитано обратно из определений: variant_change_keeps_identity (первая половина определения variant_change), essence_change_breaks_identity (посылка и заключение — одна формула), change_kinds_exclusive. variant_underdetermined верна для всякого булева процесса, в том числе постоянного. constant_essence_completes и variant_diverges — утверждения KnowledgeGap.v под именами этого файла; inv_of и var_of в них нет. stable_window_keeps_identity — тождество внутри заданного окна W. interaction_opens_the_variant — контрапозиция посылки variant_driven на одном шаге; поля познаваемого в формулах нет. Новое: essence_constancy_forms (постоянство сути — одно утверждение в четырёх записях); object_iff_never_moves (процесс есть одно значение на всех стадиях ровно тогда, когда он не движется); fixed_essence_determined_by_one_observation (при посылке постоянства одно наблюдение задаёт суть на всех стадиях); fixedness_not_read_from_record (любая конечная запись булева процесса, неизменной сути в том числе, есть также запись процесса, который не постоянен); window_ends_at_first_essence_change и first_essence_change_unique (первая смена сути — выведенный и единственный момент); same_system_needs_no_window (same_system сравнивает суть на двух стадиях, история между ними в формулу не входит); step_is_one_of_three (шаг — покой, смена проявления или смена сути, при разрешимом равенстве); interaction_need_not_move_the_variant (взаимодействие необходимо, но не достаточно). Счётчик: было 17 Qed, стало 26. Цена по Print Assumptions: все 26 утверждений закрыты. Поля title, topic, role и classical_counterpart карточки написаны до шага («Learnability Dichotomy», «Derives finite stability windows», «bridging … onto system persistence»): читать вместе с этой заметкой. 08.12.2026 (аудит foundation, шаг 21, слово автора 146-а): имя essence_change_breaks_identity заменено на essence_change_is_not_same_system; формула прежняя, счёт прежний (26 Qed, все закрыты). В файле изменены четыре строки: объявление теоремы и три строки итоговой заметки (слова «the name is a label» сняты). Единственный пользователь имени, KnowledgeFailure.v, обновлён тем же шагом. Слово поля role у этой теоремы в списке lemmas написано до сверки и оставлено как было; заменено только имя. 08.12.2026 (слово автора 148-а, «Все А - делай»): в списке lemmas заменено слово роли теоремы essence_change_is_not_same_system: вместо «нарушает тождество системы» — «при иной сути на шаге t стадии t и S t — не одна система; закон тождества не нарушается». Счёт прежний (26 Qed). Остальные слова карточки не менялись.
 
-**Lemmas (24):**
+**Lemmas (33):**
 
 | name | kind | role |
 |---|---|---|
@@ -13563,6 +14239,15 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `isolated_system_fully_learnable` | Theorem | В изолированной системе с фиксированным инвариантом обе компоненты сводятся к константным объектам |
 | `interaction_opens_the_variant` | Theorem | Если управляемый вариант сдвинулся хотя бы на одном шаге, то в некоторый момент сработало взаимодействие |
 | `knowledge_mutability_capstone` | Theorem | Итоговая сводка из пяти утверждений о тождестве инварианта, дихотомии познания и роли взаимодействия |
+| `essence_constancy_forms` | Theorem |  |
+| `object_iff_never_moves` | Theorem |  |
+| `fixed_essence_determined_by_one_observation` | Theorem |  |
+| `fixedness_not_read_from_record` | Theorem |  |
+| `same_system_needs_no_window` | Theorem |  |
+| `window_ends_at_first_essence_change` | Theorem |  |
+| `first_essence_change_unique` | Theorem |  |
+| `step_is_one_of_three` | Theorem |  |
+| `interaction_need_not_move_the_variant` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -13720,7 +14405,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, knowledge, process, anti-omniscience, l5-arrow, testimony, 0-axioms
 - **Notes.** Фактический счёт: 24 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 32, слово автора «Все А - делай»: 184-а): слова приведены к формулам на тринадцати строках («an unbounded process» -> «a process (any process)»; «diagonal generator» -> «a value other than the observed one»; «a root exists» снято с комментария к формуле); тезис автора §6 в комментарии к transfer_asymmetry оставлен дословно. Что держат формулы: блок засвидетельствования по witnessed_iff — порядок натуральных чисел, от процесса не зависит и верен для постоянного процесса; процесс читает запись. Новая часть VI (семь утверждений, без аксиом): witnessed_does_not_read_the_process; record_determines_stages_below и record_holds_exactly_the_stages_below (запись бюджета n содержит ровно стадии ниже n); copy_rule_record_determines_process (среди процессов, подчинённых правилу копирования, запись одной стадии определяет процесс) и rival_is_off_the_copy_rule (соперник с той же записью и иной следующей стадией правилу не подчинён); founded_chain_has_root_when_decidable (корень существует, где решён вопрос «опирается ли свидетельство на другое») и root_of_every_founded_chain_iff_excluded_middle (корень у всякого свидетельства всякой обоснованной цепи равносилен исключённому третьему). Чтение аудита, помечено в заметке файла и показано автору: передаётся запись вместе с правилом; одна запись правила не содержит. Повторы: witnessing_monotone и knowledge_irrevocable — одна формула. Счёт: 24 -> 31, все без аксиом.
 
-**Lemmas (32):**
+**Lemmas (39):**
 
 | name | kind | role |
 |---|---|---|
@@ -13756,6 +14441,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `knowledge_that_transfers` | Theorem | Постоянное вдоль ребер копирования значение сохраняется от корня цепочки на произвольной глубине n |
 | `transfer_asymmetry` | Theorem | Асимметрия передачи: завершенное значение копируется по фундированной цепи, а конечная запись процесса недоопределена |
 | `knowledge_process_capstone` | Theorem | Четырехчастная сводка познания процесса: достижимость этапов, монотонность, незавершенность бюджета и анти-всеведение |
+| `witnessed_does_not_read_the_process` | Lemma |  |
+| `record_determines_stages_below` | Lemma |  |
+| `record_holds_exactly_the_stages_below` | Theorem |  |
+| `copy_rule_record_determines_process` | Theorem |  |
+| `rival_is_off_the_copy_rule` | Theorem |  |
+| `founded_chain_has_root_when_decidable` | Theorem |  |
+| `root_of_every_founded_chain_iff_excluded_middle` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -13881,7 +14573,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, knowledge, question-path, hierarchy, no-svod, sophistry, 0-axioms
 - **Notes.** Фактический счёт: 26 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 51 объявлений Closed under the global context. В разделе этики входа функция intent_of (d : Defect1A) : Intent определена константой ToOther (игнорируя d), поэтому all_defects_distort и defect_leaves_root являются дефиниционными тавтологиями; cycle_opens_with_ask и cycle_closes просто раскладывают константный трехэлементный список [CAsk; CWork; CClose]. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 23, слово автора «Все А - делай»: 149-а): слова файла приведены к формулам; 16 строк изменены на месте, прежние 303 строки на своих номерах, имена и формулы прежних теорем не менялись (страница «Формализация» называет десять из них). Тезисы автора в шапке (МП-20…МП-29, В31/В32) не тронуты. В конец добавлены раздел из одиннадцати утверждений и итоговая заметка: depth_inj (глубина называет систему); depth_parent, depth_up; up_reaches_logic_iff (число шагов до вершины: глубина достаточна и необходима); no_uniform_bound_on_ascent (общего предела у подъёма нет); hierarchy_is_a_chain, nearest_common_meta (модель — одна цепочка; ближайшая общая мета-система двух систем — одна из них); root_no_skip («без перескока» на иерархии); inward_open_everywhere; run_is_up, run_reaches_logic_iff (ходы процесса на иерархии; определение move_sys — сборка аудита, не формула автора: корневой ход — шаг вовне, контекстный ход и отвлечение оставляют на месте). Фактический счёт: 37 Qed, все закрыты (Print Assumptions). Файл никто не импортирует. Что вписано в определения и прочитано обратно (иерархия — определение parent; таблицы is_answer, intent_of, motion_of, legal_move), четыре значения слова «корень» и этика входа как проза — в итоговой заметке файла. Слова полей title, topic, role, err и роли в списке lemmas этой карточки написаны до сверки и оставлены как были.
 
-**Lemmas (51):**
+**Lemmas (65):**
 
 | name | kind | role |
 |---|---|---|
@@ -13936,6 +14628,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `cycle` | Definition | Канонический трехфазный список цикла вопроса [CAsk; CWork; CClose] |
 | `cycle_opens_with_ask` | Theorem | Рабочий цикл вопроса начинается с фазы постановки CAsk |
 | `cycle_closes` | Theorem | Рабочий цикл вопроса завершается фазой закрытия CClose |
+| `depth_inj` | Theorem |  |
+| `depth_parent` | Theorem |  |
+| `depth_up` | Theorem |  |
+| `up_reaches_logic_iff` | Theorem |  |
+| `no_uniform_bound_on_ascent` | Theorem |  |
+| `hierarchy_is_a_chain` | Theorem |  |
+| `nearest_common_meta` | Theorem |  |
+| `root_no_skip` | Theorem |  |
+| `inward_open_everywhere` | Theorem |  |
+| `move_sys` | Definition |  |
+| `run_moves` | Fixpoint |  |
+| `root_moves` | Fixpoint |  |
+| `run_is_up` | Theorem |  |
+| `run_reaches_logic_iff` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -14028,7 +14734,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, knowledge, reasoning, laws-of-thought, domains, 0-axioms
 - **Notes.** Фактический счёт: 18 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 24 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 52, слово автора «Все А - делай»: 269-а): слова приведены к формулам на 9 строках. Что держат формулы: governs — таблица «операция -> законы», записанная рукой; law_class — вторая таблица «закон -> класс»; слои (fiber_Identity ... fiber_Order), клетки (identity_brackets, sr_grounds_positing, relate_nodal), relate_max и шесть лемм принципов читают первую таблицу, law_classes_2_1_2 — вторую; в laws_capstone законы названы поимённо, law_class в его формулу не входит; второй конъюнкт order_throughgoing — один факт о рангах (Register раньше Reflect). Добавлено восемь утверждений без аксиом: a_derived_law_governs_exactly_the_inference (закон класса Derived правит ровно Synthesize); only_load_bearing_laws_exactly_at_entry_and_close (только несущими законами правятся ровно Register и Reflect); a_meta_law_is_present_exactly_between_entry_and_close (мета-закон есть ровно у четырёх операций между ними) — эти три связывают две таблицы; relate_holds_every_law_of_the_operations_before_it и order_at_relate_is_held_by_no_operation_before_it («наследование» есть включение, и Порядок добавлен); order_governs_two_operations_of_six; every_operation_is_governed; every_law_governs_some_operation. Основание самих таблиц — проза. Утверждений 18 -> 26. Имена прежних утверждений не менялись. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как есть до слова автора.
 
-**Lemmas (24):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
@@ -14056,6 +14762,14 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `principle_Inference` | Lemma | Домен вывода Inference управляется достаточным основанием, исключенным третьим и порядком |
 | `principle_Reflection` | Lemma | Домен рефлексии Reflection управляется законом тождества |
 | `laws_capstone` | Theorem | Итоговая сводка соответствия 2+1+2: исключительность исключенного третьего, скобки тождества и узловой максимум |
+| `every_operation_is_governed` | Theorem |  |
+| `every_law_governs_some_operation` | Theorem |  |
+| `relate_holds_every_law_of_the_operations_before_it` | Theorem |  |
+| `order_at_relate_is_held_by_no_operation_before_it` | Theorem |  |
+| `a_derived_law_governs_exactly_the_inference` | Theorem |  |
+| `only_load_bearing_laws_exactly_at_entry_and_close` | Theorem |  |
+| `a_meta_law_is_present_exactly_between_entry_and_close` | Theorem |  |
+| `order_governs_two_operations_of_six` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -14325,7 +15039,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, epistemology, representation, meno, untruth, finite-traces, 0-axioms
 - **Notes.** Фактический счёт: 29 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 51 объявлений Closed under the global context. Несколько теорем имеют имена шире их формального содержания: gettier_dissolved проверяет только случай r_link = LNone (верное мнение без цепи по «Менону», а не классические контрпримеры Геттиера с ошибочной цепью обоснования); one_meaning сравнивает значения в одноэлементном типе Result := ROverlay; truth_stands_free разворачивает константу truth_stands _ := true; distortion_burden_grows доказывает S t < S (S t). Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 26, слово автора «Все А»: 156-а): слова файла приведены к формулам; 30 строк изменены на месте, прежние 365 строк на своих номерах, имена и формулы прежних теорем не менялись (их называют страница «Формализация» и карточка H86 свода). Что держат формулы: разделы 1, 3 и 4 задают таблицы над малыми конечными типами (earns, illusion_of_knowledge, is_knowledge, truth_open, available), прежние теоремы читают их обратно — правила вписаны в определения; matches_binary и tuning_no_third — разбор случаев типа с двумя значениями (одна форма под именами двух законов, закон посылкой не служит); gettier_dissolved вторую посылку не читает, случай Геттиера входит в модель как запись без цепочки — чтением; consistency_not_truth и possibility_not_guarantee — запись с двумя свободными булевыми полями; one_meaning — тип с одним элементом; truth_stands — константа; substitution_stands — distortion_stands при отрицании входа. Новый раздел 6 (17 утверждений, все без аксиом): matches_not_both; no_chain_no_knowledge; knowledge_iff_knowledge_title (две таблицы согласны); representation_trichotomy (каждая запись — ровно одно из трёх: мнение, знание, иллюзия знания); deepest_knowledge_is_understanding; projection_iff; rules_guarantee_iff_one_model и two_models_no_guarantee (согласие с правилами гарантирует соответствие ровно тогда, когда правила допускают одну конструкцию); distortion_is_untruth, distortion_keeps_the_rest, projection_status_decided_by_the_field (поле того, что есть, — запись nat -> bool; сборка аудита); substitution_is_distortion_of_negation; distortion_stands_iff, distortion_falls_iff, distortion_fall_is_final, stands_exactly_before_first_gap, substitution_stands_exactly_before_first_meeting. Из шапки снято слово pravota (схема июля 2026): стоит «status of correspondence»; одно булево поле субъективное соответствие от объективного не отличает. В прозе остаются: «замещение — большинство случаев», двуликость путей по установке, честная ошибка против лжи, «правда стоит сама». Итоговая заметка — в конце файла. Qed 29 -> 46.
 
-**Lemmas (51):**
+**Lemmas (69):**
 
 | name | kind | role |
 |---|---|---|
@@ -14380,6 +15094,24 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `distortion_burden_grows` | Theorem | Строгий рост длины контролируемого отрезка моментов от S t к S (S t) |
 | `truth_stands` | Definition | Константная булева функция устойчивости истины во времени (всегда true) |
 | `truth_stands_free` | Theorem | Безусловная устойчивость истины в любой момент времени t по определению truth_stands |
+| `matches_not_both` | Theorem |  |
+| `no_chain_no_knowledge` | Theorem |  |
+| `knowledge_iff_knowledge_title` | Theorem |  |
+| `representation_trichotomy` | Theorem |  |
+| `deepest_knowledge_is_understanding` | Theorem |  |
+| `projection_iff` | Theorem |  |
+| `rules_guarantee_iff_one_model` | Theorem |  |
+| `two_models_no_guarantee` | Theorem |  |
+| `distort` | Definition |  |
+| `distortion_is_untruth` | Theorem |  |
+| `distortion_keeps_the_rest` | Theorem |  |
+| `projection_status_decided_by_the_field` | Theorem |  |
+| `substitution_is_distortion_of_negation` | Theorem |  |
+| `distortion_stands_iff` | Theorem |  |
+| `distortion_falls_iff` | Theorem |  |
+| `distortion_fall_is_final` | Theorem |  |
+| `stands_exactly_before_first_gap` | Theorem |  |
+| `substitution_stands_exactly_before_first_meeting` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -14600,7 +15332,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, levels, peano, order-isomorphism, infrastructure-bridge, 0-axioms
 - **Notes.** Фактический счёт: 15 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 19 объявлений Closed under the global context. Закрывает технический разрыв F-12 между автономным файлом L5_NatFromHierarchy.v и основным типом Core.Level, активно переиспользуется в LevelAscent.v. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 29, слово автора «Все А - делай»: 169-а): слова шапки «изоморфизм вынужден формой конструкторов» и «иным быть не мог» стали теоремами. Новая Part VI, восемь утверждений без аксиом: level_count_is_unique (отображение, ставящее L1 ноль, а LS — следующее число, есть level_to_nat), level_of_count_is_unique (то же для обратного), core_to_hier_L1, core_to_hier_LS, hier_to_core_LBase, hier_to_core_LSucc (переход к типу L5_NatFromHierarchy.Level сохраняет базу и следующий уровень), core_to_hier_is_unique (он единственный, кто их сохраняет), core_to_hier_order (переход сохраняет порядок в обе стороны). Строка 19 шапки ссылается на level_count_is_unique. Итоговая заметка в конце файла: что вложено объявлением типа Level (база и один следующий), а что доказано; hierarchy_irrefl и level_lt_trans_via_nat повторяют факты ядра, выведенные через счёт. Счёт: 15 → 23, все без аксиом. Прежние строки, имена и формулы на месте.
 
-**Lemmas (19):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
@@ -14623,6 +15355,14 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `core_hier_core` | Lemma | Круговое тождество синхронизации типов на стороне Core.Level |
 | `hier_core_hier` | Lemma | Круговое тождество синхронизации типов на стороне L5_NatFromHierarchy.Level |
 | `core_level_is_peano` | Theorem | Итоговая конъюнкция биекции с nat, изоморфизма порядков, иррефлексивности P1 и синхронизации с L5_NatFromHierarchy |
+| `level_count_is_unique` | Theorem |  |
+| `level_of_count_is_unique` | Theorem |  |
+| `core_to_hier_L1` | Lemma |  |
+| `core_to_hier_LS` | Lemma |  |
+| `hier_to_core_LBase` | Lemma |  |
+| `hier_to_core_LSucc` | Lemma |  |
+| `core_to_hier_is_unique` | Theorem |  |
+| `core_to_hier_order` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -14648,7 +15388,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, order-theory, well-foundedness, meta-pair, countermodel, levels, 0-axioms
 - **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 20 объявлений Closed under the global context. Леммы level_lt_wf и no_infinite_level_regress из этого файла служат опорными зависимостями для LevelAscent.v и KnowledgeTierLink.v. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 31, слово автора «Все А - делай»: 181-а): слова приведены к формулам на шести строках (знак «=» между обоснованностью и конечным спуском — одна стрелка; «on the SAME order <» — два отношения под одним знаком; четвёртый член итоговой теоремы — обоснованность level_lt, строгий порядок level_lt записан в LawsFromDistinction.v). Новая часть VII «what each strength lacks» (пять утверждений и определение step_rel, без аксиом): total_order_does_not_give_anti_regress (даже тотальный строгий порядок не останавливает спуск: целые числа), step_rel_wf, step_rel_not_transitive, wf_does_not_give_strict_order (обоснованное отношение может не быть строгим порядком: шаг «следующий» на натуральных числах не транзитивен), wf_closure_is_founded_strict_order (транзитивное замыкание обоснованного отношения есть строгий порядок и остаётся обоснованным). Тем самым раздельность доказана с обеих сторон. Чтение аудита, записано в итоговой заметке: запрет петель и циклов несёт и одна обоснованность (meta_pair_demands), строгий порядок добавляет к ней транзитивность. Горизонт: обратная стрелка «бесконечного спуска нет => обоснованность» в общем виде требует классической логики и зависимого выбора. Счёт: 17 -> 22, все без аксиом.
 
-**Lemmas (20):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
@@ -14672,6 +15412,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `no_infinite_level_regress` | Theorem | Отсутствие бесконечного регресса уровней в рабочей иерархии Core.Level |
 | `tos_hierarchy_models_meta_pair` | Theorem | Полная инстанциация пяти требований мета-пары (meta_pair_demands) на иерархии Core.Level |
 | `meta_pair_strength_capstone` | Theorem | Итоговая теорема расщепления ролей: L5 даёт ацикличность, но не анти-регресс, L4 даёт анти-регресс, а level_lt реализует оба свойства |
+| `total_order_does_not_give_anti_regress` | Theorem |  |
+| `step_rel` | Definition |  |
+| `step_rel_wf` | Lemma |  |
+| `step_rel_not_transitive` | Lemma |  |
+| `wf_does_not_give_strict_order` | Theorem |  |
+| `wf_closure_is_founded_strict_order` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -14825,7 +15571,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, meta-audit, russell-paradox, distinction, independence-proofs, typing-judgments, classic
 - **Notes.** Фактический счёт: 28 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 33 объявлений 32 Closed under the global context; опираются на аксиомы (1): complete_foundation_with_sides. Ценнейший самокритический файл для аудита корпуса: он сам формально доказывает сверхобещания ранних модулей — константность err_role_count в ERRFromDistinction.v, свободу метки уровня в Core.Criterion, фиктивность зависимости HasType от системы S в Judgments.v и тавтологичность p1_check / l4_role_principle / wf4_check в FormationRules.v. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 30, слово автора «Все А - делай»: 176-а): шапка говорит теперь, что у вывода P1 три посылки и контрмодель есть у каждой; что собирателя условия Рассела над всем универсумом нет для ЛЮБОГО отношения (заключение no_russell_collector гипотезу mem_lowers не читает; общий вид — cs/RussellViaLawvere.russell_no_universal_set); что level_label_is_free говорит об области. Добавлен раздел 7 (четыре утверждения, без аксиом): P1_needs_organized_below — третья контрмодель (у системы один уровень, порядок иррефлексивен, система содержит себя, потому что принадлежность не понижает уровень); no_universal_container — при принадлежности, понижающей уровень, ничто не содержит всё; russell_collector_iff_universal_container — собиратель условия Рассела был бы в точности таким «содержащим всё»; level_label_is_free_of_content — любая пара «область и предикат» несёт любую допустимую метку уровня. Итоговая заметка в конце файла (шесть пунктов и цена). «Тождество» в файле по-прежнему прочитано как «у системы один уровень»; шапка называет это решением моделирования. Утверждений 32: 31 без аксиом, complete_foundation_with_sides — на Classical_Prop.classic, как было.
 
-**Lemmas (33):**
+**Lemmas (37):**
 
 | name | kind | role |
 |---|---|---|
@@ -14862,6 +15608,10 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `p1_check_without_premise` | Theorem | Диагностика FormationRules.p1_check: заключение crit_level_witness << L верно для любой системы без всяких посылок |
 | `l4_role_principle_is_p1_check` | Theorem | Диагностика FormationRules: заключения l4_role_principle и p1_check совпадают по определению P2_valid |
 | `wf4_check_is_identity` | Theorem | Диагностика FormationRules.wf4_check: определение HasType текстуально совпадает с конъюнкцией своих посылок |
+| `P1_needs_organized_below` | Theorem |  |
+| `no_universal_container` | Theorem |  |
+| `russell_collector_iff_universal_container` | Theorem |  |
+| `level_label_is_free_of_content` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -14957,7 +15707,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, automaton, running-maximum, status-roles, potential-infinity, P4, 0-axioms
 - **Notes.** Фактический счёт: 20 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 27 объявлений Closed under the global context. Почти половина счётчика Qed (9 из 20: example_stage_0..8) приходится на пошаговую табуляцию учебного примера [1; 3; 2; 5; 4; 5; 7; 7] по reflexivity, однако ядро файла содержит полноценное индуктивное доказательство инварианта status_run_inv. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 29, слово автора «Все А - делай»: 170-а): слова приведены к формулам в одиннадцати строках. Пункт (7) шапки и комментарий к gen_process_never_completed теперь говорят, что держит формула: для всякого конечного списка есть стадия длиннее — это неограниченность номеров стадий, значения процесса не читаются; тезис «бесконечность — процесс, а не объект» назван тезисом прозы. Проверка P4 и комментарий к status_maximum_unique говорят, что держатель один по записи состояния (одно поле), а правила решают, кто держатель. Новый раздел 3, семь утверждений без аксиом: holder_is_the_first_greatest (статус держит ровно первая позиция с наибольшим из пройденных значений — инвариант, прочитанный как описание статуса), holder_moves_iff_strict_excess (статус переходит ровно при строгом превышении, обе стороны), strictly_growing_lt (вспомогательная), growing_process_passes_status_at_every_step (в строго растущем процессе статус на каждой стадии у новейшей позиции), bounded_by_first_keeps_status (в процессе, не превышающем первое значение, статус всегда у первой позиции), never_completed_reads_only_the_numbers (теорема о незавершённости равносильна неограниченности номеров), no_list_begins_with_every_stage (никакой конечный список не имеет каждую стадию своим началом). Итоговая заметка в конце файла. Счёт: 20 → 27, все без аксиом. Прежние строки, имена и формулы на месте.
 
-**Lemmas (27):**
+**Lemmas (34):**
 
 | name | kind | role |
 |---|---|---|
@@ -14988,6 +15738,13 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `example_sixth_gains_and_loses` | Lemma | Демонстрация преходящего характера роли: шестая позиция имеет RoleRepeatMaximum на шаге 6 и теряет его до RoleBaseOnly на шаге 7 |
 | `gen_process_stage_extends` | Theorem | Каждый следующий префикс обобщённого процесса gp_prefix p (S n) расширяет предыдущий одним наблюдением gp_observe p n |
 | `gen_process_never_completed` | Theorem | Незавершаемость процесса: для любого конечного списка l существует этап n с более длинным префиксом gp_prefix p n |
+| `holder_is_the_first_greatest` | Theorem |  |
+| `holder_moves_iff_strict_excess` | Theorem |  |
+| `strictly_growing_lt` | Lemma |  |
+| `growing_process_passes_status_at_every_step` | Theorem |  |
+| `bounded_by_first_keeps_status` | Theorem |  |
+| `never_completed_reads_only_the_numbers` | Theorem |  |
+| `no_list_begins_with_every_stage` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -15014,7 +15771,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, structured-system, L5-resolution, ERRProcess, StatusFromERR, specification-audit, 0-axioms
 - **Notes.** Фактический счёт: 43 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 52 объявлений Closed under the global context. Образцовая внутренняя гигиена в самом исходнике: раздел P4 diagnostic в шапке явно перечисляет, что именно НЕ доказано (Position := nat не выводится из первых принципов, process_entity не принимает роль, HistoricalMax нигде не назначается), а теоремы сопровождаются точными контрпримерами на отбрасывание посылок. Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 29, слово автора «Все А - делай»: 171-а): комментарий к one_position_one_element говорит теперь, что лемма верна для любого назначения, записанного функцией. Содержательная сторона единственности — «элемент стоит на одной позиции» — есть поле ss_L5_valid записи StructuredSystem в ядре: требование, вписанное в запись. Добавлена теорема occupied_positions_and_elements_correspond (без аксиом): занятые позиции и стоящие на них элементы соответствуют один к одному; слева направо — потому что назначение есть функция, справа налево — по полю записи. Итоговая заметка в конце файла. Счёт: 43 → 44 Qed (и 2 Defined, как было), все без аксиом. Прежние строки, имена и формулы на месте.
 
-**Lemmas (52):**
+**Lemmas (53):**
 
 | name | kind | role |
 |---|---|---|
@@ -15070,6 +15827,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `resolve_role_opt_first` | Theorem | Полная корректность resolve_role_opt: при Some r позиция r является наименьшим кандидатом и занята подходящим элементом |
 | `resolve_role_opt_none_iff` | Theorem | Эквивалентность resolve_role_opt L S decide positions = None и пустоты списка role_candidates |
 | `resolve_role_opt_agrees` | Theorem | Согласованность вариантов разрешения: если resolve_role_opt возвращает Some r, то resolve_role с default = r также даёт r |
+| `occupied_positions_and_elements_correspond` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -15097,7 +15855,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** foundation, totality, potentiality, branching-time, toy-model, exposition, 0-axioms
 - **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 21 объявлений Closed under the global context. Имена теорем (freedom_two_continuations, future_not_readable, eternalism_refuted, totality_now, totality_is_about_now) звучат как общие модально-онтологические результаты о свободе воли, этернализме и тотальности настоящего, тогда как их Coq-формулировки относятся исключительно к захардкоженной 4-элементной модели { apples : bool; juice : bool } (при этом в конце файла присутствует явная авторская оговорка HONESTY NOTE об иллюстративном статусе модели). Карточка Carbon (этап 1, порция 05, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 28, слово автора «Все А - делай»: 167-а): шапка файла — канон автора от 31.07.2026 — не менялась (в ней заменено только число утверждений); в оговорке в конце одно слово: довод проведён на этой модели, а не «в любом таком мире»; прежние 209 строк на своих номерах, имена и формулы прежних теорем не менялись. Что держат формулы: все утверждения — о модели из четырёх состояний (две булевы оси) и трёх видов шага. eternalism говорит: разрешённое на шаге 0 осуществится на каком-то шаге всякого законного хода; eternalism_refuted это опровергает; ни classic, ни дизъюнкции высказывания и его отрицания в формуле нет. totality_now — дихотомия булева значения, верная для любого состояния, в том числе для состояний будущих шагов; «о сейчас, и никогда о будущем» держит ветвление шага. Новый раздел 8 (8 утверждений без аксиом): встречается любая пара значений двух осей (every_pair_of_axis_values_occurs); всякий шаг гасит разрешение, и всякий законный ход после первого шага стоит на месте (step_ends_permission, lawful_run_settles); ветвятся ровно состояния с носителем и без продукта — одно из четырёх (branching_iff); на каждом отдельном законном ходе вопрос «осуществится ли разрешённое?» имеет ответ, потому что ход — вся запись событий (on_each_run_the_answer_is_defined), и никакая функция наличного состояния этого ответа на всех ходах не даёт (present_does_not_answer). Опровергнуто: «ответ всегда да» и «настоящее даёт ответ». Цена: все 19 утверждений замкнуты.
 
-**Lemmas (21):**
+**Lemmas (30):**
 
 | name | kind | role |
 |---|---|---|
@@ -15122,6 +15880,15 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `eternalism_refuted` | Theorem | Опровержение определения eternalism подстановкой бесконечной траектории гниения rot_run |
 | `totality_now` | Theorem | Булева дихотомия значений realized s и permitted s для любого состояния s : State |
 | `totality_is_about_now` | Theorem | Итоговая конъюнкция булевой дихотомии realized, недетерминированности Step и отрицания eternalism |
+| `lawful_run` | Definition |  |
+| `every_pair_of_axis_values_occurs` | Theorem |  |
+| `step_ends_permission` | Theorem |  |
+| `step_from_no_apples` | Lemma |  |
+| `step_from_apples` | Lemma |  |
+| `lawful_run_settles` | Theorem |  |
+| `branching_iff` | Theorem |  |
+| `on_each_run_the_answer_is_defined` | Theorem |  |
+| `present_does_not_answer` | Theorem |  |
 
 **Key lemmas (deep):**
 
@@ -15158,7 +15925,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `list_embed_insert/list_embed_replace/wide_step_embeds/deep_step_embeds` | Lemma/Theorem | оба шага вкладывают прежнее дерево в новое |
 | `grows_by_distinctions/history_of_distinctions_preserves_every_step/history_of_distinctions_has_monotone_subsequence/fork_grows_in_width` | Definition/Theorem/Corollary | история из таких шагов и посылка роста L5; связки |
 | `two_sided/grown/wide_step_two_sided/deep_step_two_sided/grown_is_two_sided/grown_in_place/grown_fork/grown_children/two_sided_is_grown/grown_iff_two_sided/two_sided_node_of_Forall/chain_is_not_grown` | Inductive/Lemma/Theorem | что два варианта дают из одного листа |
-| `width_at/level_widths/list_sum_not_one/two_sided_has_no_level_of_width_one/grown_has_no_level_of_width_one` | Fixpoint/Definition/Lemma/Theorem | ширины уровней; уровня с одной частью у выращенного дерева нет |
+| `width_at/level_widths/list_sum_not_one/two_sided_has_no_level_of_width_one/grown_has_no_level_of_width_one` | Fixpoint/Definition/Lemma/Theorem/Corollary | ширины уровней; уровня с одной частью у выращенного дерева нет |
 | `tree_24_two_insides/tree_24_one_inside/level_widths_do_not_determine_the_tree/tree_23_first/tree_23_second/widths_23_are_grown_in_two_ways/tree_231/the_record_231_as_widths` | Definition/Theorem | запись «числа по уровням» хранит от дерева только ширины; запись 2, 3, 1 |
 | `example_a_new_part_in_the_system/example_a_distinction_inside_a_part` | Theorem | два примера к слову автора |
 
@@ -15374,13 +16141,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** spectrum, determinant, decidability, role-limit
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context.
 
-**Lemmas (4):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
+| `ZMatrix` | Definition |  |
+| `rational_eigenvalue` | Definition |  |
+| `integer_eigenvalue` | Definition |  |
 | `rational_iff_integer` | Lemma | рациональное собственное значение целочисленной матрицы — целое |
 | `eigenvalue_divides_det` | Lemma | ★ целое собственное значение делит det(-A) |
+| `span` | Definition |  |
+| `in_span` | Lemma |  |
+| `spectrum_dec` | Definition |  |
 | `rational_spectrum_element_drawn` | Theorem | ★ есть ли рациональное собственное значение — разрешимо при любом n |
+| `of_rows` | Definition |  |
 | `upper_yes/cube_root_of_two_no` | Example | верхнетреугольная матрица 3×3 — да; матрица корня третьей степени из двух — нет |
 
 **Key lemmas (deep):**
@@ -15405,19 +16179,46 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** tower of types, ordinal process, diagonal, LPO, role-limit
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context.
 
-**Lemmas (10):**
+**Lemmas (37):**
 
 | name | kind | role |
 |---|---|---|
 | `Floor` | Fixpoint | этаж над ординалом-процессом |
+| `finite_floors_are_levels` | Theorem |  |
 | `diagonal_on_every_floor` | Theorem | ★ ни один этаж не накрывает предикатов над собой |
+| `back_and_forth` | Lemma |  |
+| `no_floor_covers_its_limit` | Theorem |  |
 | `the_ascent_passes_omega` | Theorem | ★ подъём проходит через ω и идёт дальше |
+| `word` | Definition |  |
+| `thread` | Definition |  |
+| `words` | Fixpoint |  |
+| `in_words` | Lemma |  |
+| `length_word` | Lemma |  |
+| `thread_word` | Lemma |  |
+| `word_agrees` | Lemma |  |
+| `reads_a_beginning` | Definition |  |
+| `read_list` | Fixpoint |  |
+| `nats_of` | Definition |  |
+| `nats_of_onto` | Lemma |  |
+| `word_of` | Definition |  |
+| `word_of_onto` | Lemma |  |
+| `same_word` | Definition |  |
+| `same_word_spec` | Lemma |  |
+| `table` | Definition |  |
+| `table_reads_a_beginning` | Lemma |  |
+| `every_reading_is_a_row` | Lemma |  |
 | `readings_are_numbered_by_floor_0` | Theorem | ★ решения, читающие начало, — строки одного списка |
 | `the_question_about_a_reading_is_decided` | Theorem | ★ о таком решении вопрос «есть ли нить с ответом да» решается перебором |
+| `equality_of_readings_is_decided` | Theorem |  |
+| `no_reading_recognizes_a_thread` | Theorem |  |
+| `DecisionsReadBeginnings` | Definition |  |
+| `FindsOrRefutes` | Definition |  |
 | `floor_2_is_listed_by_floor_0` | Theorem | если всякое решение читает начало, этаж 2 не шире нулевого |
+| `respects_equality` | Definition |  |
 | `floor_3_is_a_thread` | Theorem | при той же посылке этаж 3 сводится к нитям |
 | `floor_2_is_not_listed_by_floor_0` | Theorem | ★ правило места срабатывания делает этаж 2 неперечислимым числами |
 | `the_two_readings_exclude_each_other` | Theorem | ★ обе посылки вместе невозможны |
+| `excluded_middle_and_a_witness_give_the_rule` | Theorem |  |
 | `ascent_is_free_and_width_has_a_price` | Theorem | ★ КАПСТОУН |
 
 **Key lemmas (deep):**
@@ -15443,17 +16244,39 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** omniscience, LPO, quantifier depth, games, role-limit
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context.
 
-**Lemmas (9):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
 | `wins/rung` | Fixpoint/Definition | выигрыш ходящего; рунг глубины d |
+| `wins_at_a_position` | Lemma |  |
+| `rung_at_a_position` | Lemma |  |
 | `depth_0_is_free` | Theorem | рунг 0 без посылок |
+| `one_idle_move` | Lemma |  |
 | `depth_1_is_LPO` | Theorem | ★ рунг 1 — LPO |
+| `walk` | Fixpoint |  |
+| `changes` | Definition |  |
+| `walk_step_yes` | Lemma |  |
+| `walk_step_no` | Lemma |  |
+| `walk_passed` | Lemma |  |
+| `walk_stays` | Lemma |  |
+| `the_last_candidate_stands` | Lemma |  |
+| `the_next_candidate_comes` | Lemma |  |
+| `every_candidate_comes` | Lemma |  |
 | `depth_2_is_LPO_omega` | Theorem | ★ рунг 2 — LPO_ω |
+| `outcome` | Fixpoint |  |
+| `outcome_is_sound` | Lemma |  |
+| `outcomes_exclude_each_other` | Theorem |  |
+| `outcome_under_a_rung` | Lemma |  |
 | `rung_gives_the_lower_one` | Theorem | рунг даёт предыдущий |
+| `rung_gives_all_lower` | Corollary |  |
 | `excluded_middle_gives_every_rung` | Theorem | Закон Исключённого Третьего даёт каждый рунг |
 | `games_of_d_moves_are_determined_iff_rung` | Theorem | ★ победитель у всякой игры из d ходов — ровно рунг d |
+| `games_of_one_move_are_LPO` | Corollary |  |
+| `games_of_two_moves_are_LPO_omega` | Corollary |  |
+| `outcome_below` | Fixpoint |  |
+| `winner_below` | Fixpoint |  |
+| `winner_below_spec` | Lemma |  |
 | `bounded_games_are_determined_freely` | Theorem | ★ при конечном выборе победитель вычислен |
 | `depth_is_the_length_of_the_game` | Theorem | ★ КАПСТОУН |
 
@@ -15480,15 +16303,38 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** open games, Gale-Stewart, determinacy, LPO, WLPO
 - **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context. 21.12.2026 (аудит тома, вопрос 474): ссылка на Сато (2021) уточнена: три формулировки открытой детерминированности и три принципа; файл не менялся.
 
-**Lemmas (9):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
+| `Position` | Definition |  |
+| `Strategy` | Definition |  |
+| `play` | Fixpoint |  |
+| `play_length` | Lemma |  |
+| `first_wins` | Definition |  |
+| `second_wins` | Definition |  |
 | `determined` | Definition | у одного из игроков есть выигрышная стратегия |
 | `not_both_win` | Theorem | оба выиграть не могут |
+| `force` | Fixpoint |  |
+| `force_unfold` | Lemma |  |
+| `force_mono` | Lemma |  |
+| `strategy_I` | Definition |  |
+| `forced_play` | Lemma |  |
 | `a_forced_game_is_won_in_n_moves` | Theorem | ★ стратегия I, число ходов известно |
+| `strategy_II` | Definition |  |
+| `never_forced_stays` | Lemma |  |
 | `a_never_forced_game_is_held` | Theorem | ★ стратегия II |
+| `strategy_II_within` | Definition |  |
+| `an_unforced_game_is_held_for_n_moves` | Theorem |  |
+| `force_is_the_value_of_the_cut_game` | Lemma |  |
+| `to_pos` | Fixpoint |  |
+| `of_pos` | Fixpoint |  |
+| `number` | Definition |  |
+| `position` | Definition |  |
+| `position_number` | Lemma |  |
+| `safe_exists` | Lemma |  |
 | `the_second_player_holds_under_WLPO` | Theorem | ★ цена стратегии II — WLPO |
+| `open_games_are_determined_under_LPO` | Theorem |  |
 | `determinacy_of_open_games_gives_LPO` | Theorem | ★ детерминированность даёт LPO без посылок |
 | `determinacy_of_open_games_is_LPO` | Theorem | ★ равносильность при правиле записи ответов |
 | `every_finite_horizon_is_free` | Theorem | ★ конечный горизонт свободен |
@@ -15580,16 +16426,58 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** WLPO, Cauchy reals, Ishihara, equality, price
 - **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context.
 
-**Lemmas (8):**
+**Lemmas (50):**
 
 | name | kind | role |
 |---|---|---|
+| `half` | Fixpoint |  |
+| `half_pos` | Lemma |  |
+| `half_le` | Lemma |  |
+| `half_below` | Lemma |  |
+| `half_small` | Lemma |  |
+| `first` | Fixpoint |  |
+| `first_none` | Lemma |  |
+| `first_some` | Lemma |  |
+| `first_stays` | Lemma |  |
+| `first_later` | Lemma |  |
+| `first_found` | Lemma |  |
+| `at_share` | Definition |  |
+| `at_share_compat` | Lemma |  |
+| `at_share_0` | Lemma |  |
+| `at_share_1` | Lemma |  |
+| `ends` | Fixpoint |  |
+| `lo` | Definition |  |
+| `hi` | Definition |  |
+| `ends_answers` | Lemma |  |
+| `ends_width` | Lemma |  |
+| `ends_step` | Lemma |  |
+| `ends_nested` | Lemma |  |
+| `parting_is_cauchy` | Lemma |  |
+| `parting` | Definition |  |
+| `other` | Definition |  |
+| `other_answer` | Lemma |  |
+| `other_between` | Lemma |  |
+| `turning_seq` | Definition |  |
+| `turning_is_cauchy` | Lemma |  |
+| `turning` | Definition |  |
+| `turning_quiet` | Lemma |  |
+| `turning_fired` | Lemma |  |
 | `the_question_reads_the_search` | Theorem | вопрос, поставленный у точки расхождения, читает поиск |
 | `every_real_question_costs_WLPO` | Theorem | ★ всякий вопрос с двумя ответами — WLPO |
+| `a_drawn_side_of_numbers_costs_WLPO` | Corollary |  |
 | `equality_with_a_rational_costs_WLPO` | Corollary | равенство данной дроби |
 | `the_integer_part_costs_WLPO` | Corollary | целая часть |
 | `a_code_of_numbers_costs_WLPO` | Corollary | код чисел процессами из нулей и единиц |
+| `rated` | Definition |  |
+| `goes_to` | Definition |  |
+| `rated_is_cauchy` | Lemma |  |
+| `rated_goes_to` | Lemma |  |
+| `signal` | Definition |  |
+| `signal_rated` | Lemma |  |
+| `signal_silent` | Lemma |  |
 | `equality_of_rated_numbers_is_WLPO` | Theorem | ★ ровно WLPO при известной скорости |
+| `below` | Definition |  |
+| `above` | Definition |  |
 | `the_margin_question_is_free` | Theorem | ★ вопрос с допуском бесплатен |
 | `the_number_and_its_record` | Theorem | ★ КАПСТОУН: число и его запись |
 
@@ -15616,14 +16504,23 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Tags.** LPO, perfect set, continuum hypothesis, lower bound, ATR_0
 - **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context.
 
-**Lemmas (7):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
+| `fired` | Fixpoint |  |
+| `fired_witness` | Lemma |  |
+| `fired_from` | Lemma |  |
 | `search_tree` | Definition | дерево поиска |
+| `search_tree_spec` | Lemma |  |
+| `search_tree_is_tree` | Lemma |  |
+| `search_path_spec` | Lemma |  |
 | `enumerable_exactly_when_silent` | Theorem | ★ перечислима ⇔ поиск молчит |
 | `enumerability_question_is_WLPO` | Corollary | вопрос о перечислимости на этих деревьях — WLPO |
+| `has_perfect_subtree` | Definition |  |
 | `dichotomy_of_trees` | Definition | дихотомия, заданная о всяком дереве |
+| `perfect_part_shows_the_firing` | Lemma |  |
+| `the_firing_gives_a_perfect_part` | Lemma |  |
 | `the_dichotomy_costs_LPO` | Theorem | ★ не меньше LPO |
 | `the_dichotomy_on_search_trees_is_LPO` | Theorem | ★ на деревьях поиска — ровно LPO |
 | `the_sides_exclude_each_other` | Theorem | обе стороны сразу невозможны |

@@ -216,7 +216,7 @@
     "admitted":  0,
     "axioms":  0,
     "imports":  [
-                    "Stdlib: QArith Arith Lia Lqa"
+                    "Stdlib: QArith, Qabs, Arith, Lia, Lqa"
                 ],
     "lemmas":  [
                    {
@@ -248,6 +248,16 @@
                        "name":  "delta_nonzero",
                        "kind":  "Lemma",
                        "role":  "★ δ≠0 на КАЖДОМ шаге — деление на δ законно (нет 0/0)"
+                   },
+                   {
+                       "name":  "Qdiv_pos",
+                       "kind":  "Lemma",
+                       "role":  ""
+                   },
+                   {
+                       "name":  "delta_le_1",
+                       "kind":  "Lemma",
+                       "role":  ""
                    },
                    {
                        "name":  "converges",
@@ -318,6 +328,11 @@
                        "name":  "deriv_const",
                        "kind":  "Lemma",
                        "role":  "f(x)=c ⟹ f'(x)=0"
+                   },
+                   {
+                       "name":  "deriv_cube",
+                       "kind":  "Lemma",
+                       "role":  ""
                    },
                    {
                        "name":  "derivative_summary",
@@ -839,6 +854,11 @@
                        "role":  "Qof(S m)=Qof m+1"
                    },
                    {
+                       "name":  "Qof_mul",
+                       "kind":  "Lemma",
+                       "role":  ""
+                   },
+                   {
                        "name":  "Qof_pos",
                        "kind":  "Lemma",
                        "role":  "Qof(S m)>0"
@@ -854,6 +874,16 @@
                        "role":  "★ Гаусс в ℚ: 2·Qof(Σk)=Qof n·(Qof n−1)"
                    },
                    {
+                       "name":  "sumk2",
+                       "kind":  "Fixpoint",
+                       "role":  ""
+                   },
+                   {
+                       "name":  "sumk2_closed_Q",
+                       "kind":  "Lemma",
+                       "role":  ""
+                   },
+                   {
                        "name":  "rsumlin",
                        "kind":  "Fixpoint",
                        "role":  "термwise левая риманова сумма для f(x)=x"
@@ -864,6 +894,16 @@
                        "role":  "★ закрытая форма: rsumlin = Qof(Σk)·h² (настоящая сумма)"
                    },
                    {
+                       "name":  "rsumquad",
+                       "kind":  "Fixpoint",
+                       "role":  ""
+                   },
+                   {
+                       "name":  "rsumquad_closed",
+                       "kind":  "Lemma",
+                       "role":  ""
+                   },
+                   {
                        "name":  "integral_x",
                        "kind":  "Definition",
                        "role":  "интеграл-кандидат: рим. сумма n точек, сетка 1/n"
@@ -872,6 +912,16 @@
                        "name":  "integral_x_closed",
                        "kind":  "Lemma",
                        "role":  "★ явный вид: ∫-сумма(S m)=1/2−(1/2)/n"
+                   },
+                   {
+                       "name":  "integral_xsq",
+                       "kind":  "Definition",
+                       "role":  ""
+                   },
+                   {
+                       "name":  "integral_xsq_closed",
+                       "kind":  "Lemma",
+                       "role":  ""
                    },
                    {
                        "name":  "converges",
@@ -889,6 +939,11 @@
                        "role":  "δ>0 на каждом шаге"
                    },
                    {
+                       "name":  "delta_le_1",
+                       "kind":  "Lemma",
+                       "role":  ""
+                   },
+                   {
                        "name":  "delta_converges_0",
                        "kind":  "Lemma",
                        "role":  "δ→0 (Архимед)"
@@ -897,6 +952,11 @@
                        "name":  "integral_x_converges",
                        "kind":  "Lemma",
                        "role":  "★ ФЛАГМАН: ∫₀¹ x = 1/2 через тень"
+                   },
+                   {
+                       "name":  "integral_xsq_converges",
+                       "kind":  "Lemma",
+                       "role":  ""
                    },
                    {
                        "name":  "hyperfinite_sum_summary",
@@ -2338,10 +2398,14 @@
     "axioms": 0,
     "imports": [
         "Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, Setoid, Morphisms, Ring",
-        "ToS: CauchyReal RealField stdlib.RefinementSqrt Sqrt2Processes",
-        "ToS: analysis.Sqrt2Irrational analysis.ElementByEquality",
+        "ToS: CauchyReal",
+        "ToS: RealField",
+        "ToS: stdlib.RefinementSqrt",
+        "ToS: Sqrt2Processes",
+        "ToS: analysis.Sqrt2Irrational",
+        "ToS: analysis.ElementByEquality",
         "ToS: nonstandard.GermInfinitesimal",
-        "From ToS Require nonstandard.StandardPart."
+        "ToS: nonstandard.StandardPart"
     ],
     "err": {
         "elements": "ростки процессов ℕ→ℚ по модулю «равны с некоторой ступени»",
@@ -2351,6 +2415,41 @@
     },
     "lemmas": [
         {
+            "name": "gopp",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "gsub",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "pointwise_geq",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "geq_equivalence",
+            "kind": "Instance",
+            "role": ""
+        },
+        {
+            "name": "gadd_proper",
+            "kind": "Instance",
+            "role": ""
+        },
+        {
+            "name": "gmul_proper",
+            "kind": "Instance",
+            "role": ""
+        },
+        {
+            "name": "gopp_proper",
+            "kind": "Instance",
+            "role": ""
+        },
+        {
             "name": "germs_are_a_ring",
             "kind": "Theorem",
             "role": "★ все законы кольца"
@@ -2359,6 +2458,41 @@
             "name": "rationals_stand_in_the_ring",
             "kind": "Theorem",
             "role": "рациональные числа — постоянные ростки"
+        },
+        {
+            "name": "gconst_finite",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "finite_add",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "finite_opp",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "finite_mul",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "infinitesimal_is_finite",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "infinitesimal_opp",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "infinitesimal_geq",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "infinitesimals_are_an_ideal_of_the_finite_germs",
@@ -2371,14 +2505,54 @@
             "role": "без слова «конечных» неверно"
         },
         {
+            "name": "infinite_is_not_finite",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "an_infinite_germ_has_an_infinitesimal_inverse",
             "kind": "Theorem",
             "role": "обратный к бесконечно большому"
         },
         {
+            "name": "the_inverse_of_an_infinitesimal_is_infinite",
+            "kind": "Theorem",
+            "role": ""
+        },
+        {
+            "name": "jumps",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
             "name": "the_three_roles_do_not_exhaust_the_germs",
             "kind": "Theorem",
             "role": "★ ω·E вне трёх ролей"
+        },
+        {
+            "name": "unit_germ",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "rational_germ",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "delta_is_not_rational",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "even_ind_is_not_rational",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "even_ind_is_not_a_unit",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "invertible_and_finitely_given_are_two_questions",
@@ -2391,9 +2565,24 @@
             "role": "★ среди конечных ростков δ необратим"
         },
         {
+            "name": "shadow_is_an_infinitesimal_difference",
+            "kind": "Theorem",
+            "role": ""
+        },
+        {
             "name": "equal_numbers_iff_infinitesimal_difference",
             "kind": "Theorem",
             "role": "★ связь с числами Части IV"
+        },
+        {
+            "name": "shadow_is_rational_iff_number_is_an_element",
+            "kind": "Theorem",
+            "role": ""
+        },
+        {
+            "name": "a_cauchy_process_without_a_rational_shadow",
+            "kind": "Theorem",
+            "role": ""
         },
         {
             "name": "three_cases_of_the_shadow",
@@ -2452,9 +2641,12 @@
     "axioms": 0,
     "imports": [
         "Stdlib: QArith, Lqa, Lia, Arith, Bool, Cantor",
-        "ToS: foundation.RoleLimitLadder foundation.QuantifierDepthLadder",
-        "ToS: nonstandard.GermInfinitesimal nonstandard.GermRing",
-        "From ToS Require nonstandard.UnitZeroDivisorBoundary nonstandard.StandardPart."
+        "ToS: foundation.RoleLimitLadder",
+        "ToS: foundation.QuantifierDepthLadder",
+        "ToS: nonstandard.GermInfinitesimal",
+        "ToS: nonstandard.GermRing",
+        "ToS: nonstandard.UnitZeroDivisorBoundary",
+        "ToS: nonstandard.StandardPart"
     ],
     "err": {
         "elements": "разрешимое множество ступеней; росток; индикатор",
@@ -2464,9 +2656,59 @@
     },
     "lemmas": [
         {
+            "name": "cofinite",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "finite",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "cofinal",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "undecided",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "HitsStopOrNot",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "quiet",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "quiet_false",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "quiet_true",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "hits_stop_or_not_is_LPO_omega",
             "kind": "Theorem",
             "role": "★ кончаются ли попадания"
+        },
+        {
+            "name": "ThreeAnswers",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "finite_of_complement",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "three_answers_are_LPO_omega",
@@ -2474,14 +2716,49 @@
             "role": "★ три ответа о множестве"
         },
         {
+            "name": "the_three_answers_exclude_each_other",
+            "kind": "Theorem",
+            "role": ""
+        },
+        {
             "name": "given_sets_have_free_answers",
             "kind": "Theorem",
             "role": "о данных множествах ответ бесплатен"
         },
         {
+            "name": "UnitOrZeroDivisor",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "zeros",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "zeros_stop_iff_unit",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "zeros_do_not_stop_iff_zero_divisor",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "no_germ_is_both",
             "kind": "Theorem",
             "role": "обратимый росток не делитель нуля"
+        },
+        {
+            "name": "hits_to_germ",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "zeros_of_hits",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "unit_or_zero_divisor_is_LPO_omega",
@@ -2494,9 +2771,34 @@
             "role": "★ нуль или отличен от нуля сколь угодно далеко"
         },
         {
+            "name": "ind",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "ind_square",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "germs_equal_to_their_square_are_indicators",
             "kind": "Theorem",
             "role": "идемпотенты — индикаторы"
+        },
+        {
+            "name": "ind_rational_iff_decided",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "ind_unit_iff_cofinite",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "ind_zero_iff_finite",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "three_readings_of_a_decided_set",
@@ -2565,10 +2867,11 @@
     "axioms": 0,
     "imports": [
         "Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List, Cantor, ConstructiveEpsilon",
-        "ToS: SeriesConvergence Differentiation",
+        "ToS: SeriesConvergence",
+        "ToS: Differentiation",
         "ToS: foundation.RoleLimitLadder",
         "ToS: nonstandard.GermInfinitesimal",
-        "From ToS Require nonstandard.StandardPart."
+        "ToS: nonstandard.StandardPart"
     ],
     "err": {
         "elements": "функция f : ℚ→ℚ; приращения — бесконечно малые ростки, ненулевые на каждой ступени",
@@ -2578,14 +2881,54 @@
     },
     "lemmas": [
         {
+            "name": "step",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "quotient",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
             "name": "one_shadow",
             "kind": "Definition",
             "role": "одна тень вдоль всякого приращения"
         },
         {
+            "name": "Qabs_pos_of_nonzero",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "nonzero_of_Qabs_pos",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "quotient_error",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "derivative_is_the_shadow_along_every_step",
             "kind": "Theorem",
             "role": "★ от ε–δ к теням, без посылок"
+        },
+        {
+            "name": "delta_positive",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "delta_step",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "minus_delta_step",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "the_one_shadow_is_unique",
@@ -2596,6 +2939,26 @@
             "name": "one_step_does_not_define_the_derivative",
             "kind": "Theorem",
             "role": "★ модуль в нуле"
+        },
+        {
+            "name": "poly",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "padd",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "dpoly",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "poly_padd",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "polynomial_has_a_derivative",
@@ -2611,6 +2974,46 @@
             "name": "power_has_one_shadow",
             "kind": "Theorem",
             "role": "★ степень: (n+1)x^n"
+        },
+        {
+            "name": "fraction",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "fraction_surjective",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "less",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "less_iff",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "bad",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "bad_spec",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "a_bad_step_is_found",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "bad_steps_break_the_shadow",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "one_shadow_gives_the_derivative",
@@ -2661,10 +3064,18 @@
     "axioms": 0,
     "imports": [
         "Stdlib: QArith, Qabs, Qminmax, Lqa, ZArith, Lia, Arith, List",
-        "ToS: CauchyReal RealField EVT_idx SeriesConvergence Differentiation MeanValueTheorem RiemannIntegration",
-        "ToS: process.ProcessCore process.ProcessIntegral process.ProcessRiemannComplete",
+        "ToS: CauchyReal",
+        "ToS: RealField",
+        "ToS: EVT_idx",
+        "ToS: SeriesConvergence",
+        "ToS: Differentiation",
+        "ToS: MeanValueTheorem",
+        "ToS: RiemannIntegration",
+        "ToS: process.ProcessCore",
+        "ToS: process.ProcessIntegral",
+        "ToS: process.ProcessRiemannComplete",
         "ToS: nonstandard.DerivativeEveryInfinitesimal",
-        "From ToS Require nonstandard.StandardPart."
+        "ToS: nonstandard.StandardPart"
     ],
     "err": {
         "elements": "многочлен — список коэффициентов; сумма n+1 долей по отрезку",
@@ -2674,9 +3085,34 @@
     },
     "lemmas": [
         {
+            "name": "over",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "over_inv",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "next_int",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "shifted",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
             "name": "prim",
             "kind": "Definition",
             "role": "многочлен, производная которого дана"
+        },
+        {
+            "name": "shifted_law",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "derivative_of_prim",
@@ -2684,14 +3120,59 @@
             "role": "его производная — исходный многочлен"
         },
         {
+            "name": "between_abs",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "Qabs_mult_le",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "poly_bounded",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "poly_increment",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "polynomial_is_differentiable_uniformly",
             "kind": "Theorem",
             "role": "равномерная оценка на отрезке"
         },
         {
+            "name": "udiff_ext",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "poly_proper",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "integral_of_a_polynomial",
             "kind": "Theorem",
             "role": "★ интеграл всякого многочлена"
+        },
+        {
+            "name": "zeros_then_one",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "poly_power",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "shifted_power",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "integral_of_a_power",
@@ -2751,9 +3232,10 @@
     "axioms": 0,
     "imports": [
         "Stdlib: Arith, Lia, Bool",
-        "ToS: foundation.RoleLimitLadder foundation.TowerOfFloors",
+        "ToS: foundation.RoleLimitLadder",
+        "ToS: foundation.TowerOfFloors",
         "ToS: nonstandard.GermDichotomy",
-        "From ToS Require nonstandard.SeedMeasureBridge."
+        "ToS: nonstandard.SeedMeasureBridge"
     ],
     "err": {
         "elements": "разрешимые множества ступеней; правило, отвечающее «велико» или «не велико»",
@@ -2763,9 +3245,104 @@
     },
     "lemmas": [
         {
+            "name": "rule",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "subset",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "meet",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "join",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "compl",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "all",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "none",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "ultrafilter",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "weight",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "two_valued_measure",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "free",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "uf_mono",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "uf_meet",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "uf_ext",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "uf_compl",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "uf_join",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "ultrafilter_is_a_measure",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "measure_is_an_ultrafilter",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "ultrafilter_iff_two_valued_measure",
             "kind": "Theorem",
             "role": "★ фильтр и мера — одни правила"
+        },
+        {
+            "name": "majority",
+            "kind": "Definition",
+            "role": ""
         },
         {
             "name": "majority_respects_complement_and_is_not_an_ultrafilter",
@@ -2773,14 +3350,49 @@
             "role": "★ голосование трёх ступеней"
         },
         {
+            "name": "ultrafilter_respects_complement",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "look",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
             "name": "every_look_is_an_ultrafilter",
             "kind": "Theorem",
             "role": "★ главные ультрафильтры"
         },
         {
+            "name": "look_reads_a_beginning",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "two_valued_measures_are_given",
             "kind": "Theorem",
             "role": "двузначные меры даны"
+        },
+        {
+            "name": "free_cofinite",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "free_of_eventually",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "seen",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "seen_spec",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "a_free_measure_gives_WLPO",
@@ -2798,9 +3410,34 @@
             "role": "★ не читает конечного начала"
         },
         {
+            "name": "swap",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "swap_even",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "swap_large",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "swapped",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
             "name": "another_free_measure_disagrees",
             "kind": "Theorem",
             "role": "★ другая свободная мера с другим ответом"
+        },
+        {
+            "name": "no_free_measure_among_readings",
+            "kind": "Theorem",
+            "role": ""
         },
         {
             "name": "no_free_measure_is_distinguished",
@@ -2859,9 +3496,11 @@
     "imports": [
         "Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List",
         "ToS: CauchyReal",
-        "ToS: nonstandard.GermInfinitesimal nonstandard.GermRing nonstandard.GermDichotomy",
+        "ToS: nonstandard.GermInfinitesimal",
+        "ToS: nonstandard.GermRing",
+        "ToS: nonstandard.GermDichotomy",
         "ToS: nonstandard.UltrafilterMeasure",
-        "From ToS Require nonstandard.StandardPart."
+        "ToS: nonstandard.StandardPart"
     ],
     "err": {
         "elements": "процессы ℕ→ℚ; формулы без кванторов; мера m",
@@ -2871,14 +3510,124 @@
     },
     "lemmas": [
         {
+            "name": "Qlt_bool",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "Qlt_bool_iff",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "Qlt_bool_false",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "term",
+            "kind": "Inductive",
+            "role": ""
+        },
+        {
+            "name": "formula",
+            "kind": "Inductive",
+            "role": ""
+        },
+        {
+            "name": "value",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "holds",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "at_stage",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "process_of",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "stages",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "eventually",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
             "name": "eventually_passes_and",
             "kind": "Theorem",
             "role": "★ «с некоторой ступени» проходит сквозь «и»"
         },
         {
+            "name": "eventually_passes_conclusions",
+            "kind": "Theorem",
+            "role": ""
+        },
+        {
+            "name": "even_is_zero",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "even_is_one",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "even_stage",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
             "name": "eventually_stops_at_or",
             "kind": "Theorem",
             "role": "★ и останавливается на «или»"
+        },
+        {
+            "name": "meq",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "mlt",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "meq_refl",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "meq_sym",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "meq_trans",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "meq_add",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "meq_mul",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "with_a_measure_the_germs_are_a_field",
@@ -2891,6 +3640,11 @@
             "role": "★ порядок"
         },
         {
+            "name": "true_of",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
             "name": "truth_is_read_stage_by_stage",
             "kind": "Theorem",
             "role": "★ теорема Лося без кванторов"
@@ -2899,6 +3653,71 @@
             "name": "transfer_without_quantifiers",
             "kind": "Theorem",
             "role": "★ перенос"
+        },
+        {
+            "name": "near",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "mshadow",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "mshadow_unique",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "between",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "halves",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "half_power",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "half_power_pos",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "half_power_delta",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "halves_hold",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "halves_nest",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "left_end",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "width_is_small",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "left_end_cauchy",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "a_bounded_process_gets_a_shadow",
@@ -2916,6 +3735,11 @@
             "role": "★ то же для процесса Коши"
         },
         {
+            "name": "alt_shadow_for_a_measure",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "a_look_gives_the_rationals",
             "kind": "Theorem",
             "role": "главная мера даёт ℚ"
@@ -2924,6 +3748,11 @@
             "name": "the_shadow_of_the_oscillator_is_the_measure_s_own",
             "kind": "Theorem",
             "role": "★ осциллятору — своё"
+        },
+        {
+            "name": "the_field_is_not_archimedean",
+            "kind": "Theorem",
+            "role": ""
         },
         {
             "name": "what_the_measure_adds_and_what_it_does_not",
@@ -2987,9 +3816,19 @@
     },
     "lemmas": [
         {
+            "name": "turns_every_answer",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
             "name": "the_only_such_map_is_negation",
             "kind": "Theorem",
             "role": "★ такое отображение одно"
+        },
+        {
+            "name": "diagonal_is_no_row",
+            "kind": "Definition",
+            "role": ""
         },
         {
             "name": "face_of_membership",
@@ -2997,9 +3836,19 @@
             "role": "★ членство"
         },
         {
+            "name": "no_list_has_the_turned_diagonal",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
             "name": "face_of_counting",
             "kind": "Theorem",
             "role": "★ счёт"
+        },
+        {
+            "name": "indicators_split_the_unit",
+            "kind": "Definition",
+            "role": ""
         },
         {
             "name": "face_of_algebra",
@@ -3007,9 +3856,34 @@
             "role": "★ индикаторы"
         },
         {
+            "name": "undecided_split_gives_zero_divisors",
+            "kind": "Theorem",
+            "role": ""
+        },
+        {
+            "name": "respects",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "measure_separates",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
             "name": "face_of_measure",
             "kind": "Theorem",
             "role": "★ мера"
+        },
+        {
+            "name": "answers",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "never_settles",
+            "kind": "Definition",
+            "role": ""
         },
         {
             "name": "face_of_the_sequence",
@@ -3069,9 +3943,154 @@
     },
     "lemmas": [
         {
+            "name": "set",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "weight",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "join",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "minus",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "none",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "measure_kept_by_motions",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "count",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "total",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "inside",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "fill",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "mu_none",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "inside_le",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "fill_eq",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "moved_total",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "total_app",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
             "name": "a_doubled_set_has_measure_zero",
             "kind": "Theorem",
             "role": "★ мера удвоенного множества — нуль"
+        },
+        {
+            "name": "letter",
+            "kind": "Inductive",
+            "role": ""
+        },
+        {
+            "name": "inv",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "same",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "word",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "reduced",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "mul",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "reduced_tail",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "mul_reduced",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "mul_inverse",
+            "kind": "Theorem",
+            "role": ""
+        },
+        {
+            "name": "piece",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "moved",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "by_a_letter",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "whole",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "moved_piece",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "the_words_are_doubled",
@@ -3084,9 +4103,59 @@
             "role": "★ меры с весом 1 нет"
         },
         {
+            "name": "point",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "peq",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "dot",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "turn",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
             "name": "turns_are_motions_of_the_sphere",
             "kind": "Theorem",
             "role": "повороты сохраняют произведение"
+        },
+        {
+            "name": "start",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "place",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "turn_proper",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "peq_refl",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "peq_sym",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "peq_trans",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "the_word_moves_the_point",
@@ -3097,6 +4166,96 @@
             "name": "places_lie_on_the_sphere",
             "kind": "Theorem",
             "role": "точки лежат на сфере"
+        },
+        {
+            "name": "zpoint",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "zturn",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "zplace",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "five",
+            "kind": "Fixpoint",
+            "role": ""
+        },
+        {
+            "name": "five_pos",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "scaled",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "place_scaled",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "trace",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "trace_step",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "trace_first",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "trace_of_word",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "trace_unique",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "divisible",
+            "kind": "Definition",
+            "role": ""
+        },
+        {
+            "name": "zplace_not_divisible",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "zturn_injective",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "five_divides",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "scaled_equal",
+            "kind": "Lemma",
+            "role": ""
+        },
+        {
+            "name": "equal_points_equal_lengths",
+            "kind": "Lemma",
+            "role": ""
         },
         {
             "name": "different_words_give_different_points",
@@ -4179,7 +5338,10 @@
         "ToS: foundation.RoleLimitLadder",
         "ToS: nonstandard.GermInfinitesimal",
         "ToS: nonstandard.GermRing",
-        "ToS: nonstandard.DerivativeEveryInfinitesimal"
+        "ToS: nonstandard.DerivativeEveryInfinitesimal",
+        "ToS: nonstandard.StandardPart",
+        "ToS: nonstandard.UltrafilterMeasure",
+        "ToS: nonstandard.GermFieldByMeasure"
     ],
     "err": {
         "elements": "функции f : Q -> Q; ненулевые бесконечно малые шаги h : GProc (step h); частичные суммы рядов exp_partial n x и ln1p_partial n u; процессы Коши CauchySeq Части IV.",
@@ -4725,7 +5887,8 @@
         "ToS: nonstandard.UltrafilterMeasure",
         "ToS: nonstandard.GermFieldByMeasure",
         "ToS: nonstandard.DerivativeEveryInfinitesimal",
-        "ToS: nonstandard.InfinitesimalCalculusAndTranscendentals"
+        "ToS: nonstandard.InfinitesimalCalculusAndTranscendentals",
+        "ToS: nonstandard.StandardPart"
     ],
     "err": {
         "elements": "внутренние множества A : nat -> nat -> bool на сетках {0, …, n}; разрешимые множества целых E : Z -> bool и окна [-n, n]; процессы Коши CauchySeq; аддитивные отображения Q -> Q и CauchySeq -> CauchySeq.",

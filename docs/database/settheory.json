@@ -8,7 +8,7 @@
     "topic": "Length-K games with strategies for I/II: weak_determinacy for any payoff at finite horizon, zero-length games trivially determined, decidable play outcomes, plus a transfer-matrix path-count layer. The unbounded (genuine Borel) determinacy is the role-limit.",
     "role": "Set-theory determinacy at the finite/Element side. Self-contained (lists, Q). Re-declares the classic axiom (one of 4 textual copies in the repo).",
     "qed": 19, "admitted": 0, "axioms": 1,
-    "imports": ["Stdlib: List QArith"],
+    "imports": ["Stdlib: QArith, Lia, ZArith, List, Bool, Lqa, Classical_Prop"],
     "err": {
       "elements": "состояния игры GameState=list nat; стратегии I/II; конечные партии play K.",
       "roles": "детерминированность как роль-исход; полная борелевская детерминированность = role-limit.",
@@ -22,16 +22,17 @@
       {"name": "play_0/play_length/play_1/play_2", "kind": "Lemma", "role": "базовые свойства партии (длина=K и т.п.)"},
       {"name": "trivial_win/impossible_win", "kind": "Definition", "role": "тривиальные payoff'ы True/False"},
       {"name": "trivial_game_determined/impossible_game_determined", "kind": "Lemma", "role": "тривиальные игры детерминированы"},
-      {"name": "first_move_game/first_move_determined", "kind": "Lemma", "role": "игра, решаемая первым ходом"},
+      {"name": "first_move_game/first_move_determined", "kind": "Definition/Lemma", "role": "игра, решаемая первым ходом"},
+      {"name": "play_cons_head", "kind": "Lemma", "role": ""},
       {"name": "determined_weak", "kind": "Definition", "role": "слабая детерминированность"},
       {"name": "weak_determinacy", "kind": "Theorem", "role": "★ конечный горизонт: всякий payoff слабо детерминирован"},
       {"name": "zero_game_determined", "kind": "Theorem", "role": "игры длины 0 детерминированы"},
-      {"name": "decidable_W/decidable_play_outcome", "kind": "Lemma", "role": "разрешимый payoff ⟹ разрешимый исход"},
-      {"name": "TransferMatrix/path_count", "kind": "Definition", "role": "матрица переходов и счёт путей (Q)"},
+      {"name": "decidable_W/decidable_play_outcome", "kind": "Definition/Lemma", "role": "разрешимый payoff ⟹ разрешимый исход"},
+      {"name": "TransferMatrix/path_count", "kind": "Definition/Fixpoint", "role": "матрица переходов и счёт путей (Q)"},
       {"name": "path_count_0/0_diag/0_off", "kind": "Lemma", "role": "базовые значения счёта путей"},
       {"name": "const_strategy/mirror_strategy", "kind": "Definition", "role": "константная и зеркальная стратегии"},
       {"name": "const_play_1/mirror_play_1", "kind": "Lemma", "role": "их поведение на 1 ходу"},
-      {"name": "player_I_can_win/can_win_or_not", "kind": "Lemma", "role": "разрешимость «может ли I выиграть»"},
+      {"name": "player_I_can_win/can_win_or_not", "kind": "Definition/Lemma", "role": "разрешимость «может ли I выиграть»"},
       {"name": "trivial_can_win/impossible_cannot_win", "kind": "Lemma", "role": "конкретные случаи"}
     ],
     "key_lemmas": [
@@ -56,7 +57,7 @@
     "topic": "Isolated/accumulation points, the CB derivative CB_deriv, its finite and omega iterations, perfect and scattered predicates, the empty set perfect, a concrete finite scattered set (its derivative empties), and an ordinal CB step.",
     "role": "Descriptive set theory over Q-point-sets. Self-contained (QArith/Qabs).",
     "qed": 35, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, Lqa", "ToS: foundation.Ordinal"],
     "err": {
       "elements": "точечные множества PointSet=Q→Prop; изолированные/предельные точки.",
       "roles": "производная Кантора-Бендиксона как правило-сгущение; perfect/scattered как роли множества.",
@@ -75,10 +76,27 @@
       {"name": "empty_is_perfect/CB_deriv_empty/CB_omega_empty", "kind": "Lemma", "role": "пустое множество совершенно"},
       {"name": "S_finite", "kind": "Definition", "role": "конкретное конечное множество {0,1,2}"},
       {"name": "S_finite_near_0/1/2 + _isolated", "kind": "Lemma", "role": "каждая точка изолирована"},
+      {"name": "S_finite_0_isolated", "kind": "Lemma", "role": ""},
+      {"name": "S_finite_1_isolated", "kind": "Lemma", "role": ""},
+      {"name": "S_finite_2_isolated", "kind": "Lemma", "role": ""},
       {"name": "CB_deriv_finite_empty/CB_iter_finite_empty/CB_omega_finite_empty", "kind": "Lemma", "role": "производная конечного пуста"},
       {"name": "S_finite_scattered", "kind": "Lemma", "role": "★ {0,1,2} рассеяно (scattered)"},
       {"name": "CB_ord_step", "kind": "Definition", "role": "трансфинитный шаг КБ (ординал)"},
-      {"name": "CB_ord_omega_eq/CB_omega_accumulation_in_parent", "kind": "Lemma", "role": "связь ω-шага и ординального"}
+      {"name": "CB_ord_omega_eq/CB_omega_accumulation_in_parent", "kind": "Lemma", "role": "связь ω-шага и ординального"},
+      {"name": "CB_ord", "kind": "Fixpoint", "role": ""},
+      {"name": "CB_ord_subset", "kind": "Lemma", "role": ""},
+      {"name": "CB_ord_nat", "kind": "Lemma", "role": ""},
+      {"name": "CB_ord_omega", "kind": "Theorem", "role": ""},
+      {"name": "perfect_subset_in_iter", "kind": "Lemma", "role": ""},
+      {"name": "perfect_kernel_in_omega", "kind": "Theorem", "role": ""},
+      {"name": "omega_empty_scattered", "kind": "Theorem", "role": ""},
+      {"name": "in_list", "kind": "Definition", "role": ""},
+      {"name": "Qabs_pos_of_neq", "kind": "Lemma", "role": ""},
+      {"name": "finite_gap", "kind": "Lemma", "role": ""},
+      {"name": "finite_set_scattered", "kind": "Theorem", "role": ""},
+      {"name": "finite_set_deriv_empty", "kind": "Theorem", "role": ""},
+      {"name": "stable_from", "kind": "Lemma", "role": ""},
+      {"name": "stable_stage_is_perfect_kernel", "kind": "Theorem", "role": ""}
     ],
     "key_lemmas": [
       {"name": "S_finite_scattered", "analysis": "Конкретное scattered множество {0,1,2}⊂Q: каждая точка изолирована (S_finite_*_isolated), производная пуста уже на шаге 1 — рассеянность вычислена, а не постулирована. Демонстрирует ранг КБ как ТЕРМИНИРУЮЩИЙ процесс на конечных множествах (Element-сторона).", "tags": ["scattered", "concrete", "CB-rank"]},
@@ -101,7 +119,7 @@
     "topic": "For an arbitrary type X, the diagonal predicate defeats any candidate surjection f : X -> (X -> bool): the diagonal differs from every f x at the point x, so no surjection exists; hence no maximal bool-power.",
     "role": "Vein E (one diagonal) on the set side, axiom-free. The settheory mirror of cs/HaltingRoleLimit.cantor_no_surjection. Self-contained.",
     "qed": 6, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib"],
+    "imports": ["Stdlib: Bool"],
     "err": {
       "elements": "произвольный тип X; кандидат-сюръекция f: X→(X→bool); диагональный предикат.",
       "roles": "несчётность как ПРАВИЛО (нет сюръекции); диагональ = роль-самоотрицание.",
@@ -139,7 +157,7 @@
     "topic": "injects/surjects/bijects as a preorder; cardinal_antisym (mutual injection => bijection, i.e. Schroeder-Bernstein) WITHOUT AC; no_maximal_cardinality. The converse surjection->injection (exactly AC) is deliberately omitted.",
     "role": "Vein B flagship (no-AC cardinality). Pairs with ChoicePriceMap (which audits its axiom price = PL3_L4). Self-contained.",
     "qed": 21, "admitted": 0, "axioms": 2,
-    "imports": ["Stdlib"],
+    "imports": ["ToS: SchroederBernstein_ERR", "ToS: settheory.CantorTheoremGeneral", "ToS: ToS_Axioms"],
     "err": {
       "elements": "типы A,B; инъекции/сюръекции/биекции между ними.",
       "roles": "кардинальное сравнение как предпорядок; антисимметрия = Шрёдер-Бернштейн.",
@@ -153,7 +171,22 @@
       {"name": "bijects_refl/trans", "kind": "Lemma", "role": "биекции — эквивалентность"},
       {"name": "bijects_injects/bijects_both", "kind": "Lemma", "role": "биекция ⟹ инъекция (и сюръекция)"},
       {"name": "cardinal_antisym", "kind": "Theorem", "role": "★ взаимная инъекция ⟹ биекция (Шрёдер-Бернштейн без AC)"},
-      {"name": "no_maximal_cardinality", "kind": "Theorem", "role": "★ нет максимальной мощности (Кантор-восхождение)"}
+      {"name": "no_maximal_cardinality", "kind": "Theorem", "role": "★ нет максимальной мощности (Кантор-восхождение)"},
+      {"name": "ExcludedMiddle", "kind": "Definition", "role": ""},
+      {"name": "UniqueWitness", "kind": "Definition", "role": ""},
+      {"name": "cardinal_antisym_definite", "kind": "Theorem", "role": ""},
+      {"name": "bijects_sym_definite", "kind": "Theorem", "role": ""},
+      {"name": "injects_into_bool_power_definite", "kind": "Theorem", "role": ""},
+      {"name": "no_maximal_in_injection_order_definite", "kind": "Theorem", "role": ""},
+      {"name": "bijects_sym", "kind": "Theorem", "role": ""},
+      {"name": "no_maximal_in_injection_order", "kind": "Theorem", "role": ""},
+      {"name": "surjection_has_section", "kind": "Theorem", "role": ""},
+      {"name": "surjects_injects_back", "kind": "Theorem", "role": ""},
+      {"name": "functional_choice", "kind": "Definition", "role": ""},
+      {"name": "surjections_split", "kind": "Definition", "role": ""},
+      {"name": "choice_gives_split", "kind": "Theorem", "role": ""},
+      {"name": "split_gives_choice", "kind": "Theorem", "role": ""},
+      {"name": "split_iff_choice", "kind": "Theorem", "role": ""}
     ],
     "key_lemmas": [
       {"name": "cardinal_antisym", "analysis": "Шрёдер-Бернштейн БЕЗ AC: взаимная инъекция даёт биекцию. Ключевая честность вены B — обратное (surjection→injection) ЕСТЬ ровно Аксиома Выбора и сознательно НЕ доказывается. ChoicePriceMap аудирует цену этого результата как PL3_L4 (classic+L4_witness, не AC).", "tags": ["schroeder-bernstein", "no-AC", "vein-B"]},
@@ -176,7 +209,7 @@
     "topic": "An enumerated price function over the repo's set-theoretic results: general Cantor / countability of Q / transfinite-level = 0 axioms; Higman (pairs and every finite alphabet) = 0 axioms; Kruskal for finite trees = L3 (classic); Schroeder-Bernstein / cardinal antisymmetry = L3+L4; full AC = the boundary. Proven results sit below the boundary.",
     "role": "Vein B meta-artifact: the honest AC-price ledger for the whole set-theory cluster. Machine-checked. Self-contained.",
     "qed": 22, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib"],
+    "imports": ["Stdlib: List"],
     "err": {
       "elements": "имена результатов ResultName; цены AxiomPrice (PZero/PL3/PL3_L4/PBoundary).",
       "roles": "цена аксиомы как роль-стоимость результата; граница AC как role-limit-порог.",
@@ -185,12 +218,32 @@
     },
     "lemmas": [
       {"name": "AxiomPrice", "kind": "Inductive", "role": "цены: PZero | PL3 | PL3_L4 | PBoundary"},
+      {"name": "price_le", "kind": "Definition", "role": ""},
+      {"name": "pl3_pl4_incomparable", "kind": "Lemma", "role": ""},
+      {"name": "pl3_pl4_below_pl3_l4", "kind": "Lemma", "role": ""},
       {"name": "ResultName", "kind": "Inductive", "role": "имена результатов репо"},
       {"name": "price", "kind": "Definition", "role": "функция стоимости результата"},
       {"name": "cantor_general_zero/countability_q_zero/transfinite_level_zero", "kind": "Lemma", "role": "★ эти результаты = 0 аксиом"},
+      {"name": "shrinking_intervals_zero", "kind": "Lemma", "role": ""},
+      {"name": "kruskal_families_zero", "kind": "Lemma", "role": ""},
       {"name": "higman_costs_nothing", "kind": "Lemma", "role": "Хигман = 0 аксиом"},
+      {"name": "higman_general_alphabet_costs_nothing", "kind": "Lemma", "role": ""},
+      {"name": "full_kruskal_costs_classic", "kind": "Lemma", "role": ""},
+      {"name": "sb_definite_costs_nothing", "kind": "Lemma", "role": ""},
+      {"name": "sb_uses_L3_L4", "kind": "Lemma", "role": ""},
       {"name": "sb_uses_L3_L4_not_AC/cardinal_antisym_uses_L3_L4", "kind": "Lemma", "role": "Шрёдер-Бернштейн = L3+L4, не AC"},
+      {"name": "surjection_bridge_costs_L4", "kind": "Lemma", "role": ""},
+      {"name": "ac_on_nat_costs_nothing", "kind": "Lemma", "role": ""},
+      {"name": "L4_statement", "kind": "Definition", "role": ""},
+      {"name": "L3_statement", "kind": "Definition", "role": ""},
+      {"name": "l4_statement_gives_functional_choice", "kind": "Lemma", "role": ""},
+      {"name": "l3_l4_statements_give_epsilon", "kind": "Lemma", "role": ""},
+      {"name": "AC_on_nat", "kind": "Definition", "role": ""},
+      {"name": "ac_on_nat_free", "kind": "Lemma", "role": ""},
       {"name": "below_boundary", "kind": "Definition", "role": "цена строго ниже порога AC"},
+      {"name": "boundary_rows_exactly", "kind": "Lemma", "role": ""},
+      {"name": "horizon_rows_exactly", "kind": "Lemma", "role": ""},
+      {"name": "power_set_object_is_boundary", "kind": "Lemma", "role": ""},
       {"name": "full_AC_is_boundary", "kind": "Lemma", "role": "полная AC = граница"},
       {"name": "proven_results_below_boundary", "kind": "Lemma", "role": "★ все доказанные результаты ниже границы AC"}
     ],
@@ -216,7 +269,7 @@
     "topic": "Finite trees FTree, the embedding relation tree_embed (reflexive, leaf embeds anything), concrete embeddings/non-embeddings, size and depth, and the chain/fork families with their successor embeddings.",
     "role": "Combinatorial foundation beneath KruskalTree/KruskalFull/Higman. Self-contained.",
     "qed": 18, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List"],
+    "imports": ["Stdlib: List, Lia"],
     "err": {
       "elements": "конечные деревья FTree (FLeaf/FNode); конкретные деревья t_1/t_2/chain/fork.",
       "roles": "tree_embed = роль-вложение (порядок на деревьях); size/depth как роли-меры.",
@@ -226,6 +279,7 @@
     "lemmas": [
       {"name": "FTree", "kind": "Inductive", "role": "конечное дерево (лист/узел со списком детей)"},
       {"name": "tree_embed", "kind": "Inductive", "role": "отношение вложения деревьев"},
+      {"name": "list_embed", "kind": "Inductive", "role": ""},
       {"name": "t_leaf/t_1/t_2/t_chain2/t_chain3/t_fork", "kind": "Definition", "role": "конкретные деревья"},
       {"name": "embed_leaf_anything/tree_embed_refl/list_embed_refl", "kind": "Lemma", "role": "лист вкладывается во всё; рефлексивность"},
       {"name": "embed_1_in_2/embed_chain2_in_chain3", "kind": "Lemma", "role": "конкретные вложения"},
@@ -257,7 +311,7 @@
     "topic": "Well-quasi-order definition, the list embedding order list_le, Dickson's lemma for pairs of nat-sequences, wqo on nat/unit/bool, and Higman's lemma for lists over unit (by length).",
     "role": "wqo theory at the concrete/finite side. Self-contained.",
     "qed": 16, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List PeanoNat"],
+    "imports": ["Stdlib: List, Lia, Bool, PeanoNat"],
     "err": {
       "elements": "wqo-структуры на nat/unit/bool; список-вложение list_le.",
       "roles": "is_wqo как роль «нет бесконечной антицепи»; Хигман как подъём wqo на списки.",
@@ -268,7 +322,16 @@
       {"name": "is_wqo", "kind": "Definition", "role": "well-quasi-order: всякая последовательность имеет вкладывающуюся пару"},
       {"name": "list_le", "kind": "Inductive", "role": "порядок вложения списков"},
       {"name": "list_le_nil_always", "kind": "Lemma", "role": "пустой вкладывается во всё"},
+      {"name": "wqo_nat_le_bounded", "kind": "Lemma", "role": ""},
       {"name": "wqo_nat_le", "kind": "Lemma", "role": "Nat.le — wqo"},
+      {"name": "FChain", "kind": "Fixpoint", "role": ""},
+      {"name": "fchain_shift", "kind": "Lemma", "role": ""},
+      {"name": "fchain_exists_bounded", "kind": "Lemma", "role": ""},
+      {"name": "fchain_exists", "kind": "Lemma", "role": ""},
+      {"name": "fchain_dep_bounded", "kind": "Lemma", "role": ""},
+      {"name": "fchain_good_pair", "kind": "Lemma", "role": ""},
+      {"name": "dickson_pair_constructive", "kind": "Theorem", "role": ""},
+      {"name": "wqo_nat_pair", "kind": "Theorem", "role": ""},
       {"name": "dickson_pair", "kind": "Lemma", "role": "Диксон: пары nat-последовательностей имеют вкл. пару"},
       {"name": "wqo_unit/wqo_bool", "kind": "Lemma", "role": "unit и bool — wqo"},
       {"name": "unit_list_embed_by_length", "kind": "Lemma", "role": "вложение списков unit по длине"},
@@ -296,7 +359,7 @@
     "topic": "Well-quasi-order of finite trees on structured subfamilies: depth-0, chains, monotone-growing, forks, depth-1 (grows with children count); the full Kruskal statement as a Prop, and L5_from_kruskal tying it to the L5 constitutive order.",
     "role": "Kruskal at the structured/Element side. Builds on FiniteTreeEmbedding. Ties wqo to L5. Self-contained.",
     "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List", "settheory.FiniteTreeEmbedding"],
+    "imports": ["Stdlib: List, Lia, Bool, PeanoNat", "ToS: settheory.FiniteTreeEmbedding", "ToS: settheory.KruskalTree"],
     "err": {
       "elements": "последовательности конечных деревьев f: nat→FTree; структурные подсемейства.",
       "roles": "wqo как роль «нет бесконечной антицепи»; Kruskal как подъём на деревья.",
@@ -312,7 +375,9 @@
       {"name": "num_children/repeat_leaf_list_embed", "kind": "Fixpoint/Lemma", "role": "счёт детей; вложение списков листьев"},
       {"name": "depth1_grows_with_children/depth1_wqo", "kind": "Lemma", "role": "★ глубина-1 — wqo (растёт с числом детей)"},
       {"name": "kruskal_full_statement", "kind": "Definition", "role": "полное утверждение Kruskal как Prop"},
-      {"name": "L5_from_kruskal", "kind": "Theorem", "role": "★ Kruskal ⟹ L5-конститутивный порядок"}
+      {"name": "L5_from_kruskal", "kind": "Theorem", "role": "★ Kruskal ⟹ L5-конститутивный порядок"},
+      {"name": "depth_le1", "kind": "Definition", "role": ""},
+      {"name": "depth_le1_wqo", "kind": "Theorem", "role": ""}
     ],
     "key_lemmas": [
       {"name": "depth1_wqo", "analysis": "Деревья глубины 1 образуют wqo (число детей растёт ⟹ вкладывается) — содержательный структурный случай Kruskal, доказанный прямо. Element-сторона; полная теорема (произвольная глубина) — сильный role-limit.", "tags": ["kruskal", "wqo", "depth-1"]},
@@ -336,7 +401,7 @@
     "topic": "wqo and monotone-subsequence definitions; chain and fork embedding families with monotone witnesses; composition of strictly-increasing maps; seq_min and the no-infinite-descent lemma for nat; wqo of Nat.le; Kruskal for chains and forks.",
     "role": "Kruskal infrastructure (subsequence/descent machinery). Self-contained.",
     "qed": 19, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List PeanoNat"],
+    "imports": ["Stdlib: List, Lia, Bool, PeanoNat, Arith, Wf_nat", "ToS: settheory.FiniteTreeEmbedding"],
     "err": {
       "elements": "последовательности; цепи/развилки; строго возрастающие отображения.",
       "roles": "монотонная подпоследовательность как роль-свидетель wqo; seq_min как селектор минимума.",
@@ -376,7 +441,7 @@
     "topic": "level_depth is injective and order-reflecting, the Level order is total; well_orders/well_orderable defined; nat and Level are well-orderable from their intrinsic structure (no choice). The general well-ordering theorem (= AC) is not claimed.",
     "role": "Vein B (no-AC well-ordering where structure permits). Ties to the ToS Level hierarchy. Self-contained.",
     "qed": 6, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib", "ToS Level hierarchy"],
+    "imports": ["Stdlib: Wf_nat, PeanoNat, Lia", "ToS: TheoryOfSystems_Core_ERR", "ToS: foundation.TransfiniteInductionLevel"],
     "err": {
       "elements": "носители nat, Level; их структурная глубина level_depth.",
       "roles": "вполне-упорядоченность как роль, ДАННАЯ структурой (не выбором).",
@@ -1354,7 +1419,7 @@
       },
       {
         "name": "Start/start_snoc_inv/start_unique/start_exists/run/run_is_rseq/start_nth_run/run_in_start",
-        "kind": "Inductive/Lemma",
+        "kind": "Inductive/Lemma/Definition",
         "role": "однозначное правило шага разворачивается в один процесс"
       },
       {
@@ -1502,7 +1567,7 @@
       },
       {
         "name": "tree_code/tree_code_leaf/tree_code_node/tree_code_inj/tree_code_child_lt",
-        "kind": "Fixpoint/Theorem",
+        "kind": "Fixpoint/Lemma/Theorem",
         "role": "закреплённый порядок на деревьях"
       },
       {
@@ -1823,9 +1888,64 @@
         "role": "★ над ℕ хорошая пара стоит не дальше известной ступени"
       },
       {
+        "name": "measured_good_pair_by_a_known_step",
+        "kind": "Corollary",
+        "role": ""
+      },
+      {
+        "name": "a_reflecting_measure_makes_all_comparable",
+        "kind": "Theorem",
+        "role": ""
+      },
+      {
+        "name": "both_coordinates",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "no_measure_reflects_the_order_of_pairs",
         "kind": "Theorem",
         "role": "★ порядок пар не измерить одной мерой"
+      },
+      {
+        "name": "quasi_order",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "grows",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "fired_by_mono",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "grows_quasi_order",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "grows_silent",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "good",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "bad",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "grows_fired",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "every_finite_stretch_is_settled",
@@ -1841,6 +1961,76 @@
         "name": "wqo_or_a_bad_sequence_gives_LPO",
         "kind": "Theorem",
         "role": "вопрос о порядке стоит не меньше"
+      },
+      {
+        "name": "beginning",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "goes_on_bad",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "beginning_S",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "length_beginning",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "beginning_value",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "a_next_element_exists",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "least_next",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "least_next_ok",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "least_next_least",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "stretch",
+        "kind": "Fixpoint",
+        "role": ""
+      },
+      {
+        "name": "minimal_bad",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "stretch_is_a_beginning",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "minimal_bad_is_bad",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "minimal_bad_is_least",
+        "kind": "Lemma",
+        "role": ""
       },
       {
         "name": "minimal_bad_sequence_from_a_rule",
