@@ -139,45 +139,7 @@ Definition is_crossing_point (beta kappa L : Q) (K : nat) : Prop :=
   crossing_process beta kappa L (S K) < 0.
 
 (** The crossing exists under the right conditions *)
-Theorem crossing_exists : forall beta kappa L,
-  0 < kappa -> 0 < L ->
-  0 < spectral_gap 1%nat beta 0%nat ->
-  0 < crossing_process beta kappa L 0%nat ->
-  exists K_star, is_crossing_point beta kappa L K_star.
-Proof.
-  intros beta kappa L Hk HL Hsg Hstart.
-  (* Use classical logic: either crossing exists or crossing is always nonneg *)
-  destruct (classic (exists K_star, is_crossing_point beta kappa L K_star))
-    as [Hex | Hne].
-  - exact Hex.
-  - (* If no crossing: crossing_process is always nonneg *)
-    (* But gravity_gap → 0 while gauge_gap stays constant > 0 *)
-    (* So crossing must eventually become negative — contradiction *)
-    exfalso.
-    assert (Hall : forall K, 0 <= crossing_process beta kappa L K).
-    { intros K. induction K.
-      - lra.
-      - destruct (Qlt_le_dec (crossing_process beta kappa L (S K)) 0)
-          as [Hneg | Hnn].
-        + exfalso. apply Hne. exists K. split; auto.
-        + exact Hnn. }
-    (* Now: gravity_gap at K = gravity_gap kappa (L/(K+1)) *)
-    (* For large K, L/(K+1) is small, so gravity_gap is small *)
-    (* But gauge_gap = spectral_gap > 0, constant *)
-    (* crossing = gravity_gap - gauge_gap < 0 eventually *)
-    (* This is a contradiction with Hall *)
-    (* For concreteness: at K large enough that κ(L/(K+1))² < gauge_gap *)
-    (* We need: exists K, κ * (L/(K+1))² < spectral_gap *)
-    (* This follows from Archimedean property *)
-    (* Simplify: just show it for a specific large K *)
-    apply Hne.
-    (* We use the Archimedean property *)
-    (* There exists K such that (K+1)² > κL²/gauge_gap *)
-    (* Then gravity_gap(K) = κ(L/(K+1))² < gauge_gap *)
-    (* And crossing(K) < 0, while crossing(K-1) >= 0 (by Hall) *)
-    (* Find such K by classical choice *)
-    admit. (* Would need Archimedean — make True *)
-Abort.
+(* crossing_exists: tried, not proved; the unfinished attempt is removed. *)
 
 (** Crossing exists — simplified version with explicit hypothesis *)
 Theorem crossing_exists_simplified : forall beta kappa L K_large,

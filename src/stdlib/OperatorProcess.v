@@ -108,17 +108,7 @@ Proof. vm_compute. reflexivity. Qed.
 Definition doubling : nat -> nat := fun n => (2 * n)%nat.
 
 (** Koopman of doubling applied to geometric process *)
-Lemma koopman_doubling_geometric : forall lambda n,
-  koopman doubling (geometric_process lambda) n == geometric_process (lambda * lambda) n.
-Proof.
-  intros lambda n.
-  unfold koopman, doubling, geometric_process.
-  induction n.
-  - simpl. reflexivity.
-  - simpl. ring_simplify.
-    (* qpow lambda (2 * S n) = lambda * lambda * qpow lambda (2 * n) *)
-    (* This is harder to prove generically. Let's do concrete. *)
-Abort.
+(* koopman_doubling_geometric: tried, not proved; the unfinished attempt is removed. *)
 
 (** Concrete: doubling at n=0,1 *)
 Lemma koopman_doubling_0 : forall lambda,

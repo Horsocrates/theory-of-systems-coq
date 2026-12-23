@@ -1998,10 +1998,10 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Distinction as process over Q: sharpness, coherence, Born rule as distinction weight (vein C)**
 
 - **Topic.** Distinction sharpness (at 0/1/2, bounded), coherence (positive, plus sharpness), measurement completing (at 9, 99, eventually, concrete), valid/complementary weights, and the Born rule as the distinction weight.
-- **Role.** Core process file (in CLAUDE.md key defs: distinction_sharpness, coherence). Vein-C bridge distinction->QM. Self-contained (QArith).
+- **Role.** Core process file (in CLAUDE.md key defs: distinction_sharpness, coherence). Vein-C bridge distinction->QM. Self-contained (QArith). Dec 2026: the aborted attempt measurement_eventually_completes is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, Lqa; ToS: foundation.Distinction
-- **E/R/R.** _Elements:_ острота различения (sharpness); когерентность. _Roles:_ различение = процесс (sharpness+coherence); измерение = роль-завершение. _Rules:_ measurement_eventually_completes; coherence_plus_sharpness; born_rule_is_distinction_weight. _P4:_ каждая стадия остроты конечна (Element); измерение ЗАВЕРШАЕТСЯ как процесс (role-limit); правило Борна = вес различения (вена C).
+- **E/R/R.** _Elements:_ острота различения (sharpness); когерентность. _Roles:_ различение = процесс (sharpness+coherence); измерение = роль-завершение. _Rules:_ measurement_completes_concrete; coherence_plus_sharpness; born_rule_is_distinction_weight. _P4:_ каждая стадия остроты конечна (Element); измерение ЗАВЕРШАЕТСЯ как процесс (role-limit); правило Борна = вес различения (вена C).
 - **Classical counterpart.** Modelling measurement as a sharpening process and the Born weights as complementary is standard QM intuition; NEW is the vein-C framing that a distinction is a PROCESS (sharpness + coherence) whose measurement eventually completes, with the Born rule as the distinction weight.
 - **Tags.** foundation, distinction-process, born-rule, vein-C, new-framing
 
@@ -2010,14 +2010,14 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | name | kind | role |
 |---|---|---|
 | `distinction_sharpness/sharpness_0/_1/_2/sharpness_bounded_0/_1/_2/coherence/coherence_at_0/_1/_2/coherence_positive/coherence_plus_sharpness` | Definition/Lemma/Theorem | ★ острота + когерентность |
-| `measurement_complete/measurement_at_9/_99/measurement_eventually_completes/_concrete` | Theorem | ★ измерение завершается (процесс) |
+| `measurement_complete/measurement_at_9/_99/measurement_completes_concrete` | Definition/Lemma/Theorem | ★ измерение завершается (процесс) |
 | `measurement_completes_concrete` | Theorem |  |
 | `valid_weight/complementary_weights/born_rule_is_distinction_weight/distinction_process_summary/_theorem_count` | Definition/Theorem | ★ правило Борна = вес различения |
 
 **Key lemmas (deep):**
 
 - **`born_rule_is_distinction_weight`** - Правило Борна отождествлено с ВЕСОМ различения (комплементарные веса): различение есть процесс sharpness+coherence, чьё измерение завершается (measurement_eventually_completes) над Q. Вена C — мост различение→КМ: квантовая вероятность эмерджентна из заострения различения, а не постулат. _(distinction-process, born-rule, measurement, vein-C)_
-- **`measurement_eventually_completes`** - Измерение ЗАВЕРШАЕТСЯ как процесс заострения (sharpness→полнота на стадии 9, 99) — вена C: измерение есть приближение-процесс, а не мгновенный коллапс. Конкретно над Q. _(measurement, process, completion, vein-C)_
+- **`measurement_completes_concrete`** - Измерение ЗАВЕРШАЕТСЯ как процесс заострения (sharpness→полнота на стадии 9, 99) — вена C: измерение есть приближение-процесс, а не мгновенный коллапс. Конкретно над Q. _(measurement, process, completion, vein-C)_
 
 **Uniqueness - score 3 (new-framing).** Различение как процесс над Q (вена C): sharpness+coherence, измерение завершается, правило Борна = вес различения — квантовая вероятность эмерджентна из заострения различения.
 > _Caveat:_ Измерение-как-заострение и комплементарные веса Борна — известная интуиция КМ; вклад — вена-C формализация различение→КМ, не новый результат.

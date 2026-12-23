@@ -32327,7 +32327,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "`distinction_sharpness K := K/(K+1)` (:41), `coherence K := 1/(K+1)` (:81) — две функции номера шага; запись `Distinction` в утверждения файла не входит. Доказано: значения при K = 0, 1, 2, положительность, сумма равна 1 (`coherence_plus_sharpness`, :104), порог 1/5 на шаге 9; общая теорема о завершении для любого eps оставлена под `Abort` (:139–151). 17 Qed, все утверждения — Closed under the global context.",
-  "file_sha": "21b0a3fa77bda61886d877787fccf2e7a3f51d6d"
+  "file_sha": "42959b1bf8b1ef60a95b20a7cdd43fa4b5e768a9"
  },
  {
   "batch": "audit-part-01",
@@ -125830,7 +125830,7 @@
    1146,
    1161
   ],
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",
@@ -125854,7 +125854,7 @@
    1146,
    1161
   ],
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",
@@ -128308,7 +128308,7 @@
   "checked": "2026-11-12",
   "note": "Блок кода совпадает с UniformConvergence.v:53; номер N стоит перед квантором по x — как в пояснении главы.",
   "lines": [],
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",
@@ -128330,7 +128330,7 @@
    1112,
    1150
   ],
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",
@@ -128349,7 +128349,7 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (Часть V, шаг 10, слово автора): было «и обмен с производной, и теорема Дини» — у derivative_limit_exchange предельная производная в заключение не входит (оценка приращений), у dini_monotone нет монотонности в условии (лемма о конечном числе узлов). Довести до прежних слов нельзя: теорема Дини над Q в классической форме, по оценке, неверна (как Кантор — Гейне); обмен предела с производной — горизонт главы о производной.",
   "lines": [],
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",
@@ -128358,7 +128358,7 @@
   "claim": "оценки приращений при равномерной сходимости и сеточная лемма о конечном числе узлов.",
   "theorem": "dini_monotone",
   "file": "src/UniformConvergence.v",
-  "file_line": 641,
+  "file_line": 595,
   "file_num": 1798,
   "kind": "Theorem",
   "statement": "Theorem dini_monotone : forall (fn : fun_seq) (a b : Q) (K : nat), a < b -> (forall k : nat, (k <= K)%nat -> forall eps : Q, 0 < eps -> exists N : nat, forall n : nat, (N <= n)%nat -> fn n (walk_point a ((b - a) / inject_Z (Z.of_nat (S K))) k) < eps) -> forall eps : Q, 0 < eps -> exists N : nat, forall n : nat, (N <= n)%nat -> forall k : nat, (k <= K)%nat -> fn n (walk_point a ((b - a) / inject_Z (Z.of_nat (S K))) k) < eps.",
@@ -128368,7 +128368,7 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (Часть V, шаг 10, слово автора): было «теорема Дини» — dini_monotone (UniformConvergence.v): если в каждом из конечного числа узлов сетки значения становятся меньше eps, то есть общий номер для всех узлов; монотонности в условии нет. Слова приведены к содержанию.",
   "lines": [],
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",
@@ -128390,7 +128390,7 @@
    1112,
    1150
   ],
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",
@@ -128408,7 +128408,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (Часть V, шаг 10, слово автора): шапка файла исправлена («AXIOMS: none»); файл подключает MonotoneConvergence.v (в нём q_inc_bounded_cauchy и др. на classic), но в обходе допущений ни одного утверждения UniformConvergence.v нет.",
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",
@@ -128536,7 +128536,7 @@
    1146,
    1161
   ],
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",
@@ -128626,7 +128626,7 @@
    1112,
    1150
   ],
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",
@@ -128772,7 +128772,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (Часть V, шаг 10, слово автора): имя файла было разорвано переносом строки; собрано. Слова «и производной» сняты: теоремы об обмене предела с производной в файле нет.",
-  "file_sha": "48aef24638fc3f5a3b06982585744dd2494321c3"
+  "file_sha": "3d0f58606eed81b814c5acb80220fada270d070f"
  },
  {
   "batch": "audit-part-05",

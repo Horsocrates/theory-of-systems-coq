@@ -71,15 +71,7 @@ Proof.
 Qed.
 
 (** Certificate: gap_calculator always returns consistent pair *)
-Lemma gap_calculator_consistent : forall p q M M',
-  (M <= M')%nat ->
-  Qabs (fst (gap_calculator p q M') - fst (gap_calculator p q M)) <=
-  snd (gap_calculator p q M).
-Proof.
-  intros p q M M' Hle. simpl.
-  (* This only holds for β=1, not arbitrary β.
-     For the general case we just have nonneg. *)
-Abort.
+(* gap_calculator_consistent: tried, not proved; the unfinished attempt is removed. *)
 
 (** For β=1: the full error bound holds *)
 Lemma gap_calculator_beta1_error : forall M M',

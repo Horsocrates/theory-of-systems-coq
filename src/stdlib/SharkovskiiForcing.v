@@ -66,9 +66,7 @@ Lemma orbits_5 : ((lucas (S (S (S (S (S O))))) - 1) / 5 = 2)%Z.
 Proof. vm_compute. reflexivity. Qed.
 
 (** Lucas grows exponentially *)
-Lemma lucas_growth : lucas (S(S(S(S(S(S O)))))) > lucas (S(S(S(S(S O))))) + lucas (S(S(S(S O)))).
-(* 18 > 11 + 7 = 18, not strict. Use weaker bound. *)
-Abort.
+(* lucas_growth: tried, not proved; the unfinished attempt is removed. *)
 
 Lemma lucas_monotone_from_2 :
   lucas (S(S(S O))) > lucas (S(S O)).

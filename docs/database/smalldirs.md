@@ -501,10 +501,10 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Gap extraction over Q: an OCaml-ready certified gap calculator**
 
 - **Topic.** A gap calculator and certified gap, calculator values/error/nonneg/positive/consistency at beta=1, and extraction-ready compute/error/calc with exact arithmetic.
-- **Role.** Extraction wrapper of the mass-gap branch (OCaml-ready). Self-contained.
+- **Role.** Extraction wrapper of the mass-gap branch (OCaml-ready). Self-contained. Dec 2026: the aborted attempt gap_calculator_consistent is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, Extraction; ToS: SeriesConvergence; ToS: gauge.CharacterTransfer; ToS: gauge.TransferMatrixProof; ToS: gauge.SpectralGapCorrect; ToS: gauge.ProcessMassGap; ToS: extraction.GapCompute; ToS: extraction.GapCertificate
-- **E/R/R.** _Elements:_ калькулятор зазора; сертифицированный зазор. _Roles:_ извлекаемая обёртка = роль (OCaml); точная Q-арифметика. _Rules:_ gap_calculator_consistent; extraction_ready_compute; exact_arithmetic. _P4:_ конечный извлекаемый калькулятор над Q (Element); точная арифметика без вещественных чисел.
+- **E/R/R.** _Elements:_ калькулятор зазора; сертифицированный зазор. _Roles:_ извлекаемая обёртка = роль (OCaml); точная Q-арифметика. _Rules:_ extraction_ready_compute; exact_arithmetic. _P4:_ конечный извлекаемый калькулятор над Q (Element); точная арифметика без вещественных чисел.
 - **Classical counterpart.** Wrapping a certified computation as an extractable calculator with exact rational arithmetic is standard program extraction; here for the mass gap.
 - **Tags.** extraction, mass-gap, ocaml, methods
 

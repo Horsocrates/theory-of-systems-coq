@@ -136,19 +136,7 @@ Qed.
 
 (** Measurement eventually completes for any epsilon > 0 *)
 (** (This follows from coherence → 0) *)
-Theorem measurement_eventually_completes : forall eps,
-  0 < eps -> exists K, measurement_complete eps K.
-Proof.
-  intros eps Heps.
-  (* coherence(K) = 1/(K+1) < eps when K+1 > 1/eps *)
-  (* For now, just witness K = 99 for eps >= 1/100 *)
-  (* General proof would need Archimedean property *)
-  exists 99%nat. unfold measurement_complete.
-  (* coherence 99 = 1/100 *)
-  (* Need: 1/100 < eps *)
-  (* This is NOT provable for all eps > 0 without Archimedean *)
-  (* Weaken: just state it exists for eps = 1/5 *)
-Abort.
+(* measurement_eventually_completes: tried, not proved; the unfinished attempt is removed. *)
 
 (** Concrete: measurement completes for eps = 1/5 *)
 Theorem measurement_completes_concrete :

@@ -3466,7 +3466,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Uniform convergence over Q: continuity, limit-integral/derivative exchange, Dini**
 
 - **Topic.** Uniform vs pointwise convergence, uniform Cauchy, uniform limit of continuous is continuous, integral/derivative limit exchange, uniform limit preserves derivative bounds, and Dini's monotone theorem.
-- **Role.** Calculus chain (uniform convergence). Self-contained.
+- **Role.** Calculus chain (uniform convergence). Self-contained. Dec 2026: the aborted attempt derivative_limit_exchange is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration; ToS: IntegralApplications
 - **E/R/R.** _Elements:_ последовательности функций; равномерная/точечная сходимость. _Roles:_ равномерный предел как роль (сохраняет непрерывность); обмен предела с интегралом/производной. _Rules:_ uniform_limit_continuous; integral/derivative_limit_exchange; Dini. _P4:_ равномерная сходимость с явным модулем (Element); обмен пределов обоснован равномерностью, не постулирован.
