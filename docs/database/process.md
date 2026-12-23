@@ -2077,11 +2077,11 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 | name | kind | role |
 |---|---|---|
-| `phys_correlation` | Definition | C(t) := full_correlation 1 t 0 beta M (физ. коррелятор при J=1) |
+| `phys_correlation` | Definition | C(t) := full_correlation 1 t 1 beta M (физ. коррелятор при J=1) |
 | `corr_normalized` | Theorem | ★ C(0) == 1 при любых beta,M |
 | `corr_nonneg` | Theorem | 0 <= C(t) (при положительности dm_entry собств.значения) |
 | `corr_bounded` | Theorem | C(t) <= 1 (при условиях на собств.значение) |
-| `corr_is_ratio` | Theorem | ★ C(t) == ratio^t / ratio^t (степень отношения собств.значений) |
+| `corr_is_ratio` | Theorem | ★ C(t) == t1^t / t0^t (отношение степеней двух собств.значений) |
 | `full_correlation_fraction_b1` | Theorem | OS1 при beta=1: C == num/denom, 0<denom (аналитическая форма) |
 | `full_correlation_fraction_b2` | Theorem | OS1 при beta=2: аналогично |
 | `bessel_ratio_and_sigma_b1` | Theorem | ★ I1/I0==9/20 /\ 1-I1/I0==11/20 /\ sigma_phys 1 1 1==11/20 (m_eff = sigma) |
@@ -2094,7 +2094,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 **Key lemmas (deep):**
 
 - **`bessel_ratio_and_sigma_b1`** - Сердце файла: эффективная масса коррелятора отождествляется с натяжением струны через ОДНО рациональное отношение собственных значений I1/I0. При beta=1,M=1 это 9/20, поэтому m_eff (первого порядка) = 1 - 9/20 = 11/20, и это РОВНО sigma_phys 1 1 1 = 11/20. Ключевой манёвр — отказ от -ln(I1/I0) (который над Q был бы недостижимым role-limit) в пользу суррогата 1 - ratio, дающего точное Q-равенство m_eff==sigma. Классический спектральный аргумент извлечения массы, проведённый без логарифма; ценность — конкретное Q-тождество, честно отмеченное как приближение первого порядка. _(effective-mass, string-tension, no-log, first-order, rational)_
-- **`corr_is_ratio`** - C(t) == ratio^t / ratio^t, где ratio = dm_entry (transfer_mat 1 beta M) 0 (доминирующее собственное значение), при условии его положительности. Это трансфер-матричная форма 'коррелятор = степень спектрального отношения', т.е. экспоненциальный распад C(t)~exp(-sigma t) переписан как точная степенная функция над Q. Делегирует correlation_is_ratio из gauge.CorrelationProof; здесь — переоформление в наблюдаемую process-уровня. _(correlator, transfer-matrix, eigenvalue-ratio, decay)_
+- **`corr_is_ratio`** - C(t) == t1^t / t0^t, где t1 = dm_entry (transfer_mat 1 beta M) 1, t0 = dm_entry (transfer_mat 1 beta M) 0 (доминирующее собственное значение), при условии положительности t0. Это трансфер-матричная форма 'коррелятор = степень спектрального отношения', т.е. экспоненциальный распад C(t)~exp(-sigma t) переписан как точная степенная функция над Q. Делегирует correlation_is_ratio из gauge.CorrelationProof; здесь — переоформление в наблюдаемую process-уровня. _(correlator, transfer-matrix, eigenvalue-ratio, decay)_
 
 **Uniqueness - score 3 (new-framing).** Решёточное извлечение массы переоформлено над Q как процесс: коррелятор C(t) (C(0)=1, C(t)=собств.отношение^t, как RealProcess в t) и эффективная масса, отождествлённая с натяжением струны через точное рациональное отношение I1/I0 (11/20 при beta=1, 8/27 при beta=2) — БЕЗ логарифма, суррогатом первого порядка 1 - ratio.
 > _Caveat:_ Содержание классическое: трансфер-матричный спектральный зазор, экспоненциальный распад коррелятора, m_eff -> sigma. Тяжёлые леммы (correlation_at_0, correlation_is_ratio, os1_at_beta_*, sigma_phys_*) импортированы из gauge/ и process/StringTension|PhysicalSigma — этот файл их переоформляет. m_eff = 1 - ratio — лишь приближение ПЕРВОГО ПОРЯДКА к -ln(ratio), что в файле честно оговорено. Header says 14 Qed, actual 11.

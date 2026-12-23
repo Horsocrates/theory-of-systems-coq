@@ -2203,11 +2203,11 @@
       "p4": "P4-сторона: коррелятор и масса заданы как конечные рациональные стадии; логарифм (нетерминирующий процесс) ОБХОДИТСЯ суррогатом первого порядка 1 - ratio. Каждая стадия Element-вычислима; настоящий -ln(I1/I0) был бы role-limit (предел не достигается над Q)."
     },
     "lemmas": [
-      {"name": "phys_correlation", "kind": "Definition", "role": "C(t) := full_correlation 1 t 0 beta M (физ. коррелятор при J=1)"},
+      {"name": "phys_correlation", "kind": "Definition", "role": "C(t) := full_correlation 1 t 1 beta M (физ. коррелятор при J=1)"},
       {"name": "corr_normalized", "kind": "Theorem", "role": "★ C(0) == 1 при любых beta,M"},
       {"name": "corr_nonneg", "kind": "Theorem", "role": "0 <= C(t) (при положительности dm_entry собств.значения)"},
       {"name": "corr_bounded", "kind": "Theorem", "role": "C(t) <= 1 (при условиях на собств.значение)"},
-      {"name": "corr_is_ratio", "kind": "Theorem", "role": "★ C(t) == ratio^t / ratio^t (степень отношения собств.значений)"},
+      {"name": "corr_is_ratio", "kind": "Theorem", "role": "★ C(t) == t1^t / t0^t (отношение степеней двух собств.значений)"},
       {"name": "full_correlation_fraction_b1", "kind": "Theorem", "role": "OS1 при beta=1: C == num/denom, 0<denom (аналитическая форма)"},
       {"name": "full_correlation_fraction_b2", "kind": "Theorem", "role": "OS1 при beta=2: аналогично"},
       {"name": "bessel_ratio_and_sigma_b1", "kind": "Theorem", "role": "★ I1/I0==9/20 /\\ 1-I1/I0==11/20 /\\ sigma_phys 1 1 1==11/20 (m_eff = sigma)"},
@@ -2219,7 +2219,7 @@
     ],
     "key_lemmas": [
       {"name": "bessel_ratio_and_sigma_b1", "analysis": "Сердце файла: эффективная масса коррелятора отождествляется с натяжением струны через ОДНО рациональное отношение собственных значений I1/I0. При beta=1,M=1 это 9/20, поэтому m_eff (первого порядка) = 1 - 9/20 = 11/20, и это РОВНО sigma_phys 1 1 1 = 11/20. Ключевой манёвр — отказ от -ln(I1/I0) (который над Q был бы недостижимым role-limit) в пользу суррогата 1 - ratio, дающего точное Q-равенство m_eff==sigma. Классический спектральный аргумент извлечения массы, проведённый без логарифма; ценность — конкретное Q-тождество, честно отмеченное как приближение первого порядка.", "tags": ["effective-mass", "string-tension", "no-log", "first-order", "rational"]},
-      {"name": "corr_is_ratio", "analysis": "C(t) == ratio^t / ratio^t, где ratio = dm_entry (transfer_mat 1 beta M) 0 (доминирующее собственное значение), при условии его положительности. Это трансфер-матричная форма 'коррелятор = степень спектрального отношения', т.е. экспоненциальный распад C(t)~exp(-sigma t) переписан как точная степенная функция над Q. Делегирует correlation_is_ratio из gauge.CorrelationProof; здесь — переоформление в наблюдаемую process-уровня.", "tags": ["correlator", "transfer-matrix", "eigenvalue-ratio", "decay"]}
+      {"name": "corr_is_ratio", "analysis": "C(t) == t1^t / t0^t, где t1 = dm_entry (transfer_mat 1 beta M) 1, t0 = dm_entry (transfer_mat 1 beta M) 0 (доминирующее собственное значение), при условии положительности t0. Это трансфер-матричная форма 'коррелятор = степень спектрального отношения', т.е. экспоненциальный распад C(t)~exp(-sigma t) переписан как точная степенная функция над Q. Делегирует correlation_is_ratio из gauge.CorrelationProof; здесь — переоформление в наблюдаемую process-уровня.", "tags": ["correlator", "transfer-matrix", "eigenvalue-ratio", "decay"]}
     ],
     "uniqueness": {
       "score": 3,
