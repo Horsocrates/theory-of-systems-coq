@@ -166,5 +166,5 @@ Qed.
   G_K = F⁻¹ · diag(Cayley(λ)^K) · F
 
   Where F = DFT matrix, diag = diagonal matrix.
-  The ENTIRE lattice QFT pipeline (Phases 1-6) rests on this decomposition.
+  This decomposition is the motivation of the file; it is not proved here.
 *)

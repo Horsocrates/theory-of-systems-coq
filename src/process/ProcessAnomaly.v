@@ -7,10 +7,10 @@
     Rules:    fermion loops can break gauge invariance -> anomaly = 0 required
     Status:   complete
 
-    When an E/R/R system has both bosonic (gauge) and fermionic sectors,
-    the fermionic sector may break gauge invariance at one-loop level.
-    Over Q on a finite lattice: the anomaly is a rational number.
-    Anomaly = 0 iff consistent theory.
+    Physical motive (not a formula of this file): the fermionic sector of an
+    E/R/R system may break gauge invariance at one-loop level.
+    Here the anomaly is a sum over a list of charges, a number in Q, and
+    anomaly-free is a definition: the cubic and the linear sums are zero.
 
     STATUS: 17 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -186,7 +186,7 @@ Proof.
     lra.
 Qed.
 
-(** Anomaly from E/R/R: fermion content determined by antisymmetric Rules *)
+(** Proved: the empty list is anomaly-free. The lines below are a reading *)
 Theorem anomaly_from_err :
   (* In E/R/R: bosonic Rules = gauge, fermionic Rules = matter *)
   (* Anomaly = inconsistency between the two sectors *)
@@ -194,7 +194,7 @@ Theorem anomaly_from_err :
   is_anomaly_free [].
 Proof. apply empty_anomaly_free. Qed.
 
-(** Anomaly cancellation is the PHYSICAL consistency condition *)
+(** Proved: one species of charge 1 is not anomaly-free. Below: a reading *)
 Theorem anomaly_is_consistency :
   (* A physical E/R/R system must be anomaly-free *)
   (* This constrains the allowed Role structures *)

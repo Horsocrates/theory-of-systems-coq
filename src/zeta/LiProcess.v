@@ -10,15 +10,15 @@
 (* ========================================================================= *)
 (*        LI PROCESS — Li Coefficients at Each Galerkin Level                 *)
 (*                                                                            *)
-(*  At level K: ζ_K has finitely many zeros {ρ_1^K, ..., ρ_m^K}            *)
-(*  Li coefficient at level K:                                                *)
-(*    λ_n^{(K)} = Σ_{j=1}^{m} [1 − |1−1/ρ_j^K|^{2n}]                    *)
+(*  Input: any finite list of rational pairs (β_j, γ_j), ρ_j = β_j + iγ_j  *)
+(*  Value of li_process:                                                      *)
+(*    Σ_{j=1}^{m} [1 − |1−1/ρ_j|^{2n}]                                  *)
 (*                                                                            *)
 (*  This is a FINITE sum of COMPUTABLE terms.                                *)
-(*  λ_n^{(K)} is a specific rational number.                                *)
+(*  The value is a rational number.                                         *)
 (*                                                                            *)
-(*  The process: {λ_n^{(K)}}_{K=1,2,...} for each fixed n                   *)
-(*  RH (under P4): this process is ≥ 0 at every stage                       *)
+(*  Li's coefficient has a different term, 1 − (1 − 1/ρ)^n. The zeros of    *)
+(*  the partial sums ζ_K and RH do not occur in the statements.             *)
 (*                                                                            *)
 (*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
@@ -130,12 +130,12 @@ Qed.
 (*  Part II: Parallel with Yang-Mills  (~10 lemmas)                   *)
 (* ================================================================== *)
 
-(** Yang-Mills:                  Riemann:
+(** Yang-Mills (analogy only):  Riemann (analogy only):
     T_K = transfer matrix        ζ_K = partial sum
     eigenvalues {λ_i^K}          zeros {ρ_j^K}
     gap = λ_0 − λ_1             Li coeff λ_n
     gap > 0 at each K?           λ_n ≥ 0 at each K?
-    P4: process IS gapped         P4: process IS non-negative *)
+    Proved below: 0 < ζ_K(2)      Proved below: sum ≥ 0 if every β = 1/2 *)
 
 (** For K=1: ζ_1(s) = 1, no zeros → λ_n^{(1)} = 0 ≥ 0 *)
 Theorem small_K_li_nonneg_1 : forall n,
@@ -146,14 +146,14 @@ Qed.
 
 (** The parallel structure *)
 Definition ym_check (K : nat) : Prop :=
-  (* Yang-Mills: gap(K) > 0? *)
+  (* Stand-in for the gap: positivity of a partial sum of 1/n² *)
   0 < zeta_partial 2 K.  (* Proxy: ζ(2) > 0 *)
 
 Definition rh_check (n : nat) (zeros : list (Q * Q)) : Prop :=
   (* Riemann: λ_n^{(K)} ≥ 0? *)
   0 <= li_process n zeros.
 
-(** YM check always passes *)
+(** Partial sums of 1/n² are positive; no gap occurs in the statement *)
 Lemma ym_check_passes : forall K, ym_check K.
 Proof.
   intros K. unfold ym_check. apply zeta_partial_positive.
@@ -240,7 +240,7 @@ Qed.
     Standard: "Is λ_n ≥ 0 for ALL n?" (requires completed infinity)
     P4: "Is λ_n^{(K)} ≥ 0 at every stage?" (process check)
     Each check is FINITE and COMPUTABLE
-    Under P4: if the process is non-negative, RH holds *)
+    Proved below: if every β = 1/2, the sum is ≥ 0. No conclusion about RH. *)
 
 (** Partial sums of the zeta series are fractions; li_process does not occur *)
 Theorem p4_li_computable : forall n K,
@@ -250,7 +250,7 @@ Proof.
   intros n K _ _. destruct (zeta_partial n K) as [num den]. exists num, den. reflexivity.
 Qed.
 
-(** P4 assertion: process-level Li criterion *)
+(** For every list with all β = 1/2 the sum is ≥ 0 *)
 Definition p4_li_holds : Prop :=
   forall n zeros,
     (1 <= n)%nat ->

@@ -9,7 +9,7 @@
 
     Rules as 2x2 matrices over Q: R(i,j) in Mat_2(Q).
     Gauge transform: R'(i,j) = G(i) R(i,j) G(j)^{-1}.
-    Trace of Wilson loop Tr(prod R) is gauge-invariant.
+    Tr(G R Ginv) = Tr(R) is proved for one matrix G = conc_G; no loop occurs.
     Trace cyclicity: Tr(AB) = Tr(BA) for all 2x2 Q-matrices.
 
     STATUS: 13 Qed, 0 Admitted
@@ -181,7 +181,7 @@ Proof.
   unfold mat_mul_2, test_A, test_B in H. simpl in H. lra.
 Qed.
 
-(** Abelian = special case na_dim = 1 *)
+(** Proved: Tr(AB) = Tr(BA) for 2x2 matrices. The lines below are a reading *)
 Theorem abelian_is_special_case :
   (* na_dim = 1: Rules are Q scalars, multiplication commutes *)
   (* Phase 18 abelian gauge = Phase 32 with na_dim = 1 *)

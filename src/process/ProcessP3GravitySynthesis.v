@@ -1,13 +1,13 @@
-(** * ProcessP3GravitySynthesis.v — Gravity DERIVED from P3 + P1
+(** * ProcessP3GravitySynthesis.v — Facts on P3 Geometries, Collected
 
     Theory of Systems — Step 3 Phase 19: P3 → Metric → Gravity (File 5)
 
-    Elements: the complete derivation chain
-    Roles:    6-layer argument from P3 to gravity constraints
-    Rules:    what is derived vs input, Regge as instance, Geom = P3
+    Elements: facts on distance, vertices, edge lengths, number of edges
+    Roles:    6 layers side by side, without steps between them
+    Rules:    each fact is a lemma of an earlier file
     Status:   complete
 
-    Complete derivation:
+    Intended order of the argument (the arrows are not formulas):
     P3 (Hierarchy) → order → distance → Q-metric → geometry
     P4 (Process)   → process of geometries → dynamics
     P1 (Wholeness)  → constraints on evolution → field equation analog
@@ -35,7 +35,7 @@ From ToS Require Import process.ProcessGaugeCategory.
 (*  Part I: The Derivation  (~6 lemmas)                               *)
 (* ================================================================== *)
 
-(** ★★★ GRAVITY FROM FIRST PRINCIPLES ★★★ *)
+(** ★★★ Six facts on finite geometries, collected ★★★ *)
 Theorem gravity_from_first_principles :
   (* Layer 1: P3 → order → distance → Q-metric — graph_dist_zero *)
   (forall (F : FiniteOrder) i, graph_distance F i i == 0) /\
@@ -43,13 +43,13 @@ Theorem gravity_from_first_principles :
   (* Layer 2: Q-metric → QGeometry — p3_gives_geometry *)
   (forall (F : FiniteOrder), geom_nvertices (order_to_geometry F) = fo_size F) /\
 
-  (* Layer 3: Process of geometries = gravitational dynamics *)
+  (* Layer 3: a constant process of geometries is refining *)
   (forall G, is_refining (constant_geometry G)) /\
 
   (* Layer 4: P1 → metric consistency (positive edge lengths) *)
   (forall (F : FiniteOrder), metrically_consistent (order_to_geometry F)) /\
 
-  (* Layer 5: Topology → curvature conservation — curvature_nonneg *)
+  (* Layer 5: the number of edges is nonnegative — curvature_nonneg *)
   (forall G, 0 <= total_curvature G) /\
 
   (* Layer 6: Back-reaction → vacuum is static — flat_vacuum_satisfies *)
@@ -78,17 +78,17 @@ Theorem layer4_consistency : forall (F : FiniteOrder),
   metrically_consistent (order_to_geometry F).
 Proof. intros. apply p3_geometry_consistent. Qed.
 
-(** ★ Regge calculus IS a P3 geometry process *)
+(** ★ A constant P3 geometry satisfies the three conditions *)
 Theorem regge_is_p3_instance :
-  (* Regge lattice = specific P3-ordered geometry *)
+  (* A Regge lattice does not occur in the statement *)
   (* Constant P3 geometry satisfies all gravity constraints *)
   forall (F : FiniteOrder),
     satisfies_p1_gravity (constant_geometry (order_to_geometry F)) empty_gauge.
 Proof. intros. apply flat_vacuum_satisfies. Qed.
 
-(** ★ Phase 13A Geom category = P3-derived category *)
+(** ★ The empty geometry has zero total length *)
 Theorem geom_is_p3_derived :
-  (* The Geom category from Phase 13A = P3-metric geometries *)
+  (* The Geom category does not occur in the statement *)
   (* Empty geometry has zero total length *)
   forall n, geom_total_length (empty_geom n) == 0.
 Proof. intros. apply empty_geom_length. Qed.
@@ -98,20 +98,20 @@ Proof. intros. apply empty_geom_length. Qed.
 (* ================================================================== *)
 
 Theorem gravity_derived :
-  (* DERIVED from P3 + P1: metric, geometry, dynamics, constraints *)
+  (* Proved: every edge length of a P3 geometry is positive *)
   (* Concrete: P3 geometry is metrically consistent *)
   forall (F : FiniteOrder), metrically_consistent (order_to_geometry F).
 Proof. exact p3_geometry_consistent. Qed.
 
 Theorem gravity_not_derived :
-  (* NOT derived — but constraints ARE weaker than Einstein *)
+  (* Einstein's equation is not a formula here; nothing is compared with it *)
   (* Concrete: curvature is always non-negative *)
   forall G, 0 <= total_curvature G.
 Proof. exact curvature_nonneg. Qed.
 
-(** After Phase 18 + 19: both sides of the Geom-Gauge adjunction are DERIVED *)
+(** Two facts on the empty geometry *)
 Theorem both_sides_derived :
-  (* Both sides of the adjunction are derived *)
+  (* An adjunction and the gauge side do not occur in the statement *)
   (* Concrete: empty geometry is consistent AND has zero curvature *)
   (forall n, metrically_consistent (empty_geom n)) /\
   (forall n, total_curvature (empty_geom n) == 0).

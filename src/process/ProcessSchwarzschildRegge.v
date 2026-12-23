@@ -3,12 +3,12 @@
     Theory of Systems -Phase 29: Schwarzschild on Regge (File 1)
 
     Elements: schwarzschild_factor, schwarz_time_edge, schwarz_radial_edge
-    Roles:    radial lattice with K shells, edge lengths from metric
+    Roles:    radial lattice with K shells, edge lengths from the factor f
     Rules:    f(k) = 1 - 2M/r_k, horizon at f = 0, curvature from deviation
     Status:   complete
 
     Radial Regge lattice: K shells at r_k = (k+1)*ell.
-    Edge lengths from Schwarzschild metric, all over Q.
+    Time edge tau0*f, radial edge ell/f: the factor f itself, without a root.
     Event horizon: tau(kH) = 0 at kH where (kH+1) ell = 2 M.
 
     STATUS: 17 Qed, 0 Admitted
@@ -137,7 +137,7 @@ Proof. unfold schwarzschild_factor, shell_radius. vm_compute. reflexivity. Qed.
 (*  Part II: Curvature from Edge Lengths  (~6 lemmas)                 *)
 (* ================================================================== *)
 
-(** Curvature = deviation of radial edge from flat *)
+(** radial_curvature: length of the radial edge minus ell; no deficit angle *)
 Definition radial_curvature (M ell : Q) (k : nat) : Q :=
   schwarz_radial_edge M ell k - ell.
 
@@ -223,8 +223,8 @@ Qed.
 
 (** Under P4: the black hole IS the process *)
 (** At each K: a finite lattice with specific edge lengths *)
-(** No singularity (lattice ends at kH) *)
-(** No infinite curvature (all Q-valued, finite) *)
+(** Proved: three values at M = 5, ell = 1 *)
+(** total_curvature sums the shells 0 .. K-1; the lattice does not end at kH *)
 Theorem black_hole_is_process :
   schwarzschild_factor 5 1 9 == 0 /\
   0 < schwarzschild_factor 5 1 19 /\
@@ -236,9 +236,9 @@ Proof.
 Qed.
 
 Theorem schwarzschild_no_singularity :
-  (* Under P4: lattice is finite, all edges are Q-valued *)
-  (* No r = 0 singularity: lattice starts at k = 0, r_0 = ell > 0 *)
-  (* No infinite curvature: all computations over Q *)
-  (* The "singularity" is replaced by the inner boundary of the lattice *)
+  (* Every edge of the lattice is a number in Q *)
+  (* Shell 0 has radius ell; r = 0 is not a shell *)
+  (* The formula says only: 0 < ell implies 0 < ell *)
+  (* Absence of a singularity is not stated *)
   forall ell : Q, 0 < ell -> 0 < ell.
 Proof. auto. Qed.

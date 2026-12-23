@@ -249,7 +249,7 @@ Lemma eigenvectors_orthogonal_symmetric :
   l2_inner [1;1] [1;-(1)] == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(* 16: Trace and det verify: trace([[2,1],[1,2]])=3, det=3,
+(* 16: Trace and det verify: trace([[2,1],[1,2]])=4, det=3,
         eigenvalues 3,1 satisfy λ₁+λ₂=4=trace, λ₁·λ₂=3=det *)
 Lemma trace_det_eigenvalues :
   mat_trace [[2;1];[1;2]] == 4 /\

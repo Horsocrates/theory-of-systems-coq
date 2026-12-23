@@ -214,10 +214,10 @@ Proof.
 Qed.
 
 (* ========================================================================= *)
-(* Equilibrium: as K→∞ only constant mode survives (normalized by 2^K)       *)
+(* Normalized by 2^K: modes 0 and 2 have equal modulus, so neither fades     *)
 (* ========================================================================= *)
 
-(* Normalized heat kernel: G_K / 2^K → (1/4) uniform *)
+(* G_K / 2^K is (0,1/2,0,1/2) at K = 1 and (1/2,0,1/2,0) at K = 2 *)
 Definition normalized_heat_4 (K j : nat) : Q :=
   heat_impulse_4 K j / qpower 2 K.
 

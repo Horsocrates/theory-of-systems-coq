@@ -6,15 +6,15 @@
 (*                                                                          *)
 (*  THIS FILE'S DISCRETE VERSION:                                           *)
 (*    For an "above-identity" function f : [0, M] → [0, M] (x ≤ f x for    *)
-(*    all x ≤ M), the SMALLEST fixed point can be found:                  *)
-(*      (a) by L5/μ-search (smallest x with f x = x), or                  *)
-(*      (b) by iterating f from 0 until stabilization.                   *)
-(*    Both methods agree and terminate within M+1 steps.                  *)
+(*    all x ≤ M) a fixed point exists. Two tools:                         *)
+(*      (a) L5/μ-search: the SMALLEST x with f x = x;                     *)
+(*      (b) iterates of f from 0: non-decreasing and bounded by M.       *)
+(*    They can differ: f 0 = 2, f 1 = 1, f 2 = 2 give 1 and 2.            *)
 (*                                                                          *)
-(*  THIS IS THE CONSTRUCTIVE KLEENE FIXED-POINT VERSION OF K–T.            *)
+(*  A DISCRETE RELATIVE OF K–T: MONOTONICITY IS NOT ASSUMED HERE.          *)
 (*                                                                          *)
 (*  CONNECTION TO PROJECT THESIS:                                           *)
-(*    Fixed points are CANONICAL CHOICES under monotonicity. The L5/μ     *)
+(*    The smallest fixed point is a CANONICAL CHOICE. The L5/μ            *)
 (*    selection of the smallest fixed point requires NO Zorn's lemma,     *)
 (*    NO AC, NO transfinite recursion. Compactness of [0, M] makes        *)
 (*    everything finite-step constructive.                                *)
@@ -214,8 +214,8 @@ Proof. vm_compute. reflexivity. Qed.
 (**
   THE L5 STRUCTURE OF KNASTER–TARSKI:
 
-  Classical K–T uses Zorn's lemma or AC to construct the fixed point in
-  a general complete lattice. In our framework, we restrict to:
+  Classical K–T takes the infimum of all x with f x ≤ x in a general
+  complete lattice and needs no choice. In our framework, we restrict to:
 
     - bounded range [0, M] (P4: finite, no actual ∞).
     - above-identity condition (allows iteration from 0 to converge).

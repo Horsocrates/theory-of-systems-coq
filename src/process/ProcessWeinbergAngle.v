@@ -4,7 +4,7 @@
 
     Elements: sin2_weinberg, cos2_weinberg, r_physical, rho_parameter
     Roles:    Weinberg angle from coupling ratio r = g'^2/g^2
-    Rules:    sin^2(theta_W) = r/(1+r), rho = 1 predicted, r=3/10 matches exp
+    Rules:    sin^2(theta_W) = r/(1+r), rho = 1 by definition, r = 3/10 chosen
     Status:   complete
 
     The Weinberg angle theta_W controls electroweak mixing.
@@ -97,8 +97,8 @@ Lemma alpha_ratio : forall r,
   e_squared_over_g2 r == sin2_weinberg r.
 Proof. intros r. unfold e_squared_over_g2, sin2_weinberg. reflexivity. Qed.
 
-(** At GUT scale: g = g' (equal couplings) -> sin^2 theta_W = 1/2 *)
-(** Running to low energy: sin^2 theta_W -> 0.231 *)
+(** Equal couplings g = g' (r = 1) give sin^2 theta_W = 1/2 *)
+(** The scale and the running of the couplings are not stated here *)
 Lemma gut_prediction : sin2_weinberg 1 == 1 # 2.
 Proof. apply equal_coupling_angle. Qed.
 
@@ -111,7 +111,7 @@ Definition mW2_over_mZ2 (r : coupling_ratio) : Q :=
   cos2_weinberg r.
 
 (** For r = 3/10: m_W^2/m_Z^2 = 10/13 ~ 0.769 *)
-(** Observed: (80.4/91.2)^2 ~ 0.777 — within 1%! *)
+(** Observed: (80.4/91.2)^2 ~ 0.777; the difference is about 1% *)
 Lemma mW_mZ_ratio : mW2_over_mZ2 r_physical == 10 # 13.
 Proof. unfold mW2_over_mZ2. apply cos2_physical. Qed.
 
@@ -126,15 +126,15 @@ Proof.
   field. lra.
 Qed.
 
-(** rho = 1 is PREDICTED, not input *)
-(** This means the Higgs is a doublet — follows from 2 weak Roles *)
+(** rho = 1 by definition: mW2_over_mZ2 is defined as cos2_weinberg *)
+(** Roles and the Higgs field do not occur in the statement *)
 Theorem rho_from_two_roles :
   rho_parameter r_physical == 1.
 Proof.
   apply rho_equals_one. unfold r_physical. vm_compute. discriminate.
 Qed.
 
-(** The Weinberg angle determines ALL electroweak mass ratios *)
+(** Three values at r = 3/10: sin^2 theta_W, m_W^2/m_Z^2 and rho *)
 Theorem weinberg_determines_masses :
   sin2_weinberg r_physical == 3 # 13 /\
   mW2_over_mZ2 r_physical == 10 # 13 /\

@@ -1,8 +1,8 @@
-(** * ImplicitFunction.v -- Implicit Function via Newton-Contraction
+(** * ImplicitFunction.v -- Zero of a One-Variable Function by Damped Iteration
 
     Theory of Systems -- Analysis Gap Closure (Phase 0)
 
-    Newton iteration g(x) = x - lambda * f(x) as contraction mapping.
+    Iteration g(x) = x - lambda * f(x) as contraction mapping (no derivative).
     Uses damping factor lambda to avoid division.
     Applies Banach fixed point from FixedPoint.v.
 
@@ -13,7 +13,7 @@
     SIXTH application of Banach contraction in the repo!
     Previous: pipeline, Bellman, Picard, Nash, consensus.
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms (uses classic transitively via FixedPoint)
+    STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

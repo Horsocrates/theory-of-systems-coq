@@ -63,7 +63,7 @@ Qed.
 (** Under P4: compactness is a FINITE property.
     [a,b] is compact means: every cover has a finite subcover.
     On a lattice: already finite -> trivially compact.
-    HB shows: even in the process setting, compactness holds. *)
+    HB here: a finite subcover exists if the cover has one delta for all points. *)
 
 (** Lebesgue number means: every point x in [a,b] has a center c
     such that any point within delta of x is covered by c *)

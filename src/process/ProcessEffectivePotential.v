@@ -1,4 +1,4 @@
-(** * ProcessEffectivePotential.v — Effective Potential on Regge Lattice
+(** * ProcessEffectivePotential.v — Effective Potential at Four Rational Radii
 
     Theory of Systems — Step 6: Unrealized Potential (File 2)
 

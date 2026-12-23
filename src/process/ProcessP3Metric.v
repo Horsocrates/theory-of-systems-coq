@@ -7,9 +7,9 @@
     Rules:    order → distance, distance is metric, order → geometry
     Status:   complete
 
-    P3 gives an ordered structure. Any finite ordered set has a natural
-    graph distance: d(x,y) = length of shortest path in the order graph.
-    This distance is a Q-metric (non-negative, symmetric, triangle ineq).
+    P3 gives an ordered structure on numbered points. The distance used here
+    is d(i,j) = |i - j| on the numbers; the order itself does not enter it.
+    It is non-negative, symmetric, zero at i = j, with the triangle inequality.
 
     STATUS: 13 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -125,7 +125,7 @@ Proof.
   lia.
 Qed.
 
-(** ★ P3 order → Q-metric *)
+(** ★ Proved: 0 <= d(0,0). The four properties below are separate lemmas *)
 Theorem p3_gives_metric : forall (F : FiniteOrder),
   (* graph_distance is a Q-metric satisfying: *)
   (* 1. Non-negativity: graph_dist_nonneg *)

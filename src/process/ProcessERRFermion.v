@@ -152,19 +152,19 @@ Proof.
   specialize (Hf i j Hi Hj). rewrite Hf. field.
 Qed.
 
-(** Gauge invariance preserves symmetry type *)
+(** The symmetric part of any Rule is symmetric *)
 Theorem gauge_preserves_bosonic :
   (* Gauge transforms (Phase 18) act on Rules as: *)
   (* R'(i,j) = R(i,j) + g(i) - g(j) *)
-  (* If R symmetric: R'(i,j)+R'(j,i) = R(i,j)+R(j,i)+2g(i)-2g(j) *)
-  (* Symmetric part preserved up to diagonal shift *)
+  (* This transform does not occur in the statement: *)
+  (* what is proved holds for every Rule by itself *)
   forall sys i j, rule_symmetric sys i j == rule_symmetric sys j i.
 Proof. intros. apply symmetric_is_symmetric. Qed.
 
-(** Gauge invariance preserves antisymmetry type *)
+(** The antisymmetric part of any Rule is antisymmetric *)
 Theorem gauge_preserves_fermionic :
-  (* For antisymmetric R: R'(i,j)-R'(j,i) = R(i,j)-R(j,i) *)
-  (* Antisymmetric part is gauge-invariant *)
+  (* The transform R' = R + g(i) - g(j) does not occur in the statement; *)
+  (* invariance of the antisymmetric part under it is not claimed *)
   forall sys i j, rule_antisymmetric sys i j == - rule_antisymmetric sys j i.
 Proof. intros. apply antisymmetric_is_antisymmetric. Qed.
 
@@ -207,7 +207,7 @@ Lemma exchange_sign_squared :
   (1 * 1 == 1) /\ ((-1) * (-1) == 1).
 Proof. split; ring. Qed.
 
-(** The spin-statistics connection (discrete version) *)
+(** The decomposition R = S + A once more; spin does not occur in it *)
 Theorem discrete_spin_statistics :
   (* Symmetric Rule <-> bosonic (exchange = +1) *)
   (* Antisymmetric Rule <-> fermionic (exchange = -1) *)

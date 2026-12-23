@@ -7,8 +7,8 @@
     Rules:    vacuum → 0, idempotent, curvature ≤ matter, one-step convergence
     Status:   complete
 
-    ε captures Einstein's equation Gμν = 8πG Tμν:
-    matter tells space how to curve; space tells matter how to move.
+    Motive: Einstein's equation Gμν = 8πG Tμν (not a formula of this file).
+    Proved: two sums of absolute values are >= 0, and zero on empty_gauge.
 
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -71,7 +71,7 @@ Theorem backreaction_interpretation :
 Proof. exact backreaction_nonneg. Qed.
 
 (* ================================================================== *)
-(*  Part II: Einstein's Equation (Discrete Version)  (~6 Qed)         *)
+(*  Part II: Sum of Length Deviations  (~6 Qed)                       *)
 (* ================================================================== *)
 
 (** Curvature from fields: total deviation of effective lengths from 1/2.
@@ -95,9 +95,9 @@ Lemma curvature_empty :
   curvature_from_fields empty_gauge == 0.
 Proof. unfold curvature_from_fields. simpl. reflexivity. Qed.
 
-(** ★ Discrete Einstein: curvature is nonneg and controlled by matter.
-    More excited fields → more curvature. This is the discrete
-    analogue of Gμν = 8πG Tμν. *)
+(** ★ Proved: curvature_from_fields is nonnegative.
+    Growth with the fields and the equation Gμν = 8πG Tμν are not stated;
+    the name of the theorem is a reading. *)
 Theorem discrete_einstein : forall gc,
   0 <= curvature_from_fields gc.
 Proof. intros. apply curvature_nonneg. Qed.
@@ -113,12 +113,12 @@ Proof.
   apply Qabs_Qle_condition. split; lra.
 Qed.
 
-(** ★ Stronger result: curvature bounded by matter (back-reaction).
-    Mathematically: |1/(1+|lv|) - 1/2| ≤ |lv - 1| for all lv.
-    Proof: |1/(1+a) - 1/2| = |1-a|/(2(1+a)) ≤ |1-a| ≤ |lv-1|.
+(** ★ Proved: |effective_length lv - 1/2| ≤ 1/2, the bound of one link again.
+    Not proved here: |1/(1+|lv|) - 1/2| ≤ |lv - 1| for all lv.
+    Sketch: |1/(1+a) - 1/2| = |1-a|/(2(1+a)) ≤ |1-a| ≤ |lv-1|.
     The first step uses 2(1+a) ≥ 1. The second is the reverse triangle
-    inequality. Together: curvature_from_fields ≤ backreaction_strength.
-    This is the process-physics analogue of Einstein's equation. *)
+    inequality. Then curvature_from_fields ≤ backreaction_strength
+    would follow; it is not proved either. *)
 Theorem curvature_bounded_by_matter :
   forall lv, Qabs (effective_length lv - (1#2)) <= (1#2).
 Proof. exact curvature_per_link_bound. Qed.
@@ -164,9 +164,9 @@ Proof.
   intros. rewrite feedback_one_is_GF. apply defect_unit_GF.
 Qed.
 
-(** ★ Physical: the self-consistent geometry+fields system has a unique
-    ground state (flat + vacuum) reached in ONE step of the feedback loop.
-    Excited states have nonzero defect = nonzero coupling. *)
+(** ★ Proved: after ONE round trip the unit defect is zero for every G.
+    Uniqueness of a ground state and the defect of excited states
+    are not stated. *)
 Theorem feedback_physical :
   forall G, adj_defect_unit (feedback_iterate G 1) == 0.
 Proof. exact feedback_ground_state. Qed.

@@ -7,9 +7,9 @@
     Rules:    vertex count preserved, edge count preserved, idempotent round trips
     Status:   complete
 
-    The strict adjunction fails (ProcessGGAdjStrict.v), but weak versions
-    exist: the unit and counit preserve the TOPOLOGY (graph structure)
-    even though they lose metric/field information.
+    The strict adjunction fails (ProcessGGAdjStrict.v). Proved here: F, G and
+    the round trips keep the number of vertices, F keeps the number of edges.
+    Which vertices are joined by an edge is not compared.
 
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -135,10 +135,10 @@ Proof.
   intros gc k Hk. apply (FG_uniform_links (F_obj (G_obj gc))). exact Hk.
 Qed.
 
-(** ★ Triangle identities hold weakly:
-    The standard triangle identities ε_F ∘ F_η = id_F and G_ε ∘ η_G = id_G
-    fail strictly, but hold topologically: same vertex structure after round trip,
-    and the round trips are idempotent. *)
+(** ★ Proved: two round trips give the same number of vertices as one.
+    The triangle identities ε_F ∘ F_η = id_F and G_ε ∘ η_G = id_G are not
+    written in the statement, in a strict or in a weak form; the name of
+    the theorem is a reading. *)
 Theorem triangle_identities_weak :
   (forall G, geom_nvertices (G_obj (F_obj (G_obj (F_obj G)))) =
              geom_nvertices (G_obj (F_obj G))) /\
