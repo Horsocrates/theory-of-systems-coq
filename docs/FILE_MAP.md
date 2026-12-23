@@ -216,7 +216,7 @@ Auto-generated: 2026-03-28
 | ContinuumMatrix2D.v | 22 |  |
 | ContinuumOperator.v | 24 |  |
 | ContinuumSynthesis.v | 11 |  |
-| CorrelationProof.v | 24 | full_correlation, correlation_ratio, os1_analytic, os2_regul |
+| CorrelationProof.v | 24 | full_correlation, correlation_ratio, os1_analytic_proved, os |
 | CosineAction.v | 22 |  |
 | Coupled2D.v | 20 |  |
 | Coupled3D.v | 19 |  |
