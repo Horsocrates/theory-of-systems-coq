@@ -14156,7 +14156,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `time_irreversible` | Definition | необратимость: никакие два момента не дают равных состояний |
 | `const_not_irreversible` | Lemma | постоянный процесс НЕ необратим (proc 0 == proc 1) |
 | `stage_index_nonneg` | Theorem | ★ время дискретно (= no_before_O): нет «непрерывного времени» |
-| `arrow_of_time` | Theorem | ★ стрела времени: const_process 0 не необратим (направление S) |
+| `zero_process_not_irreversible` | Theorem | ★ стрела времени: const_process 0 не необратим (направление S) |
 | `geometry_complexity` | Definition | сложность геометрии = #вершин + #рёбер ∈ nat |
 | `complexity_process` | Definition | сложность семейства геометрий как процесс nat→Q |
 | `empty_geom_complexity_zero` | Theorem | ★ Большой взрыв = O: сложность пустой геометрии = 0 |

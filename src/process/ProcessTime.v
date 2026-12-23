@@ -74,7 +74,7 @@ Proof. exact no_before_O. Qed.
 (** ★ Reading: arrow of time = direction of S (O → S O → S(S O) → ...).
     Proved here: the constant process 0 is not time_irreversible,
     so the property is not shared by all processes. *)
-Theorem arrow_of_time :
+Theorem zero_process_not_irreversible :
   ~ time_irreversible (const_process 0).
 Proof. exact (const_not_irreversible 0). Qed.
 
