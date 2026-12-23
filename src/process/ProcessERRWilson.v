@@ -87,7 +87,7 @@ Lemma open_path_gauge_variant : forall L (g : LocalGaugeTransform) e,
 Proof. intros. apply gauge_edge_difference. Qed.
 
 (** ★ One edge changes by g(src) - g(tgt) under a gauge transform *)
-Theorem closed_paths_only_invariant :
+Theorem single_edge_gauge_change :
   (* Proved here: the change of a single open edge *)
   (* Closed loops: wilson_triangle_invariant, wilson_square_invariant *)
   (* Reading: Wilson loops are the natural E/R/R observables *)
@@ -134,37 +134,37 @@ Proof. split; [exact wilson_empty | exact wilson_single]. Qed.
 (** Large Wilson loops probe long-distance physics *)
 
 (** Named after the area law |Wilson(a×b)| ~ σ·a·b; the definition asks only: *)
-Definition satisfies_area_law (L : LatticeERR) (sigma : Q) : Prop :=
+Definition positive_sigma_nonempty_lattice (L : LatticeERR) (sigma : Q) : Prop :=
   0 < sigma /\
   (* sigma is positive and the lattice has an edge; *)
   (* area and loop value do not enter the definition *)
   (0 < lerr_nedges L)%nat.
 
 (** Named after the perimeter law |Wilson(a×b)| ~ μ·2(a+b); the definition asks only: *)
-Definition satisfies_perimeter_law (L : LatticeERR) (mu : Q) : Prop :=
+Definition positive_mu_nonempty_lattice (L : LatticeERR) (mu : Q) : Prop :=
   0 < mu /\
   (* mu is positive and the lattice has an edge; *)
   (* perimeter and loop value do not enter the definition *)
   (0 < lerr_nedges L)%nat.
 
-(** Returns the two premises of satisfies_area_law; confinement is not stated *)
-Theorem area_law_implies_confinement : forall L sigma,
-  satisfies_area_law L sigma ->
+(** Returns the two premises of positive_sigma_nonempty_lattice; confinement is not stated *)
+Theorem positive_sigma_nonempty_unfold : forall L sigma,
+  positive_sigma_nonempty_lattice L sigma ->
   (* Reading, not proved here: loop decays exponentially with area *)
   (* → linear potential between charges → confinement *)
   0 < sigma /\ (0 < lerr_nedges L)%nat.
 Proof. intros L sigma [Hs Hn]. split; auto. Qed.
 
-(** Returns the two premises of satisfies_perimeter_law; deconfinement is not stated *)
-Theorem perimeter_law_implies_deconfinement : forall L mu,
-  satisfies_perimeter_law L mu ->
+(** Returns the two premises of positive_mu_nonempty_lattice; deconfinement is not stated *)
+Theorem positive_mu_nonempty_unfold : forall L mu,
+  positive_mu_nonempty_lattice L mu ->
   (* Reading, not proved here: loop decays with perimeter only *)
   (* → constant potential at large distance → deconfinement *)
   0 < mu /\ (0 < lerr_nedges L)%nat.
 Proof. intros L mu [Hm Hn]. split; auto. Qed.
 
 (** ★ Triangle loops are gauge-invariant (the mass gap is not in the statement) *)
-Theorem pmg_determines_confinement :
+Theorem triangle_loop_gauge_invariant :
   (* Reading (horizon, not proved here): *)
   (* PMG > 0 → exponential decay of correlations → area law → confinement, *)
   (* PMG = 0 → power-law decay → perimeter law → deconfinement *)
@@ -178,7 +178,7 @@ Theorem pmg_determines_confinement :
 Proof. intros. apply wilson_triangle_invariant; auto. Qed.
 
 (** ★ Square loops are gauge-invariant (completeness of the set is not stated) *)
-Theorem wilson_loops_complete :
+Theorem square_loop_gauge_invariant :
   (* Not proved here: any local gauge-invariant observable can be expressed *)
   (* in terms of Wilson loops (Mandelstam variables) *)
   (* Reading: the natural observable set from E/R/R: *)
@@ -194,7 +194,7 @@ Theorem wilson_loops_complete :
 Proof. intros. apply wilson_square_invariant; auto. Qed.
 
 (** A zero gauge shift keeps every edge Rule (gap and area law are not in the statement) *)
-Theorem spectral_gap_implies_area_law :
+Theorem zero_shift_keeps_edge_rule :
   (* Reading (horizon, not proved here): spectral_gap 1 1 0 = 289/384 > 0 *)
   (* → exponential cluster property *)
   (* → area law for Wilson loops *)

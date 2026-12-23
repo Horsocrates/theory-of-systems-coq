@@ -120,7 +120,7 @@ Qed.
 (** => knowing A and B separately determines everything about AB *)
 (** Reading: such a system is only its parts taken together, against P1 *)
 
-Theorem separable_violates_p1 :
+Theorem bell_rule_nonseparable :
   (* Reading, P1 is not in the statement: *)
   (* for a separable Rule the composite system = product of subsystems, *)
   (* so the whole adds nothing to its parts; *)
@@ -133,7 +133,7 @@ Proof.
 Qed.
 
 (** The same fact again: bell_rule is entangled (that P1 implies it is a reading) *)
-Theorem p1_implies_entanglement :
+Theorem bell_rule_entangled_again :
   is_entangled bell_rule 2%nat 2%nat.
 Proof.
   apply bell_rule_entangled.

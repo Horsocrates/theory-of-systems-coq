@@ -115,7 +115,7 @@ Proof.
 Qed.
 
 (** At K=8 mode 4 (p near pi/2) has larger eigenvalue than mode 1; no Wilson term *)
-Lemma doubler_larger_than_physical :
+Lemma mode4_larger_than_mode1 :
   abs_sin_momentum_Q 1%nat 8%nat 3%nat < abs_sin_momentum_Q 4%nat 8%nat 3%nat.
 Proof.
   unfold abs_sin_momentum_Q, lattice_momentum, sin_approx_5, pi_approx.
@@ -175,11 +175,11 @@ Theorem fermion_spectrum_complete :
   doublers_in_D 3%nat = 8%nat.
 Proof.
   split.
-  - apply doubler_larger_than_physical.
+  - apply mode4_larger_than_mode1.
   - apply doublers_D3.
 Qed.
 
-Theorem lattice_fermion_technology :
+Theorem add_sub_cancel_mr :
   (* The statement itself is only m + r - r = m; known methods, not formalized here: *)
   (* Wilson: add -(r/2) Laplacian, removes doublers, breaks chiral symmetry *)
   (* Staggered: distribute components across sites, keeps some chiral *)

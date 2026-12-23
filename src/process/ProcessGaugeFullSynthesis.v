@@ -28,7 +28,7 @@ Definition g1_summary :=
 (* Statement below: four given numbers are positive (1/8, 3/4, 15/16, 1/18) *)
 
 Definition g2_summary :=
-  ProcessContinuumGapConnection.continuum_gap_complete.
+  ProcessContinuumGapConnection.four_gap_numbers_positive.
 
 (* === G3: Millennium === *)
 (* 13 modules: YMLevel4Complete, YMLevel5Complete, ProofClosure, *)
@@ -65,7 +65,7 @@ Definition g4_summary :=
 (* Statement below: the one number tensor_gap_3d is positive; beta is not in it *)
 
 Definition g5_summary :=
-  ProcessGlobalGapConnection.global_gap_complete.
+  ProcessGlobalGapConnection.tensor_gap_number_positive.
 
 (* === G6: Exact Spectrum === *)
 (* 6 modules: KDependence, ExactEigenvalues, StripTransfer, *)
@@ -73,7 +73,7 @@ Definition g5_summary :=
 (* Statement below: 0 < 5/18; spectrum and universality are not in it *)
 
 Definition g6_summary :=
-  ProcessExactSpectrumConnection.exact_spectrum_complete.
+  ProcessExactSpectrumConnection.t3_gap_value_positive.
 
 (* === G7: SU(2) Detail === *)
 (* 10 modules: SU2Characters, SU2Group, SU2Lattice, SU2TransferMatrix, *)

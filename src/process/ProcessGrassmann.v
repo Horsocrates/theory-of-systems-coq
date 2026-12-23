@@ -108,7 +108,7 @@ Theorem wedge_nilpotent : forall i,
 Proof. apply self_overlap. Qed.
 
 (** The same overlap fact; reading: Pauli exclusion in algebraic form *)
-Theorem nilpotency_is_pauli :
+Theorem singleton_self_overlap_again :
   (* Reading: theta_i ^ theta_i = 0 *)
   (* = "two identical fermions at same site -> zero" *)
   (* = Pauli exclusion; the product is not defined in this file *)
@@ -184,7 +184,7 @@ Qed.
 (* ================================================================== *)
 
 (** Opposite merge signs again; the E/R/R Rules are not in the statement *)
-Theorem err_rule_is_grassmann :
+Theorem swap_merge_signs_opposite_again :
   (* Reading: the fermionic Rules of an ERR system correspond to *)
   (* Grassmann products of generators at each site *)
   (* R(i,j) = coeff * theta_i ^ theta_j = -coeff * theta_j ^ theta_i = -R(j,i) *)
@@ -193,7 +193,7 @@ Theorem err_rule_is_grassmann :
 Proof. intros. apply wedge_anticommutative. exact H. Qed.
 
 (** The antisymmetric part of a Rule changes sign when i and j are exchanged *)
-Theorem berezin_from_err :
+Theorem antisymmetric_part_sign_change :
   (* Reading (horizon): the path sum over fermionic configurations *)
   (* = a Grassmann integral over Q; *)
   (* no integral is defined in this file *)

@@ -169,7 +169,7 @@ Lemma fermion_modes_K4 :
   det_wilson_4 0 == 0.
 Proof. exact det_w4_m0. Qed.
 
-Theorem phase_56a_complete :
+Theorem det_K2_poly_expand :
   (* The statement itself is only the identity m(m+2) = m^2+2m *)
   (* Elsewhere in the file: *)
   (* K=2: matrix wilson_dirac_2 with det = m^2+2m (det_wilson_2) *)

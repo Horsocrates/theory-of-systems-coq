@@ -97,13 +97,13 @@ Theorem matter_and_forces_unified :
 Proof. exact rule_decomposition. Qed.
 
 (** Supersymmetry as a constraint *)
-Theorem supersymmetry_as_constraint :
+Theorem symmetric_part_symmetric :
   (* Symmetric part IS symmetric *)
   forall sys i j, rule_symmetric sys i j == rule_symmetric sys j i.
 Proof. exact symmetric_is_symmetric. Qed.
 
 (** The Standard Model from E/R/R (sketch) *)
-Theorem standard_model_sketch :
+Theorem antisymmetric_part_antisymmetric :
   (* Antisymmetric part IS antisymmetric *)
   forall sys i j, rule_antisymmetric sys i j == - rule_antisymmetric sys j i.
 Proof. exact antisymmetric_is_antisymmetric. Qed.
@@ -118,7 +118,7 @@ Theorem fermion_derived :
     err_rule sys i i == 0.
 Proof. exact pauli_exclusion. Qed.
 
-Theorem fermion_not_derived :
+Theorem fermion_gap_positive_nonempty :
   (* NOT derived: but fermion gap is positive *)
   forall sys, (0 < err_nsites sys)%nat -> 0 < fermion_gap sys.
 Proof. exact fermion_gap_pos. Qed.

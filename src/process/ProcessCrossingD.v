@@ -102,7 +102,7 @@ Definition is_crossing_point_D (beta kappa L : Q) (D K : nat) : Prop :=
   crossing_D beta kappa L D (S K) < 0.
 
 (** A crossing step K* exists when the difference changes sign *)
-Theorem K_star_depends_on_D :
+Theorem crossing_point_D_exists :
   (* Premises: the difference is nonnegative at step 0 *)
   (* and negative at some step K_large *)
   (* Comparison of K* for different D is not stated *)

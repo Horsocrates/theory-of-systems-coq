@@ -100,7 +100,7 @@ Definition step7_synthesis_connected :=
 Definition mass_gap_lattice_connected :=
   MassGapProcess.mass_gap_lattice.
 
-Definition continuum_limit_gap_connected :=
+Definition gap_below_any_eps_connected :=
   MassGapProcess.continuum_limit_gap.
 
 Definition mass_gap_process_summary_connected :=
@@ -143,7 +143,7 @@ Definition tridiagonal_gap_summary_connected :=
 
 (* === Synthesis === *)
 
-Theorem global_gap_complete :
+Theorem tensor_gap_number_positive :
   (* 9 gauge modules connected *)
   (* In the statement: one number, tensor_gap_3d = 1/18 > 0 *)
   0 < TensorGapBound.tensor_gap_3d.

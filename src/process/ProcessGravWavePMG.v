@@ -127,7 +127,7 @@ Proof.
 Qed.
 
 (** If gravity has a gap: waves are damped *)
-Theorem grav_wave_has_pmg : forall kappa ell a,
+Theorem grav_wave_step1_lt_step0 : forall kappa ell a,
   0 < kappa -> 0 < ell ->
   gravity_gap_D kappa ell 3%nat < 1 ->
   0 < a ->
@@ -159,7 +159,7 @@ Qed.
 (** Reading under P4: the wave is the process {h(K)}, grav_wave_process above *)
 (** No "continuous wave on R^3" — just the process *)
 (** At each K: a Q-valued amplitude, exact, finite *)
-Theorem grav_wave_is_process :
+Theorem propagating_count_is_two :
   (* The statement itself is only n_propagating = 2 *)
   (* Reading: 2 polarizations x amplitude at each K *)
   (* The count 10 - 4 - 4 = 2 is in ProcessGravWave.v *)
@@ -183,7 +183,7 @@ Qed.
 
 (** Connection to LIGO: detected strain h ~ 10^-21 *)
 (** Our lattice: h = perturbation amplitude at given K *)
-Theorem ligo_connection :
+Theorem propagating_count_two_again :
   (* LIGO detects 2 polarizations (h+, hx) *)
   (* Our formalism produces exactly 2 polarizations *)
   (* Strain is Q-valued at each resolution level *)
