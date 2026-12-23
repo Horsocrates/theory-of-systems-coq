@@ -2,14 +2,14 @@
 
     Theory of Systems - Phase 30: Fermion Spectrum (File 1)
 
-    Elements: hopping_entry, sin_approx, lattice_momentum, fermion_eigenvalue_Q
+    Elements: hopping_entry, sin_approx, lattice_momentum, abs_sin_momentum_Q
     Roles:    hopping matrix on K sites, eigenvalues via rational sine
-    Rules:    antisymmetric entries of H; fermion_eigenvalue_Q uses sin(pi k/K) over Q
+    Rules:    antisymmetric entries of H; abs_sin_momentum_Q uses sin(pi k/K) over Q
     Status:   complete
 
     The hopping matrix for a free fermion on K sites:
     H(i,i+1) = 1/2, H(i+1,i) = -1/2 (antisymmetric nearest-neighbor).
-    fermion_eigenvalue_Q: |sin(pi k/K)| over Q, by definition; no theorem links it to H.
+    abs_sin_momentum_Q: |sin(pi k/K)| over Q, by definition; no theorem links it to H.
 
     STATUS: 20 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -107,7 +107,7 @@ Proof. intros K. unfold lattice_momentum, pi_approx. simpl.
 Qed.
 
 (** |sin(p_k)| by a Taylor polynomial of sin; the link to the matrix H is not stated *)
-Definition fermion_eigenvalue_Q (k K : nat) (order : nat) : Q :=
+Definition abs_sin_momentum_Q (k K : nat) (order : nat) : Q :=
   let p := lattice_momentum k K in
   match order with
   | 0%nat => 0
@@ -118,7 +118,7 @@ Definition fermion_eigenvalue_Q (k K : nat) (order : nat) : Q :=
 
 (** Zero mode eigenvalue = 0 *)
 Lemma eigenvalue_zero_mode_ord0 : forall K,
-  fermion_eigenvalue_Q 0%nat K 0%nat == 0.
+  abs_sin_momentum_Q 0%nat K 0%nat == 0.
 Proof. intros K. reflexivity. Qed.
 
 (** Helper: momentum at k=0 is zero (concrete) *)
@@ -130,20 +130,20 @@ Proof.
 Qed.
 
 (** Concrete eigenvalues for K = 8 *)
-Lemma eigenvalue_K8_mode0 : fermion_eigenvalue_Q 0%nat 8%nat 1%nat == 0.
-Proof. unfold fermion_eigenvalue_Q, lattice_momentum, sin_approx_1, pi_approx.
+Lemma eigenvalue_K8_mode0 : abs_sin_momentum_Q 0%nat 8%nat 1%nat == 0.
+Proof. unfold abs_sin_momentum_Q, lattice_momentum, sin_approx_1, pi_approx.
   vm_compute. reflexivity. Qed.
 
-Lemma eigenvalue_K8_mode1 : fermion_eigenvalue_Q 1%nat 8%nat 1%nat == 11 # 28.
-Proof. unfold fermion_eigenvalue_Q, lattice_momentum, sin_approx_1, pi_approx.
+Lemma eigenvalue_K8_mode1 : abs_sin_momentum_Q 1%nat 8%nat 1%nat == 11 # 28.
+Proof. unfold abs_sin_momentum_Q, lattice_momentum, sin_approx_1, pi_approx.
   simpl. vm_compute. reflexivity.
 Qed.
 
 (** Eigenvalue nonneg *)
 Lemma eigenvalue_nonneg : forall k K ord,
-  0 <= fermion_eigenvalue_Q k K ord.
+  0 <= abs_sin_momentum_Q k K ord.
 Proof.
-  intros k K ord. unfold fermion_eigenvalue_Q.
+  intros k K ord. unfold abs_sin_momentum_Q.
   destruct ord as [|[|[|n]]]; try lra; apply Qabs_nonneg.
 Qed.
 
@@ -153,11 +153,11 @@ Qed.
 
 (** Physical particle: near p = 0, small k *)
 Definition physical_energy (k K : nat) : Q :=
-  fermion_eigenvalue_Q k K 3%nat.
+  abs_sin_momentum_Q k K 3%nat.
 
 (** Doubler: near p = pi, k near K *)
 Definition doubler_energy (k K : nat) : Q :=
-  fermion_eigenvalue_Q (K - k)%nat K 3%nat.
+  abs_sin_momentum_Q (K - k)%nat K 3%nat.
 
 (** The doubling problem: modes k and K-k have the same energy for the exact sine *)
 (** Because sin(pi*k/K) = sin(pi*(K-k)/K) = sin(pi - pi*k/K) *)
@@ -186,14 +186,14 @@ Qed.
 
 (** Fermion mass = smallest nonzero eigenvalue *)
 Definition fermion_mass_lattice (K : nat) : Q :=
-  fermion_eigenvalue_Q 1%nat K 1%nat.
+  abs_sin_momentum_Q 1%nat K 1%nat.
 
 (** Concrete masses *)
 Lemma mass_K8 : fermion_mass_lattice 8%nat == 11 # 28.
 Proof. unfold fermion_mass_lattice. apply eigenvalue_K8_mode1. Qed.
 
 Lemma mass_K16 : fermion_mass_lattice 16%nat == 11 # 56.
-Proof. unfold fermion_mass_lattice, fermion_eigenvalue_Q, lattice_momentum,
+Proof. unfold fermion_mass_lattice, abs_sin_momentum_Q, lattice_momentum,
   sin_approx_1, pi_approx. simpl. vm_compute. reflexivity.
 Qed.
 
@@ -211,7 +211,7 @@ Definition fermion_mass_process : RealProcess :=
 (** Stated: the mass process starts at 11/28, the value for K = 8 *)
 (** m(n+1) = m(n)/2 for every n: not proved here (K = 8, 16: mass_halving) *)
 (** The Cauchy condition and the role-limit 0: not proved here *)
-Theorem fermion_mass_vanishes :
+Theorem fermion_mass_process_at_0 :
   (* Stated: the value of the mass process at n = 0 *)
   (* Masslessness as the role-limit of growing K is not in the statement *)
   (* (nor is chiral symmetry) *)

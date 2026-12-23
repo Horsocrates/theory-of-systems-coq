@@ -240,7 +240,7 @@ Proof.
 Qed.
 
 (** Weinberg angle at r_physical = 3/10: *)
-Theorem weinberg_from_err :
+Theorem sin2_at_r_physical :
   (* r = g'^2/g^2; r_physical is set by definition to 3/10 *)
   (* sin^2(theta_W) = r/(1+r) = 3/13 ~ 0.231 (observed: 0.231) *)
   (* A derivation of the value r from E/R/R structure: horizon *)

@@ -179,7 +179,7 @@ Proof.
 Qed.
 
 (** ★ Ten modes at β=1: a positive total below 10; each further mode adds e (total_linear) *)
-Theorem finite_not_divergent :
+Theorem total_ten_modes_bounds :
   (* At β=1 with 10 modes: total = 2890/336 ≈ 8.6 *)
   total_fluctuation 10%nat (289#336) == 2890 # 336 /\
   (* This is a FINITE rational number *)

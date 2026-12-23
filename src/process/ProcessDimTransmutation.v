@@ -104,7 +104,7 @@ Proof. unfold exp_neg_crude. unfold Qlt. simpl. lia. Qed.
 
 (** The crude approximation is at most 1 for x ≥ 0
     (exp(−x) ≤ 1/(1+x) is the motive; no exponential occurs in the statement) *)
-Lemma crude_is_upper_bound : forall x,
+Lemma exp_neg_crude_le_one : forall x,
   0 <= x -> exp_neg_crude x <= 1.
 Proof.
   intros x Hx. unfold exp_neg_crude.
@@ -145,7 +145,7 @@ Lemma lambda_qcd_less_half :
 Proof. rewrite lambda_qcd_su3. unfold Qlt. simpl. lia. Qed.
 
 (** ★ Λ_QCD at g²=4/9 lies strictly between 0 and 1 *)
-Theorem proton_mass_exponentially_small :
+Theorem lambda_qcd_between_0_and_1 :
   0 < lambda_qcd 3%nat 6%nat (4#9) /\
   lambda_qcd 3%nat 6%nat (4#9) < 1.
 Proof.

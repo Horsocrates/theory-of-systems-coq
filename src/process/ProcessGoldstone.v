@@ -58,7 +58,7 @@ Definition rotated_direction (sys : ERRSystem) (target_site alt_site : nat)
 
 (** The direction of a target site is 0 at every other site *)
 (** (a Role permutation that swaps target ↔ alt is not in the statement) *)
-Theorem directions_equivalent :
+Theorem direction_off_target_restated :
   (* A reading: break_rule_site with target_site and with alt_site *)
   (* are related by the Role permutation that swaps them; *)
   (* moving along the direction orbit is the Goldstone mode. *)
@@ -70,7 +70,7 @@ Proof. intros. apply direction_off_target. exact H. Qed.
 
 (** The direction of a target site is 1 at that site *)
 (** (orbit = massless excitation = Goldstone boson is a reading) *)
-Theorem goldstone_mode_is_direction_orbit :
+Theorem direction_at_target_restated :
   (* The orbit and its dimension role_count(target) - 1 *)
   (* do not occur in the statement *)
   forall sys site, breaking_direction sys site site == 1.
@@ -117,7 +117,7 @@ Proof.
 Qed.
 
 (** Total Goldstones from breaking all Roles *)
-Theorem goldstone_count_matches_broken_generators :
+Theorem goldstone_bounded_restated :
   (* For each broken Role r: role_count(r) - 1 Goldstones *)
   (* Total broken generators = Σ_r (role_count(r) - 1) *)
   (*                        = nsites - nroles (if all roles broken) *)
@@ -174,7 +174,7 @@ Proof.
 Qed.
 
 (** The gauge boson mass is positive for positive strength and coupling *)
-Theorem massive_count :
+Theorem massive_after_restated :
   (* The count n_goldstone Goldstones → n_goldstone massive gauge bosons *)
   (* does not occur in the statement *)
   (* For electroweak: 3 Goldstones → W+, W−, Z massive; photon massless *)

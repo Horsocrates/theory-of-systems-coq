@@ -128,7 +128,7 @@ Qed.
 (* ================================================================== *)
 
 (** The Higgs field h IS the breaking strength in E/R/R *)
-Theorem higgs_is_role_parameter :
+Theorem higgs_vev_sq_and_mass_sq_pos :
   (* The Higgs field = the strength of Role differentiation *)
   (* VEV = equilibrium level of Role differentiation *)
   (* Higgs mass = cost of fluctuating Role differentiation *)
@@ -143,14 +143,14 @@ Proof.
 Qed.
 
 (** At μ² = λ = 1 the value V(1/2) is below V(0) *)
-Theorem L4_selects_breaking :
+Theorem potential_at_half_lt_at_zero :
   (* A reading through L4: system minimizes energy → V(h₀) over V(0) *)
   (* The law L4 and the necessity of breaking are not in the statement *)
   higgs_potential 1 1 (1#2) < higgs_potential 1 1 0.
 Proof. apply breaking_preferred_concrete. Qed.
 
 (** The Higgs is NOT an additional field *)
-Theorem higgs_not_additional :
+Theorem higgs_mass_cauchy_restated :
   (* In E/R/R: the Higgs IS the Role-differentiation parameter *)
   (* It is not added on top of E/R/R *)
   (* It emerges from the requirement that Roles can be split *)
@@ -159,7 +159,7 @@ Theorem higgs_not_additional :
 Proof. intros. apply higgs_mass_cauchy. Qed.
 
 (** Higgs + Goldstone connection *)
-Theorem higgs_goldstone_duality :
+Theorem potential_factored_restated :
   (* Higgs boson: radial mode (fluctuation in |h|) → massive *)
   (* Goldstone bosons: angular modes (direction of h) → massless → eaten *)
   (* Both come from the same field: the Role differentiator *)
@@ -168,7 +168,7 @@ Theorem higgs_goldstone_duality :
 Proof. intros. apply potential_factored. Qed.
 
 (** Phase 24 File 3 complete *)
-Theorem higgs_mechanism_from_err :
+Theorem potential_zero_at_0_neg_at_half :
   (* Stated: V(0) = 0 and V(1/2) < 0 at μ² = λ = 1 *)
   (* The potential V is taken by definition; its minimum is not located *)
   (* Roles, symmetric Rules and L4 do not occur in the statement *)

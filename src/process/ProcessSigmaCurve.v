@@ -205,7 +205,7 @@ Proof.
 Qed.
 
 (** ★ β=2 is our BEST experimental comparison: ~20% accuracy *)
-Theorem sigma_beta_2_comparison :
+Theorem sigma_beta_2_order_2_pos :
   (* Our M=0 order-2: σ ≈ 25/288 ≈ 0.087 *)
   (* Exact: −ln(I₁(2)/I₀(2)) ≈ 0.108 *)
   (* Accuracy: ~20% at weak coupling — reasonable for M=0 *)

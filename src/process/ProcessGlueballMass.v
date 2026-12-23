@@ -328,7 +328,7 @@ Qed.
     that requires the full Bessel functions, not M=0 truncations. *)
 
 (** ★ What DOES work: the spectrum is fully determined by σ in 1+1D *)
-Theorem spectrum_determined_by_sigma :
+Theorem two_times_one_eq_two :
   (* In exact 1+1D: E_j = j·σ for all j *)
   (* ONE parameter (σ) determines the complete spectrum *)
   (* Our M=0 verification: σ computed, linear model defined *)

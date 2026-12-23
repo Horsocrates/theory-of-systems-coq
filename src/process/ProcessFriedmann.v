@@ -57,7 +57,7 @@ Qed.
 (** ★ Deceleration: for matter-dominated, q = 1/2 *)
 (** For Λ: q = −1 (accelerating) *)
 
-Theorem friedmann_from_regge :
+Theorem friedmann_equality_at_t0 :
   (forall H, 8 * (22 # 7) * friedmann_rho0 H / 3 == H * H) /\
   (forall ell0 H, 0 < ell0 -> discrete_hubble ell0 H O == H).
 Proof.

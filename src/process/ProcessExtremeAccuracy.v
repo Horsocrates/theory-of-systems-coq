@@ -95,7 +95,7 @@ Qed.
 
     Decay of the error like 1/(M!)² · (1/4)^M: not proved here *)
 
-Theorem world_record_accuracy :
+Theorem bessel_terms_small_M2_M3_M5 :
   error_bound_M5 < 1 # 100000 /\
   bessel_term 0 3 1 + bessel_term 1 3 1 < 1 # 1000 /\
   bessel_term 0 4 1 + bessel_term 1 4 1 < 1 # 100000.

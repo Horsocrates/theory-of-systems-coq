@@ -142,7 +142,7 @@ Qed.
    Inputs: D_spacetime = 4, the group SU(2), the rules κ = 1/n and r = dim/n.
 *)
 
-Theorem complete_derivation_chain :
+Theorem kappa_r_sin2_values :
   kappa_derived == 1 # 10 /\
   r_derived == 3 # 10 /\
   sin2_weinberg r_derived == 3 # 13 /\
