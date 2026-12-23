@@ -181,12 +181,12 @@ Proof.
   - apply dihedral_positive.
 Qed.
 
-(** Connection to LIGO: detected strain h ~ 10^-21 *)
+(** For comparison with LIGO (detected h ~ 10^-21); the strain is not computed here *)
 (** Our lattice: h = perturbation amplitude at given K *)
 Theorem propagating_count_two_again :
-  (* LIGO detects 2 polarizations (h+, hx) *)
-  (* Our formalism produces exactly 2 polarizations *)
-  (* Strain is Q-valued at each resolution level *)
+  (* Reading: LIGO detects 2 polarizations (h+, hx) *)
+  (* The statement itself is only n_propagating = 2, the count 10 - 4 - 4 *)
+  (* Strain is not in the statement *)
   n_propagating = 2%nat.
 Proof. reflexivity. Qed.
 

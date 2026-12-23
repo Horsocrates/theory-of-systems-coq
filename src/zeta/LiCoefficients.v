@@ -272,7 +272,7 @@ Qed.
 (** λ_1 ≈ 0.0231 > 1/50 = 0.02 *)
 Definition lambda_1_lower : Q := 1 # 50.
 
-(** λ_2 ≈ 0.0462 > 1/25 = 0.04 *)
+(** λ_2 ≈ 0.0923 > 1/25 = 0.04 (numerical value, not a theorem; 0.0462 is λ_2 / 2) *)
 Definition lambda_2_lower : Q := 1 # 25.
 
 (** Both bounds are positive *)

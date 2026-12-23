@@ -129,8 +129,8 @@ Definition n_exact_values : nat := 18%nat.
 Lemma many_exact : (10 <= n_exact_values)%nat.
 Proof. unfold n_exact_values. lia. Qed.
 
-(** Best accuracy: σ at M=2, β=1: < 0.01% *)
-(** Computed from I₁/I₀ = 217/486, σ ≈ 0.807 *)
+(** σ at M=2, β=1: −ln(217/486) ≈ 0.8063 against 0.8066 for the full series, about 0.03% off (numerical values, not theorems) *)
+(** Computed from I₁/I₀ = 217/486; there is no lemma for M=2 in this file *)
 
 (** Accuracy table theorem *)
 Theorem accuracy_summary :

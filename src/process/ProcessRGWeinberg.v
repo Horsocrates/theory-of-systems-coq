@@ -199,11 +199,11 @@ Proof.
   unfold Qlt. simpl. lia.
 Qed.
 
-(** r runs toward observed value *)
+(** The first values of r, with the observed value for comparison *)
 (** r(0) = 3/5 = 0.600 (GUT)
     r(1) = 12/25 = 0.480
     r(2) = 38976/109375 ≈ 0.356
-    Target: r = 3/10 = 0.300 *)
+    Observed: 3/10 = 0.300; r(3) ≈ 0.278 (ProcessQuotedNumbers.v: ratio_step3, ratio_step3_decimal) *)
 
 (** r(2) > 3/10 — still above target *)
 Lemma ratio_step2_above_target :

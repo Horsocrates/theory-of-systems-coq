@@ -129,10 +129,10 @@ Qed.
 (*  Part III: Glueball-to-String Ratio (~5 Qed)                       *)
 (* ================================================================== *)
 
-(** ★ In our simplified 2D model:
-    The glueball/string ratio approaches 1 as the gaps relate simply.
+(** ★ In our simplified 2D model at β=4, order 1:
+    the glueball energy is 21/64 and σ₂D is 1/4, so the ratio is 21/16
+    (ProcessQuotedNumbers.v: glueball_ratio_at_4). A limit of the ratio is not stated.
     This is HONEST: our 4×4 matrix lacks transverse gluon excitations.
-    A richer model (larger basis, higher j states) would give m_G/σ > 1.
     Literature SU(2) 2+1D: m_G/√σ ≈ 4.7. *)
 
 (** Ratio numerator and denominator at β=4, order 1 *)

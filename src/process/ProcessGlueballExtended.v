@@ -131,7 +131,7 @@ Proof. rewrite E_q_value, E_j1_value. field. Qed.
 
 (** 32/21 = 1.524 *)
 (** Literature: m(0+star)/m(0++) ~ 1.5-1.8 *)
-(** Our 1.52 is in the RIGHT BALLPARK! *)
+(** 32/21 is the ratio of first-order terms; ln 3 / ln(16/9) ≈ 1.91 (numerical value, not a theorem) lies outside that range *)
 
 Theorem glueball_extended_complete :
   0 < glueball_mass_j1 /\

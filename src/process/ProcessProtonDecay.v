@@ -4,7 +4,7 @@
 
     Elements: alpha_gut, gut_mass_ratio, proton_lifetime
     Roles:    GUT unification → proton can decay
-    Rules:    τ_p ∝ M_GUT⁴/(α_GUT²·m_p⁵), ≈ 10³⁴ years
+    Rules:    the exponent 34 (10³⁴ years) is set by definition, not computed
     Status:   complete
 
     STATUS: 14 Qed, 0 Admitted, 0 axioms
@@ -90,9 +90,9 @@ Proof. unfold proton_lifetime_exponent. lia. Qed.
 (*  Part III: Consistency (~6 Qed)                                    *)
 (* ================================================================== *)
 
-(** Consistency with experimental bound:
-    τ_p > 10³⁴ years (Super-Kamiokande)
-    Our estimate: ≈ 10³⁴ years (consistent) *)
+(** The number 34 is at least 34. The bound quoted from experiment is
+    τ_p > 10³⁴ years (Super-Kamiokande); the exponent 34 is chosen,
+    not computed, so this is not a test of an estimate *)
 
 Lemma lifetime_exponent_ge_34 :
   (34 <= proton_lifetime_exponent)%nat.

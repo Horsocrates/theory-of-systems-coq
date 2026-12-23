@@ -85,13 +85,13 @@ Proof.
   unfold Qlt; simpl; lia.
 Qed.
 
-(** ★ ACCURACY TABLE:
-    M    Error bound          Accuracy
-    0    ~0.05                ~5%
-    1    ~0.005               ~0.5%
-    2    ~0.0005              ~0.05%
-    5    < 10⁻⁶              ~0.0001%
-    7    < 10⁻¹¹             ~10⁻⁹%
+(** ★ TABLE: next terms of the two series at β=1, index M+1
+    M    Sum of the terms     Proved
+    2    ≈ 4.9·10⁻⁴           < 10⁻³ (error_M2_bound)
+    3    ≈ 7.5·10⁻⁶           < 10⁻⁵ (error_M3_bound)
+    5    ≈ 5.0·10⁻¹⁰          < 10⁻⁵ (error_M5_small)
+    Decimals of the middle column: ProcessQuotedNumbers.v (next_terms_M2_decimal and the two after it).
+    The error of the plaquette itself is not bounded here.
 
     Decay of the error like 1/(M!)² · (1/4)^M: not proved here *)
 

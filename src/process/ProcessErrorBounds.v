@@ -1,4 +1,4 @@
-(* ProcessErrorBounds.v — Machine-checked error bars *)
+(* ProcessErrorBounds.v — Crude error estimate: two values at beta = 1 *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import SeriesConvergence.

@@ -12,7 +12,7 @@ Proof. split; [|split]; [exact plaquette_b1_M1|exact plaquette_b2_M2|exact plaqu
 (** 2+1D: gap formula from Gap3D *)
 Theorem dim_2plus1 : gap_formula 1 == 3 # 4 /\ gap_formula 2 == 15 # 16.
 Proof. split; [exact gap_formula_1|exact gap_formula_2]. Qed.
-(** 2+1D glueball: E_j1/E_q = 32/21 ≈ 1.52. Lit: 1.5-1.8 → IN RANGE *)
+(** 2+1D glueball: the first-order ratio 32/21 ≈ 1.52 lies in 1.5-1.8; the full ratio ≈ 1.91 (numerical value, not a theorem) does not *)
 Definition glueball_ratio_2d : Q := 32 # 21.
 Lemma glueball_in_range : 3#2 <= glueball_ratio_2d /\ glueball_ratio_2d <= 9#5.
 Proof. unfold glueball_ratio_2d. split; unfold Qle; simpl; lia. Qed.

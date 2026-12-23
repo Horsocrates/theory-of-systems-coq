@@ -47,8 +47,8 @@ Proof.
   rewrite I1_b4_M3, I0_b4_M3. field.
 Qed.
 
-(** Exact: ⟨P⟩(β=4) = I₁(4)/I₀(4) ≈ 0.88957 *)
-(** Our M=3: 86/97 ≈ 0.8866 → error ≈ 0.3% *)
+(** Full series: ⟨P⟩(β=4) = I₁(4)/I₀(4) ≈ 0.8635 (numerical value, not a theorem) *)
+(** Our M=3: 86/97 ≈ 0.8866 → error ≈ 2.7% *)
 
 Lemma plaquette_b4_M3_pos : 0 < plaquette 4 3.
 Proof. rewrite plaquette_b4_M3. unfold Qlt; simpl; lia. Qed.
@@ -65,8 +65,8 @@ Proof.
   field.
 Qed.
 
-(** Exact: σ(β=4) ≈ 0.11698 *)
-(** Our: 11/97 ≈ 0.1134 → error ≈ 3% *)
+(** Full series: σ(β=4) = −ln(I₁(4)/I₀(4)) ≈ 0.1467 (numerical value, not a theorem) *)
+(** Our: 11/97 ≈ 0.1134 (one term of the logarithm) → error ≈ 23% *)
 
 (** Plaquette increases with β — more ordered at weaker coupling *)
 Lemma plaquette_increases_b2_b4 :
@@ -86,9 +86,9 @@ Proof.
   - exact plaquette_increases_b2_b4.
 Qed.
 
-(** ★ β=4 accuracy table:
-    M    ⟨P⟩           Exact     Error
-    3    86/97≈0.887    0.890     0.3%
+(** ★ β=4 accuracy table (the I₁/I₀ column and the error are numerical values, not theorems):
+    M    ⟨P⟩           I₁(4)/I₀(4)   Error
+    3    86/97≈0.887    0.864          2.7%
 *)
 
 Theorem beta4_results :

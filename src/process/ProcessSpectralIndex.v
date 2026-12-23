@@ -11,7 +11,7 @@ Definition spectral_index : Q := 1 - 2 * (1 # 576).
 Lemma ns_value : spectral_index == 287 # 288.
 Proof. unfold spectral_index. unfold Qeq; simpl; lia. Qed.
 
-(** Observed: 0.9649 +/- 0.0042. Our: 0.99653 -> 3.3% off *)
+(** Observed: 0.9649 +/- 0.0042. Our: 0.99653 -> 3.3% off, about 7.5 stated errors (ProcessQuotedNumbers.v: ns_deviation_percent, ns_deviation_in_errors) *)
 
 Definition tensor_to_scalar : Q := 16 * (1 # 576).
 

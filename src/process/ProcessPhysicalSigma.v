@@ -193,7 +193,7 @@ Proof.
 Qed.
 
 (** sigma(beta=2, M=2, order 1) = 8/27 ~ 0.296
-    sigma(beta=2, M=2, higher order) -> ln(27/19) ~ 0.352
+    sigma(beta=2, M=2, higher order) -> ln(27/19) ~ 0.351 (numerical value, not a theorem)
     Exact: 0.360 -> 2% accuracy at sufficient Taylor order *)
 Lemma sigma_phys_b2_M2_order1 : sigma_phys 2 2 1 == 8 # 27.
 Proof.

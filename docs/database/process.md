@@ -2,7 +2,7 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**382 files / 6183 Qed.** Score distribution: s5=0 / s4=19 / s3=166 / s2=143 / s1=41 / s0=13
+**383 files / 6207 Qed.** Score distribution: s5=0 / s4=19 / s3=166 / s2=143 / s1=41 / s0=14
 
 ---
 
@@ -18995,4 +18995,51 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 1 (exposition).** Точное условие, при котором диагональ цепи процессов есть её предел, и контрпример вне этого условия; единственность спаривания для процесса пар.
 > _Caveat:_ Математика классическая (двойная последовательность Коши и её диагональ; единственность предела с точностью до нулевого расстояния). Файл закрывает расхождение страницы 14.6 с формализацией: chain_diagonal (до 06.12.2026 — directed_colimit) был голым определением. [05.12.2026, Часть XIV, шаг 2, решение автора 80-а; все 34 утверждения замкнуты по компилятору.]
+
+---
+
+## #2285 - `src/process/ProcessQuotedNumbers.v` - score 0 (infrastructure)
+
+**Рациональные числа из комментариев process/, доказанные по определениям библиотеки**
+
+- **Topic.** третий шаг двойной итерации (ratio_process ... 3 = 913686528/3291015625, ниже 3/10); шаги пересечения в размерностях 1, 2, 3 при beta = 1, kappa = 1/10, L = 10 (K* = 0, 2, 4); mH2_corrected проходит 1883/1000 между K = 41 и K = 42; десятичные записи однопетлевого отношения и отклонений от приведённого в комментариях числа (80.369/91.188)^2; суммы двух очередных слагаемых рядов при beta = 1; отклонение spectral_index от приведённого наблюдения в процентах и в приведённых погрешностях; отношение 21/16 при beta = 4; три значения plaquette в десятичной записи; квадраты 96/68, 96/67, 96/43, 96/42 против 2 и 5.
+- **Role.** Вопрос 559 аудита (решение автора 559-А, 23.12.2026): числа, которые комментарии приводили без леммы, доказаны там, где это рациональные значения определений библиотеки; комментарии ссылаются на эти леммы по имени. Значения полных рядов, логарифмов и корней сюда не входят: в комментариях они помечены как numerical value, not a theorem.
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Lia ZArith; process.ProcessCore; process.ProcessRGFlow, process.ProcessRGWeinberg (rg_step, rg_weak, rg_hyper_mild, ratio_process, gut_u_w, gut_u_y); process.ProcessCrossingD (is_crossing_point_D); process.ProcessFermionLoop, process.ProcessHiggsMassCorrected (mH2_corrected, mH2_mZ2_observed); process.ProcessWeinbergAngle, process.ProcessWMassRatio, process.ProcessMWOneLoop (mW_sq_over_mZ_sq, mW_mZ_corrected); gauge.CharacterTransfer (bessel_term); process.ProcessSpectralIndex (spectral_index); process.ProcessStringTension, process.Process3DGlueball (glueball_energy, sigma_2d); process.ProcessPlaquette (plaquette)
+- **E/R/R.** _Elements:_ рациональные значения определений библиотеки при конкретных аргументах и дроби, выписанные в комментариях (80369/91188, 9649/10000, 42/10000). _Roles:_ каждая лемма закрепляет одно число комментария: десятичную запись, номер шага либо отношение; комментарий называет лемму по имени. _Rules:_ точный счёт в Q; десятичная запись d с единицей последнего знака u утверждается как пара неравенств d - u/2 < x < d + u/2; неравенство двух дробей решается сравнением. _P4:_ все утверждения — о конечных рациональных значениях на конкретном шаге. Пределы, суммы полных рядов, логарифмы и корни здесь не объекты: лемма о 1/4 говорит об отношении двух неподвижных точек, а не о пределе r(n); корни из 2 и из 5 заданы только неравенствами для квадратов (роль-предел, элемента нет).
+- **Classical counterpart.** Арифметика дробей: равенства и строгие неравенства между замкнутыми рациональными выражениями, решаемые вычислением. Новой математики нет; файл — ведомость чисел, которые приводят комментарии каталога process/.
+- **Tags.** process, rational, comment-numbers, infrastructure
+
+**Lemmas (20):**
+
+| name | kind | role |
+|---|---|---|
+| `q_lt/q_eq` | Ltac | строгое неравенство и равенство замкнутых рациональных выражений вычислением |
+| `ratio_step3` | Lemma | r(3) = 913686528/3291015625 |
+| `ratio_step3_below_target` | Lemma | r(3) < 3/10 |
+| `ratio_step3_decimal` | Lemma | 0.2775 < r(3) < 0.2785 |
+| `fixed_point_ratio` | Lemma | rg_hyper_mild 1 = 1, rg_weak 4 = 4, их отношение 1/4 |
+| `crossing_point_D1/crossing_point_D2/crossing_point_D3` | Lemma | is_crossing_point_D 1 (1/10) 10 D K при (D, K) = (1, 0), (2, 2), (3, 4) |
+| `mH2_corrected_passes_observed` | Lemma | mH2_corrected 41 < 1883/1000 < mH2_corrected 42 |
+| `mW_mZ_quoted_sq` | Definition | (80369/91188)^2 — квадрат отношения двух масс, приведённых в комментариях; входное число из измерения |
+| `quoted_sq_decimal` | Lemma | 0.776785 < mW_mZ_quoted_sq < 0.776795 |
+| `corrected_decimal` | Lemma | 0.775995 < mW_mZ_corrected < 0.776005 |
+| `tree_gap_decimal` | Lemma | разность с 10/13 лежит между 0.007555 и 0.007565 |
+| `tree_error_decimal` | Lemma | относительное отклонение значения 10/13: между 0.965 % и 0.975 % |
+| `one_loop_error_decimal` | Lemma | относительное отклонение однопетлевого значения: между 0.095 % и 0.105 % |
+| `approx_squares_error_decimal` | Lemma | 6084/7921 против 10/13: между 0.145 % и 0.155 % |
+| `next_terms_M2_decimal/next_terms_M3_decimal/next_terms_M5_decimal` | Lemma | суммы двух слагаемых с номерами 3, 4, 6 при beta = 1 округляются до 4.9e-4, 7.5e-6, 5.0e-10 |
+| `ns_deviation_percent` | Lemma | отклонение spectral_index от 0.9649: между 3.25 % и 3.35 % |
+| `ns_deviation_in_errors` | Lemma | то же отклонение в единицах 0.0042: между 7.45 и 7.55 |
+| `glueball_ratio_at_4` | Lemma | glueball_energy 4 1 = 21/64, sigma_2d 4 1 = 1/4, отношение 21/16 |
+| `plaquette_b05_M2_decimal/plaquette_b1_M3_decimal/plaquette_b5_M3_decimal` | Lemma | plaquette (1/2) 2, plaquette 1 3, plaquette 5 3 округляются до 0.24250, 0.44639, 0.9534 |
+| `simplex_factor_squares` | Lemma | (96/68)^2 < 2 < (96/67)^2 и (96/43)^2 < 5 < (96/42)^2 |
+
+**Key lemmas (deep):**
+
+- **`ratio_step3_below_target`** - На третьем шаге правило уже ниже 3/10: наблюдаемое значение последовательностью не выделено, она его проходит. Раньше комментарии говорили, что r приходит к 3/10. _(rational, running)_
+- **`mH2_corrected_passes_observed`** - Значение 1883/1000 пройдено между K = 41 и K = 42; прежний комментарий называл K около 500. _(rational, comment-number)_
+
+**Uniqueness - score 0 (infrastructure).** Ведомость: 24 утверждения о рациональных числах, которые приводят комментарии каталога process/.
+> _Caveat:_ Новой математики нет: равенства и неравенства дробей, решаемые вычислением. Ценность — комментарии с числами ссылаются на проверенные компилятором леммы. [23.12.2026, вопрос 559-А; все 24 утверждения замкнуты по компилятору, без аксиом.]
 

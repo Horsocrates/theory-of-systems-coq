@@ -12,7 +12,7 @@
 
     σ = −ln(t₁/t₀) = −ln(1 − gap/t₀) where gap = t₀ − t₁.
     At β=1, M=0: gap/t₀ = (289/384)/(7/8) = 289/336.
-    M=0 overestimates; exact value −ln(I₁/I₀) ≈ 0.764.
+    Numerical values, not theorems: −ln(t₁/t₀) ≈ 1.967 at M=0, ≈ 2.140 for the full series.
 
     STATUS: 46 Qed, 0 Admitted (0 own axioms; ln_process_cauchy, sigma_cauchy, w8_string_tension use classic)
     Author: Horsocrates | Date: March 2026
