@@ -15,9 +15,9 @@ Lemma planck_at_tenth : planck_length_sq (1#10) == 1 # 10.
 Proof. reflexivity. Qed.
 Lemma newton_at_tenth : newton_G (1#10) 1 == 1 # 10.
 Proof. unfold newton_G. ring. Qed.
-(** HONEST: κ is 1 free parameter. SM has g₁,g₂,g₃ = 3 free coupling constants *)
-(** ToS: 1 free (κ) + 1 free (α_EM) + P3 ratios = ~3-4 total *)
-(** SM: 19 free parameters. Reduction: 5-7× *)
+(** Here κ is counted as free; ProcessGaugeGravityUnification.v counts it as computed *)
+(** ToS count, set by definition: 4 (κ, α_EM and P3 ratios) *)
+(** SM count, set by definition: 19; the integer part of 19/4 is 4 *)
 Definition tos_free_params : nat := 4.
 Definition sm_free_params : nat := 19.
 Lemma param_reduction : (Nat.div sm_free_params tos_free_params = 4)%nat.

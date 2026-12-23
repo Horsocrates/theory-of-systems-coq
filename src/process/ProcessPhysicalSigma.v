@@ -7,8 +7,8 @@
     Status:   complete
 
     The character-based sigma uses transfer_eigenvalue = I_{2j} - I_{2j+2},
-    which includes a (2j+1) degeneracy factor. Physical string tension
-    is sigma = -ln(I_1(beta)/I_0(beta)), using direct Bessel ratios.
+    which includes a (2j+1) degeneracy factor. sigma_phys is a partial sum of
+    the series for -ln(I_1(beta)/I_0(beta)); no gauge group is specified.
 
     Key results:
     - beta=1 M=1: ratio = 9/20, sigma at order 1 = 11/20 = 0.550

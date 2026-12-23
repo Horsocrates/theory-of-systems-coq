@@ -4,7 +4,7 @@
 
     Elements: full_correlation, effective mass, sigma connection
     Roles:    standard lattice mass extraction formalized over Q
-    Rules:    C(t) = (t1/t0)^t -> exp(-sigma*t), m_eff -> sigma
+    Rules:    C(t) = (t1/t0)^t; m_eff -> sigma is not proved here
     Status:   complete
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
@@ -30,7 +30,7 @@ From ToS Require Import process.ProcessPhysicalSigma.
 
 (** Physical correlation: C(t) at separation t, J=1 *)
 Definition phys_correlation (beta : Q) (M t : nat) : Q :=
-  full_correlation 1 t 0%nat beta M.
+  full_correlation 1 t 1%nat beta M.
 
 (** C(0) = 1 at any beta, M *)
 Theorem corr_normalized :
@@ -42,7 +42,7 @@ Qed.
 (** Correlation is nonneg (under eigenvalue conditions) *)
 Theorem corr_nonneg :
   forall beta M t,
-  0 <= dm_entry (transfer_mat 1 beta M) 0%nat ->
+  0 <= dm_entry (transfer_mat 1 beta M) 1%nat ->
   0 < dm_entry (transfer_mat 1 beta M) 0%nat ->
   0 <= phys_correlation beta M t.
 Proof.
@@ -53,8 +53,8 @@ Qed.
 (** Correlation is <= 1 (under eigenvalue conditions) *)
 Theorem corr_bounded :
   forall beta M t,
-  0 <= dm_entry (transfer_mat 1 beta M) 0%nat ->
-  dm_entry (transfer_mat 1 beta M) 0%nat <=
+  0 <= dm_entry (transfer_mat 1 beta M) 1%nat ->
+  dm_entry (transfer_mat 1 beta M) 1%nat <=
     dm_entry (transfer_mat 1 beta M) 0%nat ->
   0 < dm_entry (transfer_mat 1 beta M) 0%nat ->
   phys_correlation beta M t <= 1.
@@ -67,12 +67,12 @@ Qed.
 (*  Part II: Correlation as Ratio of Powers                           *)
 (* ================================================================== *)
 
-(** C(t) = t_j^t / t_0^t (eigenvalue ratio power) *)
+(** C(t) = t_1^t / t_0^t (eigenvalue ratio power) *)
 Theorem corr_is_ratio :
   forall beta M t,
   0 < dm_entry (transfer_mat 1 beta M) 0%nat ->
   phys_correlation beta M t ==
-    Qpow (dm_entry (transfer_mat 1 beta M) 0%nat) t /
+    Qpow (dm_entry (transfer_mat 1 beta M) 1%nat) t /
     Qpow (dm_entry (transfer_mat 1 beta M) 0%nat) t.
 Proof.
   intros. unfold phys_correlation.

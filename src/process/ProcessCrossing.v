@@ -10,11 +10,11 @@
 
     On a lattice of K vertices spanning length L: ℓ = L/K.
     Gauge gap ≈ 289/384 (roughly constant in K).
-    Gravity gap = κ(L/K)² = κL²/K² (decreasing in K).
+    Gravity gap = κ(L/K)² = κL²/K²; its decrease in K is not stated.
 
-    Crossing at K*: κL²/K*² = 289/384 → K* = L√(384κ/289).
-    For K < K*: gravity dominates (large-scale physics).
-    For K > K*: gauge dominates (small-scale physics).
+    Reading: κL²/K*² = 289/384 gives K* = L√(384κ/289).
+    Where gravity_gap ≥ gauge_gap: gauge_dominated (the smaller gap is gauge).
+    Where gravity_gap < gauge_gap: gravity_dominated (the smaller gap is gravity).
     K* = the "Planck scale" of this lattice system.
 
     STATUS: 17 Qed, 0 Admitted, 0 axioms
@@ -108,8 +108,8 @@ Proof. exact gauge_gap_at_K_beta1. Qed.
 Definition crossing_process (beta kappa L : Q) : RealProcess :=
   fun K => gravity_gap_at_K kappa L K - gauge_gap_at_K beta K.
 
-(** Crossing process nonneg means gravity dominates *)
-Lemma crossing_nonneg_gravity : forall beta kappa L K,
+(** Crossing process nonneg: gravity_gap ≥ gauge_gap, i.e. gauge_dominated *)
+Lemma crossing_nonneg_gauge_dominated : forall beta kappa L K,
   0 <= crossing_process beta kappa L K ->
   gauge_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
 Proof.
@@ -117,8 +117,8 @@ Proof.
     gauge_dominated in *. lra.
 Qed.
 
-(** Crossing process negative means gauge dominates *)
-Lemma crossing_neg_gauge : forall beta kappa L K,
+(** Crossing process negative: gravity_gap < gauge_gap, i.e. gravity_dominated *)
+Lemma crossing_neg_gravity_dominated : forall beta kappa L K,
   crossing_process beta kappa L K < 0 ->
   gravity_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
 Proof.
@@ -174,9 +174,9 @@ Proof. exact crossing_exists_simplified. Qed.
 (*  Part III: Physical Interpretation  (~5 Qed)                       *)
 (* ================================================================== *)
 
-(** K < K*: gravity dominates → large-scale physics.
-    K > K*: gauge dominates → particle physics.
-    K = K*: the "Planck scale" — both comparable. *)
+(** Sign ≥ 0 at K: gravity_gap ≥ gauge_gap, the side gauge_dominated.
+    Sign < 0 at K: gravity_gap < gauge_gap, the side gravity_dominated.
+    K = K*: the "Planck scale" — the sign changes between K* and the next K. *)
 
 Definition is_planck_scale (beta kappa L : Q) (K : nat) : Prop :=
   is_crossing_point beta kappa L K.
@@ -190,17 +190,17 @@ Proof.
   unfold crossing_process, gauge_gap_at_K, gravity_gap_at_K in *. lra.
 Qed.
 
-(** Below crossing: gravity dominates *)
-Lemma below_crossing_gravity : forall beta kappa L K,
+(** Where the crossing process is nonneg: gauge_dominated *)
+Lemma below_crossing_gauge_dominated : forall beta kappa L K,
   0 <= crossing_process beta kappa L K ->
   gauge_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
-Proof. intros. apply crossing_nonneg_gravity. auto. Qed.
+Proof. intros. apply crossing_nonneg_gauge_dominated. auto. Qed.
 
-(** Above crossing: gauge dominates *)
-Lemma above_crossing_gauge : forall beta kappa L K,
+(** Where the crossing process is negative: gravity_dominated *)
+Lemma above_crossing_gravity_dominated : forall beta kappa L K,
   crossing_process beta kappa L K < 0 ->
   gravity_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
-Proof. intros. apply crossing_neg_gauge. auto. Qed.
+Proof. intros. apply crossing_neg_gravity_dominated. auto. Qed.
 
 (** ★ Same structure as eigenvalue crossing, same method.
     Process transitions are universal in ToS. *)

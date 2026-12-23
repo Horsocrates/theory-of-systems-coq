@@ -52,8 +52,8 @@ Proof. rewrite kappa_planck. unfold gut_coupling. field. Qed.
 (*  Part III: Free Parameter Count                                      *)
 (* ================================================================== *)
 
-(** BEFORE: κ, r, α_EM, Λ = 4 free params *)
-(** AFTER: κ=DERIVED, r=DERIVED, Λ=0 → only α_EM free *)
+(** Count set by definition, before: 4 (κ, r, α_EM, Λ) *)
+(** after: 1 (α_EM). ProcessKappaAnalysis.v counts otherwise: there κ is free *)
 Definition free_params_before : nat := 4%nat.
 Definition free_params_after : nat := 1%nat.
 Definition sm_params : nat := 19%nat.

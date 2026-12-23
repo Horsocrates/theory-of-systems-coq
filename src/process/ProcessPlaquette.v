@@ -1,6 +1,6 @@
 (* ProcessPlaquette.v *)
 (* Phase V1: Plaquette expectation value — THE most basic lattice observable *)
-(* ⟨P⟩(β) = I₁(β)/I₀(β) in 1+1D SU(2) *)
+(* plaquette β M = partial sum of I₁ / partial sum of I₀; no gauge group here *)
 
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
@@ -12,7 +12,7 @@ From ToS Require Import process.ProcessStringTension.
 Open Scope Q_scope.
 
 (** ★ The plaquette expectation value *)
-(** ⟨P⟩(β) = I₁(β)/I₀(β) in 1+1D SU(2) *)
+(** plaquette β M: the partial sums of I₁(β) and I₀(β) at M, their ratio *)
 (** This is THE most basic lattice gauge observable *)
 (** Every lattice paper reports it. We just need to LABEL it. *)
 
