@@ -39,7 +39,7 @@ Theorem thermodynamics_complete :
   plaquette_b1_M3 == 10417 # 23336 /\
   gap_b1 == 289 # 384 /\
   (* Thermodynamic consistency *)
-  S_b1 == 1 * energy_b1 + log2_approx Z_b1.
+  S_b1 == 1 * energy_b1 + ln_pade11 Z_b1.
 Proof.
   split; [|split; [|split; [|split]]].
   - exact Z_b1_positive.

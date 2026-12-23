@@ -7,7 +7,7 @@
       Опоры. 0-аксиомный слой существует и здесь СВЯЗЫВАЕТСЯ, не передоказывается:
         - диадическое/трит — src/stdlib/DyadicBits.v (импортируется): dyadic_exact, log2_3_irrational;
         - абстрактная энтропия/MI/KL — src/stdlib/InformationTheory.v (проза);
-        - конкретная энтропия и log2_approx, uniform>delta — src/stdlib/DiscreteEntropy.v (проза);
+        - конкретная энтропия и ln_pade11, uniform>delta — src/stdlib/DiscreteEntropy.v (проза);
         - бинарная энтропия и T-мажоризация — src/stdlib/foundations/MajorizationSchur.v (проза).
       Бинарная S2 здесь РЕПЛИЦИРОВАНА локально (малое определение, тождественно MajorizationSchur),
       чтобы не тянуть process/-цепь (ProcessOptimalTransport/DoublyStochastic) через stale-.vo.

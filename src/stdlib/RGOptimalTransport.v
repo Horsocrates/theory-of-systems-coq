@@ -84,7 +84,7 @@ Definition entropy_uniform_3pt : Q :=
   discrete_entropy (uniform 2).
 
 Lemma entropy_2pt_value : entropy_uniform_2pt == 2#3.
-Proof. unfold entropy_uniform_2pt, discrete_entropy, entropy_term, log2_approx. vm_compute. reflexivity. Qed.
+Proof. unfold entropy_uniform_2pt, discrete_entropy, entropy_term, ln_pade11. vm_compute. reflexivity. Qed.
 
 Lemma entropy_3pt_value : entropy_uniform_3pt == 1.
 Proof. unfold entropy_uniform_3pt. exact entropy_uniform_2. Qed.

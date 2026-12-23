@@ -35,7 +35,7 @@ Definition heat_step_3 (rho : list Q) : list Q :=
 Lemma heat_step_delta_entropy :
   discrete_entropy (heat_step_3 [1; 0; 0]) == 1.
 Proof.
-  unfold heat_step_3, list_sum, discrete_entropy, entropy_term, log2_approx.
+  unfold heat_step_3, list_sum, discrete_entropy, entropy_term, ln_pade11.
   vm_compute. reflexivity.
 Qed.
 
@@ -43,7 +43,7 @@ Qed.
 Lemma heat_step_half_entropy :
   discrete_entropy (heat_step_3 [1#2; 1#2; 0]) == 1.
 Proof.
-  unfold heat_step_3, list_sum, discrete_entropy, entropy_term, log2_approx.
+  unfold heat_step_3, list_sum, discrete_entropy, entropy_term, ln_pade11.
   vm_compute. reflexivity.
 Qed.
 
@@ -99,7 +99,7 @@ Qed.
 Lemma heat_equilibrium_entropy :
   discrete_entropy (heat_step_3 (heat_step_3 [1; 0; 0])) == 1.
 Proof.
-  unfold heat_step_3, list_sum, discrete_entropy, entropy_term, log2_approx.
+  unfold heat_step_3, list_sum, discrete_entropy, entropy_term, ln_pade11.
   vm_compute. reflexivity.
 Qed.
 

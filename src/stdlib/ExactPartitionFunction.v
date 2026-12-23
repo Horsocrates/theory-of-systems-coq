@@ -1,7 +1,7 @@
 (** * ExactPartitionFunction.v — Two typed-in values of Z; free energy and entropy at beta = 1
     Elements: Z_b1, Z_b2, free_energy_at, entropy_thermo_at
-    Roles:    partition function, free energy, entropy -- rational, log2_approx for ln
-    Rules:    S = beta*E + log2_approx(Z) by definition
+    Roles:    partition function, free energy, entropy -- rational, ln_pade11 for ln
+    Rules:    S = beta*E + ln_pade11(Z) by definition
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -56,14 +56,14 @@ Proof. unfold Z_b2. lra. Qed.
 
 (** Free energy: F = -ln(Z)/beta, using Pade ln approximation *)
 Definition free_energy_at (Z beta : Q) : Q :=
-  - log2_approx Z / beta.
+  - ln_pade11 Z / beta.
 
 (** Energy = plaquette expectation (concrete value from ProcessPlaquetteExtended) *)
 Definition energy_b1 : Q := 10417 # 23336.
 
 (** Entropy: S = beta*E + ln(Z) *)
 Definition entropy_thermo_at (Z beta E : Q) : Q :=
-  beta * E + log2_approx Z.
+  beta * E + ln_pade11 Z.
 
 (** Concrete thermodynamic values at beta=1 *)
 Definition F_b1 : Q := free_energy_at Z_b1 1.
@@ -71,16 +71,16 @@ Definition S_b1 : Q := entropy_thermo_at Z_b1 1 energy_b1.
 
 (** Thermodynamic consistency: S = beta*E + ln(Z) by definition *)
 Theorem thermo_consistency :
-  S_b1 == 1 * energy_b1 + log2_approx Z_b1.
+  S_b1 == 1 * energy_b1 + ln_pade11 Z_b1.
 Proof. unfold S_b1, entropy_thermo_at. reflexivity. Qed.
 
-Lemma F_b1_value : free_energy_at Z_b1 1 == - log2_approx Z_b1.
-Proof. unfold free_energy_at, Z_b1, log2_approx. vm_compute. reflexivity. Qed.
+Lemma F_b1_value : free_energy_at Z_b1 1 == - ln_pade11 Z_b1.
+Proof. unfold free_energy_at, Z_b1, ln_pade11. vm_compute. reflexivity. Qed.
 
 (** ln(Z_b1) > 0 because Z_b1 > 1 *)
-Lemma ln_Z_b1_positive : 0 < log2_approx Z_b1.
+Lemma ln_Z_b1_positive : 0 < ln_pade11 Z_b1.
 Proof.
-  apply log2_approx_positive. exact Z_b1_gt1.
+  apply ln_pade11_positive. exact Z_b1_gt1.
 Qed.
 
 (** Entropy positive at beta=1 *)
@@ -88,6 +88,6 @@ Lemma S_b1_positive : 0 < S_b1.
 Proof.
   unfold S_b1, entropy_thermo_at.
   assert (H1 : 0 < energy_b1) by (unfold energy_b1; lra).
-  assert (H2 : 0 < log2_approx Z_b1) by exact ln_Z_b1_positive.
+  assert (H2 : 0 < ln_pade11 Z_b1) by exact ln_Z_b1_positive.
   lra.
 Qed.

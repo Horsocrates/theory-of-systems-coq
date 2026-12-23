@@ -770,7 +770,7 @@ Auto-generated: 2026-03-28
 | DensityMatrix.v | 10 |  |
 | DeutschAlgorithm.v | 8 | 4x4 matrices (H tensor H, CNOT, oracle), balanced/constant |
 | DiscreteCircle.v | 18 |  |
-| DiscreteEntropy.v | 9 | log2_approx, entropy_term, discrete_entropy |
+| DiscreteEntropy.v | 9 | ln_pade11, entropy_term, discrete_entropy |
 | DiscreteGradientFlow.v | 10 | heat_step_3, heat_plan, heat_process |
 | DiscreteMathExamples.v | 12 | cross-module computation examples |
 | DistinctionAsBoundary.v | 13 | boundary_dim, info_per_distinction, boundary_area, entropy_f |

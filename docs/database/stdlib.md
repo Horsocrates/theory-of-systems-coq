@@ -4753,20 +4753,20 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Role.** Foundation for DiscreteGradientFlow.v (#1183), which imports discrete_entropy/entropy_term and its delta/uniform lemmas. Imports stdlib.ProcessOptimalTransport for the delta/uniform distribution constructors.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia ZArith List Lqa; ToS: stdlib.ProcessOptimalTransport
-- **E/R/R.** _Elements:_ конечные распределения над Q (list Q); log2_approx; entropy_term; число K (разрешение). _Roles:_ discrete_entropy = роль 'мера неопределённости'; delta (точечная масса) против uniform — роли мин/макс энтропии; entropy_at_K = энтропия системы на уровне детализации K. _Rules:_ log2_approx 1 = 0, знак log по сторонам от 1; entropy_term p = -p*log2_approx p (0 при p<=0); H(delta)=0, H(uniform 2)=1, H(uniform)>H(delta). _P4:_ Element-сторона: конкретные распределения дают точные Q-значения через vm_compute (P4). КЛЮЧЕВОЕ: log2 заменён рациональным Pade-суррогатом, точным лишь в x=1 — значение 'H(uniform на 3 точках)=1' есть артефакт суррогата (истинная Шеннон-энтропия = log2 3 ~ 1.585, иррациональна = role-limit). Файл считает суррогат, а не Шеннона; настоящий log2 над Q недостижим (role-limit), это не отмечено в самом коде.
-- **Classical counterpart.** Shannon entropy H(mu)=-sum mu_i log2(mu_i), its minimum at point masses (H(delta)=0) and maximum at the uniform distribution (Gibbs' inequality). Here log2 is REPLACED by the first-order Pade surrogate log2_approx(x)=2(x-1)/(x+1); consequently 'H(uniform on 3 pts)=1' is an ARTIFACT of the surrogate, NOT the true Shannon value log2(3)~1.585. Only the qualitative facts (delta=0, uniform>delta, sign/monotonicity of log) survive.
+- **E/R/R.** _Elements:_ конечные распределения над Q (list Q); ln_pade11; entropy_term; число K (разрешение). _Roles:_ discrete_entropy = роль 'мера неопределённости'; delta (точечная масса) против uniform — роли мин/макс энтропии; entropy_at_K = энтропия системы на уровне детализации K. _Rules:_ ln_pade11 1 = 0, знак log по сторонам от 1; entropy_term p = -p*ln_pade11 p (0 при p<=0); H(delta)=0, H(uniform 2)=1, H(uniform)>H(delta). _P4:_ Element-сторона: конкретные распределения дают точные Q-значения через vm_compute (P4). КЛЮЧЕВОЕ: log2 заменён рациональным Pade-суррогатом, точным лишь в x=1 — значение 'H(uniform на 3 точках)=1' есть артефакт суррогата (истинная Шеннон-энтропия = log2 3 ~ 1.585, иррациональна = role-limit). Файл считает суррогат, а не Шеннона; настоящий log2 над Q недостижим (role-limit), это не отмечено в самом коде.
+- **Classical counterpart.** Shannon entropy H(mu)=-sum mu_i log2(mu_i), its minimum at point masses (H(delta)=0) and maximum at the uniform distribution (Gibbs' inequality). Here log2 is REPLACED by the first-order Pade surrogate ln_pade11(x)=2(x-1)/(x+1); consequently 'H(uniform on 3 pts)=1' is an ARTIFACT of the surrogate, NOT the true Shannon value log2(3)~1.585. Only the qualitative facts (delta=0, uniform>delta, sign/monotonicity of log) survive.
 - **Tags.** entropy, shannon, pade-surrogate, rational-Q, process, over-branding, role-limit
-- **Notes.** STATUS header says '12 Qed'; ACTUAL Qed=9 (header drift). 4 Definitions + 8 Lemma + 1 Theorem named; 9 carry Qed (the rest are Definition bodies). log2_approx is an explicit surrogate, not real log2.
+- **Notes.** STATUS header says '12 Qed'; ACTUAL Qed=9 (header drift). 4 Definitions + 8 Lemma + 1 Theorem named; 9 carry Qed (the rest are Definition bodies). ln_pade11 is an explicit surrogate, not real log2.
 
 **Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
-| `log2_approx` | Definition | рациональный суррогат log2: 2(x-1)/(x+1), Pade-приближение 1-го порядка, точен в x=1 |
-| `log2_approx_at_1` | Lemma | log2_approx 1 = 0 (точная точка приближения) |
-| `log2_approx_positive` | Lemma | x>1 => log2_approx x > 0 (правильный знак) |
-| `log2_approx_negative` | Lemma | 0<x<1 => log2_approx x < 0 (правильный знак) |
-| `entropy_term` | Definition | -p*log2_approx p, обнулён при p<=0 (слагаемое энтропии) |
+| `ln_pade11` | Definition | рациональный суррогат log2: 2(x-1)/(x+1), Pade-приближение 1-го порядка, точен в x=1 |
+| `ln_pade11_at_1` | Lemma | ln_pade11 1 = 0 (точная точка приближения) |
+| `ln_pade11_positive` | Lemma | x>1 => ln_pade11 x > 0 (правильный знак) |
+| `ln_pade11_negative` | Lemma | 0<x<1 => ln_pade11 x < 0 (правильный знак) |
+| `entropy_term` | Definition | -p*ln_pade11 p, обнулён при p<=0 (слагаемое энтропии) |
 | `discrete_entropy` | Definition | fold_left суммирование entropy_term по списку (энтропия распределения) |
 | `entropy_delta_2_0` | Lemma | H(delta 2 0)=0 (точечная масса, vm_compute) |
 | `entropy_delta_2_1` | Lemma | H(delta 2 1)=0 |
@@ -5769,11 +5769,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Partition function Z(beta) over Q from a 2-term truncation; F, S, and a by-definition thermo identity**
 
 - **Topic.** Defines the partition function Z(beta) at beta=1,2 (M=0 SU(2)-character truncation, 159/128 and 11/6), free energy via a Pade log2 approximation, entropy S = beta*E + ln Z, and proves positivity plus the (definitional) thermodynamic consistency identity.
-- **Role.** Stdlib thermo module bridging the gauge transfer-matrix to thermodynamics. Imports stdlib.DiscreteEntropy (log2_approx and its positivity lemmas); Z-values replicated from gauge.ExactMassGap to avoid stale .vo. Leaf; self-flags PartitionHigherM.v as the accurate successor.
+- **Role.** Stdlib thermo module bridging the gauge transfer-matrix to thermodynamics. Imports stdlib.DiscreteEntropy (ln_pade11 and its positivity lemmas); Z-values replicated from gauge.ExactMassGap to avoid stale .vo. Leaf; self-flags PartitionHigherM.v as the accurate successor.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia ZArith Lqa; ToS: stdlib.DiscreteEntropy
-- **E/R/R.** _Elements:_ точные рациональные значения Z_b1=159/128, Z_b2=11/6 (M=0-усечение); энергия energy_b1=10417/23336; локальная щель gap_b1_local=289/384. _Roles:_ Z играет роль статсуммы; F=−ln(Z)/β — роль свободной энергии; S=βE+ln Z — роль энтропии; β — обратная температура-роль. _Rules:_ термодинамическая согласованность S=βE+ln(Z) (по определению S); ln заменён Паде-приближением log2_approx; Z>1 ⟹ ln Z>0 ⟹ S>0; всё точно над ℚ. _P4:_ Z как 2-членное усечение = Element-сторона (конечная, точная над ℚ, vm_compute); ИСТИННАЯ статсумма (бесконечный ряд по характерам, требующая функций Бесселя) = role-limit — недостижима конечным усечением, отсюда честно признанная ~58% ошибка при M=0.
-- **Classical counterpart.** Statistical mechanics: partition function Z(beta) = sum exp(-beta E), free energy F = -ln(Z)/beta, entropy S = beta*E + ln Z (the standard thermodynamic identity F = E - TS rearranged). Classical. NEW: nothing physical — Z is a 2-term M=0 transfer-matrix TRUNCATION (the file's own comment flags it as ~58% off the true Z(1) approx 2.96), ln is replaced by a Pade log2_approx, and 'consistency' holds by DEFINITION (S is literally defined as beta*E + ln Z).
+- **E/R/R.** _Elements:_ точные рациональные значения Z_b1=159/128, Z_b2=11/6 (M=0-усечение); энергия energy_b1=10417/23336; локальная щель gap_b1_local=289/384. _Roles:_ Z играет роль статсуммы; F=−ln(Z)/β — роль свободной энергии; S=βE+ln Z — роль энтропии; β — обратная температура-роль. _Rules:_ термодинамическая согласованность S=βE+ln(Z) (по определению S); ln заменён Паде-приближением ln_pade11; Z>1 ⟹ ln Z>0 ⟹ S>0; всё точно над ℚ. _P4:_ Z как 2-членное усечение = Element-сторона (конечная, точная над ℚ, vm_compute); ИСТИННАЯ статсумма (бесконечный ряд по характерам, требующая функций Бесселя) = role-limit — недостижима конечным усечением, отсюда честно признанная ~58% ошибка при M=0.
+- **Classical counterpart.** Statistical mechanics: partition function Z(beta) = sum exp(-beta E), free energy F = -ln(Z)/beta, entropy S = beta*E + ln Z (the standard thermodynamic identity F = E - TS rearranged). Classical. NEW: nothing physical — Z is a 2-term M=0 transfer-matrix TRUNCATION (the file's own comment flags it as ~58% off the true Z(1) approx 2.96), ln is replaced by a Pade ln_pade11, and 'consistency' holds by DEFINITION (S is literally defined as beta*E + ln Z).
 - **Tags.** thermodynamics, partition-function, free-energy, entropy, gauge, transfer-matrix, truncation, methods, overbranding-risk, P4
 - **Notes.** Header STATUS says 10 Qed; actual Qed count is 8 (drift). 0 axioms. File itself warns Z is a coarse M=0 truncation (~58% off) and points to PartitionHigherM.v for accuracy; thermo_consistency is true by definition (reflexivity).
 
@@ -5788,20 +5788,20 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `Z_b2_positive` | Lemma | 0 < Z_b2 |
 | `Z_b1_gt1` | Lemma | 1 < Z_b1 |
 | `Z_b2_gt1` | Lemma | 1 < Z_b2 |
-| `free_energy_at` | Definition | свободная энергия F=−log2_approx(Z)/β (Паде-ln) |
+| `free_energy_at` | Definition | свободная энергия F=−ln_pade11(Z)/β (Паде-ln) |
 | `energy_b1` | Definition | энергия = ожидание плакетки: 10417/23336 |
-| `entropy_thermo_at` | Definition | энтропия S=βE+log2_approx(Z) |
+| `entropy_thermo_at` | Definition | энтропия S=βE+ln_pade11(Z) |
 | `F_b1` | Definition | свободная энергия при β=1 |
 | `S_b1` | Definition | энтропия при β=1 |
 | `thermo_consistency` | Theorem | ★ S_b1 == 1·E + ln(Z_b1) — согласованность ПО ОПРЕДЕЛЕНИЮ (reflexivity) |
-| `F_b1_value` | Lemma | F_b1 == −log2_approx(Z_b1) (β=1) |
-| `ln_Z_b1_positive` | Lemma | 0 < log2_approx(Z_b1) (т.к. Z_b1>1) |
+| `F_b1_value` | Lemma | F_b1 == −ln_pade11(Z_b1) (β=1) |
+| `ln_Z_b1_positive` | Lemma | 0 < ln_pade11(Z_b1) (т.к. Z_b1>1) |
 | `S_b1_positive` | Lemma | 0 < S_b1 (β·E>0 и ln Z>0) |
 
 **Key lemmas (deep):**
 
-- **`thermo_consistency`** - Заявлен как «термодинамическая согласованность S=βE+ln Z», но доказывается reflexivity — потому что S_b1 БУКВАЛЬНО ОПРЕДЕЛЕНА как βE+log2_approx(Z). Это тавтология (раскрытие определения), а НЕ вывод термодинамического тождества F=E−TS из статистики; никакой связи между Z, E и S как независимыми величинами не устанавливается. Честный статус: проверка типов определения, не физический результат. _(thermo, by-definition, tautology, overbranding)_
-- **`S_b1_positive`** - Содержательнейшая лемма файла: энтропия положительна при β=1, т.к. βE>0 и ln Z>0 (последнее из Z>1 через log2_approx_positive). Корректно, но опирается на грубое M=0-усечение Z (сам файл предупреждает: ~58% ошибки, ln заменён Паде-приближением). Element-сторона (точная Q-арифметика), но НЕ предсказание физической энтропии калибровочной системы. _(entropy-positive, truncation, pade, element)_
+- **`thermo_consistency`** - Заявлен как «термодинамическая согласованность S=βE+ln Z», но доказывается reflexivity — потому что S_b1 БУКВАЛЬНО ОПРЕДЕЛЕНА как βE+ln_pade11(Z). Это тавтология (раскрытие определения), а НЕ вывод термодинамического тождества F=E−TS из статистики; никакой связи между Z, E и S как независимыми величинами не устанавливается. Честный статус: проверка типов определения, не физический результат. _(thermo, by-definition, tautology, overbranding)_
+- **`S_b1_positive`** - Содержательнейшая лемма файла: энтропия положительна при β=1, т.к. βE>0 и ln Z>0 (последнее из Z>1 через ln_pade11_positive). Корректно, но опирается на грубое M=0-усечение Z (сам файл предупреждает: ~58% ошибки, ln заменён Паде-приближением). Element-сторона (точная Q-арифметика), но НЕ предсказание физической энтропии калибровочной системы. _(entropy-positive, truncation, pade, element)_
 
 **Uniqueness - score 2 (methods).** Точная рациональная статсумма Z(β) из трансфер-матрицы (M=0) с производными свободной энергией и энтропией, машинно-проверенной положительностью и Паде-приближением логарифма над ℚ.
 > _Caveat:_ Полностью классическая статистическая механика (Z, F=−ln Z/β, S=βE+ln Z). Z — 2-членное усечение, по признанию самого файла ~58% от истинного Z(1)≈2.96; ln — Паде-приближение; «согласованность» S=βE+ln Z доказана reflexivity (S так ОПРЕДЕЛЕНА) — тавтология, не вывод тождества. РИСК ОВЕРБРЕНДИНГА: «exact partition function» завышает то, что является грубой игрушечной аппроксимацией. Заголовок: 10 Qed, фактически 8.
@@ -14508,7 +14508,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `H2_all_negative` | Lemma | все 9 табличных энергий < 0 |
 | `E_H2_six_rows_lt_minus_one` | Lemma | E < -1 на R=10..20 (ниже предела диссоциации) |
 | `E_H2_14_value` | Lemma | E(14) == -1094/1000 (значение в минимуме) |
-| `H2_deeper_than_H2plus` | Lemma | E(14) < -1/2 (глубже, чем был бы H2+) |
+| `E_H2_14_lt_minus_half` | Lemma | E(14) < -1/2 (глубже, чем был бы H2+) |
 | `H2_descent` | Lemma | E(8) > E(10) > E(12) > E(14): монотонный спуск к минимуму |
 
 **Key lemmas (deep):**
@@ -23253,7 +23253,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `rg_marginal_coarse_1` | Lemma | сумма масс в блок 1 = 1/2 (равномерный маргинал) |
 | `entropy_uniform_2pt` | Definition | энтропия грубого состояния = discrete_entropy [1/2;1/2] |
 | `entropy_uniform_3pt` | Definition | энтропия мелкого состояния = discrete_entropy (uniform 2) |
-| `entropy_2pt_value` | Lemma | энтропия грубого = 2/3 (vm_compute, log2_approx) |
+| `entropy_2pt_value` | Lemma | энтропия грубого = 2/3 (vm_compute, ln_pade11) |
 | `entropy_3pt_value` | Lemma | энтропия мелкого = 1 |
 | `entropy_2pt_le_3pt` | Theorem | огрубление: энтропия грубого ≤ мелкого (2/3 ≤ 1) |
 | `entropy_2pt_lt_3pt` | Theorem | ★ строго: 2/3 < 1 (огрубление теряет ёмкость различений) |
@@ -23262,11 +23262,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Key lemmas (deep):**
 
 - **`rg_cost_positive`** - Содержательное ядро #1: стоимость одного блок-спин шага строго положительна (1/2). Доказано lra на конкретном плане, но интерпретируется через P4/неделимость: каждое уничтоженное различение несёт ненулевой контент, поэтому огрубление платно. Это конкретный (4→2) свидетель общего принципа «RG необратим как тепловое уравнение» — связь с ArrowFromDistinction/IndivisibleDistinction названа в комментариях, но в этом файле проверена лишь одна точка. _(RG, optimal-transport, P4, indivisibility, cost)_
-- **`entropy_2pt_lt_3pt`** - Содержательное ядро #2: дискретная энтропия строго убывает при огрублении (2/3 < 1), где значения берутся из log2_approx (рациональная аппроксимация log2) в DiscreteEntropy. Это монотонность энтропии под coarse-graining = информационная стрела RG, исполненная точно над Q. Честно: «2pt»/«3pt» — это энтропии равномерных распределений на 2 и 3 исходах (uniform 2 в ProcessOptimalTransport даёт 3-элементный список); число 2/3 зависит от рациональной модели log2, не от точного log. _(entropy, monotone, coarse-graining, Q-approx)_
+- **`entropy_2pt_lt_3pt`** - Содержательное ядро #2: дискретная энтропия строго убывает при огрублении (2/3 < 1), где значения берутся из ln_pade11 (рациональная аппроксимация log2) в DiscreteEntropy. Это монотонность энтропии под coarse-graining = информационная стрела RG, исполненная точно над Q. Честно: «2pt»/«3pt» — это энтропии равномерных распределений на 2 и 3 исходах (uniform 2 в ProcessOptimalTransport даёт 3-элементный список); число 2/3 зависит от рациональной модели log2, не от точного log. _(entropy, monotone, coarse-graining, Q-approx)_
 - **`rg_cost_positive_and_entropy_lt`** - Капстоун-свод: RG-шаг имеет положительную стоимость И строго теряет энтропийную ёмкость — две грани необратимости в одной теореме. Концептуально красиво (RG = транспорт + стрела из неделимости различения), но строго это ОДИН конкретный пример 4→2; общая теорема «любой RG-шаг необратим» не формализована, связи с LatticeRG/β-потоком — комментарии. _(synthesis, irreversibility, RG, instance-only)_
 
 **Uniqueness - score 3 (new-framing).** RG-шаг переосмыслен как оптимальный транспорт между масштабами, а его необратимость (стоимость>0 ∧ строгое падение энтропии) выведена из ToS-принципа неделимости различения (P4) — мост RG ↔ оптимальный транспорт ↔ стрела из различения, исполненный точно над Q.
-> _Caveat:_ Над-брендинг: доказан ОДИН конкретный пример 4→2 (стоимость 1/2, энтропия 2/3<1), а НЕ общая теорема «любой RG-шаг необратим»; значения энтропии зависят от рациональной аппроксимации log2 (log2_approx), не от точного log. Сами факты RG (огрубление теряет информацию) и оптимальный транспорт классичны — ново лишь обрамление через P4/неделимость. Связи с β-потоком/LatticeRG — комментарии. STATUS-заголовок завышает счёт.
+> _Caveat:_ Над-брендинг: доказан ОДИН конкретный пример 4→2 (стоимость 1/2, энтропия 2/3<1), а НЕ общая теорема «любой RG-шаг необратим»; значения энтропии зависят от рациональной аппроксимации log2 (ln_pade11), не от точного log. Сами факты RG (огрубление теряет информацию) и оптимальный транспорт классичны — ново лишь обрамление через P4/неделимость. Связи с β-потоком/LatticeRG — комментарии. STATUS-заголовок завышает счёт.
 
 ---
 
@@ -26492,29 +26492,29 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Exact-rational lattice thermodynamics: a bundled finite instance (Z,F,E,S over Q)**
 
-- **Topic.** Bundles three theorems asserting that for a FIXED small transfer matrix the partition-function values Z_b1/Z_b2 are positive, two observables equal specific rationals (plaquette 10417/23336, gap 289/384), and a 'thermodynamic consistency' S = E + log2_approx(Z) holds; closes with a trivial 5=5 count lemma.
-- **Role.** Top-of-stack synthesis file for the exact-Q thermodynamics mini-tower. Imports DiscreteEntropy (log2_approx), ExactPartitionFunction (Z_b1, gap_b1, ...), ThermodynamicComparison (thermo_consistency). Pure re-export/consolidation; nothing depends on it.
+- **Topic.** Bundles three theorems asserting that for a FIXED small transfer matrix the partition-function values Z_b1/Z_b2 are positive, two observables equal specific rationals (plaquette 10417/23336, gap 289/384), and a 'thermodynamic consistency' S = E + ln_pade11(Z) holds; closes with a trivial 5=5 count lemma.
+- **Role.** Top-of-stack synthesis file for the exact-Q thermodynamics mini-tower. Imports DiscreteEntropy (ln_pade11), ExactPartitionFunction (Z_b1, gap_b1, ...), ThermodynamicComparison (thermo_consistency). Pure re-export/consolidation; nothing depends on it.
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia ZArith Lqa; stdlib.DiscreteEntropy; stdlib.ExactPartitionFunction; stdlib.ThermodynamicComparison
-- **E/R/R.** _Elements:_ конкретные рациональные числа фиксированной трансфер-матрицы: Z_b1, Z_b2, плакета 10417/23336, щель 289/384, энергия energy_b1. _Roles:_ Z/F/E/S — термодинамические наблюдаемые-роли над Q; log2_approx — рациональный суррогат логарифма (роль приближённого ln). _Rules:_ согласованность S == E + log2_approx(Z) — но это правило ТОЖДЕСТВО по определению приближённого log2, а не точное термодинамическое соотношение; остальное — позитивность и reflexivity на константах. _P4:_ точная Q-арифметика = Element-сторона (конечно вычислимо, ошибка известна и ограничена); точный логарифм ln(Z) = role-limit (нетерминирующий процесс), здесь подменён Pade-суррогатом log2_approx — честный конечный обрыв, не точная величина.
-- **Classical counterpart.** Классическая решёточная статистическая механика (трансфер-матрица Краммерса-Ваннье: Z=tr T^N, F=-kT ln Z, S=(E-F)/T) и стандартный численный Монте-Карло с плавающей точкой. Отличие здесь: значения берутся ТОЧНО над Q для одной малой матрицы (нулевая арифметическая ошибка), а логарифм заменён рациональным Pade-суррогатом log2_approx — то есть F и S приближены, а Z и E точны; общая теория не выводится.
+- **E/R/R.** _Elements:_ конкретные рациональные числа фиксированной трансфер-матрицы: Z_b1, Z_b2, плакета 10417/23336, щель 289/384, энергия energy_b1. _Roles:_ Z/F/E/S — термодинамические наблюдаемые-роли над Q; ln_pade11 — рациональный суррогат логарифма (роль приближённого ln). _Rules:_ согласованность S == E + ln_pade11(Z) — но это правило ТОЖДЕСТВО по определению приближённого log2, а не точное термодинамическое соотношение; остальное — позитивность и reflexivity на константах. _P4:_ точная Q-арифметика = Element-сторона (конечно вычислимо, ошибка известна и ограничена); точный логарифм ln(Z) = role-limit (нетерминирующий процесс), здесь подменён Pade-суррогатом ln_pade11 — честный конечный обрыв, не точная величина.
+- **Classical counterpart.** Классическая решёточная статистическая механика (трансфер-матрица Краммерса-Ваннье: Z=tr T^N, F=-kT ln Z, S=(E-F)/T) и стандартный численный Монте-Карло с плавающей точкой. Отличие здесь: значения берутся ТОЧНО над Q для одной малой матрицы (нулевая арифметическая ошибка), а логарифм заменён рациональным Pade-суррогатом ln_pade11 — то есть F и S приближены, а Z и E точны; общая теория не выводится.
 - **Tags.** thermodynamics, transfer-matrix, exact-Q, finite-instance, applied-physics, consolidation
-- **Notes.** STATUS header '3 Qed' совпадает с фактическим (Grep=3). Все три наблюдаемые/Z приходят из импортов (ExactPartitionFunction, ThermodynamicComparison); файл сам новых вычислений не делает. log2_approx определён в stdlib/DiscreteEntropy.v (рациональное приближение log2).
+- **Notes.** STATUS header '3 Qed' совпадает с фактическим (Grep=3). Все три наблюдаемые/Z приходят из импортов (ExactPartitionFunction, ThermodynamicComparison); файл сам новых вычислений не делает. ln_pade11 определён в stdlib/DiscreteEntropy.v (рациональное приближение log2).
 
 **Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
-| `thermodynamics_complete` | Theorem | ★ конъюнкция: Z_b1>0, Z_b2>0, плакета==10417/23336, щель==289/384, S_b1==energy_b1+log2_approx Z_b1 (всё на фиксированных константах) |
+| `thermodynamics_complete` | Theorem | ★ конъюнкция: Z_b1>0, Z_b2>0, плакета==10417/23336, щель==289/384, S_b1==energy_b1+ln_pade11 Z_b1 (всё на фиксированных константах) |
 | `thermo_all_positive` | Theorem | позитивность четырёх наблюдаемых: плакета_b1, плакета_b2, щель_b1, Z_b1 (делегирует леммам импортов) |
 | `thermo_count` | Lemma | тривиальный счётчик 5=5 (плейсхолдер «5 наблюдаемых») |
 
 **Key lemmas (deep):**
 
-- **`thermodynamics_complete`** - Капстоун-конъюнкция, но почти всё доказывается reflexivity (две наблюдаемые == конкретные рациональные) плюс позитивность Z из импортов. Содержательного нового нет: это РЕ-ЭКСПОРТ фактов о ФИКСИРОВАННОЙ малой трансфер-матрице. Пятый конъюнкт S==E+log2_approx(Z) — не точная связь S=E/T+ln Z, а тождество по определению log2_approx; thermo_consistency держит его. Честно: устанавливается конечный экземпляр (статсумма+две наблюдаемые конкретной решётки точны над Q), НЕ общая решёточная термодинамика и НЕ точный логарифм. _(finite-instance, exact-Q, consolidation, approx-log)_
+- **`thermodynamics_complete`** - Капстоун-конъюнкция, но почти всё доказывается reflexivity (две наблюдаемые == конкретные рациональные) плюс позитивность Z из импортов. Содержательного нового нет: это РЕ-ЭКСПОРТ фактов о ФИКСИРОВАННОЙ малой трансфер-матрице. Пятый конъюнкт S==E+ln_pade11(Z) — не точная связь S=E/T+ln Z, а тождество по определению ln_pade11; thermo_consistency держит его. Честно: устанавливается конечный экземпляр (статсумма+две наблюдаемые конкретной решётки точны над Q), НЕ общая решёточная термодинамика и НЕ точный логарифм. _(finite-instance, exact-Q, consolidation, approx-log)_
 
 **Uniqueness - score 1 (exposition).** Точно-рациональная упаковка статсуммы и наблюдаемых одной малой трансфер-матрицы с честно отмеченным приближённым логарифмом; ценность — методическая (exact-Q против floating-point с известной ограниченной ошибкой).
-> _Caveat:_ Содержание классическое (трансфер-матрица, F=-kT ln Z). Это КОНЕЧНЫЙ ЭКЗЕМПЛЯР на фиксированной матрице, не общая решёточная термодинамика; log2_approx — рациональный суррогат, не точный ln, поэтому F/S приближены. Риск овербрендинга в названии 'complete/synthesis': завершённость только для одного инстанса. Большинство доказательств — reflexivity/делегирование импортам.
+> _Caveat:_ Содержание классическое (трансфер-матрица, F=-kT ln Z). Это КОНЕЧНЫЙ ЭКЗЕМПЛЯР на фиксированной матрице, не общая решёточная термодинамика; ln_pade11 — рациональный суррогат, не точный ln, поэтому F/S приближены. Риск овербрендинга в названии 'complete/synthesis': завершённость только для одного инстанса. Большинство доказательств — reflexivity/делегирование импортам.
 
 ---
 
