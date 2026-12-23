@@ -91,16 +91,16 @@ Theorem gap_survives : forall beta kappa L K,
 Proof. intros. apply combined_gap_survives_crossing; auto. Qed.
 
 (** ★ Below crossing (difference >= 0): gauge_dominated, that is gauge gap <= gravity gap *)
-Theorem large_scale_gravity : forall beta kappa L K,
+Theorem large_scale_gauge_dominated : forall beta kappa L K,
   0 <= crossing_process beta kappa L K ->
   gauge_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
-Proof. intros. apply below_crossing_gravity. auto. Qed.
+Proof. intros. apply below_crossing_gauge_dominated. auto. Qed.
 
 (** ★ Above crossing (difference < 0): gravity_dominated, that is gravity gap < gauge gap *)
-Theorem small_scale_gauge : forall beta kappa L K,
+Theorem small_scale_gravity_dominated : forall beta kappa L K,
   crossing_process beta kappa L K < 0 ->
   gravity_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
-Proof. intros. apply above_crossing_gauge. auto. Qed.
+Proof. intros. apply above_crossing_gravity_dominated. auto. Qed.
 
 (** ★ Gauge and gravity: same mathematical structure, different physics *)
 Theorem gauge_gravity_parallel :
@@ -115,7 +115,7 @@ Theorem below_crossing_restated :
   forall beta kappa L K,
     0 <= crossing_process beta kappa L K ->
     gauge_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
-Proof. exact below_crossing_gravity. Qed.
+Proof. exact below_crossing_gauge_dominated. Qed.
 
 (* ================================================================== *)
 (*  Part III: Connection to Path A  (~5 Qed)                          *)

@@ -109,7 +109,7 @@ Definition crossing_process (beta kappa L : Q) : RealProcess :=
   fun K => gravity_gap_at_K kappa L K - gauge_gap_at_K beta K.
 
 (** Crossing process nonneg: gravity_gap ≥ gauge_gap, i.e. gauge_dominated *)
-Lemma crossing_nonneg_gravity : forall beta kappa L K,
+Lemma crossing_nonneg_gauge_dominated : forall beta kappa L K,
   0 <= crossing_process beta kappa L K ->
   gauge_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
 Proof.
@@ -118,7 +118,7 @@ Proof.
 Qed.
 
 (** Crossing process negative: gravity_gap < gauge_gap, i.e. gravity_dominated *)
-Lemma crossing_neg_gauge : forall beta kappa L K,
+Lemma crossing_neg_gravity_dominated : forall beta kappa L K,
   crossing_process beta kappa L K < 0 ->
   gravity_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
 Proof.
@@ -191,16 +191,16 @@ Proof.
 Qed.
 
 (** Where the crossing process is nonneg: gauge_dominated *)
-Lemma below_crossing_gravity : forall beta kappa L K,
+Lemma below_crossing_gauge_dominated : forall beta kappa L K,
   0 <= crossing_process beta kappa L K ->
   gauge_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
-Proof. intros. apply crossing_nonneg_gravity. auto. Qed.
+Proof. intros. apply crossing_nonneg_gauge_dominated. auto. Qed.
 
 (** Where the crossing process is negative: gravity_dominated *)
-Lemma above_crossing_gauge : forall beta kappa L K,
+Lemma above_crossing_gravity_dominated : forall beta kappa L K,
   crossing_process beta kappa L K < 0 ->
   gravity_dominated beta kappa (L / inject_Z (Z.of_nat (S K))).
-Proof. intros. apply crossing_neg_gauge. auto. Qed.
+Proof. intros. apply crossing_neg_gravity_dominated. auto. Qed.
 
 (** ★ Same structure as eigenvalue crossing, same method.
     Process transitions are universal in ToS. *)

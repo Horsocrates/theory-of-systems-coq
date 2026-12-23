@@ -2386,16 +2386,16 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `gravity_gap_at_K0` | Lemma | при K=0: gravity_gap_at_K = gravity_gap κ L (полный размер; setoid через L/1==L) |
 | `key_difference` | Theorem | ★ ключ: gauge постоянна (=289/384), gravity убывает ⇒ пересечение гарантировано |
 | `crossing_process` | Definition | процесс пересечения = gravity_gap_at_K − gauge_gap_at_K : RealProcess |
-| `crossing_nonneg_gravity` | Lemma | crossing ≥ 0 ⟹ gauge_dominated (гравитация доминирует) |
-| `crossing_neg_gauge` | Lemma | crossing < 0 ⟹ gravity_dominated (калибровка доминирует) |
+| `crossing_nonneg_gauge_dominated` | Lemma | crossing ≥ 0 ⟹ gauge_dominated (гравитация доминирует) |
+| `crossing_neg_gravity_dominated` | Lemma | crossing < 0 ⟹ gravity_dominated (калибровка доминирует) |
 | `is_crossing_point` | Definition | K — точка пересечения: crossing(K)≥0 ∧ crossing(S K)<0 |
 | `crossing_exists` | (deleted) | Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: ПОПЫТКА существования K* через классику+архимедовость — Aborted (admit на архимедовом шаге) |
 | `crossing_exists_simplified` | Theorem | ★ существование K* при ЯВНОМ свидетеле K_large<0 (IVT на nat индукцией) |
 | `crossing_analogy` | Theorem | аналогия с пересечением собственных значений j=0↔j=1 (= crossing_exists_simplified) |
 | `is_planck_scale` | Definition | планковский масштаб решётки = is_crossing_point |
 | `crossing_gaps_comparable` | Lemma | в точке пересечения gravity_gap ≥ gauge_gap |
-| `below_crossing_gravity` | Lemma | ниже пересечения гравитация доминирует |
-| `above_crossing_gauge` | Lemma | выше пересечения калибровка доминирует |
+| `below_crossing_gauge_dominated` | Lemma | ниже пересечения гравитация доминирует |
+| `above_crossing_gravity_dominated` | Lemma | выше пересечения калибровка доминирует |
 | `crossing_point_gravity_ge_gauge` | Theorem | та же структура, что у пересечения собственных значений (= crossing_gaps_comparable) |
 | `combined_gap_survives_crossing` | Theorem | ★ комбинированная щель min(gauge,gravity) > 0 при обеих положительных |
 | `gap_positive_all_scales` | Theorem | Qmin(spectral_gap, gravity_gap) > 0 на каждом масштабе K |
@@ -9921,10 +9921,10 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `path_B_concrete_gravity` | Theorem | гравитационная щель = κℓ² при κ,ℓ>0 |
 | `path_B_concrete_crossing` | Theorem | при знаковой смене crossing_process существует точка пересечения K* |
 | `gap_survives` | Theorem | ★ комбинированная щель >0 поперёк пересечения (делегат combined_gap_survives_crossing) |
-| `large_scale_gravity` | Theorem | ниже пересечения гравитация доминирует (gauge_dominated) |
-| `small_scale_gauge` | Theorem | выше пересечения калибровка доминирует (gravity_dominated) |
+| `large_scale_gauge_dominated` | Theorem | ниже пересечения гравитация доминирует (gauge_dominated) |
+| `small_scale_gravity_dominated` | Theorem | выше пересечения калибровка доминирует (gravity_dominated) |
 | `gauge_gravity_parallel` | Theorem | та же мат-структура: gravity_gap = κℓ² (alias gravity_gap_val) |
-| `below_crossing_restated` | Theorem | K* как планковский масштаб: ниже него гравитация доминирует (alias below_crossing_gravity) |
+| `below_crossing_restated` | Theorem | K* как планковский масштаб: ниже него гравитация доминирует (alias below_crossing_gauge_dominated) |
 | `combined_gap_nonneg_all` | Theorem | ★ связь Path A (F⊣G) и Path B (crossing): combined_gap ≥ 0 всегда |
 | `combined_mass_gap_prediction` | Theorem | ★ ключевое предсказание: min(gauge,gravity)>0 — ToS-версия щели Янга-Миллса |
 | `path_B_complete` | Theorem | ★ Path B завершён: плоское действие=0 ∧ комбинированная щель положительна |
