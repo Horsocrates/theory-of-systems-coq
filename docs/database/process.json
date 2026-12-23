@@ -15087,7 +15087,7 @@
       {"name": "time_irreversible", "kind": "Definition", "role": "необратимость: никакие два момента не дают равных состояний"},
       {"name": "const_not_irreversible", "kind": "Lemma", "role": "постоянный процесс НЕ необратим (proc 0 == proc 1)"},
       {"name": "stage_index_nonneg", "kind": "Theorem", "role": "★ время дискретно (= no_before_O): нет «непрерывного времени»"},
-      {"name": "arrow_of_time", "kind": "Theorem", "role": "★ стрела времени: const_process 0 не необратим (направление S)"},
+      {"name": "zero_process_not_irreversible", "kind": "Theorem", "role": "★ стрела времени: const_process 0 не необратим (направление S)"},
       {"name": "geometry_complexity", "kind": "Definition", "role": "сложность геометрии = #вершин + #рёбер ∈ nat"},
       {"name": "complexity_process", "kind": "Definition", "role": "сложность семейства геометрий как процесс nat→Q"},
       {"name": "empty_geom_complexity_zero", "kind": "Theorem", "role": "★ Большой взрыв = O: сложность пустой геометрии = 0"},
