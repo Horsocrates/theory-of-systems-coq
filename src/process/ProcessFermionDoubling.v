@@ -69,15 +69,15 @@ Qed.
 
 (** Wilson-modified eigenvalue: lambda_k^W = |sin(p)| + r * |mu_k| / 2 *)
 Definition wilson_eigenvalue (k K : nat) (r : Q) : Q :=
-  fermion_eigenvalue_Q k K 3%nat + r * Qabs (laplacian_eigenvalue k K) / 2.
+  abs_sin_momentum_Q k K 3%nat + r * Qabs (laplacian_eigenvalue k K) / 2.
 
 (** Wilson eigenvalue at k=0 is zero *)
 Lemma wilson_zero_mode : forall r,
   wilson_eigenvalue 0%nat 8%nat r == 0.
 Proof.
   intros r. unfold wilson_eigenvalue.
-  assert (H1 : fermion_eigenvalue_Q 0%nat 8%nat 3%nat == 0).
-  { unfold fermion_eigenvalue_Q, lattice_momentum, sin_approx_5, pi_approx.
+  assert (H1 : abs_sin_momentum_Q 0%nat 8%nat 3%nat == 0).
+  { unfold abs_sin_momentum_Q, lattice_momentum, sin_approx_5, pi_approx.
     vm_compute. reflexivity. }
   assert (H2 : laplacian_eigenvalue 0%nat 8%nat == 0) by apply laplacian_zero_mode.
   assert (H3 : Qabs (laplacian_eigenvalue 0%nat 8%nat) == 0).
@@ -108,7 +108,7 @@ Qed.
 (** Concrete K=8 spectrum with r=1 *)
 
 Lemma wilson_K8_mode1 :
-  wilson_eigenvalue 1%nat 8%nat 1 == fermion_eigenvalue_Q 1%nat 8%nat 3%nat +
+  wilson_eigenvalue 1%nat 8%nat 1 == abs_sin_momentum_Q 1%nat 8%nat 3%nat +
     Qabs (laplacian_eigenvalue 1%nat 8%nat) / 2.
 Proof.
   unfold wilson_eigenvalue, Qdiv. ring.
@@ -116,9 +116,9 @@ Qed.
 
 (** At K=8 mode 4 (p near pi/2) has larger eigenvalue than mode 1; no Wilson term *)
 Lemma doubler_larger_than_physical :
-  fermion_eigenvalue_Q 1%nat 8%nat 3%nat < fermion_eigenvalue_Q 4%nat 8%nat 3%nat.
+  abs_sin_momentum_Q 1%nat 8%nat 3%nat < abs_sin_momentum_Q 4%nat 8%nat 3%nat.
 Proof.
-  unfold fermion_eigenvalue_Q, lattice_momentum, sin_approx_5, pi_approx.
+  unfold abs_sin_momentum_Q, lattice_momentum, sin_approx_5, pi_approx.
   vm_compute. reflexivity.
 Qed.
 
@@ -171,7 +171,7 @@ Theorem fermion_spectrum_complete :
   (* Doubling: modes at k and K-k have related energies *)
   (* Wilson fix, expected and not proved here: doublers massive, physical mode light *)
   (* Propagator: 1/eigenvalue, 0 at the zero mode; its maximum is not stated *)
-  fermion_eigenvalue_Q 1%nat 8%nat 3%nat < fermion_eigenvalue_Q 4%nat 8%nat 3%nat /\
+  abs_sin_momentum_Q 1%nat 8%nat 3%nat < abs_sin_momentum_Q 4%nat 8%nat 3%nat /\
   doublers_in_D 3%nat = 8%nat.
 Proof.
   split.

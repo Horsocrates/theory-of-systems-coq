@@ -62,7 +62,7 @@ Qed.
 (** 15/16 = gap_formula(2) = 1 − 1/4² (spatial dimension correction) *)
 (** The 3D gap MODIFIES the basic 1/3 ratio! *)
 
-Theorem neutrino_from_p3_and_gap :
+Theorem third_times_gap_and_cube :
   (1 # 3) * gap_formula 2 == 5 # 16 /\
   (5 # 16) * (5 # 16) * (5 # 16) == 125 # 4096.
 Proof.

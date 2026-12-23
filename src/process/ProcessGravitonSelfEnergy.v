@@ -115,7 +115,7 @@ Proof.
 Qed.
 
 (** Propagator is finite: a specific Q number *)
-Lemma propagator_is_finite_val4 :
+Lemma propagator_val4_unfold :
   graviton_propagator 4%nat == 1 / graviton_self_energy 4%nat.
 Proof. reflexivity. Qed.
 
@@ -183,7 +183,7 @@ Proof.
 Qed.
 
 (** ★ The 1-loop correction at valence 4 and gap 289/384 is positive *)
-Theorem graviton_loop_finite :
+Theorem one_loop_positive_beta1_val4 :
   0 < one_loop_correction 4%nat (289 # 384).
 Proof.
   apply one_loop_positive. lra.
@@ -242,6 +242,6 @@ Theorem phase_D1_complete :
 Proof.
   split; [|split].
   - exact self_energy_positive_val4.
-  - exact graviton_loop_finite.
+  - exact one_loop_positive_beta1_val4.
   - exact propagator_positive_val4.
 Qed.

@@ -45,7 +45,7 @@ Proof. exact sin2_at_gut. Qed.
     Below GUT: Roles split → separate gauge groups *)
 
 (** The GUT ratio is NATURAL, not chosen *)
-Lemma gut_ratio_natural :
+Lemma gut_ratio_refl :
   (* r(GUT) = 3/5 comes from SU(5) embedding of SM *)
   (* In E/R/R: 3+2+1 Role structure → SU(3)×SU(2)×U(1) ⊂ SU(5) *)
   (* The normalization factor 3/5 is a GROUP THEORY fact *)
@@ -127,7 +127,7 @@ Qed.
     But: the ratio converges FAST (few steps show the trend) *)
 
 (** ★ Two RG steps from the SU(5) value 3/5 *)
-Theorem weinberg_predicted :
+Theorem gut_start_and_two_steps :
   (* 1. Start at GUT: r = 3/5 is an input, sin²θ = 3/8 *)
   sin2_weinberg (3#5) == 3 # 8 /\
   (* 2. Run via dual RG: r decreases at steps 1 and 2 *)
@@ -165,7 +165,7 @@ Qed.
 (** SU(5) is the SIMPLEST such embedding *)
 (** But: GUT embedding is CONSISTENT, not uniquely derived *)
 
-Theorem gut_is_natural :
+Theorem three_two_one_sum_six :
   (* SU(5) is the simplest GUT:
      - SU(3)×SU(2)×U(1) ⊂ SU(5) is the minimal embedding
      - 3+2+1 = 6 → SU(5) or SU(6) at high energy

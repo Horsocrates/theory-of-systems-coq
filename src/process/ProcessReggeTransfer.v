@@ -216,7 +216,7 @@ Qed.
    Gauge gap ≈ 289/384 (independent of K for fixed β)
    Gravity gap = κ(L/K)² = κL²/K² (DECREASES with K!) *)
 
-Lemma gauge_gap_K_independent :
+Lemma gravity_gap_nonneg_for_table :
   (* Stated: the gravity gap is nonneg (spectral_gap 1 beta 0 and K do not occur) *)
   forall kappa ell, 0 <= gravity_gap kappa ell.
 Proof. intros. apply gravity_gap_nonneg. Qed.
@@ -233,7 +233,7 @@ Proof. intros. apply gravity_gap_increases_with_ell; auto. Qed.
     gravity gap ∝ 1/K² (larger at small K, smaller at large K),
     gauge gap roughly constant,
     crossing at K* where κL²/K*² ≈ 289/384. *)
-Theorem crossing_preview :
+Theorem gravity_gap_nonneg_for_crossing :
   forall kappa ell, 0 <= gravity_gap kappa ell.
 Proof. exact gravity_gap_nonneg. Qed.
 

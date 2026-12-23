@@ -96,7 +96,7 @@ Proof.
 Qed.
 
 (** Single role: the group order is n!, one factor of the product *)
-Theorem single_role_abelian : forall (Sys : ERRSystem),
+Theorem single_role_order_factorial : forall (Sys : ERRSystem),
   err_nroles Sys = 1%nat ->
   (* All permutations are within one role class *)
   (* Permutations of the same set always form S_n *)
@@ -106,7 +106,7 @@ Theorem single_role_abelian : forall (Sys : ERRSystem),
 Proof. intros. apply group_order_one_role. exact H. Qed.
 
 (** The identity permutation commutes with every permutation *)
-Theorem nonabelian_from_role_interaction :
+Theorem id_commutes_restated :
   (* A non-commuting pair of permutations is not exhibited *)
   (* The number of roles and their interaction are not in the statement *)
   (* Concrete: identity commutes with every permutation *)
@@ -127,7 +127,7 @@ Proof. intros. apply id_commutes. exact H. Qed.
     3        n                S_n × S_n × S_n   SU(3)
     2+3      mixed            mixed product     SU(2) × SU(3)    *)
 
-Theorem role_determines_group : forall (Sys : ERRSystem),
+Theorem zero_roles_order_one : forall (Sys : ERRSystem),
   (* Stated: with 0 roles the product of factorials is 1 *)
   (* That the roles and their element counts fix the group, *)
   (* G ≅ ∏_r S_{n_r}, is not in the statement *)
@@ -136,7 +136,7 @@ Proof. intros. apply group_order_zero_roles. exact H. Qed.
 
 (** ★ A reading: the Standard Model gauge group SU(3)×SU(2)×U(1) *)
 (** as 3 + 2 + 1 = 6 Role types; the statement is 2! · 2! = 4 *)
-Theorem standard_model_correspondence :
+Theorem fact2_times_fact2_eq_4 :
   (* SU(3): 3 color Roles (red, green, blue) *)
   (* SU(2): 2 weak isospin Roles (up, down) *)
   (* U(1): 1 hypercharge Role *)
@@ -147,7 +147,7 @@ Theorem standard_model_correspondence :
 Proof. exact group_order_two_roles_example. Qed.
 
 (** Our SU(2) formalization uses 2 primary representations *)
-Theorem su2_has_two_roles :
+Theorem factorial_pos_restated :
   (* j=0 (ground state) and j=1 (first excited state) *)
   (* This corresponds to 2 Roles in E/R/R *)
   (* Each site (link) can be in either representation *)
@@ -157,7 +157,7 @@ Theorem su2_has_two_roles :
 Proof. exact factorial_pos. Qed.
 
 (** ★ A role has at most as many elements as the system has sites *)
-Theorem gauge_group_not_a_choice :
+Theorem role_count_le_nsites :
   (* A reading: the Role structure fixes the gauge group *)
   (* No group occurs in the statement; the step from *)
   (* 2 Roles + relative Rules to an SU(2)-like symmetry: horizon *)

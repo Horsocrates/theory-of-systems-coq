@@ -59,7 +59,7 @@ Qed.
 
 (** The deficit is positive at valence 4 and negative at valence 5 *)
 (** No integer valence gives zero deficit, no flat tiling: not proved here *)
-Lemma no_flat_equilateral_tiling :
+Lemma deficit_4d_signs_at_4_and_5 :
   deficit_4d 4%nat > 0 /\ deficit_4d 5%nat < 0.
 Proof.
   split; [apply deficit_4d_positive_at_4 | apply deficit_4d_negative_at_5].
@@ -172,7 +172,7 @@ Qed.
 
 (** Nonzero curvature in 3+1D: the deficit at valence 4 is positive *)
 (** (equations of motion and their solutions are not in the statement) *)
-Theorem regge_4d_has_dynamics :
+Theorem deficit_4d_positive_at_4_restated :
   (* Statement: one inequality between rational numbers *)
   (* Perturbations of flat = gravitational waves: horizon *)
   (* Deficit at valence 4 > 0: non-trivial curvature *)

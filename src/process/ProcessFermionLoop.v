@@ -184,7 +184,7 @@ Qed.
     lambda_corrected K is above the tree value (lambda_corrected_larger);
     growth of lambda with K would be the running of the Higgs coupling,
     and sensitivity to the UV would be the hierarchy problem: horizon *)
-Theorem higgs_hierarchy_problem :
+Theorem loop_prefactor_value_pos :
   (* Stated: loop_prefactor = 147/1936 is positive *)
   (* K and the growth of delta_lambda do not occur in the statement *)
   (* (log_factor is linear in K beyond K=8, not logarithmic) *)

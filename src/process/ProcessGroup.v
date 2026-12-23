@@ -94,7 +94,7 @@ Lemma Z_level_0 : forall z, Z_level 0 z -> z = 0%Z.
 Proof. intros z H. unfold Z_level in H. simpl in H. lia. Qed.
 
 (** The generators 1 and -1 lie at level 1 (reaching z from ±1 in n steps is not stated) *)
-Lemma Z_generator : forall n z,
+Lemma Z_level_1_units : forall n z,
   Z_level n z -> Z_level 1 1 /\ Z_level 1 (-1).
 Proof.
   intros n z _. split; unfold Z_level; simpl; lia.

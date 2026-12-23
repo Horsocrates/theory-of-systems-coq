@@ -3,8 +3,8 @@
     Theory of Systems — Process Physics (Wave 4, Phase D3)
 
     Elements: horizon_edges, microstates, microstate_entropy
-    Roles:    microstate_entropy_2d := M² plaquettes times nroles² states
-    Rules:    bh_entropy and microstate_entropy_2d are both M² times a constant, by definition
+    Roles:    plaquettes_times_states := M² plaquettes times nroles² states
+    Rules:    bh_entropy and plaquettes_times_states are both M² times a constant, by definition
     Status:   complete
 
     STATUS: 16 Qed, 0 Admitted, 0 axioms
@@ -63,24 +63,24 @@ Proof. unfold total_microstates_1d, microstates_per_edge, horizon_edges. simpl. 
 Definition horizon_plaquettes (M : nat) : nat := (M * M)%nat.
 
 (** Microstate entropy from 2D surface *)
-Definition microstate_entropy_2d (M nroles : nat) : Q :=
+Definition plaquettes_times_states (M nroles : nat) : Q :=
   inject_Z (Z.of_nat (horizon_plaquettes M)) *
   inject_Z (Z.of_nat (microstates_per_edge nroles)).
 
 (** Entropy at M=1, nroles=2 *)
-Lemma entropy_2d_M1 : microstate_entropy_2d 1 2 == 4.
-Proof. unfold microstate_entropy_2d, horizon_plaquettes, microstates_per_edge. simpl. ring. Qed.
+Lemma entropy_2d_M1 : plaquettes_times_states 1 2 == 4.
+Proof. unfold plaquettes_times_states, horizon_plaquettes, microstates_per_edge. simpl. ring. Qed.
 
 (** Entropy at M=2, nroles=2 *)
-Lemma entropy_2d_M2 : microstate_entropy_2d 2 2 == 16.
-Proof. unfold microstate_entropy_2d, horizon_plaquettes, microstates_per_edge. simpl. ring. Qed.
+Lemma entropy_2d_M2 : plaquettes_times_states 2 2 == 16.
+Proof. unfold plaquettes_times_states, horizon_plaquettes, microstates_per_edge. simpl. ring. Qed.
 
 (** Entropy positive *)
 Lemma entropy_2d_positive : forall M,
   (0 < M)%nat -> (1 < microstates_per_edge 2)%nat ->
-  0 < microstate_entropy_2d M 2.
+  0 < plaquettes_times_states M 2.
 Proof.
-  intros M HM Hm. unfold microstate_entropy_2d.
+  intros M HM Hm. unfold plaquettes_times_states.
   assert (H1 : (0 < horizon_plaquettes M)%nat).
   { unfold horizon_plaquettes. lia. }
   assert (H2 : (0 < microstates_per_edge 2)%nat) by lia.
@@ -89,19 +89,19 @@ Qed.
 
 (** Entropy scales as M² *)
 Lemma entropy_area_law : forall M nroles,
-  microstate_entropy_2d M nroles ==
+  plaquettes_times_states M nroles ==
   inject_Z (Z.of_nat (M * M)) * inject_Z (Z.of_nat (nroles * nroles)).
 Proof.
-  intros. unfold microstate_entropy_2d, horizon_plaquettes, microstates_per_edge.
+  intros. unfold plaquettes_times_states, horizon_plaquettes, microstates_per_edge.
   reflexivity.
 Qed.
 
 (** Entropy monotone in M *)
 Lemma entropy_monotone : forall nroles,
   (1 < nroles)%nat ->
-  microstate_entropy_2d 1 nroles <= microstate_entropy_2d 2 nroles.
+  plaquettes_times_states 1 nroles <= plaquettes_times_states 2 nroles.
 Proof.
-  intros nroles Hn. unfold microstate_entropy_2d, horizon_plaquettes.
+  intros nroles Hn. unfold plaquettes_times_states, horizon_plaquettes.
   simpl.
   assert (Hme : 0 <= inject_Z (Z.of_nat (microstates_per_edge nroles))).
   { unfold Qle. simpl. lia. }
@@ -128,7 +128,7 @@ Lemma bh_entropy_5_pos : 0 < bh_entropy 5.
 Proof. unfold bh_entropy. lra. Qed.
 
 (** bh_entropy at a natural number M is (88/7)·M² *)
-Theorem area_law_match :
+Theorem bh_entropy_nat_unfold :
   (* S_BH = (88/7)M², by definition of bh_entropy *)
   (* S_micro = M² · (nroles²), by definition too (entropy_area_law) *)
   (* Same area dependence; the statement is about S_BH only *)
@@ -155,11 +155,11 @@ Proof.
     + exact HM.
 Qed.
 
-(** microstate_entropy_2d is positive for M > 0 and nroles = 2 *)
-Theorem holographic_from_microstates :
+(** plaquettes_times_states is positive for M > 0 and nroles = 2 *)
+Theorem plaquettes_times_states_2_pos :
   (* An upper bound by the area (the holographic principle) is not stated *)
   forall M, (0 < M)%nat ->
-  0 < microstate_entropy_2d M 2.
+  0 < plaquettes_times_states M 2.
 Proof.
   intros M HM. apply entropy_2d_positive; [exact HM | unfold microstates_per_edge; lia].
 Qed.
@@ -172,13 +172,13 @@ Theorem phase_D3_complete :
   (* BH entropy at M=5 is positive *)
   0 < bh_entropy 5 /\
   (* Microstate entropy at M=2, nroles=2 is positive *)
-  0 < microstate_entropy_2d 2 2 /\
+  0 < plaquettes_times_states 2 2 /\
   (* BH entropy is positive for every M > 0 *)
   (forall M, 0 < M -> 0 < bh_entropy M).
 Proof.
   split; [|split].
   - exact bh_entropy_5_pos.
-  - unfold microstate_entropy_2d, horizon_plaquettes, microstates_per_edge. unfold Qlt. simpl. lia.
+  - unfold plaquettes_times_states, horizon_plaquettes, microstates_per_edge. unfold Qlt. simpl. lia.
   - intros M HM. unfold bh_entropy.
     apply Qmult_lt_0_compat.
     + apply Qmult_lt_0_compat; lra.
