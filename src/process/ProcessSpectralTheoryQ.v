@@ -90,7 +90,7 @@ Proof. unfold char_poly_3x3, cofactor_sum_3. ring. Qed.
 (** Below: opposite signs at two rational points (a definition); *)
 (** that a root lies between them is not proved in this file *)
 
-Definition poly_has_root_between (p : Q -> Q) (a b : Q) : Prop :=
+Definition opposite_signs_at (p : Q -> Q) (a b : Q) : Prop :=
   (p a < 0 /\ 0 < p b) \/ (0 < p a /\ p b < 0).
 
 (** Bisection step *)
@@ -171,7 +171,7 @@ Lemma rayleigh_equal_weights :
   rayleigh_2x2 3 1 1 2 1 1 == 7 # 2.
 Proof. unfold rayleigh_2x2. field. Qed.
 
-Theorem spectral_theory_complete :
+Theorem spectral_values_summary :
   char_poly_2x2 (7#8) 0 0 (47#384) (7#8) == 0 /\
   char_poly_3x3 1 0 0 0 1 0 0 0 1 1 == 0 /\
   gershgorin_radius_2 0 == 0.

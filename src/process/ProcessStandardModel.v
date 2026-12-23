@@ -46,7 +46,7 @@ Lemma sm_has_six_roles : sm_role_count = 6%nat.
 Proof. reflexivity. Qed.
 
 (** The chosen numbers of Roles: 3 + 2 + 1 = 6 *)
-Theorem sm_gauge_from_roles :
+Theorem sm_role_numbers :
   (* The numbers 3, 2, 1 are set by definition. *)
   (* No group is defined in this file: neither permutations of Roles *)
   (* nor SU(3), SU(2), U(1). *)
@@ -61,7 +61,7 @@ Theorem sm_matter_consistent : is_anomaly_free sm_generation_chiral.
 Proof. exact sm_anomaly_cancels. Qed.
 
 (** One generation: the cubic and the linear sums are zero *)
-Theorem sm_three_gen_consistent :
+Theorem sm_one_generation_sums_zero :
   (* Not proved here: if one generation is anomaly-free, N generations are too *)
   (* (because anomaly scales by N_gen, and 0 * N_gen = 0) *)
   cubic_anomaly sm_generation_chiral == 0 /\
@@ -73,7 +73,7 @@ Proof. split; [exact sm_cubic_anomaly | exact sm_linear_anomaly]. Qed.
 (* ================================================================== *)
 
 (** The SM generation has 5 species and satisfies both conditions *)
-Theorem sm_minimality :
+Theorem sm_five_species_anomaly_free :
   (* Minimality is not stated: no other content is compared. *)
   (* Confinement, asymptotic freedom and chirality *)
   (* are not defined in this file. *)
@@ -103,7 +103,7 @@ Proof.
 Qed.
 
 (** Two chosen numbers and two conditions on one set of charges *)
-Theorem sm_from_err :
+Theorem sm_numbers_and_anomaly_free :
   (* The statement: 3 generations and 6 Roles (set by definition) *)
   (* and is_anomaly_free for the charges of one generation. *)
   (* The reading in E/R/R (symmetric Rules as gauge fields, *)
@@ -121,7 +121,7 @@ Qed.
 (* ================================================================== *)
 
 (** Adding a pair (q, -q) keeps the SM content anomaly-free *)
-Theorem generations_unconstrained :
+Theorem sm_plus_vectorlike_anomaly_free :
   (* The number of generations does not enter the statement. *)
   (* N_gen = 3 is set by definition (sm_generations); *)
   (* it is not derived here: horizon *)
@@ -131,7 +131,7 @@ Theorem generations_unconstrained :
 Proof. intros. apply vectorlike_extension_consistent. Qed.
 
 (** D_spatial = 3 and N_gen = 3 coincidence *)
-Theorem generation_dimension_coincidence :
+Theorem sm_generations_is_three :
   (* D_spatial = 3 (from Phase 20 stability) *)
   (* N_gen = 3 (observed) *)
   (* Coincidence? Or deeper connection? *)
@@ -140,7 +140,7 @@ Theorem generation_dimension_coincidence :
 Proof. reflexivity. Qed.
 
 (** One species with nonzero multiplicity: anomaly-free forces q = 0 *)
-Theorem generation_structure :
+Theorem single_species_charge_zero :
   (* Generations, their charges and their masses *)
   (* do not enter the statement. *)
   (* The mass hierarchy m_e << m_mu << m_tau *)
@@ -150,7 +150,7 @@ Theorem generation_structure :
 Proof. intros. apply one_species_trivial with n; auto. Qed.
 
 (** The mass hierarchy is an open problem *)
-Theorem mass_hierarchy_open :
+Theorem sm_quadratic_anomaly_nonzero :
   (* Why m_e / m_tau ~ 1/3500? *)
   (* Why m_u / m_t ~ 1/75000? *)
   (* These ratios are not predicted by the framework *)

@@ -99,16 +99,16 @@ Definition mixture_prob (alpha beta : Qi) : Q :=
   qi_norm2 alpha + qi_norm2 beta.
 
 (** |α|² + |β|² + cross term; 49/25 > 1 at 3/5, 4/5, so not a probability *)
-Definition super_prob (alpha beta : Qi) : Q :=
+Definition norm_sum_with_cross_term (alpha beta : Qi) : Q :=
   qi_norm2 alpha + qi_norm2 beta + interference_term alpha beta.
 
 (** Super ≠ mixture when interference ≠ 0 *)
 Lemma super_exceeds_mixture :
   let a := mkQi (3#5) 0 in
   let b := mkQi (4#5) 0 in
-  mixture_prob a b < super_prob a b.
+  mixture_prob a b < norm_sum_with_cross_term a b.
 Proof.
-  simpl. unfold mixture_prob, super_prob, interference_term, qi_norm2. simpl.
+  simpl. unfold mixture_prob, norm_sum_with_cross_term, interference_term, qi_norm2. simpl.
   unfold Qlt. simpl. lia.
 Qed.
 
@@ -121,9 +121,9 @@ Qed.
 
 (** Super prob includes interference *)
 Lemma super_value :
-  super_prob (mkQi (3#5) 0) (mkQi (4#5) 0) == 49 # 25.
+  norm_sum_with_cross_term (mkQi (3#5) 0) (mkQi (4#5) 0) == 49 # 25.
 Proof.
-  unfold super_prob, qi_norm2, interference_term. simpl.
+  unfold norm_sum_with_cross_term, qi_norm2, interference_term. simpl.
   unfold Qeq. simpl. lia.
 Qed.
 
@@ -131,7 +131,7 @@ Qed.
 (*  Part IV: Summary                                                    *)
 (* ================================================================== *)
 
-Theorem superposition_from_p1 :
+Theorem cross_term_at_3_5_4_5 :
   interference_term (mkQi (3#5) 0) (mkQi (4#5) 0) == 24 # 25.
 Proof. exact interference_nonzero. Qed.
 
@@ -140,7 +140,7 @@ Theorem phase_G5_complete :
   interference_term (mkQi (3#5) 0) (mkQi (4#5) 0) == 24#25 /\
   (* Super > mixture *)
   mixture_prob (mkQi (3#5) 0) (mkQi (4#5) 0) <
-    super_prob (mkQi (3#5) 0) (mkQi (4#5) 0) /\
+    norm_sum_with_cross_term (mkQi (3#5) 0) (mkQi (4#5) 0) /\
   (* Interference symmetric *)
   (forall a b, interference_term a b == interference_term b a).
 Proof.

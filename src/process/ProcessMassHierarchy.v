@@ -151,7 +151,7 @@ Proof.
 Qed.
 
 (** For 0 < r < 1 the square of r is less than r *)
-Theorem mass_hierarchy_from_p3 :
+Theorem square_lt_self_below_one :
   (* Levels, masses and P3 do not enter the statement. *)
   (* In the model yukawa = base^(-distance) by definition, *)
   (* and mass = yukawa * VEV by definition (fermion_mass). *)
@@ -163,7 +163,7 @@ Theorem mass_hierarchy_from_p3 :
 Proof. intros r Hr1 Hr2. assert (H : r * r < 1 * r) by (apply Qmult_lt_compat_r; lra). lra. Qed.
 
 (** Three generations *)
-Theorem three_generations_noted :
+Theorem three_ge_two :
   (* N_gen = 3 is not derived from mass hierarchy alone *)
   (* Any N_gen gives a geometric progression *)
   (* N_gen = 3 may relate to D=3 (Phase 20) *)

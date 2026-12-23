@@ -64,7 +64,7 @@ Proof.
 Qed.
 
 (** What each ToS component contributes to physics *)
-Theorem tos_to_physics_map :
+Theorem four_principles_hold :
   (* ToS → Physics: four principles hold simultaneously *)
   P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized.
 Proof. exact four_principles_complete. Qed.
@@ -111,7 +111,7 @@ Qed.
 (* ================================================================== *)
 
 (** Collected statements; A = exists is not a premise of this theorem *)
-Theorem everything_derived :
+Theorem step3_collected_facts :
   (* P1-P4 formalized; flat deficit 0; D=1, 2 not viable, 3 viable; 0 < 289/384 *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (forall K, total_deficit_sum K (fun _ => 6%nat) == 0) /\
@@ -125,7 +125,7 @@ Proof.
 Qed.
 
 (** What is NOT derived *)
-Theorem everything_not_derived :
+Theorem graviton_dof_zero_D1_D2 :
   (* NOT derived: but D=1,D=2 are excluded *)
   spacetime_graviton_dof 1 = 0%Z /\ spacetime_graviton_dof 2 = 0%Z.
 Proof. split; [exact sdof_1 | exact sdof_2]. Qed.
@@ -169,7 +169,7 @@ Proof.
 Qed.
 
 (** Connection to existing formalization *)
-Theorem connects_to_step1_2 :
+Theorem uniform_flat_action_zero :
   (* Connection: flat Regge action is zero for any K and ell *)
   forall K ell, uniform_regge_action K (fun _ => 6%nat) ell == 0.
 Proof. intros. apply flat_action_zero. Qed.

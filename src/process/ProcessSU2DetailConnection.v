@@ -66,7 +66,7 @@ Definition su2_gauge_equiv_refl_connected :=
 Definition su2_action_scale_beta_connected :=
   SU2Lattice.su2_action_scale_beta.
 
-Definition su2_vs_u1_connected :=
+Definition one_lt_three_connected :=
   SU2Lattice.su2_vs_u1.
 
 Definition su2_lattice_summary_connected :=
@@ -114,7 +114,7 @@ Definition three_mechanisms_missing_connected :=
 
 (* === InstantonEnhanced connections === *)
 
-Definition instanton_main_connected :=
+Definition corrected_gap_tension_pos_connected :=
   InstantonEnhanced.instanton_main.
 
 Definition wall_is_artifact_connected :=

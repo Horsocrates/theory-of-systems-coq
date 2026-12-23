@@ -86,7 +86,7 @@ Definition bulk_info (L D : nat) (info_per_edge : Q) : Q :=
   inject_Z (Z.of_nat (bulk_edges L D)) * info_per_edge.
 
 (** Holographic bound ≤ bulk info *)
-Lemma holographic_area_law : forall L D info,
+Lemma boundary_info_le_bulk_info : forall L D info,
   (1 <= L)%nat -> (1 <= D)%nat -> 0 <= info ->
   holographic_bound L D info <= bulk_info L D info.
 Proof.
@@ -140,7 +140,7 @@ Lemma info_per_planck_pos : 0 < info_per_planck_area.
 Proof. unfold info_per_planck_area. lra. Qed.
 
 (** Holographic bound with BH info *)
-Lemma holographic_bh_3d : forall L,
+Lemma boundary_quarter_pos_3d : forall L,
   (1 <= L)%nat ->
   0 < holographic_bound L 3 info_per_planck_area.
 Proof.
@@ -166,7 +166,7 @@ Proof.
 Qed.
 
 (** Only the positivity of the constant 1/4 is stated; P2 does not enter it *)
-Theorem holographic_from_p2 :
+Theorem info_per_planck_area_positive :
   0 < info_per_planck_area.
 Proof. exact info_per_planck_pos. Qed.
 
@@ -187,6 +187,6 @@ Theorem phase_D4_complete :
 Proof.
   split; [|split].
   - exact boundary_le_bulk.
-  - exact holographic_area_law.
+  - exact boundary_info_le_bulk_info.
   - exact area_not_volume.
 Qed.

@@ -102,7 +102,7 @@ Proof. rewrite polyakov_b1_M2_Nt3. unfold Qlt; simpl; lia. Qed.
 (** Low T (large N_t): L small → confined *)
 (** The Polyakov loop IS the thermometer for confinement *)
 
-Theorem confinement_from_polyakov :
+Theorem polyakov_decay_Nt_1_2_3 :
   0 < plaquette 1 2 /\ plaquette 1 2 < 1 /\
   polyakov_loop 1 2 2 < polyakov_loop 1 2 1 /\
   polyakov_loop 1 2 3 < polyakov_loop 1 2 2.

@@ -82,12 +82,12 @@ Proof. intros L e H. exact (wick_all_space L e H). Qed.
 (*  Part II: What's Derived  (~6 lemmas)                              *)
 (* ================================================================== *)
 
-Theorem lorentzian_derived :
+Theorem path_trichotomy_restated :
   (* DERIVED: causal trichotomy — every path is timelike, null, or spacelike *)
   forall path, is_timelike path \/ is_null path \/ is_spacelike path.
 Proof. exact causal_trichotomy. Qed.
 
-Theorem lorentzian_not_derived :
+Theorem wick_keeps_vertex_count :
   (* NOT derived: but Wick rotation preserves vertex count *)
   forall L, stl_nvertices (wick_rotate L) = stl_nvertices L.
 Proof. exact wick_preserves_vertices. Qed.

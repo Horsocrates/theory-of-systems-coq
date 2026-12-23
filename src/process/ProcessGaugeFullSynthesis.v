@@ -19,7 +19,7 @@ Open Scope Q_scope.
 (* Statement below: rg_gap 1 > 0 and rg_gap 2 > 0 *)
 
 Definition g1_summary :=
-  ProcessRGRigorConnection.rg_rigor_complete.
+  ProcessRGRigorConnection.rg_gap_pos_at_1_and_2.
 
 (* === G2: Continuum Gap === *)
 (* 8 modules: ContinuumGap, ContinuumCharacter, ContinuumCovariance, *)
