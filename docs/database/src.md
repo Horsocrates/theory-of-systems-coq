@@ -2,7 +2,7 @@
 
 _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**97 files / 2228 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=2
+**97 files / 2243 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=2
 
 ---
 
@@ -587,13 +587,13 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** A grid over [a,b], find_max_idx (argmax by nat index, not Q value), proven to maximize and within bound, the sup process Cauchy, x_between_grid_points (the grid cell is found by computation), and EVT_strong_process -- the grid maximizer as a process.
 - **Role.** Vein B FLAGSHIP (argmax-by-index, 0-axiom core). Defines grid_point/argmax_idx. The Qeq-vs-Leibniz avoidance. The whole chain is axiom-free since November 2026.
-- **Counts.** Qed 28 / Admitted 0 / axioms 0
+- **Counts.** Qed 43 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; CauchyReal
 - **E/R/R.** _Elements:_ сетка grid_point над [a,b]; индексы (nat) максимума. _Roles:_ argmax-по-ИНДЕКСУ как роль селекции (позиция, не значение); sup как процесс. _Rules:_ find_max_idx ищет ПОЗИЦИЮ max (nat) ⟹ выбор по Leibniz-reflexivity, минуя Qeq. _P4:_ ★ выбор максимума ДЕТЕРМИНИРОВАН по индексу (nat), не по значению (Q): «ищи позицию, не значение» обходит Qeq-vs-Leibniz препятствие — селекция правилом без AC (вена B); клетку сетки находит вычисление, вся цепочка без аксиом.
 - **Classical counterpart.** The extreme value theorem (a continuous function on a compact attains its max) is classical and over Q must be approximated; NEW is the argmax-BY-INDEX device: seek the POSITION of the grid-max (a nat) not its value (a Q), so the max is selected by Leibniz-equality reflexivity, dodging the Qeq-vs-Leibniz obstruction -- a deterministic no-AC selection (vein B).
 - **Tags.** EVT, argmax-by-index, vein-B, deterministic, qeq-avoidance, flagship
 
-**Lemmas (4):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
@@ -601,6 +601,9 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 | `find_max_idx_acc_invariant/bound/argmax_idx_bound/maximizes/max_on_grid_attained/grid_value_le_max` | Lemma | ★ argmax-индекс достигает максимума сетки |
 | `grid_point_in_interval/n_is_b/pow2_unbounded/Archimedean_nat/sup_process_is_Cauchy/argmax_process/max_is_f_of_argmax` | Lemma | сетка в интервале; sup-процесс Cauchy |
 | `x_between_grid_points/near_grid_point/EVT_strong_process` | Lemma/Theorem | ★ EVT как процесс (без аксиом) |
+| `find_max_idx_acc_first/argmax_idx_first/argmax_idx_is_first_max/argmax_idx_const` | Lemma/Theorem | позиция максимума — первая из наибольших: до неё значения строго меньше; при равных значениях возвращается позиция 0 |
+| `grid_list_aux_length/grid_list_aux_nth/grid_list_length/grid_list_nth/argmax_idx_grid_bound/argmax_on_grid_is_grid_point/argmax_on_grid_first/argmax_on_grid_const` | Lemma/Theorem | сетка хранится от a к b: позиция k списка — узел k; максимум на сетке берётся в первом от a узле с наибольшим значением |
+| `argmax_first_of_equal/argmax_first_of_two_peaks/argmax_first_of_plateau` | Example | три вычисленных случая: равные значения, два разнесённых пика, плато |
 
 **Key lemmas (deep):**
 

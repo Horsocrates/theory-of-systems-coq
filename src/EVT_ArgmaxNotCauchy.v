@@ -97,9 +97,9 @@ Lemma grid_list_aux_elem : forall a b n k y,
 Proof.
   intros a b n k. induction k as [|k IH]; intros y Hin; cbn [grid_list_aux In] in Hin.
   - destruct Hin as [H | []]. exists O. split; [lia | symmetry; exact H].
-  - destruct Hin as [H | H].
-    + exists (S k). split; [lia | symmetry; exact H].
+  - apply in_app_or in Hin. destruct Hin as [H | [H | []]].
     + destruct (IH y H) as [j [Hj Hy]]. exists j. split; [lia | exact Hy].
+    + exists (S k). split; [lia | symmetry; exact H].
 Qed.
 
 Lemma argmax_point : forall f a b n, (n > 0)%nat ->
@@ -107,7 +107,7 @@ Lemma argmax_point : forall f a b n, (n > 0)%nat ->
 Proof.
   intros f a b n Hn. unfold argmax_on_grid; cbv zeta.
   assert (Hne : grid_list a b n <> []).
-  { unfold grid_list. destruct n; [lia | discriminate]. }
+  { unfold grid_list. destruct n; [lia | cbn [grid_list_aux]; intro E; apply app_eq_nil in E; destruct E; discriminate]. }
   pose proof (nth_In (grid_list a b n) a (argmax_idx_bound f (grid_list a b n) a Hne)) as Hin.
   set (y := nth (argmax_idx f (grid_list a b n) a) (grid_list a b n) a) in *.
   clearbody y.
