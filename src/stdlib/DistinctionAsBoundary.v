@@ -77,7 +77,7 @@ Proof. intros a Ha. unfold entropy_from_area. exact Ha. Qed.
 
 (** Three equalities by definition, for independent d ≥ 1 and n:
     dimension of the boundary, information per distinction, entropy of n cells. *)
-Theorem distinction_boundary_entropy : forall (d n : nat),
+Theorem boundary_three_definitional_equalities : forall (d n : nat),
   (S O <= d)%nat ->
   (boundary_dim d + S O = d)%nat /\
   info_per_distinction == 1 /\

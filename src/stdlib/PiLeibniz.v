@@ -81,7 +81,7 @@ Qed.
 (*  BOUNDS: the sum at K=4 lies between the sums at K=3 and K=2        *)
 (* ================================================================== *)
 
-Lemma pi_in_interval :
+Lemma pi_leib_3_lt_4_lt_2 :
   pi_leibniz 3 < pi_leibniz 4 /\
   pi_leibniz 4 < pi_leibniz 2.
 Proof.
@@ -113,7 +113,7 @@ Proof.
   split; [|split; [|split; [|split]]].
   - exact pi_leib_0.
   - exact pi_leib_4.
-  - exact (proj1 pi_in_interval).
-  - exact (proj2 pi_in_interval).
+  - exact (proj1 pi_leib_3_lt_4_lt_2).
+  - exact (proj2 pi_leib_3_lt_4_lt_2).
   - exact leib_step_decreasing.
 Qed.

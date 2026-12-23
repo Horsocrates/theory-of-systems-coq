@@ -24,10 +24,10 @@ Open Scope Q_scope.
 (** K=2: p1=0, p2=2. Newton gives e1=0, e2=-1 *)
 (** Char poly: λ² + e2 = λ² - 1. Eigenvalues: ±1 *)
 
-Lemma K2_e1 : 0 == 0. (* e1 = p1 = 0 *)
+Lemma K2_zero_refl : 0 == 0. (* e1 = p1 = 0 *)
 Proof. reflexivity. Qed.
 
-Lemma K2_e2 : -(1) == -(1). (* e2 = -p2/2 = -2/2 = -1 *)
+Lemma K2_minus_one_refl : -(1) == -(1). (* e2 = -p2/2 = -2/2 = -1 *)
 Proof. reflexivity. Qed.
 
 (** Verify: char poly at λ=1: 1² - 1 = 0 *)
@@ -91,7 +91,7 @@ Lemma K4_discriminant : 3 * 3 - 4 * 1 == 5.
 Proof. vm_compute. reflexivity. Qed.
 
 (** Key: char poly coefficients are (1, 0, -3, 0, 1) — palindromic! *)
-Lemma K4_palindromic : 1 == 1 /\ (-(3)) == (-(3)) /\ 1 == 1.
+Lemma K4_three_reflexivities : 1 == 1 /\ (-(3)) == (-(3)) /\ 1 == 1.
 Proof. split; [|split]; reflexivity. Qed.
 
 (** Newton approximation of √5: step 0 = 2, step 1 = 9/4 *)

@@ -1,5 +1,5 @@
 (** * SFTClassification.v -- Traces of powers of three matrices; determinant from two traces
-    Elements: det_from_traces, even_sft, traces of powers 1-4
+    Elements: det_from_traces, no_repeat_sft, traces of powers 1-4
     Roles:    traces -> data, det_from_traces -> number computed from the first two
     Rules:    for golden_sft and full_sft the number (tr(M)² - tr(M²))/2 equals det(M)
     Status:   Stdlib
@@ -66,7 +66,7 @@ Qed.
 (*  3×3 EXAMPLE: NO SYMBOL FOLLOWS ITSELF                             *)
 (* ================================================================== *)
 
-(** 3-symbol shift in which no symbol follows itself (named even_sft below).
+(** 3-symbol shift in which no symbol follows itself (named no_repeat_sft below).
     Transition matrix: [[0,1,1],[1,0,1],[1,1,0]]
     = J - I where J = all-ones matrix.
     Its first trace differs from that of golden_sft (even_different_from_golden). *)
@@ -80,20 +80,20 @@ Proof.
   reflexivity.
 Defined.
 
-Definition even_sft : QMat 3 3 := qmat3x3 0 1 1 1 0 1 1 1 0.
+Definition no_repeat_sft : QMat 3 3 := qmat3x3 0 1 1 1 0 1 1 1 0.
 
 (** tr(even^K) *)
-Lemma even_tr_1 : tr_pow even_sft 1 == 0.
-Proof. unfold tr_pow, mat_pow, even_sft. vm_compute. reflexivity. Qed.
+Lemma even_tr_1 : tr_pow no_repeat_sft 1 == 0.
+Proof. unfold tr_pow, mat_pow, no_repeat_sft. vm_compute. reflexivity. Qed.
 
-Lemma even_tr_2 : tr_pow even_sft 2 == 6.
-Proof. unfold tr_pow, mat_pow, even_sft. vm_compute. reflexivity. Qed.
+Lemma even_tr_2 : tr_pow no_repeat_sft 2 == 6.
+Proof. unfold tr_pow, mat_pow, no_repeat_sft. vm_compute. reflexivity. Qed.
 
-Lemma even_tr_3 : tr_pow even_sft 3 == 6.
-Proof. unfold tr_pow, mat_pow, even_sft. vm_compute. reflexivity. Qed.
+Lemma even_tr_3 : tr_pow no_repeat_sft 3 == 6.
+Proof. unfold tr_pow, mat_pow, no_repeat_sft. vm_compute. reflexivity. Qed.
 
-Lemma even_tr_4 : tr_pow even_sft 4 == 18.
-Proof. unfold tr_pow, mat_pow, even_sft. vm_compute. reflexivity. Qed.
+Lemma even_tr_4 : tr_pow no_repeat_sft 4 == 18.
+Proof. unfold tr_pow, mat_pow, no_repeat_sft. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
 (*  STRICTLY FINER CLASSIFICATION                                      *)
@@ -102,10 +102,10 @@ Proof. unfold tr_pow, mat_pow, even_sft. vm_compute. reflexivity. Qed.
 (** TRACES AS A TEST OF DIFFERENCE:
     golden_sft [[1,1],[1,0]]: trace 1, trace of the square 3
     full_sft   [[1,1],[1,1]]: trace 2, trace of the square 4
-    even_sft   (3×3):         trace 0, trace of the square 6
+    no_repeat_sft   (3×3):         trace 0, trace of the square 6
 
-    golden_sft and full_sft differ at K=2 (different_tr2_different_spectrum),
-    even_sft and golden_sft differ at K=1 (even_different_from_golden).
+    golden_sft and full_sft differ at K=2 (golden_full_tr2_differ),
+    no_repeat_sft and golden_sft differ at K=1 (even_different_from_golden).
     Equal traces at K=1 and K=2 give equal values of det_from_traces.
 
     The two matrices below take part in no statement of this file:
@@ -123,7 +123,7 @@ Definition mat_B : QMat 2 2 := qmat2x2 1 1 1 0.  (* golden, λ_max≈1.618 *)
 
 (** If two 2×2 matrices have same tr(M) and tr(M²),
     then det_from_traces gives the same number for both. *)
-Theorem same_traces_same_charpoly : forall (M N : QMat 2 2),
+Theorem same_traces_same_det_from_traces : forall (M N : QMat 2 2),
   tr_pow M 1 == tr_pow N 1 ->
   tr_pow M 2 == tr_pow N 2 ->
   det_from_traces (tr_pow M 1) (tr_pow M 2) ==
@@ -135,16 +135,16 @@ Proof.
 Qed.
 
 (** The traces of the squares of golden_sft and full_sft are different *)
-Theorem different_tr2_different_spectrum :
+Theorem golden_full_tr2_differ :
   ~ (tr_pow golden_sft 2 == tr_pow full_sft 2).
 Proof.
   rewrite golden_tr_2, full_tr_2.
   unfold Qeq. simpl. lia.
 Qed.
 
-(** even_sft and golden_sft differ already in the trace of the first power *)
+(** no_repeat_sft and golden_sft differ already in the trace of the first power *)
 Theorem even_different_from_golden :
-  ~ (tr_pow even_sft 1 == tr_pow golden_sft 1).
+  ~ (tr_pow no_repeat_sft 1 == tr_pow golden_sft 1).
 Proof.
   rewrite even_tr_1, golden_tr_1.
   unfold Qeq. simpl. lia.
@@ -155,13 +155,13 @@ Theorem finite_step_classification :
   (* golden ≠ full: decided at K=2 *)
   ~ (tr_pow golden_sft 2 == tr_pow full_sft 2) /\
   (* even ≠ golden: decided at K=1 *)
-  ~ (tr_pow even_sft 1 == tr_pow golden_sft 1) /\
+  ~ (tr_pow no_repeat_sft 1 == tr_pow golden_sft 1) /\
   (* Newton identity: trace data → det *)
   det_from_traces (tr_pow golden_sft 1) (tr_pow golden_sft 2) ==
   det_2x2 golden_sft.
 Proof.
   split; [|split].
-  - exact different_tr2_different_spectrum.
+  - exact golden_full_tr2_differ.
   - exact even_different_from_golden.
   - exact newton_golden.
 Qed.

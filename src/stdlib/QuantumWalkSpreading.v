@@ -61,9 +61,9 @@ Proof. vm_compute. reflexivity. Qed.
 (* ------------------------------------------------------------------ *)
 
 Definition sigma2_quantum_4 : Q := 5.
-Definition sigma2_quantum_5 : Q := 37 # 4.
-Definition sigma2_quantum_6 : Q := 51 # 4.
-Definition sigma2_quantum_7 : Q := 73 # 4.
+Definition second_moment_const_5 : Q := 37 # 4.
+Definition second_moment_const_6 : Q := 51 # 4.
+Definition second_moment_const_7 : Q := 73 # 4.
 
 (* Quantum exceeds classical at K=4 *)
 Lemma quantum_exceeds_classical_K4 :
@@ -71,12 +71,12 @@ Lemma quantum_exceeds_classical_K4 :
 Proof. unfold sigma2_quantum_4, sigma2_classical. unfold Qlt. simpl. lia. Qed.
 
 Lemma quantum_exceeds_classical_K5 :
-  sigma2_quantum_5 > sigma2_classical 5%nat.
-Proof. unfold sigma2_quantum_5, sigma2_classical. unfold Qlt. simpl. lia. Qed.
+  second_moment_const_5 > sigma2_classical 5%nat.
+Proof. unfold second_moment_const_5, sigma2_classical. unfold Qlt. simpl. lia. Qed.
 
 Lemma quantum_exceeds_classical_K6 :
-  sigma2_quantum_6 > sigma2_classical 6%nat.
-Proof. unfold sigma2_quantum_6, sigma2_classical. unfold Qlt. simpl. lia. Qed.
+  second_moment_const_6 > sigma2_classical 6%nat.
+Proof. unfold second_moment_const_6, sigma2_classical. unfold Qlt. simpl. lia. Qed.
 
 (* Ratio at K=4: quantum/classical = 5/4 *)
 Lemma spreading_ratio_K4 :
@@ -84,8 +84,8 @@ Lemma spreading_ratio_K4 :
 Proof. vm_compute. reflexivity. Qed.
 
 Lemma quantum_exceeds_classical_K7 :
-  sigma2_quantum_7 > sigma2_classical 7%nat.
-Proof. unfold sigma2_quantum_7, sigma2_classical. unfold Qlt. simpl. lia. Qed.
+  second_moment_const_7 > sigma2_classical 7%nat.
+Proof. unfold second_moment_const_7, sigma2_classical. unfold Qlt. simpl. lia. Qed.
 
 (* Quantum advantage delta = sigma2_q - sigma2_c *)
 Lemma quantum_advantage_K4 :
@@ -93,5 +93,5 @@ Lemma quantum_advantage_K4 :
 Proof. vm_compute. reflexivity. Qed.
 
 Lemma quantum_advantage_K5 :
-  sigma2_quantum_5 - sigma2_classical 5%nat == 17 # 4.
+  second_moment_const_5 - sigma2_classical 5%nat == 17 # 4.
 Proof. vm_compute. reflexivity. Qed.

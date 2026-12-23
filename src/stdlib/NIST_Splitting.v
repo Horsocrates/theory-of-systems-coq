@@ -80,7 +80,7 @@ Proof.
 Qed.
 
 (** Absolute difference below 1/50, weaker than he_close_to_nist *)
-Lemma he_relative_small : Qabs he_diff < 1 # 50.
+Lemma he_diff_abs_lt_1_50 : Qabs he_diff < 1 # 50.
 Proof. rewrite he_diff_abs. lra. Qed.
 
 (* ================================================================== *)

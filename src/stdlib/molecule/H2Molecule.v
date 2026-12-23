@@ -90,14 +90,14 @@ Lemma H2_all_negative :
 Proof. unfold E_H2. simpl. repeat split; lra. Qed.
 
 (** Six of the nine entries are below -1; those at 0.8, 2.4 and 3.0 are above *)
-Lemma H2_all_bound :
+Lemma E_H2_six_rows_lt_minus_one :
   E_H2 10 < -(1) /\ E_H2 12 < -(1) /\
   E_H2 14 < -(1) /\ E_H2 16 < -(1) /\
   E_H2 18 < -(1) /\ E_H2 20 < -(1).
 Proof. unfold E_H2. simpl. repeat split; lra. Qed.
 
 (** The entry at R = 1.4 a₀ is -1094/1000 *)
-Lemma H2_equilibrium_R : E_H2 14 == -(1094#1000).
+Lemma E_H2_14_value : E_H2 14 == -(1094#1000).
 Proof. unfold E_H2. simpl. vm_compute. reflexivity. Qed.
 
 (** The entry at 1.4 is below -1/2; no H₂⁺ energy enters the statement *)

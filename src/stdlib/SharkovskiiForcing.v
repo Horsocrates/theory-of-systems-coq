@@ -78,7 +78,7 @@ Proof.
 Qed.
 
 (** Synthesis *)
-Theorem period3_forces_all :
+Theorem lucas_all_positive_lucas_6_value :
   (forall n, lucas n > 0) /\
   lucas (S (S (S (S (S (S O)))))) = 18.
 Proof.

@@ -88,7 +88,7 @@ Theorem three_sft_classification :
   (* All have different tr(M^1) *)
   tr_pow golden_sft 1 == 1 /\
   tr_pow full_sft 1 == 2 /\
-  tr_pow even_sft 1 == 0 /\
+  tr_pow no_repeat_sft 1 == 0 /\
   (* Newton identity verified *)
   det_from_traces (tr_pow golden_sft 1) (tr_pow golden_sft 2) ==
   det_2x2 golden_sft /\
@@ -117,7 +117,7 @@ Qed.
 
 Theorem grand_classification_synthesis :
   (* 3×3 exact *)
-  tr_pow even_sft 4 == 18 /\
+  tr_pow no_repeat_sft 4 == 18 /\
   (* The traces of diag_21 and diag_2m1 differ *)
   ~ (tr_pow diag_21 1 == tr_pow diag_2m1 1) /\
   (* Newton's identity works *)

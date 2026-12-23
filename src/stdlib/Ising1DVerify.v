@@ -60,17 +60,17 @@ Proof. unfold lambda_minus. vm_compute. reflexivity. Qed.
 
 (** At β=2, M=4: λ₋/λ₊ = 10/11; tanh(2) ≈ 0.964 is a numerical value, not a theorem *)
 (** Stronger correlations than β=1 (28/37 ≈ 0.757) *)
-Lemma tanh_b2 : lambda_minus 2 4 / lambda_plus 2 4 == 10#11.
+Lemma lambda_ratio_b2 : lambda_minus 2 4 / lambda_plus 2 4 == 10#11.
 Proof. rewrite lambda_minus_b2, lambda_plus_b2. vm_compute. reflexivity. Qed.
 
 Lemma high_beta_stronger :
   ising_correlator 1 4 1 < lambda_minus 2 4 / lambda_plus 2 4.
 Proof.
-  rewrite corr_K1, tanh_b2. lra.
+  rewrite corr_K1, lambda_ratio_b2. lra.
 Qed.
 
 (** SYNTHESIS *)
-Theorem ising_verify_synthesis :
+Theorem ising_corr_values_summary :
   (* Correlator at K=0 is 1 *)
   ising_correlator 1 4 0 == 1 /\
   (* Value at K=1 (β=1, M=4): 28/37 *)

@@ -111,7 +111,7 @@ Lemma expected_dist_8 : expected_random_distance 8 == 4.
 Proof. unfold expected_random_distance. vm_compute. reflexivity. Qed.
 
 (** E/R/R: the comparison of the two rates and the volume 37 < 2^8, gathered together *)
-Theorem clustering_enables_search :
+Theorem rates_and_ball_volume_8 :
   near_success_rate > far_success_rate /\
   ball_volume 8 = 37%nat /\
   (ball_volume 8 < Nat.pow 2 8)%nat.

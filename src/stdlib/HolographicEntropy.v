@@ -32,10 +32,10 @@ Proof. unfold G_newton. reflexivity. Qed.
 (** 4G, the denominator of S = A / (4G); the usual Planck area is G (hbar = c = 1). *)
 Definition planck_area : Q := sphere_area_coefficient * G_newton.
 
-Lemma planck_area_value : planck_area == 1 # 25.
+Lemma four_G_newton_value : planck_area == 1 # 25.
 Proof. unfold planck_area, sphere_area_coefficient, G_newton. vm_compute. reflexivity. Qed.
 
-Lemma planck_area_positive : 0 < planck_area.
+Lemma four_G_newton_positive : 0 < planck_area.
 Proof. unfold planck_area, sphere_area_coefficient, G_newton. reflexivity. Qed.
 
 (* ================================================================== *)
@@ -62,7 +62,7 @@ Proof.
   intros a Ha.
   unfold bekenstein_entropy.
   apply Qle_shift_div_l.
-  - apply planck_area_positive.
+  - apply four_G_newton_positive.
   - ring_simplify. exact Ha.
 Qed.
 
@@ -78,7 +78,7 @@ Proof.
 Qed.
 
 (** An equality of numbers: 4 = 2 x 2; distinctions are not in the statement. *)
-Lemma four_from_binary : sphere_area_coefficient == inject_Z (Z.of_nat (2 * 2)).
+Lemma area_law_factor_eq_2x2 : sphere_area_coefficient == inject_Z (Z.of_nat (2 * 2)).
 Proof. unfold sphere_area_coefficient. vm_compute. reflexivity. Qed.
 
 Lemma entropy_additive : forall a b : Q,
@@ -101,7 +101,7 @@ Proof.
   unfold planck_area, sphere_area_coefficient, G_newton. discriminate.
 Qed.
 
-Theorem holographic_entropy_from_boundary :
+Theorem holographic_constants_summary :
   info_per_distinction == 1 /\
   sphere_area_coefficient == 4 /\
   0 < planck_area.
@@ -110,5 +110,5 @@ Proof.
   - unfold info_per_distinction. reflexivity.
   - split.
     + unfold sphere_area_coefficient. reflexivity.
-    + exact planck_area_positive.
+    + exact four_G_newton_positive.
 Qed.

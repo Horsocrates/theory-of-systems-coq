@@ -143,7 +143,7 @@ Proof.
 Qed.
 
 (** HF error is small: 8967/160000 < 6/100 *)
-Lemma he_hf_error_pct : he_hf_error < 6#100.
+Lemma he_hf_error_lt_6_100 : he_hf_error < 6#100.
 Proof.
   assert (H: he_hf_error == 8967#160000) by (vm_compute; reflexivity).
   rewrite H. lra.

@@ -114,23 +114,23 @@ Qed.
 
 (** Even shift on 3 symbols: only transitions between different symbols *)
 Lemma even_shift_data :
-  mat_trace even_sft == 0 /\
-  tr_pow even_sft 1 == 0 /\
-  tr_pow even_sft 2 == 6.
+  mat_trace no_repeat_sft == 0 /\
+  tr_pow no_repeat_sft 1 == 0 /\
+  tr_pow no_repeat_sft 2 == 6.
 Proof.
   split; [|split]; vm_compute; reflexivity.
 Qed.
 
 (** Even shift has zero fixed points (no symbol maps to itself) *)
 Lemma even_shift_no_fixed_points :
-  tr_pow even_sft 1 == 0.
+  tr_pow no_repeat_sft 1 == 0.
 Proof.
   vm_compute. reflexivity.
 Qed.
 
 (** But has 6 period-2 orbits *)
 Lemma even_shift_period_2 :
-  tr_pow even_sft 2 == 6.
+  tr_pow no_repeat_sft 2 == 6.
 Proof.
   vm_compute. reflexivity.
 Qed.
@@ -167,8 +167,8 @@ Theorem sft_classification_grand_synthesis :
   (* 4. Zeta distinguishes *)
   ~ (orbit_count golden_sft 1 == orbit_count full_sft 1) /\
   (* 5. 3×3 extends naturally *)
-  tr_pow even_sft 1 == 0 /\
-  tr_pow even_sft 2 == 6.
+  tr_pow no_repeat_sft 1 == 0 /\
+  tr_pow no_repeat_sft 2 == 6.
 Proof.
   split; [|split; [|split; [|split; [|split; [|split]]]]].
   - exact (proj1 entropy_strictly_coarser).

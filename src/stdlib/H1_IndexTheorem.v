@@ -99,7 +99,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part IV: Synthesis                                                 *)
 (* ================================================================== *)
 
-Theorem index_theorem_framework :
+Theorem euler_genus_betti_values :
   euler_char 3 3 1 = 1%Z /\
   euler_char 4 6 4 = 2%Z /\
   genus_from_euler 2 == 0 /\

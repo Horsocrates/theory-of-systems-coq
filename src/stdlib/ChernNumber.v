@@ -106,7 +106,7 @@ Lemma phase_transition_at_m0 :
   count_negatives (-(1#2)) = 4%nat /\ count_negatives (1#2) = 3%nat.
 Proof. split; reflexivity. Qed.
 
-Theorem chern_number_synthesis :
+Theorem sign_parity_four_masses :
   is_topological 1 = true /\
   is_topological 3 = true /\
   count_negatives 5 = 0%nat /\

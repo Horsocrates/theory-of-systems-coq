@@ -66,7 +66,7 @@ Theorem E_at_Gamma_value : E_at_Gamma == 3.
 Proof. vm_compute. reflexivity. Qed.
 
 (** Comparison of two constants: 0 < 3 *)
-Theorem K_point_gapless : E_at_K < E_at_Gamma.
+Theorem E_at_K_lt_E_at_Gamma : E_at_K < E_at_Gamma.
 Proof. vm_compute. reflexivity. Qed.
 
 (** The number of bands is set equal to the number of sublattices, 2. *)
@@ -80,5 +80,5 @@ Theorem gap_zero : gap_graphene == 0.
 Proof. vm_compute. reflexivity. Qed.
 
 (** Two constants set to 0 are equal *)
-Theorem semimetal : gap_graphene == E_at_K.
+Theorem gap_graphene_eq_E_at_K : gap_graphene == E_at_K.
 Proof. vm_compute. reflexivity. Qed.
