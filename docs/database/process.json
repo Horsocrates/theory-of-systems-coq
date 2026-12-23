@@ -14749,7 +14749,7 @@
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia Lqa", "stdlib.TheoremBundle", "stdlib.OS1Closure", "stdlib.OS2Closure", "stdlib.OS3Closure", "gauge.CharacterTransfer", "gauge.TransferMatrixProof", "gauge.ProofClosure", "process.ProcessPhysicalSigma", "process.ProcessWeinbergAngle", "process.ProcessSpacetime", "process.ProcessRegge"],
     "err": {
-      "elements": "свидетели: empty_stlattice (пустая пространственно-временная решётка), matrix_mass_gap 1 1 0, sin2_weinberg r_physical, I1/I0_partial, deficit_angle 6, os1/os2/os3_proved.",
+      "elements": "свидетели: empty_stlattice (пустая пространственно-временная решётка), matrix_mass_gap 1 1 0, sin2_weinberg r_physical, I1/I0_partial, deficit_angle 6, os1_small_facts_hold/os2_toy_facts_hold/os3_toy_facts_hold.",
       "roles": "роль файла — РЕЭКСПОРТ; space_reversible/time_irreversible = роли стрелы времени; os*_proved = роли-замыкания OS-аксиом.",
       "rules": "synth_X := exact bundle_X / os_X_proved; содержательные правила — в импортируемых модулях.",
       "p4": "конечная актуальность наследуется (рациональные 289/384, 3/13, 9/20; дискретная стрела времени на конечной решётке). Файл — административное замыкание плейсхолдеров и OS-аксиом, собственного P4-вклада нет."
@@ -14760,11 +14760,11 @@
       {"name": "synth_step11_weinberg", "kind": "Theorem", "role": "sin2_weinberg r_physical == 3/13 (= bundle_weinberg)"},
       {"name": "synth_step11_sigma", "kind": "Theorem", "role": "I1_partial 1 1 / I0_partial 1 1 == 9/20 (= bundle_I1_I0_ratio_b1)"},
       {"name": "synth_pathb_deficit", "kind": "Theorem", "role": "deficit_angle 6 == 0 — плоское пространство (= bundle_deficit_flat)"},
-      {"name": "synth_os_simple_models_summary", "kind": "Theorem", "role": "★ конъюнкция: os1_analyticity ∧ os2_regularity ∧ os3_covariance доказаны (= os1/os2/os3_proved)"},
+      {"name": "synth_os_simple_models_summary", "kind": "Theorem", "role": "★ конъюнкция: os1_analyticity ∧ os2_regularity ∧ os3_covariance доказаны (= os1_small_facts_hold/os2_toy_facts_hold/os3_toy_facts_hold)"},
       {"name": "synth_cleanup3_count", "kind": "Definition", "role": "самоучёт := 7 (РАСХОДИТСЯ с 6 фактическими Qed; не лемма)"}
     ],
     "key_lemmas": [
-      {"name": "synth_os_simple_models_summary", "analysis": "Реэкспорт-конъюнкция трёх аксиом Остервальдера–Шрадера (OS1 аналитичность, OS2 регулярность, OS3 ковариантность) как ДОКАЗАННЫХ — через os1/os2/os3_proved из stdlib.OS{1,2,3}Closure. В этом файле — лишь сборка трёх `exact`; содержательное «замыкание» OS-аксиом (классически — гарантии евклидовой реконструкции КТП) лежит в импортируемых Closure-файлах. Над-брендирование возможно на уровне ИСТОЧНИКОВ (формализованы ли OS честно или ослаблены — здесь не видно); сам Cleanup3 только переносит их вердикт.", "tags": ["osterwalder-schrader", "re-export", "OS-axioms", "physics-flavoured"]},
+      {"name": "synth_os_simple_models_summary", "analysis": "Реэкспорт-конъюнкция трёх аксиом Остервальдера–Шрадера (OS1 аналитичность, OS2 регулярность, OS3 ковариантность) как ДОКАЗАННЫХ — через os1_small_facts_hold/os2_toy_facts_hold/os3_toy_facts_hold из stdlib.OS{1,2,3}Closure. В этом файле — лишь сборка трёх `exact`; содержательное «замыкание» OS-аксиом (классически — гарантии евклидовой реконструкции КТП) лежит в импортируемых Closure-файлах. Над-брендирование возможно на уровне ИСТОЧНИКОВ (формализованы ли OS честно или ослаблены — здесь не видно); сам Cleanup3 только переносит их вердикт.", "tags": ["osterwalder-schrader", "re-export", "OS-axioms", "physics-flavoured"]},
       {"name": "synth_empty_lattice_reversibility", "analysis": "Реэкспорт дискретной стрелы времени: пространство обратимо, время необратимо на пустой пространственно-временной решётке empty_stlattice (из ProcessSpacetime). Делегировано целиком; «стрела времени» проверяется на тривиальной (пустой) решётке — это иллюстрация асимметрии определений space/time, не теорема о термодинамической стреле.", "tags": ["arrow-of-time", "re-export", "spacetime", "physics-flavoured"]}
     ],
     "classical_counterpart": "Мишени классичны и доказаны НЕ здесь: евклидова аксиоматика Остервальдера–Шрадера (реконструкция вигнеровской КТП), стрела времени, щель масс YM, угол Вайнберга, натяжение струны, дефицит-угол Редже. Файл ничего к ним не добавляет — заменяет True-заглушки на `exact`. ВНИМАНИЕ к над-брендированию: 'OS axioms now proved' и delegated 'mass gap' — вердикты импортируемых файлов, честность зависит от них, не от этого файла.",
