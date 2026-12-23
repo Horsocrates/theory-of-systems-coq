@@ -37,7 +37,7 @@ Definition step4_rg_contraction_connected :=
 Definition step5_physical_mass_positive_connected :=
   YMLevel4Complete.step5_physical_mass_positive.
 
-Definition yang_mills_continuum_mass_gap_connected :=
+Definition lattice_gap_beta_1_2_connected :=
   YMLevel4Complete.yang_mills_continuum_mass_gap.
 
 Definition clay_mass_gap_positive_connected :=
@@ -46,7 +46,7 @@ Definition clay_mass_gap_positive_connected :=
 Definition clay_reflection_positivity_connected :=
   YMLevel4Complete.clay_reflection_positivity.
 
-Definition clay_cluster_property_connected :=
+Definition gap_M0_double_complement_pos_connected :=
   YMLevel4Complete.clay_cluster_property.
 
 Definition ym_level4_achieved_connected :=
@@ -57,13 +57,13 @@ Definition ym_level4_achieved_connected :=
 (* === YMLevel5Complete connections === *)
 (* Names of the statements clay_os1 - clay_os5 *)
 
-Definition clay_os1_connected :=
+Definition two_point_at_zero_connected :=
   YMLevel5Complete.clay_os1.
 
 Definition clay_os2_connected :=
   YMLevel5Complete.clay_os2.
 
-Definition clay_os3_connected :=
+Definition two_point_reflexive_connected :=
   YMLevel5Complete.clay_os3.
 
 Definition clay_os4_connected :=
@@ -72,10 +72,10 @@ Definition clay_os4_connected :=
 Definition clay_os5_connected :=
   YMLevel5Complete.clay_os5.
 
-Definition clay_wightman_connected :=
+Definition gap_and_qmult_comm_connected :=
   YMLevel5Complete.clay_wightman.
 
-Definition three_millennium_complete_connected :=
+Definition gap_M0_and_ratio_values_connected :=
   YMLevel5Complete.three_millennium_complete.
 
 (* clay_os1: a power with exponent 0 is 1; clay_os3: a value equals itself *)
@@ -89,7 +89,7 @@ Definition gap1_PROVED_connected :=
 Definition gap9_PROVED_connected :=
   ProofClosure.gap9_mass_gap_PROVED.
 
-Definition yang_mills_mass_gap_FINAL_connected :=
+Definition diagonal_matrix_gap_M0_connected :=
   ProofClosure.yang_mills_mass_gap_FINAL.
 
 Definition all_nine_gaps_closed_connected :=
@@ -155,7 +155,7 @@ Definition ym_lattice_os_summary_connected :=
 Definition yang_mills_wall_breach_connected :=
   YMWallBreach.yang_mills_wall_breach.
 
-Definition ym_wall_broken_connected :=
+Definition diagonal_and_gap_M0_pos_connected :=
   YMWallBreach.ym_wall_broken.
 
 (* === WallTheorem connections === *)
@@ -171,12 +171,12 @@ Definition wall_main_connected :=
 Definition wall_breach_complete_connected :=
   WallBreachSynthesis.wall_breach_complete.
 
-Definition breach_main_connected :=
+Definition corrected_gap_summary_connected :=
   WallBreachSynthesis.breach_main.
 
 (* === YM3DComplete connections === *)
 
-Definition yang_mills_3plus1D_complete_connected :=
+Definition combined_gap_bounds_connected :=
   YM3DComplete.yang_mills_3plus1D_complete.
 
 (* === Synthesis === *)

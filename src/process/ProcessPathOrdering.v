@@ -149,7 +149,7 @@ Theorem plaquette_gauge_invariant_na :
 Proof. intros. apply wilson_loop_gauge_invariant_concrete. Qed.
 
 (** The action of the empty list is 0 for every beta *)
-Theorem non_abelian_gauge_from_err :
+Theorem plaquette_action_nil_zero :
   (* Same statement as plaquette_empty above. *)
   (* E/R/R and non-commuting matrices do not enter it. *)
   (* That order matters is shown by path_order_matters *)

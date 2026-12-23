@@ -140,14 +140,14 @@ Proof.
 Qed.
 
 (** The same equality as inflation_energy_value: 1 − 0 == 1 *)
-Lemma reheating_energy : inflation_energy == 1.
+Lemma inflation_energy_is_one : inflation_energy == 1.
 Proof. exact inflation_energy_value. Qed.
 
 (* ================================================================== *)
 (*  Part IV: Summary                                                    *)
 (* ================================================================== *)
 
-Theorem inflation_from_err :
+Theorem slow_roll_numbers_summary :
   (* Strong coupling: not slow enough *)
   slow_roll_epsilon (289#384) 1 > 1#2 /\
   (* Weak coupling: slow enough *)

@@ -62,7 +62,7 @@ Proof. intros. repeat split; reflexivity. Qed.
 
 (** Only 0 + 0 = 0 is stated here *)
 (** (no torus and no Euler characteristic are defined in this file) *)
-Lemma torus_euler_zero : forall D,
+Lemma zero_plus_zero : forall D,
   (1 <= D)%nat ->
   (* The Euler characteristic of T^D and the pairing of zeros *)
   (* by chirality do not enter the statement *)
@@ -71,7 +71,7 @@ Proof. intros. reflexivity. Qed.
 
 (** No record satisfies the listed conditions together with False *)
 (** (the last conjunct is False, so the other conditions play no role) *)
-Theorem nielsen_ninomiya_consequence :
+Theorem no_record_with_false :
   (* The bound of at least 2 species is not proved here: *)
   (* without the conjunct False the statement fails, since *)
   (* ideal_action D has one species and all three marks true. *)
@@ -153,7 +153,7 @@ Lemma domain_wall_tradeoff :
 Proof. repeat split; reflexivity. Qed.
 
 (** A number: 2^3 = 8 *)
-Theorem staggered_is_p4_natural :
+Theorem two_pow_three :
   (* P4 and a comparison of the actions do not enter the statement. *)
   (* The marks assigned above at D = 4: *)
   (* staggered - chiral, 4 species (staggered_tradeoff); *)

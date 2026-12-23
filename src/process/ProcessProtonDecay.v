@@ -38,7 +38,7 @@ Lemma alpha_gut_sq : alpha_gut * alpha_gut == 49 # 7744.
 Proof. unfold alpha_gut, Qeq. simpl. lia. Qed.
 
 (** A number equals itself: 7744/49 ≈ 158; alpha_gut is not in the statement *)
-Lemma inv_alpha_sq : (7744 # 49) == 7744 # 49.
+Lemma ratio_7744_49_reflexive : (7744 # 49) == 7744 # 49.
 Proof. reflexivity. Qed.
 
 (** GUT to Z mass ratio: 2^46 *)
@@ -74,12 +74,12 @@ Proof. reflexivity. Qed.
 Definition hyperk_sensitivity : nat := 35%nat.
 
 (** 34 < 35: both numbers are set by definition above *)
-Lemma testable_prediction :
+Lemma lifetime_exponent_lt_hyperk :
   (proton_lifetime_exponent < hyperk_sensitivity)%nat.
 Proof. unfold proton_lifetime_exponent, hyperk_sensitivity. lia. Qed.
 
 (** Decay exists (GUT → baryon violation) *)
-Lemma decay_from_gut : 0 < alpha_gut.
+Lemma alpha_gut_positive : 0 < alpha_gut.
 Proof. exact alpha_gut_pos. Qed.
 
 (** Lifetime positive (> 0) *)
@@ -94,7 +94,7 @@ Proof. unfold proton_lifetime_exponent. lia. Qed.
     τ_p > 10³⁴ years (Super-Kamiokande)
     Our estimate: ≈ 10³⁴ years (consistent) *)
 
-Lemma consistent_with_SK :
+Lemma lifetime_exponent_ge_34 :
   (34 <= proton_lifetime_exponent)%nat.
 Proof. unfold proton_lifetime_exponent. lia. Qed.
 
@@ -110,14 +110,14 @@ Proof. unfold log2_gut_to_z. lia. Qed.
 (*  Part IV: Summary                                                    *)
 (* ================================================================== *)
 
-Theorem proton_decay_from_gut :
+Theorem gut_numbers_summary :
   0 < alpha_gut /\
   (proton_lifetime_exponent < hyperk_sensitivity)%nat /\
   alpha_gut < 1.
 Proof.
   split; [|split].
   - exact alpha_gut_pos.
-  - exact testable_prediction.
+  - exact lifetime_exponent_lt_hyperk.
   - exact alpha_gut_small.
 Qed.
 
@@ -132,5 +132,5 @@ Proof.
   split; [|split].
   - exact alpha_gut_small.
   - reflexivity.
-  - exact testable_prediction.
+  - exact lifetime_exponent_lt_hyperk.
 Qed.

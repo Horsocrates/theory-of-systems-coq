@@ -15,22 +15,22 @@ Open Scope Q_scope.
 
 (* === LatticeOS1_Analyticity connections === *)
 
-Definition os1_analyticity_connected :=
+Definition unnorm_power_zero_connected :=
   LatticeOS1_Analyticity.os1_analyticity.
 
 Definition os1_on_lattice_connected :=
   LatticeOS1_Analyticity.os1_on_lattice.
 
-Definition os1_process_connected :=
+Definition gap_M0_pos_beta_1_2_connected :=
   LatticeOS1_Analyticity.os1_process.
 
 Definition os1_summary_connected :=
   LatticeOS1_Analyticity.os1_summary.
 
-Definition polynomial_is_analytic_connected :=
+Definition bessel_partial_at_zero_connected :=
   LatticeOS1_Analyticity.polynomial_is_analytic.
 
-Definition eigenvalue_analytic_in_beta_connected :=
+Definition bessel_even_nonneg_connected :=
   LatticeOS1_Analyticity.eigenvalue_analytic_in_beta.
 
 (* Physical: correlation functions are analytic in coupling *)
@@ -56,7 +56,7 @@ Definition connected_exponential_decay_connected :=
 
 (* === LatticeOS3_Covariance connections === *)
 
-Definition os3_covariance_connected :=
+Definition two_point_unnorm_reflexive_connected :=
   LatticeOS3_Covariance.os3_covariance.
 
 Definition os3_on_lattice_connected :=
@@ -65,10 +65,10 @@ Definition os3_on_lattice_connected :=
 Definition os3_summary_connected :=
   LatticeOS3_Covariance.os3_summary.
 
-Definition translation_invariance_connected :=
+Definition two_point_unnorm_at_zero_connected :=
   LatticeOS3_Covariance.translation_invariance.
 
-Definition hypercubic_invariance_connected :=
+Definition eigenvalue_zero_nonneg_connected :=
   LatticeOS3_Covariance.hypercubic_invariance.
 
 (* Physical: Euclidean covariance on the lattice *)
@@ -89,13 +89,13 @@ Definition os_wightman_complete_connected :=
 
 (* === FormalAnalytic connections === *)
 
-Definition os1_formal_connected :=
+Definition value_is_fraction_connected :=
   FormalAnalytic.os1_formal.
 
 Definition analyticity_summary_connected :=
   FormalAnalytic.analyticity_summary.
 
-Definition mass_gap_analytic_connected :=
+Definition gap_value_is_fraction_connected :=
   FormalAnalytic.mass_gap_analytic.
 
 (* is_lattice_analytic asks only that a value is a fraction: true for any f *)
@@ -112,13 +112,13 @@ Definition tempered_summary_connected :=
 
 (* === FormalSO4 connections === *)
 
-Definition os3_formal_connected :=
+Definition equal_distance_equal_value_connected :=
   FormalSO4.os3_formal.
 
 Definition so4_summary_connected :=
   FormalSO4.so4_summary.
 
-Definition correlation_SO4_connected :=
+Definition correlation_equal_distance_connected :=
   FormalSO4.correlation_SO4.
 
 (* is_SO4_invariant asks only that equal distances give equal values *)

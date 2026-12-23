@@ -55,7 +55,7 @@ Theorem wave5_proton :
   0 < alpha_gut /\
   (proton_lifetime_exponent < hyperk_sensitivity)%nat.
 Proof.
-  split; [exact alpha_gut_pos | exact testable_prediction].
+  split; [exact alpha_gut_pos | exact lifetime_exponent_lt_hyperk].
 Qed.
 
 (** Inflation: enough e-folds at weak coupling *)
@@ -137,7 +137,7 @@ Proof.
   split; [|split; [|split; [|split]]].
   - exact (boundary_le_bulk 2 3 ltac:(lia) ltac:(lia)).
   - unfold planck_length_sq. lra.
-  - exact testable_prediction.
+  - exact lifetime_exponent_lt_hyperk.
   - exact enough_efolds.
   - exact classical_limit_concrete.
 Qed.
@@ -200,5 +200,5 @@ Proof.
   split; [|split].
   - exact (boundary_le_bulk 2 3 ltac:(lia) ltac:(lia)).
   - exact alpha_gut_pos.
-  - exact testable_prediction.
+  - exact lifetime_exponent_lt_hyperk.
 Qed.

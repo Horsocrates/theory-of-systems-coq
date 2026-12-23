@@ -153,7 +153,7 @@ Proof.
 Qed.
 
 (** A numeric check; the comments inside list the context *)
-Theorem higgs_potential_derived :
+Theorem three_thirteenths_pos :
   (* The statement below is only 0 < 3/13. *)
   (* Context formulas, not proved by this theorem: *)
   (* mu^2 = (g^2+g'^2)/8 *)

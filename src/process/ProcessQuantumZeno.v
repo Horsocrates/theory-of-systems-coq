@@ -122,7 +122,7 @@ Proof.
 Qed.
 
 (** Corresponding survival is positive for n≥1 *)
-Lemma zeno_gets_stronger : forall n,
+Lemma survival_at_interval_pos : forall n,
   (1 <= n)%nat ->
   survival_prob (measurement_interval n) > 0.
 Proof.
@@ -137,7 +137,7 @@ Qed.
 (*  Part IV: Summary                                                    *)
 (* ================================================================== *)
 
-Theorem zeno_from_p4_l3 :
+Theorem survival_at_one_tenth :
   survival_prob (1#10) == 99 # 100.
 Proof. exact zeno_one_step. Qed.
 

@@ -298,7 +298,7 @@ Qed.
 (** Two chosen sequences side by side: *)
 (** 30/(n+1)² has no PMG (free_particle_no_pmg); *)
 (** w + w·(1/2)^n has PMG for w > 0. A potential and a mass do not enter *)
-Theorem confinement_creates_mass : forall w,
+Theorem geo_gap_pmg_square_gap_none : forall w,
   0 < w ->
   (has_process_mass_gap (confined_gap_geo w)) *
   (has_process_mass_gap schrodinger_gap_process -> False).
@@ -317,4 +317,4 @@ Check laplacian_eigenvalue_monotone_k. Check laplacian_eigenvalue_decreasing_n.
 Check schrodinger_gap. Check schrodinger_gap_pos. Check schrodinger_gap_decreasing.
 Check free_particle_no_pmg.
 Check confined_gap_geo. Check confined_gap_geo_lower. Check confined_gap_geo_decreasing.
-Check confined_has_pmg. Check confinement_creates_mass.
+Check confined_has_pmg. Check geo_gap_pmg_square_gap_none.

@@ -117,7 +117,7 @@ Definition fermion_has_mass (sys_family : nat -> ERRSystem) : Prop :=
     forall n, eps <= fermion_gap (sys_family n).
 
 (** Connection to gauge sector *)
-Theorem unified_mass_spectrum :
+Theorem fermion_gap_pos_nonempty :
   (* From one E/R/R system: *)
   (* Symmetric Rules -> boson masses (gauge gap) *)
   (* Antisymmetric Rules -> fermion masses (fermion gap) *)
@@ -137,7 +137,7 @@ Theorem fermion_gap_scales :
 Proof. intros. apply fermion_gap_eq. exact H. Qed.
 
 (** Levels do not decrease with the number k *)
-Theorem fermion_mass_criterion :
+Theorem fermion_levels_nondecreasing :
   (* fermion_has_mass is only defined above: a positive lower bound *)
   (* for the gaps of a family of lattices. The statement here does *)
   (* not use it and gives no criterion of mass. *)
@@ -151,7 +151,7 @@ Proof. intros. apply fermion_eigenvalue_increasing. exact H. Qed.
 (* ================================================================== *)
 
 (** Every Rule is its symmetric part plus its antisymmetric part *)
-Theorem fermion_gauge_coupling :
+Theorem rule_sym_antisym_split :
   (* No gauge transformation enters the statement. *)
   (* The minimal coupling D = d + A is not formalized here. *)
   (* Below, A is the antisymmetric part, not a gauge field. *)
@@ -161,7 +161,7 @@ Theorem fermion_gauge_coupling :
 Proof. intros. apply rule_decomposition. Qed.
 
 (** The level k = 0 is zero for every n *)
-Theorem fermion_determinant_finite :
+Theorem fermion_level_zero :
   (* No determinant is defined in this file, *)
   (* and fermion doubling is not treated in it. *)
   (* Proved: eigenvalue at k=0 is zero (same as fermion_eigenvalue_0) *)

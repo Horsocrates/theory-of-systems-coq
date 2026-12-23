@@ -93,7 +93,7 @@ Definition planck_threshold (G_family : nat -> QGeometry)
     (same statement as weak_or_strong).
     A level n with emergence_n < θ ≤ emergence_{n+1} is described by
     planck_threshold; its existence is not proved here. *)
-Theorem planck_interpretation :
+Theorem emergence_below_or_above :
   forall G gc threshold,
     weak_gravity G gc threshold \/ strong_gravity G gc threshold.
 Proof. exact weak_or_strong. Qed.
@@ -138,7 +138,7 @@ Proof. intros. unfold perturbative_correction. apply emergence_nonneg. Qed.
 (** physical_emergence is nonnegative. The premise with eps
     is not needed for the conclusion; an expansion in loops
     is not defined in this file. *)
-Theorem perturbative_regime : forall G gc eps,
+Theorem emergence_nonneg_below_eps : forall G gc eps,
   physical_emergence G gc < eps ->
   (* GR and QFT do not enter the statement, *)
   (* nor does an approximate form of the strict adjunction *)
@@ -185,7 +185,7 @@ Qed.
     BUT: the process adjunction still exists!
     The process gives well-defined physics at every scale. *)
 
-Theorem nonperturbative_still_defined : forall G gc,
+Theorem emergence_nonneg_any_size : forall G gc,
   (* Even when emergence is large:
      physical_emergence is a well-defined rational number.
      The process adjunction still characterizes the system.
@@ -197,7 +197,7 @@ Proof. intros. apply emergence_nonneg. Qed.
     That it is a rational number follows from its type Q.
     An upper bound and a comparison with the strict adjunction
     are not stated. *)
-Theorem p4_handles_planck :
+Theorem emergence_nonneg_any_config :
   (* The statement has no scale n and no bound from above:
      for each G and gc
      the value physical_emergence G gc
@@ -207,7 +207,7 @@ Theorem p4_handles_planck :
 Proof. intros. apply emergence_nonneg. Qed.
 
 (** Strong coupling: emergence large but still finite *)
-Lemma strong_still_finite : forall G gc threshold,
+Lemma emergence_nonneg_above_threshold : forall G gc threshold,
   strong_gravity G gc threshold ->
   0 <= physical_emergence G gc.
 Proof. intros. apply emergence_nonneg. Qed.
@@ -216,7 +216,7 @@ Proof. intros. apply emergence_nonneg. Qed.
     It is the sum of quantization_strength and backreaction_strength.
     Divergences of quantum gravity are not defined in this file,
     and the statement says nothing about them. *)
-Theorem no_planck_catastrophe :
+Theorem emergence_nonneg_restated :
   forall G gc, 0 <= physical_emergence G gc.
 Proof. exact emergence_nonneg. Qed.
 
@@ -241,11 +241,11 @@ Proof. intros. apply quantization_nonneg. Qed.
     names here the number physical_emergence.
 
     That this number is the sum of quantization_strength and
-    backreaction_strength is info_preserved_in_adjunction below.
+    backreaction_strength is emergence_is_sum below.
     The information paradox of black holes
     is not treated by these statements. *)
 
-Theorem information_in_defect : forall G gc,
+Theorem emergence_nonneg_as_sum : forall G gc,
   (* physical_emergence(G, gc) =
      quantization_strength(G) + backreaction_strength(gc),
      a rational number by its type *)
@@ -257,12 +257,12 @@ Proof. intros. apply emergence_nonneg. Qed.
     The black hole at resolution K has finite emergence.
     The process {emergence_K} characterizes information at every scale.
     Nothing is "lost" — it's all in the process. *)
-Theorem information_resolution :
+Theorem emergence_nonneg_repeated :
   forall G gc, 0 <= physical_emergence G gc.
-Proof. exact information_in_defect. Qed.
+Proof. exact emergence_nonneg_as_sum. Qed.
 
 (** Information is preserved in the process adjunction *)
-Lemma info_preserved_in_adjunction : forall G gc,
+Lemma emergence_is_sum : forall G gc,
   physical_emergence G gc ==
   quantization_strength G + backreaction_strength gc.
 Proof. intros. unfold physical_emergence. reflexivity. Qed.

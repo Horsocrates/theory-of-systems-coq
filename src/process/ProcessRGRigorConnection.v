@@ -109,7 +109,7 @@ Definition rg_gap_positive_1_connected :=
 Definition rg_gap_positive_2_connected :=
   LatticeRG.rg_gap_positive_2.
 
-Definition asymptotic_freedom_holds_connected :=
+Definition b0_beta_square_pos_connected :=
   LatticeRG.asymptotic_freedom_holds.
 
 Definition physical_gap_preserved_connected :=
@@ -139,7 +139,7 @@ Definition rg_unique_fixed_point_flow_connected :=
 Definition rg_preserves_gap_connected :=
   RGFlow.rg_preserves_gap.
 
-Definition rg_gap_to_millennium_connected :=
+Definition rg_contraction_gap_summary_connected :=
   RGFlow.rg_gap_to_millennium.
 
 (* Physical: RG flow has unique IR fixed point *)
@@ -179,7 +179,7 @@ Definition perturbation_summary_connected :=
 
 (* === Synthesis === *)
 
-Theorem rg_rigor_complete :
+Theorem rg_gap_pos_at_1_and_2 :
   (* 8 gauge modules connected *)
   (* NonlinearRG + RGContraction + HigherOrderRG + IrrelevantOperators *)
   (* LatticeRG + RGFlow + RGConvergence + PerturbationRG *)
@@ -211,7 +211,7 @@ Proof.
   - exact (proj1 IrrelevantOperators.all_artifacts_irrelevant).
 Qed.
 
-Theorem rg_perturbation_stable :
+Theorem su2_gap_pos_on_2_4 :
   forall beta_star : Q, 2 <= beta_star -> beta_star <= 4 ->
     0 < SU2TransferMatrix.su2_mass_gap beta_star.
 Proof.

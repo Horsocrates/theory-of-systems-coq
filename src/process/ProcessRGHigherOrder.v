@@ -130,7 +130,7 @@ Proof. unfold rg_gap_chain, n_blocked_eigenvalue. vm_compute. reflexivity. Qed.
 (** At beta=1 the gap at M=1 is greater than the gap at M=0 *)
 (** (same statement as gap_increases_M0_M1) *)
 (** The size of the difference is not bounded in this file *)
-Theorem higher_order_perturbative :
+Theorem gap_M0_lt_M1_beta_1 :
   (* At beta=1: gap(M=1) - gap(M=0) is positive *)
   (* Whether M=0 is a good approximation is not stated; *)
   (* M >= 2 is not treated *)
@@ -138,7 +138,7 @@ Theorem higher_order_perturbative :
 Proof. apply gap_increases_M0_M1. Qed.
 
 (** At beta=1 the squares of t_1 at M=0 and M=1 are less than 1 *)
-Theorem rg_chain_universal :
+Theorem blocked_t1_lt_1_M0_M1 :
   (* Not proved here: for each M, t_1^(2^n) -> 0 *)
   (* and therefore gap chain -> 1 (a role-limit). *)
   (* At M=1 the chain starts farther from 1: rg_gap_chain_M1_vs_M0 *)

@@ -105,7 +105,7 @@ Theorem causality_requires_time :
 Proof. intros. apply pure_space_is_spacelike; auto. Qed.
 
 (** A time edge of positive length is timelike *)
-Theorem no_ftl :
+Theorem time_edge_is_timelike :
   (* Not proved here: to go distance d in space while advancing time t *)
   (* one needs ds^2 <= 0 -> t^2 * tau^2 >= d^2 * ell^2, *)
   (* that is t >= d * ell/tau = d/c. *)
@@ -156,7 +156,7 @@ Definition in_future_light_cone (v w : nat) (paths : list (list STEdge)) : Prop 
   exists p, In p paths /\ (is_timelike p \/ is_null p).
 
 (** The three classes exhaust all paths (same as causal_trichotomy) *)
-Theorem light_cone_grows :
+Theorem path_classes_exhaustive :
   (* Steps, the number of reachable sites and the speed of growth *)
   (* are not formalized in this file. *)
   (* Proved: every path is timelike, null, or spacelike *)
@@ -164,7 +164,7 @@ Theorem light_cone_grows :
 Proof. intros. apply causal_trichotomy. Qed.
 
 (** The empty path is null (same as empty_is_null) *)
-Theorem light_cone_is_process :
+Theorem empty_path_is_null :
   (* No process of cones is defined in this file: *)
   (* in_future_light_cone has no step number, *)
   (* and growth of a cone is not stated. *)
@@ -173,7 +173,7 @@ Theorem light_cone_is_process :
 Proof. apply empty_is_null. Qed.
 
 (** Equality of edge types is decidable *)
-Theorem causal_structure_invariant :
+Theorem edge_types_decidable :
   (* Lorentz transforms are not defined in this file, *)
   (* and invariance of the three classes under them *)
   (* is not stated. *)
@@ -182,7 +182,7 @@ Theorem causal_structure_invariant :
 Proof. exact edge_type_eq_dec. Qed.
 
 (** Every edge is a space edge or a time edge *)
-Theorem causality_from_p4 :
+Theorem edge_types_exhaustive :
   (* P4 is neither a premise nor a part of this statement. *)
   (* The sign of a time edge is set by the definition edge_sign *)
   (* in ProcessLorentzian.v. *)

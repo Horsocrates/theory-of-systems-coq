@@ -112,7 +112,7 @@ Qed.
 Definition uniform_spectrum (delta : Q) : nat -> Q :=
   fun k => delta * (Z.of_nat k # 1).
 
-Lemma uniform_gap_constant : forall delta n,
+Lemma uniform_gap_linear : forall delta n,
   0 < delta ->
   essential_gap_process (uniform_spectrum delta) n == delta * (Z.of_nat (S n) # 1).
 Proof.
@@ -173,5 +173,5 @@ Qed.
 Check essential_gap_process. Check essential_gap_nonneg.
 Check essential_gap_increasing. Check essential_gap_ground_fixed.
 Check isolated_ground. Check isolated_implies_gap_bound. Check isolated_ground_pmg.
-Check uniform_gap_constant.
+Check uniform_gap_linear.
 Check vanishing_gap_pos. Check continuous_spectrum_no_pmg.

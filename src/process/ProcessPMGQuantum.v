@@ -188,7 +188,7 @@ Qed.
 (** quantum_gap g e = fun n => e n - g n *)
 (** Both use has_process_mass_gap Record *)
 
-Theorem quantum_spectral_unified : forall g e,
+Theorem quantum_gap_unfold : forall g e,
   quantum_gap g e = fun n => e n - g n.
 Proof. intros g e. reflexivity. Qed.
 
@@ -208,7 +208,7 @@ Qed.
 
 (** Phase transition: gap vanishes at critical point *)
 (** Physically: PMG failure signals phase boundary *)
-Lemma phase_transition_principle : forall (gap : RealProcess),
+Lemma nonpositive_gap_no_pmg : forall (gap : RealProcess),
   (exists n, gap n <= 0) ->
   has_process_mass_gap gap -> False.
 Proof.
@@ -225,4 +225,4 @@ Check quantum_gap. Check quantum_gap_pos. Check quantum_gap_increasing.
 Check constant_gap_pmg. Check quantum_gap_bounded. Check quantum_gap_nonneg.
 Check ho_gap_constant. Check ho_gap_pos. Check ho_has_mass_gap.
 Check ising_gap_pos. Check ising_constant_pmg. Check ising_constant_gap_pmg.
-Check quantum_spectral_unified. Check pmg_domination. Check phase_transition_principle.
+Check quantum_gap_unfold. Check pmg_domination. Check nonpositive_gap_no_pmg.

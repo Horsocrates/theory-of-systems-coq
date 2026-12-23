@@ -144,7 +144,7 @@ Proof. intros. apply perturbed_sm_0_breaks. exact H. Qed.
 (* ================================================================== *)
 
 (** One species: anomaly-free forces charge = 0 *)
-Theorem combined_most_constraining :
+Theorem one_species_charge_zero :
   (* Same statement as one_species_trivial. *)
   (* is_anomaly_free consists of two conditions for one charge: *)
   (* the cubic sum and the linear sum are zero. *)
@@ -154,7 +154,7 @@ Theorem combined_most_constraining :
 Proof. intros. apply one_species_trivial with n; auto. Qed.
 
 (** The SM generation satisfies the cubic and the linear condition *)
-Theorem sm_simplest_chiral :
+Theorem sm_generation_satisfies_conditions :
   (* Not proved here: among all anomaly-free matter contents with *)
   (* 3 color Roles + 2 weak Roles + 1 hypercharge Role the SM *)
   (* (5 species per generation) has the fewest species *)
@@ -162,7 +162,7 @@ Theorem sm_simplest_chiral :
 Proof. exact sm_anomaly_cancels. Qed.
 
 (** Role constraints from E/R/R *)
-Theorem role_constraints_from_err :
+Theorem opposite_pair_unequal_mult_anomalous :
   (* E/R/R gives: gauge group = product of symmetric groups of Roles *)
   (* Matter = fermionic Rules with charges *)
   (* Anomaly cancellation = constraint on which E/R/R systems are physical *)
@@ -172,7 +172,7 @@ Theorem role_constraints_from_err :
 Proof. intros. apply unequal_mult_not_free. exact H. Qed.
 
 (** The pair (q, -q) is anomaly-free for every rational q *)
-Theorem anomaly_solutions_discrete :
+Theorem vectorlike_pair_any_charge :
   (* Anomaly conditions are polynomial equations over Q *)
   (* The statement gives a whole family of solutions, one for each q, *)
   (* so it does not say that the set of solutions is discrete *)

@@ -128,7 +128,7 @@ Proof.
 Qed.
 
 (** The square of a number equals the square of its opposite *)
-Theorem wick_connects_euclidean_lorentzian :
+Theorem square_of_opposite :
   (* Not proved here: the Euclidean Regge action (Phase 13B) *)
   (* is the Wick rotation of the Lorentzian Regge action, *)
   (* and the mass gaps of the two pictures are equal. *)
@@ -137,7 +137,7 @@ Theorem wick_connects_euclidean_lorentzian :
 Proof. intros. ring. Qed.
 
 (** A double change of sign returns tau^2 *)
-Theorem wick_is_sign_flip :
+Theorem neg_neg_tau_square :
   (* wick_rotate above changes TimeEdge -> SpaceEdge and keeps lengths *)
   (* (wick_all_space, wick_preserves_lengths). *)
   (* That signed_length_sq changes from -tau^2 to +tau^2 *)
