@@ -1,7 +1,7 @@
-(** * CTheoremRG.v — C-theorem connected to RG beta-flow
+(** * CTheoremRG.v — values of C_function next to values of the RG coupling
     Elements: C_rg_step, delta_C, c_theorem_with_coupling
-    Roles:    C decreases along RG, coupling increases (AF)
-    Rules:    UV (large K) has more C than IR (small K)
+    Roles:    C_function 1 < C_function 4; coupling_local 1 0 < coupling_local 1 1
+    Rules:    No map between the coupling and K is given; the c-theorem is a horizon
     Status:   Stdlib
     STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -51,14 +51,14 @@ Proof.
   rewrite C_at_4. rewrite C_at_1. lra.
 Qed.
 
-(** C-theorem with coupling values:
-    Coupling increases (AF) while C decreases (information loss) *)
+(** Four facts side by side: one step of the coupling and one comparison
+    of C_function values; no link between them is stated *)
 Theorem c_theorem_with_coupling :
-  (* Coupling increases along RG *)
+  (* The coupling grows from step 0 to step 1 *)
   coupling_local 1 0 < coupling_local 1 1 /\
-  (* C decreases along RG *)
+  (* C_function 1 against C_function 4 *)
   C_rg_step_1 <= C_rg_step_0 /\
-  (* Both track the same flow: UV to IR *)
+  (* The coupling at steps 0 and 1 *)
   coupling_local 1 0 == 1 /\
   coupling_local 1 1 == 7 # 4.
 Proof.
@@ -71,7 +71,7 @@ Qed.
 
 (** C values form a table:
     K=0: C=0, K=1: C=2/3, K=2: C=1, K=3: C=6/5, K=4: C=4/3
-    Approaching ln(K+1) from below (Pade approximation) *)
+    These are 2K/(K+2), a Pade form of ln(K+1); it stays below 2 for every K *)
 Theorem C_value_table :
   C_function 0 == 0 /\
   C_function 1 == 2#3 /\

@@ -1,7 +1,7 @@
-(** * RGOptimalTransport.v — RG flow as optimal transport between scales
+(** * RGOptimalTransport.v — One coarse-graining step 4→2 as a transport plan
     Elements: rg_plan_4to2, rg_cost_4to2, entropy_uniform_2pt
     Roles:    RG = coarse-graining = transport from fine to coarse
-    Rules:    Cost > 0 (indivisibility), entropy decreases under RG
+    Rules:    typed-in cost 1/2 > 0; approximate entropy on two points is below that on three
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -45,9 +45,9 @@ Definition rg_cost_4to2 : Q :=
 Lemma rg_cost_4to2_value : rg_cost_4to2 == 1 # 2.
 Proof. unfold rg_cost_4to2. lra. Qed.
 
-(** RG COST > 0: coarsening is never free
-    Because: you're destroying distinctions (fine → coarse)
-    Each destroyed distinction has nonzero content (indivisibility) *)
+(** The typed-in cost of the step 4→2 is positive.
+    Reading: coarsening merges two distinctions of the fine level into one.
+    A link between this cost and indivisibility of distinction is a horizon *)
 Theorem rg_cost_positive : 0 < rg_cost_4to2.
 Proof. unfold rg_cost_4to2. lra. Qed.
 
@@ -102,22 +102,22 @@ Proof. rewrite entropy_2pt_value. rewrite entropy_3pt_value. lra. Qed.
 (*  CONNECTION TO EXISTING RG                                          *)
 (* ================================================================== *)
 
-(** THE DEEP CONNECTION:
-    RG flow is IRREVERSIBLE (like heat equation):
-    - Fine → coarse: lose distinctions (cost > 0)
-    - Coarse → fine: cannot recover lost distinctions
-    - Information decreases: entropy of effective theory ≤ entropy of full theory
+(** READING:
+    The step 4→2 merges distinctions of the fine level.
+    - Its typed-in cost is positive (rg_cost_positive)
+    - Two points carry less approximate entropy than three (rg_loses_entropy_strict)
+    - Irreversibility of the RG flow is not stated in this file
 
-    This connects:
-    1. ArrowFromDistinction → irreversibility of distinction
-    2. IndivisibleDistinction → minimum cost of losing one distinction
-    3. OT → exact cost of coarsening
-    4. LatticeRG → concrete β flow
+    Files on neighbouring subjects:
+    1. ArrowFromDistinction (not imported)
+    2. IndivisibleDistinction (not imported)
+    3. ProcessOptimalTransport → the type TransportPlan used here; the cost is typed by hand
+    4. LatticeRG (not imported)
 
-    RG irreversibility = CONSEQUENCE of indivisibility of distinction.
-    You can merge two distinctions into one (coarsen).
-    You cannot split one distinction into two (refine from nothing).
-    Creating a new distinction requires an ACT (P4). *)
+    Irreversibility of RG as a consequence of indivisibility of distinction is a horizon:
+    no theorem here derives it.
+    The step merges two distinctions into one (coarsen);
+    a reverse step (refine) is not defined in this file. *)
 
 Theorem rg_irreversibility :
   (* RG step has positive cost *)

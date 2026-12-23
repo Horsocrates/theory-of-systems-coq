@@ -1,4 +1,4 @@
-(* ProcessWheelerDeWitt.v — QG as eigenvalue problem *)
+(* ProcessWheelerDeWitt.v — A difference operator with a deficit term; two solutions *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
@@ -7,8 +7,8 @@ From ToS Require Import stdlib.ProcessDiscreteOperator.
 From ToS Require Import process.ProcessRegge.
 Open Scope Q_scope.
 
-(** ★ WHEELER-DEWITT: H_grav |Ψ> = 0 *)
-(** On Regge lattice: state = edge lengths, H = kinetic + Regge action *)
+(** ★ Equation of the form H psi = 0, modelled on Wheeler-DeWitt; gravity is a horizon *)
+(** psi is a sequence of fractions, H = -(second difference) + deficit * area, edge length 1 *)
 
 Definition gravity_potential (valence : nat) (ell : Q) : Q :=
   deficit_angle valence * triangle_area ell.
@@ -45,7 +45,7 @@ Proof.
   unfold const_process. ring.
 Qed.
 
-(** WDW eigenvalue: kinetic_n - potential *)
+(** The number n^2 - potential; no lemma relates it to wdw_hamiltonian, where the sign is + *)
 Definition wdw_eigenvalue (valence : nat) (n : nat) : Q :=
   inject_Z (Z.of_nat (n * n)) - gravity_potential valence 1.
 

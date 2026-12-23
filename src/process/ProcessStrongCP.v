@@ -1,10 +1,10 @@
-(** * ProcessStrongCP.v — Strong CP from P4: θ_QCD Dissolved by Finiteness
+(** * ProcessStrongCP.v — Strong CP on a Finite Lattice: a Quadratic Model
 
     Theory of Systems — Process Physics (Wave 2, Phase C1)
 
     Elements: topological charge, winding number, θ vacuum energy, χ_top
-    Roles:    P4 finiteness dissolves strong CP problem
-    Rules:    finite lattice → finite topological sectors → θ=0 natural
+    Roles:    number 2K+1 of sectors, minimum of the form χ·θ²/2
+    Rules:    χ·θ²/2 > 0 for χ > 0 and θ ≠ 0; the value of θ in nature is the horizon
     Status:   complete
 
     STATUS: 39 Qed, 0 Admitted, 0 axioms
@@ -159,8 +159,8 @@ Proof.
   assert (H0 := chi_top_at_1_K0). assert (H1 := chi_top_at_1_K1). lra.
 Qed.
 
-(** Vacuum energy E(θ) = E(0) + χ·θ²/2 (leading order) *)
-(** Minimum at θ=0 when χ > 0 *)
+(** The form χ·θ²/2 is taken as given; E(θ) is not defined in this file *)
+(** For χ > 0 the form is non-negative: theta_zero_is_minimum *)
 Lemma Q_square_nonneg : forall q : Q, 0 <= q * q.
 Proof.
   intros q. destruct (Qlt_le_dec q 0).
@@ -209,8 +209,8 @@ Proof.
   apply Qlt_shift_div_l. lra. lra.
 Qed.
 
-(** The action is real without θ term: S = S_gauge (no i·θ·Q) *)
-(** θ=0 is the DEFAULT, not a choice *)
+(** Adding 0 does not change a number: S = S + 0 *)
+(** Why θ is small in nature is not derived here: horizon *)
 Theorem action_real_at_theta_zero :
   forall S_gauge : Q, S_gauge == S_gauge + 0.
 Proof. intros. ring. Qed.
@@ -229,12 +229,12 @@ Qed.
 (*  Part III: Comparison with CC Resolution (~10 Qed)                 *)
 (* ================================================================== *)
 
-(** Same logical structure as cosmological constant (Phase 42):
-    CC:   Σ_∞ → diverges → 10^120 too large
-    P4:   Σ_K → finite → naturally small
+(** A reading next to the cosmological constant (Phase 42):
+    CC:   a sum over K terms is finite at every stage K
+    P4:   each stage gives a rational number
 
-    Strong CP:   Σ_∞ instantons → θ arbitrary
-    P4:          Σ_K instantons → finite → minimum at 0 *)
+    Strong CP:   a sum over 2K+1 sectors is finite at every stage K
+    P4:          the value of θ is not derived from finiteness here: horizon *)
 
 (** Finite sum principle: K terms of bounded size → bounded sum *)
 (** (Structural fact, concrete instances computed) *)
@@ -325,13 +325,13 @@ Lemma theta_polynomial_degree : forall K,
   (2 * K <= 2 * K)%nat.
 Proof. lia. Qed.
 
-(** The P4 resolution: *)
+(** Three facts in one theorem: *)
 Theorem p4_resolves_strong_cp :
-  (* On finite lattice:
-     1. Topological sectors: finite (≤ 2K+1)
-     2. θ contribution: finite Q-valued polynomial
-     3. E(θ): analytic, minimum at θ=0 (for χ > 0)
-     4. Strong CP dissolved: θ=0 is natural *)
+  (* Stated below:
+     1. The number 2K+1 is positive
+     2. χ·θ²/2 is non-negative for χ > 0
+     3. winding_number [0; 0] = 0
+     The strong CP problem itself stays the horizon *)
   (forall K, (2 * K + 1 > 0)%nat) /\
   (forall theta chi, 0 < chi -> 0 <= chi * theta * theta / 2) /\
   (winding_number [0; 0] = 0%Z).
@@ -347,10 +347,10 @@ Qed.
 (* ================================================================== *)
 
 Theorem strong_cp_summary :
-  (* P4 argument structure:
-     Standard QFT: θ is arbitrary parameter (sum over ∞ instantons)
-     P4 lattice:   θ contribution is finite sum → E(θ) has minimum at 0
-     Resolution:   θ=0 is natural starting point, not fine-tuned *)
+  (* Stated below: 2K+1 > 0; for χ > 0 the form χ·θ²/2 is positive away from θ=0;
+     a bound for the winding number, which is 0.
+     The sum over sectors and E(θ) are not part of the statement.
+     Why θ is small in nature is not derived: horizon *)
   (forall K, (2 * K + 1 > 0)%nat) /\
   (forall chi theta, 0 < chi -> ~(theta == 0) -> 0 < chi * theta * theta / 2) /\
   (forall K, (Z.abs (winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z).
@@ -362,12 +362,12 @@ Proof.
 Qed.
 
 Theorem phase_C1_complete :
-  (* Strong CP from P4:
-     Finite lattice → finite topological sectors
-     E(θ) = E(0) + χ·θ²/2 → minimum at θ=0
-     θ=0 is natural (action is real without θ)
-     Same structure as CC resolution
-     Topology dilutes in large volume *)
+  (* Stated below:
+     the number 2K+1 is positive
+     χ·θ²/2 is non-negative for χ > 0
+     |Q| ≤ K+1 and winding_number [0; 0] = 0
+     Naturalness of θ=0 is not stated
+     A limit of large volume is not stated *)
   (forall K, (2 * K + 1 > 0)%nat) /\
   (forall theta chi, 0 < chi -> 0 <= chi * theta * theta / 2) /\
   (forall K, (Z.abs (winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z) /\

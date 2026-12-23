@@ -1,7 +1,7 @@
 (** * LFunctionQ.v — Dirichlet L-function L(1,chi4) Euler product over Q
     Elements: chi4_prime, L_factor_1, L_product_1, partial products
-    Roles:    chi4 = non-principal character mod 4; L(1,chi4) = pi/4
-    Rules:    Euler product converges to pi/4; concrete values for small primes
+    Roles:    chi4 = non-principal character mod 4; finite products over primes
+    Rules:    three partial products; convergence and the value pi/4 are not proved here
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -79,7 +79,7 @@ Proof. vm_compute. reflexivity. Qed.
 (* --- pi/4 approx --- *)
 Definition pi_over_4_approx : Q := 7854 # 10000.
 
-(* 12: 4-prime product close to pi/4 *)
+(* 12: the 4-prime product is below 7854/10000 + 1/10, a one-sided bound *)
 Lemma L_4_close_to_pi4 :
   L_product_1 [2%nat; 3%nat; 5%nat; 7%nat] - pi_over_4_approx < 1 # 10.
 Proof.
@@ -104,7 +104,7 @@ Proof.
   rewrite H. lra.
 Qed.
 
-(* 15: pi from L — the Leibniz-Euler connection *)
+(* 15: summary of three partial products; pi is not in the statement *)
 Theorem pi_from_L :
   L_product_1 [2%nat; 3%nat] == 3 # 4 /\
   L_product_1 [2%nat; 3%nat; 5%nat] == 15 # 16 /\

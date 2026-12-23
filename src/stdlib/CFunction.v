@@ -1,7 +1,7 @@
-(** * CFunction.v — C-function for lattice RG
-    Elements: C_function, C_monotone
-    Roles:    Entropy capacity at resolution K = max entropy on K+1 states
-    Rules:    Monotone in K → c-theorem: RG (K→K-1) decreases C
+(** * CFunction.v — Approximate entropy of the uniform distribution on K+1 points
+    Elements: C_function, its values at K = 0, 1, 2, 3, 4
+    Roles:    C_function K → entropy of uniform K, with log2_approx for the logarithm
+    Rules:    the five values do not decrease; the c-theorem for an RG flow is a horizon
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -19,16 +19,16 @@ Open Scope Q_scope.
 (*  C-FUNCTION: ENTROPY CAPACITY AT RESOLUTION K                      *)
 (* ================================================================== *)
 
-(** C(K) = maximum entropy achievable with K+1 states
-    = entropy of uniform distribution on K+1 points
-    = H(uniform(K))
+(** C(K) = entropy of uniform distribution on K+1 points
+    = H(uniform(K)), with log2_approx for the logarithm.
+    That this is the maximum on K+1 states is not proved here.
 
     Zamolodchikov c-theorem (2D):
       exists C(g) with dC/dg <= 0 along RG flow, C(g_star) = central charge.
 
-    Our version:
-      C(K) = H(uniform(K)). RG: K to K-1, so C(K) >= C(K-1).
-      The c-theorem is: C is monotone along RG flow. *)
+    Here:
+      C(K) = H(uniform(K)), compared for K from 0 to 4.
+      An RG step and its flow are not defined; the link is a horizon. *)
 
 Definition C_function (K : nat) : Q :=
   discrete_entropy (uniform K).
@@ -63,8 +63,8 @@ Proof. rewrite C_at_2. rewrite C_at_3. lra. Qed.
 Theorem C_monotone_34 : C_function 3 <= C_function 4.
 Proof. rewrite C_at_3. rewrite C_at_4. lra. Qed.
 
-(** UNDER RG: K decreases → C decreases
-    This IS the c-theorem: C is monotone along RG flow. *)
+(** The four inequalities together with C(0) = 0.
+    The c-theorem for an RG flow is not stated here (horizon). *)
 Theorem c_theorem_lattice :
   C_function 0 <= C_function 1 /\
   C_function 1 <= C_function 2 /\
@@ -80,8 +80,8 @@ Proof.
   - exact C_at_0.
 Qed.
 
-(** CONNECTION TO ZAMOLODCHIKOV
+(** ZAMOLODCHIKOV AS A HORIZON
     Zamolodchikov: C(g_UV) ≥ C(g_IR)
-    Our version: C(K_UV) ≥ C(K_IR)
+    Here: C(K) ≤ C(K+1) for K = 0, 1, 2, 3
     UV = large K (fine lattice), IR = small K (coarse)
-    C(2) = 1 ≈ c(free boson). Suggestive. *)
+    No link between C(2) = 1 and a central charge is proved. *)

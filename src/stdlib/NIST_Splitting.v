@@ -1,6 +1,6 @@
-(** * NIST_Splitting.v -- NIST spectral line data vs our predictions
+(** * NIST_Splitting.v -- Two lists of chosen fractions compared
     Elements: nist_splitting_He, our_delta_He, he_close_to_nist
-    Roles:    Compare lattice-predicted splittings to NIST reference data
+    Roles:    three numbers quoted as NIST splittings, three of the form 1/4 - c
     Rules:    All Q arithmetic, no Admitted. Qabs handled via compute-then-lra.
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
@@ -16,7 +16,7 @@ Open Scope Q_scope.
 (*  NIST REFERENCE DATA (as Q constants)                                *)
 (* ================================================================== *)
 
-(** NIST fine-structure splitting for He (in appropriate units) *)
+(** Quoted as a NIST splitting for He; unit and source are not given in this file *)
 Definition nist_splitting_He : Q := 466 # 10000.
 
 (** NIST fine-structure splitting for Li *)
@@ -29,14 +29,14 @@ Definition nist_splitting_Be : Q := 261 # 10000.
 (*  OUR PREDICTIONS                                                     *)
 (* ================================================================== *)
 
-(** Our prediction for He: delta = 1/4 - Z_eff^2/n^2 screening correction.
-    For He: 1/4 - 2029/10000 = 471/10000 *)
+(** For He: 1/4 - 2029/10000 = 471/10000. The number 2029/10000 is
+    chosen; its derivation from screening is a horizon. *)
 Definition our_delta_He : Q := (1#4) - (2029#10000).
 
-(** Our prediction for Li *)
+(** For Li: 1/4 minus the chosen number 2174/10000 *)
 Definition our_delta_Li : Q := (1#4) - (2174#10000).
 
-(** Our prediction for Be *)
+(** For Be: 1/4 minus the chosen number 2239/10000 *)
 Definition our_delta_Be : Q := (1#4) - (2239#10000).
 
 (* ================================================================== *)
@@ -79,7 +79,7 @@ Proof.
   rewrite he_diff_abs. lra.
 Qed.
 
-(** Relative error < 2% *)
+(** Absolute difference below 1/50, weaker than he_close_to_nist *)
 Lemma he_relative_small : Qabs he_diff < 1 # 50.
 Proof. rewrite he_diff_abs. lra. Qed.
 
@@ -100,7 +100,7 @@ Lemma li_larger_error : Qabs li_diff > Qabs he_diff.
 Proof. rewrite li_diff_abs, he_diff_abs. lra. Qed.
 
 (* ================================================================== *)
-(*  COMPARISON: Be (exact match!)                                       *)
+(*  COMPARISON: Be (two chosen constants are equal)                     *)
 (* ================================================================== *)
 
 Lemma be_exact_match : nist_splitting_Be == our_delta_Be.

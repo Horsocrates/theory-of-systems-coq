@@ -160,9 +160,9 @@ Proof. rewrite full_osc_1, full_osc_2. lra. Qed.
 
 (** SYNTHESIS *)
 Theorem char_poly_synthesis :
-  (* Golden: Newton from 2 gives {2, 5/3, 34/21, 1597/987, ...} → φ *)
+  (* Golden: Newton from 2 gives 5/3, 34/21, 1597/987; the role-limit φ is not treated here *)
   eigenvalue_newton_process golden_mat_pf 2 2 == 34#21 /\
-  (* Full: Newton from 3 gives {3, 9/4, 129/64, ...} → 2 *)
+  (* Full: Newton from 3 gives {3, 9/4, 81/40, ...}; see full_newton_2 *)
   eigenvalue_newton_process full_mat_pf 3 1 == 9#4 /\
   (* Golden: the second step is shorter than the first *)
   Qabs (eigenvalue_newton_process golden_mat_pf 2 2 -

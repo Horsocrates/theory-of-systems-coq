@@ -24,7 +24,7 @@ Lemma hadamard_coin_sym : hadamard_coin 0 1 = (1, -1).
 Proof. unfold hadamard_coin. f_equal; ring. Qed.
 
 (* ------------------------------------------------------------------ *)
-(* K=1: Start |0,R>. After 1 step: pos +1 amp (1,0), pos -1 amp (0,1) *)
+(* K=1, listed as data: pos +1 amp (1,0), pos -1 amp (0,1)            *)
 (* ------------------------------------------------------------------ *)
 
 Definition amp_K1_plus1_L : Q := 1.
@@ -47,8 +47,8 @@ Lemma P_K1_plus1_correct :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ------------------------------------------------------------------ *)
-(* K=2: pos +2:(1,0), pos 0:(0,1), pos -2:(0,1)                      *)
-(* Actually: +2 amp (1,0), 0 amp (-1,1), -2 amp (0,1)                 *)
+(* K=2, listed as data: +2 amp (1,0), 0 amp (-1,1), -2 amp (0,1)      *)
+(* No lemma derives this table from the K=1 table                     *)
 (* ------------------------------------------------------------------ *)
 
 Definition amp_K2_plus2_L : Q := 1.
@@ -67,8 +67,8 @@ Lemma norm_sq_2_check :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ------------------------------------------------------------------ *)
-(* K=3: pos +3:(1,0), +1:(0,-2), -1:(0,1), -3:(0,1)                  *)
-(* Correct K=3: +3:(1,0), +1:(-2,-1), -1:(1,0), -3:(0,1)             *)
+(* K=3, listed as data: +3:(1,0), +1:(-2,-1), -1:(1,0), -3:(0,1)      *)
+(* No lemma derives this table from the K=2 table                     *)
 (* ------------------------------------------------------------------ *)
 
 Definition amp_K3_plus3_L : Q := 1.

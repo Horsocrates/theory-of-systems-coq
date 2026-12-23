@@ -1,10 +1,10 @@
-(** * ProcessProcessPhysics.v — P4-Specific Physical Predictions
+(** * ProcessProcessPhysics.v — Model Numbers: kappa, 1/(K+1), Harmonic Sums
 
     Theory of Systems — Step 6: Unrealized Potential (File 4)
 
-    Elements: planck_length_sq, energy_gap, entropy_max
-    Roles:    P4 predictions: minimal length, energy gap, max entropy
-    Rules:    l_min = sqrt(kappa), E_gap = 1/(K+1), S_max = ln(K) approx
+    Elements: kappa, l_min_sq, energy_gap, harmonic_sum
+    Roles:    readings: minimal length, energy gap, maximum entropy (not stated)
+    Rules:    l_min_sq = kappa, energy_gap K = 1/(K+1), harmonic_sum K = 1 + ... + 1/K
     Status:   complete
 
     STATUS: 10 Qed, 0 Admitted
@@ -22,10 +22,10 @@ From ToS Require Import process.ProcessCore.
 (*  Part I: Minimal length from P4  (~3 lemmas)                       *)
 (* ================================================================== *)
 
-(** Planck length squared: kappa (gravitational coupling) *)
+(** kappa = 1/100: a chosen value for the gravitational coupling *)
 Definition kappa : Q := (1#100).
 
-(** Minimal observable length squared = kappa *)
+(** Read as a minimal length squared; equal to kappa by definition *)
 Definition l_min_sq : Q := kappa.
 
 Lemma l_min_sq_pos : 0 < l_min_sq.
@@ -63,7 +63,7 @@ Qed.
 (*  Part III: Maximum entropy  (~3 lemmas)                            *)
 (* ================================================================== *)
 
-(** S_max = ln(K) approximated by harmonic sum H_K = 1 + 1/2 + ... + 1/K *)
+(** Harmonic sum H_K = 1 + 1/2 + ... + 1/K; its relation to ln(K) is not stated here *)
 Fixpoint harmonic_sum (K : nat) : Q :=
   match K with
   | O => 0

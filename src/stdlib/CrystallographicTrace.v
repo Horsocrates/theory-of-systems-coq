@@ -15,28 +15,28 @@
               file, see CrystallographicOrders.v
     Rules:    the recurrence aₖ₊₂ = t·aₖ₊₁ − aₖ with a₀=2, a₁=t; the growth law for t ≥ 3
 
-    THE DEEP POINT — a lattice rotation is finite-actual ⟺ its trace returns to 2 ⟺ |t|≤2.
-    The trace of the k-th power, aₖ = tr(Mᵏ), follows the Chebyshev-like recurrence
-      cheb t 0 = 2,  cheb t 1 = t,  cheb t (k+2) = t·cheb t (k+1) − cheb t k
-    (from M² = t·M − I, det 1).  If Mⁿ = I then cheb t n = tr(I) = 2.
-      · ELEMENT / allowed: the five integer traces {−2,−1,0,1,2} DO return to 2, at orders
-        n = 2,3,4,6,1 (`cheb_realizable`) — the realizable lattice rotations.
-      · FORBIDDEN / role-limit: for |t| ≥ 3 the sequence is strictly increasing in
-        magnitude (`cheb_mono`, `cheb_gt2`), so cheb t n ≠ 2 for all n ≥ 1 (`cheb_ne2`) —
-        no finite order.  The "forbidden symmetry" (a 5-, 7-, 8-… fold rotation of ℤ²) is
-        a non-terminating growth of the trace, never closing onto the identity.
-    So the integer trace forces order ∈ {1,2,3,4,6}: the lattice crystallographic
-    restriction, the general n behind LatticePolygons.v.
+    THE DEEP POINT — for an integer trace t with |t| ≥ 3 the sequence never returns to 2.
+    The sequence follows the Chebyshev-like recurrence
+      cheb t 0 = 2,  cheb t 1 = t,  cheb t (k+2) = t·cheb t (k+1) − cheb t k,
+    which the traces tr(Mᵏ) of a matrix with det 1 obey (tr_pow_cheb, another file).
+      · ELEMENT / allowed: the five integer traces {−2,−1,0,1,2} DO return to 2, at
+        k = 2,3,4,6,1 (`cheb_realizable`); that these are first returns is not stated here.
+      · FORBIDDEN / role-limit: for t ≥ 3 the sequence is strictly increasing (`cheb_mono`)
+        and exceeds 2 from k = 1 on (`cheb_gt2`); for t ≤ −3 the same values come with an
+        alternating sign (`cheb_neg`), so cheb t n ≠ 2 for all n ≥ 1 (`cheb_ne2`).
+    One direction only: a return to 2 does not give a finite order.  The shear (1 1; 0 1)
+    has trace 2 at every power and no finite order.  The matrix theorems, with the orders
+    {1,2,3,4,6}, are in CrystallographicOrders.v.
 
     ============ E/R/R разбор ============
-      Rules (L5): Кэли–Гамильтон M²=tM−I ⟹ aₖ₊₂=t·aₖ₊₁−aₖ (a₀=2,a₁=t); Mⁿ=I ⟹ aₙ=2; закон роста.
-      Roles (L4): Element = КОНЕЧНОЕ множество следов {−2,−1,0,1,2}, возвращающихся к 2 (порядки
-                  {1,2,3,4,6}, реализуемые повороты); role-limit = |t|≥3, след растёт, не возвращается
-                  (нет конечного порядка — нетерминирующий рост); целочисл. след = кристалл. ограничение.
+      Rules (L5): рекуррента aₖ₊₂=t·aₖ₊₁−aₖ (a₀=2, a₁=t); закон роста при t≥3.
+      Roles (L4): Element = КОНЕЧНОЕ множество следов {−2,−1,0,1,2}, при которых последовательность
+                  возвращается к 2 (при k = 2,3,4,6,1); role-limit = |t|≥3: возврата к 2 нет,
+                  модуль растёт (нетерминирующий рост).
       Elements  : целочисл. последовательность cheb t k; пять возвращающихся следов; рост (L1+P4).
-    ДИАГНОСТИКА (P4): решёточный поворот конечно-актуален ⟺ след возвращается к 2 ⟺ |t|≤2 ⟺ n∈{1,2,3,4,6};
-    |t|≥3 ⟹ след-процесс расходится (запрещённая симметрия = нетерминирующий рост). Решёточная форма
-    кристалл. ограничения, дополняет SO(3,ℚ)/Нивен; общее n за LatticePolygons (n≥7 запрещены следом).
+    ДИАГНОСТИКА (P4): при |t|≥3 последовательность не возвращается к 2, при |t|≤2 возвращается. О порядке
+    матрицы это говорит в одну сторону: конечный порядок ⟹ |t|≤2; обратное неверно (сдвиг, след 2).
+    Порядки {1,2,3,4,6} для целочисленных матриц доказаны в CrystallographicOrders.v.
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026

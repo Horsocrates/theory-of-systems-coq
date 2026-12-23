@@ -34,7 +34,7 @@
 
     What the file does not say.  Nothing about speed.  Nothing about the degree
     of compression on real data beyond the exact length formula and its
-    worst-case bound: padding to a power of two costs up to 1 + p bits per added
+    worst-case bound: padding to a power of two costs at least 1 + p bits per added
     place, and one parameter for all levels is crude.  The mode with an error
     bound (the second half of step C4) is a separate file.
 

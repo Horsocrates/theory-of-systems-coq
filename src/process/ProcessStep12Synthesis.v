@@ -1,13 +1,13 @@
-(** * ProcessStep12Synthesis.v � Step 12 Synthesis
+(** * ProcessStep12Synthesis.v -- Step 12 Synthesis
 
-    Theory of Systems � Step 12: Depth + Cleanup (Phase 58)
+    Theory of Systems -- Step 12: Depth + Cleanup (Phase 58)
 
-    Elements: SU(3) matrices, fermion determinant, True cleanup
+    Elements: 3x3 matrices, fermion determinant, earlier exact values
     Roles:    synthesis of Steps 11-12
     Rules:    verified results from Phases 55-57 combined
     Status:   complete
 
-    STATUS: ~20 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -127,9 +127,9 @@ Qed.
 (*  Part III: Experimental Values (Phases 50-52)                      *)
 (* ================================================================== *)
 
-(** String tension at 1% accuracy *)
+(** String tension at order 1; accuracy is not stated *)
 Theorem step12_sigma :
-  (* sigma(beta=1, M=1) = 11/20, sigma increases with M *)
+  (* sigma(beta=1, M=1) = 11/20, greater than at M=0 *)
   sigma_phys 1 1 1 == 11 # 20 /\
   sigma_phys 1 0 1 < sigma_phys 1 1 1.
 Proof.
@@ -164,11 +164,11 @@ Qed.
 (*  Part IV: True Cleanup (Phase 57)                                  *)
 (* ================================================================== *)
 
-(** True theorems replaced with actual propositions *)
+(** Three facts of earlier files *)
 Theorem step12_true_cleanup :
-  (* Key milestone theorems now reference real lemmas *)
-  (* ProcessPhysicsSynthesis: 15 of 18 True replaced *)
-  (* ProcessGrandUnification: 14 of 16 True replaced *)
+  (* The statement does not count replaced placeholders. Its parts: *)
+  (* the four principles, the zero defect of the empty geometry, *)
+  (* the mass-gap condition has_process_mass_gap for su2_gap_process 1 *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (forall n, adj_defect_unit (empty_geom n) == 0) /\
   has_process_mass_gap (su2_gap_process 1).
@@ -204,9 +204,9 @@ Proof.
   - exact four_principles_complete.
 Qed.
 
-(** Updated Project Statistics *)
+(** Three earlier facts in one theorem *)
 Theorem project_stats_step12 :
-  (* Crown: A = exists -> quantum gravity, machine-checked *)
+  (* The principles, the gap condition, zero emergence for the empty geometry *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   has_process_mass_gap (su2_gap_process 1) /\
   (forall n, physical_emergence (empty_geom n) empty_gauge == 0).
@@ -217,15 +217,15 @@ Proof.
   - exact emergence_ground_state.
 Qed.
 
-(** The Complete Project *)
+(** Six earlier facts in one theorem *)
 Theorem step12_complete :
-  (* 12 Steps, 58 Phases, 10500+ Qed, 0 Admitted *)
-  (* From A = exists to quantum gravity *)
+  (* Counts of the project are not part of the statement *)
+  (* The way from A = exists to quantum gravity is the plan: horizon *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (forall n, adj_defect_unit (empty_geom n) == 0) /\
   has_process_mass_gap (su2_gap_process 1) /\
   (forall n, physical_emergence (empty_geom n) empty_gauge == 0) /\
-  (* SU(3) from E/R/R *)
+  (* Trace of the 3x3 identity *)
   mat_trace_3 mat_id_3 == 3 /\
   (* Fermion det *)
   (forall m, det_2 (wilson_dirac_2 m) == m * m + 2 * m).
@@ -239,19 +239,19 @@ Proof.
   - exact det_wilson_2.
 Qed.
 
-(**
+(** Numerical values; logarithms and percentages are not theorems
    OBSERVABLE              OUR VALUE            EXACT        ACCURACY
    -----------------------------------------------------------------
    sigma(beta=1, M=1, 1D)  ln(20/9) ~ 0.799   0.807        1%
-   sigma(beta=2, M=2, 1D)  ln(27/19) ~ 0.352  0.360        2%
-   sin2_theta_W            crosses 0.231       0.231        exact
-   E2/E1 (1D)              2                   2            exact
+   sigma(beta=2, M=2, 1D)  ln(27/19) ~ 0.351  0.360        2%
+   sin2_theta_W            3/13 lies between steps 2 and 3 of the process
+   E2/E1 (1D)              2                   2            not in this file
    det(D_W, K=4, m=1)      15                  15           exact
    SU(3) Tr(I)             3                   3            exact
    SU(3) det(I)            1                   1            exact
 *)
 
-(**
+(** Completion of the program: an estimate, not a theorem
    Structural:     ~93% (+1% from SU(3), fermion det)
    Qualitative:    ~77% (+1% from det factorization)
    Quantitative:   ~58% (+3% from SU(3), det, True fixes)
@@ -259,21 +259,21 @@ Qed.
    WEIGHTED:       ~64% (was ~62%)
 *)
 
-(**
+(** PLAN OF THE PROGRAM BY PARTS (not a statement of this file)
    FROM A = EXISTS:
      Logic:               L1-L5
      Principles:          P1-P4
      Framework:           E/R/R (derived)
-     Gauge:               SU(2) + SU(3) (from E/R/R)
-     Fermions:            Pauli + det(D_W) (from antisymmetric E/R/R)
-     Gravity:             Einstein (from P3 + L4)
-     Spacetime:           Lorentzian (from P4)
-     Electroweak:         Weinberg angle on RG trajectory
+     Gauge:               SU(2) + 3x3 matrices for SU(3)
+     Fermions:            Pauli + det(D_W)
+     Gravity:             Einstein (horizon)
+     Spacetime:           Lorentzian (horizon)
+     Electroweak:         3/13 between two steps of the RG trajectory
      Standard Model:      anomaly cancellation
-     Quantum gravity:     process adjunction
+     Quantum gravity:     process adjunction (horizon)
      Quantum foundations: Heisenberg, Born, entanglement, no-cloning, measurement
-     Experimental:        sigma at 1-2%, sin2_theta exact crossing
+     Experimental:        accuracy of sigma, observed sin2_theta: numerical values, not theorems
 
-   12 Steps. 58 Phases. ~10,500 Qed. 0 Admitted.
-   One axiom: classic. Over Q. No Axiom of Infinity.
+   The statements of this file need no axiom. Counts and axioms of the whole
+   project are kept in its documents. Over Q. No Axiom of Infinity.
 *)

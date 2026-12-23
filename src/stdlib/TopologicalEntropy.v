@@ -1,7 +1,7 @@
-(** * TopologicalEntropy.v -- h_top for interval maps over Q
+(** * TopologicalEntropy.v -- The numbers 2^n and constants named h_top
     Elements: tent_lap, h_top_tent, h_top_process, entropy_classification
-    Roles:    Topological entropy via lap number for piecewise monotone maps
-    Rules:    h_top = lim (1/n) ln(lap(f^n)), h_top > 0 ↔ chaos
+    Roles:    numbers named after the lap number and the entropy; no map is defined
+    Rules:    tent_lap doubles at each step; the limit and chaos are not proved here
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -45,7 +45,7 @@ Qed.
 (*  TOPOLOGICAL ENTROPY                                                *)
 (* ================================================================== *)
 
-(** h_top = lim (1/n) ln(lap(f^n)) = lim (1/n) ln(2^n) = ln(2) *)
+(** The constant ln2_approx = 2/3; the limit (1/n) ln(2^n) is not proved here *)
 Definition h_top_tent : Q := ln2_approx.
 
 Theorem tent_positive_entropy : 0 < h_top_tent.

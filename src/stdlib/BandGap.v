@@ -1,6 +1,6 @@
-(** * BandGap.v — Band Gap from Perturbation
+(** * BandGap.v — The function 4|delta| at four points
     Elements: Band gap formula, Qabs handling, concrete gaps
-    Roles:    Connect perturbation strength to spectral gap size
+    Roles:    size of the gap as a function of delta, by definition; no model is formalized
     Rules:    gap(delta) = 4|delta|; gap(0) = 0, gap(1/4) = 1
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms

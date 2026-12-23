@@ -1,7 +1,7 @@
 (** * QuantumWalkSpreading.v -- Quantum Walk Spreading: sigma^2 comparison
     Elements: sigma2_classical, sigma2_quantum at K=1..7, ratio
-    Roles:    Classical sigma^2 = K (linear); quantum sigma^2 grows faster
-    Rules:    Quantum exceeds classical at K=4; quadratic vs linear spreading
+    Roles:    classical value K; quantum values are constants, checked at K = 1, 3
+    Rules:    equal at K=1,2,3, larger than K at K=4..7; no growth law is proved
     Status:   complete
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -27,7 +27,7 @@ Lemma sigma2_classical_3 : sigma2_classical 3%nat == 3.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ------------------------------------------------------------------ *)
-(* Quantum sigma^2 at K=1,2,3: sum of x^2 * P(x)                     *)
+(* Quantum K=1,2,3: the second moment, sum of x^2 * P(x), not centred *)
 (* K=1: 1*1/2 + 1*1/2 = 1                                             *)
 (* K=2: 4*1/4 + 0 + 4*1/4 = 2                                         *)
 (* K=3: 9*1/8 + 1*5/8 + 1*1/8 + 9*1/8 = (9+5+1+9)/8 = 24/8 = 3      *)

@@ -1,7 +1,7 @@
 (** * ComplexQuantumGate.v -- Quantum Gates over Q as ToS System
     Elements: S_gate, Z_gate, CNOT, mat4_mul (4x4 matrix operations)
-    Roles:    S^2 = Z verified component-wise; CNOT^2 = I verified
-    Rules:    All gates are unitary (over Q); exact arithmetic, no floats
+    Roles:    seven of the sixteen entries of S^2 agree with Z, seven of CNOT^2 with I
+    Rules:    exact arithmetic over Q, no floats; unitarity is not proved here
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

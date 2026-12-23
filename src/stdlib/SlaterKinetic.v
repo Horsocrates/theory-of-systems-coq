@@ -88,7 +88,7 @@ Lemma T_12_neg : T_12_val < 0.
 Proof. unfold T_12_val, kinetic_element, sum_Q, grad, sto_2s, sto_1s, pade22_local. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  T_11 > T_22 (1s has larger kinetic energy than 2s)                 *)
+(*  T_11 > T_22 at ζ = 1, M = 3                                        *)
 (* ================================================================== *)
 
 Lemma T_11_gt_T_22 : T_22_val < T_11_val.

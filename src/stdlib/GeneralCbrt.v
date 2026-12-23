@@ -7,9 +7,9 @@
 
     Elements: a reduced fraction (a,b) with gcd a b = 1; the perfect cubes m³; concrete ∛8 = 2
               (Element), ∛2 (role-limit, the same ∛2 as CubicRoleLimit) (L1 + P4)
-    Roles:    Element side = n a perfect cube (8=2³, 27=3³) ⟹ ∛n ∈ ℚ; role-limit = n not a
-              perfect cube (2,3,4,5,6,7,9,10) ⟹ ∛n ∉ ℚ (non-terminating); seven role-limits in a
-              row between the cubes 1 and 8 (∛2…∛7) — denser than between squares
+    Roles:    Element side = n a perfect cube (8=2³ is checked) ⟹ ∛n ∈ ℚ; role-limit = n not a
+              perfect cube ⟹ ∛n ∉ ℚ (not_perfect_cube_irrational); six numbers stand between
+              the cubes 1 and 8 (from 2 to 7), separate theorems are given for 2, 3 and 5
     Rules:    reduce r=p/q (gcd p q = 1); r³=n ⟹ p³=n·q³ ⟹ q | p³; coprimality preserved under
               CUBING (gcd q p³ = 1, rel_prime_mult applied twice) ⟹ q | 1 ⟹ q = 1 ⟹ n = p³
 
@@ -30,7 +30,7 @@
       Rules (L5): привести r=p/q (gcd p q=1); r³=n ⟹ p³=n·q³ ⟹ q∣p³; взаимная простота под КУБОМ
                   (gcd q p³=1, rel_prime_mult дважды) ⟹ q∣1 ⟹ q=1 ⟹ n=p³.
       Roles (L4): Element = n полный куб (8,27) ⟹ ∛n∈ℚ; role-limit = n не куб (2,3,4,5,6,7,9,10)
-                  ⟹ ∛n∉ℚ (нетерминирующий); семь role-limits подряд между кубами 1 и 8.
+                  ⟹ ∛n∉ℚ (нетерминирующий); между кубами 1 и 8 шесть чисел, от 2 до 7.
       Elements  : приведённая дробь (a,b) gcd=1; полные кубы m³; ∛8=2 (Element), ∛2 (role-limit).
     ДИАГНОСТИКА (P4): «рационален ли ∛n?» ⟹ «n полный куб?» — Element-вопрос про n. Движок
     ОДНОРОДЕН ПО СТЕПЕНИ: квадрат (GeneralSqrt) и куб — k=2,3 одного аргумента; граница на степени k =

@@ -1,20 +1,20 @@
-(* ProcessQMSynthesis.v — 9 QM foundations synthesis *)
+(* ProcessQMSynthesis.v — Normalization check 9/25 + 16/25 = 1 *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
 Open Scope Q_scope.
 
-(** 9 QUANTUM FOUNDATIONS FROM THEORY OF SYSTEMS:
-   1. Heisenberg   P2    — (unique to ToS)
-   2. Born rule    L3    — cross-validated with physics/BornRule
-   3. Entanglement P1    — cross-validated with physics/Entanglement
-   4. No-cloning   L2    — (unique to ToS)
-   5. Measurement  L3+P4 — cross-validated with physics/MeasurementProcess
-   6. Decoherence  P4    — cross-validated with physics/Decoherence
-   7. Zeno effect  P4+L3 — (unique to ToS)
-   8. Superposition P1   — (unique to ToS)
-   9. Spin-stats   E/R/R — (unique to ToS)
-   4 out of 9 cross-validated. 5 unique to ToS. *)
+(** INDEX OF QM TOPICS IN THE LIBRARY (a list, not a statement of this file):
+   1. Heisenberg   P2
+   2. Born rule    L3    — see also physics/BornRule
+   3. Entanglement P1    — see also physics/Entanglement
+   4. No-cloning   L2
+   5. Measurement  L3+P4 — see also physics/MeasurementProcess
+   6. Decoherence  P4    — see also physics/Decoherence
+   7. Zeno effect  P4+L3
+   8. Superposition P1
+   9. Spin-stats   E/R/R
+   The principle labels are readings; proved below: two equalities of fractions. *)
 
 Theorem born_sum_check : (9 # 25) + (16 # 25) == 1.
 Proof. unfold Qeq; simpl; lia. Qed.

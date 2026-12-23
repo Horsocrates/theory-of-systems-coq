@@ -1,7 +1,7 @@
 (** * I1_CorrelationFromZ.v -- Observables from the Partition Function
     Elements: observable_from_Z, connected_correlator, susceptibility
-    Roles:    Observables as functional derivatives of Z w.r.t. source J
-    Rules:    <O> = (Z_J - Z_0) / Z_0 at linear order; connects to plaquette
+    Roles:    Observables as relative differences of two numbers, Z_J and Z_0
+    Rules:    <O> = (Z_J - Z_0) / Z_0; with Z_J = I0 + I1 and Z_0 = I0 it is I1/I0
     Status:   complete
     STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -57,8 +57,8 @@ Proof.
   intros. unfold connected_2pt. ring.
 Qed.
 
-(** Susceptibility: chi = d<O>/dJ = d^2 ln Z / dJ^2 at J=0
-    Discrete version: chi = (Z(J+h) - 2*Z(0) + Z(-h)) / (h^2 * Z(0)) *)
+(** Susceptibility as a second difference: (Z(h) - 2*Z(0) + Z(-h)) / (h^2 * Z(0)).
+    It approximates Z''/Z; (ln Z)'' differs from it by (Z'/Z)^2 (not a theorem here) *)
 Definition susceptibility (Z_plus Z_zero Z_minus h : Q) : Q :=
   (Z_plus - 2 * Z_zero + Z_minus) / (h * h * Z_zero).
 
@@ -110,8 +110,8 @@ Lemma plaquette_obs_b2 :
   plaquette_as_observable (9#4) (19#12) == 19#27.
 Proof. unfold plaquette_as_observable. field. Qed.
 
-(** String tension from observable: sigma = -ln(<P>)
-    Using ln approximation: sigma ~ 1 - <P> for <P> near 1 *)
+(** The number 1 - <P>, the leading term of -ln(<P>) for <P> near 1.
+    The logarithm and the string tension are not defined in this file *)
 Definition sigma_from_observable (obs : Q) : Q := 1 - obs.
 
 Lemma sigma_positive_subunity : forall obs,

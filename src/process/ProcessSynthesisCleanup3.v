@@ -15,7 +15,7 @@ From ToS Require Import process.ProcessWeinbergAngle.
 From ToS Require Import process.ProcessSpacetime.
 From ToS Require Import process.ProcessRegge.
 
-(** LorentzianSynthesis: spacetime from P4 *)
+(** LorentzianSynthesis: two conditions on the empty lattice *)
 Theorem synth_spacetime :
   space_reversible empty_stlattice /\ time_irreversible empty_stlattice.
 Proof.
@@ -26,7 +26,7 @@ Qed.
 Theorem synth_step8_gap : matrix_mass_gap 1 1 0 == 289 # 384.
 Proof. exact bundle_gap_value. Qed.
 
-(** Step11Synthesis: experimental accuracy *)
+(** Step11Synthesis: two exact values *)
 (** Weinberg angle *)
 Theorem synth_step11_weinberg : sin2_weinberg r_physical == 3 # 13.
 Proof. exact bundle_weinberg. Qed.
@@ -39,7 +39,7 @@ Proof. exact bundle_sigma. Qed.
 Theorem synth_pathb_deficit : deficit_angle 6 == 0.
 Proof. exact bundle_deficit_flat. Qed.
 
-(** OS axioms now proved *)
+(** Three OS-type facts for simple models; lattice model: stdlib/GaugeOSClosure.v *)
 Theorem synth_os_complete :
   os1_analyticity_proved /\ os2_regularity_proved /\ os3_covariance_proved.
 Proof.

@@ -1,6 +1,6 @@
 (** * HeisenbergReturn.v — Heisenberg Commutator [X,P] on Finite Lattice
     Elements: X_op, P_op (position/momentum), XP_comm (commutator matrix)
-    Roles:    [X,P] = negative discrete Laplacian on K-site lattice
+    Roles:    [X,P] = minus the adjacency matrix of the K-site path, by checked entries
     Rules:    Concrete verification for K=3,4,5; diagonal and off-diagonal entries
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 axioms
@@ -90,7 +90,7 @@ Lemma comm_diagonal_5 : XP_comm 5 0 0 == 0 /\ XP_comm 5 1 1 == 0
 Proof. repeat split; vm_compute; reflexivity. Qed.
 
 (* ================================================================== *)
-(*  SYNTHESIS: [X,P] = -Laplacian (negative adjacency) on K-lattice     *)
+(*  SYNTHESIS: [X,P] = minus adjacency, six entries at K = 3, 4, 5      *)
 (* ================================================================== *)
 
 Theorem heisenberg_return_synthesis :

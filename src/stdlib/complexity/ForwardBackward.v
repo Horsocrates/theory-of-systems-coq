@@ -3,13 +3,13 @@
     Theory of Systems — P vs NP Complexity Insights
 
     Elements: forward cost (exponential), backward cost (linear)
-    Roles:    forward → Verifier (2^n), backward → Solver (3m)
-    Rules:    backward always polynomial; forward exponential in n
+    Roles:    forward → generating (m * 2^n), backward → checking (3 * m)
+    Rules:    both costs are formulas; backward is 3 * m by definition
     Status:   forward_dominant | backward_efficient
 
-    Connection: The P vs NP gap is the gap between forward (generate) and
-    backward (verify) — ToS sees this as the structural asymmetry of
-    the Zero-Gate: checking is cheap, producing is hard.
+    Connection: forward (generate) and backward (verify) are read as two sides
+    of the P vs NP question; here they are two formulas, no algorithm
+    and no complexity class is defined (horizon).
 
     STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -107,7 +107,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma forward_zero : forall n, forward_cost n 0 = 0.
 Proof. intros. unfold forward_cost. lia. Qed.
 
-(** E/R/R summary: the forward-backward asymmetry IS the P vs NP question *)
+(** E/R/R summary: at n = 6, m = 10 forward exceeds twenty times backward *)
 Theorem forward_backward_asymmetry :
   forward_cost 6 10 > 20 * backward_cost 10.
 Proof. vm_compute. lia. Qed.

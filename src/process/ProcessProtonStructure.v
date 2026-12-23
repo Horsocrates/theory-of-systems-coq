@@ -1,17 +1,17 @@
-(** * ProcessProtonStructure.v — Mass Hierarchy from Dimensional Transmutation
+(** * ProcessProtonStructure.v — A Model Ratio from the Algebraic Lambda_QCD
     Theory of Systems - Phase 41: Proton Mass Structure (File 2)
 
     Elements: mass_ratio, proton_mass_process, hierarchy_process
-    Roles:    explain mass hierarchy M_GUT >> m_p
-    Rules:    hierarchy from exp(−C/g²), not fine-tuning
+    Roles:    a model ratio in place of m_p/M_GUT
+    Rules:    lambda_qcd = 1/(1+x) in place of exp(−x), x = 1/(2β₀g²)
     Status:   complete
 
-    The mass hierarchy M_GUT >> m_p is NOT fine-tuned.
-    It arises from exp(−1/(2β₀g²)): exponential suppression.
-    The STRUCTURE of the hierarchy is derived.
-    The SPECIFIC value of m_p needs the coupling g at the cutoff.
+    mass_ratio is lambda_qcd; for SU(3), 6 flavors, g² = 4/9 it equals 49/148.
+    With 1/(1+x) in place of exp(−x) there is no exponential suppression here.
+    That the hierarchy M_GUT >> m_p is not fine-tuned is not stated.
+    The SPECIFIC value of m_p needs the coupling g at the cutoff (horizon).
 
-    STATUS: ~18 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -30,19 +30,19 @@ From ToS Require Import process.ProcessDimTransmutation.
 (*  Part I: Mass Hierarchy  (~7 lemmas)                               *)
 (* ================================================================== *)
 
-(** The mass ratio: m_p/M_GUT = exp(−1/(2β₀g²)) *)
+(** The model ratio: 1/(1+x) in place of exp(−x), x = 1/(2β₀g²) *)
 Definition mass_ratio (N_c N_f : nat) (g2 : Q) : Q :=
   lambda_qcd N_c N_f g2.
 
-(** The ratio is small: proton is much lighter than GUT scale *)
+(** The model ratio at g² = 4/9 is less than 1/2 *)
 Lemma hierarchy_exists : mass_ratio 3%nat 6%nat (4#9) < 1 # 2.
 Proof. unfold mass_ratio. exact lambda_qcd_less_half. Qed.
 
-(** The ratio is positive: proton has nonzero mass *)
+(** The model ratio at g² = 4/9 is positive *)
 Lemma hierarchy_positive : 0 < mass_ratio 3%nat 6%nat (4#9).
 Proof. unfold mass_ratio. exact lambda_qcd_positive. Qed.
 
-(** Concrete value: m_p/M_GUT ≈ 49/148 ≈ 0.33 *)
+(** The model ratio is 49/148; this is not the measured m_p/M_GUT *)
 Lemma hierarchy_value : mass_ratio 3%nat 6%nat (4#9) == 49 # 148.
 Proof. unfold mass_ratio. exact lambda_qcd_su3. Qed.
 
@@ -52,8 +52,8 @@ Lemma hierarchy_squared :
   == 2401 # 21904.
 Proof. rewrite hierarchy_value. vm_compute. reflexivity. Qed.
 
-(** N iterations of dimensional transmutation compound:
-    after k steps, ratio^k gives k orders of hierarchy *)
+(** The k-th power of the model ratio;
+    a chain of k transmutation steps is not modelled here *)
 Definition iterated_ratio (N_c N_f : nat) (g2 : Q) (k : nat) : Q :=
   Qpower (mass_ratio N_c N_f g2) (Z.of_nat k).
 
@@ -69,8 +69,8 @@ Proof. intros. unfold iterated_ratio. simpl. ring. Qed.
 (*  Part II: On the Lattice  (~5 lemmas)                              *)
 (* ================================================================== *)
 
-(** On our lattice: the proton mass = a process
-    At resolution K: m_p(K) = Λ_QCD(K) computed from RG flow *)
+(** The sequence K -> lambda_qcd at g² = rg_iterate 1 K / 4.
+    It bears the name of the proton mass; no mass is computed here *)
 Definition proton_mass_process (N_c N_f : nat) : RealProcess :=
   fun K =>
     let g2_K := rg_iterate 1 K / 4 in
@@ -117,29 +117,29 @@ Proof. unfold hierarchy_process, mass_ratio. simpl. reflexivity. Qed.
 (* ================================================================== *)
 
 (** Phase 27: fermion masses from P3 levels (geometric progression)
-    Phase 41: proton mass from dimensional transmutation
-    These are COMPLEMENTARY:
-    P3 levels explain mass RATIOS
-    Dimensional transmutation explains absolute SCALE *)
+    Phase 41: the model ratio lambda_qcd
+    The statement below says only that the model ratio is positive.
+    How mass RATIOS and an absolute SCALE fit together
+    is a reading; it is not proved here *)
 
 Theorem mass_structure_complementary :
-  (* P3 hierarchy → mass ratios between generations (Phase 27) *)
-  (* Dimensional transmutation → absolute mass scale (Phase 41) *)
-  (* Together: both RATIOS and SCALE are derived *)
+  (* Mass ratios between generations (Phase 27): not part of this statement *)
+  (* An absolute mass scale: not derived here, horizon *)
+  (* Stated: the model ratio at g² = 4/9 is positive *)
   0 < mass_ratio 3%nat 6%nat (4#9).
 Proof. exact hierarchy_positive. Qed.
 
-(** ★ What's derived *)
+(** What is proved: the model ratio lies strictly between 0 and 1 *)
 Theorem proton_mass_derived :
-  (* DERIVED:
-     ✓ Proton mass arises from dimensional transmutation
-     ✓ m_p << M_GUT from exponential suppression
-     ✓ The hierarchy is NATURAL, not fine-tuned
-     ✓ m_p is a process (P4-native)
+  (* PROVED:
+     ✓ mass_ratio > 0 at g² = 4/9
+     ✓ mass_ratio < 1 at g² = 4/9
+     ✓ both follow from the value 49/148
+     ✓ proton_mass_process is a sequence over Q by definition
 
      NOT DERIVED:
-     ? Specific m_p value (needs g at cutoff)
-     ? Why g takes its specific value *)
+     ? m_p << M_GUT, exponential suppression, absence of fine-tuning
+     ? the specific m_p value and why g takes its value (horizon) *)
   0 < mass_ratio 3%nat 6%nat (4#9) /\
   mass_ratio 3%nat 6%nat (4#9) < 1.
 Proof.
@@ -150,9 +150,9 @@ Qed.
 
 Theorem phase_41_complete :
   (* β₀ = 49/88 for SU(3) with 6 flavors *)
-  (* Λ_QCD = exp(−1/(2β₀g²)) << 1 *)
-  (* Proton mass ∝ Λ_QCD: exponentially small *)
-  (* Hierarchy natural, not fine-tuned *)
-  (* m_p is a process: P4-native *)
+  (* Λ_QCD in the model: 1/(1+x) in place of exp(−x) *)
+  (* Stated here: the model ratio at g² = 4/9 is less than 1 *)
+  (* Naturalness of the hierarchy is not stated *)
+  (* proton_mass_process is a sequence over Q by definition *)
   mass_ratio 3%nat 6%nat (4#9) < 1.
 Proof. unfold mass_ratio. exact lambda_qcd_small. Qed.

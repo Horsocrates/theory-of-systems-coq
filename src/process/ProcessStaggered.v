@@ -2,9 +2,9 @@
 
     Theory of Systems - Phase 35: 3+1D Fermion Doubling (File 3)
 
-    Elements: n_tastes, staggered_phase, taste_splitting
-    Roles:    staggered transformation, 4 tastes, taste splitting
-    Rules:    16 -> 4 tastes, splitting vanishes, SM on lattice
+    Elements: n_tastes, taste_splitting, sm_quarks, sm_leptons
+    Roles:    number of tastes, taste splitting, count of components
+    Rules:    n_tastes D = 2^(D/2); splitting 1/(K+1)^2 decreases in K
     Status:   complete
 
     Background, not formalized here: the 4 Dirac spinor components are
@@ -118,8 +118,8 @@ Theorem sm_on_lattice :
   (* 6 quarks x 3 colors x 4 tastes = 72 staggered components *)
   (* 6 leptons x 1 color x 4 tastes = 24 staggered components *)
   (* Total: 96 components per lattice hypercube *)
-  (* After fourth root: 24 physical fermions *)
-  (* = exactly the SM fermion content *)
+  (* Without the factor 4 for tastes the count is 24 *)
+  (* The fourth root and the SM content itself are not modelled here *)
   (sm_quarks * 3 * n_tastes 4 + sm_leptons * 1 * n_tastes 4 = 96)%nat.
 Proof.
   unfold sm_quarks, sm_leptons, n_tastes. simpl. reflexivity.
@@ -127,9 +127,9 @@ Qed.
 
 Theorem phase_35_complete :
   (* 3+1D doubling: 16 species per naive fermion *)
-  (* Nielsen-Ninomiya: fundamental obstruction *)
-  (* Three solutions: Wilson, staggered, domain wall *)
-  (* Staggered: 4 tastes, P4-natural *)
-  (* SM fermions = 12 species on lattice *)
+  (* The Nielsen-Ninomiya obstruction is not part of this statement *)
+  (* Nor are the Wilson, staggered and domain wall constructions *)
+  (* 3 * 4 = 12 is stated as bare numbers; the statement does not name the factors *)
+  (* The count 6 + 6 = 12 of SM fermions is sm_fermion_count *)
   (Nat.pow 2 4 = 16)%nat /\ (3 * 4 = 12)%nat.
 Proof. split; reflexivity. Qed.

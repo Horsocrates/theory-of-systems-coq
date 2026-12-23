@@ -1,7 +1,7 @@
 (** * ProcessPMGUnified.v — One Record, Many Domains
     Elements: all PMG variants (Markov, quantum, Schrödinger, essential)
-    Roles:    universal criterion, domain-specific processes
-    Rules:    PMG success ↔ gap, PMG failure ↔ massless/phase transition
+    Roles:    one record of conditions, six example sequences
+    Rules:    three sequences satisfy the record, three do not
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -10,17 +10,17 @@
 (* ========================================================================= *)
 (*        PMG UNIFIED — One Record, Many Domains                               *)
 (*                                                                           *)
-(*  has_process_mass_gap is UNIVERSAL. Same Record for:                    *)
+(*  has_process_mass_gap is one Record applied to example sequences:       *)
 (*    - Markov chains (1 − λ₂)                                            *)
 (*    - Quantum Hamiltonians (E₁ − E₀)                                   *)
 (*    - Schrödinger with confinement (gap ≈ ω)                            *)
-(*    - Essential spectral gap                                              *)
-(*    - Yang-Mills lattice gauge (spectral gap of transfer matrix)         *)
+(*    - Essential spectral gap (a failure example only)                     *)
+(*    - Gauge theory: a domain tag only, no example in this file           *)
 (*                                                                           *)
-(*  PMG failure = physically meaningful:                                   *)
-(*    - Free particle: no PMG → massless                                  *)
-(*    - Phase transition: PMG fails at critical point                      *)
-(*    - Accumulating spectrum: no PMG → continuous spectrum                *)
+(*  Failure examples (the physics is a reading, not a statement):          *)
+(*    - Free particle: the sequence 30/(n+1)^2                            *)
+(*    - Cycle walk: the sequence 20/(n+1)^2                                *)
+(*    - Accumulating spectrum: the sequence 1/(n+2)                        *)
 (*                                                                           *)
 (*  STATUS: 12 Qed, 0 Admitted                                             *)
 (*  AXIOMS: none                                                             *)
@@ -44,8 +44,8 @@ From ToS Require Import SeriesConvergence.
 (*  Part I: Universality of PMG  (~5 lemmas)                          *)
 (* ================================================================== *)
 
-(** The key insight: has_process_mass_gap works for ALL domains *)
-(** Only the process changes, not the criterion *)
+(** The same conditions are applied to sequences from several domains *)
+(** Only the process changes, not the record *)
 
 (** Domain enumeration *)
 Inductive PMG_Domain :=
@@ -67,12 +67,12 @@ Inductive PMG_Failure :=
 (** 3. Monotone decreasing: R(S n) ≤ R(n) *)
 
 Theorem pmg_universality :
-  (* All domains use exactly the same Record *)
-  (* Markov: has_process_mass_gap (markov_gap λ₂) *)
-  (* Quantum: has_process_mass_gap (quantum_gap g e) *)
-  (* Schrödinger: has_process_mass_gap (confined_gap_process ω) *)
-  (* Essential: has_process_mass_gap (essential_gap_process eigenvals) *)
-  (* Success in ANY domain means the same thing *)
+  (* Proved here only: every constant process is Cauchy *)
+  (* The record itself is applied to the domains below: *)
+  (* Markov: markov_success_example *)
+  (* Quantum: quantum_success_example *)
+  (* Schrödinger: schrodinger_success_example *)
+  (* Essential: only the failure example essential_failure_example *)
   forall q, is_Cauchy (const_process q).
 Proof. intros. apply const_is_Cauchy. Qed.
 
@@ -153,9 +153,9 @@ Proof.
   assert (H := Hbound n). lra.
 Qed.
 
-(** Summary: PMG is the universal criterion for mass gap *)
-(** Across Markov, quantum, Schrödinger, essential, gauge *)
-(** Success = massive/gapped. Failure = massless/critical/continuous *)
+(** Summary: three sequences satisfy the record, three do not *)
+(** Domains: Markov, quantum, Schrödinger, essential; no gauge example *)
+(** Massive / massless / critical is a reading, not a statement *)
 Theorem pmg_grand_unified :
   (* Three successes *)
   (has_process_mass_gap (markov_gap (fun _ => 1#2)) *

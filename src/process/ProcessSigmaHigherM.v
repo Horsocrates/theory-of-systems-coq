@@ -3,18 +3,18 @@
 
     Elements: eigenvalues at M=1 (two Bessel terms), sigma(M) process
     Roles:    M=1 adds correction terms to each eigenvalue
-    Rules:    M=1 extends validity range
+    Rules:    at beta=3 the sign of t0 changes from M=0 to M=1
     Status:   complete
 
-    Key finding: sigma(M=1) > sigma(M=0) at both beta=1,2.
-    The partial Bessel sum approach changes eigenvalue RATIOS
-    non-monotonically. Adding terms to numerator and denominator
-    of t1/t0 does not guarantee monotone convergence of the ratio.
+    Key finding: sigma(M=1) > sigma(M=0) at both beta=1,2 (order 1).
+    The second Bessel term changes t0, t1 and their ratio.
+    The limit of sigma(M) as M grows is not studied in this file;
+    two values of M do not show how the ratio behaves further.
 
-    M=1 DOES extend validity: t0(beta=3, M=0) = -1/8 < 0 but
-    t0(beta=3, M=1) = 41/32 > 0. More Bessel terms = wider beta range.
+    Sign of t0: t0(beta=3, M=0) = -1/8 < 0 but
+    t0(beta=3, M=1) = 41/32 > 0. The sign of t0 - t1 there is not stated.
 
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    STATUS: 26 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -180,36 +180,36 @@ Qed.
 (*  Part III: M=0 vs M=1 Comparison (~5 lemmas)                       *)
 (* ================================================================== *)
 
-(** HONEST RESULT: sigma(M=1) > sigma(M=0) at beta=1
+(** RESULT: sigma(M=1) > sigma(M=0) at beta=1, order 1
     M=0: 289/336 ~ 0.860, M=1: 7541/8560 ~ 0.881
-    INCREASED, not decreased toward exact 0.764 *)
+    The value increased; its limit in M is not computed here *)
 Theorem sigma_M1_gt_M0_beta_1 :
   string_tension 1 1 < sigma_M1 1 1.
 Proof.
   rewrite sigma_order_1. rewrite sigma_M1_beta_1_order_1. lra.
 Qed.
 
-(** HONEST RESULT: sigma(M=1) > sigma(M=0) at beta=2
+(** RESULT: sigma(M=1) > sigma(M=0) at beta=2, order 1
     M=0: 1/12 ~ 0.083, M=1: 43/80 ~ 0.538
-    DRAMATICALLY increased, not toward exact 0.108 *)
+    The value increased; its limit in M is not computed here *)
 Theorem sigma_M1_gt_M0_beta_2 :
   string_tension 2 1 < sigma_M1 2 1.
 Proof.
   rewrite sigma_beta_2_order_1. rewrite sigma_M1_beta_2_order_1. lra.
 Qed.
 
-(** WHY sigma(M) does not converge monotonically toward physical sigma:
-    Adding Bessel terms increases BOTH t0 and t1.
+(** HOW sigma(M) changes from M=0 to M=1:
+    at beta=1 and beta=2 the second Bessel term increases BOTH t0 and t1.
     - t0(M=0 to 1): 1/2 to 4/3 (x2.67 at beta=2)
     - t1(M=0 to 1): 11/24 to 37/60 (x1.35 at beta=2)
-    - t0 grows FASTER, gap/t0 increases, sigma increases.
+    - t0 grows by a larger factor, so gap/t0 and sigma increase.
     The eigenvalue RATIO t1/t0 at M=0 was 11/12 ~ 0.917.
     At M=1: t1/t0 = 37/80 = 0.4625 (much smaller).
-    So -ln(t1/t0) at M=1 is MUCH larger.
+    So -ln(t1/t0) at M=1 is larger than at M=0.
 
-    Physical sigma requires the FULL Bessel function ratio,
-    not partial sum differences. Our framework computes a
-    partial-sum-based observable that is exact Q at each M. *)
+    The behaviour for larger M is not proved in this file.
+    Each M gives an exact Q value of the partial-sum observable;
+    its limit in M is a role-limit. *)
 
 (** Both sigma values are positive *)
 Lemma sigma_M1_positive :
@@ -290,11 +290,11 @@ Qed.
 
 (** Phase 50.5 summary *)
 Theorem phase_50_5_complete :
-  (* Eigenvalues at M=1: t0,t1 computed at beta=1,2,3 *)
-  (* M=1 extends validity: t0(beta=3) > 0 (was < 0 at M=0) *)
-  (* sigma(M=1) > sigma(M=0) at both beta=1,2 *)
-  (* Reason: partial Bessel sums change eigenvalue ratios non-monotonically *)
-  (* The sigma(M) process exists: each M gives exact Q *)
-  (* Physical sigma requires full Bessel functions, not partial sums *)
+  (* The statement is q == q; the results are in other lemmas of the file: *)
+  (* t0, t1 at M=1: t0_M1_beta_1, t1_M1_beta_1, t0_M1_beta_2, t1_M1_beta_2 *)
+  (* the sign of t0 at beta=3: m1_extends_validity *)
+  (* sigma(M=1) > sigma(M=0), order 1: sigma_M1_gt_M0_beta_1, sigma_M1_gt_M0_beta_2 *)
+  (* the values as a sequence in M: sigma_M_process *)
+  (* The limit in M is not proved here *)
   forall q, q == q.
 Proof. intros. reflexivity. Qed.

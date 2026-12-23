@@ -1,7 +1,7 @@
-(** * HausdorffDimension.v -- Dimension of Cantor-like sets as process
+(** * HausdorffDimension.v -- Steps 0, 1, 2 of the Cantor rule and the fraction 2/3
     Elements: cantor_count, cantor_width, hausdorff_dim_cantor, dim_process
-    Roles:    Hausdorff dimension = ln(2)/ln(3) for Cantor middle-third set
-    Rules:    0 < d < 1 (fractal), d constant as process over K
+    Roles:    hausdorff_dim_cantor → ratio of two typed-in fractions standing for ln(2), ln(3)
+    Rules:    0 < 2/3 < 1; dim_process does not depend on K by definition
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -18,7 +18,7 @@ Open Scope Q_scope.
 
 (** Remove middle third repeatedly: [0,1] → [0,1/3]∪[2/3,1] → ...
     At step n: 2^n intervals of width 3^{-n}
-    Hausdorff dimension: d = ln(2)/ln(3) *)
+    The notion of Hausdorff dimension is not defined here; the usual value ln(2)/ln(3) is a horizon *)
 
 Definition cantor_count (n : nat) : nat := Nat.pow 2 n.
 
@@ -49,7 +49,7 @@ Proof. unfold cantor_width. vm_compute. reflexivity. Qed.
 
 (** Over Q: ln(2) ≈ 2/3 (Padé), ln(3) ≈ 1 (Padé[1,1]: 2·(3-1)/(3+1) = 1)
     d = ln(2)/ln(3) ≈ (2/3)/1 = 2/3
-    True value: 0.6309. Our Padé: 0.6667. Error: 5.7% *)
+    ln(2)/ln(3) ≈ 0.6309, 2/3 is 5.7% greater (numerical value, not a theorem) *)
 
 Definition ln2_q : Q := 2#3.
 Definition ln3_q : Q := 1.
@@ -73,7 +73,7 @@ Theorem dim_process_constant : forall K1 K2,
   dim_process K1 == dim_process K2.
 Proof. intros. unfold dim_process. reflexivity. Qed.
 
-(** 0 < d < 1: fractal dimension between point and line *)
+(** 0 < 2/3 < 1 for the fraction hausdorff_dim_cantor *)
 Theorem dim_is_fractal :
   0 < hausdorff_dim_cantor /\ hausdorff_dim_cantor < 1.
 Proof.

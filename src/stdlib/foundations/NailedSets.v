@@ -52,7 +52,7 @@ Proof. exact I. Qed.
 Lemma same_kernel_two : uses_same_kernel TwoNail.
 Proof. exact I. Qed.
 
-(* --- Occam's razor: count extra assumptions --- *)
+(* --- Numbers of extra assumptions, assigned by definition --- *)
 
 Definition extra_assumptions (n : NailedSet) : nat :=
   match n with

@@ -13,9 +13,9 @@
     Triangle inequality: |f(j) - f'(j)| ≤ |f(j) - f_trunc(j)| + |f_trunc(j) - f'(j)|.
 
     For concrete sig4=(1,2,3,4) with keep_02 and step=1:
-    — Spectral error at j=0: |1 - 2| = 1
-    — Quantization error: 0 (coefficients are already integer multiples)
-    — Total error: 1
+    — Spectral error at j=0: |1 - 2| = 1 (spectral_err_02_j0)
+    — The coefficients 5/2 and -1/2 are not integer multiples, so rounding moves them
+    — Total error at j=0: 2 (total_error_lossy_j0)
 *)
 
 From Stdlib Require Import QArith Qabs Lia.
@@ -99,7 +99,7 @@ Proof.
   apply error_triangle.
 Qed.
 
-(** Concrete: for sig4, keep_all, step=1 → total error = 0 *)
+(** Concrete: for sig4, keep_all, step=1/2 → total error = 0 *)
 Lemma total_error_lossless : forall j, (j < 4)%nat ->
   Qabs (sig4 j - compress_pipeline sig4 keep_all (1#2) j) == 0.
 Proof.
@@ -111,7 +111,7 @@ Proof.
   rewrite Hz. rewrite Qabs_pos; lra.
 Qed.
 
-(** Concrete: for sig4, keep_02, step=1 → total error at j=0 = 1 *)
+(** Concrete: for sig4, keep_02, step=1 → total error at j=0 = 2 *)
 Lemma total_error_lossy_j0 :
   Qabs (sig4 0%nat - compress_pipeline sig4 keep_02 1 0%nat) == 2.
 Proof. exact pipeline_lossy_error_j0. Qed.

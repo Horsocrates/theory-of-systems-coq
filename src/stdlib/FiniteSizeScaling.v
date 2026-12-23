@@ -1,7 +1,7 @@
-(** * FiniteSizeScaling.v -- Extracting β_c and exponents from finite strips
+(** * FiniteSizeScaling.v -- arithmetic of given critical values and exponents
     Elements: beta_c process, FSS formula, critical exponent ν
-    Roles:    β_c(W) → β_c(∞) as process in strip width W
-    Rules:    β_c(W) - β_c(∞) ~ A·W^{-1/ν}, convergence rate = exponent
+    Roles:    beta_c_w2 = 55/126 against 4407/10000; exponents are entered as numbers
+    Rules:    Relations between the entered exponents; no scaling law is proved
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -16,7 +16,7 @@ Open Scope Q_scope.
 (*  β_c VALUES FOR DIFFERENT WIDTHS                                    *)
 (* ================================================================== *)
 
-(** Onsager exact: β_c = (1/2)ln(1+√2) = 0.44069... *)
+(** Rounding of the Onsager value β_c = (1/2)ln(1+√2) = 0.44069 (numerical value, not a theorem), a role-limit *)
 Definition beta_c_exact : Q := 4407#10000.
 
 (** Our W=2 bracket: β_c(W=2) ∈ (3/7, 4/9) ≈ (0.4286, 0.4444) *)

@@ -1,4 +1,4 @@
-(* ProcessBornRuleUnified.v — Born rule from ProcessSpace *)
+(* ProcessBornRuleUnified.v — Probability defined as the square of a value of a process *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import PeanoNat.

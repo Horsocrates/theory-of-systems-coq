@@ -1,8 +1,8 @@
 (* CutDistinction.v *)
 (* Elements: graph cuts, independent cut families, entropy from cuts *)
-(* Roles: max_independent_cuts counts non-crossing partitions, *)
-(*        graph_entropy measures information in graph structure *)
-(* Rules: entropy <= edges, ratio measures efficiency *)
+(* Roles: max_independent_cuts N := N - 1 by definition; cuts are not counted, *)
+(*        graph_entropy is the same number under a second name *)
+(* Rules: entropy <= edges on P4, C3 and K4; the ratio edges / entropy *)
 
 From Stdlib Require Import QArith.
 From Stdlib Require Import List.
@@ -13,7 +13,7 @@ From ToS Require Import stdlib.GraphCuts.
 
 Open Scope Q_scope.
 
-(** * Maximum independent cuts = N - 1 for tree-like graphs *)
+(** * The number N - 1, taken as the count of independent cuts *)
 
 Definition max_independent_cuts (N : nat) : nat := Nat.pred N.
 

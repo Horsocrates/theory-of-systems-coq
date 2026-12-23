@@ -1,9 +1,9 @@
-(** * ProcessUnifiedLattice.v — Regge + Gauge on Same Lattice
+(** * ProcessUnifiedLattice.v — A Regge term and a gauge term in one sum
 
     Theory of Systems — Process Physics (Wave 4, Phase B6)
 
     Elements: unified_action, back_reaction, unified_gap
-    Roles:    gravity + gauge on same lattice, total action
+    Roles:    a Regge term and a gauge term, added into one number
     Rules:    S = S_Regge + S_gauge, back-reaction modifies deficit
     Status:   complete
 
@@ -22,7 +22,7 @@ From ToS Require Import gauge.SpectralGapCorrect.
 From ToS Require Import process.ProcessGravitonSelfEnergy.
 
 (* ================================================================== *)
-(*  Part I: Unified Configuration (~10 Qed)                           *)
+(*  Part I: Unified Configuration (6 Qed)                             *)
 (* ================================================================== *)
 
 (** A unified configuration: edge length ℓ + link variable u *)
@@ -104,7 +104,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Back-Reaction (~10 Qed)                                  *)
+(*  Part II: Back-Reaction (4 Qed)                                    *)
 (* ================================================================== *)
 
 (** Back-reaction deficit: gauge energy modifies curvature *)
@@ -158,7 +158,7 @@ Lemma br_process_at_0 : forall v beta,
 Proof. intros. unfold back_reaction_process. simpl. ring_simplify. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part III: Unified Gap (~10 Qed)                                   *)
+(*  Part III: Unified Gap (5 Qed)                                     *)
 (* ================================================================== *)
 
 (** Unified gap: gauge gap + gravitational correction *)
@@ -205,7 +205,7 @@ Proof.
   lra.
 Qed.
 
-(** Gravity enhances confinement *)
+(** The gap is at most the gap plus a positive number; confinement is not stated *)
 Theorem gravity_enhances_confinement : forall beta,
   0 <= spectral_gap 1 beta 0 ->
   spectral_gap 1 beta 0 <= unified_gap 4%nat beta.
@@ -230,7 +230,7 @@ Theorem unified_lattice_summary :
 Proof. exact unified_gap_positive_4_1. Qed.
 
 Theorem phase_B6_complete :
-  (* Gravity + gauge on same lattice *)
+  (* At u = 1 the gauge term vanishes and the Regge term is left *)
   (forall v beta ell, unified_action v beta ell 1 == regge_action_uniform v ell) /\
   (* Back-reaction: gauge increases deficit *)
   (forall beta u, 0 < beta -> u < 1 ->

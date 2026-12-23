@@ -1,5 +1,5 @@
 (* ProcessUniversality.v *)
-(* Phase 1, File 2: SU(2) Characters + Quaternions + Universality *)
+(* Phase 1, File 2: Chebyshev values, quaternion laws, the numbers 3/(4β) *)
 
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
@@ -75,7 +75,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Universality — Wilson vs Strong Coupling                *)
+(*  Part III: Strong-Coupling Values of the String Tension            *)
 (* ================================================================== *)
 
 (** Strong coupling expansion: σ_SC = 3/(4β) *)
@@ -116,12 +116,12 @@ Proof.
   rewrite sigma_sc_1, sigma_sc_2. unfold Qlt; simpl; lia.
 Qed.
 
-(** ★ UNIVERSALITY STATEMENT:
-    Wilson action: σ = −ln(I₁/I₀) (our ProcessPhysicalSigma)
-    Strong coupling: σ = 3/(4β) (this file)
-    Both give σ > 0 = confinement.
-    Both → 0 as β → ∞ (weak coupling).
-    Different actions, same physics = UNIVERSALITY. *)
+(** ★ The next theorem collects two Chebyshev values, the left unit
+    of quaternion multiplication and the number string_tension 1 = 3/4.
+    The Wilson expression σ = −ln(I₁/I₀) belongs to ProcessPhysicalSigma.v.
+    Here 3/(4β) is positive for β > 0 (sigma_sc_pos); that both expressions
+    tend to 0 as β → ∞ is not proved here; that different actions
+    give the same physics is a horizon. *)
 
 Theorem phase1_universality :
   chebyshev_U 0 1 == 1 /\

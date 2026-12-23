@@ -1,7 +1,7 @@
-(** * DeutschAlgorithm.v — Deutsch Algorithm: 1 Query Suffices
+(** * DeutschAlgorithm.v — Deutsch circuit for two oracles, two amplitudes each
     Elements: 4x4 matrices (H tensor H, CNOT, oracle), balanced/constant
-    Roles:    Demonstrate quantum query advantage over classical
-    Rules:    Balanced f → measure |1>, Constant f → measure |0>
+    Roles:    oracle_const (f = 0) and oracle_balanced (f(x) = x) are told apart
+    Rules:    Amplitudes at |01> and |11>; measurement and classical queries are not modelled
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -103,9 +103,9 @@ Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
 (*  DISTINGUISHABILITY                                                 *)
-(*  Constant → amplitude on |0,1> nonzero, |1,1> zero                *)
-(*  Balanced → amplitude on |0,1> zero, |1,1> nonzero                *)
-(*  First qubit measurement distinguishes: one query suffices!         *)
+(*  f = 0: amplitude at |0,1> is 4, at |1,1> is 0                    *)
+(*  f(x) = x: amplitude at |0,1> is 0, at |1,1> is 4                 *)
+(*  Not treated here: f = 1, f(x) = 1-x, and the measurement           *)
 (* ================================================================== *)
 
 Theorem deutsch_one_query :

@@ -1,7 +1,7 @@
-(** * CommutatorComplex.v — Commutator [X⊗I, I⊗P] with complex structure
+(** * CommutatorComplex.v — Commutator of two 4×4 matrices given by tables
     Elements: XI_4, Pi_4 (tensor products), comm_4 (commutator)
-    Roles:    i connects position (being) and momentum (becoming) in K=2
-    Rules:    [X⊗I, I⊗i·P] has i-structure: off-diagonal blocks ±1
+    Roles:    eight entries of XI_4·Pi_4 - Pi_4·XI_4; a reading as x and p is not proved here
+    Rules:    1, -1, 1, -1 on the antidiagonal, zeros on the main diagonal
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

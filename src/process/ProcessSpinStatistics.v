@@ -1,10 +1,10 @@
-(** * ProcessSpinStatistics.v — Spin-Statistics from E/R/R
+(** * ProcessSpinStatistics.v — Symmetric and Antisymmetric Rules in E/R/R
 
     Theory of Systems — Process Physics (Wave 4, Phase G4)
 
-    Elements: spin_stat_connection, exchange_sign, partition_function
+    Elements: exchange_sign, bosonic_partition, fermionic_partition
     Roles:    bosonic ↔ symmetric rules, fermionic ↔ antisymmetric rules
-    Rules:    spin-statistics theorem from E/R/R decomposition
+    Rules:    decomposition of a rule into two parts; spin is not defined here
     Status:   complete
 
     STATUS: 18 Qed, 0 Admitted, 0 axioms

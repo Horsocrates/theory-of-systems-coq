@@ -1,7 +1,7 @@
 (** * CFSFTBridge.v -- CF ↔ SFT formal bridge
-    Elements: cf_sft_equivalence, period_eigenvalue_process
-    Roles:    Periodic CF = SFT with transfer matrix = period matrix
-    Rules:    Same eigenvalues, same convergence rate, same entropy
+    Elements: golden_period, sqrt2_period, sqrt3_period, golden_sft
+    Roles:    period matrix of a CF and transfer matrix of an SFT, compared by traces
+    Rules:    golden: equal trace, determinant, tr(M^2); √2 and √3: tr(M^K) computed
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -29,14 +29,14 @@ Open Scope Q_scope.
 (*  CF → SFT: period matrix = transfer matrix                         *)
 (* ================================================================== *)
 
-(** THE BRIDGE: for periodic CF with period (a₁,...,a_p),
-    the SFT with transfer matrix M = A(a₁)·...·A(a_p) has:
-    - Same eigenvalues as the period matrix
-    - tr(M^K) = number of K-periodic words in the SFT
-    - Entropy of SFT = 2·ln(λ_max) via process
+(** Compared below for the golden mean: trace, determinant and tr(M^2) of the
+    period matrix and of the transfer matrix golden_sft.
 
-    PROOF: the period matrix IS the transfer matrix.
-    This is not a theorem — it's a definition that happens to work. *)
+    Not proved here for a periodic CF with period (a₁,...,a_p), M = A(a₁)·...·A(a_p):
+    - tr(M^K) = number of K-periodic words in the SFT with matrix M
+    - topological entropy of that SFT = ln(λ_max)
+    Taking the period matrix as the transfer matrix is a definition,
+    not a theorem. *)
 
 (** Golden: period matrix = A(1) = golden_sft *)
 (** The two matrices have equal traces *)

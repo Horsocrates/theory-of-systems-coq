@@ -1,7 +1,7 @@
-(** * KineticCommutator.v — Kinetic energy as commutator on chain graph
+(** * KineticCommutator.v — Position, momentum and Laplacian entries on a chain graph
     Elements: X_op, P_op, adj_chain, laplacian, commutator entries
     Roles:    Position diagonal, momentum off-diagonal, adjacency encodes graph
-    Rules:    [X,P] = (i/2)·A; Laplacian = 2I - A; tr(L) = 2K
+    Rules:    m·(-1/2) - (-1/2)·(m+1) = 1/2 at m=3,4,5; L = 2I - A at four entries; tr(L) = 10 at K=5
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

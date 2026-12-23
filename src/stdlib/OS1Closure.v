@@ -1,9 +1,9 @@
 (* OS1Closure.v — Close analyticity True using QiPowerSeries *)
 (* June 2026 HONEST SCOPE: "Closure" = closing the repo's True-placeholder
    backlog with TOY specializations (polynomial analyticity, concrete Bessel
-   bounds).  The REAL lattice-model OS1 — analyticity of the full
-   correlation — is gauge/FormalAnalytic.v (os1_formal), bridged in
-   stdlib/GaugeOSClosure.v (gauge_os1_real). *)
+   bounds).  The statement about the full correlation is os1_formal in gauge/FormalAnalytic.v,
+   repeated as gauge_os1_real in stdlib/GaugeOSClosure.v; its predicate is_lattice_analytic asks at
+   each beta > 0 for a fraction with positive denominator, and every function Q -> Q has one. *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 Open Scope Q_scope.

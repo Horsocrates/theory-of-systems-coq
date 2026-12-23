@@ -1,16 +1,16 @@
-(** * BasinFraction.v — Basin of Attraction Fraction as ToS System
+(** * BasinFraction.v — Two typed-in tables of basin fractions and their comparison
 
     Theory of Systems — P vs NP Complexity Insights
 
-    Elements: basin fractions (Q values), critical/subcritical thresholds
-    Roles:    critical → Phase transition (fraction decays),
-              subcritical → Stable (fraction stays high)
-    Rules:    at critical clause-to-variable ratio, basin fraction decays;
-              below critical, basin fraction remains > 88%
+    Elements: basin_critical, basin_subcritical (values typed in, no source named)
+    Roles:    critical → table with decreasing values,
+              subcritical → table with values above 88/100
+    Rules:    comparisons inside each table and between them;
+              no search and no clause-to-variable ratio is defined here
     Status:   critical_decay | subcritical_stable
 
-    Connection: SAT phase transition at alpha_c ~ 4.267 for 3-SAT.
-    Basin fraction measures what fraction of search space leads to solutions.
+    Connection: the intended reading is the SAT phase transition for 3-SAT;
+    no link between these tables and SAT is proved (horizon).
 
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -91,7 +91,7 @@ Lemma critical_below_half :
   basin_critical 2 < 1 # 2.
 Proof. unfold basin_critical. lra. Qed.
 
-(** E/R/R: phase transition separates easy from hard *)
+(** Two bounds at n = 3: critical below 1/4, subcritical above 9/10 *)
 Theorem phase_transition_separates :
   basin_critical 3 < 1 # 4 /\ basin_subcritical 3 > 9 # 10.
 Proof.

@@ -1,7 +1,7 @@
 (** * FiniteSizeProcessRefinement.v -- Process Refinement and Finite-Size Matters
     Elements: Finite-size significance thresholds, correction magnitudes
-    Roles:    Show that finite-size effects are quantitatively significant
-    Rules:    At small N/K, corrections exceed 5% — refinement is necessary
+    Roles:    Compare five given numbers with the threshold 1/20
+    Rules:    Each number exceeds 1/20; the need of refinement is not a statement here
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -57,7 +57,7 @@ Lemma box_K2_above_threshold : (79#1296) > significant_threshold.
 Proof. unfold significant_threshold, Qlt. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  WALK: P(3) = 5/16 = 31.25% of P(1) = 1/2                         *)
+(*  WALK: P(3) = 5/16 = 31.25%; see P_return_3 in FiniteSizeWalk.v   *)
 (*  5/16 > 5/100 trivially                                            *)
 (* ================================================================== *)
 

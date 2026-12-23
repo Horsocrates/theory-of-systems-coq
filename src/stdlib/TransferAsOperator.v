@@ -30,7 +30,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** ★ This IS the mass gap 289/384 — now derived as eigenvalue difference! *)
+(** 289/384 = t_0 - t_1 at beta = 1, M = 0, as in gap_at_beta_1 (gauge/ExactMassGap.v); the mass gap of the theory stays a horizon *)
 
 Lemma transfer_has_spectrum : forall beta M,
   has_discrete_spectrum (transfer_op beta M).

@@ -1,7 +1,7 @@
-(** * DistinctionConnection.v — i = connection between two sides of distinction
+(** * DistinctionConnection.v — the matrix C_i and its powers; the number n(n-1)/2
     Elements: distinction_sides, planes_from_sides, i_pow cycle
-    Roles:    Two sides → one plane → one rotation; i connects A and ¬A
-    Rules:    Binary distinction yields exactly one plane of rotation (C(2,2)=1)
+    Roles:    C_i takes the first axis to the second, the second to minus the first
+    Rules:    n(n-1)/2 at n = 2 is 1; the type of distinctions is not used in the statements
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -16,7 +16,7 @@ From ToS Require Import foundation.IndivisibleDistinction.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  PART I: BINARY DISTINCTION → ONE PLANE                            *)
+(*  PART I: NUMBER OF PAIRS OF AXES, n(n-1)/2                         *)
 (* ================================================================== *)
 
 Definition distinction_sides : nat := 2.
@@ -37,7 +37,7 @@ Lemma connection_not_division : distinction_sides = 2%nat.
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART II: i SENDS A-AXIS TO ¬A-AXIS                                *)
+(*  PART II: C_i TAKES THE FIRST AXIS TO THE SECOND                   *)
 (* ================================================================== *)
 
 (* i·(1,0): imaginary part = C_i 1 0 * 1 + C_i 1 1 * 0 = 1 *)
@@ -51,7 +51,7 @@ Lemma i_sends_notA_to_negA :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART III: i² = -I (two connections = negation)                     *)
+(*  PART III: i² = -I (multiplication by -1)                           *)
 (* ================================================================== *)
 
 Lemma i_squared_is_negation : forall r c,

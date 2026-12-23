@@ -1,7 +1,7 @@
-(** * ClockModel.v -- Z_3 clock model: discrete U(1) symmetry
-    Elements: clock3_cos, clock3_transfer, clock3_eigenvalues
-    Roles:    Z₃ clock has same symmetry as Potts Q=3, different interactions
-    Rules:    Eigenvalues: λ₀ = e^β + 2e^{-β/2}, λ₁ = e^β - e^{-β/2}
+(** * ClockModel.v -- Z_3 clock model: two formulas and their difference
+    Elements: clock3_cos, clock3_transfer, clock3_lambda0, clock3_lambda1
+    Roles:    clock3_lambda0, clock3_lambda1 → values named eigenvalues of clock3_transfer
+    Rules:    difference = 3·exp_QN(-β/2) for all β, M; the eigenvalue property is not proved here
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -34,7 +34,7 @@ Definition clock3_transfer (beta : Q) (M : nat) : MatN :=
 (*  ANALYTICAL EIGENVALUES (circulant matrix)                          *)
 (* ================================================================== *)
 
-(** Circulant 3×3: eigenvalues from DFT of first row.
+(** Expected eigenvalues of a circulant 3×3 matrix (not proved here):
     λ₀ = exp(β) + 2·exp(-β/2) (symmetric mode)
     λ₁ = exp(β) - exp(-β/2) (doubly degenerate) *)
 
@@ -44,7 +44,7 @@ Definition clock3_lambda0 (beta : Q) (M : nat) : Q :=
 Definition clock3_lambda1 (beta : Q) (M : nat) : Q :=
   exp_QN beta M - exp_QN (-(beta * (1#2))) M.
 
-(** Gap = λ₀ - λ₁ = 3·exp(-β/2) > 0 always (1D: no transition) *)
+(** λ₀ - λ₁ = 3·exp(-β/2), with the partial sum exp_QN for exp; the sign is checked below only at β = 1, M = 3 *)
 Lemma clock3_gap_formula : forall beta M,
   clock3_lambda0 beta M - clock3_lambda1 beta M ==
   3 * exp_QN (-(beta * (1#2))) M.
@@ -92,8 +92,8 @@ Qed.
 
 (** Clock: exp(β) when aligned, exp(-β/2) when misaligned *)
 (** Potts: exp(β) when aligned, 1 when misaligned *)
-(** Key: Clock has REPULSION for misaligned spins *)
-(** Both have Z₃ symmetry group → same universality class (2D) *)
+(** Only the two differences are compared below *)
+(** Symmetry groups and universality classes are not stated in this file (horizon) *)
 
 (** Clock gap depends on β: 3·exp(-β/2) *)
 (** Potts gap is constant: 3 *)

@@ -1,7 +1,7 @@
 (** * GreenFunction.v -- Propagator G_{ij}(K) = (M^K)_{ij} as process
     Elements: Mat2, mat2_pow, green, trace_process
-    Roles:    G_{ij}(K) = amplitude to go from i to j in K steps
-    Rules:    All of physics = Green's functions over Q
+    Roles:    G_{ij}(K) = entry (i, j) of the K-th power of a 2x2 matrix
+    Rules:    exact values over Q for two matrices with entries 0 and 1
     Status:   Stdlib
     STATUS: 20 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -44,7 +44,7 @@ Definition golden : Mat2 := fun i j =>
   | S O, O => 1 | _, _ => 0
   end.
 
-(** G_{00}(K) = return probability = Fibonacci *)
+(** G_{00}(K) at K = 0..4: 1, 1, 2, 3, 5, the first Fibonacci numbers *)
 Lemma green_golden_00_0 : green golden 0%nat 0%nat 0 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -130,7 +130,7 @@ Theorem green_function_synthesis :
   green golden 0%nat 0%nat 4 == 5 /\
   (* Trace = Lucas: 2, 1, 3, 4, 7 *)
   trace_process golden 4 == 7 /\
-  (* Full trace = 2^n: 2, 2, 4 *)
+  (* Full trace at K = 1, 2: 2, 4 *)
   trace_process full_mat2 2 == 4 /\
   (* Different propagators at K=3 *)
   ~ (green golden 0%nat 0%nat 3 == green full_mat2 0%nat 0%nat 3).

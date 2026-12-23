@@ -1,7 +1,7 @@
 (** * CoulombKernel.v — Discrete Coulomb Kernel on Lattice
     Elements: Coulomb kernel K(M,i,j), lattice discretization
-    Roles:    Define electron-electron interaction on finite grid
-    Rules:    K(M,i,j) = M/|i-j| for i≠j, 0 for i=j; symmetric
+    Roles:    A given formula on a grid; no interaction is derived here
+    Rules:    K(M,i,j) = M/|i-j| for i≠j, 0 for i=j; checked at M = 10 on chosen pairs
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026

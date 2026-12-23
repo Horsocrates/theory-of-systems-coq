@@ -1,15 +1,15 @@
-(** * InformativenessIVT.v — IVT as Maximum Informativeness Oracle
+(** * InformativenessIVT.v — Number of halvings and number of checks in a row
 
     Theory of Systems — P vs NP Complexity Insights
 
     Elements: bisection steps, brute force cost, efficiency ratio
-    Roles:    bisection → Optimal (log N steps), brute_force → Worst case (N)
-    Rules:    bisection extracts 1 bit per step; brute force extracts 0
-    Status:   ivt_optimal | brute_force_worst
+    Roles:    bisection → Nat.log2 n steps, brute_force → n steps (both by definition)
+    Rules:    comparisons at concrete powers of two
+    Status:   verified at concrete sizes
 
-    Connection: IVT (bisection) is the maximally informative oracle:
-    each query reveals which half contains the answer. This is referenced
-    in IVT_ERR.v (not imported to keep this file standalone).
+    Connection: bisection for the intermediate value theorem is in IVT_ERR.v
+    (not imported to keep this file standalone). A measure of information
+    and its maximality are not defined here (horizon).
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -71,7 +71,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma bisection_32 : bisection_steps 32 = 5%nat.
 Proof. vm_compute. reflexivity. Qed.
 
-(** E/R/R: IVT is the maximally informative search oracle *)
+(** E/R/R: three facts for 256 gathered together *)
 Theorem ivt_maximally_informative :
   (bisection_steps 256 = 8)%nat /\
   (brute_force 256 = 256)%nat /\

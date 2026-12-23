@@ -3,7 +3,7 @@
     Roles:    unified P4 interface for IVT, EVT, BW, HB, Uncountable
     Rules:    three constructions carry a rate: 1/2 (IVT, BW), 1/3 (diagonal)
     Status:   complete
-    STATUS: 13 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted; one statement uses classic and L4_witness (see AXIOMS)
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -19,7 +19,7 @@
 (*    5. Reading through P4: a theorem is its construction                    *)
 (*                                                                            *)
 (*  STATUS: 13 Qed, 0 Admitted                                               *)
-(*  AXIOMS: classic (inherited from wrappers)                                *)
+(*  AXIOMS: classic and L4_witness, in ivt_bw_same_stage_ratio only          *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs.

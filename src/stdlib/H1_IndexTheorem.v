@@ -1,9 +1,9 @@
-(** * H1_IndexTheorem.v — Index = Euler Characteristic
+(** * H1_IndexTheorem.v — Euler characteristic, genus and Betti sums at concrete values
 
-    Elements: analytic index, topological index, Euler char
-    Roles:    ind(D) -> AnalyticInvariant, chi -> TopologicalInvariant
-    Rules:    ind(D) = V - E + F for simplicial complex
-    Status:   connected to H1_LatticeDirac + ChainComplex
+    Elements: euler_char, index_from_chain, genus_from_euler, euler_betti
+    Roles:    index_from_chain -> another name of euler_char, genus_from_euler -> genus
+    Rules:    index_from_chain V E F := V - E + F by definition
+    Status:   the index of a Dirac operator is not defined here (horizon)
 
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -47,13 +47,13 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part II: Index = Euler for Chain Complex                           *)
 (* ================================================================== *)
 
-(** The analytic index of the Dirac operator equals
-    the Euler characteristic of the underlying complex *)
+(** The analytic index of the Dirac operator is not defined in this file;
+    index_from_chain below is euler_char under another name *)
 
-(** For triangle chain complex:
-    ind(D) = dim(ker d1) - dim(im d1)
-           = rank(H_0) - rank(H_1)
-           = chi *)
+(** For triangle V = 3, E = 3, F = 1:
+    index_from_chain 3 3 1
+           = 3 - 3 + 1
+           = 1 *)
 
 Definition index_from_chain (V E F : nat) : Z :=
   euler_char V E F.
@@ -84,7 +84,7 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 (** Euler characteristic as alternating sum of Betti numbers *)
-(** For closed orientable surfaces: chi = b0 - b1 + b2 *)
+(** The formula b0 - b1 + b2; its equality with V - E + F is not proved here *)
 
 Definition euler_betti (b0 b1 b2 : nat) : Z :=
   (Z.of_nat b0 - Z.of_nat b1 + Z.of_nat b2)%Z.

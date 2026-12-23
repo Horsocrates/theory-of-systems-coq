@@ -1,7 +1,7 @@
 (** * QMatrixElements.v -- Matrix elements for Slater-type orbitals
     Elements: overlap_s, kinetic_s, nuclear_s, ee_F0_1s, overlap_p
-    Roles:    All matrix elements for STO basis are exact Q values
-    Rules:    Formulas from standard quantum chemistry; verified by computation
+    Roles:    five closed formulas set by definition; values at exponents 1 and 2
+    Rules:    the formulas are taken from quantum chemistry; no integral is computed
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

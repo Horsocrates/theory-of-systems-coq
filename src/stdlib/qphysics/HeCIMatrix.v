@@ -114,7 +114,7 @@ Definition he_coupling_ratio : Q :=
 Lemma he_coupling_ratio_value : he_coupling_ratio == 1#3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Coupling is not too strong (perturbative regime) *)
+(** The coupling ratio is less than 1 *)
 Lemma he_coupling_perturbative : he_coupling_ratio < 1.
 Proof.
   assert (H: he_coupling_ratio == 1#3) by (vm_compute; reflexivity).

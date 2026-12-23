@@ -1,7 +1,7 @@
 (** * TwoCenterIntegrals.v -- Two-center integrals for H₂⁺ / H₂
     Elements: s_pade, overlap_AB, kinetic_AB, nuclear_AB, nuclear_AA_B,
               kinetic_AA, nuclear_AA, overlap_AA
-    Roles:    Padé approximant for overlap → all two-center integrals over Q
+    Roles:    closed formulas set by definition, with a Padé factor s; no integration
     Rules:    Exact rational arithmetic, verified at α=1 R=3/2
     Status:   Stdlib/molecule
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
@@ -17,7 +17,7 @@ Open Scope Q_scope.
 (*  BASIC TWO-CENTER INTEGRAL FUNCTIONS OVER Q                         *)
 (* ================================================================== *)
 
-(** Padé approximant for exp(-2x): s(α,R) ≈ exp(-2αR) *)
+(** Padé [2/2] fraction for exp(-x), x = αR; its closeness to exp is not stated *)
 Definition s_pade (alpha R : Q) : Q :=
   let x := alpha * R in
   (12 - 6 * x + x * x) / (12 + 6 * x + x * x).

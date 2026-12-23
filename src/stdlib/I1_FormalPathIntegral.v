@@ -1,7 +1,7 @@
-(** * I1_FormalPathIntegral.v -- Formal Path Integral as Process
+(** * I1_FormalPathIntegral.v -- Finite sums of truncated exponentials as a process
     Elements: factorial_Q, exp_approx, partition_fn, action_process
-    Roles:    Z(K) = partition function as process over truncation order K
-    Rules:    Taylor exp converges for bounded action; Z is Cauchy
+    Roles:    Z(N) = sum of N+1 truncated exponentials; M is the order of truncation
+    Rules:    partial sums of exp do not decrease for x >= 0; convergence of Z is not proved here
     Status:   complete
     STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -119,14 +119,14 @@ Lemma Z_single_config : forall S_action M,
   partition_fn S_action M 0 == exp_approx (- S_action 0%nat) M.
 Proof. intros. unfold partition_fn, partition_fn_term. reflexivity. Qed.
 
-(** Partition function is positive for non-negative action *)
+(** The truncated exponential at 0 is positive at any order *)
 Lemma exp_approx_positive_for_zero : forall M,
   0 < exp_approx 0 M.
 Proof.
   intros M. rewrite exp_zero. lra.
 Qed.
 
-(** Z grows with more configurations *)
+(** Two values for the zero action *)
 (** Z grows: partition_fn(0,0) = 1 <= partition_fn(0,1) = 2 *)
 Lemma Z_value_00 : partition_fn (fun _ => 0) 0%nat 0%nat == 1.
 Proof. vm_compute. reflexivity. Qed.

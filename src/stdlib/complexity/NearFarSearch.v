@@ -2,15 +2,15 @@
 
     Theory of Systems — P vs NP Complexity Insights
 
-    Elements: Ramanujan cost (linear), normal cost (exponential)
-    Roles:    near → Ramanujan-like (polynomial via structure),
-              far → Normal (exponential brute force)
-    Rules:    near-solution search exploits clustering for polynomial cost;
-              far-solution search requires exponential exploration
+    Elements: ramanujan_cost m := m, normal_cost n := 2^n, both by definition
+    Roles:    near → the number m (read as a search helped by structure),
+              far → the number 2^n (read as brute force)
+    Rules:    2^n doubles with n and is at least 1; m and 2^n are compared
+              at single points; no search problem is modelled
     Status:   near_efficient | far_exponential
 
-    Connection: Ramanujan expander graphs give O(m) search via spectral gap;
-    without structural insight, search cost is 2^n.
+    Connection: that Ramanujan graphs give O(m) search, and that search
+    without structure costs 2^n, is not proved here.
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -77,7 +77,7 @@ Proof.
   lia.
 Qed.
 
-(** E/R/R: structure (Ramanujan) makes search polynomial *)
+(** 100 < 2^8; that structure makes search polynomial is not proved here *)
 Theorem structure_makes_polynomial :
   (ramanujan_cost 100 < normal_cost 8)%nat.
 Proof. vm_compute. lia. Qed.

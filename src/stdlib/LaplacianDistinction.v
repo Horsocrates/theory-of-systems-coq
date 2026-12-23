@@ -1,7 +1,7 @@
 (** * LaplacianDistinction.v — First and Second Distinction Operators
     Elements: Functions nat -> Q, distinction operators Δ and Δ²
     Roles:    Δf(n) = f(n+1) - f(n), Δ²f(n) = f(n+1) - 2f(n) + f(n-1)
-    Rules:    Linear functions have Δ²=0, quadratic have Δ²=constant
+    Rules:    for f = n, Δ² = 0 at n=1,2; for f = n², Δ² = 2 at n=1,2,3; at n=0 f(-1):=0
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -48,7 +48,7 @@ Lemma dist1_linear_2 : distinction_1 f_linear 2%nat == 1.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  SECOND DISTINCTION OF LINEAR: always 0                             *)
+(*  SECOND DISTINCTION OF f(n) = n: 0 at n = 1, 2 (at n = 0 it is 1)   *)
 (*  This is the discrete analogue of d²(ax+b)/dx² = 0                 *)
 (* ================================================================== *)
 
@@ -72,9 +72,9 @@ Lemma dist1_quad_2 : distinction_1 f_quadratic 2%nat == 5.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  SECOND DISTINCTION OF QUADRATIC: always 2                          *)
-(*  This is the discrete analogue of d²(n²)/dx² = 2                   *)
-(*  The Laplacian of a quadratic is CONSTANT — fundamental property.   *)
+(*  SECOND DISTINCTION OF f(n) = n²: 2 at n = 1, 2, 3                  *)
+(*  This is the discrete analogue of d²(x²)/dx² = 2.                  *)
+(*  At n = 0 the definition gives 1; no statement for all n is made.   *)
 (* ================================================================== *)
 
 Lemma dist2_quad_1 : distinction_2 f_quadratic 1%nat == 2.
@@ -90,9 +90,9 @@ Proof. vm_compute. reflexivity. Qed.
 (*  SYNTHESIS                                                          *)
 (* ================================================================== *)
 
-(** The discrete Laplacian (second distinction) annihilates linear
-    functions and maps quadratics to constants, exactly like the
-    continuous Laplacian d²/dx². *)
+(** Summary of five values: the second distinction of n is 0 at
+    n = 1, 2, and of n² is 2 at n = 1, 2, 3. The continuous
+    operator d²/dx² does not enter the statement. *)
 Theorem laplacian_distinction_synthesis :
   distinction_2 f_linear 1%nat == 0 /\
   distinction_2 f_linear 2%nat == 0 /\

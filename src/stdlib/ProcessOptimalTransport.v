@@ -1,7 +1,7 @@
 (** * ProcessOptimalTransport.v — Discrete OT on lattice over Q
     Elements: is_distribution, TransportPlan, transport_cost
-    Roles:    Distributions (sum=1), plans (marginals), cost (exact Q)
-    Rules:    First formally verified OT computation in Rocq
+    Roles:    Distributions (sum=1), plans (any function of two indices), cost (exact Q)
+    Rules:    The cost of three concrete plans is computed; optimality is not stated
     Status:   Stdlib
     STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026

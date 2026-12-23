@@ -1,7 +1,7 @@
-(** * SFTClassification.v -- Entropy process as complete spectral invariant
-    Elements: newton_identity_2x2, tr_pow_determines_spectrum, strictly_finer
-    Roles:    {tr(M^K)}_K determines characteristic polynomial (Newton's identities)
-    Rules:    For 2×2: tr(M) and tr(M²) determine det(M) → full spectrum
+(** * SFTClassification.v -- Traces of powers of three matrices; determinant from two traces
+    Elements: det_from_traces, even_sft, traces of powers 1-4
+    Roles:    traces -> data, det_from_traces -> number computed from the first two
+    Rules:    for golden_sft and full_sft the number (tr(M)² - tr(M²))/2 equals det(M)
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -35,8 +35,8 @@ Open Scope Q_scope.
     e₁ = λ₁ + λ₂ = p₁ = tr(M)
     e₂ = λ₁·λ₂ = (p₁² - p₂)/2 = (tr(M)² - tr(M²))/2 = det(M)
 
-    THEREFORE: tr(M) and tr(M²) determine the characteristic polynomial
-    λ² - e₁·λ + e₂ = λ² - tr(M)·λ + det(M) *)
+    Classical, not proved here: the characteristic polynomial is λ² - tr(M)·λ + det(M).
+    The file checks (p₁² - p₂)/2 = det(M) on two matrices (newton_golden, newton_full) *)
 
 (** det from trace data *)
 Definition det_from_traces (p1 p2 : Q) : Q :=
@@ -63,13 +63,13 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  3×3 EXAMPLE: EVEN SHIFT                                           *)
+(*  3×3 EXAMPLE: NO SYMBOL FOLLOWS ITSELF                             *)
 (* ================================================================== *)
 
-(** 3-symbol even shift: forbid "00".
+(** 3-symbol shift in which no symbol follows itself (named even_sft below).
     Transition matrix: [[0,1,1],[1,0,1],[1,1,0]]
     = J - I where J = all-ones matrix.
-    This is a DIFFERENT SFT with different spectral data. *)
+    Its first trace differs from that of golden_sft (even_different_from_golden). *)
 
 Definition qvec3 (a b c : Q) : QVec 3.
 Proof. refine (mkQVec [a; b; c] _). reflexivity. Defined.
@@ -99,30 +99,30 @@ Proof. unfold tr_pow, mat_pow, even_sft. vm_compute. reflexivity. Qed.
 (*  STRICTLY FINER CLASSIFICATION                                      *)
 (* ================================================================== *)
 
-(** TWO MATRICES WITH SAME tr(M) BUT DIFFERENT tr(M²):
-    M₁ = golden [[1,1],[1,0]]: tr=1, tr²=3
-    M₂ = [[0,1],[1,1]]:       tr=1, tr²=3
-    Hmm, those are the same spectrum.
+(** TRACES AS A TEST OF DIFFERENCE:
+    golden_sft [[1,1],[1,0]]: trace 1, trace of the square 3
+    full_sft   [[1,1],[1,1]]: trace 2, trace of the square 4
+    even_sft   (3×3):         trace 0, trace of the square 6
 
-    Better: compare golden vs a different matrix with same trace.
-    M₁ = [[1,1],[1,0]]: tr=1, det=-1, eigenvalues φ and 1-φ
-    M₃ = [[2,-1],[-1,2]]: tr=4, det=3... different trace.
+    golden_sft and full_sft differ at K=2 (different_tr2_different_spectrum),
+    even_sft and golden_sft differ at K=1 (even_different_from_golden).
+    Equal traces at K=1 and K=2 give equal values of det_from_traces.
 
-    For "strictly finer": same h_top but different h_K.
-    Need: same λ_max but different second eigenvalue.
-    Example: M_A has eigenvalues {2,1}, M_B has eigenvalues {2,-1}.
-    h_top = ln(2) for both. But tr(M_A²) = 5, tr(M_B²) = 5 too...
-    tr(M_A) = 3, tr(M_B) = 1. Different! Distinguishable at K=1. *)
+    The two matrices below take part in no statement of this file:
+    mat_A is diag(2,1),
+    mat_B has the same entries as golden_sft.
+    By hand, not a theorem: matrices with eigenvalues {2,1} and {2,-1} share the largest
+    eigenvalue, with traces 3 and 1 and traces of squares 5 and 5; mat_B is not such a matrix. *)
 
 Definition mat_A : QMat 2 2 := qmat2x2 2 0 0 1.  (* diag(2,1), λ_max=2 *)
 Definition mat_B : QMat 2 2 := qmat2x2 1 1 1 0.  (* golden, λ_max≈1.618 *)
 
-(** Same h_top impossible for these (different λ_max).
-    Instead: show tr(M^K) determines det via Newton's identity.
-    THIS is the content of "complete invariant". *)
+(** What is checked instead: det_from_traces equals det_2x2
+    for golden_sft and full_sft (newton_golden, newton_full).
+    That the traces of all powers form a complete invariant is a horizon. *)
 
-(** Key theorem: if two 2×2 matrices have same tr(M) and tr(M²),
-    they have the same characteristic polynomial. *)
+(** If two 2×2 matrices have same tr(M) and tr(M²),
+    then det_from_traces gives the same number for both. *)
 Theorem same_traces_same_charpoly : forall (M N : QMat 2 2),
   tr_pow M 1 == tr_pow N 1 ->
   tr_pow M 2 == tr_pow N 2 ->
@@ -134,7 +134,7 @@ Proof.
   rewrite Htr1, Htr2. reflexivity.
 Qed.
 
-(** Converse: different tr(M²) → different det → different spectrum *)
+(** The traces of the squares of golden_sft and full_sft are different *)
 Theorem different_tr2_different_spectrum :
   ~ (tr_pow golden_sft 2 == tr_pow full_sft 2).
 Proof.

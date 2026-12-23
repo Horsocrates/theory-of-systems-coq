@@ -1,13 +1,13 @@
-(** * HilbertAsProcess.v — Hilbert space = P4 process {Q^N}, not completed object
-    Elements: finite_state, inner_product_exact, spectral_finite
-    Roles:    at each N: state in Q^N, operators = N*N matrices, everything exact
-    Rules:    "infinite-dimensional" = process that never terminates
+(** * HilbertAsProcess.v — Lists over Q: length, symmetric inner product, examples
+    Elements: QState, inner_product, laplacian_eigenvalues
+    Roles:    a state of N amplitudes is a list of length N, computed exactly
+    Rules:    no family of spaces and no operator occurs in the statements
     STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     Standard QM: Hilbert space H = complete inner product space (AXIOM).
-    Process QM: H = process {Q^N}_{N=1,2,...}. No axiom of completeness.
-    At each N: everything is finite linear algebra over Q.
+    Reading (horizon): the spaces {Q^N}_{N=1,2,...} as a process.
+    The statements below concern single finite lists over Q.
 
     NOTE: the vector [3,4] (norm 5) used below is the 3-4-5 triple, now
     systematically DERIVED as param(1/2) in stdlib/PythagoreanTriples.v.
@@ -56,7 +56,7 @@ Lemma ip_nonneg_self_concrete :
 Proof. rewrite ip_pythagoras. lra. Qed.
 
 (* ================================================================ *)
-(*  SPECTRAL THEOREM = FINITE DIAGONALIZATION                        *)
+(*  TWO NUMERICAL FACTS ABOUT AN ENTERED LIST                        *)
 (* ================================================================ *)
 
 (** laplacian_eigenvalues is the entered list {0,2,4,2} *)

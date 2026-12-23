@@ -82,7 +82,7 @@ Qed.
 (*  Part III: Summary theorem  (~3 lemmas)                            *)
 (* ================================================================== *)
 
-(** Total theorem counts from Steps 5-7 *)
+(** Numbers written by hand for Steps 5-7; they are not counted by Rocq *)
 Definition step5_count := 18%nat.   (* ProcessWeinbergAngle *)
 Definition step6_count := 13%nat.   (* ProcessExtremeAccuracy *)
 Definition step7_count := 10%nat.   (* ProcessDMPhenomenology etc *)

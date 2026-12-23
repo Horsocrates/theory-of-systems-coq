@@ -15,7 +15,7 @@ Open Scope Q_scope.
 (*  Part I: Helium basis exponents                                     *)
 (* ================================================================== *)
 
-(** Optimized exponent for He 1s (Slater's rules: Z_eff = 27/16) *)
+(** Exponent for He 1s: 27/16, the variational Z_eff of HeliumStructure.v (Z_eff_value) *)
 Definition he_alpha_1 : Q := 27#16.
 
 (** Second exponent for 2-STO basis *)

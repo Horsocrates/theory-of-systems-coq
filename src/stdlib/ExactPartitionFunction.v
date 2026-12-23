@@ -1,7 +1,7 @@
-(** * ExactPartitionFunction.v — Z(beta) exact over Q from transfer matrix
-    Elements: Z_b1, free_energy, entropy_thermo
-    Roles:    Partition function, free energy, entropy -- all exact Q
-    Rules:    Thermodynamic consistency: S = beta*E + ln(Z)
+(** * ExactPartitionFunction.v — Two typed-in values of Z; free energy and entropy at beta = 1
+    Elements: Z_b1, Z_b2, free_energy_at, entropy_thermo_at
+    Roles:    partition function, free energy, entropy -- rational, log2_approx for ln
+    Rules:    S = beta*E + log2_approx(Z) by definition
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -25,13 +25,13 @@ Open Scope Q_scope.
     t0_M0(2) = 4/3, t1_M0(2) = 1/6
     Z(2) = 4/3 + 3*(1/6) = 4/3 + 1/2 = 11/6
 
-    WARNING: Z_exact uses partition_approx = t0(M=0) + 3*t1(M=0),
-    a 2-TERM TRUNCATION. True Z(beta=1) is approx 2.96 (from exact Bessel functions).
-    Our 159/128 is approx 1.24, which is 58% off. This is expected at M=0.
-    For reliable thermodynamics, use M >= 3 (see PartitionHigherM.v).
+    WARNING: Z_b1 is the value t0(M=0) + 3*t1(M=0) at beta = 1 (Z_M0_at_1),
+    a 2-TERM TRUNCATION. The same two terms with M=1 and M=2 are greater
+    (Z_M1_gt_M0, Z_M2_gt_M1); these lemmas are in PartitionHigherM.v.
+    How far the full sum lies from 159/128 is not estimated in this file.
 
-    Observables like plaquette and gap are MORE accurate because they are
-    RATIOS of eigenvalues where truncation errors partially cancel. *)
+    The accuracy of plaquette and gap against that of Z
+    is not compared here. *)
 
 Definition Z_b1 : Q := 159 # 128.
 Definition Z_b2 : Q := 11 # 6.

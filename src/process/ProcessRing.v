@@ -1,20 +1,20 @@
-(** * ProcessRing.v — Rings and Ideals as Processes
+(** * ProcessRing.v — Polynomials and Generator Lists as Processes
     Elements: polynomials at each truncation level, ideal generators
-    Roles:    polynomial ring Q[x]/(x^n), ideal as generator process
-    Rules:    addition/multiplication at bounded degree, level growth
+    Roles:    coefficient lists of length <= n, number of generators at level n
+    Rules:    addition and scaling at bounded length, level growth
     Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    STATUS: 24 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        PROCESS RING — Rings and Ideals as Processes                         *)
+(*        PROCESS RING — Polynomials and Generator Lists as Processes          *)
 (*                                                                           *)
-(*  Under P4: polynomial ring Q[x] is the process {Q[x]/(x^n)} at level n. *)
-(*  At each level: finitely many monomials (degree < n).                    *)
-(*  An ideal is a process of generators.                                    *)
+(*  Under P4: a polynomial is read through its truncations to n terms.     *)
+(*  At each level: finitely many coefficients (length <= n).                *)
+(*  For an ideal only the number of its generators is counted.              *)
 (*                                                                           *)
-(*  STATUS: ~25 Qed, 0 Admitted                                             *)
+(*  STATUS: 24 Qed, 0 Admitted                                              *)
 (*  AXIOMS: none                                                             *)
 (* ========================================================================= *)
 
@@ -230,8 +230,8 @@ Proof.
   intros p q x n. unfold poly_process. rewrite eval_add. lra.
 Qed.
 
-(** Under P4: Q[x] IS the process {Q[x]/(x^n)} *)
-(** No completed infinite polynomial — just the process of truncations *)
+(** Under P4: a polynomial is read as the process of its truncations *)
+(** Same statement as poly_process_cauchy; the ring Q[x] is not defined here *)
 Theorem polynomial_ring_is_process : forall coeffs x,
   is_Cauchy (poly_process coeffs x).
 Proof. exact poly_process_cauchy. Qed.
@@ -306,7 +306,7 @@ Proof.
   apply filter_length_le.
 Qed.
 
-(** Under P4: an ideal IS the process of increasing generator spans *)
+(** From some level on all generators are counted; no span or ideal is built *)
 Theorem ideal_is_process : forall gens,
   exists N, forall n, (N <= n)%nat ->
     generator_count_at_level gens n = length gens.

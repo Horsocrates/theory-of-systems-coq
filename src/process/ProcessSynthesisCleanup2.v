@@ -24,7 +24,7 @@ Theorem synth_decomp : forall sys i j,
   err_rule sys i j == rule_symmetric sys i j + rule_antisymmetric sys i j.
 Proof. exact bundle_decomposition. Qed.
 
-(** ERRGaugeSynthesis: mass gap from SU(2) *)
+(** ERRGaugeSynthesis: the gap of the diagonal transfer matrix at beta=1 is positive *)
 Theorem synth_gauge_gap : 0 < matrix_mass_gap 1 1 0.
 Proof. exact bundle_gap_positive. Qed.
 

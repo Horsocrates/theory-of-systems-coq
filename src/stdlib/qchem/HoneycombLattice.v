@@ -1,8 +1,8 @@
-(** * HoneycombLattice.v — Graphene honeycomb lattice structure
+(** * HoneycombLattice.v — Constants of the tight-binding model of graphene
 
     Elements: hopping t, coordination, bandwidth, Dirac velocity, sublattices
-    Roles:    honeycomb geometry -> Dirac cone at K point
-    Rules:    coordination = 3; bandwidth = 6t; Dirac velocity = 3t/2
+    Roles:    each constant is set by definition; no lattice or bands are computed
+    Rules:    coordination = 3; bandwidth = 6t; Dirac velocity = 3t/2; t = 1
     Status:   verified | lattice geometry
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
@@ -53,7 +53,7 @@ Definition half_bandwidth : Q := bandwidth / 2.
 Theorem half_bandwidth_value : half_bandwidth == 3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Energy at K point = 0 (Dirac point) *)
+(** Energy at the K point, set to 0 by definition *)
 Definition E_at_K : Q := 0.
 
 Theorem E_at_K_zero : E_at_K == 0.
@@ -65,20 +65,20 @@ Definition E_at_Gamma : Q := 3 * t_hop.
 Theorem E_at_Gamma_value : E_at_Gamma == 3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** K point is special: zero energy *)
+(** Comparison of two constants: 0 < 3 *)
 Theorem K_point_gapless : E_at_K < E_at_Gamma.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Honeycomb = bipartite lattice *)
-(** Two sublattices → 2 bands → valence + conduction *)
+(** The number of bands is set equal to the number of sublattices, 2. *)
+(** Bipartiteness and the two bands are not derived here. *)
 Definition n_bands : nat := n_sublattices.
 
-(** Band touching at K: gap = 0 *)
+(** The gap, set to 0 by definition *)
 Definition gap_graphene : Q := 0.
 
 Theorem gap_zero : gap_graphene == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Graphene is a semimetal: gap = 0 exactly *)
+(** Two constants set to 0 are equal *)
 Theorem semimetal : gap_graphene == E_at_K.
 Proof. vm_compute. reflexivity. Qed.

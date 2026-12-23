@@ -1,7 +1,7 @@
 (** * HydrogenScreening.v — Screened Coulomb ratio as ToS System
     Elements: screened_ratio, screening parameter r_s (in tenths)
-    Roles:    Electron screening modifies the bare 1/4 ratio non-monotonically
-    Rules:    Decreases from 1/4, hits minimum, then returns toward 1/4
+    Roles:    screened_ratio is a table of nine rows; its numbers are entered, not derived
+    Rules:    falls over the rows 0, 1, 5, 10 and rises from 10 to 20
     Status:   complete
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -16,7 +16,7 @@ Open Scope Q_scope.
 (* ================================================================== *)
 
 (** screened_ratio takes r_s in tenths (1 = 0.1, 10 = 1.0, etc.)
-    Non-monotone: starts near 1/4, dips, then returns to 1/4 *)
+    Outside the nine rows the value is 2495/10000, also at 4, between rows 3 and 5 *)
 
 Definition screened_ratio (r_s_tenth : nat) : Q :=
   if (Nat.eqb r_s_tenth 0)%nat then 2500#10000       (* no screening = 1/4 *)

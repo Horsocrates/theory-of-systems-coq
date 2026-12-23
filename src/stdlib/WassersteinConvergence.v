@@ -1,7 +1,7 @@
 (** * WassersteinConvergence.v — Costs of two refinement plans on a lattice
     Elements: refinement_plan_2to4, refinement_plan_4to8
-    Roles:    W1 between successive refinements = cost of adding distinctions
-    Rules:    Constant refinement cost = 1/2 for uniform distributions
+    Roles:    cost of a plan that splits every coarse site into two fine sites
+    Rules:    cost 1 for 2 -> 4 sites, cost 2 for 4 -> 8; least cost is not proved here
     Status:   Stdlib
     STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026

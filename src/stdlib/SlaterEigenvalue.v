@@ -1,7 +1,7 @@
 (** * SlaterEigenvalue.v — Eigenvalue Computation for Hydrogen STO
     Elements: Generalized eigenvalue E = F/S, 1-basis energy, secular equation
-    Roles:    Solve F·c = E·S·c for single-basis and two-basis cases
-    Rules:    E_1basis = F_11/S_11; E < 0 ↔ bound state; -1 < E < 0
+    Roles:    E = F_11/S_11 for one basis function; signs of det(F - ES) for two
+    Rules:    -1/2 < E < 0 for one function; roots for two functions are not proved here
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -147,8 +147,8 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  VARIATIONAL BOUND: E_1basis >= E_exact for any basis               *)
-(*  (stated as: our computed energy is above -1/2)                     *)
+(*  THE BOUND -1/2 < E_1basis ONCE MORE                                *)
+(*  (for other bases the variational bound is not proved here)         *)
 (* ================================================================== *)
 
 Lemma variational_principle_concrete : -(1#2) < E_1basis_M3.

@@ -1,5 +1,5 @@
 (* ProcessThetaExplicit.v *)
-(* Phase 2, File 2: Strong CP — θ=0 computed explicitly for Z₂ gauge *)
+(* Phase 2, File 2: charges and averages of two Z₂ links; θ is not defined here *)
 
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
@@ -7,7 +7,7 @@ From ToS Require Import process.ProcessCore.
 
 Open Scope Q_scope.
 
-(** ★ STRONG CP: compute θ_eff explicitly for Z₂ gauge *)
+(** ★ Two Z₂ links: the four configurations and their charges *)
 (** Z₂ gauge: link variables U ∈ {+1, −1} *)
 (** On K=2 lattice: 2 links → 4 configurations *)
 
@@ -89,10 +89,10 @@ Qed.
 Lemma chi_top_positive : 0 < chi_top_z2 1.
 Proof. rewrite chi_top_at_1. unfold Qlt; simpl; lia. Qed.
 
-(** ★ χ_top > 0 → E(θ) has minimum at θ=0 *)
-(** E(θ) = E(0) + χ·θ²/2 + O(θ⁴) *)
-(** Minimum: dE/dθ = χ·θ = 0 → θ = 0 *)
-(** THIS IS COMPUTED, NOT JUST ARGUED *)
+(** ★ chi_top_z2 1 is positive and equals 1/12 *)
+(** The expansion E(θ) = E(0) + χ·θ²/2 + O(θ⁴) *)
+(** and its minimum at θ = 0 are not proved here: *)
+(** no function E(θ) is defined in this file *)
 
 Theorem theta_zero_computed :
   0 < chi_top_z2 1 /\ chi_top_z2 1 == 1 # 12.
@@ -102,16 +102,16 @@ Proof.
   - exact chi_top_at_1.
 Qed.
 
-(** ★ Physical interpretation *)
-(** Strong CP problem: why is θ_QCD ≈ 0? *)
-(** Standard: requires axion (new particle) to explain *)
-(** P4: compute on finite lattice. χ > 0 → θ=0 is the minimum. *)
-(** No axion needed. θ=0 is COMPUTED from the partition function. *)
+(** ★ Reading (horizon) *)
+(** Strong CP problem: why is θ_QCD near 0? *)
+(** The statements of this file concern two Z₂ links: *)
+(** theta_zero_computed gives the number 1/12 and its sign. *)
+(** QCD, the angle θ and the axion do not occur in them. *)
 
 Lemma chi_top_at_0 : chi_top_z2 0 == 1 # 4.
 Proof. unfold chi_top_z2. rewrite avg_Q2_at_0. ring. Qed.
 
-(** χ decreases with β (fewer instantons at weak coupling) *)
+(** One comparison: β = 1 against β = 0; at β = 1 and 2 the averages are equal *)
 Lemma chi_decreases :
   chi_top_z2 1 < chi_top_z2 0.
 Proof.

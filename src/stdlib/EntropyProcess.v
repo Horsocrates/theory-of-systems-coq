@@ -1,7 +1,7 @@
 (** * EntropyProcess.v -- Entropy as process: exact Q at each step
     Elements: fib, phi_process, h_golden_process, h_full_process
     Roles:    Entropy is a process {h_K}_K, not a single number h
-    Rules:    Golden mean: h_K = ln(fib(K+1)/fib(K)), full shift: constant
+    Rules:    golden mean: h_K = 2(x-1)/(x+1) for x = fib(K+1)/fib(K); full shift: 2/3
     Status:   Stdlib
     STATUS: 29 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -102,7 +102,7 @@ Definition h_id_process (K : nat) : Q := 0.
 (*  COMPARISONS: values at a single step                               *)
 (* ================================================================== *)
 
-(** h(golden) < h(full): decidable at step 1 *)
+(** At step 1 the golden value 2/5 is below 2/3; at step 0 the two values are equal *)
 Theorem golden_less_than_full_at_1 :
   h_golden_process 1 < h_full_process 1.
 Proof. rewrite h_golden_1. unfold h_full_process, ln2_approx. lra. Qed.

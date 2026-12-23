@@ -1,17 +1,17 @@
-(** * ProcessStep5Synthesis.v — Step 5 Synthesis: Push to ~61%
+(** * ProcessStep5Synthesis.v — Step 5 Synthesis
 
     Theory of Systems — Phase 27: Mass Hierarchy from P3 (File 3)
 
     Elements: step5_complete, derived/not_derived inventories
     Roles:    unification of Phases 24-27 results
-    Rules:    derive ceiling analysis, project status summary
+    Rules:    each statement repeats or joins lemmas of earlier files
     Status:   complete
 
-    Step 5 results:
-    Phase 24: Higgs = Role differentiation + L4
-    Phase 25: RG flow = lattice blocking, AF + confinement
-    Phase 26: 3+1D Regge, gravitational waves (2 polarizations)
-    Phase 27: Mass hierarchy = P3 levels, geometric progression
+    Topics of Step 5 and what the statements contain:
+    Phase 24: Higgs mechanism; stated: n_propagating = 2
+    Phase 25: RG flow; stated: rg_step leaves 0 and 4 in place
+    Phase 26: gravitational waves; stated: the count 10 - 4 - 4 = 2
+    Phase 27: mass hierarchy; stated: one coupling and one ratio
 
     STATUS: 11 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -37,10 +37,10 @@ From ToS Require Import process.ProcessMassHierarchy.
 (*  Part I: Step 5 Results  (~5 lemmas)                               *)
 (* ================================================================== *)
 
-(** Phase 24: Higgs mechanism derived from E/R/R *)
+(** Phase 24: the statement repeats the count n_propagating = 2 *)
 Theorem phase24_higgs :
-  (* Role differentiation + L4 -> symmetry breaking *)
-  (* -> W/Z massive, photon massless, electroweak *)
+  (* Role differentiation and symmetry breaking are not stated here *)
+  (* Nor are the masses of W, Z and the photon: horizon *)
   n_propagating = 2%nat.  (* reuse a concrete fact *)
 Proof. reflexivity. Qed.
 
@@ -48,25 +48,25 @@ Proof. reflexivity. Qed.
 Theorem phase25_rg_flow :
   (* Lattice blocking -> eigenvalue squaring *)
   (* -> rg_step u = 2u - u^2/4 *)
-  (* -> asymptotic freedom + confinement *)
-  (* -> IR fixed point at u = 4 *)
+  (* asymptotic freedom and confinement are not stated here *)
+  (* stated: u = 0 and u = 4 are fixed points *)
   rg_step 0 == 0 /\ rg_step 4 == 4.
 Proof.
   split; [apply rg_step_zero | apply rg_fixed_point_4].
 Qed.
 
-(** Phase 26: 3+1D gravitational waves *)
+(** Phase 26: count of propagating components *)
 Theorem phase26_grav_waves :
-  (* 4-simplex, deficit at triangles, Regge action *)
-  (* -> DOF counting: 10 - 4 - 4 = 2 polarizations *)
-  (* -> h+ and hx modes, orthogonal *)
+  (* 4-simplices and the Regge action do not enter the statement *)
+  (* DOF counting: 10 - 4 - 4 = 2 *)
+  (* the modes h+ and hx are not built here *)
   n_propagating = 2%nat.
 Proof. reflexivity. Qed.
 
-(** Phase 27: Mass hierarchy from P3 *)
+(** Phase 27: one coupling and one mass ratio *)
 Theorem phase27_mass_hierarchy :
-  (* P3 levels -> exponential Yukawa -> geometric mass ratios *)
-  (* -> hierarchy explained (structure, not values) *)
+  (* the coupling written for the tau lepton equals 1 *)
+  (* the zeroth ratio is positive; values of masses are the horizon *)
   yukawa_coupling tau_lepton == 1 /\
   0 < quark_mass_ratio 0%nat.
 Proof.

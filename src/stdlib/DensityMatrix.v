@@ -39,9 +39,9 @@ Fixpoint partial_trace_B_aux (psi : nat -> Q) (nB iA jA kB : nat) : Q :=
 Definition partial_trace_B (psi : nat -> Q) (nB iA jA : nat) : Q :=
   partial_trace_B_aux psi nB iA jA (nB - 1).
 
-(** For product state ψ(i,j) = α_i · β_j: *)
+(** Expected for a product state ψ(i,j) = α_i · β_j (not proved here): *)
 (** ρ_A(i,j) = α_i · α_j · Σ_k β_k² = α_i · α_j (if β normalized) *)
-(** = pure state → zero entropy *)
+(** Entropy is not defined in this file (horizon) *)
 
 (** Concrete: 2×2 system = 2 qubits *)
 (** |00⟩ = ψ(0)=1, ψ(1)=ψ(2)=ψ(3)=0 *)
@@ -57,7 +57,7 @@ Proof. unfold partial_trace_B, partial_trace_B_aux, psi_00. simpl. ring. Qed.
 Lemma rho_00_11 : partial_trace_B psi_00 2 1 1 == 0.
 Proof. unfold partial_trace_B, partial_trace_B_aux, psi_00. simpl. ring. Qed.
 
-(** |00⟩: ρ_A = [[1,0],[0,0]] — pure, eigenvalues (1,0), entropy = 0 *)
+(** |00⟩: computed entries ρ_A(0,0) = 1, ρ_A(0,1) = 0, ρ_A(1,1) = 0 *)
 
 (** Bell state: ψ(0)=1/√2, ψ(3)=1/√2 → approximate over Q *)
 (** Use ψ(0)=1, ψ(3)=1 (unnormalized, norm²=2) *)
@@ -73,13 +73,13 @@ Proof. unfold partial_trace_B, partial_trace_B_aux, psi_bell. simpl. ring. Qed.
 Lemma rho_bell_offdiag : partial_trace_B psi_bell 2 0 1 == 0.
 Proof. unfold partial_trace_B, partial_trace_B_aux, psi_bell. simpl. ring. Qed.
 
-(** Bell: ρ_A = [[1,0],[0,1]] (unnormalized) = I/2 after normalization *)
-(** = maximally mixed → maximum entropy = ln(2) *)
+(** Bell (unnormalized): computed entries ρ_A(0,0) = 1, ρ_A(1,1) = 1, ρ_A(0,1) = 0 *)
+(** Normalization and entropy are not part of this file (horizon) *)
 
-(** ★ KEY DISTINCTION: *)
-(** Product |00⟩: ρ_A = [[1,0],[0,0]] → pure → S=0 *)
-(** Bell (|00⟩+|11⟩)/√2: ρ_A = I/2 → mixed → S=ln(2) *)
-(** Entanglement = mixedness of reduced state *)
+(** ★ WHAT DIFFERS: *)
+(** Vector |00⟩: the diagonal of ρ_A is 1, 0 *)
+(** Vector |00⟩+|11⟩: the diagonal of ρ_A is 1, 1 *)
+(** Reading this difference as entanglement is a horizon of the file *)
 
 Theorem density_matrix_foundation :
   partial_trace_B psi_00 2 0 0 == 1 /\

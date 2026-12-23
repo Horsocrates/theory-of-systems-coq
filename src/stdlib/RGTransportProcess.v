@@ -1,7 +1,7 @@
 (** * RGTransportProcess.v — RG as process of transports
     Elements: rg_step_local, coupling_local, rg_transport_cost
-    Roles:    Each RG step = transport with positive cost
-    Rules:    Coupling increases (asymptotic freedom), cost > 0
+    Roles:    cost of a step = absolute difference of neighbouring values, by definition
+    Rules:    for start 1 the values at steps 0, 1, 2 increase; both costs are > 0
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -41,7 +41,7 @@ Proof. unfold coupling_local, rg_iterate_local, rg_step_local. vm_compute. refle
 Lemma coupling_local_2 : coupling_local 1 2 == 175 # 64.
 Proof. unfold coupling_local, rg_iterate_local, rg_step_local. vm_compute. reflexivity. Qed.
 
-(** Coupling INCREASES = asymptotic freedom *)
+(** 1 < 7/4 < 175/64: the values at steps 0, 1, 2 increase *)
 Lemma coupling_increasing_01 : coupling_local 1 0 < coupling_local 1 1.
 Proof. rewrite coupling_local_0. rewrite coupling_local_1. lra. Qed.
 

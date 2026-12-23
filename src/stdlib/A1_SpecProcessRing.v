@@ -1,6 +1,6 @@
 (** * A1_SpecProcessRing.v -- Spectrum of the Process Ring
-    Elements: eval_ideal, is_proper_ideal, spec_nat_correspondence
-    Roles:    Maximal ideals of ProcessRing = evaluation at K (Spec ~ N)
+    Elements: eval_ideal, is_proper_ideal, spec_point
+    Roles:    K -> eval_ideal K is injective; maximality is not proved here
     Rules:    eval_ideal K = {f | f(K) == 0} is a proper ideal for each K
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms

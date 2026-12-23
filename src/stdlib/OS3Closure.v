@@ -1,9 +1,9 @@
 (* OS3Closure.v — Close covariance True *)
 (* June 2026 HONEST SCOPE: "Closure" = closing the repo's True-placeholder
    backlog with TOY specializations (translation/periodicity instances).
-   The REAL lattice-model OS3 — SO(4)-invariance of the full correlation —
-   is gauge/FormalSO4.v (os3_formal), bridged in stdlib/GaugeOSClosure.v
-   (gauge_os3_real). *)
+   The lattice-model statement os3_formal is in gauge/FormalSO4.v, bridged in
+   stdlib/GaugeOSClosure.v (gauge_os3_real).  Its predicate is_SO4_invariant
+   holds for every function nat -> Q (SO4_invariant_trivial, same file). *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 Open Scope Q_scope.
@@ -14,8 +14,8 @@ From ToS Require Import gauge.CharacterTransfer.
 From ToS Require Import gauge.CorrelationProof.
 
 (* ================================================================== *)
-(*  OS3 #1-3: translation invariance + periodicity                     *)
-(*  CLOSED: structural — our definition uses separation t directly    *)
+(*  OS3 #1-3: the correlation is a fraction, by its type Q             *)
+(*  A shift of positions does not enter: only the separation t does   *)
 (* ================================================================== *)
 
 (* June 2026: was the vacuous `exists val, _ == val`; by-type finiteness. *)
@@ -32,8 +32,8 @@ Theorem os3_no_position_dependence : forall (j t : nat) (beta : Q) (M : nat),
 Proof. intros. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  OS3 #4-6: time reversal + eigenvalues real                        *)
-(*  CLOSED: our eigenvalues are Q-valued = real                       *)
+(*  OS3 #4-6: eigenvalues are fractions by type; 0 <= t for t : nat   *)
+(*  Time reversal does not enter the statements                       *)
 (* ================================================================== *)
 
 (* June 2026: was the vacuous `exists q, _ == q`; by-type finiteness. *)
@@ -53,8 +53,8 @@ Lemma os3_t0_pos_b1 : 0 < transfer_eigenvalue 0 1 O.
 Proof. unfold transfer_eigenvalue, bessel_partial, bessel_term, fact_Q, fact_prod, fact, Qpow. unfold Qlt; simpl; lia. Qed.
 
 (* ================================================================== *)
-(*  OS3 #7-9: spatial isotropy — B_D symmetry                         *)
-(*  CLOSED: from FiniteGroup B_D sizes                                *)
+(*  OS3 #7-9: the orders 2^D * D! of B_D for D = 1, 2, 3, 4           *)
+(*  From FiniteGroup; the action of B_D on a lattice is not given     *)
 (* ================================================================== *)
 
 Theorem os3_B1 : (Nat.pow 2 1 * fact 1 = 2)%nat.
@@ -69,16 +69,16 @@ Proof. exact B3_size. Qed.
 Theorem os3_B4 : (Nat.pow 2 4 * fact 4 = 384)%nat.
 Proof. exact B4_size. Qed.
 
-(** Wilson action B_D invariant: sum over plaquettes is commutative *)
+(** Addition in Q is commutative; the Wilson action is not in the statement *)
 Theorem os3_sum_commutative : forall a b : Q, a + b == b + a.
 Proof. intros. ring. Qed.
 
 (* ================================================================== *)
-(*  OS3 #10-12: continuum limit + os3 definition                      *)
+(*  OS3 #10-12: a summary of three facts; no continuum limit          *)
 (* ================================================================== *)
 
-(** B_D ⊂ SO(D): lattice symmetry is subset of continuum symmetry *)
-(** Under P4: B_D IS the symmetry — lattice is physical *)
+(** Not proved here: B_D is a subgroup of O(D); it contains reflections, *)
+(** so it is not inside SO(D). Its role as the symmetry under P4 is a reading. *)
 
 (** ★ REPLACEMENT *)
 Definition os3_covariance_proved : Prop :=

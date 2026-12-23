@@ -2,16 +2,16 @@
 
     Theory of Systems — P vs NP Complexity Insights
 
-    Elements: SAT decay rate, Ising decay rate, correlation length
-    Roles:    SAT → Combinatorial hardness, Ising → Physical phase transition
-    Rules:    both exhibit exponential decay near critical point;
-              SAT decays slower (harder) than Ising
+    Elements: four rational constants: two decay rates, two critical values
+    Roles:    137/1000 and 4267/1000 for SAT, 278/1000 and 2269/1000 for Ising
+    Rules:    the constants are set by definition; the two rates are compared with each other;
+              decay and computational hardness are not formalized here
     Status:   sat_hard | ising_physical
 
-    Connection: The random 3-SAT phase transition at alpha_c ~ 4.267
-    is analogous to the Ising model's ferromagnetic phase transition.
-    Both show exponential decay of correlations, but SAT's decay rate
-    is slower, reflecting greater computational hardness.
+    Connection: alpha_c ~ 4.267 refers to the random 3-SAT transition,
+    T_c ~ 2.269 to the 2D Ising transition (numerical values, not theorems).
+    That a slower decay of correlations means greater computational
+    hardness is not proved here.
 
     STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -43,7 +43,7 @@ Proof. unfold sat_decay_rate. lra. Qed.
 Lemma ising_rate_positive : ising_decay_rate > 0.
 Proof. unfold ising_decay_rate. lra. Qed.
 
-(** SAT decays slower than Ising (harder problem) *)
+(** The SAT constant is smaller than the Ising constant *)
 Lemma sat_slower : sat_decay_rate < ising_decay_rate.
 Proof. unfold sat_decay_rate, ising_decay_rate. lra. Qed.
 
@@ -69,7 +69,7 @@ Proof. unfold sat_critical_ratio. lra. Qed.
 Lemma ising_critical_above_2 : ising_critical_temp > 2.
 Proof. unfold ising_critical_temp. lra. Qed.
 
-(** E/R/R: SAT is harder than Ising (slower decay = longer correlations) *)
+(** Both rates are positive and the SAT one is smaller; hardness is not defined here *)
 Theorem sat_harder_than_ising :
   sat_decay_rate < ising_decay_rate /\
   sat_decay_rate > 0 /\ ising_decay_rate > 0.

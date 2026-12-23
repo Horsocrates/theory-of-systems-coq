@@ -1,7 +1,7 @@
-(** * HydrogenSymmetryBreaking.v — Symmetry breaking in screened hydrogen
-    Elements: symmetry_breaking measure, breaking at small/large screening
-    Roles:    Quantifies deviation from perfect 1/4 symmetry under screening
-    Rules:    Breaking small at weak screening, maximal at r_s=1.0, small again at large r_s
+(** * HydrogenSymmetryBreaking.v — Distance of a table entry from 1/4
+    Elements: symmetry_breaking = |screened_ratio - 1/4|, six values
+    Roles:    screened_ratio is a table in HydrogenScreening.v, not a computed spectrum
+    Rules:    among r_s = 0, 0.1, 0.5, 1, 2, 5 the largest distance is at r_s = 1
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

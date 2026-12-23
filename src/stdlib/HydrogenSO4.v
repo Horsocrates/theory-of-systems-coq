@@ -1,7 +1,7 @@
-(** * HydrogenSO4.v -- SO(4) symmetry of hydrogen atom
+(** * HydrogenSO4.v -- Dimension counts named after the SO(4) symmetry of hydrogen
     Elements: so4_dim, degeneracy, angular decomposition
-    Roles:    SO(4) ⊃ SO(3) × SO(3) → n² degeneracy
-    Rules:    C(4,2)=6 generators, n²=Σ(2l+1) for l=0..n-1
+    Roles:    6 = 3 + 3 as numbers; no groups and no embedding of groups are given
+    Rules:    N(N-1)/2 = 6 at N=4; n² = Σ(2l+1), l=0..n-1, checked at n = 1, 2, 3
     Status:   Stdlib
     STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -25,7 +25,7 @@ Proof. reflexivity. Qed.
 Lemma so4_dim : so_dim 4 = 6%nat.
 Proof. reflexivity. Qed.
 
-(** SO(4) has 6 generators: 3 angular momentum + 3 Runge-Lenz *)
+(** As numbers: 6 = 3 + 3 (read: angular momentum + Runge-Lenz); generators are not constructed here *)
 Lemma so4_generators : so_dim 4 = (so_dim 3 + so_dim 3)%nat.
 Proof. reflexivity. Qed.
 
@@ -79,7 +79,7 @@ Proof. reflexivity. Qed.
 Lemma angular_decomp_3 : angular_sum 3 = (1 + 3 + 5)%nat.
 Proof. reflexivity. Qed.
 
-(** SO(3) subgroup dimensions: 2l+1 for each l *)
+(** Dimension 2l+1 of the SO(3) irreducible representation l, set by definition *)
 Definition so3_irrep_dim (l : nat) : nat := (2 * l + 1)%nat.
 
 Lemma so3_irrep_0 : so3_irrep_dim 0 = 1%nat.

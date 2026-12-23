@@ -1,7 +1,7 @@
-(** * GaugeFromPlanes.v -- Gauge Group Generators from Rotation Planes as ToS System
+(** * GaugeFromPlanes.v -- The count n^2-1 = 2*C(n,2) + (n-1) checked for n = 2, 3, 4, 5
     Elements: su_generators, su_planes, su_off_diag, su_diagonal
-    Roles:    SU(n) has n^2-1 generators = 2*C(n,2) off-diagonal + (n-1) diagonal
-    Rules:    Generator counting from rotation plane decomposition
+    Roles:    functions on nat named after generators, planes and diagonal part of SU(n)
+    Rules:    arithmetic checks; groups and their generators are not defined here (horizon)
     Status:   Stdlib -- Six Directions Phase 2, Section D4
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

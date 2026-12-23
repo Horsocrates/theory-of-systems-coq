@@ -1,7 +1,7 @@
 (** * BernsteinVazirani.v -- Bernstein-Vazirani Algorithm as ToS System
     Elements: bv_f (inner product mod 2), classical_queries, quantum_queries
-    Roles:    Classical requires n queries to learn secret s; quantum requires 1
-    Rules:    Exponential-to-constant speedup for hidden linear function problem
+    Roles:    classical_queries n := n and quantum_queries := 1, by definition
+    Rules:    n > 1 for n >= 2; the algorithm and its query count are not proved here
     Status:   Stdlib -- Six Directions Phase 2, Section C4
     STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

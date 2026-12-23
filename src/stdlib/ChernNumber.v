@@ -1,7 +1,7 @@
-(** * ChernNumber.v — Chern Number from Lattice Berry Phase
-    Elements: Sign flips at plaquettes, count_negatives, topological invariant
-    Roles:    Classify phases by parity of negative overlaps
-    Rules:    Odd negatives → topological, Even → trivial
+(** * ChernNumber.v — Parity of the number of negatives among four differences
+    Elements: is_neg, plaquette_overlap, count_negatives, is_topological
+    Roles:    parity of the count → label named a phase
+    Rules:    odd → true, even → false; a Chern number is not defined here (horizon)
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -37,12 +37,12 @@ Proof. reflexivity. Qed.
 (* ================================================================== *)
 (*  PHASE DIAGRAM                                                      *)
 (*  Model: 4 plaquettes with overlap signs depending on mass m        *)
-(*  overlap_sign(m, k) models the sign of Berry plaquette at k        *)
+(*  A link with a Berry phase on the plaquettes is not proved here    *)
 (* ================================================================== *)
 
 (* Plaquette overlaps for mass parameter m *)
 (* Model: overlap at k_i = m - threshold_i *)
-(* Thresholds: 0, 2, 2, 4 (from 2-band Chern insulator) *)
+(* Thresholds 0, 2, 2, 4 are typed in; no derivation from a 2-band model here *)
 
 Definition plaquette_overlap (m : Q) (i : nat) : Q :=
   match i with

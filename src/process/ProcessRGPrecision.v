@@ -134,9 +134,9 @@ Proof. split; [apply rg_fixed_point_4 | apply rg_derivative_zero]. Qed.
 (** Step 6 RG analysis complete *)
 Theorem step6_rg_complete :
   (* M=0: u' = 2u - u^2/4, FP = 4, chain 1->7/4->175/64->4 *)
-  (* M=1: corrected chain, same qualitative behavior *)
+  (* M=1: not part of this statement *)
   (* Convergence: quadratic (f'(4)=0) *)
-  (* d(n+1) = d(n)^2/4 verified for first 4 steps *)
+  (* d(n+1) = d(n)^2/4 for n = 0, 1, 2: quadratic_rate_01, quadratic_rate_12, quadratic_rate_23 *)
   rg_step 4 == 4 /\
   rg_derivative_at_4 == 0 /\
   distance_from_fp 1 0%nat == 3.

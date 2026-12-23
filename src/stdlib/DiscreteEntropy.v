@@ -18,10 +18,10 @@ Open Scope Q_scope.
 (*  ENTROPY ON DISCRETE DISTRIBUTIONS                                  *)
 (* ================================================================== *)
 
-(** Rational logarithm approximation: log₂(p/q) ≈ (p−q)/(p+q)·2
-    First-order Padé approximant, exact at p=q.
-    Preserves: sign, monotonicity, concavity.
-    For our purposes: entropy DIFFERENCES are what matter. *)
+(** Rational approximation of the logarithm: ln(x) ≈ 2(x−1)/(x+1), the [1/1] Padé approximant, exact at x=1.
+    It is the NATURAL logarithm, in spite of the name log2_approx: at x = 1/3 the value is −1,
+    ln(1/3) ≈ −1.0986, log₂(1/3) ≈ −1.585 (numerical values, not theorems).
+    Proved here: the sign (zero at 1, positive above 1, negative between 0 and 1). *)
 
 Definition log2_approx (x : Q) : Q :=
   2 * (x - 1) / (x + 1).

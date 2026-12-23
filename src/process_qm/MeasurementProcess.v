@@ -1,7 +1,7 @@
-(** * MeasurementProcess.v — Measurement = mode identification, not collapse
-    Elements: post_measurement, inner_product_exact
-    Roles:    measurement reveals which L1-L5 tension mode is active
-    Rules:    no collapse — information update. P4: finite precision always.
+(** * MeasurementProcess.v — The list with a single 1 at place k, named post-measurement
+    Elements: post_measurement, inner_product, min_uncertainty
+    Roles:    post_measurement N k = the state of N places with 1 at place k
+    Rules:    the state before the measurement does not enter the definition
     STATUS:   12 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 *)
@@ -17,7 +17,7 @@ From ToS Require Import process_qm.QuantumFromVibration.
 (*  POST-MEASUREMENT STATE                                           *)
 (* ================================================================ *)
 
-(** After measuring mode k: state collapses to pure mode k *)
+(** The state named after a measurement of mode k: 1 at place k, 0 elsewhere *)
 Definition post_measurement (N k : nat) : QState :=
   List.map (fun i => if (i =? k)%nat then 1 else 0) (List.seq 0 N).
 
@@ -63,7 +63,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  UNCERTAINTY FROM FINITE N                                        *)
 (* ================================================================ *)
 
-(** On N=4 graph: mode uncertainty >= 1/(2N) = 1/8 *)
+(** The number 1/(2N), named minimal uncertainty; at N = 4 it is 1/8 *)
 Definition min_uncertainty (N : nat) : Q :=
   1 / inject_Z (Z.of_nat (2 * N)).
 
