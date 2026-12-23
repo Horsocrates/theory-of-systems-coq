@@ -53,7 +53,7 @@ Lemma orbit5_a : f_pl (1#9) == 11#18.
 Proof. vm_compute. reflexivity. Qed.
 
 (** Values at the two ends: f(0) = 1/2, f(1) = 0 *)
-Lemma orbit_in_unit :
+Lemma f_pl_values_at_0_and_1 :
   f_pl 0 == 1#2 /\ f_pl 1 == 0.
 Proof.
   split.

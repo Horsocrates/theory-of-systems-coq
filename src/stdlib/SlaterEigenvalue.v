@@ -107,7 +107,7 @@ Qed.
 (*  OPPOSITE SIGNS at -1 and 0; a root between them is not proved here *)
 (* ================================================================== *)
 
-Lemma eigenvalue_exists_in_interval :
+Lemma secular_det_opposite_signs :
   0 < secular_det (-(1)) /\ secular_det 0 < 0.
 Proof.
   split.
@@ -120,7 +120,7 @@ Qed.
 (*  Where the 2-basis roots lie is not proved here                     *)
 (* ================================================================== *)
 
-Lemma two_basis_improves : secular_det E_1basis_M3 < 0.
+Lemma secular_det_neg_at_E_1basis : secular_det E_1basis_M3 < 0.
 Proof.
   unfold secular_det, E_1basis_M3,
          F_11_val, F_12_val, F_22_val, fock_element,
@@ -151,7 +151,7 @@ Qed.
 (*  (for other bases the variational bound is not proved here)         *)
 (* ================================================================== *)
 
-Lemma variational_principle_concrete : -(1#2) < E_1basis_M3.
+Lemma E_1basis_gt_minus_half : -(1#2) < E_1basis_M3.
 Proof. exact E_1basis_above_exact. Qed.
 
 (* ================================================================== *)

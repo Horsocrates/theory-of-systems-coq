@@ -60,7 +60,7 @@ Theorem c_theorem_complete :
 Proof.
   split; [|split].
   - rewrite C_at_0. rewrite C_at_4. lra.
-  - exact c_theorem_strict.
+  - exact C_step_1_lt_C_step_0.
   - exact delta_C_positive.
 Qed.
 

@@ -113,7 +113,7 @@ Proof.
 Qed.
 
 (** If f(K) <> 0, then a·f + b·g = g at stage K for some a, b; maximality is not proved here *)
-Lemma eval_ideal_maximal : forall K f,
+Lemma eval_combination_at_stage : forall K f,
   ~ eval_ideal K f ->
   forall g, exists a b, process_add (process_mul a f) (process_mul b g) K == g K.
 Proof.
@@ -141,7 +141,7 @@ Proof.
 Qed.
 
 (** Every nat gives a point: Spec is at least as big as N *)
-Lemma spec_surjective : forall K,
+Lemma spec_point_is_proper : forall K,
   is_proper_ideal (spec_point K).
 Proof.
   intros K. apply eval_ideal_is_proper.

@@ -14,7 +14,7 @@ Open Scope Q_scope.
 
 (** Product state: zero entropy *)
 Theorem product_has_zero_entropy : bell_entropy 0 == 0.
-Proof. exact product_zero_entropy. Qed.
+Proof. exact bell_entropy_order_0. Qed.
 
 (** Bell state: maximal for 2 qubits *)
 Theorem bell_has_maximal_entropy : 0 < bell_entropy 3.

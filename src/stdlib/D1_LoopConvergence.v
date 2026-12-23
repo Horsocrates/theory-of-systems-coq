@@ -92,7 +92,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part IV: Synthesis                                                 *)
 (* ================================================================== *)
 
-Theorem loop_convergence_framework :
+Theorem loop_sums_tenth_comparisons :
   loop_partial_sum 0 (1 # 10) <= loop_partial_sum 1 (1 # 10) /\
   loop_partial_sum 1 (1 # 10) <= loop_partial_sum 2 (1 # 10) /\
   loop_partial_sum 3 (1 # 10) < 1106 # 1000 /\

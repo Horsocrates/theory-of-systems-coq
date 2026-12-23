@@ -58,7 +58,7 @@ Definition tree_entry := mkEntry Tree true 0.
 
 (* ===== Concrete computations ===== *)
 
-Lemma gradient_has_ivt : has_ivt Interval = true.
+Lemma interval_has_ivt : has_ivt Interval = true.
 Proof. reflexivity. Qed.
 
 Lemma circle_no_ivt : has_ivt Circle = false.
@@ -96,19 +96,19 @@ Lemma circle_entry_consistent :
 Proof. reflexivity. Qed.
 
 (** At 128 points the interval cost is below the circle cost; the premise is not used *)
-Lemma ivt_implies_efficient :
+Lemma interval_lt_circle_at_128 :
   has_ivt Interval = true ->
   (topology_search_cost Interval 128 < topology_search_cost Circle 128)%nat.
 Proof. intros _. vm_compute. lia. Qed.
 
 (** At 64 points the circle cost is 64; the premise is not used *)
-Lemma no_ivt_linear :
+Lemma circle_cost_at_64 :
   has_ivt Circle = false ->
   topology_search_cost Circle 64 = 64%nat.
 Proof. intros _. vm_compute. reflexivity. Qed.
 
 (** One comparison at 256 points and two values of has_ivt *)
-Theorem topology_determines_complexity :
+Theorem interval_lt_circle_256_and_marks :
   (topology_search_cost Interval 256 < topology_search_cost Circle 256)%nat /\
   has_ivt Interval = true /\ has_ivt Circle = false.
 Proof. split; [| split]; vm_compute; [lia | reflexivity | reflexivity]. Qed.

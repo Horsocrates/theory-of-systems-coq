@@ -82,7 +82,7 @@ Qed.
 (*  Part V: The gap at n = 10 is below 1/100                           *)
 (* ================================================================== *)
 
-Lemma gap_vanishes_n10 : atomic_gap 1 10 < 1#100.
+Lemma atomic_gap_1_10_lt_hundredth : atomic_gap 1 10 < 1#100.
 Proof.
   assert (Hv : atomic_gap 1 10 == 21#12100) by (vm_compute; reflexivity).
   rewrite Hv. lra.

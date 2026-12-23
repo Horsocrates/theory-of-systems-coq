@@ -99,7 +99,7 @@ Proof. unfold ising_ratio_b1, Qlt. vm_compute. reflexivity. Qed.
 
 (** * Summary *)
 
-Theorem entanglement_green_summary :
+Theorem ratio_28_37_entropy_summary :
   (* Ratio is in (0,1) *)
   0 < eigen_ratio /\ eigen_ratio < 1 /\
   (* p(L=1) is concrete *)

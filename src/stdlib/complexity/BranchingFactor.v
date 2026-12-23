@@ -38,7 +38,7 @@ Lemma product_dominates : multiplicative_cost 2 10 > additive_cost 15 10.
 Proof. vm_compute. lia. Qed.
 
 (** IVT as bridge: log2(1024) = 10 steps instead of 1024 *)
-Lemma ivt_is_bridge : ivt_cost 10 < multiplicative_cost 2 10.
+Lemma ivt_cost_10_lt_1024 : ivt_cost 10 < multiplicative_cost 2 10.
 Proof. vm_compute. lia. Qed.
 
 (** Nat.log2 1024 = 10; ivt_cost does not occur in this lemma *)
@@ -73,17 +73,17 @@ Lemma add_mono_size : forall c m,
 Proof. intros. unfold additive_cost. lia. Qed.
 
 (** At n = 10 the difference 1024 - 150 is above 800 *)
-Lemma gap_grows_with_n :
+Lemma mult_minus_add_at_10_gt_800 :
   multiplicative_cost 2 10 - additive_cost 15 10 > 800.
 Proof. vm_compute. lia. Qed.
 
 (** Two values: ivt_cost (Nat.log2 1024) = 10 and 2^10 = 1024 *)
-Lemma ivt_transforms :
+Lemma ivt_cost_log2_1024_is_10 :
   ivt_cost (Nat.log2 1024) = 10 /\ multiplicative_cost 2 10 = 1024.
 Proof. vm_compute. split; reflexivity. Qed.
 
 (** 2^5 > 3*5 and 2^8 > 3*8; computational hardness is not defined in this file *)
-Theorem branching_is_hardness :
+Theorem pow2_gt_3n_at_5_and_8 :
   multiplicative_cost 2 5 > additive_cost 3 5 /\
   multiplicative_cost 2 8 > additive_cost 3 8.
 Proof. vm_compute. lia. Qed.

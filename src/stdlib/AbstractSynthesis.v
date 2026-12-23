@@ -45,10 +45,10 @@ Proof. exact block_symmetry. Qed.
     4. Identity has no gap (all eigenvalues equal)
     5. Shift eigenprocess = geometric sequence *)
 
-Lemma path_b_gap : has_gap 2 (ising_2x2 (1#2) 3).
+Lemma path_b_gap : trace_sq_test 2 (ising_2x2 (1#2) 3).
 Proof. exact ising_has_gap_half. Qed.
 
-Lemma path_b_no_gap : ~ has_gap 2 (matN_id 2).
+Lemma path_b_no_gap : ~ trace_sq_test 2 (matN_id 2).
 Proof. exact id2_no_gap. Qed.
 
 Lemma path_b_eigenprocess :
@@ -70,8 +70,8 @@ Theorem path_ab_grand_synthesis :
   0 < w3_block_disc (1#2) 3 /\
   block_ee_a (1#2) 3 == block_ee_c (1#2) 3 /\
   (* Path B: abstract gap test *)
-  has_gap 2 (ising_2x2 (1#2) 3) /\
-  ~ has_gap 2 (matN_id 2) /\
+  trace_sq_test 2 (ising_2x2 (1#2) 3) /\
+  ~ trace_sq_test 2 (matN_id 2) /\
   (* Operator theory: eigenprocess *)
   is_eigenprocess shift_op (geometric_process (8#5)) (8#5) /\
   (* Symmetry: involutions *)

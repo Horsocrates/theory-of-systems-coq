@@ -56,7 +56,7 @@ Proof.
 Qed.
 
 (** 2^8 - 30 is larger than 2^6 - 30 *)
-Lemma gap_grows :
+Lemma pow2_8_minus_30_gt_pow2_6_minus_30 :
   (normal_cost 8 - ramanujan_cost 30 > normal_cost 6 - ramanujan_cost 30)%nat.
 Proof. vm_compute. lia. Qed.
 
@@ -78,6 +78,6 @@ Proof.
 Qed.
 
 (** 100 < 2^8; that structure makes search polynomial is not proved here *)
-Theorem structure_makes_polynomial :
+Theorem cost_100_lt_pow2_8 :
   (ramanujan_cost 100 < normal_cost 8)%nat.
 Proof. vm_compute. lia. Qed.

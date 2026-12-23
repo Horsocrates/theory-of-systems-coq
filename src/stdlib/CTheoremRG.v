@@ -84,7 +84,7 @@ Proof.
   - exact C_at_3. - exact C_at_4.
 Qed.
 
-Theorem c_theorem_strict :
+Theorem C_step_1_lt_C_step_0 :
   C_rg_step_1 < C_rg_step_0.
 Proof.
   unfold C_rg_step_0, C_rg_step_1.

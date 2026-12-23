@@ -1,6 +1,6 @@
 (** * TransferAlgebra.v -- A trace test for matrices, checked on three examples
-    Elements: is_positive, is_symmetric, traceN, has_gap
-    Roles:    has_gap compares tr(M²)·N with tr(M)²; eigenvalues do not occur
+    Elements: is_positive, is_symmetric, traceN, trace_sq_test
+    Roles:    trace_sq_test compares tr(M²)·N with tr(M)²; eigenvalues do not occur
     Rules:    positivity gives tr > 0 for N = 2, 3; positivity => gap is not proved here
     Status:   Stdlib
     STATUS: 17 Qed, 0 Admitted, 0 new axioms
@@ -108,21 +108,21 @@ Qed.
 (** tr(M²)·N > tr(M)², taken as a definition. That it holds iff the
     eigenvalues are not all equal is not proved here. *)
 
-Definition has_gap (N : nat) (M : MatN) : Prop :=
+Definition trace_sq_test (N : nat) (M : MatN) : Prop :=
   traceN N (matN_mul N M M) * inject_Z (Z.of_nat N) >
   traceN N M * traceN N M.
 
 (** Concrete: all_ones_3, the matrix of nine ones, passes the test. *)
 (** Its eigenvalues 3, 0, 0 are not used and not proved here. *)
 (** tr(M²) = tr(3·ones) = 3·3 = 9 (ones3_trace_sq). tr(M) = 3. tr(M)² = 9.
-    9 · 3 = 27 > 9 = tr² → has_gap. ✓ *)
+    9 · 3 = 27 > 9 = tr² → trace_sq_test. ✓ *)
 
 Lemma ones3_trace_sq : traceN 3 (matN_mul 3 all_ones_3 all_ones_3) == 9.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma ones3_has_gap : has_gap 3 all_ones_3.
+Lemma ones3_has_gap : trace_sq_test 3 all_ones_3.
 Proof.
-  unfold has_gap.
+  unfold trace_sq_test.
   assert (Ht : traceN 3 all_ones_3 == 3) by (vm_compute; reflexivity).
   assert (Hs : traceN 3 (matN_mul 3 all_ones_3 all_ones_3) == 9) by (vm_compute; reflexivity).
   rewrite Hs, Ht. simpl. unfold Qlt. simpl. lia.
@@ -132,9 +132,9 @@ Qed.
 Lemma golden_trace_sq : traceN 2 (matN_mul 2 golden_N golden_N) == 3.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma golden_has_gap : has_gap 2 golden_N.
+Lemma golden_has_gap : trace_sq_test 2 golden_N.
 Proof.
-  unfold has_gap. rewrite golden_trace_sq.
+  unfold trace_sq_test. rewrite golden_trace_sq.
   assert (Ht : traceN 2 golden_N == 1) by (vm_compute; reflexivity).
   rewrite Ht. simpl. unfold Qlt. simpl. lia.
 Qed.
@@ -143,9 +143,9 @@ Qed.
 Lemma id2_trace_sq : traceN 2 (matN_mul 2 (matN_id 2) (matN_id 2)) == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma id2_no_gap : ~ has_gap 2 (matN_id 2).
+Lemma id2_no_gap : ~ trace_sq_test 2 (matN_id 2).
 Proof.
-  unfold has_gap.
+  unfold trace_sq_test.
   rewrite id2_trace_sq.
   assert (Ht : traceN 2 (matN_id 2) == 2) by (vm_compute; reflexivity).
   rewrite Ht. simpl. unfold Qlt. simpl. lia.
@@ -156,11 +156,11 @@ Theorem transfer_algebra_synthesis :
   (* Positive 3×3 → trace > 0 *)
   0 < traceN 3 all_ones_3 /\
   (* Golden has gap *)
-  has_gap 2 golden_N /\
+  trace_sq_test 2 golden_N /\
   (* Identity does not *)
-  ~ has_gap 2 (matN_id 2) /\
+  ~ trace_sq_test 2 (matN_id 2) /\
   (* ones_3 has gap *)
-  has_gap 3 all_ones_3.
+  trace_sq_test 3 all_ones_3.
 Proof.
   split; [|split; [|split]].
   - apply positive_trace_3. exact ones3_positive.

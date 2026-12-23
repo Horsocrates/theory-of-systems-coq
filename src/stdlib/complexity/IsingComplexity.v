@@ -70,7 +70,7 @@ Lemma ising_critical_above_2 : ising_critical_temp > 2.
 Proof. unfold ising_critical_temp. lra. Qed.
 
 (** Both rates are positive and the SAT one is smaller; hardness is not defined here *)
-Theorem sat_harder_than_ising :
+Theorem sat_ising_rates_ordered_pos :
   sat_decay_rate < ising_decay_rate /\
   sat_decay_rate > 0 /\ ising_decay_rate > 0.
 Proof.

@@ -131,7 +131,7 @@ Qed.
 (*  SYNTHESIS                                                           *)
 (* ================================================================== *)
 
-Theorem uncertainty_bounds_synthesis :
+Theorem tridiag_expectation_table :
   (* Values on the uniform states *)
   tridiag_expectation 2 [1;1] == 1 /\
   tridiag_expectation 3 [1;1;1] == 4#3 /\

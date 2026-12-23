@@ -75,7 +75,7 @@ Proof. unfold grid_boundary, grid_volume. lia. Qed.
 
 Definition ising_ratio_beta1 : Q := 289#384.
 
-Lemma area_law_gapped_ising : 0 < ising_ratio_beta1.
+Lemma ising_ratio_beta1_pos : 0 < ising_ratio_beta1.
 Proof. unfold ising_ratio_beta1, Qlt. vm_compute. reflexivity. Qed.
 
 Lemma ising_ratio_lt_1 : ising_ratio_beta1 < 1.
@@ -92,16 +92,16 @@ Proof. unfold xi_inv_beta1, Qlt. vm_compute. reflexivity. Qed.
 
 (** * The product boundary * xi; entropy is not defined in this file *)
 
-Definition bekenstein_entropy_bound (boundary : nat) (xi : Q) : Q :=
+Definition boundary_times_xi (boundary : nat) (xi : Q) : Q :=
   inject_Z (Z.of_nat boundary) * xi.
 
-Lemma bekenstein_1d_path :
-  bekenstein_entropy_bound (path_boundary 10) xi_inv_beta1 == 71#125.
+Lemma path_10_boundary_times_xi_inv :
+  boundary_times_xi (path_boundary 10) xi_inv_beta1 == 71#125.
 Proof. vm_compute. reflexivity. Qed.
 
 (** * Summary *)
 
-Theorem bekenstein_lattice_summary :
+Theorem boundary_volume_ising_constants :
   (* Boundary is less than volume at L = 10 *)
   (grid_boundary 10 < grid_volume 10)%nat /\
   (* The constant ising_ratio_beta1 lies between 0 and 1 *)

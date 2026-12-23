@@ -268,7 +268,7 @@ Qed.
 (* ========================================================================= *)
 
 (** Theorem 19: credit_decide m fs equals itself (reflexivity); it is a function *)
-Lemma credit_decide_deterministic : forall m fs,
+Lemma credit_decide_refl : forall m fs,
   credit_decide m fs = credit_decide m fs.
 Proof.
   intros m fs. reflexivity.

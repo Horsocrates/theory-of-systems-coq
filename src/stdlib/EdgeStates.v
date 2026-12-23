@@ -56,14 +56,14 @@ Proof. unfold bulk_energy_max, edge_eigenvalue. lra. Qed.
 Definition edge_count_m1 : nat := 1%nat.
 Definition chern_abs_m1 : nat := 1%nat.
 
-Lemma bulk_boundary_m1 : edge_count_m1 = chern_abs_m1.
+Lemma entered_counts_m1_equal : edge_count_m1 = chern_abs_m1.
 Proof. reflexivity. Qed.
 
 (* For m=3 both counts are set to 0 *)
 Definition edge_count_m3 : nat := 0%nat.
 Definition chern_abs_m3 : nat := 0%nat.
 
-Lemma bulk_boundary_m3 : edge_count_m3 = chern_abs_m3.
+Lemma entered_counts_m3_equal : edge_count_m3 = chern_abs_m3.
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
@@ -97,6 +97,6 @@ Proof.
   split; [exact bulk_gap_width_eq|].
   split; [exact edge_in_gap_lower|].
   split; [exact edge_in_gap_upper|].
-  split; [exact bulk_boundary_m1|].
-  exact bulk_boundary_m3.
+  split; [exact entered_counts_m1_equal|].
+  exact entered_counts_m3_equal.
 Qed.

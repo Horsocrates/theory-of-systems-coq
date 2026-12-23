@@ -1,6 +1,6 @@
-(** * AbstractGap.v -- The trace test has_gap on four small matrices
+(** * AbstractGap.v -- The trace test trace_sq_test on four small matrices
     Elements: diag_equal, diag_unequal, ising_2x2, gap_exists_positive
-    Roles:    has_gap compares tr(M²)·N with tr(M)²; eigenvalues do not occur
+    Roles:    trace_sq_test compares tr(M²)·N with tr(M)²; eigenvalues do not occur
     Rules:    2x2 and 3x3 examples; positive => gap for every N > 1 is not proved here
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
@@ -19,7 +19,7 @@ Open Scope Q_scope.
 (*  GAP FROM TRACE RATIO                                               *)
 (* ================================================================== *)
 
-(** has_gap says tr(M²)·N > tr(M)²; for tr(M) <> 0 this is
+(** trace_sq_test says tr(M²)·N > tr(M)²; for tr(M) <> 0 this is
     tr(M²)/tr(M)² > 1/N.
 
     Idea, not proved here: if all eigenvalues λ_i = λ, then
@@ -39,9 +39,9 @@ Lemma diag_equal_trace_sq : traceN 2 (matN_mul 2 diag_equal diag_equal) == 18.
 Proof. vm_compute. reflexivity. Qed.
 
 (** tr(M²)·N = 18·2 = 36 = 6² = tr(M)² → no gap *)
-Lemma diag_equal_no_gap : ~ has_gap 2 diag_equal.
+Lemma diag_equal_no_gap : ~ trace_sq_test 2 diag_equal.
 Proof.
-  unfold has_gap.
+  unfold trace_sq_test.
   rewrite diag_equal_trace_sq, diag_equal_trace.
   simpl. unfold Qlt. simpl. lia.
 Qed.
@@ -61,9 +61,9 @@ Lemma diag_unequal_trace_sq : traceN 2 (matN_mul 2 diag_unequal diag_unequal) ==
 Proof. vm_compute. reflexivity. Qed.
 
 (** tr(M²)·N = 20·2 = 40 > 36 = 6² = tr(M)² → HAS gap *)
-Lemma diag_unequal_has_gap : has_gap 2 diag_unequal.
+Lemma diag_unequal_has_gap : trace_sq_test 2 diag_unequal.
 Proof.
-  unfold has_gap.
+  unfold trace_sq_test.
   rewrite diag_unequal_trace_sq, diag_unequal_trace.
   simpl. unfold Qlt. simpl. lia.
 Qed.
@@ -72,12 +72,12 @@ Qed.
 (*  ISING MODEL: abstract gap argument                                 *)
 (* ================================================================== *)
 
-(** That ising_2x2 beta M satisfies has_gap for every β > 0
-    is not proved here. Unequal entries alone do not give has_gap:
+(** That ising_2x2 beta M satisfies trace_sq_test for every β > 0
+    is not proved here. Unequal entries alone do not give trace_sq_test:
     see diag_equal_no_gap above.
 
     Two concrete checks:
-    β=1, M=3: the entries differ; β=1/2, M=3: has_gap holds *)
+    β=1, M=3: the entries differ; β=1/2, M=3: trace_sq_test holds *)
 
 Definition ising_2x2 (beta : Q) (M : nat) : MatN :=
   fun i j =>
@@ -96,9 +96,9 @@ Proof.
 Qed.
 
 (** Direct gap check for ising_2x2 at β=1/2, M=3 (smaller numbers) *)
-Lemma ising_has_gap_half : has_gap 2 (ising_2x2 (1#2) 3).
+Lemma ising_has_gap_half : trace_sq_test 2 (ising_2x2 (1#2) 3).
 Proof.
-  unfold has_gap, ising_2x2.
+  unfold trace_sq_test, ising_2x2.
   assert (Hs : traceN 2 (matN_mul 2
     (fun i j => match i, j with O, O => exp_QN (1#2) 3 | O, S O => exp_QN (-(1#2)) 3 | S O, O => exp_QN (-(1#2)) 3 | S O, S O => exp_QN (1#2) 3 | _, _ => 0 end)
     (fun i j => match i, j with O, O => exp_QN (1#2) 3 | O, S O => exp_QN (-(1#2)) 3 | S O, O => exp_QN (-(1#2)) 3 | S O, S O => exp_QN (1#2) 3 | _, _ => 0 end)) ==
@@ -124,9 +124,9 @@ Qed.
     neither the width-W matrix nor β_c is defined in this file.
     This remains a horizon. *)
 
-(** A property of one matrix M: if M is positive, then has_gap N M *)
+(** A property of one matrix M: if M is positive, then trace_sq_test N M *)
 Definition gap_exists_positive (N : nat) (M : MatN) : Prop :=
-  is_positive N M -> has_gap N M.
+  is_positive N M -> trace_sq_test N M.
 
 (** Demonstrated for concrete examples *)
 Lemma ones3_gap_from_positive : gap_exists_positive 3 all_ones_3.
@@ -135,13 +135,13 @@ Proof.
 Qed.
 
 (** SYNTHESIS *)
-Theorem abstract_gap_synthesis :
+Theorem trace_sq_test_four_examples :
   (* Equal diagonal → no gap *)
-  ~ has_gap 2 diag_equal /\
+  ~ trace_sq_test 2 diag_equal /\
   (* Unequal diagonal → has gap *)
-  has_gap 2 diag_unequal /\
+  trace_sq_test 2 diag_unequal /\
   (* Ising at β=1/2, M=3 has gap *)
-  has_gap 2 (ising_2x2 (1#2) 3) /\
+  trace_sq_test 2 (ising_2x2 (1#2) 3) /\
   (* The positive matrix all_ones_3 has gap *)
   gap_exists_positive 3 all_ones_3.
 Proof.

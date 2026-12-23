@@ -95,7 +95,7 @@ Qed.
 (*  PART IV: SUMMARY                                                   *)
 (* ================================================================== *)
 
-Theorem connection_generates_circle :
+Theorem i_facts_and_one_plane :
   (* I and i differ in the entry (0,1) *)
   ~(C_one 0%nat 1%nat == C_i 0%nat 1%nat) /\
   (* i² has -1 in the entry (0,0) *)

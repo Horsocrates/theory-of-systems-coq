@@ -51,7 +51,7 @@ Theorem area_law_from_gap :
   (* Eigenvalue ratio gives entanglement *)
   0 < eigen_ratio /\ eigen_ratio < 1.
 Proof.
-  split. { exact area_law_gapped_ising. }
+  split. { exact ising_ratio_beta1_pos. }
   split. { exact ising_ratio_lt_1. }
   split. { exact volume_exceeds_boundary_10. }
   split. { exact eigen_ratio_pos. }
@@ -86,7 +86,7 @@ Theorem cut_holography_grand_synthesis :
 Proof.
   split. { exact P4_adj_sym. }
   split. { exact entropy_le_edges_K4. }
-  split. { exact area_law_gapped_ising. }
+  split. { exact ising_ratio_beta1_pos. }
   split. { exact eigen_ratio_pos. }
   exact volume_exceeds_boundary_10.
 Qed.
@@ -94,7 +94,7 @@ Qed.
 (** * Bekenstein entropy bound is concrete *)
 
 Theorem bekenstein_concrete :
-  bekenstein_entropy_bound (path_boundary 10) xi_inv_beta1 == 71#125.
+  boundary_times_xi (path_boundary 10) xi_inv_beta1 == 71#125.
 Proof. vm_compute. reflexivity. Qed.
 
 (** * C3 has higher connectivity than P4 *)

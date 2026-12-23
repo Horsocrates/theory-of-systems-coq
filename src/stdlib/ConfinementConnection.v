@@ -38,11 +38,11 @@ Lemma classify_confined_val : classify_confinement (658#1000) = Confined.
 Proof. vm_compute. reflexivity. Qed.
 
 (** 186/1000 is classified Free: the statement of classify_free_val again *)
-Lemma electron_is_free : classify_confinement (186#1000) = Free.
+Lemma classify_186_of_1000_is_Free : classify_confinement (186#1000) = Free.
 Proof. vm_compute. reflexivity. Qed.
 
 (** 658/1000 is classified Confined: the statement of classify_confined_val again *)
-Lemma quark_is_confined : classify_confinement (658#1000) = Confined.
+Lemma classify_658_of_1000_is_Confined : classify_confinement (658#1000) = Confined.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
@@ -54,11 +54,11 @@ Lemma mass_gap_289_384 : (289#384) > 0.
 Proof. lra. Qed.
 
 (** 5/36 < 3/4; the numbers are H_gap_23 and H_gap_12 of AtomicClassification.v *)
-Lemma hydrogen_gap_shrinks : (5#36) < (3#4).
+Lemma ratio_5_36_lt_3_4 : (5#36) < (3#4).
 Proof. lra. Qed.
 
 (** 3/4 > 0 *)
-Lemma hydrogen_gap_1 : (3#4) > 0.
+Lemma ratio_3_4_pos : (3#4) > 0.
 Proof. lra. Qed.
 
 (** 5/36 > 0 *)
@@ -78,7 +78,7 @@ Proof. lra. Qed.
 (* ================================================================== *)
 
 (** Two values of the classifier and two inequalities between given numbers *)
-Theorem one_framework :
+Theorem two_classes_and_two_inequalities :
   classify_confinement (186#1000) = Free /\
   classify_confinement (658#1000) = Confined /\
   (289#384) > 0 /\
