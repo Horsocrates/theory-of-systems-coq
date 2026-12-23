@@ -1,8 +1,8 @@
 (* ========================================================================= *)
-(*  BELL INEQUALITY — CHSH Bound and Quantum Violation                      *)
+(*  BELL INEQUALITY — CHSH bound for numbers +1/-1, one entangled state     *)
 (*                                                                          *)
-(*  Classical (separable): |S| <= 2 for pm1 measurements                    *)
-(*  Quantum (entangled): can reach 2*sqrt(2) (Tsirelson bound)              *)
+(*  Proved: |S| <= 2 for four numbers equal to +1 or -1                     *)
+(*  Literature, not stated here: entangled states reach 2*sqrt(2)           *)
 (*  Over Q: 2*sqrt(2) ~ 20/7 ~ 2.857                                       *)
 (*                                                                          *)
 (*  STATUS: 15 Qed, 0 Admitted                                              *)
@@ -178,8 +178,8 @@ Qed.
 
 Theorem p1_explains_bell_violation :
   (* P1: whole > sum of parts *)
-  (* For entangled state: correlations exceed separable bound *)
-  (* Bell violation = quantitative expression of P1 *)
+  (* Stated: bell_rule and bell_state do not factor, the witness is positive *)
+  (* No bound is exceeded in this statement *)
   (* Not "spooky action at a distance" *)
   (* But: "the whole has properties the parts don't" = P1 *)
   (is_entangled bell_rule 2 2) /\
@@ -196,8 +196,8 @@ Theorem phase_46_complete :
   (* Entanglement = non-factorization of composite Rules/states *)
   (* P1 requires entanglement (separable = whole = sum, violates P1) *)
   (* Bell state: concrete entangled state over Q[i] *)
-  (* CHSH: separable <= 2, entangled can exceed *)
-  (* Bell violation = P1 made quantitative *)
+  (* The number 20/7 introduced as tsirelson_bound is greater than 2 *)
+  (* That a state reaches it is not stated *)
   (is_entangled bell_rule 2 2) /\
   (state_entangled bell_state 2 2) /\
   (2 < tsirelson_bound).

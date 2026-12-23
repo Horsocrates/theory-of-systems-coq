@@ -1,7 +1,7 @@
 (** * ProcessPMGQuantum.v — Quantum Hamiltonian Gap as PMG
     Elements: energy levels E_k(n) at truncation n
     Roles:    ground (E₀) vs excited (E₁)
-    Rules:    Hamiltonian eigenproblem, variational principle
+    Rules:    gap(n) = excited(n) − ground(n) for two given sequences
     Status:   complete
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -162,9 +162,9 @@ Proof.
   apply constant_gap_pmg. apply ising_gap_pos. exact HJ.
 Qed.
 
-(** N-site Ising: gap process approaches 2J as system grows *)
-(** Model: gap(n) = 2J - 2J/(n+2) — increasing toward 2J *)
-(** Parameterized by correction term *)
+(** A condition on a correction: positive and non-increasing *)
+(** Its last clause is about the constant gap and has no correction in it *)
+(** (an approach to 2J is not stated; the definition is not used below) *)
 Definition ising_gap_process (J : Q) (correction : RealProcess) : Prop :=
   (forall n, 0 < correction n) /\
   (forall n, correction (S n) <= correction n) /\

@@ -1,4 +1,4 @@
-(* ProcessBornCrossValidation.v — Born rule: TWO independent proofs *)
+(* ProcessBornCrossValidation.v — Born rule: one numerical example, 9/25 + 16/25 = 1 *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
@@ -6,8 +6,8 @@ From ToS Require Import physics.BornRule.
 From ToS Require Import physics.QState.
 Open Scope Q_scope.
 
-(** PROOF 1 (process/ProcessBornRule): Born from L3 *)
-(** PROOF 2 (physics/BornRule): Born from Hilbert space *)
+(** Construction 1 (process/ProcessBornRule) is not imported here *)
+(** Construction 2 (physics/BornRule) is imported, but the statements do not use it *)
 
 (** Test: |<0|psi>|^2 = 9/25 for psi = (3|0>+4|1>)/5 *)
 Lemma born_9_25 : (3#5) * (3#5) + 0 * 0 == 9 # 25.

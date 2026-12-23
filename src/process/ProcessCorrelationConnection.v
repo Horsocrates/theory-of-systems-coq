@@ -79,7 +79,7 @@ Proof.
   apply correlation_is_ratio. exact H.
 Qed.
 
-(** At beta=1: OS1 gives analytic form *)
+(** At beta=1, M=0: the value is written as num / denom with denom > 0 *)
 Theorem os1_physical_beta1 :
   forall J j t_sep,
   exists num denom : Q,
@@ -87,7 +87,7 @@ Theorem os1_physical_beta1 :
     0 < denom.
 Proof. exact os1_at_beta_1. Qed.
 
-(** At beta=2: OS1 gives analytic form *)
+(** At beta=2, M=0: the value is written as num / denom with denom > 0 *)
 Theorem os1_physical_beta2 :
   forall J j t_sep,
   exists num denom : Q,

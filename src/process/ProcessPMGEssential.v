@@ -37,7 +37,7 @@ From ToS Require Import SeriesConvergence.
 (** eigenvals k gives the k-th eigenvalue (increasing) *)
 
 (** Essential gap: distance from ground to bulk *)
-(** Approximate: gap between eigenvalue 0 and eigenvalue at index n/2 *)
+(** Here: gap between eigenvalue 0 and eigenvalue at index n + 1 *)
 Definition essential_gap (eigenvals : nat -> Q) (n : nat) : Q :=
   eigenvals (S n) - eigenvals 0%nat.
 

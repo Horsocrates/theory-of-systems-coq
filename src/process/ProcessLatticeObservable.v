@@ -15,7 +15,7 @@
       M=0 overestimates by ~2.5×. Higher M → converges to exact.
       The M=0 value is a crude upper bound, not a prediction.
 
-    STATUS: 17 Qed, 0 Admitted, 0 axioms
+    STATUS: 17 Qed, 0 Admitted, 0 axioms except classic in creutz_process_cauchy and observable_is_process
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -243,7 +243,7 @@ Qed.
       Physical  σ(β=1, M=1, order 1) = 11/20  ≈ 0.550
       Physical  σ(β=1, M=1, exact)   = ln(20/9) ≈ 0.799 → 1% off exact 0.807
       Physical  σ(β=2, M=2, exact)   = ln(27/19) ≈ 0.352 → 2% off exact 0.360
-    Both are positive → confinement confirmed. *)
+    Proved below: the first number is positive. Confinement remains a horizon. *)
 Theorem w8_resolved :
   0 < string_tension 1 1.
 Proof. exact sigma_order_1_positive. Qed.
@@ -264,7 +264,7 @@ Theorem phase_38_complete :
   (* string_tension: σa² = −ln(1 − gap/t₀), exact Q at each order *)
   (* Uses gap/t₀ = 289/336 at β=1 (since t₀ = 7/8 ≠ 1) *)
   (* sigma_process: Cauchy, increasing, converges *)
-  (* Creutz ratio: standard lattice technique, matches ours *)
-  (* M=0 approximation overestimates by ~2.5×; qualitative (σ>0) is correct *)
+  (* creutz_ratio: here another name for neg_ln_taylor *)
+  (* The number below is gap/t₀ at β=1, M=0; sigma_phys is a different quantity *)
   0 < 289#336.
 Proof. vm_compute. reflexivity. Qed.

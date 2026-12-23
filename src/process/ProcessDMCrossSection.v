@@ -9,8 +9,8 @@ Lemma dm_sigma_at_lattice : dm_cross_section (1#10) (1#3) 1 == 7 # 19800.
 Proof. unfold dm_cross_section. ring. Qed.
 Lemma dm_sigma_positive : 0 < dm_cross_section (1#10) (1#3) 1.
 Proof. rewrite dm_sigma_at_lattice. lra. Qed.
-(** Physical κ≈10⁻³⁸ → σ∝10⁻⁷⁶ → WAY below LZ bound (10⁻⁴⁸) *)
-(** ★ PREDICTION: gravitational DM undetectable by direct detection *)
+(** One value, at κ = 1/10, m_DM = 1/3, m_N = 1, against the chosen threshold 1/1000 *)
+(** The physical κ and the bounds of detectors are not formalized: a horizon *)
 Lemma dm_undetectable_proxy : dm_cross_section (1#10) (1#3) 1 < 1 # 1000.
 Proof. rewrite dm_sigma_at_lattice. lra. Qed.
 (** DM mass candidates: m_top/3^L *)

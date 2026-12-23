@@ -1,10 +1,10 @@
 (* ========================================================================= *)
-(*  NO-CLONING — Impossibility of Perfect State Copying from L2             *)
+(*  NO-CLONING — The Linear Extension of Copying Is Not a Copy              *)
 (*                                                                          *)
 (*  L2 (Non-Contradiction): not (A /\ ~A).                                 *)
-(*  A linear cloner that works on basis states CANNOT work on              *)
-(*  superpositions. Attempting both gives contradiction.                    *)
-(*  Therefore: no perfect cloning.                                          *)
+(*  The linear extension of copying, given by the formula (alpha,0,0,beta), *)
+(*  and a true pair of copies differ in the 01 slot if |alpha*beta|^2 > 0.  *)
+(*  A linear operator is not defined here as an object.                     *)
 (*                                                                          *)
 (*  STATUS: 12 Qed, 0 Admitted                                              *)
 (*  AXIOMS: none                                                            *)
@@ -171,18 +171,18 @@ Qed.
 (*  Part III: Connection to L2 and E/R/R  (~6 lemmas)                  *)
 (* ================================================================== *)
 
-(** L2: not (A /\ ~A). The contradiction:
+(** L2: not (A /\ ~A). The intended reading, not a formula of this file:
     A = "cloner is linear"
     ~A = "cloner produces |psi>|psi> for superpositions"
     A /\ ~A = "linear cloner clones superpositions" = IMPOSSIBLE *)
 
 Theorem no_cloning_from_l2 :
-  (* L2 says: no contradiction *)
-  (* Linear + cloning for superpositions = contradiction *)
-  (* Therefore: at least one must fail *)
-  (* Since linearity is structural (E/R/R Rules are linear): *)
-  (* cloning superpositions must fail *)
-  (* = no perfect cloning *)
+  (* The statement repeats no_cloning: *)
+  (* the 01 slots of the two outputs differ *)
+  (* when |alpha*beta|^2 > 0 *)
+  (* Linearity of E/R/R Rules is not stated here *)
+  (* L2 is not a premise of the formula *)
+  (* A cloning device is not an object of this file *)
   (forall alpha beta, qi_norm2 (qi_mul alpha beta) > 0 ->
     ~ qi_eq (s4_01 (linear_clone_output alpha beta))
             (s4_01 (true_clone_output alpha beta))).
@@ -190,23 +190,23 @@ Proof.
   apply no_cloning.
 Qed.
 
-(** In E/R/R: Rules are Q[i]-linear functions *)
-(** Any operation built from Rules is linear *)
-(** Therefore: no E/R/R operation can clone quantum states *)
+(** The intended reading (not proved): Rules are Q[i]-linear functions, *)
+(** so an operation built from Rules is linear and does not clone. *)
+(** The statement below: the squared modulus of (5/7)*(5/7) is positive *)
 Theorem no_cloning_from_err :
-  (* E/R/R Rules are linear: R(alpha*psi1 + beta*psi2) = alpha*R(psi1) + beta*R(psi2) *)
-  (* Any sequence of Rules is linear *)
-  (* Cloning is not linear for superpositions *)
-  (* Therefore: no E/R/R sequence clones *)
+  (* Rules and their sequences are not objects of this file *)
+  (* Linearity of Rules is not stated here *)
+  (* The inequality is the premise of no_cloning *)
+  (* for alpha = beta = 5/7 *)
   (qi_norm2 (qi_mul (mkQi (5 # 7) 0) (mkQi (5 # 7) 0)) > 0).
 Proof.
   apply concrete_no_clone.
 Qed.
 
 Theorem phase_47_complete :
-  (* No-cloning from L2: linear + cloning -> contradiction *)
+  (* The two outputs differ in the 01 slot when |alpha*beta|^2 > 0 *)
   (* Concrete: alpha=beta=5/7 gives 0 != 25/49 in |01> slot *)
-  (* E/R/R: Rules are linear -> no cloning operation exists *)
+  (* Operations built from E/R/R Rules are not in the statement *)
   (forall alpha beta, qi_norm2 (qi_mul alpha beta) > 0 ->
     ~ qi_eq (s4_01 (linear_clone_output alpha beta))
             (s4_01 (true_clone_output alpha beta))) /\

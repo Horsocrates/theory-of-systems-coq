@@ -40,7 +40,7 @@ Proof.
   unfold internal_energy. rewrite plaquette_b4_M3. ring.
 Qed.
 
-(** u increases with β — more energy at stronger coupling *)
+(** u(β=1, M=1) is less than u(β=2, M=2); M changes together with β *)
 Lemma u_increases_b1_b2 :
   internal_energy 1 1 < internal_energy 2 2.
 Proof.
@@ -65,7 +65,7 @@ Proof. rewrite u_b2_M2. unfold Qlt; simpl; lia. Qed.
 Lemma u_positive_b4 : 0 < internal_energy 4 3.
 Proof. rewrite u_b4_M3. unfold Qlt; simpl; lia. Qed.
 
-(** ★★★ COMPLETE VERIFIED NUMBERS TABLE ★★★ *)
+(** TABLE OF VALUES: the EXACT/LIT and ERROR columns are not formalized *)
 (**
 OBSERVABLE                VALUE           EXACT/LIT       ERROR     HOW
 ────────────────────────────────────────────────────────────────────────
@@ -89,7 +89,7 @@ gap₂D(β=8)               3/4             3/4             exact    eigenvalue
 gap₃D(β=8)               15/16           15/16           exact    formula
 t₃_gap(K=8)              5/18            5/18            exact    3×3 matrix
 
-19 VERIFIED OBSERVABLES. Machine-checked over Q.
+The table lists 19 values; verified_numbers_complete below states 8 of them.
 *)
 
 (** Energy progression *)

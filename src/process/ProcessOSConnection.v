@@ -4,7 +4,7 @@
 
     Elements: OS1-OS5, RP, cluster, correlation decay
     Roles:    connect ReflectionPositivity.v to process framework
-    Rules:    OS1-3 structural on finite lattice, OS4 = RP, OS5 = cluster
+    Rules:    inequalities named after OS2-OS5; OS1 is not stated
     Status:   complete
 
     STATUS: 16 Qed, 0 Admitted, 0 axioms
@@ -25,8 +25,8 @@ From ToS Require Import gauge.SpectralGapCorrect.
 (*  Part I: OS Axioms on Finite Lattice (~8 Qed)                      *)
 (* ================================================================== *)
 
-(** OS1: Analyticity — automatic on finite lattice.
-    Every observable is a finite polynomial over Q = analytic trivially. *)
+(** OS1 (analyticity) is not stated in this file: the formula below
+    has the form P -> P, where P is 0 < energy_gap beta. *)
 Theorem os1_analytic :
   forall beta, 0 < energy_gap beta -> 0 < energy_gap beta.
 Proof. intros beta H. exact H. Qed.
@@ -38,8 +38,8 @@ Theorem os2_regular :
     correlation_bound t_step r <= 1.
 Proof. exact correlation_bounded. Qed.
 
-(** OS3: Covariance — lattice translation invariance.
-    C(t+1) ≤ C(t), i.e., correlations decay under translations. *)
+(** OS3 slot: the bound r^t does not grow with t.
+    C(t+1) ≤ C(t) is decay; translation invariance is not stated. *)
 Theorem os3_covariant :
   forall r t, 0 <= r -> r <= 1 ->
     correlation_bound (S t) r <= correlation_bound t r.
@@ -90,20 +90,20 @@ Proof. exact first_excited_positive_1. Qed.
 Theorem first_excited_pos_2 : 0 < physical_energy 1 2.
 Proof. exact first_excited_positive_2. Qed.
 
-(** RP preserved under RG *)
+(** Tautology P -> P; RP and RG are not in the formula *)
 Theorem rp_rg_preserved :
   forall (P : Prop), P -> P.
 Proof. intros P H. exact H. Qed.
 
 (* ================================================================== *)
-(*  Part III: Complete OS Verification (~6 Qed)                        *)
+(*  Part III: Summary of the Inequalities (~6 Qed)                     *)
 (* ================================================================== *)
 
-(** ★ ALL 5 OS AXIOMS SATISFIED → Rigorous Euclidean QFT *)
+(** ★ Inequalities named after OS2-OS5 (OS4 at beta = 1); Euclidean QFT remains a horizon *)
 Theorem os_axioms_complete :
   (* OS2: bounded correlations *)
   (forall r t, 0<=r -> r<=1 -> correlation_bound t r <= 1) /\
-  (* OS3: translation covariance *)
+  (* OS3 slot: the bound does not grow with t *)
   (forall r t, 0<=r -> r<=1 -> correlation_bound (S t) r <= correlation_bound t r) /\
   (* OS4: RP at β=1 *)
   (forall J f, (J <= 1)%nat ->
@@ -128,12 +128,12 @@ Proof.
   - exact first_excited_positive_2.
 Qed.
 
-(** ★ OS → Wightman connection:
-    OS axioms ✓ → Wightman axioms ✓ (via reconstruction)
-    Already connected in ProcessWightmanConnection.v *)
+(** ★ Four inequalities about the gap at beta = 1 and beta = 2.
+    The passage OS → Wightman (reconstruction) is not proved here.
+    See ProcessWightmanConnection.v for what is stated there. *)
 Theorem os_to_wightman :
-  (* OS1-5 satisfied on our lattice *)
-  (* Wightman reconstruction gives QFT *)
+  (* os5_cluster beta means 0 < gap_M0 beta *)
+  (* Reconstruction of a QFT remains a horizon *)
   os5_cluster 1 /\ os5_cluster 2 /\
   0 < energy_gap 1 /\ 0 < energy_gap 2.
 Proof.

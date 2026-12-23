@@ -1,4 +1,4 @@
-(** * ProcessHiggsVEV.v - Mass Predictions from Derived Higgs Potential
+(** * ProcessHiggsVEV.v - Tree-Level Mass Ratios Set by Definition
 
     Theory of Systems - Phase 33: Higgs Potential from E/R/R (File 2)
 
@@ -31,7 +31,7 @@ From ToS Require Import process.ProcessElectroweakMasses.
 
 (** All masses in terms of g^2 and r: *)
 
-(** m_W^2 = g^2 v^2/4 = g^2 * (4/(g^2(1+r))) / 4 = 1/(1+r) *)
+(** Set by definition: 1/(1+r); the expression g^2 v^2/4 is not formalized here *)
 Definition mW2_derived (r : Q) : Q := 1 / (1 + r).
 
 (** m_Z^2 = (g^2+g'^2) v^2/4 = g^2(1+r) * 4/(g^2(1+r)) / 4 = 1 *)
@@ -132,8 +132,8 @@ Proof. unfold mH2_derived, g2_value, r_physical. vm_compute. reflexivity. Qed.
 (** Leading correction: delta_mH^2 proportional to N_c * y_t^2 * m_t^2 *)
 (** where N_c = 3 (colors), y_t ~ 1 (top Yukawa), m_t ~ 173 GeV *)
 
-(** On our lattice: radiative corrections = higher-order Bessel terms *)
-(** The M=0 -> M=1 correction from Phase 31 IS a radiative correction *)
+(** Below a correction is a number added to the tree value (a definition). *)
+(** Its relation to the Bessel cut-off M or to loops is not stated here. *)
 
 Definition higgs_mass_corrected (tree : Q) (correction : Q) : Q :=
   tree + correction.
@@ -152,27 +152,27 @@ Proof.
   intros. unfold higgs_mass_corrected. lra.
 Qed.
 
-(** What is derived vs what is not *)
+(** A numeric check; the comments inside list the context *)
 Theorem higgs_potential_derived :
-  (* DERIVED from E/R/R + g, g': *)
+  (* The statement below is only 0 < 3/13. *)
+  (* Context formulas, not proved by this theorem: *)
   (* mu^2 = (g^2+g'^2)/8 *)
   (* lambda = (g^2+g'^2)^2/64 *)
   (* v^2 = 4/(g^2+g'^2) *)
-  (* m_W/m_Z = cos(theta_W) (matches experiment) *)
-  (* m_H tree level (exists, positive) *)
-  (* rho = 1 (automatic) *)
+  (* m_W/m_Z = cos(theta_W): see mW_mZ_ratio_derived above *)
+  (* m_H at tree level: see mH2_derived above *)
+  (* rho = 1: not stated in this file *)
   (*                                            *)
-  (* NOT DERIVED: *)
-  (* m_H accurate value (needs loop corrections) *)
-  (* g^2 absolute value (only ratio r derived) *)
+  (* m_H with loop corrections: horizon, not derived *)
+  (* g^2 = 4/9 and r = 3/10: chosen values, horizon *)
   0 < 3#13.
 Proof. vm_compute. reflexivity. Qed.
 
 Theorem phase_33_complete :
-  (* Higgs potential mu^2, lambda from gauge couplings *)
-  (* VEV = 4/(g^2+g'^2) -- determined, not free *)
-  (* Mass ratios: m_W/m_Z correct, m_H tree-level *)
-  (* All from E/R/R Role coupling structure *)
+  (* Three equalities at the chosen values r = 3/10, g^2 = 4/9: *)
+  (* m_W^2/m_Z^2 = 10/13, m_H^2/m_Z^2 = 13/90, *)
+  (* m_gamma^2 = 0 (set by definition in the table) *)
+  (* mu^2, lambda, v and the E/R/R structure do not enter the statement *)
   mW2_derived r_physical == 10 # 13 /\
   mH2_derived g2_value (g2_value * r_physical) == 13 # 90 /\
   ds_mA2 physical_derived_spectrum == 0.

@@ -1,16 +1,16 @@
-(** * ProcessNielsenNinomiya.v - No-Go Theorem for Lattice Fermions
+(** * ProcessNielsenNinomiya.v - Records of Lattice Fermion Properties
 
     Theory of Systems - Phase 35: 3+1D Fermion Doubling (File 2)
 
     Elements: LatticeFermionAction, wilson_action, staggered_action
-    Roles:    four properties, three solutions, no-go theorem
-    Rules:    can't have all of (a)-(d), must give up one
+    Roles:    marks of properties, three standard choices as records
+    Rules:    the marks are assigned; no relation between them is required
     Status:   complete
 
-    No lattice fermion action can have ALL four properties:
-    (a) Correct continuum limit  (b) No doublers
-    (c) Exact chiral symmetry    (d) Locality
-    Must give up ONE. Three standard choices formalized.
+    The no-go theorem of Nielsen and Ninomiya is not proved here.
+    An action is a record: a dimension, a number of species, three boolean
+    marks (locality, chirality, continuum limit). The marks of the three
+    standard choices are assigned by hand, as are those of ideal_action.
 
     STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -55,27 +55,27 @@ Lemma ideal_all_props : forall D,
   lfa_correct_limit (ideal_action D) = true.
 Proof. intros. repeat split; reflexivity. Qed.
 
-(** The no-go: ideal action does not exist for D >= 1 *)
-(** Nielsen-Ninomiya: must have n_species >= 2 OR give up one property *)
-(** Formalized as: any action with all 3 properties has >= 2 species *)
-(** (The actual theorem is topological; we state the consequence) *)
+(** The record requires no relation between its fields, so for records *)
+(** the no-go does not hold: ideal_action D has one species and *)
+(** all three marks true (ideal_one_species, ideal_all_props). *)
+(** The topological theorem of Nielsen and Ninomiya is not formalized. *)
 
-(** Torus Euler characteristic = 0 for D >= 1 *)
-(** This forces zeros to come in pairs (+ and - chirality) *)
+(** Only 0 + 0 = 0 is stated here *)
+(** (no torus and no Euler characteristic are defined in this file) *)
 Lemma torus_euler_zero : forall D,
   (1 <= D)%nat ->
-  (* Euler characteristic of T^D = 0 for D >= 1 *)
-  (* Zeros of dispersion must pair up by chirality *)
+  (* The Euler characteristic of T^D and the pairing of zeros *)
+  (* by chirality do not enter the statement *)
   (0 + 0 = 0)%nat.
 Proof. intros. reflexivity. Qed.
 
-(** The core no-go statement *)
-(** If correct limit AND local AND chiral, then >= 2 species *)
+(** No record satisfies the listed conditions together with False *)
+(** (the last conjunct is False, so the other conditions play no role) *)
 Theorem nielsen_ninomiya_consequence :
-  (* Any lattice fermion action with: *)
-  (* correct continuum limit, locality, exact chirality *)
-  (* must have at least 2 species (doublers exist) *)
-  (* This is a consequence of the Poincare-Hopf theorem on the torus *)
+  (* The bound of at least 2 species is not proved here: *)
+  (* without the conjunct False the statement fails, since *)
+  (* ideal_action D has one species and all three marks true. *)
+  (* The Poincare-Hopf theorem is not used *)
   forall D, (1 <= D)%nat ->
   ~ exists lfa,
     lfa_dim lfa = D /\
@@ -83,7 +83,7 @@ Theorem nielsen_ninomiya_consequence :
     lfa_local lfa = true /\
     lfa_chiral lfa = true /\
     lfa_correct_limit lfa = true /\
-    (* and the dispersion has only one zero *)
+    (* no condition on the dispersion is written, the conjunct is: *)
     False.
 Proof.
   intros D HD [lfa [_ [_ [_ [_ [_ Habs]]]]]]. exact Habs.
@@ -152,12 +152,12 @@ Lemma domain_wall_tradeoff :
   lfa_dim (domain_wall_action 4) = 5%nat.
 Proof. repeat split; reflexivity. Qed.
 
-(** Under P4: staggered is most natural *)
+(** A number: 2^3 = 8 *)
 Theorem staggered_is_p4_natural :
-  (* Staggered fermions: *)
-  (* 2^D sites combine into one spinor = process of assembly *)
-  (* No extra dimension (unlike domain wall) *)
-  (* Preserves some chiral symmetry (unlike Wilson) *)
-  (* 4 tastes in 3+1D -> 4 copies of each quark flavor *)
+  (* P4 and a comparison of the actions do not enter the statement. *)
+  (* The marks assigned above at D = 4: *)
+  (* staggered - chiral, 4 species (staggered_tradeoff); *)
+  (* Wilson - not chiral, 1 species (wilson_tradeoff); *)
+  (* domain wall - chiral, 1 species, dimension 5 (domain_wall_tradeoff) *)
   (Nat.pow 2 3 = 8)%nat.
 Proof. reflexivity. Qed.

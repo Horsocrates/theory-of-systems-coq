@@ -3,8 +3,8 @@
     Theory of Systems — Process Physics (Wave 5, Phase G3)
 
     Elements: survival_prob, zeno_probability, zeno_frozen
-    Roles:    frequent measurement → system frozen
-    Rules:    P = 1−(δt/τ)², P^N → 1 as N→∞ with δt→0
+    Roles:    one-step survival compared at several values of δt/τ
+    Rules:    P = 1−(δt/τ)² for one step; values at 1/2, 1/10, 1/100
     Status:   complete
 
     STATUS: 14 Qed, 0 Admitted, 0 axioms
@@ -87,7 +87,7 @@ Proof.
   unfold survival_prob, Qgt, Qlt. simpl. lia.
 Qed.
 
-(** Zeno limit: δt → 0 means P → 1 *)
+(** Values at 1/2, 1/10, 1/100 increase; the limit δt → 0 is not stated *)
 Lemma zeno_limit_direction :
   survival_prob (1#100) > survival_prob (1#10) /\
   survival_prob (1#10) > survival_prob (1#2).

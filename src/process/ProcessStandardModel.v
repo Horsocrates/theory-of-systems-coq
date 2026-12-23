@@ -45,13 +45,13 @@ Definition sm_generations : nat := 3.
 Lemma sm_has_six_roles : sm_role_count = 6%nat.
 Proof. reflexivity. Qed.
 
-(** The SM gauge group from Roles *)
+(** The chosen numbers of Roles: 3 + 2 + 1 = 6 *)
 Theorem sm_gauge_from_roles :
-  (* E/R/R with 3+2+1 Roles gives gauge group *)
-  (* Prod S_{n_r} = S_{n_c} x S_{n_w} x S_{n_h} ~ SU(3) x SU(2) x U(1) *)
-  (* 3 color Roles -> SU(3) (confinement, asymptotic freedom) *)
-  (* 2 weak Roles -> SU(2) (weak force, chiral) *)
-  (* 1 hypercharge Role -> U(1) (electromagnetism) *)
+  (* The numbers 3, 2, 1 are set by definition. *)
+  (* No group is defined in this file: neither permutations of Roles *)
+  (* nor SU(3), SU(2), U(1). *)
+  (* The correspondence of 3 color, 2 weak and 1 hypercharge Roles *)
+  (* with these groups is a reading, not a part of the statement *)
   sm_role_count = 6%nat /\
   sm_color_roles = 3%nat /\ sm_weak_roles = 2%nat /\ sm_hypercharge_roles = 1%nat.
 Proof. unfold sm_role_count, sm_color_roles, sm_weak_roles, sm_hypercharge_roles. auto. Qed.
@@ -72,13 +72,13 @@ Proof. split; [exact sm_cubic_anomaly | exact sm_linear_anomaly]. Qed.
 (*  Part II: Why the SM Is Natural  (~4 lemmas)                       *)
 (* ================================================================== *)
 
-(** SM is minimal with confinement and chiral matter *)
+(** The SM generation has 5 species and satisfies both conditions *)
 Theorem sm_minimality :
-  (* 1-Role: only abelian, no confinement *)
-  (* 2-Role: SU(2)-like, no color confinement *)
-  (* 3-Role: SU(3)-like, first with confinement (asymptotic freedom) *)
-  (* 3+2+1: minimal with both confinement and chiral matter *)
-  (* Concrete: 5 species is matter content of SM, anomaly-free *)
+  (* Minimality is not stated: no other content is compared. *)
+  (* Confinement, asymptotic freedom and chirality *)
+  (* are not defined in this file. *)
+  (* The number 5 is set by the definition sm_matter_species. *)
+  (* Proved: 5 species is matter content of SM, anomaly-free *)
   sm_matter_species = 5%nat /\ is_anomaly_free sm_generation_chiral.
 Proof. split; [reflexivity | exact sm_anomaly_cancels]. Qed.
 
@@ -86,7 +86,7 @@ Proof. split; [reflexivity | exact sm_anomaly_cancels]. Qed.
 Theorem sm_not_unique :
   (* Other anomaly-free matter contents exist *)
   (* E.g., vector-like extensions, GUT embeddings (SU(5), SO(10)) *)
-  (* SM is selected by MINIMALITY, not uniqueness *)
+  (* Why the SM content is the realized one is not derived here: horizon *)
   forall q n, is_anomaly_free (vectorlike_pair q n).
 Proof. intros. apply vectorlike_anomaly_free. Qed.
 
@@ -102,14 +102,14 @@ Proof.
     unfold linear_anomaly. simpl. ring.
 Qed.
 
-(** SM from E/R/R perspective *)
+(** Two chosen numbers and two conditions on one set of charges *)
 Theorem sm_from_err :
-  (* In E/R/R: *)
-  (* Symmetric Rules -> gauge fields (Phase 18) *)
-  (* Antisymmetric Rules -> fermions (Phase 21) *)
-  (* Anomaly cancellation -> specific Role structure (Phase 23) *)
-  (* Result: 3+2+1 Roles with 5 species per generation *)
-  (* This IS the Standard Model *)
+  (* The statement: 3 generations and 6 Roles (set by definition) *)
+  (* and is_anomaly_free for the charges of one generation. *)
+  (* The reading in E/R/R (symmetric Rules as gauge fields, *)
+  (* antisymmetric Rules as fermions) does not enter it. *)
+  (* Fields, groups and interactions of the Standard Model *)
+  (* are not defined in this file *)
   sm_generations = 3%nat /\ sm_role_count = 6%nat /\
   is_anomaly_free sm_generation_chiral.
 Proof.
@@ -120,12 +120,12 @@ Qed.
 (*  Part III: The 3-Generation Puzzle  (~4 lemmas)                    *)
 (* ================================================================== *)
 
-(** Anomaly cancellation doesn't constrain number of generations *)
+(** Adding a pair (q, -q) keeps the SM content anomaly-free *)
 Theorem generations_unconstrained :
-  (* N_gen = 1, 2, 3, ... all work *)
-  (* N_gen = 3 is not derived from anomaly cancellation *)
-  (* It's an observed fact, not a theoretical prediction *)
-  (* Concrete: vector-like extensions always give anomaly-free content *)
+  (* The number of generations does not enter the statement. *)
+  (* N_gen = 3 is set by definition (sm_generations); *)
+  (* it is not derived here: horizon *)
+  (* Proved: vector-like extensions always give anomaly-free content *)
   forall q n, is_anomaly_free (sm_generation_chiral ++
     [mkFermSpec q n; mkFermSpec (-q) n]).
 Proof. intros. apply vectorlike_extension_consistent. Qed.
@@ -139,13 +139,13 @@ Theorem generation_dimension_coincidence :
   sm_generations = 3%nat.
 Proof. reflexivity. Qed.
 
-(** What we can say about generations *)
+(** One species with nonzero multiplicity: anomaly-free forces q = 0 *)
 Theorem generation_structure :
-  (* Each generation has identical gauge quantum numbers *)
-  (* Generations differ ONLY in mass (Yukawa couplings) *)
-  (* Mass hierarchy: me << m_mu << m_tau *)
-  (* This hierarchy is NOT explained by anomaly cancellation *)
-  (* Concrete: single species with nonzero charge requires q=0 (trivial) *)
+  (* Generations, their charges and their masses *)
+  (* do not enter the statement. *)
+  (* The mass hierarchy m_e << m_mu << m_tau *)
+  (* is not derived here: horizon *)
+  (* Proved: an anomaly-free single species has q = 0 *)
   forall q n, (0 < n)%nat -> is_anomaly_free [mkFermSpec q n] -> q == 0.
 Proof. intros. apply one_species_trivial with n; auto. Qed.
 

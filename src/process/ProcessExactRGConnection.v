@@ -2,12 +2,12 @@
 
     Theory of Systems — Process Physics (Wave 3, Phase F2)
 
-    Elements: exact RG orbit, contraction, Cauchy, three proofs
+    Elements: exact RG orbit, contraction, Cauchy condition in three parts
     Roles:    connect ExactRGProcess.v to process framework
     Rules:    RG orbit: increasing, bounded, Cauchy → convergent coupling
     Status:   complete
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 15 Qed, 0 Admitted, 1 axiom (classic = L3): 5 use it, 10 are closed
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -69,10 +69,10 @@ Proof. exact exact_rg_orbit_pos. Qed.
 (*  Part II: Three Cauchy Proofs (~4 Qed)                             *)
 (* ================================================================== *)
 
-(** Three proofs of Cauchy (from ExactRGProcess.v):
-    1. From monotone + bounded
-    2. From contraction mapping
-    3. From telescoping *)
+(** The Cauchy condition in three parts (from ExactRGProcess.v):
+    1. for 0 < β < 8
+    2. the same with the extra premise gap_contracts
+    3. the same as 1; all three go through exact_rg_orbit_cauchy *)
 
 Theorem three_cauchy_proofs : forall K beta,
   0 < beta -> beta < 8 ->
@@ -139,7 +139,7 @@ Theorem phase_F2_complete :
   (* Exact RG: increasing, bounded, Cauchy *)
   (forall K beta, 0 < beta -> beta < 8 ->
     is_cauchy (exact_rg_orbit K beta)) /\
-  (* Three independent proofs of convergence *)
+  (* The Cauchy condition in three parts; the first and the third coincide *)
   (forall K beta, 0 < beta -> beta < 8 ->
     is_cauchy (exact_rg_orbit K beta) /\
     (forall c, gap_contracts K beta c -> is_cauchy (exact_rg_orbit K beta)) /\

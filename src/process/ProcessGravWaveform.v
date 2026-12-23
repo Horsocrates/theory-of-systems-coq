@@ -1,4 +1,4 @@
-(** * ProcessGravWaveform.v — Gravitational Waveform Computation
+(** * ProcessGravWaveform.v — The Wave A·(1 − cos t) in First Approximation
 
     Theory of Systems — Step 6: Unrealized Potential (File 3)
 
@@ -25,7 +25,7 @@ From ToS Require Import SeriesConvergence.
 (*  Part I: Waveform setup  (~3 lemmas)                               *)
 (* ================================================================== *)
 
-(** Gravitational wave amplitude (dimensionless strain) *)
+(** Chosen amplitude (read as a dimensionless strain); a derivation remains a horizon *)
 Definition gw_amplitude : Q := (1#1000).
 
 (** Angular frequency (rational approx) *)

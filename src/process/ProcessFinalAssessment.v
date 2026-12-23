@@ -7,10 +7,10 @@
     Status:   complete
 
     9 Steps, 43 Phases, ~10000 Qed, 0 Admitted.
-    From A = exists to the Standard Model.
+    A catalogue of separate results; no link is derived from another here.
     Machine-checked. Over Q. No Axiom of Infinity.
 
-    STATUS: ~55 Qed, 0 Admitted, 0 axioms
+    STATUS: 46 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -132,9 +132,9 @@ Proof. exact vacuum_eigenvalue_beta1. Qed.
 (*  Part II: Every Derivation  (~13 lemmas)                           *)
 (* ================================================================== *)
 
-(** The complete derivation chain, each link a proven theorem. *)
+(** Results named after the links of the chain; the passages between them are not stated. *)
 
-(** P1+P2 -> E/R/R *)
+(** The system err_from_principles has at least one site *)
 Theorem derivation_1_err :
   forall hp hi ha,
     let sys := err_from_principles hp hi ha in
@@ -168,7 +168,7 @@ Proof. exact rg_fixed_point_4. Qed.
 Theorem derivation_6_weinberg : sin2_weinberg r_physical == 3 # 13.
 Proof. exact weinberg_physical. Qed.
 
-(** D=3 preferred *)
+(** Dimension 3 satisfies viable_dimension; so does dimension 4 (D4_viable) *)
 Theorem derivation_7_dimension : viable_dimension 3.
 Proof.
   destruct D3_is_optimal as [_ [_ [H3 _]]]. exact H3.
@@ -296,7 +296,7 @@ Qed.
 (*  Part V: The Final Theorem  (~5 lemmas)                            *)
 (* ================================================================== *)
 
-(** ★ Full derivation chain verified *)
+(** ★ Four results in one statement *)
 Theorem chain_verified_final :
   P1_formalized /\
   (forall sys i, is_fermionic sys -> (i < err_nsites sys)%nat ->
@@ -329,7 +329,7 @@ Qed.
 
 (** ★ Axiom summary *)
 Theorem axiom_summary :
-  (* All results depend only on `classic` (= L3) *)
+  (* The formula is only q == q; the 46 statements of this file use no axioms *)
   (* No Axiom of Infinity, no Axiom of Choice *)
   (* P4-native: everything over Q, no completed infinity *)
   forall q : Q, q == q.

@@ -107,11 +107,11 @@ Proof.
   apply trace_gauge_invariant_concrete.
 Qed.
 
-(** Wilson loop for abelian system (na_dim=1) reduces to scalar product *)
+(** For commuting 2x2 matrices both orders give the same trace *)
 Theorem wilson_abelian_reduces :
-  (* When all Rules commute: *)
-  (* Wilson loop trace = product of scalars (order irrelevant) *)
-  (* = exp(sum of logs) for small values *)
+  (* Same statement as commuting_trace_reorder above. *)
+  (* The case na_dim = 1 and a product of scalars are not treated. *)
+  (* For any two matrices see trace_cyclic_2 in ProcessNonAbelianERR.v *)
   forall (R1 R2 : QMatrix 2),
   rules_commute_2 R1 R2 ->
   mat_trace_2 (path_product_2 [R1; R2]) ==
@@ -137,22 +137,22 @@ Proof.
   field.
 Qed.
 
-(** Action is gauge-invariant *)
-(** Because wilson_loop_2 is gauge-invariant *)
-(** And the action only depends on Tr(W) *)
+(** The trace of the product does not change under conjugation *)
+(** of the whole product by the one matrix conc_G *)
+(** (same statement as wilson_loop_gauge_invariant_concrete) *)
 Theorem plaquette_gauge_invariant_na :
-  (* plaquette_action_na of gauged system = original *)
-  (* Follows from wilson_loop_gauge_invariant *)
+  (* plaquette_action_na itself does not enter the statement; *)
+  (* other gauge matrices are not treated *)
   forall rules,
   wilson_loop_2 rules ==
   mat_trace_2 (gauge_conjugate_2 conc_G (path_product_2 rules) conc_Ginv).
 Proof. intros. apply wilson_loop_gauge_invariant_concrete. Qed.
 
-(** Non-abelian gauge theory from E/R/R *)
+(** The action of the empty list is 0 for every beta *)
 Theorem non_abelian_gauge_from_err :
-  (* E/R/R with na_dim >= 2 matrix Rules *)
-  (* -> non-commutative gauge theory *)
-  (* -> ordered Wilson loops *)
-  (* -> gauge-invariant plaquette action *)
+  (* Same statement as plaquette_empty above. *)
+  (* E/R/R and non-commuting matrices do not enter it. *)
+  (* That order matters is shown by path_order_matters *)
+  (* for the two matrices test_A and test_B *)
   forall beta, plaquette_action_na beta 2 [] == 0.
 Proof. intros. apply plaquette_empty. Qed.

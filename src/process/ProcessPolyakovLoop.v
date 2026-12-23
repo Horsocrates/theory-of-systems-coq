@@ -91,10 +91,10 @@ Proof. rewrite polyakov_b1_M2_Nt2. unfold Qlt; simpl; lia. Qed.
 Lemma polyakov_pos_b1_Nt3 : 0 < polyakov_loop 1 2 3.
 Proof. rewrite polyakov_b1_M2_Nt3. unfold Qlt; simpl; lia. Qed.
 
-(** ★ CONFINEMENT from Polyakov loop: *)
-(** L → 0 as N_t → ∞ ↔ CONFINED *)
-(** In 1+1D: plaquette < 1 for all beta → L → 0 → always confined *)
-(** This is COMPUTED, not assumed *)
+(** ★ Decay of L at beta=1, M=2 for N_t = 1, 2, 3 (theorem below) *)
+(** Not proved here: plaquette < 1 for all beta, so L → 0 as N_t → ∞ *)
+(** (a role-limit). Reading this decay as confinement is *)
+(** an interpretation; it does not enter the statement *)
 
 (** Physical interpretation: *)
 (** T = 1/(N_t * a) where a = lattice spacing *)

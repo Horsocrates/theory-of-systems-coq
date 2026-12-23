@@ -11,7 +11,7 @@
     ds^2 = 0: null (light ray, on light cone)
     ds^2 > 0: spacelike (causally disconnected, outside light cone)
 
-    Causal structure is DERIVED from the sign difference.
+    The three classes are definitions by the sign; the sign itself is chosen.
 
     STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -92,7 +92,7 @@ Qed.
 (*  Part II: Causality  (~5 lemmas)                                   *)
 (* ================================================================== *)
 
-(** Two events are causally connected if a timelike or null path exists *)
+(** The given path is timelike or null (v1 and v2 do not enter the body) *)
 Definition causally_connected (v1 v2 : nat) (path : list STEdge) : Prop :=
   is_timelike path \/ is_null path.
 
@@ -104,13 +104,13 @@ Theorem causality_requires_time :
   forall e, ste_type e = SpaceEdge -> 0 < ste_length e -> is_spacelike [e].
 Proof. intros. apply pure_space_is_spacelike; auto. Qed.
 
-(** No faster-than-light *)
+(** A time edge of positive length is timelike *)
 Theorem no_ftl :
-  (* To go distance d in space while advancing time t: *)
-  (* Need ds^2 <= 0 -> t^2 * tau^2 >= d^2 * ell^2 *)
-  (* -> t >= d * ell/tau = d/c *)
-  (* = light speed limit from metric signature *)
-  (* Concrete: pure time edge is always timelike *)
+  (* Not proved here: to go distance d in space while advancing time t *)
+  (* one needs ds^2 <= 0 -> t^2 * tau^2 >= d^2 * ell^2, *)
+  (* that is t >= d * ell/tau = d/c. *)
+  (* Neither a distance nor a speed enters the statement. *)
+  (* Proved: pure time edge is always timelike *)
   forall e, ste_type e = TimeEdge -> 0 < ste_length e -> is_timelike [e].
 Proof. intros. apply pure_time_is_timelike; auto. Qed.
 
@@ -150,42 +150,42 @@ Qed.
 (*  Part III: Light Cone Structure  (~5 lemmas)                       *)
 (* ================================================================== *)
 
-(** On the lattice: the light cone from vertex v *)
-(** = set of vertices reachable by null or timelike paths *)
+(** The list paths contains a timelike or null path *)
+(** (v and w do not enter the body; reachability is not defined here) *)
 Definition in_future_light_cone (v w : nat) (paths : list (list STEdge)) : Prop :=
   exists p, In p paths /\ (is_timelike p \/ is_null p).
 
-(** The cone grows with time: more vertices become accessible *)
+(** The three classes exhaust all paths (same as causal_trichotomy) *)
 Theorem light_cone_grows :
-  (* At step n: can reach at most n * c spatial sites *)
-  (* Light cone expands at speed c = ell/tau *)
-  (* Concrete: every path is timelike, null, or spacelike *)
+  (* Steps, the number of reachable sites and the speed of growth *)
+  (* are not formalized in this file. *)
+  (* Proved: every path is timelike, null, or spacelike *)
   forall path, is_timelike path \/ is_null path \/ is_spacelike path.
 Proof. intros. apply causal_trichotomy. Qed.
 
-(** The light cone IS a process (growing set) *)
+(** The empty path is null (same as empty_is_null) *)
 Theorem light_cone_is_process :
-  (* The future light cone is a process: grows with each time step *)
-  (* At step n: finitely many reachable vertices *)
-  (* The causal structure IS the process of growing cones *)
-  (* Concrete: empty path is null (zero interval) *)
+  (* No process of cones is defined in this file: *)
+  (* in_future_light_cone has no step number, *)
+  (* and growth of a cone is not stated. *)
+  (* Proved: empty path is null (zero interval) *)
   is_null [].
 Proof. apply empty_is_null. Qed.
 
-(** Causal structure is Lorentz-invariant *)
+(** Equality of edge types is decidable *)
 Theorem causal_structure_invariant :
-  (* The classification timelike/null/spacelike is preserved *)
-  (* under Lorentz transforms (coordinate changes) *)
-  (* Because ds^2 is invariant *)
-  (* Concrete: edge type classification is decidable *)
+  (* Lorentz transforms are not defined in this file, *)
+  (* and invariance of the three classes under them *)
+  (* is not stated. *)
+  (* Proved: edge type classification is decidable *)
   forall (t1 t2 : EdgeType), {t1 = t2} + {t1 <> t2}.
 Proof. exact edge_type_eq_dec. Qed.
 
-(** Connection to P4 *)
+(** Every edge is a space edge or a time edge *)
 Theorem causality_from_p4 :
-  (* P4 -> time irreversible -> signed metric -> causal structure *)
-  (* Causality is DERIVED from the process framework *)
-  (* Not postulated as in special relativity *)
-  (* Concrete: every edge is space or time (exhaustive) *)
+  (* P4 is neither a premise nor a part of this statement. *)
+  (* The sign of a time edge is set by the definition edge_sign *)
+  (* in ProcessLorentzian.v. *)
+  (* Proved: every edge is space or time (exhaustive) *)
   forall e, ste_type e = SpaceEdge \/ ste_type e = TimeEdge.
 Proof. intros. apply edge_type_exhaustive. Qed.

@@ -4,7 +4,7 @@
 
     Elements: deconfine_order, deconfine_transition, critical_beta
     Roles:    gap → 0 signals deconfinement, order parameter from gap
-    Rules:    gap(β→∞) → 0 (deconfinement), gap(β→0) > 0 (confinement)
+    Rules:    gap_model is set by definition: full gap at β = 0, zero from β_c = 8 on
     Status:   complete
 
     STATUS: 16 Qed, 0 Admitted, 0 axioms
@@ -179,7 +179,7 @@ Proof.
   split; [|split]; lra.
 Qed.
 
-(** Deconfinement is a phase transition *)
+(** The model at two points: positive gap at β = 0, zero gap at β = β_c *)
 Theorem deconfinement_transition : forall gmax,
   0 < gmax ->
   (* Confined at β=0 *)
@@ -200,7 +200,7 @@ Theorem phase_B5_complete :
   (* Order parameter bounded [0,1] *)
   (forall gap gmax, 0 <= gap -> gap <= gmax -> 0 < gmax ->
     0 <= deconfine_order gap gmax /\ deconfine_order gap gmax <= 1) /\
-  (* Phase transition exists *)
+  (* Positive gap at β = 0, zero gap at β = β_c *)
   (forall gmax, 0 < gmax ->
     is_confined (gap_model gmax 0 critical_beta) gmax /\
     is_deconfined (gap_model gmax critical_beta critical_beta)).

@@ -2,15 +2,15 @@
 
     Theory of Systems - Phase 31: Higher-Order RG (File 1)
 
-    Elements: t1_at_M, blocked_t1, gap_correction, rg_gap_chain
-    Roles:    Bessel corrections refine RG flow at M=1,2
-    Rules:    gap increases with M, corrections perturbative, chain converges
+    Elements: transfer_eigenvalue, spectral_gap, blocked_t1, rg_gap_chain
+    Roles:    values at the cut-offs M=0 and M=1 compared at beta=1
+    Rules:    gap at M=1 exceeds gap at M=0; t_1^2 < 1 at M=0 and M=1
     Status:   complete
 
     At M=0: t_1 = I_2 - I_4 (leading Bessel terms), crude RG.
-    At M=1: additional Bessel terms refine eigenvalue and gap.
-    At M=2: further refinement from next order.
-    The correction from M=0 to M=1 is bounded: theory is perturbative.
+    At M=1: additional Bessel terms increase t_1 and the gap.
+    The cut-off M=2 is not treated in this file.
+    An upper bound of the correction from M=0 to M=1 is not stated.
 
     STATUS: 17 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -117,7 +117,7 @@ Lemma rg_gap_chain_grows_M0 :
   rg_gap_chain 1 0 0%nat < rg_gap_chain 1 0 1%nat.
 Proof. unfold rg_gap_chain, n_blocked_eigenvalue. vm_compute. reflexivity. Qed.
 
-(** The gap chain at M=1 starts closer to maximum (gap=1) *)
+(** The gap chain at M=1 starts farther from the maximum (gap=1) than at M=0 *)
 (** rg_gap_chain measures |1 - t_1^(2^n)|, larger = closer to gap=1 *)
 Lemma rg_gap_chain_M1_vs_M0 :
   rg_gap_chain 1 1 0%nat < rg_gap_chain 1 0 0%nat.
@@ -127,21 +127,21 @@ Proof. unfold rg_gap_chain, n_blocked_eigenvalue. vm_compute. reflexivity. Qed.
 (*  Part IV: Physical Interpretation  (~3 lemmas)                     *)
 (* ================================================================== *)
 
-(** Higher Bessel order = more precise RG *)
-(** The corrections from M=0 to M=1 are bounded *)
-(** This means the leading-order RG (Phase 25) is already qualitatively correct *)
+(** At beta=1 the gap at M=1 is greater than the gap at M=0 *)
+(** (same statement as gap_increases_M0_M1) *)
+(** The size of the difference is not bounded in this file *)
 Theorem higher_order_perturbative :
-  (* At beta=1: gap(M=1) - gap(M=0) is positive but bounded *)
-  (* The M=0 approximation captures the essential physics *)
-  (* Higher M refines but does not change the qualitative picture *)
+  (* At beta=1: gap(M=1) - gap(M=0) is positive *)
+  (* Whether M=0 is a good approximation is not stated; *)
+  (* M >= 2 is not treated *)
   spectral_gap 1 1 0 < spectral_gap 1 1 1.
 Proof. apply gap_increases_M0_M1. Qed.
 
-(** The RG chain converges at every M *)
+(** At beta=1 the squares of t_1 at M=0 and M=1 are less than 1 *)
 Theorem rg_chain_universal :
-  (* For each M: t_1 < 1 so t_1^(2^n) -> 0 *)
-  (* Therefore gap chain -> 1 (maximal gap) *)
-  (* Higher M just means starting closer to the limit *)
+  (* Not proved here: for each M, t_1^(2^n) -> 0 *)
+  (* and therefore gap chain -> 1 (a role-limit). *)
+  (* At M=1 the chain starts farther from 1: rg_gap_chain_M1_vs_M0 *)
   blocked_t1 1 0 < 1 /\ blocked_t1 1 1 < 1.
 Proof.
   split.
@@ -151,9 +151,9 @@ Qed.
 
 (** Phase 31 File 1 complete *)
 Theorem phase_31_file1 :
-  (* Eigenvalues at M=0,1 computed exactly over Q *)
-  (* Gap increases with M (more Bessel terms) *)
-  (* Blocked eigenvalues stay below 1 at all M *)
-  (* RG gap chain converges universally *)
+  (* The statement is only: rg_step 4 == 4. Proved above at beta=1: *)
+  (* t_0 and t_1 at M=0 are exact fractions; *)
+  (* the gap at M=1 is greater than at M=0; *)
+  (* the squares of t_1 at M=0 and M=1 are below 1 *)
   rg_step 4 == 4.
 Proof. apply rg_fixed_point_4. Qed.

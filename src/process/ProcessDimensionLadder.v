@@ -3,7 +3,7 @@
     Theory of Systems — Process Physics (Wave 2, Phase B4)
 
     Elements: gap_formula(d), sigma(d), dimension ordering
-    Roles:    σ(d) curve, why D=3 spatial is Goldilocks
+    Roles:    σ(d) at order 1 for d = 0, 1, 2, 3
     Rules:    gap(d) = 1 − (1/4)^d → σ grows with d
     Status:   complete
 
@@ -113,12 +113,12 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: D=3 Goldilocks (~5 Qed)                                *)
+(*  Part III: Values at d = 1, 2, 3 and Bounds (~5 Qed)              *)
 (* ================================================================== *)
 
-(** D=3 is the GOLDILOCKS dimension:
-    Strong enough confinement for hadrons
-    Not so strong that ALL matter is confined *)
+(** Three values of the gap, at d = 1, 2 and 3.
+    No comparison here singles out d = 3;
+    what would single it out remains a horizon *)
 
 Theorem d3_goldilocks :
   gap_formula 1 == 3 # 4 /\
@@ -166,8 +166,8 @@ Proof. exact sigma_dim_0. Qed.
 
 Theorem phase_B4_complete :
   (* Dimension ladder: gap(d) = 1 − (1/4)^d
-     Linear growth with spatial dimension
-     D=3: strong but not total confinement *)
+     Increments from d = 0 to d = 3: 3/4, 3/16, 3/64
+     Nothing in the statement singles out D=3 *)
   gap_formula 0 == 0 /\
   gap_formula 1 == 3 # 4 /\
   gap_formula 2 == 15 # 16 /\

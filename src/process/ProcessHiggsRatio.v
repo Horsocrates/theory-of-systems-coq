@@ -5,7 +5,7 @@ Open Scope Q_scope.
 Definition mH_sq_over_mW_sq (lambda g_sq : Q) : Q := 8 * lambda / g_sq.
 Lemma higgs_ratio_formula : forall l g, 0 < g -> mH_sq_over_mW_sq l g == 8 * l / g.
 Proof. intros. unfold mH_sq_over_mW_sq. reflexivity. Qed.
-Definition physical_higgs_ratio : Q := 15625 # 6459. (* (125.25/80.37)^2 ≈ 2.428 *)
+Definition physical_higgs_ratio : Q := 15625 # 6459. (* (125/80.37)^2 ≈ 2.419 *)
 Lemma physical_ratio_pos : 0 < physical_higgs_ratio.
 Proof. unfold physical_higgs_ratio. lra. Qed.
 (** HONEST: λ is FREE → m_H/m_W not predicted. E/R/R gives Higgs EXISTS, not mass. *)

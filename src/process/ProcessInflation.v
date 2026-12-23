@@ -1,9 +1,9 @@
-(** * ProcessInflation.v — Inflation from Early-Universe E/R/R
+(** * ProcessInflation.v — Slow-Roll Ratios at Two Points
 
     Theory of Systems — Process Physics (Wave 5, Phase C6)
 
     Elements: slow_roll_epsilon, inflation_process, e_fold_count
-    Roles:    GUT phase = flat direction, slow-roll = inflation
+    Roles:    gap²/V and V/gap² at two points; the chosen sequence 1 − n/100
     Rules:    ε = gap²/V, N ≈ 1/ε, weak coupling → enough e-folds
     Status:   complete
 
@@ -97,7 +97,7 @@ Qed.
 (*  Part III: Inflation Process (~12 Qed)                             *)
 (* ================================================================== *)
 
-(** V decreases by 1/100 per step *)
+(** Set by definition: 1 − n/100; not linked to ε or to e_fold_count here *)
 Definition inflation_process : RealProcess :=
   fun n => gut_vacuum_energy - inject_Z (Z.of_nat n) * (1 # 100).
 
@@ -139,7 +139,7 @@ Proof.
   lra.
 Qed.
 
-(** Reheating: energy goes to particles *)
+(** The same equality as inflation_energy_value: 1 − 0 == 1 *)
 Lemma reheating_energy : inflation_energy == 1.
 Proof. exact inflation_energy_value. Qed.
 

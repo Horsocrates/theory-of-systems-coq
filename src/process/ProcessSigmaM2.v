@@ -1,10 +1,10 @@
-(** * ProcessSigmaM2.v -- sigma at M=2: sub-0.5% accuracy
+(** * ProcessSigmaM2.v -- Bessel Ratio at M=2 and the Order 1 Value of sigma
 
     Theory of Systems -- Process Physics (Wave 1, Phase A1)
 
     Elements: I0(M=2), I1(M=2), ratio, sigma convergence table
-    Roles:    push string tension accuracy to sub-0.5%
-    Rules:    M=2 Bessel gives ratio = 217/486, sigma ~ 0.807
+    Roles:    ratio and sigma_phys at M=0,1,2 compared; accuracy is not stated
+    Rules:    ratio at M=2 is 217/486; sigma_phys 1 2 1 = 269/486 ~ 0.553
     Status:   complete
 
     STATUS: 13 Qed, 0 Admitted, 0 axioms

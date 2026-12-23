@@ -1,6 +1,6 @@
 (* ProcessWilsonLoop.v *)
 (* Phase V4: Wilson Loop Area Law *)
-(* W(R,T) = ⟨P⟩^{R·T} — exponential decay in area = confinement *)
+(* W(R,T) = ⟨P⟩^{R·T} by definition: the area law is put in, not derived *)
 
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
@@ -14,7 +14,7 @@ Open Scope Q_scope.
 
 (** Wilson loop: W(R,T) = ⟨P⟩^{R·T} *)
 (** In 1+1D: W = plaquette^area (exact) *)
-(** This IS confinement: V(R) = σ·R (linear potential) *)
+(** The potential V(R) and the relation V(R) = σ·R are not defined in this file *)
 
 Definition wilson_loop (beta : Q) (M R T : nat) : Q :=
   Qpow (plaquette beta M) (R * T).

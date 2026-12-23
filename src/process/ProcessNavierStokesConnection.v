@@ -1,11 +1,11 @@
-(* ProcessNavierStokesConnection.v — NS as P4 process *)
+(* ProcessNavierStokesConnection.v — Energy that does not grow in one step *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
 From ToS Require Import navier_stokes.EnergyEstimate.
 Open Scope Q_scope.
 
-(** NS at modal truncation K: finite ODE over Q *)
+(** Energy of the first K modes; energy_decreasing is a premise, the NS equation is not in the formulas *)
 
 Theorem ns_energy_monotone : forall K u,
   energy_decreasing K u ->

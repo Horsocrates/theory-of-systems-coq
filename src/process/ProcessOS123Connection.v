@@ -84,8 +84,8 @@ Definition hilbert_construction_summary_connected :=
 Definition os_wightman_complete_connected :=
   HilbertConstruction.os_wightman_complete.
 
-(* Physical: Explicit Hilbert space from OS data *)
-(* OS axioms → Wightman axioms via reconstruction *)
+(* WightmanQFT is a record of the numbers J, beta, M, a vacuum index and a gap *)
+(* a Hilbert space and a reconstruction theorem are not defined there *)
 
 (* === FormalAnalytic connections === *)
 
@@ -98,7 +98,7 @@ Definition analyticity_summary_connected :=
 Definition mass_gap_analytic_connected :=
   FormalAnalytic.mass_gap_analytic.
 
-(* Physical: formal analyticity of mass gap function *)
+(* is_lattice_analytic asks only that a value is a fraction: true for any f *)
 
 (* === FormalTempered connections === *)
 
@@ -121,16 +121,16 @@ Definition so4_summary_connected :=
 Definition correlation_SO4_connected :=
   FormalSO4.correlation_SO4.
 
-(* Physical: formal SO(4) invariance — Euclidean symmetry *)
+(* is_SO4_invariant asks only that equal distances give equal values *)
 
 (* === Synthesis === *)
 
 Theorem os123_complete :
-  (* OS1: analyticity (analytic continuation of correlations) *)
-  (* OS2: regularity (tempered growth) *)
-  (* OS3: covariance (Euclidean symmetry) *)
-  (* Hilbert: explicit construction from OS data *)
-  (* Formal: analytic + tempered + SO(4) *)
+  (* os1_analyticity: a power with exponent 0 equals 1 *)
+  (* os2_regularity: powers of a number from [0, 1] are at most 1 *)
+  (* os3_covariance: a value equals itself *)
+  (* Analytic continuation, Euclidean symmetry and a Hilbert space *)
+  (* do not enter the statement *)
   LatticeOS1_Analyticity.os1_analyticity /\
   LatticeOS2_Regularity.os2_regularity /\
   LatticeOS3_Covariance.os3_covariance.

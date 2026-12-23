@@ -30,9 +30,9 @@ From ToS Require Import process.ProcessLorentzian.
 (*  Part I: Signed Area  (~6 lemmas)                                  *)
 (* ================================================================== *)
 
-(** Area of a spacetime triangle depends on edge types *)
-(** All space: positive area (Euclidean triangle) *)
-(** Mixed: signed area *)
+(** A signed number that depends on the types of the three edges *)
+(** All space, positive lengths: the number is positive *)
+(** For three space edges of length ell it is 3 times triangle_area ell *)
 
 (** Signed area from three edges *)
 Definition signed_triangle_area (e1 e2 e3 : STEdge) : Q :=
@@ -127,20 +127,20 @@ Proof.
   exists e0. split; auto.
 Qed.
 
-(** Wick rotation connects Euclidean and Lorentzian *)
+(** The square of a number equals the square of its opposite *)
 Theorem wick_connects_euclidean_lorentzian :
-  (* Our Euclidean Regge action (Phase 13B) *)
-  (* = Wick rotation of the Lorentzian Regge action *)
-  (* Mass gap in Euclidean = mass gap in Lorentzian *)
-  (* (Osterwalder-Schrader reconstruction, discrete version) *)
+  (* Not proved here: the Euclidean Regge action (Phase 13B) *)
+  (* is the Wick rotation of the Lorentzian Regge action, *)
+  (* and the mass gaps of the two pictures are equal. *)
+  (* Neither an action nor a gap enters the statement below. *)
   forall tau : Q, tau * tau == (- tau) * (- tau).
 Proof. intros. ring. Qed.
 
-(** Wick rotation as sign flip *)
+(** A double change of sign returns tau^2 *)
 Theorem wick_is_sign_flip :
-  (* Wick rotation tau -> i*tau over Q: *)
-  (* Just changes TimeEdge -> SpaceEdge *)
-  (* Changes signed_length_sq from -tau^2 to +tau^2 *)
-  (* Makes everything Euclidean *)
+  (* wick_rotate above changes TimeEdge -> SpaceEdge and keeps lengths *)
+  (* (wick_all_space, wick_preserves_lengths). *)
+  (* That signed_length_sq changes from -tau^2 to +tau^2 *)
+  (* is not stated in this file. *)
   forall tau : Q, -(- (tau * tau)) == tau * tau.
 Proof. intros. ring. Qed.

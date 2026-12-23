@@ -10,11 +10,11 @@
 (* ========================================================================= *)
 (*        PROCESS MEASURE UNIFIED — Measure Theory = Process Theory           *)
 (*                                                                            *)
-(*  All of measure theory follows the unified process pattern:               *)
-(*    Measure     = supremum process of step integrals                       *)
+(*  Sums over a grid read as one process pattern:                            *)
+(*    Measure     = indicator process (step sums of an indicator)            *)
 (*    Integral    = Riemann sum process (= Lebesgue for bounded)             *)
-(*    Convergence = Cauchy property of integral processes                     *)
-(*    Fatou/DCT   = bounds on process sequences                              *)
+(*    Convergence = not treated in this file                                  *)
+(*    Fatou/DCT   = bounds, proved in ProcessFatou.v                         *)
 (*                                                                            *)
 (*  STATUS: 9 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
@@ -154,13 +154,13 @@ Qed.
 (** Only classic (L3) for BW pigeonhole *)
 
 Theorem no_infinity_needed :
-  (* All core theorems of analysis: *)
-  (* IVT, EVT, BW, HB, Diagonal, PMG, ODE, Measure *)
-  (* All use only: *)
+  (* The statement: every constant process is Cauchy. *)
+  (* IVT, EVT, BW, HB, Diagonal, PMG, ODE are in other files. *)
+  (* The objects used in this file: *)
   (* 1. Q (rationals) — no R *)
   (* 2. nat -> Q (processes) — no completed infinite objects *)
   (* 3. Cauchy property — no limits *)
-  (* Under P4: process = object, no infinity needed *)
+  (* P4 (process = object) is a thesis here, not a formula *)
   forall q, is_Cauchy (const_process q).
 Proof. intros. apply const_is_Cauchy. Qed.
 

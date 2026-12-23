@@ -4,7 +4,7 @@
 
     Elements: hidden roles, extended E/R/R, dark matter candidate
     Roles:    extra singlet Role = gravitational-only particle = DM
-    Rules:    nroles > 6 → hidden sector, no SM coupling, stable
+    Rules:    7 roles in extended_err, 1 role in hidden_err; coupling and stability not stated
     Status:   complete
 
     STATUS: 21 Qed, 0 Admitted, 0 axioms
@@ -89,7 +89,7 @@ Proof. reflexivity. Qed.
 Lemma hidden_nsites : err_nsites hidden_err = 1%nat.
 Proof. reflexivity. Qed.
 
-(** ★ No SM gauge coupling: singlet = 1-dim representation *)
+(** The hidden system has one role; absence of SM coupling is a reading, not stated *)
 Theorem hidden_no_sm_coupling :
   err_nroles hidden_err = 1%nat.
 Proof. reflexivity. Qed.
@@ -143,8 +143,8 @@ Proof. unfold Qpow, Qeq. simpl. lia. Qed.
 Lemma mass_ratio_level4 : Qpow (1#3) 4 == 1 # 81.
 Proof. unfold Qpow, Qeq. simpl. lia. Qed.
 
-(** ★ Stability: hidden sector is stable *)
-(** No SM gauge coupling → no decay channel to SM *)
+(** The same equality as hidden_no_sm_coupling: one role *)
+(** Decay and stability are not defined in this file *)
 Theorem hidden_is_stable :
   err_nroles hidden_err = 1%nat.
 Proof. reflexivity. Qed.
@@ -205,7 +205,7 @@ Qed.
 
 Theorem phase_C2_complete :
   (* Dark matter = hidden Role in extended E/R/R
-     Properties: no SM gauge, gravitational, massive, stable
+     Stated: role counts 7, 1 and 6; mass ratio 1/27, positive
      Mass: m/m_top = (1/3)^L from P3 hierarchy *)
   extended_nroles = 7%nat /\
   hidden_mass_ratio == 1 # 27 /\

@@ -20,7 +20,7 @@ From ToS Require Import gauge.YM3DComplete.
 Open Scope Q_scope.
 
 (* === YMLevel4Complete connections === *)
-(* 10-step mass gap argument *)
+(* Names of step1 - step5 and of the summary statements of that file *)
 
 Definition step1_eigenvalues_positive_connected :=
   YMLevel4Complete.step1_eigenvalues_positive.
@@ -52,10 +52,10 @@ Definition clay_cluster_property_connected :=
 Definition ym_level4_achieved_connected :=
   YMLevel4Complete.ym_level4_achieved.
 
-(* Physical: complete 10-step mass gap argument formalized *)
+(* step6 - step10 are not among these names; a continuum limit is not stated *)
 
 (* === YMLevel5Complete connections === *)
-(* All 5 OS axioms *)
+(* Names of the statements clay_os1 - clay_os5 *)
 
 Definition clay_os1_connected :=
   YMLevel5Complete.clay_os1.
@@ -78,10 +78,10 @@ Definition clay_wightman_connected :=
 Definition three_millennium_complete_connected :=
   YMLevel5Complete.three_millennium_complete.
 
-(* Physical: ALL 5 Osterwalder-Schrader axioms verified *)
+(* clay_os1: a power with exponent 0 is 1; clay_os3: a value equals itself *)
 
 (* === ProofClosure connections === *)
-(* All 9 proof gaps closed *)
+(* Nine statements of ProofClosure about the diagonal matrix of the model *)
 
 Definition gap1_PROVED_connected :=
   ProofClosure.gap1_diagonal_PROVED.
@@ -95,7 +95,7 @@ Definition yang_mills_mass_gap_FINAL_connected :=
 Definition all_nine_gaps_closed_connected :=
   ProofClosure.all_nine_gaps_closed.
 
-(* Physical: every identified gap in the proof is closed *)
+(* Facts of the lattice model at given J, beta, M, not the mass gap problem *)
 
 (* === MillenniumSynthesis connections === *)
 
@@ -119,7 +119,7 @@ Definition yang_mills_with_process_connected :=
 Definition spectral_gap_universal_connected :=
   YangMillsProcess.spectral_gap_universal.
 
-(* Physical: mass gap as P4 process — observation-independent *)
+(* p4_mass_gap_beta_1: a record has_process_mass_gap at beta = 1 *)
 
 (* === YangMillsCorrected connections === *)
 

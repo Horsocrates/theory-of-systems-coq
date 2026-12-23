@@ -15,12 +15,12 @@ Open Scope Q_scope.
 (**
 OBSERVABLE              OUR VALUE        EXACT/LIT          STATUS
 ═══════════════════════════════════════════════════════════════════
-Time dilation f(r)      1−2M/r          1−2GM/(c²r)        formula match
+Squared dilation f(r)   1−2M/r          1−2GM/(c²r)        same form
 f(M=5,r=15)             1/3              1/3                exact
 f(M=5,r=20)             1/2              1/2                exact
 f(M=5,r=100)            9/10             9/10               exact
 Horizon at r=2M          f=0              f=0                exact
-c_gw/c                   1                1±10⁻¹⁵           exact
+c_gw/c                   1                1±10⁻¹⁵           set to 1 by definition
 GW polarizations         2                2                  exact
 T_H = 7/(176M)          7/880 (M=5)      1/(8πM)            formula
 Deficit(valence=6)      0                0 (flat)            exact

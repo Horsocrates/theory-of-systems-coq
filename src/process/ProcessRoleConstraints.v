@@ -131,10 +131,10 @@ Proof.
   destruct Hd0 as [H6 | Hd']. lra. contradiction.
 Qed.
 
-(** SM is rigid: any perturbation breaks anomaly cancellation *)
+(** Shifting the charge of species 0 alone breaks the linear condition *)
 Theorem sm_is_rigid :
-  (* Perturbing any charge by nonzero delta breaks anomaly cancellation *)
-  (* The SM solution is isolated in charge space *)
+  (* Same statement as perturbed_sm_0_breaks. Shifts of the other four *)
+  (* charges are not treated; isolation in charge space is not stated *)
   forall delta, ~ delta == 0 ->
   ~ linear_anomaly (perturbed_sm 0 delta) == 0.
 Proof. intros. apply perturbed_sm_0_breaks. exact H. Qed.
@@ -143,21 +143,21 @@ Proof. intros. apply perturbed_sm_0_breaks. exact H. Qed.
 (*  Part III: Classification by Role Count  (~4 lemmas)               *)
 (* ================================================================== *)
 
-(** More gauge factors -> more anomaly conditions *)
+(** One species: anomaly-free forces charge = 0 *)
 Theorem combined_most_constraining :
-  (* 1 factor: 1 cubic + 1 gravitational = 2 conditions *)
-  (* 2 factors: 2 cubic + 1 mixed + 1 gravitational = 4 conditions *)
-  (* 3 factors (SM): 3 cubic + 3 mixed + 1 gravitational = 7 conditions *)
-  (* Solutions become very rare *)
-  (* Concrete: single species with nonzero charge has no anomaly-free solution *)
+  (* Same statement as one_species_trivial. *)
+  (* is_anomaly_free consists of two conditions for one charge: *)
+  (* the cubic sum and the linear sum are zero. *)
+  (* Mixed conditions of several gauge factors are not defined here *)
+  (* Proved: single species with nonzero charge has no anomaly-free solution *)
   forall q n, (0 < n)%nat -> is_anomaly_free [mkFermSpec q n] -> q == 0.
 Proof. intros. apply one_species_trivial with n; auto. Qed.
 
-(** SM is the simplest chiral anomaly-free theory with 3+2+1 Roles *)
+(** The SM generation satisfies the cubic and the linear condition *)
 Theorem sm_simplest_chiral :
-  (* Among all anomaly-free matter contents with *)
-  (* 3 color Roles + 2 weak Roles + 1 hypercharge Role: *)
-  (* The SM (5 species per generation) is the one with fewest species *)
+  (* Not proved here: among all anomaly-free matter contents with *)
+  (* 3 color Roles + 2 weak Roles + 1 hypercharge Role the SM *)
+  (* (5 species per generation) has the fewest species *)
   is_anomaly_free sm_generation_chiral.
 Proof. exact sm_anomaly_cancels. Qed.
 
@@ -171,11 +171,11 @@ Theorem role_constraints_from_err :
   forall q, ~ q == 0 -> ~ is_anomaly_free [mkFermSpec q 2; mkFermSpec (-q) 1].
 Proof. intros. apply unequal_mult_not_free. exact H. Qed.
 
-(** The solution space is discrete *)
+(** The pair (q, -q) is anomaly-free for every rational q *)
 Theorem anomaly_solutions_discrete :
   (* Anomaly conditions are polynomial equations over Q *)
-  (* Solutions form a discrete set (not continuous) *)
-  (* The SM is an isolated point in this set *)
-  (* Concrete: vector-like pairs always anomaly-free (trivial solutions) *)
+  (* The statement gives a whole family of solutions, one for each q, *)
+  (* so it does not say that the set of solutions is discrete *)
+  (* Proved: vector-like pairs always anomaly-free (trivial solutions) *)
   forall q n, is_anomaly_free (vectorlike_pair q n).
 Proof. intros. apply vectorlike_anomaly_free. Qed.

@@ -142,7 +142,7 @@ Proof. unfold chern_number, pi_approx. field. Qed.
 Lemma chern_two_instantons : chern_number (2 * pi_approx) == 1.
 Proof. unfold chern_number, pi_approx. field. Qed.
 
-(** Chern number is integer for consistent gauge -> topological *)
+(** Values above: 0, 1/2 and 1; a condition for an integer value is not stated *)
 
 (* ================================================================== *)
 (*  Part IV: Betti Numbers                                            *)
@@ -172,9 +172,9 @@ Lemma genus_0 : (2 - 2*0)%Z = 2%Z. Proof. reflexivity. Qed.
 Lemma genus_1 : (2 - 2*1)%Z = 0%Z. Proof. reflexivity. Qed.
 Lemma genus_2 : (2 - 2*2)%Z = (-2)%Z. Proof. reflexivity. Qed.
 
-(** ★ ALL topological invariants are EXACT over Q/Z *)
+(** ★ The examples above are computed exactly over Q and Z *)
 (** No limits, no completed reals, no infinity *)
-(** Euler, Gauss-Bonnet, Chern, Betti: all finite computation *)
+(** Euler characteristic, deficits, flux quotient, sums of Betti numbers: finite computation *)
 
 Theorem topology_complete :
   euler_char tetrahedron = 2%Z /\

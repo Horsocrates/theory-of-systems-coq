@@ -4,7 +4,7 @@
 
     Elements: sigma_3plus1d, spatial enhancement, dimension ordering
     Roles:    3+1D string tension at multiple couplings
-    Rules:    σ₃₊₁D = −ln(1 − gap₃₊₁D/t₀), spatial dims enhance confinement
+    Rules:    σ₃₊₁D = −ln(1 − gap₃₊₁D/t₀), spatial coupling does not lower the gap
     Status:   complete
 
     STATUS: 17 Qed, 0 Admitted, 0 axioms
@@ -71,7 +71,7 @@ Proof. apply sigma_3d_at_bs0_order1. Qed.
 
 (** Gap at β=1 with spatial penalty *)
 (** gap₃₊₁D = gap_M0(1) + t₁(1)·penalty(β_s, 3, 1) *)
-(** = 289/384 + (5/384)·β_s·(2/3)  *)
+(** = 289/384 + (47/384)·β_s·(2/3)  *)
 
 (** At β=1, β_s=1/100: small spatial coupling *)
 Lemma gap_3d_b1_bs001 :
@@ -99,7 +99,7 @@ Proof.
   lra.
 Qed.
 
-(** Gap grows with β_s: more spatial coupling → bigger gap *)
+(** At β=1 and β_s=0 the gap equals the 1D gap *)
 Lemma gap_3d_at_0 :
   gap_3plus1D 1 0 == gap_M0 1.
 Proof.
@@ -117,8 +117,8 @@ Qed.
 (*  Part III: Spatial Enhancement (~6 Qed)                            *)
 (* ================================================================== *)
 
-(** ★ Key result: spatial coupling INCREASES σ *)
-(** More spatial dimensions → stronger confinement *)
+(** Spatial coupling does not lower the gap: combined_gap_ge_1d (0 ≤ β ≤ 2, β_s ≥ 0). *)
+(** For σ at β_s > 0 no comparison is stated in this file. *)
 
 (** Gap positive at β=1 with any β_s ≥ 0 *)
 Theorem gap_3d_positive_b1 : forall beta_s,
@@ -182,7 +182,7 @@ Qed.
 Theorem phase_B2_complete :
   (* 3+1D σ from CombinedTransfer3D:
      σ₃₊₁D = −ln(1 − gap₃₊₁D/t₀)
-     Spatial coupling enhances confinement
+     Spatial coupling does not lower the gap (0 ≤ β ≤ 2)
      At β_s=0: reduces to 1D *)
   (forall beta, sigma_3plus1d beta 0 1 == string_tension beta 1) /\
   (forall beta_s, 0 <= beta_s -> 0 < gap_3plus1D 1 beta_s) /\

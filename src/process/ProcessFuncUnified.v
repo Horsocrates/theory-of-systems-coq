@@ -1,9 +1,9 @@
 (** * ProcessFuncUnified.v — Functional Analysis = Process Theory
     Elements: L² elements, operator processes, eigenvalue processes
-    Roles:    nine instances of process construction, P4 thesis
+    Roles:    norms, operators and eigenvalues, each a sequence of rationals by level
     Rules:    unified foundation (RealProcess = nat → Q)
     Status:   complete
-    STATUS: 12 Qed, 0 Admitted, 0 axioms
+    STATUS: 12 Qed, 0 Admitted, 0 axioms except classic in L2_norm_is_process
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -20,7 +20,7 @@
 (*  Everything finite at each level. Everything over Q.                      *)
 (*                                                                            *)
 (*  STATUS: 12 Qed, 0 Admitted                                               *)
-(*  AXIOMS: none                                                              *)
+(*  AXIOMS: classic in L2_norm_is_process; none in the other statements       *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs.
@@ -156,7 +156,7 @@ Qed.
 (*  Part III: Nine Instances + P4 Thesis                                 *)
 (* ================================================================== *)
 
-(** NINE instances of one construction: *)
+(** NINE constructions read as processes; of them this file treats no. 9: *)
 (** 1. IVT:       bisection process → root *)
 (** 2. EVT:       grid maximizer process → maximum *)
 (** 3. BW:        nested interval process → cluster point *)
@@ -167,7 +167,7 @@ Qed.
 (** 8. Lebesgue:  step integral process → integral *)
 (** 9. Spectral:  eigenvalue process → spectrum *)
 
-(** All use: RealProcess = nat → Q, verified by Cauchy/monotone *)
+(** That all nine share one construction is a reading, not a theorem of this file *)
 
 (** The convergence rate pattern *)
 Definition unified_rate : Q := 1 # 2.
@@ -213,7 +213,7 @@ Proof.
   exact spectral_gap_cauchy.
 Qed.
 
-(** P4 Thesis: every mathematical object traditionally requiring *)
-(** completed infinity can be reformulated as a process over Q *)
-(** Verified: 5 files, ~100 Qed, 0 Admitted, 0 axioms *)
+(** P4 Thesis (a reading, not a theorem of this file): objects traditionally *)
+(** requiring completed infinity are read as processes over Q *)
+(** Proved in this file: 12 statements; L2_norm_is_process uses classic *)
 (** No Axiom of Infinity, no Axiom of Choice, everything over Q *)

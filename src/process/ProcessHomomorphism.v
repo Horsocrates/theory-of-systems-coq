@@ -3,7 +3,7 @@
     Roles:    process homomorphism, kernel process, image process
     Rules:    compatibility, level preservation, level-count bounds
     Status:   complete
-    STATUS: ~20 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -14,7 +14,7 @@
 (*  Preservation of addition is a separate condition, is_additive.         *)
 (*  Kernel and image are processes: finite at each level.                   *)
 (*                                                                           *)
-(*  STATUS: ~20 Qed, 0 Admitted                                             *)
+(*  STATUS: 16 Qed, 0 Admitted                                              *)
 (*  AXIOMS: none                                                             *)
 (* ========================================================================= *)
 
@@ -169,7 +169,7 @@ Lemma cayley_level_bound : forall n,
   (Z_level_count n <= Z_level_count (2 * n))%nat.
 Proof. intros n. unfold Z_level_count. lia. Qed.
 
-(** Under P4: Cayley embedding is a process of finite maps *)
+(** For every n there is m >= n whose number 2m+1 is at least 2n+1 *)
 Theorem cayley_process : forall n,
   exists m, (Z_level_count n <= Z_level_count m)%nat /\ (n <= m)%nat.
 Proof.
