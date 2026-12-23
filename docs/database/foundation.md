@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**438 files / 6185 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=236 / s1=50 / s0=0
+**449 files / 6332 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=242 / s1=55 / s0=0
 
 ---
 
@@ -16291,4 +16291,622 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом доказаны четыре равносильности о нормированных и модулированных процессах — слабое сравнение с дробью равносильно LLPO, равенство дроби — WLPO, свидетель отделённости из неравенства нулю — MP, «равен или отделён» — LPO; оценка снизу для дихотомии деревьев поднята с LPO до LPO_omega через дерево-каскад; производная Кантора — Бендиксона продолжена по ординальным обозначениям: закон сложения, сохранение всякого совершенного подмножества, совершенное ядро на стадии стабилизации, пример ранга 2 и исчезновение одноточечной стадии на следующем шаге.
 > _Caveat:_ Равносильности для вещественных чисел известны в конструктивной обратной математике (Бишоп, Бриджес, Ришман, Исихара). Что ступени LLPO, WLPO, LPO, LPO_omega различны — известные метатеоремы; в файле доказаны только стрелки LPO_omega -> LPO -> WLPO -> LLPO. Для дихотомии деревьев доказана оценка снизу; её известная сила — ATR_0. Ядро получено при посылке: стадия стабилизировалась; что такая стадия найдётся для данного множества, не доказано. Множества — подмножества Q.
+
+---
+
+## #2274 - `src/foundation/ERREnsembleEntrance.v` - score 2 (methods)
+
+**Entrance of a two-part ensemble: rules, common run and an independent test of the result**
+
+- **Topic.** A small model of one entrance: two players sound two given notes on a given beat, a listener tests the sounds alone. Lists made of five kinds of rule are checked for two things at once: a common run exists for every beat, and every run that obeys the list reaches the target.
+- **Role.** Example on top of Roles (plans, appointments, operational) and foundation.ERRRuleConsistency (WF5, CheckedProject). ERRSharedStart takes its two arrangements of time (score with a cue, common time scale) for comparison.
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Lia; ToS: TheoryOfSystems_Core_ERR; ToS: Roles; ToS: foundation.ERRRuleConsistency
+- **E/R/R.** _Elements:_ Музыканты Anna и Boris; дуэт Duo как один элемент оркестра; доли (натуральные числа); исполнения Run (доля знака и два слышимых события); конечные списки правил пяти видов Rule. _Roles:_ Две партии First и Second — сыграть свою ноту, по одному месту; место дуэта в оркестре; знак — дать обоим один момент; target — проверить результат по звуку; omit_witness — показать, что пропускает список без данного правила. _Rules:_ Нота каждой партии (Note1, Note2), вступление по знаку (Follow1, Follow2), знак на назначенной доле (Signal). ensures — всякое исполнение по списку даёт результат; viable — назначенные музыканты могут исполнить весь список в каждом нужном случае; adequate — то и другое вместе. _P4:_ Могло ли быть иначе — проверено предъявленными исполнениями: без правила ноты проходит чужая нота, без Signal оба вступают вместе и позже (together_but_late), при общей шкале времени тот же результат достигается без партитуры со знаком (cue_is_relative_to_design).
+- **Classical counterpart.** Correctness of a design against an independent specification: feasibility (a run exists) together with soundness (every admitted run meets the specification), and independence of requirements shown by a separating model for each omitted one. Here the whole is stated for one entrance of a duo with staffed roles.
+- **Tags.** ensemble, rules, WF5, feasibility, exact-boundary, P4, 0-axioms
+- **Notes.** Счёт по файлу: 19 Qed, 3 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: Entrance (43), ResultCheck (14); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (57):**
+
+| name | kind | role |
+|---|---|---|
+| `Band` | Inductive | Тип с одним элементом Duo — дуэт как единое целое для оркестра |
+| `orchestra` | Definition | Система уровня L3 с одним местом для ансамбля |
+| `outside` | Definition | План оркестра: одна роль, место одного ансамбля |
+| `booked` | Definition | Состояние плана оркестра, где место занимает Duo |
+| `Player` | Inductive | Два музыканта: Anna и Boris |
+| `Part` | Inductive | Две партии: First и Second |
+| `assigned` | Definition | Назначение: First — Anna, Second — Boris |
+| `ensemble` | Definition | Система уровня L2 из двух музыкантов |
+| `inside` | Definition | Внутренний план дуэта: по одному месту на партию, партию занимает назначенный музыкант |
+| `plan` | Definition | Внутренний план для Duo |
+| `full` | Definition | Состояние внутреннего плана, где обе партии заняты |
+| `one_part` | Definition | Условие совмещения: у музыканта не больше одной партии |
+| `same_booking_two_rosters` | Theorem | Одно назначение дуэта в оркестре совместимо с пустым и с укомплектованным внутренним планом |
+| `machines` | Definition | Проект CheckedProject для плана дуэта с правилами мастерских, которые ни к одной роли не отнесены |
+| `unchecked_correspondence` | Theorem | CheckedProject не проверяет, что правила относятся к своему плану: Anna назначается через запись с чужими правилами |
+| `Run` | Record | Исполнение: доля знака и два события (доля, код ноты) |
+| `Rule` | Inductive | Пять видов правил: две ноты, два следования знаку, знак на доле |
+| `required` | Definition | Нужные случаи: каждая доля |
+| `available` | Definition | Доступность исполнений: в этой проверке без ограничений |
+| `obey` | Definition | Что значит исполнить правило данного вида |
+| `performs` | Definition | Исполнение подчиняется всему списку на данной доле |
+| `feasible` | Definition | Совместность списка (WF5): на каждой доле есть исполнение по всему списку |
+| `heard_together` | Definition | Обе партии звучат в один момент |
+| `target` | Definition | Проверка слушателя: ноты 60 и 64 на назначенной доле, знак в неё не входит |
+| `ensures` | Definition | Гарантия: всякое исполнение по списку даёт target |
+| `parts` | Definition | Список из двух правил ноты |
+| `synced` | Definition | Правила нот вместе со следованием знаку |
+| `score` | Definition | Вся партитура: все пять видов правил |
+| `correct` | Definition | Исполнение, где обе ноты стоят на доле |
+| `split_entry` | Definition | Исполнение, где вторая партия вступает долей позже |
+| `play` | Ltac | Тактика: проверка предъявленного исполнения правило за правилом |
+| `score_feasible` | Theorem | Вся партитура исполнима на каждой доле |
+| `parts_success_and_failure` | Theorem | Правила нот совместны и на каждой доле допускают как удачное, так и неудачное исполнение |
+| `sync_guarantees_together` | Theorem | Следование одному знаку обеспечивает общее вступление |
+| `together_but_late` | Theorem | Общее вступление может пройти мимо назначенной доли |
+| `score_ensures` | Theorem | Вся партитура обеспечивает результат |
+| `omit_witness` | Definition | Для каждого вида правила — исполнение, где соблюдены остальные четыре, а результата нет |
+| `any_missing_rule` | Lemma | Если в списке нет правила k, исполнение omit_witness соблюдает список и проходит мимо результата |
+| `exact_boundary` | Theorem | Список обеспечивает результат тогда и только тогда, когда содержит всю партитуру |
+| `role_of` | Definition | Отнесение правила к роли: правила нот — к партиям, остальные три — ни к одной отдельной роли |
+| `local_spec` | Definition | Описание проекта с одними правилами нот |
+| `local_project` | Definition | Проверенный проект дуэта с отнесением правил к ролям |
+| `covered_but_insufficient` | Theorem | Роли заняты, правила совместны и отнесены к ролям, а результат не обеспечен |
+| `actual` | Definition | Допустимое исполнение, которое под силу назначенным исполнителям |
+| `viable` | Definition | Совместность списка при возможностях назначенных исполнителей |
+| `sound` | Definition | Всякое действительное исполнение по списку даёт результат |
+| `adequate` | Definition | Исполнимость и гарантия вместе |
+| `design_consistency_is_necessary` | Theorem | Если назначенные исполнители могут исполнить список, список совместен сам по себе |
+| `nonvacuous_success` | Theorem | Адекватный проект в каждом нужном случае имеет исполнение по правилам с нужным результатом |
+| `refute_by_trace` | Theorem | Одно исполнение по всем правилам без результата опровергает адекватность |
+| `removing_all_runs_cannot_help` | Theorem | Нужный случай без единого исполнения тоже опровергает адекватность |
+| `clock` | Definition | Другое устройство: обе партии вступают на долю по общей шкале времени |
+| `clock_works` | Theorem | Правила нот вместе с общей шкалой времени дают результат |
+| `cue_is_relative_to_design` | Theorem | На каждой доле результат достигается исполнением, которое партитуру со знаком не соблюдает |
+| `abstract_feasibility_can_fail_for_roster` | Theorem | Партитура совместна, а при запаздывающем исполнителе неисполнима |
+| `every_case_can_succeed_without_guarantee` | Theorem | Удачное исполнение есть в каждом случае, а гарантии нет |
+| `score_adequate` | Theorem | Вся партитура адекватна, когда исполнителей ничто дополнительно не ограничивает |
+
+**Key lemmas (deep):**
+
+- **`exact_boundary`** - Для любого списка rs из пяти видов правил: ensures rs равносильно incl score rs. Слева направо — пять предъявленных исполнений omit_witness через any_missing_rule, справа налево — score_ensures. Доступность в этой проверке равна True, поэтому условие на время в утверждение не входит. _(rules, exact-boundary, 0-axioms)_
+- **`covered_but_insufficient`** - Обе роли заняты (operational), правила двух партий совместны (WF5), у каждой роли своё правило, и при этом результат списком parts не обеспечен: покрытие ролей не даёт достаточности. _(roles, sufficiency, 0-axioms)_
+- **`abstract_feasibility_can_fail_for_roster`** - Партитура score совместна сама по себе, а при исполнителе, который может вступить только после доли, списка исполнить нельзя: WF5 проверяет правила, viable — правила вместе с возможностями назначенных элементов. _(feasibility, WF5, 0-axioms)_
+- **`every_case_can_succeed_without_guarantee`** - Для каждой доли есть исполнение по списку parts с нужным результатом, и проект всё же не адекватен: существование удачного исполнения и гарантия — разные утверждения. _(guarantee, counterexample, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Проверка устройства одного вступления, где критерий результата записан отдельно от списка правил, а совместность правил, возможность назначенных исполнителей и гарантия результата разведены по трём условиям с примерами на каждое различие.
+> _Caveat:_ Малая модель одного вступления: точная граница относится к пяти видам правил и к заданному target и общим законом музыки не является. Доля — натуральное число, нота — код; откуда при общей шкале времени исполнители берут момент, не моделируется. Перечень нужных функций из цели не выводится. По памяти: разделение выполнимости и соответствия спецификации — обычное место в теории проектирования программ.
+
+---
+
+## #2275 - `src/foundation/ERRSharedStart.v` - score 2 (methods)
+
+**Common signal of a start for two musicians: giving, receiving, following and replacing a count**
+
+- **Topic.** A small model of a drum count-in for a drummer and a guitarist. Giving the count, receiving it and following it are separate data; the link between count and players is compared with delivery to both; the content a channel has to carry is found; a masked count is replaced by a later one.
+- **Role.** Example on top of Roles, foundation.ERRLink (links across a boundary, tables), foundation.ERRComposition and foundation.ERROperator (outside operators) and foundation.ERREnsembleEntrance. ERRObservedMoves reuses its counts, histories and revisions.
+- **Counts.** Qed 34 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Lia, List, Arith; ToS: foundation.ERREnsembleEntrance; ToS: TheoryOfSystems_Core_ERR; ToS: Roles; ToS: foundation.ERRLink; ToS: foundation.ERRComposition; ToS: foundation.ERROperator
+- **E/R/R.** _Elements:_ Барабанщик и гитарист; отсчёты CountIn (номер, начало, дополнительные щелчки, шаг); истории History (данный отсчёт, полученный каждым, ответ каждого); изменения Revision (момент, новый отсчёт, дальнейшая история). _Roles:_ Две партии и согласование старта CoordinateStart — дать обоим один отсчёт, по которому определяется момент вступления; сообщение в enough — донести нужное для этого момента; delivered — проверить, дошёл ли общий отсчёт до обоих; coordinated — проверить, следуют ли ему оба. _Rules:_ По одному месту на роль, две роли у барабанщика (compatible запрещает играть обе партии сразу); вступление через один шаг после последнего щелчка (entry); общий старт — один данный отсчёт, полученный обоими; услышанный шум обязывает передвинуть старт (responds_to_noise). _P4:_ Могло ли быть иначе — проверено предъявленными историями: отсчёт дан и не получен гитаристом (missed); получен обоими, а один играет по своему плану (own_plan); отсчёта нет, а вступили вместе (accidental); старт передвинут, а новый отсчёт снова не получен (change_alone_does_not_suffice).
+- **Classical counterpart.** Sender-receiver coordination with a possibly lost message: sent, delivered and acted upon are different predicates; observational equivalence of two histories; factorisation of a function through a message (equal messages force equal results). Here all three are stated for one count-in with a separate coordinating role.
+- **Tags.** coordination, common-signal, delivery, observational-equivalence, channel, P4, 0-axioms
+- **Notes.** Счёт по файлу: 34 Qed, 3 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: SharedStart (33), Interaction (12), CueTransfer (20), AdjustedStart (17); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (82):**
+
+| name | kind | role |
+|---|---|---|
+| `Player` | Inductive | Два музыканта: Drummer и Guitarist |
+| `Task` | Inductive | Три роли: партия барабанов, партия гитары, согласование старта |
+| `band` | Definition | Система уровня L2 из двух музыкантов |
+| `owner` | Definition | Кто держит роль: гитарную партию — гитарист, остальные две — барабанщик |
+| `number` | Definition | Номер роли в плане |
+| `roles` | Definition | План дуэта: три роли, по одному месту, занимает назначенный музыкант |
+| `booked` | Definition | Состояние плана, где все три роли заняты |
+| `compatible` | Definition | Условие совмещения: обе партии сразу один музыкант не играет |
+| `two_players_three_roles` | Theorem | План из трёх ролей работает при двух музыкантах; согласование старта держит барабанщик |
+| `vacant_start_role` | Theorem | Если освободить согласование старта, обе партии заняты, а план не укомплектован |
+| `CountIn` | Record | Отсчёт: номер, начало, число дополнительных щелчков, шаг без единицы |
+| `size` | Definition | Число щелчков отсчёта, не меньше двух |
+| `gap` | Definition | Шаг отсчёта, не меньше единицы |
+| `click` | Definition | Момент щелчка с данным номером |
+| `entry` | Definition | Момент вступления: один шаг после последнего щелчка |
+| `clicks_precede_entry` | Theorem | Каждый щелчок отсчёта раньше вступления |
+| `last_click_rule` | Theorem | Последний щелчок плюс шаг даёт момент вступления |
+| `Response` | Inductive | Ответ музыканта: следовать отсчёту либо вступить в момент, выбранный независимо |
+| `History` | Record | История: данный отсчёт, полученный каждым, ответ каждого |
+| `onset` | Definition | Момент вступления музыканта в истории, если он есть |
+| `common_start` | Definition | Общий старт: роль согласования у барабанщика, один данный отсчёт получен обоими |
+| `coordinated` | Definition | Согласованный старт: общий отсчёт, которому следуют оба |
+| `audible` | Definition | Слышно, что оба вступают в данный момент |
+| `common_count_works` | Theorem | Общий отсчёт, которому следуют оба, даёт одно слышимое вступление |
+| `actual_count_needed` | Theorem | У согласованной истории есть данный отсчёт, момент которого и слышен |
+| `on_count` | Definition | История, где оба получают отсчёт и следуют ему |
+| `accidental` | Definition | История без отсчёта, где оба сами выбирают один момент |
+| `same_sound_different_history` | Theorem | Одинаковое звучание при общем отсчёте и без отсчёта |
+| `missed` | Definition | История, где отсчёт дан и гитарист его не получил |
+| `giving_is_not_receiving` | Theorem | Отсчёт дан, у гитариста вступления нет, история не согласована |
+| `rule_for_following_matters` | Theorem | Отсчёт получен обоими, один вступает на единицу позже |
+| `old_clock_ignores_cue` | Theorem | Проверка clock зависит только от двух моментов вступления; доля знака может быть любой |
+| `same_tempo_different_origin` | Theorem | При одном шаге доли одного номера совпадают тогда и только тогда, когда совпадают начала |
+| `sum_iff_no_crossing` | Theorem | Отношение на двух сторонах распадается на два внутренних тогда и только тогда, когда связей через границу нет |
+| `delivery` | Definition | Отношение доставки: данный отсчёт связан с музыкантом, который его получил |
+| `reaches_both` | Definition | Один и тот же данный отсчёт доставлен каждому |
+| `one_recipient_suffices_for_link` | Theorem | Одного получателя хватает для связи и не хватает для доставки обоим |
+| `all_recipients_same_event` | Theorem | Доставка обоим одного отсчёта равносильна доставке каждому, поскольку в истории не больше одного данного отсчёта |
+| `coverage_and_response` | Theorem | Согласованный старт — доставка обоим вместе со следованием обоих |
+| `own_plan` | Definition | История, где гитарист получил отсчёт и играет в свой момент |
+| `late_despite_delivery` | Theorem | Отсчёт дошёл до обоих, а общего момента вступления нет |
+| `same_observations` | Definition | Одинаковые наблюдения: данный отсчёт, полученные отсчёты, моменты вступления |
+| `same_delivery_same_time` | Theorem | Две истории с одинаковыми наблюдениями, согласована только одна |
+| `observations_cannot_decide` | Theorem | По этим наблюдениям согласованный старт не распознаётся |
+| `equal_totals_different_results` | Theorem | Одна таблица очков при разных результатах партий |
+| `simple` | Definition | Система на данном носителе с тотальным отношением |
+| `signal` | Definition | Система отсчётов |
+| `times` | Definition | Система моментов |
+| `wire` | Definition | Передача: морфизм из отсчётов в моменты по данной функции |
+| `send` | Definition | Действие отсчёта на моменты как внешний оператор |
+| `correct` | Definition | Передача верна: каждому отсчёту соответствует его момент вступления |
+| `direct_works` | Theorem | Передача самого момента вступления верна |
+| `enough` | Definition | Сообщения достаточно: есть одно правило расшифровки, верное для всех отсчётов |
+| `necessary_distinctions` | Theorem | При достаточном сообщении отсчёты с одним сообщением имеют один момент вступления |
+| `early` | Definition | Отсчёт с началом в 0 |
+| `later` | Definition | Отсчёт того же шага с началом в 1 |
+| `tempo_alone_fails` | Theorem | Одного шага недостаточно, чтобы определить момент вступления |
+| `matches_once_only` | Theorem | Постоянный ответ верен для одного отсчёта и неверен для другого |
+| `last_and_gap` | Definition | Сообщение из последнего щелчка и шага |
+| `timestamp_instead_of_identity` | Theorem | Последнего щелчка и шага достаточно для момента, а сам отсчёт они не определяют |
+| `sent` | Definition | Отсчёт дан |
+| `delivered` | Definition | Отсчёт дан и получен каждым |
+| `use_if_received` | Definition | Кто получил отсчёт, тот ему следует |
+| `missing_link` | Theorem | Отсчёт дан, полученному следуют, а общего вступления нет: гитарист ничего не получил |
+| `receipt_closes_gap` | Theorem | Доставка обоим вместе с правилом следования даёт согласованный старт в нужный момент |
+| `Revision` | Record | Изменение: момент, новый отсчёт, дальнейшая история |
+| `selected` | Definition | Действующий отсчёт: новый, если изменение есть, иначе прежний |
+| `outcome` | Definition | Действующая история после изменения либо после потери прежнего отсчёта |
+| `sync_result` | Definition | Результат согласования: действующий отсчёт дошёл до обоих |
+| `adjusted` | Definition | Изменение сделано не раньше обнаружения шума, до старого и до нового вступления, и новое вступление отличается от старого |
+| `responds_to_noise` | Definition | Услышанный шум требует изменения старта |
+| `first_attempt_fails` | Theorem | Без нового отсчёта заглушённая попытка результата не даёт |
+| `ignoring_heard_noise` | Theorem | Оставить прежний план — не ответ на услышанный шум |
+| `timely_change_requires_opportunity` | Theorem | Своевременное изменение возможно только при обнаружении шума до вступления |
+| `result_requires_replacement` | Theorem | Результат требует нового отсчёта, данного и полученного обоими |
+| `change_alone_does_not_suffice` | Theorem | Одно и то же изменение с результатом и без него |
+| `receipt_does_not_prove_adjustment` | Theorem | Новый отсчёт со старым моментом может дойти до обоих, а требование передвинуть старт не выполнено |
+| `players_follow_new_time` | Theorem | Доставленный действующий отсчёт, которому следуют, даёт вступление в его момент |
+| `before` | Definition | Заглушённый отсчёт примера: щелчки 0–3, вступление в 4 |
+| `after` | Definition | Новый отсчёт примера: щелчки 5–8, вступление в 9 |
+| `retry` | Definition | Изменение примера, сделанное в момент 3 |
+| `four_click_example` | Theorem | Пример в числах: вступление переносится с 4 на 9, результат достигнут |
+
+**Key lemmas (deep):**
+
+- **`same_sound_different_history`** - Для любого отсчёта c: в истории on_count оба следуют отсчёту, в истории accidental отсчёта нет; звучат обе одинаково, согласована только первая. По слышимой одновременности причина не восстанавливается. _(history, simultaneity, 0-axioms)_
+- **`one_recipient_suffices_for_link`** - Для истории missed c связь через границу есть и отношение доставки не распадается на два внутренних, а доставки обоим и согласованного старта нет: для связи хватает одного получателя. _(link, delivery, 0-axioms)_
+- **`observations_cannot_decide`** - Ни один признак, одинаковый на историях с одинаковыми наблюдениями (данный отсчёт, полученные отсчёты, моменты вступления), не совпадает с coordinated: свидетели — on_count c и own_plan c (entry c). _(observational-equivalence, 0-axioms)_
+- **`necessary_distinctions`** - Если сообщения достаточно, чтобы одним правилом расшифровки получить момент вступления каждого отсчёта, то отсчёты с одинаковым сообщением имеют один момент вступления. Доказано необходимое условие; обратное не утверждается. _(channel, factorisation, 0-axioms)_
+- **`change_alone_does_not_suffice`** - При t < entry c < entry d одно и то же изменение с одним и тем же данным отсчётом даёт в одной истории результат, в другой нет — гитарист снова не получил отсчёт. Перенос старта отвечает на шум и сам по себе общего старта не обеспечивает. _(revision, delivery, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Одна проверяемая модель старта, где дать, получить и последовать — отдельные данные, а согласование старта — отдельная роль; на ней разведены связь и доставка всем, совпадение звука и общий отсчёт, перенос старта и его результат.
+> _Caveat:_ Малая модель одного вступления, общим законом взаимодействия не является. То, что старту нужен общий знак, входит в определение coordinated — это решение об устройстве дуэта, теоремой оно не служит. Правило переноса старта — тоже решение об устройстве; сроки в adjusted — допущение проверки. Обе системы в CueTransfer несут тотальное отношение, поэтому сохранение отношения там ничего не требует. По памяти: различие отправленного и полученного сообщения — обычное место в теории распределённых систем.
+
+---
+
+## #2276 - `src/foundation/ERRObservedMoves.v` - score 1 (exposition)
+
+**Step, visible slice, boundary of acting in time and the list of noticed options**
+
+- **Topic.** Small checks of what can be read off one step: the same slice stands at different steps, a slice can hide that a finish has been reached, an acceptable change exists if and only if detection plus delay is less than the old start, and an available option can be absent from the list a player looks at.
+- **Role.** Example joining foundation.ERRDynamicsArrow (the operator flip) and foundation.ERRSharedStart (counts, revisions, results of a start).
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia; ToS: foundation.ERRSharedStart; ToS: TheoryOfSystems_Core_ERR; ToS: foundation.ERRComposition; ToS: foundation.ERRDynamics; ToS: foundation.ERRDynamicsArrow
+- **E/R/R.** _Elements:_ Пронумерованные шаги траектории; срезы (состояния flip); отсчёты и изменения из ERRSharedStart; момент обнаружения шума t и наименьшая задержка cost; два варианта Keep и Change. _Roles:_ Номер шага — различать шаги одной истории; срез — показать видимое на шаге; can_schedule — ограничить варианты задержкой; acceptable — проверить вариант по времени, по правилу о шуме и по результату; список — держать замеченное игроком. _Rules:_ Полная запись — пара из номера и среза (full); изменение выдаётся не раньше обнаружения плюс задержка и до старого вступления; верный список называет только доступные варианты (sound_list). _P4:_ Могло ли быть иначе — проверено примерами: при задержке 0 изменение доступно, а в списке его нет; при задержке 1 тот же список верен, а приемлемого варианта не существует.
+- **Classical counterpart.** Partial observability (a predicate need not factor through an observation map), deadline feasibility (release time plus processing time below the deadline), and the distinction between the feasible set and the set an agent considers. Each appears here as a short elementary check.
+- **Tags.** observation, slice, deadline, options, P4, 0-axioms
+- **Notes.** Счёт по файлу: 8 Qed, 0 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: ObservedMoves (18); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `full` | Definition | Полная запись шага: номер вместе с видимым срезом |
+| `index_prevents_return` | Theorem | В одной истории две полные записи совпадают только на одном шаге |
+| `same_slice_different_step` | Theorem | У flip срезы шагов 0 и 2 совпадают, полные записи различны |
+| `hidden_condition` | Theorem | Если два состояния выглядят одинаково, а цель выполнена только в одном, по виду цель не распознаётся |
+| `slice_can_hide_a_finish` | Theorem | По видимому состоянию flip не определить, достигнут ли второй шаг |
+| `can_schedule` | Definition | Изменение выдаётся не раньше обнаружения плюс задержка |
+| `acceptable` | Definition | Приемлемый вариант: успевает по времени, отвечает на шум, даёт результат |
+| `proposed` | Definition | Предлагаемое изменение: более поздний отсчёт, который получают и которому следуют оба |
+| `feasible_before` | Lemma | До границы предлагаемое изменение приемлемо |
+| `opportunity_iff` | Theorem | Приемлемый вариант есть тогда и только тогда, когда обнаружение плюс задержка меньше старого вступления |
+| `Move` | Inductive | Два варианта: оставить и изменить |
+| `fixture` | Definition | Какое изменение стоит за вариантом в этом примере |
+| `available` | Definition | Вариант доступен по времени при данной задержке |
+| `good` | Definition | Вариант приемлем при данной задержке |
+| `from_list` | Definition | Замеченные варианты — те, что в списке |
+| `sound_list` | Definition | Верный список: называет только доступные варианты |
+| `missed_move` | Theorem | Доступный и приемлемый вариант не попал в список |
+| `seeing_the_same_list_does_not_decide_feasibility` | Theorem | Один список при разных ответах о существовании приемлемого варианта |
+
+**Key lemmas (deep):**
+
+- **`slice_can_hide_a_finish`** - Для оператора flip при любом начале ни один признак видимого состояния не совпадает с условием «шаг не раньше второго»: на шагах 0 и 2 срез один. Вывод идёт через общую лемму hidden_condition. _(observation, slice, 0-axioms)_
+- **`opportunity_iff`** - Приемлемый вариант существует тогда и только тогда, когда t + cost < entry c. Справа налево свидетель — более поздний отсчёт proposed, полученный обоими; возможность более позднего старта и чистого канала входит в модель. _(deadline, exact-boundary, 0-axioms)_
+- **`missed_move`** - При задержке 0 изменение доступно и приемлемо, верный список состоит из одного Keep, и среди замеченного приемлемого варианта нет. _(awareness, options, 0-axioms)_
+- **`seeing_the_same_list_does_not_decide_feasibility`** - Один и тот же верный список [Keep] совместим и с существованием приемлемого варианта (задержка 0), и с его отсутствием (задержка 1). _(awareness, feasibility, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Короткие примеры, где разведены номер шага, видимый срез, доступность варианта во времени и его присутствие в списке замеченного.
+> _Caveat:_ Учебные примеры на двух состояниях, двух вариантах и двух задержках. Задержка и варианты — входные данные проверки; из правила дуэта величина задержки не следует. Шахматные ходы не моделируются. По памяти: неполная наблюдаемость и проверка срока — стандартные темы.
+
+---
+
+## #2277 - `src/foundation/ERRRuleBounds.v` - score 2 (methods)
+
+**Two bounds on statements about rules: keeping links over a process and the disjunction of two rules**
+
+- **Topic.** Two checks over constitutions. Keeping the links that have arisen is not equivalent to any static rule applied to every step separately. The disjunction of two rules is their least upper bound in the order of strength and can lose the passage to the product of systems that each rule has.
+- **Role.** Complements foundation.ERRProcessConstitution (stagewise, monotone_settling) and foundation.ERRCombinationCalculus (cstronger, product_closed) with one negative statement about processes and one about joins.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR; ToS: foundation.ERRComposition; ToS: foundation.ERRCombinationCalculus; ToS: foundation.ERRProcessConstitution
+- **E/R/R.** _Elements:_ Носители с отношением; процессы отношений ProcRel; конституции; носитель bool с двумя отношениями для контрпримера. _Roles:_ stagewise — проверить отношение каждого шага отдельно; monotone_settling — проверить переход от шага к шагу; cjoin — принять то, что принимает хотя бы одно из двух правил; product_closed — проверить перенос правила на произведение; outgoing и incoming — пара правил контрпримера. _Rules:_ cstronger упорядочивает конституции по силе; процесс хранит связи, когда пара, связанная на шаге, связана и на следующем; у каждого элемента есть выход (outgoing) либо у каждого есть вход (incoming). _P4:_ Могло ли быть иначе — проверено контрпримером: в произведении пара (false,false) не имеет ни выхода, ни входа, хотя каждый множитель держит своё правило.
+- **Classical counterpart.** State invariants against two-state (transition) properties in temporal reasoning; joins of predicates in the order of implication; failure of disjunctions to be preserved by direct products, where Horn conditions are preserved. The file gives elementary instances for relations on carriers.
+- **Tags.** constitution, process-relation, join, product-systems, counterexample, 0-axioms
+- **Notes.** Счёт по файлу: 7 Qed, 0 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: RuleBounds (10); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `all_slices` | Lemma | Пошаговое правило, принимающее все процессы с сохранением связей, принимает любое отношение |
+| `monotone_not_stagewise` | Theorem | Сохранение связей не равносильно никакой пошаговой проверке |
+| `cjoin` | Definition | Дизъюнкция двух правил |
+| `cjoin_is_lub` | Theorem | Дизъюнкция — наименьшая верхняя грань двух правил в порядке силы |
+| `outgoing` | Definition | Правило: у каждого элемента есть выход |
+| `incoming` | Definition | Правило: у каждого элемента есть вход |
+| `outgoing_closed` | Lemma | Правило о выходах переносится на произведение |
+| `incoming_closed` | Lemma | Правило о входах переносится на произведение |
+| `cjoin_counterexample` | Theorem | Дизъюнкция правил о выходах и о входах на произведение не переносится |
+| `product_closed_not_join_closed` | Theorem | Есть два правила, которые переносятся на произведение, а дизъюнкция их — нет |
+
+**Key lemmas (deep):**
+
+- **`monotone_not_stagewise`** - Ни для какой конституции C пошаговая проверка stagewise C не совпадает с monotone_settling на всех носителях и всех процессах. Постоянный процесс хранит связи, поэтому такое C приняло бы любое отношение (all_slices), а с ним и процесс, теряющий связи. _(process, transition-property, 0-axioms)_
+- **`cjoin_is_lub`** - Каждое из двух правил сильнее их дизъюнкции, а сама она сильнее всякого правила, которое следует из обоих: наименьшая верхняя грань в порядке cstronger по всем конституциям. _(order, join, 0-axioms)_
+- **`product_closed_not_join_closed`** - Существуют два правила, каждое из которых переносится на произведение систем, а дизъюнкция их не переносится. Свидетели — outgoing и incoming на носителе bool. _(product, counterexample, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Две границы для утверждений о правилах, проверенные на определениях библиотеки: правило о ходе процесса не сводится к одному правилу о каждом шаге, а перенос на произведение не сохраняется при дизъюнкции правил.
+> _Caveat:_ Пошаговая проверка здесь читает только текущее отношение на исходном носителе; проверки, которые видят номер шага, соседние шаги или другой носитель, не рассмотрены. Совместность списка правил — отдельный вопрос (ERRRuleConsistency). По памяти: различие инвариантов состояния и свойств перехода, как и потеря дизъюнкций при прямом произведении, — известные факты логики и теории моделей.
+
+---
+
+## #2278 - `src/foundation/ERRRelationTransport.v` - score 1 (exposition)
+
+**Isomorphism as an inverse on values together with reflection of relations**
+
+- **Topic.** A check of what an isomorphism of systems asks for beyond a one-to-one correspondence: a morphism is an isomorphism if and only if it has a two-sided inverse on values and reflects relations. The same is stated for the mediator of the first isomorphism theorem, and an example shows a bijective morphism that is not an isomorphism.
+- **Role.** Complements foundation.ERRIso and foundation.ERRFirstIso with a criterion and a counterexample built on foundation.ERRQuotient (SDisc, Efull).
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR; ToS: foundation.ERRComposition; ToS: foundation.ERRQuotient; ToS: foundation.ERRIso; ToS: foundation.ERRFirstIso
+- **E/R/R.** _Elements:_ Системы одного уровня и морфизмы ERRMorphism между ними; для примера — два булевых значения с равенством (SDisc) и те же значения, где связана любая пара (target). _Roles:_ carrier_inverse — вернуть каждое значение к его источнику; reflects — вернуть каждую связь цели в источник; iso — потребовать оба пути сразу; mediator — перенести проверку на посредника ERRFirstIso. _Rules:_ Морфизм хранит связи в одну сторону; у изоморфизма есть обратный морфизм, поэтому связи хранятся в обе. _P4:_ Могло ли быть иначе — проверено примером: тождественное отображение из равенства в тотальное отношение взаимно однозначно и хранит связи, а true и false связаны только в цели.
+- **Classical counterpart.** For relational structures a bijective homomorphism need not be an isomorphism; an isomorphism is a bijective homomorphism that also reflects relations. The file states the same for ERRMorphism, with the inverse given as a function.
+- **Tags.** isomorphism, relation-preservation, counterexample, first-isomorphism, 0-axioms
+- **Notes.** Счёт по файлу: 5 Qed, 0 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: RelationTransport (10); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `carrier_inverse` | Definition | Двусторонняя обратная функция на значениях, без условия на связи |
+| `reflects` | Definition | Связь значений в цели приходит от связи элементов в источнике |
+| `iso_iff_inverse_and_reflection` | Theorem | Изоморфизм — обратная функция на значениях вместе с возвратом связей |
+| `mediator_iso_iff` | Theorem | Тот же критерий для посредника первой теоремы об изоморфизме |
+| `target` | Definition | Булевы значения, где связана любая пара |
+| `f` | Definition | Тождественное на значениях отображение из равенства в тотальное отношение |
+| `f_collapses` | Lemma | Связанные в источнике элементы имеют равные значения f |
+| `mediator` | Definition | Посредник, построенный по f |
+| `f_bijective_not_iso` | Theorem | Взаимно однозначный морфизм f изоморфизмом не является |
+| `mediator_bijective_not_iso` | Theorem | То же для посредника, построенного по f |
+
+**Key lemmas (deep):**
+
+- **`iso_iff_inverse_and_reflection`** - Для любого морфизма f систем одного уровня: iso f равносильно carrier_inverse f вместе с reflects f. Обратная функция дана в условии; принцип выбора для её получения не применяется. _(isomorphism, criterion, 0-axioms)_
+- **`mediator_iso_iff`** - Для посредника первой теоремы об изоморфизме (при roles_collapsing f и конституции эквивалентности у цели): он изоморфизм тогда и только тогда, когда у f есть обратная на значениях и связанные в цели значения f равны. _(first-isomorphism, criterion, 0-axioms)_
+- **`f_bijective_not_iso`** - Отображение f инъективно и сюръективно на булевых значениях, хранит связи и изоморфизмом не является. _(counterexample, bijection, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Критерий изоморфизма систем через два отдельных условия — обратное отображение на значениях и возврат связей — с примером, где выполнено только первое.
+> _Caveat:_ Стандартное содержание теории структур с отношениями, записанное в определениях библиотеки. Обратная функция задаётся в условии; получение её из взаимной однозначности здесь не рассматривается. Посредник взят со всей целью в качестве области значений.
+
+---
+
+## #2279 - `src/foundation/ERRScorePolicy.v` - score 1 (exposition)
+
+**A rule that assigns role statuses by the score: statuses, fillings and policies**
+
+- **Topic.** A small model of an orchestra with two places, strings and oboe. A rule reads the score and gives each place a status: necessary, permitted or forbidden. One visible filling does not settle the statuses and one score does not settle the rule, while the whole range of admissible fillings does.
+- **Role.** Example on top of foundation.KnowledgeIdentityRoles (Constitution, RoleStatus, Filling, well_manifested, same_A), adding a rule from scores to constitutions.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** ToS: foundation.KnowledgeIdentityRoles
+- **E/R/R.** _Elements:_ Места (0 — струнные, 1 — гобой); заполнения (что стоит на месте); конституции из KnowledgeIdentityRoles (статус каждого места); две партитуры (пометка: гобой обязателен или нет). _Roles:_ Конституция — закрепить статус каждого места; заполнение — занять места; sparse и dense — проверить конституцию двумя крайними допустимыми заполнениями; policy — назначить конституцию каждой партитуре. _Rules:_ Необходимое место занято, запрещённое пусто, разрешённое свободно в обе стороны (well_manifested); конституции одинаковы при совпадении всех статусов (same_A); правила одинаковы, когда совпадают на каждой партитуре (same_policy). _P4:_ Могло ли быть иначе — проверено двумя правилами: с разрешённым и с запрещённым гобоем без пометки они совпадают на партитуре с пометкой и расходятся на другой.
+- **Classical counterpart.** Three-valued deontic statuses (obligatory, optional, forbidden) read as constraints on fillings, and extensional equality of constraint sets by their models; a function is not determined by one of its values. All in finite elementary form.
+- **Tags.** role-status, constitution, policy, underdetermination, P4, 0-axioms
+- **Notes.** Счёт по файлу: 7 Qed, 0 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: ScorePolicy (13); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `sparse` | Definition | Крайнее заполнение: заняты только необходимые места |
+| `dense` | Definition | Крайнее заполнение: занято всё, что не запрещено |
+| `sparse_ok` | Lemma | Скупое заполнение допустимо для своей конституции |
+| `dense_ok` | Lemma | Полное заполнение допустимо для своей конституции |
+| `profiles_iff_admissible_fillings` | Theorem | Одинаковые статусы — то же, что одинаковый набор допустимых заполнений |
+| `profile` | Definition | Конституция двух мест: струнные необходимы, у гобоя данный статус, остальное запрещено |
+| `policy` | Definition | Правило: конституция для каждой партитуры |
+| `by_score` | Definition | Правило, где пометка делает гобой необходимым, а без неё действует данный статус |
+| `same_policy` | Definition | Одинаковые правила: одинаковые статусы на каждой партитуре |
+| `policy_iff_admissible_fillings` | Theorem | Правила одинаковы тогда и только тогда, когда на каждой партитуре допускают одни заполнения |
+| `one_rule_two_profiles` | Theorem | Одно неизменное правило даёт разные статусы на двух партитурах |
+| `one_score_hides_choice` | Theorem | По одной партитуре правило не восстановить |
+| `same_required_and_visible` | Theorem | Одинаковые необходимые места и общее заполнение при разных конституциях |
+
+**Key lemmas (deep):**
+
+- **`profiles_iff_admissible_fillings`** - Две конституции имеют одинаковые статусы всех мест тогда и только тогда, когда допускают одни и те же заполнения. Заполнения произвольны; статусы восстанавливаются по двум крайним, sparse и dense. _(status, extensionality, 0-axioms)_
+- **`one_score_hides_choice`** - Два правила, разрешающее и запрещающее гобой без пометки, дают одинаковые статусы на партитуре с пометкой и различны как правила для всех партитур. _(policy, underdetermination, 0-axioms)_
+- **`same_required_and_visible`** - Одинаковые необходимые места и общее допустимое заполнение не делают конституции одинаковыми: заполнение с гобоем допустимо при разрешённом статусе и недопустимо при запрещённом. _(status, filling, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Пример, где разведены правило для всех партитур, статусы для одной партитуры и видимый состав, и показано, по чему статусы восстанавливаются.
+> _Caveat:_ Малая модель с двумя местами и двумя партитурами. Каждое место проверяется само по себе; может ли один исполнитель держать несколько мест, в модель не входит. Статус гобоя в партитуре без пометки — входное данное проверки. Содержание элементарно.
+
+---
+
+## #2280 - `src/foundation/ERRHalvingZero.v` - score 1 (exposition)
+
+**Halving, its limit and the meaning of zero: approach, arrival, record and origin**
+
+- **Topic.** Small checks on the trajectory of halving over rationals. Approaching zero, having the value zero at some step and giving the number zero as a whole record are kept apart. Then the origin is moved, and zero is read as an absence, over a list of acts and against a point of reference.
+- **Role.** Joins foundation.ERRDynamicsArrow (halve, its limit from one), foundation.ERRDynamicsGroupBasin (value formula, no arrival), analysis.ElementByEquality and CauchyReal (records of numbers), foundation.CountingPresence (counts).
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, List; ToS: TheoryOfSystems_Core_ERR; ToS: CauchyReal; ToS: foundation.ERRComposition; ToS: foundation.ERRDynamics; ToS: foundation.RoleLimitSpecies; ToS: foundation.ERRDynamicsArrow; ToS: foundation.ERRDynamicsGroupBasin; ToS: analysis.ElementByEquality; ToS: foundation.Distinction; ToS: foundation.CountingPresence
+- **E/R/R.** _Elements:_ Рациональные значения траектории; допуски; записи чисел CauchySeq; начала отсчёта (рациональные метки); конечные списки актов различения; моменты вступления двух музыкантов как рациональные времена. _Roles:_ halve — дать следующее значение; ноль — служить тем, к чему идёт траектория от единицы, роль-предел этой траектории; orbit_record — записать всю траекторию как одно число; target — обозначить то же место после переноса начала; counts и начало отсчёта — определить, отсутствием чего служит ноль. _Rules:_ Следующее значение — половина данного; значения сравниваются через Qeq, записи чисел — через cauchy_equiv, записи дробей — через reaches; перенос начала вычитает одну метку из каждого значения и из места, к которому идёт траектория. _P4:_ Могло ли быть иначе — проверено примерами: от начала 0 значение ноль стоит на каждом шаге; траектория между двумя границами ни к чему не приближается (swing); метка 0 ставится на любой пройденный шаг, а расстояние до места приближения остаётся положительным.
+- **Classical counterpart.** The geometric sequence x/2^n and the dichotomy of Zeno: convergence without attaining the limit; a real number as a class of Cauchy sequences; a bounded sequence without a limit; translation of the coordinate origin. The file checks these facts over Q without completed reals.
+- **Tags.** halving, limit, role-limit, zero, cauchy, origin, P4, 0-axioms
+- **Notes.** Счёт по файлу: 22 Qed, 0 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: Halving (14), ZeroReference (11), ZeroAbsence (4); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (29):**
+
+| name | kind | role |
+|---|---|---|
+| `tends` | Definition | Значения подходят к данному рациональному числу ближе любого допуска и остаются там |
+| `halve_one_tail` | Theorem | От единицы: с некоторого шага значения меньше допуска и положительны |
+| `halve_tends_to_zero` | Theorem | От любого рационального начала значения стремятся к нулю |
+| `halve_value_zero_iff` | Theorem | Значение на шаге равно нулю тогда и только тогда, когда начало равно нулю |
+| `approach_without_arrival` | Theorem | Приближение без прихода — тогда и только тогда, когда начало не ноль |
+| `no_strict_tail` | Theorem | Ни одна запись дроби не удерживается: знаменатель записи растёт на каждом шаге |
+| `tends_cauchy` | Lemma | Последовательность с рациональным пределом — запись числа |
+| `orbit_record` | Definition | Вся траектория деления пополам как запись числа |
+| `one_represents_zero_without_hitting_it` | Theorem | Запись от единицы даёт число ноль, нигде не имея значения ноль |
+| `swing` | Definition | Чередование 0, 1, 0, 1 как внутренний оператор |
+| `swing_even_odd` | Lemma | На чётных шагах чередования стоит 0, на нечётных 1 |
+| `swing_bounds` | Lemma | Чередование остаётся между 0 и 1 |
+| `swing_not_cauchy` | Lemma | Чередование не служит записью числа |
+| `bounded_without_convergence` | Theorem | Границы с двух сторон предела не дают |
+| `x` | Definition | Траектория деления пополам от единицы |
+| `marked` | Definition | Значения при начале отсчёта, перенесённом в a |
+| `target` | Definition | Место приближения в перенесённых координатах |
+| `toward` | Definition | Правило: пройти половину пути к данному месту |
+| `same_gap` | Lemma | Перенос начала хранит оставшееся расстояние на каждом шаге |
+| `translated_step` | Theorem | Тот же переход в перенесённых координатах — половина пути к месту приближения |
+| `gap_positive` | Theorem | Расстояние до места приближения положительно на каждом шаге |
+| `no_finite_hit` | Theorem | Ни один шаг не стоит на месте приближения |
+| `translated_limit` | Theorem | При любом начале отсчёта помеченные значения стремятся к помеченному месту |
+| `any_step_can_be_zero` | Theorem | Ноль координаты ставится на любой шаг, а место приближения не достигнуто |
+| `first_step_origin` | Example | Пример в числах: начало отсчёта в значении первого шага |
+| `count_zero_iff_no_member` | Theorem | Счёт ноль — в данном списке нет ни одного акта |
+| `zero_offset_iff_same_position` | Theorem | Сдвиг ноль — положение совпадает с началом отсчёта |
+| `same_start_same_deviation` | Theorem | Расстояние между музыкантами ноль тогда и только тогда, когда отклонения от срока равны |
+| `shared_delay` | Theorem | Оба опоздали одинаково: расстояние ноль, отклонения от срока не ноль |
+
+**Key lemmas (deep):**
+
+- **`approach_without_arrival`** - Для рационального начала x: значения стремятся к нулю и ни на одном шаге ноль не стоит — тогда и только тогда, когда x не ноль. Стремление к нулю верно при любом начале; решает второй член. _(limit, role-limit, halving, 0-axioms)_
+- **`one_represents_zero_without_hitting_it`** - Запись траектории от единицы равна нулю как число (cauchy_equiv), значения ноль не имеет ни на одном шаге, служит числовым элементом (number_element) и не останавливается: равенство чисел не требует прихода записи. _(cauchy-record, number-identity, 0-axioms)_
+- **`any_step_can_be_zero`** - Начало отсчёта ставится на любой шаг n: координата там ноль, а место приближения не достигнуто. Ноль координаты — отсутствие сдвига от выбранного начала. _(origin, coordinate, 0-axioms)_
+- **`count_zero_iff_no_member`** - Счёт ноль по данному списку равносилен тому, что в списке нет ни одного акта. Полнота списка не предполагается. _(counting, absence, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Набор проверок над рациональными, где приближение, приход и число, которое даёт вся запись, разведены по трём условиям, а ноль прочитан в двух смыслах — как счёт по списку и как сдвиг от начала отсчёта.
+> _Caveat:_ Содержание классическое. Оценка сходимости от единицы уже есть в ERRDynamicsArrow; здесь она соединена с формулой значения и с отсутствием прихода. Ноль — роль-предел именно этой траектории, при данном начале и правиле. no_strict_tail говорит о записях дробей и верна и для начала ноль. Проверены два чтения нуля, всех моделей файл не перебирает.
+
+---
+
+## #2281 - `src/foundation/ERRChessMeasure.v` - score 1 (exposition)
+
+**Number of pieces along a recorded game: a quantity that does not grow and gives no end by itself**
+
+- **Topic.** A small model of what a completed move does to the number of pieces. Along any admitted record the number does not grow, after a capture the earlier number does not return, and a record that meets the same conditions with no end shows that the number alone does not finish the play.
+- **Role.** Example for foundation.ERRDynamicsLyapunov (Lyapunov, StrictLyapunov) and foundation.ERRDynamicsInvariant (invariant) over a clock that numbers the entries of a record.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, QArith, Lia; ToS: TheoryOfSystems_Core_ERR; ToS: foundation.ERRComposition; ToS: foundation.ERRDynamics; ToS: foundation.ERRDynamicsInvariant; ToS: foundation.ERRDynamicsLyapunov
+- **E/R/R.** _Elements:_ Виды завершённого действия Action; числа фигур после каждой записи; пронумерованные записи, где AfterEnd заполняет места после конца конечной партии. _Roles:_ changes — сказать, сколько участвующих фигур стоит на доске до и после действия; accounts — связать два соседних числа; recorded — допустить запись; tick — нумеровать записи; measure — дать величину для условия ERRDynamicsLyapunov. _Rules:_ Незатронутые фигуры остаются; взятие убирает ровно одну; превращение заменяет пешку одной фигурой; рокировка двигает две и не убирает ни одной; после AfterEnd следует только AfterEnd. _P4:_ Могло ли быть иначе — проверено примером: запись из тихих ходов с 32 фигурами выполняет те же условия и конца не имеет, поэтому конец требует отдельного правила.
+- **Classical counterpart.** A non-increasing integer quantity as a weak Lyapunov or ranking function: sublevel sets are forward invariant, a strict drop is irreversible, and termination needs strict decrease or a separate rule (in chess, the fifty-move and repetition rules).
+- **Tags.** lyapunov, monotone-quantity, termination, counterexample, chess, 0-axioms
+- **Notes.** Счёт по файлу: 10 Qed, 1 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: ChessMeasure (20); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (20):**
+
+| name | kind | role |
+|---|---|---|
+| `Action` | Inductive | Семь видов завершённого действия, включая место после конца |
+| `changes` | Definition | Сколько участвующих фигур стоит на доске до и после действия |
+| `captures` | Definition | Служит ли действие взятием |
+| `accounts` | Definition | Два соседних числа связаны действием, остальные фигуры на месте |
+| `exact_effect` | Lemma | Взятие уменьшает число на единицу, прочие действия его хранят |
+| `Clock` | Definition | Система номеров записей |
+| `tick` | Definition | Переход к следующему номеру |
+| `tick_at` | Lemma | За n переходов от нуля номер равен n |
+| `recorded` | Definition | Допущенная запись: соседние числа согласованы с действием, после конца ничего не следует |
+| `measure` | Definition | Число фигур как рациональная величина |
+| `step_count` | Lemma | За один шаг число фигур не растёт |
+| `board_lyapunov` | Theorem | Число фигур выполняет условие Lyapunov |
+| `later_count` | Theorem | На более позднем шаге фигур не больше |
+| `at_most_invariant` | Theorem | Условие «не больше k фигур» хранится при переходе |
+| `capture_leaves_layer` | Theorem | После взятия прежнее число не возвращается |
+| `layer_32_is_left` | Corollary | Пример: после взятия при 32 фигурах их 31, и больше уже не становится |
+| `quiet_forever` | Definition | Запись из одних тихих ходов |
+| `unchanged` | Definition | Постоянное число 32 |
+| `quiet_record` | Lemma | Эта запись выполняет условия на счёт |
+| `count_alone_does_not_end_play` | Theorem | Из одного счёта конец не следует |
+
+**Key lemmas (deep):**
+
+- **`capture_leaves_layer`** - Для допущенной записи: если действие m — взятие, то на каждом более позднем шаге фигур меньше, чем на шаге m. Прежнее число не возвращается. _(monotone-quantity, irreversibility, 0-axioms)_
+- **`at_most_invariant`** - Условие «не больше k фигур» хранится от шага к шагу при любом k. Для условия «ровно k» это не утверждается: взятие выводит из слоя. _(sublevel, invariant, 0-axioms)_
+- **`count_alone_does_not_end_play`** - Запись quiet_forever с постоянным числом 32 выполняет условия recorded и Lyapunov, строгого убывания у неё нет, конца тоже. Опровергнут вывод от одного счёта к концу. _(termination, counterexample, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Наглядный пример нестрого убывающей величины: прежний слой покидается безвозвратно, а конец процесса отсюда не следует.
+> _Caveat:_ Моделируется только влияние действия на число фигур; правильные позиции не порождаются, правила присуждения и ничьей не заданы. Полнота списка видов действия — допущение. quiet_forever — запись для контрпримера, законной бесконечной партией она не служит. Содержание стандартное.
+
+---
+
+## #2282 - `src/foundation/ERRDynamicsTransfer.v` - score 2 (methods)
+
+**Transfer of a trajectory under renaming: slices, returns, end rules and reversibility**
+
+- **Topic.** Small checks of what a one-to-one renaming of states carries from one dynamics to another. Slices and returns are carried by the conjugacy itself; the earliest end needs end rules that agree along the trajectory; reversibility needs a renaming that keeps relations both ways. The returns are described by the least positive one.
+- **Role.** Extends foundation.ERRDynamicsConjugacy (conjugacy), foundation.ERRDynamics (reversible), foundation.ERRDynamicsAction (return_times) and foundation.ERRDynamicsGroupBasin (shift of integers) with transfer statements and three counterexamples.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, PeanoNat, Lia; ToS: TheoryOfSystems_Core_ERR; ToS: foundation.ERRComposition; ToS: foundation.ERRDynamics; ToS: foundation.ERRDynamicsArrow; ToS: foundation.ERRDynamicsGroupBasin; ToS: foundation.ERRDynamicsConjugacy; ToS: foundation.ERRDynamicsAction
+- **E/R/R.** _Elements:_ Состояния двух систем одного уровня; траектории; правила конца (условия на шаг и состояние); примеры flip, collapse, сдвиг целых чисел и guarded_shift. _Roles:_ phi и psi — переименовать состояния и вернуть имена; conjugacy — проверить согласие переименования с шагом; stopA, stopB, done — отметить конец; first_stop — найти самый ранний отмеченный шаг; return_times — собрать шаги, на которых начало возвращается. _Rules:_ Переименование и один шаг делаются в любом порядке; правило конца читается на своём шаге; обратное к динамике должно быть оператором, то есть хранить отношения своей системы. _P4:_ Могло ли быть иначе — проверено примерами: непереведённая метка конца сдвигает самый ранний конец с шага 1 на шаг 2; одинаковые наборы возвратов бывают при разных дальнейших ходах; предшествующее число возвращает следующее по значению и отношения 0 <= x не хранит.
+- **Classical counterpart.** Conjugate dynamical systems have corresponding orbits and periods; hitting times of corresponding sets agree; the set of return times of a point is the multiples of the least period; the inverse of a bijective homomorphism need not be a homomorphism.
+- **Tags.** conjugacy, dynamics, stopping-rule, return-times, reversibility, counterexample, 0-axioms
+- **Notes.** Счёт по файлу: 10 Qed, 2 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: DynamicsTransfer (14); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `timed_entry` | Theorem | Запись шага n после переименования — запись шага n переименованной траектории |
+| `returns_iff` | Theorem | Возвраты начала и его переименования приходятся на одни шаги |
+| `stop_history_iff` | Theorem | Правила конца согласны на двух траекториях тогда и только тогда, когда согласны на переименованных состояниях первой |
+| `first_stop` | Definition | Самый ранний шаг, на котором выполнено правило конца |
+| `first_stop_iff` | Theorem | При согласных правилах самый ранний конец приходится на один шаг |
+| `done` | Definition | Метка конца примера: не нулевой шаг и состояние true |
+| `relabeling_can_change_the_first_stop` | Theorem | Непереведённая метка сдвигает самый ранний конец |
+| `same_returns_different_tails` | Theorem | Одинаковые возвраты при разных дальнейших ходах |
+| `Guarded` | Definition | Целые числа с отношением 0 <= x |
+| `guarded_shift` | Definition | Переход к следующему числу как оператор этой системы |
+| `inverse_function_need_not_be_an_operator` | Theorem | Обратная функция на значениях есть, обратного оператора нет |
+| `transfer_reversible` | Theorem | Обратимость переносится, когда переименование и обратное к нему хранят отношения |
+| `all_returns_from_least` | Theorem | Возвраты — кратные наименьшего положительного |
+| `flip_returns_exactly_even` | Corollary | Возвраты flip — в точности чётные шаги |
+
+**Key lemmas (deep):**
+
+- **`first_stop_iff`** - При conjugacy и правилах конца, согласных вдоль траектории, самый ранний конец приходится на один и тот же шаг. Согласие требуется только вдоль переводимой траектории. _(conjugacy, stopping-rule, 0-axioms)_
+- **`relabeling_can_change_the_first_stop`** - flip сопряжён сам с собой через negb; при одной печатной метке конца самый ранний конец переходит с шага 1 на шаг 2: посылка о согласии правил нужна. _(counterexample, labels, 0-axioms)_
+- **`inverse_function_need_not_be_an_operator`** - Сдвиг целых чисел с тотальным отношением и тот же сдвиг с отношением 0 <= x сопряжены тождеством; первый обратим, второй нет: обратная функция есть, обратного оператора нет. _(reversibility, relation-preservation, 0-axioms)_
+- **`all_returns_from_least`** - Если дан наименьший положительный возврат p, то возвраты — в точности кратные p. Наименьший возврат — посылка; разрешимость равенства состояний не предполагается. _(return-times, period, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Разделено, что несёт само сопряжение (срезы, возвраты) и что требует дополнительных данных (самый ранний конец, обратимость), с контрпримером на каждую дополнительную посылку.
+> _Caveat:_ Небольшие проверки; классификации динамик файл не даёт. Инвариантность периодов при сопряжении и кратность возвратов наименьшему периоду классические. flip_returns_exactly_even даёт то же множество, что flip_return_iff_even в ERRTierIIResidue, другим путём. Шахматные ходы не моделируются.
+
+---
+
+## #2283 - `src/foundation/MandelbrotOrbitBounds.v` - score 2 (methods)
+
+**Late escape and one horizon of observation for the iteration z -> z*z + c**
+
+- **Topic.** For every number of steps N there is a rational parameter 1/4 + 1/(2*4^N) whose orbit stays inside the circle of radius 2 up to step N and leaves it later. A repeated value, in contrast, settles all later steps. A separate module shows that conjugacy by values need not be an isomorphism conjugacy.
+- **Role.** Complements foundation.MandelbrotERR (iteration, escape test, named parameters) with a bound on finite observation, and foundation.ERRTierIIResidue (IsoConjugate implies Conjugate) with a counterexample to the converse.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, QArith, Qpower, Lqa, Lia; ToS: foundation.MandelbrotERR; ToS: TheoryOfSystems_Core_ERR; ToS: foundation.ERRComposition; ToS: foundation.ERRQuotient; ToS: foundation.ERRIso; ToS: foundation.ERRDynamics; ToS: foundation.ERRDynamicsConjugacy; ToS: foundation.ERRTierIIResidue
+- **E/R/R.** _Elements:_ Рациональные параметры param N = 1/4 + gap N, где gap N = 1/(2*4^N); итерации mandelbrot_iter; номера шагов; во втором модуле — две системы на булевых значениях и их тождественные операторы. _Roles:_ Горизонт N — ограничить наблюдение; param — дать для горизонта параметр с более поздним выходом; escaped — проверить радиус на одном шаге; repeats — удостоверить все дальнейшие шаги одним равенством; Conjugate и IsoConjugate — проверить одинаковость по значениям и по значениям вместе с отношениями. _Rules:_ Следующее значение — квадрат данного плюс параметр; выход означает, что квадрат модуля больше 4; каждый шаг поднимает действительную координату не меньше чем на gap N; у равных итераций равные следующие. _P4:_ Могло ли быть иначе — проверено примерами: при данном параметре точный повтор решает дальнейшие шаги (three_periodic_tails), а у параметра 1 выход приходится ровно на шаг 3 (first_escape_pos1).
+- **Classical counterpart.** Slow passage near the parabolic parameter c = 1/4 of the Mandelbrot set: escape times are unbounded as c approaches 1/4 from the right along the real axis. An eventually periodic critical orbit stays bounded. The file proves the first fact with an explicit rational family and elementary estimates, without the asymptotic rate.
+- **Tags.** mandelbrot, escape-time, finite-observation, periodicity, conjugacy, P4, 0-axioms
+- **Notes.** Счёт по файлу: 17 Qed, 1 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: OrbitBounds (21), ConjugacyBoundary (2); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (23):**
+
+| name | kind | role |
+|---|---|---|
+| `gap` | Fixpoint | Прибавка горизонта N: одна вторая, делённая на 4 в степени N |
+| `gap_range` | Lemma | Прибавка положительна и не больше одной второй |
+| `gap_decreases` | Lemma | С ростом горизонта прибавка не растёт |
+| `gains_unbounded` | Lemma | Постоянный положительный прирост выводит за любую границу |
+| `step_gain` | Lemma | При параметре 1/4 + d один шаг поднимает значение не меньше чем на d |
+| `step_upper` | Lemma | За один шаг остаётся не меньше четверти запаса до одной второй |
+| `param` | Definition | Параметр горизонта: 1/4 + gap N на действительной оси |
+| `value` | Definition | Действительная координата итерации при этом параметре |
+| `real_axis` | Lemma | Мнимая координата остаётся нулевой |
+| `value_step` | Lemma | Следующая координата — квадрат данной плюс 1/4 + gap N |
+| `radius_squared` | Lemma | Квадрат модуля равен квадрату действительной координаты |
+| `short_orbit` | Lemma | До шага N координата неотрицательна и меньше одной второй |
+| `no_early_escape` | Theorem | До шага N включительно выхода нет |
+| `beyond_any_bound` | Theorem | Та же траектория выходит за любую границу |
+| `no_uniform_escape_horizon` | Theorem | Выход бывает позже любого заранее выбранного шага |
+| `equal_step` | Lemma | Равные итерации имеют равные следующие |
+| `repeats` | Definition | От шага m каждое значение возвращается через k шагов |
+| `repeat_iff` | Theorem | Одного равенства итераций хватает для всех дальнейших шагов |
+| `repeat_dec` | Definition | Для данных m и k повтор разрешим сравнением двух итераций |
+| `three_periodic_tails` | Theorem | Три примера повтора: параметры -1, -2 и i |
+| `first_escape_pos1` | Theorem | При параметре 1 выход приходится на шаг 3 и не раньше |
+| `full` | Definition | Булевы значения, где связана любая пара |
+| `conjugate_without_iso` | Theorem | Сопряжение по значениям без сопряжения изоморфизмом |
+
+**Key lemmas (deep):**
+
+- **`no_uniform_escape_horizon`** - Для каждого N есть рациональный параметр c: до шага N включительно выхода нет, а на некотором k > N он есть. Свидетель — param N; горизонт выбирается раньше параметра. _(escape-time, finite-observation, P4, 0-axioms)_
+- **`gains_unbounded`** - Последовательность рациональных чисел с неотрицательным началом и приростом не меньше gap N на каждом шаге превосходит любую границу. Индукция по N: четыре прироста одного масштаба дают один прирост предыдущего. _(archimedean, elementary, 0-axioms)_
+- **`repeat_iff`** - Повтор через k шагов на всех шагах от m равносилен одному равенству итераций m + k и m. Для данных m и k повтор разрешим (repeat_dec); поиск таких чисел не задан. _(periodicity, certificate, 0-axioms)_
+- **`conjugate_without_iso`** - Тождественные операторы двух систем на булевых значениях, с равенством и с тотальным отношением, сопряжены по значениям, и ни один изоморфизм систем их не сопрягает. _(conjugacy, relation-preservation, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Элементарное доказательство над рациональными, что один общий горизонт наблюдения не удостоверяет отсутствие выхода для всех параметров, рядом с повтором, который одним равенством решает все дальнейшие шаги.
+> _Caveat:_ Утверждение касается только проверки по радиусу; о разрешимости принадлежности множеству Мандельброта файл ничего не говорит. Параметр зависит от горизонта; для одного данного параметра границы на шаг выхода нет. По памяти: неограниченный рост времени выхода у параболической точки c = 1/4 — известный факт, вместе с его асимптотикой, которой здесь нет. Второй модуль с итерацией не связан.
+
+---
+
+## #2284 - `src/foundation/StageProcessTiming.v` - score 2 (methods)
+
+**Final block of records and order of events for the stage process**
+
+- **Topic.** Small checks on the accepted transition of StageProcess. After any earlier events a block of record submissions longer than the work left brings the pass to a named end, and one length serves every earlier history. Examples show that the order of the last two events matters and that a return keeps the ledger.
+- **Role.** Consequences of foundation.StageProcess (stage_run, stage_work_left, stage_run_ends_named, stage_records_on_ended) for histories split into earlier events and a final block; StageProcess itself is unchanged.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia; ToS: foundation.ReasoningConstitution; ToS: foundation.StageProcess
+- **E/R/R.** _Elements:_ События (сдача записи, возврат оператора); их конечные списки, разделённые на прежние события и последний блок; состояния PassState; для примеров — таблицы из одного и двух этапов, где каждая запись принимается. _Roles:_ stage_work_left — ограничить оставшиеся сдачи; named_end — назвать, что считается концом: закрытие на принятых основаниях каждого этапа либо остановка на названном этапе с причиной; оператор — вернуть работу извне таблицы; журнал — хранить каждую принятую запись. _Rules:_ Этап читает только прежние этапы (grounds_earlier) и возвращает только к прежним (returns_go_earlier); последний блок состоит из одних сдач и длиннее оставшейся работы; сдача после закрытия ничего не меняет; разрешённый возврат оператора открывает закрытый проход. _P4:_ Могло ли быть иначе — проверено примерами: возврат, затем запись — закрыт; запись, затем возврат — открыт, и так после любого числа прежних сдач; после возврата место и текущие записи как в начале, а журнал другой.
+- **Classical counterpart.** Termination by a ranking function applied from an arbitrary reachable state: once outside interference stops, a bounded number of further steps suffices. Close in form to convergence after the last disturbance.
+- **Tags.** stage-process, termination, event-order, ledger, P4, 0-axioms
+- **Notes.** Счёт по файлу: 8 Qed, 0 Defined, 0 Admitted, 0 аксиом. Имена стоят в модулях: StageTiming (16); в перечне они даны без имени модуля. Print Assumptions при приёмке: Closed under the global context для каждого объявления. Формулировки и доказательства — из контрольных проверок аудита ядра (GPT-6, Codex); шапка, комментарии и карточка — Claude Opus 5.6 (сдача C4-01, 23.12.2026); принят аудитом (Claude Fable 5.2) 23.12.2026.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `course` | Definition | Состояние прохода после списка событий от начала |
+| `named_end` | Definition | Названный конец: закрытие с принятой записью каждого этапа либо остановка с названным этапом |
+| `split_history` | Lemma | Ход по двум спискам подряд — ход по второму от состояния после первого |
+| `work_bounded` | Lemma | Оставшаяся работа в любом состоянии не больше начальной |
+| `last_block` | Theorem | После любых прежних событий достаточно длинный блок сдач приводит к названному концу |
+| `uniform_final_block` | Theorem | Одна длина блока годится для всех прежних историй |
+| `empty` | Definition | Таблица без оснований и без возвратов |
+| `accept_all` | Definition | Правило, принимающее каждую запись |
+| `here` | Definition | Ход прохода из одного этапа с бюджетом в один круг |
+| `offer` | Definition | Событие: сдача записи |
+| `back` | Definition | Событие: возврат оператора к начальному этапу |
+| `done` | Definition | Состояние после одной сдачи: проход закрыт |
+| `accepted_forever` | Lemma | Сдачи после закрытия состояния не меняют |
+| `one_return_arbitrarily_late` | Theorem | Порядок двух последних событий решает статус после любого числа сдач |
+| `reopening_revisits_stage_but_keeps_ledger` | Theorem | Возврат восстанавливает место и текущие записи, журнал хранит принятое |
+| `the_same_record_can_close_or_stop` | Theorem | Одна и та же запись закрывает проход либо, сверх бюджета, останавливает его на этапе 1 |
+
+**Key lemmas (deep):**
+
+- **`last_block`** - При двух условиях на таблицу, после любых прежних событий, блок одних сдач длиннее оставшейся в этой точке работы приводит проход к названному концу. Граница из StageProcess применяется от достигнутого состояния. _(termination, ranking-function, 0-axioms)_
+- **`uniform_final_block`** - Одна длина блока — больше работы, оставшейся в начале, — годится для всех прежних историй, поскольку оставшаяся работа не превосходит начальной (work_bounded). Длина достаточна; наименьшей она не названа. _(termination, uniform-bound, 0-axioms)_
+- **`one_return_arbitrarily_late`** - После любого числа сдач порядок двух последних событий решает статус: возврат и запись — закрыт, запись и возврат — открыт. Поэтому завершение названо для последнего блока сдач. _(event-order, counterexample, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Условие завершения прохода с произвольной предысторией: достаточно непрерывного последнего блока сдач известной длины; примеры показывают, что порядок событий существен.
+> _Caveat:_ Следствия переходов и инварианта StageProcess; отдельной модели процесса файл не вводит. Возвраты оператора после блока не ограничены и могут открыть закрытый проход. Закрытие или остановка — решают правило и бюджеты; истинность содержания принятой записи в модель не входит.
 
