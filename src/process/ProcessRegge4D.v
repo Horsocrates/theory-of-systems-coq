@@ -57,8 +57,8 @@ Proof.
   simpl. vm_compute. reflexivity.
 Qed.
 
-(** No integer valence gives exactly zero deficit *)
-(** This means equilateral 4-simplices cannot tile R^4 flatly *)
+(** The deficit is positive at valence 4 and negative at valence 5 *)
+(** No integer valence gives zero deficit, no flat tiling: not proved here *)
 Lemma no_flat_equilateral_tiling :
   deficit_4d 4%nat > 0 /\ deficit_4d 5%nat < 0.
 Proof.

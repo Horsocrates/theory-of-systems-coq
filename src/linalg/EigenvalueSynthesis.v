@@ -47,7 +47,7 @@ Proof.
   exact (eigenvalue_of_diag eigenvals i Hi).
 Qed.
 
-(** Power method finds eigenvalue for diagonal matrices *)
+(** Rayleigh quotient of a basis vector is the diagonal entry; no iteration *)
 Theorem power_method_finds_eigenvalue : forall {n} (eigenvals : QVec n) j,
   (j < n)%nat ->
   norm_sq (basis_vec n j) > 0 ->
@@ -76,7 +76,7 @@ Qed.
 (*  PART II: Eigenvalue-process connections                                  *)
 (* ========================================================================= *)
 
-(** Process eigenstate implies exact eigenvalue for diagonal observables *)
+(** A diagonal entry is an eigenvalue; the premise on v is not used *)
 Theorem process_eigenvalue_connection : forall {n} (eigenvals : QVec n)
   (v : QVec n) i,
   (i < n)%nat ->

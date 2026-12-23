@@ -3,7 +3,7 @@
     Theory of Systems — Process Physics (Wave 5, Phase E5)
 
     Elements: physical_mass, lattice_spacing, continuum_process
-    Roles:    a → 0, σ → 0, m_phys = σ·K → finite
+    Roles:    a decreases, σ decreases, m_phys = σ·(K+1) is positive
     Rules:    continuum IS the process, not separate object
     Status:   complete
 
@@ -147,11 +147,11 @@ Qed.
 
 (** Continuum limit IS a process *)
 Theorem continuum_is_process :
-  (* Lattice spacing → 0 *)
+  (* Lattice spacing decreases at every step (the limit 0 is not stated) *)
   (forall K, lattice_spacing (S K) < lattice_spacing K) /\
-  (* Physical mass finite at each K *)
+  (* Physical mass positive at each K *)
   (forall sigma K, 0 < sigma -> 0 < physical_mass sigma K) /\
-  (* Ratio m/K = σ = constant *)
+  (* Ratio m/(K+1) = σ *)
   (forall sigma K, physical_mass sigma K / inject_Z (Z.of_nat (S K)) == sigma).
 Proof.
   split; [|split].

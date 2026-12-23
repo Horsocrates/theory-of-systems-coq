@@ -97,16 +97,16 @@ Qed.
 
 (** ★ P1 constraint: if topology doesn't change, total curvature is preserved *)
 Theorem p1_curvature_constraint : forall G,
-  (* If topology doesn't change between steps: *)
-  (* total_curvature(gp(n)) relates to total_curvature(gp(n+1)) *)
-  (* Local curvature can change, but total is conserved *)
+  (* Not proved here: if topology doesn't change between steps, *)
+  (* total_curvature(gp(n)) equals total_curvature(gp(n+1)): *)
+  (* local curvature can change, but total is conserved *)
   0 <= total_curvature G.
 Proof. intros. apply curvature_nonneg. Qed.
 
 (** Gauss-Bonnet analog: curvature tied to topology *)
 Theorem discrete_gauss_bonnet :
-  (* Σ deficit_angle(v) = 2π·χ(surface) *)
-  (* For flat lattice (torus, χ=0): total deficit = 0 *)
+  (* Σ deficit_angle(v) = 2π·χ(surface): not proved here; *)
+  (* the case of the flat torus (χ=0, total deficit = 0): not proved either *)
   forall n, total_curvature (empty_geom n) == 0.
 Proof. intros. apply empty_zero_curvature. Qed.
 

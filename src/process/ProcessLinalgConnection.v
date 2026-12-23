@@ -7,8 +7,8 @@ From ToS Require Import process.ProcessSU3Matrix.
 From ToS Require Import process.ProcessSpectralTheoryQ.
 Open Scope Q_scope.
 
-(** linalg/ provides GENERAL Q-vector space axioms *)
-(** process/ provides SPECIFIC Q-matrix operations (2x2, 3x3) *)
+(** linalg/ is not imported here; the facts below are taken from process/: *)
+(** ProcessSU3Matrix.v and ProcessSpectralTheoryQ.v (3x3 matrices over Q) *)
 
 Theorem trace_id_3_imported : mat_trace_3 mat_id_3 == 3.
 Proof. exact trace_id_3. Qed.
@@ -20,8 +20,8 @@ Theorem char_poly_identity :
   char_poly_3x3 1 0 0 0 1 0 0 0 1 1 == 0.
 Proof. exact identity_eigenvalue. Qed.
 
-(** Spectral theorem over Q: eigenvalues as roots of Q-polynomial *)
-(** For diagonal matrix: eigenvalues ARE the diagonal entries *)
+(** Roots of the characteristic polynomial over Q *)
+(** For a diagonal matrix each diagonal entry is a root; that there are no others is not stated *)
 Theorem diag_spectrum : forall a b c,
   char_poly_3x3 a 0 0 0 b 0 0 0 c a == 0 /\
   char_poly_3x3 a 0 0 0 b 0 0 0 c b == 0 /\

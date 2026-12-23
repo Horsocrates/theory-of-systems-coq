@@ -1,7 +1,7 @@
 (** * ProcessWilsonDirac.v -- Wilson-Dirac Fermion Operator on Small Lattice
     Theory of Systems - Phase 56: Fermion Determinant
 
-    Elements: hop_2, wilson_dirac_2, det_2, hop_4, wilson_dirac_4, det_wilson_4
+    Elements: hop_2, wilson_dirac_2, det_2, det_wilson_4 (a polynomial)
     Roles:    fermion operator D_W = (m+1)I - H with periodic boundary
     Rules:    det(D_W) exact Q polynomial, zero mode at m=0, doubler at m+2
     Status:   complete
@@ -94,8 +94,8 @@ Qed.
 (*  Part II: K=4 Wilson-Dirac (~12 lemmas)                           *)
 (* ================================================================== *)
 
-(** det(D_W) for K=4 as a polynomial in m *)
-(** det = m(m+2)(m^2+2m+2) *)
+(** Polynomial m(m+2)(m^2+2m+2), taken as det(D_W) for K=4 by definition: *)
+(** no 4x4 matrix is given here and no determinant is computed *)
 Definition det_wilson_4 (m : Q) : Q :=
   m * (m + 2) * (m * m + 2 * m + 2).
 
@@ -170,11 +170,11 @@ Lemma fermion_modes_K4 :
 Proof. exact det_w4_m0. Qed.
 
 Theorem phase_56a_complete :
-  (* Wilson-Dirac operator: explicit for K=2, K=4 *)
-  (* det(D_W): exact Q polynomial in m *)
-  (* K=2: det = m^2+2m = m(m+2) *)
-  (* K=4: det = m(m+2)(m^2+2m+2) *)
-  (* Zero mode at m=0 (chiral fermion) *)
-  (* det > 0 for m > 0 *)
+  (* The statement itself is only the identity m(m+2) = m^2+2m *)
+  (* Elsewhere in the file: *)
+  (* K=2: matrix wilson_dirac_2 with det = m^2+2m (det_wilson_2) *)
+  (* K=4: the polynomial det_wilson_4 by definition *)
+  (* Value 0 at m=0: det_wilson_2_massless, det_w4_m0 *)
+  (* Positive for m > 0: det_wilson_2_positive, det_w4_positive *)
   forall m : Q, m * (m + 2) == m * m + 2 * m.
 Proof. intros. ring. Qed.

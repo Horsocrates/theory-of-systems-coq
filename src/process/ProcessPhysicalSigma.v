@@ -3,7 +3,7 @@
 
     Elements: I_0, I_1 partial sums, physical sigma
     Roles:    direct Bessel ratio (no degeneracy factor)
-    Rules:    sigma_phys converges toward exact at higher M
+    Rules:    at order 1: M=0 to 1 (beta=1) and M=1 to 2 (beta=2) increase
     Status:   complete
 
     The character-based sigma uses transfer_eigenvalue = I_{2j} - I_{2j+2},
@@ -284,6 +284,6 @@ Theorem phase_50_5b_complete :
   (* beta=1 M=1: ratio=9/20, sigma~0.799, exact 0.807 -> 1% *)
   (* beta=2 M=2: ratio=19/27, sigma~0.352, exact 0.360 -> 2% *)
   (* Physical sigma < character sigma (no degeneracy factor) *)
-  (* sigma_phys converges with M toward exact values *)
+  (* sigma_phys converges with M toward exact values: not proved here *)
   0 < 9#20 /\ (9#20) < 1.
 Proof. split; vm_compute; reflexivity. Qed.

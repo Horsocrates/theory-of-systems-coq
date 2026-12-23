@@ -127,11 +127,11 @@ Proof. unfold bh_entropy. reflexivity. Qed.
 Lemma bh_entropy_5_pos : 0 < bh_entropy 5.
 Proof. unfold bh_entropy. lra. Qed.
 
-(** BH entropy ∝ M² — same scaling as microstate entropy *)
+(** bh_entropy at a natural number M is (88/7)·M² *)
 Theorem area_law_match :
-  (* Both S_BH and S_micro scale as M² *)
-  (* S_BH = (88/7)M², S_micro = M² · (nroles²) *)
-  (* Same area dependence *)
+  (* S_BH = (88/7)M², by definition of bh_entropy *)
+  (* S_micro = M² · (nroles²), by definition too (entropy_area_law) *)
+  (* Same area dependence; the statement is about S_BH only *)
   (forall M, bh_entropy (inject_Z (Z.of_nat M)) ==
     (88#7) * inject_Z (Z.of_nat M) * inject_Z (Z.of_nat M)).
 Proof. intros. unfold bh_entropy. reflexivity. Qed.

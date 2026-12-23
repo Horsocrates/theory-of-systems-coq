@@ -86,7 +86,7 @@ Qed.
     4    3    86/97=0.887        0.8896         0.3%  ★ best
 *)
 
-(** Monotonicity at best approximation order *)
+(** Two comparisons of single values; the order M differs: 1, 2 and 3 *)
 Lemma plaq_mono_1_2 : plaquette 1 1 < plaquette 2 2.
 Proof. rewrite plaquette_b1_M1, plaquette_b2_M2. unfold Qlt; simpl; lia. Qed.
 

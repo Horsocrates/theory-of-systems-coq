@@ -1,7 +1,7 @@
 (** * ProcessHomomorphism.v — Maps Between Process Groups
     Elements: level-wise group maps, kernel/image elements
     Roles:    process homomorphism, kernel process, image process
-    Rules:    compatibility, level preservation, Cayley embedding
+    Rules:    compatibility, level preservation, level-count bounds
     Status:   complete
     STATUS: ~20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -10,8 +10,8 @@
 (* ========================================================================= *)
 (*        PROCESS HOMOMORPHISM — Maps Between Process Groups                   *)
 (*                                                                           *)
-(*  A homomorphism f : G → H between process groups is a process of         *)
-(*  finite maps {f_n : G_n → H_n}.                                         *)
+(*  Here: maps f : Z → Z with a bound on the level of the value.            *)
+(*  Preservation of addition is a separate condition, is_additive.         *)
 (*  Kernel and image are processes: finite at each level.                   *)
 (*                                                                           *)
 (*  STATUS: ~20 Qed, 0 Admitted                                             *)
@@ -149,9 +149,9 @@ Qed.
 (*  Part III: Cayley's Theorem (Process)  (~3 lemmas)                 *)
 (* ================================================================== *)
 
-(** Cayley: every group embeds into a permutation group *)
-(** At level n: Z_level n has 2n+1 elements, embeds into S_{2n+1} *)
-(** Under P4: this is FINITE at each level → trivial *)
+(** Not proved here: Cayley (every group embeds into a permutation group) *)
+(** and the count of Z_level n; the number 2n+1 is given by a definition *)
+(** Proved below: inequalities between numbers of the form 2n+1 *)
 
 (** Number of elements at level n *)
 Definition Z_level_count (n : nat) : nat := 2 * n + 1.
@@ -161,10 +161,10 @@ Lemma Z_level_count_increasing : forall n,
   (Z_level_count n <= Z_level_count (S n))%nat.
 Proof. intros n. unfold Z_level_count. lia. Qed.
 
-(** Cayley: embedding size bounded by level count *)
-(** At level n: the left-regular representation maps *)
-(** Z_level n → permutations of Z_level (2*n) *)
-(** (addition grows level, so target is Z_level (2n)) *)
+(** The number 2n+1 at level n is at most the number at level 2n *)
+(** Motivation: a sum of two numbers of level n *)
+(** has level 2n; a map into permutations *)
+(** is not constructed here *)
 Lemma cayley_level_bound : forall n,
   (Z_level_count n <= Z_level_count (2 * n))%nat.
 Proof. intros n. unfold Z_level_count. lia. Qed.

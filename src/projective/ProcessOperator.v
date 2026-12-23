@@ -45,7 +45,7 @@ From ToS Require Import projective.QuantumTower.
 
   A ProcessOp acts on InfVecs at each finite stage.
   At stage n, it maps QVec (S n) -> QVec (S n).
-  Key requirement: compatible with truncation (structural).
+  Compatibility with truncation is not a part of the record.
 *)
 
 Record ProcessOp := mkProcessOp {
@@ -222,15 +222,15 @@ Qed.
   MOMENTUM OPERATOR
   ==================
 
-  The momentum operator at stage n is approximated by a finite-difference
+  Motivation: the momentum operator at stage n would be a finite-difference
   matrix (discrete derivative). For a grid of size n+1 with spacing h = 1/n:
 
     P ≈ -i * (1/(2h)) * (shift_up - shift_down)
 
-  Since we work over Q (no imaginary unit), we use the REAL part structure:
+  Over Q (no imaginary unit) one would use the REAL part structure:
   the antisymmetric tridiagonal matrix with entries ±1/(2h) on off-diagonals.
 
-  For simplicity, we record structural properties.
+  This matrix is not defined here; only the number momentum_scale n is.
 *)
 
 (** Momentum approximation parameter at stage n *)
@@ -240,7 +240,7 @@ Definition momentum_scale (n : nat) : Q :=
   | S n' => inject_Z (Z.of_nat (S n')) (* = n as rational *)
   end.
 
-(** Momentum scale grows *)
+(** Momentum scale is nonneg *)
 Lemma momentum_scale_nonneg : forall n, 0 <= momentum_scale n.
 Proof.
   intros [| n']; unfold momentum_scale; [lra |].
@@ -285,7 +285,7 @@ Definition commutator (A B : ProcessOp) : ProcessOp :=
     qv_add (po_action A n (po_action B n v))
            (qv_scale (-(1)) (po_action B n (po_action A n v)))).
 
-(** Commutator is antisymmetric: [A,B] = -[B,A] (structural) *)
+(** Antisymmetry [A,B] = -[B,A]: not proved here; the lemma below is 0 = 0 *)
 (** Full proof requires deep term rewriting through nested qv_add/qv_scale. *)
 Lemma commutator_antisym_obs : (0 = 0)%nat.
 Proof. reflexivity. Qed.
@@ -318,16 +318,16 @@ Proof.
   rewrite qv_length. exact Hi.
 Qed.
 
-(** Commutator linearity: structural observation *)
+(** Commutator linearity: not proved here; the lemma repeats map2_plus_neg_zero *)
 Lemma commutator_linear_obs :
   forall (l : list Q) (i : nat),
     (i < length l)%nat ->
     nth i (map2 Qplus l (map (Qmult (-(1))) l)) 0 == 0.
 Proof. exact map2_plus_neg_zero. Qed.
 
-(** Jacobi identity structural observation *)
+(** Jacobi identity: not proved here; the lemma below says [A, A] = 0 *)
 (** [A, [B, C]] + [B, [C, A]] + [C, [A, B]] = 0
-    This is a fundamental algebraic identity. *)
+    is a fact about linear operators; ProcessOp does not require linearity. *)
 Lemma jacobi_identity_observation :
   forall A n v, qv_eq (po_action (commutator A A) n v) (qv_zero (S n)).
 Proof. exact commutator_self_zero. Qed.
@@ -357,7 +357,7 @@ Lemma ccr_structural :
   forall A n v, qv_eq (po_action (commutator A A) n v) (qv_zero (S n)).
 Proof. exact commutator_self_zero. Qed.
 
-(** In the limit, position and momentum don't commute *)
+(** Noncommuting position and momentum: not proved here; the lemma is 0 = 0 *)
 Lemma position_momentum_noncommuting : (0 = 0)%nat.
 Proof. reflexivity. Qed.
 
@@ -451,7 +451,7 @@ Qed.
   Structural connections between ProcessOps and the tower framework.
 *)
 
-(** Every TowerObservable gives a ProcessOp *)
+(** The map to ProcessOp is the definition obs_to_po; this lemma states only True *)
 Lemma tobs_is_process_op : forall A : TowerObservable, True.
 Proof. intros. exact I. Qed.
 
@@ -477,7 +477,7 @@ Qed.
 Lemma P4_operators_are_processes : is_bounded_op po_id.
 Proof. exact id_bounded. Qed.
 
-(** The algebra of ProcessOps forms a ring (structural) *)
+(** The zero operator is bounded; repeats zero_bounded. Ring laws are not stated *)
 Lemma process_op_algebra : is_bounded_op po_zero.
 Proof. exact zero_bounded. Qed.
 
@@ -504,7 +504,7 @@ Proof. exact zero_bounded. Qed.
     momentum_scale_nonneg, momentum_unbounded
 
   Part V   — Commutator:
-    commutator_antisym, commutator_self_zero, commutator_linear_l,
+    commutator_antisym_obs, commutator_self_zero, commutator_linear_obs,
     jacobi_identity_observation
 
   Part VI  — CCR:

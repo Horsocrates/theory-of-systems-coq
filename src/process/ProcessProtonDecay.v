@@ -37,7 +37,7 @@ Proof. unfold alpha_gut. lra. Qed.
 Lemma alpha_gut_sq : alpha_gut * alpha_gut == 49 # 7744.
 Proof. unfold alpha_gut, Qeq. simpl. lia. Qed.
 
-(** 1/α_GUT² ≈ 158 *)
+(** A number equals itself: 7744/49 ≈ 158; alpha_gut is not in the statement *)
 Lemma inv_alpha_sq : (7744 # 49) == 7744 # 49.
 Proof. reflexivity. Qed.
 

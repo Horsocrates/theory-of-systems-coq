@@ -71,7 +71,7 @@ Proof. rewrite plaquette_b1_M2, plaquette_b3_M2. unfold Qlt; simpl; lia. Qed.
 (** C(3) with delta=1: *)
 (** u(2) = 38/27, u(3) = 1467/578, u(4) = 344/97 *)
 
-(** Physical interpretation: *)
+(** Not proved here (only the number at beta=2 is computed): *)
 (** C(beta) > 0 at all beta → energy fluctuations positive *)
 (** C(beta) smooth → no phase transition in 1+1D *)
 (** C(beta) increases with beta → more fluctuations at weak coupling *)

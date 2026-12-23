@@ -83,7 +83,7 @@ Proof. exact sin2_decreases. Qed.
 (*  Part II: Ratios and Convergence (~8 Qed)                          *)
 (* ================================================================== *)
 
-(** σ convergence: M=0 → M=1 improves *)
+(** I₁/I₀ at M=1 is below I₁/I₀ at M=0 (closeness to the limit value is not stated) *)
 Lemma sigma_improves :
   I1_partial 1 0 / I0_partial 1 0 > I1_partial 1 1 / I0_partial 1 1.
 Proof.

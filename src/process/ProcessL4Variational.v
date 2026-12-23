@@ -52,7 +52,7 @@ Definition geom_to_regge (G : QGeometry) : option ReggeLattice :=
   | nil => None
   end.
 
-(** The Regge action as action functional (0 for empty geometry) *)
+(** Regge action of the lattice geom_to_regge G (valence 6 at every vertex) *)
 Definition regge_functional (G : QGeometry) : Q :=
   match geom_to_regge G with
   | Some R => regge_action R
@@ -158,7 +158,7 @@ Theorem L4_gives_variational_principle :
   action_derivative (fun _ => c) edges idx eps == 0.
 Proof. intros. apply constant_action_zero_deriv. exact H. Qed.
 
-(** Minimum implies approximate stationarity *)
+(** Unfolding of is_action_minimum: no neighbor has a smaller action *)
 Lemma minimum_implies_stationarity : forall Sf G neighbors,
   is_action_minimum Sf G neighbors ->
   (* At a minimum, the action does not decrease in any direction *)

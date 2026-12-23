@@ -1,7 +1,7 @@
 (** * ProcessPMGMarkov.v — Markov Chain Spectral Gap as PMG
-    Elements: transition probabilities, eigenvalues at level n
-    Roles:    stationary (eigenvalue 1) vs transient (eigenvalue < 1)
-    Rules:    row-stochastic constraint, mixing rate = gap
+    Elements: a rational sequence lambda2, the gap 1 - lambda2(n), mixing bounds
+    Roles:    lambda2(n) as second eigenvalue at level n (reading), gap as PMG
+    Rules:    lower bound + geometric rate + decrease of the gap -> PMG
     Status:   complete
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -12,7 +12,7 @@
 (*                                                                           *)
 (*  A Markov chain on n states has transition matrix P (n×n, rows sum to 1).*)
 (*  Eigenvalues: 1 = λ₁ ≥ λ₂ ≥ ... ≥ λ_n ≥ -1.                          *)
-(*  Spectral gap: γ = 1 − λ₂ > 0 iff chain is ergodic.                    *)
+(*  Spectral gap: γ = 1 − λ₂; in this file λ₂ is any rational sequence.   *)
 (*  Under P4: infinite state space = process of n×n truncations.           *)
 (*                                                                           *)
 (*  STATUS: 15 Qed, 0 Admitted                                             *)
@@ -233,7 +233,7 @@ Proof.
   lra.
 Qed.
 
-(** Markov gap = mixing rate: same process, same PMG *)
+(** The definition of markov_gap unfolded: gap(n) = 1 − λ₂(n) *)
 Theorem markov_gap_is_mixing_rate : forall lambda2,
   markov_gap lambda2 = fun n => 1 - lambda2 n.
 Proof. intros lambda2. reflexivity. Qed.

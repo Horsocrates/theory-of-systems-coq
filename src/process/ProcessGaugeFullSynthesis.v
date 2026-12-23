@@ -79,7 +79,7 @@ Definition g6_summary :=
 (* 10 modules: SU2Characters, SU2Group, SU2Lattice, SU2TransferMatrix, *)
 (*             SU2Synthesis, ConfinementCorrection, InstantonEnhanced, *)
 (*             TopologicalObstruction, PhaseB_Synthesis, GaugeSynthesis *)
-(* Key: quaternion algebra, characters, corrections, limitations *)
+(* Statement below: su2_mass_gap beta > 0 for 0 < beta < 8 *)
 
 Definition g7_summary :=
   ProcessSU2DetailConnection.su2_detail_complete.

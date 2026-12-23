@@ -225,12 +225,12 @@ Proof. vm_compute. reflexivity. Qed.
   (1) [smallest_fixed_point]: L5/μ directly extracts the smallest x with
       f x = x. No iteration needed — μ does the search.
 
-  (2) [iter_fix]: starting from 0, iterating f stabilizes within M+1 steps
-      because the sequence is bounded and non-decreasing. This is the
-      Kleene fixed-point theorem in the discrete setting.
+  (2) [iter_fix]: iterates of f from 0 are non-decreasing and bounded by M
+      (iter_fix_grows, iter_fix_bound). That they stop within M+1 steps is
+      used inside the proof of (3); it is not stated as a separate lemma.
 
-  (3) [knaster_tarski_above_id]: the two methods agree — μ finds the
-      smallest fixed point, and iteration also reaches it.
+  (3) [knaster_tarski_above_id]: a fixed point exists; the proof takes an
+      iterate from 0. That it is the smallest one is not stated there.
 
   WHY ABOVE-IDENTITY IS NOT ESSENTIAL:
 

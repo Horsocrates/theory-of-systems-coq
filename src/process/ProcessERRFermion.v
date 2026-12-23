@@ -203,7 +203,7 @@ Qed.
 Lemma exchange_sign_squared :
   (* For bosonic: (+1)^2 = 1 *)
   (* For fermionic: (-1)^2 = 1 *)
-  (* Only +1 and -1 satisfy sigma^2 = 1 over Q *)
+  (* Only +1 and -1 satisfy sigma^2 = 1 over Q: not proved here *)
   (1 * 1 == 1) /\ ((-1) * (-1) == 1).
 Proof. split; ring. Qed.
 
@@ -211,7 +211,7 @@ Proof. split; ring. Qed.
 Theorem discrete_spin_statistics :
   (* Symmetric Rule <-> bosonic (exchange = +1) *)
   (* Antisymmetric Rule <-> fermionic (exchange = -1) *)
-  (* No other option over Q: only +/-1 satisfies sigma^2 = 1 *)
+  (* No other option over Q (only +/-1 satisfies sigma^2 = 1): not proved here *)
   forall sys i j, err_rule sys i j == rule_symmetric sys i j + rule_antisymmetric sys i j.
 Proof. intros. apply rule_decomposition. Qed.
 

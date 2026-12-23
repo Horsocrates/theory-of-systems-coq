@@ -47,7 +47,7 @@ Open Scope Q_scope.
     The zero MOVES: ρ' ≈ ρ − (K+1)^{-ρ}/ζ'_K(ρ)
     Perturbation magnitude ≈ (K+1)^{-Re(ρ)} / |ζ'_K(ρ)| *)
 
-(** Perturbation size: for Re(ρ) ≈ β, step K adds term of size K^{-β} *)
+(** The number 1/((K+1)·(1 + log_approx K)); the argument beta is not used *)
 Definition perturbation_size (K : nat) (beta : Q) : Q :=
   1 / (inject_Z (Z.of_nat (K + 1)) * (1 + log_approx K)).
 
@@ -164,7 +164,7 @@ Proof.
   intros sigma. unfold reflect_sigma, critical_line. lra.
 Qed.
 
-(** Average of a zero and its reflection is exactly 1/2 *)
+(** The average of σ and 1-σ is exactly 1/2 *)
 Lemma average_is_half : forall sigma,
   (sigma + reflect_sigma sigma) / 2 == critical_line.
 Proof.

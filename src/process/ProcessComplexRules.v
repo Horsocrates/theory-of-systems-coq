@@ -101,7 +101,7 @@ Proof.
   unfold weak_chiral_err. simpl. lra.
 Qed.
 
-(** Parity violation is a structural property of Role assignment *)
+(** Parity violation of the chosen tables weak_chiral_err *)
 Theorem parity_violation_from_roles :
   (* Different Role assignments for left and right fermions *)
   (* -> different Rule values -> parity violation *)
@@ -181,9 +181,9 @@ Theorem cp_violation_possible :
 Proof. apply weak_is_cp_violating. Qed.
 
 Theorem complex_rules_complete :
-  (* Chiral E/R/R: separate left and right Rules *)
-  (* Parity violation = L != R (structural from Role assignment) *)
-  (* CP transform swaps L <-> R *)
-  (* CP violation = L(i,j) != R(j,i) *)
+  (* The statement itself is only q - q = 0; elsewhere in the file: *)
+  (* weak_is_parity_violating: L != R for the tables weak_chiral_err *)
+  (* cp_transform_involutive: the exchange L <-> R done twice changes nothing *)
+  (* weak_is_cp_violating: L(i,j) != R(j,i) for the same tables *)
   forall q : Q, q - q == 0.
 Proof. intros. ring. Qed.

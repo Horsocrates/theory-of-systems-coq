@@ -147,10 +147,10 @@ Proof.
   ring.
 Qed.
 
-(** General trace gauge invariance *)
+(** The same invariance once more, for the matrix conc_G *)
 Theorem trace_gauge_invariant_general :
-  (* For any invertible G with G Ginv = Ginv G = Id: *)
-  (* Tr(G R Ginv) = Tr(Ginv G R) by cyclicity *)
+  (* For any invertible G with G Ginv = Ginv G = Id: not proved here. *)
+  (* Sketch: Tr(G R Ginv) = Tr(Ginv G R) by cyclicity *)
   (*              = Tr(Id R) = Tr(R) *)
   forall R : QMatrix 2,
   mat_trace_2 (gauge_conjugate_2 conc_G R conc_Ginv) == mat_trace_2 R.

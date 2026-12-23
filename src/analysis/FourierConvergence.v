@@ -1,4 +1,4 @@
-(** * FourierConvergence.v — Parseval's Theorem and L² Convergence
+(** * FourierConvergence.v — Parseval's Identity for Five Signals of Length 4
 
     Theory of Systems — Step 4: Fourier Series
 
@@ -166,7 +166,7 @@ Lemma time_energy_nonneg_impulse : 0 <= time_energy_4 f_impulse.
 Proof. vm_compute. discriminate. Qed.
 
 (* ========================================================================= *)
-(* L² convergence: reconstruction error                                      *)
+(* Exact reconstruction of three signals of length 4                         *)
 (* ========================================================================= *)
 
 (* Reconstruct from DFT coefficients *)

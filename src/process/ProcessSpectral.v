@@ -1,7 +1,7 @@
 (** * ProcessSpectral.v — Spectral Theory as Eigenvalue Processes
     Elements: eigenvalue processes (nat → Q), spectral gap process
     Roles:    diagonal eigenvalues, ordered eigenvalues, spectral gap
-    Rules:    eigenvalue stability, gap = PMG, spectral decomposition
+    Rules:    eigenvalue stability, spectral gap, projections on one coordinate
     Status:   complete
     STATUS: 19 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -156,8 +156,8 @@ Definition operator_has_mass_gap (A : OperatorProcess) : Type :=
 (*  Part III: Spectral Decomposition (Process Version)                   *)
 (* ================================================================== *)
 
-(** Spectral decomposition at level n: A_n = Σ λ_k P_k *)
-(** For diagonal operator: trivially A_n = diag(λ_1,...,λ_n) *)
+(** Background: A_n = Σ λ_k P_k at level n; the sum is not stated in the file *)
+(** For diagonal operator: A_n = diag(λ_1,...,λ_n), P_k = one coordinate *)
 
 (** Projection process for k-th eigenvector of diagonal *)
 Definition diag_projection (k : nat) : OperatorProcess :=

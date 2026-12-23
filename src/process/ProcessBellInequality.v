@@ -169,9 +169,9 @@ Proof.
   try (rewrite Qabs_neg; lra).
 Qed.
 
-(** ★ Entanglement enables CHSH violation *)
-(** Separable: always |S| <= 2 *)
-(** Entangled: can achieve |S| > 2 (up to 2*sqrt(2)) *)
+(** |S| > 2 for an entangled state: not proved here; the value computed here is 0. *)
+(** |S| <= 2 for separable states is not stated either, only for numbers +1/-1. *)
+(** What the theorem below states is entanglement itself: no factorization. *)
 (** This is NOT mysterious under P1: *)
 (** the whole (AB) has correlations that parts (A, B) don't *)
 (** = exactly what P1 says *)

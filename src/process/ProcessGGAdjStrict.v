@@ -177,7 +177,7 @@ Lemma F_loses_metric : forall G,
     gc_nth_link (F_obj G) k == 1.
 Proof. intros. apply F_trivial_links. exact H. Qed.
 
-(** G loses fields: after G∘F round trip, all field info is lost *)
+(** For the empty gauge the field information after the round trip is 0 *)
 Lemma G_loses_fields_empty : field_information (F_obj (G_obj empty_gauge)) == 0.
 Proof. unfold field_information. simpl. reflexivity. Qed.
 
@@ -201,7 +201,7 @@ Theorem strict_adjunction_fails :
   (exists gc k, (k < length (gc_edges gc))%nat /\ ~ gc_nth_link gc k == 1) /\
   (* 3. F always loses metric info *)
   (forall G k, (k < length (geom_edges G))%nat -> gc_nth_link (F_obj G) k == 1) /\
-  (* 4. Round trip loses field info for empty gauge *)
+  (* 4. For the empty gauge the field info after the round trip is 0 *)
   (field_information (F_obj (G_obj empty_gauge)) == 0).
 Proof.
   split; [| split; [| split]].

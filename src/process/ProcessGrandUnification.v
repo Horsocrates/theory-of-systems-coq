@@ -230,7 +230,7 @@ Proof.
   - exact quantization_nonneg.
 Qed.
 
-(** What remains open *)
+(** The ground state once more: zero emergence on empty data *)
 Theorem open_problems :
   forall n, physical_emergence (empty_geom n) empty_gauge == 0.
 Proof. exact emergence_ground_state. Qed.

@@ -278,12 +278,12 @@ Proof.
   intro G. apply defect_unit_GF.
 Qed.
 
-(** The INTRINSIC defect is what matters: non-zero for original geometry *)
+(** The INTRINSIC defect is what matters: non-zero for one edge of length 1 *)
 Lemma intrinsic_vs_adjunction :
   (* adj_defect_unit measures distance of edges from 1/2 *)
   (* intrinsic_defect measures distance G vs round_trip(G) *)
   (* For round_trip(G): adj_defect = 0 (edges already 1/2) *)
-  (* For original G: intrinsic_defect > 0 (original != round trip) *)
+  (* For one edge of length 1: intrinsic_defect > 0 (original != round trip) *)
   (* The INTRINSIC defect captures the P2 complementarity *)
   (adj_defect_unit (G_obj (F_obj (single_edge_geom 1 q_one_pos))) == 0) /\
   (0 < intrinsic_defect (single_edge_geom 1 q_one_pos)).

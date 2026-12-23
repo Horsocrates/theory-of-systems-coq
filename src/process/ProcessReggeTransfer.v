@@ -217,7 +217,7 @@ Qed.
    Gravity gap = κ(L/K)² = κL²/K² (DECREASES with K!) *)
 
 Lemma gauge_gap_K_independent :
-  (* spectral_gap 1 beta 0 is independent of K *)
+  (* Stated: the gravity gap is nonneg (spectral_gap 1 beta 0 and K do not occur) *)
   forall kappa ell, 0 <= gravity_gap kappa ell.
 Proof. intros. apply gravity_gap_nonneg. Qed.
 
@@ -229,10 +229,10 @@ Lemma gravity_gap_decreases_with_K :
   gravity_gap kappa ell1 <= gravity_gap kappa ell2.
 Proof. intros. apply gravity_gap_increases_with_ell; auto. Qed.
 
-(** ★ The crossing: gauge gap is roughly constant, gravity gap ∝ 1/K².
-    At small K: gravity gap > gauge gap (gravity dominates).
-    At large K: gravity gap < gauge gap (gauge dominates).
-    Crossing at K* where κL²/K*² ≈ 289/384. *)
+(** ★ Stated: the gravity gap is nonneg. The crossing itself is a picture:
+    gravity gap ∝ 1/K² (larger at small K, smaller at large K),
+    gauge gap roughly constant,
+    crossing at K* where κL²/K*² ≈ 289/384. *)
 Theorem crossing_preview :
   forall kappa ell, 0 <= gravity_gap kappa ell.
 Proof. exact gravity_gap_nonneg. Qed.

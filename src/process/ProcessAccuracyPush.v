@@ -4,7 +4,7 @@
 
     Elements: I0/I1 at beta=2 M=3, ratios, error comparison
     Roles:    Push plaquette accuracy by increasing truncation order M
-    Rules:    Higher M gives smaller error, convergence of Bessel ratios
+    Rules:    from M=2 to M=3 the ratio changes by less than 1/100; no error bound is stated
     Status:   complete
 
     STATUS: 9 Qed, 0 Admitted

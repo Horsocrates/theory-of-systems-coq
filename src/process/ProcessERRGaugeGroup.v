@@ -32,7 +32,7 @@ From ToS Require Import process.ProcessERRGauge.
 (*  Part I: Group from Roles  (~8 lemmas)                             *)
 (* ================================================================== *)
 
-(** Group order = ∏ (n_r !) *)
+(** symmetry_group_order: the product ∏ (n_r !), by definition (permutations are not counted) *)
 Definition symmetry_group_order (Sys : ERRSystem) : nat :=
   fold_left (fun acc r => acc * fact (role_count Sys r))%nat
     (seq 0 (err_nroles Sys)) 1%nat.

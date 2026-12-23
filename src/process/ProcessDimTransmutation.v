@@ -102,8 +102,8 @@ Lemma crude_monotone_49_88 :
   exp_neg_crude (99#49) < exp_neg_crude (88#49).
 Proof. unfold exp_neg_crude. unfold Qlt. simpl. lia. Qed.
 
-(** Crude approximation is an upper bound for exp(−x)
-    (since exp(−x) ≤ 1/(1+x) for x ≥ 0) *)
+(** The crude approximation is at most 1 for x ≥ 0
+    (exp(−x) ≤ 1/(1+x) is the motive; no exponential occurs in the statement) *)
 Lemma crude_is_upper_bound : forall x,
   0 <= x -> exp_neg_crude x <= 1.
 Proof.

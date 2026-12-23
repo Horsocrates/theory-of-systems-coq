@@ -74,7 +74,7 @@ Definition hvp_leading (P : Q) : Q :=
 (** hvp_leading(9/20) ~ alpha^2 * (9/20) / (11/20)^2 *)
 (** = (1/18769) * (9*400/2420) *)
 
-(** hvp_leading is positive when 0 < P < 1 *)
+(** The three factors of hvp_leading at P = 9/20 are positive *)
 Lemma hvp_leading_components :
   0 < alpha_em * alpha_em /\
   0 < (9 # 20) /\
@@ -86,12 +86,12 @@ Proof.
   - lra.
 Qed.
 
-(** Sum converges because P^t decays geometrically *)
-(** P = 9/20 < 1 → P^t → 0 as t → infinity *)
+(** Not proved here: the sum converges because P^t decays geometrically *)
+(** (P = 9/20 < 1, so P^t → 0 as t → infinity) *)
 
 (** ★ HONEST ASSESSMENT: *)
 (** 1. HVP IS computable on our lattice as a Q process *)
-(** 2. The sum converges (plaquette < 1) *)
+(** 2. Convergence of the sum (plaquette < 1) is not proved here *)
 (** 3. Leading term proportional to alpha^2 * P — well-defined Q *)
 (** 4. QUANTITATIVE comparison needs scale matching *)
 (** 5. Our 1+1D SU(2) is NOT real QCD (3+1D SU(3)) *)

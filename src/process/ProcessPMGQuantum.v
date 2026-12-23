@@ -192,7 +192,7 @@ Theorem quantum_spectral_unified : forall g e,
   quantum_gap g e = fun n => e n - g n.
 Proof. intros g e. reflexivity. Qed.
 
-(** If one process has PMG and another dominates it, the second has PMG too *)
+(** A lower bound of R1 passes to R2; R2 also needs a Cauchy rate and decrease *)
 Lemma pmg_domination : forall R1 R2 delta r C,
   (forall n, R1 n <= R2 n) ->
   0 < delta -> (forall n, delta <= R1 n) ->

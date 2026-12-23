@@ -1,5 +1,5 @@
 (** * FourierProcess.v — DFT as a process: P4-compatible Fourier theory
-    Elements: DFTProcess, dft_at_stage, fourier_is_process
+    Elements: dft_coeff, dft_process, inner_stage, time_energy_N
     Roles:    DFT_N at stage N is finite; {DFT_N} is a process
     Rules:    P4: no completed "infinite Fourier transform" — only the process
     STATUS:   11 Qed, 0 Admitted, 0 new axioms
@@ -61,8 +61,8 @@ Definition dft_coeff (N : nat) (f : nat -> Q) (phi : nat -> Q)
 (*  DFT AS REALPROCESS                                               *)
 (* ================================================================ *)
 
-(** For a FIXED signal f and frequency k, the DFT coefficient
-    at stage N is a function of N → Q, i.e., a RealProcess. *)
+(** For a FIXED signal f and vectors phi_at N the coefficient at stage N is a
+    RealProcess. The argument k is not used: phi_at fixes the frequency. *)
 Definition dft_process (f : nat -> Q) (k : nat)
   (phi_at : nat -> nat -> Q)  (* basis vector at stage N *)
   (norm_at : nat -> Q)        (* norm² at stage N *)
@@ -113,7 +113,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  ENERGY CONSERVATION (PARSEVAL STRUCTURE)                         *)
+(*  TIME-DOMAIN ENERGY (a finite sum of squares)                     *)
 (* ================================================================ *)
 
 (** Time-domain energy at stage N *)

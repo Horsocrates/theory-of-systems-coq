@@ -126,12 +126,12 @@ Theorem unified_mass_spectrum :
   forall sys, (0 < err_nsites sys)%nat -> 0 < fermion_gap sys.
 Proof. intros. apply fermion_gap_pos. exact H. Qed.
 
-(** Fermion gap decreases with lattice size *)
+(** Fermion gap equals the level k = 1 *)
 Theorem fermion_gap_scales :
-  (* gap ~ 1/n for lattice of n sites *)
-  (* In continuum limit (n -> infinity): gap -> 0 *)
-  (* = massless fermion unless protected by symmetry *)
-  (* Concrete: fermion gap equals first eigenvalue *)
+  (* By definition the level k = 1 of a lattice with n sites is 1/n. *)
+  (* Not proved here: in the continuum limit the gap tends to 0 *)
+  (* (a role-limit) = massless fermion unless protected by symmetry. *)
+  (* Proved: fermion gap equals the level k = 1 *)
   forall sys, (0 < err_nsites sys)%nat ->
   fermion_gap sys == fermion_eigenvalue (err_nsites sys) 1.
 Proof. intros. apply fermion_gap_eq. exact H. Qed.

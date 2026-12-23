@@ -112,9 +112,9 @@ Proof.
   assert (H3 := gap_formula_3). split; lra.
 Qed.
 
-(** Each spatial dimension adds confinement *)
-(** sigma(d) ~ d * ln(4) for large d *)
-(** At order 1: sigma(d) = 1 - 1/4^d *)
+(** Growth of sigma for every d: not proved here; only d = 0..3 are compared. *)
+(** Not proved either: sigma(d) ~ d * ln(4) for large d, *)
+(** and sigma(d) = 1 - 1/4^d at order 1 for arbitrary d. *)
 
 Theorem sigma_3d_concrete :
   (* 3D gap = 15/16 *)

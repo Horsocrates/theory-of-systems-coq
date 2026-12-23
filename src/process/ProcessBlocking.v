@@ -67,7 +67,7 @@ Proof.
   intros. unfold blocked_eigenvalue. ring.
 Qed.
 
-(** If both eigenvalues in [0,1], blocked gap ≥ original gap × t₀ *)
+(** The same factorization, stated under the premises 0 ≤ t₁ ≤ t₀ *)
 Lemma blocked_gap_amplified : forall beta M,
   0 <= transfer_eigenvalue 1 beta M ->
   transfer_eigenvalue 1 beta M <= transfer_eigenvalue 0 beta M ->
@@ -124,8 +124,8 @@ Proof.
   - simpl. apply Qmult_le_0_compat; exact IH.
 Qed.
 
-(** If |t| < 1, iterated squaring converges to 0 *)
-(** t^{2^n} → 0 when |t| < 1 *)
+(** If the value lies in [0,1], one more squaring does not increase it *)
+(** Convergence t^{2^n} → 0 for |t| < 1 is not stated *)
 Lemma n_blocked_decreasing : forall j beta M n,
   0 <= n_blocked_eigenvalue j beta M n ->
   n_blocked_eigenvalue j beta M n <= 1 ->
@@ -207,6 +207,6 @@ Theorem blocking_is_P4_process :
   (* The blocking procedure IS a process *)
   (* Each step: coarsen by factor 2 *)
   (* Resolution K → K/2 → K/4 → ... *)
-  (* The process terminates when K = 1 (single site) *)
+  (* Stated: the blocked gap is nonnegative; the site count K is not modelled *)
   forall beta, 0 <= blocked_gap beta 0%nat.
 Proof. intros. apply blocked_gap_nonneg. Qed.

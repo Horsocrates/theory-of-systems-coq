@@ -88,7 +88,7 @@ Lemma self_energy_linear : forall v,
   graviton_self_energy v == 2 * area_coefficient * deficit_4d v.
 Proof. intros. unfold graviton_self_energy. ring. Qed.
 
-(** Self-energy zero iff deficit zero *)
+(** Self-energy is zero when the deficit is zero (one direction) *)
 Lemma self_energy_zero_iff_flat : forall v,
   deficit_4d v == 0 -> graviton_self_energy v == 0.
 Proof.
@@ -133,7 +133,7 @@ Proof.
   assert (H := self_energy_positive_val4). lra.
 Qed.
 
-(** Graviton mass process: mass as function of valence offset *)
+(** Graviton mass process at valence K+4: positive at K=0; at K=1 deficit_4d is negative *)
 Definition graviton_mass_sq_process (kappa : Q) : RealProcess :=
   fun K => graviton_mass_sq (K + 4)%nat kappa.
 

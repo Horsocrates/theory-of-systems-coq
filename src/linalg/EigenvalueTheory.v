@@ -2,8 +2,8 @@
 (*        EIGENVALUE THEORY — Exact algebraic eigenvalues over Q            *)
 (*                                                                          *)
 (*  Defines is_eigenvalue/is_eigenvector, 2×2 determinant/discriminant.     *)
-(*  Key results: diagonal eigenvalues, eigenvector algebra, Vieta-style     *)
-(*  relations, symmetric discriminant ≥ 0, concrete 2×2 examples.          *)
+(*  Key results: diagonal eigenvalues, eigenvector algebra, determinant     *)
+(*  of a diagonal 2×2 matrix, symmetric discriminant ≥ 0, 2×2 examples.    *)
 (*                                                                          *)
 (*  STATUS: ~25 Qed, 0 Admitted                                            *)
 (*  AXIOMS: none                                                            *)
@@ -386,7 +386,7 @@ Proof.
     unfold dot_product, mat_row, qmat2x2, qvec2; simpl; unfold Qeq; simpl; lia.
 Qed.
 
-(** Connect process-based is_eigenstate to exact is_eigenvalue *)
+(** Same statement as eigenvalue_of_diag: diagonal entries are eigenvalues *)
 Lemma diag_eigenstate_eigenvalue : forall {n} (eigenvals : QVec n) j,
   (j < n)%nat ->
   is_eigenvalue (diag_mat eigenvals) (qv_nth eigenvals j).

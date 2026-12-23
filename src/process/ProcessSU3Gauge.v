@@ -30,7 +30,7 @@ From ToS Require Import process.ProcessSU3Matrix.
 (** E/R/R with 3 Roles gives 3x3 matrix Rules *)
 Definition su3_nroles : nat := 3%nat.
 
-(** A link variable: a 3x3 Q-matrix *)
+(** A link variable: any 3x3 Q-matrix (unitarity and det = 1 are not required) *)
 Definition SU3Link := QMatrix 3.
 
 (** Wilson plaquette: ordered product of 4 links around a square *)
@@ -84,7 +84,7 @@ Qed.
 (*  Part II: SU(3) Structure  (~6 lemmas)                            *)
 (* ================================================================== *)
 
-(** Traceless 3x3 matrices form the Lie algebra *)
+(** The condition trace = 0; three matrices below satisfy it *)
 Definition is_traceless_3 (A : QMatrix 3) : Prop :=
   mat_trace_3 A == 0.
 
@@ -161,7 +161,7 @@ Proof.
   unfold mat_trace_3, mat_mul_3, mat_id_3, small_su3. simpl. lra.
 Qed.
 
-(** The action deficit: 3 - Tr(plaq) > 0 for non-trivial fields *)
+(** The action deficit: 3 - Tr(plaq) > 0 for two links small_su3 *)
 Lemma action_deficit_positive :
   0 < 3 - su3_plaquette_action small_su3 small_su3 mat_id_3 mat_id_3.
 Proof.

@@ -11,7 +11,7 @@
     The three-level result:
       Level 1 (strict): adjunction FAILS
       Level 2 (weak): vertices preserved, links and lengths become constant
-      Level 3 (process): defect vanishes as Cauchy process
+      Level 3 (process): both defect processes are Cauchy
 
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -73,9 +73,9 @@ Proof.
   - intros G e H. exact (GF_uniform_lengths G e H).
 Qed.
 
-(** ★ Level 3: Process adjunction EXISTS *)
+(** ★ Level 3: a record ProcessAdjunction EXISTS *)
 Theorem level3_process_adjunction :
-  (* There exists a process adjunction with vanishing defect *)
+  (* Its two families of defects are Cauchy; the limit 0 is not stated *)
   exists (PA : ProcessAdjunction),
     (forall G, ProcessCore.is_Cauchy (pa_unit_defect PA G)) /\
     (forall gc, ProcessCore.is_Cauchy (pa_counit_defect PA gc)).
@@ -93,7 +93,7 @@ Theorem three_level_result :
   (* Level 2: vertices preserved *)
   (forall G, geom_nvertices (G_obj (F_obj G)) = geom_nvertices G) /\
   (forall gc, gc_nvertices (F_obj (G_obj gc)) = gc_nvertices gc) /\
-  (* Level 3: process adjunction — defect vanishes *)
+  (* Level 3: process adjunction — both defect processes are Cauchy *)
   (forall G, ProcessCore.is_Cauchy (unit_defect_process G)) /\
   (forall gc, ProcessCore.is_Cauchy (counit_defect_process gc)).
 Proof.

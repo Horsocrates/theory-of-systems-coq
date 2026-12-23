@@ -53,7 +53,7 @@ Qed.
 Definition vacuum_density (K D : nat) (energy_per_mode : Q) : Q :=
   total_fluctuation K energy_per_mode / lattice_volume K D.
 
-(** ★ Density DECREASES when K grows (D=3) *)
+(** ★ Density at two lattices (D=3); a decrease for all K is not stated *)
 (** K=5 vs K=2: density(5,3) < density(2,3) *)
 Theorem density_decreases :
   vacuum_density 5%nat 3%nat (289#336) <
@@ -164,10 +164,10 @@ Theorem p4_resolves_cc :
   (* 1. Vacuum energy is FINITE (not divergent) *)
   0 < total_fluctuation 5%nat (289#336) /\
   total_fluctuation 5%nat (289#336) < 10 /\
-  (* 2. Density DECREASES with K for D=3 *)
+  (* 2. Density at K=5 is less than at K=2 (D=3) *)
   vacuum_density 5%nat 3%nat (289#336) <
   vacuum_density 2%nat 3%nat (289#336) /\
-  (* 3. Density is SMALL *)
+  (* 3. Density at K=2 is less than 1 *)
   vacuum_density 2%nat 3%nat (289#336) < 1.
 Proof.
   split.
@@ -185,7 +185,7 @@ Theorem phase_42_complete :
   mode_energy 1 1 == 289 # 336 /\
   (* Total fluctuation: finite sum of finite Q *)
   0 < total_fluctuation 5%nat (289#336) /\
-  (* Density decreases with K *)
+  (* Density at K=5 is less than at K=2 *)
   vacuum_density 5%nat 3%nat (289#336) <
   vacuum_density 2%nat 3%nat (289#336).
 Proof.

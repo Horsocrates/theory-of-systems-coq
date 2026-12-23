@@ -6,10 +6,10 @@
     Rules:    r decreasing, sin2 crosses observed 0.231 between steps 2 and 3
     Status:   complete
 
-    Key finding: the trajectory converges FAST toward r=1/4.
-    By step 5, r ~ 0.250025 (essentially at fixed point).
+    Key finding: r decreases over the steps 0-5 toward the fixed-point ratio 1/4.
+    At step 5, r is above 1/4 and within 1/1000 of it.
     sin2 crosses observed 3/13 between steps 2 (sin2=0.263) and 3 (sin2=0.217).
-    Asymptotic: r -> 1/4, sin2 -> 1/5 = 0.200.
+    Fixed-point ratio 1/4 gives sin2 = 1/5 = 0.200; convergence is not stated.
 
     Trajectory:
       n  r(n)       sin2(n)     vs observed 0.231
@@ -18,7 +18,7 @@
       2  0.356      0.263       +14%
       3  0.278      0.217       -6%   *** CROSSES HERE ***
       4  0.253      0.202       -13%
-      5  0.250      0.200       -13%  (at fixed point)
+      5  0.250      0.200       -13%  (near fixed point)
 
     STATUS: ~30 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -206,7 +206,7 @@ Proof.
   rewrite trajectory_step_5. unfold Qlt. simpl. lia.
 Qed.
 
-(** sin2(0) = 3/8 and sin2(inf) = 1/5: both proved *)
+(** sin2(0) = 3/8; the fixed-point ratio 1/4 gives sin2 = 1/5: both proved *)
 Theorem sin2_endpoints :
   sin2_at_step 0%nat == 3 # 8 /\
   (1#4) / (1 + (1#4)) == 1 # 5.
@@ -224,8 +224,8 @@ Qed.
     2  38976/...   38976/...   ~ 0.263  > 3/13
     3  913.../...  913.../...  ~ 0.217  < 3/13  *** CROSSING ***
     4  1376.../... ...         ~ 0.202
-    5  9023.../... ...         ~ 0.200  (at fixed point)
-    inf 1/4       1/5         = 0.200 *)
+    5  9023.../... ...         ~ 0.200  (near fixed point)
+    fp  1/4       1/5         = 0.200  (fixed-point ratio, convergence not stated) *)
 
 Theorem phase_52_complete :
   (* RG trajectory computed for 6 steps (0-5) *)

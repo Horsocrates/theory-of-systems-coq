@@ -32,7 +32,7 @@ Open Scope Q_scope.
 (* ================================================================ *)
 
 (** const_sys Q has trivial projections (identity at every stage).
-    Every Cauchy sequence over Q is a ProjElem of const_sys Q. *)
+    Constant sequences are its ProjElems: const_process_is_proj_elem below. *)
 Theorem Q_const_sys_projection :
   forall q : Q, forall n : nat,
     ps_eq (const_sys Q Qeq Qeq_refl Qeq_sym Qeq_trans) n
@@ -77,7 +77,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  3. CAUCHY SEQUENCE IN CONSTANT TOWER                             *)
+(*  3. CONSTANT SEQUENCE IN CONSTANT TOWER                           *)
 (* ================================================================ *)
 
 (** A constant process (fun _ => q) is a ProjElem of const_sys Q *)

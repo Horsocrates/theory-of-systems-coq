@@ -84,7 +84,7 @@ Lemma penalty_bs001 :
   spatial_penalty (1#100) 3 1 == (1#100) * (2#3).
 Proof. apply penalty_3d. Qed.
 
-(** gap₃₊₁D > gap₁D at nonzero β_s *)
+(** gap₃₊₁D ≥ gap₁D at β=1 for every β_s ≥ 0 *)
 Lemma gap_3d_exceeds_1d : forall beta_s,
   0 <= beta_s ->
   gap_M0 1 <= gap_3plus1D 1 beta_s.
@@ -166,7 +166,7 @@ Lemma combined_d0 : forall beta beta_s,
   combined_gap beta beta_s 0 == gap_M0 beta.
 Proof. exact combined_gap_at_0. Qed.
 
-(** Higher d → larger gap (β_s ≥ 0) *)
+(** The gap at d=3 is no less than at d=0 (0 ≤ β ≤ 2, β_s ≥ 0) *)
 Lemma gap_d_ordering_01 : forall beta beta_s,
   0 <= beta -> beta <= 2 -> 0 <= beta_s ->
   combined_gap beta beta_s 0 <= combined_gap beta beta_s 3.

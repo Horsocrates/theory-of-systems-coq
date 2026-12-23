@@ -66,7 +66,7 @@ Fixpoint partial_omega_sq_sum (ev : nat -> Q) (N : nat) : Q :=
 Definition vacuum_process (ev : nat -> Q) : RealProcess :=
   fun N => partial_omega_sq_sum ev N / 4.
 
-(** Each stage is finite *)
+(** Each stage is a fraction (true of every element of Q) *)
 Lemma vacuum_process_finite : forall ev N,
   exists (num : Z) (den : BinNums.positive), vacuum_process ev N = num # den.
 Proof.

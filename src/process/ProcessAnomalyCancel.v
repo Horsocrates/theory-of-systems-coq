@@ -166,7 +166,7 @@ Qed.
 (** SM is chiral: not vector-like *)
 Theorem sm_is_chiral :
   (* The SM has 5 species with different charges and multiplicities *)
-  (* It is NOT of the form (q,-q) pairs *)
+  (* It is NOT of the form (q,-q) pairs: not proved here *)
   (* This makes anomaly cancellation non-trivial *)
   (5 > 2)%nat.
 Proof. lia. Qed.

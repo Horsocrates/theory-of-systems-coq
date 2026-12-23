@@ -93,7 +93,7 @@ Definition operator_rank_le_3_connected :=
 Definition continuum_operator_main_connected :=
   ContinuumOperator.continuum_operator_main.
 
-(* Physical: continuum operator is rank ≤ 3, trace computable *)
+(* Proved there: the trace of the 3×3 matrix equals 1; the rank is not stated *)
 
 (* === ContinuumMatrix2D connections === *)
 (* 2D continuum matrix properties *)

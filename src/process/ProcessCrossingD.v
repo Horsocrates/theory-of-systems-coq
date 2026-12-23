@@ -178,7 +178,7 @@ Qed.
 (** Phase 20 File 2 summary *)
 Theorem crossing_D_summary :
   (* crossing_D: D-dimensional crossing process *)
-  (* crossing_exists_D: crossing exists in any D *)
+  (* crossing_exists_D: crossing exists in D if the difference changes sign *)
   (* combined_gap_D: min(gauge, gravity) in D *)
   (* gap_survives_crossing_D: gap positive when both positive *)
   forall beta kappa L D K,

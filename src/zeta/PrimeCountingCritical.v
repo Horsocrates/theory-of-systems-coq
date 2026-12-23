@@ -96,7 +96,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma pnt_error_1000 : pnt_error 1000 = 9%nat.
 Proof. vm_compute. reflexivity. Qed.
 
-(* Error grows sublinearly relative to pi *)
+(* Two checks: 4 * 5 < 25 at 100 and 9 * 10 < 168 at 1000 *)
 Lemma error_small_100 :
   (pnt_error 100 * 5 < pi_val 100)%nat.
 Proof. vm_compute. lia. Qed.

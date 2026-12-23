@@ -130,8 +130,8 @@ Qed.
     This is the "Planck scale" of the lattice system.
     Same structure as j=0 ↔ j=1 eigenvalue crossing.
 
-    Formally: if gravity_gap at K=0 > gauge_gap (gravity starts dominant)
-    and gauge_gap > 0 (so gravity_gap at large K < gauge_gap),
+    Formally: if gravity_gap ≥ gauge_gap at K=0
+    and gravity_gap < gauge_gap at some K_large (both are premises),
     then there exists K* where the crossing occurs. *)
 
 Definition is_crossing_point (beta kappa L : Q) (K : nat) : Prop :=
@@ -241,8 +241,8 @@ Proof.
   intros. apply Q.min_glb_lt; auto.
 Qed.
 
-(** Gap continuity: the min function is continuous,
-    so combined gap transitions smoothly through K*. *)
+(** The combined gap is nonnegative.
+    Continuity through the crossing is not stated. *)
 Theorem gap_continuity :
   forall beta kappa ell,
     0 <= combined_gap beta kappa ell.

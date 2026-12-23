@@ -196,8 +196,8 @@ Proof. exact quantization_nonneg. Qed.
 (*  Part III: What ToS Does NOT Explain (Yet)  (~3 Qed)               *)
 (* ================================================================== *)
 
-(** Open questions -- these remain True because the answers
-    are genuinely not yet derived *)
+(** Open questions: gauge group and dimensionality. The theorems below are closed facts
+    placed under these headings; they do not answer the questions. *)
 
 Theorem tos_open_questions :
   forall n, adj_defect_unit (empty_geom n) == 0.

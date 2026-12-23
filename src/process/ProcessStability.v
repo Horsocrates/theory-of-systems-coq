@@ -160,7 +160,7 @@ Proof.
   unfold Qle, inject_Z. simpl. lia.
 Qed.
 
-(** Minimum K* for stability *)
+(** Tabulated threshold: for D = 1…4 every K* from it on is stable (lemmas above) *)
 Definition min_K_for_stability (D : nat) : nat :=
   match D with
   | O => 0 | 1 => 1 | 2 => 3 | 3 => 4

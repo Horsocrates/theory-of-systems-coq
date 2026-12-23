@@ -182,7 +182,7 @@ Qed.
 
 (** The symmetry group decomposes as direct product *)
 Theorem symmetry_group_structure : forall (Sys : ERRSystem) (sigma : RolePermutation Sys) i,
-  (* G ≅ S_{n₁} × S_{n₂} × ... × S_{n_k} *)
+  (* G ≅ S_{n₁} × S_{n₂} × ... × S_{n_k}: not proved here *)
   rp_map Sys (role_perm_compose Sys (role_perm_id Sys) sigma) i = rp_map Sys sigma i.
 Proof. intros. apply role_perm_id_left. Qed.
 

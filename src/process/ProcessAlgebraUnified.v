@@ -1,7 +1,7 @@
 (** * ProcessAlgebraUnified.v — Algebra as Process, 10th Instance
     Elements: all 10 process instances, hierarchy of process properties
     Roles:    unifying pattern: finite approx + increasing + bounded = existence
-    Rules:    termination ⊂ Cauchy ⊂ bounded, P3 hierarchy on P4 processes
+    Rules:    termination implies Cauchy (proved); Cauchy implies bounded is not stated here
     Status:   complete
     STATUS: ~15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -39,8 +39,8 @@ Open Scope Q_scope.
 (*  Part I: Process Hierarchy  (~5 lemmas)                             *)
 (* ================================================================== *)
 
-(** Process property hierarchy (P3 applied to P4):
-    Finite ⊂ Terminating ⊂ Cauchy ⊂ Bounded *)
+(** Process properties (P3 applied to P4): Terminating implies Cauchy is proved below;
+    Finite into Terminating and Cauchy into Bounded are not stated in this file *)
 
 (** A process terminates: eventually constant *)
 Definition terminates (proc : RealProcess) : Prop :=
@@ -151,12 +151,12 @@ Proof.
   exact (bounded_ascending_stabilizes s B Hasc Hbound).
 Qed.
 
-(** The pattern theorem: all ten instances produce Cauchy processes *)
-(** Analysis instances (1-5): contraction → Cauchy *)
-(** Physics instances (6-7): monotone bounded → Cauchy *)
-(** Measure instance (8): dominated → Cauchy *)
-(** Spectral instance (9): self-adjoint → Cauchy *)
-(** Algebra instance (10): Noetherian → terminating → Cauchy *)
+(** All ten instances produce Cauchy processes: not proved here. *)
+(** Analysis instances (1-5): not stated in this file *)
+(** Physics instances (6-7): not stated in this file *)
+(** Measure instance (8): not stated in this file *)
+(** Spectral instance (9): not stated in this file *)
+(** Algebra instance (10): noetherian_chain_terminates, termination_implies_cauchy *)
 
 (** 1/n is not eventually constant (witness for strict inclusion) *)
 Lemma harmonic_not_terminating :
@@ -167,7 +167,7 @@ Proof.
   unfold Qeq in Habs. simpl in Habs. lia.
 Qed.
 
-(** Ten instances: the key unifying principle *)
+(** Two facts: terminating implies Cauchy; the process 1/(n+1) does not terminate *)
 Theorem ten_instances_of_one_pattern :
   (forall proc, terminates proc -> is_Cauchy proc) /\
   ~ terminates (fun n => 1 # (Pos.of_nat (S n))).
@@ -177,16 +177,16 @@ Proof.
   - exact harmonic_not_terminating.
 Qed.
 
-(** We prove the separation without the Cauchy proof *)
+(** Repeats termination_implies_cauchy; that 1/(n+1) is Cauchy is not proved here *)
 Theorem termination_strictly_stronger : forall proc,
   terminates proc -> is_Cauchy proc.
 Proof. exact termination_implies_cauchy. Qed.
 
-(** The hierarchy: P3 applied to P4 *)
-(**   Bounded          ⊃ everything we study *)
-(**   Cauchy           ⊂ Bounded (analysis: IVT, EVT, PMG, ...) *)
-(**   Terminating      ⊂ Cauchy  (algebra: Noetherian, finite groups) *)
-(**   Finite           ⊂ Terminating (trivial cases: HB) *)
+(** The hierarchy theorem states four parts: *)
+(**   every terminating process is Cauchy; *)
+(**   bounded ascending chains terminate (uses classic); *)
+(**   Z element processes terminate; *)
+(**   Q element processes terminate *)
 Theorem process_hierarchy :
   (* Terminating → Cauchy (proven) *)
   (* Noetherian chains are terminating (proven) *)

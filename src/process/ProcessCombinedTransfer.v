@@ -4,7 +4,7 @@
 
     Elements: combined eigenvalues (tensor product), combined gap
     Roles:    T_combined = T_gauge ⊗ T_gravity
-    Rules:    eigenvalues multiply, combined gap = min(gauge, gravity)
+    Rules:    eigenvalues multiply; combined_gap := min(gauge, gravity), by definition
     Status:   complete
 
     The combined system: gauge fields + gravity on the same lattice.

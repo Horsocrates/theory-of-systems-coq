@@ -25,11 +25,11 @@ Open Scope Q_scope.
 (* ================================================================== *)
 
 (* ================================================================== *)
-(*  Part I: RG as Contraction  (~15 lemmas)                           *)
+(*  Part I: Two Rational RG Maps  (~15 lemmas)                        *)
 (* ================================================================== *)
 
 (** RG map: f(β) = 4β/(1+β) *)
-(** Contraction: |f(β₁)−f(β₂)| ≤ c·|β₁−β₂| with c = 16/25 *)
+(** Not proved here: |f(β₁)−f(β₂)| ≤ (16/25)·|β₁−β₂| on [3/2, B], B ≥ 4; proved in gauge/NonlinearRG.v, rg_quad_is_contraction *)
 
 (** RG β grows unboundedly — artifacts vanish *)
 (** From gauge/RGContraction: beta_after_n grows linearly *)
@@ -52,7 +52,7 @@ Proof.
 Qed.
 
 (** Fixed point: f(beta_star) = beta_star *)
-(** rg_map_quadratic(3) = 4*3/(1+3) = 12/4 = 3 → beta_star = 3 *)
+(** rg_map_quadratic(3) = 4*3/(1+3) = 12/4 = 3: not proved here, proved in gauge/RGFlow.v, rg_quadratic_at_3 *)
 
 (** For the simplified rg_step: u -> 2u - u^2/4 *)
 (** FP: u_star = 4 *)

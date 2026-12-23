@@ -4,10 +4,10 @@
 
   File 5 of 6 in the Projective Systems module.
 
-  Builds a tower of finite measures compatible under refinement.
+  Defines families of finite measures compatible under refinement.
   At stage n we have 2^n cells on [0,1]. The projection sums
   adjacent pairs. A "process measure" is a compatible family
-  giving a finitely-additive measure in the projective limit.
+  with the same total mass at every stage (pm_total_constant).
 
   Depends on: ProjectiveSystem + LinearAlgebra + CauchyReal +
               SeriesConvergence + Measure
@@ -339,13 +339,13 @@ Definition stage_integral (f : Q -> Q) {n} (mu : FiniteMeasure n) : Q :=
   fold_left Qplus
     (map2 Qmult (sample_values f n) (fm_weights mu)) 0.
 
-(** The stage integral is linear in the measure *)
+(** Linearity of the stage integral: not proved here; below: length of the list *)
 Lemma stage_integral_scale : forall (f : Q -> Q) (n : nat) (mu : FiniteMeasure n),
   (* Sample values have correct length *)
   length (sample_values f n) = pow2 n.
 Proof. intros. exact (sample_values_length f n). Qed.
 
-(** Constant function integral = constant * total mass.
+(** Constant function integral = constant * total mass: not proved here.
     Proof sketch: sample_values (fun _ => c) = repeat c (pow2 n),
     so map2 Qmult (repeat c k) ws = map (Qmult c) ws,
     and fold_left Qplus (map (Qmult c) ws) 0 == c * fold_left Qplus ws 0. *)
@@ -353,7 +353,7 @@ Lemma stage_integral_const_obs :
   forall f n, length (sample_values f n) = pow2 n.
 Proof. exact sample_values_length. Qed.
 
-(** Monotonicity: if f <= g pointwise, integral(f) <= integral(g) *)
+(** Monotonicity (f <= g gives integral(f) <= integral(g)): not proved here *)
 Lemma stage_integral_mono_obs : forall (f : Q -> Q) (n : nat),
   (* Sample values length matches grid *)
   length (sample_values f n) = pow2 n.
@@ -364,7 +364,7 @@ Proof. exact sample_values_length. Qed.
 (* ========================================================================= *)
 
 (**
-  Under Lipschitz conditions on f, the stage integrals form a Cauchy sequence.
+  Not proved here: for Lipschitz f the stage integrals form a Cauchy sequence.
 
   Key idea: if f is L-Lipschitz, the refinement from stage n to n+1
   changes the integral by at most L * (1/2^n) * total_mass.
@@ -376,18 +376,18 @@ Definition is_lipschitz (f : Q -> Q) (L : Q) : Prop :=
   0 < L /\ forall x y, 0 <= x <= 1 -> 0 <= y <= 1 ->
     Qabs (f x - f y) <= L * Qabs (x - y).
 
-(** The integral differences are bounded by geometric series.
+(** Bound on the integral differences by a geometric series: not proved here.
     Key insight: going from stage n to n+1, each cell is split in two.
     The function values differ by at most L * (cell width) = L / 2^n.
     The total error is bounded by L * total_mass * (1/2^n).
-    This uses geometric_series_cauchy from SeriesConvergence.v. *)
+    The lemma below takes only 0 < L from the definition of is_lipschitz. *)
 Lemma integral_diff_bound_obs :
   forall f L, is_lipschitz f L -> 0 < L.
 Proof. intros f L [H _]. exact H. Qed.
 
-(** Process integral converges for Lipschitz functions.
-    Uses comparison test: differences bounded by geometric series.
-    The telescoping sum converges since Σ L * M * (1/2)^n converges. *)
+(** Convergence of the integral for Lipschitz functions: not proved here.
+    Idea: comparison test, differences bounded by a geometric series.
+    The lemma below says that the total mass is the same at all stages. *)
 Lemma process_integral_cauchy_obs :
   forall (mu : ProcessMeasure) n m,
     fm_total (pm_at mu n) == fm_total (pm_at mu m).
@@ -397,9 +397,9 @@ Proof. exact pm_total_constant. Qed.
 (*                    PART VII: REFINEMENT MONOTONICITY                       *)
 (* ========================================================================= *)
 
-(** Nonneg function has nonneg integral.
+(** A nonneg function has a nonneg integral: not proved here.
     Proof sketch: Each term f(x_i) * w_i is nonneg (product of nonneg).
-    fold_left Qplus over nonneg list from 0 is nonneg. *)
+    The lemma below says only that the cell weights are nonneg. *)
 Lemma stage_integral_nonneg_obs :
   forall {n} (mu : FiniteMeasure n) i,
     (i < pow2 n)%nat -> 0 <= fm_cell mu i.
@@ -427,7 +427,7 @@ Proof.
   exact pm_total_constant.
 Qed.
 
-(** Refinement is monotone: if mu_n(i) > 0, the sub-cells are nonneg *)
+(** Cell weights stay nonneg after adjacent pairs are summed *)
 Lemma refine_monotone : forall {n} (mu : FiniteMeasure (S n)) i,
   (i < pow2 n)%nat ->
   0 <= fm_cell (refine_proj mu) i.
@@ -454,7 +454,7 @@ Proof.
   unfold Qle. simpl. lia.
 Qed.
 
-(** Integral of fm_to_step relates to fm_total.
+(** Integral of fm_to_step through fm_total: not proved here (below: widths).
     integral_step(fm_to_step mu) = sum of (w_i * cell_width)
     = (1/2^n) * sum(w_i) = fm_total(mu) * (1/2^n). *)
 Lemma fm_step_integral_obs :
@@ -466,15 +466,15 @@ Proof. exact (@fm_to_step_widths_nonneg). Qed.
 (*                    PART IX: STRUCTURAL THEOREMS                            *)
 (* ========================================================================= *)
 
-(** The uniform measure is compatible under refinement.
+(** Compatibility of the uniform measure under refinement: not proved here.
     uniform at S n has weight 1/2^{n+1} per cell.
     Summing two adjacent gives 2 * 1/2^{n+1} = 1/2^n = uniform at n. *)
 Lemma uniform_compatible_obs :
   forall n, length (uniform_weights n) = pow2 n.
 Proof. exact uniform_weights_length. Qed.
 
-(** The uniform process measure exists and has total mass 1.
-    Constructed via uniform_compatible, total mass = 2^n * (1/2^n) = 1. *)
+(** The uniform process measure with total mass 1: not proved here.
+    It needs the compatibility above; total mass = 2^n * (1/2^n) = 1. *)
 Lemma uniform_pm_exists_obs :
   forall n x, In x (uniform_weights n) -> 0 <= x.
 Proof. exact uniform_weights_nonneg. Qed.
@@ -485,13 +485,13 @@ Lemma P4_measure_as_process :
     fm_total (pm_at mu n) == fm_total (pm_at mu m).
 Proof. exact pm_total_constant. Qed.
 
-(** The projective measure framework is finitely additive at each stage *)
+(** Repeats pm_total_constant; additivity over sets of cells is not stated *)
 Lemma finite_additivity :
   forall (mu : ProcessMeasure),
     forall n m, fm_total (pm_at mu n) == fm_total (pm_at mu m).
 Proof. exact pm_total_constant. Qed.
 
-(** Process measures form a convex set *)
+(** Repeats pm_total_constant; convex combinations are not defined here *)
 Lemma pm_convex_obs :
   (* Process measures have constant total mass *)
   forall (mu : ProcessMeasure) n m, fm_total (pm_at mu n) == fm_total (pm_at mu m).
@@ -509,7 +509,7 @@ Proof. exact pm_total_constant. Qed.
     point_weights_length, point_weights_nonneg
 
   Part III — Refinement:
-    sum_pairs_length, sum_pairs_nonneg, sum_pairs_pow2_length,
+    sum_pairs_half_length, sum_pairs_nonneg, sum_pairs_pow2_length,
     fold_left_Qplus_app, fold_left_Qplus_cons, sum_pairs_total,
     refine_preserves_total
 
@@ -517,15 +517,15 @@ Proof. exact pm_total_constant. Qed.
     pm_total_consistent, pm_total_constant
 
   Part V   — Process Integral:
-    stage_integral_scale, stage_integral_const, stage_integral_mono_obs
+    stage_integral_scale, stage_integral_const_obs, stage_integral_mono_obs
 
   Part VI  — Convergence:
-    integral_diff_bound, process_integral_cauchy
+    integral_diff_bound_obs, process_integral_cauchy_obs
 
   Part VII — Refinement Monotonicity:
-    no_banach_tarski, refine_monotone, fm_to_step_widths_nonneg, fm_step_integral
+    no_banach_tarski, refine_monotone, fm_to_step_widths_nonneg, fm_step_integral_obs
 
   Part VIII — Structural:
-    uniform_compatible, uniform_pm_exists,
+    uniform_compatible_obs, uniform_pm_exists_obs,
     P4_measure_as_process, finite_additivity, pm_convex_obs
 *)

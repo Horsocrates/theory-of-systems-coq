@@ -34,8 +34,8 @@ Definition plaq_b1_M5 : Q := plaquette 1 5.
 Lemma plaq_M5_is_ratio : plaq_b1_M5 == I1_partial 1 5 / I0_partial 1 5.
 Proof. unfold plaq_b1_M5, plaquette. reflexivity. Qed.
 
-(** M=5 > M=2: more terms = more accurate *)
-(** Error bound: next term = bessel_term(0,6,1) + bessel_term(1,6,1) *)
+(** error_bound_M5 is the sum of the next terms of the two series, *)
+(** bessel_term(0,6,1) + bessel_term(1,6,1); no bound of the plaquette error is stated *)
 (** bessel_term(0,6,1) = (1/2)^12 / (6!·6!) ≈ 4.7×10⁻¹⁰ *)
 (** bessel_term(1,6,1) = (1/2)^13 / (6!·7!) ≈ 3.4×10⁻¹¹ *)
 
@@ -93,7 +93,7 @@ Qed.
     5    < 10⁻⁶              ~0.0001%
     7    < 10⁻¹¹             ~10⁻⁹%
 
-    SUPER-EXPONENTIAL: error ∝ 1/(M!)² · (1/4)^M *)
+    Decay of the error like 1/(M!)² · (1/4)^M: not proved here *)
 
 Theorem world_record_accuracy :
   error_bound_M5 < 1 # 100000 /\
