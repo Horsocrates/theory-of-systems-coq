@@ -101,7 +101,7 @@ Lemma E_H2_14_value : E_H2 14 == -(1094#1000).
 Proof. unfold E_H2. simpl. vm_compute. reflexivity. Qed.
 
 (** The entry at 1.4 is below -1/2; no H₂⁺ energy enters the statement *)
-Lemma H2_deeper_than_H2plus :
+Lemma E_H2_14_lt_minus_half :
   E_H2 14 < -(1#2).
 Proof. unfold E_H2. simpl. lra. Qed.
 

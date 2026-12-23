@@ -1,5 +1,5 @@
 (** * DiscreteEntropy.v — Shannon entropy on finite distributions over Q
-    Elements: log2_approx, entropy_term, discrete_entropy
+    Elements: ln_pade11, entropy_term, discrete_entropy
     Roles:    Entropy of Q-valued distributions on finite lattice
     Rules:    Entropy(delta)=0 and Entropy(uniform)=1 on three points, entropy as process
     Status:   Stdlib
@@ -19,39 +19,39 @@ Open Scope Q_scope.
 (* ================================================================== *)
 
 (** Rational approximation of the logarithm: ln(x) ≈ 2(x−1)/(x+1), the [1/1] Padé approximant, exact at x=1.
-    It is the NATURAL logarithm, in spite of the name log2_approx: at x = 1/3 the value is −1,
+    It is the NATURAL logarithm (the former name log2_approx said log₂): at x = 1/3 the value is −1,
     ln(1/3) ≈ −1.0986, log₂(1/3) ≈ −1.585 (numerical values, not theorems).
     Proved here: the sign (zero at 1, positive above 1, negative between 0 and 1). *)
 
-Definition log2_approx (x : Q) : Q :=
+Definition ln_pade11 (x : Q) : Q :=
   2 * (x - 1) / (x + 1).
 
-Lemma log2_approx_at_1 : log2_approx 1 == 0.
+Lemma ln_pade11_at_1 : ln_pade11 1 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma log2_approx_positive : forall x, 1 < x -> 0 < log2_approx x.
+Lemma ln_pade11_positive : forall x, 1 < x -> 0 < ln_pade11 x.
 Proof.
-  intros x Hx. unfold log2_approx.
+  intros x Hx. unfold ln_pade11.
   apply Qlt_shift_div_l.
   - lra.
   - lra.
 Qed.
 
-Lemma log2_approx_negative : forall x, 0 < x -> x < 1 -> log2_approx x < 0.
+Lemma ln_pade11_negative : forall x, 0 < x -> x < 1 -> ln_pade11 x < 0.
 Proof.
-  intros x Hpos Hlt1. unfold log2_approx.
+  intros x Hpos Hlt1. unfold ln_pade11.
   apply Qlt_shift_div_r.
   - lra.
   - lra.
 Qed.
 
 (** Entropy of a discrete distribution with the rational logarithm above:
-    H_approx(μ) = −Σ μᵢ · log2_approx(μᵢ);
+    H_approx(μ) = −Σ μᵢ · ln_pade11(μᵢ);
     closeness to the Shannon entropy −Σ μᵢ log(μᵢ) is not proved here *)
 
 Definition entropy_term (p : Q) : Q :=
   if Qle_bool p 0 then 0
-  else - p * log2_approx p.
+  else - p * ln_pade11 p.
 
 Definition discrete_entropy (mu : list Q) : Q :=
   fold_left (fun acc p => acc + entropy_term p) mu 0.
@@ -60,15 +60,15 @@ Definition discrete_entropy (mu : list Q) : Q :=
     delta has one 1 and rest 0s. entropy_term(1) = −1·log(1) = 0 *)
 Lemma entropy_delta_2_0 :
   discrete_entropy (delta 2 0) == 0.
-Proof. unfold discrete_entropy, delta, entropy_term, log2_approx. vm_compute. reflexivity. Qed.
+Proof. unfold discrete_entropy, delta, entropy_term, ln_pade11. vm_compute. reflexivity. Qed.
 
 Lemma entropy_delta_2_1 :
   discrete_entropy (delta 2 1) == 0.
-Proof. unfold discrete_entropy, delta, entropy_term, log2_approx. vm_compute. reflexivity. Qed.
+Proof. unfold discrete_entropy, delta, entropy_term, ln_pade11. vm_compute. reflexivity. Qed.
 
 Lemma entropy_delta_2_2 :
   discrete_entropy (delta 2 2) == 0.
-Proof. unfold discrete_entropy, delta, entropy_term, log2_approx. vm_compute. reflexivity. Qed.
+Proof. unfold discrete_entropy, delta, entropy_term, ln_pade11. vm_compute. reflexivity. Qed.
 
 (** Entropy of uniform(2) = 1
     entropy_term(1/3) = −(1/3)·2·(1/3−1)/(1/3+1)
@@ -76,7 +76,7 @@ Proof. unfold discrete_entropy, delta, entropy_term, log2_approx. vm_compute. re
     Total: 3·(1/3) = 1 *)
 Lemma entropy_uniform_2 :
   discrete_entropy (uniform 2) == 1.
-Proof. unfold discrete_entropy, uniform, entropy_term, log2_approx. vm_compute. reflexivity. Qed.
+Proof. unfold discrete_entropy, uniform, entropy_term, ln_pade11. vm_compute. reflexivity. Qed.
 
 (** The uniform distribution on three points has a larger value than delta 2 1 *)
 Theorem entropy_uniform_gt_delta :

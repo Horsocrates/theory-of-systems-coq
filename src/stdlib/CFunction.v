@@ -1,6 +1,6 @@
 (** * CFunction.v — Approximate entropy of the uniform distribution on K+1 points
     Elements: C_function, its values at K = 0, 1, 2, 3, 4
-    Roles:    C_function K → entropy of uniform K, with log2_approx for the logarithm
+    Roles:    C_function K → entropy of uniform K, with ln_pade11 for the logarithm
     Rules:    the five values do not decrease; the c-theorem for an RG flow is a horizon
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
@@ -20,7 +20,7 @@ Open Scope Q_scope.
 (* ================================================================== *)
 
 (** C(K) = entropy of uniform distribution on K+1 points
-    = H(uniform(K)), with log2_approx for the logarithm.
+    = H(uniform(K)), with ln_pade11 for the logarithm.
     That this is the maximum on K+1 states is not proved here.
 
     Zamolodchikov c-theorem (2D):
