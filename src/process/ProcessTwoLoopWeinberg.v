@@ -116,7 +116,7 @@ Proof.
   unfold sin2_corrected. lra.
 Qed.
 
-Theorem two_loop_weinberg_summary :
+Theorem sin2_shift_summary :
   sin2_weinberg r_physical == (3#13) /\
   0 < delta_one_loop /\
   delta_one_loop < (1#1000) /\

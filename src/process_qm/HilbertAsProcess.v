@@ -87,7 +87,7 @@ Lemma spectrum_N4 : length laplacian_eigenvalues = 4%nat.
 Proof. reflexivity. Qed.
 
 (** 2 < 4: the lengths of the two lists *)
-Lemma spectrum_grows :
+Lemma list_length_2_lt_4 :
   (length ((0:Q) :: (4:Q) :: nil) < length laplacian_eigenvalues)%nat.
 Proof. simpl. lia. Qed.
 
@@ -97,7 +97,7 @@ Proof. simpl. lia. Qed.
 (*  SYNTHESIS                                                        *)
 (* ================================================================ *)
 
-Theorem hilbert_as_process_synthesis :
+Theorem inner_product_and_lists_summary :
   (* State is finite at each N *)
   (forall psi : QState, exists n, length psi = n) /\
   (* Inner product is commutative *)
@@ -113,5 +113,5 @@ Proof.
   split; [exact ip_commutativity |
   split; [exact ip_pythagoras |
   split; [exact eigenvalue_count_4 |
-  exact spectrum_grows]]]].
+  exact list_length_2_lt_4]]]].
 Qed.

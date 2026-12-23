@@ -34,7 +34,7 @@ Proof. exact bundle_gap_value. Qed.
 
 (** ERRGaugeSynthesis: the Bessel ratio from which the tension is computed *)
 Theorem synth_sigma : I1_partial 1 1 / I0_partial 1 1 == 9 # 20.
-Proof. exact bundle_sigma. Qed.
+Proof. exact bundle_I1_I0_ratio_b1. Qed.
 
 (** ERR nroles >= 2 *)
 Theorem synth_err_nroles : forall hp hi ha,

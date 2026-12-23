@@ -42,7 +42,7 @@ Proof.
   - exact cosine_order_2_at_1.
 Qed.
 
-Theorem universality_demonstrated :
+Theorem plaquette_1_2_bounds_and_tension_1 :
   0 < plaquette 1 2 /\
   plaquette 1 2 < 1 /\
   string_tension 1 == 3 # 4.

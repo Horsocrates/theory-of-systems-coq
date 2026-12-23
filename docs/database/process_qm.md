@@ -14,7 +14,7 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 - **Role.** Leaf of the process-QM branch (parallels projective/QuantumTower, physics/QState). Self-contained (QArith).
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, List, PeanoNat, Lqa; ToS: process_qm.QuantumFromVibration; ToS: process_qm.MeasurementProcess
-- **E/R/R.** _Elements:_ состояния с N компонентами (конечны); спектр. _Roles:_ гильбертово пространство = роль-процесс; спектр растёт со стадией. _Rules:_ state_is_finite; trace_equals_eigensum; spectrum_grows. _P4:_ состояние конечно на каждой стадии (Element); гильбертово пространство — процесс (role-limit).
+- **E/R/R.** _Elements:_ состояния с N компонентами (конечны); спектр. _Roles:_ гильбертово пространство = роль-процесс; спектр растёт со стадией. _Rules:_ state_is_finite; trace_equals_eigensum; list_length_2_lt_4. _P4:_ состояние конечно на каждой стадии (Element); гильбертово пространство — процесс (role-limit).
 - **Classical counterpart.** Finite-dimensional Hilbert space, the inner-product axioms, trace = sum of eigenvalues and a growing spectrum are standard QM; NEW only as the P4 framing (the state is finite at each stage, the spectrum grows as a process).
 - **Tags.** process-qm, hilbert, process, methods
 
@@ -24,11 +24,11 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 |---|---|---|
 | `state_has_N_components/state_is_finite` | Lemma | ★ состояние конечно |
 | `ip_commutativity/ip_pythagoras/ip_nonneg_self_concrete` | Lemma | аксиомы скалярного произведения |
-| `eigenvalue_count_4/trace_equals_eigensum/spectrum_N2/spectrum_N4/spectrum_grows/hilbert_as_process_synthesis` | Lemma/Theorem | ★ trace=сумма с.з., спектр растёт |
+| `eigenvalue_count_4/trace_equals_eigensum/spectrum_N2/spectrum_N4/list_length_2_lt_4/inner_product_and_lists_summary` | Lemma/Theorem | ★ trace=сумма с.з., спектр растёт |
 
 **Key lemmas (deep):**
 
-- **`state_is_finite`** - Квантовое состояние конечно на каждой стадии, гильбертово пространство = процесс (spectrum_grows) — вена C для КМ. Бесконечномерность не актуальна, а предельна. _(hilbert, process, finite, vein-C)_
+- **`state_is_finite`** - Квантовое состояние конечно на каждой стадии, гильбертово пространство = процесс (list_length_2_lt_4) — вена C для КМ. Бесконечномерность не актуальна, а предельна. _(hilbert, process, finite, vein-C)_
 
 **Uniqueness - score 2 (methods).** Гильбертово пространство как процесс над Q: конечные состояния, trace=сумма собственных значений, растущий спектр.
 > _Caveat:_ Конечномерное гильбертово пространство и trace=eigensum стандартны; вклад — P4-переобрамление как процесс, не новая КМ.
@@ -72,7 +72,7 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 - **Role.** Summary node of the process-QM branch. Self-contained.
 - **Counts.** Qed 4 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, List, Lqa; ToS: thermal.ThermalFromModes; ToS: thermal.SecondLaw; ToS: casimir_branch.CasimirFromGraph; ToS: process_qm.QuantumFromVibration; ToS: process_qm.MeasurementProcess; ToS: process_qm.HilbertAsProcess
-- **E/R/R.** _Elements:_ ветви thermal/casimir/quantum. _Roles:_ узел-синтез: один процессный корень трёх ветвей. _Rules:_ three_branches_one_root. _P4:_ агрегатор (Element); собственного содержания нет.
+- **E/R/R.** _Elements:_ ветви thermal/casimir/quantum. _Roles:_ узел-синтез: один процессный корень трёх ветвей. _Rules:_ thermal_casimir_qm_values_summary. _P4:_ агрегатор (Element); собственного содержания нет.
 - **Classical counterpart.** A summary node tying the thermal/Casimir/quantum branches to one process root; no new content.
 - **Tags.** process-qm, summary, exposition
 
@@ -80,11 +80,11 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `branch_thermal/branch_casimir/branch_quantum/three_branches_one_root` | Theorem | ★ три ветви — один процессный корень |
+| `branch_thermal/branch_casimir/branch_quantum/thermal_casimir_qm_values_summary` | Theorem | ★ три ветви — один процессный корень |
 
 **Key lemmas (deep):**
 
-- **`three_branches_one_root`** - Узел-агрегатор: thermal, Casimir и quantum ветви сходятся к одному процессному корню. Собственной уникальности нет. _(summary, process)_
+- **`thermal_casimir_qm_values_summary`** - Узел-агрегатор: thermal, Casimir и quantum ветви сходятся к одному процессному корню. Собственной уникальности нет. _(summary, process)_
 
 **Uniqueness - score 1 (exposition).** Сводка: thermal/Casimir/quantum ветви из одного процессного корня.
 > _Caveat:_ Чистый узел-агрегатор; собственного результата нет.
@@ -110,7 +110,7 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 | `QState/norm_sq/is_normalized/measurement_probability/expected_value_aux/expected_value` | Definition/Fixpoint | состояние, норма, ожидание |
 | `ground_state/mode1_state/superposition_01/ground_normalized/mode1_normalized/superposition_norm` | Definition/Lemma | состояния нормированы |
 | `born_ground_mode0/_mode1/born_superposition_mode0/_mode1/born_probabilities_sum` | Lemma | ★ вероятности Борна суммируются в 1 |
-| `laplacian_eigenvalues/expected_ground/expected_mode1/quantum_from_vibration_synthesis` | Definition/Lemma/Theorem | собственные значения Лапласиана, ожидания |
+| `laplacian_eigenvalues/expected_ground/expected_mode1/ground_mode1_values_summary` | Definition/Lemma/Theorem | собственные значения Лапласиана, ожидания |
 
 **Key lemmas (deep):**
 

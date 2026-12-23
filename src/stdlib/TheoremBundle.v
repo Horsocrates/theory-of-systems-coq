@@ -53,7 +53,7 @@ Proof. exact weighted_sum_sq_nonneg. Qed.
 (*  GAUGE: Ratio of Two Partial Bessel Sums                            *)
 (* ================================================================== *)
 
-Theorem bundle_sigma : I1_partial 1 1 / I0_partial 1 1 == 9 # 20.
+Theorem bundle_I1_I0_ratio_b1 : I1_partial 1 1 / I0_partial 1 1 == 9 # 20.
 Proof. exact ratio_b1_M1. Qed.
 
 (* ================================================================== *)
@@ -95,7 +95,7 @@ Proof. exact rule_decomposition. Qed.
 Theorem bundle_deficit_flat : deficit_angle 6 == 0.
 Proof. exact deficit_flat. Qed.
 
-Theorem bundle_curvature_nonneg : forall G, 0 <= edge_count_Q G.
+Theorem bundle_edge_count_nonneg : forall G, 0 <= edge_count_Q G.
 Proof. exact curvature_nonneg. Qed.
 
 (* ================================================================== *)
@@ -105,10 +105,10 @@ Proof. exact curvature_nonneg. Qed.
 (* successor_never_zero (S n <> 0) is a theorem elsewhere, not repeated here *)
 (* The two statements below are taken for the lattice without edges *)
 
-Theorem bundle_space_reversible : space_reversible empty_stlattice.
+Theorem bundle_space_reversible_empty : space_reversible empty_stlattice.
 Proof. exact empty_space_reversible. Qed.
 
-Theorem bundle_time_irreversible : time_irreversible empty_stlattice.
+Theorem bundle_time_irreversible_empty : time_irreversible empty_stlattice.
 Proof. exact empty_time_irreversible. Qed.
 
 Definition bundle_count := 14%nat.

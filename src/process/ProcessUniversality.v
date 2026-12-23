@@ -123,7 +123,7 @@ Qed.
     tend to 0 as β → ∞ is not proved here; that different actions
     give the same physics is a horizon. *)
 
-Theorem phase1_universality :
+Theorem chebyshev_quaternion_tension_values :
   chebyshev_U 0 1 == 1 /\
   chebyshev_U 2 1 == 3 /\
   (forall q, qeq (qmul qid q) q) /\

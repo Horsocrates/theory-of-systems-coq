@@ -61,7 +61,7 @@ Proof. exact itin_2_7_step0. Qed.
 Lemma grand_sensitivity :
   Qabs (iterate tent_map x0 2 - iterate tent_map y0 2) >
   Qabs (x0 - y0).
-Proof. exact tent_sensitive_example. Qed.
+Proof. exact tent_distance_step2_gt_start. Qed.
 
 Theorem symbolic_grand_connection :
   tent_lyapunov == h_top_tent /\

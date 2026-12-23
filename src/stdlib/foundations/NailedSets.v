@@ -39,17 +39,17 @@ Lemma nailed_set_cases : forall x : NailedSet,
   x = BB_nail \/ x = PH_nail \/ x = TwoNail.
 Proof. destruct x; auto. Qed.
 
-(* --- Placeholder: uses_same_kernel is True by definition; no matrix here --- *)
+(* --- Placeholder: nail_true_prop is True by definition; no matrix here --- *)
 
-Definition uses_same_kernel (n : NailedSet) : Prop := True.
+Definition nail_true_prop (n : NailedSet) : Prop := True.
 
-Lemma same_kernel_bb : uses_same_kernel BB_nail.
+Lemma nail_true_bb : nail_true_prop BB_nail.
 Proof. exact I. Qed.
 
-Lemma same_kernel_ph : uses_same_kernel PH_nail.
+Lemma nail_true_ph : nail_true_prop PH_nail.
 Proof. exact I. Qed.
 
-Lemma same_kernel_two : uses_same_kernel TwoNail.
+Lemma nail_true_two : nail_true_prop TwoNail.
 Proof. exact I. Qed.
 
 (* --- Numbers of extra assumptions, assigned by definition --- *)

@@ -48,7 +48,7 @@ Proof. unfold coulomb_hamiltonian, diagonal_op, inject_Z. simpl. field. Qed.
 Lemma coulomb_E2 : coulomb_hamiltonian (fun k => if Nat.eqb k 1 then 1 else 0) 1%nat == -(1#8).
 Proof. unfold coulomb_hamiltonian, diagonal_op, inject_Z. simpl. field. Qed.
 
-Theorem hamiltonian_foundation :
+Theorem energy_1_1_0_value_with_refl :
   harmonic_E0 = harmonic_E0 /\
   harmonic_E1 = harmonic_E1 /\
   coulomb_E1 = coulomb_E1 /\

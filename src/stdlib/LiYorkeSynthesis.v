@@ -57,7 +57,7 @@ Proof.
   - exact tent_period3_a.
   - exact tent_period3_b.
   - exact tent_period3_c.
-  - exact tent_sensitive_example.
+  - exact tent_distance_step2_gt_start.
 Qed.
 
 (* ================================================================== *)

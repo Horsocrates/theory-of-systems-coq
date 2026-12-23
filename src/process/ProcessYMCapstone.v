@@ -27,7 +27,7 @@ Open Scope Q_scope.
 (* ================================================================== *)
 
 (** ★ Seven properties named after the Clay requirements, as defined in gauge/ *)
-Theorem clay_7_of_7 :
+Theorem seven_named_properties_restated :
   os1_analyticity /\ os2_regularity /\ os3_covariance /\
   (forall (f : nat -> Q),
     0 <= weighted_sum_sq f (fun j => transfer_eigenvalue j 1 0) 1) /\
@@ -38,13 +38,13 @@ Theorem clay_7_of_7 :
 Proof. exact clay_requirements_complete. Qed.
 
 (** Individual members of that list *)
-Theorem clay_os1_imported : os1_analyticity.
+Theorem two_point_at_0_is_1 : os1_analyticity.
 Proof. exact clay_os1. Qed.
 
-Theorem clay_os2_imported : os2_regularity.
+Theorem two_point_le_1 : os2_regularity.
 Proof. exact clay_os2. Qed.
 
-Theorem clay_os3_imported : os3_covariance.
+Theorem two_point_refl : os3_covariance.
 Proof. exact clay_os3. Qed.
 
 Theorem clay_mass_gap_imported :
@@ -56,7 +56,7 @@ Proof. exact clay_mass_gap. Qed.
 (* ================================================================== *)
 
 (** ★ The last member of all_nine_gaps_closed: a positive difference *)
-Theorem nine_gaps_mass_gap : 0 < matrix_mass_gap 1 1 0.
+Theorem matrix_mass_gap_1_1_0_pos : 0 < matrix_mass_gap 1 1 0.
 Proof. exact (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 all_nine_gaps_closed)))))))). Qed.
 
 (** The specific mass gap values *)
@@ -109,7 +109,7 @@ Proof. exact step5_physical_mass_positive. Qed.
    → its value 289/384 and its sign.
    A derivation from A = exists to SU(2) is not stated in this file.
 
-   The seven named properties are the members of clay_7_of_7.
+   The seven named properties are the members of seven_named_properties_restated.
    The nine named items are the members of all_nine_gaps_closed.
    The value 289/384 is mass_gap_value_beta_1.
 
@@ -119,7 +119,7 @@ Proof. exact step5_physical_mass_positive. Qed.
    - The continuum theory is a horizon
 *)
 
-Theorem ym_from_existence :
+Theorem gap_1_1_0_pos_and_289_384 :
   0 < matrix_mass_gap 1 1 0 /\
   matrix_mass_gap 1 1 0 == 289 # 384.
 Proof.
@@ -129,7 +129,7 @@ Proof.
 Qed.
 
 (** gap_M0 is positive at beta = 1, 2; the dimension is not in the statement *)
-Theorem ym_3plus1D :
+Theorem gap_M0_pos_1_2_restated :
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof. exact step2_lattice_gap_positive. Qed.
 

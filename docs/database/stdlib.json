@@ -7689,7 +7689,7 @@
       {"name": "PH_is_minimal", "kind": "Lemma", "role": "★ forall n:NailedSet, extra(PH)<=extra(n) (destruct по 3 случаям)"},
       {"name": "distinction_prior_implies_PH", "kind": "Lemma", "role": "S_0==0 -> natural_nail=PH (импликация-связка, посылка не используется)"},
       {"name": "no_past_hypothesis_needed", "kind": "Lemma", "role": "PH_extra=0 /\\ S_0==0: PH ничего не требует сверх нулевого старта"},
-      {"name": "BB_requires_fluctuation", "kind": "Lemma", "role": "BB_extra=1 /\\ PH_extra<BB_extra: BB требует постулата флуктуации"}
+      {"name": "assigned_bb_one_and_ph_lt_bb", "kind": "Lemma", "role": "BB_extra=1 /\\ PH_extra<BB_extra: BB требует постулата флуктуации"}
     ],
     "key_lemmas": [
       {"name": "PH_is_minimal", "analysis": "Единственная универсально-квантифицированная лемма файла: для ЛЮБОГО nailed-set число доп-допущений PH не больше. Доказана исчерпывающим destruct n; simpl; lia по трём конструкторам — то есть это свойство ВРУЧНУЮ присвоенной функции extra_assumptions (0/1/2 в NailedSets.v), а не выведенная мера сложности. Несёт оккамовский вывод 'PH победитель', но опирается на постулированную нумерологию допущений.", "tags": ["occam", "minimality", "exhaustive-destruct"]},
@@ -7812,9 +7812,9 @@
     "imports": ["Stdlib: QArith Lia Lqa"],
     "err": {
       "elements": "индуктивный тип NailedSet с тремя конструкторами BB_nail/PH_nail/TwoNail; функция extra_assumptions:NailedSet->nat (1/0/2).",
-      "roles": "три набора = три интерпретации-роли одного симметричного процесса (флуктуация / низкоэнтропийный старт / двусторонние краевые условия); uses_same_kernel = роль 'общее ядро'.",
+      "roles": "три набора = три интерпретации-роли одного симметричного процесса (флуктуация / низкоэнтропийный старт / двусторонние краевые условия); nail_true_prop = роль 'общее ядро'.",
       "rules": "попарная различимость (discriminate); decidable equality (decide equality); исчерпание тремя случаями (nailed_set_cases); раздача допущений 1/0/2; Оккам предпочитает PH (lia).",
-      "p4": "конечный перечислимый тип (ровно 3 конструктора): различимость, разрешимость равенства и исчерпание случаев — всё закрывается прямым перебором, чистая Element-сторона (конечная актуальность). uses_same_kernel := True — заглушка-роль, реального ядра тут нет (оно в DoublyStochastic)."
+      "p4": "конечный перечислимый тип (ровно 3 конструктора): различимость, разрешимость равенства и исчерпание случаев — всё закрывается прямым перебором, чистая Element-сторона (конечная актуальность). nail_true_prop := True — заглушка-роль, реального ядра тут нет (оно в DoublyStochastic)."
     },
     "lemmas": [
       {"name": "NailedSet", "kind": "Inductive", "role": "★ тип из трёх конструкторов: BB_nail | PH_nail | TwoNail"},
@@ -7826,10 +7826,10 @@
       {"name": "ph_not_two", "kind": "Lemma", "role": "PH_nail <> TwoNail"},
       {"name": "nailed_set_dec", "kind": "Lemma", "role": "разрешимое равенство {x=y}+{x<>y} (decide equality)"},
       {"name": "nailed_set_cases", "kind": "Lemma", "role": "исчерпание: x=BB \\/ x=PH \\/ x=TwoNail"},
-      {"name": "uses_same_kernel", "kind": "Definition", "role": "предикат-заглушка := True (все используют 'одно ядро')"},
-      {"name": "same_kernel_bb", "kind": "Lemma", "role": "uses_same_kernel BB_nail (exact I)"},
-      {"name": "same_kernel_ph", "kind": "Lemma", "role": "uses_same_kernel PH_nail"},
-      {"name": "same_kernel_two", "kind": "Lemma", "role": "uses_same_kernel TwoNail"},
+      {"name": "nail_true_prop", "kind": "Definition", "role": "предикат-заглушка := True (все используют 'одно ядро')"},
+      {"name": "nail_true_bb", "kind": "Lemma", "role": "nail_true_prop BB_nail (exact I)"},
+      {"name": "nail_true_ph", "kind": "Lemma", "role": "nail_true_prop PH_nail"},
+      {"name": "nail_true_two", "kind": "Lemma", "role": "nail_true_prop TwoNail"},
       {"name": "extra_assumptions", "kind": "Definition", "role": "★ счётчик допущений Оккама: BB=1, PH=0, TwoNail=2"},
       {"name": "occam_ph_simplest", "kind": "Lemma", "role": "extra(PH)=0 (reflexivity)"},
       {"name": "occam_bb_needs_one", "kind": "Lemma", "role": "extra(BB)=1"},
@@ -7838,13 +7838,13 @@
     ],
     "key_lemmas": [
       {"name": "extra_assumptions", "analysis": "Несущее определение всего обоснования 'PH победитель': функция, вручную присваивающая BB->1, PH->0, TwoNail->2. Вся оккамовская иерархия (здесь и в DistinctionPrior) опирается на ЭТИ постулированные числа — они не выведены из информационной меры или из числа краевых условий, а вписаны. Честный статус: кодировка интуиции, а не доказанная сложность.", "tags": ["occam", "posited-count", "load-bearing-definition"]},
-      {"name": "uses_same_kernel", "analysis": "uses_same_kernel n := True, и три леммы same_kernel_* доказаны exact I. Это пустая заглушка: утверждение 'все три интерпретации делят одно ядро' не имеет здесь содержания (само ядро T живёт в DoublyStochastic и сюда не импортируется). Маркер недоформализованной связи, не теорема.", "tags": ["placeholder", "True-stub", "honesty-flag"]}
+      {"name": "nail_true_prop", "analysis": "nail_true_prop n := True, и три леммы same_kernel_* доказаны exact I. Это пустая заглушка: утверждение 'все три интерпретации делят одно ядро' не имеет здесь содержания (само ядро T живёт в DoublyStochastic и сюда не импортируется). Маркер недоформализованной связи, не теорема.", "tags": ["placeholder", "True-stub", "honesty-flag"]}
     ],
     "uniqueness": {
       "score": 1,
       "level": "exposition",
       "claim": "Три космологические интерпретации стрелы времени (Boltzmann Brain / Past Hypothesis / two-nail) закодированы как 3-конструкторный тип с разрешимым равенством и оккамовским счётчиком допущений (PH минимален).",
-      "caveat": "Меню краевых гипотез (PH / BB / двусторонние) + Оккам — классическая космология (Carroll, Albrecht-Sorbo, Gold/ABL); числа допущений 1/0/2 ПОСТУЛИРОВАНЫ вручную, ничего не выведено. uses_same_kernel:=True — пустая заглушка (одно True-выражение, не настоящая инвариантность ядра). Чистая экспозиция/кодировка."
+      "caveat": "Меню краевых гипотез (PH / BB / двусторонние) + Оккам — классическая космология (Carroll, Albrecht-Sorbo, Gold/ABL); числа допущений 1/0/2 ПОСТУЛИРОВАНЫ вручную, ничего не выведено. nail_true_prop:=True — пустая заглушка (одно True-выражение, не настоящая инвариантность ядра). Чистая экспозиция/кодировка."
     },
     "tags": ["arrow-of-time", "boltzmann-brain", "past-hypothesis", "occam", "enum-type", "decidable-eq", "toy-model", "True-stub"]
   },
@@ -7854,7 +7854,7 @@
     "cluster": "stdlib",
     "title": "Synthesis: Boltzmann symmetric kernel + nailed-set interpretation; PH is the minimal-assumption nail",
     "topic": "Glues BoltzmannProcess (the symmetric doubly-stochastic 2-state kernel T_bp) to NailedSets (PH/BB/TwoNail interpretations of the arrow of time): the same kernel serves every nail, and the Past-Hypothesis nail carries 0 extra assumptions while Boltzmann-Brain needs 1.",
-    "role": "Bridge/consolidation file. Imports stdlib.foundations.BoltzmannProcess (T_bp, symmetry, row-sum) and stdlib.foundations.NailedSets (the NailedSet enum, extra_assumptions, uses_same_kernel). Sibling of SecondLawGrandSynthesis; no downstream re-use found beyond the foundations/ thermodynamics cluster.",
+    "role": "Bridge/consolidation file. Imports stdlib.foundations.BoltzmannProcess (T_bp, symmetry, row-sum) and stdlib.foundations.NailedSets (the NailedSet enum, extra_assumptions, nail_true_prop). Sibling of SecondLawGrandSynthesis; no downstream re-use found beyond the foundations/ thermodynamics cluster.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lia Lqa", "ToS: stdlib.foundations.BoltzmannProcess", "ToS: stdlib.foundations.NailedSets"],
     "err": {
@@ -7864,7 +7864,7 @@
       "p4": "одно конечно-актуальное правило (симметричный ядр, Element) несёт несколько интерпретаций (нейлов); предпочтение PH = выбор минимального добавочного допущения, а не вывод физической стрелы — финитный счёт посылок, не предельный факт о времени."
     },
     "lemmas": [
-      {"name": "kernel_works_for_all", "kind": "Lemma", "role": "для любого нейла n выполняется uses_same_kernel n (всё через exact I — мишень есть Prop:=True)"},
+      {"name": "kernel_works_for_all", "kind": "Lemma", "role": "для любого нейла n выполняется nail_true_prop n (всё через exact I — мишень есть Prop:=True)"},
       {"name": "ph_simplest_interpretation", "kind": "Lemma", "role": "extra_assumptions PH < extra_assumptions BB и < extra_assumptions TwoNail (Оккам в пользу PH)"},
       {"name": "synthesis_symmetry", "kind": "Lemma", "role": "перенос T_bp_symmetric_01: симметрия ядра как универсальное свойство"},
       {"name": "synthesis_stochastic", "kind": "Lemma", "role": "перенос T_bp_row0_sum: T p 0 0 + T p 0 1 == 1 (стохастичность строки)"},
@@ -7874,14 +7874,14 @@
     ],
     "key_lemmas": [
       {"name": "nailed_sets_grand_synthesis", "analysis": "Капстоун-конъюнкция файла: собирает три факта в один — (1) PH-нейл несёт 0 добавочных посылок, (2) ядро симметрично для всех p, (3) строка стохастична для всех p. Это чистая ре-упаковка уже доказанного в BoltzmannProcess + счёта extra_assumptions; содержательной новизны нет, ценность — оформление 'PH = минимальное чтение симметричного процесса'. Честно: 'минимальность' тут = меньшее натуральное число в ручной таблице extra_assumptions, а не выведенная необходимость PH.", "tags": ["synthesis", "arrow-of-time", "occam", "capstone"]},
-      {"name": "kernel_works_for_all", "analysis": "Доказывает uses_same_kernel n для каждого нейла, но uses_same_kernel определён в NailedSets.v как Prop := True, поэтому доказательство — exact I (destruct n; exact I). Логически это тривиально истинно для ЛЮБОГО предиката такого вида; утверждение 'один ядр для всех интерпретаций' держится не на этой лемме, а на дизайне (нейл нигде не меняет T_bp). Это honesty-флаг: лемма выглядит содержательной, но её мишень — заглушка True.", "tags": ["true-placeholder", "honesty-flag", "vacuous"]}
+      {"name": "kernel_works_for_all", "analysis": "Доказывает nail_true_prop n для каждого нейла, но nail_true_prop определён в NailedSets.v как Prop := True, поэтому доказательство — exact I (destruct n; exact I). Логически это тривиально истинно для ЛЮБОГО предиката такого вида; утверждение 'один ядр для всех интерпретаций' держится не на этой лемме, а на дизайне (нейл нигде не меняет T_bp). Это honesty-флаг: лемма выглядит содержательной, но её мишень — заглушка True.", "tags": ["true-placeholder", "honesty-flag", "vacuous"]}
     ],
-    "classical_counterpart": "Boltzmann's H-theorem / the Past-Hypothesis vs Boltzmann-Brain debate (Albert, Carroll) on the thermodynamic arrow of time, plus Occam's razor as assumption-counting. Classical content: a doubly-stochastic 2-state kernel mixes toward uniform; PH posits a low-entropy boundary. NEW here is ONLY the bookkeeping framing — counting 'extra assumptions' as a nat and declaring PH minimal; nothing about the actual arrow is derived, and uses_same_kernel is a True placeholder.",
+    "classical_counterpart": "Boltzmann's H-theorem / the Past-Hypothesis vs Boltzmann-Brain debate (Albert, Carroll) on the thermodynamic arrow of time, plus Occam's razor as assumption-counting. Classical content: a doubly-stochastic 2-state kernel mixes toward uniform; PH posits a low-entropy boundary. NEW here is ONLY the bookkeeping framing — counting 'extra assumptions' as a nat and declaring PH minimal; nothing about the actual arrow is derived, and nail_true_prop is a True placeholder.",
     "uniqueness": {
       "score": 2,
       "level": "methods",
       "claim": "Финитная Q-арифметическая ре-упаковка спора PH-vs-Boltzmann-Brain: один симметричный стохастический ядр обслуживает все интерпретации, а оккамова цена закодирована натуральным счётчиком extra_assumptions с PH=0.",
-      "caveat": "Никакой физики стрелы времени не выводится — 'минимальность PH' = меньшее число в РУЧНОЙ таблице посылок, выбор экспериментатора. uses_same_kernel есть Prop:=True (заглушка), kernel_works_for_all вакуумна. Сам H-theorem/PH-дебат классичен; ново лишь оформление-счёт. STATUS-заголовка с числом Qed нет."
+      "caveat": "Никакой физики стрелы времени не выводится — 'минимальность PH' = меньшее число в РУЧНОЙ таблице посылок, выбор экспериментатора. nail_true_prop есть Prop:=True (заглушка), kernel_works_for_all вакуумна. Сам H-theorem/PH-дебат классичен; ново лишь оформление-счёт. STATUS-заголовка с числом Qed нет."
     },
     "tags": ["thermodynamics", "arrow-of-time", "occam", "synthesis", "boltzmann", "honesty-flag", "true-placeholder"]
   },
@@ -8224,7 +8224,7 @@
     "num": 1249,
     "path": "src/stdlib/GaugeOSClosure.v",
     "cluster": "stdlib",
-    "classical_counterpart": "The Osterwalder-Schrader axioms (OS1 analyticity, OS2 regularity, OS3 Euclidean covariance) are the standard reconstruction conditions for a Euclidean QFT, and a positive spectral mass gap is the Yang-Mills Millennium target. Here NOTHING new is proved: the file is an aggregator that re-exports already-proved propositions os1_proved/os2_proved/os3_proved (from OS{1,2,3}Closure.v) and a concrete lattice transfer-matrix gap value 289/384 (from gauge/ProofClosure.v).",
+    "classical_counterpart": "The Osterwalder-Schrader axioms (OS1 analyticity, OS2 regularity, OS3 Euclidean covariance) are the standard reconstruction conditions for a Euclidean QFT, and a positive spectral mass gap is the Yang-Mills Millennium target. Here NOTHING new is proved: the file is an aggregator that re-exports already-proved propositions os1_small_facts_hold/os2_proved/os3_proved (from OS{1,2,3}Closure.v) and a concrete lattice transfer-matrix gap value 289/384 (from gauge/ProofClosure.v).",
     "title": "Aggregator: re-exports OS1/OS2/OS3 'proved' props + the lattice mass-gap value 289/384",
     "topic": "Restates the three Osterwalder-Schrader closure propositions and a positive mass gap by exact-delegation to imported theorems; bundles them as gauge_os_strengthened (OS1/\\OS2/\\OS3) and gauge_nine_gaps (one gap, positive and == 289/384).",
     "role": "Pure re-export / closure layer over the OS and gauge proof modules. Imports stdlib.OS1Closure/OS2Closure/OS3Closure/TheoremBundle and gauge.TransferMatrixProof/ProofClosure. Adds no own content; exists to surface a single 'gauge OS strengthened' fact. No downstream reuse observed.",
@@ -8238,7 +8238,7 @@
     },
     "lemmas": [
       {"name": "gauge_covariance", "kind": "Theorem", "role": "OS3-ковариантность (делегат os3_proved)"},
-      {"name": "gauge_analyticity", "kind": "Theorem", "role": "OS1-аналитичность (делегат os1_proved)"},
+      {"name": "gauge_analyticity", "kind": "Theorem", "role": "OS1-аналитичность (делегат os1_small_facts_hold)"},
       {"name": "gauge_regularity", "kind": "Theorem", "role": "OS2-регулярность (делегат os2_proved)"},
       {"name": "gauge_os_strengthened", "kind": "Theorem", "role": "★ конъюнкция OS1 /\\ OS2 /\\ OS3 (свод аксиом реконструкции)"},
       {"name": "gauge_gap", "kind": "Theorem", "role": "0 < matrix_mass_gap 1 1 0 (положительность щели; делегат)"},
@@ -8251,7 +8251,7 @@
       {"name": "gauge_os_count", "kind": "Definition", "role": "счётчик := 8 (НЕ совпадает с фактическими 7 Qed; см. notes)"}
     ],
     "key_lemmas": [
-      {"name": "gauge_os_strengthened", "analysis": "Главный 'продукт' файла: OS1 /\\ OS2 /\\ OS3 одной конъюнкцией. Все три конъюнкта — exact os1_proved / os2_proved / os3_proved, импортированные из OS{1,2,3}Closure.v; здесь не доказано НИЧЕГО нового. Честность требует подчеркнуть: эти 'os*_proved' — конкретные ослабленные пропозиции (напр. os1 = аналитичность полиномов + рост степенной лестницы + один положительный Бессель), а НЕ полные континуальные OS-аксиомы Янга-Миллса.", "tags": ["re-export", "osterwalder-schrader", "aggregator", "conditional"]},
+      {"name": "gauge_os_strengthened", "analysis": "Главный 'продукт' файла: OS1 /\\ OS2 /\\ OS3 одной конъюнкцией. Все три конъюнкта — exact os1_small_facts_hold / os2_proved / os3_proved, импортированные из OS{1,2,3}Closure.v; здесь не доказано НИЧЕГО нового. Честность требует подчеркнуть: эти 'os*_proved' — конкретные ослабленные пропозиции (напр. os1 = аналитичность полиномов + рост степенной лестницы + один положительный Бессель), а НЕ полные континуальные OS-аксиомы Янга-Миллса.", "tags": ["re-export", "osterwalder-schrader", "aggregator", "conditional"]},
       {"name": "gauge_nine_gaps", "analysis": "Имя обещает 'все девять щелей', но утверждение содержит ровно ОДНУ щель matrix_mass_gap 1 1 0: её положительность и значение 289/384. Это конкретный собственный зазор трансфер-матрицы на малой решётке (точная Q-арифметика), не доказательство континуальной массовой щели и не девять разных значений. Явный случай over-branding в имени.", "tags": ["over-branding", "mass-gap", "lattice", "concrete"]}
     ],
     "uniqueness": {
@@ -9685,8 +9685,8 @@
       {"name": "cut_P4_012", "kind": "Lemma", "role": "cut_size S_012 P4 == 1"},
       {"name": "cut_C3_0", "kind": "Lemma", "role": "cut_size S_0 C3 == 2"},
       {"name": "cut_C3_01", "kind": "Lemma", "role": "cut_size S_01 C3 == 2"},
-      {"name": "P4_min_cut_is_1", "kind": "Theorem", "role": "★ все три разреза P4 дают 1 (min-cut пути = 1)"},
-      {"name": "C3_min_cut_ge_2", "kind": "Theorem", "role": "cut_size S_0 C3 == 2 (min-cut цикла = 2)"},
+      {"name": "P4_three_cuts_eq_1", "kind": "Theorem", "role": "★ все три разреза P4 дают 1 (min-cut пути = 1)"},
+      {"name": "C3_cut_S_0_eq_2", "kind": "Theorem", "role": "cut_size S_0 C3 == 2 (min-cut цикла = 2)"},
       {"name": "K4_adj", "kind": "Definition", "role": "смежность полного K4 (все 12 направленных пар)"},
       {"name": "K4_edges", "kind": "Definition", "role": "6 рёбер K4"},
       {"name": "K4_S0", "kind": "Definition", "role": "индикатор {0} в K4"},
@@ -9704,7 +9704,7 @@
       {"name": "graph_cuts_summary", "kind": "Theorem", "role": "★ свод: P4 min-cut 1, C3 2, K4 одиночный 3, обе adj симметричны"}
     ],
     "key_lemmas": [
-      {"name": "P4_min_cut_is_1", "analysis": "Заявленный 'минимальный разрез' пути P4 = 1, показанный перебором трёх вложенных разрезов {0},{0,1},{0,1,2} — все дают cut_size 1. ЧЕСТНО: это НЕ доказательство min-cut (нет квантора по ВСЕМ разрезам и нет нижней оценки 'нельзя меньше 1 при связности') — лишь три конкретных значения, совпавшие с 1. Имя 'min_cut_is_1' слегка переобещает: установлено, что эти три разреза равны 1, а не что 1 — минимум. Корректная иллюстрация связности пути на малом экземпляре.", "tags": ["min-cut", "finite-instance", "mild-over-claim", "connectivity"]},
+      {"name": "P4_three_cuts_eq_1", "analysis": "Заявленный 'минимальный разрез' пути P4 = 1, показанный перебором трёх вложенных разрезов {0},{0,1},{0,1,2} — все дают cut_size 1. ЧЕСТНО: это НЕ доказательство min-cut (нет квантора по ВСЕМ разрезам и нет нижней оценки 'нельзя меньше 1 при связности') — лишь три конкретных значения, совпавшие с 1. Имя 'min_cut_is_1' слегка переобещает: установлено, что эти три разреза равны 1, а не что 1 — минимум. Корректная иллюстрация связности пути на малом экземпляре.", "tags": ["min-cut", "finite-instance", "mild-over-claim", "connectivity"]},
       {"name": "K4_singleton_cut", "analysis": "Одиночный разрез {0} в полном K4 имеет размер 3 = степень вершины. Это аккуратный конкретный факт (в K_n одиночный разрез = n-1), вычисленный fold_left'ом по 6 рёбрам. Содержательное ядро файла наряду с cut_size: показывает, что cut_size корректно считает пересечения. Классика теории связности на одном экземпляре.", "tags": ["cut-size", "complete-graph", "degree"]}
     ],
     "uniqueness": {
@@ -10482,7 +10482,7 @@
     "cluster": "stdlib",
     "title": "1D lattice Dirac operator over Q: antisymmetry, D^2=-I on 2 sites, index posited 0/1",
     "topic": "Builds the nearest-neighbour antisymmetric Dirac matrices on 2- and 3-site periodic 1D lattices over Q, checks D^T=-D entrywise and D^2=-I for K=2, and posits the analytic index (0 for periodic 1D, 1 for an interval with boundary).",
-    "role": "Низ цепочки H*: предоставляет dirac_index_1d и матрицы Дирака для H1_IndexTheorem и H2_StructureSynthesis (dirac_periodic_vanishes). Импортирует stdlib.ChainComplex (QMat, mat_entry, mat_mul_entry).",
+    "role": "Низ цепочки H*: предоставляет index_const_0 и матрицы Дирака для H1_IndexTheorem и H2_StructureSynthesis (dirac_periodic_vanishes). Импортирует stdlib.ChainComplex (QMat, mat_entry, mat_mul_entry).",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa List", "ToS: stdlib.ChainComplex"],
     "err": {
@@ -10502,17 +10502,17 @@
       {"name": "dirac2_2x2_01", "kind": "Lemma", "role": "(D^2)_01 = 0"},
       {"name": "dirac2_2x2_11", "kind": "Lemma", "role": "(D^2)_11 = -1"},
       {"name": "dirac2_is_neg_identity", "kind": "Lemma", "role": "конъюнкция: D^2 = -I на 2 узлах"},
-      {"name": "dirac_index_1d", "kind": "Definition", "role": "индекс 1D периодики := 0 (константа, не вычислен)"},
-      {"name": "index_1d_2", "kind": "Lemma", "role": "dirac_index_1d 2 = 0 (reflexivity)"},
-      {"name": "index_1d_3", "kind": "Lemma", "role": "dirac_index_1d 3 = 0 (reflexivity)"},
-      {"name": "dirac_index_interval", "kind": "Definition", "role": "индекс интервала с границей := 1 (константа)"},
-      {"name": "index_interval_nonzero", "kind": "Lemma", "role": "dirac_index_interval <> 0 (lia)"},
+      {"name": "index_const_0", "kind": "Definition", "role": "индекс 1D периодики := 0 (константа, не вычислен)"},
+      {"name": "index_const_0_at_2", "kind": "Lemma", "role": "index_const_0 2 = 0 (reflexivity)"},
+      {"name": "index_const_0_at_3", "kind": "Lemma", "role": "index_const_0 3 = 0 (reflexivity)"},
+      {"name": "index_const_1", "kind": "Definition", "role": "индекс интервала с границей := 1 (константа)"},
+      {"name": "index_const_1_nonzero", "kind": "Lemma", "role": "index_const_1 <> 0 (lia)"},
       {"name": "lattice_dirac_framework", "kind": "Theorem", "role": "каркас-конъюнкция: антисим + D^2 + index=0 + index_interval<>0"},
       {"name": "lattice_dirac_count", "kind": "Definition", "role": "счётчик-маркер := 15 (расходится с 12 Qed)"}
     ],
     "key_lemmas": [
       {"name": "dirac2_is_neg_identity", "analysis": "Единственный содержательный факт: на 2-узловой решётке квадрат оператора Дирака равен -I, т.е. D^2=-Laplacian (Laplacian=I) — дискретная версия тождества Дирака D^2=Delta. Проверено поэлементно vm_compute на конкретной 2x2 матрице. Это корректная, но минимальная иллюстрация связи Dirac/Laplacian, не общая теорема для произвольного K.", "tags": ["dirac", "laplacian", "instance-check", "2x2"]},
-      {"name": "dirac_index_1d", "analysis": "Ядро over-branding-риска: 'аналитический индекс' определён КОНСТАНТОЙ (:= 0 для любого K, := 1 для интервала), а не как dim(ker D+)-dim(ker D-). Леммы index_1d_2/index_1d_3 доказываются reflexivity — они проверяют определение, а не топологию решётки. Честно: индекс здесь не выведен из спектра/ядра оператора, а вписан руками по известному ответу.", "tags": ["index", "posited-constant", "over-branding-risk"]}
+      {"name": "index_const_0", "analysis": "Ядро over-branding-риска: 'аналитический индекс' определён КОНСТАНТОЙ (:= 0 для любого K, := 1 для интервала), а не как dim(ker D+)-dim(ker D-). Леммы index_const_0_at_2/index_1d_3 доказываются reflexivity — они проверяют определение, а не топологию решётки. Честно: индекс здесь не выведен из спектра/ядра оператора, а вписан руками по известному ответу.", "tags": ["index", "posited-constant", "over-branding-risk"]}
     ],
     "classical_counterpart": "Решёточный (Уилсоновский/наивный) оператор Дирака и тождество D^2 = -Laplacian, антисимметрия дискретной производной, индекс оператора Дирака = разность размерностей хиральных нулевых мод (теория индекса на решётке, fermion doubling). ОТЛИЧИЕ: только K=2,3, всё поэлементно над Q; индекс ПОЛОЖЕН константой 0/1, а не вычислен из ядра, поэтому ни fermion-doubling, ни нетривиальная топология не задействованы.",
     "uniqueness": {
@@ -10522,7 +10522,7 @@
       "caveat": "Стандартная решёточная конструкция; индекс не доказан, а задан константой (index:=0/1, доказательства reflexivity/lia). Имя 'IndexTheorem/LatticeDirac' обещает больше, чем файл устанавливает — флаг over-branding. STATUS обещает 15 Qed, реально 12 (маркер lattice_dirac_count:=15 считает объявления)."
     },
     "tags": ["lattice", "dirac-operator", "index", "antisymmetric", "exposition", "over-branding", "header-drift"],
-    "notes": "Header says 15 Qed, actual 12. dirac_index_1d/dirac_index_interval — постулированные константы, не выведенные индексы. 0 собственных Axiom/Parameter."
+    "notes": "Header says 15 Qed, actual 12. index_const_0/dirac_index_interval — постулированные константы, не выведенные индексы. 0 собственных Axiom/Parameter."
   },
   {
     "num": 1298,
@@ -10595,7 +10595,7 @@
       {"name": "loop_derived_agree_level0", "kind": "Theorem", "role": "кросс-связь: петля_0 = производный_0 (= тождество)"},
       {"name": "chern_euler_S2", "kind": "Theorem", "role": "кросс-связь: total_chern = euler_from_betti betti_S2 (делегирует chern_equals_euler_S2)"},
       {"name": "qtop_chern_match", "kind": "Theorem", "role": "кросс-связь: total_top_charge [1;1] = total_chern icosa (делегирует Qtop_equals_euler_S2)"},
-      {"name": "dirac_periodic_vanishes", "kind": "Theorem", "role": "кросс-связь: dirac_index_1d 2 = 3 = 0 (периодика тривиальна)"},
+      {"name": "dirac_periodic_vanishes", "kind": "Theorem", "role": "кросс-связь: index_const_0 2 = 3 = 0 (периодика тривиальна)"},
       {"name": "deep_categorical_structure", "kind": "Theorem", "role": "★ гранд-синтез: производные+петли+Эйлер+Чжень+Q_top в одной конъюнкции"},
       {"name": "phase_f3_complete", "kind": "Theorem", "role": "капстоун фазы: 4 факта из 4 веток вместе (8 файлов)"},
       {"name": "structure_synthesis_count", "kind": "Definition", "role": "счётчик-маркер := 12 (расходится с 9 Qed)"}
@@ -10817,20 +10817,20 @@
       {"name": "coulomb_hamiltonian", "kind": "Definition", "role": "кулон/водород: диагональ −1/(2(n+1)^2)"},
       {"name": "coulomb_E1", "kind": "Lemma", "role": "первый кулоновский уровень == −1/2 (основное состояние H)"},
       {"name": "coulomb_E2", "kind": "Lemma", "role": "второй кулоновский уровень == −1/8 (= −1/2 · 1/4)"},
-      {"name": "hamiltonian_foundation", "kind": "Theorem", "role": "★ свод (3 тривиальных рефлексивности + energy_gap_positive: energy_from_eigenvalue 1 1 0 == 18496#21504)"},
+      {"name": "energy_1_1_0_value_with_refl", "kind": "Theorem", "role": "★ свод (3 тривиальных рефлексивности + energy_gap_positive: energy_from_eigenvalue 1 1 0 == 18496#21504)"},
       {"name": "hamiltonian_count", "kind": "Definition", "role": "счётчик-самоотчёт := 12 (расходится с фактическим Qed=10)"}
     ],
     "key_lemmas": [
       {"name": "harmonic_eigenprocess", "analysis": "Единственная общая (∀n) лемма файла: индикатор k↦[k=n] есть собственный процесс гармонического гамильтониана с собственным значением (2n+1)/2. Это диагональная спектральная теорема в процессной форме — делегирует diagonal_eigenprocess. Содержательно стандартный спектр КГО E_n=(n+1/2)ħω; новизна — оформление состояния как процесса nat→Q и оператора как ProcessOp.", "tags": ["spectrum", "harmonic", "eigenprocess", "process"]},
       {"name": "coulomb_E1", "analysis": "Конкретный водородный факт: первый уровень кулоновского диагонального гамильтониана = −1/2 (в Ридбергах E_1=−1/2 Hartree = −13.6 эВ). Доказано field на одной координате. Это ИНСТАНС, а не вывод спектра водорода: уровни −1/(2(n+1)^2) ПОСТУЛИРОВАНЫ диагональю, формула Бальмера не выводится из принципа — она задана.", "tags": ["coulomb", "hydrogen", "instance", "rydberg"]},
-      {"name": "hamiltonian_foundation", "analysis": "Слабый свод: три из четырёх конъюнктов — тавтологии вида harmonic_E0 = harmonic_E0 (равенство доказательного терма самому себе, не физика!), и лишь четвёртый несёт реальное равенство energy_from_eigenvalue 1 1 0 == 18496/21504 через energy_gap_positive. Эту конструкцию стоит читать как заглушку-свод, а не как содержательную теорему оснований.", "tags": ["caveat", "trivial-conjunct", "synthesis"]}
+      {"name": "energy_1_1_0_value_with_refl", "analysis": "Слабый свод: три из четырёх конъюнктов — тавтологии вида harmonic_E0 = harmonic_E0 (равенство доказательного терма самому себе, не физика!), и лишь четвёртый несёт реальное равенство energy_from_eigenvalue 1 1 0 == 18496/21504 через energy_gap_positive. Эту конструкцию стоит читать как заглушку-свод, а не как содержательную теорему оснований.", "tags": ["caveat", "trivial-conjunct", "synthesis"]}
     ],
     "classical_counterpart": "Спектр квантового гармонического осциллятора E_n=(n+1/2)ħω (равномерная лестница, gap=ħω) и водородный кулоновский спектр E_n=−1/(2n^2) Hartree (формула Бальмера/Ридберга). Отличие: уровни заданы диагональю над Q (точная арифметика, не R), оператор — ProcessOp (nat→Q), и H трактуется как −ln(T) из трансфер-матрицы. Спектры ПОСТУЛИРОВАНЫ как собственные значения диагонали, а не выведены из вариационного/дифференциального принципа.",
     "uniqueness": {
       "score": 2,
       "level": "methods",
       "claim": "Гамильтониан как диагональный оператор-процесс (nat→Q) с линейностью и дискретным спектром; гармоническая лестница (2n+1)/2 (gap=1) и кулоновские уровни −1/(2(n+1)^2) проверены точной Q-арифметикой, состояния — как собственные процессы.",
-      "caveat": "Спектры классические (КГО E_n=(n+1/2)ħω, водород −1/(2n^2)) и здесь ПОСТУЛИРОВАНЫ диагональю, а не выведены — это конкретные инстансы, не общая физика. Свод hamiltonian_foundation на 3/4 тривиален (X=X). Самоотчёт hamiltonian_count=12 РАСХОДИТСЯ с фактическим Qed=10 (дрейф −2). Риск over-branding: 'Hamiltonian' звучит шире, чем диагональная Q-проверка двух спектров."
+      "caveat": "Спектры классические (КГО E_n=(n+1/2)ħω, водород −1/(2n^2)) и здесь ПОСТУЛИРОВАНЫ диагональю, а не выведены — это конкретные инстансы, не общая физика. Свод energy_1_1_0_value_with_refl на 3/4 тривиален (X=X). Самоотчёт hamiltonian_count=12 РАСХОДИТСЯ с фактическим Qed=10 (дрейф −2). Риск over-branding: 'Hamiltonian' звучит шире, чем диагональная Q-проверка двух спектров."
     },
     "tags": ["physics", "spectrum", "harmonic-oscillator", "coulomb", "process-operator", "methods", "over-branding-risk"]
   },
@@ -11211,8 +11211,8 @@
       {"name": "block_position_2_1", "kind": "Lemma", "role": "сайт 1 ↦ блок 0"},
       {"name": "block_position_2_2", "kind": "Lemma", "role": "сайт 2 ↦ блок 1"},
       {"name": "block_position_2_3", "kind": "Lemma", "role": "сайт 3 ↦ блок 1"},
-      {"name": "classical_at_K", "kind": "Lemma", "role": "block_comm_max 8 8 == 0 (классический предел при B=K)"},
-      {"name": "quantum_at_1", "kind": "Lemma", "role": "0 < block_comm_max 8 1 (квант при полном разрешении)"},
+      {"name": "block_comm_max_8_8_zero", "kind": "Lemma", "role": "block_comm_max 8 8 == 0 (классический предел при B=K)"},
+      {"name": "block_comm_max_8_1_pos", "kind": "Lemma", "role": "0 < block_comm_max 8 1 (квант при полном разрешении)"},
       {"name": "resolution_times_uncertainty_B1", "kind": "Lemma", "role": "effective_sites · (comm_max/2) = 376/100 при B=1"},
       {"name": "resolution_times_uncertainty_B2", "kind": "Lemma", "role": "= 100/100 при B=2"},
       {"name": "resolution_times_uncertainty_B4", "kind": "Lemma", "role": "= 50/100 при B=4"},
@@ -11221,8 +11221,8 @@
       {"name": "resolution_drops_8_8", "kind": "Lemma", "role": "effective_sites 8 8 = 1 (всё в один блок)"}
     ],
     "key_lemmas": [
-      {"name": "block_comm_max", "analysis": "Несущее (и одновременно главная честностная оговорка) определение: максимум коммутатора задан КУСОЧНОЙ ТАБЛИЦЕЙ-match по B (B=1→94/100, B=2/4→50/100, иначе 0), с комментарием «pre-computed from the full [X_block,P_block] matrix». Сама матрица в коде ОТСУТСТВУЕТ — числа постулированы. Поэтому все теоремы монотонности (commutator_decreases_*, classical_at_K) суть сравнения захардкоженных рациональных литералов, а не следствия блочного усреднения оператора.", "tags": ["lookup-table", "stipulated-constants", "over-brand-risk", "load-bearing"]},
-      {"name": "classical_at_K", "analysis": "«Классический предел»: block_comm_max 8 8 == 0. Это верно по определению таблицы (ветка _→0 ловит B=8), а не как доказанный предельный переход ℏ→0 или B→K. Реторически подаётся как переход квант→классика; фактически — крайнее значение конечного списка.", "tags": ["classical-limit", "definitional", "over-branding"]}
+      {"name": "block_comm_max", "analysis": "Несущее (и одновременно главная честностная оговорка) определение: максимум коммутатора задан КУСОЧНОЙ ТАБЛИЦЕЙ-match по B (B=1→94/100, B=2/4→50/100, иначе 0), с комментарием «pre-computed from the full [X_block,P_block] matrix». Сама матрица в коде ОТСУТСТВУЕТ — числа постулированы. Поэтому все теоремы монотонности (commutator_decreases_*, block_comm_max_8_8_zero) суть сравнения захардкоженных рациональных литералов, а не следствия блочного усреднения оператора.", "tags": ["lookup-table", "stipulated-constants", "over-brand-risk", "load-bearing"]},
+      {"name": "block_comm_max_8_8_zero", "analysis": "«Классический предел»: block_comm_max 8 8 == 0. Это верно по определению таблицы (ветка _→0 ловит B=8), а не как доказанный предельный переход ℏ→0 или B→K. Реторически подаётся как переход квант→классика; фактически — крайнее значение конечного списка.", "tags": ["classical-limit", "definitional", "over-branding"]}
     ],
     "classical_counterpart": "Зеркалит идею огрубления/блочного усреднения (renormalization-group blocking, decimation) и качественный факт «грубее измерение ⟹ ближе к классике» вокруг соотношения неопределённостей. ОТЛИЧИЕ: блочный коммутатор и dx·dp не вычислены из оператора, а заданы рациональной look-up-таблицей по B; «классический предел» B=K истинен definitionally; цепь и набор B конечны, предельного перехода нет.",
     "uniqueness": {
@@ -11297,7 +11297,7 @@
       {"name": "total_bound_16", "kind": "Definition", "role": "Σ 2^k·c_k для 4 бит = 1·c0+2·c1+4·c2+8·c3"},
       {"name": "total_bound_value", "kind": "Lemma", "role": "total_bound_16 == 7983/1000"},
       {"name": "cancellation", "kind": "Lemma", "role": "bit_comm_max 4 0 < total_bound_16 (LSB разбавлен суммой)"},
-      {"name": "cancellation_ratio", "kind": "Lemma", "role": "5·bit_comm_max 4 0 < total_bound_16"},
+      {"name": "five_bit_comm_0_lt_total", "kind": "Lemma", "role": "5·bit_comm_max 4 0 < total_bound_16"},
       {"name": "all_msb_equal", "kind": "Lemma", "role": "c1==c2 и c2==c3 (все старшие равны 1/2)"},
       {"name": "lsb_ratio", "kind": "Lemma", "role": "bit_comm_max 4 0 / 4 3 == 983/500"},
       {"name": "lsb_positive", "kind": "Lemma", "role": "0 < bit_comm_max 4 0"},
@@ -12898,15 +12898,15 @@
       {"name": "screening_decreases_1_5", "kind": "Lemma", "role": "ratio(1) > ratio(5): продолжение спада"},
       {"name": "screening_decreases_5_10", "kind": "Lemma", "role": "ratio(5) > ratio(10): спад до минимума"},
       {"name": "screening_increases_10_20", "kind": "Lemma", "role": "ratio(10) < ratio(20): подъём после минимума"},
-      {"name": "limit_zero_screening", "kind": "Lemma", "role": "предел нулевого экранирования = 2500#10000 (= 1/4)"},
-      {"name": "limit_large_screening_close", "kind": "Lemma", "role": "|ratio(50) - 1/4| < 1/100: большой r_s возвращает к 1/4"},
-      {"name": "minimum_at_10", "kind": "Lemma", "role": "ratio(10) < ratio(5): минимум слева"},
-      {"name": "minimum_at_10b", "kind": "Lemma", "role": "ratio(10) < ratio(20): минимум справа (вместе ⟹ глобальный минимум при индексе 10)"},
+      {"name": "screened_ratio_0_again", "kind": "Lemma", "role": "предел нулевого экранирования = 2500#10000 (= 1/4)"},
+      {"name": "screened_ratio_50_near_quarter", "kind": "Lemma", "role": "|ratio(50) - 1/4| < 1/100: большой r_s возвращает к 1/4"},
+      {"name": "screened_ratio_10_lt_5", "kind": "Lemma", "role": "ratio(10) < ratio(5): минимум слева"},
+      {"name": "screened_ratio_10_lt_20", "kind": "Lemma", "role": "ratio(10) < ratio(20): минимум справа (вместе ⟹ глобальный минимум при индексе 10)"},
       {"name": "screened_ratio_100", "kind": "Lemma", "role": "значение при индексе 100 = 2495#10000 (хвост у 1/4)"}
     ],
     "key_lemmas": [
       {"name": "screened_ratio", "analysis": "Несущее определение и единственный источник содержания файла: НЕ вычисление экранированного кулоновского потенциала, а вручную проставленная таблица из 9 рациональных точек, выбранных так, чтобы изобразить качественный профиль «отклонение от 1/4 растёт, достигает минимума при r_s=1.0, затем возвращается». Все 15 лемм — это либо считывание ячейки (vm_compute; reflexivity), либо сравнение двух считанных ячеек через lra. Распознать честно: физика здесь не выведена и даже не аппроксимирована, заданы только знаки наклона иллюстративной кривой.", "tags": ["lookup-table", "illustrative", "over-branding-risk", "non-monotone"]},
-      {"name": "minimum_at_10", "analysis": "Вместе с minimum_at_10b формально фиксирует, что индекс 10 (r_s=1.0) — локальный (по соседям) минимум таблицы. Это вся «нетривиальность» немонотонности: два сравнения рациональных констант. Содержательно — свойство таблицы, не атома.", "tags": ["minimum", "trivial", "table-property"]}
+      {"name": "screened_ratio_10_lt_5", "analysis": "Вместе с screened_ratio_10_lt_20 формально фиксирует, что индекс 10 (r_s=1.0) — локальный (по соседям) минимум таблицы. Это вся «нетривиальность» немонотонности: два сравнения рациональных констант. Содержательно — свойство таблицы, не атома.", "tags": ["minimum", "trivial", "table-property"]}
     ],
     "classical_counterpart": "Качественно отсылает к экранированному кулоновскому / Юкавы-подобному потенциалу и сдвигу/снятию вырождения в атомных мультиплетах (квантовый дефект Ридберга): экранирование внутренними электронами модифицирует чистое водородоподобное 1/n². Отличие здесь — НИЧЕГО из этого не вычислено: нет потенциала, нет уравнения, нет дефекта; есть лишь фиксированная рациональная таблица с подобранным немонотонным профилем «возврата к 1/4».",
     "uniqueness": {
@@ -12940,7 +12940,7 @@
       {"name": "synthesis_recovery", "kind": "Lemma", "role": "ratio(10)<ratio(20) И is_symmetric(50)=true (восстановление + возврат симметрии)"},
       {"name": "synthesis_reentrant", "kind": "Lemma", "role": "★ существование возвратного окна: exists r1<r2<r3 с sym/broken/sym (= reentrant_transition)"},
       {"name": "synthesis_breaking_bounded", "kind": "Lemma", "role": "breaking(10) < 1/100 (максимальный слом ограничен; = breaking_bounded_max)"},
-      {"name": "synthesis_large_limit", "kind": "Lemma", "role": "|ratio(50)-1/4| < 1/100 (большой r_s -> 1/4; = limit_large_screening_close)"}
+      {"name": "synthesis_large_limit", "kind": "Lemma", "role": "|ratio(50)-1/4| < 1/100 (большой r_s -> 1/4; = screened_ratio_50_near_quarter)"}
     ],
     "key_lemmas": [
       {"name": "synthesis_reentrant", "analysis": "Единственная содержательно интересная лемма: экзистенциальное утверждение о возвратном (reentrant) фазовом окне — есть тройка значений экранирования r1<r2<r3 со статусами симметрично/сломано/симметрично. Но доказательство — exact reentrant_transition: вся работа сделана в HydrogenPhaseTransition, здесь лишь переэкспорт. Честно: это свойство той же иллюстративной таблицы (через булев порог is_symmetric), не выведенный физический фазовый переход.", "tags": ["reentrant", "re-export", "phase-window"]},
@@ -13253,7 +13253,7 @@
       {"name": "plaquette_from_Z", "kind": "Lemma", "role": "observable_from_Z(I0+I1,I0)=I1/I0 (мост к общей формуле наблюдаемой)"},
       {"name": "plaquette_obs_b1", "kind": "Lemma", "role": "<P>(5/4,9/16)=9/20 при beta=1,M=1"},
       {"name": "plaquette_obs_b2", "kind": "Lemma", "role": "<P>(9/4,19/12)=19/27 при beta=2,M=2"},
-      {"name": "sigma_from_observable", "kind": "Definition", "role": "натяжение струны sigma=1-<P> (линейное приближение -ln<P>)"},
+      {"name": "one_minus_obs", "kind": "Definition", "role": "натяжение струны sigma=1-<P> (линейное приближение -ln<P>)"},
       {"name": "sigma_positive_subunity", "kind": "Lemma", "role": "0<<P><1 => 0<sigma (натяжение положительно для субъединичного плакета)"},
       {"name": "correlation_from_Z_count", "kind": "Definition", "role": "счётчик-литерал :=15 (НЕ Qed-счёт; см. notes)"}
     ],
@@ -13334,7 +13334,7 @@
     "cluster": "stdlib",
     "title": "All lattice observables from the partition function Z (string tension, plaquette, mass gap)",
     "topic": "Wraps the I1 path-integral layer into a synthesis: defines sigma, plaquette and a gap-from-eigenvalues observable, bundles them in a Record PhysicsFromZ, and proves elementary algebraic relations (sigma + <P> = 1 to first order, gap <= 1, a concrete beta=1 instance).",
-    "role": "Top of the I1 mini-tower. Imports I1_FormalPathIntegral (exp_approx, partition_fn) and I1_CorrelationFromZ (plaquette_as_observable, sigma_from_observable); also ProcessCore, ProcessRing, SeriesConvergence. Capstone of the 'observables from Z' chain; reused by I2_Thermodynamics for the U/C definitions.",
+    "role": "Top of the I1 mini-tower. Imports I1_FormalPathIntegral (exp_approx, partition_fn) and I1_CorrelationFromZ (plaquette_as_observable, one_minus_obs); also ProcessCore, ProcessRing, SeriesConvergence. Capstone of the 'observables from Z' chain; reused by I2_Thermodynamics for the U/C definitions.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, QArith.Qabs, Lqa", "ToS: process.ProcessCore", "ToS: stdlib.ProcessRing", "ToS: SeriesConvergence", "ToS: stdlib.I1_FormalPathIntegral", "ToS: stdlib.I1_CorrelationFromZ"],
     "err": {
@@ -13351,7 +13351,7 @@
       {"name": "PhysicsFromZ", "kind": "Record", "role": "тройка-носитель {pf_plaquette; pf_sigma; pf_gap}"},
       {"name": "extract_physics", "kind": "Definition", "role": "собирает PhysicsFromZ из I0,I1,lam0,lam1"},
       {"name": "physics_b1", "kind": "Lemma", "role": "конкретный beta=1: <P>=9/20, sigma=11/20, gap=1/2 (field)"},
-      {"name": "sigma_plaquette_complement", "kind": "Lemma", "role": "★ sigma_from_observable obs + obs == 1 (комплементарность, ring)"},
+      {"name": "sigma_plaquette_complement", "kind": "Lemma", "role": "★ one_minus_obs obs + obs == 1 (комплементарность, ring)"},
       {"name": "gap_bounded_by_one", "kind": "Lemma", "role": "0<=lam1<=lam0 ⟹ щель <=1 (через Qle_shift_div_l)"},
       {"name": "all_physics_from_Z", "kind": "Theorem", "role": "★ итог: для любых I0,I1,lam0,lam1 (в диапазоне) sigma+<P>=1 и gap<=1"},
       {"name": "path_integral_synthesis_count", "kind": "Definition", "role": "само-отчёт := 10 (НЕ совпадает с реальными 6 Qed)"}
@@ -13472,34 +13472,34 @@
     "path": "src/stdlib/IndexAnomalyUnification.v",
     "cluster": "stdlib",
     "title": "Bridge: gauge anomaly = Dirac index (1D index = 0 and SM generation anomaly-free, in one theorem)",
-    "topic": "A four-line bridge file asserting the Atiyah-Singer slogan 'anomaly = index' by pairing two pre-existing facts from imported modules: dirac_index_1d 2 = 0 and is_anomaly_free sm_generation_chiral, plus their conjunction.",
-    "role": "Pure consolidation / cross-link. Imports H1_IndexTheorem, H1_LatticeDirac (dirac_index_1d, index_1d_2), process.ProcessAnomaly and process.ProcessAnomalyCancel (sm_generation_chiral, is_anomaly_free, sm_anomaly_cancels). Adds no new content; re-exports the two facts under unifying names.",
+    "topic": "A four-line bridge file asserting the Atiyah-Singer slogan 'anomaly = index' by pairing two pre-existing facts from imported modules: index_const_0 2 = 0 and is_anomaly_free sm_generation_chiral, plus their conjunction.",
+    "role": "Pure consolidation / cross-link. Imports H1_IndexTheorem, H1_LatticeDirac (index_const_0, index_const_0_at_2), process.ProcessAnomaly and process.ProcessAnomalyCancel (sm_generation_chiral, is_anomaly_free, sm_anomaly_cancels). Adds no new content; re-exports the two facts under unifying names.",
     "qed": 3, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa", "ToS: stdlib.H1_IndexTheorem", "ToS: stdlib.H1_LatticeDirac", "ToS: process.ProcessAnomaly", "ToS: process.ProcessAnomalyCancel"],
     "err": {
-      "elements": "1D-индекс Дирака dirac_index_1d 2 (значение 0, по определению =0%Z); киральный SM-набор sm_generation_chiral.",
+      "elements": "1D-индекс Дирака index_const_0 2 (значение 0, по определению =0%Z); киральный SM-набор sm_generation_chiral.",
       "roles": "индекс как роль (топологический счётчик нулевых мод); 'аномалия' как роль (нарушение симметрии) — отождествляются.",
-      "rules": "правило-мост: anomaly = index (Atiyah-Singer); конкретно index_1d_2 (=0) и sm_anomaly_cancels (свобода от аномалии) объединяются конъюнкцией.",
+      "rules": "правило-мост: anomaly = index (Atiyah-Singer); конкретно index_const_0_at_2 (=0) и sm_anomaly_cancels (свобода от аномалии) объединяются конъюнкцией.",
       "p4": "обе стороны — конечные дискретные факты (целочисленный индекс, конечная сумма зарядов поколения); 'мост' = переименование двух готовых лемм. Element-факт без role-limit: ничего не аппроксимируется, всё решено reflexivity/exact в источниках."
     },
     "lemmas": [
-      {"name": "anomaly_is_index", "kind": "Theorem", "role": "dirac_index_1d 2 = 0%Z (через exact index_1d_2)"},
+      {"name": "anomaly_is_index", "kind": "Theorem", "role": "index_const_0 2 = 0%Z (через exact index_const_0_at_2)"},
       {"name": "sm_anomaly_is_index", "kind": "Theorem", "role": "is_anomaly_free sm_generation_chiral (через exact sm_anomaly_cancels)"},
       {"name": "index_anomaly_bridge", "kind": "Theorem", "role": "★ конъюнкция обоих: 1D-индекс=0 И SM свободен от аномалии"},
       {"name": "index_anomaly_count", "kind": "Definition", "role": "само-отчёт := 3 (совпадает с реальными 3 Qed)"}
     ],
     "key_lemmas": [
-      {"name": "index_anomaly_bridge", "analysis": "Единственное 'новое' утверждение — конъюнкция двух импортированных фактов под лозунгом 'аномалия = индекс'. Содержательной работы нет: обе половины доказаны exact в файлах-источниках. ВАЖНО про честность: dirac_index_1d K определён в H1_LatticeDirac как тождественно 0%Z (заглушка-константа), поэтому index_1d_2 доказывается reflexivity — это НЕ вычисленный индекс реального решёточного оператора Дирака, а определённый нулём плейсхолдер. Значит 'anomaly = index' здесь — декларативный мост, а не проверенная теорема Атьи-Зингера.", "tags": ["bridge", "index-theorem", "over-branding-risk", "placeholder"]}
+      {"name": "index_anomaly_bridge", "analysis": "Единственное 'новое' утверждение — конъюнкция двух импортированных фактов под лозунгом 'аномалия = индекс'. Содержательной работы нет: обе половины доказаны exact в файлах-источниках. ВАЖНО про честность: index_const_0 K определён в H1_LatticeDirac как тождественно 0%Z (заглушка-константа), поэтому index_const_0_at_2 доказывается reflexivity — это НЕ вычисленный индекс реального решёточного оператора Дирака, а определённый нулём плейсхолдер. Значит 'anomaly = index' здесь — декларативный мост, а не проверенная теорема Атьи-Зингера.", "tags": ["bridge", "index-theorem", "over-branding-risk", "placeholder"]}
     ],
-    "classical_counterpart": "Atiyah-Singer index theorem and the index/anomaly correspondence (gauge anomaly cancellation <-> vanishing topological index; Standard-Model generation is anomaly-free). Here NEITHER side is genuinely computed: dirac_index_1d is the constant 0 (a stub), so index_1d_2 holds by reflexivity, and the SM 'anomaly-free' fact is imported as-is. The file only conjoins two pre-proven statements under the slogan; no analytic index, no curvature integral, no chiral charge sum is performed in this file.",
+    "classical_counterpart": "Atiyah-Singer index theorem and the index/anomaly correspondence (gauge anomaly cancellation <-> vanishing topological index; Standard-Model generation is anomaly-free). Here NEITHER side is genuinely computed: index_const_0 is the constant 0 (a stub), so index_const_0_at_2 holds by reflexivity, and the SM 'anomaly-free' fact is imported as-is. The file only conjoins two pre-proven statements under the slogan; no analytic index, no curvature integral, no chiral charge sum is performed in this file.",
     "uniqueness": {
       "score": 1,
       "level": "exposition",
       "claim": "Однострочный мост, отождествляющий калибровочную аномалию с индексом Дирака, связывая два готовых факта (1D-индекс=0, SM свободен от аномалии) в одну конъюнкцию.",
-      "caveat": "Нулевое новое содержание — чистое переименование/конъюнкция импортов. Over-branding на уровне ОНТОЛОГИИ: 'anomaly = index' не доказана как теорема Атьи-Зингера; dirac_index_1d ≡ 0 — константа-заглушка (index_1d_2 = reflexivity), реальный решёточный индекс не вычисляется. Содержательная сторона (отмена аномалии SM) живёт в process.ProcessAnomalyCancel, не здесь. Заголовка STATUS нет; index_anomaly_count:=3 совпадает с реальным счётом."
+      "caveat": "Нулевое новое содержание — чистое переименование/конъюнкция импортов. Over-branding на уровне ОНТОЛОГИИ: 'anomaly = index' не доказана как теорема Атьи-Зингера; index_const_0 ≡ 0 — константа-заглушка (index_const_0_at_2 = reflexivity), реальный решёточный индекс не вычисляется. Содержательная сторона (отмена аномалии SM) живёт в process.ProcessAnomalyCancel, не здесь. Заголовка STATUS нет; index_anomaly_count:=3 совпадает с реальным счётом."
     },
     "tags": ["index-theorem", "anomaly", "bridge", "standard-model", "dirac", "over-branding-risk", "placeholder"],
-    "notes": "No STATUS header. dirac_index_1d defined as constant 0%Z in H1_LatticeDirac.v:92 (placeholder) -> index_1d_2 by reflexivity; the 'anomaly=index' identity is declarative, not computed. index_anomaly_count:=3 matches actual 3 Qed (no drift)."
+    "notes": "No STATUS header. index_const_0 defined as constant 0%Z in H1_LatticeDirac.v:92 (placeholder) -> index_const_0_at_2 by reflexivity; the 'anomaly=index' identity is declarative, not computed. index_anomaly_count:=3 matches actual 3 Qed (no drift)."
   },
   {
     "num": 1365,
@@ -14644,7 +14644,7 @@
     "cluster": "stdlib",
     "title": "Li-Yorke pairs and sensitivity for the tent map: a concrete divergent ℚ-orbit",
     "topic": "Defines Li-Yorke pairs (orbits approach and separate) and sensitive dependence for maps Q→Q, then exhibits a concrete tent-map orbit pair x0=1/4, y0=1/4+1/100 whose distance doubles each step (1/100→1/50→1/25→2/25) before folding, witnessing exponential divergence.",
-    "role": "Dynamical-systems exposition file in stdlib. Imports stdlib.LyapunovProcess (tent_map, iterate). Reused by stdlib.LiYorkeSynthesis (initial_close, step1_diverge, step2_diverge, tent_sensitive_example).",
+    "role": "Dynamical-systems exposition file in stdlib. Imports stdlib.LyapunovProcess (tent_map, iterate). Reused by stdlib.LiYorkeSynthesis (initial_close, step1_diverge, step2_diverge, tent_distance_step2_gt_start).",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: stdlib.LyapunovProcess"],
     "err": {
@@ -14663,16 +14663,16 @@
       {"name": "step2_diverge", "kind": "Lemma", "role": "шаг 2: расстояние = 1/25"},
       {"name": "step3_diverge", "kind": "Lemma", "role": "шаг 3: расстояние = 2/25 (после складывания)"},
       {"name": "is_sensitive", "kind": "Definition", "role": "чувствительная зависимость: ∃ε>0 ∀x ∀δ>0 ∃y,n: |x−y|<δ ∧ ε<|fⁿx−fⁿy|"},
-      {"name": "tent_sensitive_example", "kind": "Theorem", "role": "после 2 шагов расстояние выросло относительно начального (1/25 > 1/100)"},
+      {"name": "tent_distance_step2_gt_start", "kind": "Theorem", "role": "после 2 шагов расстояние выросло относительно начального (1/25 > 1/100)"},
       {"name": "tent_divergence_chain", "kind": "Theorem", "role": "расстояние растёт каждый шаг до складывания (1/100 < 1/50 < 1/25)"},
       {"name": "divergence_factor_step1", "kind": "Lemma", "role": "фактор расхождения шага 1 = 2 (=|T'|)"},
       {"name": "divergence_factor_step2", "kind": "Lemma", "role": "фактор расхождения шага 2 = 2"},
       {"name": "initial_separation_positive", "kind": "Lemma", "role": "начальное разделение положительно"},
-      {"name": "li_yorke_sensitivity_synthesis", "kind": "Theorem", "role": "синтез: расстояния шагов 0,1,2 = 1/100,1/50,1/25 ∧ шаг 2 > шаг 0"}
+      {"name": "tent_distances_two_steps", "kind": "Theorem", "role": "синтез: расстояния шагов 0,1,2 = 1/100,1/50,1/25 ∧ шаг 2 > шаг 0"}
     ],
     "key_lemmas": [
       {"name": "tent_divergence_chain", "analysis": "Несущая теорема файла: |x0−y0| < |T(x0)−T(y0)| < |T²(x0)−T²(y0)| — расстояние строго растёт два шага (1/100 < 1/50 < 1/25), демонстрируя локальную экспоненциальную чувствительность tent-карты на конкретной паре. Доказано переписыванием трёх vm_compute-лемм и lra. Это конкретная иллюстрация |T'|=2-растяжения, не общая теорема о чувствительности (is_sensitive определена, но НЕ доказана для tent-карты).", "tags": ["chaos", "tent-map", "divergence", "concrete"]},
-      {"name": "is_sensitive", "analysis": "Определение чувствительной зависимости (стандартное: ∃ε ∀x ∀δ ∃y,n с близким стартом и далёким исходом). Важно как честный маркер: предикат ОПРЕДЕЛЁН, но в файле НЕ доказан — доказан лишь один пример роста (tent_sensitive_example) на фиксированной паре x0,y0. Зазор между определением и его установлением для всей карты остаётся открытым.", "tags": ["sensitivity", "definition", "honest-gap"]}
+      {"name": "is_sensitive", "analysis": "Определение чувствительной зависимости (стандартное: ∃ε ∀x ∀δ ∃y,n с близким стартом и далёким исходом). Важно как честный маркер: предикат ОПРЕДЕЛЁН, но в файле НЕ доказан — доказан лишь один пример роста (tent_distance_step2_gt_start) на фиксированной паре x0,y0. Зазор между определением и его установлением для всей карты остаётся открытым.", "tags": ["sensitivity", "definition", "honest-gap"]}
     ],
     "classical_counterpart": "The tent map's sensitive dependence and Li-Yorke pairs (Li & Yorke, 'Period Three Implies Chaos', 1975) are textbook chaotic-dynamics results; |fⁿ(x)−fⁿ(y)|=2ⁿ|x−y| before folding is the standard expanding estimate. NEW here is only the choice to compute a concrete rational orbit pair over ℚ (no reals) via vm_compute. The general sensitivity/Li-Yorke property is DEFINED but proved only on one example pair for finitely many steps; nothing about almost-all pairs, scrambled sets, or the limit is established.",
     "uniqueness": {
@@ -14691,7 +14691,7 @@
     "cluster": "stdlib",
     "title": "Li-Yorke chaos from Lyapunov: tent map's period-3 orbit + positive λ ⟹ divergence",
     "topic": "Exhibits the tent map's period-3 orbit 2/7→4/7→6/7→2/7 and bundles it with positive Lyapunov exponent and the concrete exponential divergence (from LiYorkeSensitivity) into the 'period three implies chaos' picture. Closes with the process reading: the distance d(n)=|fⁿx−fⁿy| is computable over ℚ at each n.",
-    "role": "Capstone of the small Li-Yorke / Lyapunov sub-thread in stdlib. Imports stdlib.LiYorkeSensitivity (x0,y0,iterate,step lemmas,tent_sensitive_example) and stdlib.LyapunovProcess (tent_map,tent_lyapunov,tent_lyapunov_positive). No downstream reuser (terminal synthesis file).",
+    "role": "Capstone of the small Li-Yorke / Lyapunov sub-thread in stdlib. Imports stdlib.LiYorkeSensitivity (x0,y0,iterate,step lemmas,tent_distance_step2_gt_start) and stdlib.LyapunovProcess (tent_map,tent_lyapunov,tent_lyapunov_positive). No downstream reuser (terminal synthesis file).",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: stdlib.LiYorkeSensitivity", "ToS: stdlib.LyapunovProcess"],
     "err": {
@@ -14709,7 +14709,7 @@
       {"name": "distance_process_concrete", "kind": "Theorem", "role": "процессная перспектива: расстояния d(0),d(1),d(2)=1/100,1/50,1/25 (рационально вычислимы на каждом n)"}
     ],
     "key_lemmas": [
-      {"name": "li_yorke_from_lyapunov", "analysis": "Центральная связка-капстоун: объединяет tent_lyapunov_positive (λ=ln2>0), три леммы 3-цикла и tent_sensitive_example (рост расстояния) в одну теорему, иллюстрирующую «период-3 ⟹ хаос» (Ли-Йорк 1975). Честный статус: импликация Шарковского/Ли-Йорка НЕ доказана — теорема лишь собирает три независимых конечных свидетельства (λ>0, существование 3-цикла, один пример дивергенции) рядом. Содержательно это конъюнкция, а не вывод хаоса из периода 3.", "tags": ["li-yorke", "lyapunov", "period-three", "synthesis", "citation"]},
+      {"name": "li_yorke_from_lyapunov", "analysis": "Центральная связка-капстоун: объединяет tent_lyapunov_positive (λ=ln2>0), три леммы 3-цикла и tent_distance_step2_gt_start (рост расстояния) в одну теорему, иллюстрирующую «период-3 ⟹ хаос» (Ли-Йорк 1975). Честный статус: импликация Шарковского/Ли-Йорка НЕ доказана — теорема лишь собирает три независимых конечных свидетельства (λ>0, существование 3-цикла, один пример дивергенции) рядом. Содержательно это конъюнкция, а не вывод хаоса из периода 3.", "tags": ["li-yorke", "lyapunov", "period-three", "synthesis", "citation"]},
       {"name": "tent_period3_exists", "analysis": "Существование 3-периодической орбиты 2/7→4/7→6/7→2/7 для tent-карты, доказанное тремя vm_compute-проверками. Конкретно и верно; это Element-сторона (рациональная периодическая точка). Значимо как вход в цитируемую теорему Шарковского (период 3 = максимум в порядке Шарковского ⟹ все периоды), но сама теорема Шарковского в файле не формализована.", "tags": ["period-3", "tent-map", "rational-orbit", "sharkovskii"]}
     ],
     "classical_counterpart": "Li & Yorke's theorem 'Period Three Implies Chaos' (1975) and Sharkovskii's ordering, plus the positive Lyapunov exponent λ=ln2 of the tent map, are all classical. NEW here is only assembling a concrete rational period-3 orbit (2/7,4/7,6/7) over ℚ together with λ>0 and a divergence witness. The actual implication 'period 3 ⟹ chaos' is CITED, not proved — the file is a conjunction of three finite rational witnesses, with the process reading d(n) computable per step over ℚ.",
@@ -16436,7 +16436,7 @@
     "cluster": "stdlib",
     "title": "OS1 'analyticity' closure: honesty rollback -- polynomial-analytic + degree-ladder growth + concrete error bounds",
     "topic": "Re-closes the OS1 (analyticity) items of the lattice/character-transfer development after a June-2026 honesty rollback that DELETED vacuous 'exists deg, 0 <= deg' placeholders, replacing them with: polynomials are analytic, truncation degrees strictly grow with order (refinement ladder), and concrete positivity/error bounds for the Bessel partial sums at specific (beta, M).",
-    "role": "Closure/bookkeeping file gathering OS1 claims. Imports stdlib.QiPowerSeries (qi_analytic_at, qi_partial_sum, qi_polynomial, polynomial_is_analytic, constant_analytic), gauge.CharacterTransfer (bessel_partial, bessel_term), process.ProcessGaussianQ, SeriesConvergence. Exposes os1_proved + os1_closure_count.",
+    "role": "Closure/bookkeeping file gathering OS1 claims. Imports stdlib.QiPowerSeries (qi_analytic_at, qi_partial_sum, qi_polynomial, polynomial_is_analytic, constant_analytic), gauge.CharacterTransfer (bessel_partial, bessel_term), process.ProcessGaussianQ, SeriesConvergence. Exposes os1_small_facts_hold + os1_closure_count.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "ToS: stdlib.QiPowerSeries", "ToS: process.ProcessGaussianQ", "ToS: gauge.CharacterTransfer", "ToS: SeriesConvergence"],
     "err": {
@@ -16447,22 +16447,22 @@
     },
     "lemmas": [
       {"name": "os1_poly_analytic", "kind": "Theorem", "role": "полиномиальная частичная сумма аналитична в z0 (= polynomial_is_analytic)"},
-      {"name": "os1_infinite_radius", "kind": "Theorem", "role": "усечение полинома стабилизируется: qi_partial_sum a z (S N) = a z N (= polynomial_exact)"},
-      {"name": "os1_bessel_degree", "kind": "Theorem", "role": "★ строгий рост степени: n+2M < n+2(S M) (замена вакуумного exists deg=n+2M)"},
+      {"name": "os1_poly_next_sum_same", "kind": "Theorem", "role": "усечение полинома стабилизируется: qi_partial_sum a z (S N) = a z N (= polynomial_exact)"},
+      {"name": "n_plus_2M_increasing", "kind": "Theorem", "role": "★ строгий рост степени: n+2M < n+2(S M) (замена вакуумного exists deg=n+2M)"},
       {"name": "os1_I0_pos_b1", "kind": "Lemma", "role": "0 < bessel_partial 0 1 0 (положительность при M=1)"},
       {"name": "os1_I0_pos_b2", "kind": "Lemma", "role": "0 < bessel_partial 0 2 0 (M=2)"},
       {"name": "os1_error_b1_M2", "kind": "Lemma", "role": "bessel_term 0 3 1 < 1/100 (конкретная оценка ошибки)"},
       {"name": "os1_error_b1_M3", "kind": "Lemma", "role": "bessel_term 0 4 1 < 1/1000"},
       {"name": "os1_error_decreasing", "kind": "Lemma", "role": "bessel_term 0 4 1 < bessel_term 0 3 1 (ошибка убывает)"},
-      {"name": "os1_taylor_is_poly", "kind": "Theorem", "role": "строгий рост степени Тейлора: 2M < 2(S M) (замена вакуумного exists deg=2M)"},
+      {"name": "two_M_increasing", "kind": "Theorem", "role": "строгий рост степени Тейлора: 2M < 2(S M) (замена вакуумного exists deg=2M)"},
       {"name": "os1_const_analytic", "kind": "Theorem", "role": "константа аналитична (= constant_analytic)"},
-      {"name": "os1_analyticity_proved", "kind": "Definition", "role": "★ предикат-замена: полином-аналитичен AND рост степени AND положительность Bessel"},
-      {"name": "os1_proved", "kind": "Theorem", "role": "★ доказательство os1_analyticity_proved (конъюнкция трёх честных пунктов)"},
+      {"name": "os1_small_facts", "kind": "Definition", "role": "★ предикат-замена: полином-аналитичен AND рост степени AND положительность Bessel"},
+      {"name": "os1_small_facts_hold", "kind": "Theorem", "role": "★ доказательство os1_small_facts (конъюнкция трёх честных пунктов)"},
       {"name": "os1_closure_count", "kind": "Definition", "role": "= 11: число реальных закрытий после удаления 3 'exists deg, 0<=deg' шамов (было заявлено 14)"}
     ],
     "key_lemmas": [
-      {"name": "os1_proved", "analysis": "Капстоун-замена бывшего вакуумного os1_analyticity: конъюнкция (полином аналитичен всюду) AND (степень усечения строго растёт с порядком) AND (Bessel-частичная сумма положительна). Каждый конъюнкт честен и финитен. Историческая ценность файла — НЕ новая теорема, а документированный откат от пустых экзистенциалов к проверяемым неравенствам; сам файл в комментариях фиксирует удаление шамов.", "tags": ["honesty-rollback", "closure", "degree-ladder"]},
-      {"name": "os1_bessel_degree", "analysis": "Содержательная замена вакуумного 'exists deg, deg = n+2M' на строгое n+2M < n+2(S M): степени усечения СТРОГО растут с порядком, т.е. полиномиальные приближения образуют настоящую лестницу уточнения (refinement ladder). Доказательство — одна lia. Тривиально как арифметика; ценно как честный носитель смысла вместо пустого экзистенциала.", "tags": ["refinement-ladder", "strict-growth", "anti-sham"]}
+      {"name": "os1_small_facts_hold", "analysis": "Капстоун-замена бывшего вакуумного os1_analyticity: конъюнкция (полином аналитичен всюду) AND (степень усечения строго растёт с порядком) AND (Bessel-частичная сумма положительна). Каждый конъюнкт честен и финитен. Историческая ценность файла — НЕ новая теорема, а документированный откат от пустых экзистенциалов к проверяемым неравенствам; сам файл в комментариях фиксирует удаление шамов.", "tags": ["honesty-rollback", "closure", "degree-ladder"]},
+      {"name": "n_plus_2M_increasing", "analysis": "Содержательная замена вакуумного 'exists deg, deg = n+2M' на строгое n+2M < n+2(S M): степени усечения СТРОГО растут с порядком, т.е. полиномиальные приближения образуют настоящую лестницу уточнения (refinement ladder). Доказательство — одна lia. Тривиально как арифметика; ценно как честный носитель смысла вместо пустого экзистенциала.", "tags": ["refinement-ladder", "strict-growth", "anti-sham"]}
     ],
     "classical_counterpart": "Osterwalder-Schrader axiom OS1 (analyticity of Schwinger functions) -- ИМЯ файла; но содержательно файл доказывает лишь, что (а) полиномы целые/аналитичны (тривиально), (б) степени усечения растут, (в) конкретные Bessel I_0 частичные суммы при фиксированных beta положительны и их хвосты < 1/100, 1/1000. Это НЕ OS1-аналитичность функций Швингера общей теории, а конечно-рациональные проверки + честная замена удалённых вакуумных пунктов.",
     "uniqueness": {
@@ -18110,7 +18110,7 @@
       {"name": "arctan_5_ratio", "kind": "Lemma", "role": "★ (1/5)^3/(1/5)^1 == 1/25 (геометрическое отношение членов)"},
       {"name": "machin_0_bounds", "kind": "Lemma", "role": "★ 3 < pi_machin 0 < 4 (скобки)"},
       {"name": "machin_step", "kind": "Definition", "role": "|pi_machin(S K) − pi_machin K| — размер шага"},
-      {"name": "machin_convergent", "kind": "Lemma", "role": "pi_machin 0 < 4 (верхняя граница)"},
+      {"name": "pi_machin_0_lt_4", "kind": "Lemma", "role": "pi_machin 0 < 4 (верхняя граница)"},
       {"name": "pi_machin_synthesis", "kind": "Theorem", "role": "★ итоговая конъюнкция: значение + скобки + отношение 1/25 + arctan(1/5,1)"}
     ],
     "key_lemmas": [
@@ -18492,7 +18492,7 @@
     "cluster": "stdlib",
     "classical_counterpart": "Правило Борна P=|psi|^2 и среднее <A>=<psi|A|psi> — постулаты квантовой механики. Здесь над Q-процессами: вероятность = (psi n)^2 (без модуля комплексного), доказана лишь НЕОТРИЦАТЕЛЬНОСТЬ + два конкретных значения (50/50-кубит); общее правило Борна и нормировка суммы НЕ устанавливаются.",
     "title": "Правило Борна над процессами: неотрицательность |psi|^2 + два числовых инстанса кубита",
-    "topic": "Определяет вероятность измерения measurement_probability psi n = (psi n)^2 и среднее значение expectation_value над RealProcess, доказывает неотрицательность вероятности, среднее в собственном состоянии = собственное значение, и два конкретных значения (вероятность 1 и 0 для базисного кубита); сводит в одну теорему born_rule_unified.",
+    "topic": "Определяет вероятность измерения measurement_probability psi n = (psi n)^2 и среднее значение expectation_value над RealProcess, доказывает неотрицательность вероятности, среднее в собственном состоянии = собственное значение, и два конкретных значения (вероятность 1 и 0 для базисного кубита); сводит в одну теорему value_square_facts.",
     "role": "Прикладной process-QM модуль. Импортирует process.ProcessCore + stdlib.ProcessRing/ProcessOperatorF (process_inner, is_eigenprocess, ProcessOp). Демонстрационный, не несущий: переиспользуется как иллюстрация Борна над Q.",
     "qed": 5,
     "admitted": 0,
@@ -18510,9 +18510,9 @@
       {"name": "meas_prob_nonneg", "kind": "Lemma", "role": "★ неотрицательность вероятности Борна (разбор знака psi n)"},
       {"name": "expectation_value", "kind": "Definition", "role": "среднее: process_inner (A psi) psi N"},
       {"name": "eigenstate_expectation_0", "kind": "Lemma", "role": "★ в нормированном собственном состоянии <A>=lambda (при N=0)"},
-      {"name": "born_50_50", "kind": "Lemma", "role": "вероятность базисного кубита в исходе 0 == 1 (vm_compute)"},
+      {"name": "basis_0_square_at_0", "kind": "Lemma", "role": "вероятность базисного кубита в исходе 0 == 1 (vm_compute)"},
       {"name": "born_orthogonal", "kind": "Lemma", "role": "вероятность того же кубита в исходе 1 == 0"},
-      {"name": "born_rule_unified", "kind": "Theorem", "role": "★ сводка: неотрицательность + два числовых значения в одной конъюнкции"},
+      {"name": "value_square_facts", "kind": "Theorem", "role": "★ сводка: неотрицательность + два числовых значения в одной конъюнкции"},
       {"name": "born_unified_count", "kind": "Definition", "role": "счётчик-маркер := 7 (самоотчёт; НЕ совпадает с фактич. 5 Qed)"}
     ],
     "key_lemmas": [
@@ -19837,7 +19837,7 @@
       {"name": "satisfies_WDW", "kind": "Definition", "role": "состояние удовлетворяет H·Ψ=0 поточечно"},
       {"name": "flat_satisfies_WDW", "kind": "Theorem", "role": "★ const_process 1 удовлетворяет WDW при валентности 6 (−Δ²(const)=0)"},
       {"name": "zero_satisfies_WDW", "kind": "Lemma", "role": "const_process 0 удовлетворяет WDW при любой валентности (тривиально)"},
-      {"name": "wdw_eigenvalue", "kind": "Definition", "role": "собственное значение = n² − потенциал"},
+      {"name": "n_sq_minus_potential", "kind": "Definition", "role": "собственное значение = n² − потенциал"},
       {"name": "wdw_eigenvalue_flat", "kind": "Lemma", "role": "плоское: собственное значение = n² (потенциал 0)"},
       {"name": "wheeler_dewitt_foundation", "kind": "Theorem", "role": "сводка: flat WDW + потенциал(6,1)=0 + потенциал(5,1)=кривое значение"},
       {"name": "wdw_count", "kind": "Definition", "role": "маркер-константа :=8 (НЕ счётчик Qed; фактически 6 Qed)"}
@@ -26042,7 +26042,7 @@
       {"name": "adj_00", "kind": "Lemma", "role": "M(0,0)=0 (нет петли I1)"},
       {"name": "period3_I1_not_self", "kind": "Lemma", "role": "★ I1 НЕ само-покрывается (covers ... = false) — асимметрия графа"},
       {"name": "adj_trace", "kind": "Lemma", "role": "след M = M(0,0)+M(1,1) = 1"},
-      {"name": "adj_det", "kind": "Lemma", "role": "над nat det обнуляется (0*1 - 1*1 заворачивается в 0); комментарий направляет к Z"},
+      {"name": "adj_det_nat_truncated", "kind": "Lemma", "role": "над nat det обнуляется (0*1 - 1*1 заворачивается в 0); комментарий направляет к Z"},
       {"name": "adj_det_Z", "kind": "Lemma", "role": "★ над Z det M = 0*1 - 1*1 = -1 (золотое характеристическое значение)"},
       {"name": "adj_row0_sum", "kind": "Lemma", "role": "сумма строки 0 = 1"},
       {"name": "adj_row1_sum", "kind": "Lemma", "role": "сумма строки 1 = 2"},
@@ -26050,7 +26050,7 @@
     ],
     "key_lemmas": [
       {"name": "golden_char", "analysis": "Связывает Марков-граф period-3 орбиты с золотым сечением через рациональные/целые следы: trace M = 1, det M = -1 однозначно задают характеристический многочлен lambda^2 - 1*lambda + (-1) = lambda^2 - lambda - 1, корень которого phi=(1+sqrt5)/2 (топологическая энтропия log phi). Само phi иррационально (role-limit) и здесь НЕ строится — фиксируются лишь его целочисленные следы. Классическая конструкция (матрица переходов Маркова = энтропийная матрица), Element-проверка инвариантов вместо спектра.", "tags": ["golden-ratio", "characteristic", "trace-det", "entropy"]},
-      {"name": "adj_det_Z", "analysis": "Иллюстрирует характерную ловушку nat-арифметики, явно отмеченную в файле: над nat выражение 0*1 - 1*1 заворачивается в 0 (adj_det), поэтому определитель -1 честно считается над Z (adj_det_Z через vm_compute). Это методический момент репозитория (CLAUDE.md: nat-вычитание усекается; переходить на Z для знаковых величин), а не математическая новизна.", "tags": ["determinant", "nat-vs-Z", "vm_compute"]}
+      {"name": "adj_det_Z", "analysis": "Иллюстрирует характерную ловушку nat-арифметики, явно отмеченную в файле: над nat выражение 0*1 - 1*1 заворачивается в 0 (adj_det_nat_truncated), поэтому определитель -1 честно считается над Z (adj_det_Z через vm_compute). Это методический момент репозитория (CLAUDE.md: nat-вычитание усекается; переходить на Z для знаковых величин), а не математическая новизна.", "tags": ["determinant", "nat-vs-Z", "vm_compute"]}
     ],
     "uniqueness": {
       "score": 2,
@@ -26059,7 +26059,7 @@
       "caveat": "Полностью классическая конструкция (граф покрытий Маркова, матрица Фибоначчи, связь с топологической энтропией log phi). Само phi (role-limit) не строится — лишь его целые следы. Никакой новой теоремы; ценность — аккуратная Q/Z-формализация и поставка лемм для SharkovskiiSynthesis. 0 axioms; заголовок Qed не указан."
     },
     "tags": ["sharkovskii", "markov-graph", "golden-ratio", "covering", "adjacency-matrix", "entropy", "stdlib"],
-    "notes": "Actual 14 Qed (нет заявленного числа в заголовке). 0 axioms, 0 admitted. adj_det честно показывает nat-усечение, det=-1 берётся над Z. Поставщик лемм для SharkovskiiSynthesis.v."
+    "notes": "Actual 14 Qed (нет заявленного числа в заголовке). 0 axioms, 0 admitted. adj_det_nat_truncated честно показывает nat-усечение, det=-1 берётся над Z. Поставщик лемм для SharkovskiiSynthesis.v."
   },
   {
     "num": 1638,
@@ -27988,7 +27988,7 @@
       {"name": "grand_cantor_fractal", "kind": "Lemma", "role": "0 < hausdorff_dim_cantor < 1 (фрактальная размерность; exact dim_is_fractal)"},
       {"name": "grand_golden_less", "kind": "Lemma", "role": "h_golden_mean < h_top_tent (золотое среднее < полный сдвиг; lra над суррогатами)"},
       {"name": "grand_itin", "kind": "Lemma", "role": "itinerary_at(2/7) 0 = 0 (кодирование работает; exact itin_2_7_step0)"},
-      {"name": "grand_sensitivity", "kind": "Lemma", "role": "орбиты расходятся: |T²x0−T²y0| > |x0−y0| (exact tent_sensitive_example)"},
+      {"name": "grand_sensitivity", "kind": "Lemma", "role": "орбиты расходятся: |T²x0−T²y0| > |x0−y0| (exact tent_distance_step2_gt_start)"},
       {"name": "symbolic_grand_connection", "kind": "Theorem", "role": "★ капстоун: Ляпунов=энтропия ∧ >0 ∧ период-3 ∧ Cantor-фрактал ∧ золотое<полное — 6 направлений в одной теореме"}
     ],
     "key_lemmas": [
@@ -28015,7 +28015,7 @@
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: stdlib.MatN"],
     "err": {
       "elements": "8 конкретных состояний {0..7}={+-1}^3; конкретная запись-матрица T : MatN; пары-представители (0,7),(1,6),(2,5),(3,4).",
-      "roles": "spin_flip и reflect — инволюции-симметрии (роль: оператор, коммутирующий с T); орбиты {0,7}/{2,5}/{1,3,4,6} — секторы-роли; block_ee/block_eo — проекторы на 2x2-подблоки.",
+      "roles": "spin_flip и reflect — инволюции-симметрии (роль: оператор, коммутирующий с T); орбиты {0,7}/{2,5}/{1,3,4,6} — секторы-роли; block_pairs_07_25/block_eo — проекторы на 2x2-подблоки.",
       "rules": "involution: f(f(s))=s; коммутация flip·reflect=reflect·flip; покрытие/дизъюнктность орбит; block_entry T si sj = T si sj + T si (flip sj) (симметризация по flip-паре).",
       "p4": "редукция 8->4*2 как способ ОБОЙТИ комбинаторный взрыв vm_compute над Q: симметрия даёт конечно-вычислимые мелкие блоки (Element-сторона). Но сама теорема блок-диагонализации в файле НЕ доказана — доказана лишь групповая обвязка + определены проекторы; 'ключевая теорема' (trace = сумма следов блоков) остаётся в комментарии."
     },
@@ -28043,17 +28043,17 @@
       {"name": "pair_2_flip", "kind": "Lemma", "role": "flip(fst pair2)=snd pair2"},
       {"name": "pair_3_flip", "kind": "Lemma", "role": "flip(fst pair3)=snd pair3"},
       {"name": "block_entry", "kind": "Definition", "role": "симметризованный элемент: T si sj + T si (flip sj)"},
-      {"name": "block_ee", "kind": "Definition", "role": "even-even 2x2 блок на парах (0,7),(2,5)"},
-      {"name": "block_eo", "kind": "Definition", "role": "even-odd 2x2 блок на парах (1,6),(3,4)"},
+      {"name": "block_pairs_07_25", "kind": "Definition", "role": "even-even 2x2 блок на парах (0,7),(2,5)"},
+      {"name": "block_pairs_16_34", "kind": "Definition", "role": "even-odd 2x2 блок на парах (1,6),(3,4)"},
       {"name": "block_trace", "kind": "Definition", "role": "след 2x2 блока B00+B11"},
       {"name": "block_det", "kind": "Definition", "role": "детерминант 2x2 блока"},
       {"name": "block_disc", "kind": "Definition", "role": "дискриминант trace^2-4*det (для собственных значений lambda+-)"},
-      {"name": "symmetry_reduction_synthesis", "kind": "Theorem", "role": "★ конъюнкция 4 групповых фактов (две инволюции + коммутация + покрытие орбит)"}
+      {"name": "flip_reflect_orbit_facts", "kind": "Theorem", "role": "★ конъюнкция 4 групповых фактов (две инволюции + коммутация + покрытие орбит)"}
     ],
     "key_lemmas": [
-      {"name": "symmetry_reduction_synthesis", "analysis": "Заявленный капстоун файла, но честно — это конъюнкция уже доказанных групповых лемм (flip_involution /\\ reflect_involution /\\ flip_reflect_commute /\\ orbits_cover), а НЕ теорема блок-диагонализации. Сам файл в комментариях признаёт: настоящая 'ключевая теорема' (полный след 8x8 = сумма следов блоков, инвариантность следа при смене базиса) лишь СФОРМУЛИРОВАНА в прозе и не доказана; блоки block_ee/block_eo определены, но эквивалентность их спектра спектру исходной T не установлена. То есть файл строит леса (Z2xZ2 действует, орбиты, проекторы), но не возводит редукцию.", "tags": ["scaffold", "group-plumbing", "over-branding", "ising"]},
+      {"name": "flip_reflect_orbit_facts", "analysis": "Заявленный капстоун файла, но честно — это конъюнкция уже доказанных групповых лемм (flip_involution /\\ reflect_involution /\\ flip_reflect_commute /\\ orbits_cover), а НЕ теорема блок-диагонализации. Сам файл в комментариях признаёт: настоящая 'ключевая теорема' (полный след 8x8 = сумма следов блоков, инвариантность следа при смене базиса) лишь СФОРМУЛИРОВАНА в прозе и не доказана; блоки block_pairs_07_25/block_eo определены, но эквивалентность их спектра спектру исходной T не установлена. То есть файл строит леса (Z2xZ2 действует, орбиты, проекторы), но не возводит редукцию.", "tags": ["scaffold", "group-plumbing", "over-branding", "ising"]},
       {"name": "flip_reflect_commute", "analysis": "Содержательное групповое ядро: две инволюции spin_flip и reflect коммутируют, т.е. порождают Z2xZ2. Это (вместе с покрытием орбит) и есть то, что классически гарантирует приводимость представления в блоки. Доказано перебором 8 случаев — конечная Element-проверка, корректная и полная для конкретной системы из 8 состояний.", "tags": ["abelian-group", "involution", "Z2xZ2"]},
-      {"name": "block_entry", "analysis": "Определение симметризации T si sj + T si (flip sj): проекция на flip-чётный сектор для матрицы, коммутирующей с flip. Концептуально верный кирпич блок-проекции, но остаётся ОПРЕДЕЛЕНИЕМ — нет леммы, связывающей собственные значения block_ee/block_eo с собственными значениями исходной 8x8 T. Спектральная нагрузка делегирована импортирующему Ising2DWidth3* (через #1682).", "tags": ["projection", "definition-only", "transfer-matrix"]}
+      {"name": "block_entry", "analysis": "Определение симметризации T si sj + T si (flip sj): проекция на flip-чётный сектор для матрицы, коммутирующей с flip. Концептуально верный кирпич блок-проекции, но остаётся ОПРЕДЕЛЕНИЕМ — нет леммы, связывающей собственные значения block_pairs_07_25/block_eo с собственными значениями исходной 8x8 T. Спектральная нагрузка делегирована импортирующему Ising2DWidth3* (через #1682).", "tags": ["projection", "definition-only", "transfer-matrix"]}
     ],
     "classical_counterpart": "Симметрийно-адаптированный базис / блок-диагонализация представления (теория представлений конечных групп; стандартный приём редукции transfer-матрицы Изинга по Z2xZ2). Ново лишь обрамление 'симметрия = Element-обход взрыва Q'. Отличие от классики В МИНУС: классическая теорема блок-диагонализации здесь НЕ доказана — доказаны только групповые предпосылки и определены проекторы.",
     "uniqueness": {
@@ -28433,15 +28433,15 @@
       {"name": "bundle_gap_value_2", "kind": "Theorem", "role": "matrix_mass_gap 1 2 0 = 1/24 (beta=2)"},
       {"name": "bundle_gap_positive_2", "kind": "Theorem", "role": "0 < matrix_mass_gap 1 2 0"},
       {"name": "bundle_rp", "kind": "Theorem", "role": "отражательная позитивность: weighted_sum_sq >= 0 при неотриц. весах"},
-      {"name": "bundle_sigma", "kind": "Theorem", "role": "натяжение струны I1/I0 = 9/20 (beta=1, M=1)"},
+      {"name": "bundle_I1_I0_ratio_b1", "kind": "Theorem", "role": "натяжение струны I1/I0 = 9/20 (beta=1, M=1)"},
       {"name": "bundle_weinberg", "kind": "Theorem", "role": "sin^2(theta_W) при r_physical = 3/13"},
       {"name": "bundle_err_derived", "kind": "Theorem", "role": "E/R/R выводимость: nsites/nroles из принципов (=assembled_err_counts)"},
       {"name": "bundle_pauli", "kind": "Theorem", "role": "Паули: для фермионной системы err_rule sys i i = 0"},
       {"name": "bundle_decomposition", "kind": "Theorem", "role": "разложение правила на симметричную + антисимметричную части"},
       {"name": "bundle_deficit_flat", "kind": "Theorem", "role": "гравитация: deficit_angle 6 = 0 (плоскость)"},
-      {"name": "bundle_curvature_nonneg", "kind": "Theorem", "role": "0 <= edge_count_Q G"},
-      {"name": "bundle_space_reversible", "kind": "Theorem", "role": "пространство обратимо на пустой решётке"},
-      {"name": "bundle_time_irreversible", "kind": "Theorem", "role": "время необратимо на пустой решётке"},
+      {"name": "bundle_edge_count_nonneg", "kind": "Theorem", "role": "0 <= edge_count_Q G"},
+      {"name": "bundle_space_reversible_empty", "kind": "Theorem", "role": "пространство обратимо на пустой решётке"},
+      {"name": "bundle_time_irreversible_empty", "kind": "Theorem", "role": "время необратимо на пустой решётке"},
       {"name": "bundle_count", "kind": "Definition", "role": "число собранных теорем = 14"}
     ],
     "key_lemmas": [
@@ -30862,7 +30862,7 @@
       {"name": "W1_delta_01", "kind": "Lemma", "role": "W1(delta0,delta1)=1 (vm_compute)"},
       {"name": "W1_same_zero", "kind": "Lemma", "role": "то же распределение даёт стоимость 0"},
       {"name": "W1_triangle_instance", "kind": "Lemma", "role": "инстанс неравенства треугольника: W1(d0,d2) <= W1(d0,d1)+W1(d1,d2) = 1+1"},
-      {"name": "W1_metric_properties", "kind": "Theorem", "role": "★ сводка: self=0 /\\ nonneg /\\ три конкретных значения (2, 2/3, 1)"}
+      {"name": "plan_cost_facts_K2", "kind": "Theorem", "role": "★ сводка: self=0 /\\ nonneg /\\ три конкретных значения (2, 2/3, 1)"}
     ],
     "key_lemmas": [
       {"name": "W1_at_K", "analysis": "Единственная подлинно ToS-обрамляющая декларация файла: расстояние Вассерштейна-1 переопределено как ПРОЦЕСС W1_at_K: nat -> Q, индексированный разрешением решётки K, а не как одно число на фиксированном пространстве. Это процессное прочтение optimal transport (в духе RealProcess := nat->Q репо). Само определение тривиально (один transport_cost), вся содержательная работа — в импортируемом ProcessOptimalTransport; здесь только постановка как процесса.", "tags": ["process", "wasserstein", "framing", "optimal-transport"]},

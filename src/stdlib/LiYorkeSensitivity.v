@@ -77,7 +77,7 @@ Definition is_sensitive (f : Q -> Q) (eps : Q) : Prop :=
   eps < Qabs (iterate f x n - iterate f y n).
 
 (** After 2 steps the distance is greater than at the start *)
-Theorem tent_sensitive_example :
+Theorem tent_distance_step2_gt_start :
   Qabs (iterate tent_map x0 2 - iterate tent_map y0 2) >
   Qabs (x0 - y0).
 Proof.
@@ -115,7 +115,7 @@ Proof. rewrite initial_close. lra. Qed.
 (*  SYNTHESIS                                                          *)
 (* ================================================================== *)
 
-Theorem li_yorke_sensitivity_synthesis :
+Theorem tent_distances_two_steps :
   Qabs (x0 - y0) == 1 # 100 /\
   Qabs (tent_map x0 - tent_map y0) == 1 # 50 /\
   Qabs (iterate tent_map x0 2 - iterate tent_map y0 2) == 1 # 25 /\
@@ -126,5 +126,5 @@ Proof.
   - exact initial_close.
   - exact step1_diverge.
   - exact step2_diverge.
-  - exact tent_sensitive_example.
+  - exact tent_distance_step2_gt_start.
 Qed.

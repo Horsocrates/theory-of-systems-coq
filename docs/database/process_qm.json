@@ -12,16 +12,16 @@
     "err": {
       "elements": "состояния с N компонентами (конечны); спектр.",
       "roles": "гильбертово пространство = роль-процесс; спектр растёт со стадией.",
-      "rules": "state_is_finite; trace_equals_eigensum; spectrum_grows.",
+      "rules": "state_is_finite; trace_equals_eigensum; list_length_2_lt_4.",
       "p4": "состояние конечно на каждой стадии (Element); гильбертово пространство — процесс (role-limit)."
     },
     "lemmas": [
       {"name": "state_has_N_components/state_is_finite", "kind": "Lemma", "role": "★ состояние конечно"},
       {"name": "ip_commutativity/ip_pythagoras/ip_nonneg_self_concrete", "kind": "Lemma", "role": "аксиомы скалярного произведения"},
-      {"name": "eigenvalue_count_4/trace_equals_eigensum/spectrum_N2/spectrum_N4/spectrum_grows/hilbert_as_process_synthesis", "kind": "Lemma/Theorem", "role": "★ trace=сумма с.з., спектр растёт"}
+      {"name": "eigenvalue_count_4/trace_equals_eigensum/spectrum_N2/spectrum_N4/list_length_2_lt_4/inner_product_and_lists_summary", "kind": "Lemma/Theorem", "role": "★ trace=сумма с.з., спектр растёт"}
     ],
     "key_lemmas": [
-      {"name": "state_is_finite", "analysis": "Квантовое состояние конечно на каждой стадии, гильбертово пространство = процесс (spectrum_grows) — вена C для КМ. Бесконечномерность не актуальна, а предельна.", "tags": ["hilbert", "process", "finite", "vein-C"]}
+      {"name": "state_is_finite", "analysis": "Квантовое состояние конечно на каждой стадии, гильбертово пространство = процесс (list_length_2_lt_4) — вена C для КМ. Бесконечномерность не актуальна, а предельна.", "tags": ["hilbert", "process", "finite", "vein-C"]}
     ],
     "uniqueness": {
       "score": 2,
@@ -76,14 +76,14 @@
     "err": {
       "elements": "ветви thermal/casimir/quantum.",
       "roles": "узел-синтез: один процессный корень трёх ветвей.",
-      "rules": "three_branches_one_root.",
+      "rules": "thermal_casimir_qm_values_summary.",
       "p4": "агрегатор (Element); собственного содержания нет."
     },
     "lemmas": [
-      {"name": "branch_thermal/branch_casimir/branch_quantum/three_branches_one_root", "kind": "Theorem", "role": "★ три ветви — один процессный корень"}
+      {"name": "branch_thermal/branch_casimir/branch_quantum/thermal_casimir_qm_values_summary", "kind": "Theorem", "role": "★ три ветви — один процессный корень"}
     ],
     "key_lemmas": [
-      {"name": "three_branches_one_root", "analysis": "Узел-агрегатор: thermal, Casimir и quantum ветви сходятся к одному процессному корню. Собственной уникальности нет.", "tags": ["summary", "process"]}
+      {"name": "thermal_casimir_qm_values_summary", "analysis": "Узел-агрегатор: thermal, Casimir и quantum ветви сходятся к одному процессному корню. Собственной уникальности нет.", "tags": ["summary", "process"]}
     ],
     "uniqueness": {
       "score": 1,
@@ -113,7 +113,7 @@
       {"name": "QState/norm_sq/is_normalized/measurement_probability/expected_value_aux/expected_value", "kind": "Definition/Fixpoint", "role": "состояние, норма, ожидание"},
       {"name": "ground_state/mode1_state/superposition_01/ground_normalized/mode1_normalized/superposition_norm", "kind": "Definition/Lemma", "role": "состояния нормированы"},
       {"name": "born_ground_mode0/_mode1/born_superposition_mode0/_mode1/born_probabilities_sum", "kind": "Lemma", "role": "★ вероятности Борна суммируются в 1"},
-      {"name": "laplacian_eigenvalues/expected_ground/expected_mode1/quantum_from_vibration_synthesis", "kind": "Definition/Lemma/Theorem", "role": "собственные значения Лапласиана, ожидания"}
+      {"name": "laplacian_eigenvalues/expected_ground/expected_mode1/ground_mode1_values_summary", "kind": "Definition/Lemma/Theorem", "role": "собственные значения Лапласиана, ожидания"}
     ],
     "key_lemmas": [
       {"name": "born_probabilities_sum", "analysis": "Вероятности Борна суммируются в 1 для вибрационных состояний над Q — корректная нормировка. Модельная связь «квант из вибрации», не вывод правила Борна (ср. physics/BornRuleFromUnitarity).", "tags": ["born-rule", "vibration", "normalization"]}

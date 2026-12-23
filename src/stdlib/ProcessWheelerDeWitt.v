@@ -46,11 +46,11 @@ Proof.
 Qed.
 
 (** The number n^2 - potential; no lemma relates it to wdw_hamiltonian, where the sign is + *)
-Definition wdw_eigenvalue (valence : nat) (n : nat) : Q :=
+Definition n_sq_minus_potential (valence : nat) (n : nat) : Q :=
   inject_Z (Z.of_nat (n * n)) - gravity_potential valence 1.
 
-Lemma wdw_eigenvalue_flat : forall n, wdw_eigenvalue 6 n == inject_Z (Z.of_nat (n * n)).
-Proof. intros. unfold wdw_eigenvalue. rewrite gravity_potential_flat. ring. Qed.
+Lemma wdw_eigenvalue_flat : forall n, n_sq_minus_potential 6 n == inject_Z (Z.of_nat (n * n)).
+Proof. intros. unfold n_sq_minus_potential. rewrite gravity_potential_flat. ring. Qed.
 
 (** Joint statement: the constant solution at valence 6 and two values of the potential *)
 

@@ -61,7 +61,7 @@ Proof. unfold total_bound_16, bit_comm_max. lra. Qed.
 Lemma cancellation : bit_comm_max 4 0 < total_bound_16.
 Proof. unfold total_bound_16, bit_comm_max. lra. Qed.
 
-Lemma cancellation_ratio : 5 * bit_comm_max 4 0 < total_bound_16.
+Lemma five_bit_comm_0_lt_total : 5 * bit_comm_max 4 0 < total_bound_16.
 Proof.
   unfold total_bound_16, bit_comm_max.
   (* 5 * 983/1000 = 4915/1000 < 7983/1000 *)

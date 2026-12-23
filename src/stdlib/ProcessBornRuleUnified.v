@@ -39,20 +39,20 @@ Proof.
   rewrite Heq, Hnorm. ring.
 Qed.
 
-Lemma born_50_50 : measurement_probability (fun k => if Nat.eqb k 0 then 1 else 0) 0 == 1.
+Lemma basis_0_square_at_0 : measurement_probability (fun k => if Nat.eqb k 0 then 1 else 0) 0 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
 Lemma born_orthogonal : measurement_probability (fun k => if Nat.eqb k 0 then 1 else 0) 1 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-Theorem born_rule_unified :
+Theorem value_square_facts :
   (forall psi n, 0 <= measurement_probability psi n) /\
   measurement_probability (fun k => if Nat.eqb k 0 then 1 else 0) 0 == 1 /\
   measurement_probability (fun k => if Nat.eqb k 0 then 1 else 0) 1 == 0.
 Proof.
   split; [|split].
   - exact meas_prob_nonneg.
-  - exact born_50_50.
+  - exact basis_0_square_at_0.
   - exact born_orthogonal.
 Qed.
 

@@ -90,11 +90,11 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 (** At B=8 the table gives 0, the value it gives at every B outside 1, 2, 4 *)
-Lemma classical_at_K : block_comm_max 8 8 == 0.
+Lemma block_comm_max_8_8_zero : block_comm_max 8 8 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
 (** At B=1 the value is positive; it exceeds the B=2 value by commutator_decreases_2_1 *)
-Lemma quantum_at_1 : 0 < block_comm_max 8 1.
+Lemma block_comm_max_8_1_pos : 0 < block_comm_max 8 1.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)

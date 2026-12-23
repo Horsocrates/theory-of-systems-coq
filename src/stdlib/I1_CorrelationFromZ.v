@@ -112,13 +112,13 @@ Proof. unfold plaquette_as_observable. field. Qed.
 
 (** The number 1 - <P>, the leading term of -ln(<P>) for <P> near 1.
     The logarithm and the string tension are not defined in this file *)
-Definition sigma_from_observable (obs : Q) : Q := 1 - obs.
+Definition one_minus_obs (obs : Q) : Q := 1 - obs.
 
 Lemma sigma_positive_subunity : forall obs,
   0 < obs -> obs < 1 ->
-  0 < sigma_from_observable obs.
+  0 < one_minus_obs obs.
 Proof.
-  intros obs H1 H2. unfold sigma_from_observable. lra.
+  intros obs H1 H2. unfold one_minus_obs. lra.
 Qed.
 
 Definition correlation_from_Z_count := 15%nat.
