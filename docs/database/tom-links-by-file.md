@@ -345,7 +345,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 592 | `src/LevelAdjunction.v` | 17 | 1 | 0 |
 | 2128 | `src/LevelForgetFunctor.v` | 19 | 3 | 0 |
 | 593 | `src/LevelFunctors.v` | 22 | 1 | 0 |
+| 2244 | `src/linalg/DirectionsAtAnEigenvalue.v` | 10 | 1 | 0 |
 | 674 | `src/linalg/Orthogonality.v` | 1 | 1 | 0 |
+| 681 | `src/linalg/SpectralDichotomy.v` | 2 | 1 | 0 |
 | 608 | `src/LinearAlgebra.v` | 1 | 1 | 0 |
 | 2164 | `src/LnMulClosed.v` | 5 | 2 | 0 |
 | 1840 | `src/LnMulComposition.v` | 4 | 2 | 0 |
@@ -417,9 +419,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2169 | `src/numbertheory/PrimesAsAlgorithm.v` | 15 | 1 | 0 |
 | 2172 | `src/numbertheory/PsiExpLcm.v` | 6 | 2 | 0 |
 | 655 | `src/numbertheory/VonMangoldt.v` | 6 | 2 | 0 |
-| 2244 | `src/physics/DirectionsAtAnEigenvalue.v` | 10 | 1 | 0 |
 | 668 | `src/physics/HarmonicOscillator.v` | 1 | 1 | 0 |
-| 681 | `src/physics/SpectralDichotomy.v` | 2 | 1 | 0 |
 | 1838 | `src/PolyTimesGeom.v` | 3 | 1 | 0 |
 | 689 | `src/PowerSeries.v` | 6 | 3 | 0 |
 | 690 | `src/Probability.v` | 8 | 1 | 0 |
@@ -7438,11 +7438,37 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #2244 — `src/linalg/DirectionsAtAnEigenvalue.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XX.1 Граница финитизации, стр. 250, 250, 260, 261, 262 | верно | упоминание файла; проверено существование |
+| `every_list_misses_the_line` (228) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 261 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:228): Theorem every_list_misses_the_line : (forall P : Prop, P \/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists! x, P x) -> {x : T \| P x}) -> forall f : nat -> QState dim, exists c : CauchySeq, in_unit (cs_seq c) /\ forall n, ~ state_equiv (on_line u v c) (f n). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
+| `the_states_at_an_eigenvalue_are_not_a_list` (273) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 261 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:273): Theorem the_states_at_an_eigenvalue_are_not_a_list : forall dim (A : QObservable dim) (lambda : Q) (v : QVec dim) (i : nat), (i < dim)%nat -> ~ qv_nth v i == 0 -> is_eigenstate A (const_state v) lambda -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nt По компилятору: замкнуто (Closed under the global context). |
+| `the_enumerable_side_is_empty` (289) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 250 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:289): Theorem the_enumerable_side_is_empty : (forall P : Prop, P \/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists x, P x) -> {x : T \| P x}) -> forall dim (code : QState dim -> BinProcess), (forall s t, bp_eq (code s) (code t) -> state_equiv s t) -> forall (A : QObservable dim) (lambda : Q) (v : QVec По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
+| `the_eigenvalues_are_the_list` (371) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 260 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:371): Theorem the_eigenvalues_are_the_list : forall {dim} (e : QVec dim) (lambda : Q), (exists s, is_eigenstate (diag_observable e) s lambda /\ ~ (forall i, (i < dim)%nat -> vanishes s i)) <-> (exists j, (j < dim)%nat /\ qv_nth e j == lambda). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
+| `once_or_again` (390) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 262 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:390): Theorem once_or_again : forall {dim} (e : QVec dim) (j : nat), {i : nat \| (i < dim)%nat /\ i <> j /\ qv_nth e i == qv_nth e j} + {forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j}. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
+| `one_direction` (411) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 262 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:411): Theorem one_direction : forall {dim} (e : QVec dim) (j : nat), (forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j) -> forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i. По компилятору: замкнуто (Closed under the global context). |
+| `more_directions_than_a_list` (435) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 262 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:435): Theorem more_directions_than_a_list : forall {dim} (e : QVec dim) (i j : nat), (i < dim)%nat -> (j < dim)%nat -> i <> j -> qv_nth e i == qv_nth e j -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigens По компилятору: замкнуто (Closed under the global context). |
+| `the_dichotomy_of_directions` (454) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 262 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:454): Theorem the_dichotomy_of_directions : forall {dim} (e : QVec dim) (j : nat), (j < dim)%nat -> (forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i) \/ (exists i, (i < dim)%nat /\ i <> j /\ forall (f : nat -> QState dim) (mu : nat -> nat ->  По компилятору: замкнуто (Closed under the global context). |
+| `a_code_of_states_costs_WLPO` (475) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 250 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:475): Theorem a_code_of_states_costs_WLPO : forall dim, (0 < dim)%nat -> forall code : QState dim -> nat -> bool, (forall s t, state_equiv s t -> forall n, code s n = code t n) -> (forall s t, (forall n, code s n = code t n) -> state_equiv s t) -> (~ ~ WLPO) /\ (MP -> WLPO). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
+
+---
+
 ## #674 — `src/linalg/Orthogonality.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ |  |  | I.2 Акт различия запись Distinction, стр. 1167 | верно | Пример: `orthogonal : QVec n -> QVec n -> Prop` (linalg/Orthogonality.v:33). В тех же разделах есть и булевы предикаты (например, `angular_selection_rule … : bool`, stdlib/qphysics/AngularMomentum.v:55). |
+
+---
+
+## #681 — `src/linalg/SpectralDichotomy.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XX.1 Граница финитизации, стр. 250, 254 | верно | упоминание файла; проверено существование |
+| `spectral_dichotomy` (115) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XX.1 Граница финитизации, стр. 116, 250, 254 | верно | Формулировка сверена с файлом (SpectralDichotomy.v:115): Theorem spectral_dichotomy : forall (A : QObservable dim) (lambda : Q), is_closed (eigenspace A lambda) -> is_enumerable (eigenspace A lambda) \/ has_perfect_subset (eigenspace A lambda). По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x}. Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
 
 ---
 
@@ -8589,37 +8615,11 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #2244 — `src/physics/DirectionsAtAnEigenvalue.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XX.1 Граница финитизации, стр. 250, 250, 260, 261, 262 | верно | упоминание файла; проверено существование |
-| `every_list_misses_the_line` (228) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 261 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:228): Theorem every_list_misses_the_line : (forall P : Prop, P \/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists! x, P x) -> {x : T \| P x}) -> forall f : nat -> QState dim, exists c : CauchySeq, in_unit (cs_seq c) /\ forall n, ~ state_equiv (on_line u v c) (f n). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
-| `the_states_at_an_eigenvalue_are_not_a_list` (273) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 261 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:273): Theorem the_states_at_an_eigenvalue_are_not_a_list : forall dim (A : QObservable dim) (lambda : Q) (v : QVec dim) (i : nat), (i < dim)%nat -> ~ qv_nth v i == 0 -> is_eigenstate A (const_state v) lambda -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nt По компилятору: замкнуто (Closed under the global context). |
-| `the_enumerable_side_is_empty` (289) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 250 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:289): Theorem the_enumerable_side_is_empty : (forall P : Prop, P \/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists x, P x) -> {x : T \| P x}) -> forall dim (code : QState dim -> BinProcess), (forall s t, bp_eq (code s) (code t) -> state_equiv s t) -> forall (A : QObservable dim) (lambda : Q) (v : QVec По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
-| `the_eigenvalues_are_the_list` (371) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 260 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:371): Theorem the_eigenvalues_are_the_list : forall {dim} (e : QVec dim) (lambda : Q), (exists s, is_eigenstate (diag_observable e) s lambda /\ ~ (forall i, (i < dim)%nat -> vanishes s i)) <-> (exists j, (j < dim)%nat /\ qv_nth e j == lambda). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
-| `once_or_again` (390) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 262 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:390): Theorem once_or_again : forall {dim} (e : QVec dim) (j : nat), {i : nat \| (i < dim)%nat /\ i <> j /\ qv_nth e i == qv_nth e j} + {forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j}. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
-| `one_direction` (411) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 262 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:411): Theorem one_direction : forall {dim} (e : QVec dim) (j : nat), (forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j) -> forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i. По компилятору: замкнуто (Closed under the global context). |
-| `more_directions_than_a_list` (435) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 262 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:435): Theorem more_directions_than_a_list : forall {dim} (e : QVec dim) (i j : nat), (i < dim)%nat -> (j < dim)%nat -> i <> j -> qv_nth e i == qv_nth e j -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigens По компилятору: замкнуто (Closed under the global context). |
-| `the_dichotomy_of_directions` (454) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 262 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:454): Theorem the_dichotomy_of_directions : forall {dim} (e : QVec dim) (j : nat), (j < dim)%nat -> (forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i) \/ (exists i, (i < dim)%nat /\ i <> j /\ forall (f : nat -> QState dim) (mu : nat -> nat ->  По компилятору: замкнуто (Closed under the global context). |
-| `a_code_of_states_costs_WLPO` (475) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 250 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:475): Theorem a_code_of_states_costs_WLPO : forall dim, (0 < dim)%nat -> forall code : QState dim -> nat -> bool, (forall s t, state_equiv s t -> forall n, code s n = code t n) -> (forall s t, (forall n, code s n = code t n) -> state_equiv s t) -> (~ ~ WLPO) /\ (MP -> WLPO). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
-
----
-
 ## #668 — `src/physics/HarmonicOscillator.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VIII.5 Экспонента, линейные уравнения, применения, стр. 213 | верно | упоминание файла; проверено существование |
-
----
-
-## #681 — `src/physics/SpectralDichotomy.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XX.1 Граница финитизации, стр. 250, 254 | верно | упоминание файла; проверено существование |
-| `spectral_dichotomy` (115) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XX.1 Граница финитизации, стр. 116, 250, 254 | верно | Формулировка сверена с файлом (SpectralDichotomy.v:115): Theorem spectral_dichotomy : forall (A : QObservable dim) (lambda : Q), is_closed (eigenspace A lambda) -> is_enumerable (eigenspace A lambda) \/ has_perfect_subset (eigenspace A lambda). По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x}. Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
 
 ---
 
@@ -14551,7 +14551,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `classic` | внешнее | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | IV.5 Процессный континуум, стр. 733, 815, 839 | верно | в допущениях стоит Classical_Prop.classic стандартной библиотеки, которую ToS_Axioms.v:31 реэкспортирует (Require Export Coq.Logic.Classical_Prop); одноимённые локальные Axiom classic (EVT_idx.v:338, foundation/Distinction.v:36, settheory/BorelDeterminacy.v:21) здесь не участвуют |
 | _файл целиком_ | файл |  | IV.5 Процессный континуум, стр. 839 | верно | упоминание файла; проверено существование |
 | `classic` | внешнее | аксиома стандартной библиотеки: Classical_Prop.classic : forall P : Prop, P \/ ~ P | IV.6 P4 как фильтр, стр. 147 | верно | classic в формализации — аксиома стандартной библиотеки Classical_Prop.classic, которую ToS_Axioms.v переэкспортирует (строка 31); одноимённые аксиомы объявлены ещё в foundation/Distinction.v:36, EVT_idx.v:338, settheory/BorelDeterminacy.v:21; исправлено 12.11 (шаг 3, слово автора): было «зависят только от classic — то есть от L3» |
-| _файл целиком_ |  |  | IV.6 P4 как фильтр, стр. 147 | верно | исправлено 12.11 (шаг 3, слово автора): было «локализован и появляется лишь в отдельных файлах (лемма l4_witness_localized)»; лемма-вывеска удалена; сплошной прогон Print Assumptions после правок 2026-11-12: от ToS_Axioms.L4_witness зависят объявления девяти файлов помимо ToS_Axioms.v — ProcessContinuumHypothesis.v, SchroederBernstein_ERR.v, analysis/BolzanoWeierstrass.v, process/ProcessBW.v, physics/SpectralDichotomy.v, physics/MeasurementProcess.v, physics/Entanglement.v, settheory/CardinalityWithoutChoice.v, zeta/ZeroStructure.v; напрямую аксиома применена в ProcessContinuumHypothesis.v:78 и в двух леммах ToS_Axioms.v, остальные наследуют [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.] |
+| _файл целиком_ |  |  | IV.6 P4 как фильтр, стр. 147 | верно | исправлено 12.11 (шаг 3, слово автора): было «локализован и появляется лишь в отдельных файлах (лемма l4_witness_localized)»; лемма-вывеска удалена; сплошной прогон Print Assumptions после правок 2026-11-12: от ToS_Axioms.L4_witness зависят объявления девяти файлов помимо ToS_Axioms.v — ProcessContinuumHypothesis.v, SchroederBernstein_ERR.v, analysis/BolzanoWeierstrass.v, process/ProcessBW.v, linalg/SpectralDichotomy.v, physics/MeasurementProcess.v, physics/Entanglement.v, settheory/CardinalityWithoutChoice.v, zeta/ZeroStructure.v; напрямую аксиома применена в ProcessContinuumHypothesis.v:78 и в двух леммах ToS_Axioms.v, остальные наследуют [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.] |
 | _файл целиком_ |  |  | V.2 Топология и компактность, стр. 59 | верно | В самом файле объявлена одна аксиома — L4_witness (ToS_Axioms.v:105); classic — аксиома стандартной библиотеки, файл её реэкспортирует (строка 31: Require Export Coq.Logic.Classical_Prop). Оба имени доступны через этот файл. |
 | `classic` | внешнее | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | V.2 Топология и компактность, стр. 59, 63, 69, 72, 630, 636, 724, 728 | верно | Classical_Prop.classic : forall P : Prop, P \/ ~ P — стандартная библиотека; ToS_Axioms.v:31 реэкспортирует. В выводе компилятора у теорем главы стоит именно она. |
 | _файл целиком_ | файл |  | V.5 Интеграл, стр. 760 | верно | упоминание файла; проверено существование |

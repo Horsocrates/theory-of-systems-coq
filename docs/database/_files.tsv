@@ -673,13 +673,13 @@ num	path
 672	src/physics/NewtonFromGraph.v
 673	src/physics/ObserverStructure.v
 674	src/linalg/Orthogonality.v
-675	src/physics/QObservable.v
-676	src/physics/QState.v
+675	src/linalg/QObservable.v
+676	src/linalg/QState.v
 677	src/physics/QuantumDynamics.v
 678	src/physics/Qubit.v
 679	src/physics/RGConsistency.v
 680	src/physics/RunningCouplings.v
-681	src/physics/SpectralDichotomy.v
+681	src/linalg/SpectralDichotomy.v
 682	src/physics/SpinChain.v
 683	src/physics/ThermodynamicArrow.v
 684	src/physics/TimeDilation.v
@@ -2198,7 +2198,7 @@ num	path
 2241	src/foundation/WhatDecidesAQuestion.v
 2242	src/foundation/QuestionsAboutANumber.v
 2243	src/foundation/DichotomyOfCollections.v
-2244	src/physics/DirectionsAtAnEigenvalue.v
+2244	src/linalg/DirectionsAtAnEigenvalue.v
 2245	src/stdlib/TwoGatesOfTheMatrix.v
 2246	src/numbertheory/PellEveryNonSquare.v
 2247	src/foundation/StageProcess.v

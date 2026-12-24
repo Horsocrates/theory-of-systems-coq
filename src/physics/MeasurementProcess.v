@@ -31,10 +31,10 @@ From ToS Require Import ProcessContinuumHypothesis.
 From ToS Require Import LinearAlgebra.
 From ToS Require Import linalg.InnerProductSpace.
 From ToS Require Import linalg.Orthogonality.
-From ToS Require Import physics.QState.
-From ToS Require Import physics.QObservable.
+From ToS Require Import linalg.QState.
+From ToS Require Import linalg.QObservable.
 From ToS Require Import physics.BornRule.
-From ToS Require Import physics.SpectralDichotomy.
+From ToS Require Import linalg.SpectralDichotomy.
 
 (* ========================================================================= *)
 (*  SECTION 1: Measurement Outcome                                           *)

@@ -37,7 +37,7 @@ From ToS Require Import ProcessTypes.
 From ToS Require Import ProcessContinuumHypothesis.
 From ToS Require Import linalg.InnerProductSpace.
 From ToS Require Import linalg.Orthogonality.
-From ToS Require Import physics.QState.
+From ToS Require Import linalg.QState.
 From ToS Require Import stdlib.Tensor.
 
 (* ========================================================================= *)

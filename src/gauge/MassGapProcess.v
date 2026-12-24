@@ -20,9 +20,9 @@ From ToS Require Import CauchyReal.
 From ToS Require Import ProcessGeneral.
 From ToS Require Import linalg.InnerProductSpace.
 From ToS Require Import linalg.Orthogonality.
-From ToS Require Import physics.QObservable.
-From ToS Require Import physics.QState.
-From ToS Require Import physics.SpectralDichotomy.
+From ToS Require Import linalg.QObservable.
+From ToS Require Import linalg.QState.
+From ToS Require Import linalg.SpectralDichotomy.
 From ToS Require Import linalg.MatrixOps.
 From ToS Require Import linalg.EigenvalueTheory.
 From ToS Require Import projective.ProjectiveSystem.

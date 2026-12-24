@@ -1240,9 +1240,9 @@
     "classical_counterpart": "The Born rule P(i)=|⟨i|ψ⟩|² and the normalization Σ|⟨i|ψ⟩|²=1 are foundational quantum mechanics. NEW here is NOTHING mathematical: the file is a cross-check that the SAME numeric Born probabilities (9/25, 16/25 for ψ=(3|0⟩+4|1⟩)/5) come out of two independently-built ToS frameworks — process/ProcessBornRule (Born from L3) and physics/BornRule (Born from a Hilbert space). It is a consistency smoke-test, not a derivation.",
     "title": "Born-rule cross-validation: same |amplitude|² from two independent ToS frameworks (3-4-5 qubit)",
     "topic": "A tiny consistency check that the process-framework Born rule (qi_norm_sq from ProcessBornRule) and the Hilbert-space Born rule (born_prob_at from physics/BornRule) agree on the canonical 3-4-5 qubit: |⟨0|ψ⟩|²=9/25, |⟨1|ψ⟩|²=16/25, summing to 1.",
-    "role": "Cross-validation leaf. Imports ProcessCore, physics.BornRule, physics.QState. Pure smoke-test (0 new content): asserts agreement between two Born-rule constructions elsewhere in the repo; not reused as a dependency.",
+    "role": "Cross-validation leaf. Imports ProcessCore, physics.BornRule, linalg.QState. Pure smoke-test (0 new content): asserts agreement between two Born-rule constructions elsewhere in the repo; not reused as a dependency.",
     "qed": 5, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith_base Lia Lqa", "process.ProcessCore", "physics.BornRule", "physics.QState"],
+    "imports": ["Stdlib: QArith QArith_base Lia Lqa", "process.ProcessCore", "physics.BornRule", "linalg.QState"],
     "err": {
       "elements": "конкретные рациональные амплитуды кубита 3-4-5: ⟨0|ψ⟩=3/5, ⟨1|ψ⟩=4/5; их квадраты 9/25, 16/25 (Q, конечно).",
       "roles": "born_prob (роль-вероятность исхода) как |амплитуда|²; ДВА фреймворка (process из L3, physics из гильбертова пространства) — две роли-вычислителя ОДНОЙ величины.",

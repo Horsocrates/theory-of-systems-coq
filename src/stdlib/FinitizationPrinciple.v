@@ -21,7 +21,7 @@
                       (here the 2×2 trace obstruction; general N: no_finite_ccr,
                        process/ProcessCanonicalCommutator.v)
       spectral      : the spectrum is discrete (enumerable) or continuous (Cantor),
-                      NOTHING between (physics/SpectralDichotomy.v — uses PCH)
+                      NOTHING between (linalg/SpectralDichotomy.v — uses PCH)
       continuum     : a process terminates (rational approximants) vs the √2-process /
                       the uncountable [0,1] (ShrinkingIntervals_ERR.v — uses classic)
 

@@ -7,7 +7,7 @@
       * src/process_qm/HilbertAsProcess.v — "Hilbert = P4 process {Q^N}, NOT completed object; complete
         inner product space = AXIOM vs process = no axiom of completeness; at each N finite linear
         algebra over Q" (10 Qed, 0 axioms);
-      * src/physics/QObservable.v — an observable = a process nat -> QMat of symmetric matrices,
+      * src/linalg/QObservable.v — an observable = a process nat -> QMat of symmetric matrices,
         "purely constructive over Q" (0 axioms);
       * src/stdlib/ProcessHilbert(Synthesis).v, src/process/ProcessL2HilbertSynthesis.v.
     This file is the CORE-level demarcation that those concrete files realize: it states, at the

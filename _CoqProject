@@ -306,11 +306,11 @@ src/physics/HarmonicOscillator.v
 src/linalg/InnerProductSpace.v
 src/physics/MeasurementProcess.v
 src/linalg/Orthogonality.v
-src/physics/QObservable.v
-src/physics/QState.v
+src/linalg/QObservable.v
+src/linalg/QState.v
 src/physics/QuantumDynamics.v
 src/physics/Qubit.v
-src/physics/SpectralDichotomy.v
+src/linalg/SpectralDichotomy.v
 src/physics/SpinChain.v
 src/physics/ThermodynamicArrow.v
 src/process/Process2DPhysics.v
@@ -2286,7 +2286,7 @@ src/nonstandard/ParadoxicalDoubling.v
 src/foundation/WhatDecidesAQuestion.v
 src/foundation/QuestionsAboutANumber.v
 src/foundation/DichotomyOfCollections.v
-src/physics/DirectionsAtAnEigenvalue.v
+src/linalg/DirectionsAtAnEigenvalue.v
 src/stdlib/TwoGatesOfTheMatrix.v
 src/numbertheory/PellEveryNonSquare.v
 src/foundation/StageProcess.v
