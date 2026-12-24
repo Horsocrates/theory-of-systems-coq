@@ -26623,7 +26623,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет.",
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-01",
@@ -29389,7 +29389,7 @@
   "claim": "Именно поэтому ToS-репозиторий обходится всего двумя техническими объявлениями: платформа CIC структурно созвучна позиции ToS, и многое из того, что иначе пришлось бы вводить явно, в CIC уже присутствует по построению.",
   "theorem": "B_coeff_bounded",
   "file": "src/navier_stokes/TriadicInteraction.v",
-  "file_line": 126,
+  "file_line": 125,
   "file_num": 643,
   "kind": "Lemma",
   "statement": "Lemma B_coeff_bounded : forall k l m, Qabs (B_coeff k l m) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))).",
@@ -29399,7 +29399,7 @@
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет. B_coeff_bounded — теперь лемма (TriadicInteraction.v) из поля B_raw_antisym_bounded записи посылок NSCoupling; Closed under the global context.",
   "lines": [],
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-01",
@@ -29972,7 +29972,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет.",
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-01",
@@ -29990,7 +29990,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет.",
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-01",
@@ -30008,7 +30008,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет.",
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-01",
@@ -82800,7 +82800,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Теоремы раздела берут запись посылок NSCoupling (GalerkinSystem.v:216) неявным аргументом; слово «условную» на странице стоит. Экземпляр записи есть — NSCoupling_inhabited (:228), нулевая связь. GridFunction.v и FiniteDifference.v лежат в том же каталоге navier_stokes/. Утверждения о диссипации и регулярности не читались — предмет ведомости Главы 9.5.",
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-09",
@@ -87966,7 +87966,7 @@
   "claim": "Во-первых, опорный НС-кластер ToS — большой формальный слой, и он *условен*: часть его теорем берёт посылками положительность константы связи и оценку связи нелинейного члена (запись посылок `NSCoupling`: `C_B_positive`, `B_raw_antisym_bounded`), прежние оценки по времени — посылки об убывании энергии и энстрофии; с ноября 2026 года это посылки теорем, а не аксиомы проекта.",
   "theorem": "energy_decreasing",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 45,
+  "file_line": 49,
   "file_num": 619,
   "kind": "Definition",
   "statement": "Definition energy_decreasing (K : nat) (u : time_series) : Prop := forall n, energy_at K u (S n) <= energy_at K u n.",
@@ -87974,12 +87974,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "«Посылки об убывании энергии и энстрофии»: Definition energy_decreasing (K : nat) (u : time_series) : Prop := forall n, energy_at K u (S n) <= energy_at K u n (EnergyEstimate.v:45). Для траекторий схемы посылка доказана: galerkin_traj_energy_apriori (GalerkinEnergyEstimate.v:444), formal_traj_energy_decreasing (:506). Definition conditionally_regular (K : nat) (u : time_series) (nu C_stretch : Q) : Prop := forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch -> enstrophy_at K u (S n) <= enstrophy_at K u n (EnergyEstimate.v:248).",
+  "note": "«Посылки об убывании энергии и энстрофии»: Definition energy_decreasing (K : nat) (u : time_series) : Prop := forall n, energy_at K u (S n) <= energy_at K u n (EnergyEstimate.v:49). Для траекторий схемы посылка доказана: galerkin_traj_energy_apriori (GalerkinEnergyEstimate.v:444), formal_traj_energy_decreasing (:506). Definition conditionally_regular (K : nat) (u : time_series) (nu C_stretch : Q) : Prop := forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch -> enstrophy_at K u (S n) <= enstrophy_at K u n (EnergyEstimate.v:248).",
   "lines": [
    170,
    172
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -87988,7 +87988,7 @@
   "claim": "Из теорем кластера на `classic` опирается одна — `galerkin_finite_regularity_capstone`.",
   "theorem": "galerkin_finite_regularity_capstone",
   "file": "src/navier_stokes/GalerkinFiniteRegularity.v",
-  "file_line": 110,
+  "file_line": 115,
   "file_num": 1914,
   "kind": "Theorem",
   "statement": "Theorem galerkin_finite_regularity_capstone : (forall K u, energy_decreasing K u -> RegularLimit (fun n => energy_at K u n)) /\\ (forall K u, energy_decreasing K u -> RegularLimit (fun n => enstrophy_at K u n)) /\\ (forall K a, modal_enstrophy K a <= inject_Z (Z.of_nat (K * K)) * modal_energy K a) /\\ (forall Omega, ns_regular Omega \\/ SingularLimit Omega).",
@@ -88001,7 +88001,7 @@
    24,
    170
   ],
-  "file_sha": "fb6609647b50d4cc43d37088fe37f7dd165a47e6"
+  "file_sha": "5deccc3d38b3c7ae593e52efca135ebb4564df06"
  },
  {
   "batch": "audit-part-09",
@@ -88010,7 +88010,7 @@
   "claim": "Во-первых, опорный НС-кластер ToS — большой формальный слой, и он *условен*: часть его теорем берёт посылками положительность константы связи и оценку связи нелинейного члена (запись посылок `NSCoupling`: `C_B_positive`, `B_raw_antisym_bounded`), прежние оценки по времени — посылки об убывании энергии и энстрофии; с ноября 2026 года это посылки теорем, а не аксиомы проекта.",
   "theorem": "NSCoupling",
   "file": "src/navier_stokes/GalerkinSystem.v",
-  "file_line": 216,
+  "file_line": 226,
   "file_num": 627,
   "kind": "Class",
   "statement": "Class NSCoupling : Type := mkNSCoupling { B_raw : nat -> nat -> nat -> Q; C_B : Q; C_B_positive : 0 < C_B; B_raw_antisym_bounded : forall k l m : nat, Qabs (B_raw k l m - B_raw k m l) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))) }.",
@@ -88023,7 +88023,7 @@
    24,
    170
   ],
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-09",
@@ -88032,7 +88032,7 @@
   "claim": "Антисимметрия нелинейного члена — лемма.",
   "theorem": "B_antisym",
   "file": "src/navier_stokes/GalerkinSystem.v",
-  "file_line": 249,
+  "file_line": 259,
   "file_num": 627,
   "kind": "Lemma",
   "statement": "Lemma B_antisym : forall k l m, B_coeff k l m == -(B_coeff k m l).",
@@ -88044,7 +88044,7 @@
   "lines": [
    171
   ],
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-09",
@@ -88084,7 +88084,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 6, слово автора): «с доменными аксиомами» заменено на «без аксиом; условия стоят посылками теорем». По полной проверке допущений: в каталоге navier_stokes 39 файлов, 957 строк Qed; строк Axiom и Parameter нет; все теоремы и леммы, кроме одной, — Closed under the global context; galerkin_finite_regularity_capstone опирается на Classical_Prop.classic. Константа связи, её положительность и оценка связи — поля записи NSCoupling (GalerkinSystem.v:216), то есть посылки теорем.",
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -88218,7 +88218,7 @@
   "claim": "Энергетическое тождество $dE/dt=-2\\nu\\Omega$ — роль-правило; оно безусловно и есть фундамент оценок энергии.*",
   "theorem": "energy_rate_formula",
   "file": "src/navier_stokes/GalerkinSystem.v",
-  "file_line": 393,
+  "file_line": 403,
   "file_num": 627,
   "kind": "Theorem",
   "statement": "Theorem energy_rate_formula : forall nu K (a : modal_state), total_energy_rate nu K a == -(2) * nu * modal_enstrophy K a.",
@@ -88230,7 +88230,7 @@
   "lines": [
    172
   ],
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-09",
@@ -88312,7 +88312,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 5, слово автора): перечень приведён к доказанному — galerkin_traj_energy_apriori (GalerkinEnergyEstimate.v:444), no_stretching_traj_apriori (GalerkinEnstrophyRegion.v:384), region_invariant_iter (:517).",
-  "file_sha": "aeffbf938c70cbefa599affba3d5e931410a83d8"
+  "file_sha": "6e3effbef66a17f4b8688efe9844a17a4edc5d9a"
  },
  {
   "batch": "audit-part-09",
@@ -88462,7 +88462,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 6, слово автора): «доменные аксиомы» заменены посылками. По полной проверке допущений: в каталоге navier_stokes 39 файлов, 957 строк Qed; строк Axiom и Parameter нет; все теоремы и леммы, кроме одной, — Closed under the global context; galerkin_finite_regularity_capstone опирается на Classical_Prop.classic. Константа связи, её положительность и оценка связи — поля записи NSCoupling (GalerkinSystem.v:216), то есть посылки теорем.",
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-09",
@@ -88471,7 +88471,7 @@
   "claim": "(в `TriadicInteraction.v` она же — лемма `B_coeff_bounded`; на неё опирается оценка суммарного воздействия на моду, `forcing_bound`).",
   "theorem": "B_coeff_bounded",
   "file": "src/navier_stokes/TriadicInteraction.v",
-  "file_line": 126,
+  "file_line": 125,
   "file_num": 643,
   "kind": "Lemma",
   "statement": "Lemma B_coeff_bounded : forall k l m, Qabs (B_coeff k l m) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))).",
@@ -88483,7 +88483,7 @@
   "lines": [
    170
   ],
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-09",
@@ -88513,7 +88513,7 @@
   "claim": "[^1]: Опорный кластер — каталог `navier_stokes/` Rocq-репозитория ToS. Оценки на траектории схемы: `galerkin_traj_energy_apriori` (`GalerkinEnergyEstimate.v`: $E(n)\\le E(0)$ при условии на шаг), `no_stretching_traj_apriori` (`GalerkinEnstrophyRegion.v`: без вы",
   "theorem": "blowup_measure_zero",
   "file": "src/navier_stokes/FatouRegularity.v",
-  "file_line": 256,
+  "file_line": 229,
   "file_num": 622,
   "kind": "Theorem",
   "statement": "Theorem blowup_measure_zero : forall (Omega : nat -> Q) (N : nat) (E0 nu M : Q), 0 < E0 -> 0 < nu -> 0 < M -> (forall j, (j < N)%nat -> 0 <= Omega j) -> sum_Q_ns Omega N <= integrated_enstrophy_bound E0 nu -> inject_Z (Z.of_nat (count_large Omega N M)) <= integrated_enstrophy_bound E0 nu / M.",
@@ -88525,7 +88525,7 @@
   "lines": [
    170
   ],
-  "file_sha": "01fb30412c6b2cbf8da853d719415ebd3deabfb1"
+  "file_sha": "022eac6f4670072d656b9afcf2b0355c4f8b0bd2"
  },
  {
   "batch": "audit-part-09",
@@ -88534,7 +88534,7 @@
   "claim": "Прежние оценки по времени — `energy_bounded_by_initial`, `regularity_3d_small_data` (`EnergyEstimate.v`) — записи не берут и условны по своим посылкам об убывании (`energy_decreasing`, `conditionally_regular`).",
   "theorem": "conditionally_regular",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 248,
+  "file_line": 252,
   "file_num": 619,
   "kind": "Definition",
   "statement": "Definition conditionally_regular (K : nat) (u : time_series) (nu C_stretch : Q) : Prop := forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch -> enstrophy_at K u (S n) <= enstrophy_at K u n.",
@@ -88542,12 +88542,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Definition conditionally_regular (K : nat) (u : time_series) (nu C_stretch : Q) : Prop := forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch -> enstrophy_at K u (S n) <= enstrophy_at K u n (EnergyEstimate.v:248).",
+  "note": "Definition conditionally_regular (K : nat) (u : time_series) (nu C_stretch : Q) : Prop := forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch -> enstrophy_at K u (S n) <= enstrophy_at K u n (EnergyEstimate.v:252).",
   "lines": [
    170,
    174
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -88556,7 +88556,7 @@
   "claim": "Прежние оценки по времени — `energy_bounded_by_initial`, `regularity_3d_small_data` (`EnergyEstimate.v`) — записи не берут и условны по своим посылкам об убывании (`energy_decreasing`, `conditionally_regular`).",
   "theorem": "energy_bounded_by_initial",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 73,
+  "file_line": 77,
   "file_num": 619,
   "kind": "Theorem",
   "statement": "Theorem energy_bounded_by_initial : forall K u, energy_decreasing K u -> forall n, energy_at K u n <= energy_at K u 0.",
@@ -88564,12 +88564,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "исправлено 23.11 (Часть IX, шаг 5, слово автора): новая фраза. Theorem energy_bounded_by_initial : forall K u, energy_decreasing K u -> forall n, energy_at K u n <= energy_at K u 0 (EnergyEstimate.v:73); energy_monotone (:84) — то же между любыми двумя шагами. u : time_series — произвольная последовательность состояний; записи NSCoupling теоремы не получают. Closed under the global context.",
+  "note": "исправлено 23.11 (Часть IX, шаг 5, слово автора): новая фраза. Theorem energy_bounded_by_initial : forall K u, energy_decreasing K u -> forall n, energy_at K u n <= energy_at K u 0 (EnergyEstimate.v:77); energy_monotone (:84) — то же между любыми двумя шагами. u : time_series — произвольная последовательность состояний; записи NSCoupling теоремы не получают. Closed under the global context.",
   "lines": [
    170,
    172
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -88578,7 +88578,7 @@
   "claim": "Прежние оценки по времени — `energy_bounded_by_initial`, `regularity_3d_small_data` (`EnergyEstimate.v`) — записи не берут и условны по своим посылкам об убывании (`energy_decreasing`, `conditionally_regular`).",
   "theorem": "energy_decreasing",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 45,
+  "file_line": 49,
   "file_num": 619,
   "kind": "Definition",
   "statement": "Definition energy_decreasing (K : nat) (u : time_series) : Prop := forall n, energy_at K u (S n) <= energy_at K u n.",
@@ -88586,12 +88586,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Definition energy_decreasing (K : nat) (u : time_series) : Prop := forall n, energy_at K u (S n) <= energy_at K u n (EnergyEstimate.v:45). Для траекторий схемы посылка доказана: galerkin_traj_energy_apriori (GalerkinEnergyEstimate.v:444), formal_traj_energy_decreasing (:506).",
+  "note": "Definition energy_decreasing (K : nat) (u : time_series) : Prop := forall n, energy_at K u (S n) <= energy_at K u n (EnergyEstimate.v:49). Для траекторий схемы посылка доказана: galerkin_traj_energy_apriori (GalerkinEnergyEstimate.v:444), formal_traj_energy_decreasing (:506).",
   "lines": [
    170,
    172
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -88600,7 +88600,7 @@
   "claim": "[^1]: Опорный кластер — каталог `navier_stokes/` Rocq-репозитория ToS. Оценки на траектории схемы: `galerkin_traj_energy_apriori` (`GalerkinEnergyEstimate.v`: $E(n)\\le E(0)$ при условии на шаг), `no_stretching_traj_apriori` (`GalerkinEnstrophyRegion.v`: без вы",
   "theorem": "ep_interpolation",
   "file": "src/navier_stokes/EnergyConstraint.v",
-  "file_line": 82,
+  "file_line": 86,
   "file_num": 618,
   "kind": "Theorem",
   "statement": "Theorem ep_interpolation : forall K (a : modal_state), modal_enstrophy K a * modal_enstrophy K a <= modal_energy K a * palinstrophy K a.",
@@ -88612,7 +88612,7 @@
   "lines": [
    170
   ],
-  "file_sha": "27c72db55bd66b17d8faedde4b2253ed63cd920a"
+  "file_sha": "85740a184f5f83a51545728aade4059a37be2445"
  },
  {
   "batch": "audit-part-09",
@@ -88621,7 +88621,7 @@
   "claim": "(в `TriadicInteraction.v` она же — лемма `B_coeff_bounded`; на неё опирается оценка суммарного воздействия на моду, `forcing_bound`).",
   "theorem": "forcing_bound",
   "file": "src/navier_stokes/TriadicInteraction.v",
-  "file_line": 307,
+  "file_line": 306,
   "file_num": 643,
   "kind": "Theorem",
   "statement": "Theorem forcing_bound : forall k K (a : modal_state) E0, (1 <= k)%nat -> (k <= K)%nat -> modal_energy K a <= E0 -> 0 <= mode_forcing k K a /\\ mode_forcing k K a <= C_B * inject_Z (Z.of_nat (Nat.max k K)) * inject_Z (Z.of_nat K) * (2 * E0).",
@@ -88629,11 +88629,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Theorem forcing_bound (TriadicInteraction.v:307) и Lemma B_coeff_bounded (:126) — в числе пяти объявлений, использующих поле B_raw_antisym_bounded (все в TriadicInteraction.v); теоремы о регулярности от этого поля не зависят. Closed under the global context.",
+  "note": "Theorem forcing_bound (TriadicInteraction.v:306) и Lemma B_coeff_bounded (:126) — в числе пяти объявлений, использующих поле B_raw_antisym_bounded (все в TriadicInteraction.v); теоремы о регулярности от этого поля не зависят. Closed under the global context.",
   "lines": [
    170
   ],
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-09",
@@ -88752,7 +88752,7 @@
   "claim": "[^1]: Опорный кластер — каталог `navier_stokes/` Rocq-репозитория ToS. Оценки на траектории схемы: `galerkin_traj_energy_apriori` (`GalerkinEnergyEstimate.v`: $E(n)\\le E(0)$ при условии на шаг), `no_stretching_traj_apriori` (`GalerkinEnstrophyRegion.v`: без вы",
   "theorem": "helicity_energy_bound",
   "file": "src/navier_stokes/Depletion.v",
-  "file_line": 175,
+  "file_line": 183,
   "file_num": 617,
   "kind": "Theorem",
   "statement": "Theorem helicity_energy_bound : forall K (a : modal_state), modal_helicity K a * modal_helicity K a <= 4 * modal_energy K a * modal_enstrophy K a.",
@@ -88764,7 +88764,7 @@
   "lines": [
    170
   ],
-  "file_sha": "75772f7e7e41117e6bc1701ee4f6607fbe6cb576"
+  "file_sha": "56b592f467fec30a44b381354a8c3955b0a5877d"
  },
  {
   "batch": "audit-part-09",
@@ -88773,7 +88773,7 @@
   "claim": "[^1]: Опорный кластер — каталог `navier_stokes/` Rocq-репозитория ToS. Оценки на траектории схемы: `galerkin_traj_energy_apriori` (`GalerkinEnergyEstimate.v`: $E(n)\\le E(0)$ при условии на шаг), `no_stretching_traj_apriori` (`GalerkinEnstrophyRegion.v`: без вы",
   "theorem": "markov_count_bound",
   "file": "src/navier_stokes/FatouRegularity.v",
-  "file_line": 213,
+  "file_line": 186,
   "file_num": 622,
   "kind": "Lemma",
   "statement": "Lemma markov_count_bound : forall Omega N M, 0 < M -> (forall j, (j < N)%nat -> 0 <= Omega j) -> inject_Z (Z.of_nat (count_large Omega N M)) * M <= sum_Q_ns Omega N.",
@@ -88785,7 +88785,7 @@
   "lines": [
    170
   ],
-  "file_sha": "01fb30412c6b2cbf8da853d719415ebd3deabfb1"
+  "file_sha": "022eac6f4670072d656b9afcf2b0355c4f8b0bd2"
  },
  {
   "batch": "audit-part-09",
@@ -88794,7 +88794,7 @@
   "claim": "`millennium_gap_precise` (`AttackSynthesis.v`, свод доказанного по обе стороны зазора).",
   "theorem": "millennium_gap_precise",
   "file": "src/navier_stokes/AttackSynthesis.v",
-  "file_line": 249,
+  "file_line": 206,
   "file_num": 613,
   "kind": "Theorem",
   "statement": "Theorem millennium_gap_precise : (forall K u, energy_decreasing K u -> forall n, energy_at K u n <= energy_at K u 0) /\\ (forall C_lady K E_0 nu, 0 <= C_lady -> 0 <= E_0 -> 0 < nu -> 0 <= k_dependent_rate C_lady E_0 nu K) /\\ (stretching_2d == 0) /\\ (forall K a, modal_enstrophy K a * modal_enstrophy K a <= modal_energy K a * palinstrophy K a) /\\ (forall C_lady E_0 nu K1 K2, 0 <= C_lady -> 0 <= E_0 -> 0 < nu -> (K1 <= K2)%nat -> k_dependent_rate C_lady E_0 nu K1 <= k_dependent_rate C_lady E_0 nu K2).",
@@ -88802,12 +88802,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "исправлено 23.11 (Часть IX, шаг 6, слово автора): теорема названа сводом. Theorem millennium_gap_precise (AttackSynthesis.v:249) — конъюнкция пяти утверждений: оценка энергии под посылкой energy_decreasing; неотрицательность и монотонность по K числа k_dependent_rate; stretching_2d == 0 (то есть 0 == 0); неравенство Omega^2 <= E * P. Показателей 2 и 1 в утверждении нет. Closed under the global context.",
+  "note": "исправлено 23.11 (Часть IX, шаг 6, слово автора): теорема названа сводом. Theorem millennium_gap_precise (AttackSynthesis.v:206) — конъюнкция пяти утверждений: оценка энергии под посылкой energy_decreasing; неотрицательность и монотонность по K числа k_dependent_rate; stretching_2d == 0 (то есть 0 == 0); неравенство Omega^2 <= E * P. Показателей 2 и 1 в утверждении нет. Closed under the global context.",
   "lines": [
    170,
    175
   ],
-  "file_sha": "aeffbf938c70cbefa599affba3d5e931410a83d8"
+  "file_sha": "6e3effbef66a17f4b8688efe9844a17a4edc5d9a"
  },
  {
   "batch": "audit-part-09",
@@ -88862,7 +88862,7 @@
   "claim": "Объявлений-аксиом кластер не делает.",
   "theorem": "NSCoupling",
   "file": "src/navier_stokes/GalerkinSystem.v",
-  "file_line": 216,
+  "file_line": 226,
   "file_num": 627,
   "kind": "Class",
   "statement": "Class NSCoupling : Type := mkNSCoupling { B_raw : nat -> nat -> nat -> Q; C_B : Q; C_B_positive : 0 < C_B; B_raw_antisym_bounded : forall k l m : nat, Qabs (B_raw k l m - B_raw k m l) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))) }.",
@@ -88870,12 +88870,12 @@
   "page_price": "аксиом нет; условно по посылкам",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "исправлено 23.11 (Часть IX, шаг 5, слово автора): слова об условности по записи посылок сняты (они перенесены в предыдущие фразы сноски). Строк Axiom и Parameter в каталоге navier_stokes нет; запись NSCoupling — класс (GalerkinSystem.v:216).",
+  "note": "исправлено 23.11 (Часть IX, шаг 5, слово автора): слова об условности по записи посылок сняты (они перенесены в предыдущие фразы сноски). Строк Axiom и Parameter в каталоге navier_stokes нет; запись NSCoupling — класс (GalerkinSystem.v:226).",
   "lines": [
    24,
    170
   ],
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-09",
@@ -88980,7 +88980,7 @@
    170
   ],
   "auto": true,
-  "file_sha": "01fb30412c6b2cbf8da853d719415ebd3deabfb1"
+  "file_sha": "022eac6f4670072d656b9afcf2b0355c4f8b0bd2"
  },
  {
   "batch": "audit-part-09",
@@ -89002,7 +89002,7 @@
    170
   ],
   "auto": true,
-  "file_sha": "27c72db55bd66b17d8faedde4b2253ed63cd920a"
+  "file_sha": "85740a184f5f83a51545728aade4059a37be2445"
  },
  {
   "batch": "audit-part-09",
@@ -89024,7 +89024,7 @@
    170
   ],
   "auto": true,
-  "file_sha": "75772f7e7e41117e6bc1701ee4f6607fbe6cb576"
+  "file_sha": "56b592f467fec30a44b381354a8c3955b0a5877d"
  },
  {
   "batch": "audit-part-09",
@@ -89114,7 +89114,7 @@
    172
   ],
   "auto": true,
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-09",
@@ -89149,7 +89149,7 @@
   "claim": "[^1]: Опорный кластер — каталог `navier_stokes/` Rocq-репозитория ToS. Оценки на траектории схемы: `galerkin_traj_energy_apriori` (`GalerkinEnergyEstimate.v`: $E(n)\\le E(0)$ при условии на шаг), `no_stretching_traj_apriori` (`GalerkinEnstrophyRegion.v`: без вы",
   "theorem": "palinstrophy_lower_bound",
   "file": "src/navier_stokes/EnergyConstraint.v",
-  "file_line": 138,
+  "file_line": 142,
   "file_num": 618,
   "kind": "Theorem",
   "statement": "Theorem palinstrophy_lower_bound : forall K (a : modal_state), 0 < modal_energy K a -> modal_enstrophy K a * modal_enstrophy K a / modal_energy K a <= palinstrophy K a.",
@@ -89161,7 +89161,7 @@
   "lines": [
    170
   ],
-  "file_sha": "27c72db55bd66b17d8faedde4b2253ed63cd920a"
+  "file_sha": "85740a184f5f83a51545728aade4059a37be2445"
  },
  {
   "batch": "audit-part-09",
@@ -89214,7 +89214,7 @@
   "claim": "Прежние оценки по времени — `energy_bounded_by_initial`, `regularity_3d_small_data` (`EnergyEstimate.v`) — записи не берут и условны по своим посылкам об убывании (`energy_decreasing`, `conditionally_regular`).",
   "theorem": "regularity_3d_small_data",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 255,
+  "file_line": 259,
   "file_num": 619,
   "kind": "Theorem",
   "statement": "Theorem regularity_3d_small_data : forall K u nu C_stretch, conditionally_regular K u nu C_stretch -> enstrophy_at K u 0 < critical_enstrophy nu C_stretch -> forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch.",
@@ -89222,12 +89222,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Theorem regularity_3d_small_data : forall K u nu C_stretch, conditionally_regular K u nu C_stretch -> enstrophy_at K u 0 < critical_enstrophy nu C_stretch -> forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch (EnergyEstimate.v:255) — индукция по посылке; последовательность u произвольна. Closed under the global context.",
+  "note": "Theorem regularity_3d_small_data : forall K u nu C_stretch, conditionally_regular K u nu C_stretch -> enstrophy_at K u 0 < critical_enstrophy nu C_stretch -> forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch (EnergyEstimate.v:259) — индукция по посылке; последовательность u произвольна. Closed under the global context.",
   "lines": [
    170,
    174
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -89340,7 +89340,7 @@
   "claim": "Прежний коэффициент `B_coeff` (`GalerkinSystem.v`) антисимметричен по двум последним индексам, $B(k,l,m)=-B(k,m,l)$ (`B_antisym`);",
   "theorem": "B_antisym",
   "file": "src/navier_stokes/GalerkinSystem.v",
-  "file_line": 249,
+  "file_line": 259,
   "file_num": 627,
   "kind": "Lemma",
   "statement": "Lemma B_antisym : forall k l m, B_coeff k l m == -(B_coeff k m l).",
@@ -89348,11 +89348,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "исправлено 23.11 (Часть IX, шаг 4, слово автора) (развилка 1, вариант 1): прежний коэффициент назван с его антисимметрией. Lemma B_antisym : forall k l m, B_coeff k l m == -(B_coeff k m l) (GalerkinSystem.v:249); Definition B_coeff (k l m : nat) : Q := B_raw k l m - B_raw k m l (:245), B_raw — поле записи посылок NSCoupling. Closed under the global context.",
+  "note": "исправлено 23.11 (Часть IX, шаг 4, слово автора) (развилка 1, вариант 1): прежний коэффициент назван с его антисимметрией. Lemma B_antisym : forall k l m, B_coeff k l m == -(B_coeff k m l) (GalerkinSystem.v:259); Definition B_coeff (k l m : nat) : Q := B_raw k l m - B_raw k m l (:245), B_raw — поле записи посылок NSCoupling. Closed under the global context.",
   "lines": [
    171
   ],
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-09",
@@ -89361,7 +89361,7 @@
   "claim": "Прежний коэффициент `B_coeff` (`GalerkinSystem.v`) антисимметричен по двум последним индексам, $B(k,l,m)=-B(k,m,l)$ (`B_antisym`);",
   "theorem": "B_coeff",
   "file": "src/navier_stokes/GalerkinSystem.v",
-  "file_line": 245,
+  "file_line": 255,
   "file_num": 627,
   "kind": "Definition",
   "statement": "Definition B_coeff (k l m : nat) : Q := B_raw k l m - B_raw k m l.",
@@ -89369,12 +89369,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Definition B_coeff (k l m : nat) : Q := B_raw k l m - B_raw k m l (GalerkinSystem.v:245); B_raw — поле записи посылок NSCoupling (:216).",
+  "note": "Definition B_coeff (k l m : nat) : Q := B_raw k l m - B_raw k m l (GalerkinSystem.v:255); B_raw — поле записи посылок NSCoupling (:216).",
   "lines": [
    171,
    172
   ],
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-09",
@@ -89658,7 +89658,7 @@
   "claim": "Прежние `energy_bounded_by_initial`, `energy_monotone` (`EnergyEstimate.v`) дают ту же оценку для произвольной последовательности состояний при посылке `energy_decreasing`; без посылки она неверна (`energy_bound_needs_premise`).",
   "theorem": "energy_bounded_by_initial",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 73,
+  "file_line": 77,
   "file_num": 619,
   "kind": "Theorem",
   "statement": "Theorem energy_bounded_by_initial : forall K u, energy_decreasing K u -> forall n, energy_at K u n <= energy_at K u 0.",
@@ -89666,12 +89666,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Theorem energy_bounded_by_initial : forall K u, energy_decreasing K u -> forall n, energy_at K u n <= energy_at K u 0 (EnergyEstimate.v:73); energy_monotone (:84) — то же между любыми двумя шагами. u : time_series — произвольная последовательность состояний; записи NSCoupling теоремы не получают. Closed under the global context.",
+  "note": "Theorem energy_bounded_by_initial : forall K u, energy_decreasing K u -> forall n, energy_at K u n <= energy_at K u 0 (EnergyEstimate.v:77); energy_monotone (:84) — то же между любыми двумя шагами. u : time_series — произвольная последовательность состояний; записи NSCoupling теоремы не получают. Closed under the global context.",
   "lines": [
    170,
    172
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -89680,7 +89680,7 @@
   "claim": "Прежние `energy_bounded_by_initial`, `energy_monotone` (`EnergyEstimate.v`) дают ту же оценку для произвольной последовательности состояний при посылке `energy_decreasing`; без посылки она неверна (`energy_bound_needs_premise`).",
   "theorem": "energy_decreasing",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 45,
+  "file_line": 49,
   "file_num": 619,
   "kind": "Definition",
   "statement": "Definition energy_decreasing (K : nat) (u : time_series) : Prop := forall n, energy_at K u (S n) <= energy_at K u n.",
@@ -89688,12 +89688,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Definition energy_decreasing (K : nat) (u : time_series) : Prop := forall n, energy_at K u (S n) <= energy_at K u n (EnergyEstimate.v:45). Для траекторий схемы посылка доказана: galerkin_traj_energy_apriori (GalerkinEnergyEstimate.v:444), formal_traj_energy_decreasing (:506).",
+  "note": "Definition energy_decreasing (K : nat) (u : time_series) : Prop := forall n, energy_at K u (S n) <= energy_at K u n (EnergyEstimate.v:49). Для траекторий схемы посылка доказана: galerkin_traj_energy_apriori (GalerkinEnergyEstimate.v:444), formal_traj_energy_decreasing (:506).",
   "lines": [
    170,
    172
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -89702,7 +89702,7 @@
   "claim": "Прежние `energy_bounded_by_initial`, `energy_monotone` (`EnergyEstimate.v`) дают ту же оценку для произвольной последовательности состояний при посылке `energy_decreasing`; без посылки она неверна (`energy_bound_needs_premise`).",
   "theorem": "energy_monotone",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 84,
+  "file_line": 88,
   "file_num": 619,
   "kind": "Theorem",
   "statement": "Theorem energy_monotone : forall K u, energy_decreasing K u -> forall m n, (m <= n)%nat -> energy_at K u n <= energy_at K u m.",
@@ -89714,7 +89714,7 @@
   "lines": [
    172
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -89723,7 +89723,7 @@
   "claim": "В `GalerkinSystem.v` то же тождество записано для состояния — `energy_rate_formula`: вязкий вклад $-2\\nu\\Omega$ взят там по определению, нелинейный вклад — `nonlinear_energy_zero`.",
   "theorem": "energy_rate_formula",
   "file": "src/navier_stokes/GalerkinSystem.v",
-  "file_line": 393,
+  "file_line": 403,
   "file_num": 627,
   "kind": "Theorem",
   "statement": "Theorem energy_rate_formula : forall nu K (a : modal_state), total_energy_rate nu K a == -(2) * nu * modal_enstrophy K a.",
@@ -89731,11 +89731,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Theorem energy_rate_formula : forall nu K (a : modal_state), total_energy_rate nu K a == -(2) * nu * modal_enstrophy K a (GalerkinSystem.v:393); total_energy_rate (:364) = viscous_energy_rate (:149, по определению −2·nu·Omega) + nonlinear_energy_rate (:350, кубическая сумма). После развёртывания это nonlinear_energy_zero. Closed under the global context.",
+  "note": "Theorem energy_rate_formula : forall nu K (a : modal_state), total_energy_rate nu K a == -(2) * nu * modal_enstrophy K a (GalerkinSystem.v:403); total_energy_rate (:364) = viscous_energy_rate (:149, по определению −2·nu·Omega) + nonlinear_energy_rate (:350, кубическая сумма). После развёртывания это nonlinear_energy_zero. Closed under the global context.",
   "lines": [
    172
   ],
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-09",
@@ -89873,7 +89873,7 @@
   "claim": "В `GalerkinSystem.v` то же тождество записано для состояния — `energy_rate_formula`: вязкий вклад $-2\\nu\\Omega$ взят там по определению, нелинейный вклад — `nonlinear_energy_zero`.",
   "theorem": "nonlinear_energy_zero",
   "file": "src/navier_stokes/GalerkinSystem.v",
-  "file_line": 326,
+  "file_line": 336,
   "file_num": 627,
   "kind": "Theorem",
   "statement": "Theorem nonlinear_energy_zero : forall K (a : modal_state), triple_sum K a == 0.",
@@ -89881,11 +89881,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "исправлено 23.11 (Часть IX, шаг 4, слово автора): названо, что стоит в прежнем файле. Theorem nonlinear_energy_zero : forall K (a : modal_state), triple_sum K a == 0 (GalerkinSystem.v:326) — нуль суммы нулей: при антисимметрии по (l, m) нелинейный член каждой моды равен нулю (nl_mode_zero, GalerkinAdvection.v:127). Closed under the global context.",
+  "note": "исправлено 23.11 (Часть IX, шаг 4, слово автора): названо, что стоит в прежнем файле. Theorem nonlinear_energy_zero : forall K (a : modal_state), triple_sum K a == 0 (GalerkinSystem.v:336) — нуль суммы нулей: при антисимметрии по (l, m) нелинейный член каждой моды равен нулю (nl_mode_zero, GalerkinAdvection.v:127). Closed under the global context.",
   "lines": [
    172
   ],
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-09",
@@ -90300,7 +90300,7 @@
   "claim": "с ненулевым переносом — триада `Btri` (`triad_traj_regular`); у связи с вытяжением нелинейный член энстрофию производит (`pair_stretching_values`). В прежнем `AttackSynthesis.v` равенство `unconditional_2d` сводилось к константе `stretching_2d == 0`, заданной нулём по определению (`stretching_2d_is_literal_zero`); в `GeometricGalerkinCayleyNS.v` размерностный вывод проведён",
   "theorem": "unconditional_2d",
   "file": "src/navier_stokes/AttackSynthesis.v",
-  "file_line": 293,
+  "file_line": 238,
   "file_num": 613,
   "kind": "Theorem",
   "statement": "Theorem unconditional_2d : stretching_2d == 0.",
@@ -90308,11 +90308,11 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "stretching_2d_is_literal_zero : Vorticity.stretching_2d = 0 (GalerkinEnstrophyRegion.v:96; доказательство — reflexivity). Definition stretching_2d : Q := 0 (Vorticity.v:189); Theorem unconditional_2d : stretching_2d == 0 (AttackSynthesis.v:293). Понятия размерности в каталоге нет. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+  "note": "stretching_2d_is_literal_zero : Vorticity.stretching_2d = 0 (GalerkinEnstrophyRegion.v:96; доказательство — reflexivity). Definition stretching_2d : Q := 0 (Vorticity.v:189); Theorem unconditional_2d : stretching_2d == 0 (AttackSynthesis.v:238). Понятия размерности в каталоге нет. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
    173
   ],
-  "file_sha": "aeffbf938c70cbefa599affba3d5e931410a83d8"
+  "file_sha": "6e3effbef66a17f4b8688efe9844a17a4edc5d9a"
  },
  {
   "batch": "audit-part-09",
@@ -90321,7 +90321,7 @@
   "claim": "[^5]: `region_invariant_iter` (`GalerkinEnstrophyRegion.v`, для итерации `giter` на модах $k=1,\\dots,K$ с весами $k^2$, изоморфной сдвигу индекса в `gtraj`): область — покомпонентные оценки $\\lvert a_k\\rvert\\le A/k$, $A=\\nu/C_B$ (`in_region`, `InvariantRegion.",
   "theorem": "boundary_flow_all_modes",
   "file": "src/navier_stokes/InvariantRegion.v",
-  "file_line": 393,
+  "file_line": 402,
   "file_num": 631,
   "kind": "Theorem",
   "statement": "Theorem boundary_flow_all_modes : forall nu k, 0 < nu -> (1 <= k)%nat -> forcing_in_region nu k <= boundary_damping nu k.",
@@ -90333,7 +90333,7 @@
   "lines": [
    174
   ],
-  "file_sha": "6349b0658de241e0231b241d745bde654068d850"
+  "file_sha": "a0e04584f73491dab217bdc506ae4817e9cdc4c7"
  },
  {
   "batch": "audit-part-09",
@@ -90342,7 +90342,7 @@
   "claim": "Прежние теоремы: `conditional_regularity_theorem` (`ConcentrationBound.v`) — три свойства формулы $2C_BE_0/(\\nu k)$; `regularity_3d_small_data` (`EnergyEstimate.v`) — индукция по посылке `conditionally_regular`. 0 аксиом.",
   "theorem": "conditional_regularity_theorem",
   "file": "src/navier_stokes/ConcentrationBound.v",
-  "file_line": 232,
+  "file_line": 189,
   "file_num": 616,
   "kind": "Theorem",
   "statement": "Theorem conditional_regularity_theorem : forall nu E0, 0 < nu -> 0 < E0 -> (forall k, (1 <= k)%nat -> 0 < per_mode_amplitude nu E0 k) /\\ (forall k, 0 <= enstrophy_contribution nu E0 k) /\\ (forall k1 k2, (1 <= k1)%nat -> (k1 <= k2)%nat -> per_mode_amplitude nu E0 k2 <= per_mode_amplitude nu E0 k1).",
@@ -90350,11 +90350,11 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Theorem conditional_regularity_theorem (ConcentrationBound.v:232) — три свойства выражения per_mode_amplitude nu E0 k := 2 * C_B * E0 / (nu * k): положительность, неотрицательность взвешенного квадрата, монотонность по k. Состояний, области и условия в ней нет. Closed under the global context.",
+  "note": "Theorem conditional_regularity_theorem (ConcentrationBound.v:189) — три свойства выражения per_mode_amplitude nu E0 k := 2 * C_B * E0 / (nu * k): положительность, неотрицательность взвешенного квадрата, монотонность по k. Состояний, области и условия в ней нет. Closed under the global context.",
   "lines": [
    174
   ],
-  "file_sha": "5cce6414e57fbd042754a166d2e09372b7b89264"
+  "file_sha": "d708d12291b2bc6c1277c006faf7b851d3931834"
  },
  {
   "batch": "audit-part-09",
@@ -90363,7 +90363,7 @@
   "claim": "Прежние теоремы: `conditional_regularity_theorem` (`ConcentrationBound.v`) — три свойства формулы $2C_BE_0/(\\nu k)$; `regularity_3d_small_data` (`EnergyEstimate.v`) — индукция по посылке `conditionally_regular`. 0 аксиом.",
   "theorem": "conditionally_regular",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 248,
+  "file_line": 252,
   "file_num": 619,
   "kind": "Definition",
   "statement": "Definition conditionally_regular (K : nat) (u : time_series) (nu C_stretch : Q) : Prop := forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch -> enstrophy_at K u (S n) <= enstrophy_at K u n.",
@@ -90371,12 +90371,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Definition conditionally_regular (K : nat) (u : time_series) (nu C_stretch : Q) : Prop := forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch -> enstrophy_at K u (S n) <= enstrophy_at K u n (EnergyEstimate.v:248).",
+  "note": "Definition conditionally_regular (K : nat) (u : time_series) (nu C_stretch : Q) : Prop := forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch -> enstrophy_at K u (S n) <= enstrophy_at K u n (EnergyEstimate.v:252).",
   "lines": [
    170,
    174
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -90448,7 +90448,7 @@
   "claim": "(`harmonic_linear_bound` в `InvariantRegion.v`)",
   "theorem": "harmonic_linear_bound",
   "file": "src/navier_stokes/InvariantRegion.v",
-  "file_line": 249,
+  "file_line": 258,
   "file_num": 631,
   "kind": "Theorem",
   "statement": "Theorem harmonic_linear_bound : forall n, (1 <= n)%nat -> 2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1.",
@@ -90460,7 +90460,7 @@
   "lines": [
    174
   ],
-  "file_sha": "6349b0658de241e0231b241d745bde654068d850"
+  "file_sha": "a0e04584f73491dab217bdc506ae4817e9cdc4c7"
  },
  {
   "batch": "audit-part-09",
@@ -90469,7 +90469,7 @@
   "claim": "для итерации `giter` на модах $k=1,\\dots,K$ с весами $k^2$, изоморфной сдвигу индекса в `gtraj`): область — покомпонентные оценки $\\lvert a_k\\rvert\\le A/k$, $A=\\nu/C_B$ (`in_region`, `InvariantRegion.v`); если в области $\\lvert N_k\\rvert\\le\\nu kA$ и $\\Delta t\\,\\nu K^2\\le1$, шаг схемы область сохраняет (`region_invariant_step`), и вклад каждой моды в",
   "theorem": "in_region",
   "file": "src/navier_stokes/InvariantRegion.v",
-  "file_line": 65,
+  "file_line": 74,
   "file_num": 631,
   "kind": "Definition",
   "statement": "Definition in_region (nu : Q) (K : nat) (a : modal_state) : Prop := forall k, (1 <= k)%nat -> (k <= K)%nat -> Qabs (a k) <= A_inv nu / inject_Z (Z.of_nat k).",
@@ -90477,11 +90477,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Definition in_region (nu : Q) (K : nat) (a : modal_state) : Prop := forall k, (1 <= k)%nat -> (k <= K)%nat -> Qabs (a k) <= A_inv nu / inject_Z (Z.of_nat k) (InvariantRegion.v:65); A_inv nu := nu / C_B (:38); boundary_damping nu k := nu * k * A_inv nu (:196). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+  "note": "Definition in_region (nu : Q) (K : nat) (a : modal_state) : Prop := forall k, (1 <= k)%nat -> (k <= K)%nat -> Qabs (a k) <= A_inv nu / inject_Z (Z.of_nat k) (InvariantRegion.v:74); A_inv nu := nu / C_B (:38); boundary_damping nu k := nu * k * A_inv nu (:196). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
    174
   ],
-  "file_sha": "6349b0658de241e0231b241d745bde654068d850"
+  "file_sha": "a0e04584f73491dab217bdc506ae4817e9cdc4c7"
  },
  {
   "batch": "audit-part-09",
@@ -90549,7 +90549,7 @@
    174
   ],
   "auto": true,
-  "file_sha": "6349b0658de241e0231b241d745bde654068d850"
+  "file_sha": "a0e04584f73491dab217bdc506ae4817e9cdc4c7"
  },
  {
   "batch": "audit-part-09",
@@ -90571,7 +90571,7 @@
    174
   ],
   "auto": true,
-  "file_sha": "5cce6414e57fbd042754a166d2e09372b7b89264"
+  "file_sha": "d708d12291b2bc6c1277c006faf7b851d3931834"
  },
  {
   "batch": "audit-part-09",
@@ -90687,7 +90687,7 @@
   "claim": "Прежние теоремы: `conditional_regularity_theorem` (`ConcentrationBound.v`) — три свойства формулы $2C_BE_0/(\\nu k)$; `regularity_3d_small_data` (`EnergyEstimate.v`) — индукция по посылке `conditionally_regular`. 0 аксиом.",
   "theorem": "regularity_3d_small_data",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 255,
+  "file_line": 259,
   "file_num": 619,
   "kind": "Theorem",
   "statement": "Theorem regularity_3d_small_data : forall K u nu C_stretch, conditionally_regular K u nu C_stretch -> enstrophy_at K u 0 < critical_enstrophy nu C_stretch -> forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch.",
@@ -90695,12 +90695,12 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Theorem regularity_3d_small_data : forall K u nu C_stretch, conditionally_regular K u nu C_stretch -> enstrophy_at K u 0 < critical_enstrophy nu C_stretch -> forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch (EnergyEstimate.v:255) — индукция по посылке; последовательность u произвольна. Closed under the global context.",
+  "note": "Theorem regularity_3d_small_data : forall K u nu C_stretch, conditionally_regular K u nu C_stretch -> enstrophy_at K u 0 < critical_enstrophy nu C_stretch -> forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch (EnergyEstimate.v:259) — индукция по посылке; последовательность u произвольна. Closed under the global context.",
   "lines": [
    170,
    174
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-09",
@@ -90793,7 +90793,7 @@
   "claim": "`millennium_gap_precise` (`AttackSynthesis.v`) — свод пяти фактов по обе стороны зазора; показателей в его утверждении нет.",
   "theorem": "millennium_gap_precise",
   "file": "src/navier_stokes/AttackSynthesis.v",
-  "file_line": 249,
+  "file_line": 206,
   "file_num": 613,
   "kind": "Theorem",
   "statement": "Theorem millennium_gap_precise : (forall K u, energy_decreasing K u -> forall n, energy_at K u n <= energy_at K u 0) /\\ (forall C_lady K E_0 nu, 0 <= C_lady -> 0 <= E_0 -> 0 < nu -> 0 <= k_dependent_rate C_lady E_0 nu K) /\\ (stretching_2d == 0) /\\ (forall K a, modal_enstrophy K a * modal_enstrophy K a <= modal_energy K a * palinstrophy K a) /\\ (forall C_lady E_0 nu K1 K2, 0 <= C_lady -> 0 <= E_0 -> 0 < nu -> (K1 <= K2)%nat -> k_dependent_rate C_lady E_0 nu K1 <= k_dependent_rate C_lady E_0 nu K2).",
@@ -90801,12 +90801,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Theorem millennium_gap_precise (AttackSynthesis.v:249) — конъюнкция пяти утверждений: оценка энергии под посылкой energy_decreasing; неотрицательность и монотонность по K числа k_dependent_rate; stretching_2d == 0 (то есть 0 == 0); неравенство Omega^2 <= E * P. Показателей 2 и 1 в утверждении нет. Closed under the global context.",
+  "note": "Theorem millennium_gap_precise (AttackSynthesis.v:206) — конъюнкция пяти утверждений: оценка энергии под посылкой energy_decreasing; неотрицательность и монотонность по K числа k_dependent_rate; stretching_2d == 0 (то есть 0 == 0); неравенство Omega^2 <= E * P. Показателей 2 и 1 в утверждении нет. Closed under the global context.",
   "lines": [
    170,
    175
   ],
-  "file_sha": "aeffbf938c70cbefa599affba3d5e931410a83d8"
+  "file_sha": "6e3effbef66a17f4b8688efe9844a17a4edc5d9a"
  },
  {
   "batch": "audit-part-09",
@@ -222363,7 +222363,7 @@
   "claim": "Оценка связи (`B_raw_antisym_bounded` записи `NSCoupling`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`) держит другое — оценку суммы модулей слагаемых нелинейного члена (`forcing_bound`); само это поле в доказательства теорем о регулярности не входит: те из них, где ограничение связи нужно, берут его отдельной посылкой (`small_data_forward_triad_trap_invariant`, `no_stretching_traj_apriori`).",
   "theorem": "B_coeff_bounded",
   "file": "src/navier_stokes/TriadicInteraction.v",
-  "file_line": 126,
+  "file_line": 125,
   "file_num": 643,
   "kind": "Lemma",
   "statement": "Lemma B_coeff_bounded : forall k l m, Qabs (B_coeff k l m) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))).",
@@ -222371,11 +222371,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-24",
-  "note": "Формулировка сверена с файлом (TriadicInteraction.v:126): Lemma B_coeff_bounded : forall k l m, Qabs (B_coeff k l m) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 628-А, исключение 58: сноска 2 заменена. По коду лемма используется в доказательствах только внутри `TriadicInteraction.v` (`coupling_for_sum_triad`, `forcing_bound`); сноска теперь говорит, что в доказательства теорем о регулярности она не входит.] [24.12.2026, ответ автора «Все А» на вопросы 640–653, вопрос 646-А, исключение 65 из заморозки: конец сноски 2 уточнён — «само это поле в доказательства теорем о регулярности не входит: те из них, где ограничение связи нужно, берут его отдельной посылкой». По коду `small_data_forward_triad_trap_invariant` и `no_stretching_traj_apriori` берут ограничение связи посылкой, а не из поля записи.]",
+  "note": "Формулировка сверена с файлом (TriadicInteraction.v:125): Lemma B_coeff_bounded : forall k l m, Qabs (B_coeff k l m) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 628-А, исключение 58: сноска 2 заменена. По коду лемма используется в доказательствах только внутри `TriadicInteraction.v` (`coupling_for_sum_triad`, `forcing_bound`); сноска теперь говорит, что в доказательства теорем о регулярности она не входит.] [24.12.2026, ответ автора «Все А» на вопросы 640–653, вопрос 646-А, исключение 65 из заморозки: конец сноски 2 уточнён — «само это поле в доказательства теорем о регулярности не входит: те из них, где ограничение связи нужно, берут его отдельной посылкой». По коду `small_data_forward_triad_trap_invariant` и `no_stretching_traj_apriori` берут ограничение связи посылкой, а не из поля записи.]",
   "lines": [
    120
   ],
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-20",
@@ -222396,7 +222396,7 @@
   "lines": [
    120
   ],
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-20",
@@ -222405,7 +222405,7 @@
   "claim": "Оценка связи (`B_raw_antisym_bounded` записи `NSCoupling`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`) держит другое — оценку суммы модулей слагаемых нелинейного члена (`forcing_bound`); само это поле в доказательства теорем о регулярности не входит: те из них, где ограничение связи нужно, берут его отдельной посылкой (`small_data_forward_triad_trap_invariant`, `no_stretching_traj_apriori`).",
   "theorem": "NSCoupling",
   "file": "src/navier_stokes/GalerkinSystem.v",
-  "file_line": 216,
+  "file_line": 226,
   "file_num": 627,
   "kind": "Class",
   "statement": "Class NSCoupling : Type := mkNSCoupling { B_raw : nat -> nat -> nat -> Q; C_B : Q; C_B_positive : 0 < C_B; B_raw_antisym_bounded : forall k l m : nat, Qabs (B_raw k l m - B_raw k m l) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))) }.",
@@ -222418,7 +222418,7 @@
    120
   ],
   "auto": true,
-  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
+  "file_sha": "b8d042fb7e458dd397ed9b456216fea226471163"
  },
  {
   "batch": "audit-part-20",
@@ -222457,7 +222457,7 @@
    120
   ],
   "auto": true,
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-20",
@@ -222487,7 +222487,7 @@
   "claim": "прежняя оценка по времени `regularity_3d_small_data` (`src/navier_stokes/EnergyEstimate.v`) берёт посылкой `conditionally_regular`.",
   "theorem": "regularity_3d_small_data",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 255,
+  "file_line": 259,
   "file_num": 619,
   "kind": "Theorem",
   "statement": "Theorem regularity_3d_small_data : forall K u nu C_stretch, conditionally_regular K u nu C_stretch -> enstrophy_at K u 0 < critical_enstrophy nu C_stretch -> forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch.",
@@ -222499,7 +222499,7 @@
   "lines": [
    120
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-20",
@@ -222508,7 +222508,7 @@
   "claim": "прежняя оценка по времени `regularity_3d_small_data` (`src/navier_stokes/EnergyEstimate.v`) берёт посылкой `conditionally_regular`.",
   "theorem": "conditionally_regular",
   "file": "src/navier_stokes/EnergyEstimate.v",
-  "file_line": 248,
+  "file_line": 252,
   "file_num": 619,
   "kind": "Definition",
   "statement": "Definition conditionally_regular (K : nat) (u : time_series) (nu C_stretch : Q) : Prop := forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch -> enstrophy_at K u (S n) <= enstrophy_at K u n.",
@@ -222520,7 +222520,7 @@
   "lines": [
    120
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-20",
@@ -222529,7 +222529,7 @@
   "claim": "Оценка связи (`B_raw_antisym_bounded` записи `NSCoupling`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`) держит другое — оценку суммы модулей слагаемых нелинейного члена (`forcing_bound`); само это поле в доказательства теорем о регулярности не входит: те из них, где ограничение связи нужно, берут его отдельной посылкой (`small_data_forward_triad_trap_invariant`, `no_stretching_traj_apriori`).",
   "theorem": "forcing_bound",
   "file": "src/navier_stokes/TriadicInteraction.v",
-  "file_line": 307,
+  "file_line": 306,
   "file_num": 643,
   "kind": "Theorem",
   "statement": "Theorem forcing_bound : forall k K (a : modal_state) E0, (1 <= k)%nat -> (k <= K)%nat -> modal_energy K a <= E0 -> 0 <= mode_forcing k K a /\\ mode_forcing k K a <= C_B * inject_Z (Z.of_nat (Nat.max k K)) * inject_Z (Z.of_nat K) * (2 * E0).",
@@ -222541,7 +222541,7 @@
   "lines": [
    120
   ],
-  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+  "file_sha": "5a31f68a2542bf7e27449af4791859dfa078571e"
  },
  {
   "batch": "audit-part-20",
@@ -222583,7 +222583,7 @@
   "lines": [
    120
   ],
-  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+  "file_sha": "e15bec144a00b92f6a139e2b11c2d4c105d7cdb4"
  },
  {
   "batch": "audit-part-20",
