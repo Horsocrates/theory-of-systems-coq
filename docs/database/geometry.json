@@ -1460,13 +1460,20 @@
     "title": "Discrete Geodesics, Exact Polynomial Schwarzschild Orbits, Deviation, and Regge Stationarity",
     "topic": "Proves metric path lower bounds and L1 segment-refinement/staircase optimality, exact cubic Taylor analysis of the Schwarzschild effective potential (ISCO at r = 6M and circular Kepler's law), linear ray deviation past a rational conical deficit, discrete-time equivalence principle and tidal difference equations, Schwarzschild lattice redshift monotonicity, and uniform-edge Regge stationarity iff total deficit vanishes. Simultaneously audits narrow definitions in earlier geodesic and Regge modules.",
     "role": "Serves as a multi-chapter audit and algebraic upgrade replacing hardcoded numerical examples from DiscreteGeodesic, ProcessGeodesic, GeodesicDeviation, and ProcessReggeVariation with quantified theorems over Q.",
-    "qed": 48,
+    "qed": 42,
     "admitted": 0,
     "axioms": 0,
     "imports": [
       "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, List, PeanoNat",
-      "ToS: geometry.DiscreteGeodesic, gravity.GeodesicDeviation, process.ProcessCore, process.ProcessSchwarzschildRegge",
-      "ToS: process.ProcessGeodesic, process.ProcessRegge, process.ProcessReggeVariation, process.ProcessDiscreteEinstein, geometry.ReggeDeficit, process.ProcessEffectivePotential"
+      "ToS: geometry.DiscreteGeodesic",
+      "ToS: process.ProcessCore",
+      "ToS: process.ProcessSchwarzschildRegge",
+      "ToS: process.ProcessGeodesic",
+      "ToS: process.ProcessRegge",
+      "ToS: process.ProcessReggeVariation",
+      "ToS: process.ProcessDiscreteEinstein",
+      "ToS: geometry.ReggeDeficit",
+      "ToS: process.ProcessEffectivePotential"
     ],
     "err": {
       "elements": "Finite rational point paths, orbit parameters (M, L, u = 1/r), plane rays, discrete trajectories nat -> Q, and Regge lattices.",
@@ -1664,36 +1671,6 @@
         "name": "kepler_constant_uses_22_7",
         "kind": "Lemma",
         "role": "Явный вид константы kepler_T_sq_over_r3 из ProcessGeodesic через приближение pi_approx = 22/7"
-      },
-      {
-        "name": "zero_deviation_any_number",
-        "kind": "Lemma",
-        "role": "Аудит: metric_deviation a a равно нулю для любого числа по определению разности"
-      },
-      {
-        "name": "deviation_opposite_sign",
-        "kind": "Lemma",
-        "role": "Аудит: metric_deviation 3 4 строго положительно (противоположный знак утверждению о сокращении длины)"
-      },
-      {
-        "name": "self_distance_zero_any",
-        "kind": "Lemma",
-        "role": "Аудит: нулевое расстояние от вершины до самой себя в путевом и циклическом графах GeodesicDeviation"
-      },
-      {
-        "name": "path_length_truncated",
-        "kind": "Lemma",
-        "role": "Аудит: geodesic_length_path на nat является усечённым вычитанием и даёт 0 от 4 до 0"
-      },
-      {
-        "name": "freq_ratio_is_linear",
-        "kind": "Lemma",
-        "role": "Аудит: отношение частот freq_ratio в GeodesicDeviation есть линейная функция 1 + (a - b)/10"
-      },
-      {
-        "name": "freq_ratio_reverse",
-        "kind": "Lemma",
-        "role": "Аудит: перестановка аргументов в freq_ratio меняет красное смещение на синее (< 1)"
       },
       {
         "name": "plane_vec",
@@ -1900,7 +1877,7 @@
       "audit",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 48 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 71 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 48 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 71 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 24.12.2026 (ответ автора на вопрос 602-А): шесть лемм раздела 3.1 о определениях файла `src/gravity/GeodesicDeviation.v` перенесены в тот файл без изменений; этот файл его больше не подключает; доказательств 42."
   },
   {
     "num": 2113,

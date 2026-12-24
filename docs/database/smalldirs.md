@@ -2,7 +2,7 @@
 
 _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**49 files / 693 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=28 / s1=17 / s0=0
+**49 files / 699 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=28 / s1=17 / s0=0
 
 ---
 
@@ -560,19 +560,26 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Geodesic length along a path vs a cycle, metric deviation, a frequency ratio, flat geodesic, the cycle shorter, zero deviation when flat, curvature shortens, the local equivalence principle, gravitational redshift, and no shift at equal curvature.
 - **Role.** Leaf of the gravity branch (geodesics/redshift analogy). Self-contained.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ длины геодезических; метрическое отклонение; частотное отношение. _Roles:_ кривизна = роль-укорачиватель; красное смещение как роль. _Rules:_ curvature_shortens; gravitational_redshift; equivalence_principle_local. _P4:_ конечные длины путей над Q (Element); геодезическая аналогия, не вывод ОТО.
 - **Classical counterpart.** Geodesic deviation, gravitational redshift and the local equivalence principle are GR; here only a small graph analogy (curvature shortens, redshift, no shift at equal curvature).
 - **Tags.** gravity, geodesic, redshift, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 602-А): сюда перенесены из `src/geometry/DiscreteGeodesicsGravity.v` шесть лемм о определениях этого файла (`zero_deviation_any_number`, `deviation_opposite_sign`, `self_distance_zero_any`, `path_length_truncated`, `freq_ratio_is_linear`, `freq_ratio_reverse`), без изменений; доказательств 14.
 
-**Lemmas (3):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
 | `geodesic_length_path/_cycle/metric_deviation/freq_ratio` | Definition | длины, отклонение, частота |
 | `flat_geodesic/cycle_shorter/zero_deviation_flat/curvature_shortens` | Theorem | ★ кривизна укорачивает геодезическую |
 | `equivalence_principle_local/gravitational_redshift/no_shift_equal_curvature/geodesic_deviation_synthesis` | Theorem | красное смещение, эквивалентность |
+| `zero_deviation_any_number` | Lemma | Аудит: metric_deviation a a равно нулю для любого числа по определению разности |
+| `deviation_opposite_sign` | Lemma | Аудит: metric_deviation 3 4 строго положительно (противоположный знак утверждению о сокращении длины) |
+| `self_distance_zero_any` | Lemma | Аудит: нулевое расстояние от вершины до самой себя в путевом и циклическом графах GeodesicDeviation |
+| `path_length_truncated` | Lemma | Аудит: geodesic_length_path на nat является усечённым вычитанием и даёт 0 от 4 до 0 |
+| `freq_ratio_is_linear` | Lemma | Аудит: отношение частот freq_ratio в GeodesicDeviation есть линейная функция 1 + (a - b)/10 |
+| `freq_ratio_reverse` | Lemma | Аудит: перестановка аргументов в freq_ratio меняет красное смещение на синее (< 1) |
 
 **Key lemmas (deep):**
 

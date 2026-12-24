@@ -81,14 +81,14 @@
     variation of one common edge length); the analogy of the Regge action
     with the Einstein–Hilbert action.
 
-    STATUS: 48 Qed, 0 Admitted, 0 axioms
+    STATUS: 42 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: December 2026
 *)
 
 From Stdlib Require Import QArith Qabs Lqa Lia ZArith List PeanoNat.
 Import ListNotations.
 From ToS Require geometry.DiscreteGeodesic.
-From ToS Require gravity.GeodesicDeviation.
+(* 24.12.2026: gravity/GeodesicDeviation.v не подключается. *)
 From ToS Require Import process.ProcessCore.
 From ToS Require Import process.ProcessSchwarzschildRegge.
 From ToS Require process.ProcessGeodesic.
@@ -101,7 +101,7 @@ Open Scope Q_scope.
 
 Module DG := DiscreteGeodesic.
 Module PG := ProcessGeodesic.
-Module GD := GeodesicDeviation.
+(* 24.12.2026: модуля-связки GD нет — леммы о gravity/GeodesicDeviation.v стоят в том файле. *)
 Module PEP := ProcessEffectivePotential.
 
 (* ====================================================================== *)
@@ -427,34 +427,11 @@ Proof. intro M. unfold PG.kepler_T_sq_over_r3, pi_approx. reflexivity. Qed.
 (* 3. Сноска 3: девиация, принцип эквивалентности, красное смещение        *)
 (* ====================================================================== *)
 
-(* 3.1 Что утверждают теоремы файла: арифметика двух чисел. *)
-Lemma zero_deviation_any_number : forall a : nat, GD.metric_deviation a a = 0%Z.
-Proof. intro a. unfold GD.metric_deviation. lia. Qed.
-
-(* То же определение даёт и противоположный знак: «кривизна удлиняет». *)
-Lemma deviation_opposite_sign : (0 < GD.metric_deviation 3%nat 4%nat)%Z.
-Proof. unfold GD.metric_deviation. simpl. lia. Qed.
-
-(* equivalence_principle_local: расстояние от вершины до неё самой равно нулю —
-   на любом из двух графов, для любой вершины и любого N. *)
-Lemma self_distance_zero_any : forall s N : nat,
-  GD.geodesic_length_path s s = 0%nat /\ GD.geodesic_length_cycle s s N = 0%nat.
-Proof.
-  intros s N. unfold GD.geodesic_length_path, GD.geodesic_length_cycle.
-  rewrite Nat.sub_diag. split; [ reflexivity | apply Nat.min_0_l ].
-Qed.
-
-(* geodesic_length_path — усечённая разность, а не |e - s|: от 4 до 0 «длина» 0. *)
-Lemma path_length_truncated : GD.geodesic_length_path 4%nat 0%nat = 0%nat.
-Proof. reflexivity. Qed.
-
-(* freq_ratio — линейная функция разности с постоянной 1/10, вписанной в определение;
-   при обратном порядке аргументов получается «синее» смещение. *)
-Lemma freq_ratio_is_linear : forall a b, GD.freq_ratio a b == 1 + (a - b) * (1 # 10).
-Proof. intros. unfold GD.freq_ratio. field. Qed.
-
-Lemma freq_ratio_reverse : GD.freq_ratio (- (1 # 4)) 1 < 1.
-Proof. unfold GD.freq_ratio. vm_compute. reflexivity. Qed.
+(* 3.1 Что утверждают теоремы файла gravity/GeodesicDeviation.v: арифметика двух чисел.
+   Шесть лемм этого раздела говорят только об определениях того файла; с 24.12.2026 они
+   стоят в нём самом, без изменений: zero_deviation_any_number, deviation_opposite_sign,
+   self_distance_zero_any, path_length_truncated, freq_ratio_is_linear, freq_ratio_reverse.
+   Этот файл файла gravity/GeodesicDeviation.v не подключает. *)
 
 (* 3.2 Предложение (а): девиация прямых путей при обходе вершины с дефектом.
        Поворот задан рациональной точкой окружности (c, s), c^2 + s^2 = 1
