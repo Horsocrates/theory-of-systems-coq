@@ -2,7 +2,7 @@
     Elements: |U_{ij}|^p row sums for p=1,2,4
     Roles:    p=2 gives a normalized sum on this pair; p=1 and p=4 do not
     Rules:    (3/5)²+(4/5)²=1; 3/5+4/5≠1; (3/5)⁴+(4/5)⁴≠1. Other p: not proved here.
-    STATUS:   13 Qed, 0 Admitted, 0 new axioms
+    STATUS:   14 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
     A CHAIN OF READING (intended; its steps are not proved in this file)
@@ -125,3 +125,25 @@ Proof.
   split; [exact p4_not_one |
   exact born_rule_Z3]]].
 Qed.
+
+(* ===================================================================== *)
+(*  The tie to foundation/DoublyStochasticForkBridge.v (24.12.2026)        *)
+(* ===================================================================== *)
+
+From ToS Require stdlib.MajorizationSchur.
+From ToS Require foundation.DoublyStochasticForkBridge.
+
+(** The capstone of DoublyStochasticForkBridge.v is stated there with the numbers 3/5 and 4/5.
+    They are U00 and U01 of this file, so the same five facts hold with the entries of the
+    3-4-5 unitary: the values of the mixing map at t = 16/25 on the two basis states are
+    U00^2 and U01^2.  Until 24.12.2026 that file named U00 and U01 and imported this one;
+    the tie is stated on this side. *)
+Theorem doubly_stochastic_fork_at_the_unitary_entries :
+  (forall t a, MajorizationSchur.apply_T t a + MajorizationSchur.apply_T t (1 - a) == 1)
+  /\ (MajorizationSchur.apply_T (16 # 25) 1 == U00 * U00
+      /\ MajorizationSchur.apply_T (16 # 25) 0 == U01 * U01)
+  /\ (U00 * U00 + U01 * U01 == 1)
+  /\ (forall t, MajorizationSchur.apply_T t (1 # 2) == 1 # 2)
+  /\ (MajorizationSchur.S2 (3 # 4)
+      < MajorizationSchur.S2 (MajorizationSchur.apply_T (1 # 3) (3 # 4))).
+Proof. exact DoublyStochasticForkBridge.doubly_stochastic_fork. Qed.

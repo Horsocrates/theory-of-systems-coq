@@ -47,13 +47,13 @@
       унистохастика} классична (Биркгоф/Шур), термо-факты конкретны (не общая теорема Шура); ново — машинная
       унификация двух ветвей на одном объекте + L1-корень. Уровень: `синтез+наблюдение`.
 
-    STATUS: 18 Qed, 0 Admitted, 0 axioms  (imports MajorizationSchur, BornRuleFromUnitarity, L1_DoublyStochastic)
+    STATUS: 18 Qed, 0 Admitted, 0 axioms  (imports MajorizationSchur, L1_DoublyStochastic, DoublyStochastic; no physics file)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
 From Stdlib Require Import QArith Lqa ZArith Lia.
 From ToS Require Import stdlib.MajorizationSchur.   (* apply_T, S2, apply_T_fixed_half, entropy_increase_1 *)
-From ToS Require Import physics.BornRuleFromUnitarity.          (* U00, U01, born_rule_p2 *)
+(* 24.12.2026: no physics file is imported; the tie to U00, U01 is stated in physics/BornRuleFromUnitarity.v. *)
 
 Open Scope Q_scope.
 
@@ -71,18 +71,18 @@ Proof. intros t a. unfold apply_T. ring. Qed.
 (*  apply_T at t = 16/25 on 1 and 0 (the reading: QM ARM, the Born rule)  *)
 (* ===================================================================== *)
 
-(** ★★ At t = (4/5)² = 16/25, the doubly-stochastic transition probabilities from a basis state are
-    exactly the Born probabilities |U₀₀|², |U₀₁|² of the 3-4-5 unitary U = [[3/5,−4/5],[4/5,3/5]]:
-        apply_T(16/25) 1 = 9/25 = U₀₀²,    apply_T(16/25) 0 = 16/25 = U₀₁²,
-    and they sum to 1 (born_rule_p2). The reading: the map at a square parameter IS the Born rule. *)
+(** ★★ At t = (4/5)² = 16/25 the two values of the map on the basis states are the squares of 3/5
+    and 4/5, and the squares sum to 1.  The numbers are written in here (since 24.12.2026); in
+    physics/BornRuleFromUnitarity.v they are the entries U00, U01 of the 3-4-5 unitary, and the tie
+    is stated there.  The reading: the map at a square parameter IS the Born rule. *)
 Theorem apply_T_is_born :
-  apply_T (16 # 25) 1 == U00 * U00
-  /\ apply_T (16 # 25) 0 == U01 * U01
-  /\ U00 * U00 + U01 * U01 == 1.
+  apply_T (16 # 25) 1 == (3 # 5) * (3 # 5)
+  /\ apply_T (16 # 25) 0 == (4 # 5) * (4 # 5)
+  /\ (3 # 5) * (3 # 5) + (4 # 5) * (4 # 5) == 1.
 Proof.
-  split. { unfold apply_T, U00. vm_compute. reflexivity. }
-  split. { unfold apply_T, U01. vm_compute. reflexivity. }
-  exact born_rule_p2.
+  split. { unfold apply_T. vm_compute. reflexivity. }
+  split. { unfold apply_T. vm_compute. reflexivity. }
+  vm_compute. reflexivity.
 Qed.
 
 (** The two Born transition probabilities themselves sum to 1 (probability conservation of the QM arm). *)
@@ -116,14 +116,14 @@ Proof. exact entropy_increase_1. Qed.
     majorization→second-law arm are twins. Crystallised on the 3-4-5 object (Cayley vein, H63). *)
 Theorem doubly_stochastic_fork :
   (forall t a, apply_T t a + apply_T t (1 - a) == 1)                       (* root: probability conserved *)
-  /\ (apply_T (16 # 25) 1 == U00 * U00 /\ apply_T (16 # 25) 0 == U01 * U01) (* Born: = |U|² of 3-4-5 unitary *)
-  /\ (U00 * U00 + U01 * U01 == 1)                                          (* Born normalization *)
+  /\ (apply_T (16 # 25) 1 == (3 # 5) * (3 # 5) /\ apply_T (16 # 25) 0 == (4 # 5) * (4 # 5)) (* the squares of 3/5, 4/5 *)
+  /\ ((3 # 5) * (3 # 5) + (4 # 5) * (4 # 5) == 1)                          (* the squares sum to 1 *)
   /\ (forall t, apply_T t (1 # 2) == 1 # 2)                                (* 2nd law: uniform is fixed *)
   /\ (S2 (3 # 4) < S2 (apply_T (1 # 3) (3 # 4))).                          (* 2nd law: entropy increases *)
 Proof.
   split. exact apply_T_conserves_probability.
   split. { split; [ apply (proj1 apply_T_is_born) | apply (proj1 (proj2 apply_T_is_born)) ]. }
-  split. exact born_rule_p2.
+  split. exact (proj2 (proj2 apply_T_is_born)).
   split. exact uniform_is_fixed.
   exact entropy_increases.
 Qed.
@@ -279,8 +279,8 @@ Proof. repeat split; vm_compute; reflexivity. Qed.
        the theorem of L1_DoublyStochastic.v it is doubly stochastic
        (the_table_keeps_the_uniform_and_is_doubly_stochastic_by_the_L1_theorem).  That the
        uniform distribution is kept is the premise of that theorem; L1 is its reading.
-    3. The Born arm: U00 := 3/5 and U01 := 4/5 are two written-in numbers
-       (BornRuleFromUnitarity.v).  apply_T t 1 = 1 - t and apply_T t 0 = t for every t
+    3. The Born arm: 3/5 and 4/5 are two written-in numbers (U00, U01 of
+       BornRuleFromUnitarity.v; the tie: there).  apply_T t 1 = 1 - t and apply_T t 0 = t for every t
        (apply_T_at_the_basis_states), so apply_T_is_born is 1 - 16/25 = 9/25; the same holds
        at every rational point of the circle
        (the_born_arm_holds_at_every_point_of_the_circle): the parameter t = s*s is set by hand.
