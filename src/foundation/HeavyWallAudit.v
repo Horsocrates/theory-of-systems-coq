@@ -43,6 +43,14 @@
       See the post-elimination section at the end of this file (machine-checked:
       eliminated set = predicted eliminable set).
 
+    UPDATE 2026-12-24 (audit of the volume, author's answer 628-A): in proofs the bound
+      B_coeff_bounded is used only inside navier_stokes/TriadicInteraction.v (coupling_for_sum_triad,
+      forcing_bound: a bound on the sum of absolute values of the terms).  No regularity theorem
+      uses it: region_invariant_iter takes a bound on the nonlinear term in the region as its
+      premise, regularity_3d_small_data takes conditionally_regular.  The kind LoadBearing given
+      to BCoeffBounded below records the reading of June 2026, not a dependency found by the
+      compiler.  Since 2026-11-13 the declarations named here are premises of theorems, not axioms.
+
     Elements: ax_kind / ax_wall; 4 domain axioms; 2 eliminable (NOW ELIMINATED), 1 input, 1 load-bearing
     Roles:    B_antisym/functional_eq = ProvableStructure (eliminated); C_B_positive = Input; B_coeff_bounded = LoadBearing
     Rules:    the heavy walls were conditional on 4 domain axioms, now on 2; 0-axiom applies to the foundation

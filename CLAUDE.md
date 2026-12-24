@@ -491,8 +491,12 @@ class `NSCoupling` (navier_stokes/GalerkinSystem.v) with fields `B_raw`, `C_B`,
 `C_B_positive`, `B_raw_antisym_bounded`. 32 files are wrapped in
 `Section WithNSCoupling` with ``Context `{nsc : NSCoupling}``; the theorems take
 the record as an implicit argument and are closed. `B_coeff_bounded` is a Lemma
-(TriadicInteraction.v). NS regularity stays CONDITIONAL on the coupling bound —
-now as a premise of the theorems. A file outside the section that uses
+(TriadicInteraction.v); proofs use the coupling bound only inside that file
+(`forcing_bound`: the sum of absolute values of the terms). NS regularity stays
+CONDITIONAL — on the premises of the regularity theorems themselves
+(`region_invariant_iter`: the nonlinear term in the region is bounded by the
+boundary damping; `regularity_3d_small_data`: `conditionally_regular`), not on
+the coupling bound (corrected 2026-12-24). A file outside the section that uses
 coupling-dependent definitions must have an instance of `NSCoupling` in context.
 
 ### History
@@ -519,7 +523,7 @@ refutable statement about strip processes, not RH — see zeta/RH_Forms.v) are "
 global context" (0 axioms).
 
 Until 2026-11-13 the section had two axioms (`C_B_positive` — harmless input;
-`B_coeff_bounded` — LOAD-BEARING) and two abstract `Parameter`s (`B_raw`, `C_B`),
+`B_coeff_bounded` — then called LOAD-BEARING) and two abstract `Parameter`s (`B_raw`, `C_B`),
 and `classic` was declared in three places (standard library, Distinction.v:36,
 BorelDeterminacy.v:21). `eval_program` (foundation/P4_Eliminates_Pi11.v) is a section
 variable since the audit of Part X.

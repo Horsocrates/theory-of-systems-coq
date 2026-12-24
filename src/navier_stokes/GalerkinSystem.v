@@ -195,7 +195,7 @@ Qed.
 (*  ДИАГНОСТИКА (P4): постулировать антисимметрию у абстрактного B — значит   *)
 (*  приписать Элементу то, что следует из его Роли в Правиле энергобаланса.   *)
 (*  Не затронуто (честный обрыв): B_coeff_bounded (величина каскада, стена    *)
-(*  α=2, TriadicInteraction.v) — подлинно несущая гипотеза, остаётся          *)
+(*  α=2, TriadicInteraction.v) — в доказательствах только там, остаётся       *)
 (*  посылкой (с 13.11.2026 — поле записи NSCoupling); C_B_positive — вход.  Спуск того же содержания в     *)
 (*  grid-пространстве: AdvectionEnergyConservation.v (кубическое              *)
 (*  телескопирование, 0 аксиом).                                              *)
@@ -208,8 +208,8 @@ Qed.
     the fields of one record; the theorems of the section take it as an
     (implicit) argument and read "for every coupling with this bound".
     Nothing is assumed project-wide. The content is unchanged: the bound
-    [B_raw_antisym_bounded] is the load-bearing hypothesis of the section
-    and remains a hypothesis.
+    [B_raw_antisym_bounded] remains a hypothesis; proofs use it only in
+    TriadicInteraction.v (forcing_bound: the sum of absolute values).
 
     B_raw — the abstract RAW modal coupling (the un-symmetrized projection
     of the advection tensor); C_B — the coupling constant. *)

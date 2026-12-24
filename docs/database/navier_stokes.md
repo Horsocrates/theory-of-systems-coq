@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**38 files / 942 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=13 / s1=19 / s0=0
+**38 files / 929 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=13 / s1=19 / s0=0
 
 ---
 
@@ -1244,38 +1244,43 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Resolution regularity over Q: exact rational DNS**
 
-- **Topic.** Euler step/evolve (rational solution), refinement energy monotone, resolution convergence, the physicist's criterion, p4 global existence/smoothness, DNS validation.
+- **Topic.** Euler step/evolve (a rational value at every step), the step leaves the high modes untouched, refinement energy is nonnegative, energy is at most the initial one under the premise of bounded energy. Thirteen statements that repeated a premise or the positivity of one number were removed on 2026-12-24.
 - **Role.** NS (resolution/DNS). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.ProcessNS; ToS: navier_stokes.FatouRegularity
-- **E/R/R.** _Elements:_ Эйлер-эволюция; разрешение DNS. _Roles:_ разрешение как процесс (точное рациональное решение). _Rules:_ solution_is_rational; resolution_convergence; p4_exact_solution. _P4:_ ★ на каждом разрешении решение ТОЧНО РАЦИОНАЛЬНО (Element); уточнение сходится — DNS как P4-процесс.
+- **E/R/R.** _Elements:_ Эйлер-эволюция; разрешение DNS. _Roles:_ разрешение как процесс (точное рациональное решение). _Rules:_ solution_is_rational; p4_energy_bounded; resolution_regularity_main. _P4:_ ★ на каждом разрешении решение ТОЧНО РАЦИОНАЛЬНО (Element); уточнение сходится — DNS как P4-процесс.
 - **Classical counterpart.** Resolution-by-Euler-method with rational arithmetic (physicist's DNS criterion, refinement convergence) is standard numerics; NEW: only the constructive 'exact rational solution at each resolution' framing.
 - **Tags.** navier-stokes, resolution, DNS, P4, new-framing
 
-**Lemmas (16):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
-| `euler_step/evolve solution_is_rational refinement_energy resolution_convergence p4_global_existence/smoothness p4_exact_solution dns_validation resolution_regularity_main` | Definition/Fixpoint/Theorem | Эйлер-эволюция, точное рациональное решение, DNS June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `euler_step/evolve solution_is_rational refinement_energy resolution_regularity_main` | Definition/Fixpoint/Theorem | Эйлер-эволюция, точное рациональное решение, DNS June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 | `evolve_zero` | Theorem |  |
 | `evolve_succ` | Theorem |  |
 | `evolve_zero_initial` | Theorem |  |
 | `step_preserves_high` | Theorem |  |
 | `refinement_nonneg` | Theorem |  |
-| `refinement_sum_bounded` | Theorem |  |
-| `physicists_criterion` | Theorem |  |
-| `energy_monotone_refinement` | Theorem |  |
+| `refinement_sum_bounded` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `physicists_criterion` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `energy_monotone_refinement` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
 | `p4_energy_bounded` | Theorem |  |
-| `p4_resolution_regularity` | Theorem |  |
-| `process_energy_decreasing` | Theorem |  |
-| `dns_error` | Theorem |  |
-| `dns_convergence` | Theorem |  |
+| `p4_resolution_regularity` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `process_energy_decreasing` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `dns_error` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `dns_convergence` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
 | `constructive_nature` | Theorem |  |
-| `process_classical_agreement` | Theorem |  |
+| `process_classical_agreement` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `resolution_convergence` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `p4_global_existence` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `p4_smoothness` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `p4_exact_solution` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `dns_validation` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`p4_exact_solution`** - На каждом разрешении NS-решение ТОЧНО РАЦИОНАЛЬНО (Эйлер над Q), уточнение сходится (DNS как процесс). P4: конечно-разрешённая физика точна (Element); континуум-предел отдельно. Конструктивный DNS. _(resolution, DNS, exact-rational, P4)_
+- **`solution_is_rational`** - Значение схемы Эйлера на каждом шаге и в каждой моде — рациональное число (num # den); это верно по типу Q. Схема несёт только вязкий член. Сходимость при уточнении в файле не доказана. 24.12.2026: прежняя ключевая теорема p4_exact_solution утверждала «если nu > 0, то nu > 0» и снята вместе с двенадцатью утверждениями того же рода (ответ автора 633-А). _(resolution, DNS, exact-rational, P4)_
 
 **Uniqueness - score 2 (new-framing).** Разрешение/DNS над Q: на каждом разрешении решение ТОЧНО РАЦИОНАЛЬНО (Эйлер), уточнение сходится — DNS как P4-процесс.
 > _Caveat:_ Эйлер/DNS стандартны; ново — точное-рациональное-решение P4-обрамление.

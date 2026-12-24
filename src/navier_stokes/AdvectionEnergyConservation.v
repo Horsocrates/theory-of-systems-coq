@@ -1,8 +1,8 @@
 (** * AdvectionEnergyConservation.v — DESCENT: the energy-conservation content of the
-      Navier-Stokes axiom `B_antisym` (GalerkinSystem.v) is a 0-AXIOM THEOREM of our base,
+      former Navier-Stokes axiom `B_antisym` (GalerkinSystem.v) is a 0-AXIOM THEOREM of our base,
       derived from discrete summation-by-parts / telescoping (FiniteDifference.v), NOT postulated.
 
-   Reading 2 of NS (Galerkin regularity) rides on 3 domain axioms; one of them, `B_antisym`
+   Reading 2 of NS (Galerkin regularity) rode on 3 domain axioms (none since 2026-11-13); one, `B_antisym`
    (the advection term conserves energy: B(k,l,m) = -B(k,m,l) => triple_sum = 0), is the ELIMINABLE
    one.  Here we DESCEND to where the base actually grounds it: the discrete derivative `fd` and the
    summation-by-parts identity `abel_self_periodic` / telescoping `sum_fd` (both 0-axiom in
@@ -18,11 +18,11 @@
    HONEST SCOPE (the break-off).  This DEMONSTRATES the descent for the ENERGY side (B_antisym's
    content) in physical (grid) space; it does NOT rebuild the full GalerkinSystem modal coupling
    (that needs a spectral mode<->grid bridge, absent in the base).  And it does NOT touch the OTHER
-   axiom, `B_coeff_bounded` (the cascade magnitude / the alpha=2 wall): that is the genuine
+   former axiom, `B_coeff_bounded` (now a premise, a field of NSCoupling; the alpha=2 wall): that is the
    BREAK-OFF -- a structure-grounded hypothesis (the one-derivative scaling of advection) entangled
    with Reading 1 (the classical Clay statement).  This file closes only the ELIMINABLE half,
-   honestly; the load-bearing half stays open.  We deliberately do NOT import GalerkinSystem (it
-   carries the axioms) -- this file is 0-axiom on the GridFunction/FiniteDifference substrate alone.
+   honestly; the other half stays a hypothesis.  We deliberately do NOT import GalerkinSystem (it
+   carries the premises) -- this file is 0-axiom on the GridFunction/FiniteDifference substrate alone.
 
    Elements: grid field u : nat -> Q; the transport flux; the Burgers flux; periodicity.
    Roles:    energy densities u^2 (quadratic) and u^3 (cubic) as conserved potentials; fd = the
@@ -114,7 +114,7 @@ Proof. intros u N Hper. exact (abel_self_periodic N u Hper). Qed.
 
 (** ★ BURGERS (nonlinear advection) conserves energy: for periodic u, the cubic energy flux
     sums to 0. This is the direct grid analogue of GalerkinSystem's `triple_sum = 0`
-    (the content of the axiom `B_antisym`) -- here DERIVED, 0-axiom, by cubic telescoping. *)
+    (the content of the former axiom `B_antisym`) -- here DERIVED, 0-axiom, by cubic telescoping. *)
 Theorem burgers_conserves_energy : forall (u : grid_fn) N,
   is_periodic N u ->
   sum_Q_ns (energy_flux_burgers u) N == 0.
