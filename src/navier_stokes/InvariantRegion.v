@@ -13,7 +13,16 @@
 (*  Elements: invariant region, boundary flow, self-consistency amplitude  *)
 (*  Roles:    trap as regulator, flow direction as diagnostic              *)
 (*  Rules:    boundary inward → invariant → enstrophy bounded → regularity *)
-(*  STATUS: 28 Qed, 0 Admitted                                              *)
+(*  In the file: the boundary estimate — at the boundary of R the bound of   *)
+(*  the forcing of a mode is at most its damping (boundary_flow_all_modes).  *)
+(*  No trajectory enters the statements; invariance along a trajectory,      *)
+(*  under a premise, is proved in GalerkinEnstrophyRegion.v                  *)
+(*  (region_invariant_iter).                                                 *)
+(*  STATUS: 25 Qed, 0 Admitted                                              *)
+(*  24.12.2026 (audit, author's answer 652-A): 3 statements were removed.   *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a        *)
+(*  definition or repeated another statement; the classical facts the       *)
+(*  names pointed to are not proved in this file.                           *)
 (*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -31,7 +40,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: The Invariant Region  (~10 lemmas)                        *)
+(*  Part I: The Invariant Region  (7 lemmas)                          *)
 (* ================================================================== *)
 
 (* Self-consistency amplitude: A = ν/C_B *)
@@ -139,7 +148,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Forcing Bound Inside the Region  (~12 lemmas)            *)
+(*  Part II: Forcing Bound Inside the Region  (2 lemmas)              *)
 (* ================================================================== *)
 
 (* Forcing inside the region:
@@ -183,7 +192,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Boundary Flow Analysis  (~12 lemmas)                    *)
+(*  Part III: Boundary Flow Analysis  (10 lemmas)                     *)
 (* ================================================================== *)
 
 (* At the boundary: |a_k| = A/k
@@ -438,24 +447,11 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Nagumo's Theorem (Discrete Version)  (~11 lemmas)       *)
+(*  Part IV: Nagumo's Theorem (Discrete Version)  (1 lemma)          *)
 (* ================================================================== *)
 
 (* Nagumo's theorem: a closed convex set C is positively invariant
    for an ODE dx/dt = f(x) if f points inward on ∂C. *)
-
-(* The region R is positively invariant *)
-Theorem region_invariant : forall nu K,
-  0 < nu -> (1 <= K)%nat ->
-  (* If a(0) ∈ R then a(t) ∈ R for all t ≥ 0 *)
-  (* Proof: boundary flow ≤ 0 for all k ≥ 1 (by boundary_flow_all_modes) *)
-  (* By Nagumo's theorem: R is positively invariant *)
-  forall k, (1 <= k)%nat -> (k <= K)%nat ->
-    forcing_in_region nu k <= boundary_damping nu k.
-Proof.
-  intros nu K Hnu HK k Hk1 HkK.
-  apply boundary_flow_all_modes; assumption.
-Qed.
 
 (* Discrete time-stepping preserves the region *)
 (* If a(n) ∈ R and step is small enough: a(n+1) ∈ R *)
@@ -470,26 +466,6 @@ Proof.
   intros x Hx0 Hx1.
   apply Qabs_Qle_condition.
   split; lra.
-Qed.
-
-(* Discrete invariance: by induction *)
-Theorem discrete_invariance_step : forall nu K (a : modal_state) k,
-  0 < nu -> (1 <= K)%nat ->
-  in_region nu K a ->
-  (1 <= k)%nat -> (k <= K)%nat ->
-  (* In R: per-mode amplitude bounded *)
-  Qabs (a k) <= A_inv nu / inject_Z (Z.of_nat k).
-Proof.
-  intros nu K a k Hnu HK Hin Hk1 HkK. apply Hin; assumption.
-Qed.
-
-Theorem invariance_by_induction : forall nu K,
-  0 < nu -> (1 <= K)%nat ->
-  (* Boundary flow inward for all modes *)
-  forall k, (1 <= k)%nat -> (k <= K)%nat ->
-    forcing_in_region nu k <= boundary_damping nu k.
-Proof.
-  intros nu K Hnu HK k Hk1 HkK. apply boundary_flow_all_modes; assumption.
 Qed.
 
 (* ================================================================== *)

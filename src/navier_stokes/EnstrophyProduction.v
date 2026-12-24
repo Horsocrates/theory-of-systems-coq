@@ -12,7 +12,11 @@
 (*  Elements: stretching bounds, interpolation, enstrophy ODE              *)
 (*  Roles:    C_lady as coupling, nu as dissipation, E₀ as threshold      *)
 (*  Rules:    assumed dΩ/dt ≤ CΩ²; Ω² ≤ EP (classical), small energy sign    *)
-(*  STATUS: 17 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  STATUS: 14 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  24.12.2026 (audit, author's answer 652-A): 3 statements were removed.    *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -149,18 +153,6 @@ Proof.
   apply Qmult_lt_0_compat; auto.
 Qed.
 
-(** ★ THE WALL: the comparison equation dΩ/dt = C*Omega^2 has the solution *)
-(** Omega_0 / (1 - C*Omega_0*t), which blows up at t*; proved here: t* > 0 *)
-Theorem the_quadratic_wall : forall C_eff Omega_0,
-  0 < C_eff -> 0 < Omega_0 ->
-  0 < ode_blowup_time C_eff Omega_0 /\
-  enstrophy_ode_rhs C_eff Omega_0 == C_eff * Omega_0 * Omega_0.
-Proof.
-  intros. split.
-  - apply ode_blowup_time_positive; auto.
-  - unfold enstrophy_ode_rhs. lra.
-Qed.
-
 (* ========================================================================= *)
 (*  PART III: Better Bounds (Small Energy Regime)                            *)
 (* ========================================================================= *)
@@ -211,15 +203,6 @@ Proof.
   lra.
 Qed.
 
-(** The same statement as small_energy_negative_rate, repeated *)
-Theorem small_energy_regularity : forall C_lady nu E,
-  0 < nu -> 0 < C_lady ->
-  E < critical_energy_cs nu C_lady ->
-  enstrophy_rate_coefficient C_lady nu E < 0.
-Proof.
-  exact small_energy_negative_rate.
-Qed.
-
 (* ========================================================================= *)
 (*  PART IV: The Exponent Table                                              *)
 (* ========================================================================= *)
@@ -268,14 +251,6 @@ Proof.
       + lra.
     - apply Qle_shift_inv_l; lra. }
   lra.
-Qed.
-
-(** The same statement as linear_rate_constant_nonneg, repeated *)
-Theorem enstrophy_at_fixed_K : forall C_lady K E_0 nu,
-  0 <= C_lady -> 0 <= E_0 -> 0 < nu ->
-  0 <= linear_rate_constant C_lady K E_0 nu.
-Proof.
-  exact linear_rate_constant_nonneg.
 Qed.
 
 (* ========================================================================= *)

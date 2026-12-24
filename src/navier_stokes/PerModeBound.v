@@ -11,7 +11,11 @@
 (*  Elements: per-mode amplitude, harmonic sums, bootstrap                  *)
 (*  Roles:    damping/forcing balance, self-consistency                      *)
 (*  Rules:    balance gives 1/k, second formula gives H_k/k²                 *)
-(*  STATUS: 28 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  STATUS: 24 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  24.12.2026 (audit, author's answer 652-A): 4 statements were removed.    *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -27,7 +31,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: Per-Mode Amplitude Bound  (7 lemmas)                      *)
+(*  Part I: Per-Mode Amplitude Bound  (5 lemmas)                      *)
 (* ================================================================== *)
 
 (** Per-mode amplitude: steady-state bound *)
@@ -77,29 +81,8 @@ Proof.
   - apply per_mode_sq_nonneg.
 Qed.
 
-(** The definition unfolded; by hand the value is 4C_B²E₀²/ν², the same for every k ≥ 1 *)
-Lemma enstrophy_contribution_formula : forall k nu E0,
-  0 < nu -> (1 <= k)%nat -> ~(inject_Z (Z.of_nat k) == 0) ->
-  enstrophy_contribution nu E0 k ==
-  inject_Z (Z.of_nat (k * k)) *
-  (2 * C_B * E0 / (nu * inject_Z (Z.of_nat k)) *
-   (2 * C_B * E0 / (nu * inject_Z (Z.of_nat k)))).
-Proof.
-  intros. unfold enstrophy_contribution, per_mode_sq, per_mode_amplitude.
-  reflexivity.
-Qed.
-
-(** The enstrophy contribution of a mode is nonnegative *)
-Lemma first_iteration_enstrophy_constant : forall nu E0,
-  0 < nu -> 0 < E0 ->
-  forall k, (1 <= k)%nat ->
-  0 <= enstrophy_contribution nu E0 k.
-Proof.
-  intros. apply enstrophy_contribution_nonneg.
-Qed.
-
 (* ================================================================== *)
-(*  Part II: Harmonic Sums and Convolution  (~12 lemmas)              *)
+(*  Part II: Harmonic Sums and Convolution  (11 lemmas)               *)
 (* ================================================================== *)
 
 (** Harmonic number: H_k = Σ_{l=1}^{k} 1/l *)
@@ -243,7 +226,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Self-Consistent Bootstrap  (4 lemmas)                   *)
+(*  Part III: Self-Consistent Bootstrap  (3 lemmas)                   *)
 (* ================================================================== *)
 
 (** Self-consistent amplitude: A = ν/(4C_B) *)
@@ -328,13 +311,8 @@ Proof.
   lra.
 Qed.
 
-(** The definition of the self-consistent amplitude, unfolded *)
-Theorem bootstrap_closes : forall nu,
-  0 < nu -> self_consistent_amplitude nu == nu / (4 * C_B).
-Proof. intros. unfold self_consistent_amplitude. reflexivity. Qed.
-
 (* ================================================================== *)
-(*  Part IV: Second Iteration  (4 lemmas)                             *)
+(*  Part IV: Second Iteration  (3 lemmas)                             *)
 (* ================================================================== *)
 
 (** Iterated amplitude: second iteration gives 2C_B·A²·H_k/(ν·k²) *)
@@ -417,17 +395,8 @@ Qed.
 (** With H_k ≈ ln(k) the sum Σ ln²(k)/k² converges (classical, not proved here) *)
 (** The file proves properties of the formulas only *)
 
-(** The iterated amplitude at k2 is nonnegative (k1 does not enter the conclusion) *)
-Theorem iterated_decays_comparison : forall nu A k1 k2,
-  0 < nu -> 0 < A -> (2 <= k1)%nat -> (k1 <= k2)%nat ->
-  0 <= iterated_amplitude nu A k2.
-Proof.
-  intros nu A k1 k2 Hnu HA Hk1 Hk1k2.
-  apply iterated_amplitude_nonneg; [assumption | lra].
-Qed.
-
 (* ================================================================== *)
-(*  Part V: Summary  (~3 lemmas)                                      *)
+(*  Part V: Summary  (2 lemmas)                                       *)
 (* ================================================================== *)
 
 (** Summary of per-mode bounds *)

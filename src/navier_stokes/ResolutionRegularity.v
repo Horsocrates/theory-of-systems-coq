@@ -13,7 +13,11 @@
 (*  Elements: Euler method, rational arithmetic, resolution convergence    *)
 (*  Roles:    constructivity as foundation, resolution as ontology         *)
 (*  Rules:    finite ODE -> computable -> rational -> constructive         *)
-(*  STATUS: 9 Qed, 0 Admitted                                                *)
+(*  STATUS: 7 Qed, 0 Admitted                                                *)
+(*  24.12.2026 (audit, author's answer 652-A): 2 statements were removed.    *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  AXIOMS: none (B_antisym: Lemma since 06.2026)                                                 *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -32,7 +36,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: Constructive Solution at Each K  (5 lemmas)               *)
+(*  Part I: Constructive Solution at Each K  (4 lemmas)               *)
 (* ================================================================== *)
 
 (* At Galerkin level K: an explicit scheme, COMPUTABLE in Q *)
@@ -68,16 +72,6 @@ Theorem evolve_succ : forall nu K N n a0,
   euler_evolve nu K N (S n) a0 = euler_step nu K N (euler_evolve nu K N n a0).
 Proof.
   intros. simpl. reflexivity.
-Qed.
-
-(* The result is a fraction num # den, as every element of Q *)
-(* (Q is closed under +, *, /) *)
-Theorem solution_is_rational : forall nu K N n a0 k,
-  (* euler_evolve produces a specific element of Q *)
-  (* No limits, no rounding *)
-  exists (num : Z) (den : BinNums.positive), euler_evolve nu K N n a0 k = num # den.
-Proof.
-  intros. destruct (euler_evolve nu K N n a0 k) as [num den]. exists num, den. reflexivity.
 Qed.
 
 (* Zero initial data gives zero at all times *)
@@ -149,14 +143,6 @@ Qed.
 (* 24.12.2026: thirteen statements of this file that repeated a premise or the *)
 (* positivity of one number were removed; the classical facts their names *)
 (* pointed to are not proved in this file. *)
-
-(* The same statement as solution_is_rational, repeated *)
-Theorem constructive_nature : forall nu K N n (a0 : modal_state) k,
-  (* Euler evolve produces a concrete rational value *)
-  exists (num : Z) (den : BinNums.positive), euler_evolve nu K N n a0 k = num # den.
-Proof.
-  intros. destruct (euler_evolve nu K N n a0 k) as [num den]. exists num, den. reflexivity.
-Qed.
 
 (* ★ RESOLUTION REGULARITY MAIN THEOREM ★ *)
 Theorem resolution_regularity_main :

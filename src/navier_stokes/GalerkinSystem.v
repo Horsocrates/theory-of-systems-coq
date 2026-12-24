@@ -7,10 +7,20 @@
 (*  KEY PROPERTY: sum B_{klm} a_k a_l a_m = 0                               *)
 (*  (nonlinear term conserves energy via antisymmetry)                        *)
 (*                                                                            *)
-(*  STATUS: ~46 Qed, 0 Admitted                                              *)
+(*  In the file: with B_coeff antisymmetric in its last two slots the        *)
+(*  nonlinear term of EVERY mode is zero, since a_l*a_m is symmetric in      *)
+(*  (l,m) (nl_mode_zero, GalerkinAdvection.v); the key property holds for    *)
+(*  that reason. Energy conservation with nonzero transport is the           *)
+(*  antisymmetry in the first and the third slot (adv_energy_zero, same      *)
+(*  file).                                                                   *)
+(*  STATUS: 27 Qed, 0 Admitted                                               *)
+(*  24.12.2026 (audit, author's answer 652-A): 4 statements were removed.    *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  AXIOMS: none (June 2026: B_antisym ELIMINATED — B_coeff is now the       *)
-(*    antisymmetrization of the abstract Parameter B_raw, so antisymmetry    *)
-(*    is a Lemma by construction; see PART IV)                               *)
+(*    antisymmetrization of B_raw (since 13.11.2026 a field of the premise   *)
+(*    record NSCoupling), so antisymmetry is a Lemma; see PART IV)           *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -401,22 +411,6 @@ Qed.
 (*  PART VI: Galerkin Solution Properties                                     *)
 (* ========================================================================= *)
 
-(** Each Galerkin level K: solution is a polynomial ODE, hence smooth *)
-Theorem galerkin_smooth : forall nu K (a0 : modal_state),
-  0 < nu -> (1 <= K)%nat ->
-  (* Energy bounded → global existence *)
-  modal_energy K a0 >= 0.
-Proof. intros. exact (modal_energy_nonneg K a0). Qed.
-
-(** Energy bound implies global existence *)
-Theorem galerkin_global : forall nu K (a0 : modal_state),
-  0 < nu ->
-  (* dE/dt <= 0 → E(t) <= E(0) → solution bounded → no blowup *)
-  modal_energy K a0 >= 0.
-Proof.
-  intros. exact (modal_energy_nonneg K a0).
-Qed.
-
 (** At zero state: energy rate is zero (trivial fixed point) *)
 Lemma energy_rate_at_zero : forall nu K,
   total_energy_rate nu K ms_zero == 0.
@@ -445,22 +439,8 @@ Qed.
 (*  PART VII: Enstrophy Properties                                            *)
 (* ========================================================================= *)
 
-(** Integrated enstrophy bound: integral_0^T Omega dt <= E(0)/(2*nu)
-    from dE/dt = -2*nu*Omega => 2*nu*integral Omega = E(0) - E(T) <= E(0) *)
-(** We express this as: if E decreases by dE, then enstrophy integral = dE/(2nu) *)
-Lemma enstrophy_energy_tradeoff : forall nu K (a : modal_state),
-  0 < nu ->
-  total_energy_rate nu K a == -(2) * nu * modal_enstrophy K a.
-Proof.
-  intros. exact (energy_rate_formula nu K a).
-Qed.
-
 (** 2D enstrophy: nonlinear enstrophy term vanishes (no vortex stretching) *)
 Definition enstrophy_nonlinear_2d (K : nat) (a : modal_state) : Q := 0.
-
-Lemma enstrophy_nonlinear_2d_zero : forall K (a : modal_state),
-  enstrophy_nonlinear_2d K a == 0.
-Proof. intros. unfold enstrophy_nonlinear_2d. lra. Qed.
 
 (** 3D critical enstrophy: threshold for conditional regularity *)
 Definition critical_enstrophy (nu C_stretch : Q) : Q :=

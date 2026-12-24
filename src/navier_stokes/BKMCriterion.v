@@ -10,7 +10,11 @@
 (*  Elements: blowup definition, BKM integral, bootstrap chain             *)
 (*  Roles:    max_vort as diagnostic, BKM integral as criterion            *)
 (*  Rules:    each step at most M → sum at most T·M; premise on enstrophy    *)
-(*  STATUS: 18 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  STATUS: 16 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  24.12.2026 (audit, author's answer 652-A): 2 statements were removed.    *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -80,19 +84,6 @@ Proof.
   - simpl. assert (H0 := Hnn m). lra.
 Qed.
 
-(** Enstrophy lies between 0 and M; the bound M is a premise, *)
-(** neither the BKM sum nor the energy premise is used *)
-Theorem bkm_bounded_implies_regularity : forall K (ts : time_series) M,
-  energy_decreasing K ts ->
-  (forall n, modal_enstrophy K (ts n) <= M) ->
-  forall n, 0 <= modal_enstrophy K (ts n) /\ modal_enstrophy K (ts n) <= M.
-Proof.
-  intros K ts M Hdec Hbd n.
-  split.
-  - apply modal_enstrophy_nonneg.
-  - apply Hbd.
-Qed.
-
 (* ========================================================================= *)
 (*  PART II: Bootstrap from BKM Bounds                                        *)
 (* ========================================================================= *)
@@ -157,18 +148,6 @@ Proof.
     - apply Qmult_le_0_compat; auto.
     - lra. }
   lra.
-Qed.
-
-(** The number K*(2*Omega) lies between 0 and M; the bound M is a premise *)
-Theorem bootstrap_regularity : forall K (ts : time_series) M T,
-  energy_decreasing K ts ->
-  (forall n, (n <= T)%nat -> max_vorticity_bound K (ts n) <= M) ->
-  forall n, (n <= T)%nat ->
-    0 <= max_vorticity_bound K (ts n) /\ max_vorticity_bound K (ts n) <= M.
-Proof.
-  intros K ts M T Hdec Hbd n Hn. split.
-  - apply max_vorticity_bound_nonneg.
-  - apply Hbd. exact Hn.
 Qed.
 
 (* ========================================================================= *)
