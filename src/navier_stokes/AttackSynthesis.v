@@ -16,7 +16,15 @@
 (*  Elements: three attack results, robustness analysis, gap formulation    *)
 (*  Roles:    attacks as diagnostic approaches, synthesis as assessment     *)
 (*  Rules:    all attacks fail → α=2 robust → Millennium Problem open      *)
-(*  STATUS: ~35 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  In the file: every statement repeats or joins statements of              *)
+(*  FrequencySplit.v, EnergyConstraint.v, Depletion.v, GronwallAnalysis.v    *)
+(*  and EnergyEstimate.v. For Attack A the file has a numerical condition    *)
+(*  on the constants; small-data regularity is not proved here.              *)
+(*  STATUS: 24 Qed, 0 Admitted, 0 Axioms                                   *)
+(*  24.12.2026 (audit, author's answer 652-A): 9 statements were removed.  *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a       *)
+(*  definition or repeated another statement; the classical facts the      *)
+(*  names pointed to are not proved in this file.                          *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 
@@ -76,11 +84,6 @@ Theorem attack_b_norm_hierarchy : forall K (a : modal_state),
   modal_enstrophy K a <= palinstrophy K a <= hyperpalinstrophy K a.
 Proof. exact full_norm_hierarchy. Qed.
 
-Theorem attack_b_young_preserves : forall C_lady nu eps,
-  0 < C_lady -> 0 < nu -> 0 < eps -> eps < 2 * nu ->
-  0 < 2 * nu - eps /\ 0 < C_lady * C_lady / (4 * eps).
-Proof. exact young_preserves_alpha2. Qed.
-
 (** ★ Attack C: Geometric depletion ★ *)
 
 Theorem attack_c_conditional : forall d nu C_s,
@@ -88,10 +91,6 @@ Theorem attack_c_conditional : forall d nu C_s,
   d < critical_depletion nu C_s ->
   depletion_rate d C_s nu < 0.
 Proof. exact depletion_below_critical. Qed.
-
-Theorem attack_c_2d_complete :
-  stretching_2d == 0.
-Proof. exact stretching_vanishes_2d. Qed.
 
 Theorem attack_c_helicity : forall K (a : modal_state),
   modal_helicity K a * modal_helicity K a <=
@@ -124,26 +123,6 @@ Qed.
     1. Stretching ~ Ω^{3/2} (Sobolev)
     2. Young: trade √P for Ω → rate 1:1
     3. Result: CΩ² regardless of decomposition *)
-
-(** ★ Young can't reduce below α=2 ★
-    After optimizing ε in Young, still get C²/(4ν)·Ω² *)
-Theorem young_preserves_exponent : forall C_lady nu,
-  refined_effective_constant C_lady nu == effective_quadratic_constant C_lady nu.
-Proof. exact refined_constant_eq. Qed.
-
-(** ★ Frequency attack reduces to energy condition ★ *)
-Theorem frequency_reduces_to_energy : forall nu C_s,
-  0 < nu -> 0 < C_s ->
-  freq_split_threshold nu C_s == 4 * nu / C_s.
-Proof.
-  intros. unfold freq_split_threshold. reflexivity.
-Qed.
-
-(** ★ Energy threshold from frequency = same as small data ★ *)
-Lemma energy_threshold_comparison : forall nu C_s,
-  0 < nu -> 0 < C_s ->
-  0 < freq_split_threshold nu C_s.
-Proof. exact freq_split_threshold_positive. Qed.
 
 (** ★ Depleted stretching still bounded by full stretching ★ *)
 Theorem depletion_still_bounded : forall d C_s Omega,
@@ -197,33 +176,11 @@ Proof.
   lra.
 Qed.
 
-(** ★ Fixed K: no blowup (α=1, but C depends on K) ★ *)
-Theorem fixed_K_bounded : forall C_lady K E_0 nu,
-  0 <= C_lady -> 0 <= E_0 -> 0 < nu ->
-  0 <= k_dependent_rate C_lady E_0 nu K.
-Proof. exact fixed_K_no_blowup. Qed.
-
 (** ★ But rate grows with K ★ *)
 Theorem rate_grows : forall C_lady E_0 nu K1 K2,
   0 <= C_lady -> 0 <= E_0 -> 0 < nu -> (K1 <= K2)%nat ->
   k_dependent_rate C_lady E_0 nu K1 <= k_dependent_rate C_lady E_0 nu K2.
 Proof. exact rate_grows_with_K. Qed.
-
-(** ★ The exponent gap ★ *)
-Theorem the_gap :
-  (* At fixed K: rate nonneg *)
-  (forall C_lady K E_0 nu,
-    0 <= C_lady -> 0 <= E_0 -> 0 < nu ->
-    0 <= k_dependent_rate C_lady E_0 nu K) /\
-  (* Rate monotone in K *)
-  (forall C_lady E_0 nu K1 K2,
-    0 <= C_lady -> 0 <= E_0 -> 0 < nu -> (K1 <= K2)%nat ->
-    k_dependent_rate C_lady E_0 nu K1 <=
-    k_dependent_rate C_lady E_0 nu K2) /\
-  (* Blowup step positive *)
-  (forall y0 C_rate N, 0 < y0 -> 0 < C_rate -> (1 <= N)%nat ->
-    0 < discrete_blowup_step y0 C_rate N).
-Proof. exact the_exponent_gap. Qed.
 
 (** ★ Blowup time decreases with initial data ★ *)
 (** ★ Smaller initial data → larger blowup step (later blowup) ★ *)
@@ -276,18 +233,6 @@ Qed.
 (* ================================================================== *)
 (*  Part IV: Unconditional Results                                     *)
 (* ================================================================== *)
-
-(** Energy bounded unconditionally *)
-Theorem unconditional_energy : forall K u,
-  energy_decreasing K u ->
-  forall n, energy_at K u n <= energy_at K u 0.
-Proof. exact energy_bounded_by_initial. Qed.
-
-(** Energy monotone *)
-Theorem unconditional_monotone : forall K u,
-  energy_decreasing K u ->
-  forall m n, (m <= n)%nat -> energy_at K u n <= energy_at K u m.
-Proof. exact energy_monotone. Qed.
 
 (** 2D: complete regularity *)
 Theorem unconditional_2d : stretching_2d == 0.

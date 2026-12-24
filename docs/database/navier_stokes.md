@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**36 files / 799 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=12 / s1=18 / s0=0
+**36 files / 764 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=12 / s1=18 / s0=0
 
 ---
 
@@ -43,13 +43,13 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Three attacks (splitting, Ep interpolation, helicity/conditional), unconditional 2D/energy/Gronwall results, the millennium gap precise, the alpha gap.
 - **Role.** NS (regularity attacks synthesis). Self-contained.
-- **Counts.** Qed 33 / Admitted 0 / axioms 0
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.GronwallAnalysis; ToS: navier_stokes.FrequencySplit; ToS: navier_stokes.EnergyConstraint; ToS: navier_stokes.Depletion
-- **E/R/R.** _Elements:_ три атаки на регулярность; безусловные/условные результаты. _Roles:_ синтез атак как роль; честный gap. _Rules:_ unconditional_2d; the_gap; millennium_gap_precise. _P4:_ безусловные результаты (2D, энергия) отделены от условного 3D — честный gap (Element).
+- **E/R/R.** _Elements:_ три атаки на регулярность; безусловные/условные результаты. _Roles:_ синтез атак как роль; честный gap. _Rules:_ unconditional_2d; millennium_gap_precise. _P4:_ безусловные результаты (2D, энергия) отделены от условного 3D — честный gap (Element).
 - **Classical counterpart.** Multiple proof 'attacks' on NS regularity (splitting, interpolation, depletion) with unconditional 2D and conditional 3D results is the standard regularity toolbox; NEW: only the honest synthesis bundling them + the explicit alpha-gap.
 - **Tags.** navier-stokes, attacks, honest, new-framing
 
-**Lemmas (27):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
@@ -59,27 +59,31 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `attack_a_small_energy` | Theorem |  |
 | `attack_b_ep_interpolation` | Theorem |  |
 | `attack_b_norm_hierarchy` | Theorem |  |
-| `attack_b_young_preserves` | Theorem |  |
+| `attack_b_young_preserves` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `attack_c_conditional` | Theorem |  |
-| `attack_c_2d_complete` | Theorem |  |
+| `attack_c_2d_complete` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `attack_c_helicity` | Theorem |  |
-| `attack_a/b/c three_attacks_summary unconditional_energy/2d/gronwall the_gap millennium_gap_precise attack_synthesis_main` | Definition/Lemma | три атаки, безусловные результаты, точный gap |
-| `young_preserves_exponent` | Theorem |  |
-| `frequency_reduces_to_energy` | Theorem |  |
-| `energy_threshold_comparison` | Lemma |  |
+| `attack_a/b/c three_attacks_summary unconditional_2d/gronwall millennium_gap_precise attack_synthesis_main` | Definition/Lemma | три атаки, безусловные результаты, точный gap |
+| `unconditional_2d` | Theorem |  |
+| `young_preserves_exponent` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `frequency_reduces_to_energy` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `energy_threshold_comparison` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `depletion_still_bounded` | Theorem |  |
 | `hierarchy_structure` | Theorem |  |
 | `alpha_2_robust` | Theorem |  |
 | `upper_bound_quadratic` | Theorem |  |
-| `fixed_K_bounded` | Theorem |  |
+| `fixed_K_bounded` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `rate_grows` | Theorem |  |
 | `blowup_sensitivity` | Theorem |  |
 | `growth_ge_1` | Lemma |  |
 | `blowup_positive` | Lemma |  |
-| `unconditional_monotone` | Theorem |  |
+| `unconditional_monotone` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `unconditional_2d_enstrophy` | Theorem |  |
+| `unconditional_gronwall` | Theorem |  |
 | `unconditional_helicity` | Theorem |  |
 | `unconditional_alignment` | Theorem |  |
+| `the_gap` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `unconditional_energy` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
@@ -138,19 +142,19 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Concentration bound over Q**
 
-- **Topic.** Max amplitude squared, single-mode energy bound, worst-pair forcing, uniform forcing bound, concentration does not help, conditional regularity.
+- **Topic.** Max amplitude squared, the split of the energy (energy_split), the product of two modes against the sum of their squares (amgm_mode_product), worst-pair forcing and the uniform forcing bound as defined numbers with their monotonicity (worst_pair_forcing_linear, uniform_forcing_linear). Whether concentration of energy can break the per-mode bound is not decided by the statements. Seven statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
 - **Role.** NS (concentration estimate). Self-contained.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound
-- **E/R/R.** _Elements:_ концентрация мод; форсинг. _Roles:_ оценка концентрации как роль. _Rules:_ concentration_does_not_help; uniform_forcing_bound. _P4:_ концентрация не помогает blowup'у (Element); равномерная оценка форсинга.
+- **E/R/R.** _Elements:_ концентрация мод; форсинг. _Roles:_ оценка концентрации как роль. _Rules:_ energy_split; amgm_mode_product; uniform_forcing_linear. _P4:_ концентрация не помогает blowup'у (Element); равномерная оценка форсинга.
 - **Classical counterpart.** Bounding concentrated forcing / worst-case mode amplitude (concentration doesn't help blowup) is a standard regularity estimate; NEW: nothing — exact Q concentration bounds.
 - **Tags.** navier-stokes, concentration, regularity, exposition
 
-**Lemmas (19):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
-| `max_amplitude_sq single_mode_energy_bound worst_pair_forcing uniform_forcing_bound concentration_does_not_help conditional_regularity_theorem concentration_bound_main` | Definition/Lemma/Theorem | оценка концентрации, равномерный форсинг |
+| `max_amplitude_sq worst_pair_forcing uniform_forcing_bound conditional_regularity_theorem concentration_bound_main` | Definition/Theorem | оценка концентрации, равномерный форсинг |
 | `max_amplitude_sq_nonneg` | Lemma |  |
 | `energy_split` | Lemma |  |
 | `active_modes_bound` | Definition |  |
@@ -158,21 +162,23 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `threshold_sq_monotone` | Lemma |  |
 | `worst_pair_forcing_nonneg` | Lemma |  |
 | `worst_pair_forcing_linear` | Lemma |  |
-| `concentrated_forcing_bounded` | Lemma |  |
+| `concentrated_forcing_bounded` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `amgm_mode_product` | Lemma |  |
 | `damping_forcing_ratio` | Definition |  |
-| `damping_forcing_ratio_grows` | Lemma |  |
+| `damping_forcing_ratio_grows` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `uniform_forcing_nonneg` | Lemma |  |
 | `uniform_forcing_linear` | Lemma |  |
-| `uniform_per_mode_is_per_mode` | Lemma |  |
+| `uniform_per_mode_is_per_mode` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `uniform_per_mode_positive` | Lemma |  |
 | `uniform_per_mode_decreasing` | Lemma |  |
-| `enstrophy_at_k_bounded` | Lemma |  |
-| `iterated_uniform` | Lemma |  |
+| `enstrophy_at_k_bounded` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `iterated_uniform` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `single_mode_energy_bound` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `concentration_does_not_help` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`concentration_does_not_help`** - Концентрация энергии в моде НЕ помогает blowup'у (равномерная оценка форсинга) над Q. Element-сторона условной регулярности NS. _(concentration, forcing, regularity)_
+- **`amgm_mode_product`** - Малые леммы о числах: произведение двух мод не больше суммы их квадратов (amgm_mode_product), разбиение энергии (energy_split), монотонность чисел вынуждения. Вопрос шапки — может ли сосредоточение энергии сломать оценку моды — формулировками не решается. 24.12.2026: прежняя ключевая теорема concentration_does_not_help утверждала знак чисел и снята вместе с шестью утверждениями того же рода (ответ автора 652-А). _(concentration, forcing, regularity)_
 
 **Uniqueness - score 1 (exposition).** Оценка концентрации над Q (концентрация не помогает blowup'у, равномерный форсинг).
 > _Caveat:_ Стандартная оценка; условная регулярность.
@@ -328,20 +334,20 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Enstrophy tail bound, partial enstrophy (monotone), bootstrap improving decay, thermalization time, self-consistent bound, convergence.
 - **Role.** NS (enstrophy convergence). Self-contained.
-- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound
 - **E/R/R.** _Elements:_ энстрофия; хвостовые оценки. _Roles:_ сходимость энстрофии как роль. _Rules:_ enstrophy_tail_bound; bootstrap_improves_decay. _P4:_ энстрофия сходится как процесс над Q (Element).
 - **Classical counterpart.** Enstrophy tail bounds, Cauchy diagnostics, thermalization-time and bootstrap decay are standard NS estimates; NEW: nothing — exact Q enstrophy convergence.
 - **Tags.** navier-stokes, enstrophy, convergence, exposition
 
-**Lemmas (29):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
-| `enstrophy_tail_bound partial_enstrophy_monotone bootstrap_improves_decay thermalization_time self_consistent_bound enstrophy_convergence_main` | Definition/Lemma/Theorem | хвост энстрофии, bootstrap, сходимость |
+| `enstrophy_tail_bound partial_enstrophy_monotone bootstrap_improves_decay thermalization_time` | Definition/Lemma/Theorem | хвост энстрофии, bootstrap, сходимость |
 | `tail_bound_nonneg` | Lemma |  |
 | `tail_bound_monotone_C` | Lemma |  |
-| `tail_numer_grows_slowly` | Lemma |  |
+| `tail_numer_grows_slowly` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `inject_Z_pos` | Lemma |  |
 | `inject_Z_nonneg` | Lemma |  |
 | `inv_sq_sum` | Definition |  |
@@ -352,8 +358,8 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `enstrophy_increment` | Definition |  |
 | `enstrophy_increment_nonneg` | Lemma |  |
 | `enstrophy_diff_bounded` | Theorem |  |
-| `tail_bounded_for_all_M` | Theorem |  |
-| `cauchy_diagnostic` | Theorem |  |
+| `tail_bounded_for_all_M` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `cauchy_diagnostic` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `sobolev_contribution` | Definition |  |
 | `sobolev_contribution_nonneg` | Lemma |  |
 | `sobolev_s1_is_enstrophy` | Lemma |  |
@@ -363,10 +369,12 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `mode_therm_time` | Definition |  |
 | `mode_therm_time_pos` | Lemma |  |
 | `mode_denom_monotone` | Lemma |  |
-| `mode_therm_decreasing` | Lemma |  |
+| `mode_therm_decreasing` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `denom_grows` | Lemma |  |
-| `post_thermalization_bound` | Theorem |  |
+| `post_thermalization_bound` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `enstrophy_convergence_summary` | Theorem |  |
+| `self_consistent_bound` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `enstrophy_convergence_main` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
@@ -1241,31 +1249,38 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Transient closure over Q (the conditional chain)**
 
-- **Topic.** Steps 1-7 (smooth enters region, invariant, per-mode, bootstrap, enstrophy converges, higher regularity, smooth for all time), all Sobolev bounded, the regularity chain.
+- **Topic.** Smooth data enter the region (step1_smooth_enters_region), step3_per_mode_bound, step4_bootstrap, the collection regularity_chain, the number enstrophy_bound_in_region and its positivity. That a trajectory stays in the region is not proved here. Twelve statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
 - **Role.** NS (transient closure, conditional). Self-contained. June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms).
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData
-- **E/R/R.** _Elements:_ 7-шаговая цепь регулярности. _Roles:_ замыкание переходного процесса как роль. _Rules:_ step7_smooth_for_all_time; regularity_chain. _P4:_ 7-шаговая цепь даёт гладкость на все времена над Q (УСЛОВНО).
+- **E/R/R.** _Elements:_ 7-шаговая цепь регулярности. _Roles:_ замыкание переходного процесса как роль. _Rules:_ step1_smooth_enters_region; regularity_chain. _P4:_ 7-шаговая цепь даёт гладкость на все времена над Q (УСЛОВНО).
 - **Classical counterpart.** The full conditional-regularity chain (smooth enters region, invariant, per-mode, bootstrap, enstrophy converges, higher regularity, smooth for all time) is the assembled argument; NEW: only the assembled transient-closure chain.
 - **Tags.** navier-stokes, transient-closure, conditional, methods
 
-**Lemmas (9):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
-| `step1..7 regularity_chain enstrophy_bounded_in_R all_sobolev_bounded energy_controls_enstrophy transient_closure_main` | Theorem | 7-шаговая цепь, гладкость на все времена |
+| `step1_smooth_enters_region step3_per_mode_bound step4_bootstrap regularity_chain transient_closure_main` | Theorem | 7-шаговая цепь, гладкость на все времена |
 | `enstrophy_bound_in_region` | Definition |  |
 | `enstrophy_bound_positive` | Lemma |  |
-| `enstrophy_uniform_in_K` | Theorem |  |
-| `enstrophy_term_in_region` | Lemma |  |
-| `palinstrophy_bounded_in_R` | Theorem |  |
-| `iterated_improvement` | Theorem |  |
-| `galerkin_convergence` | Theorem |  |
+| `enstrophy_uniform_in_K` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `enstrophy_term_in_region` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `palinstrophy_bounded_in_R` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `iterated_improvement` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `galerkin_convergence` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `partial_enstrophy_monotone` | Theorem |  |
+| `step2_region_invariant` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `step5_enstrophy_converges` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `step6_higher_regularity` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `step7_smooth_for_all_time` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `enstrophy_bounded_in_R` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `all_sobolev_bounded` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `energy_controls_enstrophy` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`step7_smooth_for_all_time`** - 7-шаговая цепь (вход в область → инвариантность → per-mode → bootstrap → энстрофия сходится → высшая регулярность → гладкость) даёт гладкость на все времена над Q. УСЛОВНО (опирается на оценки/B_coeff_bounded). _(transient-closure, regularity-chain, conditional)_
+- **`regularity_chain`** - Свод фактов об области: гладкие начальные данные с C₀ ≤ ν/C_B лежат в области, на её границе вынуждение не больше затухания, амплитуда положительна. Пребывание траектории в области здесь не доказано (шапка файла говорит об этом). 24.12.2026: прежняя ключевая теорема step7_smooth_for_all_time повторяла step1_smooth_enters_region с лишними посылками и снята вместе с одиннадцатью утверждениями (ответ автора 652-А). _(transient-closure, regularity-chain, conditional)_
 
 **Uniqueness - score 2 (methods).** Замыкание переходного процесса над Q (7-шаговая цепь → гладкость на все времена) — УСЛОВНОЕ.
 > _Caveat:_ Сборка условной регулярности; зависит от load-bearing оценок. Не безусловное решение.
