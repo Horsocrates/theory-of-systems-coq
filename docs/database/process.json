@@ -785,7 +785,7 @@
     "topic": "Вводит индуктивный тип DerivationStrength (5 ступеней) и классифицирует ключевые физические результаты репозитория (Паули, ρ=1, CP, Вайнберг, SM-группа, размерность) по силе вывода; декларирует, что вся математика зависит только от classic (L3), а L4_witness локализован в одном файле.",
     "role": "Мета/аудит-файл Phase 36. Импортирует только process.ProcessCore. Не реиспользуется как библиотека (нет содержательных def для downstream); это самодостаточная честная декларация, дублирующая результат `Print Assumptions` в виде Coq-лемм.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa", "ToS: process.ProcessCore", "ToS: process.ProcessPauliExclusion", "ToS: gauge.SpectralGapCorrect", "ToS: process.ProcessWeinbergAngle", "ToS: process.ProcessNonAbelianERR", "ToS: process.ProcessReggeVariation", "ToS: process.ProcessAnomalyCancel"],
+    "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa", "ToS: process.ProcessCore", "ToS: process.ProcessPauliExclusion", "ToS: gauge.SpectralGapCorrect", "ToS: process.ProcessWeinbergAngle", "ToS: process.ProcessNonAbelianERR", "ToS: process.ProcessReggeVariation", "ToS: process.ProcessAnomalyCancel", "ToS: process.ProcessDerivationScale"],
     "err": {
       "elements": "ступени силы (FullyDerived, DerivedWithInput, Constrained, ConsistentWith, ExternalInput) и счётчики n_*: nat — конкретные метки/числа (L1).",
       "roles": "DerivationStrength — роль-классификатор результата; n_fully_derived и др. — роли-агрегаты; uses_classic — роль «единственной нелогической аксиомы».",
@@ -2871,7 +2871,7 @@
     "title": "Honesty ledger: 12 ToS results tagged Forced/Natural/Chosen, counted 4/5/3",
     "topic": "An explicit honesty audit (Phase 39 / W7): each of 12 major ToS physics derivations is annotated with its IF-condition strength — Forced (from P1-P4 alone), Natural (simplest case, not forced), or Chosen (specific parameter choice) — plus a DerivationStrength tag, then the totals 4 forced / 5 natural / 3 chosen (9/12 'defensible') are machine-checked.",
     "role": "Self-correction / over-branding-control file. Imports process.ProcessCore + process.ProcessAxiomAudit (for the DerivationStrength enum). Sibling of ProcessAxiomAudit; pairs with the foundation-layer DerivedVsConsistent / DerivationAudit honesty files. Pure bookkeeping over results proved elsewhere — proves nothing physical itself.",
-    "qed": 20, "admitted": 0, "axioms": 0,
+    "qed": 19, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lia List", "process.ProcessCore", "process.ProcessAxiomAudit"],
     "err": {
       "elements": "IFStrength {Forced,Natural,Chosen}; DerivationRecord {результат, сила IF-условия, сила вывода}; all_derivations = список 12 записей.",

@@ -13,7 +13,7 @@ _Generated from `acoustics.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** Top-of-cluster synthesis: bundles an AcousticSystem record + Timbre as spectral fingerprint, then collects six aspects of sound — each a concrete Q computation re-exported from the cluster's files (Oscillation, WavePropagation, SoundSpectrum, Harmony, Loudness) — into one grand sound_from_first_principles theorem.
 - **Role.** Capstone/aggregator of the acoustics cluster; pure consolidation (imports all five aspect files, re-exports their results). No new physics content; depends on Oscillation/WavePropagation/SoundSpectrum/Harmony/Loudness. Exposition layer for the book's acoustics narrative.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia ZArith List Lqa; ToS.acoustics.Oscillation; ToS.acoustics.WavePropagation; ToS.acoustics.SoundSpectrum; ToS.acoustics.Harmony; ToS.acoustics.Loudness
+- **Imports.** Stdlib: QArith Lia ZArith List Lqa; ToS.acoustics.Oscillation; ToS.analysis.WavePropagation; ToS.acoustics.SoundSpectrum; ToS.acoustics.Harmony; ToS.acoustics.Loudness
 - **E/R/R.** _Elements:_ AcousticSystem (размер графа, связь, число мод, основной тон); Timbre = list Q (спектральный отпечаток); конкретные рациональные инстансы. _Roles:_ L1–L5 + P4 → колебание→распространение→спектр→гармония→громкость: каждый закон играет роль ступени цепочки; тембр = роль-различитель источников. _Rules:_ колебание (L2+L3+L5) → распространение (+связь графа=волна) → дискретный спектр (+P4, конечный граф) → гармония (+L1, возврат тождества) → громкость (+правило Борна p=2, \|амплитуда\|²). _P4:_ конечный граф ⟹ ДИСКРЕТНЫЙ спектр мод (P4-грань: счётность ступеней). Звук = распространение повторяющихся актов различения по графу связанных вершин — переописание стандартной волновой физики в ToS-словаре, НЕ вывод нового содержания.
 - **Classical counterpart.** Standard acoustics — the damped/undamped harmonic oscillator, wave propagation on a coupled chain, discrete normal-mode spectrum, consonance via small-integer frequency ratios (Pythagorean/just intonation), and the inverse-square + \|amplitude\|² (Born/intensity) laws — all classical wave physics; NEW is only the rhetorical 'derived from L1–L5 + P4' E/R/R packaging on concrete rational instances.
 - **Tags.** acoustics, synthesis, capstone, wave-physics, exposition, timbre, ERR
@@ -146,13 +146,13 @@ _Generated from `acoustics.json` by `generate.ps1` - do not edit by hand; edit t
 **Лестница Колебание < Вибрация < Волна > Звук: каждый уровень = предыдущий + один ингредиент**
 
 - **Topic.** Вводит записи VibrationRec/WaveRec/SoundRec, вложения wave→vib и sound→wave, и показывает на примерах, что убирание ингредиента (связи c=0, восстанавливающей силы k=0) рушит соответствующий уровень, а слышимость = 20..20000 Гц.
-- **Role.** Капстоун кластера acoustics: связывает VibrationCore и WavePropagation в иерархию записей. Импортирует acoustics.VibrationCore, acoustics.WavePropagation; верхний файл цепочки.
+- **Role.** Капстоун кластера acoustics: связывает VibrationCore и WavePropagation в иерархию записей. Импортирует acoustics.VibrationCore, analysis.WavePropagation; верхний файл цепочки.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia ZArith PeanoNat Lqa; ToS: acoustics.VibrationCore; ToS: acoustics.WavePropagation
+- **Imports.** Stdlib: QArith Lia ZArith PeanoNat Lqa; ToS: acoustics.VibrationCore; ToS: analysis.WavePropagation
 - **E/R/R.** _Elements:_ записи-уровни VibrationRec{k}, WaveRec{k,coupling,size}, SoundRec{wave,freq}; конкретные обитатели (камертон k=2, воздушная волна). _Roles:_ каждый уровень = роль-ярус: вибрация (L1 восстановление + L5 инерция), волна (+ пространственный граф + связь), звук (+ слышимость); вложение = «содержит предыдущий». _Rules:_ wave_to_vib/sound_to_wave проектируют вниз; убрать ингредиент (c=0 ⟹ нет распространения; k=0 ⟹ линейный дрейф) ⟹ уровень коллапсирует; 20<=freq<=20000. _P4:_ лестница конечных уровней, каждый отделён ОДНИМ конструктивным ингредиентом; коллапс при обнулении ингредиента наблюдаем на конкретных значениях (no_coupling, no_restoring) — это демонстрация необходимости ингредиента, а не общая теорема о минимальности.
 - **Classical counterpart.** Стандартная физика: гармонический осциллятор (восстанавливающая сила + инерция), волновое уравнение на связанной решётке, слышимый диапазон 20 Гц–20 кГц. НОВОГО результата нет; ново лишь обрамление «уровень = предыдущий + один ингредиент» как лестница записей в E/R/R.
 - **Tags.** acoustics, hierarchy, records, methods, collapse, drift
-- **Notes.** STATUS-шапка: 10 Qed; фактически 11 Qed (дрейф +1). 0 Admitted, 0 собственных аксиом. Делегирует no_coupling_no_propagation и impulse_propagates в acoustics.WavePropagation.
+- **Notes.** STATUS-шапка: 10 Qed; фактически 11 Qed (дрейф +1). 0 Admitted, 0 собственных аксиом. Делегирует no_coupling_no_propagation и impulse_propagates в analysis.WavePropagation.
 
 **Lemmas (18):**
 
@@ -373,7 +373,7 @@ _Generated from `acoustics.json` by `generate.ps1` - do not edit by hand; edit t
 - **Topic.** Bundles results from the acoustics chain into one narrative: a single-vertex wave step equals next_state (vibration), phonon modes are finite, mode truncation loses energy, the zero-point sum is positive (vacuum not silent), and undamped=eternal vs damped=decaying.
 - **Role.** Capstone of the acoustics cluster (pure consolidation, little new content). Imports VibrationCore, DampingAndDissipation, HierarchyTheorem, WavePropagation, Oscillation, SoundSpectrum.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; acoustics.VibrationCore; acoustics.DampingAndDissipation; acoustics.HierarchyTheorem; acoustics.WavePropagation; acoustics.Oscillation; acoustics.SoundSpectrum
+- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; acoustics.VibrationCore; acoustics.DampingAndDissipation; acoustics.HierarchyTheorem; analysis.WavePropagation; acoustics.Oscillation; acoustics.SoundSpectrum
 - **E/R/R.** _Elements:_ связь вибрация-волна, фонон, сжатие (выбор мод), тепловое распределение — конкретные Q-инстансы; конечное число мод (P4). _Roles:_ ОДНА роль (натяжение L1-L5) играется в шести аренах: акустика, КТП (фонон), термодинамика, сжатие данных, вакуум, музыка. _Rules:_ волна на одной вершине = вибрация (field-уравнение); фонон = квант моды; сжатие = усечение мод (теряет энергию); нулевая энергия = сумма omega/2 > 0. _P4:_ одна концепция = L1-L5 натяжение унифицирует домены; конечность мод (n_modes 64) = грань P4; вакуум не молчит (zpe>0) = неустранимое натяжение. Каждая связь — на конечном инстансе, не общий закон.
 - **Classical counterpart.** Each piece is standard: lattice wave equation as a single-vertex limit, phonon energy E=hbar*omega*n, spectral truncation losing energy, zero-point energy sum omega/2 (Casimir/vacuum), damped vs undamped oscillator. NEW is only the umbrella E/R/R claim that one L1-L5 tension underlies acoustics/QFT/thermo/compression/vacuum.
 - **Tags.** acoustics, synthesis, L1-L5, phonon, vacuum, compression, err-framing
@@ -406,7 +406,7 @@ _Generated from `acoustics.json` by `generate.ps1` - do not edit by hand; edit t
 
 ---
 
-## #16 - `src/acoustics/WavePropagation.v` - score 2 (methods)
+## #16 - `src/analysis/WavePropagation.v` - score 2 (methods)
 
 **Discrete chain wave equation as oscillation+coupling: causal impulse propagation over Q**
 

@@ -1695,7 +1695,7 @@ src/stdlib/compression/CompressionPipeline.v
 src/stdlib/compression/ErrorComposition.v
 src/stdlib/compression/CompressionSynthesis.v
 src/acoustics/Oscillation.v
-src/acoustics/WavePropagation.v
+src/analysis/WavePropagation.v
 src/acoustics/SoundSpectrum.v
 src/acoustics/Harmony.v
 src/acoustics/Loudness.v
@@ -2330,3 +2330,4 @@ src/foundation/MandelbrotOrbitBounds.v
 src/foundation/StageProcessTiming.v
 src/process/ProcessQuotedNumbers.v
 src/linalg/BasisAndMatrices.v
+src/process/ProcessDerivationScale.v

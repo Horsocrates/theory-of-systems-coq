@@ -84728,7 +84728,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Definition wave_step (s : Q) (N : nat) (uprev ucur : grid_fn) : grid_fn (:42): fun j => 2 * ucur j - uprev j + s * (ucur (S j) - 2 * ucur j + ucur (ppred N j)); grid_fn := nat -> Q. Левый сосед узла 0 — узел N-1 (ppred, ProcessPDEGreen.v:63), правый сосед узла j — узел j+1 без заворачивания; N входит в определение только через левого соседа узла 0. Одноимённое определение есть в src/acoustics/WavePropagation.v:25 (за краем сетки — нуль); внутри сетки оба совпадают (Check.v, раздел 3).",
+  "note": "Definition wave_step (s : Q) (N : nat) (uprev ucur : grid_fn) : grid_fn (:42): fun j => 2 * ucur j - uprev j + s * (ucur (S j) - 2 * ucur j + ucur (ppred N j)); grid_fn := nat -> Q. Левый сосед узла 0 — узел N-1 (ppred, ProcessPDEGreen.v:63), правый сосед узла j — узел j+1 без заворачивания; N входит в определение только через левого соседа узла 0. Одноимённое определение есть в src/analysis/WavePropagation.v:25 (за краем сетки — нуль); внутри сетки оба совпадают (Check.v, раздел 3).",
   "lines": [
    235,
    236
@@ -84935,24 +84935,6 @@
   "checked": "2026-11-23",
   "note": "Значения рациональны (Q), уровней два (uprev, ucur). Грид-функция — nat -> Q, шаг определён при всех натуральных j; конечность сетки выражена параметром N, который входит только в левого соседа узла 0. Граничные условия страница не называет; комментарий исходника (:38) говорит «periodic» — периодической схема становится для N-периодически продолженных функций (Check.v, wave_step_periodic); ни одна из шести лемм периодичности не берёт.",
   "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
- },
- {
-  "batch": "audit-part-09",
-  "chapter": "09 Уравнения в частных производных/03 Волновое уравнение распространение.md",
-  "line": 87,
-  "claim": "(Иерархия «колебание $\\to$ вибрация $\\to$ волна» прослежена в акустическом слое репозитория.)",
-  "theorem": null,
-  "file": "src/acoustics/HierarchyTheorem.v",
-  "file_line": null,
-  "file_num": 10,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "Слой есть: src/acoustics/ (10 файлов), в том числе Oscillation.v, VibrationCore.v, WavePropagation.v, HierarchyTheorem.v (11 Qed; шапка — «Oscillation < Vibration < Wave > Sound»). Вложения уровней заданы записями: wave_has_vibration (:59) есть поле записи, остальное — вычисления на цепочке из четырёх узлов (no_coupling_collapse, both_present_oscillation, hierarchy_synthesis). Слово «прослежена» доказательства не заявляет. hierarchy_synthesis: Closed under the global context.",
-  "file_sha": "1a7928c90eb1ba078b79224de5653b24366b514b"
  },
  {
   "batch": "audit-part-09",
@@ -85599,9 +85581,9 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/03 Волновое уравнение распространение.md",
   "line": 235,
-  "claim": "Родственный ранний файл — `acoustics/WavePropagation.v`.",
+  "claim": "Родственный ранний файл — `analysis/WavePropagation.v`.",
   "theorem": null,
-  "file": "src/acoustics/WavePropagation.v",
+  "file": "src/analysis/WavePropagation.v",
   "file_line": null,
   "file_num": 16,
   "kind": null,
@@ -88462,7 +88444,7 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Print Assumptions всех 43 объявлений пяти файлов триптиха (ProcessHeatEquation.v, ProcessPDEGreen.v, ProcessWaveEnergy.v, acoustics/WavePropagation.v, ProcessTransport.v) и 84 объявлений GridFunction.v и FiniteDifference.v — Closed under the global context (PA2.v, PA.v). Библиотека Reals не подключается.",
+  "note": "Print Assumptions всех 43 объявлений пяти файлов триптиха (ProcessHeatEquation.v, ProcessPDEGreen.v, ProcessWaveEnergy.v, analysis/WavePropagation.v, ProcessTransport.v) и 84 объявлений GridFunction.v и FiniteDifference.v — Closed under the global context (PA2.v, PA.v). Библиотека Reals не подключается.",
   "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
@@ -130138,23 +130120,23 @@
   "line": 108,
   "claim": "Шкала введена в Rocq-репозитории типом `DerivationStrength` с пятью значениями.",
   "theorem": "DerivationStrength",
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": 39,
-  "file_num": 706,
+  "file": "src/process/ProcessDerivationScale.v",
+  "file_line": 25,
+  "file_num": null,
   "kind": "Inductive",
   "statement": "Inductive DerivationStrength := | FullyDerived | DerivedWithInput | Constrained | ConsistentWith | ExternalInput.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "Inductive с пятью конструкторами (ProcessAxiomAudit.v:28–33); порядок «от сильнейшей к слабейшей» в файле отношением не задан — это чтение главы по порядку конструкторов",
+  "checked": "2026-12-24",
+  "note": "Inductive с пятью конструкторами (ProcessAxiomAudit.v:28–33); порядок «от сильнейшей к слабейшей» в файле отношением не задан — это чтение главы по порядку конструкторов [24.12.2026, ответ автора на вопрос 620-А, исключение 48 из заморозки: объявление перенесено в `src/process/ProcessDerivationScale.v`; все объявления файла — Closed under the global context] Порядок градаций теперь задан в файле: `strength_rank`, леммы `fully_derived_is_strongest`, `external_input_is_weakest`, `strength_rank_injective`.",
   "lines": [
    108,
-   206,
-   413,
-   426
+   189,
+   396,
+   409
   ],
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "audit-part-04",
@@ -130162,23 +130144,23 @@
   "line": 114,
   "claim": "| `FullyDerived` | следует из $P1$–$P4$ одних, без выборов |",
   "theorem": "DerivationStrength",
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": 39,
-  "file_num": 706,
+  "file": "src/process/ProcessDerivationScale.v",
+  "file_line": 25,
+  "file_num": null,
   "kind": "Inductive",
   "statement": "Inductive DerivationStrength := | FullyDerived | DerivedWithInput | Constrained | ConsistentWith | ExternalInput.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "все пять строк таблицы градаций совпадают с комментариями при конструкторах (ProcessAxiomAudit.v:29–33)",
+  "checked": "2026-12-24",
+  "note": "все пять строк таблицы градаций совпадают с комментариями при конструкторах (ProcessAxiomAudit.v:29–33) [24.12.2026, ответ автора на вопрос 620-А, исключение 48 из заморозки: объявление перенесено в `src/process/ProcessDerivationScale.v`; все объявления файла — Closed under the global context] Порядок градаций теперь задан в файле: `strength_rank`, леммы `fully_derived_is_strongest`, `external_input_is_weakest`, `strength_rank_injective`.",
   "lines": [
    108,
-   206,
-   413,
-   426
+   189,
+   396,
+   409
   ],
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "audit-part-04",
@@ -130199,10 +130181,10 @@
   "lines": [
    114,
    123,
-   211,
-   230,
-   234,
-   262
+   194,
+   213,
+   217,
+   245
   ],
   "auto": true
  },
@@ -130224,8 +130206,8 @@
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
    115,
-   124,
-   212
+   123,
+   195
   ],
   "auto": true
  },
@@ -130247,8 +130229,8 @@
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
    116,
-   124,
-   212
+   123,
+   195
   ],
   "auto": true
  },
@@ -130270,9 +130252,9 @@
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
    117,
-   125,
-   212,
-   230
+   123,
+   195,
+   213
   ],
   "auto": true
  },
@@ -130294,113 +130276,14 @@
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
    118,
-   213
+   196
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 120,
-  "claim": "В самом файле эта шкала применена прежде всего к результатам *будущего физического слоя* — не к математике настоящего тома.",
-  "theorem": null,
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": null,
-  "file_num": 706,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "все восемь классифицированных в файле результатов физические: Паули, щель 289/384, угол Вайнберга, группа СМ, знак Лоренца, rho = 1, D = 3, CP (строки 36–58)",
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 122,
-  "claim": "Файл классифицирует физические результаты: одни помечены `FullyDerived` (их в его счёте три), другие `DerivedWithInput` (два), `Constrained` (два), `ConsistentWith` (один); итог — восемь классифицированных результатов (теорема `total_classified`).",
-  "theorem": "total_classified",
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": 89,
-  "file_num": 706,
-  "kind": "Lemma",
-  "statement": "Lemma total_classified : (n_fully_derived + n_derived_with_input + n_constrained + n_consistent_with = 8)%nat.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "числа верны: по определениям *_strength (строки 36–58) 3 + 2 + 2 + 1 = 8; счётчики n_* вписаны в файл числами, лемма проверяет их сумму; в файле это Lemma, а не Theorem",
-  "lines": [
-   126
-  ],
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 135,
-  "claim": "Это *документированный* мета-аудит: разметка силы внесена автором на основании результатов команды `Print Assumptions`, запускаемой отдельно для каждой теоремы.",
-  "theorem": null,
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": null,
-  "file_num": 706,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "после шага 3 (12.11) расхождения записи файла с компилятором нет: вместо «Expected results» в комментарии Part II стоят действительные ответы компилятора, а о шести ключевых результатах в файле стоит сама команда Print Assumptions; разметка силы (FullyDerived и др.) остаётся оценкой автора — Print Assumptions показывает допущения, а не силу вывода",
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 137,
-  "claim": "Файл *фиксирует* вывод этого аудита как набор определений и проверяемых лемм (например, `fully_derived_strongest`), но сам по себе ничего не *сканирует*.",
-  "theorem": "fully_derived_strongest",
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": 72,
-  "file_num": 706,
-  "kind": "Lemma",
-  "statement": "Lemma fully_derived_strongest : pauli_strength = FullyDerived.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "утверждение леммы — pauli_strength = FullyDerived (reflexivity): проверяет запись, порядка «сильнейшая» не доказывает; глава большего и не утверждает",
-  "lines": [
-   139
-  ],
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 142,
-  "claim": "Шесть ключевых результатов собраны в нём в один объект доказательства — `key_results_hold`, — и команда `Print Assumptions` при каждой сборке отвечает о нём: «Closed under the global context», допущений нет.",
-  "theorem": "key_results_hold",
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": 138,
-  "file_num": 706,
-  "kind": "Definition",
-  "statement": "Definition key_results_hold := conj ProcessPauliExclusion.pauli_exclusion (conj SpectralGapCorrect.spectral_gap_beta_1 (conj ProcessWeinbergAngle.weinberg_physical (conj ProcessNonAbelianERR.trace_gauge_invariant_concrete (conj ProcessReggeVariation.regge_equation_uniform ProcessAnomalyCancel.sm_anomaly_cancels)))).",
-  "assumptions": "Closed under the global context",
-  "page_price": "без допущений",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "исправлено 12.11 (шаг 3, слово автора): было «Его теорема axiom_minimal утверждает содержательно: ключевые результаты зависят только от classic»; теорема-вывеска удалена; key_results_hold — конъюнкция шести теорем, Print Assumptions стоит в файле и отвечает «Closed under the global context»",
-  "lines": [
-   144
-  ],
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 146,
+  "line": 132,
   "claim": "логических допущений в действии два — `classic`, то есть $L3$",
   "theorem": "classic",
   "file": "src/ToS_Axioms.v",
@@ -130414,15 +130297,15 @@
   "checked": "2026-11-12",
   "note": "classic в формализации — аксиома стандартной библиотеки Classical_Prop.classic, которую ToS_Axioms.v переэкспортирует (строка 31); одноимённые аксиомы объявлены ещё в foundation/Distinction.v:36, EVT_idx.v:338, settheory/BorelDeterminacy.v:21; исправлено 12.11 (шаг 3, слово автора): было «зависят только от classic — то есть от L3»",
   "lines": [
-   147
+   137
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 147,
-  "claim": "`L4_witness`, закон достаточного основания, входящий в теоремы д",
+  "line": 133,
+  "claim": "`L4_witness`, входящий в теоремы двенадцати файлов, не считая файла аксиом",
   "theorem": null,
   "file": "src/ToS_Axioms.v",
   "file_line": null,
@@ -130439,68 +130322,49 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 149,
+  "line": 134,
   "claim": "аксиомы выбора, бесконечности, унивалентности, функциональной экстенсиональности не используются.",
   "theorem": null,
-  "file": "src/process/ProcessAxiomAudit.v",
+  "file": null,
   "file_line": null,
-  "file_num": 706,
+  "file_num": null,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "выбор, бесконечность, унивалентность, функциональная экстенсиональность — не используются",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "после правок 2026-11-12 верно: сплошной прогон Print Assumptions после правок 2026-11-12 — functional_extensionality_dep: 0 (было 9 лемм в 5 файлах); модулей выбора (ClassicalChoice, Epsilon, IndefiniteDescription) и унивалентности в импортах нет",
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
+  "checked": "2026-12-24",
+  "note": "после правок 2026-11-12 верно: сплошной прогон Print Assumptions после правок 2026-11-12 — functional_extensionality_dep: 0 (было 9 лемм в 5 файлах); модулей выбора (ClassicalChoice, Epsilon, IndefiniteDescription) и унивалентности в импортах нет [24.12.2026, ответ автора на вопрос 620-А: глава больше не называет ведомость `ProcessAxiomAudit.v`; утверждение держит сплошной прогон `Print Assumptions` (таблица допущений по всем объявлениям), запись — без файла]"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 150,
-  "claim": "Это *документированное* утверждение об аудите; проверяет его сплошной прогон `Print Assumptions` по всем теоремам, а не сам файл.",
-  "theorem": null,
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": null,
-  "file_num": 706,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "исправлено 12.11 (шаг 3, слово автора): было «опертое на Print Assumptions, а не машинная проверка всего репозитория одной командой»; статус назван честно — запись в комментарии файла, проверка — прогон (tools/tom-pa-all.cjs)",
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 160,
-  "claim": "Эта шкала — тип `IFStrength` — введена в отдельном файле[^2] и имеет три значения: `Forced` (следует из $P1$–$P4$ без выбора), `Natural` (простейший, родовой случай, но не вынужденный) и `Chosen` (определённый выбор среди нескольких возможностей).",
+  "line": 145,
+  "claim": "Эта шкала — тип `IFStrength` — введена в том же файле[^2] и имеет три значения",
   "theorem": "IFStrength",
-  "file": "src/process/ProcessDerivedVsConsistent.v",
-  "file_line": 33,
-  "file_num": 749,
+  "file": "src/process/ProcessDerivationScale.v",
+  "file_line": 65,
+  "file_num": null,
   "kind": "Inductive",
   "statement": "Inductive IFStrength := | Forced | Natural | Chosen.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "совпадает с Inductive IFStrength и комментариями при конструкторах (ProcessDerivedVsConsistent.v:33–36)",
+  "checked": "2026-12-24",
+  "note": "совпадает с Inductive IFStrength и комментариями при конструкторах (ProcessDerivedVsConsistent.v:33–36) [24.12.2026, ответ автора на вопрос 620-А, исключение 48 из заморозки: объявление перенесено в `src/process/ProcessDerivationScale.v`; все объявления файла — Closed under the global context]",
   "lines": [
-   161,
-   207,
-   248,
-   413,
-   427
+   146,
+   190,
+   231,
+   396,
+   410
   ],
-  "file_sha": "08213ef01f5b281c0c012708a17ba3b68dae7d7b"
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 163,
+  "line": 148,
   "claim": "значения: `Forced` (следует из $P1$–$P4$ без выбора),",
   "theorem": "Forced",
   "file": null,
@@ -130514,19 +130378,19 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
+   148,
    163,
-   178,
-   185,
-   187,
-   213,
-   284
+   168,
+   170,
+   196,
+   267
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 164,
+  "line": 149,
   "claim": "`Natural` (простейший, родовой случай, но не вынужденный) и",
   "theorem": "Natural",
   "file": null,
@@ -130540,17 +130404,17 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   164,
-   178,
-   186,
-   213
+   149,
+   163,
+   169,
+   196
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 165,
+  "line": 150,
   "claim": "`Chosen` (определённый выбор среди нескольких возможностей).",
   "theorem": "Chosen",
   "file": null,
@@ -130564,117 +130428,36 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   165,
-   179,
-   186,
-   214,
-   283
+   150,
+   164,
+   169,
+   197,
+   266
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 177,
-  "claim": "Из двенадцати разобранных в нём выводов `Forced` оказались четыре",
-  "theorem": "derivation_count_forced",
-  "file": "src/process/ProcessDerivedVsConsistent.v",
-  "file_line": 198,
-  "file_num": 749,
-  "kind": "Lemma",
-  "statement": "Lemma derivation_count_forced : count_forced = 4%nat.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "count_forced = 4 вычисляется фильтром по списку all_derivations из 12 записей (E/R/R, метрика, Эйнштейн, CP); без допущений",
-  "lines": [
-   179
-  ],
-  "file_sha": "08213ef01f5b281c0c012708a17ba3b68dae7d7b"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 178,
-  "claim": "`Natural` — пять",
-  "theorem": "derivation_count_natural",
-  "file": "src/process/ProcessDerivedVsConsistent.v",
-  "file_line": 203,
-  "file_num": 749,
-  "kind": "Lemma",
-  "statement": "Lemma derivation_count_natural : count_natural = 5%nat.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "count_natural = 5 (Паули, калибровка, Лоренц, СМ, D = 3); без допущений",
-  "lines": [
-   180
-  ],
-  "file_sha": "08213ef01f5b281c0c012708a17ba3b68dae7d7b"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 179,
-  "claim": "`Chosen` — три (леммы `derivation_count_forced`, `derivation_count_natural`, `derivation_count_chosen`)",
-  "theorem": "derivation_count_chosen",
-  "file": "src/process/ProcessDerivedVsConsistent.v",
-  "file_line": 208,
-  "file_num": 749,
-  "kind": "Lemma",
-  "statement": "Lemma derivation_count_chosen : count_chosen = 3%nat.",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "count_chosen = 3 (щель, Вайнберг, натяжение струны); сумма 4 + 5 + 3 = 12 — лемма derivation_total",
-  "lines": [
-   180
-  ],
-  "file_sha": "08213ef01f5b281c0c012708a17ba3b68dae7d7b"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 185,
-  "claim": "Признание, что лишь треть выводов `Forced`, а прочие `Natural` или `Chosen`",
-  "theorem": null,
-  "file": "src/process/ProcessDerivedVsConsistent.v",
-  "file_line": null,
-  "file_num": 749,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "4 из 12 — треть; число совпадает с файлом",
-  "file_sha": "08213ef01f5b281c0c012708a17ba3b68dae7d7b"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 200,
+  "line": 183,
   "claim": "*элементы — шкала силы вывода и классификации аксиом; роли — мета-уровневый анализ, честная оценка; правила — классифицировать каждый результат по силе*",
   "theorem": null,
-  "file": "src/process/ProcessAxiomAudit.v",
+  "file": "src/process/ProcessDerivationScale.v",
   "file_line": null,
-  "file_num": 706,
+  "file_num": null,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "исправлено 12.11 (шаг 13, слово автора): пересказ приведён к шапке ProcessAxiomAudit.v — «Elements: DerivationStrength, axiom classifications; Roles: meta-level analysis, honest assessment; Rules: classify each result by derivation strength»; у ProcessDerivedVsConsistent.v шапка своя (IFStrength, DerivationRecord; Forced/Natural/Chosen)",
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
+  "verdict": "open",
+  "checked": "2026-12-24",
+  "note": "исправлено 12.11 (шаг 13, слово автора): пересказ приведён к шапке ProcessAxiomAudit.v — «Elements: DerivationStrength, axiom classifications; Roles: meta-level analysis, honest assessment; Rules: classify each result by derivation strength»; у ProcessDerivedVsConsistent.v шапка своя (IFStrength, DerivationRecord; Forced/Natural/Chosen) [24.12.2026, ответ автора на вопрос 620-А, исключение 48: сноска 3 ведёт в шапку `ProcessDerivationScale.v`. Шапка нового файла: «Elements: DerivationStrength (five grades), IFStrength (three kinds of condition), DerivationRecord; Roles: meta-level analysis, honest assessment; Rules: classify each result by derivation strength; the grades are linearly ordered by strength_rank». Роли и правило пересказаны верно; слов «классификации аксиом» в шапке нет — вопрос автору 626.]",
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 255,
+  "line": 238,
   "claim": "Первая ось — *аксиомная цена*: сколько и каких логических аксиом стоит за результатом (ноль; один $L3$; два $L3$ и $L4$).",
   "theorem": null,
   "file": null,
@@ -130691,7 +130474,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes.v`); базовые процессные конструкции `RealProcess`/`is_Cauchy`/`process_equiv` (`ProcessCore.v`); несчётность процессов",
   "theorem": "enum_surjective",
   "file": "src/Countability_Q.v",
@@ -130710,7 +130493,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes",
   "theorem": "is_Cauchy",
   "file": "src/process/ProcessCore.v",
@@ -130724,7 +130507,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 9 (файл назван в главе)",
   "lines": [
-   271
+   254
   ],
   "auto": true,
   "file_sha": "bc7935bcca1688c0a6dbd6954e73de37d6a6b9e3"
@@ -130732,7 +130515,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`",
   "theorem": "no_rational_sqrt2",
   "file": "src/analysis/Sqrt2Irrational.v",
@@ -130751,7 +130534,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "базовые процессные конструкции `RealProcess`/`is_Cauchy`/",
   "theorem": null,
   "file": "src/process/ProcessCore.v",
@@ -130769,7 +130552,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes",
   "theorem": null,
   "file": "src/Countability_Q.v",
@@ -130783,7 +130566,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   271
+   254
   ],
   "auto": true,
   "file_sha": "a89df02e9b97609af3e40d4bc18f7505ac68d401"
@@ -130791,7 +130574,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes",
   "theorem": null,
   "file": "src/CountabilityQValues.v",
@@ -130805,7 +130588,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   271
+   254
   ],
   "auto": true,
   "file_sha": "22a5ff00f3a48c5aa8eb84d5cc65fe7d26e2dc10"
@@ -130813,7 +130596,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes",
   "theorem": null,
   "file": "src/analysis/Sqrt2Irrational.v",
@@ -130827,7 +130610,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   271
+   254
   ],
   "auto": true,
   "file_sha": "de048fa5a5cee6c2535a61cc6a9faf8f6eec60f0"
@@ -130835,7 +130618,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes",
   "theorem": null,
   "file": "src/Sqrt2Processes.v",
@@ -130849,7 +130632,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   271
+   254
   ],
   "auto": true,
   "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
@@ -130857,7 +130640,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes",
   "theorem": null,
   "file": "src/ShrinkingIntervals_ERR.v",
@@ -130871,7 +130654,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   271
+   254
   ],
   "auto": true,
   "file_sha": "583068d9e1bc57600040cd2f056e4976bba65417"
@@ -130879,7 +130662,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes",
   "theorem": null,
   "file": "src/UnitIntervalUncountableGeneral.v",
@@ -130893,7 +130676,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   271
+   254
   ],
   "auto": true,
   "file_sha": "975b7582d6cf7e67ab35341c8c1417ffc2e2e2c1"
@@ -130901,7 +130684,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 271,
+  "line": 254,
   "claim": "| 0 аксиом, конструктивно | счётность $ℚ$ через дерево Калкина–Уилфа и сетоидную биекцию значений (Глава III.3, `Countability_Q.v`, `CountabilityQValues.v`); иррациональность $\\sqrt{2}$ конструктивно, без $L3$ (Глава III.4, `Sqrt2Irrational.v`, `Sqrt2Processes.v`); базовые процессные конструкции `RealProcess`/`is_Cauchy`/`process_equiv` (`ProcessCore.v`); несчётность процессов",
   "theorem": "unit_interval_uncountable_trisect_v2",
   "file": "src/ShrinkingIntervals_ERR.v",
@@ -130920,7 +130703,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 272,
+  "line": 255,
   "claim": "дихотомия Кантора–Бендиксона для замкнутых совокупностей бинарных процессов (Глава 4.5; $L4$ — в счётном объединении и в выборе направления главной цепи)",
   "theorem": "process_continuum_hypothesis",
   "file": "src/ProcessContinuumHypothesis.v",
@@ -130939,7 +130722,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 273,
+  "line": 256,
   "claim": "бинарная модель $2^{ℕ}$ против модели Коши (Глава 4.5); выбор представителя класса, регистрация единицы (Глава II.1), формат кодирования",
   "theorem": null,
   "file": null,
@@ -130956,7 +130739,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 276,
+  "line": 259,
   "claim": "счётность рациональных и иррациональность $\\sqrt{2}$ не стоят ни одной аксиомы и доказаны конструктивно; процессная арифметика — тоже; без допущений доказана и несчётность процессов отрезка",
   "theorem": null,
   "file": "src/process/ProcessArithmetic.v",
@@ -130974,7 +130757,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 279,
+  "line": 262,
   "claim": "дихотомия Части IV опирается на логические аксиомы — на $L3$ и $L4$",
   "theorem": "process_continuum_hypothesis",
   "file": "src/ProcessContinuumHypothesis.v",
@@ -130993,7 +130776,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 292,
+  "line": 275,
   "claim": "запись в языке Rocq (тип `nat` и функциональные типы —",
   "theorem": "nat",
   "file": null,
@@ -131007,14 +130790,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   292
+   275
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 306,
+  "line": 289,
   "claim": "(совершенное ядро § 4.5 — Prop-значный свидетель)",
   "theorem": "has_perfect_subset",
   "file": "src/ProcessTypes.v",
@@ -131033,7 +130816,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 318,
+  "line": 301,
   "claim": "$P4$ не использует внешнюю теоретико-множественную *Аксиому Выбора* как онтологический принцип построения объектов",
   "theorem": null,
   "file": "src/settheory/ChoicePriceMap.v",
@@ -131051,7 +130834,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 322,
+  "line": 305,
   "claim": "В ToS есть $L4$ — закон достаточного основания, в формализации `L4_witness`, — и он выполняет работу, *похожую* на выбор, но на уровне свидетелей: из доказательства существования он извлекает конкретный свидетель.",
   "theorem": "L4_witness",
   "file": "src/ToS_Axioms.v",
@@ -131065,15 +130848,15 @@
   "checked": "2026-11-12",
   "note": "Axiom L4_witness : (exists x, P x) -> {x : A | P x} (ToS_Axioms.v:105) — пересказ точен",
   "lines": [
-   147,
-   323
+   137,
+   306
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 325,
+  "line": 308,
   "claim": "В Главе 4.5 этот закон прямо работает — в счётном объединении перечислимых семейств (`countable_union_enum`) он извлекает для каждого класса его перечислитель, а в построении главной цепи (`pick_dir`) — определённый ответ на вопрос «да или нет».",
   "theorem": "countable_union_enum",
   "file": "src/ProcessContinuumHypothesis.v",
@@ -131087,14 +130870,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 12, слово автора «А»): добавлено второе место; countable_union_enum применяет L4_witness к каждому F n (:76–78), Print Assumptions — только L4_witness; pick_dir — classic + L4_witness через L3_informative",
   "lines": [
-   327
+   310
   ],
   "file_sha": "a288bdd5755ae466a36fec1074bab4f5df661aaf"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 328,
+  "line": 311,
   "claim": "перечислитель, а в построении главной цепи (`pick_dir`) —",
   "theorem": "pick_dir",
   "file": "src/ProcessContinuumHypothesis.v",
@@ -131108,7 +130891,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   328
+   311
   ],
   "auto": true,
   "file_sha": "a288bdd5755ae466a36fec1074bab4f5df661aaf"
@@ -131116,7 +130899,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 331,
+  "line": 314,
   "claim": "*нет внешней ZFC-аксиомы выбора; есть локальный закон свидетельствования $L4$ внутри ToS* — choice-подобный по технической силе, но не теоретико-множественный по существу",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
@@ -131135,7 +130918,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 348,
+  "line": 331,
   "claim": "| действительное число | процесс Коши — `RealProcess`, сходящаяся последовательность рациональных приближений |",
   "theorem": "RealProcess",
   "file": "src/process/ProcessCore.v",
@@ -131149,15 +130932,15 @@
   "checked": "2026-11-12",
   "note": "сомнительное: Definition RealProcess := nat -> Q (ProcessCore.v:34) — тип всех процессов, без условия Коши; условие задаёт отдельный предикат is_Cauchy (строка 68), упакованная форма — CauchySeq (CauchyReal.v:48); в сводной строке это сокращение, Глава 4.2 различие проводит",
   "lines": [
-   271,
-   348
+   254,
+   331
   ],
   "file_sha": "bc7935bcca1688c0a6dbd6954e73de37d6a6b9e3"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 349,
+  "line": 332,
   "claim": "| точка | setoid-класс эквивалентных представителей (по `process_equiv`) |",
   "theorem": "process_equiv",
   "file": "src/process/ProcessCore.v",
@@ -131171,15 +130954,15 @@
   "checked": "2026-11-12",
   "note": "Equivalence для process_equiv и cauchy_equiv зарегистрированы в RealPointSetoid.v:52, 61; без допущений",
   "lines": [
-   271,
-   349
+   254,
+   332
   ],
   "file_sha": "bc7935bcca1688c0a6dbd6954e73de37d6a6b9e3"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 350,
+  "line": 333,
   "claim": "| несчётность | невозможность регулярного обхода охватить все классы |",
   "theorem": "process_uncountable",
   "file": "src/process/ProcessUncountable.v",
@@ -131198,7 +130981,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 351,
+  "line": 334,
   "claim": "| континуум | дихотомия замкнутых бинарных совокупностей (перечислимое либо совершенное) |",
   "theorem": "process_continuum_hypothesis",
   "file": "src/ProcessContinuumHypothesis.v",
@@ -131217,7 +131000,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 367,
+  "line": 350,
   "claim": "файл `ProcessOpenQuestions.v`, «что осталось»; но его пункты — физические, и сама его честная итоговая оценка дана для физического слоя",
   "theorem": null,
   "file": "src/process/ProcessOpenQuestions.v",
@@ -131235,7 +131018,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 376,
+  "line": 359,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундаментальность `bin_to_real_is_Cauchy_0ax`, установлена точная причина отсутствия экстенсионального обратного сечения в",
   "theorem": "bin_to_real",
   "file": "src/process/ProcessBinReal.v",
@@ -131249,14 +131032,14 @@
   "checked": "2026-11-12",
   "note": "ProcessBinReal.v: bin_to_real, bin_to_real_in_interval, bin_ones_equiv_one — без допущений, bin_to_real_is_Cauchy — на classic; обратного отображения в src нет (в журнале формализации это задача F-23) [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   376
+   359
   ],
   "file_sha": "51dbb6aa13ba12696c0cbbb92281220b0cfed6b6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 376,
+  "line": 359,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": "bin_to_real_is_Cauchy_0ax",
   "file": "src/process/ProcessSignedBinary.v",
@@ -131270,7 +131053,7 @@
   "checked": "2026-12-16",
   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
-   376
+   359
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131278,7 +131061,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 376,
+  "line": 359,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": "has_dyadic_modulus",
   "file": "src/process/ProcessSignedBinary.v",
@@ -131292,7 +131075,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   376
+   359
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131300,7 +131083,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 376,
+  "line": 359,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": "no_bp_eq_extensional_section",
   "file": "src/process/ProcessSignedBinary.v",
@@ -131314,7 +131097,7 @@
   "checked": "2026-12-16",
   "note": "Формулировка сверена с файлом 16.12.2026. Обратного отображения, согласованного с эквивалентностью, нет — как на странице.",
   "lines": [
-   376
+   359
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131322,7 +131105,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 376,
+  "line": 359,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": null,
   "file": "src/process/ProcessSignedBinary.v",
@@ -131336,9 +131119,9 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   376,
-   376,
-   419
+   359,
+   359,
+   402
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131346,7 +131129,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 376,
+  "line": 359,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": null,
   "file": "src/process/ProcessBinReal.v",
@@ -131360,7 +131143,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   376
+   359
   ],
   "auto": true,
   "file_sha": "51dbb6aa13ba12696c0cbbb92281220b0cfed6b6"
@@ -131368,7 +131151,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 376,
+  "line": 359,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": "real_to_sdigit_roundtrip",
   "file": "src/process/ProcessSignedBinary.v",
@@ -131382,7 +131165,7 @@
   "checked": "2026-12-16",
   "note": "Формулировка сверена с файлом 16.12.2026. С предъявленным двоичным модулем сближения; на странице посылка названа.",
   "lines": [
-   376
+   359
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131390,7 +131173,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 376,
+  "line": 359,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": "unit_interval_signed_binary_bridge",
   "file": "src/process/ProcessSignedBinary.v",
@@ -131404,7 +131187,7 @@
   "checked": "2026-12-16",
   "note": "Формулировка сверена с файлом 16.12.2026. Обе стороны моста на [0,1]; модуль сближения — посылка обратной стороны, названа.",
   "lines": [
-   376
+   359
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131412,7 +131195,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "(`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент (`sequential_order_prohibits_completed_infinity`) и конечность всякого завершённого уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога —",
   "theorem": "completed_level_is_finite",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131426,14 +131209,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:223: Theorem completed_level_is_finite : forall (C : SequentialActSystem) (lvl k : nat) (sample : list (SAct C)), level_completed_by C lvl k -> NoDup sample -> (forall a, In a sample -> (slevel C a <= lvl)%nat /\\ exists j : nat, history C j = Some a) -> (length sam [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   378
+   361
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога — `finite_levels_imply_P4`. Прежняя посылка — места ряда суть натуральные числа (до всякого момента от начала конечное число шагов) — выведена в `foundation/PlacesFromDistinction.v`: у ряда,",
   "theorem": "finite_levels_imply_P4",
   "file": "src/foundation/CausalHistoryP4.v",
@@ -131447,14 +131230,14 @@
   "checked": "2026-11-12",
   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CausalHistoryP4.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   378
+   361
   ],
   "file_sha": "4beea71af4db6fee29d9a5ee6a1aea100647d0db"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": "finitely_many_acts_by_every_place",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -131468,14 +131251,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:221: Theorem finitely_many_acts_by_every_place : forall (R : DistinctionRow) (A : Type) (h : Place R -> option A) (p : Place R), exists l : list A, forall a : A, performed_by_place R A h p a <-> In a l.",
   "lines": [
-   378
+   361
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": null,
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131489,8 +131272,8 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   378,
-   419
+   361,
+   402
   ],
   "auto": true,
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
@@ -131498,7 +131281,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": null,
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -131512,9 +131295,9 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   378,
-   378,
-   419
+   361,
+   361,
+   402
   ],
   "auto": true,
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
@@ -131522,7 +131305,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": null,
   "file": "src/foundation/CausalHistoryP4.v",
@@ -131536,8 +131319,8 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   378,
-   419
+   361,
+   402
   ],
   "auto": true,
   "file_sha": "4beea71af4db6fee29d9a5ee6a1aea100647d0db"
@@ -131545,7 +131328,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "и конечность всякого завершённого уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога — `finite_levels_imply_P4`. Прежняя посылка — места ряда суть натуральные числа (до всякого момента от начала конечное",
   "theorem": "open_level_is_potential_infinity",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131559,14 +131342,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:301: Theorem open_level_is_potential_infinity : P4_stage_bounded (sid_actual_at open_level_clock) /\\ (forall n : nat, exists stage : nat, sid_actual_at open_level_clock stage n) /\\ (forall stage : nat, exists n : nat, ~ sid_actual_at open_level_clock stage n). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   378
+   361
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": "P4_stage_bounded",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -131580,7 +131363,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   378
+   361
   ],
   "auto": true,
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
@@ -131588,7 +131371,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": "places_are_numbers",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -131602,15 +131385,15 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:172: Theorem places_are_numbers : forall (R : DistinctionRow) (p : Place R), exists! n : nat, place_of R n = p.",
   "lines": [
-   378,
-   419
+   361,
+   402
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "когда акты различения стоят в ряд — на одном месте не больше одного акта, уровень завершается раньше, чем начинается следующий, — конечность числа актов к каждому моменту есть теорема (`sequential_order_finite_at_moment`); из неё следуют `P4_stage_bounded` (`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент",
   "theorem": "sequential_order_finite_at_moment",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131624,14 +131407,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:118: Theorem sequential_order_finite_at_moment : forall (C : SequentialActSystem) (t : nat) (sample : list (SAct C)), NoDup sample -> (forall a, In a sample -> performed_by C t a) -> (length sample <= S t)%nat. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   378
+   361
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "уровень завершается раньше, чем начинается следующий, — конечность числа актов к каждому моменту есть теорема (`sequential_order_finite_at_moment`); из неё следуют `P4_stage_bounded` (`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент (`sequential_order_prohibits_completed_infinity`) и конечность всякого завершённого уровня",
   "theorem": "sequential_order_implies_P4",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131645,14 +131428,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:161: Theorem sequential_order_implies_P4 : forall C : SequentialActSystem, P4_stage_bounded (sid_actual_at C). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   378
+   361
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "к каждому моменту есть теорема (`sequential_order_finite_at_moment`); из неё следуют `P4_stage_bounded` (`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент (`sequential_order_prohibits_completed_infinity`) и конечность всякого завершённого уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в",
   "theorem": "sequential_order_prohibits_completed_infinity",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131666,14 +131449,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:172: Theorem sequential_order_prohibits_completed_infinity : forall (C : SequentialActSystem) (S : nat -> Prop) (stage0 : nat), CompletedInfSet S -> bridge_at_stage S (sid_actual_at C) stage0 -> False. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   378
+   361
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 378,
+  "line": 361,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": "ungenerated_row_has_infinite_past",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -131687,14 +131470,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:440: Theorem ungenerated_row_has_infinite_past : exists (P : Type) (first : P) (nx : P -> P), (forall p q : P, nx p = nx q -> p = q) /\\ (forall p : P, nx p <> first) /\\ exists p : P, ~ exists l : list P, forall q : P, chain_le nx q p -> In q l.",
   "lines": [
-   378
+   361
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 402,
+  "line": 385,
   "claim": "с явно размеченной аксиомной ценой — прежде всего $L3$ и локально $L4$ — вместо неявного сет-теоретического фона",
   "theorem": null,
   "file": null,
@@ -131711,25 +131494,25 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 412,
-  "claim": "Две шкалы — `DerivationStrength` и `IFStrength` — введены в коде на физическом материале; здесь они взяты как инструмент, а разметка математики тома — авторская, опертая на `Print Assumptions`, не отдельная Coq-таблица.",
+  "line": 395,
+  "claim": "Две шкалы — `DerivationStrength` и `IFStrength` — записаны в коде как типы; здесь они взяты как инструмент",
   "theorem": null,
-  "file": "src/process/ProcessDerivedVsConsistent.v",
+  "file": "src/process/ProcessDerivationScale.v",
   "file_line": null,
-  "file_num": 749,
+  "file_num": null,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "для шкал силы верно; для оси цены таблица в Rocq есть — settheory/ChoicePriceMap.v (см. запись строки 242)",
-  "file_sha": "08213ef01f5b281c0c012708a17ba3b68dae7d7b"
+  "checked": "2026-12-24",
+  "note": "для шкал силы верно; для оси цены таблица в Rocq есть — settheory/ChoicePriceMap.v (см. запись строки 242) [24.12.2026, ответ автора на вопрос 620-А, исключение 48 из заморозки: шкалы перенесены в `src/process/ProcessDerivationScale.v`; все объявления файла — Closed under the global context]",
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 416,
+  "line": 399,
   "claim": "Ядро тома стоит на нуле аксиом — включая несчётность процессов отрезка; дихотомия Части IV — на $L3+L4$",
   "theorem": "unit_interval_uncountable_trisect_v2",
   "file": "src/ShrinkingIntervals_ERR.v",
@@ -131748,7 +131531,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 417,
+  "line": 400,
   "claim": "внешней аксиомы выбора нет, но есть choice-подобный закон свидетельствования $L4$",
   "theorem": "L4_witness",
   "file": "src/ToS_Axioms.v",
@@ -131762,71 +131545,134 @@
   "checked": "2026-11-12",
   "note": "согласуется со строками 310–326 и с ChoicePriceMap.v (из утверждения L4_witness следует функциональный выбор)",
   "lines": [
-   147,
-   323
+   137,
+   306
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 426,
-  "claim": "Тип `DerivationStrength` и его применения — в файле `ProcessAxiomAudit.v` Rocq-репозитория ToS (каталог `src/process/`).",
+  "line": 409,
+  "claim": "[^1]: Тип `DerivationStrength`, порядок градаций `strength_rank` и лемма `fully_derived_is_strongest` — в файле `ProcessDerivationScale.v` (каталог `src/process/`), 0 аксиом.",
   "theorem": null,
-  "file": "src/process/ProcessAxiomAudit.v",
+  "file": "src/process/ProcessDerivationScale.v",
   "file_line": null,
-  "file_num": 706,
+  "file_num": null,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "файл на месте: src/process/ProcessAxiomAudit.v, 10 Qed (после шага 3), 0 Admitted, аксиом не объявляет; все объявления замкнуты",
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
+  "checked": "2026-12-24",
+  "note": "файл на месте: src/process/ProcessAxiomAudit.v, 10 Qed (после шага 3), 0 Admitted, аксиом не объявляет; все объявления замкнуты [24.12.2026, ответ автора на вопрос 620-А, исключение 48 из заморозки: шкалы перенесены в `src/process/ProcessDerivationScale.v`; все объявления файла — Closed under the global context]",
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 427,
-  "claim": "`ProcessDerivedVsConsistent.v` Rocq-репозитория ToS; тип `IFStrength`, запись `DerivationRecord`, список `all_derivations`.",
-  "theorem": "all_derivations",
-  "file": "src/process/ProcessDerivedVsConsistent.v",
-  "file_line": 184,
-  "file_num": 749,
+  "line": 409,
+  "claim": "[^1]: Тип `DerivationStrength`, порядок градаций `strength_rank` и лемма `fully_derived_is_strongest` — в файле `ProcessDerivationScale.v` (каталог `src/process/`), 0 аксиом.",
+  "theorem": "strength_rank",
+  "file": "src/process/ProcessDerivationScale.v",
+  "file_line": 33,
+  "file_num": null,
   "kind": "Definition",
-  "statement": "Definition all_derivations : list DerivationRecord := [err_derivation; pauli_derivation; gauge_derivation; gap_derivation; metric_derivation; einstein_derivation; lorentzian_derivation; weinberg_derivation; sm_derivation; dimension_derivation; cp_derivation; sigma_derivation].",
+  "statement": "Definition strength_rank (s : DerivationStrength) : nat := match s with | FullyDerived => 4 | DerivedWithInput => 3 | Constrained => 2 | ConsistentWith => 1 | ExternalInput => 0 end.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "все три имени объявлены в файле (строки 33, 39, 184); в списке 12 записей; файл — 20 Qed, все 38 объявлений замкнуты",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 620-А; исключение 48 из заморозки): объявление нового файла `src/process/ProcessDerivationScale.v`; формулировка взята из файла, допущения — из прогона `Print Assumptions`.",
   "lines": [
-   427
+   409
   ],
-  "file_sha": "08213ef01f5b281c0c012708a17ba3b68dae7d7b"
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 427,
-  "claim": "[^2]: `ProcessDerivedVsConsistent.v` Rocq-репозитория ToS; тип `IFStrength`, запись `DerivationRecord`, список `all_derivations`.",
+  "line": 409,
+  "claim": "[^1]: Тип `DerivationStrength`, порядок градаций `strength_rank` и лемма `fully_derived_is_strongest` — в файле `ProcessDerivationScale.v` (каталог `src/process/`), 0 аксиом.",
+  "theorem": "fully_derived_is_strongest",
+  "file": "src/process/ProcessDerivationScale.v",
+  "file_line": 42,
+  "file_num": null,
+  "kind": "Lemma",
+  "statement": "Lemma fully_derived_is_strongest : forall s, strength_rank s <= strength_rank FullyDerived.",
+  "assumptions": "Closed under the global context",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 620-А; исключение 48 из заморозки): объявление нового файла `src/process/ProcessDerivationScale.v`; формулировка взята из файла, допущения — из прогона `Print Assumptions`.",
+  "lines": [
+   409
+  ],
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
+ },
+ {
+  "batch": "audit-part-04",
+  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
+  "line": 410,
+  "claim": "[^2]: `ProcessDerivationScale.v`; тип `IFStrength`, запись `DerivationRecord`, проверка равенства `if_strength_eqb` с леммой `if_strength_eqb_correct`.",
   "theorem": "DerivationRecord",
-  "file": "src/process/ProcessDerivedVsConsistent.v",
-  "file_line": 39,
-  "file_num": 749,
+  "file": "src/process/ProcessDerivationScale.v",
+  "file_line": 71,
+  "file_num": null,
   "kind": "Record",
   "statement": "Record DerivationRecord := mkDerRec { dr_result : nat; dr_if_strength : IFStrength; dr_derivation_strength : DerivationStrength }.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "упоминание имени (Record); проверено существование",
+  "checked": "2026-12-24",
+  "note": "упоминание имени (Record); проверено существование [24.12.2026, ответ автора на вопрос 620-А, исключение 48 из заморозки: объявление перенесено в `src/process/ProcessDerivationScale.v`; все объявления файла — Closed under the global context]",
   "lines": [
-   427
+   410
   ],
   "auto": true,
-  "file_sha": "08213ef01f5b281c0c012708a17ba3b68dae7d7b"
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
+ },
+ {
+  "batch": "audit-part-04",
+  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
+  "line": 410,
+  "claim": "[^2]: `ProcessDerivationScale.v`; тип `IFStrength`, запись `DerivationRecord`, проверка равенства `if_strength_eqb` с леммой `if_strength_eqb_correct`.",
+  "theorem": "if_strength_eqb",
+  "file": "src/process/ProcessDerivationScale.v",
+  "file_line": 78,
+  "file_num": null,
+  "kind": "Definition",
+  "statement": "Definition if_strength_eqb (a b : IFStrength) : bool := match a, b with | Forced, Forced => true | Natural, Natural => true | Chosen, Chosen => true | _, _ => false end.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 620-А; исключение 48 из заморозки): объявление нового файла `src/process/ProcessDerivationScale.v`; формулировка взята из файла, допущения — из прогона `Print Assumptions`.",
+  "lines": [
+   410
+  ],
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
+ },
+ {
+  "batch": "audit-part-04",
+  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
+  "line": 410,
+  "claim": "[^2]: `ProcessDerivationScale.v`; тип `IFStrength`, запись `DerivationRecord`, проверка равенства `if_strength_eqb` с леммой `if_strength_eqb_correct`.",
+  "theorem": "if_strength_eqb_correct",
+  "file": "src/process/ProcessDerivationScale.v",
+  "file_line": 86,
+  "file_num": null,
+  "kind": "Lemma",
+  "statement": "Lemma if_strength_eqb_correct : forall a b, if_strength_eqb a b = true <-> a = b.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 620-А; исключение 48 из заморозки): объявление нового файла `src/process/ProcessDerivationScale.v`; формулировка взята из файла, допущения — из прогона `Print Assumptions`.",
+  "lines": [
+   410
+  ],
+  "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -142236,15 +142082,15 @@
    255,
    268,
    276,
-   370,
-   376,
-   411,
-   501,
-   1220,
-   1229,
-   1261,
-   1277,
-   1320
+   358,
+   364,
+   399,
+   489,
+   1208,
+   1217,
+   1249,
+   1265,
+   1308
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142272,15 +142118,15 @@
    255,
    268,
    276,
-   370,
-   376,
-   411,
-   501,
-   1220,
-   1229,
-   1261,
-   1277,
-   1320
+   358,
+   364,
+   399,
+   489,
+   1208,
+   1217,
+   1249,
+   1265,
+   1308
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142303,7 +142149,7 @@
   "lines": [
    155,
    259,
-   371
+   359
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142350,15 +142196,15 @@
    255,
    268,
    276,
-   370,
-   376,
-   411,
-   501,
-   1220,
-   1229,
-   1261,
-   1277,
-   1320
+   358,
+   364,
+   399,
+   489,
+   1208,
+   1217,
+   1249,
+   1265,
+   1308
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142382,7 +142228,7 @@
    192,
    198,
    207,
-   1348
+   1336
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142404,7 +142250,7 @@
   "note": "length all_instances = 12 (:131)",
   "lines": [
    200,
-   1348
+   1336
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142426,7 +142272,7 @@
   "note": "NoDup all_instances (:144)",
   "lines": [
    201,
-   1348
+   1336
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142454,15 +142300,15 @@
    255,
    268,
    276,
-   370,
-   376,
-   411,
-   501,
-   1220,
-   1229,
-   1261,
-   1277,
-   1320
+   358,
+   364,
+   399,
+   489,
+   1208,
+   1217,
+   1249,
+   1265,
+   1308
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142490,15 +142336,15 @@
    255,
    268,
    276,
-   370,
-   376,
-   411,
-   501,
-   1220,
-   1229,
-   1261,
-   1277,
-   1320
+   358,
+   364,
+   399,
+   489,
+   1208,
+   1217,
+   1249,
+   1265,
+   1308
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142519,8 +142365,8 @@
   "checked": "2026-11-12",
   "note": "соответствует теореме completed_inf_contradicts_P4 (P4CompletedInfinity.v:64)",
   "lines": [
-   787,
-   1232
+   775,
+   1220
   ],
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
  },
@@ -142581,12 +142427,12 @@
   "note": "ToS_Axioms.v:31 — Require Export Coq.Logic.Classical_Prop; в выводе Print Assumptions аксиома значится как Classical_Prop.classic",
   "lines": [
    298,
-   358,
-   359,
-   360,
-   363,
-   1089,
-   1347
+   346,
+   347,
+   348,
+   351,
+   1077,
+   1335
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
@@ -142613,7 +142459,7 @@
    330,
    337,
    339,
-   358
+   346
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
@@ -142635,12 +142481,12 @@
   "note": "С 13.11.2026 classic объявлена один раз (библиотечная Classical_Prop.classic), а eval_program — переменная раздела Section Codes; местных переобъявлений и Parameter в src нет. [16.12.2026, слово автора, вопрос 381: фраза приведена к коду.]",
   "lines": [
    298,
-   358,
-   359,
-   360,
-   363,
-   1089,
-   1347
+   346,
+   347,
+   348,
+   351,
+   1077,
+   1335
   ]
  },
  {
@@ -142666,7 +142512,7 @@
    330,
    337,
    339,
-   358
+   346
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
@@ -142779,64 +142625,24 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 347,
-  "claim": "Сам файл указывает, что опирается на результаты команды `Print Assumptions`, запускаемой отдельно",
+  "line": 342,
+  "claim": "Проверяется это сплошным прогоном команды `Print Assumptions` по всем объявлениям формализации[^5]: аксиом бесконечности, выбора, унивалентности и функциональной экстенсиональности нет; логических допущений в действии два — `classic` и `L4_witness`.",
   "theorem": null,
-  "file": "src/process/ProcessAxiomAudit.v",
+  "file": null,
   "file_line": null,
-  "file_num": 706,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "шапка ProcessAxiomAudit.v после шага 3: «Part II gathers the six key results into one proof object and runs Print Assumptions on it at every build; the statement about the whole formalization rests on a full Print Assumptions sweep (run separately)»",
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 350,
-  "claim": "Его определение `key_results_hold` собирает шесть ключевых результатов в один объект доказательства, и команда `Print Assumptions`, стоящая в файле сразу за ним, отвечает: «Closed under the global context» — ни один из шести не опирается ни на одно допущение.",
-  "theorem": "key_results_hold",
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": 138,
-  "file_num": 706,
-  "kind": "Definition",
-  "statement": "Definition key_results_hold := conj ProcessPauliExclusion.pauli_exclusion (conj SpectralGapCorrect.spectral_gap_beta_1 (conj ProcessWeinbergAngle.weinberg_physical (conj ProcessNonAbelianERR.trace_gauge_invariant_concrete (conj ProcessReggeVariation.regge_equation_uniform ProcessAnomalyCancel.sm_anomaly_cancels)))).",
-  "assumptions": "Closed under the global context",
-  "page_price": "без допущений",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "исправлено 12.11 (шаг 3, слово автора): было «Его теорема axiom_minimal — формализованная документация вывода…»; теоремы-вывески axiom_minimal, l4_witness_localized, classic_is_L3 и определение uses_classic из файла удалены (утверждали «L3 влечёт L3», нигде больше не использовались); key_results_hold — конъюнкция pauli_exclusion, spectral_gap_beta_1, weinberg_physical, trace_gauge_invariant_concrete, regge_equation_uniform, sm_anomaly_cancels; команда Print Assumptions стоит в файле и при сборке отвечает «Closed under the global context»",
-  "lines": [
-   351
-  ],
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 354,
-  "claim": "Вывод обо всей формализации файл записывает комментарием, а проверяется он сплошным прогоном `Print Assumptions`: аксиом бесконечности, выбора, унивалентности и функциональной экстенсиональности нет; логических допущений в действии два — `classic` и `L4_witness`.",
-  "theorem": null,
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": null,
-  "file_num": 706,
+  "file_num": null,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "логических допущений два: classic и L4_witness; бесконечности, выбора, унивалентности, функциональной экстенсиональности нет",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "исправлено 12.11 (шаг 3, слово автора): сплошной прогон Print Assumptions после правок 2026-11-12 — functional_extensionality_dep: 0; не замкнутые теоремы стоят на Classical_Prop.classic (и трёх одноимённых объявлениях того же утверждения), ToS_Axioms.L4_witness, а в двух предметных местах — на модельных аксиомах Навье — Стокса (C_B_positive, B_coeff_bounded, параметры C_B, B_raw) и параметре eval_program; это не логические допущения; модулей выбора и унивалентности в импортах нет",
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
+  "checked": "2026-12-24",
+  "note": "исправлено 12.11 (шаг 3, слово автора): сплошной прогон Print Assumptions после правок 2026-11-12 — functional_extensionality_dep: 0; не замкнутые теоремы стоят на Classical_Prop.classic (и трёх одноимённых объявлениях того же утверждения), ToS_Axioms.L4_witness, а в двух предметных местах — на модельных аксиомах Навье — Стокса (C_B_positive, B_coeff_bounded, параметры C_B, B_raw) и параметре eval_program; это не логические допущения; модулей выбора и унивалентности в импортах нет [24.12.2026, ответ автора на вопрос 620-А: глава больше не называет ведомость `ProcessAxiomAudit.v`; утверждение держит сплошной прогон `Print Assumptions` (таблица допущений по всем объявлениям), запись — без файла]"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 358,
+  "line": 346,
   "claim": "В процессной части почти все объявления допущений не имеют вовсе; `classic` входит в несколько десятков теорем, а `classic` вместе с $L4$ — в одну группу, процессную теорему Больцано–Вейерштрасса (`ProcessBW.v`).",
   "theorem": null,
   "file": "src/process/ProcessBW.v",
@@ -142854,25 +142660,24 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 364,
+  "line": 352,
   "claim": "процессная часть почти целиком обходится без допущений, $L3$ входит в немногие её теоремы, а $L4$ — в одну группу.",
   "theorem": null,
-  "file": "src/process/ProcessAxiomAudit.v",
+  "file": null,
   "file_line": null,
-  "file_num": 706,
+  "file_num": null,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "почти целиком без допущений; L3 — немногие теоремы; L4 — одна группа",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "исправлено 12.11 (шаг 3, слово автора): было «процессная часть действительно обходится одним L3, тогда как L4 … почти не востребован»; сплошной прогон Print Assumptions после правок 2026-11-12, src/process: 4376 из 4429 теорем и лемм без допущений (98,8 %), 48 на classic, 7 из них ещё и на L4_witness (ProcessBW.v)",
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
+  "checked": "2026-12-24",
+  "note": "исправлено 12.11 (шаг 3, слово автора): было «процессная часть действительно обходится одним L3, тогда как L4 … почти не востребован»; сплошной прогон Print Assumptions после правок 2026-11-12, src/process: 4376 из 4429 теорем и лемм без допущений (98,8 %), 48 на classic, 7 из них ещё и на L4_witness (ProcessBW.v) [24.12.2026, ответ автора на вопрос 620-А: глава больше не называет ведомость `ProcessAxiomAudit.v`; утверждение держит сплошной прогон `Print Assumptions` (таблица допущений по всем объявлениям), запись — без файла]"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 371,
+  "line": 359,
   "claim": "доказательство не опирается ни на одно допущение (`Print Assumptions`: «Closed under the global context»).",
   "theorem": "P4_holds_formalized",
   "file": "src/process/ProcessFourPrinciples.v",
@@ -142888,14 +142693,14 @@
   "lines": [
    155,
    259,
-   371
+   359
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "completed_level_is_finite",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -142909,14 +142714,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:223: Theorem completed_level_is_finite : forall (C : SequentialActSystem) (lvl k : nat) (sample : list (SAct C)), level_completed_by C lvl k -> NoDup sample -> (forall a, In a sample -> (slevel C a <= lvl)%nat /\\ exists j : nat, history C j = Some a) -> (length sam",
   "lines": [
-   411
+   399
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "finite_levels_follow_from_sequential_order",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -142930,14 +142735,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:272: Theorem finite_levels_follow_from_sequential_order : forall (C : SequentialActSystem) (Hall : forall a : SAct C, exists j : nat, history C j = Some a) (next : nat -> nat) (Hnext : forall lvl : nat, level_completed_by C lvl (next lvl)), P4_stage_bounded (id_act",
   "lines": [
-   411
+   399
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "считаются по актам (`SL1_distinct_acts_distinct_elements`). В `foundation/CausalHistoryP4.v` тот же итог получен поуровнево — при условии, что на каждом уровне актов конечное число (`finite_levels_imply_P4`); для систем, все уровни которых завершаются, это условие само выводится из ряда (`finite_levels_follow_from_sequential_order`). В этой записи места ряда взяты",
   "theorem": "finite_levels_imply_P4",
   "file": "src/foundation/CausalHistoryP4.v",
@@ -142951,14 +142756,14 @@
   "checked": "2026-11-12",
   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CausalHistoryP4.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   411
+   399
   ],
   "file_sha": "4beea71af4db6fee29d9a5ee6a1aea100647d0db"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "finitely_many_acts_by_every_place",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -142972,14 +142777,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:221: Theorem finitely_many_acts_by_every_place : forall (R : DistinctionRow) (A : Type) (h : Place R -> option A) (p : Place R), exists l : list A, forall a : A, performed_by_place R A h p a <-> In a l.",
   "lines": [
-   411
+   399
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "first_place_not_next",
   "file": null,
@@ -142993,14 +142798,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   411
+   399
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "history",
   "file": "src/foundation/RecordingIsBedrock.v",
@@ -143014,7 +142819,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   411
+   399
   ],
   "auto": true,
   "file_sha": "88c2134faa890c171db57cad23f658703dfb2258"
@@ -143022,7 +142827,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "identity_alone_does_not_give_P4",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143036,14 +142841,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:334: Theorem identity_alone_does_not_give_P4 : exists (A : Type) (ident : A -> nat), (forall a b : A, ident a = ident b -> a = b) /\\ ~ P4_stage_bounded (fun (_ : nat) (n : nat) => exists a : A, ident a = n).",
   "lines": [
-   411
+   399
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "next_place_injective",
   "file": null,
@@ -143057,14 +142862,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   411
+   399
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "no_infinite_family_at_moment",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143078,14 +142883,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:144: Theorem no_infinite_family_at_moment : forall (C : SequentialActSystem) (t : nat) (f : nat -> SAct C), (forall m n : nat, f m = f n -> m = n) -> ~ (forall n : nat, performed_by C t (f n)).",
   "lines": [
-   411
+   399
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": null,
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143099,9 +142904,9 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   411,
-   411,
-   1229
+   399,
+   399,
+   1217
   ],
   "auto": true,
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
@@ -143109,7 +142914,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": null,
   "file": "src/foundation/CausalHistoryP4.v",
@@ -143123,7 +142928,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   411
+   399
   ],
   "auto": true,
   "file_sha": "4beea71af4db6fee29d9a5ee6a1aea100647d0db"
@@ -143131,7 +142936,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": null,
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143145,9 +142950,9 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   411,
-   1229,
-   1277
+   399,
+   1217,
+   1265
   ],
   "auto": true,
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
@@ -143155,7 +142960,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "open_level_has_no_finite_listing",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143169,14 +142974,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:317: Theorem open_level_has_no_finite_listing : ~ exists listing : nat -> list (SAct open_level_clock), forall (lvl : nat) (a : SAct open_level_clock), slevel open_level_clock a = lvl -> In a (listing lvl).",
   "lines": [
-   411
+   399
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "open_level_is_potential_infinity",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143190,14 +142995,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:301: Theorem open_level_is_potential_infinity : P4_stage_bounded (sid_actual_at open_level_clock) /\\ (forall n : nat, exists stage : nat, sid_actual_at open_level_clock stage n) /\\ (forall stage : nat, exists n : nat, ~ sid_actual_at open_level_clock stage n).",
   "lines": [
-   411
+   399
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "P4_at_every_place",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143211,14 +143016,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:337: Theorem P4_at_every_place : forall (W : RowActSystem) (p : Place (rrow W)), exists bound : nat, forall n : nat, rid_actual_at W p n -> n <= bound.",
   "lines": [
-   411
+   399
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный вывод проведён в двух файлах, оба без аксиом. В `foundation/SequentialOrderP4.v` закон $L5$ записан так, как он работает в выводе § 1.3: акты стоят в ряд, на",
   "theorem": "P4_independent",
   "file": "src/process/ProcessFourPrinciples.v",
@@ -143232,14 +143037,14 @@
   "checked": "2026-11-12",
   "note": "forall L : Level, exists R : RealProcess, is_Cauchy R (:182); уровень L в заключении не участвует — свидетель тот же const_process 0 [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   411
+   399
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "place_of_stage_counts",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143253,14 +143058,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:394: Theorem place_of_stage_counts : forall (Ds : list Distinction) (n : nat), counts Ds n <-> stage_place Ds = place_of unit_row n.",
   "lines": [
-   411
+   399
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "places_are_numbers",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143274,17 +143079,17 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:172: Theorem places_are_numbers : forall (R : DistinctionRow) (p : Place R), exists! n : nat, place_of R n = p.",
   "lines": [
-   411,
-   501,
-   1229,
-   1277
+   399,
+   489,
+   1217,
+   1265
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "row_generated",
   "file": null,
@@ -143298,14 +143103,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   411
+   399
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "row_le_place_of",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143319,14 +143124,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:181: Theorem row_le_place_of : forall (R : DistinctionRow) (m n : nat), row_le R (place_of R m) (place_of R n) <-> m <= n.",
   "lines": [
-   411
+   399
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "sequential_of_row",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143340,7 +143145,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   411
+   399
   ],
   "auto": true,
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
@@ -143348,7 +143153,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "sequential_order_finite_at_moment",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143362,14 +143167,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:118: Theorem sequential_order_finite_at_moment : forall (C : SequentialActSystem) (t : nat) (sample : list (SAct C)), NoDup sample -> (forall a, In a sample -> performed_by C t a) -> (length sample <= S t)%nat.",
   "lines": [
-   411
+   399
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "sequential_order_implies_P4",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143383,17 +143188,17 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:161: Theorem sequential_order_implies_P4 : forall C : SequentialActSystem, P4_stage_bounded (sid_actual_at C).",
   "lines": [
-   411,
-   501,
-   1229,
-   1277
+   399,
+   489,
+   1217,
+   1265
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "sequential_order_prohibits_completed_infinity",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143407,14 +143212,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:172: Theorem sequential_order_prohibits_completed_infinity : forall (C : SequentialActSystem) (S : nat -> Prop) (stage0 : nat), CompletedInfSet S -> bridge_at_stage S (sid_actual_at C) stage0 -> False.",
   "lines": [
-   411
+   399
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "SL1_distinct_acts_distinct_elements",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143428,14 +143233,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:201: Lemma SL1_distinct_acts_distinct_elements : forall (C : SequentialActSystem) (sample : list (SAct C)), NoDup sample -> NoDup (map (sact_id C) sample) /\\ length (map (sact_id C) sample) = length sample.",
   "lines": [
-   411
+   399
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "SL5_level_before_next",
   "file": null,
@@ -143449,14 +143254,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   411
+   399
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "ungenerated_row_has_infinite_past",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143470,14 +143275,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:440: Theorem ungenerated_row_has_infinite_past : exists (P : Type) (first : P) (nx : P -> P), (forall p q : P, nx p = nx q -> p = q) /\\ (forall p : P, nx p <> first) /\\ exists p : P, ~ exists l : list P, forall q : P, chain_le nx q p -> In q l.",
   "lines": [
-   411
+   399
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 411,
+  "line": 399,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "unit_row",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143491,7 +143296,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   411
+   399
   ],
   "auto": true,
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
@@ -143499,7 +143304,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 533,
+  "line": 521,
   "claim": "предполагает. Rocq реализует это прямо: натуральный ряд `nat`",
   "theorem": "nat",
   "file": null,
@@ -143513,23 +143318,23 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   533,
-   541,
-   544,
-   546,
-   548,
-   633,
-   681,
-   1232,
-   1262,
-   1264
+   521,
+   529,
+   532,
+   534,
+   536,
+   621,
+   669,
+   1220,
+   1250,
+   1252
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 618,
+  "line": 606,
   "claim": "попарно эквивалентны (`pos_sqrt2_Cauchy`, `pos_sqrt2_unique` в",
   "theorem": "pos_sqrt2_Cauchy",
   "file": "src/Sqrt2Processes.v",
@@ -143543,14 +143348,14 @@
   "checked": "2026-11-12",
   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
-   618
+   606
   ],
   "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 618,
+  "line": 606,
   "claim": "попарно эквивалентны (`pos_sqrt2_Cauchy`, `pos_sqrt2_unique` в",
   "theorem": "pos_sqrt2_unique",
   "file": "src/Sqrt2Processes.v",
@@ -143564,14 +143369,14 @@
   "checked": "2026-11-12",
   "note": "Формулировка сверена с файлом 16.12.2026. Любые два процесса, дающие положительный корень из двух, эквивалентны — попарная эквивалентность следует.",
   "lines": [
-   618
+   606
   ],
   "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 619,
+  "line": 607,
   "claim": "`Sqrt2Processes.v`). В последующих главах Части IV эта конструкция",
   "theorem": null,
   "file": "src/Sqrt2Processes.v",
@@ -143585,7 +143390,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   619
+   607
   ],
   "auto": true,
   "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
@@ -143593,7 +143398,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 682,
+  "line": 670,
   "claim": "В файле построены и доказаны: принцип индукции (как встроенное правило, не аксиома), частичные суммы, предикат сходимости, сильная индукция, факториал, ограниченность конечного списка.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_Infinity.v",
@@ -143611,7 +143416,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 684,
+  "line": 672,
   "claim": "Итоговая теорема `P4_eliminates_Infinity` — *не* отрицание аксиомы бесконечности; это *конъюнкция четырёх позитивных фактов*: принцип индукции работает, всякое $n$ конечно, факториал пяти равен ста двадцати, частичная сумма первых натуральных чисел вычисляется.",
   "theorem": "P4_eliminates_Infinity",
   "file": "src/foundation/P4_Eliminates_Infinity.v",
@@ -143625,14 +143430,14 @@
   "checked": "2026-11-12",
   "note": "четыре конъюнкта: индукция; forall n, n < S n; factorial 5 = 120; partial_sum (fun n => n) 3 = 6 (:79)",
   "lines": [
-   685
+   673
   ],
   "file_sha": "2760be62153c0603b11a029aef6dc112bf69cabd"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 699,
+  "line": 687,
   "claim": "Файл доказывает леммы конечного выбора, конечный вариант леммы Цорна (максимум списка) и теорему о выборе по конечному фронту: для фиксированного конечного $N$ и непустых списков $F(n)$ при $n < N$ функция выбора строится явно — как взятие головы.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -143650,7 +143455,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 705,
+  "line": 693,
   "claim": "У того же файла есть и теорема без ограничения на $N$ — для семейства `family` с индексом по *всем* натуральным числам",
   "theorem": "P4_eliminates_AC",
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -143669,7 +143474,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 706,
+  "line": 694,
   "claim": "для семейства `family` с индексом по *всем*",
   "theorem": "family",
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -143683,17 +143488,17 @@
   "checked": "2026-11-12",
   "note": "не объявление, а имя связанной переменной в формулировках P4_eliminates_AC (:279) и P4_eliminates_AC_finite (:297)",
   "lines": [
-   706,
-   1355,
-   1355,
-   1355
+   694,
+   1343,
+   1343,
+   1343
   ],
   "file_sha": "5dd39bd84521092c3c836e3d08b030012fd3ef99"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 714,
+  "line": 702,
   "claim": "В файле объявлен индуктивный тип ординалов — с конструкторами нуля, следующего и предельного, — и трансфинитная рекурсия определена как обыкновенная `Fixpoint`-функция по этому типу.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_ATR.v",
@@ -143711,7 +143516,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 716,
+  "line": 704,
   "claim": "обыкновенная `Fixpoint`-функция по этому типу. Termination-checker",
   "theorem": "Fixpoint",
   "file": null,
@@ -143725,17 +143530,17 @@
   "checked": "2026-11-12",
   "note": "ключевое слово Rocq, не имя",
   "lines": [
-   716,
-   756,
-   891,
-   954
+   704,
+   744,
+   879,
+   942
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 728,
+  "line": 716,
   "claim": "а функция восстанавливается через таблицу кодов `eval_program`",
   "theorem": "eval_program",
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -143749,15 +143554,15 @@
   "checked": "2026-11-12",
   "note": "С 13.11 eval_program — переменная раздела файла P4_Eliminates_Pi11.v: Variable eval_program : Program -> nat -> nat. Прежде — Parameter.",
   "lines": [
-   729,
-   740
+   717,
+   728
   ],
   "file_sha": "2be02aa793b08a8b18091e156a0eb68678b57f26"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 728,
+  "line": 716,
   "claim": "а функция восстанавливается через таблицу кодов `eval_program`",
   "theorem": "P4_forall_functions",
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -143776,7 +143581,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 740,
+  "line": 728,
   "claim": "И `eval_program` здесь — не доказанное утверждение и не определённая функция, а *переменная раздела*: произвольная таблица, сопоставляющая коду функцию, без каких-либо свойств.",
   "theorem": "P4_forall_functions",
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -143795,7 +143600,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 743,
+  "line": 731,
   "claim": "Все утверждения файла верны для любой такой таблицы; допущений они не имеют, кроме одной леммы на исключённом третьем (`pi11_negation`).",
   "theorem": "pi11_negation",
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -143809,14 +143614,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): поправка неточности шага 6 («допущений не имеют»). pi11_negation — Axioms: Classical_Prop.classic; остальные утверждения файла — Closed under the global context.",
   "lines": [
-   745
+   733
   ],
   "file_sha": "2be02aa793b08a8b18091e156a0eb68678b57f26"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 745,
+  "line": 733,
   "claim": "Доказано и то, что ни одна таблица не содержит всех функций: диагональная функция в неё не входит (`no_table_covers_all_functions`).",
   "theorem": "no_table_covers_all_functions",
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -143830,14 +143635,14 @@
   "checked": "2026-11-12",
   "note": "Фраза добавлена 13.11 (Часть X, шаг 6, слово автора). no_table_covers_all_functions : forall eval_program, ~ (forall f, exists c, f = eval_program c). Closed under the global context.",
   "lines": [
-   747
+   735
   ],
   "file_sha": "2be02aa793b08a8b18091e156a0eb68678b57f26"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 779,
+  "line": 767,
   "claim": "*Завершённое бесконечное множество* — предикат $S$ на натуральных числах, для которого *всякое* $n$ есть член $S$",
   "theorem": "CompletedInfSet",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -143859,7 +143664,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 781,
+  "line": 769,
   "claim": "*$P4$-стадийная ограниченность* — свойство «актуальности»: на всякой стадии число актуальных элементов ограничено сверху некоторым рубежом.",
   "theorem": "P4_stage_bounded",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -143875,14 +143680,14 @@
   "lines": [
    263,
    277,
-   411
+   399
   ],
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 783,
+  "line": 771,
   "claim": "*Мост* — условие, связывающее эти две картины: если $n$ есть член завершённого множества, то $n$ актуально уже на нулевой стадии.",
   "theorem": "bridge",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -143904,7 +143709,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 787,
+  "line": 775,
   "claim": "И тогда центральная теорема, `completed_inf_contradicts_P4`, гласит: завершённое бесконечное множество, $P4$-стадийная ограниченность и мост — вместе ведут к противоречию.",
   "theorem": "completed_inf_contradicts_P4",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -143918,15 +143723,15 @@
   "checked": "2026-11-12",
   "note": "CompletedInfSet S -> P4_stage_bounded actual -> bridge S actual -> False (:64); ход доказательства в главе (рубеж B, число B+1) совпадает с :69–80",
   "lines": [
-   787,
-   1232
+   775,
+   1220
   ],
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 803,
+  "line": 791,
   "claim": "такая функция выбора есть *сама по себе* завершённый бесконечный объект — её график (совокупность пар «индекс, выбранное значение») тотален, определён для всякого натурального индекса.",
   "theorem": "choice_graph",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -143945,7 +143750,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 806,
+  "line": 794,
   "claim": "Теорема `ac_implies_completed` доказывает это: из аксиомы выбора по натуральному ряду следует существование функции, чей график есть завершённое бесконечное множество.",
   "theorem": "ac_implies_completed",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -143959,14 +143764,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 4, слово автора «А») — правка формализации, слова главы не менялись: теперь ac_implies_completed : AC_on_nat -> forall F, (forall n, F n <> nil) -> exists f, (forall n m, choice_graph f n m -> In m (F n)) /\\ CompletedInfSet (graph_indices (choice_graph f)) — функция выбора привязана к семейству, посылка в доказательстве используется; Print Assumptions: Closed under the global context. Граница доказанного названа в самом файле: AC_on_nat_as_rule (посылка есть теорема) и completed_graph_contradicts_P4 (то же для графика любой функции)",
   "lines": [
-   806
+   794
   ],
   "file_sha": "c3b664e331fc65f4e02b75013c8a36e339faf3ef"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 811,
+  "line": 799,
   "claim": "Всё рассуждение собрано и одной теоремой — `ac_completed_graph_contradicts_P4`.",
   "theorem": "ac_completed_graph_contradicts_P4",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -143980,14 +143785,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 4, слово автора «А») — фраза добавлена: AC_on_nat -> forall F, (forall n, F n <> nil) -> forall actual, P4_stage_bounded actual -> (forall f, (forall n, In (f n) (F n)) -> bridge (graph_indices (choice_graph f)) actual) -> False; Closed under the global context",
   "lines": [
-   812
+   800
   ],
   "file_sha": "c3b664e331fc65f4e02b75013c8a36e339faf3ef"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 813,
+  "line": 801,
   "claim": "то же противоречие даёт график *любой* всюду определённой функции, взятый как завершённое целое (`completed_graph_contradicts_P4`)",
   "theorem": "completed_graph_contradicts_P4",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144001,14 +143806,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 4, слово автора «А») — фраза добавлена: forall f actual, P4_stage_bounded actual -> bridge (graph_indices (choice_graph f)) actual -> False; Closed under the global context",
   "lines": [
-   815
+   803
   ],
   "file_sha": "c3b664e331fc65f4e02b75013c8a36e339faf3ef"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 815,
+  "line": 803,
   "claim": "а сам выбор из непустых списков есть теорема — голова списка (`AC_on_nat_as_rule`).",
   "theorem": "AC_on_nat_as_rule",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144022,14 +143827,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 4, слово автора «А») — фраза добавлена: Lemma AC_on_nat_as_rule : AC_on_nat, свидетель fun n => L5_choose (F n) 0; Closed under the global context; то же утверждение — P4_Eliminates_AC.AC_is_L5",
   "lines": [
-   816
+   804
   ],
   "file_sha": "c3b664e331fc65f4e02b75013c8a36e339faf3ef"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 818,
+  "line": 806,
   "claim": "Файл `P4ProhibitsAC.v` *не* доказывает замкнутого утверждения «аксиома выбора ложна».",
   "theorem": null,
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144047,7 +143852,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 839,
+  "line": 827,
   "claim": "Конечная теорема `P4_eliminates_AC_finite` (§ 1.5.2) говорит о конечном фронте $N$",
   "theorem": "P4_eliminates_AC_finite",
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -144061,15 +143866,15 @@
   "checked": "2026-11-12",
   "note": "forall family N, (forall i, i < N -> family i <> nil) -> forall i, i < N -> In (finite_choice_fn family i) (family i) (:297)",
   "lines": [
-   840,
-   1355
+   828,
+   1343
   ],
   "file_sha": "5dd39bd84521092c3c836e3d08b030012fd3ef99"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 842,
+  "line": 830,
   "claim": "Но `P4_Eliminates_AC.v` содержит и теорему для семейства с индексом по *всем* натуральным числам.",
   "theorem": "P4_eliminates_AC",
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -144088,7 +143893,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 867,
+  "line": 855,
   "claim": "Файл содержит и теорему с говорящим именем — `prohibition_implies_reinterpretation`.",
   "theorem": "prohibition_implies_reinterpretation",
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144102,15 +143907,15 @@
   "checked": "2026-11-12",
   "note": "утверждение — «несовместимость -> potential_infinity» (:72); доказательство: intros _. exact potential_inf_exists. (:79) — посылка действительно не используется, как и сказано в главе",
   "lines": [
-   868,
-   875
+   856,
+   863
   ],
   "file_sha": "b1a9ee3adc12cc3498800e94bb7a9322bb9f7940"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 871,
+  "line": 859,
   "claim": "По доказательству же она устроена просто: посылку она *не использует* — доказывает заключение напрямую, возвращая уже доказанную в репозитории лемму существования потенциальной бесконечности (`potential_inf_exists`).",
   "theorem": "potential_inf_exists",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -144124,14 +143929,14 @@
   "checked": "2026-11-12",
   "note": "Lemma potential_inf_exists : potential_infinity (P4CompletedInfinity.v:87); potential_infinity := forall n, exists m, n < m",
   "lines": [
-   874
+   862
   ],
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 884,
+  "line": 872,
   "claim": "Теоремой оно выражено в другом месте — для двух чтений графика функции: `completed_reading_strictly_stronger` (`P4ProhibitsAC.v`, Глава 10.4).",
   "theorem": "completed_reading_strictly_stronger",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144145,14 +143950,14 @@
   "checked": "2026-11-12",
   "note": "Фраза добавлена 13.11 (Часть X, шаг 4, слово автора). completed_reading_strictly_stronger : (forall S actual, bridge S actual -> rule_reading S actual) /\\ (forall f, exists actual, P4_stage_bounded actual /\\ rule_reading (graph_indices (choice_graph f)) actual /\\ ~ bridge (graph_indices (choice_graph f)) actual). Closed under the global context.",
   "lines": [
-   885
+   873
   ],
   "file_sha": "c3b664e331fc65f4e02b75013c8a36e339faf3ef"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 891,
+  "line": 879,
   "claim": "проверено четырьмя файлами `P4_Eliminates_*`: в выводе `Print Assumptions` для их теорем нет ни аксиомы бесконечности, ни аксиомы выбора.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_Infinity.v",
@@ -144170,7 +143975,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 917,
+  "line": 905,
   "claim": "теорема `P4_preserves_three` устанавливает, что $P4$ *совместим* с тремя вещами — потенциальной бесконечностью, конечным выбором и индуктивными типами.",
   "theorem": "P4_preserves_three",
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144184,15 +143989,15 @@
   "checked": "2026-11-12",
   "note": "три конъюнкта (:49): potential_infinity; конечный выбор; P4_stage_bounded nat_staged_actual — стадийная модель nat ограничена; «индуктивные типы» — прочтение третьего конъюнкта по комментарию файла",
   "lines": [
-   917,
-   1360
+   905,
+   1348
   ],
   "file_sha": "b1a9ee3adc12cc3498800e94bb7a9322bb9f7940"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1183,
+  "line": 1171,
   "claim": "образцом, а двенадцать образцов из `ProcessFourPrinciples.v`",
   "theorem": null,
   "file": "src/process/ProcessFourPrinciples.v",
@@ -144210,7 +144015,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1186,
+  "line": 1174,
   "claim": "Этот тип в Rocq-формализации ToS называется `RealProcess` и определяется — предельно просто — как тип функций из натуральных чисел в рациональные, `nat -> Q`.",
   "theorem": "RealProcess",
   "file": "src/process/ProcessCore.v",
@@ -144224,18 +144029,18 @@
   "checked": "2026-11-12",
   "note": "Definition RealProcess := nat -> Q (ProcessCore.v:34); то же определение повторено ещё в девяти файлах",
   "lines": [
+   1174,
    1186,
-   1198,
-   1202,
-   1208,
-   1290
+   1190,
+   1196,
+   1278
   ],
   "file_sha": "bc7935bcca1688c0a6dbd6954e73de37d6a6b9e3"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1229,
+  "line": 1217,
   "claim": "Слой несовместимости добавляет: при точном определении завершённого бесконечного объекта он с $P4$ несовместим (`P4CompletedInfinity.v`, теорема `completed_inf_contradicts_P4`; `nat` при этом — правило индукции, не готовое множество)",
   "theorem": "completed_inf_contradicts_P4",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -144249,15 +144054,15 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 5, слово автора): было «(`P4_Eliminates_Infinity`: `nat` — правило индукции, не готовое множество)» — это файл слоя ненужности; теорема несовместимости — completed_inf_contradicts_P4 (P4CompletedInfinity.v:64), для nat — nat_not_completed_under_P4 (:146)",
   "lines": [
-   787,
-   1232
+   775,
+   1220
   ],
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1229,
+  "line": 1217,
   "claim": "$P4$ (`P4_formalized`: процессы Коши есть и замкнуты по арифметике) доказан самостоятельно.",
   "theorem": "P4_formalized",
   "file": "src/process/ProcessFourPrinciples.v",
@@ -144278,22 +144083,22 @@
    255,
    268,
    276,
-   370,
-   376,
-   411,
-   501,
-   1220,
-   1229,
-   1261,
-   1277,
-   1320
+   358,
+   364,
+   399,
+   489,
+   1208,
+   1217,
+   1249,
+   1265,
+   1308
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1276,
+  "line": 1264,
   "claim": "класс по `Qeq`, не quotient-объект (Глава III.2). Честная",
   "theorem": "Qeq",
   "file": null,
@@ -144307,14 +144112,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   1276
+   1264
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1320,
+  "line": 1308,
   "claim": "его формальный процессный след `P4_formalized`, доказанный в Rocq (процессы Коши существуют, сумма и произведение сохраняют свойство Коши);",
   "theorem": "P4_formalized",
   "file": "src/process/ProcessFourPrinciples.v",
@@ -144335,22 +144140,22 @@
    255,
    268,
    276,
-   370,
-   376,
-   411,
-   501,
-   1220,
-   1229,
-   1261,
-   1277,
-   1320
+   358,
+   364,
+   399,
+   489,
+   1208,
+   1217,
+   1249,
+   1265,
+   1308
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1324,
+  "line": 1312,
   "claim": "Фундаментальных логических аксиом у ToS две, $L3$ и $L4$; ни аксиомы бесконечности, ни сет-теоретической аксиомы выбора среди них нет, что зафиксировано документированным мета-аудитом.",
   "theorem": null,
   "file": "src/ToS_Axioms.v",
@@ -144368,7 +144173,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1347,
+  "line": 1335,
   "claim": "[^2]: `ProcessFourPrinciples.v` Rocq-репозитория ToS (каталог `src/process/`); файл содержит 25 доказанных утверждений, 0 `Admitted`; он импортирует классический модуль, но ни одна его теорема аксиому `classic` не применяет — `Print Assumptions` для всех отвеч",
   "theorem": "Admitted",
   "file": null,
@@ -144382,21 +144187,21 @@
   "checked": "2026-11-12",
   "note": "ключевое слово Rocq, не имя",
   "lines": [
+   1335,
+   1337,
+   1341,
+   1342,
+   1344,
+   1346,
    1347,
-   1349,
-   1353,
-   1354,
-   1356,
-   1358,
-   1359,
-   1360
+   1348
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1347,
+  "line": 1335,
   "claim": "он импортирует классический модуль, но ни одна его теорема аксиому `classic` не применяет",
   "theorem": null,
   "file": "src/process/ProcessFourPrinciples.v",
@@ -144414,7 +144219,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1348,
+  "line": 1336,
   "claim": "[^3]: Тип `ProcessInstance`, список `all_instances`; лемма `twelve_instances` доказывает, что список имеет длину двенадцать, лемма `all_instances_nodup` — что в нём нет повторов.",
   "theorem": "all_instances",
   "file": "src/process/ProcessFourPrinciples.v",
@@ -144428,7 +144233,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   1348
+   1336
   ],
   "auto": true,
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
@@ -144436,7 +144241,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1349,
+  "line": 1337,
   "claim": "3 доказанных производных утверждения, 0 `Admitted`.",
   "theorem": null,
   "file": "src/ToS_Axioms.v",
@@ -144454,25 +144259,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1350,
-  "claim": "`ProcessAxiomAudit.v` (каталог `src/process/`), 10 доказанных утверждений.",
-  "theorem": null,
-  "file": "src/process/ProcessAxiomAudit.v",
-  "file_line": null,
-  "file_num": 706,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "исправлено 12.11 (шаг 3, слово автора): было 13; после удаления трёх лемм-вывесок в файле 10 Qed",
-  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1352,
+  "line": 1340,
   "claim": "вступительный комментарий файла противопоставляет ранний слой («$P4$ делает аксиому ненужной») позднему («$P4$ несовместим с завершёнными бесконечностями») и фиксирует, что второе сильнее первого.",
   "theorem": null,
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144490,7 +144277,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1354,
+  "line": 1342,
   "claim": "`P4_Eliminates_AC.v` (каталог `src/foundation/`), 0 `Admitted`, 0 новых аксиом.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -144508,7 +144295,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1355,
+  "line": 1343,
   "claim": "Теорема `P4_eliminates_AC_finite`: для всякого семейства `family` и всякого конечного фронта $N$, если `family` $i$ непуст при $i < N$, то выбор головы списка попадает в `family` $i$ при всех $i < N$.",
   "theorem": "P4_eliminates_AC_finite",
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -144522,15 +144309,15 @@
   "checked": "2026-11-12",
   "note": "формулировка сноски совпадает с утверждением (:297)",
   "lines": [
-   840,
-   1355
+   828,
+   1343
   ],
   "file_sha": "5dd39bd84521092c3c836e3d08b030012fd3ef99"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1357,
+  "line": 1345,
   "claim": "доказанных утверждений. В этом файле, в отличие от трёх предыдущих, есть переменная раздела — произвольная таблица кодов (см. ниже).",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -144548,7 +144335,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1358,
+  "line": 1346,
   "claim": "Infinity.v` (каталог `src/foundation/`), 10 доказанных утверждений, 0 `Admitted`, 0 новых аксиом.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_Infinity.v",
@@ -144566,7 +144353,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1358,
+  "line": 1346,
   "claim": "доказанных утверждений, 0 `Admitted`, 0 новых аксиом. Это ядро, на которое опираются файлы `P4ProhibitsAC.v` и `P4ProhibitsImpredicative.v`.",
   "theorem": null,
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -144584,7 +144371,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1358,
+  "line": 1346,
   "claim": "[^13]: `P4CompletedInfinity.v` (каталог `src/foundation/`), 10 доказанных утверждений, 0 `Admitted`, 0 новых аксиом. Это ядро, на которое опираются файлы `P4ProhibitsAC.v` и `P4ProhibitsImpredicative.v`.",
   "theorem": null,
   "file": "src/foundation/P4ProhibitsImpredicative.v",
@@ -144598,7 +144385,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   1358
+   1346
   ],
   "auto": true,
   "file_sha": "a8ad23194069e7318c2b55ead8cbe179ce60130e"
@@ -144606,7 +144393,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1359,
+  "line": 1347,
   "claim": "доказанных утверждений, 0 `Admitted`, 0 новых аксиом; опирается на `P4CompletedInfinity.v`.",
   "theorem": null,
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144624,7 +144411,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1360,
+  "line": 1348,
   "claim": "`P4ProhibitionSynthesis.v` (каталог `src/foundation/`), 6 доказанных утверждений, 0 `Admitted`.",
   "theorem": null,
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144642,7 +144429,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1360,
+  "line": 1348,
   "claim": "и `P4_preserves_three` (совместимость с тремя: потенциальной бесконечностью, конечным выбором, индуктивными типами).",
   "theorem": "P4_preserves_three",
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144656,15 +144443,15 @@
   "checked": "2026-11-12",
   "note": "см. запись к строке 924",
   "lines": [
-   917,
-   1360
+   905,
+   1348
   ],
   "file_sha": "b1a9ee3adc12cc3498800e94bb7a9322bb9f7940"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1360,
+  "line": 1348,
   "claim": "Файл доказывает `P4_prohibits_three` (несовместимость с тремя вещами: завершёнными множествами, функцией выбора, взятой как завершённый график, [[Парадокс Рассела|парадоксом Рассела]])",
   "theorem": "P4_prohibits_three",
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144678,7 +144465,7 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 5, слово автора): было «полной аксиомой выбора»; три конъюнкта (:30) — условная несовместимость завершённого множества; AC_gives_completed_graph (функция выбора с графиком из выбранных пар, содержащим пару на всяком индексе); противоречивость множества Рассела. Сомнительным остаётся третье: в противоречивости множества Рассела P4 не участвует (лемма названа russell_contradiction_without_P1)",
   "lines": [
-   1360
+   1348
   ],
   "file_sha": "b1a9ee3adc12cc3498800e94bb7a9322bb9f7940"
  },

@@ -13,7 +13,7 @@
     "imports":  [
                     "Stdlib: QArith Lia ZArith List Lqa",
                     "ToS.acoustics.Oscillation",
-                    "ToS.acoustics.WavePropagation",
+                    "ToS.analysis.WavePropagation",
                     "ToS.acoustics.SoundSpectrum",
                     "ToS.acoustics.Harmony",
                     "ToS.acoustics.Loudness"
@@ -448,14 +448,14 @@
     "cluster":  "acoustics",
     "title":  "Лестница Колебание < Вибрация < Волна > Звук: каждый уровень = предыдущий + один ингредиент",
     "topic":  "Вводит записи VibrationRec/WaveRec/SoundRec, вложения wave→vib и sound→wave, и показывает на примерах, что убирание ингредиента (связи c=0, восстанавливающей силы k=0) рушит соответствующий уровень, а слышимость = 20..20000 Гц.",
-    "role":  "Капстоун кластера acoustics: связывает VibrationCore и WavePropagation в иерархию записей. Импортирует acoustics.VibrationCore, acoustics.WavePropagation; верхний файл цепочки.",
+    "role":  "Капстоун кластера acoustics: связывает VibrationCore и WavePropagation в иерархию записей. Импортирует acoustics.VibrationCore, analysis.WavePropagation; верхний файл цепочки.",
     "qed":  11,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
                     "Stdlib: QArith Lia ZArith PeanoNat Lqa",
                     "ToS: acoustics.VibrationCore",
-                    "ToS: acoustics.WavePropagation"
+                    "ToS: analysis.WavePropagation"
                 ],
     "err":  {
                 "elements":  "записи-уровни VibrationRec{k}, WaveRec{k,coupling,size}, SoundRec{wave,freq}; конкретные обитатели (камертон k=2, воздушная волна).",
@@ -590,7 +590,7 @@
                  "collapse",
                  "drift"
              ],
-    "notes":  "STATUS-шапка: 10 Qed; фактически 11 Qed (дрейф +1). 0 Admitted, 0 собственных аксиом. Делегирует no_coupling_no_propagation и impulse_propagates в acoustics.WavePropagation."
+    "notes":  "STATUS-шапка: 10 Qed; фактически 11 Qed (дрейф +1). 0 Admitted, 0 собственных аксиом. Делегирует no_coupling_no_propagation и impulse_propagates в analysis.WavePropagation."
 },
 {
     "num":  11,
@@ -1183,7 +1183,7 @@
                     "acoustics.VibrationCore",
                     "acoustics.DampingAndDissipation",
                     "acoustics.HierarchyTheorem",
-                    "acoustics.WavePropagation",
+                    "analysis.WavePropagation",
                     "acoustics.Oscillation",
                     "acoustics.SoundSpectrum"
                 ],
@@ -1300,7 +1300,7 @@
 },
 {
     "num":  16,
-    "path":  "src/acoustics/WavePropagation.v",
+    "path":  "src/analysis/WavePropagation.v",
     "cluster":  "acoustics",
     "classical_counterpart":  "The discrete (leapfrog) wave equation on a 1D chain — equivalently the massless Klein-Gordon / lattice field equation — with finite propagation speed (causal wavefront) and an energy density; all standard numerical wave physics. NEW is only its presentation as 'oscillation + coupling = sound' in the E/R/R chain.",
     "title":  "Discrete chain wave equation as oscillation+coupling: causal impulse propagation over Q",
