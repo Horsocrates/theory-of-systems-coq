@@ -82800,7 +82800,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Теоремы раздела берут запись посылок NSCoupling (GalerkinSystem.v:216) неявным аргументом; слово «условную» на странице стоит. Экземпляр записи есть — NSCoupling_inhabited (:228), нулевая связь. GridFunction.v и FiniteDifference.v лежат в том же каталоге navier_stokes/. Утверждения о диссипации и регулярности не читались — предмет ведомости Главы 9.5.",
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-09",
@@ -88023,7 +88023,7 @@
    24,
    170
   ],
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-09",
@@ -88044,13 +88044,13 @@
   "lines": [
    171
   ],
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/05 Навье–Стокс и синтез.md",
   "line": 25,
-  "claim": "Во-вторых, трёхмерная регулярность доказана лишь *условно*;",
+  "claim": "Во-вторых, регулярность доказана лишь *условно* и для конечного числа мод;",
   "theorem": "region_invariant_iter",
   "file": "src/navier_stokes/GalerkinEnstrophyRegion.v",
   "file_line": 517,
@@ -88060,8 +88060,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "условно",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "исправлено 23.11 (Часть IX, шаг 5, слово автора) (формализацией; текст фразы не менялся): условная теорема о траектории теперь есть: region_invariant_iter : forall (nsc : NSCoupling) nu dt K Nl (a0 : modal_state), 0 < nu -> 0 <= dt -> dt * nu * inject_Z (Z.of_nat (K * K)) <= 1 -> (forall b, in_region nu K b -> forall k, (1 <= k)%nat -> (k <= K)%nat -> Qabs (Nl b k) <= boundary_damping nu k) -> in_region nu K a0 -> forall n, in_region nu K (giter nu dt Nl a0 n) (GalerkinEnstrophyRegion.v:517); giter (:461) — траектория шага gstep_gen. Для нелинейного члена с B_coeff условие выполнено тривиально (formal_region_invariant, :564). Closed under the global context.",
+  "checked": "2026-12-24",
+  "note": "исправлено 23.11 (Часть IX, шаг 5, слово автора) (формализацией; текст фразы не менялся): условная теорема о траектории теперь есть: region_invariant_iter : forall (nsc : NSCoupling) nu dt K Nl (a0 : modal_state), 0 < nu -> 0 <= dt -> dt * nu * inject_Z (Z.of_nat (K * K)) <= 1 -> (forall b, in_region nu K b -> forall k, (1 <= k)%nat -> (k <= K)%nat -> Qabs (Nl b k) <= boundary_damping nu k) -> in_region nu K a0 -> forall n, in_region nu K (giter nu dt Nl a0 n) (GalerkinEnstrophyRegion.v:517); giter (:461) — траектория шага gstep_gen. Для нелинейного члена с B_coeff условие выполнено тривиально (formal_region_invariant, :564). Closed under the global context. [24.12.2026, ответ автора «Все А» на вопросы 626–639, исключение 57 из заморозки: текст места приведён к доказанному (вопросы 627, 629–632); цитата перенесена на новый текст.]",
   "lines": [
    170,
    174
@@ -88215,7 +88215,7 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/05 Навье–Стокс и синтез.md",
   "line": 89,
-  "claim": "Энергетическое тождество $dE/dt=-2\\nu\\Omega$ — роль-правило; оно безусловно и есть фундамент всего, что доказано о НС.*",
+  "claim": "Энергетическое тождество $dE/dt=-2\\nu\\Omega$ — роль-правило; оно безусловно и есть фундамент оценок энергии.*",
   "theorem": "energy_rate_formula",
   "file": "src/navier_stokes/GalerkinSystem.v",
   "file_line": 393,
@@ -88225,18 +88225,18 @@
   "assumptions": "Closed under the global context",
   "page_price": "безусловно",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "Как тождество для состояния energy_rate_formula от посылок-оценок не зависит: по Print All Dependencies она опирается на B_raw, B_coeff и B_antisym, но не на C_B_positive и не на B_raw_antisym_bounded (Deps.out). О том, что в ней определение, а что теорема, — запись к стр. 78. Теоремы об оценке E(n) <= E(0) на неё не опираются (запись к стр. 180).",
+  "checked": "2026-12-24",
+  "note": "Как тождество для состояния energy_rate_formula от посылок-оценок не зависит: по Print All Dependencies она опирается на B_raw, B_coeff и B_antisym, но не на C_B_positive и не на B_raw_antisym_bounded (Deps.out). О том, что в ней определение, а что теорема, — запись к стр. 78. Теоремы об оценке E(n) <= E(0) на неё не опираются (запись к стр. 180). [24.12.2026, ответ автора «Все А» на вопросы 626–639, исключение 57 из заморозки: текст места приведён к доказанному (вопросы 627, 629–632); цитата перенесена на новый текст.]",
   "lines": [
    172
   ],
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/05 Навье–Стокс и синтез.md",
   "line": 89,
-  "claim": "Энергетическое тождество $dE/dt=-2\\nu\\Omega$ — роль-правило; оно безусловно и есть фундамент всего, что доказано о НС.*",
+  "claim": "Энергетическое тождество $dE/dt=-2\\nu\\Omega$ — роль-правило; оно безусловно и есть фундамент оценок энергии.*",
   "theorem": "galerkin_energy_rate",
   "file": "src/navier_stokes/GalerkinAdvection.v",
   "file_line": 294,
@@ -88246,8 +88246,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "исправлено 23.11 (Часть IX, шаг 4, слово автора) (формализацией; текст фразы не менялся): тождество теперь выведено из правой части системы: galerkin_energy_rate : forall nu T K (a : nat -> Q), sum_Q_ns (fun k => a k * grhs nu (adv T) K a k) K == - (2) * nu * modal_enstrophy K a (GalerkinAdvection.v:294) — скорость энергии вдоль правой части выведена, а не положена определением; при nu >= 0 она неположительна (galerkin_energy_rate_nonpos, :308), при nu = 0 нулевая (galerkin_inviscid_energy_rate, :319). Closed under the global context.",
+  "checked": "2026-12-24",
+  "note": "исправлено 23.11 (Часть IX, шаг 4, слово автора) (формализацией; текст фразы не менялся): тождество теперь выведено из правой части системы: galerkin_energy_rate : forall nu T K (a : nat -> Q), sum_Q_ns (fun k => a k * grhs nu (adv T) K a k) K == - (2) * nu * modal_enstrophy K a (GalerkinAdvection.v:294) — скорость энергии вдоль правой части выведена, а не положена определением; при nu >= 0 она неположительна (galerkin_energy_rate_nonpos, :308), при nu = 0 нулевая (galerkin_inviscid_energy_rate, :319). Closed under the global context. [24.12.2026, ответ автора «Все А» на вопросы 626–639, исключение 57 из заморозки: текст места приведён к доказанному (вопросы 627, 629–632); цитата перенесена на новый текст.]",
   "lines": [
    75,
    172
@@ -88521,8 +88521,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "Формулировка сверена с файлом 16.12.2026. При посылке на сумму энстрофии — она стоит на странице.",
+  "checked": "2026-12-24",
+  "note": "Формулировка сверена с файлом 16.12.2026. При посылке на сумму энстрофии — она стоит на странице. [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 629-А, исключение 57: сноска называет теперь «дискретное неравенство Маркова для конечной последовательности отсчётов» — прежние слова о теореме Маркова–Фату и сингулярном множестве сняты; формулировка в файле — неравенство Маркова для конечной неотрицательной последовательности.]",
   "lines": [
    170
   ],
@@ -88706,7 +88706,7 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/05 Навье–Стокс и синтез.md",
   "line": 170,
-  "claim": "коэрцитивный интегратор Кранка–Николсона–Кэли с точным равенством энергии при всех $\\Delta t\\ge 0$ — `GeometricGalerkinCayleyNS.v` (69 утверждений, 0 аксиом, `geometric_galerkin_cayley_ns_synthesis`). В каталоге 40 файлов и 1026 доказанных утверждений (декабрь 2026).",
+  "claim": "коэрцитивный интегратор Кранка–Николсона–Кэли с точным равенством энергии при всех $\\Delta t\\ge 0$ — `GeometricGalerkinCayleyNS.v` (69 утверждений, 0 аксиом, `geometric_galerkin_cayley_ns_synthesis`). В математической части каталога 35 файлов и 855 доказательств (декабрь 2026).",
   "theorem": "geometric_galerkin_cayley_ns_synthesis",
   "file": "src/navier_stokes/GeometricGalerkinCayleyNS.v",
   "file_line": 1651,
@@ -88716,8 +88716,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "0 аксиом",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны.",
+  "checked": "2026-12-24",
+  "note": "Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [24.12.2026, ответ автора «Все А» на вопросы 626–639, исключение 57 из заморозки: текст места приведён к доказанному (вопросы 627, 629–632); цитата перенесена на новый текст.]",
   "lines": [
    170
   ],
@@ -88760,8 +88760,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
+  "checked": "2026-12-24",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 630-А, исключение 57: сноска называет теперь оценку $H^2\\le 4E\\Omega$ для взвешенной суммы $H=\\sum (k+1)a_k^2$ (`modal_helicity`) — слово «спиральность» снято: сумма неотрицательна.]",
   "lines": [
    170
   ],
@@ -88781,8 +88781,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
+  "checked": "2026-12-24",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 629-А, исключение 57: сноска называет теперь «дискретное неравенство Маркова для конечной последовательности отсчётов» — прежние слова о теореме Маркова–Фату и сингулярном множестве сняты; формулировка в файле — неравенство Маркова для конечной неотрицательной последовательности.]",
   "lines": [
    170
   ],
@@ -88876,7 +88876,7 @@
    24,
    170
   ],
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-09",
@@ -89115,7 +89115,7 @@
    172
   ],
   "auto": true,
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-09",
@@ -89353,7 +89353,7 @@
   "lines": [
    171
   ],
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-09",
@@ -89375,7 +89375,7 @@
    171,
    172
   ],
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-09",
@@ -89396,7 +89396,7 @@
   "lines": [
    171
   ],
-  "file_sha": "cd7171d5f61a2606445c1b1715bc6d7692e26c13"
+  "file_sha": "f695fc8b44f58f9bb06a723ba85a31877079cb5e"
  },
  {
   "batch": "audit-part-09",
@@ -89460,7 +89460,7 @@
    171
   ],
   "auto": true,
-  "file_sha": "cd7171d5f61a2606445c1b1715bc6d7692e26c13"
+  "file_sha": "f695fc8b44f58f9bb06a723ba85a31877079cb5e"
  },
  {
   "batch": "audit-part-09",
@@ -89509,7 +89509,7 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/05 Навье–Стокс и синтез.md",
   "line": 172,
-  "claim": "(`cn_cayley_energy_equality`, `cn_cayley_unconditional_apriori`), строго гасит энергию на том же жёстком тесте $\\nu=1/100,\\;\\Delta t=1$, где явный Эйлер её взрывает (`cn_cayley_beats_euler_instability`), и безусловно замыкает оценку Маркова–Фату $\\Delta t\\cdot\\mathrm{count\\_large}\\le E(a^0)/(2\\nu M)$ (`cn_cayley_integrated_enstrophy_and_markov`). 0",
+  "claim": "(`cn_cayley_energy_equality`, `cn_cayley_unconditional_apriori`), строго гасит энергию на том же жёстком тесте $\\nu=1/100,\\;\\Delta t=1$, где шаг явного Эйлера энергию увеличивает (`cn_cayley_beats_euler_instability`), и безусловно замыкает оценку Маркова $\\Delta t\\cdot\\mathrm{count\\_large}\\le E(a^0)/(2\\nu M)$ (`cn_cayley_integrated_enstrophy_and_markov`). 0",
   "theorem": "cn_cayley_beats_euler_instability",
   "file": "src/navier_stokes/GeometricGalerkinCayleyNS.v",
   "file_line": 1451,
@@ -89519,8 +89519,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "0 аксиом",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны.",
+  "checked": "2026-12-24",
+  "note": "Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [24.12.2026, ответ автора «Все А» на вопросы 626–639, исключение 57 из заморозки: текст места приведён к доказанному (вопросы 627, 629–632); цитата перенесена на новый текст.]",
   "lines": [
    172
   ],
@@ -89530,7 +89530,7 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/05 Навье–Стокс и синтез.md",
   "line": 172,
-  "claim": "(`L_adv_consistency`), удовлетворяет точному равенству энергии Лере–Хопфа $E(a^{n+1})+2\\nu\\,\\Delta t\\,\\Omega(\\bar{a}^n)=E(a^n)$ при всех $\\Delta t\\ge 0$ и всех $K$ (`cn_cayley_energy_equality`, `cn_cayley_unconditional_apriori`), строго гасит энергию на том же жёстком тесте $\\nu=1/100,\\;\\Delta t=1$, где явный Эйлер её взрывает",
+  "claim": "(`L_adv_consistency`), удовлетворяет точному равенству энергии Лере–Хопфа $E(a^{n+1})+2\\nu\\,\\Delta t\\,\\Omega(\\bar{a}^n)=E(a^n)$ при всех $\\Delta t\\ge 0$ и всех $K$ (`cn_cayley_energy_equality`, `cn_cayley_unconditional_apriori`), строго гасит энергию на том же жёстком тесте $\\nu=1/100,\\;\\Delta t=1$, где шаг явного Эйлера энергию увеличивает",
   "theorem": "cn_cayley_energy_equality",
   "file": "src/navier_stokes/GeometricGalerkinCayleyNS.v",
   "file_line": 1405,
@@ -89540,8 +89540,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "0 аксиом",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны.",
+  "checked": "2026-12-24",
+  "note": "Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [24.12.2026, ответ автора «Все А» на вопросы 626–639, исключение 57 из заморозки: текст места приведён к доказанному (вопросы 627, 629–632); цитата перенесена на новый текст.]",
   "lines": [
    172
   ],
@@ -89551,7 +89551,7 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/05 Навье–Стокс и синтез.md",
   "line": 172,
-  "claim": "где явный Эйлер её взрывает (`cn_cayley_beats_euler_instability`), и безусловно замыкает оценку Маркова–Фату $\\Delta t\\cdot\\mathrm{count\\_large}\\le E(a^0)/(2\\nu M)$ (`cn_cayley_integrated_enstrophy_and_markov`). 0 аксиом.",
+  "claim": "где шаг явного Эйлера энергию увеличивает (`cn_cayley_beats_euler_instability`), и безусловно замыкает оценку Маркова $\\Delta t\\cdot\\mathrm{count\\_large}\\le E(a^0)/(2\\nu M)$ (`cn_cayley_integrated_enstrophy_and_markov`). 0 аксиом.",
   "theorem": "cn_cayley_integrated_enstrophy_and_markov",
   "file": "src/navier_stokes/GeometricGalerkinCayleyNS.v",
   "file_line": 1477,
@@ -89561,8 +89561,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "0 аксиом",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны.",
+  "checked": "2026-12-24",
+  "note": "Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [24.12.2026, ответ автора «Все А» на вопросы 626–639, исключение 57 из заморозки: текст места приведён к доказанному (вопросы 627, 629–632); цитата перенесена на новый текст.]",
   "lines": [
    172
   ],
@@ -89572,7 +89572,7 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/05 Навье–Стокс и синтез.md",
   "line": 172,
-  "claim": "точному равенству энергии Лере–Хопфа $E(a^{n+1})+2\\nu\\,\\Delta t\\,\\Omega(\\bar{a}^n)=E(a^n)$ при всех $\\Delta t\\ge 0$ и всех $K$ (`cn_cayley_energy_equality`, `cn_cayley_unconditional_apriori`), строго гасит энергию на том же жёстком тесте $\\nu=1/100,\\;\\Delta t=1$, где явный Эйлер её взрывает (`cn_cayley_beats_euler_instability`), и безусловно",
+  "claim": "точному равенству энергии Лере–Хопфа $E(a^{n+1})+2\\nu\\,\\Delta t\\,\\Omega(\\bar{a}^n)=E(a^n)$ при всех $\\Delta t\\ge 0$ и всех $K$ (`cn_cayley_energy_equality`, `cn_cayley_unconditional_apriori`), строго гасит энергию на том же жёстком тесте $\\nu=1/100,\\;\\Delta t=1$, где шаг явного Эйлера энергию увеличивает (`cn_cayley_beats_euler_instability`), и безусловно",
   "theorem": "cn_cayley_unconditional_apriori",
   "file": "src/navier_stokes/GeometricGalerkinCayleyNS.v",
   "file_line": 1419,
@@ -89582,8 +89582,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "0 аксиом",
   "verdict": "ok",
-  "checked": "2026-11-23",
-  "note": "Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны.",
+  "checked": "2026-12-24",
+  "note": "Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [24.12.2026, ответ автора «Все А» на вопросы 626–639, исключение 57 из заморозки: текст места приведён к доказанному (вопросы 627, 629–632); цитата перенесена на новый текст.]",
   "lines": [
    172
   ],
@@ -89736,7 +89736,7 @@
   "lines": [
    172
   ],
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-09",
@@ -89886,7 +89886,7 @@
   "lines": [
    172
   ],
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-09",
@@ -130133,8 +130133,8 @@
   "lines": [
    108,
    189,
-   396,
-   409
+   390,
+   403
   ],
   "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
@@ -130157,8 +130157,8 @@
   "lines": [
    108,
    189,
-   396,
-   409
+   390,
+   403
   ],
   "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
@@ -130356,8 +130356,8 @@
    146,
    190,
    231,
-   396,
-   410
+   390,
+   404
   ],
   "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
@@ -130440,7 +130440,7 @@
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
   "line": 183,
-  "claim": "*элементы — шкала силы вывода и классификации аксиом; роли — мета-уровневый анализ, честная оценка; правила — классифицировать каждый результат по силе*",
+  "claim": "*элементы — шкала силы вывода, шкала IF-условий и запись о выводе; роли — мета-уровневый анализ, честная оценка; правила — классифицировать каждый результат по силе*.[^3]",
   "theorem": null,
   "file": "src/process/ProcessDerivationScale.v",
   "file_line": null,
@@ -130449,9 +130449,9 @@
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "",
-  "verdict": "open",
+  "verdict": "ok",
   "checked": "2026-12-24",
-  "note": "исправлено 12.11 (шаг 13, слово автора): пересказ приведён к шапке ProcessAxiomAudit.v — «Elements: DerivationStrength, axiom classifications; Roles: meta-level analysis, honest assessment; Rules: classify each result by derivation strength»; у ProcessDerivedVsConsistent.v шапка своя (IFStrength, DerivationRecord; Forced/Natural/Chosen) [24.12.2026, ответ автора на вопрос 620-А, исключение 48: сноска 3 ведёт в шапку `ProcessDerivationScale.v`. Шапка нового файла: «Elements: DerivationStrength (five grades), IFStrength (three kinds of condition), DerivationRecord; Roles: meta-level analysis, honest assessment; Rules: classify each result by derivation strength; the grades are linearly ordered by strength_rank». Роли и правило пересказаны верно; слов «классификации аксиом» в шапке нет — вопрос автору 626.]",
+  "note": "исправлено 12.11 (шаг 13, слово автора): пересказ приведён к шапке ProcessAxiomAudit.v — «Elements: DerivationStrength, axiom classifications; Roles: meta-level analysis, honest assessment; Rules: classify each result by derivation strength»; у ProcessDerivedVsConsistent.v шапка своя (IFStrength, DerivationRecord; Forced/Natural/Chosen) [24.12.2026, ответ автора на вопрос 620-А, исключение 48: сноска 3 ведёт в шапку `ProcessDerivationScale.v`. Шапка нового файла: «Elements: DerivationStrength (five grades), IFStrength (three kinds of condition), DerivationRecord; Roles: meta-level analysis, honest assessment; Rules: classify each result by derivation strength; the grades are linearly ordered by strength_rank». Роли и правило пересказаны верно; слов «классификации аксиом» в шапке нет — вопрос автору 626.] [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 626-А, исключение 55 из заморозки: пересказ шапки называет три её элемента — шкалу силы вывода, шкалу IF-условий и запись о выводе; слова «классификации аксиом» сняты. Пересказ сверен с шапкой файла.]",
   "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
@@ -131000,25 +131000,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 350,
-  "claim": "файл `ProcessOpenQuestions.v`, «что осталось»; но его пункты — физические, и сама его честная итоговая оценка дана для физического слоя",
-  "theorem": null,
-  "file": "src/process/ProcessOpenQuestions.v",
-  "file_line": null,
-  "file_num": 897,
-  "kind": null,
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "шапка файла: «What Remains After 10000 Qed … Honest catalogue of what is NOT derived»; теоремы not_derived_* и future_* — о физике; в шапке «~50 Qed», действительных 36 (глава числа не называет)",
-  "file_sha": "98b315f55b7c6c3f43fdf2dbe39d3669bfbce91c"
- },
- {
-  "batch": "audit-part-04",
-  "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 359,
+  "line": 355,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундаментальность `bin_to_real_is_Cauchy_0ax`, установлена точная причина отсутствия экстенсионального обратного сечения в",
   "theorem": "bin_to_real",
   "file": "src/process/ProcessBinReal.v",
@@ -131032,14 +131014,14 @@
   "checked": "2026-11-12",
   "note": "ProcessBinReal.v: bin_to_real, bin_to_real_in_interval, bin_ones_equiv_one — без допущений, bin_to_real_is_Cauchy — на classic; обратного отображения в src нет (в журнале формализации это задача F-23) [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   359
+   355
   ],
   "file_sha": "51dbb6aa13ba12696c0cbbb92281220b0cfed6b6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 359,
+  "line": 355,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": "bin_to_real_is_Cauchy_0ax",
   "file": "src/process/ProcessSignedBinary.v",
@@ -131053,7 +131035,7 @@
   "checked": "2026-12-16",
   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
-   359
+   355
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131061,7 +131043,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 359,
+  "line": 355,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": "has_dyadic_modulus",
   "file": "src/process/ProcessSignedBinary.v",
@@ -131075,7 +131057,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   359
+   355
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131083,7 +131065,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 359,
+  "line": 355,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": "no_bp_eq_extensional_section",
   "file": "src/process/ProcessSignedBinary.v",
@@ -131097,7 +131079,7 @@
   "checked": "2026-12-16",
   "note": "Формулировка сверена с файлом 16.12.2026. Обратного отображения, согласованного с эквивалентностью, нет — как на странице.",
   "lines": [
-   359
+   355
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131105,7 +131087,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 359,
+  "line": 355,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": null,
   "file": "src/process/ProcessSignedBinary.v",
@@ -131119,9 +131101,9 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   359,
-   359,
-   402
+   355,
+   355,
+   396
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131129,7 +131111,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 359,
+  "line": 355,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": null,
   "file": "src/process/ProcessBinReal.v",
@@ -131143,7 +131125,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   359
+   355
   ],
   "auto": true,
   "file_sha": "51dbb6aa13ba12696c0cbbb92281220b0cfed6b6"
@@ -131151,7 +131133,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 359,
+  "line": 355,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": "real_to_sdigit_roundtrip",
   "file": "src/process/ProcessSignedBinary.v",
@@ -131165,7 +131147,7 @@
   "checked": "2026-12-16",
   "note": "Формулировка сверена с файлом 16.12.2026. С предъявленным двоичным модулем сближения; на странице посылка названа.",
   "lines": [
-   359
+   355
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131173,7 +131155,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 359,
+  "line": 355,
   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
   "theorem": "unit_interval_signed_binary_bridge",
   "file": "src/process/ProcessSignedBinary.v",
@@ -131187,7 +131169,7 @@
   "checked": "2026-12-16",
   "note": "Формулировка сверена с файлом 16.12.2026. Обе стороны моста на [0,1]; модуль сближения — посылка обратной стороны, названа.",
   "lines": [
-   359
+   355
   ],
   "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
@@ -131195,7 +131177,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "(`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент (`sequential_order_prohibits_completed_infinity`) и конечность всякого завершённого уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога —",
   "theorem": "completed_level_is_finite",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131209,14 +131191,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:223: Theorem completed_level_is_finite : forall (C : SequentialActSystem) (lvl k : nat) (sample : list (SAct C)), level_completed_by C lvl k -> NoDup sample -> (forall a, In a sample -> (slevel C a <= lvl)%nat /\\ exists j : nat, history C j = Some a) -> (length sam [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   361
+   357
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога — `finite_levels_imply_P4`. Прежняя посылка — места ряда суть натуральные числа (до всякого момента от начала конечное число шагов) — выведена в `foundation/PlacesFromDistinction.v`: у ряда,",
   "theorem": "finite_levels_imply_P4",
   "file": "src/foundation/CausalHistoryP4.v",
@@ -131230,14 +131212,14 @@
   "checked": "2026-11-12",
   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CausalHistoryP4.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   361
+   357
   ],
   "file_sha": "4beea71af4db6fee29d9a5ee6a1aea100647d0db"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": "finitely_many_acts_by_every_place",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -131251,14 +131233,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:221: Theorem finitely_many_acts_by_every_place : forall (R : DistinctionRow) (A : Type) (h : Place R -> option A) (p : Place R), exists l : list A, forall a : A, performed_by_place R A h p a <-> In a l.",
   "lines": [
-   361
+   357
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": null,
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131272,8 +131254,8 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   361,
-   402
+   357,
+   396
   ],
   "auto": true,
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
@@ -131281,7 +131263,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": null,
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -131295,9 +131277,9 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   361,
-   361,
-   402
+   357,
+   357,
+   396
   ],
   "auto": true,
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
@@ -131305,7 +131287,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": null,
   "file": "src/foundation/CausalHistoryP4.v",
@@ -131319,8 +131301,8 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   361,
-   402
+   357,
+   396
   ],
   "auto": true,
   "file_sha": "4beea71af4db6fee29d9a5ee6a1aea100647d0db"
@@ -131328,7 +131310,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "и конечность всякого завершённого уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в каждый момент (`open_level_is_potential_infinity`). Поуровневая запись того же итога — `finite_levels_imply_P4`. Прежняя посылка — места ряда суть натуральные числа (до всякого момента от начала конечное",
   "theorem": "open_level_is_potential_infinity",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131342,14 +131324,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:301: Theorem open_level_is_potential_infinity : P4_stage_bounded (sid_actual_at open_level_clock) /\\ (forall n : nat, exists stage : nat, sid_actual_at open_level_clock stage n) /\\ (forall stage : nat, exists n : nat, ~ sid_actual_at open_level_clock stage n). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   361
+   357
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": "P4_stage_bounded",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -131363,7 +131345,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   361
+   357
   ],
   "auto": true,
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
@@ -131371,7 +131353,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": "places_are_numbers",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -131385,15 +131367,15 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:172: Theorem places_are_numbers : forall (R : DistinctionRow) (p : Place R), exists! n : nat, place_of R n = p.",
   "lines": [
-   361,
-   402
+   357,
+   396
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "когда акты различения стоят в ряд — на одном месте не больше одного акта, уровень завершается раньше, чем начинается следующий, — конечность числа актов к каждому моменту есть теорема (`sequential_order_finite_at_moment`); из неё следуют `P4_stage_bounded` (`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент",
   "theorem": "sequential_order_finite_at_moment",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131407,14 +131389,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:118: Theorem sequential_order_finite_at_moment : forall (C : SequentialActSystem) (t : nat) (sample : list (SAct C)), NoDup sample -> (forall a, In a sample -> performed_by C t a) -> (length sample <= S t)%nat. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   361
+   357
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "уровень завершается раньше, чем начинается следующий, — конечность числа актов к каждому моменту есть теорема (`sequential_order_finite_at_moment`); из неё следуют `P4_stage_bounded` (`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент (`sequential_order_prohibits_completed_infinity`) и конечность всякого завершённого уровня",
   "theorem": "sequential_order_implies_P4",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131428,14 +131410,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:161: Theorem sequential_order_implies_P4 : forall C : SequentialActSystem, P4_stage_bounded (sid_actual_at C). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   361
+   357
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "к каждому моменту есть теорема (`sequential_order_finite_at_moment`); из неё следуют `P4_stage_bounded` (`sequential_order_implies_P4`), запрет завершённой бесконечности в любой момент (`sequential_order_prohibits_completed_infinity`) и конечность всякого завершённого уровня (`completed_level_is_finite`); незавершённый уровень растёт без границы, оставаясь конечным в",
   "theorem": "sequential_order_prohibits_completed_infinity",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -131449,14 +131431,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:172: Theorem sequential_order_prohibits_completed_infinity : forall (C : SequentialActSystem) (S : nat -> Prop) (stage0 : nat), CompletedInfSet S -> bridge_at_stage S (sid_actual_at C) stage0 -> False. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   361
+   357
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 361,
+  "line": 357,
   "claim": "*Деривация $L1\\wedge L5\\Rightarrow P4$* ($F$-18 — проведена машинно, 0 аксиом: `foundation/SequentialOrderP4.v`, `foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`). Содержательный вывод § 4.1.3 получил машинную запись: когда акты различения ",
   "theorem": "ungenerated_row_has_infinite_past",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -131470,14 +131452,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:440: Theorem ungenerated_row_has_infinite_past : exists (P : Type) (first : P) (nx : P -> P), (forall p q : P, nx p = nx q -> p = q) /\\ (forall p : P, nx p <> first) /\\ exists p : P, ~ exists l : list P, forall q : P, chain_le nx q p -> In q l.",
   "lines": [
-   361
+   357
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 385,
+  "line": 379,
   "claim": "с явно размеченной аксиомной ценой — прежде всего $L3$ и локально $L4$ — вместо неявного сет-теоретического фона",
   "theorem": null,
   "file": null,
@@ -131494,7 +131476,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 395,
+  "line": 389,
   "claim": "Две шкалы — `DerivationStrength` и `IFStrength` — записаны в коде как типы; здесь они взяты как инструмент",
   "theorem": null,
   "file": "src/process/ProcessDerivationScale.v",
@@ -131512,7 +131494,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 399,
+  "line": 393,
   "claim": "Ядро тома стоит на нуле аксиом — включая несчётность процессов отрезка; дихотомия Части IV — на $L3+L4$",
   "theorem": "unit_interval_uncountable_trisect_v2",
   "file": "src/ShrinkingIntervals_ERR.v",
@@ -131531,7 +131513,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 400,
+  "line": 394,
   "claim": "внешней аксиомы выбора нет, но есть choice-подобный закон свидетельствования $L4$",
   "theorem": "L4_witness",
   "file": "src/ToS_Axioms.v",
@@ -131553,7 +131535,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 409,
+  "line": 403,
   "claim": "[^1]: Тип `DerivationStrength`, порядок градаций `strength_rank` и лемма `fully_derived_is_strongest` — в файле `ProcessDerivationScale.v` (каталог `src/process/`), 0 аксиом.",
   "theorem": null,
   "file": "src/process/ProcessDerivationScale.v",
@@ -131571,7 +131553,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 409,
+  "line": 403,
   "claim": "[^1]: Тип `DerivationStrength`, порядок градаций `strength_rank` и лемма `fully_derived_is_strongest` — в файле `ProcessDerivationScale.v` (каталог `src/process/`), 0 аксиом.",
   "theorem": "strength_rank",
   "file": "src/process/ProcessDerivationScale.v",
@@ -131585,14 +131567,14 @@
   "checked": "2026-12-24",
   "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 620-А; исключение 48 из заморозки): объявление нового файла `src/process/ProcessDerivationScale.v`; формулировка взята из файла, допущения — из прогона `Print Assumptions`.",
   "lines": [
-   409
+   403
   ],
   "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 409,
+  "line": 403,
   "claim": "[^1]: Тип `DerivationStrength`, порядок градаций `strength_rank` и лемма `fully_derived_is_strongest` — в файле `ProcessDerivationScale.v` (каталог `src/process/`), 0 аксиом.",
   "theorem": "fully_derived_is_strongest",
   "file": "src/process/ProcessDerivationScale.v",
@@ -131606,14 +131588,14 @@
   "checked": "2026-12-24",
   "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 620-А; исключение 48 из заморозки): объявление нового файла `src/process/ProcessDerivationScale.v`; формулировка взята из файла, допущения — из прогона `Print Assumptions`.",
   "lines": [
-   409
+   403
   ],
   "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 410,
+  "line": 404,
   "claim": "[^2]: `ProcessDerivationScale.v`; тип `IFStrength`, запись `DerivationRecord`, проверка равенства `if_strength_eqb` с леммой `if_strength_eqb_correct`.",
   "theorem": "DerivationRecord",
   "file": "src/process/ProcessDerivationScale.v",
@@ -131627,7 +131609,7 @@
   "checked": "2026-12-24",
   "note": "упоминание имени (Record); проверено существование [24.12.2026, ответ автора на вопрос 620-А, исключение 48 из заморозки: объявление перенесено в `src/process/ProcessDerivationScale.v`; все объявления файла — Closed under the global context]",
   "lines": [
-   410
+   404
   ],
   "auto": true,
   "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
@@ -131635,7 +131617,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 410,
+  "line": 404,
   "claim": "[^2]: `ProcessDerivationScale.v`; тип `IFStrength`, запись `DerivationRecord`, проверка равенства `if_strength_eqb` с леммой `if_strength_eqb_correct`.",
   "theorem": "if_strength_eqb",
   "file": "src/process/ProcessDerivationScale.v",
@@ -131649,14 +131631,14 @@
   "checked": "2026-12-24",
   "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 620-А; исключение 48 из заморозки): объявление нового файла `src/process/ProcessDerivationScale.v`; формулировка взята из файла, допущения — из прогона `Print Assumptions`.",
   "lines": [
-   410
+   404
   ],
   "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/06 P4 как фильтр.md",
-  "line": 410,
+  "line": 404,
   "claim": "[^2]: `ProcessDerivationScale.v`; тип `IFStrength`, запись `DerivationRecord`, проверка равенства `if_strength_eqb` с леммой `if_strength_eqb_correct`.",
   "theorem": "if_strength_eqb_correct",
   "file": "src/process/ProcessDerivationScale.v",
@@ -131670,7 +131652,7 @@
   "checked": "2026-12-24",
   "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 620-А; исключение 48 из заморозки): объявление нового файла `src/process/ProcessDerivationScale.v`; формулировка взята из файла, допущения — из прогона `Print Assumptions`.",
   "lines": [
-   410
+   404
   ],
   "file_sha": "1dd5357a48231545e4fe8838658a64340da9a1ed"
  },
@@ -144156,7 +144138,7 @@
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
   "line": 1312,
-  "claim": "Фундаментальных логических аксиом у ToS две, $L3$ и $L4$; ни аксиомы бесконечности, ни сет-теоретической аксиомы выбора среди них нет, что зафиксировано документированным мета-аудитом.",
+  "claim": "Фундаментальных логических аксиом у ToS две, $L3$ и $L4$; ни аксиомы бесконечности, ни сет-теоретической аксиомы выбора среди них нет, что проверено сплошным прогоном `Print Assumptions`.",
   "theorem": null,
   "file": "src/ToS_Axioms.v",
   "file_line": null,
@@ -144166,8 +144148,8 @@
   "assumptions": "not-checked",
   "page_price": "две аксиомы: L3 и L4",
   "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "после правок 2026-11-12 функциональной экстенсиональности в допущениях нет (прогон: 0); аксиом бесконечности и выбора в формализации нет; «мета-аудит» (ProcessAxiomAudit.v) записывает это комментарием, а проверяет сплошной прогон Print Assumptions",
+  "checked": "2026-12-24",
+  "note": "после правок 2026-11-12 функциональной экстенсиональности в допущениях нет (прогон: 0); аксиом бесконечности и выбора в формализации нет; «мета-аудит» (ProcessAxiomAudit.v) записывает это комментарием, а проверяет сплошной прогон Print Assumptions [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 636-А, исключение 56 из заморозки: итог главы называет сплошной прогон `Print Assumptions`; цитата перенесена на новый текст.]",
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
  {
@@ -222492,7 +222474,7 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
   "line": 121,
-  "claim": "аписи посылок `NSCoupling` в `src/navier_stokes/GalerkinSystem.v`, 31 `Qed`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`, 37 `Qed`): регулярность *conditional* на этой оценке. Это не акси",
+  "claim": "Оценка связи (`B_raw_antisym_bounded` записи `NSCoupling`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`) держит другое — оценку суммы модулей слагаемых нелинейного члена (`forcing_bound`); в доказательства теорем о регулярности она не входит.",
   "theorem": "B_coeff_bounded",
   "file": "src/navier_stokes/TriadicInteraction.v",
   "file_line": 126,
@@ -222502,8 +222484,8 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "Формулировка сверена с файлом (TriadicInteraction.v:126): Lemma B_coeff_bounded : forall k l m, Qabs (B_coeff k l m) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом.",
+  "checked": "2026-12-24",
+  "note": "Формулировка сверена с файлом (TriadicInteraction.v:126): Lemma B_coeff_bounded : forall k l m, Qabs (B_coeff k l m) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 628-А, исключение 58: сноска 2 заменена. По коду лемма используется в доказательствах только внутри `TriadicInteraction.v` (`coupling_for_sum_triad`, `forcing_bound`); сноска теперь говорит, что в доказательства теорем о регулярности она не входит.]",
   "lines": [
    121
   ],
@@ -222513,7 +222495,7 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
   "line": 121,
-  "claim": "[^2]: Оценка связи нелинейного члена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling` в `src/navier_stokes/GalerkinSystem.v`, 31 `Qed`, она же лемма `B_coeff_bounded` ",
+  "claim": "Оценка связи (`B_raw_antisym_bounded` записи `NSCoupling`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`) держит другое — оценку суммы модулей слагаемых нелинейного члена (`forcing_bound`); в доказательства теорем о регулярности она не входит.",
   "theorem": "B_raw_antisym_bounded",
   "file": "src/navier_stokes/GalerkinSystem.v",
   "file_line": null,
@@ -222523,18 +222505,18 @@
   "assumptions": "not-checked",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "Поле класса посылок NSCoupling (GalerkinSystem.v): посылка, а не теорема; страница так его и называет. Лемма B_coeff_bounded выводится из него. Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом.",
+  "checked": "2026-12-24",
+  "note": "Поле класса посылок NSCoupling (GalerkinSystem.v): посылка, а не теорема; страница так его и называет. Лемма B_coeff_bounded выводится из него. Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 628-А, исключение 58: сноска 2 заменена; поле названо как поле записи `NSCoupling`, файл `GalerkinSystem.v` сноска больше не называет (объявление записи — в нём).]",
   "lines": [
    121
   ],
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
   "line": 121,
-  "claim": "[^2]: Оценка связи нелинейного члена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling` в `src/navier_stokes/GalerkinSystem.v`, 31 `Qed`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`, 37 `Qed`): регулярность *co",
+  "claim": "Оценка связи (`B_raw_antisym_bounded` записи `NSCoupling`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`) держит другое — оценку суммы модулей слагаемых нелинейного члена (`forcing_bound`); в доказательства теорем о регулярности она не входит.",
   "theorem": "NSCoupling",
   "file": "src/navier_stokes/GalerkinSystem.v",
   "file_line": 216,
@@ -222544,19 +222526,19 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "упоминание имени (Class); проверено существование",
+  "checked": "2026-12-24",
+  "note": "упоминание имени (Class); проверено существование [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 628-А, исключение 58: сноска 2 заменена; имя стоит в новом тексте.]",
   "lines": [
    121
   ],
   "auto": true,
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
+  "file_sha": "4924154c74bae8e02daa875213c99d7eae7095ab"
  },
  {
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
   "line": 121,
-  "claim": "[^2]: Оценка связи нелинейного члена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling` в `src/navier_stokes/GalerkinSys",
+  "claim": "[^2]: Посылка теоремы `region_invariant_iter` (`src/navier_stokes/GalerkinEnstrophyRegion.v`): нелинейный член в области не превосходит граничного затухания;",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -222566,36 +222548,14 @@
   "assumptions": "not-checked",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "Место П21. закрыто 16.12.2026 (слово автора 362-а…366-а): слова «ровно в одном месте тома» сняты. Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  "checked": "2026-12-24",
+  "note": "Место П21. закрыто 16.12.2026 (слово автора 362-а…366-а): слова «ровно в одном месте тома» сняты. Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 628-А, исключение 58: сноска 2 заменена — названы посылки теорем `region_invariant_iter` и `regularity_3d_small_data`; об оценке связи сказано, что она держит оценку суммы модулей слагаемых и в доказательства теорем о регулярности не входит. Текст главы («на ограничении триадного взаимодействия») не менялся.]"
  },
  {
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
   "line": 121,
-  "claim": "[^2]: Оценка связи нелинейного члена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling` в `src/navier_stokes/GalerkinSystem.v`, 31 `Qed`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`, 37 `Qed`): регулярность *co",
-  "theorem": null,
-  "file": "src/navier_stokes/GalerkinSystem.v",
-  "file_line": null,
-  "file_num": 627,
-  "kind": "файл",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "упоминание файла; проверено существование",
-  "lines": [
-   121
-  ],
-  "auto": true,
-  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
- },
- {
-  "batch": "audit-part-20",
-  "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
-  "line": 121,
-  "claim": "[^2]: Оценка связи нелинейного члена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling` в `src/navier_stokes/GalerkinSystem.v`, 31 `Qed`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`, 37 `Qed`): регулярность *co",
+  "claim": "Оценка связи (`B_raw_antisym_bounded` записи `NSCoupling`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`) держит другое — оценку суммы модулей слагаемых нелинейного члена (`forcing_bound`); в доказательства теорем о регулярности она не входит.",
   "theorem": null,
   "file": "src/navier_stokes/TriadicInteraction.v",
   "file_line": null,
@@ -222605,8 +222565,8 @@
   "assumptions": "not-checked",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "упоминание файла; проверено существование",
+  "checked": "2026-12-24",
+  "note": "упоминание файла; проверено существование [24.12.2026, ответ автора «Все А» на вопросы 626–639, вопрос 628-А, исключение 58: сноска 2 заменена; файл стоит в новом тексте.]",
   "lines": [
    121
   ],
@@ -222617,7 +222577,133 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
   "line": 121,
-  "claim": "[^2]: Оценка связи нелинейного члена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling` в `src/navier_stokes/GalerkinSystem.v`, 31 `Qed`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`, 37 `Qed`): регулярность *co",
+  "claim": "[^2]: Посылка теоремы `region_invariant_iter` (`src/navier_stokes/GalerkinEnstrophyRegion.v`): нелинейный член в области не превосходит граничного затухания;",
+  "theorem": "region_invariant_iter",
+  "file": "src/navier_stokes/GalerkinEnstrophyRegion.v",
+  "file_line": 517,
+  "file_num": 2141,
+  "kind": "Theorem",
+  "statement": "Theorem region_invariant_iter : forall (nsc : NSCoupling) nu dt K (Nl : modal_state -> nat -> Q) (a0 : modal_state), 0 < nu -> 0 <= dt -> dt * nu * inject_Z (Z.of_nat (K * K)) <= 1 -> (forall b, in_region nu K b -> forall k, (1 <= k)%nat -> (k <= K)%nat -> Qabs (Nl b k) <= boundary_damping nu k) -> in_region nu K a0 -> forall n, in_region nu K (giter nu dt Nl a0 n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 628-А; исключение 58 из заморозки): имя стоит в новой сноске 2. Формулировка и допущения — из записи того же объявления в главе IX.5 (сверены с файлом и прогоном `Print Assumptions`). Посылка теоремы: в области модуль нелинейного члена каждой моды не превосходит `boundary_damping nu k`; ещё одна посылка — условие на шаг `dt * nu * K^2 <= 1`.",
+  "lines": [
+   121
+  ],
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
+  "line": 121,
+  "claim": "прежняя оценка по времени `regularity_3d_small_data` (`src/navier_stokes/EnergyEstimate.v`) берёт посылкой `conditionally_regular`.",
+  "theorem": "regularity_3d_small_data",
+  "file": "src/navier_stokes/EnergyEstimate.v",
+  "file_line": 255,
+  "file_num": 619,
+  "kind": "Theorem",
+  "statement": "Theorem regularity_3d_small_data : forall K u nu C_stretch, conditionally_regular K u nu C_stretch -> enstrophy_at K u 0 < critical_enstrophy nu C_stretch -> forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 628-А; исключение 58 из заморозки): имя стоит в новой сноске 2. Формулировка и допущения — из записи того же объявления в главе IX.5 (сверены с файлом и прогоном `Print Assumptions`). Посылка теоремы — `conditionally_regular`.",
+  "lines": [
+   121
+  ],
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
+  "line": 121,
+  "claim": "прежняя оценка по времени `regularity_3d_small_data` (`src/navier_stokes/EnergyEstimate.v`) берёт посылкой `conditionally_regular`.",
+  "theorem": "conditionally_regular",
+  "file": "src/navier_stokes/EnergyEstimate.v",
+  "file_line": 248,
+  "file_num": 619,
+  "kind": "Definition",
+  "statement": "Definition conditionally_regular (K : nat) (u : time_series) (nu C_stretch : Q) : Prop := forall n, enstrophy_at K u n < critical_enstrophy nu C_stretch -> enstrophy_at K u (S n) <= enstrophy_at K u n.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 628-А; исключение 58 из заморозки): имя стоит в новой сноске 2. Формулировка и допущения — из записи того же объявления в главе IX.5 (сверены с файлом и прогоном `Print Assumptions`). ",
+  "lines": [
+   121
+  ],
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
+  "line": 121,
+  "claim": "Оценка связи (`B_raw_antisym_bounded` записи `NSCoupling`, она же лемма `B_coeff_bounded` в `src/navier_stokes/TriadicInteraction.v`) держит другое — оценку суммы модулей слагаемых нелинейного члена (`forcing_bound`); в доказательства теорем о регулярности она не входит.",
+  "theorem": "forcing_bound",
+  "file": "src/navier_stokes/TriadicInteraction.v",
+  "file_line": 307,
+  "file_num": 643,
+  "kind": "Theorem",
+  "statement": "Theorem forcing_bound : forall k K (a : modal_state) E0, (1 <= k)%nat -> (k <= K)%nat -> modal_energy K a <= E0 -> 0 <= mode_forcing k K a /\\ mode_forcing k K a <= C_B * inject_Z (Z.of_nat (Nat.max k K)) * inject_Z (Z.of_nat K) * (2 * E0).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 628-А; исключение 58 из заморозки): имя стоит в новой сноске 2. Формулировка и допущения — из записи того же объявления в главе IX.5 (сверены с файлом и прогоном `Print Assumptions`). В её доказательство входит лемма `B_coeff_bounded` (через `coupling_for_sum_triad`).",
+  "lines": [
+   121
+  ],
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
+  "line": 121,
+  "claim": "[^2]: Посылка теоремы `region_invariant_iter` (`src/navier_stokes/GalerkinEnstrophyRegion.v`): нелинейный член в области не превосходит граничного затухания;",
+  "theorem": null,
+  "file": "src/navier_stokes/GalerkinEnstrophyRegion.v",
+  "file_line": null,
+  "file_num": 2141,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (вопрос 628-А; исключение 58): упоминание файла в новой сноске 2; проверено существование.",
+  "lines": [
+   121
+  ],
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
+  "line": 121,
+  "claim": "прежняя оценка по времени `regularity_3d_small_data` (`src/navier_stokes/EnergyEstimate.v`) берёт посылкой `conditionally_regular`.",
+  "theorem": null,
+  "file": "src/navier_stokes/EnergyEstimate.v",
+  "file_line": null,
+  "file_num": 619,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (вопрос 628-А; исключение 58): упоминание файла в новой сноске 2; проверено существование.",
+  "lines": [
+   121
+  ],
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
+  "line": 122,
+  "claim": "[^3]: `finitization_principle` (`src/stdlib/FinitizationPrinciple.v`, 2 `Qed`) и свод-конъюнкция результатов «Заключительного синтеза»",
   "theorem": "Qed",
   "file": null,
   "file_line": null,
@@ -222627,11 +222713,9 @@
   "assumptions": "not-checked",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
+  "checked": "2026-12-24",
   "note": "ключевое слово Rocq, не имя",
   "lines": [
-   121,
-   121,
    122,
    122,
    123,
