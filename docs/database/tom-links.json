@@ -198325,9 +198325,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 121,
-  "claim": "[^1]: `chapman_kolmogorov` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких ",
+  "claim": "[^1]: `chapman_kolmogorov` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких ",
   "theorem": "chapman_kolmogorov",
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": 89,
   "file_num": 2220,
   "kind": "Theorem",
@@ -198340,7 +198340,7 @@
   "lines": [
    121
   ],
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
@@ -198361,15 +198361,15 @@
   "lines": [
    121
   ],
-  "file_sha": "a9a89bd40968fcbbc670442d1fe718bdb6c3cade"
+  "file_sha": "4751767be3fbde3f2a9a7ba95630f26aafc43126"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 121,
-  "claim": "[^1]: `chapman_kolmogorov` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких $m$, $n$; на конкретных матрицах $2\\times 2$ то же посчитано в `chapman_kolmogorov_synthesis` (`src/stdlib/ChapmanKolmogorov",
+  "claim": "[^1]: `chapman_kolmogorov` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких $m$, $n$; на конкретных матрицах $2\\times 2$ то же посчитано в `chapman_kolmogorov_synthesis` (`src/stdlib/ChapmanKolmogorov",
   "theorem": null,
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": null,
   "file_num": 2220,
   "kind": "файл",
@@ -198386,13 +198386,13 @@
    126
   ],
   "auto": true,
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 121,
-  "claim": "[^1]: `chapman_kolmogorov` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких $m$, $n$; на конкретных матрицах $2\\times 2$ то же посчитано в `chapman_kolmogorov_synthesis` (`src/stdlib/ChapmanKolmogorov",
+  "claim": "[^1]: `chapman_kolmogorov` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких $m$, $n$; на конкретных матрицах $2\\times 2$ то же посчитано в `chapman_kolmogorov_synthesis` (`src/stdlib/ChapmanKolmogorov",
   "theorem": null,
   "file": "src/stdlib/ChapmanKolmogorov.v",
   "file_line": null,
@@ -198409,13 +198409,13 @@
    122
   ],
   "auto": true,
-  "file_sha": "a9a89bd40968fcbbc670442d1fe718bdb6c3cade"
+  "file_sha": "4751767be3fbde3f2a9a7ba95630f26aafc43126"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 121,
-  "claim": "[^1]: `chapman_kolmogorov` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких $m$, $n$; на конкретных матрицах $2\\times 2$ то же посчитано в `chapman_kolmogorov_synthesis` (`src/stdlib/ChapmanKolmogorov",
+  "claim": "[^1]: `chapman_kolmogorov` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких $m$, $n$; на конкретных матрицах $2\\times 2$ то же посчитано в `chapman_kolmogorov_synthesis` (`src/stdlib/ChapmanKolmogorov",
   "theorem": "Qed",
   "file": null,
   "file_line": null,
@@ -198466,7 +198466,7 @@
   "lines": [
    122
   ],
-  "file_sha": "a9a89bd40968fcbbc670442d1fe718bdb6c3cade"
+  "file_sha": "4751767be3fbde3f2a9a7ba95630f26aafc43126"
  },
  {
   "batch": "audit-part-17",
@@ -198487,7 +198487,7 @@
   "lines": [
    122
   ],
-  "file_sha": "a9a89bd40968fcbbc670442d1fe718bdb6c3cade"
+  "file_sha": "4751767be3fbde3f2a9a7ba95630f26aafc43126"
  },
  {
   "batch": "audit-part-17",
@@ -198508,7 +198508,7 @@
   "lines": [
    122
   ],
-  "file_sha": "a9a89bd40968fcbbc670442d1fe718bdb6c3cade"
+  "file_sha": "4751767be3fbde3f2a9a7ba95630f26aafc43126"
  },
  {
   "batch": "audit-part-17",
@@ -198529,15 +198529,15 @@
   "lines": [
    122
   ],
-  "file_sha": "a9a89bd40968fcbbc670442d1fe718bdb6c3cade"
+  "file_sha": "4751767be3fbde3f2a9a7ba95630f26aafc43126"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 123,
-  "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): для любого числа состояний исходное распределение мажорирует перемешанное, и всякое мажорирует равномерное. Примеры на двух состояниях — `s",
+  "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`): для любого числа состояний исходное распределение мажорирует перемешанное, и всякое мажорирует равномерное. Примеры на двух состояниях — `s",
   "theorem": null,
-  "file": "src/stdlib/foundations/DoublyStochastic.v",
+  "file": "src/stdlib/DoublyStochastic.v",
   "file_line": null,
   "file_num": 1238,
   "kind": "файл",
@@ -198557,9 +198557,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 123,
-  "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): для любого числа состояний исходное распределение мажорирует перемешанное, и всякое мажорирует равномерное. Примеры на двух состояниях — `s",
+  "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`): для любого числа состояний исходное распределение мажорирует перемешанное, и всякое мажорирует равномерное. Примеры на двух состояниях — `s",
   "theorem": null,
-  "file": "src/stdlib/foundations/MajorizationSchur.v",
+  "file": "src/stdlib/MajorizationSchur.v",
   "file_line": null,
   "file_num": 1239,
   "kind": "файл",
@@ -198573,15 +198573,15 @@
    123
   ],
   "auto": true,
-  "file_sha": "1f2913f7ddbffe46bfeaf0c4991f2532ed7d3342"
+  "file_sha": "11f520441b8a7bd92e6eb9fcf213935b5e2ef116"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 123,
-  "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): для любого числа сост",
+  "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`): для любого числа сост",
   "theorem": "start_majorizes_the_step",
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": 254,
   "file_num": 2220,
   "kind": "Theorem",
@@ -198594,15 +198594,15 @@
   "lines": [
    123
   ],
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 123,
-  "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): для любого числа состояний исходное распределение маж",
+  "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`): для любого числа состояний исходное распределение маж",
   "theorem": "uniform_is_majorized_by_all",
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": 267,
   "file_num": 2220,
   "kind": "Theorem",
@@ -198615,7 +198615,7 @@
   "lines": [
    123
   ],
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
@@ -198642,9 +198642,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 124,
-  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). На двух состояниях — ",
+  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). На двух состояниях — ",
   "theorem": "entropy_along_the_run",
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": 352,
   "file_num": 2220,
   "kind": "Theorem",
@@ -198657,15 +198657,15 @@
   "lines": [
    124
   ],
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 124,
-  "claim": "^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decre",
+  "claim": "^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decre",
   "theorem": "growth_from_the_uniform_iff",
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": 363,
   "file_num": 2220,
   "kind": "Theorem",
@@ -198678,7 +198678,7 @@
   "lines": [
    124
   ],
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
@@ -198686,7 +198686,7 @@
   "line": 124,
   "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_",
   "theorem": "mixing_lowers_convex_sums",
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": 198,
   "file_num": 2220,
   "kind": "Theorem",
@@ -198699,7 +198699,7 @@
   "lines": [
    124
   ],
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
@@ -198720,7 +198720,7 @@
   "lines": [
    124
   ],
-  "file_sha": "a0f440f61a66cddad6692d0f859e7c2d880bfa70"
+  "file_sha": "d7788b6b7840e237f18d4d699d2b02650b5e1b64"
  },
  {
   "batch": "audit-part-17",
@@ -198741,7 +198741,7 @@
   "lines": [
    124
   ],
-  "file_sha": "a0f440f61a66cddad6692d0f859e7c2d880bfa70"
+  "file_sha": "d7788b6b7840e237f18d4d699d2b02650b5e1b64"
  },
  {
   "batch": "audit-part-17",
@@ -198762,13 +198762,13 @@
   "lines": [
    124
   ],
-  "file_sha": "a0f440f61a66cddad6692d0f859e7c2d880bfa70"
+  "file_sha": "d7788b6b7840e237f18d4d699d2b02650b5e1b64"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 124,
-  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foun",
+  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foun",
   "theorem": null,
   "file": "src/foundation/DoublyStochasticForkBridge.v",
   "file_line": null,
@@ -198784,13 +198784,13 @@
    124
   ],
   "auto": true,
-  "file_sha": "394feeb87d775a75379051566aef83c8be1b80d4"
+  "file_sha": "0dfa03f03247d73566a805720bd115484914ec1c"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 124,
-  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foun",
+  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foun",
   "theorem": null,
   "file": "src/information/ChannelCapacity.v",
   "file_line": null,
@@ -198812,7 +198812,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 124,
-  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foun",
+  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foun",
   "theorem": null,
   "file": "src/stdlib/foundations/SecondLaw.v",
   "file_line": null,
@@ -198828,13 +198828,13 @@
    124
   ],
   "auto": true,
-  "file_sha": "a0f440f61a66cddad6692d0f859e7c2d880bfa70"
+  "file_sha": "d7788b6b7840e237f18d4d699d2b02650b5e1b64"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 124,
-  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foun",
+  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foun",
   "theorem": null,
   "file": "src/information/ShannonSecondLawAndProcessDistributions.v",
   "file_line": null,
@@ -198856,9 +198856,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 124,
-  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed",
+  "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/MixingGeneral.v`, 31 `Qed",
   "theorem": "pade_entropy_does_not_fall",
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": 332,
   "file_num": 2220,
   "kind": "Theorem",
@@ -198871,7 +198871,7 @@
   "lines": [
    124
   ],
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
@@ -198961,7 +198961,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 124,
-  "claim": "uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foundation/DoublyStochasticForkBridge.v`, 18 `Qed`), максимум $S_2$ в равновесии — `binary_entropy_ma",
+  "claim": "uniform_iff` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foundation/DoublyStochasticForkBridge.v`, 18 `Qed`), максимум $S_2$ в равновесии — `binary_entropy_ma",
   "theorem": "the_pade_entropy_does_not_decrease_under_mixing",
   "file": "src/foundation/DoublyStochasticForkBridge.v",
   "file_line": 251,
@@ -198976,7 +198976,7 @@
   "lines": [
    124
   ],
-  "file_sha": "394feeb87d775a75379051566aef83c8be1b80d4"
+  "file_sha": "0dfa03f03247d73566a805720bd115484914ec1c"
  },
  {
   "batch": "audit-part-17",
@@ -199063,7 +199063,7 @@
   "lines": [
    126
   ],
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -199084,13 +199084,13 @@
   "lines": [
    126
   ],
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 126,
-  "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). Для любого числа состояний $N$ при условии Дёблина `doeblin_minorized` (все $T_{ij}\\ge \\varepsilon_0>0$): рас",
+  "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). Для любого числа состояний $N$ при условии Дёблина `doeblin_minorized` (все $T_{ij}\\ge \\varepsilon_0>0$): рас",
   "theorem": "doeblin_minorized",
   "file": "src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v",
   "file_line": 619,
@@ -199106,7 +199106,7 @@
    126
   ],
   "auto": true,
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -199127,7 +199127,7 @@
   "lines": [
    126
   ],
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -199148,7 +199148,7 @@
   "lines": [
    126
   ],
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -199169,13 +199169,13 @@
   "lines": [
    126
   ],
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 126,
-  "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). Для любого числа состояний $N$ при условии Дёблина `doeblin_minorized` (все $T_{ij}\\ge \\varepsilon_0>0$): рас",
+  "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). Для любого числа состояний $N$ при условии Дёблина `doeblin_minorized` (все $T_{ij}\\ge \\varepsilon_0>0$): рас",
   "theorem": null,
   "file": "src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v",
   "file_line": null,
@@ -199191,15 +199191,15 @@
    126
   ],
   "auto": true,
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 126,
-  "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). Для любого числа состояний $N$ при условии Дёблина `d",
+  "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). Для любого числа состояний $N$ при условии Дёблина `d",
   "theorem": "two_state_approach",
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": 425,
   "file_num": 2220,
   "kind": "Theorem",
@@ -199212,15 +199212,15 @@
   "lines": [
    126
   ],
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 126,
-  "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). Для любого числа состояний $N$ ",
+  "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). Для любого числа состояний $N$ ",
   "theorem": "two_state_distance",
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": 411,
   "file_num": 2220,
   "kind": "Theorem",
@@ -199233,15 +199233,15 @@
   "lines": [
    126
   ],
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
   "line": 126,
-  "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). Для любог",
+  "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/MixingGeneral.v`, 31 `Qed`). Для любог",
   "theorem": "two_state_equilibrium",
-  "file": "src/stdlib/foundations/MixingGeneral.v",
+  "file": "src/stdlib/MixingGeneral.v",
   "file_line": 404,
   "file_num": 2220,
   "kind": "Theorem",
@@ -199254,7 +199254,7 @@
   "lines": [
    126
   ],
-  "file_sha": "b2c752b4267d144497657f7f098b333ec575f381"
+  "file_sha": "fcb525ab1d8ac3dfd067e7ba7d9157278c4dfa25"
  },
  {
   "batch": "audit-part-17",
@@ -200843,7 +200843,7 @@
   "lines": [
    149
   ],
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -200864,7 +200864,7 @@
   "lines": [
    149
   ],
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -200928,7 +200928,7 @@
   "lines": [
    149
   ],
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -201011,7 +201011,7 @@
    149
   ],
   "auto": true,
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -201033,7 +201033,7 @@
    149
   ],
   "auto": true,
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -201054,7 +201054,7 @@
   "lines": [
    149
   ],
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -201096,7 +201096,7 @@
   "lines": [
    149
   ],
-  "file_sha": "4e06680b07e7ddf6af51e99eb7f16a3027648833"
+  "file_sha": "6b6d151dc7b4b549ffa441dcd6c72d7724193603"
  },
  {
   "batch": "audit-part-17",
@@ -201986,7 +201986,7 @@
    145
   ],
   "auto": true,
-  "file_sha": "6ef8642cc308183c377a05304fa40e06cfeefa0b"
+  "file_sha": "d31256e11b61c269e8f68c3c8b550f0c1295baa6"
  },
  {
   "batch": "audit-part-17",

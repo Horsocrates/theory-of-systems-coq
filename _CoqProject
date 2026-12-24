@@ -1440,8 +1440,8 @@ src/stdlib/foundations/NailedSetsSynthesis.v
 src/stdlib/foundations/DistinctionPrior.v
 src/stdlib/foundations/CircleOpened.v
 src/stdlib/foundations/CircleOpenedSynthesis.v
-src/stdlib/foundations/DoublyStochastic.v
-src/stdlib/foundations/MajorizationSchur.v
+src/stdlib/DoublyStochastic.v
+src/stdlib/MajorizationSchur.v
 src/stdlib/foundations/SecondLaw.v
 src/stdlib/foundations/SecondLawGrandSynthesis.v
 src/foundation/BlockCayleyUnistochastic.v
@@ -2262,7 +2262,7 @@ src/stdlib/GraphReachability.v
 src/stdlib/graph/GraphLaplacianGeneral.v
 src/stdlib/FiniteProbabilityModel.v
 src/stdlib/IndependentTrials.v
-src/stdlib/foundations/MixingGeneral.v
+src/stdlib/MixingGeneral.v
 src/information/LogarithmProcess.v
 src/information/EntropyUniqueness.v
 src/information/EntropyInequalities.v

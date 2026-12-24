@@ -4,7 +4,7 @@
 (* Rules: concrete majorization, concrete entropy increase, max at 1/2 *)
 (* STATUS: 18 Qed, 0 Admitted, 0 axioms *)
 From Coq Require Import QArith Lia Lqa.
-From ToS Require Import stdlib.foundations.DoublyStochastic.
+From ToS Require Import stdlib.DoublyStochastic.
 
 Open Scope Q_scope.
 

@@ -626,6 +626,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1166 | `src/stdlib/CrystallographicRestriction.v` | 25 | 7 | 0 |
 | 1170 | `src/stdlib/CubicRoleLimit.v` | 7 | 2 | 0 |
 | 1173 | `src/stdlib/D1_DerivedFunctor.v` | 7 | 1 | 0 |
+| 1238 | `src/stdlib/DoublyStochastic.v` | 1 | 1 | 0 |
 | 1189 | `src/stdlib/DyadicBits.v` | 2 | 1 | 0 |
 | 1190 | `src/stdlib/DynamicalZeta.v` | 4 | 1 | 0 |
 | 1194 | `src/stdlib/EisensteinMUB.v` | 8 | 2 | 0 |
@@ -638,9 +639,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1227 | `src/stdlib/FinitizationNoCutoff.v` | 1 | 1 | 0 |
 | 1228 | `src/stdlib/FinitizationPrinciple.v` | 4 | 2 | 0 |
 | 1229 | `src/stdlib/FinitizationVerdict.v` | 3 | 1 | 0 |
-| 1238 | `src/stdlib/foundations/DoublyStochastic.v` | 1 | 1 | 0 |
-| 1239 | `src/stdlib/foundations/MajorizationSchur.v` | 1 | 1 | 0 |
-| 2220 | `src/stdlib/foundations/MixingGeneral.v` | 11 | 1 | 0 |
 | 1242 | `src/stdlib/foundations/SecondLaw.v` | 4 | 1 | 0 |
 | 1245 | `src/stdlib/Functor.v` | 11 | 2 | 0 |
 | 1252 | `src/stdlib/GaussianMUB.v` | 1 | 1 | 0 |
@@ -667,10 +665,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1386 | `src/stdlib/LatticeEquilateral.v` | 7 | 2 | 0 |
 | 1387 | `src/stdlib/LatticePolygons.v` | 4 | 1 | 0 |
 | 1395 | `src/stdlib/LyapunovProcess.v` | 1 | 1 | 0 |
+| 1239 | `src/stdlib/MajorizationSchur.v` | 1 | 1 | 0 |
 | 1401 | `src/stdlib/MeasureEntropy.v` | 1 | 1 | 0 |
 | 1404 | `src/stdlib/MetallicRatios.v` | 2 | 1 | 0 |
 | 1405 | `src/stdlib/MetricSpace.v` | 43 | 1 | 0 |
 | 2273 | `src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v` | 19 | 4 | 0 |
+| 2220 | `src/stdlib/MixingGeneral.v` | 11 | 1 | 0 |
 | 1415 | `src/stdlib/Monad.v` | 10 | 1 | 0 |
 | 1421 | `src/stdlib/NivenGeneral.v` | 4 | 2 | 0 |
 | 1422 | `src/stdlib/NivenRationalCosine.v` | 5 | 2 | 0 |
@@ -13195,6 +13195,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1238 — `src/stdlib/DoublyStochastic.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVII.4 Случайные процессы и марковские цепи, стр. 123 | верно | упоминание файла; проверено существование |
+
+---
+
 ## #1189 — `src/stdlib/DyadicBits.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -13320,40 +13328,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XX.2 Финитизация без обрезания, стр. 205, 210, 211 | верно | упоминание файла; проверено существование |
 | `granular_deviation` (70) | Theorem | Closed under the global context | XX.2 Финитизация без обрезания, стр. 205, 210 | верно | Формулировка сверена с файлом (FinitizationVerdict.v:70): Theorem granular_deviation : forall D p q Q : Z, (forall m : Z, m * m <> D) -> 0 < q -> q <= Q -> q * q <= Q * Q * Z.abs (q * q * D - p * p). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
 | `tos_beats_granular` (88) | Theorem | Closed under the global context | XX.2 Финитизация без обрезания, стр. 211 | верно | Формулировка сверена с файлом (FinitizationVerdict.v:88): Theorem tos_beats_granular : forall Q : Z, exists p q : Z, 0 < q /\ Q < q /\ Z.abs (q * q * 2 - p * p) = 1. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
-
----
-
-## #1238 — `src/stdlib/foundations/DoublyStochastic.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.4 Случайные процессы и марковские цепи, стр. 123 | верно | упоминание файла; проверено существование |
-
----
-
-## #1239 — `src/stdlib/foundations/MajorizationSchur.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.4 Случайные процессы и марковские цепи, стр. 123 | верно | упоминание файла; проверено существование |
-
----
-
-## #2220 — `src/stdlib/foundations/MixingGeneral.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.4 Случайные процессы и марковские цепи, стр. 121, 123, 124, 126 | верно | упоминание файла; проверено существование |
-| `chapman_kolmogorov` (89) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 121 | верно | Формулировка сверена с файлом (MixingGeneral.v:89): Theorem chapman_kolmogorov : forall T m n i j, (i < N)%nat -> steps T (m + n) i j == ssum N (fun k => steps T m i k * steps T n k j). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `mixing_lowers_convex_sums` (198) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (MixingGeneral.v:198): Theorem mixing_lowers_convex_sums : forall f, convex f -> forall p, (forall i, (i < N)%nat -> 0 <= p i) -> ssum N (fun j => f (move N T p j)) <= ssum N (fun i => f (p i)). По компилятору: замкнуто (Closed under the global context). |
-| `start_majorizes_the_step` (254) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 123 | верно | Формулировка сверена с файлом (MixingGeneral.v:254): Theorem start_majorizes_the_step : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> majorizes N p (move N T p). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `uniform_is_majorized_by_all` (267) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 123 | верно | Формулировка сверена с файлом (MixingGeneral.v:267): Theorem uniform_is_majorized_by_all : forall N p, (0 < N)%nat -> (forall i, (i < N)%nat -> 0 <= p i) -> ssum N p == 1 -> majorizes N p (fun _ => 1 / inject_Z (Z.of_nat N)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `pade_entropy_does_not_fall` (332) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (MixingGeneral.v:332): Theorem pade_entropy_does_not_fall : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> pade_entropy N p <= pade_entropy N (move N T p). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `entropy_along_the_run` (352) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (MixingGeneral.v:352): Theorem entropy_along_the_run : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> forall m n, (m <= n)%nat -> pade_entropy N (run N T p m) <= pade_entropy N (run N T p n). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `growth_from_the_uniform_iff` (363) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (MixingGeneral.v:363): Theorem growth_from_the_uniform_iff : forall N T, (0 < N)%nat -> rows_one N T -> let u := fun _ : nat => 1 / inject_Z (Z.of_nat N) in (ssum N (fun j => move N T u j * move N T u j) <= ssum N (fun i => u i * u i)) <-> columns_one N T. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `two_state_equilibrium` (404) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 126 | верно | Формулировка сверена с файлом (MixingGeneral.v:404): Theorem two_state_equilibrium : forall a b x, ~ a + b == 0 -> (two_step a b x == x <-> x == b / (a + b)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `two_state_distance` (411) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 126 | верно | Формулировка сверена с файлом (MixingGeneral.v:411): Theorem two_state_distance : forall a b x n, ~ a + b == 0 -> two_run a b x n - b / (a + b) == Qpow (1 - a - b) n * (x - b / (a + b)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `two_state_approach` (425) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 126 | верно | Формулировка сверена с файлом (MixingGeneral.v:425): Theorem two_state_approach : forall a b x, 0 < a -> a < 1 -> 0 < b -> b < 1 -> 0 <= x -> x <= 1 -> forall eps, 0 < eps -> exists n0, forall n, (n0 <= n)%nat -> Qabs (two_run a b x n - b / (a + b)) < eps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
 
 ---
 
@@ -13654,6 +13628,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1239 — `src/stdlib/MajorizationSchur.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVII.4 Случайные процессы и марковские цепи, стр. 123 | верно | упоминание файла; проверено существование |
+
+---
+
 ## #1401 — `src/stdlib/MeasureEntropy.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -13744,6 +13726,24 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `both_matrix_gates_nxn_element_drawn_0ax` (973) | Theorem | Closed under the global context | XX.6 Что доказано, что наблюдение, что горизонт, стр. 123 | верно | Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:973) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem both_matrix_gates_nxn_element_drawn_0ax : ElementDrawn RationalSpectrumDecidable.rational_eigenvalue /\ ElementDrawn returns_nxn. |
 | `volume_matematika_final_synthesis_0ax` (989) | Theorem | Closed under the global context | XX.5 Карта Тома II всё — процесс, стр. 137 | верно | Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:989) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem volume_matematika_final_synthesis_0ax : (* Pillar 1 (Process Ontology & Euclidean Termination, Ch. XX.2 & XX.5): Element is defined by Cauchy equality, not record termination, while rational numbers coincide with terminating positive-tail continued fractions *) (forall q : Q, (exists P : CauchySeq, P ~~ cauchy_const q /\ stops P) /\ (exists P : CauchySeq, P ~~ cauchy_const q /\ ~ stops P)) /\ (forall x : Q, exists (a0 : Z) (tail : list Z), pos_cf_tail tail /\ x == eval_finite_cf a0 tail /\ x == ContinuedFractions.cf_value (cf_seq_of_list a0 tail) (length tail)) /\ (* Pillar 2 (Both Matrix Gates at Every Dimension n x n & GL(2,Z) Exponent 12, Ch. XX.1 & XX.3): finite integer data decide both rational eigenvalues and multiplicative re |
 | `volume_matematika_final_synthesis_0ax` (989) | Theorem | Closed under the global context | XX.6 Что доказано, что наблюдение, что горизонт, стр. 122 | верно | Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:989) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem volume_matematika_final_synthesis_0ax : (* Pillar 1 (Process Ontology & Euclidean Termination, Ch. XX.2 & XX.5): Element is defined by Cauchy equality, not record termination, while rational numbers coincide with terminating positive-tail continued fractions *) (forall q : Q, (exists P : CauchySeq, P ~~ cauchy_const q /\ stops P) /\ (exists P : CauchySeq, P ~~ cauchy_const q /\ ~ stops P)) /\ (forall x : Q, exists (a0 : Z) (tail : list Z), pos_cf_tail tail /\ x == eval_finite_cf a0 tail /\ x == ContinuedFractions.cf_value (cf_seq_of_list a0 tail) (length tail)) /\ (* Pillar 2 (Both Matrix Gates at Every Dimension n x n & GL(2,Z) Exponent 12, Ch. XX.1 & XX.3): finite integer data decide both rational eigenvalues and multiplicative re |
+
+---
+
+## #2220 — `src/stdlib/MixingGeneral.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVII.4 Случайные процессы и марковские цепи, стр. 121, 123, 124, 126 | верно | упоминание файла; проверено существование |
+| `chapman_kolmogorov` (89) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 121 | верно | Формулировка сверена с файлом (MixingGeneral.v:89): Theorem chapman_kolmogorov : forall T m n i j, (i < N)%nat -> steps T (m + n) i j == ssum N (fun k => steps T m i k * steps T n k j). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `mixing_lowers_convex_sums` (198) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (MixingGeneral.v:198): Theorem mixing_lowers_convex_sums : forall f, convex f -> forall p, (forall i, (i < N)%nat -> 0 <= p i) -> ssum N (fun j => f (move N T p j)) <= ssum N (fun i => f (p i)). По компилятору: замкнуто (Closed under the global context). |
+| `start_majorizes_the_step` (254) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 123 | верно | Формулировка сверена с файлом (MixingGeneral.v:254): Theorem start_majorizes_the_step : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> majorizes N p (move N T p). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `uniform_is_majorized_by_all` (267) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 123 | верно | Формулировка сверена с файлом (MixingGeneral.v:267): Theorem uniform_is_majorized_by_all : forall N p, (0 < N)%nat -> (forall i, (i < N)%nat -> 0 <= p i) -> ssum N p == 1 -> majorizes N p (fun _ => 1 / inject_Z (Z.of_nat N)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `pade_entropy_does_not_fall` (332) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (MixingGeneral.v:332): Theorem pade_entropy_does_not_fall : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> pade_entropy N p <= pade_entropy N (move N T p). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `entropy_along_the_run` (352) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (MixingGeneral.v:352): Theorem entropy_along_the_run : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> forall m n, (m <= n)%nat -> pade_entropy N (run N T p m) <= pade_entropy N (run N T p n). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `growth_from_the_uniform_iff` (363) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (MixingGeneral.v:363): Theorem growth_from_the_uniform_iff : forall N T, (0 < N)%nat -> rows_one N T -> let u := fun _ : nat => 1 / inject_Z (Z.of_nat N) in (ssum N (fun j => move N T u j * move N T u j) <= ssum N (fun i => u i * u i)) <-> columns_one N T. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `two_state_equilibrium` (404) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 126 | верно | Формулировка сверена с файлом (MixingGeneral.v:404): Theorem two_state_equilibrium : forall a b x, ~ a + b == 0 -> (two_step a b x == x <-> x == b / (a + b)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `two_state_distance` (411) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 126 | верно | Формулировка сверена с файлом (MixingGeneral.v:411): Theorem two_state_distance : forall a b x n, ~ a + b == 0 -> two_run a b x n - b / (a + b) == Qpow (1 - a - b) n * (x - b / (a + b)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `two_state_approach` (425) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 126 | верно | Формулировка сверена с файлом (MixingGeneral.v:425): Theorem two_state_approach : forall a b x, 0 < a -> a < 1 -> 0 < b -> b < 1 -> 0 <= x -> x <= 1 -> forall eps, 0 < eps -> exists n0, forall n, (n0 <= n)%nat -> Qabs (two_run a b x n - b / (a + b)) < eps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
 
 ---
 

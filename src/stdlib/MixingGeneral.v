@@ -33,7 +33,7 @@ From Stdlib Require Import PeanoNat ZArith QArith Qabs Qminmax Lqa Lia List Bool
 From ToS Require Import SeriesConvergence.
 From ToS Require Import stdlib.FiniteSums.
 From ToS Require foundation.L1_DoublyStochastic.
-From ToS Require stdlib.foundations.MajorizationSchur.
+From ToS Require stdlib.MajorizationSchur.
 Import ListNotations.
 Open Scope Q_scope.
 

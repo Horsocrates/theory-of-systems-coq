@@ -52,7 +52,7 @@
 *)
 
 From Stdlib Require Import QArith Lqa ZArith Lia.
-From ToS Require Import stdlib.foundations.MajorizationSchur.   (* apply_T, S2, apply_T_fixed_half, entropy_increase_1 *)
+From ToS Require Import stdlib.MajorizationSchur.   (* apply_T, S2, apply_T_fixed_half, entropy_increase_1 *)
 From ToS Require Import physics.BornRuleFromUnitarity.          (* U00, U01, born_rule_p2 *)
 
 Open Scope Q_scope.
@@ -135,7 +135,7 @@ Qed.
 (** (December 2026.)  The file of the L1 theorem and the file of the table are named without
     Import. *)
 From ToS Require foundation.L1_DoublyStochastic.
-From ToS Require stdlib.foundations.DoublyStochastic.
+From ToS Require stdlib.DoublyStochastic.
 
 (** On the two basis states apply_T t gives 1 - t and t, for every t: apply_T_is_born is
     1 - 16/25 = 9/25. *)
