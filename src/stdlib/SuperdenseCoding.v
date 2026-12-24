@@ -7,8 +7,8 @@
       Paulis (up to a sign); teleportation itself, with three qubits, is not built here.  The LOGIC — the
       encoder bijection, the orthogonal decoder, the involutive correction — is finite
       integer combinatorics (Element side); the only role-limit is the 1/√2 normalisation
-      of the Bell states (norm² = 2), which cancels.  Gottesman–Knill in action: these are
-      stabiliser protocols, classically tractable, Element-side.
+      of the Bell states (norm² = 2), which cancels.  These are stabiliser protocols; the
+      Gottesman–Knill theorem is not stated in this file.
 
     Elements: the integer Bell vectors (1,0,0,±1), (0,1,±1,0); the dot products 0 and 2;
               the Paulis as integer transforms actX, actZ (L1 + P4)
@@ -44,7 +44,7 @@
       Elements  : целочисл. белловские векторы (1,0,0,±1),(0,1,±1,0); dot 0 и 2; actX/actZ (L1+P4).
     ДИАГНОСТИКА (P4): логика протокола — конечная целочисл. комбинаторика = Element; нормировка 1/√2
     = role-limit-дрессинг, СОКРАЩАЕТСЯ (ортогональность переживает ненормированность, коррекции целочисл.);
-    Gottesman–Knill: стабилизаторные протоколы ⟹ классически трактуемы ⟹ Element. ⟨Bell|Bell⟩=2 как в RationalQInfo.
+    Стабилизаторные протоколы; теорема Готтесмана — Нилла в файле не сформулирована. ⟨Bell|Bell⟩=2 как в RationalQInfo.
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026

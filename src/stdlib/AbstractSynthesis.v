@@ -56,7 +56,7 @@ Lemma path_b_eigenprocess :
 Proof. exact (geometric_is_eigen (8#5)). Qed.
 
 (* ================================================================== *)
-(*  COMBINED: abstract gap test on concrete block                      *)
+(*  COMBINED: the discriminant of the concrete block (path_a_disc again) *)
 (* ================================================================== *)
 
 (** The same statement as path_a_disc *)

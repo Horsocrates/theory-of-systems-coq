@@ -89,7 +89,7 @@ Theorem screening_verdict :
   Qabs he_diff < 1 # 100 /\
   (* Be: exact *)
   nist_splitting_Be == our_delta_Be /\
-  (* Li: mismatch - needs higher-order screening *)
+  (* Li: mismatch above 1/1000 (the cause is not in the statement) *)
   Qabs li_diff > 1 # 1000.
 Proof.
   split; [| split].

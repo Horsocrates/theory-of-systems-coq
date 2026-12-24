@@ -1,5 +1,5 @@
 (** * I2_StatMech.v -- Statistical Mechanics from Process Path Integral
-    Elements: boltzmann_weight, entropy_approx, free_energy, ln_approx
+    Elements: boltzmann_weight, free_energy (entropy_approx and ln_approx are not in the file)
     Roles:    Boltzmann weight; p(1-p) in place of -p*ln(p); (Z-Z0)/Z0 in place of ln(Z/Z0)
     Rules:    Properties are proved for these substitutes, not for the logarithm
     Status:   complete

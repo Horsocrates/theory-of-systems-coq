@@ -185,7 +185,7 @@ Qed.
         back-fit (`series_strict`, `isotope_*`, `weinberg_*`, `fit_not_derived`);
       (economy) weinberg breaks even (0), isotope gains (+1), series gains most (+3)
         (`economy_order`);
-      (floor) nothing is zero-posit — even 27/5 rests on the framework (`nothing_zero_posit`).
+      (floor) two chains are checked, neither is zero-posit — even 27/5 rests on the framework (`nothing_zero_posit`).
     The fit↔derived binary is a graded, counted spectrum; the floor is one (the framework);
     "zero-posit" is the role-limit. *)
 Theorem prediction_ledger :

@@ -20,7 +20,7 @@ From ToS Require Import stdlib.LaplacianPiDerivation.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  GRAND SYNTHESIS: ALL CONSTANTS FROM ONE OPERATOR                   *)
+(*  SYNTHESIS: polynomials of one operator at K = 2, 3, 4              *)
 (*                                                                     *)
 (*  The discrete Laplacian (second distinction) on a finite interval   *)
 (*  is 2 - A up to sign, A = the path matrix (0 on the diagonal).     *)

@@ -80,7 +80,7 @@ Theorem uncertainty_table_synthesis :
   bound_uniform 3 == 2#3 /\
   bound_uniform 5 == 4#5 /\
   bound_uniform 10 == 9#10 /\
-  (* All exceed 1/2 *)
+  (* 2/3 and 4/5 exceed 1/2 (at K = 2 the value is 1/2) *)
   (1#2) < (2#3) /\
   (1#2) < (4#5).
 Proof.

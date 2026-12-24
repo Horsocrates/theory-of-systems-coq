@@ -60,7 +60,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  MASSLESS GRAVITON IN CONTINUUM                                     *)
+(*  COMPARISONS AT K = 0, 1, 10, 100 (no limit is stated)              *)
 (* ================================================================== *)
 
 (** At K=100 the quantity energy/(K+1)² is below 1/10000 *)

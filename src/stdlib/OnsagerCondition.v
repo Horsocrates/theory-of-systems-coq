@@ -86,7 +86,7 @@ Qed.
 Lemma sinh_increasing : sinh_Q (4#5) 3 < sinh_Q (6#7) 3.
 Proof. rewrite sinh_4_5, sinh_6_7. lra. Qed.
 
-(** Both sinh values bracket 1 *)
+(** The polynomial x + x^3/6 (sinh_Q) at 6/7 and at 8/9 brackets 1 *)
 Lemma sinh_brackets_one :
   sinh_Q (6#7) 3 < 1 /\ 1 < sinh_Q (8#9) 3.
 Proof.

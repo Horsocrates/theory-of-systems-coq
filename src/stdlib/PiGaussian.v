@@ -1,5 +1,5 @@
 (** * PiGaussian.v — Discrete Gaussian sums with a truncated exponential
-    Elements: exp_taylor_q, gaussian_term, gaussian_sum
+    Elements: gaussian_term, gaussian_sum (exp_taylor_q is not in the file)
     Roles:    S(K,t) = Σ_{n=-K}^{K} e^{-t·n²}, e^x cut after x^N/N!; π does not occur
     Rules:    exp via Taylor truncation, sum via Fixpoint
     Status:   Stdlib

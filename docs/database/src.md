@@ -2,7 +2,7 @@
 
 _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**97 files / 2243 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=2
+**97 files / 2242 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=2
 
 ---
 
@@ -4412,15 +4412,15 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Square Root of Two as a Process Class: Newton, Continued Fraction, and Bisection Equivalence**
 
 - **Topic.** Defines the signed rational-process predicate gives_pos_sqrt2 (non-negative stages whose squares converge to 2) and proves that the Cauchy property and uniqueness up to process_equiv follow automatically, whereas the unsigned predicate gives_sqrt2 splits into two non-equivalent classes (+sqrt(2) and -sqrt(2)). Proves explicit convergence bounds and pairwise process equivalence for three concrete algorithms: continued fractions (identified stage-by-stage with Pell), Newton's method (|x_n^2 - 2| <= 1/2^n with strict per-step improvement), and rational midpoint bisection (|m_n^2 - 2| <= 4/2^n).
-- **Role.** Unifies Sqrt2Approx.v, RefinementSqrt.v, ShrinkingIntervals_ERR.v, Archimedean_ERR.v, ProcessCore.v, and QPhysicsProcesses.v for Volume III Chapter III.4.
-- **Counts.** Qed 52 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia; ToS: Sqrt2Approx, stdlib.RefinementSqrt, ShrinkingIntervals_ERR (Required), Archimedean_ERR (Required), process.ProcessCore (Required), stdlib.ProcessRefinement (Required), analysis.Sqrt2Irrational (Required), stdlib.qphysics.QPhysicsProcesses (Required)
+- **Role.** Unifies Sqrt2Approx.v, RefinementSqrt.v, ShrinkingIntervals_ERR.v, Archimedean_ERR.v and ProcessCore.v for Volume III Chapter III.4.
+- **Counts.** Qed 51 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia; ToS: Sqrt2Approx, stdlib.RefinementSqrt, ShrinkingIntervals_ERR (Required), Archimedean_ERR (Required), process.ProcessCore (Required), stdlib.ProcessRefinement (Required), analysis.Sqrt2Irrational (Required)
 - **E/R/R.** _Elements:_ Finite-stage rational approximations R n : Q produced by Newton, continued-fraction/Pell, and bisection recurrences. _Roles:_ Role-limit predicate gives_pos_sqrt2 singling out the unique equivalence class of positive root-2 processes. _Rules:_ Algebraic gap inequality 2*\|x - y\| <= \|x^2 - y^2\| on [1, inf), quadratic Newton contraction, Pell identity, and midpoint square test. _P4:_ Irrational sqrt(2) exists strictly as an equivalence class of rational processes with explicit finite-stage error bounds, never as a single fraction.
 - **Classical counterpart.** Dedekind/Cauchy uniqueness of positive square root sqrt(2) in R and equivalence of Newton, Pell/continued-fraction, and bisection approximations.
 - **Tags.** src, sqrt2, Newton-method, continued-fractions, bisection, Cauchy-processes, 0-axioms
-- **Notes.** Фактический счёт: 52 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 58 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+- **Notes.** Фактический счёт: 52 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 58 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 24.12.2026 (ответ автора на вопрос 589): лемма `repo_sqrt2_process_is_newton` перенесена в `src/stdlib/qphysics/QPhysicsProcesses.v`; файл больше не импортирует `stdlib.qphysics.QPhysicsProcesses`. Счёт после переноса: 51 Qed, 57 объявлений.
 
-**Lemmas (58):**
+**Lemmas (57):**
 
 | name | kind | role |
 |---|---|---|
@@ -4481,7 +4481,6 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 | `interval_process_Cauchy` | Theorem | теорема о фундаментальности процесса внутри явно заданных вложенных отрезков ширины w / 2^m |
 | `newton_distance_bound` | Theorem | оценка расстояния между стадиями Ньютона \|x_m - x_n\| <= 1 / 2^m при m <= n |
 | `newton_Cauchy_by_shrinking` | Theorem | альтернативный вывод фундаментальности процесса Ньютона через теорему о стягивающихся отрезках |
-| `repo_sqrt2_process_is_newton` | Lemma | поточечное тождество функции QPhysicsProcesses.sqrt2_process с процессом Ньютона sqrt2_newton |
 
 **Key lemmas (deep):**
 

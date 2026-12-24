@@ -162,7 +162,7 @@ Theorem deep_green_grand_theorem :
   (* 3. Path: sum over paths = propagator *)
   (path_weight golden [0%nat; 0%nat; 0%nat] +
    path_weight golden [0%nat; 1%nat; 0%nat] == green golden 0%nat 0%nat 2) /\
-  (* 4. Determinant: Cassini identity *)
+  (* 4. Determinant: det = -1 (the Cassini identity is not stated here) *)
   (det2 golden == -(1) /\ is_conservative golden) /\
   (* 5. Chapman-Kolmogorov: propagator composition *)
   green golden 0%nat 0%nat 6 == ck_sum golden 0%nat 0%nat 3 3 /\

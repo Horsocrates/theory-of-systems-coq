@@ -18,8 +18,8 @@
     constants are role-limits tying √5 (golden) and 2√2 (Tsirelson).  The quadratic
     z²−3xy·z+(x²+y²)=0 has two roots z, z' with z+z'=3xy, so the Vieta jump (x,y,z)↦(x,y,3xy−z)
     sends a Markov triple to a Markov triple (`vieta_preserves`, a ring identity exactly like
-    the Pythagorean tree's matrices).  From the seed (1,1,1) this generates the infinite
-    Markov tree: (1,1,1),(1,1,2),(1,2,5),(1,5,13),(2,5,29),… (`markov_tree_numbers`), and the
+    the Pythagorean tree's matrices).  Five triples are checked — (1,1,1),(1,1,2),(1,2,5),
+    (1,5,13),(2,5,29) (`markov_tree_numbers`); generation and infinity are not proved; the
     jumps at (1,2,5) produce the Markov numbers 13 and 29 (`vieta_jump_125`).  The Markov
     NUMBERS are Element (integers in the tree); the LAGRANGE numbers √(9m²−4)/m are role-
     limits: for m=1, √(9−4)=√5 — the golden ratio, the most irrational number
@@ -109,7 +109,7 @@ Qed.
 (** The Markov tree, split by the finitization boundary:
       (a) ELEMENT — Vieta jumping preserves the Markov equation (the tree of integer
           triples is closed);
-      (b) the Markov numbers 1,2,5,13,29 (the tree from the seed (1,1,1));
+      (b) three Markov triples: (1,1,1), (1,2,5), (2,5,29);
       (c) ROLE-LIMIT — the Markov–Lagrange numbers √5 (golden, m=1) and 2√2 (Tsirelson,
           m=2) are irrational. *)
 Theorem markov_tree_synthesis :

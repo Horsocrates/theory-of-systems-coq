@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**712 files / 8429 Qed.** Score distribution: s5=1 / s4=23 / s3=87 / s2=258 / s1=320 / s0=23
+**712 files / 8430 Qed.** Score distribution: s5=1 / s4=23 / s3=87 / s2=258 / s1=320 / s0=23
 
 ---
 
@@ -21124,13 +21124,14 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 - **Topic.** Constructs five physics constants that are normally irrational (e, sqrt2, ln2, pi, phi) as Q-valued processes (nat -> Q): e via partial sums of 1/k!, sqrt2 via Newton/Babylonian iteration, ln2 via the alternating harmonic series, pi via the Leibniz series, phi via Fibonacci ratios; verifies concrete partial values.
 - **Role.** The process-ontology branch of qphysics: realizes the ToS 'irrational = nat->Q process, never a completed object' stance for physics constants. Imports only QArith; consumed by QPhysicsTheoremSynthesis (pillar 5 = processes) and the classification files.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.RefinementSqrt (Required)
 - **E/R/R.** _Elements:_ пять процессов nat->Q: e_process (частичные суммы 1/k!), sqrt2_process (итерация Ньютона), ln2_process (знакочередующийся гармонический ряд), pi_process (ряд Лейбница), phi_process (отношение Фибоначчи); вспом. local_qfact, fib. _Roles:_ каждая иррациональная константа = роль-предел процесса; конечный шаг K = роль-аппроксимант (всегда в Q); процесс = генератор, предел = role-limit (не объект). _Rules:_ рекуррентные формулы (факториальная, Ньютонова xk↦(xk+2/xk)/2, знакочередующиеся ряды, fib(n)=fib(n-1)+fib(n-2)); конкретные значения через vm_compute. _P4:_ ПРЯМАЯ инстанциация P4-онтологии: иррациональная константа НЕ существует как завершённый объект — она ЕСТЬ процесс, выдающий рациональный аппроксимант на каждом конечном шаге (Element), а 'само' иррациональное число — role-limit, который никогда не достигается. e/√2/ln2/π/φ = пять граней одной границы финитизации в арене физических констант.
 - **Classical counterpart.** Классика: ряд e=Σ1/k!, метод Ньютона/вавилонский для √2, ряд Меркатора ln2=Σ(-1)^(k+1)/k, ряд Лейбница π/4=Σ(-1)^k/(2k+1), сходимость отношений Фибоначчи F_{n+1}/F_n→φ (Кеплер). Все пять — стандартные сходящиеся последовательности рациональных чисел. НОВО ничего вычислительно; вклад — онтологическая рамка ToS (иррациональное = процесс nat->Q, не завершённый объект), применённая к физическим константам. Это переиспользование процессной/диагональной вены репо (CauchyReal, FibonacciWord/GoldenFibonacci для φ), а не новый результат.
 - **Tags.** process-ontology, P4, irrationals, nat-to-Q, sqrt2, pi, phi, new-framing, header-overclaim-watch
+- **Notes.** 24.12.2026 (ответ автора на вопрос 589): в файл перенесена лемма `repo_sqrt2_process_is_newton` из `src/Sqrt2Processes.v` — функция `sqrt2_process` есть процесс Ньютона `RefinementSqrt.sqrt2_newton`; для неё добавлен импорт `stdlib.RefinementSqrt`. Счёт после переноса: 14 Qed.
 
-**Lemmas (21):**
+**Lemmas (22):**
 
 | name | kind | role |
 |---|---|---|
@@ -21155,6 +21156,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `phi_process_1` | Lemma | phi_process 1 = 2 |
 | `phi_process_2` | Lemma | phi_process 2 = 3/2 (отношение Фибоначчи к φ) |
 | `all_processes_Q` | Lemma | ★ все пять процессов выдают Q на каждом шаге (8/3, 17/12, 4, 1/2, 3/2) |
+| `repo_sqrt2_process_is_newton` | Lemma | поточечное тождество функции sqrt2_process с процессом Ньютона RefinementSqrt.sqrt2_newton |
 
 **Key lemmas (deep):**
 

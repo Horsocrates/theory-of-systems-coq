@@ -38,7 +38,7 @@
               is formalized — the class is given by the predicate, three
               members are exhibited.
 
-    STATUS: 52 Qed, 0 Admitted, 0 axioms
+    STATUS: 51 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: November 2026
 *)
 
@@ -50,7 +50,7 @@ From ToS Require Archimedean_ERR.
 From ToS Require process.ProcessCore.
 From ToS Require stdlib.ProcessRefinement.
 From ToS Require analysis.Sqrt2Irrational.
-From ToS Require stdlib.qphysics.QPhysicsProcesses.
+(* 24.12.2026: no import of stdlib.qphysics.QPhysicsProcesses here; see section 9. *)
 From ToS Require Import Sqrt2Approx.
 From ToS Require Import stdlib.RefinementSqrt.
 
@@ -607,15 +607,6 @@ Qed.
 (*  9. THE NAME sqrt2_process IN THE REPOSITORY: THE NEWTON PROCESS ITSELF   *)
 (* ========================================================================= *)
 
-(** QPhysicsProcesses.sqrt2_process is a function nat -> Q — the Newton process itself,
-    not a predicate on processes. *)
-Lemma repo_sqrt2_process_is_newton :
-  forall K : nat, QPhysicsProcesses.sqrt2_process K = sqrt2_newton K.
-Proof.
-  induction K as [| K IH].
-  - reflexivity.
-  - change (QPhysicsProcesses.sqrt2_process (S K))
-      with ((QPhysicsProcesses.sqrt2_process K + 2 / QPhysicsProcesses.sqrt2_process K) / 2).
-    change (sqrt2_newton (S K)) with ((sqrt2_newton K + 2 / sqrt2_newton K) / 2).
-    rewrite IH. reflexivity.
-Qed.
+(* The lemma repo_sqrt2_process_is_newton — the function sqrt2_process of
+   stdlib/qphysics/QPhysicsProcesses.v is the Newton process sqrt2_newton —
+   stands in that file since 24.12.2026: this file imports no physics file. *)

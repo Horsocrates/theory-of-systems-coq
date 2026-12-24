@@ -1,5 +1,5 @@
 (** SharkovskiiGolden.v — Period-3 adjacency matrix and Lucas numbers *)
-(** E/R/R: Elements = eigenvalues; Roles = spectral radius; Rules = golden characteristic *)
+(** E/R/R (intended): Elements = eigenvalues; Roles = spectral radius; Rules = golden characteristic; in the file: the period-3 adjacency matrix and Lucas numbers *)
 From Stdlib Require Import QArith Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import stdlib.SharkovskiiMarkov.

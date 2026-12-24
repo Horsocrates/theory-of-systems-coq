@@ -55,7 +55,7 @@ Theorem c_theorem_complete :
   C_function 0 <= C_function 4 /\
   (* RG decreases C *)
   C_rg_step_1 < C_rg_step_0 /\
-  (* delta_C > 0 *)
+  (* 0 <= delta_C *)
   0 <= delta_C.
 Proof.
   split; [|split].
