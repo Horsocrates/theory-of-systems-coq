@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**38 files / 941 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=13 / s1=19 / s0=0
+**38 files / 942 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=13 / s1=19 / s0=0
 
 ---
 
@@ -744,17 +744,19 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Growth factor, iterated growth (monotone), linear Gronwall bound, discrete Gronwall, blowup step, the exponent gap, log correction, corrected rate strictly better.
 - **Role.** NS (discrete Gronwall). Self-contained.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.EnstrophyProduction
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.EnstrophyProduction; ToS: process.ProcessGrowthExponentGap
 - **E/R/R.** _Elements:_ факторы роста; Гронуолл. _Roles:_ дискретный Гронуолл как роль. _Rules:_ discrete_gronwall; log_correction; the_exponent_gap. _P4:_ дискретный Гронуолл точен над Q (Element).
 - **Classical counterpart.** Discrete Gronwall (growth factors, iterated growth, blowup step, log-correction) is standard; NEW: nothing — exact Q discrete Gronwall with a log-corrected rate.
 - **Tags.** navier-stokes, gronwall, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 597-А): добавлена связка `k_dependent_rate_unbounded` (константа линейной оценки не ограничена по K) — следствие числовой теоремы `k_rate_unbounded` из `src/process/ProcessGrowthExponentGap.v`; доказательств 21.
 
-**Lemmas (19):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
 | `growth_factor iterated_growth linear_gronwall_bound discrete_gronwall blowup_step the_exponent_gap log_correction corrected_strictly_better gronwall_main` | Definition/Fixpoint/Theorem | Гронуолл, log-коррекция, exponent gap |
+| `k_dependent_rate_unbounded` | Theorem |  |
 | `growth_factor_pos` | Lemma |  |
 | `growth_factor_ge_1` | Lemma |  |
 | `iterated_growth_0` | Lemma |  |
@@ -773,6 +775,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `log_correction_at_initial` | Lemma |  |
 | `log_correction_nonneg` | Lemma |  |
 | `corrected_rate` | Definition |  |
+| `k_dependent_rate_unbounded` | Theorem | связка с process/ProcessGrowthExponentGap.v: константа линейной оценки k_dependent_rate не ограничена по числу мод K (следствие числовой теоремы k_rate_unbounded) |
 
 **Key lemmas (deep):**
 
