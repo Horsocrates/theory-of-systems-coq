@@ -1240,7 +1240,7 @@ num	path
 1239	src/stdlib/MajorizationSchur.v
 1240	src/stdlib/foundations/NailedSets.v
 1241	src/stdlib/foundations/NailedSetsSynthesis.v
-1242	src/stdlib/foundations/SecondLaw.v
+1242	src/stdlib/SecondLaw.v
 1243	src/stdlib/foundations/SecondLawGrandSynthesis.v
 1244	src/stdlib/FractalSynthesis.v
 1245	src/stdlib/Functor.v
@@ -1319,7 +1319,7 @@ num	path
 1318	src/stdlib/heisenberg/GraphUncertainty.v
 1319	src/stdlib/heisenberg/GraphUncertaintySynthesis.v
 1320	src/stdlib/heisenberg/HeisenbergGrandSynthesis.v
-1321	src/stdlib/heisenberg/InformationUncertainty.v
+1321	src/information/InformationUncertainty.v
 1322	src/stdlib/heisenberg/KineticCommutator.v
 1323	src/stdlib/heisenberg/KineticCommutatorSynthesis.v
 1324	src/stdlib/heisenberg/ResolutionUncertainty.v
@@ -1562,7 +1562,7 @@ num	path
 1561	src/stdlib/qphysics/QEigenvalueTheorem.v
 1562	src/stdlib/qphysics/QMatrixElements.v
 1563	src/stdlib/qphysics/QPhysicsGrandSynthesis.v
-1564	src/stdlib/qphysics/QPhysicsProcesses.v
+1564	src/stdlib/QPhysicsProcesses.v
 1565	src/stdlib/qphysics/QPhysicsTheoremSynthesis.v
 1566	src/stdlib/QuadraticDiscriminant.v
 1567	src/stdlib/quantum/ErrorCorrectionQ.v
