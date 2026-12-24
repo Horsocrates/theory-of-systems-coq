@@ -1,9 +1,9 @@
 (** * GapRatio.v — The Eigenvalue Ratio and Its Contraction
-    Elements: gap ratio r=t₁/t₀, RG contraction r→r², convergence to 0
-    Roles:    proves r < 1, r² < r, exponential convergence under RG
+    Elements: gap ratio r=t₁/t₀, squaring step r→r², its iterates
+    Roles:    proves 0 < r < 1 at β = 1, 2 (M=0), r² < r, strict decrease of the iterates
     Rules:    ratio well-defined (t₀>0), contraction from 0<r<1
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 36 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -11,12 +11,12 @@
 (*        GAP RATIO — The Eigenvalue Ratio and Its Contraction                 *)
 (*                                                                            *)
 (*  r = t₁/t₀ is the ratio of first excited to ground eigenvalue.           *)
-(*  0 < r < 1 (from Level 3: t₁ < t₀, both positive).                     *)
+(*  0 < r < 1 is proved at β = 1 and β = 2, at order M=0.                    *)
 (*                                                                            *)
 (*  Under RG (doubling): r → r²  (contraction!)                             *)
-(*  This is the key to continuum limit: gap is RG-stable.                    *)
+(*  (1−r)/a is multiplied by (1+r)/2 at each step; the limit is a horizon.   *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 36 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -35,7 +35,7 @@ From ToS Require Import gauge.SpatialHamiltonian.
 From ToS Require Import gauge.CombinedTransfer3D.
 
 (* ================================================================== *)
-(*  Part I: Gap Ratio Definition  (~10 lemmas)                        *)
+(*  Part I: Gap Ratio Definition  (14 lemmas)                         *)
 (* ================================================================== *)
 
 (** Temporal eigenvalue ratio at M=0: r = t₁/t₀ *)
@@ -132,7 +132,7 @@ Theorem gap_ratio_in_01_beta_2 :
 Proof. split; [exact gap_ratio_pos_2 | exact gap_ratio_lt1_beta_2]. Qed.
 
 (* ================================================================== *)
-(*  Part II: Combined Ratio in 3+1D  (~10 lemmas)                    *)
+(*  Part II: Combined Ratio in 3+1D  (6 lemmas)                       *)
 (* ================================================================== *)
 
 (** With spatial coupling:
@@ -196,7 +196,7 @@ Proof.
   lra.
 Qed.
 
-(** Combined ratio > 0 at β=1 *)
+(** Combined ratio ≥ 0 at β=1 *)
 Lemma combined_ratio_pos_1 : forall beta_s d_sp,
   0 <= beta_s ->
   beta_s * inject_Z (Z.of_nat d_sp) * (2 # 9) <= 1 ->
@@ -344,10 +344,10 @@ Lemma rg_iterate_2 : forall r,
   rg_iterate r 2 == rg_ratio_step (rg_ratio_step r).
 Proof. intros r. simpl. ring. Qed.
 
-(** Convergence to 0: for any ε > 0, exists n such that rg_iterate r n < ε *)
-(** First: after 1 step, r₁ = r² ≤ r·r < r (if r < 1) *)
+(** Convergence to 0 for 0 < r < 1 is classical, not proved here; by hand: *)
+(** After 1 step: r₁ = r² < r (if 0 < r < 1) *)
 (** After 2 steps: r₂ = r⁴ < r² *)
-(** After k steps: r_k < r^{2^k} → eventually < ε *)
+(** After k steps: r_k = r^{2^k}, whose role-limit is 0 *)
 
 (** Concrete convergence: at β=1, r ≈ 0.14, so r² ≈ 0.02, r⁴ ≈ 0.0004 *)
 Lemma rg_iterate_converges_beta_1 :
@@ -385,13 +385,13 @@ Proof.
   intros r Hr Hr1.
   unfold lattice_mass_gap_from_ratio, rg_ratio_step.
   (* 1 - r*r > 1 - r because r*r < r (contraction) *)
-  (* Wait: 1 - r*r > 1 - r means r < r*r which is WRONG for 0<r<1 *)
+  (* That is 1 - r*r > 1 - r, equivalently r*r < r, which holds for 0<r<1 *)
   (* Actually: lattice_mass_gap_from_ratio = 1 - r *)
   (* After RG: 1 - r² = (1-r)(1+r) > (1-r) because 1+r > 1 *)
-  (* So gap(r²) = 1 - r² > 1 - r = gap(r)? NO! *)
-  (* gap(r²) = 1 - r² and gap(r) = 1 - r *)
+  (* So gap(r²) = 1 - r² > 1 - r = gap(r) *)
+  (* The factorisation used below: *)
   (* 1 - r² = (1-r)(1+r) and 1 - r *)
-  (* Since r > 0: 1+r > 1, so (1-r)(1+r) > 1-r. YES! *)
+  (* Since r > 0: 1+r > 1, so (1-r)(1+r) > 1-r. *)
   assert (Hfact : 1 - r * r == (1 - r) * (1 + r)) by ring.
   assert (H1pr : 1 < 1 + r) by lra.
   assert (H1mr : 0 < 1 - r) by lra.

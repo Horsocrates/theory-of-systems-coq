@@ -1,20 +1,20 @@
-(** * MinkowskiFromDistinction.v — Minkowski interval from causal structure
+(** * MinkowskiFromDistinction.v — Sorting of event pairs next to the interval dt² - dx²
     Elements: IntervalType, classify_interval, minkowski_sign
     Roles:    Causal → timelike (>0), Spacelike → (<0), Lightlike (=0)
-    Rules:    ds² = dt² - dx² emerges from causal vs independent
+    Rules:    ds² = dt² - dx² is a definition; its link with causes is a horizon
     STATUS:   7 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
-    ★★★★ DERIVED MINKOWSKI SIGNATURE
-    FROM: L5 (order) + L4 (grounding) + observers
-    DERIVE: causal = absolute, spacelike = relative
-    → partial order on events = CONE
-    → interval ds² = dt² - dx²
-    → timelike > 0, spacelike < 0
-    = LORENTZIAN SIGNATURE from logic.
+    TWO DEFINITIONS SIDE BY SIDE
+    1. classify_interval sorts pairs of events by a list of causes:
+       linked, unlinked, coinciding (one example of 3 events)
+    2. minkowski_sign dt dx = dt² - dx² for natural dt, dx:
+       dx = 0 < dt gives > 0, dt = 0 < dx gives < 0,
+       dt = dx gives 0
+    Intended reading: a causal order suggests a cone and a Lorentzian signature.
 
-    NOT DERIVED: value of c, full metric tensor, curvature.
-    DERIVED: causal topology constraining metric to Lorentzian.
+    NOT IN THE FILE: observers, dt and dx of an event, the value of c, metric, curvature.
+    NOT PROVED: that the sorting agrees with the sign of dt² - dx².
 *)
 
 From Stdlib Require Import List Lia ZArith Bool PeanoNat.
@@ -67,7 +67,7 @@ Proof. simpl. reflexivity. Qed.
 Lemma spacelike_example : classify_interval cg_ex 1 2 10 = Spacelike_.
 Proof. simpl. reflexivity. Qed.
 
-(** Same event = lightlike *)
+(** The same event: put into the class Lightlike by definition *)
 Lemma lightlike_example : classify_interval cg_ex 1 1 10 = Lightlike.
 Proof. simpl. reflexivity. Qed.
 
@@ -95,11 +95,11 @@ Qed.
 (*  GRAND SYNTHESIS                                                    *)
 (* ================================================================== *)
 
-(** ★★★★ MINKOWSKI FROM DISTINCTION
-    L5 (order) + L4 (grounding) + observers →
-    causal absolute + spacelike relative →
-    partial order = cone →
-    ds² = dt² - dx²: timelike > 0, spacelike < 0, lightlike = 0 *)
+(** SUMMARY of the two definitions:
+    three examples of the sorting and
+    three signs of dt² - dx²
+    (dx = 0, dt = 0, dt = dx).
+    No implication between them is stated. *)
 Theorem minkowski_from_distinction :
   classify_interval cg_ex 1 3 10 = Timelike /\
   classify_interval cg_ex 1 2 10 = Spacelike_ /\

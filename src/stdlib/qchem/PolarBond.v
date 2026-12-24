@@ -12,7 +12,7 @@
 From Stdlib Require Import QArith Qabs Lqa.
 Open Scope Q_scope.
 
-(** Pauling electronegativities (scaled by 10 for integer representation) *)
+(** Electronegativities on the scale of Pauling, typed in to one decimal and written as n/10 *)
 Definition chi_H : Q := 22 # 10.
 Definition chi_F : Q := 40 # 10.
 Definition chi_O : Q := 35 # 10.
@@ -39,17 +39,17 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem H2_nonpolar : chi_diff_H2 < polar_threshold.
 Proof. vm_compute. reflexivity. Qed.
 
-(** F is more electronegative: dipole points H -> F *)
+(** F has the larger electronegativity, so the electrons are shifted H -> F *)
 Theorem dipole_sign : chi_F > chi_H.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Ionic threshold: bond is ionic if |chi_A - chi_B| > 1.7 *)
+(** Rule-of-thumb threshold 1.7 for ionic bonds; HF passes it, though it is a polar covalent gas *)
 Definition ionic_threshold : Q := 17 # 10.
 
 Theorem HF_is_ionic : chi_diff_HF > ionic_threshold.
 Proof. vm_compute. reflexivity. Qed.
 
-(** C-H bond polarity *)
+(** C-H: the difference 0.3 is below the polarity threshold of this file *)
 Definition chi_diff_CH : Q := chi_C - chi_H.
 
 Theorem chi_diff_CH_value : chi_diff_CH == 3 # 10.

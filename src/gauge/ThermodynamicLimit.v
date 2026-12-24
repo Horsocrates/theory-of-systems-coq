@@ -1,16 +1,16 @@
 (* ========================================================================= *)
-(*        THERMODYNAMIC LIMIT — Gap Survives N -> infinity                    *)
-(*                                                                            *)
-(*  Two results:                                                              *)
-(*    1. At beta=8: gap = 3/4 for all N (domain wall argument)               *)
-(*    2. At general beta: gap > 0 for all N (Peierls bound)                  *)
-(*                                                                            *)
-(*  The Peierls argument:                                                     *)
+(*        THERMODYNAMIC LIMIT — The cost of one domain wall                  *)
+(*                                                                           *)
+(*  Two results:                                                             *)
+(*    1. At beta=8: one domain wall costs 1 - gamma^2 = 3/4                  *)
+(*    2. At beta=7: the number gershgorin_gap is positive for N = 1 and 2    *)
+(*       (at beta=7 it is negative from N = 4 on)                            *)
+(*  The Peierls argument (intended reading):                                 *)
 (*    Excitations cost a LOCAL energy (one domain wall = one plaquette).     *)
-(*    This cost is INDEPENDENT of system size N.                              *)
-(*    Therefore: gap >= delta > 0 uniformly in N.                             *)
-(*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*    This cost does not contain the system size N.                          *)
+(*    A bound uniform in N for beta < 8: horizon.                            *)
+(*                                                                           *)
+(*  STATUS: 20 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -84,7 +84,7 @@ Qed.
 Lemma wall_cost_at_0 : domain_wall_cost 0 == 0.
 Proof. unfold domain_wall_cost, gamma_2d. lra. Qed.
 
-(** Wall cost increases with beta (for beta in (0,16)) *)
+(** At beta=2: gamma = 7/8, cost = 1 - 49/64 = 15/64 *)
 Lemma wall_cost_at_2 : domain_wall_cost 2 == 15#64.
 Proof.
   unfold domain_wall_cost, gamma_2d, Qeq. simpl. lia.
@@ -128,10 +128,10 @@ Definition gershgorin_radius_ground (n : nat) (beta : Q) : Q :=
 Definition gershgorin_radius_excited (n : nat) (beta : Q) : Q :=
   inject_Z (Z.of_nat n) * alpha_2d beta.
 
-(** Gap lower bound via Gershgorin:
-    gap >= (1 - R_ground) - (gamma^2 + R_excited)
+(** The number suggested by Gershgorin discs for the first-order rows:
+    (1 - R_ground) - (gamma^2 + R_excited)
         = 1 - gamma^2 - N*alpha*(1+gamma)
-        = domain_wall_cost - N*alpha*(1+gamma) *)
+        = domain_wall_cost - N*alpha*(1+gamma), put in by definition *)
 Definition gershgorin_gap (n : nat) (beta : Q) : Q :=
   domain_wall_cost beta - inject_Z (Z.of_nat n) * alpha_2d beta * (1 + gamma_2d beta).
 
@@ -151,8 +151,8 @@ Proof.
   setoid_rewrite Ha. lra.
 Qed.
 
-(** The gap condition: N * alpha < beta/16 implies Gershgorin gap positive *)
-(** Concrete Gershgorin check: N=1, beta=7 *)
+(** For beta < 32 the number is positive exactly when N * alpha < beta/16 *)
+(** (not stated in general).  One case: N=1, beta=7 *)
 Lemma gap_condition_N1_beta7 : 0 < gershgorin_gap 1 7.
 Proof.
   unfold gershgorin_gap, domain_wall_cost, alpha_2d, gamma_2d.
@@ -168,10 +168,10 @@ Theorem step1_gap_at_8 : forall n,
   (2 <= n)%nat -> strip_gap_at_8 == 3#4.
 Proof. intros. unfold strip_gap_at_8. reflexivity. Qed.
 
-(** Step 2: For each fixed N, gap(N, beta) is continuous in beta *)
-(** (Structural observation: all functions are rational in beta) *)
+(** Step 2: three values of the wall cost *)
+(** (It is a polynomial in beta; continuity is not stated here) *)
 Theorem step2_continuity :
-  (* domain_wall_cost is a polynomial in beta *)
+  (* domain_wall_cost at beta = 0, 4, 8 *)
   domain_wall_cost 0 == 0 /\
   domain_wall_cost 4 == 7#16 /\
   domain_wall_cost 8 == 3#4.
@@ -181,8 +181,8 @@ Proof.
   exact wall_cost_at_8.
 Qed.
 
-(** Step 3: Along RG orbit, beta_k -> 8, so alpha_k -> 0 *)
-(** For fixed N, eventually N*alpha_k < beta_k/16 *)
+(** Step 3: the values at beta = 8 *)
+(** (the orbit beta_k and its limit do not occur in the statement) *)
 Theorem step3_rg_convergence :
   (* At beta=8: alpha=0, gap=3/4 *)
   alpha_2d 8 == 0 /\
@@ -191,14 +191,14 @@ Proof.
   split; [exact alpha_at_8 | reflexivity].
 Qed.
 
-(** Step 5: The limit is UNIFORM in N because gap(N,8) = 3/4 for ALL N *)
+(** Step 5: the constant 3/4 equals itself *)
 Theorem step5_uniformity :
-  (* The gap at beta=8 does not depend on N at all *)
+  (* The constant strip_gap_at_8 is defined without N *)
   forall n1 n2, (2 <= n1)%nat -> (2 <= n2)%nat ->
   strip_gap_at_8 == strip_gap_at_8.
 Proof. intros. reflexivity. Qed.
 
-(** THE MASS GAP IN THE THERMODYNAMIC LIMIT *)
+(** The constant strip_gap_at_8 is 3/4 and positive (N -> inf: horizon) *)
 Theorem mass_gap_thermodynamic :
   strip_gap_at_8 == 3#4 /\
   0 < strip_gap_at_8.
@@ -208,14 +208,14 @@ Proof.
   - unfold strip_gap_at_8. lra.
 Qed.
 
-(** The order of limits:
-    lim_{N->inf} lim_{beta->8} gap(N,beta) = 3/4
-    because lim_{beta->8} gap(N,beta) = gap(N,8) = 3/4 for each N
-    and lim_{N->inf} 3/4 = 3/4 *)
+(** Two equalities of constants.
+    Intended reading: lim_{N->inf} lim_{beta->8} gap(N,beta) = 3/4,
+    since the value at beta = 8 does not contain N;
+    the limits themselves are not stated *)
 Theorem order_of_limits :
-  (* The inner limit (beta->8) gives 3/4 for each N *)
+  (* The constant at beta = 8 (n does not enter it) *)
   (forall n, (2 <= n)%nat -> strip_gap_at_8 == 3#4) /\
-  (* The outer limit (N->inf) of a constant is the constant *)
+  (* A number equals itself *)
   (3#4 == 3#4).
 Proof.
   split.
@@ -243,14 +243,14 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~28 Qed, 0 Admitted                                                       *)
+(*  20 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: peierls_local_cost, gamma_sq_at_8, peierls_gap_uniform,          *)
 (*          wall_cost_at_8, wall_cost_at_4, wall_cost_positive,              *)
 (*          wall_cost_at_0, wall_cost_at_2 (8)                               *)
 (*  Part II: alpha_near_8, diagonal_at_critical (2)                           *)
-(*  Part III: gershgorin_N2_beta7, gershgorin_N2_beta6,                      *)
-(*            gershgorin_at_8, gap_condition_concrete (4)                     *)
+(*  Part III: gershgorin_N2_beta7, gershgorin_at_8,                          *)
+(*            gap_condition_N1_beta7 (3)                                     *)
 (*  Part IV: step1/2/3/5, mass_gap_thermodynamic, order_of_limits,           *)
 (*           peierls_summary (7)                                              *)
 (* ========================================================================= *)

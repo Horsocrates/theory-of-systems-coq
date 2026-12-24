@@ -1,18 +1,18 @@
 (* ========================================================================= *)
-(*        YANG-MILLS FINAL SYNTHESIS — Complete Yang-Mills results           *)
+(*        YANG-MILLS FINAL SYNTHESIS — Facts about the lattice models        *)
 (*                                                                           *)
-(*  Complete picture of the SU(2) lattice gauge theory mass gap.            *)
-(*  Levels 1-8 of the gauge theory chain + spectral gap correction:         *)
-(*    L1: SU(2) lattice, L2: Taylor corrections, L3: Gaussian RG,          *)
-(*    L4: Nonlinear RG, L5: Exact RG process, L6: Gap decay rate,          *)
-(*    L7: Wall theorem, L8: P4 resolution,                                  *)
-(*    L9: Spectral gap |t₀−t₁| > 0 for ALL rational β > 0.               *)
+(*  Positive and negative results on the SU(2) lattice models side by side.  *)
+(*  Levels 1-8 of the gauge theory chain + the first-terms gap:              *)
+(*    L1: SU(2) lattice, L2: Taylor corrections, L3: Gaussian RG,            *)
+(*    L4: Nonlinear RG, L5: Exact RG process, L6: Gap decay rate,            *)
+(*    L7: Wall theorem, L8: P4 reading (positive at every stage),            *)
+(*    L9: |1 - β²/4 + β⁴/384| > 0 for every rational β > 0.                  *)
 (*                                                                           *)
-(*  KEY UPDATE: The spectral gap fix (SpectralGapCorrect.v) proves          *)
-(*  eigenvalue distinctness via irrationality of √1920, eliminating         *)
-(*  the β-range restriction entirely.                                       *)
+(*  L9 (SpectralGapCorrect.v): the roots β² = 48 ± √1920 are irrational.     *)
+(*  Near the root β = 2.045... the value is as small as one likes, so        *)
+(*  there is no common lower bound; the mass gap of the theory: horizon.     *)
 (*                                                                           *)
-(*  STATUS: ~18 Qed, 0 Admitted                                              *)
+(*  STATUS: 8 Qed, 0 Admitted                                                *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -50,7 +50,7 @@ From ToS Require Import gauge.SpectralGapCorrect.
 
 (** All positive results proved *)
 Theorem positive_results :
-  (* 1. SU(2) is non-abelian *)
+  (* 1. Quaternion multiplication is not commutative *)
   (exists p q, ~ qeq (qmul p q) (qmul q p)) /\
   (* 2. Mass gap > 0 for β ∈ (0,8) *)
   (forall beta, 0 < beta -> beta < 8 -> 0 < su2_mass_gap beta) /\
@@ -108,7 +108,7 @@ Qed.
 
 (** Resolution paths *)
 Theorem resolution_paths :
-  (* Under P4 (process interpretation): gap process is positive = mass gap exists *)
+  (* The gap is positive at every stage (the P4 reading) *)
   (forall beta (k : nat), 0 < beta -> beta < 8 -> 0 < su2_gap_at_k beta k) /\
   (* Gap vanishes in continuum limit *)
   (forall beta eps, 0 < beta -> beta < 8 -> 0 < eps ->
@@ -124,8 +124,8 @@ Qed.
 
 (** P4 resolution *)
 Theorem p4_resolution :
-  (* Under P4: "mass gap exists" ↔ "gap process is everywhere positive" *)
-  (* Our model satisfies P4 mass gap *)
+  (* The P4 reading takes positivity at every stage as the mass gap; *)
+  (* this positivity is what is proved for the model *)
   (forall beta (k : nat), 0 < beta -> beta < 8 -> 0 < su2_gap_at_k beta k) /\
   (* RG process is Cauchy *)
   (forall K beta, 0 < beta -> beta < 8 ->
@@ -141,24 +141,24 @@ Qed.
 
 (** What remains open *)
 Theorem what_remains_open :
-  (* RESOLVED by SpectralGapCorrect.v: *)
-  (* The spectral gap |t₀−t₁| > 0 for ALL rational β > 0 *)
-  (* via irrationality of √1920 (polynomial has no rational roots) *)
+  (* From SpectralGapCorrect.v: |1 - β²/4 + β⁴/384| > 0 for rational β, *)
+  (* since its roots are irrational (48 ± √1920 is not a square in Q). *)
+  (* First terms (M = 0), eigenvalues j = 0 and j = 1 only. *)
   (* *)
-  (* Still open in the standard Millennium Problem sense: *)
-  (* 1. Continuum limit (a → 0) — requires UV completion *)
-  (* 2. Infinite volume limit — thermodynamic limit of spectral gap *)
-  (* 3. Lorentz-covariant formulation — lattice breaks Lorentz symmetry *)
+  (* Horizon (not expressed by the formula below): *)
+  (* 1. Continuum limit (a → 0) *)
+  (* 2. Infinite volume limit *)
+  (* 3. Lorentz-covariant formulation *)
   forall beta, 0 < beta -> 0 < spectral_gap 1 beta 0.
 Proof. exact spectral_gap_pos_all_rational. Qed.
 
 (** The RG wall: gap vanishes along RG orbits *)
 Theorem rg_wall_persists :
-  (* The RG wall is real: gap_at_k → 0 as k → ∞ *)
-  (* But this does NOT contradict spectral_gap > 0: *)
-  (* gap_at_k measures the k-th RG iterate's gap, *)
-  (* while spectral_gap measures the FIXED lattice gap at given β *)
-  (* Both facts coexist: gap > 0 at every β, but → 0 along RG flow *)
+  (* Two quantities from two different models: *)
+  (* su2_gap_at_k is (2-x)²(2-2x) at x = β_k/8 and goes to 0; *)
+  (* spectral_gap 1 β 0 is |1 - β²/4 + β⁴/384| at a FIXED β. *)
+  (* The second fact therefore neither contradicts *)
+  (* nor repairs the first *)
   (forall beta eps, 0 < beta -> beta < 8 -> 0 < eps ->
     exists k : nat, su2_gap_at_k beta k < eps) /\
   (forall beta, 0 < beta -> 0 < spectral_gap 1 beta 0).
@@ -172,7 +172,7 @@ Qed.
 (*  PART IV: The complete eight levels                                        *)
 (* ========================================================================= *)
 
-(** ★ YANG-MILLS COMPLETE — THE FULL SYNTHESIS ★ *)
+(** Summary: ten facts about the models *)
 Theorem yang_mills_complete :
   (* L1: SU(2) lattice gauge theory *)
   (exists p q, ~ qeq (qmul p q) (qmul q p)) /\
@@ -192,9 +192,9 @@ Theorem yang_mills_complete :
   (* L7: No correction saves gap *)
   (forall beta m, 0 < beta -> beta < 8 -> 0 < m ->
     ~ exists delta, rg_compatible beta delta /\ preserves_gap delta m) /\
-  (* L8: P4 resolves — gap process is everywhere positive *)
+  (* L8: the same positivity once more, as the P4 reading *)
   (forall beta (k : nat), 0 < beta -> beta < 8 -> 0 < su2_gap_at_k beta k) /\
-  (* L9: Spectral gap > 0 for ALL rational β (no range restriction!) *)
+  (* L9: |1 - β²/4 + β⁴/384| > 0 for every rational β > 0 *)
   (forall beta, 0 < beta -> 0 < spectral_gap 1 beta 0).
 Proof.
   split; [exact qmul_noncommutative |].
@@ -211,15 +211,15 @@ Qed.
 
 (** What ToS proves about Yang-Mills *)
 Theorem what_tos_proves_about_ym :
-  (* PROVED: *)
-  (* • Spectral gap |t₀−t₁| > 0 for ALL rational β > 0 *)
-  (* • Mass gap positive at every finite lattice size *)
-  (* • RG process well-defined and Cauchy *)
+  (* The statement: |1 - β²/4 + β⁴/384| > 0 for every rational β > 0. *)
+  (* Facts of the imported files: *)
+  (* • su2_gap_at_k > 0 at every stage, and it goes to 0 *)
+  (* • the orbit of β is Cauchy *)
   (* • No RG-compatible correction preserves the gap *)
-  (* • String tension positive for all β > 0 *)
-  (* • Under P4: mass gap exists *)
-  (* • OS1-3 axioms satisfied; Wightman QFT constructed *)
-  (* OPEN (Millennium Problem proper): *)
+  (* • String tension 3/(4β) positive for all β > 0 *)
+  (* Horizon: *)
+  (* • the mass gap of the theory itself *)
+  (* • the OS and Wightman axioms (see YMLevel5Complete.v) *)
   (* • Continuum limit with UV completion *)
   (* • Infinite volume limit *)
   (* • Lorentz-covariant formulation *)
@@ -228,7 +228,7 @@ Proof. exact spectral_gap_pos_all_rational. Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~18 Qed, 0 Admitted                                                       *)
+(*  8 Qed, 0 Admitted                                                        *)
 (*                                                                            *)
 (*  Part I: positive_results (1)                                              *)
 (*  Part II: negative_results (1)                                              *)

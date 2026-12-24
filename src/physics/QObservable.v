@@ -4,15 +4,15 @@
 (*  Part of: Theory of Systems — Process Physics (Phase 3A)                 *)
 (*                                                                          *)
 (*  An observable is a process (nat → QMat dim dim) of symmetric matrices   *)
-(*  whose entries are component-wise Cauchy.  This models self-adjoint      *)
-(*  operators on finite-dimensional Hilbert spaces, discretized over Q.     *)
+(*  whose entries are component-wise Cauchy.  This models real symmetric     *)
+(*  operators on finite-dimensional spaces over Q (no complex entries).      *)
 (*                                                                          *)
 (*  Elements: QObservable, matrix entry access, identity/diagonal matrices  *)
 (*  Roles:    observable → measurable quantity in quantum mechanics         *)
 (*  Rules:    symmetry (self-adjoint), entry-wise Cauchy convergence        *)
 (*  Status:   diagonal observable | identity observable | general           *)
 (*                                                                          *)
-(*  STATUS: ~20 Qed, 0 Admitted                                            *)
+(*  STATUS: 16 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none (purely constructive over Q)                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -318,8 +318,8 @@ Qed.
 (*  SECTION 6: Eigenstates                                                  *)
 (* ========================================================================= *)
 
-(** An eigenstate of observable A with eigenvalue lambda:
-    A·ψ converges to λ·ψ component-wise *)
+(** An eigenstate of observable A with eigenvalue lambda: A·ψ and λ·ψ get
+    arbitrarily close component-wise (psi may be zero: no norm condition) *)
 Definition is_eigenstate {dim} (A : QObservable dim) (psi : QState dim) (lambda : Q) : Prop :=
   forall i, (i < dim)%nat ->
     forall eps, 0 < eps ->
@@ -349,7 +349,7 @@ Qed.
 (*  SECTION 7: Observable Equivalence                                       *)
 (* ========================================================================= *)
 
-(** Two observables are equivalent if their entries converge to the same limits *)
+(** Two observables are equivalent if their entries get arbitrarily close (one shared role-limit) *)
 Definition obs_equiv {dim} (A B : QObservable dim) : Prop :=
   forall i j, (i < dim)%nat -> (j < dim)%nat ->
     forall eps, 0 < eps ->

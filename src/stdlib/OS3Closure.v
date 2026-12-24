@@ -94,4 +94,4 @@ Proof.
   - exact os3_t0_pos_b1.
 Qed.
 
-Definition os3_closure_count := 12%nat.
+(* 24.12.2026: the counter os3_closure_count := 12 was removed: it did not equal the number of statements proved in this file (11). *)

@@ -1,11 +1,11 @@
 (* ========================================================================= *)
 (*        CONTINUUM OPERATOR — Integral Operator and Rank-3 Reduction         *)
 (*                                                                            *)
-(*  The transfer matrix at K→∞ becomes an integral operator T on L²[0,1]    *)
-(*  with kernel k(x,y) = 1 - 4(x-y)² (at β=8).                             *)
-(*                                                                            *)
-(*  KEY INSIGHT: k is degree-2 polynomial → Image(T) ⊆ span{1,x,x²}       *)
-(*  → rank ≤ 3 → eigenvalue problem is 3×3 rational matrix M.              *)
+(*  Intent: the K→∞ form of the transfer matrix, an integral operator T      *)
+(*  on [0,1] with kernel k(x,y) = 1 - 4(x-y)² (at β=8): a role-limit.        *)
+(*                                                                           *)
+(*  The operator, its image and its rank are not defined in this file;       *)
+(*  what is computed is the 3×3 rational matrix M below.                     *)
 (*                                                                            *)
 (*  M = A·H₃ where:                                                          *)
 (*    A = [[1,0,-4],[0,8,0],[-4,0,0]] (kernel coefficients)                  *)
@@ -14,7 +14,7 @@
 (*  Result: M = [[-1/3,-1/2,-7/15],[4,8/3,2],[-4,-2,-4/3]]                  *)
 (*  Trace(M) = 1                                                              *)
 (*                                                                            *)
-(*  STATUS: ~24 Qed, 0 Admitted                                              *)
+(*  STATUS: 23 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -26,7 +26,7 @@ Open Scope Q_scope.
 (*  PART I: Moment Integrals over [0,1]                                      *)
 (* ========================================================================= *)
 
-(** Standard moments: ∫₀¹ xⁿ dx = 1/(n+1) *)
+(** Values of ∫₀¹ xⁿ dx = 1/(n+1) for n ≤ 4, typed in; for n ≥ 5 the value is set to 0 *)
 Definition moment (n : nat) : Q :=
   match n with
   | O => 1 | S O => 1#2 | S (S O) => 1#3
@@ -226,13 +226,13 @@ Qed.
 (*  PART V: Rank and structural results                                      *)
 (* ========================================================================= *)
 
-(** Image(T) ⊆ span{1, x, x²} because kernel is degree-2 polynomial *)
+(** The trace again; a statement about the rank of T is not made here *)
 Theorem operator_rank_le_3 :
-  (* Trace of 3x3 matrix equals 1 — captures all eigenvalues *)
+  (* Trace of the 3x3 matrix equals 1: the sum of its eigenvalues *)
   cont_entry 0 0 + cont_entry 1 1 + cont_entry 2 2 == 1.
 Proof. exact cont_matrix_trace. Qed.
 
-(** rank = 3 because kernel coeff matrix A has det ≠ 0 *)
+(** The three diagonal entries of M; det A is not computed in this file *)
 Theorem operator_rank_eq_3 :
   (* Matrix entries verified: diagonal elements are -(1/3), 8/3, -(4/3) *)
   cont_entry 0 0 == -(1#3) /\ cont_entry 1 1 == 8#3 /\ cont_entry 2 2 == -(4#3).
@@ -259,7 +259,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~24 Qed, 0 Admitted                                                       *)
+(*  23 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: moment_0/1/2/3/4, moment_positive (6)                            *)
 (*  Part II: hilbert_symmetric, hilbert_positive (2)                          *)

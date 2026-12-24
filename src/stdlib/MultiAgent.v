@@ -2,14 +2,14 @@
 
     Theory of Systems -- Verified Standard Library (Batch 5)
 
-    Elements: agent states (nat -> Q), communication graph
+    Elements: agent states (nat -> Q); a graph is stored but not used in lemmas
     Roles:    agent_i -> Participant, graph -> CommunicationTopology
-    Rules:    consensus protocol (averaging over neighbors)
-    Status:   consensus_reached | converging | disconnected
+    Rules:    averaging of agents 0 and 1 (not over neighbors of a graph)
+    Status:   consensus_reached (converging, disconnected are not defined here)
 
     Connection: Graph.v -- communication topology
     Connection: GameTheory.v -- agents as strategic players
-    Connection: FixedPoint.v -- consensus = fixed point of averaging
+    Connection: FixedPoint.v -- equal values are fixed by averaging (two agents)
 
     STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -130,7 +130,7 @@ Proof.
   intros s. unfold two_agent_avg. simpl. lra.
 Qed.
 
-(** 6. If already at consensus, two_agent_avg is idempotent. *)
+(** 6. If agents 0 and 1 agree, two_agent_avg leaves agent 0 unchanged. *)
 Lemma two_agent_avg_idempotent : forall (s : AgentState),
   s 0%nat == s 1%nat ->
   two_agent_avg s 0%nat == s 0%nat.
@@ -138,7 +138,7 @@ Proof.
   intros s Heq. unfold two_agent_avg. simpl. lra.
 Qed.
 
-(** 7. Consensus is symmetric: permuting the agent list preserves consensus. *)
+(** 7. Consensus of a pair does not depend on the order of the pair. *)
 Lemma consensus_symmetric : forall (s : AgentState) (i j : nat),
   is_consensus s [i; j] -> is_consensus s [j; i].
 Proof.
@@ -160,7 +160,7 @@ Proof.
   subst. lra.
 Qed.
 
-(** 9. State range is nonneg when max >= min. *)
+(** 9. State range is nonneg if max >= min (this is a premise). *)
 Lemma state_range_nonneg : forall (s : AgentState) (agents : list nat),
   max_state s agents >= min_state s agents ->
   state_range s agents >= 0.
@@ -194,7 +194,7 @@ Proof.
   destruct (Q.min_spec v v) as [[H3 H4] | [H3 H4]]; rewrite H4; lra.
 Qed.
 
-(** 13. If already consensus, two_agent_avg preserves it. *)
+(** 13. Consensus after two_agent_avg (the premise is not used; see 3). *)
 Lemma consensus_fixpoint : forall (s : AgentState),
   is_consensus s [0%nat; 1%nat] ->
   is_consensus (two_agent_avg s) [0%nat; 1%nat].
@@ -237,7 +237,7 @@ Proof.
   split; lra.
 Qed.
 
-(** 18. Idempotent for agent 1 as well. *)
+(** 18. If agents 0 and 1 agree, two_agent_avg leaves agent 1 unchanged. *)
 Lemma two_agent_avg_idempotent_1 : forall (s : AgentState),
   s 0%nat == s 1%nat ->
   two_agent_avg s 1%nat == s 1%nat.

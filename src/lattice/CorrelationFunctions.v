@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (*                     CORRELATION FUNCTIONS                                 *)
-(*           Wick's theorem and cluster decomposition on lattice             *)
+(*           The sum over three pairings, evaluated on two sites             *)
 (*                                                                          *)
 (*  Part of: Theory of Systems - Coq Formalization (E/R/R Framework)        *)
 (*                                                                          *)
@@ -13,17 +13,17 @@
 (*  E/R/R INTERPRETATION:                                                   *)
 (*  =====================                                                   *)
 (*                                                                          *)
-(*  Correlation functions encode multi-point relationships:                 *)
+(*  Intended triad; in the file: the pairing sum wick_4pt and its values:    *)
 (*                                                                          *)
 (*    Elements = n-point correlators <φ(x1)...φ(xn)>                       *)
 (*    Roles    = Wick contractions (pairings), connected parts              *)
 (*    Rules    = Wick theorem (sum over pairings), cluster decomposition    *)
 (*                                                                          *)
-(*  PHYSICAL NOTE (P4):                                                     *)
-(*    For a free (Gaussian) field, ALL correlators reduce to products       *)
-(*    of 2-point functions via Wick's theorem.                              *)
-(*    The connected 4-point function vanishes — this IS the definition     *)
-(*    of a free field (no interactions).                                    *)
+(*  PHYSICAL NOTE (P4), background and not a statement of the file:          *)
+(*    For a free (Gaussian) field the correlators reduce to products         *)
+(*    of 2-point functions by Wick's theorem. Here the 4-point value is      *)
+(*    defined as this sum, so the connected part is zero by definition;      *)
+(*    a field and an average over it are not introduced.                     *)
 (*                                                                          *)
 (* ========================================================================= *)
 
@@ -100,8 +100,8 @@ Lemma connected_4pt_free_field :
   (G_chain2 0 0 * G_chain2 1 1 + 2 * G_chain2 0 1 * G_chain2 0 1) == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(* The cluster decomposition property: Wick = disconnected + connected,
-   and for a free field the connected part is zero *)
+(* The definition of wick_4pt written out for the arguments 0, 0, 1, 1;
+   the cluster property (factorization at large distance) is not stated *)
 Lemma wick_is_cluster :
   wick_4pt G_chain2 0 0 1 1 ==
   G_chain2 0 0 * G_chain2 1 1 + 2 * G_chain2 0 1 * G_chain2 0 1.

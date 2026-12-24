@@ -5,8 +5,8 @@ From ToS Require Import stdlib.ChainComplex.
 From ToS Require Import stdlib.SimplicialHomology.
 Open Scope Q_scope.
 
-(** Connect chain complex to ProcessLatticeTopology *)
-(** euler_S2 = 2 matches ProcessLatticeTopology euler = 2 *)
+(** The Euler number of the sphere from typed-in Betti numbers and from V - E + F *)
+(** (ProcessLatticeTopology.v is not imported; no comparison with it is proved) *)
 
 Theorem euler_S2_verified :
   euler_from_betti betti_S2 = 2%Z /\
@@ -17,7 +17,7 @@ Proof.
   - exact icosahedron_euler.
 Qed.
 
-(** Gauss-Bonnet: total_deficit = 2π·χ, with the approximation π ≈ 22/7 *)
+(** gauss_bonnet_predict χ is defined as 2·(22/7)·χ (22/7 stands for π; no deficits summed) *)
 (** For S²: 88/7 = 2·(22/7)·2 *)
 Theorem gauss_bonnet_S2 :
   gauss_bonnet_predict 2 == 88 # 7.
@@ -28,7 +28,7 @@ Theorem gauss_bonnet_torus :
   gauss_bonnet_predict 0 == 0.
 Proof. exact gb_torus. Qed.
 
-(** ★ ∂² = 0 machine-checked *)
+(** ★ ∂² = 0 machine-checked for one triangle *)
 Theorem boundary_squared_verified :
   mat_mul_entry triangle_d1 triangle_d2 0 0 == 0 /\
   mat_mul_entry triangle_d1 triangle_d2 1 0 == 0 /\
@@ -40,15 +40,15 @@ Proof.
   - exact triangle_d2_zero_20.
 Qed.
 
-(** ★ Homology as PROCESS:
-    At resolution K: chain complex C_K with boundary d_K
-    {H_n(C_K)}_K is a process: homology at each resolution
-    For stable topology: H_n constant for K >= K0 *)
+(** Intended reading (nothing of this is defined or proved in this file):
+    at resolution K: a chain complex C_K with boundary d_K;
+    {H_n(C_K)}_K as a process: homology at each resolution;
+    for a stable topology H_n would be constant from some K0 on *)
 
-(** The complete homological picture:
-    ∂² = 0 → H_n well-defined → β_n computable over Q
-    → χ = Σ(-1)^n β_n → Gauss-Bonnet → curvature integral
-    ALL machine-checked over Q. NO real analysis needed. *)
+(** What is collected below:
+    the alternating sums of typed-in Betti numbers of the sphere and the torus
+    and one value of the formula 2·(22/7)·χ.
+    Homology groups and curvature are not computed in this file. *)
 
 Theorem homology_complete :
   euler_from_betti betti_S2 = 2%Z /\

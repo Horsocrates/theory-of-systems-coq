@@ -7,8 +7,8 @@
     Rules:    payoff function (constitution: determines game)
     Status:   nash_equilibrium | dominated | pareto_optimal | unstable
 
-    Connection: FixedPoint.v -- Nash = fixed point of best-response
-    Connection: ConditionalProbability.v -- mixed strategies = probability distributions
+    Connection: FixedPoint.v -- is_nash: each p i is a best response to p itself (no import)
+    Connection: ConditionalProbability.v -- mixed strategies are not defined here
 
     STATUS: 25 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

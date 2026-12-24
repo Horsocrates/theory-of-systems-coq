@@ -1,8 +1,8 @@
 (** * MerminSquare.v — the Peres–Mermin magic square over ℤ: state-independent
       CONTEXTUALITY (the simplest Kochen–Specker proof).  No non-contextual value
       assignment satisfies the 3×3 array of constraints — and the contradiction
-      needs NEITHER a quantum state (unlike GHZ) NOR ±1 values: it holds over ANY
-      commutative ring.  Pure commutativity, zero continuum content.
+      needs NEITHER a quantum state (unlike GHZ) NOR ±1 values: it is proved for ALL
+      integers, and the argument uses only commutativity and 1 ≠ −1.  Zero continuum content.
 
     Elements: the 9 cell values; the row/column products ±1; the contradiction
               1 = −1 (L1 + P4)
@@ -23,11 +23,11 @@
     `ring` identity).  But the magic square forces the rows to multiply to +1,+1,+1
     and the columns to +1,+1,−1, so that equal product is +1 on one side and −1 on
     the other: 1 = −1.  The contradiction does NOT even use that the values are ±1 —
-    it holds for any commutative-ring assignment.  So the impossibility is
+     it holds for all integers, and in any commutative ring with 1 ≠ −1.  So the impossibility is
     state-independent AND value-independent: the sharpest, most finite-actual form of
     the quantum obstruction.  All ±1, all integers, all algebra — zero continuum.
 
-    (The quantum side IS realisable: the cells are 2-qubit Pauli products
+    (The quantum side, not formalized here, IS realisable: the cells are 2-qubit Pauli products
     [X⊗I, I⊗X, X⊗X; I⊗Y, Y⊗I, Y⊗Y; X⊗Y, Y⊗X, Z⊗Z], whose row/column products give
     exactly +I,+I,+I / +I,+I,−I — non-commuting operators meeting constraints no
     commutative value assignment can.  That is the quantum advantage: contextuality.)
@@ -57,7 +57,7 @@ Open Scope Z_scope.
 (** ★ No assignment of values to the nine cells satisfies all six product
     constraints (3 rows = +1, columns = +1,+1,−1).  The contradiction is pure
     commutativity — ∏rows = ∏cols — and needs NEITHER a state NOR ±1 values: it
-    holds for ANY integers (indeed any commutative ring).  This is the Kochen–Specker
+     holds for ANY integers (and in any commutative ring with 1 ≠ −1).  This is the Kochen–Specker
     theorem: no non-contextual value assignment exists. *)
 Theorem mermin_square_no_assignment :
   forall a11 a12 a13 a21 a22 a23 a31 a32 a33 : Z,
@@ -93,7 +93,7 @@ Qed.
 (** The Peres–Mermin square in one statement — state-independent, value-independent
     contextuality (Kochen–Specker):
       (a) no value assignment satisfies the magic square (the −1 column makes the
-          six constraints jointly impossible, over ANY commutative ring);
+          six constraints jointly impossible, over the integers);
       (b) yet with all-+1 products the array IS satisfiable — the obstruction is
           exactly the one −1, not any individual context. *)
 Theorem mermin_synthesis :

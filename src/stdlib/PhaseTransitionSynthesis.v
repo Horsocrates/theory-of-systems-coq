@@ -1,7 +1,7 @@
-(** * PhaseTransitionSynthesis.v -- Phase transition zoo comparison
-    Elements: all models compared, universality classes
-    Roles:    Same G_{ij}(K) formalism → different transition types
-    Rules:    Ising (2nd order) vs Potts (1st order) vs Clock
+(** * PhaseTransitionSynthesis.v -- Two gaps at beta = 1 and typed-in critical exponents
+    Elements: Potts and clock gaps, exponents of the Ising and three-state Potts models
+    Roles:    gap = difference of two eigenvalues at width 1; exponents are typed-in numbers
+    Rules:    comparison of the numbers; no phase transition is proved in this file
     Status:   Stdlib
     STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -20,12 +20,12 @@ Open Scope Q_scope.
 (*  MODEL COMPARISON                                                   *)
 (* ================================================================== *)
 
-(** Ising (width 1): gap = 2·sinh(β), β-dependent → interesting dynamics *)
+(** Ising (width 1): eigenvalues 2·cosh(β) and 2·sinh(β), gap = 2·exp(-β) *)
 (** Potts Q=3 (width 1): gap = 3, constant! Trivial 1D *)
 (** Clock Z₃ (width 1): gap = 3·exp(-β/2), decays with β *)
 
-(** All three: gap > 0 in 1D → no phase transition *)
-(** Phase transition only in 2D (strip width ≥ 2) *)
+(** Potts and clock at β=1: gap > 0 (width 1); Ising is not treated here *)
+(** A strip of any finite width has no phase transition; it needs unbounded width *)
 
 (** Gap comparison at β=1 *)
 Lemma potts_gap_at_1 :
@@ -41,10 +41,10 @@ Proof.
   - exact clock_gap_less_potts.
 Qed.
 
-(** Universality classes:
+(** Exponents of the planar models as listed in the literature, typed in as definitions:
     Ising ↔ Z₂ symmetry → ν=1, γ=7/4
     Potts Q=3 ↔ S₃ symmetry → ν=5/6, γ=13/9
-    Clock Z₃ ↔ Z₃ ≅ Potts Q=3 → same exponents *)
+    Clock Z₃ is the same model as Potts Q=3 up to a rescaling of β *)
 
 Lemma ising_exponents_exact :
   ising_nu == 1 /\ ising_gamma == 7#4 /\ ising_beta_mag == 1#8.
@@ -60,7 +60,7 @@ Proof.
   split; reflexivity.
 Qed.
 
-(** Different ν means different FSS convergence rates *)
+(** The typed-in ν of the Ising model is greater than that of Potts Q=3: 1 > 5/6 *)
 Lemma different_convergence :
   ising_nu > potts3_nu.
 Proof. unfold ising_nu, potts3_nu. lra. Qed.
@@ -81,7 +81,7 @@ Theorem phase_transition_zoo :
   potts3_lambda_plus 1 3 - potts3_lambda_minus 1 3 == 3 /\
   (* Clock: smaller, β-dependent gap *)
   clock3_lambda0 1 3 - clock3_lambda1 1 3 < 3 /\
-  (* Different exponents → different universality classes *)
+  (* The typed-in exponents ν differ *)
   ising_nu > potts3_nu /\
   (* Rushbrooke satisfied *)
   0 + 2 * ising_beta_mag + ising_gamma == 2.

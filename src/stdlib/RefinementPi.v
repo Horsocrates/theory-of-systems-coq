@@ -1,7 +1,7 @@
 (** * RefinementPi.v -- Process refinement for π
-    CLASSICAL: π = 3.14159... One number.
+    CLASSICAL: π = 3.14159... One number, here a role-limit.
     PROCESS:   π_Leibniz, π_Machin = different processes.
-    WITNESS:   Same limit π, different convergence rates.
+    WITNESS:   They differ at K = 0, 1; the common limit is not proved here.
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -68,7 +68,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  CONVERGENCE RATE COMPARISON                                        *)
+(*  STEP SIZES OF THE LEIBNIZ SERIES                                  *)
 (* ================================================================== *)
 
 (** Leibniz oscillation: |π₂ - π₁| *)
@@ -79,12 +79,12 @@ Proof. unfold convergence_rate. vm_compute. reflexivity. Qed.
 Lemma leibniz_osc_12 : convergence_rate leibniz_partial 1%nat == 4#5.
 Proof. unfold convergence_rate. vm_compute. reflexivity. Qed.
 
-(** Leibniz: oscillation DECREASES (convergent) *)
+(** Leibniz: the second step is smaller than the first one *)
 Lemma leibniz_rate_decreases :
   convergence_rate leibniz_partial 1%nat < convergence_rate leibniz_partial 0%nat.
 Proof. rewrite leibniz_osc_12, leibniz_osc_01. lra. Qed.
 
-(** ★ PI STRICT REFINEMENT *)
+(** ★ The two processes differ at K = 0 and K = 1 *)
 Theorem pi_strict_refinement :
   (* Different at K=0 *)
   ~ (leibniz_partial 0%nat == machin_partial 0%nat) /\

@@ -1,7 +1,7 @@
-(** * GreenGauge.v -- Gauge correlator IS a Green's function
+(** * GreenGauge.v -- Gauge correlator as a power of the ratio of two eigenvalues
     Elements: qpow_nat, transfer_as_mat2, correlator_as_green_ratio
-    Roles:    full_correlation = G_{11}(K)/G_{00}(K) in eigenbasis
-    Rules:    All gauge theory = Green's function processes
+    Roles:    correlator := (eigenvalue 1 / eigenvalue 0)^K; meant as G_{11}/G_{00}
+    Rules:    Values at K = 0, 1 and the step rule; equality with green is not stated
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -46,10 +46,10 @@ Definition transfer_as_mat2 (beta : Q) (M_trunc : nat) : Mat2 :=
     else 0.
 
 (* ================================================================== *)
-(*  CORRELATOR = RATIO OF GREEN'S FUNCTIONS                            *)
+(*  CORRELATOR = POWER OF THE RATIO OF EIGENVALUES                    *)
 (* ================================================================== *)
 
-(** C(K) = G_{11}(K) / G_{00}(K) = (λ₁/λ₀)^K *)
+(** C(K) := (λ₁/λ₀)^K; that it equals G_{11}(K) / G_{00}(K) is not proved here *)
 Definition correlator_as_green_ratio (beta : Q) (M_trunc : nat) (K : nat) : Q :=
   qpow_nat (transfer_eigenvalue 1%nat beta M_trunc / transfer_eigenvalue 0%nat beta M_trunc) K.
 
@@ -69,15 +69,15 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PARTITION FUNCTION = TRACE OF GREEN'S FUNCTION                     *)
+(*  PARTITION FUNCTION AS A WEIGHTED SUM OF TWO POWERS                *)
 (* ================================================================== *)
 
-(** Z(K) = Σ (2j+1)·G_{jj}(K) = λ₀^K + 3·λ₁^K (for J=1 truncation) *)
+(** Z(K) := λ₀^K + 3·λ₁^K, meant as Σ (2j+1)·G_{jj}(K) for two values of j *)
 Definition partition_as_trace (beta : Q) (M_trunc : nat) (K : nat) : Q :=
   qpow_nat (transfer_eigenvalue 0%nat beta M_trunc) K +
   3 * qpow_nat (transfer_eigenvalue 1%nat beta M_trunc) K.
 
-(** At K=0: Z = 1 + 3 = 4 (number of spin-1 states) *)
+(** At K=0: Z = 1 + 3 = 4 (the two weights add up) *)
 Lemma partition_at_0 : forall beta M_trunc,
   partition_as_trace beta M_trunc 0 == 4.
 Proof.
@@ -94,14 +94,14 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  MASS GAP FROM GREEN'S FUNCTION                                     *)
+(*  GAP AS 1 - C(1)                                                   *)
 (* ================================================================== *)
 
 (** gap ≈ 1 - C(1) = 1 - λ₁/λ₀ (linear approximation of -ln) *)
 Definition gap_from_green (beta : Q) (M_trunc : nat) : Q :=
   1 - correlator_as_green_ratio beta M_trunc 1.
 
-(** Gap is related to return time: how fast excited state decays *)
+(** The gap in terms of the two eigenvalues *)
 Lemma gap_from_correlator : forall beta M_trunc,
   gap_from_green beta M_trunc ==
     1 - transfer_eigenvalue 1%nat beta M_trunc / transfer_eigenvalue 0%nat beta M_trunc.
@@ -121,7 +121,7 @@ Proof. unfold correlator_as_green_ratio. simpl. reflexivity. Qed.
 Lemma gauge_partition_concrete : partition_as_trace 1 0%nat 0 == 4.
 Proof. unfold partition_as_trace. simpl. ring. Qed.
 
-(** Correlator decreasing: C(K+1) = C(1)·C(K) for diagonal transfer *)
+(** Step rule: C(K+1) = C(1)·C(K); that C decreases is not proved here *)
 Lemma correlator_multiplicative : forall beta M K,
   correlator_as_green_ratio beta M (S K) ==
   (transfer_eigenvalue 1%nat beta M / transfer_eigenvalue 0%nat beta M) *

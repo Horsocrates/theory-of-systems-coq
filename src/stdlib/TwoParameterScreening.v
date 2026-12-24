@@ -1,7 +1,7 @@
 (** * TwoParameterScreening.v — Two-Parameter Screening Model
     Elements: Z_eff with two Padé terms, He/Li parameter sets, constraints
-    Roles:    Extend single-parameter screening to two-term model for accuracy
-    Rules:    Z_eff_two = 1 + c1*pade22(i/(r1*M)) + c2*pade22(i/(r2*M))
+    Roles:    Two-term screening formula; parameters chosen by hand, checked at i = 0
+    Rules:    Z_eff_two = 1 + c1*pade22(i/(r1*M)) + c2*pade22(i/(r2*M)); far: back to Z
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026

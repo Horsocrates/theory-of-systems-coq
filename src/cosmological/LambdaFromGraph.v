@@ -1,15 +1,15 @@
-(** * LambdaFromGraph.v — Cosmological constant from mode graph
+(** * LambdaFromGraph.v — Average vacuum energy per mode
     Elements: vacuum_density, density for N=2,4,8
     Roles:    vacuum energy distributed over modes → finite density
-    Rules:    density bounded, converges, no vacuum catastrophe
+    Rules:    E/N = 1/2 for the pairs (1,2), (2,4), (4,8)
     STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    THE COSMOLOGICAL CONSTANT PROBLEM:
-    QFT predicts vacuum energy ~ 10^120 too large.
-    ToS resolution: vacuum energy is DISTRIBUTED across graph modes.
-    E_vac grows with N, but density = E_vac/N stays bounded.
-    No catastrophe because energy is per-mode, not absolute.
+    THE COSMOLOGICAL CONSTANT PROBLEM (background): the estimated vacuum energy
+    per VOLUME exceeds the observed one by ~10^120 (numerical value, not a theorem).
+    INTENDED READING: on a graph the energy is distributed over the modes.
+    In the file: the average PER MODE, E/N; it stays 1/2 when E and N double.
+    The energy per volume, and the constant itself: horizon.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -42,7 +42,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  DENSITY BOUNDED                                                  *)
 (* ================================================================ *)
 
-(** Density is positive when E_vac > 0 and N > 0 *)
+(** The density for E = 1, N = 2 is positive *)
 Lemma density_positive_concrete :
   0 < vacuum_density 1 2.
 Proof. vm_compute. reflexivity. Qed.
@@ -61,21 +61,21 @@ Lemma density_bounded_8 :
 Proof. vm_compute. discriminate. Qed.
 
 (* ================================================================ *)
-(*  DENSITY CONVERGES                                                *)
+(*  THREE EQUAL DENSITIES                                           *)
 (* ================================================================ *)
 
-(** All three densities are equal: convergence to 1/2 *)
+(** All three densities are equal to 1/2 *)
 Lemma density_converges :
   vacuum_density 1 2 == vacuum_density 2 4 /\
   vacuum_density 2 4 == vacuum_density 4 8.
 Proof. vm_compute. split; reflexivity. Qed.
 
 (* ================================================================ *)
-(*  NO VACUUM CATASTROPHE                                            *)
+(*  THE AVERAGE PER MODE DOES NOT CHANGE                            *)
 (* ================================================================ *)
 
-(** The catastrophe in QFT: summing all modes gives huge energy.
-    In ToS: energy grows, but density stays finite because modes grow too. *)
+(** The total E doubles together with N, so the average per mode is the same.
+    (For a fixed volume the energy per volume doubles too: horizon.) *)
 Lemma no_vacuum_catastrophe :
   (* E_vac doubles when N doubles, but density stays the same *)
   vacuum_density 1 2 == vacuum_density 2 4 /\
@@ -83,10 +83,10 @@ Lemma no_vacuum_catastrophe :
   vacuum_density 4 8 == 1#2.
 Proof. vm_compute. split; [| split]; reflexivity. Qed.
 
-(** P4 resolves: finite graph → finite modes → finite density *)
+(** Two of the values above, read through P4 *)
 Lemma P4_resolves :
-  (* P4 says: only finitely many modes are actual.
-     Therefore vacuum energy is finite, density is bounded. *)
+  (* P4 reading: only finitely many modes are actual at each stage,
+     so the energy of each stage is a finite number. *)
   0 < vacuum_density 1 2 /\
   vacuum_density 4 8 == 1#2.
 Proof. vm_compute. split; reflexivity. Qed.
@@ -98,12 +98,12 @@ Proof. vm_compute. split; reflexivity. Qed.
 Theorem lambda_from_graph_synthesis :
   (* Density = E_vac / N *)
   vacuum_density 1 2 == 1#2 /\
-  (* Density converges as graph grows *)
+  (* The three densities are equal *)
   vacuum_density 1 2 == vacuum_density 2 4 /\
   vacuum_density 2 4 == vacuum_density 4 8 /\
-  (* No catastrophe: density bounded *)
+  (* The density at N = 8 is at most 1 *)
   vacuum_density 4 8 <= 1 /\
-  (* P4 finite actuality → finite density *)
+  (* The density at N = 2 is positive *)
   0 < vacuum_density 1 2.
 Proof.
   split; [exact density_2 |

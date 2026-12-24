@@ -1,7 +1,7 @@
 (** * FiniteSizeSynthesis.v -- Grand Synthesis of Finite-Size Corrections
     Elements: All finite-size correction results combined
     Roles:    Unified view: box, Ising, walk, spacing, process refinement
-    Rules:    Finite-size effects are significant, computable, and decrease with K/N
+    Rules:    exact examples; comparisons of neighbouring sizes in three models
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -47,15 +47,15 @@ Qed.
 (*  CONVERGENCE PATTERN                                                *)
 (* ================================================================== *)
 
-(** Box: corrections decrease with K *)
+(** Box: the negative correction at K=2 is below the one at K=3 (smaller in size at K=3) *)
 Lemma box_convergence : correction_scaling 2 < correction_scaling 3.
 Proof. exact correction_scaling_decreases. Qed.
 
-(** Ising: corrections decrease with N *)
+(** Ising: the correction at N=3 is below the one at N=2 *)
 Lemma ising_convergence : ising_correction 3 < ising_correction 2.
 Proof. exact correction_decreasing_2_3. Qed.
 
-(** Walk: return probabilities decrease with K *)
+(** Walk: the return probability at K=4 is below the one at K=3 *)
 Lemma walk_convergence : P_return 4 < P_return 3.
 Proof. exact P_decreasing_3_4. Qed.
 
@@ -83,7 +83,7 @@ Theorem finite_size_grand_synthesis :
   (* Box: negative correction, bounded *)
   correction_K2 == -(79#1296) /\
   correction_K2 < 0 /\
-  (* Ising: exponential decay *)
+  (* Ising: the value at N=3, below 1/2 *)
   ising_correction 3 == 21952#50653 /\
   ising_correction 3 < 1#2 /\
   (* Walk: decreasing return probability *)
@@ -92,7 +92,7 @@ Theorem finite_size_grand_synthesis :
   (* Spacing: bounded deviation *)
   deviation_K5 == 101#336 /\
   0 < deviation_K5 /\
-  (* Process refinement: all corrections significant *)
+  (* Two of the fractions exceed 1/20 *)
   (79#1296) > (1#20) /\
   (21952#50653) > (1#20).
 Proof.

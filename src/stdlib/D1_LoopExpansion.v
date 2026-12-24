@@ -123,4 +123,4 @@ Proof.
   - exact loop_decreasing_23.
 Qed.
 
-Definition loop_expansion_count := 16%nat.
+(* 24.12.2026: the counter loop_expansion_count := 16 was removed: it did not equal the number of statements proved in this file (13). *)

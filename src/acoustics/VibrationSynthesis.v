@@ -1,15 +1,15 @@
-(** * VibrationSynthesis.v — Grand synthesis: vibration unifies 6 domains
+(** * VibrationSynthesis.v — One step of a wave on one vertex is next_state
     Elements: vibration-wave connection, phonon, compression, thermal
     Roles:    ONE concept (L1-L5 tension) → acoustics, QFT, thermo, compression
-    Rules:    each connection proved or follows from proved theorems
+    Rules:    one vertex and zero damping: theorems; the others: examples (reading)
     STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    GRAND THEOREM:
+    THE READING (only the second line has a theorem below):
     Vibration = L1-L5 tension.
-    Wave = vibration + coupling.
+    Wave = vibration + coupling (no neighbours: vibration).
     Sound = wave + perception.
-    Phonon = quantized vibration mode.
+    Phonon = vibration mode with an occupation number.
     Particle = phonon on distinction graph.
     Compression = mode selection.
     Thermal equilibrium = distributed tension.
@@ -44,7 +44,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  2. PHONON = QUANTIZED VIBRATION MODE                             *)
+(*  2. PHONON ENERGY = FREQUENCY TIMES NUMBER                       *)
 (* ================================================================ *)
 
 (** Number of phonon modes = number of graph vertices *)
@@ -64,7 +64,7 @@ Proof. unfold phonon_energy. ring. Qed.
 (*  3. COMPRESSION = MODE SELECTION                                  *)
 (* ================================================================ *)
 
-(** Spectral energy with truncation: keep 2 of 4 modes *)
+(** Spectral energy with truncation: keep 1 of 4 modes *)
 Lemma truncated_energy :
   spectral_energy (0::1::0::0::nil) omega_sq_4 == 2.
 Proof. vm_compute. reflexivity. Qed.
@@ -80,28 +80,28 @@ Lemma compression_loses_energy :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================ *)
-(*  4. THERMAL = DISTRIBUTED TENSION                                 *)
+(*  4. HALF-SUM OVER THE LIST OF SQUARED FREQUENCIES                *)
 (* ================================================================ *)
 
-(** Zero-point energy: E_0 = Sum omega_k / 2 *)
+(** Half of the sum of a list; below it is applied to the SQUARES omega^2 *)
 Definition zero_point_energy (omegas : list Q) : Q :=
   fold_left (fun acc w => acc + w / 2) omegas 0.
 
 Lemma zpe_chain4 : zero_point_energy omega_sq_4 == 4.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Zero-point energy > 0: vacuum is NOT silent *)
+(** The half-sum is > 0 (with the frequencies it is 1 + sqrt 2, a role-limit) *)
 Lemma vacuum_not_silent : 0 < zero_point_energy omega_sq_4.
 Proof. rewrite zpe_chain4. lra. Qed.
 
 (* ================================================================ *)
-(*  5. DAMPING CONNECTS VIBRATION → WAVE → SOUND                    *)
+(*  5. ZERO DAMPING AND ONE DAMPED STEP                             *)
 (* ================================================================ *)
 
 Lemma damping_connects :
-  (* Undamped: eternal vibration (no sound) *)
+  (* Zero damping: the two formulas coincide *)
   (forall k d0 d1, damped_next k 0 d0 d1 == next_state k d0 d1) /\
-  (* Damped: amplitude decreases (energy → wave → sound) *)
+  (* One damped step gives -1/10 (without damping the same step gives 0) *)
   Qabs (damped_next 2 (1#10) 0 1) < 1.
 Proof.
   split; [exact undamped_is_standard | exact damped_decreasing].
@@ -115,13 +115,13 @@ Theorem vibration_grand_synthesis :
   (* 1. Vibration = single-vertex wave equation *)
   (forall k d0 d1,
     wave_step (k/2) 1 (fun _ => d0) (fun _ => d1) 0 == next_state k d0 d1) /\
-  (* 2. Phonon modes finite (P4) *)
+  (* 2. n_modes 64 = 64 (by definition) *)
   n_modes 64 = 64%nat /\
   (* 3. Compression loses energy (mode selection) *)
   spectral_energy [0;1;0;0] omega_sq_4 < spectral_energy [1;1;1;1] omega_sq_4 /\
-  (* 4. Vacuum not silent (zero-point energy > 0) *)
+  (* 4. The half-sum of omega^2 is positive *)
   0 < zero_point_energy omega_sq_4 /\
-  (* 5. Undamped = eternal, damped = decays *)
+  (* 5. Zero damping gives next_state; one damped step *)
   (forall k d0 d1, damped_next k 0 d0 d1 == next_state k d0 d1) /\
   Qabs (damped_next 2 (1#10) 0 1) < 1.
 Proof.
@@ -134,16 +134,16 @@ Proof.
 Qed.
 
 (**
-  ONE CONCEPT UNIFIES SIX DOMAINS:
+  EXAMPLES FROM SIX DOMAINS (one word, no common object yet):
 
-  DOMAIN              VIBRATION ASPECT          FILE
+  DOMAIN              EXAMPLE                   FILE
   Acoustics           wave on graph             WavePropagation.v
-  Quantum field       phonon = quantized mode   this file
-  Thermodynamics      distributed tension       this file (zpe)
+  Quantum field       frequency times number    this file
+  Thermodynamics      half-sum of the list      this file (zpe)
   Data compression    mode selection            this file
-  Vacuum physics      irreducible tension       this file (vacuum_not_silent)
-  Music theory        eigenvalue ratios         Harmony.v
+  Vacuum physics      half-sum is positive      this file (vacuum_not_silent)
+  Music theory        frequency ratios          Harmony.v
 
-  Vibration = L1-L5 tension.
-  = the most fundamental repeating act in the universe.
+  Intended reading: vibration = L1-L5 tension.
+  A common object with these six as cases: horizon.
 *)

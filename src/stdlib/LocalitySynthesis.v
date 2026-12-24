@@ -1,4 +1,4 @@
-(** * LocalitySynthesis.v -- Grand synthesis: locality determines spectrum
+(** * LocalitySynthesis.v -- Local and full linking: entries at distance 2 and trace squares at K=3
     Elements: locality_grand_synthesis, bandwidth_determines_spectrum
     Roles:    Combines LocalityTridiag and NonLocalSpectrum results
     Rules:    Imports LocalityTridiag, NonLocalSpectrum. All Qed, no Admitted.
@@ -31,28 +31,28 @@ Lemma biharmonic_wider : biharmonic_1d 10 O (S (S O)) == 10000.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  SPECTRAL CONSEQUENCES                                               *)
+(*  TRACES OF SQUARES FOR THREE NODES                                 *)
 (* ================================================================== *)
 
-(** More connections => larger trace_sq *)
+(** At K=3 the full matrix has the larger trace_sq: 4 < 6 *)
 Lemma connections_increase_trace_sq :
   trace_sq_tri_3 < trace_sq_mf_3.
 Proof.
   rewrite trace_sq_tri_3_val, trace_sq_mf_3_val. lra.
 Qed.
 
-(** Both have trace = 0 for K=3 (off-diagonal only matrices) *)
+(** Mean-field has trace = 0 for K=3; the same for the tridiagonal matrix is not stated here *)
 Lemma both_traceless :
   trace_mf_3 == 0.
 Proof. exact trace_mf_3_val. Qed.
 
-(** Bandwidth determines correlation strength *)
+(** Traces of squares at K=3: 4 for bandwidth 1, 6 for the full matrix *)
 Theorem bandwidth_determines_spectrum :
   (* Tridiag: bandwidth 1, trace_sq = 4 *)
   trace_sq_tri_3 == 4 /\
   (* Full: bandwidth K-1, trace_sq = 6 *)
   trace_sq_mf_3 == 6 /\
-  (* More bandwidth => more correlations *)
+  (* The first is less than the second *)
   trace_sq_tri_3 < trace_sq_mf_3.
 Proof.
   split; [| split].
@@ -65,7 +65,7 @@ Qed.
 (*  GRAND SYNTHESIS                                                     *)
 (* ================================================================== *)
 
-(** Locality → tridiagonal → specific spectrum properties *)
+(** Three matrix entries at distance 2 and one comparison of trace squares *)
 Theorem locality_grand_synthesis :
   (* Laplacian is strictly local *)
   laplacian_1d 10 O (S (S O)) == 0 /\
@@ -73,7 +73,7 @@ Theorem locality_grand_synthesis :
   mean_field O (S (S O)) == 1 /\
   (* Biharmonic extends locality *)
   biharmonic_1d 10 O (S (S O)) == 10000 /\
-  (* Non-locality increases spectral weight *)
+  (* trace_sq at K=3: 4 < 6 *)
   trace_sq_tri_3 < trace_sq_mf_3.
 Proof.
   split; [| split; [| split]].
@@ -88,7 +88,7 @@ Theorem physics_connection :
   trace_lap_3 == 600 /\
   (* Mean-field traceless *)
   trace_mf_3 == 0 /\
-  (* Locality gap: tridiag has fewer correlations *)
+  (* trace_sq at K=3 again: 4 < 6 *)
   trace_sq_tri_3 < trace_sq_mf_3.
 Proof.
   split; [| split].

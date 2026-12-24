@@ -1,15 +1,15 @@
 (** * ThermalFromModes.v — Temperature and entropy from vibration mode distribution
-    Elements: ModeState, mode_energy, temperature, energy_variance, active_modes
-    Roles:    ONE mode excited = pure tone = low entropy; ALL = noise = high entropy
-    Rules:    Temperature = energy/modes. Entropy ~ #active modes. Derived from L1-L5.
+    Elements: pure_tone_4, thermal_4, temperature, energy_variance_simple, active_modes
+    Roles:    ONE mode excited = pure tone; ALL = noise; the count of active modes
+    Rules:    Temperature = energy/modes. Entropy, a derivation from L1-L5: horizon.
     STATUS:   12 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    THERMAL = DISTRIBUTED L1-L5 TENSION.
-    Pure tone: tension concentrated in one mode → structured, ordered.
-    Noise: tension distributed across all modes → unstructured, disordered.
-    Temperature = average tension per mode.
-    Entropy = "how evenly is tension distributed?"
+    INTENDED READING: thermal = tension spread over the modes.
+    In the file, pure tone: amplitudes 2, 0, 0, 0 (one active mode).
+    In the file, noise: amplitudes 1, 1, 1, 1 (four active modes).
+    The sum of a^2 * w is 4 in both cases (all w = 1).
+    Evenness is measured by the variance of the amplitudes: 3/4 against 0.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List PeanoNat.
@@ -51,7 +51,7 @@ Definition active_modes (amps : list Q) (thr : Q) : nat :=
   active_modes_aux amps thr.
 
 (* ================================================================ *)
-(*  ENTROPY: PURE TONE LOW, THERMAL HIGH                             *)
+(*  ACTIVE MODES: PURE TONE 1, THERMAL 4                            *)
 (* ================================================================ *)
 
 Lemma pure_tone_one_active :
@@ -67,7 +67,7 @@ Lemma more_active_more_entropy :
 Proof. vm_compute. lia. Qed.
 
 (* ================================================================ *)
-(*  ENERGY VARIANCE                                                  *)
+(*  VARIANCE OF THE AMPLITUDES                                      *)
 (* ================================================================ *)
 
 Fixpoint sum_sq (l : list Q) : Q :=
@@ -138,7 +138,7 @@ Theorem thermal_from_modes_synthesis :
   (* Same total energy *)
   total_energy_modes omega_4 pure_tone_4 ==
     total_energy_modes omega_4 thermal_4 /\
-  (* Temperature = energy/modes *)
+  (* Temperature = energy/modes, at the typed-in values 8 and 4 *)
   temperature 8 4 == 2.
 Proof.
   split; [exact pure_tone_one_active |

@@ -1,6 +1,6 @@
-(** * ProcessRefinementSynthesis.v -- The principle across all domains
-    "Limit loses information. Process preserves."
-    Six witnesses, six domains, all machine-checked.
+(** * ProcessRefinementSynthesis.v -- Pairs of processes that differ at a given step
+    Thesis: "Limit loses information. Process preserves."
+    Proved: the differences in five pairs and 1 < 10 < 100; common role-limits are not proved here.
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -22,9 +22,9 @@ Open Scope Q_scope.
 (* ================================================================== *)
 
 (** 1. ENTROPY: diag(2,1) vs diag(2,-1)
-       Same λ_max = 2, same h_top.
-       Different traces: 3 ≠ 1 at K=1.
-       Process is strictly finer. *)
+       Same λ_max = 2 (not in the theorem below).
+       Different traces: 3 ≠ 1 at K=1; equal at K=2 (5 = 5).
+       The traces grow without bound; equal entropy is not proved here. *)
 
 (** 2. EIGENVALUE: diag(3,1) vs diag(3,2)
        Same λ_max = 3.
@@ -32,9 +32,9 @@ Open Scope Q_scope.
        Rate = |λ₂/λ₁|: 1/3 vs 2/3. *)
 
 (** 3. π: Leibniz vs Machin
-       Same limit π.
-       Different at K=0: 4 ≠ 3104/239.
-       Leibniz: O(1/K). Machin: O(1/25^K). *)
+       Both have the role-limit π (textbook, not proved here).
+       Different at K=0: 4 ≠ 3804/1195.
+       Leibniz: O(1/K). Machin: O(1/25^K) (textbook rates). *)
 
 (** 4. √2: Newton vs CF
        Same limit √2.
@@ -42,10 +42,10 @@ Open Scope Q_scope.
        Quality: Newton 1/144, CF 1/25. Newton 5.8× better. *)
 
 (** 5. INTEGRAL: constant vs linear
-       Same integral = 1/2.
+       Role-limit 1/2 for both (not proved here).
        Constant: S_K = 1/2 (exact from K=0).
-       Linear: S_K = (K-1)/(2K) → 1/2.
-       Rate = variation of function. *)
+       Linear: S_K = K/(2(K+1)): 0 at K=0, below 1/2 at every K.
+       The error of the second is 1/(2(K+1)). *)
 
 (* ================================================================== *)
 (*  CROSS-DOMAIN STRICT REFINEMENT                                     *)
@@ -96,7 +96,7 @@ Theorem newton_beats_cf :
   sqrt2_quality (sqrt2_newton 2%nat) < sqrt2_quality (sqrt2_cf 2%nat).
 Proof. exact newton_better_at_2. Qed.
 
-(** Leibniz: rate decreases *)
+(** Leibniz: the step from K=1 to 2 is shorter than from K=0 to 1 (4/5 < 4/3) *)
 Theorem leibniz_converges :
   convergence_rate leibniz_partial 1%nat < convergence_rate leibniz_partial 0.
 Proof. exact leibniz_rate_decreases. Qed.
@@ -133,9 +133,9 @@ Proof.
   - exact info_loss_10x10.
 Qed.
 
-(** ★ THE PUNCHLINE:
-    ZFC:  "Two objects with the same invariant are the same."
+(** THE POINT:
+    A real number, taken as a class of Cauchy sequences, forgets the sequence.
     ToS:  "Two objects with the same LIMIT may be DIFFERENT PROCESSES."
 
-    This is not philosophy. These are theorems.
-    Six witnesses across six domains. All machine-checked. *)
+    Proved in this file: the differences of the processes, at one step each.
+    The common role-limits are textbook facts, not theorems of this file. *)

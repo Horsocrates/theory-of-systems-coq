@@ -1,7 +1,7 @@
-(** * ExpandingGraph.v -- Expanding graph cosmology
-    Elements: Hubble parameter, matter density, vacuum density
-    Roles:    expansion = vertex addition; matter dilutes, vacuum constant
-    Rules:    dark energy dominates late, matter dominates early
+(** * ExpandingGraph.v -- Expanding graph: densities for a growing N
+    Elements: hubble, matter_density_cosm, vacuum_density_cosm, total_density_cosm
+    Roles:    expansion = vertex addition; matter dilutes, vacuum constant (put in as 1/2)
+    Rules:    vacuum above matter at N = 100, matter above vacuum at N = 2 (M = 10)
     STATUS:   10 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 *)
@@ -28,7 +28,7 @@ Definition total_density_cosm (M N : nat) : Q :=
   matter_density_cosm M N + vacuum_density_cosm.
 
 (* ================================================================ *)
-(*  THEOREM 1: Expansion is positive                                 *)
+(*  THEOREM 1: Expansion from 100 to 110 vertices is positive       *)
 (* ================================================================ *)
 
 Theorem expansion_positive :
@@ -38,7 +38,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 2: Matter dilutes with expansion                         *)
+(*  THEOREM 2: Matter density 10/N is smaller at N=200 than at 100  *)
 (* ================================================================ *)
 
 Theorem matter_dilutes :
@@ -48,7 +48,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 3: Vacuum density is constant                            *)
+(*  THEOREM 3: Vacuum density is 1/2 by definition                  *)
 (* ================================================================ *)
 
 Theorem vacuum_constant :
@@ -58,7 +58,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 4: Dark energy dominates at late times (large N)         *)
+(*  THEOREM 4: At N=100 (M=10) the vacuum density is the larger one *)
 (* ================================================================ *)
 
 Theorem dark_energy_dominates_late :
@@ -69,7 +69,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 5: Matter dominates at early times (small N)             *)
+(*  THEOREM 5: At N=2 (M=10) the matter density is the larger one   *)
 (* ================================================================ *)
 
 Theorem matter_dominates_early :
@@ -112,7 +112,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 9: Vacuum fraction grows with N                          *)
+(*  THEOREM 9: Vacuum fraction: 5/6 at N=100, 1/11 at N=2           *)
 (* ================================================================ *)
 
 Theorem vacuum_fraction_grows :

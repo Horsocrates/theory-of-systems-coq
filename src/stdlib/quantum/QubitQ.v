@@ -2,7 +2,7 @@
 
     Elements: Pauli X, Pauli Z, unnormalized Hadamard matrix entries
     Roles:    gate action on computational basis states
-    Rules:    X^2 = I; H_u^2 = 2I; Born rule probability = 1/2
+    Rules:    row 0 of X^2 is (1,0), row 0 of H_u^2 is (2,0); one probability 1/2
     Status:   verified | single-qubit gates
 
     STATUS: 12 Qed, 0 Admitted, 0 axioms
@@ -94,7 +94,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem pauli_Z_11 : pauli_Z 1%nat 1%nat == -(1).
 Proof. vm_compute. reflexivity. Qed.
 
-(** XZ + ZX = 0 at (0,0): anticommutation *)
+(** Entry (0,0) of XZ + ZX is 0; the other entries are not checked *)
 Theorem xz_anticommute_00 :
   (pauli_X 0%nat 0%nat * pauli_Z 0%nat 0%nat +
    pauli_X 0%nat 1%nat * pauli_Z 1%nat 0%nat) +

@@ -1,7 +1,7 @@
-(** * GreenDeepSynthesis.v -- Grand unification: spectral + resolvent + path + det
+(** * GreenDeepSynthesis.v -- Four views of one matrix: spectral, resolvent, path, det
     Elements: All four views unified through golden mean matrix
-    Roles:    G_{ij}(K) simultaneously encodes spectrum, resolvent, paths, det
-    Rules:    One matrix, four perspectives, all verified over Q
+    Roles:    trace/det, the polynomial 1-pz+qz^2, path sums, determinants of powers
+    Rules:    one matrix, four views, checked at single powers over Q
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -34,7 +34,7 @@ Proof.
   split; [exact golden_char_q|exact green_golden_00_6].
 Qed.
 
-(** View 2: Resolvent — generating function of G *)
+(** View 2: Resolvent — the denominator 1 - z - z^2 of the generating function *)
 Theorem golden_resolvent_view :
   resolvent_det golden 0 == 1 /\
   resolvent_det golden 1 == -(1) /\
@@ -44,13 +44,13 @@ Proof.
   split; [exact resolvent_det_golden_1|exact golden_discriminant].
 Qed.
 
-(** View 3: Path integral — paths sum to Green's function *)
+(** View 3: Path integral — two paths of length 2 sum to G_00(2) *)
 Theorem golden_path_view :
   path_weight golden [0%nat; 0%nat; 0%nat] +
   path_weight golden [0%nat; 1%nat; 0%nat] == green golden 0%nat 0%nat 2.
 Proof. exact golden_path_sum_K2. Qed.
 
-(** View 4: Determinant — Cassini identity *)
+(** View 4: Determinant — the sign (-1)^K at K = 5 *)
 Theorem golden_det_view :
   det2 golden == -(1) /\
   det2 (mat2_pow golden 5) == GreenDeterminant.qpow (-(1)) 5.
@@ -85,7 +85,7 @@ Proof.
   split; [exact ck_golden_00_2_2|exact golden_path_sum_K2].
 Qed.
 
-(** Resolvent ↔ Det: poles = eigenvalues, discriminant classifies *)
+(** Discriminant 5 and |det| = 1 (the poles would be the inverse eigenvalues) *)
 Lemma resolvent_det_connection :
   discriminant golden == 5 /\
   is_conservative golden.
@@ -135,7 +135,7 @@ Proof.
   split; [exact full_has_pole_half|exact det_full].
 Qed.
 
-(** Fibonacci identity F(6) = 13 verified through all paths *)
+(** The Fibonacci number F(7) = 13 (F(1) = F(2) = 1) as G_00(6), obtained in two ways *)
 Lemma fibonacci_13_verified :
   green golden 0%nat 0%nat 6 == 13 /\
   green golden 0%nat 0%nat 6 == ck_sum golden 0%nat 0%nat 3 3.

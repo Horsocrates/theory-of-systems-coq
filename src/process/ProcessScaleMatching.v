@@ -50,4 +50,4 @@ Theorem kappa_approx_is_one_tenth :
   kappa_approx == 1 # 10.
 Proof. unfold kappa_approx. reflexivity. Qed.
 
-Definition scale_count := 4%nat.
+(* 24.12.2026: the counter scale_count := 4 was removed: it did not equal the number of statements proved in this file (3). *)

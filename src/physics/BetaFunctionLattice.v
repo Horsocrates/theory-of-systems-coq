@@ -1,14 +1,14 @@
 (** * BetaFunctionLattice.v — β function from lattice α(N) data
     Elements: α⁻¹(N) process, Δα⁻¹, lattice β
-    Roles:    Measure coupling change across lattice scales
-    Rules:    Cauchy oscillation → convergent coupling constant
+    Roles:    Compare the coupling at three lattice sizes
+    Rules:    differences < 1/100 for N = 2, 3, 4; convergence is a horizon
     STATUS:   15 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
     HONEST STATUS OF β DERIVATION:
     Full β from lattice = FUTURE WORK (~100 Qed, research-level).
-    What we DO: α(N) for N=2,3,4 shows Cauchy convergence.
-    What we USE: SM β as CONSISTENCY CHECK (not derivation).
+    What we DO: α(N) for N=2,3,4: the differences are below 1/100.
+    What we USE: SM b₁ = 41/6 and 14 typed-in steps, a sum equal to 139 (not derivation).
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith.
@@ -58,7 +58,7 @@ Lemma delta_34_small : delta_34 < 1 # 2 /\ delta_34 > -(1#2).
 Proof. unfold delta_34, alpha_inv_N4, alpha_inv_N3. split; lra. Qed.
 
 (* ================================================================== *)
-(*  CAUCHY PROPERTY: oscillation decreases                             *)
+(*  THREE DIFFERENCES BELOW 1/100 (0.0014, then 0.0030)               *)
 (* ================================================================== *)
 
 (** α values oscillate: 0.160, 0.159, 0.162 *)
@@ -75,7 +75,7 @@ Lemma alpha_oscillation_34 :
   alpha_N4 - alpha_N3 > 0.
 Proof. unfold alpha_N4, alpha_N3. lra. Qed.
 
-(** Oscillation bounds: |α(M) - α(N)| < 1/100 for M,N ≥ 2 *)
+(** Bounds for the three typed-in values: the differences are below 1/100 *)
 Lemma cauchy_23 : alpha_N2 - alpha_N3 < 1 # 100.
 Proof. unfold alpha_N2, alpha_N3. lra. Qed.
 
@@ -86,7 +86,7 @@ Lemma cauchy_24 : alpha_N4 - alpha_N2 < 1 # 100.
 Proof. unfold alpha_N4, alpha_N2. lra. Qed.
 
 (* ================================================================== *)
-(*  SM CONSISTENCY: tree-level + running                               *)
+(*  A SUM WITH 14 TYPED-IN STEPS                                      *)
 (* ================================================================== *)
 
 Definition alpha_inv_tree : Q := 130 # 3.
@@ -100,10 +100,10 @@ Proof. unfold alpha_inv_tree, b1_SM. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 Theorem beta_function_lattice_synthesis :
-  (* Cauchy: small oscillation *)
+  (* Two differences below 1/100 *)
   alpha_N2 - alpha_N3 < 1 # 100 /\
   alpha_N4 - alpha_N3 < 1 # 100 /\
-  (* SM consistency *)
+  (* The sum with 14 steps *)
   alpha_inv_tree + 14 * b1_SM == 139.
 Proof.
   split; [exact cauchy_23 |

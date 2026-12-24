@@ -1,4 +1,4 @@
-(* TStream: Infinite Streams as ToS Observable System (P4) *)
+(* TStream: Streams as processes, a value at every step (P4) *)
 (* STATUS: 14 Qed, 0 Admitted, 0 axioms *)
 (* Author: Horsocrates | Date: 2026 *)
 

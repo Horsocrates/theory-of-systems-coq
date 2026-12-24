@@ -1,18 +1,18 @@
 (* ========================================================================= *)
-(*        TWO MILLENNIUM — Yang-Mills + Navier-Stokes from A = Exists       *)
-(*                                                                          *)
-(*  Yang-Mills mass gap: domain walls ∈ ℕ → gap = 3/4                     *)
-(*    Key inequality: d is integer → min nonzero d = 1                      *)
-(*                                                                          *)
-(*  Navier-Stokes regularity: 2H_n ≤ n+1 → invariant region → smooth     *)
-(*    Key inequality: harmonic sum bounded by linear function               *)
-(*                                                                          *)
-(*  Both from A = exists → L1-L5 → P1-P4 → process mathematics.          *)
-(*                                                                          *)
-(*  Elements: two key inequalities, unified framework, final numbers        *)
-(*  Roles:    process mathematics as unifier                                *)
-(*  Rules:    A = exists → both Millennium Problems                         *)
-(*  STATUS: target ~30 Qed, 0 Admitted                                     *)
+(*        TWO MILLENNIUM — Yang-Mills and Navier-Stokes Lines Side by Side   *)
+(*                                                                           *)
+(*  Yang-Mills line: domain walls d ∈ ℕ → strip gap 3/4 at β = 8             *)
+(*    Key fact: eigenvalues (1/4)^d, and the least nonzero d is 1            *)
+(*                                                                           *)
+(*  Navier-Stokes line: 2H_n ≤ n+1 → forcing ≤ damping on the boundary       *)
+(*    Key inequality: harmonic sum bounded by linear function                *)
+(*                                                                           *)
+(*  Mass gap in the continuum and regularity in 3D: a horizon.               *)
+(*                                                                           *)
+(*  Elements: two key inequalities, named numbers                            *)
+(*  Roles:    process mathematics as the common setting                      *)
+(*  Rules:    elementary inequalities; positivity of products                *)
+(*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound                *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -39,7 +39,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: The Two Key Inequalities  (~10 lemmas)                    *)
+(*  Part I: The Two Key Inequalities  (7 lemmas)                      *)
 (* ================================================================== *)
 
 (* Yang-Mills: strip gap = 3/4 *)
@@ -83,10 +83,10 @@ Proof.
   - unfold Qle, Qmult, Qnum, Qden, harmonic_sum, inject_Z, Qdiv, Qinv, Qplus. simpl. lia.
 Qed.
 
-(* YM key: integers have minimum 1 *)
+(* YM key: the arithmetic behind the value 3/4 *)
 Theorem ym_integer_minimum :
-  (* Domain walls d ∈ ℕ *)
-  (* Minimum nonzero: d ≥ 1 *)
+  (* Domain walls d ∈ ℕ do not occur in the statement; *)
+  (* for the least nonzero d = 1: *)
   (* Gap = 1 − γ^{2·1} = 1 − 1/4 = 3/4 *)
   1 - (1#4) == 3#4.
 Proof. lra. Qed.
@@ -103,12 +103,12 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: The Unified Framework  (~10 lemmas)                      *)
+(*  Part II: The Unified Framework  (5 lemmas)                        *)
 (* ================================================================== *)
 
-(* A = exists → L1-L5 → P1-P4 → process mathematics *)
-(* Applied to Yang-Mills: L5 → domain walls ordered → gap *)
-(* Applied to Navier-Stokes: L4 → bounded forcing → regularity *)
+(* A reading of the two lines: A = exists → L1-L5 → P1-P4 → processes *)
+(* Yang-Mills: L5 → domain walls ordered → strip value at β = 8 *)
+(* Navier-Stokes: L4 → forcing compared with damping; regularity is a horizon *)
 
 Theorem unified_framework :
   (* Yang-Mills via process mathematics *)
@@ -117,7 +117,7 @@ Theorem unified_framework :
   (* Navier-Stokes via process mathematics *)
   (forall n, (1 <= n)%nat ->
     2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1) /\
-  (* Both: conditional regularity threshold *)
+  (* Navier-Stokes: the amplitude of the region is positive *)
   (forall nu, 0 < nu -> 0 < A_inv nu).
 Proof.
   split; [| split; [| split]].
@@ -129,11 +129,11 @@ Qed.
 
 (* Yang-Mills dimension ladder *)
 Theorem ym_dimension_ladder :
-  (* 1+1D gap ≥ 1/8 *)
+  (* 1/8, the bound of ContinuumSynthesis.v for the 1+1D operator *)
   0 < (1#8) /\
-  (* 2+1D gap = 3/4 *)
+  (* 2+1D strip gap at β = 8: 3/4 *)
   strip_gap_at_8 == 3#4 /\
-  (* 2+1D > 1+1D *)
+  (* comparison of the two numbers (taken in different settings) *)
   (3#4) > (1#8).
 Proof.
   split; [lra |].
@@ -141,7 +141,7 @@ Proof.
   lra.
 Qed.
 
-(* Navier-Stokes regularity chain *)
+(* Navier-Stokes: initial data with C0 <= A_inv nu lie in the region *)
 Theorem ns_regularity_chain : forall nu K (a0 : modal_state) C0,
   0 < nu -> (1 <= K)%nat ->
   smooth_initial K a0 C0 -> C0 <= A_inv nu ->
@@ -150,11 +150,11 @@ Proof.
   intros. eapply smooth_in_region; eassumption.
 Qed.
 
-(* Process view: both are P4 processes *)
+(* Process view: one positive number for each line *)
 Theorem process_view :
-  (* YM: transfer matrix process → gap at every stage *)
+  (* YM: the strip value at β = 8, the same for all N *)
   0 < strip_gap_at_8 /\
-  (* NS: Galerkin process → smooth at every stage *)
+  (* NS: the self-consistent amplitude; smoothness is not stated *)
   (forall nu, 0 < nu -> 0 < self_consistent_amplitude nu).
 Proof.
   split.
@@ -162,7 +162,7 @@ Proof.
   - apply step4_bootstrap.
 Qed.
 
-(* Both reduce to elementary number theory *)
+(* Two elementary facts of number theory, one for each line *)
 Theorem both_number_theory :
   (* YM: d ∈ ℕ, min(d) = 1, gap = 1−1/4 *)
   1 - (1#4) == 3#4 /\
@@ -175,7 +175,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: The Numbers  (~10 lemmas)                               *)
+(*  Part III: The Numbers  (7 lemmas)                                 *)
 (* ================================================================== *)
 
 (* All the key numerical facts *)
@@ -185,7 +185,7 @@ Theorem the_final_numbers :
   ((112 <= 135)%Z) /\
   (* 3+1D: 8/27 − 13/54 = 1/18 *)
   ((8#27) - (13#54) == 1#18) /\
-  (* Thermodynamic limit gap = 3/4 *)
+  (* Strip gap at β = 8, for all N: 3/4 *)
   (strip_gap_at_8 == 3#4) /\
   (* Navier-Stokes: *)
   (* 2H_1 ≤ 2 *)
@@ -214,17 +214,17 @@ Theorem ym_gap_hierarchy :
   (3#4) < (15#16).
 Proof. lra. Qed.
 
-(* NS enstrophy convergence *)
+(* NS partial sums of enstrophy do not decrease; they grow with K, no convergence *)
 Theorem ns_enstrophy_convergence : forall nu E0 K,
   partial_enstrophy nu E0 K <= partial_enstrophy nu E0 (S K).
 Proof. apply partial_enstrophy_monotone. Qed.
 
-(* NS bootstrap produces amplitude *)
+(* NS bootstrap amplitude is positive *)
 Theorem ns_bootstrap : forall nu,
   0 < nu -> 0 < self_consistent_amplitude nu.
 Proof. apply step4_bootstrap. Qed.
 
-(* NS enstrophy bound in region *)
+(* The number enstrophy_bound_in_region is positive *)
 Theorem ns_enstrophy_bound : forall nu,
   0 < nu -> 0 < enstrophy_bound_in_region nu.
 Proof. apply enstrophy_bound_positive. Qed.
@@ -241,13 +241,13 @@ Proof.
   - apply A_inv_positive. lra.
 Qed.
 
-(* ★★★ FROM A = EXISTS TO TWO MILLENNIUM PROBLEMS ★★★ *)
+(* ★★★ THE FACTS OF THE TWO LINES, COLLECTED ★★★ *)
 
 Theorem two_millennium_main :
-  (* Yang-Mills mass gap *)
+  (* Yang-Mills line: the strip value at β = 8 *)
   strip_gap_at_8 == 3#4 /\
   0 < strip_gap_at_8 /\
-  (* Navier-Stokes regularity *)
+  (* Navier-Stokes line: harmonic bound, three positive numbers *)
   (forall n, (1 <= n)%nat ->
     2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1) /\
   (forall nu, 0 < nu -> 0 < A_inv nu) /\
@@ -267,15 +267,15 @@ Proof.
 Qed.
 
 (*
-  5,800+ Qed. 265 files. 5 axioms.
-  One first principle. Two Millennium Problems.
+  No axioms; the premises are the record NSCoupling. Counts: docs/database.
+  Two lines of the library, stated for finite stages (P4).
 
-  Yang-Mills: gap = 3/4 because domain walls are integers.
-  Navier-Stokes: smooth because harmonic sums grow sublinearly.
+  Yang-Mills line: strip gap 3/4 at β = 8, since domain walls are integers.
+  Navier-Stokes line: 2H_n ≤ n+1, forcing at most damping on the boundary.
 
-  Both reduce to ELEMENTARY NUMBER THEORY.
-  Both follow from PROCESS MATHEMATICS (P4).
-  Both proved from A = EXISTS.
+  Both facts are ELEMENTARY.
+  Neither classical Millennium statement follows from them.
+  Both remain a horizon.
 *)
 
 End WithNSCoupling.

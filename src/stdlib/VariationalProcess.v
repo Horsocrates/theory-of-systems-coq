@@ -1,7 +1,7 @@
-(** * VariationalProcess.v -- Variational principle: sup h_μ = h_top
-    Elements: ln_approx, bernoulli_entropy, measure_entropy, variational
-    Roles:    h_μ ≤ h_top for all μ, equality at Parry measure
-    Rules:    Padé approximation for ln, verified inequality over Q
+(** * VariationalProcess.v -- h_μ and h_top compared on two examples
+    Elements: ln_approx, bernoulli_entropy, h_mu_golden, h_mu_full
+    Roles:    one measure per chain (probabilities 1/2, 1/2); sup over μ is not taken
+    Rules:    ln is a role-limit; 2(x-1)/(x+1) stands for it; 4/9 <= 6/13, 2/3 = 2/3
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -19,7 +19,7 @@ Open Scope Q_scope.
 (*  ENTROPY COMPUTATION                                                *)
 (* ================================================================== *)
 
-(** Padé approximation: ln(x) ≈ 2(x-1)/(x+1) for x near 1 *)
+(** ln is a role-limit; the fraction 2(x-1)/(x+1) stands for it near x = 1 *)
 Definition ln_approx (x : Q) : Q := 2 * (x - 1) / (x + 1).
 
 Lemma ln_approx_1 : ln_approx 1 == 0.
@@ -54,10 +54,10 @@ Proof. rewrite bernoulli_at_half, bernoulli_at_quarter. lra. Qed.
 (*  MEASURE-THEORETIC ENTROPY                                          *)
 (* ================================================================== *)
 
-(** For golden Markov chain:
-    Row 0: H = -1/2·ln(1/2) - 1/2·ln(1/2) = ln(2) ≈ 2/3
-    Row 1: H = -1·ln(1) - 0·ln(0) = 0
-    h_μ = μ₀·H₀ + μ₁·H₁ = 2/3 · 2/3 + 1/3 · 0 = 4/9 *)
+(** Golden chain with row 0 = (1/2, 1/2), row 1 = (1, 0), stationary (2/3, 1/3):
+    Row 0: H = -1/2·ln(1/2) - 1/2·ln(1/2) = ln(2), here 2/3
+    Row 1: H = 0 (one outcome)
+    h_μ = 2/3 · 2/3 + 1/3 · 0 = 4/9; this is not the Parry measure *)
 
 Definition h_mu_golden : Q := (2#3) * (2#3) + (1#3) * 0.
 
@@ -76,35 +76,35 @@ Proof. unfold h_mu_full. exact bernoulli_at_half. Qed.
 (*  VARIATIONAL PRINCIPLE: h_μ ≤ h_top                                 *)
 (* ================================================================== *)
 
-(** h_top(golden) ≈ ln(φ).
-    Process: h_K = ln(trace(M^K))/K.
-    At K=3: trace(M³)=4, h_3 = ln(4)/3 ≈ (2·3/5)/3 = 6/15 = 2/5.
-    Hmm, that's ln(4)/3. Let me use trace ratio: ln(7/4) for K=3→4.
-    Actually h_top = lim ln(trace(M^K))/K. *)
+(** h_top(golden) = ln(φ) = lim ln(trace(M^K))/K: a role-limit (about 0.481),
+    not proved here, and the traces are not used in this file. At K = 3 the
+    term is ln(4)/3 = 0.462 (numerical value); with ln_approx it is 2/5.
+    The constant below is ln_approx at the Fibonacci ratio 8/5, that is 6/13;
+    the relation of 6/13 to h_top is not proved. *)
 
-(** Simpler comparison: h_μ vs known h_top approximation *)
-(** h_top(golden) = ln(φ) ≈ ln(1.618) ≈ 2·0.618/2.618 = 1.236/2.618 ≈ 0.472 *)
-(** Via Padé: ln(8/5) = 2·(3/5)/(13/5) = 6/13 ≈ 0.462 *)
+(** Comparison of h_μ with a typed-in value for h_top *)
+(** ln(1.618) = 0.481, while the fraction gives 1.236/2.618 = 0.472 (numerical) *)
+(** At 8/5 the fraction is (6/5)/(13/5) = 6/13 = 0.4615, and ln(8/5) = 0.470 *)
 Definition h_top_golden_approx : Q := 6#13.
 
-(** Variational inequality: h_μ ≤ h_top *)
+(** One inequality: 4/9 <= 6/13 *)
 Lemma variational_golden :
   h_mu_golden <= h_top_golden_approx.
 Proof.
   rewrite h_mu_golden_value. unfold h_top_golden_approx. lra.
 Qed.
 
-(** Full shift: h_μ(1/2) = h_top = ln(2) ≈ 2/3 (equality!) *)
-(** h_top(full) = ln(2) ≈ 2/3 via Padé *)
+(** Full shift: both sides are the value 2/3 of the fraction at 2 *)
+(** ln(2) = 0.693 (numerical value), a role-limit *)
 Definition h_top_full_approx : Q := 2#3.
 
 Lemma variational_full_equality :
   h_mu_full == h_top_full_approx.
 Proof. unfold h_mu_full, h_top_full_approx. exact bernoulli_at_half. Qed.
 
-(** The gap 4/9 < 6/13 is a PADÉ ARTIFACT.
-    True h_μ(Parry) = ln(φ) = h_top. With exact ln, equality holds.
-    Our Padé: ln(2) ≈ 2/3 = 0.667 vs true 0.693 → systematic undercount. *)
+(** The gap 4/9 < 6/13 is not an artifact of the fraction: the measure (1/2, 1/2)
+    is not the Parry measure (its row 0 is 1/φ, 1/φ²). With the exact logarithm
+    (2/3)·ln(2) = 0.462 < 0.481 = ln(φ) (numerical values, not theorems). *)
 
 (** SYNTHESIS *)
 Theorem variational_synthesis :
@@ -112,7 +112,7 @@ Theorem variational_synthesis :
   bernoulli_entropy (1#3) < bernoulli_entropy (1#2) /\
   (* Full shift: equality *)
   h_mu_full == h_top_full_approx /\
-  (* Golden: inequality (Padé artifact) *)
+  (* Golden: inequality for the measure (1/2, 1/2) *)
   h_mu_golden <= h_top_golden_approx /\
   (* Concrete values *)
   h_mu_golden == 4#9 /\

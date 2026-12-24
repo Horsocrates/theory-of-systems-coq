@@ -5,13 +5,13 @@
 (*                                                                          *)
 (*  Defines time evolution as a process of quantum states, and proves:       *)
 (*  - static evolution preserves all properties                             *)
-(*  - eigenstate evolution is stationary                                    *)
-(*  - conservation laws for observables                                     *)
+(*  - eigenstate_evolution is static_evolution by definition                 *)
+(*  - conservation for static evolutions and for sub-evolutions              *)
 (*  - norm preservation                                                     *)
 (*                                                                          *)
 (*  Without mat_mul/mat_exp, we use record-based TimeEvolution with         *)
-(*  structural properties. Focus: norm preservation, conservation, and      *)
-(*  eigenstate stationarity — all fully constructive.                       *)
+(*  structural properties. No equation of motion is given: the only          *)
+(*  examples are static; the general conservation lemmas are conditional.    *)
 (*                                                                          *)
 (*  STATUS: 24 Qed, 0 Admitted                                             *)
 (*  AXIOMS: none (purely constructive over Q)                               *)
@@ -109,7 +109,7 @@ Proof.
   intros t1 t2 k. apply static_ip_constant.
 Qed.
 
-(** Norm-preserving evolution has nonneg inner product *)
+(** The inner product of a state with itself is nonneg, for any evolution *)
 Lemma norm_preserving_nonneg : forall {dim} (te : TimeEvolution dim) t k,
   0 <= ip_at_time te t k.
 Proof.
@@ -128,12 +128,12 @@ Qed.
 (*  PART III: EIGENSTATE EVOLUTION                                           *)
 (* ========================================================================= *)
 
-(** Eigenstate evolution: if s is an eigenstate, it stays stationary *)
+(** Defined as static_evolution s; A and the eigenstate condition are not used *)
 Definition eigenstate_evolution {dim} (A : QObservable dim)
   (s : QState dim) : TimeEvolution dim :=
   static_evolution s.
 
-(** Eigenstate evolution is stationary *)
+(** Stationary by definition, for any state s *)
 Theorem eigenstate_stationary : forall {dim} (A : QObservable dim)
   (s : QState dim) t,
   state_at_time (eigenstate_evolution A s) t = s.
@@ -190,7 +190,7 @@ Proof.
   intros t1 t2 k. apply static_expectation_constant.
 Qed.
 
-(** The Hamiltonian is conserved in eigenstate evolution *)
+(** Any observable A is conserved here: the evolution is static by definition *)
 Theorem hamiltonian_conserved : forall {dim} (A : QObservable dim)
   (s : QState dim),
   is_conserved A (eigenstate_evolution A s).
@@ -208,8 +208,8 @@ Proof.
   intros dim A te t k Hcons. apply Hcons.
 Qed.
 
-(** Norm conservation is a special case: identity observable conserved
-    iff norm is preserved *)
+(** The premise unfolded for the identity observable;
+    its equivalence with is_norm_preserving is not stated *)
 Theorem norm_conservation_identity : forall {dim} (te : TimeEvolution dim),
   is_conserved (id_observable dim) te ->
   forall t1 t2 k,

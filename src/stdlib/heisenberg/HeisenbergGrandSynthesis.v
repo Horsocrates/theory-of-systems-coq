@@ -1,7 +1,7 @@
-(** * HeisenbergGrandSynthesis.v — Grand synthesis: Heisenberg Deep
+(** * HeisenbergGrandSynthesis.v — Values from five Heisenberg files, side by side
     Elements: heisenberg_grand, five_discoveries, seven_domains
-    Roles:    Uncertainty = graph connectivity = transfer matrix = G_{ij}
-    Rules:    All five discoveries unified; adjacency is the universal matrix
+    Roles:    intended: uncertainty read off adjacency; in the file: concrete values
+    Rules:    formulas at K = 4, 5, 8, 10, 20; bandwidth numbers are a typed-in table
     Status:   complete
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -52,15 +52,15 @@ Qed.
 (* ================================================================== *)
 
 Theorem five_discoveries :
-  (* Discovery 1: Kinetic energy = commutator structure *)
+  (* 1: a diagonal entry of the chain Laplacian *)
   laplacian 5 0 0 == 2 /\
-  (* Discovery 2: Band structure in eigenvalues *)
+  (* 2: the formula (K-1)/2 at K = 20 *)
   tr_comm_sq 20 == 19#2 /\
-  (* Discovery 3: Graph topology determines uncertainty *)
+  (* 3: the formula for the cycle *)
   rms_hbar_cycle 10 == 1#2 /\
-  (* Discovery 4: Locality gives minimal uncertainty *)
+  (* 4: two entries of the typed-in bandwidth table *)
   max_uncertainty 1 < max_uncertainty 3 /\
-  (* Discovery 5: Uncertainty per site is dimension-free *)
+  (* 5: the 2d formula, defined as K times the 1d one, per site *)
   tr_comm_sq_2d 10 / 100 == 9#20.
 Proof.
   split; [exact laplacian_00|].
@@ -75,9 +75,9 @@ Qed.
 (*  Part III: Seven Domains Connection                                 *)
 (* ================================================================== *)
 
-(** [X,P] = (1/2)·A. A = adjacency = transfer matrix = our G_{ij}.
-    Domain 7: uncertainty principle. Same matrix governs:
-    - Transfer (D4), Adjacency (D5), Commutator (D7). *)
+(** Two definitions of chain adjacency agree at (0,1) and (0,2).
+    Intended: [X,P] = (1/2)·A links adjacency with the uncertainty relation;
+    transfer matrices and G_{ij} are not in this file. *)
 
 Theorem seven_domains :
   adj_chain 5 0 1 == 1 /\
@@ -100,11 +100,11 @@ Theorem chain_equals_1d :
   rms_hbar_chain 10 == rms_per_site_1d 10.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Cycle rms equals exactly 1/2 — the continuum limit *)
+(** The cycle formula 2K/(4K) gives 1/2 at K = 10 (and at every K > 0) *)
 Theorem cycle_is_continuum : rms_hbar_cycle 10 == 1#2.
 Proof. exact cycle_rms_10. Qed.
 
-(** Complete graph gives maximum uncertainty for K=10 *)
+(** Of the three graphs the complete one gives the largest value at K = 10 *)
 Theorem complete_maximum :
   rms_hbar_complete 10 > rms_hbar_cycle 10 /\
   rms_hbar_cycle 10 > rms_hbar_chain 10.
@@ -182,7 +182,7 @@ Proof.
   exact comm_offdiag_m5.
 Qed.
 
-(** Dimension independence: the defining theorem *)
+(** The three per-site formulas agree at K = 10 (2d and 3d are multiples of 1d) *)
 Theorem dimension_independence_final :
   rms_per_site_1d 10 == rms_per_site_2d 10 /\
   rms_per_site_2d 10 == rms_per_site_3d 10.
@@ -192,7 +192,7 @@ Proof.
   - transitivity (9#20). exact rms_per_site_2d_10. symmetry. exact rms_per_site_3d_10.
 Qed.
 
-(** Edge count determines uncertainty ordering *)
+(** Edge counts and the rms_hbar values have the same order at K = 10 *)
 Theorem edge_determines_uncertainty :
   edge_count_chain 10 < edge_count_cycle 10 /\
   edge_count_cycle 10 < edge_count_complete 10 /\

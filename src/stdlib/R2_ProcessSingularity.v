@@ -1,16 +1,16 @@
-(* R2_ProcessSingularity.v — No singularity on lattice *)
+(* R2_ProcessSingularity.v — finite values of one lattice configuration *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
 From ToS Require Import process.ProcessSchwarzschildRegge.
 Open Scope Q_scope.
 
-(** ★ NO SINGULARITY THEOREM *)
-(** On lattice: all quantities are Q-valued (finite) *)
-(** At horizon: f = 0 but NO INFINITY *)
-(** At center: minimum radius = ℓ (one edge length) *)
+(** ★ FINITE VALUES at M = 5, edge ℓ = 1 *)
+(** On lattice: r ≥ ℓ, so each quantity below is a number of Q *)
+(** At r = 2M the factor f is 0 *)
+(** At the first shell the radius is ℓ (one edge length) *)
 
-(** f(r=2M): time stops but space finite *)
+(** f(r=2M) = 0 *)
 Lemma horizon_finite : schwarzschild_factor 5 1 9 == 0.
 Proof. unfold schwarzschild_factor, shell_radius. simpl. field. Qed.
 
@@ -33,8 +33,8 @@ Proof. unfold schwarzschild_factor, shell_radius. simpl. field. Qed.
 (** In GR: r→0 gives f→-∞ (singularity) *)
 (** On lattice: r=ℓ gives f=-9 (finite, just very negative) *)
 
-(** Curvature at minimum radius: deficit/area = finite Q *)
-(** No infinite curvature = no singularity *)
+(** Curvature as deficit/area is not computed in this file *)
+(** As ℓ → 0 the values below grow without bound (48M²/ℓ⁶) *)
 
 (** Kretschner scalar K = 48M²/r⁶ in GR → ∞ at r=0 *)
 (** On lattice: K(r=ℓ) = 48·25/1 = 1200 (finite!) *)
@@ -52,7 +52,7 @@ Proof. rewrite kretschner_at_min. lra. Qed.
 Lemma kretschner_finite : kretschner_lattice 5 1 0 < 10000.
 Proof. rewrite kretschner_at_min. lra. Qed.
 
-(** ★ THEOREM: No singularity on lattice *)
+(** ★ Summary of the values at the first shell, M = 5, ℓ = 1 *)
 Theorem no_singularity_on_lattice :
   (* All quantities finite at minimum radius *)
   schwarzschild_factor 5 1 0 == -(9) /\
@@ -67,4 +67,4 @@ Proof.
   - exact minimum_radius.
 Qed.
 
-Definition r2_sing_count := 10%nat.
+(* 24.12.2026: the counter r2_sing_count := 10 was removed: it did not equal the number of statements proved in this file (9). *)

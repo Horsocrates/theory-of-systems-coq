@@ -1,13 +1,13 @@
 (* ========================================================================= *)
-(*        GAP DECAY RATE — How fast mass gap vanishes along RG orbit         *)
+(*  GAP DECAY RATE — Halving of a gap along the map exact_rg                 *)
 (*                                                                           *)
-(*  Along exact RG: β_k = 8 - ε/2^k where ε = 8-β.                       *)
+(*  Set by definition: exact_rg divides the gap by 2^k, so β_k = 8 - ε/2^k   *)
 (*  U(1) gap: mass_gap_2x2(β_k) = ε/(4·2^k) → 0                         *)
 (*  SU(2) gap: su2_mass_gap(β_k) = (1+ε/(8·2^k))² · ε/(4·2^k)           *)
 (*            bounded: u1_gap ≤ su2_gap ≤ 4·u1_gap                        *)
-(*  Both → 0 exponentially.                                                *)
+(*  Both fall below any eps at some k; no gap of a 2^k lattice is computed.  *)
 (*                                                                           *)
-(*  STATUS: ~22 Qed, 0 Admitted                                             *)
+(*  STATUS: 21 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -299,7 +299,7 @@ Proof.
   exact su2_factor_lt_4.
 Qed.
 
-(** Our model predicts gap → 0 but gap(k) > 0 at every stage *)
+(** In this model the gap falls below any eps and stays positive at every stage *)
 Theorem our_model_vs_reality :
   (* Our model: gap → 0 *)
   (forall beta eps, 0 < beta -> beta < 8 -> 0 < eps ->
@@ -319,7 +319,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~22 Qed, 0 Admitted                                                       *)
+(*  21 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: beta_k_at_0, beta_k_range, beta_k_increasing,                   *)
 (*          epsilon_k_positive, epsilon_k_decreasing, epsilon_k_at_0 (6)     *)

@@ -1,4 +1,4 @@
-(* ProcessLatticeCoulomb.v — Coulomb = Schwarzschild relabeled *)
+(* ProcessLatticeCoulomb.v — The potential -alpha/r on the shells r = (k+1)*ell *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
@@ -23,7 +23,7 @@ Proof. unfold coulomb_potential_lattice, shell_radius. simpl. field. Qed.
 Lemma coulomb_weakens : coulomb_potential_lattice 1 1 99%nat > coulomb_potential_lattice 1 1 9%nat.
 Proof. rewrite coulomb_at_10, coulomb_at_100. lra. Qed.
 
-(** No singularity: V at the innermost site is the FINITE value −α (June 2026:
+(** r = 0 is not a site by construction: at the innermost site V is −α (June 2026:
     was the vacuous `exists q, _ == q`; the witness −α was hiding in the proof —
     the honest, STRONGER form is the identity itself). *)
 Lemma no_coulomb_singularity : forall alpha,

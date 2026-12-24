@@ -1,7 +1,7 @@
 (** * ClockSynthesis.v -- Clock vs Potts comparison + universality
     Elements: clock_potts_comparison, universality classes, transition types
-    Roles:    Z₃ clock ≅ Potts Q=3 (same symmetry), different interactions
-    Rules:    Same formalism G_{ij}(K), different matrix → different physics
+    Roles:    Z₃ clock = Potts Q=3 at 3β/2 times a common factor exp(-β/2) (not proved here)
+    Rules:    in the file: the difference of the two eigenvalues for each table of weights
     Status:   Stdlib
     STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -16,7 +16,7 @@ From ToS Require Import stdlib.ClockModel.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  CLOCK VS POTTS: same symmetry, different interactions              *)
+(*  CLOCK VS POTTS: two choices of weights on three positions         *)
 (* ================================================================== *)
 
 (** Clock Z₃: T_{σ,σ'} = exp(β·cos(2π(σ-σ')/3))
@@ -30,8 +30,8 @@ Open Scope Q_scope.
 (** Both: aligned favored. But Clock PENALIZES misalignment. *)
 
 (** Clock gap = 3·exp(-β/2), Potts gap = 3 *)
-(** Clock gap DECREASES with β (stronger at high T) *)
-(** Potts gap CONSTANT (no β dependence on 1D strip) *)
+(** Clock gap at β=2 is smaller than at β=1 (two values compared) *)
+(** Potts gap CONSTANT: lambda0 - lambda1 = 3 with mismatch weight 1 (depends on this choice) *)
 
 (** At β=2: exp(-β/2) = exp(-1) ≈ 1/3 *)
 Lemma exp_neg_beta2_half : exp_QN (-(2 * (1#2))) 3 == 1#3.
@@ -65,12 +65,12 @@ Qed.
 (*  COMPARISON TABLE                                                   *)
 (* ================================================================== *)
 
-(** Model     | Gap (1D, β=1)  | Gap type      | 2D transition
+(** Model     | Gap (1D, β=1)  | Gap type      | 2D transition (known facts, not theorems)
     Ising     | 2·sinh(1)≈7/3  | β-dependent   | 2nd order, β_c=0.4407
-    Potts Q=3 | 3 (constant)   | β-independent | 1st order, β_c=1.005
-    Clock Z₃  | 3·e^{-1/2}≈29/16 | β-dependent | ≈1st order (same as Potts Q=3)
+    Potts Q=3 | 3 (constant)   | β-independent | 2nd order (1st order starts at Q=5), β_c=1.005
+    Clock Z₃  | 3·e^{-1/2}≈29/16 | β-dependent | 2nd order (same as Potts Q=3), β_c=0.670
 
-    ALL from G_{ij}(K) = (T^K)_{ij}. Same formula. *)
+    The decimal numbers of the table are numerical values, not theorems. *)
 
 (** SYNTHESIS *)
 Theorem clock_potts_synthesis :

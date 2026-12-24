@@ -2,8 +2,8 @@
     Elements: RP inner product, positive definiteness, OS axioms, Hilbert space
     Roles:    proves T positive → RP holds, OS4+OS5 on lattice
     Rules:    RP from eigenvalue positivity, cluster from gap > 0
-    Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    Status:   the triad is the intent; in the file: sums f(0)²t₀ + f(1)²t₁, no Hilbert space
+    STATUS: 28 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -13,13 +13,13 @@
 (*  Reflection positivity (RP) is the KEY Osterwalder-Schrader axiom.        *)
 (*  It ensures that the lattice theory defines a POSITIVE Hilbert space.     *)
 (*                                                                            *)
-(*  On the lattice: RP ⟺ T is a POSITIVE operator.                         *)
-(*  We proved: all eigenvalues t_j > 0 → T positive → RP holds.            *)
+(*  On the lattice: nonnegative weights t_j give a nonnegative form.         *)
+(*  Proved here: t_0, t_1 ≥ 0 at M=0 for 0 ≤ β ≤ 2 (two eigenvalues only).   *)
 (*                                                                            *)
-(*  RP is preserved under limits (positive operators form a closed cone).    *)
-(*  Therefore: RP holds in the continuum limit.                               *)
+(*  Powers of t_0 and t_1 at β = 1 stay positive.                            *)
+(*  RP in the continuum limit is a horizon: no limit is defined here.        *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 28 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -120,7 +120,7 @@ Qed.
 
 (** Positive definiteness: ⟨f,Θf⟩ = 0 → f = 0 (when all t_j > 0) *)
 
-(** Helper: a² · b > 0 → a ≠ 0 → b > 0 → a² > 0 *)
+(** Helper: a² ≥ 0 and b > 0 give a² · b ≥ 0 *)
 Lemma sq_times_pos : forall a b,
   0 <= a * a -> 0 < b ->
   0 <= a * a * b.
@@ -135,7 +135,7 @@ Lemma weighted_sum_0 : forall f t,
 Proof. intros f t. simpl. ring. Qed.
 
 (** If weighted sum = 0 and all weights positive, then each f_j = 0 *)
-(** We prove this for small J *)
+(** Proved here for J = 0 only *)
 Theorem rp_positive_definite_0 : forall f t,
   0 < t 0%nat ->
   weighted_sum_sq f t 0 == 0 ->
@@ -168,17 +168,17 @@ Qed.
 (* ================================================================== *)
 
 (** Osterwalder-Schrader axioms (lattice version):
-    OS1: Analyticity → automatic (lattice is finite)
-    OS2: Regularity → automatic (finite sums)
-    OS3: Covariance → lattice rotation symmetry
-    OS4: Reflection Positivity → T positive (PROVED)
-    OS5: Cluster property → gap > 0 (PROVED) *)
+    OS1: Analyticity → not stated here
+    OS2: Regularity → not stated here
+    OS3: Covariance → not stated here
+    OS4: Reflection Positivity → the form with weights t₀, t₁ is nonnegative, 0 ≤ β ≤ 2
+    OS5: Cluster property → only gap_M0 β > 0 is stated, proved at β = 1 and β = 2 *)
 
 (** OS4: RP holds on lattice (truncated to j ≤ 1) *)
 Definition os4_lattice (beta : Q) : Prop :=
   forall f, 0 <= weighted_sum_sq f (fun j => transfer_eigenvalue j beta 0) 1.
 
-(** OS5: cluster property from mass gap *)
+(** Named after OS5; the definition says gap_M0 β > 0, decay of correlations is not stated *)
 Definition os5_cluster (beta : Q) : Prop :=
   0 < gap_M0 beta.
 
@@ -202,8 +202,8 @@ Proof. unfold os5_cluster. exact gap_at_beta_1_positive. Qed.
 Theorem os5_at_beta_2 : os5_cluster 2.
 Proof. unfold os5_cluster. exact gap_at_beta_2_positive. Qed.
 
-(** Exponential decay from gap > 0 *)
-(** Correlation: ⟨O(0)O(t)⟩_connected ∼ r^t where r = t₁/t₀ < 1 *)
+(** The power r^t, named after a correlation bound *)
+(** A correlator ⟨O(0)O(t)⟩ and its link to r = t₁/t₀ are not stated here *)
 
 Definition correlation_bound (t_step : nat) (r : Q) : Q :=
   Qpow r t_step.
@@ -247,8 +247,8 @@ Qed.
 (*  Part III: RP Under Limits  (~10 lemmas)                           *)
 (* ================================================================== *)
 
-(** Positive operators form a closed cone:
-    If T_K positive for all K, and T_K → T, then T positive *)
+(** Proved below: powers of t₀ and t₁ at β = 1 are positive.
+    Passing to a limit of positive operators is a horizon here *)
 
 (** After K RG steps: eigenvalues are t_j^{2^K} *)
 (** Still positive since t_j > 0 → t_j^n > 0 *)
@@ -280,8 +280,8 @@ Proof.
   - exact (rg_preserves_t1_pos n).
 Qed.
 
-(** RP preserved in continuum: since all RG iterates have positive
-    eigenvalues, the limit theory (under P4) inherits RP *)
+(** The same with exponent n + 1: both powers are positive at β = 1;
+    no limit theory is defined here *)
 Theorem rp_preserved_under_rg :
   forall n, 0 < Qpow (t0_M0 1) (S n) /\ 0 < Qpow (t1_M0 1) (S n).
 Proof.
@@ -290,8 +290,8 @@ Qed.
 
 (** RP in continuum: structural theorem *)
 Theorem rp_in_continuum :
-  (* The continuum limit inherits reflection positivity *)
-  (* because positive eigenvalues are preserved under powers *)
+  (* All powers of t₀ and t₁ at β = 1 are positive; *)
+  (* the continuum limit is a horizon *)
   (forall n, 0 < Qpow (t0_M0 1) n) /\
   (forall n, 0 < Qpow (t1_M0 1) n).
 Proof.
@@ -302,11 +302,11 @@ Qed.
 (*  Part IV: Hilbert Space Construction  (~8 lemmas)                  *)
 (* ================================================================== *)
 
-(** From RP: construct the PHYSICAL Hilbert space
-    States: {|j⟩} with inner product ⟨j|k⟩ = δ_{jk} · t_j/t_0
-    Hamiltonian: H|j⟩ = E_j|j⟩ where E_j = −log(t_j/t_0)
-    Ground energy: E_0 = 0
-    First excited: E_1 = −log(t_1/t_0) = mass gap *)
+(** Intended reading, not built here: a physical Hilbert space
+    with states {|j⟩}, ⟨j|k⟩ = δ_{jk} · t_j/t_0,
+    and H|j⟩ = E_j|j⟩, E_j = −log(t_j/t_0); the logarithm is a role-limit.
+    In the file: E_j is replaced by 1 − t_j/t_0, so E_0 = 0
+    and E_1 = 1 − t_1/t_0 *)
 
 (** Physical energy: E_j ≈ 1 − t_j/t_0 (first-order approx of −log) *)
 Definition physical_energy (j : nat) (beta : Q) : Q :=

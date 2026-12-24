@@ -1,7 +1,7 @@
-(** * SpectrumReappearance.v — Constants Reappear at Regular Intervals
+(** * SpectrumReappearance.v — Divisibility of K+1 by 3, 4, 5, 6 at small K
     Elements: Eigenvalue λ_j(K) = 2cos(jπ/(K+1)), divisibility of K+1
-    Roles:    If d | (K+1) then T_K contains eigenvalues of T_{d-1}
-    Rules:    √2 at K=3,7,11,...; 1 at K=2,5,8,...; √3 at K=5,11,...
+    Roles:    d | (K+1) is checked; that T_K contains spec T_{d-1} is not proved
+    Rules:    4 | K+1 at K=3,7,11; 3 | K+1 at K=2,5,8; 6 | K+1 at K=11
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -13,14 +13,14 @@ From Stdlib Require Import Arith.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  EIGENVALUE REAPPEARANCE PRINCIPLE                                   *)
-(*  λ_j(K) = 2cos(jπ/(K+1)). If d | (K+1) then                       *)
+(*  EIGENVALUE REAPPEARANCE: QUOTED, NOT PROVED HERE                  *)
+(*  λ_j(K) = 2cos(jπ/(K+1)). If d | (K+1) then                        *)
 (*  cos(jπ/d) appears among {cos(mπ/(K+1)) : m=1..K}                  *)
-(*  because m = j·(K+1)/d is an integer.                               *)
+(*  because m = j·(K+1)/d is an integer.                              *)
 (* ================================================================== *)
 
 (* ================================================================== *)
-(*  √2 APPEARS AT K = 3, 7, 11, ... (K+1 divisible by 4)              *)
+(*  K+1 DIVISIBLE BY 4 at K = 3, 7, 11 (the case of √2)               *)
 (*  √2 = 2cos(π/4), need 4 | (K+1)                                    *)
 (* ================================================================== *)
 
@@ -39,7 +39,7 @@ Lemma sqrt2_period_4 :
 Proof. simpl. auto. Qed.
 
 (* ================================================================== *)
-(*  1 APPEARS AT K = 2, 5, 8, ... (K+1 divisible by 3)                *)
+(*  K+1 DIVISIBLE BY 3 at K = 2, 5, 8 (the case of 1)                 *)
 (*  1 = 2cos(π/3), need 3 | (K+1)                                     *)
 (* ================================================================== *)
 
@@ -57,9 +57,9 @@ Lemma one_period_3 :
 Proof. simpl. auto. Qed.
 
 (* ================================================================== *)
-(*  K=11: ALL SMALL CONSTANTS REAPPEAR (K+1=12)                        *)
-(*  12 = lcm(3,4,6), so K=11 contains eigenvalues from K=2,3,5        *)
-(*  That means 1, √2, √3 all appear in spectrum of T₁₁               *)
+(*  K=11: K+1 = 12 IS DIVISIBLE BY 3, 4 AND 6                         *)
+(*  12 = lcm(3,4,6); by the rule quoted above this is the case        *)
+(*  of 1, √2, √3 in the spectrum of T₁₁ (not proved)                  *)
 (* ================================================================== *)
 
 Lemma K11_all_small_constants :
@@ -67,7 +67,7 @@ Lemma K11_all_small_constants :
 Proof. simpl. auto. Qed.
 
 (* ================================================================== *)
-(*  φ REAPPEARS AT K = 4, 9, 14, ... (K+1 divisible by 5)             *)
+(*  K+1 DIVISIBLE BY 5 at K = 4, 9, 14 (the case of φ)                *)
 (*  φ = 2cos(π/5), need 5 | (K+1)                                     *)
 (* ================================================================== *)
 
@@ -85,8 +85,8 @@ Proof. simpl. auto. Qed.
 (*  SYNTHESIS: ACCUMULATION AT LCM                                     *)
 (* ================================================================== *)
 
-(** At K=59 (K+1=60=lcm(3,4,5,6,12)), ALL fundamental constants
-    (1, √2, φ, √3) reappear simultaneously. *)
+(** Four divisibilities. K+1=60=lcm(3,4,5,6,12) would be the case of all four
+    constants 1, √2, φ, √3 at once (K=59); it is not stated here. *)
 Theorem spectrum_reappearance_synthesis :
   (* 1 reappears: 3 | (K+1) *)
   (12 mod 3 = 0)%nat /\

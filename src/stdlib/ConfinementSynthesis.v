@@ -24,7 +24,7 @@ Lemma potential_attractive_short :
   cornell_potential 1 (1#10) 10 O == -(1999#100).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Gap increases with confinement *)
+(** The typed-in gap ratio at tension 100 exceeds the one at 0 *)
 Lemma gap_increases_with_sigma :
   gap_ratio 0%nat < gap_ratio 100%nat.
 Proof.
@@ -39,7 +39,7 @@ Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** Crossover exists in potential AND classification changes *)
+(** The potential is negative at node 0 and positive at node 99; classes of two typed-in values *)
 Lemma potential_classification_connection :
   cornell_potential 1 (1#10) 10 O < 0 /\
   cornell_potential 1 (1#10) 10 nat99 > 0 /\
@@ -53,7 +53,7 @@ Proof.
   - vm_compute. reflexivity.
 Qed.
 
-(** Monotone gapping from import *)
+(** Three typed-in gap ratios increase: at 0, 5 and 25 *)
 Lemma synthesis_monotone :
   gap_ratio 0%nat < gap_ratio 5%nat /\
   gap_ratio 5%nat < gap_ratio 25%nat.
@@ -61,7 +61,7 @@ Proof.
   rewrite gap_coulomb, gap_small, gap_moderate. split; lra.
 Qed.
 
-(** Mass gap is positive (YM connection) *)
+(** Two typed-in fractions: 289/384 > 0 and 5/36 < 3/4 *)
 Lemma synthesis_ym_gap :
   (289#384) > 0 /\ (5#36) < (3#4).
 Proof. split; lra. Qed.
@@ -77,12 +77,12 @@ Qed.
 (*  GRAND SYNTHESIS                                                     *)
 (* ================================================================== *)
 
-(** Everything together: potential, gapping, classification, YM *)
+(** Summary: two values of the potential, two gap ratios, two classes *)
 Theorem confinement_grand_synthesis :
   (* Cornell potential shows crossover *)
   cornell_potential 1 0 10 O == -(20) /\
   cornell_potential 1 (1#10) 10 nat99 > 0 /\
-  (* Gap ratio is monotone *)
+  (* Gap ratio at 0 is below the one at 100 *)
   gap_ratio 0%nat < gap_ratio 100%nat /\
   (* Classification works *)
   classify_confinement (186#1000) = Free /\

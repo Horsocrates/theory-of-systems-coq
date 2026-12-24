@@ -1,20 +1,20 @@
-(** * FormalTempered.v — Rigorous OS2 with Formal Definition
+(** * FormalTempered.v — Bounded Correlations (a Lattice Form of OS2)
     Elements: is_tempered, is_schwartz_lattice, os2_formal
     Roles:    defines lattice temperedness, proves correlations satisfy it
     Rules:    bounded ⊂ tempered; Schwartz (exp decay) ⊂ tempered
-    Status:   complete
-    STATUS: ~20 Qed, 0 Admitted, 0 axioms
+    Status:   complete; in the file tempered means bounded, tempered distributions are not defined
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        FORMAL TEMPERED — Rigorous OS2 with Definition                       *)
+(*  FORMAL TEMPERED — Bounded Correlations of the Model                      *)
 (*                                                                            *)
 (*  On a lattice: a function is "tempered" if it is bounded.                 *)
-(*  Our correlations satisfy |G| ≤ 1, which is STRONGER than tempered.       *)
-(*  Connected correlations are Schwartz (exponential decay).                  *)
+(*  Correlations with 0 ≤ t_j ≤ t_0, t_0 > 0 satisfy |G| ≤ 1.                *)
+(*  At β = 1 the correlation with j = 1 is at most (47/336)^t.               *)
 (*                                                                            *)
-(*  STATUS: target ~20 Qed, 0 Admitted                                       *)
+(*  STATUS: 11 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -134,7 +134,7 @@ Proof.
   exact (excited_correlation_schwartz_1 J).
 Qed.
 
-(** ★ OS2 FORMAL: all correlations are tempered at β=1 ★ *)
+(** ★ At β=1 the correlations with j = 0 and j = 1 are bounded ★ *)
 Theorem os2_formal_at_1 : forall J j,
   j = 0%nat \/ j = 1%nat ->
   is_tempered (fun t => full_correlation J t j 1 0).
@@ -161,12 +161,12 @@ Qed.
 (*  Part III: Stronger than Needed  (~4 lemmas)                       *)
 (* ================================================================== *)
 
-(** Connected correlations are Schwartz — much stronger than tempered *)
+(** The bound r^t for j = 1 at β = 1 (restated) *)
 Theorem os2_stronger_than_needed_1 : forall J,
   is_schwartz_lattice (fun t => full_correlation J t 1 1 0).
 Proof. exact excited_correlation_schwartz_1. Qed.
 
-(** Schwartz implies decay to 0 *)
+(** For each eps > 0 there is a time t0 with |f(t0)| < eps *)
 Theorem schwartz_implies_decay : forall f,
   is_schwartz_lattice f ->
   forall eps, 0 < eps ->

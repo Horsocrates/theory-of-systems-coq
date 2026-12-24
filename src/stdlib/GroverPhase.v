@@ -1,4 +1,4 @@
-(** * GroverPhase.v -- Grover's algorithm: oracle + diffusion find target
+(** * GroverPhase.v -- Grover's algorithm at N = 4: oracle + diffusion find target
     Elements: grover_oracle (marks target 2), grover_diffusion, uniform state
     Roles:    Oracle negates target amplitude; diffusion amplifies it
     Rules:    D(O(psi)) concentrates amplitude on target (concrete Q proof)

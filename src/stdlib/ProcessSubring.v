@@ -1,4 +1,4 @@
-(* ProcessSubring.v — Cauchy subring and ideals *)
+(* ProcessSubring.v — Cauchy processes (negation, constants) and vanishing processes *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import QArith.Qabs.
 From Stdlib Require Import Lqa.
@@ -7,7 +7,7 @@ From ToS Require Import stdlib.ProcessRing.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  Part I: Cauchy processes closed under ring ops                     *)
+(*  Part I: Cauchy processes: negation and constants                  *)
 (* ================================================================== *)
 
 Lemma cauchy_neg_is_cauchy : forall f,
@@ -36,7 +36,7 @@ Lemma one_is_cauchy : is_Cauchy process_one.
 Proof. apply const_is_cauchy. Qed.
 
 (* ================================================================== *)
-(*  Part II: Vanishing Ideal                                           *)
+(*  Part II: Vanishing processes                                      *)
 (* ================================================================== *)
 
 Definition process_vanishing (f : RealProcess) : Prop :=
@@ -73,7 +73,7 @@ Proof.
   unfold const_process in HN. lra.
 Qed.
 
-(** Process real equivalence: f ~ g iff f-g vanishes *)
+(** f ~ g iff f-g vanishes (reflexive, symmetric; transitivity not proved here) *)
 Definition process_real_equiv (f g : RealProcess) : Prop :=
   process_vanishing (process_sub f g).
 

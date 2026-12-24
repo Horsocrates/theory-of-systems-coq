@@ -7,10 +7,10 @@
 (*  Even 2×2: states |0⟩+|3⟩ and |1⟩+|2⟩                                  *)
 (*  Odd 2×2: states |0⟩-|3⟩ and |1⟩-|2⟩                                   *)
 (*                                                                            *)
-(*  At β=8: both blocks = [[2, 0], [0, 3/8]]                               *)
-(*  Gram = diag(2, 6). Eigenvalues: {1, 1/16} from each block.             *)
-(*                                                                            *)
-(*  STATUS: ~18 Qed, 0 Admitted                                              *)
+(*  At β=8: both blocks = [[2, 0], [0, 3/8]]                                 *)
+(*  Gram = diag(2, 6). Eigenvalues: {1, 1/16} from each block, so the        *)
+(*  value 1 occurs twice and the two top eigenvalues coincide at β=8.        *)
+(*  STATUS: 14 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -91,9 +91,9 @@ Proof.
   unfold even_block_11. lra.
 Qed.
 
-(** Eigenvalues: B⁺v = λG⁺v where G⁺ = diag(2, 6).
+(** Read as eigenvalues of B⁺v = λG⁺v with G⁺ = diag(2, 6), not defined here:
     λ₀ = B⁺[0,0]/2 = 1, λ₁ = B⁺[1,1]/6 = 1/16.
-    State as multiplication to avoid Q division. *)
+    The lemmas state B⁺[i,i] == λ · G⁺[i,i], without division. *)
 Theorem even_eigenvalue_ground : even_block_00 8 == 1 * 2.
 Proof. assert (H := even_block_00_at_8). lra. Qed.
 
@@ -186,9 +186,9 @@ Theorem block_3d_main :
   odd_block_00 8 == 2 /\
   odd_block_01 8 == 0 /\
   odd_block_11 8 == 3#8 /\
-  (* Ground eigenvalue = 1 *)
+  (* The value 1 (even block; the odd block has it too) *)
   even_block_00 8 == 1 * 2 /\
-  (* Excited eigenvalue = 1/16 *)
+  (* The next different value 1/16 (in both blocks) *)
   odd_block_11 8 == (1#16) * 6.
 Proof.
   split; [exact even_block_00_at_8 |].
@@ -206,7 +206,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~18 Qed, 0 Admitted                                                       *)
+(*  14 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: hamming_sum_complement, block_u_complement (2)                    *)
 (*  Part II: even_block_00/01/11_at_8,                                        *)

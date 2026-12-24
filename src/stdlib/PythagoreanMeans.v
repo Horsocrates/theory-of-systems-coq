@@ -2,12 +2,12 @@
       and harmonic mean HM of two rationals are rational (Element side), but the geometric
       mean GM = √(ab) is a role-limit (irrational unless ab is a perfect square — e.g. √2 for
       1,2).  The identity AM·HM = GM² puts the role-limit GM "between" the two Element means
-      (GM = √(AM·HM)), and AM ≥ GM ≥ HM holds at the Element (squared) level.
+      (GM = √(AM·HM)), and AM ≥ GM holds at the Element (squared, integer) level; GM ≥ HM is not treated.
 
     Elements: the rational AM = 3/2 and HM = 4/3 (of 1,2); the integer inequality 4ab≤(a+b)²
               (L1 + P4)
-    Roles:    Element side = AM and HM (rational for rational a,b; the AM≥GM≥HM ordering is a
-              rational comparison); role-limit = GM = √(ab) (irrational unless ab a perfect
+    Roles:    Element side = AM and HM (rational for rational a,b; the squared AM≥GM ordering is a
+              comparison of integers); role-limit = GM = √(ab) (irrational unless ab a perfect
               square — √2 for a=1,b=2)
     Rules:    AM=(a+b)/2, HM=2ab/(a+b), GM²=ab; the identity AM·HM=GM²; the inequality (a−b)²≥0
 
@@ -22,7 +22,7 @@
 
     ============ E/R/R разбор ============
       Rules (L5): AM=(a+b)/2, HM=2ab/(a+b), GM²=ab; тождество AM·HM=GM²; неравенство (a−b)²≥0.
-      Roles (L4): Element = AM, HM (рациональны; AM≥GM≥HM — рациональное сравнение); role-limit = GM=√(ab)
+      Roles (L4): Element = AM, HM (рациональны; AM≥GM в квадратах — сравнение целых); role-limit = GM=√(ab)
                   (иррационально, если ab не квадрат — √2 для 1,2).
       Elements  : рациональные AM=3/2, HM=4/3; целочисленное 4ab≤(a+b)² (L1+P4).
     ДИАГНОСТИКА (P4): из трёх средних AM/HM = Element, GM=√(ab) = role-limit; тождество AM·HM=GM² ставит GM
@@ -75,7 +75,7 @@ Lemma means_of_one_two :
 Proof. split; reflexivity. Qed.
 
 (** ★ Role-limit: the geometric mean of 1 and 2 is √2, irrational (GM²=ab=2; the same √2 as
-    everywhere).  GM is rational iff ab is a perfect square. *)
+    everywhere).  Only this case is proved; for which a, b the root is rational is not treated. *)
 Theorem gm_role_limit : ~ (exists g : Q, g * g == 2).
 Proof. exact sqrt2_not_in_Q. Qed.
 

@@ -230,7 +230,7 @@ Proof.
   intros x y l Hs. inversion Hs; subst; assumption.
 Qed.
 
-(** Lemma 14: Sorted is preserved by appending larger element *)
+(** Lemma 14: Sorted is preserved by appending an element not less than all others *)
 Lemma sorted_app_single : forall l x,
   Sorted l ->
   (forall y, In y l -> dto_le y x) ->
@@ -286,7 +286,7 @@ Example merge_example :
   @merge nat nat_dto [1; 3; 5] [2; 4; 6] = [1; 2; 3; 4; 5; 6].
 Proof. reflexivity. Qed.
 
-(** Example 6: insertion_sort on already sorted list is identity *)
+(** Example 6: insertion_sort leaves the sorted list [1; 2; 3] unchanged *)
 Example sort_sorted_id :
   @insertion_sort nat nat_dto [1; 2; 3] = [1; 2; 3].
 Proof. reflexivity. Qed.
@@ -301,7 +301,7 @@ Proof. reflexivity. Qed.
   Sorting infrastructure:
   - Sorted predicate (inductive)
   - Insertion sort (functional, verified)
-  - Fuel-based merge (functional)
+  - Fuel-based merge (defined; sortedness of the result is not proved)
 
   Key properties:
   - insert_sorted_sorted: inserting into sorted list preserves sortedness
@@ -310,5 +310,5 @@ Proof. reflexivity. Qed.
   - insertion_sort_In: membership preservation
   - merge_nil_l, merge_nil_r: merge identity laws
   - sorted_tail, sorted_head_le: inversion lemmas
-  - sorted_app_single: append single larger element preserves sort
+  - sorted_app_single: appending an element not less than all others preserves sort
 *)

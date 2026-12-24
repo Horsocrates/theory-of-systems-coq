@@ -83,7 +83,7 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  (b) ОТБОР — РЕЖИМ A: лучший = argmax соответствия (Р-50 режим A)      *)
+(*  (b) ОТБОР — РЕЖИМ A: наибольшее соответствие пула (Р-50 режим A)     *)
 (* ===================================================================== *)
 
 Definition maxfit (l : list nat) : nat := fold_right Nat.max 0 l.
@@ -129,15 +129,15 @@ Proof.
   exists 0, 1. split; [discriminate | split; reflexivity].
 Qed.
 
-(** Ничья ⇒ свобода выбора (P4): оба варианта правильны при пороге ≤ best. *)
+(** Заключение повторяет посылку correct thr best дважды; tie_at не используется. *)
 Theorem tie_both_correct : forall l best thr,
   correct thr best -> tie_at l best ->
   correct thr best /\ correct thr best.
 Proof. intros l best thr Hp _. split; exact Hp. Qed.
 
 (* ===================================================================== *)
-(*  (b) ОТБОР — РЕЖИМ B: «впору» = мин-отклонение; АНТИ-OVERQUALIFIED    *)
-(*      (Р-50: глобальная аллокация — перебор сверх цели расточителен)    *)
+(*  (b) РЕЖИМ B: отклонение от мерки; АНТИ-OVERQUALIFIED для двоих       *)
+(*  (Р-50; функция отбора по мин-отклонению в файле не задана)           *)
 (* ===================================================================== *)
 
 Definition dist (a b : nat) : nat := (a - b) + (b - a).
@@ -154,7 +154,7 @@ Theorem anti_overqualified : forall tgt f1 f2,
   tgt <= f1 -> f1 <= f2 -> dist f1 tgt <= dist f2 tgt.
 Proof. intros tgt f1 f2 H1 H2. unfold dist. lia. Qed.
 
-(** Точная мерка (f = tgt) отклоняется на 0 — идеально впору. *)
+(** Точная мерка (f = tgt) отклоняется на 0 — то же, что dist_refl. *)
 Theorem exact_fit_zero : forall tgt, dist tgt tgt = 0.
 Proof. intro tgt. apply dist_refl. Qed.
 

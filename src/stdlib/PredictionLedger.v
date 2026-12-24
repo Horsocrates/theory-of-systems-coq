@@ -11,19 +11,19 @@
         fit      (a bare constant ≈ p/q)    — [Target], 1 datum — a back-fit.
 
       RANK (by the worst leaf): Target (gap) → 0; else a Posited model → 1; else an Indep input → 2;
-      else only Structural → 3.  Proven: rank series=3 > isotope=2 > weinberg=1 > fit=0 — a strict
-      total order.
+      else only Structural → 3.  Proven for the four typed-in audits: series=3 > isotope=2 >
+      weinberg=1 > fit=0.
 
       ECONOMY (data minus cost; cost = the framework posit (1) + model posits; Indep measurements are
       free, they are independently fixed data, not free knobs): series 4−1 = +3, isotope 2−1 = +1,
-      weinberg 2−2 = 0.  So 27/5 predicts more than it posits (+3); the isotope shift breaks even
-      favourably (+1, only the framework + independent masses); the GUT prediction breaks even (0 —
-      it posits a whole model for 2 numbers).  A bare fit is captured by rank 0.
+      weinberg 2−2 = 0.  So 27/5 predicts more than it posits (+3); the isotope shift does too
+      (+1, only the framework + independent masses); the GUT prediction breaks even (0 —
+      it posits a whole model for 2 numbers).  A bare fit also gives 1−1 = 0: only rank 0 marks it.
 
-      NOTHING IS ZERO-POSIT (the honest floor).  Even the gold standard 27/5 rests on ONE posit — the
+      BOTH CHAINS HAVE A POSIT.  In the file the chain of 27/5 is DEFINED as one posit — the
       framework (the counting/level law) — `series_one_posit = 1`; the Weinberg chain rests on 3
       (framework, SU(5), scale).  The difference is not "posit-free vs posited" but HOW MANY and of
-      WHAT KIND.  The floor is 1 (the framework); "zero-posit" is the role-limit (JustificationRegress).
+      WHAT KIND.  "Zero-posit" is the role-limit; the general lemma is in JustificationRegress.
 
     Elements: the four audits; the rank/economy values; the posit chains (L1 + P4)
     Roles:    each prediction plays a tier (strict/derived/rides/fit) and an economy; the framework
@@ -54,7 +54,7 @@ From ToS Require Import stdlib.JustificationRegress.
 Definition series_ledger : Audit := mkAudit (Structural :: Structural :: nil) 4.
 (** isotope shift: structural law + 3 independently measured masses, 2 spectroscopic shifts. *)
 Definition isotope_ledger : Audit := mkAudit (Structural :: Indep :: Indep :: Indep :: nil) 2.
-(** sin²θ_W=3/13 & m_W/m_Z=10/13: structural + the SU(5) posit + the scale, 2 data from one sector. *)
+(** sin²θ_W=3/13 & (m_W/m_Z)²=10/13: structural + the SU(5) posit + the scale, 2 data from one sector. *)
 Definition weinberg_ledger : Audit := mkAudit (Structural :: Posited :: Indep :: nil) 2.
 (** a bare constant ≈ p/q: one tuned knob, one datum. *)
 Definition fit_ledger : Audit := mkAudit (Target :: nil) 1.
@@ -155,7 +155,7 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  NOTHING IS ZERO-POSIT: even the gold standard rests on the framework   *)
+(*  Two chains, each with at least one posit                             *)
 (* ===================================================================== *)
 
 (** The gold standard's justification chain: ONE posit — the framework (the counting/level law). *)
@@ -164,9 +164,9 @@ Definition series_just : Just := Posit.
 Lemma series_one_posit : n_posits series_just = 1.
 Proof. reflexivity. Qed.
 
-(** ★ Even 27/5 is not zero-posit (it rests on the framework, 1); the Weinberg chain rests on 3
-    (framework, SU(5), scale — JustificationRegress.deriv_3_13).  The floor is 1; "zero-posit" is a
-    role-limit.  The honest difference is the COUNT, not posit-free-vs-posited. *)
+(** ★ The chain of 27/5, defined as one posit, has 1; the Weinberg chain rests on 3 (framework,
+    SU(5), scale — deriv_3_13; the audit above lists the scale as Indep).  "zero-posit" is a
+    role-limit; the general lemma is JustificationRegress.grounded_needs_posit. *)
 Lemma nothing_zero_posit :
   (1 <= n_posits series_just)%nat /\ (1 <= n_posits deriv_3_13)%nat.
 Proof.

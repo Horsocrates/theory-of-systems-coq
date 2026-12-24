@@ -1,4 +1,4 @@
-(** SharkovskiiGolden.v — Golden mean IS Sharkovskii *)
+(** SharkovskiiGolden.v — Period-3 adjacency matrix and Lucas numbers *)
 (** E/R/R: Elements = eigenvalues; Roles = spectral radius; Rules = golden characteristic *)
 From Stdlib Require Import QArith Lia ZArith.
 From Stdlib Require Import Lqa.
@@ -19,7 +19,7 @@ Lemma lucas_values :
   lucas (S(S(S(S(S O))))) = 11 /\ lucas (S(S(S(S(S(S O)))))) = 18.
 Proof. vm_compute. repeat split; reflexivity. Qed.
 
-(** Orbit growth rate ~ phi^n/n *)
+(** One comparison; the growth rate ~ phi^n/n is not proved here *)
 Lemma orbit_growth : (lucas (S(S(S(S(S(S O)))))) > 2 * lucas (S(S(S(S O))))).
 (* L(6)=18 > 2*L(4)=14 *)
 Proof.
@@ -49,7 +49,7 @@ Lemma lucas_recurrence_6 :
 (* 18 = 11 + 7 *)
 Proof. vm_compute. reflexivity. Qed.
 
-(** Golden eigenvalue: spectral radius phi satisfies phi^2 = phi + 1 *)
+(** Golden eigenvalue phi, a role-limit: phi^2 = phi + 1; not stated here *)
 (** Encoded via trace=1, det=-1 of adjacency matrix *)
 Theorem golden_spectral :
   (period3_adj O O + period3_adj (S O) (S O) = S O)%nat /\
@@ -62,7 +62,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Orbits grow faster than linearly *)
+(** One more comparison: L(6) > 3 L(3) *)
 Lemma orbits_superlinear :
   lucas (S(S(S(S(S(S O)))))) > 3 * lucas (S(S(S O))).
 (* 18 > 3*4 = 12 *)

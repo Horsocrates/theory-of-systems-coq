@@ -6,7 +6,7 @@
 (*  At beta=8 (alpha=0): T(s,s') = delta_{s,s'} * gamma^{2d(s)}.            *)
 (*  The matrix is DIAGONAL for any N.                                         *)
 (*                                                                            *)
-(*  STATUS: ~38 Qed, 0 Admitted                                              *)
+(*  STATUS: 33 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -259,7 +259,7 @@ Lemma rev_walls_3 : forall a b c,
   domain_walls (rev [a; b; c]) = domain_walls [a; b; c].
 Proof. intros [] [] []; reflexivity. Qed.
 
-(** Strip transfer is nonneg at beta=8 *)
+(** Weights are nonneg for 0 < beta < 16; at beta=8 so are the diagonal entries *)
 Lemma gamma_pow_nonneg : forall beta n,
   0 < beta -> beta < 16 ->
   0 <= gamma_pow beta n.
@@ -305,7 +305,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~38 Qed, 0 Admitted (1 Admitted pending reversal symmetry)                *)
+(*  33 Qed, 0 Admitted (reversal: lengths 2 and 3 only)                      *)
 (*                                                                            *)
 (*  Part I: gamma_pow_0, gamma_pow_1, gamma_pow_at_8_0/1/2,                  *)
 (*          strip_weight_ground/ground_true/d1/at_8_d0/d1/d2 (11)            *)
@@ -314,7 +314,7 @@ Qed.
 (*  Part III: hamming_pos_neq, strip_diagonal_at_8, strip_diag_at_8 (3)     *)
 (*  Part IV: strip_n1_same/diff, strip_n2_00_00/01/10/11,                    *)
 (*           strip_n2_at_8 (7)                                               *)
-(*  Part V: hamming_complement, strip_complement_sym,                        *)
-(*          strip_transfer_at_8_nonneg (3)                                   *)
+(*  Part V: hamming_complement, strip_complement_sym, rev_walls_2/3,         *)
+(*  gamma_pow_nonneg, strip_weight_nonneg, .._at_8_nonneg (7)                *)
 (*  Part VI: strip_transfer_main (1)                                          *)
 (* ========================================================================= *)

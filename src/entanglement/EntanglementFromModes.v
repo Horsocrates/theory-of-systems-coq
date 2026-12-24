@@ -5,11 +5,11 @@
     STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    ENTANGLEMENT = IRREDUCIBLE MODE CORRELATION.
-    A product state: mode correlations factor into A_i * B_j.
-    An entangled state: correlations CANNOT be factored.
-    Test: 2x2 matrix is rank 1 iff ad - bc = 0.
-    Bell state: [[1,0],[0,1]] has determinant 1 ≠ 0 → entangled.
+    INTENDED READING: entanglement = correlation that does not factor.
+    A product state: the coefficients factor into A_i * B_j.
+    The file takes ad - bc = 0 as the definition of rank 1 (is_rank1)
+    and ad - bc <> 0 as the definition of entangled; the equivalence with
+    factoring is not proved here.  For [[1,0],[0,1]] the determinant is 1.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -21,7 +21,7 @@ Open Scope Q_scope.
 (*  STATE REPRESENTATION                                             *)
 (* ================================================================ *)
 
-(** A 2x2 density matrix as list of rows *)
+(** A 2x2 table of coefficients of a pair state, as a list of rows *)
 Definition ProductState := list (list Q).
 
 (** Extract element from 2x2 matrix *)
@@ -38,7 +38,7 @@ Definition mat_elem (M : ProductState) (i j : nat) : Q :=
 Definition det2 (M : ProductState) : Q :=
   mat_elem M 0 0 * mat_elem M 1 1 - mat_elem M 0 1 * mat_elem M 1 0.
 
-(** Rank-1 test for 2x2: determinant = 0 *)
+(** Rank-1 test for 2x2: determinant = 0 (the zero matrix passes too) *)
 Definition is_rank1 (M : ProductState) : Prop :=
   det2 M == 0.
 
@@ -50,8 +50,8 @@ Definition is_entangled (M : ProductState) : Prop :=
 (*  BELL STATE                                                       *)
 (* ================================================================ *)
 
-(** Bell state |00> + |11> as density-like matrix:
-    [[1, 0], [0, 1]] — the identity, representing maximal correlation *)
+(** Bell state |00> + |11> as a table of coefficients, not normalized:
+    [[1, 0], [0, 1]] *)
 Definition bell_state : ProductState :=
   ((1:Q) :: (0:Q) :: nil) :: ((0:Q) :: (1:Q) :: nil) :: nil.
 
@@ -60,7 +60,7 @@ Definition bell_state : ProductState :=
 Definition product_00 : ProductState :=
   ((1:Q) :: (0:Q) :: nil) :: ((0:Q) :: (0:Q) :: nil) :: nil.
 
-(** Another product state: [[1, 1], [1, 1]] / 2 (|+>|+>) *)
+(** Another product state: [[1, 1], [1, 1]], |+>|+> without the factor 1/2 *)
 Definition product_plus : ProductState :=
   ((1:Q) :: (1:Q) :: nil) :: ((1:Q) :: (1:Q) :: nil) :: nil.
 
@@ -103,7 +103,7 @@ Proof. unfold is_rank1. vm_compute. reflexivity. Qed.
 (*  SCHMIDT RANK                                                     *)
 (* ================================================================ *)
 
-(** Schmidt rank = 1 for product states, > 1 for entangled *)
+(** Schmidt rank of a nonzero 2x2 table: 1 if the determinant is 0, else 2 *)
 Definition schmidt_rank_2x2 (M : ProductState) : nat :=
   if Qeq_dec (det2 M) 0 then 1%nat else 2%nat.
 

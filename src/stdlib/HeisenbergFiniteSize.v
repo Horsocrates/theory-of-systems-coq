@@ -1,7 +1,7 @@
 (** * HeisenbergFiniteSize.v — Finite-Size Error in Heisenberg Commutator
     Elements: heisenberg_error, error_norm_sq, relative_error_sq
     Roles:    Quantify deviation of [X,P] from -I on K-site lattice
-    Rules:    Error grows with K; relative error decreases; boundary effects
+    Rules:    Error 7, 10, 13 and error per site 7/3, 5/2, 13/5 at K = 3, 4, 5: both grow
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -96,10 +96,10 @@ Theorem heisenberg_finite_size_synthesis :
   (* Error norm grows with K *)
   error_norm_sq 3 < error_norm_sq 4 /\
   error_norm_sq 4 < error_norm_sq 5 /\
-  (* Diagonal error is always 1 (boundary effect) *)
+  (* Diagonal error is 1 at site 0; the diagonal of [X,P] is zero *)
   heisenberg_error 3 0 0 == 1 /\
   heisenberg_error 4 0 0 == 1 /\
-  (* Off-diagonal error is -1 (Laplacian leakage) *)
+  (* Off-diagonal error is -1 next to the diagonal *)
   heisenberg_error 3 0 1 == -(1) /\
   heisenberg_error 4 0 1 == -(1).
 Proof. repeat split; vm_compute; reflexivity. Qed.

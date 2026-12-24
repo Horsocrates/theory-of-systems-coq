@@ -27,7 +27,7 @@ Definition h_polarize (eps_h eps_v : Q) : Q * Q :=
 Definition v_polarize (eps_h eps_v : Q) : Q * Q :=
   (0 : Q, eps_v).
 
-(** Malus's law (intensity): I = A^2 * cos^2(theta) *)
+(** Malus's law put in as a definition: I = A^2 * cos^2(theta) *)
 Definition malus (amp cos_theta : Q) : Q :=
   amp * amp * cos_theta * cos_theta.
 
@@ -43,19 +43,19 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem v_polarized_energy : polarized_energy 0 1 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Unpolarized (equal H,V) has energy 2 *)
+(** Equal amplitudes H = V = 1: energy 2 (linear polarization at 45 degrees) *)
 Theorem unpolarized_energy : polarized_energy 1 1 == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** H-polarizer on equal-amplitude field halves the energy:
-    H component squared == total / 2 *)
+(** H-polarizer on this field keeps half of the energy: 1 == 2 / 2
+    (Malus at 45 degrees, where cos^2 = 1/2) *)
 Theorem polarizer_halves :
   let p := h_polarize 1 1 in
   fst p * fst p == polarized_energy 1 1 / 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Crossed polarizers block all light:
-    H-polarize then V-polarize gives zero V-component *)
+(** Crossed polarizers: after the H-polarizer the V-component is 0,
+    and the V-polarizer keeps this 0 *)
 Theorem crossed_block :
   let hp := h_polarize 1 1 in
   let vp := v_polarize (fst hp) 0 in
@@ -70,12 +70,12 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem malus_crossed : malus 1 0 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Malus at 45 degrees: cos(45) ~ 1/sqrt(2), approximate as 7/10.
-    malus 1 (7#10) = 49/100 *)
+(** Malus with cos = 7/10, near cos(45) = 1/sqrt(2) (a role-limit):
+    49/100; the square cos^2(45) itself is the fraction 1/2 *)
 Theorem malus_45_approx : malus 1 (7#10) == 49#100.
 Proof. vm_compute. reflexivity. Qed.
 
-(** H and V polarizations are orthogonal: swapping gives zero cross-energy *)
+(** H and V polarizations are orthogonal: their scalar product is zero *)
 Theorem orthogonal_polarizations :
   let hp := h_polarize 1 0 in
   let vp := v_polarize 0 1 in

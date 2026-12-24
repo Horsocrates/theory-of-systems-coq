@@ -1,7 +1,7 @@
-(** * CodeFromGraph.v -- Classical codes as graph structures
-    Elements: repetition code, Hamming code, rates, distances
-    Roles:    codes protect information against noise via redundancy
-    Rules:    Hamming achieves better rate; both rates bounded by 1
+(** * CodeFromGraph.v -- Typed-in parameters of two classical codes; no graph
+    Elements: repetition code (3,1), Hamming code (7,4): sizes, rates, distance 3
+    Roles:    codes protect information against noise via redundancy (a reading)
+    Rules:    the Hamming rate 4/7 is larger than 1/3; both rates bounded by 1
     STATUS:   10 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 *)
@@ -27,7 +27,7 @@ Definition hamming_distance : nat := 3%nat.
 Definition code_distance_gen (data total : nat) : nat := (total - data)%nat.
 
 (* ================================================================ *)
-(*  THEOREM 1: Repetition code distance                              *)
+(*  THEOREM 1: Repetition code redundancy 3 - 1 = 2 (distance 3)    *)
 (* ================================================================ *)
 
 Theorem repetition_detects_1 :
@@ -67,8 +67,8 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 5: Compression-EC duality                                *)
-(*  More compression = less protection. Rate up => distance down.    *)
+(*  THEOREM 5: Hamming has the larger rate at the same distance 3   *)
+(*  Here 3 = 2 + 1; no general duality is proved.                   *)
 (* ================================================================ *)
 
 Theorem compression_ec_duality :
@@ -104,7 +104,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 8: Singleton bound for repetition                        *)
+(*  THEOREM 8: Singleton bound for the Hamming code                 *)
 (*  n - d + 1 >= k  (7 - 3 + 1 = 5 >= 4)                           *)
 (* ================================================================ *)
 

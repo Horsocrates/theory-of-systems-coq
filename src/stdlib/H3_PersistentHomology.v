@@ -16,4 +16,4 @@ Theorem persistent_homology :
   (persistence bd_S2_0 = 1000)%nat /\ (persistence bd_S2_2 = 1000)%nat /\
   filtration_euler 12 30 20 = 2%Z.
 Proof. split; [|split]; [reflexivity|reflexivity|reflexivity]. Qed.
-Definition h3_count := 6%nat.
+(* 24.12.2026: the counter h3_count := 6 was removed: it did not equal the number of statements proved in this file (5). *)

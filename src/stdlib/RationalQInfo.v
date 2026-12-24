@@ -12,8 +12,8 @@
               probability map); the MU criterion |⟨a|b⟩|²=½; Σp=1; the Rényi-2
               sum rule coll_Z+coll_X=3/2; the BB84 mismatch disagreement = ½
 
-    THE CENTRAL SPLIT — amplitude = role-limit, probability = Element.  This is
-    Palmer's RaQM thesis as an E/R/R theorem.  `WalshQuantum.born` NEVER
+    THE CENTRAL SPLIT — amplitude = role-limit, probability = Element.  (Palmer's RaQM
+    has a similar motive; it is not formalized here.)  `WalshQuantum.born` NEVER
     normalises the state vector: it divides by ⟨v|v⟩ only at the END.  For the
     Walsh state w0=(1,1), ⟨w0|w0⟩ = 2; the "normalised" state (1/√2,1/√2) is where
     √2 would live, but `born` SKIPS it — only 2 = (√2)² ever appears, rationally.
@@ -22,16 +22,16 @@
     √2 is virtual, living only in the normalisation `born` bypasses.  Hence
     `amplitude_role_limit_probability_element`: the amplitude layer needs a
     role-limit (√2 ∉ ℚ, `sqrt2_not_in_Q`) yet the probability layer is an Element
-    (½ ∈ ℚ).  The continuum of QM lives entirely in the unobserved amplitude layer;
-    the observable record (frequencies, complementarity, QBER, collision entropy)
-    is ℚ-finite.
+    (½ ∈ ℚ).  For vectors with rational entries every Born probability is rational
+    (frequencies, complementarity, QBER, collision probability); other directions can
+    give an irrational probability, e.g. cos²(π/8) = (2+√2)/4.
 
     HEADLINE RESULTS (all rational, 0 axioms):
       · `amplitude_role_limit_probability_element` — √2-normalisation is a
         role-limit, but Born probability = ½ is an Element (the split).
       · `complementarity_sharp_flat` — a state sharp in Z (prob 1,0) is flat in
         X (prob ½,½): the information-theoretic core of complementarity.
-      · `renyi2_uncertainty` — for ANY nonzero state, coll_Z + coll_X = 3/2: the
+      · `renyi2_uncertainty` — for ANY nonzero vector over ℚ, coll_Z + coll_X = 3/2: the
         Rényi-2 (collision-probability) uncertainty relation, EXACTLY rational.
         (Shannon/von-Neumann entropy drags in log = a ProcessQ role-limit; the
         ℚ-native uncertainty is the collision probability Σp², an Element.)
@@ -105,9 +105,9 @@ Proof. repeat split; vm_compute; reflexivity. Qed.
 (*  3. The Rényi-2 rational uncertainty relation: coll_Z + coll_X = 3/2   *)
 (* ===================================================================== *)
 
-(** For ANY nonzero state v, the collision probabilities in the two
+(** For ANY nonzero vector v over Q, the collision probabilities in the two
     complementary bases sum to EXACTLY 3/2 — a rational, state-independent
-    uncertainty relation (the real-state MUB sum rule). `born` self-normalises,
+    relation (the real-state MUB sum rule; complex states can give less). `born` self-normalises,
     so no unit-norm hypothesis is needed; only v ≠ 0.  Shannon/von-Neumann
     entropy would drag in log (a role-limit); the collision probability Σp²
     is the ℚ-native Element-valued uncertainty. *)
@@ -127,8 +127,8 @@ Qed.
 (** Eavesdropping in the complementary (wrong) basis: Alice sends the Z-eigenstate
     e0; an eavesdropper measuring in X resends a Walsh eigenstate (w0 or w1);
     Bob measuring in Z then disagrees with Alice with probability ½ (the MU value,
-    `born e1 w0 = born e1 w1 = ½`). Averaged over the 50% of rounds with basis
-    mismatch, the QBER = ½·½ = ¼ — a rational security margin straight from ½. *)
+    `born e1 w0 = born e1 w1 = ½`). With the typed-in share ½ of rounds with basis
+    mismatch, the QBER = ½·½ = ¼; the protocol itself is not modelled. *)
 Theorem bb84_intercept_resend_qber :
   born e1 w0 == 1#2 /\ born e1 w1 == 1#2         (* mismatch ⟹ disagree w.p. ½ *)
   /\ (1#2) * born e1 w0 == 1#4.                   (* averaged QBER = ½·½ = ¼ *)

@@ -1,8 +1,8 @@
-(** * GrapheneTransfer.v — Transfer matrix for graphene nanoribbon
+(** * GrapheneTransfer.v — Two-site hopping Hamiltonian: trace and determinant
 
-    Elements: 2x2 graphene Hamiltonian, trace, determinant, eigenvalues
-    Roles:    transfer matrix -> band structure
-    Rules:    tr = 0 (bipartite); det = -t^2; eigenvalues = +/- t
+    Elements: 2x2 two-site Hamiltonian, trace, determinant, -det
+    Roles:    one bond between two sublattice sites; no bands are computed here
+    Rules:    tr = 0; det = -t^2 at t = 1; energies +/- t follow (known, not proved)
     Status:   verified | matrix mechanics
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -37,14 +37,14 @@ Definition graphene_det : Q :=
 Theorem graphene_det_value : graphene_det == -(1).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Eigenvalues: +/- t = +/- 1 *)
-(** E^2 = -det = t^2 *)
+(** Known for this zero-diagonal symmetric 2x2 table: the eigenvalues are +/- t = +/- 1 *)
+(** The number -det = t^2 is taken as E^2 (definition) *)
 Definition eigenvalue_sq : Q := -(graphene_det).
 
 Theorem eigenvalue_sq_value : eigenvalue_sq == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Gap at K point = 0 *)
+(** The entry (0,0) is 0; the K point is not treated (this table has levels +1, -1) *)
 Theorem gap_at_K : graphene_H 0%nat 0%nat == 0.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -73,7 +73,7 @@ Definition H_BN (delta_onsite : Q) (i j : nat) : Q :=
   | _, _ => 0%Q
   end.
 
-(** BN has nonzero trace when delta =/= 0... actually tr = delta + (-delta) = 0 *)
+(** BN-like table: tr = delta + (-delta) = 0, checked at delta = 1/2 *)
 Theorem BN_trace :
   H_BN (1 # 2) 0%nat 0%nat + H_BN (1 # 2) 1%nat 1%nat == 0.
 Proof. vm_compute. reflexivity. Qed.
@@ -86,6 +86,6 @@ Definition det_BN (delta_onsite : Q) : Q :=
 Theorem BN_det_concrete : det_BN (1 # 2) == -(5 # 4).
 Proof. vm_compute. reflexivity. Qed.
 
-(** BN gap: 2*delta *)
+(** Only the number 2·(1/2); the gap 2·delta belongs to the K point, not treated here *)
 Theorem BN_gap_nonzero : 0 < 2 * (1 # 2).
 Proof. vm_compute. reflexivity. Qed.

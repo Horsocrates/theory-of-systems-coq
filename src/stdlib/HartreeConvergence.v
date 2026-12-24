@@ -1,7 +1,7 @@
-(** * HartreeConvergence.v — Convergence Bounds for Hartree Iteration
+(** * HartreeConvergence.v — Powers of 1/2 meant as error bounds of a Hartree iteration
     Elements: Geometric error bound qpow, iteration error estimates
-    Roles:    Prove exponential convergence of Hartree SCF iteration
-    Rules:    error(K) = alpha^K; bound decreases geometrically; bound positive
+    Roles:    Three values of alpha^K at alpha = 1/2; the iteration is not defined here
+    Rules:    bound := alpha^K; that an iteration error stays below it is not proved
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -22,7 +22,7 @@ Fixpoint qpow (q : Q) (n : nat) : Q :=
   end.
 
 (* ================================================================== *)
-(*  HARTREE ERROR BOUND: error after K iterations = alpha^K            *)
+(*  THE NUMBER alpha^K, meant as an error bound after K iterations    *)
 (* ================================================================== *)
 
 Definition hartree_error_bound (alpha : Q) (K : nat) : Q := qpow alpha K.
@@ -48,7 +48,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  CONVERGENCE: bound(1/2, 10) < bound(1/2, 5)                       *)
+(*  ONE COMPARISON: bound(1/2, 10) < bound(1/2, 5)                    *)
 (* ================================================================== *)
 
 Lemma bound_decreases : hartree_error_bound (1#2) 10 < hartree_error_bound (1#2) 5.
@@ -88,7 +88,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  MONOTONICITY: bound(1/2, 5) < bound(1/2, 3)                       *)
+(*  ONE COMPARISON: bound(1/2, 5) < bound(1/2, 3)                     *)
 (* ================================================================== *)
 
 Lemma bound_decreases_2 : hartree_error_bound (1#2) 5 < hartree_error_bound (1#2) 3.

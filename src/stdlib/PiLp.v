@@ -1,6 +1,6 @@
-(** * PiLp.v — π from Lp unit ball volumes (lattice point counting)
-    Elements: Z_pow, lp_inside, lp_lattice_count, lp_volume
-    Roles:    Lp ball area / R^p → volume constant, L2 gives π
+(** * PiLp.v — Lattice points in Lp balls, p = 1 and p = 2
+    Elements: Z_pow, lp_inside, lp_lattice_count, linf_count
+    Roles:    count / R² has the ball area as role-limit, π for L2 (known, not proved)
     Rules:    count lattice points in |x|^p + |y|^p ≤ R^p
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 new axioms
@@ -77,7 +77,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma l1_count_3 : lp_lattice_count 1 3 = 25.
 Proof. vm_compute. reflexivity. Qed.
 
-(** L1 ball has 2R² + 2R + 1 lattice points *)
+(** Known count of the L1 ball: 2R² + 2R + 1; checked at R = 1 and R = 2 *)
 Lemma l1_formula_1 : lp_lattice_count 1 1 = (2*1*1 + 2*1 + 1).
 Proof. vm_compute. reflexivity. Qed.
 
@@ -102,7 +102,7 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 (** L_inf ball: max(|x|,|y|) ≤ R is a square with (2R+1)² points *)
-(** We can't compute ∞-norm directly but check the square count *)
+(** This number is taken as the definition; no points are counted here *)
 Definition linf_count (R : nat) : Z := Z.of_nat ((2*R+1) * (2*R+1)).
 
 Lemma linf_count_1 : linf_count 1 = 9.
@@ -111,8 +111,8 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma linf_count_2 : linf_count 2 = 25.
 Proof. vm_compute. reflexivity. Qed.
 
-(** For any p, the Lp ball is contained in L_inf ball:
-    L1 ≤ L2 ≤ L_inf in lattice points *)
+(** At R = 2 the L1 and L2 counts coincide (13).
+    Known, not proved here: L1 ≤ L2 ≤ L_inf in lattice points *)
 Lemma l1_l2_equal_at_2 : lp_lattice_count 1 2 = lp_lattice_count 2 2.
 Proof. vm_compute. reflexivity. Qed.
 

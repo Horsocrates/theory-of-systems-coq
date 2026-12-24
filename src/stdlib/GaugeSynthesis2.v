@@ -1,7 +1,7 @@
 (** * GaugeSynthesis2.v -- Gauge Group Grand Synthesis as ToS System
     Elements: Gell-Mann matrices, rotation plane counting, Standard Model
-    Roles:    SU(3) traceless generators + plane decomposition + SM count
-    Rules:    Gauge structure from rotation planes; 12 SM generators in SU(5) GUT
+    Roles:    traces of three SU(3) matrices + plane count + SM count
+    Rules:    counts only: 6 + 2 = 8, 1 + 3 + 8 = 12, 12 <= 24 (no embedding is built)
     Status:   Stdlib -- Six Directions Phase 2, Section D6
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

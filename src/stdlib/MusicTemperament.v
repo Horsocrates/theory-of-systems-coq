@@ -25,8 +25,8 @@
     IRRATIONAL (`equal_temperament_irrational`: no rational raised to the 12th is 2 —
     because its 6th power would be √2), a role-limit.  The fundamental tension of
     musical tuning is exactly the finitization boundary: rational intervals (Element)
-    versus octave closure (which needs the role-limit 2^(1/12)).  You cannot have
-    both, because powers of 3 and powers of 2 never coincide.
+     versus closing the octave in 12 EQUAL steps (which needs the role-limit 2^(1/12)).
+     The file compares 12 fifths with 7 octaves only; other numbers of fifths are not treated.
 
     ============ E/R/R разбор ============
       Rules (L5): чистая квинта 3/2, октава 2; 12 квинт (3/2)¹² vs 7 октав 2⁷ ⟺ 3¹² vs
@@ -51,8 +51,8 @@ From ToS Require Import analysis.Sqrt2Irrational.
 
 Open Scope Z_scope.
 
-(** ★ 12 perfect fifths (3¹²) do NOT equal 7 octaves (2¹⁹): the cycle of rational
-    fifths never closes — the Pythagorean comma. *)
+(** ★ 12 perfect fifths (3¹²) do NOT equal 7 octaves (2¹⁹): the cycle of 12 rational
+    fifths does not close — the Pythagorean comma. *)
 Theorem pythagorean_comma : 3 ^ 12 <> 2 ^ 19.
 Proof. vm_compute. discriminate. Qed.
 
@@ -86,7 +86,7 @@ Qed.
       (a) 12 rational fifths do not close at 7 octaves (3¹² ≠ 2¹⁹, the comma);
       (b) the fifths overshoot (3¹² > 2¹⁹);
       (c) equal temperament closes the octave with the irrational semitone 2^(1/12)
-          (a role-limit) — rational intervals and octave closure cannot coexist. *)
+          (a role-limit) — 12 equal rational steps do not make an octave. *)
 Theorem temperament_synthesis :
   (3 ^ 12 <> 2 ^ 19)%Z
   /\ (2 ^ 19 < 3 ^ 12)%Z

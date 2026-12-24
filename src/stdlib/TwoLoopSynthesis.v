@@ -1,4 +1,4 @@
-(* TwoLoopSynthesis.v — 2-loop results + new predictions *)
+(* TwoLoopSynthesis.v — Typed-in second-order terms: sizes and comparisons *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import QArith.Qabs.
 From Stdlib Require Import Lqa.
@@ -6,7 +6,7 @@ From ToS Require Import stdlib.TwoLoopWeinberg.
 From ToS Require Import stdlib.TwoLoopMW.
 Open Scope Q_scope.
 
-(** ★ NEW 2-loop prediction: gravitational correction to gap *)
+(** ★ A second-order term for the gap, by definition gap·κ² (κ = 1/10 is typed in) *)
 Definition gap_2loop_correction (gap kappa : Q) : Q := gap * kappa * kappa.
 
 Lemma gap_2loop_value :
@@ -19,20 +19,20 @@ Proof. rewrite gap_2loop_value. lra. Qed.
 Lemma gap_2loop_positive : 0 < gap_2loop_correction (289#384) (1#10).
 Proof. rewrite gap_2loop_value. lra. Qed.
 
-(** ★ IMPROVED OBSERVABLES AT 2-LOOP:
+(** ★ THE SAME QUANTITIES IN A TABLE (numerical values, not theorems):
 
     Observable        Tree        1-loop       2-loop       Experiment
     ═══════════════════════════════════════════════════════════════════
     sin²θ_W           3/13        +1/3000      +10⁻⁷       0.23122
-                      (0.2%)      (~0.05%)     (~0.04%)
-    m_W²/m_Z²         10/13       +δρ          +δρ²         0.7780
-                      (1.0%)      (0.12%)      (~0.1%)
+                      (0.2%)      (~0.05%)     (~0.05%)
+    m_W²/m_Z²         10/13       +δρ          +δρ²         0.777
+                      (1.0%)      (0.13%)      (0.14%)
     gap               289/384     +κ×gap       +κ²×gap      —
-                      (exact)     (10%)        (0.08%)
+                      (M = 0)     (10%)        (1%)
 
-    ★ The STRUCTURE of loop expansion > the numbers:
-    Systematic derivation via R^n(GG) — not ad hoc at each order.
-*)
+    ★ In brackets: distance to experiment; for the gap, size relative to it.
+    The second-order terms are typed in as squares of the first-order ones.
+    A derivation of loop terms (R^n(GG)) is intended, not given in this file. *)
 
 Theorem two_loop_complete :
   delta_sin2_2loop < (1 # 1000000) /\
@@ -56,4 +56,4 @@ Proof.
   - exact gap_2loop_positive.
 Qed.
 
-Definition two_loop_synthesis_count := 6%nat.
+(* 24.12.2026: the counter two_loop_synthesis_count := 6 was removed: it did not equal the number of statements proved in this file (5). *)

@@ -1,24 +1,24 @@
-(** * RGContraction.v — Artifacts Shrink Under Renormalization
+(** * RGContraction.v — The Size 1/(24β_n) Decreases along a Typed-in β_n
     Elements: artifact at step n, β growth, double contraction, process convergence
-    Roles:    proves lattice artifacts vanish under repeated RG steps
-    Rules:    β increases → 1/β decreases → artifacts shrink, gap survives
-    Status:   complete
-    STATUS: ~35 Qed, 0 Admitted, 0 axioms
+    Roles (intended): proves lattice artifacts vanish under repeated RG steps
+    Rules (intended): β increases → 1/β decreases → artifacts shrink, gap survives
+    Status:   the triad is the intent; in the file: β_n increases, 1/(24β_n) decreases; no gap, the limit 0 is not stated
+    STATUS: 24 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        RG CONTRACTION — Artifacts Shrink Under Renormalization              *)
+(*  RG CONTRACTION — The Size 1/(24β_n) for Growing β_n                      *)
 (*                                                                            *)
-(*  Under one RG step (blocking):                                             *)
-(*    β → β' ≈ β + b₀β²  (increases)                                       *)
-(*    a → 2a              (doubles)                                           *)
-(*    artifact ∝ 1/β → 1/β' < 1/β  (shrinks)                               *)
+(*  The sequence is set by a formula with a constant increment:              *)
+(*  β_n = β₀ + n·b₀·β₀²  (b₀ = 11/237, typed in)                             *)
+(*  In LatticeRG.v larger β means a smaller spacing a, so growing            *)
+(*  β_n is a passage to finer lattices, not the blocking a → 2a.             *)
 (*                                                                            *)
-(*  After n steps: artifact ∝ 1/β_n → 0                                     *)
-(*  Rate: β_n ∼ β₀ + n·b₀·β₀² → artifact ∼ 1/(β₀ + n·b₀·β₀²) → 0      *)
+(*  Proved: 1/(24·β_n) is positive and decreases with n.                     *)
+(*  Not stated: that it goes to 0 (true for this formula).                   *)
 (*                                                                            *)
-(*  STATUS: ~35 Qed, 0 Admitted                                              *)
+(*  STATUS: 24 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -89,8 +89,8 @@ Proof.
   lra.
 Qed.
 
-(** β grows without bound: for any increment, can exceed it *)
-(** Concrete: β_n ≥ β₀ + n·b₀·β₀², so for n large enough → arbitrarily large *)
+(** The formula with the product written out; unboundedness follows from it *)
+(** by the Archimedean property but is not stated here *)
 Theorem beta_grows_linearly : forall (beta0 : Q) (n : nat),
   0 < beta0 ->
   beta_after_n_steps beta0 n == beta0 + inject_Z (Z.of_nat n) * b0_approx * beta0 * beta0.
@@ -106,7 +106,7 @@ Proof.
   intros beta0 Hb. exact (beta_increases_with_n beta0 Hb).
 Qed.
 
-(** β growth is unbounded (structural: n·c → ∞ for any c > 0) *)
+(** Every later β exceeds β₀ (unboundedness is not stated) *)
 Theorem beta_unbounded_structural : forall beta0 : Q,
   0 < beta0 ->
   forall n : nat, beta0 < beta_after_n_steps beta0 (S n).
@@ -210,12 +210,12 @@ Qed.
 (*  Part III: Double Contraction  (~8 lemmas)                         *)
 (* ================================================================== *)
 
-(** ★ KEY: the RG contracts BOTH the ratio r AND the artifacts A
-    r → r² (exponential in steps)
-    A → A·(β/β') < A (polynomial in steps)
-    r contracts FASTER than A → gap survives while artifacts die *)
+(** Two monotone sequences: A_n = 1/(24β_n) goes down,
+    β_n goes up.
+    The gap ratio r does not occur in this part,
+    and no rates are compared. *)
 
-(** At each step: artifact smaller AND gap preserved *)
+(** At each step: artifact smaller and β larger *)
 Theorem double_contraction_step : forall (beta0 : Q) (n : nat),
   0 < beta0 ->
   (* Artifact contracts *)
@@ -247,7 +247,7 @@ Proof.
   apply artifact_strictly_smaller. lra. lia.
 Qed.
 
-(** The gap remains positive at every step *)
+(** β_n is positive (restated); the gap does not occur here *)
 Theorem gap_positive_all_steps : forall (beta0 : Q) (n : nat),
   0 < beta0 ->
   0 < beta_after_n_steps beta0 n.
@@ -255,7 +255,7 @@ Proof.
   intros beta0 n Hb. exact (beta_after_n_positive beta0 n Hb).
 Qed.
 
-(** Mass gap ratio r_n = r^{2^n} < 1 always *)
+(** β_n is positive (restated once more) *)
 Theorem gap_ratio_persists : forall beta0 : Q,
   0 < beta0 ->
   forall n : nat, 0 < beta_after_n_steps beta0 n.
@@ -270,7 +270,7 @@ Theorem double_contraction : forall (beta0 : Q) (n : nat),
   artifact_at_step beta0 n <= artifact_at_step beta0 0 /\
   (* 2. β grows monotonically *)
   beta0 <= beta_after_n_steps beta0 n /\
-  (* 3. Gap ratio persists: β positive at all steps *)
+  (* 3. β is positive at all steps *)
   0 < beta_after_n_steps beta0 n.
 Proof.
   intros beta0 n Hb. split; [|split].
@@ -283,10 +283,10 @@ Qed.
 (*  Part IV: Process Convergence  (~5 lemmas)                         *)
 (* ================================================================== *)
 
-(** The process {(r_n, A_n, m_n)}:
-    r_n → 0 (gap strengthens)
-    A_n → 0 (lattice artifacts vanish)
-    m_n = m₀ (physical mass constant) *)
+(** The sequence studied is A_n = 1/(24β_n).
+    That A_n → 0 is not stated;
+    the ratio r_n and the mass m_n
+    do not occur in this file. *)
 
 (** Artifact sequence is strictly decreasing *)
 Theorem artifact_sequence_decreasing : forall (beta0 : Q),
@@ -304,7 +304,7 @@ Proof.
   intros beta0 n Hb. exact (artifact_at_step_positive beta0 n Hb).
 Qed.
 
-(** Monotone bounded → converges (structural) *)
+(** Decreasing and positive; convergence is not stated *)
 Theorem artifact_process_converges : forall beta0 : Q,
   0 < beta0 ->
   (* Monotone decreasing and bounded below by 0 *)
@@ -316,7 +316,7 @@ Proof.
   - intro n. exact (artifact_at_step_positive beta0 n Hb).
 Qed.
 
-(** The RG process converges to a theory with full SO(4) *)
+(** A_n decreasing and positive, β_n increasing; SO(4) is a horizon *)
 Theorem process_converges : forall beta0 : Q,
   0 < beta0 ->
   (* Artifact decreasing + bounded below + β increasing *)
@@ -338,7 +338,7 @@ Theorem rg_contraction_summary :
     forall n : nat, beta_after_n_steps beta0 n < beta_after_n_steps beta0 (S n)) /\
   (* Artifact bounded by initial *) (forall beta0 : Q, 0 < beta0 ->
     forall n : nat, artifact_at_step beta0 n <= artifact_at_step beta0 0) /\
-  (* Process converges: artifact bounded below by 0 *)
+  (* Artifact bounded below by 0 *)
   (forall beta0 : Q, 0 < beta0 ->
     forall n : nat, 0 < artifact_at_step beta0 n).
 Proof.

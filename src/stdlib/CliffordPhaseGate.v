@@ -1,7 +1,7 @@
 (** * CliffordPhaseGate.v — direction ① (second brick): S vs T, formally.
-      The Clifford phase S is a TERMINATING process (rational point i, order 4 —
-      it closes into an Element); the non-Clifford T's phase is a NON-TERMINATING
-      R-process (the Pell √2-process) — a role-limit. REUSES the repo's √2 result.
+      The Clifford phase S is the rational point i and closes at order 4 (an
+      Element); the 45° phase point of T has no rational coordinates (2a² = 1 has
+      no rational solution) — a role-limit. REUSES the repo's √2 result.
 
     Elements: rational approximants of the 45° point — the Pell triangles
               (3,4,5),(20,21,29),(119,120,169),… (PythagoreanDensity.v)
@@ -28,9 +28,9 @@
     «доказательство иррациональности», а доказательство, что процесс НЕ ЗАВЕРШАЕТСЯ
     Элементом (только-процесс) — это КОРРЕКТНЫЙ P4-статус, не дефект. Поэтому
     role-limit = НЕЗАВЕРШАЮЩИЙСЯ процесс (положительно), а не «Роль без Элемента».
-    КОНТРАСТ: фаза S = i — процесс, который ЗАВЕРШАЕТСЯ (замыкается на порядке 4 =
-    Element). Граница Клиффорда = граница финитизации = ЗАВЕРШАЮЩИЙСЯ процесс
-    (Element/Clifford/симулируемо) vs НЕЗАВЕРШАЮЩИЙСЯ процесс (role-limit/не-Clifford).
+    КОНТРАСТ: фаза S = i — рациональная точка, и её орбита замыкается на порядке 4 =
+    Element. Гипотеза: граница Клиффорда = граница финитизации; здесь доказан только
+    контраст двух точек: i рациональна, а точка 45° — role-limit (2a²=1 без решений в ℚ).
     ДИАГНОСТИКА (P4): не «T иррационален» (не-вопрос), а «T-фаза = незавершающийся
     R-процесс Пелля» (положительно); `no_rational_sqrt2` = не-завершаемость, не дефект.
 
@@ -46,11 +46,11 @@ Open Scope Q_scope.
 
 (* ===== The 45° point IS the non-terminating √2 process (reuses canonical √2) === *)
 
-(** The 45° point (T-gate phase) IS the √2 R-process — Elements = the Pell
-    triangles (PythagoreanDensity.v), Rule = the Pell recurrence. This lemma is
-    NOT "proof of irrationality"; it is the proof that the process NEVER TERMINATES
-    in an Element (no a∈ℚ with 2a²=1) — the P4-correct status of a genuine R-process,
-    not a defect. Derived from `no_rational_sqrt2`: 2a²=1 ⟹ (2a)²=2, impossible. *)
+(** The 45° point (T-gate phase) read as a role-limit: its rational approximants are
+    the Pell triangles (PythagoreanDensity.v), their Rule is the Pell recurrence.
+    This lemma states one fact: no a∈ℚ has 2a²=1, so no approximant equals the
+    point. The process itself is not in the statement.
+    Derived from `no_rational_sqrt2`: 2a²=1 ⟹ (2a)²=2, impossible. *)
 Lemma no_rational_45 : ~ exists a : Q, 2 * a * a == 1.
 Proof.
   intros [a Ha].
@@ -61,17 +61,17 @@ Qed.
 
 (* ===== The formal S vs T separation across the finitization boundary ==== *)
 
-(** Clifford S (phase i, order 4) is a TERMINATING process — it closes; its
-    terminus is an Element (the ℚ-finite Clifford core). Non-Clifford T's phase
-    (the 45° point) is a NON-TERMINATING process (the Pell √2-process) — a
-    role-limit. The Clifford/non-Clifford divide IS the finitization boundary, by
-    theorem: terminating process vs non-terminating process. *)
+(** Clifford S (phase i, order 4): the orbit of the rational point i closes (an
+    Element of the ℚ-finite core). The phase point of T (45°) has equal
+    coordinates a with 2a² = 1, and no rational a does that: a role-limit. The
+    contrast is about rational coordinates; as a rotation 45° also returns, at the
+    eighth step (a known fact, not proved here). *)
 Theorem clifford_S_vs_T :
-  (* S-phase = a TERMINATING process: i = (0,1) closes at order 4 → an Element *)
+  (* S-phase: i = (0,1) closes at order 4 → an Element *)
   (fst (cmul (cmul (cmul i_pt i_pt) i_pt) i_pt) == 1 /\
    snd (cmul (cmul (cmul i_pt i_pt) i_pt) i_pt) == 0)
   /\
-  (* T-phase = a NON-TERMINATING process: no rational 45° point closes it (role-limit) *)
+  (* T-phase: no rational a with 2a² = 1, the 45° point is a role-limit *)
   (~ exists a : Q, 2 * a * a == 1).
 Proof.
   split; [ exact quarter_turn_closes | exact no_rational_45 ].

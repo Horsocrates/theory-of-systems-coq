@@ -1,7 +1,7 @@
-(** * QuantumAlgSynthesis2.v -- Quantum Algorithm Grand Synthesis as ToS System
+(** * QuantumAlgSynthesis2.v -- Values for Bernstein-Vazirani, QFT on 8 points, Shor for 15
     Elements: BV speedup, QFT8 convergence, Shor factoring
-    Roles:    Three quantum algorithms unified: hidden structure, phase estimation, period finding
-    Rules:    Each algorithm demonstrates quantum advantage through process arithmetic
+    Roles (intended): hidden structure, phase estimation, period finding; counts and powers typed in
+    Rules:    n > 1 for the typed-in counts; one error less than another; gcds 5 and 3
     Status:   Stdlib -- Six Directions Phase 2, Section C7
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -16,7 +16,7 @@ From ToS Require Import stdlib.ShorFactor15.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  QUANTUM SPEEDUP SUMMARY                                            *)
+(*  TYPED-IN COUNTS, TWO ERRORS, TWO DIVISORS                         *)
 (* ================================================================== *)
 
 Theorem bv_gives_speedup :
@@ -50,7 +50,7 @@ Lemma sqrt2_precision_3 : sqrt2_step 3%nat == 577#408.
 Proof. exact sqrt2_step3. Qed.
 
 (* ================================================================== *)
-(*  THREE-ALGORITHM CONNECTION                                          *)
+(*  FOUR VALUES FROM THREE FILES                                      *)
 (* ================================================================== *)
 
 Theorem three_algorithms_work :
@@ -76,13 +76,13 @@ Proof. exact factor1. Qed.
 (* ================================================================== *)
 
 Theorem quantum_alg_grand_synthesis :
-  (* BV: single query suffices *)
+  (* BV: the typed-in count is 1 *)
   (quantum_queries = 1%nat) /\
-  (* QFT8: Newton converges *)
+  (* QFT8: the error at step 2 is less than at step 1 *)
   (Qabs (norm_sq_error 2%nat) < Qabs (norm_sq_error 1%nat)) /\
   (* Shor: 15 = 3 * 5 *)
   ((3 * 5)%Z = 15%Z) /\
-  (* Period verified *)
+  (* The table of powers of 7 (indexed mod 4) gives 1 at 4 *)
   (pow7_mod15 4%nat = 1%Z).
 Proof.
   split. { exact quantum_constant. }

@@ -125,4 +125,4 @@ Lemma const_mul : forall p q K,
   process_mul (const_process p) (const_process q) K == p * q.
 Proof. intros. unfold process_mul, const_process. ring. Qed.
 
-Definition process_ring_count := 22%nat.
+(* 24.12.2026: the counter process_ring_count := 22 was removed: it did not equal the number of statements proved in this file (19). *)

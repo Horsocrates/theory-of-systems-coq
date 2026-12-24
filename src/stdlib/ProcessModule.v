@@ -111,4 +111,4 @@ Proof.
   - apply pvec_scale_one.
 Qed.
 
-Definition process_module_count := 14%nat.
+(* 24.12.2026: the counter process_module_count := 14 was removed: it did not equal the number of statements proved in this file (11). *)

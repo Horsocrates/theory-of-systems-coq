@@ -1,7 +1,7 @@
-(** * LiYorkeSynthesis.v -- Li-Yorke chaos from Lyapunov
+(** * LiYorkeSynthesis.v -- A period-3 orbit of the tent map and distances of one pair
     Elements: tent_period3_exists, li_yorke_from_lyapunov
-    Roles:    Period 3 implies chaos (Li-Yorke 1975)
-    Rules:    tent has period-3 orbit at 2/7, positive Lyapunov, exponential divergence
+    Roles:    example for period 3 implies chaos (Li-Yorke 1975); the implication is not proved here
+    Rules:    2/7 -> 4/7 -> 6/7 -> 2/7; tent_lyapunov = 2/3 is typed in; distances at steps 0, 1, 2
     Status:   Stdlib
     STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -40,10 +40,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  LI-YORKE FROM LYAPUNOV                                            *)
+(*  THREE FACTS SIDE BY SIDE                                          *)
 (* ================================================================== *)
 
-(** λ > 0 → sensitive → Li-Yorke (Rybak-Kolyada connection) *)
+(** 0 < 2/3, the period-3 orbit, and a larger distance after two steps; no implication is stated *)
 Theorem li_yorke_from_lyapunov :
   0 < tent_lyapunov /\
   tent_map (2#7) == 4#7 /\
@@ -64,10 +64,10 @@ Qed.
 (*  PROCESS PERSPECTIVE                                                *)
 (* ================================================================== *)
 
-(** Li-Yorke pair (x,y) generates a PROCESS:
-    d(n) = |f^n(x) - f^n(y)|
-    λ > 0 iff d(n) grows exponentially on average.
-    All computable over Q at each n. *)
+(** The pair (x0,y0) generates a PROCESS:
+    d(n) = |f^n(x0) - f^n(y0)|, a rational number at each n.
+    Computed below at n = 0, 1, 2: 1/100, 1/50, 1/25.
+    A link between the sign of λ and the growth of d(n) is not proved here. *)
 
 (** Distance process at steps 0,1,2 *)
 Theorem distance_process_concrete :

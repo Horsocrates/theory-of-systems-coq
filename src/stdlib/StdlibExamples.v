@@ -1,9 +1,9 @@
 (* ========================================================================= *)
-(* StdlibExamples: Cross-Module Integration Examples                         *)
+(* StdlibExamples: Computed Examples for Nine Modules, One Cross-Module      *)
 (*                                                                           *)
 (* Part of: Theory of Systems -- ToS-Lang Standard Library                   *)
 (*                                                                           *)
-(* Demonstrates interaction between multiple stdlib modules:                 *)
+(* Computed examples for the following stdlib modules:                       *)
 (*   TMap + TSet + TTree + TQueue + TInt + TStream +                        *)
 (*   TSearch + THigherOrder + TOption                                        *)
 (*                                                                           *)
@@ -48,7 +48,7 @@ Example ex_set_member :
     (ts_add 3 (ts_add 2 (ts_add 1 ts_empty))) = true.
 Proof. reflexivity. Qed.
 
-(** Example 3: Set union preserves subset relation. *)
+(** Example 3: {1; 2} is a subset of the union of {1} and {2; 3}. *)
 Example ex_set_union_subset :
   @ts_subset nat nat_dto
     (ts_add 1 (ts_add 2 ts_empty))
@@ -133,7 +133,7 @@ Proof. reflexivity. Qed.
 (**
   12 Qed, 0 Admitted, 0 axioms.
 
-  Cross-module integration demonstrated:
+  Examples by module (only the last one joins two modules):
   - ex_map_lookup:       TMap insert + lookup
   - ex_set_member:       TSet add + member
   - ex_set_union_subset: TSet union + subset (L5-ordered)

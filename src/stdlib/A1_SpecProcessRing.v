@@ -157,4 +157,4 @@ Lemma eval_multiplicative : forall K f g,
   process_mul f g K == f K * g K.
 Proof. intros. unfold process_mul. ring. Qed.
 
-Definition spec_process_ring_count := 15%nat.
+(* 24.12.2026: the counter spec_process_ring_count := 15 was removed: it did not equal the number of statements proved in this file (13). *)

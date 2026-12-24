@@ -4,10 +4,10 @@
 
     Elements: formulas (inductive type), valuations (nat -> bool)
     Roles:    formula -> Specification, valuation -> Model, checker -> Verifier
-    Rules:    satisfaction relation (constitution), model checking
-    Status:   verified | counterexample | timeout | unknown
+    Rules:    satisfaction relation (constitution); a model checker is not defined here
+    Status:   satisfiable | valid | unsatisfiable (intended: verified, counterexample)
 
-    Connection: Automata.v -- model checking via state exploration
+    Connection: Automata.v -- model checking via state exploration is a horizon
 
     STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

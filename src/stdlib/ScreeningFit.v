@@ -1,7 +1,7 @@
-(** * ScreeningFit.v -- Screening model: He works, Li mismatch
+(** * ScreeningFit.v -- Chosen numbers against a table: He, Li, Be
     Elements: he_match, li_mismatch, honest_assessment
-    Roles:    Evaluates Z-screening model against NIST data
-    Rules:    Imports NIST_Splitting. All Qed, no Admitted.
+    Roles:    differences between typed-in model numbers and NIST data
+    Rules:    Imports NIST_Splitting. The model numbers are chosen, not derived.
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -17,7 +17,7 @@ Open Scope Q_scope.
 (*  HELIUM: GOOD MATCH                                                  *)
 (* ================================================================== *)
 
-(** He prediction matches NIST to < 0.1% *)
+(** He: |difference| < 1/100; it is 5/10000, about 1.1% of 466/10000 *)
 Lemma he_match : Qabs he_diff < 1 # 100.
 Proof. exact he_close_to_nist. Qed.
 
@@ -49,12 +49,12 @@ Qed.
 Lemma li_error_magnitude : Qabs li_diff == 11 # 10000.
 Proof. exact li_diff_abs. Qed.
 
-(** Li error exceeds 1% threshold *)
+(** Li: |difference| > 1/1000; it is 11/10000, about 3.3% of 337/10000 *)
 Lemma li_exceeds_threshold : Qabs li_diff > 1 # 1000.
 Proof. rewrite li_diff_abs. lra. Qed.
 
 (* ================================================================== *)
-(*  BERYLLIUM: EXACT                                                    *)
+(*  BERYLLIUM: EQUAL BY THE CHOICE OF 2239/10000                      *)
 (* ================================================================== *)
 
 Lemma be_screening_exact : nist_splitting_Be == our_delta_Be.
@@ -64,7 +64,7 @@ Proof. exact be_exact_match. Qed.
 (*  HONEST ASSESSMENT                                                   *)
 (* ================================================================== *)
 
-(** Model works for He and Be, but not Li *)
+(** He within 1/100, Be equal by choice, Li below the tabulated number *)
 Theorem honest_assessment :
   Qabs he_diff < 1 # 100 /\
   nist_splitting_Be == our_delta_Be /\
@@ -76,7 +76,7 @@ Proof.
   - rewrite our_delta_Li_val, nist_Li_val. lra.
 Qed.
 
-(** Error grows with Z: He < Li *)
+(** The difference for He is smaller than for Li (for Be it is 0) *)
 Theorem error_grows_with_z :
   Qabs he_diff < Qabs li_diff.
 Proof.

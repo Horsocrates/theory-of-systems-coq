@@ -1,7 +1,7 @@
-(** * SpectrumConstants.v — Which Constants Appear in Which Spectrum
+(** * SpectrumConstants.v — Substitutions into the path polynomials p_2 ... p_6
     Elements: Eigenvalues of tridiagonal T_K, fundamental constants (1, √2, φ, √3)
-    Roles:    Char poly roots encode algebraic constants via discriminants
-    Rules:    K=2→1, K=4→φ (disc=5), K=5→1&√3, K=6→√3
+    Roles:    ground equalities behind the roots; p_K themselves are in comments only
+    Rules:    K=2: 1; K=3: √2; K=4: φ (disc=5); K=5: 1 & √3; K=6: 2cos(jπ/7)
     Status:   Stdlib
     STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -58,18 +58,18 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma K4_discriminant : 3 * 3 - 4 * 1 == 5.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Fibonacci ratio 89/55 approximates φ.
-    89² = 7921, 55² = 3025, check: 89² - 55² = 4896 = 3·55² - 89² + ... *)
+(** Fibonacci ratio 89/55 approximates φ; the lemma records only 89² = 7921.
+    Not in the lemma: 55² = 3025, 7921/3025 ≈ 2.6185 against φ² ≈ 2.6180 *)
 Lemma K4_fib_sq : 89 * 89 == 7921.
 Proof. vm_compute. reflexivity. Qed.
 
-(** The quadratic μ² - 3μ + 1 evaluated at μ = (3+√5)/2:
-    Using integer arithmetic: if μ = (3+√5)/2 then 4μ² - 12μ + 4 = 0
-    equivalently (2μ-3)² = 5. Check: (2·φ²-3)² ≈ 5 *)
+(** The same discriminant once more, 9 - 4 = 5. For μ = (3+√5)/2,
+    a role-limit, (2μ-3)² = 5 and 4μ² - 12μ + 4 = 0; this substitution
+    is not stated in the lemma *)
 Lemma K4_golden_discriminant_is_5 : 3 * 3 - 4 == 5.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Pentagon connection: K=4 has K+1=5 nodes, pentagon symmetry *)
+(** K=4: K+1 = 5; the link with the pentagon is a remark only *)
 Lemma pentagon_gives_phi : (4 + 1 = 5)%nat.
 Proof. reflexivity. Qed.
 
@@ -96,13 +96,13 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  K=6: EIGENVALUE √3 (among others)                                  *)
-(*  p₆(λ) = λ⁶ - 5λ⁴ + 6λ² - 1. Set μ=λ²: μ³ - 5μ² + 6μ - 1       *)
-(*  μ=3: 27 - 45 + 18 - 1 = -1 ≠ 0 but μ=2+√3: check               *)
-(*  Hexagon has K+1=7 nodes                                            *)
+(*  K=6: ROOTS 2cos(jπ/7), WITHOUT 1 AND √3                           *)
+(*  p₆(λ) = λ⁶ - 5λ⁴ + 6λ² - 1. Set μ=λ²: μ³ - 5μ² + 6μ - 1           *)
+(*  μ=3: 27 - 45 + 18 - 1 = -1 ≠ 0; μ=1: value 1 ≠ 0                  *)
+(*  The hexagon has K+1=6, that is K=5                                *)
 (* ================================================================== *)
 
-(** Hexagon connection *)
+(** K=5: K+1 = 6; the link with the hexagon is a remark only *)
 Lemma hexagon_gives_sqrt3 : (5 + 1 = 6)%nat.
 Proof. reflexivity. Qed.
 
@@ -114,12 +114,12 @@ Proof. vm_compute. reflexivity. Qed.
 (*  CONSTANT ACCUMULATION TABLE                                        *)
 (* ================================================================== *)
 
-(** Summary of which constants first appear:
+(** Which constants belong to which K (the lemmas are ground equalities):
     K=2: 1 (eigenvalue ±1)
     K=3: √2 (eigenvalue ±√2, 0)
     K=4: φ (golden ratio, disc=5)
     K=5: √3 (eigenvalue ±√3, ±1, 0) — first appearance of √3
-    K=6: 2cos(π/7), 2cos(2π/7), 2cos(3π/7) — new transcendentals *)
+    K=6: 2cos(π/7), 2cos(2π/7), 2cos(3π/7) — algebraic numbers of degree 3 *)
 Theorem spectrum_constant_table :
   (* K=2 has eigenvalue 1 *)
   (1 * 1 - 1 == 0) /\

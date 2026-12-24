@@ -30,7 +30,7 @@ Inductive Status := Correct | Incorrect.
 Definition status_of (thr fit : nat) : Status :=
   if thr <=? fit then Correct else Incorrect.
 
-(** Двузначность: ровно два значения (L3 — exhaustive). *)
+(** Двузначность: ровно два значения — по построению типа (L3 — exhaustive). *)
 Theorem status_bivalent : forall s : Status, s = Correct \/ s = Incorrect.
 Proof. intros [|]; [left|right]; reflexivity. Qed.
 
@@ -129,7 +129,7 @@ Definition Magnitude := nat.
 
 Record Wrong := mkWrong { intent : Intent ; magn : Magnitude }.
 
-(** ОРТОГОНАЛЬНОСТЬ: любая комбинация (вид, магнитуда) реализуема. *)
+(** ОРТОГОНАЛЬНОСТЬ: любая комбинация (вид, магнитуда) реализуема — поля записи свободны. *)
 Theorem intent_magn_independent :
   forall (v : Intent) (m : Magnitude), exists w : Wrong, intent w = v /\ magn w = m.
 Proof. intros v m. exists (mkWrong v m). split; reflexivity. Qed.

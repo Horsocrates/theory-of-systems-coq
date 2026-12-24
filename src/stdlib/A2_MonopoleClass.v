@@ -7,4 +7,4 @@ Lemma flux_unit : magnetic_flux 1 == 44 # 7. Proof. vm_compute. reflexivity. Qed
 Lemma flux_zero : magnetic_flux 0 == 0. Proof. vm_compute. reflexivity. Qed.
 Theorem monopole_class : monopole_charge 1 = 1%Z /\ magnetic_flux 0 == 0.
 Proof. split; [reflexivity | exact flux_zero]. Qed.
-Definition a2_mono_count := 5%nat.
+(* 24.12.2026: the counter a2_mono_count := 5 was removed: it did not equal the number of statements proved in this file (4). *)

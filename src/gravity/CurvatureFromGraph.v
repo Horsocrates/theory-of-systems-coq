@@ -1,7 +1,7 @@
-(** * CurvatureFromGraph.v -- Curvature as degree deviation on graphs
+(** * CurvatureFromGraph.v -- Deviation of the degree from the average
     Elements: vertex degree, average degree, scalar curvature
-    Roles:    curvature = degree - average; mass = excess edges
-    Rules:    regular graph flat, total curvature sums to zero
+    Roles:    curvature = degree - average; mass = excess edges (reading)
+    Rules:    equal degrees give 0; the deviations sum to zero (two lists)
     STATUS:   15 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 *)
@@ -31,7 +31,7 @@ Definition scalar_curvature (curvs : list Q) : Q := sum_Q curvs.
 Definition cycle4_degrees : list Q :=
   (2:Q) :: (2:Q) :: (2:Q) :: (2:Q) :: nil.
 
-(** Non-regular: vertex 0 has degree 3 (extra edge), others degree 2 *)
+(** The list 3, 2, 2, 2 (sum 9 is odd, so no graph has these degrees) *)
 Definition dense_degrees : list Q :=
   (3:Q) :: (2:Q) :: (2:Q) :: (2:Q) :: nil.
 
@@ -83,7 +83,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 2: Mass creates curvature (vertex 0 in dense graph)      *)
+(*  THEOREM 2: Degree 3 is above the average 9/4 of the second list *)
 (* ================================================================ *)
 
 Theorem mass_creates_curvature :
@@ -167,7 +167,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 9: Curvature detects inhomogeneity                       *)
+(*  THEOREM 9: Deviations: sum 0 for equal degrees; 3/4 at degree 3 *)
 (* ================================================================ *)
 
 Theorem curvature_detects_inhomogeneity :
@@ -184,7 +184,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 10: Sum of degrees = twice edges (handshaking)           *)
+(*  THEOREM 10: Sum of degrees = twice the 4 edges of the cycle     *)
 (* ================================================================ *)
 
 Theorem handshaking_cycle4 :
@@ -194,7 +194,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 11: Handshaking for dense graph                          *)
+(*  THEOREM 11: The second list sums to 9 = 2*4 + 1 (odd: no graph) *)
 (* ================================================================ *)
 
 Theorem handshaking_dense :
@@ -210,11 +210,11 @@ Qed.
 Theorem curvature_from_graph_synthesis :
   (* Regular = flat *)
   scalar_curvature (curvatures cycle4_degrees (avg_degree cycle4_degrees 4%nat)) == 0 /\
-  (* Mass creates curvature *)
+  (* Degree 3 is above the average *)
   curvature_at 3 (avg_degree dense_degrees 4%nat) > 0 /\
-  (* Total curvature always 0 *)
+  (* The deviations of the second list sum to 0 *)
   scalar_curvature (curvatures dense_degrees (avg_degree dense_degrees 4%nat)) == 0 /\
-  (* Denser = more curved *)
+  (* The larger degree has the larger deviation *)
   curvature_at 3 (avg_degree dense_degrees 4%nat) > curvature_at 2 (avg_degree dense_degrees 4%nat).
 Proof.
   split. { exact total_curvature_zero_cycle4. }

@@ -13,8 +13,8 @@ Open Scope Q_scope.
 
 (* ================================================================== *)
 (*  CONVERGENCE RATES                                                  *)
-(*  Ising: tanh(1) ≈ 289/384 ≈ 0.753                                 *)
-(*  Oscillator: exp(-1) ≈ 24/65 ≈ 0.369                              *)
+(*  Ising: 289/384 ≈ 0.753, set in place of tanh(1) ≈ 0.762           *)
+(*  Oscillator: 24/65 ≈ 0.369, set in place of exp(-1) ≈ 0.368        *)
 (* ================================================================== *)
 
 Definition ising_rate : Q := 289#384.

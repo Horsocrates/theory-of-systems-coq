@@ -1,26 +1,26 @@
-(** * SpectralGapCorrect.v — Mass Gap for All Couplings
+(** * SpectralGapCorrect.v — The Number |t₀ − t₁| at Order M=0 and Rational β
     Elements: spectral_gap, gap_pos_1/2/3/4, spectral_gap_pos_all_rational
-    Roles:    corrects gap definition from (t₀−t₁) to |t₀−t₁|
-    Rules:    |t₀−t₁| > 0 because polynomial has only irrational roots
+    Roles:    passes from the difference (t₀−t₁) to its absolute value |t₀−t₁|
+    Rules:    |t₀−t₁| > 0 at rational β > 0: the polynomial has only irrational roots
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 28 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        SPECTRAL GAP CORRECT — Mass Gap for All Couplings                    *)
+(*        SPECTRAL GAP CORRECT — The Number |t₀ − t₁| at Order M=0           *)
 (*                                                                            *)
-(*  The spectral gap = |t₀ − t₁| (absolute difference of two largest        *)
-(*  eigenvalues). This is ALWAYS positive when eigenvalues are distinct.     *)
+(*  The number |t₀ − t₁| compares the eigenvalues 0 and 1; at J = 1 there    *)
+(*  are no others. For J ≥ 2 another may be larger: t₂ > t₀ at β = 3, M = 0. *)
 (*                                                                            *)
 (*  For β ≤ 2: t₀ > t₁, gap = t₀ − t₁ (our original formula)             *)
-(*  For β ≥ 4: t₁ > t₀, gap = t₁ − t₀                                     *)
-(*  For all β > 0: gap = |t₀ − t₁| > 0                                     *)
+(*  At β = 3 and β = 4: t₁ > t₀, the number is t₁ − t₀ (order M=0)           *)
+(*  For all rational β > 0: |t₀ − t₁| > 0 (order M=0)                        *)
 (*                                                                            *)
 (*  KEY PROOF: the polynomial 384 − 96β² + β⁴ has no rational roots        *)
 (*  because its discriminant gives √1920 = 8√30, which is irrational.       *)
 (*                                                                            *)
-(*  STATUS: target ~40 Qed, 0 Admitted                                       *)
+(*  STATUS: 28 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -36,10 +36,10 @@ From ToS Require Import gauge.GapRatio.
 From ToS Require Import gauge.TransferMatrixProof.
 
 (* ================================================================== *)
-(*  Part I: Correct Gap Definition  (~8 lemmas)                       *)
+(*  Part I: Correct Gap Definition  (5 lemmas)                        *)
 (* ================================================================== *)
 
-(** The CORRECT spectral gap: absolute difference of eigenvalues *)
+(** The absolute difference of the diagonal entries 0 and 1 *)
 Definition spectral_gap (J : nat) (beta : Q) (M : nat) : Q :=
   Qabs (matrix_mass_gap J beta M).
 
@@ -177,7 +177,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Eigenvalue Distinctness for All Rational β  (~15 lemmas) *)
+(*  Part III: Eigenvalue Distinctness for All Rational β  (10 lemmas) *)
 (* ================================================================== *)
 
 (** The gap polynomial at M=0:
@@ -398,8 +398,8 @@ Qed.
 (*  Part IV: Physical Interpretation  (~6 lemmas)                     *)
 (* ================================================================== *)
 
-(** The spectral gap at β=3 shows eigenvalue crossing:
-    t₁ > t₀ for β > ~2.83, meaning the "ground state" changes *)
+(** At order M=0 the value at β=3 shows t₁ > t₀; the order changes at β = √(48 − √1920) ≈ 2.045
+    (a role-limit). By the full series it changes at β ≈ 3.906 (numerical value, not a theorem) *)
 
 (** Spectral gap values at specific β *)
 Theorem spectral_gap_values :
@@ -420,7 +420,7 @@ Proof.
   intros. unfold spectral_gap. reflexivity.
 Qed.
 
-(** Spectral gap at any J is positive for β > 0 *)
+(** For any J the number |t₀ − t₁| at order M=0 is positive at rational β > 0 *)
 Theorem spectral_gap_pos_any_J : forall J beta,
   0 < beta ->
   0 < spectral_gap J beta 0.
@@ -446,14 +446,14 @@ Proof.
   lra.
 Qed.
 
-(** Ground state identity: which eigenvalue is larger depends on β *)
+(** At order M=0, which of t₀ and t₁ is larger depends on β *)
 Theorem eigenvalue_crossing :
   (* For β ≤ 2: t₀ ≥ t₁ (trivial representation dominates) *)
   (forall beta, 0 <= beta -> beta <= 2 ->
     t1_M0 beta <= t0_M0 beta) /\
   (* For β = 3: t₁ > t₀ (adjoint dominates — crossed!) *)
   (t0_M0 3 < t1_M0 3) /\
-  (* But the GAP is always positive *)
+  (* But |t₀ − t₁| is positive at every rational β > 0 (no common lower bound) *)
   (forall beta, 0 < beta -> 0 < spectral_gap 1 beta 0).
 Proof.
   split; [| split].

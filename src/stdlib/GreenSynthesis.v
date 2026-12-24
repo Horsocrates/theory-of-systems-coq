@@ -1,7 +1,7 @@
-(** * GreenSynthesis.v -- Everything is Green's functions
+(** * GreenSynthesis.v -- Powers of a 2x2 matrix in several problems
     Elements: green_unification
-    Roles:    G_{ij}(K) = (M^K)_{ij} unifies gauge, entropy, CF, heat kernel
-    Rules:    One object, five faces, all over Q
+    Roles:    G_{ij}(K) = (M^K)_{ij} for Fibonacci and traces; gauge values at K = 0
+    Rules:    concrete values over Q, side by side
     Status:   Stdlib
     STATUS: 5 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -22,11 +22,11 @@ Open Scope Q_scope.
 (* ================================================================== *)
 
 (** Level 3: G_{ij}(1) = M itself (complete information)
-    Level 2: {G_{ij}(K)}_K = full dynamics (determines M)
-    Level 1: {Σ G_{ii}(K)}_K = trace process (determines spectrum)
-    Level 0: lim h_K = h_top (one number — least information)
+    Level 2: {G_{ij}(K)}_K = full dynamics (contains level 3 at K = 1)
+    Level 1: {Σ G_{ii}(K)}_K = trace process
+    Level 0: the role-limit of the trace ratios (one number, not treated here)
 
-    Levels 3 > 2 > 1 > 0 strictly.
+    Proved below: level 3 gives M; the trace at K = 1 does not.
     Kac's question = Level 1 vs Level 3. *)
 
 (** Level 3 = complete: G_{ij}(1) determines everything *)
@@ -45,7 +45,7 @@ Proof.
   - exact different_green_01.
 Qed.
 
-(** Heat ratio process converges to max eigenvalue *)
+(** Two values of the trace ratio (no convergence is proved) *)
 Lemma heat_ratio_converges :
   heat_ratio golden 3 == 7#4 /\
   heat_ratio full_mat2 1 == 2.
@@ -55,7 +55,7 @@ Proof.
   - exact heat_ratio_full_1.
 Qed.
 
-(** Gauge correlator = Green's function ratio *)
+(** The named gauge quantities at step K = 0: ratio 1, trace 1 + 3 = 4 *)
 Lemma gauge_is_green_ratio :
   correlator_as_green_ratio 1 0%nat 0 == 1 /\
   partition_as_trace 1 0%nat 0 == 4.
@@ -71,9 +71,9 @@ Theorem green_unification :
   green golden 0%nat 0%nat 4 == 5 /\
   (* Trace = Lucas numbers *)
   trace_process golden 4 == 7 /\
-  (* Heat ratio → φ *)
+  (* Trace ratio at step 3 (its role-limit would be φ) *)
   heat_ratio golden 3 == 7#4 /\
-  (* Kac: same trace, different shape *)
+  (* Same trace, different entry 01 (the two differ by a swap of states) *)
   trace_process M_upper 1 == trace_process M_lower 1 /\
   green M_upper 0%nat 1%nat 1 == 1 /\
   green M_lower 0%nat 1%nat 1 == 0 /\

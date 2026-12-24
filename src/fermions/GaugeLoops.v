@@ -23,8 +23,8 @@ Definition delta_mH_self (lam loop : Q) : Q :=
   3 * lam * lam * loop.
 
 (* ================================================================= *)
-(* Our specific couplings for the total correction                  *)
-(* g^2 = 42/100,  m_W^2 = 1/10,  lambda = 1/2                     *)
+(* Typed-in couplings for the total: y_t = 1,                        *)
+(* g^2 = 42/100,  m_W^2 = 1/10,  lambda = 1/2                        *)
 (* ================================================================= *)
 
 Definition our_delta_total : Q :=
@@ -98,9 +98,9 @@ Proof.
 Qed.
 
 (* ================================================================= *)
-(* Theorem 7: TOTAL correction is POSITIVE                          *)
-(* total = -11/8 + 147/110 + 11/32 = 537/1760 > 0                  *)
-(* Gauge + self overcome the top quark!                              *)
+(* Theorem 7: the total is positive for the couplings above          *)
+(* total = -11/8 + 147/110 + 11/32 = 537/1760 > 0                    *)
+(* (for lambda below about 0.167 the same sum is negative)           *)
 (* ================================================================= *)
 
 Theorem total_sign :

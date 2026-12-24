@@ -1,22 +1,22 @@
-(** * YMWallBreach.v — Exact SU(2) Mass Gap: Wall Breach Synthesis
-    Elements: wall breach theorem, three millennium comparison, achievement summary
-    Roles:    synthesis of exact SU(2) gap > 0 via character expansion
-    Rules:    combines all character expansion results into final statement
+(** * YMWallBreach.v — First-Terms SU(2) Gap: Summary of Properties
+    Elements: gap_M0, t0_M0, t1_M0, status collections for three problems
+    Roles:    synthesis of the character-expansion results (first terms)
+    Rules:    combines the lemmas on gap_M0 into one statement
     Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    STATUS: 19 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        YM WALL BREACH — Exact SU(2) Mass Gap Achieved                     *)
-(*                                                                            *)
-(*  THE WALL WAS: "need true SU(2), not U(1)-like approximation"            *)
-(*  THE BREACH: character expansion gives exact SU(2) diagonalization        *)
-(*                                                                            *)
-(*  BEFORE: gap = 3/4 for simplified model                                   *)
-(*  AFTER: gap = I₀−2I₂+I₄ > 0 for exact SU(2) Wilson action              *)
-(*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                              *)
+(*        YM WALL BREACH — First terms of the character expansion            *)
+(*                                                                           *)
+(*  The question: a gauge group SU(2) instead of a U(1)-like approximation   *)
+(*  The step made: eigenvalues of SU(2) characters, first terms (M = 0)      *)
+(*                                                                           *)
+(*  Earlier number: 3/4 for the simplified model (at β = 8)                  *)
+(*  Here: 1 - β²/4 + β⁴/384, the first terms of I₀−2I₂+I₄ (a role-limit)     *)
+(*                                                                           *)
+(*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -74,12 +74,12 @@ Definition the_wall : Prop :=
 (*  Part II: The Breach  (~10 lemmas)                                  *)
 (* ================================================================== *)
 
-(** Character expansion provides:
-    1. Exact diagonalization of transfer matrix (Peter-Weyl)
+(** The formulas behind the file (their proofs: horizon):
+    1. Diagonalization of the transfer matrix (Peter-Weyl)
     2. Eigenvalue formula: t_j = I_{2j} − I_{2j+2} (Bessel)
-    3. Gap = t_0 − t_1 = I_0 − 2·I_2 + I_4 > 0 *)
+    3. Gap = t_0 − t_1 = I_0 − 2·I_2 + I_4; the file uses first terms *)
 
-(** The breach: exact SU(2) gap *)
+(** The first-terms gap is nonnegative on [0,2] *)
 Theorem wall_breach_gap : forall beta,
   0 <= beta -> beta <= 2 ->
   0 <= gap_M0 beta.
@@ -95,10 +95,10 @@ Theorem wall_breach_specific_2 :
   gap_M0 2 == 1 # 24 /\ 0 < gap_M0 2.
 Proof. split; [exact gap_at_beta_2 | exact gap_at_beta_2_positive]. Qed.
 
-(** The exact model outperforms simplified at β=1 *)
+(** Comparison of two numbers from different models *)
 Lemma exact_beats_simplified_ratio :
-  (* Simplified model: gap = 3/4 = 288/384 *)
-  (* Exact SU(2) at β=1: gap = 289/384 > 288/384 *)
+  (* Simplified model at β=8: 3/4 = 288/384 *)
+  (* First terms at β=1: 289/384 *)
   289 # 384 > 288 # 384.
 Proof. lra. Qed.
 
@@ -131,22 +131,22 @@ Proof. exact gap_M0_rational. Qed.
 (*  Part III: Three Millennium Comparison  (~8 lemmas)                 *)
 (* ================================================================== *)
 
-(** Yang-Mills: WALL BROKEN
-    Exact SU(2) gap > 0 via character expansion.
-    Gap = I_0 − 2·I_2 + I_4 > 0 for all β ∈ [0,2].
-    Verified at β=1 (gap=289/384) and β=2 (gap=1/24).
+(** Under the name Yang-Mills: properties of the first terms.
+    gap_M0 >= 0 for β ∈ [0,2],
+    gap_M0 1 = 289/384 and gap_M0 2 = 1/24.
+    The mass gap of the theory: horizon.
 
-    Navier-Stokes: WALL STANDING
-    Conditional regularity (per-mode, small data).
-    Wall: quadratic nonlinearity.
+    Under the name Navier-Stokes: partial sums of 1/n^2 are at most 2
+    and the partial sums of 1/n^k (k >= 2) are Cauchy.
+    The equations do not occur.
 
-    Riemann: WALL STANDING
-    Zero-free at Re=1, Li/Weil criteria.
-    Wall: squeeze ≠ convergence. *)
+    Under the name Riemann: partial sums of 1/n^2 are positive
+    and the partial sums of 1/n^k (k >= 2) are Cauchy.
+    The zeros of zeta do not occur. *)
 
-(** YM status: wall broken *)
+(** Five facts: one on the numbers 2j+1, four on the first terms *)
 Definition ym_wall_status : Prop :=
-  (* Transfer matrix diagonal by Peter-Weyl *)
+  (* Different j give different odd numbers 2j+1 *)
   transfer_is_diagonal /\
   (* Eigenvalue ordering *)
   (forall beta, 0 <= beta -> beta <= 2 -> t1_M0 beta <= t0_M0 beta) /\
@@ -165,11 +165,11 @@ Proof.
   - exact gap_M0_rational.
 Qed.
 
-(** NS status: wall standing *)
+(** Named after NS: a bound for the partial sums of 1/n^2 *)
 Definition ns_wall_status : Prop :=
-  (* Energy bounded at each Galerkin level *)
+  (* 1 + 1/4 + 1/9 + ... + 1/(K+1)^2 <= 2 *)
   (forall K, zeta_partial 2 K <= 2) /\
-  (* Process converges *)
+  (* The partial sums of 1/n^k are Cauchy *)
   (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)).
 
 Theorem ns_wall_standing : ns_wall_status.
@@ -179,9 +179,9 @@ Proof.
   - exact zeta_process_cauchy.
 Qed.
 
-(** RH status: wall standing *)
+(** Named after RH: positivity of the partial sums of 1/n^2 *)
 Definition rh_wall_status : Prop :=
-  (* Zeta partial sum positive *)
+  (* 1 + 1/4 + ... + 1/(K+1)^2 > 0 *)
   (forall K, 0 < zeta_partial 2 K) /\
   (* Process converges *)
   (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)).
@@ -207,11 +207,11 @@ Qed.
 (*  Part IV: Achievement Summary  (~6 lemmas)                         *)
 (* ================================================================== *)
 
-(** Connection to character theory *)
+(** Five facts named after characters *)
 Theorem characters_provide_gap :
-  (* Characters form orthogonal basis *)
+  (* The value of a character at a rational c is a fraction *)
   (forall j c, exists (num : Z) (den : BinNums.positive), su2_character j c = num # den) /\
-  (* Orthogonality under Haar *)
+  (* The dimensions 2j+1 are different; orthogonality: horizon *)
   (forall j k, j <> k -> (2 * j + 1 <> 2 * k + 1)%nat) /\
   (* Weighted moments nonneg *)
   (forall k, 0 <= weighted_moment k) /\
@@ -245,17 +245,17 @@ Proof.
   - exact wall_breach_verified.
 Qed.
 
-(** The complete achievement *)
+(** Summary of the properties of the first terms *)
 Theorem yang_mills_wall_breach :
-  (* ═══ EXACT SU(2) LATTICE GAUGE THEORY ═══ *)
-  (* Characters: χ_j = U_{2j}(cos θ) form complete orthogonal system *)
+  (* The formulas behind the names (horizon, not proved here): *)
+  (* Characters: χ_j = U_{2j}(cos θ), orthogonal under Haar measure *)
   (* Transfer: T_{jk} = δ_{jk}·t_j diagonal by Peter-Weyl *)
   (* Eigenvalues: t_j = I_{2j}−I_{2j+2} (Bessel differences) *)
-  (* Ordering: t_0 ≥ t_1 ≥ ... (monotone decreasing) *)
-  (* Gap: Δ = t_0−t_1 = I_0−2I_2+I_4 > 0 *)
+  (* What is stated: t_0 ≥ t_1 for the first terms on [0,2] *)
+  (* and their difference is nonnegative there *)
   (* At β=1: gap = 289/384 ≈ 0.753 *)
   (* At β=2: gap = 1/24 ≈ 0.042 *)
-  (* THE WALL IS BROKEN *)
+  (* At β=3 the same formula gives -133/128 *)
   ym_wall_status /\
   wall_breach_structural /\
   (forall beta, 0 <= beta -> beta <= 2 -> 0 <= gap_M0 beta).
@@ -283,7 +283,7 @@ Theorem grand_total :
   (* Dimensional enhancement *)
   (forall d beta, (1 <= d)%nat -> 0 <= beta -> beta <= 2 ->
     0 <= enhanced_gap d beta) /\
-  (* Three millennium problems *)
+  (* The three collections defined above *)
   ym_wall_status /\ ns_wall_status /\ rh_wall_status.
 Proof.
   split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]]]]]].

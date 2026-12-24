@@ -1,7 +1,7 @@
-(** * QFT8Process.v -- QFT on 8th Root of Unity as ToS Process
-    Elements: sqrt2_step (Newton iteration), omega8_real, norm_sq_error
-    Roles:    8th root of unity omega8 = (1+i)/sqrt(2); real part = 1/sqrt(2)
-    Rules:    Newton iteration for sqrt(2) converges; error shrinks quadratically
+(** * QFT8Process.v -- Four rational approximations to sqrt(2) and omega8
+    Elements: sqrt2_step (typed-in Newton values), omega8_real, norm_sq_error
+    Roles:    omega8 = (1+i)/sqrt(2), real part 1/sqrt(2): a role-limit
+    Rules:    errors 1, -1/9, -1/289 at steps 0, 1, 2; |e2| < |e1|
     Status:   Stdlib -- Six Directions Phase 2, Section C5
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -13,8 +13,8 @@ From Stdlib Require Import Lqa Qabs.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  NEWTON ITERATION FOR sqrt(2)                                        *)
-(*  x_{n+1} = (x_n + 2/x_n) / 2                                       *)
+(*  NEWTON VALUES FOR sqrt(2), typed in (constant from step 3)        *)
+(*  They obey x_{n+1} = (x_n + 2/x_n) / 2; the rule is not proved here*)
 (* ================================================================== *)
 
 Definition sqrt2_step (n : nat) : Q :=

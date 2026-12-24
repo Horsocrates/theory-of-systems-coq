@@ -2,13 +2,13 @@
 
     Theory of Systems — Verified Standard Library (Tier 2b)
 
-    Elements: states, actions, transitions, rewards
-    Roles:    state → CurrentSituation, action → Decision, reward → Feedback
-    Rules:    Bellman equation (constitution = optimality principle)
-    Status:   value_known | value_estimated | policy_optimal
+    E/R/R (intended): Elements = states, actions, transitions, rewards; Roles = state →
+    CurrentSituation, action → Decision, reward → Feedback; Rules = Bellman equation
+    (optimality principle); in the file: ONE fixed policy — no actions, no maximum over
+    them, no optimal policy; the contraction of the Bellman step is proved
 
-    Connection: FixedPoint.v (Bellman = contraction → Banach)
-    Connection: ReasoningConvergence.v (pipeline ≅ value iteration)
+    Connection (intended): FixedPoint.v — its theorem is not applied here
+    Connection (intended): ReasoningConvergence.v — no lemma here links the two
 
     STATUS: 24 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

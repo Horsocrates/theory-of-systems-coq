@@ -1,7 +1,7 @@
-(** * QuantumClassicalComparison.v -- Three Differences: Quantum vs Classical
-    Elements: return probability, spreading ratio, asymmetry ratio
-    Roles:    Quantum walk differs in spreading (faster), asymmetry (broken),
-              and return probability (lower)
+(** * QuantumClassicalComparison.v -- Two walks compared at K = 3, 4, 5, 7
+    Elements: return probability, second moment ratio, asymmetry ratio
+    Roles:    typed-in numbers against the classical walk, no general K; that they
+              are the moments of the Hadamard walk at K = 5, 7 is not checked here
     Rules:    All comparisons verified at specific K values via exact Q arithmetic
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
@@ -14,7 +14,7 @@ From ToS Require Import stdlib.QuantumWalkSpreading.
 Open Scope Q_scope.
 
 (* ------------------------------------------------------------------ *)
-(* Difference 1: SPREADING — quantum sigma^2 > classical at K>=4      *)
+(* Difference 1: second moment (not centred) above K at K = 4, 5, 7   *)
 (* ------------------------------------------------------------------ *)
 
 Lemma spreading_quantum_faster_K4 :
@@ -29,7 +29,7 @@ Lemma spreading_quantum_faster_K7 :
   second_moment_const_7 > sigma2_classical 7%nat.
 Proof. unfold second_moment_const_7, sigma2_classical, Qlt. simpl. lia. Qed.
 
-(* Spreading advantage grows with K *)
+(* The difference at K = 5 is larger than at K = 4 *)
 Lemma spreading_advantage_grows :
   second_moment_const_5 - sigma2_classical 5%nat >
   sigma2_quantum_4 - sigma2_classical 4%nat.
@@ -56,7 +56,7 @@ Lemma classical_symmetric_K3 :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ------------------------------------------------------------------ *)
-(* Difference 3: RETURN PROBABILITY — quantum lower at K>=4           *)
+(* Difference 3: RETURN PROBABILITY — 1/8 against 3/8 at K = 4        *)
 (* Classical return to origin at K=4 (even): P_c(0,4) = C(4,2)/2^4    *)
 (* = 6/16 = 3/8                                                       *)
 (* Quantum return to origin at K=4: P_q(0,4) = 2/16 = 1/8            *)
@@ -77,7 +77,7 @@ Proof. vm_compute. reflexivity. Qed.
 (* Summary: three differences all verified                             *)
 (* ------------------------------------------------------------------ *)
 
-(* Spreading ratio grows *)
+(* The ratio at K = 5 is larger than at K = 4 *)
 Lemma spreading_ratio_K5 :
   second_moment_const_5 / sigma2_classical 5%nat > sigma2_quantum_4 / sigma2_classical 4%nat.
 Proof. unfold second_moment_const_5, sigma2_quantum_4, sigma2_classical, Qlt. simpl. lia. Qed.

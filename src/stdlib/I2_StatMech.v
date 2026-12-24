@@ -1,7 +1,7 @@
 (** * I2_StatMech.v -- Statistical Mechanics from Process Path Integral
     Elements: boltzmann_weight, entropy_approx, free_energy, ln_approx
-    Roles:    p = exp(-beta*S)/Z (Boltzmann), S = -sum p*ln(p), F = -ln(Z)/beta
-    Rules:    All via process ln approximation; entropy non-negative
+    Roles:    Boltzmann weight; p(1-p) in place of -p*ln(p); (Z-Z0)/Z0 in place of ln(Z/Z0)
+    Rules:    Properties are proved for these substitutes, not for the logarithm
     Status:   complete
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -27,7 +27,7 @@ Definition ln_1plus_approx (x : Q) : Q := x.
 (** Second order: ln(1+x) ~ x - x^2/2 *)
 Definition ln_1plus_approx2 (x : Q) : Q := x - x * x / 2.
 
-(** For x in [0,1], ln(1+x) >= x - x^2/2 (concavity) *)
+(** For x in [0,1]: x - x^2/2 <= x (the two substitutes compared) *)
 Lemma ln_approx2_le_first : forall x,
   0 <= x -> x <= 1 ->
   ln_1plus_approx2 x <= ln_1plus_approx x.
@@ -61,7 +61,7 @@ Proof.
   unfold boltzmann_weight. simpl. field.
 Qed.
 
-(** Boltzmann weights are non-negative for non-negative Z *)
+(** The weight is non-negative if Z > 0 and the numerator is (premise) *)
 Lemma boltzmann_nonneg : forall beta S_action M Z k,
   0 < Z ->
   0 <= exp_approx (- beta * S_action k) M ->
@@ -124,7 +124,7 @@ Qed.
 Definition free_energy (beta Z Z_ref : Q) : Q :=
   - (1 / beta) * ln_ratio_approx Z Z_ref.
 
-(** Free energy at zero coupling: Z = Z_ref -> F = 0 *)
+(** At Z = Z_ref the substitute is 0 (the premise on beta is not used) *)
 Lemma free_energy_zero_coupling : forall beta Z_ref,
   ~ beta == 0 -> ~ Z_ref == 0 ->
   free_energy beta Z_ref Z_ref == 0.
@@ -133,4 +133,4 @@ Proof.
   unfold free_energy. rewrite ln_ratio_self; [ring | exact HZ].
 Qed.
 
-Definition stat_mech_count := 15%nat.
+(* 24.12.2026: the counter stat_mech_count := 15 was removed: it did not equal the number of statements proved in this file (10). *)

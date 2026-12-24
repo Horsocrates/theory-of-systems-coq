@@ -1,7 +1,7 @@
-(** * ClebschGordanQ.v -- Clebsch-Gordan coefficients squared are Q
-    Elements: cg_sq values, selection rule, sum rule, transition rates
-    Roles:    |CG|^2 is always rational; physical observables use |CG|^2
-    Rules:    Completeness: sum |CG|^2 = 1 for fixed J,M; selection: m1+m2=M
+(** * ClebschGordanQ.v -- Four squared Clebsch-Gordan coefficients in Q
+    Elements: cg_sq values (typed in), selection check, sums, one rate example
+    Roles:    |CG|^2 as a probability; rationality in general is not proved here
+    Rules:    three sums of typed-in values; selection m1+m2=M on two examples
     Status:   complete
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -27,7 +27,7 @@ Definition cg_sq_one_one_to_zero : Q := (1#3).
 Definition cg_sq_half_half_to_zero : Q := (1#2).
 
 (* ================================================================== *)
-(*  Part II: Rationality verification                                  *)
+(*  Part II: The typed-in values restated                             *)
 (* ================================================================== *)
 
 Lemma cg_sq_half_half_value : cg_sq_half_half == (1#2).
@@ -75,11 +75,11 @@ Lemma cg_selection_forbidden :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part V: Transition rates are Q                                     *)
+(*  Part V: One product of typed-in fractions                         *)
 (* ================================================================== *)
 
 (** Transition rate proportional to |CG|^2 * radial overlap.
-    Both factors are Q, so rate is Q. *)
+    Example: 1/2 times the typed-in overlap 1/4. *)
 Definition transition_rate_example : Q :=
   cg_sq_half_half * (1#4).  (* CG^2 * overlap *)
 

@@ -1,4 +1,4 @@
-(* ProcessDistribution.v — Tempered distributions over Q *)
+(* ProcessDistribution.v — Rapid decay; functionals with one common bound; checked for zero *)
 From Stdlib Require Import QArith QArith_base QArith.Qabs Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import SeriesConvergence.
@@ -35,7 +35,7 @@ Definition is_tempered (T : distribution) : Prop :=
   is_rapid_decay f ->
   Qabs (T f) <= C.
 
-(** Bounded sequence → tempered distribution *)
+(** Functional built from g: the finite sum of g n * f n over n = 0..K *)
 Definition seq_to_dist (g : nat -> Q) (K : nat) : distribution :=
   fun f => fold_left (fun acc n => acc + g n * f n)
     (seq 0 (S K)) 0.
@@ -80,13 +80,13 @@ Proof.
   exact H.
 Qed.
 
-(** Our correlations are exponential: C(t) = ratio^t with 0 < ratio < 1 *)
-(** → bounded by 1 → define a tempered distribution *)
+(** Meant for correlations C(t) = ratio^t with 0 < ratio < 1 *)
+(** → at most 1 at t = 0, 1, 2 (above); no distribution is built from them here *)
 
-(** KEY: on finite lattice, ALL distributions are tempered *)
-(** Because finite sum is always bounded *)
-(** On finite lattice K=0: trivially tempered *)
-(** On finite lattice K=0: zero distribution is tempered *)
+(** is_tempered asks for ONE bound for all f, so f |-> f 0 is not tempered *)
+(** (scale f up; not a lemma here). A finite sum is bounded only for each f *)
+(** The zero functional is tempered; *)
+(** this repeats zero_dist_tempered *)
 Lemma zero_dist_is_tempered : is_tempered (fun _ => 0).
 Proof.
   exists 0. intros f Hf. rewrite Qabs_pos; lra.

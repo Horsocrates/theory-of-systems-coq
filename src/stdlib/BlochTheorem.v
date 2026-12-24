@@ -1,6 +1,6 @@
-(** * BlochTheorem.v — Bloch's Theorem and Band Structure
+(** * BlochTheorem.v — Two band energies given by formulas (not Bloch's theorem itself)
     Elements: Band energy at k=0 and k=pi, direct gap, gap closing
-    Roles:    Connect periodic potential to band dispersion via QFT
+    Roles:    intended: periodic potential to band dispersion; in the file: two formulas in delta
     Rules:    E(k=0) = 2 (universal); E(k=pi) = 2*delta (gap depends on delta)
     Status:   Stdlib — Six Directions Phase 2, Section F4
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
@@ -35,7 +35,7 @@ Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
 (*  PART II: DIRECT GAP AT k=pi                                        *)
-(*  Gap = |band_E_k0 - band_E_kpi| for 2-band model                  *)
+(*  Gap = band_E_k0 - band_E_kpi (no absolute value) for 2-band model *)
 (* ================================================================== *)
 
 Definition direct_gap (delta : Q) : Q :=
@@ -50,8 +50,8 @@ Lemma direct_gap_kpi_half : 4 * (1#2) == 2.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART III: GAP CLOSING = METAL                                      *)
-(*  At delta=0, gap vanishes → metallic state                         *)
+(*  PART III: VALUES AT DELTA = 0                                     *)
+(*  direct_gap 0 = 2; the difference 2 - 2*delta is 0 at delta = 1    *)
 (* ================================================================== *)
 
 Lemma gap_closes_at_zero : 2 * 0 == 0.
@@ -66,8 +66,8 @@ Lemma band_kpi_zero : band_E_kpi 0 == 0.
 Proof. unfold band_E_kpi. ring. Qed.
 
 (* ================================================================== *)
-(*  PART IV: BLOCH = QFT CONNECTION                                     *)
-(*  Periodicity → discrete k-space → band structure                   *)
+(*  PART IV: ABSOLUTE VALUE OF THE DIFFERENCE                         *)
+(*  Two values, at delta = 1/2 and delta = 1/4                        *)
 (*  Band width at k=0 vs k=pi: bandwidth = |2 - 2*delta|             *)
 (* ================================================================== *)
 

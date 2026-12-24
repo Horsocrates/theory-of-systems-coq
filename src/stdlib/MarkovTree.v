@@ -1,15 +1,15 @@
 (** * MarkovTree.v — the Markov equation x²+y²+z²=3xyz and the tree of Markov triples.
-      Vieta jumping generates ALL triples from (1,1,1) (an Element-side ternary tree, like
-      the Pythagorean and Stern–Brocot trees — the Markov numbers 1,2,5,13,29,…), while the
-      Markov–Lagrange numbers √(9m²−4) are role-limits: √5 (the golden ratio φ, the worst-
-      approximable number, m=1) and √8=2√2 (the Tsirelson bound, m=2).  This cross-links
-      GoldenFibonacci.v (√5) and BellTsirelson.v (2√2).
+      Vieta jumping sends a triple to a triple (an Element-side ternary tree, like the
+      Pythagorean and Stern–Brocot trees — the Markov numbers 1,2,5,13,29,…; that ALL triples
+      are reached from (1,1,1) is not proved here), while the Markov–Lagrange numbers
+      √(9m²−4)/m are role-limits: √5 (golden ratio φ, worst-approximable, m=1) and √8=2√2 (the
+      Tsirelson bound, m=2).  Cross-links: GoldenFibonacci.v (√5) and BellTsirelson.v (2√2).
 
     Elements: the integer triples (1,1,1),(1,1,2),(1,2,5),(1,5,13),(2,5,29); the Markov
               numbers 1,2,5,13,29 (L1 + P4)
-    Roles:    Element side = the Markov tree (all triples from (1,1,1) by Vieta jumping — an
-              infinite ternary tree of integer triples; the jump preserves the equation);
-              role-limit = the Markov–Lagrange numbers √(9m²−4) (worst-approximation
+    Roles:    Element side = the Markov tree (triples reached from (1,1,1) by Vieta jumping, a
+              ternary tree of integer triples; the jump preserves the equation; completeness is
+              not proved); role-limit = the Markov–Lagrange numbers √(9m²−4)/m (worst-approximation
               constants: √5 for m=1 [golden ratio φ], √8=2√2 for m=2 [Tsirelson])
     Rules:    the Markov equation x²+y²+z²=3xyz; the Vieta jump (x,y,z)↦(x,y,3xy−z); the
               seed (1,1,1); ternary branching
@@ -30,8 +30,8 @@
     ============ E/R/R разбор ============
       Rules (L5): уравнение Маркова x²+y²+z²=3xyz; прыжок Виета (x,y,z)↦(x,y,3xy−z); корень (1,1,1);
                   тернарное ветвление.
-      Roles (L4): Element = дерево Маркова (все тройки из (1,1,1) прыжками Виета, тернарное дерево целых
-                  троек; прыжок сохраняет уравнение); role-limit = числа Лагранжа √(9m²−4) (√5 φ m=1,
+      Roles (L4): Element = дерево Маркова (тройки из (1,1,1) прыжками Виета, тернарное дерево целых
+                  троек; прыжок сохраняет уравнение); role-limit = числа Лагранжа √(9m²−4)/m (√5 φ m=1,
                   √8=2√2 Цирельсон m=2).
       Elements  : целые тройки (1,1,1),(1,1,2),(1,2,5),(1,5,13),(2,5,29); числа Маркова (L1+P4).
     ДИАГНОСТИКА (P4): тройки Маркова = Element-дерево (из корня прыжками Виета, как пифагорово/Stern-Brocot);
@@ -68,8 +68,8 @@ Qed.
 (*  The Markov tree: the numbers 1,2,5,13,29                              *)
 (* ===================================================================== *)
 
-(** ★ The first Markov triples — the famous Markov numbers 1,2,5,13,29 — generated from the
-    seed (1,1,1) by Vieta jumping. *)
+(** ★ Five Markov triples with the Markov numbers 1,2,5,13,29, each checked against the equation;
+    two of the Vieta jumps between them are in vieta_jump_125. *)
 Lemma markov_tree_numbers :
   1*1 + 1*1 + 1*1 = 3*1*1*1
   /\ 1*1 + 1*1 + 2*2 = 3*1*1*2

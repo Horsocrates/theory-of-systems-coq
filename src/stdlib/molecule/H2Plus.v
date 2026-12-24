@@ -1,7 +1,7 @@
 (** * H2Plus.v -- H₂⁺ molecular ion: bonding and antibonding energies
     Elements: H_AA, H_AB_full, E_bonding, E_antibonding
     Roles:    Two-center integrals → Hamiltonian matrix elements → LCAO energies
-    Rules:    E_bonding < E_antibonding, bonding is bound state
+    Rules:    at R=3/2: E_bonding < E_antibonding, -1/2 < E_bonding < 0 (above H + proton: not bound)
     Status:   Stdlib/molecule
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -79,7 +79,7 @@ Proof.
   rewrite E_bonding_value, E_antibonding_value. lra.
 Qed.
 
-(** Bonding energy is negative (bound state) *)
+(** The bonding energy is negative; by bonding_close_to_half it lies above -1/2, so no binding here *)
 Lemma bonding_negative :
   E_bonding 1 (3#2) (7#31) < 0.
 Proof.
@@ -93,7 +93,7 @@ Proof.
   rewrite E_antibonding_value. lra.
 Qed.
 
-(** Bonding energy close to -1/2: |E_bonding + 1/2| < 1/100 *)
+(** Bonding energy exceeds -1/2 by exactly 224/39990 *)
 Lemma bonding_near_H_atom :
   E_bonding 1 (3#2) (7#31) - (-(1#2)) == 224#39990.
 Proof.

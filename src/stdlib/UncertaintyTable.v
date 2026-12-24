@@ -1,7 +1,7 @@
 (** * UncertaintyTable.v -- Uniform Bound Table as ToS System
     Elements: bound_uniform (K-1)/K formula for uniform state adjacency
-    Roles:    Tabulation of (K-1)/K values showing approach to 1
-    Rules:    Concrete values, monotonicity, all exceed 1/2 for K >= 2
+    Roles:    Tabulation of (K-1)/K at K = 2, 3, 4, 5, 10; 1 is the role-limit
+    Rules:    Concrete values; growth 3 to 5; 1/2 at K = 2, above it at K = 3, 4, 5
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -40,7 +40,7 @@ Lemma bound_uniform_10 : bound_uniform 10 == 9#10.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  ALL BOUNDS EXCEED 1/2 FOR K >= 3                                   *)
+(*  THE VALUES AT K = 3, 4, 5 EXCEED 1/2                              *)
 (* ================================================================== *)
 
 Lemma bound_exceeds_K3 : (1#2) < (2#3).
@@ -53,7 +53,7 @@ Lemma bound_exceeds_K5 : (1#2) < (4#5).
 Proof. unfold Qlt. simpl. lia. Qed.
 
 (* ================================================================== *)
-(*  MONOTONICITY: bound increases with K                               *)
+(*  GROWTH: from K = 3 to 4 and from 4 to 5                           *)
 (* ================================================================== *)
 
 Lemma bound_increases_3_4 : bound_uniform 3 < bound_uniform 4.

@@ -19,8 +19,8 @@ Open Scope Q_scope.
 (*  Definitions                                                        *)
 (* ------------------------------------------------------------------ *)
 
-(** Number of standing-wave modes on a chain of N vertices.
-    A chain of N vertices has N-1 edges, hence N-1 modes. *)
+(** N - 1: the number of edges of a chain of N vertices, read as the number
+    of its standing-wave modes; the modes themselves are not built here. *)
 Definition n_edge_modes (N : nat) : nat := (N - 1)%nat.
 
 (** Frequency of mode k on N vertices (in units of base frequency) *)

@@ -1,7 +1,7 @@
-(** * AbstractSynthesis.v -- Abstract theory: what we can prove without computing
-    Elements: abstract_vs_concrete, operator_gap, process_classification
-    Roles:    Path A (concrete) + Path B (abstract) = complete picture
-    Rules:    Any-size gap theorem + concrete eigenvalues together
+(** * AbstractSynthesis.v -- Summary of facts from five imported files
+    Elements: w3_block_disc, trace_sq_test, shift_op, spin_flip, reflect
+    Roles:    Path A (a 2×2 table) + Path B (trace test, eigenprocess), side by side
+    Rules:    Each statement is an imported lemma; no gap theorem for any size
     Status:   Stdlib
     STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -22,11 +22,11 @@ Open Scope Q_scope.
 (*  PATH A RESULTS (concrete)                                          *)
 (* ================================================================== *)
 
-(** Path A delivered:
-    1. 8×8 → four 2×2 blocks via Z₂×Z₂ symmetry
-    2. Block discriminant > 0 at β=1/2 → real eigenvalue gap
-    3. Block discriminant = 0 at β=0 → no gap
-    4. FSS: W=3 disc > W=2 disc at subcritical β *)
+(** Path A, as proved in Ising2DWidth3Reduced.v:
+    1. a 2×2 table with entries a, b, c; the 8×8 matrix is not built
+    2. its discriminant 4b² is > 0 at β=1/2 (Taylor order 3)
+    3. at β=0: a = b = c = 2, so the discriminant is 16, not 0
+    4. no comparison with the strip of width 2 is proved *)
 
 Lemma path_a_disc : 0 < w3_block_disc (1#2) 3.
 Proof. exact w3_disc_positive. Qed.
@@ -38,11 +38,11 @@ Proof. exact block_symmetry. Qed.
 (*  PATH B RESULTS (abstract)                                          *)
 (* ================================================================== *)
 
-(** Path B delivered:
-    1. Positive matrix → trace > 0 (any size)
-    2. Unequal entries → spectral gap (tr(M²)·N > tr(M)² test)
-    3. Ising at β=1 → gap > 0 (concrete verification for 2×2)
-    4. Identity has no gap (all eigenvalues equal)
+(** Path B, as proved in the imported files:
+    1. Positive matrix → trace > 0 (for sizes 2 and 3)
+    2. The test tr(M²)·N > tr(M)² holds for four small matrices
+    3. It holds for ising_2x2 at β=1/2, Taylor order 3
+    4. It fails for the identity (all eigenvalues equal)
     5. Shift eigenprocess = geometric sequence *)
 
 Lemma path_b_gap : trace_sq_test 2 (ising_2x2 (1#2) 3).
@@ -59,17 +59,17 @@ Proof. exact (geometric_is_eigen (8#5)). Qed.
 (*  COMBINED: abstract gap test on concrete block                      *)
 (* ================================================================== *)
 
-(** Bridge: disc > 0 confirms eigenvalue gap *)
+(** The same statement as path_a_disc *)
 Lemma w3_block_gap_confirmed :
   0 < w3_block_disc (1#2) 3.
 Proof. exact w3_disc_positive. Qed.
 
-(** GRAND SYNTHESIS *)
+(** SUMMARY *)
 Theorem path_ab_grand_synthesis :
-  (* Path A: concrete disc > 0 (gap exists) *)
+  (* Path A: discriminant of the 2×2 table > 0 *)
   0 < w3_block_disc (1#2) 3 /\
   block_ee_a (1#2) 3 == block_ee_c (1#2) 3 /\
-  (* Path B: abstract gap test *)
+  (* Path B: the trace test, holds and fails *)
   trace_sq_test 2 (ising_2x2 (1#2) 3) /\
   ~ trace_sq_test 2 (matN_id 2) /\
   (* Operator theory: eigenprocess *)

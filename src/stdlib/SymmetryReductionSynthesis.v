@@ -1,7 +1,7 @@
-(** * SymmetryReductionSynthesis.v -- Symmetry reduction grand synthesis
-    Elements: symmetry_bypasses_explosion, block_diag_works
-    Roles:    Z₂ × Z₂ reduces 8×8 → 2×2, all exact Q
-    Rules:    Method scales to W=4 (4×4 blocks), W=5 needs more symmetry
+(** * SymmetryReductionSynthesis.v -- Two symmetries of 8 states, one 2×2 table
+    Elements: spin_flip, reflect, block_ee_a, block_ee_b, block_ee_c
+    Roles:    symmetries of the states; a table from the pairs (0,7), (2,5), all exact Q
+    Rules (intended): Z₂ × Z₂ splits the 8×8 matrix; in the file: one table at β = 1/2
     Status:   Stdlib
     STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -17,36 +17,36 @@ From ToS Require Import stdlib.Ising2DWidth3Onsager.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  Q-EXPLOSION BYPASSED                                               *)
+(*  TWO SYMMETRIES AND ONE 2×2 TABLE                                  *)
 (* ================================================================== *)
 
-(** 8×8 matrix over Q: vm_compute explodes.
-    Z₂ × Z₂ symmetry reduces to four 2×2 blocks.
-    Each block: exact Q, fast computation.
-    W=3: 8/4 = 2 → 2×2 blocks ✓
-    W=4: 16/4 = 4 → 4×4 blocks (feasible)
-    W=5: 32/4 = 8 → 8×8 (need more symmetry) *)
+(** The 8×8 matrix over Q is not built here.
+    By hand, not a theorem: Z₂ × Z₂ splits the 8 states into sectors of sizes 3, 1, 3, 1.
+    The table of this file takes the pairs (0,7) and (2,5) only;
+    the states 1, 3, 4, 6 of the first sector are left out,
+    so its discriminant is not the gap of the 8×8 matrix.
+    W=4 and W=5 (16 and 32 states) are a horizon. *)
 
-(** Verify: block eigenvalues are exact Q *)
+(** The two diagonal entries of the table are equal (β=1/2, M=3) *)
 Lemma blocks_symmetric : block_ee_a (1#2) 3 == block_ee_c (1#2) 3.
 Proof. exact block_symmetry. Qed.
 
 Lemma blocks_b_positive : 0 < block_ee_b (1#2) 3.
 Proof. exact b_positive. Qed.
 
-(** Gap exists (disc > 0) at β=1/2 *)
+(** The discriminant of the table is positive at β=1/2 *)
 Lemma gap_exists_at_half : 0 < w3_block_disc (1#2) 3.
 Proof. exact w3_disc_positive. Qed.
 
-(** Gap vanishes at β=0 (disc = 0) *)
+(** The same equality a = c at β=1/2 as in blocks_symmetric *)
 Lemma block_a_eq_c : block_ee_a (1#2) 3 == block_ee_c (1#2) 3.
 Proof. exact block_symmetry. Qed.
 
-(** W=3 > W=2 at subcritical β *)
+(** Discriminant of the table for W=3 is greater than for W=2 at β=1/2: 81/4 > 16 *)
 Lemma w3_larger_gap : w2_block_disc (1#2) 3 < w3_block_disc (1#2) 3.
 Proof. exact w3_vs_w2_at_half. Qed.
 
-(** GRAND SYNTHESIS *)
+(** The symmetries on 8 states and two facts about the table *)
 Theorem symmetry_reduction_grand_synthesis :
   (* Symmetry works: involutions + commutativity *)
   (forall s, (s <= 7)%nat -> spin_flip (spin_flip s) = s) /\

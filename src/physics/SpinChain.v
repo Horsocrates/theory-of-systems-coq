@@ -107,7 +107,7 @@ Qed.
 (*  PART III: BELL STATES                                                     *)
 (* ========================================================================= *)
 
-(** Bell states: maximally entangled two-qubit states *)
+(** Bell states: two-qubit states that do not factor (no entanglement measure is used here) *)
 
 (** Φ+ = |00⟩ + |11⟩ — reuse from Entanglement.v *)
 Definition bell_phi_plus : QState (2 * 2) := bell_state.
@@ -507,7 +507,7 @@ Proof.
   rewrite ising_eigenval_0, ising_eigenval_1. lra.
 Qed.
 
-(** Bell state Ψ+ has negative correlation in ferromagnet *)
+(** For J > 0 (antiferromagnet) the expectation of H in the Bell state Ψ+ is negative *)
 Theorem bell_anticorrelation : forall J k,
   0 < J ->
   born_expectation_at (ising_hamiltonian J) bell_psi_plus k < 0.
@@ -539,7 +539,7 @@ Qed.
 
     Part III: Bell States
     - bell_phi_plus = |00⟩+|11⟩ (from Entanglement.v)
-    - bell_psi_plus = |01⟩+|10⟩ (new)
+    - bell_psi_plus = |01⟩+|10⟩ (defined here)
     - ★ bell_psi_plus_entangled: algebraic contradiction proof
     - Norm squared, orthogonality of Bell states
 

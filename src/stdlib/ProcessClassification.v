@@ -1,7 +1,7 @@
-(** * ProcessClassification.v -- SFT classification via process invariants
-    Elements: sft_process_equiv, classification_level, process_refines_entropy
-    Roles:    Process-valued invariants classify SFTs strictly finer than h_top
-    Rules:    Same process ↔ same M (up to spectral equivalence)
+(** * ProcessClassification.v -- Trace, determinant, traces of powers: three 2x2 matrices
+    Elements: classify_h_top (the trace), classify_spectrum, classify_orbit_process
+    Roles:    Invariants of a matrix, from one number to a process of traces
+    Rules:    Equal traces can hide different tr(M²); entropy is not compared here
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -29,9 +29,9 @@ Open Scope Q_scope.
 (*  CLASSIFICATION LEVELS                                              *)
 (* ================================================================== *)
 
-(** Level 0: topological entropy (single number) *)
+(** Level 0: the trace, a stand-in for topological entropy (single number) *)
 Definition classify_h_top (M : QMat 2 2) : Q := mat_trace M.
-(** This is an approximation: h_top = ln(λ_max), but trace ~ λ_max for dominant eigenvalue *)
+(** Not an approximation: h_top = ln(λ_max), and λ_max = 1+√2 or 2 at the same trace 2 *)
 
 (** Level 1: spectral data (trace + determinant) *)
 Definition classify_spectrum (M : QMat 2 2) : Q * Q :=
@@ -83,7 +83,7 @@ Qed.
 (*  LEVEL 1 IS FINER: spectrum separates more                         *)
 (* ================================================================== *)
 
-(** Spectrum (trace, det) separates golden from all others *)
+(** (trace, det) separates golden from the two other examples *)
 Lemma golden_spectrum : classify_spectrum golden_sft = (1, -(1)).
 Proof. unfold classify_spectrum. vm_compute. reflexivity. Qed.
 
@@ -104,11 +104,11 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  LEVEL 2 IS FINEST: orbit process distinguishes everything          *)
+(*  LEVEL 2: THE ORBIT PROCESS (for 2x2: same data as level 1)        *)
 (* ================================================================== *)
 
-(** For 2×2 matrices: same (trace, det) → same orbit process
-    Because tr(M^K) is determined by tr(M) and det(M) via
+(** Known for 2×2, not proved here in general: same (trace, det) → same orbit
+    process, because tr(M^K) is determined by tr(M) and det(M) via
     the recurrence tr(M^{K+2}) = tr(M)·tr(M^{K+1}) - det(M)·tr(M^K) *)
 
 (** Newton's identity verification *)
@@ -122,8 +122,8 @@ Lemma full_newton_recurrence :
                         - det_2x2 full_sft * tr_pow full_sft 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Therefore: for 2×2, Level 1 (spectrum) = Level 2 (orbit process)
-    The classification hierarchy collapses for 2×2 matrices *)
+(** Known for 2×2: Level 1 (spectrum) = Level 2 (orbit process).
+    Below: the recurrence at K = 1 for three matrices *)
 
 Theorem spectrum_determines_orbits_2x2 :
   (* Golden: Newton recurrence holds *)
@@ -141,13 +141,13 @@ Qed.
 
 (** SYNTHESIS *)
 Theorem process_classification_synthesis :
-  (* Level 0 (trace) is too coarse *)
+  (* The trace does not determine tr(M²) *)
   mat_trace trace2_det_neg1 == mat_trace trace2_det_1 /\
   ~ (tr_pow trace2_det_neg1 2 == tr_pow trace2_det_1 2) /\
-  (* Level 1 (spectrum) separates all three examples *)
+  (* (trace, det): three examples, two of the pairs compared *)
   classify_spectrum golden_sft <> classify_spectrum full_sft /\
   classify_spectrum full_sft <> classify_spectrum trace2_det_neg1 /\
-  (* Level 2 (orbits) determined by spectrum for 2×2 *)
+  (* The Newton recurrence for the golden matrix at K = 1 *)
   tr_pow golden_sft 3 == mat_trace golden_sft * tr_pow golden_sft 2
                           - det_2x2 golden_sft * tr_pow golden_sft 1.
 Proof.

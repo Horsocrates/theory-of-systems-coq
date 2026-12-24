@@ -1,7 +1,7 @@
-(** * StrictlyFiner.v -- Process classification is strictly finer than h_top
+(** * StrictlyFiner.v -- Two matrices with the entry 2 and different trace processes
     Elements: same_entropy_diff_process, process_distinguishes
-    Roles:    Two SFTs can have same h_top but different orbit processes
-    Rules:    This is the fundamental theorem of process-based classification
+    Roles:    diag(2,1) and diag(2,-1): traces 3 and 1; h_top is not defined here
+    Rules:    one number (2) is shared, the sequences of traces differ at K=1
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -30,8 +30,8 @@ Open Scope Q_scope.
 (* ================================================================== *)
 
 (** diag_21 = diag(2,1) and diag_2m1 = diag(2,-1)
-    Both have λ_max = 2, so same topological entropy.
-    But tr(diag_21^K) = 2^K + 1 ≠ 2^K + (-1)^K = tr(diag_2m1^K) *)
+    The entry (0,0) is 2 in both; that λ_max = 2 is not stated.
+    Traces 2^K + 1 and 2^K + (-1)^K are computed at K = 1, 2 *)
 
 (** Recall from SFTClassification: diag_21 and diag_2m1 *)
 
@@ -41,7 +41,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma diag_2m1_trace : mat_trace diag_2m1 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Same max eigenvalue λ_max = 2 *)
+(** The entry (0,0) is 2 in both matrices *)
 Lemma diag_21_has_eigenvalue_2 :
   mat_entry diag_21 0 0 == 2.
 Proof. vm_compute. reflexivity. Qed.
@@ -83,9 +83,9 @@ Proof. exact strictly_finer_at_1. Qed.
 (*  THE STRICTLY FINER THEOREM                                         *)
 (* ================================================================== *)
 
-(** There exist two 2×2 SFTs with:
-    1. Same maximal eigenvalue (same h_top)
-    2. Different orbit process (different classification) *)
+(** Two 2×2 matrices (diag(2,-1) has a negative entry, so it is not an SFT):
+    1. Same entry 2 at (0,0)
+    2. Different traces of the first power *)
 
 Theorem process_strictly_finer_than_entropy :
   (* Same λ_max = 2 *)
@@ -104,9 +104,9 @@ Qed.
 (*  COMPLETE INVARIANT: spectrum determines process for 2×2            *)
 (* ================================================================== *)
 
-(** For 2×2: the orbit process is determined by (trace, det).
-    So two 2×2 matrices give the same orbit process iff they have
-    the same trace and determinant. *)
+(** That for 2×2 the trace process is determined by (trace, det),
+    so that two matrices give the same process iff they have
+    the same trace and determinant, is not proved here. *)
 
 Lemma diag_21_det : det_2x2 diag_21 == 2.
 Proof. vm_compute. reflexivity. Qed.
@@ -114,7 +114,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma diag_2m1_det : det_2x2 diag_2m1 == -(2).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Different determinant confirms different dynamics *)
+(** The determinants 2 and -2 are different *)
 Lemma different_det_confirms :
   ~ (det_2x2 diag_21 == det_2x2 diag_2m1).
 Proof.

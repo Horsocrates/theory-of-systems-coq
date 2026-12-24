@@ -1,7 +1,7 @@
 (** * FiniteSizeWalk.v -- Finite-Size Effects in Random Walk Return Probabilities
     Elements: binom_2K_K, P_return, pi_from_walk
-    Roles:    Return probability P(K) = C(2K,K)/4^K converges to 0
-    Rules:    P(K) ~ 1/sqrt(pi*K), so pi = lim 1/(K*P(K)^2)
+    Roles:    Return probability P(K) = C(2K,K)/4^K for K <= 5 (the table is 0 above)
+    Rules:    Exact values; pi as the role-limit of 1/(K*P(K)^2) is not proved here
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -73,7 +73,7 @@ Lemma P_return_5_positive : 0 < P_return 5.
 Proof. unfold P_return, binom_2K_K, inject_Z, Qlt. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PI FROM WALK: pi ~ 1/(K * P(K)^2)                                 *)
+(*  THE QUANTITY 1/(K * P(K)^2); its role-limit pi is not proved here *)
 (* ================================================================== *)
 
 Definition pi_from_walk (K : nat) : Q :=

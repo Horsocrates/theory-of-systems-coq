@@ -268,4 +268,4 @@ Proof.
   simpl. reflexivity.
 Qed.
 
-(* END OF TTree.v: 22 Qed, 0 Admitted, 0 axioms *)
+(* END OF TTree.v: 23 Qed, 0 Admitted, 0 axioms *)

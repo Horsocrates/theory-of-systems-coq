@@ -1,8 +1,8 @@
-(** * QuantumClassicalMapQ.v — Map between lattice framework and quantum computing
+(** * QuantumClassicalMapQ.v — The number K under two names; a sign test
 
-    Elements: lattice sites, transfer matrix as propagator, gap-speedup connection
-    Roles:    lattice transfer matrix = quantum time evolution operator
-    Rules:    G_{ij}(K) = propagator; spectral gap -> algorithmic speedup
+    Elements: lattice_sites K, propagator_steps K, is_efficient gap
+    Roles:    names for a lattice-quantum correspondence, which is a horizon
+    Rules:    both functions return K; is_efficient tests 0 < gap
     Status:   verified | lattice-quantum correspondence
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -22,7 +22,7 @@ Definition lattice_sites (K : nat) : Q := inject_Z (Z.of_nat K).
 (** Propagator step: G^K_{ij} represents K time steps *)
 Definition propagator_steps (K : nat) : Q := inject_Z (Z.of_nat K).
 
-(** Gap-speedup: if gap > 0, classical simulation cost is polynomial *)
+(** The test 0 < gap; the cost of a simulation is not defined here *)
 Definition is_efficient (gap : Q) : bool := Qlt_bool 0 gap.
 
 (** ---- Concrete lattice sites ---- *)
@@ -44,7 +44,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem propagator_step_K : propagator_steps 10 == 10.
 Proof. vm_compute. reflexivity. Qed.
 
-(** ---- Gap determines efficiency ---- *)
+(** ---- The sign test at 1/2 and at 0 ---- *)
 
 Theorem speedup_from_gap : is_efficient (1#2) = true.
 Proof. simpl. reflexivity. Qed.
@@ -52,19 +52,19 @@ Proof. simpl. reflexivity. Qed.
 Theorem no_speedup_zero : is_efficient 0 = false.
 Proof. simpl. reflexivity. Qed.
 
-(** Grover is a lattice search: K sites, search in sqrt(K) *)
+(** Two values: 4 sites and 2 steps; no search is stated *)
 Theorem grover_is_lattice :
   lattice_sites 4 == 4 /\ propagator_steps 2 == 2.
 Proof. split; vm_compute; reflexivity. Qed.
 
-(** Transfer matrix = propagator: same mathematical object *)
+(** The two functions are equal because their definitions coincide *)
 Theorem transfer_is_propagator : forall K,
   lattice_sites K == propagator_steps K.
 Proof.
   intros. unfold lattice_sites, propagator_steps. apply Qeq_refl.
 Qed.
 
-(** Gap determines simulation class (echoing SimulationClassQ) *)
+(** The definition of is_efficient unfolded *)
 Theorem gap_is_speedup : forall gap,
   is_efficient gap = true ->
   Qlt_bool 0 gap = true.

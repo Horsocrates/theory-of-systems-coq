@@ -1,7 +1,7 @@
 (* AndersonSynthesis.v *)
-(* E/R/R: Elements = Anderson model synthesis results
-         Roles = unify disorder classification with gap mechanisms
-         Rules = all 1D states localize, five mechanisms share tridiag structure *)
+(* E/R/R: Elements = values of functions defined in AndersonModel.v
+         Roles = a classification by the sign of the disorder W, a length 4/W^2, typed-in gaps
+         Rules = the answers are definitions; Anderson localization is not proved here *)
 
 Require Import QArith.
 Require Import QArith.Qabs.
@@ -12,7 +12,7 @@ From ToS Require Import stdlib.graph.AndersonModel.
 
 Open Scope Q_scope.
 
-(* === Synthesis: disorder always localizes in 1D === *)
+(* === Three values of the defined classification (W = 0, 1/1000, 1) === *)
 
 Lemma anderson_1d_theorem :
   classify_anderson 0 = Extended /\
@@ -33,7 +33,7 @@ Proof.
   split; [| split; [| split]]; vm_compute; reflexivity.
 Qed.
 
-(* === All five mechanisms use tridiag === *)
+(* === mechanism_uses_tridiag is true by definition === *)
 
 Lemma all_mechanisms_tridiag :
   mechanism_uses_tridiag QCD = true /\
@@ -61,13 +61,13 @@ Qed.
 Theorem anderson_grand_synthesis :
   (* 1. Clean system is Extended *)
   classify_anderson 0 = Extended /\
-  (* 2. Any disorder localizes *)
+  (* 2. W = 1/1000 is classified as Localized *)
   classify_anderson (1#1000) = Localized /\
   (* 3. Localization length decreases with disorder *)
   loc_length_approx 2 < loc_length_approx (1#10) /\
-  (* 4. All mechanisms share tridiag *)
+  (* 4. The constant function mechanism_uses_tridiag *)
   (forall m, mechanism_uses_tridiag m = true) /\
-  (* 5. Gap hierarchy spans 6 orders of magnitude *)
+  (* 5. Two typed-in gaps, 1/1000 (eV) and 938 (MeV) *)
   mechanism_gap BCS < mechanism_gap QCD.
 Proof.
   split; [| split; [| split; [| split]]].

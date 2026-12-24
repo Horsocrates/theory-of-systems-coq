@@ -1,7 +1,7 @@
-(** * BandSynthesis.v — Grand Band Theory Synthesis
-    Elements: Periodic tridiag, band gap, ring vs chain
-    Roles:    Unify band structure computations
-    Rules:    Ring > chain connectivity; gap = 4|delta|
+(** * BandSynthesis.v — Five facts on a ring, a chain and a gap formula
+    Elements: ring and chain matrices on 3 points, band_gap
+    Roles:    Collect imported lemmas; no spectrum is computed here
+    Rules:    Ring has one bond more (traces 4 and 6); gap = 4|delta| by definition
     Status:   Stdlib
     STATUS: 5 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -35,11 +35,11 @@ Proof.
 Qed.
 
 Theorem band_grand_synthesis :
-  (* Ring has more spectral weight *)
+  (* The trace of the squared ring matrix is larger *)
   chain_trace_sq_3 < ring_trace_sq_3 /\
   (* Gap vanishes at zero perturbation *)
   band_gap 0 == 0 /\
-  (* Gap opens with nonzero perturbation *)
+  (* Gap at delta = 1/4 is 1 *)
   band_gap (1#4) == 1 /\
   (* Ring adds periodic bond *)
   ring_entry 3%nat O (S (S O)) == 1.

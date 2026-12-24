@@ -19,8 +19,8 @@ Definition separable_state : PState := [1; 1; 1; 1].
 (** Product state |0>|1> *)
 Definition product_01 : PState := [0; 1; 0; 0].
 
-(** Separability criterion for 2-qubit state [a; b; c; d]:
-    separable iff a*d == b*c (rank-1 condition on 2x2 matrix) *)
+(** Separability criterion for 2-qubit state [a; b; c; d], taken as the definition:
+    a*d == b*c (rank-1 condition; its link with products of two states not proved) *)
 Definition is_separable (psi : PState) : Prop :=
   match psi with
   | a :: b :: c :: d :: nil => a * d == b * c
@@ -58,7 +58,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma bell_separable_inner : inner bell_plus separable_state == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** ---- Entanglement detection is decidable for concrete states ---- *)
+(** ---- One entangled and one separable state side by side ---- *)
 
 Lemma entanglement_decidable :
   ~ is_separable bell_plus /\ is_separable separable_state.

@@ -52,7 +52,7 @@ Lemma lattice_8cube_sites : num_sites_3d 8 = 512%nat.
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  WILSON ACTION IN 3+1D                                             *)
+(*  WILSON ACTION FOR A GIVEN NUMBER OF PLAQUETTES                    *)
 (* ================================================================== *)
 
 (** S = β · N_plaq · (1 - avg_plaq/N_c)
@@ -73,7 +73,7 @@ Proof. unfold wilson_action_3d. ring. Qed.
 (*  LATTICE SCALING                                                    *)
 (* ================================================================== *)
 
-(** Sites scale as N³ *)
+(** One case of the scaling N³: from N = 2 to N = 4 the factor is 8 *)
 Lemma sites_scaling :
   (num_sites_3d 4 = 8 * num_sites_3d 2)%nat.
 Proof. reflexivity. Qed.

@@ -8,14 +8,14 @@
     Roles:    the rational points of x²+y²=n = the Element side (dense, like the unit
               circle) vs the EMPTY circle x²+y²=3 = a role-limit (no rational point);
               the number n = "good" (a sum of two squares, an Element circle) or "bad"
-              (a role-limit circle, n ≡ 3 mod 4)
+              (a role-limit circle: some prime p ≡ 3 mod 4 divides n to an odd power)
     Rules:    the equation x²+y²=n; the mod-3 obstruction (squares mod 3 ∈ {0,1}, so
               3 | a²+b² ⟹ 3|a ∧ 3|b); infinite descent on |a|+|b|+|c|; Fermat's
               two-square theorem
 
     THE DEEP POINT — whether a circle has rational points is an Element/role-limit
-    split, and scaling decides it.  The unit circle x²+y²=1 is DENSELY rational
-    (Pythagorean triples, `ConicDuality.v`/`PythagoreanTriples.v`) — the Element side.
+    split.  The unit circle x²+y²=1 is parametrised by the rationals (`PythagoreanTriples.v`);
+    that its rational points are dense is a textbook fact, not a lemma — the Element side.
     The circles x²+y²=2 and x²+y²=5 also have rational points (`circle2_point`,
     `circle5_point`): 2 and 5 are sums of two squares.  But the circle x²+y²=3 has
     NOT A SINGLE rational point (`circle3_no_rational_point`): 3 is not a sum of two
@@ -24,14 +24,14 @@
     sum ≡ 0 forces both ≡ 0), then 3|c, and dividing through descends to (0,0,0) — so
     the only solution is trivial, i.e. no rational point.  A role-limit circle: the
     Element (a rational point) simply does not exist there, even though the unit
-    circle next to it teems with them.  Which n admit the Element is Fermat's
-    two-square theorem (n ≡ 3 mod 4 with 3 ∤ … is "bad").
+    unit circle next to it teems with them.  Which n admit the Element is Fermat's two-square
+    theorem (not proved here): n is bad when a prime p ≡ 3 mod 4 divides it to an odd power.
 
     ============ E/R/R разбор ============
       Rules (L5): уравнение x²+y²=n; обструкция mod 3 (квадраты mod 3 ∈{0,1}, 3|a²+b²⟹
                   3|a∧3|b); бесконечный спуск по |a|+|b|+|c|; теорема Ферма о двух квадратах.
       Roles (L4): рациональные точки x²+y²=n = Element (плотны) vs пустая x²+y²=3 = role-limit;
-                  n = «хорошее» (сумма двух квадратов) или «плохое» (≡3 mod 4).
+                  n = «хорошее» (сумма двух квадратов) или «плохое» (p≡3 mod 4 в нечётной степени).
       Elements  : точки (1,1) на =2, (1,2) на =5; целая тройка; n=1,2,5 (L1+P4).
     ДИАГНОСТИКА (P4): рациональные точки x²+y²=n Element-сторонни для «хороших» n (2,5,…), но ПУСТЫ
     для «плохих» (3≡3 mod4). Окружность радиуса √3 имеет НОЛЬ рациональных точек; 3 — не сумма двух

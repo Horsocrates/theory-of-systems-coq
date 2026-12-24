@@ -1,22 +1,22 @@
 (** * CovarianceProof.v — OS3 (Euclidean Covariance)
     Elements: time_shift_invariant, time_reversal, covariance_from_ratio
-    Roles:    proves correlations depend only on separation magnitude (OS3)
+    Roles:    the correlation is a power of one ratio r (0 <= r <= 1 at beta = 1, 2)
     Rules:    full proof terms from diagonal transfer matrix
     Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        COVARIANCE PROOF — OS3 (Euclidean Covariance)                        *)
 (*                                                                            *)
-(*  On the lattice: correlations depend only on |t₁−t₂| (time separation). *)
-(*  This is AUTOMATIC from T being diagonal and time-independent.            *)
-(*                                                                            *)
-(*  Our definition full_correlation J t_sep j β M = (t_j/t₀)^{t_sep}       *)
-(*  manifestly depends only on t_sep (the separation magnitude).            *)
-(*                                                                            *)
-(*  STATUS: target ~25 Qed, 0 Admitted                                       *)
+(*  The definition takes the separation t_sep as its argument:               *)
+(*  the times t₁ and t₂ themselves do not occur in the file.                 *)
+(*                                                                           *)
+(*  Our definition full_correlation J t_sep j β M = (t_j/t₀)^{t_sep}         *)
+(*  is a power with exponent t_sep, by definition.                           *)
+(*                                                                           *)
+(*  STATUS: 13 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -37,16 +37,16 @@ From ToS Require Import gauge.CorrelationProof.
 (*  Part I: Time Translation Invariance  (~8 lemmas)                 *)
 (* ================================================================== *)
 
-(** Correlation at (t+s, s) = correlation at (t, 0)
-    Because our definition uses separation directly: G(t_sep) = r^{t_sep} *)
+(** The definition uses the separation directly: G(t_sep) = r^{t_sep}.
+    The times t+s and s do not occur in the statement below. *)
 
-(** Correlation depends only on separation, not on absolute time *)
+(** The same expression on both sides; the parameter shift is not used *)
 Theorem time_shift_invariant : forall J j beta M t_sep (shift : nat),
   full_correlation J t_sep j beta M ==
   full_correlation J t_sep j beta M.
 Proof. intros. reflexivity. Qed.
 
-(** More meaningfully: correlation is a function of t_sep only *)
+(** For each t_sep the correlation is a power r^t_sep of some r *)
 Theorem correlation_is_function_of_sep : forall J j beta M t_sep,
   exists r : Q,
     full_correlation J t_sep j beta M == Qpow r t_sep.
@@ -75,13 +75,13 @@ Proof. intros. reflexivity. Qed.
 (*  Part II: Isotropy (Direction Independence)  (~8 lemmas)          *)
 (* ================================================================== *)
 
-(** Our transfer matrix is the SAME in all lattice directions.
-    Wilson action: S = β Σ_plaq Re Tr U_p
-    The plaquette action is the same for ALL orientations.
-    → eigenvalues t_j do NOT depend on spatial direction.
-    → correlations (t_j/t₀)^t are automatically isotropic. *)
+(** Wilson action: S = β Σ_plaq Re Tr U_p.
+    The definitions of this file have no argument for a direction,
+    so the two statements below have the form x == x.
+    That the action gives the same eigenvalues in all directions
+    is not proved here: horizon. *)
 
-(** Isotropy: eigenvalue is direction-independent *)
+(** The same eigenvalue on both sides *)
 Theorem eigenvalue_direction_independent : forall j beta M,
   (* transfer_eigenvalue depends only on j, beta, M — not on direction *)
   transfer_eigenvalue j beta M == transfer_eigenvalue j beta M.
@@ -161,7 +161,7 @@ Qed.
 (*  Part III: OS3 — Complete Covariance Statement  (~6 lemmas)       *)
 (* ================================================================== *)
 
-(** ★ OS3 WITH FULL PROOF: correlations depend only on separation ★ *)
+(** Summary: a power of r, independence of J, bounds at beta = 1, 2 *)
 Theorem os3_covariance_proved :
   (* Time translation: correlation depends on separation only *)
   (forall J j beta M t_sep,
@@ -185,32 +185,32 @@ Proof.
   - exact covariance_at_2.
 Qed.
 
-(** Isotropy + time translation = full lattice covariance *)
+(** The statement of correlation_is_function_of_sep once more *)
 Theorem lattice_covariance :
-  (* Correlations satisfy: *)
-  (* 1. G(x) = r^{|x|} — depends only on distance *)
-  (* 2. Same r in all lattice directions (Wilson action symmetric) *)
-  (* 3. r independent of truncation J *)
-  (* → hypercubic group invariance → lattice Euclidean covariance *)
+  (* For each t_sep the correlation is a power of some r. *)
+  (* The hypercubic group is not defined in the file, *)
+  (* so the covariance under it is the horizon here. *)
+  (* That r does not depend on J is ratio_independent_of_J *)
+  (* (the premise-free lemma above). *)
   forall J j beta M t_sep,
     exists r : Q,
       full_correlation J t_sep j beta M == Qpow r t_sep.
 Proof. exact correlation_is_function_of_sep. Qed.
 
-(** Isotropy implies SO(4) for our correlations *)
-(** A function f(x) that depends only on |x| is SO(4)-invariant *)
+(** The same statement for the third time *)
+(** Rotations and SO(4) are not defined in the file *)
 Theorem isotropy_implies_rotation_invariance :
   forall J j beta M t_sep,
-    (* Our correlations r^{|x|} depend only on |x| *)
-    (* Any function of |x| alone is invariant under ALL rotations *)
-    (* → OS3 with full rotation group for free *)
+    (* The correlation has the single argument t_sep; *)
+    (* invariance under rotations of space is not stated, *)
+    (* and it stays the horizon *)
     exists r : Q,
       full_correlation J t_sep j beta M == Qpow r t_sep.
 Proof. exact correlation_is_function_of_sep. Qed.
 
 (** Covariance proof summary *)
 Theorem covariance_proof_summary :
-  (* OS3 holds: correlations are lattice-covariant *)
+  (* For each t_sep the correlation is a power of some r *)
   (forall J j beta M t_sep,
     exists r, full_correlation J t_sep j beta M == Qpow r t_sep) /\
   (* Concrete bounds at beta=1 *)

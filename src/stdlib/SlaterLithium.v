@@ -1,7 +1,7 @@
-(** * SlaterLithium.v — Lithium Atom on Discrete Lattice
+(** * SlaterLithium.v — Order and signs of finite sums modelled on lithium
     Elements: Z=3 nuclear, 1s and 2s orbital energies, Koopmans IP
-    Roles:    Compute Li electronic structure via STO lattice (1s^2 2s config)
-    Rules:    E_1s(Z=3) < E_2s(Z=3) < 0; IP = -E_2s > 0; Aufbau: 1s fills first
+    Roles:    three-point ratios without e-e repulsion; 1s and 2s not orthogonal
+    Rules:    E_1s(Z=3) < E_2s(Z=3) < 0 for these numbers; IP is the name of -E_2s
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -54,7 +54,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  AUFBAU: 1s orbital is more deeply bound than 2s                    *)
+(*  ORDER OF THE TWO NUMBERS: E_1s < E_2s                             *)
 (* ================================================================== *)
 
 Lemma aufbau_1s_before_2s : E_1s_Li < E_2s_Li.
@@ -68,7 +68,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  KOOPMANS THEOREM: IP = -E_2s > 0                                   *)
+(*  THE NUMBER NAMED IP: -E_2s > 0 (Koopmans, quoted)                 *)
 (* ================================================================== *)
 
 Definition IP_Li : Q := -(E_2s_Li).
@@ -117,7 +117,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Li MORE BOUND THAN He (more electrons, higher Z)                   *)
+(*  MODEL SUMS COMPARED: Li below He (both without repulsion)         *)
 (* ================================================================== *)
 
 Lemma Li_more_bound_than_He :

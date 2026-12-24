@@ -10496,9 +10496,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ рациональные значения мажоранты: bessel_error_bound 1 2=(1/2304)+(1/18432), bessel_error_bound 1 1=(1/64)+(1/384); конкретные ⟨P⟩ при β=1,2,4,5 — L1, P4-вычислимые. _Roles:_ bessel_error_bound = роль-мажоранта остаточной ошибки усечения; bessel_term (S M) = первый отброшенный член (хвост-роль); ⟨P⟩<1 — роль-проверка физичности. _Rules:_ ошибка ≤ \|P_{M+1}−P_M\| ≤ bessel_term 0 (S M) + bessel_term 1 (S M); убывание bessel_error_bound по M; ⟨P⟩=I₁/I₀<1. _P4:_ остаток на конечной глубине M — P4-актуальный рациональный объект (unfold+lia). Контролируемое убывание остатка показывает, как Element-срезы приближаются к точному role-limit-Бесселю; сам предел (M→∞) не достигается, но скорость подхода ограничена сверху явной рациональной мажорантой.
 - **Classical counterpart.** Решёточная сильная связь: оценка ошибки усечения характерного ряда плакета остаточным членом. bessel_error_bound = первый отброшенный член (bessel_term при индексе M+1) для I₀ и I₁ — стандартная мажоранта хвоста знакопостоянного ряда; убывание остатка с ростом M = классическая сходимость частичных сумм.
 - **Tags.** lattice-gauge, plaquette, bessel, error-bound, truncation, convergence, rational, beta
-- **Notes.** Нет стандартной STATUS-шапки. ДРЕЙФ: финальная метка `fix_count := 10` НЕ соответствует фактическому числу Qed (9; 11 именованных деклараций, из них 2 — Definition'ы bessel_error_bound и fix_count). 0 собственных Axiom/Parameter. plaq_b2/b4/b5_valid и часть итога переиспользуют леммы из ProcessBeta4 и ProcessPlaquetteExtended.
+- **Notes.** Нет стандартной STATUS-шапки. ДРЕЙФ: финальная метка `fix_count := 10` НЕ соответствует фактическому числу Qed (9; 11 именованных деклараций, из них 2 — Definition'ы bessel_error_bound и fix_count). 0 собственных Axiom/Parameter. plaq_b2/b4/b5_valid и часть итога переиспользуют леммы из ProcessBeta4 и ProcessPlaquetteExtended. 24.12.2026 (вопрос 587): определение-счётчик `fix_count := 10` убрано — число не равнялось числу доказанных утверждений файла (9); на его месте комментарий.
 
-**Lemmas (11):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
@@ -10512,7 +10512,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `plaq_b2_valid` | Lemma | ⟨P⟩(β=2,M=2)<1 (импорт) |
 | `plaq_b4_valid` | Lemma | ⟨P⟩(β=4,M=3)<1 (импорт) |
 | `error_bounds_verified` | Theorem | итог: 0<bound(M=2) ∧ bound убывает ∧ ⟨P⟩(5)<1 |
-| `fix_count` | Definition | счётчик-метка = 10 (НЕ совпадает с фактом) |
 
 **Key lemmas (deep):**
 
@@ -10843,9 +10842,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные значения масс/момента M, L и уровень оболочки k; радиус r = shell_radius ell k как Q-значение процесса-решётки. _Roles:_ V_eff / V_newton / V_1pn_correction — роли-потенциалы над одним радиусом; -ML^2/r^3 = роль источника прецессии. _Rules:_ V_eff = -M/r + L^2/(2r^2) - M L^2/r^3; разложение V_eff == V_newton + V_1pn_correction (field); знак V_1pn_correction < 0. _P4:_ потенциал вычисляется НЕ на континууме, а на дискретной оболочке shell_radius ell k (конечный уровень процесса-решётки Регге); 1PN-поправка — наблюдаемое смещение на конкретном Element-уровне k=19, а не предел.
 - **Classical counterpart.** 1PN (post-Newtonian) effective radial potential V_eff(r) = -M/r + L^2/(2r^2) - M L^2/r^3 from the Schwarzschild geodesic equation; standard GR. NEW only that the radial coordinate r is a SHELL of the Regge lattice (shell_radius ell k), so the potential is sampled at discrete process-levels k over Q rather than on a continuum, and the split is verified by exact rational arithmetic.
 - **Tags.** process, physics, general-relativity, post-newtonian, regge, precession, concrete
-- **Notes.** No STATUS header. Actual 4 Qed. Trailing marker `pn_count := 7` overstates (claims 7, file has 4 Qed / 7 named decls incl. 3 Definitions) -- counted ACTUAL 4. 0 Admitted, 0 local axioms.
+- **Notes.** No STATUS header. Actual 4 Qed. Trailing marker `pn_count := 7` overstates (claims 7, file has 4 Qed / 7 named decls incl. 3 Definitions) -- counted ACTUAL 4. 0 Admitted, 0 local axioms. 24.12.2026 (вопрос 587): определение-счётчик `pn_count := 7` убрано — число не равнялось числу доказанных утверждений файла (4); на его месте комментарий.
 
-**Lemmas (8):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
@@ -10856,7 +10855,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `V_1pn_at_20` | Lemma | конкретное значение V_1pn_correction = -(1#16) |
 | `V_1pn_negative` | Lemma | 1PN-поправка < 0 (глубже потенциал -> теснее орбиты) |
 | `post_newtonian` | Theorem | ★ свод: разложение V_eff верно И 1PN-член отрицателен |
-| `pn_count` | Definition |  |
 
 **Key lemmas (deep):**
 
@@ -11131,9 +11129,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные рациональные собственные значения: ho_energy 0..3 = 1/2,3/2,5/2,7/2; ising_eigenvals 1 = {+1,−1,−1,+1}. _Roles:_ ho_energy — роль спектра осциллятора; ising_eigenvals — роль спектра спиновой цепи; щель (gap) — роль наблюдаемого разрыва. _Rules:_ E_n=(2n+1)/2 (через ho_energy/inject_Z); равные промежутки E_{n+1}−E_n=1; щель Изинга = 2J. _P4:_ спектр КМ задан конечными рациональными Element'ами на малых n; проверяется не процесс-сходимость, а точечное согласование с импортируемыми определениями — P4 здесь фоновый (всё конечно и вычислимо vm/lia).
 - **Classical counterpart.** Спектр квантового гармонического осциллятора E_n=(n+1/2)ℏω (эквидистантные уровни, gap=ℏω) и собственные значения 2-спиновой модели Изинга {±J} — стандартная КМ/статфизика. НОВОГО содержания нет: файл лишь cross-check'ает, что значения из physics.HarmonicOscillator и physics.SpinChain совпадают с известными рациональными формами на малых n.
 - **Tags.** physics, quantum-mechanics, harmonic-oscillator, ising, cross-validation, rational-QM, exposition
-- **Notes.** Без STATUS-заголовка. Фактически 8 Qed, 0 Admitted, 0 собственных axiom/parameter (Grep). qm_xv_count=7 — внутренняя метка, не отражает число Qed.
+- **Notes.** Без STATUS-заголовка. Фактически 8 Qed, 0 Admitted, 0 собственных axiom/parameter (Grep). qm_xv_count=7 — внутренняя метка, не отражает число Qed. 24.12.2026 (вопрос 587): определение-счётчик `qm_xv_count := 7` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий.
 
-**Lemmas (9):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
@@ -11145,7 +11143,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `ising_eigenval_0_at_J1` | Theorem | основное собственное значение ising_eigenvals 1 == 1 |
 | `ising_gap` | Lemma | щель Изинга == 2 (= 2J) |
 | `oscillator_and_ising_values` | Theorem | сводка кросс-проверки: E_0=1/2 ∧ gap=1 ∧ Ising_0=1 |
-| `qm_xv_count` | Definition | счётчик-метка = 7 (число проверок) |
 
 **Key lemmas (deep):**
 
@@ -12015,8 +12012,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ рациональные наблюдаемые: σ_lat=11/20, κ_approx=1/10, отношение σ_lat/κ, плакетка 9/20, sin²θ_W (L1+P4). _Roles:_ κ = роль-масштаб (связь калибровки и гравитации); отношение σ_lat/κ = роль-иерархия; «масштаб-независимое» vs «масштаб-зависимое» = роль-классификация предсказаний. _Rules:_ gauge_gravity_ratio σ κ = σ/κ; масштаб-независимый блок доказан κ-свободным; κ=1/10 — выбор, не предсказание (kappa_approx_is_one_tenth). _P4:_ κ — СВОБОДНЫЙ параметр (выбор удобства 1/10), не выведенная величина: честная P4-диагностика отделяет конечно-вычислимые κ-инвариантные факты (Element) от предсказаний, требующих внешней фиксации масштаба (нефорсированный вход).
 - **Classical counterpart.** The gauge/gravity scale hierarchy (m_Planck/m_proton, Λ/M_P⁴) and the lattice-vs-physical normalization of couplings are standard problems in lattice gauge theory and effective field theory; NEW here is only the explicit fit/derived bookkeeping — separating the κ-INDEPENDENT predictions (sin²θ_W=3/13, plaquette, Hawking product) from the κ-DEPENDENT ones, and labelling κ=1/10 honestly as a CHOICE, not a derivation.
 - **Tags.** process, gauge-gravity, scale-matching, fit-derived, audit, honesty, P4, kappa
+- **Notes.** 24.12.2026 (вопрос 587): определение-счётчик `scale_count := 4` убрано — число не равнялось числу доказанных утверждений файла (3); на его месте комментарий.
 
-**Lemmas (5):**
+**Lemmas (4):**
 
 | name | kind | role |
 |---|---|---|
@@ -12024,7 +12022,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `hierarchy_chosen` | Lemma | при σ_lat=11/20, κ=1/10 отношение = 11/2 (конкретный расчёт) |
 | `weinberg_bessel_kappa_values` | Theorem | ★ κ-НЕЗАВИСИМЫЙ блок: sin²θ_W=3/13 ∧ I1/I0=9/20 ∧ плакетка=9/20 ∧ κ>0 |
 | `kappa_approx_is_one_tenth` | Theorem | ★ κ_approx=1/10 — ВЫБОР, а не предсказание (честный аудит) |
-| `scale_count` | Definition | счётчик = 4 (метка) |
 
 **Key lemmas (deep):**
 
@@ -13233,9 +13230,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные Q-значения наблюдаемых: plaquette (β,M) = 6 дробей, polyakov_loop 1 2 N, mW_sq_over_mZ_sq = 10#13, sin2_weinberg = 3#13, C_beta_2. _Roles:_ роль файла — ВИТРИНА наблюдаемых: каждая теорема собирает группу значений (плакетки/конфайнмент/масса/термо) в один конъюнкт. _Rules:_ правило сборки — exact ранее доказанного значения; split по конъюнкции; цепь вывода описана комментарием (A→L1-L5→P1-P4→E/R/R→SU(2)→T→Bessel→<P>→σ→θ_W→m_W/m_Z→конфайнмент→термо). _P4:_ P4-грань: все наблюдаемые — конечные точные Q-вычисления (Bessel-отношения, собственные значения T) = Element-свидетели; континуум-предел не берётся. Витрина демонстрирует, что из ОДНОГО параметра r=3/10 разворачивается ряд значений, но сами значения посчитаны в импортах.
 - **Classical counterpart.** Плакетка <P>=I1(β)/I0(β) в одноплакетном/сильно-связном разложении, петля Полякова как параметр порядка деконфайнмента, угол Вайнберга и древесное/1-петлевое m_W/m_Z — всё стандарт решёточной КТП и СМ (Wilson, Creutz; Particle Data Group). ОТЛИЧИЕ: значения — ТОЧНАЯ Q-арифметика конечного M (никакого R/континуум-предела), а sin^2θ_W=3/13 получено из ПОСТУЛИРОВАННОГО r=3/10 (фит, не вывод — см. WeinbergAudit в репо). Сам файл физику не доказывает: сводит готовые Q-значения в витрину.
 - **Tags.** process, synthesis, lattice, plaquette, weinberg, confinement, over-branded, leaf
-- **Notes.** Заголовок без STATUS-строки с числом Qed; фактически 5 Qed. (5 Theorem + 1 Definition step_a_count), 0 Admitted, 0 axioms. Слово 'Admitted' в файле отсутствует. step_a_count := 8 — самооценка числа теорем Шага A, не число Qed.
+- **Notes.** Заголовок без STATUS-строки с числом Qed; фактически 5 Qed. (5 Theorem + 1 Definition step_a_count), 0 Admitted, 0 axioms. Слово 'Admitted' в файле отсутствует. step_a_count := 8 — самооценка числа теорем Шага A, не число Qed. 24.12.2026 (вопрос 587): определение-счётчик `step_a_count := 8` убрано — число не равнялось числу доказанных утверждений файла (5); на его месте комментарий.
 
-**Lemmas (6):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
@@ -13244,7 +13241,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `mass_ratio_improved` | Theorem | 1-петля: mW_sq_over_mZ_sq=10#13, коррекция улучшает, mW_mZ_corrected < 1 |
 | `C_and_dP_at_2_positive` | Theorem | термодинамика: C_beta_2 > 0 и dP_at_2 > 0 (удельная теплоёмкость положительна) |
 | `step_a_complete` | Theorem | ★ КАПСТОУН: plaquette 1 2 = 217#486 ∧ mW/mZ=10#13 ∧ sin2θ_W=3#13 ∧ C>0 |
-| `step_a_count` | Definition | счётчик: step_a_count := 8 (число добавленных теорем Шага A) |
 
 **Key lemmas (deep):**
 
@@ -13840,9 +13836,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ свидетели: empty_stlattice (пустая пространственно-временная решётка), matrix_mass_gap 1 1 0, sin2_weinberg r_physical, I1/I0_partial, deficit_angle 6, os1_small_facts_hold/os2_toy_facts_hold/os3_toy_facts_hold. _Roles:_ роль файла — РЕЭКСПОРТ; space_reversible/time_irreversible = роли стрелы времени; os*_proved = роли-замыкания OS-аксиом. _Rules:_ synth_X := exact bundle_X / os_X_proved; содержательные правила — в импортируемых модулях. _P4:_ конечная актуальность наследуется (рациональные 289/384, 3/13, 9/20; дискретная стрела времени на конечной решётке). Файл — административное замыкание плейсхолдеров и OS-аксиом, собственного P4-вклада нет.
 - **Classical counterpart.** Мишени классичны и доказаны НЕ здесь: евклидова аксиоматика Остервальдера–Шрадера (реконструкция вигнеровской КТП), стрела времени, щель масс YM, угол Вайнберга, натяжение струны, дефицит-угол Редже. Файл ничего к ним не добавляет — заменяет True-заглушки на `exact`. ВНИМАНИЕ к над-брендированию: 'OS axioms now proved' и delegated 'mass gap' — вердикты импортируемых файлов, честность зависит от них, не от этого файла.
 - **Tags.** process, infrastructure, re-export, placeholder-closure, theorem-bundle, osterwalder-schrader, arrow-of-time, physics-flavoured, over-branding-watch
-- **Notes.** Нет STATUS-заголовка. 6 Qed (Grep), 0 Admitted, 0 axioms. Самоучёт synth_cleanup3_count:=7 РАСХОДИТСЯ с фактическими 6 Qed (одна теорема synth_os_simple_models_summary покрывает 3 OS-аксиомы). Над-брендирование ('OS axioms now proved') — на уровне импортируемых Closure-файлов, не этого файла.
+- **Notes.** Нет STATUS-заголовка. 6 Qed (Grep), 0 Admitted, 0 axioms. Самоучёт synth_cleanup3_count:=7 РАСХОДИТСЯ с фактическими 6 Qed (одна теорема synth_os_simple_models_summary покрывает 3 OS-аксиомы). Над-брендирование ('OS axioms now proved') — на уровне импортируемых Closure-файлов, не этого файла. 24.12.2026 (вопрос 587): определение-счётчик `synth_cleanup3_count := 7` убрано — число не равнялось числу доказанных утверждений файла (6); на его месте комментарий.
 
-**Lemmas (7):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
@@ -13852,7 +13848,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `synth_step11_sigma` | Theorem | I1_partial 1 1 / I0_partial 1 1 == 9/20 (= bundle_I1_I0_ratio_b1) |
 | `synth_pathb_deficit` | Theorem | deficit_angle 6 == 0 — плоское пространство (= bundle_deficit_flat) |
 | `synth_os_simple_models_summary` | Theorem | ★ конъюнкция: os1_analyticity ∧ os2_regularity ∧ os3_covariance доказаны (= os1_small_facts_hold/os2_toy_facts_hold/os3_toy_facts_hold) |
-| `synth_cleanup3_count` | Definition | самоучёт := 7 (РАСХОДИТСЯ с 6 фактическими Qed; не лемма) |
 
 **Key lemmas (deep):**
 
@@ -14041,9 +14036,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ 4 конфигурации Z2-связей U in {+1,-1}; конкретные значения плакета, заряда Q, Z(beta), <Q^2>, chi. _Roles:_ z2_top_charge = роль топологического заряда конфигурации; chi_top_z2 = роль восприимчивости (кривизна E(theta) при theta=0); знак chi = роль критерия минимума. _Rules:_ правила: P=U1*U2; Q=(1-P)/2; Z порядка 2 = 4+2beta^2; <Q^2> взвешенное среднее; chi=<Q^2>/V; chi>0 => dE/dtheta=chi*theta=0 при theta=0. _P4:_ сильное-CP решено КОНЕЧНЫМ вычислением: theta=0 не постулируется и не объясняется новой частицей (аксион), а ВЫЧИСЛЯЕТСЯ из функции распределения на 4-конфигурационной решётке — предельная Element-сторона (всё рационально, ring/field/vm_compute).
 - **Classical counterpart.** Topological charge, theta-vacuum, topological susceptibility chi_top and the fact chi_top>0 makes theta=0 the minimum of the vacuum-energy curve E(theta) are standard QCD/lattice topology; the Peccei-Quinn/axion mechanism is the standard resolution of strong-CP. Here it is a fully explicit Z2 TOY at expansion order 2 over Q (4 configs, V=2), so 'theta=0 computed, no axion needed' is a worked illustration on a toy model, NOT a resolution of the real strong-CP problem.
 - **Tags.** process, physics, strong-CP, theta-vacuum, topological-susceptibility, Z2, toy-model, P4, overbranding-watch
-- **Notes.** No STATUS-header Qed claim; actual Qed = 21. In-file constant theta_count:=20 is a documentation label, NOT the Qed count. 'No axion needed' / 'strong CP solved' is scoped to a Z2 order-2 toy over Q (overbranding flagged).
+- **Notes.** No STATUS-header Qed claim; actual Qed = 21. In-file constant theta_count:=20 is a documentation label, NOT the Qed count. 'No axion needed' / 'strong CP solved' is scoped to a Z2 order-2 toy over Q (overbranding flagged). 24.12.2026 (вопрос 587): определение-счётчик `theta_count := 20` убрано — число не равнялось числу доказанных утверждений файла (21); на его месте комментарий.
 
-**Lemmas (27):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
@@ -14073,7 +14068,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `chi_top_at_0` | Lemma | chi(0)==1/4 |
 | `chi_decreases` | Lemma | chi(1)<chi(0) (меньше инстантонов при слабой связи) |
 | `chi_top_z2_1_pos_value` | Theorem | сводка: chi(1)==1/12 ∧ 0<chi(1) |
-| `theta_count` | Definition | числовая метка-константа := 20 (НЕ счёт Qed) |
 
 **Key lemmas (deep):**
 
@@ -14759,9 +14753,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ значения chebyshev_U n c (характеры/размерности), кватернионы (qid, qmul), string_tension β = 3/(4β). _Roles:_ характер = роль «след представления»; размерность dim(j)=U_j(1)=j+1; струнное натяжение σ = роль «сила конфайнмента»; кватернион = роль «элемент группы SU(2)». _Rules:_ рекуррентность Чебышёва U_{n+1}=2x·U_n−U_{n-1}; кватернионная группа (qmul_id_l/r, qmul_assoc); σ_SC = 3/(4β) убывает в β; два разных действия (Вильсон/сильная связь) ⟹ один знак σ>0 = универсальность. _P4:_ Процессность почти отсутствует: импорт ProcessCore не используется в теле, RealProcess не появляется. Element-сторона: все факты — конкретные рациональные равенства/знаки на малых n (vm-проверяемые размерности 1,2,3,4,5). Универсальность = наблюдение, что две разные конечные Q-формулы σ согласуются в пределе β→∞ (сам предел не формализован).
 - **Classical counterpart.** Характеры SU(2) = многочлены Чебышёва 2-го рода с dim(j)=2j+1 (здесь индексация U_j(1)=j+1), SU(2)≅единичные кватернионы, разложение сильной связи решёточной калибровки σ∝1/β (Wilson) и универсальность критического поведения — всё стандартная теория представлений и решёточной КТП. НОВОГО нет: файл переупаковывает леммы из gauge.SU2Characters/SU2Group/StrongCoupling; «универсальность» как эквивалентность действий лишь декларирована в комментарии, не доказана.
 - **Tags.** su2, chebyshev, quaternions, confinement, strong-coupling, over-branding, gauge, aggregation
-- **Notes.** В STATUS-шапке нет числа Qed; ФАКТ = 13 Qed. Метка universality_count := 18 НЕ соответствует ни числу Qed (13), ни числу деклараций (header/label says 18, actual Qed 13). Собственных Axiom/Parameter нет. Импорт process.ProcessCore присутствует, но RealProcess в теле не используется — файл по сути калибровочный, лежит в process/ номинально.
+- **Notes.** В STATUS-шапке нет числа Qed; ФАКТ = 13 Qed. Метка universality_count := 18 НЕ соответствует ни числу Qed (13), ни числу деклараций (header/label says 18, actual Qed 13). Собственных Axiom/Parameter нет. Импорт process.ProcessCore присутствует, но RealProcess в теле не используется — файл по сути калибровочный, лежит в process/ номинально. 24.12.2026 (вопрос 587): определение-счётчик `universality_count := 18` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий.
 
-**Lemmas (14):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
@@ -14778,7 +14772,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `sigma_sc_pos` | Lemma | σ_SC > 0 при β>0 (конфайнмент) |
 | `sigma_sc_decreasing` | Lemma | σ_SC(2) < σ_SC(1) (ослабление с ростом β) |
 | `chebyshev_quaternion_tension_values` | Theorem | ★ конъюнкция: dim U_0=1, U_2=3, кватернион-единица, σ_SC(1)=3/4 |
-| `universality_count` | Definition | счётчик-метка := 18 (не соответствует факт. 13 Qed) |
 
 **Key lemmas (deep):**
 
@@ -14801,9 +14794,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные рациональные значения действий при β=1, M=2: 217/486, 331/720, 3/4; индекс порядка Тейлора (L1+P4). _Roles:_ три действия (Wilson/cosine/strong-coupling) = три роли-наблюдателя ОДНОЙ плакетной энергии; β = роль-связь. _Rules:_ L5: каждое правило-действие даёт своё рациональное значение; универсальность = совпадение в континуальном пределе (здесь лишь численно при фикс. β). _P4:_ все три суммы КОНЕЧНЫ (усечённый Тейлор / частичные Бессель-суммы) ⟹ Element-вычислимы; универсальность как ПРЕДЕЛ при β→∞ — role-limit, в файле не берётся (только точка β=1).
 - **Classical counterpart.** Lattice-gauge UNIVERSALITY (Wilson 1974; Wilson vs heat-kernel/cosine actions flow to the same continuum theory) and the strong-coupling string-tension expansion σ≈3/(4β). NEW here is ONLY: doing all three actions in exact ℚ at one (β,M) point and noting the ~3% spread — the actual continuum-limit agreement is NOT proved (no β→∞ limit; the three values differ).
 - **Tags.** gauge, lattice, universality, plaquette, strong-coupling, cosine-action, numeric, P4
-- **Notes.** Embedded self-count `univ_expl_count := 6%nat` (line 56) overstates the file; actual Qed = 5. No STATUS header. Reuses plaquette_b1_M2 (ProcessPlaquette) and string_tension (gauge.StrongCoupling).
+- **Notes.** Embedded self-count `univ_expl_count := 6%nat` (line 56) overstates the file; actual Qed = 5. No STATUS header. Reuses plaquette_b1_M2 (ProcessPlaquette) and string_tension (gauge.StrongCoupling). 24.12.2026 (вопрос 587): определение-счётчик `univ_expl_count := 6` убрано — число не равнялось числу доказанных утверждений файла (5); на его месте комментарий.
 
-**Lemmas (6):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
@@ -14812,7 +14805,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `strong_coupling_at_2` | Lemma | σ(β=2)=3/8 (field) — масштабирование 1/β |
 | `three_methods` | Theorem | ★ три значения сразу: σ=3/4 ∧ plaquette=217/486 ∧ cosine=331/720 |
 | `plaquette_1_2_bounds_and_tension_1` | Theorem | ★ 0<plaquette<1 ∧ σ=3/4 — корректность диапазона плакетки + связь |
-| `univ_expl_count` | Definition | счётчик-константа := 6 (НЕ доказательство; устарел, факт. Qed=5) |
 
 **Key lemmas (deep):**
 

@@ -1,7 +1,7 @@
-(** * Ising2DWidth3Onsager.v -- Finite-size scaling: W=2 vs W=3
+(** * Ising2DWidth3Onsager.v -- Discriminants of two blocks, W=2 vs W=3, at β=1/2
     Elements: w2_disc, w3_disc, gap_comparison, scaling
-    Roles:    Compare discriminants at different β to detect transition
-    Rules:    disc → 0 at β_c; W=3 disc positive at β=1/2
+    Roles:    Compare the two discriminants at one β; no transition is located
+    Rules:    W=2: 16; W=3: 4b² > 16 at β=1/2; neither formula tends to 0
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -69,12 +69,12 @@ Lemma disc_structure : w3_block_disc (1#2) 3 ==
 Proof. exact w3_disc_is_4b2. Qed.
 
 (* ================================================================== *)
-(*  FINITE-SIZE SCALING                                                *)
+(*  THE NUMBER 81/16 (typed in, not used in the lemmas)               *)
 (* ================================================================== *)
 
-(** The disc ratio quantifies how the gap scales with system size.
-    At β_c: gap(W) ~ W^{-z} → disc_ratio → (W₃/W₂)^{4z}.
-    FSS prediction: (3/2)^4 = 81/16. *)
+(** The number (3/2)^4 = 81/16, named a finite-size prediction.
+    No lemma compares it with the discriminants: at β=1/2 their ratio
+    is (81/4)/16 = 81/64 (numerical value, not a theorem). *)
 
 Definition fss_prediction : Q := 81#16.
 
@@ -82,7 +82,7 @@ Definition fss_prediction : Q := 81#16.
 Lemma ratio_well_defined : 0 < w2_block_disc (1#2) 3.
 Proof. exact w2_disc_positive. Qed.
 
-(** Both disc are positive at β=1/2 → gap exists for both widths *)
+(** Both discriminants are positive at β=1/2 *)
 Lemma both_gaps_exist :
   0 < w2_block_disc (1#2) 3 /\ 0 < w3_block_disc (1#2) 3.
 Proof.
@@ -94,7 +94,7 @@ Theorem finite_size_scaling_synthesis :
   (* Both discriminants positive at β=1/2 *)
   0 < w2_block_disc (1#2) 3 /\
   0 < w3_block_disc (1#2) 3 /\
-  (* W=3 > W=2 (gap grows with system size at subcritical β) *)
+  (* disc(W=3) > disc(W=2) at β=1/2 *)
   w2_block_disc (1#2) 3 < w3_block_disc (1#2) 3 /\
   (* Symmetry: a = c *)
   block_ee_a (1#2) 3 == block_ee_c (1#2) 3 /\

@@ -1,7 +1,7 @@
 (** * HydrogenScreeningSynthesis.v — Grand synthesis of screening phenomena
-    Elements: screened_ratio, symmetry_breaking, phase transition, reentrance
-    Roles:    Unifies screening (File 4), breaking (File 5), transition (File 6)
-    Rules:    Non-monotone ratio + peaked breaking + reentrant transition = full picture
+    Elements: screened_ratio (typed-in table), symmetry_breaking, is_symmetric
+    Roles:    screening (File 4), deviation from 1/4 (File 5), threshold test (File 6)
+    Rules:    values of the table; is_symmetric means deviation <= 25/10000 (a chosen number)
     Status:   complete
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -63,7 +63,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Grand reentrance theorem                                 *)
+(*  Part III: The threshold test answers yes, no, yes on three rows   *)
 (* ================================================================== *)
 
 Lemma synthesis_reentrant :

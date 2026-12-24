@@ -1,7 +1,7 @@
-(** * QGConcreteComputation.v — First concrete QG numbers
+(** * QGConcreteComputation.v — Numbers from entered lattice-gravity fractions
     Elements: graviton_E, graviton_mass_sq, planck_mass_sq, newton_G, alpha_grav
-    Roles:    Concrete Q values for quantum gravity observables
-    Rules:    All derived from κ = 1/10, deficit angles, triangle areas
+    Roles:    names of quantum-gravity observables; their derivation is a horizon
+    Rules:    arithmetic from entered 22/7, 22/21, 433/1000 and κ = 1/10
     Status:   Stdlib (Gap D.1)
     STATUS: 18 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -28,7 +28,7 @@ Definition deficit_angle_qg (valence : nat) : Q :=
 
 Definition triangle_area_qg (ell : Q) : Q :=
   (ell * ell) * (433 # 1000).
-  (* ≈ √3/4 · ℓ² *)
+  (* 433/1000 for √3/4 (a role-limit): numerical value, not a theorem *)
 
 (** Replicated from ProcessKappaDerivation *)
 Definition kappa_qg : Q := 1 # 10.
@@ -71,7 +71,7 @@ Qed.
 (*  GRAVITON MASS SQUARED                                              *)
 (* ================================================================== *)
 
-(** m² ∝ E/K² → decreases with resolution *)
+(** E/(K+1)²; compared at K = 10 and K = 1, bounded at K = 100 *)
 Definition graviton_mass_sq_at (K : nat) : Q :=
   graviton_E_concrete / inject_Z (Z.of_nat (S K * S K)).
 
@@ -141,7 +141,7 @@ Proof. unfold alpha_grav. exact newton_G_value. Qed.
 Lemma alpha_grav_small : alpha_grav < 1 # 200.
 Proof. unfold alpha_grav. exact newton_G_small. Qed.
 
-(** Hierarchy: α_grav ≪ α_EM ≈ 1/137 *)
+(** 7/1760 < 1/137: the ratio is 959/1760, slightly above one half *)
 Lemma alpha_grav_lt_em : alpha_grav < 1 # 137.
 Proof.
   assert (H : alpha_grav == 7 # 1760) by exact alpha_grav_value.
@@ -174,17 +174,17 @@ Qed.
 (* ================================================================== *)
 
 Theorem qg_concrete_summary :
-  (* Graviton exists *)
+  (* angle deficit times area at valence 5 is positive *)
   0 < graviton_E_concrete /\
-  (* G derived *)
+  (* κ/(8 · 22/7) for κ = 1/10 *)
   newton_G == 7 # 1760 /\
-  (* Planck mass *)
+  (* 1/κ *)
   planck_mass_sq == 10 /\
-  (* α_grav < α_EM *)
+  (* comparison with 1/137 *)
   alpha_grav < 1 # 137 /\
-  (* Mass decreases with K *)
+  (* K = 10 against K = 1 *)
   graviton_mass_sq_at 10 < graviton_mass_sq_at 1 /\
-  (* Z finite *)
+  (* 1 minus the product at valence 5 is positive *)
   0 < Z_grav_curved.
 Proof.
   split; [|split; [|split; [|split; [|split]]]].
@@ -196,4 +196,4 @@ Proof.
   - exact Z_grav_curved_positive.
 Qed.
 
-Definition qg_concrete_computation_count := 25%nat.
+(* 24.12.2026: the counter qg_concrete_computation_count := 25 was removed: it did not equal the number of statements proved in this file (18). *)

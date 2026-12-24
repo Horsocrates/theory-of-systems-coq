@@ -1,9 +1,9 @@
-(** * TopologySynthesisT.v — Grand synthesis of topological phases
+(** * TopologySynthesisT.v — Labels of topological phases: agreement by definition
 
     Elements: SSH + Chern + Hall + Berry unified framework
-    Roles:    all topological invariants agree on phase classification
-    Rules:    SSH topo <-> Zak=1 <-> C nonzero <-> sigma_xy nonzero
-    Status:   verified | topological phase synthesis
+    Roles:    n_edge_states and zak_phase are defined through the label classify_ssh
+    Rules (intended): SSH topo <-> Zak=1 <-> C nonzero; in the file: the first equivalence
+    Status:   verified | labels of topological phases
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -17,9 +17,9 @@ From ToS Require Import stdlib.topology.HallConductanceT.
 From ToS Require Import stdlib.topology.BerryPhaseT.
 Open Scope Q_scope.
 
-(** ---- Grand synthesis: all invariants agree ---- *)
+(** ---- Labels of the SSH chain: they agree by definition ---- *)
 
-(** SSH topological -> edge states exist *)
+(** Label topological -> n_edge_states > 0 (defined through the label) *)
 Theorem synth_topo_has_edges : forall t1 t2,
   classify_ssh t1 t2 = Topological ->
   (n_edge_states t1 t2 > 0)%nat.
@@ -71,14 +71,14 @@ Proof.
   split; [|split]; simpl; reflexivity.
 Qed.
 
-(** Hall conductance is quantized: specific concrete case *)
+(** hall_conductance at 1 and 0: the integer C as a rational number *)
 Theorem synth_hall_quantized :
   hall_conductance 1 == 1 /\ hall_conductance 0 == 0.
 Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** Chern number classifies 2D correctly *)
+(** Three values of the threshold function chern_number *)
 Theorem synth_chern_classifies :
   chern_number 1 = 1%Z /\
   chern_number (-(1)) = (-1)%Z /\
@@ -87,7 +87,7 @@ Proof.
   split; [|split]; simpl; reflexivity.
 Qed.
 
-(** Gap is robust: same gap can be topological or trivial *)
+(** The same gap 1/2 occurs in both phases: (1/2, 1) and (3/2, 1) *)
 Theorem synth_gap_not_enough :
   ssh_gap (1#2) 1 == ssh_gap (3#2) 1 /\
   classify_ssh (1#2) 1 = Topological /\

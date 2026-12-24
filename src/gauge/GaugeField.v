@@ -1,12 +1,12 @@
 (* ========================================================================= *)
 (*        GAUGE FIELD — U(1) Link Variables on Lattice                        *)
 (*                                                                            *)
-(*  A U(1) gauge field configuration = assignment of a "phase" to each link. *)
+(*  A configuration = a rational "phase" on each link (turns not identified).*)
 (*  Gauge transformations: θ_link → θ_link + φ(target) - φ(source).         *)
 (*  Plaquette variable: sum of link phases around a plaquette (gauge inv.)   *)
 (*  Wilson action: S = (β/2) Σ_P θ_P² (quadratic approximation).           *)
 (*                                                                            *)
-(*  STATUS: ~25 Qed, 0 Admitted                                              *)
+(*  STATUS: 17 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
@@ -117,7 +117,7 @@ Qed.
     l3: φ(target₃) - φ(source₃)  (subtracted)
     l4: φ(target₄) - φ(source₄)  (subtracted)
 
-    Since source₂ = target₁, source₃ (as target) uses target₂,
+    Since source₂ = target₁, target₃ = target₂, source₃ = target₄
     and source₁ = source₄, the φ terms telescope to 0. *)
 Theorem plaquette_gauge_invariant : forall N g phi p,
   plaquette_phase N (gauge_transform N g phi) p ==
@@ -240,7 +240,7 @@ Proof.
     rewrite Hp. reflexivity.
 Qed.
 
-(** Physical degrees of freedom count *)
+(** Links minus sites = plaquettes (a constant shift φ = c changes nothing, see above) *)
 Lemma physical_dof_count : forall N,
   (1 <= N)%nat -> (num_links N - num_sites N = num_plaquettes N)%nat.
 Proof.
@@ -289,7 +289,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~21 Qed, 0 Admitted                                                       *)
+(*  17 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part IV: zero_config_phase, plaquette_phase_scale,                        *)
 (*           plaquette_phase_add, plaquette_phase_neg (4)                     *)

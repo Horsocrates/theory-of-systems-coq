@@ -1,8 +1,8 @@
-(** * G2Synthesis.v — Grand synthesis of G2 test set results
+(** * G2Synthesis.v — Comparisons of typed-in energies: 3 atoms and 2 molecules of the G2 set
 
     Elements: energies, atomization, errors, ionization from A1-A4
-    Roles:    synthesis -> unified view of G2 benchmark
-    Rules:    variational bounds hold; periodic trends confirmed
+    Roles:    synthesis -> the comparisons of four files side by side
+    Rules:    He and Li: our number lies above the reference one; IE order Li < H < He
     Status:   synthesis | verified
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -16,17 +16,17 @@ From ToS Require Import stdlib.qchem.G2ErrorAnalysis.
 From ToS Require Import stdlib.qchem.G2IonizationEnergy.
 Open Scope Q_scope.
 
-(** All G2 atoms have negative total energies *)
+(** The typed-in total energies of H, He and Li are negative *)
 Theorem all_atoms_bound :
   E_H < 0 /\ E_He < 0 /\ E_Li < 0.
 Proof. repeat split; vm_compute; reflexivity. Qed.
 
-(** All G2 molecules have positive atomization energies *)
+(** The atomization energies of H2 and LiH are positive *)
 Theorem all_molecules_bound :
   0 < D_e_H2 /\ 0 < D_e_LiH.
 Proof. split; vm_compute; reflexivity. Qed.
 
-(** Variational principle: our energies >= NIST *)
+(** For He and Li our number lies above the typed-in reference number *)
 Theorem variational_bounds :
   E_He < our_E_He /\ E_Li < our_E_Li.
 Proof. split; vm_compute; reflexivity. Qed.
@@ -35,12 +35,12 @@ Proof. split; vm_compute; reflexivity. Qed.
 Theorem H_reproduced : our_E_H == E_H.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Periodic trend in ionization energy *)
+(** Typed-in ionization energies in order: Li < H < He *)
 Theorem ie_periodic :
   IE_Li < IE_H /\ IE_H < IE_He.
 Proof. split; vm_compute; reflexivity. Qed.
 
-(** Bond strength correlates with atomization energy *)
+(** The atomization energy of LiH is less than that of H2 *)
 Theorem bond_strength :
   D_e_LiH < D_e_H2.
 Proof. vm_compute. reflexivity. Qed.
@@ -58,7 +58,7 @@ Proof. split; vm_compute; reflexivity. Qed.
 Theorem IE_H_consistent : IE_H == -(E_H).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Grand summary: G2 test set validates Q-chemistry framework *)
+(** Four of the comparisons above in one statement *)
 Theorem g2_validation :
   E_H < 0 /\ 0 < D_e_H2 /\ E_He < our_E_He /\ IE_Li < IE_He.
 Proof. repeat split; vm_compute; reflexivity. Qed.

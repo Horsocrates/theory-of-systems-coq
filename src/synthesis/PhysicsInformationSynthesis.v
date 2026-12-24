@@ -1,17 +1,17 @@
-(** * PhysicsInformationSynthesis.v — Grand synthesis: 5 physics extensions
+(** * PhysicsInformationSynthesis.v — Numerical facts from five files side by side
     Elements: decoherence, cosmological constant, arrow of time, entanglement, information
-    Roles:    all five arise from L1-L5 vibration mode structure
-    Rules:    one root (mode graph) → five phenomena
+    Roles:    all five read as modes of one structure L1-L5 (intended; not proved)
+    Rules:    one root → five phenomena (intended); in the file: numerical facts
     STATUS:   7 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    GRAND SYNTHESIS: FIVE EXTENSIONS FROM ONE ROOT.
+    FIVE GROUPS OF NUMERICAL FACTS; ONE ROOT IS A READING.
     1. Decoherence = mode coupling to environment (off-diagonal decay)
-    2. Cosmological constant = vacuum energy density (finite by P4)
+    2. Cosmological constant = ratio E/N at typed-in energies 1, 2, 4
     3. Arrow of time = information loss from partial mode tracking
     4. Entanglement = irreducible mode correlation (nonzero determinant)
     5. Information = entropy from mode distribution (purity measure)
-    All derived from the same vibration mode structure on a graph.
+    The five imported files share no common graph and no common modes.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -34,7 +34,7 @@ Theorem ext1_decoherence :
   decohere_step 0 1 == 1 /\
   (* Full coupling → instant decoherence *)
   decohere_step 1 1 == 0 /\
-  (* Monotone decay *)
+  (* Three steps with gamma = 1/2 *)
   coherence_after (1#2) 1 3 == 1#8.
 Proof.
   split; [exact (no_coupling_no_decoherence 1) |
@@ -47,7 +47,7 @@ Qed.
 (* ================================================================ *)
 
 Theorem ext2_cosmological :
-  (* Density converges *)
+  (* Three ratios E/N with typed-in E, all equal to 1/2 *)
   vacuum_density 1 2 == 1#2 /\
   vacuum_density 2 4 == 1#2 /\
   vacuum_density 4 8 == 1#2.
@@ -62,9 +62,9 @@ Qed.
 (* ================================================================ *)
 
 Theorem ext3_arrow :
-  (* All tracked → reversible *)
+  (* All 4 of 4 modes tracked: loss 0 (read: reversible) *)
   info_loss 4 4 == 0 /\
-  (* Partial → irreversible *)
+  (* 2 of 4 modes tracked: loss 1/2 (read: irreversible) *)
   info_loss 2 4 == 1#2.
 Proof.
   split; [exact all_tracked_reversible |
@@ -95,7 +95,7 @@ Qed.
 Theorem ext5_information :
   (* Pure state: zero entropy *)
   linear_entropy pure_state_4 == 0 /\
-  (* Uniform: max entropy *)
+  (* Uniform state: 3/4 (that it is the maximum is not proved) *)
   linear_entropy uniform_state_4 == 3#4 /\
   (* Purity = 1 for pure *)
   purity pure_state_4 == 1.
@@ -135,9 +135,9 @@ Proof.
 Qed.
 
 Theorem five_extensions_from_one_root :
-  (* All five physics extensions derive from mode structure on a graph.
-     The graph is finite (P4), modes are L1-L5 vibrations,
-     and all phenomena are consequences of mode counting + coupling. *)
+  (* One value from each of the five files. That all five come from
+     modes on one finite graph (P4, L1-L5) is a reading: the files
+     have no common graph, and nothing here derives one from another. *)
   coherence_after (1#2) 1 1 == 1#2 /\
   vacuum_density 1 2 == 1#2 /\
   info_loss 4 4 == 0 /\

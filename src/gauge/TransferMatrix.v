@@ -1,12 +1,12 @@
 (* ========================================================================= *)
-(*        TRANSFER MATRIX — Eigenvalue Gap for Lattice Gauge Theory          *)
+(*        TRANSFER MATRIX — Eigenvalue Gap of a 2×2 U(1) Lattice Model       *)
 (*                                                                            *)
 (*  Transfer matrix: propagator between spatial slices.                      *)
 (*  Concrete 2×2 case: 1+1D U(1) with K=2 discretization.                  *)
 (*  Eigenvalues: λ₀ = 2 - β/8 (ground), λ₁ = β/8 (excited).              *)
 (*  Mass gap: Δ = λ₀ - λ₁ = 2 - β/4 > 0 for 0 < β < 8.                  *)
 (*                                                                            *)
-(*  STATUS: ~25 Qed, 0 Admitted                                              *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
@@ -168,7 +168,7 @@ Proof.
   intros beta. unfold mass_gap_2x2, transfer_eigenvalue_0, transfer_eigenvalue_1. lra.
 Qed.
 
-(** ★ THE MASS GAP THEOREM: gap > 0 for 0 < β < 8 ★ *)
+(** ★ The eigenvalue gap of the 2×2 model is positive for 0 < β < 8 ★ *)
 Theorem mass_gap_2x2_positive : forall beta,
   0 < beta -> beta < 8 -> 0 < mass_gap_2x2 beta.
 Proof.
@@ -289,7 +289,7 @@ Proof.
   exact eigenvectors_orthogonal.
 Qed.
 
-(** THE transfer matrix theorem *)
+(** Items 1-4 of transfer_matrix_summary, repeated *)
 Theorem transfer_matrix_main :
   (forall beta, is_symmetric (transfer_2x2 beta)) /\
   (forall beta, is_eigenvalue (transfer_2x2 beta) (2 - beta * (1#8))) /\
@@ -307,7 +307,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~25 Qed, 0 Admitted                                                       *)
+(*  22 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: transfer_action_zero_same, transfer_element_at_same (2)          *)
 (*  Part II: transfer_2x2_symmetric, transfer_2x2_trace,                     *)

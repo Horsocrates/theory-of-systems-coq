@@ -105,4 +105,4 @@ Proof.
   - exact cauchy_gap_shrinks.
 Qed.
 
-Definition loop_convergence_count := 15%nat.
+(* 24.12.2026: the counter loop_convergence_count := 15 was removed: it did not equal the number of statements proved in this file (14). *)

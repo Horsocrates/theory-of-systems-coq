@@ -1,7 +1,7 @@
-(** * GreenDeterminant.v -- Determinant of matrix powers (Cassini identity)
+(** * GreenDeterminant.v -- Determinant of powers of the golden matrix (Cassini, K = 1..5)
     Elements: det2, is_conservative, is_dissipative, is_expanding
-    Roles:    det(M^K) = det(M)^K; Cassini = det(golden^K) = (-1)^K
-    Rules:    Conservation laws from det; det classifies dynamics type
+    Roles:    det(golden^K) = (-1)^K checked at K = 1..5; no rule for all M and K
+    Rules:    Exact values; |det| = 1, < 1, > 1 give three names of matrices
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -33,7 +33,7 @@ Lemma det_id : det2 mat2_id == 1.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  CASSINI IDENTITY: det(golden^K) = (-1)^K                           *)
+(*  CASSINI IDENTITY det(golden^K) = (-1)^K AT K = 1..5               *)
 (* ================================================================== *)
 
 (** Qpow local definition *)
@@ -73,7 +73,7 @@ Lemma det_hadamard : det2 hadamard_like == -(2).
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  DYNAMICS CLASSIFICATION                                            *)
+(*  THREE CLASSES BY |det|: 1, below 1, above 1 (area factor)         *)
 (* ================================================================== *)
 
 Definition is_conservative (M : Mat2) : Prop := Qabs (det2 M) == 1.
@@ -87,7 +87,7 @@ Proof.
   rewrite Hd. vm_compute. reflexivity.
 Qed.
 
-(** Cassini explicit values: F(K)*F(K) - F(K-1)*F(K+1) = (-1)^K *)
+(** Cassini values at K = 3, 4: G(K)*G(K) - G(K-1)*G(K+1), where G(K) = F(K+1) *)
 Lemma cassini_explicit_3 :
   green golden 0%nat 0%nat 3 * green golden 0%nat 0%nat 3 -
   green golden 0%nat 0%nat 2 * green golden 0%nat 0%nat 4 == -(1).

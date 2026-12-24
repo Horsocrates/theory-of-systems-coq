@@ -1,15 +1,15 @@
-(** * SoundSpectrum.v — Discrete spectrum from DFT on finite graph
-    Elements: modes, eigenfrequencies, spectral energy
+(** * SoundSpectrum.v — A typed-in spectrum for the cycle of four vertices
+    Elements: modes, squared eigenfrequencies, spectral energy
     Roles:    P4 (finite graph) → finite modes → quantized frequency
-    Rules:    n_modes = N (graph size), omega_k from Laplacian eigenvalues
+    Rules:    n_modes N := N (by definition), omega_k^2 is a typed-in list
     STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     NORMAL MODES:
-    Chain of N vertices → N eigenmodes.
-    Each mode = one "pure tone" with frequency omega_k.
-    Any sound = superposition of modes: delta(v,t) = Sum A_k cos(omega_k t) phi_k(v).
-    P4: finite graph → finite modes → DISCRETE spectrum.
+    Cycle of 4 vertices: four values omega^2 = 0, 2, 4, 2 are typed in.
+    Each mode = one pure tone; the file keeps its squared frequency.
+    The expansion of a sound over the modes is not stated here.
+    P4: finite graph → finite modes → DISCRETE spectrum (intended reading).
 *)
 
 From Stdlib Require Import QArith Lia ZArith List.
@@ -50,7 +50,7 @@ Fixpoint find_fundamental (l : list Q) : Q :=
 Lemma fundamental_chain4 : find_fundamental omega_sq_4 == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Max frequency = highest eigenvalue *)
+(** Largest value of omega^2 in the list *)
 Fixpoint find_max (l : list Q) : Q :=
   match l with
   | nil => 0
@@ -64,7 +64,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  SPECTRAL ENERGY                                                  *)
 (* ================================================================ *)
 
-(** Spectral energy: E = Sum |A_k|^2 * omega_k *)
+(** Sum of A_k^2 * w_k; below the list w is omega_sq_4, that is omega^2 *)
 Fixpoint spectral_energy_aux (amps omegas : list Q) : Q :=
   match amps, omegas with
   | a :: as_, w :: ws => a * a * w + spectral_energy_aux as_ ws
@@ -74,17 +74,17 @@ Fixpoint spectral_energy_aux (amps omegas : list Q) : Q :=
 Definition spectral_energy (amps omegas : list Q) : Q :=
   spectral_energy_aux amps omegas.
 
-(** Equal amplitudes: energy proportional to sum of frequencies *)
+(** Amplitudes 1, 1, 1, 1: the sum of omega^2 is 8 *)
 Lemma spectral_energy_equal_amps :
   spectral_energy [1; 1; 1; 1] omega_sq_4 == 8.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Zero amplitude = zero energy *)
+(** Amplitudes 0, 0, 0, 0: the sum is 0 *)
 Lemma spectral_energy_silent :
   spectral_energy [0; 0; 0; 0] omega_sq_4 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Single mode active: E = A^2 * omega *)
+(** Single mode active: A^2 * omega^2 = 9 * 2 *)
 Lemma single_mode_energy :
   spectral_energy [0; 3; 0; 0] omega_sq_4 == 18.
 Proof. vm_compute. reflexivity. Qed.
@@ -106,9 +106,9 @@ Proof. reflexivity. Qed.
 Theorem sound_spectrum_synthesis :
   (* 4 vertices → 4 modes *)
   n_modes 4 = 4%nat /\
-  (* Fundamental = 2 *)
+  (* Smallest positive omega^2 is 2 (omega = sqrt 2 is a role-limit) *)
   find_fundamental omega_sq_4 == 2 /\
-  (* Max frequency = 4 *)
+  (* Largest omega^2 is 4 *)
   find_max omega_sq_4 == 4 /\
   (* Energy with equal amplitudes *)
   spectral_energy [1; 1; 1; 1] omega_sq_4 == 8 /\

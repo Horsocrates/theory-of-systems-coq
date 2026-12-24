@@ -1,7 +1,7 @@
-(** * FiniteSizeSpacing.v -- Finite-Size Effects in Eigenvalue Spacing
+(** * FiniteSizeSpacing.v -- Two typed-in spacing ratios, 153/112 and 5/3, compared
     Elements: spacing_ratio_ideal, spacing_ratio_K5, deviation
-    Roles:    Quantify gap between finite K spacing and GOE prediction
-    Rules:    Spacing ratio -> 5/3 as K -> inf; finite K has computable error
+    Roles:    Compute the difference of 153/112 and the reference value 5/3
+    Rules:    Exact arithmetic in Q; that a spacing ratio tends to 5/3 is not proved
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -12,8 +12,8 @@ From Stdlib Require Import Lqa Lia.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  IDEAL SPACING RATIO (GOE prediction)                               *)
-(*  For random matrices, nearest-neighbor spacing ratio -> 5/3         *)
+(*  REFERENCE VALUE 5/3                                               *)
+(*  typed in; a link with random matrices is not proved here          *)
 (* ================================================================== *)
 
 Definition spacing_ratio_ideal : Q := 5#3.
@@ -46,7 +46,7 @@ Proof. unfold deviation_K5, spacing_ratio_ideal, spacing_ratio_K5. ring. Qed.
 Lemma deviation_K5_positive : 0 < deviation_K5.
 Proof. unfold deviation_K5, spacing_ratio_ideal, spacing_ratio_K5. lra. Qed.
 
-(** Deviation is less than 1/3 (about 30%) *)
+(** Deviation is less than 1/3 (101/336 is about 0.30) *)
 Lemma deviation_K5_bounded : deviation_K5 < 1#3.
 Proof. unfold deviation_K5, spacing_ratio_ideal, spacing_ratio_K5. lra. Qed.
 

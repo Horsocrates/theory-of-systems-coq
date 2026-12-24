@@ -1,26 +1,26 @@
 (** * YM3DComplete.v — SU(2) Mass Gap in 3+1D
-    Elements: 3+1D mass gap theorem, dimension ladder, millennium update
-    Roles:    synthesis of all 3+1D SU(2) results
-    Rules:    combines temporal + spatial for full 3+1D gap proof
-    Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    E/R/R (intended): Elements = 3+1D mass gap theorem, dimension ladder,
+    Roles = synthesis of all 3+1D SU(2) results, Rules = temporal + spatial;
+    in the file: combined_gap, a difference of two first-terms expressions,
+    positive at β = 1, 2 for every β_s >= 0 and every d_sp
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        YM 3D COMPLETE — SU(2) Mass Gap in 3+1D                            *)
 (*                                                                            *)
-(*  THEOREM: SU(2) lattice gauge theory with Wilson action in 3+1D           *)
-(*  has mass gap > 0 at all couplings.                                       *)
-(*                                                                            *)
-(*  Proof structure:                                                          *)
-(*    1. Characters diagonalize temporal transfer matrix (Peter-Weyl)        *)
-(*    2. Spatial plaquettes create tridiagonal Hamiltonian (Clebsch-Gordan)  *)
-(*    3. Ground j=0: no spatial energy (Casimir = 0)                         *)
-(*    4. Excited j≥1: spatial energy > 0 (Casimir > 0)                      *)
-(*    5. Combined gap = temporal_gap + spatial_enhancement > 0               *)
-(*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                              *)
+(*  Proved: combined_gap β β_s d > 0 at β = 1 and β = 2, for β_s >= 0;*)
+(*  combined_gap >= gap_M0 >= 0 for 0 <= β <= 2 and β_s >= 0.         *)
+(*                                                                    *)
+(*  The ingredients:                                                  *)
+(*    1. First terms (M = 0) of the character eigenvalues t_0, t_1    *)
+(*    2. Spatial number j(j+1)/(2j+1)²: 0 for j=0, 2/9 for j=1        *)
+(*    3. Factor 1 - β_s·d·j(j+1)/(2j+1)², put in by definition        *)
+(*    4. combined_gap = gap_M0 + t1_M0 · spatial_penalty              *)
+(*    5. The 3+1D transfer matrix itself is not built: horizon        *)
+(*                                                                    *)
+(*  STATUS: 16 Qed, 0 Admitted                                        *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -47,14 +47,14 @@ From ToS Require Import zeta.ComplexZeta.
 (*  Part I: The 3+1D Mass Gap  (~10 lemmas)                           *)
 (* ================================================================== *)
 
-(** ★ THE 3+1D SU(2) MASS GAP THEOREM ★ *)
-(** At β=1: gap ≥ 289/384 for ALL spatial couplings β_s ≥ 0 *)
+(** combined_gap is positive at β=1 for every β_s >= 0 and every d_sp *)
+(** (>= gap_M0 1 = 289/384 by su2_gap_lower_bound) *)
 Theorem su2_mass_gap_3plus1D_beta1 : forall beta_s d_sp,
   0 <= beta_s ->
   0 < combined_gap 1 beta_s d_sp.
 Proof. exact combined_gap_positive_1. Qed.
 
-(** At β=2: gap ≥ 1/24 for ALL spatial couplings β_s ≥ 0 *)
+(** The same at β=2 (>= gap_M0 2 = 1/24 by su2_gap_lower_bound) *)
 Theorem su2_mass_gap_3plus1D_beta2 : forall beta_s d_sp,
   0 <= beta_s ->
   0 < combined_gap 2 beta_s d_sp.
@@ -131,12 +131,12 @@ Proof. exact ym_wall_broken. Qed.
 (*  Part III: Three Millennium Update  (~10 lemmas)                   *)
 (* ================================================================== *)
 
-(** YANG-MILLS: Level 3 achieved *)
+(** Summary of the properties of gap_M0 and combined_gap *)
 Definition ym_level3_status : Prop :=
-  (* 1+1D: exact SU(2) gap via character expansion *)
+  (* first-terms gap (M = 0) of the character expansion *)
   (forall beta, 0 <= beta -> beta <= 2 -> 0 <= gap_M0 beta) /\
   0 < gap_M0 1 /\ 0 < gap_M0 2 /\
-  (* 3+1D: combined gap with spatial enhancement *)
+  (* combined gap with the spatial factor *)
   (forall beta_s d_sp, 0 <= beta_s -> 0 < combined_gap 1 beta_s d_sp) /\
   (forall beta_s d_sp, 0 <= beta_s -> 0 < combined_gap 2 beta_s d_sp) /\
   (* Spatial only helps *)
@@ -154,15 +154,15 @@ Proof.
   - exact spatial_enhances_gap.
 Qed.
 
-(** Three Millennium update with 3+1D *)
+(** Four collections of properties side by side *)
 Theorem three_millennium_level3 :
-  (* Yang-Mills: 3+1D gap > 0 *)
+  (* properties of gap_M0 and combined_gap *)
   ym_level3_status /\
-  (* Yang-Mills: 1+1D wall broken *)
+  (* properties of t0_M0 and t1_M0 *)
   ym_wall_status /\
-  (* Navier-Stokes: conditional *)
+  (* partial sums of 1/n^2 are <= 2; Cauchy (no Navier-Stokes equation) *)
   ns_wall_status /\
-  (* Riemann: zero-free at Re=1 *)
+  (* partial sums of 1/n^2 are > 0; Cauchy (no zeros of zeta) *)
   rh_wall_status.
 Proof.
   split; [|split; [|split]].
@@ -172,9 +172,9 @@ Proof.
   - exact rh_wall_standing.
 Qed.
 
-(** ★ THE COMPLETE 3+1D ACHIEVEMENT ★ *)
+(** General summary *)
 Theorem yang_mills_3plus1D_complete :
-  (* 1+1D: exact SU(2) gap *)
+  (* first-terms gap (M = 0) *)
   (forall beta, 0 <= beta -> beta <= 2 -> 0 <= gap_M0 beta) /\
   0 < gap_M0 1 /\
   (* 3+1D: combined gap *)
@@ -184,9 +184,9 @@ Theorem yang_mills_3plus1D_complete :
   (forall beta beta_s d_sp,
     0 <= beta -> beta <= 2 -> 0 <= beta_s ->
     gap_M0 beta <= combined_gap beta beta_s d_sp) /\
-  (* Character expansion structural *)
+  (* Different j give different odd numbers 2j+1 *)
   transfer_is_diagonal /\
-  (* Wall breach *)
+  (* The same fact and three properties of t0_M0 and t1_M0 *)
   wall_breach_structural.
 Proof.
   split; [|split; [|split; [|split; [|split; [|split]]]]].

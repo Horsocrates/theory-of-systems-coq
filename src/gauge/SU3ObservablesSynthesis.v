@@ -16,26 +16,26 @@ From ToS Require Import gauge.SU3Glueball.
 
 Open Scope Q_scope.
 
-(** ★★★ SU(3) OBSERVABLES COMPLETE ★★★
+(** SU(3) OBSERVABLES: EXACT VALUES OF STRONG COUPLING FORMULAS
 
-    COMPARISON WITH QCD LATTICE DATA:
+    NEXT TO QCD LATTICE DATA (numerical values, not theorems; source not named):
 
-    Observable         ToS (exact Q)       QCD MC        Status
+    Observable         ToS (exact Q)       QCD MC        Remark
     ──────────────────────────────────────────────────────────
     gap(β=1)          5/6 ≈ 0.833         —             strong coupling
     Z(β=1)            44/9 ≈ 4.89         —             strong coupling
-    σ(β=6)            2/3                  0.044 a²      strong ≠ continuum
-    glueball          5/6 (lattice units)  1730 MeV      needs continuum limit
-    mass ratio        71/60 ≈ 1.18        ~1.39          qualitative agreement
+    σa²(β=6)          2/3                  0.044         far from the data
+    glueball          5/6 (lattice units)  1730 MeV      units not matched
+    mass ratio        71/60 ≈ 1.18        ~1.39          taken at β = 1
 
-    HONEST: all results are at STRONG COUPLING.
+    All formulas are those of STRONG COUPLING.
     Physical QCD is at WEAK coupling (β ≈ 6).
 
-    WHAT IS GENUINELY NEW:
-    - SU(3) character expansion EXACT over Q
-    - Dimensions, Casimirs, partition function all machine-checked
-    - Gap > 0 PROVED (not just computed) for β < 6
-    - First SU(3) lattice gauge theory in Rocq *)
+    WHAT IS PROVED:
+    - the listed values of dimensions, gap, tension, Z and mass ratio
+    - gap_su3 β > 0 for 0 < β < 6: t_hierarchy_01 in SU3Characters.v
+    - glueball_mass_su3 is gap_su3 by definition
+    - agreement with the data is not stated: horizon *)
 
 Lemma observables_gap : gap_su3 1 == 5#6 /\ 0 < gap_su3 1.
 Proof.

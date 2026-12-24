@@ -1,14 +1,14 @@
 (* ========================================================================= *)
-(*        CONTINUUM SYNTHESIS — From A = Exists to Mass Gap ≥ 1/8            *)
-(*                                                                            *)
-(*  THE COMPLETE CHAIN:                                                       *)
-(*    A = exists → L1-L5, P1-P4 → process mathematics                       *)
+(*        CONTINUUM SYNTHESIS — Arithmetic of one 3×3 matrix at β = 8        *)
+(*                                                                           *)
+(*  INTENDED CHAIN (the reading):                                            *)
+(*    A = exists → L1-L5, P1-P4 → process mathematics                        *)
 (*    → lattice gauge theory as process → transfer matrix eigenvalues        *)
-(*    → RG flow: β → 8 → continuum operator: rank 3, polynomial kernel      *)
-(*    → exact eigenvalues: λ₀=2/3, λ₁<13/24                                *)
-(*    → gap ≥ 1/8 via 135 > 112                                             *)
-(*                                                                            *)
-(*  STATUS: ~16 Qed, 0 Admitted                                              *)
+(*    → RG flow: β → 8 → operator with a polynomial kernel: rank 3           *)
+(*  IN THE FILE (1+1D, quadratic action):                                    *)
+(*    p(2/3) = 0, q(13/24) > 0, 2/3 - 13/24 = 1/8, 112 <= 135                *)
+(*                                                                           *)
+(*  STATUS: 10 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -62,10 +62,10 @@ Qed.
 (*  PART II: Mass Gap in the Continuum                                       *)
 (* ========================================================================= *)
 
-(** The continuum transfer operator at β=8 has spectral gap ≥ 1/8 *)
+(** Three facts behind the bound 1/8 for the operator at β=8 *)
 Theorem continuum_mass_gap :
-  (* Proof chain: rank 3 → 3×3 matrix → char poly → λ₀=2/3
-     → q(13/24)>0 → λ₁<13/24 → gap = 2/3-λ₁ > 2/3-13/24 = 1/8 *)
+  (* Words: rank 3 → 3×3 matrix → char poly → λ₀=2/3 → q(13/24)>0, q increasing
+     from 1/6 on → λ₁<13/24 → 2/3-λ₁ > 1/8.  The step to λ₁ is not a formula here *)
   char_poly (2#3) == 0 /\
   0 < quadratic_factor (13#24) /\
   (2#3) - (13#24) == 1#8.
@@ -75,9 +75,9 @@ Proof.
   exact gap_witness_value.
 Qed.
 
-(** Mass gap along the RG orbit *)
+(** Two numbers at β = 8 *)
 Theorem mass_gap_along_rg :
-  (* K=2 wall exists but K=3 gap > 0 at β=8 *)
+  (* The K=2 difference is 0; the bound 5/18 (K=3, KDependence.v) is > 0 *)
   mass_gap_2x2 8 == 0 /\ 0 < 5#18.
 Proof.
   split; [exact gap_vanishes_at_8 | lra].
@@ -87,18 +87,18 @@ Qed.
 (*  PART III: The Complete Chain                                             *)
 (* ========================================================================= *)
 
-(** ★ FROM A=EXISTS TO MASS GAP ≥ 1/8 ★ *)
+(** Six facts about numbers, with the intended chain in words *)
 Theorem from_existence_to_mass_gap :
-  (* LEVEL 0: A = exists → distinction → logic (L1-L5) *)
-  (* LEVEL 1: P4 (infinity as process) → process mathematics *)
+  (* Intended chain (reading, not in the formula): *)
+  (* LEVEL 0-1: A = exists → distinction → logic (L1-L5) → P4 *)
   (* LEVEL 2: Lattice gauge theory as finite process *)
   (* LEVEL 3: Transfer matrix → eigenvalues → gap(K,β) *)
-  (* LEVEL 4: RG flow → β → 8 (exact: β_k = 8-(8-β)/2^k) *)
-  (* LEVEL 5: K=2 gap → 0 (the wall) *)
-  (* LEVEL 6: K≥3 gap > 0 (wall breached) *)
-  (* LEVEL 7: Continuum (K→∞): rank-3 operator *)
-  (* LEVEL 8: Exact eigenvalues: λ₀=2/3, char poly verified *)
-  (* LEVEL 9: Gap ≥ 1/8 via 135 > 112 *)
+  (* LEVEL 4: RG flow → β → 8 (β_k = 8-(8-β)/2^k) *)
+  (* In the formula: *)
+  (* σ(8), the K=2 difference at β=8, the number 5/18, *)
+  (* the root 2/3 of the 3×3 characteristic polynomial, *)
+  (* the sign of q(13/24), the integers 112 and 135. *)
+  (* The operator for K→∞: horizon *)
 
   (* σ(8) = 3/32 > 0 *)
   0 < string_tension 8 /\
@@ -125,17 +125,17 @@ Qed.
 (*  PART IV: Assessment                                                      *)
 (* ========================================================================= *)
 
-(** ★ WHAT WE PROVED ★
-    For a 1+1D SU(2) lattice gauge theory with quadratic Wilson action:
-    1. The continuum transfer operator has rank 3 (polynomial kernel).
-    2. Its eigenvalues are exactly computable over Q.
-    3. The largest eigenvalue is 2/3.
-    4. The spectral gap is (1-√(7/15))/2 ≈ 0.159.
-    5. This gap ≥ 1/8 > 0, proved by 135 > 112.
-    6. For ANY K ≥ 3: the discrete gap is also > 0.
-    7. The "wall" (gap→0) was specific to K=2 discretization.
+(** WHAT IS COMPUTED
+    For a 1+1D model with the quadratic action, at β = 8:
+    1. The operator with the polynomial kernel has rank 3 (3×3 matrix).
+    2. Its characteristic polynomial is exact over Q.
+    3. 2/3 is a root; the other two are roots of q.
+    4. 2/3 - λ₁ = (1-√(7/15))/2 ≈ 0.158 (a role-limit; numerical value).
+    5. It is ≥ 1/8 because 112 <= 135 (the step is in words).
+    6. For K = 3 the bound 5/18 = 16/9 - 3/2 is positive.
+    7. General K: horizon.
 
-    CHAIN: A = exists → ... → gap ≥ 1/8  (~4,880 Qed) *)
+    The chain from A = exists to these numbers is the intended reading. *)
 Theorem what_we_proved :
   (* K=2 gap = 0 but K=3 gap > 0 *)
   mass_gap_2x2 8 == 0 /\
@@ -150,19 +150,19 @@ Proof.
   exact gap_witness_value.
 Qed.
 
-(** ★ WHAT REMAINS FOR MILLENNIUM PROBLEM ★
-    Our result is for:
+(** HORIZON
+    The model here is:
     - 1+1 dimensions (not 3+1)
     - Quadratic Wilson action (not exact plaquette action)
     - U(1)-type discretization with SU(2) corrections
 
-    To reach Millennium Prize:
-    - Extend to 3+1D (tensor product of operators)
-    - Use exact SU(2) plaquette action (Haar measure)
-    - Show gap survives in 4D continuum limit
+    Not treated:
+    - 3+1D with coupled spatial plaquettes
+    - the exact SU(2) plaquette action (Haar measure)
+    - the continuum limit of such a theory
 
-    But: the METHODOLOGY works.
-    Polynomial kernel → finite rank → exact eigenvalues → integer arithmetic. *)
+    The method: polynomial kernel → finite rank → characteristic polynomial
+    over Q → integer arithmetic. *)
 Theorem what_remains :
   (* Eigenvalue verified, gap ≥ 1/8 established *)
   char_poly (2#3) == 0 /\ (2#3) - (13#24) == 1#8.
@@ -179,9 +179,9 @@ Proof.
   split; [exact q_at_gap_witness | lia].
 Qed.
 
-(** ★★★ CONTINUUM SYNTHESIS MAIN ★★★ *)
+(** Summary *)
 Theorem continuum_main :
-  (* The complete mass gap result *)
+  (* The numbers of this file together *)
   (* 1. Continuum matrix has trace 1 *)
   cont_entry 0 0 + cont_entry 1 1 + cont_entry 2 2 == 1 /\
   (* 2. λ₀ = 2/3 is eigenvalue *)
@@ -200,11 +200,11 @@ Proof.
   lia.
 Qed.
 
-(** ★★★ THE FINAL NUMBER ★★★
-    Mass gap ≥ 1/8
-    Because 135 > 112.
-    From "A = exists" to "135 > 112":
-    the power of process mathematics and exact computation. *)
+(** The fraction 1/8 is positive.
+    It is 2/3 - 13/24, the bound used above;
+    the comparison √(7/15) <= 3/4 behind it
+    is 7/15 <= 9/16,
+    that is 112 <= 135. *)
 Theorem the_final_number :
   0 < 1#8.
 Proof. lra. Qed.
@@ -214,7 +214,7 @@ Proof. lra. Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~16 Qed, 0 Admitted                                                       *)
+(*  10 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: key_quantities, key_integers (2)                                  *)
 (*  Part II: continuum_mass_gap, mass_gap_along_rg (2)                       *)

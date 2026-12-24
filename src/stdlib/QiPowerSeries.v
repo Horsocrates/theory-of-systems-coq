@@ -1,5 +1,5 @@
-(* QiPowerSeries.v — Power series over Q[i], P4-native *)
-(* Polynomials are analytic — closes OS1 analyticity True *)
+(* QiPowerSeries.v — Finite sums of powers over Q[i], exact arithmetic *)
+(* Analytic is defined here as equal to a polynomial; OS1 is not stated *)
 
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
@@ -10,7 +10,7 @@ From ToS Require Import process.ProcessGaussianQ.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  Part I: Qi Powers  (~10 lemmas)                                    *)
+(*  Part I: Qi Powers  (9 lemmas)                                     *)
 (* ================================================================== *)
 
 Fixpoint qi_pow (z : Qi) (n : nat) : Qi :=
@@ -60,7 +60,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Power Series Partial Sum  (~10 lemmas)                    *)
+(*  Part II: Finite Sum of Powers  (3 lemmas)                         *)
 (* ================================================================== *)
 
 (** Partial sum: S_N(z) = Σ_{k=0}^{N} a_k · z^k *)
@@ -94,14 +94,14 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Polynomial = Analytic  (~10 lemmas)                      *)
+(*  Part III: Analytic defined through a polynomial  (5 lemmas)       *)
 (* ================================================================== *)
 
 (** A polynomial: coefficients zero above degree N *)
 Definition qi_polynomial (a : nat -> Qi) (N : nat) : Prop :=
   forall k, (N < k)%nat -> qi_eq (a k) qi_zero.
 
-(** ★ Polynomial evaluation is EXACT — no convergence needed *)
+(** ★ With zero coefficients above N the next partial sum is the same *)
 Theorem polynomial_exact : forall a z N,
   qi_polynomial a N ->
   qi_eq (qi_partial_sum a z (S N)) (qi_partial_sum a z N).
@@ -110,13 +110,13 @@ Proof.
   apply Hpoly. lia.
 Qed.
 
-(** Definition of analyticity: representable as power series *)
+(** f equals one finite sum of powers at all z; the point z0 is not used *)
 Definition qi_analytic_at (f : Qi -> Qi) (z0 : Qi) : Prop :=
   exists (a : nat -> Qi) (N : nat),
   qi_polynomial a N /\
   forall z, qi_eq (f z) (qi_partial_sum a z N).
 
-(** ★ MAIN THEOREM: Every polynomial is analytic *)
+(** ★ A polynomial meets the definition: the witnesses are its own a and N *)
 Theorem polynomial_is_analytic : forall (a : nat -> Qi) (N : nat) z0,
   qi_polynomial a N ->
   qi_analytic_at (fun z => qi_partial_sum a z N) z0.
@@ -127,7 +127,7 @@ Proof.
   - intros z. unfold qi_eq. split; ring.
 Qed.
 
-(** Sum of polynomials is polynomial *)
+(** Two steps toward the sum of polynomials; that lemma is not proved here *)
 (** Sum of zero Qi values is zero *)
 Lemma qi_add_zero_zero : qi_eq (qi_add qi_zero qi_zero) qi_zero.
 Proof. unfold qi_eq, qi_add, qi_zero. simpl. split; ring. Qed.
@@ -155,10 +155,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Complex Derivative  (~10 lemmas)                         *)
+(*  Part IV: Difference Quotient along Q  (4 lemmas)                  *)
 (* ================================================================== *)
 
-(** f'_K(z) from real direction *)
+(** (f(z+h) - f(z)) / h with h = 1/(K+1), a real step *)
 Definition qi_deriv (f : Qi -> Qi) (z : Qi) (K : nat) : Qi :=
   let h := qi_of_Q (1 / inject_Z (Z.of_nat (S K))) in
   let diff := qi_add (f (qi_add z h)) (qi_mul (mkQi (-(1)) 0) (f z)) in
@@ -199,4 +199,4 @@ Proof.
   unfold qi_eq. simpl. split; ring.
 Qed.
 
-Definition qi_power_series_count := 28%nat.
+(* 24.12.2026: the counter qi_power_series_count := 28 was removed: it did not equal the number of statements proved in this file (21). *)

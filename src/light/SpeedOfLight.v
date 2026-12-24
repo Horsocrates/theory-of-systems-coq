@@ -20,10 +20,10 @@ Open Scope Q_scope.
 (*  Definitions                                                        *)
 (* ------------------------------------------------------------------ *)
 
-(** The causal limit: maximum speed on the graph = 1 edge per tick *)
+(** The causal limit: typed-in value 1 (read as one edge per tick) *)
 Definition causal_limit : Q := 1.
 
-(** Edge (massless) wave speed in the long-wavelength limit *)
+(** Edge (massless) wave speed for long waves: typed-in value, not derived *)
 Definition edge_wave_speed_low_k : Q := 1.
 
 (** Vertex (massive) wave: group velocity approximation
@@ -35,14 +35,14 @@ Definition vertex_wave_speed_approx (m omega : Q) : Q :=
     For massless: omega = k, speed = 1 *)
 Definition dispersion_massless (k : Q) : Q := k.
 
-(** For massive: omega = sqrt(k^2 + m^2), always > k *)
+(** For massive: omega^2 = k^2 + m^2 (omega itself: in general a role-limit) *)
 Definition dispersion_massive_sq (k m : Q) : Q := k * k + m * m.
 
 (* ------------------------------------------------------------------ *)
 (*  Theorems                                                           *)
 (* ------------------------------------------------------------------ *)
 
-(** Edge waves travel at c = 1 *)
+(** The two typed-in values coincide: 1 == 1 *)
 Theorem edge_at_c : edge_wave_speed_low_k == causal_limit.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -54,7 +54,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem massless_at_c : vertex_wave_speed_approx 0 2 == causal_limit.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Concrete speed ratio for m=1, omega=2: v = 7/8 *)
+(** The approximation at m=1, omega=2 is 7/8 (exact k/omega is sqrt(3)/2) *)
 Theorem speed_ratio : vertex_wave_speed_approx 1 2 == 7#8.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -63,7 +63,7 @@ Theorem heavier_is_slower :
   vertex_wave_speed_approx 2 4 < vertex_wave_speed_approx 1 4.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Massless dispersion is linear *)
+(** Massless dispersion is the identity: one value, k = 3 *)
 Theorem massless_dispersion_linear :
   dispersion_massless 3 == 3.
 Proof. vm_compute. reflexivity. Qed.
@@ -80,7 +80,7 @@ Theorem massive_dispersion_bigger : forall k m : Q,
   0 < m -> k * k < dispersion_massive_sq k m.
 Proof. intros k m Hm. unfold dispersion_massive_sq. nra. Qed.
 
-(** ★ The causal limit BOUNDS the model's speeds: v ≤ c for all m, all ω > 0. *)
+(** ★ v ≤ c for all m, all ω > 0 (no lower bound: m = 3, ω = 1 gives -7/2). *)
 Theorem speed_bounded_by_c : forall m omega : Q,
   0 < omega -> vertex_wave_speed_approx m omega <= causal_limit.
 Proof.

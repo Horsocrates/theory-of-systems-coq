@@ -1,7 +1,7 @@
-(** * WassersteinRefinement.v — Successive refinement costs
+(** * WassersteinRefinement.v — Costs of the first two refinements
     Elements: refinement_cost, total_refinement
-    Roles:    Each refinement step has bounded cost
-    Rules:    Total cost grows linearly, distribution converges
+    Roles:    Table of costs: 1 and 2 as in WassersteinConvergence.v, then typed in
+    Rules:    Sums 0, 1, 3 for n = 0, 1, 2; growth and convergence are not proved
     Status:   Stdlib
     STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -18,18 +18,18 @@ Open Scope Q_scope.
 (*  REFINEMENT PROCESS                                                 *)
 (* ================================================================== *)
 
-(** {W1(K, 2K)}_K = cost of going from resolution K to 2K.
-    For uniform on K+1 points embedded in 2(K+1) lattice,
-    each refinement moves mass by bounded distance.
+(** Cost of going from N sites to 2N sites by the plan i -> 2i, 2i+1.
+    With the distance |i - j| on the unscaled lattice the plan costs N/2:
+    1, 2, 4, 8 for N = 2, 4, 8, 16 (computed by hand for N = 8, 16).
 
-    The ERROR (deviation from continuum) goes as 1/K ~ 1/2^n -> 0.
-    The COST (total transport distance) grows linearly. *)
+    So the costs double and their sum over n steps is 2^n - 1.
+    An error estimate against the continuum is not stated in this file. *)
 
 Definition refinement_cost_at (step : nat) : Q :=
   match step with
   | O => 1    (* 2to4: cost 1 *)
   | S O => 2  (* 4to8: cost 2 *)
-  | _ => inject_Z (Z.of_nat (S step))  (* general: grows *)
+  | _ => inject_Z (Z.of_nat (S step))  (* typed in: 3, 4, ..; the plan gives 4, 8, .. *)
   end.
 
 Lemma refinement_cost_0 : refinement_cost_at 0 == 1.

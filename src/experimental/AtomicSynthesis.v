@@ -1,7 +1,7 @@
 (** * AtomicSynthesis.v — Atomic Physics Summary as ToS System
-    Elements: H, He, Li atoms on lattice
+    Elements: values for H and He (lattice diagonal) and for Li (screening formulas)
     Roles:    Coulomb tower (H), two-particle (He), Slater screening (Li)
-    Rules:    all atoms have negative energy, positive ionization
+    Rules:    the three values are negative; differences for He and Li are positive
     Status:   Dir 1, File 4 of Atomic Physics — synthesis
     STATUS: 5 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -35,7 +35,7 @@ Proof. apply ground_negative. Qed.
 (*              THREE-ATOM SUMMARY                                           *)
 (* ========================================================================= *)
 
-(** All three atoms have bound (negative energy) ground states *)
+(** The three computed values are negative (read: bound) *)
 Theorem atoms_are_bound :
   scaled_energy 3 0 < 0 /\
   he_ground_estimate 3 1 < 0 /\
@@ -48,7 +48,7 @@ Proof.
     assert (H1 := li_inner_negative). assert (H2 := li_outer_negative). lra.
 Qed.
 
-(** All three atoms have positive ionization energy *)
+(** Positive ionization values for He and Li; H is not in the statement *)
 Theorem atoms_have_ionization :
   0 < he_ionization 3 1 /\
   0 < li_ionization.
@@ -58,7 +58,7 @@ Proof.
   - apply li_ionization_positive.
 Qed.
 
-(** The periodic table: Z=1,2,3 computed.
+(** Values for Z=1,2,3, each computed in its own way:
     H: diagonal Coulomb tower
     He: two-particle lattice with repulsion
     Li: Slater screening frozen-core *)
@@ -81,7 +81,7 @@ Proof.
   - apply li_ionization_positive.
 Qed.
 
-(** Multi-electron complexity: He repulsion is 1 at same site *)
+(** Repulsion of two electrons at the same site is 1 (K=3, site 1) *)
 Theorem repulsion_at_nucleus :
   electron_repulsion 3 1 1 == 1.
 Proof.

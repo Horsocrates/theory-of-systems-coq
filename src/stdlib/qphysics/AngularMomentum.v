@@ -1,6 +1,6 @@
 (** * AngularMomentum.v -- Angular momentum and selection rules
     Elements: angular_factor, degeneracy, selection rules, Gaunt coefficients
-    Roles:    Angular integrals contribute Q factors; |Y_lm|^2 eliminates sqrt
+    Roles:    Angular integrals (intended): their squares are rational up to 1/(4*pi); not computed here
     Rules:    Selection rules from triangle inequality; degeneracy = 2l+1
     Status:   complete
     STATUS: 11 Qed, 0 Admitted, 0 axioms
@@ -51,7 +51,7 @@ Proof. vm_compute. reflexivity. Qed.
 Definition nat_abs_diff (a b : nat) : nat :=
   if Nat.leb a b then (b - a)%nat else (a - b)%nat.
 
-(** Angular selection rule: |l1 - l2| <= l <= l1 + l2 *)
+(** Triangle condition |l1 - l2| <= l <= l1 + l2 (the parity condition is not included) *)
 Definition angular_selection_rule (l1 l2 l : nat) : bool :=
   Nat.leb (nat_abs_diff l1 l2) l && Nat.leb l (l1 + l2).
 
@@ -71,16 +71,16 @@ Lemma selection_p_to_d :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part IV: Gaunt coefficients squared are rational                   *)
+(*  Part IV: the squared Gaunt coefficient, a typed-in number         *)
 (* ================================================================== *)
 
 (** Gaunt integral = integral of three spherical harmonics.
-    |Gaunt|^2 is always rational (product of factorials over factorials).
-    This is a structural fact about 3j-symbols. *)
+    |Gaunt|^2 is a rational number times 1/(4*pi) (3j-symbols squared are rational).
+    Textbook statement; not proved in this file. *)
 
-(** Gaunt^2 rationality: stated for the simplest case *)
+(** 4*pi*|Gaunt|^2 for l1 = l2 = l3 = 0, typed in as 1 *)
 Definition gaunt_sq_000 : Q := 1.
-(* <Y_00 | Y_00 | Y_00> = 1/(4*pi) * (4*pi) = 1, squared = 1 *)
+(* integral of Y_00^3 = (4*pi)^(-3/2) * (4*pi) = 1/sqrt(4*pi); squared, times 4*pi, = 1 *)
 
 Lemma gaunt_sq_000_rational :
   exists (p : Z) (q : positive), gaunt_sq_000 == (p # q).

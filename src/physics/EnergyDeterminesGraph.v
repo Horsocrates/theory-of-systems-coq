@@ -5,15 +5,15 @@
     STATUS:   15 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
-    ★★★★ ENERGY DETERMINES GRAPH TOPOLOGY
-    FROM: Mass at position → enhanced local degree
-    DERIVE: Propagation through enhanced region takes longer
-    → Time dilation near mass = gravity
+    MODEL: a mass raises the degree of nearby sites (definition)
+    GIVEN: enhanced_degree = 2 + strength/distance within the radius, else 2
+    COMPUTED: the travel time through the enhanced region is longer (one example)
+    Reading: a delay near a mass, compared with gravitational time dilation
     → Flat graph: uniform propagation
-    → Curved graph: non-uniform propagation near mass
+    → Graph with a mass: non-uniform propagation near it
 
-    NOT DERIVED: exact Schwarzschild metric, continuous limit.
-    DERIVED: mass-dependent propagation delay = discrete gravitational redshift.
+    NOT IN THE FILE: how energy changes the graph, Schwarzschild metric, continuous limit.
+    The formula for the degree is typed-in; its derivation is a horizon.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List Bool PeanoNat.
@@ -88,7 +88,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma mass_degree_far : enhanced_degree 5 4 3 10 = 2%nat.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Mass slows propagation: curved path through mass region > flat *)
+(** One example: the path through the mass region takes longer than the flat one *)
 Lemma mass_slows_propagation :
   let curved := propagation_time (enhanced_degree 5 4 3) 2 6 in
   let flat   := propagation_time (fun _ => 2%nat) 2 6 in
@@ -127,7 +127,7 @@ Proof.
     rewrite Nat.Div0.div_0_l. reflexivity.
 Qed.
 
-(** Dilation ratio: curved/flat > 1 near mass *)
+(** The same comparison as mass_slows_propagation: curved > flat *)
 Lemma dilation_ratio_gt_1 :
   propagation_time (enhanced_degree 5 4 3) 2 6 >
   propagation_time (fun _ => 2%nat) 2 6.

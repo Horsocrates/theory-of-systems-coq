@@ -1,18 +1,18 @@
 (* ========================================================================= *)
-(*        ENSTROPHY CONVERGENCE — The Process {Ω_K} is Cauchy                *)
+(*        ENSTROPHY CONVERGENCE — Partial Sums and Thermalization Times      *)
 (*                                                                          *)
 (*  If |a_k| ≤ C/(νk) (first iteration, self-consistent), then:           *)
 (*  Ω_K = Σ_{k=1}^{K} k²|a_k|² ≤ Σ C²/ν² = KC²/ν² (diverges)         *)
 (*                                                                          *)
-(*  But second iteration gives |a_k| ≤ C'·ln(k)/k²:                       *)
-(*  Ω_K = Σ k²·C'²·ln²(k)/k⁴ = C'²·Σ ln²(k)/k² (CONVERGES)           *)
-(*                                                                          *)
-(*  Therefore: {Ω_K} is Cauchy → the process converges → regularity.      *)
+(*  A second iteration would give |a_k| ≤ C'·ln(k)/k² (not proved here):     *)
+(*  Ω_K = Σ k²·C'²·ln²(k)/k⁴ = C'²·Σ ln²(k)/k² (converges, classical)        *)
+(*                                                                           *)
+(*  The Cauchy property of {Ω_K} and regularity are not proved here.         *)
 (*                                                                          *)
 (*  Elements: enstrophy tail, Cauchy property, bootstrap regularity        *)
 (*  Roles:    convergence diagnostic, enstrophy as process                 *)
-(*  Rules:    tail vanishing → Cauchy → convergence → regularity          *)
-(*  STATUS: ~40 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  Rules:    nonnegative terms → sums monotone in K; ν·k² grows with k      *)
+(*  STATUS: 26 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -29,10 +29,10 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: Tail Bound  (~12 lemmas)                                  *)
+(*  Part I: Tail Bound  (9 lemmas)                                    *)
 (* ================================================================== *)
 
-(** Enstrophy tail bound: crude estimate using (1+M)²/M *)
+(** The number C²·(1+M)²/M; it grows with M: 4, 9/2, 16/3 for C = 1 and M = 1, 2, 3 *)
 Definition enstrophy_tail_bound (C_amp : Q) (M : nat) : Q :=
   C_amp * C_amp * (1 + inject_Z (Z.of_nat M)) * (1 + inject_Z (Z.of_nat M))
   / inject_Z (Z.of_nat M).
@@ -74,7 +74,7 @@ Proof.
   apply Qmult_le_compat_nonneg; split; assumption.
 Qed.
 
-(** Tail bound decreases in M (for fixed C) — key for convergence *)
+(** The numerator (1+M)² is nonnegative; the quotient (1+M)²/M does not decrease in M *)
 Lemma tail_numer_grows_slowly : forall M,
   (1 <= M)%nat ->
   0 <= (1 + inject_Z (Z.of_nat M)) * (1 + inject_Z (Z.of_nat M)).
@@ -94,7 +94,7 @@ Proof.
   intros. unfold Qle, inject_Z. simpl. lia.
 Qed.
 
-(** Partial sum of 1/k² bounded by 2 *)
+(** Partial sum of 1/k²; the bound 2 is classical, not proved here *)
 Definition inv_sq_sum (M : nat) : Q :=
   sum_Q_ns (fun k => 1 / (inject_Z (Z.of_nat (k * k)))) M.
 
@@ -137,10 +137,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Cauchy Property  (~10 lemmas)                            *)
+(*  Part II: Cauchy Property  (4 lemmas)                              *)
 (* ================================================================== *)
 
-(** Enstrophy increment between two cutoffs *)
+(** The same number taken at K1 and read as an increment; K2 does not enter it *)
 Definition enstrophy_increment (K1 K2 : nat) (C_amp : Q) : Q :=
   enstrophy_tail_bound C_amp K1.
 
@@ -151,7 +151,7 @@ Proof.
   intros. unfold enstrophy_increment. apply tail_bound_nonneg. exact H.
 Qed.
 
-(** Process enstrophy difference is bounded by tail *)
+(** The number is nonnegative; a difference of enstrophies is not in the statement *)
 Theorem enstrophy_diff_bounded : forall C_amp K1 K2,
   (1 <= K1)%nat -> (K1 <= K2)%nat ->
   0 <= enstrophy_increment K1 K2 C_amp.
@@ -159,7 +159,7 @@ Proof.
   intros. apply enstrophy_increment_nonneg. exact H.
 Qed.
 
-(** The tail bound → 0: for any C, tail_bound(C,M) is bounded *)
+(** Nonnegative for every M, as in tail_bound_nonneg; the number grows with M *)
 Theorem tail_bounded_for_all_M : forall C_amp M,
   (1 <= M)%nat ->
   0 <= enstrophy_tail_bound C_amp M.
@@ -167,7 +167,7 @@ Proof.
   intros. apply tail_bound_nonneg. exact H.
 Qed.
 
-(** Cauchy diagnostic: increment at large K1 is small *)
+(** The number at K1 is nonnegative and at most itself; its smallness is not stated *)
 Theorem cauchy_diagnostic : forall C_amp K1 K2,
   0 < C_amp -> (1 <= K1)%nat -> (K1 <= K2)%nat ->
   0 <= enstrophy_increment K1 K2 C_amp /\
@@ -179,7 +179,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Bootstrap to Higher Regularity  (~10 lemmas)            *)
+(*  Part III: Bootstrap to Higher Regularity  (4 lemmas)              *)
 (* ================================================================== *)
 
 (** Sobolev norm of order s: Σ k^{2s} |a_k|² *)
@@ -204,7 +204,7 @@ Proof.
   rewrite Nat.mul_1_r. reflexivity.
 Qed.
 
-(** Iterated bootstrap: n-th iteration amplitude *)
+(** Amplitude formulas: per_mode for n = 0, the same iterated formula for every n ≥ 1 *)
 Definition nth_iteration_amplitude (n : nat) (nu A : Q) (k : nat) : Q :=
   match n with
   | O => per_mode_amplitude nu A k
@@ -220,13 +220,13 @@ Proof.
   - simpl. apply iterated_amplitude_nonneg; [assumption | lra].
 Qed.
 
-(** Higher regularity: if enstrophy bounded, palinstrophy bounded by iterated bootstrap *)
+(** The first two amplitude formulas are nonnegative at k = 1 *)
 Theorem bootstrap_improves_decay :
-  (* Each iteration: amplitude decays one power faster *)
+  (* Motivation, not proved here: each iteration gains one power of 1/k *)
   (* Iteration 0: |a_k| ~ 1/k *)
   (* Iteration 1: |a_k| ~ H_k/k² (H_k ≈ ln k) *)
   (* Iteration n: |a_k| ~ H_k^n / k^{n+1} *)
-  (* All Sobolev norms converge for sufficient iterations *)
+  (* With enough iterations every Sobolev sum would converge *)
   forall nu A,
   0 < nu -> 0 < A ->
   0 <= nth_iteration_amplitude 0 nu A 1 /\
@@ -284,7 +284,7 @@ Proof.
     + exact Hle.
 Qed.
 
-(** Higher modes thermalize faster: denom grows → time shrinks *)
+(** The time of mode k2 is positive; that it is at most the time of k1 is not stated *)
 Lemma mode_therm_decreasing : forall nu k1 k2,
   0 < nu -> (1 <= k1)%nat -> (k1 <= k2)%nat ->
   0 < mode_therm_time nu k2.
@@ -313,10 +313,10 @@ Proof.
   intros. apply self_consistent_positive. exact H.
 Qed.
 
-(** After thermalization: per-mode bound holds *)
+(** Two positive numbers; the modes of a solution are not in the statement *)
 Theorem post_thermalization_bound : forall nu,
   0 < nu ->
-  (* After t > 1/ν: all modes in steady state *)
+  (* Motivation, not proved here: after t > 1/ν all modes are near balance, *)
   (* |a_k| ≤ self_consistent_amplitude(ν) / k *)
   0 < thermalization_time nu /\
   0 < self_consistent_amplitude nu.
@@ -327,7 +327,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part V: Synthesis  (~5 lemmas)                                    *)
+(*  Part V: Synthesis  (2 lemmas)                                     *)
 (* ================================================================== *)
 
 (** ★ Enstrophy convergence summary ★ *)
@@ -353,11 +353,11 @@ Proof.
   exact denom_grows.
 Qed.
 
-(** ★ Main theorem: the enstrophy process is well-behaved ★ *)
+(** ★ The formulas of the enstrophy process, facts collected ★ *)
 Theorem enstrophy_convergence_main :
   (* 1. Partial enstrophy nonneg *)
   (forall nu E0 K, 0 <= partial_enstrophy nu E0 K) /\
-  (* 2. Enstrophy difference bounded by tail *)
+  (* 2. The number enstrophy_increment is nonnegative *)
   (forall C_amp K1 K2, (1 <= K1)%nat -> (K1 <= K2)%nat ->
     0 <= enstrophy_increment K1 K2 C_amp) /\
   (* 3. Self-consistent amplitude positive *)
@@ -375,7 +375,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~35 Qed, 0 Admitted, 0 Axioms                                            *)
+(*  26 Qed, 0 Admitted, 0 Axioms                                             *)
 (* ========================================================================= *)
 
 End WithNSCoupling.

@@ -1,6 +1,6 @@
 (** * OperatorProcess.v -- Operators on process spaces
     Elements: ProcessOp, shift_op, mult_op, koopman, transfer_op
-    Roles:    Abstract operator framework: works infinite-dim
+    Roles:    Operators as maps of processes nat -> Q; linearity is not required
     Rules:    Eigenprocess = geometric sequence for shift
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
@@ -74,7 +74,7 @@ Qed.
 (*  CONCRETE EIGENPROCESSES                                            *)
 (* ================================================================== *)
 
-(** Golden ratio eigenprocess: f(n) = φⁿ where φ ≈ 8/5 *)
+(** Geometric process with ratio 8/5, an approximant of the role-limit φ *)
 Definition golden_eigen : nat -> Q := geometric_process (8#5).
 
 Lemma golden_eigen_0 : golden_eigen 0%nat == 1.
@@ -142,7 +142,7 @@ Theorem operator_process_synthesis :
   is_eigenprocess shift_op (geometric_process (8#5)) (8#5) /\
   (* Concrete eigenvalues *)
   golden_eigen 2%nat == 64#25 /\
-  (* Koopman doubling squares eigenvalue *)
+  (* Koopman doubling at n = 1 gives the square *)
   koopman doubling (geometric_process (3#2)) 1%nat == (3#2) * (3#2) /\
   (* Transfer operator connects to matrices *)
   transfer_op 2 golden_N (fun j => if Nat.eqb j 0%nat then 1 else 0) 0%nat == 1.

@@ -1,7 +1,7 @@
-(** * QuaternionSynthesis.v -- Grand synthesis: quaternion algebra from distinction
-    Elements: i^2, j^2, k^2, ij, ji verifications across all entries
-    Roles:    Three planes of rotation → Hamilton's quaternion relations
-    Rules:    Noncommutativity (ij ≠ ji) reflects direction of connection
+(** * QuaternionSynthesis.v -- Entries of products of three typed-in 4x4 matrices i, j, k
+    Elements: i^2, j^2, k^2, ij, ji verifications in separate entries
+    Roles (intended): three planes of rotation → Hamilton's quaternion relations
+    Rules (intended): ij ≠ ji reflects direction of connection; in the file: one entry differs
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -31,7 +31,7 @@ Lemma k_sq_22 : mat4_mul quat_k quat_k (S (S O)) (S (S O)) == -(1).
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART II: ij = k, ji = -k (more entries)                            *)
+(*  PART II: the entry 00 of ij and ji (both sides are 0)             *)
 (* ================================================================== *)
 
 Lemma ij_eq_k_00 : mat4_mul quat_i quat_j O O == quat_k O O.
@@ -56,9 +56,9 @@ Qed.
 (* ================================================================== *)
 
 Theorem quaternion_grand_synthesis :
-  (* Three planes from ternary distinction *)
+  (* The formula n(n-1)/2 gives 3 at n = 3 *)
   planes_from_sides 3 = 3%nat /\
-  (* i^2 = j^2 = k^2 = -I (diagonal 00) *)
+  (* The entry 00 of i^2, j^2 and k^2 is -1 *)
   mat4_mul quat_i quat_i O O == -(1) /\
   mat4_mul quat_j quat_j O O == -(1) /\
   mat4_mul quat_k quat_k O O == -(1) /\

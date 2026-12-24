@@ -1,7 +1,7 @@
 (** * H2PlusCurve.v -- H₂⁺ binding energy curve (tabulated)
     Elements: E_H2plus (energy at R_tenth), dissociation_energy
-    Roles:    Tabulated LCAO energy curve → minimum identification
-    Rules:    Minimum near R=2.5 a₀, dissociation relative to H atom
+    Roles:    Seven typed-in values, meant as an LCAO energy curve
+    Rules:    Lowest table value at R=2.5 a₀; compared with -1/2 for the H atom
     Status:   Stdlib/molecule
     STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -73,7 +73,7 @@ Lemma long_range_rise :
   E_H2plus 40 > E_H2plus 35.
 Proof. unfold E_H2plus. simpl. repeat split; lra. Qed.
 
-(** The curve is below zero everywhere (all points are bound) *)
+(** All seven values are below zero; below -1/2 (bound) are those at R >= 2.0 *)
 Lemma all_negative :
   E_H2plus 10 < 0 /\ E_H2plus 15 < 0 /\
   E_H2plus 20 < 0 /\ E_H2plus 25 < 0 /\

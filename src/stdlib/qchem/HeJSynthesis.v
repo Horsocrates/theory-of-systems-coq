@@ -1,8 +1,8 @@
 (** * HeJSynthesis.v — Synthesis of J-integral results for Helium
 
     Elements: J_same, J_cross, h_one_electron computations
-    Roles:    same-exponent -> diagonal, cross-exponent -> off-diagonal
-    Rules:    variational energy = 2h + J (constitution)
+    Roles:    J_same -> two electrons with one exponent, J_cross -> two different exponents
+    Rules:    energy of one trial function = 2h + J (h, J are given by typed-in formulas)
     Status:   synthesis | verified
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -24,7 +24,7 @@ Proof.
   repeat split; vm_compute; reflexivity.
 Qed.
 
-(** Cross terms are smaller than same-exponent terms *)
+(** Cross terms are smaller than the J_same of the larger exponent *)
 Theorem cross_smaller_than_same :
   J_cross 1 2 < J_same 2 /\
   J_cross 1 (5 # 2) < J_same (5 # 2).
@@ -32,7 +32,7 @@ Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** Same-exponent J at optimized He exponent *)
+(** J_same at the exponent 27/16 (that it is optimal is not proved here) *)
 Theorem he_optimal_J : J_same (27 # 16) == 135 # 128.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -41,7 +41,7 @@ Theorem he_variational_energy :
   2 * h_one_electron (27 # 16) 2 + J_same (27 # 16) == -(729 # 256).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Energy decomposition: kinetic + nuclear + repulsion *)
+(** Energy decomposition: 2h (kinetic + nuclear together) + repulsion *)
 Theorem he_energy_decomposition :
   let h := h_one_electron (27 # 16) 2 in
   let j := J_same (27 # 16) in

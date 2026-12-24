@@ -1,26 +1,26 @@
-(** * ExactMassGap.v — Exact Mass Gap via Character Expansion
-    Elements: gap computation, Bessel ratio bounds, β-universality
-    Roles:    proves Δ(β) = t_0 − t_1 > 0 for all β > 0
-    Rules:    I_n dominance chain, ratio < 1, gap monotonicity
+(** * ExactMassGap.v — The difference t_0 − t_1 at order M=0, β in [0,2]
+    Elements: gap computation, comparisons of the leading Bessel terms
+    Roles:    Δ(β) = t_0 − t_1 ≥ 0 for β in [0,2], > 0 at β = 1 and β = 2, all at M=0
+    Rules:    I_4 ≤ I_2 ≤ I_0 and 2·I_2 ≤ I_0 at M=0; larger β and full series: a horizon
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 28 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        EXACT MASS GAP — Character Expansion Proof                         *)
-(*                                                                            *)
-(*  Mass gap Δ = t_0 − t_1 = (I_0 − I_2) − (I_2 − I_4)                   *)
-(*            = I_0 − 2·I_2 + I_4                                           *)
-(*                                                                            *)
-(*  Strategy: show each Bessel difference I_n − I_{n+2} > 0                 *)
-(*  and that I_0 − I_2 > I_2 − I_4 (gap is positive)                       *)
+(*        THE DIFFERENCE t_0 − t_1 at Leading Order of the Bessel Series     *)
+(*                                                                           *)
+(*  Read as a mass gap: Δ = t_0 − t_1 = (I_0 − I_2) − (I_2 − I_4)            *)
+(*            = I_0 − 2·I_2 + I_4                                            *)
+(*                                                                           *)
+(*  Strategy: at M=0 and β in [0,2] show I_4 ≤ I_2 ≤ I_0 and 2·I_2 ≤ I_0     *)
+(*  and hence I_2 − I_4 ≤ I_0 − I_2 (the difference is nonnegative)          *)
 (*                                                                            *)
 (*  At order M=0:                                                             *)
 (*    I_0 = 1, I_2 = β²/8, I_4 = β⁴/384                                   *)
 (*    Δ = 1 − β²/4 + β⁴/384                                                *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 28 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -37,7 +37,7 @@ From ToS Require Import gauge.SU2Characters.
 From ToS Require Import gauge.CharacterTransfer.
 
 (* ================================================================== *)
-(*  Part I: Bessel Ratio Bounds  (~10 lemmas)                          *)
+(*  Part I: Bessel Ratio Bounds  (5 lemmas)                           *)
 (* ================================================================== *)
 
 (** The key insight: I_{n+2}(β) / I_n(β) < 1 for small β.
@@ -116,14 +116,14 @@ Proof.
   - apply I0_dominates_I2; assumption.
 Qed.
 
-(** Strict dominance chain: I_0 > I_2 for β > 0 *)
-(** At M=0: I_0 = 1, I_2 = β²/8, so I_0 - I_2 = 1 - β²/8 > 0 for β < 2√2 *)
+(** Order I_0 ≥ I_2 is proved for β in [0,2] (I2_over_I0_bound); a strict lemma is not given *)
+(** At M=0: I_0 = 1, I_2 = β²/8, so by hand I_0 - I_2 = 1 - β²/8 > 0 for β < 2√2 *)
 
 (* ================================================================== *)
-(*  Part II: Gap Positivity  (~12 lemmas)                              *)
+(*  Part II: Gap Positivity  (9 lemmas)                               *)
 (* ================================================================== *)
 
-(** The mass gap at M=0:
+(** The difference at M=0, read as a mass gap between the integer spins 0 and 1:
     Δ = t_0 - t_1 = (I_0 - I_2) - (I_2 - I_4) = I_0 - 2·I_2 + I_4 *)
 
 (** t_0 at M=0 *)
@@ -243,7 +243,7 @@ Proof.
   set (a := t0_M0 beta) in *. set (b := t1_M0 beta) in *. lra.
 Qed.
 
-(** Gap is rational *)
+(** The value is a fraction num # den (true of every element of Q) *)
 Lemma gap_M0_rational : forall beta,
   exists (num : Z) (den : BinNums.positive), gap_M0 beta = num # den.
 Proof.
@@ -323,13 +323,13 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Universal Gap Bound  (~8 lemmas)                         *)
+(*  Part IV: Components and Sums  (6 lemmas)                          *)
 (* ================================================================== *)
 
-(** The gap bound: for all β in [0,2], gap ≥ some positive constant *)
+(** Proved: 0 ≤ gap for β in [0,2] (gap_M0_nonneg) *)
 
-(** Lower bound: gap ≥ 1/24 for β ∈ [0,2] *)
-(** This follows because gap is a polynomial with minimum at β=2 *)
+(** The bound gap ≥ 1/24 for β ∈ [0,2] is not proved here: *)
+(** by hand, 1 - β²/4 + β⁴/384 decreases on [0,2] and equals 1/24 at β=2 *)
 
 (** Gap as fraction of t_0 *)
 Definition relative_gap (beta : Q) : Q :=
@@ -342,7 +342,7 @@ Proof.
   intros beta. unfold gap_M0. ring.
 Qed.
 
-(** t_0 > t_1 implies gap > 0 *)
+(** The same statement as eigenvalue_ordering_0_1, repeated: t_1 ≤ t_0 *)
 Lemma gap_positive_from_ordering : forall beta,
   0 <= beta -> beta <= 2 ->
   t1_M0 beta <= t0_M0 beta.
@@ -369,9 +369,9 @@ Proof.
   intros beta. destruct (eigenvalue_sum beta) as [num den]. exists num, den. reflexivity.
 Qed.
 
-(** Connection to character expansion *)
-(** The partition function Z = Σ_j (2j+1) · t_j *)
-(** At M=0: Z ≈ t_0 + 3·t_1 + ... *)
+(** Two terms of the sum Σ_j (2j+1)·t_j over integer spins j, read as a partition function *)
+(** The full sum over integer j is cosh β, a role-limit (classical, not proved here) *)
+(** At M=0 the two terms are t_0 + 3·t_1 *)
 Definition partition_approx (beta : Q) : Q :=
   t0_M0 beta + 3 * t1_M0 beta.
 

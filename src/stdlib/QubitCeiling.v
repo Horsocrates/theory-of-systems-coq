@@ -1,12 +1,12 @@
-(** * QubitCeiling.v — Palmer's qubit ceiling as a granular prediction ToS does NOT make.
-      A granular substrate (finite resolution of the invariant set, Palmer) implies a maximum
-      number of qubits whose Walsh/Hadamard state is EXACTLY representable; ToS (an unbounded
-      process, not a bounded substrate) has no such ceiling.  The n-qubit Walsh normalization is
-      1/√(2ⁿ): for n even = 2m it is the rational 1/2ᵐ (an Element, denominator 2ᵐ), and the
-      denominator 2ᵐ GROWS unboundedly, so a granular theory with resolution ≤ Q represents it
-      exactly only while 2ᵐ ≤ Q — a ceiling n_max = 2⌊log₂Q⌋ that ToS (unbounded) does not impose.
-      For n odd, √(2ⁿ) is a role-limit (2ⁿ not a perfect square, via GeneralSqrt).  Same no-go as
-      GranularFloor: bounded resolution ⟹ ceiling; unbounded process ⟹ none.
+(** * QubitCeiling.v — Powers of two: squares for even exponents, no upper bound.
+      Question behind the file: a substrate of bounded resolution (Palmer's proposal, as it is
+      read here) would represent the Walsh/Hadamard state of n qubits exactly only up to some n.
+      The n-qubit Walsh normalization is 1/√(2ⁿ): for n = 2m it is the rational 1/2ᵐ, for n odd
+      √(2ⁿ) is a role-limit.  Proved in the file: 2^(2m) is a perfect square, 2^(2m+1) is not
+      (via GeneralSqrt), and for every integer Q some 2ᵐ exceeds it.  Not stated: the Walsh state,
+      a physical substrate, the number n_max = 2⌊log₂Q⌋.  That a bounded resolution gives a
+      ceiling and an unbounded process gives none is a reading of these facts; which of the two
+      describes nature is a horizon.
 
     Elements: the denominators 2ᵐ; the even-n perfect-square normalizations 2^(2m)=(2ᵐ)²;
               concrete powers 2,4,8,16 (L1 + P4)
@@ -15,17 +15,17 @@
     Rules:    n even = 2m ⟹ √(2ⁿ)=2ᵐ rational (perfect-square normalization); n odd ⟹ role-limit;
               the denominator 2ᵐ is unbounded, so a granular resolution Q is exceeded at some m
 
-    THE DEEP POINT — Palmer's ceiling is a granular theory's; ToS does not make it.  For n even
-    the Walsh normalization is exactly rational because 2^(2m) = (2ᵐ)² is a perfect square
-    (`even_walsh_perfect_square`); for n odd it is a role-limit because 2^(2m+1) = 2·(2ᵐ)² is NOT
-    a perfect square (`odd_walsh_role_limit`, reducing to GranularFloor/GeneralSqrt: k²=2·j² ⟹ √2
-    rational).  The even-n amplitude has denominator 2ᵐ, which is UNBOUNDED (`qubit_ceiling`: for
-    any granular resolution Q there is an m with 2ᵐ > Q) — so a granular theory has a qubit ceiling
-    (beyond it the state is not exactly representable), while ToS (the denominator is an unbounded
-    process, P4) has none.  The even/odd split is GeneralSqrt (2ⁿ a perfect square ⟺ n even).  So
-    "is there a qubit ceiling?" reduces to "is the substrate granular (bounded) or a process
-    (unbounded)?" — Palmer says granular (ceiling), ToS says process (no ceiling).  Element = an
-    exactly-representable state; role-limit = the unbounded process it never bounds.
+    HOW THE THREE FACTS ARE READ.  For n even the Walsh normalization is rational because
+    2^(2m) = (2ᵐ)² is a perfect square (`even_walsh_perfect_square`); for n odd it is a role-limit
+    because 2^(2m+1) = 2·(2ᵐ)² is NOT a perfect square (`odd_walsh_role_limit`, reducing to
+    GranularFloor/GeneralSqrt: k²=2·j² ⟹ √2 rational).  The denominator 2ᵐ is UNBOUNDED
+    (`qubit_ceiling`: for any integer Q there is an m with 2ᵐ > Q): if only denominators up to Q
+    were allowed, the even-n amplitude would stop being exactly representable at some m, while a
+    process (P4) sets no such bound.  The even/odd split is GeneralSqrt (2ⁿ a perfect square ⟺
+    n even).  So the question of a qubit ceiling depends on whether the substrate is granular
+    (bounded) or a process (unbounded).  The file proves the arithmetic side; the physical side
+    is a horizon.  Element = a rational normalization; role-limit = √(2ⁿ) for odd n and the
+    unbounded process of denominators.
 
     ============ E/R/R разбор ============
       Rules (L5): n чётно=2m ⟹ √(2ⁿ)=2ᵐ рационально (2^(2m)=(2ᵐ)² полный квадрат); n нечётно ⟹
@@ -33,9 +33,9 @@
       Roles (L4): Element = точно-представимое состояние Уолша (n чётно, 2ᵐ≤Q); role-limit = нечётно-n
                   √2-амплитуды и процесс n→∞. Гранулярный субстрат ⟹ потолок; ToS-процесс ⟹ нет.
       Elements  : знаменатели 2ᵐ; чётно-n полно-квадратные нормировки; степени 2,4,8,16 (L1+P4).
-    ДИАГНОСТИКА (P4): потолок кубитов Палмера = предсказание ГРАНУЛЯРНОЙ теории; ToS его НЕ делает (2ᵐ —
-    неограниченный процесс, не ограниченный субстрат). Тот же no-go, что GranularFloor. Чётно/нечётный разлом =
-    GeneralSqrt. ToS с Гизином (неограниченный процесс), против Палмера (гранулярный потолок).
+    ДИАГНОСТИКА (P4): ограниченное разрешение дало бы потолок кубитов; неограниченный процесс 2ᵐ потолка
+    не задаёт. Доказана арифметика степеней двойки; выбор между двумя чтениями — горизонт. Чётно/нечётный
+    разлом = GeneralSqrt. Сопоставление с Палмером и Гизином — чтение, а не теорема файла.
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -106,10 +106,10 @@ Qed.
 (*  THE QUBIT CEILING: 2ᵐ exceeds any granular resolution Q               *)
 (* ===================================================================== *)
 
-(** ★ The even-qubit Walsh denominator 2ᵐ is UNBOUNDED: for any granular resolution Q there is an
-    m with 2ᵐ > Q.  So a granular theory (resolution ≤ Q) cannot exactly represent the (2m)-qubit
-    Walsh state beyond that m — a qubit CEILING; ToS (the denominator is an unbounded process)
-    imposes none. *)
+(** ★ The powers 2ᵐ are UNBOUNDED: for any integer Q there is an m with 2ᵐ > Q.
+    Read for the (2m)-qubit Walsh amplitude 1/2ᵐ: if only denominators up to Q were allowed,
+    it would not be exactly representable beyond that m.  The state itself and the substrate
+    are not defined in this file. *)
 Theorem qubit_ceiling : forall Q : Z, exists m : nat, Q < pow2 m.
 Proof.
   intros Q. exists (Z.to_nat (Z.max 0 Q)).
@@ -117,8 +117,8 @@ Proof.
   rewrite Z2Nat.id in Hlo by lia. lia.
 Qed.
 
-(** Concrete denominators: 2¹=2, 2²=4, 2³=8, 2⁴=16 — a granular theory with resolution Q=10
-    caps the exactly-representable Walsh denominator at 2³=8 (n=6 qubits); ToS does not. *)
+(** Concrete denominators: 2¹=2, 2²=4, 2³=8, 2⁴=16; with denominators up to 10 the last one
+    allowed would be 2³=8, that is n=6 qubits. *)
 Lemma pow2_concrete : pow2 1 = 2 /\ pow2 2 = 4 /\ pow2 3 = 8 /\ pow2 4 = 16.
 Proof. repeat split; reflexivity. Qed.
 
@@ -126,14 +126,14 @@ Proof. repeat split; reflexivity. Qed.
 (*  Synthesis                                                            *)
 (* ===================================================================== *)
 
-(** Palmer's qubit ceiling, split by the finitization boundary:
-      (a) EVEN n — the Walsh normalization is an Element (perfect square 2^(2m)=(2ᵐ)²,
-          `even_walsh_perfect_square`);
-      (b) ODD n — it is a role-limit (2^(2m+1) not a perfect square, `odd_walsh_role_limit`,
-          reducing to GeneralSqrt);
-      (c) CEILING — the denominator 2ᵐ is unbounded (`qubit_ceiling`): a granular theory has a
-          qubit ceiling (resolution Q exceeded at some m), ToS does not.  So the ceiling is a
-          granular prediction; ToS (unbounded process) does not make it. *)
+(** The three facts together:
+      (a) EVEN n — 2^(2m) = (2ᵐ)² is a perfect square, so the Walsh normalization 1/2ᵐ is
+          rational (`even_walsh_perfect_square`);
+      (b) ODD n — 2^(2m+1) is not a perfect square (`odd_walsh_role_limit`, reducing to
+          GeneralSqrt), so √(2ⁿ) is a role-limit;
+      (c) the powers 2ᵐ are unbounded (`qubit_ceiling`).
+    A ceiling for qubits would follow from a bound on denominators; such a bound is a premise
+    about nature that the file neither states nor refutes. *)
 Theorem qubit_ceiling_synthesis :
   (forall m : nat, exists r : Z, pow2 (m + m) = r * r)
   /\ (forall (m : nat) (k : Z), k * k <> pow2 (S (m + m)))

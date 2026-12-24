@@ -1,15 +1,15 @@
-(** * DampingAndDissipation.v — Damping = vibration energy → waves
+(** * DampingAndDissipation.v — Damped recurrence and shares of coupling
     Elements: damped_next, energy_radiated, damping_from_coupling
     Roles:    coupling to environment → energy leaks → amplitude decays
-    Rules:    damping = wave emission. Silence = fully distributed tension.
+    Rules:    damping = wave emission (reading); in the file: γ is given
     STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    DAMPING = VIBRATION BECOMING WAVE:
-    Undamped: L1-L5 tension stays LOCAL (eternal vibration).
-    Damped: energy flows OUT to coupled neighbors → wave.
-    The "louder" the sound, the faster the vibration dies.
-    Silence = L1-L5 tension distributed across all DOF.
+    INTENDED READING: damping is vibration becoming a wave.
+    Undamped: L1-L5 tension stays LOCAL (the oscillation does not fade).
+    Damped: energy flows OUT to coupled neighbors; silence = tension over all DOF.
+    In the file: a recurrence with a given γ, and the share k_env/(k_internal + k_env).
+    No lemma links the share to γ; no wave occurs.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith.
@@ -32,7 +32,7 @@ Definition damping_from_coupling (k_internal k_env : Q) : Q :=
   k_env / (k_internal + k_env).
 
 (* ================================================================ *)
-(*  UNDAMPED = ETERNAL                                               *)
+(*  ZERO DAMPING = STANDARD OSCILLATOR                              *)
 (* ================================================================ *)
 
 (** gamma=0 reduces to standard oscillator *)
@@ -46,10 +46,10 @@ Lemma undamped_k2_period :
 Proof. unfold damped_next. split; ring. Qed.
 
 (* ================================================================ *)
-(*  DAMPED = AMPLITUDE DECREASES                                     *)
+(*  DAMPED VALUES                                                   *)
 (* ================================================================ *)
 
-(** Small damping: amplitude after first step < initial *)
+(** γ = 1/10, k = 2: the next value is -1/10 (with γ = 0 it is 0) *)
 Lemma damped_decreasing :
   let g := 1 # 10 in
   let d1 := damped_next 2 g 0 1 in
@@ -85,7 +85,7 @@ Lemma damping_strong_coupling :
   damping_from_coupling 1 9 == 9 # 10.
 Proof. unfold damping_from_coupling. vm_compute. reflexivity. Qed.
 
-(** Stronger coupling → more damping (faster sound emission) *)
+(** The share grows from 1/2 to 9/10 when k_env grows from 1 to 9 *)
 Lemma stronger_coupling_more_damping :
   damping_from_coupling 1 1 < damping_from_coupling 1 9.
 Proof. unfold damping_from_coupling. vm_compute. reflexivity. Qed.
@@ -110,9 +110,9 @@ Proof. unfold energy_radiated. ring. Qed.
 Theorem damping_synthesis :
   (* Undamped = standard oscillator *)
   (forall k d0 d1, damped_next k 0 d0 d1 == next_state k d0 d1) /\
-  (* Damped amplitude decreases *)
+  (* One damped value has modulus below 1 *)
   Qabs (damped_next 2 (1#10) 0 1) < 1 /\
-  (* Stronger coupling → more damping *)
+  (* The share of k_env grows from 1/2 to 9/10 *)
   damping_from_coupling 1 1 < damping_from_coupling 1 9 /\
   (* No damping → no radiation *)
   energy_radiated 10 10 == 0.

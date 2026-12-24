@@ -1,6 +1,6 @@
-(** * GreenPathIntegral.v -- Path integral interpretation of Green's functions
+(** * GreenPathIntegral.v -- Sums over paths of two and three steps on two vertices
     Elements: Path, path_weight, hadamard_like
-    Roles:    G_{ij}(K) = sum over all K-step paths from i to j
+    Roles:    G_{ij}(K) = sum of weights of the listed paths, checked at K = 2, 3
     Rules:    Interference = path weight cancellation (destructive/constructive)
     Status:   Stdlib
     STATUS: 20 Qed, 0 Admitted, 0 new axioms
@@ -108,7 +108,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  K=3 PATHS FOR GOLDEN                                               *)
 (* ================================================================== *)
 
-(** Three-step paths 0→0: [0,0,0,0], [0,0,1,0], [0,1,0,0] *)
+(** Three-step paths 0→0: [0,0,0,0], [0,0,1,0], [0,1,0,0]; [0,1,1,0] has weight 0 *)
 Lemma golden_path_0000 : path_weight golden [0%nat; 0%nat; 0%nat; 0%nat] == 1.
 Proof. vm_compute. reflexivity. Qed.
 

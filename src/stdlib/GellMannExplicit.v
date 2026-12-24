@@ -1,7 +1,7 @@
 (** * GellMannExplicit.v -- Gell-Mann Matrices (lambda_1,2,3,8) as ToS System
     Elements: lambda1, lambda2, lambda3, lambda8_scaled as 3x3 Q matrices
-    Roles:    SU(3) generators; tracelessness verified entry-by-entry
-    Rules:    lambda8 scaled by sqrt(3) to stay rational; commutation structure
+    Roles:    four of the eight SU(3) generators; zero trace checked for each
+    Rules:    lambda8 scaled by sqrt(3) to stay rational; no commutators here
     Status:   Stdlib -- Six Directions Phase 2, Section D3
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -35,7 +35,7 @@ Definition lambda1 : Mat3 := fun i j =>
   | _, _ => 0
   end.
 
-(* lambda_2 real part: entries where imaginary would go *)
+(* lambda_2 = i * (this table): the entries of lambda_2 divided by i *)
 Definition lambda2_real : Mat3 := fun i j =>
   match i, j with
   | O, S O => -(1)

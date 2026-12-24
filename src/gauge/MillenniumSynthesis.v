@@ -1,16 +1,16 @@
 (* ========================================================================= *)
 (*        MILLENNIUM SYNTHESIS — Complete 5-level theorem chain               *)
 (*                                                                           *)
-(*  Combines Steps 1-9 (Gaussian + nonlinear RG) with                        *)
-(*  the exact non-perturbative RG process (Files G-21 through G-24).         *)
+(*  Combines Steps 1-9 (linear and nonlinear model maps) with                *)
+(*  the map exact_rg (Files G-21 through G-24), defined by gap/2^k.          *)
 (*                                                                           *)
-(*  Level 1: Lattice model (transfer matrix, SU(2) gap)                      *)
-(*  Level 2: Taylor corrections bounded                                       *)
-(*  Level 3: Nonlinear RG contraction (Steps 8-9)                           *)
-(*  Level 4: Exact RG process (Cauchy, gap positive at all stages)           *)
-(*  Level 5: Open — uniform gap bound                                        *)
+(*  Level 1: Lattice model (the polynomial su2_mass_gap > 0 on (0,8))        *)
+(*  Level 2: Two typed-in Taylor corrections, their sum below 1/10           *)
+(*  Level 3: Nonlinear RG contraction (Steps 8-9)                            *)
+(*  Level 4: exact_rg (Cauchy, gap/2^k positive at all stages)               *)
+(*  Level 5: horizon.  The bound used here, gap/2^k, has no uniform δ > 0.   *)
 (*                                                                           *)
-(*  STATUS: ~20 Qed, 0 Admitted                                              *)
+(*  STATUS: 12 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -43,7 +43,7 @@ From ToS Require Import gauge.NonperturbativeGap.
 
 (** Level 1: Lattice model — SU(2) non-abelian, gap positive for β ∈ (0,8) *)
 Theorem level1_lattice_model :
-  (* SU(2) is non-abelian *)
+  (* Quaternion multiplication is not commutative *)
   (exists p q, ~ qeq (qmul p q) (qmul q p)) /\
   (* Mass gap positive *)
   (forall beta, 0 < beta -> beta < 8 -> 0 < su2_mass_gap beta).
@@ -66,7 +66,7 @@ Theorem level3_nonlinear_rg :
   is_contraction rg_map_quadratic (3#2) 4 (16#25) /\
   (* Fixed point β*=3 *)
   rg_map_quadratic 3 == 3 /\
-  (* All orbits converge *)
+  (* All orbits are Cauchy *)
   (forall beta, 0 < beta -> is_cauchy (iterate rg_map_quadratic beta)) /\
   (* Gap at every iterate *)
   (forall beta n, 0 < beta -> (1 <= n)%nat ->
@@ -99,13 +99,13 @@ Proof.
   exact gap_matching_preserves_gap.
 Qed.
 
-(** Level 5: Open — what remains *)
+(** Level 5: three facts about the model maps (the open question: horizon) *)
 Theorem level5_open :
-  (* Linear ≠ quadratic RG *)
+  (* The linear and the quadratic map differ *)
   ~ (forall beta, rg_map_linear beta == rg_map_quadratic beta) /\
   (* Exact RG ≠ Gaussian RG *)
   ~ (forall K k beta, exact_rg K k beta == rg_map_quadratic beta) /\
-  (* Pessimistic bound: gap process is decreasing *)
+  (* The bound gap/2^k does not increase in k *)
   (forall K k beta, 0 < beta -> beta < 8 ->
     gap_lower_N K (Nat.pow 2 (S k)) beta <=
     gap_lower_N K (Nat.pow 2 k) beta).
@@ -157,9 +157,9 @@ Qed.
 (*  PART III: Distance to Millennium                                          *)
 (* ========================================================================= *)
 
-(** What separates this from the Millennium Prize *)
+(** Three facts about the model maps and a conditional statement *)
 Theorem distance_to_millennium :
-  (* 1. rg_map_quadratic is not the full nonperturbative RG *)
+  (* 1. The linear and the quadratic map differ *)
   ~ (forall beta, rg_map_linear beta == rg_map_quadratic beta) /\
   (* 2. Exact RG differs from Gaussian *)
   ~ (forall K k beta, exact_rg K k beta == rg_map_quadratic beta) /\
@@ -167,7 +167,7 @@ Theorem distance_to_millennium :
   (forall K k beta, 0 < beta -> beta < 8 ->
     gap_lower_N K (Nat.pow 2 (S k)) beta <=
     gap_lower_N K (Nat.pow 2 k) beta) /\
-  (* 4. Need uniform bound for Millennium *)
+  (* 4. The premise is the conclusion; for gap/2^k it is false on (0,8) *)
   (forall K beta, 0 < beta -> beta < 8 ->
     millennium_criterion K beta ->
     exists delta, 0 < delta /\
@@ -186,7 +186,7 @@ Qed.
 Theorem model_limitations_v2 :
   (* f(β) < 4 for all β > 0: bounded orbit *)
   (forall beta, 0 < beta -> rg_map_quadratic beta < 4) /\
-  (* No deconfinement *)
+  (* From step 1 on the orbits stay below 8 *)
   (forall beta n, 0 < beta -> (1 <= n)%nat ->
     iterate rg_map_quadratic beta n < 8) /\
   (* Exact RG bounded by 8 *)
@@ -203,9 +203,9 @@ Qed.
 (*  PART IV: The synthesis                                                    *)
 (* ========================================================================= *)
 
-(** What ToS proves about the mass gap *)
+(** Four facts about the map exact_rg *)
 Theorem what_tos_proves :
-  (* 1. Exact formulation of RG as process *)
+  (* 1. Its values are fractions (true of every number of type Q) *)
   (forall K k beta, exists (num : Z) (den : BinNums.positive), exact_rg K k beta = num # den) /\
   (* 2. Process is Cauchy *)
   (forall K beta, 0 < beta -> beta < 8 ->
@@ -223,16 +223,16 @@ Proof.
   exact su2_gap_at_rg_output.
 Qed.
 
-(** What remains open *)
+(** Positivity at each stage and a conditional statement *)
 Theorem what_remains :
-  (* Single open question: uniform lower bound on gap *)
-  (* Under pessimistic bound: gap → 0 *)
-  (* Under true N>2 bound: OPEN *)
+  (* The bound used here is gap/2^k; it goes to 0, *)
+  (* so no uniform delta > 0 exists for it. *)
+  (* The true gap for N>2 does not enter the formula: horizon *)
   forall K beta,
   0 < beta -> beta < 8 ->
   (* What we have *)
   (forall k, 0 < gap_lower_N K (Nat.pow 2 k) beta) /\
-  (* What is needed *)
+  (* The premise unfolds to the conclusion itself *)
   (millennium_criterion K beta ->
     exists delta, 0 < delta /\
     forall k, delta <= gap_lower_N K (Nat.pow 2 k) beta).
@@ -242,9 +242,9 @@ Proof.
   - intros [delta [Hd Hb]]. exists delta. split; [exact Hd | exact Hb].
 Qed.
 
-(** ★ MILLENNIUM SYNTHESIS — THE COMPLETE THEOREM ★ *)
+(** Summary of levels 1-4 *)
 Theorem millennium_synthesis :
-  (* Level 1: SU(2) lattice gauge theory *)
+  (* Level 1: quaternions and the polynomial su2_mass_gap *)
   (exists p q, ~ qeq (qmul p q) (qmul q p)) /\
   (forall beta, 0 < beta -> beta < 8 -> 0 < su2_mass_gap beta) /\
   (* Level 2: Taylor corrections bounded *)
@@ -293,7 +293,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~20 Qed, 0 Admitted                                                       *)
+(*  12 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: level1_lattice_model, level2_corrections_bounded,                *)
 (*          level3_nonlinear_rg, level4_exact_rg, level5_open (5)            *)

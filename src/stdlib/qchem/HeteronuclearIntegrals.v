@@ -1,8 +1,8 @@
-(** * HeteronuclearIntegrals.v — Molecular integrals for heteronuclear diatomics
+(** * HeteronuclearIntegrals.v — The fraction pade22 as a stand-in for the overlap decay in HF
 
     Elements: orbital exponents alpha_H, alpha_F; bond distance R
-    Roles:    overlap -> S(R), kinetic -> T(R), nuclear attraction -> V(R)
-    Rules:    Padé approximant for exp(-x) decay of overlap
+    Roles:    overlap -> pade22(mean exponent * R); kinetic and nuclear integrals are not in the file
+    Rules:    Padé approximant for exp(-x) decay of overlap (good for small x only)
     Status:   computed | verified
 
     STATUS: 14 Qed, 0 Admitted, 0 axioms
@@ -32,7 +32,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem pade22_at_3 : pade22 3 == 1 # 13.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Padé approximant is decreasing for positive x *)
+(** The fraction decreases over 0, 1, 2, 3; beyond x = 2*sqrt(3) (about 3.46) it grows again *)
 Theorem pade22_decreasing_01 : pade22 0 > pade22 1.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -46,7 +46,7 @@ Proof. vm_compute. reflexivity. Qed.
 Definition alpha_H : Q := 1.
 Definition alpha_F : Q := 27 # 10.
 
-(** Overlap integral approximation at R=2: S ≈ pade22((alpha_H+alpha_F)/2 * R) *)
+(** Stand-in for the overlap at R=2: S := pade22((alpha_H+alpha_F)/2 * R), a definition *)
 (** Parameter: (1 + 27/10)/2 * 2 = (37/10) * 1 = 37/10 *)
 Definition s_param_R2 : Q := (alpha_H + alpha_F) / 2 * 2.
 

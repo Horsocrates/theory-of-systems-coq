@@ -1,7 +1,7 @@
-(** * MassFromSpectrum.v — Mass as spectral gap of transfer matrix
+(** * MassFromSpectrum.v — A rational mass proxy 1-|Re(Cayley(λ))| of lattice eigenvalues
     Elements: Re_cayley, mass_proxy, mass proxies per eigenvalue
-    Roles:    Euclidean transfer eigenvalue → mass → spectrum
-    Rules:    mass = -ln|Re(Cayley(λ))|, proxy = 1-|Re|
+    Roles:    lattice eigenvalue → Re(Cayley(λ)) → proxy read as a mass
+    Rules:    proxy = 1-|Re|; the reading mass = -ln|Re(Cayley(λ))| is a role-limit, not used
     STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
@@ -14,10 +14,10 @@
 
       Mass proxy: 1 - |Re(Cayley(λ))|.
       Zero mode (λ=0): proxy = 0 (massless).
-      Nonzero modes: proxy > 0 (massive).
+      Nonzero modes: proxy > 0 (proved at λ=4: 2/5); at 8 and 12 it is smaller: 2/17, 2/37.
 
-    KEY: mass ratios depend ONLY on graph eigenvalues.
-    No free parameters. Masses PREDICTED.
+    The proxy is a function of the graph eigenvalue only.
+    A link between these proxies and measured masses is a horizon.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -79,13 +79,13 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  MASS RATIO PREDICTION: m_W/m_Z                                   *)
+(*  TWO TYPED-IN NUMBERS FOR (m_W/m_Z)²: 10/13 AND 7771/10000       *)
 (* ================================================================ *)
 
-(** cos²θ = 10/13 from DOF counting → (m_W/m_Z)² = 10/13 *)
+(** Typed-in value 10/13, read as cos²θ = (m_W/m_Z)²; the DOF counting is not in this file *)
 Definition mW_over_mZ_squared : Q := 10 # 13.
 
-(** Observed: (80.377/91.188)² ≈ 0.7771 *)
+(** Observed: (80.377/91.188)² ≈ 0.7769; the typed-in value below is 0.7771 *)
 Definition mW_mZ_observed_sq : Q := 7771 # 10000.
 
 Lemma mW_mZ_prediction : mW_over_mZ_squared == 10 # 13.
@@ -99,7 +99,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  MASS SPECTRUM ON LATTICE                                         *)
+(*  RATIOS OF TYPED-IN PROXIES: 2/17 AND 2/37 (λ=8, 12) OVER 2/5    *)
 (* ================================================================ *)
 
 Definition mass_ratio_8_4 : Q := (2 # 17) / (2 # 5).

@@ -3,13 +3,13 @@
 (*                                                                          *)
 (*  Part of: Theory of Systems — Process Physics                            *)
 (*                                                                          *)
-(*  sin^2(theta_W) = 3/13 at GUT from distinction structure.               *)
-(*  Standard SU(5) predicts 3/8 = 0.375. Observed at M_Z: 0.2312.          *)
-(*  Our tree-level 3/13 = 0.2307... matches observation to 0.3%.           *)
+(*  sin^2(theta_W) = 3/13 is a typed-in value; no running in the file.       *)
+(*  SU(5) gives 3/8 at unification, before running. Observed: 0.2312.        *)
+(*  3/13 = 0.2308 differs from 0.2312 by 0.19% (numerical value).            *)
 (*                                                                          *)
 (*  Elements: sin2_tree, sin2_observed, sin2_gut_standard, error bounds     *)
-(*  Roles:    precision prediction from structural principles alone         *)
-(*  Rules:    |tree - observed| < 1/1000; no RG running needed              *)
+(*  Roles:    precision prediction from structural principles (intended)     *)
+(*  Rules:    |tree - observed| < 1/1000; running is not considered          *)
 (*  Status:   prediction | comparison | accuracy                           *)
 (*                                                                          *)
 (*  STATUS: 12 Qed, 0 Admitted                                              *)
@@ -24,13 +24,13 @@ Open Scope Q_scope.
 
 (* ---- Core definitions ---- *)
 
-(* Our prediction: sin^2(theta_W) = 3/13 from E/R/R distinction *)
+(* The typed-in value 3/13; its derivation is outside this file *)
 Definition sin2_tree : Q := 3 # 13.
 
 (* Observed value at M_Z: 0.23120 *)
 Definition sin2_observed : Q := 2312 # 10000.
 
-(* Standard SU(5) GUT prediction *)
+(* SU(5) value at the unification scale, before running *)
 Definition sin2_gut_standard : Q := 3 # 8.
 
 (* ---- Theorems ---- *)
@@ -47,11 +47,11 @@ Proof. split; vm_compute; reflexivity. Qed.
 Lemma standard_prediction : sin2_gut_standard == 3 # 8.
 Proof. vm_compute. reflexivity. Qed.
 
-(* 4. Standard prediction is way too high: 3/8 > 1/3 *)
+(* 4. 3/8 > 1/3 *)
 Lemma standard_off : 1 # 3 < sin2_gut_standard.
 Proof. vm_compute. reflexivity. Qed.
 
-(* 5. Our prediction is smaller (closer to observed) than standard *)
+(* 5. 3/13 < 3/8 (the distances to 0.2312 are compared in item 8) *)
 Lemma our_closer : sin2_tree < sin2_gut_standard.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -104,14 +104,14 @@ Lemma sin2_observed_range : 0 < sin2_observed /\ sin2_observed < 1.
 Proof. split; vm_compute; reflexivity. Qed.
 
 (* 11. Ratio of errors: our error / standard error < 1/100 *)
-(* (7/16250) / (719/5000) = 7*5000 / (16250*719) = 35000/11684250 = 4/1333... *)
-(* Actually: 7/16250 * 5000/719 = 35000/11684250. Simplify: gcd(35000,11684250). *)
-(* 35000/11684250 < 1/100 iff 3500000 < 11684250. YES. *)
+(* (7/16250) / (719/5000) = 7*5000 / (16250*719) = 35000/11683750 *)
+(* = 28/9347, about 0.003 (divide both by 1250). *)
+(* 35000/11683750 < 1/100 iff 3500000 < 11683750. YES. *)
 Lemma error_ratio_small :
   (7 # 16250) * (5000 # 719) < 1 # 100.
 Proof. vm_compute. reflexivity. Qed.
 
-(* 12. The key result: tree-level prediction matches experiment without RG running *)
+(* 12. Summary: 3/13 is near 0.2312, 3/8 (before running) is not *)
 Lemma match_no_running :
   sin2_tree == 3 # 13 /\
   Qabs (sin2_tree - sin2_observed) < 1 # 1000 /\

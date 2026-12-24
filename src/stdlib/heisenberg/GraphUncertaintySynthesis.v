@@ -1,7 +1,7 @@
 (** * GraphUncertaintySynthesis.v — Synthesis: graph-dependent uncertainty
     Elements: graph_grand, topology_orders_uncertainty, edge_uncertainty_link
-    Roles:    More connected graph = larger uncertainty = more information flow
-    Rules:    chain < cycle < complete in both edges and rms_hbar
+    Roles:    the formula tr(A^2)/(4K), named rms_hbar, for three graphs at K = 10
+    Rules:    chain < cycle < complete, in edge count and in this formula (it is edges/(2K))
     Status:   complete
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -71,8 +71,8 @@ Proof.
   exact tr_A2_complete_10.
 Qed.
 
-(** Key insight: edge_count and rms_hbar have same ordering.
-    More edges = more uncertainty. Connectivity drives quantum uncertainty. *)
+(** edge_count and rms_hbar have the same ordering, since rms_hbar K = edge_count K / (2K)
+    for each of the three graphs.  The link with quantum uncertainty is an intention. *)
 Theorem more_edges_more_uncertainty :
   edge_count_chain 10 < edge_count_cycle 10 /\
   rms_hbar_chain 10 < rms_hbar_cycle 10 /\

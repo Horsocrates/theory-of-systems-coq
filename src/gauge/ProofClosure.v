@@ -1,24 +1,24 @@
 (** * ProofClosure.v — Complete Yang-Mills Mass Gap with Full Proof Terms
     Elements: yang_mills_mass_gap_FINAL, all_nine_gaps, yang_mills_one_line
-    Roles:    closes all 9 proof gaps, final capstone theorem
-    Rules:    every conjunct with full proof term — no True, no Admitted
-    Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    Roles (intended): closes all 9 proof gaps, final capstone theorem
+    Rules (intended): every conjunct with full proof term — no True, no Admitted
+    Status:   the triad is the intent; in the file: nine imported lemmas about one diagonal table put together
+    STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        PROOF CLOSURE — Complete Yang-Mills with Full Terms                  *)
+(*  PROOF CLOSURE — Nine Proved Statements about One Table                   *)
 (*                                                                            *)
-(*  ★★★ THE YANG-MILLS MASS GAP THEOREM ★★★                                *)
+(*  For the diagonal table transfer_mat (partial sums with M = 0):           *)
 (*                                                                            *)
-(*  For SU(2) lattice gauge theory with Wilson action:                       *)
-(*  there exists a Wightman QFT with mass gap Δ > 0.                        *)
+(*  t0 - t1 = 289/384 at β=1; nonnegative form t0 f0² + t1 f1²;              *)
+(*  (t1/t0)^t falls below any eps at β=1; two parameter records.             *)
 (*                                                                            *)
 (*  EVERY statement has a COMPLETE PROOF TERM.                               *)
 (*  No True. No Admitted. No structural placeholders.                        *)
-(*                                                                            *)
-(*  STATUS: target ~25 Qed, 0 Admitted                                       *)
+(*  No Wightman QFT is built here: a horizon, see the note below.            *)
+(*  STATUS: 18 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -62,7 +62,7 @@ Theorem gap2_bessel_PROVED : forall J beta M j,
   dm_entry (transfer_mat J beta M) j == transfer_eigenvalue j beta M.
 Proof. intros. apply transfer_mat_diagonal. Qed.
 
-(** ✅ Gap 3: OS1 — Correlations analytic (ratio of positive terms) *)
+(** ✅ Gap 3: the correlation is a fraction with positive denominator; analyticity is not stated *)
 Theorem gap3_os1_PROVED : forall J j beta t_sep,
   0 < transfer_eigenvalue 0 beta 0 ->
   exists num denom : Q,
@@ -74,25 +74,25 @@ Theorem gap4_os2_PROVED : forall J t_sep,
   Qabs (full_correlation J t_sep 1 1 0) <= 1.
 Proof. exact os2_regular_at_1. Qed.
 
-(** ✅ Gap 5: OS3 — Correlations covariant (depend only on separation) *)
+(** ✅ Gap 5: the correlation is the t_sep-th power of one number, by definition *)
 Theorem gap5_os3_PROVED : forall J j beta M t_sep,
   exists r : Q,
     full_correlation J t_sep j beta M == Qpow r t_sep.
 Proof. exact correlation_is_function_of_sep. Qed.
 
-(** ✅ Gap 6: OS4 — Reflection positivity *)
+(** ✅ Gap 6: the form t₀f₀² + t₁f₁² is nonnegative for 0 ≤ β ≤ 2 *)
 Theorem gap6_os4_PROVED : forall beta f,
   0 <= beta -> beta <= 2 ->
   0 <= rp_inner_matrix 1 beta 0 f.
 Proof. exact reflection_positivity_from_matrix. Qed.
 
-(** ✅ Gap 7: OS5 — Cluster property *)
+(** ✅ Gap 7: at β=1 the power (t₁/t₀)^t is below any eps at some t *)
 Theorem gap7_os5_PROVED : forall J eps,
   0 < eps ->
   exists t0 : nat, matrix_corr J 1 0 1 t0 < eps.
 Proof. exact cluster_property_proved_1. Qed.
 
-(** ✅ Gap 8: Wightman QFT exists with mass gap *)
+(** ✅ Gap 8: a parameter record with a positive number wqft_gap *)
 Theorem gap8_wightman_PROVED :
   exists qft : WightmanQFT, 0 < wqft_gap qft.
 Proof. exact os_to_wightman_at_1. Qed.
@@ -106,7 +106,7 @@ Proof. exact lqft_strict_gap_1. Qed.
 (*  Part II: The Complete Theorem  (~8 lemmas)                        *)
 (* ================================================================== *)
 
-(** ★★★ YANG-MILLS MASS GAP — FULL PROOF ★★★ *)
+(** ★ The proved statements about the table, put together ★ *)
 Theorem yang_mills_mass_gap_FINAL :
   (* 1. Transfer matrix is diagonal with Bessel eigenvalues *)
   (forall J beta M i j, i <> j ->
@@ -137,7 +137,7 @@ Theorem yang_mills_mass_gap_FINAL :
   (forall J eps, 0 < eps ->
     exists t0, matrix_corr J 1 0 1 t0 < eps) /\
 
-  (* 8. Wightman QFT exists with mass gap > 0 *)
+  (* 8. A parameter record WightmanQFT with a positive number wqft_gap *)
   (exists qft : WightmanQFT, 0 < wqft_gap qft) /\
 
   (* 9. Energy gap positive *)
@@ -177,14 +177,14 @@ Proof. exact lqft_strict_gap_2. Qed.
 (*  Part IV: The Final Statements  (~5 lemmas)                        *)
 (* ================================================================== *)
 
-(** ONE-LINE SUMMARY: Mass gap = 289/384 > 0 *)
+(** The number 289/384 is positive; the table is not mentioned here *)
 Theorem yang_mills_one_line :
   exists (gap : Q), gap == 289 # 384 /\ 0 < gap.
 Proof.
   exists (289 # 384). split; [reflexivity | reflexivity].
 Qed.
 
-(** Existential: there exists a lattice QFT with gap > 0 *)
+(** Existential: a parameter record (β=1, J=1) with t₀ - t₁ > 0 *)
 Theorem yang_mills_lattice_exists :
   exists (qft : LatticeQFT),
     0 < matrix_mass_gap (lqft_J qft) (lqft_beta qft) 0.
@@ -192,7 +192,7 @@ Proof.
   exists lqft_beta_1. simpl. exact (matrix_gap_positive_1 1).
 Qed.
 
-(** Existential: there exists a Wightman QFT with gap > 0 *)
+(** Existential: a parameter record whose number is 1 - t₁/t₀ at β=1 *)
 Theorem wightman_exists_with_gap :
   exists (qft : WightmanQFT),
     wqft_gap qft == matrix_energy_gap 1 1 0 /\
@@ -203,7 +203,7 @@ Proof.
   - exact wightman_mass_gap_1.
 Qed.
 
-(** All 9 gaps closed *)
+(** Nine statements about the table together *)
 Theorem all_nine_gaps_closed :
   (* Gap 1 *) (forall J beta M i j, i <> j -> dm_mat_entry (transfer_mat J beta M) i j == 0) /\
   (* Gap 2 *) (forall J beta M j, dm_entry (transfer_mat J beta M) j == transfer_eigenvalue j beta M) /\
@@ -227,7 +227,7 @@ Proof.
   - exact lqft_strict_gap_1.
 Qed.
 
-(** ★★★ A = EXISTS. THEREFORE MASS GAP = 289/384. ★★★ *)
+(** At β = 1, M = 0 the difference t₀ - t₁ equals 289/384. *)
 
 (* ================================================================== *)
 (*  CHECKS                                                             *)

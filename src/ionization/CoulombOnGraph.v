@@ -1,7 +1,7 @@
-(** * CoulombOnGraph.v -- Coulomb potential on finite graph
+(** * CoulombOnGraph.v -- Four typed-in energies and the potential -Z/v
     Elements: effective energies, bound/free states, ionization energy
     Roles:    ground state negative (bound), excited states positive (free)
-    Rules:    exactly 1 bound state for Z=1 N=4, ionization energy = 1/2
+    Rules:    one negative number in the list, its absolute value is 1/2
     STATUS:   10 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 *)
@@ -15,8 +15,8 @@ Open Scope Q_scope.
 (*  DEFINITIONS                                                      *)
 (* ================================================================ *)
 
-(** Effective energies for a 4-vertex graph with Z=1 Coulomb.
-    Ground state is bound (negative), rest are free (positive). *)
+(** Four typed-in energies (not computed from the potential below).
+    The first is negative (read as bound), the rest positive (free). *)
 Definition effective_energies_4 : list Q :=
   (Qmake (-1) 2) :: (Qmake 1 4) :: (Qmake 3 4) :: (Qmake 5 4) :: nil.
 
@@ -57,7 +57,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 3: |V(1)| > |V(2)| -- potential decreases with distance *)
+(*  THEOREM 3: |V(1)| = 1 is larger than |V(2)| = 1/2               *)
 (* ================================================================ *)
 
 Definition coulomb_potential (Z : Q) (v : nat) : Q :=
@@ -74,7 +74,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 4: Potential at origin                                   *)
+(*  THEOREM 4: The value at the origin is put in as -Z              *)
 (* ================================================================ *)
 
 Theorem potential_at_origin :
@@ -152,7 +152,7 @@ Theorem coulomb_on_graph_synthesis :
   n_bound = 1%nat /\
   (* Ionization energy = 1/2 *)
   ionization_energy == 1 # 2 /\
-  (* Potential decreases with distance *)
+  (* |V(1)| > |V(2)| *)
   Qabs (coulomb_potential 1 1%nat) > Qabs (coulomb_potential 1 2%nat).
 Proof.
   split. { exact ground_state_negative. }

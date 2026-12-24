@@ -1,7 +1,7 @@
 (** * GaussianPrimes.v -- Gaussian integers: norms, splitting, ramification
     Elements: gauss_norm, concrete representations of primes as sums of squares
-    Roles:    i connects Z to Z[i]; norm is multiplicative
-    Rules:    p ≡ 1 mod 4 splits (5,13,17); p ≡ 3 mod 4 stays prime (3); 2 ramifies
+    Roles:    sums of two squares as norms in Z[i]; norm of a product: two examples
+    Rules:    5, 13, 17, 29, 37 are sums of two squares; 3 is not; the general rule is not here
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

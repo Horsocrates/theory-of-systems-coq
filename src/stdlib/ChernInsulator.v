@@ -49,4 +49,4 @@ Proof.
   - exact hall_2.
 Qed.
 
-Definition chern_count := 9%nat.
+(* 24.12.2026: the counter chern_count := 9 was removed: it did not equal the number of statements proved in this file (8). *)

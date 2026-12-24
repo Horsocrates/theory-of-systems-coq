@@ -1,7 +1,7 @@
-(** * GaussianVsSlater.v -- Gaussian vs Slater basis comparison
-    Elements: slater stays in Q, gaussian needs sqrt(pi), overlap ratios
-    Roles:    Slater basis preserves Q-computability; Gaussian does not
-    Rules:    All Slater matrix elements verified as exact Q values
+(** * GaussianVsSlater.v -- Values of Slater integrals; the Gaussian side in comments only
+    Elements: slater values in Q, overlap ratios; gaussian sqrt(pi) is not formalized here
+    Roles:    Slater integrals n!/a^(n+1) are rational for rational a; int exp(-a*r^2) is not (textbook)
+    Rules:    ten computed values and signs; sqrt(pi) is a role-limit (textbook, not a lemma here)
     Status:   complete
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -50,11 +50,11 @@ Lemma slater_computable_2_1 :
   slater_integral_local (S (S O)) 1 == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(* STRUCTURAL FACT: Gaussian integral needs sqrt(pi):
+(* NOT FORMALIZED HERE (textbook fact): the Gaussian integral needs sqrt(pi):
    int_0^inf exp(-alpha*r^2) dr = sqrt(pi)/(2*sqrt(alpha))
-   This is NOT in Q. The Gaussian integral is not a rational function
-   of alpha — it fundamentally requires sqrt(pi), which is transcendental.
-   This is why the Slater basis (which stays in Q) is preferred for
+   For rational alpha > 0 this is not a rational number, because pi is
+   transcendental; in ToS terms sqrt(pi) is a role-limit, not an Element.
+   This is the reason for choosing the Slater basis (values in Q) for
    process-based quantum chemistry. *)
 
 (* ================================================================== *)
@@ -87,7 +87,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma slater_positive_4_1 : (0 < slater_integral_local (S (S (S (S O)))) 1)%Q.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Summary: Slater basis is Q-complete (Gaussian needs sqrt(pi), not in Q) *)
+(** Summary: two Slater values are exact fractions; the Gaussian side is not in the lemma *)
 Lemma slater_vs_gaussian_summary :
   slater_integral_local (S (S O)) 1 == 2 /\
   slater_integral_local (S (S (S O))) 2 == (3#8).

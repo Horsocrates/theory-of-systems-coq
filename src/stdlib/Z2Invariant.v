@@ -1,7 +1,7 @@
-(** * Z2Invariant.v — Z2 Topological Invariant from Pfaffian Signs
-    Elements: Sign products at TRIM points, Z2 parity
-    Roles:    Classify time-reversal invariant insulators
-    Rules:    Product of signs = +1 → trivial, -1 → topological
+(** * Z2Invariant.v — Product of a list of signs, read as a Z2 label
+    Elements: typed-in lists of four signs, their product, the count of minuses
+    Roles:    Label +1 or -1 of a list; no band structure, no Pfaffian here
+    Rules:    Product of signs = +1 → label trivial, -1 → label topological
     Status:   Stdlib — Six Directions Phase 2, Section E8
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -24,7 +24,7 @@ Definition Z2_invariant (delta : list Z) : Z :=
 (*  PART II: CONCRETE SIGN PATTERNS                                    *)
 (* ================================================================== *)
 
-(* All positive: trivial insulator *)
+(* All positive: product +1, label trivial *)
 Lemma trivial_all_plus : Z2_invariant [1; 1; 1; 1] = 1.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -62,7 +62,7 @@ Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
 (*  PART IV: PARITY PRINCIPLE                                           *)
-(*  Z2 is determined by parity of negative count                      *)
+(*  Z2 is determined by the parity of the count (not proved here)     *)
 (* ================================================================== *)
 
 Definition count_neg_Z (l : list Z) : nat :=

@@ -158,4 +158,4 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-Definition formal_path_integral_count := 20%nat.
+(* 24.12.2026: the counter formal_path_integral_count := 20 was removed: it did not equal the number of statements proved in this file (17). *)

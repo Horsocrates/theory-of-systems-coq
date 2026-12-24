@@ -187,7 +187,7 @@ Proof. reflexivity. Qed.
 (* ========================================================================= *)
 
 (**
-  PROVEN (16 Qed):
+  PROVEN (18 Qed):
 
   Ring axioms:
     tint_add_comm, tint_add_assoc, tint_mul_comm, tint_mul_assoc,
@@ -199,7 +199,7 @@ Proof. reflexivity. Qed.
 
   Additional:
     tint_neg_involutive, tint_add_neg, tint_no_zero_divisors,
-    tint_classify_correct
+    tint_classify_pos, tint_classify_neg, tint_classify_zero
 
   AXIOMS: 0
 *)

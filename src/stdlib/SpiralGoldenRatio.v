@@ -1,7 +1,7 @@
-(** * SpiralGoldenRatio.v -- Golden ratio convergence in Fibonacci spiral
-    Elements: fib_ratio_num, fib_ratio_den, phi_sq_error, r_sq ratios
-    Roles:    Successive Fibonacci ratios converge toward φ² ≈ 2.618
-    Rules:    fib(K+1)²/fib(K)² → φ², verified at concrete K values
+(** * SpiralGoldenRatio.v -- Squares of Fibonacci ratios at several K
+    Elements: fib_ratio_num, fib_ratio_den, cross products, r_sq values
+    Roles:    φ² ≈ 2.618 is the role-limit of the ratios; the approach is not proved
+    Rules:    fib(K+1)²/fib(K)² computed at K = 3, 4, 5, 6, 7, 9
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -12,7 +12,7 @@ From ToS Require Import stdlib.SpiralProcess.
 Open Scope Z_scope.
 
 (* ================================================================ *)
-(* Fibonacci ratio squared: fib(K+1)²/fib(K)² approaches φ²        *)
+(* Fibonacci ratio squared: fib(K+1)²/fib(K)², role-limit φ²        *)
 (* Track as integer fractions (numerator, denominator)              *)
 (* ================================================================ *)
 
@@ -39,22 +39,22 @@ Lemma ratio_sq_9 : fib_ratio_num 9 = 3025 /\ fib_ratio_den 9 = 1156.
 Proof. split; vm_compute; reflexivity. Qed.
 
 (* ================================================================ *)
-(* Error from φ²: |num/den - φ²| tracked as |num*D - φ²_approx*den|*)
-(* φ² = (3+√5)/2. Cross-multiply: num * 2 vs (3+√5)*den.          *)
-(* Integer test: 2*num vs 3*den, remainder approaches √5*den.      *)
-(* Simpler: ratio oscillates around φ² from alternate sides.        *)
-(* Check: num*den_next vs den*num_next (cross-ratio stability).     *)
+(* Distance to φ² = (3+√5)/2, a role-limit, is not estimated here.  *)
+(* The values lie on alternate sides of φ²: 2.25, 2.78, 2.56, 2.64  *)
+(* (numerical values, not theorems).                                *)
+(* Computed below: fib(K+1)²·fib(K+1)² - fib(K)²·fib(K+2)²,         *)
+(* the cross difference of two neighbouring ratios.                 *)
 (* ================================================================ *)
 
-(* Cross-product test: fib(K+1)²·fib(K-1)² vs fib(K)⁴ *)
-(* By Cassini's identity generalization, this difference is bounded *)
+(* Cross difference: fib(K+1)⁴ - fib(K)²·fib(K+2)² *)
+(* It grows with K; relative to the denominators it decreases *)
 
 Definition cross_product (K : nat) : Z :=
   fib_ratio_num K * fib_ratio_den (S K) -
   fib_ratio_den K * fib_ratio_num (S K).
 
-(* The cross product equals ±fib(K)² (Cassini-like) *)
-(* Alternating sign pattern *)
+(* By Cassini it equals 2·(-1)^K·fib(K+1)² - 1; this is not proved here *)
+(* Three even K are computed: 7, 49, 337 *)
 Lemma cross_2 : cross_product 2 = 7.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -65,7 +65,7 @@ Lemma cross_6 : cross_product 6 = 337.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================ *)
-(* r² grows monotonically (after K=2)                              *)
+(* r² grows in four comparisons: 4<5, 5<6, 6<8, 8<10                *)
 (* ================================================================ *)
 
 Lemma r_sq_mono_4_5 : spiral_r_sq 4 < spiral_r_sq 5.
@@ -96,6 +96,6 @@ Proof.
   lia.
 Qed.
 
-(* Full turn r² values grow super-linearly *)
+(* r² after one and after two full turns: 5 and 306 *)
 Lemma r_sq_full_turns : spiral_r_sq 4 = 5 /\ spiral_r_sq 8 = 306.
 Proof. split; vm_compute; reflexivity. Qed.

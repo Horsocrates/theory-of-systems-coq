@@ -1,7 +1,7 @@
-(** * HydrogenPhaseTransition.v — Reentrant phase transition in screened hydrogen
+(** * HydrogenPhaseTransition.v — A typed-in table compared with a threshold
     Elements: phase classification (symmetric/broken), transition points
-    Roles:    Screening drives symmetric -> broken -> symmetric reentrant transition
-    Rules:    Breaking threshold defines phases; reentrance proven from symmetry_breaking data
+    Roles:    Two answers, not above / above, called symmetric / broken
+    Rules:    Answers at 0, 1, 5, 10, 50; the order below, above, below from the table
     Status:   complete
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -17,8 +17,8 @@ Open Scope Q_scope.
 (*  Part I: Phase classification                                       *)
 (* ================================================================== *)
 
-(** A phase is "symmetric" if breaking < threshold, "broken" otherwise.
-    We use threshold = 1/400 = 25/10000 *)
+(** A value is called symmetric if breaking <= threshold, broken otherwise.
+    The threshold 1/400 = 25/10000 is typed in, not derived. *)
 
 Definition phase_threshold : Q := 25#10000.
 
@@ -45,7 +45,7 @@ Lemma phase_50_symmetric : is_symmetric 50 = true.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part III: Reentrant transition — symmetric -> broken -> symmetric  *)
+(*  Part III: Three answers — below, above, below the threshold       *)
 (* ================================================================== *)
 
 Lemma reentrant_phase1 : is_symmetric 0 = true.

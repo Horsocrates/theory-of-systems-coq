@@ -4,7 +4,7 @@
 
     Elements: informativeness, IVT bisection, search cost
     Roles:    synthesis → Unifying informativeness with IVT optimality
-    Rules:    IVT = maximally informative oracle; cost = space / info
+    Rules:    cost = space / info by definition; that IVT is maximally informative is not proved
     Status:   synthesis_complete
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -16,7 +16,7 @@ From Stdlib Require Import Lia.
 From ToS Require Import stdlib.complexity.Informativeness.
 From ToS Require Import stdlib.complexity.InformativenessIVT.
 
-(** Bisection steps match search_cost_from_info *)
+(** Two close numbers: search_cost_from_info gives 9, bisection 8 steps *)
 Lemma bisection_matches_info :
   (search_cost_from_info 256 28 < 15)%nat /\
   (bisection_steps 256 = 8)%nat.
@@ -32,13 +32,13 @@ Lemma ivt_info_gives_efficiency :
   (search_cost_from_info 256 (ivt_informativeness 256) < brute_force 256)%nat.
 Proof. vm_compute. lia. Qed.
 
-(** IVT is exponentially better than brute force *)
+(** At 256 points: bisection 8 against brute force 256, cost 9 against 256 *)
 Lemma ivt_exp_better :
   (bisection_steps 256 < brute_force 256)%nat /\
   (search_cost_from_info 256 28 < search_cost_from_info 256 1)%nat.
 Proof. vm_compute. lia. Qed.
 
-(** Efficiency grows with space size *)
+(** Both quantities are larger at 256 than at 64 *)
 Lemma efficiency_grows_space :
   (ivt_efficiency 64 < ivt_efficiency 256)%nat /\
   (ivt_informativeness 64 < ivt_informativeness 256)%nat.
@@ -55,7 +55,7 @@ Lemma ivt_128 :
   (bisection_steps 128 = 7)%nat.
 Proof. vm_compute. auto. Qed.
 
-(** Combined: info 28 is near-optimal for space 256 *)
+(** Combined: at info 28 the cost is 9, bisection takes 8 steps *)
 Lemma near_optimal :
   (search_cost_from_info 256 28 = 9)%nat /\
   (bisection_steps 256 = 8)%nat.
@@ -66,7 +66,7 @@ Lemma plateau_vs_ivt :
   (search_cost_from_info 256 1 > 25 * search_cost_from_info 256 28)%nat.
 Proof. vm_compute. lia. Qed.
 
-(** E/R/R Grand Synthesis: informativeness determines complexity *)
+(** Summary: two comparisons of costs at 256 points and one value *)
 Theorem grand_synthesis_informativeness :
   (search_cost_from_info 256 28 < search_cost_from_info 256 1)%nat /\
   (bisection_steps 256 < brute_force 256)%nat /\

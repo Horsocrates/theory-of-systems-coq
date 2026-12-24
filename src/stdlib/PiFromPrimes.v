@@ -1,7 +1,7 @@
-(** * PiFromPrimes.v — π built from primes, step by step
+(** * PiFromPrimes.v — Finite products over the primes 2, 3, 5, 7 for pi^2 and for pi
     Elements: contribution per prime, two routes to π, dominance
-    Roles:    Each prime adds to π². Small primes dominate.
-    Rules:    Route 1 (ζ(2)) monotone. Route 2 (L) oscillates.
+    Roles:    Each prime contributes a factor p²/(p²-1); the factor for 2 exceeds the one for 3
+    Rules:    Route 1 (ζ(2)): adding 5 increases. Route 2 (L): adding 3 decreases. No role-limit is proved.
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -15,11 +15,11 @@ From ToS Require Import stdlib.LFunctionQ.
 
 Open Scope Q_scope.
 
-(** π² ≈ 6·Euler_product *)
+(** Finite product, 6·Euler_product; its role-limit is π² (not proved here) *)
 Definition pi_sq_approx (ps : list nat) : Q := 6 * euler_product_2 ps.
 Definition pi_approx_L (ps : list nat) : Q := 4 * L_product_1 ps.
 
-(** How much each prime contributes to π² *)
+(** Excess over 1 of the factor of each prime: 1/(p²-1) *)
 Lemma contribution_p2 : euler_factor_2 2%nat - 1 == 1#3.
 Proof. unfold euler_factor_2. vm_compute. reflexivity. Qed.
 
@@ -32,13 +32,13 @@ Proof. unfold euler_factor_2. vm_compute. reflexivity. Qed.
 Lemma contribution_p7 : euler_factor_2 7%nat - 1 == 1#48.
 Proof. unfold euler_factor_2. vm_compute. reflexivity. Qed.
 
-(** Contributions decrease *)
+(** The contribution of 3 is less than that of 2 *)
 Lemma contributions_decrease :
   euler_factor_2 3%nat - 1 < euler_factor_2 2%nat - 1.
 Proof. rewrite contribution_p3, contribution_p2. lra. Qed.
 
-(** First 2 primes: 91.2% of π² *)
-(** π² ≈ 9.8696. 6·(4/3)·(9/8) = 9.0. 9.0/9.87 = 91.2% *)
+(** The first 2 primes give exactly 9 *)
+(** Numerical value, not a theorem: π² ≈ 9.8696, so 9 is 91.2% of it *)
 Lemma two_prime_product : pi_sq_approx [2%nat; 3%nat] == 9.
 Proof. unfold pi_sq_approx. vm_compute. reflexivity. Qed.
 
@@ -52,7 +52,7 @@ Proof. exact four_prime_product. Qed.
 Lemma route2_4primes : pi_approx_L [2%nat; 3%nat; 5%nat; 7%nat] == 105#32.
 Proof. unfold pi_approx_L. vm_compute. reflexivity. Qed.
 
-(** Route 1 monotone: adding prime always increases *)
+(** Route 1: adding the prime 5 to 2, 3 increases the product *)
 Lemma route1_increases :
   pi_sq_approx [2%nat; 3%nat] < pi_sq_approx [2%nat; 3%nat; 5%nat].
 Proof.
@@ -70,7 +70,7 @@ Proof.
   rewrite H1, H2. lra.
 Qed.
 
-(** Both routes converge: 4-prime is closer to π² ≈ 9.87 than 2-prime *)
+(** 9 < 1225/128; numerically both lie below π² ≈ 9.87, so the second is closer *)
 Lemma four_closer_than_two :
   9 < 1225#128.
 Proof. lra. Qed.
@@ -81,9 +81,9 @@ Theorem pi_from_primes_synthesis :
   pi_sq_approx [2%nat; 3%nat; 5%nat; 7%nat] == 1225#128 /\
   (* Route 2: π from L-function *)
   pi_approx_L [2%nat; 3%nat; 5%nat; 7%nat] == 105#32 /\
-  (* Contribution of p=2 is largest *)
+  (* The contribution of 2 is larger than that of 3 *)
   euler_factor_2 3%nat - 1 < euler_factor_2 2%nat - 1 /\
-  (* Route 1 monotone *)
+  (* Route 1: adding the prime 5 increases the product *)
   pi_sq_approx [2%nat; 3%nat] < pi_sq_approx [2%nat; 3%nat; 5%nat].
 Proof.
   split; [|split; [|split]].

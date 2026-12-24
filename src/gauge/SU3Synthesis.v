@@ -1,4 +1,4 @@
-(** * SU3Synthesis.v -- SU(3) representation theory complete
+(** * SU3Synthesis.v -- Values of SU(3) dimension and Casimir formulas
     Elements: su3_rep_complete
     Roles:    Unify dimensions, Casimirs, gap, partition function
     Rules:    dim(3)=3, dim(8)=8, C₂(3)=4/3, gap(1)=5/6, Z(1)>0
@@ -15,7 +15,7 @@ From ToS Require Import gauge.SU3Transfer.
 
 Open Scope Q_scope.
 
-(** Phase 1 complete: SU(3) representations, characters, transfer *)
+(** Values from SU3Representations, SU3Characters and SU3Transfer *)
 
 Lemma su3_dimensions_correct :
   su3_dim 1 0 = 3%nat /\ su3_dim 1 1 = 8%nat /\ su3_dim 3 0 = 10%nat.

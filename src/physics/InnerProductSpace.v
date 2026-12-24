@@ -4,7 +4,7 @@
 (*  Part of: Theory of Systems — Process Physics (Phase 3A)                  *)
 (*                                                                           *)
 (*  Inner product ⟨u,v⟩ = dot_product for QVec n, yielding Q values.       *)
-(*  Cauchy-Schwarz inequality. Norm squared. Triangle inequality.            *)
+(*  Cauchy-Schwarz inequality. Norm squared. Bound for the norm of a sum.    *)
 (*  Process inner product: ⟨u,v⟩ as CauchySeq when u,v are processes.     *)
 (*                                                                           *)
 (*  Elements: vectors (QVec n), scalars (Q)                                  *)
@@ -349,7 +349,7 @@ Proof.
   - apply cauchy_schwarz.
 Qed.
 
-(** ‖u+v‖² ≤ (√‖u‖ + √‖v‖)², expressed without sqrt *)
+(** ‖u+v‖² ≤ ‖u‖² + 2|⟨u,v⟩| + ‖v‖²; with cauchy_schwarz this is the triangle inequality squared *)
 Theorem norm_sq_triangle : forall {n} (u v : QVec n),
   norm_sq (qv_add u v) <= norm_sq u + 2 * Qabs (dot_product u v) + norm_sq v.
 Proof.
@@ -633,9 +633,9 @@ Proof.
 Qed.
 
 (** Summary:
-    30 Qed, 0 Admitted (target), 0 axioms
-    - dot_product linearity: 8 lemmas
+    36 Qed, 0 Admitted, 0 axioms
+    - dot_product linearity: 7 lemmas + helpers
     - norm_sq: 4 lemmas
     - Cauchy-Schwarz: 4 lemmas
-    - process ip: 6 lemmas + helpers
+    - process ip: 4 lemmas + helpers
 *)

@@ -1,6 +1,6 @@
-(** * Transfer3x3.v -- 3×3 transfer matrix: j=0,1,2 eigenvalues
+(** * Transfer3x3.v -- Three weights j = 0, 1, 2 and their weighted sum
     Elements: lambda2, Z_3x3, sector_plaquette, plaquette_3x3, gap_3x3
-    Roles:    Include j=2 eigenvalue for improved observables (~10× better)
+    Roles:    Include the j=2 weight in the sums; the gain in precision is not measured
     Rules:    Z₃ = λ₀ + 3λ₁ + 5λ₂ (multiplicities 1, 3, 5)
     Status:   Gauge
     STATUS: 17 Qed, 0 Admitted, 0 new axioms
@@ -44,9 +44,9 @@ Definition transfer_eigenvalue (j : nat) (beta : Q) (M : nat) : Q :=
 Definition lambda2 (beta : Q) (M : nat) : Q :=
   transfer_eigenvalue 2 beta M.
 
-(** Concrete: λ₂(β=1, M=0) is a definite finite ratio (June 2026: was the
-    semi-vacuous `exists v, _ == v /\ 0 < v` — the positivity half lives in
-    lambda2_positive_b1 below; here the by-type finiteness). *)
+(** The statement holds for every rational number: it says only that λ₂(β=1, M=0)
+    is of type Q. The value is 1/384 - 1/46080 = 119/46080 (computed by hand,
+    not a theorem here); positivity is lambda2_positive_b1 below. *)
 Lemma lambda2_b1_M0_value :
   exists (num : Z) (den : BinNums.positive), lambda2 1 0 = num # den.
 Proof.
@@ -192,7 +192,7 @@ Proof.
   rewrite gap_3x3_b1_M0. lra.
 Qed.
 
-(** Gap at M=1: higher M gives more precise gap *)
+(** The gap at M=1 is positive *)
 Lemma gap_3x3_M1_positive : 0 < gap_3x3 1 1.
 Proof.
   unfold gap_3x3, transfer_eigenvalue, bessel_partial, bessel_term,
@@ -204,14 +204,14 @@ Qed.
 (*  SYNTHESIS                                                          *)
 (* ================================================================== *)
 
-(** ★ COMPARISON TABLE:
-    Observable        2×2 (current)        3×3 (new)
-    Z(β=1,M=0)       t₀+3t₁              t₀+3t₁+5λ₂ (larger, closer to true Z)
-    ⟨P⟩(β=1,M=0)    P₀=1/2              weighted average (more precise)
-    gap(β=1,M=0)     289/384=0.7526       same at given M
+(** COMPARISON TABLE:
+    Observable        two weights          three weights
+    Z(β=1,M=0)       t₀+3t₁              t₀+3t₁+5λ₂ (larger: Z_3x3_gt_Z_2x2)
+    ⟨P⟩(β=1,M=0)    P₀=1/2 (j=0 only)   weighted average (value not stated)
+    gap(β=1,M=0)     289/384=0.7526       same formula, λ₂ does not enter
 
-    The j=2 eigenvalue λ₂ is small but its 5× multiplicity (2·2+1=5)
-    makes it non-negligible for Z and ⟨P⟩. *)
+    The term 5λ₂ = 119/9216 ≈ 0.0129 is about 1 percent of Z₃ ≈ 1.2551
+    (numerical values, not theorems). *)
 
 Theorem transfer_3x3_summary :
   (* λ₂ exists and is small *)

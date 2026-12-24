@@ -1,16 +1,16 @@
-(** * DeeperPhysicsSynthesis.v -- Grand synthesis of 4 deeper physics extensions
+(** * DeeperPhysicsSynthesis.v -- Numerical facts from four files side by side
     Elements: error correction, ionization, general relativity, cosmology
-    Roles:    all four arise from modes on finite graphs
-    Rules:    one root (graph vibrations) → four branches of physics
+    Roles:    all four read as modes on finite graphs (intended; not proved)
+    Rules:    one root → four branches (intended); in the file: numerical facts
     STATUS:   8 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 
-    GRAND SYNTHESIS: FOUR DEEPER EXTENSIONS FROM ONE ROOT.
+    FOUR GROUPS OF NUMERICAL FACTS; ONE ROOT IS A READING.
     B1. Error Correction = mode protection via boundary overlap + code distance
     B2. Ionization = bound/free classification via sign of effective energy
-    B3. General Relativity = curvature as degree deviation from average
+    B3. Curvature = degree deviation from average (read as General Relativity)
     B4. Cosmology = expanding graph with matter dilution + vacuum dominance
-    All derived from the same vibration mode structure on a finite graph.
+    The four imported files share no common graph and no common modes.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List PeanoNat.
@@ -45,7 +45,7 @@ Qed.
 Theorem branch2_ionization :
   (* Ground state is bound *)
   nth_energy 0%nat < 0 /\
-  (* Excited states are free *)
+  (* The next value of the typed-in list is positive *)
   nth_energy 1%nat > 0 /\
   (* Exactly 1 bound state *)
   n_bound = 1%nat /\
@@ -63,11 +63,11 @@ Qed.
 (* ================================================================ *)
 
 Theorem branch3_general_relativity :
-  (* Regular graph is flat *)
+  (* Equal degrees 2, 2, 2, 2: the deviations sum to 0 *)
   scalar_curvature (curvatures cycle4_degrees (avg_degree cycle4_degrees 4%nat)) == 0 /\
-  (* Mass creates curvature *)
+  (* Degree 3 is above the average 9/4 of the list 3, 2, 2, 2 *)
   curvature_at 3 (avg_degree dense_degrees 4%nat) > 0 /\
-  (* Total curvature = 0 (constraint) *)
+  (* Deviations from the average sum to 0, as for any list *)
   scalar_curvature (curvatures dense_degrees (avg_degree dense_degrees 4%nat)) == 0.
 Proof.
   split. { exact total_curvature_zero_cycle4. }
@@ -84,9 +84,9 @@ Theorem branch4_cosmology :
   hubble 100%nat 110%nat > 0 /\
   (* Matter dilutes *)
   matter_density_cosm 10%nat 100%nat > matter_density_cosm 10%nat 200%nat /\
-  (* Dark energy dominates late *)
+  (* 10/100 < 1/2 (read: dark energy dominates late) *)
   matter_density_cosm 10%nat 100%nat < vacuum_density_cosm /\
-  (* Matter dominates early *)
+  (* 10/2 > 1/2 (read: matter dominates early) *)
   matter_density_cosm 10%nat 2%nat > vacuum_density_cosm.
 Proof.
   split. { exact expansion_positive. }
@@ -96,7 +96,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 5: Four directions connected                             *)
+(*  THEOREM 5: Four facts, one from each file                       *)
 (* ================================================================ *)
 
 Theorem four_directions_connected :
@@ -116,16 +116,16 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 6: Full physics tree                                     *)
+(*  THEOREM 6: Four more values                                     *)
 (* ================================================================ *)
 
 Theorem full_physics_tree :
-  (* 20+ concepts from graph modes:
-     EC: boundary_overlap, code_distance, code_rate, distance_as_Q, protection
-     Ionization: effective_energies, bound/free, n_bound, ionization_energy, coulomb_potential
-     GR: vertex_degree, avg_degree, curvature_at, scalar_curvature, curvatures
-     Cosmology: hubble, matter_density, vacuum_density, total_density, expansion
-     All defined from the same Q-arithmetic on finite graphs. *)
+  (* Names defined in the four files (there is no common graph):
+     EC: boundary_overlap, code_distance, code_rate, distance_as_Q
+     Ionization: effective_energies_4, nth_energy, n_bound, ionization_energy, coulomb_potential
+     GR: avg_degree, curvature_at, curvatures, scalar_curvature
+     Cosmology: hubble, matter_density_cosm, vacuum_density_cosm, total_density_cosm
+     Each group is defined separately over Q. *)
   boundary_overlap 0 8 == 0 /\
   n_bound = 1%nat /\
   avg_degree cycle4_degrees 4%nat == 2 /\
@@ -138,7 +138,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 7: Project total                                         *)
+(*  THEOREM 7: One value from each file                             *)
 (* ================================================================ *)
 
 Theorem project_total :

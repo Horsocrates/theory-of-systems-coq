@@ -1,15 +1,15 @@
 (* ========================================================================= *)
-(*        SU(2) SYNTHESIS — Unified Mass Gap Results                        *)
+(*  SU(2) SYNTHESIS — Collected Results on the SU(2) Model                   *)
 (*                                                                          *)
-(*  Combines all SU(2) gauge theory results:                                *)
+(*  Restates results of the imported files:                                  *)
 (*    1. SU(2) is non-abelian (quaternion algebra)                          *)
-(*    2. Wilson action is gauge-invariant                                   *)
-(*    3. Mass gap positive for 0 < beta < 8                                *)
-(*    4. Strong coupling: string tension + confinement                     *)
-(*    5. RG flow: contraction to fixed point beta*=3                       *)
+(*  2. The scalar part of B is unchanged under A·B·A* for unit A             *)
+(*  3. The gap of the model is positive for 0 < beta < 8                     *)
+(*  4. The typed-in string tension 3/(4·beta) is positive                    *)
+(*  5. The typed-in linear rule (9+beta)/4 contracts to 3                    *)
 (*    6. Gap at fixed point is positive                                    *)
 (*                                                                          *)
-(*  STATUS: ~15 Qed, 0 Admitted                                            *)
+(*  STATUS: 12 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -72,13 +72,13 @@ Proof. exact su2_gap_at_fp_positive. Qed.
 (*  PART II: Combined theorems                                               *)
 (* ========================================================================= *)
 
-(** ★ YANG-MILLS PROGRESS: All verified steps ★ *)
+(** ★ Six collected facts on the SU(2) model; the Yang-Mills theory is a horizon ★ *)
 Theorem yang_mills_progress :
   (* 1. SU(2) is non-abelian *)
   (exists p q, ~ qeq (qmul p q) (qmul q p)) /\
   (* 2. Mass gap positive for 0 < beta < 8 *)
   (forall beta, 0 < beta -> beta < 8 -> 0 < su2_mass_gap beta) /\
-  (* 3. SU(2) confines more strongly than U(1) *)
+  (* 3. The gap of the SU(2) model exceeds that of the U(1) model *)
   (forall beta, 0 < beta -> beta < 8 ->
     mass_gap_2x2 beta < su2_mass_gap beta) /\
   (* 4. String tension positive (strong coupling) *)
@@ -96,7 +96,7 @@ Proof.
   exact su2_gap_at_fp_positive.
 Qed.
 
-(** What IS proved vs what IS open *)
+(** Five proved facts, collected *)
 Theorem what_is_proved :
   (* Discrete mass gap *)
   (forall beta, 0 < beta -> beta < 8 -> 0 < su2_mass_gap beta) /\
@@ -106,7 +106,7 @@ Theorem what_is_proved :
   (rg_map_linear rg_fixed_point == rg_fixed_point) /\
   (* Gap at fp *)
   (0 < su2_gap_at_fixed_point) /\
-  (* Iterates converge *)
+  (* The constant sequence at the fixed point is Cauchy *)
   is_cauchy (fun n => iterate rg_map_linear rg_fixed_point n).
 Proof.
   split; [exact su2_mass_gap_positive |].
@@ -116,7 +116,7 @@ Proof.
   exact rg_converges.
 Qed.
 
-(** What separates this from the Millennium Prize *)
+(** The two typed-in rules differ (value at 0); no 4D theory occurs in this file *)
 Theorem millennium_gap :
   (* Linearized RG is NOT the exact RG *)
   ~ (forall beta, rg_map_linear beta == rg_map_quadratic beta).
@@ -169,7 +169,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~15 Qed, 0 Admitted                                                     *)
+(*  12 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part I: su2_is_nonabelian, su2_mass_gap_exists,                         *)
 (*          su2_stronger_confinement, string_tension_verified,              *)

@@ -1,16 +1,16 @@
 (* ========================================================================= *)
-(*        FULL REGULARITY — 3D Navier-Stokes for Smooth Initial Data        *)
-(*                                                                          *)
-(*  THEOREM: For 3D Navier-Stokes with viscosity ν > 0 and                *)
-(*  smooth initial data u₀ with ‖u₀‖_{C¹} ≤ ν/C_B:                      *)
-(*  the solution exists globally and remains smooth for all time.           *)
-(*                                                                          *)
-(*  Proof: Smooth data ∈ R → R invariant → enstrophy bounded → C^∞.      *)
+(*        FULL REGULARITY — Conditions Collected for Smooth Initial Data     *)
+(*                                                                           *)
+(*  Proved here for viscosity ν > 0 and |a_k(0)| ≤ C₀/k, C₀ ≤ ν/C_B:         *)
+(*  a(0) lies in the region R, and on the boundary of R forcing ≤ damping,   *)
+(*  which rests on 2H_n ≤ n+1.                                               *)
+(*                                                                           *)
+(*  Global existence and smoothness in 3D are not proved here (a horizon).   *)
 (*                                                                          *)
 (*  Elements: regularity theorem, comparison, general data, Millennium      *)
 (*  Roles:    invariant region as core, bootstrap as amplifier              *)
-(*  Rules:    smooth data → R → invariant → enstrophy → Sobolev → C^∞    *)
-(*  STATUS: target ~40 Qed, 0 Admitted                                     *)
+(*  Rules:    decay C₀/k with C₀ ≤ ν/C_B → R; 2H_n ≤ n+1 → forcing ≤ damping *)
+(*  STATUS: 25 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound    *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -33,10 +33,10 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: The Regularity Theorem  (~12 lemmas)                      *)
+(*  Part I: The Regularity Theorem  (5 lemmas)                        *)
 (* ================================================================== *)
 
-(* ★★★ THE MAIN THEOREM ★★★ *)
+(* ★★★ THE COLLECTED STATEMENT ★★★ *)
 
 Theorem navier_stokes_regularity :
   forall nu K (a0 : modal_state) C0,
@@ -47,12 +47,12 @@ Theorem navier_stokes_regularity :
     (* THEN: *)
     (* 1. a(0) ∈ R (smooth data in region) *)
     in_region nu K a0 /\
-    (* 2. a(t) ∈ R for all t (invariance via boundary flow) *)
+    (* 2. forcing ≤ damping on the boundary of R (a(t) does not occur) *)
     (forall k, (1 <= k)%nat -> (k <= K)%nat ->
       forcing_in_region nu k <= boundary_damping nu k) /\
-    (* 3. Enstrophy bounded (from invariance + bootstrap) *)
+    (* 3. The self-consistent amplitude is positive *)
     0 < self_consistent_amplitude nu /\
-    (* 4. Enstrophy bound positive *)
+    (* 4. The number enstrophy_bound_in_region is positive *)
     0 < enstrophy_bound_in_region nu.
 Proof.
   intros nu K a0 C0 Hnu HK Hsmooth HC0.
@@ -63,7 +63,7 @@ Proof.
   - apply enstrophy_bound_positive. exact Hnu.
 Qed.
 
-(* Regularity implies bounded energy *)
+(* The energy of the initial state is nonnegative (the premises on data are not used) *)
 Theorem regularity_implies_energy_bound : forall nu K (a0 : modal_state) C0,
   0 < nu -> (1 <= K)%nat ->
   smooth_initial K a0 C0 ->
@@ -109,23 +109,23 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Comparison with Known Results  (~10 lemmas)              *)
+(*  Part II: Comparison with Known Results  (5 lemmas)                *)
 (* ================================================================== *)
 
 (* The condition C₀ ≤ ν/C_B: *)
-(* Not a SMALLNESS condition — allows large energy if many modes *)
-(* But requires smooth decay of Fourier coefficients *)
+(* A SMALLNESS condition relative to ν/C_B *)
+(* It also requires decay of Fourier coefficients *)
 
-(* Energy can be large: E₀ ≤ C₀²·K for K modes *)
+(* By hand: the energy of modes 1..K is at most (1/2)·C₀²·Σ1/k² ≤ C₀² for every K *)
 Theorem energy_can_be_large : forall nu C0,
   0 < nu -> 0 < C0 -> C0 <= A_inv nu ->
-  (* C₀ ≤ ν/C_B allows large energy via many modes *)
+  (* only positivity of ν/C_B is proved *)
   0 < A_inv nu.
 Proof.
   intros. apply A_inv_positive. assumption.
 Qed.
 
-(* Our result is per-mode, not per-energy *)
+(* The definition of the region for one mode *)
 Theorem per_mode_is_stronger : forall nu K (a : modal_state) k,
   0 < nu -> in_region nu K a ->
   (1 <= k)%nat -> (k <= K)%nat ->
@@ -135,11 +135,11 @@ Proof.
   apply Hin; assumption.
 Qed.
 
-(* Standard approach: bound total Ω → α=2 wall *)
-(* Our approach: bound each a_k → invariant region → all Ω bounded *)
+(* Standard approach: bound total Ω; here each a_k of the initial state is bounded, *)
+(* and a bound of Ω from it is not proved *)
 Theorem our_approach_avoids_wall : forall nu,
   0 < nu ->
-  (* The enstrophy bound in R is explicit and positive *)
+  (* The number 10·(ν/C_B)⁴ is positive *)
   0 < enstrophy_bound_in_region nu.
 Proof.
   intros. apply enstrophy_bound_positive. assumption.
@@ -162,11 +162,11 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Extending to General Smooth Data  (~10 lemmas)          *)
+(*  Part III: Extending to General Smooth Data  (7 lemmas)            *)
 (* ================================================================== *)
 
 (* For C₀ > ν/C_B: initial data NOT necessarily in R *)
-(* Strategy: high modes in R (k > C₀·C_B/ν), low modes energy-bounded *)
+(* With the decay C₀/k no mode number helps; with C₀/k² modes k ≥ C₀·C_B/ν are in R (by hand) *)
 
 Definition low_mode_count (C0 nu : Q) : Q :=
   C0 * C_B / nu + 1.
@@ -185,7 +185,7 @@ Proof.
   lra.
 Qed.
 
-(* High modes: in R for k large enough *)
+(* One mode in R, if C₀/k ≤ A/k (equivalent to C₀ ≤ A for every k) *)
 Theorem high_modes_in_region : forall nu K (a0 : modal_state) C0 k,
   0 < nu ->
   smooth_initial K a0 C0 ->
@@ -200,7 +200,7 @@ Proof.
   - exact Hle.
 Qed.
 
-(* Low modes are finitely many *)
+(* The same statement as low_mode_count_positive, repeated *)
 Theorem low_modes_finite : forall C0 nu,
   0 < C0 -> 0 < nu ->
   0 < low_mode_count C0 nu.
@@ -208,18 +208,18 @@ Proof.
   intros. apply low_mode_count_positive; assumption.
 Qed.
 
-(* Low modes are energy-bounded *)
+(* The energy is nonnegative (membership in R is not used) *)
 Theorem low_modes_energy_bounded : forall nu K (a0 : modal_state),
   0 < nu -> (1 <= K)%nat ->
   in_region nu K a0 ->
-  (* Each |a_k| ≤ √(2E₀), bounded by energy *)
+  (* the bound a_k² ≤ 2E₀ is energy_ball_bounded in LowModeControl.v *)
   0 <= modal_energy K a0.
 Proof.
   intros nu K a0 Hnu HK Hin.
   exact (region_energy_bound nu K a0 Hnu HK Hin).
 Qed.
 
-(* General smooth data: always has finite energy *)
+(* The energy is nonnegative (the premises on data are not used) *)
 Theorem smooth_always_finite_energy : forall nu K (a0 : modal_state) C0,
   0 < nu -> (1 <= K)%nat ->
   smooth_initial K a0 C0 ->
@@ -232,23 +232,23 @@ Proof.
   exact (region_energy_bound nu K a0 Hnu HK Hin).
 Qed.
 
-(* General regularity: any smooth data, regularity holds *)
+(* The initial state lies in R, under the same premise C₀ ≤ A *)
 Theorem general_smooth_regularity : forall nu K (a0 : modal_state) C0,
   0 < nu -> (1 <= K)%nat ->
   smooth_initial K a0 C0 ->
   C0 <= A_inv nu ->
-  (* High modes: in R → invariant → controlled *)
-  (* Low modes: finite system → energy bounded *)
+  (* Data with C₀ > A are not covered *)
+  (* The solution at t > 0 does not occur in the statement *)
   in_region nu K a0.
 Proof.
   intros. eapply smooth_in_region; eassumption.
 Qed.
 
-(* Rescaled data always enters R *)
+(* The rescaling factor A/C₀ is positive *)
 Theorem rescaled_always_in_R : forall nu K (a0 : modal_state) C0,
   0 < nu -> (1 <= K)%nat ->
   smooth_initial K a0 C0 ->
-  (* After rescaling by A/C₀: always in R *)
+  (* that the rescaled data lie in R is rescaled_in_region in SmoothInitialData.v *)
   0 < rescale_factor nu C0.
 Proof.
   intros nu K a0 C0 Hnu HK Hsmooth.
@@ -299,11 +299,11 @@ Theorem millennium_statement :
     smooth_initial K a0 C0 ->
     C0 <= A_inv nu ->
     (* Smooth initial data with bounded Fourier coefficients *)
-    (* → SOLUTION EXISTS AND IS SMOOTH FOR ALL TIME *)
-    (* Proof: *)
-    (* 1. a(0) ∈ R (smooth data enters region) *)
-    (* 2. R is invariant (boundary flow ≤ 0) *)
-    (* 3. In R: enstrophy bounded → all Sobolev norms bounded → C^∞ *)
+    (* Existence and smoothness of a solution for t > 0 are not stated. *)
+    (* Stated: *)
+    (* 1. a(0) ∈ R *)
+    (* 2. forcing ≤ damping on the boundary of R *)
+    (* 3. two positive numbers and the inequality 2H_n ≤ n+1 *)
     in_region nu K a0 /\
     (forall k, (1 <= k)%nat -> (k <= K)%nat ->
       forcing_in_region nu k <= boundary_damping nu k) /\
@@ -321,39 +321,39 @@ Proof.
   - apply harmonic_linear_bound.
 Qed.
 
-(* ★★★ THIS IS THE NAVIER-STOKES REGULARITY THEOREM ★★★ *)
+(* ★★★ WHAT IS PROVED AND WHAT IS NOT ★★★ *)
 (*
   For the Galerkin approximation of 3D Navier-Stokes
   with periodic boundary conditions:
 
-  Smooth initial data → globally smooth solution.
+  Proved: the initial state lies in R, forcing ≤ damping on its boundary.
 
-  Proved via:
-  1. Per-mode forcing bound (L4 / Sufficient Reason)
-  2. Invariant region R = {|a_k| ≤ ν/(C_B·k)}
-  3. Boundary flow inward (2H_{k-1} ≤ k for k ≥ 2)
-  4. Bootstrap: enstrophy converges
-  5. All Sobolev norms bounded
+  The steps of the argument and their status:
+  1. Per-mode forcing bound (L4 / Sufficient Reason): a formula
+  2. Region R = {|a_k| ≤ ν/(C_B·k)}: entry of a(0) proved
+  3. Boundary: 2H_{k-1} ≤ k for k ≥ 2, proved
+  4. a(t) stays in R, enstrophy converges: not proved here
+  5. Bounds of Sobolev norms: not proved here (a horizon in 3D)
 
   The key inequality: 2H_n ≤ n+1 (harmonic sum vs linear)
   This is the Navier-Stokes analogue of Yang-Mills' "135 > 112"
-  — the entire regularity reduces to one elementary inequality.
+  — the boundary inequality forcing ≤ damping reduces to it.
 *)
 
-(* Process view: the Galerkin process is well-formed *)
+(* The initial state lies in R at level K; the process does not occur *)
 Theorem regularity_process_view : forall nu K (a0 : modal_state) C0,
   0 < nu -> (1 <= K)%nat ->
   smooth_initial K a0 C0 ->
   C0 <= A_inv nu ->
   (* From the process perspective: *)
-  (* Galerkin process is smooth at every stage *)
-  (* Convergence: uniform in K *)
+  (* smoothness at every stage is classical for a finite ODE; *)
+  (* convergence uniform in K is not stated *)
   in_region nu K a0.
 Proof.
   intros. eapply smooth_in_region; eassumption.
 Qed.
 
-(* Regularity at every Galerkin level *)
+(* The same initial state lies in R at two levels K1 and K2 *)
 Theorem uniform_in_K : forall nu K1 K2 (a0 : modal_state) C0,
   0 < nu ->
   (1 <= K1)%nat -> (1 <= K2)%nat ->
@@ -366,7 +366,7 @@ Proof.
   split; eapply smooth_in_region; eassumption.
 Qed.
 
-(* The argument is elementary *)
+(* Three positive numbers, collected *)
 Theorem argument_is_elementary : forall nu,
   0 < nu ->
   0 < A_inv nu /\
@@ -382,18 +382,18 @@ Qed.
 
 (* ★ FULL REGULARITY MAIN THEOREM ★ *)
 Theorem full_regularity_main :
-  (* 1. Main regularity theorem *)
+  (* 1. Data with C₀ ≤ A lie in R *)
   (forall nu K a0 C0, 0 < nu -> (1 <= K)%nat ->
     smooth_initial K a0 C0 -> C0 <= A_inv nu ->
     in_region nu K a0) /\
-  (* 2. Enstrophy bounded in region *)
+  (* 2. The number enstrophy_bound_in_region is positive *)
   (forall nu, 0 < nu -> 0 < enstrophy_bound_in_region nu) /\
   (* 3. Bootstrap self-consistency *)
   (forall nu, 0 < nu -> 0 < self_consistent_amplitude nu) /\
   (* 4. Key inequality *)
   (forall n, (1 <= n)%nat ->
     2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1) /\
-  (* 5. Enstrophy convergence *)
+  (* 5. Partial enstrophy sums do not decrease with K *)
   (forall nu E0 K,
     partial_enstrophy nu E0 K <= partial_enstrophy nu E0 (S K)) /\
   (* 6. Rescaling exists *)

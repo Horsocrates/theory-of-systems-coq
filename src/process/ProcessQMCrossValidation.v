@@ -55,4 +55,4 @@ Proof.
   - exact ising_eigenval_0_at_J1.
 Qed.
 
-Definition qm_xv_count := 7%nat.
+(* 24.12.2026: the counter qm_xv_count := 7 was removed: it did not equal the number of statements proved in this file (8). *)

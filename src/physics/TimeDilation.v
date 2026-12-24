@@ -5,20 +5,20 @@
     STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
-    ★★★★ TIME DILATION FROM GRAPH GEOMETRY
-    FROM: Graph with N steps total, k steps spatial
-    DERIVE: proper_time² = N² - k² (discrete Minkowski)
+    PROPER TIME BY COUNTING STEPS
+    GIVEN: N steps in total, k of them spatial
+    DEFINED: proper_time² = N² - k² (discrete Minkowski form)
     → k=0: rest frame, full proper time
     → k=N: lightlike, zero proper time
     → Pythagorean triples give exact integer proper times
-    → Newton's method converges to √(τ²)
+    → Newton's method for √(τ²): one exact case; convergence is not proved
 
     NOTE: the triples below ((5,3,4), (5,4,3), (13,5,12)) are the 3-4-5 and
     5-12-13 families, now systematically DERIVED in stdlib/PythagoreanTriples.v
     (3-4-5 = param(1/2), 5-12-13 = param(1/5)) — no longer ad hoc constants.
 
-    NOT DERIVED: continuous Lorentz transformations, exact c.
-    DERIVED: discrete time dilation structure from counting.
+    NOT IN THE FILE: continuous Lorentz transformations, exact c, a graph.
+    The formula N² - k² is a definition; its signs and examples are proved.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -107,7 +107,7 @@ Qed.
 Lemma concrete_3_4_5 : proper_time_sq 5 4 == 9.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Faster motion → less proper time *)
+(** One example of faster motion with less proper time: N = 5, k = 3 against k = 4 *)
 Lemma dilation_monotone : proper_time_sq 5 3 > proper_time_sq 5 4.
 Proof. vm_compute. reflexivity. Qed.
 

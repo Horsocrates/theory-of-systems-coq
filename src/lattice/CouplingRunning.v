@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (*                     COUPLING RUNNING                                      *)
-(*           Running coupling as process, alpha notation                     *)
+(*           Two typed-in values of a coupling and their inverses            *)
 (*                                                                          *)
 (*  Part of: Theory of Systems - Coq Formalization (E/R/R Framework)        *)
 (*                                                                          *)
@@ -13,12 +13,12 @@
 (*  E/R/R INTERPRETATION:                                                   *)
 (*  =====================                                                   *)
 (*                                                                          *)
-(*  The running coupling alpha(n) is a P4 process (nat -> Q):              *)
+(*  Intended triad; alpha(n) as a process nat -> Q is a horizon here:        *)
 (*                                                                          *)
 (*    Elements = coupling values alpha(0)=1, alpha(1)=1/5                   *)
 (*    Roles    = alpha (coupling) vs alpha_inv (inverse coupling)            *)
-(*    Rules    = alpha decreases, alpha_inv grows linearly with beta=4,     *)
-(*               extrapolation gives alpha_inv(14) = 57                     *)
+(*    Rules    = alpha decreases on one step, alpha_inv differs by 4;        *)
+(*               the arithmetic 1 + 4 * 14 = 57                              *)
 (*                                                                          *)
 (* ========================================================================= *)
 
@@ -68,7 +68,7 @@ Qed.
 (* ===== Synthesis ===== *)
 
 Lemma coupling_running_synthesis :
-  (* Running coupling is a well-defined P4 process *)
+  (* Two values of the coupling: the second is below the first *)
   alpha_running_1 < alpha_running_0 /\
   0 < alpha_running_1 /\
   alpha_inv_1 - alpha_inv_0 == 4 /\

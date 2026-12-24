@@ -2,14 +2,14 @@
 (*        COUPLED 2D — Transfer Matrix with Spatial Plaquette                 *)
 (*                                                                            *)
 (*  Two spatial links coupled by a spatial plaquette.                          *)
-(*  This is the minimal 2+1D model:                                           *)
+(*  A 4×4 model on the four states of two links:                             *)
 (*    α = 1 - β/8    (temporal off-diagonal, from 1+1D)                      *)
 (*    γ = 1 - β/16   (spatial weight from plaquette)                          *)
 (*    T₂D = 4×4 matrix with entries involving α and γ                        *)
 (*                                                                            *)
-(*  At β=8 (α=0, γ=1/2): T₂D is diagonal with {1, 1/4, 1/4, 1}            *)
-(*                                                                            *)
-(*  STATUS: ~22 Qed, 0 Admitted                                              *)
+(*  At β=8 (α=0, γ=1/2): diagonal entries 1, 1/4, 1/4, 1; entries 01, 02,    *)
+(*  03, 12 are 0 (eight entries are computed)                                *)
+(*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -126,7 +126,7 @@ Proof. unfold t4_entry, alpha_2d, gamma_2d, Qeq. simpl. lia. Qed.
 Lemma t4_33_at_8 : t4_entry 8 3 3 == 1.
 Proof. unfold t4_entry. lra. Qed.
 
-(** Summary: T₂D at β=8 is diagonal with {1, 1/4, 1/4, 1} *)
+(** Summary at β=8: diagonal entries 1, 1/4, 1/4, 1 and zeros at 01 and 12 *)
 Theorem coupled_2d_diagonal_at_8 :
   t4_entry 8 0 0 == 1 /\
   t4_entry 8 0 1 == 0 /\
@@ -172,7 +172,7 @@ Definition t4_apply (beta : Q) (v : vec4) (i : nat) : Q :=
   t4_entry beta i 0%nat * v 0%nat + t4_entry beta i 1%nat * v 1%nat +
   t4_entry beta i 2%nat * v 2%nat + t4_entry beta i 3%nat * v 3%nat.
 
-(** |−⟩ = (1, 0, 0, -1): antisymmetric under link swap *)
+(** |−⟩ = (1, 0, 0, -1): antisymmetric under the shift of both links by ½ (s₀ ↔ s₃) *)
 Definition v_minus : vec4 := fun i =>
   match i with O => 1 | S O => 0 | S (S O) => 0 | S (S (S O)) => -(1) | _ => 0 end.
 
@@ -185,7 +185,7 @@ Definition v_q : vec4 := fun i =>
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~22 Qed, 0 Admitted                                                       *)
+(*  19 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: alpha_at_0, alpha_at_8, alpha_positive,                           *)
 (*          gamma_at_0, gamma_at_8, gamma_positive, gamma_lt_one (7)          *)

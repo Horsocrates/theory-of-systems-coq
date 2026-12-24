@@ -1,4 +1,4 @@
-(** * HeCoulombIntegral.v -- Two-electron Coulomb and exchange integrals for He
+(** * HeCoulombIntegral.v -- Electron repulsion for He at one exponent: the formula 5*alpha/8
     Elements: he_coulomb_J, he_coulomb_scaled, coulomb_repulsion properties
     Roles:    Electron-electron repulsion integrals for 1s STOs over Q
     Rules:    J(alpha) = 5*alpha/8 for same-exponent 1s; scaling laws verified
@@ -68,7 +68,7 @@ Definition he_JV_ratio : Q :=
 Lemma he_JV_ratio_value : he_JV_ratio == 5#16.
 Proof. vm_compute. reflexivity. Qed.
 
-(** J/|V| < 1: repulsion is always less than attraction *)
+(** J/|V| = 5/16 < 1, where V is the attraction of one electron (alpha = 27/16) *)
 Lemma he_JV_ratio_less_one : he_JV_ratio < 1.
 Proof. unfold he_JV_ratio. vm_compute. reflexivity. Qed.
 
@@ -79,12 +79,12 @@ Proof. unfold he_JV_ratio. vm_compute. reflexivity. Qed.
 (** For CI we need Coulomb integrals between different configurations.
     For configurations using same-exponent 1s^2:
     J_ii = 5*alpha_i/8 (diagonal)
-    The cross integral J_12 involves non-trivial angular integration.
-    For our model CI, we define J_cross as a specific Q coupling. *)
+    A cross integral of two 1s orbitals has no angular part and is also a rational formula;
+    it is not computed here: J_cross is typed in as 3/256, a number of the model. *)
 
 Definition he_J_cross : Q := 3#256.
 
-(** J_cross is much smaller than diagonal J values *)
+(** The typed-in number 3/256 is less than J at alpha = 27/16 *)
 Lemma he_J_cross_small : he_J_cross < he_coulomb_J he_alpha_1.
 Proof.
   assert (HJ: he_coulomb_J he_alpha_1 == 135#128) by (vm_compute; reflexivity).

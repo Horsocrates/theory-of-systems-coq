@@ -1,7 +1,7 @@
 (** * GoldenCritical.v -- The golden mean matrix as critical point of the transition
     Elements: golden_det, golden_abs_det, golden_trace, golden_disc, Fibonacci values
-    Roles:    ε=1/2 is the unique critical point where |det|=1 and Fibonacci emerges
-    Rules:    Critical = neither growing nor shrinking; golden ratio is the fixed point
+    Roles:    At ε=1/2 the determinant has modulus 1 and the powers give Fibonacci
+    Rules:    Exact values at ε=1/2; the golden ratio is a role-limit, not an object here
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -16,7 +16,7 @@ From ToS Require Import stdlib.TransitionFamily.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  GOLDEN = CRITICAL POINT                                             *)
+(*  THE GOLDEN MATRIX: ε = 1/2, |det| = 1 (called critical here)      *)
 (* ================================================================== *)
 
 (** det(golden) = -1 *)
@@ -74,8 +74,8 @@ Proof. vm_compute. reflexivity. Qed.
 (*  | |det|          |  0              |  1                |  2         *)
 (*  | trace          |  2              |  1                |  0         *)
 (*  | discriminant   |  4              |  5                |  8         *)
-(*  | G_{00} growth  |  2^K            | Fibonacci         | oscillate  *)
-(*  | phase          |  dissipative    | critical          | expanding  *)
+(*  | G_{00}(K),K>=1 |  2^(K-1)        | Fibonacci         | 1,2,2,4,4  *)
+(*  | name used here |  dissipative    | critical          | expanding  *)
 (* ================================================================== *)
 
 (* ================================================================== *)

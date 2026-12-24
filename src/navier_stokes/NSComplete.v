@@ -1,13 +1,13 @@
 (* ========================================================================= *)
-(*        NS COMPLETE — Final Synthesis and Publication Summary              *)
-(*                                                                          *)
-(*  This file collects ALL Navier-Stokes results, states them precisely,   *)
-(*  and identifies the exact gap to the Millennium Prize.                   *)
-(*                                                                          *)
-(*  Elements: unconditional + conditional results, wall, P4, publication   *)
-(*  Roles:    synthesis as clarity, honesty as scientific value             *)
-(*  Rules:    proved -> conditional -> wall -> P4 -> summary               *)
-(*  STATUS: target ~35 Qed, 0 Admitted                                     *)
+(*        NS COMPLETE — Summary of the Navier-Stokes Line                    *)
+(*                                                                           *)
+(*  This file collects facts of the neighbouring files and names where the   *)
+(*  argument stops. Regularity in 3D is not proved: a horizon.               *)
+(*                                                                           *)
+(*  Elements: energy bound, harmonic bound, threshold nu/C_B, numbers        *)
+(*  Roles:    proved, conditional and not proved kept apart                  *)
+(*  Rules:    positivity of the numbers; 2H_n <= n+1; energy premise         *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound    *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -37,10 +37,10 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: Unconditional Results  (~10 lemmas)                       *)
+(*  Part I: Unconditional Results  (7 lemmas)                         *)
 (* ================================================================== *)
 
-(* U1: Energy bounded *)
+(* U1: Energy at most initial, if it does not grow from step to step *)
 Theorem ns_u1_energy : forall (p : galerkin_process),
   process_energy_bounded p ->
   forall K n, process_energy p K n <= process_initial_energy p K.
@@ -48,14 +48,14 @@ Proof.
   intros p Hp K n. apply process_energy_le_initial. apply Hp.
 Qed.
 
-(* U2: 2D regularity unconditional *)
+(* U2: The number enstrophy_bound_in_region is positive *)
 Theorem ns_u2_2d : forall nu,
   0 < nu ->
-  (* Enstrophy bound positive — key to 2D regularity *)
+  (* the 2D case (stretching set to 0) is in Vorticity.v, not here *)
   0 < enstrophy_bound_in_region nu.
 Proof. intros. apply enstrophy_bound_positive; assumption. Qed.
 
-(* U3: Integrated enstrophy bounded *)
+(* U3: The number E0/(2*nu) is positive *)
 Theorem ns_u3_integrated : forall E0 nu,
   0 < E0 -> 0 < nu ->
   0 < integrated_enstrophy_bound E0 nu.
@@ -63,32 +63,32 @@ Proof.
   intros. apply integrated_bound_positive; assumption.
 Qed.
 
-(* U4: Blowup set measure zero *)
+(* U4: The same statement as U3 *)
 Theorem ns_u4_fatou : forall E0 nu,
   0 < E0 -> 0 < nu ->
-  (* liminf_K Omega_K(t) < inf for a.e. t *)
+  (* a counting bound for steps with large enstrophy is in FatouRegularity.v *)
   0 < integrated_enstrophy_bound E0 nu.
 Proof.
   intros. apply integrated_bound_positive; assumption.
 Qed.
 
-(* U5: Each Galerkin level smooth *)
+(* U5: The premise 0 < nu repeated *)
 Theorem ns_u5_galerkin : forall nu K,
   0 < nu -> (1 <= K)%nat ->
-  (* Finite ODE, energy bounded -> global existence *)
+  (* Finite ODE, energy bounded -> global existence: classical, not proved here *)
   0 < nu.
 Proof. intros; assumption. Qed.
 
-(* U6: Resolution regularity *)
+(* U6: The value of the scheme euler_evolve is a fraction *)
 Theorem ns_u6_resolution :
-  (* u_K exists, is smooth, computable for each K *)
+  (* true of every number in Q; the scheme has no nonlinear term *)
   forall nu K N n (a0 : modal_state) k,
   exists (num : Z) (den : BinNums.positive), euler_evolve nu K N n a0 k = num # den.
 Proof.
   intros. destruct (euler_evolve nu K N n a0 k) as [num den]. exists num, den. reflexivity.
 Qed.
 
-(* All unconditional results collected *)
+(* Collected: three positive numbers and the harmonic bound *)
 Theorem ns_unconditional : forall E0 nu,
   0 < E0 -> 0 < nu ->
   (* Energy *) 0 < E0 /\
@@ -105,19 +105,19 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Conditional Results  (~10 lemmas)                        *)
+(*  Part II: Conditional Results  (6 lemmas)                          *)
 (* ================================================================== *)
 
-(* C1: Per-mode invariant region *)
+(* C1: The amplitude of the region is positive *)
 Theorem ns_c1_invariant : forall nu,
   0 < nu ->
-  (* |a_k| <= A_inv(nu)/k is invariant *)
+  (* for |a_k| <= A_inv(nu)/k only the boundary inequality is proved, in InvariantRegion.v *)
   0 < A_inv nu.
 Proof.
   intros. apply A_inv_positive; assumption.
 Qed.
 
-(* C2: Bootstrap enstrophy convergence *)
+(* C2: Two positive numbers of the bootstrap *)
 Theorem ns_c2_bootstrap : forall nu,
   0 < nu ->
   0 < self_consistent_amplitude nu /\ 0 < enstrophy_bound_in_region nu.
@@ -127,7 +127,7 @@ Proof.
   - apply enstrophy_bound_positive; exact Hnu.
 Qed.
 
-(* C3: All Sobolev norms bounded (conditional) *)
+(* C3: The numbers sobolev_bound are positive; norms do not occur *)
 Theorem ns_c3_sobolev : forall nu E0 s,
   0 < nu -> 0 < E0 ->
   0 < sobolev_bound nu E0 s.
@@ -135,7 +135,7 @@ Proof.
   intros. apply uniform_sobolev; assumption.
 Qed.
 
-(* C4: Galerkin convergence (conditional) *)
+(* C4: The number compactness_const is positive; convergence is not stated *)
 Theorem ns_c4_galerkin : forall nu E0,
   0 < nu -> 0 < E0 ->
   0 < compactness_const nu E0 1.
@@ -143,7 +143,7 @@ Proof.
   intros. apply compactness_const_positive; assumption.
 Qed.
 
-(* C5: Limit is smooth and unique (conditional) *)
+(* C5: The same numbers together; a limit does not occur *)
 Theorem ns_c5_smooth : forall nu E0,
   0 < nu -> 0 < E0 ->
   (forall s, 0 < sobolev_bound nu E0 s) /\ 0 < compactness_const nu E0 1.
@@ -153,7 +153,7 @@ Proof.
   - apply compactness_const_positive; assumption.
 Qed.
 
-(* All conditional results collected *)
+(* Collected: positive numbers; the condition C0 <= nu/C_B does not occur *)
 Theorem ns_conditional : forall nu E0,
   0 < nu -> 0 < E0 ->
   (* Invariant *) 0 < A_inv nu /\
@@ -170,10 +170,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: The Exact Gap  (~8 lemmas)                              *)
+(*  Part III: The Exact Gap  (5 lemmas)                               *)
 (* ================================================================== *)
 
-(* PROVED: regularity when C0 <= nu/C_B *)
+(* The threshold by definition: A_inv nu = nu/C_B *)
 Theorem proved_conditional : forall nu,
   0 < nu ->
   A_inv nu == nu / C_B.
@@ -181,12 +181,12 @@ Proof.
   intros. unfold A_inv. lra.
 Qed.
 
-(* NOT PROVED: regularity when C0 > nu/C_B *)
+(* Regularity for C0 > nu/C_B is not proved; the inequality below holds for every C0 > 0 *)
 Theorem not_proved_wall : forall nu C0,
   0 < nu -> 0 < C0 ->
   C0 > A_inv nu ->
   (* Then: (C0 + A_inv nu)^2 > (A_inv nu)^2 *)
-  (* R(t) fails — no invariant region *)
+  (* that the region fails above the threshold is not proved here *)
   (C0 + A_inv nu) * (C0 + A_inv nu) > A_inv nu * A_inv nu.
 Proof.
   intros. apply wall_face_3_rdt; assumption.
@@ -196,8 +196,8 @@ Qed.
 Theorem the_wall : forall nu,
   0 < nu ->
   (* The wall is at A = A_inv(nu) = nu/C_B *)
-  (* Below: invariant region, bootstrap, regularity *)
-  (* Above: forcing > damping, no invariant region *)
+  (* Below: on the boundary of the region forcing <= damping *)
+  (* Above: C_B*A^2 > nu*A, see HonestAssessment.v *)
   0 < A_inv nu /\
   A_inv nu == nu / C_B.
 Proof.
@@ -206,17 +206,17 @@ Proof.
   - unfold A_inv. lra.
 Qed.
 
-(* What would close the gap *)
+(* The inequality of not_proved_wall again, without the premise C0 > A_inv nu *)
 Theorem closing_the_gap : forall nu C0,
   0 < nu -> 0 < C0 ->
-  (* The wall: above threshold, R(t) fails *)
+  (* It holds on both sides of the threshold *)
   (C0 + A_inv nu) * (C0 + A_inv nu) > A_inv nu * A_inv nu.
 Proof. intros. apply wall_face_3_rdt; assumption. Qed.
 
-(* The gap is precisely identified *)
+(* The threshold is positive, and so is the difference of the squares above *)
 Theorem gap_identified : forall nu,
   0 < nu ->
-  (* We know EXACTLY what we can and cannot prove *)
+  (* (C0 + A)^2 - A^2 = C0^2 + 2*C0*A *)
   0 < A_inv nu /\
   (forall C0, 0 < C0 -> 0 < C0 * C0 + 2 * C0 * A_inv nu).
 Proof.
@@ -226,16 +226,16 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Publication Summary  (~7 lemmas)                         *)
+(*  Part IV: Publication Summary  (4 lemmas)                          *)
 (* ================================================================== *)
 
 (* Main results summary *)
 Theorem main_results : forall nu E0,
   0 < nu -> 0 < E0 ->
-  (* Enstrophy bound *) 0 < enstrophy_bound_in_region nu /\
-  (* Energy bounded *) 0 < E0 /\
-  (* 3D conditional *) 0 < A_inv nu /\
-  (* Blowup measure 0 *) 0 < integrated_enstrophy_bound E0 nu /\
+  (* Number for enstrophy *) 0 < enstrophy_bound_in_region nu /\
+  (* The premise *) 0 < E0 /\
+  (* Amplitude of the region *) 0 < A_inv nu /\
+  (* The number E0/(2*nu) *) 0 < integrated_enstrophy_bound E0 nu /\
   (* Harmonic bound *) (forall n, (1 <= n)%nat ->
     2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1).
 Proof.
@@ -249,8 +249,8 @@ Qed.
 
 (* Combined with Yang-Mills *)
 Theorem combined_with_ym :
-  (* YM: gap = 3/4 *) strip_gap_at_8 == 3#4 /\
-  (* NS: conditional regularity *) (forall nu, 0 < nu -> 0 < A_inv nu) /\
+  (* lattice strip at beta = 8 *) strip_gap_at_8 == 3#4 /\
+  (* amplitude of the region *) (forall nu, 0 < nu -> 0 < A_inv nu) /\
   (* Harmonic bound *) (forall n, (1 <= n)%nat ->
     2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1).
 Proof.
@@ -259,7 +259,7 @@ Proof.
   apply harmonic_linear_bound.
 Qed.
 
-(* Novelty *)
+(* The harmonic bound, an elementary inequality *)
 Theorem novelty :
   (* Key harmonic inequality: 2H_n <= n+1 *)
   forall n, (1 <= n)%nat -> 2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1.
@@ -270,20 +270,20 @@ Proof. apply harmonic_linear_bound. Qed.
    claims in comments.  The honest ledgers: CLAUDE.md axiom table,
    foundation/HeavyWallAudit.v, docs/database/navier_stokes.json. *)
 
-(* ★ NS COMPLETE MAIN THEOREM ★ *)
+(* ★ THE COLLECTED STATEMENT ★ *)
 Theorem ns_synthesis_main : forall nu E0,
   0 < nu -> 0 < E0 ->
-  (* Unconditional *)
+  (* The premise and the number E0/(2*nu) *)
   0 < E0 /\
   0 < integrated_enstrophy_bound E0 nu /\
-  (* Conditional *)
+  (* Positive numbers *)
   0 < A_inv nu /\
   0 < self_consistent_amplitude nu /\
   0 < enstrophy_bound_in_region nu /\
   (forall s, 0 < sobolev_bound nu E0 s) /\
-  (* The wall *)
+  (* The threshold by definition *)
   A_inv nu == nu / C_B /\
-  (* YM + NS *)
+  (* The lattice strip at beta = 8 *)
   strip_gap_at_8 == 3#4.
 Proof.
   intros nu E0 Hnu HE0.
@@ -299,33 +299,33 @@ Qed.
 
 (* ★★★ THE HONEST FINAL STATEMENT ★★★ *)
 (*
-  ~800 Qed for Navier-Stokes. 34 files. 4 axioms.
+  Counts: docs/database. No axioms; the premises are the record NSCoupling.
 
-  UNCONDITIONAL:
-  - dE/dt = -2*nu*Omega <= 0
-  - 2D regularity
-  - Blowup set measure 0
-  - Process solutions at every K
+  PROVED FOR FINITE SETS OF MODES:
+  - the viscous energy rate -2*nu*Omega <= 0
+  - enstrophy rate <= 0 when the stretching coefficient is 0 (2D)
+  - a counting bound for steps with large enstrophy
+  - energy at most initial, if it does not grow on steps
 
-  CONDITIONAL:
-  - 3D regularity for C0 <= nu/C_B
-  - Via invariant region (2H_n <= n+1)
-  - Via bootstrap (|a_k| <= C*ln(k)/k^2)
+  CONDITIONAL, C0 <= nu/C_B:
+  - the initial state lies in the region |a_k| <= A/k
+  - forcing <= damping on its boundary (2H_n <= n+1)
+  - the bootstrap form C*ln(k)/k^2 is a formula, not a proved bound of |a_k|
 
   THE WALL:
   - Quadratic nonlinearity: A^2 vs A
   - Same wall in three forms: alpha=2, per-mode, R(t)
-  - No bounding technique breaks it
+  - The three techniques tried in AttackSynthesis.v do not pass it
 
   P4:
-  - Resolution-based regularity (genuine, novel)
-  - Agrees with CFD practice
-  - No K=inf needed
+  - Statements are made for each resolution K
+  - Computation (CFD) also works at a finite resolution
+  - The limit in K is a role-limit
 
   WHAT WE DID NOT ACHIEVE:
   - Unconditional 3D regularity
   - This remains the Millennium Problem
-  - We precisely identified WHY it's hard
+  - This argument stops at the condition C0 <= nu/C_B
 
   THIS IS AN HONEST RESULT.
 *)

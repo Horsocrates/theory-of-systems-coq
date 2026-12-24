@@ -230,4 +230,4 @@ Proof.
   - exact deficit_flat_cc.
 Qed.
 
-Definition continuum_convergence_count := 20%nat.
+(* 24.12.2026: the counter continuum_convergence_count := 20 was removed: it did not equal the number of statements proved in this file (18). *)

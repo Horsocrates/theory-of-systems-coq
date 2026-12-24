@@ -1,5 +1,5 @@
-(* PiWalkAreaSynthesis.v — Grand synthesis: discrete circle, pi approximations, dimensions *)
-(* E/R/R: Elements = all Pi constructions, Roles = synthesis, Rules = cross-file consistency *)
+(* PiWalkAreaSynthesis.v — values for the lattice circle (R = 5, 10, 20) and counts of planes *)
+(* E/R/R (intended): Elements = Pi constructions, Roles = synthesis, Rules = consistency; in the file: 10 lemmas *)
 
 From Stdlib Require Import ZArith QArith.
 From ToS Require Import DiscreteCircle PiFromArea PiDimensional.
@@ -24,13 +24,13 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma synth_pi_count_4 : pi_count 4%nat = 2%nat.
 Proof. simpl. reflexivity. Qed.
 
-(** Walk decreases monotonically toward 4 *)
+(** Walk ratio at R = 5, 10, 20 decreases: 22/5, 21/5, 41/10 (it is 4 + 2/R) *)
 Lemma synth_walk_mono : Qlt (pi_walk 20) (pi_walk 10) /\ Qlt (pi_walk 10) (pi_walk 5).
 Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** Area and walk both approximate pi from different sides *)
+(** At R = 10 the area ratio is below the walk ratio; the walk ratio tends to 4, not to pi *)
 Lemma synth_area_vs_walk_10 : Qlt (pi_area 10) (pi_walk 10).
 Proof. vm_compute. reflexivity. Qed.
 

@@ -1,14 +1,14 @@
-(** * EntanglementSynthesis.v — Grand synthesis: entanglement from modes
-    Elements: synthesis combining EntanglementFromModes results
-    Roles:    entanglement = irreducible correlation = nonzero determinant
-    Rules:    Bell entangled, product separable, Schmidt rank characterizes
+(** * EntanglementSynthesis.v — Determinants of five 2x2 matrices
+    E/R/R (intended): Elements = EntanglementFromModes results; Roles = entanglement as
+    irreducible correlation, nonzero determinant; Rules = Bell entangled, product separable,
+    Schmidt rank; in the file: det2 of five 2x2 matrices, schmidt_rank_2x2 of two
     STATUS:   7 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    SYNTHESIS: Entanglement is NOT mysterious "spooky action."
-    It is an irreducible correlation between mode amplitudes.
-    A product state factors: A_ij = a_i * b_j (rank 1, det = 0).
-    An entangled state does not factor (rank > 1, det ≠ 0).
+    READING: the matrix entries are meant as amplitudes of two two-level systems.
+    A product A_ij = a_i * b_j has determinant 0; this file takes the determinant
+    as the definition of the two classes and evaluates it on examples.
+    The equivalence with factorization is not stated here.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -32,7 +32,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma partial_ent_entangled : is_entangled partial_ent.
 Proof. unfold is_entangled. vm_compute. intro H. discriminate H. Qed.
 
-(** Nearly separable: [[4, 2], [2, 1]] has det = 0 *)
+(** Exactly rank 1: [[4, 2], [2, 1]] has det = 0 *)
 Definition nearly_sep : ProductState :=
   ((4:Q) :: (2:Q) :: nil) :: ((2:Q) :: (1:Q) :: nil) :: nil.
 
@@ -46,12 +46,12 @@ Proof. unfold is_rank1. vm_compute. reflexivity. Qed.
 (*  ENTANGLEMENT AND OBSERVATION                                     *)
 (* ================================================================ *)
 
-(** Entanglement connects to L1 (observation):
-    observing one subsystem collapses the correlation structure *)
+(** Two values of schmidt_rank_2x2: 2 for the Bell matrix, 1 for product_00.
+    Observation as a map between states is not defined here (horizon) *)
 Lemma observation_collapses :
-  (* Before observation: entangled (rank 2) *)
+  (* Bell matrix: rank 2 *)
   schmidt_rank_2x2 bell_state = 2%nat /\
-  (* After observation: product state (rank 1) *)
+  (* product_00: rank 1 *)
   schmidt_rank_2x2 product_00 = 1%nat.
 Proof.
   split; [exact schmidt_rank_bell | exact schmidt_rank_product].
@@ -82,7 +82,7 @@ Theorem entanglement_grand_synthesis :
   (* 3. Schmidt rank distinguishes them *)
   schmidt_rank_2x2 bell_state = 2%nat /\
   schmidt_rank_2x2 product_00 = 1%nat /\
-  (* 4. Nearly separable: [[4,2],[2,1]] is rank 1 *)
+  (* 4. [[4,2],[2,1]] is exactly rank 1 *)
   is_rank1 nearly_sep /\
   (* 5. Determinant is the entanglement witness *)
   det2 partial_ent == 1.

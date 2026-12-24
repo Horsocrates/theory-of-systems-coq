@@ -8,13 +8,13 @@
 (*    - Decoherence is irreversible (not injective)                          *)
 (*    - Some trees exhibit genuine information loss                          *)
 (*                                                                           *)
-(*  This gives a CONSTRUCTIVE second law: disorder only increases.           *)
-(*  No axioms needed — everything is computable.                             *)
+(*  Disorder is the number of removed nodes; it never decreases, which is    *)
+(*  read as a second law (no entropy here). No axioms, all computable.       *)
 (*                                                                           *)
 (*  E/R/R: Elements = tree states, Roles = ordered/disordered,               *)
 (*         Rules = CB-monotonicity (constitution)                            *)
 (*                                                                           *)
-(*  STATUS: target ~18 Qed, 0 Admitted                                      *)
+(*  STATUS: 17 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none (fully constructive)                                        *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
@@ -39,8 +39,8 @@ Definition process_disorder (T : state_tree) (n d : nat) : nat :=
   (surviving_nodes T 0 d - surviving_nodes T n d)%nat.
 
 (** ★★★ DISORDER IS MONOTONICALLY NON-DECREASING ★★★
-    This is the process-algebraic Second Law of Thermodynamics:
-    decoherence can only increase disorder, never decrease it. *)
+    Disorder = the number of nodes removed at depth d after n steps.
+    Reading: a second law for this process; entropy is not defined here. *)
 Theorem disorder_monotone : forall T n d,
   (process_disorder T n d <= process_disorder T (S n) d)%nat.
 Proof.
@@ -163,10 +163,10 @@ Proof.
     + destruct b; destruct rest as [| b2 rest2]; simpl; reflexivity.
 Qed.
 
-(** ★★★ ARROW OF TIME EXISTS ★★★
-    There exists a tree where decoherence kills a live node.
-    This demonstrates genuine time asymmetry: the tree changes
-    irreversibly under one decoherence step. *)
+(** ★★★ A NODE CAN DIE ★★★
+    There exists a tree where a decoherence step kills a live node.
+    Reading: a direction of time; a removed node does not come back
+    (see arrow_monotone). *)
 Theorem arrow_of_time :
   exists T : state_tree,
     is_tree T /\
@@ -200,7 +200,7 @@ Proof.
     + unfold decohere_step. simpl. reflexivity.
 Qed.
 
-(** ★★★ SECOND LAW OF THERMODYNAMICS ★★★
+(** ★★★ The same statement as disorder_monotone ★★★
     Restated: disorder never decreases. *)
 Theorem second_law : forall T n d,
   (process_disorder T n d <= process_disorder T (S n) d)%nat.
@@ -224,8 +224,8 @@ Proof.
   rewrite Hall in Hn. discriminate.
 Qed.
 
-(** Equilibrium reached: if n-step equals (n+1)-step at all points at depth d,
-    then all further steps are the same at depth d *)
+(** Transitivity: if steps n and n+1 agree at sigma and steps n+1 and n+2 agree
+    at sigma, then steps n and n+2 agree at sigma *)
 Lemma equilibrium_stable : forall T n sigma,
   decohere_steps T n sigma = decohere_steps T (S n) sigma ->
   decohere_steps T (S n) sigma = decohere_steps T (S (S n)) sigma ->
@@ -261,7 +261,7 @@ Proof.
   rewrite !filter_dead_tree. reflexivity.
 Qed.
 
-(** Composition: multiple decoherence steps compose *)
+(** A node alive after n + m steps is alive after n steps *)
 Lemma decohere_steps_add : forall T n m sigma,
   decohere_steps T (n + m) sigma = true ->
   decohere_steps T n sigma = true.

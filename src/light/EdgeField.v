@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (*  EdgeField.v                                                       *)
-(*  Light as edge oscillations on a graph                             *)
-(*  STATUS: COMPLETE  (12 Qed, 0 Admitted)                           *)
+(*  Oscillations on the edges of a chain (intended reading: light)    *)
+(*  STATUS: COMPLETE  (11 Qed, 0 Admitted)                            *)
 (*  Author: Horsocrates                                               *)
 (*  Date:   April 2026                                                *)
 (* ================================================================== *)
@@ -56,8 +56,8 @@ Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** After 4 steps starting from (prev=0, curr=1) with k=2,
-    we return to (prev=0, curr=1). *)
+(** After 4 steps starting from (prev=0, curr=1) with k=2
+    the current value is 1 again. *)
 Theorem edge_period4 :
   let s0_prev := 0 : Q in
   let s0_curr := 1 : Q in
@@ -73,7 +73,7 @@ Theorem edge_propagates :
   0 < edge_wave_step (1#4) 4 edge_zero_field edge_impulse 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Causality: impulse at edge 0, edge 2 still zero after one step *)
+(** After one step from an impulse at edge 0, edge 2 is still zero *)
 Theorem edge_causal :
   edge_wave_step (1#4) 4 edge_zero_field edge_impulse 2 == 0.
 Proof. vm_compute. reflexivity. Qed.
@@ -87,7 +87,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem impulse_at_zero : edge_impulse 0 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Impulse is 0 away from edge 0 *)
+(** Impulse is 0 at edge 3 *)
 Theorem impulse_away : edge_impulse 3 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -95,7 +95,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem zero_field_is_zero : forall e, edge_zero_field e == 0.
 Proof. intro e. unfold edge_zero_field. reflexivity. Qed.
 
-(** More vertices means more edges *)
+(** 10 vertices give more edges than 5: 9 > 4 *)
 Theorem more_vertices_more_edges :
   (n_edges_chain 5 < n_edges_chain 10)%nat.
 Proof. vm_compute. lia. Qed.

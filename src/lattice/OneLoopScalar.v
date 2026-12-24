@@ -17,7 +17,7 @@
 (*                                                                          *)
 (*    Elements = self-energy Sigma for each lattice size                    *)
 (*    Roles    = bare mass m^2, physical mass m^2 + Sigma                   *)
-(*    Rules    = Sigma decreases with lattice size (convergent),            *)
+(*    Rules    = Sigma for 4 sites is below Sigma for 2 sites,               *)
 (*               Sigma positive (mass increases), Sigma < bare mass        *)
 (*                                                                          *)
 (* ========================================================================= *)
@@ -44,7 +44,7 @@ Proof. unfold sigma_chain. simpl. vm_compute. reflexivity. Qed.
 Lemma phys_mass_chain2 : phys_mass 1 (1#12) == 13#12.
 Proof. unfold phys_mass. vm_compute. reflexivity. Qed.
 
-(* Self-energy DECREASES with lattice size: convergent *)
+(* Self-energy for the 4-site list is below that for the 2-site list *)
 Lemma sigma_decreases : sigma_chain [0; 2] 1 > sigma_chain [0; 2; 4; 2] 1.
 Proof. unfold sigma_chain. simpl. vm_compute. reflexivity. Qed.
 

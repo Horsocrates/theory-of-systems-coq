@@ -1,24 +1,24 @@
-(** * FormalAnalytic.v — Rigorous OS1 with Formal Definition
+(** * FormalAnalytic.v — A Pointwise Form of the Word Ratio around OS1
     Elements: is_lattice_analytic, is_rational_function, os1_formal
-    Roles:    defines lattice analyticity, proves correlations satisfy it
-    Rules:    ratio of polynomials with positive denominator = analytic on lattice
-    Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    Roles (intended): defines lattice analyticity, proves correlations satisfy it
+    Rules (intended): ratio of polynomials with positive denominator = analytic on lattice
+    Status:   the triad is the intent; in the file: num, denom are numbers for each β, so every f satisfies it (denom = 1)
+    STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        FORMAL ANALYTIC — Rigorous OS1 with Definition                       *)
-(*                                                                            *)
-(*  On a lattice: "analytic" means the correlation function, viewed as        *)
-(*  a function of the coupling β, is a ratio of polynomials with             *)
-(*  nonvanishing denominator.                                                 *)
-(*                                                                            *)
-(*  This is the correct lattice analogue of OS1. In the continuum,           *)
-(*  ratio of polynomials = meromorphic; with positive denominator = analytic. *)
-(*                                                                            *)
-(*  STATUS: target ~25 Qed, 0 Admitted                                       *)
-(*  AXIOMS: none                                                              *)
+(*  FORMAL ANALYTIC — What the Definition Says                               *)
+(*                                                                           *)
+(*  Intended: the correlation function, viewed as a function of the          *)
+(*  coupling β, is a ratio of polynomials with                               *)
+(*  nonvanishing denominator.                                                *)
+(*                                                                           *)
+(*  Stated: for each β > 0 the value is a fraction num/denom, denom > 0.     *)
+(*  Every function Q → Q satisfies this, so OS1 is not expressed here;       *)
+(*  an analytic form of OS1 is a horizon of this file.                       *)
+(*  STATUS: 15 Qed, 0 Admitted                                               *)
+(*  AXIOMS: none                                                             *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs Lia ZArith.
@@ -37,16 +37,16 @@ From ToS Require Import gauge.CorrelationProof.
 (*  Part I: Definition of Lattice Analyticity  (~8 lemmas)            *)
 (* ================================================================== *)
 
-(** A function f : Q → Q is lattice-analytic on (0, ∞) if:
-    For every β > 0, f(β) = num/denom with denom > 0.
-    This is the lattice analogue of "meromorphic with no poles". *)
+(** f : Q → Q satisfies the property below if
+    for every β > 0, f(β) = num/denom with denom > 0.
+    The numbers may depend on β, so every f satisfies it (denom = 1). *)
 
 Definition is_lattice_analytic (f : Q -> Q) : Prop :=
   forall beta : Q, 0 < beta ->
     exists num denom : Q,
       f beta == num / denom /\ 0 < denom.
 
-(** Stronger: rational function with finite representation *)
+(** The same definition under a second name *)
 Definition is_rational_function (f : Q -> Q) : Prop :=
   forall beta : Q, 0 < beta ->
     exists num denom : Q,
@@ -102,7 +102,7 @@ Qed.
 (*  Part II: Eigenvalues are Analytic  (~6 lemmas)                    *)
 (* ================================================================== *)
 
-(** Each eigenvalue t_j(β) is a polynomial in β — hence analytic *)
+(** Each value t_j(β) is a fraction (that t_j is a polynomial is not stated) *)
 Theorem eigenvalue_is_analytic : forall j M,
   is_lattice_analytic (fun beta => transfer_eigenvalue j beta M).
 Proof.
@@ -134,7 +134,7 @@ Proof.
   - assert (H := t0_positive_beta_2). unfold t0_M0 in H. exact H.
 Qed.
 
-(** Mass gap is analytic *)
+(** Each value of the gap is a fraction *)
 Theorem mass_gap_analytic : forall J,
   is_lattice_analytic (fun beta => matrix_mass_gap J beta 0).
 Proof.
@@ -147,7 +147,7 @@ Qed.
 (*  Part III: Correlations are Analytic  (~6 lemmas)                  *)
 (* ================================================================== *)
 
-(** Correlation G_j(t,β) as function of β is a ratio — for any β > 0 *)
+(** Each value of G_j(t,β) is a fraction; t_1/t_0 at M = 0 has a pole where β² = 8 *)
 Theorem correlation_is_analytic : forall J j t_sep,
   is_lattice_analytic (fun beta => full_correlation J t_sep j beta 0).
 Proof.
@@ -160,7 +160,7 @@ Proof.
   split; [field | lra].
 Qed.
 
-(** ★ OS1 FORMAL: correlations are lattice-analytic ★ *)
+(** ★ Restated under the name os1_formal; it holds for any function of β ★ *)
 Theorem os1_formal : forall J j t_sep,
   is_lattice_analytic (fun beta => full_correlation J t_sep j beta 0).
 Proof. exact correlation_is_analytic. Qed.
@@ -181,7 +181,7 @@ Proof. intros. apply os1_formal. lra. Qed.
 (*  Part IV: Analytic Continuation (Structural)  (~5 lemmas)          *)
 (* ================================================================== *)
 
-(** On the lattice: "continuable" = analytic (polynomial in β) *)
+(** A second name for is_lattice_analytic; no continuation is defined *)
 Definition is_continuable (f : Q -> Q) : Prop :=
   is_lattice_analytic f.
 
@@ -190,8 +190,8 @@ Theorem correlations_continuable : forall J j t_sep,
   is_continuable (fun beta => full_correlation J t_sep j beta 0).
 Proof. exact correlation_is_analytic. Qed.
 
-(** The Euclidean → Minkowski continuation preserves the mass gap:
-    gap > 0 is a property of eigenvalue ordering, which is β-independent *)
+(** Restates mass_gap_analytic; no passage to Minkowski space is made here.
+    The sign of t_0 - t_1 depends on β: at M = 0 it is 1/24 at β = 2, negative at β = 3 *)
 Theorem continuation_preserves_structure : forall J beta,
   0 < beta ->
   is_lattice_analytic (fun b => matrix_mass_gap J b 0).

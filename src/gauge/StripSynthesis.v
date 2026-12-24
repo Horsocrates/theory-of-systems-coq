@@ -2,12 +2,12 @@
 (*        STRIP SYNTHESIS — Unifying Domain Wall & Dimension Ladder          *)
 (*                                                                          *)
 (*  Brings together:                                                        *)
-(*    1. Domain wall argument (d integer -> gap N-independent)              *)
-(*    2. Thermodynamic limit (gap survives N -> infinity)                   *)
-(*    3. Dimension comparison (1+1D < 2+1D < 3+1D)                        *)
-(*    4. Extension to higher dimensions via gap_formula                     *)
-(*                                                                          *)
-(*  STATUS: ~30 Qed, 0 Admitted                                            *)
+(*    1. Domain walls: the eigenvalue at beta=8 is 1 or <= 1/4               *)
+(*    2. The typed-in value 3/4; the limit N -> infinity is the horizon      *)
+(*    3. Comparison of the numbers 0, 3/4, 15/16                             *)
+(*    4. Values of gap_formula at d = 0, 1, 2, 3                             *)
+(*                                                                           *)
+(*  STATUS: 21 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -24,16 +24,16 @@ Open Scope Q_scope.
 (*  PART I: The Domain Wall Argument (Complete Statement)                    *)
 (* ========================================================================= *)
 
-(** THE domain wall argument in one theorem:
-    d(s) is integer -> either 0 or >= 1
-    -> eigenvalue is either 1 (ground) or <= 1/4
-    -> gap = 3/4 for ALL N *)
+(** Domain walls in one theorem:
+    d(s) is a natural number -> either 0 or >= 1
+    -> eigenvalue is either 1 (two constant strings) or <= 1/4;
+    1 - 1/4 = 3/4 is the typed-in value strip_gap_at_8 *)
 Theorem domain_wall_argument :
   (* Step 1: d(s) is either 0 or >= 1 (integer discreteness) *)
   (forall s, domain_walls s = 0%nat \/ (1 <= domain_walls s)%nat) /\
   (* Step 2: eigenvalue dichotomy follows *)
   (forall s, strip_eigenvalue_at_8 s == 1 \/ strip_eigenvalue_at_8 s <= 1#4) /\
-  (* Step 3: gap = 3/4 for all N *)
+  (* Step 3: the typed-in value is 3/4 (n does not occur in it) *)
   (forall n, (2 <= n)%nat -> strip_gap_at_8 == 3#4) /\
   (* Step 4: gap is positive *)
   0 < strip_gap_at_8.
@@ -44,13 +44,13 @@ Proof.
   exact gap_positive.
 Qed.
 
-(** Why domain walls make the gap N-independent:
-    The cost of an excitation is LOCAL (one plaquette flip).
-    This cost does not depend on how many plaquettes there are. *)
+(** The cost of one domain wall at beta=8.
+    It is a function of beta alone, by definition.
+    That the gap of an N-site system equals this cost: horizon. *)
 Theorem locality_of_excitations :
   (* Wall cost at beta=8 is 3/4 *)
   domain_wall_cost 8 == 3#4 /\
-  (* Wall cost is independent of system size *)
+  (* The typed-in value 3/4 (n does not occur in it) *)
   (forall n, (2 <= n)%nat -> strip_gap_at_8 == 3#4) /\
   (* The minimum excitation cost is exactly 1 wall *)
   (forall s, domain_walls s <> 0%nat -> (1 <= domain_walls s)%nat).
@@ -66,7 +66,7 @@ Qed.
 
 (** All gap values at beta=8, across dimensions *)
 Theorem all_gaps_summary :
-  (* 1+1D: gap vanishes (only 2 states, both eigenvalue 1) *)
+  (* 1+1D: difference of the two eigenvalues, both equal to 1 *)
   mass_gap_2x2 8 == 0 /\
   (* 2+1D via domain walls: gap = 3/4 *)
   mass_gap_2d_at_8 == 3#4 /\
@@ -166,11 +166,11 @@ Qed.
 (*  PART IV: Thermodynamic Limit Across Dimensions                           *)
 (* ========================================================================= *)
 
-(** The thermodynamic limit: gap survives N -> infinity *)
+(** Three facts about numbers at beta=8; the limit in N is the horizon *)
 Theorem thermodynamic_limit_strip :
   (* Mass gap is positive *)
   0 < strip_gap_at_8 /\
-  (* Gap is N-independent *)
+  (* The typed-in value is 3/4 (n does not occur in it) *)
   (forall n, (2 <= n)%nat -> strip_gap_at_8 == 3#4) /\
   (* Peierls bound is positive *)
   0 < domain_wall_cost 8.
@@ -180,7 +180,7 @@ Proof.
   rewrite wall_cost_at_8. lra.
 Qed.
 
-(** Domain wall cost is positive for all beta in (0,16) *)
+(** Domain wall cost at beta = 2, 4, 8: values and signs *)
 Theorem wall_cost_range :
   domain_wall_cost 2 == 15#64 /\
   domain_wall_cost 4 == 7#16 /\
@@ -197,7 +197,7 @@ Proof.
   rewrite wall_cost_at_8. lra.
 Qed.
 
-(** All dimensions have positive gap at beta=8 *)
+(** The numbers labelled 2+1D and 3+1D are positive (1+1D has 0) *)
 Theorem all_dimensions_gapped :
   (* 2+1D: domain wall gap *)
   0 < strip_gap_at_8 /\
@@ -254,7 +254,7 @@ Qed.
 
 (** THE MAIN SYNTHESIS THEOREM *)
 Theorem strip_geometry_main :
-  (* 1. Domain wall argument: gap = 3/4 for all N *)
+  (* 1. The typed-in value is 3/4 (n does not occur in it) *)
   (forall n, (2 <= n)%nat -> strip_gap_at_8 == 3#4) /\
   (* 2. Gap matches Gap2D *)
   strip_gap_at_8 == mass_gap_2d_at_8 /\
@@ -280,7 +280,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~30 Qed, 0 Admitted                                                       *)
+(*  21 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: domain_wall_argument, locality_of_excitations (2)                *)
 (*  Part II: all_gaps_summary, strip_matches_gap2d, strip_exceeds_1d,        *)

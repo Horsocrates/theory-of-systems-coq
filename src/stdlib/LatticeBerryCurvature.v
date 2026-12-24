@@ -1,7 +1,7 @@
-(** * LatticeBerryCurvature.v — Berry Curvature on Discrete Lattice
+(** * LatticeBerryCurvature.v — Overlap product around one plaquette
     Elements: Ground states at k-points, overlaps, plaquette product
-    Roles:    Compute Berry phase from lattice k-point overlaps
-    Rules:    Plaquette product sign detects topological character
+    Roles:    The product whose sign would give a Berry phase 0 or π for real states
+    Rules:    Positive for four typed-in states; phase and curvature are not defined here
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -32,7 +32,7 @@ Fixpoint inner (psi phi : PState) : Q :=
 (* k1 = (0,0): theta ≈ 0, state ≈ (1, 0) *)
 Definition gs_k1 : PState := [1; 0].
 
-(* k2 = (pi,0): theta ≈ pi/3, state ≈ (7/8, 5/8) *)
+(* k2 = (pi,0): typed-in (7/8, 5/8); at theta = pi/3 the state is (0.866, 0.5) *)
 Definition gs_k2 : PState := [7#8; 5#8].
 
 (* k3 = (pi,pi): theta ≈ 2pi/3, state ≈ (1/2, 7/8) *)
@@ -60,7 +60,7 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 (*  PLAQUETTE PRODUCT                                                  *)
 (*  Berry phase ∝ arg(<1|2> · <2|3> · <3|4> · <4|1>)                 *)
-(*  Sign of product indicates topological character                    *)
+(*  For real states its sign is the sign of exp(i·phase); not proved  *)
 (* ================================================================== *)
 
 Definition plaquette_product : Q :=
@@ -71,8 +71,8 @@ Lemma plaquette_positive : 0 < plaquette_product.
 Proof. unfold plaquette_product. simpl. lra. Qed.
 
 (* ================================================================== *)
-(*  ZERO OVERLAP = TOPOLOGICAL SINGULARITY                             *)
-(*  If any overlap vanishes, Berry phase is undefined (gap closes)     *)
+(*  NON-ZERO OVERLAPS                                                 *)
+(*  If an overlap is 0, the phase of the product is undefined         *)
 (* ================================================================== *)
 
 Lemma overlap_12_nonzero : ~ (inner gs_k1 gs_k2 == 0).
@@ -81,7 +81,7 @@ Proof. simpl. lra. Qed.
 Lemma overlap_23_nonzero : ~ (inner gs_k2 gs_k3 == 0).
 Proof. simpl. lra. Qed.
 
-(* All overlaps positive means no singularity in this configuration *)
+(* All four overlaps of this configuration are positive *)
 Lemma all_overlaps_positive :
   0 < inner gs_k1 gs_k2 /\
   0 < inner gs_k2 gs_k3 /\
@@ -90,7 +90,7 @@ Lemma all_overlaps_positive :
 Proof. simpl. lra. Qed.
 
 (* ================================================================== *)
-(*  ORTHOGONAL STATE: singularity example                              *)
+(*  ORTHOGONAL STATE: an example of a zero overlap                    *)
 (* ================================================================== *)
 
 Definition gs_ortho : PState := [0; 1].
@@ -108,7 +108,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma norm_k2 : inner gs_k2 gs_k2 == 4736#4096.
 Proof. vm_compute. reflexivity. Qed.
 
-(* Near 1: states approximately normalized *)
+(* k2 is not normalized: its squared norm is 1.156, between 1 and 2 *)
 Lemma norm_k2_near_1 : 1 < inner gs_k2 gs_k2 /\ inner gs_k2 gs_k2 < 2.
 Proof. simpl. lra. Qed.
 

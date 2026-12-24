@@ -1,4 +1,4 @@
-(** * ThermalSynthesis.v — Grand synthesis: thermodynamics from vibration
+(** * ThermalSynthesis.v — Summary of examples: one energy over four modes
     STATUS:   3 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 *)
@@ -20,7 +20,7 @@ Theorem thermal_grand_synthesis :
   total_energy_modes omega_4 pure_tone_4 == total_energy_modes omega_4 thermal_4 /\
   (* Temperature = energy/modes *)
   temperature 8 4 == 2 /\
-  (* Second law: coupling increases entropy *)
+  (* Two typed-in pairs, (2, 0) and (3/2, 1/2): 1 active mode against 2 *)
   (active_modes ((2:Q) :: (0:Q) :: nil) (1#10) < active_modes (Qmake 3 2 :: Qmake 1 2 :: nil) (1#10))%nat /\
   (* Equilibrium: zero variance *)
   energy_variance_simple [1; 1; 1; 1] == 0.
@@ -33,13 +33,13 @@ Proof.
   exact equilibrium_zero_variance]]]]].
 Qed.
 
-(** Zero-point energy: absolute zero has nonzero tension *)
+(** The number (0+2+4+2)/8, read as zero-point energy; the entries are λ, not √λ *)
 Definition zero_point_4 : Q := (0 + 2 + 4 + 2) / 8.
 
 Lemma zero_point_positive : 0 < zero_point_4.
 Proof. unfold zero_point_4. vm_compute. reflexivity. Qed.
 
-(** Heat = sound at equilibrium. Music = non-thermal sound. *)
+(** Four equal amplitudes have zero variance; heat as sound is a reading *)
 Lemma heat_is_equilibrium_sound :
   energy_variance_simple thermal_4 == 0.
 Proof. exact thermal_low_variance. Qed.

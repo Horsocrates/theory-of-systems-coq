@@ -1,7 +1,7 @@
-(** * VerificationTable.v -- Master verification: all verifiable numbers
+(** * VerificationTable.v -- Checks of numbers from six imported files
     Elements: concrete checks across Ising, random walks, Fibonacci
-    Roles:    Verify Q arithmetic against known exact solutions
-    Rules:    40+ numbers, one framework, all machine-checked
+    Roles:    Compare rational values computed in the imported files
+    Rules:    Single points only (β = 1 with M = 4; K up to 6); no exact solutions
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -23,7 +23,7 @@ Open Scope Q_scope.
 (*  CROSS-DOMAIN VERIFICATION                                         *)
 (* ================================================================== *)
 
-(** Ising energy vs correlator: E = -tanh(β) = -C(1) *)
+(** Ising energy vs correlator at β = 1: both are -28/37; tanh(1) is a role-limit *)
 Lemma energy_equals_neg_corr :
   energy_ising 1 4 == - ising_correlator 1 4 1.
 Proof.
@@ -45,7 +45,7 @@ Lemma cycle_vs_line :
   green rw_C3 0%nat 0%nat 4 == return_line 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Ising gap > random walk decay *)
+(** Two separate facts: the Ising gap is positive; return_line decreases at K = 2 *)
 Lemma gap_vs_return :
   0 < ising_gap 1 4 /\ return_line 2 < return_line 1.
 Proof.
@@ -54,7 +54,7 @@ Proof.
   - exact return_decreasing_12.
 Qed.
 
-(** Trace = Fibonacci + Fibonacci (Lucas decomposition) *)
+(** The trace is the sum of the diagonal entries (the definition of trace_process) *)
 Lemma trace_is_fib_sum_4 :
   trace_process golden 4 ==
   green golden 0%nat 0%nat 4 + green golden 1%nat 1%nat 4.
@@ -74,7 +74,7 @@ Proof.
   rewrite cb_2, cb_3, cb_4. lia.
 Qed.
 
-(** All exp_taylor values verified *)
+(** Five values of exp_taylor at β = 1, M = 0..4 *)
 Lemma exp_taylor_complete :
   exp_taylor 1 0 == 1 /\ exp_taylor 1 1 == 2 /\
   exp_taylor 1 2 == 5#2 /\ exp_taylor 1 3 == 8#3 /\

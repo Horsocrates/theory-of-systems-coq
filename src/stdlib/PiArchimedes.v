@@ -1,6 +1,6 @@
-(** * PiArchimedes.v — π from inscribed polygon perimeters (Archimedes' method)
+(** * PiArchimedes.v — Inscribed polygons, doubling the sides (Archimedes' method)
     Elements: archimedes_s, archimedes_n, inscribed polygon side²
-    Roles:    geometric convergence: s(k) → 0 as polygon sides double
+    Roles:    side² of the polygon; π as the role-limit of the half-perimeter, not proved
     Rules:    s(k+1) = 2 - 2·√(1 - s(k)/4), using Newton √
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
@@ -83,7 +83,7 @@ Definition archimedes_perim_sq (k newton_steps : nat) : Q :=
 Lemma archimedes_perim_sq_0 : archimedes_perim_sq 0 3 == 32.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Convergence: s values decrease (side gets shorter as more sides) *)
+(** One comparison: side² of the octagon is less than side² of the square *)
 Lemma archimedes_s_decreasing :
   archimedes_s 0 3 > archimedes_s 1 3.
 Proof.

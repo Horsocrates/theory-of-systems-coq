@@ -1,7 +1,7 @@
 (** * FiniteSizeScalingV2.v -- Finite-size scaling via magnetization processes
     Elements: Qpow_local, ising_magnetization, mag_N1..N4, scaling
-    Roles:    magnetization M(r,N) = (1 - r^N)/(1 + r^N) models finite-size order
-    Rules:    magnetization decreases with N for 0 < r < 1; concrete verification
+    Roles:    the fraction M(r,N) = (1 - r^N)/(1 + r^N), named ising_magnetization
+    Rules:    at r = 28/37 the value increases from N = 1 to N = 2; values at N = 0, 1, 2, 4
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)

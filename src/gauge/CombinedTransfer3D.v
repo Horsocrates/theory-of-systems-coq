@@ -1,26 +1,26 @@
 (** * CombinedTransfer3D.v — Temporal × Spatial in 3+1D
     Elements: combined eigenvalue, spatial suppression, gap decomposition
-    Roles:    proves gap = temporal_gap + spatial_enhancement > 0
-    Rules:    s_0=1, s_1<1, combined gap ≥ temporal gap
+    Roles:    gap = temporal_gap + spatial_enhancement; ≥ 0 on [0,2], > 0 at β = 1, 2 (M=0)
+    Rules:    s_0=1, s_1<1 for β_s>0 and d_sp≥1, combined gap ≥ temporal gap on [0,2]
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 24 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        COMBINED TRANSFER 3D — Temporal × Spatial in 3+1D                  *)
 (*                                                                            *)
-(*  Full transfer matrix: M_j = t_j(β) · s_j(β_s,d_sp)                     *)
+(*  Diagonal model: M_j = t_j(β) · s_j(β_s,d_sp), off-diagonal H left out    *)
 (*  where s_j = 1 − β_s·d_sp·j(j+1)/(2j+1)² (first-order spatial)         *)
 (*                                                                            *)
 (*  Key: s_0 = 1 (ground not suppressed), s_1 < 1 (excited suppressed)      *)
 (*  Gap = t_0·s_0 − t_1·s_1 = t_0 − t_1·s_1                               *)
 (*      = (t_0−t_1) + t_1·(1−s_1) = temporal_gap + spatial_enhancement     *)
-(*  Both terms ≥ 0, so combined gap ≥ temporal gap > 0                      *)
+(*  Both terms ≥ 0 for β in [0,2], β_s ≥ 0: combined ≥ temporal gap ≥ 0      *)
 (*                                                                            *)
-(*  ★ Spatial coupling can only HELP: it ADDS to the mass gap ★             *)
+(*  ★ In this diagonal linear model spatial coupling adds to the gap ★       *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 24 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -38,7 +38,7 @@ From ToS Require Import gauge.ClebschGordan.
 From ToS Require Import gauge.SpatialHamiltonian.
 
 (* ================================================================== *)
-(*  Part I: Spatial Suppression  (~10 lemmas)                         *)
+(*  Part I: Spatial Suppression  (7 lemmas)                           *)
 (* ================================================================== *)
 
 (** Spatial suppression of eigenvalue j:
@@ -223,7 +223,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: 3+1D Explicit Gap  (~10 lemmas)                         *)
+(*  Part III: 3+1D Explicit Gap  (6 lemmas)                           *)
 (* ================================================================== *)
 
 (** In 3+1D: d_sp = 3, spatial_plaquette_count = 3 *)
@@ -266,7 +266,7 @@ Proof.
   simpl in *. nia.
 Qed.
 
-(** 3+1D gap formula *)
+(** The same statement as gap_3plus1D_decomposition, repeated *)
 Theorem gap_3plus1D_formula : forall beta beta_s,
   gap_3plus1D beta beta_s ==
   gap_M0 beta + t1_M0 beta * spatial_penalty beta_s 3 1.
@@ -275,16 +275,16 @@ Proof.
   exact (gap_3plus1D_decomposition beta beta_s).
 Qed.
 
-(** 3+1D penalty value *)
+(** The same statement as penalty_3d, repeated *)
 Lemma gap_3plus1D_penalty_value : forall beta_s,
   spatial_penalty beta_s 3 1 == beta_s * (2 # 3).
 Proof. exact penalty_3d. Qed.
 
 (* ================================================================== *)
-(*  Part IV: Dimension Scaling  (~10 lemmas)                          *)
+(*  Part IV: Dimension Scaling  (3 lemmas)                            *)
 (* ================================================================== *)
 
-(** More spatial dimensions → larger penalty → bigger gap *)
+(** By hand: the penalty is linear in d_sp, so the gap grows with d_sp (not proved here) *)
 
 (** Combined gap at d_sp=0 equals temporal gap *)
 Lemma combined_gap_at_0 : forall beta beta_s,
@@ -302,7 +302,7 @@ Proof.
   ring.
 Qed.
 
-(** Combined gap at d_sp=1 vs d_sp=0 (structural) *)
+(** The same statement as spatial_enhances_gap, repeated: any d_sp vs the temporal gap *)
 Lemma gap_enhancement_nonneg : forall beta beta_s d_sp,
   0 <= beta -> beta <= 2 -> 0 <= beta_s ->
   gap_M0 beta <= combined_gap beta beta_s d_sp.

@@ -1,9 +1,9 @@
 (** * SU2Characters.v — SU(2) Characters via Chebyshev Polynomials
-    Elements: Chebyshev U_n, SU(2) characters χ_j, Haar orthogonality
-    Roles:    polynomial representation of SU(2) irreps over Q
+    Elements: Chebyshev U_n, SU(2) characters χ_j for integer j, weighted moments
+    Roles:    polynomial form over Q of the characters of integer spins
     Rules:    recurrence, evaluation at special points, orthogonality structure
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 38 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -14,11 +14,11 @@
 (*    χ_j(c) = U_{2j}(c) (Chebyshev polynomial of second kind)             *)
 (*                                                                            *)
 (*  Over Q: these are polynomials with INTEGER coefficients.                 *)
-(*  Orthogonality under Haar: structural from sin·sin orthogonality          *)
+(*  Orthogonality under Haar is classical, not proved here; proved here:     *)
+(*  2j+1 ≠ 2k+1 for j ≠ k, the condition behind it                           *)
+(*  The polynomial values are EXACT; half-integer spins are not included.    *)
 (*                                                                            *)
-(*  This is EXACT representation theory of SU(2) — no approximations.       *)
-(*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 38 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -30,7 +30,7 @@ From ToS Require Import CauchyReal.
 From ToS Require Import SeriesConvergence.
 
 (* ================================================================== *)
-(*  Part I: Chebyshev Polynomials U_n  (~12 lemmas)                   *)
+(*  Part I: Chebyshev Polynomials U_n  (16 lemmas)                    *)
 (* ================================================================== *)
 
 (** Chebyshev polynomials of the second kind:
@@ -69,7 +69,7 @@ Proof.
   intros n c. simpl. lra.
 Qed.
 
-(** U_n at c=1: U_n(1) = n+1 *)
+(** U_n at c=1: U_n(1) = n+1, checked for n = 0..4 *)
 Lemma U_at_1_0 : chebyshev_U 0 1 == 1.
 Proof. simpl. lra. Qed.
 
@@ -122,7 +122,7 @@ Lemma chi_2 : forall c,
   su2_character 2 c == 16 * c * c * c * c - 12 * c * c + 1.
 Proof. intros c. unfold su2_character. simpl. ring. Qed.
 
-(** Dimension: χ_j(1) = 2j+1 *)
+(** Dimension: χ_j(1) = 2j+1, checked for j = 0, 1, 2 *)
 Lemma chi_at_1_0 : su2_character 0 1 == 1.
 Proof. unfold su2_character. simpl. lra. Qed.
 
@@ -132,14 +132,14 @@ Proof. unfold su2_character. simpl. lra. Qed.
 Lemma chi_at_1_2 : su2_character 2 1 == 5.
 Proof. unfold su2_character. simpl. lra. Qed.
 
-(** Character is a polynomial (rational output for rational input) *)
+(** The value is a fraction num # den (true of every element of Q) *)
 Lemma character_rational : forall j c,
   exists (num : Z) (den : BinNums.positive), su2_character j c = num # den.
 Proof.
   intros j c. destruct (su2_character j c) as [num den]. exists num, den. reflexivity.
 Qed.
 
-(** Character at c=0: χ_j(0) = (-1)^j *)
+(** Character at c=0: χ_j(0) = (-1)^j, checked for j = 0, 1, 2 *)
 Lemma chi_at_0_0 : su2_character 0 0 == 1.
 Proof. unfold su2_character. simpl. lra. Qed.
 
@@ -150,7 +150,7 @@ Lemma chi_at_0_2 : su2_character 2 0 == 1.
 Proof. unfold su2_character. simpl. lra. Qed.
 
 (* ================================================================== *)
-(*  Part III: Orthogonality Structure  (~10 lemmas)                   *)
+(*  Part III: Orthogonality Structure  (5 lemmas)                     *)
 (* ================================================================== *)
 
 (** ORTHOGONALITY is the KEY structural fact:
@@ -166,7 +166,7 @@ Proof. unfold su2_character. simpl. lra. Qed.
     sin(a)·sin(b) = [cos(a-b) - cos(a+b)]/2
     ∫₀^π cos(nθ) dθ = 0 for n ≠ 0 *)
 
-(** Structural orthogonality: different representations are orthogonal *)
+(** The numbers 2j+1 and 2k+1 differ for j ≠ k (the integral itself is not stated) *)
 Definition orthogonal_reps (j k : nat) : Prop :=
   j <> k ->
   (* ∫ sin((2j+1)θ)·sin((2k+1)θ) dθ = 0 *)
@@ -180,10 +180,10 @@ Proof.
 Qed.
 
 (** The normalization: ∫₀^π sin²((2j+1)θ) dθ = π/2 > 0 *)
-(** Over Q: we express this as: the normalization constant is positive *)
+(** Not used below: haar_norm is a separate positive rational number, 1/(2j+1) *)
 Definition haar_norm (j : nat) : Q :=
-  (* Normalization = π/2, but over Q we just need it's positive *)
-  (* Use rational proxy: 1/(2j+1) as representation *)
+  (* π/2 is a role-limit and does not depend on j *)
+  (* The rational number taken here is the inverse dimension 1/(2j+1) *)
   1 / inject_Z (Z.of_nat (2 * j + 1)).
 
 Lemma haar_norm_pos : forall j,
@@ -195,29 +195,29 @@ Proof.
   - lra.
 Qed.
 
-(** Orthogonality integral for j=k: positive *)
+(** The same statement as haar_norm_pos, repeated *)
 Lemma self_integral_positive : forall j,
   0 < haar_norm j.
 Proof.
   exact haar_norm_pos.
 Qed.
 
-(** Cross integral for j≠k: vanishes (structural) *)
+(** 2j+1 ≠ 2k+1 for j ≠ k; the vanishing of the integral is classical, not proved here *)
 Theorem cross_integral_zero : forall j k,
   j <> k ->
-  (* The integral ∫ χ_j · χ_k · dμ = 0 *)
-  (* This follows from sin·sin orthogonality *)
+  (* Classically ∫ χ_j · χ_k · dμ = 0 then *)
+  (* follows from sin·sin orthogonality *)
   (2 * j + 1 <> 2 * k + 1)%nat.
 Proof.
   intros j k Hjk. lia.
 Qed.
 
-(** Peter-Weyl: characters form a complete orthogonal system *)
-(** Consequence: any class function can be expanded in characters *)
+(** Peter-Weyl (classical, not proved here): the characters U_n for all n = 0, 1, 2, ... *)
+(** form a complete orthogonal system for class functions; integer spins are its even half *)
 Definition character_expansion_exists : Prop :=
-  (* For any class function f on SU(2): *)
-  (* f(θ) = Σ_j (2j+1) · ⟨f, χ_j⟩ · χ_j(θ) *)
-  (* Each coefficient ⟨f, χ_j⟩ is computable *)
+  (* In the measure above: f(θ) = Σ ⟨f, χ⟩ · χ(θ) over all spins *)
+  (* What is stated here: *)
+  (* the number 1/(2j+1) is a fraction num # den *)
   forall j, exists (num : Z) (den : BinNums.positive), haar_norm j = num # den.
 
 Theorem character_expansion_computable : character_expansion_exists.
@@ -226,10 +226,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Haar Measure Integrals  (~8 lemmas)                      *)
+(*  Part IV: Moments with the Weight 1-c²  (7 lemmas)                 *)
 (* ================================================================== *)
 
-(** Weighted moments: ∫_{-1}^{1} c^k · (1-c²) dc *)
+(** Weighted moments: ∫_{-1}^{1} c^k · (1-c²) dc (the Haar weight is √(1-c²) dc instead) *)
 (** For even k: = 4/((k+1)(k+3)) *)
 (** For odd k: = 0 *)
 

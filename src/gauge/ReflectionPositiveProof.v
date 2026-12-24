@@ -1,22 +1,22 @@
 (** * ReflectionPositiveProof.v — RP from Transfer Matrix Eigenvalues
-    Elements: rp_inner_matrix, hamiltonian_energy_matrix, matrix_energy_gap
-    Roles:    proves RP ≥ 0 from matrix eigenvalue positivity
-    Rules:    weighted_sum_sq bridge, energy gap E₁ > 0
-    Status:   complete
-    STATUS: ~35 Qed, 0 Admitted, 0 axioms
+    Elements: rp_inner_matrix, matrix_energy, matrix_energy_gap
+    Roles (intended): proves RP ≥ 0 from matrix eigenvalue positivity
+    Rules:    weighted_sum_sq bridge, energy gap E₁ > 0 at β = 1, 2
+    Status:   the triad is the intent; in the file: a sum of squares with weights t_0, t_1 at M = 0 and its sign
+    STATUS: 29 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        REFLECTION POSITIVITY PROOF — From Matrix Eigenvalues               *)
 (*                                                                            *)
-(*  RP: ⟨f, Θf⟩ ≥ 0 where Θ is time reflection.                          *)
-(*  In our basis: ⟨f, Θf⟩ = Σ_j |f_j|² · t_j.                           *)
-(*  Since t_j > 0 for all j: this sum is ≥ 0.                               *)
+(*  Intent: ⟨f, Θf⟩ ≥ 0 where Θ is time reflection (Θ is not defined here).  *)
+(*  In the file: the sum Σ_j f_j² · t_j over the diagonal table.             *)
+(*  Proved: t_0, t_1 ≥ 0 for 0 ≤ β ≤ 2 (M = 0), so for J ≤ 1 the sum is ≥ 0. *)
 (*                                                                            *)
-(*  Full proof term: eigenvalue positivity → RP.                             *)
+(*  For larger J the signs of t_j are a premise (rp_matrix_general).         *)
 (*                                                                            *)
-(*  STATUS: target ~35 Qed, 0 Admitted                                       *)
+(*  STATUS: 29 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -53,7 +53,7 @@ Proof.
   reflexivity.
 Qed.
 
-(** RP nonneg from matrix: same as os4_structural *)
+(** The sum is nonnegative for J ≤ 1 and 0 ≤ β ≤ 2 *)
 Theorem rp_matrix_nonneg : forall J beta f,
   (J <= 1)%nat -> 0 <= beta -> beta <= 2 ->
   0 <= rp_inner_matrix J beta 0 f.
@@ -68,7 +68,7 @@ Proof.
   - lia.
 Qed.
 
-(** ★ REFLECTION POSITIVITY — full proof from matrix ★ *)
+(** ★ The form t₀f₀² + t₁f₁² is nonnegative for 0 ≤ β ≤ 2 ★ *)
 Theorem reflection_positivity_from_matrix : forall beta f,
   0 <= beta -> beta <= 2 ->
   0 <= rp_inner_matrix 1 beta 0 f.
@@ -220,7 +220,7 @@ Qed.
 (*  Part III: Norm Properties  (~6 lemmas)                            *)
 (* ================================================================== *)
 
-(** RP defines a norm: ‖f‖² = rp_inner f *)
+(** Another name of the sum; its square root, a norm, is a role-limit *)
 Definition rp_norm_sq (J : nat) (beta : Q) (M : nat) (f : nat -> Q) : Q :=
   rp_inner_matrix J beta M f.
 
@@ -258,7 +258,7 @@ Proof.
     rewrite Hprev. ring.
 Qed.
 
-(** Inner product space summary *)
+(** Three properties of the quadratic form together *)
 Theorem rp_inner_product_properties :
   (* Nonneg *)
   (forall beta f, 0 <= beta -> beta <= 2 -> 0 <= rp_norm_sq 1 beta 0 f) /\
@@ -360,8 +360,8 @@ Proof.
   assert (He := energy_gap_positive_2). lra.
 Qed.
 
-(** ★ THIS IS THE MASS GAP IN HILBERT SPACE LANGUAGE ★ *)
-(** E₁ > 0 = E₀ with FULL proof term *)
+(** ★ The numbers 1 - t₁/t₀ are positive at β = 1 and β = 2 ★ *)
+(** A Hilbert space and a Hamiltonian are not defined in this file *)
 Theorem hilbert_mass_gap :
   (* Ground energy = 0 *)
   (forall J, matrix_energy J 1 0 0 == 0) /\

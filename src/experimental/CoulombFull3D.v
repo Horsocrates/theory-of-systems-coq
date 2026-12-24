@@ -1,12 +1,12 @@
 (**
-  CoulombFull3D.v — Full 3D Hydrogen with Angular Momentum
+  CoulombFull3D.v — Diagonal values with a centrifugal term l(l+1)
   =========================================================
 
   File 7 of the Experimental Verification module (Phase 3).
 
-  Extends CoulombTower.v from radial-only (1/n) to full 3D with angular
-  momentum. Product basis |n_r, l⟩ where n_r = radial quantum number,
-  l = angular momentum quantum number.
+  Adds to the values of CoulombTower.v (ratio 1/n) a typed-in centrifugal
+  term with angular momentum. States are labelled |n_r, l⟩: n_r = index of a
+  grid point (read as the radial number), l = angular momentum quantum number.
 
   Hamiltonian = H_radial + H_centrifugal(l), all diagonal.
   Centrifugal barrier: l(l+1)/(2r²) lifts degeneracy at finite N.
@@ -21,7 +21,7 @@
   HONEST LIMITATION: 1/n² spectrum and accidental degeneracy require
   off-diagonal Coulomb coupling, not present in diagonal approximation.
 
-  STATUS: target ~48 Qed, 0 Admitted
+  STATUS: 50 Qed, 0 Admitted
   AXIOMS: none
 *)
 
@@ -187,7 +187,7 @@ Lemma hydrogen_limit_3d_eq_1d : forall n_r l,
   hydrogen_limit_3d n_r l == hydrogen_limit n_r.
 Proof. intros. unfold hydrogen_limit_3d. reflexivity. Qed.
 
-(** ★ PARTIAL DEGENERACY: same n_r, different l → same limit ★ *)
+(** Same n_r, different l → same limit, by definition; see convergence_3d *)
 Theorem partial_degeneracy : forall n_r l1 l2,
   hydrogen_limit_3d n_r l1 == hydrogen_limit_3d n_r l2.
 Proof. intros. unfold hydrogen_limit_3d. reflexivity. Qed.
@@ -266,14 +266,14 @@ Proof.
   intros N. rewrite scaled_energy_3d_l0. apply ground_negative.
 Qed.
 
-(** P4 finiteness: every state has a definite energy *)
+(** A rational value is a quotient of two integers; this holds for any Q *)
 Lemma p4_finiteness_3d : forall N n_r l,
   exists (num : Z) (den : BinNums.positive), scaled_energy_3d N n_r l = num # den.
 Proof.
   intros. destruct (scaled_energy_3d N n_r l) as [num den]. exists num, den. reflexivity.
 Qed.
 
-(** At finite N, different l gives different energy (centrifugal breaks degeneracy) *)
+(** At finite N the value for l >= 1 differs from the value for l = 0 *)
 Theorem finite_splitting : forall N n_r l,
   (1 <= l)%nat ->
   scaled_energy_3d N n_r 0 <> scaled_energy_3d N n_r l.
@@ -290,7 +290,7 @@ Proof.
   unfold principal_n. repeat split; lia.
 Qed.
 
-(** Energy at principal number maps to hydrogen_limit *)
+(** By definition of hydrogen_limit_3d; the premise 1 <= n is not used *)
 Lemma energy_at_principal : forall n,
   (1 <= n)%nat ->
   hydrogen_limit_3d (n - 1) 0 == hydrogen_limit (n - 1).

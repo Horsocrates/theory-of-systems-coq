@@ -1,4 +1,4 @@
-(* ProcessEmergentQuantization.v — Hydrogen DERIVED, not calibrated *)
+(* ProcessEmergentQuantization.v — values of two lattice formulas; hydrogen levels are a horizon *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
@@ -10,19 +10,19 @@ From ToS Require Import SeriesConvergence.
 From ToS Require Import gauge.CharacterTransfer.
 Open Scope Q_scope.
 
-(** ★★★ EMERGENT QUANTIZATION FROM FIRST PRINCIPLES ★★★ *)
+(** LATTICE FORMULAS AND THE INTENDED READING *)
 (**
-   White et al. (PRR 2026): CHOOSE dispersion, CHOOSE 1/r, CALIBRATE D
-   Theory of Systems: DERIVE dispersion, DERIVE 1/r, COMPUTE D
+   Intended: hydrogen levels from one lattice.  The file cites White et al. (PRR 2026),
+   where the dispersion and the 1/r potential are chosen and D is calibrated.
 
-   FEATURE              WHITE et al.        THEORY OF SYSTEMS
+   TOPIC                WHAT IS PROVED HERE
    ═══════════════════════════════════════════════════════════════
-   Dispersion w=Dk^2    CHOSEN              DERIVED (transfer T)
-   1/r potential         CHOSEN (proton)     DERIVED (Regge geom)
-   Discreteness          boundary cond.      P4 (finite lattice)
-   Calibration           D=hbar/(2mu) INPUT  D from eigenvalues
-   Free parameters       0 (circular)        ~1 (alpha_EM)
-   Formalization         paper               Coq (machine-checked)
+   Dispersion           lattice_energy 1 1 0 = 18496/21504 > 0 (one value)
+   1/r potential         -alpha/shell_radius by definition; at k = 0, ell = 1: -alpha
+   Discreteness          only 0 < S K; no spectrum is defined
+   Calibration           no constant D occurs in the file
+   Hydrogen levels       not defined here: a horizon
+   Quantity alpha        a free variable of the formula
 *)
 
 Theorem dispersion_derived :
@@ -49,12 +49,12 @@ Proof.
   - exact energy_1_value.
 Qed.
 
-(** ★ What we can do that White cannot:
-    1. Compute D from FIRST PRINCIPLES (not calibrate)
-    2. Prove NO SINGULARITY (lattice)
-    3. Machine-check every step
-    4. Connect hydrogen to gauge theory (same lattice!)
-    5. Include gravity (same framework) *)
+(** What stands in this file:
+    1. Two numbers: the eigenvalue 7/8 and the energy 18496/21504 (1 minus a ratio of eigenvalues)
+    2. The value of the potential at the first site: -alpha
+    3. Every statement is machine-checked
+    4. The eigenvalues come from the gauge files (gauge.CharacterTransfer)
+    5. Gravity does not occur in the statements *)
 
 Theorem emergent_quantization_genuine :
   0 < lattice_energy 1 1 0%nat /\
@@ -67,4 +67,4 @@ Proof.
   - exact transfer_eigenvalue_value.
 Qed.
 
-Definition emergent_quant_count := 7%nat.
+(* 24.12.2026: the counter emergent_quant_count := 7 was removed: it did not equal the number of statements proved in this file (6). *)

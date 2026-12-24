@@ -1,7 +1,7 @@
 (** * GaussianZetaPi.v -- chi_4 character, L-function partial sums, r_2 counts
     Elements: chi4, L_chi4_partial, r2 (representations as sum of two squares)
-    Roles:    chi_4 encodes splitting behavior of Gaussian primes
-    Rules:    L(1,chi4) = pi/4 (Leibniz); r2(n) = 4 * sum_{d|n} chi4(d)
+    Roles:    chi_4 as the sign n mod 4; partial sums of the Leibniz series
+    Rules:    exact partial sums up to 7; pi/4 is their role-limit (not proved here); r2 typed in
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -44,8 +44,8 @@ Proof. vm_compute. reflexivity. Qed.
 (*  PART II: PARTIAL SUMS OF LEIBNIZ SERIES                             *)
 (* ================================================================== *)
 
-(* L(1, chi4) = sum_{n=1}^{inf} chi4(n)/n = 1 - 1/3 + 1/5 - 1/7 + ... = pi/4 *)
-(* We compute partial sums *)
+(* Partial sums of 1 - 1/3 + 1/5 - 1/7 + ...; their role-limit is pi/4 (Leibniz, *)
+(* a known fact, not proved here) *)
 
 Definition L_partial (N : nat) : Q :=
   fold_left (fun acc k =>
@@ -77,7 +77,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  PART III: r_2 COUNTS (representations as sum of two squares)        *)
 (* ================================================================== *)
 
-(* r_2(n) = number of (a,b) in Z^2 with a^2+b^2 = n, counting signs and order *)
+(* r_2(n) = number of (a,b) in Z^2 with a^2+b^2 = n, with signs and order; typed in *)
 (* r_2(1) = 4: (±1,0), (0,±1) *)
 (* r_2(5) = 8: (±1,±2), (±2,±1) *)
 

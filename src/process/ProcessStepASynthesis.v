@@ -112,4 +112,4 @@ Proof.
   - exact C_beta_2_positive.
 Qed.
 
-Definition step_a_count := 8%nat.
+(* 24.12.2026: the counter step_a_count := 8 was removed: it did not equal the number of statements proved in this file (5). *)

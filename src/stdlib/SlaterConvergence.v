@@ -1,8 +1,8 @@
-(** * SlaterConvergence.v — Convergence of Slater Basis Approximation
-    Elements: Padé accuracy at finer lattice, error sequence, monotone improvement
-    Roles:    Show STO lattice approximation improves with lattice refinement
-    Rules:    pade22(1/M) → 1 as M → ∞; |pade(1/4) - 1| < |pade(1/3) - 1|;
-              error at finer lattice is smaller
+(** * SlaterConvergence.v — Distance of a Padé fraction from 1 at small x
+    Elements: 1 - pade22(x) at x = 1/3, 1/4, 1/5, monotone chain of three values
+    Roles:    closeness of the first lattice value to 1, not an error against e^{-x}
+    Rules:    1 - pade22(1/4) < 1 - pade22(1/3);
+              that pade22(1/M) → 1 as M → ∞ is not proved here
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -15,8 +15,8 @@ From ToS Require Import stdlib.SlaterBasis.
 From ToS Require Import stdlib.SlaterEigenvalue.
 
 (* ================================================================== *)
-(*  PADÉ ERROR: |pade22(x) - 1| as accuracy measure                   *)
-(*  pade22(0) = 1 (exact), error grows with x                         *)
+(*  DISTANCE TO 1: 1 - pade22(x) (not an error against e^{-x})        *)
+(*  pade22(0) = 1; the distance is positive at x = 1/2 and x = 1      *)
 (* ================================================================== *)
 
 Definition pade_error (x : Q) : Q := 1 - pade22_local x.
@@ -39,7 +39,7 @@ Lemma pade_error_improves : pade_error (1#4) < pade_error (1#3).
 Proof. unfold pade_error, pade22_local. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  GENERAL: pade_error positive for 0 < x <= 1                       *)
+(*  TWO VALUES: pade_error is positive at x = 1/2 and x = 1           *)
 (* ================================================================== *)
 
 Lemma pade_error_pos_at_half : 0 < pade_error (1#2).
@@ -49,9 +49,9 @@ Lemma pade_error_pos_at_1 : 0 < pade_error 1.
 Proof. unfold pade_error, pade22_local. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  STO VALUE CONVERGENCE: sto_1s at site 0 improves with M           *)
-(*  For i=0: sto_1s(ζ,M,0) = pade22(ζ/M) → pade22(0) = 1 as M→∞    *)
-(*  sto_1s 1 4 0 closer to 1 than sto_1s 1 3 0                       *)
+(*  STO VALUE at site 0: M = 4 compared with M = 3                    *)
+(*  For i=0: sto_1s(ζ,M,0) = pade22(ζ/M); its limit is not proved here*)
+(*  sto_1s 1 4 0 closer to 1 than sto_1s 1 3 0                        *)
 (* ================================================================== *)
 
 Lemma sto_convergence_site0 :
@@ -61,8 +61,8 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  ERROR SEQUENCE: Padé error at 1/M is monotone decreasing           *)
-(*  |pade(1/5)| < |pade(1/4)| < |pade(1/3)|                           *)
+(*  THREE VALUES: the distance to 1 decreases along x = 1/3, 1/4, 1/5 *)
+(*  1-pade(1/5) < 1-pade(1/4) < 1-pade(1/3)                           *)
 (* ================================================================== *)
 
 Lemma error_chain :

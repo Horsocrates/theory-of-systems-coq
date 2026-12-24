@@ -1,7 +1,7 @@
 (** * HeisenbergUncertainty.v — State-Dependent Uncertainty on Finite Lattice
-    Elements: comm_exp_K2, comm_exp_K3, uncertainty bounds
-    Roles:    Finite-lattice uncertainty = |<[X,P]>|/2, state-dependent
-    Rules:    K=2 bound = 1/2 (standard); K=3 bound = 2/3 (exceeds standard!)
+    Elements: comm_exp_K2, comm_exp_K3, halves of their moduli
+    Roles:    |<[X,P]>|/2 for three states; the inequality itself is not proved
+    Rules:    1/2 at K = 2, 2/3 at K = 3, 0 for one site; P is taken without the factor 1/2
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -41,7 +41,7 @@ Lemma comm_exp_K3_value : comm_exp_K3 == -(4#3).
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  UNCERTAINTY BOUND: Delta_X * Delta_P >= |<[X,P]>| / 2              *)
+(*  THE NUMBER |<[X,P]>| / 2 (right-hand side of the relation)         *)
 (* ================================================================== *)
 
 (** Uncertainty bound = |<[X,P]>| / 2 *)
@@ -55,10 +55,10 @@ Lemma uncertainty_K3 : uncertainty_bound_K3 == (2#3).
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  K=3 EXCEEDS STANDARD BOUND                                         *)
+(*  THE NUMBER AT K = 3 IS GREATER THAN 1/2                           *)
 (* ================================================================== *)
 
-(** The finite-lattice uncertainty bound exceeds the standard hbar/2 *)
+(** The number at K = 3 exceeds 1/2 by 1/6 (P without the factor 1/2) *)
 Lemma finite_uncertainty_exceeds_standard :
   uncertainty_bound_K3 - (1#2) == (1#6).
 Proof. vm_compute. reflexivity. Qed.
@@ -80,7 +80,7 @@ Definition comm_exp_K3_localized : Q :=
 Lemma comm_exp_K3_localized_value : comm_exp_K3_localized == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Localized state sees zero commutator — pure boundary effect *)
+(** One-site state: the mean is the diagonal entry of [X,P], which is 0 *)
 Lemma uncertainty_localized_is_zero :
   Qabs comm_exp_K3_localized / 2 == 0.
 Proof. vm_compute. reflexivity. Qed.
@@ -100,9 +100,9 @@ Qed.
 (* ================================================================== *)
 
 Theorem heisenberg_uncertainty_synthesis :
-  (* K=2 uniform: standard bound 1/2 *)
+  (* K=2 uniform: 1/2 *)
   uncertainty_bound_K2 == (1#2) /\
-  (* K=3 uniform: enhanced bound 2/3 > 1/2 *)
+  (* K=3 uniform: 2/3 > 1/2 *)
   uncertainty_bound_K3 == (2#3) /\
   (1#2) < uncertainty_bound_K3 /\
   (* Localized state: zero bound *)

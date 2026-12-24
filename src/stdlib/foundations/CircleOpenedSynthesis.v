@@ -1,7 +1,7 @@
 (* CircleOpenedSynthesis.v *)
-(* Elements: grand synthesis of nailed sets + distinction prior + dependency chain *)
-(* Roles: combining Occam, zero-start, and acyclic chain *)
-(* Rules: synthesis theorems *)
+(* Elements: assigned step numbers 1..5, assigned assumption counts 0, 1, 2 *)
+(* Roles: comparisons of these assigned numbers side by side *)
+(* Rules: all values are definitions; no dependence of arguments is proved *)
 
 From Coq Require Import QArith Lia Lqa.
 From ToS Require Import stdlib.foundations.NailedSets.
@@ -12,7 +12,7 @@ Open Scope Q_scope.
 
 (* ===== Circle Opened Synthesis ===== *)
 
-(* PH is natural + minimal *)
+(* PH is named natural and is assigned 0 extra assumptions *)
 Lemma ph_natural_and_minimal :
   natural_nail = PH_nail /\ PH_extra_assumptions = 0%nat.
 Proof.
@@ -43,7 +43,7 @@ Proof.
   - simpl. lia.
 Qed.
 
-(* No circularity: step 5 does not depend on step 1 in reverse *)
+(* The number 1 is not the successor of the number 5 (depends_on a b := b + 1 = a) *)
 Lemma no_circularity : ~ depends_on step_L1 step_memory.
 Proof.
   unfold depends_on, step_L1, step_memory. lia.
@@ -59,7 +59,7 @@ Proof.
   exact chain_L1_lt_memory.
 Qed.
 
-(* Three nailed sets, one chain, one winner *)
+(* PH differs from BB and from TwoNail; natural_nail is PH by definition *)
 Lemma three_nails_one_chain :
   BB_nail <> PH_nail /\ PH_nail <> TwoNail /\
   natural_nail = PH_nail.

@@ -96,7 +96,7 @@ Lemma H_symmetric_12 : H_hydrogen 2 10 1 2 == H_hydrogen 2 10 2 1.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  DIAGONAL DOMINANCE CHECK                                           *)
+(*  THE DIAGONAL GROWS (two comparisons)                              *)
 (* ================================================================== *)
 
 (** Diagonal entry grows: H(2,K,0,0) < H(2,K,1,1) *)

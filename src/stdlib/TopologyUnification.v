@@ -1,4 +1,4 @@
-(* TopologyUnification.v — Euler/Betti from ChainComplex *)
+(* TopologyUnification.v — E/R/R (intended): Elements = typed-in Betti lists, two matrices, Roles = Euler number, boundary, Rules = alternating sum; in the file: four values *)
 From Stdlib Require Import QArith QArith_base Lia ZArith. From Stdlib Require Import Lqa.
 From ToS Require Import stdlib.ChainComplex.
 From ToS Require Import stdlib.SimplicialHomology.

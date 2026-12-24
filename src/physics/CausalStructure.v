@@ -1,13 +1,13 @@
 (** * CausalStructure.v — Causal vs spacelike from observer structure
     Elements: CausalGraph, ancestor, depth, spacelike
-    Roles:    Causal order ABSOLUTE, spacelike order RELATIVE
-    Rules:    L4 (grounding) → causal precedence. L5 → persistence.
+    Roles:    Causal order ABSOLUTE, spacelike order RELATIVE (intended)
+    Rules:    L4 → causal precedence, L5 → persistence (intended); in the file: ancestor search
     STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
-    If e₁ grounds e₂ (L4), then EVERY observer sees e₁ before e₂.
-    If e₁ and e₂ are causally independent, their order is observer-dependent.
-    = Minkowski causal cone structure.
+    Intended reading (no observers in the file): if e₁ grounds e₂ (L4), every observer
+    sees e₁ before e₂; if they are causally independent, the order may differ.
+    The Minkowski cone is a comparison, not a statement.
 *)
 
 From Stdlib Require Import List Lia Bool PeanoNat.

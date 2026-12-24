@@ -1,7 +1,7 @@
-(** * SpectralFlowSynthesis.v — Grand Synthesis of Spectral Flow Box
+(** * SpectralFlowSynthesis.v — Chain matrices: traces for K = 2..5, steps towards φ and π²
     Elements: All spectral flow results unified
-    Roles:    Tridiagonal path graphs → Newton's identities → φ and π²
-    Rules:    K=4 char poly gives φ, ground state flow λ₁·(K+1)² → π²
+    Roles:    Tridiagonal path graphs → traces; typed-in fractions near φ and near λ₁
+    Rules (intended): K=4 char poly gives φ, λ₁·(K+1)² → π²; in the file: values at K = 2, 3, 4
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -59,10 +59,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  CHAIN 3: Ground state flow → π²                                    *)
+(*  CHAIN 3: Typed-in ground values, scaled by (K+1)²                 *)
 (* ================================================================== *)
 
-(** From ground state eigenvalues to π² approximation *)
+(** Three scaled ground values: 9, more than 9, between 9 and 10 (π² = 9.8696..., not in the lemma) *)
 Theorem ground_state_to_pi_sq :
   (* K=2: λ₁·(K+1)² = 9 *)
   ground_K2 * (3 * 3) == 9 /\
@@ -82,7 +82,7 @@ Qed.
 (*  CHAIN 4: Bipartite structure                                       *)
 (* ================================================================== *)
 
-(** Path graphs are bipartite: odd power traces vanish *)
+(** Trace of the cube is 0 for K = 2 and K = 3 *)
 Theorem bipartite_structure :
   traceN 2 (matN_pow 2 (tridiag_box 2) 3) == 0 /\
   traceN 3 (matN_pow 3 (tridiag_box 3) 3) == 0.
@@ -94,7 +94,7 @@ Qed.
 (*  CHAIN 5: tr(H²) linear growth                                     *)
 (* ================================================================== *)
 
-(** Trace of H² grows as 2(K-1) *)
+(** Trace of H² is 2, 4, 6, 8 for K = 2, 3, 4, 5 *)
 Theorem trace_sq_linear_growth :
   traceN 2 (matN_pow 2 (tridiag_box 2) 2) == 2 /\
   traceN 3 (matN_pow 3 (tridiag_box 3) 2) == 4 /\
@@ -123,7 +123,7 @@ Qed.
 (*  CHAIN 7: Newton convergence                                        *)
 (* ================================================================== *)
 
-(** Newton's method for √2 and √5 both converge quadratically *)
+(** Second Newton steps for √2 and √5: their squares, slightly above 2 and 5 *)
 Theorem newton_convergence :
   (* √2: step2² = 289/144, error < 1% *)
   newton_sqrt2_2 * newton_sqrt2_2 == 289#144 /\
@@ -147,19 +147,19 @@ Lemma K4_fourth_confirms_e4 :
   traceN 4 (matN_pow 4 (tridiag_box 4) 4) == 14.
 Proof. exact H4_trace_fourth. Qed.
 
-(** pi² bracket width shrinks: from 1 (K=2: [9,10]) to 0.45 (K=4) *)
+(** The scaled value at K=4 is 9 + 79/144, that is 9.549; π² = 9.8696 is not in the lemma *)
 Lemma pi_bracket_shrinks :
   ground_K4 * (5 * 5) - 9 < 1.
 Proof. unfold ground_K4. lra. Qed.
 
-(** The spectral flow box: from tridiagonal matrices to φ and π²
+(** The line of the five files, from tridiagonal matrices towards φ and π²:
     1. Path graph P_K has tridiagonal adjacency matrix H_K
-    2. Traces tr(H^m) computed via MatN infrastructure
+    2. Traces tr(H^m) computed via MatN infrastructure for K up to 5
     3. Newton's identities: traces → elementary symmetric polys → char poly
     4. K=4 char poly λ⁴-3λ²+1 has discriminant 5
     5. √5 via Newton → φ = (1+√5)/2 ≈ 233/144 = F(13)/F(12)
-    6. Ground state flow: λ₁(K)·(K+1)² converges to π²
-    7. UNIFICATION: K=4 gives φ, K→∞ gives π² — both from same matrix family *)
+    6. λ₁(K)·(K+1)² at K = 2, 3, 4; its role-limit π² is a textbook fact, not proved here
+    7. One matrix family stands behind both: φ at K=4 and the role-limit π² for K→∞ *)
 
 Theorem spectral_flow_box_grand_synthesis :
   (* Trace structure *)

@@ -1,8 +1,8 @@
 (** * H2_StructureSynthesis.v — Unified Deep Categorical Structure
 
     Elements: derived functors, loop expansion, index theorem, Chern class
-    Roles:    loops -> Perturbation, index -> Topology, Chern -> Geometry
-    Rules:    all three viewpoints unified through Euler characteristic
+    Roles:    values from files named after loops, index and Chern classes
+    Rules:    concrete values; the number 2 by two counts, no general link is proved
     Status:   synthesis of D1 + H1 + H2
 
     STATUS: 9 Qed, 0 Admitted, 0 axioms
@@ -28,7 +28,7 @@ Open Scope Q_scope.
 (*  Part I: Three Pillars                                              *)
 (* ================================================================== *)
 
-(** Pillar 1: Derived functors give perturbative corrections *)
+(** Pillar 1: values of correction_level n c = c / 2^n *)
 Theorem pillar_derived :
   correction_level 0 1 == 1 /\
   correction_level 3 1 == 1 # 8.
@@ -38,7 +38,7 @@ Proof.
   - exact derived_1_at_3.
 Qed.
 
-(** Pillar 2: Loop expansion converges *)
+(** Pillar 2: the partial sum of g^n/n! up to n = 3 at g = 1/10 *)
 Theorem pillar_loops :
   loop_correction 0 (1 # 10) == 1 /\
   loop_partial_sum 3 (1 # 10) < 1106 # 1000.
@@ -48,7 +48,7 @@ Proof.
   - exact lps_bounded_3.
 Qed.
 
-(** Pillar 3: Index = Euler = Chern *)
+(** Pillar 3: V - E + F of the tetrahedron and twelve shares 1/6: both 2 *)
 Theorem pillar_topology :
   euler_char 4 6 4 = 2%Z /\
   total_chern icosa_cherns == 2.
@@ -77,7 +77,7 @@ Theorem qtop_chern_match :
   total_top_charge [1; 1] == total_chern icosa_cherns.
 Proof. exact Qtop_equals_euler_S2. Qed.
 
-(** Dirac index vanishes for periodic 1D *)
+(** index_const_0 is the constant 0 (read as the index of the periodic 1D lattice) *)
 Theorem dirac_periodic_vanishes :
   index_const_0 2 = 0%Z /\ index_const_0 3 = 0%Z.
 Proof.
@@ -88,22 +88,22 @@ Qed.
 (*  Part III: Grand Synthesis                                          *)
 (* ================================================================== *)
 
-(** The deep categorical structure:
-    - Derived functors (D1): perturbative corrections R^n decrease
-    - Loop expansion (D1): Feynman loop series g^n/n! converges
-    - Index theorem (H1): ind(D) = chi = V - E + F
-    - Chern classes (H2): c_1 = deficit/(2pi), total = chi
-    - Topological charge (H2): Q_top = sum(local charges), integer
-    ALL machine-checked. NO real analysis needed. *)
+(** The values collected below:
+    - correction_level n c = c/2^n (D1)
+    - partial sums of g^n/n! (D1); convergence is not proved here
+    - V - E + F for the tetrahedron and a triangle (H1)
+    - sums of typed-in shares: 12 * 1/6 = 2, 7 * 0 = 0 (H2)
+    - plaquette_charge x = (1 - x)/2 at x = 1 and x = -1 (H2)
+    All values are rational and machine-checked. *)
 
 Theorem deep_categorical_structure :
   (* Derived functors decrease *)
   correction_level 3 1 == 1 # 8 /\
-  (* Loop series bounded *)
+  (* One partial sum bounded *)
   loop_partial_sum 3 (1 # 10) < 1106 # 1000 /\
-  (* Index = Euler *)
+  (* V - E + F = 2 *)
   euler_char 4 6 4 = 2%Z /\
-  (* Chern = Euler *)
+  (* Twelve shares 1/6 *)
   total_chern icosa_cherns == 2 /\
   (* Q_top consistent *)
   plaquette_charge 1 == 0 /\
@@ -119,7 +119,7 @@ Proof.
 Qed.
 
 Theorem phase_f3_complete :
-  (* 8 files, unified framework *)
+  (* Four values *)
   correction_level 0 1 == 1 /\
   loop_correction 0 (1 # 10) == 1 /\
   euler_char 3 3 1 = 1%Z /\

@@ -1,7 +1,7 @@
-(** * ZetaLeibnizUnification.v — Three Processes Converging to pi
+(** * ZetaLeibnizUnification.v — Initial partial sums of two series related to pi
     Elements: zeta(2) partial sums, Leibniz partial sums, Wallis partial products
-    Roles:    Three independent processes all encode pi
-    Rules:    Concrete partial sums verified, monotonicity
+    Roles:    processes read as encoding pi, a role-limit; convergence is not proved here
+    Rules:    Concrete partial sums verified; one step of growth, one oscillation
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -12,7 +12,7 @@ From Stdlib Require Import Lqa.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  PROCESS 1: zeta(2) = pi²/6                                        *)
+(*  PROCESS 1: zeta(2), role-limit pi²/6 (classical, not proved here) *)
 (*  Partial sum: S_N = sum_{k=1}^{N} 1/k²                            *)
 (* ================================================================== *)
 
@@ -35,7 +35,7 @@ Lemma zeta2_monotone : zeta2_partial 2%nat < zeta2_partial 3%nat.
 Proof. simpl. lra. Qed.
 
 (* ================================================================== *)
-(*  PROCESS 2: Leibniz formula pi/4                                    *)
+(*  PROCESS 2: Leibniz series, role-limit pi/4 (not proved here)      *)
 (*  L_N = sum_{k=0}^{N-1} (-1)^k / (2k+1)                           *)
 (* ================================================================== *)
 
@@ -79,9 +79,9 @@ Lemma wallis_0 : wallis_partial O == 1.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  UNIFICATION: all three encode pi                                   *)
-(*  zeta2 → pi²/6, leibniz → pi/4, wallis → pi/2                    *)
-(*  Key: they are distinct processes with same limit (up to algebra)   *)
+(*  SUMMARY of the values; classical limits, not proved here:         *)
+(*  zeta2 → pi²/6, leibniz → pi/4 (role-limits)                       *)
+(*  wallis_partial: only its value at N = 0 is proved                 *)
 (* ================================================================== *)
 
 Lemma zeta2_lower : 1 < zeta2_partial 3%nat.

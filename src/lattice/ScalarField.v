@@ -17,7 +17,7 @@
 (*                                                                          *)
 (*    Elements = ScalarField (nat -> Q): field configurations               *)
 (*    Roles    = kinetic_1d, mass_term_aux, action_1d                       *)
-(*    Rules    = kinetic_symmetric, action properties (L5: action extremum) *)
+(*    Rules    = kinetic_symmetric; values of the action on given fields     *)
 (*                                                                          *)
 (*  PHILOSOPHICAL NOTE (P4):                                                *)
 (*    The scalar field phi : nat -> Q is a PROCESS assigning a rational     *)
@@ -57,11 +57,11 @@ Definition action_1d (phi : ScalarField) (m_sq : Q) (N : nat) : Q :=
 
 (* === Properties === *)
 
-(** Kinetic energy is symmetric under field reversal at each link *)
+(** The square of a difference does not depend on the order of the two values *)
 Lemma kinetic_symmetric : forall a b : Q, (a - b) * (a - b) == (b - a) * (b - a).
 Proof. intros. ring. Qed.
 
-(** Constant field has zero kinetic energy *)
+(** The field equal to 1 on 4 sites has zero kinetic energy *)
 Lemma kinetic_zero_const : kinetic_1d (fun _ => 1) 4 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -75,11 +75,11 @@ Lemma mass_single_nonneg_concrete :
   0 <= 1 * (3#5) * (3#5) / 2.
 Proof. vm_compute. discriminate. Qed.
 
-(** Zero field gives zero action for any mass *)
+(** Zero field, m^2 = 1, 3 sites: the action is zero *)
 Lemma action_zero_trivial : action_1d (fun _ => 0) 1 3 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Scaling: doubling field values quadruples kinetic energy *)
+(** Scaling, one example: doubling f(v) = v on 3 sites gives 4 times the kinetic energy *)
 Lemma kinetic_scaling_example :
   kinetic_1d (fun v => 2 * inject_Z (Z.of_nat v)) 3 ==
   4 * kinetic_1d (fun v => inject_Z (Z.of_nat v)) 3.

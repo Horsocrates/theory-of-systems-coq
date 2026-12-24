@@ -1,4 +1,4 @@
-(** * FiniteSizeCritical.v — Critical exponents from finite-size analysis
+(** * FiniteSizeCritical.v — Relations between typed-in critical exponents
     Elements: alpha_box_energy, alpha_box_spacing, alpha_walk_return, scaling exponents
     Roles:    define critical exponents for box, walk, and Ising models
     Rules:    universality comparisons, exponent ordering, scaling hypothesis
@@ -60,7 +60,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma ising_scaling_relation : 2 - ising_eta == ising_gamma / ising_nu.
 Proof. unfold ising_eta, ising_gamma, ising_nu. vm_compute. reflexivity. Qed.
 
-(* --- Universality: exponents don't depend on lattice details --- *)
+(* --- The same value nu = 1 is typed in for two lattices --- *)
 Definition square_nu : Q := 1.
 Definition triangular_nu : Q := 1.
 

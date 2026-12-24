@@ -1,4 +1,4 @@
-(* IndexAnomalyUnification.v — Anomaly from Index Theorem *)
+(* IndexAnomalyUnification.v — SM charge sums and a typed-in index 0, side by side *)
 From Stdlib Require Import QArith QArith_base Lia ZArith. From Stdlib Require Import Lqa.
 From ToS Require Import stdlib.H1_IndexTheorem.
 From ToS Require Import stdlib.H1_LatticeDirac.

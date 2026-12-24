@@ -1,17 +1,17 @@
 (* ========================================================================= *)
-(*        PER-MODE BOUND — |a_k| ≤ C/(νk) at Steady State                  *)
+(*        PER-MODE BOUND — The Balance Formula C/(νk) and Its Properties     *)
 (*                                                                          *)
 (*  The mode equation: da_k/dt = −νk²a_k + F_k                            *)
 (*  where F_k = forcing from triads, |F_k| ≤ 2C_B·E₀·k                   *)
 (*                                                                          *)
-(*  At steady state: |a_k| ≤ F_k/(νk²) = 2C_B·E₀/(νk)                   *)
-(*  Self-consistent bootstrap: if |a_l| ≤ A/l, forcing improves            *)
-(*  Second iteration: |a_k| ∝ H_k/k², enstrophy converges                 *)
+(*  Heuristics (not proved here): |a_k| ≤ F_k/(νk²) = 2C_B·E₀/(νk)           *)
+(*  Self-consistent step: if |a_l| ≤ A/l, forcing improves                   *)
+(*  Second step: |a_k| ∝ H_k/k², whose enstrophy sum converges (classical)   *)
 (*                                                                          *)
 (*  Elements: per-mode amplitude, harmonic sums, bootstrap                  *)
 (*  Roles:    damping/forcing balance, self-consistency                      *)
-(*  Rules:    balance gives 1/k, bootstrap gives ln(k)/k²                   *)
-(*  STATUS: ~42 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  Rules:    balance gives 1/k, second formula gives H_k/k²                 *)
+(*  STATUS: 28 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -27,7 +27,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: Per-Mode Amplitude Bound  (~10 lemmas)                    *)
+(*  Part I: Per-Mode Amplitude Bound  (7 lemmas)                      *)
 (* ================================================================== *)
 
 (** Per-mode amplitude: steady-state bound *)
@@ -77,7 +77,7 @@ Proof.
   - apply per_mode_sq_nonneg.
 Qed.
 
-(** Enstrophy contribution = 4C_B²E₀²/ν² (constant per mode!) *)
+(** The definition unfolded; by hand the value is 4C_B²E₀²/ν², the same for every k ≥ 1 *)
 Lemma enstrophy_contribution_formula : forall k nu E0,
   0 < nu -> (1 <= k)%nat -> ~(inject_Z (Z.of_nat k) == 0) ->
   enstrophy_contribution nu E0 k ==
@@ -89,7 +89,7 @@ Proof.
   reflexivity.
 Qed.
 
-(** For first-iteration bound: enstrophy per mode doesn't decrease *)
+(** The enstrophy contribution of a mode is nonnegative *)
 Lemma first_iteration_enstrophy_constant : forall nu E0,
   0 < nu -> 0 < E0 ->
   forall k, (1 <= k)%nat ->
@@ -197,7 +197,7 @@ Proof.
   lra.
 Qed.
 
-(** Convolution sum: Σ_{l=1}^{k-1} 1/(l(k-l)) ≤ 2H_{k-1}/k *)
+(** Convolution sum, defined as 2H_{k-1}/k; by hand it equals Σ_{l=1}^{k-1} 1/(l(k-l)) *)
 Definition convolution_sum (k : nat) : Q :=
   2 * harmonic_sum (k - 1) / inject_Z (Z.of_nat k).
 
@@ -243,7 +243,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Self-Consistent Bootstrap  (~10 lemmas)                 *)
+(*  Part III: Self-Consistent Bootstrap  (4 lemmas)                   *)
 (* ================================================================== *)
 
 (** Self-consistent amplitude: A = ν/(4C_B) *)
@@ -277,8 +277,8 @@ Proof.
   - unfold Qle, inject_Z. simpl. lia.
 Qed.
 
-(** Balance at A: damping(A/k) = νk²·A/k = νkA, forcing = 4C_B·A²·k *)
-(** For damping ≥ forcing: νkA ≥ 4C_B·A²·k → ν ≥ 4C_B·A → A ≤ ν/(4C_B) *)
+(** Proved: 4C_B·A²·k ≤ νk²·A, the damping of the amplitude A itself, if A ≤ ν/(4C_B). *)
+(** By hand the balance for the amplitude A/k, 4C_B·A²·k ≤ νk·A, needs the same A ≤ ν/(4C_B) *)
 Theorem bootstrap_consistency : forall nu A k,
   0 < nu -> 0 < A -> (1 <= k)%nat ->
   A <= self_consistent_amplitude nu ->
@@ -328,16 +328,16 @@ Proof.
   lra.
 Qed.
 
-(** Bootstrap closes: the self-consistent amplitude works *)
+(** The definition of the self-consistent amplitude, unfolded *)
 Theorem bootstrap_closes : forall nu,
   0 < nu -> self_consistent_amplitude nu == nu / (4 * C_B).
 Proof. intros. unfold self_consistent_amplitude. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part IV: Second Iteration  (~10 lemmas)                           *)
+(*  Part IV: Second Iteration  (4 lemmas)                             *)
 (* ================================================================== *)
 
-(** Iterated amplitude: second iteration gives H_k · A²/(ν·k) *)
+(** Iterated amplitude: second iteration gives 2C_B·A²·H_k/(ν·k²) *)
 Definition iterated_amplitude (nu A : Q) (k : nat) : Q :=
   2 * C_B * A * A * harmonic_sum k / (nu * inject_Z (Z.of_nat (k * k))).
 
@@ -362,7 +362,7 @@ Proof.
       unfold Qlt, inject_Z. simpl. nia.
 Qed.
 
-(** Iterated enstrophy: k² × (H_k·A²/(νk²))² = H_k²·A⁴/ν² *)
+(** Iterated enstrophy: k² × (2C_B·A²·H_k/(νk²))² = 4C_B²·A⁴·H_k²/(ν²k²) *)
 Definition iterated_enstrophy_term (nu A : Q) (k : nat) : Q :=
   inject_Z (Z.of_nat (k * k)) * iterated_amplitude nu A k * iterated_amplitude nu A k.
 
@@ -412,12 +412,12 @@ Proof.
 Qed.
 
 (** Iterated enstrophy with crude bound: k²·(C(1+k)/(νk²))² = C²(1+k)²/(ν²k²) *)
-(** This is ~ 1/k² for large k (since (1+k)²/k² → 1) ... diverges *)
-(** But Σ (1+k)²/k² = Σ (1 + 2/k + 1/k²) diverges *)
-(** HOWEVER: the REAL H_k ≈ ln(k), so Σ ln²(k)/k² converges *)
-(** We prove the structure, noting the convergence is conditional *)
+(** For large k this approaches C²/ν² (a role-limit), so with the crude bound the sum diverges: *)
+(** Σ (1+k)²/k² = Σ (1 + 2/k + 1/k²) *)
+(** With H_k ≈ ln(k) the sum Σ ln²(k)/k² converges (classical, not proved here) *)
+(** The file proves properties of the formulas only *)
 
-(** Key result: iterated amplitude bounded by crude bound at k1 *)
+(** The iterated amplitude at k2 is nonnegative (k1 does not enter the conclusion) *)
 Theorem iterated_decays_comparison : forall nu A k1 k2,
   0 < nu -> 0 < A -> (2 <= k1)%nat -> (k1 <= k2)%nat ->
   0 <= iterated_amplitude nu A k2.

@@ -49,7 +49,7 @@ Proof. unfold s_pade. vm_compute. reflexivity. Qed.
 Lemma s_pade_at_2 : s_pade 1 2 == 1#7.
 Proof. unfold s_pade. vm_compute. reflexivity. Qed.
 
-(** s_pade monotonically decreasing in R: s(1,1) > s(1,3/2) > s(1,2) *)
+(** s_pade at three points R = 1, 3/2, 2 is decreasing: s(1,1) > s(1,3/2) > s(1,2) *)
 Lemma s_pade_decreasing :
   s_pade 1 2 < s_pade 1 (3#2) /\ s_pade 1 (3#2) < s_pade 1 1.
 Proof.
@@ -57,7 +57,7 @@ Proof.
   split; lra.
 Qed.
 
-(** All s_pade values are between 0 and 1 *)
+(** s_pade at R = 1 and R = 2 lies between 0 and 1 *)
 Lemma s_pade_range :
   0 < s_pade 1 1 /\ s_pade 1 1 < 1 /\
   0 < s_pade 1 2 /\ s_pade 1 2 < 1.

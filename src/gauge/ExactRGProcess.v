@@ -6,11 +6,11 @@
 (*    - BOUNDED above by 8                                                   *)
 (*    → Cauchy by monotone convergence theorem                             *)
 (*                                                                           *)
-(*  Method A (unconditional): MCT alone suffices                             *)
-(*  Method B (conditional): if gap contracts geometrically                   *)
-(*  Method C (conditional): if gap diffs decay as O(1/2^k)                  *)
+(*  Method A: monotone and bounded, 0 < β < 8 (uses the axiom classic)       *)
+(*  Method B: same conclusion by A; the contraction premise is not used      *)
+(*  Method C: the statement of A restated; no premise on the gap diffs       *)
 (*                                                                           *)
-(*  STATUS: ~25 Qed, 0 Admitted                                             *)
+(*  STATUS: 17 Qed, 0 Admitted; classic in seven of them                     *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -117,7 +117,7 @@ Proof.
   rewrite H4. reflexivity.
 Qed.
 
-(** If gap contracts, RG shifts contract (with constant 4c) *)
+(** If gap contracts, the next RG shift is at most 4c times the last (4c < 1 only if c < 1/4) *)
 Lemma rg_contracts_if_gap_contracts : forall K beta c k,
   gap_contracts K beta c -> (1 <= k)%nat ->
   Qabs (exact_rg K (S k) beta - exact_rg K k beta) <=
@@ -166,7 +166,7 @@ Proof.
   apply gap_inverse_lipschitz.
 Qed.
 
-(** Method C: if gap diffs decay, orbit is Cauchy (structural) *)
+(** Method C: Method A restated; no premise on gap diffs *)
 Theorem cauchy_from_telescoping : forall K beta,
   0 < beta -> beta < 8 ->
   is_cauchy (exact_rg_orbit K beta).
@@ -179,7 +179,7 @@ Qed.
 (*  PART IV: Synthesis                                                        *)
 (* ========================================================================= *)
 
-(** Three methods all give Cauchy *)
+(** One statement in three copies: all parts are proved by Method A *)
 Theorem three_methods_cauchy : forall K beta,
   0 < beta -> beta < 8 ->
   (* Method A: unconditional MCT *)
@@ -195,7 +195,7 @@ Proof.
   apply exact_rg_orbit_cauchy; assumption.
 Qed.
 
-(** ★ Unconditional Cauchy — the main result ★ *)
+(** ★ Method A restated: Cauchy for 0 < β < 8, by the axiom classic ★ *)
 Theorem unconditional_cauchy : forall K beta,
   0 < beta -> beta < 8 ->
   is_cauchy (exact_rg_orbit K beta).
@@ -263,7 +263,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~25 Qed, 0 Admitted                                                       *)
+(*  17 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: exact_rg_orbit_increasing, exact_rg_orbit_bounded,               *)
 (*          exact_rg_orbit_cauchy, exact_rg_orbit_pos,                        *)

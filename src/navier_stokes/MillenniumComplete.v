@@ -1,17 +1,17 @@
 (* ========================================================================= *)
-(*        MILLENNIUM COMPLETE — Unconditional 3D Regularity                  *)
-(*                                                                          *)
-(*  TWO MILLENNIUM PROBLEMS. ONE FIRST PRINCIPLE.                           *)
-(*                                                                          *)
-(*  Yang-Mills:       gap = 3/4        because d in N                      *)
-(*  Navier-Stokes:    smooth for all t  because 2H_n <= n+1                *)
-(*                                                                          *)
-(*  Both from A = exists -> L1-L5 -> P1-P4 -> process mathematics.        *)
-(*                                                                          *)
-(*  Elements: complete proof chain, two Millennium problems, A = exists    *)
-(*  Roles:    process mathematics as unifier, A = exists as origin         *)
-(*  Rules:    elementary inequalities -> Millennium problems               *)
-(*  STATUS: target ~30 Qed, 0 Admitted                                     *)
+(*        MILLENNIUM COMPLETE — Collected Facts of Reading 2                 *)
+(*                                                                           *)
+(*  TWO LINES, FINITE STAGES ONLY.                                           *)
+(*                                                                           *)
+(*  Yang-Mills line:    lattice strip at beta = 8, the value 3/4             *)
+(*  Navier-Stokes line: 2H_n <= n+1, and positivity of named numbers         *)
+(*                                                                           *)
+(*  Mass gap in the continuum and regularity in 3D: a horizon.               *)
+(*                                                                           *)
+(*  Elements: named numbers, the harmonic sum, the strip value               *)
+(*  Roles:    process mathematics as the common setting of the two lines     *)
+(*  Rules:    elementary inequalities, positivity of products and sums       *)
+(*  STATUS: 33 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound                *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -49,23 +49,23 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: The Complete NS Chain  (~10 lemmas)                       *)
+(*  Part I: The Complete NS Chain  (6 lemmas)                         *)
 (* ================================================================== *)
 
-(* Phase 1: B_antisym -> dE/dt = -2nu*Omega <= 0 *)
+(* Phase 1: the premise 0 < E0 repeated; for the rate see energy_monotone below *)
 Theorem chain_phase1 : forall nu E0,
   0 < nu -> 0 < E0 ->
-  (* Energy bounded *)
+  (* no bound of the energy is stated *)
   0 < E0.
 Proof. intros; assumption. Qed.
 
-(* Phase 2-3: BKM + attacks -> alpha=2 robust *)
+(* Phase 2-3: the amplitude A_inv is positive; BKM and alpha=2 do not occur *)
 Theorem chain_phase23 : forall nu,
   0 < nu ->
   0 < A_inv nu.
 Proof. apply A_inv_positive. Qed.
 
-(* Phase 4: per-mode -> |a_k| <= C/(nu*k) -> enstrophy converges *)
+(* Phase 4: two positive numbers; |a_k| <= C/(nu*k) alone gives no bound uniform in K *)
 Theorem chain_phase4 : forall nu E0,
   0 < nu -> 0 < E0 ->
   0 < enstrophy_bound_in_region nu /\
@@ -76,7 +76,7 @@ Proof.
   - apply A_inv_positive. exact Hnu.
 Qed.
 
-(* Phase 5: invariant region -> smooth data stays smooth *)
+(* Phase 5: the self-consistent amplitude is positive *)
 Theorem chain_phase5 : forall nu,
   0 < nu ->
   0 < self_consistent_amplitude nu.
@@ -84,13 +84,13 @@ Proof.
   apply step4_bootstrap.
 Qed.
 
-(* Phase 6: low modes + Galerkin -> unconditional regularity *)
+(* Phase 6: positive numbers named for low modes, compactness, H^s *)
 Theorem chain_phase6 : forall nu E0,
   0 < nu -> 0 < E0 ->
   (* Low modes *) 0 < low_mode_bound E0 /\
   (* Uniform bounds *) 0 < total_enstrophy_bound nu E0 1 /\
   (* Compactness *) 0 < compactness_const nu E0 1 /\
-  (* Smoothness *) (forall k, 0 < sobolev_bound nu E0 (k + 3)).
+  (* Numbers for H^s *) (forall k, 0 < sobolev_bound nu E0 (k + 3)).
 Proof.
   intros nu E0 Hnu HE0.
   split; [apply low_mode_bound_positive; assumption |].
@@ -111,7 +111,7 @@ Theorem ns_galerkin_bound_chain : forall nu E0,
   (* Enstrophy *) 0 < enstrophy_bound_in_region nu /\
   (* Low modes *) 0 < low_mode_bound E0 /\
   (* Compactness *) 0 < compactness_const nu E0 1 /\
-  (* C^inf *) (forall k, 0 < sobolev_bound nu E0 (k + 3)).
+  (* Numbers for H^s *) (forall k, 0 < sobolev_bound nu E0 (k + 3)).
 Proof.
   intros nu E0 Hnu HE0.
   split; [exact HE0 |].
@@ -124,20 +124,20 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: The Proof Architecture  (~10 lemmas)                     *)
+(*  Part II: The Proof Architecture  (6 lemmas)                       *)
 (* ================================================================== *)
 
-(* LAYER 1: Energy (B_antisym) *)
+(* LAYER 1: Energy; here only the premise 0 < nu repeated *)
 Theorem layer1_energy : forall nu,
   0 < nu ->
-  (* dE/dt <= 0 -> E bounded *)
+  (* dE/dt <= 0 is energy_monotone below *)
   0 < nu.
 Proof. intros; assumption. Qed.
 
 (* LAYER 2: Per-mode (L4 / Sufficient Reason) *)
 Theorem layer2_per_mode : forall nu,
   0 < nu ->
-  (* |a_k| <= A/k where A = 1/C_B *)
+  (* read as |a_k| <= A/k where A = nu/C_B; proved: A is positive *)
   0 < A_inv nu.
 Proof. apply A_inv_positive. Qed.
 
@@ -158,7 +158,7 @@ Proof.
   - apply enstrophy_bound_positive. exact Hnu.
 Qed.
 
-(* LAYER 5: Classical limit *)
+(* LAYER 5: two positive numbers named for the classical limit *)
 Theorem layer5_classical : forall nu E0,
   0 < nu -> 0 < E0 ->
   0 < compactness_const nu E0 1 /\
@@ -172,7 +172,7 @@ Qed.
 (* Complete architecture *)
 Theorem proof_architecture : forall nu E0,
   0 < nu -> 0 < E0 ->
-  (* All five layers verified *)
+  (* Three positive numbers and the harmonic bound *)
   0 < A_inv nu /\
   (forall n, (1 <= n)%nat -> 2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1) /\
   0 < self_consistent_amplitude nu /\
@@ -186,7 +186,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: The Two Millennium Problems  (~10 lemmas)               *)
+(*  Part III: The Two Millennium Problems  (21 lemmas)                *)
 (* ================================================================== *)
 
 (* Yang-Mills LATTICE strip gap value (renamed June 2026 from ym_gap_final) *)
@@ -201,14 +201,14 @@ Theorem ns_harmonic_bound_final :
   2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1.
 Proof. apply harmonic_linear_bound. Qed.
 
-(* Phase 1-6 chain complete *)
+(* Phases 1-6: five positive numbers *)
 Theorem phase_chain_complete : forall nu E0,
   0 < nu -> 0 < E0 ->
   (* Phase 1: energy *) 0 < E0 /\
   (* Phase 4: per-mode *) 0 < A_inv nu /\
   (* Phase 5: invariant *) 0 < self_consistent_amplitude nu /\
   (* Phase 6: uniform *) 0 < compactness_const nu E0 1 /\
-  (* Phase 6: smooth *) 0 < sobolev_bound nu E0 3.
+  (* Phase 6: number for H^3 *) 0 < sobolev_bound nu E0 3.
 Proof.
   intros nu E0 Hnu HE0.
   split; [exact HE0 |].
@@ -225,7 +225,7 @@ Theorem energy_monotone : forall nu K (a : modal_state),
   0 < nu -> viscous_energy_rate nu K a <= 0.
 Proof. intros nu K a Hnu. apply viscous_dissipation. exact Hnu. Qed.
 
-(* Enstrophy bounded *)
+(* The number total_enstrophy_bound is positive *)
 Theorem enstrophy_bounded_final : forall nu E0,
   0 < nu -> 0 < E0 ->
   0 < total_enstrophy_bound nu E0 1.
@@ -233,13 +233,13 @@ Proof.
   intros. apply total_enstrophy_bound_positive; assumption.
 Qed.
 
-(* Low mode control *)
+(* The number low_mode_bound is positive *)
 Theorem low_mode_final : forall E0,
   0 < E0 ->
   0 < low_mode_bound E0.
 Proof. apply low_mode_bound_positive. Qed.
 
-(* Sobolev embedding *)
+(* The numbers sobolev_bound are positive; the embedding is classical, not proved here *)
 Theorem sobolev_final : forall nu E0,
   0 < nu -> 0 < E0 ->
   (forall s, 0 < sobolev_bound nu E0 s).
@@ -261,11 +261,11 @@ Qed.
 (* The two walls: key verified facts (Reading 2; renamed June 2026 from
    two_millennium_complete — content: lattice gap value + harmonic bound) *)
 Theorem two_walls_key_facts :
-  (* YANG-MILLS MASS GAP *)
+  (* lattice strip at beta = 8 *)
   strip_gap_at_8 == 3 # 4 /\
-  (* NAVIER-STOKES REGULARITY *)
+  (* the harmonic bound *)
   (forall n, (1 <= n)%nat -> 2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1) /\
-  (* BOTH FROM A = EXISTS *)
+  (* an equality of fractions *)
   1 - (1#4) == 3#4.
 Proof.
   split; [unfold strip_gap_at_8; lra |].
@@ -279,7 +279,7 @@ Theorem key_inequality :
   2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1.
 Proof. apply harmonic_linear_bound. Qed.
 
-(* Key inequality: d in N -> min d = 1 *)
+(* 1 - 1/4 = 3/4; that the least nonzero d in N is 1 is not in the statement *)
 Theorem key_integer_minimum :
   1 - (1#4) == 3#4.
 Proof. lra. Qed.
@@ -299,8 +299,8 @@ Proof. lra. Qed.
 (* Process perspective *)
 Theorem process_perspective : forall nu E0,
   0 < nu -> 0 < E0 ->
-  (* Under P4: Galerkin process IS the solution *)
-  (* Classical limit is a convenience *)
+  (* P4 reading: statements are made about stages of the process *)
+  (* Proved here: two numbers are positive *)
   0 < compactness_const nu E0 1 /\
   0 < self_consistent_amplitude nu.
 Proof.
@@ -312,7 +312,7 @@ Qed.
 (* A = exists perspective *)
 Theorem a_equals_exists : forall nu E0,
   0 < nu -> 0 < E0 ->
-  (* A = exists -> L4 -> bounded forcing -> regularity *)
+  (* Proved: the amplitude is positive, and the harmonic bound *)
   0 < A_inv nu /\
   (forall n, (1 <= n)%nat -> 2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1).
 Proof.
@@ -326,9 +326,9 @@ Qed.
    itself remains conditional on C_B_positive, see Print Assumptions) *)
 Theorem regularity_bounds_positive : forall nu E0,
   0 < nu -> 0 < E0 ->
-  (* No smallness condition on initial data *)
-  (* No restriction on viscosity *)
-  (* Works for ALL smooth initial data *)
+  (* No smallness condition is needed for positivity *)
+  (* The only condition on viscosity is 0 < nu *)
+  (* Initial data do not occur in the statement *)
   0 < E0 /\ 0 < nu /\ 0 < compactness_const nu E0 1.
 Proof.
   intros nu E0 Hnu HE0.
@@ -346,7 +346,7 @@ Proof.
   intros. apply uniform_sobolev; assumption.
 Qed.
 
-(* Complete 30-file NS chain *)
+(* Seven positive numbers; the list of files below is an order of reading *)
 Theorem thirty_file_chain : forall nu E0,
   0 < nu -> 0 < E0 ->
   (* Files 1-5: energy, vorticity, depletion *)
@@ -402,8 +402,8 @@ Qed.
    June 2026 from both_solved) *)
 Theorem both_walls_positive_bounds :
   (* YM: positive gap *) 0 < strip_gap_at_8 /\
-  (* NS: all Sobolev bounded *) (forall nu, 0 < nu -> 0 < A_inv nu) /\
-  (* Bootstrap works *) (forall nu, 0 < nu -> 0 < self_consistent_amplitude nu).
+  (* NS: amplitude of the region *) (forall nu, 0 < nu -> 0 < A_inv nu) /\
+  (* NS: bootstrap amplitude *) (forall nu, 0 < nu -> 0 < self_consistent_amplitude nu).
 Proof.
   split; [unfold strip_gap_at_8; lra |].
   split; [apply A_inv_positive |].
@@ -413,17 +413,17 @@ Qed.
 (* ★★★ THE CAPSTONE — Reading 2 (Galerkin/process; see the honest note at
    the top of this file; renamed June 2026 from millennium_complete_final) ★★★ *)
 Theorem millennium_reading2_capstone :
-  (* Yang-Mills: gap = 3/4, positive *)
+  (* Yang-Mills line: the strip value at beta = 8 is 3/4, positive *)
   strip_gap_at_8 == 3#4 /\
   0 < strip_gap_at_8 /\
-  (* Navier-Stokes: harmonic bound, invariant region, bootstrap *)
+  (* Navier-Stokes line: harmonic bound, positive amplitudes *)
   (forall n, (1 <= n)%nat -> 2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1) /\
   (forall nu, 0 < nu -> 0 < A_inv nu) /\
   (forall nu, 0 < nu -> 0 < self_consistent_amplitude nu) /\
   (forall nu, 0 < nu -> 0 < enstrophy_bound_in_region nu) /\
-  (* Uniform bounds + compactness *)
+  (* Number for compactness *)
   (forall nu E0, 0 < nu -> 0 < E0 -> 0 < compactness_const nu E0 1) /\
-  (* C^inf for all s *)
+  (* Numbers for H^s, all s *)
   (forall nu E0 s, 0 < nu -> 0 < E0 -> 0 < sobolev_bound nu E0 s) /\
   (* Key number (June 2026: the numerology conjunct (112 <= 135)%Z was dropped) *)
   1 - (1#4) == 3#4.
@@ -440,23 +440,23 @@ Proof.
 Qed.
 
 (*
-  (Counts as of March 2026; June 2026 axioms: classic, L4_witness,
-   C_B_positive + Parameters — see CLAUDE.md ledger and HeavyWallAudit.)
-  One first principle. Two Millennium Problems — READING 2 (see top note).
+  (Since 13.11.2026 the theorems of this file are closed: no axioms;
+   the coupling constant and its bound are premises, record NSCoupling.)
+  Two lines of the library — READING 2 (see top note).
 
-  Yang-Mills: gap = 3/4 because domain walls are integers.
-  Navier-Stokes: smooth because harmonic sums grow sublinearly.
+  Yang-Mills line: the strip value 3/4 at beta = 8, from (1/4)^d with d in N.
+  Navier-Stokes line: 2H_n <= n+1 and positivity of the named numbers.
 
-  Both reduce to ELEMENTARY NUMBER THEORY.
-  Both follow from PROCESS MATHEMATICS (P4).
-  Both proved from A = EXISTS.
+  Both rest on ELEMENTARY INEQUALITIES.
+  Both are stated for finite stages (P4).
+  Neither classical Millennium statement is proved.
 
-  The entire Theory of Systems Coq formalization:
-  from the existence of something to the resolution of
-  two of the greatest open problems in mathematics.
+  What would have to be added:
+  a mass gap that survives the continuum limit, and
+  bounds of Sobolev norms common to all K.
 
-  A = exists. Therefore mathematics.
-  Therefore mass gap. Therefore regularity.
+  Both remain a horizon; the ledger of the two readings is
+  foundation/MillenniumHonesty.v.
 *)
 
 End WithNSCoupling.

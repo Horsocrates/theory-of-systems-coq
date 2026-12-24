@@ -1,16 +1,16 @@
-(** * Zeckendorf.v — Zeckendorf's theorem / the Fibonacci (golden-ratio) base: every integer
-      is UNIQUELY a sum of non-consecutive Fibonacci numbers.  The canonical bridge between the
-      role-limit φ (the golden ratio, √5, a non-terminating process) and the Element-level
-      integers: the IRRATIONAL base φ organizes EVERY integer into a UNIQUE FINITE
-      representation.  Ties the cluster's whole φ/√5 thread (GoldenFibonacci, FibonacciWord,
+(** * Zeckendorf.v — Zeckendorf's theorem, the uniqueness half: a natural number has at most
+      one writing as a sum of non-consecutive Fibonacci numbers.  (Existence for every number
+      is classical, not proved here.)  A bridge between the role-limit φ (the golden ratio, √5,
+      a non-terminating process) and the Element-level integers: the IRRATIONAL base φ and FINITE
+      representations.  Ties the cluster's whole φ/√5 thread (GoldenFibonacci, FibonacciWord,
       LucasFibonacci, MarkovTree, CircleRotation) to its representation thread (BaseExpansion,
       CalkinWilf).
 
     Elements: the Fibonacci numbers Fₖ; a representation = a finite non-consecutive index list;
               concrete 100 = F₁₁+F₆+F₄, 12 = F₆+F₄+F₂ (L1 + P4)
-    Roles:    Element side = every integer is a finite, terminating Fibonacci "digit string",
-              UNIQUE (the Zeckendorf representation, a well-defined Element / function);
-              role-limit = the base φ = lim Fₙ₊₁/Fₙ = (1+√5)/2, a non-terminating process (√5∉ℚ)
+    Roles:    Element side = a finite Fibonacci digit string, determined by its value (the
+              Zeckendorf representation; that every integer has one is not proved here);
+              role-limit = the base φ = lim Fₙ₊₁/Fₙ = (1+√5)/2 (reading; proved below: √5∉ℚ)
     Rules:    the non-consecutiveness constraint forces uniqueness; the engine is one inequality
               — a non-consecutive sum with largest term Fₖ is < Fₖ₊₁ (zbound); deeper, the
               recurrence Fₖ₊₁=Fₖ+Fₖ₋₁ is why "the rest after removing Fₖ" is < Fₖ₋₁
@@ -19,26 +19,26 @@
     with largest term Fₖ is strictly less than Fₖ₊₁ (`zbound`) — this single inequality forces
     the largest Fibonacci to be uniquely determined, hence the whole representation is unique
     (`zuniq`: equal sums of valid reps ⟹ identical reps).  Uniqueness is the deepest "Element"
-    property: the representation is a FUNCTION — exactly one finite description per integer, no
-    ambiguity.  The base φ = lim Fₙ₊₁/Fₙ = (1+√5)/2 is the role-limit (√5∉ℚ,
-    `golden_base_role_limit`): the integers (Element) are uniquely organized by the golden-ratio
-    base (role-limit).  ★ BOUNDARY INVERSION vs BaseExpansion: in positional base-b the base b
-    is an Element (an integer) and some NUMBERS fail to terminate (irrationals); here the base φ
-    is a role-limit yet EVERY integer terminates uniquely — the boundary sits in the BASE, not in
-    the represented number.  Element = a finite unique Zeckendorf string; role-limit = the
-    irrational base φ that organizes them.
+      property: two valid descriptions of one integer coincide, no ambiguity (at most one; that
+      every integer has one is not proved here).  The base φ = lim Fₙ₊₁/Fₙ = (1+√5)/2 is the
+      role-limit (√5∉ℚ, `golden_base_role_limit`; the limit itself is not in the file).
+      ★ BOUNDARY INVERSION vs BaseExpansion: in positional base-b the base b
+      is an Element (an integer) and some NUMBERS fail to terminate (irrationals); here the base φ
+      is a role-limit yet every writing is a finite string — the boundary sits in the BASE, not in
+      the represented number.  Element = a finite Zeckendorf string, unique for its value;
+      role-limit = the irrational base φ.
 
     ============ E/R/R разбор ============
       Rules (L5): несоседство форсирует единственность; движок = одно неравенство (несоседняя сумма
                   с наибольшим Fₖ строго < Fₖ₊₁, zbound); глубже — рекуррента Fₖ₊₁=Fₖ+Fₖ₋₁.
-      Roles (L4): Element = каждое целое = конечная единственная строка Фибоначчи (представление =
-                  функция); role-limit = базис φ=lim Fₙ₊₁/Fₙ=(1+√5)/2, нетерминирующий процесс (√5∉ℚ).
+      Roles (L4): Element = запись целого конечной строкой Фибоначчи, не больше одной на число
+                  (zuniq); role-limit = базис φ=lim Fₙ₊₁/Fₙ=(1+√5)/2, нетерминирующий процесс (√5∉ℚ).
       Elements  : Fₖ; несоседний список индексов; 100=F₁₁+F₆+F₄, 12=F₆+F₄+F₂ (L1+P4).
-    ДИАГНОСТИКА (P4): целые (Element) уникально организованы базисом-φ (role-limit). Единственность =
-    представление есть ФУНКЦИЯ (ровно одно конечное описание на целое) — глубочайшее «Element», гонимое
+    ДИАГНОСТИКА (P4): записи целых (Element) при базисе-φ (role-limit). Единственность: у числа не
+    больше одного описания (zuniq; существование для каждого числа здесь не доказано), гонимая
     единственным bound Fₖ-сумма<Fₖ₊₁. ★ ИНВЕРСИЯ ГРАНИЦЫ vs BaseExpansion: в позиционном базисе b сам
-    базис — Element, а иррациональные ЧИСЛА не терминируют; здесь базис φ — role-limit, но КАЖДОЕ целое
-    терминирует единственно — граница в БАЗИСЕ, не в числе. «Что есть φ?» = не-вопрос (нетерм. процесс).
+    базис — Element, а иррациональные ЧИСЛА не терминируют; здесь базис φ — role-limit, но каждая
+    запись — конечная строка: граница в БАЗИСЕ, не в числе. «Что есть φ?» = не-вопрос (нетерм. процесс).
 
     STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -154,8 +154,8 @@ Proof. intros i l H. exact (zbound (i :: l) H). Qed.
 (* ===================================================================== *)
 
 (** ★ Zeckendorf uniqueness: two valid representations with the same value are identical.  So
-    the Zeckendorf representation is a well-defined FUNCTION of the integer — the deepest
-    Element property (exactly one finite description per integer). *)
+    an integer has at most one finite description of this kind; that every integer has one
+    is classical, not proved here. *)
 Lemma zuniq : forall l1 l2, zvalid l1 -> zvalid l2 -> zsum l1 = zsum l2 -> l1 = l2.
 Proof.
   induction l1 as [| i1 r1 IH]; intros l2 H1 H2 Hsum.
@@ -215,9 +215,9 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Role-limit: the base φ is irrational                                   *)
 (* ===================================================================== *)
 
-(** ★ The Fibonacci base's value is φ = lim Fₙ₊₁/Fₙ = (1+√5)/2 — a role-limit, since no
-    rational squares to 5.  So the base is irrational (a non-terminating process) even though
-    every integer's Zeckendorf representation is a finite, unique Element. *)
+(** ★ No rational squares to 5.  The base φ = (1+√5)/2 contains √5, so φ is a role-limit (the
+    limit of Fₙ₊₁/Fₙ itself is not in this file).  The base is irrational, while every valid
+    Zeckendorf representation is a finite list, unique for its value. *)
 Theorem golden_base_role_limit : ~ (exists r : Q, (r * r == 5)%Q).
 Proof. exact sqrt5_not_in_Q. Qed.
 
@@ -226,11 +226,11 @@ Proof. exact sqrt5_not_in_Q. Qed.
 (* ===================================================================== *)
 
 (** Zeckendorf / the golden-ratio base, split by the finitization boundary:
-      (a) ELEMENT — every integer has a UNIQUE finite Fibonacci representation: uniqueness
+      (a) ELEMENT — an integer has AT MOST ONE valid finite Fibonacci representation
           (`zuniq`), driven by the one bound that a valid rep with top index i has value
           < F_{i+1} (`zbound_cons`); concretely 100 = F₁₁+F₆+F₄ (`zeck_100`);
-      (b) ROLE-LIMIT — the base φ = (1+√5)/2 is irrational (`golden_base_role_limit`): the
-          boundary sits in the BASE, while every represented integer terminates uniquely. *)
+      (b) ROLE-LIMIT — the base φ = (1+√5)/2 contains √5, and no rational squares to 5
+          (`golden_base_role_limit`): the boundary sits in the BASE, the writings are finite. *)
 Theorem zeckendorf_synthesis :
   (forall l1 l2, zvalid l1 -> zvalid l2 -> zsum l1 = zsum l2 -> l1 = l2)
   /\ (forall i l, zvalid (i :: l) -> zsum (i :: l) < fib (S i))

@@ -1,22 +1,22 @@
-(** * LatticeOS1_Analyticity.v — OS1: Analyticity of Correlation Functions
+(** * LatticeOS1_Analyticity.v — Around OS1: Separate Values and Signs
     Elements: polynomial correlations, Taylor convergence, analyticity
-    Roles:    proves OS1 axiom holds on the lattice (automatic for polynomials)
-    Rules:    polynomial → analytic, Taylor remainder → 0
-    Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    Roles (intended): proves OS1 axiom holds on the lattice (automatic for polynomials)
+    Rules (intended): polynomial → analytic, Taylor remainder → 0
+    Status:   the triad is the intent; in the file: values and signs at fixed β; os1_analyticity says t_j^0 = 1 at β = 1
+    STATUS: 19 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        LATTICE OS1 — Analyticity of Correlation Functions                   *)
+(*  LATTICE OS1 — What Is Stated around Analyticity                          *)
 (*                                                                            *)
 (*  OS1: Correlation functions extend to analytic functions of               *)
 (*  the time separations.                                                     *)
 (*                                                                            *)
-(*  On the lattice: correlations are POLYNOMIALS in t_j^{τ}.                *)
-(*  Polynomials are analytic → OS1 is AUTOMATIC.                             *)
-(*                                                                            *)
-(*  STATUS: ~25 Qed, 0 Admitted                                              *)
+(*  Intended argument: at each truncation the correlations are built         *)
+(*  from polynomials in β. No lemma of this file states it; analyticity      *)
+(*  is a horizon here.                                                       *)
+(*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -41,53 +41,53 @@ From ToS Require Import gauge.LatticeCorrelations.
 (** Finite sum of analytic functions = analytic *)
 
 Theorem polynomial_is_analytic :
-  (* A polynomial p(x) = Σ a_k x^k is analytic on all of C *)
-  (* Infinite radius of convergence *)
+  (* The first partial sum of I_0 at β = 1 is 1; *)
+  (* analyticity of polynomials is not stated *)
   bessel_partial 0 1 0 == 1.
 Proof. exact (bessel_I0_M0 1). Qed.
 
-(** Correlation at each truncation J is polynomial *)
+(** The value t_J(1) is a fraction, as any rational number is *)
 Theorem correlation_is_polynomial_at_J : forall (J_trunc : nat),
-  (* At truncation J: correlation = Σ_{j=0}^{J} c_j · t_j^t *)
-  (* This is a polynomial in the t_j *)
+  (* No polynomial in β occurs in the statement; *)
+  (* β is fixed to be 1 *)
   exists (num : Z) (den : BinNums.positive), transfer_eigenvalue J_trunc 1 0 = num # den.
 Proof. intros. exact (eigenvalue_rational J_trunc 1 0). Qed.
 
-(** Each eigenvalue t_j(β) is analytic in β *)
-(** (Bessel function I_j(β) is entire — analytic on all of C) *)
+(** The first partial sum of I_{2j} at β = 1 is nonnegative *)
+(** (in the library t_j is the difference I_{2j} - I_{2j+2}) *)
 Theorem eigenvalue_analytic_in_beta : forall (j_level : nat),
-  (* t_j(β) = I_{2j}(β)/I_0(β) is analytic for β > 0 *)
-  (* (ratio of entire functions, denominator positive) *)
+  (* no analyticity in β *)
+  (* is stated *)
   0 <= bessel_partial (2 * j_level) 1 0.
 Proof. intros. apply bessel_partial_nonneg. lra. Qed.
 
-(** Composition: polynomial of analytic = analytic *)
+(** The value t_0(1) is nonnegative *)
 Theorem composition_analytic :
-  (* p(t_0(β), t_1(β), ...) is analytic in β *)
+  (* no composition of functions occurs *)
   0 <= transfer_eigenvalue 0 1 0.
 Proof. apply t0_positive_small; lra. Qed.
 
-(** Two-point function is analytic *)
+(** Value of the two-point quantity at t = 0 *)
 Theorem two_point_analytic : forall (j_level t_sep : nat),
-  (* two_point_unnorm j t β = t_j(β)^t is analytic in β *)
+  (* t_j^0 = 1; the variable t_sep is not used *)
   two_point_unnorm j_level 0 1 == 1.
 Proof. intros. exact (two_point_at_0 j_level 1). Qed.
 
-(** Connected two-point function is analytic *)
+(** Value of the normalized quantity at t = 0 *)
 Theorem connected_analytic : forall (j_level t_sep : nat),
-  (* connected_two_point j t β = (t_j/t_0)^t is analytic in β > 0 *)
+  (* (t_j/t_0)^0 = 1; the variable t_sep is not used *)
   connected_two_point j_level 0 1 == 1.
 Proof. intros. exact (connected_at_0 j_level 1). Qed.
 
-(** Partition function is analytic *)
+(** The sum with one term at β = 1 *)
 Theorem partition_analytic : forall (J_trunc T_extent : nat),
-  (* partition_fn J T β is analytic in β *)
+  (* it equals t_0^T; the variable J_trunc is not used *)
   partition_fn 0 T_extent 1 == Qpow (transfer_eigenvalue 0 1 0) T_extent.
 Proof. intros. exact (partition_fn_0 T_extent 1). Qed.
 
-(** Analytic continuation is unique *)
+(** A partial sum at β = 1 is a fraction *)
 Theorem analytic_continuation_unique : forall (J_trunc T_extent : nat),
-  (* Polynomial correlation has unique analytic continuation *)
+  (* no continuation and no uniqueness are stated *)
   exists (num : Z) (den : BinNums.positive), bessel_partial (2 * J_trunc) 1 T_extent = num # den.
 Proof. intros. exact (bessel_rational (2 * J_trunc) 1 T_extent). Qed.
 
@@ -95,7 +95,7 @@ Proof. intros. exact (bessel_rational (2 * J_trunc) 1 T_extent). Qed.
 (*  Part II: Taylor Convergence  (~8 lemmas)                          *)
 (* ================================================================== *)
 
-(** Taylor remainder for Bessel: |I_j^{(M)} − I_j| ≤ (β/2)^{M+1}/M! *)
+(** The number (β/2)^{M+1}/(M+1)!; as a bound for |I_j^{(M)} - I_j| it fails at β=4, M=1 *)
 Definition taylor_remainder (beta : Q) (M_order : nat) : Q :=
   Qpow (beta / 2) (M_order + 1) / inject_Z (Z.of_nat (fact (M_order + 1))).
 
@@ -116,37 +116,37 @@ Proof.
     exact Hdiv.
 Qed.
 
-(** Taylor remainder → 0 as M → ∞ *)
-(** (factorial grows faster than exponential) *)
+(** The number at β = 1, M = 0 (it is 1/2) is nonnegative *)
+(** (that the sequence goes to 0 is true but not stated) *)
 Theorem taylor_converges :
-  (* For fixed β: taylor_remainder β M → 0 as M → ∞ *)
-  (* Because (β/2)^{M+1}/(M+1)! → 0 *)
+  (* no limit over M *)
+  (* occurs in the statement *)
   0 <= taylor_remainder 1 0.
 Proof. apply taylor_remainder_nonneg. lra. Qed.
 
-(** Eigenvalue Taylor error bounded by remainder *)
+(** The number (β/2)^{M+1}/(M+1)! is nonnegative (restated) *)
 Theorem eigenvalue_taylor_error : forall (j_level : nat) (beta : Q) (M_order : nat),
   0 < beta ->
-  (* |t_j^{(M)} − t_j| ≤ taylor_remainder β M *)
+  (* no error of t_j occurs in the statement *)
   0 <= taylor_remainder beta M_order.
 Proof. intros. apply taylor_remainder_nonneg. lra. Qed.
 
-(** n-point Taylor error: ≤ n · T · max error *)
+(** Partial sums are nonnegative for β > 0 *)
 Theorem correlation_taylor_error : forall (n_pts T_extent : nat) (beta : Q) (M_order : nat),
   0 < beta ->
-  (* |corr^{(M)} − corr| ≤ n · T · taylor_remainder β M → 0 *)
+  (* no error of a correlation occurs in the statement *)
   0 <= bessel_partial (2 * n_pts) beta M_order.
 Proof. intros. apply bessel_partial_nonneg. lra. Qed.
 
-(** Taylor approximation is polynomial *)
+(** A partial sum at β = 1 is a fraction (restated) *)
 Theorem taylor_is_polynomial : forall (M_order : nat),
-  (* t_j^{(M)}(β) is a polynomial of degree M in β *)
+  (* no polynomial in β occurs *)
   exists (num : Z) (den : BinNums.positive), bessel_partial 0 1 M_order = num # den.
 Proof. intros. exact (bessel_rational 0 1 M_order). Qed.
 
-(** Limit of polynomials converges *)
+(** The gap at β = 1 is positive (restated) *)
 Theorem limit_of_polynomials :
-  (* The sequence {corr^{(M)}} converges to exact correlation *)
+  (* the exact correlation is a role-limit; no convergence is stated *)
   0 < gap_M0 1.
 Proof. exact gap_at_beta_1_positive. Qed.
 
@@ -155,8 +155,8 @@ Proof. exact gap_at_beta_1_positive. Qed.
 (* ================================================================== *)
 
 Definition os1_analyticity : Prop :=
-  (* Correlations extend to analytic functions of time separations *)
-  (* On the lattice: automatic for polynomial functions *)
+  (* says only that t_j^0 = 1 at β = 1; *)
+  (* analyticity is not expressed *)
   forall j : nat, two_point_unnorm j 0 1 == 1.
 
 Theorem os1_on_lattice : os1_analyticity.
@@ -175,11 +175,11 @@ Theorem os1_partition : forall (J_trunc : nat),
   partition_fn 0 0 1 == Qpow (transfer_eigenvalue 0 1 0) 0.
 Proof. intros. exact (partition_fn_0 0 1). Qed.
 
-(** OS1 process version *)
+(** The gap is positive at β = 1 and β = 2 *)
 Theorem os1_process :
-  (* At each Taylor order M: correlations are polynomials *)
-  (* The process {corr^{(M)}} converges to the exact correlation *)
-  (* Each stage is analytic → limit is analytic *)
+  (* no sequence of approximations *)
+  (* and no limit occur *)
+  (* in the statement *)
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof.
   split; [exact gap_at_beta_1_positive | exact gap_at_beta_2_positive].
@@ -190,7 +190,7 @@ Theorem os1_summary :
   os1_analyticity /\
   (* Two-point analytic *) (two_point_unnorm 0 0 1 == 1) /\
   (* Partition analytic *) (partition_fn 0 0 1 == Qpow (transfer_eigenvalue 0 1 0) 0) /\
-  (* Taylor converges *) (0 < gap_M0 1).
+  (* Gap at β = 1 *) (0 < gap_M0 1).
 Proof.
   split; [|split; [|split]].
   - exact os1_on_lattice.

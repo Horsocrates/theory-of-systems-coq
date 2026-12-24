@@ -19,9 +19,9 @@
 (*    Roles    = internal line (propagator), vertex (coupling), loop (sum)  *)
 (*    Rules    = one-loop self-energy Sigma = lambda_4 * (1/N) sum G(k)    *)
 (*                                                                          *)
-(*  PHYSICAL NOTE (P4):                                                     *)
-(*    On a finite lattice the loop sum is FINITE — no UV divergence.       *)
-(*    This is the key advantage of lattice regularization.                 *)
+(*  PHYSICAL NOTE (P4), background and not a statement of the file:          *)
+(*    a loop sum over a finite list of modes is a rational number by         *)
+(*    its type. What happens as the lattice grows is not stated here.        *)
 (*                                                                          *)
 (* ========================================================================= *)
 

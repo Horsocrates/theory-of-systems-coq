@@ -1,7 +1,7 @@
-(** * TopologySynthesis2.v — Grand Topology Synthesis (Phase 2)
+(** * TopologySynthesis2.v — Counts of negative masses, two distributions, products of signs
     Elements: Chern number, edge states, process refinement, Z2 invariant
-    Roles:    Unify all topological computations into one coherent picture
-    Rules:    Topology = process-level classification beyond band theory
+    Roles:    computed examples for four tests of a phase, side by side
+    Rules (intended): a process keeps more than its sum; in the file: one pair of distributions
     Status:   Stdlib — Six Directions Phase 2, Section E9
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -27,7 +27,7 @@ Lemma chern_m3_trivial : sign_count_negative_4x4 3 = 0%nat.
 Proof. exact chern_m3. Qed.
 
 (* ================================================================== *)
-(*  PART II: BULK-BOUNDARY RECAP                                       *)
+(*  PART II: THREE TYPED-IN ENERGIES: -1 < 0 < 3                      *)
 (* ================================================================== *)
 
 Lemma edge_in_bulk_gap :
@@ -59,9 +59,9 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PART V: HIERARCHY OF INVARIANTS                                     *)
-(*  Process ⊃ Chern ⊃ Z2                                              *)
-(*  Process sees distribution; Chern sees parity; Z2 sees ±1          *)
+(*  PART V: SEVERAL TESTS SIDE BY SIDE                                *)
+(*  The order of the tests is intended, not proved here               *)
+(*  Process: values; count of minuses: parity; Z2: sign of product    *)
 (* ================================================================== *)
 
 Lemma chern_determines_topology :
@@ -71,7 +71,7 @@ Proof.
 Qed.
 
 Lemma z2_coarser_than_chern :
-  (* Z2 only sees ±1; Chern sees the full count *)
+  (* Two counts on the grid and two products of typed-in signs *)
   sign_count_negative_4x4 1 = 1%nat /\
   sign_count_negative_4x4 3 = 0%nat /\
   is_Z2_topological (1%Z :: 1%Z :: 1%Z :: (-1)%Z :: nil) = true /\
@@ -85,14 +85,14 @@ Qed.
 (* ================================================================== *)
 
 Theorem topology_grand_synthesis_2 :
-  (* E5: Chern from lattice *)
+  (* E5: count of negative masses on the 4×4 grid at m = 1 *)
   sign_count_negative_4x4 1 = 1%nat /\
-  (* E6: Edge in gap *)
+  (* E6: the typed-in edge energy is above -1 *)
   bulk_energy_min < edge_eigenvalue /\
-  (* E7: Process strictly finer *)
+  (* E7: two distributions with the same sum and different values *)
   sum4 concentrated_F == sum4 uniform_F /\
   ~ (concentrated_F O == uniform_F O) /\
-  (* E8: Z2 classification *)
+  (* E8: the product of 1, 1, 1, -1 *)
   Z2_invariant (1%Z :: 1%Z :: 1%Z :: (-1)%Z :: nil) = (-1)%Z.
 Proof.
   split; [exact chern_m1|].

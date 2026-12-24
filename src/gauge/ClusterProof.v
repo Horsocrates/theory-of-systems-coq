@@ -2,18 +2,18 @@
     Elements: matrix_corr, cluster_property_proved, decay_rate
     Roles:    proves connected correlations decay as r^t where r < 1
     Rules:    Qpow_vanish bridge, full proof terms (no True)
-    Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    Status:   the form r^t is set by definition; proved: below any eps at some t when 0 < r < 1
+    STATUS: 23 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        CLUSTER PROOF — Exponential Decay from Eigenvalue Ratio              *)
 (*                                                                            *)
-(*  Connected correlations decay as r^t where r = t₁/t₀ < 1.               *)
-(*  This is the cluster property (OS5) with FULL proof term.                 *)
+(*  The correlation is set as r^t with r = t₁/t₀; at β = 1, 2 r < 1.         *)
+(*  Named after OS5: proved for the level j = 1 at M = 0 only.               *)
 (*                                                                            *)
-(*  STATUS: target ~30 Qed, 0 Admitted                                       *)
+(*  STATUS: 23 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -128,7 +128,7 @@ Qed.
 (*  Part II: Power Vanishing = Cluster Property  (~10 lemmas)         *)
 (* ================================================================== *)
 
-(** gap_ratio vanishes at beta=1 *)
+(** Some power of gap_ratio at beta=1 is below any eps *)
 Theorem gap_ratio_vanishes_1 : forall eps,
   0 < eps ->
   exists N, Qpow (gap_ratio 1) N < eps.
@@ -140,7 +140,7 @@ Proof.
   - exact Heps.
 Qed.
 
-(** gap_ratio vanishes at beta=2 *)
+(** Some power of gap_ratio at beta=2 is below any eps *)
 Theorem gap_ratio_vanishes_2 : forall eps,
   0 < eps ->
   exists N, Qpow (gap_ratio 2) N < eps.
@@ -152,7 +152,7 @@ Proof.
   - exact Heps.
 Qed.
 
-(** ★ CLUSTER PROPERTY at beta=1 — full proof ★ *)
+(** ★ At beta=1 the correlation of level j=1 falls below any eps at some step ★ *)
 Theorem cluster_property_proved_1 : forall J eps,
   0 < eps ->
   exists t0 : nat,
@@ -167,7 +167,7 @@ Proof.
   lra.
 Qed.
 
-(** ★ CLUSTER PROPERTY at beta=2 — full proof ★ *)
+(** ★ At beta=2 the correlation of level j=1 falls below any eps at some step ★ *)
 Theorem cluster_property_proved_2 : forall J eps,
   0 < eps ->
   exists t0 : nat,
@@ -234,7 +234,7 @@ Proof.
   apply decay_rate_positive. exact gap_ratio_lt1_beta_2.
 Qed.
 
-(** Mass from cluster: the inverse decay rate *)
+(** The number 1 - r, named a lattice mass, is positive for r < 1 *)
 Theorem mass_from_decay : forall beta,
   gap_ratio beta < 1 ->
   0 < lattice_mass_gap_from_ratio (gap_ratio beta).
@@ -275,7 +275,7 @@ Proof.
   exists N. exact HN.
 Qed.
 
-(** OS5 from matrix: cluster property is the mass gap *)
+(** gap_M0 is positive at beta=1 and beta=2 (os5_cluster says only this) *)
 Theorem os5_from_matrix :
   os5_cluster 1 /\ os5_cluster 2.
 Proof.
@@ -291,7 +291,7 @@ Theorem cluster_proof_summary :
   (forall eps, 0 < eps -> exists N, Qpow (gap_ratio 2) N < eps) /\
   (* Decay rate positive *)
   0 < decay_rate 1 /\ 0 < decay_rate 2 /\
-  (* OS5 holds *)
+  (* gap_M0 positive *)
   os5_cluster 1 /\ os5_cluster 2.
 Proof.
   split; [| split; [| split; [| split; [| split]]]].

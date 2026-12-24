@@ -1,17 +1,17 @@
 (* ========================================================================= *)
-(*        GAP BOUND — Mass Gap ≥ 1/8 from Integer Arithmetic                 *)
-(*                                                                            *)
-(*  The three eigenvalues of the continuum operator M are:                    *)
+(*  GAP BOUND — Numbers behind the Estimate 2/3 - λ₁ > 1/8                   *)
+(*                                                                           *)
+(*  Reasoning (in comments): the matrix M of ContinuumOperator.v has         *)
 (*    λ₀ = 2/3 (verified root of char poly)                                  *)
-(*    λ₁, λ₂ = roots of q(λ) = λ² - λ/3 - 4/45                             *)
-(*                                                                            *)
-(*  KEY BOUND: gap ≥ 1/8                                                     *)
-(*  Method 1: √(7/15) ≤ 3/4  ⟺  7/15 ≤ 9/16  ⟺  112 ≤ 135              *)
-(*  Method 2: q(13/24) = 23/960 > 0 → λ₁ < 13/24 → gap > 1/8              *)
-(*                                                                            *)
-(*  One line of integer arithmetic.                                           *)
-(*                                                                            *)
-(*  STATUS: ~20 Qed, 0 Admitted                                              *)
+(*    λ₁, λ₂ = roots of q(λ) = λ² - λ/3 - 4/45                               *)
+(*                                                                           *)
+(*  The estimate gap ≥ 1/8 is a reading, not a statement of this file:       *)
+(*  Method 1: √(7/15) ≤ 3/4  ⟺  7/15 ≤ 9/16  ⟺  112 ≤ 135                    *)
+(*  Method 2: q(13/24) = 23/960 > 0 → λ₁ < 13/24 → gap > 1/8                 *)
+(*  Proved: 7/15 ≤ 9/16; 112 ≤ 135; q(13/24) = 23/960; q(0) < 0.             *)
+(*  The roots with √(7/15) are role-limits; no lemma speaks of them.         *)
+(*                                                                           *)
+(*  STATUS: 16 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -23,10 +23,10 @@ From ToS Require Import gauge.ContinuumOperator.
 From ToS Require Import gauge.ExactEigenvalues.
 
 (* ========================================================================= *)
-(*  PART I: λ₀ = 2/3 is the Largest Eigenvalue                              *)
+(*  PART I: The number 7/15 and its reading for the roots                    *)
 (* ========================================================================= *)
 
-(** λ₀ > λ₁ ⟺ 2/3 > (1/3 + √(7/15))/2 ⟺ 1 > √(7/15) ⟺ 7/15 < 1 *)
+(** Stated: 7/15 < 1. Reading: 2/3 > (1/3 + √(7/15))/2 ⟺ 1 > √(7/15) (role-limit) *)
 Theorem lambda_0_largest : 7#15 < 1.
 Proof. lra. Qed.
 
@@ -36,12 +36,12 @@ Lemma discriminant_exceeds_linear :
   1#9 < 7#15.
 Proof. lra. Qed.
 
-(** Ordering: λ₂ < 0 < λ₁ < λ₀ = 2/3 *)
+(** Stated: 1/9 < 7/15 < 1. Reading: λ₂ < 0 < λ₁ < λ₀ = 2/3 *)
 Theorem eigenvalue_ordering :
   (1#9 < 7#15) /\ (7#15 < 1).
 Proof. split; lra. Qed.
 
-(** The eigenvalues are real (Δ > 0) and distinct (Δ ≠ 0) *)
+(** Stated: 0 < 7/15 < 1; on the roots themselves there is no lemma *)
 Theorem three_distinct_eigenvalues :
   0 < quad_discriminant /\ quad_discriminant < 1.
 Proof. unfold quad_discriminant. split; lra. Qed.
@@ -50,8 +50,8 @@ Proof. unfold quad_discriminant. split; lra. Qed.
 (*  PART II: The Gap Integer Bound                                           *)
 (* ========================================================================= *)
 
-(** ★ THE integer inequality ★
-    gap ≥ 1/8 ⟺ √(7/15) ≤ 3/4 ⟺ 7/15 ≤ 9/16 ⟺ 112 ≤ 135 *)
+(** ★ The integer inequality 112 ≤ 135 ★
+    Reading: gap ≥ 1/8 ⟺ √(7/15) ≤ 3/4 ⟺ 7/15 ≤ 9/16 ⟺ 112 ≤ 135 *)
 Theorem gap_integer_bound : (112 <= 135)%Z.
 Proof. lia. Qed.
 
@@ -85,11 +85,11 @@ Proof.
   assert (H := q_at_gap_witness_value). rewrite H. lra.
 Qed.
 
-(** q opens upward (leading coeff > 0) and q(0) < 0, q(13/24) > 0.
-    Therefore: the larger root of q is in (0, 13/24).
-    Since λ₁ < 13/24: gap = 2/3 - λ₁ > 2/3 - 13/24 = 1/8. *)
+(** Proved: q(0) < 0 and q(13/24) > 0. Reading (no lemma here):
+    the larger root of q lies in (0, 13/24),
+    so 2/3 - λ₁ > 2/3 - 13/24 = 1/8. *)
 
-(** ★ THE MASS GAP BOUND ★ *)
+(** ★ The four facts behind the estimate 1/8 ★ *)
 Theorem continuum_gap_ge_eighth :
   (* p(2/3) = 0: eigenvalue verified *)
   char_poly (2#3) == 0 /\
@@ -107,27 +107,27 @@ Proof.
 Qed.
 
 (* ========================================================================= *)
-(*  PART IV: K×K Convergence                                                 *)
+(*  PART IV: Positivity of the fractions 5/18, 1/8, 1/16                     *)
 (* ========================================================================= *)
 
-(** K=3: gap ≥ 5/18 > 0 (from KDependence.v) *)
+(** 5/18 > 0 (the number 16/9 - 3/2 of KDependence.v) *)
 Theorem discrete_gap_K3 :
   0 < 5#18.
 Proof. lra. Qed.
 
-(** K→∞ (continuum): gap ≥ 1/8 > 0 *)
+(** 1/8 > 0, once more *)
 Theorem continuum_gap :
   0 < 1#8.
 Proof. lra. Qed.
 
-(** For large K: discrete gap converges to continuum gap.
-    Error for polynomial kernels: O(1/K²).
-    For K ≥ 16: error ≤ 1/32, so gap ≥ 1/8 - 1/16 = 1/16 > 0 *)
+(** Stated: 1/16 > 0.
+    Convergence of a K×K gap to a limit and an error bound O(1/K²)
+    are not proved in this file: a horizon *)
 Theorem discrete_gap_positive_large_K :
   0 < 1#16.
 Proof. lra. Qed.
 
-(** Uniform bound: for all K ≥ 3, gap(K,8) > 0 *)
+(** Two facts on fractions; no parameter K occurs in the statement *)
 Theorem gap_positive_all_K :
   (* K=3 gap > 0 and continuum gap ≥ 1/8 *)
   0 < 5#18 /\ (2#3) - (13#24) == 1#8.
@@ -161,7 +161,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~20 Qed, 0 Admitted                                                       *)
+(*  16 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: lambda_0_largest, discriminant_exceeds_linear,                   *)
 (*           eigenvalue_ordering, three_distinct_eigenvalues (4)              *)

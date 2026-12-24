@@ -1,7 +1,7 @@
-(** * TopologySynthesis.v — Grand Topology Synthesis
+(** * TopologySynthesis.v — One overlap product, two parity labels, one comparison
     Elements: Berry curvature, Chern number, topological distinction
-    Roles:    Unify lattice Berry phase with distinction structure
-    Rules:    Berry plaquette → Chern parity → distinction
+    Roles (intended): unify lattice Berry phase with distinction structure; here on typed-in vectors
+    Rules (intended): Berry plaquette → Chern parity → distinction; in the file: three checks
     Status:   Stdlib
     STATUS: 5 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -15,7 +15,7 @@ From ToS Require Import stdlib.TopologicalDistinction.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  BERRY → CHERN → DISTINCTION                                       *)
+(*  THREE CHECKS: OVERLAPS, PARITY AT m = 1, 5, COMPARISON            *)
 (* ================================================================== *)
 
 Lemma berry_plaquette_well_defined :
@@ -35,12 +35,12 @@ Lemma distinction_from_chern :
 Proof. exact distinct_1_5. Qed.
 
 Theorem topology_grand_synthesis :
-  (* Berry phase is well-defined when overlaps nonzero *)
+  (* The product of four overlaps of typed-in vectors is positive *)
   0 < plaquette_product /\
-  (* Chern number classifies topological vs trivial *)
+  (* The parity label at m = 1 and at m = 5 *)
   is_topological 1 = true /\
   is_topological 5 = false /\
-  (* Classification induces distinction *)
+  (* The labels at 1 and 5 differ *)
   phases_distinct 1 5 = true.
 Proof.
   split; [exact berry_plaquette_well_defined|].

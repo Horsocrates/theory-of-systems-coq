@@ -1,7 +1,7 @@
 (** * HartreeSynthesis.v — Grand Synthesis: Padé + Coulomb + Convergence
     Elements: Padé approximant, Coulomb kernel, Hartree convergence bound
-    Roles:    Unify all three components into verified Hartree-Fock pipeline
-    Rules:    Padé well-formed, Coulomb symmetric, convergence exponential
+    Roles:    concrete checks of three components (no Hartree-Fock computation here)
+    Rules:    values of the Padé fraction, of M/|i-j| and of the powers alpha^K
     Status:   Stdlib
     STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -17,7 +17,7 @@ Open Scope Q_scope.
 
 (* ================================================================== *)
 (*  SYNTHESIS GATE 1: Padé approximant is well-formed                  *)
-(*  Identity at origin, monotonically decreasing, positive             *)
+(*  Value 1 at the origin, one comparison, one positive value         *)
 (* ================================================================== *)
 
 Theorem pade_wellformed :
@@ -45,7 +45,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  SYNTHESIS GATE 3: Convergence bound decreases exponentially        *)
+(*  SYNTHESIS GATE 3: the powers (1/2)^10 < (1/2)^5                   *)
 (* ================================================================== *)
 
 Theorem convergence_wellformed :
@@ -79,7 +79,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  GRAND SYNTHESIS: All three subsystems verified                     *)
+(*  SUMMARY: four of the facts together                               *)
 (* ================================================================== *)
 
 Theorem hartree_grand_synthesis :
@@ -99,7 +99,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PIPELINE COMPLETENESS: error bound at 10 iterations < 0.001       *)
+(*  The defined bound (1/2)^K at K = 10 is below 0.001                *)
 (*  1/1024 < 1/1000                                                   *)
 (* ================================================================== *)
 

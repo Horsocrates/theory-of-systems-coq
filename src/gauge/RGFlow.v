@@ -1,18 +1,18 @@
 (* ========================================================================= *)
-(*        RENORMALIZATION GROUP FLOW — Contraction to Fixed Point            *)
+(*  RG-NAMED LINEAR MAP — Contraction to a Fixed Point                       *)
 (*                                                                          *)
-(*  Linearized RG map: f(β) = (9+β)/4                                      *)
+(*  Set by definition: f(β) = (9+β)/4, tangent to 4β/(1+β) at β = 3          *)
 (*  Fixed point: β* = 3 (since (9+3)/4 = 3)                               *)
 (*  Contraction factor: 1/4 (Lipschitz constant)                           *)
 (*                                                                          *)
 (*  Key results:                                                             *)
 (*    - f maps [2,4] → [2,4] (invariant interval)                         *)
 (*    - f is a contraction with factor 1/4                                  *)
-(*    - Iterates converge (Cauchy sequence)                                 *)
+(*  - Iterates from β = 3 are Cauchy (the constant sequence 3)               *)
 (*    - Fixed point β*=3 is unique in [2,4]                                *)
-(*    - Mass gap at β*=3 is positive                                       *)
+(*  - The model gaps at β*=3 are positive                                    *)
 (*                                                                          *)
-(*  STATUS: ~24 Qed, 0 Admitted                                            *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -45,7 +45,7 @@ Definition rg_fixed_point : Q := 3.
 (** Contraction factor *)
 Definition rg_contraction_factor : Q := 1 # 4.
 
-(** Quadratic RG map (for documentation): f(β) = 4β/(1+β) *)
+(** Fractional-linear map, set by definition for comparison: f(β) = 4β/(1+β) *)
 Definition rg_map_quadratic (beta : Q) : Q := 4 * beta / (1 + beta).
 
 (** Gap at the fixed point *)
@@ -56,7 +56,7 @@ Definition su2_gap_at_fixed_point : Q := su2_mass_gap rg_fixed_point.
 (*  PART II: Basic properties of linearized RG                               *)
 (* ========================================================================= *)
 
-(** RG map is positive for β > -9 *)
+(** RG map is positive for β > 0 *)
 Lemma rg_linear_positive : forall beta,
   0 < beta -> 0 < rg_map_linear beta.
 Proof.
@@ -110,7 +110,7 @@ Proof.
     lra.
 Qed.
 
-(** Iterates converge to a Cauchy sequence *)
+(** Iterates started at the fixed point 3 are Cauchy (all equal to 3) *)
 Theorem rg_converges : is_cauchy (fun n => iterate rg_map_linear rg_fixed_point n).
 Proof.
   apply iterate_is_cauchy with (a := 2) (b := 4) (c := 1#4).
@@ -207,7 +207,7 @@ Qed.
 (*  PART VI: Connection to mass gap                                          *)
 (* ========================================================================= *)
 
-(** RG flow preserves gap sign *)
+(** Three facts side by side: gap at 3 positive, f(3) = 3, f is a contraction *)
 Theorem rg_preserves_gap :
   (* Gap positive at fp *) 0 < gap_at_fixed_point /\
   (* RG flows to fp *) rg_map_linear rg_fixed_point == rg_fixed_point /\
@@ -218,11 +218,11 @@ Proof.
   exact rg_is_contraction.
 Qed.
 
-(** The chain: RG contraction → fixed point → gap > 0 *)
+(** Four facts side by side: contraction, fixed point, two positive gaps *)
 Theorem rg_chain_complete :
   (* RG contraction *)
   is_contraction rg_map_linear 2 4 (1#4) /\
-  (* Unique fixed point *)
+  (* Fixed point *)
   (rg_map_linear rg_fixed_point == rg_fixed_point) /\
   (* Gap at fp positive *)
   (0 < gap_at_fixed_point) /\
@@ -235,7 +235,7 @@ Proof.
   exact su2_gap_at_fp_positive.
 Qed.
 
-(** What blocks the Millennium Prize: linearized ≠ exact RG *)
+(** The linear map differs from 4β/(1+β) (at β=0: 9/4 and 0); the exact RG is a horizon *)
 Theorem rg_gap_to_millennium :
   (* What IS proved: linearized RG is a contraction *)
   is_contraction rg_map_linear 2 4 (1#4) /\
@@ -260,7 +260,7 @@ Theorem rg_flow_summary :
   (* RG contraction *) is_contraction rg_map_linear 2 4 (1#4) /\
   (* Fixed point *) rg_map_linear rg_fixed_point == rg_fixed_point /\
   (* Gap positive *) 0 < su2_gap_at_fixed_point /\
-  (* Iterates converge *) is_cauchy (fun n => iterate rg_map_linear rg_fixed_point n) /\
+  (* Iterates from 3 are Cauchy *) is_cauchy (fun n => iterate rg_map_linear rg_fixed_point n) /\
   (* Quadratic agrees at fp *) rg_map_linear rg_fixed_point == rg_map_quadratic rg_fixed_point.
 Proof.
   split; [exact rg_is_contraction |].
@@ -286,7 +286,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~24 Qed, 0 Admitted                                                     *)
+(*  22 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part II: rg_linear_positive, rg_linear_fixed_point,                     *)
 (*           rg_linear_maps_interval, rg_linear_lipschitz (4)              *)

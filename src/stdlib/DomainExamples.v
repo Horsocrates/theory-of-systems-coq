@@ -91,7 +91,7 @@ Proof.
   intros ws xs b. apply neuron_relu_nonneg.
 Qed.
 
-(** Theorem 8: Concrete credit model approves via neuron computation.
+(** Theorem 8: Concrete credit model approves the features [1;1].
     Model: weights=[1;1], approve=3/2, deny=1/2.
     Features: [1;1]. neuron_linear [1;1] [1;1] 0 = 2 >= 3/2 => Approved. *)
 Lemma credit_nn_approve :
@@ -125,7 +125,7 @@ Proof.
   destruct (v 0%nat); reflexivity.
 Qed.
 
-(** Theorem 12: Moving average of a constant series equals the constant.
+(** Theorem 12: Moving average of a constant series over a window of length 1.
     Reuses const_ts_ma_1 from TimeSeries.v. *)
 Lemma ma_of_const : forall c t,
   moving_avg (const_ts c) 1 t == c.

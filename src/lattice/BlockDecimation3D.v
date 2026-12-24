@@ -31,7 +31,7 @@ Open Scope Q_scope.
 (* N=4 has 64 modes total. N=2 has 8 modes embedded at even sites.        *)
 (* The 56 remaining high modes have eigenvalues:                           *)
 (*   lambda in {2,4,6,8,10} with multiplicities (6,12,20,12,6)            *)
-(* These correspond to the Brillouin zone boundary modes.                  *)
+(* These are the modes with k = +-pi/2 along at least one axis.              *)
 Definition lap3D_high : list (Q * nat) :=
   [(2, 6%nat); (4, 12%nat); (6, 20%nat); (8, 12%nat); (10, 6%nat)].
 
@@ -96,8 +96,8 @@ Qed.
 Lemma alpha_coarse : 1 / m_sq_eff_3D 1 < 1.
 Proof. unfold m_sq_eff_3D, sigma_high. simpl. vm_compute. reflexivity. Qed.
 
-(* ---- Lemma 9: sigma_high < sigma from full lattice ---- *)
-(* High modes have larger eigenvalues, so 1/(lambda+m^2) is smaller *)
+(* ---- Lemma 9: sigma_high < 1/2, weaker than Lemma 5 ---- *)
+(* The comparison with the sum over all 64 modes is not stated here *)
 Lemma sigma_high_less_than_quarter : sigma_high 1 < 1#2.
 Proof. unfold sigma_high. simpl. vm_compute. reflexivity. Qed.
 

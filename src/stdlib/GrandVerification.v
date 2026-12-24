@@ -1,7 +1,7 @@
-(** * GrandVerification.v -- Crown: one framework, 40+ verified numbers
+(** * GrandVerification.v -- Concrete values for four small models, side by side
     Elements: grand_verification theorem
-    Roles:    Unite Ising, random walks, Fibonacci, Green's functions
-    Rules:    G_{ij}(K) = (M^K)_{ij} — one object, all of physics
+    Roles:    Ising, random walks, Fibonacci, heat kernel: concrete values
+    Rules:    matrix powers (M^K)_{ij} for part of the values, separate formulas for the rest
     Status:   Stdlib
     STATUS: 5 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -24,12 +24,12 @@ Open Scope Q_scope.
 (*  GRAND VERIFICATION                                                 *)
 (* ================================================================== *)
 
-(** All domains unified under G_{ij}(K) = (M^K)_{ij}:
+(** How the domains relate to G_{ij}(K) = (M^K)_{ij} (explanation, not theorems):
 
     ISING MODEL:
       T = [[exp(β), exp(-β)], [exp(-β), exp(β)]]
       G_{00}(K) = amplitude of same-spin propagation
-      E = -G_{10}(1)/G_{00}(1) in eigenbasis
+      E = -λ₋/λ₊ = -(T_{00}-T_{01})/(T_{00}+T_{01})
 
     RANDOM WALKS:
       M = transition matrix
@@ -42,7 +42,7 @@ Open Scope Q_scope.
 
     HEAT KERNEL:
       Z(K) = Σ G_{ii}(K) = trace process
-      heat_ratio(K) → λ_max
+      heat_ratio(K): the largest eigenvalue is its role-limit (not proved here)
 *)
 
 Lemma ising_verified :
@@ -87,7 +87,7 @@ Proof.
   - exact heat_ratio_golden_3.
 Qed.
 
-(** THE GRAND THEOREM *)
+(** Seven of the values together *)
 Theorem grand_verification :
   (* Ising *)
   exp_taylor 1 4 == 65#24 /\

@@ -2,7 +2,7 @@
 
     Elements: plaquette charge, total Q_top, instanton number
     Roles:    Q_top -> TopologicalInvariant, instanton -> Tunneling
-    Rules:    Q_top integer for closed surfaces, Q_top = sum(local charges)
+    Rules:    Q_top := sum of local charges; integrality is proved for charges 0 and 1
     Status:   connected to H2_ChernClass + ProcessThetaExplicit
 
     STATUS: 13 Qed, 0 Admitted, 0 axioms
@@ -68,8 +68,8 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part III: Integer Quantization                                     *)
 (* ================================================================== *)
 
-(** Q_top is always an integer for closed surfaces *)
-(** (since each plaquette contributes 0 or 1) *)
+(** Each plaquette charge, 0 or 1, is an integer; *)
+(** the statement for the sum over a closed surface is not proved here *)
 
 Definition is_integer (q : Q) : Prop :=
   exists n : Z, q == inject_Z n.
@@ -80,8 +80,8 @@ Proof. exists 0%Z. rewrite charge_trivial. vm_compute. reflexivity. Qed.
 Lemma charge_1_integer : is_integer (plaquette_charge (-(1))).
 Proof. exists 1%Z. rewrite charge_instanton. vm_compute. reflexivity. Qed.
 
-(** Q_top = sum of Chern numbers over plaquettes *)
-(** For S^2: Q_top = total_chern = chi = 2 *)
+(** The sum of the typed-in list [1; 1] is 2, *)
+(** the same number as total_chern of the icosahedron list *)
 Lemma Qtop_equals_euler_S2 :
   total_top_charge [1; 1] == total_chern icosa_cherns.
 Proof. vm_compute. reflexivity. Qed.
@@ -94,14 +94,14 @@ Proof. vm_compute. reflexivity. Qed.
 Definition theta_action (theta : Q) (charges : list Q) : Q :=
   theta * total_top_charge charges.
 
-(** theta = 0 → no CP violation *)
+(** theta = 0: the term theta * Q_top is zero for every list of charges *)
 Lemma theta_zero_no_cp :
   forall charges, theta_action 0 charges == 0.
 Proof.
   intros charges. unfold theta_action. ring.
 Qed.
 
-(** theta = pi → maximal CP violation *)
+(** For one unit charge the term equals the rational approximation of pi *)
 Lemma theta_pi_instanton :
   theta_action pi_approx [1] == pi_approx.
 Proof.
@@ -126,4 +126,4 @@ Proof.
   - exact (theta_zero_no_cp [1; 1]).
 Qed.
 
-Definition topological_charge_count := 15%nat.
+(* 24.12.2026: the counter topological_charge_count := 15 was removed: it did not equal the number of statements proved in this file (13). *)

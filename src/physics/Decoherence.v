@@ -3,21 +3,21 @@
 (*                                                                           *)
 (*  Part of: Theory of Systems — Process Physics (Phase 3C)                  *)
 (*                                                                           *)
-(*  Decoherence modeled as the Cantor-Bendixson derivative on pruned trees.  *)
-(*  A node survives one step of decoherence iff it AND both its children     *)
-(*  are alive. This is a decidable, computable operation.                    *)
+(*  Decoherence modeled as removing nodes without both children (this is     *)
+(*  stricter than the Cantor-Bendixson derivative, which asks for two        *)
+(*  diverging extensions). The step is decidable and computable.             *)
 (*                                                                           *)
 (*  Key results:                                                             *)
 (*    - decohere_step is monotone (removes nodes, never adds)                *)
 (*    - no_spontaneous_coherence: dead nodes stay dead                       *)
-(*    - decoherence_kernel: nodes surviving all iterations                   *)
+(*    - decoherence_kernel: nodes with the full binary tree above them       *)
 (*    - surviving_monotone: survivor count is non-increasing                 *)
 (*    - decoherence_dichotomy: either fully or partially decohered           *)
 (*                                                                           *)
 (*  E/R/R: Elements = tree nodes, Roles = alive/dead,                       *)
-(*         Rules = CB-derivative (constitution)                              *)
+(*         Rules = keep a node iff it and both children are in the tree      *)
 (*                                                                           *)
-(*  STATUS: target ~22 Qed, 0 Admitted                                      *)
+(*  STATUS: 25 Qed, 0 Admitted                                               *)
 (*  AXIOMS: classic (for dichotomy only)                                     *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
@@ -102,10 +102,10 @@ Qed.
 (*  PART II: DECOHERENCE OPERATIONS                                          *)
 (* ========================================================================= *)
 
-(** State tree is a pruned tree (decidable membership) *)
+(** State tree: a decidable set of binary strings (type PrunedTree) *)
 Definition state_tree := PrunedTree.
 
-(** CB-derivative: keep a node alive iff it AND both children are alive *)
+(** One step: keep a node alive iff it AND both children are alive *)
 Definition decohere_step (T : state_tree) : state_tree :=
   fun sigma => T sigma && T (sigma ++ [false]) && T (sigma ++ [true]).
 
@@ -137,7 +137,7 @@ Proof.
   exact H.
 Qed.
 
-(** No spontaneous coherence: dead nodes stay dead forever *)
+(** The operation only removes: a node outside T stays outside at every step *)
 Lemma no_spontaneous_coherence : forall T n sigma,
   T sigma = false ->
   decohere_steps T n sigma = false.
@@ -146,14 +146,14 @@ Proof.
   - simpl. exact Hdead.
   - simpl. unfold decohere_step.
     destruct (decohere_steps T k sigma) eqn:Hk.
-    + (* The k-step still has it — but now check children *)
-      (* Actually, we need to show decohere_step kills it *)
-      (* Wait — IH says if T sigma = false then decohere_steps T k sigma = false *)
-      (* But Hk says decohere_steps T k sigma = true *)
-      (* We have T sigma = false and decohere_steps T k sigma = true *)
-      (* This means k > 0 ... but actually decohere_steps 0 = T, so *)
-      (* if k = 0 we'd have T sigma = true, contradiction. *)
-      (* For k > 0, IH gives decohere_steps T k sigma = false, contradicting Hk *)
+    + (* This case is impossible: a node outside T *)
+      (* is outside decohere_steps T k as well. *)
+      (* Two subcases: *)
+      (*   k = 0: decohere_steps T 0 is T itself, *)
+      (*   and T sigma = false contradicts Hk; *)
+      (*   k = S _: the induction hypothesis gives *)
+      (*   decohere_steps T k sigma = false, *)
+      (*   which contradicts Hk. *)
       exfalso. destruct k.
       * simpl in Hk. rewrite Hdead in Hk. discriminate.
       * assert (Hfalse := IH sigma Hdead). rewrite Hfalse in Hk. discriminate.
@@ -184,7 +184,7 @@ Proof.
   - apply IH. apply decohere_steps_monotone. exact Hm.
 Qed.
 
-(** Decohere step is idempotent on stable nodes *)
+(** The first premise repeated (the second premise is not used) *)
 Lemma decohere_stable : forall T sigma,
   decohere_step T sigma = true ->
   decohere_step (decohere_step T) sigma = true ->
@@ -197,7 +197,7 @@ Qed.
 (*  PART III: DECOHERENCE KERNEL — SURVIVING ALL ITERATIONS                  *)
 (* ========================================================================= *)
 
-(** Decoherence kernel: nodes that survive ALL iterations *)
+(** Kernel: nodes that survive ALL iterations (all extensions lie in T) *)
 Definition decoherence_kernel (T : state_tree) (sigma : list bool) : Prop :=
   forall n, decohere_steps T n sigma = true.
 
@@ -231,7 +231,7 @@ Proof.
   intros T sigma Hkernel. exact (Hkernel 1%nat).
 Qed.
 
-(** Dichotomy: every tree is either fully or partially decohered *)
+(** Dichotomy: the kernel is empty or not (excluded middle, classic) *)
 Theorem decoherence_dichotomy : forall T : state_tree,
   fully_decohered T \/ partially_decohered T.
 Proof.

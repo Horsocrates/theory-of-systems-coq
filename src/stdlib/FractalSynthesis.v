@@ -1,7 +1,7 @@
 (** * FractalSynthesis.v -- Cantor set + trisection connection
     Elements: ifs_left, ifs_right, fractal_synthesis
-    Roles:    IFS maps for Cantor set, contraction with factor 1/3
-    Rules:    dim = 2/3 ∈ (0,1), IFS maps [0,1] → [0,1/3]∪[2/3,1]
+    Roles:    two maps of the Cantor construction at the endpoints 0 and 1
+    Rules:    2/3 in place of dim = ln2/ln3 (approx 0.631); images of the endpoints
     Status:   Stdlib
     STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -33,7 +33,7 @@ Proof. unfold ifs_left. ring. Qed.
 Lemma ifs_right_1 : ifs_right 1 == 1.
 Proof. unfold ifs_right. ring. Qed.
 
-(** IFS maps preserve [0,1] boundaries *)
+(** Images of the endpoints 0 and 1 *)
 Lemma ifs_left_maps_0_to_third :
   ifs_left 0 == 0 /\ ifs_left 1 == 1#3.
 Proof. split; [exact ifs_left_0 | exact ifs_left_1]. Qed.
@@ -46,9 +46,9 @@ Proof. split; [exact ifs_right_0 | exact ifs_right_1]. Qed.
 (*  SYNTHESIS                                                          *)
 (* ================================================================== *)
 
-(** Connection: our trisection proof (ShrinkingIntervals, 167 Qed)
-    constructs a Cantor-like set as byproduct.
-    dim(Cantor) = ln2/ln3 ≈ 2/3 — strictly between 0 and 1. *)
+(** The trisection proof in ShrinkingIntervals_ERR.v uses the same division into
+    thirds; a link with the Cantor set is an intention, not proved here.
+    dim(Cantor) = ln2/ln3, approx 0.631 (numerical value); 2/3 stands in its place. *)
 
 Theorem fractal_synthesis :
   cantor_log_ratio_approx == 2#3 /\

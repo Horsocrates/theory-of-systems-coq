@@ -1,21 +1,21 @@
 (* ========================================================================= *)
 (*        BLOCK DIAGONAL — Symmetry Decomposition of 4×4 Matrix              *)
 (*                                                                            *)
-(*  The matrix T₂D commutes with the link-swap: (θ₁,θ₂) ↔ (θ₂,θ₁).       *)
-(*  This swaps states s₁=(0,½) ↔ s₂=(½,0) and fixes s₀,s₃.               *)
+(*  Symmetries (not stated as lemmas): link-swap s₁=(0,½) ↔ s₂=(½,0),        *)
+(*  and the shift of both links by ½: s₀ ↔ s₃, s₁ ↔ s₂.                      *)
 (*                                                                            *)
-(*  Eigenvectors:                                                             *)
+(*  Eigenvectors, odd under the shift (proved for every β):                  *)
 (*    |−⟩ = (1,0,0,-1)  eigenvalue: 1-α²                                   *)
 (*    |q⟩ = (0,1,-1,0)  eigenvalue: γ²(1-α²)                               *)
-(*    Symmetric 2×2 block B in span{|+⟩, |p⟩}                              *)
+(*  Block B for |+⟩ = (1,0,0,1), |p⟩ = (0,1,1,0): set by definition          *)
 (*                                                                            *)
 (*  Key identity: (1+α²)² - 4α² = (1-α²)²                                 *)
 (*  Block det = γ²(1-α²)²                                                   *)
 (*                                                                            *)
 (*  At β=8: B = [[1,0],[0,1/4]], eigenvalues 1 and 1/4                      *)
-(*  All four: {1, 1, 1/4, 1/4}                                              *)
+(*  sum 5/4 and product 1/4 of the block agree with 1 and 1/4                *)
 (*                                                                            *)
-(*  STATUS: ~28 Qed, 0 Admitted                                              *)
+(*  STATUS: 25 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -126,7 +126,7 @@ Qed.
 (*  PART III: Symmetric 2×2 Block B                                           *)
 (* ========================================================================= *)
 
-(** Block B in span{|+⟩=(1,0,0,1)/√2, |p⟩=(0,1,1,0)/√2}:
+(** Block B for the vectors |+⟩=(1,0,0,1), |p⟩=(0,1,1,0) of equal length, set by definition;
     B = [[1+α², 2αγ], [2αγ, γ²(1+α²)]] *)
 
 Definition block_B_00 (beta : Q) : Q :=
@@ -211,11 +211,11 @@ Proof.
   assert (H := block_det_at_8). rewrite H. lra.
 Qed.
 
-(** All four eigenvalues: {1, 1, 1/4, 1/4}
+(** Stated below: the two eigenvalues with proved eigenvectors
     - |−⟩: eigenvalue 1 (from eigenvalue_minus)
     - |q⟩: eigenvalue 1/4 (from eigenvalue_q)
-    - |+⟩: eigenvalue 1 (from block B)
-    - |p⟩: eigenvalue 1/4 (from block B) *)
+    The block B adds 1 and 1/4 (sum and product above),
+    so the value 1 occurs twice at β=8 *)
 Theorem four_eigenvalues_at_8 :
   eigenvalue_minus 8 == 1 /\
   eigenvalue_q 8 == 1#4.
@@ -223,7 +223,7 @@ Proof.
   split; [exact eigenvalue_minus_at_8 | exact eigenvalue_q_at_8].
 Qed.
 
-(** Total trace check: 1 + 1/4 + 1/4 + 1 = 5/2 *)
+(** Sum of the four numbers: 1 + 1/4 + 1/4 + 1 = 5/2, as in coupled_trace_at_8 *)
 Theorem eigenvalue_trace_check :
   1 + (1#4) + (1#4) + 1 == 5#2.
 Proof. unfold Qeq. simpl. lia. Qed.
@@ -233,7 +233,7 @@ Proof. unfold Qeq. simpl. lia. Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~28 Qed, 0 Admitted                                                       *)
+(*  25 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: eigenvec_minus_row0/1/2/3, eigenvec_minus_eigenvalue,            *)
 (*          eigenvalue_minus_at_8, eigenvalue_minus_at_0 (7)                  *)

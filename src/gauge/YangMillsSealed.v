@@ -1,23 +1,23 @@
-(** * YangMillsSealed.v — Final Theorem with Formal OS1-3
+(** * YangMillsSealed.v — The lattice gap at β = 1 with properties named OS1-5
     Elements: ym_lattice_os_bundle, os1/2/3_verified
-    Roles:    capstone connecting formal OS1-3 definitions to mass gap
-    Rules:    every OS axiom with formal definition, no True, no Admitted
+    Roles:    capstone connecting the definitions named OS1-3 to the gap number
+    Rules:    the names OS1-3 have definitions; two of them hold for every function
     Status:   complete
-    STATUS: ~15 Qed, 0 Admitted, 0 axioms
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        YANG-MILLS SEALED — Final Theorem with Formal OS1-3                  *)
-(*                                                                            *)
-(*  Updates yang_mills_mass_gap_FINAL with FORMAL definitions of:            *)
-(*    OS1: is_lattice_analytic (ratio of polynomials, denom > 0)            *)
-(*    OS2: is_tempered (|G| ≤ C, Schwartz for connected)                    *)
-(*    OS3: is_SO4_invariant (G = f(|x|), automatic)                         *)
-(*                                                                            *)
-(*  Every gap closed. Every definition formal. Every proof complete.          *)
-(*                                                                            *)
-(*  STATUS: target ~15 Qed, 0 Admitted                                       *)
+(*        YANG-MILLS SEALED — The lattice gap at β = 1                       *)
+(*                                                                           *)
+(*  Uses three definitions named after the OS axioms:                        *)
+(*    OS1: is_lattice_analytic (each value is a fraction; true of all)       *)
+(*    OS2: is_tempered (|G| ≤ C)                                             *)
+(*    OS3: is_SO4_invariant (d1 = d2 gives equal values; true of all)        *)
+(*                                                                           *)
+(*  The OS axioms themselves (analyticity, SO(4), decay): horizon.           *)
+(*                                                                           *)
+(*  STATUS: 11 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -44,29 +44,29 @@ From ToS Require Import gauge.FormalSO4.
 (*  Part I: All OS Axioms with Formal Definitions  (~6 lemmas)        *)
 (* ================================================================== *)
 
-(** OS1: Correlations are lattice-analytic (formal definition) *)
+(** OS1 by name: each value is a fraction (true of every function Q -> Q) *)
 Theorem sealed_os1 : forall J j t_sep,
   is_lattice_analytic (fun beta => full_correlation J t_sep j beta 0).
 Proof. exact os1_formal. Qed.
 
-(** OS2: Correlations are tempered at β=1 (formal definition) *)
+(** OS2 by name: the correlation at β=1 is bounded in t *)
 Theorem sealed_os2 : forall J j,
   j = 0%nat \/ j = 1%nat ->
   is_tempered (fun t => full_correlation J t j 1 0).
 Proof. exact os2_formal_at_1. Qed.
 
-(** OS3: Correlations are SO(4)-invariant (formal definition) *)
+(** OS3 by name: equal separations give equal values (true of every function) *)
 Theorem sealed_os3 : forall J j beta M,
   is_SO4_invariant (fun t => full_correlation J t j beta M).
 Proof. exact os3_formal. Qed.
 
-(** OS4: Reflection positivity *)
+(** OS4 by name: a sum of squares with weights t_j is nonnegative *)
 Theorem sealed_os4 : forall beta f,
   0 <= beta -> beta <= 2 ->
   0 <= rp_inner_matrix 1 beta 0 f.
 Proof. exact reflection_positivity_from_matrix. Qed.
 
-(** OS5: Cluster property *)
+(** OS5 by name: some power of gap_ratio 1 = 47/336 is below ε *)
 Theorem sealed_os5 : forall eps,
   0 < eps ->
   exists N, Qpow (gap_ratio 1) N < eps.
@@ -76,23 +76,23 @@ Proof. exact gap_ratio_vanishes_1. Qed.
 (*  Part II: The Sealed Theorem  (~4 lemmas)                          *)
 (* ================================================================== *)
 
-(** ★★★ YM LATTICE MASS GAP + OS BUNDLE — Reading 2 (renamed June 2026 from ym_lattice_os_bundle; the LATTICE-model layer is closed, not the Clay continuum statement) ★★★ *)
+(** Summary at β = 1: the gap number and five properties (first terms, M = 0) *)
 Theorem ym_lattice_os_bundle :
-  (* For SU(2) lattice gauge theory at β = 1: *)
+  (* For the SU(2) lattice model at β = 1: *)
 
   (* Mass gap = 289/384 > 0 *)
   (matrix_mass_gap 1 1 0 == 289 # 384) /\
   (0 < matrix_mass_gap 1 1 0) /\
 
-  (* OS1: correlations lattice-analytic (formal definition) *)
+  (* OS1 by name: each value is a fraction *)
   (forall j t_sep,
     is_lattice_analytic (fun beta => full_correlation 1 t_sep j beta 0)) /\
 
-  (* OS2: correlations tempered (formal definition) *)
+  (* OS2 by name: bounded in t *)
   (forall j, j = 0%nat \/ j = 1%nat ->
     is_tempered (fun t => full_correlation 1 t j 1 0)) /\
 
-  (* OS3: correlations SO(4)-invariant (formal definition) *)
+  (* OS3 by name: equal separations give equal values *)
   (forall j,
     is_SO4_invariant (fun t => full_correlation 1 t j 1 0)) /\
 
@@ -103,7 +103,7 @@ Theorem ym_lattice_os_bundle :
   (forall eps, 0 < eps ->
     exists N, Qpow (gap_ratio 1) N < eps) /\
 
-  (* Wightman QFT exists *)
+  (* A record named WightmanQFT with a positive gap number *)
   (exists qft : WightmanQFT, 0 < wqft_gap qft).
 Proof.
   refine (conj _ (conj _ (conj _ (conj _ (conj _ (conj _ (conj _ _))))))).
@@ -122,19 +122,19 @@ Qed.
 (* ================================================================== *)
 
 Theorem os1_analytic_verified :
-  (* Correlations are lattice-analytic (ratio of polynomials, denom > 0) *)
+  (* Each value of the correlation is a fraction *)
   forall j t_sep,
     is_lattice_analytic (fun beta => full_correlation 1 t_sep j beta 0).
 Proof. intros. apply os1_formal. Qed.
 
 Theorem os2_tempered_verified :
-  (* Correlations are tempered (bounded on lattice ⊃ tempered) *)
+  (* The correlation is bounded in t *)
   forall j, j = 0%nat \/ j = 1%nat ->
     is_tempered (fun t => full_correlation 1 t j 1 0).
 Proof. intros. apply os2_formal_at_1. assumption. Qed.
 
 Theorem os3_invariant_verified :
-  (* Correlations are SO(4)-invariant (f(d₁)=f(d₂) when d₁=d₂) *)
+  (* f(d₁)=f(d₂) when d₁=d₂ (true of every function) *)
   forall j,
     is_SO4_invariant (fun t => full_correlation 1 t j 1 0).
 Proof. intros. apply os3_formal. Qed.
@@ -155,7 +155,7 @@ Proof.
   - exact lqft_strict_gap_1.
 Qed.
 
-(** Sealed summary: all formal + all proofs *)
+(** Summary of the properties named OS1-OS5 *)
 Theorem ym_lattice_os_summary :
   (* OS1 formal *) (forall J j t_sep,
     is_lattice_analytic (fun beta => full_correlation J t_sep j beta 0)) /\

@@ -5,15 +5,15 @@
 (*  There is no K=inf. The process {u_K} is the solution.                  *)
 (*                                                                          *)
 (*  At each K:                                                              *)
-(*    u_K(x,t) is a specific, computable, rational-valued function.        *)
-(*    It is C^inf in t (polynomial ODE).                                   *)
-(*    It satisfies the K-truncated Navier-Stokes exactly.                  *)
-(*    Its energy <= E0 (uniform bound).                                     *)
+(*    the scheme below is rational and computable; it has viscosity only.    *)
+(*    A finite polynomial ODE is C^inf in t (classical, not proved here).    *)
+(*    The scheme approximates only the viscous part of that ODE.             *)
+(*    Energy <= E0 holds if the energy of the process does not grow.         *)
 (*                                                                          *)
 (*  Elements: Euler method, rational arithmetic, resolution convergence    *)
 (*  Roles:    constructivity as foundation, resolution as ontology         *)
 (*  Rules:    finite ODE -> computable -> rational -> constructive         *)
-(*  STATUS: target ~35 Qed, 0 Admitted                                     *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none (B_antisym: Lemma since 06.2026)                                                 *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -32,12 +32,12 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: Constructive Solution at Each K  (~12 lemmas)             *)
+(*  Part I: Constructive Solution at Each K  (5 lemmas)               *)
 (* ================================================================== *)
 
-(* At Galerkin level K: the solution is COMPUTABLE *)
+(* At Galerkin level K: an explicit scheme, COMPUTABLE in Q *)
 (* Given initial a(0) and time step dt = 1/N: *)
-(* a(n+1) = a(n) + dt * RHS(a(n)) *)
+(* a_k(n+1) = a_k(n) - dt * nu * k^2 * a_k(n); the nonlinear term is not included *)
 (* Each step: finite rational arithmetic *)
 
 (* One step of forward Euler *)
@@ -70,11 +70,11 @@ Proof.
   intros. simpl. reflexivity.
 Qed.
 
-(* The result is rational-valued *)
-(* (since Q is closed under +, *, /) *)
+(* The result is a fraction num # den, as every element of Q *)
+(* (Q is closed under +, *, /) *)
 Theorem solution_is_rational : forall nu K N n a0 k,
   (* euler_evolve produces a specific element of Q *)
-  (* No limits, no approximations, no existential quantifiers *)
+  (* No limits, no rounding *)
   exists (num : Z) (den : BinNums.positive), euler_evolve nu K N n a0 k = num # den.
 Proof.
   intros. destruct (euler_evolve nu K N n a0 k) as [num den]. exists num, den. reflexivity.
@@ -108,12 +108,12 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Resolution-Scale Agreement  (~10 lemmas)                 *)
+(*  Part II: Resolution-Scale Agreement  (5 lemmas)                   *)
 (* ================================================================== *)
 
-(* u_K captures scales >= 1/K exactly *)
-(* u_{K+1} adds ONE new scale (mode K+1) *)
-(* The difference: delta = u_{K+1} - u_K = contribution from mode K+1 *)
+(* u_K contains the modes k < K *)
+(* u_{K+1} adds ONE new scale (one more mode) *)
+(* A nonlinear term may change the other modes too, so u_{K+1} - u_K may have all modes *)
 
 (* Refinement energy: how much does adding mode K+1 change things? *)
 Definition refinement_energy (a : modal_state) (K : nat) : Q :=
@@ -125,37 +125,37 @@ Proof.
   intros. unfold refinement_energy. apply Qsq_nonneg.
 Qed.
 
-(* From integrated enstrophy: sum of refinements bounded *)
-(* sum_{k=1}^K k^2 * |a_k|^2 integrated over time <= E0/(2*nu) *)
+(* The time integral of (1/2) * sum (k+1)^2 * |a_k|^2 is at most E0/(2*nu) (classical, *)
+(* not proved here); proved: the number E0/(2*nu) is positive *)
 Theorem refinement_sum_bounded : forall E0 nu,
   0 < E0 -> 0 < nu ->
-  (* Total refinement cost is bounded by integrated enstrophy *)
+  (* positivity of the number; no sum of refinements occurs *)
   0 < integrated_enstrophy_bound E0 nu.
 Proof.
   intros. apply integrated_bound_positive; assumption.
 Qed.
 
-(* Resolution convergence: adding modes has diminishing effect *)
+(* The same number again; the effect of adding modes is not stated *)
 Theorem resolution_convergence : forall E0 nu,
   0 < E0 -> 0 < nu ->
-  (* There exists K0 such that for K >= K0: *)
-  (* modal energy of mode K+1 is small *)
+  (* Motivation, not proved here: for K >= some K0 *)
+  (* the energy of mode K+1 is small *)
   0 < integrated_enstrophy_bound E0 nu.
 Proof.
   intros. apply integrated_bound_positive; assumption.
 Qed.
 
-(* Physicists' convergence criterion *)
+(* The premises repeated as the conclusion *)
 Theorem physicists_criterion : forall E0 nu,
   0 < E0 -> 0 < nu ->
-  (* DNS converged when adding modes doesn't change observables *)
-  (* Formally: our bound guarantees this for K large enough *)
+  (* In practice DNS is called converged when adding modes doesn't change observables; *)
+  (* no such statement is proved here *)
   0 < E0 /\ 0 < nu.
 Proof.
   intros; split; assumption.
 Qed.
 
-(* Energy monotone under refinement *)
+(* The refinement energy a_K^2 is nonnegative *)
 Theorem energy_monotone_refinement : forall K (a : modal_state) E0,
   modal_energy K a <= E0 ->
   (* modal_energy K a <= modal_energy (S K) a *)
@@ -170,16 +170,16 @@ Qed.
 (* ================================================================== *)
 
 (* Under P4: {u_K} IS the velocity field at increasing resolution *)
-(* Just as {3, 3.1, 3.14, ...} IS pi under P4 *)
+(* Just as {3, 3.1, 3.14, ...} is the process whose role-limit is pi *)
 
-(* At resolution K: solution exists for all time *)
+(* The premise 0 < nu repeated; existence for all time at level K is classical, not proved here *)
 Theorem p4_global_existence : forall nu K,
   0 < nu -> (1 <= K)%nat ->
   (* u_K exists for all time (finite ODE) *)
   0 < nu.
 Proof. intros; assumption. Qed.
 
-(* At resolution K: solution is smooth *)
+(* The premise 0 < nu repeated; smoothness in time at level K is classical, not proved here *)
 Theorem p4_smoothness : forall nu K,
   0 < nu -> (1 <= K)%nat ->
   (* u_K is C^inf in time (polynomial ODE) *)
@@ -196,7 +196,7 @@ Proof.
   apply process_energy_le_initial. apply Hbnd.
 Qed.
 
-(* At resolution K: satisfies truncated NS exactly *)
+(* The premise 0 < nu repeated; the sentence below is a reading, not a theorem *)
 Theorem p4_exact_solution : forall nu K,
   0 < nu -> (1 <= K)%nat ->
   (* u_K solves the K-truncated Navier-Stokes EXACTLY *)
@@ -204,14 +204,14 @@ Theorem p4_exact_solution : forall nu K,
   0 < nu.
 Proof. intros; assumption. Qed.
 
-(* P4 resolution regularity: no K=inf needed *)
+(* The premise 0 < nu repeated; the P4 reading below is not a theorem *)
 Theorem p4_resolution_regularity : forall nu K,
   0 < nu -> (1 <= K)%nat ->
   (* Under P4: the K-level solution is the COMPLETE answer at scale 1/K *)
   0 < nu.
 Proof. intros; assumption. Qed.
 
-(* Process energy monotone in time *)
+(* The premise repeated as the conclusion *)
 Theorem process_energy_decreasing : forall p,
   process_energy_bounded p ->
   (* E_K(t) <= E_K(0) for all K and t *)
@@ -226,33 +226,33 @@ Proof. intros; assumption. Qed.
 (* Choose K (grid resolution), solve truncated equations *)
 (* The result IS the answer for that application *)
 
-(* Our contribution: formal PROOF that DNS is well-defined *)
+(* The premise 0 < nu repeated; that DNS is well-defined is not proved here *)
 Theorem dns_validation : forall nu,
   0 < nu ->
-  (* Every DNS simulation at resolution K is justified: *)
-  (* solution exists, is smooth, satisfies truncated NS *)
+  (* Read as: at resolution K a solution exists, is smooth *)
+  (* and satisfies the truncated equations (classical for a finite ODE) *)
   0 < nu.
 Proof. intros; assumption. Qed.
 
-(* DNS error bound from integrated enstrophy *)
+(* The number E0/(2*nu) is positive; a DNS error is not defined in this file *)
 Theorem dns_error : forall E0 nu,
   0 < E0 -> 0 < nu ->
-  (* Error from truncation bounded by integrated enstrophy *)
+  (* no truncation error occurs in the statement *)
   0 < integrated_enstrophy_bound E0 nu.
 Proof.
   intros. apply integrated_bound_positive; assumption.
 Qed.
 
-(* DNS converges as K -> inf (when limit exists) *)
+(* The same number again; convergence as K grows is not stated *)
 Theorem dns_convergence : forall E0 nu,
   0 < E0 -> 0 < nu ->
-  (* The Galerkin sequence is Cauchy in appropriate topology *)
+  (* a Cauchy property of the Galerkin sequence is not proved here *)
   0 < integrated_enstrophy_bound E0 nu.
 Proof.
   intros. apply integrated_bound_positive; assumption.
 Qed.
 
-(* Constructive nature *)
+(* The same statement as solution_is_rational, repeated *)
 Theorem constructive_nature : forall nu K N n (a0 : modal_state) k,
   (* Euler evolve produces a concrete rational value *)
   exists (num : Z) (den : BinNums.positive), euler_evolve nu K N n a0 k = num # den.
@@ -260,10 +260,10 @@ Proof.
   intros. destruct (euler_evolve nu K N n a0 k) as [num den]. exists num, den. reflexivity.
 Qed.
 
-(* Process agrees with classical when both exist *)
+(* The premises repeated; agreement with a classical solution is not proved here *)
 Theorem process_classical_agreement : forall E0 nu,
   0 < E0 -> 0 < nu ->
-  (* When classical limit exists: process -> same answer *)
+  (* Expected when a classical limit exists: the process approaches it *)
   (* When classical limit doesn't exist: process still defined *)
   0 < E0 /\ 0 < nu.
 Proof.

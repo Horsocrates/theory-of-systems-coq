@@ -1,7 +1,7 @@
 (** * SymbolicDynamics.v -- Shift spaces and symbolic coding over Q
     Elements: tent_symbol, itinerary_at, golden_mean_allowed, h_golden_mean
     Roles:    Symbolic coding of tent map orbits, subshift entropy
-    Rules:    Itinerary I(x) = s₀s₁s₂... with sₙ = 0 if f^n(x) < 1/2, else 1
+    Rules:    Itinerary I(x) = s₀s₁s₂... with sₙ = 0 if f^n(x) <= 1/2, else 1
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -18,7 +18,7 @@ Open Scope Q_scope.
 (*  SYMBOLIC CODING                                                    *)
 (* ================================================================== *)
 
-(** Code: sₙ = 0 if f^n(x) < 1/2, else 1 *)
+(** Code: sₙ = 0 if f^n(x) <= 1/2, else 1 *)
 Definition tent_symbol (x : Q) : nat :=
   if Qle_bool x (1#2) then 0%nat else 1%nat.
 
@@ -54,8 +54,8 @@ Proof. unfold itinerary_at, tent_symbol, iterate, tent_map. vm_compute. reflexiv
 (* ================================================================== *)
 
 (** Full shift {0,1}^ℕ: all sequences allowed
-    Golden mean shift: no "11" allowed
-    h_top(golden mean) = ln(φ) where φ = (1+√5)/2 *)
+    Golden mean shift: no pair 11 allowed (the function below checks a pair)
+    h_top(golden mean) = ln(φ), a role-limit, φ = (1+√5)/2; not proved here *)
 
 Definition golden_mean_allowed (s0 s1 : nat) : bool :=
   negb (Nat.eqb s0 1 && Nat.eqb s1 1)%bool.
@@ -70,16 +70,16 @@ Proof. reflexivity. Qed.
 Lemma gm_10_allowed : golden_mean_allowed 1 0 = true.
 Proof. reflexivity. Qed.
 
-(** Golden mean entropy: ln(φ) ≈ 6/13 (Padé)
-    True: ln(φ) ≈ 0.4812. Our: 6/13 ≈ 0.4615. Error: 4%. *)
+(** Golden mean entropy: ln(φ) ≈ 6/13 (Padé at 8/5), typed in.
+    ln(φ) ≈ 0.4812, 6/13 ≈ 0.4615, error 4% (numerical values, not theorems). *)
 Definition h_golden_mean : Q := 6 # 13.
 
-(** h(golden mean) < h(full shift) = ln(2) *)
+(** The typed-in fractions compared: 6/13 < 2/3 (for ln φ and ln 2) *)
 Theorem golden_mean_less_than_full :
   h_golden_mean < ln2_approx.
 Proof. unfold h_golden_mean, ln2_approx. lra. Qed.
 
-(** h(golden mean) > 0 (still chaotic, just less) *)
+(** The typed-in fraction 6/13 is positive *)
 Theorem golden_mean_positive :
   0 < h_golden_mean.
 Proof. unfold h_golden_mean. lra. Qed.

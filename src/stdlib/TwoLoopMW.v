@@ -1,4 +1,4 @@
-(* TwoLoopMW.v — 2-loop W mass from derived functors *)
+(* TwoLoopMW.v — a typed-in correction to m_W²/m_Z² = 10/13 and its square *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import QArith.Qabs.
 From Stdlib Require Import Lqa.
@@ -7,8 +7,8 @@ From ToS Require Import process.ProcessMWOneLoop.
 Open Scope Q_scope.
 
 (** Tree: m_W²/m_Z² = 10/13 = 0.76923 *)
-(** 1-loop: + δρ = 1274/144672 → ~ 0.7760 *)
-(** Experiment: 0.7780 *)
+(** 1-loop: + δρ = 1274/144672 → 0.7780 as a sum; (10/13)(1 + δρ) is 0.7760 *)
+(** Comparison value 0.7780 is typed in; (80.377/91.188)² = 0.7769 (numerical) *)
 
 Definition delta_rho_1l : Q := 1274 # 144672.
 Definition delta_rho_2l : Q := delta_rho_1l * delta_rho_1l.
@@ -43,7 +43,7 @@ Lemma oneloop_error_mw : Qabs (mw_mz_1loop - mw_mz_exp) ==
   Qabs ((1463282 # 1880736) - (7780 # 10000)).
 Proof. rewrite mw_mz_1loop_value. reflexivity. Qed.
 
-(** Pattern: each loop ~ α/4π × previous *)
+(** The second correction is the square of the first: ratio 1274/144672 = 0.0088 *)
 Theorem two_loop_mw :
   0 < delta_rho_2l /\
   delta_rho_2l < 1 # 10000 /\
@@ -55,4 +55,4 @@ Proof.
   - exact delta_rho_2l_lt_1l.
 Qed.
 
-Definition two_loop_mw_count := 9%nat.
+(* 24.12.2026: the counter two_loop_mw_count := 9 was removed: it did not equal the number of statements proved in this file (8). *)

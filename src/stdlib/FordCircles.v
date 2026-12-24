@@ -3,15 +3,15 @@
       Two Ford circles are tangent ⟺ their fractions are Farey neighbors (det ±1) — the
       Element-side adjacency of the rationals made geometry.  Each Ford circle has INTEGER
       curvature 2q² (a degenerate Apollonian packing, x-axis = curvature-0 circle), bridging
-      DescartesCircles; the irrationals (√2) are exactly the points with NO Ford circle —
-      the cusps the nested tangent circles approach but never reach (role-limit).
+      DescartesCircles; at an irrational point (√2) there is NO Ford circle, since no
+      rational squares to 2 (role-limit).
 
     Elements: the individual Ford circles; the determinant ps−qr; integer curvature 2q²;
               the concrete tangency chain 0/1 ~ 1/1 ~ 1/2 (L1 + P4)
     Roles:    Element side = every rational p/q carries a Ford circle (integer curvature 2q²)
-              and the family tiles the half-plane by tangency = the Stern–Brocot tree as
-              geometry, every ℚ enumerated with a tangent circle; role-limit = an irrational
-              point (√2) has NO Ford circle — it sits in the gap, approached but never reached
+              and neighbouring fractions (det ±1) have tangent circles; the mediant step of the
+              Stern–Brocot tree keeps the determinant; role-limit = an irrational
+              point (√2) has NO Ford circle (no rational squares to 2)
     Rules:    tangency ⟺ |ps−qr|=1 (the unimodular determinant, now geometric); the mediant
               (p+r)/(q+s) inherits the determinant from both parents ⟹ tangent to both;
               the generating identity dist²−(r_q+r_s)² = (det²−1)/(q²s²)
@@ -23,24 +23,24 @@
     ⟺ det²=1 ⟺ |ps−qr|=1 ⟺ Farey neighbors — the SAME unimodular determinant as Stern–Brocot
     (SternBrocot.v `unimodular_preserved`), now a geometric fact (`ford_det1_tangent`,
     `ford_neighbors_tangent`).  The mediant (p+r)/(q+s) keeps the determinant with each parent
-    (`mediant_det_left/right`, ring), so it is tangent to both — the Stern–Brocot tree grown as a
-    tower of tangent circles.  Each Ford circle has integer curvature 2q² (a degenerate Apollonian
-    packing — DescartesCircles).  But √2 has NO Ford circle: it is rational-free (`ford_no_sqrt2`
-    via sqrt2_not_in_Q), the cusp the nested tangencies approach but never reach — the role-limit.
-    Element = a rational point with its tangent circle (det ±1 adjacency); role-limit = an
-    irrational point in the gap (a non-terminating descent of tangent circles).
+    (`mediant_det_left/right`, ring), so for tangent parents it is tangent to both — one step of
+    the Stern–Brocot tree.  Each Ford circle has integer curvature 2q² (known as a degenerate Apollonian
+    packing — DescartesCircles).  But √2 has NO Ford circle: no rational squares to 2 (`ford_no_sqrt2`
+    via sqrt2_not_in_Q) — the role-limit.  A sequence of circles approaching √2 is not built here.
+    Element = a rational point with its circle (det ±1 adjacency); role-limit = an
+    irrational point, which has a rule of approach but no circle.
 
     ============ E/R/R разбор ============
       Rules (L5): касание ⟺ |ps−qr|=1 (унимодулярный определитель Штерна–Броко, теперь геометрия);
                   медианта (p+r)/(q+s) наследует определитель от обоих родителей ⟹ касается обеих;
                   порождающее тождество dist²−(r_q+r_s)²=(det²−1)/(q²s²).
-      Roles (L4): Element = каждая p/q несёт окружность Форда (целая кривизна 2q²), семейство
-                  замощает полуплоскость касаниями = дерево Штерна–Броко как геометрия; role-limit =
-                  иррациональная точка (√2) НЕ имеет окружности Форда (зазор, не достигается).
+      Roles (L4): Element = каждая p/q несёт окружность Форда (целая кривизна 2q²), соседние дроби
+                  касаются, медианта сохраняет определитель (шаг дерева Штерна–Броко); role-limit =
+                  иррациональная точка (√2) НЕ имеет окружности Форда (дроби с квадратом 2 нет).
       Elements  : окружности Форда; определитель ps−qr; кривизна 2q²; цепочка 0/1~1/1~1/2 (L1+P4).
     ДИАГНОСТИКА (P4): касание ⟺ |det|=1 ⟺ сосед Фарея ⟺ Element-смежность; определитель ±1 (инвариант
-    Штерна–Броко) ЕСТЬ касание (алгебра стала геометрией). √2 = точка, где вложенные касания не
-    замыкаются на центр = role-limit (нетерминирующий путь). Кривизна 2q² целая ⟹ вырожденная аполлониева
+    Штерна–Броко) ЕСТЬ касание (алгебра стала геометрией). √2 = точка без окружности = role-limit
+    (подход к ней кругами здесь не построен). Кривизна 2q² целая ⟹ известная вырожденная аполлониева
     упаковка (мост к DescartesCircles). «Есть ли окружность Форда в √2?» = не-вопрос: √2 = имя процесса.
 
     STATUS: 9 Qed, 0 Admitted, 0 axioms
@@ -142,7 +142,7 @@ Proof. split; vm_compute; reflexivity. Qed.
 (* ===================================================================== *)
 
 (** ★ √2 has NO Ford circle: a Ford circle sits at a rational p/q, but no rational squares to
-    2.  √2 is the cusp the nested tangent circles approach but never reach — the role-limit. *)
+    2.  Hence √2 is a role-limit here; no approach by circles is proved. *)
 Theorem ford_no_sqrt2 : ~ (exists r : Q, r * r == 2).
 Proof. exact sqrt2_not_in_Q. Qed.
 
@@ -154,9 +154,9 @@ Proof. exact sqrt2_not_in_Q. Qed.
       (a) ELEMENT — tangency IS the unimodular determinant: defect = (det²−1)/(q²s²)
           (`ford_tangency_identity`), so det²=1 (Farey neighbors) ⟹ tangent
           (`ford_det1_tangent`), and the mediant inherits the determinant from both parents
-          (`mediant_det_left/right`) — the Stern–Brocot tree as a tower of tangent circles;
-      (b) ROLE-LIMIT — √2 has no Ford circle (`ford_no_sqrt2`): the irrational cusp the nested
-          tangencies approach but never reach. *)
+          (`mediant_det_left/right`) — one step of the Stern–Brocot tree;
+      (b) ROLE-LIMIT — √2 has no Ford circle: no rational squares to 2
+          (`ford_no_sqrt2`). *)
 Theorem ford_circles_synthesis :
   (forall p q r s : Z, ~ inject_Z q == 0 -> ~ inject_Z s == 0 ->
      (inject_Z p * inject_Z s - inject_Z q * inject_Z r)

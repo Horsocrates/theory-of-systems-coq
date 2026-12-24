@@ -1,7 +1,7 @@
 (** * ClassificationSynthesis.v -- Grand classification synthesis
-    Elements: full_classification, hierarchy_theorem
+    Elements: the tables compared below (no full_classification or hierarchy_theorem here)
     Roles:    Unite all classification levels into one theorem
-    Rules:    h_top < spectrum ≤ orbit_process (for 2×2, spectrum = orbit_process)
+    Rules:    intended: h_top < spectrum ≤ orbit_process; in the file: one pair, one recurrence step
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -34,11 +34,11 @@ From ToS Require Import stdlib.StrictlyFiner.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  THE HIERARCHY: entropy < spectrum ≤ orbit process                  *)
+(*  ENTROPY, SPECTRUM, ORBIT PROCESS: TWO EXAMPLES                    *)
 (* ================================================================== *)
 
-(** h_top is strictly coarser than spectrum:
-    diag(2,1) and diag(2,-1) have same λ_max but different spectrum *)
+(** One pair of tables with the same top eigenvalue and different spectrum:
+    diag(2,1) and diag(2,-1) share the entry (0,0) = 2, their (trace, det) differ *)
 Theorem entropy_strictly_coarser :
   (* Same max eigenvalue *)
   mat_entry diag_21 0 0 == mat_entry diag_2m1 0 0 /\
@@ -50,7 +50,7 @@ Proof.
   - unfold classify_spectrum. vm_compute. discriminate.
 Qed.
 
-(** Spectrum determines orbit process for 2×2 (via Newton recurrence) *)
+(** Newton recurrence for the trace of the cube, checked on two tables *)
 Theorem spectrum_complete_for_2x2 :
   (* Newton recurrence: tr(M³) = tr(M)·tr(M²) - det(M)·tr(M) *)
   tr_pow golden_sft 3 == mat_trace golden_sft * tr_pow golden_sft 2
@@ -62,10 +62,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  CF ↔ SFT: every periodic CF gives an SFT                          *)
+(*  CF ↔ SFT: trace and determinant of three period matrices          *)
 (* ================================================================== *)
 
-(** The CF-SFT bridge: period matrix = transfer matrix *)
+(** Golden period matrix and golden_sft: same trace, same determinant *)
 Theorem cf_sft_bridge_complete :
   (* Golden CF and SFT share spectral data *)
   mat_trace golden_period == mat_trace golden_sft /\
@@ -87,18 +87,18 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  ZETA: complete dynamical invariant                                 *)
+(*  ZETA: values for two tables                                       *)
 (* ================================================================== *)
 
-(** Zeta function encodes all orbit data *)
+(** The partial sums, the traces and the denominators of golden_sft and full_sft *)
 Theorem zeta_encodes_orbits :
   (* Partial sums differ → different dynamics *)
   ~ (zeta_partial golden_sft (1#10) 1 == zeta_partial full_sft (1#10) 1) /\
   (* Orbit counts differ *)
   ~ (orbit_count golden_sft 1 == orbit_count full_sft 1) /\
-  (* Golden: ζ(z) = 1/(1-z-z²) *)
+  (* Golden: the denominator 1-z-z^2 at z=1/2 is 1/4 *)
   zeta_det_2x2 golden_sft (1#2) == 1#4 /\
-  (* Full: ζ(z) = 1/(1-2z), pole at z=1/2 *)
+  (* Full: the denominator 1-2z vanishes at z=1/2 *)
   zeta_det_2x2 full_sft (1#2) == 0.
 Proof.
   split; [|split; [|split]].
@@ -109,10 +109,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  3×3 EXAMPLE: even shift                                            *)
+(*  3×3 EXAMPLE: the shift without repeats                            *)
 (* ================================================================== *)
 
-(** Even shift on 3 symbols: only transitions between different symbols *)
+(** The table no_repeat_sft: only transitions between different symbols *)
 Lemma even_shift_data :
   mat_trace no_repeat_sft == 0 /\
   tr_pow no_repeat_sft 1 == 0 /\
@@ -121,14 +121,14 @@ Proof.
   split; [|split]; vm_compute; reflexivity.
 Qed.
 
-(** Even shift has zero fixed points (no symbol maps to itself) *)
+(** The shift without repeats has zero fixed points (no symbol maps to itself) *)
 Lemma even_shift_no_fixed_points :
   tr_pow no_repeat_sft 1 == 0.
 Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** But has 6 period-2 orbits *)
+(** The trace of the square is 6: six points of period 2, that is three orbits *)
 Lemma even_shift_period_2 :
   tr_pow no_repeat_sft 2 == 6.
 Proof.
@@ -136,10 +136,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  DISCRIMINANT CLASSIFICATION OF QUADRATIC IRRATIONALS               *)
+(*  DISCRIMINANTS OF THREE PERIOD MATRICES                            *)
 (* ================================================================== *)
 
-(** Lagrange theorem: discriminant identifies the quadratic irrational *)
+(** Discriminants of the period matrices of golden, sqrt 2, sqrt 3: 5, 8, 12 *)
 Theorem discriminant_classifies :
   discriminant_2x2 golden_period == 5 /\
   discriminant_2x2 sqrt2_period == 8 /\
@@ -156,17 +156,17 @@ Qed.
 (* ================================================================== *)
 
 Theorem sft_classification_grand_synthesis :
-  (* 1. Entropy is strictly coarser than spectrum *)
+  (* 1. Same entry (0,0), different spectrum: one pair of tables *)
   mat_entry diag_21 0 0 == mat_entry diag_2m1 0 0 /\
   classify_spectrum diag_21 <> classify_spectrum diag_2m1 /\
-  (* 2. Spectrum determines process for 2×2 *)
+  (* 2. Newton recurrence for the trace of the cube, golden_sft *)
   tr_pow golden_sft 3 == mat_trace golden_sft * tr_pow golden_sft 2
                           - det_2x2 golden_sft * tr_pow golden_sft 1 /\
-  (* 3. CF ↔ SFT bridge works *)
+  (* 3. Golden period matrix and golden_sft have the same trace *)
   mat_trace golden_period == mat_trace golden_sft /\
   (* 4. Zeta distinguishes *)
   ~ (orbit_count golden_sft 1 == orbit_count full_sft 1) /\
-  (* 5. 3×3 extends naturally *)
+  (* 5. Two traces of the 3×3 table no_repeat_sft *)
   tr_pow no_repeat_sft 1 == 0 /\
   tr_pow no_repeat_sft 2 == 6.
 Proof.

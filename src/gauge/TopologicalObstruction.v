@@ -2,10 +2,10 @@
 (*        TOPOLOGICAL OBSTRUCTION — What our model captures vs what it can't *)
 (*                                                                           *)
 (*  Our model: 2×2 transfer matrix in Q arithmetic, local gauge action.      *)
-(*  Captures: U(1) gap, finite-lattice gap, RG contraction, strong coupling  *)
-(*  Misses: asymptotic freedom, topology (π₃(SU(2))=Z), dim transmutation  *)
+(*  Proved: gap 0 at β=8, > 0 for 0<β<8; Cauchy orbit; σ > 0; β_k <= β_{k+1} *)
+(*  No formulas here: topology (π₃(SU(2))=Z), dim transmutation: horizon     *)
 (*                                                                           *)
-(*  STATUS: ~12 Qed, 0 Admitted                                              *)
+(*  STATUS: 11 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -26,7 +26,7 @@ From ToS Require Import gauge.ConfinementCorrection.
 (*  PART I: What our model captures                                           *)
 (* ========================================================================= *)
 
-(** Model captures: U(1) photon is massless (gap=0 at β=8) *)
+(** The gap of the 2×2 matrix is 0 at β=8 (read as the U(1) case) *)
 Theorem model_captures_u1 : mass_gap_2x2 8 == 0.
 Proof.
   exact gap_vanishes_at_8.
@@ -59,8 +59,8 @@ Qed.
 (*  PART II: What our model misses                                            *)
 (* ========================================================================= *)
 
-(** Model misses: asymptotic freedom (coupling should decrease at short distance) *)
-(** In our model, beta_k INCREASES (coupling grows), opposite to asymptotic freedom *)
+(** Asymptotic freedom would make β ~ 1/g² decrease with the block size *)
+(** In our model, beta_k does not decrease in k: the opposite behaviour *)
 Theorem model_misses_asymptotic_freedom : forall beta (k : nat),
   0 < beta -> beta < 8 ->
   beta_k beta k <= beta_k beta (S k).
@@ -68,21 +68,21 @@ Proof.
   exact beta_k_increasing.
 Qed.
 
-(** Model misses: topology — π₃(SU(2)) = Z gives instantons *)
-(** Q arithmetic cannot represent topological sectors *)
+(** The statement is the gap 0 at β=8 once more *)
+(** Topology (π₃(SU(2)) = Z, instantons) is not defined here: horizon *)
 Theorem model_misses_topology : mass_gap_2x2 8 == 0.
 Proof. exact gap_vanishes_at_8. Qed.
 
-(** Model misses: dimensional transmutation *)
-(** Λ_QCD emerges from running coupling — requires R, not Q *)
+(** The statement is the gap 0 at β=8 once more *)
+(** Dimensional transmutation is not defined here: horizon *)
 Theorem model_misses_dim_transmutation : mass_gap_2x2 8 == 0.
 Proof. exact model_captures_u1. Qed.
 
-(** Our K=2 transfer matrix is topologically trivial *)
+(** The statement is 2 = 2; no matrix occurs in it *)
 Theorem topologically_trivial : (2 = 2)%nat.
 Proof. reflexivity. Qed.
 
-(** Instantons require K > 2 and non-local tunneling *)
+(** The statement is 2 < 3; instantons are not defined here *)
 Theorem instanton_invisible : (2 < 3)%nat.
 Proof. lia. Qed.
 
@@ -96,7 +96,7 @@ Theorem obstruction_summary :
   (mass_gap_2x2 8 == 0) /\
   (forall beta (k : nat), 0 < beta -> beta < 8 -> 0 < su2_gap_at_k beta k) /\
   (forall beta, 0 < beta -> 0 < string_tension beta) /\
-  (* Misses: coupling grows instead of shrinking *)
+  (* beta_k does not decrease in k *)
   (forall beta (k : nat), 0 < beta -> beta < 8 -> beta_k beta k <= beta_k beta (S k)).
 Proof.
   split; [exact model_captures_u1 |].
@@ -107,9 +107,9 @@ Qed.
 
 (** Main theorem *)
 Theorem topological_main :
-  (* Our model is complete for 2×2 local gauge theory *)
-  (* The wall is: local action + topological triviality *)
-  (* To cross: need instantons, asymptotic freedom, or both *)
+  (* Three of the facts above *)
+  (* Completeness of the model is not stated *)
+  (* Instantons and asymptotic freedom: horizon *)
   (mass_gap_2x2 8 == 0) /\
   (forall beta (k : nat), 0 < beta -> beta < 8 -> 0 < su2_gap_at_k beta k) /\
   (forall beta, 0 < beta -> 0 < string_tension beta) (* strong coupling captured *).
@@ -124,7 +124,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~12 Qed, 0 Admitted                                                       *)
+(*  11 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: model_captures_u1, model_captures_finite_lattice,                *)
 (*          model_captures_rg, model_captures_strong_coupling (4)            *)

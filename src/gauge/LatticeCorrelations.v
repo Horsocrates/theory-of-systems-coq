@@ -2,21 +2,21 @@
     Elements: two-point function, n-point function, partition function
     Roles:    proves correlation functions are polynomials in eigenvalues
     Rules:    finite sums of t_j^t terms, bounded, rational in β
-    Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    Status:   the triad is the intent; in the file: powers t_j^t, a bound (2J+1)^n, a finite sum Z
+    STATUS: 21 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        LATTICE CORRELATIONS — Polynomial Structure of Observables          *)
 (*                                                                            *)
-(*  On the lattice: correlation ⟨O₁(x₁)...O_n(x_n)⟩ is a FINITE sum       *)
-(*  of products of transfer matrix eigenvalues.                               *)
+(*  Intended: a correlation ⟨O₁(x₁)...O_n(x_n)⟩ is a finite sum of           *)
+(*  products of transfer matrix eigenvalues.                                 *)
 (*                                                                            *)
-(*  In character basis: each correlation is a sum of t_j^{|x_i−x_j|}        *)
-(*  = POLYNOMIAL in the eigenvalues t_j.                                     *)
+(*  In the file: the two-point quantity is set by definition as t_j^t;       *)
+(*  no n-point function is defined.                                          *)
 (*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                              *)
+(*  STATUS: 21 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -37,11 +37,11 @@ From ToS Require Import gauge.CombinedTransfer3D.
 (*  Part I: Two-Point Function  (~12 lemmas)                          *)
 (* ================================================================== *)
 
-(** ⟨χ_j(0)·χ_j(t)⟩ = t_j^t (unnormalized two-point function) *)
+(** t_j^t, set by definition; named after the unnormalized two-point function ⟨χ_j(0)·χ_j(t)⟩ *)
 Definition two_point_unnorm (j t : nat) (beta : Q) : Q :=
   Qpow (transfer_eigenvalue j beta 0) t.
 
-(** Connected two-point: ratio t_j^t / t_0^t = r_j^t *)
+(** Normalized two-point quantity: t_j^t / t_0^t = r_j^t; no mean is subtracted *)
 Definition connected_two_point (j t : nat) (beta : Q) : Q :=
   Qpow (transfer_eigenvalue j beta 0 / transfer_eigenvalue 0 beta 0) t.
 
@@ -138,10 +138,10 @@ Qed.
 (*  Part II: General n-Point Function  (~8 lemmas)                    *)
 (* ================================================================== *)
 
-(** n-point function is finite: each term bounded *)
-(** Key: n-point = sum of products of t_j^{t_i} *)
-(** Each t_j ∈ [0,1] → each product ∈ [0,1] *)
-(** Sum of (2J+1) terms each in [0,1] → bounded by 2J+1 *)
+(** Not proved here: an n-point function, as a sum of products of t_j^{t_i} *)
+(** with each t_j ∈ [0,1], is bounded by the number of its terms. *)
+(** The n-point function is not defined in this file. *)
+(** Defined below: the number (2J+1)^n *)
 
 Definition n_point_bound (n J : nat) : Q :=
   Qpow (inject_Z (Z.of_nat (2 * J + 1))) n.
@@ -165,23 +165,23 @@ Proof.
   unfold Qlt. simpl. lia.
 Qed.
 
-(** Correlation polynomial degree bound *)
+(** The partial sum bessel_partial 0 1 M is a fraction num # den *)
 Theorem correlation_polynomial_degree : forall (n_pts M_order : nat),
-  (* The n-point function at Taylor order M is *)
-  (* a polynomial of degree ≤ n·M in β *)
+  (* No polynomial degree is stated; n_pts is not used. *)
+  (* Every element of Q has such a form. *)
   exists (num : Z) (den : BinNums.positive), bessel_partial 0 1 M_order = num # den.
 Proof. intros. exact (bessel_rational 0 1 M_order). Qed.
 
-(** Correlations are rational functions of β *)
+(** The eigenvalue transfer_eigenvalue J 1 n is a fraction num # den *)
 Theorem correlation_rational : forall (n_pts J_trunc : nat),
-  (* n-point function is rational in β *)
-  (* (ratio of polynomials in β) *)
+  (* A value at β = 1; no function of β is stated. *)
+  (* Every element of Q has such a form. *)
   exists (num : Z) (den : BinNums.positive), transfer_eigenvalue J_trunc 1 n_pts = num # den.
 Proof. intros. exact (eigenvalue_rational J_trunc 1 n_pts). Qed.
 
-(** Correlations are continuous in β *)
+(** The partial sum bessel_partial (2J) 1 n is nonnegative *)
 Theorem correlation_continuous : forall (n_pts J_trunc : nat),
-  (* Rational functions are continuous *)
+  (* Continuity in β is not stated. *)
   0 <= bessel_partial (2 * J_trunc) 1 n_pts.
 Proof. intros. apply bessel_partial_nonneg. lra. Qed.
 
@@ -232,19 +232,19 @@ Proof.
     exact Hsum.
 Qed.
 
-(** Free energy: dominated by ground state as T → ∞ *)
+(** partition_fn_positive restated: the finite sum Z is positive *)
 Theorem ground_state_dominates : forall (J_trunc T_extent : nat) (beta : Q),
-  (* partition_fn / t₀^T → 1 as T → ∞ *)
-  (* (because t_j/t_0 < 1 for j ≥ 1, so (t_j/t_0)^T → 0) *)
+  (* The limit partition_fn / t₀^T → 1 as T → ∞ *)
+  (* is not stated here: a horizon. *)
   0 < transfer_eigenvalue 0 beta 0 ->
   (forall j, (j <= J_trunc)%nat -> 0 <= transfer_eigenvalue j beta 0) ->
   0 < partition_fn J_trunc T_extent beta.
 Proof. intros. apply partition_fn_positive; assumption. Qed.
 
-(** Partition function is polynomial in eigenvalues *)
+(** One value: at J = 0, T = 0, β = 1 the sum Z equals 1 *)
 Theorem partition_is_polynomial :
-  (* Z(β) = Σ (2j+1)·t_j(β)^T is a polynomial in β *)
-  (* (at each Taylor order for t_j) *)
+  (* The polynomial form of Z(β) = Σ (2j+1)·t_j(β)^T *)
+  (* is not stated here. *)
   partition_fn 0 0 1 == 1.
 Proof.
   simpl. unfold transfer_eigenvalue. simpl.
@@ -256,7 +256,7 @@ Qed.
 (*  Part IV: Exponential Clustering  (~5 lemmas)                      *)
 (* ================================================================== *)
 
-(** Connected correlation = r^t where r = gap_ratio *)
+(** The power (t₁/t₀)^t is positive when gap_ratio is; decay is proved in ClusterProof.v *)
 Theorem exponential_clustering : forall t beta,
   0 < gap_ratio beta -> gap_ratio beta < 1 ->
   0 < connected_two_point 1 t beta.
@@ -269,17 +269,17 @@ Proof.
   apply Qpow_pos. exact Hr0.
 Qed.
 
-(** Clustering rate = mass gap *)
+(** The value of gap_ratio at β = 1 *)
 Theorem clustering_rate :
-  (* The exponential decay rate of connected_two_point equals *)
-  (* the physical mass gap: −log(r) = m *)
+  (* A decay rate −log(r) is not defined here: *)
+  (* the logarithm is a role-limit. *)
   gap_ratio 1 == 47 # 336.
 Proof. exact gap_ratio_at_beta_1. Qed.
 
-(** Correlation length finite *)
+(** From r < 1 it follows that 1 - r > 0 *)
 Theorem correlation_length_finite : forall beta,
   gap_ratio beta < 1 ->
-  (* ξ = 1/m = 1/(−log(r)) is finite *)
+  (* The length ξ = 1/(−log(r)) is not defined: the logarithm is a role-limit *)
   0 < 1 - gap_ratio beta.
 Proof. intros beta Hr1. lra. Qed.
 

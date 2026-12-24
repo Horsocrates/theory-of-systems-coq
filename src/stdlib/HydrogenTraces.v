@@ -89,7 +89,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma newton_e2_M2_K3 : newton_e2 2 3 == 176#3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** e₂ is positive (sum of products of eigenvalue pairs) *)
+(** e₂ is positive (meant as the sum of products of eigenvalue pairs) *)
 Lemma newton_e2_positive : 0 < newton_e2 2 3.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -97,7 +97,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  TRACE RATIO                                                        *)
 (* ================================================================== *)
 
-(** tr(H²)/tr(H)² measures spectral spread *)
+(** tr(H²)/tr(H)²: for three equal eigenvalues it would be 1/3 *)
 Definition trace_ratio (M K : nat) : Q :=
   trace_H2 M K / (trace3 M K * trace3 M K).
 
@@ -105,6 +105,6 @@ Definition trace_ratio (M K : nat) : Q :=
 Lemma trace_ratio_M2_K3 : trace_ratio 2 3 == 361#625.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Ratio < 1 means eigenvalues are spread (not concentrated at one value) *)
+(** Ratio < 1 means e₂ > 0; a ratio above 1/3 means unequal eigenvalues *)
 Lemma trace_ratio_less_one : trace_ratio 2 3 < 1.
 Proof. vm_compute. reflexivity. Qed.

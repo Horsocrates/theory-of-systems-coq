@@ -1,7 +1,7 @@
-(** * TopologicalProcessRefinement.v — Process is Strictly Finer than Chern Number
-    Elements: Concentrated vs uniform Berry curvature distributions
-    Roles:    Same Chern number, different process distributions
-    Rules:    Process distinguishes what Chern number cannot → strictly finer
+(** * TopologicalProcessRefinement.v — Two value sets with one sum
+    Elements: two typed-in sets on 4 points: (4,0,0,0) and (1,1,1,1)
+    Roles:    Same sum (it stands for the Chern number), different values
+    Rules:    One pair shows that the sum does not determine the values
     Status:   Stdlib — Six Directions Phase 2, Section E7
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -14,12 +14,12 @@ Import ListNotations.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  PART I: TWO DISTRIBUTIONS WITH SAME CHERN                         *)
+(*  PART I: TWO SETS WITH THE SAME SUM                                *)
 (*  concentrated_F: all curvature at one point                        *)
 (*  uniform_F: curvature spread equally                               *)
 (* ================================================================== *)
 
-(* Berry curvature on 4-point BZ grid *)
+(* Four typed-in values; no Berry curvature is computed from a model *)
 Definition concentrated_F (i : nat) : Q :=
   match i with
   | O => 4
@@ -38,7 +38,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma uniform_total : sum4 uniform_F == 4.
 Proof. vm_compute. reflexivity. Qed.
 
-(* Same Chern number (same total) *)
+(* Same sum over the 4 points *)
 Lemma same_chern :
   sum4 concentrated_F == sum4 uniform_F.
 Proof.
@@ -66,8 +66,8 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PART III: VARIANCE AS DISTINGUISHER                                 *)
-(*  sum of squares differs → different process                        *)
+(*  PART III: THE SUM OF SQUARES (16 and 4)                           *)
+(*  not the variance: with mean 1 the variances are 3 and 0           *)
 (* ================================================================== *)
 
 Definition sum_sq4 (f : nat -> Q) : Q :=
@@ -88,15 +88,15 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PART IV: PROCESS STRICTLY FINER                                     *)
+(*  PART IV: ONE SUM, DIFFERENT VALUES                                *)
 (* ================================================================== *)
 
 Theorem process_strictly_finer :
-  (* Same Chern number *)
+  (* Same sum *)
   sum4 concentrated_F == sum4 uniform_F /\
   (* Different local distributions *)
   ~ (concentrated_F O == uniform_F O) /\
-  (* Different variances *)
+  (* Different sums of squares *)
   ~ (sum_sq4 concentrated_F == sum_sq4 uniform_F).
 Proof.
   split; [exact same_chern|].

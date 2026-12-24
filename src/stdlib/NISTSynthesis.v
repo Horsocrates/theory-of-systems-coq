@@ -1,4 +1,4 @@
-(** * NISTSynthesis.v -- Grand synthesis of NIST comparison results
+(** * NISTSynthesis.v -- Comparisons of two lists of typed-in numbers, gathered
     Elements: nist_grand_synthesis, prediction_quality
     Roles:    Combines NIST_Splitting and ScreeningFit results
     Rules:    Imports NIST_Splitting, ScreeningFit. All Qed, no Admitted.
@@ -34,12 +34,12 @@ Proof.
   split; [| split]; lra.
 Qed.
 
-(** He error < Be is trivially true since Be error = 0 doesn't help.
-    But He error < Li error is meaningful *)
+(** The He difference (5/10000) is less than the Li difference (11/10000);
+    for Be the difference is 0, the least of the three *)
 Lemma he_better_than_li : Qabs he_diff < Qabs li_diff.
 Proof. exact error_grows_with_z. Qed.
 
-(** Best prediction: Be (exact) *)
+(** The two Be numbers coincide; the value 2239/10000 in our_delta_Be is chosen *)
 Lemma best_prediction_be : nist_splitting_Be == our_delta_Be.
 Proof. exact be_exact_match. Qed.
 
@@ -47,14 +47,14 @@ Proof. exact be_exact_match. Qed.
 (*  SCREENING MODEL EVALUATION                                         *)
 (* ================================================================== *)
 
-(** Screening works for Z=2 and Z=4, fails for Z=3 *)
+(** He differs by less than 1/100, Be by 0, Li by more than 1/1000; the thresholds are not the same *)
 Theorem screening_pattern :
   Qabs he_diff < 1#100 /\
   nist_splitting_Be == our_delta_Be /\
   Qabs li_diff > 1#1000.
 Proof. exact screening_verdict. Qed.
 
-(** Predictions are in right ballpark: all between 0 and 1 *)
+(** The three numbers of the second list are less than 1 *)
 Lemma predictions_bounded :
   our_delta_He < 1 /\ our_delta_Li < 1 /\ our_delta_Be < 1.
 Proof.

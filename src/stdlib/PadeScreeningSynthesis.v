@@ -1,7 +1,7 @@
 (** * PadeScreeningSynthesis.v — Synthesis of Padé Screening Results
     Elements: Padé approximant, Z_eff, Hamiltonian, screening model
     Roles:    Combine PadeApprox and HydrogenPadeScreening into unified verification
-    Rules:    Gate checks on screening: positivity, monotonicity, structural consistency
+    Rules:    Gate checks at site 0: pade22 0 = 1, Z_eff = 2, signs of three entries of row 0
     Status:   Stdlib
     STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -15,7 +15,7 @@ Require Import ToS.stdlib.HydrogenPadeScreening.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  SYNTHESIS: Padé provides valid screening function                  *)
+(*  SYNTHESIS: values of the Pade screening model at site 0           *)
 (*  Gate 1: pade22 at origin gives identity (no screening at nucleus)  *)
 (* ================================================================== *)
 
@@ -32,8 +32,8 @@ Theorem Z_eff_bare_at_nucleus :
 Proof. exact Z_eff_he_site0. Qed.
 
 (* ================================================================== *)
-(*  Gate 3: Hamiltonian is structurally consistent                     *)
-(*  diagonal > 0, off-diagonal < 0, non-adjacent = 0                  *)
+(*  Gate 3: three entries of row 0 of the Hamiltonian                 *)
+(*  (0,0) > 0, (0,1) < 0, (0,2) = 0                                   *)
 (* ================================================================== *)
 
 Theorem hamiltonian_diagonal_positive :
@@ -55,8 +55,8 @@ Theorem hamiltonian_nonadjacent_zero :
 Proof. exact H_pade_zero_02. Qed.
 
 (* ================================================================== *)
-(*  GRAND SYNTHESIS: Padé screening model is well-formed               *)
-(*  All three structural gates pass                                    *)
+(*  GRAND SYNTHESIS: three checks at site 0                           *)
+(*  The entries (0,1) and (0,2) are not in the joint theorem          *)
 (* ================================================================== *)
 
 Theorem pade_screening_wellformed :

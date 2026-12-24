@@ -411,7 +411,7 @@ Qed.
 (*  PART IV: BORN PROBABILITIES                                             *)
 (* ========================================================================= *)
 
-(** Normalized Born probability: P(psi→phi) = |⟨psi|phi⟩|² / ⟨phi|phi⟩ *)
+(** Born probability |⟨psi|phi⟩|² / ⟨phi|phi⟩: normalized in phi only, psi is taken of norm 1 *)
 Definition normalized_prob {dim} (psi phi : QState dim) (k : nat) : Q :=
   born_prob_at psi phi k / state_ip_at phi phi k.
 
@@ -538,7 +538,7 @@ Proof.
   destruct (Nat.eq_dec 1 1); [| congruence]. apply pauli_z_eigenval_1.
 Qed.
 
-(** ⟨+|σ_z|+⟩ = 0 — maximally uncertain *)
+(** ⟨+|σ_z|+⟩ = 0: the outcomes +1 and −1 have equal weights *)
 Theorem expectation_z_plus : forall k,
   born_expectation_at pauli_z qubit_plus k == 0.
 Proof.
@@ -556,7 +556,7 @@ Proof.
   ring.
 Qed.
 
-(** ⟨−|σ_z|−⟩ = 0 — also maximally uncertain *)
+(** ⟨−|σ_z|−⟩ = 0: equal weights again *)
 Theorem expectation_z_minus : forall k,
   born_expectation_at pauli_z qubit_minus k == 0.
 Proof.
@@ -574,7 +574,7 @@ Proof.
   ring.
 Qed.
 
-(** Complementarity: Z-basis measurement is certain, X-expectation is 0 *)
+(** The expectation of σ_z is 1 in |0⟩ and 0 in |+⟩ *)
 Theorem complementarity_z_x : forall k,
   born_expectation_at pauli_z qubit_0 k == 1 /\
   born_expectation_at pauli_z qubit_plus k == 0.
@@ -584,7 +584,7 @@ Proof.
   - apply expectation_z_plus.
 Qed.
 
-(** Basis measurement completeness: |0⟩ and |1⟩ are the only eigenstates *)
+(** In |+⟩ the probabilities of |0⟩ and |1⟩ sum to 1 and the expectation of σ_z is 0 *)
 Theorem z_basis_measurement_complete : forall k,
   normalized_prob qubit_0 qubit_plus k +
   normalized_prob qubit_1 qubit_plus k == 1 /\
@@ -622,6 +622,6 @@ Qed.
     - qubit_prob_sum: probabilities sum to 1
 
     Part V: Expectation Values
-    - expectation_z_plus/minus = 0 (maximally uncertain)
+    - expectation_z_plus/minus = 0 (equal weights of +1 and −1)
     - complementarity_z_x, z_basis_measurement_complete
 *)

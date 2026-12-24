@@ -1,7 +1,7 @@
-(** * UncertaintySynthesis.v -- Grand Synthesis of Uncertainty Bounds as ToS System
+(** * UncertaintySynthesis.v -- Mean of the adjacency matrix for uniform states, K = 2..5
     Elements: Tridiag expectation values, bound_uniform formula
     Roles:    Unification of adjacency expectation with (K-1)/K formula
-    Rules:    K=2 gives standard 1/2, K >= 3 exceeds 1/2, growth with K
+    Rules:    (K-1)/K is 1/2 at K=2; the values 2/3 (K=3) and 4/5 (K=5) exceed 1/2
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -18,7 +18,7 @@ Open Scope Q_scope.
 (*  ADJACENCY EXPECTATION MATCHES (K-1)/K FOR UNIFORM STATES           *)
 (* ================================================================== *)
 
-(** K=2: uniform gives 2#2 == 1#2 = bound_uniform 2 *)
+(** K=2: uniform gives 2#2 == 1 = 2 * bound_uniform 2 *)
 Lemma match_K2 : tridiag_expectation 2 [1;1] == bound_uniform 2 * 2.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -44,11 +44,11 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma delocalized_K3 : tridiag_expectation 3 [1;1;1] == 4#3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** K=2: ground state = delocalized = standard bound *)
+(** K=2: the uniform state gives the mean 1 *)
 Lemma K2_standard : tridiag_expectation 2 [1;1] == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** K=3 uniform exceeds K=2 ground *)
+(** The mean for the uniform state at K=3 is greater than at K=2 *)
 Lemma K3_exceeds_K2 : tridiag_expectation 2 [1;1] < tridiag_expectation 3 [1;1;1].
 Proof.
   change (tridiag_expectation 2 [1;1]) with (2#2).
@@ -66,11 +66,11 @@ Theorem uncertainty_grand_synthesis :
   tridiag_expectation 3 [1;1;1] == bound_uniform 3 * 2 /\
   tridiag_expectation 4 [1;1;1;1] == bound_uniform 4 * 2 /\
   tridiag_expectation 5 [1;1;1;1;1] == bound_uniform 5 * 2 /\
-  (* Standard bound at K=2 *)
+  (* The mean at K=2 is 1 *)
   tridiag_expectation 2 [1;1] == 1 /\
   (* Localized = zero *)
   tridiag_expectation 3 [0;1;0] == 0 /\
-  (* (K-1)/K exceeds 1/2 for K >= 3 *)
+  (* 2/3 (K = 3) and 4/5 (K = 5) exceed 1/2 *)
   (1#2) < (2#3) /\
   (1#2) < (4#5) /\
   (* bound_uniform formula values *)

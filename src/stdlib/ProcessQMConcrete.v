@@ -2,7 +2,7 @@
 (* Concrete QM Computations in Process Hilbert Space *)
 (* E: Operator compositions, involutions, Hadamard squared *)
 (* R: Structural role — verifiable quantum gate identities *)
-(* R: sigma_x^2=I, H^2=2I, ZX vs XZ ordering matters *)
+(* R: X, Z twice and H twice on the basis states; ZX vs XZ on |0> *)
 
 From Stdlib Require Import QArith Qabs List.
 Import ListNotations.
@@ -11,7 +11,7 @@ Open Scope Q_scope.
 From ToS Require Import stdlib.ProcessHilbert.
 From ToS Require Import stdlib.ProcessOperatorH.
 
-(** ---- Hadamard squared = 2*Identity (unnormalized) ---- *)
+(** ---- Hadamard twice = doubling on |0> and |1> (unnormalized) ---- *)
 
 Lemma hadamard_squared_ket0 :
   apply_op hadamard_op 2 (apply_op hadamard_op 2 ket_0) = [2; 0].
@@ -61,7 +61,7 @@ Proof.
   vm_compute. intro H. discriminate.
 Qed.
 
-(** ---- Hadamard maps between X and Z eigenstates ---- *)
+(** ---- Overlaps of H|+> with |0> and of H|-> with |1> ---- *)
 
 Lemma hadamard_plus_to_ket0 :
   inner ket_0 (apply_op hadamard_op 2 ket_plus) == 2.

@@ -1,6 +1,6 @@
 (** * SpectralSeriesRatios.v — the GOLD STANDARD of a derived (not fitted) prediction: hydrogen
-      spectral-series ratios, forced rationals with ZERO empirical leaves, audited as
-      fully-first-principles via DerivationAudit.v.
+      spectral-series ratios, forced rationals with ZERO empirical leaves once the level law
+      1/n² is taken as given; the list of leaves is audited via DerivationAudit.v.
 
       THE POINT.  The Rydberg level law gives the transition wavenumber n_i→n_f as
       ν = R·(1/n_f² − 1/n_i²).  The RATIO of two transitions is a pure rational in the integers n —
@@ -8,7 +8,7 @@
       integers n ("the n-th level"), which are Structural (forced by counting).  Hence the ratio is
       FORCED and EXACT: it comes OUT of the level law, it is not chosen to hit data.  This is what
       "derived, not fitted" looks like — contrast a bare "constant ≈ p/q" whose integers carry no
-      forcing lemma.  Audited (DerivationAudit): n_gaps = 0 AND n_indep = 0 — fully first-principles.
+      forcing lemma.  Audited (DerivationAudit), for a hand-written list: n_gaps = 0 AND n_indep = 0.
 
       HEADLINE: Lyman-α / Balmer-α = 27/5, the repo's value, here FORCED from the n² law (not
       asserted).  Plus Balmer-α/Paschen-α = 20/7, and the series-limit ratios = n² (Lyman:Balmer
@@ -98,7 +98,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma balmer_series_limit : series_limit 2 == 1 # 4.
 Proof. vm_compute. reflexivity. Qed.
 
-(** ★ The series-limit ratios ARE n²: Lyman:Balmer = 4 = 2², Lyman:Paschen = 9 = 3².  The level
+(** ★ Two series-limit ratios are squares: Lyman:Balmer = 4 = 2², Lyman:Paschen = 9 = 3².  The level
     law's 1/n² is laid bare — these are the cleanest forced integers in the hydrogen spectrum. *)
 Lemma limit_ratio_lyman_balmer : series_limit 1 / series_limit 2 == (2 # 1) * (2 # 1).
 Proof. vm_compute. reflexivity. Qed.
@@ -107,12 +107,12 @@ Lemma limit_ratio_lyman_paschen : series_limit 1 / series_limit 3 == (3 # 1) * (
 Proof. vm_compute. reflexivity. Qed.
 
 (* ===================================================================== *)
-(*  The audit: this prediction is FULLY FIRST-PRINCIPLES (zero gap, zero input) *)
+(*  The audit: a hand-written list of leaves without gaps and inputs     *)
 (* ===================================================================== *)
 
-(** The Lyman/Balmer = 27/5 prediction audited (DerivationAudit): its only leaves are the two
-    counting integers (Structural), no measured input, matching one data point — so it is
-    fully-first-principles (n_gaps = 0 AND n_indep = 0), the top tier.  The gap is provably zero. *)
+(** The Lyman/Balmer = 27/5 prediction audited (DerivationAudit): its leaves, as listed by hand,
+    are the two counting integers (Structural), no measured input, matching one data point; for
+    this list n_gaps = 0 AND n_indep = 0.  The level law 1/n² is a premise outside the list. *)
 Definition lyman_balmer_audit : Audit := mkAudit (Structural :: Structural :: nil) 1%nat.
 
 Lemma lyman_balmer_fully : fully_first_principles lyman_balmer_audit.
@@ -131,9 +131,9 @@ Proof. apply fully_implies_derived. exact lyman_balmer_fully. Qed.
       (forced ratios) Lyman/Balmer = 27/5 and Balmer/Paschen = 20/7, exact and R-free
         (`lyman_balmer_ratio`, `balmer_paschen_ratio`) — out of the n² law, not chosen;
       (n² law) the series-limit ratios are 2² and 3² (`limit_ratio_*`);
-      (audit) the 27/5 prediction is fully-first-principles — n_gaps = 0 and n_indep = 0
-        (`lyman_balmer_fully`) — the gap is provably zero.
-    Every leaf is a counting integer; no measured constant enters; the value is forced and exact. *)
+      (audit) for the 27/5 prediction the hand-written list of leaves has n_gaps = 0 and
+        n_indep = 0 (`lyman_balmer_fully`).
+    The leaves are counting integers; no measured constant enters; given the law, the value is forced. *)
 Theorem series_ratios_synthesis :
   (tfactor 1 2 / tfactor 2 3 == 27 # 5)
   /\ (tfactor 2 3 / tfactor 3 4 == 20 # 7)

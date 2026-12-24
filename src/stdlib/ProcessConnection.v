@@ -1,4 +1,4 @@
-(* ProcessConnection.v — Connection and parallel transport *)
+(* ProcessConnection.v — values of three formulas: deficit angle, sum of deficits, R*d^2 *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import List.

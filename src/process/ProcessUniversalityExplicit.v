@@ -53,4 +53,4 @@ Proof.
   - exact strong_coupling_at_1.
 Qed.
 
-Definition univ_expl_count := 6%nat.
+(* 24.12.2026: the counter univ_expl_count := 6 was removed: it did not equal the number of statements proved in this file (5). *)

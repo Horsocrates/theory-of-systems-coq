@@ -1,15 +1,15 @@
 (* ========================================================================= *)
-(*        WALL BREACH SYNTHESIS — Complete Assessment                        *)
+(*        WALL BREACH SYNTHESIS — Three Facts Near β = 8                     *)
 (*                                                                           *)
-(*  Three attacks on the wall. Results:                                     *)
-(*    Attack 1: σ > 0 implies gap > 0 (spectral bound formalized)          *)
-(*    Attack 2: K=3 has gap ≥ 5/18 > 0 at β=8 (wall is K=2 artifact)     *)
-(*    Attack 3: String tension provides sufficient correction ≥ 3/32       *)
+(*  The wall: the K=2 difference is 0 at β = 8. Three facts beside it:       *)
+(*    Fact 1: at β = 8 the tension 3/32 is > 0 while the 2×2 gap is 0        *)
+(*    Fact 2: for K=3 at β=8, 16/9 is an eigenvalue, P(3/2) > 0, 5/18 > 0    *)
+(*    Fact 3: the tension along the orbit is ≥ 3/32; added to the gap        *)
+(*            by definition (corrected_gap)                                  *)
+(*  Intended reading: the zero at β = 8 comes from the truncation K=2.       *)
+(*  A bound uniform in K, and the mass gap itself: horizon.                  *)
 (*                                                                           *)
-(*  CONCLUSION: Mass gap EXISTS for K ≥ 3 (conditional on K=3 gap > 0).   *)
-(*  The Millennium Problem reduces to: uniform K-bound on gap(K, 8).       *)
-(*                                                                           *)
-(*  STATUS: ~15 Qed, 0 Admitted                                             *)
+(*  STATUS: 13 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 
@@ -52,7 +52,7 @@ Qed.
 (*  PART II: Attack results                                                   *)
 (* ========================================================================= *)
 
-(** Attack 1: σ > 0 but spectral gap = 0 at β=8 → 2×2 insufficient *)
+(** Fact 1: at β=8 the tension is positive and the 2×2 spectral gap is 0 *)
 Theorem attack1_result :
   0 < string_tension 8 /\ spectral_gap_lower 8 == 0.
 Proof.
@@ -61,11 +61,11 @@ Proof.
   - exact spectral_gap_at_8.
 Qed.
 
-(** Attack 2: K=3 gap ≥ 5/18 > 0 at β=8 *)
+(** Fact 2: K=3 at β=8 (5/18 = 16/9 - 3/2) *)
 Theorem attack2_result :
   (* K=3 eigenvector (1,0,-1) has eigenvalue 16/9 *)
   (forall i, (i < 3)%nat -> t3_apply 8 v101 i == (16#9) * v101 i) /\
-  (* Restricted roots < 3/2 *)
+  (* The restricted polynomial is positive at 3/2 (its roots: 1.488, -0.266) *)
   0 < char_poly_restricted (3#2) /\
   (* Gap ≥ 5/18 > 0 *)
   0 < 5#18.
@@ -75,7 +75,7 @@ Proof.
   lra.
 Qed.
 
-(** Attack 3: tension correction sufficient ≥ 3/32 *)
+(** Fact 3: along the orbit the string tension stays at least 3/32 *)
 Theorem attack3_result :
   forall beta, 0 < beta -> beta < 8 ->
   sufficient_correction (tension_correction beta) (3#32).
@@ -83,13 +83,13 @@ Proof.
   exact tension_correction_sufficient.
 Qed.
 
-(** All three attacks agree: wall is K=2 artifact *)
+(** The three facts together *)
 Theorem all_attacks_agree :
-  (* Attack 1: σ > 0 but 2×2 gap = 0 → K=2 insufficient *)
+  (* Fact 1: σ > 0 and the 2×2 gap = 0 at β=8 *)
   (0 < string_tension 8 /\ spectral_gap_lower 8 == 0) /\
-  (* Attack 2: K=3 has gap > 0 at β=8 *)
+  (* Fact 2: the number 5/18 (K=3, β=8) is positive *)
   0 < 5#18 /\
-  (* Attack 3: tension provides gap ≥ 3/32 *)
+  (* Fact 3: the tension is at least 3/32 along the orbit *)
   (forall beta, 0 < beta -> beta < 8 ->
     sufficient_correction (tension_correction beta) (3#32)).
 Proof.
@@ -102,7 +102,7 @@ Qed.
 (*  PART III: Synthesis                                                       *)
 (* ========================================================================= *)
 
-(** ★ THE WALL BREACH — COMPLETE ★ *)
+(** Summary: the zero at K=2 and the three facts *)
 Theorem wall_breach_complete :
   (* === THE WALL === *)
   (* W1: K=2 gap = 0 at β=8 *)
@@ -110,7 +110,7 @@ Theorem wall_breach_complete :
   (* W2: Gap vanishes along orbit *)
   (forall beta eps, 0 < beta -> beta < 8 -> 0 < eps ->
     exists k : nat, su2_gap_at_k beta k < eps) /\
-  (* === THE BREACH === *)
+  (* === THE THREE FACTS === *)
   (* B1: String tension > 0 at critical coupling *)
   0 < string_tension 8 /\
   (* B2: K=3 gap > 0 at β=8 *)
@@ -118,8 +118,8 @@ Theorem wall_breach_complete :
   (* B3: Tension correction provides gap ≥ 3/32 *)
   (forall beta k, 0 < beta -> beta < 8 ->
     0 < corrected_gap beta (tension_correction beta) k) /\
-  (* === THE ASSESSMENT === *)
-  (* The wall was a K=2 artifact: K=3 gap > 0 *)
+  (* === THE K=3 NUMBER === *)
+  (* 16/9 - 3/2 = 5/18 > 0 *)
   0 < (16#9) - (3#2).
 Proof.
   split; [exact gap_vanishes_at_8 |].
@@ -130,18 +130,18 @@ Proof.
   lra.
 Qed.
 
-(** K=3 conditional mass gap *)
+(** The K=2 and K=3 numbers at β=8 *)
 Theorem mass_gap_with_k3 :
-  (* At K=3, β=8: gap ≥ 16/9 - 3/2 = 5/18 > 0.
-     Since β_k → 8 and gap is continuous, gap along orbit → gap(8) ≥ 5/18. *)
+  (* K=2: 0;  K=3: 16/9 - 3/2 = 5/18 > 0.
+     The K=3 gap along the orbit β_k: horizon. *)
   mass_gap_2x2 8 == 0 /\ 0 < (16#9) - (3#2).
 Proof.
   split; [exact gap_vanishes_at_8 | lra].
 Qed.
 
-(** Tension conditional mass gap *)
+(** The gap with the tension added by definition *)
 Theorem mass_gap_with_tension :
-  (* With σ(β_k) as correction: gap ≥ 3/32 > 0 for all k *)
+  (* su2_gap_at_k + σ(β_k) > 3/32 for all k *)
   forall beta k, 0 < beta -> beta < 8 ->
   (3#32) < corrected_gap beta (tension_correction beta) k.
 Proof.
@@ -151,34 +151,34 @@ Proof.
   lra.
 Qed.
 
-(** Millennium reduction *)
+(** The same two numbers once more *)
 Theorem millennium_reduction :
-  (* K=2 gap = 0 but K=3 gap > 0: wall is K=2 artifact *)
+  (* K=2: 0 at β=8;  K=3: the bound 5/18 is positive *)
   mass_gap_2x2 8 == 0 /\ 0 < 5#18.
 Proof.
   split; [exact gap_vanishes_at_8 | lra].
 Qed.
 
-(** Process view *)
+(** Process view (P4 reading) *)
 Theorem process_view :
-  (* Under P4: gap process is positive at every stage *)
+  (* The gap with the added tension is positive at every stage *)
   forall beta k, 0 < beta -> beta < 8 ->
   0 < corrected_gap beta (tension_correction beta) k.
 Proof.
   exact tension_provides_gap.
 Qed.
 
-(** What ToS achieved on Yang-Mills *)
+(** What the files of this branch contain *)
 Theorem our_achievements :
-  (* From A = exists to mass gap if K ≥ 3:
-     1. Lattice gauge theory formalized in Q arithmetic
-     2. Mass gap > 0 for β ∈ (0,8) (K=2)
-     3. RG process well-defined and Cauchy
-     4. Gap vanishes in K=2 continuum limit (the wall)
-     5. No RG-compatible correction saves K=2 gap
-     6. String tension σ > 0 at β=8 implies K≥3 needed
-     7. K=3 gap ≥ 5/18 > 0 at β=8 (wall breached)
-     8. Tension correction provides gap ≥ 3/32 *)
+  (* Facts about the lattice models (rational arithmetic):
+     1. The action, the matrix 2×2 and its eigenvalues
+     2. The K=2 difference is > 0 for β ∈ (0,8)
+     3. The orbit of β is Cauchy
+     4. The K=2 gap goes to 0 along the orbit (the wall)
+     5. No RG-compatible correction keeps it above a constant
+     6. σ(8) = 3/32 > 0
+     7. For K=3 at β=8: 16/9 is an eigenvalue, 16/9 - 3/2 = 5/18
+     8. The tension along the orbit is ≥ 3/32 *)
   (forall beta, 0 < beta -> beta < 8 ->
     0 < su2_gap_at_k beta 0%nat) /\
   mass_gap_2x2 8 == 0 /\
@@ -191,9 +191,9 @@ Proof.
     split; [apply string_tension_positive; lra | lra].
 Qed.
 
-(** What remains *)
+(** Three facts at β = 8 once more *)
 Theorem what_remains :
-  (* What is established: K=2 gap=0, K=3 gap>0, tension provides correction *)
+  (* K=2: 0;  the number 5/18 > 0;  σ(8) > 0 *)
   mass_gap_2x2 8 == 0 /\ 0 < 5#18 /\ 0 < string_tension 8.
 Proof.
   split; [exact gap_vanishes_at_8 |].
@@ -201,12 +201,12 @@ Proof.
   apply string_tension_positive. lra.
 Qed.
 
-(** ★ BREACH MAIN ★ *)
+(** Main summary *)
 Theorem breach_main :
-  (* The wall (gap→0) was a K=2 artifact.
-     K=3 has gap ≥ 5/18 > 0 at β=8.
-     Tension correction provides gap ≥ 3/32 > 0.
-     Mass gap question reduced to uniform K-bound. *)
+  (* The K=2 difference at β=8 is 0.
+     The K=3 number 5/18 and σ(8) are positive.
+     The gap with the tension added by definition is positive.
+     A bound uniform in K: horizon. *)
   mass_gap_2x2 8 == 0 /\
   0 < 5#18 /\
   0 < string_tension 8 /\
@@ -224,7 +224,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~15 Qed, 0 Admitted                                                       *)
+(*  13 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: wall_recap (1)                                                   *)
 (*  Part II: attack1_result, attack2_result, attack3_result,                 *)

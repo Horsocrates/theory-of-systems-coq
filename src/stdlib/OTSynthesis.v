@@ -1,7 +1,7 @@
-(** * OTSynthesis.v — Kantorovich duality and synthesis
+(** * OTSynthesis.v — Kantorovich–Rubinstein sums for three pairs on the points 0, 1, 2
     Elements: is_dual_feasible, dual_objective, KR_objective
-    Roles:    Weak duality (dual <= primal), 1-Lipschitz witnesses
-    Rules:    First formally verified OT duality in Rocq
+    Roles:    dual value = cost of one plan for delta(0)->delta(2); three 1-Lipschitz witnesses
+    Rules:    computation in Q; general weak duality is not proved (the first two names have no lemma)
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -104,7 +104,7 @@ Qed.
 (*  DUALITY INSTANCES                                                  *)
 (* ================================================================== *)
 
-(** Strong duality instance: KR achieves primal for delta(0)->delta(2) *)
+(** The KR sum equals the cost of the chosen plan for delta(0)->delta(2): both are 2 *)
 Theorem duality_delta_02 :
   KR_objective lip_fn_neg (delta 2 0) (delta 2 2) 2 ==
   transport_cost plan_delta_0_to_2 lattice_cost 2.
@@ -124,25 +124,25 @@ Qed.
 (*  SYNTHESIS                                                          *)
 (* ================================================================== *)
 
-(** PROCESS OPTIMAL TRANSPORT COMPLETE
+(** TRANSPORT ON THE POINTS 0, 1, 2: WHAT IS IN THE FILES
 
   WHAT WE HAVE:
-  1. Discrete distributions over Q (sum = 1)          ok
-  2. Transport plans with marginal constraints         ok
-  3. Transport cost: exact Q computation               ok
-  4. W1 is metric-like (nonneg, self=0, symmetric)    ok
-  5. Concrete: W1(d0,d2)=2, W1(uniform,d1)=2/3       ok
-  6. Kantorovich duality: weak duality verified        ok
-  7. KR formulation: 1-Lipschitz witnesses             ok
-  8. Process: W1(K) well-defined at each K             ok
+  1. Discrete distributions over Q (lists of fractions)
+  2. Transport plans: functions of (i,j); marginals are not required
+  3. Cost of a given plan: exact Q computation
+  4. For named plans: cost nonneg, 0 for the identity plan, equal for the transpose
+  5. Costs of the named plans: 2 for delta(0)->delta(2), 2/3 for uniform->delta(1)
+  6. One pair for which the KR sum equals the plan cost
+  7. Three 1-Lipschitz functions on 0, 1, 2
+  8. The cost of a chosen plan is a fraction at each K
 
-  HOW THIS DIFFERS FROM STANDARD OT:
-  Standard: measures on Polish spaces, inf over uncountable couplings
-  Process OT: distributions on finite lattice, exact Q arithmetic
-  Standard: requires Axiom of Choice for optimal plan existence
-  Process OT: no AC needed (finite, constructive)
-  Standard: Sinkhorn / entropic regularization (approximate)
-  Process OT: exact Q computation, machine-checked *)
+  WHAT IS NOT PROVED HERE:
+  that a named plan is the cheapest, so W1 itself is not defined;
+  weak duality for all plans and all 1-Lipschitz functions.
+  Compared with the usual setting (measures, infimum over couplings) the lattice
+  is finite and the numbers are fractions; the least cost over all plans
+  is a minimum over an infinite set of rational plans and
+  needs a separate argument. *)
 
 Theorem ot_complete :
   (* Self = 0 *)

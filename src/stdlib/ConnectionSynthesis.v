@@ -1,7 +1,7 @@
 (** * ConnectionSynthesis.v — Grand synthesis: i = connection between distinction sides
     Elements: All results from DistinctionConnection, GaussianSpiral, CommutatorComplex, ConnectionCircle
     Roles:    Unifies: binary→plane, i²=-I, spiral growth, commutator structure, Z₄ cycle
-    Rules:    i is the unique connection forced by binary distinction
+    Rules:    i as a quarter turn: values and period checked; uniqueness is not proved
     Status:   Stdlib
     STATUS: 6 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -50,11 +50,11 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  UNIQUENESS: BINARY DISTINCTION FORCES i                            *)
+(*  THE QUARTER TURN C_i: VALUES AND PERIOD                           *)
 (* ================================================================== *)
 
-(* The only rotation in one plane with period dividing 4 and
-   sending (1,0) to (0,1) is i *)
+(* The rotation C_i sends (1,0) to (0,1) and has period 4.
+   That it is the only one is not proved here *)
 Theorem binary_forces_i :
   (* i sends A to ¬A *)
   C_i 1%nat 0%nat * 1 + C_i 1%nat 1%nat * 0 == 1 /\
@@ -65,7 +65,7 @@ Theorem binary_forces_i :
     mat2_mul C_i (fun r' c' =>
       mat2_mul C_i (fun r'' c'' => mat2_mul C_i C_i r'' c'') r' c') r c
     == C_one r c) /\
-  (* 4 elements are distinct *)
+  (* 1 and i are distinct *)
   ~(C_one 0%nat 1%nat == C_i 0%nat 1%nat).
 Proof.
   split; [exact i_sends_A_to_notA |].
@@ -78,7 +78,7 @@ Qed.
 (*  PHYSICAL INTERPRETATION                                            *)
 (* ================================================================== *)
 
-(* i connects being (X) and becoming (P): commutator is nonzero *)
+(* Three entries of comm_4: a nonzero corner and two zeros on the diagonal *)
 Theorem i_connects_being_becoming :
   comm_4 0%nat 3%nat == 1 /\
   comm_4 0%nat 0%nat == 0 /\
@@ -89,7 +89,7 @@ Proof.
   exact comm_4_11.
 Qed.
 
-(* Spiral growth: i generates unbounded exploration *)
+(* Spiral: squared radius 1, 2, 5 at steps 1, 2, 4 *)
 Theorem i_generates_growth :
   (spiral_r_sq 1 < spiral_r_sq 2)%Z /\
   (spiral_r_sq 2 < spiral_r_sq 4)%Z /\
@@ -105,7 +105,7 @@ Qed.
 (* ================================================================== *)
 
 Theorem connection_is_circle :
-  (* Z₄ has 4 distinct elements *)
+  (* 1, i and -1 are pairwise distinct *)
   ~(C_one 0%nat 1%nat == C_i 0%nat 1%nat) /\
   ~(C_one 0%nat 0%nat == complex_mat (-(1)) 0 0%nat 0%nat) /\
   ~(C_i 0%nat 0%nat == complex_mat (-(1)) 0 0%nat 0%nat) /\
@@ -119,7 +119,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  FINAL: EVERYTHING FROM ONE AXIOM                                   *)
+(*  FINAL: FOUR FACTS SIDE BY SIDE                                    *)
 (* ================================================================== *)
 
 Theorem from_distinction_to_circle :
@@ -132,7 +132,7 @@ Theorem from_distinction_to_circle :
     == C_one r c) /\
   (* Connection links X and P *)
   comm_4 0%nat 3%nat == 1 /\
-  (* Spiral grows without bound *)
+  (* Spiral: 2 < 5 at steps 2 and 4 *)
   (spiral_r_sq 2 < spiral_r_sq 4)%Z.
 Proof.
   split; [exact one_plane_from_binary |].

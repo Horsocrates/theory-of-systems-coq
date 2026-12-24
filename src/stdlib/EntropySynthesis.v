@@ -1,7 +1,7 @@
 (** * EntropySynthesis.v -- Entropy + Lyapunov + Li-Yorke unified
     Elements: chaos_trinity
-    Roles:    Three equivalent characterizations of chaos for tent map
-    Rules:    h_top = λ = ln(2) > 0, period 3 (Li-Yorke)
+    Roles:    two constants for the tent map and one orbit of period 3
+    Rules:    h_top_tent = tent_lyapunov = 2/3 (in place of ln 2) by definition
     Status:   Stdlib
     STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -16,14 +16,14 @@ From ToS Require Import stdlib.LiYorkeSensitivity.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  THE CHAOS TRINITY                                                  *)
+(*  TENT MAP: CONSTANTS AND A PERIOD-3 ORBIT                          *)
 (* ================================================================== *)
 
-(** h_top > 0 ↔ λ > 0 ↔ sensitive ↔ Li-Yorke chaotic
-    THREE equivalent characterizations of chaos:
-    1. h_top > 0: topological complexity grows exponentially
-    2. λ > 0: nearby orbits diverge exponentially
-    3. Li-Yorke: ∃ uncountably many scrambled pairs *)
+(** What is proved here for the tent map:
+    1. h_top_tent = 2/3 > 0: a constant in place of the entropy ln 2
+    2. tent_lyapunov = 2/3 > 0: the same constant by definition
+    3. an orbit of period 3
+    No equivalence of these properties and no Li-Yorke pairs are proved. *)
 
 Lemma entropy_equals_lyapunov : h_top_tent == tent_lyapunov.
 Proof. unfold h_top_tent, tent_lyapunov. reflexivity. Qed.

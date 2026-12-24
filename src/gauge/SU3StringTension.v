@@ -1,7 +1,7 @@
 (** * SU3StringTension.v -- String tension for SU(3)
     Elements: sigma_su3_strong, sigma comparison
     Roles:    String tension from Creutz ratio at strong coupling
-    Rules:    σ = 1 - β/18, decreases with β (asymptotic freedom)
+    Rules:    σ = 1 - β/18 (a definition), decreases with β
     Status:   Gauge
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -16,8 +16,8 @@ Open Scope Q_scope.
 (*  STRING TENSION                                                     *)
 (* ================================================================== *)
 
-(** σ_SU3 from Creutz ratio at strong coupling:
-    σ = -ln(β/18) ≈ 1 - β/18 (linear approx) *)
+(** σ_SU3 from Creutz ratio at strong coupling: σ = -ln(β/18), a role-limit;
+    its linear part at β = 18 is 1 - β/18 (at β = 6: 2/3 against ≈ 1.10) *)
 
 Definition sigma_su3_strong (beta : Q) : Q :=
   1 - beta * (1#18).
@@ -38,7 +38,7 @@ Proof. unfold sigma_su3_strong. ring. Qed.
 Lemma sigma_positive_6 : 0 < sigma_su3_strong 6.
 Proof. rewrite sigma_su3_at_6. lra. Qed.
 
-(** σ decreases with β (asymptotic freedom) *)
+(** Two values of a decreasing linear function *)
 Lemma sigma_decreases_6_12 :
   sigma_su3_strong 12 < sigma_su3_strong 6.
 Proof. rewrite sigma_su3_at_6, sigma_su3_at_12. lra. Qed.
@@ -60,10 +60,10 @@ Proof. rewrite sigma_su3_at_6, sigma_su3_at_12. ring. Qed.
 (*  SYNTHESIS                                                          *)
 (* ================================================================== *)
 
-(** COMPARISON WITH QCD LATTICE DATA:
-    MC at β=6.0: σa² ≈ 0.044
-    Our strong coupling: σ ≈ 2/3 (too large — expected at strong coupling)
-    Need β → ∞ (weak coupling) for physical comparison *)
+(** COMPARISON WITH QCD LATTICE DATA (outside the formulas):
+    MC at β=6.0: σa² ≈ 0.044 (numerical value, not a theorem; source not named)
+    Our strong coupling: σ = 2/3 (too large — expected at strong coupling)
+    The physical comparison needs β → ∞ (weak coupling): horizon *)
 
 Theorem string_tension_synthesis :
   sigma_su3_strong 6 == 2#3 /\

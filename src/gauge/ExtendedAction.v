@@ -1,10 +1,10 @@
 (* ========================================================================= *)
-(*        EXTENDED ACTION — T₁ on monomials up to degree 4                  *)
+(*  EXTENDED ACTION — A 3×5 Table of Coefficients                            *)
 (*                                                                          *)
-(*  For 2+1D continuum limit, need T₁(xⁿ) for n=0..4 (not just n=0..2).  *)
-(*  E matrix (3×5): E[i][n] = coefficient of xⁱ in T₁(xⁿ)               *)
+(*  Meant: T₁(xⁿ) for n=0..4 (not just n=0..2), for a 2+1D limit.            *)
+(*  E[i][n] = coefficient of xⁱ in T₁(xⁿ); the table is typed in.            *)
 (*                                                                          *)
-(*  Formula:                                                                *)
+(*  Formulas behind the table (no lemma states them for general n):          *)
 (*    E[0][n] = 1/(n+1) - 4/(n+3)  (constant term)                        *)
 (*    E[1][n] = 8/(n+2)            (linear term)                          *)
 (*    E[2][n] = -4/(n+1)           (quadratic term)                       *)
@@ -12,7 +12,7 @@
 (*  Consistency: columns 0-2 match ContinuumOperator.v cont_entry          *)
 (*  Column integrals: ∫₀¹ T₁(xⁿ) dx = E[0][n]·m₀ + E[1][n]·m₁ + E[2][n]·m₂ *)
 (*                                                                          *)
-(*  STATUS: ~31 Qed, 0 Admitted                                            *)
+(*  STATUS: 25 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -26,8 +26,8 @@ From ToS Require Import gauge.ContinuumOperator.
 (*  PART I: Extended Action Matrix E (3×5)                                  *)
 (* ========================================================================= *)
 
-(** E[i][n] = coefficient of xⁱ in T₁(xⁿ)
-    where T₁f(x) = ∫₀¹ k(x,y) f(y) dy with k(x,y) = 1-4(x-y)² *)
+(** Table of coefficients of xⁱ in T₁(xⁿ), 0 outside of it; meant:
+    T₁f(x) = ∫₀¹ k(x,y) f(y) dy, k(x,y) = 1-4(x-y)² (no integral is defined here) *)
 Definition e_entry (i n : nat) : Q :=
   match i, n with
   (* Row 0: constant term = 1/(n+1) - 4/(n+3) *)
@@ -200,11 +200,11 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~31 Qed, 0 Admitted                                                       *)
+(*  25 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part II: e_entry_00..24 (15)                                             *)
 (*  Part III: e_matches_cont_col0/1/2 (3)                                    *)
 (*  Part IV: col_integral_0..4, col_integral_positive (6)                    *)
 (*  Part V: extended_action_main                            *)
-(*  Plus: Definitions e_entry, col_integral (2 defs, 5 non-Qed)             *)
+(*  Definitions: e_entry, col_integral                                       *)
 (* ========================================================================= *)

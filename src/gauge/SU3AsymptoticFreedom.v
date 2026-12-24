@@ -1,4 +1,4 @@
-(** * SU3AsymptoticFreedom.v -- AF for SU(3) with n_f flavors
+(** * SU3AsymptoticFreedom.v -- Sign of the one-loop coefficient for SU(3)
     Elements: su3_beta0, su3_effective_beta
     Roles:    β₀ = (11·N_c - 2·N_f)/(12π), positive for N_f ≤ 16
     Rules:    AF holds for 6 flavors, fails at 17
@@ -36,7 +36,7 @@ Proof. unfold su3_beta0, su3_beta0_numerator, Qlt. rewrite <- Z.ltb_lt. vm_compu
 Theorem su3_af_6f : 0 < su3_beta0 6.
 Proof. exact beta0_6f_positive. Qed.
 
-(** AF boundary: N_f = 16 is last AF, N_f = 17 fails *)
+(** The sign changes between N_f = 16 (33 - 32 > 0) and N_f = 17 (33 - 34 < 0) *)
 Lemma beta0_16f_positive : 0 < su3_beta0 16.
 Proof. unfold su3_beta0, su3_beta0_numerator, Qlt. rewrite <- Z.ltb_lt. vm_compute. reflexivity. Qed.
 
@@ -51,7 +51,7 @@ Proof. exact beta0_6f_positive. Qed.
 (*  RG FLOW                                                            *)
 (* ================================================================== *)
 
-(** Effective coupling under one RG step *)
+(** A typed-in map β²/(β+1) as one coarsening step (not derived from β₀) *)
 Definition su3_effective_beta (beta : Q) : Q :=
   beta * beta / (beta + 1).
 
@@ -61,14 +61,14 @@ Proof. unfold su3_effective_beta. vm_compute. reflexivity. Qed.
 Lemma su3_rg_step_6 : su3_effective_beta 6 == 36#7.
 Proof. unfold su3_effective_beta. vm_compute. reflexivity. Qed.
 
-(** RG: effective coupling < bare coupling (AF behavior) *)
+(** β decreases: 36/7 < 6.  Since β = 6/g², the coupling g grows with coarsening *)
 Lemma rg_decreases_6 : su3_effective_beta 6 < 6.
 Proof.
   unfold su3_effective_beta, Qlt.
   rewrite <- Z.ltb_lt. vm_compute. reflexivity.
 Qed.
 
-(** RG at β=1: coupling decreases (strong → weaker) *)
+(** At β=1: β decreases to 1/2, the coupling g grows *)
 Lemma rg_decreases_strong : su3_effective_beta 1 < 1.
 Proof.
   rewrite su3_rg_step_1. lra.

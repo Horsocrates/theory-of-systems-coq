@@ -1,7 +1,7 @@
 (* GraphFoundationSynthesis.v *)
 (* E/R/R: Elements = all graph foundation modules
-         Roles = grand unification of zoo, classification, Anderson, propagator, spectral
-         Rules = graphs as universal substrate for physics: gaps, localization, propagation, entropy *)
+         Roles = values from zoo, classification, Anderson, propagator, spectral, side by side
+         Rules = edge counts by formula; path counts and spectral scores are typed-in tables *)
 
 Require Import QArith.
 Require Import QArith.Qabs.
@@ -71,16 +71,16 @@ Qed.
 (* === Grand Unification === *)
 
 Theorem graph_foundation_grand_synthesis :
-  (* Pillar 1: Graph zoo with 7 graph families *)
+  (* 1: Edge counts of two graphs *)
   chain_edges 8 == 7 /\
   complete_edges 8 == 28 /\
   (* Pillar 2: Spectral gap classification *)
   classify_graph (70#100) = GappedGraph (70#100) /\
   classify_graph 0 = CriticalGraph /\
-  (* Pillar 3: Anderson localization *)
+  (* 3: Two values of the defined Anderson classification *)
   classify_anderson 0 = Extended /\
   classify_anderson 1 = Localized /\
-  (* Pillar 4: Propagator = Catalan numbers *)
+  (* 4: The third Catalan number, from the typed-in path table *)
   chain_paths 6 0 == 5 /\
   (* Pillar 5: Spectral entropy ordering *)
   spectral_ratio 3 < spectral_ratio 0.
@@ -101,7 +101,7 @@ Lemma five_pillars_connected :
   chain_adj 8 0 1 == 1 /\
   (* Classification categorizes them *)
   classify_graph (70#100) = GappedGraph (70#100) /\
-  (* Anderson explains localization *)
+  (* The defined length 4/W^2 at W = 1 *)
   loc_length_approx 1 == 4 /\
   (* Propagator counts paths *)
   chain_paths 7 1 == 14 /\

@@ -1,26 +1,26 @@
-(** * IrrelevantOperators.v — Lattice Artifacts as O(a²)
+(** * IrrelevantOperators.v — Three Sizes Proportional to 1/β
     Elements: lattice artifact size, eigenvalue artifact, anisotropy, classification
-    Roles:    quantifies SO(4)-breaking operators and their scaling
-    Rules:    artifacts ∝ 1/β, dimension ≥ 6 (irrelevant), shrink under RG
-    Status:   complete
-    STATUS: ~35 Qed, 0 Admitted, 0 axioms
+    Roles (intended): quantifies SO(4)-breaking operators and their scaling
+    Rules (intended): artifacts ∝ 1/β, dimension ≥ 6 (irrelevant), shrink under RG
+    Status:   the triad is the intent; in the file: typed-in sizes 1/(24β), j(j+1)/(24β), 1/β and the number 6
+    STATUS: 24 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        IRRELEVANT OPERATORS — Lattice Artifacts as O(a²)                    *)
 (*                                                                            *)
-(*  The Wilson action on the lattice differs from the continuum action        *)
-(*  by lattice artifacts:                                                      *)
-(*    S_lattice = S_continuum + a² · S₂ + a⁴ · S₄ + ...                    *)
-(*                                                                            *)
-(*  S₂ is an "irrelevant operator": it SHRINKS under RG.                    *)
-(*  In the continuum limit (a → 0): S₂ → 0.                                *)
-(*                                                                            *)
-(*  The irrelevant operators break SO(4) down to hypercubic.                 *)
-(*  As they shrink: SO(4) is progressively restored.                         *)
-(*                                                                            *)
-(*  STATUS: ~35 Qed, 0 Admitted                                              *)
+(*  Motivation (not proved in this file, a horizon):                         *)
+(*  the lattice action is expected to differ from the continuum one by       *)
+(*  S_lattice = S_continuum + a² · S₂ + a⁴ · S₄ + ...                        *)
+(*                                                                           *)
+(*  where S₂ is an irrelevant operator, small when a is small,               *)
+(*  and it reduces SO(4) to the hypercubic group.                            *)
+(*                                                                           *)
+(*  Proved: the typed-in sizes 1/(24β) and 1/β are positive and decrease     *)
+(*  as β grows; j(j+1)/(24β) is nonnegative and does not increase.           *)
+(*                                                                           *)
+(*  STATUS: 24 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -43,7 +43,7 @@ From ToS Require Import gauge.LatticeRG.
     Taylor expand cos: 1 − cos θ = θ²/2 − θ⁴/24 + ...
     S_W = β · (θ²/2 − θ⁴/24 + ...)
     Continuum: S_cont = β · θ²/2 (just the leading term)
-    Difference: β · θ⁴/24 + ... = O(a²) lattice artifact *)
+    Next term: β · θ⁴/24; for θ² = 1/β it equals 1/(24β), the size typed in below *)
 
 Definition lattice_artifact_size (beta : Q) : Q :=
   1 / (24 * beta).
@@ -93,8 +93,8 @@ Proof.
   intros beta Hb. unfold lattice_artifact_size. field. lra.
 Qed.
 
-(** The artifact breaks SO(4): continuum action is SO(4) invariant,
-    lattice artifact is only hypercubic invariant *)
+(** A second name for the same number, meant as the size of
+    the deviation from SO(4); no symmetry statement is made here *)
 Definition symmetry_breaking_size (beta : Q) : Q :=
   lattice_artifact_size beta.
 
@@ -120,7 +120,7 @@ Qed.
     G_lattice(x) = G_continuum(x) + a²·δG₂(x) + O(a⁴)
     δG₂ breaks SO(4): depends on direction of x *)
 
-(** Eigenvalue artifact: t_j^lattice = t_j^continuum + O(1/β) *)
+(** A typed-in size j(j+1)/(24β), meant as the O(1/β) correction to t_j *)
 Definition eigenvalue_artifact (j : nat) (beta : Q) : Q :=
   inject_Z (Z.of_nat (j * (j + 1))) / (24 * beta).
 
@@ -192,10 +192,10 @@ Proof.
   lra.
 Qed.
 
-(** Gap artifact bound *)
+(** The size at j=1 is nonnegative *)
 Theorem gap_artifact_bound : forall (beta : Q),
   0 < beta ->
-  (* |gap_lattice − gap_continuum| ≤ C/β *)
+  (* no comparison of two gaps is stated *)
   0 <= eigenvalue_artifact 1 beta.
 Proof.
   intros beta Hb. apply eigenvalue_artifact_nonneg. exact Hb.
@@ -210,7 +210,7 @@ Proof.
   unfold Qeq. simpl. lia.
 Qed.
 
-(** Artifact at j=1 bounded by 1/12β *)
+(** Size at j=1 equals 1/(12β) *)
 Lemma artifact_j1_bound : forall (beta : Q),
   0 < beta ->
   eigenvalue_artifact 1 beta == 1 / (12 * beta).
@@ -223,7 +223,7 @@ Qed.
 (*  Part III: Rotation Violation in Correlators  (~10 lemmas)         *)
 (* ================================================================== *)
 
-(** The anisotropy: how much correlators depend on direction *)
+(** The number 1/β, meant as the dependence of correlators on direction *)
 Definition anisotropy (beta : Q) : Q :=
   1 / beta.
 
@@ -278,7 +278,7 @@ Proof.
   lra.
 Qed.
 
-(** Anisotropy controls SO(4) violation *)
+(** The size 1/(24β) is at most 1/β (restated) *)
 Theorem anisotropy_controls_breaking : forall (beta : Q),
   0 < beta ->
   symmetry_breaking_size beta <= anisotropy beta.
@@ -298,7 +298,7 @@ Qed.
 
 (** Scaling dimension of lattice artifacts *)
 Definition artifact_dimension : nat := 6.
-  (* F⁴ has dimension 4+2=6 > 4, so irrelevant *)
+  (* typed in: F² with two derivatives has dimension 4+2=6 > 4 (F⁴ would have 8) *)
 
 (** Artifact scales as a^{d-4} = a² *)
 Definition artifact_scaling_power : nat := 2.
@@ -311,10 +311,10 @@ Lemma scaling_from_dimension :
   artifact_scaling_power = (artifact_dimension - 4)%nat.
 Proof. unfold artifact_scaling_power, artifact_dimension. lia. Qed.
 
-(** All lattice artifacts have d ≥ 6 *)
+(** Two facts about the typed-in numbers 6 and 2 *)
 Theorem all_artifacts_irrelevant :
-  (* Every operator that breaks SO(4) → hypercubic has d ≥ 6 *)
-  (* Therefore: ALL such operators vanish under RG *)
+  (* There is no list of operators in the file, *)
+  (* and no statement on their behavior under RG *)
   (4 < artifact_dimension)%nat /\
   artifact_scaling_power = (artifact_dimension - 4)%nat.
 Proof.

@@ -1,16 +1,16 @@
 (* ========================================================================= *)
 (*        BKM CRITERION — Beale-Kato-Majda Characterization of Blowup        *)
 (*                                                                          *)
-(*  Theorem (BKM, 1984): A smooth solution of 3D Navier-Stokes blows up    *)
-(*  at time T if and only if ∫₀ᵀ ‖ω(t)‖_∞ dt = ∞.                       *)
+(*  BKM (1984, for Euler; also true for 3D Navier-Stokes; not proved here):  *)
+(*  a smooth solution blows up at time T iff ∫₀ᵀ ‖ω(t)‖_∞ dt = ∞.            *)
 (*                                                                          *)
-(*  At each Galerkin level K: BKM integral is FINITE (no blowup).          *)
+(*  At each Galerkin level K: the BKM sum is at most T·K·2M if Ω ≤ M.        *)
 (*  The question: does the bound grow with K?                               *)
 (*                                                                          *)
 (*  Elements: blowup definition, BKM integral, bootstrap chain             *)
 (*  Roles:    max_vort as diagnostic, BKM integral as criterion            *)
-(*  Rules:    BKM bounded → regularity, blowup → BKM diverges             *)
-(*  STATUS: ~30 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  Rules:    each step at most M → sum at most T·M; premise on enstrophy    *)
+(*  STATUS: 18 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -30,7 +30,7 @@ Context `{nsc : NSCoupling}.
 (*  PART I: Blowup Definition and BKM Statement                              *)
 (* ========================================================================= *)
 
-(** Blowup at time T: enstrophy exceeds any bound *)
+(** Enstrophy exceeds any bound within T steps; for a series in Q this never holds *)
 Definition blowup_at (enstrophy_series : nat -> Q) (T_steps : nat) : Prop :=
   forall M, 0 < M ->
     exists t, (t <= T_steps)%nat /\ M < enstrophy_series t.
@@ -80,8 +80,8 @@ Proof.
   - simpl. assert (H0 := Hnn m). lra.
 Qed.
 
-(** BKM bounded implies enstrophy bounded (for energy-decreasing series) *)
-(** In our setting: if energy is bounded, enstrophy is already controlled *)
+(** Enstrophy lies between 0 and M; the bound M is a premise, *)
+(** neither the BKM sum nor the energy premise is used *)
 Theorem bkm_bounded_implies_regularity : forall K (ts : time_series) M,
   energy_decreasing K ts ->
   (forall n, modal_enstrophy K (ts n) <= M) ->
@@ -123,7 +123,7 @@ Proof.
     lra.
 Qed.
 
-(** Velocity gradient bound via Biot-Savart: ||nabla u|| <= K * ||omega||_inf *)
+(** The product K * omega_bound, read as a bound of ||nabla u|| (not proved here) *)
 Definition velocity_gradient_bound (K : nat) (omega_bound : Q) : Q :=
   inject_Z (Z.of_nat K) * omega_bound.
 
@@ -136,7 +136,7 @@ Proof.
   change 0 with (inject_Z 0). rewrite <- Zle_Qle. lia.
 Qed.
 
-(** Bootstrap bound: higher derivatives controlled by vorticity *)
+(** A linear formula in t, read as a bootstrap bound; derivatives do not occur below *)
 Definition bootstrap_bound (Omega_0 C_boot M t : Q) : Q :=
   Omega_0 * (1 + C_boot * M * t).
 
@@ -159,7 +159,7 @@ Proof.
   lra.
 Qed.
 
-(** Bootstrap regularity: if max vorticity bounded, all derivatives bounded *)
+(** The number K*(2*Omega) lies between 0 and M; the bound M is a premise *)
 Theorem bootstrap_regularity : forall K (ts : time_series) M T,
   energy_decreasing K ts ->
   (forall n, (n <= T)%nat -> max_vorticity_bound K (ts n) <= M) ->
@@ -175,7 +175,7 @@ Qed.
 (*  PART III: Blowup Rate Bounds                                              *)
 (* ========================================================================= *)
 
-(** Minimum blowup rate: if blowup at T, then ||omega||_inf >= C/(T-t) *)
+(** The formula C/(T-t); that ||omega||_inf is at least this at a blowup is not proved here *)
 Definition min_blowup_rate (C_bkm T t : Q) : Q :=
   C_bkm / (T - t).
 
@@ -188,7 +188,7 @@ Proof.
   apply Qinv_lt_0_compat. lra.
 Qed.
 
-(** Sublinear growth: no blowup *)
+(** The same statement as vorticity_bounded_bkm, with the definition unfolded *)
 (** If max_vort t <= C for all t, then BKM integral <= C*T: finite *)
 Theorem sublinear_implies_finite_bkm : forall max_vort T C_bound,
   0 <= C_bound ->
@@ -231,7 +231,7 @@ Proof.
   intros. apply bkm_sum_bounded. auto.
 Qed.
 
-(** Energy-decreasing process: BKM integral bounded by initial energy *)
+(** The sum over T steps is bounded through the initial enstrophy *)
 (** Energy-decreasing + enstrophy-decreasing: BKM bounded *)
 Theorem bkm_from_2d : forall K (ts : time_series) T,
   energy_decreasing K ts ->
@@ -285,7 +285,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~25 Qed, 0 Admitted, 0 Axioms                                            *)
+(*  18 Qed, 0 Admitted, 0 Axioms                                             *)
 (* ========================================================================= *)
 
 End WithNSCoupling.

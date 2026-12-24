@@ -1,8 +1,8 @@
-(** * SU3Transfer.v -- Transfer matrix eigenvalues for SU(3)
+(** * SU3Transfer.v -- A quadratic polynomial Z and the difference 1 - β/6
     Elements: Z_su3_approx, plaquette_su3, gap_su3
-    Roles:    Partition function and mass gap from character expansion
-    Rules:    Z = 1 + 3β + 8β²/9, gap = 1 - β/6 > 0 for β < 6
-    Status:   Gauge
+    Roles (intended): Partition function and mass gap from character expansion
+    Rules (intended): Z = 1 + 3β + 8β²/9, gap = 1 - β/6 > 0 for β < 6
+    Status:   the triad is the intent; in the file: typed-in Z, the sign of the gap at β = 1, no transfer matrix
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -18,10 +18,10 @@ Open Scope Q_scope.
 (*  PARTITION FUNCTION                                                 *)
 (* ================================================================== *)
 
-(** Z = Σ dim(p,q)² · t_{p,q}
-    At leading order: Z ≈ 1² · 1 + 3² · (β/6) + 3² · (β/6) + 8² · (β²/72)
-    = 1 + 9β/6 + 9β/6 + 64β²/72
-    = 1 + 3β + 8β²/9 *)
+(** Typed in as 1 + 9·(β/6) + 9·(β/6) + 64·(β²/72)
+    = 1 + 3β + 8β²/9.
+    The sum of dim²·t needs coefficients divided by dim (β/18, not β/6):
+    then the first order is 1 + β, the start of exp(β) *)
 
 Definition Z_su3_approx (beta : Q) : Q :=
   1 + 3 * beta + 8 * beta * beta * (1#9).
@@ -42,7 +42,7 @@ Proof. rewrite Z_su3_at_0. lra. Qed.
 (*  PLAQUETTE EXPECTATION                                              *)
 (* ================================================================== *)
 
-(** ⟨P⟩ = (1/Z)·dZ/dβ where dZ/dβ = 3 + 16β/9 *)
+(** Ratio of two typed-in polynomials; its value 3 at β = 0 exceeds the bound 1 for ⟨P⟩ *)
 Definition dZ_dbeta (beta : Q) : Q :=
   3 + 16 * beta * (1#9).
 
@@ -78,7 +78,7 @@ Proof. rewrite gap_su3_at_1. lra. Qed.
 Lemma gap_su3_at_3 : gap_su3 3 == 1#2.
 Proof. unfold gap_su3, t_trivial_su3, t_fund_su3. ring. Qed.
 
-(** Gap decreases with β (coupling weakens) *)
+(** Two values: the gap at β = 1 exceeds the gap at β = 3 *)
 Lemma gap_decreases : gap_su3 1 > gap_su3 3.
 Proof. rewrite gap_su3_at_1, gap_su3_at_3. lra. Qed.
 

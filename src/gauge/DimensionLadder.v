@@ -1,17 +1,17 @@
 (* ========================================================================= *)
-(*        DIMENSION LADDER — Complete 1D → 2D → 3D Mass Gap Synthesis         *)
+(*        DIMENSION LADDER — Numbers of the K=2 Models, Collected            *)
 (*                                                                            *)
 (*  THE COMPLETE RESULT:                                                      *)
 (*    1+1D K=2: gap = 0 at β=8 (wall)                                       *)
-(*    1+1D K→∞: gap ≥ 1/8 (rank-3 operator, 135>112)                        *)
-(*    2+1D K=2: gap = 3/4 (1 spatial plaquette)                              *)
-(*    2+1D K→∞: ground state 13/15, trace 1/3                               *)
-(*    3+1D K=2: gap = 15/16 (3 spatial plaquettes)                           *)
+(*    1+1D K→∞: 112 <= 135 (the facts behind 1/8 are in GapBound.v)          *)
+(*    2+1D K=2: 1 - 1/4 = 3/4 (eigenvalue 1 occurs twice at β=8)             *)
+(*    2+1D K→∞: matrix entry 13/15, trace 1/3 (ContinuumMatrix2D.v)          *)
+(*    3+1D K=2: 1 - 1/16 = 15/16 (eigenvalue 1 occurs twice at β=8)          *)
 (*                                                                            *)
-(*  Pattern: gap = 1 - γ^{2·d_sp} where d_sp = spatial dimensions.           *)
-(*  More space → more confinement → larger gap.                              *)
-(*                                                                            *)
-(*  STATUS: ~13 Qed, 0 Admitted                                              *)
+(*  Pattern: gap = 1 - γ^{2d}, d = unlike pairs at Hamming weight 1:         *)
+(*  d = 0, 1, 2 for 1, 2, 3 spatial links (labels 1+1D, 2+1D, 3+1D).         *)
+(*                                                                           *)
+(*  STATUS: 9 Qed, 0 Admitted                                                *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -36,7 +36,7 @@ From ToS Require Import gauge.ContinuumGap2D.
 Theorem complete_dimension_comparison :
   (* 1+1D K=2 at β=8: gap = 0 *)
   mass_gap_2x2 8 == 0 /\
-  (* 1+1D continuum: gap ≥ 1/8 (135 > 112) *)
+  (* An integer inequality; the facts behind 1/8 are in GapBound.v *)
   (112 <= 135)%Z /\
   (* 2+1D K=2 at β=8: gap = 3/4 > 0 *)
   0 < mass_gap_2d_at_8 /\
@@ -65,22 +65,22 @@ Qed.
 (*  PART II: The Confinement Mechanism                                         *)
 (* ========================================================================= *)
 
-(** Why does spatial coupling create a mass gap?
+(** The weights of the model at β=8:
 
-    1. Ground state = fully aligned → no spatial penalty → weight = 1
-    2. Excited state = misaligned → spatial plaquettes penalize → weight < 1
-    3. More spatial dimensions → more plaquettes → more penalty
-    4. → larger gap between ground and excited
+    1. Aligned links → no unlike pair → weight = 1
+    2. One link turned → two unlike pairs → weight = γ² = 1/4
+    3. The weight enters twice → factor 1/16
+    4. 1 - 1/16 = 15/16
 
-    This IS confinement: excitations cost energy proportional to
-    the number of spatial plaquettes they cross. *)
+    Confinement is not defined in the file;
+    its derivation from these weights is the horizon. *)
 
 Theorem confinement_mechanism :
   (* Ground state: no penalty *)
   w3d 8 0 == 1 /\
-  (* Excited state: penalized by γ² per spatial dimension pair *)
+  (* One link turned: weight γ² *)
   w3d 8 1 == 1#4 /\
-  (* Gap = 1 - (excited weight)² in S₃-invariant sector *)
+  (* The typed-in value 15/16 = 1 - (1/4)² *)
   mass_gap_3d_at_8 == 15#16.
 Proof.
   split; [exact w3d_at_8_0 |].
@@ -88,15 +88,15 @@ Proof.
   unfold mass_gap_3d_at_8. lra.
 Qed.
 
-(** Spatial coupling strictly enhances the gap at each step *)
+(** Values of gap_formula d = 1 - (1/4)^d for d = 0, 1, 2, 3 *)
 Theorem spatial_coupling_enhances :
-  (* No space: gap = 0 *)
+  (* d = 0: no unlike pair *)
   gap_formula 0 == 0 /\
-  (* 1 spatial dim: gap = 3/4 *)
+  (* d = 1: one unlike pair, label 2+1D *)
   gap_formula 1 == 3#4 /\
-  (* 2 spatial dims: gap = 15/16 *)
+  (* d = 2: two unlike pairs, label 3+1D *)
   gap_formula 2 == 15#16 /\
-  (* Hypothetical 3 spatial dims: gap = 63/64 *)
+  (* d = 3: the next value of the formula *)
   gap_formula 3 == 63#64.
 Proof.
   split; [exact gap_formula_0 |].
@@ -106,10 +106,10 @@ Proof.
 Qed.
 
 (* ========================================================================= *)
-(*  PART III: From A = Exists to 3+1D Mass Gap                                *)
+(*  PART III: The Numbers Side by Side                                       *)
 (* ========================================================================= *)
 
-(** The journey from first principle to mass gap *)
+(** An integer inequality, two typed-in values and one sign *)
 Theorem from_existence_to_3d_gap :
   (* Key integer bound (1+1D continuum) *)
   (112 <= 135)%Z /\
@@ -135,9 +135,9 @@ Proof. unfold mass_gap_3d_at_8. lra. Qed.
 (*  PART IV: The Journey Summary                                               *)
 (* ========================================================================= *)
 
-(** ★★★ THE COMPLETE YANG-MILLS DIMENSION STORY ★★★
+(** Summary of the numbers
 
-    From "A = exists" to "mass gap = 15/16 in 3+1D":
+    The intended path (the steps before the numbers are not formulas here):
 
     A = exists
       → Distinction → L1-L5 → P1-P4
@@ -145,15 +145,15 @@ Proof. unfold mass_gap_3d_at_8. lra. Qed.
           → Lattice gauge theory
             → Transfer matrix at K=2
               → 1+1D: gap = 0 (wall)
-                → 1+1D K→∞: gap ≥ 1/8
-                  → 2+1D K=2: gap = 3/4
-                    → 3+1D K=2: gap = 15/16
+                → 1+1D K→∞: 112 <= 135 (the facts behind 1/8: GapBound.v)
+                  → 2+1D K=2: 1 - 1/4 = 3/4
+                    → 3+1D K=2: 1 - 1/16 = 15/16
 
-    THE KEY INSIGHT:
-    Mass gap = 1 - γ^{2·d_sp}
-    = cost of misalignment in space.
+    The formula: 1 - γ^{2d} with d = 0, 1, 2 unlike pairs.
+    The eigenvalue 1 occurs twice at β=8 in the last two models;
+    the difference of the two largest eigenvalues there is 0.
 
-    WHAT REMAINS:
+    WHAT REMAINS (horizon):
     - 3+1D K→∞ (continuum limit)
     - True SU(2) with Haar measure
     - Large spatial lattice N_sp → ∞
@@ -182,11 +182,11 @@ Proof.
   exact gap_3d_exceeds_1d_continuum.
 Qed.
 
-(** The mass gap exists because space exists *)
+(** The typed-in value 15/16 is positive *)
 Theorem mass_gap_because_space_exists : 0 < mass_gap_3d_at_8.
 Proof. exact gap_3d_positive. Qed.
 
-(** What remains for the Millennium Problem *)
+(** 3/4 < 15/16 *)
 Theorem what_remains : mass_gap_2d_at_8 < mass_gap_3d_at_8.
 Proof. exact gap_increases_with_dimension. Qed.
 
@@ -195,7 +195,7 @@ Proof. exact gap_increases_with_dimension. Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~13 Qed, 0 Admitted                                                       *)
+(*  9 Qed, 0 Admitted                                                        *)
 (*                                                                            *)
 (*  Part I: complete_dimension_comparison, dimension_values (2)               *)
 (*  Part II: confinement_mechanism, spatial_coupling_enhances (2)             *)

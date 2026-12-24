@@ -44,7 +44,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem reflection_1_3 : reflection_coeff 1 3 == 1#4.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Larger mismatch => larger reflection *)
+(** One comparison: the mismatch 1:3 reflects more than 1:2 *)
 Theorem full_reflection_large_mismatch :
   reflection_coeff 1 2 < reflection_coeff 1 3.
 Proof. vm_compute. reflexivity. Qed.
@@ -68,7 +68,7 @@ Proof. vm_compute. reflexivity. Qed.
    angles/Snell — RETIRED; its honest neighbour is reflection_below_one (no
    perfect reflection at positive speeds).  Real general layer added below. *)
 
-(** ★ Energy conservation R + T = 1 — GENERAL, for all speeds (was an instance). *)
+(** ★ R + T = 1 for all speeds; T is defined as 1 - R (was an instance). *)
 Theorem energy_conserved_general : forall c1 c2 : Q,
   reflection_coeff c1 c2 + transmission_coeff c1 c2 == 1.
 Proof. intros c1 c2. unfold transmission_coeff. ring. Qed.

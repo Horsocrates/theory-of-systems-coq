@@ -1,7 +1,7 @@
-(** * ModeProtection.v -- Error correction from mode structure
-    Elements: boundary overlap, code distance, code rate
-    Roles:    low modes protected by boundary, redundancy trades off rate
-    Rules:    rate + distance/N = 1, monotone protection
+(** * ModeProtection.v -- Fractions k/N and M/N at N = 8, read as code parameters
+    Elements: boundary overlap k/N, redundancy N - M (named code_distance), rate M/N
+    Roles:    low modes protected by boundary (a reading; no modes in the file)
+    Rules:    rate + redundancy/N = 1 checked for M = 3, N = 8; examples at N = 8
     STATUS:   10 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 *)
@@ -27,7 +27,7 @@ Definition distance_as_Q (M N : nat) : Q :=
   inject_Z (Z.of_nat (code_distance M N)) / inject_Z (Z.of_nat N).
 
 (* ================================================================ *)
-(*  THEOREM 1: Low modes are more protected (smaller overlap)        *)
+(*  THEOREM 1: 1/8 < 7/8 (read: low modes are more protected)       *)
 (* ================================================================ *)
 
 Theorem low_modes_protected :
@@ -38,7 +38,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 2: More redundancy means more protection                 *)
+(*  THEOREM 2: 8 - 2 > 8 - 4 (read: more redundancy)                *)
 (* ================================================================ *)
 
 Theorem more_redundancy_more_protection :
@@ -59,7 +59,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 4: Protection monotone                                   *)
+(*  THEOREM 4: 1/8 < 2/8, one comparison                            *)
 (* ================================================================ *)
 
 Theorem protection_monotone :
@@ -70,7 +70,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 5: Boundary overlap bounded by 1                         *)
+(*  THEOREM 5: Boundary overlap 3/8 is at most 1                    *)
 (* ================================================================ *)
 
 Theorem overlap_bounded :
@@ -100,7 +100,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 8: Code rate bounded by 1                                *)
+(*  THEOREM 8: Code rate 3/8 is at most 1                           *)
 (* ================================================================ *)
 
 Theorem rate_bounded :
@@ -110,7 +110,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 9: Distance positive for M < N                           *)
+(*  THEOREM 9: Redundancy 8 - 3 is positive                         *)
 (* ================================================================ *)
 
 Theorem distance_positive_3_8 :

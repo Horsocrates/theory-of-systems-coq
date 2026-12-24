@@ -5,25 +5,25 @@
     STATUS:   7 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
-    MASS SPECTRUM FROM DISTINCTION GRAPH — SCORECARD:
+    TWO MASS RATIOS NEXT TO OBSERVED NUMBERS (numerical values, not theorems):
 
-    ✓ CONFIRMED:
-      m_W/m_Z = √(10/13) ≈ 0.877          (obs: 0.882, error 0.5%)
-      ρ = m_W²/(m_Z²·cos²θ) = 1           (obs: 1.0004)
+    CLOSE:
+      m_W/m_Z = √(10/13) ≈ 0.877          (obs: 0.881, difference 0.5%)
+      ρ: only the equality 1 == 1 is stated here (obs: 1.0004)
 
-    ★ PREDICTION:
-      λ₄ = 1/8, λ₃ = 1/4, λ₄/λ₃ = 1/2   (from Cayley, testable)
+    TYPED-IN COEFFICIENTS:
+      λ₄ = 1/8, λ₃ = 1/4, λ₄/λ₃ = 1/2   (see InteractionFromGraph.v)
 
-    ✗ PROBLEM:
-      m_H/m_W = 1/√2 ≈ 0.707              (obs: 1.556, error 120%)
-      = hierarchy problem, honestly encountered.
+    FAR:
+      m_H/m_W = 1/√2 ≈ 0.707              (obs: 1.556, that is 2.2 times more)
+      The reason for the gap is a horizon.
 
-    WHAT WE LEARNED:
-    — Gauge sector masses (W/Z): correctly predicted from sin²θ.
-    — Higgs mass: tree-level FAILS. Same hierarchy problem as SM.
+    WHAT IS IN THE FILE:
+    — W/Z: 10/13 is within 1/100 of the typed-in 0.7771; it follows from 3/13.
+    — Higgs: 1/2 is more than 1 away from the typed-in 2.4144.
     — Fermion masses: NOT YET COMPUTED (need fermion fields on graph).
-    — The framework HONESTLY encounters known problems,
-      rather than avoiding them by fitting.
+    — The disagreement is recorded next to the agreement,
+      with no fit to remove it.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith.
@@ -57,7 +57,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma HW_bad : Qabs ((1 # 2) - (24144 # 10000)) > 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** ρ = 1 exact at tree level *)
+(** The equality 1 == 1; ρ is not defined in this file *)
 Lemma rho_exact : (1 : Q) == 1.
 Proof. reflexivity. Qed.
 
@@ -70,7 +70,7 @@ Theorem mass_spectrum_synthesis :
   Qabs ((10 # 13) - (7771 # 10000)) < 1 # 100 /\
   (* H/W mass ratio: >100% disagreement *)
   Qabs ((1 # 2) - (24144 # 10000)) > 1 /\
-  (* ρ = 1 at tree level *)
+  (* The equality 1 == 1 (ρ is not defined here) *)
   (1 : Q) == 1 /\
   (* cos²θ + sin²θ = 1 consistency *)
   (10 # 13) + (3 # 13) == 1.
@@ -90,9 +90,9 @@ Lemma WZ_not_independent :
 
 Proof. vm_compute. reflexivity. Qed.
 
-(** The H/W ratio IS an independent prediction.
-    Our λ₄ = 1/8 (derived) vs SM λ₄ (free parameter).
-    The disagreement is the hierarchy problem. *)
+(** A comparison of two numbers: the tree-level value 1/2 and the typed-in 2.4144.
+    Our λ₄ = 1/8 is a typed-in constant; in SM λ₄ is a free parameter.
+    The two numbers disagree. *)
 Lemma HW_is_prediction :
   (1 # 2) < (24144 # 10000).
 
@@ -105,20 +105,20 @@ Lemma higgs_gap_factor :
 Proof. vm_compute. reflexivity. Qed.
 
 (**
-    COMPLETE LATTICE QFT PIPELINE — PHASE 1-6 SUMMARY:
+    THE LATTICE FILES, PHASES 1-6 (list of topics, not theorems):
 
-    Phase 1: Fields from graph (distinction → scalar field)
-    Phase 2: Action from path integral (lattice → propagator)
-    Phase 3: Interactions from Cayley (nonlinearity → vertices)
-    Phase 4: β function from graph (RG flow → asymptotic freedom)
-    Phase 5: One-loop sin²θ correction (sign fixed via E/R/R)
-    Phase 6: Mass spectrum (W/Z confirmed, Higgs fails = hierarchy problem)
+    Phase 1: a scalar field on a small lattice (values)
+    Phase 2: quadratic action and propagator (values)
+    Phase 3: typed-in Cayley coefficients as vertices
+    Phase 4: two typed-in points of a coupling
+    Phase 5: a sin²θ correction; its sign differs between OneLoop3D.v and LoopNormalization.v
+    Phase 6: mass ratios (W/Z close, Higgs far)
 
-    ZERO free parameters. Everything from distinction graph.
-    HONEST: reports failures (Higgs mass) alongside successes (W/Z ratio).
+    Typed-in constants: 1/8, 1/4, -1/48, 1/3, 13/8.
+    The derivation of these constants is a horizon.
 
     FUTURE WORK:
-    — Radiative corrections to m_H (close hierarchy gap?)
+    — Radiative corrections to m_H
     — Fermion masses from graph eigenvalues
     — Full mass spectrum from transfer matrix sectors
     — Larger lattice (N=4,6,8) for convergence

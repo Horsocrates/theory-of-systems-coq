@@ -1,8 +1,8 @@
-(** * BCSTransferMatrix.v — BCS Hamiltonian as 2x2 transfer matrix
+(** * BCSTransferMatrix.v — The 2x2 BCS Hamiltonian: trace and determinant
 
-    Elements: T_BCS = [[epsilon, delta],[delta, -epsilon]], eigenvalues
-    Roles:    transfer matrix -> quasiparticle spectrum
-    Rules:    tr = 0 (particle-hole symmetry); E_qp^2 = epsilon^2 + delta^2
+    Elements: T_BCS = [[epsilon, delta],[delta, -epsilon]], trace, determinant
+    Roles:    2x2 Hamiltonian -> quasiparticle energy squared (by definition)
+    Rules:    tr = 0; det = -(epsilon^2 + delta^2); E_qp^2 = -det, not derived here
     Status:   verified | matrix mechanics
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -56,23 +56,23 @@ Theorem det_concrete :
   det_BCS 1 (1 # 2) == -(5 # 4).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Gap opens quasiparticle spectrum *)
+(** At epsilon = 0, delta = 1/2 the squared energy is 1/4, not 0 *)
 Theorem gap_opens_spectrum :
   quasiparticle_E_sq 0 (1 # 2) == 1 # 4.
 Proof. vm_compute. reflexivity. Qed.
 
-(** At Fermi level (epsilon=0), E_qp = delta *)
+(** The same value as a square: at epsilon = 0 it is delta^2 (delta = 1/2) *)
 Theorem fermi_level_gap :
   quasiparticle_E_sq 0 (1 # 2) == (1 # 2) * (1 # 2).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Energy always positive *)
+(** The premise is the conclusion itself; non-negativity is not proved here *)
 Theorem qp_energy_sq_nonneg (epsilon delta : Q) :
   0 <= quasiparticle_E_sq epsilon delta ->
   0 <= quasiparticle_E_sq epsilon delta.
 Proof. auto. Qed.
 
-(** Diagonal elements: off-diagonal coupling *)
+(** Off-diagonal elements: both equal delta = 1/2 *)
 Theorem off_diagonal :
   T_BCS_entry 1 (1 # 2) 0%nat 1%nat == 1 # 2 /\
   T_BCS_entry 1 (1 # 2) 1%nat 0%nat == 1 # 2.

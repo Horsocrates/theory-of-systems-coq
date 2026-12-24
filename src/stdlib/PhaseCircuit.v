@@ -1,7 +1,7 @@
 (** * PhaseCircuit.v -- Phase gates as 4x4 matrices: S^2 = Z, S^4 = I
     Elements: S_gate_4, Z_gate_4, I_gate_4 as 4x4 diagonal matrices
     Roles:    Phase accumulation: S rotates by pi/2, Z by pi, S^4 = full cycle
-    Rules:    S^2 = Z (universal), S^4 = I (universal), interference from phase
+    Rules:    S^2 = Z and S^4 = I for all r, c <= 3; the action of S and Z on the vector (1,0,1,0)
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -95,7 +95,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PART IV: INTERFERENCE — phase changes measurement                  *)
+(*  PART IV: S and Z applied to the vector (1,0,1,0)                  *)
 (* ================================================================== *)
 
 (* State |+> = (1,0,1,0) in 4x4 rep (|0>+|1> unnormalized)       *)
@@ -111,11 +111,11 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma S_on_plus_3 : mat4_mul_pc S_gate_4 (fun r _ => match r with O => 1 | S (S O) => 1 | _ => 0 end) (S (S (S O))) O == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(* After Z: Z|+> = (1,0,-1,0) — destructive interference on |1> *)
+(* After Z: Z|+> = (1,0,-1,0) — the sign of the |1> part changes, its size does not *)
 Lemma Z_on_plus_2 : mat4_mul_pc Z_gate_4 (fun r _ => match r with O => 1 | S (S O) => 1 | _ => 0 end) (S (S O)) O == -(1).
 Proof. vm_compute. reflexivity. Qed.
 
-(* Z flips sign of |1> component — observable interference *)
+(* Z flips sign of |1> component; a measurement in the basis |0>, |1> does not show it *)
 Lemma Z_flips_component :
   mat4_mul_pc Z_gate_4 (fun r _ => match r with O => 1 | S (S O) => 1 | _ => 0 end) (S (S O)) O ==
   -(mat4_mul_pc I_gate_4 (fun r _ => match r with O => 1 | S (S O) => 1 | _ => 0 end) (S (S O)) O).
@@ -126,9 +126,9 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 Theorem phase_circuit_synthesis :
-  (* S^2 = Z *)
+  (* S^2 = Z at the entry (2,2); for all entries see S_sq_eq_Z *)
   mat4_mul_pc S_gate_4 S_gate_4 (S (S O)) (S (S O)) == Z_gate_4 (S (S O)) (S (S O)) /\
-  (* S^4 = I *)
+  (* S^4 = I at the entries (0,0) and (2,2); for all entries see S_4th_eq_I *)
   S_4th O O == I_gate_4 O O /\
   S_4th (S (S O)) (S (S O)) == I_gate_4 (S (S O)) (S (S O)).
 Proof.

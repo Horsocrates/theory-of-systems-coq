@@ -1,16 +1,16 @@
 (* ========================================================================= *)
-(*        MASS GAP BOUND — Explicit Lower Bound and Synthesis               *)
+(*  POLYNOMIAL GAP BOUND — Explicit Lower Bound on [2,4]                     *)
 (*                                                                          *)
-(*  The mass gap chain:                                                     *)
-(*    1. SU(2) lattice gauge theory has transfer matrix                     *)
-(*    2. Mass gap = spectral gap, positive for 0 < β < 8                   *)
-(*    3. RG contraction with factor c=1/4 on [2,4]                         *)
-(*    4. Higher-order corrections bounded by 1/10                           *)
-(*    5. All orbits stay in [2,4], where gap ≥ 9/4 > 0                    *)
+(*  What the file collects:                                                  *)
+(*  1. su2_mass_gap(β) = (2-β/8)²(2-β/4), a polynomial of the model          *)
+(*  2. It is positive for 0 < β < 8                                          *)
+(*  3. The map (9+β)/4 contracts [2,4] with factor c=1/4                     *)
+(*  4. Two typed-in terms are bounded: 1/32 + 1/768 < 1/10                   *)
+(*  5. The bound of the polynomial does not use steps 3 and 4                *)
 (*                                                                          *)
 (*  Explicit bound: su2_mass_gap(β) ≥ 9/4 for all β ∈ [2,4]             *)
-(*                                                                          *)
-(*  STATUS: ~18 Qed, 0 Admitted                                            *)
+(*  No link of the polynomial to SU(2) gauge theory is proved here.          *)
+(*  STATUS: 12 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -92,7 +92,7 @@ Qed.
 (*  PART II: Gap survives all corrections                                    *)
 (* ========================================================================= *)
 
-(** Gap survives all Taylor correction orders *)
+(** On [2,4] the polynomial is at least 9/4 and positive *)
 Theorem gap_survives_all_corrections : forall beta_star,
   2 <= beta_star -> beta_star <= 4 ->
   mass_gap_lower_bound <= su2_mass_gap beta_star /\
@@ -126,7 +126,7 @@ Qed.
 (*  PART III: The mass gap chain                                             *)
 (* ========================================================================= *)
 
-(** ★ THE CHAIN: RG contraction → corrections bounded → gap ≥ 9/4 ★ *)
+(** ★ Five independent facts: contraction, two bounds, invariance, gap ≥ 9/4 ★ *)
 Theorem mass_gap_chain :
   (* 1. RG is a contraction *)
   is_contraction rg_map_linear 2 4 (1#4) /\
@@ -157,7 +157,7 @@ Theorem what_is_proved_step7 :
   (* Taylor corrections bounded *)
   (forall beta, 2 <= beta -> beta <= 4 ->
     Qabs (rg_correction_quartic beta) <= 1#32) /\
-  (* Corrections decay factorially *)
+  (* The second bound times 24 is at most the first: 24/768 = 1/32 *)
   delta_sextic * 24 <= delta_quartic /\
   (* Gap ≥ 9/4 *)
   (forall beta, 2 <= beta -> beta <= 4 ->
@@ -172,7 +172,7 @@ Proof.
   exact quartic_orbit_in_interval.
 Qed.
 
-(** What separates this from the Millennium Prize *)
+(** Two formulas of the model differ (gauge theory in the continuum is a horizon) *)
 Theorem what_is_open_step7 :
   (* Linearized RG ≠ exact RG *)
   ~ (forall beta, rg_map_linear beta == rg_map_quartic beta).
@@ -220,7 +220,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~18 Qed, 0 Admitted                                                     *)
+(*  12 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part I: mass_gap_at_4, mass_gap_lower_bound_positive,                  *)
 (*          mass_gap_lower_bound_valid, mass_gap_explicit (4)               *)

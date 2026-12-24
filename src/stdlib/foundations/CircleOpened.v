@@ -1,23 +1,23 @@
 (* CircleOpened.v *)
-(* Elements: dependency chain as nat steps *)
-(* Roles: linear chain L1 -> doubly_stochastic -> Schur -> second_law -> memory *)
-(* Rules: acyclicity, each step depends only on previous *)
+(* Elements: five step names with typed-in numbers 1..5 *)
+(* Roles: planned chain L1 -> doubly_stochastic -> Schur -> second_law -> memory *)
+(* Rules: comparison of the numbers; the derivations are not checked here *)
 
 From Coq Require Import QArith Lia Lqa.
 From ToS Require Import stdlib.foundations.DistinctionPrior.
 
 Open Scope Q_scope.
 
-(* ===== Circle Opened: Linear Dependency Chain ===== *)
+(* ===== Numbers of Five Planned Steps ===== *)
 
-(* Steps in the derivation chain *)
+(* Step numbers, typed in *)
 Definition step_L1 : nat := 1%nat.
 Definition step_doubly : nat := 2%nat.
 Definition step_schur : nat := 3%nat.
 Definition step_second_law : nat := 4%nat.
 Definition step_memory : nat := 5%nat.
 
-(* Each step depends only on the previous *)
+(* a is the number next after b; dependence of proofs is not expressed *)
 Definition depends_on (a b : nat) : Prop := (b + 1 = a)%nat.
 
 Lemma chain_L1_to_doubly : depends_on step_doubly step_L1.
@@ -32,7 +32,7 @@ Proof. unfold depends_on, step_second_law, step_schur. lia. Qed.
 Lemma chain_second_law_to_memory : depends_on step_memory step_second_law.
 Proof. unfold depends_on, step_memory, step_second_law. lia. Qed.
 
-(* Acyclicity: strict ordering *)
+(* The typed-in numbers increase *)
 Lemma chain_acyclic_12 : (step_L1 < step_doubly)%nat.
 Proof. unfold step_L1, step_doubly. lia. Qed.
 
@@ -49,6 +49,6 @@ Proof. unfold step_second_law, step_memory. lia. Qed.
 Lemma chain_L1_lt_memory : (step_L1 < step_memory)%nat.
 Proof. unfold step_L1, step_memory. lia. Qed.
 
-(* Connection to distinction prior: starts at S_0 *)
+(* S_0 of DistinctionPrior is 0; no link with the step numbers is stated *)
 Lemma chain_starts_at_zero : S_0 == 0.
 Proof. exact S_0_eq_zero. Qed.

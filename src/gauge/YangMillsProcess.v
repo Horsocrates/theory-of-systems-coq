@@ -1,23 +1,23 @@
-(** * YangMillsProcess.v — P4 Mass Gap Theorem for Yang-Mills
+(** * YangMillsProcess.v — The gap at β = 1 as a process in the number of terms
     Elements: process mass gap, spectral gap, two readings of mass gap
-    Roles:    P4 (process) interpretation of Yang-Mills mass gap
-    Rules:    mass gap = process property, not completed-infinite object
+    Roles:    P4 (process) interpretation of the SU(2) lattice gap at β = 1
+    Rules:    the property is stated for the sequence gap_M (terms 0..M of the series)
     Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        YANG-MILLS PROCESS — P4 Mass Gap Theorem                          *)
-(*                                                                            *)
-(*  Two readings of "Yang-Mills has a mass gap":                             *)
-(*    Reading 1 (Standard): lim_{a→0} gap(a) > 0 (needs continuum limit)   *)
-(*    Reading 2 (P4/ToS):   The process {gap_M} has PMG (no limit needed)   *)
-(*                                                                            *)
-(*  We PROVE Reading 2 for SU(2) at β=1.                                    *)
-(*  Reading 1 remains open (requires UV completion).                         *)
-(*                                                                            *)
-(*  STATUS: ~25 Qed, 0 Admitted                                              *)
+(*        YANG-MILLS PROCESS — Partial sums of the gap at β = 1              *)
+(*                                                                           *)
+(*  The sequence gap_M: the terms 0..M of the Bessel series are kept         *)
+(*  (289/384, 7541/7680, 367489/368640, ...; the sum is a role-limit).       *)
+(*  PROVED at β=1: lower bound 289/384, differences ≤ 2·(1/4)^M, growth.     *)
+(*                                                                           *)
+(*  INTENDED READING (P4): the gap is the process, not a completed object.   *)
+(*  The lattice spacing and the volume do not vary with M;                   *)
+(*  the limits a → 0 and L → ∞: horizon.                                     *)
+(*  STATUS: 12 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -38,14 +38,14 @@ From ToS Require Import gauge.YangMillsFinal.
 (*  Part I: P4 Mass Gap — What It Means                                *)
 (* ================================================================== *)
 
-(** The P4 interpretation: mass gap IS the process, not its limit.
-    A lattice gauge theory has a P4 mass gap if the spectral gap
-    process {gap_M}_M satisfies PMG1-PMG3. *)
+(** The definition: the sequence gap_M (terms 0..M of the series) satisfies
+    PMG1-PMG3: a common lower bound, geometric differences, growth.
+    P4 reading: the gap is this process; the sum itself is a role-limit. *)
 
 Definition p4_mass_gap_exists (beta : Q) : Prop :=
   has_process_mass_gap (su2_gap_process beta).
 
-(** ★ THE P4 MASS GAP THEOREM ★ *)
+(** The sequence gap_M at β = 1 has these three properties *)
 Theorem p4_mass_gap_beta_1 : p4_mass_gap_exists 1.
 Proof. exact su2_has_process_mass_gap. Qed.
 
@@ -77,7 +77,7 @@ Proof. exact pmg2_beta_1. Qed.
 (*  Part III: Connection to Spectral Gap                               *)
 (* ================================================================== *)
 
-(** For ALL rational β > 0, the spectral gap at M=0 is positive *)
+(** The first member (M = 0) is nonzero for ALL rational β > 0 *)
 Theorem spectral_gap_universal : forall beta,
   0 < beta -> 0 < su2_gap_process beta 0%nat.
 Proof. exact pmg_spectral_all_beta. Qed.
@@ -111,23 +111,23 @@ Proof. exact su2_gap_increasing_1_2. Qed.
     - Requires continuum limit a → 0
     - Requires infinite volume limit L → ∞
     - Requires Lorentz-covariant formulation
-    - OPEN — our lattice model doesn't address these *)
+    - Horizon: the lattice model here does not address these *)
 
 (** Reading 2 (P4/Theory of Systems):
-    - Mass gap = the gap PROCESS {gap_M} has PMG
+    - Mass gap = a property of a PROCESS of finite stages
     - No completed infinite object needed
-    - The process IS the physics (P4 principle)
-    - PROVED for SU(2) at β=1 *)
+    - Proved here for the stages M (terms 0..M of the series) at β = 1
+    - For stages = finer or larger lattices: horizon *)
 
-(** The two-readings theorem *)
+(** Four facts side by side (the last two coincide) *)
 Theorem two_readings :
-  (* Reading 2 is PROVED *)
+  (* The sequence gap_M at β = 1 has the property *)
   p4_mass_gap_exists 1 /\
-  (* The RG wall coexists with the spectral gap *)
+  (* In another model (su2_gap_at_k) the gap goes to 0 along the orbit *)
   (forall beta eps, 0 < beta -> beta < 8 -> 0 < eps ->
     exists k : nat, su2_gap_at_k beta k < eps) /\
   (forall beta, 0 < beta -> 0 < spectral_gap 1 beta 0) /\
-  (* Reading 1: spectral gap positive for all rational β *)
+  (* The previous item once more *)
   (forall beta, 0 < beta -> 0 < spectral_gap 1 beta 0).
 Proof.
   split; [exact su2_has_process_mass_gap|].
@@ -140,9 +140,9 @@ Qed.
 (*  Part V: Integration with Yang-Mills Final                          *)
 (* ================================================================== *)
 
-(** Connection: P4 process mass gap + spectral gap + RG wall *)
+(** Connection: gap_M at β = 1, first terms at rational β, the orbit *)
 Theorem yang_mills_with_process :
-  (* P4 process mass gap for SU(2) at β=1 *)
+  (* The sequence gap_M at β=1 *)
   p4_mass_gap_exists 1 /\
   (* Spectral gap for all rational β > 0 *)
   (forall beta, 0 < beta -> 0 < spectral_gap 1 beta 0) /\
@@ -163,7 +163,7 @@ Qed.
 (* ================================================================== *)
 
 Theorem yang_mills_process_summary :
-  (* P4 mass gap exists for SU(2) at β=1 *)
+  (* The sequence gap_M at β=1 has the three properties *)
   p4_mass_gap_exists 1 /\
   (* Gap positive at every stage *)
   (forall M, 0 < su2_gap_process 1 M) /\
@@ -173,7 +173,7 @@ Theorem yang_mills_process_summary :
   (forall M, 289 # 384 <= su2_gap_process 1 M) /\
   (* Gap converges exponentially *)
   (forall M, Qabs (su2_gap_process 1 (S M) - su2_gap_process 1 M) <= 2 * Qpow (1 # 4) M) /\
-  (* Spectral gap universal *)
+  (* First terms: nonzero at every rational β > 0 *)
   (forall beta, 0 < beta -> 0 < spectral_gap 1 beta 0).
 Proof.
   split; [exact su2_has_process_mass_gap|].

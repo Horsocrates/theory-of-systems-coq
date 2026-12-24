@@ -1,26 +1,26 @@
-(** * HiggsMechanism.v — Symmetry breaking on distinction graph
+(** * HiggsMechanism.v — Tree-level mass formulas at typed-in constants
     Elements: λ₃, λ₄, VEV, m_H², m_W², m_Z²
-    Roles:    Cayley couplings → potential → breaking → masses
-    Rules:    V(φ) minimized at φ ≠ 0 when m² < 0
+    Roles:    Cayley couplings → potential → breaking → masses (intended)
+    Rules:    in the file: ready formulas for v², m_H², m_W², m_Z² are evaluated
     STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
-    SYMMETRY BREAKING ON GRAPH:
-      Cayley nonlinearity gives: λ₃ = 1/4, λ₄ = 1/8.
-      Potential V(φ) = (m²/2)φ² + (λ₃/6)φ³ + (λ₄/24)φ⁴.
+    INTENDED READING: symmetry breaking on a graph
+      Typed-in couplings: λ₃ = 1/4, λ₄ = 1/8 (see InteractionFromGraph.v).
+      Potential V(φ) = (m²/2)φ² + (λ₄/24)φ⁴; the cubic term is not used here.
 
-      For m² < 0: VEV v ≠ 0. SU(2)×U(1) → U(1)_EM.
-      W±, Z massive. Photon massless.
+      The minimum of V, the breaking SU(2)×U(1) → U(1)_EM and
+      the massless photon are not stated in the file.
 
-      TREE-LEVEL PREDICTIONS:
+      TREE-LEVEL VALUES:
         m_H²/m_W² = 1/2.  → m_H/m_W = 1/√2 ≈ 0.707.
-        Observed: 125.1/80.4 = 1.556.
+        Observed: 125.1/80.4 = 1.556 (numerical value, not a theorem).
         DISAGREEMENT: factor 2.2×.
 
-      THIS IS THE HIERARCHY PROBLEM, honestly encountered.
+      The ratio 1/2 does not depend on m²: it is 4·(λ₄/3)/g².
       In SM: λ₄ is a FREE parameter, tuned to m_H = 125 GeV.
-      In our framework: λ₄ = 1/8 is DERIVED from Cayley.
-      The mismatch shows tree-level Higgs mass needs radiative corrections.
+      Here: λ₄ = 1/8 and g² = 1/3 are typed-in constants.
+      What closes the gap is a horizon: no correction is computed here.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith.
@@ -103,9 +103,9 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Tree-level Higgs is LIGHTER than W.
+(** The tree-level ratio is below 1: here the Higgs is LIGHTER than W.
     Observed: Higgs is HEAVIER than W.
-    This is the hierarchy problem. *)
+    The two disagree. *)
 Lemma mH_lighter_than_mW : mH_over_mW_sq < 1.
 Proof.
   unfold mH_over_mW_sq, mH_squared, mW_squared, m_sq_breaking,
@@ -122,18 +122,18 @@ Proof.
   - vm_compute. reflexivity.
 Qed.
 
-(** Coupling ratio: λ₄/λ₃ = (1/8)/(1/4) = 1/2.
-    UNIQUE PREDICTION from Cayley structure. *)
+(** Coupling ratio: λ₄/λ₃ = (1/8)/(1/4) = 1/2,
+    the ratio of two typed-in coefficients. *)
 Lemma coupling_ratio : lambda_4 / lambda_3 == 1 # 2.
 Proof.
   unfold lambda_4, lambda_3. vm_compute. reflexivity.
 Qed.
 
 (**
-   HONEST ASSESSMENT:
-   — m_W/m_Z = √(10/13): CONFIRMED (0.5% from observed).
-   — ρ = 1: CONFIRMED (tree level exact).
-   — m_H/m_W = 1/√2: FAILS (factor 2.2× off).
-   — λ₄ = 1/8 from Cayley: this IS the hierarchy problem.
+   ASSESSMENT (numerical comparison, not theorems):
+   — m_W/m_Z = √(10/13) ≈ 0.877: 0.5% from observed; 10/13 is put in by definition.
+   — ρ is not defined in the file.
+   — m_H/m_W = 1/√2: factor 2.2× off.
+   — λ₄ = 1/8 is a typed-in constant.
    — Radiative corrections to m_H = future work.
 *)

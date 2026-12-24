@@ -1,4 +1,4 @@
-(* AreaLawSynthesis.v — Area law unifies BH + lattice *)
+(* AreaLawSynthesis.v — signs of a partial sum of ln(2) and of (88/7)M² *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import stdlib.DensityMatrix.
@@ -7,16 +7,16 @@ From ToS Require Import process.ProcessBlackHole.
 From ToS Require Import process.ProcessBHMicrostates.
 Open Scope Q_scope.
 
-(** ★ AREA LAW UNIFICATION:
-    LATTICE:  S_A ∝ |∂A| (boundary of subsystem)
-    BH:       S_BH = (88/7)M² ∝ Area (Bekenstein-Hawking)
-    BOTH from same principle: entanglement across boundary *)
+(** Two laws of physics that the file only names:
+    LATTICE:  S_A ∝ |∂A| (boundary of subsystem); not stated here
+    BH:       S_BH = 4πM² (G = 1), typed in with 22/7: (88/7)M²
+    A common origin of the two is a horizon, not a result of this file *)
 
-(** Product state: zero entropy *)
+(** The sum with 0 terms is 0; the argument counts terms, it is not a state *)
 Theorem product_has_zero_entropy : bell_entropy 0 == 0.
 Proof. exact bell_entropy_order_0. Qed.
 
-(** Bell state: maximal for 2 qubits *)
+(** Three terms: 2/3 > 0; ln(2) is the role-limit, and maximality is not proved *)
 Theorem bell_has_maximal_entropy : 0 < bell_entropy 3.
 Proof.
   assert (H1 := bell_entropy_positive).
@@ -24,7 +24,7 @@ Proof.
   assert (H3 := bell_entropy_increasing2). lra.
 Qed.
 
-(** BH entropy positive *)
+(** The formula (88/7)M² is positive at M = 5 *)
 Theorem bh_has_positive_entropy : 0 < bh_entropy 5.
 Proof.
   rewrite bh_entropy_at_5.
@@ -32,12 +32,12 @@ Proof.
   apply Qmult_lt_0_compat; [lra|lra].
 Qed.
 
-(** ★ UNIFIED PICTURE:
+(** The physical reading (none of it is proved here):
     1. Entanglement between subsystems → entropy
-    2. Entropy ∝ boundary area (not volume)
-    3. BH: "boundary" = horizon → S ∝ A_horizon ∝ M²
-    4. Lattice: "boundary" = cut → S bounded for gapped systems
-    5. Gap > 0 → area law → S grows slowly *)
+    2. Entropy ∝ boundary area (not volume) for gapped lattice systems
+    3. BH: S ∝ A_horizon ∝ M² (Bekenstein-Hawking)
+    4. Whether 2 and 3 have one origin is a horizon
+    The theorem below collects three signs *)
 
 Theorem area_law_unified :
   bell_entropy 0 == 0 /\

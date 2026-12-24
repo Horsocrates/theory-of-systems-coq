@@ -1,23 +1,23 @@
-(** * ContinuumGap.v — Physical Mass Gap Survives Continuum Limit
+(** * ContinuumGap.v — The First-Order Mass (1−r)/a under r → r², a → 2a
     Elements: physical mass, RG invariance, mass bounds, 3+1D mass
-    Roles:    proves m = (1−r)/a is positive and approximately RG-invariant
-    Rules:    gap/spacing ratio constant under RG, mass > 0 at all scales
-    Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    Roles (intended): proves m = (1−r)/a is positive and approximately RG-invariant
+    Rules (intended): gap/spacing ratio constant under RG, mass > 0 at all scales
+    Status:   the triad is the intent; in the file: m > 0, one RG step multiplies m by (1+r)/2; no limit a → 0 (a horizon)
+    STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        CONTINUUM GAP — Physical Mass Gap Survives Continuum Limit           *)
+(*  CONTINUUM GAP — The First-Order Mass under an RG Step                    *)
 (*                                                                            *)
-(*  The physical mass gap m = −log(t₁/t₀)/a is INVARIANT under RG.         *)
-(*  Under RG: r → r², a → 2a, so −log(r²)/(2a) = −log(r)/a.              *)
+(*  The quantity −log(t₁/t₀)/a does not change under the step                *)
+(*  r → r², a → 2a, since −log(r²)/(2a) = −log(r)/a.                         *)
+(*  The logarithm is a role-limit; it is not defined in this file.           *)
+(*  Studied here is its first-order term (1−r)/a. One step multiplies        *)
+(*  it by (1+r)/2 < 1, so it decreases with every step.                      *)
+(*  No limit a → 0 is taken: a horizon.                                      *)
 (*                                                                            *)
-(*  This EXACT invariance means:                                              *)
-(*    m = −log(r₀)/a₀ at ANY resolution                                    *)
-(*  The continuum limit is TRIVIAL: m is the same at every scale.            *)
-(*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -194,9 +194,9 @@ Proof.
   lra.
 Qed.
 
-(** RG brings mass closer to exact (log) value *)
-(** Exact: −log(r)/a is EXACTLY invariant *)
-(** Our approximation (1−r)/a deviates, but is bounded *)
+(** The value −log(r)/a (a role-limit) is above (1−r)/a, *)
+(** and one step makes (1−r)/a smaller, *)
+(** so the step moves the first-order mass away from that value *)
 
 (** Mass is always positive after any number of RG steps *)
 Theorem mass_positive_all_rg : forall r a n,
@@ -306,7 +306,7 @@ Proof.
   lra.
 Qed.
 
-(** 3+1D continuum mass gap positive *)
+(** 3+1D first-order mass is positive for each spacing a > 0 (β = 1, beta_s < 3/2) *)
 Theorem continuum_mass_gap_3d : forall beta_s a,
   0 < beta_s -> 0 < a ->
   beta_s * 3 * (2 # 9) < 1 ->
@@ -324,7 +324,7 @@ Proof.
   lra.
 Qed.
 
-(** The continuum limit statement *)
+(** Five facts on the first-order mass at a fixed spacing; no limit is taken *)
 Theorem continuum_mass_gap_exists :
   (* The physical mass gap is: *)
   (* 1. Positive at β=1 and β=2 *)
@@ -349,7 +349,7 @@ Proof.
   - exact continuum_mass_gap_3d.
 Qed.
 
-(** P4 continuum: the mass gap is the same at every scale *)
+(** One RG step multiplies the first-order mass by (1+r)/2 (restated) *)
 Theorem p4_mass_gap_statement :
   (* Under P4: physical mass at resolution n equals *)
   (* physical mass at resolution 0 up to factor (1+r)/2 *)

@@ -1,7 +1,7 @@
 (* ProcessHilbertSynthesis.v *)
-(* Grand Synthesis: Process Hilbert Space *)
-(* E: All results from 7 files unified *)
-(* R: Structural role — complete quantum process framework *)
+(* Checks for one qubit, one pair of qubits and lists of any length *)
+(* E: results from 7 files placed side by side *)
+(* R: Structural role — states are finite lists of rationals (P4), not normalised *)
 (* R: Inner products, Born rule, operators, uncertainty, measurement, entanglement *)
 
 From Stdlib Require Import QArith Qabs List.
@@ -28,7 +28,7 @@ Proof.
   exact inner_11.
 Qed.
 
-(** ---- Born rule completeness ---- *)
+(** ---- Born probabilities for (1,1): 1/2, 1/2, sum 1 ---- *)
 
 Theorem born_rule_complete :
   born_prob ket_0 ket_plus == (1#2) /\
@@ -40,7 +40,7 @@ Proof.
   exact born_total.
 Qed.
 
-(** ---- Operator algebra ---- *)
+(** ---- Action of sigma_x and Hadamard on ket_0 ---- *)
 
 Theorem operator_algebra :
   apply_op sigma_x 2 ket_0 = ket_1 /\
@@ -52,7 +52,7 @@ Proof.
   exact sigma_x_involution_ket0.
 Qed.
 
-(** ---- Noncommutativity and uncertainty ---- *)
+(** ---- One nonzero commutator entry; mean and variance in (1,1) ---- *)
 
 Theorem noncommutativity_and_uncertainty :
   commutator sigma_x sigma_z 2 O (S O) <> 0 /\
@@ -64,7 +64,7 @@ Proof.
   exact sz_variance_plus.
 Qed.
 
-(** ---- Measurement collapse ---- *)
+(** ---- Measurement: `measure` returns the basis state of the given outcome ---- *)
 
 Theorem measurement_collapse :
   measure ket_plus 0 2 = ket_0 /\
@@ -98,7 +98,7 @@ Proof.
   exact embed_preserves_norm.
 Qed.
 
-(** ---- Spectral invariants ---- *)
+(** ---- Traces of the band matrix at sizes 5 and 4 ---- *)
 
 Theorem spectral_invariants :
   trace_tridiag 5 == 0 /\

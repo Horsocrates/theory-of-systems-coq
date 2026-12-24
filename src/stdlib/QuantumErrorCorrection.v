@@ -1,8 +1,8 @@
 (** * QuantumErrorCorrection.v — the 3-qubit bit-flip code: continuum information protected
       by Element-side (finite, decidable bit) combinatorics.  The syndrome-extract /
       decode / recover logic is pure bit arithmetic; the protected amplitudes live in the
-      continuum (the equal-superposition |+⟩_L names 1/√2).  Gottesman–Knill at the level
-      of codes: error correction against bit-flips is classically tractable = Element.
+      continuum (the equal-superposition |+⟩_L names 1/√2).  For this code the correction
+      of a single bit-flip is a finite table = Element.
 
     Elements: the bit words (b₁,b₂,b₃); the syndromes (bool,bool); the decoder; the
               syndrome table I→(F,F), X₁→(T,F), X₂→(T,T), X₃→(F,T) (L1 + P4)
@@ -20,13 +20,13 @@
     without collapsing the protected superposition.  The four single-qubit errors have four
     distinct syndromes (`single_syndromes_distinct`), and a decoder recovers each error
     from its syndrome (`decode_corrects_single`); applying the decoded flip recovers the
-    codeword (`correction_recovers`).  The codewords 000, 111 are at Hamming distance 3
+    codeword 000 (`correction_recovers`).  The codewords 000, 111 are at Hamming distance 3
     (`codeword_distance_3`), so 1 error is correctable.  ALL of this is finite, decidable
     BIT arithmetic — Element side.  But the protected state α|000⟩+β|111⟩ lives in the
     continuum: the equal-superposition |+⟩_L has amplitudes 1/√2, irrational
     (`logical_plus_role_limit`).  Element = the syndrome machinery; role-limit = the
-    protected amplitude.  This is why QEC is efficiently computable (Gottesman–Knill): the
-    correction never touches the continuum amplitudes, only the finite syndrome.
+    protected amplitude.  In this code the correction is a table of four rows and never
+    touches the continuum amplitudes, only the finite syndrome.
 
     ============ E/R/R разбор ============
       Rules (L5): кодовые слова 000,111 (расстояние 3); синдром σ(w)=(w₁⊕w₂,w₂⊕w₃) (не зависит
@@ -36,7 +36,7 @@
                   = защищаемая амплитуда (|+⟩_L имеет 1/√2).
       Elements  : битовые слова; синдромы; декодер; таблица I→(F,F),X₁→(T,F),X₂→(T,T),X₃→(F,T) (L1+P4).
     ДИАГНОСТИКА (P4): QEC = континуум-информация, защищаемая Element-комбинаторикой; синдром конечен/разрешим,
-    не касается амплитуд (стабилизатор не коллапсирует логику) ⟹ QEC классически трактуем (Gottesman–Knill).
+    не касается амплитуд (стабилизатор не коллапсирует логику) ⟹ для этого кода исправление — конечная таблица.
     Граница: Element-синдром / континуум-амплитуда (1/√2 = role-limit).
 
     STATUS: 8 Qed, 0 Admitted, 0 axioms
@@ -110,7 +110,7 @@ Lemma single_syndromes_distinct :
   /\ syndrome errX1 <> syndrome errX3 /\ syndrome errX2 <> syndrome errX3.
 Proof. repeat split; discriminate. Qed.
 
-(** ★ Applying the decoded error-flip to the corrupted word recovers the codeword. *)
+(** ★ Applying the decoded error-flip to the corrupted word recovers the codeword 000. *)
 Lemma correction_recovers :
   xor3 (decode (syndrome (xor3 c0 errX1))) (xor3 c0 errX1) = c0
   /\ xor3 (decode (syndrome (xor3 c0 errX2))) (xor3 c0 errX2) = c0
@@ -146,8 +146,8 @@ Qed.
 (** The 3-qubit code, split by the finitization boundary:
       (a) the syndrome is independent of the logical bit (reveals error, not logic);
       (b) the decoder recovers each single error (correctable);
-      (c) the four single errors have distinct syndromes (distinguishable);
-      (d) the codewords are at Hamming distance 3;
+      (c) two of the six pairs of single errors have distinct syndromes (all six: above);
+      (d) the codewords differ in the first and the third bit (all three bits: above);
       (e) ROLE-LIMIT — the protected |+⟩_L amplitude 1/√2 is irrational.
     Element = the finite bit syndrome/decode/recover; role-limit = the continuum amplitude. *)
 Theorem qec_synthesis :

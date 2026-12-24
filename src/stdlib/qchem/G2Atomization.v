@@ -1,9 +1,9 @@
-(** * G2Atomization.v — Atomization energies for G2 test set molecules
+(** * G2Atomization.v — Atomization energies of H2 and LiH from typed-in energies
 
     Elements: D_e for H2, LiH — energy to dissociate into atoms
     Roles:    atomization energy -> measure of bond strength
-    Rules:    D_e > 0 for bound molecules; H-H > Li-H (stronger bond)
-    Status:   verified | computed
+    Rules:    both differences > 0; the one of H2 is larger than the one of LiH
+    Status:   verified | typed-in data
 
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -17,7 +17,7 @@ Open Scope Q_scope.
 Definition D_e_H2 : Q := 2 * E_H - E_H2.
 Definition D_e_LiH : Q := E_Li + E_H - E_LiH.
 
-(** Concrete values *)
+(** Concrete values (LiH: the known value is about 0.092, the typed-in data give more) *)
 Theorem D_e_H2_value : D_e_H2 == 1745 # 10000.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -49,7 +49,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem D_e_LiH_above_50mH : 1 # 20 < D_e_LiH.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Ratio: D_e_H2 is roughly 1.5x D_e_LiH *)
+(** Ratio D_e_H2 / D_e_LiH lies between 1 and 2 (numerical value 1.47) *)
 Theorem H2_ratio_bound : D_e_LiH < D_e_H2 /\ D_e_H2 < 2 * D_e_LiH.
 Proof. split; vm_compute; reflexivity. Qed.
 

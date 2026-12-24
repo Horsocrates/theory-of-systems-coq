@@ -1,13 +1,13 @@
-(* R1_ReggeEinsteinConvergence.v — Regge action -> EH action *)
+(* R1_ReggeEinsteinConvergence.v — values of a posited error C·ℓ² *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
 From ToS Require Import process.ProcessRegge.
 Open Scope Q_scope.
 
-(** Regge action: S_R = Σ_v deficit(v) * area(v) *)
-(** Einstein-Hilbert: S_EH = ∫ R √g d⁴x *)
-(** Convergence: S_R → S_EH as mesh → 0 *)
+(** Regge action: S_R = Σ_v deficit(v) * area(v); below is one term of it *)
+(** Einstein-Hilbert: S_EH = ∫ R √g d⁴x, a role-limit, not defined here *)
+(** That S_R approaches S_EH as mesh → 0 is not proved here *)
 
 Definition regge_action_vertex (deficit area : Q) : Q := deficit * area.
 
@@ -17,7 +17,7 @@ Proof. unfold regge_action_vertex. ring. Qed.
 Lemma regge_curved : regge_action_vertex (22#21) (433#1000) == 9526 # 21000.
 Proof. unfold regge_action_vertex. ring. Qed.
 
-(** Error bound: |S_R - S_EH| ≤ C·ℓ² where ℓ = max edge length *)
+(** The posited error bound C·ℓ², ℓ = max edge length; no bound is proved *)
 Definition convergence_error (ell : Q) (C : Q) : Q := C * ell * ell.
 
 Lemma error_at_1 : convergence_error 1 1 == 1.
@@ -32,7 +32,7 @@ Proof. unfold convergence_error. ring. Qed.
 Lemma error_decreasing : convergence_error (1#10) 1 < convergence_error (1#2) 1.
 Proof. rewrite error_at_tenth, error_at_half. lra. Qed.
 
-(** As K→∞: ℓ = 1/K → error = C/K² → 0 *)
+(** With ℓ = 1/(K+1) the quantity is C/(K+1)²; values at K = 0, 9, 99 *)
 Definition error_at_K (C : Q) (K : nat) : Q :=
   C / (inject_Z (Z.of_nat (S K)) * inject_Z (Z.of_nat (S K))).
 
@@ -58,4 +58,4 @@ Proof.
   - exact deficit_flat.
 Qed.
 
-Definition r1_count := 12%nat.
+(* 24.12.2026: the counter r1_count := 12 was removed: it did not equal the number of statements proved in this file (10). *)

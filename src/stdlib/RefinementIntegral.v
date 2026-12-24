@@ -1,7 +1,7 @@
 (** * RefinementIntegral.v -- Process refinement for Riemann integrals
-    CLASSICAL: ∫₀¹ f(x)dx = 1/2. One number.
-    PROCESS:   S_K = (1/K) Σ f(k/K). Full Riemann sum sequence.
-    WITNESS:   f(x)=1/2 (constant) vs g(x)=x (linear).
+    CLASSICAL: ∫₀¹ f(x)dx = 1/2. One number, here a role-limit (not proved).
+    PROCESS:   S_N = (1/N) Σ f(k/N), entered by closed formulas 1/2 and (N-1)/(2N).
+    WITNESS:   f(x)=1/2 (constant) vs g(x)=x (linear): values differ at N = 1, 2.
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -73,11 +73,11 @@ Proof.
   rewrite H. unfold Qeq. simpl. lia.
 Qed.
 
-(** Linear approaches 1/2: (N-1)/(2N) → 1/2 *)
+(** One value at N = 100; that (N-1)/(2N) → 1/2 is not proved here *)
 Lemma linear_approaches : riemann_linear 99%nat == 99#200.
 Proof. vm_compute. reflexivity. Qed.
 
-(** ★ INTEGRAL STRICT REFINEMENT *)
+(** ★ The two sum processes: values and a difference at N = 1 *)
 Theorem integral_strict_refinement :
   (* Constant is always 1/2 *)
   riemann_const 0%nat == 1#2 /\

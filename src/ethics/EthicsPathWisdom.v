@@ -33,7 +33,7 @@ Theorem tech_will_independent : forall (t : nat) (v : bool),
   exists f : Fill, tech f = t /\ will f = v.
 Proof. intros t v. exists (mkFill t v). split; reflexivity. Qed.
 
-Definition sophist (f : Fill) : Prop := will f = false.            (* техника есть, воля=не-правда *)
+Definition sophist (f : Fill) : Prop := will f = false.            (* воля=не-правда, техника любая *)
 Definition simpleton_truthful (f : Fill) : Prop := will f = true.  (* воля=правда, техника любая *)
 
 (** Софист: умело заполняет ИЛЛЮЗИЕЙ (высокая техника + воля не-правда). *)
@@ -60,12 +60,12 @@ Proof. intros thr f Hs [_ Hv]. unfold sophist in Hs. rewrite Hs in Hv. discrimin
 Theorem low_tech_not_wise : forall thr f, tech f < thr -> ~ wise thr f.
 Proof. intros thr f Hlt [Hge _]. lia. Qed.
 
-(** Мудрость требует ОБОИХ — ни один аспект в отдельности не достаточен. *)
+(** Определение мудрости раскрыто: оба условия; их необходимость — в двух теоремах выше. *)
 Theorem wise_needs_both : forall thr f,
   wise thr f -> thr <= tech f /\ will f = true.
 Proof. intros thr f H. exact H. Qed.
 
-(** «Находить правду правильно» ⟺ мудрость (единство, не две мудрости). *)
+(** «Находить правду правильно» задано теми же двумя условиями, что и мудрость. *)
 Definition finds_truth (thr : nat) (f : Fill) : Prop := thr <= tech f /\ will f = true.
 Theorem wise_iff_finds_truth : forall thr f, wise thr f <-> finds_truth thr f.
 Proof. intros thr f. unfold wise, finds_truth. split; intro H; exact H. Qed.
@@ -88,7 +88,7 @@ Definition acknowledgment (s : PState) : PState := mkPState true (depth s).
 Theorem acknowledgment_exits : forall s, st_will (acknowledgment s) = true.
 Proof. intro s. reflexivity. Qed.
 
-(** Без признания не-правда углубляется (спираль = расходящийся процесс). *)
+(** Без признания не-правда за один шаг углубляется на единицу (спираль). *)
 Theorem spiral_deepens : forall s, st_will s = false -> depth (step s) = S (depth s).
 Proof. intros s H. unfold step. rewrite H. reflexivity. Qed.
 
@@ -96,7 +96,7 @@ Proof. intros s H. unfold step. rewrite H. reflexivity. Qed.
 Theorem truth_stable : forall s, st_will s = true -> step s = s.
 Proof. intros s H. unfold step. rewrite H. reflexivity. Qed.
 
-(** ВОССТАНОВЛЕНИЕ всегда возможно: из ЛЮБОГО состояния есть выход к правде. *)
+(** Есть состояние с волей к правде; с s оно не связано — выход из s даёт acknowledgment_exits. *)
 Theorem recovery_always_possible : forall s : PState, exists s', st_will s' = true.
 Proof. intro s. exists (acknowledgment s). apply acknowledgment_exits. Qed.
 

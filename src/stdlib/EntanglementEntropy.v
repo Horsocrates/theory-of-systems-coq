@@ -98,4 +98,4 @@ Proof.
   - exact bell_entropy_positive.
 Qed.
 
-Definition entropy_count := 14%nat.
+(* 24.12.2026: the counter entropy_count := 14 was removed: it did not equal the number of statements proved in this file (15). *)

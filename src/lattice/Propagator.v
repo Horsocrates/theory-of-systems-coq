@@ -17,7 +17,7 @@
 (*                                                                          *)
 (*    Elements = position-space propagator entries G(x,y)                   *)
 (*    Roles    = self-propagator G(x,x), cross-propagator G(x,y)           *)
-(*    Rules    = M·G=I (inverse check), G_pos = Σ G_k (Fourier sum)        *)
+(*    Rules    = two entries of M·G=I on numbers, G_pos = Σ G_k at m²=1      *)
 (*                                                                          *)
 (*  PHYSICAL NOTE (P4):                                                     *)
 (*    For the 2-site chain with M = [[1+m², -1], [-1, 1+m²]]:             *)

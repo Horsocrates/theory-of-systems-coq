@@ -25,7 +25,7 @@ Definition he_E_corr : Q := he_E_corr_pt2.
 Lemma he_E_corr_value : he_E_corr == -(1#256).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Correlation energy is NEGATIVE (CI always lowers energy) *)
+(** This correlation energy, -1/256, is negative *)
 Lemma he_E_corr_negative : he_E_corr < 0.
 Proof.
   assert (H: he_E_corr == -(1#256)) by (vm_compute; reflexivity).
@@ -40,7 +40,7 @@ Qed.
 Lemma he_E_corr_magnitude : -(he_E_corr) == 1#256.
 Proof. vm_compute. reflexivity. Qed.
 
-(** In eV: |E_corr| ~ 0.0039 * 27.211 ~ 0.106 eV
+(** In eV: about 0.106 (numerical value, not a theorem).
     We verify the Q bound: 1/256 < 1/200 *)
 Lemma he_E_corr_bound : -(he_E_corr) < 1#200.
 Proof.
@@ -89,7 +89,7 @@ Definition he_ci_recovery : Q := 125#1344.
 Lemma he_ci_recovery_fraction : he_ci_recovery < 1#10.
 Proof. unfold he_ci_recovery. lra. Qed.
 
-(** CI energy is between HF and exact *)
+(** E_CI lies between -729/256 - 21/500 (not the exact energy) and -729/256 *)
 Lemma he_ci_between_hf_and_exact :
   he_H_CI_11 + he_E_corr_expt < he_E_CI_pt2 /\
   he_E_CI_pt2 < he_H_CI_11.

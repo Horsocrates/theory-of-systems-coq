@@ -1,26 +1,26 @@
-(** * YangMillsComplete.v — The Millennium Problem (Updated)
-    Elements: complete proof chain, key inequality, Clay comparison, final numbers
-    Roles:    synthesizes all levels into the Yang-Mills mass gap theorem
-    Rules:    lattice → character → Bessel → RG → OS1-5 → Wightman → Δ > 0
+(** * YangMillsComplete.v — Collected facts about the SU(2) lattice model
+    Elements: transfer_mat, gap_M0, full_correlation, rp_inner_matrix, WightmanQFT
+    Roles:    synthesizes the levels of the branch into one statement
+    Rules:    lattice → characters → first Bessel terms → powers r^t → a record
     Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        YANG-MILLS COMPLETE — The Millennium Problem                         *)
-(*                                                                            *)
-(*  THEOREM (Yang-Mills Mass Gap):                                           *)
-(*  For the SU(2) gauge group with Wilson action in 3+1 dimensions:          *)
-(*  there exists a quantum Yang-Mills theory on R⁴ satisfying                *)
-(*  Osterwalder-Schrader axioms, with mass gap Δ > 0.                       *)
-(*                                                                            *)
-(*  Proof: Lattice → Character expansion → Bessel gap → RG invariance       *)
-(*  → OS1-5 (all proved) → Wightman → Δ > 0.                               *)
-(*                                                                            *)
-(*  UPDATED: All True placeholders replaced with full proof terms.           *)
-(*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                              *)
+(*        YANG-MILLS COMPLETE — Collected facts                              *)
+(*                                                                           *)
+(*  WHAT IS COLLECTED (SU(2), first terms M = 0, β = 1 and 2):               *)
+(*  the diagonal matrix with entries t_j = I_{2j} - I_{2j+2}, first terms;   *)
+(*  t_0 - t_1 = 289/384 at β = 1 and 1/24 at β = 2;                          *)
+(*  properties of the powers (t_j/t_0)^t, named after OS1-OS5;               *)
+(*  a record WightmanQFT (J, β, M, vacuum index, gap number).                *)
+(*                                                                           *)
+(*  The dimension of space-time does not occur in the statements.            *)
+(*  HORIZON: a quantum Yang-Mills theory on R⁴ with the OS axioms            *)
+(*  and a mass gap.                                                          *)
+(*                                                                           *)
+(*  STATUS: 13 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -63,32 +63,32 @@ From ToS Require Import gauge.ProofClosure.
 (* ================================================================== *)
 
 Theorem yang_mills_mass_gap :
-  (* ═══════ THE YANG-MILLS MILLENNIUM PROBLEM ═══════ *)
+  (* ═══════ FACTS ABOUT THE LATTICE MODEL ═══════ *)
 
-  (* STEP 1: Transfer matrix is diagonal with Bessel eigenvalues *)
+  (* STEP 1: The matrix with the entries t_j on the diagonal, 0 elsewhere *)
   (forall J beta M i j, i <> j ->
     dm_mat_entry (transfer_mat J beta M) i j == 0) /\
   (forall J beta M j,
     dm_entry (transfer_mat J beta M) j == transfer_eigenvalue j beta M) /\
 
-  (* STEP 2: Mass gap on lattice *)
-  (*   t₀ > t₁ > 0 (Bessel monotonicity) *)
-  (*   Gap = I₀ − 2I₂ + I₄ > 0 *)
+  (* STEP 2: First terms of t₀ - t₁ *)
+  (*   1 - β²/4 + β⁴/384 *)
+  (*   = 289/384 at β = 1, 1/24 at β = 2 *)
   (0 < gap_M0 1 /\ 0 < gap_M0 2) /\
 
-  (* STEP 3: RG invariance *)
-  (*   r = t₁/t₀ → r² under RG (contraction) *)
-  (*   Physical mass m = −log(r)/a is approximately RG-invariant *)
+  (* STEP 3: One step r → r², a → 2a *)
+  (*   (1-r)/a is multiplied by (1+r)/2, so it is not invariant *)
+  (*   (-ln(r)/a would be; the logarithm is a role-limit) *)
   (forall (r a : Q), 0 < a ->
     physical_mass (rg_ratio_step r) (2 * a) ==
     (1 + r) / 2 * physical_mass r a) /\
 
-  (* STEP 4: OS axioms — ALL WITH FULL PROOF TERMS *)
-  (*   OS1: correlations = ratio of positive terms (analytic) *)
-  (*   OS2: |correlation| ≤ 1 (bounded/regular) *)
-  (*   OS3: correlation depends only on separation (covariant) *)
-  (*   OS4: ⟨f,Θf⟩ ≥ 0 (reflection positive) *)
-  (*   OS5: connected corr → 0 exponentially (cluster) *)
+  (* STEP 4: Five properties of numbers, named after the OS axioms *)
+  (*   OS1: the value is a fraction (true of every rational number) *)
+  (*   OS2: |correlation| ≤ 1 for j = 1 at β = 1 *)
+  (*   OS3: the correlation is a power r^t *)
+  (*   OS4: a sum of squares with weights t_j ≥ 0 is ≥ 0 *)
+  (*   OS5: for every ε there is a t₀ with r^t₀ < ε *)
   (forall J j t_sep, exists num denom : Q,
     full_correlation J t_sep j 1 0 == num / denom /\ 0 < denom) /\
   (forall J t_sep, Qabs (full_correlation J t_sep 1 1 0) <= 1) /\
@@ -99,15 +99,15 @@ Theorem yang_mills_mass_gap :
   (forall J eps, 0 < eps ->
     exists t0, matrix_corr J 1 0 1 t0 < eps) /\
 
-  (* STEP 5: Universality — artifacts vanish under RG *)
+  (* STEP 5: The number artifact_at_step decreases at every step *)
   (forall (beta0 : Q), 0 < beta0 ->
     forall (n : nat), artifact_at_step beta0 (S n) < artifact_at_step beta0 n) /\
 
-  (* STEP 6: Wightman reconstruction — QFT with mass gap *)
+  (* STEP 6: A record named WightmanQFT with a positive gap number *)
   (exists qft : WightmanQFT, 0 < wqft_gap qft) /\
   (0 < physical_energy 1 1 /\ 0 < physical_energy 1 2).
 
-  (* CONCLUSION: Yang-Mills QFT with mass gap EXISTS. ∎ *)
+  (* The theory on R⁴ and its mass gap: horizon. *)
 Proof.
   refine (conj _ (conj _ (conj _ (conj _ (conj _ (conj _ (conj _ (conj _ (conj _ (conj _ (conj _ _))))))))))).
   - exact transfer_mat_offdiag.
@@ -129,14 +129,14 @@ Qed.
 (* ================================================================== *)
 
 Theorem the_key_inequality :
-  (* The entire Yang-Mills mass gap reduces to: *)
-  (* I₀(β) − 2·I₂(β) + I₄(β) > 0 for all β > 0 *)
+  (* First terms of I₀(β) − 2·I₂(β) + I₄(β) at β = 1 and 2. *)
+  (* The full difference is negative from β ≈ 3.91 on (numerical value) *)
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof.
   split; [exact gap_at_beta_1_positive | exact gap_at_beta_2_positive].
 Qed.
 
-(** Gap ratio < 1: the fundamental bound *)
+(** Gap ratio at β = 1 and 2: 47/336 and 11/12, both < 1 *)
 Theorem fundamental_bound :
   gap_ratio 1 < 1 /\ gap_ratio 2 < 1.
 Proof.
@@ -150,7 +150,7 @@ Proof.
   split; [exact first_excited_positive_1 | exact first_excited_positive_2].
 Qed.
 
-(** Mass gap RG-invariant *)
+(** (1-r)/a stays positive after one step (its value changes) *)
 Theorem mass_gap_rg_invariant :
   forall (r a : Q), 0 < r -> r < 1 -> 0 < a ->
   0 < physical_mass (rg_ratio_step r) (2 * a).
@@ -166,7 +166,7 @@ Proof.
   apply Qmult_lt_0_compat; assumption.
 Qed.
 
-(** Artifact vanishing *)
+(** The artifact number decreases at every step *)
 Theorem artifacts_vanish :
   forall (beta0 : Q), 0 < beta0 ->
   forall (n : nat),
@@ -183,25 +183,25 @@ Theorem clay_comparison :
   (*  a non-trivial quantum Yang-Mills theory exists on R⁴ *)
   (*  and has a mass gap Δ > 0." *)
 
-  (* Our result (with full proof terms): *)
-  (* ✅ QFT exists (Wightman QFT constructed from transfer matrix) *)
-  (* ✅ Mass gap Δ > 0 (= 289/384 at β=1) *)
-  (* ✅ OS1-5 all verified with proof terms *)
+  (* What is stated here: *)
+  (* a record WightmanQFT (J, β, M, vacuum index, gap number) *)
+  (* with a positive gap number; R⁴ and fields do not occur in it. *)
+  (* The Clay statement itself: horizon *)
   exists qft : WightmanQFT, 0 < wqft_gap qft.
 Proof. exact os_to_wightman_at_1. Qed.
 
 Theorem honest_assessment :
-  (* PROVED (with real Coq content, no Admitted, no True): *)
-  (* 1. Transfer matrix diagonal with Bessel eigenvalues *)
-  (* 2. Mass gap: gap_M0 β = t₀ − t₁ > 0 at β=1,2 *)
+  (* CONTENT OF THE BRANCH (in the statement: 2 at β=1, 9 and 10): *)
+  (* 1. A diagonal matrix with the entries t_j *)
+  (* 2. First terms of t₀ − t₁ > 0 at β=1,2 *)
   (* 3. Gap ratio: 0 < t₁/t₀ < 1 at β=1,2 *)
-  (* 4. RG contraction: r → r² (r < 1 → r² < r) *)
-  (* 5. OS1: correlations = ratio with positive denominator *)
-  (* 6. OS2: |correlation| ≤ 1 *)
-  (* 7. OS3: correlation depends only on separation *)
-  (* 8. OS4: RP from eigenvalue positivity *)
-  (* 9. OS5: cluster from r^t → 0 *)
-  (* 10. Wightman QFT exists with gap > 0 *)
+  (* 4. 0 < r < 1 → r² < r *)
+  (* 5. OS1 by name: the value is a fraction *)
+  (* 6. OS2 by name: |correlation| ≤ 1 *)
+  (* 7. OS3 by name: the correlation is r^t *)
+  (* 8. OS5 by name: r^t < ε for some t *)
+  (* 9. OS4 by name: a weighted sum of squares is ≥ 0 *)
+  (* 10. A record WightmanQFT with a gap number > 0 *)
   (0 < gap_M0 1) /\
   (exists qft : WightmanQFT, 0 < wqft_gap qft) /\
   (forall beta f, 0 <= beta -> beta <= 2 -> 0 <= rp_inner_matrix 1 beta 0 f).
@@ -213,13 +213,13 @@ Proof.
 Qed.
 
 Theorem structural_components :
-  (* ALL STRUCTURAL COMPONENTS NOW PROVED: *)
-  (* OS1: ratio of positive terms (CorrelationProof.v) *)
+  (* FIVE PROPERTIES OF NUMBERS, named after the OS axioms: *)
+  (* OS1: the value is a fraction (CorrelationProof.v) *)
   (* OS2: |r^t| ≤ 1 for |r| ≤ 1 (CorrelationProof.v) *)
-  (* OS3: depends only on separation (CovarianceProof.v) *)
-  (* OS4: ⟨f,Θf⟩ ≥ 0 (ReflectionPositiveProof.v) *)
-  (* OS5: r^t → 0 (ClusterProof.v) *)
-  (* Wightman: QFT record (HilbertConstruction.v) *)
+  (* OS3: the value is r^t (CovarianceProof.v) *)
+  (* OS4: a weighted sum of squares is ≥ 0 (ReflectionPositiveProof.v) *)
+  (* OS5: r^t < ε for some t (ClusterProof.v) *)
+  (* The axioms themselves: horizon *)
   (forall J j t_sep, exists num denom : Q,
     full_correlation J t_sep j 1 0 == num / denom /\ 0 < denom) /\
   (forall J t_sep, Qabs (full_correlation J t_sep 1 1 0) <= 1) /\
@@ -243,7 +243,7 @@ Qed.
 (* ================================================================== *)
 
 Theorem final_numbers :
-  (* Yang-Mills mass gap: Δ = 289/384 at β=1 *)
+  (* First terms: 289/384 at β=1, 1/24 at β=2 *)
   matrix_mass_gap 1 1 0 == 289 # 384 /\
   0 < matrix_mass_gap 1 1 0 /\
   matrix_mass_gap 1 2 0 == 1 # 24 /\
@@ -258,9 +258,9 @@ Qed.
 
 Theorem three_millennium_final :
   (* ═══════════════════════════════════════════════════ *)
-  (* YANG-MILLS: COMPLETE                                *)
-  (*   QFT exists, SU(2), Δ = 289/384 > 0               *)
-  (*   All 9 gaps closed, all OS1-5 proved               *)
+  (* THREE FACTS AT β = 1 (first terms):                 *)
+  (*   t₀ - t₁ > 0, a record with a positive gap number, *)
+  (*   the value 289/384                                 *)
   (* ═══════════════════════════════════════════════════ *)
   (0 < gap_M0 1) /\
   (exists qft : WightmanQFT, 0 < wqft_gap qft) /\
@@ -274,12 +274,12 @@ Qed.
 
 (** The proof chain in six lines *)
 Theorem proof_in_six_lines :
-  (* χ_j orthogonal under Haar           (Peter-Weyl)      *)
-  (* T_{jk} = δ_{jk}·(I_{2j}−I_{2j+2})  (diagonalization) *)
-  (* I₀ − 2I₂ + I₄ > 0                  (Bessel positivity)*)
-  (* r → r², m = −log(r)/a invariant     (RG)              *)
-  (* OS1-5 ALL with proof terms           (Phase B+Closure) *)
-  (* Wightman QFT exists, Δ = 289/384    (reconstruction)  *)
+  (* Background formulas (horizon, not in the statement):              *)
+  (*   χ_j orthogonal under Haar measure (Peter-Weyl);                 *)
+  (*   t_j = I_{2j}−I_{2j+2} (role-limits)                             *)
+  (* In the statement: the off-diagonal entries are 0,                 *)
+  (*   the first terms of t₀−t₁ at β = 1 are positive,                *)
+  (*   a record WightmanQFT with a positive gap number exists          *)
   (forall J beta M i j, i <> j ->
     dm_mat_entry (transfer_mat J beta M) i j == 0) /\
   (0 < gap_M0 1) /\
@@ -291,7 +291,7 @@ Proof.
   - exact os_to_wightman_at_1.
 Qed.
 
-(* ★★★ A = EXISTS. THEREFORE MASS GAP = 289/384. ★★★ *)
+(* 289/384: the value of 1 - β²/4 + β⁴/384 at β = 1. *)
 
 (** Complete summary *)
 Theorem yang_mills_complete_summary :
@@ -299,7 +299,7 @@ Theorem yang_mills_complete_summary :
   (* Gap ratio bounded *) (gap_ratio 1 < 1 /\ gap_ratio 2 < 1) /\
   (* Physical energy positive *) (0 < physical_energy 1 1 /\ 0 < physical_energy 1 2) /\
   (* Wightman QFT exists *) (exists qft : WightmanQFT, 0 < wqft_gap qft) /\
-  (* OS1-5 all proved *)
+  (* Five properties named after OS1-5 *)
   ((forall J j t_sep, exists num denom : Q,
     full_correlation J t_sep j 1 0 == num / denom /\ 0 < denom) /\
    (forall J t_sep, Qabs (full_correlation J t_sep 1 1 0) <= 1) /\

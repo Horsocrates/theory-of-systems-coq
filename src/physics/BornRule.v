@@ -9,7 +9,7 @@
 (*                                                                          *)
 (*  Elements: born_prob, born_expectation, transition amplitudes            *)
 (*  Roles:    probability → measurement prediction in quantum mechanics    *)
-(*  Rules:    0 ≤ P ≤ 1 (from Cauchy-Schwarz), orthogonal → P = 0         *)
+(*  Rules:    0 ≤ P ≤ ⟨s1|s1⟩·⟨s2|s2⟩ (≤ 1 at norm 1), orthogonal → P = 0    *)
 (*  Status:   probability | expectation | amplitude                        *)
 (*                                                                          *)
 (*  STATUS: 13 Qed, 0 Admitted                                             *)
@@ -34,7 +34,7 @@ From ToS Require Import physics.QObservable.
 (* ========================================================================= *)
 
 (** Born probability: |⟨s1|s2⟩|² at step k.
-    This is the probability amplitude squared for the transition s1 → s2. *)
+    A probability for states of norm 1; the definition itself sets no norm condition. *)
 Definition born_prob_at {dim} (s1 s2 : QState dim) (k : nat) : Q :=
   state_ip_at s1 s2 k * state_ip_at s1 s2 k.
 

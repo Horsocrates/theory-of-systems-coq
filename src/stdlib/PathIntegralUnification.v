@@ -1,4 +1,4 @@
-(* PathIntegralUnification.v — Partition functions = Z from I1 *)
+(* PathIntegralUnification.v — the ratio I1/I0 at beta=1, M=1 equals 9/20 under three definitions *)
 From Stdlib Require Import QArith QArith_base Lia. From Stdlib Require Import Lqa.
 From ToS Require Import stdlib.I1_FormalPathIntegral.
 From ToS Require Import stdlib.I1_CorrelationFromZ.

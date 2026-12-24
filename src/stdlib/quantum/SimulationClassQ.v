@@ -1,8 +1,8 @@
-(** * SimulationClassQ.v — Classical vs quantum simulation classification
+(** * SimulationClassQ.v — Two labels assigned by the sign of a gap
 
-    Elements: spectral gap, simulation complexity class
-    Roles:    gap > 0 implies classically efficient; gap = 0 needs quantum
-    Rules:    gapped -> ClassicalEfficient; gapless -> QuantumAdvantage
+    Elements: a rational gap, two labels ClassicalEfficient / QuantumAdvantage
+    Roles:    the label is set by definition; computational cost is a horizon
+    Rules:    0 < gap -> ClassicalEfficient; otherwise -> QuantumAdvantage
     Status:   verified | quantum simulation
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -28,11 +28,11 @@ Definition simulation_class (gap : Q) : SimulationComplexity :=
 
 (** ---- Concrete classifications ---- *)
 
-(** Ising model with gap 9/37 -> classically simulable *)
+(** The label of the number 9/37 (named after the Ising example) *)
 Theorem ising_classical : simulation_class (9#37) = ClassicalEfficient.
 Proof. simpl. reflexivity. Qed.
 
-(** Critical system with gap = 0 -> quantum advantage *)
+(** The label of the number 0 *)
 Theorem critical_quantum : simulation_class 0 = QuantumAdvantage.
 Proof. simpl. reflexivity. Qed.
 
@@ -56,7 +56,7 @@ Proof. simpl. reflexivity. Qed.
 Theorem zero_gap_bool : Qlt_bool 0 0 = false.
 Proof. simpl. reflexivity. Qed.
 
-(** Gapped -> classically efficient (general) *)
+(** From the label back to the test: ClassicalEfficient gives 0 < gap *)
 Theorem gapped_implies_classical : forall gap,
   simulation_class gap = ClassicalEfficient ->
   Qlt_bool 0 gap = true.
@@ -74,6 +74,6 @@ Proof.
   destruct (Qlt_bool 0 gap); [discriminate | reflexivity].
 Qed.
 
-(** Graphene at Dirac point: gapless *)
+(** The label of 0 once more (named after graphene at the Dirac point) *)
 Theorem graphene_quantum : simulation_class 0 = QuantumAdvantage.
 Proof. simpl. reflexivity. Qed.

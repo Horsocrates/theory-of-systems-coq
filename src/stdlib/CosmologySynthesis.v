@@ -28,7 +28,7 @@ Proof.
   exact hubble_Lambda1_pos.
 Qed.
 
-(** Bounce avoids singularity *)
+(** The bounce formula never goes below a_min *)
 Lemma bounce_safe : forall a_min H t,
   0 < a_min -> 0 <= H ->
   a_min <= bounce_process a_min H t.
@@ -36,12 +36,12 @@ Proof.
   apply bounce_no_singularity.
 Qed.
 
-(** Combined: quantum cosmology has no singularity and finite observables *)
+(** Combined: four properties of the given formulas *)
 Theorem quantum_cosmology_summary :
-  (* WDW: zero wf is a solution *)
+  (* WDW: the operator sends the zero function to zero *)
   (forall Lambda da n, 0 < da ->
     wdw_hamiltonian Lambda (fun _ => 0) da n == 0) /\
-  (* Bounce: no singularity *)
+  (* Bounce: the size stays at or above a_min *)
   (forall a_min H t, 0 < a_min -> 0 <= H ->
     a_min <= bounce_process a_min H t) /\
   (* Bounce: symmetric *)
@@ -57,7 +57,7 @@ Proof.
   - exact hubble_Lambda1_pos.
 Qed.
 
-(** Classical limit: bounce approaches classical Friedmann for large a *)
+(** Value at t=0: the bounce formula equals a_min *)
 Theorem classical_limit_bounce : forall a_min H,
   0 < a_min -> 0 < H ->
   bounce_process a_min H 0 == a_min.

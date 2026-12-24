@@ -1,7 +1,7 @@
 (** * SU3Lattice3D.v -- SU(3) on 3D lattice: combined transfer
     Elements: su3_spatial_penalty, su3_combined, gap_su3_3d
-    Roles:    3+1D = temporal transfer × spatial penalty
-    Rules:    t^{3+1D} = t(β) · (1 - C₂·β_s), gap > 0 for physical params
+    Roles:    3+1D = temporal transfer × spatial penalty (by definition)
+    Rules:    t^{3+1D} = t(β) · (1 - C₂·β_s); gap > 0 at β = 1, β_s = 0 and 1/100
     Status:   Gauge
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -18,7 +18,7 @@ Open Scope Q_scope.
 (*  SPATIAL PENALTY                                                    *)
 (* ================================================================== *)
 
-(** Spatial suppression: exp(-C₂·β_s) ≈ 1 - C₂·β_s (linear approx) *)
+(** The factor 1 - C₂·β_s, the linear part of exp(-C₂·β_s) (a role-limit) *)
 Definition su3_spatial_penalty (p q : nat) (beta_s : Q) : Q :=
   1 - su3_casimir p q * beta_s.
 
@@ -38,7 +38,7 @@ Proof.
   unfold su3_spatial_penalty. rewrite casimir_adjoint. ring.
 Qed.
 
-(** Adjoint suppressed more than fundamental *)
+(** Adjoint suppressed more than fundamental, at β_s = 1/100 *)
 Lemma penalty_hierarchy :
   su3_spatial_penalty 1 1 (1#100) < su3_spatial_penalty 1 0 (1#100).
 Proof.
@@ -94,7 +94,7 @@ Qed.
 Lemma gap_su3_3d_positive_1_0 : 0 < gap_su3_3d 1 0.
 Proof. rewrite gap_su3_3d_at_1_0. lra. Qed.
 
-(** With spatial coupling: gap increases (spatial penalty reduces fundamental) *)
+(** From β_s = 0 to β_s = 1/100 the gap increases (β = 1) *)
 Lemma gap_3d_gt_1d :
   gap_su3_3d 1 (1#100) > gap_su3_3d 1 0.
 Proof.

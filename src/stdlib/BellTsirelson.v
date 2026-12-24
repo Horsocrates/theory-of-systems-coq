@@ -1,5 +1,5 @@
-(** * BellTsirelson.v — Bell / CHSH and the Tsirelson bound over ℚ: the nonlocal
-      VIOLATION is rational (an Element), only the MAXIMUM 2√2 is a role-limit.
+(** * BellTsirelson.v — Bell / CHSH over ℚ: a rational value above the classical bound
+      (an Element); the Tsirelson value 2√2 is a role-limit (that it is the maximum: quoted).
 
     Elements: rational correlations (4/5, −44/125); the local bound 2; the rational
               CHSH violation 344/125; the 3-4-5 Pythagorean angle (L1 + P4)
@@ -10,25 +10,25 @@
               classical CHSH² = 4; the quantum correlation = cos(angle); the
               Chebyshev identity cos3θ = 4cos³θ − 3cosθ; (2√2)² = 8
 
-    Bell's theorem, read through the finitization boundary, splits unexpectedly.
-      · CLASSICAL BOUND = 2.  For ±1 deterministic local strategies CHSH² = 4
-        identically (the cross term b₀²−b₁² vanishes).  The local-realistic bound is
-        the rational integer 2 — an Element.
-      · THE VIOLATION IS ALREADY AN ELEMENT.  A RATIONAL measurement configuration —
-        the 3-4-5 angle (cosθ = 4/5, straight from the Pythagorean triples) — gives
-        CHSH = 344/125 ≈ 2.752 > 2, entirely rational.  So beating the classical
-        bound needs NO continuum; quantum nonlocality is finitely actual.
-      · ONLY THE MAXIMUM IS A ROLE-LIMIT.  The Tsirelson bound 2√2 has (2√2)² = 8,
-        irrational (via no_rational_sqrt2) — the EXTREMAL value is a non-terminating
-        process.  The continuum enters only at the optimum, not in the violation.
+    What the file proves, read through the finitization boundary.
+      · CLASSICAL VALUE.  For ±1 deterministic local strategies CHSH² = 4
+        identically (the cross term b₀²−b₁² vanishes), so CHSH = 2 or -2: a rational
+        Element.  Mixtures of strategies are not treated here.
+      · THE VIOLATION IS RATIONAL.  With the 3-4-5 angle (cosθ = 4/5) the
+        correlations 4/5, 4/5, 4/5, -44/125 give CHSH = 344/125 = 2.752 > 2.
+        That a correlation is the cosine of an angle is taken from physics; no
+        quantum state is defined in this file.
+      · 2√2 IS A ROLE-LIMIT.  (2√2)² = 8, and no rational has the square 8
+        (via no_rational_sqrt2).  That 2√2 is the largest quantum value
+        (Tsirelson) is quoted, not proved here.
 
-    This dissolves a Bell mystery in our frame: "does quantum nonlocality require the
-    continuum?" — NO.  The violation is achievable with rational correlations (an
-    Element); √2 appears only in the maximal (Tsirelson) value (a role-limit).  The
-    3-4-5 Pythagorean angle delivering the rational violation answers Gisin's
-    "Pythagorean no-go" directly: the boundary runs through Bell, with the rational
-    statistics and the achievable violation finitely actual and only the optimal
-    bound a role-limit.
+    The reading: to exceed 2, rational correlations are enough (an Element); √2 enters
+    only with the value 2√2 (a role-limit).  The four angles used are θ, θ, θ, 3θ with
+    cosθ = 4/5, and all four cosines are rational.  Whether the settings themselves
+    can be described over ℚ, and the relation to Gisin's question on Pythagorean
+    angles, are not examined in this file.
+
+    So the statement is about numbers: 344/125 > 2, and 8 has no rational root.
 
     ============ E/R/R разбор ============
       Rules (L5): функционал CHSH; a²=1 ⟹ классич²=4; квантовая корреляция = cos;
@@ -36,9 +36,9 @@
       Roles (L4): локально-реалистическая граница (Element) vs максимум Цирельсона
                   (role-limit); рациональное нарушение 3-4-5 = свидетель Element-стороны.
       Elements  : рациональные корреляции (4/5, −44/125), граница 2, нарушение 344/125.
-    ДИАГНОСТИКА (P4): нелокальность (превышение 2) конечно-актуальна — достижима
-    рациональными корреляциями; только максимум 2√2 = role-limit (√2). Граница финитизации
-    проходит сквозь Белл; для нарушения континуум не нужен.
+    ДИАГНОСТИКА (P4): значение выше 2 получено рациональными корреляциями 4/5 и −44/125;
+    2√2 = role-limit (рационального числа с квадратом 8 нет). Квантовое состояние
+    в файле не определено; вывод о континууме — чтение, а не утверждение файла.
 
     STATUS: 6 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -65,8 +65,8 @@ Proof.
   apply Qmult_integral in Hf. destruct Hf as [H1 | H2]; [ left | right ]; lra.
 Qed.
 
-(** For ±1 deterministic local outcomes, CHSH² = 4 exactly: the local-realistic
-    bound is the rational Element 2.  (Correlations Eᵢⱼ = aᵢ·bⱼ.) *)
+(** For ±1 deterministic local outcomes, CHSH² = 4 exactly: CHSH = 2 or -2, a rational
+    Element.  (Correlations Eᵢⱼ = aᵢ·bⱼ; mixtures of strategies are not treated.) *)
 Theorem chsh_classical_sq : forall a0 a1 b0 b1 : Q,
   a0*a0 == 1 -> a1*a1 == 1 -> b0*b0 == 1 -> b1*b1 == 1 ->
   chsh (a0*b0) (a0*b1) (a1*b0) (a1*b1) * chsh (a0*b0) (a0*b1) (a1*b0) (a1*b1) == 4.
@@ -90,10 +90,10 @@ Theorem cos3theta_345 :
   4 * (4#5) * (4#5) * (4#5) - 3 * (4#5) == -(44#125).
 Proof. vm_compute. reflexivity. Qed.
 
-(** ★ A RATIONAL quantum configuration beats the classical bound.  The planar
-    singlet measurement at the 3-4-5 angle gives correlations (4/5, 4/5, 4/5,
-    −44/125), all valid cosines (|E| ≤ 1), and CHSH = 344/125 > 2 — quantum
-    nonlocality is finitely actual, no continuum required. *)
+(** ★ Rational correlations beat the classical value.  The cosines of θ, θ, θ, 3θ for the
+    3-4-5 angle are (4/5, 4/5, 4/5, −44/125), all in [-1, 1], and CHSH = 344/125 > 2.
+    That a singlet pair has such correlations (up to renaming an outcome) is
+    taken from physics. *)
 Theorem chsh_rational_violation :
   chsh (4#5) (4#5) (4#5) (-(44#125)) == 344#125
   /\ 344#125 > 2
@@ -104,8 +104,8 @@ Proof. repeat split; (vm_compute; reflexivity) || lra. Qed.
 (*  Tsirelson: the maximal violation 2√2 is a role-limit                  *)
 (* ===================================================================== *)
 
-(** The Tsirelson bound 2√2 has square 8, which has no rational root (via √2) —
-    the maximal quantum violation is a role-limit, not a rational number. *)
+(** (2√2)² = 8, and no rational has the square 8 (via √2): the Tsirelson value
+    is a role-limit, not a rational number; its maximality is not proved here. *)
 Theorem tsirelson_role_limit : ~ (exists r : Q, r * r == 8).
 Proof.
   intros [r Hr]. apply (no_rational_sqrt2 (r * (1#2))).
@@ -117,9 +117,9 @@ Qed.
 (*  Synthesis                                                             *)
 (* ===================================================================== *)
 
-(** Bell over ℚ in one statement: the classical bound is the rational 2 (CHSH²=4),
-    a rational 3-4-5 config already violates it (344/125 > 2 — nonlocality is an
-    Element), and the maximal violation 2√2 is a role-limit ((2√2)²=8 irrational). *)
+(** Three facts in one statement: CHSH² = 4 for ±1 outcomes, rational correlations with
+    CHSH = 344/125 > 2, and no rational number with the square 8 (the value 2√2
+    is a role-limit). *)
 Theorem bell_tsirelson_synthesis :
   (forall a0 a1 b0 b1 : Q,
      a0*a0 == 1 -> a1*a1 == 1 -> b0*b0 == 1 -> b1*b1 == 1 ->

@@ -1,7 +1,7 @@
 (* ProcessUncertainty.v *)
-(* Uncertainty Relations from Non-Commuting Operators *)
-(* E: Position/momentum operators, commutator, expectation *)
-(* R: Structural role — noncommutativity forces uncertainty *)
+(* Commutator, Means and Variances of Two Pauli Matrices *)
+(* E: sigma_x, sigma_z, a 3x3 tridiagonal table, commutator, expectation, variance *)
+(* R: Structural role — two non-commuting tables; no uncertainty relation is proved *)
 (* R: Concrete commutator values, expectation calculations *)
 
 From Stdlib Require Import QArith Qabs List.
@@ -11,7 +11,7 @@ Open Scope Q_scope.
 From ToS Require Import stdlib.ProcessHilbert.
 From ToS Require Import stdlib.ProcessOperatorH.
 
-(** Use sigma_x as "position" and sigma_z as "momentum" — both Hermitian *)
+(** sigma_x and sigma_z in the parts of position and momentum — both Hermitian *)
 (** Their commutator [sigma_x, sigma_z] is nonzero *)
 
 (** ---- Commutator [sigma_x, sigma_z] ---- *)

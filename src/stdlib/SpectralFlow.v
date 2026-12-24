@@ -2,7 +2,7 @@
 (* Spectral Flow via Tridiagonal Matrices *)
 (* E: Tridiagonal adjacency of path graph, trace, trace of squares *)
 (* R: Structural role — spectral invariants from matrix traces *)
-(* R: Trace = 0 for all path graphs, trace(A^2) = 2*(K-1) *)
+(* R: Trace = 0 and trace(A^2) = 2*(K-1), checked at K = 2, 3, 4, 5 *)
 
 From Stdlib Require Import QArith Qabs List.
 Import ListNotations.
@@ -24,7 +24,7 @@ Definition trace_sq_tridiag (K : nat) : Q :=
     acc + fold_left (fun acc2 j => acc2 + tridiag K i j * tridiag K j i) (seq 0 K) 0
   ) (seq 0 K) 0.
 
-(** ---- Trace = 0 for all path graphs (no self-loops) ---- *)
+(** ---- Trace = 0 at K = 2, 3, 4, 5 (no self-loops) ---- *)
 
 Lemma trace_tridiag_2 : trace_tridiag 2 == 0.
 Proof. vm_compute. reflexivity. Qed.
@@ -38,7 +38,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma trace_tridiag_5 : trace_tridiag 5 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** ---- Trace(A^2) = 2*(K-1) = number of edges * 2 ---- *)
+(** ---- Trace(A^2) = 2*(K-1) (twice the edges) at K = 2, 3, 4, 5 ---- *)
 
 Lemma trace_sq_tridiag_2 : trace_sq_tridiag 2 == 2.
 Proof. vm_compute. reflexivity. Qed.
@@ -52,7 +52,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma trace_sq_tridiag_5 : trace_sq_tridiag 5 == 8.
 Proof. vm_compute. reflexivity. Qed.
 
-(** ---- Spectral flow: trace(A^2) grows linearly ---- *)
+(** ---- Two steps of trace(A^2): the difference is 2 ---- *)
 
 Lemma spectral_flow_step_3_4 :
   trace_sq_tridiag 4 - trace_sq_tridiag 3 == 2.

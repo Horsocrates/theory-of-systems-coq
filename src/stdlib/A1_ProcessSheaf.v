@@ -1,7 +1,7 @@
-(** * A1_ProcessSheaf.v -- Sheaf on Spec(ProcessRing)
-    Elements: local_section, global_section, restriction, gluing
-    Roles:    Structure sheaf assigns Q-values to each K; global sections = processes
-    Rules:    Restriction = evaluation truncation; gluing recovers the process
+(** * A1_ProcessSheaf.v -- Initial segments of a process (sheaf wording)
+    Elements: local_section, global_section, restrict, sections_agree
+    Roles:    local_section N = values at K <= N; global_section = a process
+    Rules:    Restriction = evaluation truncation; gluing of a family is not proved
     Status:   complete
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -62,12 +62,12 @@ Proof.
   intros f N1 N2 K H1 H2. unfold restrict. lra.
 Qed.
 
-(** Gluing: if local sections come from a process, they glue back *)
+(** The same statement as restrict_eval; gluing of a family is not proved here *)
 Lemma gluing_from_process : forall (f : global_section) N K (HK : (K <= N)%nat),
   restrict f N K HK == f K.
 Proof. intros. unfold restrict. lra. Qed.
 
-(** Locality: a process is determined by its restrictions *)
+(** Equal processes have equal restrictions (locality is the converse; not proved) *)
 Lemma locality : forall (f g : global_section),
   (forall K, f K == g K) ->
   forall N K (HK : (K <= N)%nat),
@@ -85,7 +85,7 @@ Proof.
   intros. unfold restrict, const_section, const_process. lra.
 Qed.
 
-(** Sheaf condition: global sections form a ring *)
+(** The sum of processes is taken step by step; the last premise is not used *)
 Lemma sheaf_ring_structure : forall f g K,
   (global_section -> global_section -> global_section) ->
   process_add f g K == f K + g K.
@@ -93,4 +93,4 @@ Proof.
   intros. unfold process_add. lra.
 Qed.
 
-Definition process_sheaf_count := 10%nat.
+(* 24.12.2026: the counter process_sheaf_count := 10 was removed: it did not equal the number of statements proved in this file (8). *)

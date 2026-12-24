@@ -32,7 +32,7 @@ From ToS Require Import stdlib.FormalLanguages.
 (** ** Cross-Module Examples                                          *)
 (* ================================================================= *)
 
-(** 1. Sieve produces primes: gcd of any two sieve results is 1 *)
+(** 1. 2 and 3 are coprime *)
 Lemma sieve_primes_coprime_2_3 : coprime 2 3.
 Proof. reflexivity. Qed.
 

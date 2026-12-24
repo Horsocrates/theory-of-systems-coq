@@ -1,7 +1,7 @@
-(** * SharkovskiiHigherDim.v — Sharkovskii fails in dimension >= 2
-    Elements: 2D maps (cyclic permutation, negation, shear)
-    Roles:    period structure without forcing
-    Rules:    period-3 does NOT imply chaos in 2D (counterexample: rotation)
+(** * SharkovskiiHigherDim.v — A period-3 vector of a cyclic permutation
+    Elements: maps of vectors (cyclic permutation in 3D, negation and shear in 2D)
+    Roles:    period structure without forcing, checked on single vectors
+    Rules:    [1;0;0] returns after 3 steps and not after 2; chaos is not defined here
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -10,7 +10,7 @@ From Stdlib Require Import Lqa.
 Import ListNotations.
 Open Scope Q_scope.
 
-(** Cyclic permutation of 3 elements: period 3, no chaos *)
+(** Cyclic permutation of 3 coordinates; [1;0;0] has period 3 *)
 Definition cyclic3 (v : list Q) : list Q :=
   match v with
   | a :: b :: c :: nil => c :: a :: b :: nil
@@ -33,7 +33,7 @@ Lemma cyclic3_period3 :
   cyclic3 [0; 0; 1] = [1; 0; 0].
 Proof. repeat split; reflexivity. Qed.
 
-(** 2D negation: (x,y) -> (-x, -y). Period 2 everywhere except origin. *)
+(** 2D negation: (x,y) -> (-x, -y). Period 2 is checked at (1,2). *)
 Definition negate_2d (x y : Q) : Q * Q := (-x, -y).
 
 Lemma negate_period_2 :
@@ -47,7 +47,7 @@ Qed.
 Lemma negate_fixed_origin : negate_2d 0 0 = (0, 0).
 Proof. unfold negate_2d. f_equal; ring. Qed.
 
-(** 2D shear map: (x,y) -> (x+y, y). No periodic orbits except fixed points *)
+(** 2D shear map: (x,y) -> (x+y, y). That only fixed points return is not proved here *)
 Definition shear (x y : Q) : Q * Q := (x + y, y).
 
 Lemma shear_iterate2 :
@@ -59,7 +59,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma shear_fixed : shear 5 0 = (5, 0).
 Proof. unfold shear. f_equal; ring. Qed.
 
-(** KEY: In 2D, period-3 map (cyclic3) has NO period-2 orbits *)
+(** In 3D: under cyclic3 the vector [1;0;0] does not return after 2 steps *)
 (** Cyclic3 applied twice: [1;0;0] -> [0;1;0] -> [0;0;1] (not back to start) *)
 Lemma cyclic3_no_period2 :
   cyclic3 (cyclic3 [1; 0; 0]) = [0; 0; 1] /\
@@ -70,7 +70,7 @@ Proof.
   - intro H. discriminate.
 Qed.
 
-(** Synthesis: Sharkovskii fails in higher dimensions *)
+(** Summary: values of cyclic3 on one orbit and one value of the negation *)
 Theorem higher_dim_no_sharkovskii :
   (* Period-3 exists (cyclic permutation) *)
   cyclic3 [1; 0; 0] = [0; 1; 0] /\
@@ -78,7 +78,7 @@ Theorem higher_dim_no_sharkovskii :
   cyclic3 [0; 0; 1] = [1; 0; 0] /\
   (* But no period-2: cyclic3^2 ≠ identity on [1;0;0] *)
   cyclic3 (cyclic3 [1; 0; 0]) <> [1; 0; 0] /\
-  (* 2D negation: period-2, no period-3 *)
+  (* 2D negation: its value at (1,2) *)
   negate_2d 1 2 = (-(1), -(2)).
 Proof.
   repeat split; try reflexivity.

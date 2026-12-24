@@ -1,7 +1,7 @@
-(** * LaplacianAllConstantsSynthesis.v — Grand Synthesis: All Constants from Laplacian
-    Elements: Tridiagonal spectrum, distinction², boundary conditions, constants
-    Roles:    Unify Chebyshev connection, constant emergence, reappearance, π derivation
-    Rules:    One operator (Δ²) + boundaries → 1, √2, φ, √3, π — all fundamental constants
+(** * LaplacianAllConstantsSynthesis.v — Characteristic Polynomials and Rational Identities
+    E/R/R (intended): Elements = tridiagonal spectrum, distinction², boundary conditions, constants;
+    Roles = Chebyshev link, emergence, reappearance, π derivation; Rules = Δ² + boundaries → 1, √2, φ, √3, π;
+    in the file: characteristic polynomials at K=2,3,4, rational identities, 12 mod 3, 4, 6, and 9 < 39/4
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -23,17 +23,17 @@ Open Scope Q_scope.
 (*  GRAND SYNTHESIS: ALL CONSTANTS FROM ONE OPERATOR                   *)
 (*                                                                     *)
 (*  The discrete Laplacian (second distinction) on a finite interval   *)
-(*  produces ALL fundamental mathematical constants:                   *)
-(*                                                                     *)
+(*  is 2 - A up to sign, A = the path matrix (0 on the diagonal).     *)
+(*  Known spectra of A (formulas, not proved here):                   *)
 (*  K=2: eigenvalues ±1             → constant 1                      *)
-(*  K=3: eigenvalues 0, ±√2        → constant √2                     *)
-(*  K=4: eigenvalues ±φ, ±1/φ      → golden ratio φ                  *)
-(*  K=5: eigenvalues 0, ±1, ±√3    → constant √3                     *)
-(*  K→∞: λ₁·(K+1)² → π²           → constant π                      *)
-(*                                                                     *)
-(*  This is not coincidence. The Chebyshev recurrence forces           *)
-(*  eigenvalues to be 2cos(jπ/(K+1)), which encodes ALL algebraic     *)
-(*  and transcendental constants through regular polygon geometry.     *)
+(*  K=3: eigenvalues 0, ±√2        → role-limit √2                    *)
+(*  K=4: eigenvalues ±φ, ±1/φ      → role-limit φ (golden ratio)      *)
+(*  K=5: eigenvalues 0, ±1, ±√3    → role-limit √3                    *)
+(*  K→∞: λ₁·(K+1)² → π², λ₁ of 2 - A → role-limit π²                  *)
+(*                                                                    *)
+(*  The known formula for A is 2cos(jπ/(K+1)), j-th eigenvalue.       *)
+(*  In the file: the characteristic polynomials for K=2,3,4 and       *)
+(*  rational identities; no eigenvalue, no role-limit is stated.      *)
 (* ================================================================== *)
 
 (** Fact 1: Char polys verified for K=2,3,4 *)
@@ -49,7 +49,7 @@ Qed.
 Theorem fact_K2_has_1 : 1 * 1 - 1 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Fact 3: K=4 discriminant = 5, giving φ *)
+(** Fact 3: 3² - 4·1 = 5, the discriminant of t² - 3t + 1 (K=4, t = λ²); φ itself is a role-limit *)
 Theorem fact_K4_gives_phi : 3 * 3 - 4 * 1 == 5.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -58,7 +58,7 @@ Theorem fact_K5_two_constants :
   (1 - 4 + 3 == 0) /\ (3 * 3 - 4 * 3 + 3 == 0).
 Proof. split; vm_compute; reflexivity. Qed.
 
-(** Fact 5: K=11 (K+1=12) contains ALL small constants *)
+(** Fact 5: 12 = K+1 at K=11 is divisible by 3, 4 and 6 (the cases of 1, √2, √3; φ needs 5) *)
 Theorem fact_K11_accumulation :
   (12 mod 3 = 0)%nat /\ (12 mod 4 = 0)%nat /\ (12 mod 6 = 0)%nat.
 Proof. simpl. auto. Qed.
@@ -72,7 +72,7 @@ Proof.
   repeat split; vm_compute; reflexivity.
 Qed.
 
-(** Fact 7: π² approximated from below, converging *)
+(** Fact 7: 9 < 39/4, a comparison of two fractions; π² is a role-limit, convergence is not proved *)
 Theorem fact_pi_convergence : 9 < 39#4.
 Proof. lra. Qed.
 
@@ -80,31 +80,31 @@ Proof. lra. Qed.
 (*  THE GRAND THEOREM                                                  *)
 (* ================================================================== *)
 
-(** From one operator (Δ²) on finite intervals with boundary conditions,
-    all fundamental constants emerge:
-    - 1 from K=2 (triangle)
-    - √2 from K=3 (square)
-    - φ from K=4 (pentagon, discriminant 5)
-    - √3 from K=5 (hexagon)
-    - π from K→∞ (circle as limit of polygons)
+(** Seven facts gathered in one conjunction:
+    - the coefficient list of the characteristic polynomial at K=2
+    - 1² - 1 = 0
+    - 3² - 4·1 = 5
+    - 3² - 4·3 + 3 = 0
+    - 12 mod 3 = 0 and 12 mod 4 = 0
+    - the second difference of n² at n = 1 equals 2
 
-    The constants reappear periodically (divisibility of K+1),
-    accumulate at LCM points (K=11 has 1,√2,√3 simultaneously),
-    and converge to π² in the spectral flow limit.
+    Intended reading: K=2, 3, 4, 5 give 1, √2, φ, √3 as eigenvalues,
+    and the spectral flow K→∞ gives π²; √2, φ, √3 and π² are role-limits.
 
-    This is the Laplacian All Constants theorem: the simplest
-    second-order difference operator on the simplest domain
-    generates ALL of classical mathematics' fundamental constants. *)
+    The eigenvalues, the periodic reappearance at multiples of K+1
+    and the limit are not stated in the theorem below.
+
+    *)
 Theorem laplacian_all_constants :
   (* Char poly K=2 verified *)
   char_poly_tridiag 2 = [-(1); 0; 1] /\
   (* K=2 eigenvalue 1 *)
   (1 * 1 - 1 == 0) /\
-  (* K=4 discriminant 5 → φ *)
+  (* 3² - 4·1 = 5 *)
   (3 * 3 - 4 * 1 == 5) /\
-  (* K=5 has eigenvalue √3 *)
+  (* 3 is a root of t² - 4t + 3 *)
   (3 * 3 - 4 * 3 + 3 == 0) /\
-  (* K=11 accumulates 1,√2,√3 *)
+  (* 12 is divisible by 3 and by 4 *)
   (12 mod 3 = 0)%nat /\ (12 mod 4 = 0)%nat /\
   (* Laplacian of quadratic = 2 *)
   (distinction_2 f_quadratic 1%nat == 2).

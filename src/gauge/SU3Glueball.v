@@ -18,8 +18,8 @@ Open Scope Q_scope.
 (*  GLUEBALL MASS                                                      *)
 (* ================================================================== *)
 
-(** Glueball mass m_G = gap in lattice units
-    m_G · a = gap(β). Physical mass: m_G = gap/a *)
+(** The gap 1 - β/6, named glueball mass by definition (lattice units).
+    The physical mass gap/a needs the lattice spacing a: horizon *)
 
 Definition glueball_mass_su3 (beta : Q) : Q :=
   gap_su3 beta.
@@ -40,8 +40,8 @@ Proof. rewrite glueball_at_1. lra. Qed.
 (*  MASS RATIO                                                         *)
 (* ================================================================== *)
 
-(** 0⁺⁺ / 0⁻⁺ mass ratio approximation:
-    ratio = (t₀₀ - t₁₁) / (t₀₀ - t₁₀) *)
+(** Ratio of two gaps: (t₀₀ - t₁₁) / (t₀₀ - t₁₀);
+    the assignment to the states 0⁺⁺ and 0⁻⁺ is not derived *)
 
 Definition mass_ratio_su3 (beta : Q) : Q :=
   (t_trivial_su3 beta - t_adj_su3 beta) /
@@ -61,12 +61,12 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Mass ratio > 1 (excited state heavier) *)
+(** At β = 1 the ratio is > 1: the adjoint gap is the larger one *)
 Lemma mass_ratio_gt_1 : 1 < mass_ratio_su3 1.
 Proof. rewrite mass_ratio_at_1_value. lra. Qed.
 
-(** QCD lattice data: m(0++)/m(0-+) ≈ 1.39
-    Our strong-coupling: 71/60 ≈ 1.183. Same ballpark. *)
+(** Lattice data: m(2++)/m(0++) ≈ 1.39, m(0-+)/m(0++) ≈ 1.50 (numerical values,
+    not theorems). At β = 1 this file gives 71/60 ≈ 1.183, lower by 15 and 21 percent. *)
 
 (* ================================================================== *)
 (*  GLUEBALL MASS DECREASES WITH β                                    *)

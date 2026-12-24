@@ -1,4 +1,4 @@
-(* SpectralSynthesis.v — QM = Spectral Theory on ProcessSpace *)
+(* SpectralSynthesis.v — Six facts about operators on processes; QM is the intended reading *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
@@ -10,29 +10,29 @@ From ToS Require Import stdlib.MeasurementProcessF.
 From ToS Require Import stdlib.ProcessDiscreteOperator.
 Open Scope Q_scope.
 
-(** ★★★ QM = SPECTRAL THEORY ON PROCESSSPACE ★★★
+(** ★★★ QM AS SPECTRAL THEORY ON PROCESSSPACE: THE INTENDED DICTIONARY ★★★
 
-   Hilbert space  = ProcessSpace (process-valued vectors)
-   Observable     = ProcessOperator (linear, self-adjoint)
-   Eigenvalue     = Q number (exact, at each resolution K)
-   Eigenstate     = eigenvector in ProcessSpace
-   Born rule      = Parseval identity in ProcessSpace
-   Measurement    = projection onto eigenbasis
-   Collapse       = L3 (definite outcome)
-   No-cloning     = nonlinearity of projection
+   E/R/R (intended): Elements = values in Q, Roles = state, observable, outcome,
+   Rules = operators on processes; in the file: the six facts of the theorem below
 
-   Transfer matrix = ProcessOperator (gauge theory)
-   Hamiltonian H  = ProcessOperator (energy levels)
-   Schrodinger eq = eigenvalue problem for H
-   Mass gap       = E_1 > 0
+   Hilbert space  ~ ProcessSpace (process-valued vectors)
+   Observable     ~ ProcessOperator (linearity is proved, self-adjointness is not)
+   Eigenvalue     ~ Q number (at a given M, for a diagonal operator)
+   Born rule      ~ psi n * psi n >= 0 (the sum of probabilities is not treated)
+   Measurement    ~ projection onto one component (idempotent)
+   Forward diff   ~ a linear operator on processes
 
-   EXISTING RESULTS = COROLLARIES:
-   HarmonicOscillator: eigenvalue of harmonic_hamiltonian
-   CoulombFull3D: eigenvalue of coulomb_hamiltonian
-   ProcessBornRule: Parseval in ProcessSpace
-   ProcessMeasurement: projection + L3
-   CharacterTransfer: spectrum of transfer ProcessOp
-   mass gap 289/384: eigenvalue of transfer operator *)
+   NOT PROVED HERE (horizon):
+   Parseval identity, collapse as L3, no-cloning,
+   the Schrodinger equation as an eigenvalue problem for H,
+   the oscillator and Coulomb levels as eigenvalues of these operators
+
+   NUMBERS:
+   E_1 = 1 - t_1/t_0 = 18496/21504 = 289/336 at beta = 1, M = 0
+   t_0 - t_1 = 289/384 at the same beta and M (another file);
+     it is a difference of two eigenvalues, not an eigenvalue
+
+   Both are positive; a mass gap as the lattice is refined is a horizon. *)
 
 Theorem quantum_mechanics_unified :
   (* Transfer is linear *)
@@ -46,7 +46,7 @@ Theorem quantum_mechanics_unified :
     projection_onto 0 f K) /\
   (* Forward diff is linear *)
   is_linear forward_diff /\
-  (* Mass gap = 1/8 *)
+  (* First energy at beta = 1, M = 0: 18496/21504 = 289/336 *)
   energy_from_eigenvalue 1 1 0 == 18496 # 21504.
 Proof.
   split; [|split; [|split; [|split; [|split]]]].

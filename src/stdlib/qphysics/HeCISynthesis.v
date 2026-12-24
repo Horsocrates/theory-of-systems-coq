@@ -1,7 +1,7 @@
-(** * HeCISynthesis.v -- Grand synthesis of He CI accuracy results
+(** * HeCISynthesis.v -- He energies with one and two trial functions, gathered
     Elements: combined theorems from HeSlaterBasis through HeConvergenceRate
-    Roles:    Unified view: E_HF < E_CI < 0, variational improvement quantified
-    Rules:    CI lowers energy; convergence with basis size; all over Q
+    Roles:    unified view: one function -729/256, two (second order) -365/128, three: typed-in estimate
+    Rules:    order of these numbers; -729/256 is a one-function energy, above the HF limit -2.8617
     Status:   complete
     STATUS: 7 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -20,8 +20,8 @@ Open Scope Q_scope.
 (*  Part I: Main CI theorem                                            *)
 (* ================================================================== *)
 
-(** THE MAIN RESULT: CI improves over HF for helium.
-    E_CI(PT2) = -365/128 < E_HF = -729/256 < 0. *)
+(** Two trial functions give a lower value than one:
+    E(PT2) = -365/128 < E(one Slater function) = -729/256 < 0; both are above the HF limit -2.8617. *)
 Theorem he_ci_improves_over_hf :
   he_E_2STO < he_E_1STO /\ he_E_1STO < 0.
 Proof.
@@ -50,12 +50,12 @@ Qed.
 (*  Part II: Quantified improvement                                    *)
 (* ================================================================== *)
 
-(** CI improvement is exactly 1/256 hartree *)
+(** The two-function value is lower by exactly 1/256 hartree *)
 Theorem he_ci_improvement_exact :
   he_E_1STO - he_E_2STO == 1#256.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Correlation energy is negative *)
+(** The second-order correction is negative (-1/256; the full correlation energy is about -0.042) *)
 Theorem he_correlation_negative : he_E_corr < 0.
 Proof. exact he_E_corr_negative. Qed.
 
@@ -63,12 +63,12 @@ Proof. exact he_E_corr_negative. Qed.
 (*  Part III: Basis convergence                                        *)
 (* ================================================================== *)
 
-(** Successive improvements diminish *)
+(** The typed-in second gain 1/1024 is less than the first gain 1/256 *)
 Theorem he_convergence_diminishing :
   -(he_delta_23_est) < -(he_delta_12).
 Proof. exact he_improvements_diminish. Qed.
 
-(** CI discriminant is positive (real eigenvalues exist) *)
+(** The CI discriminant is positive (the two eigenvalues are different) *)
 Theorem he_ci_well_posed : 0 < he_CI_disc.
 Proof. exact he_CI_disc_positive. Qed.
 
@@ -84,7 +84,7 @@ Theorem he_ci_grand_summary :
   he_E_1STO < 0 /\
   (* 3. Improvement quantified *)
   he_E_1STO - he_E_2STO == 1#256 /\
-  (* 4. Convergence *)
+  (* 4. The typed-in third value is lower *)
   he_E_3STO_est < he_E_2STO /\
   (* 5. Diminishing returns *)
   -(he_delta_23_est) < -(he_delta_12).

@@ -1,8 +1,8 @@
 (** * GroverSpectralQ.v — Grover's algorithm: diffusion and oracle operators
 
-    Elements: diffusion operator D, oracle operator O, spectral properties
-    Roles:    D amplifies marked state amplitude; O flips marked state
-    Rules:    D_{ij} = 2/K - delta_{ij}; quadratic speedup from spectrum
+    Elements: diffusion matrix D, oracle matrix O, checked entries for K = 4
+    Roles:    D reflects about the mean; O changes the sign of the marked state
+    Rules:    D_{ij} = 2/K - delta_{ij}; spectrum and speedup are a horizon
     Status:   verified | quantum search
 
     STATUS: 15 Qed, 0 Admitted, 0 axioms
@@ -50,10 +50,10 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem grover_O_offdiag : grover_O 0%nat 0%nat 1%nat == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** ---- Quadratic speedup ---- *)
+(** ---- The number K of states ---- *)
 
-(** Classical search needs K queries; quantum needs sqrt(K).
-    We verify K itself as the classical cost. *)
+(** The number K read as a rational. The comparison of K classical
+    queries with sqrt(K) quantum ones is not stated here. *)
 Definition speedup_squared (K : nat) : Q := inject_Z (Z.of_nat K).
 
 Theorem speedup_4 : speedup_squared 4 == 4.

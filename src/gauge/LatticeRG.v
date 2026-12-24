@@ -1,24 +1,24 @@
 (** * LatticeRG.v — Renormalization Group in Character Basis
     Elements: RG eigenvalue squaring, β-function, lattice spacing, process
-    Roles:    proves RG preserves gap, β increases (asymptotic freedom)
-    Rules:    eigenvalue squaring under blocking, physical gap invariance
-    Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    Roles (intended): proves RG preserves gap, β increases (asymptotic freedom)
+    Rules (intended): eigenvalue squaring under blocking, physical gap invariance
+    Status:   the triad is the intent; in the file: gap/spacing is constant under a doubling rule set by definition
+    STATUS: 29 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        LATTICE RG — Renormalization Group in Character Basis                *)
 (*                                                                            *)
-(*  RG = coarse-graining: replace two lattice sites by one.                  *)
-(*  In character basis: eigenvalues square, effective coupling changes.       *)
+(*  RG step here: the two eigenvalues t0, t1 are squared (T·T).              *)
+(*  No new coupling with the squared ratio is computed.                      *)
 (*                                                                            *)
-(*  The β-function: β' = f(β) where f describes how coupling runs           *)
-(*  under one RG step.                                                        *)
+(*  Two rules for β are set by definition: β²/(β+1) and                      *)
+(*  β₀ + n·(11/237)·β₀²; proved are their signs and one step.                *)
 (*                                                                            *)
-(*  For SU(2): asymptotic freedom → β increases under RG (toward continuum) *)
+(*  The running of the SU(2) coupling is a horizon here.                     *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 29 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -126,8 +126,8 @@ Proof.
   lra.
 Qed.
 
-(** RG gap ≥ original gap (at β=1) *)
-(** t₀²−t₁² = (t₀−t₁)(t₀+t₁) ≥ (t₀−t₁)·t₀ ≥ t₀−t₁ since t₀ ≤ 1 *)
+(** RG gap is below the original gap at β=1, though still positive *)
+(** t₀²−t₁² = (t₀−t₁)(t₀+t₁) *)
 (** Actually: (t₀−t₁)(t₀+t₁) vs (t₀−t₁): ratio is t₀+t₁ *)
 (** At β=1: t₀+t₁ = 7/8 + 47/384 = 336/384 + 47/384 = 383/384 < 1 *)
 (** So rg_gap < gap. But rg_gap > 0 which is what matters. *)
@@ -145,8 +145,8 @@ Definition b0_approx : Q := 11 # 237.
 Lemma b0_positive : 0 < b0_approx.
 Proof. unfold b0_approx. lra. Qed.
 
-(** Effective coupling after n RG steps (one-loop):
-    β(n) ≈ β₀/(1 − n·b₀·β₀) *)
+(** A rule set by definition: β²/(β + 1).
+    It is not the one-loop formula β₀/(1 − n·b₀·β₀) *)
 Definition effective_beta (beta : Q) : Q :=
   beta * beta / (beta + 1).
 
@@ -162,15 +162,15 @@ Proof.
   lra.
 Qed.
 
-(** β increases under RG: β' > β for large β *)
+(** For β > 0 this rule decreases β: effective_beta(β) < β *)
 (** effective_beta(β) = β²/(β+1) > β iff β² > β(β+1) = β²+β iff 0 > β *)
 (** This crude formula doesn't capture asymptotic freedom directly *)
 (** Instead: state asymptotic freedom as property *)
 
 Definition asymptotic_freedom : Prop :=
-  (* Under RG (coarse-graining): the effective coupling β increases *)
-  (* This is the defining property of asymptotically free theories *)
-  (* For SU(2): proven via perturbation theory *)
+  (* The sign of the expression (11/237)·β² for β > 0 *)
+  (* The number 11/237 is a typed-in value *)
+  (* The running of the coupling itself is a horizon here *)
   forall beta, 0 < beta -> 0 < b0_approx * beta * beta.
 
 Theorem asymptotic_freedom_holds : asymptotic_freedom.
@@ -349,10 +349,10 @@ Qed.
 (*  Part IV: Process Perspective  (~8 lemmas)                         *)
 (* ================================================================== *)
 
-(** The RG process: {(β_n, gap_n, a_n)}
-    β_n increases (asymptotic freedom)
-    gap_n · a_n = constant (physical gap invariant)
-    a_n → 0 (continuum) *)
+(** The sequences of this file: beta_after_n_steps, gap_n, a_n
+    β₀ is below the value after one step (rule set by definition)
+    gap_n / a_n = constant (both are multiplied by 2^n)
+    a_n = 2^n·a₀ increases *)
 
 Definition rg_process_gap (gap : Q) : Q := 2 * gap.
 Definition rg_process_spacing (a : Q) : Q := 2 * a.
@@ -366,7 +366,7 @@ Proof.
   field. lra.
 Qed.
 
-(** Gap doubles under RG *)
+(** Doubling set by definition; for t₀²−t₁² the factor is t₀+t₁ instead *)
 Lemma rg_gap_doubles : forall gap,
   rg_process_gap gap == 2 * gap.
 Proof. intros gap. unfold rg_process_gap. ring. Qed.
@@ -399,11 +399,11 @@ Proof.
   field. split; lra.
 Qed.
 
-(** P4: the RG process IS the continuum limit
-    No need to take actual a → 0 limit
-    At each RG step: physical gap is well-defined and constant *)
+(** The ratio gap_n/a_n is the same at every n: both are multiplied by 2^n.
+    No limit a → 0 is taken and no continuum theory is defined here:
+    that is a horizon *)
 Theorem p4_continuum_process :
-  (* Under P4: the process {gap_n/a_n} is constant for all n *)
+  (* The ratio gap_n/a_n equals gap0/a0 for all n *)
   forall gap0 a0 n,
     0 < a0 -> 0 < gap0 ->
     gap_after_n_steps gap0 n / lattice_spacing a0 n == gap0 / a0.

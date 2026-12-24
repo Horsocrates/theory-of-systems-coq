@@ -100,8 +100,8 @@ Proof.
   - destruct H as [H1 _]; discriminate H1.
 Qed.
 
-(** ★ Egoism supplies the orientation; joined with trampling the will
-    it lands exactly on the evil pole. *)
+(** ★ Own interest joined with trampling the will is the evil cell;
+    the stance egoism itself does not enter the statement. *)
 Theorem egoism_plus_trampling_is_evil : forall o, o = true -> evil_cell true o = true.
 Proof. intros o H. rewrite H. reflexivity. Qed.
 
@@ -201,8 +201,8 @@ Record Candidate : Type := mkCand { fits : bool; favors_zone : bool }.
 Definition fair_pick (c : Candidate) : bool := fits c.
 Definition egoist_pick (c : Candidate) : bool := favors_zone c.
 
-(** ★ The egoist assignment is unjust: an unfit candidate picked for
-    favoring the zone. *)
+(** ★ The egoist pick can be unjust: for some candidate, unfit but
+    favoring the zone, the two picks disagree. *)
 Theorem egoist_assignment_unjust :
   exists c, fair_pick c = false /\ egoist_pick c = true.
 Proof. exists (mkCand false true). split; reflexivity. Qed.
@@ -215,11 +215,11 @@ Proof. exists (mkCand false true). simpl. discriminate. Qed.
 (** ** 7. Epistemic blindness: the frozen record misses moving truth  *)
 (* ================================================================ *)
 
-(** The living truth about the self moves with the steps. *)
+(** The living truth about the self, modelled by an alternation of two values. *)
 Fixpoint alt (n : nat) : bool :=
   match n with O => false | S k => negb (alt k) end.
 
-(** Egoism freezes the record: the image must stand. *)
+(** The frozen record: a constant. That egoism freezes the record is a reading. *)
 Definition frozen_record : nat -> bool := fun _ => false.
 
 (** A tracking record follows the truth. *)
@@ -236,12 +236,12 @@ Proof.
     simpl. discriminate.
 Qed.
 
-(** The tracking record never misses. *)
+(** The tracking record is alt itself, so it agrees with alt by definition. *)
 Theorem updated_never_misses : forall n, updated_record n = alt n.
 Proof. intro n. reflexivity. Qed.
 
-(** ★ The illusion of self-knowledge: the frozen record stands as
-    knowledge while disagreeing with the truth. *)
+(** ★ The illusion of self-knowledge: the name for a step at which
+    a record disagrees with the truth. *)
 Definition illusion_of_self_knowledge (r : nat -> bool) (n : nat) : Prop :=
   r n <> alt n.
 

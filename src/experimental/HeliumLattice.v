@@ -1,8 +1,8 @@
-(** * HeliumLattice.v — Helium Ground State on Lattice as ToS System
+(** * HeliumLattice.v — Diagonal Elements for Helium on a Lattice as ToS System
     Elements: He atom (Z=2, 2 electrons), diagonal Hamiltonian
     Roles:    nuclear attraction (Z=2), electron-electron repulsion
     Rules:    ground state energy estimate, ionization energy
-    Status:   Dir 1, File 2 of Atomic Physics — FIRST verified He in Coq
+    Status:   Dir 1, File 2 of Atomic Physics
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -71,9 +71,9 @@ Qed.
 (*              GROUND STATE ESTIMATE                                        *)
 (* ========================================================================= *)
 
-(** He ground state estimate: minimum diagonal element.
-    For the simplest estimate, take config (center, center) =
-    both electrons at nucleus. *)
+(** He estimate: the diagonal element at the config (center, center), that is,
+    both electrons at the nucleus. That it is the least one is not proved,
+    and it is not an eigenvalue of the Hamiltonian. *)
 Definition he_ground_estimate (K center : nat) : Q :=
   two_particle_diag Z_He K center center center.
 
@@ -101,7 +101,7 @@ Qed.
 
 (** He ionization energy: energy to remove one electron.
     IE = E(He+) - E(He) where E(He+) = hydrogen-like with Z=2.
-    Textbook He+ ground state = -Z^2/2 = -2.
+    Textbook He+ ground state = -Z^2/2 = -2 (typed-in; the lattice gives 1/8 - 2).
     IE = -2 - E_He *)
 Definition he_ionization (K center : nat) : Q :=
   -(2) - he_ground_estimate K center.
@@ -113,13 +113,13 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Ionization is positive (bound state) *)
+(** The difference 3/4 is positive (read: bound state) *)
 Lemma he_ionization_positive_K3 : 0 < he_ionization 3 1.
 Proof.
   rewrite he_ionization_K3. lra.
 Qed.
 
-(** Ground state is below He+ energy *)
+(** The estimate -11/4 is below the typed-in He+ value -2 *)
 Lemma he_ground_below_ion : he_ground_estimate 3 1 < -(2).
 Proof.
   rewrite he_ground_K3. lra.
@@ -129,7 +129,7 @@ Qed.
 (*              ELECTRON REPULSION RAISES ENERGY                             *)
 (* ========================================================================= *)
 
-(** Without repulsion, energy would be -4 (two independent H-like with Z=2) *)
+(** The same sum without repulsion: 1/4 - 4 = -15/4 at K=3 (textbook value -4) *)
 Definition he_no_repulsion (K center : nat) : Q :=
   kinetic_per_particle K + kinetic_per_particle K +
   nuclear_potential Z_He K center center +
@@ -149,7 +149,7 @@ Proof.
   rewrite he_no_repulsion_K3, he_ground_K3. lra.
 Qed.
 
-(** He is the FIRST multi-electron atom verified on lattice in Coq *)
+(** Summary at K=3: negative estimate, positive difference, repulsion raises the value *)
 Theorem he_first_verified :
   he_ground_estimate 3 1 < 0 /\
   0 < he_ionization 3 1 /\

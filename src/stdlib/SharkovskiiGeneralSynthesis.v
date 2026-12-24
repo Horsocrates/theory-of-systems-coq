@@ -1,8 +1,8 @@
-(** * SharkovskiiGeneralSynthesis.v — Grand synthesis of Sharkovskii theorem
+(** * SharkovskiiGeneralSynthesis.v — One piecewise linear map: points returning in 1..6 steps
     Elements: all Sharkovskii components (Markov graph, forcing, concrete orbits,
               covering, composition, general theorem)
     Roles:    unification of combinatorial and analytical aspects
-    Rules:    period 3 forces all periods — verified through 7 independent paths
+    Rules (intended): period 3 forces all periods; in the file: periods 1 to 6 of the map f_pl
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -22,8 +22,8 @@ Open Scope Q_scope.
 (** ================================================================ *)
 
 (** Lucas numbers count closed walks on the Markov graph.
-    L(n) > 0 means there exist n-cycles, hence period-n orbits.
-    Concrete orbits for periods 1-6 verify this for small n. *)
+    L(n) > 0 gives a closed walk of length n; it may repeat a shorter one.
+    Points returning after 1 to 6 steps are given explicitly. *)
 Theorem lucas_and_orbits :
   (* Lucas positivity: infinite family of periods *)
   (forall n, (lucas n > 0)%Z) /\
@@ -44,11 +44,11 @@ Qed.
 (** ================================================================ *)
 
 (** The Markov adjacency matrix has characteristic polynomial
-    lambda^2 - lambda - 1 = 0, whose root is the golden ratio phi.
-    Lucas numbers satisfy L(n) = phi^n + psi^n where psi = -1/phi.
-    The golden connection links Sharkovskii forcing to algebraic number theory. *)
+    lambda^2 - lambda - 1, whose root is the golden ratio phi (a role-limit).
+    The formula L(n) = phi^n + psi^n, psi = -1/phi, is a textbook fact, not proved here.
+    The theorem gives the determinant, one sum of entries and the covering graph. *)
 Theorem golden_and_markov :
-  (* Adjacency matrix: trace = 1, det = -1 *)
+  (* Adjacency matrix: the second column adds up to 2, det = -1 *)
   (period3_adj O (S O) + period3_adj (S O) (S O) = S (S O))%nat /\
   ((Z.of_nat (period3_adj O O) * Z.of_nat (period3_adj (S O) (S O)) -
     Z.of_nat (period3_adj O (S O)) * Z.of_nat (period3_adj (S O) O)) = -1)%Z /\
@@ -65,7 +65,7 @@ Proof.
 Qed.
 
 (** ================================================================ *)
-(** Part 3: Orbit hierarchy — all periods verified *)
+(** Part 3: Orbit points for periods 1 to 6 *)
 (** ================================================================ *)
 
 (** Concrete orbit points for periods 1 through 6 *)
@@ -126,7 +126,7 @@ Qed.
 (** Part 6: Covering principle + fixed point *)
 (** ================================================================ *)
 
-(** f_pl satisfies the covering lemma: [0,1] is self-covering *)
+(** Four values of f_pl: the ends, the middle and the fixed point 2/3 *)
 Theorem covering_fixed_point :
   f_pl 0 == 1#2 /\ f_pl (1#2) == 1 /\ f_pl 1 == 0 /\
   f_pl (2#3) == 2#3.
@@ -159,12 +159,12 @@ Qed.
 (** Part 8: Grand Sharkovskii synthesis *)
 (** ================================================================ *)
 
-(** The complete Sharkovskii picture for f_pl:
-    - Combinatorial: Markov graph with golden mean eigenvalue
-    - Algebraic: Lucas numbers count cycles, all positive
-    - Analytical: covering lemma guarantees fixed points
-    - Concrete: orbits of periods 1-6 explicitly computed
-    - Forcing: period 3 implies all other periods *)
+(** What the theorem gathers for f_pl:
+    - Combinatorial: three entries of the transition matrix
+    - Algebraic: Lucas numbers are positive for all n
+    - Concrete: points returning after 1 to 6 steps
+    Not proved here: that the covering lemma gives a fixed point in general,
+    and that period 3 implies all other periods *)
 Theorem sharkovskii_grand_synthesis :
   (* Markov graph structure *)
   period3_adj O (S O) = S O /\
@@ -191,7 +191,7 @@ Qed.
 (** Part 9: Sharkovskii tier verification *)
 (** ================================================================ *)
 
-(** Odd periods (strongest forcing tier) *)
+(** The function sharkovskii_tier gives 0 at the odd numbers 3 and 5 *)
 Theorem odd_periods_strongest :
   (sharkovskii_tier 3 = O)%nat /\
   (sharkovskii_tier 5 = O)%nat.
@@ -199,7 +199,7 @@ Proof.
   split; [exact tier_3|exact tier_5].
 Qed.
 
-(** Even period 4 is in weaker tier *)
+(** The function sharkovskii_tier gives 1 at 4 *)
 Theorem even_period_weaker :
   (sharkovskii_tier 4 = S O)%nat.
 Proof. exact tier_4. Qed.

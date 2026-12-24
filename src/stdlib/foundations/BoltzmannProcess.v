@@ -1,13 +1,13 @@
 (* BoltzmannProcess.v *)
-(* Elements: T_bp matrix, symmetric stochastic kernel *)
-(* Roles: transition probabilities for 2-state Boltzmann process *)
-(* Rules: symmetry, stochasticity, concrete computations *)
+(* Elements: T_bp matrix, symmetric, row sums 1 (0 <= p <= 1 is not required) *)
+(* Roles: transition matrix of two states with rational parameter p *)
+(* Rules: symmetry, row sums, concrete computations; no energies or weights *)
 
 From Coq Require Import QArith Lia Lqa.
 
 Open Scope Q_scope.
 
-(* ===== Boltzmann Process: 2x2 Symmetric Stochastic Matrix ===== *)
+(* ===== 2x2 Symmetric Matrix with Row Sums 1 ===== *)
 
 Definition T_bp (p : Q) (i j : nat) : Q :=
   if andb (Nat.eqb i 0%nat) (Nat.eqb j 0%nat) then 1 - p
@@ -72,7 +72,7 @@ Lemma time_symmetric_kernel : forall p,
   T_bp_sq p 0 1 == T_bp_sq p 1 0.
 Proof. exact T_bp_sq_symmetric. Qed.
 
-(* --- Equilibrium: at p=0 identity --- *)
+(* --- At p = 0 row 0 is that of the identity matrix --- *)
 
 Lemma T_bp_identity_00 : T_bp 0 0 0 == 1.
 Proof. vm_compute. reflexivity. Qed.

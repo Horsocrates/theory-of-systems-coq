@@ -1,8 +1,8 @@
-(** * SlaterSynthesis.v — Grand Synthesis of Slater Q-Basis
+(** * SlaterSynthesis.v — Values for H, He and Li on a lattice of three points
     Elements: H/He/Li energy hierarchy, convergence, exact Q computations
-    Roles:    Unify STO lattice results: bound states, Aufbau, convergence
-    Rules:    H: E in (-1/2, 0); He: E < E_H; Li: E < E_He;
-              Padé accuracy improves with M; all computations in exact Q
+    Roles:    Unify STO lattice results: signs, order of levels, values of the Padé fraction
+    Rules:    H: E in (-1/2, 0); one electron: E(Li) < E(He) < E(H);
+              1 - pade22 grows over 1/5, 1/4, 1/3; all computations in exact Q
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -21,8 +21,8 @@ From ToS Require Import stdlib.SlaterHelium.
 From ToS Require Import stdlib.SlaterLithium.
 
 (* ================================================================== *)
-(*  SYNTHESIS 1: All atoms have negative ground state energy           *)
-(*  H, He, Li all form bound states on the lattice                     *)
+(*  SYNTHESIS 1: Energies of H, He and Li on 3 points are negative    *)
+(*  (values of the lattice formulas)                                  *)
 (* ================================================================== *)
 
 Lemma all_atoms_bound :
@@ -35,8 +35,8 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  SYNTHESIS 2: Energy ordering H > He > Li (more bound with Z)       *)
-(*  Hydrogen is least bound, lithium most bound                        *)
+(*  SYNTHESIS 2: One-electron energies: He below H, Li below He       *)
+(*  (same function and lattice, different nuclear charge)             *)
 (* ================================================================== *)
 
 Lemma energy_ordering_H_He :
@@ -57,15 +57,15 @@ Qed.
 
 (* ================================================================== *)
 (*  SYNTHESIS 3: Hydrogen energy in correct range (-1/2, 0)            *)
-(*  Variational bound above exact ground state                         *)
+(*  Not a variational bound: the lattice has three points             *)
 (* ================================================================== *)
 
 Lemma hydrogen_qualitative : -(1#2) < E_1basis_M3 /\ E_1basis_M3 < 0.
 Proof. exact energy_in_range. Qed.
 
 (* ================================================================== *)
-(*  SYNTHESIS 4: Padé convergence chain                                 *)
-(*  Error at 1/5 < error at 1/4 < error at 1/3                        *)
+(*  SYNTHESIS 4: Values of 1 - pade22(x)                              *)
+(*  at 1/5 less than at 1/4, at 1/4 less than at 1/3                  *)
 (* ================================================================== *)
 
 Lemma pade_convergence_chain :
@@ -74,29 +74,29 @@ Lemma pade_convergence_chain :
 Proof. exact error_chain. Qed.
 
 (* ================================================================== *)
-(*  SYNTHESIS 5: Lithium Aufbau principle verified                     *)
-(*  1s fills before 2s (E_1s < E_2s)                                   *)
+(*  SYNTHESIS 5: Lithium on 3 points: 1s energy below 2s energy       *)
+(*  (E_1s < E_2s)                                                     *)
 (* ================================================================== *)
 
 Lemma aufbau_verified : E_1s_Li < E_2s_Li.
 Proof. exact aufbau_1s_before_2s. Qed.
 
 (* ================================================================== *)
-(*  SYNTHESIS 6: Koopmans theorem — IP > 0 for all atoms              *)
+(*  SYNTHESIS 6: Lithium: minus the 2s energy is positive             *)
 (* ================================================================== *)
 
 Lemma koopmans_Li : 0 < IP_Li.
 Proof. exact IP_Li_pos. Qed.
 
 (* ================================================================== *)
-(*  SYNTHESIS 7: Complete pipeline                                     *)
-(*  STO basis → Padé exp → lattice integrals → Fock matrix →          *)
-(*  eigenvalue → bound state → convergent process                     *)
-(*  All in exact rational arithmetic, zero floating point              *)
+(*  SYNTHESIS 7: Five facts together                                  *)
+(*  Intended line: STO basis → Padé → lattice sums → Fock matrix →    *)
+(*  eigenvalue; refinement of the lattice is a horizon                *)
+(*  All in exact rational arithmetic, zero floating point             *)
 (* ================================================================== *)
 
 Lemma complete_pipeline :
-  (* Padé is accurate *)
+  (* The Padé fraction is 1 at 0 *)
   pade22_local 0 == 1 /\
   (* H is bound *)
   E_1basis_M3 < 0 /\
@@ -104,7 +104,7 @@ Lemma complete_pipeline :
   E_1e_He < E_1e_H /\
   (* Li Aufbau holds *)
   E_1s_Li < E_2s_Li /\
-  (* Convergence improves with lattice *)
+  (* 1 - pade22 is less at 1/4 than at 1/3 *)
   pade_error (1#4) < pade_error (1#3).
 Proof.
   split; [| split; [| split; [| split]]].

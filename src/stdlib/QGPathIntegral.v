@@ -53,4 +53,4 @@ Proof.
   - exact qg_boltzmann_is_fraction.
 Qed.
 
-Definition qg_pi_count := 8%nat.
+(* 24.12.2026: the counter qg_pi_count := 8 was removed: it did not equal the number of statements proved in this file (6). *)

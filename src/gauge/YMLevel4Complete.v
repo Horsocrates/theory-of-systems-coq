@@ -1,28 +1,28 @@
-(** * YMLevel4Complete.v — SU(2) Continuum Mass Gap Synthesis
+(** * YMLevel4Complete.v — Facts on the Lattice Numbers t_0, t_1, (1-r)/a, Collected
     Elements: continuum mass gap, RG invariance, RP, OS axioms
-    Roles:    synthesizes Level 4 results into single theorem
+    Roles:    intended as a synthesis on the continuum mass gap
     Rules:    imports from GapRatio, LatticeRG, ReflectionPositivity, ContinuumGap
-    Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    Status:   the triad is the intent; no continuum limit is taken in the file
+    STATUS: 25 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        YM LEVEL 4 COMPLETE — SU(2) Continuum Mass Gap                       *)
-(*                                                                            *)
-(*  THEOREM: SU(2) Yang-Mills in 3+1D has positive physical mass gap         *)
-(*  that survives the continuum limit.                                        *)
-(*                                                                            *)
-(*  Proof:                                                                    *)
-(*    1. Lattice gap > 0 for all β (Level 3)                                 *)
-(*    2. Gap ratio r = t₁/t₀ < 1 (from Bessel monotonicity)                *)
-(*    3. Under RG: r → r² (contraction → gap strengthens)                   *)
-(*    4. Physical mass m = (1−r)/a is RG-approximately-invariant             *)
-(*    5. RP holds (T positive → Hilbert space exists)                         *)
-(*    6. Cluster property (gap > 0 → exponential decay)                       *)
-(*    7. Continuum m > 0 (from RG invariance + lattice positivity)           *)
-(*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                              *)
+(*  YM LEVEL 4 — Facts on a Lattice Model, Collected                         *)
+(*                                                                           *)
+(*  Proved: (1-r)/a > 0 for numbers r of the model and spacing a > 0.        *)
+(*  The continuum limit and Yang-Mills theory itself are a horizon.          *)
+(*                                                                           *)
+(*  Collected facts:                                                         *)
+(*  1. t_0 - t_1 > 0 at β = 1 and β = 2 (at β = 3 it is negative)            *)
+(*  2. Ratio r = t₁/t₀ in (0,1) at β = 1 and β = 2                           *)
+(*  3. Coarsening of the lattice: r → r² < r, spacing a → 2a                 *)
+(*  4. The mass m = (1−r)/a is then multiplied by (1+r)/2 < 1                *)
+(*  5. f_0² t_0 + f_1² t_1 ≥ 0 at β = 1                                      *)
+(*  6. gap > 0 implies 0 < 1 - (1 - gap)                                     *)
+(*  7. m > 0 after each number n of steps (its limit 0 is not stated)        *)
+(*                                                                           *)
+(*  STATUS: 25 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -96,7 +96,7 @@ Proof.
   - exact mass_positive_beta_2.
 Qed.
 
-(** Step 6: Physical mass RG-approximately-invariant *)
+(** Step 6: one step multiplies the mass by (1+r)/2 (383/672 at β = 1) *)
 Theorem step6_mass_rg_invariant :
   forall r a, 0 < a ->
   physical_mass (rg_ratio_step r) (2 * a) ==
@@ -114,7 +114,7 @@ Proof.
   exact mass_positive_all_rg.
 Qed.
 
-(** Step 8: Reflection positivity on lattice *)
+(** Step 8: a sum of two weighted squares is nonnegative at β = 1 *)
 Theorem step8_reflection_positivity :
   forall (f : nat -> Q),
   0 <= weighted_sum_sq f (fun j => transfer_eigenvalue j 1 0) 1.
@@ -123,17 +123,17 @@ Proof.
   apply rp_holds_beta_1. lia.
 Qed.
 
-(** Step 9: Cluster property from gap *)
+(** Step 9: 1 - (1 - gap) is positive when gap is *)
 Theorem step9_cluster_property :
   forall (gap : Q),
   0 < gap -> 0 < 1 - (1 - gap).
-  (* Cluster property: exponential decay rate = gap *)
-  (* ⟨A(t)B(0)⟩ - ⟨A⟩⟨B⟩ ~ exp(−gap·t) *)
+  (* Arithmetic only: 1 - (1 - gap) = gap; *)
+  (* no correlation occurs in the statement *)
 Proof.
   intros gap Hgap. lra.
 Qed.
 
-(** Step 10: 3+1D mass enhanced by spatial *)
+(** Step 10: (1-r)/a > 0 for the formula with d_sp = 3 and β_s < 3/2 *)
 Theorem step10_spatial_enhancement :
   forall beta_s a,
   0 < beta_s -> 0 < a ->
@@ -147,7 +147,7 @@ Qed.
 (*  Part II: The Main Theorem                                         *)
 (* ================================================================== *)
 
-(** THE YANG-MILLS CONTINUUM MASS GAP THEOREM *)
+(** Eight facts on the numbers of the lattice model, joined *)
 Theorem yang_mills_continuum_mass_gap :
   (* 1. Lattice eigenvalues positive *)
   (0 < t0_M0 1 /\ 0 < t0_M0 2) /\
@@ -160,7 +160,7 @@ Theorem yang_mills_continuum_mass_gap :
   (forall r, 0 < r -> r < 1 -> rg_ratio_step r < r) /\
   (* 5. Physical mass positive *)
   (forall a, 0 < a -> 0 < physical_mass (gap_ratio 1) a) /\
-  (* 6. Mass RG-approximately-invariant *)
+  (* 6. The mass is multiplied by (1+r)/2 at each step *)
   (forall r a, 0 < a ->
     physical_mass (rg_ratio_step r) (2 * a) ==
     (1 + r) / 2 * physical_mass r a) /\
@@ -187,7 +187,7 @@ Qed.
 (*  Part III: Comparison with Millennium Prize  (~10 lemmas)          *)
 (* ================================================================== *)
 
-(** Clay Prize requirement 1: 3+1 dimensions *)
+(** The formula with the parameter d_sp = 3 (Step 10 restated) *)
 Theorem clay_3plus1D :
   (* 3 spatial dimensions (d_sp = 3) *)
   (* Combined ratio uses d_sp = 3 spatial links *)
@@ -199,7 +199,7 @@ Proof.
   exact continuum_mass_gap_3d.
 Qed.
 
-(** Clay Prize requirement 2: SU(2) gauge group *)
+(** t_0 > t_1 at β = 1 and β = 2 (Step 2 restated; no group occurs) *)
 Theorem clay_su2_gauge :
   (* SU(2) characters χ_j(θ) = sin((2j+1)θ)/sin(θ) *)
   (* Used in transfer matrix eigenvalues *)
@@ -209,7 +209,7 @@ Proof.
   exact step2_lattice_gap_positive.
 Qed.
 
-(** Clay Prize requirement 3: Mass gap Δ > 0 *)
+(** (1-r)/a > 0 at β = 1 (Step 5 restated) *)
 Theorem clay_mass_gap_positive :
   forall a, 0 < a ->
   0 < physical_mass (gap_ratio 1) a.
@@ -217,7 +217,7 @@ Proof.
   exact mass_positive_beta_1.
 Qed.
 
-(** Clay Prize requirement 4: Reflection positivity *)
+(** Two weighted squares at β = 1 (Step 8 restated) *)
 Theorem clay_reflection_positivity :
   forall (f : nat -> Q),
   0 <= weighted_sum_sq f (fun j => transfer_eigenvalue j 1 0) 1.
@@ -225,16 +225,16 @@ Proof.
   exact step8_reflection_positivity.
 Qed.
 
-(** Clay Prize requirement 5: Cluster property *)
+(** 1 - (1 - gap) > 0 when gap > 0 (Step 9 restated) *)
 Theorem clay_cluster_property :
   forall beta, 0 < gap_M0 beta ->
-  (* Exponential decay of correlations *)
+  (* No correlation occurs in the statement *)
   0 < 1 - (1 - gap_M0 beta).
 Proof.
   intros beta Hgap. lra.
 Qed.
 
-(** Clay Prize requirement 6: Continuum limit *)
+(** (1-r)/a > 0 after n coarsening steps (Step 7 restated; the spacing grows) *)
 Theorem clay_continuum_limit :
   forall r a n,
   0 < r -> r < 1 -> 0 < a ->
@@ -243,20 +243,20 @@ Proof.
   exact mass_positive_all_rg.
 Qed.
 
-(** Summary: 5 of 7 Clay requirements verified *)
+(** Five facts above, joined; the Clay requirements themselves are a horizon *)
 Theorem millennium_comparison :
-  (* ✅ 3+1 dimensions *)
+  (* the formula with d_sp = 3 *)
   (forall beta_s a, 0 < beta_s -> 0 < a ->
     beta_s * 3 * (2 # 9) < 1 ->
     0 < physical_mass (combined_ratio 1 beta_s 3) a) /\
-  (* ✅ SU(2) gauge group — mass gap from character expansion *)
+  (* t_0 > t_1 at β = 1 and β = 2 *)
   (0 < gap_M0 1 /\ 0 < gap_M0 2) /\
-  (* ✅ Mass gap Δ > 0 *)
+  (* (1-r)/a > 0 at β = 1 *)
   (forall a, 0 < a -> 0 < physical_mass (gap_ratio 1) a) /\
-  (* ✅ Reflection positivity *)
+  (* two weighted squares at β = 1 *)
   (forall (f : nat -> Q),
     0 <= weighted_sum_sq f (fun j => transfer_eigenvalue j 1 0) 1) /\
-  (* ✅ Continuum limit (RG invariance) *)
+  (* (1-r)/a > 0 after n coarsening steps *)
   (forall r a n, 0 < r -> r < 1 -> 0 < a ->
     0 < physical_mass (rg_iterate r n) (lattice_spacing a n)).
 Proof.
@@ -272,11 +272,11 @@ Qed.
 (*  Part IV: What's Still Missing                                     *)
 (* ================================================================== *)
 
-(** OS1 (Analyticity): lattice correlations are polynomial → analytic *)
+(** OS1 (Analyticity) is a horizon; stated is the value of one partial sum *)
 Theorem remaining_os1 :
-  (* Lattice: correlations are finite sums of Boltzmann weights *)
-  (* Therefore analytic in β for β > 0 *)
-  (* Continuum: limit of analytic = analytic (by uniform convergence) *)
+  (* Intended: finite sums of Boltzmann weights, analytic in β *)
+  (* A uniform limit of polynomials on a real interval need not be analytic; *)
+  (* convergence on a complex domain is needed *)
   bessel_partial 0 1 0 == 1.
 Proof. exact (bessel_I0_M0 1). Qed.
 
@@ -287,14 +287,14 @@ Theorem remaining_os2 :
   gap_ratio 1 < 1.
 Proof. exact gap_ratio_lt1_beta_1. Qed.
 
-(** OS3 (Covariance): Euclidean rotation invariance *)
+(** OS3 (Covariance) is a horizon; stated is transfer_is_diagonal *)
 Theorem remaining_os3 :
   (* Lattice: discrete 90° rotational symmetry only *)
   (* Continuum: full SO(4) from lattice limit *)
   transfer_is_diagonal.
 Proof. exact transfer_diagonal_structural. Qed.
 
-(** OS → Wightman reconstruction theorem *)
+(** OS → Wightman reconstruction is a horizon; stated is t_0 > t_1 at β = 1, 2 *)
 Theorem remaining_reconstruction :
   (* Standard result (Osterwalder-Schrader 1973) *)
   (* Formalization: heavy infrastructure (~500 Qed) *)
@@ -305,51 +305,51 @@ Proof. split; [exact gap_at_beta_1_positive | exact gap_at_beta_2_positive]. Qed
 (*  Part V: Level 4 Status and Three Millennium Update               *)
 (* ================================================================== *)
 
-(** Level 4 status *)
+(** The bounds of the ratio r restated *)
 Theorem ym_level4_status :
-  (* Level 4 achievements: *)
-  (* ✅ Gap ratio r = t₁/t₀ in (0,1) at β=1,2 *)
-  (* ✅ RG contraction: r → r² *)
-  (* ✅ Physical mass m = (1-r)/a > 0 *)
-  (* ✅ Mass RG-approximately-invariant: m' = (1+r)/2 · m *)
-  (* ✅ Mass positive at all RG scales *)
-  (* ✅ 3+1D mass enhanced by spatial coupling *)
-  (* ✅ Reflection positivity on lattice *)
-  (* ✅ Cluster property from gap > 0 *)
+  (* Facts of this file: *)
+  (* r = t₁/t₀ in (0,1) at β = 1 and β = 2 *)
+  (* r² < r for 0 < r < 1 *)
+  (* m = (1-r)/a > 0 at β = 1 and β = 2 *)
+  (* m' = (1+r)/2 · m: the mass decreases at each step *)
+  (* m > 0 after each number n of steps *)
+  (* m > 0 for the formula with d_sp = 3 and β_s < 3/2 *)
+  (* two weighted squares are nonnegative at β = 1 *)
+  (* 1 - (1 - gap) > 0 for gap > 0 *)
   (0 < gap_ratio 1 /\ gap_ratio 1 < 1) /\
   (0 < gap_ratio 2 /\ gap_ratio 2 < 1).
 Proof. exact step3_gap_ratio_bounded. Qed.
 
-(** Level 4 achieved *)
+(** t_0 > t_1 at β = 1 and β = 2, restated *)
 Theorem ym_level4_achieved :
-  (* From Level 1 to Level 4: *)
-  (* Level 1: Simplified lattice gap (domain walls, ~950 Qed) *)
-  (* Level 2: Exact SU(2) 1+1D (character expansion, ~130 Qed) *)
-  (* Level 3: Exact SU(2) 3+1D (Clebsch-Gordan, ~121 Qed) *)
-  (* Level 4: Continuum limit (RG invariance, ~140 Qed) *)
-  (* Total Yang-Mills: ~1,340+ Qed *)
+  (* Neighbouring files: *)
+  (* domain walls (a simplified gap); *)
+  (* characters of SU(2) in 1+1D; *)
+  (* Clebsch-Gordan formulas for 3+1D; *)
+  (* coarsening of the lattice *)
+  (* The continuum limit is a horizon *)
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof. exact step2_lattice_gap_positive. Qed.
 
-(** Three Millennium update: Level 4 *)
+(** Three facts on t_0 and t_1 *)
 Theorem three_millennium_level4 :
   (* ═══════════════════════════════════════════════ *)
-  (* YANG-MILLS: Level 4 (Continuum) ACHIEVED       *)
-  (*   ✅ SU(2) gauge group (character expansion)    *)
-  (*   ✅ Wilson action (exact, not approximation)   *)
-  (*   ✅ 3+1 dimensions (Clebsch-Gordan coupling)  *)
-  (*   ✅ Lattice gap > 0 (Bessel + Casimir)        *)
-  (*   ✅ Continuum gap > 0 (RG invariance)         *)
-  (*   ✅ Reflection positivity (T positive)         *)
-  (*   ✅ Cluster property (exponential decay)       *)
-  (*   🔶 Full OS axioms (O1-O3)                    *)
-  (*   🔶 OS → Wightman reconstruction              *)
+  (* Lattice model: facts of this file              *)
+  (*   characters of SU(2) behind the numbers t_j    *)
+  (*   d_sp = 3 as a parameter of a formula          *)
+  (*   t_0 > t_1 at β = 1 and β = 2                  *)
+  (*   (1-r)/a > 0 at each finite step               *)
+  (* Horizon:                                        *)
+  (*   the continuum limit and its gap               *)
+  (*   cluster property for the full theory          *)
+  (*   full OS axioms                                *)
+  (*   OS → Wightman reconstruction                  *)
   (0 < gap_M0 1 /\ 0 < gap_M0 2) /\
 
-  (* NAVIER-STOKES: unchanged *)
+  (* t_1/t_0 < 1 at β = 1 (nothing on Navier-Stokes) *)
   (gap_ratio 1 < 1) /\
 
-  (* RIEMANN: unchanged *)
+  (* t_1/t_0 > 0 at β = 1 (nothing on the zeta function) *)
   (0 < gap_ratio 1).
 Proof.
   split; [|split].

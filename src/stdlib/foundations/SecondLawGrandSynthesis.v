@@ -1,7 +1,7 @@
 (* SecondLawGrandSynthesis.v *)
 (* Elements: grand synthesis of distinction dynamics + second law *)
 (* Roles: connecting nailed sets, distinction prior, doubly stochastic, entropy *)
-(* Rules: the complete chain from L1 symmetry to thermodynamic arrow *)
+(* Rules: properties of T and concrete entropy examples; no derivation from L1 *)
 
 From Coq Require Import QArith Lia Lqa.
 From ToS Require Import stdlib.foundations.NailedSets.
@@ -34,14 +34,14 @@ Lemma synthesis_step3_entropy_increase :
   S2 (3#4) < S2 (apply_T (1#3) (3#4)).
 Proof. vm_compute. reflexivity. Qed.
 
-(* Step 4: Maximum at equilibrium *)
+(* Step 4: The value at 1/2 exceeds the values at 3/4 and 7/12 *)
 Lemma synthesis_step4_equilibrium :
   S2 (3#4) < S2 (1#2) /\ S2 (7#12) < S2 (1#2).
 Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(* Step 5: No past hypothesis needed *)
+(* Step 5: the Past Hypothesis is named natural and assigned 0 extra assumptions *)
 Lemma synthesis_step5_no_PH :
   natural_nail = PH_nail /\
   PH_extra_assumptions = 0%nat.
@@ -49,7 +49,7 @@ Proof.
   split; reflexivity.
 Qed.
 
-(* Step 6: PH is simplest *)
+(* Step 6: PH has the least assigned count *)
 Lemma synthesis_step6_occam :
   (extra_assumptions PH_nail <= extra_assumptions BB_nail)%nat /\
   (extra_assumptions PH_nail <= extra_assumptions TwoNail)%nat.
@@ -65,7 +65,7 @@ Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(* Grand Theorem: The complete chain *)
+(* Summary: properties of T and entropy examples *)
 Theorem second_law_grand_synthesis :
   (* T is symmetric *)
   (forall p, T_distinction p 0 1 == T_distinction p 1 0) /\
@@ -73,7 +73,7 @@ Theorem second_law_grand_synthesis :
   (forall p, T_distinction p 0 0 + T_distinction p 0 1 == 1) /\
   (* Mixing increases entropy (concrete) *)
   S2 (3#4) < S2 (apply_T (1#3) (3#4)) /\
-  (* Equilibrium is max *)
+  (* The value at 1/2 exceeds the value at 3/4 *)
   S2 (3#4) < S2 (1#2) /\
   (* PH is natural *)
   natural_nail = PH_nail.
@@ -86,7 +86,7 @@ Proof.
   - reflexivity.
 Qed.
 
-(* The arrow of time emerges from L1 symmetry *)
+(* Symmetry of T and two examples of entropy non-decrease, side by side *)
 Theorem arrow_of_time_from_symmetry :
   (* Symmetric kernel *)
   (forall p i j, (i < 2)%nat -> (j < 2)%nat ->

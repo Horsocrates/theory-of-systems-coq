@@ -1,7 +1,7 @@
 (** * IsingAsZeta.v — Spectral zeta of Ising transfer matrix
     Elements: ising_spectral_zeta, spectral comparison
-    Roles:    ζ_T(s) = Σ λ_α^{-s} unifies Ising with lattice counting
-    Rules:    Same "sum of inverse eigenvalues" structure
+    Roles:    ζ_T(s) = Σ λ_α^{-s} at s = 1 for two typed-in numbers
+    Rules:    1/λ₊ + 1/λ₋ = (λ₊ + λ₋)/(λ₊ λ₋); other s and lattice counting are not here
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026

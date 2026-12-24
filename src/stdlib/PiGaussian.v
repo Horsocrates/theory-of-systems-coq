@@ -1,6 +1,6 @@
-(** * PiGaussian.v — π from discrete Gaussian sums
+(** * PiGaussian.v — Discrete Gaussian sums with a truncated exponential
     Elements: exp_taylor_q, gaussian_term, gaussian_sum
-    Roles:    S(K,t) = Σ_{n=-K}^{K} e^{-t·n²}, ratio S²/S' → π
+    Roles:    S(K,t) = Σ_{n=-K}^{K} e^{-t·n²}, e^x cut after x^N/N!; π does not occur
     Rules:    exp via Taylor truncation, sum via Fixpoint
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
@@ -72,17 +72,17 @@ Definition gaussian_sum (K : nat) (t : Q) (taylor_terms : nat) : Q :=
 Lemma gaussian_sum_0 : gaussian_sum 0 1 5 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** S(1, t=1) = e^{-1} + e^0 + e^{-1} = 1 + 2·e^{-1} *)
-(** Positive: all terms are Taylor expansions with alternating sign but dominated by 1 *)
+(** S(1, t=1) with N=4: 1 + 2·(3/8) = 7/4 (for comparison 1 + 2·e^{-1} = 1.7358) *)
+(** Positive: the truncated e^{-1} is 3/8 > 0 *)
 Lemma gaussian_sum_1_pos : 0 < gaussian_sum 1 1 4.
 Proof. unfold Qlt. vm_compute. reflexivity. Qed.
 
-(** S(K) is increasing with K (more terms added, all positive for small t) *)
+(** One comparison: S(0) < S(1) at t = 1, N = 4 *)
 Lemma gaussian_sum_increasing :
   gaussian_sum 0 1 4 < gaussian_sum 1 1 4.
 Proof. unfold Qlt. vm_compute. reflexivity. Qed.
 
-(** K=2 sum is larger still *)
+(** K=2, N=4: positive; the value 47/4 is not close to 1.772 (at x=-4 N=4 gives 5) *)
 Lemma gaussian_sum_2_pos : 0 < gaussian_sum 2 1 4.
 Proof. unfold Qlt. vm_compute. reflexivity. Qed.
 
