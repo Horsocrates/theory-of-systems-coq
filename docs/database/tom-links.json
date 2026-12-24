@@ -61884,7 +61884,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
@@ -61906,7 +61906,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
@@ -61928,7 +61928,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
@@ -61950,7 +61950,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
@@ -61972,7 +61972,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
@@ -61994,7 +61994,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
@@ -107883,7 +107883,7 @@
   "checked": "2026-11-23",
   "note": "src/Sqrt2Processes.v (файл главы III.4): три процесса — Ньютона, цепной дроби, деления отрезка — суть процессы Коши с квадратом, стремящимся к 2: newton_gives_sqrt2 (:522), cf_gives_sqrt2 (:525), bisect_gives_sqrt2 (:528); попарно эквивалентны (:538–544). Closed under the global context. О диапазоне «II–IV» — заметки, сомнительное место 1. [Print Assumptions: newton_gives_sqrt2, cf_gives_sqrt2, bisect_gives_sqrt2: Closed under the global context]",
   "lines": [],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-11",
@@ -119821,7 +119821,7 @@
    1079
   ],
   "auto": true,
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -119842,7 +119842,7 @@
   "lines": [
    329
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -119864,7 +119864,7 @@
    330,
    864
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -119950,7 +119950,7 @@
   "lines": [
    355
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -119973,7 +119973,7 @@
    606,
    941
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -119994,7 +119994,7 @@
   "lines": [
    358
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120015,7 +120015,7 @@
   "lines": [
    361
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120036,7 +120036,7 @@
   "lines": [
    361
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120059,7 +120059,7 @@
    607,
    876
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120080,7 +120080,7 @@
   "lines": [
    362
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120088,7 +120088,7 @@
   "line": 362,
   "claim": "Имя `sqrt2_process` в репозитории носит другое — сам ньютонов процесс (файл `QPhysicsProcesses.v`).",
   "theorem": "sqrt2_process",
-  "file": "src/stdlib/qphysics/QPhysicsProcesses.v",
+  "file": "src/stdlib/QPhysicsProcesses.v",
   "file_line": 47,
   "file_num": 1564,
   "kind": "Fixpoint",
@@ -120097,7 +120097,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "Fixpoint sqrt2_process (K : nat) : Q (QPhysicsProcesses.v:47) — функция nat -> Q, не предикат; repo_sqrt2_process_is_newton : forall K, sqrt2_process K = RefinementSqrt.sqrt2_newton K (src/stdlib/qphysics/QPhysicsProcesses.v:151; до 24.12.2026 лемма стояла в src/Sqrt2Processes.v). Closed under the global context.",
+  "note": "Fixpoint sqrt2_process (K : nat) : Q (QPhysicsProcesses.v:47) — функция nat -> Q, не предикат; repo_sqrt2_process_is_newton : forall K, sqrt2_process K = RefinementSqrt.sqrt2_newton K (src/stdlib/QPhysicsProcesses.v:151; до 24.12.2026 лемма стояла в src/Sqrt2Processes.v). Closed under the global context.",
   "lines": [
    362
   ],
@@ -120109,7 +120109,7 @@
   "line": 363,
   "claim": "другое — сам ньютонов процесс (файл `QPhysicsProcesses.v`).",
   "theorem": null,
-  "file": "src/stdlib/qphysics/QPhysicsProcesses.v",
+  "file": "src/stdlib/QPhysicsProcesses.v",
   "file_line": null,
   "file_num": 1564,
   "kind": "файл",
@@ -120314,7 +120314,7 @@
   "lines": [
    556
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120542,7 +120542,7 @@
    608,
    1075
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120582,7 +120582,7 @@
   "checked": "2026-11-13",
   "note": "Третья пара (страница называет две теоремы): cf_bisect_equiv : PC.process_equiv sqrt2_cf sqrt2_bisect (:544) — дописана 14.11 при сверке, чтобы «попарно» стояло теоремами полностью. Closed under the global context.",
   "lines": [],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120603,7 +120603,7 @@
   "lines": [
    617
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120625,7 +120625,7 @@
    617,
    1075
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120647,7 +120647,7 @@
    615,
    1079
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120844,7 +120844,7 @@
   "lines": [
    1079
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120889,7 +120889,7 @@
   "lines": [
    1079
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120910,7 +120910,7 @@
   "lines": [
    866
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120931,7 +120931,7 @@
   "lines": [
    865
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120952,7 +120952,7 @@
   "lines": [
    866
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -120974,7 +120974,7 @@
    330,
    864
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -121016,7 +121016,7 @@
    607,
    876
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -121037,7 +121037,7 @@
   "lines": [
    1079
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -121058,7 +121058,7 @@
   "lines": [
    866
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -121100,7 +121100,7 @@
   "lines": [
    361
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -121144,7 +121144,7 @@
    606,
    941
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -121439,7 +121439,7 @@
    617,
    1075
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -121461,7 +121461,7 @@
    608,
    1075
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -121713,7 +121713,7 @@
    615,
    1079
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -121734,7 +121734,7 @@
   "lines": [
    1079
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-03",
@@ -131084,7 +131084,7 @@
    271
   ],
   "auto": true,
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
@@ -143777,7 +143777,7 @@
   "lines": [
    618
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
@@ -143798,7 +143798,7 @@
   "lines": [
    618
   ],
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
@@ -143820,7 +143820,7 @@
    619
   ],
   "auto": true,
-  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
+  "file_sha": "afb619edd24b106bbb71d136f5fa8d950b4a9546"
  },
  {
   "batch": "audit-part-04",
@@ -196424,9 +196424,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/07 Принцип неопределённости в информации.md",
   "line": 135,
-  "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heis",
+  "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/informa",
   "theorem": "cost_at_B2",
-  "file": "src/stdlib/heisenberg/InformationUncertainty.v",
+  "file": "src/information/InformationUncertainty.v",
   "file_line": 58,
   "file_num": 1321,
   "kind": "Lemma",
@@ -196439,7 +196439,7 @@
   "lines": [
    135
   ],
-  "file_sha": "bd80955ac93c05e2841a188dbd9e28a1349a8276"
+  "file_sha": "b790429dc575fc80946736765feb5fd823dfbb18"
  },
  {
   "batch": "audit-part-17",
@@ -196447,7 +196447,7 @@
   "line": 135,
   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `s",
   "theorem": "cost_at_B4",
-  "file": "src/stdlib/heisenberg/InformationUncertainty.v",
+  "file": "src/information/InformationUncertainty.v",
   "file_line": 64,
   "file_num": 1321,
   "kind": "Lemma",
@@ -196460,7 +196460,7 @@
   "lines": [
    135
   ],
-  "file_sha": "bd80955ac93c05e2841a188dbd9e28a1349a8276"
+  "file_sha": "b790429dc575fc80946736765feb5fd823dfbb18"
  },
  {
   "batch": "audit-part-17",
@@ -196468,7 +196468,7 @@
   "line": 135,
   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monoton",
   "theorem": "cost_at_B8",
-  "file": "src/stdlib/heisenberg/InformationUncertainty.v",
+  "file": "src/information/InformationUncertainty.v",
   "file_line": 70,
   "file_num": 1321,
   "kind": "Lemma",
@@ -196481,15 +196481,15 @@
   "lines": [
    135
   ],
-  "file_sha": "bd80955ac93c05e2841a188dbd9e28a1349a8276"
+  "file_sha": "b790429dc575fc80946736765feb5fd823dfbb18"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/07 Принцип неопределённости в информации.md",
   "line": 135,
-  "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heisenberg/Informati",
+  "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/information/Informati",
   "theorem": "cost_at_full",
-  "file": "src/stdlib/heisenberg/InformationUncertainty.v",
+  "file": "src/information/InformationUncertainty.v",
   "file_line": 52,
   "file_num": 1321,
   "kind": "Lemma",
@@ -196502,15 +196502,15 @@
   "lines": [
    135
   ],
-  "file_sha": "bd80955ac93c05e2841a188dbd9e28a1349a8276"
+  "file_sha": "b790429dc575fc80946736765feb5fd823dfbb18"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/07 Принцип неопределённости в информации.md",
   "line": 135,
-  "claim": "_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heisenberg/InformationUncertainty.v`, 9 `Qed`): неопределённости блоков на цепи $K{=}16$ задан",
+  "claim": "_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/information/InformationUncertainty.v`, 9 `Qed`): неопределённости блоков на цепи $K{=}16$ задан",
   "theorem": "cost_monotone_B4_B2",
-  "file": "src/stdlib/heisenberg/InformationUncertainty.v",
+  "file": "src/information/InformationUncertainty.v",
   "file_line": 102,
   "file_num": 1321,
   "kind": "Lemma",
@@ -196519,19 +196519,19 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-12-15",
-  "note": "Формулировка сверена с файлом (stdlib/heisenberg/InformationUncertainty.v:102) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma cost_monotone_B4_B2 : block_uncertainty_16 4 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 4.",
+  "note": "Формулировка сверена с файлом (information/InformationUncertainty.v:102) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma cost_monotone_B4_B2 : block_uncertainty_16 4 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 4.",
   "lines": [
    135
   ],
-  "file_sha": "bd80955ac93c05e2841a188dbd9e28a1349a8276"
+  "file_sha": "b790429dc575fc80946736765feb5fd823dfbb18"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/07 Принцип неопределённости в информации.md",
   "line": 135,
-  "claim": "1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heisenberg/InformationUncertainty.v`, 9 `Qed`): неопределённости блоков",
+  "claim": "1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/information/InformationUncertainty.v`, 9 `Qed`): неопределённости блоков",
   "theorem": "cost_monotone_B8_B4",
-  "file": "src/stdlib/heisenberg/InformationUncertainty.v",
+  "file": "src/information/InformationUncertainty.v",
   "file_line": 93,
   "file_num": 1321,
   "kind": "Lemma",
@@ -196540,19 +196540,19 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-12-15",
-  "note": "Формулировка сверена с файлом (stdlib/heisenberg/InformationUncertainty.v:93) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma cost_monotone_B8_B4 : block_uncertainty_16 8 * position_bits_16 4 > block_uncertainty_16 4 * position_bits_16 8.",
+  "note": "Формулировка сверена с файлом (information/InformationUncertainty.v:93) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma cost_monotone_B8_B4 : block_uncertainty_16 8 * position_bits_16 4 > block_uncertainty_16 4 * position_bits_16 8.",
   "lines": [
    135
   ],
-  "file_sha": "bd80955ac93c05e2841a188dbd9e28a1349a8276"
+  "file_sha": "b790429dc575fc80946736765feb5fd823dfbb18"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/07 Принцип неопределённости в информации.md",
   "line": 135,
-  "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heisenberg/InformationUncertainty.v`, 9 `Qed`): ",
+  "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/information/InformationUncertainty.v`, 9 `Qed`): ",
   "theorem": "first_bit_most_expensive",
-  "file": "src/stdlib/heisenberg/InformationUncertainty.v",
+  "file": "src/information/InformationUncertainty.v",
   "file_line": 84,
   "file_num": 1321,
   "kind": "Lemma",
@@ -196565,15 +196565,15 @@
   "lines": [
    135
   ],
-  "file_sha": "bd80955ac93c05e2841a188dbd9e28a1349a8276"
+  "file_sha": "b790429dc575fc80946736765feb5fd823dfbb18"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/07 Принцип неопределённости в информации.md",
   "line": 135,
-  "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heisenberg/InformationUncertainty.v`, 9 `Qed`): неопределённости блоков на цепи $K{=}16$ заданы таблицей, це",
+  "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/information/InformationUncertainty.v`, 9 `Qed`): неопределённости блоков на цепи $K{=}16$ заданы таблицей, це",
   "theorem": null,
-  "file": "src/stdlib/heisenberg/InformationUncertainty.v",
+  "file": "src/information/InformationUncertainty.v",
   "file_line": null,
   "file_num": 1321,
   "kind": "файл",
@@ -196587,13 +196587,13 @@
    135
   ],
   "auto": true,
-  "file_sha": "bd80955ac93c05e2841a188dbd9e28a1349a8276"
+  "file_sha": "b790429dc575fc80946736765feb5fd823dfbb18"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/07 Принцип неопределённости в информации.md",
   "line": 135,
-  "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heisenberg/InformationUncertainty.v`, 9 `Qed`): неопределённости блоков на цепи $K{=}16$ заданы таблицей, це",
+  "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/information/InformationUncertainty.v`, 9 `Qed`): неопределённости блоков на цепи $K{=}16$ заданы таблицей, це",
   "theorem": "Qed",
   "file": null,
   "file_line": null,
