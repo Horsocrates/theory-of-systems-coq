@@ -39,9 +39,9 @@
         for all steps ([quadratic_growth_subcritical]);
       - exponent 2, beyond the critical moment: for C y_0 T > 1 there is no bound
         uniform in the step ([quadratic_growth_not_uniform_in_step]);
-      - in the terms of the Navier-Stokes layer: the constant of the linear
-        estimate at a fixed number of modes K is unbounded in K
-        ([k_rate_unbounded]).
+      - the number C^2 E_0 K^2 / nu is unbounded in K ([k_rate_unbounded]); in the
+        Navier-Stokes layer it is the constant of the linear estimate at a fixed
+        number of modes K (the tie: navier_stokes/GronwallAnalysis.v).
 
     NOT claimed: that the enstrophy of a Galerkin trajectory satisfies either
     recurrence; that no method closes the gap (it cannot be a theorem); anything
@@ -54,8 +54,8 @@
 From Stdlib Require Import QArith Qabs ZArith Lia Lqa.
 From ToS Require Import process.ProcessExpProcess.
 From ToS Require Import process.ProcessExpLadder.
-From ToS Require navier_stokes.EnstrophyProduction.
-From ToS Require navier_stokes.GronwallAnalysis.
+(* 24.12.2026: this file imports no Navier-Stokes file; the tie of k_rate_unbounded to the *)
+(* constant k_dependent_rate is stated in navier_stokes/GronwallAnalysis.v.                *)
 
 Open Scope Q_scope.
 
@@ -325,14 +325,14 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  3. In the terms of the Navier-Stokes layer                             *)
+(*  3. The number C^2 E_0 K^2 / nu is unbounded in K                       *)
 (* ===================================================================== *)
 
-(** The constant of the linear estimate at a fixed number of modes K — the number
-    k_dependent_rate of GronwallAnalysis.v — is unbounded in K. *)
+(** The number C^2 E_0 K^2 / nu is unbounded in K.  In the Navier-Stokes layer it is the
+    constant k_dependent_rate of GronwallAnalysis.v: the tie is stated in that file. *)
 Theorem k_rate_unbounded : forall C_lady E_0 nu M,
   0 < C_lady -> 0 < E_0 -> 0 < nu ->
-  exists K : nat, M < GronwallAnalysis.k_dependent_rate C_lady E_0 nu K.
+  exists K : nat, M < C_lady * C_lady * E_0 * inject_Z (Z.of_nat (K * K)) / nu.
 Proof.
   intros C E0 nu M HC HE Hnu.
   set (c := C * C * E0 / nu).
@@ -343,7 +343,6 @@ Proof.
     lra. }
   destruct (ladder_archimedean M c Hc) as [K HK].
   exists K.
-  unfold GronwallAnalysis.k_dependent_rate, EnstrophyProduction.linear_rate_constant.
   assert (Hle : inject_Z (Z.of_nat K) <= inject_Z (Z.of_nat (K * K))).
   { rewrite <- Zle_Qle. apply Nat2Z.inj_le. nia. }
   assert (E : C * C * E0 * inject_Z (Z.of_nat (K * K)) / nu

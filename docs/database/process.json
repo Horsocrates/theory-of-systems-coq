@@ -24946,7 +24946,8 @@
     "axioms": 0,
     "imports": [
       "Stdlib: QArith, Qabs, ZArith, Lia, Lqa",
-      "ToS: process.ProcessExpProcess, process.ProcessExpLadder, navier_stokes.EnstrophyProduction, navier_stokes.GronwallAnalysis"
+      "ToS: process.ProcessExpProcess",
+      "ToS: process.ProcessExpLadder"
     ],
     "err": {
       "elements": "Discrete iterates lin_iter and quad_iter over Q, rate C, target time T, grid step count N+1, and Galerkin cutoff K",
@@ -25023,7 +25024,7 @@
       {
         "name": "k_rate_unbounded",
         "kind": "Theorem",
-        "role": "неограниченный рост константы линейной оценки k_dependent_rate из слоя Навье-Стокса с числом мод K"
+        "role": "число C_lady²·E_0·K²/nu не ограничено по K; в слое Навье–Стокса это константа линейной оценки k_dependent_rate (связка — k_dependent_rate_unbounded, navier_stokes/GronwallAnalysis.v)"
       }
     ],
     "key_lemmas": [
@@ -25058,7 +25059,7 @@
       },
       {
         "name": "k_rate_unbounded",
-        "analysis": "Для любых положительных констант C_lady, E_0, nu и любого порога M предъявляет число галёркинских мод K : nat, на котором константа GronwallAnalysis.k_dependent_rate C_lady E_0 nu K превышает M.",
+        "analysis": "Для любых положительных C_lady, E_0, nu и любого порога M предъявляет число K : nat, при котором C_lady * C_lady * E_0 * K² / nu превышает M. С 24.12.2026 формулировка записана числом; что это число есть константа k_dependent_rate слоя Навье–Стокса, сказано теоремой k_dependent_rate_unbounded в navier_stokes/GronwallAnalysis.v.",
         "tags": [
           "navier-stokes-bridge",
           "galerkin-cutoff",
@@ -25080,7 +25081,7 @@
       "step-uniformity",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 12 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 12 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 24.12.2026 (ответ автора на вопрос 597-А): формулировка `k_rate_unbounded` записана числом `C_lady * C_lady * E_0 * K² / nu` — прежде она называла константу `k_dependent_rate` слоя Навье–Стокса, и файл подключал два файла этого слоя; связка — `k_dependent_rate_unbounded` в `src/navier_stokes/GronwallAnalysis.v`."
   },
   {
     "num": 2080,

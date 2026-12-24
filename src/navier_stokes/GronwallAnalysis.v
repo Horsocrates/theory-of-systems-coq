@@ -11,7 +11,7 @@
 (*  Elements: Gronwall bounds, discrete ODE, growth factors                *)
 (*  Roles:    C_rate as growth, y0 as initial, N as discretization         *)
 (*  Rules:    linear → exp, quadratic → potential blowup                     *)
-(*  STATUS: 20 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  STATUS: 21 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -22,6 +22,7 @@ From ToS Require Import navier_stokes.GalerkinSystem.
 From ToS Require Import navier_stokes.EnergyEstimate.
 From ToS Require Import navier_stokes.Vorticity.
 From ToS Require Import navier_stokes.EnstrophyProduction.
+From ToS Require process.ProcessGrowthExponentGap.
 Open Scope Q_scope.
 
 Section WithNSCoupling.
@@ -390,7 +391,24 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  20 Qed, 0 Admitted, 0 Axioms                                             *)
+(*  21 Qed, 0 Admitted, 0 Axioms (the last one stands after the section)      *)
 (* ========================================================================= *)
 
 End WithNSCoupling.
+
+(* ========================================================================= *)
+(*  The tie to process/ProcessGrowthExponentGap.v (24.12.2026)               *)
+(* ========================================================================= *)
+
+(** The constant of the linear estimate at a fixed number of modes K is unbounded
+    in K: k_dependent_rate C_lady E_0 nu K is the number C_lady^2 E_0 K^2 / nu, and
+    that number is unbounded in K (k_rate_unbounded of ProcessGrowthExponentGap.v).
+    Until 24.12.2026 the statement of k_rate_unbounded named k_dependent_rate and
+    that file imported this one; the tie is stated on this side. *)
+Theorem k_dependent_rate_unbounded : forall C_lady E_0 nu M,
+  0 < C_lady -> 0 < E_0 -> 0 < nu ->
+  exists K : nat, M < k_dependent_rate C_lady E_0 nu K.
+Proof.
+  intros C_lady E_0 nu M HC HE Hnu.
+  exact (ProcessGrowthExponentGap.k_rate_unbounded C_lady E_0 nu M HC HE Hnu).
+Qed.
