@@ -23496,7 +23496,7 @@
    2219,
    2219
   ],
-  "file_sha": "78b1b767f77ae3fc1f156a56bfefb6ed87f78d4f"
+  "file_sha": "4852053f42adb656d2c3b080be25426cca5b9bea"
  },
  {
   "batch": "audit-part-01",
@@ -23583,7 +23583,7 @@
    2219
   ],
   "auto": true,
-  "file_sha": "78b1b767f77ae3fc1f156a56bfefb6ed87f78d4f"
+  "file_sha": "4852053f42adb656d2c3b080be25426cca5b9bea"
  },
  {
   "batch": "audit-part-01",
@@ -40781,7 +40781,7 @@
    694
   ],
   "auto": true,
-  "file_sha": "04adf8b039954501c34b79108bfc8ecc29f3e2db"
+  "file_sha": "96a00409a566136f60eb34364185748c1e39d63c"
  },
  {
   "batch": "audit-part-05",
@@ -40803,7 +40803,7 @@
    694
   ],
   "auto": true,
-  "file_sha": "04adf8b039954501c34b79108bfc8ecc29f3e2db"
+  "file_sha": "96a00409a566136f60eb34364185748c1e39d63c"
  },
  {
   "batch": "audit-part-05",
@@ -40845,7 +40845,7 @@
    694,
    696
   ],
-  "file_sha": "04adf8b039954501c34b79108bfc8ecc29f3e2db"
+  "file_sha": "96a00409a566136f60eb34364185748c1e39d63c"
  },
  {
   "batch": "audit-part-05",
@@ -40863,7 +40863,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "GradientDescent.v (18 Qed): gd_weight_converges, gd_loss_converges_zero, gd_convergence_rate, optimal_lr_contraction — всё для квадратичной потери при valid_lr eta (0 < eta < 1).",
-  "file_sha": "04adf8b039954501c34b79108bfc8ecc29f3e2db"
+  "file_sha": "96a00409a566136f60eb34364185748c1e39d63c"
  },
  {
   "batch": "audit-part-05",
@@ -41802,7 +41802,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "GradientDescent.v озаглавлен «GRADIENT DESCENT CONVERGENCE FOR QUADRATIC LOSS»: сходимость весов и потерь для одной модели — квадратичной потери с множителем сжатия 1 − 2·eta. «Полная теория» верна в этих пределах.",
-  "file_sha": "04adf8b039954501c34b79108bfc8ecc29f3e2db"
+  "file_sha": "96a00409a566136f60eb34364185748c1e39d63c"
  },
  {
   "batch": "audit-part-05",
@@ -76845,7 +76845,7 @@
    264
   ],
   "auto": true,
-  "file_sha": "a62b0686b825fb4553a3eec7cdaf6efe486769a2"
+  "file_sha": "047111ccc40fa9feb3752eaac8e204845ab67312"
  },
  {
   "batch": "audit-part-07",
@@ -103335,7 +103335,7 @@
   "verdict": "ok",
   "checked": "2026-11-14",
   "note": "Неравенство (Σ|f_i|)² ≤ (Σ f_i²)·N — l1_sq_le_N_l2_sq (src/process/ProcessL2Orthonormal.v:448, шаг 5; названа в сноске 3): следствие q_sum_cauchy_schwarz при втором аргументе 1. Closed under the global context.",
-  "file_sha": "c161f6f6a9923e99dd69788ddf59951987c82f1e"
+  "file_sha": "be83034144ca34476ffa9252ad285c642c6e3f3c"
  },
  {
   "batch": "audit-part-06",
@@ -103639,7 +103639,7 @@
   "verdict": "ok",
   "checked": "2026-11-14",
   "note": "Два определения: seq_inner a b N := q_sum (fun i => a i * b i) N для a, b : nat -> Q (ProcessCompactSpectral.v:51) и l2_inner f g pts w N := w * q_sum (fun i => f (pts i) * g (pts i)) N для f, g : Q -> Q (ProcessL2CauchySchwarz.v:97). Нормы с корнем нет, везде квадрат нормы — как и на странице.",
-  "file_sha": "c161f6f6a9923e99dd69788ddf59951987c82f1e"
+  "file_sha": "be83034144ca34476ffa9252ad285c642c6e3f3c"
  },
  {
   "batch": "audit-part-06",
@@ -103660,7 +103660,7 @@
   "lines": [
    310
   ],
-  "file_sha": "c161f6f6a9923e99dd69788ddf59951987c82f1e"
+  "file_sha": "be83034144ca34476ffa9252ad285c642c6e3f3c"
  },
  {
   "batch": "audit-part-06",
@@ -103702,7 +103702,7 @@
   "lines": [
    311
   ],
-  "file_sha": "c161f6f6a9923e99dd69788ddf59951987c82f1e"
+  "file_sha": "be83034144ca34476ffa9252ad285c642c6e3f3c"
  },
  {
   "batch": "audit-part-06",
@@ -104491,7 +104491,7 @@
    309,
    310
   ],
-  "file_sha": "c161f6f6a9923e99dd69788ddf59951987c82f1e"
+  "file_sha": "be83034144ca34476ffa9252ad285c642c6e3f3c"
  },
  {
   "batch": "audit-part-06",
@@ -104576,7 +104576,7 @@
    310,
    312
   ],
-  "file_sha": "c161f6f6a9923e99dd69788ddf59951987c82f1e"
+  "file_sha": "be83034144ca34476ffa9252ad285c642c6e3f3c"
  },
  {
   "batch": "audit-part-06",
@@ -104597,7 +104597,7 @@
   "lines": [
    310
   ],
-  "file_sha": "c161f6f6a9923e99dd69788ddf59951987c82f1e"
+  "file_sha": "be83034144ca34476ffa9252ad285c642c6e3f3c"
  },
  {
   "batch": "audit-part-06",
@@ -104618,7 +104618,7 @@
   "lines": [
    311
   ],
-  "file_sha": "c161f6f6a9923e99dd69788ddf59951987c82f1e"
+  "file_sha": "be83034144ca34476ffa9252ad285c642c6e3f3c"
  },
  {
   "batch": "audit-part-06",
@@ -160590,7 +160590,7 @@
    208
   ],
   "auto": true,
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-13",
@@ -160612,7 +160612,7 @@
    140,
    208
   ],
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-13",
@@ -161189,7 +161189,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Оговорка точна: посылка — конечный список пар с β = 1/2; с нулями дзеты список не связан. [05.12.2026, после закрытия Части XIII, решение автора 77-а: имя переименовано по смыслу — conditional_rh → li_nonneg_on_line; цитата обновлена.]",
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-13",
@@ -162147,7 +162147,7 @@
    177,
    250
   ],
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-13",
@@ -162207,7 +162207,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). Сноска 5 называет цену по компилятору: все 25 объявлений RH_FinalAssessment.v замкнуты, включая proved_zeta_converges, rh_grand_summary, tos_rh_verified.",
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-13",
@@ -162246,7 +162246,7 @@
   "lines": [
    250
   ],
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-13",
@@ -162267,7 +162267,7 @@
   "lines": [
    250
   ],
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-13",
@@ -162288,7 +162288,7 @@
   "lines": [
    250
   ],
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-13",
@@ -162373,7 +162373,7 @@
   "lines": [
    250
   ],
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-13",
@@ -162455,7 +162455,7 @@
   "lines": [
    250
   ],
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-13",
@@ -162476,7 +162476,7 @@
   "lines": [
    250
   ],
-  "file_sha": "0ed64d472057761250c8d36846dc8b5d262749c7"
+  "file_sha": "8ca47331414e180861ae5b911b15baf0dfc5be24"
  },
  {
   "batch": "audit-part-14",
@@ -201986,7 +201986,7 @@
    145
   ],
   "auto": true,
-  "file_sha": "43c9e0cd9cd1f91c35cf94dfb18135e0c13241cd"
+  "file_sha": "6ef8642cc308183c377a05304fa40e06cfeefa0b"
  },
  {
   "batch": "audit-part-17",
