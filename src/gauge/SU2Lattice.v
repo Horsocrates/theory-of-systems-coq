@@ -23,7 +23,7 @@ From ToS Require Import CauchyReal.
 From ToS Require Import linalg.MatrixOps.
 From ToS Require Import gauge.LatticeStructure.
 From ToS Require Import gauge.GaugeField.
-From ToS Require Import gauge.SU2Group.
+From ToS Require Import algebra.SU2Group.
 
 (* ========================================================================= *)
 (*  PART I: SU(2) gauge configuration                                       *)

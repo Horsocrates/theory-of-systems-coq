@@ -28,7 +28,7 @@ From ToS Require Import linalg.InnerProductSpace.
 From ToS Require Import linalg.Orthogonality.
 From ToS Require Import gauge.LatticeStructure.
 From ToS Require Import gauge.GaugeField.
-From ToS Require Import gauge.SU2Group.
+From ToS Require Import algebra.SU2Group.
 From ToS Require Import gauge.SU2Lattice.
 From ToS Require Import gauge.TransferMatrix.
 

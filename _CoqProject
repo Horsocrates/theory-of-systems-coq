@@ -227,7 +227,7 @@ src/gauge/RGFlow.v
 src/gauge/ReflectionPositiveProof.v
 src/gauge/ReflectionPositivity.v
 src/gauge/SU2Characters.v
-src/gauge/SU2Group.v
+src/algebra/SU2Group.v
 src/gauge/SU2Lattice.v
 src/gauge/SU2Synthesis.v
 src/gauge/SU2TransferMatrix.v
@@ -1831,7 +1831,7 @@ src/foundation/H1ConstructivityComputable.v
 src/foundation/H1CubicConstructivity.v
 src/foundation/H1GeneralDegreeConstructivity.v
 src/foundation/DiscriminantCompleteEigenvalue.v
-src/foundation/GapPythagoreanBoundary.v
+src/algebra/GapPythagoreanBoundary.v
 src/foundation/CayleyFourierMassBridge.v
 src/foundation/ThreeFifthsUnification.v
 src/foundation/PhysicsEigenvalueVeinA.v

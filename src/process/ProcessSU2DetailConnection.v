@@ -4,7 +4,7 @@
 From Stdlib Require Import QArith.
 From ToS Require Import process.ProcessCore.
 From ToS Require Import gauge.SU2Characters.
-From ToS Require Import gauge.SU2Group.
+From ToS Require Import algebra.SU2Group.
 From ToS Require Import gauge.SU2Lattice.
 From ToS Require Import gauge.SU2TransferMatrix.
 From ToS Require Import gauge.SU2Synthesis.

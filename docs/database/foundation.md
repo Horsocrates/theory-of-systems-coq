@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**449 files / 6332 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=242 / s1=55 / s0=0
+**448 files / 6321 Qed.** Score distribution: s5=0 / s4=25 / s3=126 / s2=242 / s1=55 / s0=0
 
 ---
 
@@ -8368,42 +8368,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** sin^2(theta_W)=3/13 как доля DOF dim(SU2)/(dim(SU2)+n_metric) с нулём свободных параметров в цепочке; численно 0.231 (~0.2% от PDG); другие DOF-выборы промахиваются.
 > _Caveat:_ ОВЕР-БРЕНДИНГ (рубрика называет явно): 'вывод' опирается на три нестандартных структурных отождествления (U(1)_Y геометрический, SU(3) конфайнирован, P1: g^2~1/dim), которые НЕ выводятся из электрослабой теории; форма r/(1+r) совпадает со стандартной, но это подгонка DOF-счёта под известное число, а не первопринципный вывод. HEADER DRIFT: заявлено 25 Qed, фактически 21.
-
----
-
-## #1841 - `src/foundation/GapPythagoreanBoundary.v` - score 4 (synthesis+observation)
-
-**Gap-Pythagorean boundary over Q: the traceless-2x2 spectral gap is Element iff (eps,del,gap/2) is Pythagorean (vein A at tr=0)**
-
-- **Topic.** The universal gap Hamiltonian [[eps,del],[del,-eps]] (graphene/BCS/SSH/Ising) is traceless with disc=4(eps^2+del^2); its gap is a rational Element iff eps^2+del^2 is a perfect square iff (eps,del,gap/2) is a Pythagorean triple - vein A's rational_eigenvalue_iff_disc_square specialised to tr=0; decidable for integer (eps,del).
-- **Role.** Cross-cluster bridge: vein A (DiscriminantCompleteEigenvalue) -> the physics gap cluster (graphene/BCS/SSH/Ising). Imports foundation.DiscriminantCompleteEigenvalue + H1ConstructivityDecidable.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: foundation.H1ConstructivityDecidable; ToS: foundation.DiscriminantCompleteEigenvalue
-- **E/R/R.** _Elements:_ бесследовая симметричная 2x2 H(eps,del)=[[eps,del],[del,-eps]]; инварианты tr=0, det=-(eps^2+del^2), disc=4(eps^2+del^2); щель G=2sqrt(eps^2+del^2). _Roles:_ off-diagonal del = связь/coupling (хоппинг/спаривание); G = спектральная наблюдаемая/масса; рацио-щель = Element, иррацио = role-limit; полный-квадрат = вентиль вены A. _Rules:_ gap_element_iff_pythagorean (G in Q <=> eps^2+del^2 квадрат); gap_element_iff_disc_square (литеральный мост к вене A); gap_element_decidable_Z (целые => разрешимо). _P4:_ Element-щели = рациональные точки окружности eps^2+del^2=кв (мера 0, плотны, разрешимы); почти все физ-щели = континуум-role-limit; физика наследует вену A.
-- **Classical counterpart.** Completing-the-square criterion for rational eigenvalues of a 2x2 is elementary; the rational-circle / Pythagorean-triple parametrization is classical number theory. NEW only as the observation that the universal traceless-2x2 gap Hamiltonian inherits vein A's perfect-square boundary, unifying the physics gap cluster with q-kinematics.
-- **Tags.** foundation, vein-A, gap, pythagorean, discriminant, q-kinematics, synthesis+observation, H62
-
-**Lemmas (10):**
-
-| name | kind | role |
-|---|---|---|
-| `gap_tr` | Definition |  |
-| `gap_det` | Definition |  |
-| `gap_normsq` | Definition |  |
-| `gap_tr_zero/gap_det_value/gap_disc_value` | Lemma | инварианты бесследовой 2x2: tr=0, det=-(eps^2+del^2), disc=4(eps^2+del^2) |
-| `gap_chareq` | Lemma | характеристическое уравнение x^2=eps^2+del^2 |
-| `gap_element_iff_pythagorean` | Theorem | ★ щель Element <=> (eps,del,G/2) пифагорова |
-| `gap_element_iff_disc_square` | Corollary | ★ литеральный мост к вене A (rational_eigenvalue_iff_disc_square) |
-| `gap_disc_Z/gap_element_decidable_Z` | Definition/Corollary | разрешимость для целых (eps,del) |
-| `graphene_element/bcs_1_half_role_limit/bcs_345_element` | Example | инстансы: графен Element, BCS(1,1/2) role-limit sqrt5, BCS(4,3) тройка 3-4-5 -> рацио щель 5 |
-| `gap_pythagorean_boundary` | Theorem | капстоун |
-
-**Key lemmas (deep):**
-
-- **`gap_element_iff_pythagorean`** - Универсальный гамильтониан щели бесследов, поэтому его статус Element/role-limit = пифагорово число-теоретическое условие. Сужение rational_eigenvalue_iff_disc_square (вена A) на tr=0; унифицирует gap-кластер (графен/BCS/SSH/Ising) с веной A и пифагоровой нитью q-kinematics. Алгебра классическая; новое - наблюдение/унификация. _(vein-A, gap, pythagorean, discriminant, bcs, graphene, synthesis)_
-
-**Uniqueness - score 4 (synthesis+observation).** Бесследовая 2x2 = универсальный гамильтониан щели; щель Element <=> (eps,del,gap/2) пифагорова <=> disc полный квадрат - вентиль вены A при tr=0, унифицирующий весь gap-кластер физики с q-kinematics.
-> _Caveat:_ Алгебра (completing the square) и пифагорова параметризация классичны; мета-паттерн рацио=Element уже H5/H6/H7. Ново - наблюдение бесследовости + кросс-кластерная унификация, не новая теорема. YM характерный трансфер - отдельная проверка.
 
 ---
 

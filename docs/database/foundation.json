@@ -5043,45 +5043,6 @@
     "tags": ["foundation", "lambda", "cosmology", "methods"]
   },
   {
-    "num": 1841,
-    "path": "src/foundation/GapPythagoreanBoundary.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Completing-the-square criterion for rational eigenvalues of a 2x2 is elementary; the rational-circle / Pythagorean-triple parametrization is classical number theory. NEW only as the observation that the universal traceless-2x2 gap Hamiltonian inherits vein A's perfect-square boundary, unifying the physics gap cluster with q-kinematics.",
-    "title": "Gap-Pythagorean boundary over Q: the traceless-2x2 spectral gap is Element iff (eps,del,gap/2) is Pythagorean (vein A at tr=0)",
-    "topic": "The universal gap Hamiltonian [[eps,del],[del,-eps]] (graphene/BCS/SSH/Ising) is traceless with disc=4(eps^2+del^2); its gap is a rational Element iff eps^2+del^2 is a perfect square iff (eps,del,gap/2) is a Pythagorean triple - vein A's rational_eigenvalue_iff_disc_square specialised to tr=0; decidable for integer (eps,del).",
-    "role": "Cross-cluster bridge: vein A (DiscriminantCompleteEigenvalue) -> the physics gap cluster (graphene/BCS/SSH/Ising). Imports foundation.DiscriminantCompleteEigenvalue + H1ConstructivityDecidable.",
-    "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lqa, ZArith, Lia", "ToS: foundation.H1ConstructivityDecidable", "ToS: foundation.DiscriminantCompleteEigenvalue"],
-    "err": {
-      "elements": "бесследовая симметричная 2x2 H(eps,del)=[[eps,del],[del,-eps]]; инварианты tr=0, det=-(eps^2+del^2), disc=4(eps^2+del^2); щель G=2sqrt(eps^2+del^2).",
-      "roles": "off-diagonal del = связь/coupling (хоппинг/спаривание); G = спектральная наблюдаемая/масса; рацио-щель = Element, иррацио = role-limit; полный-квадрат = вентиль вены A.",
-      "rules": "gap_element_iff_pythagorean (G in Q <=> eps^2+del^2 квадрат); gap_element_iff_disc_square (литеральный мост к вене A); gap_element_decidable_Z (целые => разрешимо).",
-      "p4": "Element-щели = рациональные точки окружности eps^2+del^2=кв (мера 0, плотны, разрешимы); почти все физ-щели = континуум-role-limit; физика наследует вену A."
-    },
-    "lemmas": [
-      {"name": "gap_tr", "kind": "Definition", "role": ""},
-      {"name": "gap_det", "kind": "Definition", "role": ""},
-      {"name": "gap_normsq", "kind": "Definition", "role": ""},
-      {"name": "gap_tr_zero/gap_det_value/gap_disc_value", "kind": "Lemma", "role": "инварианты бесследовой 2x2: tr=0, det=-(eps^2+del^2), disc=4(eps^2+del^2)"},
-      {"name": "gap_chareq", "kind": "Lemma", "role": "характеристическое уравнение x^2=eps^2+del^2"},
-      {"name": "gap_element_iff_pythagorean", "kind": "Theorem", "role": "★ щель Element <=> (eps,del,G/2) пифагорова"},
-      {"name": "gap_element_iff_disc_square", "kind": "Corollary", "role": "★ литеральный мост к вене A (rational_eigenvalue_iff_disc_square)"},
-      {"name": "gap_disc_Z/gap_element_decidable_Z", "kind": "Definition/Corollary", "role": "разрешимость для целых (eps,del)"},
-      {"name": "graphene_element/bcs_1_half_role_limit/bcs_345_element", "kind": "Example", "role": "инстансы: графен Element, BCS(1,1/2) role-limit sqrt5, BCS(4,3) тройка 3-4-5 -> рацио щель 5"},
-      {"name": "gap_pythagorean_boundary", "kind": "Theorem", "role": "капстоун"}
-    ],
-    "key_lemmas": [
-      {"name": "gap_element_iff_pythagorean", "analysis": "Универсальный гамильтониан щели бесследов, поэтому его статус Element/role-limit = пифагорово число-теоретическое условие. Сужение rational_eigenvalue_iff_disc_square (вена A) на tr=0; унифицирует gap-кластер (графен/BCS/SSH/Ising) с веной A и пифагоровой нитью q-kinematics. Алгебра классическая; новое - наблюдение/унификация.", "tags": ["vein-A", "gap", "pythagorean", "discriminant", "bcs", "graphene", "synthesis"]}
-    ],
-    "uniqueness": {
-      "score": 4,
-      "level": "synthesis+observation",
-      "claim": "Бесследовая 2x2 = универсальный гамильтониан щели; щель Element <=> (eps,del,gap/2) пифагорова <=> disc полный квадрат - вентиль вены A при tr=0, унифицирующий весь gap-кластер физики с q-kinematics.",
-      "caveat": "Алгебра (completing the square) и пифагорова параметризация классичны; мета-паттерн рацио=Element уже H5/H6/H7. Ново - наблюдение бесследовости + кросс-кластерная унификация, не новая теорема. YM характерный трансфер - отдельная проверка."
-    },
-    "tags": ["foundation", "vein-A", "gap", "pythagorean", "discriminant", "q-kinematics", "synthesis+observation", "H62"]
-  },
-  {
     "num": 1842,
     "path": "src/foundation/CayleyFourierMassBridge.v",
     "cluster": "foundation",

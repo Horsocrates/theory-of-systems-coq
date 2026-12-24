@@ -3736,7 +3736,7 @@
     "imports": [
       "Stdlib: QArith, ZArith, Lia, Lqa, Setoid, Compare_dec",
       "ToS: stdlib.GroupTheory, stdlib.RationalRotationGroup, stdlib.NivenRationalCosine, stdlib.RationalQuaternions, stdlib.CrystallographicRestriction, stdlib.CrystallographicOrders",
-      "ToS: geometry.QuaternionRotation, geometry.RationalSO3, geometry.CayleySO3, algebra.NormTowerUnits, analysis.Sqrt2Irrational, analysis.Sqrt3Irrational, gauge.SU2Group"
+      "ToS: geometry.QuaternionRotation, geometry.RationalSO3, geometry.CayleySO3, algebra.NormTowerUnits, analysis.Sqrt2Irrational, analysis.Sqrt3Irrational, algebra.SU2Group"
     ],
     "err": {
       "elements": "Rational circle pairs (c, s), rational quaternions in H and SU2Group.Quaternion, and 3x3 rational matrices M3.",

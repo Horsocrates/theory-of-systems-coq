@@ -24,7 +24,7 @@ From ToS Require Import FixedPoint.
 From ToS Require Import gauge.RGFlow.
 From ToS Require Import gauge.TransferMatrix.
 From ToS Require Import gauge.SU2TransferMatrix.
-From ToS Require Import gauge.SU2Group.
+From ToS Require Import algebra.SU2Group.
 From ToS Require Import gauge.SU2Synthesis.
 From ToS Require Import gauge.HigherOrderRG.
 From ToS Require Import gauge.PerturbationRG.

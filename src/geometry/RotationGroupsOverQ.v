@@ -44,7 +44,7 @@
         (1,0), (-1,0), (0,1), (0,-1); the orders are exactly 1, 2, 4
         ([SO2Q_finite_order_points], [SO2Q_orders_exactly]); the point
         (3/5, 4/5) has infinite order ([rot_345_infinite_order]);
-      - the unit quaternions of gauge/SU2Group.v are a group — an instance of
+      - the unit quaternions of algebra/SU2Group.v are a group — an instance of
         Group ([SU2_Group]), not commutative; the three records of
         quaternions of the library carry one multiplication and one norm
         ([quaternion_records_agree]);
@@ -82,7 +82,7 @@ From ToS Require Import geometry.RationalSO3.
 From ToS Require Import algebra.NormTowerUnits.
 From ToS Require Import analysis.Sqrt2Irrational analysis.Sqrt3Irrational.
 From ToS Require stdlib.NivenRationalCosine.
-From ToS Require gauge.SU2Group.
+From ToS Require algebra.SU2Group.
 From ToS Require stdlib.RationalQuaternions.
 From ToS Require stdlib.CrystallographicRestriction.
 From ToS Require stdlib.CrystallographicOrders.
