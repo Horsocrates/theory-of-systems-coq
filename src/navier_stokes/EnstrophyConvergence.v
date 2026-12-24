@@ -12,7 +12,11 @@
 (*  Elements: enstrophy tail, Cauchy property, bootstrap regularity        *)
 (*  Roles:    convergence diagnostic, enstrophy as process                 *)
 (*  Rules:    nonnegative terms → sums monotone in K; ν·k² grows with k      *)
-(*  STATUS: 26 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  STATUS: 19 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  24.12.2026 (audit, author's answer 652-A): 7 statements were removed.    *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -29,7 +33,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: Tail Bound  (9 lemmas)                                    *)
+(*  Part I: Tail Bound  (8 lemmas)                                    *)
 (* ================================================================== *)
 
 (** The number C²·(1+M)²/M; it grows with M: 4, 9/2, 16/3 for C = 1 and M = 1, 2, 3 *)
@@ -72,16 +76,6 @@ Proof.
   apply Qmult_le_compat_r; [| exact H1M].
   apply Qmult_le_compat_r; [| exact H1M].
   apply Qmult_le_compat_nonneg; split; assumption.
-Qed.
-
-(** The numerator (1+M)² is nonnegative; the quotient (1+M)²/M does not decrease in M *)
-Lemma tail_numer_grows_slowly : forall M,
-  (1 <= M)%nat ->
-  0 <= (1 + inject_Z (Z.of_nat M)) * (1 + inject_Z (Z.of_nat M)).
-Proof.
-  intros.
-  assert (HM_nn : 0 <= inject_Z (Z.of_nat M)) by (unfold Qle, inject_Z; simpl; lia).
-  apply Qmult_le_0_compat; lra.
 Qed.
 
 Lemma inject_Z_pos : forall n, (1 <= n)%nat -> 0 < inject_Z (Z.of_nat n).
@@ -137,7 +131,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Cauchy Property  (4 lemmas)                              *)
+(*  Part II: Cauchy Property  (2 lemmas)                              *)
 (* ================================================================== *)
 
 (** The same number taken at K1 and read as an increment; K2 does not enter it *)
@@ -157,25 +151,6 @@ Theorem enstrophy_diff_bounded : forall C_amp K1 K2,
   0 <= enstrophy_increment K1 K2 C_amp.
 Proof.
   intros. apply enstrophy_increment_nonneg. exact H.
-Qed.
-
-(** Nonnegative for every M, as in tail_bound_nonneg; the number grows with M *)
-Theorem tail_bounded_for_all_M : forall C_amp M,
-  (1 <= M)%nat ->
-  0 <= enstrophy_tail_bound C_amp M.
-Proof.
-  intros. apply tail_bound_nonneg. exact H.
-Qed.
-
-(** The number at K1 is nonnegative and at most itself; its smallness is not stated *)
-Theorem cauchy_diagnostic : forall C_amp K1 K2,
-  0 < C_amp -> (1 <= K1)%nat -> (K1 <= K2)%nat ->
-  0 <= enstrophy_increment K1 K2 C_amp /\
-  enstrophy_increment K1 K2 C_amp <= enstrophy_tail_bound C_amp K1.
-Proof.
-  intros. split.
-  - apply enstrophy_increment_nonneg. exact H0.
-  - unfold enstrophy_increment. lra.
 Qed.
 
 (* ================================================================== *)
@@ -238,7 +213,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: The Self-Consistency Question  (~8 lemmas)               *)
+(*  Part IV: The Self-Consistency Question  (4 lemmas)                *)
 (* ================================================================== *)
 
 (** Thermalization time: 1/ν *)
@@ -284,14 +259,6 @@ Proof.
     + exact Hle.
 Qed.
 
-(** The time of mode k2 is positive; that it is at most the time of k1 is not stated *)
-Lemma mode_therm_decreasing : forall nu k1 k2,
-  0 < nu -> (1 <= k1)%nat -> (k1 <= k2)%nat ->
-  0 < mode_therm_time nu k2.
-Proof.
-  intros. apply mode_therm_time_pos; [assumption |]. lia.
-Qed.
-
 (** Denominator relation: nu ≤ nu * k² *)
 Lemma denom_grows : forall nu k,
   0 < nu -> (1 <= k)%nat ->
@@ -305,29 +272,8 @@ Proof.
   apply Qmult_le_compat_nonneg; split; [lra | lra | lra | exact Hk2].
 Qed.
 
-(** Self-consistent amplitude *)
-Lemma self_consistent_bound : forall nu,
-  0 < nu ->
-  0 < self_consistent_amplitude nu.
-Proof.
-  intros. apply self_consistent_positive. exact H.
-Qed.
-
-(** Two positive numbers; the modes of a solution are not in the statement *)
-Theorem post_thermalization_bound : forall nu,
-  0 < nu ->
-  (* Motivation, not proved here: after t > 1/ν all modes are near balance, *)
-  (* |a_k| ≤ self_consistent_amplitude(ν) / k *)
-  0 < thermalization_time nu /\
-  0 < self_consistent_amplitude nu.
-Proof.
-  intros. split.
-  - apply thermalization_time_pos. exact H.
-  - apply self_consistent_positive. exact H.
-Qed.
-
 (* ================================================================== *)
-(*  Part V: Synthesis  (2 lemmas)                                     *)
+(*  Part V: Synthesis  (1 lemma)                                      *)
 (* ================================================================== *)
 
 (** ★ Enstrophy convergence summary ★ *)
@@ -351,26 +297,6 @@ Proof.
   split; [exact thermalization_time_pos |].
   split; [exact mode_denom_monotone |].
   exact denom_grows.
-Qed.
-
-(** ★ The formulas of the enstrophy process, facts collected ★ *)
-Theorem enstrophy_convergence_main :
-  (* 1. Partial enstrophy nonneg *)
-  (forall nu E0 K, 0 <= partial_enstrophy nu E0 K) /\
-  (* 2. The number enstrophy_increment is nonnegative *)
-  (forall C_amp K1 K2, (1 <= K1)%nat -> (K1 <= K2)%nat ->
-    0 <= enstrophy_increment K1 K2 C_amp) /\
-  (* 3. Self-consistent amplitude positive *)
-  (forall nu, 0 < nu -> 0 < self_consistent_amplitude nu) /\
-  (* 4. Bootstrap: iterated amplitude nonneg *)
-  (forall nu A, 0 < nu -> 0 < A ->
-    0 <= nth_iteration_amplitude 0 nu A 1 /\
-    0 <= nth_iteration_amplitude 1 nu A 1).
-Proof.
-  split; [exact partial_enstrophy_nonneg |].
-  split; [exact enstrophy_diff_bounded |].
-  split; [exact self_consistent_positive |].
-  exact bootstrap_improves_decay.
 Qed.
 
 (* ========================================================================= *)
