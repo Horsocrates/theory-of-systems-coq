@@ -13,7 +13,11 @@
 (*  Elements: process vorticity, gap theorem, synthesis                    *)
 (*  Roles:    process as solution, exponent as diagnostic                  *)
 (*  Rules:    bounds at each level under premises; uniform in K: a horizon   *)
-(*  STATUS: 13 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  STATUS: 11 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  24.12.2026 (audit, author's answer 652-A): 2 statements were removed.    *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -56,14 +60,6 @@ Proof.
   intros. unfold process_palinstrophy. apply palinstrophy_nonneg.
 Qed.
 
-(** Vorticity = 2 * enstrophy at process level *)
-Theorem process_vorticity_equals_enstrophy : forall p K n,
-  process_vorticity_norm p K n == 2 * process_enstrophy p K n.
-Proof.
-  intros. unfold process_vorticity_norm, process_enstrophy.
-  apply vorticity_equals_enstrophy.
-Qed.
-
 (** Norm hierarchy for process *)
 Theorem process_norm_hierarchy : forall p K n,
   process_energy p K n <= process_enstrophy p K n /\
@@ -77,14 +73,6 @@ Qed.
 (* ========================================================================= *)
 (*  PART II: The Precise Gap                                                  *)
 (* ========================================================================= *)
-
-(** The vorticity norm is nonnegative (the energy premise is not used) *)
-Theorem process_vorticity_bounded : forall p K n,
-  process_energy_bounded_at p K ->
-  0 <= process_vorticity_norm p K n.
-Proof.
-  intros. apply process_vorticity_nonneg.
-Qed.
 
 (** The number K*(2*Omega) along the process *)
 Definition process_max_vorticity (p : galerkin_process) (K n : nat) : Q :=

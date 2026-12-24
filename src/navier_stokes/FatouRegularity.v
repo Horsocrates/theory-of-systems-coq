@@ -11,7 +11,15 @@
 (*  Elements: integrated enstrophy, Fatou, Markov, measure zero            *)
 (*  Roles:    energy as global constraint, Fatou as bridge to a.e.         *)
 (*  Rules:    uniform int bound -> liminf finite a.e. -> blowup measure 0  *)
-(*  STATUS: 28 Qed, 0 Admitted                                              *)
+(*  In the file: the discrete Markov inequality for a finite sequence of     *)
+(*  samples (markov_count_bound, markov_large_set_bounded) and its case      *)
+(*  with the number E0/(2nu) taken as a premise (blowup_measure_zero).       *)
+(*  Fatou's lemma, measure and the limit in K are not formalized.            *)
+(*  STATUS: 22 Qed, 0 Admitted                                              *)
+(*  24.12.2026 (audit, author's answer 652-A): 6 statements were removed.   *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a        *)
+(*  definition or repeated another statement; the classical facts the       *)
+(*  names pointed to are not proved in this file.                           *)
 (*  AXIOMS: none (NSCoupling premise; the Markov core below is 0-axiom)     *)
 (*                                                                          *)
 (*  FORWARD-FIX (June 2026): the former "measure-zero" theorems proved      *)
@@ -69,7 +77,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part I: Integrated Enstrophy (Recap)  (~8 lemmas)                 *)
+(*  Part I: Integrated Enstrophy (Recap)  (1 lemma)                   *)
 (* ================================================================== *)
 
 (* From Phase 1: dE/dt = -2*nu*Omega *)
@@ -89,34 +97,8 @@ Proof.
   apply Qmult_lt_0_compat; lra.
 Qed.
 
-(* The bound is independent of K *)
-Theorem integrated_bound_uniform : forall E0 nu,
-  0 < E0 -> 0 < nu ->
-  (* int_0^T Omega_K dt <= E0/(2*nu) for ALL K *)
-  0 < integrated_enstrophy_bound E0 nu.
-Proof.
-  intros. apply integrated_bound_positive; assumption.
-Qed.
-
-(* The bound is independent of T *)
-Theorem integrated_bound_all_time : forall E0 nu,
-  0 < E0 -> 0 < nu ->
-  (* Holds for ALL T > 0, not just finite T *)
-  0 < integrated_enstrophy_bound E0 nu.
-Proof.
-  intros. apply integrated_bound_positive; assumption.
-Qed.
-
-(* Energy dissipation identity *)
-Theorem energy_dissipation : forall nu,
-  0 < nu ->
-  (* E(0) - E(T) = 2*nu * int Omega *)
-  (* Therefore: int Omega = (E(0) - E(T)) / (2*nu) *)
-  0 < nu.
-Proof. intros; assumption. Qed.
-
 (* ================================================================== *)
-(*  Part II: Discrete Fatou  (~12 lemmas)                             *)
+(*  Part II: Discrete Fatou  (3 lemmas)                               *)
 (* ================================================================== *)
 
 (* Discrete time average of enstrophy *)
@@ -152,15 +134,6 @@ Theorem large_count_positive : forall total_bound threshold,
 Proof.
   intros. unfold large_count_bound.
   apply Qdiv_pos; assumption.
-Qed.
-
-(* Markov inequality: fraction of large values *)
-Theorem markov_fraction : forall total_bound threshold,
-  0 < total_bound -> 0 < threshold ->
-  (* |{j : omega_j > threshold}| <= total_bound / threshold *)
-  0 < large_count_bound total_bound threshold.
-Proof.
-  intros. apply large_count_positive; assumption.
 Qed.
 
 (* As threshold -> inf, fraction -> 0 *)
@@ -265,7 +238,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Almost-Everywhere Regularity  (~8 lemmas)               *)
+(*  Part III: Almost-Everywhere Regularity  (2 lemmas)                *)
 (* ================================================================== *)
 
 (* For a.e. t: liminf_K Omega_K(t) < inf.  Discrete/count form proven below;
@@ -289,18 +262,6 @@ Proof.
       [ apply integrated_bound_positive; assumption | exact HM1 | exact H12 ].
 Qed.
 
-(* STRONGER than Leray: Leray gives a WEAK solution for ALL t; here a SHARP COUNT
-   of bad (high-enstrophy) sample times, <= bound/M.  Whether that count is 0
-   (singular set EMPTY) = the Millennium Problem. *)
-Theorem stronger_than_leray : forall (Omega : nat -> Q) (N : nat) (E0 nu M : Q),
-  0 < E0 -> 0 < nu -> 0 < M ->
-  (forall j, (j < N)%nat -> 0 <= Omega j) ->
-  sum_Q_ns Omega N <= integrated_enstrophy_bound E0 nu ->
-  inject_Z (Z.of_nat (count_large Omega N M)) <= integrated_enstrophy_bound E0 nu / M.
-Proof.
-  intros. apply markov_large_set_bounded; assumption.
-Qed.
-
 (** Discrete partial regularity (Caffarelli-Kohn-Nirenberg flavour): the singular
     (high-enstrophy) sample set is FINITE (<= N) and quantitatively bounded
     (<= bound/M).  The continuum 1D-Hausdorff-measure-zero is the analog, NOT here. *)
@@ -315,19 +276,8 @@ Proof.
   split; [ apply count_large_le_N | apply markov_large_set_bounded; assumption ].
 Qed.
 
-(* Regularity at most times: the bad-time count is bounded by bound/M (so regular
-   on [0,T] minus a set of <= bound/M sample times). *)
-Theorem regularity_most_times : forall (Omega : nat -> Q) (N : nat) (E0 nu M : Q),
-  0 < E0 -> 0 < nu -> 0 < M ->
-  (forall j, (j < N)%nat -> 0 <= Omega j) ->
-  sum_Q_ns Omega N <= integrated_enstrophy_bound E0 nu ->
-  inject_Z (Z.of_nat (count_large Omega N M)) <= integrated_enstrophy_bound E0 nu / M.
-Proof.
-  intros. apply markov_large_set_bounded; assumption.
-Qed.
-
 (* ================================================================== *)
-(*  Part IV: Quantitative Bounds  (~7 lemmas)                         *)
+(*  Part IV: Quantitative Bounds  (6 lemmas)                          *)
 (* ================================================================== *)
 
 (* Markov enstrophy fraction *)

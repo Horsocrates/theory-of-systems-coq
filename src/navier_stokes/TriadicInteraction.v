@@ -15,7 +15,16 @@
 (*  Elements: triad counting, coupling bounds, forcing estimates             *)
 (*  Roles:    L4 causality, selection rules, Cauchy-Schwarz                  *)
 (*  Rules:    each transfer bounded, triad count ≤ 2k                        *)
-(*  STATUS: 37 Qed, 0 Admitted, 0 axioms (NSCoupling premise)               *)
+(*  In the file: triad_count k K := 2K and triad_count_tight k := 2k are     *)
+(*  definitions — triads are not counted, and the selection rule does not    *)
+(*  enter the statements (the coupling is abstract). The bound on the sum    *)
+(*  is forcing_bound: C_B * max(k,K) * K * (2*E0) — the only place where     *)
+(*  proofs use the coupling bound.                                           *)
+(*  STATUS: 35 Qed, 0 Admitted, 0 axioms (NSCoupling premise)               *)
+(*  24.12.2026 (audit, author's answer 652-A): 2 statements were removed.   *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a        *)
+(*  definition or repeated another statement; the classical facts the       *)
+(*  names pointed to are not proved in this file.                           *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -59,18 +68,13 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part I: Triad Counting  (~11 lemmas)                              *)
+(*  Part I: Triad Counting  (8 lemmas)                                *)
 (* ================================================================== *)
 
 Definition is_triad (k l m : nat) : Prop :=
   k = (l + m)%nat \/ (l = k + m)%nat \/ (m = k + l)%nat.
 
 Definition triad_count (k K : nat) : nat := (2 * K)%nat.
-
-Lemma triad_count_bound : forall k K,
-  (1 <= k)%nat -> (k <= K)%nat ->
-  (triad_count k K <= 2 * K)%nat.
-Proof. intros. unfold triad_count. lia. Qed.
 
 Definition sum_triad_count (k : nat) : nat := (k - 1)%nat.
 
@@ -83,11 +87,6 @@ Definition triad_count_tight (k : nat) : nat := (2 * k)%nat.
 Lemma triad_count_tight_bound : forall k,
   (triad_count_tight k <= 2 * k)%nat.
 Proof. intros. unfold triad_count_tight. lia. Qed.
-
-Lemma triad_count_by_k : forall k K,
-  (1 <= k)%nat -> (k <= K)%nat ->
-  (triad_count_tight k <= 2 * k)%nat.
-Proof. intros. apply triad_count_tight_bound. Qed.
 
 Lemma triad_sym : forall k l m,
   is_triad k l m -> is_triad k m l.
@@ -116,7 +115,7 @@ Lemma triad_count_monotone : forall k K1 K2,
 Proof. intros. unfold triad_count. lia. Qed.
 
 (* ================================================================== *)
-(*  Part II: Coupling Strength  (~10 lemmas)                          *)
+(*  Part II: Coupling Strength  (8 lemmas)                            *)
 (* ================================================================== *)
 
 (** C_B and C_B_positive are fields of the record of premises NSCoupling
@@ -185,7 +184,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Total Forcing on Mode k  (~9 lemmas)                    *)
+(*  Part III: Total Forcing on Mode k  (6 lemmas)                     *)
 (* ================================================================== *)
 
 Definition mode_forcing (k K : nat) (a : modal_state) : Q :=

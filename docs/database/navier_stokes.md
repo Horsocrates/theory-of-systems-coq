@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**36 files / 764 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=12 / s1=18 / s0=0
+**36 files / 728 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=11 / s1=19 / s0=0
 
 ---
 
@@ -98,19 +98,19 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **BKM criterion over Q**
 
-- **Topic.** Blowup vs no-blowup, the BKM integral (monotone, bounded => regularity), vorticity bounded, bootstrap, finite Galerkin BKM.
+- **Topic.** Bounds of finite sums: vorticity_bounded_bkm, sublinear_implies_finite_bkm, galerkin_max_vort_bounded, galerkin_bkm_finite, bkm_process_finite, bkm_from_2d, bkm_integral_monotone. The Beale-Kato-Majda criterion itself is not proved here. Two statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
 - **Role.** NS (BKM criterion). Self-contained.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: analysis.FiniteDifference; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity
-- **E/R/R.** _Elements:_ BKM-интеграл; завихренность. _Roles:_ BKM как критерий регулярности. _Rules:_ bkm_bounded_implies_regularity; bkm_process_finite. _P4:_ BKM-интеграл конечен ⟹ регулярность (Element); галёркинский BKM финитен.
+- **E/R/R.** _Elements:_ BKM-интеграл; завихренность. _Roles:_ BKM как критерий регулярности. _Rules:_ galerkin_bkm_finite; bkm_process_finite. _P4:_ BKM-интеграл конечен ⟹ регулярность (Element); галёркинский BKM финитен.
 - **Classical counterpart.** The Beale-Kato-Majda criterion (no blowup iff the vorticity time-integral is finite) is classical; NEW: nothing — exact Q BKM with a bootstrap and finite Galerkin BKM.
 - **Tags.** navier-stokes, BKM, vorticity, exposition
 
-**Lemmas (18):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
-| `blowup_at no_blowup bkm_integral bkm_bounded_implies_regularity vorticity_bounded_bkm bootstrap_regularity galerkin_bkm_finite bkm_main` | Definition/Theorem/Lemma | BKM-критерий, bootstrap, финитность |
+| `blowup_at no_blowup bkm_integral vorticity_bounded_bkm galerkin_bkm_finite bkm_main` | Definition/Theorem/Lemma | BKM-критерий, bootstrap, финитность |
 | `no_blowup_nonneg` | Lemma |  |
 | `no_blowup_bound` | Lemma |  |
 | `blowup_no_blowup_contra` | Theorem |  |
@@ -128,10 +128,12 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `galerkin_max_vort_bounded` | Theorem |  |
 | `bkm_from_2d` | Theorem |  |
 | `bkm_process_finite` | Theorem |  |
+| `bkm_bounded_implies_regularity` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `bootstrap_regularity` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`bkm_bounded_implies_regularity`** - BKM: ограниченный интеграл завихренности ⟹ регулярность над Q; галёркинская версия финитна. Element-сторона критерия регулярности NS. _(BKM, vorticity, regularity)_
+- **`galerkin_bkm_finite`** - Оценка конечной суммы: если энстрофия на каждом шаге не больше M, сумма по T шагам не больше T·K·2M (galerkin_bkm_finite, bkm_process_finite). Сам критерий Била — Като — Майды здесь не доказан (шапка файла говорит об этом). 24.12.2026: прежняя ключевая теорема bkm_bounded_implies_regularity повторяла посылку и снята (ответ автора 652-А). _(BKM, vorticity, regularity)_
 
 **Uniqueness - score 1 (exposition).** BKM-критерий над Q (ограниченный интеграл завихренности ⟹ регулярность, финитный галёркин).
 > _Caveat:_ BKM классичен; ценность — Q-формализация.
@@ -191,17 +193,17 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Alignment parameter, depletion factor, depleted stretching, conditional depletion regularity, modal helicity, full 2D depletion regularity.
 - **Role.** NS (depletion). Self-contained.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity
 - **E/R/R.** _Elements:_ выравнивание; фактор истощения. _Roles:_ истощение нелинейности как роль. _Rules:_ depleted_stretching; depletion_2d_regularity. _P4:_ истощение даёт 2D-регулярность над Q (Element).
 - **Classical counterpart.** Nonlinearity depletion (alignment reducing stretching, conditional regularity) and 2D depletion are standard; NEW: nothing — exact Q depletion factor and 2D regularity.
 - **Tags.** navier-stokes, depletion, regularity, exposition
 
-**Lemmas (14):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
-| `alignment_param depletion_factor depleted_stretching conditional_depletion_regularity modal_helicity depletion_2d_complete/regularity depletion_main` | Definition/Theorem | истощение, 2D-регулярность, спиральность |
+| `alignment_param depletion_factor depleted_stretching conditional_depletion_regularity modal_helicity depletion_2d_regularity depletion_main` | Definition/Theorem | истощение, 2D-регулярность, спиральность |
 | `alignment_param_nonneg` | Lemma |  |
 | `alignment_param_le_1` | Lemma |  |
 | `alignment_param_zero` | Lemma |  |
@@ -214,7 +216,8 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `depletion_below_critical` | Theorem |  |
 | `modal_helicity_nonneg` | Lemma |  |
 | `helicity_energy_bound` | Theorem |  |
-| `depletion_factor_2d` | Lemma |  |
+| `depletion_factor_2d` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `depletion_2d_complete` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
@@ -231,20 +234,20 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Enstrophy/energy/palinstrophy as inner products, Ep interpolation, palinstrophy lower bound, optimal Young, the full norm hierarchy, time-integrated enstrophy bound.
 - **Role.** NS (energy/enstrophy interpolation). Self-contained.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.EnstrophyProduction
 - **E/R/R.** _Elements:_ энергия/энстрофия/палинстрофия. _Roles:_ E-Ω-P интерполяция как роль. _Rules:_ ep_interpolation; full_norm_hierarchy. _P4:_ интерполяционные оценки точны над Q (Element).
 - **Classical counterpart.** The E-Omega-P interpolation triangle (Cauchy-Schwarz Omega^2<=EP, Young, the Sobolev hierarchy) is standard NS analysis; NEW: nothing — exact Q interpolation constraints.
 - **Tags.** navier-stokes, interpolation, enstrophy, exposition
 
-**Lemmas (19):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
 | `two_enstrophy_as_inner` | Lemma |  |
 | `two_energy_as_norm` | Lemma |  |
 | `two_palinstrophy_as_norm` | Lemma |  |
-| `ep_interpolation palinstrophy_lower_bound optimal_young_parameter full_norm_hierarchy time_integrated_enstrophy_bound energy_constraint_main` | Theorem/Definition | E-Ω-P интерполяция, иерархия норм |
+| `ep_interpolation palinstrophy_lower_bound full_norm_hierarchy time_integrated_enstrophy_bound energy_constraint_main` | Theorem/Definition | E-Ω-P интерполяция, иерархия норм |
 | `ep_interpolation_with_bound` | Theorem |  |
 | `refined_effective_constant` | Definition |  |
 | `refined_constant_positive` | Lemma |  |
@@ -260,6 +263,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `average_enstrophy_bound` | Definition |  |
 | `average_bound_positive` | Lemma |  |
 | `average_bound_decreasing` | Lemma |  |
+| `optimal_young_parameter` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
@@ -389,19 +393,19 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Enstrophy production over Q: the quadratic wall**
 
-- **Topic.** Stretching interpolation, the effective quadratic constant, the enstrophy ODE rhs, blowup time, the quadratic wall, small-energy regularity.
+- **Topic.** Defined numbers: the right-hand side C*Omega^2, the time 1/(C*Omega0), the energy threshold; their monotonicity (enstrophy_ode_rhs_monotone, linear_rate_grows_with_K); below the energy threshold the coefficient is negative (small_energy_negative_rate). The stretching bound is assumed, not proved. Three statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
 - **Role.** NS (enstrophy production). Self-contained.
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: analysis.FiniteDifference; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity
-- **E/R/R.** _Elements:_ производство энстрофии; квадратичная стена. _Roles:_ ODE энстрофии как роль. _Rules:_ the_quadratic_wall; small_energy_regularity. _P4:_ ODE энстрофии точна над Q; квадратичная стена (Element).
+- **E/R/R.** _Elements:_ производство энстрофии; квадратичная стена. _Roles:_ ODE энстрофии как роль. _Rules:_ small_energy_negative_rate; enstrophy_ode_rhs_monotone. _P4:_ ODE энстрофии точна над Q; квадратичная стена (Element).
 - **Classical counterpart.** The enstrophy ODE (stretching interpolation, the quadratic wall, blowup time, small-energy regularity) is standard NS; NEW: nothing — exact Q enstrophy production ODE.
 - **Tags.** navier-stokes, enstrophy, quadratic-wall, new-framing
 
-**Lemmas (18):**
+**Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
-| `stretching_interpolation effective_quadratic_constant enstrophy_ode_rhs ode_blowup_time the_quadratic_wall small_energy_regularity enstrophy_production_main` | Definition/Theorem | растяжение, квадратичная стена, малая энергия |
+| `stretching_interpolation effective_quadratic_constant enstrophy_ode_rhs ode_blowup_time enstrophy_production_main` | Definition/Theorem | растяжение, квадратичная стена, малая энергия |
 | `stretching_interpolation_nonneg` | Lemma |  |
 | `stretching_interpolation_zero_omega` | Lemma |  |
 | `stretching_interpolation_zero_P` | Lemma |  |
@@ -418,11 +422,13 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `linear_rate_constant` | Definition |  |
 | `linear_rate_constant_nonneg` | Lemma |  |
 | `linear_rate_grows_with_K` | Lemma |  |
-| `enstrophy_at_fixed_K` | Theorem |  |
+| `enstrophy_at_fixed_K` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `the_quadratic_wall` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `small_energy_regularity` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`the_quadratic_wall`** - ODE энстрофии имеет КВАДРАТИЧНУЮ стену (производство ~ Ω²) над Q; малая энергия даёт регулярность. Element-сторона: структурное препятствие 3D-регулярности. _(enstrophy, quadratic-wall, ODE)_
+- **`small_energy_negative_rate`** - Ниже порога энергии коэффициент в принятой оценке скорости энстрофии отрицателен. Оценка вытяжения C·Ω² принята, не доказана (шапка файла говорит об этом). 24.12.2026: прежняя ключевая теорема the_quadratic_wall утверждала положительность числа и снята вместе с двумя утверждениями (ответ автора 652-А). _(enstrophy, quadratic-wall, ODE)_
 
 **Uniqueness - score 2 (new-framing).** Производство энстрофии над Q: квадратичная стена (Ω²) ODE, малоэнергетическая регулярность.
 > _Caveat:_ Энстрофия-ODE стандартна; ново — явное обрамление 'стены' (структурное препятствие).
@@ -435,13 +441,13 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Integrated enstrophy bound (uniform, all time), time-average enstrophy bounded, Markov fraction vanishing, blowup measure zero, a.e. regularity, stronger than Leray.
 - **Role.** NS (a.e./partial regularity). Self-contained.
-- **Counts.** Qed 28 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction
 - **E/R/R.** _Elements:_ интегрированная энстрофия; мера blowup. _Roles:_ п.в.-регулярность как роль (мера 0). _Rules:_ blowup_measure_zero; ae_regularity. _P4:_ blowup имеет меру 0 (Element); регулярность почти всюду.
 - **Classical counterpart.** Almost-everywhere (Fatou/Markov) partial regularity — blowup set of measure zero — is classical (Caffarelli-Kohn-Nirenberg flavour); NEW: nothing — exact Q a.e.-regularity via Markov.
 - **Tags.** navier-stokes, fatou, ae-regularity, methods
 
-**Lemmas (26):**
+**Lemmas (28):**
 
 | name | kind | role |
 |---|---|---|
@@ -449,11 +455,11 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `Qdiv_le_compat_pos` | Lemma |  |
 | `Qmult_lt_compat_l_local` | Lemma |  |
 | `Qdiv_lt_compat_pos` | Lemma |  |
-| `integrated_enstrophy_bound time_average_enstrophy markov_fraction fraction_vanishes blowup_measure_zero ae_regularity stronger_than_leray fatou_regularity_main` | Definition/Theorem | п.в.-регулярность, мера blowup 0 |
+| `integrated_enstrophy_bound time_average_enstrophy fraction_vanishes blowup_measure_zero ae_regularity fatou_regularity_main` | Definition/Theorem | п.в.-регулярность, мера blowup 0 |
 | `integrated_bound_positive` | Theorem |  |
-| `integrated_bound_uniform` | Theorem |  |
-| `integrated_bound_all_time` | Theorem |  |
-| `energy_dissipation` | Theorem |  |
+| `integrated_bound_uniform` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `integrated_bound_all_time` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `energy_dissipation` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `time_avg_bounded` | Theorem |  |
 | `large_count_bound` | Definition |  |
 | `large_count_positive` | Theorem |  |
@@ -464,13 +470,15 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `markov_count_bound` | Lemma |  |
 | `markov_large_set_bounded` | Lemma |  |
 | `partial_regularity` | Theorem |  |
-| `regularity_most_times` | Theorem |  |
+| `regularity_most_times` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `large_enstrophy_fraction` | Definition |  |
 | `large_fraction_positive` | Theorem |  |
 | `fraction_example` | Theorem |  |
 | `fraction_decreases` | Theorem |  |
 | `enstrophy_rarely_large` | Theorem |  |
 | `time_avg_finite` | Theorem |  |
+| `markov_fraction` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `stronger_than_leray` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
@@ -582,18 +590,18 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Modal state/coefficient, modal energy/enstrophy, viscous decay, the nonlinear energy rate zero (via antisymmetry), energy rate = dissipation, Galerkin smooth/global — with B_antisym a Lemma (antisymmetrization, June 2026) and B_raw a parameter.
 - **Role.** NS (Galerkin ODE system). 0 axioms + 1 Parameter (B_raw) since June 2026: B_coeff := antisymmetrization of B_raw, B_antisym is a Lemma (ring). Self-contained otherwise.
-- **Counts.** Qed 31 / Admitted 0 / axioms 0
+- **Counts.** Qed 27 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List; ToS: analysis.GridFunction; ToS: analysis.FiniteDifference
 - **E/R/R.** _Elements:_ модальное состояние; коэффициент mode. _Roles:_ галёркинская ODE как роль; антисимметрия B. _Rules:_ nonlinear_energy_zero (через B_antisym); energy_rate_equals_dissipation. _P4:_ ★ нелинейный член сохраняет энергию через антисимметрию ПО ПОСТРОЕНИЮ (June 2026: B_coeff = антисимметризация Parameter B_raw, B_antisym = Lemma); 1 допущение (Parameter B_raw).
 - **Classical counterpart.** The Galerkin ODE system for the modal coefficients (energy rate = dissipation, the advection antisymmetry conserving energy) is standard NS; the antisymmetry B(k,l,m)=-B(k,m,l) WAS an axiom until June 2026; now B_coeff := B_raw k l m - B_raw k m l (antisymmetrization of an abstract raw Parameter), so antisymmetry is a Lemma by ring — the file carries 1 assumption (Parameter B_raw).
 - **Tags.** navier-stokes, galerkin, axiom, methods
 - **Notes.** June 2026: axiom B_antisym ELIMINATED — B_coeff is now the antisymmetrization of Parameter B_raw, antisymmetry a Lemma (ring). Print Assumptions of NS millennium capstones: C_B_positive + Parameter C_B only. Remaining assumption here: Parameter B_raw. axioms=1.
 
-**Lemmas (37):**
+**Lemmas (39):**
 
 | name | kind | role |
 |---|---|---|
-| `modal_state mode_coeff modal_energy/enstrophy viscous_energy_decay nonlinear_energy_zero energy_rate_equals_dissipation galerkin_smooth/global critical_enstrophy galerkin_main` | Definition/Theorem | галёркинская ODE, антисимметрия, диссипация |
+| `modal_state mode_coeff modal_energy/enstrophy viscous_energy_decay nonlinear_energy_zero energy_rate_equals_dissipation critical_enstrophy galerkin_main` | Definition/Theorem | галёркинская ODE, антисимметрия, диссипация |
 | `ms_zero` | Definition |  |
 | `ms_scale` | Definition |  |
 | `ms_add` | Definition |  |
@@ -625,11 +633,13 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `energy_rate_formula` | Theorem |  |
 | `energy_rate_at_zero` | Lemma |  |
 | `energy_rate_scale` | Lemma |  |
-| `enstrophy_energy_tradeoff` | Lemma |  |
+| `enstrophy_energy_tradeoff` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `enstrophy_nonlinear_2d` | Definition |  |
-| `enstrophy_nonlinear_2d_zero` | Lemma |  |
+| `enstrophy_nonlinear_2d_zero` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `critical_enstrophy_positive` | Lemma |  |
 | `critical_enstrophy_increases_with_nu` | Lemma |  |
+| `galerkin_smooth` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `galerkin_global` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
@@ -743,19 +753,19 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Invariant region over Q**
 
-- **Topic.** The invariant amplitude A_inv, the region (convex, contains zero), boundary damping/flow nonpositive, region invariant under the Euler step, region implies per-mode/energy bounds.
+- **Topic.** The amplitude A_inv, the region (convex, scales, contains zero), the boundary estimate: at the boundary of the region the forcing bound is at most the damping (boundary_flow_all_modes, boundary_flow_nonpositive, via harmonic_linear_bound), the region implies per-mode and square bounds, euler_damps. No trajectory enters the statements. Three statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
 - **Role.** NS (invariant region). Self-contained.
-- **Counts.** Qed 28 / Admitted 0 / axioms 0
+- **Counts.** Qed 25 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound
-- **E/R/R.** _Elements:_ инвариантная область; граничный поток. _Roles:_ инвариантная область как роль (условная регулярность). _Rules:_ boundary_flow_nonpositive; region_invariant. _P4:_ область инвариантна под Эйлер-шагом над Q (Element).
+- **E/R/R.** _Elements:_ инвариантная область; граничный поток. _Roles:_ инвариантная область как роль (условная регулярность). _Rules:_ boundary_flow_nonpositive; boundary_flow_all_modes. _P4:_ область инвариантна под Эйлер-шагом над Q (Element).
 - **Classical counterpart.** Constructing an invariant region (boundary flow nonpositive, region invariant under the Euler step) for conditional regularity is standard dynamical-systems analysis; NEW: nothing — exact Q invariant region.
 - **Tags.** navier-stokes, invariant-region, regularity, exposition
 
-**Lemmas (27):**
+**Lemmas (29):**
 
 | name | kind | role |
 |---|---|---|
-| `A_inv in_region region_convex boundary_flow_nonpositive region_invariant euler_step invariance_by_induction region_implies_energy_bound invariant_region_main` | Definition/Lemma | инвариантная область, граничный поток, индукция |
+| `A_inv in_region region_convex boundary_flow_nonpositive euler_step region_implies_energy_bound invariant_region_main` | Definition/Lemma | инвариантная область, граничный поток, индукция |
 | `A_inv_positive` | Lemma |  |
 | `A_inv_nonneg` | Lemma |  |
 | `A_inv_scale` | Lemma |  |
@@ -777,15 +787,17 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `boundary_flow_mode_1` | Theorem |  |
 | `boundary_flow_all_modes` | Theorem |  |
 | `euler_damps` | Lemma |  |
-| `discrete_invariance_step` | Theorem |  |
+| `discrete_invariance_step` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `region_implies_per_mode` | Theorem |  |
 | `region_implies_sq_bound` | Theorem |  |
 | `sum_sq_nonneg` | Lemma |  |
 | `region_energy_bound` | Theorem |  |
+| `region_invariant` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `invariance_by_induction` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`region_invariant`** - Область инвариантна под дискретным Эйлер-шагом (граничный поток неположителен) над Q ⟹ per-mode/энергия ограничены. Element-сторона условной регулярности NS (динамическая система). _(invariant-region, boundary-flow, regularity)_
+- **`boundary_flow_all_modes`** - На границе области вынуждение не больше затухания для каждой моды (через 2·H_{k−1} ≤ k). Траектории в формулировках нет; инвариантность вдоль траектории при посылке — в GalerkinEnstrophyRegion.v (region_invariant_iter). 24.12.2026: прежняя ключевая теорема region_invariant повторяла эту оценку с лишними посылками и снята вместе с двумя утверждениями (ответ автора 652-А). _(invariant-region, boundary-flow, regularity)_
 
 **Uniqueness - score 1 (exposition).** Инвариантная область над Q (граничный поток ≤0, инвариантна под Эйлером ⟹ ограниченность).
 > _Caveat:_ Инвариантные области стандартны; условная регулярность.
@@ -942,7 +954,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** NS energy bounded/monotone as a process, 2D regular, 3D conditional, the quadratic bound, finite-K linear, attacks fail, finite-K well-behaved, K-limit difficulty, p4_process_is_physics.
 - **Role.** NS (P4 process view). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.GronwallAnalysis; ToS: navier_stokes.ProcessNS; ToS: navier_stokes.ProcessVorticity; ToS: navier_stokes.FrequencySplit; ToS: navier_stokes.EnergyConstraint; ToS: navier_stokes.Depletion; ToS: navier_stokes.AttackSynthesis
 - **E/R/R.** _Elements:_ NS-результаты как процесс. _Roles:_ P4-взгляд на NS как роль. _Rules:_ ns_process_energy; finite_K_wellbehaved; k_limit_difficulty. _P4:_ ★ NS как процесс: конечный-K хорошо ведёт себя (Element), K→∞ предел = трудность (role-limit); p4_process_is_physics.
 - **Classical counterpart.** Viewing the NS results through the P4 process lens (energy bounded, 2D regular, 3D conditional, finite-K well-behaved) is the project's framing; NEW: only the P4 process reading.
@@ -954,7 +966,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 |---|---|---|
 | `ns_energy_bounded ns_process_energy ns_2d_process ns_3d_process_smooth finite_K_wellbehaved k_limit_difficulty p4_process_is_physics navier_stokes_complete` | Theorem | NS как процесс, конечный-K vs K-предел |
 | `ns_energy_monotone` | Theorem |  |
-| `ns_2d_regular` | Theorem |  |
+| `ns_2d_regular` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `ns_2d_enstrophy` | Theorem |  |
 | `ns_3d_conditional` | Theorem |  |
 | `ns_quadratic_bound` | Theorem |  |
@@ -981,27 +993,27 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Per-mode bound over Q**
 
-- **Topic.** Per-mode amplitude (positive, decreasing), enstrophy contribution, harmonic sums/bounds, convolution bound, self-consistent amplitude, bootstrap closing, iterated bound.
+- **Topic.** Per-mode amplitude (positive, decreasing), harmonic sums and their bounds (harmonic_bound_k, harmonic_bound, harmonic_sum_monotone), the convolution bound (convolution_bound: at most 4), the self-consistent amplitude, bootstrap_consistency (for A at most the self-consistent amplitude the forcing is at most the damping), the iterated bound. The per-mode bound of a solution is a heuristic not proved here. Four statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
 - **Role.** NS (per-mode bound). Self-contained.
-- **Counts.** Qed 28 / Admitted 0 / axioms 0
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction
-- **E/R/R.** _Elements:_ per-mode амплитуды; гармонические суммы. _Roles:_ per-mode оценка как роль. _Rules:_ bootstrap_closes; self_consistent_amplitude. _P4:_ per-mode оценки точны над Q (Element).
+- **E/R/R.** _Elements:_ per-mode амплитуды; гармонические суммы. _Roles:_ per-mode оценка как роль. _Rules:_ convolution_bound; bootstrap_consistency. _P4:_ per-mode оценки точны над Q (Element).
 - **Classical counterpart.** Per-mode amplitude bounds (harmonic sums, convolution bound, bootstrap closing, self-consistent amplitude) are standard NS estimates; NEW: nothing — exact Q per-mode bounds.
 - **Tags.** navier-stokes, per-mode, bootstrap, exposition
 
-**Lemmas (29):**
+**Lemmas (30):**
 
 | name | kind | role |
 |---|---|---|
-| `per_mode_amplitude enstrophy_contribution harmonic_sum/bound convolution_bound self_consistent_amplitude bootstrap_closes iterated_bound_crude per_mode_main` | Definition/Fixpoint/Lemma/Theorem | per-mode амплитуда, bootstrap, свёртка |
+| `per_mode_amplitude enstrophy_contribution harmonic_sum/bound convolution_bound self_consistent_amplitude iterated_bound_crude per_mode_main` | Definition/Fixpoint/Lemma/Theorem | per-mode амплитуда, bootstrap, свёртка |
 | `per_mode_amplitude_eq_ssb` | Lemma |  |
 | `per_mode_positive` | Lemma |  |
 | `per_mode_decreasing` | Lemma |  |
 | `per_mode_sq` | Definition |  |
 | `per_mode_sq_nonneg` | Lemma |  |
 | `enstrophy_contribution_nonneg` | Lemma |  |
-| `enstrophy_contribution_formula` | Lemma |  |
-| `first_iteration_enstrophy_constant` | Lemma |  |
+| `enstrophy_contribution_formula` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `first_iteration_enstrophy_constant` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `harmonic_sum_0` | Lemma |  |
 | `harmonic_sum_1` | Lemma |  |
 | `harmonic_term_nonneg` | Lemma |  |
@@ -1020,12 +1032,13 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `iterated_amplitude_nonneg` | Lemma |  |
 | `iterated_enstrophy_term` | Definition |  |
 | `iterated_enstrophy_nonneg` | Lemma |  |
-| `iterated_decays_comparison` | Theorem |  |
+| `iterated_decays_comparison` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `per_mode_summary` | Theorem |  |
+| `bootstrap_closes` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`bootstrap_closes`** - Per-mode bootstrap ЗАМЫКАЕТСЯ (самосогласованная амплитуда) над Q — ключевой шаг условной регулярности NS. Element-сторона. _(per-mode, bootstrap, self-consistent)_
+- **`bootstrap_consistency`** - При A не больше самосогласованной амплитуды вынуждение не больше затухания; свёрточная сумма не больше 4 (convolution_bound). Оценка моды решения — эвристика, здесь не доказанная (шапка файла говорит об этом). 24.12.2026: прежняя ключевая теорема bootstrap_closes развёртывала определение и снята вместе с тремя утверждениями (ответ автора 652-А). _(per-mode, bootstrap, self-consistent)_
 
 **Uniqueness - score 1 (exposition).** Per-mode оценки над Q (гармонические суммы, свёртка, bootstrap замыкается).
 > _Caveat:_ Стандартные оценки; условная регулярность.
@@ -1091,7 +1104,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Process vorticity norm/palinstrophy, the norm hierarchy, process BKM sum (bounded, 2D), the exponent gap, p4_vorticity_resolution.
 - **Role.** NS (process vorticity). Self-contained.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.BKMCriterion; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.GronwallAnalysis; ToS: navier_stokes.ProcessNS
 - **E/R/R.** _Elements:_ процессная завихренность/палинстрофия. _Roles:_ завихренность как процесс. _Rules:_ process_bkm_bounded; exponent_gap_summary. _P4:_ завихренность как процесс над Q (Element); 2D BKM ограничен.
 - **Classical counterpart.** Process vorticity/palinstrophy with a BKM sum and the exponent gap is the project framing; NEW: only the process reading.
@@ -1104,8 +1117,8 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `process_vorticity_norm process_palinstrophy process_norm_hierarchy process_bkm_sum/bounded/2d exponent_gap_summary p4_vorticity_resolution` | Definition/Theorem | процессная завихренность, BKM, exponent gap |
 | `process_vorticity_nonneg` | Lemma |  |
 | `process_palinstrophy_nonneg` | Lemma |  |
-| `process_vorticity_equals_enstrophy` | Theorem |  |
-| `process_vorticity_bounded` | Theorem |  |
+| `process_vorticity_equals_enstrophy` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `process_vorticity_bounded` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `process_max_vorticity` | Definition |  |
 | `process_max_vorticity_nonneg` | Lemma |  |
 | `process_bkm_nonneg` | Lemma |  |
@@ -1155,23 +1168,23 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 ---
 
-## #640 - `src/navier_stokes/ResolutionRegularity.v` - score 2 (new-framing)
+## #640 - `src/navier_stokes/ResolutionRegularity.v` - score 1 (exposition)
 
 **Resolution regularity over Q: exact rational DNS**
 
-- **Topic.** Euler step/evolve (a rational value at every step), the step leaves the high modes untouched, refinement energy is nonnegative, energy is at most the initial one under the premise of bounded energy. Thirteen statements that repeated a premise or the positivity of one number were removed on 2026-12-24.
+- **Topic.** The explicit Euler scheme with the viscous term alone: definitions of the step and of the evolution; the step leaves the high modes untouched (step_preserves_high), refinement energy is nonnegative, energy is at most the initial one under the premise of bounded energy. The file carries no result of its own. Fifteen statements that repeated a premise, stated the positivity of one number or held by type were removed on 2026-12-24.
 - **Role.** NS (resolution/DNS). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.ProcessNS; ToS: navier_stokes.FatouRegularity
-- **E/R/R.** _Elements:_ Эйлер-эволюция; разрешение DNS. _Roles:_ разрешение как процесс (точное рациональное решение). _Rules:_ solution_is_rational; p4_energy_bounded; resolution_regularity_main. _P4:_ ★ на каждом разрешении решение ТОЧНО РАЦИОНАЛЬНО (Element); уточнение сходится — DNS как P4-процесс.
+- **E/R/R.** _Elements:_ Эйлер-эволюция; разрешение DNS. _Roles:_ разрешение как процесс (точное рациональное решение). _Rules:_ step_preserves_high; p4_energy_bounded; resolution_regularity_main. _P4:_ значение схемы на каждом шаге — рациональное число по типу; сходимость при уточнении в файле не доказана.
 - **Classical counterpart.** Resolution-by-Euler-method with rational arithmetic (physicist's DNS criterion, refinement convergence) is standard numerics; NEW: only the constructive 'exact rational solution at each resolution' framing.
 - **Tags.** navier-stokes, resolution, DNS, P4, new-framing
 
-**Lemmas (21):**
+**Lemmas (22):**
 
 | name | kind | role |
 |---|---|---|
-| `euler_step/evolve solution_is_rational refinement_energy resolution_regularity_main` | Definition/Fixpoint/Theorem | Эйлер-эволюция, точное рациональное решение, DNS June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `euler_step/evolve refinement_energy resolution_regularity_main` | Definition/Fixpoint/Theorem | Эйлер-эволюция, точное рациональное решение, DNS June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 | `evolve_zero` | Theorem |  |
 | `evolve_succ` | Theorem |  |
 | `evolve_zero_initial` | Theorem |  |
@@ -1185,20 +1198,21 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `process_energy_decreasing` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
 | `dns_error` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
 | `dns_convergence` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
-| `constructive_nature` | Theorem |  |
+| `constructive_nature` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `process_classical_agreement` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
 | `resolution_convergence` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
 | `p4_global_existence` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
 | `p4_smoothness` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
 | `p4_exact_solution` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
 | `dns_validation` | (deleted) | December 2026: a statement that repeated its premise or the positivity of one number, DELETED from src (author's answer 633-A); qed updated |
+| `solution_is_rational` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`solution_is_rational`** - Значение схемы Эйлера на каждом шаге и в каждой моде — рациональное число (num # den); это верно по типу Q. Схема несёт только вязкий член. Сходимость при уточнении в файле не доказана. 24.12.2026: прежняя ключевая теорема p4_exact_solution утверждала «если nu > 0, то nu > 0» и снята вместе с двенадцатью утверждениями того же рода (ответ автора 633-А). _(resolution, DNS, exact-rational, P4)_
+- **`step_preserves_high`** - Явная схема Эйлера с одним вязким членом: определение шага и развёртки; шаг не трогает моды выше порога. Своего результата файл не несёт. 24.12.2026: solution_is_rational (верно для любого числа типа ℚ) и constructive_nature сняты (ответ автора 652-А); прежняя ключевая теорема p4_exact_solution снята раньше (ответ 633-А). _(resolution, DNS, exact-rational, P4)_
 
-**Uniqueness - score 2 (new-framing).** Разрешение/DNS над Q: на каждом разрешении решение ТОЧНО РАЦИОНАЛЬНО (Эйлер), уточнение сходится — DNS как P4-процесс.
-> _Caveat:_ Эйлер/DNS стандартны; ново — точное-рациональное-решение P4-обрамление.
+**Uniqueness - score 1 (exposition).** Явная схема Эйлера с одним вязким членом: определение шага и развёртки. Своего результата файл не несёт.
+> _Caveat:_ Схема Эйлера стандартна; сходимость при уточнении в файле не доказана.
 
 ---
 
@@ -1208,23 +1222,23 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Smooth/very-smooth initial data, finite energy/enstrophy, smooth in the region (high modes), rescaling puts in region, smooth stays smooth.
 - **Role.** NS (smooth initial data). Self-contained. June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms).
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.InvariantRegion
 - **E/R/R.** _Elements:_ гладкие начальные данные; область. _Roles:_ гладкие данные как роль (вход в область). _Rules:_ rescaling_puts_in_region; smooth_stays_smooth. _P4:_ гладкие данные конечно-энергичны, входят в область над Q (Element).
 - **Classical counterpart.** Smooth (Fourier-decaying) initial data entering the invariant region (after rescaling) is standard; NEW: nothing — exact Q smooth-data conditions.
 - **Tags.** navier-stokes, smooth-data, exposition
 
-**Lemmas (17):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
-| `smooth_initial very_smooth_implies_smooth smooth_has_finite_energy/enstrophy rescaling_puts_in_region smooth_stays_smooth smooth_initial_data_main` | Definition/Lemma/Theorem | гладкие данные, вход в область, рескейлинг June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms). |
+| `smooth_initial very_smooth_implies_smooth rescaling_puts_in_region smooth_stays_smooth smooth_initial_data_main` | Definition/Lemma/Theorem | гладкие данные, вход в область, рескейлинг June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms). |
 | `very_smooth_initial` | Definition |  |
 | `zero_is_smooth` | Lemma |  |
 | `smooth_in_region` | Theorem |  |
 | `smooth_scale` | Lemma |  |
 | `critical_mode_index` | Definition |  |
-| `smooth_in_region_high_modes` | Theorem |  |
+| `smooth_in_region_high_modes` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `high_mode_in_region` | Theorem |  |
 | `low_modes_nonneg_energy` | Lemma |  |
 | `mode_sq_nonneg` | Lemma |  |
@@ -1234,7 +1248,9 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `rescaled_is_smooth` | Lemma |  |
 | `rescaled_in_region` | Theorem |  |
 | `smooth_data_in_region` | Theorem |  |
-| `general_smooth_argument` | Theorem |  |
+| `general_smooth_argument` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `smooth_has_finite_energy` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `smooth_has_finite_enstrophy` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
@@ -1293,7 +1309,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Triad count/bound, coupling for sum-triad, the nonlinear term bounded, mode forcing, clean forcing bound, damping rate, steady-state bound, damping exceeds forcing — resting on B_coeff_bounded (load-bearing), C_B_positive, C_B.
 - **Role.** NS (triadic coupling). CARRIES the LOAD-BEARING axiom B_coeff_bounded + C_B_positive axiom + C_B parameter (3). The conditional-regularity linchpin.
-- **Counts.** Qed 37 / Admitted 0 / axioms 0
+- **Counts.** Qed 35 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate
 - **E/R/R.** _Elements:_ триады; коэффициент связи B; форсинг. _Roles:_ триадная связь как роль; коэффициентная оценка (НЕСУЩАЯ). _Rules:_ coupling_bound; damping_exceeds_forcing; steady_state_bound. _P4:_ ★ вся условная регулярность NS ПОКОИТСЯ на B_coeff_bounded (\|B\|≤C_B·max(k,l,m)) — ПОСТУЛИРОВАНО (load-bearing axiom) + C_B_positive + C_B param; 3 допущения.
 - **Classical counterpart.** Triad counting, the coupling bound and the damping-exceeds-forcing steady state are standard NS spectral analysis; CRITICALLY the coupling bound \|B(k,l,m)\| <= C_B*max(k,l,m) is the LOAD-BEARING AXIOM (B_coeff_bounded) on which the whole conditional regularity rests, plus C_B_positive (harmless) and C_B (parameter) — 3 assumptions.
@@ -1309,12 +1325,12 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `qabs_sq` | Lemma |  |
 | `is_triad` | Definition |  |
 | `triad_count coupling_for_sum_triad nonlinear_term_bounded mode_forcing clean_forcing_bound damping_rate steady_state_bound damping_exceeds_forcing triadic_interaction_main` | Definition/Lemma/Theorem | ★ триадная связь, демпфирование > форсинг (на B_coeff_bounded) |
-| `triad_count_bound` | Lemma |  |
+| `triad_count_bound` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `sum_triad_count` | Definition |  |
 | `sum_triad_count_le_k` | Lemma |  |
 | `triad_count_tight` | Definition |  |
 | `triad_count_tight_bound` | Lemma |  |
-| `triad_count_by_k` | Lemma |  |
+| `triad_count_by_k` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `triad_sym` | Lemma |  |
 | `sum_triad_parts_smaller` | Lemma |  |
 | `max_of_sum_triad` | Lemma |  |

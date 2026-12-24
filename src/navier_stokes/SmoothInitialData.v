@@ -11,7 +11,11 @@
 (*  Elements: smooth data, Fourier decay, invariant region entry           *)
 (*  Roles:    initial condition as source, decay rate as diagnostic        *)
 (*  Rules:    C₀ ≤ A → in region; the multiple by A/C₀ → in region           *)
-(*  STATUS: 19 Qed, 0 Admitted                                               *)
+(*  STATUS: 15 Qed, 0 Admitted                                               *)
+(*  24.12.2026 (audit, author's answer 652-A): 4 statements were removed.    *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -28,7 +32,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: Smooth Decay  (4 lemmas)                                  *)
+(*  Part I: Smooth Decay  (2 lemmas)                                  *)
 (* ================================================================== *)
 
 (* The condition named smooth here: |a_k| ≤ C₀/k for 1 ≤ k ≤ K (weaker than smoothness) *)
@@ -95,45 +99,8 @@ Proof.
     unfold Qlt, inject_Z. simpl. lia.
 Qed.
 
-(* The energy sum is nonnegative (the decay condition is not used) *)
-Theorem smooth_has_finite_energy : forall K (a0 : modal_state) C0,
-  smooth_initial K a0 C0 ->
-  0 <= modal_energy K a0.
-Proof.
-  intros K a0 C0 [HC0 Hsmooth].
-  unfold modal_energy.
-  apply Qmult_le_0_compat; [lra |].
-  apply sum_sq_nonneg.
-Qed.
-
-(* The enstrophy sum is nonnegative (the decay condition is not used) *)
-Theorem smooth_has_finite_enstrophy : forall K (a0 : modal_state) C0,
-  smooth_initial K a0 C0 ->
-  0 <= modal_enstrophy K a0.
-Proof.
-  intros K a0 C0 [HC0 Hsmooth].
-  unfold modal_enstrophy.
-  apply Qmult_le_0_compat; [lra |].
-  (* Prove generic: enstrophy sum is nonneg *)
-  assert (Hgen: forall N, 0 <= sum_Q_ns
-    (fun k => inject_Z (Z.of_nat ((k + 1) * (k + 1))) * a0 k * a0 k) N).
-  { induction N as [|N' IHN'].
-    - simpl. lra.
-    - simpl.
-      assert (Hkk: 0 <= inject_Z (Z.of_nat ((N' + 1) * (N' + 1)))).
-      { unfold Qle, inject_Z. simpl. lia. }
-      assert (Heq: inject_Z (Z.of_nat ((N' + 1) * (N' + 1))) * a0 N' * a0 N'
-                   == inject_Z (Z.of_nat ((N' + 1) * (N' + 1))) * (a0 N' * a0 N'))
-        by ring.
-      assert (Hterm: 0 <= inject_Z (Z.of_nat ((N' + 1) * (N' + 1))) * a0 N' * a0 N').
-      { rewrite Heq. apply Qmult_le_0_compat; [exact Hkk | apply Qsq_nonneg]. }
-      lra.
-  }
-  apply Hgen.
-Qed.
-
 (* ================================================================== *)
-(*  Part II: Smooth Data Enters the Region  (6 lemmas)                *)
+(*  Part II: Smooth Data Enters the Region  (5 lemmas)                *)
 (* ================================================================== *)
 
 (* Condition: C₀ ≤ A = ν/C_B *)
@@ -182,18 +149,6 @@ Qed.
 Definition critical_mode_index (C0 nu : Q) : Q :=
   C0 * C_B / nu.
   (* k₀ = C₀·C_B/ν = C₀/A *)
-
-(* An empty statement: False is among its premises *)
-Theorem smooth_in_region_high_modes : forall nu K (a0 : modal_state) C0 k,
-  0 < nu ->
-  smooth_initial K a0 C0 ->
-  A_inv nu <= C0 / inject_Z (Z.of_nat k) ->
-  False ->
-  (* the conclusion follows from the premise False *)
-  Qabs (a0 k) <= A_inv nu / inject_Z (Z.of_nat k).
-Proof.
-  intros. contradiction.
-Qed.
 
 (* The region bound for each mode 1 ≤ k ≤ K, if C₀ ≤ A *)
 Theorem high_mode_in_region : forall nu K (a0 : modal_state) C0 k,
@@ -310,7 +265,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: The Complete Argument for Smooth Data  (~5 lemmas)       *)
+(*  Part IV: The Complete Argument for Smooth Data  (3 lemmas)        *)
 (* ================================================================== *)
 
 Theorem smooth_data_in_region : forall nu K (a0 : modal_state) C0,
@@ -335,19 +290,6 @@ Theorem smooth_stays_smooth : forall nu K (a0 : modal_state) C0,
 Proof.
   intros nu K a0 C0 Hnu Hsmooth HC0A.
   eapply smooth_data_in_region; eassumption.
-Qed.
-
-(* The rescaling factor is positive *)
-Theorem general_smooth_argument : forall nu K (a0 : modal_state) C0,
-  0 < nu ->
-  smooth_initial K a0 C0 ->
-  (* Motivation, not proved here: low modes are held by the energy, *)
-  (* high modes by the region if the decay is faster than 1/k; *)
-  (* absence of blowup is not proved here *)
-  0 < rescale_factor nu C0.
-Proof.
-  intros nu K a0 C0 Hnu [HC0 _].
-  apply rescale_factor_positive; assumption.
 Qed.
 
 (* ★ SMOOTH INITIAL DATA MAIN THEOREM ★ *)

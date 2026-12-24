@@ -17,7 +17,11 @@
 (*  Elements: NS results, YM comparison, P4 perspective                       *)
 (*  Roles:    process as resolution, P4 as philosophical framework            *)
 (*  Rules:    bounds at each stage under premises, limit question open       *)
-(*  STATUS: 22 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  STATUS: 21 Qed, 0 Admitted, 0 Axioms                                     *)
+(*  24.12.2026 (audit, author's answer 652-A): one statement was removed.    *)
+(*  It repeated a premise, stated the sign of a number, unfolded a           *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
 
@@ -61,10 +65,6 @@ Theorem ns_process_energy : forall p K n,
   process_energy_bounded_at p K ->
   process_energy p K n <= process_initial_energy p K.
 Proof. exact process_energy_le_initial. Qed.
-
-(** ★ The 2D stretching term is 0 by definition ★ *)
-Theorem ns_2d_regular : stretching_2d == 0.
-Proof. exact stretching_vanishes_2d. Qed.
 
 (** ★ With stretching coefficient 0 the enstrophy rate is nonpositive ★ *)
 Theorem ns_2d_enstrophy : forall nu K (a : modal_state),

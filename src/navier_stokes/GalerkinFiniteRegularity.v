@@ -21,6 +21,11 @@
               dissipates; the K^2 weight is the one-power-supercritical gap
     P4:       finite K regular (proven); blow-up is the role-limit K->infinity ONLY
 
+    In the file: every statement takes the premise energy_decreasing (the energy does not
+    grow along the sequence); under it the energy and enstrophy sequences have an upper
+    bound (RegularLimit), and enstrophy <= K^2 * energy (enstrophy_le_Ksq_energy).
+    "NS global regularity = RegularLimit ..." above is a reading, not a statement of the file.
+
     STATUS: 4 Qed, 0 Admitted, 0 axioms beyond `classic` (L3, via RoleLimitSpecies)
     Author: Horsocrates | Date: June 2026
 *)

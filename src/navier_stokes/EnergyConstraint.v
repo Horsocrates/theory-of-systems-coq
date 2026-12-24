@@ -13,7 +13,11 @@
 (*  Elements: E-Ω-P triangle, Cauchy-Schwarz Ω²≤EP, hyperpalinstrophy    *)
 (*  Roles:    E as constraint, P as dissipation, Ω² as interpolant        *)
 (*  Rules:    Young preserves exponent, hierarchy repeats at every level   *)
-(*  STATUS: ~30 Qed, 0 Admitted, 0 Axioms                                *)
+(*  STATUS: 19 Qed, 0 Admitted, 0 Axioms                                 *)
+(*  24.12.2026 (audit, author's answer 652-A): one statement was removed. *)
+(*  It repeated a premise, stated the sign of a number, unfolded a       *)
+(*  definition or repeated another statement; the classical facts the    *)
+(*  names pointed to are not proved in this file.                        *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -209,17 +213,6 @@ Proof.
     apply Qmult_lt_0_compat.
     + apply Qmult_lt_0_compat; auto.
     + apply Qinv_lt_0_compat. lra.
-Qed.
-
-(** Optimal ε minimizes the bound: ε = ν gives C²/(4ν) *)
-Theorem optimal_young_parameter : forall C_lady nu,
-  0 < C_lady -> 0 < nu ->
-  (* At ε = ν: residual dissipation = ν, growth = C²/(4ν) *)
-  0 < nu /\
-  0 < refined_effective_constant C_lady nu.
-Proof.
-  intros. split; [auto |].
-  apply refined_constant_positive; auto.
 Qed.
 
 (* ================================================================== *)

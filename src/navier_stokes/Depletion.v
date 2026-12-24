@@ -14,7 +14,15 @@
 (*  Elements: alignment, depletion factor, helicity, conditional bound     *)
 (*  Roles:    alignment as geometric diagnostic, ν as control parameter    *)
 (*  Rules:    depletion < 1 → effective exponent reduced                   *)
-(*  STATUS: ~25 Qed, 0 Admitted, 0 Axioms                                *)
+(*  In the file: the depletion is a number d and the alignment a ratio of    *)
+(*  two numbers; the geometry of stretching does not enter the               *)
+(*  statements. Proved: H^2 <= 4*E*Omega for the weighted sum H              *)
+(*  (helicity_energy_bound).                                                 *)
+(*  STATUS: 13 Qed, 0 Admitted, 0 Axioms                                 *)
+(*  24.12.2026 (audit, author's answer 652-A): 2 statements were removed. *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a     *)
+(*  definition or repeated another statement; the classical facts the    *)
+(*  names pointed to are not proved in this file.                        *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -223,23 +231,11 @@ Qed.
 (*  Part IV: 2D Depletion is Complete                                  *)
 (* ================================================================== *)
 
-(** ★ In 2D: vortex stretching = 0 (perfect depletion) ★
-    Why? Because ω is perpendicular to the plane → (ω·∇)u = 0
-    The alignment is ZERO in 2D.
-    This is WHY 2D Navier-Stokes is regular: complete depletion. *)
-Theorem depletion_2d_complete :
-  stretching_2d == 0.
-Proof. exact stretching_vanishes_2d. Qed.
-
 (** 2D enstrophy rate: dΩ/dt = -2νP ≤ 0 (from complete depletion) *)
 Theorem depletion_2d_regularity : forall nu K (a : modal_state),
   0 < nu ->
   enstrophy_production_rate nu 0 K a <= 0.
 Proof. exact enstrophy_dissipation_2d. Qed.
-
-(** 2D depletion factor = 0 *)
-Lemma depletion_factor_2d : depletion_factor 0 1 == 0.
-Proof. unfold depletion_factor. field. Qed.
 
 (** 3D: depletion factor < 1 is CONDITIONAL *)
 (** We can only prove: IF d < 2ν/C THEN regularity *)

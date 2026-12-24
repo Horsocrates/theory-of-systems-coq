@@ -496,7 +496,9 @@ the record as an implicit argument and are closed. `B_coeff_bounded` is a Lemma
 CONDITIONAL — on the premises of the regularity theorems themselves
 (`region_invariant_iter`: the nonlinear term in the region is bounded by the
 boundary damping; `regularity_3d_small_data`: `conditionally_regular`), not on
-the coupling bound (corrected 2026-12-24). A file outside the section that uses
+the field `B_raw_antisym_bounded`: the theorems that need a bound on the coupling
+take it as a separate premise (`small_data_forward_triad_trap_invariant`,
+`no_stretching_traj_apriori`) (corrected 2026-12-24). A file outside the section that uses
 coupling-dependent definitions must have an instance of `NSCoupling` in context.
 
 ### History
