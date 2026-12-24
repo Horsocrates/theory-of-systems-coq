@@ -2788,7 +2788,7 @@
     "topic": "Nested-distinction-to-ERR (primary/ternary/reflexive), automorphism = gauge, SM generators via automorphism, distinction is a category, gauge is automorphism, and generators match the SM.",
     "role": "ERR-machinery synthesis (distinction->ERR->gauge). SM-from-distinction OVER-BRANDED. Self-contained.",
     "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: PeanoNat, Lia", "ToS: foundation.ERRCategory", "ToS: foundation.ERRAutomorphism", "ToS: foundation.NestedDistinction"],
+    "imports": ["Stdlib: PeanoNat, Lia", "ToS: category.ERRCategoryRecord", "ToS: foundation.ERRCategory", "ToS: foundation.ERRAutomorphism", "ToS: foundation.NestedDistinction"],
     "err": {
       "elements": "вложенное различение; ERR; автоморфизмы.",
       "roles": "узел-синтез: различение→ERR, автоморфизм=калибровка.",
@@ -2796,7 +2796,7 @@
       "p4": "конечная конструкция (Element); различение→ERR→калибровка; SM-from-distinction OVER-BRANDED."
     },
     "lemmas": [
-      {"name": "nd_to_err/nd_to_err_primary/_ternary/_reflexive/aut_eq_gauge/sm_generators_via_aut", "kind": "Definition/Lemma", "role": "различение→ERR, автоморфизм=калибровка"},
+      {"name": "nd_to_err_primary/nd_to_err_ternary/nd_to_err_reflexive/aut_eq_gauge/sm_generators_via_aut", "kind": "Lemma", "role": "различение→ERR, автоморфизм=калибровка"},
       {"name": "distinction_is_category/gauge_is_automorphism/generators_match_sm/err_gauge_synthesis", "kind": "Theorem", "role": "★ калибровка=автоморфизм, генераторы=SM"}
     ],
     "key_lemmas": [
@@ -2808,7 +2808,8 @@
       "claim": "Синтез ERR-калибровки над Q: различение→ERR, калибровка=автоморфизм, генераторы=SM.",
       "caveat": "Калибровка=автоморфизм стандартно; SM-from-distinction OVER-BRANDED, не вывод."
     },
-    "tags": ["foundation", "ERR", "gauge", "over-branded", "methods"]
+    "tags": ["foundation", "ERR", "gauge", "over-branded", "methods"],
+    "notes": "24.12.2026 (ответ автора на вопрос 595-А): определение `nd_to_err` перенесено в `src/category/ERRCategoryRecord.v` без изменений; файл подключает его оттуда."
   },
   {
     "num": 248,

@@ -171460,7 +171460,7 @@
   "checked": "2026-12-05",
   "note": "Место 5.5. 05.12.2026, первая вычитка. Место П7 таблицы. Число образующих N^2 - 1 в формализации задано определением: aut_generator_count n := n * n - 1 (foundation/ERRAutomorphism.v:132), u1_aut_generators := 1 (там же, строка 139); generators_match_sm — арифметика 8 + 3 + 1 = 12 над этими определениями. Доказаны законы группы автоморфизмов одного объекта (тождество, ассоциативность, левый обратный). Связи между группой автоморфизмов конечного объекта и числом N^2 - 1 в формализации нет: слова «счёт образующих доказан» говорят больше файла. [05.12.2026, шаг 3 (решение автора 82-а): в новом файле src/category/ERRCategoryRecord.v доказано, что автоморфизмы прежнего файла — в точности изоморфизмы A -> A категории ERRCat (двусторонний обратный на носителе). Там же доказано: объект, у которого роли элементов попарно различны, жёсток (distinct_roles_rigid); таковы три семени (seed_automorphisms_trivial) и всякий объект, построенный из вложенного различения (automorphisms_of_objects_from_distinction_trivial), — их группы автоморфизмов тривиальны, и число N^2 - 1 из них не считывается (generator_count_not_read_from_seed_automorphisms). Симметрия возникает у элементов одной роли (shared_role_gives_symmetry). Вывод числа образующих из группы — горизонт. Слово автора 86-а (05.12.2026): страницы приведены к доказанному — 8 правок внесены (правки-часть-XIV/шаг-03-категория-ERR.txt). Место закрыто.]",
   "lines": [],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -173052,7 +173052,7 @@
   "lines": [
    227
   ],
-  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
+  "file_sha": "92112a95219f3405a37bf8ea7a9fc4d2254880f4"
  },
  {
   "batch": "audit-part-14",
@@ -173073,7 +173073,7 @@
   "lines": [
    227
   ],
-  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
+  "file_sha": "92112a95219f3405a37bf8ea7a9fc4d2254880f4"
  },
  {
   "batch": "audit-part-14",
@@ -173094,7 +173094,7 @@
   "lines": [
    227
   ],
-  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
+  "file_sha": "92112a95219f3405a37bf8ea7a9fc4d2254880f4"
  },
  {
   "batch": "audit-part-14",
@@ -173115,7 +173115,7 @@
   "lines": [
    227
   ],
-  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
+  "file_sha": "92112a95219f3405a37bf8ea7a9fc4d2254880f4"
  },
  {
   "batch": "audit-part-14",
@@ -173154,7 +173154,7 @@
    227
   ],
   "auto": true,
-  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
+  "file_sha": "92112a95219f3405a37bf8ea7a9fc4d2254880f4"
  },
  {
   "batch": "audit-part-14",
@@ -176715,7 +176715,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -176738,7 +176738,7 @@
    40,
    217
   ],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -176760,7 +176760,7 @@
    31,
    217
   ],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -176782,7 +176782,7 @@
    38,
    217
   ],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -176827,7 +176827,7 @@
    41,
    217
   ],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -176849,7 +176849,7 @@
    41,
    217
   ],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -176871,7 +176871,7 @@
    42,
    218
   ],
-  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
+  "file_sha": "92112a95219f3405a37bf8ea7a9fc4d2254880f4"
  },
  {
   "batch": "audit-part-14",
@@ -176893,7 +176893,7 @@
    54,
    217
   ],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -176960,7 +176960,7 @@
    218,
    218
   ],
-  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
+  "file_sha": "92112a95219f3405a37bf8ea7a9fc4d2254880f4"
  },
  {
   "batch": "audit-part-14",
@@ -176969,7 +176969,7 @@
   "claim": "(`automorphisms_of_objects_from_distinction_trivial`). Симметрия возникает там, где у нескольких",
   "theorem": "automorphisms_of_objects_from_distinction_trivial",
   "file": "src/category/ERRCategoryRecord.v",
-  "file_line": 425,
+  "file_line": 432,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem automorphisms_of_objects_from_distinction_trivial : forall (nd : NestedDistinction) (depth : nat) (a : ERRAutomorphism (nd_to_err nd depth)) (i : nat), i < eo_size (nd_to_err nd depth) -> ebm_map (nd_to_err nd depth) (ea_forward (nd_to_err nd depth) a) i = i.",
@@ -176977,12 +176977,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:425): Theorem automorphisms_of_objects_from_distinction_trivial : forall (nd : NestedDistinction) (depth : nat) (a : ERRAutomorphism (nd_to_err nd depth)) (i : nat), i < eo_size (nd_to_err nd depth) -> ebm_map (nd_to_err nd depth) (ea_forward (nd_to_err nd depth) a) i = i. По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:432): Theorem automorphisms_of_objects_from_distinction_trivial : forall (nd : NestedDistinction) (depth : nat) (a : ERRAutomorphism (nd_to_err nd depth)) (i : nat), i < eo_size (nd_to_err nd depth) -> ebm_map (nd_to_err nd depth) (ea_forward (nd_to_err nd depth) a) i = i. По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    55,
    217
   ],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -176991,7 +176991,7 @@
   "claim": "все пары (`shared_role_gives_symmetry`).",
   "theorem": "shared_role_gives_symmetry",
   "file": "src/category/ERRCategoryRecord.v",
-  "file_line": 501,
+  "file_line": 508,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem shared_role_gives_symmetry : forall (A : ERRObject) (a b : nat), a < eo_size A -> b < eo_size A -> a <> b -> eo_role A a = eo_role A b -> (forall i j, eo_rule A i j = true) -> exists f : ERRArrow A A, ar_map f a = b /\\ ar_map f b = a /\\ arrow_eq (arrow_comp f f) (arrow_id A) /\\ ~ arrow_eq f (arrow_id A).",
@@ -176999,12 +176999,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-05",
-  "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:501): Theorem shared_role_gives_symmetry : forall (A : ERRObject) (a b : nat), a < eo_size A -> b < eo_size A -> a <> b -> eo_role A a = eo_role A b -> (forall i j, eo_rule A i j = true) -> exists f : ERRArrow A A, ar_map f a = b /\\ ar_map f b = a /\\ arrow_eq (arrow_comp f f) (arrow_id A) /\\ ~ arrow_eq f (arrow_id A). По компилятору: замкнуто (Closed under the global context).",
+  "note": "Формулировка сверена с файлом (category/ERRCategoryRecord.v:508): Theorem shared_role_gives_symmetry : forall (A : ERRObject) (a b : nat), a < eo_size A -> b < eo_size A -> a <> b -> eo_role A a = eo_role A b -> (forall i j, eo_rule A i j = true) -> exists f : ERRArrow A A, ar_map f a = b /\\ ar_map f b = a /\\ arrow_eq (arrow_comp f f) (arrow_id A) /\\ ~ arrow_eq f (arrow_id A). По компилятору: замкнуто (Closed under the global context).",
   "lines": [
    57,
    217
   ],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -177013,7 +177013,7 @@
   "claim": "один автоморфизм, тождественный. Одна общая роль (`err_uniform`, $n=3$) даёт ровно шесть попарно",
   "theorem": "err_uniform",
   "file": "src/category/ERRCategoryRecord.v",
-  "file_line": 519,
+  "file_line": 526,
   "file_num": null,
   "kind": "Definition",
   "statement": "Definition err_uniform (n : nat) : ERRObject := mkERRObj n 1 (fun _ => 0) (fun _ _ => true).",
@@ -177028,7 +177028,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -177158,7 +177158,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -177181,7 +177181,7 @@
    218
   ],
   "auto": true,
-  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
+  "file_sha": "92112a95219f3405a37bf8ea7a9fc4d2254880f4"
  },
  {
   "batch": "audit-part-14",
@@ -177940,7 +177940,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -177962,7 +177962,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -177983,7 +177983,7 @@
   "lines": [
    217
   ],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -178027,7 +178027,7 @@
   "lines": [
    217
   ],
-  "file_sha": "9fae4e397496ff17070f357194012b01a510b601"
+  "file_sha": "579cfea0e218c0210dbb8279702315d642acfd3f"
  },
  {
   "batch": "audit-part-14",
@@ -178479,7 +178479,7 @@
   "lines": [
    218
   ],
-  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
+  "file_sha": "92112a95219f3405a37bf8ea7a9fc4d2254880f4"
  },
  {
   "batch": "audit-part-14",
@@ -178500,7 +178500,7 @@
   "lines": [
    218
   ],
-  "file_sha": "3131bd0dba6fdbd51f311fef450dfbaba9fa342c"
+  "file_sha": "92112a95219f3405a37bf8ea7a9fc4d2254880f4"
  },
  {
   "batch": "audit-part-14",

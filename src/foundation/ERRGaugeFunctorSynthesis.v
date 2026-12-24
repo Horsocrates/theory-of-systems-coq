@@ -1,5 +1,5 @@
 (** * ERRGaugeFunctorSynthesis.v — Synthesis: from a distinction to an ERR object, its endomorphisms, automorphisms and a generator count
-    Elements: nd_to_err, distinction_is_category, gauge_is_automorphism, generators_match_sm
+    Elements: nd_to_err (from category/ERRCategoryRecord.v), distinction_is_category, gauge_is_automorphism, generators_match_sm
     Roles:    Distinction → ERRObject → ERRBMorphism → ERRAutomorphism → generator count
     Rules:    bounded endomorphisms of one object: identity and associativity;
               automorphisms of one object: identity, associativity, left inverse
@@ -24,7 +24,7 @@
 *)
 
 From Stdlib Require Import PeanoNat Lia.
-
+From ToS Require Import category.ERRCategoryRecord.
 From ToS Require Import foundation.ERRCategory.
 From ToS Require Import foundation.ERRAutomorphism.
 From ToS Require Import foundation.NestedDistinction.
@@ -33,10 +33,10 @@ From ToS Require Import foundation.NestedDistinction.
 (*  DISTINCTION → ERR OBJECT                                         *)
 (* ================================================================ *)
 
-(** Every nested distinction gives an ERR object *)
-Definition nd_to_err (nd : NestedDistinction) (depth : nat) : ERRObject :=
-  mkERRObj (nd_roles_at nd depth) (nd_roles_at nd depth)
-    (fun i => i) (fun _ _ => true).
+(** Every nested distinction gives an ERR object: the definition nd_to_err
+    stands in category/ERRCategoryRecord.v (imported above).  It was moved
+    there on 24.12.2026, unchanged, so that the mathematics file does not
+    import this one. *)
 
 Lemma nd_to_err_primary :
   eo_nroles (nd_to_err sm_distinction 0) = 2%nat.
