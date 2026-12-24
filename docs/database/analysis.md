@@ -2,7 +2,7 @@
 
 _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**48 files / 950 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=19 / s1=17 / s0=0
+**50 files / 1034 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=19 / s1=19 / s0=0
 
 ---
 
@@ -1574,6 +1574,144 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 3 (new-framing).** Стоун-Вейерштрасс над Q: явное полиномиальное приближение непрерывных функций с epsilon-границами на рациональной сетке — приближение как конструктивный процесс.
 > _Caveat:_ Стоун-Вейерштрасс классичен; вклад — конструктивная эпсилон-Q-версия, не новый результат.
+
+---
+
+## #623 - `src/analysis/FiniteDifference.v` - score 1 (exposition)
+
+**Finite differences over Q (NS machinery)**
+
+- **Topic.** The difference operator fd (linear), the second difference dd, gradient norm, Abel summation, periodicity, Poincare constant, mode eigenvalue bounds.
+- **Role.** NS infrastructure (finite differences). Self-contained.
+- **Counts.** Qed 41 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List; ToS: analysis.GridFunction
+- **E/R/R.** _Elements:_ конечные разности fd/dd; периодическая сетка. _Roles:_ разностный оператор как роль (машина NS). _Rules:_ fd_linear; abel_summation; poincare_const. _P4:_ конечные разности точны над Q (Element); машина для Galerkin/NS.
+- **Classical counterpart.** Finite differences (linearity, product rule, Abel summation, Poincare, mode eigenvalues) on a periodic grid are standard numerical analysis; NEW: nothing — the Q finite-difference machinery underlying the Galerkin/NS files.
+- **Tags.** navier-stokes, finite-difference, infrastructure, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/navier_stokes/` в `src/analysis/` — по содержанию это математика (функции на сетке и конечные разности); имена и формулировки прежние.
+
+**Lemmas (39):**
+
+| name | kind | role |
+|---|---|---|
+| `fd fd_linear dd discrete_product_rule abel_summation is_periodic poincare_const mode_eigenvalue_bound finite_difference_main` | Definition/Lemma/Theorem | разности, Абель, Пуанкаре, моды |
+| `fd_zero` | Lemma |  |
+| `fd_const` | Lemma |  |
+| `fd_add` | Lemma |  |
+| `fd_scale` | Lemma |  |
+| `fd_sub` | Lemma |  |
+| `fd_neg` | Lemma |  |
+| `sum_fd` | Lemma |  |
+| `sum_fd_periodic` | Lemma |  |
+| `dd_eq_fd_fd` | Lemma |  |
+| `dd_zero` | Lemma |  |
+| `dd_const` | Lemma |  |
+| `dd_add` | Lemma |  |
+| `dd_scale` | Lemma |  |
+| `dd_sub` | Lemma |  |
+| `dd_linear` | Lemma |  |
+| `gradient_norm_sq` | Definition |  |
+| `gradient_nonneg` | Lemma |  |
+| `gradient_zero_fn` | Lemma |  |
+| `gradient_const` | Lemma |  |
+| `gradient_scale` | Lemma |  |
+| `gradient_add_bound` | Lemma |  |
+| `abel_periodic` | Theorem |  |
+| `abel_self` | Lemma |  |
+| `abel_self_periodic` | Lemma |  |
+| `periodic_zero` | Lemma |  |
+| `periodic_const` | Lemma |  |
+| `periodic_add` | Lemma |  |
+| `periodic_scale` | Lemma |  |
+| `periodic_sub` | Lemma |  |
+| `value_from_diffs` | Lemma |  |
+| `value_from_diffs_zero` | Lemma |  |
+| `endpoint_bound` | Lemma |  |
+| `poincare_const_nonneg` | Lemma |  |
+| `mode_eigen_nonneg` | Lemma |  |
+| `mode_eigen_zero` | Lemma |  |
+| `mode_eigen_one` | Lemma |  |
+| `mode_eigen_monotone` | Lemma |  |
+| `mode_eigen_positive` | Lemma |  |
+
+**Key lemmas (deep):**
+
+- **`abel_summation`** - Суммирование по Абелю (дискретное интегрирование по частям) над Q точно — несущая лемма для оценок энергии/энстрофии NS. Element-сторона: разностная машина. _(finite-difference, abel-summation, poincare)_
+
+**Uniqueness - score 1 (exposition).** Машина конечных разностей над Q (Абель, Пуанкаре, моды) — фундамент Galerkin/NS.
+> _Caveat:_ Конечные разности стандартны; ценность инфраструктурная.
+
+---
+
+## #628 - `src/analysis/GridFunction.v` - score 1 (exposition)
+
+**Grid functions over Q (discrete L2 for NS)**
+
+- **Topic.** sum_ns machinery, grid functions (add/scale/mul, vector-space laws), the inner product/norm, Cauchy-Schwarz, the telescope.
+- **Role.** NS infrastructure (grid-function L2). Self-contained.
+- **Counts.** Qed 43 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List
+- **E/R/R.** _Elements:_ grid-функции; дискретное L2. _Roles:_ grid-L2 как роль (машина NS). _Rules:_ gf_inner; cauchy_schwarz_sq; sum_ns_telescope. _P4:_ дискретное L2 точно над Q (Element); машина NS.
+- **Classical counterpart.** Grid functions over Q with inner product, norm, Cauchy-Schwarz (the discrete L2 space) are standard; NEW: nothing — the Q grid-function L2 scaffolding for NS.
+- **Tags.** navier-stokes, grid-function, L2, infrastructure, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/navier_stokes/` в `src/analysis/` — по содержанию это математика (функции на сетке и конечные разности); имена и формулировки прежние.
+
+**Lemmas (45):**
+
+| name | kind | role |
+|---|---|---|
+| `sum_Q_ns` | Fixpoint |  |
+| `sum_ns_0` | Lemma |  |
+| `sum_ns_S` | Lemma |  |
+| `sum_ns_1` | Lemma |  |
+| `sum_ns_zero_fn` | Lemma |  |
+| `sum_ns_add` | Lemma |  |
+| `sum_ns_scale` | Lemma |  |
+| `sum_ns_neg` | Lemma |  |
+| `sum_ns_nonneg` | Lemma |  |
+| `Qsq_nonneg` | Lemma |  |
+| `Qsq_eq_0` | Lemma |  |
+| `sum_ns_sq_nonneg` | Lemma |  |
+| `sum_ns_ext` | Lemma |  |
+| `sum_ns_le` | Lemma |  |
+| `grid_fn gf_add/scale/mul gf_inner gf_norm_sq cauchy_schwarz_sq sum_ns_telescope grid_function_main` | Definition/Theorem/Lemma | grid-L2, скалярное произведение, CS |
+| `gf_zero` | Definition |  |
+| `gf_const` | Definition |  |
+| `gf_sub` | Definition |  |
+| `gf_add_comm` | Lemma |  |
+| `gf_add_assoc` | Lemma |  |
+| `gf_add_zero_l` | Lemma |  |
+| `gf_add_zero_r` | Lemma |  |
+| `gf_scale_zero` | Lemma |  |
+| `gf_scale_one` | Lemma |  |
+| `gf_scale_assoc` | Lemma |  |
+| `gf_scale_add_distr` | Lemma |  |
+| `gf_sub_self` | Lemma |  |
+| `gf_scale_neg` | Lemma |  |
+| `gf_inner_sym` | Lemma |  |
+| `gf_norm_sq_nonneg` | Lemma |  |
+| `gf_norm_sq_zero` | Lemma |  |
+| `gf_inner_scale_l` | Lemma |  |
+| `gf_inner_scale_r` | Lemma |  |
+| `gf_inner_add_l` | Lemma |  |
+| `gf_inner_add_r` | Lemma |  |
+| `gf_inner_zero_l` | Lemma |  |
+| `gf_inner_zero_r` | Lemma |  |
+| `triangle_sq` | Theorem |  |
+| `norm_sq_expand` | Lemma |  |
+| `norm_sq_scale` | Lemma |  |
+| `norm_const` | Lemma |  |
+| `inner_N1` | Lemma |  |
+| `inner_N2` | Lemma |  |
+| `norm_N1` | Lemma |  |
+| `gf_scale_zero_fn` | Lemma |  |
+
+**Key lemmas (deep):**
+
+- **`cauchy_schwarz_sq`** - Дискретное L2 grid-функций с Коши-Шварцем над Q — фундамент всех NS-оценок (энергия/энстрофия). Element-сторона: discrete L2. _(grid-function, L2, cauchy-schwarz)_
+
+**Uniqueness - score 1 (exposition).** Grid-функции (дискретное L2) над Q (скалярное произведение, CS, телескоп) — фундамент NS.
+> _Caveat:_ Дискретное L2 стандартно; ценность инфраструктурная.
 
 ---
 

@@ -54,8 +54,8 @@
 *)
 
 From Stdlib Require Import QArith Qabs ZArith Lia Lqa Arith.
-From ToS Require Import navier_stokes.GridFunction.
-From ToS Require Import navier_stokes.FiniteDifference.
+From ToS Require Import analysis.GridFunction.
+From ToS Require Import analysis.FiniteDifference.
 From ToS Require Import process.ProcessPDEGreen.
 From ToS Require Import process.ProcessHeatEquation.
 From ToS Require Import process.ProcessPeriodicGrid.

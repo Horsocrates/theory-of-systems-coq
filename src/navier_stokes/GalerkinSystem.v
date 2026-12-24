@@ -18,7 +18,7 @@ From Stdlib Require Import QArith QArith.Qabs Lia ZArith.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import List.
 Import ListNotations.
-From ToS Require Import navier_stokes.GridFunction navier_stokes.FiniteDifference.
+From ToS Require Import analysis.GridFunction analysis.FiniteDifference.
 Open Scope Q_scope.
 
 (* ========================================================================= *)

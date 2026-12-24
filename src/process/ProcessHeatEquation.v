@@ -30,9 +30,9 @@
 *)
 
 From Stdlib Require Import QArith Qabs ZArith Lia Lqa.
-From ToS Require Import navier_stokes.GridFunction.
+From ToS Require Import analysis.GridFunction.
 From ToS Require Import process.ProcessPDEGreen.
-(* ProcessPDEGreen re-exports navier_stokes.GridFunction + FiniteDifference:
+(* ProcessPDEGreen re-exports analysis.GridFunction + FiniteDifference:
    grid_fn, sum_Q_ns, gf_norm_sq, gf_inner, sum_ns_le, sum_ns_add, sum_ns_scale,
    Qsq_nonneg, ppred, sum_ns_shift_periodic, sum_pred_shift_periodic. *)
 

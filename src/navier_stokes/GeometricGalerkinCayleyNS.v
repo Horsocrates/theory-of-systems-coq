@@ -57,7 +57,7 @@
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith Lqa PeanoNat Bool.
-From ToS Require Import navier_stokes.GridFunction.
+From ToS Require Import analysis.GridFunction.
 From ToS Require Import navier_stokes.GalerkinSystem.
 From ToS Require Import navier_stokes.EnergyEstimate.
 From ToS Require Import navier_stokes.TriadicInteraction.

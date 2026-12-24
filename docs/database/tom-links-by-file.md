@@ -46,11 +46,13 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2210 | `src/analysis/ElementByEquality.v` | 12 | 3 | 0 |
 | 2133 | `src/analysis/EulerTrajectoryGeneral.v` | 19 | 1 | 0 |
 | 2209 | `src/analysis/ExponentialPositive.v` | 4 | 2 | 0 |
+| 623 | `src/analysis/FiniteDifference.v` | 9 | 2 | 0 |
 | 35 | `src/analysis/FourierBasis.v` | 1 | 1 | 0 |
 | 36 | `src/analysis/FourierBranchSynthesis.v` | 1 | 1 | 0 |
 | 42 | `src/analysis/FourierLaplacian.v` | 1 | 1 | 0 |
 | 48 | `src/analysis/FTC.v` | 32 | 2 | 0 |
 | 49 | `src/analysis/FubiniProcess.v` | 36 | 1 | 0 |
+| 628 | `src/analysis/GridFunction.v` | 4 | 2 | 0 |
 | 51 | `src/analysis/HeineBorelComplete.v` | 25 | 3 | 0 |
 | 53 | `src/analysis/L1Space.v` | 5 | 2 | 0 |
 | 55 | `src/analysis/LebesgueMeasure.v` | 25 | 2 | 0 |
@@ -359,7 +361,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 618 | `src/navier_stokes/EnergyConstraint.v` | 3 | 1 | 0 |
 | 619 | `src/navier_stokes/EnergyEstimate.v` | 11 | 1 | 0 |
 | 622 | `src/navier_stokes/FatouRegularity.v` | 3 | 1 | 0 |
-| 623 | `src/navier_stokes/FiniteDifference.v` | 9 | 2 | 0 |
 | 2139 | `src/navier_stokes/GalerkinAdvection.v` | 22 | 1 | 0 |
 | 626 | `src/navier_stokes/GalerkinConvergence.v` | 1 | 1 | 0 |
 | 2140 | `src/navier_stokes/GalerkinEnergyEstimate.v` | 8 | 1 | 0 |
@@ -367,7 +368,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1914 | `src/navier_stokes/GalerkinFiniteRegularity.v` | 1 | 1 | 0 |
 | 627 | `src/navier_stokes/GalerkinSystem.v` | 13 | 3 | 0 |
 | 1927 | `src/navier_stokes/GeometricGalerkinCayleyNS.v` | 35 | 1 | 0 |
-| 628 | `src/navier_stokes/GridFunction.v` | 4 | 2 | 0 |
 | 630 | `src/navier_stokes/HonestAssessment.v` | 1 | 1 | 0 |
 | 631 | `src/navier_stokes/InvariantRegion.v` | 4 | 1 | 0 |
 | 643 | `src/navier_stokes/TriadicInteraction.v` | 10 | 3 | 0 |
@@ -1703,6 +1703,22 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #623 — `src/analysis/FiniteDifference.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  | все 109 объявлений трёх файлов: Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 51 | верно | Print Assumptions всех 109 объявлений трёх файлов главы (GridFunction.v — 53, FiniteDifference.v — 47, ProcessPDEGreen.v — 9; пробный файл PA.v) — Closed under the global context. Строк Axiom, Parameter, Admitted в файлах нет, библиотека Reals не подключается. |
+| `fd` (24) | Definition | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 255, 256, 259 | верно | Definition fd (f : grid_fn) : grid_fn := fun i => f (S i) - f i (:24) — совпадает с формулой страницы; разность не делится на шаг сетки, условий на края в определении нет. |
+| `fd_linear` (48) | Lemma | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 256 | верно | fd_linear (:48): fd (fun j => a * f j + b * g j) i == a * fd f i + b * fd g i; dd_linear (:100) — то же для dd; dd_eq_fd_fd (:78). Все три — Closed under the global context. |
+| `dd` (75) | Definition | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 255, 256, 259 | верно | Definition dd (f : grid_fn) : grid_fn := fun i => f (S (S i)) - 2 * f (S i) + f i (:75). Вне FiniteDifference.v и ProcessPDEGreen.v оператор dd в src не используется: шаги схем Глав 9.2–9.4 записаны прямо через u (S j) и u (ppred N j). |
+| `dd` (75) | Definition | Closed under the global context | IX.2 Уравнение теплопроводности диффузия как сглаживание, стр. 238, 238 | верно | Definition dd (f : grid_fn) : grid_fn := fun i => f (S (S i)) - 2 * f (S i) + f i (:75). Предупреждение — Глава 9.1, стр. 128. Это та же вторая разность со сдвигом номера: heat_step r N u (S k) == u (S k) + r * dd u k (Check.v, heat_step_dd); отличие — только в узле 0, где левый сосед берётся циклически. В heat_step имя dd не используется. |
+| `dd` (75) | Definition | Closed under the global context | IX.2 Уравнение теплопроводности диффузия как сглаживание, стр. 238, 238 | верно | Definition dd (FiniteDifference.v:75): f (S (S i)) - 2 * f (S i) + f i — повторная прямая разность. |
+| `dd_eq_fd_fd` (78) | Lemma | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 256 | верно | Lemma dd_eq_fd_fd : forall (f : grid_fn) i, dd f i == fd (fd f) i (:78); определение dd (:75) совпадает с формулой страницы. Closed under the global context. |
+| `abel_summation` (170) | Theorem | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 255, 257 | верно | Theorem abel_summation : forall N (f g : grid_fn), sum_Q_ns (fun i => fd f i * g i) N + sum_Q_ns (fun i => f (S i) * fd g i) N == f N * g N - f 0 * g 0 (:170) — для всякой пары сеточных функций и всякого N, без условий на края. sum_Q_ns f N = f 0 + … + f (N-1) (GridFunction.v:26). Closed under the global context. |
+| `abel_periodic` (183) | Theorem | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 257 | верно | Формула сноски совпадает с abel_summation (:170). Theorem abel_periodic : forall N (f g : grid_fn), f N == f 0 -> g N == g 0 -> sum_Q_ns (fun i => fd f i * g i) N == - sum_Q_ns (fun i => f (S i) * fd g i) N (:183); «периодические» в посылке — по одному равенству на узле N для каждой функции. Closed under the global context. |
+
+---
+
 ## #35 — `src/analysis/FourierBasis.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -1806,6 +1822,17 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `fubini_rectangle_nested` (321) | Theorem | Closed under the global context | V.7 Теорема Фубини на процессах, стр. 119 | верно | Новая теорема шага 15: nested_xy r == nested_yx r; для списков — fubini_step_nested. Closed under the global context. |
 | `integral_2d_perm` (364) | Lemma | Closed under the global context | V.7 Теорема Фубини на процессах, стр. 139 | верно | исправлено 12.11 (Часть V, шаг 15, слово автора) — слова те же, доведена формализация: о перестановке вкладов леммы не было (менялся только порядок сомножителей внутри вклада). Добавлена integral_2d_perm : Permutation f g -> integral_2d f == integral_2d g (и integral_2d_app_comm, fubini_step_perm). Closed under the global context. |
 | `integral_2d_perm` (364) | Lemma | Closed under the global context | V.7 Теорема Фубини на процессах, стр. 139 | верно | исправлено 12.11 (Часть V, шаг 15, слово автора): к словам о порядке сложения вкладов добавлена лемма, которой раньше не было. |
+
+---
+
+## #628 — `src/analysis/GridFunction.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | IX.1 Решение как процесс на пространственно-временной сетке, стр. 77 | верно | исправлено 23.11 (Часть IX, шаг 1, слово автора) (вопрос 1 шага 1, вариант 1): запись приведена к типу формализации. Definition grid_fn := nat -> Q (GridFunction.v:132); число узлов N входит верхним пределом сумм и периодом. Definition gperiodic (N : nat) (u : grid_fn) : Prop := forall j, u (j + N)%nat == u j (ProcessPeriodicGrid.v:60) — периодичность как свойство профиля. Следствия: u N == u 0 (gperiodic_N0, :63), u (S N) == u 1 (gperiodic_SN, :66), u j == u (j mod N) (gperiodic_mod, :82); периодическое продолжение всякого профиля — pext (:94), pext_gperiodic (:96). |
+| _файл целиком_ |  | все 100 объявлений двух файлов: Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 255 | верно | исправлено 23.11 (Часть IX, шаг 1, слово автора): число исправлено. Счёт Qed: GridFunction.v — 43, FiniteDifference.v — 41, вместе 84. Каталог и состав названы верно; цена верна: все 100 объявлений двух файлов — Closed under the global context. |
+| _файл целиком_ |  |  | IX.2 Уравнение теплопроводности диффузия как сглаживание, стр. 124 | верно | Энергия — gf_norm_sq N u = sum_Q_ns (fun i => u i * u i) N (GridFunction.v:189), сумма по узлам 0..N−1 без множителя 1/N. О сохранении суммы значений («массы») в формализации утверждения нет; страница о доказанности не говорит. Закон верен: Check.v, heat_step_mass (один шаг, N > 0, u N == u 0, любое r) и heat_iter_mass (весь процесс, периодический профиль) — заметки, сомнительное место 1. |
+| `grid_fn` (132) | Definition | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 37 | верно | Definition grid_fn := nat -> Q (GridFunction.v:132); fd (FiniteDifference.v:24): f (S i) - f i; dd (:75): f (S (S i)) - 2 * f (S i) + f i. Функция задана на всех натуральных номерах; число узлов N входит только верхним пределом сумм sum_Q_ns. Деления на шаг сетки в разностях нет — как и в формулах страницы. |
 
 ---
 
@@ -7624,22 +7651,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #623 — `src/navier_stokes/FiniteDifference.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ |  | все 109 объявлений трёх файлов: Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 51 | верно | Print Assumptions всех 109 объявлений трёх файлов главы (GridFunction.v — 53, FiniteDifference.v — 47, ProcessPDEGreen.v — 9; пробный файл PA.v) — Closed under the global context. Строк Axiom, Parameter, Admitted в файлах нет, библиотека Reals не подключается. |
-| `fd` (24) | Definition | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 255, 256, 259 | верно | Definition fd (f : grid_fn) : grid_fn := fun i => f (S i) - f i (:24) — совпадает с формулой страницы; разность не делится на шаг сетки, условий на края в определении нет. |
-| `fd_linear` (48) | Lemma | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 256 | верно | fd_linear (:48): fd (fun j => a * f j + b * g j) i == a * fd f i + b * fd g i; dd_linear (:100) — то же для dd; dd_eq_fd_fd (:78). Все три — Closed under the global context. |
-| `dd` (75) | Definition | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 255, 256, 259 | верно | Definition dd (f : grid_fn) : grid_fn := fun i => f (S (S i)) - 2 * f (S i) + f i (:75). Вне FiniteDifference.v и ProcessPDEGreen.v оператор dd в src не используется: шаги схем Глав 9.2–9.4 записаны прямо через u (S j) и u (ppred N j). |
-| `dd` (75) | Definition | Closed under the global context | IX.2 Уравнение теплопроводности диффузия как сглаживание, стр. 238, 238 | верно | Definition dd (f : grid_fn) : grid_fn := fun i => f (S (S i)) - 2 * f (S i) + f i (:75). Предупреждение — Глава 9.1, стр. 128. Это та же вторая разность со сдвигом номера: heat_step r N u (S k) == u (S k) + r * dd u k (Check.v, heat_step_dd); отличие — только в узле 0, где левый сосед берётся циклически. В heat_step имя dd не используется. |
-| `dd` (75) | Definition | Closed under the global context | IX.2 Уравнение теплопроводности диффузия как сглаживание, стр. 238, 238 | верно | Definition dd (FiniteDifference.v:75): f (S (S i)) - 2 * f (S i) + f i — повторная прямая разность. |
-| `dd_eq_fd_fd` (78) | Lemma | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 256 | верно | Lemma dd_eq_fd_fd : forall (f : grid_fn) i, dd f i == fd (fd f) i (:78); определение dd (:75) совпадает с формулой страницы. Closed under the global context. |
-| `abel_summation` (170) | Theorem | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 255, 257 | верно | Theorem abel_summation : forall N (f g : grid_fn), sum_Q_ns (fun i => fd f i * g i) N + sum_Q_ns (fun i => f (S i) * fd g i) N == f N * g N - f 0 * g 0 (:170) — для всякой пары сеточных функций и всякого N, без условий на края. sum_Q_ns f N = f 0 + … + f (N-1) (GridFunction.v:26). Closed under the global context. |
-| `abel_periodic` (183) | Theorem | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 257 | верно | Формула сноски совпадает с abel_summation (:170). Theorem abel_periodic : forall N (f g : grid_fn), f N == f 0 -> g N == g 0 -> sum_Q_ns (fun i => fd f i * g i) N == - sum_Q_ns (fun i => f (S i) * fd g i) N (:183); «периодические» в посылке — по одному равенству на узле N для каждой функции. Closed under the global context. |
-
----
-
 ## #2139 — `src/navier_stokes/GalerkinAdvection.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -7788,17 +7799,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `cn_cayley_integrated_enstrophy_and_markov` (1477) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 172 | верно | Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cn_vort2d_unconditional_enstrophy` (1607) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 173 | верно | Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `geometric_galerkin_cayley_ns_synthesis` (1651) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | верно | Сверка Carbon (package3-tier-P1.5, 2026-12-02): Модуль P1.5 GeometricGalerkinCayleyNS.v (69 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-
----
-
-## #628 — `src/navier_stokes/GridFunction.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ |  |  | IX.1 Решение как процесс на пространственно-временной сетке, стр. 77 | верно | исправлено 23.11 (Часть IX, шаг 1, слово автора) (вопрос 1 шага 1, вариант 1): запись приведена к типу формализации. Definition grid_fn := nat -> Q (GridFunction.v:132); число узлов N входит верхним пределом сумм и периодом. Definition gperiodic (N : nat) (u : grid_fn) : Prop := forall j, u (j + N)%nat == u j (ProcessPeriodicGrid.v:60) — периодичность как свойство профиля. Следствия: u N == u 0 (gperiodic_N0, :63), u (S N) == u 1 (gperiodic_SN, :66), u j == u (j mod N) (gperiodic_mod, :82); периодическое продолжение всякого профиля — pext (:94), pext_gperiodic (:96). |
-| _файл целиком_ |  | все 100 объявлений двух файлов: Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 255 | верно | исправлено 23.11 (Часть IX, шаг 1, слово автора): число исправлено. Счёт Qed: GridFunction.v — 43, FiniteDifference.v — 41, вместе 84. Каталог и состав названы верно; цена верна: все 100 объявлений двух файлов — Closed under the global context. |
-| _файл целиком_ |  |  | IX.2 Уравнение теплопроводности диффузия как сглаживание, стр. 124 | верно | Энергия — gf_norm_sq N u = sum_Q_ns (fun i => u i * u i) N (GridFunction.v:189), сумма по узлам 0..N−1 без множителя 1/N. О сохранении суммы значений («массы») в формализации утверждения нет; страница о доказанности не говорит. Закон верен: Check.v, heat_step_mass (один шаг, N > 0, u N == u 0, любое r) и heat_iter_mass (весь процесс, периодический профиль) — заметки, сомнительное место 1. |
-| `grid_fn` (132) | Definition | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 37 | верно | Definition grid_fn := nat -> Q (GridFunction.v:132); fd (FiniteDifference.v:24): f (S i) - f i; dd (:75): f (S (S i)) - 2 * f (S i) + f i. Функция задана на всех натуральных номерах; число узлов N входит только верхним пределом сумм sum_Q_ns. Деления на шаг сетки в разностях нет — как и в формулах страницы. |
 
 ---
 
@@ -10888,7 +10888,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `ppred` (63) | Definition | Closed under the global context | IX.4 Перенос и нелинейность, стр. 207 | верно | Definition ppred (N j : nat) : nat := match j with O => Nat.pred N \| S k => k end (ProcessPDEGreen.v:63) — объявлен не в ProcessTransport.v, а в файле Главы 9.1, откуда подключён. На узлах j < N значение лежит в 0…N−1 (пробный файл, ppred_lt). |
 | `sum_pred_shift_periodic` (67) | Lemma | Closed under the global context | IX.1 Решение как процесс на пространственно-временной сетке, стр. 258 | верно | Lemma sum_pred_shift_periodic : forall (g : nat -> Q) N, (0 < N)%nat -> sum_Q_ns (fun j => g (ppred N j)) N == sum_Q_ns g N (ProcessPDEGreen.v:67). Условия периодичности в посылке нет: ppred N 0 = N-1, и сдвиг назад есть перестановка узлов 0..N-1. Closed under the global context. |
 | `sum_pred_shift_periodic` (67) | Lemma | Closed under the global context | IX.2 Уравнение теплопроводности диффузия как сглаживание, стр. 242 | верно | Левый сдвиг: sum_pred_shift_periodic (:67) — при 0 < N сумма по ppred N j равна сумме (перестановка узлов 0..N−1). Правый сдвиг: sum_ns_shift_periodic (:48) — сумма g (S j) по j < N равна сумме g при посылке g N == g 0 (узел N приравнен к узлу 0 посылкой, а не определением). Так и идёт доказательство heat_step_energy (стр. 138–145). Closed under the global context. |
-| `sum_pred_shift_periodic` (67) | Lemma | Closed under the global context | IX.2 Уравнение теплопроводности диффузия как сглаживание, стр. 242 | верно | Из ProcessPDEGreen.v доказательство heat_step_energy берёт ppred (:63), sum_pred_shift_periodic (:67), sum_ns_shift_periodic (:48); формулу Грина green_dirichlet_periodic и оценку lap_norm_bound того же файла оно не использует (Глава 9.1, сноска 4, это оговаривает). Суммы и нормы — из navier_stokes/GridFunction.v. |
+| `sum_pred_shift_periodic` (67) | Lemma | Closed under the global context | IX.2 Уравнение теплопроводности диффузия как сглаживание, стр. 242 | верно | Из ProcessPDEGreen.v доказательство heat_step_energy берёт ppred (:63), sum_pred_shift_periodic (:67), sum_ns_shift_periodic (:48); формулу Грина green_dirichlet_periodic и оценку lap_norm_bound того же файла оно не использует (Глава 9.1, сноска 4, это оговаривает). Суммы и нормы — из analysis/GridFunction.v. |
 | `sum_pred_shift_periodic` (67) | Lemma | Closed under the global context | IX.2 Уравнение теплопроводности диффузия как сглаживание, стр. 242 | верно | Lemma sum_pred_shift_periodic : forall (g : nat -> Q) N, (0 < N)%nat -> sum_Q_ns (fun j => g (ppred N j)) N == sum_Q_ns g N (:67). Closed under the global context. |
 | `sum_pred_shift_periodic` (67) | Lemma | Closed under the global context | IX.4 Перенос и нелинейность, стр. 209 | верно | Lemma sum_pred_shift_periodic : forall (g : nat -> Q) N, (0 < N)%nat -> sum_Q_ns (fun j => g (ppred N j)) N == sum_Q_ns g N (ProcessPDEGreen.v:67); в доказательстве transport_mass применена к g := u (:110). |
 | `sum_pred_shift_periodic` (67) | Lemma | Closed under the global context | IX.4 Перенос и нелинейность, стр. 209 | верно | Верно: в доказательстве transport_mass (:110) стоит rewrite (sum_pred_shift_periodic u N HN); единственная посылка — (0 < N)%nat. Лемма объявлена в ProcessPDEGreen.v:67; Глава 9.1 называет её в сноске 4. Closed under the global context. |
@@ -11357,7 +11357,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  | все 8 лемм файла: Closed under the global context | IX.4 Перенос и нелинейность, стр. 36 | верно | Print Assumptions всех 8 лемм файла и sum_pred_shift_periodic — Closed under the global context (пробный файл Check.v, вывод Check.out). Строк Axiom, Parameter, Admitted, Hypothesis в файле нет; Reals не подключается. |
 | _файл целиком_ |  | transport_step_box, transport_step_nonneg, transport_mass, transport_shift: Closed under the global context | IX.4 Перенос и нелинейность, стр. 50 | верно | transport_step_box (:68), transport_step_nonneg (:88) — с посылками 0 <= nu, nu <= 1; transport_mass (:103) — один шаг, 0 < N; transport_shift (:120). Условие на число Куранта на странице названо. |
 | _файл целиком_ |  |  | IX.4 Перенос и нелинейность, стр. 52 | верно | Оговорка стоит честно: условие входит в файл посылками 0 <= nu, nu <= 1 трёх лемм (:68, :78, :88); спектральной оценки в файле нет. В файле доказана достаточность условия; необходимость и рост вне условия не записаны — доказаны в пробном файле (transport_nonneg_iff_cfl, transport_unstable_outside_cfl). |
-| _файл целиком_ |  |  | IX.4 Перенос и нелинейность, стр. 60 | верно | Значения — Q; профиль имеет тип grid_fn = nat -> Q (navier_stokes/GridFunction.v:132), то есть задан на всех натуральных номерах; конечная сетка из N узлов входит параметром N — в соседе ppred N j и в верхнем пределе суммы sum_Q_ns … N. Условия периодичности на сам профиль нет. См. заметки, сомнительное место 1. |
+| _файл целиком_ |  |  | IX.4 Перенос и нелинейность, стр. 60 | верно | Значения — Q; профиль имеет тип grid_fn = nat -> Q (analysis/GridFunction.v:132), то есть задан на всех натуральных номерах; конечная сетка из N узлов входит параметром N — в соседе ppred N j и в верхнем пределе суммы sum_Q_ns … N. Условия периодичности на сам профиль нет. См. заметки, сомнительное место 1. |
 | _файл целиком_ |  |  | IX.4 Перенос и нелинейность, стр. 153 | верно | Шапка файла (стр. 4–24) содержит строки Elements, Roles, Rules и раздел «E/R/R разбор». Объявлений, записывающих перенос как систему E/R/R (запись системы, назначение ролей), в файле нет; страница называет разбор чтением шапки. |
 | _файл целиком_ |  | все названные леммы: Closed under the global context | IX.4 Перенос и нелинейность, стр. 160 | верно | transport_step (:41), transport_mass (:103, через sum_pred_shift_periodic), transport_step_nonneg (:88), transport_step_box (:68), transport_iter_box (:78), transport_shift (:120). Масса и неотрицательность — для одного шага (заметки, расхождение 1). |
 | _файл целиком_ |  |  | IX.4 Перенос и нелинейность, стр. 163 | верно | См. запись к стр. 81: в файле условие стоит посылкой лемм о боксе и неотрицательности (достаточность); необходимость и рост вне условия — в пробном файле. |

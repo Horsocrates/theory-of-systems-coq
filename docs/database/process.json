@@ -7149,9 +7149,9 @@
     "classical_counterpart": "The explicit (forward-Euler, central-difference) heat scheme with its discrete MAXIMUM PRINCIPLE under the CFL condition r<=1/2, and the L2-energy (sum of squares) non-increase, are textbook numerical-PDE results; the convexity step is exactly Jensen's inequality for a 3-point convex combination (variance>=0). NEW here is only the re-framing as an E/R/R SMOOTHING PROCESS over Q (no R) with the completed continuous solution explicitly named a role-limit.",
     "title": "Heat equation as a smoothing process over Q: CFL maximum principle + energy dissipation",
     "topic": "The explicit periodic heat scheme u^{n+1}_j = r*u_{j-1}+(1-2r)*u_j+r*u_{j+1} over rational grid functions. Proves (primary) box/maximum-principle preservation when 0<=r<=1/2 and (secondary, via Jensen) that discrete energy Sum u_j^2 is non-increasing; a concrete N=4 impulse flattens with energy 1 -> 3/8.",
-    "role": "Part-IX parabolic-PDE centerpiece. Depends on navier_stokes.GridFunction and process.ProcessPDEGreen (re-exports grid_fn, sum_Q_ns, gf_norm_sq, the cyclic-shift / periodic-sum lemmas). Sibling of the process-PDE files (Green, wave); a leaf — not reused as a hub.",
+    "role": "Part-IX parabolic-PDE centerpiece. Depends on analysis.GridFunction and process.ProcessPDEGreen (re-exports grid_fn, sum_Q_ns, gf_norm_sq, the cyclic-shift / periodic-sum lemmas). Sibling of the process-PDE files (Green, wave); a leaf — not reused as a hub.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "navier_stokes.GridFunction", "process.ProcessPDEGreen"],
+    "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "analysis.GridFunction", "process.ProcessPDEGreen"],
     "err": {
       "elements": "рациональные узловые значения u_j, конечная периодическая сетка N, шаг n (L1+P4).",
       "roles": "u^n = роль-состояние (профиль температуры); r = роль-скорость диффузии (CFL); бокс [lo,hi] = роль-инвариант (принцип максимума); энергия Sum u_j^2 = роль-диссипирующая; сглаживание = роль-процесс.",
@@ -10682,9 +10682,9 @@
     "cluster": "process",
     "title": "Discrete Green/summation-by-parts identity ⟨u∘S,Δu⟩=−‖∇u‖² and Laplacian bound ‖Δu‖²≤4‖∇u‖² over ℚ",
     "topic": "Discrete-calculus energy tools over ℚ for the PDE-as-process chapters: cyclic-shift invariance of periodic sums, the discrete Green/Dirichlet identity (summation by parts), and the inverse estimate ‖Δu‖²≤4‖∇u‖² that the heat-equation energy bound needs.",
-    "role": "Energy-tool layer (Part IX batch D). Imports navier_stokes.GridFunction, navier_stokes.FiniteDifference (grid_fn, fd, dd, sum_Q_ns, abel_summation, gradient_norm_sq); reuses the NS finite-difference infrastructure and feeds the heat/PDE energy estimates (Глава 9.2). Ends with three Print Assumptions self-checks.",
+    "role": "Energy-tool layer (Part IX batch D). Imports analysis.GridFunction, analysis.FiniteDifference (grid_fn, fd, dd, sum_Q_ns, abel_summation, gradient_norm_sq); reuses the NS finite-difference infrastructure and feeds the heat/PDE energy estimates (Глава 9.2). Ends with three Print Assumptions self-checks.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "navier_stokes.GridFunction", "navier_stokes.FiniteDifference"],
+    "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "analysis.GridFunction", "analysis.FiniteDifference"],
     "err": {
       "elements": "грид-функции u:nat→Q, конечные суммы Σ_{j<N}, узлы сетки (L1+P4).",
       "roles": "fd = роль-градиент, dd = роль-лапласиан, Σ = роль-интеграл; дискретная формула Грина = роль-инструмент, связывающий энергию и градиент.",
@@ -15373,9 +15373,9 @@
     "cluster": "process",
     "title": "Upwind transport (advection) scheme over Q: convex-combination box/nonneg preservation + mass conservation",
     "topic": "Formalizes the first-order upwind scheme for the linear transport equation d_t u + a d_x u = 0 on a periodic Q-grid: one step is the convex blend u^{n+1}_j=(1-nu)u_j+nu u_{j-1}. Proves linearity, box/monotonicity/nonnegativity preservation under CFL (0<=nu<=1), exact mass conservation, and exact one-node shift at nu=1, with a concrete (5,3,0,0) example.",
-    "role": "Simplest PDE-as-process file (Part IX batch C). Imports navier_stokes.GridFunction (grid_fn, sum_Q_ns, sum_ns_add/scale) and process.ProcessPDEGreen (ppred = cyclic predecessor, sum_pred_shift_periodic). Standalone leaf; companion to the heat/Green PDE-process files.",
+    "role": "Simplest PDE-as-process file (Part IX batch C). Imports analysis.GridFunction (grid_fn, sum_Q_ns, sum_ns_add/scale) and process.ProcessPDEGreen (ppred = cyclic predecessor, sum_pred_shift_periodic). Standalone leaf; companion to the heat/Green PDE-process files.",
     "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "navier_stokes.GridFunction", "process.ProcessPDEGreen"],
+    "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "analysis.GridFunction", "process.ProcessPDEGreen"],
     "err": {
       "elements": "рациональные узловые значения u_j; конечная периодическая сетка; конечный шаг по времени (L1+P4).",
       "roles": "u^n = роль-профиль; nu = роль-число-Куранта; масса Σu = роль-сохраняющаяся; сдвиг ppred = роль-перенос; a = роль-скорость.",
@@ -16088,11 +16088,11 @@
     "classical_counterpart": "The leapfrog (central-difference, explicit) finite-difference scheme for the 1-D wave equation u_tt=c²u_xx, its discrete domain of dependence, finite propagation speed, and the CFL (Courant-Friedrichs-Lewy 1928) stability bound c²(Δt/Δx)²≤1 — all standard numerical-PDE theory. What differs: it is exact over ℚ on a finite periodic grid, and it deliberately makes CAUSALITY (locality + finite speed) the PRIMARY proven fact while declining to claim leapfrog energy conservation (the file states energy conservation is 'design-sensitive' and leaves the completed continuous wave as the role-limit).",
     "title": "The wave equation as a finite-speed propagation process on a ℚ-grid; causality first",
     "topic": "Defines the leapfrog wave step on a finite periodic grid over ℚ and proves the discrete domain of dependence: a node's next value depends only on its three neighbours and its own previous value (local zero), and a disturbance penetrates a quiet region by at most one node per step (interior zero / finite speed). Concretely exhibits an impulse reaching the nearest neighbour but not the next-nearest after one step.",
-    "role": "Part IX, batch B (hyperbolic PDE). Depends on navier_stokes.GridFunction (grid_fn) and process.ProcessPDEGreen (ppred, periodic predecessor). Standalone propagation/causality demonstration; not reused as a hub.",
+    "role": "Part IX, batch B (hyperbolic PDE). Depends on analysis.GridFunction (grid_fn) and process.ProcessPDEGreen (ppred, periodic predecessor). Standalone propagation/causality demonstration; not reused as a hub.",
     "qed": 6,
     "admitted": 0,
     "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "navier_stokes.GridFunction", "process.ProcessPDEGreen"],
+    "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "analysis.GridFunction", "process.ProcessPDEGreen"],
     "err": {
       "elements": "рациональные узловые значения u_j; конечная периодическая сетка (N узлов); два уровня времени (u^n, u^{n−1}) (L1+P4 — актуально конечный носитель).",
       "roles": "(u^n,u^{n−1}) = роль-пара состояния; s=c²(Δt/Δx)² = роль-Куранта²; волновой фронт = роль-граница распространения; конечная скорость = роль-причинность.",
@@ -17626,7 +17626,7 @@
     "axioms": 0,
     "imports": [
       "Stdlib: QArith Qabs ZArith Lia Lqa",
-      "ToS: navier_stokes.GridFunction process.ProcessPDEGreen process.ProcessTransport process.ProcessTransportProcess process.ProcessBurgersStep"
+      "ToS: analysis.GridFunction process.ProcessPDEGreen process.ProcessTransport process.ProcessTransportProcess process.ProcessBurgersStep"
     ],
     "err": {
       "elements": "рациональные сеточные профили u^n_j in Q на периодическом кольце 0..N-1, отношение шагов lam = dt/dx и уровни энтропии k in [-M,M].",
@@ -22965,13 +22965,13 @@
     "classical_counterpart": "Conservative upwind finite-difference step for the 1D inviscid Burgers equation u_t + (u^2/2)_x = 0 on a periodic grid; here analyzed for a single discrete step over Q via solution-dependent local Courant numbers",
     "title": "Conservative upwind step for Burgers flux: mass conservation, box invariance, and steepening",
     "topic": "Defines one explicit conservative upwind step for the quadratic flux u^2/2 on a periodic N-node rational grid and factors it as a linear transport step with local Courant number lam*(u_j + u_{j-1})/2. Proves exact discrete mass conservation for all lam, box invariance [lo, hi] for nonnegative profiles under CFL bound lam*hi <= 1, and concrete one-step slope steepening from 1/4 to 5/16 on an 8-node ramp.",
-    "role": "Entry-level nonlinear hyperbolic PDE step module (Part IX Chapter 4) extending ProcessTransport.v and ProcessTransportProcess.v using periodic grid sums from navier_stokes.GridFunction.",
+    "role": "Entry-level nonlinear hyperbolic PDE step module (Part IX Chapter 4) extending ProcessTransport.v and ProcessTransportProcess.v using periodic grid sums from analysis.GridFunction.",
     "qed": 5,
     "admitted": 0,
     "axioms": 0,
     "imports": [
       "Stdlib: QArith, Qabs, ZArith, Lia, Lqa",
-      "ToS: navier_stokes.GridFunction, process.ProcessPDEGreen, process.ProcessTransport, process.ProcessTransportProcess"
+      "ToS: analysis.GridFunction, process.ProcessPDEGreen, process.ProcessTransport, process.ProcessTransportProcess"
     ],
     "err": {
       "elements": "Periodic rational grid profiles u : grid_fn on N nodes, mesh ratio lam = dt/dx, and quadratic node fluxes u^2/2",
@@ -25257,7 +25257,7 @@
     "axioms": 0,
     "imports": [
       "Stdlib: QArith, Qabs, ZArith, Lia, Lqa, Arith",
-      "ToS: navier_stokes.GridFunction, navier_stokes.FiniteDifference",
+      "ToS: analysis.GridFunction, analysis.FiniteDifference",
       "ToS: process.ProcessPDEGreen, process.ProcessHeatEquation, process.ProcessPeriodicGrid"
     ],
     "err": {
@@ -28672,13 +28672,13 @@
     "classical_counterpart": "Periodic Sobolev/Green identity int u u'' = -int (u')^2 and discrete Laplacian norm bound ||Delta_h u||^2 <= 4||nabla_h u||^2 with boundary flux terms on [0, L]",
     "title": "Full Grid Periodicity, Unconditional Discrete Green Boundary Terms, and Sharpness",
     "topic": "Defines full shift periodicity gperiodic N u (forall j, u(j + N) == u j) and modular periodic extension pext, contrasting them with the single-equation predicate is_periodic N u (u N == u 0) of FiniteDifference.v. Proves discrete Green's identity and the Laplacian bound ||dd u||^2 <= 4||fd u||^2 both under full periodicity and unconditionally for every grid function with explicit boundary terms, alongside counterexamples showing single-equation periodicity is insufficient and a zigzag witness attaining constant 4.",
-    "role": "Bridges navier_stokes.FiniteDifference and process.ProcessPDEGreen by clarifying exact periodicity hypotheses and providing unconditional boundary-term identities for discrete PDE estimates.",
+    "role": "Bridges analysis.FiniteDifference and process.ProcessPDEGreen by clarifying exact periodicity hypotheses and providing unconditional boundary-term identities for discrete PDE estimates.",
     "qed": 27,
     "admitted": 0,
     "axioms": 0,
     "imports": [
       "Stdlib: QArith, Qabs, ZArith, Lia, Lqa, Arith",
-      "ToS: navier_stokes.GridFunction, navier_stokes.FiniteDifference, process.ProcessPDEGreen"
+      "ToS: analysis.GridFunction, analysis.FiniteDifference, process.ProcessPDEGreen"
     ],
     "err": {
       "elements": "Grid functions u : nat -> Q, period N : nat, modular periodic extensions pext N u, and finite node sums sum_Q_ns over 0..N-1",
@@ -28906,7 +28906,7 @@
       "sharp-bound",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 27 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Теорема green_not_from_is_periodic явно фиксирует важную тонкость модуля navier_stokes/FiniteDifference.v: предикат is_periodic N u задаёт лишь одно равенство u N == u 0, чего недостаточно для дискретной формулы Грина второго порядка без второго условия u (S N) == u 1 (обеспечиваемого полной периодичностью gperiodic). Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 27 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Теорема green_not_from_is_periodic явно фиксирует важную тонкость модуля analysis/FiniteDifference.v: предикат is_periodic N u задаёт лишь одно равенство u N == u 0, чего недостаточно для дискретной формулы Грина второго порядка без второго условия u (S N) == u 1 (обеспечиваемого полной периодичностью gperiodic). Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
   },
   {
     "num": 2092,

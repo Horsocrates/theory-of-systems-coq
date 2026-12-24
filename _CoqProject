@@ -275,12 +275,12 @@ src/navier_stokes/EnergyEstimate.v
 src/navier_stokes/EnstrophyConvergence.v
 src/navier_stokes/EnstrophyProduction.v
 src/navier_stokes/FatouRegularity.v
-src/navier_stokes/FiniteDifference.v
+src/analysis/FiniteDifference.v
 src/navier_stokes/FrequencySplit.v
 src/navier_stokes/FullRegularity.v
 src/navier_stokes/GalerkinConvergence.v
 src/navier_stokes/GalerkinSystem.v
-src/navier_stokes/GridFunction.v
+src/analysis/GridFunction.v
 src/navier_stokes/GronwallAnalysis.v
 src/navier_stokes/HonestAssessment.v
 src/navier_stokes/InvariantRegion.v
