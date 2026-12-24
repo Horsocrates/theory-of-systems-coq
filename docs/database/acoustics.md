@@ -2,7 +2,7 @@
 
 _Generated from `acoustics.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**10 files / 113 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=3 / s1=5 / s0=0
+**9 files / 100 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=2 / s1=5 / s0=0
 
 ---
 
@@ -403,49 +403,4 @@ _Generated from `acoustics.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 3 (new-framing).** Унификация шести физических доменов (волна/фонон/термо/сжатие/вакуум/музыка) под одним концептом L1-L5 натяжения, с машинной сшивкой вибрация=волна-на-одной-вершине и вакуум-не-молчит.
 > _Caveat:_ Чистая консолидация ранее доказанного; каждый кирпич (фононы, нулевая энергия, демпфирование) классичен и взят на единичных Q-инстансах. Аналогия 'одно натяжение' — обрамление, не теорема. Заголовок STATUS (11 Qed) совпадает с фактическим.
-
----
-
-## #16 - `src/analysis/WavePropagation.v` - score 2 (methods)
-
-**Discrete chain wave equation as oscillation+coupling: causal impulse propagation over Q**
-
-- **Topic.** Defines the 1D leapfrog wave step on a finite chain and shows by exact Q computation that an impulse spreads to its neighbour, the wavefront is causal (further vertices stay at rest one step), zero coupling kills propagation, and larger coupling transfers more.
-- **Role.** Second file of the acoustics chain (oscillation -> coupling -> propagation). Self-contained over Q (no ToS imports). Reused by VibrationSynthesis (wave_step appears in vibration_wave_connection and the grand synthesis).
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia ZArith PeanoNat Lqa
-- **E/R/R.** _Elements:_ wave_step, импульс-отклик, фронт волны — конкретные рациональные значения на цепочке из 4 вершин (P4: конечная решётка). _Roles:_ колебание (роль одной вершины) + связь с соседями (роль ребра графа) -> бегущая волна; коэффициент связи c^2 = роль скорости. _Rules:_ delta(v,t+1)=(2-2c^2)*delta(v,t)+c^2*(сосед_лев+сосед_прав)-delta(v,t-1) (= Клейн-Гордон m=0); c^2=0 -> нет переноса. _P4:_ осциллятор один -> вибрация (не звук); связанные осцилляторы на конечном графе -> волна, которая бежит; фронт причинный (за один шаг возмущение доходит только до соседа). Всё на конечной решётке, точные Q-значения.
-- **Classical counterpart.** The discrete (leapfrog) wave equation on a 1D chain — equivalently the massless Klein-Gordon / lattice field equation — with finite propagation speed (causal wavefront) and an energy density; all standard numerical wave physics. NEW is only its presentation as 'oscillation + coupling = sound' in the E/R/R chain.
-- **Tags.** acoustics, wave-equation, klein-gordon, lattice, causality, methods, P4
-- **Notes.** STATUS header says 12 Qed; actual Qed. count = 13 (drift). 0 Admitted, 0 own axioms/Parameters.
-
-**Lemmas (17):**
-
-| name | kind | role |
-|---|---|---|
-| `wave_step` | Definition | лип-фрог шаг волнового уравнения на цепочке (с краевыми условиями) |
-| `impulse` | Definition | начальный импульс: 1 в v=0, иначе 0 |
-| `zero_field` | Definition | нулевое поле (предыдущий слой в покое) |
-| `wave_v0` | Lemma | источник v=0 после шага = 3/2 |
-| `wave_v1` | Lemma | сосед v=1 после шага = 1/4 (возмущение дошло) |
-| `impulse_propagates` | Lemma | ★ возмущение доходит до соседа (0 < wave_step ... 1) |
-| `wavefront_causal` | Lemma | ★ v=2 ещё в покое за один шаг (причинность фронта) |
-| `wavefront_causal_3` | Lemma | v=3 тоже в покое (фронт не обгоняет) |
-| `no_coupling_no_propagation` | Lemma | ★ c^2=0 -> сосед остаётся 0 (нет переноса) |
-| `no_coupling_source_stays` | Lemma | c^2=0 -> источник = 2 (стоит на месте, без затухания) |
-| `energy_density` | Definition | плотность энергии (кинетическая + связь-потенциальная) |
-| `energy_at_source` | Lemma | энергия у источника после импульса = 5/8 |
-| `energy_zero_ahead` | Lemma | энергия впереди фронта = 0 (волна ещё не дошла) |
-| `wave_v1_fast` | Lemma | c^2=1/2: сосед = 1/2 (быстрее) |
-| `fast_propagation` | Lemma | c^2=1/2: 0 < перенос к соседу |
-| `faster_coupling_more_transfer` | Lemma | ★ большая связь -> больше энергии соседу (1/4 < 1/2) |
-| `wave_propagation_synthesis` | Theorem | ★ синтез: распространение + причинность + нет-связи-нет-волны + энергия + скорость |
-
-**Key lemmas (deep):**
-
-- **`wavefront_causal`** - Машинная причинность: за один шаг импульс из v=0 доходит до v=1, но v=2 строго остаётся 0 (vm_compute, точное Q). Это конечно-разностная конечная скорость распространения (домен зависимости лип-фрог-схемы) — корректность 'волна бежит, а не телепортируется'. Классически известно для дискретного волнового уравнения; ценность здесь — явная демонстрация на инстансе в составе цепочки 'колебание+связь=звук'. _(causality, wavefront, finite-speed)_
-- **`no_coupling_no_propagation`** - Контрастная пара: при c^2=0 сосед остаётся 0 (нет переноса), при c^2>0 — переносится; faster_coupling_more_transfer ранжирует перенос по величине связи. Это формализует тезис 'волна = колебание + СВЯЗЬ': без связи каждая вершина колеблется отдельно (вибрация), со связью рождается распространение (звук). Стандартная физика решётки, на точных Q-инстансах. _(coupling, propagation, contrast)_
-
-**Uniqueness - score 2 (methods).** Дискретное волновое уравнение на цепочке как 'колебание + связь = распространение', с точной рациональной проверкой причинного фронта, отсутствия переноса без связи и монотонности переноса по связи.
-> _Caveat:_ Дискретное волновое уравнение = безмассовый Клейн-Гордон / решёточное поле — полностью классично (та же схема, что LatticeFieldEquations.v, как отмечает заголовок); новизна только в обрамлении и в 0-аксиомной Q-формализации на единичных инстансах. DRIFT: заголовок STATUS заявляет 12 Qed, фактически 13.
 
