@@ -28,7 +28,7 @@
 From Stdlib Require Import QArith Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import foundation.RoleLimitSpecies.
-From ToS Require Import navier_stokes.GridFunction.
+From ToS Require Import analysis.GridFunction.
 From ToS Require Import navier_stokes.GalerkinSystem.
 From ToS Require Import navier_stokes.EnergyEstimate.
 Open Scope Q_scope.

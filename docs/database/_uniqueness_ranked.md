@@ -1738,10 +1738,10 @@ _Generated. Sorted by score desc, then file number. Use to assemble the curated 
 | 1 | exposition | 618 | `src/navier_stokes/EnergyConstraint.v` | E-Ω-P интерполяция над Q (Ω²≤EP, Young, иерархия норм). | Интерполяция стандартна; ценность — Q-точность. |
 | 1 | exposition | 619 | `src/navier_stokes/EnergyEstimate.v` | Энергетическая оценка над Q (энергия убывает/ограничена начальной, диссипация, 2D-регулярность). | Базовая оценка энергии классична; ценность — Q-точность. |
 | 1 | exposition | 620 | `src/navier_stokes/EnstrophyConvergence.v` | Сходимость энстрофии над Q (хвостовые оценки, bootstrap-затухание, термализация). | Стандартные оценки; ценность — Q-точность. |
-| 1 | exposition | 623 | `src/navier_stokes/FiniteDifference.v` | Машина конечных разностей над Q (Абель, Пуанкаре, моды) — фундамент Galerkin/NS. | Конечные разности стандартны; ценность инфраструктурная. |
+| 1 | exposition | 623 | `src/analysis/FiniteDifference.v` | Машина конечных разностей над Q (Абель, Пуанкаре, моды) — фундамент Galerkin/NS. | Конечные разности стандартны; ценность инфраструктурная. |
 | 1 | exposition | 624 | `src/navier_stokes/FrequencySplit.v` | Частотное разбиение энстрофии над Q (низкие равномерны, высокие вязко контролируются). | Стандартный приём; ценность — Q-точность. |
 | 1 | exposition | 626 | `src/navier_stokes/GalerkinConvergence.v` | Галёркинская сходимость над Q (предел решает NS, H1-сходимость, ограниченные нормы). | Галёркин классичен; ценность — Q-формализация. |
-| 1 | exposition | 628 | `src/navier_stokes/GridFunction.v` | Grid-функции (дискретное L2) над Q (скалярное произведение, CS, телескоп) — фундамент NS. | Дискретное L2 стандартно; ценность инфраструктурная. |
+| 1 | exposition | 628 | `src/analysis/GridFunction.v` | Grid-функции (дискретное L2) над Q (скалярное произведение, CS, телескоп) — фундамент NS. | Дискретное L2 стандартно; ценность инфраструктурная. |
 | 1 | exposition | 629 | `src/navier_stokes/GronwallAnalysis.v` | Дискретный Гронуолл над Q (log-коррекция, exponent gap). | Гронуолл классичен; ценность — Q-точность + honest gap. |
 | 1 | exposition | 631 | `src/navier_stokes/InvariantRegion.v` | Инвариантная область над Q (граничный поток ≤0, инвариантна под Эйлером ⟹ ограниченность). | Инвариантные области стандартны; условная регулярность. |
 | 1 | exposition | 632 | `src/navier_stokes/LowModeControl.v` | Контроль низких мод над Q (энергетический шар инвариантен, конечная ODE без blowup). | Стандартно; ценность — Q-точность. |

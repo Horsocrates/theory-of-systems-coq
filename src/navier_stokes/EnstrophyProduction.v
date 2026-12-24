@@ -18,8 +18,8 @@
 
 From Stdlib Require Import QArith QArith.Qabs Lia ZArith.
 From Stdlib Require Import Lqa.
-From ToS Require Import navier_stokes.GridFunction.
-From ToS Require Import navier_stokes.FiniteDifference.
+From ToS Require Import analysis.GridFunction.
+From ToS Require Import analysis.FiniteDifference.
 From ToS Require Import navier_stokes.GalerkinSystem.
 From ToS Require Import navier_stokes.EnergyEstimate.
 From ToS Require Import navier_stokes.Vorticity.

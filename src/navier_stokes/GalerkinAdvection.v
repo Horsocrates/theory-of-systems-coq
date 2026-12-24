@@ -65,7 +65,7 @@
 *)
 
 From Stdlib Require Import QArith QArith.Qabs Lia ZArith Lqa.
-From ToS Require Import navier_stokes.GridFunction.
+From ToS Require Import analysis.GridFunction.
 From ToS Require Import navier_stokes.GalerkinSystem.
 
 Open Scope Q_scope.

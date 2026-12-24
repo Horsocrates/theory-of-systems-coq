@@ -28,7 +28,7 @@
 *)
 
 From Stdlib Require Import QArith Qabs ZArith Lia Lqa.
-From ToS Require Import navier_stokes.GridFunction.
+From ToS Require Import analysis.GridFunction.
 From ToS Require Import process.ProcessPDEGreen.   (* ppred, sum_pred_shift_periodic *)
 
 Open Scope Q_scope.

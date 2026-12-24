@@ -26778,7 +26778,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет.",
-  "file_sha": "575adcfc937e016587a138e67e87249fb0e84658"
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
  },
  {
   "batch": "audit-part-01",
@@ -29554,7 +29554,7 @@
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет. B_coeff_bounded — теперь лемма (TriadicInteraction.v) из поля B_raw_antisym_bounded записи посылок NSCoupling; Closed under the global context.",
   "lines": [],
-  "file_sha": "575adcfc937e016587a138e67e87249fb0e84658"
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
  },
  {
   "batch": "audit-part-01",
@@ -30127,7 +30127,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет.",
-  "file_sha": "575adcfc937e016587a138e67e87249fb0e84658"
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
  },
  {
   "batch": "audit-part-01",
@@ -30145,7 +30145,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет.",
-  "file_sha": "575adcfc937e016587a138e67e87249fb0e84658"
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
  },
  {
   "batch": "audit-part-01",
@@ -30163,7 +30163,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет.",
-  "file_sha": "575adcfc937e016587a138e67e87249fb0e84658"
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
  },
  {
   "batch": "audit-part-01",
@@ -82635,7 +82635,7 @@
   "line": 37,
   "claim": "Доказанное ядро — конечная дискретная математика над ℚ. Grid-функция есть отображение $ℕ\\toℚ$; прямая разность — дискретный градиент, вторая разность — дискретный лапласиан;",
   "theorem": "grid_fn",
-  "file": "src/navier_stokes/GridFunction.v",
+  "file": "src/analysis/GridFunction.v",
   "file_line": 132,
   "file_num": 628,
   "kind": "Definition",
@@ -82664,7 +82664,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "abel_summation (FiniteDifference.v:170) — без условий на края; green_dirichlet_periodic (ProcessPDEGreen.v:87) — при u N == u 0 и u (S N) == u 1; lap_norm_bound (:123) — при fd u N == fd u 0. В этой сводной фразе условия не названы; с шага 1 Части IX они названы на стр. 141–144 и в сноске 4, а без условий обе формулы даны с граничными членами (green_boundary, lap_norm_bound_boundary, ProcessPeriodicGrid.v:194, :218).",
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -82672,7 +82672,7 @@
   "line": 51,
   "claim": "*Первый* — конечная дискретная математика над ℚ: grid-функции, конечные разности, суммирование по частям, формула Грина — доказаны без аксиом.",
   "theorem": null,
-  "file": "src/navier_stokes/FiniteDifference.v",
+  "file": "src/analysis/FiniteDifference.v",
   "file_line": null,
   "file_num": 623,
   "kind": null,
@@ -82682,7 +82682,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Print Assumptions всех 109 объявлений трёх файлов главы (GridFunction.v — 53, FiniteDifference.v — 47, ProcessPDEGreen.v — 9; пробный файл PA.v) — Closed under the global context. Строк Axiom, Parameter, Admitted в файлах нет, библиотека Reals не подключается.",
-  "file_sha": "4baa38c079609598a3675ff484f20dbfdf541cb7"
+  "file_sha": "bbc14367ca28aafa776902d31c1ab46575548e09"
  },
  {
   "batch": "audit-part-09",
@@ -82700,7 +82700,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "В трёх файлах главы нет ни шага по времени, ни схемы, ни числа Куранта; они объявлены в файлах Глав 9.2–9.4: heat_iter (ProcessHeatEquation.v:49), transport_iter (ProcessTransport.v:44), wave_step (ProcessWaveEnergy.v:42, один шаг). Условие на шаг стоит посылкой лемм о сохранении интервала значений: 0 <= r, 2*r <= 1 (heat_step_box) и 0 <= nu, nu <= 1 (transport_step_box); в леммах о волновом шаге параметр s ни в одной посылке не стоит. Понятие устойчивости в файлах не определено. Страница называет этот уровень чтениями.",
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -82725,7 +82725,7 @@
   "line": 77,
   "claim": "Grid-функции $u^n:ℕ\\toℚ$ (на периодической сетке — с периодом $N$: их задают значения в узлах $0,…,N{-}1$), рациональные значения в узлах $u^n_j$, конечная пространственная сетка, конечный номер шага.",
   "theorem": null,
-  "file": "src/navier_stokes/GridFunction.v",
+  "file": "src/analysis/GridFunction.v",
   "file_line": null,
   "file_num": 628,
   "kind": null,
@@ -82753,7 +82753,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Общей схемы u + Δt·L_h u в src нет; шаги теплопроводности и переноса объявлены как выпуклые комбинации (heat_step :46, ProcessTransport.v:41), вид «u + r·(вторая разность)» получается тождеством (Check.v, раздел 4); волновой шаг — двухуровневый. Модули Части VIII в файлах Части IX не подключены; сжатия и неравенства Гронуолла для сеточных функций в src нет. Фраза о доказанном не говорит. Сомнительное место 3 в заметках.",
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -82761,7 +82761,7 @@
   "line": 112,
   "claim": "Пространственная производная на сетке становится *конечной разностью*. Прямая разность — дискретный градиент:",
   "theorem": "fd",
-  "file": "src/navier_stokes/FiniteDifference.v",
+  "file": "src/analysis/FiniteDifference.v",
   "file_line": 24,
   "file_num": 623,
   "kind": "Definition",
@@ -82776,7 +82776,7 @@
    256,
    259
   ],
-  "file_sha": "4baa38c079609598a3675ff484f20dbfdf541cb7"
+  "file_sha": "bbc14367ca28aafa776902d31c1ab46575548e09"
  },
  {
   "batch": "audit-part-09",
@@ -82784,7 +82784,7 @@
   "line": 119,
   "claim": "а её повторное применение — дискретный лапласиан (вторая разность):",
   "theorem": "dd_eq_fd_fd",
-  "file": "src/navier_stokes/FiniteDifference.v",
+  "file": "src/analysis/FiniteDifference.v",
   "file_line": 78,
   "file_num": 623,
   "kind": "Lemma",
@@ -82797,7 +82797,7 @@
   "lines": [
    256
   ],
-  "file_sha": "4baa38c079609598a3675ff484f20dbfdf541cb7"
+  "file_sha": "bbc14367ca28aafa776902d31c1ab46575548e09"
  },
  {
   "batch": "audit-part-09",
@@ -82805,7 +82805,7 @@
   "line": 125,
   "claim": "Это конечные рациональные операции над grid-функцией, без предельного перехода.[^2]",
   "theorem": "dd",
-  "file": "src/navier_stokes/FiniteDifference.v",
+  "file": "src/analysis/FiniteDifference.v",
   "file_line": 75,
   "file_num": 623,
   "kind": "Definition",
@@ -82820,7 +82820,7 @@
    256,
    259
   ],
-  "file_sha": "4baa38c079609598a3675ff484f20dbfdf541cb7"
+  "file_sha": "bbc14367ca28aafa776902d31c1ab46575548e09"
  },
  {
   "batch": "audit-part-09",
@@ -82838,7 +82838,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "heat_step (:46): r * u (ppred N j) + (1 - 2*r) * u j + r * u (S j); левый сосед — циклический предшественник ppred (ProcessPDEGreen.v:63). Оговорка об индексации стоит в Главе 9.2, сноска 2. Связь с dd: heat_step r N u (S k) == u (S k) + r * dd u k — в src не записана, проверена в Check.v (раздел 4).",
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -82846,7 +82846,7 @@
   "line": 131,
   "claim": "На конечной сетке роль интеграла играет конечная сумма $\\sum_{j} u_j$, и для неё выполнено *суммирование по частям* (формула Абеля): спаривание разности одной функции с другой переносится на вторую с граничными членами, а на периодической сетке граничные члены сокращаются.[^3]",
   "theorem": "abel_summation",
-  "file": "src/navier_stokes/FiniteDifference.v",
+  "file": "src/analysis/FiniteDifference.v",
   "file_line": 170,
   "file_num": 623,
   "kind": "Theorem",
@@ -82860,7 +82860,7 @@
    255,
    257
   ],
-  "file_sha": "4baa38c079609598a3675ff484f20dbfdf541cb7"
+  "file_sha": "bbc14367ca28aafa776902d31c1ab46575548e09"
  },
  {
   "batch": "audit-part-09",
@@ -82881,7 +82881,7 @@
   "lines": [
    258
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -82902,7 +82902,7 @@
   "lines": [
    258
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -82923,7 +82923,7 @@
   "lines": [
    258
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -82942,7 +82942,7 @@
   "checked": "2026-11-23",
   "note": "heat_step (:46) — комбинация трёх значений с неотрицательными весами при 0 <= r и 2*r <= 1. heat_iter_box (:87): при этом условии интервал [lo, hi] сохраняется за любое число шагов. heat_step_energy (:124): за один шаг энергия не возрастает — при том же условии, N > 0 и u N == u 0. Условие на шаг на этих строках не названо (в главе названо «условие Куранта», без числа); предмет ведомости Главы 9.2. Сомнительные места 4 и 5 в заметках.",
   "lines": [],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -82961,7 +82961,7 @@
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 1, слово автора) (формализацией; текст фразы не менялся): «энергия убывает» теперь доказано на всём процессе (неравенство нестрогое): heat_iter_energy : forall r N u n, 0 <= r -> 2*r <= 1 -> (0 < N)%nat -> gperiodic N u -> gf_norm_sq N (heat_iter r N u n) <= gf_norm_sq N u (ProcessHeatProcess.v:149). Closed under the global context.",
   "lines": [],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -82980,7 +82980,7 @@
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 3, слово автора) (формализацией; текст фразы не менялся): «фронт продвигается не более чем на один узел за шаг» теперь доказано на всём процессе: wave_finite_speed_n : forall s N (u0 u1 : grid_fn) a b, (forall k, (a <= k <= b)%nat -> u0 k == 0) -> (forall k, (a <= k <= b)%nat -> u1 k == 0) -> forall n j, (a + n <= j)%nat -> (j + n <= b)%nat -> fst (wave_iter s N u0 u1 n) j == 0 /\\ snd (wave_iter s N u0 u1 n) j == 0 (ProcessWaveProcess.v:154) — при всяком s и всяком N; узел с тихой окрестностью радиуса n молчит n шагов — wave_quiet_n (:172). Closed under the global context.",
   "lines": [],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -82999,7 +82999,7 @@
   "checked": "2026-11-23",
   "note": "wave_step_interior_zero (:73): если оба уровня равны нулю на узлах a..b, то следующий уровень равен нулю на узлах a+1..b-1 — один шаг, любое s. Итерации волнового шага, закона энергии и условия на s в файле нет (шапка файла это оговаривает). Предмет ведомости Главы 9.3.",
   "lines": [],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -83018,7 +83018,7 @@
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 2, слово автора) (вопрос 2 шага 2, вариант 1): «без изменения формы» уточнено условием на число Куранта. «Полная масса не меняется» — на всём процессе: transport_iter_mass : forall nu N (u : grid_fn) n, (0 < N)%nat -> sum_Q_ns (transport_iter nu N u n) N == sum_Q_ns u N (ProcessTransportProcess.v:108) — при любом nu и любом числе шагов. Периодичность посылкой не берётся: шаг использует только левого соседа, а он завёрнут в определении (ppred). Closed under the global context.",
   "lines": [],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -83037,7 +83037,7 @@
   "checked": "2026-11-23",
   "note": "«При числе Куранта $\\nu=1$ без изменения формы»: transport_iter_shift : forall N (u : grid_fn) n k, transport_iter 1 N u n (n + k)%nat == u k (ProcessTransportProcess.v:476). Closed under the global context.",
   "lines": [],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -83056,7 +83056,7 @@
   "checked": "2026-11-23",
   "note": "«При меньшем слегка размывая его»: transport_step_energy : forall nu N (u : grid_fn), (0 < N)%nat -> sum_Q_ns (fun j => transport_step nu N u j * transport_step nu N u j) N == sum_Q_ns (fun j => u j * u j) N - nu * (1 - nu) * sum_Q_ns (fun j => (u j - u (ppred N j)) * (u j - u (ppred N j))) N (ProcessTransportProcess.v:409) — равенство при любом nu; при 0 <= nu <= 1 сумма квадратов не растёт — transport_step_energy_le (:436). Closed under the global context.",
   "lines": [],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -83074,7 +83074,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Теоремы раздела берут запись посылок NSCoupling (GalerkinSystem.v:216) неявным аргументом; слово «условную» на странице стоит. Экземпляр записи есть — NSCoupling_inhabited (:228), нулевая связь. GridFunction.v и FiniteDifference.v лежат в том же каталоге navier_stokes/. Утверждения о диссипации и регулярности не читались — предмет ведомости Главы 9.5.",
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-09",
@@ -83133,7 +83133,7 @@
   "lines": [
    258
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83169,7 +83169,7 @@
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 1, слово автора) (формализацией; текст фразы не менялся): «с доказанным принципом максимума и диссипацией энергии»: heat_iter_energy : forall r N u n, 0 <= r -> 2*r <= 1 -> (0 < N)%nat -> gperiodic N u -> gf_norm_sq N (heat_iter r N u n) <= gf_norm_sq N u (ProcessHeatProcess.v:149). Closed under the global context.",
   "lines": [],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -83188,7 +83188,7 @@
   "checked": "2026-11-23",
   "note": "Принцип максимума — heat_step_box (:74) и heat_iter_box (:87), любое число шагов, при 0 <= r и 2*r <= 1. Диссипация — heat_step_energy (:124): один шаг, при том же условии, N > 0 и u N == u 0. Посылка u N == u 0 шагом не наследуется; при полной периодичности невозрастание энергии вдоль процесса доказывается (Check.v, раздел 5; в src такой теоремы нет). Сомнительное место 5 в заметках. Closed under the global context.",
   "lines": [],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83196,7 +83196,7 @@
   "line": 255,
   "claim": "Опорная инфраструктура — `GridFunction.v` и `FiniteDifference.v` (каталог `navier_stokes/` Rocq-репозитория ToS; grid-функции, суммы, нормы, `fd`, `dd`, суммирование по частям `abel_summation`; 84 доказанных утверждения — 43 и 41, 0 аксиом)",
   "theorem": null,
-  "file": "src/navier_stokes/GridFunction.v",
+  "file": "src/analysis/GridFunction.v",
   "file_line": null,
   "file_num": 628,
   "kind": null,
@@ -83224,7 +83224,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "В файле 8 Qed и одно определение (ppred); три команды Print Assumptions стоят в конце файла (:144–146). Все 9 объявлений — Closed under the global context (PA.v).",
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -83242,7 +83242,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 1, слово автора): новый опорный файл в сноске. src/process/ProcessPeriodicGrid.v: 27 Qed и пять определений; строк Axiom, Parameter, Admitted нет.",
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83250,7 +83250,7 @@
   "line": 256,
   "claim": "`fd` (прямая разность) и `dd` (вторая разность) в `FiniteDifference.v`; тождество `dd_eq_fd_fd`: вторая разность есть композиция первых. Линейность обоих операторов — там же, 0 аксиом.",
   "theorem": "fd_linear",
-  "file": "src/navier_stokes/FiniteDifference.v",
+  "file": "src/analysis/FiniteDifference.v",
   "file_line": 48,
   "file_num": 623,
   "kind": "Lemma",
@@ -83261,7 +83261,7 @@
   "checked": "2026-11-23",
   "note": "fd_linear (:48): fd (fun j => a * f j + b * g j) i == a * fd f i + b * fd g i; dd_linear (:100) — то же для dd; dd_eq_fd_fd (:78). Все три — Closed under the global context.",
   "lines": [],
-  "file_sha": "4baa38c079609598a3675ff484f20dbfdf541cb7"
+  "file_sha": "bbc14367ca28aafa776902d31c1ab46575548e09"
  },
  {
   "batch": "audit-part-09",
@@ -83269,7 +83269,7 @@
   "line": 257,
   "claim": "`abel_summation` и `abel_periodic` в `FiniteDifference.v`: $\\sum (\\nabla_h f)_i g_i + \\sum f_{i+1}(\\nabla_h g)_i = f_N g_N - f_0 g_0$, и для периодических — правая часть нуль. 0 аксиом.",
   "theorem": "abel_periodic",
-  "file": "src/navier_stokes/FiniteDifference.v",
+  "file": "src/analysis/FiniteDifference.v",
   "file_line": 183,
   "file_num": 623,
   "kind": "Theorem",
@@ -83282,7 +83282,7 @@
   "lines": [
    257
   ],
-  "file_sha": "4baa38c079609598a3675ff484f20dbfdf541cb7"
+  "file_sha": "bbc14367ca28aafa776902d31c1ab46575548e09"
  },
  {
   "batch": "audit-part-09",
@@ -83303,7 +83303,7 @@
   "lines": [
    258
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83324,7 +83324,7 @@
   "lines": [
    258
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83345,7 +83345,7 @@
   "lines": [
    258
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83366,7 +83366,7 @@
   "lines": [
    258
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83387,7 +83387,7 @@
   "lines": [
    258
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -83408,7 +83408,7 @@
   "lines": [
    258
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83429,7 +83429,7 @@
   "lines": [
    258
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83450,7 +83450,7 @@
   "lines": [
    258
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83471,7 +83471,7 @@
   "lines": [
    258
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -83492,7 +83492,7 @@
   "lines": [
    258
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83513,7 +83513,7 @@
   "lines": [
    258
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -83534,7 +83534,7 @@
   "lines": [
    258
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -83552,7 +83552,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Шапка ProcessPDEGreen.v (:4–8, :16–19) содержит эту разметку; сверх названного в ней: узлы среди элементов, сумма как роль-интеграл, циклический сдвиг периодической суммы среди правил.",
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -83575,7 +83575,7 @@
    239,
    245
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83597,7 +83597,7 @@
    237,
    241
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83618,7 +83618,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -83636,7 +83636,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Статус назван честно: в файле нет ни сравнения двух сеток, ни предела по шагу сетки, ни ядра, ни утверждения о поведении heat_iter при растущем номере шага (кроме сохранения бокса).",
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83654,7 +83654,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Все восемь лемм файла (heat_step_linear, heat_step_box, heat_iter_box, jensen3, heat_step_energy, heat_peak_drops, heat_energy_value, heat_energy_decreased) — Closed under the global context; строк Axiom, Parameter, Admitted в файле нет. Диссипация — для одного шага (запись к стр. 144).",
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83677,7 +83677,7 @@
    239,
    245
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83700,7 +83700,7 @@
    239,
    245
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83723,7 +83723,7 @@
    239,
    245
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83744,7 +83744,7 @@
   "lines": [
    239
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -83766,7 +83766,7 @@
    237,
    241
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83788,7 +83788,7 @@
    237,
    240
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83810,7 +83810,7 @@
    237,
    240
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83831,7 +83831,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -83839,7 +83839,7 @@
   "line": 124,
   "claim": "Под энергией здесь понимаем дискретную $L^2$-энергию $E = \\sum_j u_j^2$ — простую меру величины (концентрации) профиля; при сохранённой массе её убывание соответствует сглаживанию.",
   "theorem": null,
-  "file": "src/navier_stokes/GridFunction.v",
+  "file": "src/analysis/GridFunction.v",
   "file_line": null,
   "file_num": 628,
   "kind": null,
@@ -83871,7 +83871,7 @@
    237,
    242
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83892,7 +83892,7 @@
   "lines": [
    242
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -83913,7 +83913,7 @@
   "lines": [
    242
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -83934,7 +83934,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -83955,7 +83955,7 @@
   "lines": [
    238
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -83976,7 +83976,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -83997,7 +83997,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84018,7 +84018,7 @@
   "lines": [
    242
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -84039,7 +84039,7 @@
   "lines": [
    243
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84060,7 +84060,7 @@
   "lines": [
    244
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84078,7 +84078,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Точно для принципа максимума (всякое N, всякое число шагов n — heat_iter_box). Для энергии доказан один шаг (запись к стр. 144). Сравнения разных сеток в файле нет.",
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84099,7 +84099,7 @@
   "lines": [
    241
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84121,7 +84121,7 @@
    237,
    244
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84144,7 +84144,7 @@
    239,
    245
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84162,7 +84162,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 1, слово автора): новый опорный файл в сноске. src/process/ProcessHeatProcess.v: 42 Qed и пять определений; строк Axiom, Parameter, Admitted нет.",
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84180,7 +84180,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "src/process/ProcessPeriodicGrid.v: 27 Qed и пять определений; строк Axiom, Parameter, Admitted нет.",
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -84203,7 +84203,7 @@
    242
   ],
   "auto": true,
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -84220,11 +84220,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Из ProcessPDEGreen.v доказательство heat_step_energy берёт ppred (:63), sum_pred_shift_periodic (:67), sum_ns_shift_periodic (:48); формулу Грина green_dirichlet_periodic и оценку lap_norm_bound того же файла оно не использует (Глава 9.1, сноска 4, это оговаривает). Суммы и нормы — из navier_stokes/GridFunction.v.",
+  "note": "Из ProcessPDEGreen.v доказательство heat_step_energy берёт ppred (:63), sum_pred_shift_periodic (:67), sum_ns_shift_periodic (:48); формулу Грина green_dirichlet_periodic и оценку lap_norm_bound того же файла оно не использует (Глава 9.1, сноска 4, это оговаривает). Суммы и нормы — из analysis/GridFunction.v.",
   "lines": [
    242
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -84232,7 +84232,7 @@
   "line": 238,
   "claim": "Здесь, как и предупреждалось в Главе 9.1, используется *центрированный* лапласиан (а не повторная прямая разность `dd`);",
   "theorem": "dd",
-  "file": "src/navier_stokes/FiniteDifference.v",
+  "file": "src/analysis/FiniteDifference.v",
   "file_line": 75,
   "file_num": 623,
   "kind": "Definition",
@@ -84246,7 +84246,7 @@
    238,
    238
   ],
-  "file_sha": "4baa38c079609598a3675ff484f20dbfdf541cb7"
+  "file_sha": "bbc14367ca28aafa776902d31c1ab46575548e09"
  },
  {
   "batch": "audit-part-09",
@@ -84254,7 +84254,7 @@
   "line": 238,
   "claim": "Запись шага через центрированную разность — `heat_step_euler_form`; во внутренних узлах она есть `dd` со сдвигом номера — `heat_step_dd` (`ProcessHeatProcess.v`).",
   "theorem": "dd",
-  "file": "src/navier_stokes/FiniteDifference.v",
+  "file": "src/analysis/FiniteDifference.v",
   "file_line": 75,
   "file_num": 623,
   "kind": "Definition",
@@ -84268,7 +84268,7 @@
    238,
    238
   ],
-  "file_sha": "4baa38c079609598a3675ff484f20dbfdf541cb7"
+  "file_sha": "bbc14367ca28aafa776902d31c1ab46575548e09"
  },
  {
   "batch": "audit-part-09",
@@ -84289,7 +84289,7 @@
   "lines": [
    238
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -84310,7 +84310,7 @@
   "lines": [
    238
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84331,7 +84331,7 @@
   "lines": [
    238
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84352,7 +84352,7 @@
   "lines": [
    238
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -84373,7 +84373,7 @@
   "lines": [
    239
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84394,7 +84394,7 @@
   "lines": [
    239
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84415,7 +84415,7 @@
   "lines": [
    239
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84433,7 +84433,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Первая половина — арифметика весов r, 1 − 2r, r. Вторая — название условия: в файле оно стоит посылкой четырёх лемм; утверждения о том, что при r > 1/2 граница или энергия нарушаются, в файле нет. Оно верно: Check.v, heat_box_iff и heat_alt_energy_grows (заметки, сомнительное место 2).",
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84455,7 +84455,7 @@
    237,
    240
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84476,7 +84476,7 @@
   "lines": [
    241
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84498,7 +84498,7 @@
    237,
    241
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84519,7 +84519,7 @@
   "lines": [
    241
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84540,7 +84540,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84561,7 +84561,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84582,7 +84582,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84603,7 +84603,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84624,7 +84624,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84645,7 +84645,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84666,7 +84666,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84688,7 +84688,7 @@
    237,
    242
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84709,7 +84709,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84730,7 +84730,7 @@
   "lines": [
    242
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84751,7 +84751,7 @@
   "lines": [
    242
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84772,7 +84772,7 @@
   "lines": [
    242
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -84793,7 +84793,7 @@
   "lines": [
    242
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -84814,7 +84814,7 @@
   "lines": [
    243
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84836,7 +84836,7 @@
    237,
    243
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84857,7 +84857,7 @@
   "lines": [
    243
   ],
-  "file_sha": "ae46802206def7968e86f476efa699ce33a80afa"
+  "file_sha": "eb2e6156a8fc2f7fbf9c4ee67a716f8e6c272cd6"
  },
  {
   "batch": "audit-part-09",
@@ -84878,7 +84878,7 @@
   "lines": [
    243
   ],
-  "file_sha": "f18e846b9e311ddabcb9050b4acffafbd0e927d1"
+  "file_sha": "29cbc9d61d1d2f249a3166e763c3053d75f9a2f2"
  },
  {
   "batch": "audit-part-09",
@@ -84899,7 +84899,7 @@
   "lines": [
    243
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84941,7 +84941,7 @@
    237,
    244
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84962,7 +84962,7 @@
   "lines": [
    244
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -84985,7 +84985,7 @@
    239,
    245
   ],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -85007,7 +85007,7 @@
    235,
    236
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85029,7 +85029,7 @@
    235,
    237
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85051,7 +85051,7 @@
    235,
    238
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85069,7 +85069,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Три вычисления одного шага на числах (vm_compute): wave_peak_value (:98), wave_reaches_neighbor (:102), wave_finite_speed_concrete (:106) — s = 1/2, N = 5, прошлый уровень wzero, текущий wimp (единица в узле 2). Все три — Closed under the global context.",
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85090,7 +85090,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85108,7 +85108,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 3, слово автора) (вопрос 1 шага 3, вариант 1). Верно: завершённой непрерывной волны, интеграла её энергии, дисперсионного анализа и поведения при t → ∞ в формализации нет; энергия в ProcessWaveConservation.v — конечная сумма на каждом шаге.",
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85126,7 +85126,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 3, слово автора) (вопрос 1 шага 3, вариант 1): добавлено «сохранение дискретной энергии». Print Assumptions всех объявлений ProcessWaveEnergy.v (9), ProcessWaveProcess.v (19) и ProcessWaveConservation.v (41) — Closed under the global context; строк Axiom, Parameter, Admitted в трёх файлах нет.",
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85147,7 +85147,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85169,7 +85169,7 @@
    235,
    236
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85190,7 +85190,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85208,7 +85208,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Значения рациональны (Q), уровней два (uprev, ucur). Грид-функция — nat -> Q, шаг определён при всех натуральных j; конечность сетки выражена параметром N, который входит только в левого соседа узла 0. Граничные условия страница не называет; комментарий исходника (:38) говорит «periodic» — периодической схема становится для N-периодически продолженных функций (Check.v, wave_step_periodic); ни одна из шести лемм периодичности не берёт.",
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85248,7 +85248,7 @@
    235,
    237
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85270,7 +85270,7 @@
    235,
    238
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85291,7 +85291,7 @@
   "lines": [
    241
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -85313,7 +85313,7 @@
    238,
    241
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -85334,7 +85334,7 @@
   "lines": [
    239
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -85355,7 +85355,7 @@
   "lines": [
    239
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -85376,7 +85376,7 @@
   "lines": [
    239
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85397,7 +85397,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85418,7 +85418,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85439,7 +85439,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85460,7 +85460,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85479,7 +85479,7 @@
   "checked": "2026-11-23",
   "note": "«Суммирование по частям»: wave_green : forall N (b w : grid_fn), (0 < N)%nat -> b N == b 0%nat -> b (S N) == b 1%nat -> w N == w 0%nat -> sum_Q_ns (fun j => fd b j * fd w j) N == - sum_Q_ns (fun j => w j * wlap N b j) N (ProcessWaveConservation.v:96) — суммирование по частям через abel_periodic (FiniteDifference.v:183). Closed under the global context.",
   "lines": [],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85500,7 +85500,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85521,7 +85521,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85542,7 +85542,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85563,7 +85563,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85584,7 +85584,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85602,7 +85602,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 3, слово автора) (вопрос 1 шага 3, вариант 1). Верно: непрерывной волны, интеграла её энергии, предела измельчения и дисперсионного анализа в формализации нет.",
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85620,7 +85620,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 3, слово автора) (вопрос 1 шага 3, вариант 1): к причинности и конечной скорости добавлено сохранение дискретной энергии. Все утверждения — над Q, без аксиом.",
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85641,7 +85641,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85663,7 +85663,7 @@
    238,
    241
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -85684,7 +85684,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85705,7 +85705,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85726,7 +85726,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85747,7 +85747,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85768,7 +85768,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85789,7 +85789,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85810,7 +85810,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85831,7 +85831,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85849,7 +85849,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Файл src/process/ProcessWaveEnergy.v (110 строк), все пять имён объявлены в нём: :42, :62, :73, :102, :106. Файл записан в _CoqProject, другими файлами не подключается.",
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85867,7 +85867,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "grep -c 'Qed\\.' = 6 (шапка: 6 Qed — верно). Print Assumptions всех шести — Closed under the global context; в самом файле команда стоит для двух лемм (:109–110), остальные проверены в PA.v.",
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85903,7 +85903,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 3, слово автора): новые опорные файлы в сноске. src/process/ProcessWaveProcess.v: 17 Qed и два определения; строк Axiom, Parameter, Admitted нет.",
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -85921,7 +85921,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "src/process/ProcessWaveConservation.v: 34 Qed и семь определений; строк Axiom, Parameter, Admitted нет.",
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85942,7 +85942,7 @@
   "lines": [
    236
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -85963,7 +85963,7 @@
   "lines": [
    236
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -85984,7 +85984,7 @@
   "lines": [
    236
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86005,7 +86005,7 @@
   "lines": [
    237
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86027,7 +86027,7 @@
    235,
    237
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -86049,7 +86049,7 @@
    238,
    241
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86071,7 +86071,7 @@
    235,
    238
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -86092,7 +86092,7 @@
   "lines": [
    239
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86114,7 +86114,7 @@
    235,
    239
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -86135,7 +86135,7 @@
   "lines": [
    239
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86156,7 +86156,7 @@
   "lines": [
    239
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -86178,7 +86178,7 @@
    235,
    239
   ],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -86199,7 +86199,7 @@
   "lines": [
    239
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86217,7 +86217,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Шапка файла (:4–10, :19–23) содержит все перечисленное; s в шапке — «role-Courant²» (квадрат числа Куранта), на стр. 60–61 страницы это оговорено. «CFL c² ≤ 1» стоит в шапке так же, как на странице; теоремой не подкреплено.",
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -86238,7 +86238,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86259,7 +86259,7 @@
   "lines": [
    241
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86281,7 +86281,7 @@
    238,
    241
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86302,7 +86302,7 @@
   "lines": [
    241
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86323,7 +86323,7 @@
   "lines": [
    241
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86344,7 +86344,7 @@
   "lines": [
    241
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86365,7 +86365,7 @@
   "lines": [
    241
   ],
-  "file_sha": "217babe522b8b407e4caf4ec93e076c79bc11a7a"
+  "file_sha": "0d7f4eb29df1c2aa4305708872ed5f9e3a1a0999"
  },
  {
   "batch": "audit-part-09",
@@ -86386,7 +86386,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86407,7 +86407,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86428,7 +86428,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86449,7 +86449,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86470,7 +86470,7 @@
   "lines": [
    242
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86491,7 +86491,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86512,7 +86512,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86533,7 +86533,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86554,7 +86554,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86575,7 +86575,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86596,7 +86596,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86617,7 +86617,7 @@
   "lines": [
    243
   ],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -86635,7 +86635,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Print Assumptions всех 8 лемм файла и sum_pred_shift_periodic — Closed under the global context (пробный файл Check.v, вывод Check.out). Строк Axiom, Parameter, Admitted, Hypothesis в файле нет; Reals не подключается.",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86657,7 +86657,7 @@
    206,
    207
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86675,7 +86675,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "transport_step_box (:68), transport_step_nonneg (:88) — с посылками 0 <= nu, nu <= 1; transport_mass (:103) — один шаг, 0 < N; transport_shift (:120). Условие на число Куранта на странице названо.",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86693,7 +86693,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Оговорка стоит честно: условие входит в файл посылками 0 <= nu, nu <= 1 трёх лемм (:68, :78, :88); спектральной оценки в файле нет. В файле доказана достаточность условия; необходимость и рост вне условия не записаны — доказаны в пробном файле (transport_nonneg_iff_cfl, transport_unstable_outside_cfl).",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86710,8 +86710,8 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Значения — Q; профиль имеет тип grid_fn = nat -> Q (navier_stokes/GridFunction.v:132), то есть задан на всех натуральных номерах; конечная сетка из N узлов входит параметром N — в соседе ppred N j и в верхнем пределе суммы sum_Q_ns … N. Условия периодичности на сам профиль нет. См. заметки, сомнительное место 1.",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "note": "Значения — Q; профиль имеет тип grid_fn = nat -> Q (analysis/GridFunction.v:132), то есть задан на всех натуральных номерах; конечная сетка из N узлов входит параметром N — в соседе ppred N j и в верхнем пределе суммы sum_Q_ns … N. Условия периодичности на сам профиль нет. См. заметки, сомнительное место 1.",
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86733,7 +86733,7 @@
    206,
    207
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86754,7 +86754,7 @@
   "lines": [
    207
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -86776,7 +86776,7 @@
    206,
    208
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86797,7 +86797,7 @@
   "lines": [
    208
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -86818,7 +86818,7 @@
   "lines": [
    208
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -86839,7 +86839,7 @@
   "lines": [
    209
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -86860,7 +86860,7 @@
   "lines": [
    209
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -86882,7 +86882,7 @@
    206,
    209
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86903,7 +86903,7 @@
   "lines": [
    210
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -86925,7 +86925,7 @@
    206,
    211
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86947,7 +86947,7 @@
    206,
    212
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86969,7 +86969,7 @@
    206,
    213
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -86987,7 +86987,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Шапка файла (стр. 4–24) содержит строки Elements, Roles, Rules и раздел «E/R/R разбор». Объявлений, записывающих перенос как систему E/R/R (запись системы, назначение ролей), в файле нет; страница называет разбор чтением шапки.",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87005,7 +87005,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "transport_step (:41), transport_mass (:103, через sum_pred_shift_periodic), transport_step_nonneg (:88), transport_step_box (:68), transport_iter_box (:78), transport_shift (:120). Масса и неотрицательность — для одного шага (заметки, расхождение 1).",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87023,7 +87023,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "См. запись к стр. 81: в файле условие стоит посылкой лемм о боксе и неотрицательности (достаточность); необходимость и рост вне условия — в пробном файле.",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87041,7 +87041,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Формальный слой файла: определения transport_step, transport_iter, in_box, p_prof и 8 лемм; CFL — посылки 0 <= nu, nu <= 1.",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87059,7 +87059,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Строка таблицы повторяет раздел Rules шапки файла (стр. 7–9); каждому пункту отвечает объявление: transport_step, transport_mass, transport_step_box / transport_iter_box, transport_shift, посылки 0 <= nu, nu <= 1.",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87077,7 +87077,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Верно: transport_mass (:103) — равенство двух сумм sum_Q_ns … N (конечная сумма по узлам 0…N−1, GridFunction.v:26); интеграла в файле нет.",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87095,7 +87095,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Файл src/process/ProcessTransport.v есть (143 строки); все восемь названных объявлений в нём: :41, :68, :78, :88, :103, :120, :133, :138.",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87113,7 +87113,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Число верно: grep -c 'Qed\\.' даёт 8 (семь перечисленных лемм и transport_step_linear). Print Assumptions каждой из восьми — Closed under the global context; команда стоит и в самом файле (:142–143, для transport_step_box и transport_mass).",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87131,7 +87131,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 2, слово автора): новый опорный файл в сноске. src/process/ProcessTransportProcess.v: 40 Qed и пять определений; строк Axiom, Parameter, Admitted нет.",
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87152,7 +87152,7 @@
   "lines": [
    207
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -87173,7 +87173,7 @@
   "lines": [
    207
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87194,7 +87194,7 @@
   "lines": [
    207
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87215,7 +87215,7 @@
   "lines": [
    207
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87236,7 +87236,7 @@
   "lines": [
    208
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87255,7 +87255,7 @@
   "checked": "2026-11-23",
   "note": "«При $\\nu=1$ она сохраняется»: transport_full_step_energy : forall N (u : grid_fn), (0 < N)%nat -> sum_Q_ns (fun j => transport_step 1 N u j * transport_step 1 N u j) N == sum_Q_ns (fun j => u j * u j) N (ProcessTransportProcess.v:451). Closed under the global context.",
   "lines": [],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87276,7 +87276,7 @@
   "lines": [
    208
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87298,7 +87298,7 @@
    206,
    208
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87319,7 +87319,7 @@
   "lines": [
    208
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87340,7 +87340,7 @@
   "lines": [
    208
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87361,7 +87361,7 @@
   "lines": [
    209
   ],
-  "file_sha": "6b5e31d770f466cba4ae8bb1ba4492acd2a5ec60"
+  "file_sha": "50bb1576aef27a3697006364ed8edd7131062bce"
  },
  {
   "batch": "audit-part-09",
@@ -87382,7 +87382,7 @@
   "lines": [
    209
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87404,7 +87404,7 @@
    206,
    209
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87425,7 +87425,7 @@
   "lines": [
    210
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87446,7 +87446,7 @@
   "lines": [
    210
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87468,7 +87468,7 @@
    206,
    210
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87489,7 +87489,7 @@
   "lines": [
    211
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87510,7 +87510,7 @@
   "lines": [
    211
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87531,7 +87531,7 @@
   "lines": [
    211
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87553,7 +87553,7 @@
    206,
    211
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87574,7 +87574,7 @@
   "lines": [
    211
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87595,7 +87595,7 @@
   "lines": [
    212
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87617,7 +87617,7 @@
    206,
    212
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87638,7 +87638,7 @@
   "lines": [
    213
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87659,7 +87659,7 @@
   "lines": [
    213
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -87681,7 +87681,7 @@
    206,
    213
   ],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87699,7 +87699,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Совпадает с шапкой файла (стр. 4–9 и 18–22): Elements — rational node values u_j, finite periodic grid, finite time step; Roles — role-profile, role-Courant-number, role-conserved, role-transport, a = role-velocity; Rules — upwind step, 0≤ν≤1 ⟹ convex combination, mass conserved, ν=1 ⟹ exact one-node shift, CFL.",
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -87720,7 +87720,7 @@
   "lines": [
    215
   ],
-  "file_sha": "510c8f701f2324189a0b7b4908d5e7c57bd09418"
+  "file_sha": "f83538979e75e649bfa638d310677dbdeae36d26"
  },
  {
   "batch": "audit-part-09",
@@ -87741,7 +87741,7 @@
   "lines": [
    215
   ],
-  "file_sha": "510c8f701f2324189a0b7b4908d5e7c57bd09418"
+  "file_sha": "f83538979e75e649bfa638d310677dbdeae36d26"
  },
  {
   "batch": "audit-part-09",
@@ -87763,7 +87763,7 @@
    215,
    215
   ],
-  "file_sha": "510c8f701f2324189a0b7b4908d5e7c57bd09418"
+  "file_sha": "f83538979e75e649bfa638d310677dbdeae36d26"
  },
  {
   "batch": "audit-part-09",
@@ -87785,7 +87785,7 @@
    215,
    215
   ],
-  "file_sha": "510c8f701f2324189a0b7b4908d5e7c57bd09418"
+  "file_sha": "f83538979e75e649bfa638d310677dbdeae36d26"
  },
  {
   "batch": "audit-part-09",
@@ -87806,7 +87806,7 @@
   "lines": [
    215
   ],
-  "file_sha": "510c8f701f2324189a0b7b4908d5e7c57bd09418"
+  "file_sha": "f83538979e75e649bfa638d310677dbdeae36d26"
  },
  {
   "batch": "audit-part-09",
@@ -87827,7 +87827,7 @@
   "lines": [
    215
   ],
-  "file_sha": "510c8f701f2324189a0b7b4908d5e7c57bd09418"
+  "file_sha": "f83538979e75e649bfa638d310677dbdeae36d26"
  },
  {
   "batch": "audit-part-09",
@@ -87848,7 +87848,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -87869,7 +87869,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -87890,7 +87890,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -87911,7 +87911,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -87932,7 +87932,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -87953,7 +87953,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -87974,7 +87974,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -87995,7 +87995,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -88016,7 +88016,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -88037,7 +88037,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -88058,7 +88058,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -88079,7 +88079,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -88101,7 +88101,7 @@
    215
   ],
   "auto": true,
-  "file_sha": "510c8f701f2324189a0b7b4908d5e7c57bd09418"
+  "file_sha": "f83538979e75e649bfa638d310677dbdeae36d26"
  },
  {
   "batch": "audit-part-09",
@@ -88123,7 +88123,7 @@
    215
   ],
   "auto": true,
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -88144,7 +88144,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -88165,7 +88165,7 @@
   "lines": [
    215
   ],
-  "file_sha": "66eff5471bd7be7d502cd1ae796a9134fc181349"
+  "file_sha": "58dff9b23e454c13a69a3bfe93032b2b87ef39d4"
  },
  {
   "batch": "audit-part-09",
@@ -88186,7 +88186,7 @@
   "lines": [
    215
   ],
-  "file_sha": "5e42fbf3b4a1318b85041527446976f251cdcac7"
+  "file_sha": "a8fbf4b50e2092833805b4a9c1d3a6ac562a0a76"
  },
  {
   "batch": "audit-part-09",
@@ -88271,7 +88271,7 @@
    170,
    172
   ],
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -88293,7 +88293,7 @@
    24,
    170
   ],
-  "file_sha": "4846a73d09a6fc1b9877a05e32abafbef2609ed7"
+  "file_sha": "fb6609647b50d4cc43d37088fe37f7dd165a47e6"
  },
  {
   "batch": "audit-part-09",
@@ -88315,7 +88315,7 @@
    24,
    170
   ],
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-09",
@@ -88336,7 +88336,7 @@
   "lines": [
    171
   ],
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-09",
@@ -88358,7 +88358,7 @@
    170,
    174
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -88376,7 +88376,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 6, слово автора): «с доменными аксиомами» заменено на «без аксиом; условия стоят посылками теорем». По полной проверке допущений: в каталоге navier_stokes 39 файлов, 957 строк Qed; строк Axiom и Parameter нет; все теоремы и леммы, кроме одной, — Closed under the global context; galerkin_finite_regularity_capstone опирается на Classical_Prop.classic. Константа связи, её положительность и оценка связи — поля записи NSCoupling (GalerkinSystem.v:216), то есть посылки теорем.",
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -88398,7 +88398,7 @@
    171,
    172
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -88419,7 +88419,7 @@
   "lines": [
    171
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -88438,7 +88438,7 @@
   "checked": "2026-11-23",
   "note": "transport_mass (:103): (0 < N)%nat -> sum_Q_ns (transport_step nu N u) N == sum_Q_ns u N — сохранение суммы за один шаг периодической схемы, при любом nu. Closed under the global context. Содержание Главы 9.4 — предмет её ведомости.",
   "lines": [],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -88460,7 +88460,7 @@
    75,
    172
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -88482,7 +88482,7 @@
    78,
    172
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -88501,7 +88501,7 @@
   "checked": "2026-11-23",
   "note": "heat_step_energy (:124): 0 <= r -> 2*r <= 1 -> (0 < N)%nat -> u N == u 0%nat -> gf_norm_sq N (heat_step r N u) <= gf_norm_sq N u — невозрастание за один шаг схемы при r <= 1/2 на периодической сетке; Closed under the global context. В Главе 9.2 убывание выведено из шага схемы; здесь, в НС-слое, оно стоит посылкой (запись к стр. 81).",
   "lines": [],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -88522,7 +88522,7 @@
   "lines": [
    172
   ],
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-09",
@@ -88544,7 +88544,7 @@
    75,
    172
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -88604,7 +88604,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 5, слово автора): перечень приведён к доказанному — galerkin_traj_energy_apriori (GalerkinEnergyEstimate.v:444), no_stretching_traj_apriori (GalerkinEnstrophyRegion.v:384), region_invariant_iter (:517).",
-  "file_sha": "b2a3b02ff7906f8b35b05a33155682fb7a198f4a"
+  "file_sha": "aeffbf938c70cbefa599affba3d5e931410a83d8"
  },
  {
   "batch": "audit-part-09",
@@ -88625,7 +88625,7 @@
   "lines": [
    176
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -88644,7 +88644,7 @@
   "checked": "2026-11-23",
   "note": "heat_iter_box (:87) — сохранение бокса на всех шагах при 0 <= r <= 1/2; heat_step_energy (:124) — невозрастание энергии за один шаг на периодической сетке при том же условии. Все 16 объявлений ProcessHeatEquation.v и ProcessPDEGreen.v — Closed under the global context (PA2.v). Формулировки — предмет ведомости Главы 9.2.",
   "lines": [],
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -88663,7 +88663,7 @@
   "checked": "2026-11-23",
   "note": "«Сохранение энергии»: wave_energy_conserved (ProcessWaveConservation.v:146) — дискретная энергия чехарды сохраняется на всём процессе на периодической сетке. Closed under the global context.",
   "lines": [],
-  "file_sha": "5d337362e542c8d10cfae7e62a1bc57df5b0ff54"
+  "file_sha": "60ad3084aaed6d3562c5e8b96329d14e82005d9a"
  },
  {
   "batch": "audit-part-09",
@@ -88682,7 +88682,7 @@
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 6, слово автора): добавлено «сохранение энергии» (шаг 3). Причинность и конечная скорость — wave_step_local_zero, wave_step_interior_zero (ProcessWaveEnergy.v), на n шагов — wave_finite_speed_n (ProcessWaveProcess.v:154).",
   "lines": [],
-  "file_sha": "531eedaada3045e76954d3d3b1b48a0a239c4c8e"
+  "file_sha": "d2b1cecb0ca9db8cf655b7bcf3dd575f153997cf"
  },
  {
   "batch": "audit-part-09",
@@ -88701,7 +88701,7 @@
   "checked": "2026-11-23",
   "note": "transport_mass (:103, один шаг, периодическая сетка), transport_iter_box (:78, все шаги при 0 <= nu <= 1), transport_shift (:120, при nu = 1). Все 8 объявлений файла — Closed under the global context (PA2.v). Формулировки — предмет ведомости Главы 9.4.",
   "lines": [],
-  "file_sha": "f91d1aa9b9b6f74cbdf1dfa57c63d19821fe1b9b"
+  "file_sha": "08d0d3d4944abb9f126ea1df515dd482fecaa496"
  },
  {
   "batch": "audit-part-09",
@@ -88719,7 +88719,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Статус назван верно: в .v ни один из четырёх предметов не доказан. Файлы с названиями о слабых решениях и нормах Соболева (GalerkinConvergence.v, ClassicalRegularity.v, UniformBounds.v) содержат теоремы о положительности постоянных (например, pressure_from_velocity, GalerkinConvergence.v:326: 0 < sobolev_bound nu E0 2); страница на них не опирается.",
-  "file_sha": "4fa05a0d9946836d8e0e9d536eaee1634a5cccc7"
+  "file_sha": "d78980604e638b259567aabc2a59f0ad8af00ccd"
  },
  {
   "batch": "audit-part-09",
@@ -88737,7 +88737,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Print Assumptions всех 43 объявлений пяти файлов триптиха (ProcessHeatEquation.v, ProcessPDEGreen.v, ProcessWaveEnergy.v, acoustics/WavePropagation.v, ProcessTransport.v) и 84 объявлений GridFunction.v и FiniteDifference.v — Closed under the global context (PA2.v, PA.v). Библиотека Reals не подключается.",
-  "file_sha": "88fdaf5cd6e4a87274ec1b8461000ba6a33140a4"
+  "file_sha": "a88fd0f6df3e265e611f70ebf6fb413b3badd692"
  },
  {
   "batch": "audit-part-09",
@@ -88755,7 +88755,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 6, слово автора): «доменные аксиомы» заменены посылками. По полной проверке допущений: в каталоге navier_stokes 39 файлов, 957 строк Qed; строк Axiom и Parameter нет; все теоремы и леммы, кроме одной, — Closed under the global context; galerkin_finite_regularity_capstone опирается на Classical_Prop.classic. Константа связи, её положительность и оценка связи — поля записи NSCoupling (GalerkinSystem.v:216), то есть посылки теорем.",
-  "file_sha": "575adcfc937e016587a138e67e87249fb0e84658"
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
  },
  {
   "batch": "audit-part-09",
@@ -88776,7 +88776,7 @@
   "lines": [
    170
   ],
-  "file_sha": "575adcfc937e016587a138e67e87249fb0e84658"
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
  },
  {
   "batch": "audit-part-09",
@@ -88818,7 +88818,7 @@
   "lines": [
    170
   ],
-  "file_sha": "fbddeccca7416d78bc7f637762e309254a0d0b5e"
+  "file_sha": "01fb30412c6b2cbf8da853d719415ebd3deabfb1"
  },
  {
   "batch": "audit-part-09",
@@ -88840,7 +88840,7 @@
    170,
    174
   ],
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -88862,7 +88862,7 @@
    170,
    172
   ],
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -88884,7 +88884,7 @@
    170,
    172
   ],
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -88905,7 +88905,7 @@
   "lines": [
    170
   ],
-  "file_sha": "2b94dd0a586de3801f99e73fa7374e32d3901e10"
+  "file_sha": "27c72db55bd66b17d8faedde4b2253ed63cd920a"
  },
  {
   "batch": "audit-part-09",
@@ -88926,7 +88926,7 @@
   "lines": [
    170
   ],
-  "file_sha": "575adcfc937e016587a138e67e87249fb0e84658"
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
  },
  {
   "batch": "audit-part-09",
@@ -88948,7 +88948,7 @@
    170,
    172
   ],
-  "file_sha": "13e167dc12d15bb74c4aff4544e43ec16334331e"
+  "file_sha": "ed4c51dba4f5ab8c3bdeec25ce09ce11799fed58"
  },
  {
   "batch": "audit-part-09",
@@ -88970,7 +88970,7 @@
    170,
    172
   ],
-  "file_sha": "13e167dc12d15bb74c4aff4544e43ec16334331e"
+  "file_sha": "ed4c51dba4f5ab8c3bdeec25ce09ce11799fed58"
  },
  {
   "batch": "audit-part-09",
@@ -88992,7 +88992,7 @@
    170,
    172
   ],
-  "file_sha": "13e167dc12d15bb74c4aff4544e43ec16334331e"
+  "file_sha": "ed4c51dba4f5ab8c3bdeec25ce09ce11799fed58"
  },
  {
   "batch": "audit-part-09",
@@ -89013,7 +89013,7 @@
   "lines": [
    170
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -89036,7 +89036,7 @@
    174
   ],
   "auto": true,
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -89057,7 +89057,7 @@
   "lines": [
    170
   ],
-  "file_sha": "63974b1d6d2acf3ea0d2d5c609c6dc833495e2b9"
+  "file_sha": "75772f7e7e41117e6bc1701ee4f6607fbe6cb576"
  },
  {
   "batch": "audit-part-09",
@@ -89078,7 +89078,7 @@
   "lines": [
    170
   ],
-  "file_sha": "fbddeccca7416d78bc7f637762e309254a0d0b5e"
+  "file_sha": "01fb30412c6b2cbf8da853d719415ebd3deabfb1"
  },
  {
   "batch": "audit-part-09",
@@ -89100,7 +89100,7 @@
    170,
    175
   ],
-  "file_sha": "b2a3b02ff7906f8b35b05a33155682fb7a198f4a"
+  "file_sha": "aeffbf938c70cbefa599affba3d5e931410a83d8"
  },
  {
   "batch": "audit-part-09",
@@ -89123,7 +89123,7 @@
    173,
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -89146,7 +89146,7 @@
    173,
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -89168,7 +89168,7 @@
    24,
    170
   ],
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-09",
@@ -89186,7 +89186,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 23.11 (Часть IX, шаг 4, слово автора): новый файл в сноске. src/navier_stokes/GalerkinAdvection.v: 23 Qed и восемь определений; строк Axiom, Parameter, Admitted нет. Запись NSCoupling аргументом берут только четыре утверждения о прежнем коэффициенте и о сырой связи записи (nl_Bcoeff_is_inner, nl_mode_zero, grhs_formal_is_viscous, raw_coupling_adv_energy_zero).",
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -89226,7 +89226,7 @@
    172
   ],
   "auto": true,
-  "file_sha": "13e167dc12d15bb74c4aff4544e43ec16334331e"
+  "file_sha": "ed4c51dba4f5ab8c3bdeec25ce09ce11799fed58"
  },
  {
   "batch": "audit-part-09",
@@ -89251,7 +89251,7 @@
    174
   ],
   "auto": true,
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -89273,7 +89273,7 @@
    170
   ],
   "auto": true,
-  "file_sha": "fbddeccca7416d78bc7f637762e309254a0d0b5e"
+  "file_sha": "01fb30412c6b2cbf8da853d719415ebd3deabfb1"
  },
  {
   "batch": "audit-part-09",
@@ -89295,7 +89295,7 @@
    170
   ],
   "auto": true,
-  "file_sha": "2b94dd0a586de3801f99e73fa7374e32d3901e10"
+  "file_sha": "27c72db55bd66b17d8faedde4b2253ed63cd920a"
  },
  {
   "batch": "audit-part-09",
@@ -89317,7 +89317,7 @@
    170
   ],
   "auto": true,
-  "file_sha": "63974b1d6d2acf3ea0d2d5c609c6dc833495e2b9"
+  "file_sha": "75772f7e7e41117e6bc1701ee4f6607fbe6cb576"
  },
  {
   "batch": "audit-part-09",
@@ -89407,7 +89407,7 @@
    172
   ],
   "auto": true,
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-09",
@@ -89433,7 +89433,7 @@
    176
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -89454,7 +89454,7 @@
   "lines": [
    170
   ],
-  "file_sha": "2b94dd0a586de3801f99e73fa7374e32d3901e10"
+  "file_sha": "27c72db55bd66b17d8faedde4b2253ed63cd920a"
  },
  {
   "batch": "audit-part-09",
@@ -89476,7 +89476,7 @@
    170,
    174
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -89498,7 +89498,7 @@
    170,
    174
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -89520,7 +89520,7 @@
    170,
    174
   ],
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -89539,7 +89539,7 @@
   "checked": "2026-11-23",
   "note": "Definition adv (T : nat -> nat -> nat -> Q) (k l m : nat) : Q := T k l m - T m l k (GalerkinAdvection.v:141) — антисимметризация по первому и третьему индексу.",
   "lines": [],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -89560,7 +89560,7 @@
   "lines": [
    171
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -89581,7 +89581,7 @@
   "lines": [
    171
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -89603,7 +89603,7 @@
    171,
    172
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -89624,7 +89624,7 @@
   "lines": [
    171
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -89645,7 +89645,7 @@
   "lines": [
    171
   ],
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-09",
@@ -89667,7 +89667,7 @@
    171,
    172
   ],
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-09",
@@ -89688,7 +89688,7 @@
   "lines": [
    171
   ],
-  "file_sha": "1b000a64067ca03a9c5752641f89596288090ebd"
+  "file_sha": "cd7171d5f61a2606445c1b1715bc6d7692e26c13"
  },
  {
   "batch": "audit-part-09",
@@ -89709,7 +89709,7 @@
   "lines": [
    171
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -89730,7 +89730,7 @@
   "lines": [
    171
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -89752,7 +89752,7 @@
    171
   ],
   "auto": true,
-  "file_sha": "1b000a64067ca03a9c5752641f89596288090ebd"
+  "file_sha": "cd7171d5f61a2606445c1b1715bc6d7692e26c13"
  },
  {
   "batch": "audit-part-09",
@@ -89795,7 +89795,7 @@
    171,
    172
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -89816,7 +89816,7 @@
   "lines": [
    172
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -89837,7 +89837,7 @@
   "lines": [
    172
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -89858,7 +89858,7 @@
   "lines": [
    172
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -89879,7 +89879,7 @@
   "lines": [
    172
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -89900,7 +89900,7 @@
   "lines": [
    172
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -89921,7 +89921,7 @@
   "lines": [
    172
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -89942,7 +89942,7 @@
   "lines": [
    172
   ],
-  "file_sha": "13e167dc12d15bb74c4aff4544e43ec16334331e"
+  "file_sha": "ed4c51dba4f5ab8c3bdeec25ce09ce11799fed58"
  },
  {
   "batch": "audit-part-09",
@@ -89964,7 +89964,7 @@
    170,
    172
   ],
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -89986,7 +89986,7 @@
    170,
    172
   ],
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -90007,7 +90007,7 @@
   "lines": [
    172
   ],
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -90028,7 +90028,7 @@
   "lines": [
    172
   ],
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-09",
@@ -90049,7 +90049,7 @@
   "lines": [
    172
   ],
-  "file_sha": "13e167dc12d15bb74c4aff4544e43ec16334331e"
+  "file_sha": "ed4c51dba4f5ab8c3bdeec25ce09ce11799fed58"
  },
  {
   "batch": "audit-part-09",
@@ -90071,7 +90071,7 @@
    75,
    172
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -90092,7 +90092,7 @@
   "lines": [
    172
   ],
-  "file_sha": "13e167dc12d15bb74c4aff4544e43ec16334331e"
+  "file_sha": "ed4c51dba4f5ab8c3bdeec25ce09ce11799fed58"
  },
  {
   "batch": "audit-part-09",
@@ -90114,7 +90114,7 @@
    78,
    172
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -90136,7 +90136,7 @@
    170,
    172
   ],
-  "file_sha": "13e167dc12d15bb74c4aff4544e43ec16334331e"
+  "file_sha": "ed4c51dba4f5ab8c3bdeec25ce09ce11799fed58"
  },
  {
   "batch": "audit-part-09",
@@ -90157,7 +90157,7 @@
   "lines": [
    172
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90178,7 +90178,7 @@
   "lines": [
    172
   ],
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-09",
@@ -90199,7 +90199,7 @@
   "lines": [
    172
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90221,7 +90221,7 @@
    173
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90243,7 +90243,7 @@
    173
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90264,7 +90264,7 @@
   "lines": [
    173
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90285,7 +90285,7 @@
   "lines": [
    173
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90306,7 +90306,7 @@
   "lines": [
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90327,7 +90327,7 @@
   "lines": [
    173
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90348,7 +90348,7 @@
   "lines": [
    173
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90369,7 +90369,7 @@
   "lines": [
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90390,7 +90390,7 @@
   "lines": [
    173
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90412,7 +90412,7 @@
    173
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90435,7 +90435,7 @@
    173,
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90458,7 +90458,7 @@
    173,
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90479,7 +90479,7 @@
   "lines": [
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90500,7 +90500,7 @@
   "lines": [
    173
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90521,7 +90521,7 @@
   "lines": [
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90542,7 +90542,7 @@
   "lines": [
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90563,7 +90563,7 @@
   "lines": [
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90584,7 +90584,7 @@
   "lines": [
    173
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90605,7 +90605,7 @@
   "lines": [
    173
   ],
-  "file_sha": "b2a3b02ff7906f8b35b05a33155682fb7a198f4a"
+  "file_sha": "aeffbf938c70cbefa599affba3d5e931410a83d8"
  },
  {
   "batch": "audit-part-09",
@@ -90626,7 +90626,7 @@
   "lines": [
    174
   ],
-  "file_sha": "cf57cbae42e264c86a9ede87f3944edd1f4a0221"
+  "file_sha": "6349b0658de241e0231b241d745bde654068d850"
  },
  {
   "batch": "audit-part-09",
@@ -90647,7 +90647,7 @@
   "lines": [
    174
   ],
-  "file_sha": "d348ee9b44970aeb3bcc50d72e82236ffc9f05c7"
+  "file_sha": "5cce6414e57fbd042754a166d2e09372b7b89264"
  },
  {
   "batch": "audit-part-09",
@@ -90669,7 +90669,7 @@
    170,
    174
   ],
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -90690,7 +90690,7 @@
   "lines": [
    174
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90711,7 +90711,7 @@
   "lines": [
    174
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90732,7 +90732,7 @@
   "lines": [
    174
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90753,7 +90753,7 @@
   "lines": [
    174
   ],
-  "file_sha": "cf57cbae42e264c86a9ede87f3944edd1f4a0221"
+  "file_sha": "6349b0658de241e0231b241d745bde654068d850"
  },
  {
   "batch": "audit-part-09",
@@ -90774,7 +90774,7 @@
   "lines": [
    174
   ],
-  "file_sha": "cf57cbae42e264c86a9ede87f3944edd1f4a0221"
+  "file_sha": "6349b0658de241e0231b241d745bde654068d850"
  },
  {
   "batch": "audit-part-09",
@@ -90797,7 +90797,7 @@
    176
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90818,7 +90818,7 @@
   "lines": [
    174
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90842,7 +90842,7 @@
    174
   ],
   "auto": true,
-  "file_sha": "cf57cbae42e264c86a9ede87f3944edd1f4a0221"
+  "file_sha": "6349b0658de241e0231b241d745bde654068d850"
  },
  {
   "batch": "audit-part-09",
@@ -90864,7 +90864,7 @@
    174
   ],
   "auto": true,
-  "file_sha": "d348ee9b44970aeb3bcc50d72e82236ffc9f05c7"
+  "file_sha": "5cce6414e57fbd042754a166d2e09372b7b89264"
  },
  {
   "batch": "audit-part-09",
@@ -90885,7 +90885,7 @@
   "lines": [
    174
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -90907,7 +90907,7 @@
    170,
    174
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90929,7 +90929,7 @@
    170,
    174
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90950,7 +90950,7 @@
   "lines": [
    174
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90971,7 +90971,7 @@
   "lines": [
    174
   ],
-  "file_sha": "a974bedc4275f2298d65c88a0769f8d40d32a2dd"
+  "file_sha": "d213da59c7c399f8ae43ff40c16302283db895ff"
  },
  {
   "batch": "audit-part-09",
@@ -90993,7 +90993,7 @@
    170,
    174
   ],
-  "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+  "file_sha": "98ff0fb39e77064531a053d3f3ba6e197bb57486"
  },
  {
   "batch": "audit-part-09",
@@ -91014,7 +91014,7 @@
   "lines": [
    174
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91035,7 +91035,7 @@
   "lines": [
    174
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91099,7 +91099,7 @@
    170,
    175
   ],
-  "file_sha": "b2a3b02ff7906f8b35b05a33155682fb7a198f4a"
+  "file_sha": "aeffbf938c70cbefa599affba3d5e931410a83d8"
  },
  {
   "batch": "audit-part-09",
@@ -91135,7 +91135,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "HonestAssessment.v: 26 теорем о положительности и сравнении чисел (например, not_solved, :339: (C_0 + A)^2 > A^2); что задача открыта, сказано в комментариях файла.",
-  "file_sha": "fb8a1e4f653045b1f4a598a3a56fff91b5aae9aa"
+  "file_sha": "d3872467b3a715e20ce749cab21ccd6953a4b50f"
  },
  {
   "batch": "audit-part-09",
@@ -91216,7 +91216,7 @@
   "lines": [
    176
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -91237,7 +91237,7 @@
   "lines": [
    176
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -91258,7 +91258,7 @@
   "lines": [
    176
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -91281,7 +91281,7 @@
    174,
    176
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -91302,7 +91302,7 @@
   "lines": [
    176
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91323,7 +91323,7 @@
   "lines": [
    176
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91345,7 +91345,7 @@
    176
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91366,7 +91366,7 @@
   "lines": [
    176
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91388,7 +91388,7 @@
    176
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91409,7 +91409,7 @@
   "lines": [
    176
   ],
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91430,7 +91430,7 @@
   "lines": [
    176
   ],
-  "file_sha": "ed35f3aeccfb96fee8fc03fc1222ad6e4a946859"
+  "file_sha": "7a8b67591117960645b5f20d29af09291cd9ac78"
  },
  {
   "batch": "audit-part-09",
@@ -91452,7 +91452,7 @@
    176
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91474,7 +91474,7 @@
    176
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91496,7 +91496,7 @@
    176
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-09",
@@ -91518,7 +91518,7 @@
    176
   ],
   "auto": true,
-  "file_sha": "6c26fa0283caf5cad4c63aa95749738a7b68bd7e"
+  "file_sha": "5331a1d89d223c61acbc704ca99ab81442e249a9"
  },
  {
   "batch": "audit-part-11",
@@ -223104,7 +223104,7 @@
   "lines": [
    121
   ],
-  "file_sha": "575adcfc937e016587a138e67e87249fb0e84658"
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
  },
  {
   "batch": "audit-part-20",
@@ -223125,7 +223125,7 @@
   "lines": [
    121
   ],
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-20",
@@ -223147,7 +223147,7 @@
    121
   ],
   "auto": true,
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-20",
@@ -223186,7 +223186,7 @@
    121
   ],
   "auto": true,
-  "file_sha": "532eab9f50a204a6c9e6369b1965f59485c3bd1e"
+  "file_sha": "7830599982e4ad34d1ce8ec0619551ee90fae27e"
  },
  {
   "batch": "audit-part-20",
@@ -223208,7 +223208,7 @@
    121
   ],
   "auto": true,
-  "file_sha": "575adcfc937e016587a138e67e87249fb0e84658"
+  "file_sha": "814df7b89040faef095b6e5406d876f1a30d3e30"
  },
  {
   "batch": "audit-part-20",
