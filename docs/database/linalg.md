@@ -2,7 +2,7 @@
 
 _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**9 files / 208 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=5 / s1=4 / s0=0
+**13 files / 289 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=6 / s1=6 / s0=0
 
 ---
 
@@ -301,18 +301,220 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
+## #675 - `src/linalg/QObservable.v` - score 1 (exposition)
+
+**Quantum observables over Q: symmetric matrices, eigenstates**
+
+- **Topic.** Matrix-vector action, symmetric observables, the identity/diagonal observables, basis extraction, diagonal eigenstates, observable equivalence.
+- **Role.** Quantum physics (observables). Self-contained.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices; ToS: linalg.QState
+- **E/R/R.** _Elements:_ наблюдаемые QObservable; симметричные матрицы. _Roles:_ наблюдаемая как роль (самосопряжённая). _Rules:_ obs_symmetric; diag_eigenstate. _P4:_ наблюдаемые точны над Q (Element).
+- **Classical counterpart.** Symmetric (self-adjoint) observables, identity/diagonal matrices, eigenstates of a diagonal observable, over an inner-product space, are standard; NEW: nothing — exact Q observables.
+- **Tags.** physics, observable, quantum, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): линейная алгебра файла — `mat_row`, `mat_entry`, `nth_map_general`, `nth_map_vec_Q`, `mat_vec_mul_nth`, `is_symmetric`, `id_mat`, `id_mat_entry`, `id_mat_symmetric`, `fold_left_Qplus_single_val`, `dot_basis_extracts`, `diag_mat`, `diag_mat_entry`, `diag_mat_symmetric` — перенесена в `src/linalg/BasisAndMatrices.v`; файл подключает её оттуда (`Require Export`). Счёт после переноса: 7 Qed. 24.12.2026 (ответ автора 603-А: файл-математика переносится в математическую папку): файл перенесён из `src/physics/` в `src/linalg/` — по формулировкам это линейная алгебра над процессами рациональных векторов; имена и формулировки прежние.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `QObservable obs_action obs_symmetric id_observable diag_observable is_eigenstate diag_eigenstate obs_equiv` | Definition/Lemma | симметричные наблюдаемые, собственные состояния |
+| `obs_at` | Definition |  |
+| `obs_action_at` | Definition |  |
+| `obs_symmetric_at` | Lemma |  |
+| `id_action_identity` | Lemma |  |
+| `diag_action_basis` | Lemma |  |
+| `obs_equiv_refl` | Lemma |  |
+| `obs_equiv_sym` | Lemma |  |
+| `obs_equiv_trans` | Lemma |  |
+
+**Key lemmas (deep):**
+
+- **`diag_eigenstate`** - Диагональная наблюдаемая имеет базисные собственные состояния над Q; симметричность (самосопряжённость) проверена. Element-сторона: наблюдаемые QM над точной арифметикой. _(observable, self-adjoint, eigenstate)_
+
+**Uniqueness - score 1 (exposition).** Квантовые наблюдаемые над Q (симметричные, собственные состояния диагональной).
+> _Caveat:_ Наблюдаемые стандартны; ценность — Q-точность.
+
+---
+
+## #676 - `src/linalg/QState.v` - score 1 (exposition)
+
+**Quantum states over Q: basis, inner product, normalization**
+
+- **Topic.** QState, basis vectors (orthogonal, normalized, distinct), state inner product (Cauchy, linear), Cauchy-Schwarz.
+- **Role.** Quantum physics (states). Underlies Qubit/SpinChain. Self-contained.
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: ProcessGeneral; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices
+- **E/R/R.** _Elements:_ квантовые состояния QState; базис. _Roles:_ состояние как роль; базис ортонормирован. _Rules:_ basis_orthogonal; basis_state_normalized. _P4:_ состояния точны над Q (Element).
+- **Classical counterpart.** Quantum states (basis vectors, inner product, orthonormality, normalization) over Q are standard; NEW: nothing — exact Q state scaffolding.
+- **Tags.** physics, quantum-state, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): линейная алгебра файла — `basis_vec`, `basis_vec_same`, `basis_vec_diff`, `nth_map_nat_Q`, `fold_left_Qplus_zero_terms`, `fold_left_Qplus_single_one` — перенесена в `src/linalg/BasisAndMatrices.v`; файл подключает её оттуда (`Require Export`). Счёт после переноса: 14 Qed. 24.12.2026 (ответ автора 603-А: файл-математика переносится в математическую папку): файл перенесён из `src/physics/` в `src/linalg/` — по формулировкам это линейная алгебра над процессами рациональных векторов; имена и формулировки прежние.
+
+**Lemmas (19):**
+
+| name | kind | role |
+|---|---|---|
+| `QState basis_vec basis_state basis_orthogonal basis_state_normalized state_ip state_cauchy_schwarz` | Definition/Lemma | состояния, ортонормированный базис |
+| `state_at` | Definition |  |
+| `state_equiv` | Definition |  |
+| `state_equiv_refl` | Lemma |  |
+| `state_equiv_sym` | Lemma |  |
+| `state_equiv_trans` | Lemma |  |
+| `const_state` | Definition |  |
+| `basis_state_at` | Lemma |  |
+| `state_ip_at` | Definition |  |
+| `state_ip_cauchy` | Theorem |  |
+| `state_ip_comm` | Lemma |  |
+| `state_ip_linear_scale` | Lemma |  |
+| `state_ip_nonneg` | Lemma |  |
+| `state_scale` | Definition |  |
+| `state_add` | Definition |  |
+| `state_scale_compat` | Lemma |  |
+| `basis_orthogonal_direct` | Lemma |  |
+| `basis_self_ip` | Lemma |  |
+| `basis_state_distinct` | Lemma |  |
+
+**Key lemmas (deep):**
+
+- **`basis_orthogonal`** - Базисные состояния ортогональны и нормированы над Q точно. Element-сторона: каркас состояний QM (для Qubit/SpinChain). _(quantum-state, basis, orthonormal)_
+
+**Uniqueness - score 1 (exposition).** Квантовые состояния над Q (ортонормированный базис, скалярное произведение).
+> _Caveat:_ Состояния стандартны; ценность — каркас.
+
+---
+
+## #681 - `src/linalg/SpectralDichotomy.v` - score 2 (new-framing)
+
+**Spectral dichotomy over Q: discrete XOR continuous (honest: framing not theorem)**
+
+- **Topic.** Eigenspaces, the spectral dichotomy (discrete enumerable / continuous perfect, no intermediate), discrete/continuous spectrum, finite-dim discrete, the full Cantor space perfect.
+- **Role.** Quantum physics (spectral dichotomy, vein C/E). Reuses PCH dichotomy. Honestly framing-level (audit rejected over-claim).
+- **Counts.** Qed 30 / Admitted 0 / axioms 2
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: ToS_Axioms; ToS: CauchyReal; ToS: ProcessTypes; ToS: ProcessDiagonal; ToS: ProcessContinuumHypothesis; ToS: LinearAlgebra; ToS: linalg.InnerProductSpace; ToS: linalg.QState; ToS: linalg.QObservable
+- **E/R/R.** _Elements:_ собственные пространства; спектр. _Roles:_ спектр как дихотомия (дискретно/непрерывно). _Rules:_ spectral_dichotomy; no_intermediate_spectrum. _P4:_ спектр подчиняется ТОЙ ЖЕ дихотомии (счётно/совершенно), что PCH — дискретно XOR непрерывно (вена C/E).
+- **Classical counterpart.** A spectrum being either discrete (enumerable eigenspace) or continuous (perfect/non-enumerable), with no intermediate, mirrors descriptive set theory; NEW is only the process-dichotomy framing (same as PCH) — but an Explore agent OVER-CLAIMED this as a novelty; per the audit it is a new-FRAMING, not a new theorem.
+- **Tags.** physics, spectral-dichotomy, PCH, vein-C, new-framing
+- **Notes.** Audit (project-uniqueness-map): an Explore agent over-claimed spectral_dichotomy as novelty; it is new-framing (PCH dichotomy), not a new theorem. 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): речь о состояниях при одном собственном значении; перечислимая сторона там пуста — `DirectionsAtAnEigenvalue.v`. 24.12.2026 (ответ автора 603-А: файл-математика переносится в математическую папку): файл перенесён из `src/physics/` в `src/linalg/` — по формулировкам это линейная алгебра над процессами рациональных векторов; имена и формулировки прежние.
+
+**Lemmas (29):**
+
+| name | kind | role |
+|---|---|---|
+| `eigenspace spectral_dichotomy has_discrete/continuous_spectrum no_intermediate_spectrum discrete_spectrum_all_enum continuous_spectrum_witness finite_dim_discrete full_cantor_space_perfect` | Definition/Lemma | ★ дихотомия спектра (дискретно/непрерывно) |
+| `eigenspace_has_eigenstate` | Lemma |  |
+| `eigenspace_bp_eq_closed` | Lemma |  |
+| `eigenspace_empty_if_no_eigenstates` | Lemma |  |
+| `empty_eigenspace_enumerable` | Lemma |  |
+| `spectral_structural` | Theorem |  |
+| `has_discrete_eigenspace` | Definition |  |
+| `has_continuous_eigenspace` | Definition |  |
+| `has_discrete_spectrum` | Definition |  |
+| `has_continuous_spectrum` | Definition |  |
+| `not_discrete_implies_continuous` | Lemma |  |
+| `not_continuous_implies_discrete` | Lemma |  |
+| `trivial_discrete` | Lemma |  |
+| `singleton_eigenspace_discrete` | Lemma |  |
+| `list_processes_enumerable` | Lemma |  |
+| `finitely_many_discrete` | Lemma |  |
+| `diag_eigenspace_contains_basis` | Lemma |  |
+| `diag_discrete_from_list` | Lemma |  |
+| `discrete_continuous_exhaust` | Lemma |  |
+| `continuous_implies_not_discrete` | Lemma |  |
+| `spectral_cases_complete` | Lemma |  |
+| `discrete_spectrum_no_continuous` | Lemma |  |
+| `full_cantor_space_not_enum` | Lemma |  |
+| `empty_collection_enum` | Lemma |  |
+| `singleton_collection_enum` | Lemma |  |
+| `subcollection_enum` | Lemma |  |
+| `countable_union_enumerable` | Lemma |  |
+| `spectral_classification` | Theorem |  |
+| `observable_spectral_type` | Theorem |  |
+
+**Key lemmas (deep):**
+
+- **`spectral_dichotomy`** - Спектр либо ДИСКРЕТЕН (счётное собственное пространство), либо НЕПРЕРЫВЕН (совершенное/несчётное), без промежуточного — ТА ЖЕ структурная дихотомия, что ProcessContinuumHypothesis. Честно: это переобрамление PCH-дихотомии в спектральный язык (вена C/E), а НЕ новая теорема (audit отверг over-claim). _(spectral-dichotomy, discrete-continuous, PCH, vein-C)_
+
+**Uniqueness - score 2 (new-framing).** Спектральная дихотомия над Q: спектр дискретен XOR непрерывен (совершенное подмножество), без промежуточного — спектральное переобрамление PCH (вена C/E).
+> _Caveat:_ ★ Audit отверг over-claim: это new-FRAMING (= PCH-дихотомия в спектре), НЕ новая теорема. Дискретно/непрерывный спектр классичен.
+
+---
+
+## #2244 - `src/linalg/DirectionsAtAnEigenvalue.v` - score 3 (new-framing)
+
+**Eigenvalues are a list, states are not, and the dichotomy of the spectrum runs through directions**
+
+- **Topic.** The eigenvalues of a diagonal observable are exactly the entries of its list. The states at one eigenvalue are never exhausted by a list once there is a nonzero rational state, so the enumerable side of spectral_dichotomy is empty there. An eigenvalue that stands in the list once has one direction; an eigenvalue that stands twice has more directions than any list with a known rate. The list itself decides which holds.
+- **Role.** Core of Chapter 20.1, the section on the spectrum; corrects the reading of spectral_dichotomy.
+- **Counts.** Qed 30 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, Lqa, Arith, ZArith; ToS: CauchyReal; ToS: LinearAlgebra; ToS: linalg.InnerProductSpace; ToS: linalg.QState; ToS: linalg.QObservable; ToS: ProcessTypes; ToS: linalg.SpectralDichotomy; ToS: ShrinkingIntervals_ERR; ToS: UnitIntervalUncountableGeneral; ToS: foundation.RoleLimitLadder; ToS: foundation.QuestionsAboutANumber
+- **E/R/R.** _Elements:_ рациональные числа списка; координаты состояния на каждой ступени _Roles:_ собственное значение — место в списке; состояние — вектор; направление — состояние с точностью до множителя _Rules:_ список решает и собственное значение, и его кратность _P4:_ список конечен; состояние — процесс в каждой координате
+- **Classical counterpart.** Eigenvalues and multiplicity of a diagonal matrix; uncountability of a segment.
+- **Tags.** spectrum, eigenvalue, multiplicity, uncountability, QObservable
+- **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context. 24.12.2026 (ответ автора 603-А: файл-математика переносится в математическую папку): файл перенесён из `src/physics/` в `src/linalg/` — по формулировкам это линейная алгебра над процессами рациональных векторов; имена и формулировки прежние.
+
+**Lemmas (36):**
+
+| name | kind | role |
+|---|---|---|
+| `nth_add` | Lemma |  |
+| `nth_scale` | Lemma |  |
+| `is_cauchy_ext` | Lemma |  |
+| `line_is_cauchy` | Lemma |  |
+| `on_line` | Definition |  |
+| `on_line_coord` | Lemma |  |
+| `action_on_line` | Lemma |  |
+| `in_unit` | Definition |  |
+| `the_line_stays_at_the_eigenvalue` | Lemma | кратные состояния остаются при том же значении |
+| `clamp` | Definition |  |
+| `clamp_unit` | Lemma |  |
+| `clamp_near` | Lemma |  |
+| `clamp_id` | Lemma |  |
+| `zpos_of_nat` | Lemma |  |
+| `share` | Definition |  |
+| `share_unit` | Lemma |  |
+| `share_near` | Lemma |  |
+| `on_line_listed` | Lemma |  |
+| `a_whole_bound` | Lemma |  |
+| `a_rated_list_misses_the_line` | Theorem | ★ список с известной скоростью пропускает кратное |
+| `every_list_misses_the_line` | Theorem | всякий список; классические посылки |
+| `zero_is_an_eigenstate` | Lemma |  |
+| `the_states_at_an_eigenvalue_are_not_a_list` | Theorem | ★ состояния списком не даны |
+| `the_enumerable_side_is_empty` | Theorem | ★ перечислимая сторона дихотомии пуста |
+| `diag_action` | Lemma |  |
+| `vanishes` | Definition |  |
+| `off_the_eigenvalue_vanishes` | Lemma |  |
+| `an_entry_or_none` | Lemma |  |
+| `the_eigenvalues_are_the_list` | Theorem | ★ собственные значения — ровно список |
+| `once_or_again` | Theorem | один раз или повторно — решает список |
+| `one_direction` | Theorem | направление одно |
+| `normed_at` | Definition |  |
+| `normed_direction_is_a_state` | Lemma |  |
+| `more_directions_than_a_list` | Theorem | направлений больше, чем в списке |
+| `the_dichotomy_of_directions` | Theorem | ★ КАПСТОУН: дихотомия направлений |
+| `a_code_of_states_costs_WLPO` | Theorem | цена кода состояний |
+
+**Key lemmas (deep):**
+
+- **`the_enumerable_side_is_empty`** - Посылка — код, различающий состояния, и одно ненулевое рациональное состояние. _(spectral dichotomy, enumerability)_
+- **`the_dichotomy_of_directions`** - Вопрос о спектре решается конечным списком, без аксиом. _(multiplicity, directions)_
+
+**Uniqueness - score 3 (new-framing).** Разделены три предмета, которые слово «спектр» сливало: значение, состояние, направление.
+> _Caveat:_ Сами факты о диагональной матрице известны; две теоремы о всяком списке имеют классические посылки.
+
+---
+
 ## #2286 - `src/linalg/BasisAndMatrices.v` - score 1 (exposition)
 
 **Basis vectors, matrix entries, identity and diagonal matrices over Q**
 
 - **Topic.** basis_vec and its entries; mat_row, mat_entry; mat_vec_mul row formula; is_symmetric; id_mat and diag_mat with entry formulas and symmetry; dot product with a basis vector; action of the identity and of a diagonal matrix on a vector.
-- **Role.** Linear algebra base for src/linalg, src/projective and the matrix files of src/stdlib; imported (Require Export) by physics/QState.v, QObservable.v, SpinChain.v, BornRule.v.
+- **Role.** Linear algebra base for src/linalg, src/projective and the matrix files of src/stdlib; imported (Require Export) by linalg/QState.v, QObservable.v, SpinChain.v, BornRule.v.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality
 - **E/R/R.** _Elements:_ Векторы QVec и матрицы QMat над Q. _Roles:_ Базисный вектор e_j; строка и элемент матрицы; единичная и диагональная матрицы. _Rules:_ Формулы элементов; симметричность; (e_i, v) = v_i; действие единичной и диагональной матриц на вектор. _P4:_ Всё конечно и точно над Q (Element).
 - **Classical counterpart.** Standard linear algebra over a field: basis vectors, matrix entries, the identity matrix, diagonal matrices. NEW: nothing — the definitions and lemmas were gathered from four files of src/physics.
 - **Tags.** linear-algebra, basis, matrix, exposition
-- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): файл создан переносом линейной алгебры из `src/physics/QState.v`, `QObservable.v`, `SpinChain.v`, `BornRule.v`: математический файл не импортирует файл физики.
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): файл создан переносом линейной алгебры из `src/linalg/QState.v`, `QObservable.v`, `SpinChain.v`, `BornRule.v`: математический файл не импортирует файл физики.
 
 **Lemmas (22):**
 

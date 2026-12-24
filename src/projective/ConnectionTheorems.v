@@ -13,7 +13,7 @@
   finite approximations is not stated as a theorem here.
 
   Depends on: all 5 projective files + CauchyReal + FixedPoint +
-              Completeness + physics/QState
+              Completeness + linalg/QState
   STATUS: 22 Qed, 0 Admitted
 *)
 

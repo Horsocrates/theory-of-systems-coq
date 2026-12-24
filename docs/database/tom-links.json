@@ -52675,7 +52675,7 @@
    213
   ],
   "auto": true,
-  "file_sha": "e6d8938877a95a04ff5afc9a08819c0b07b0163e"
+  "file_sha": "3f62585a1cc0965f00f7ca275683aead801bc6f8"
  },
  {
   "batch": "audit-part-08",
@@ -130386,7 +130386,7 @@
    413,
    426
   ],
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -130410,7 +130410,7 @@
    413,
    426
   ],
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -130546,7 +130546,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "все восемь классифицированных в файле результатов физические: Паули, щель 289/384, угол Вайнберга, группа СМ, знак Лоренца, rho = 1, D = 3, CP (строки 36–58)",
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -130567,7 +130567,7 @@
   "lines": [
    126
   ],
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -130585,7 +130585,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "после шага 3 (12.11) расхождения записи файла с компилятором нет: вместо «Expected results» в комментарии Part II стоят действительные ответы компилятора, а о шести ключевых результатах в файле стоит сама команда Print Assumptions; разметка силы (FullyDerived и др.) остаётся оценкой автора — Print Assumptions показывает допущения, а не силу вывода",
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -130606,7 +130606,7 @@
   "lines": [
    139
   ],
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -130627,7 +130627,7 @@
   "lines": [
    144
   ],
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -130665,7 +130665,7 @@
   "page_price": "L4_witness — в теоремах девяти файлов",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "исправлено 12.11 (шаг 3, слово автора): было «локализован и появляется лишь в отдельных файлах (лемма l4_witness_localized)»; лемма-вывеска удалена; сплошной прогон Print Assumptions после правок 2026-11-12: от ToS_Axioms.L4_witness зависят объявления девяти файлов помимо ToS_Axioms.v — ProcessContinuumHypothesis.v, SchroederBernstein_ERR.v, analysis/BolzanoWeierstrass.v, process/ProcessBW.v, physics/SpectralDichotomy.v, physics/MeasurementProcess.v, physics/Entanglement.v, settheory/CardinalityWithoutChoice.v, zeta/ZeroStructure.v; напрямую аксиома применена в ProcessContinuumHypothesis.v:78 и в двух леммах ToS_Axioms.v, остальные наследуют [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
+  "note": "исправлено 12.11 (шаг 3, слово автора): было «локализован и появляется лишь в отдельных файлах (лемма l4_witness_localized)»; лемма-вывеска удалена; сплошной прогон Print Assumptions после правок 2026-11-12: от ToS_Axioms.L4_witness зависят объявления девяти файлов помимо ToS_Axioms.v — ProcessContinuumHypothesis.v, SchroederBernstein_ERR.v, analysis/BolzanoWeierstrass.v, process/ProcessBW.v, linalg/SpectralDichotomy.v, physics/MeasurementProcess.v, physics/Entanglement.v, settheory/CardinalityWithoutChoice.v, zeta/ZeroStructure.v; напрямую аксиома применена в ProcessContinuumHypothesis.v:78 и в двух леммах ToS_Axioms.v, остальные наследуют [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
  {
@@ -130684,7 +130684,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "после правок 2026-11-12 верно: сплошной прогон Print Assumptions после правок 2026-11-12 — functional_extensionality_dep: 0 (было 9 лемм в 5 файлах); модулей выбора (ClassicalChoice, Epsilon, IndefiniteDescription) и унивалентности в импортах нет",
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -130702,7 +130702,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 3, слово автора): было «опертое на Print Assumptions, а не машинная проверка всего репозитория одной командой»; статус назван честно — запись в комментарии файла, проверка — прогон (tools/tom-pa-all.cjs)",
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -130901,7 +130901,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 13, слово автора): пересказ приведён к шапке ProcessAxiomAudit.v — «Elements: DerivationStrength, axiom classifications; Roles: meta-level analysis, honest assessment; Rules: classify each result by derivation strength»; у ProcessDerivedVsConsistent.v шапка своя (IFStrength, DerivationRecord; Forced/Natural/Chosen)",
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -132015,7 +132015,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "файл на месте: src/process/ProcessAxiomAudit.v, 10 Qed (после шага 3), 0 Admitted, аксиом не объявляет; все объявления замкнуты",
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -143024,7 +143024,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "шапка ProcessAxiomAudit.v после шага 3: «Part II gathers the six key results into one proof object and runs Print Assumptions on it at every build; the statement about the whole formalization rests on a full Print Assumptions sweep (run separately)»",
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -143045,7 +143045,7 @@
   "lines": [
    351
   ],
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -143063,7 +143063,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 3, слово автора): сплошной прогон Print Assumptions после правок 2026-11-12 — functional_extensionality_dep: 0; не замкнутые теоремы стоят на Classical_Prop.classic (и трёх одноимённых объявлениях того же утверждения), ToS_Axioms.L4_witness, а в двух предметных местах — на модельных аксиомах Навье — Стокса (C_B_positive, B_coeff_bounded, параметры C_B, B_raw) и параметре eval_program; это не логические допущения; модулей выбора и унивалентности в импортах нет",
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -143099,7 +143099,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 3, слово автора): было «процессная часть действительно обходится одним L3, тогда как L4 … почти не востребован»; сплошной прогон Print Assumptions после правок 2026-11-12, src/process: 4376 из 4429 теорем и лемм без допущений (98,8 %), 48 на classic, 7 из них ещё и на L4_witness (ProcessBW.v)",
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -144699,7 +144699,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 3, слово автора): было 13; после удаления трёх лемм-вывесок в файле 10 Qed",
-  "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
+  "file_sha": "3b8dd03412c9e7cb1c6901c4273dfad8ee5c42b2"
  },
  {
   "batch": "audit-part-04",
@@ -217536,9 +217536,9 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 250,
-  "claim": "lue.v`, 30 `Qed`). И сам такой код имеет цену: вместе с принципом Маркова он даёт `WLPO` (`a_code_of_states_costs_WLPO` в `src/physics/DirectionsAtAnEigenvalue.v`, 30 `Qed`).",
+  "claim": "lue.v`, 30 `Qed`). И сам такой код имеет цену: вместе с принципом Маркова он даёт `WLPO` (`a_code_of_states_costs_WLPO` в `src/linalg/DirectionsAtAnEigenvalue.v`, 30 `Qed`).",
   "theorem": "a_code_of_states_costs_WLPO",
-  "file": "src/physics/DirectionsAtAnEigenvalue.v",
+  "file": "src/linalg/DirectionsAtAnEigenvalue.v",
   "file_line": 475,
   "file_num": 2244,
   "kind": "Theorem",
@@ -217551,7 +217551,7 @@
   "lines": [
    250
   ],
-  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
+  "file_sha": "6b37a7a76dc1ca4406e3b112131cd4eb34851d32"
  },
  {
   "batch": "audit-part-20",
@@ -217579,7 +217579,7 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 250,
-  "claim": "[^6]: `spectral_dichotomy` (в `src/physics/SpectralDichotomy.v`, 30 `Qed`): при данном коде состояний процессами из нулей и единиц совокупно",
+  "claim": "[^6]: `spectral_dichotomy` (в `src/linalg/SpectralDichotomy.v`, 30 `Qed`): при данном коде состояний процессами из нулей и единиц совокупно",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -217596,9 +217596,9 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 250,
-  "claim": "[^6]: `spectral_dichotomy` (в `src/physics/SpectralDichotomy.v`, 30 `Qed`): при данном коде состояний процессами из нулей и единиц совокупность состояний при $\\lambda$, если она замкнута, перечислима или содержит совершенную часть; стоит на $L3$ (`classic`) и ",
+  "claim": "[^6]: `spectral_dichotomy` (в `src/linalg/SpectralDichotomy.v`, 30 `Qed`): при данном коде состояний процессами из нулей и единиц совокупность состояний при $\\lambda$, если она замкнута, перечислима или содержит совершенную часть; стоит на $L3$ (`classic`) и ",
   "theorem": null,
-  "file": "src/physics/SpectralDichotomy.v",
+  "file": "src/linalg/SpectralDichotomy.v",
   "file_line": null,
   "file_num": 681,
   "kind": "файл",
@@ -217613,15 +217613,15 @@
    254
   ],
   "auto": true,
-  "file_sha": "1d622072ce39deceda868d9fdde48864836e648e"
+  "file_sha": "14d60755221284beda4b24c9beca4160ca9ceada"
  },
  {
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 250,
-  "claim": "[^6]: `spectral_dichotomy` (в `src/physics/SpectralDichotomy.v`, 30 `Qed`): при данном коде состояний процессами из нулей и единиц совокупность состояний при $\\lambda$, если она замкнута, перечислима или содержит совершенную часть; стоит на $L3$ (`classic`) и ",
+  "claim": "[^6]: `spectral_dichotomy` (в `src/linalg/SpectralDichotomy.v`, 30 `Qed`): при данном коде состояний процессами из нулей и единиц совокупность состояний при $\\lambda$, если она замкнута, перечислима или содержит совершенную часть; стоит на $L3$ (`classic`) и ",
   "theorem": null,
-  "file": "src/physics/DirectionsAtAnEigenvalue.v",
+  "file": "src/linalg/DirectionsAtAnEigenvalue.v",
   "file_line": null,
   "file_num": 2244,
   "kind": "файл",
@@ -217639,15 +217639,15 @@
    262
   ],
   "auto": true,
-  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
+  "file_sha": "6b37a7a76dc1ca4406e3b112131cd4eb34851d32"
  },
  {
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 250,
-  "claim": "[^6]: `spectral_dichotomy` (в `src/physics/SpectralDichotomy.v`, 30 `Qed`): при данном коде состояний процессами из нулей и единиц совок",
+  "claim": "[^6]: `spectral_dichotomy` (в `src/linalg/SpectralDichotomy.v`, 30 `Qed`): при данном коде состояний процессами из нулей и единиц совок",
   "theorem": "spectral_dichotomy",
-  "file": "src/physics/SpectralDichotomy.v",
+  "file": "src/linalg/SpectralDichotomy.v",
   "file_line": 115,
   "file_num": 681,
   "kind": "Theorem",
@@ -217662,15 +217662,15 @@
    250,
    254
   ],
-  "file_sha": "1d622072ce39deceda868d9fdde48864836e648e"
+  "file_sha": "14d60755221284beda4b24c9beca4160ca9ceada"
  },
  {
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 250,
-  "claim": "и код различает состояния и среди них есть ненулевое рациональное, первая сторона пуста — `the_enumerable_side_is_empty` (в `src/physics/DirectionsAtAnEigenvalue.v`, 30 `Qed`). И сам такой код имеет цену: вместе с принципом Марков",
+  "claim": "и код различает состояния и среди них есть ненулевое рациональное, первая сторона пуста — `the_enumerable_side_is_empty` (в `src/linalg/DirectionsAtAnEigenvalue.v`, 30 `Qed`). И сам такой код имеет цену: вместе с принципом Марков",
   "theorem": "the_enumerable_side_is_empty",
-  "file": "src/physics/DirectionsAtAnEigenvalue.v",
+  "file": "src/linalg/DirectionsAtAnEigenvalue.v",
   "file_line": 289,
   "file_num": 2244,
   "kind": "Theorem",
@@ -217683,13 +217683,13 @@
   "lines": [
    250
   ],
-  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
+  "file_sha": "6b37a7a76dc1ca4406e3b112131cd4eb34851d32"
  },
  {
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 250,
-  "claim": "nEigenvalue.v`, 30 `Qed`). И сам такой код имеет цену: вместе с принципом Маркова он даёт `WLPO` (`a_code_of_states_costs_WLPO` в `src/physics/DirectionsAtAnEigenvalue.v`, 30 `Qed`).",
+  "claim": "nEigenvalue.v`, 30 `Qed`). И сам такой код имеет цену: вместе с принципом Маркова он даёт `WLPO` (`a_code_of_states_costs_WLPO` в `src/linalg/DirectionsAtAnEigenvalue.v`, 30 `Qed`).",
   "theorem": "WLPO",
   "file": "src/foundation/RoleLimitLadder.v",
   "file_line": 87,
@@ -218101,7 +218101,7 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 254,
-  "claim": "hotomy` (в `src/physics/SpectralDichotomy.v`, 30 `Qed`) стоят, по `Print Assumptions`, на `classic` ($L3$) и на `L4_witness` — объявлении, связанном с Законом Достаточного Основания ($L4$), но не равном самому",
+  "claim": "hotomy` (в `src/linalg/SpectralDichotomy.v`, 30 `Qed`) стоят, по `Print Assumptions`, на `classic` ($L3$) и на `L4_witness` — объявлении, связанном с Законом Достаточного Основания ($L4$), но не равном самому",
   "theorem": "classic",
   "file": "src/ToS_Axioms.v",
   "file_line": null,
@@ -218214,7 +218214,7 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 254,
-  "claim": "[^10]: `process_continuum_hypothesis` (в `src/ProcessContinuumHypothesis.v`, 41 `Qed`) и `spectral_dichotomy` (в `src/physics/SpectralDichotomy.v`, 30 `Qed`) стоят, по `Print Assumptions`, на `classic` ($L3$) и на `L4_witness` — объявлении, связанном с Законом",
+  "claim": "[^10]: `process_continuum_hypothesis` (в `src/ProcessContinuumHypothesis.v`, 41 `Qed`) и `spectral_dichotomy` (в `src/linalg/SpectralDichotomy.v`, 30 `Qed`) стоят, по `Print Assumptions`, на `classic` ($L3$) и на `L4_witness` — объявлении, связанном с Законом",
   "theorem": null,
   "file": "src/ProcessContinuumHypothesis.v",
   "file_line": null,
@@ -218236,7 +218236,7 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 254,
-  "claim": "[^10]: `process_continuum_hypothesis` (в `src/ProcessContinuumHypothesis.v`, 41 `Qed`) и `spectral_dichotomy` (в `src/physics/SpectralDichotomy.v`, 30 `Qed`) стоят, по `Print Assumptions`, на `classic` ($L3$) и на `L4_witness` — объявлении, связанном с Законом",
+  "claim": "[^10]: `process_continuum_hypothesis` (в `src/ProcessContinuumHypothesis.v`, 41 `Qed`) и `spectral_dichotomy` (в `src/linalg/SpectralDichotomy.v`, 30 `Qed`) стоят, по `Print Assumptions`, на `classic` ($L3$) и на `L4_witness` — объявлении, связанном с Законом",
   "theorem": null,
   "file": "src/foundation/DichotomyOfCollections.v",
   "file_line": null,
@@ -218258,7 +218258,7 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 254,
-  "claim": "[^10]: `process_continuum_hypothesis` (в `src/ProcessContinuumHypothesis.v`, 41 `Qed`) и `spectral_dichotomy` (в `src/physics/SpectralDichotomy.v`, 30 `Qed`) стоят, по `Print Assumptions`, на `classic` ($L3$) и на `L4_witness` — объявлении, связанном с Законом",
+  "claim": "[^10]: `process_continuum_hypothesis` (в `src/ProcessContinuumHypothesis.v`, 41 `Qed`) и `spectral_dichotomy` (в `src/linalg/SpectralDichotomy.v`, 30 `Qed`) стоят, по `Print Assumptions`, на `classic` ($L3$) и на `L4_witness` — объявлении, связанном с Законом",
   "theorem": null,
   "file": "src/foundation/QuestionPriceHierarchyAndCantorBendixson.v",
   "file_line": null,
@@ -218283,7 +218283,7 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 254,
-  "claim": "[^10]: `process_continuum_hypothesis` (в `src/ProcessContinuumHypothesis.v`, 41 `Qed`) и `spectral_dichotomy` (в `src/physics/SpectralDichotomy.v`, 30 `Qed`) стоят, по `Print Assumptions`, на `classic` ($L3$) и на `L4_witness` — объявлении, связанном с Законом",
+  "claim": "[^10]: `process_continuum_hypothesis` (в `src/ProcessContinuumHypothesis.v`, 41 `Qed`) и `spectral_dichotomy` (в `src/linalg/SpectralDichotomy.v`, 30 `Qed`) стоят, по `Print Assumptions`, на `classic` ($L3$) и на `L4_witness` — объявлении, связанном с Законом",
   "theorem": null,
   "file": "src/settheory/CantorBendixsonFull.v",
   "file_line": null,
@@ -218326,7 +218326,7 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 254,
-  "claim": "[^10]: `process_continuum_hypothesis` (в `src/ProcessContinuumHypothesis.v`, 41 `Qed`) и `spectral_dichotomy` (в `src/physics/SpectralDichotomy.v`,",
+  "claim": "[^10]: `process_continuum_hypothesis` (в `src/ProcessContinuumHypothesis.v`, 41 `Qed`) и `spectral_dichotomy` (в `src/linalg/SpectralDichotomy.v`,",
   "theorem": "process_continuum_hypothesis",
   "file": "src/ProcessContinuumHypothesis.v",
   "file_line": 624,
@@ -218425,7 +218425,7 @@
   "lines": [
    255
   ],
-  "file_sha": "077b8c4325e1e423eb18fd2ec552d43ed727add5"
+  "file_sha": "608b2b1769b067b0435e590c919051a72784273c"
  },
  {
   "batch": "audit-part-20",
@@ -218464,7 +218464,7 @@
    255
   ],
   "auto": true,
-  "file_sha": "077b8c4325e1e423eb18fd2ec552d43ed727add5"
+  "file_sha": "608b2b1769b067b0435e590c919051a72784273c"
  },
  {
   "batch": "audit-part-20",
@@ -219215,9 +219215,9 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 260,
-  "claim": "[^16]: `the_eigenvalues_are_the_list` (в `src/physics/DirectionsAtAnEigenvalue.v`, 30 `Qed`). Машинно проверено, 0 аксиом.",
+  "claim": "[^16]: `the_eigenvalues_are_the_list` (в `src/linalg/DirectionsAtAnEigenvalue.v`, 30 `Qed`). Машинно проверено, 0 аксиом.",
   "theorem": "the_eigenvalues_are_the_list",
-  "file": "src/physics/DirectionsAtAnEigenvalue.v",
+  "file": "src/linalg/DirectionsAtAnEigenvalue.v",
   "file_line": 371,
   "file_num": 2244,
   "kind": "Theorem",
@@ -219230,15 +219230,15 @@
   "lines": [
    260
   ],
-  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
+  "file_sha": "6b37a7a76dc1ca4406e3b112131cd4eb34851d32"
  },
  {
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 261,
-  "claim": "— для списков процессов с известной скоростью сближения, без аксиом; для всякого списка — `every_list_misses_the_line` (обе в `src/physics/DirectionsAtAnEigenvalue.v`, 30 `Qed`), где Закон Исключённого Третьего и извлечение свид",
+  "claim": "— для списков процессов с известной скоростью сближения, без аксиом; для всякого списка — `every_list_misses_the_line` (обе в `src/linalg/DirectionsAtAnEigenvalue.v`, 30 `Qed`), где Закон Исключённого Третьего и извлечение свид",
   "theorem": "every_list_misses_the_line",
-  "file": "src/physics/DirectionsAtAnEigenvalue.v",
+  "file": "src/linalg/DirectionsAtAnEigenvalue.v",
   "file_line": 228,
   "file_num": 2244,
   "kind": "Theorem",
@@ -219251,7 +219251,112 @@
   "lines": [
    261
   ],
-  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
+  "file_sha": "6b37a7a76dc1ca4406e3b112131cd4eb34851d32"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
+  "line": 261,
+  "claim": "[^17]: `the_states_at_an_eigenvalue_are_not_a_list` — для списков процессов с известной скоростью сближения, без аксио",
+  "theorem": "the_states_at_an_eigenvalue_are_not_a_list",
+  "file": "src/linalg/DirectionsAtAnEigenvalue.v",
+  "file_line": 273,
+  "file_num": 2244,
+  "kind": "Theorem",
+  "statement": "Theorem the_states_at_an_eigenvalue_are_not_a_list : forall dim (A : QObservable dim) (lambda : Q) (v : QVec dim) (i : nat), (i < dim)%nat -> ~ qv_nth v i == 0 -> is_eigenstate A (const_state v) lambda -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigenstate A s lambda /\\ forall n, ~ state_equiv s (f n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:273): Theorem the_states_at_an_eigenvalue_are_not_a_list : forall dim (A : QObservable dim) (lambda : Q) (v : QVec dim) (i : nat), (i < dim)%nat -> ~ qv_nth v i == 0 -> is_eigenstate A (const_state v) lambda -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nt По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   261
+  ],
+  "file_sha": "6b37a7a76dc1ca4406e3b112131cd4eb34851d32"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
+  "line": 262,
+  "claim": "[^18]: `the_dichotomy_of_directions`, `one_direction`, `more_directions_than_a_list` (для списков процессов с известной скоростью сближения); повторено ли значение в",
+  "theorem": "more_directions_than_a_list",
+  "file": "src/linalg/DirectionsAtAnEigenvalue.v",
+  "file_line": 435,
+  "file_num": 2244,
+  "kind": "Theorem",
+  "statement": "Theorem more_directions_than_a_list : forall {dim} (e : QVec dim) (i j : nat), (i < dim)%nat -> (j < dim)%nat -> i <> j -> qv_nth e i == qv_nth e j -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigenstate (diag_observable e) s (qv_nth e j) /\\ normed_at s j /\\ forall n, ~ state_equiv s (f n).",
+  "assumptions": "Closed under the global context",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:435): Theorem more_directions_than_a_list : forall {dim} (e : QVec dim) (i j : nat), (i < dim)%nat -> (j < dim)%nat -> i <> j -> qv_nth e i == qv_nth e j -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigens По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   262
+  ],
+  "file_sha": "6b37a7a76dc1ca4406e3b112131cd4eb34851d32"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
+  "line": 262,
+  "claim": "писков процессов с известной скоростью сближения); повторено ли значение в списке, решает `once_or_again` (все в `src/linalg/DirectionsAtAnEigenvalue.v`, 30 `Qed`). Машинно проверено, 0 аксиом.",
+  "theorem": "once_or_again",
+  "file": "src/linalg/DirectionsAtAnEigenvalue.v",
+  "file_line": 390,
+  "file_num": 2244,
+  "kind": "Theorem",
+  "statement": "Theorem once_or_again : forall {dim} (e : QVec dim) (j : nat), {i : nat | (i < dim)%nat /\\ i <> j /\\ qv_nth e i == qv_nth e j} + {forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j}.",
+  "assumptions": "Closed under the global context",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:390): Theorem once_or_again : forall {dim} (e : QVec dim) (j : nat), {i : nat | (i < dim)%nat /\\ i <> j /\\ qv_nth e i == qv_nth e j} + {forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j}. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом.",
+  "lines": [
+   262
+  ],
+  "file_sha": "6b37a7a76dc1ca4406e3b112131cd4eb34851d32"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
+  "line": 262,
+  "claim": "[^18]: `the_dichotomy_of_directions`, `one_direction`, `more_directions_than_a_list` (для списков процессов с известной скоростью сближения); повторе",
+  "theorem": "one_direction",
+  "file": "src/linalg/DirectionsAtAnEigenvalue.v",
+  "file_line": 411,
+  "file_num": 2244,
+  "kind": "Theorem",
+  "statement": "Theorem one_direction : forall {dim} (e : QVec dim) (j : nat), (forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j) -> forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i.",
+  "assumptions": "Closed under the global context",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:411): Theorem one_direction : forall {dim} (e : QVec dim) (j : nat), (forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j) -> forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i. По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   262
+  ],
+  "file_sha": "6b37a7a76dc1ca4406e3b112131cd4eb34851d32"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
+  "line": 262,
+  "claim": "[^18]: `the_dichotomy_of_directions`, `one_direction`, `more_directions_than_a_list` (для списков процессов с известно",
+  "theorem": "the_dichotomy_of_directions",
+  "file": "src/linalg/DirectionsAtAnEigenvalue.v",
+  "file_line": 454,
+  "file_num": 2244,
+  "kind": "Theorem",
+  "statement": "Theorem the_dichotomy_of_directions : forall {dim} (e : QVec dim) (j : nat), (j < dim)%nat -> (forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i) \\/ (exists i, (i < dim)%nat /\\ i <> j /\\ forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigenstate (diag_observable e) s (qv_nth e j) /\\ normed_at s j /\\ forall n, ~ state_equiv s (f n)).",
+  "assumptions": "Closed under the global context",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:454): Theorem the_dichotomy_of_directions : forall {dim} (e : QVec dim) (j : nat), (j < dim)%nat -> (forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i) \\/ (exists i, (i < dim)%nat /\\ i <> j /\\ forall (f : nat -> QState dim) (mu : nat -> nat ->  По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   262
+  ],
+  "file_sha": "6b37a7a76dc1ca4406e3b112131cd4eb34851d32"
  },
  {
   "batch": "audit-part-20",
@@ -222108,111 +222213,6 @@
  {
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
-  "line": 261,
-  "claim": "[^17]: `the_states_at_an_eigenvalue_are_not_a_list` — для списков процессов с известной скоростью сближения, без аксио",
-  "theorem": "the_states_at_an_eigenvalue_are_not_a_list",
-  "file": "src/physics/DirectionsAtAnEigenvalue.v",
-  "file_line": 273,
-  "file_num": 2244,
-  "kind": "Theorem",
-  "statement": "Theorem the_states_at_an_eigenvalue_are_not_a_list : forall dim (A : QObservable dim) (lambda : Q) (v : QVec dim) (i : nat), (i < dim)%nat -> ~ qv_nth v i == 0 -> is_eigenstate A (const_state v) lambda -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigenstate A s lambda /\\ forall n, ~ state_equiv s (f n).",
-  "assumptions": "Closed under the global context",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:273): Theorem the_states_at_an_eigenvalue_are_not_a_list : forall dim (A : QObservable dim) (lambda : Q) (v : QVec dim) (i : nat), (i < dim)%nat -> ~ qv_nth v i == 0 -> is_eigenstate A (const_state v) lambda -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nt По компилятору: замкнуто (Closed under the global context).",
-  "lines": [
-   261
-  ],
-  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
- },
- {
-  "batch": "audit-part-20",
-  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
-  "line": 262,
-  "claim": "[^18]: `the_dichotomy_of_directions`, `one_direction`, `more_directions_than_a_list` (для списков процессов с известной скоростью сближения); повторено ли значение в",
-  "theorem": "more_directions_than_a_list",
-  "file": "src/physics/DirectionsAtAnEigenvalue.v",
-  "file_line": 435,
-  "file_num": 2244,
-  "kind": "Theorem",
-  "statement": "Theorem more_directions_than_a_list : forall {dim} (e : QVec dim) (i j : nat), (i < dim)%nat -> (j < dim)%nat -> i <> j -> qv_nth e i == qv_nth e j -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigenstate (diag_observable e) s (qv_nth e j) /\\ normed_at s j /\\ forall n, ~ state_equiv s (f n).",
-  "assumptions": "Closed under the global context",
-  "page_price": "0 аксиом",
-  "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:435): Theorem more_directions_than_a_list : forall {dim} (e : QVec dim) (i j : nat), (i < dim)%nat -> (j < dim)%nat -> i <> j -> qv_nth e i == qv_nth e j -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigens По компилятору: замкнуто (Closed under the global context).",
-  "lines": [
-   262
-  ],
-  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
- },
- {
-  "batch": "audit-part-20",
-  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
-  "line": 262,
-  "claim": "писков процессов с известной скоростью сближения); повторено ли значение в списке, решает `once_or_again` (все в `src/physics/DirectionsAtAnEigenvalue.v`, 30 `Qed`). Машинно проверено, 0 аксиом.",
-  "theorem": "once_or_again",
-  "file": "src/physics/DirectionsAtAnEigenvalue.v",
-  "file_line": 390,
-  "file_num": 2244,
-  "kind": "Theorem",
-  "statement": "Theorem once_or_again : forall {dim} (e : QVec dim) (j : nat), {i : nat | (i < dim)%nat /\\ i <> j /\\ qv_nth e i == qv_nth e j} + {forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j}.",
-  "assumptions": "Closed under the global context",
-  "page_price": "0 аксиом",
-  "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:390): Theorem once_or_again : forall {dim} (e : QVec dim) (j : nat), {i : nat | (i < dim)%nat /\\ i <> j /\\ qv_nth e i == qv_nth e j} + {forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j}. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом.",
-  "lines": [
-   262
-  ],
-  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
- },
- {
-  "batch": "audit-part-20",
-  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
-  "line": 262,
-  "claim": "[^18]: `the_dichotomy_of_directions`, `one_direction`, `more_directions_than_a_list` (для списков процессов с известной скоростью сближения); повторе",
-  "theorem": "one_direction",
-  "file": "src/physics/DirectionsAtAnEigenvalue.v",
-  "file_line": 411,
-  "file_num": 2244,
-  "kind": "Theorem",
-  "statement": "Theorem one_direction : forall {dim} (e : QVec dim) (j : nat), (forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j) -> forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i.",
-  "assumptions": "Closed under the global context",
-  "page_price": "0 аксиом",
-  "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:411): Theorem one_direction : forall {dim} (e : QVec dim) (j : nat), (forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j) -> forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i. По компилятору: замкнуто (Closed under the global context).",
-  "lines": [
-   262
-  ],
-  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
- },
- {
-  "batch": "audit-part-20",
-  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
-  "line": 262,
-  "claim": "[^18]: `the_dichotomy_of_directions`, `one_direction`, `more_directions_than_a_list` (для списков процессов с известно",
-  "theorem": "the_dichotomy_of_directions",
-  "file": "src/physics/DirectionsAtAnEigenvalue.v",
-  "file_line": 454,
-  "file_num": 2244,
-  "kind": "Theorem",
-  "statement": "Theorem the_dichotomy_of_directions : forall {dim} (e : QVec dim) (j : nat), (j < dim)%nat -> (forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i) \\/ (exists i, (i < dim)%nat /\\ i <> j /\\ forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigenstate (diag_observable e) s (qv_nth e j) /\\ normed_at s j /\\ forall n, ~ state_equiv s (f n)).",
-  "assumptions": "Closed under the global context",
-  "page_price": "0 аксиом",
-  "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:454): Theorem the_dichotomy_of_directions : forall {dim} (e : QVec dim) (j : nat), (j < dim)%nat -> (forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i) \\/ (exists i, (i < dim)%nat /\\ i <> j /\\ forall (f : nat -> QState dim) (mu : nat -> nat ->  По компилятору: замкнуто (Closed under the global context).",
-  "lines": [
-   262
-  ],
-  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
- },
- {
-  "batch": "audit-part-20",
-  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 263,
   "claim": "countableGeneral.v`, 12 `Qed`; второй вывод, через теорему Бэра на отрезке $[a_0,b_0]$, — `baire_reals_not_countable_singletons_0ax` в `src/analysis/ConstructiveBaireHahnBanachAndTychonoff.v`, 66 `Qed`): ни одно перечисление процессов, у кото",
   "theorem": "baire_reals_not_countable_singletons_0ax",
@@ -223195,7 +223195,7 @@
   "lines": [
    122
   ],
-  "file_sha": "077b8c4325e1e423eb18fd2ec552d43ed727add5"
+  "file_sha": "608b2b1769b067b0435e590c919051a72784273c"
  },
  {
   "batch": "audit-part-20",
@@ -223217,7 +223217,7 @@
    122
   ],
   "auto": true,
-  "file_sha": "077b8c4325e1e423eb18fd2ec552d43ed727add5"
+  "file_sha": "608b2b1769b067b0435e590c919051a72784273c"
  },
  {
   "batch": "audit-part-20",

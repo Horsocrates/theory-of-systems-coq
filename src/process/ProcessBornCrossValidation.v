@@ -3,7 +3,7 @@ From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
 From ToS Require Import physics.BornRule.
-From ToS Require Import physics.QState.
+From ToS Require Import linalg.QState.
 Open Scope Q_scope.
 
 (** Construction 1 (process/ProcessBornRule) is not imported here *)

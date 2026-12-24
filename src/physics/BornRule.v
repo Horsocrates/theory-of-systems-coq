@@ -27,8 +27,8 @@ From ToS Require Import CauchyReal.
 From ToS Require Import linalg.InnerProductSpace.
 From ToS Require Import linalg.Orthogonality.
 From ToS Require Export linalg.BasisAndMatrices.
-From ToS Require Import physics.QState.
-From ToS Require Import physics.QObservable.
+From ToS Require Import linalg.QState.
+From ToS Require Import linalg.QObservable.
 
 (* ========================================================================= *)
 (*  SECTION 1: Born Probability                                             *)

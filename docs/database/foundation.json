@@ -8153,7 +8153,7 @@
     "topic": "End-to-end consistency between SHOThreeFormulas/QubitThreeFormulas/NumericalPredictions and the pre-existing library: ho_energy = sho_level at omega=1, sin2_weinberg = weinberg_prediction = 3/13, qubit components, RG chain 3/8 > 12/37 > 3/13, acoustic modes as SHOs, photon = edge field at c^2=1.",
     "role": "Glue/consistency layer. Imports many ToS physics + foundation modules. Reused as the 'pull up / push down' traceability spine between pure-Q and QVec forms.",
     "qed": 33, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa", "ToS: foundation.SHOThreeFormulas", "ToS: foundation.QubitThreeFormulas", "ToS: foundation.NumericalPredictions", "ToS: foundation.WeinbergAngleDerivation", "ToS: physics.HarmonicOscillator", "ToS: LinearAlgebra", "ToS: physics.QState", "ToS: physics.Qubit", "ToS: process.ProcessRGWeinberg", "ToS: foundation.AcousticChainThreeFormulas", "ToS: foundation.PhotonThreeFormulas", "ToS: light.EdgeField"],
+    "imports": ["Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa", "ToS: foundation.SHOThreeFormulas", "ToS: foundation.QubitThreeFormulas", "ToS: foundation.NumericalPredictions", "ToS: foundation.WeinbergAngleDerivation", "ToS: physics.HarmonicOscillator", "ToS: LinearAlgebra", "ToS: linalg.QState", "ToS: physics.Qubit", "ToS: process.ProcessRGWeinberg", "ToS: foundation.AcousticChainThreeFormulas", "ToS: foundation.PhotonThreeFormulas", "ToS: light.EdgeField"],
     "err": {
       "elements": "пары значений из двух представлений (ho_energy/sho_level, qubit-компоненты, sin2).",
       "roles": "мост = роль согласования; каждое представление = роль одной системы.",

@@ -114,7 +114,7 @@ Proof. reflexivity. Qed.
       ProcessContinuumHypothesis.v, SchroederBernstein_ERR.v,
       RealPointComplete.v, UnitIntervalUncountableGeneral.v,
       analysis/BolzanoWeierstrass.v, process/ProcessBW.v,
-      physics/SpectralDichotomy.v, physics/MeasurementProcess.v,
+      linalg/SpectralDichotomy.v, physics/MeasurementProcess.v,
       physics/Entanglement.v, settheory/CardinalityWithoutChoice.v,
       settheory/ZermeloDeterminacy.v, zeta/ZeroStructure.v.
     It is applied directly in ProcessContinuumHypothesis.v, RealPointComplete.v,

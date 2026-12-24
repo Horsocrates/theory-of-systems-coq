@@ -11,7 +11,7 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 **Hilbert space as a process over Q: finite states, growing spectrum**
 
 - **Topic.** A state with N components is finite, inner-product commutativity and Pythagoras, non-negative self inner product, an eigenvalue count, trace = eigensum, the N=2/N=4 spectrum and that the spectrum grows.
-- **Role.** Leaf of the process-QM branch (parallels projective/QuantumTower, physics/QState). Self-contained (QArith).
+- **Role.** Leaf of the process-QM branch (parallels projective/QuantumTower, linalg/QState). Self-contained (QArith).
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, List, PeanoNat, Lqa; ToS: process_qm.QuantumFromVibration; ToS: process_qm.MeasurementProcess
 - **E/R/R.** _Elements:_ состояния с N компонентами (конечны); спектр. _Roles:_ гильбертово пространство = роль-процесс; спектр растёт со стадией. _Rules:_ state_is_finite; zero_two_four_two_sum_8; list_length_2_lt_4. _P4:_ состояние конечно на каждой стадии (Element); гильбертово пространство — процесс (role-limit).

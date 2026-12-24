@@ -65,7 +65,7 @@ From ToS Require Import foundation.NumericalPredictions.
 From ToS Require Import foundation.WeinbergAngleDerivation.
 From ToS Require Import physics.HarmonicOscillator.
 From ToS Require Import LinearAlgebra.
-From ToS Require Import physics.QState.
+From ToS Require Import linalg.QState.
 From ToS Require Import physics.Qubit.
 From ToS Require Import process.ProcessRGWeinberg.
 From ToS Require Import foundation.AcousticChainThreeFormulas.
