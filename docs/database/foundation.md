@@ -6885,7 +6885,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Builds a 2-vertex/1-edge cellular sheaf over Q: coboundary delta, global sections ker delta, Laplacian [[a^2,-ab],[-ab,b^2]], Hodge, and disc(L)=(a^2+b^2)^2 (perfect square => Element spectrum); a role-limit foil [[1,1],[1,2]] disc 5.
 - **Role.** Imports foundation.RealCouplingSpectrum (disc-criterion, is_square_Q, is_eigenvalue). A bridge file connecting ToS to the live field of network sheaves; reuses ScaleHierarchyTransfer's conservation idea conceptually.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lia, Lqa; ToS: foundation.RealCouplingSpectrum
+- **Imports.** Stdlib: QArith, Lia, Lqa; ToS: foundation.HierarchyLaplacian
 - **E/R/R.** _Elements:_ stalks Q в u,v,e; restriction maps a,b in Q; 2x2 пучок-лапласиан; спектр {0, a^2+b^2}. _Roles:_ вершины/ребро = ячейки; restriction maps = межклеточные отображения; глоб. сечение = согласованное (flux-free) назначение; собств. значения = моды. _Rules:_ delta(xu,xv)=b*xv-a*xu; H^0=ker delta; L=delta*delta; ker L >= H^0 (Ходж); disc(L)=(a^2+b^2)^2 квадрат => Element спектр. _P4:_ пучок-когомология над Q; глоб. сечения = каскад-сохранение (flux-free); спектр на границе Element (disc квадрат); role-limit foil [[1,1],[1,2]] disc 5 (golden). Малый пучок: Element genuine, role-limit foil.
 - **Classical counterpart.** Cellular/network sheaf cohomology of Hansen-Ghrist (coboundary, H^0 global sections, sheaf Laplacian L=delta*delta, Hodge ker L >= H^0). Standard over R; NEW only as an over-Q minimal instance with the spectrum classified by the Element/role-limit (square-discriminant) boundary.
 - **Tags.** foundation, sheaf, hodge, laplacian, over-Q, bridge, new-framing
