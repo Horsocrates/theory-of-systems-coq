@@ -48,7 +48,7 @@
     ковариантность.  ЧЕСТНО: 1D-иллюстрация слогана; конформное восстановление = теорема Маламента (цитата);
     НЕ динамика causal-set, НЕ доказательство, что природа есть causal set.
 
-    STATUS: 10 Qed, 0 Admitted, 0 axioms
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -143,4 +143,22 @@ Proof.
   split; [ exact relabel_preserves_order | ].
   split; [ exact order_says_connected | ].
   split; [ exact number_adds_scale | exact translate_preserves_count ].
+Qed.
+
+(* ===================================================================== *)
+(*  The tie to the count of BackgroundIndependence.v                       *)
+(* ===================================================================== *)
+
+From ToS Require foundation.BackgroundIndependence.
+
+(** (24.12.2026.)  The count of BackgroundIndependence.v under the same name is a subtraction,
+    hi - lo - 1; it is the same number as the interval cardinality of this file.  The statement
+    stood in BackgroundIndependence.v until 24.12.2026 and is unchanged: the tie between the two
+    files is stated on this side, and BackgroundIndependence.v imports Stdlib only. *)
+Theorem the_two_interval_cards_coincide : forall lo hi : nat,
+  interval_card lo hi = BackgroundIndependence.interval_card lo hi.
+Proof.
+  intros lo hi.
+  rewrite BackgroundIndependence.interval_card_is_the_count_of_points_strictly_between.
+  reflexivity.
 Qed.

@@ -19,7 +19,7 @@
       нет); геометрия считывается с порядка+числа (Sorkin/Маламент). Дно: Правила из Ролей (L5) + нет
       завершённой априорной арены (P4). Уровень: `новое обрамление известного`.
 
-    STATUS: 10 Qed, 0 Admitted, 0 axioms  (Stdlib; the last section names CausalOrderGeometry.v)
+    STATUS: 9 Qed, 0 Admitted, 0 axioms  (Stdlib only; the tie to the count of CausalOrderGeometry.v is stated in that file)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
@@ -32,7 +32,7 @@ From Stdlib Require Import QArith Lqa Arith Lia.
 Local Open Scope nat_scope.
 
 (** The geometric interval = the NUMBER of points the causal order puts strictly between two events
-    = proper time (the count of CausalOrderGeometry.v: the last section).  Here: a subtraction. *)
+    = proper time (the count of CausalOrderGeometry.v: the tie is stated there).  Here: a subtraction. *)
 Definition interval_card (lo hi : nat) : nat := hi - lo - 1.
 
 (** ★ One value of the subtraction: 4 - 0 - 1 = 3. *)
@@ -106,7 +106,7 @@ Qed.
 (* ===================================================================== *)
 
 From Stdlib Require Import List.
-From ToS Require foundation.CausalOrderGeometry.
+(* 24.12.2026: this file imports Stdlib only; the tie to CausalOrderGeometry.v is stated in that file. *)
 
 (** (December 2026.)  The subtraction is a count: interval_card lo hi is the number of positions
     strictly between lo and hi. *)
@@ -126,13 +126,13 @@ Proof.
   rewrite G. lia.
 Qed.
 
-(** The bridge: the count of CausalOrderGeometry.v under the same name is the same number. *)
-Theorem the_two_interval_cards_coincide : forall lo hi : nat,
-  CausalOrderGeometry.interval_card lo hi = interval_card lo hi.
-Proof.
-  intros lo hi. rewrite interval_card_is_the_count_of_points_strictly_between.
-  reflexivity.
-Qed.
+(** The bridge: the count of CausalOrderGeometry.v under the same name is the same number.
+    The statement the_two_interval_cards_coincide,
+      CausalOrderGeometry.interval_card lo hi = interval_card lo hi,
+    stands in foundation/CausalOrderGeometry.v since 24.12.2026, unchanged; it is proved there
+    from interval_card_is_the_count_of_points_strictly_between above.  The file of the causal
+    order states the tie to this file; this file imports Stdlib only.
+    (Seven lines stand here as before.) *)
 
 (** A shift of both positions leaves the count: it reads the difference of the positions. *)
 Theorem a_shift_of_both_positions_leaves_the_count : forall lo hi c : nat,
@@ -171,8 +171,8 @@ Qed.
        (3, and 3 <> 1).
     2. The subtraction is the count of the positions strictly between lo
        and hi (interval_card_is_the_count_of_points_strictly_between); it
-       is the count of CausalOrderGeometry.v
-       (the_two_interval_cards_coincide); a shift of both positions leaves
+       is the count of CausalOrderGeometry.v (the_two_interval_cards_coincide,
+       stated in that file); a shift of both positions leaves
        it (a_shift_of_both_positions_leaves_the_count).
     3. metric is the dot product on Q^3: it is symmetric, two of its values
        differ, it is not a constant function.  Its coefficients are fixed:
@@ -186,4 +186,4 @@ Qed.
     6. The reading: the metric (a Rule) is constituted from the Roles and is
        not posited prior to them (L5, P4).  Roles, Rules, L5 and P4 are in
        no formula of this file.
-    PRICE: all 10 statements are closed under the global context. *)
+    PRICE: all 9 statements are closed under the global context. *)

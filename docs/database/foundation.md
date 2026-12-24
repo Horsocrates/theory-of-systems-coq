@@ -366,21 +366,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Interval cardinality, geometry from order, geometry tracks order, a metric (symmetric, depending on roles), and relational not fixed-background.
 - **Role.** Foundational leaf (relational geometry, vein-C-flavoured). Self-contained.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lqa, Arith, Lia, List; ToS: foundation.CausalOrderGeometry
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lqa, Arith, Lia, List
 - **E/R/R.** _Elements:_ интервалы; порядок; метрика. _Roles:_ геометрия = роль из порядка/отношений, не из фиксированного фона. _Rules:_ geometry_from_order; metric_depends_on_roles; relational_not_fixed_background. _P4:_ конечные интервалы (Element); геометрия реляционна (из ролей), фон не постулируется.
 - **Classical counterpart.** Background independence (geometry from relations/order, not a fixed background) is a GR/quantum-gravity principle; NEW only as a small Q instance where the metric depends on roles and geometry tracks order.
 - **Tags.** foundation, background-independence, relational, new-framing
-- **Notes.** 09.12.2026 (аудит foundation, шаг 43, слово автора «Все А - делай»: 232-а): слова приведены к формулам на 23 строках. Что держат формулы: interval_card lo hi := hi - lo - 1 — вычитание двух чисел, geometry_from_order и geometry_tracks_order — два его значения (3, и 3 <> 1); metric — скалярное произведение на Q^3 с заданными коэффициентами 1, 1, 1: симметрично, два значения различны, не постоянная функция. Добавлено четыре утверждения: interval_card_is_the_count_of_points_strictly_between (вычитание равно числу положений строго между двумя данными), the_two_interval_cards_coincide (мост: это счёт файла CausalOrderGeometry.v; файл подключён без Import, только для этого утверждения), a_shift_of_both_positions_leaves_the_count (сдвиг обоих положений счёта не меняет), every_nonzero_fixed_form_is_not_a_constant (всякая форма с заданными заранее коэффициентами, не всеми нулевыми, тоже не постоянная функция: relational_not_fixed_background не отличает скалярное произведение от формы, заданной заранее). Счёт и скалярное произведение формулой не связаны: стоят рядом. Тезис «метрика (Правило) строится из Ролей и не задана до них (L5, P4)» назван чтением; Роли, Правила, L5 и P4 в формулы файла не входят. Файл над nat и Q; слов «геометрия из порядка» формулой держит только счёт между двумя положениями. Имена прежних утверждений не менялись.
+- **Notes.** 09.12.2026 (аудит foundation, шаг 43, слово автора «Все А - делай»: 232-а): слова приведены к формулам на 23 строках. Что держат формулы: interval_card lo hi := hi - lo - 1 — вычитание двух чисел, geometry_from_order и geometry_tracks_order — два его значения (3, и 3 <> 1); metric — скалярное произведение на Q^3 с заданными коэффициентами 1, 1, 1: симметрично, два значения различны, не постоянная функция. Добавлено четыре утверждения: interval_card_is_the_count_of_points_strictly_between (вычитание равно числу положений строго между двумя данными), the_two_interval_cards_coincide (мост: это счёт файла CausalOrderGeometry.v; файл подключён без Import, только для этого утверждения), a_shift_of_both_positions_leaves_the_count (сдвиг обоих положений счёта не меняет), every_nonzero_fixed_form_is_not_a_constant (всякая форма с заданными заранее коэффициентами, не всеми нулевыми, тоже не постоянная функция: relational_not_fixed_background не отличает скалярное произведение от формы, заданной заранее). Счёт и скалярное произведение формулой не связаны: стоят рядом. Тезис «метрика (Правило) строится из Ролей и не задана до них (L5, P4)» назван чтением; Роли, Правила, L5 и P4 в формулы файла не входят. Файл над nat и Q; слов «геометрия из порядка» формулой держит только счёт между двумя положениями. Имена прежних утверждений не менялись. 24.12.2026 (ответ автора на вопрос 597-А): связка `the_two_interval_cards_coincide` перенесена в `src/foundation/CausalOrderGeometry.v` без изменений; файл подключает только стандартную библиотеку; доказательств 9.
 
-**Lemmas (7):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
 | `interval_card/geometry_from_order/geometry_tracks_order` | Definition/Lemma | геометрия из порядка |
 | `metric/metric_symmetric/metric_depends_on_roles/relational_not_fixed_background/background_independence` | Definition/Lemma/Theorem | ★ метрика из ролей, фон-независимость |
 | `interval_card_is_the_count_of_points_strictly_between` | Theorem |  |
-| `the_two_interval_cards_coincide` | Theorem |  |
 | `a_shift_of_both_positions_leaves_the_count` | Theorem |  |
 | `fixed_form` | Definition |  |
 | `every_nonzero_fixed_form_is_not_a_constant` | Theorem |  |
@@ -861,18 +860,20 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A causal-before relation (irreflexive, transitive, antisymmetric), an interval with cardinality, order says connected, number adds scale, relabeling preserves order, translation preserves count, and order+number = frame-free geometry.
 - **Role.** Causal-structure leaf (causal-set geometry, vein-C-flavoured). Self-contained.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith, List, Lia
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, List, Lia; ToS: foundation.BackgroundIndependence
 - **E/R/R.** _Elements:_ причинный порядок; интервал; кардинальность. _Roles:_ геометрия = роль из порядка+числа; перемаркировка/трансляция как симметрии. _Rules:_ relabel_preserves_order; translate_preserves_count; order_plus_number_is_frame_free_geometry. _P4:_ конечные интервалы (Element); геометрия из порядка+счёта, без фоновых координат (вена-C-смежно).
 - **Classical counterpart.** Causal-set theory (geometry from a partial order + counting) and the slogan 'order + number = geometry' are known (Sorkin et al.); NEW only as a small Q instance where relabeling preserves order and translation preserves count (frame-free geometry).
 - **Tags.** foundation, causal-set, frame-free, vein-C, new-framing
+- **Notes.** 24.12.2026 (ответ автора на вопрос 597-А): связка `the_two_interval_cards_coincide` (счёт `BackgroundIndependence.v` — то же число) перенесена сюда из `src/foundation/BackgroundIndependence.v` без изменений; доказательств 11.
 
-**Lemmas (2):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
 | `cprec/causally_before/chain_irrefl/_trans/_antisym/interval/interval_card/_0_4/_0_2` | Definition/Lemma | причинный порядок, интервал |
 | `order_says_connected/number_adds_scale/relabel_preserves_order/translate_preserves_count/order_plus_number_is_frame_free_geometry` | Lemma/Theorem | ★ порядок+число = фон-свободная геометрия |
+| `the_two_interval_cards_coincide` | Theorem |  |
 
 **Key lemmas (deep):**
 
