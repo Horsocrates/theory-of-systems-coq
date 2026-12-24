@@ -124,4 +124,4 @@ Proof.
   split; [exact chi_top_at_1 | exact chi_top_positive].
 Qed.
 
-Definition theta_count := 20%nat.
+(* 24.12.2026: the counter theta_count := 20 was removed: it did not equal the number of statements proved in this file (21). *)

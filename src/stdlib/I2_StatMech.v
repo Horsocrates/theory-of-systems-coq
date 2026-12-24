@@ -133,4 +133,4 @@ Proof.
   unfold free_energy. rewrite ln_ratio_self; [ring | exact HZ].
 Qed.
 
-Definition stat_mech_count := 15%nat.
+(* 24.12.2026: the counter stat_mech_count := 15 was removed: it did not equal the number of statements proved in this file (10). *)

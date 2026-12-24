@@ -45,4 +45,4 @@ Proof.
   - exact deficit_flat.
 Qed.
 
-Definition regge_dict_count := 8%nat.
+(* 24.12.2026: the counter regge_dict_count := 8 was removed: it did not equal the number of statements proved in this file (7). *)

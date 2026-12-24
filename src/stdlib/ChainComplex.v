@@ -169,4 +169,4 @@ Proof.
   - exact icosahedron_euler.
 Qed.
 
-Definition chain_complex_count := 16%nat.
+(* 24.12.2026: the counter chain_complex_count := 16 was removed: it did not equal the number of statements proved in this file (14). *)

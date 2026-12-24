@@ -47,4 +47,4 @@ Proof.
   - exact schwarzschild_infinity.
 Qed.
 
-Definition r2_eq_count := 6%nat.
+(* 24.12.2026: the counter r2_eq_count := 6 was removed: it did not equal the number of statements proved in this file (5). *)

@@ -178,4 +178,4 @@ Proof.
   - exact alpha_grav_lt_em.
 Qed.
 
-Definition qg_complete_synthesis_count := 15%nat.
+(* 24.12.2026: the counter qg_complete_synthesis_count := 15 was removed: it did not equal the number of statements proved in this file (10). *)

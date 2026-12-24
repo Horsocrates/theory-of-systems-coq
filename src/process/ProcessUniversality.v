@@ -136,4 +136,4 @@ Proof.
   - exact sigma_sc_1.
 Qed.
 
-Definition universality_count := 18%nat.
+(* 24.12.2026: the counter universality_count := 18 was removed: it did not equal the number of statements proved in this file (13). *)

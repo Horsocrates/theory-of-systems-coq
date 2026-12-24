@@ -73,4 +73,4 @@ Proof.
   - exact pw_j0.
 Qed.
 
-Definition regge_count := 4%nat.
+(* 24.12.2026: the counter regge_count := 4 was removed: it did not equal the number of statements proved in this file (3). *)

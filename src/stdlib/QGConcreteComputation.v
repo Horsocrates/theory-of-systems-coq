@@ -196,4 +196,4 @@ Proof.
   - exact Z_grav_curved_positive.
 Qed.
 
-Definition qg_concrete_computation_count := 25%nat.
+(* 24.12.2026: the counter qg_concrete_computation_count := 25 was removed: it did not equal the number of statements proved in this file (18). *)

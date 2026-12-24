@@ -126,4 +126,4 @@ Proof.
   - exact (theta_zero_no_cp [1; 1]).
 Qed.
 
-Definition topological_charge_count := 15%nat.
+(* 24.12.2026: the counter topological_charge_count := 15 was removed: it did not equal the number of statements proved in this file (13). *)

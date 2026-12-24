@@ -17,9 +17,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ локальные/глобальные сечения (RealProcess = nat->Q); конкретные значения f K в точке K. _Roles:_ глобальное сечение = процесс; restrict = роль-усечение до [0..N]; const_section = постоянное сечение. _Rules:_ restrict f N K _ = f K; restrict сохраняет +/* (restrict_add/mul); согласование на пересечении = равенство значений. _P4:_ пучок над дискретным Spec ~ N: каждое локальное сечение УЖЕ происходит из конечно-наблюдаемого глобального процесса, поэтому склейка/локальность тривиальны — нет нетривиальной топологии или дескента; финитная актуальность = усечение до конечного K.
 - **Classical counterpart.** The structure sheaf O_X on Spec of a ring, its restriction maps and the sheaf gluing/locality axioms (Hartshorne, Algebraic Geometry II.2). Here the base space is the trivial discrete N = Spec(ProcessRing), a 'section' is just a RealProcess (nat->Q), 'restriction' is f \|-> f truncated to K<=N, and gluing/locality hold trivially because every local section already comes from a global process — there is no nontrivial topology, descent, or sheafification.
 - **Tags.** sheaf, algebraic-geometry, process, ProcessRing, P4, exposition
-- **Notes.** Header says 10 Qed, actual 8 (the trailing 'process_sheaf_count := 10' is a self-reported tally, not a proof). 0 own axioms/parameters.
+- **Notes.** Header says 10 Qed, actual 8 (the trailing 'process_sheaf_count := 10' is a self-reported tally, not a proof). 0 own axioms/parameters. 24.12.2026 (вопрос 587): определение-счётчик `process_sheaf_count := 10` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий.
 
-**Lemmas (14):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
@@ -36,7 +36,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `const_section` | Definition | постоянное сечение := const_process q |
 | `restrict_const` | Lemma | усечение постоянного сечения == q |
 | `sheaf_ring_structure` | Lemma | глобальные сечения образуют кольцо: process_add f g K == f K + g K |
-| `process_sheaf_count` | Definition | самосчёт := 10 (НЕ Qed; фактических Qed = 8) |
 
 **Key lemmas (deep):**
 
@@ -59,9 +58,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ процессы f:nat->Q; конкретная характеристическая функция (0 в K1, 1 иначе) как свидетель различения точек. _Roles:_ eval_ideal K = точка Spec (роль: оракул обнуления в стадии K); is_proper_ideal = роль-классификатор собственного идеала; spec_point = реификация точки. _Rules:_ eval_ideal K f <-> f K == 0; собственность = {0 in I, +-замкнут, поглощает *, 1 not in I}; различимость точек через свидетеля. _P4:_ Spec процессного кольца = дискретный счётный набор стадий N (финитные точки наблюдения), а НЕ континуум: каждая точка = вычисление в конкретной стадии K (Element), инъективность K\|->ideal показывает, что наблюдательных точек ровно столько, сколько натуральных чисел.
 - **Classical counterpart.** Spec of a ring and the bijection between maximal ideals of C(X) (or k^X) and evaluation points x \|-> {f : f(x)=0} (Nullstellensatz / Gelfand-style point-evaluation). Here the ring is the process ring nat->Q, the points are the discrete stages K:nat, eval_ideal K = {f \| f K == 0}, and Spec ~ N is shown only as: distinct K give distinct proper ideals and the ideal-map is injective. 'Maximality' is a weak finite-witness surrogate, not the full quotient-is-a-field statement.
 - **Tags.** spec, algebraic-geometry, ideal, process, ProcessRing, P4, methods
-- **Notes.** Header says 15 Qed, actual 13 (the trailing 'spec_process_ring_count := 15' is a self-reported tally, not a proof). 0 own axioms/parameters. eval_multiplicative's stated body uses 'f K * g K' (correct); the source proof goes via process_mul/ring.
+- **Notes.** Header says 15 Qed, actual 13 (the trailing 'spec_process_ring_count := 15' is a self-reported tally, not a proof). 0 own axioms/parameters. eval_multiplicative's stated body uses 'f K * g K' (correct); the source proof goes via process_mul/ring. 24.12.2026 (вопрос 587): определение-счётчик `spec_process_ring_count := 15` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий.
 
-**Lemmas (17):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
@@ -81,7 +80,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `spec_point_is_proper` | Lemma | каждый K даёт собственный идеал (Spec >= N) |
 | `eval_additive` | Lemma | вычисление аддитивно: (f+g) K == f K + g K |
 | `eval_multiplicative` | Lemma | вычисление мультипликативно: (f*g) K == f K * f K... == f K * g K |
-| `spec_process_ring_count` | Definition | самосчёт := 15 (НЕ Qed; фактических Qed = 13) |
 
 **Key lemmas (deep):**
 
@@ -140,9 +138,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ целые магнитные заряды n; рациональный поток 2*(22/7)*n (22/7 = рациональный суррогат pi). _Roles:_ monopole_charge = тождественная роль-метка (Z->Z); magnetic_flux = роль-поток (Z->Q). _Rules:_ monopole_charge n = n; magnetic_flux n = 2*(22/7)*inject_Z n; проверки vm_compute/reflexivity. _P4:_ магнитный заряд — дискретный целочисленный инвариант (Element-сторона квантования Дирака), но 'квантование' тут постулировано тождеством, а сама pi заменена рациональным 22/7 — настоящее иррациональное pi (role-limit) НЕ присутствует.
 - **Classical counterpart.** Dirac magnetic monopole and Dirac charge quantization (eg = 2*pi*n, hbar=c=1), with magnetic flux quantized in units of 2*pi. Here monopole_charge := id on Z and magnetic_flux n := 2*(22/7)*n use 22/7 as a rational stand-in for pi; only flux(0)=0 and flux(1)=44/7 are checked. The quantization CONDITION itself is asserted as monopole_charge n = n (a tautology), not derived from any gauge bundle.
 - **Tags.** monopole, Dirac-quantization, flux, pi-surrogate, stub, exposition, over-branding
-- **Notes.** No STATUS header. Internal tally a2_mono_count := 5 disagrees with the actual 4 Qed (drift). 22/7 used as a rational stand-in for pi, so flux values are rational placeholders, not physical 2*pi multiples. 0 own axioms/parameters. Over-branding flag.
+- **Notes.** No STATUS header. Internal tally a2_mono_count := 5 disagrees with the actual 4 Qed (drift). 22/7 used as a rational stand-in for pi, so flux values are rational placeholders, not physical 2*pi multiples. 0 own axioms/parameters. Over-branding flag. 24.12.2026 (вопрос 587): определение-счётчик `a2_mono_count := 5` убрано — число не равнялось числу доказанных утверждений файла (4); на его месте комментарий.
 
-**Lemmas (7):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
@@ -152,7 +150,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `flux_unit` | Lemma | magnetic_flux 1 == 44/7 (vm_compute) |
 | `flux_zero` | Lemma | magnetic_flux 0 == 0 (vm_compute) |
 | `monopole_class` | Theorem | сводка: monopole_charge 1=1 /\ magnetic_flux 0==0 |
-| `a2_mono_count` | Definition | самосчёт := 5 (НЕ Qed; фактических Qed = 4) |
 
 **Key lemmas (deep):**
 
@@ -175,9 +172,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ ранги свободных модулей (nat); формальные разности (plus,minus); конкретные классы k0_line/k0_R3/k0_virtual. _Roles:_ K0Class = виртуальный модуль (роль формальной разности [P]-[Q]); k0_rank = гомоморфизм-роль ранга K0->Z; stably_equiv = роль-эквивалентность стабильности. _Rules:_ k0_rank(plus,minus)=plus-minus в Z; k0_add складывает покомпонентно; k0_neg меняет местами; ранг аддитивен и обращается negацией. _P4:_ K0 здесь строится из конечно-порождённых (конечно-ранговых) модулей — финитные кирпичи (Element); виртуальный объект [R^3]-[R^1] ранга 2 = разность конечных, а не актуально-бесконечный объект; но 'проективность' редуцирована к nat-рангу, т.е. вся K-теория сведена к образу в Z.
 - **Classical counterpart.** The Grothendieck group K_0 of a ring built from finitely generated projective modules as formal differences [P]-[Q], the rank homomorphism K_0 -> Z, and stable equivalence (Atiyah K-theory; Milnor, Introduction to Algebraic K-Theory). Here projective modules are reduced to their natural-number rank, [P]-[Q] is the pair (plus,minus):nat*nat, and k0_rank := plus - minus over Z; the whole K_0 group law is verified ONLY through the rank image (so K_0 is treated as exactly Z), with no genuine module/projectivity content.
 - **Tags.** K-theory, Grothendieck-group, rank, process, ProcessRing, algebra, methods
-- **Notes.** Header says 15 Qed, actual 13 (the trailing 'k_theory_count := 15' is a self-reported tally, not a proof). 0 own axioms/parameters. K0 is effectively identified with Z via the rank; the ProcessModule import is backdrop only.
+- **Notes.** Header says 15 Qed, actual 13 (the trailing 'k_theory_count := 15' is a self-reported tally, not a proof). 0 own axioms/parameters. K0 is effectively identified with Z via the rank; the ProcessModule import is backdrop only. 24.12.2026 (вопрос 587): определение-счётчик `k_theory_count := 15` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий.
 
-**Lemmas (24):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
@@ -204,7 +201,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `k0_virtual` | Definition | виртуальное расслоение [R^3]-[R^1] := mkK0 3 1 |
 | `k0_virtual_rank` | Lemma | rank k0_virtual = 2 |
 | `k0_group_structure` | Theorem | ★ сводка абелевой группы: rank 0=0 /\ аддитивность /\ обратный |
-| `k_theory_count` | Definition | самосчёт := 15 (НЕ Qed; фактических Qed = 13) |
 
 **Key lemmas (deep):**
 
@@ -344,16 +340,15 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ (заявленные) три сопряжённости: Id-\|Id, embed-\|forget между System(L)/System(L+1), F-\|G Geom<->Gauge; реально предъявлена лишь Id. _Roles:_ is_adjunction = роль настоящего сопряжения; adj_defect_type = роль дефекта; 'единый Adjunction record' = роль общего типа, делающего дефекты сравнимыми. _Rules:_ (заявлено) дефект складывается при композиции: defect(A1 o A2) <= defect(A1)+defect(A2), тождество — нулевой дефект; формально доказано только is_adjunction(id_adjunction C). _P4:_ из трёх обещанных обитателей конструктивно дан ОДИН (Id) — Element; Level и GG описаны прозой и НЕ построены (их функторы/unit/counit здесь отсутствуют); композиционная субаддитивность дефекта заявлена, но не формализована.
 - **Classical counterpart.** Adjunctions compose (F2.F1 -\| G1.G2) and adjoint functors are organized as instances of one notion; the project's Level (embed -\| forget) and Geom<->Gauge adjunctions. WHAT DIFFERS: the Level and Geom<->Gauge instances are described in prose only and never constructed; all three theorems reduce to the identity adjunction, and defect-subadditivity under composition is a comment, not a lemma.
 - **Tags.** category-theory, adjunction, instances, defect, over-branding, comments-not-code, exposition
-- **Notes.** No STATUS-header Qed claim; actual Qed. count = 3. 0 own Axiom/Parameter. Over-branding: theorem names promise three adjunction instances + defect composition, but only the identity adjunction is formalized; Level and Geom<->Gauge are comment-only. adj_instances_count := 4%nat is a literal placeholder.
+- **Notes.** No STATUS-header Qed claim; actual Qed. count = 3. 0 own Axiom/Parameter. Over-branding: theorem names promise three adjunction instances + defect composition, but only the identity adjunction is formalized; Level and Geom<->Gauge are comment-only. adj_instances_count := 4%nat is a literal placeholder. 24.12.2026 (вопрос 587): определение-счётчик `adj_instances_count := 4` убрано — число не равнялось числу доказанных утверждений файла (3); на его месте комментарий.
 
-**Lemmas (4):**
+**Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
 | `identity_is_adj` | Theorem | is_adjunction (id_adjunction C) (реэкспорт id_is_adjunction) |
 | `all_adjunctions_use_same_def` | Theorem | заявляет 'все три используют одно определение', тело = is_adjunction(id_adjunction C) |
 | `id_adj_defect` | Theorem | adj_defect_type (id_adjunction C) — нулевой дефект тождества (= id_is_adjunction) |
-| `adj_instances_count` | Definition | литеральная константа 4%nat (плейсхолдер-счётчик) |
 
 **Key lemmas (deep):**
 
@@ -1357,9 +1352,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ Q-матрицы как list (list Q); конкретные граничные матрицы triangle_d1 (3x3), triangle_d2 (3x1); целые числа Эйлера V-E+F (L1+P4). _Roles:_ cc_d1/cc_d2 = роли граничных операторов C2->C1->C0; d1.d2 = роль «граница границы»; V-E+F = роль «эйлерова характеристика»; 2-2g = роль «род поверхности». _Rules:_ фундаментальное правило d1.d2 = 0 (проверено поэнтрийно для треугольника); эйлеровы тождества 4-6+4=2, 12-30+20=2, 7-21+14=0; chi=2-2g. _P4:_ конечно-актуально, но содержание тонкое: d^2=0 актуализирован ЛИШЬ на ОДНОМ объекте (2-симплекс), общая теорема не доказана; эйлеровы 'теоремы' — голые арифметические факты lia (4-6+4=2), не выведенные из комплекса и не подсчитанные из триангуляции. Гомологии ker/im, числа Бетти — отсутствуют (не актуализированы).
 - **Classical counterpart.** Simplicial/singular chain complexes in algebraic topology: a sequence ... -> C2 -d2-> C1 -d1-> C0 with the fundamental relation d1 . d2 = 0 (boundary of a boundary is zero), from which homology H = ker/im is defined; and the Euler characteristic chi = V - E + F (Euler's polyhedron formula), with chi = 2 - 2g for an orientable genus-g surface. Here only the simplest fragments are touched: d1.d2 = 0 is vm_compute-checked on ONE concrete object (the 2-simplex/triangle, three entries), and the Euler/genus 'theorems' (tetrahedron 4-6+4=2, icosahedron 12-30+20=2, torus 7-21+14=0, genus-2 -2) are BARE integer arithmetic identities (lia) NOT derived from any chain complex or counted from a triangulation. Homology groups, the general d^2=0 theorem, and Betti numbers are absent.
 - **Tags.** algebraic-topology, chain-complex, boundary-squared, euler-characteristic, q-matrix, methods
-- **Notes.** No STATUS header (only a bare top comment), so no header Qed claim to compare; actual = 14 Qed, 0 Admitted, 0 own axioms. CAVEAT marker: the trailing 'Definition chain_complex_count := 16%nat' suggests 16 but the file has only 14 Qed (and ~24 lemmas+defs) -- treat 16 as an inaccurate self-count, not a Qed header. d1.d2=0 is verified only for the single triangle instance; Euler/genus lemmas are standalone integer identities.
+- **Notes.** No STATUS header (only a bare top comment), so no header Qed claim to compare; actual = 14 Qed, 0 Admitted, 0 own axioms. CAVEAT marker: the trailing 'Definition chain_complex_count := 16%nat' suggests 16 but the file has only 14 Qed (and ~24 lemmas+defs) -- treat 16 as an inaccurate self-count, not a Qed header. d1.d2=0 is verified only for the single triangle instance; Euler/genus lemmas are standalone integer identities. 24.12.2026 (вопрос 587): определение-счётчик `chain_complex_count := 16` убрано — число не равнялось числу доказанных утверждений файла (14); на его месте комментарий.
 
-**Lemmas (33):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
@@ -1395,7 +1390,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `torus_genus` | Lemma | 2-2*1=0 (chi тора, lia) |
 | `genus2_euler` | Lemma | 2-2*2=-2 (chi рода 2, lia) |
 | `chain_complex_foundation` | Theorem | ★ сводка: d1.d2=0 (3 элемента треугольника) + Эйлер тетраэдра/икосаэдра |
-| `chain_complex_count` | Definition | маркер := 16 (НЕ совпадает с 14 фактическими Qed) |
 
 **Key lemmas (deep):**
 
@@ -1558,8 +1552,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные параметры (t1,t2)∈ℚ²; целое число Чёрна c1∈ℕ; значения проводимости 7c1/44. _Roles:_ ssh_gap_at_pi = роль «энергетическая щель»; c1 (edge_count_id) = роль «топологический заряд / число краевых мод»; hall_conductance = роль «квантованный отклик». _Rules:_ щель = band_energy_sq(t1−t2,0,0)=(t1−t2)²; край = тождество edge_count_id c1 := c1; отклик = c1/(2·(22/7)). _P4:_ число Чёрна c1 — конечный целочисленный Element (ℕ), отсюда «квантованность»; но winding d-вектора (откуда c1=0 vs 1) НЕ вычислен — задан комментарием; π подменён рациональным 22/7, так что «квантованный e²/h» здесь — рациональная конструкция-по-определению, а не вывод TKNN.
 - **Classical counterpart.** Classical: SSH model phases, the bulk-boundary correspondence (Chern number = #edge modes), and the TKNN integer quantum Hall σ_xy=(e²/h)·C. DIFFERS here: the Chern number is an input (c1:nat), edge_count_id is literally the identity on it, π is replaced by 22/7 so 'quantization' holds by construction; no Berry-curvature integral, no winding computation — the file demonstrates the 'same gap, different topology' slogan but proves none of the topological invariants.
 - **Tags.** physics, topology, ssh, chern, quantum-hall, rational-pi, over-branding, toy-model
+- **Notes.** 24.12.2026 (вопрос 587): определение-счётчик `chern_count := 9` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий.
 
-**Lemmas (10):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
@@ -1572,7 +1567,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `hall_1` | Lemma | hall_conductance 1 = 7/44 (через hall_topological) |
 | `hall_2` | Lemma | hall_conductance 2 = 7/22 (field) |
 | `ssh_gap_and_hall_values` | Theorem | ★ сводка: щель замыкается при t1=t2, открыта иначе, проводимость 0,7/44,7/22 |
-| `chern_count` | Definition | счётчик := 9 (метаданные, не математика) |
 
 **Key lemmas (deep):**
 
@@ -3704,9 +3698,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные уровни уточнения K (5,10,31,100); рациональные ошибки convergence_at_K 1 K; явные значения дефицит-угла и шварцшильд-фактора (L1+P4). _Roles:_ ошибка = role-limit O(l²) где l=1/K, убывающая, → 0; W9 = континуумный предел; конечная решётка = Element-приближение континуума. _Rules:_ более мелкая решётка = лучшее приближение (монотонное убывание ошибки); ошибка = C/(K+1)²; W9 = предел при K→∞. _P4:_ континуум достигается как ПРОЦЕСС уточнений nat→Q: каждый K — конечная актуальная решётка (Element), ошибка строго убывает и становится сколь угодно малой, но точный континуум (K→∞) — role-limit, НЕ достигается ни одной конечной решёткой; предел показан через eventually-small (∃K0,∀K≥K0), а не как достигнутое значение.
 - **Classical counterpart.** Regge calculus and its convergence to smooth general relativity: the standard result that the discretisation error of Regge calculus is O(l²) in the lattice spacing l, so refined triangulations converge to the Einstein continuum. NEW here is nothing about the geometry — the O(l²) rate is POSITED as the definition C/(K+1)², and the file only proves elementary monotonicity/positivity/eventual-smallness of that rational expression plus two isolated exact values (flat deficit = 0, one Schwarzschild shell = 1/3). It does NOT derive the rate from Regge geometry nor prove the Einstein limit.
 - **Tags.** regge, convergence, continuum-limit, process, monotone, gravity, rational-only, over-branding-risk, header-drift
-- **Notes.** Header STATUS says '20 Qed', actual count is 18 Qed (drift). The in-file Definition continuum_convergence_count := 20%nat also asserts the wrong 20. 0 Admitted, 0 axioms. ProcessRegge/ProcessSchwarzschildRegge definitions are replicated locally (no import).
+- **Notes.** Header STATUS says '20 Qed', actual count is 18 Qed (drift). The in-file Definition continuum_convergence_count := 20%nat also asserts the wrong 20. 0 Admitted, 0 axioms. ProcessRegge/ProcessSchwarzschildRegge definitions are replicated locally (no import). 24.12.2026 (вопрос 587): определение-счётчик `continuum_convergence_count := 20` убрано — число не равнялось числу доказанных утверждений файла (18); на его месте комментарий.
 
-**Lemmas (26):**
+**Lemmas (25):**
 
 | name | kind | role |
 |---|---|---|
@@ -3735,7 +3729,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `schwarz_K14` | Lemma | schwarzschild_factor_cc 5 1 14 == 1/3 (vm_compute) |
 | `inverse_square_and_two_equalities` | Theorem | ★ W9: континуумный предел — позитивность ∧ убывание ∧ eventually-small ∧ плоский точно ∧ Шварцшильд точно |
 | `inverse_square_values_and_flat_angle` | Theorem | сводка: скорость 1/(K+1)² ∧ монотонность ∧ плоский точно |
-| `continuum_convergence_count` | Definition | счётчик := 20%nat (НЕВЕРЕН: фактически 18 Qed) |
 
 **Key lemmas (deep):**
 
@@ -4401,9 +4394,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ частичные суммы S_N(g), члены ряда g^n/n!, фиксированное g=1/10; Cauchy-зазор. _Roles:_ partial_sum = роль-накопление, tail_bound/cauchy_gap = роль-контроль остатка, верхняя граница e^g = роль-предел. _Rules:_ S_N растёт с N (положительные члены), ограничена сверху e^g; зазор S_{n+1}−S_n = loop_correction(n+1) убывает ⇒ Коши. _P4:_ каждая частичная сумма — финитный рациональный объект (Element); предел e^(1/10) — нетерминирующий процесс (role-limit), файл его НЕ достигает, лишь ограничивает S_3 < 1106/1000. Классический контраст Element/role-limit для exp.
 - **Classical counterpart.** Сходимость ряда exp(g)=Σ g^n/n! и признак отношения / критерий Коши. Здесь — финитная иллюстрация при единственном g=1/10: монотонность и ограниченность 4 частичных сумм + убывание 2 членов. Отличие: ни общая сходимость, ни предел exp как нетерминирующий процесс не строятся (в отличие от CauchyReal.v); 'Cauchy property' = одно числовое неравенство, не ε-N критерий.
 - **Tags.** exp-series, convergence, cauchy, concrete-instance, Q, over-branding, exposition
-- **Notes.** DRIFT: header STATUS and 'loop_convergence_count := 15' claim 15 Qed; actual count is 14.
+- **Notes.** DRIFT: header STATUS and 'loop_convergence_count := 15' claim 15 Qed; actual count is 14. 24.12.2026 (вопрос 587): определение-счётчик `loop_convergence_count := 15` убрано — число не равнялось числу доказанных утверждений файла (14); на его месте комментарий.
 
-**Lemmas (17):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
@@ -4423,7 +4416,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `cauchy_gap_1` | Lemma | зазор 1 (1/10) == 1/200 |
 | `cauchy_gap_shrinks` | Lemma | ★ зазор 1 < зазор 0 (Коши-сжатие) |
 | `loop_sums_tenth_comparisons` | Theorem | ★ свод: монотонность 01,12 + S_3<1106/1000 + зазор сжимается |
-| `loop_convergence_count` | Definition | счётчик := 15 (расходится с фактическими 14 Qed) |
 
 **Key lemmas (deep):**
 
@@ -4446,9 +4438,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ порядок петли n (nat), константа связи g (Q), факториал fact, степень Qpow. _Roles:_ R^0 = роль-древесный уровень, R^n = роль-n-петлевая поправка g^n/n!, убывание = роль-малость при g<1. _Rules:_ loop_correction(n,g)=g^n/n!; R^0=1, R^1=g, R^2=g^2/2; при g=1/10 поправки строго убывают с n. _P4:_ каждая петлевая поправка — конечный рациональный член (Element); полный ряд (сумма всех петель) = нетерминирующий процесс, здесь НЕ суммируется — только отдельные члены и их убывание. Element-сторона пертурбативного ряда.
 - **Classical counterpart.** Пертурбативное петлевое разложение КТП (амплитуда = Σ по числу петель) и ряд Тейлора exp(g)=Σ g^n/n!. Здесь реализован ТОЛЬКО exp-ряд почленно: loop_correction = g^n/n!. Отличие: ни диаграмм Фейнмана, ни GG-сопряжения, ни суммирования ряда нет; 'tree level / n-loop' — ярлыки на членах exp. Связь с производными функторами (D1_DerivedFunctor c/2^n) лишь в одной точке.
 - **Tags.** exp-series, loop-expansion, perturbative, naming-only, concrete-instance, Q, over-branding, exposition
-- **Notes.** DRIFT: header STATUS and 'loop_expansion_count := 16' claim 16 Qed; actual count is 13.
+- **Notes.** DRIFT: header STATUS and 'loop_expansion_count := 16' claim 16 Qed; actual count is 13. 24.12.2026 (вопрос 587): определение-счётчик `loop_expansion_count := 16` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий.
 
-**Lemmas (17):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
@@ -4468,7 +4460,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `derived_vs_loop_at_0` | Lemma | correction_level 0 1 == lc 0 (1/10) (мост к D1_DerivedFunctor) |
 | `term_1_at_tenth_le_tenth` | Lemma | lc 1 (1/10) <= 1/10 (1-петля ограничена связью) |
 | `loop_expansion_framework` | Theorem | ★ свод: R^0=1, R^1=1/10, R^2<R^1, R^3<R^2 |
-| `loop_expansion_count` | Definition | счётчик := 16 (расходится с фактическими 13 Qed) |
 
 **Key lemmas (deep):**
 
@@ -5368,9 +5359,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ собственные значения λ_i плотности ρ (здесь λ=1/2 для белловского состояния, λ=1 для произведения); порядок усечения N. _Roles:_ neg_x_ln_x — частичная сумма ряда -x ln x; bell_entropy — энтропия запутанности как функция бюджета N; роль предела (ln 2) недостижима внутри Q. _Rules:_ ряд -x ln x = x·Σ_{k=1}^N (1-x)^k/k; S = Σ_i (-λ_i ln λ_i); белл = 2 копии λ=1/2. _P4:_ энтропия = процесс {S_N}_N конечных рациональных приближений (Element-сторона, каждый шаг вычислим vm_compute), а её предел ln 2 = role-limit (иррационален, не достигается ни на каком конечном N); монотонный рост S_1<S_2<S_3 — наблюдаемое приближение к стене.
 - **Classical counterpart.** Классика: формула фон Неймана S=-Tr(ρ ln ρ), энтропия запутанности белловского состояния = ln 2, и разложение Меркатора ln(1+t)=Σ(-1)^{k+1}t^k/k (здесь t=-(1-x)). Здесь НИЧЕГО нового в физике/анализе: лишь конкретное усечение ряда над Q для одной матрицы 2x2 с λ=1/2, поданное под рубрикой 'энтропия = конечный процесс'.
 - **Tags.** entropy, von-neumann, bell-state, entanglement, taylor, process, rational, quantum
-- **Notes.** Нет STATUS-заголовка с числом Qed, поэтому формальной шапочной дрифт-сверки нет; но самоучётный 'entropy_count := 14%nat' (строка 101) расходится с фактическим Qed=15 (entropy_count — Definition, не лемма). 0 собственных Axiom/Parameter.
+- **Notes.** Нет STATUS-заголовка с числом Qed, поэтому формальной шапочной дрифт-сверки нет; но самоучётный 'entropy_count := 14%nat' (строка 101) расходится с фактическим Qed=15 (entropy_count — Definition, не лемма). 0 собственных Axiom/Parameter. 24.12.2026 (вопрос 587): определение-счётчик `entropy_count := 14` убрано — число не равнялось числу доказанных утверждений файла (15); на его месте комментарий.
 
-**Lemmas (19):**
+**Lemmas (18):**
 
 | name | kind | role |
 |---|---|---|
@@ -5392,7 +5383,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `bell_entropy_increasing2` | Lemma | S_белл(2) < S_белл(3) |
 | `bell_entropy_order_0` | Lemma | S_белл(0) = 0 — произведённое (незапутанное) состояние |
 | `bell_entropy_orders_0_to_3` | Theorem | ★ свод: значения S_белл при N=0..3 + положительность в одной конъюнкции |
-| `entropy_count` | Definition | самоучётный счётчик := 14 (НЕ Qed; реальный Qed=15) |
 
 **Key lemmas (deep):**
 
@@ -7650,8 +7640,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ рациональные статсуммы Zg, Zgr (Q); конкретный больцмановский фактор qg_boltzmann. _Roles:_ unified_Z = объединённая статсумма (роль-произведение секторов калибровки и гравитации); положительность = роль-инвариант. _Rules:_ правило объединения: Z_total = Z_gauge * Z_grav (факторизация); 0<Zg /\ 0<Zgr ⟹ 0<Z_total. _P4:_ значения рациональны и конечны (Q) — арена финитна (P4); 'объединение' здесь = арифметическое произведение двух чисел, а не динамическая теория; backreaction лишь упомянута в комментарии.
 - **Classical counterpart.** The only mathematical content is the positivity of a product of positives (0<a -> 0<b -> 0<a*b, via Qmult_lt_0_compat) plus one concrete rational Boltzmann value qg_boltzmann 6 0 0 1 == 1 imported from QGPathIntegral.v. The framing as a unified gauge x gravity partition function Z = Z_gauge * Z_grav (factorised path integral) is suggestive physics, but NOTHING about gauge theory, gravity, backreaction or quantum gravity is actually derived here.
 - **Tags.** gauge, gravity, quantum-gravity, partition-function, over-branding, exposition, P4
+- **Notes.** 24.12.2026 (вопрос 587): определение-счётчик `gg_qg_count := 5` убрано — число не равнялось числу доказанных утверждений файла (4); на его месте комментарий.
 
-**Lemmas (6):**
+**Lemmas (5):**
 
 | name | kind | role |
 |---|---|---|
@@ -7660,7 +7651,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `unified_factored` | Lemma | unified_Z Zg Zgr == Zg*Zgr (тривиальная факторизация) |
 | `planck_gauge_grav` | Lemma | qg_boltzmann 6 0 0 1 == 1 (плоский фактор при K=0; делегат flat_boltzmann_0_concrete) |
 | `gauge_gravity_unified` | Theorem | ★ свод: положительность Z_total для всех Zg,Zgr + одно планковское значение |
-| `gg_qg_count` | Definition | счётчик := 5 (НЕ совпадает с фактическими 4 Qed; см. notes) |
 
 **Key lemmas (deep):**
 
@@ -9798,9 +9788,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ угловой дефицит вершины как Q; валентность (целое число рёбер); pi_approx=22/7; списки вершинных чисел Чженя (icosa_cherns, torus_cherns). _Roles:_ c_1 -> топологический заряд/кривизна вершины; deficit -> дискретная гауссова кривизна; total_chern -> суммарный класс по поверхности. _Rules:_ c_1 = deficit/(2*pi); deficit(v) = 2*pi - v*(pi/3) (равносторонняя триангуляция); sum_v c_1(v) = chi (дискретный Гаусс-Бонне). _P4:_ конечная сумма по вершинам = Element-арена. КРИТИЧНО: pi заменено рациональным 22/7, поэтому никакого иррационального role-limit (настоящего pi) здесь нет — дефицит/(2pi) считается точно над Q, а pi/3 сокращается в безразмерных c_1=1/6.
 - **Classical counterpart.** Первый класс Чженя c_1 = (1/2pi)*curvature, теорема Гаусса-Бонне (интеграл кривизны = 2pi*chi) и её дискретная комбинаторная форма (Декарт: суммарный угловой дефицит = 2pi*chi; кривизна = дефицит вершины), валентность 6 = плоскость гексагональной решётки. ОТЛИЧИЕ: pi приближено 22/7, всё над Q; тождество sum c_1 = chi проверено лишь на S^2 (икосаэдр) и торе, не доказано в общем.
 - **Tags.** topology, chern-class, gauss-bonnet, angular-deficit, discrete-curvature, methods, header-drift
-- **Notes.** Header says 15 Qed, actual 11. pi_approx=22/7 рационально; chern_class_count:=15 считает объявления, не Qed. Импортирует betti_S2/betti_T2/euler_from_betti из SimplicialHomology. 0 собственных Axiom/Parameter.
+- **Notes.** Header says 15 Qed, actual 11. pi_approx=22/7 рационально; chern_class_count:=15 считает объявления, не Qed. Импортирует betti_S2/betti_T2/euler_from_betti из SimplicialHomology. 0 собственных Axiom/Parameter. 24.12.2026 (вопрос 587): определение-счётчик `chern_class_count := 15` убрано — число не равнялось числу доказанных утверждений файла (11); на его месте комментарий.
 
-**Lemmas (18):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
@@ -9821,7 +9811,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `torus_total_chern` | Lemma | сумма по тору = 0 |
 | `chern_equals_euler_T2` | Lemma | total_chern(тор) = euler_from_betti betti_T2 = 0 |
 | `chern_class_framework` | Theorem | каркас-конъюнкция: c_1 при v=5,6 + суммы S^2/тора |
-| `chern_class_count` | Definition | счётчик-маркер := 15 (расходится с 11 Qed) |
 
 **Key lemmas (deep):**
 
@@ -9882,9 +9871,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ произведение линков плакета (Q, обычно +-1); списки локальных зарядов; theta-параметр. _Roles:_ Q_plaq -> локальный топологический заряд; Q_top -> топологический инвариант (сумма); instanton -> туннелирование; theta -> CP-фаза. _Rules:_ Q_plaq = (1 - P)/2 (Z_2); Q_top = sum локальных зарядов; Q_top целое на замкнутых поверхностях; S_theta = theta*Q_top. _P4:_ конечная сумма по плакетам = Element-арена; целочисленность Q_top = каждый плакет даёт 0 или 1, проверяется vm_compute. theta=pi*Q_top для CP — единственное появление pi (рациональное 22/7 из H2_ChernClass), не настоящий иррациональный предел.
 - **Classical counterpart.** Z_2/решёточный топологический заряд из произведения линков по плакету, целочисленное квантование Q_top = instanton number (сумма локальных топологических плотностей), theta-член S_theta = theta*Q_top и связь с сильной CP-проблемой. ОТЛИЧИЕ: только Z_2 над Q на 1-4 плакетах; целочисленность тривиальна (каждый плакет 0/1); Q_top=c_1 проверено лишь как одно совпадение на S^2; сильная CP затронута лишь формулой действия, без axion-динамики.
 - **Tags.** topology, topological-charge, instanton, theta-term, strong-CP, Z2-gauge, methods, header-drift
-- **Notes.** Header says 15 Qed, actual 13. Только Z_2 над Q, малые конфигурации. theta_zero_no_cp универсально; остальное инстансы. 0 собственных Axiom/Parameter. topological_charge_count:=15 считает объявления.
+- **Notes.** Header says 15 Qed, actual 13. Только Z_2 над Q, малые конфигурации. theta_zero_no_cp универсально; остальное инстансы. 0 собственных Axiom/Parameter. topological_charge_count:=15 считает объявления. 24.12.2026 (вопрос 587): определение-счётчик `topological_charge_count := 15` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий.
 
-**Lemmas (18):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
@@ -9905,7 +9894,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `theta_zero_no_cp` | Lemma | theta=0 => S=0 для любых зарядов (ring) |
 | `theta_pi_instanton` | Lemma | S(theta=pi,[1]) = pi (максимальное CP-нарушение) |
 | `topological_charge_framework` | Theorem | каркас-конъюнкция: заряды + Q_top=2 + theta=0 нулевое действие |
-| `topological_charge_count` | Definition | счётчик-маркер := 15 (расходится с 13 Qed) |
 
 **Key lemmas (deep):**
 
@@ -9960,8 +9948,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ записи BirthDeath {birth, death, dim}; конкретные bars bd_S2_0/bd_S2_2/bd_torus_1a; тройки (V,E,F). _Roles:_ persistence = роль-живучесть (death−birth); dim = роль-размерность гомологии bar; filtration_euler = роль-инвариант фильтрации. _Rules:_ persistence bd := bd_death − bd_birth (nat); filtration_euler V E F := V−E+F (Z); bd-поля читаются проекциями. _P4:_ Element-сторона целиком: bars — актуально-конечные записи, persistence и χ — конечные арифметические выражения, доказываемые reflexivity. Бесконечная фильтрация/предел не моделируются — берётся конечный масштаб (death=1000 как «∞-заглушка»).
 - **Classical counterpart.** Persistent homology / штрих-коды (Zomorodian–Carlsson; Edelsbrunner–Letscher–Zomorodian) и формула Эйлера. Отличие здесь: bars не вычисляются из фильтрации, а постулируются как конечные записи; persistence = простая разность; «∞» эмулируется конечным death=1000. То есть это датаслой, а не алгоритм персистенции.
 - **Tags.** topology, persistent-homology, betti, euler-characteristic, exposition
+- **Notes.** 24.12.2026 (вопрос 587): определение-счётчик `h3_count := 6` убрано — число не равнялось числу доказанных утверждений файла (5); на его месте комментарий.
 
-**Lemmas (12):**
+**Lemmas (11):**
 
 | name | kind | role |
 |---|---|---|
@@ -9976,7 +9965,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `filtration_euler` | Definition | χ фильтрации := V−E+F над Z |
 | `euler_icos` | Lemma | filtration_euler 12 30 20 = 2 (икосаэдр = сфера) |
 | `persistent_homology` | Theorem | ★ свод: persistence S2 β0=β2=1000 ∧ χ(икосаэдр)=2 |
-| `h3_count` | Definition | счётчик-самоотчёт := 6 (расходится с фактическим Qed=5) |
 
 **Key lemmas (deep):**
 
@@ -12358,9 +12346,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ натуральный факториал fact_nat: positive и factorial_Q: Q; усечённая экспонента exp_approx(x,N); функция действия S: RealProcess; партиционная функция partition_fn / Z_process. _Roles:_ factorial_Q = роль знаменателя ряда Тейлора; exp_approx = роль приближения exp на конечном порядке N; partition_fn = роль суммы по конфигурациям; Z_process: nat->Q = роль партиционной функции как процесса по порядку усечения. _Rules:_ exp_approx(x,N)=sum_{k=0}^N x^k/k!; рекурсия exp_approx(x,S k)=exp_approx(x,k)+x^(k+1)/(k+1)!; монотонность при x>=0; Z(N)=Z(N-1)+exp_approx(-S(N),M); конкретика через vm_compute. _P4:_ ЯВНЫЙ Element/role-limit-разрез: exp_approx(x,N) на каждом КОНЕЧНОМ N — вычислимое рациональное число (Element, vm_compute терминирует: exp(1/2,3)=79/48); истинная exp = предел при N->inf (role-limit, нетерминирующий процесс, рациональные частичные суммы не достигают трансцендентного значения). Z как RealProcess (nat->Q) и есть P4-форма: потенциальная, не актуальная бесконечность. НО: 'Z is Cauchy / converges' лишь декларировано в заголовке — здесь доказаны монотонность и конкретные значения, а сходимость НЕ доказана.
 - **Classical counterpart.** The Euclidean path integral / partition function Z = sum exp(-S) with the exponential as its truncated Taylor series exp(x)~sum_{k<=N} x^k/k!, and the claim 'bounded action => Z Cauchy'. All textbook lattice-QFT; NEW is only the constructive Q-rational factorial, the finite-N exp_approx, and Z packaged as a RealProcess (nat->Q) over truncation order — with convergence ASSERTED (header) but only verified on concrete instances, not proved as a limit.
 - **Tags.** lattice-qft, path-integral, partition-function, taylor-series, factorial, process, P4, Q-arithmetic, methods, header-drift
-- **Notes.** DRIFT: STATUS header says '20 Qed', actual Qed = 17. The '20' is the value of the trailing literal definition formal_path_integral_count := 20%nat, not a lemma count. 0 own Axiom/Parameter declarations. Header also claims 'Z is Cauchy' but only monotonicity + concrete values are proved here (Cauchy convergence not established in-file).
+- **Notes.** DRIFT: STATUS header says '20 Qed', actual Qed = 17. The '20' is the value of the trailing literal definition formal_path_integral_count := 20%nat, not a lemma count. 0 own Axiom/Parameter declarations. Header also claims 'Z is Cauchy' but only monotonicity + concrete values are proved here (Cauchy convergence not established in-file). 24.12.2026 (вопрос 587): определение-счётчик `formal_path_integral_count := 20` убрано — число не равнялось числу доказанных утверждений файла (17); на его месте комментарий.
 
-**Lemmas (26):**
+**Lemmas (25):**
 
 | name | kind | role |
 |---|---|---|
@@ -12389,7 +12377,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `exp_term_at_0_1` | Lemma | exp_term(0,1)=0 |
 | `exp_half_3` | Lemma | exp_approx(1/2,3)=79/48 (конкретное значение) |
 | `Z_const_action_1_M2` | Lemma | Z(const_process 1, M=2, N=0)=1/2 (постоянное действие S=1) |
-| `formal_path_integral_count` | Definition | счётчик-литерал :=20 (НЕ Qed-счёт; см. notes) |
 
 **Key lemmas (deep):**
 
@@ -12452,9 +12439,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ вероятности p, обратная температура beta, действие S(k) (action_process=RealProcess), статсумма Z, порядок усечения M. _Roles:_ вес Больцмана w(k)=exp(-beta S)/Z; энтропия S=-sum p ln p (имитируется p(1-p)); свободная энергия F=-ln Z/beta — три роли термодинамики. _Rules:_ p=exp(-beta S)/Z; энтропийный член неотрицателен на [0,1]; F=0 при Z=Z_ref; ln заменён конечными приближениями ln(1+x)~x и ln(a/b)~(a-b)/b. _P4:_ конечная актуальность: exp_approx усечён до M членов, ln — первопорядковая дробь, энтропия — многочлен; всё вычислимо над Q. Истинные ln/exp/энтропия = role-limit (нетерминирующие ряды), здесь взяты их конечные Element-срезы.
 - **Classical counterpart.** Canonical-ensemble statistical mechanics: Boltzmann distribution p=exp(-beta E)/Z, Gibbs/Shannon entropy S=-sum p ln p, Helmholtz free energy F=-(1/beta)ln Z. Here the logarithm is replaced by first-order surrogates (ln(1+x)~x, ln(a/b)~(a-b)/b) and entropy by the quadratic p(1-p); only non-negativity / endpoint / symmetry facts are proved — no Gibbs inequality, no concavity of entropy, no real F=U-TS.
 - **Tags.** statistical-mechanics, boltzmann, entropy, free-energy, process, approximation, over-branding-risk
-- **Notes.** Qed drift: STATUS header and stat_mech_count both say 15; actual Qed. count = 10.
+- **Notes.** Qed drift: STATUS header and stat_mech_count both say 15; actual Qed. count = 10. 24.12.2026 (вопрос 587): определение-счётчик `stat_mech_count := 15` убрано — число не равнялось числу доказанных утверждений файла (10); на его месте комментарий.
 
-**Lemmas (18):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
@@ -12475,7 +12462,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `entropy_two_nonneg` | Lemma | p∈[0,1] ⟹ двухсостоянная энтропия >=0 |
 | `free_energy` | Definition | F=-(1/beta)*ln_ratio_approx(Z,Z_ref) |
 | `free_energy_zero_coupling` | Lemma | ★ Z=Z_ref ⟹ F=0 (через ln_ratio_self) |
-| `stat_mech_count` | Definition | само-отчёт := 15 (НЕ совпадает с реальными 10 Qed) |
 
 **Key lemmas (deep):**
 
@@ -15386,9 +15372,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ full_correlation 1 t j beta M и transfer_eigenvalue j beta M как пары num#den; размеры групп B_D = 2^D * D! (2,8,48,384); сумма по плакетам a+b. _Roles:_ сдвиговая инвариантность = роль (коррелятор зависит лишь от разделения t); B_D = роль-группа решёточной симметрии; решённость = роль закрытия OS3. _Rules:_ by-type конечность коррелятора/собств. значения; full_correlation не зависит от позиции (рефлексивность по t); \|B_D\| = 2^D*D!; a+b==b+a (коммутативность плакет-суммы). _P4:_ честный P4-разворот в файле: бывшие 'exists val/q, _ == val' были вакуумны и УДАЛЕНЫ; оставлены by-type конечность (значение ЕСТЬ конкретная дробь), конкретные размеры конечной группы B_D и положительность собств. значения при beta=1 — финитная актуальность вместо пустых экзистенциалов; решётка B_D, а НЕ континуум SO(D), берётся как физическая (P4).
 - **Classical counterpart.** Osterwalder-Schrader axiom OS3 (Euclidean covariance of Schwinger functions) + hyperoctahedral group order \|B_D\| = 2^D * D! -- ИМЯ + B_D классичны; но содержательно файл даёт лишь by-type конечность коррелятора/собств. значения, его зависимость лишь от разделения t, четыре конкретных \|B_D\| и коммутативность суммы. Это НЕ OS3-ковариантность общей теории, а конечно-рациональные/групповые проверки + честная замена удалённых вакуумных пунктов.
 - **Tags.** OS3, osterwalder-schrader, honesty-rollback, anti-sham, hyperoctahedral, B_D, lattice-symmetry, over-branding-name, count-drift, Q-arithmetic
-- **Notes.** qed=11 actual; admitted=0; own axioms=0. INTERNAL count drift: os3_closure_count:=12 but only 11 Qed in the file (the 12th 'item' os3_sum_commutative is present but the declared count overstates by 1 vs actual Qed). Header comments document June-2026 deletion of vacuous 'exists val' placeholders. Name OS3/covariance over-brands vs finite content -- flagged.
+- **Notes.** qed=11 actual; admitted=0; own axioms=0. INTERNAL count drift: os3_closure_count:=12 but only 11 Qed in the file (the 12th 'item' os3_sum_commutative is present but the declared count overstates by 1 vs actual Qed). Header comments document June-2026 deletion of vacuous 'exists val' placeholders. Name OS3/covariance over-brands vs finite content -- flagged. 24.12.2026 (вопрос 587): определение-счётчик `os3_closure_count := 12` убрано — число не равнялось числу доказанных утверждений файла (11); на его месте комментарий.
 
-**Lemmas (13):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
@@ -15404,7 +15390,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `os3_sum_commutative` | Theorem | a+b==b+a: сумма по плакетам коммутативна (ring) |
 | `os3_toy_facts` | Definition | ★ предикат-замена: by-type конечность собств. значений AND \|B_4\|=384 AND положительность собств. значения |
 | `os3_toy_facts_hold` | Theorem | ★ доказательство os3_toy_facts |
-| `os3_closure_count` | Definition | = 12: ЗАЯВЛЕННОЕ число пунктов OS3 (но Qed=11; см. notes) |
 
 **Key lemmas (deep):**
 
@@ -17494,9 +17479,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные рациональные величины решётки: lattice_energy 1 1 0, coulomb_potential_lattice alpha 1 0, transfer_eigenvalue 0 1 0 = 7#8, энергия 18496#21504. _Roles:_ dispersion/coulomb/transfer — роли ВЫВЕДЕННЫХ (не калиброванных) ингредиентов: дисперсия из transfer, 1/r из геометрии Редже, дискретность из P4; energy/eigenvalue — роль вычислимого спектра. _Rules:_ энергия положительна; кулон конечен (= -alpha при k=0, нет сингулярности); индекс спектра 0<S K; собственное значение = 7#8 точным вычислением. _P4:_ дискретность спектра постулируется как СЛЕДСТВИЕ P4 (конечная решётка), а не граничного условия; отсутствие сингулярности 1/r при k=0 — прямое проявление финитной актуальности (нет точки r=0). Это капстоун-манифест Element-стороны: всё вычислимо рационально, в отличие от калибруемого континуума.
 - **Classical counterpart.** Mirrors lattice/finite-difference discretizations of the hydrogen problem (tight-binding dispersion w ~ D k^2, a regularized 1/r Coulomb on a lattice, transfer-matrix eigenvalues) and the standard point that a UV lattice removes the r=0 singularity. The named foil is White et al. (PRR 2026), where dispersion, 1/r and D are chosen/calibrated. What differs in CLAIM: the file asserts these ingredients are DERIVED (from the transfer operator and Regge geometry) and discreteness follows from P4 rather than a boundary condition; what is actually PROVEN here is only positivity, finiteness, and two concrete rational numbers (7/8, 18496/21504) re-exported from the dependency files — not a hydrogen spectrum and not the derivation itself.
 - **Tags.** lattice-hydrogen, emergent-quantization, transfer-matrix, no-singularity, capstone, over-branding-risk, new-framing, P4
-- **Notes.** emergent_quant_count := 7%nat vs actual 6 Qed (off by one). All six theorems are `exact <imported lemma>` (0 new content) — pure re-export/consolidation. Header comment 'Hydrogen DERIVED, not calibrated' + '0 free parameters' table overstate what is proven; flagged as over-branding in uniqueness.caveat. No STATUS header.
+- **Notes.** emergent_quant_count := 7%nat vs actual 6 Qed (off by one). All six theorems are `exact <imported lemma>` (0 new content) — pure re-export/consolidation. Header comment 'Hydrogen DERIVED, not calibrated' + '0 free parameters' table overstate what is proven; flagged as over-branding in uniqueness.caveat. No STATUS header. 24.12.2026 (вопрос 587): определение-счётчик `emergent_quant_count := 7` убрано — число не равнялось числу доказанных утверждений файла (6); на его месте комментарий.
 
-**Lemmas (7):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
@@ -17506,7 +17491,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `no_singularity_coulomb` | Theorem | coulomb_potential_lattice 1 1 0 == -(1) (конечность при alpha=1) |
 | `transfer_eigenvalues_computable` | Theorem | ★ transfer_eigenvalue 0 1 0 == 7#8 И lattice_energy 1 1 0 == 18496#21504 |
 | `emergent_quantization_genuine` | Theorem | ★ капстоун-свод: энергия>0 + кулон=-alpha + собств.знач=7#8 |
-| `emergent_quant_count` | Definition | счётчик-метка := 7%nat (не Qed-заголовок) |
 
 **Key lemmas (deep):**
 
@@ -17938,9 +17922,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ ProcessVec n = nat->RealProcess (n компонент, каждая = процесс nat->Q); ProcessMat n m; нулевой вектор/матрица, единичная матрица pmat_id. _Roles:_ сложение/масштабирование = роли модуля над кольцом процессов; pmat_id = роль тождества; внутреннее произведение pvec_inner_at = конечная свёртка на разрешении K. _Rules:_ аксиомы модуля поточечно на каждом индексе i и разрешении K (==), делегируются ring-законам ProcessRing; q*q>=0 даёт неотрицательность нормы для 1D. _P4:_ вектор живёт на КОНЕЧНОМ разрешении K и КОНЕЧНОЙ размерности (внутреннее произведение = сумма до dim) — Element-сторона: всё вычислимо при фиксированных K и dim; предел K->inf (полная норма) не берётся, т.е. бесконечная актуальность не реифицируется.
 - **Classical counterpart.** Standard module/vector-space axioms over a ring and the positive-semidefiniteness of the Euclidean inner product (\|\|v\|\|^2 >= 0). NOTHING new mathematically: the entries are processes (nat->Q) instead of reals, and the inner product is a FINITE partial sum at a fixed resolution K and dimension dim — the full Hilbert-space limit is never formed.
 - **Tags.** linear-algebra, module, process, inner-product, P4, Q-field
-- **Notes.** No STATUS header in this file. Internal marker process_module_count := 14 does not match actual 11 Qed (it appears to count named declarations, not proofs). 0 own axioms.
+- **Notes.** No STATUS header in this file. Internal marker process_module_count := 14 does not match actual 11 Qed (it appears to count named declarations, not proofs). 0 own axioms. 24.12.2026 (вопрос 587): определение-счётчик `process_module_count := 14` убрано — число не равнялось числу доказанных утверждений файла (11); на его месте комментарий.
 
-**Lemmas (22):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
@@ -17965,7 +17949,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `pmat_id_diag` | Lemma | диагональ единичной матрицы == 1 |
 | `pmat_id_offdiag` | Lemma | внедиагональ единичной матрицы == 0 при i<>j |
 | `process_module_axioms` | Theorem | ★ свод: коммутативность + правый нуль + единица скаляра в одной теореме |
-| `process_module_count` | Definition | внутренний счётчик-маркер := 14 (НЕ STATUS-заголовок; не совпадает с факт. 11 Qed) |
 
 **Key lemmas (deep):**
 
@@ -17988,9 +17971,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ ProcessOp = функция процесс->процесс; диагональный оператор diagonal_op d, нулевой/тождественный операторы; собственные процессы (Kronecker-дельта-базис). _Roles:_ is_linear (add+scale) = роль линейности; is_eigenprocess/has_discrete_spectrum = спектральная роль; is_self_adjoint = роль симметрии на конечной свёртке длины N. _Rules:_ линейность и собственное уравнение проверяются поточечно на каждом K (ring); самосопряжённость — равенство конечных свёрток на N=0 и N=1. _P4:_ спектр предъявляется КОНСТРУКТИВНО: для diagonal_op даны явные λ(n)=d(n) и собственные векторы e_n — Element-сторона (счётный, но поэлементно вычислимый спектр); собственные значения уже лежат в Q (num # den), так что «вещественность» = тождество, а не доказанное свойство — реификации иррациональных спектров нет.
 - **Classical counterpart.** The spectral theorem (self-adjoint/Hermitian operators have real eigenvalues and an orthonormal eigenbasis) and the trivial diagonalisability of diagonal operators. WHAT DIFFERS: over Q the 'real eigenvalues' claim is VACUOUS (Q is already a subfield of R; the proof ignores the self-adjointness hypothesis), and only the diagonal operator's spectrum is exhibited — no general diagonalisation, no off-diagonal/continuous spectrum.
 - **Tags.** operator, spectrum, eigenvalue, self-adjoint, process, overbranding, P4
-- **Notes.** No STATUS header. Internal marker process_op_count := 18 does not match actual 13 Qed. rational_is_num_over_den is vacuous over Q (file itself comments '(trivial!)') and never uses its is_self_adjoint hypothesis — over-branding flag of the former name self_adjoint_real_eigenvalues. 0 own axioms.
+- **Notes.** No STATUS header. Internal marker process_op_count := 18 does not match actual 13 Qed. rational_is_num_over_den is vacuous over Q (file itself comments '(trivial!)') and never uses its is_self_adjoint hypothesis — over-branding flag of the former name self_adjoint_real_eigenvalues. 0 own axioms. 24.12.2026 (вопрос 587): определение-счётчик `process_op_count := 18` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий.
 
-**Lemmas (26):**
+**Lemmas (25):**
 
 | name | kind | role |
 |---|---|---|
@@ -18019,7 +18002,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `id_op_linear` | Lemma | тождественный оператор линеен |
 | `id_eigenprocess` | Lemma | каждый процесс — собственный для id_op с λ=1 |
 | `process_operator_foundation` | Theorem | ★ свод: diagonal линеен+спектр, zero/id линейны |
-| `process_op_count` | Definition | внутренний счётчик-маркер := 18 (НЕ заголовок; не совпадает с факт. 13 Qed) |
 
 **Key lemmas (deep):**
 
@@ -18271,9 +18253,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ процессы f,g,h: RealProcess; константы process_zero=const 0, process_one=const 1; скаляр c:Q; ступень K. _Roles:_ process_add/mul/neg/sub/scale — поточечные операции (роли-комбинаторы); ноль/единица — нейтральные роли; const_process — вложение Q (Element) в кольцо процессов. _Rules:_ все аксиомы коммутативного кольца поточечно: f+g==g+f, ассоциативность, дистрибутивность, f+(-f)==0, и законы скаляра scale c (f+g)==scale c f+scale c g. _P4:_ кольцо строится ПОТОЧЕЧНО (на каждой конечной ступени K — обычная Q-арифметика), без обращения к завершённому пределу. Структура целиком финитно-актуальна: == есть Qeq в фиксированной точке, не равенство пределов.
 - **Classical counterpart.** Классика: кольцо функций X->R (здесь nat->Q) с поточечными операциями — стандартная конструкция (ring of functions); все 'аксиомы' наследуются из кольца значений Q покомпонентно. Ничего нового алгебраически; единственное отличие — носитель есть ToS-RealProcess (потенциальный реал nat->Q), а не множество с завершённой структурой, и вложение const = Element-копия Q.
 - **Tags.** ring, pointwise, algebra, process-ontology, infrastructure
-- **Notes.** 19 actual Qed. The trailing Definition process_ring_count := 22 is a manual declaration tally (22 named decls incl. Definitions), NOT a Qed claim — it does not contradict the 19 Qed. No STATUS header block in this file.
+- **Notes.** 19 actual Qed. The trailing Definition process_ring_count := 22 is a manual declaration tally (22 named decls incl. Definitions), NOT a Qed claim — it does not contradict the 19 Qed. No STATUS header block in this file. 24.12.2026 (вопрос 587): определение-счётчик `process_ring_count := 22` убрано — число не равнялось числу доказанных утверждений файла (19); на его месте комментарий.
 
-**Lemmas (27):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
@@ -18303,7 +18285,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `process_is_comm_ring` | Theorem | ★ сводка: RealProcess — коммутативное кольцо (4 ключевые аксиомы) |
 | `const_add` | Lemma | const p + const q == p+q (вложение Q сохраняет +) |
 | `const_mul` | Lemma | const p * const q == p*q (вложение Q сохраняет *) |
-| `process_ring_count` | Definition | числовой маркер = 22 (служебный счётчик деклараций) |
 
 **Key lemmas (deep):**
 
@@ -19857,9 +19838,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные рациональные QG-наблюдаемые (graviton_E_concrete, newton_G, planck_mass_sq, alpha_grav, Z_grav_curved), все определены ВЫШЕ по течению. _Roles:_ qg_has_content / qg_all_finite / qg_comparison / qg_complete_synthesis = роли-сводки, собирающие верхние леммы в конъюнкции. _Rules:_ каждый конъюнкт = exact <верхняя лемма>; сравнение со 'стандартной QG' дано в комментариях, а не в Coq. _P4:_ P4-сторона: каждая QG-наблюдаемая = конечное рациональное Element-значение на решётке (vs континуумные расходимости); graviton_mass^2 -> 0 при K->inf — нетерминирующий предел, на каждом K конечный срез.
 - **Classical counterpart.** Mirrors the textbook problem of perturbative quantum gravity (non-renormalizability of graviton loops, G as an input Newton constant, the hierarchy alpha_grav << alpha_EM, massless graviton). NEW only as ToS framing: a lattice/finite-Q model where every observable is a concrete rational. CRUCIAL difference from any real QG result: G is NOT derived (newton_G := kappa_qg/(8 pi_qg) with kappa_qg=1/10 posited upstream), and 'finite/renormalizable' is asserted in comments, not proved; only rational identities/inequalities are machine-checked.
 - **Tags.** quantum-gravity, synthesis, lattice, Q-arithmetic, over-branding, methods, capstone, leaf
-- **Notes.** STATUS header says 15 Qed; actual Qed = 10 (drift). The trailing Definition qg_complete_synthesis_count := 15 is a hand-set marker, NOT a Qed count, and inflates the apparent total; it has no proof obligation. 0 own axioms/parameters (all witnesses imported from QGConcreteComputation.v, where kappa_qg=1/10 and pi_qg are posited).
+- **Notes.** STATUS header says 15 Qed; actual Qed = 10 (drift). The trailing Definition qg_complete_synthesis_count := 15 is a hand-set marker, NOT a Qed count, and inflates the apparent total; it has no proof obligation. 0 own axioms/parameters (all witnesses imported from QGConcreteComputation.v, where kappa_qg=1/10 and pi_qg are posited). 24.12.2026 (вопрос 587): определение-счётчик `qg_complete_synthesis_count := 15` убрано — число не равнялось числу доказанных утверждений файла (10); на его месте комментарий.
 
-**Lemmas (11):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
@@ -19873,7 +19854,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `qg_all_finite` | Theorem | четыре точные тождества: E=4763/10500, m^2(0)=E, G=7/1760, M_Pl^2=10 |
 | `qg_comparison` | Theorem | сводка-сравнение со стандартной QG (G выведен, alpha<alpha_EM, E конечна, Z конечна, m^2->0) |
 | `qg_complete_synthesis` | Theorem | гранд-конъюнкция всех шести наблюдаемых |
-| `qg_complete_synthesis_count` | Definition | маркер-число := 15 (НЕ счётчик Qed; вводит в заблуждение) |
 
 **Key lemmas (deep):**
 
@@ -19896,9 +19876,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные рациональные числа: κ=1/10, π=22/7, дефицит-угол(valence), площадь треугольника 433/1000·ℓ², энергия/масса² гравитона. _Roles:_ каждое число играет роль наблюдаемой КГ (масса, связь G, α); резолюция K — роль шкалы (масса² ∝ 1/K²). _Rules:_ всё выведено из фиксированных κ, π и формулы потенциала deficit·area; вычисление через vm_compute (Element-сторона: всё терминирует в Q). _P4:_ финитная актуальность буквальна: КГ-наблюдаемые суть КОНКРЕТНЫЕ дроби, посчитанные vm_compute; континуум появляется лишь как предел m²→0 при K→∞ (role-limit, не достигается). Граница Element/role-limit: значения при каждом K — Element; их предел — role-limit.
 - **Classical counterpart.** Решёточная (Редже) квантовая гравитация и угловой дефицит как кривизна — классика (Regge 1961, дискретная ОТО). Стандартны и значения m_P²=1/G в планковских единицах, и определение α_grav=G·m². НОВОГО результата нет: файл лишь подставляет рациональные κ=1/10 и π=22/7 в известные формулы и считает дроби. Отличие — только ontology P4 (всё буквально конечное Q) и замена √3/4→433/1000, √-членов на дроби.
 - **Tags.** quantum-gravity, regge, finite-Q, lattice, exposition, over-branding-risk, header-drift
-- **Notes.** Header/count-def says 25 Qed; ФАКТИЧЕСКИ 18 Qed (Grep). qg_concrete_computation_count:=25 — устаревший маркер (включал, видимо, реплицированные Definition или прежнюю версию). 0 Admitted, 0 собственных Axiom/Parameter. Определения pi_qg/kappa_qg/gravity_potential_qg реплицированы из ProcessRegge/ProcessKappaDerivation/ProcessWheelerDeWitt (комментарии в файле).
+- **Notes.** Header/count-def says 25 Qed; ФАКТИЧЕСКИ 18 Qed (Grep). qg_concrete_computation_count:=25 — устаревший маркер (включал, видимо, реплицированные Definition или прежнюю версию). 0 Admitted, 0 собственных Axiom/Parameter. Определения pi_qg/kappa_qg/gravity_potential_qg реплицированы из ProcessRegge/ProcessKappaDerivation/ProcessWheelerDeWitt (комментарии в файле). 24.12.2026 (вопрос 587): определение-счётчик `qg_concrete_computation_count := 25` убрано — число не равнялось числу доказанных утверждений файла (18); на его месте комментарий.
 
-**Lemmas (33):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
@@ -19934,7 +19914,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `Z_grav_curved` | Definition | вес Больцмана искривлённой вершины = 1 − потенциал(5) |
 | `Z_grav_curved_positive` | Lemma | Z_curved > 0 (вес конечен и положителен) |
 | `qg_concrete_summary` | Theorem | ★ сводка: гравитон>0 ∧ G=7/1760 ∧ m_P²=10 ∧ α_grav<1/137 ∧ масса убывает ∧ Z>0 |
-| `qg_concrete_computation_count` | Definition | счётчик-маркер := 25 (НЕ совпадает с фактическими 18 Qed) |
 
 **Key lemmas (deep):**
 
@@ -19957,9 +19936,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конечные конфигурации: действие qg_action(v,K), вес Больцмана qg_boltzmann(v,K,M,β) — конкретное Q. _Roles:_ сумма по геометриям играет роль интеграла по путям; β_grav — роль обратной температуры; M — порядок частичной суммы exp. _Rules:_ S = (K+1)·deficit·area; вес = exp_approx(−βS) (рациональная частичная сумма ряда экспоненты); плоское (v=6) ⟹ S=0 ⟹ вес=1. _P4:_ ключевой тезис P4: стандартный Z=∫Dg·exp(−S) НЕ определён (континуальный интеграл), а Z=Σexp(−S_Regge) при каждом K — КОНЕЧНОЕ Q (решётка = УФ-пополнение). qg_boltzmann_is_fraction формализует именно «всякий вес есть num#den» — тривиально для типа Q, но содержательно как отказ от расходимости.
 - **Classical counterpart.** Подход Редже к интегралу по путям в КГ и решёточная регуляризация УФ — классика (Regge calculus, lattice quantum gravity; Hamber и др.). Тезис «дискретизация убирает УФ-расходимость» стандартен. НОВОГО результата нет: qg_boltzmann_is_fraction — это переформулировка «Q замкнут / частичная сумма конечна»; содержательная часть (конечность Σ по бесконечному множеству геометрий, континуальный предел) НЕ доказана. Отличие — ontology P4: интеграл по путям как буквально конечная рациональная сумма.
 - **Tags.** quantum-gravity, regge, path-integral, finite-Q, methods, over-branding-risk, header-drift
-- **Notes.** Count-def qg_pi_count:=8; ФАКТИЧЕСКИ 6 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. gravity_potential/exp_approx импортированы (ProcessWheelerDeWitt / I1_FormalPathIntegral). qg_boltzmann_is_fraction доказан тривиальным destruct на num#den.
+- **Notes.** Count-def qg_pi_count:=8; ФАКТИЧЕСКИ 6 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. gravity_potential/exp_approx импортированы (ProcessWheelerDeWitt / I1_FormalPathIntegral). qg_boltzmann_is_fraction доказан тривиальным destruct на num#den. 24.12.2026 (вопрос 587): определение-счётчик `qg_pi_count := 8` убрано — число не равнялось числу доказанных утверждений файла (6); на его месте комментарий.
 
-**Lemmas (9):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
@@ -19971,7 +19950,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `flat_boltzmann_0_K1` | Lemma | вес плоской(v=6,K=1) == 1 (плоское доминирует) |
 | `qg_boltzmann_is_fraction` | Theorem | ★ всякий вес Больцмана есть num#den — Z конечно/рационально при любом K (нет УФ-расходимости) |
 | `qg_weight_facts_summary` | Theorem | ★ сводка: S_flat=0 ∧ вес_flat=1 ∧ всякий вес конечен (фундамент интеграла по путям) |
-| `qg_pi_count` | Definition | счётчик-маркер := 8 (НЕ совпадает с фактическими 6 Qed) |
 
 **Key lemmas (deep):**
 
@@ -20023,9 +20001,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ гауссовы рациональные числа Qi=(re,im); степени qi_pow z n; частичные суммы; коэффициенты a:nat→Qi. _Roles:_ qi_polynomial — роль «обрыва коэффициентов выше N»; qi_analytic_at — роль представимости рядом; qi_deriv — роль производной из вещественного направления с шагом h=1/(K+1). _Rules:_ qi_pow рекурсивна (z·z^k); частичная сумма S_N=S_{N−1}+a_N·z^N; многочлен ⟹ хвост нулевой ⟹ сумма стабилизируется (polynomial_exact); аналитичность = ∃ конечный набор коэффициентов. _P4:_ P4-натив: «аналитичность» определена ФИНИТНО — многочлен (конечно много ненулевых коэффициентов) вычисляется ТОЧНО, без предельного перехода (polynomial_exact). Это Element-сторона анализа: настоящие (бесконечные) степенные ряды/сходимость — role-limit, здесь не строятся; аналитичность сведена к полиномиальности.
 - **Classical counterpart.** Степени мнимой единицы (i^4=1), степенные ряды, теорема «многочлены — целые функции», производная как предел разностного отношения — всё классика комплексного анализа. Отличие здесь: (1) работа над Q[i], а не C; (2) «аналитичность» переопределена финитно как полиномиальность (конечная частичная сумма), так что polynomial_is_analytic почти по определению; (3) производная — конечная разность при фиксированной резолюции K, без предела h→0. Голоморфность/Коши–Риман/сходимость рядов не формализованы.
 - **Tags.** gaussian-rationals, Qi, power-series, analyticity, finite-difference, methods, P4, header-drift
-- **Notes.** Count-def qi_power_series_count:=28; ФАКТИЧЕСКИ 21 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. Тип Qi и операции (qi_mul, qi_add, qi_of_Q, mkQi, qi_eq) импортированы из process.ProcessGaussianQ. Комментарий заявляет закрытие «OS1 analyticity True».
+- **Notes.** Count-def qi_power_series_count:=28; ФАКТИЧЕСКИ 21 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. Тип Qi и операции (qi_mul, qi_add, qi_of_Q, mkQi, qi_eq) импортированы из process.ProcessGaussianQ. Комментарий заявляет закрытие «OS1 analyticity True». 24.12.2026 (вопрос 587): определение-счётчик `qi_power_series_count := 28` убрано — число не равнялось числу доказанных утверждений файла (21); на его месте комментарий.
 
-**Lemmas (27):**
+**Lemmas (26):**
 
 | name | kind | role |
 |---|---|---|
@@ -20055,7 +20033,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `qi_deriv_linear` | Lemma | производная аддитивна: (f+g)'=f'+g' |
 | `qi_deriv_id` | Lemma | производная тождества = 1 (field; lia на знаменателе K+1) |
 | `qi_deriv_scale` | Lemma | производная масштаба: (c·f)'=c·f' |
-| `qi_power_series_count` | Definition | счётчик-маркер := 28 (НЕ совпадает с фактическими 21 Qed) |
 
 **Key lemmas (deep):**
 
@@ -20079,9 +20056,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные числа: ho_energy n, transfer_eigenvalue, measurement_probability, projection_onto — обитатели Q/процессов. _Roles:_ каждый результат КМ играет роль «грани одной операторной картины»: спектр (HO), щель (трансфер), вероятность (Борн), идемпотент (измерение). _Rules:_ ho_energy n = (2n+1)/2 (формула спектра, vm_compute); щель = transfer_gap_value; Борн = meas_prob_nonneg; измерение = projection_idempotent_0; no-cloning = (2<4) (число термов). _P4:_ P4-картина: все «корни» КМ — конкретные рациональные собственные значения/вероятности, посчитанные точно; ограниченность/спектр Element-сторона. no-cloning сведён к финитному факту 2<4 (терм-счёт суперпозиции), а не к непрерывному аргументу — характерный приём «континуум → конечная комбинаторика».
 - **Classical counterpart.** Спектр гармонического осциллятора E_n=(n+1/2)ħω, теорема о запрете клонирования (Wootters–Zurek 1982), правило Борна, проекционный постулат фон Неймана, щель масс трансфер-матрицы — всё классика КМ/решёточной теории. НОВОГО результата нет: файл переименовывает уже доказанные факты в «следствия ProcessOperator». no-cloning не доказан (заменён на 2<4). Отличие — единая операторная номенклатура и ontology точных рациональных собственных значений.
 - **Tags.** quantum-mechanics, unification, spectral, mass-gap, born-rule, no-cloning, exposition, over-branding-risk, header-drift
-- **Notes.** Count-def qm_unification_count:=9; ФАКТИЧЕСКИ 8 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. Все нетривиальные факты (transfer_gap_value, meas_prob_nonneg, projection_idempotent_0) импортированы; noclone_dimension:=（2<4) — заглушка-эскиз, полное доказательство no-cloning отсутствует.
+- **Notes.** Count-def qm_unification_count:=9; ФАКТИЧЕСКИ 8 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. Все нетривиальные факты (transfer_gap_value, meas_prob_nonneg, projection_idempotent_0) импортированы; noclone_dimension:=（2<4) — заглушка-эскиз, полное доказательство no-cloning отсутствует. 24.12.2026 (вопрос 587): определение-счётчик `qm_unification_count := 9` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий.
 
-**Lemmas (9):**
+**Lemmas (8):**
 
 | name | kind | role |
 |---|---|---|
@@ -20093,7 +20070,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `measurement_unified` | Theorem | измерение идемпотентно: P(P f)=P f (exact projection_idempotent_0) |
 | `noclone_dimension` | Lemma | no-cloning сведён к 2<4 (2 терма ≠ 4 терма суперпозиции) |
 | `qm_unified` | Theorem | ★ сводка: ho_energy 0=1/2 ∧ щель=289/384 ∧ вероятность≥0 |
-| `qm_unification_count` | Definition | счётчик-маркер := 9 (НЕ совпадает с фактическими 8 Qed) |
 
 **Key lemmas (deep):**
 
@@ -22156,9 +22132,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные рациональные образцы: дефицит 22/21, площадь 433/1000, шаги сетки K=0,9,99; ошибки 1,1/100,1/10000 (L1+P4). _Roles:_ ошибка сходимости C·ℓ² = роль-мера расхождения решётка↔гладкое; шаг сетки K = роль-индекс уточняющего процесса; вершинное действие = роль-вклад кривизны. _Rules:_ S_R(deficit,area)=deficit·area (правило вершины); error(ℓ,C)=C·ℓ²; error_at_K=C/(K+1)² (правило убывания на сетке 1/K). _P4:_ сходимость Редже→Эйнштейн дана НЕ пределом, а конечно-проверяемыми рациональными образцами процесса {error(K)}: каждое error(K) — Element (рациональное число), убывание видно на K=0<9<99. Гладкое действие EH = role-limit процесса, не достигается ни на каком конечном K.
 - **Classical counterpart.** Классика: исчисление Редже (1961) и теорема о сходимости дискретного действия Редже к действию Эйнштейна-Гильберта с ошибкой O(ℓ²). Здесь НЕ доказывается ни сходимость, ни оценка O(ℓ²) в общем виде — лишь формула ошибки C·ℓ² постулируется как Definition и проверяется на K∈{0,9,99} (где 1/(K+1)²={1,1/100,1/10000}) и монотонность на одной паре. Отличие от классики: только конечно-образцовая иллюстрация рациональными числами, плюс P4-обрамление (гладкое EH = role-limit процесса {error(K)}).
 - **Tags.** gr-as-process, regge, einstein-hilbert, convergence-sampled, Q-arith, instance-only, over-branding, exposition
-- **Notes.** Нет STATUS-заголовка. Внутренний маркер r1_count:=12%nat НЕ совпадает с фактическими 10 Qed (header-drift: маркер завышен на 2). Сходимость к EH НЕ доказана — только формула ошибки проверена на образцах.
+- **Notes.** Нет STATUS-заголовка. Внутренний маркер r1_count:=12%nat НЕ совпадает с фактическими 10 Qed (header-drift: маркер завышен на 2). Сходимость к EH НЕ доказана — только формула ошибки проверена на образцах. 24.12.2026 (вопрос 587): определение-счётчик `r1_count := 12` убрано — число не равнялось числу доказанных утверждений файла (10); на его месте комментарий.
 
-**Lemmas (14):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
@@ -22175,7 +22151,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `error_K9` | Lemma | error_at_K 1 9 = 1/100 (образец, экспортируется) |
 | `error_K99` | Lemma | error_at_K 1 99 = 1/10000 (образец, экспортируется в синтез) |
 | `regge_einstein_convergence` | Theorem | ★ бандл: ошибка убывает ∧ K9=1/100 ∧ K99=1/10000 ∧ deficit_angle 6=0 |
-| `r1_count` | Definition | счётчик-маркер :=12%nat (НЕ совпадает с фактическими 10 Qed) |
 
 **Key lemmas (deep):**
 
@@ -22227,9 +22202,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные рациональные образцы: κ=1/10, deficit 22/21, оболочки K=14,999; кривизна 0, факторы 1/3, 99/100 (L1+P4); 8π аппроксимировано 22/7. _Roles:_ process_curvature = роль-кривизна (G-сторона) на разрешении K; deficit = роль-источник; фактор Шварцшильда = роль-метрика оболочки; T(K) = роль-материя (имплицитно). _Rules:_ G(K)=8πκ·T(K) как deficit/(8·(22/7)·κ); вакуум deficit=0 ⟹ G=0; Шварцшильд f(r)=1−2M/r на дискретных оболочках shell_radius K. _P4:_ уравнение Эйнштейна реализовано НЕ как тензорное PDE, а как рациональная функция на каждом конечном K: каждое значение G(K),f(K) — Element. Гладкое поле и r→∞ = role-limit, не достигаемый конечным K (f→1 лишь в пределе; на K=999 ровно 99/100); π само role-limit (заменено 22/7).
 - **Classical counterpart.** Классика: уравнение Эйнштейна G_μν=8πG·T_μν, вакуумное G_μν=0, внешнее решение Шварцшильда f(r)=1−2M/r. Здесь НИ ОДНО из них не доказано как уравнение/решение: process_curvature — скалярная рациональная дробь, einstein_vacuum — тривиальное 0/x=0, фактор Шварцшильда вычислен на двух дискретных оболочках (через ProcessSchwarzschildRegge). Отличие: π заменено 22/7, тензоры отсутствуют, «r→∞» = единичный образец K=999 (f=99/100, не 1). Конечно-образцовая иллюстрация, не вывод ОТО.
 - **Tags.** gr-as-process, einstein-eq, schwarzschild, sampled, pi-approx, Q-arith, instance-only, over-branding, exposition
-- **Notes.** Нет STATUS-заголовка. Внутренний маркер r2_eq_count:=6%nat НЕ совпадает с фактическими 5 Qed (header-drift: маркер завышен на 1). 8π аппроксимировано рациональным 22/7; «уравнение поля» = скалярные рациональные дроби на образцах, не тензорное уравнение.
+- **Notes.** Нет STATUS-заголовка. Внутренний маркер r2_eq_count:=6%nat НЕ совпадает с фактическими 5 Qed (header-drift: маркер завышен на 1). 8π аппроксимировано рациональным 22/7; «уравнение поля» = скалярные рациональные дроби на образцах, не тензорное уравнение. 24.12.2026 (вопрос 587): определение-счётчик `r2_eq_count := 6` убрано — число не равнялось числу доказанных утверждений файла (5); на его месте комментарий.
 
-**Lemmas (7):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
@@ -22239,7 +22214,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `schwarzschild_einstein` | Lemma | фактор Шварцшильда на оболочке K=14 ⟹ 1/3 (field) |
 | `schwarzschild_infinity` | Lemma | оболочка K=999 ⟹ f=99/100 (≈1, «вакуум на бесконечности», field) |
 | `process_einstein` | Theorem | ★ бандл: вакуум-кривизна=0 ∧ Шварцшильд(14)=1/3 ∧ Шварцшильд(999)=99/100 |
-| `r2_eq_count` | Definition | счётчик-маркер :=6%nat (НЕ совпадает с фактическими 5 Qed) |
 
 **Key lemmas (deep):**
 
@@ -22298,8 +22272,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные Q-значения на оболочке: f=-9, r=1, K=1200 при M=5, ell=1, k=0; параметры решётки (масса, длина ребра). _Roles:_ schwarzschild_factor = роль «течения времени/знака сигнатуры» (f=0 горизонт, f<0 внутри); shell_radius = радиальная координата-роль; K = роль «кривизны». _Rules:_ f(r)=1-2M/r через shell_radius; внутри горизонта роли t,r меняются местами (f<0); K=48M^2/r^6; минимум r=ell при k=0. _P4:_ решётка финитна по построению (всё Q): нет бесконечности на горизонте (f=0 конечно), радиус имеет пол r=ell (одно ребро) — нет r->0, поэтому K(r=ell)=1200 конечно. Сингулярность GR = артефакт континуума (Element-флор обрезает role-limit r->0).
 - **Classical counterpart.** The Schwarzschild metric, its event horizon (f=1-2M/r=0), the t<->r role swap inside the horizon, and the Kretschmann scalar K=48M^2/r^6 diverging at r->0 are textbook general relativity. What differs: nothing is proved about GR; a single discrete shell configuration is evaluated over Q, where the minimum radius r=ell>0 mechanically bounds 1/r^6 — re-framed as the finitization boundary cutting off the r->0 role-limit.
 - **Tags.** physics, general-relativity, schwarzschild, lattice, no-singularity, finite-instance, P4, over-branding-risk
+- **Notes.** 24.12.2026 (вопрос 587): определение-счётчик `r2_sing_count := 10` убрано — число не равнялось числу доказанных утверждений файла (9); на его месте комментарий.
 
-**Lemmas (11):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
@@ -22313,7 +22288,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `kretschner_positive` | Lemma | 0<K на минимуме (кривизна конечно положительна) |
 | `kretschner_finite` | Lemma | K<10000 на минимуме (явная конечная верхняя граница) |
 | `no_singularity_on_lattice` | Theorem | ★ синтез: f=-9 /\ 0<K /\ K<10000 /\ r=1 — все величины конечны на минимуме |
-| `r2_sing_count` | Definition | счётчик-маркер файла (=10), не несёт математики |
 
 **Key lemmas (deep):**
 
@@ -23092,9 +23066,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные рациональные величины: дефицит угла, площадь грани (433/1000), список дефицитов петли. _Roles:_ плотность кривизны = дефицит/площадь; голономия = сумма дефицитов вдоль петли; девиация геодезических = R·d²; плоская вершина = нулевая опорная точка. _Rules:_ curvature_density = deficit/area (field); loop_holonomy = fold_left Qplus 0; deviation = R·d·d (ring); все значения вычисляются точно над Q. _P4:_ словарь живёт целиком на Element-стороне: дискретная (симплициальная) кривизна — конечная рациональная величина, вычислимая за конечный акт; континуальная риманова геометрия (предел измельчения) была бы role-limit, но здесь НЕ берётся — фиксируются лишь отдельные числа.
 - **Classical counterpart.** Regge calculus (T. Regge 1961): дискретная гравитация, где кривизна сосредоточена на дефицитах углов симплициальной решётки, а голономия вокруг кости = сумма дефицитов. Здесь — лишь Q-значный словарь этих объектов на отдельных вершинах; НЕТ предела измельчения к гладкой римановой кривизне, НЕТ уравнений Редже-Эйнштейна, площадь 433/1000 — рациональное приближение √3/4.
 - **Tags.** regge-calculus, discrete-geometry, Q-exact, dictionary, curvature, P4
-- **Notes.** Нет STATUS-заголовка. Ручной счётчик regge_dict_count := 8, но фактический счёт Qed = 7 (drift: counter 8, actual 7). deficit_angle/deficit_flat импортируются из process.ProcessRegge.
+- **Notes.** Нет STATUS-заголовка. Ручной счётчик regge_dict_count := 8, но фактический счёт Qed = 7 (drift: counter 8, actual 7). deficit_angle/deficit_flat импортируются из process.ProcessRegge. 24.12.2026 (вопрос 587): определение-счётчик `regge_dict_count := 8` убрано — число не равнялось числу доказанных утверждений файла (7); на его месте комментарий.
 
-**Lemmas (11):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
@@ -23108,7 +23082,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `deviation_flat` | Lemma | нулевая кривизна ⟹ нулевая девиация при любом d |
 | `deviation_concrete` | Lemma | R=22/21, d=1 ⟹ девиация 22/21 |
 | `regge_dictionary` | Theorem | ★ свод: плоская плотность=0 ∧ значение5=22000/9093 ∧ deficit_angle 6 = 0 |
-| `regge_dict_count` | Definition | ручной счётчик := 8 (не Qed-счёт; завышает: фактически 7 Qed) |
 
 **Key lemmas (deep):**
 
@@ -23163,9 +23136,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ собственные значения трансфер-матрицы t_j(β,M)=I_{2j}-I_{2j+2} (точные рациональные, из CharacterTransfer); спин j ∈ nat. _Roles:_ E_j = 1 - t_j/t_0 — «энергия» спин-j состояния; наклон Редже α' = 1/E_1; парциальная волна (2j+1)·(t_j/t_0); основное состояние j=0 = опорный ноль/единица. _Rules:_ regge_energy 0 = 0 (field, lra) при t_0>0; partial_wave 0 = 1 (field) при t_0>0; деление на t_0 требует t_0≠0. _P4:_ построение «спектр спинов из конечной трансфер-матрицы» — Element-сторона: каждое t_j рационально и вычислимо за конечный акт. Линейность E(j) (струнная картина) и предел j→∞ (Veneziano) были бы role-limit, но проверяются лишь на словах (комментарии о j=0,1,2).
 - **Classical counterpart.** Теория Редже-полюсов и парциально-волновое разложение: E(j) (траектория Редже), наклон α'=Δj/ΔE, амплитуда = Σ_j (2j+1) a_j(E). Здесь — рациональная конструкция E_j и парциальных волн из точных собственных значений трансфер-матрицы SU(2)-Wilson (t_j = I_{2j}-I_{2j+2}), но ДОКАЗАНЫ только нормировки j=0; линейность траектории, наклон 1/E_1, струнная связь α'=1/(2πσ) — определены/прокомментированы, не выведены.
 - **Tags.** regge, lattice-gauge, transfer-matrix, partial-wave, normalization, over-branding-risk
-- **Notes.** Нет STATUS-заголовка. regge_count := 4, фактический счёт Qed = 3 (drift: counter 4, actual 3). regge_slope определён, но не имеет ни одной леммы. Линейность/Veneziano — только комментарии.
+- **Notes.** Нет STATUS-заголовка. regge_count := 4, фактический счёт Qed = 3 (drift: counter 4, actual 3). regge_slope определён, но не имеет ни одной леммы. Линейность/Veneziano — только комментарии. 24.12.2026 (вопрос 587): определение-счётчик `regge_count := 4` убрано — число не равнялось числу доказанных утверждений файла (3); на его месте комментарий.
 
-**Lemmas (7):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
@@ -23175,7 +23148,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `partial_wave` | Definition | парциальная волна = (2j+1)·(t_j/t_0) |
 | `pw_j0` | Lemma | ★ при t_0>0: partial_wave 0 = 1 (нормировка, field) |
 | `regge_foundation` | Theorem | ★ свод: (t_0>0 ⟹ E_0=0) ∧ (t_0>0 ⟹ pw_0=1) |
-| `regge_count` | Definition | ручной счётчик := 4 (завышает: фактически 3 Qed) |
 
 **Key lemmas (deep):**
 
@@ -27961,8 +27933,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ рациональные числа Q: δρ_1l=1274/144672, m_W²/m_Z² на разных порядках, эксп. 7780/10000. _Roles:_ порядок петли (tree/1-loop/2-loop) = роль-ярус; δρ = роль-поправка; экспериментальное значение = референс-роль. _Rules:_ δρ_2l := δρ_1l·δρ_1l (геометрическое затухание петель); m_W²/m_Z² на порядке = сумма предыдущего и поправки. _P4:_ это КОНЕЧНАЯ рациональная арифметика (Element-сторона): все значения — точные Q, vm_compute завершается; «2-петлевая структура» здесь моделируется возведением в квадрат, а не вычислением бесконечного петлевого ряда — настоящий петлевой предел (exp/ряд) остался бы role-limit в духе D1_LoopExpansion.
 - **Classical counterpart.** Параметр ρ и поправка δρ к m_W²/m_Z² в электрослабой теории (Veltman; 2-петлевые поправки к ρ — Djouadi и др.). ОТЛИЧИЕ И ПРЕДУПРЕЖДЕНИЕ: здесь НЕ вычисляется полевая 2-петлевая диаграмма — δρ_1l задано рациональным числом 1274/144672, а δρ_2l определено как (δρ_1l)² по аналогии «каждая петля ≈ α/4π × предыдущая»; доказывается лишь рациональная арифметика (положительность, малость, монотонность).
 - **Tags.** stdlib, applied-physics, electroweak, W-mass, loop-expansion, rational, over-branding, exposition
+- **Notes.** 24.12.2026 (вопрос 587): определение-счётчик `two_loop_mw_count := 9` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий.
 
-**Lemmas (15):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
@@ -27980,7 +27953,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `tree_error_mw` | Lemma | \|древесное − эксп\| == 1140/130000 (vm_compute) |
 | `oneloop_error_mw` | Lemma | перепись 1-петлевой ошибки через явное Q |
 | `two_loop_mw` | Theorem | ★ итог: δρ_2l > 0 ∧ < 1/10000 ∧ < δρ_1l |
-| `two_loop_mw_count` | Definition | счётчик := 9%nat (НЕ совпадает с фактич. 8 Qed) |
 
 **Key lemmas (deep):**
 
@@ -28003,8 +27975,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ рациональные поправки: δsin²_2l=1/9000000, δρ_2l, gap·κ² = (289/384)·(1/10)² = 289/38400. _Roles:_ наблюдаемая (sin²θ_W / m_W²/m_Z² / gap) = роль; порядок петли = роль-ярус; κ = роль-параметр гравитации. _Rules:_ gap_2loop_correction gap κ := gap·κ·κ; синтез = конъюнкция «мало ∧ убывает» по трём наблюдаемым. _P4:_ конечная Q-арифметика (Element): все поправки — точные рациональные, vm_compute завершается; «новое предсказание» gap·κ² — конечное произведение, а не вычисленный гравитационно-петлевой интеграл; подлинный петлевой ряд оставался бы role-limit.
 - **Classical counterpart.** 2-петлевые электрослабые предсказания для sin²θ_W, ρ/m_W²/m_Z² (PDG; точные расчёты — Awramik–Czakon–Freitas). ОТЛИЧИЕ И ПРЕДУПРЕЖДЕНИЕ: файл лишь СОБИРАЕТ ранее посаженные рациональные поправки (δsin²_2l из TwoLoopWeinberg, δρ_2l из TwoLoopMW) и добавляет «новую» поправку gap·κ²; ни одна не выведена из полевой теории — доказывается только их малость и монотонность. Таблица «Tree/1-loop/2-loop/Experiment» в комментарии — не теоремы.
 - **Tags.** stdlib, applied-physics, electroweak, weinberg-angle, W-mass, mass-gap, synthesis, over-branding, exposition
+- **Notes.** 24.12.2026 (вопрос 587): определение-счётчик `two_loop_synthesis_count := 6` убрано — число не равнялось числу доказанных утверждений файла (5); на его месте комментарий.
 
-**Lemmas (7):**
+**Lemmas (6):**
 
 | name | kind | role |
 |---|---|---|
@@ -28014,7 +27987,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `gap_2loop_positive` | Lemma | 0 < поправка (через значение; lra) |
 | `two_loop_complete` | Theorem | ★ все три 2-петлевые поправки малы: δsin²<1/10⁶ ∧ δρ²<1/10⁴ ∧ gap·κ²<1/100 |
 | `loop_expansion_converges` | Theorem | ★ каждая 2-петлевая < своей 1-петлевой ∧ gap·κ²>0 (затухание ряда) |
-| `two_loop_synthesis_count` | Definition |  |
 
 **Key lemmas (deep):**
 

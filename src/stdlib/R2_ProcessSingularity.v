@@ -67,4 +67,4 @@ Proof.
   - exact minimum_radius.
 Qed.
 
-Definition r2_sing_count := 10%nat.
+(* 24.12.2026: the counter r2_sing_count := 10 was removed: it did not equal the number of statements proved in this file (9). *)

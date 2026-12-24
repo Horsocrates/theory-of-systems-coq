@@ -25,4 +25,4 @@ Theorem post_newtonian :
   V_eff 5 10 1 19 == V_newton 5 10 1 19 + V_1pn_correction 5 10 1 19 /\
   V_1pn_correction 5 10 1 19 < 0.
 Proof. split; [exact V_decomposition_20|exact V_1pn_negative]. Qed.
-Definition pn_count := 7%nat.
+(* 24.12.2026: the counter pn_count := 7 was removed: it did not equal the number of statements proved in this file (4). *)

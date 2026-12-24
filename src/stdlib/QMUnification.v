@@ -53,4 +53,4 @@ Proof.
   - exact meas_prob_nonneg.
 Qed.
 
-Definition qm_unification_count := 9%nat.
+(* 24.12.2026: the counter qm_unification_count := 9 was removed: it did not equal the number of statements proved in this file (8). *)

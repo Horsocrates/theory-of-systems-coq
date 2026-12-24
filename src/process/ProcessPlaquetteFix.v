@@ -60,4 +60,4 @@ Proof.
   - exact plaq_b5_M3_valid.
 Qed.
 
-Definition fix_count := 10%nat.
+(* 24.12.2026: the counter fix_count := 10 was removed: it did not equal the number of statements proved in this file (9). *)

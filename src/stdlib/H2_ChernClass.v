@@ -115,4 +115,4 @@ Proof.
   - exact torus_total_chern.
 Qed.
 
-Definition chern_class_count := 15%nat.
+(* 24.12.2026: the counter chern_class_count := 15 was removed: it did not equal the number of statements proved in this file (11). *)

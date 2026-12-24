@@ -49,4 +49,4 @@ Proof.
   - exact os3_toy_facts_hold.
 Qed.
 
-Definition synth_cleanup3_count := 7%nat.
+(* 24.12.2026: the counter synth_cleanup3_count := 7 was removed: it did not equal the number of statements proved in this file (6). *)

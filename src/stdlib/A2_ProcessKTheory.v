@@ -138,4 +138,4 @@ Proof.
   - exact k0_add_neg.
 Qed.
 
-Definition k_theory_count := 15%nat.
+(* 24.12.2026: the counter k_theory_count := 15 was removed: it did not equal the number of statements proved in this file (13). *)

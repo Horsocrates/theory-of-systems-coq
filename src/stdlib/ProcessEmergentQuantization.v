@@ -67,4 +67,4 @@ Proof.
   - exact transfer_eigenvalue_value.
 Qed.
 
-Definition emergent_quant_count := 7%nat.
+(* 24.12.2026: the counter emergent_quant_count := 7 was removed: it did not equal the number of statements proved in this file (6). *)

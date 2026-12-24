@@ -29,4 +29,4 @@ Theorem gauge_gravity_unified :
   qg_boltzmann 6 0%nat 0%nat 1 == 1.
 Proof. split; [exact unified_positive | exact planck_gauge_grav]. Qed.
 
-Definition gg_qg_count := 5%nat.
+(* 24.12.2026: the counter gg_qg_count := 5 was removed: it did not equal the number of statements proved in this file (4). *)

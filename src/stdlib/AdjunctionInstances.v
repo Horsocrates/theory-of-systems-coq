@@ -47,4 +47,4 @@ Proof. exact id_is_adjunction. Qed.
 Theorem id_adj_defect : forall C, adj_defect_type (id_adjunction C).
 Proof. exact id_is_adjunction. Qed.
 
-Definition adj_instances_count := 4%nat.
+(* 24.12.2026: the counter adj_instances_count := 4 was removed: it did not equal the number of statements proved in this file (3). *)

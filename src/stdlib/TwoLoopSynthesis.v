@@ -56,4 +56,4 @@ Proof.
   - exact gap_2loop_positive.
 Qed.
 
-Definition two_loop_synthesis_count := 6%nat.
+(* 24.12.2026: the counter two_loop_synthesis_count := 6 was removed: it did not equal the number of statements proved in this file (5). *)

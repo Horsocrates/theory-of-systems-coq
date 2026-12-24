@@ -55,4 +55,4 @@ Proof.
   - exact delta_rho_2l_lt_1l.
 Qed.
 
-Definition two_loop_mw_count := 9%nat.
+(* 24.12.2026: the counter two_loop_mw_count := 9 was removed: it did not equal the number of statements proved in this file (8). *)

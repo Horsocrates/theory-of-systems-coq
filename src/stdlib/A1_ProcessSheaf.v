@@ -93,4 +93,4 @@ Proof.
   intros. unfold process_add. lra.
 Qed.
 
-Definition process_sheaf_count := 10%nat.
+(* 24.12.2026: the counter process_sheaf_count := 10 was removed: it did not equal the number of statements proved in this file (8). *)

@@ -199,4 +199,4 @@ Proof.
   unfold qi_eq. simpl. split; ring.
 Qed.
 
-Definition qi_power_series_count := 28%nat.
+(* 24.12.2026: the counter qi_power_series_count := 28 was removed: it did not equal the number of statements proved in this file (21). *)

@@ -58,4 +58,4 @@ Proof.
   - exact deficit_flat.
 Qed.
 
-Definition r1_count := 12%nat.
+(* 24.12.2026: the counter r1_count := 12 was removed: it did not equal the number of statements proved in this file (10). *)

@@ -28,8 +28,7 @@
       {"name": "locality", "kind": "Lemma", "role": "процесс определяется своими усечениями (f==g поточечно => усечения равны)"},
       {"name": "const_section", "kind": "Definition", "role": "постоянное сечение := const_process q"},
       {"name": "restrict_const", "kind": "Lemma", "role": "усечение постоянного сечения == q"},
-      {"name": "sheaf_ring_structure", "kind": "Lemma", "role": "глобальные сечения образуют кольцо: process_add f g K == f K + g K"},
-      {"name": "process_sheaf_count", "kind": "Definition", "role": "самосчёт := 10 (НЕ Qed; фактических Qed = 8)"}
+      {"name": "sheaf_ring_structure", "kind": "Lemma", "role": "глобальные сечения образуют кольцо: process_add f g K == f K + g K"}
     ],
     "key_lemmas": [
       {"name": "restrict_add", "analysis": "Несущая совместимость: restrict — кольцевой гомоморфизм по сложению (и, симметрично, restrict_mul — по умножению). Это и есть всё содержание 'структурного пучка' здесь: ограничение перестановочно с операциями ProcessRing. Доказательство — unfold + lra, потому что сечение и его усечение совпадают поточечно. Классически это нетривиальное свойство дескента; здесь оно вырождено, т.к. база Spec дискретна и каждое сечение глобально по построению.", "tags": ["sheaf", "restriction", "ring-hom", "trivial"]},
@@ -42,7 +41,7 @@
       "caveat": "Полностью классический материал (структурный пучок на Spec, Hartshorne). База Spec тут дискретна (~ N) и тривиальна: склейка и локальность вырождены, нет настоящей топологии/дескента/пучкования. Заголовок STATUS заявляет 10 Qed, фактически 8 (определение-самосчёт process_sheaf_count:=10 не есть Qed). Содержание сводится к тому, что restrict — кольцевой гомоморфизм."
     },
     "tags": ["sheaf", "algebraic-geometry", "process", "ProcessRing", "P4", "exposition"],
-    "notes": "Header says 10 Qed, actual 8 (the trailing 'process_sheaf_count := 10' is a self-reported tally, not a proof). 0 own axioms/parameters."
+    "notes": "Header says 10 Qed, actual 8 (the trailing 'process_sheaf_count := 10' is a self-reported tally, not a proof). 0 own axioms/parameters. 24.12.2026 (вопрос 587): определение-счётчик `process_sheaf_count := 10` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий."
   },
   {
     "num": 1072,
@@ -76,8 +75,7 @@
       {"name": "spec_injective", "kind": "Lemma", "role": "★ K1|->ideal инъективно: равные идеалы => K1=K2"},
       {"name": "spec_point_is_proper", "kind": "Lemma", "role": "каждый K даёт собственный идеал (Spec >= N)"},
       {"name": "eval_additive", "kind": "Lemma", "role": "вычисление аддитивно: (f+g) K == f K + g K"},
-      {"name": "eval_multiplicative", "kind": "Lemma", "role": "вычисление мультипликативно: (f*g) K == f K * f K... == f K * g K"},
-      {"name": "spec_process_ring_count", "kind": "Definition", "role": "самосчёт := 15 (НЕ Qed; фактических Qed = 13)"}
+      {"name": "eval_multiplicative", "kind": "Lemma", "role": "вычисление мультипликативно: (f*g) K == f K * f K... == f K * g K"}
     ],
     "key_lemmas": [
       {"name": "spec_injective", "analysis": "Несущий факт мини-нити: отображение K |-> eval_ideal K инъективно, поэтому Spec(ProcessRing) содержит хотя бы N различных точек. Доказательство опирается на spec_points_distinct, где явный свидетель = характеристическая функция (0 в K1, 1 в K2). Это процессное прочтение классической биекции 'точка <-> идеал обнуления'; различие — база дискретна (N), а 'максимальность' лишь приближается слабым свидетелем, а не полным 'факторкольцо = поле'.", "tags": ["spec", "injective", "evaluation-ideal", "points"]},
@@ -90,7 +88,7 @@
       "caveat": "Классическая алгебраическая геометрия (Spec, идеалы точек обнуления, Nullstellensatz-словарь). База дискретна и тривиальна; 'максимальность' дана лишь слабым стадийным свидетелем (eval_combination_at_stage), а не как 'факторкольцо — поле'; сюръективность Spec на ВСЕ простые/максимальные идеалы НЕ установлена. Заголовок STATUS заявляет 15 Qed, фактически 13 (spec_process_ring_count:=15 — не Qed)."
     },
     "tags": ["spec", "algebraic-geometry", "ideal", "process", "ProcessRing", "P4", "methods"],
-    "notes": "Header says 15 Qed, actual 13 (the trailing 'spec_process_ring_count := 15' is a self-reported tally, not a proof). 0 own axioms/parameters. eval_multiplicative's stated body uses 'f K * g K' (correct); the source proof goes via process_mul/ring."
+    "notes": "Header says 15 Qed, actual 13 (the trailing 'spec_process_ring_count := 15' is a self-reported tally, not a proof). 0 own axioms/parameters. eval_multiplicative's stated body uses 'f K * g K' (correct); the source proof goes via process_mul/ring. 24.12.2026 (вопрос 587): определение-счётчик `spec_process_ring_count := 15` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий."
   },
   {
     "num": 1073,
@@ -153,8 +151,7 @@
       {"name": "magnetic_flux", "kind": "Definition", "role": "магнитный поток := 2*(22/7)*inject_Z n (22/7 ~ pi)"},
       {"name": "flux_unit", "kind": "Lemma", "role": "magnetic_flux 1 == 44/7 (vm_compute)"},
       {"name": "flux_zero", "kind": "Lemma", "role": "magnetic_flux 0 == 0 (vm_compute)"},
-      {"name": "monopole_class", "kind": "Theorem", "role": "сводка: monopole_charge 1=1 /\\ magnetic_flux 0==0"},
-      {"name": "a2_mono_count", "kind": "Definition", "role": "самосчёт := 5 (НЕ Qed; фактических Qed = 4)"}
+      {"name": "monopole_class", "kind": "Theorem", "role": "сводка: monopole_charge 1=1 /\\ magnetic_flux 0==0"}
     ],
     "key_lemmas": [
       {"name": "dirac_quantization", "analysis": "Названо 'квантованием Дирака', но утверждение — monopole_charge n = n, то есть тождество (доказательство reflexivity). Условие квантования Дирака (e*g целочисленно из односвязности калибровочного расслоения) здесь НЕ выводится: целочисленность заложена в тип Z с самого начала. Это самый прямой пример оверклейма по имени в кластере.", "tags": ["monopole", "identity", "stub", "over-branding"]},
@@ -167,7 +164,7 @@
       "caveat": "ОВЕР-БРЕНДИНГ: 'dirac_quantization' — это тривиальное n=n, а не вывод квантования Дирака e*g=2*pi*n из калибровочного расслоения; pi подменена 22/7, так что поток 44/7 НЕ есть физическое 2*pi. Без STATUS-заголовка; внутренний a2_mono_count:=5 расходится с фактическими 4 Qed. Чистая декларация с рациональным плейсхолдером."
     },
     "tags": ["monopole", "Dirac-quantization", "flux", "pi-surrogate", "stub", "exposition", "over-branding"],
-    "notes": "No STATUS header. Internal tally a2_mono_count := 5 disagrees with the actual 4 Qed (drift). 22/7 used as a rational stand-in for pi, so flux values are rational placeholders, not physical 2*pi multiples. 0 own axioms/parameters. Over-branding flag."
+    "notes": "No STATUS header. Internal tally a2_mono_count := 5 disagrees with the actual 4 Qed (drift). 22/7 used as a rational stand-in for pi, so flux values are rational placeholders, not physical 2*pi multiples. 0 own axioms/parameters. Over-branding flag. 24.12.2026 (вопрос 587): определение-счётчик `a2_mono_count := 5` убрано — число не равнялось числу доказанных утверждений файла (4); на его месте комментарий."
   },
   {
     "num": 1075,
@@ -208,8 +205,7 @@
       {"name": "k0_R3_rank", "kind": "Lemma", "role": "rank k0_R3 = 3"},
       {"name": "k0_virtual", "kind": "Definition", "role": "виртуальное расслоение [R^3]-[R^1] := mkK0 3 1"},
       {"name": "k0_virtual_rank", "kind": "Lemma", "role": "rank k0_virtual = 2"},
-      {"name": "k0_group_structure", "kind": "Theorem", "role": "★ сводка абелевой группы: rank 0=0 /\\ аддитивность /\\ обратный"},
-      {"name": "k_theory_count", "kind": "Definition", "role": "самосчёт := 15 (НЕ Qed; фактических Qed = 13)"}
+      {"name": "k0_group_structure", "kind": "Theorem", "role": "★ сводка абелевой группы: rank 0=0 /\\ аддитивность /\\ обратный"}
     ],
     "key_lemmas": [
       {"name": "k0_group_structure", "analysis": "Сводная теорема: K0 — абелева группа, заверенная через три факта (rank 0=0, аддитивность ранга, существование обратного по рангу). Все доказываются destruct + simpl + lia, потому что K0Class здесь = пара nat, а k0_rank = plus - minus в Z. Это корректное, но вырожденное K-теоретическое построение: вся структура снимается рангом, т.е. K0(ProcessRing) трактуется как ровно Z, без настоящей проективности или нетривиальных классов (которые и есть суть K-теории).", "tags": ["K-theory", "Grothendieck-group", "rank", "abelian-group"]},
@@ -222,7 +218,7 @@
       "caveat": "Классическая алгебраическая K-теория (K_0 как группа Гротендика проективных модулей, ранг-гомоморфизм). Здесь 'модуль' редуцирован к своему nat-рангу: K_0 фактически отождествлён с Z, настоящей проективности/нетривиальных классов нет, а связь с ProcessVec/ProcessModule только декларативна. Заголовок STATUS заявляет 15 Qed, фактически 13 (k_theory_count:=15 — не Qed)."
     },
     "tags": ["K-theory", "Grothendieck-group", "rank", "process", "ProcessRing", "algebra", "methods"],
-    "notes": "Header says 15 Qed, actual 13 (the trailing 'k_theory_count := 15' is a self-reported tally, not a proof). 0 own axioms/parameters. K0 is effectively identified with Z via the rank; the ProcessModule import is backdrop only."
+    "notes": "Header says 15 Qed, actual 13 (the trailing 'k_theory_count := 15' is a self-reported tally, not a proof). 0 own axioms/parameters. K0 is effectively identified with Z via the rank; the ProcessModule import is backdrop only. 24.12.2026 (вопрос 587): определение-счётчик `k_theory_count := 15` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий."
   },
 {
     "num": 1076,
@@ -368,8 +364,7 @@
     "lemmas": [
       {"name": "identity_is_adj", "kind": "Theorem", "role": "is_adjunction (id_adjunction C) (реэкспорт id_is_adjunction)"},
       {"name": "all_adjunctions_use_same_def", "kind": "Theorem", "role": "заявляет 'все три используют одно определение', тело = is_adjunction(id_adjunction C)"},
-      {"name": "id_adj_defect", "kind": "Theorem", "role": "adj_defect_type (id_adjunction C) — нулевой дефект тождества (= id_is_adjunction)"},
-      {"name": "adj_instances_count", "kind": "Definition", "role": "литеральная константа 4%nat (плейсхолдер-счётчик)"}
+      {"name": "id_adj_defect", "kind": "Theorem", "role": "adj_defect_type (id_adjunction C) — нулевой дефект тождества (= id_is_adjunction)"}
     ],
     "key_lemmas": [
       {"name": "all_adjunctions_use_same_def", "analysis": "Главный over-branding файла: теорема, чьё ИМЯ утверждает, что три различные сопряжённости (тождество, Level embed-|forget, Geom<->Gauge) суть инстансы одного record и потому их дефекты сравнимы — но тело снова доказывает лишь is_adjunction(id_adjunction C). Level- и GG-сопряжения существуют только в комментариях; ни их функторы, ни unit/counit в файле не определены. Намерение (унификация дефектов) разумно, но формально НЕ реализовано здесь.", "tags": ["over-branding", "comments-not-code", "unification-claimed"]},
@@ -383,7 +378,7 @@
       "caveat": "Сильный over-branding: имена теорем (all_adjunctions_use_same_def) обещают унификацию трёх сопряжённостей, но Level и Geom<->Gauge присутствуют ЛИШЬ в комментариях — здесь не построены и не импортированы. Все три Qed = тождественный случай. Субаддитивность дефекта не формализована. adj_instances_count:=4 — литерал. Нет STATUS-заголовка; фактически 3 Qed."
     },
     "tags": ["category-theory", "adjunction", "instances", "defect", "over-branding", "comments-not-code", "exposition"],
-    "notes": "No STATUS-header Qed claim; actual Qed. count = 3. 0 own Axiom/Parameter. Over-branding: theorem names promise three adjunction instances + defect composition, but only the identity adjunction is formalized; Level and Geom<->Gauge are comment-only. adj_instances_count := 4%nat is a literal placeholder."
+    "notes": "No STATUS-header Qed claim; actual Qed. count = 3. 0 own Axiom/Parameter. Over-branding: theorem names promise three adjunction instances + defect composition, but only the identity adjunction is formalized; Level and Geom<->Gauge are comment-only. adj_instances_count := 4%nat is a literal placeholder. 24.12.2026 (вопрос 587): определение-счётчик `adj_instances_count := 4` убрано — число не равнялось числу доказанных утверждений файла (3); на его месте комментарий."
   },
   {
     "num": 1080,
@@ -1483,8 +1478,7 @@
       {"name": "sphere_genus", "kind": "Lemma", "role": "2-2*0=2 (chi сферы, lia)"},
       {"name": "torus_genus", "kind": "Lemma", "role": "2-2*1=0 (chi тора, lia)"},
       {"name": "genus2_euler", "kind": "Lemma", "role": "2-2*2=-2 (chi рода 2, lia)"},
-      {"name": "chain_complex_foundation", "kind": "Theorem", "role": "★ сводка: d1.d2=0 (3 элемента треугольника) + Эйлер тетраэдра/икосаэдра"},
-      {"name": "chain_complex_count", "kind": "Definition", "role": "маркер := 16 (НЕ совпадает с 14 фактическими Qed)"}
+      {"name": "chain_complex_foundation", "kind": "Theorem", "role": "★ сводка: d1.d2=0 (3 элемента треугольника) + Эйлер тетраэдра/икосаэдра"}
     ],
     "key_lemmas": [
       {"name": "chain_complex_foundation", "analysis": "Капстоун: d1.d2=0 на трёх элементах граничной матрицы треугольника (через mat_mul_entry с vm_compute) плюс два эйлеровых равенства Z. Это честный минимальный свидетель фундаментального соотношения 'граница границы = 0' на ОДНОМ 2-симплексе; общая теорема d^2=0 (для любого симплициального комплекса) НЕ формализована. Эйлеровы конъюнкты — арифметика lia, не подсчёт из триангуляции. Классика (симплициальные комплексы); ценность экспозиционная.", "tags": ["boundary-squared", "single-instance", "euler", "exposition"]},
@@ -1497,7 +1491,7 @@
       "caveat": "Всё классично (симплициальные цепные комплексы, d^2=0, формула Эйлера V-E+F=2-2g). d^2=0 проверено ЛИШЬ на ОДНОМ объекте (треугольник, 3 элемента) — общая теорема отсутствует; эйлеровы 'теоремы' — голые арифметические равенства lia (4-6+4=2, 12-30+20=2), не выведенные из комплекса и не подсчитанные из триангуляции. Гомологии (ker/im), числа Бетти — отсутствуют. БЕЗ STATUS-заголовка (только заглавный комментарий 'Chain complexes over Q'); финальный маркер chain_complex_count:=16 НЕ совпадает с 14 фактическими Qed."
     },
     "tags": ["algebraic-topology", "chain-complex", "boundary-squared", "euler-characteristic", "q-matrix", "methods"],
-    "notes": "No STATUS header (only a bare top comment), so no header Qed claim to compare; actual = 14 Qed, 0 Admitted, 0 own axioms. CAVEAT marker: the trailing 'Definition chain_complex_count := 16%nat' suggests 16 but the file has only 14 Qed (and ~24 lemmas+defs) -- treat 16 as an inaccurate self-count, not a Qed header. d1.d2=0 is verified only for the single triangle instance; Euler/genus lemmas are standalone integer identities."
+    "notes": "No STATUS header (only a bare top comment), so no header Qed claim to compare; actual = 14 Qed, 0 Admitted, 0 own axioms. CAVEAT marker: the trailing 'Definition chain_complex_count := 16%nat' suggests 16 but the file has only 14 Qed (and ~24 lemmas+defs) -- treat 16 as an inaccurate self-count, not a Qed header. d1.d2=0 is verified only for the single triangle instance; Euler/genus lemmas are standalone integer identities. 24.12.2026 (вопрос 587): определение-счётчик `chain_complex_count := 16` убрано — число не равнялось числу доказанных утверждений файла (14); на его месте комментарий."
   },
   {
     "num": 1104,
@@ -1676,8 +1670,7 @@
       {"name": "hall_0", "kind": "Lemma", "role": "hall_conductance 0 = 0 (через hall_trivial)"},
       {"name": "hall_1", "kind": "Lemma", "role": "hall_conductance 1 = 7/44 (через hall_topological)"},
       {"name": "hall_2", "kind": "Lemma", "role": "hall_conductance 2 = 7/22 (field)"},
-      {"name": "ssh_gap_and_hall_values", "kind": "Theorem", "role": "★ сводка: щель замыкается при t1=t2, открыта иначе, проводимость 0,7/44,7/22"},
-      {"name": "chern_count", "kind": "Definition", "role": "счётчик := 9 (метаданные, не математика)"}
+      {"name": "ssh_gap_and_hall_values", "kind": "Theorem", "role": "★ сводка: щель замыкается при t1=t2, открыта иначе, проводимость 0,7/44,7/22"}
     ],
     "key_lemmas": [
       {"name": "trivial_gap_value", "analysis": "Содержательное наблюдение пары trivial_gap_value/topo_gap_value: обе фазы (t1>t2 и t2>t1) дают ОДИНАКОВУЮ щель 1/4 при k=π, т.е. локальная спектральная величина не различает топологию — различает её только глобальный инвариант (число намотки/Чёрна). Это корректная иллюстрация идеи «топология ≠ локальный спектр». Но само число намотки здесь не вычисляется: c1=0 vs 1 утверждается комментарием, не леммой.", "tags": ["ssh", "topology", "gap", "same-value-different-phase"]},
@@ -1690,7 +1683,8 @@
       "claim": "Рациональная (над ℚ) иллюстрация SSH: одинаковая щель в обеих фазах при k=π, плюс целочисленно-кратная «холловская проводимость» 7c1/44 для c1=0,1,2.",
       "caveat": "Стандартная физика топологических изоляторов (SSH, bulk-boundary, IQHE). Число Чёрна и число краевых мод — ВХОДЫ, не выводы (edge_count_id = тождество); π→22/7. Заголовок «Integer quantum Hall σ_xy=n·e²/h» оверклеймовый: квантование по построению, не выведено. Вся реальная работа — в импортируемом BlochHamiltonian.v. Файл без STATUS-заголовка."
     },
-    "tags": ["physics", "topology", "ssh", "chern", "quantum-hall", "rational-pi", "over-branding", "toy-model"]
+    "tags": ["physics", "topology", "ssh", "chern", "quantum-hall", "rational-pi", "over-branding", "toy-model"],
+    "notes": "24.12.2026 (вопрос 587): определение-счётчик `chern_count := 9` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий."
   },
   {
     "num": 1108,
@@ -3998,8 +3992,7 @@
       {"name": "deficit_flat_cc", "kind": "Lemma", "role": "плоское пространство: deficit_angle_cc 6 == 0 ТОЧНО"},
       {"name": "schwarz_K14", "kind": "Lemma", "role": "schwarzschild_factor_cc 5 1 14 == 1/3 (vm_compute)"},
       {"name": "inverse_square_and_two_equalities", "kind": "Theorem", "role": "★ W9: континуумный предел — позитивность ∧ убывание ∧ eventually-small ∧ плоский точно ∧ Шварцшильд точно"},
-      {"name": "inverse_square_values_and_flat_angle", "kind": "Theorem", "role": "сводка: скорость 1/(K+1)² ∧ монотонность ∧ плоский точно"},
-      {"name": "continuum_convergence_count", "kind": "Definition", "role": "счётчик := 20%nat (НЕВЕРЕН: фактически 18 Qed)"}
+      {"name": "inverse_square_values_and_flat_angle", "kind": "Theorem", "role": "сводка: скорость 1/(K+1)² ∧ монотонность ∧ плоский точно"}
     ],
     "key_lemmas": [
       {"name": "convergence_decreasing", "analysis": "Несущая лемма: error C/(K+1)² строго убывает по K. Доказательство — общая Qdiv_lt_when_denom_larger (бо́льший знаменатель = меньшая дробь) поверх SK_sq_increasing (квадраты растут, nia). Вместе с conv_positive и eventually-small это формализует «континуум как сходящийся процесс уточнений»: каждая решётка Element-конечна, ошибка строго убывает, но точный предел — role-limit. Сама скорость O(l²) = O(1/K²) ПОСТУЛИРОВАНА (это определение convergence_at_K), а не выведена из геометрии Редже — честный зазор: файл доказывает СВОЙСТВА заявленной скорости, не её происхождение.", "tags": ["convergence", "monotone", "rate", "process", "continuum-limit"]},
@@ -4013,7 +4006,7 @@
       "caveat": "Стандартная Редже-сходимость O(l²); ничего нового в геометрии. ОВЕРБРЕНДИНГ-РИСК: прежнее имя W9_closed (ныне inverse_square_and_two_equalities) и слова «Regge→Einstein/continuum limit» обещают вывод предела ОТО, тогда как файл лишь доказывает арифметические СВОЙСТВА ПОСТУЛИРОВАННОЙ скорости 1/(K+1)² + два изолированных vm_compute-значения; уравнения Эйнштейна и происхождение O(l²) НЕ затронуты. ДРЕЙФ: STATUS-заголовок и continuum_convergence_count заявляют 20 Qed, фактически 18."
     },
     "tags": ["regge", "convergence", "continuum-limit", "process", "monotone", "gravity", "rational-only", "over-branding-risk", "header-drift"],
-    "notes": "Header STATUS says '20 Qed', actual count is 18 Qed (drift). The in-file Definition continuum_convergence_count := 20%nat also asserts the wrong 20. 0 Admitted, 0 axioms. ProcessRegge/ProcessSchwarzschildRegge definitions are replicated locally (no import)."
+    "notes": "Header STATUS says '20 Qed', actual count is 18 Qed (drift). The in-file Definition continuum_convergence_count := 20%nat also asserts the wrong 20. 0 Admitted, 0 axioms. ProcessRegge/ProcessSchwarzschildRegge definitions are replicated locally (no import). 24.12.2026 (вопрос 587): определение-счётчик `continuum_convergence_count := 20` убрано — число не равнялось числу доказанных утверждений файла (18); на его месте комментарий."
   },
   {
     "num": 1159,
@@ -4744,8 +4737,7 @@
       {"name": "cauchy_gap_0", "kind": "Lemma", "role": "зазор 0 (1/10) == 1/10"},
       {"name": "cauchy_gap_1", "kind": "Lemma", "role": "зазор 1 (1/10) == 1/200"},
       {"name": "cauchy_gap_shrinks", "kind": "Lemma", "role": "★ зазор 1 < зазор 0 (Коши-сжатие)"},
-      {"name": "loop_sums_tenth_comparisons", "kind": "Theorem", "role": "★ свод: монотонность 01,12 + S_3<1106/1000 + зазор сжимается"},
-      {"name": "loop_convergence_count", "kind": "Definition", "role": "счётчик := 15 (расходится с фактическими 14 Qed)"}
+      {"name": "loop_sums_tenth_comparisons", "kind": "Theorem", "role": "★ свод: монотонность 01,12 + S_3<1106/1000 + зазор сжимается"}
     ],
     "key_lemmas": [
       {"name": "lps_bounded_3", "analysis": "Главный 'сходимостный' факт: четвёртая частичная сумма экспоненциального ряда при g=1/10 равна 6631/6000 и строго меньше 1106/1000 ≈ e^0.1. Это финитная рациональная проверка одной точки одного ряда; настоящая теорема сходимости (любое N, любое допустимое g) не формулируется. Element-инстанс exp-ряда.", "tags": ["bound", "exp-series", "concrete-instance"]},
@@ -4759,7 +4751,7 @@
       "caveat": "Over-branding: 'convergence' и 'Cauchy property' установлены лишь как конечные рациональные неравенства при ОДНОМ значении g=1/10 (S_3 < e^0.1, 1/200<1/10), а не как общие теоремы (нет ε-N, нет предела). Стандартный exp-ряд. DRIFT: header и loop_convergence_count говорят 15, фактически 14 Qed."
     },
     "tags": ["exp-series", "convergence", "cauchy", "concrete-instance", "Q", "over-branding", "exposition"],
-    "notes": "DRIFT: header STATUS and 'loop_convergence_count := 15' claim 15 Qed; actual count is 14."
+    "notes": "DRIFT: header STATUS and 'loop_convergence_count := 15' claim 15 Qed; actual count is 14. 24.12.2026 (вопрос 587): определение-счётчик `loop_convergence_count := 15` убрано — число не равнялось числу доказанных утверждений файла (14); на его месте комментарий."
   },
   {
     "num": 1175,
@@ -4792,8 +4784,7 @@
       {"name": "loop_decreasing_23", "kind": "Lemma", "role": "lc 3 < lc 2 при g=1/10"},
       {"name": "derived_vs_loop_at_0", "kind": "Lemma", "role": "correction_level 0 1 == lc 0 (1/10) (мост к D1_DerivedFunctor)"},
       {"name": "term_1_at_tenth_le_tenth", "kind": "Lemma", "role": "lc 1 (1/10) <= 1/10 (1-петля ограничена связью)"},
-      {"name": "loop_expansion_framework", "kind": "Theorem", "role": "★ свод: R^0=1, R^1=1/10, R^2<R^1, R^3<R^2"},
-      {"name": "loop_expansion_count", "kind": "Definition", "role": "счётчик := 16 (расходится с фактическими 13 Qed)"}
+      {"name": "loop_expansion_framework", "kind": "Theorem", "role": "★ свод: R^0=1, R^1=1/10, R^2<R^1, R^3<R^2"}
     ],
     "key_lemmas": [
       {"name": "loop_decreasing_12", "analysis": "Содержательное ядро: при малой связи g=1/10 двухпетлевая поправка g^2/2=1/200 меньше однопетлевой g=1/10. Это конкретный факт про члены ряда Тейлора exp; 'убывание петель' = убывание g^n/n! при g<1. Корректно и финитно, но это переименование стандартного экспоненциального члена в 'n-петлевую поправку'.", "tags": ["loop-correction", "exp-term", "element"]},
@@ -4807,7 +4798,7 @@
       "caveat": "Over-branding: 'loop expansion', 'tree/n-loop level', 'from GG adjunction' — имена; реальное содержание = члены ряда Тейлора exp(g). Никаких диаграмм, сопряжения или суммирования; убывание проверено при ОДНОМ g=1/10. DRIFT: header и loop_expansion_count говорят 16, фактически 13 Qed."
     },
     "tags": ["exp-series", "loop-expansion", "perturbative", "naming-only", "concrete-instance", "Q", "over-branding", "exposition"],
-    "notes": "DRIFT: header STATUS and 'loop_expansion_count := 16' claim 16 Qed; actual count is 13."
+    "notes": "DRIFT: header STATUS and 'loop_expansion_count := 16' claim 16 Qed; actual count is 13. 24.12.2026 (вопрос 587): определение-счётчик `loop_expansion_count := 16` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий."
   },
 {
     "num": 1176,
@@ -5779,8 +5770,7 @@
       {"name": "bell_entropy_increasing", "kind": "Lemma", "role": "S_белл(1) < S_белл(2) (рост к ln 2)"},
       {"name": "bell_entropy_increasing2", "kind": "Lemma", "role": "S_белл(2) < S_белл(3)"},
       {"name": "bell_entropy_order_0", "kind": "Lemma", "role": "S_белл(0) = 0 — произведённое (незапутанное) состояние"},
-      {"name": "bell_entropy_orders_0_to_3", "kind": "Theorem", "role": "★ свод: значения S_белл при N=0..3 + положительность в одной конъюнкции"},
-      {"name": "entropy_count", "kind": "Definition", "role": "самоучётный счётчик := 14 (НЕ Qed; реальный Qed=15)"}
+      {"name": "bell_entropy_orders_0_to_3", "kind": "Theorem", "role": "★ свод: значения S_белл при N=0..3 + положительность в одной конъюнкции"}
     ],
     "key_lemmas": [
       {"name": "bell_entropy_orders_0_to_3", "analysis": "Капстоун файла: четыре точных рациональных значения энтропии Белла S(0)=0, S(1)=1/2, S(2)=5/8, S(3)=2/3 плюс положительность, собранные в одну конъюнкцию. Содержательно: незапутанное произведение даёт S=0, максимально запутанный белл даёт растущую к ln(2)≈0.693 последовательность. Это машинно-проверенная иллюстрация 'энтропия как процесс', а НЕ доказательство сходимости к ln 2 (предел лишь комментируется).", "tags": ["entropy", "bell-state", "process", "rational"]},
@@ -5794,7 +5784,7 @@
       "caveat": "Полностью классическое содержание (фон Нейман S=-Tr ρ ln ρ, S_белл=ln 2, ряд Меркатора для ln). Проверены лишь 4 порядка для ОДНОГО значения λ=1/2; сходимость к ln 2, 'area law' и 'S_max=ln(dim)' только закомментированы, не доказаны. Имя файла шире содержания (general von Neumann entropy НЕ формализована — только один белл). Самоучёт entropy_count=14 расходится с реальным Qed=15."
     },
     "tags": ["entropy", "von-neumann", "bell-state", "entanglement", "taylor", "process", "rational", "quantum"],
-    "notes": "Нет STATUS-заголовка с числом Qed, поэтому формальной шапочной дрифт-сверки нет; но самоучётный 'entropy_count := 14%nat' (строка 101) расходится с фактическим Qed=15 (entropy_count — Definition, не лемма). 0 собственных Axiom/Parameter."
+    "notes": "Нет STATUS-заголовка с числом Qed, поэтому формальной шапочной дрифт-сверки нет; но самоучётный 'entropy_count := 14%nat' (строка 101) расходится с фактическим Qed=15 (entropy_count — Definition, не лемма). 0 собственных Axiom/Parameter. 24.12.2026 (вопрос 587): определение-счётчик `entropy_count := 14` убрано — число не равнялось числу доказанных утверждений файла (15); на его месте комментарий."
   },
   {
     "num": 1197,
@@ -8205,8 +8195,7 @@
       {"name": "unified_positive", "kind": "Lemma", "role": "произведение положительных положительно (Qmult_lt_0_compat)"},
       {"name": "unified_factored", "kind": "Lemma", "role": "unified_Z Zg Zgr == Zg*Zgr (тривиальная факторизация)"},
       {"name": "planck_gauge_grav", "kind": "Lemma", "role": "qg_boltzmann 6 0 0 1 == 1 (плоский фактор при K=0; делегат flat_boltzmann_0_concrete)"},
-      {"name": "gauge_gravity_unified", "kind": "Theorem", "role": "★ свод: положительность Z_total для всех Zg,Zgr + одно планковское значение"},
-      {"name": "gg_qg_count", "kind": "Definition", "role": "счётчик := 5 (НЕ совпадает с фактическими 4 Qed; см. notes)"}
+      {"name": "gauge_gravity_unified", "kind": "Theorem", "role": "★ свод: положительность Z_total для всех Zg,Zgr + одно планковское значение"}
     ],
     "key_lemmas": [
       {"name": "gauge_gravity_unified", "analysis": "Заявленный капстоун 'gauge x gravity unified', но фактическое содержание — конъюнкция (forall Zg Zgr, 0<Zg->0<Zgr->0<Zg*Zgr) И одного конкретного больцмановского равенства =1 из QGPathIntegral. Первый конъюнкт — это положительность произведения положительных чисел; второй — единственное вычисленное значение в плоском случае. Имя сильно превосходит математику: ни калибровочная теория, ни гравитация, ни backreaction не выводятся.", "tags": ["over-branding", "trivial-product", "qg", "capstone"]},
@@ -8218,7 +8207,8 @@
       "claim": "Объявляет факторизованную статсумму Z=Z_gauge*Z_grav и доказывает её положительность (произведение положительных) плюс одно рациональное планковское больцмановское значение =1.",
       "caveat": "OVER-BRANDING: имя 'GaugeGravityQG / gauge_gravity_unified' обещает квантовую гравитацию, но доказано лишь 0<a->0<b->0<a*b и одно конкретное число (делегировано QGPathIntegral.v). Никакой физики гравитации, калибровки или backreaction здесь не установлено. DRIFT: gg_qg_count := 5, фактических Qed = 4."
     },
-    "tags": ["gauge", "gravity", "quantum-gravity", "partition-function", "over-branding", "exposition", "P4"]
+    "tags": ["gauge", "gravity", "quantum-gravity", "partition-function", "over-branding", "exposition", "P4"],
+    "notes": "24.12.2026 (вопрос 587): определение-счётчик `gg_qg_count := 5` убрано — число не равнялось числу доказанных утверждений файла (4); на его месте комментарий."
   },
   {
     "num": 1249,
@@ -10556,8 +10546,7 @@
       {"name": "torus_cherns", "kind": "Definition", "role": "7 вершин по 0 (тор, всё валентность 6)"},
       {"name": "torus_total_chern", "kind": "Lemma", "role": "сумма по тору = 0"},
       {"name": "chern_equals_euler_T2", "kind": "Lemma", "role": "total_chern(тор) = euler_from_betti betti_T2 = 0"},
-      {"name": "chern_class_framework", "kind": "Theorem", "role": "каркас-конъюнкция: c_1 при v=5,6 + суммы S^2/тора"},
-      {"name": "chern_class_count", "kind": "Definition", "role": "счётчик-маркер := 15 (расходится с 11 Qed)"}
+      {"name": "chern_class_framework", "kind": "Theorem", "role": "каркас-конъюнкция: c_1 при v=5,6 + суммы S^2/тора"}
     ],
     "key_lemmas": [
       {"name": "chern_equals_euler_S2", "analysis": "Самое содержательное: суммарный дискретный класс Чженя по 12 вершинам икосаэдра (каждая c_1=1/6) равен 2 = эйлеровой характеристике S^2, посчитанной независимо через числа Бетти (euler_from_betti betti_S2). Это машинно-проверенный инстанс дискретного Гаусс-Бонне / теоремы Чженя-Гаусса-Бонне: сумма локальных кривизн = chi. Честно — лишь для двух поверхностей (S^2, тор) и при pi=22/7; общего тождества sum c_1 = chi для произвольной триангуляции файл не доказывает.", "tags": ["gauss-bonnet", "chern", "euler", "instance-check", "S2"]},
@@ -10571,7 +10560,7 @@
       "caveat": "Содержание классическое (Гаусс-Бонне / дискретный Декарт, кривизна=дефицит). pi=22/7 — рациональная замена (значения c_1 целы/просты, т.к. pi сокращается). Общее sum c_1=chi НЕ доказано, лишь два инстанса. STATUS обещает 15 Qed, реально 11."
     },
     "tags": ["topology", "chern-class", "gauss-bonnet", "angular-deficit", "discrete-curvature", "methods", "header-drift"],
-    "notes": "Header says 15 Qed, actual 11. pi_approx=22/7 рационально; chern_class_count:=15 считает объявления, не Qed. Импортирует betti_S2/betti_T2/euler_from_betti из SimplicialHomology. 0 собственных Axiom/Parameter."
+    "notes": "Header says 15 Qed, actual 11. pi_approx=22/7 рационально; chern_class_count:=15 считает объявления, не Qed. Импортирует betti_S2/betti_T2/euler_from_betti из SimplicialHomology. 0 собственных Axiom/Parameter. 24.12.2026 (вопрос 587): определение-счётчик `chern_class_count := 15` убрано — число не равнялось числу доказанных утверждений файла (11); на его месте комментарий."
   },
   {
     "num": 1299,
@@ -10646,8 +10635,7 @@
       {"name": "theta_action", "kind": "Definition", "role": "S_theta = theta * Q_top (theta-член)"},
       {"name": "theta_zero_no_cp", "kind": "Lemma", "role": "theta=0 => S=0 для любых зарядов (ring)"},
       {"name": "theta_pi_instanton", "kind": "Lemma", "role": "S(theta=pi,[1]) = pi (максимальное CP-нарушение)"},
-      {"name": "topological_charge_framework", "kind": "Theorem", "role": "каркас-конъюнкция: заряды + Q_top=2 + theta=0 нулевое действие"},
-      {"name": "topological_charge_count", "kind": "Definition", "role": "счётчик-маркер := 15 (расходится с 13 Qed)"}
+      {"name": "topological_charge_framework", "kind": "Theorem", "role": "каркас-конъюнкция: заряды + Q_top=2 + theta=0 нулевое действие"}
     ],
     "key_lemmas": [
       {"name": "Qtop_equals_euler_S2", "analysis": "Содержательный мост: суммарный топологический заряд двух инстантонов total_top_charge [1;1]=2 совпадает с суммарным классом Чженя икосаэдра total_chern icosa = chi(S^2)=2. Связывает калибровочную (заряд плакета) и геометрическую (Чжень) стороны на S^2 — машинная иллюстрация известного соответствия instanton number = c_1. Честно: одно численное совпадение на одном инстансе, не общее равенство Q_top=c_1 как функций конфигурации.", "tags": ["topological-charge", "chern", "instanton", "instance-check", "S2"]},
@@ -10661,7 +10649,7 @@
       "caveat": "Классично (решёточный топ. заряд, instanton number, theta-член). Q_top=c_1 — одно численное совпадение, не общее тождество; целочисленность тривиальна (плакет 0/1); сильная CP только формульно. STATUS обещает 15 Qed, реально 13 (topological_charge_count:=15 считает объявления)."
     },
     "tags": ["topology", "topological-charge", "instanton", "theta-term", "strong-CP", "Z2-gauge", "methods", "header-drift"],
-    "notes": "Header says 15 Qed, actual 13. Только Z_2 над Q, малые конфигурации. theta_zero_no_cp универсально; остальное инстансы. 0 собственных Axiom/Parameter. topological_charge_count:=15 считает объявления."
+    "notes": "Header says 15 Qed, actual 13. Только Z_2 над Q, малые конфигурации. theta_zero_no_cp универсально; остальное инстансы. 0 собственных Axiom/Parameter. topological_charge_count:=15 считает объявления. 24.12.2026 (вопрос 587): определение-счётчик `topological_charge_count := 15` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий."
   },
 {
     "num": 1301,
@@ -10724,8 +10712,7 @@
       {"name": "torus_beta1_appears", "kind": "Lemma", "role": "bd_birth bd_torus_1a = 7 (петля тора рождается на шаге 7)"},
       {"name": "filtration_euler", "kind": "Definition", "role": "χ фильтрации := V−E+F над Z"},
       {"name": "euler_icos", "kind": "Lemma", "role": "filtration_euler 12 30 20 = 2 (икосаэдр = сфера)"},
-      {"name": "persistent_homology", "kind": "Theorem", "role": "★ свод: persistence S2 β0=β2=1000 ∧ χ(икосаэдр)=2"},
-      {"name": "h3_count", "kind": "Definition", "role": "счётчик-самоотчёт := 6 (расходится с фактическим Qed=5)"}
+      {"name": "persistent_homology", "kind": "Theorem", "role": "★ свод: persistence S2 β0=β2=1000 ∧ χ(икосаэдр)=2"}
     ],
     "key_lemmas": [
       {"name": "persistent_homology", "analysis": "Свод-теорема слоя: оба нетривиальных бара сферы (β0 связность, β2 полость) живут весь масштаб [0,1000], а χ икосаэдра = 2. Это persistent-homology-почерк сферы, выраженный тремя конкретными равенствами. Доказательство — три reflexivity; содержание классическое, ToS-переосмысления нет.", "tags": ["persistence", "betti", "sphere"]},
@@ -10738,7 +10725,8 @@
       "claim": "Минимальный Q/Z-слой персистентной гомологии: запись bar, persistence=death−birth, χ фильтрации, плюс проверенные S2/тор инстансы.",
       "caveat": "Стандартная персистентная топология, оформленная вручную над Q/Z; без алгоритма штрих-кода и без ToS-онтологии. Самоотчёт h3_count=6 РАСХОДИТСЯ с фактическим Qed=5 (дрейф внутреннего счётчика, не STATUS-заголовка)."
     },
-    "tags": ["topology", "persistent-homology", "betti", "euler-characteristic", "exposition"]
+    "tags": ["topology", "persistent-homology", "betti", "euler-characteristic", "exposition"],
+    "notes": "24.12.2026 (вопрос 587): определение-счётчик `h3_count := 6` убрано — число не равнялось числу доказанных утверждений файла (5); на его месте комментарий."
   },
   {
     "num": 1303,
@@ -13311,8 +13299,7 @@
       {"name": "Z_monotone_concrete", "kind": "Lemma", "role": "Z(N=0)=1<=Z(N=1)=2 (рост с числом конфигураций)"},
       {"name": "exp_term_at_0_1", "kind": "Lemma", "role": "exp_term(0,1)=0"},
       {"name": "exp_half_3", "kind": "Lemma", "role": "exp_approx(1/2,3)=79/48 (конкретное значение)"},
-      {"name": "Z_const_action_1_M2", "kind": "Lemma", "role": "Z(const_process 1, M=2, N=0)=1/2 (постоянное действие S=1)"},
-      {"name": "formal_path_integral_count", "kind": "Definition", "role": "счётчик-литерал :=20 (НЕ Qed-счёт; см. notes)"}
+      {"name": "Z_const_action_1_M2", "kind": "Lemma", "role": "Z(const_process 1, M=2, N=0)=1/2 (постоянное действие S=1)"}
     ],
     "key_lemmas": [
       {"name": "exp_approx_monotone", "analysis": "Несущая лемма аппроксимации: для x>=0 усечённая экспонента не убывает по порядку усечения, exp_approx(x,N)<=exp_approx(x,S N), так как добавляемый член x^(k+1)/(k+1)!>=0. Это монотонность частичных сумм ряда с неотрицательными членами — классика; здесь доказана конструктивно над Q (через Qle_shift_div_l + Qpow_nonneg). Делает Z монотонно растущим процессом, но НЕ доказывает сходимость (нет верхней границы здесь).", "tags": ["taylor-series", "monotone", "constructive", "Q"]},
@@ -13326,7 +13313,7 @@
       "caveat": "Содержание классическое (ряд Тейлора для exp, Z=sum exp(-S), 'ограниченное действие => Cauchy'). Ново — конструктивная процессная упаковка над Q (P4: Z как nat->Q, потенциальная бесконечность). Честные пробелы: заявленная в заголовке сходимость/Cauchy-свойство Z в этом файле НЕ доказана (доказаны лишь монотонность и конкретные значения; сходимость лишь импортируется из SeriesConvergence в общем виде); проверены инстансы тривиального/постоянного действия. DRIFT: заголовок заявляет 20 Qed, фактически 17."
     },
     "tags": ["lattice-qft", "path-integral", "partition-function", "taylor-series", "factorial", "process", "P4", "Q-arithmetic", "methods", "header-drift"],
-    "notes": "DRIFT: STATUS header says '20 Qed', actual Qed = 17. The '20' is the value of the trailing literal definition formal_path_integral_count := 20%nat, not a lemma count. 0 own Axiom/Parameter declarations. Header also claims 'Z is Cauchy' but only monotonicity + concrete values are proved here (Cauchy convergence not established in-file)."
+    "notes": "DRIFT: STATUS header says '20 Qed', actual Qed = 17. The '20' is the value of the trailing literal definition formal_path_integral_count := 20%nat, not a lemma count. 0 own Axiom/Parameter declarations. Header also claims 'Z is Cauchy' but only monotonicity + concrete values are proved here (Cauchy convergence not established in-file). 24.12.2026 (вопрос 587): определение-счётчик `formal_path_integral_count := 20` убрано — число не равнялось числу доказанных утверждений файла (17); на его месте комментарий."
   },
 {
     "num": 1361,
@@ -13402,8 +13389,7 @@
       {"name": "entropy_two_symmetric", "kind": "Lemma", "role": "★ H(p)=H(1-p) (симметрия p↔1-p, ring)"},
       {"name": "entropy_two_nonneg", "kind": "Lemma", "role": "p∈[0,1] ⟹ двухсостоянная энтропия >=0"},
       {"name": "free_energy", "kind": "Definition", "role": "F=-(1/beta)*ln_ratio_approx(Z,Z_ref)"},
-      {"name": "free_energy_zero_coupling", "kind": "Lemma", "role": "★ Z=Z_ref ⟹ F=0 (через ln_ratio_self)"},
-      {"name": "stat_mech_count", "kind": "Definition", "role": "само-отчёт := 15 (НЕ совпадает с реальными 10 Qed)"}
+      {"name": "free_energy_zero_coupling", "kind": "Lemma", "role": "★ Z=Z_ref ⟹ F=0 (через ln_ratio_self)"}
     ],
     "key_lemmas": [
       {"name": "entropy_two_symmetric", "analysis": "Симметрия Шеннон-энтропии двоичного источника H(p)=H(1-p), но доказанная для КВАДРАТИЧНОЙ имитации p(1-p), а не для -p log p -(1-p)log(1-p). Для p(1-p) симметрия — чистое тождество (ring) и совпадает с истинной энтропией лишь качественно (тоже max при p=1/2, нули на концах), но численно это иная функция. Честная иллюстрация формы, не настоящая энтропия.", "tags": ["entropy", "two-state", "surrogate", "symmetry"]},
@@ -13417,7 +13403,7 @@
       "caveat": "Стандартная статмеханика, сильно упрощённая: энтропия = квадратичная имитация p(1-p) (НЕ -p log p), ln — первопорядковые дроби, свободная энергия определена через приближение. Доказаны только неотрицательность/симметрия/нули — не Гиббс-неравенство и не вогнутость. Дрейф: header заявляет 15 Qed, фактически 10 (stat_mech_count:=15)."
     },
     "tags": ["statistical-mechanics", "boltzmann", "entropy", "free-energy", "process", "approximation", "over-branding-risk"],
-    "notes": "Qed drift: STATUS header and stat_mech_count both say 15; actual Qed. count = 10."
+    "notes": "Qed drift: STATUS header and stat_mech_count both say 15; actual Qed. count = 10. 24.12.2026 (вопрос 587): определение-счётчик `stat_mech_count := 15` убрано — число не равнялось числу доказанных утверждений файла (10); на его месте комментарий."
   },
   {
     "num": 1363,
@@ -16544,8 +16530,7 @@
       {"name": "os3_B4", "kind": "Theorem", "role": "|B_4| = 2^4*4! = 384 (= B4_size)"},
       {"name": "os3_sum_commutative", "kind": "Theorem", "role": "a+b==b+a: сумма по плакетам коммутативна (ring)"},
       {"name": "os3_toy_facts", "kind": "Definition", "role": "★ предикат-замена: by-type конечность собств. значений AND |B_4|=384 AND положительность собств. значения"},
-      {"name": "os3_toy_facts_hold", "kind": "Theorem", "role": "★ доказательство os3_toy_facts"},
-      {"name": "os3_closure_count", "kind": "Definition", "role": "= 12: ЗАЯВЛЕННОЕ число пунктов OS3 (но Qed=11; см. notes)"}
+      {"name": "os3_toy_facts_hold", "kind": "Theorem", "role": "★ доказательство os3_toy_facts"}
     ],
     "key_lemmas": [
       {"name": "os3_B4", "analysis": "Самый содержательный пункт: порядок гипероктаэдрической группы B_4 = 2^4 * 4! = 384, делегировано B4_size из FiniteGroup. Это реальная (хотя классическая) комбинаторика конечной группы решёточных симметрий, берущейся в ToS как ФИЗИЧЕСКАЯ симметрия вместо континуума SO(4). Содержание стандартно (|B_D|=2^D D!), ценность — финитная замена вакуумной covariance-заглушки.", "tags": ["hyperoctahedral", "finite-group", "lattice-symmetry", "B_D"]},
@@ -16559,7 +16544,7 @@
       "caveat": "Имя 'OS3/covariance' оверклеймит: НЕ доказана OS-ковариантность функций Швингера. Реально — by-type конечность, рефлексивность по позиции, |B_D|=2^D D! (классика) и одна положительность при beta=1. Ценность методическая. ВНИМАНИЕ: os3_closure_count:=12, а фактических Qed=11 (внутренний счётчик завышен на 1)."
     },
     "tags": ["OS3", "osterwalder-schrader", "honesty-rollback", "anti-sham", "hyperoctahedral", "B_D", "lattice-symmetry", "over-branding-name", "count-drift", "Q-arithmetic"],
-    "notes": "qed=11 actual; admitted=0; own axioms=0. INTERNAL count drift: os3_closure_count:=12 but only 11 Qed in the file (the 12th 'item' os3_sum_commutative is present but the declared count overstates by 1 vs actual Qed). Header comments document June-2026 deletion of vacuous 'exists val' placeholders. Name OS3/covariance over-brands vs finite content -- flagged."
+    "notes": "qed=11 actual; admitted=0; own axioms=0. INTERNAL count drift: os3_closure_count:=12 but only 11 Qed in the file (the 12th 'item' os3_sum_commutative is present but the declared count overstates by 1 vs actual Qed). Header comments document June-2026 deletion of vacuous 'exists val' placeholders. Name OS3/covariance over-brands vs finite content -- flagged. 24.12.2026 (вопрос 587): определение-счётчик `os3_closure_count := 12` убрано — число не равнялось числу доказанных утверждений файла (11); на его месте комментарий."
   },
   {
     "num": 1430,
@@ -18809,8 +18794,7 @@
       {"name": "spectrum_discrete", "kind": "Theorem", "role": "0 < S K — индекс спектра дискретен (lia)"},
       {"name": "no_singularity_coulomb", "kind": "Theorem", "role": "coulomb_potential_lattice 1 1 0 == -(1) (конечность при alpha=1)"},
       {"name": "transfer_eigenvalues_computable", "kind": "Theorem", "role": "★ transfer_eigenvalue 0 1 0 == 7#8 И lattice_energy 1 1 0 == 18496#21504"},
-      {"name": "emergent_quantization_genuine", "kind": "Theorem", "role": "★ капстоун-свод: энергия>0 + кулон=-alpha + собств.знач=7#8"},
-      {"name": "emergent_quant_count", "kind": "Definition", "role": "счётчик-метка := 7%nat (не Qed-заголовок)"}
+      {"name": "emergent_quantization_genuine", "kind": "Theorem", "role": "★ капстоун-свод: энергия>0 + кулон=-alpha + собств.знач=7#8"}
     ],
     "key_lemmas": [
       {"name": "transfer_eigenvalues_computable", "analysis": "Единственная вычислительно-содержательная теорема: предъявляет ТОЧНЫЕ рациональные величины transfer_eigenvalue 0 1 0 = 7/8 и lattice_energy 1 1 0 = 18496/21504 — это и есть 'D из собственных значений, а не из калибровки'. Машинно-проверяемая Element-сторона тезиса. Честно: оба значения лишь re-export из ProcessLatticeDispersion/TransferAsOperator (exact ...), их derivation и связь с физическим водородом — в тех файлах, не здесь; 18496/21504 ≈ 0.86 не нормирована на спектр водорода.", "tags": ["eigenvalue", "exact-rational", "transfer", "re-export"]},
@@ -18824,7 +18808,7 @@
       "caveat": "OVER-BRANDING РИСК: заголовок 'Hydrogen DERIVED, not calibrated' и таблица '0 free parameters' сильно превышают доказанное. Файл — чистая консолидация (0 нового, всё exact <import>); реально проверены лишь energy>0, coulomb=-alpha и ДВА конкретных числа, НЕ водородный спектр и НЕ сама деривация дисперсии/1/r (они в ProcessLatticeDispersion/ProcessLatticeCoulomb/TransferAsOperator). Решёточная регуляризация 1/r-сингулярности — стандарт; '~1 free parameter (alpha_EM)' признаётся в комментарии. Значение 18496/21504 не нормировано на реальный спектр водорода."
     },
     "tags": ["lattice-hydrogen", "emergent-quantization", "transfer-matrix", "no-singularity", "capstone", "over-branding-risk", "new-framing", "P4"],
-    "notes": "emergent_quant_count := 7%nat vs actual 6 Qed (off by one). All six theorems are `exact <imported lemma>` (0 new content) — pure re-export/consolidation. Header comment 'Hydrogen DERIVED, not calibrated' + '0 free parameters' table overstate what is proven; flagged as over-branding in uniqueness.caveat. No STATUS header."
+    "notes": "emergent_quant_count := 7%nat vs actual 6 Qed (off by one). All six theorems are `exact <imported lemma>` (0 new content) — pure re-export/consolidation. Header comment 'Hydrogen DERIVED, not calibrated' + '0 free parameters' table overstate what is proven; flagged as over-branding in uniqueness.caveat. No STATUS header. 24.12.2026 (вопрос 587): определение-счётчик `emergent_quant_count := 7` убрано — число не равнялось числу доказанных утверждений файла (6); на его месте комментарий."
   },
 {
     "num": 1481,
@@ -19301,8 +19285,7 @@
       {"name": "pmat_id", "kind": "Definition", "role": "единичная матрица (Kronecker через Nat.eqb)"},
       {"name": "pmat_id_diag", "kind": "Lemma", "role": "диагональ единичной матрицы == 1"},
       {"name": "pmat_id_offdiag", "kind": "Lemma", "role": "внедиагональ единичной матрицы == 0 при i<>j"},
-      {"name": "process_module_axioms", "kind": "Theorem", "role": "★ свод: коммутативность + правый нуль + единица скаляра в одной теореме"},
-      {"name": "process_module_count", "kind": "Definition", "role": "внутренний счётчик-маркер := 14 (НЕ STATUS-заголовок; не совпадает с факт. 11 Qed)"}
+      {"name": "process_module_axioms", "kind": "Theorem", "role": "★ свод: коммутативность + правый нуль + единица скаляра в одной теореме"}
     ],
     "key_lemmas": [
       {"name": "process_module_axioms", "analysis": "Свод модуля над кольцом процессов: коммутативность/нуль/единица скаляра на каждом индексе и разрешении K. Содержательно ничего нового — все три ветви делегируют ранее доказанным поточечным леммам, которые в свою очередь сводятся к ProcessRing. Ценность сугубо организационная: показывает, что ProcessVec удовлетворяет аксиомам модуля. Классический факт (любое R^n — модуль), перенесённый на процессы.", "tags": ["module-axioms", "plumbing", "pointwise"]},
@@ -19316,7 +19299,7 @@
       "caveat": "Содержание классическое (аксиомы модуля, ||v||²>=0). Ново лишь то, что носитель — процесс, а свёртка конечна (P4); полная норма/предел K->inf не строится. Маркер process_module_count:=14 НЕ соответствует факт. 11 Qed (внутренний счётчик, не заголовок)."
     },
     "tags": ["linear-algebra", "module", "process", "inner-product", "P4", "Q-field"],
-    "notes": "No STATUS header in this file. Internal marker process_module_count := 14 does not match actual 11 Qed (it appears to count named declarations, not proofs). 0 own axioms."
+    "notes": "No STATUS header in this file. Internal marker process_module_count := 14 does not match actual 11 Qed (it appears to count named declarations, not proofs). 0 own axioms. 24.12.2026 (вопрос 587): определение-счётчик `process_module_count := 14` убрано — число не равнялось числу доказанных утверждений файла (11); на его месте комментарий."
   },
   {
     "num": 1492,
@@ -19358,8 +19341,7 @@
       {"name": "id_op", "kind": "Definition", "role": "тождественный оператор"},
       {"name": "id_op_linear", "kind": "Lemma", "role": "тождественный оператор линеен"},
       {"name": "id_eigenprocess", "kind": "Lemma", "role": "каждый процесс — собственный для id_op с λ=1"},
-      {"name": "process_operator_foundation", "kind": "Theorem", "role": "★ свод: diagonal линеен+спектр, zero/id линейны"},
-      {"name": "process_op_count", "kind": "Definition", "role": "внутренний счётчик-маркер := 18 (НЕ заголовок; не совпадает с факт. 13 Qed)"}
+      {"name": "process_operator_foundation", "kind": "Theorem", "role": "★ свод: diagonal линеен+спектр, zero/id линейны"}
     ],
     "key_lemmas": [
       {"name": "rational_is_num_over_den", "analysis": "Самая показательная для аудита: теорема утверждает «самосопряжённый ⟹ собственные значения вещественны», но над Q это ПУСТО — λ имеет тип Q, т.е. УЖЕ есть num # den, и доказательство буквально `destruct lambda; exists num, den; reflexivity`. Сам файл помечает её «(trivial!)». Классическая спектральная теорема (эрмитов ⟹ вещественный спектр) имеет содержание ТОЛЬКО над C; перенос на Q её обнуляет. Гипотеза самосопряжённости вообще не используется. Флаг оверклейма: прежнее имя self_adjoint_real_eigenvalues обещало спектральную теорему, доказывается тавтология типа.", "tags": ["spectral", "trivial-over-Q", "former-name-over-branding", "vacuous-hypothesis"]},
@@ -19373,7 +19355,7 @@
       "caveat": "Стандартная линейная алгебра/спектральная теория. Ключевая теорема rational_is_num_over_den ПУСТА над Q (λ:Q уже num#den; гипотеза самосопряжённости не используется) — её прежнее имя self_adjoint_real_eigenvalues оверклеймило спектральную теорему, которая содержательна лишь над C. Маркер process_op_count:=18 не совпадает с факт. 13 Qed."
     },
     "tags": ["operator", "spectrum", "eigenvalue", "self-adjoint", "process", "overbranding", "P4"],
-    "notes": "No STATUS header. Internal marker process_op_count := 18 does not match actual 13 Qed. rational_is_num_over_den is vacuous over Q (file itself comments '(trivial!)') and never uses its is_self_adjoint hypothesis — over-branding flag of the former name self_adjoint_real_eigenvalues. 0 own axioms."
+    "notes": "No STATUS header. Internal marker process_op_count := 18 does not match actual 13 Qed. rational_is_num_over_den is vacuous over Q (file itself comments '(trivial!)') and never uses its is_self_adjoint hypothesis — over-branding flag of the former name self_adjoint_real_eigenvalues. 0 own axioms. 24.12.2026 (вопрос 587): определение-счётчик `process_op_count := 18` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий."
   },
   {
     "num": 1493,
@@ -19660,8 +19642,7 @@
       {"name": "process_scale_one", "kind": "Lemma", "role": "scale 1 f == f"},
       {"name": "process_is_comm_ring", "kind": "Theorem", "role": "★ сводка: RealProcess — коммутативное кольцо (4 ключевые аксиомы)"},
       {"name": "const_add", "kind": "Lemma", "role": "const p + const q == p+q (вложение Q сохраняет +)"},
-      {"name": "const_mul", "kind": "Lemma", "role": "const p * const q == p*q (вложение Q сохраняет *)"},
-      {"name": "process_ring_count", "kind": "Definition", "role": "числовой маркер = 22 (служебный счётчик деклараций)"}
+      {"name": "const_mul", "kind": "Lemma", "role": "const p * const q == p*q (вложение Q сохраняет *)"}
     ],
     "key_lemmas": [
       {"name": "process_is_comm_ring", "analysis": "Сводная теорема: RealProcess под поточечными операциями — коммутативное кольцо (предъявлены коммутативность +/*, нейтральные ноль/единица). Все доказательства — однотактный ring над Q на каждой ступени K. Структурно стандартно (поточечное кольцо функций в кольцо), но в ToS играет роль алгебраического фундамента для ProcessSubring (Cauchy-подкольцо + идеал исчезающих) и спектральных надстроек.", "tags": ["ring", "pointwise", "algebra", "foundation"]},
@@ -19675,7 +19656,7 @@
       "caveat": "Полностью стандартно: кольцо функций в Q, каждая аксиома = однотактный ring. 0 нового результата; это плита-инфраструктура. process_ring_count:=22 — служебный счётчик, не отражает фактические 19 Qed."
     },
     "tags": ["ring", "pointwise", "algebra", "process-ontology", "infrastructure"],
-    "notes": "19 actual Qed. The trailing Definition process_ring_count := 22 is a manual declaration tally (22 named decls incl. Definitions), NOT a Qed claim — it does not contradict the 19 Qed. No STATUS header block in this file."
+    "notes": "19 actual Qed. The trailing Definition process_ring_count := 22 is a manual declaration tally (22 named decls incl. Definitions), NOT a Qed claim — it does not contradict the 19 Qed. No STATUS header block in this file. 24.12.2026 (вопрос 587): определение-счётчик `process_ring_count := 22` убрано — число не равнялось числу доказанных утверждений файла (19); на его месте комментарий."
   },
   {
     "num": 1499,
@@ -21341,8 +21322,7 @@
       {"name": "planck_is_large", "kind": "Lemma", "role": "1 < planck_mass_sq (= 10)"},
       {"name": "qg_all_finite", "kind": "Theorem", "role": "четыре точные тождества: E=4763/10500, m^2(0)=E, G=7/1760, M_Pl^2=10"},
       {"name": "qg_comparison", "kind": "Theorem", "role": "сводка-сравнение со стандартной QG (G выведен, alpha<alpha_EM, E конечна, Z конечна, m^2->0)"},
-      {"name": "qg_complete_synthesis", "kind": "Theorem", "role": "гранд-конъюнкция всех шести наблюдаемых"},
-      {"name": "qg_complete_synthesis_count", "kind": "Definition", "role": "маркер-число := 15 (НЕ счётчик Qed; вводит в заблуждение)"}
+      {"name": "qg_complete_synthesis", "kind": "Theorem", "role": "гранд-конъюнкция всех шести наблюдаемых"}
     ],
     "key_lemmas": [
       {"name": "qg_all_finite", "analysis": "Самый показательный пункт после июньского 'честного отката': комментарий признаёт, что прежние конъюнкты были вакуумными (exists e, _ == e), и заменяет их на сильнее — четыре конкретных тождества E=4763/10500, m^2(0)=E, G=7/1760, M_Pl^2=10. Но ВСЕ значения определены выше (newton_G := kappa_qg/(8*pi_qg), kappa_qg=1/10 ПОСТУЛИРОВАНО там), так что это конечная рациональная переформулировка выбранных определений, а не вывод G или конечности КГ.", "tags": ["finiteness", "honesty-rollback", "consolidation"]},
@@ -21356,7 +21336,7 @@
       "caveat": "Чистая консолидация (0 нового содержания; каждый конъюнкт = exact из QGConcreteComputation). ОБРАЗЕЦ обер-брендинга: заявления 'QG вычислима', 'G выведен, не свободен', 'без свободных параметров', 'стандартная QG неперенормируема' — только в комментариях; в Coq доказаны лишь рациональные тождества/неравенства. По существу kappa_qg=1/10 и pi_qg ПОСТУЛИРОВАНЫ выше, так что G не выведен, а перенормируемость не доказана. Эти числа — выбранные значения решёточной игрушки, а не результат о реальной квантовой гравитации."
     },
     "tags": ["quantum-gravity", "synthesis", "lattice", "Q-arithmetic", "over-branding", "methods", "capstone", "leaf"],
-    "notes": "STATUS header says 15 Qed; actual Qed = 10 (drift). The trailing Definition qg_complete_synthesis_count := 15 is a hand-set marker, NOT a Qed count, and inflates the apparent total; it has no proof obligation. 0 own axioms/parameters (all witnesses imported from QGConcreteComputation.v, where kappa_qg=1/10 and pi_qg are posited)."
+    "notes": "STATUS header says 15 Qed; actual Qed = 10 (drift). The trailing Definition qg_complete_synthesis_count := 15 is a hand-set marker, NOT a Qed count, and inflates the apparent total; it has no proof obligation. 0 own axioms/parameters (all witnesses imported from QGConcreteComputation.v, where kappa_qg=1/10 and pi_qg are posited). 24.12.2026 (вопрос 587): определение-счётчик `qg_complete_synthesis_count := 15` убрано — число не равнялось числу доказанных утверждений файла (10); на его месте комментарий."
   },
 {
     "num": 1536,
@@ -21405,8 +21385,7 @@
       {"name": "Z_grav_flat_positive", "kind": "Lemma", "role": "Z_flat > 0"},
       {"name": "Z_grav_curved", "kind": "Definition", "role": "вес Больцмана искривлённой вершины = 1 − потенциал(5)"},
       {"name": "Z_grav_curved_positive", "kind": "Lemma", "role": "Z_curved > 0 (вес конечен и положителен)"},
-      {"name": "qg_concrete_summary", "kind": "Theorem", "role": "★ сводка: гравитон>0 ∧ G=7/1760 ∧ m_P²=10 ∧ α_grav<1/137 ∧ масса убывает ∧ Z>0"},
-      {"name": "qg_concrete_computation_count", "kind": "Definition", "role": "счётчик-маркер := 25 (НЕ совпадает с фактическими 18 Qed)"}
+      {"name": "qg_concrete_summary", "kind": "Theorem", "role": "★ сводка: гравитон>0 ∧ G=7/1760 ∧ m_P²=10 ∧ α_grav<1/137 ∧ масса убывает ∧ Z>0"}
     ],
     "key_lemmas": [
       {"name": "qg_concrete_summary", "analysis": "Капстоун-сводка файла: шесть конъюнктов, каждый — точное Q-вычисление через vm_compute из фиксированных κ=1/10 и π=22/7. Содержательная ценность узкая: это арифметическая консистентность ОДНОЙ параметризации решётки, а не вывод физики. Иерархия α_grav<1/137 верна численно, но она следствие выбора κ=1/10 и π≈22/7, а не предсказание — поменяй κ, поменяется всё. Честно: это демонстрация, что схема даёт конечные положительные числа, не их соответствие наблюдениям.", "tags": ["summary", "finite-Q", "lattice-gravity", "over-branding-risk"]},
@@ -21420,7 +21399,7 @@
       "caveat": "НЕ физическое предсказание: значения целиком определяются выбором κ=1/10 и π≈22/7; иерархия α_grav<1/137 — артефакт этого выбора, не вывод. Площадь √3/4 и π подменены дробями. Заголовок заявляет 25 Qed — фактически 18 (qg_concrete_computation_count:=25 устарел). Over-branding: имя «QG numbers» обещает физику, файл даёт арифметику одной параметризации."
     },
     "tags": ["quantum-gravity", "regge", "finite-Q", "lattice", "exposition", "over-branding-risk", "header-drift"],
-    "notes": "Header/count-def says 25 Qed; ФАКТИЧЕСКИ 18 Qed (Grep). qg_concrete_computation_count:=25 — устаревший маркер (включал, видимо, реплицированные Definition или прежнюю версию). 0 Admitted, 0 собственных Axiom/Parameter. Определения pi_qg/kappa_qg/gravity_potential_qg реплицированы из ProcessRegge/ProcessKappaDerivation/ProcessWheelerDeWitt (комментарии в файле)."
+    "notes": "Header/count-def says 25 Qed; ФАКТИЧЕСКИ 18 Qed (Grep). qg_concrete_computation_count:=25 — устаревший маркер (включал, видимо, реплицированные Definition или прежнюю версию). 0 Admitted, 0 собственных Axiom/Parameter. Определения pi_qg/kappa_qg/gravity_potential_qg реплицированы из ProcessRegge/ProcessKappaDerivation/ProcessWheelerDeWitt (комментарии в файле). 24.12.2026 (вопрос 587): определение-счётчик `qg_concrete_computation_count := 25` убрано — число не равнялось числу доказанных утверждений файла (18); на его месте комментарий."
   },
   {
     "num": 1537,
@@ -21445,8 +21424,7 @@
       {"name": "flat_boltzmann_0_concrete", "kind": "Lemma", "role": "вес плоской(v=6,K=0,M=0,β=1) == 1 (vm_compute)"},
       {"name": "flat_boltzmann_0_K1", "kind": "Lemma", "role": "вес плоской(v=6,K=1) == 1 (плоское доминирует)"},
       {"name": "qg_boltzmann_is_fraction", "kind": "Theorem", "role": "★ всякий вес Больцмана есть num#den — Z конечно/рационально при любом K (нет УФ-расходимости)"},
-      {"name": "qg_weight_facts_summary", "kind": "Theorem", "role": "★ сводка: S_flat=0 ∧ вес_flat=1 ∧ всякий вес конечен (фундамент интеграла по путям)"},
-      {"name": "qg_pi_count", "kind": "Definition", "role": "счётчик-маркер := 8 (НЕ совпадает с фактическими 6 Qed)"}
+      {"name": "qg_weight_facts_summary", "kind": "Theorem", "role": "★ сводка: S_flat=0 ∧ вес_flat=1 ∧ всякий вес конечен (фундамент интеграла по путям)"}
     ],
     "key_lemmas": [
       {"name": "qg_boltzmann_is_fraction", "analysis": "Формальное ядро: для любых (valence,K,M,β) вес qg_boltzmann разлагается как num#den. Доказательство = destruct рационального числа на пару (один шаг). ЛОГИЧЕСКИ это тривиально — всякий обитатель Q уже есть num#den, — но РИТОРИЧЕСКИ файл подаёт это как «нет УФ-расходимости, решётка = УФ-пополнение». Содержательная разница с континуумом реальна (Σ vs ∫Dg), но ЗДЕСЬ доказана лишь рациональность конечной частичной суммы exp_approx, а не сходимость суммы по бесконечному классу геометрий.", "tags": ["finiteness", "path-integral", "trivial-by-type", "former-name-over-branding"]},
@@ -21460,7 +21438,7 @@
       "caveat": "qg_boltzmann_is_fraction тривиально для типа Q (всякое Q есть num#den); содержательная конечность суммы по бесконечному классу геометрий и континуальный предел НЕ формализованы. exp_approx — рациональная частичная сумма (role-limit-предел не достигается). Заголовок-маркер qg_pi_count:=8, фактически 6 Qed. Over-branding: «нет УФ-расходимости» доказано лишь как рациональность отдельного веса."
     },
     "tags": ["quantum-gravity", "regge", "path-integral", "finite-Q", "methods", "over-branding-risk", "header-drift"],
-    "notes": "Count-def qg_pi_count:=8; ФАКТИЧЕСКИ 6 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. gravity_potential/exp_approx импортированы (ProcessWheelerDeWitt / I1_FormalPathIntegral). qg_boltzmann_is_fraction доказан тривиальным destruct на num#den."
+    "notes": "Count-def qg_pi_count:=8; ФАКТИЧЕСКИ 6 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. gravity_potential/exp_approx импортированы (ProcessWheelerDeWitt / I1_FormalPathIntegral). qg_boltzmann_is_fraction доказан тривиальным destruct на num#den. 24.12.2026 (вопрос 587): определение-счётчик `qg_pi_count := 8` убрано — число не равнялось числу доказанных утверждений файла (6); на его месте комментарий."
   },
   {
     "num": 1538,
@@ -21535,8 +21513,7 @@
       {"name": "qi_deriv_const", "kind": "Lemma", "role": "производная константы = 0"},
       {"name": "qi_deriv_linear", "kind": "Lemma", "role": "производная аддитивна: (f+g)'=f'+g'"},
       {"name": "qi_deriv_id", "kind": "Lemma", "role": "производная тождества = 1 (field; lia на знаменателе K+1)"},
-      {"name": "qi_deriv_scale", "kind": "Lemma", "role": "производная масштаба: (c·f)'=c·f'"},
-      {"name": "qi_power_series_count", "kind": "Definition", "role": "счётчик-маркер := 28 (НЕ совпадает с фактическими 21 Qed)"}
+      {"name": "qi_deriv_scale", "kind": "Lemma", "role": "производная масштаба: (c·f)'=c·f'"}
     ],
     "key_lemmas": [
       {"name": "polynomial_is_analytic", "analysis": "Заявленный главный результат: всякий многочлен над Q[i] аналитичен. Но «аналитичность» ОПРЕДЕЛЕНА здесь как «представим конечной частичной суммой» (qi_analytic_at), т.е. как полиномиальность; поэтому теорема почти тавтологична (доказательство: exists a,N; split; ring). Это честный P4-ход — анализ без предельных переходов, — но классическая аналитичность (сходимость бесконечного ряда, голоморфность через Коши–Римана) тут НЕ затрагивается. Ценность — заполнение OS1-плейсхолдера «аналитичность» конкретным финитным смыслом, не новая теорема.", "tags": ["analyticity", "P4-finite", "definitional", "polynomial"]},
@@ -21551,7 +21528,7 @@
       "caveat": "Стандартный материал, переложенный на Q[i]. «Аналитичность» определена как полиномиальность, поэтому главная теорема почти тавтологична; настоящих степенных рядов (сходимость, exp/sin), голоморфности и Коши–Римана нет. Производная — конечная разность, не предел. Заголовок-маркер qi_power_series_count:=28, фактически 21 Qed."
     },
     "tags": ["gaussian-rationals", "Qi", "power-series", "analyticity", "finite-difference", "methods", "P4", "header-drift"],
-    "notes": "Count-def qi_power_series_count:=28; ФАКТИЧЕСКИ 21 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. Тип Qi и операции (qi_mul, qi_add, qi_of_Q, mkQi, qi_eq) импортированы из process.ProcessGaussianQ. Комментарий заявляет закрытие «OS1 analyticity True»."
+    "notes": "Count-def qi_power_series_count:=28; ФАКТИЧЕСКИ 21 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. Тип Qi и операции (qi_mul, qi_add, qi_of_Q, mkQi, qi_eq) импортированы из process.ProcessGaussianQ. Комментарий заявляет закрытие «OS1 analyticity True». 24.12.2026 (вопрос 587): определение-счётчик `qi_power_series_count := 28` убрано — число не равнялось числу доказанных утверждений файла (21); на его месте комментарий."
   },
   {
     "num": 1540,
@@ -21576,8 +21553,7 @@
       {"name": "born_unified", "kind": "Theorem", "role": "правило Борна: вероятность измерения ≥ 0 (exact meas_prob_nonneg)"},
       {"name": "measurement_unified", "kind": "Theorem", "role": "измерение идемпотентно: P(P f)=P f (exact projection_idempotent_0)"},
       {"name": "noclone_dimension", "kind": "Lemma", "role": "no-cloning сведён к 2<4 (2 терма ≠ 4 терма суперпозиции)"},
-      {"name": "qm_unified", "kind": "Theorem", "role": "★ сводка: ho_energy 0=1/2 ∧ щель=289/384 ∧ вероятность≥0"},
-      {"name": "qm_unification_count", "kind": "Definition", "role": "счётчик-маркер := 9 (НЕ совпадает с фактическими 8 Qed)"}
+      {"name": "qm_unified", "kind": "Theorem", "role": "★ сводка: ho_energy 0=1/2 ∧ щель=289/384 ∧ вероятность≥0"}
     ],
     "key_lemmas": [
       {"name": "gap_is_spectral", "analysis": "Самый содержательный конъюнкт: щель масс трансфер-оператора == 289/384 — точное рациональное собственное значение (через импортированный transfer_gap_value). Это связывает «щель масс» (язык YM/решётки) с «разностью собственных значений оператора» (язык КМ) в одной формуле. Но сам факт доказан НЕ здесь — это exact чужой леммы; ценность файла в УНИФИКАЦИИ номенклатуры, не в выводе значения.", "tags": ["mass-gap", "spectral", "exact-Q", "unification"]},
@@ -21592,7 +21568,7 @@
       "caveat": "0 нового содержания: 7 из 8 утверждений — exact/vm_compute уже доказанных импортированных лемм. no-cloning НЕ доказан — сведён к символическому 2<4 с эскизом в комментарии (over-branding). Заголовок-маркер qm_unification_count:=9, фактически 8 Qed. Ценность — номенклатурная унификация, не теорема."
     },
     "tags": ["quantum-mechanics", "unification", "spectral", "mass-gap", "born-rule", "no-cloning", "exposition", "over-branding-risk", "header-drift"],
-    "notes": "Count-def qm_unification_count:=9; ФАКТИЧЕСКИ 8 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. Все нетривиальные факты (transfer_gap_value, meas_prob_nonneg, projection_idempotent_0) импортированы; noclone_dimension:=（2<4) — заглушка-эскиз, полное доказательство no-cloning отсутствует."
+    "notes": "Count-def qm_unification_count:=9; ФАКТИЧЕСКИ 8 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. Все нетривиальные факты (transfer_gap_value, meas_prob_nonneg, projection_idempotent_0) импортированы; noclone_dimension:=（2<4) — заглушка-эскиз, полное доказательство no-cloning отсутствует. 24.12.2026 (вопрос 587): определение-счётчик `qm_unification_count := 9` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий."
   },
 {
     "num": 1541,
@@ -23809,8 +23785,7 @@
       {"name": "error_K0", "kind": "Lemma", "role": "error_at_K 1 0 = 1 (образец)"},
       {"name": "error_K9", "kind": "Lemma", "role": "error_at_K 1 9 = 1/100 (образец, экспортируется)"},
       {"name": "error_K99", "kind": "Lemma", "role": "error_at_K 1 99 = 1/10000 (образец, экспортируется в синтез)"},
-      {"name": "regge_einstein_convergence", "kind": "Theorem", "role": "★ бандл: ошибка убывает ∧ K9=1/100 ∧ K99=1/10000 ∧ deficit_angle 6=0"},
-      {"name": "r1_count", "kind": "Definition", "role": "счётчик-маркер :=12%nat (НЕ совпадает с фактическими 10 Qed)"}
+      {"name": "regge_einstein_convergence", "kind": "Theorem", "role": "★ бандл: ошибка убывает ∧ K9=1/100 ∧ K99=1/10000 ∧ deficit_angle 6=0"}
     ],
     "key_lemmas": [
       {"name": "regge_einstein_convergence", "analysis": "Капстоун-бандл файла: четыре конъюнкта — (1) error(1/10)<error(1/2) [убывание ошибки], (2,3) error_at_K на K=9,99 даёт 1/100,1/10000 [скорость O(1/K²) на двух образцах], (4) deficit_angle 6=0 [плоскость 6-валентной вершины из ProcessRegge]. Это НЕ доказательство сходимости S_R→S_EH: нет теоремы о пределе, только проверка формулы ошибки C/(K+1)² на трёх точках. Честно: машинная верификация выбранного убывающего рационального ряда, а не общий результат, обещанный именем файла.", "tags": ["regge", "instance-only", "convergence-sampled", "over-branding"]},
@@ -23824,7 +23799,7 @@
       "caveat": "ОВЕРБРЕНДИНГ-РИСК: имя обещает «Regge→Einstein convergence», но файл лишь ВЫЧИСЛЯЕТ постулированную формулу ошибки C·ℓ² на трёх точках — НЕ доказывает сходимость S_R→S_EH и НЕ выводит оценку O(ℓ²). Само исчисление Редже и его сходимость классичны (Регге 1961). Дрейф: r1_count:=12, но фактических Qed = 10 (бандл-теорема покрывает 4 под-результата). Содержательно — экспозиция/иллюстрация."
     },
     "tags": ["gr-as-process", "regge", "einstein-hilbert", "convergence-sampled", "Q-arith", "instance-only", "over-branding", "exposition"],
-    "notes": "Нет STATUS-заголовка. Внутренний маркер r1_count:=12%nat НЕ совпадает с фактическими 10 Qed (header-drift: маркер завышен на 2). Сходимость к EH НЕ доказана — только формула ошибки проверена на образцах."
+    "notes": "Нет STATUS-заголовка. Внутренний маркер r1_count:=12%nat НЕ совпадает с фактическими 10 Qed (header-drift: маркер завышен на 2). Сходимость к EH НЕ доказана — только формула ошибки проверена на образцах. 24.12.2026 (вопрос 587): определение-счётчик `r1_count := 12` убрано — число не равнялось числу доказанных утверждений файла (10); на его месте комментарий."
   },
   {
     "num": 1588,
@@ -23879,8 +23854,7 @@
       {"name": "einstein_curved", "kind": "Lemma", "role": "искривлённый образец: кривизна = (22/21)/(8·(22/7)·(1/10)) (reflexivity)"},
       {"name": "schwarzschild_einstein", "kind": "Lemma", "role": "фактор Шварцшильда на оболочке K=14 ⟹ 1/3 (field)"},
       {"name": "schwarzschild_infinity", "kind": "Lemma", "role": "оболочка K=999 ⟹ f=99/100 (≈1, «вакуум на бесконечности», field)"},
-      {"name": "process_einstein", "kind": "Theorem", "role": "★ бандл: вакуум-кривизна=0 ∧ Шварцшильд(14)=1/3 ∧ Шварцшильд(999)=99/100"},
-      {"name": "r2_eq_count", "kind": "Definition", "role": "счётчик-маркер :=6%nat (НЕ совпадает с фактическими 5 Qed)"}
+      {"name": "process_einstein", "kind": "Theorem", "role": "★ бандл: вакуум-кривизна=0 ∧ Шварцшильд(14)=1/3 ∧ Шварцшильд(999)=99/100"}
     ],
     "key_lemmas": [
       {"name": "einstein_vacuum", "analysis": "Несущая лемма «вакуумного уравнения Эйнштейна»: process_curvature(1/10, 0)==0 через field. Содержательно это deficit/(знаменатель)=0 при deficit=0 — тривиальное «0/x=0», обёрнутое в физический язык G_μν=0 в вакууме. Нет тензоров, нет ковариантной производной: «уравнение Эйнштейна» здесь = одна рациональная дробь на образце κ=1/10. Классический факт (вакуум ⟹ плоско в смысле нулевой скалярной кривизны вершины) сведён к арифметике.", "tags": ["vacuum", "einstein-eq", "instance-only", "trivial-arith", "over-branding"]},
@@ -23894,7 +23868,7 @@
       "caveat": "ОВЕРБРЕНДИНГ: имя/комментарий обещают «G_μν=8πκ·T_μν», но process_curvature — скалярная дробь, einstein_vacuum — тривиальное 0/x=0, нет тензоров/PDE. Решение Шварцшильда и вакуумное уравнение классичны; здесь лишь образцы (M=5,ℓ=1, K∈{14,999}), 8π≈22/7, предел r→∞ НЕ достигнут (f(999)=99/100). Дрейф: r2_eq_count:=6, фактических Qed = 5. Экспозиция/иллюстрация."
     },
     "tags": ["gr-as-process", "einstein-eq", "schwarzschild", "sampled", "pi-approx", "Q-arith", "instance-only", "over-branding", "exposition"],
-    "notes": "Нет STATUS-заголовка. Внутренний маркер r2_eq_count:=6%nat НЕ совпадает с фактическими 5 Qed (header-drift: маркер завышен на 1). 8π аппроксимировано рациональным 22/7; «уравнение поля» = скалярные рациональные дроби на образцах, не тензорное уравнение."
+    "notes": "Нет STATUS-заголовка. Внутренний маркер r2_eq_count:=6%nat НЕ совпадает с фактическими 5 Qed (header-drift: маркер завышен на 1). 8π аппроксимировано рациональным 22/7; «уравнение поля» = скалярные рациональные дроби на образцах, не тензорное уравнение. 24.12.2026 (вопрос 587): определение-счётчик `r2_eq_count := 6` убрано — число не равнялось числу доказанных утверждений файла (5); на его месте комментарий."
   },
   {
     "num": 1590,
@@ -23960,8 +23934,7 @@
       {"name": "kretschner_at_min", "kind": "Lemma", "role": "★ K(k=0)=1200: вместо GR-бесконечности при r->0"},
       {"name": "kretschner_positive", "kind": "Lemma", "role": "0<K на минимуме (кривизна конечно положительна)"},
       {"name": "kretschner_finite", "kind": "Lemma", "role": "K<10000 на минимуме (явная конечная верхняя граница)"},
-      {"name": "no_singularity_on_lattice", "kind": "Theorem", "role": "★ синтез: f=-9 /\\ 0<K /\\ K<10000 /\\ r=1 — все величины конечны на минимуме"},
-      {"name": "r2_sing_count", "kind": "Definition", "role": "счётчик-маркер файла (=10), не несёт математики"}
+      {"name": "no_singularity_on_lattice", "kind": "Theorem", "role": "★ синтез: f=-9 /\\ 0<K /\\ K<10000 /\\ r=1 — все величины конечны на минимуме"}
     ],
     "key_lemmas": [
       {"name": "no_singularity_on_lattice", "analysis": "Капстоун-конъюнкция файла: на минимальном радиусе оболочки одновременно f=-9, 0<K<10000, r=1 — все величины Q-конечны. Это НЕ доказательство отсутствия сингулярностей в общей теории относительности; это вычисление одной конкретной решёточной конфигурации (M=5, ell=1), где роль играет лишь то, что r имеет пол r=ell>0, так что 1/r^6 не расходится. Содержательная мысль = P4-наблюдение «континуумная сингулярность = role-limit r->0, обрезаемый Element-флором ell», а не новый физический результат.", "tags": ["lattice", "no-singularity", "P4", "finite-instance"]},
@@ -23974,7 +23947,8 @@
       "claim": "Конкретная Q-решёточная оценка метрики Шварцшильда: горизонт (f=0), внутренность (f<0), и конечный скаляр Кречмана K=1200 на минимальном радиусе r=ell — иллюстрация, что континуумная сингулярность исчезает, когда радиус имеет дискретный пол.",
       "caveat": "НИЧЕГО не доказано об общей теории относительности или реальных чёрных дырах; это арифметика ОДНОЙ конфигурации (M=5, ell=1) над Q. Конечность K тривиальна, раз r>=ell. Over-branding-риск: имя «no singularity theorem» сильнее содержания — нет квантовой гравитации, нет общего утверждения; вся структура оболочки импортируется из ProcessSchwarzschildRegge."
     },
-    "tags": ["physics", "general-relativity", "schwarzschild", "lattice", "no-singularity", "finite-instance", "P4", "over-branding-risk"]
+    "tags": ["physics", "general-relativity", "schwarzschild", "lattice", "no-singularity", "finite-instance", "P4", "over-branding-risk"],
+    "notes": "24.12.2026 (вопрос 587): определение-счётчик `r2_sing_count := 10` убрано — число не равнялось числу доказанных утверждений файла (9); на его месте комментарий."
   },
   {
     "num": 1592,
@@ -24824,8 +24798,7 @@
       {"name": "geodesic_deviation", "kind": "Definition", "role": "девиация геодезических = R_curv · dist · dist"},
       {"name": "deviation_flat", "kind": "Lemma", "role": "нулевая кривизна ⟹ нулевая девиация при любом d"},
       {"name": "deviation_concrete", "kind": "Lemma", "role": "R=22/21, d=1 ⟹ девиация 22/21"},
-      {"name": "regge_dictionary", "kind": "Theorem", "role": "★ свод: плоская плотность=0 ∧ значение5=22000/9093 ∧ deficit_angle 6 = 0"},
-      {"name": "regge_dict_count", "kind": "Definition", "role": "ручной счётчик := 8 (не Qed-счёт; завышает: фактически 7 Qed)"}
+      {"name": "regge_dictionary", "kind": "Theorem", "role": "★ свод: плоская плотность=0 ∧ значение5=22000/9093 ∧ deficit_angle 6 = 0"}
     ],
     "key_lemmas": [
       {"name": "regge_dictionary", "analysis": "Капстоун-свод файла: связывает три объекта дискретной геометрии (плотность кривизны на плоской и искривлённой вершине + нулевой дефицит при валентности 6) в одно утверждение. Содержательно это переименование уже доказанных фактов ProcessRegge в риманову терминологию (кривизна/голономия/девиация) — корреспонденция Regge calculus (Regge 1961), но без какой-либо теоремы сходимости к континууму; все три конъюнкта — точные рациональные равенства, проверяемые field/vm_compute.", "tags": ["regge-calculus", "dictionary", "Q-exact", "exposition"]},
@@ -24839,7 +24812,7 @@
       "caveat": "Содержание классическое (Regge 1961); это словарь-обёртка над уже доказанными фактами ProcessRegge, а не новый результат. Площадь 433/1000 — рациональное приближение, значения иллюстративны. Никакого континуального предела/уравнений движения не доказано. Внутренний счётчик regge_dict_count:=8 завышает фактические 7 Qed."
     },
     "tags": ["regge-calculus", "discrete-geometry", "Q-exact", "dictionary", "curvature", "P4"],
-    "notes": "Нет STATUS-заголовка. Ручной счётчик regge_dict_count := 8, но фактический счёт Qed = 7 (drift: counter 8, actual 7). deficit_angle/deficit_flat импортируются из process.ProcessRegge."
+    "notes": "Нет STATUS-заголовка. Ручной счётчик regge_dict_count := 8, но фактический счёт Qed = 7 (drift: counter 8, actual 7). deficit_angle/deficit_flat импортируются из process.ProcessRegge. 24.12.2026 (вопрос 587): определение-счётчик `regge_dict_count := 8` убрано — число не равнялось числу доказанных утверждений файла (7); на его месте комментарий."
   },
   {
     "num": 1612,
@@ -24939,8 +24912,7 @@
       {"name": "regge_slope", "kind": "Definition", "role": "наклон Редже α' = 1 / regge_energy 1 β M"},
       {"name": "partial_wave", "kind": "Definition", "role": "парциальная волна = (2j+1)·(t_j/t_0)"},
       {"name": "pw_j0", "kind": "Lemma", "role": "★ при t_0>0: partial_wave 0 = 1 (нормировка, field)"},
-      {"name": "regge_foundation", "kind": "Theorem", "role": "★ свод: (t_0>0 ⟹ E_0=0) ∧ (t_0>0 ⟹ pw_0=1)"},
-      {"name": "regge_count", "kind": "Definition", "role": "ручной счётчик := 4 (завышает: фактически 3 Qed)"}
+      {"name": "regge_foundation", "kind": "Theorem", "role": "★ свод: (t_0>0 ⟹ E_0=0) ∧ (t_0>0 ⟹ pw_0=1)"}
     ],
     "key_lemmas": [
       {"name": "regge_ground", "analysis": "Корневая лемма мини-башни: при положительности нулевого собственного значения t_0 «энергия» основного состояния E_0 = 1 - t_0/t_0 = 0, закрыто field; lra. Это определительный факт (нормировка вычитанием единицы), а не предсказание; но именно он экспортируется в ReggeSynthesis как опора. Содержательная связь со спектром Редже остаётся на уровне определения E_j через рациональные t_j из CharacterTransfer.", "tags": ["ground-state", "normalization", "root", "field"]},
@@ -24954,7 +24926,7 @@
       "caveat": "Над-брендинг: «Regge trajectory from lattice» обещает спектр спинов и струнную картину, но ДОКАЗАНЫ лишь E_0=0 и pw_0=1 (обе условны на t_0>0, оба факта определительны/нормировочны). Линейность E(j), наклон 1/E_1, α'=1/2πσ — НЕ доказаны. SeriesConvergence импортируется, но фактически не используется в леммах. Счётчик regge_count:=4 завышает 3 Qed."
     },
     "tags": ["regge", "lattice-gauge", "transfer-matrix", "partial-wave", "normalization", "over-branding-risk"],
-    "notes": "Нет STATUS-заголовка. regge_count := 4, фактический счёт Qed = 3 (drift: counter 4, actual 3). regge_slope определён, но не имеет ни одной леммы. Линейность/Veneziano — только комментарии."
+    "notes": "Нет STATUS-заголовка. regge_count := 4, фактический счёт Qed = 3 (drift: counter 4, actual 3). regge_slope определён, но не имеет ни одной леммы. Линейность/Veneziano — только комментарии. 24.12.2026 (вопрос 587): определение-счётчик `regge_count := 4` убрано — число не равнялось числу доказанных утверждений файла (3); на его месте комментарий."
   },
   {
     "num": 1614,
@@ -30087,8 +30059,7 @@
       {"name": "mw_mz_1loop_value", "kind": "Lemma", "role": "1-петлевое == 1463282/1880736 (vm_compute)"},
       {"name": "tree_error_mw", "kind": "Lemma", "role": "|древесное − эксп| == 1140/130000 (vm_compute)"},
       {"name": "oneloop_error_mw", "kind": "Lemma", "role": "перепись 1-петлевой ошибки через явное Q"},
-      {"name": "two_loop_mw", "kind": "Theorem", "role": "★ итог: δρ_2l > 0 ∧ < 1/10000 ∧ < δρ_1l"},
-      {"name": "two_loop_mw_count", "kind": "Definition", "role": "счётчик := 9%nat (НЕ совпадает с фактич. 8 Qed)"}
+      {"name": "two_loop_mw", "kind": "Theorem", "role": "★ итог: δρ_2l > 0 ∧ < 1/10000 ∧ < δρ_1l"}
     ],
     "key_lemmas": [
       {"name": "two_loop_mw", "analysis": "Финальная теорема файла — конъюнкция трёх рациональных неравенств о δρ_2l (положительна, < 1/10000, меньше δρ_1l), собранная из трёх лемм. Содержательно это утверждение «вторая поправка мала и затухает», но δρ_2l определена КАК квадрат δρ_1l — то есть малость и затухание встроены в определение, а не получены из полевой теории. Честно: это иллюстрация ожидаемого геометрического поведения петель, а не вычисление 2-петлевой массы W.", "tags": ["electroweak", "loop", "rational", "over-branding"]},
@@ -30100,7 +30071,8 @@
       "claim": "Иллюстрация затухания электрослабых петель в точной Q-арифметике: 2-петлевая поправка к m_W²/m_Z² моделируется как (1-петлевая)², доказаны её положительность, малость (<1/10000) и убывание.",
       "caveat": "OVER-BRANDING: НЕ вычисление 2-петлевой массы W. δρ_1l=1274/144672 ПОСАЖЕНО, δρ_2l ОПРЕДЕЛЕНО как квадрат — малость/затухание тавтологичны по определению. Древесное 10/13 — отдельная (тоже branded) предпосылка. Установлено лишь: конкретные рациональные неравенства. DRIFT: внутренний two_loop_mw_count := 9, фактических Qed = 8 (нет STATUS-заголовка)."
     },
-    "tags": ["stdlib", "applied-physics", "electroweak", "W-mass", "loop-expansion", "rational", "over-branding", "exposition"]
+    "tags": ["stdlib", "applied-physics", "electroweak", "W-mass", "loop-expansion", "rational", "over-branding", "exposition"],
+    "notes": "24.12.2026 (вопрос 587): определение-счётчик `two_loop_mw_count := 9` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий."
   },
   {
     "num": 1755,
@@ -30124,8 +30096,7 @@
       {"name": "gap_2loop_tiny", "kind": "Lemma", "role": "поправка < 1/100 (через значение; lra)"},
       {"name": "gap_2loop_positive", "kind": "Lemma", "role": "0 < поправка (через значение; lra)"},
       {"name": "two_loop_complete", "kind": "Theorem", "role": "★ все три 2-петлевые поправки малы: δsin²<1/10⁶ ∧ δρ²<1/10⁴ ∧ gap·κ²<1/100"},
-      {"name": "loop_expansion_converges", "kind": "Theorem", "role": "★ каждая 2-петлевая < своей 1-петлевой ∧ gap·κ²>0 (затухание ряда)"},
-      {"name": "two_loop_synthesis_count", "kind": "Definition", "role": ""}
+      {"name": "loop_expansion_converges", "kind": "Theorem", "role": "★ каждая 2-петлевая < своей 1-петлевой ∧ gap·κ²>0 (затухание ряда)"}
     ],
     "key_lemmas": [
       {"name": "two_loop_complete", "analysis": "Капстоун-конъюнкция: три наблюдаемые на 2-петлевом порядке имеют малые поправки (<1/10⁶, <1/10⁴, <1/100). Чистая сборка из delta_2loop_tiny (TwoLoopWeinberg), delta_rho_2l_tiny (TwoLoopMW) и локальной gap_2loop_tiny. Все три величины — посаженные/определённые рациональные числа; теорема констатирует их малость, а НЕ выводит их из 2-петлевой электрослабой+гравитационной теории. Ценность — аккуратная агрегация и честная таблица сравнения, но это экспозиция, не результат.", "tags": ["synthesis", "loop", "rational", "over-branding"]},
@@ -30137,7 +30108,8 @@
       "claim": "Сводка 2-петлевых электрослабых поправок (sin²θ_W, m_W²/m_Z²) плюс «новая» гравитационная поправка к щели gap·κ²: все малы и убывают относительно 1-петлевых — единая честная таблица сравнения с экспериментом.",
       "caveat": "OVER-BRANDING: чистая агрегация посаженных рациональных чисел, 0 нового полевого содержания. δsin²_2l=1/9000000, δρ_2l, gap·κ² — заданы/определены, а не выведены из 2-петлевых диаграмм; «сходимость» и «новое предсказание» тавтологичны по построению. Таблица Tree/1-loop/2-loop/Exp — комментарий, не теоремы. DRIFT: внутренний two_loop_synthesis_count := 6, фактических Qed = 5 (нет STATUS-заголовка)."
     },
-    "tags": ["stdlib", "applied-physics", "electroweak", "weinberg-angle", "W-mass", "mass-gap", "synthesis", "over-branding", "exposition"]
+    "tags": ["stdlib", "applied-physics", "electroweak", "weinberg-angle", "W-mass", "mass-gap", "synthesis", "over-branding", "exposition"],
+    "notes": "24.12.2026 (вопрос 587): определение-счётчик `two_loop_synthesis_count := 6` убрано — число не равнялось числу доказанных утверждений файла (5); на его месте комментарий."
   },
 {
     "num": 1756,
