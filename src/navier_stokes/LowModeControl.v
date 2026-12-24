@@ -10,7 +10,11 @@
 (*  Elements: energy ball, RHS bound, Peano, low mode bound               *)
 (*  Roles:    compactness as regulator, energy as invariant                *)
 (*  Rules:    energy ball → each mode bounded; the bound numbers positive    *)
-(*  STATUS: 32 Qed, 0 Admitted                                               *)
+(*  STATUS: 15 Qed, 0 Admitted                                               *)
+(*  24.12.2026 (audit, author's answer 652-A): 17 statements were removed.   *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -29,7 +33,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: Energy Ball is Invariant  (~10 lemmas)                    *)
+(*  Part I: Energy Ball is Invariant  (6 lemmas)                      *)
 (* ================================================================== *)
 
 (* The energy ball: B = {a : E(a) ≤ E₀} *)
@@ -50,16 +54,6 @@ Theorem energy_ball_nonneg : forall K (a : modal_state) E0,
 Proof.
   intros K a E0 Hin. unfold in_energy_ball in Hin.
   assert (H := modal_energy_nonneg K a). lra.
-Qed.
-
-(* The energy is nonnegative; invariance of the ball (dE/dt = −2νΩ ≤ 0) is not stated here *)
-Theorem energy_ball_invariant : forall nu K (a : modal_state) E0,
-  0 < nu ->
-  in_energy_ball K a E0 ->
-  (* the direction of da/dt on ∂B is not in the statement *)
-  0 <= modal_energy K a.
-Proof.
-  intros. apply modal_energy_nonneg.
 Qed.
 
 (* Energy ball is bounded; over Q a closed bounded set need not be compact *)
@@ -131,62 +125,8 @@ Proof.
   lra.
 Qed.
 
-(* The premise 0 < nu repeated; a bound of the RHS is not stated *)
-Theorem rhs_bounded_on_ball : forall nu K (a : modal_state) E0,
-  0 < nu ->
-  in_energy_ball K a E0 ->
-  (* by hand: K = 1, ν = 1, a_0 = 1/2, E₀ = 1/8, C_B = 1/2: damping 1/2, rhs_bound 3/8 *)
-  0 < nu.
-Proof. intros; assumption. Qed.
-
 (* ================================================================== *)
-(*  Part II: Global Existence for Finite ODE  (5 lemmas)              *)
-(* ================================================================== *)
-
-(* Classical, not proved here: a polynomial ODE has a local solution, *)
-(* and a solution that stays bounded extends to all time *)
-
-Theorem finite_ode_energy_preserved : forall nu K (a : modal_state) E0,
-  0 < nu -> (1 <= K)%nat ->
-  in_energy_ball K a E0 ->
-  0 <= modal_energy K a.
-Proof.
-  intros. apply modal_energy_nonneg.
-Qed.
-
-Theorem finite_ode_energy_bounded : forall nu K (a : modal_state) E0,
-  0 < nu -> (1 <= K)%nat ->
-  in_energy_ball K a E0 ->
-  modal_energy K a <= E0.
-Proof.
-  intros. exact H1.
-Qed.
-
-Theorem finite_ode_global : forall nu K E0,
-  0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  (* Read as: the K-mode ODE with initial energy ≤ E₀ has a solution for all t ≥ 0 *)
-  (* in the energy ball (classical); proved: the number rhs_bound is positive *)
-  0 < rhs_bound nu K E0.
-Proof.
-  intros. apply rhs_bound_positive; assumption.
-Qed.
-
-(* The same positivity again; analyticity in t is classical, not proved here *)
-Theorem finite_ode_smooth : forall nu K E0,
-  0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  (* the number rhs_bound is positive *)
-  0 < rhs_bound nu K E0.
-Proof. intros. apply rhs_bound_positive; assumption. Qed.
-
-(* The premise 0 < E0 weakened to 0 <= E0 *)
-Theorem finite_ode_no_blowup : forall nu K E0,
-  0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  (* a solution does not occur in the statement *)
-  0 <= E0.
-Proof. intros. lra. Qed.
-
-(* ================================================================== *)
-(*  Part III: Low Modes Stay Bounded  (5 lemmas)                      *)
+(*  Part III: Low Modes Stay Bounded  (3 lemmas)                      *)
 (* ================================================================== *)
 
 (* For the first k₀ modes (below the invariant region): *)
@@ -210,15 +150,6 @@ Proof.
   exact (energy_ball_bounded K a E0 k Hin HkK).
 Qed.
 
-(* The square of a mode is nonnegative *)
-Theorem low_mode_amplitude : forall K (a : modal_state) E0 k,
-  in_energy_ball K a E0 ->
-  (k < K)%nat ->
-  0 <= a k * a k.
-Proof.
-  intros. apply Qsq_nonneg.
-Qed.
-
 (* Enstrophy contribution of low modes *)
 Definition enstrophy_low_bound (k0 : nat) (E0 : Q) : Q :=
   inject_Z (Z.of_nat (k0 * k0)) * 2 * E0.
@@ -233,18 +164,8 @@ Proof.
   unfold Qle, inject_Z. simpl. lia.
 Qed.
 
-Theorem enstrophy_low_finite : forall k0 E0,
-  0 < E0 ->
-  (* only positivity of the number; Ω_low ≤ M²·E is proved in FrequencySplit.v *)
-  0 < enstrophy_low_bound k0 E0 + 1.
-Proof.
-  intros k0 E0 HE0.
-  assert (H := enstrophy_low_bound_nonneg k0 E0).
-  assert (HE: 0 <= E0) by lra. specialize (H HE). lra.
-Qed.
-
 (* ================================================================== *)
-(*  Part IV: Combined Bound  (14 lemmas)                              *)
+(*  Part IV: Combined Bound  (6 lemmas)                               *)
 (* ================================================================== *)
 
 (* Sum of two numbers, 2k₀²E₀ + 10·(ν/C_B)⁴; that it bounds enstrophy is not proved *)
@@ -262,13 +183,6 @@ Proof.
   assert (HE: 0 <= E0) by lra. specialize (H1 HE). lra.
 Qed.
 
-Theorem unconditional_enstrophy_bound : forall nu E0 k0,
-  0 < nu -> 0 < E0 ->
-  0 < total_enstrophy_bound nu E0 k0.
-Proof.
-  intros. apply total_enstrophy_bound_positive; assumption.
-Qed.
-
 (* In the ball the energy lies between 0 and E₀ *)
 Theorem energy_controls_all : forall K (a : modal_state) E0,
   in_energy_ball K a E0 ->
@@ -276,23 +190,6 @@ Theorem energy_controls_all : forall K (a : modal_state) E0,
 Proof.
   intros K a E0 Hin.
   split; [apply modal_energy_nonneg | exact Hin].
-Qed.
-
-(* Three positive numbers, collected *)
-Theorem low_high_complete : forall nu E0 k0,
-  0 < nu -> 0 < E0 ->
-  (* the number for one low mode, 2E₀ *)
-  0 < low_mode_bound E0 /\
-  (* the number 10·(ν/C_B)⁴ *)
-  0 < enstrophy_bound_in_region nu /\
-  (* the sum total_enstrophy_bound *)
-  0 < total_enstrophy_bound nu E0 k0.
-Proof.
-  intros nu E0 k0 Hnu HE0.
-  split; [| split].
-  - apply low_mode_bound_positive. exact HE0.
-  - apply enstrophy_bound_positive. exact Hnu.
-  - apply total_enstrophy_bound_positive; assumption.
 Qed.
 
 (* Energy ball is closed under scaling *)
@@ -315,42 +212,6 @@ Proof.
   - exact Hball.
 Qed.
 
-(* The definition of low_mode_bound, unfolded *)
-Theorem low_mode_bound_tight : forall E0,
-  0 < E0 ->
-  low_mode_bound E0 == 2 * E0.
-Proof.
-  intros. unfold low_mode_bound. lra.
-Qed.
-
-(* The number enstrophy_low_bound is nonnegative *)
-Theorem enstrophy_low_scales : forall k0 E0,
-  0 < E0 ->
-  0 <= enstrophy_low_bound k0 E0.
-Proof.
-  intros k0 E0 HE0.
-  apply enstrophy_low_bound_nonneg. lra.
-Qed.
-
-(* Total bound decomposes *)
-Theorem total_bound_decomposition : forall nu E0 k0,
-  0 < nu -> 0 < E0 ->
-  total_enstrophy_bound nu E0 k0 ==
-  enstrophy_low_bound k0 E0 + enstrophy_bound_in_region nu.
-Proof.
-  intros. unfold total_enstrophy_bound. lra.
-Qed.
-
-(* RHS bound decomposes into damping + forcing *)
-Theorem rhs_decomposition : forall nu K E0,
-  0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  rhs_bound nu K E0 ==
-  nu * inject_Z (Z.of_nat (K * K)) * (2 * E0)
-  + C_B * inject_Z (Z.of_nat K) * 2 * E0.
-Proof.
-  intros. unfold rhs_bound. lra.
-Qed.
-
 (* Energy ball in terms of sum *)
 Theorem energy_ball_sum_bound : forall K (a : modal_state) E0,
   in_energy_ball K a E0 ->
@@ -358,24 +219,6 @@ Theorem energy_ball_sum_bound : forall K (a : modal_state) E0,
 Proof.
   intros K a E0 Hin. unfold in_energy_ball, modal_energy in Hin. lra.
 Qed.
-
-(* The number rhs_bound is positive and 0 <= E0 *)
-Theorem no_finite_time_singularity : forall nu K E0,
-  0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  (* a solution does not occur in the statement *)
-  0 < rhs_bound nu K E0 /\ 0 <= E0.
-Proof.
-  intros nu K E0 Hnu HK HE0. split.
-  - apply rhs_bound_positive; assumption.
-  - lra.
-Qed.
-
-(* The same statement as no_finite_time_singularity, repeated *)
-Theorem low_modes_analytic : forall nu K E0,
-  0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  (* analyticity in time is classical, not proved here *)
-  0 < rhs_bound nu K E0 /\ 0 <= E0.
-Proof. intros; split; [apply rhs_bound_positive; assumption | lra]. Qed.
 
 (* ★ LOW MODE CONTROL MAIN THEOREM ★ *)
 Theorem low_mode_control_main :

@@ -14,7 +14,11 @@
 (*  Elements: uniform energy, per-mode, enstrophy, palinstrophy, Sobolev   *)
 (*  Roles:    bounds as regulators, uniformity as passage enabler          *)
 (*  Rules:    energy ball -> mode bound; sums of positive numbers positive   *)
-(*  STATUS: 37 Qed, 0 Admitted                                               *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
+(*  24.12.2026 (audit, author's answer 652-A): 15 statements were removed.   *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound    *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -37,7 +41,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: Hierarchy of Uniform Bounds  (~12 lemmas)                 *)
+(*  Part I: Hierarchy of Uniform Bounds  (6 lemmas)                   *)
 (* ================================================================== *)
 
 (* Level 0: Energy — uniform in K *)
@@ -65,17 +69,6 @@ Proof.
   intros. exact (energy_ball_bounded K a E0 k H H0).
 Qed.
 
-(* The amplitude A_inv(nu) is positive (membership in the region is not used) *)
-Theorem uniform_per_mode_high : forall nu K (a : modal_state),
-  0 < nu ->
-  in_region nu K a ->
-  (* The region itself means |a_k| <= A_inv(nu)/k for 1 <= k <= K *)
-  0 < A_inv nu.
-Proof.
-  intros nu K a Hnu Hin.
-  apply A_inv_positive. exact Hnu.
-Qed.
-
 (* Sum of the bound 2*E0 of a squared low mode and the amplitude A_inv of the region *)
 Definition combined_mode_bound (nu E0 : Q) : Q :=
   2 * E0 + A_inv nu.
@@ -86,24 +79,6 @@ Theorem combined_mode_bound_positive : forall nu E0,
 Proof.
   intros nu E0 Hnu HE0. unfold combined_mode_bound.
   assert (HA := A_inv_positive nu Hnu). lra.
-Qed.
-
-(* Level 2: the number total_enstrophy_bound is positive *)
-Theorem uniform_enstrophy : forall nu E0 k0,
-  0 < nu -> 0 < E0 ->
-  0 < total_enstrophy_bound nu E0 k0.
-Proof.
-  intros. apply total_enstrophy_bound_positive; assumption.
-Qed.
-
-(* The same statement; that the number bounds enstrophy is not proved *)
-Theorem uniform_enstrophy_independent : forall nu E0 k0,
-  0 < nu -> 0 < E0 ->
-  (* The bound total_enstrophy_bound depends only on nu, E0, k0 *)
-  (* NOT on K — this is the key uniformity *)
-  0 < total_enstrophy_bound nu E0 k0.
-Proof.
-  intros. apply total_enstrophy_bound_positive; assumption.
 Qed.
 
 (* Level 3: a number named for palinstrophy; palinstrophy itself does not occur below *)
@@ -133,17 +108,8 @@ Proof.
   assert (H2 := uniform_palinstrophy nu E0 Hnu HE0). lra.
 Qed.
 
-(* Sobolev bound is uniform in K *)
-Theorem sobolev_uniform_in_K : forall nu E0 s,
-  0 < nu -> 0 < E0 ->
-  (* sobolev_bound depends on nu, E0, s but NOT K *)
-  0 < sobolev_bound nu E0 s.
-Proof.
-  intros. apply uniform_sobolev; assumption.
-Qed.
-
 (* ================================================================== *)
-(*  Part II: Time Derivative Bounds  (3 lemmas)                       *)
+(*  Part II: Time Derivative Bounds  (2 lemmas)                       *)
 (* ================================================================== *)
 
 (* From the ODE: da_k/dt = -nu*k^2*a_k + F_k *)
@@ -178,14 +144,6 @@ Proof.
   lra.
 Qed.
 
-(* The same statement as time_deriv_bound_nonneg, repeated; the number depends on k *)
-Theorem uniform_time_derivative : forall nu E0 k,
-  0 < nu -> 0 < E0 -> (1 <= k)%nat ->
-  0 <= time_deriv_bound nu E0 k.
-Proof.
-  intros. apply time_deriv_bound_nonneg; assumption.
-Qed.
-
 (* The square of the previous number plus 1; a second derivative does not occur here *)
 Definition second_time_deriv_bound (nu E0 : Q) (k : nat) : Q :=
   time_deriv_bound nu E0 k * time_deriv_bound nu E0 k + 1.
@@ -203,7 +161,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Equicontinuity  (3 lemmas)                              *)
+(*  Part III: Equicontinuity  (1 lemma)                               *)
 (* ================================================================== *)
 
 (* Equicontinuity would mean |u_K(t) - u_K(s)|_{H^1} <= C * |t-s| with C common to all K; *)
@@ -228,25 +186,8 @@ Proof.
   lra.
 Qed.
 
-(* The same statement as time_lipschitz_positive, repeated *)
-Theorem equicontinuity : forall nu E0,
-  0 < nu -> 0 < E0 ->
-  0 < time_lipschitz_const nu E0.
-Proof.
-  intros. apply time_lipschitz_positive; assumption.
-Qed.
-
-(* The same statement again; the number does not contain K *)
-Theorem equicontinuity_uniform : forall nu E0,
-  0 < nu -> 0 < E0 ->
-  (* time_lipschitz_const depends only on nu, E0 — not K *)
-  0 < time_lipschitz_const nu E0.
-Proof.
-  intros. apply time_lipschitz_positive; assumption.
-Qed.
-
 (* ================================================================== *)
-(*  Part IV: Compactness Criteria  (21 lemmas)                        *)
+(*  Part IV: Compactness Criteria  (13 lemmas)                        *)
 (* ================================================================== *)
 
 (* Aubin-Lions lemma (classical, not proved here): *)
@@ -267,41 +208,6 @@ Proof.
   intros nu E0 s Hnu HE0. unfold compactness_const.
   assert (H1 := uniform_sobolev nu E0 s Hnu HE0).
   assert (H2 := time_lipschitz_positive nu E0 Hnu HE0). lra.
-Qed.
-
-(* The number compactness_const is positive; a convergent subsequence is not stated *)
-Theorem compactness : forall nu E0 s,
-  0 < nu -> 0 < E0 ->
-  (* the family {u_K} does not occur in the statement *)
-  0 < compactness_const nu E0 s.
-Proof.
-  intros. apply compactness_const_positive; assumption.
-Qed.
-
-(* The same number for s = 1 *)
-Theorem strong_convergence_key : forall nu E0,
-  0 < nu -> 0 < E0 ->
-  (* Motivation: strong convergence in H^1 would allow passing B(u,u) to the limit *)
-  0 < compactness_const nu E0 1.
-Proof.
-  intros. apply compactness_const_positive; assumption.
-Qed.
-
-(* All bounds collected *)
-Theorem all_bounds_uniform : forall nu E0,
-  0 < nu -> 0 < E0 ->
-  (* Energy uniform *) 0 < 2 * E0 /\
-  (* Enstrophy uniform *) 0 < total_enstrophy_bound nu E0 1 /\
-  (* Palinstrophy uniform *) 0 < palinstrophy_bound nu E0 /\
-  (* Time derivative uniform *) 0 < time_lipschitz_const nu E0 /\
-  (* Compactness *) 0 < compactness_const nu E0 1.
-Proof.
-  intros nu E0 Hnu HE0.
-  split; [lra |].
-  split; [apply total_enstrophy_bound_positive; assumption |].
-  split; [apply uniform_palinstrophy; assumption |].
-  split; [apply time_lipschitz_positive; assumption |].
-  apply compactness_const_positive; assumption.
 Qed.
 
 (* Sobolev bound monotone in s *)
@@ -342,40 +248,6 @@ Proof.
   exact (energy_ball_bounded K a E0 k Hin Hk).
 Qed.
 
-(* The number at s = 0 is positive; by hand it equals 20*(nu/C_B)^4 + 2*E0 *)
-Theorem sobolev_at_zero : forall nu E0,
-  0 < nu -> 0 < E0 ->
-  0 < sobolev_bound nu E0 0.
-Proof.
-  intros. apply uniform_sobolev; assumption.
-Qed.
-
-(* The number at s = 1 is positive *)
-Theorem sobolev_at_one : forall nu E0,
-  0 < nu -> 0 < E0 ->
-  0 < sobolev_bound nu E0 1.
-Proof.
-  intros. apply uniform_sobolev; assumption.
-Qed.
-
-(* The same statement as time_lipschitz_positive, repeated *)
-Theorem lipschitz_dominates : forall nu E0,
-  0 < nu -> 0 < E0 ->
-  0 < time_lipschitz_const nu E0.
-Proof.
-  intros. apply time_lipschitz_positive; assumption.
-Qed.
-
-(* The first number is nonnegative, the second positive; they are not compared *)
-Theorem second_deriv_dominates : forall nu E0 k,
-  0 < nu -> 0 < E0 -> (1 <= k)%nat ->
-  0 <= time_deriv_bound nu E0 k /\ 0 < second_time_deriv_bound nu E0 k.
-Proof.
-  intros nu E0 k Hnu HE0 Hk. split.
-  - apply time_deriv_bound_nonneg; assumption.
-  - apply second_time_deriv_positive; assumption.
-Qed.
-
 (* By definition palinstrophy_bound adds 2*E0 to enstrophy_bound_in_region *)
 Theorem palinstrophy_dominates_enstrophy : forall nu E0,
   0 < nu -> 0 < E0 ->
@@ -391,14 +263,6 @@ Theorem combined_dominates : forall nu E0,
 Proof.
   intros nu E0 Hnu HE0. unfold combined_mode_bound.
   assert (HA := A_inv_positive nu Hnu). lra.
-Qed.
-
-(* Bootstrap amplitude positive *)
-Theorem uniform_bootstrap : forall nu,
-  0 < nu ->
-  0 < self_consistent_amplitude nu.
-Proof.
-  apply step4_bootstrap.
 Qed.
 
 (* Invariant region amplitude positive *)
