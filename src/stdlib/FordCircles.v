@@ -121,8 +121,8 @@ Proof. vm_compute; reflexivity. Qed.
 (* ===================================================================== *)
 
 (** ★ The mediant (p+r)/(q+s) keeps the SAME determinant with each parent (= ps − qr): so if
-    the parents are Farey neighbors, the mediant is tangent to BOTH — the Stern–Brocot tree as
-    a tower of tangent Ford circles.  Left parent p/q: *)
+    the parents are Farey neighbors, the mediant is a neighbor of BOTH — one step; the tree and
+    the tower of tangent circles are not in the statements.  Left parent p/q: *)
 Lemma mediant_det_left :
   forall p q r s : Z, (p * (q + s) - q * (p + r) = p * s - q * r)%Z.
 Proof. intros. ring. Qed.

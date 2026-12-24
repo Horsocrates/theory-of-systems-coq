@@ -75,7 +75,7 @@ Lemma ratio_grows :
   (forward_cost 4 10 / backward_cost 10 < forward_cost 6 10 / backward_cost 10)%nat.
 Proof. vm_compute. lia. Qed.
 
-(** Branching factor 2 at depth 10 dwarfs any linear cost *)
+(** One comparison: 2^10 = 1024 > 100·10 = 1000 *)
 Lemma branching_dwarfs_linear :
   (multiplicative_cost 2 10 > additive_cost 100 10)%nat.
 Proof. vm_compute. lia. Qed.

@@ -92,7 +92,7 @@ Qed.
 Theorem verification_table_synthesis :
   (* Ising: energy = -correlator *)
   energy_ising 1 4 == - ising_correlator 1 4 1 /\
-  (* Fibonacci: addition formula works *)
+  (* Fibonacci: the value at K = 6 is 13 *)
   green golden 0%nat 0%nat 6 == 13 /\
   (* Random walk: C₃ and line agree *)
   green rw_C3 0%nat 0%nat 4 == return_line 2 /\

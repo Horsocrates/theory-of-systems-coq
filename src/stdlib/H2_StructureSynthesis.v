@@ -1,4 +1,4 @@
-(** * H2_StructureSynthesis.v — Unified Deep Categorical Structure
+(** * H2_StructureSynthesis.v — Values from the loop, index and Chern-class files, side by side
 
     Elements: derived functors, loop expansion, index theorem, Chern class
     Roles:    values from files named after loops, index and Chern classes

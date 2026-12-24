@@ -23,7 +23,7 @@ Theorem gauss_bonnet_S2 :
   gauss_bonnet_predict 2 == 88 # 7.
 Proof. exact gb_S2. Qed.
 
-(** For torus: total_deficit = 0 *)
+(** The formula 2·(22/7)·χ at χ = 0 gives 0; deficits on a torus are not summed *)
 Theorem gauss_bonnet_torus :
   gauss_bonnet_predict 0 == 0.
 Proof. exact gb_torus. Qed.

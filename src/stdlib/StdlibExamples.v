@@ -33,7 +33,7 @@ Close Scope Z_scope.
 Open Scope nat_scope.
 
 (* ========================================================================= *)
-(*                    PART I: MAP + SET INTEGRATION                          *)
+(*                    PART I: MAP AND SET, THREE EXAMPLES                    *)
 (* ========================================================================= *)
 
 (** Example 1: Build a map with 3 entries and look up a key. *)

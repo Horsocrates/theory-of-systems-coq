@@ -28,7 +28,7 @@ Definition Z2_invariant (delta : list Z) : Z :=
 Lemma trivial_all_plus : Z2_invariant [1; 1; 1; 1] = 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(* One negative: topological insulator *)
+(* One negative sign: the product is -1 *)
 Lemma topological_one_minus : Z2_invariant [1; 1; 1; (-1)] = (-1).
 Proof. vm_compute. reflexivity. Qed.
 

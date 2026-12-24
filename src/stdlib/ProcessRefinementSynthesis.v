@@ -119,7 +119,7 @@ Theorem process_refinement_grand_synthesis :
   sqrt2_quality (sqrt2_newton 2%nat) < sqrt2_quality (sqrt2_cf 2%nat) /\
   (* 6. Integral: constant ≠ linear *)
   ~ (riemann_const 0%nat == riemann_linear 0%nat) /\
-  (* 7. Hierarchy: 1 < 10 < 100 for 10×10 *)
+  (* 7. One product: 1 * 100 = 100 (the inequalities are in hierarchy_witness) *)
   (info_level0 * 100 = info_level2 10)%nat.
 Proof.
   split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]].

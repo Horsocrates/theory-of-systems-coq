@@ -130,7 +130,7 @@ Theorem mode_protection_synthesis :
   (code_distance 2 8 > code_distance 4 8)%nat /\
   (* Rate-distance tradeoff *)
   code_rate 3 8 + distance_as_Q 3 8 == 1 /\
-  (* Protection is monotone *)
+  (* One comparison: overlap 1/8 < 2/8 *)
   boundary_overlap 1 8 < boundary_overlap 2 8.
 Proof.
   split. { exact low_modes_protected. }

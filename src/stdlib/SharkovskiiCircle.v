@@ -120,7 +120,7 @@ Proof. vm_compute. repeat split. Qed.
 
 (** Synthesis: circle maps summary *)
 Theorem circle_map_synthesis :
-  (* Pure rotation: all orbits same period *)
+  (* Pure rotation: one value of the shift *)
   cyclic_rotate 1 3 0 = 1%nat /\
   (* Doubling has multiple orbit types *)
   doubling_map 7 0 = 0%nat /\ doubling_map 7 1 = 2%nat /\

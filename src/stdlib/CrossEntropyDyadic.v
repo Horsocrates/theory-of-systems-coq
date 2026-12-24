@@ -124,14 +124,14 @@ Proof. exact log2_3_irrational. Qed.
 (* ================================================================= *)
 
 (** ★★★ КРОСС-ЭНТРОПИЯ / KL НАД ℚ — ГРАНИЦА Element ↔ role-limit:
-      (Element)    диадические H/CE/KL — ТОЧНЫЕ рациональные (терминируют): KL(p‖p)=0; KL = ℚ;
+      (Element)    диадические H/CE/KL — ТОЧНЫЕ рациональные (терминируют): KL=0 при p=q=[1;1]; KL=1/2 на [1;1], [1;2];
       (процесс)    KL=+∞ / −log q→∞ — НЕОГРАНИЧЕННЫЙ процесс, не завершённое значение;
       (role-limit) не-диадическое (трит) — иррациональная информация (log₂3).
     Стандартная запись KL∈[0,+∞] реифицирует role-limit; над ℚ дивергенция точна для диадических
     (Element) и есть процесс/role-limit иначе. *)
 Theorem cross_entropy_boundary :
-  (KL_dyad [1; 1]%nat [1; 1]%nat == 0)                              (* Element: KL(p‖p)=0 точно        *)
-  /\ (KL_dyad [1; 1]%nat [1; 2]%nat == 1 # 2)                       (* Element: KL диад. = точная ℚ     *)
+  (KL_dyad [1; 1]%nat [1; 1]%nat == 0)                              (* Element: KL=0 при p=q=[1;1]     *)
+  /\ (KL_dyad [1; 1]%nat [1; 2]%nat == 1 # 2)                       (* [1;2]: веса 1/2 и 1/4, сумма 3/4 *)
   /\ (forall B : nat, exists k : nat, (B < k)%nat)                  (* процесс: −log q→∞ неограничен    *)
   /\ ~ (exists a b : nat, (1 <= b)%nat /\ Nat.pow 2 a = Nat.pow 3 b). (* role-limit: трит = log₂3 иррац. *)
 Proof.
@@ -147,7 +147,7 @@ Print Assumptions cross_entropy_boundary.
 (*  SUMMARY                                                                    *)
 (*  12 Qed, 0 Admitted, 0 axioms.                                            *)
 (*  Кросс-энтропия/KL над ℚ: диадические H/CE/KL = ТОЧНЫЕ рациональные        *)
-(*  (Element; KL(p‖p)=0, KL=1/2); KL=+∞ / −log q→∞ = НЕОГРАНИЧЕННЫЙ процесс    *)
+(*  (Element; KL=0 при p=q=[1;1], KL=1/2); KL=+∞ / −log q→∞ = НЕОГРАНИЧЕННЫЙ процесс *)
 (*  (surprisal_unbounded), не завершённое значение; не-диадическое (трит) =    *)
 (*  log₂3 = role-limit (trit_entropy_role_limit ⟸ DyadicBits). Капстоун       *)
 (*  cross_entropy_boundary. Закрывает горизонт B отчёта AI-ProcessMath.        *)

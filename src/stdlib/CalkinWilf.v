@@ -118,7 +118,7 @@ Lemma cw_children_sides : forall a b : Z,
 Proof. intros a b Ha Hb. split; lia. Qed.
 
 (* ===================================================================== *)
-(*  Concrete breadth-first enumeration of ℚ⁺                              *)
+(*  The first three levels, breadth-first                                 *)
 (* ===================================================================== *)
 
 (** The first three levels of the tree: 1/1 → 1/2, 2/1 → 1/3, 3/2, 2/3, 3/1.  These are the

@@ -10,8 +10,8 @@
               identity (L1 + P4)
     Roles:    Element side = TERMINATING or eventually-PERIODIC expansions = rationals
               (d/(b^L−1) or p/b^k — finite-actual rational values; the geometric sum closes);
-              role-limit = APERIODIC expansions = irrationals (√2's base-10 expansion never
-              terminates / periodizes)
+              role-limit (intended) = APERIODIC expansions = irrationals; in the file this
+              equivalence is not proved
     Rules:    the geometric series 1+b+…+b^{n−1} = (b^n−1)/(b−1); a period-L block d has value
               d/(b^L−1); a terminating expansion is p/b^k
 
@@ -77,7 +77,7 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  Element: periodic expansions are rational                            *)
+(*  Element: three fractions read as periodic expansions (examples)      *)
 (* ===================================================================== *)
 
 Open Scope Q_scope.

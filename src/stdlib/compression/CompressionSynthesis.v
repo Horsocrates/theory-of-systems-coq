@@ -12,7 +12,7 @@
     4. Entropy coding: one code tree, Kraft sum = 1, average length 7/4
     5. P4 compression: choosing resolution = compression
     6. Semantic: structured systems compress (constitution < enumeration)
-    7. Error composition: spectral + quantization ≤ total
+    7. Error composition: total ≤ spectral + quantization
 
     ALL OVER Q. ALL VERIFIED. ZERO ADMITTED.
 *)

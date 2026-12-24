@@ -58,7 +58,7 @@ Lemma linear_4 : riemann_linear 3%nat == 3#8.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  DIFFERENT PROCESSES, SAME LIMIT                                    *)
+(*  DIFFERENT PROCESSES (a common role-limit is not proved here)       *)
 (* ================================================================== *)
 
 Lemma const_linear_diff_0 : ~ (riemann_const 0%nat == riemann_linear 0%nat).

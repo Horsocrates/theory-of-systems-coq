@@ -73,7 +73,7 @@ Lemma h_mu_full_value : h_mu_full == 2#3.
 Proof. unfold h_mu_full. exact bernoulli_at_half. Qed.
 
 (* ================================================================== *)
-(*  VARIATIONAL PRINCIPLE: h_μ ≤ h_top                                 *)
+(*  h_μ ≤ h_top: TWO EXAMPLES WITH TYPED-IN h_top                      *)
 (* ================================================================== *)
 
 (** h_top(golden) = ln(φ) = lim ln(trace(M^K))/K: a role-limit (about 0.481),
@@ -108,7 +108,7 @@ Proof. unfold h_mu_full, h_top_full_approx. exact bernoulli_at_half. Qed.
 
 (** SYNTHESIS *)
 Theorem variational_synthesis :
-  (* Bernoulli maximized at 1/2 *)
+  (* Bernoulli: the value at 1/3 is below the value at 1/2 *)
   bernoulli_entropy (1#3) < bernoulli_entropy (1#2) /\
   (* Full shift: equality *)
   h_mu_full == h_top_full_approx /\

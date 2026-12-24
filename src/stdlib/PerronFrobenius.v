@@ -1,5 +1,5 @@
 (** * PerronFrobenius.v -- Power iteration over Q for the golden 2×2 matrix
-    Elements: nonneg_mat, positive_mat, pf_eigenvalue_process, golden_pf_process
+    Elements: pf_eigenvalue_process, golden_pf_process (nonneg_mat and positive_mat are not in the file)
     Roles:    PF eigenvalue as a process {R_K}_K; the golden ratio is its role-limit
     Rules:    Four Rayleigh quotients, shrinking steps; convergence is not proved
     Status:   Stdlib

@@ -18,7 +18,7 @@ Open Scope Q_scope.
 
 Definition ProcessQ := nat -> Q.
 
-(** A process converges if successive terms get close *)
+(** Cauchy condition: all pairs of terms beyond some N are close *)
 Definition is_cauchy (p : ProcessQ) : Prop :=
   forall eps : Q, eps > 0 ->
     exists N : nat, forall m n : nat,

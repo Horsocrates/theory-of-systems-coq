@@ -1,5 +1,5 @@
 (** * ClockSynthesis.v -- Clock vs Potts comparison + universality
-    Elements: clock_potts_comparison, universality classes, transition types
+    Elements (intended): Clock vs Potts comparison, universality classes, transition types
     Roles:    Z₃ clock = Potts Q=3 at 3β/2 times a common factor exp(-β/2) (not proved here)
     Rules:    in the file: the difference of the two eigenvalues for each table of weights
     Status:   Stdlib

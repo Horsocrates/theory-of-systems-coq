@@ -150,7 +150,7 @@ Proof.
 Qed.
 
 (** ================================================================ *)
-(** Part 5: Minimality of orbit — period-3 points are NOT period-1 *)
+(** Part 5: Minimality of orbit — the point 0 is NOT a fixed point *)
 (** ================================================================ *)
 
 (** 0 is period-3 but NOT a fixed point *)

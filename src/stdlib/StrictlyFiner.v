@@ -26,7 +26,7 @@ From ToS Require Import stdlib.SFTClassificationSynthesis.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  WITNESS PAIR: same λ_max, different orbit process                  *)
+(*  WITNESS PAIR: same entry (0,0), different orbit process            *)
 (* ================================================================== *)
 
 (** diag_21 = diag(2,1) and diag_2m1 = diag(2,-1)
@@ -88,7 +88,7 @@ Proof. exact strictly_finer_at_1. Qed.
     2. Different traces of the first power *)
 
 Theorem process_strictly_finer_than_entropy :
-  (* Same λ_max = 2 *)
+  (* Same entry (0,0) = 2 *)
   mat_entry diag_21 0 0 == 2 /\
   mat_entry diag_2m1 0 0 == 2 /\
   (* Different orbit counts *)
@@ -124,7 +124,7 @@ Qed.
 
 (** SYNTHESIS *)
 Theorem strictly_finer_synthesis :
-  (* Witness pair: same λ_max *)
+  (* Witness pair: same entry (0,0) *)
   mat_entry diag_21 0 0 == mat_entry diag_2m1 0 0 /\
   (* Different traces *)
   ~ (mat_trace diag_21 == mat_trace diag_2m1) /\
