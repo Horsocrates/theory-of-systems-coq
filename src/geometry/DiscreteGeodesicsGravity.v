@@ -88,7 +88,7 @@
 From Stdlib Require Import QArith Qabs Lqa Lia ZArith List PeanoNat.
 Import ListNotations.
 From ToS Require geometry.DiscreteGeodesic.
-(* 24.12.2026: gravity/GeodesicDeviation.v не подключается. *)
+(* 24.12.2026: geometry/GeodesicDeviation.v не подключается. *)
 From ToS Require Import process.ProcessCore.
 From ToS Require Import process.ProcessSchwarzschildRegge.
 From ToS Require process.ProcessGeodesic.
@@ -101,7 +101,7 @@ Open Scope Q_scope.
 
 Module DG := DiscreteGeodesic.
 Module PG := ProcessGeodesic.
-(* 24.12.2026: модуля-связки GD нет — леммы о gravity/GeodesicDeviation.v стоят в том файле. *)
+(* 24.12.2026: модуля-связки GD нет — леммы о geometry/GeodesicDeviation.v стоят в том файле. *)
 Module PEP := ProcessEffectivePotential.
 
 (* ====================================================================== *)
@@ -427,11 +427,11 @@ Proof. intro M. unfold PG.kepler_T_sq_over_r3, pi_approx. reflexivity. Qed.
 (* 3. Сноска 3: девиация, принцип эквивалентности, красное смещение        *)
 (* ====================================================================== *)
 
-(* 3.1 Что утверждают теоремы файла gravity/GeodesicDeviation.v: арифметика двух чисел.
+(* 3.1 Что утверждают теоремы файла geometry/GeodesicDeviation.v: арифметика двух чисел.
    Шесть лемм этого раздела говорят только об определениях того файла; с 24.12.2026 они
    стоят в нём самом, без изменений: zero_deviation_any_number, deviation_opposite_sign,
    self_distance_zero_any, path_length_truncated, freq_ratio_is_linear, freq_ratio_reverse.
-   Этот файл файла gravity/GeodesicDeviation.v не подключает. *)
+   Этот файл файла geometry/GeodesicDeviation.v не подключает. *)
 
 (* 3.2 Предложение (а): девиация прямых путей при обходе вершины с дефектом.
        Поворот задан рациональной точкой окружности (c, s), c^2 + s^2 = 1

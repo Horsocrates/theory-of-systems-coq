@@ -9036,7 +9036,7 @@
   "lines": [
    227
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -9058,7 +9058,7 @@
    227
   ],
   "auto": true,
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -10379,7 +10379,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): «орбита» в прежнем файле — значения определений на числах; теперь — stable_iff_outside_6M (DiscreteGeodesicsGravity.v:337): forall M L u, ~ L == 0 -> (0 < Vs2 M L u <-> 6 * M * u < 1); Vs M L u := (1 - 2*M*u) * (1 + L*L*u*u) (:326); Vs1, Vs2, Vs3 — коэффициенты разложения Vs(u + h) − Vs(u) по степеням h (Vs_expand, :331), условие круговой орбиты — Vs1 M L u == 0. Closed under the global context. isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context.",
   "lines": [],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -10643,7 +10643,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): «ISCO»: isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context. Цена верна.",
   "lines": [],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -10662,7 +10662,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): «Кеплер»: kepler_third_law_circular (DiscreteGeodesicsGravity.v:396): forall M L u, Vs1 M L u == 0 -> (L*u*u) * (L*u*u) * ((1 - 2*M*u) * (1 - 2*M*u)) == (M*u*u*u) * Vs M L u — закон Ω²r³ = M для круговой орбиты, записанный без деления (Ω = L·u²·(1 − 2Mu)/E, E² = Vs). Отношение T²/r³ = 4π²/M содержит π²; рационально само тождество Ω²r³ = M. Closed under the global context. Цена верна.",
   "lines": [],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -11478,7 +11478,7 @@
   "lines": [
    135
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -11507,7 +11507,7 @@
   "line": 135,
   "claim": "Что определения `GeodesicDeviation` — арифметика двух чисел, сказано леммами самого этого файла (`zero_deviation_any_number`, `freq_ratio_is_linear`).",
   "theorem": "freq_ratio_is_linear",
-  "file": "src/gravity/GeodesicDeviation.v",
+  "file": "src/geometry/GeodesicDeviation.v",
   "file_line": 162,
   "file_num": null,
   "kind": "Lemma",
@@ -11549,7 +11549,7 @@
   "line": 135,
   "claim": "[^1]: Геометрический слой ToS — `src/geometry/`, двадцать один файл. Семь исходных: `LieAlgebraSO3.v` (`jacobi`), `QuaternionRotation.v` (`double_cover`), `CayleySO3.v` (`cay_orthogonal_scaled`), `RationalSO3.v`, `DiscreteGaussBonnet.v` (`total_defect_pi`), `M",
   "theorem": "GeodesicDeviation",
-  "file": "src/gravity/GeodesicDeviation.v",
+  "file": "src/geometry/GeodesicDeviation.v",
   "file_line": null,
   "file_num": 549,
   "kind": "модуль",
@@ -11604,7 +11604,7 @@
   "lines": [
    135
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12163,7 +12163,7 @@
    135
   ],
   "auto": true,
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12637,7 +12637,7 @@
   "line": 135,
   "claim": "Что определения `GeodesicDeviation` — арифметика двух чисел, сказано леммами самого этого файла (`zero_deviation_any_number`, `freq_ratio_is_linear`).",
   "theorem": "zero_deviation_any_number",
-  "file": "src/gravity/GeodesicDeviation.v",
+  "file": "src/geometry/GeodesicDeviation.v",
   "file_line": 140,
   "file_num": null,
   "kind": "Lemma",
@@ -12732,7 +12732,7 @@
   "lines": [
    155
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12753,7 +12753,7 @@
   "lines": [
    155
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12795,7 +12795,7 @@
   "lines": [
    156
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12816,7 +12816,7 @@
   "lines": [
    156
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12837,7 +12837,7 @@
   "lines": [
    156
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12858,7 +12858,7 @@
   "lines": [
    155
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12879,7 +12879,7 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12900,7 +12900,7 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12921,7 +12921,7 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12963,7 +12963,7 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -12984,7 +12984,7 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13026,7 +13026,7 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13131,7 +13131,7 @@
   "lines": [
    158
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13194,7 +13194,7 @@
   "lines": [
    155
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13236,7 +13236,7 @@
   "lines": [
    156
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13275,7 +13275,7 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13296,7 +13296,7 @@
   "lines": [
    155
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13378,7 +13378,7 @@
   "lines": [
    155
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13417,7 +13417,7 @@
   "lines": [
    155
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13459,7 +13459,7 @@
   "lines": [
    155
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13480,7 +13480,7 @@
   "lines": [
    155
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13543,7 +13543,7 @@
   "lines": [
    156
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13585,7 +13585,7 @@
   "lines": [
    156
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13606,7 +13606,7 @@
   "lines": [
    156
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13690,7 +13690,7 @@
   "lines": [
    156
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13733,7 +13733,7 @@
   "lines": [
    156
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13754,7 +13754,7 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13775,15 +13775,15 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/05 Геодезические и гравитация дискретно.md",
   "line": 157,
-  "claim": "`gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
+  "claim": "`geometry/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
   "theorem": "curvature_shortens",
-  "file": "src/gravity/GeodesicDeviation.v",
+  "file": "src/geometry/GeodesicDeviation.v",
   "file_line": 67,
   "file_num": 549,
   "kind": "Theorem",
@@ -13838,15 +13838,15 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/05 Геодезические и гравитация дискретно.md",
   "line": 157,
-  "claim": "`gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
+  "claim": "`geometry/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
   "theorem": "equivalence_principle_local",
-  "file": "src/gravity/GeodesicDeviation.v",
+  "file": "src/geometry/GeodesicDeviation.v",
   "file_line": 77,
   "file_num": 549,
   "kind": "Theorem",
@@ -13880,7 +13880,7 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -13901,15 +13901,15 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/05 Геодезические и гравитация дискретно.md",
   "line": 157,
-  "claim": "`gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
+  "claim": "`geometry/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
   "theorem": "gravitational_redshift",
-  "file": "src/gravity/GeodesicDeviation.v",
+  "file": "src/geometry/GeodesicDeviation.v",
   "file_line": 90,
   "file_num": 549,
   "kind": "Theorem",
@@ -13949,9 +13949,9 @@
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/05 Геодезические и гравитация дискретно.md",
   "line": 157,
-  "claim": "`gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
+  "claim": "`geometry/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
   "theorem": "metric_deviation",
-  "file": "src/gravity/GeodesicDeviation.v",
+  "file": "src/geometry/GeodesicDeviation.v",
   "file_line": 26,
   "file_num": 549,
   "kind": "Definition",
@@ -14012,9 +14012,9 @@
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/05 Геодезические и гравитация дискретно.md",
   "line": 157,
-  "claim": "[^3]: `gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах. Сами утверждения — `geometry/DiscreteGeodesic",
+  "claim": "[^3]: `geometry/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах. Сами утверждения — `geometry/DiscreteGeodesic",
   "theorem": null,
-  "file": "src/gravity/GeodesicDeviation.v",
+  "file": "src/geometry/GeodesicDeviation.v",
   "file_line": null,
   "file_num": 549,
   "kind": "файл",
@@ -14034,7 +14034,7 @@
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/05 Геодезические и гравитация дискретно.md",
   "line": 157,
-  "claim": "[^3]: `gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах. Сами утверждения — `geometry/DiscreteGeodesic",
+  "claim": "[^3]: `geometry/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах. Сами утверждения — `geometry/DiscreteGeodesic",
   "theorem": null,
   "file": "src/geometry/CurvatureLinkAndRedshift.v",
   "file_line": null,
@@ -14092,7 +14092,7 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -14113,15 +14113,15 @@
   "lines": [
    157
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/05 Геодезические и гравитация дискретно.md",
   "line": 157,
-  "claim": "`gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
+  "claim": "`geometry/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
   "theorem": "zero_deviation_flat",
-  "file": "src/gravity/GeodesicDeviation.v",
+  "file": "src/geometry/GeodesicDeviation.v",
   "file_line": 57,
   "file_num": 549,
   "kind": "Theorem",
@@ -14155,7 +14155,7 @@
   "lines": [
    158
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -14255,7 +14255,7 @@
   "verdict": "ok",
   "checked": "2026-12-01",
   "note": "Граница названа верно: вариация в формализации одна — по общей длине ребра (regge_equation_uniform, ProcessReggeVariation.v:166); для уравнения на каждой петле нужны углы как функции длин рёбер (корни и арккосинусы) — горизонт.",
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -14490,7 +14490,7 @@
   "lines": [
    158
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -14511,7 +14511,7 @@
   "lines": [
    158
   ],
-  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
+  "file_sha": "618bae9fb3867d5e0a923f2fbd4835814e0ecdee"
  },
  {
   "batch": "audit-part-12",
@@ -94804,7 +94804,7 @@
   "line": 165,
   "claim": "[^2]: `stdlib/ConstructiblePolygons.v`: $ℚ[\\sqrt5]$ моделируется парами, `pentagon_in_Qsqrt5` помещает пентагонную величину в $ℚ[\\sqrt5]$, а `pentagon_no_rational` ($\\lnot\\exists q\\inℚ,\\ q^2+q-1=0$) показывает, что рационально она недостижима — нужен ровно яру",
   "theorem": null,
-  "file": "src/stdlib/qphysics/CyclotomicQ.v",
+  "file": "src/algebra/CyclotomicQ.v",
   "file_line": null,
   "file_num": 1545,
   "kind": "файл",
@@ -94813,11 +94813,53 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "упоминание файла; проверено существование",
+  "note": "упоминание файла; проверено существование 24.12.2026: файл перенесён из `src/stdlib/qphysics/` в `src/algebra/`; предложение сноски о нём заменено (ответ автора на вопрос 605-А; исключение 13 из заморозки).",
   "lines": [
    165
   ],
   "auto": true,
+  "file_sha": "a5591191db0a015056c901813fe42cdcb75ebe06"
+ },
+ {
+  "batch": "audit-part-11",
+  "chapter": "11 Алгебра, поля, Галуа/03 Конструктивность как достижимость степенью 2; греческие невозможности.md",
+  "line": 165,
+  "claim": "Корни из единицы порядков 1, 2 и 4 записаны рациональными числами в `algebra/CyclotomicQ.v` (11 Qed, 0 аксиом): $\\omega_1 = 1$, $\\omega_2 = -1$, а $\\omega_4$ — матрица $2\\times2$ с определителем $1$ (`omega4_det_is_one`), у квадрата которой левый верхний элемент равен $-1$ (`omega4_times_omega4_00`).",
+  "theorem": "omega4_det_is_one",
+  "file": "src/algebra/CyclotomicQ.v",
+  "file_line": 77,
+  "file_num": 1545,
+  "kind": "Lemma",
+  "statement": "Lemma omega4_det_is_one : omega4_matrix O O * omega4_matrix (S O) (S O) - omega4_matrix O (S O) * omega4_matrix (S O) O == 1.",
+  "assumptions": "Closed under the global context",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 605-А; исключение 13 из заморозки): предложение сноски заменено и называет эту лемму. Формулировка сверена по файлу; строка таблицы допущений — «Closed under the global context».",
+  "lines": [
+   165
+  ],
+  "file_sha": "a5591191db0a015056c901813fe42cdcb75ebe06"
+ },
+ {
+  "batch": "audit-part-11",
+  "chapter": "11 Алгебра, поля, Галуа/03 Конструктивность как достижимость степенью 2; греческие невозможности.md",
+  "line": 165,
+  "claim": "Корни из единицы порядков 1, 2 и 4 записаны рациональными числами в `algebra/CyclotomicQ.v` (11 Qed, 0 аксиом): $\\omega_1 = 1$, $\\omega_2 = -1$, а $\\omega_4$ — матрица $2\\times2$ с определителем $1$ (`omega4_det_is_one`), у квадрата которой левый верхний элемент равен $-1$ (`omega4_times_omega4_00`).",
+  "theorem": "omega4_times_omega4_00",
+  "file": "src/algebra/CyclotomicQ.v",
+  "file_line": 51,
+  "file_num": 1545,
+  "kind": "Lemma",
+  "statement": "Lemma omega4_times_omega4_00 : omega4_matrix O O * omega4_matrix O O + omega4_matrix O (S O) * omega4_matrix (S O) O == -(1).",
+  "assumptions": "Closed under the global context",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-12-24",
+  "note": "Запись добавлена 24.12.2026 (ответ автора на вопрос 605-А; исключение 13 из заморозки): предложение сноски заменено и называет эту лемму. Формулировка сверена по файлу; строка таблицы допущений — «Closed under the global context».",
+  "lines": [
+   165
+  ],
   "file_sha": "a5591191db0a015056c901813fe42cdcb75ebe06"
  },
  {
@@ -94866,7 +94908,7 @@
   "batch": "audit-part-11",
   "chapter": "11 Алгебра, поля, Галуа/03 Конструктивность как достижимость степенью 2; греческие невозможности.md",
   "line": 165,
-  "claim": "q^2+q-1=0$) показывает, что рационально она недостижима — нужен ровно ярус 2. В терминах башни: уравнение $x^2+x=1$ не имеет рационального корня и имеет корень на первом этаже $ℚ[\\sqrt5]$ (`pentagon_root_on_first_floor`, `algebra/QuadraticTower.v`). Круговые многочлены $\\Phi_1,\\Phi_2,\\Phi_3,\\Phi_4,\\Phi_6$ и квадратичные периоды Гаусса для $\\Phi_5$ собраны также в",
+  "claim": "q^2+q-1=0$) показывает, что рационально она недостижима — нужен ровно ярус 2. В терминах башни: уравнение $x^2+x=1$ не имеет рационального корня и имеет корень на первом этаже $ℚ[\\sqrt5]$ (`pentagon_root_on_first_floor`, `algebra/QuadraticTower.v`).",
   "theorem": "pentagon_root_on_first_floor",
   "file": "src/algebra/QuadraticTower.v",
   "file_line": 401,
@@ -94877,7 +94919,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "«Пятиугольное уравнение имеет корень на первом этаже ℚ[√5]»: pentagon_root_on_first_floor (QuadraticTower.v:401): exists F iota, QuadTower F iota /\\ exists x : fld_car F, fld_eq F (fld_add F (fld_mul F x x) x) (iota 1) — этаж Qsqrt5_field (:396), x = −1/2 + (1/2)√5; pentagon_no_rational_root (:410): forall q : Q, ~ q * q + q == 1. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+  "note": "«Пятиугольное уравнение имеет корень на первом этаже ℚ[√5]»: pentagon_root_on_first_floor (QuadraticTower.v:401): exists F iota, QuadTower F iota /\\ exists x : fld_car F, fld_eq F (fld_add F (fld_mul F x x) x) (iota 1) — этаж Qsqrt5_field (:396), x = −1/2 + (1/2)√5; pentagon_no_rational_root (:410): forall q : Q, ~ q * q + q == 1. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] Цитата укорочена 24.12.2026: следующее предложение сноски заменено (ответ автора на вопрос 605-А; исключение 13 из заморозки).",
   "lines": [
    165
   ],
@@ -102553,27 +102595,7 @@
   "batch": "audit-part-02",
   "chapter": "02 Натуральные числа/01 Первичность единицы.md",
   "line": 1936,
-  "claim": "(§ 1.7; переход от счёта элементов списка без повторов к конечно-аддитивному объёму с точным замощением сегментов `seg x z = seg x y + seg y z` проверен в `NumberIsVolume.v`, а общая роль точного счёта на разрешимой `Element`-стороне границы финитизации $H1$ с",
-  "theorem": "Element",
-  "file": null,
-  "file_line": null,
-  "file_num": null,
-  "kind": "внешнее",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-13",
-  "note": "Слово страницы, не имя формализации: сторона «Элемент» границы финитизации (термин E/R/R).",
-  "lines": [
-   1936
-  ]
- },
- {
-  "batch": "audit-part-02",
-  "chapter": "02 Натуральные числа/01 Первичность единицы.md",
-  "line": 1936,
-  "claim": "(§ 1.7; переход от счёта элементов списка без повторов к конечно-аддитивному объёму с точным замощением сегментов `seg x z = seg x y + seg y z` проверен в `NumberIsVolume.v`, а общая роль точного счёта на разрешимой `Element`-стороне границы финитизации $H1$ с",
+  "claim": "(§ 1.7; переход от счёта элементов списка без повторов к конечно-аддитивному объёму с точным замощением сегментов `seg x z = seg x y + seg y z` проверен в `NumberIsVolume.v`, 0 аксиом)",
   "theorem": null,
   "file": "src/foundation/NumberIsVolume.v",
   "file_line": null,
@@ -102584,34 +102606,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "упоминание файла; проверено существование",
+  "note": "упоминание файла; проверено существование Цитата приведена к странице 24.12.2026: упоминание второго файла убрано (ответ автора на вопрос 607-А; исключение 15 из заморозки).",
   "lines": [
    1936
   ],
   "auto": true,
   "file_sha": "96bc349fb54b6dd910b86112512e03bfc6a6a33c"
- },
- {
-  "batch": "audit-part-02",
-  "chapter": "02 Натуральные числа/01 Первичность единицы.md",
-  "line": 1936,
-  "claim": "(§ 1.7; переход от счёта элементов списка без повторов к конечно-аддитивному объёму с точным замощением сегментов `seg x z = seg x y + seg y z` проверен в `NumberIsVolume.v`, а общая роль точного счёта на разрешимой `Element`-стороне границы финитизации $H1$ с",
-  "theorem": null,
-  "file": "src/foundation/CountingSideSynthesis.v",
-  "file_line": null,
-  "file_num": 202,
-  "kind": "файл",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-13",
-  "note": "упоминание файла; проверено существование",
-  "lines": [
-   1936
-  ],
-  "auto": true,
-  "file_sha": "e04b93a63e0b070f2a17902356bae37e293494fd"
  },
  {
   "batch": "audit-part-02",
@@ -200421,72 +200421,6 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 130,
-  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/geometry/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
-  "theorem": null,
-  "file": "src/stdlib/graph/GraphZoo.v",
-  "file_line": null,
-  "file_num": 1276,
-  "kind": "файл",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-15",
-  "note": "упоминание файла; проверено существование",
-  "lines": [
-   130
-  ],
-  "auto": true,
-  "file_sha": "351af3f7e2567b0088aec5cbce52886c298a2474"
- },
- {
-  "batch": "audit-part-17",
-  "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
-  "line": 130,
-  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/geometry/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
-  "theorem": null,
-  "file": "src/stdlib/graph/GraphPhysicsSynthesis.v",
-  "file_line": null,
-  "file_num": 1274,
-  "kind": "файл",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-15",
-  "note": "упоминание файла; проверено существование",
-  "lines": [
-   130
-  ],
-  "auto": true,
-  "file_sha": "d685341fc6dae20c1a1d590588902c02ca0f073f"
- },
- {
-  "batch": "audit-part-17",
-  "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
-  "line": 130,
-  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/geometry/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
-  "theorem": null,
-  "file": "src/stdlib/graph/AndersonModel.v",
-  "file_line": null,
-  "file_num": 1270,
-  "kind": "файл",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-15",
-  "note": "упоминание файла; проверено существование",
-  "lines": [
-   130
-  ],
-  "auto": true,
-  "file_sha": "7b5ea3d001c1f27cf26fbd45743d851aaa9d331b"
- },
- {
-  "batch": "audit-part-17",
-  "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
-  "line": 130,
   "claim": "; сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`platonic_euler`; в `src/geomet",
   "theorem": "octa_defect",
   "file": "src/geometry/DiscreteGaussBonnet.v",
@@ -200508,7 +200442,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 130,
-  "claim": "cta_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`platonic_euler`; в `src/geometry/DiscreteGaussBonnet.v`, 9 `Qed`). Граф-зоопарк и графово-физический синтез (`src/stdlib/grap",
+  "claim": "cta_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`platonic_euler`; в `src/geometry/DiscreteGaussBonnet.v`, 9 `Qed`).",
   "theorem": "platonic_euler",
   "file": "src/geometry/DiscreteGaussBonnet.v",
   "file_line": 72,
@@ -200519,7 +200453,7 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-12-15",
-  "note": "Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:72) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem platonic_euler : (euler 4 6 4 = 2)%Z  /\\ (euler 8 12 6 = 2)%Z /\\ (euler 6 12 8 = 2)%Z /\\ (euler 20 30 12 = 2)%Z /\\ (euler 12 30 20 = 2)%Z.",
+  "note": "Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:72) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem platonic_euler : (euler 4 6 4 = 2)%Z  /\\ (euler 8 12 6 = 2)%Z /\\ (euler 6 12 8 = 2)%Z /\\ (euler 20 30 12 = 2)%Z /\\ (euler 12 30 20 = 2)%Z. Цитата укорочена 24.12.2026: следующее предложение сноски убрано (ответ автора на вопрос 606-А; исключение 14 из заморозки).",
   "lines": [
    130
   ],

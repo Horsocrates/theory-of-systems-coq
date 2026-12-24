@@ -547,7 +547,7 @@ num	path
 546	src/geometry/RationalSO3.v
 547	src/GradientDescent.v
 548	src/gravity/CurvatureFromGraph.v
-549	src/gravity/GeodesicDeviation.v
+549	src/geometry/GeodesicDeviation.v
 550	src/HeineBorel_ERR.v
 551	src/InductiveSystems.v
 552	src/InfoLayer.v
@@ -1543,7 +1543,7 @@ num	path
 1542	src/stdlib/qphysics/BohrModel.v
 1543	src/stdlib/qphysics/ClebschGordanQ.v
 1544	src/stdlib/qphysics/ComparisonTable.v
-1545	src/stdlib/qphysics/CyclotomicQ.v
+1545	src/algebra/CyclotomicQ.v
 1546	src/stdlib/qphysics/FineStructure.v
 1547	src/stdlib/qphysics/FundamentalIntegral.v
 1548	src/stdlib/qphysics/GaussianVsSlater.v
