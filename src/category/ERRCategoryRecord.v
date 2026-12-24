@@ -34,7 +34,7 @@
 
     Builds on: foundation/ERRCategory.v (ERRObject, ERRMorphism, ERRBMorphism),
                foundation/ERRAutomorphism.v (ERRAutomorphism),
-               foundation/ERRGaugeFunctorSynthesis.v (nd_to_err),
+               foundation/NestedDistinction.v (NestedDistinction, nd_roles_at),
                stdlib/Category.v (Category, is_iso).
 
     STATUS: 44 Qed, 0 Admitted, 0 axioms
@@ -46,7 +46,7 @@ From ToS Require Import stdlib.Category.
 From ToS Require Import foundation.ERRCategory.
 From ToS Require Import foundation.ERRAutomorphism.
 From ToS Require Import foundation.NestedDistinction.
-From ToS Require Import foundation.ERRGaugeFunctorSynthesis.
+(* 24.12.2026: nd_to_err is defined in this file, before the lemmas on objects from a distinction. *)
 
 Local Open Scope nat_scope.
 
@@ -403,8 +403,15 @@ Lemma identity_roles_distinct : forall (n nr : nat) (rule : nat -> nat -> bool),
   roles_distinct (mkERRObj n nr (fun i => i) rule).
 Proof. intros n nr rule i j Hi Hj H. exact H. Qed.
 
-(** Every object built from a nested distinction (nd_to_err of
-    ERRGaugeFunctorSynthesis.v) assigns each element a role of its own. *)
+(** Every nested distinction gives an ERR object.  The definition stood in
+    foundation/ERRGaugeFunctorSynthesis.v until 24.12.2026 and is unchanged;
+    that file imports it from here. *)
+Definition nd_to_err (nd : NestedDistinction) (depth : nat) : ERRObject :=
+  mkERRObj (nd_roles_at nd depth) (nd_roles_at nd depth)
+    (fun i => i) (fun _ _ => true).
+
+(** Every object built from a nested distinction (nd_to_err above)
+    assigns each element a role of its own. *)
 Lemma objects_from_distinction_roles_distinct :
   forall (nd : NestedDistinction) (depth : nat),
     roles_distinct (nd_to_err nd depth).

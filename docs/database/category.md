@@ -466,12 +466,13 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 - **Topic.** ERRArrow A B (a map that lands in the carrier of B and preserves roles and rules), arrow_eq (agreement on the carrier of the source), arrow_id, arrow_comp; ERRCat : Category; the bound is forced: two role-preserving maps without it whose composite breaks the roles; the bounded endomorphisms of foundation/ERRCategory.v are the endomorphism monoid of an object of ERRCat, the automorphisms of foundation/ERRAutomorphism.v are its isomorphisms A -> A; arrows between the seeds: reflexive -> primary -> ternary and none back; roles_distinct gives uniqueness of arrows into the object and rigidity; every nd_to_err object has distinct roles; swap of two elements of one role is a non-identity involutive arrow.
 - **Role.** Part XIV, step 3 of the audit (author decision 81-a): gives content to the page claim «E/R/R itself is a category» (foundation/ERRCategory.v had a monoid of bounded endomorphisms per object and two attempts at composition between objects ended by Abort). Also the fact needed for decision 82-a: the number N * N - 1 is not read off from the automorphisms of the seeds.
 - **Counts.** Qed 44 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List PeanoNat Lia Bool; stdlib.Category (Category, is_iso); foundation.ERRCategory (ERRObject, ERRMorphism, ERRBMorphism, err_primary, err_ternary, err_reflexive); foundation.ERRAutomorphism (ERRAutomorphism, aut_generator_count); foundation.NestedDistinction (NestedDistinction); foundation.ERRGaugeFunctorSynthesis (nd_to_err)
+- **Imports.** Stdlib: List, PeanoNat, Lia, Bool; ToS: stdlib.Category; ToS: foundation.ERRCategory; ToS: foundation.ERRAutomorphism; ToS: foundation.NestedDistinction
 - **E/R/R.** _Elements:_ объекты E/R/R (конечный носитель, назначение ролей, таблица правил); отображения индексов nat -> nat. _Roles:_ стрелка A -> B — отображение, которое попадает в носитель B и сохраняет роли и правила; тождество и композиция; равенство стрелок — совпадение на носителе источника; автоморфизм — обратимая стрелка A -> A. _Rules:_ граница: стрелка попадает в носитель цели — это правило делает композицию возможной; законы категории выполняются с точностью до равенства на носителе. _P4:_ значения отображения вне конечного носителя свободны, поэтому равенство стрелок читает только носитель; попадание в носитель вынуждено — без него композиция двух сохраняющих роли отображений роли нарушает. Есть ли у объекта симметрии, решает назначение ролей: элементы, различённые ролями, переставить нельзя, элементы одной роли — можно.
 - **Classical counterpart.** The category of finite labelled (coloured) structures with label-preserving maps; a structure whose points carry pairwise distinct labels is rigid; automorphisms permute points inside one label class — all classical. NEW: nothing in category theory; the content is that E/R/R is now an instance of the record Category with arrows between different objects, that the bound on arrows is forced by a counterexample, and that the automorphisms of the three seed objects, and of every object built from a nested distinction, are trivial.
 - **Tags.** category, E/R/R, automorphism, rigidity, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 595-А): определение `nd_to_err` перенесено сюда из `src/foundation/ERRGaugeFunctorSynthesis.v` без изменений; файл больше не подключает файл физики.
 
-**Lemmas (34):**
+**Lemmas (35):**
 
 | name | kind | role |
 |---|---|---|
@@ -502,6 +503,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 | `arrows_into_distinct_roles_unique/distinct_roles_rigid` | Theorem | ★ в объект с попарно различными ролями ведёт не более одной стрелки; такой объект жёсток |
 | `primary_roles_distinct/ternary_roles_distinct/reflexive_roles_distinct/seed_automorphisms_trivial` | Lemma/Theorem | у трёх семян роли различны; всякий их автоморфизм — тождество на носителе |
 | `identity_roles_distinct/objects_from_distinction_roles_distinct/objects_from_distinction_rigid/automorphisms_of_objects_from_distinction_trivial` | Lemma/Theorem | ★ всякий объект, построенный из вложенного различения (nd_to_err), назначает каждому элементу свою роль; он жёсток, и всякий его автоморфизм тождествен на носителе |
+| `nd_to_err` | Definition |  |
 | `swap` | Definition |  |
 | `generator_count_not_read_from_seed_automorphisms` | Theorem | aut_generator_count 3 = 8 по определению, а автоморфизмы тернарного семени тождественны |
 | `swap_left/swap_right/swap_other/swap_involutive/swap_bounded/swap_role` | Lemma | перестановка двух индексов |

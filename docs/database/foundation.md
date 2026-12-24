@@ -2535,16 +2535,17 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Topic.** Nested-distinction-to-ERR (primary/ternary/reflexive), automorphism = gauge, SM generators via automorphism, distinction is a category, gauge is automorphism, and generators match the SM.
 - **Role.** ERR-machinery synthesis (distinction->ERR->gauge). SM-from-distinction OVER-BRANDED. Self-contained.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat, Lia; ToS: foundation.ERRCategory; ToS: foundation.ERRAutomorphism; ToS: foundation.NestedDistinction
+- **Imports.** Stdlib: PeanoNat, Lia; ToS: category.ERRCategoryRecord; ToS: foundation.ERRCategory; ToS: foundation.ERRAutomorphism; ToS: foundation.NestedDistinction
 - **E/R/R.** _Elements:_ вложенное различение; ERR; автоморфизмы. _Roles:_ узел-синтез: различение→ERR, автоморфизм=калибровка. _Rules:_ aut_eq_gauge; gauge_is_automorphism; generators_match_sm. _P4:_ конечная конструкция (Element); различение→ERR→калибровка; SM-from-distinction OVER-BRANDED.
 - **Classical counterpart.** That gauge symmetry is the automorphism group of a structure is standard; NEW only as a synthesis mapping nested distinction -> ERR and automorphism -> gauge generators (SM-from-distinction OVER-BRANDED).
 - **Tags.** foundation, ERR, gauge, over-branded, methods
+- **Notes.** 24.12.2026 (ответ автора на вопрос 595-А): определение `nd_to_err` перенесено в `src/category/ERRCategoryRecord.v` без изменений; файл подключает его оттуда.
 
 **Lemmas (2):**
 
 | name | kind | role |
 |---|---|---|
-| `nd_to_err/nd_to_err_primary/_ternary/_reflexive/aut_eq_gauge/sm_generators_via_aut` | Definition/Lemma | различение→ERR, автоморфизм=калибровка |
+| `nd_to_err_primary/nd_to_err_ternary/nd_to_err_reflexive/aut_eq_gauge/sm_generators_via_aut` | Lemma | различение→ERR, автоморфизм=калибровка |
 | `distinction_is_category/gauge_is_automorphism/generators_match_sm/err_gauge_synthesis` | Theorem | ★ калибровка=автоморфизм, генераторы=SM |
 
 **Key lemmas (deep):**

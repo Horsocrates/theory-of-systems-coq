@@ -610,12 +610,11 @@
     "admitted": 0,
     "axioms": 0,
     "imports": [
-      "Stdlib: List PeanoNat Lia Bool",
-      "stdlib.Category (Category, is_iso)",
-      "foundation.ERRCategory (ERRObject, ERRMorphism, ERRBMorphism, err_primary, err_ternary, err_reflexive)",
-      "foundation.ERRAutomorphism (ERRAutomorphism, aut_generator_count)",
-      "foundation.NestedDistinction (NestedDistinction)",
-      "foundation.ERRGaugeFunctorSynthesis (nd_to_err)"
+      "Stdlib: List, PeanoNat, Lia, Bool",
+      "ToS: stdlib.Category",
+      "ToS: foundation.ERRCategory",
+      "ToS: foundation.ERRAutomorphism",
+      "ToS: foundation.NestedDistinction"
     ],
     "err": {
       "elements": "объекты E/R/R (конечный носитель, назначение ролей, таблица правил); отображения индексов nat -> nat.",
@@ -760,6 +759,11 @@
         "role": "★ всякий объект, построенный из вложенного различения (nd_to_err), назначает каждому элементу свою роль; он жёсток, и всякий его автоморфизм тождествен на носителе"
       },
       {
+        "name": "nd_to_err",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
         "name": "swap",
         "kind": "Definition",
         "role": ""
@@ -841,7 +845,8 @@
       "automorphism",
       "rigidity",
       "exposition"
-    ]
+    ],
+    "notes": "24.12.2026 (ответ автора на вопрос 595-А): определение `nd_to_err` перенесено сюда из `src/foundation/ERRGaugeFunctorSynthesis.v` без изменений; файл больше не подключает файл физики."
   },
   {
     "num": 2177,
