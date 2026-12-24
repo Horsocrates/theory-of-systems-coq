@@ -2,7 +2,7 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**383 files / 6207 Qed.** Score distribution: s5=0 / s4=18 / s3=162 / s2=145 / s1=44 / s0=14
+**383 files / 6206 Qed.** Score distribution: s5=0 / s4=18 / s3=162 / s2=145 / s1=44 / s0=14
 
 ---
 
@@ -744,7 +744,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Вводит индуктивный тип DerivationStrength (5 ступеней) и классифицирует ключевые физические результаты репозитория (Паули, ρ=1, CP, Вайнберг, SM-группа, размерность) по силе вывода; декларирует, что вся математика зависит только от classic (L3), а L4_witness локализован в одном файле.
 - **Role.** Мета/аудит-файл Phase 36. Импортирует только process.ProcessCore. Не реиспользуется как библиотека (нет содержательных def для downstream); это самодостаточная честная декларация, дублирующая результат `Print Assumptions` в виде Coq-лемм.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: process.ProcessCore; ToS: process.ProcessPauliExclusion; ToS: gauge.SpectralGapCorrect; ToS: process.ProcessWeinbergAngle; ToS: process.ProcessNonAbelianERR; ToS: process.ProcessReggeVariation; ToS: process.ProcessAnomalyCancel
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: process.ProcessCore; ToS: process.ProcessPauliExclusion; ToS: gauge.SpectralGapCorrect; ToS: process.ProcessWeinbergAngle; ToS: process.ProcessNonAbelianERR; ToS: process.ProcessReggeVariation; ToS: process.ProcessAnomalyCancel; ToS: process.ProcessDerivationScale
 - **E/R/R.** _Elements:_ ступени силы (FullyDerived, DerivedWithInput, Constrained, ConsistentWith, ExternalInput) и счётчики n_*: nat — конкретные метки/числа (L1). _Roles:_ DerivationStrength — роль-классификатор результата; n_fully_derived и др. — роли-агрегаты; uses_classic — роль «единственной нелогической аксиомы». _Rules:_ правило приписывания силы каждому результату (reflexivity на метках); правило учёта 3+2+2+1=8; правило «classic ⟹ исключённое третье». _P4:_ финитный мета-факт: вся теория опирается на КОНЕЧНЫЙ список аксиом (classic + локализованный L4_witness); подсчёт результатов (8) и аксиом (1) — сам по себе финитно-актуальный объект, никакого скрытого бесконечного основания.
 - **Classical counterpart.** Не классический математический результат, а методологический мета-слой: классификация силы вывода (FullyDerived…ExternalInput) перекликается с эпистемологией провенанса теорий (Lakatos hard/soft core, derived-vs-postulated в основаниях физики) и с практикой `Print Assumptions` в Coq. Нового математического содержания нет — это честная инвентаризация уже доказанного в gauge/ и process/.
 - **Tags.** audit, provenance, honesty, axioms, classic, meta, P4
@@ -2702,7 +2702,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **Topic.** An explicit honesty audit (Phase 39 / W7): each of 12 major ToS physics derivations is annotated with its IF-condition strength — Forced (from P1-P4 alone), Natural (simplest case, not forced), or Chosen (specific parameter choice) — plus a DerivationStrength tag, then the totals 4 forced / 5 natural / 3 chosen (9/12 'defensible') are machine-checked.
 - **Role.** Self-correction / over-branding-control file. Imports process.ProcessCore + process.ProcessAxiomAudit (for the DerivationStrength enum). Sibling of ProcessAxiomAudit; pairs with the foundation-layer DerivedVsConsistent / DerivationAudit honesty files. Pure bookkeeping over results proved elsewhere — proves nothing physical itself.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia List; process.ProcessCore; process.ProcessAxiomAudit
 - **E/R/R.** _Elements:_ IFStrength {Forced,Natural,Chosen}; DerivationRecord {результат, сила IF-условия, сила вывода}; all_derivations = список 12 записей. _Roles:_ каждая запись играет роль честной метки одного результата ToS; IFStrength = роль-классификатор силы посылки; счётчики count_forced/natural/chosen = агрегирующие роли. _Rules:_ Forced = следует из P1-P4 без выбора; Natural = простейший/родовой случай, но не вынужден; Chosen = конкретный выбор параметра среди многих; итог 4+5+3=12. _P4:_ файл — рефлексивный P4-аудит самой ToS: явно отделяет 'X СОВМЕСТИМ с P1-P4' от 'P1-P4 ОДНОЗНАЧНО влекут X'; 9/12 имеют защищаемые IF-условия, 3/12 несут свободные параметры — честная граница 'выведено vs совместимо'.
 - **Classical counterpart.** No classical mathematical theorem — this is a META/epistemic ledger, not physics or analysis. Its nearest analogue is a derivation-provenance audit (cf. the foundation-layer DerivationAudit/PredictionLedger). The 12 underlying results (E/R/R, Pauli, gauge, mass gap 289/384, metric, Einstein, Lorentzian signature, Weinberg angle, SM-from-anomaly, D=3, CP, string tension) each live in their own files; here they are only TAGGED and counted, nothing is re-proved.

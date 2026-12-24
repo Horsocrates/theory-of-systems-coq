@@ -14,7 +14,7 @@ num	path
 13	src/acoustics/SoundSpectrum.v
 14	src/acoustics/VibrationCore.v
 15	src/acoustics/VibrationSynthesis.v
-16	src/acoustics/WavePropagation.v
+16	src/analysis/WavePropagation.v
 17	src/AIInterface.v
 18	src/algebra/AlgebraicClosureProcess.v
 19	src/algebra/FieldExtension.v

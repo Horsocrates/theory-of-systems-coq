@@ -12,7 +12,7 @@
     4/12 forced, 5/12 natural, 3/12 chosen.
     Not "everything derived." But 9/12 have defensible IF-conditions.
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 19 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -29,33 +29,11 @@ From ToS Require Import process.ProcessAxiomAudit.
 (*  Part I: IF-Condition Classification  (~4 lemmas)                  *)
 (* ================================================================== *)
 
-(** Each derivation has an IF-condition with a certain strength *)
-Inductive IFStrength :=
-  | Forced    (* follows from P1-P4 alone, no choice *)
-  | Natural   (* the simplest/generic case, not forced *)
-  | Chosen.   (* specific choice among multiple options *)
-
-(** Each derivation: result, IF-condition, derivation strength *)
-Record DerivationRecord := mkDerRec {
-  dr_result : nat;
-  dr_if_strength : IFStrength;
-  dr_derivation_strength : DerivationStrength
-}.
-
-(** IF-strength decidability *)
-Definition if_strength_eqb (a b : IFStrength) : bool :=
-  match a, b with
-  | Forced, Forced => true
-  | Natural, Natural => true
-  | Chosen, Chosen => true
-  | _, _ => false
-  end.
-
-Lemma if_strength_eqb_correct : forall a b,
-  if_strength_eqb a b = true <-> a = b.
-Proof.
-  intros [| |] [| |]; simpl; split; intros H; try reflexivity; try discriminate.
-Qed.
+(* 24.12.2026: the scale of IF-conditions - the type IFStrength, the record
+   DerivationRecord, the test if_strength_eqb and its lemma
+   if_strength_eqb_correct - is mathematics and stands in
+   process/ProcessDerivationScale.v (re-exported by ProcessAxiomAudit).
+   This ledger applies it to twelve derivations. *)
 
 (* ================================================================== *)
 (*  Part II: Each Major Result  (~12 lemmas)                          *)

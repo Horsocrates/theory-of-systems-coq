@@ -19,7 +19,7 @@ From Stdlib Require Import Lqa.
 Open Scope Q_scope.
 
 From ToS Require Import acoustics.VibrationCore.
-From ToS Require Import acoustics.WavePropagation.
+From ToS Require Import analysis.WavePropagation.
 
 (* ================================================================ *)
 (*  RECORD TYPES FOR FOUR LEVELS                                     *)

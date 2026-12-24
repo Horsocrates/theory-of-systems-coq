@@ -26,7 +26,7 @@ Import ListNotations.
 Open Scope Q_scope.
 
 From ToS Require Import acoustics.Oscillation.
-From ToS Require Import acoustics.WavePropagation.
+From ToS Require Import analysis.WavePropagation.
 From ToS Require Import acoustics.SoundSpectrum.
 From ToS Require Import acoustics.Harmony.
 From ToS Require Import acoustics.Loudness.

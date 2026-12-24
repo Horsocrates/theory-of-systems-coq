@@ -36,12 +36,12 @@ From ToS Require process.ProcessAnomalyCancel.
 (*  Part I: Derivation Strength Classification  (~6 lemmas)           *)
 (* ================================================================== *)
 
-Inductive DerivationStrength :=
-  | FullyDerived      (* follows from P1-P4 alone, no choices *)
-  | DerivedWithInput   (* derived given a parameter choice *)
-  | Constrained        (* P1-P4 constrain to finite options *)
-  | ConsistentWith     (* compatible with P1-P4 but not forced *)
-  | ExternalInput.     (* postulated, not derived *)
+(* 24.12.2026: the scale itself - the type DerivationStrength with its five
+   grades FullyDerived, DerivedWithInput, Constrained, ConsistentWith,
+   ExternalInput and the order strength_rank - is mathematics and stands in
+   process/ProcessDerivationScale.v. This ledger applies the scale to
+   physical results and re-exports it. *)
+From ToS Require Export process.ProcessDerivationScale.
 
 (** Classification of key results *)
 Definition pauli_strength : DerivationStrength := FullyDerived.

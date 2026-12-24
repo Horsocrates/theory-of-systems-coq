@@ -24,7 +24,7 @@ Open Scope Q_scope.
 From ToS Require Import acoustics.VibrationCore.
 From ToS Require Import acoustics.DampingAndDissipation.
 From ToS Require Import acoustics.HierarchyTheorem.
-From ToS Require Import acoustics.WavePropagation.
+From ToS Require Import analysis.WavePropagation.
 From ToS Require Import acoustics.Oscillation.
 From ToS Require Import acoustics.SoundSpectrum.
 
