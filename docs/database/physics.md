@@ -2,7 +2,7 @@
 
 _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**30 files / 586 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=6 / s1=23 / s0=0
+**28 files / 507 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=6 / s1=21 / s0=0
 
 ---
 
@@ -107,13 +107,14 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **Topic.** born_prob (nonneg, Cauchy-Schwarz, symmetric, orthogonal), Born expectation, identity/diagonal expectations.
 - **Role.** Quantum physics (Born rule). Self-contained.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.Orthogonality; ToS: physics.QState; ToS: physics.QObservable
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices; ToS: physics.QState; ToS: physics.QObservable
 - **E/R/R.** _Elements:_ амплитуды; Born-вероятности. _Roles:_ Born-правило как роль (\|amp\|²). _Rules:_ born_nonneg; born_cauchy_schwarz; born_expectation. _P4:_ Born-вероятности точны над Q (Element).
 - **Classical counterpart.** The Born rule (\|amplitude\|^2, nonneg, Cauchy-Schwarz, orthogonality) and expectation are standard QM; NEW: nothing — exact Q Born probabilities and expectations.
 - **Tags.** physics, born-rule, quantum, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): лемма `id_mat_vec_mul` перенесена в `src/linalg/BasisAndMatrices.v`; файл подключает её оттуда (`Require Export`). Счёт после переноса: 12 Qed.
 
-**Lemmas (13):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
@@ -125,7 +126,6 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 | `born_self_basis` | Lemma |  |
 | `born_prob_cauchy` | Theorem |  |
 | `born_expectation_at` | Definition |  |
-| `id_mat_vec_mul` | Lemma |  |
 | `dot_product_qv_eq_r` | Lemma |  |
 | `expectation_identity` | Lemma |  |
 | `expectation_id_nonneg` | Lemma |  |
@@ -309,7 +309,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Tensor states, separable/entangled, the Bell state entangled, entangled/separable collections bp-closed, the entanglement dichotomy (empty/discrete/continuum), 2-qubit has entangled.
 - **Role.** Quantum info (entanglement). Self-contained.
 - **Counts.** Qed 21 / Admitted 0 / axioms 2
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, List, PeanoNat; ToS: ToS_Axioms; ToS: CauchyReal; ToS: LinearAlgebra; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis; ToS: physics.InnerProductSpace; ToS: physics.Orthogonality; ToS: physics.QState; ToS: stdlib.Tensor
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, List, PeanoNat; ToS: ToS_Axioms; ToS: CauchyReal; ToS: LinearAlgebra; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: physics.QState; ToS: stdlib.Tensor
 - **E/R/R.** _Elements:_ тензорные состояния; Bell. _Roles:_ запутанность/сепарабельность как дихотомия. _Rules:_ bell_entangled; entanglement_dichotomy; bp_closed. _P4:_ запутанность дихотомична (сепарабельно/запутано) над Q; коллекции bp-замкнуты (Element).
 - **Classical counterpart.** Separable vs entangled states (Bell state entangled, Schmidt/rank witness) and a dichotomy are standard QI; NEW is only the dichotomy/structural framing: entangled collection bp-closed, empty/discrete/continuum classification.
 - **Tags.** physics, entanglement, dichotomy, quantum-info, new-framing
@@ -479,7 +479,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** HO energies/eigenvalues (positive, increasing, equispaced), ground minimum, normalization/orthogonality, superposition expectations and probabilities, zero-point energy, quantized energy.
 - **Role.** Quantum physics (HO). Self-contained.
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.Orthogonality; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.BornRule; ToS: physics.Qubit
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.BornRule; ToS: physics.Qubit
 - **E/R/R.** _Elements:_ HO-энергии/состояния. _Roles:_ осциллятор как роль (дискретный спектр). _Rules:_ ho_level_spacing; ho_zero_point_energy; ho_energy_quantized. _P4:_ HO-спектр дискретен и точен над Q (Element).
 - **Classical counterpart.** The quantum harmonic oscillator (discrete equispaced spectrum, ground state, zero-point energy, superposition expectations) is textbook QM; NEW: nothing — exact Q HO spectrum and Born expectations.
 - **Tags.** physics, harmonic-oscillator, quantum, exposition
@@ -526,66 +526,6 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #669 - `src/physics/InnerProductSpace.v` - score 1 (exposition)
-
-**Inner product space over Q (quantum scaffolding)**
-
-- **Topic.** Q-vector inner product (bilinear, scale/add laws), norm_sq, Cauchy-Schwarz, triangle, the process inner product Cauchy.
-- **Role.** Quantum physics foundation (inner product). Underlies QState/QObservable. Self-contained.
-- **Counts.** Qed 36 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Qminmax, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal
-- **E/R/R.** _Elements:_ Q-векторы; скалярное произведение. _Roles:_ гильбертова структура как роль. _Rules:_ dot bilinear; cauchy_schwarz; process_ip_cauchy. _P4:_ конечномерное скалярное произведение точно над Q; процессное — Cauchy (Element).
-- **Classical counterpart.** A finite-dim inner-product space over Q (bilinearity, Cauchy-Schwarz, triangle, process inner product Cauchy) is standard; NEW: nothing — the Q Hilbert-space scaffolding for the quantum files.
-- **Tags.** physics, inner-product, hilbert, exposition
-
-**Lemmas (34):**
-
-| name | kind | role |
-|---|---|---|
-| `Qeq_Qle` | Lemma |  |
-| `qv_neg` | Definition |  |
-| `qv_neg_nth` | Lemma |  |
-| `qv_add_zero_r` | Lemma |  |
-| `qv_add_neg_r` | Lemma |  |
-| `nth_map2_Qeq` | Lemma |  |
-| `fold_left_Qplus_init_shift` | Lemma |  |
-| `fold_left_Qplus_scale` | Lemma |  |
-| `fold_left_Qplus_split` | Lemma |  |
-| `dot_product_zero_left` | Lemma |  |
-| `dot_scale_r_raw` | Lemma |  |
-| `dot_product_scale_r` | Theorem |  |
-| `dot_product_scale_l` | Theorem |  |
-| `dot_add_r_raw` | Lemma |  |
-| `dot_product_add_r` | Theorem |  |
-| `dot_product_add_l` | Theorem |  |
-| `dot_product_neg_r` | Lemma |  |
-| `dot_product_neg_l` | Lemma |  |
-| `dot_product_scale/add norm_sq cauchy_schwarz norm_sq_triangle process_ip process_ip_cauchy norm_sq_process_cauchy` | Definition/Lemma | билинейность, CS, процессное ск. произведение |
-| `fold_left_Qplus_sq_nonneg` | Lemma |  |
-| `norm_sq_nonneg` | Theorem |  |
-| `norm_sq_scale` | Theorem |  |
-| `norm_sq_expand` | Theorem |  |
-| `norm_sq_shift_nonneg` | Lemma |  |
-| `cauchy_schwarz_abs` | Corollary |  |
-| `process_ip_comm` | Lemma |  |
-| `finite_bound` | Lemma |  |
-| `cauchy_bounded` | Lemma |  |
-| `Qdiv_lt_0_compat` | Lemma |  |
-| `inject_Z_pos` | Lemma |  |
-| `cauchy_mul_is_cauchy` | Lemma |  |
-| `finite_max_N` | Lemma |  |
-| `fold_left_Qplus_diff_le` | Lemma |  |
-| `process_ip_nonneg` | Lemma |  |
-
-**Key lemmas (deep):**
-
-- **`process_ip_cauchy`** - Процессное скалярное произведение (для бесконечномерных состояний) — Cauchy над Q, с CS и треугольным. Element-сторона: гильбертово пространство QM как процесс; основа QState/QObservable. _(inner-product, hilbert, cauchy)_
-
-**Uniqueness - score 1 (exposition).** Скалярное произведение над Q (билинейность, CS, треугольное, процессное Cauchy) — каркас QM.
-> _Caveat:_ Гильбертова структура стандартна; ценность — каркас для quantum-файлов.
-
----
-
 ## #670 - `src/physics/MeasurementProcess.v` - score 1 (exposition)
 
 **Measurement process over Q**
@@ -593,7 +533,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Measurement outcomes (valid, prob nonneg/Cauchy), post-measurement eigenstate, repeatability, the measurement dichotomy (finite outcomes discrete), basis measurement complete.
 - **Role.** Quantum physics (measurement). Self-contained.
 - **Counts.** Qed 19 / Admitted 0 / axioms 2
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: ToS_Axioms; ToS: CauchyReal; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis; ToS: LinearAlgebra; ToS: physics.InnerProductSpace; ToS: physics.Orthogonality; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.BornRule; ToS: physics.SpectralDichotomy
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: ToS_Axioms; ToS: CauchyReal; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis; ToS: LinearAlgebra; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.BornRule; ToS: physics.SpectralDichotomy
 - **E/R/R.** _Elements:_ исходы измерения; пост-измеренное состояние. _Roles:_ измерение как процесс; дихотомия исходов. _Rules:_ post_measurement_is_eigenstate; measurement_repeatability; measurement_dichotomy. _P4:_ измерение как процесс над Q; конечные исходы дискретны (Element).
 - **Classical counterpart.** Quantum measurement (outcome probabilities, post-measurement eigenstate, repeatability, dichotomy) is standard QM; NEW is only the P4 framing: measurement as a process with finite-outcomes-discrete dichotomy.
 - **Tags.** physics, measurement, process, exposition
@@ -740,95 +680,28 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #674 - `src/physics/Orthogonality.v` - score 1 (exposition)
-
-**Orthogonality over Q: projection, Pythagoras, Bessel**
-
-- **Topic.** Orthogonal/pairwise-orthogonal, projection and residual (orthogonal), Pythagoras, the projection norm decomposition, Bessel's inequality, a Gram-Schmidt step.
-- **Role.** Quantum physics (orthogonality). Self-contained.
-- **Counts.** Qed 27 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace
-- **E/R/R.** _Elements:_ Q-векторы; проекции/остатки. _Roles:_ ортогональность/проекция как роли. _Rules:_ residual_orthogonal; pythagorean_theorem; bessel_inequality. _P4:_ ортогонализация точна над Q (Element).
-- **Classical counterpart.** Gram-Schmidt, projection/residual, Pythagoras, Bessel's inequality over an inner-product space are standard; NEW: nothing — exact Q Gram-Schmidt and Bessel.
-- **Tags.** physics, orthogonality, bessel, exposition
-
-**Lemmas (28):**
-
-| name | kind | role |
-|---|---|---|
-| `orthogonal project residual residual_orthogonal pythagorean_theorem norm_sq_decomposition bessel_inequality gs_step gs_step_orthogonal` | Definition/Lemma | проекция, Пифагор, Бессель, Грам-Шмидт |
-| `pairwise_orthogonal` | Definition |  |
-| `is_approx_normalized` | Definition |  |
-| `is_orthogonal_family` | Definition |  |
-| `orthogonal_comm` | Lemma |  |
-| `orthogonal_zero_l` | Lemma |  |
-| `orthogonal_zero_r` | Lemma |  |
-| `orthogonal_scale_l` | Lemma |  |
-| `orthogonal_scale_r` | Lemma |  |
-| `project_idempotent` | Theorem |  |
-| `project_ip_preserved` | Lemma |  |
-| `pythagorean_neg` | Lemma |  |
-| `project_norm_sq` | Lemma |  |
-| `sum_proj_sq` | Fixpoint |  |
-| `dot_product_residual_orthogonal` | Lemma |  |
-| `orthogonal_family_tail` | Lemma |  |
-| `orthogonal_family_head_tail` | Lemma |  |
-| `sum_proj_sq_residual` | Lemma |  |
-| `proj_term_eq` | Lemma |  |
-| `sum_proj_sq_nonneg` | Lemma |  |
-| `gs_step_orthogonal_each` | Lemma |  |
-| `gs_step_singleton` | Lemma |  |
-| `qv_add_nth` | Lemma |  |
-| `qv_scale_nth` | Lemma |  |
-| `qv_zero_nth` | Lemma |  |
-| `project_zero` | Lemma |  |
-| `residual_zero` | Lemma |  |
-| `project_norm_bounded` | Lemma |  |
-
-**Key lemmas (deep):**
-
-- **`bessel_inequality`** - Неравенство Бесселя (сумма квадратов проекций ≤ норма²) над Q точно, с Пифагором и Грам-Шмидтом. Element-сторона гильбертовой геометрии QM. _(orthogonality, bessel, gram-schmidt)_
-
-**Uniqueness - score 1 (exposition).** Ортогональность над Q (проекция/остаток, Пифагор, Бессель, Грам-Шмидт).
-> _Caveat:_ Гильбертова геометрия стандартна; ценность — Q-точность.
-
----
-
 ## #675 - `src/physics/QObservable.v` - score 1 (exposition)
 
 **Quantum observables over Q: symmetric matrices, eigenstates**
 
 - **Topic.** Matrix-vector action, symmetric observables, the identity/diagonal observables, basis extraction, diagonal eigenstates, observable equivalence.
 - **Role.** Quantum physics (observables). Self-contained.
-- **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.Orthogonality; ToS: physics.QState
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices; ToS: physics.QState
 - **E/R/R.** _Elements:_ наблюдаемые QObservable; симметричные матрицы. _Roles:_ наблюдаемая как роль (самосопряжённая). _Rules:_ obs_symmetric; diag_eigenstate. _P4:_ наблюдаемые точны над Q (Element).
 - **Classical counterpart.** Symmetric (self-adjoint) observables, identity/diagonal matrices, eigenstates of a diagonal observable, over an inner-product space, are standard; NEW: nothing — exact Q observables.
 - **Tags.** physics, observable, quantum, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): линейная алгебра файла — `mat_row`, `mat_entry`, `nth_map_general`, `nth_map_vec_Q`, `mat_vec_mul_nth`, `is_symmetric`, `id_mat`, `id_mat_entry`, `id_mat_symmetric`, `fold_left_Qplus_single_val`, `dot_basis_extracts`, `diag_mat`, `diag_mat_entry`, `diag_mat_symmetric` — перенесена в `src/linalg/BasisAndMatrices.v`; файл подключает её оттуда (`Require Export`). Счёт после переноса: 7 Qed.
 
-**Lemmas (23):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
-| `mat_row` | Definition |  |
-| `mat_entry` | Definition |  |
-| `nth_map_general` | Lemma |  |
-| `nth_map_vec_Q` | Lemma |  |
-| `mat_vec_mul_nth` | Lemma |  |
-| `is_symmetric` | Definition |  |
 | `QObservable obs_action obs_symmetric id_observable diag_observable is_eigenstate diag_eigenstate obs_equiv` | Definition/Lemma | симметричные наблюдаемые, собственные состояния |
 | `obs_at` | Definition |  |
 | `obs_action_at` | Definition |  |
 | `obs_symmetric_at` | Lemma |  |
-| `id_mat` | Definition |  |
-| `id_mat_entry` | Lemma |  |
-| `id_mat_symmetric` | Lemma |  |
-| `fold_left_Qplus_single_val` | Lemma |  |
-| `dot_basis_extracts` | Lemma |  |
 | `id_action_identity` | Lemma |  |
-| `diag_mat` | Definition |  |
-| `diag_mat_entry` | Lemma |  |
-| `diag_mat_symmetric` | Lemma |  |
 | `diag_action_basis` | Lemma |  |
 | `obs_equiv_refl` | Lemma |  |
 | `obs_equiv_sym` | Lemma |  |
@@ -849,13 +722,14 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **Topic.** QState, basis vectors (orthogonal, normalized, distinct), state inner product (Cauchy, linear), Cauchy-Schwarz.
 - **Role.** Quantum physics (states). Underlies Qubit/SpinChain. Self-contained.
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: ProcessGeneral; ToS: physics.InnerProductSpace; ToS: physics.Orthogonality
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: ProcessGeneral; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices
 - **E/R/R.** _Elements:_ квантовые состояния QState; базис. _Roles:_ состояние как роль; базис ортонормирован. _Rules:_ basis_orthogonal; basis_state_normalized. _P4:_ состояния точны над Q (Element).
 - **Classical counterpart.** Quantum states (basis vectors, inner product, orthonormality, normalization) over Q are standard; NEW: nothing — exact Q state scaffolding.
 - **Tags.** physics, quantum-state, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): линейная алгебра файла — `basis_vec`, `basis_vec_same`, `basis_vec_diff`, `nth_map_nat_Q`, `fold_left_Qplus_zero_terms`, `fold_left_Qplus_single_one` — перенесена в `src/linalg/BasisAndMatrices.v`; файл подключает её оттуда (`Require Export`). Счёт после переноса: 14 Qed.
 
-**Lemmas (24):**
+**Lemmas (19):**
 
 | name | kind | role |
 |---|---|---|
@@ -865,9 +739,6 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 | `state_equiv_refl` | Lemma |  |
 | `state_equiv_sym` | Lemma |  |
 | `state_equiv_trans` | Lemma |  |
-| `nth_map_nat_Q` | Lemma |  |
-| `basis_vec_same` | Lemma |  |
-| `basis_vec_diff` | Lemma |  |
 | `const_state` | Definition |  |
 | `basis_state_at` | Lemma |  |
 | `state_ip_at` | Definition |  |
@@ -878,9 +749,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 | `state_scale` | Definition |  |
 | `state_add` | Definition |  |
 | `state_scale_compat` | Lemma |  |
-| `fold_left_Qplus_zero_terms` | Lemma |  |
 | `basis_orthogonal_direct` | Lemma |  |
-| `fold_left_Qplus_single_one` | Lemma |  |
 | `basis_self_ip` | Lemma |  |
 | `basis_state_distinct` | Lemma |  |
 
@@ -900,7 +769,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Time evolution, static evolution preserving norm/expectation, eigenstate stationary, conserved quantities, transition probabilities symmetric.
 - **Role.** Quantum physics (dynamics). Self-contained.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.BornRule
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.BornRule
 - **E/R/R.** _Elements:_ эволюция во времени; состояния. _Roles:_ динамика как роль (сохранение нормы). _Rules:_ norm_preserving; eigenstate_stationary; conservation. _P4:_ эволюция сохраняет норму точно над Q (Element).
 - **Classical counterpart.** Unitary (here static) time evolution preserving norm/expectation, eigenstate stationarity, conservation, transition probabilities, is standard; NEW: nothing — exact Q dynamics.
 - **Tags.** physics, dynamics, quantum, exposition
@@ -955,7 +824,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Qubit states, Pauli Z/X (eigenvalues, eigenstates, symmetric), expectations, normalization, z-x complementarity, z-basis measurement complete.
 - **Role.** Quantum physics (qubit). Self-contained.
 - **Counts.** Qed 42 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.Orthogonality; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.BornRule; ToS: physics.SpectralDichotomy
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.BornRule; ToS: physics.SpectralDichotomy
 - **E/R/R.** _Elements:_ кубит; Паули X/Z. _Roles:_ кубит как роль (2-уровневая система). _Rules:_ pauli_z/x_eigenstate; complementarity_z_x. _P4:_ кубит-алгебра точна над Q (Element).
 - **Classical counterpart.** The qubit (\|0>,\|1>,\|+>,\|->, Pauli X/Z, eigenstates, expectations, z-x complementarity) is textbook QM; NEW: nothing — exact Q qubit algebra.
 - **Tags.** physics, qubit, pauli, exposition
@@ -1099,7 +968,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Eigenspaces, the spectral dichotomy (discrete enumerable / continuous perfect, no intermediate), discrete/continuous spectrum, finite-dim discrete, the full Cantor space perfect.
 - **Role.** Quantum physics (spectral dichotomy, vein C/E). Reuses PCH dichotomy. Honestly framing-level (audit rejected over-claim).
 - **Counts.** Qed 30 / Admitted 0 / axioms 2
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: ToS_Axioms; ToS: CauchyReal; ToS: ProcessTypes; ToS: ProcessDiagonal; ToS: ProcessContinuumHypothesis; ToS: LinearAlgebra; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: ToS_Axioms; ToS: CauchyReal; ToS: ProcessTypes; ToS: ProcessDiagonal; ToS: ProcessContinuumHypothesis; ToS: LinearAlgebra; ToS: linalg.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable
 - **E/R/R.** _Elements:_ собственные пространства; спектр. _Roles:_ спектр как дихотомия (дискретно/непрерывно). _Rules:_ spectral_dichotomy; no_intermediate_spectrum. _P4:_ спектр подчиняется ТОЙ ЖЕ дихотомии (счётно/совершенно), что PCH — дискретно XOR непрерывно (вена C/E).
 - **Classical counterpart.** A spectrum being either discrete (enumerable eigenspace) or continuous (perfect/non-enumerable), with no intermediate, mirrors descriptive set theory; NEW is only the process-dichotomy framing (same as PCH) — but an Explore agent OVER-CLAIMED this as a novelty; per the audit it is a new-FRAMING, not a new theorem.
 - **Tags.** physics, spectral-dichotomy, PCH, vein-C, new-framing
@@ -1154,18 +1023,18 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **Topic.** Spin states, Bell phi+/psi+ (entangled, orthogonal), the Ising Hamiltonian eigenvalues/eigenstates, Bell anticorrelation, antiferro/ferro ground, energy gap.
 - **Role.** Quantum physics (spin chain). Self-contained.
-- **Counts.** Qed 32 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.Orthogonality; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.BornRule; ToS: physics.Entanglement; ToS: physics.Qubit
+- **Counts.** Qed 31 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.BornRule; ToS: physics.Entanglement; ToS: physics.Qubit
 - **E/R/R.** _Elements:_ спиновая цепь; Bell-состояния; Изинг. _Roles:_ спин-цепь как роль; Bell-запутанность. _Rules:_ bell_entangled; ising_eigenvals; bell_anticorrelation. _P4:_ спин-спектр и Bell-состояния точны над Q (Element).
 - **Classical counterpart.** A spin chain with Bell states, the Ising Hamiltonian spectrum, Bell anticorrelation, antiferro/ferro ground states, is standard QM/condensed matter; NEW: nothing — exact Q spin-chain spectrum and Bell states.
 - **Tags.** physics, spin-chain, bell, ising, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): лемма `diag_mat_action` перенесена в `src/linalg/BasisAndMatrices.v`; файл подключает её оттуда (`Require Export`). Счёт после переноса: 31 Qed.
 
-**Lemmas (32):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
 | `dot_product_4` | Lemma |  |
-| `diag_mat_action` | Lemma |  |
 | `spin_00` | Definition |  |
 | `spin_01` | Definition |  |
 | `spin_10` | Definition |  |
@@ -1322,7 +1191,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** The eigenvalues of a diagonal observable are exactly the entries of its list. The states at one eigenvalue are never exhausted by a list once there is a nonzero rational state, so the enumerable side of spectral_dichotomy is empty there. An eigenvalue that stands in the list once has one direction; an eigenvalue that stands twice has more directions than any list with a known rate. The list itself decides which holds.
 - **Role.** Core of Chapter 20.1, the section on the spectrum; corrects the reading of spectral_dichotomy.
 - **Counts.** Qed 30 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, List, Lia, Lqa, Arith, ZArith; ToS: CauchyReal; ToS: LinearAlgebra; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: ProcessTypes; ToS: physics.SpectralDichotomy; ToS: ShrinkingIntervals_ERR; ToS: UnitIntervalUncountableGeneral; ToS: foundation.RoleLimitLadder; ToS: foundation.QuestionsAboutANumber
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, Lqa, Arith, ZArith; ToS: CauchyReal; ToS: LinearAlgebra; ToS: linalg.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: ProcessTypes; ToS: physics.SpectralDichotomy; ToS: ShrinkingIntervals_ERR; ToS: UnitIntervalUncountableGeneral; ToS: foundation.RoleLimitLadder; ToS: foundation.QuestionsAboutANumber
 - **E/R/R.** _Elements:_ рациональные числа списка; координаты состояния на каждой ступени _Roles:_ собственное значение — место в списке; состояние — вектор; направление — состояние с точностью до множителя _Rules:_ список решает и собственное значение, и его кратность _P4:_ список конечен; состояние — процесс в каждой координате
 - **Classical counterpart.** Eigenvalues and multiplicity of a diagonal matrix; uncountability of a segment.
 - **Tags.** spectrum, eigenvalue, multiplicity, uncountability, QObservable

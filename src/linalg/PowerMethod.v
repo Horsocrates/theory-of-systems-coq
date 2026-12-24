@@ -16,12 +16,12 @@ Open Scope Q_scope.
 
 From ToS Require Import LinearAlgebra.
 From ToS Require Import CauchyReal.
-From ToS Require Import physics.InnerProductSpace.
-From ToS Require Import physics.QState.
-From ToS Require Import physics.QObservable.
-From ToS Require Import physics.Orthogonality.
-From ToS Require Import physics.SpinChain.
-From ToS Require Import physics.BornRule.
+From ToS Require Import linalg.InnerProductSpace.
+From ToS Require Import linalg.BasisAndMatrices.
+
+From ToS Require Import linalg.Orthogonality.
+
+
 From ToS Require Import SeriesConvergence.
 From ToS Require Import linalg.MatrixOps.
 From ToS Require Import linalg.EigenvalueTheory.

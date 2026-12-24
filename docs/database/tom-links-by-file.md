@@ -341,6 +341,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 592 | `src/LevelAdjunction.v` | 17 | 1 | 0 |
 | 2128 | `src/LevelForgetFunctor.v` | 19 | 3 | 0 |
 | 593 | `src/LevelFunctors.v` | 22 | 1 | 0 |
+| 674 | `src/linalg/Orthogonality.v` | 1 | 1 | 0 |
 | 608 | `src/LinearAlgebra.v` | 1 | 1 | 0 |
 | 2164 | `src/LnMulClosed.v` | 5 | 2 | 0 |
 | 1840 | `src/LnMulComposition.v` | 4 | 2 | 0 |
@@ -417,7 +418,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2244 | `src/physics/DirectionsAtAnEigenvalue.v` | 10 | 1 | 0 |
 | 667 | `src/physics/GraphCurvature.v` | 10 | 3 | 0 |
 | 668 | `src/physics/HarmonicOscillator.v` | 1 | 1 | 0 |
-| 674 | `src/physics/Orthogonality.v` | 1 | 1 | 0 |
 | 681 | `src/physics/SpectralDichotomy.v` | 2 | 1 | 0 |
 | 1838 | `src/PolyTimesGeom.v` | 3 | 1 | 0 |
 | 689 | `src/PowerSeries.v` | 6 | 3 | 0 |
@@ -7381,6 +7381,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #674 — `src/linalg/Orthogonality.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ |  |  | I.2 Акт различия запись Distinction, стр. 1167 | верно | Пример: `orthogonal : QVec n -> QVec n -> Prop` (linalg/Orthogonality.v:33). В тех же разделах есть и булевы предикаты (например, `angular_selection_rule … : bool`, stdlib/qphysics/AngularMomentum.v:55). |
+
+---
+
 ## #608 — `src/LinearAlgebra.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -8590,14 +8598,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VIII.5 Экспонента, линейные уравнения, применения, стр. 213 | верно | упоминание файла; проверено существование |
-
----
-
-## #674 — `src/physics/Orthogonality.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ |  |  | I.2 Акт различия запись Distinction, стр. 1167 | верно | Пример: `orthogonal : QVec n -> QVec n -> Prop` (physics/Orthogonality.v:33). В тех же разделах есть и булевы предикаты (например, `angular_selection_rule … : bool`, stdlib/qphysics/AngularMomentum.v:55). |
 
 ---
 

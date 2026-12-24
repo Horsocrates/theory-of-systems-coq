@@ -8,7 +8,7 @@
     "topic": "Connection theorems showing the major ToS process-constructions are projective: Cauchy sequences are projective-compatible, the Q-tower is complete, quantum states/normalization are projective observables, the level hierarchy and nested intervals are projective systems, Banach iterations are projective-Cauchy, and cauchy_banach_measure_facts / pm_total_same_all_stages.",
     "role": "Synthesis hub of the projective branch (vein C): unifies CauchyReal, QState, Level, Banach under one projective umbrella. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): ToS: projective modules (local).",
     "qed": 22, "admitted": 0, "axioms": 1,
-    "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: SeriesConvergence", "ToS: FixedPoint", "ToS: Completeness", "ToS: stdlib.MetricSpace", "ToS: MonotoneConvergence", "ToS: Measure", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower", "ToS: projective.ProcessOperator", "ToS: projective.ProcessMeasure"],
+    "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: SeriesConvergence", "ToS: FixedPoint", "ToS: Completeness", "ToS: stdlib.MetricSpace", "ToS: MonotoneConvergence", "ToS: Measure", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower", "ToS: projective.ProcessOperator", "ToS: projective.ProcessMeasure"],
     "err": {
       "elements": "проективные системы; совместимые семейства (Cauchy, состояния, уровни, интервалы).",
       "roles": "проективный предел = роль (X как процесс); проекции связывают стадии.",
@@ -80,7 +80,7 @@
     "topic": "Process operators with apply/eq/zero/id/scale/add, observables as process operators, position (unbounded, symmetric) and momentum (unbounded) operators, the commutator (antisymmetric, linear, Jacobi), CCR structure, position-momentum non-commutation, bounded operators, and id_bounded_again.",
     "role": "Operator-theory leaf of the projective branch; parallels physics/QObservable. Self-contained (QArith). Dec 2026: three lemmas that stated 0 = 0 or True (commutator_antisym_obs, position_momentum_noncommuting, tobs_is_process_op) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that.",
     "qed": 26, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Qminmax, ZArith, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral", "ToS: SeriesConvergence", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower"],
+    "imports": ["Stdlib: QArith, Qabs, Qminmax, ZArith, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral", "ToS: SeriesConvergence", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower"],
     "err": {
       "elements": "процессные операторы (действуют постадийно); наблюдаемые.",
       "roles": "оператор = роль-преобразование процесса; коммутатор как роль-некоммутативность.",
@@ -98,7 +98,7 @@
     ],
     "key_lemmas": [
       {"name": "id_bounded_again", "analysis": "Операторы действуют ПОСТАДИЙНО на процессных состояниях — ограниченные операторы суть Element, тогда как неограниченные (позиция/импульс) корректно живут как role-limit (растущая норма). CCR [x,p] выражается структурно без завершённого бесконечномерного гильбертова пространства.", "tags": ["operator", "process", "P4", "CCR"]},
-      {"name": "position_momentum_noncommuting", "analysis": "[Dec 2026: the lemma stated 0 = 0 and is REMOVED from src (decision 553-A of 2026-12-23). Noncommutation of position and momentum is not proved in the file; proved there: [A,A] = 0 (commutator_self_zero_third). The text describes the earlier reading.] Позиция и импульс не коммутируют (commutator_self_zero_third) — источник принципа неопределённости, формализованный над Q постадийно. Перекликается с heisenberg/ кластером и physics/InnerProductSpace.", "tags": ["non-commuting", "uncertainty", "CCR"]}
+      {"name": "position_momentum_noncommuting", "analysis": "[Dec 2026: the lemma stated 0 = 0 and is REMOVED from src (decision 553-A of 2026-12-23). Noncommutation of position and momentum is not proved in the file; proved there: [A,A] = 0 (commutator_self_zero_third). The text describes the earlier reading.] Позиция и импульс не коммутируют (commutator_self_zero_third) — источник принципа неопределённости, формализованный над Q постадийно. Перекликается с heisenberg/ кластером и linalg/InnerProductSpace.", "tags": ["non-commuting", "uncertainty", "CCR"]}
     ],
     "uniqueness": {
       "score": 2,
@@ -231,7 +231,7 @@
     "topic": "A capped truncation distance on QVec (a metric: nonneg, sym, triangle, bounded), infinite vectors with stable nth, tower inner products and norms, normalizability, tower Cauchy-Schwarz, tower quantum states and observables (self-adjoint), eigenstates, and that the QVec tower is a projective system.",
     "role": "Quantum-Hilbert leaf of the projective branch; uses ProjectiveSystem/Limit. Self-contained (QArith). Dec 2026: two lemmas that stated 0 = 0 (normalizable_sub_system, eigen_norm_sq_observation) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that.",
     "qed": 33, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: stdlib.MetricSpace", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit"],
+    "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: stdlib.MetricSpace", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit"],
     "err": {
       "elements": "QVec-башня; бесконечные векторы; усечения.",
       "roles": "гильбертово пространство = роль-предел башни; наблюдаемая как self-adjoint роль.",

@@ -35,8 +35,8 @@ From ToS Require Import CauchyReal.
 From ToS Require Import LinearAlgebra.
 From ToS Require Import ProcessTypes.
 From ToS Require Import ProcessContinuumHypothesis.
-From ToS Require Import physics.InnerProductSpace.
-From ToS Require Import physics.Orthogonality.
+From ToS Require Import linalg.InnerProductSpace.
+From ToS Require Import linalg.Orthogonality.
 From ToS Require Import physics.QState.
 From ToS Require Import stdlib.Tensor.
 

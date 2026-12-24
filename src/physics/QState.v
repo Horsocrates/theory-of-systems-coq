@@ -13,7 +13,7 @@
 (*  Rules:    component-wise Cauchy (convergence); norm 1 is not required    *)
 (*  Status:   convergent state | basis state | superposition               *)
 (*                                                                          *)
-(*  STATUS: 19 Qed, 0 Admitted                                               *)
+(*  STATUS: 14 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none (purely constructive over Q)                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -26,8 +26,9 @@ Open Scope Q_scope.
 From ToS Require Import LinearAlgebra.
 From ToS Require Import CauchyReal.
 From ToS Require Import ProcessGeneral.
-From ToS Require Import physics.InnerProductSpace.
-From ToS Require Import physics.Orthogonality.
+From ToS Require Import linalg.InnerProductSpace.
+From ToS Require Import linalg.Orthogonality.
+From ToS Require Export linalg.BasisAndMatrices.
 
 (* ========================================================================= *)
 (*  SECTION 1: Quantum State Definition                                     *)
@@ -111,42 +112,8 @@ Qed.
 (*  SECTION 3: Basis States                                                 *)
 (* ========================================================================= *)
 
-(** Standard basis vector: e_j has 1 at position j, 0 elsewhere *)
-Definition basis_vec (dim j : nat) : QVec dim.
-Proof.
-  refine (mkQVec (map (fun i => if Nat.eq_dec i j then 1 else 0)
-                      (seq 0 dim)) _).
-  rewrite map_length, seq_length. reflexivity.
-Defined.
-
-(** Helper: nth of map over nat list *)
-Lemma nth_map_nat_Q : forall (f : nat -> Q) (l : list nat) (i : nat),
-  (i < length l)%nat ->
-  nth i (map f l) 0 == f (nth i l 0%nat).
-Proof.
-  intros f l. induction l as [| x xs IH]; intros i Hi; simpl in *.
-  - lia.
-  - destruct i; [reflexivity | apply IH; lia].
-Qed.
-
-(** Basis vector component access *)
-Lemma basis_vec_same : forall dim j,
-  (j < dim)%nat -> qv_nth (basis_vec dim j) j == 1.
-Proof.
-  intros dim j Hj. unfold qv_nth, basis_vec. simpl.
-  rewrite nth_map_nat_Q; [| rewrite seq_length; exact Hj].
-  rewrite seq_nth; [| exact Hj]. simpl.
-  destruct (Nat.eq_dec j j); [reflexivity | contradiction].
-Qed.
-
-Lemma basis_vec_diff : forall dim i j,
-  (i < dim)%nat -> i <> j -> qv_nth (basis_vec dim j) i == 0.
-Proof.
-  intros dim i j Hi Hij. unfold qv_nth, basis_vec. simpl.
-  rewrite nth_map_nat_Q; [| rewrite seq_length; exact Hi].
-  rewrite seq_nth; [| exact Hi]. simpl.
-  destruct (Nat.eq_dec i j); [contradiction | reflexivity].
-Qed.
+(* 24.12.2026: basis_vec, basis_vec_same and basis_vec_diff stand in
+   linalg/BasisAndMatrices.v (exported above). *)
 
 (** Constant process: same vector at every step *)
 Definition const_state {dim} (v : QVec dim) : QState dim.
@@ -330,23 +297,8 @@ Qed.
 (*  SECTION 6: Basis State Properties                                       *)
 (* ========================================================================= *)
 
-(** Helper: fold_left Qplus of all-zero terms is 0 *)
-Lemma fold_left_Qplus_zero_terms : forall (l : list Q),
-  (forall idx, (idx < length l)%nat -> nth idx l 0 == 0) ->
-  fold_left Qplus l 0 == 0.
-Proof.
-  induction l as [| x xs IH]; intros Hterms.
-  - simpl. reflexivity.
-  - simpl. rewrite fold_left_Qplus_init_shift.
-    assert (Hx0 : x == 0).
-    { specialize (Hterms 0%nat ltac:(simpl; lia)). simpl in Hterms. exact Hterms. }
-    rewrite Hx0.
-    assert (IHxs : fold_left Qplus xs 0 == 0).
-    { apply IH. intros idx Hidx.
-      specialize (Hterms (S idx) ltac:(simpl; lia)).
-      simpl in Hterms. exact Hterms. }
-    rewrite IHxs. ring.
-Qed.
+(* 24.12.2026: fold_left_Qplus_zero_terms stands in
+   linalg/BasisAndMatrices.v (exported above). *)
 
 (** Basis states are orthogonal *)
 Lemma basis_orthogonal_direct : forall dim i j k,
@@ -383,42 +335,8 @@ Proof.
     ring.
 Qed.
 
-(** Helper: sum with exactly one nonzero term at position j *)
-Lemma fold_left_Qplus_single_one : forall (l : list Q) (j : nat),
-  (j < length l)%nat ->
-  (forall idx, (idx < length l)%nat ->
-    nth idx l 0 == (if Nat.eq_dec idx j then 1 else 0)) ->
-  fold_left Qplus l 0 == 1.
-Proof.
-  intros l. induction l as [| x xs IH]; intros j Hj Hterms.
-  - simpl in Hj. lia.
-  - simpl. rewrite fold_left_Qplus_init_shift.
-    assert (Hx : x == if Nat.eq_dec 0 j then 1 else 0).
-    { specialize (Hterms 0%nat ltac:(simpl; lia)). simpl in Hterms. exact Hterms. }
-    destruct (Nat.eq_dec 0 j) as [H0j | H0j].
-    + subst j. rewrite Hx.
-      assert (Hrest : fold_left Qplus xs 0 == 0).
-      { apply fold_left_Qplus_zero_terms. intros idx Hidx.
-        assert (Hs := Hterms (S idx) ltac:(simpl; lia)).
-        simpl in Hs. destruct (Nat.eq_dec (S idx) 0); [lia |]. exact Hs. }
-      rewrite Hrest. ring.
-    + rewrite Hx. ring_simplify.
-      assert (Hpred_j : (j - 1 < length xs)%nat) by (simpl in Hj; lia).
-      assert (Hpred_terms : forall idx, (idx < length xs)%nat ->
-        nth idx xs 0 == (if Nat.eq_dec idx (j - 1) then 1 else 0)).
-      { intros idx Hidx.
-        assert (Hs := Hterms (S idx) ltac:(simpl; lia)).
-        change (nth (S idx) (x :: xs) 0) with (nth idx xs 0) in Hs.
-        (* Hs : nth idx xs 0 == (if Nat.eq_dec (S idx) j then 1 else 0) *)
-        destruct (Nat.eq_dec (S idx) j) as [HSj | HnSj];
-          simpl in Hs;
-          destruct (Nat.eq_dec idx (j - 1)) as [Hjm | Hnjm].
-        - exact Hs.
-        - exfalso. apply Hnjm. lia.
-        - exfalso. apply HnSj. lia.
-        - exact Hs. }
-      exact (IH (j - 1)%nat Hpred_j Hpred_terms).
-Qed.
+(* 24.12.2026: fold_left_Qplus_single_one stands in
+   linalg/BasisAndMatrices.v (exported above). *)
 
 (** Basis self-inner-product *)
 Lemma basis_self_ip : forall dim j k,
@@ -494,7 +412,7 @@ Proof.
 Qed.
 
 (** Summary:
-    19 Qed, 0 Admitted, 0 axioms
+    14 Qed, 0 Admitted, 0 axioms
     - State definition: QState record, state_at accessor
     - Equivalence: refl, sym, trans
     - Basis: basis_vec (with same/diff lemmas), const_state, basis_state

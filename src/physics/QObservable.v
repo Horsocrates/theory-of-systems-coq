@@ -12,7 +12,7 @@
 (*  Rules:    symmetry (self-adjoint), entry-wise Cauchy convergence        *)
 (*  Status:   diagonal observable | identity observable | general           *)
 (*                                                                          *)
-(*  STATUS: 16 Qed, 0 Admitted                                               *)
+(*  STATUS: 7 Qed, 0 Admitted                                                *)
 (*  AXIOMS: none (purely constructive over Q)                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -24,62 +24,24 @@ Open Scope Q_scope.
 
 From ToS Require Import LinearAlgebra.
 From ToS Require Import CauchyReal.
-From ToS Require Import physics.InnerProductSpace.
-From ToS Require Import physics.Orthogonality.
+From ToS Require Import linalg.InnerProductSpace.
+From ToS Require Import linalg.Orthogonality.
+From ToS Require Export linalg.BasisAndMatrices.
 From ToS Require Import physics.QState.
 
 (* ========================================================================= *)
 (*  SECTION 1: Matrix Entry Access                                          *)
 (* ========================================================================= *)
 
-(** Access row i of a matrix *)
-Definition mat_row {r c} (M : QMat r c) (i : nat) : QVec c :=
-  nth i (qm_rows M) (qv_zero c).
-
-(** Access entry (i,j) of a matrix *)
-Definition mat_entry {r c} (M : QMat r c) (i j : nat) : Q :=
-  qv_nth (mat_row M i) j.
-
-(** mat_vec_mul row access *)
-(** General nth-map lemma: nth of map for any types *)
-Lemma nth_map_general : forall {A B : Type} (f : A -> B) (l : list A)
-    (dA : A) (dB : B) (i : nat),
-  (i < length l)%nat -> nth i (map f l) dB = f (nth i l dA).
-Proof.
-  intros A B f l dA dB. induction l as [| x xs IH]; intros i Hi; simpl in *.
-  - lia.
-  - destruct i; [reflexivity | apply IH; lia].
-Qed.
-
-Lemma nth_map_vec_Q : forall {c} (f : QVec c -> Q) (l : list (QVec c)) (i : nat),
-  (i < length l)%nat ->
-  nth i (map f l) 0 = f (nth i l (qv_zero c)).
-Proof.
-  intros c f l. induction l as [| x xs IH]; intros i Hi; simpl in *.
-  - lia.
-  - destruct i; [reflexivity | apply IH; lia].
-Qed.
-
-Lemma mat_vec_mul_nth : forall {r c} (M : QMat r c) (v : QVec c) (i : nat),
-  (i < r)%nat ->
-  qv_nth (mat_vec_mul M v) i == dot_product (mat_row M i) v.
-Proof.
-  intros r c M v i Hi.
-  unfold qv_nth, mat_row.
-  change (qv_data (mat_vec_mul M v)) with
-    (map (fun row : QVec c => dot_product row v) (qm_rows M)).
-  rewrite nth_map_vec_Q.
-  - reflexivity.
-  - rewrite (qm_nrows M). exact Hi.
-Qed.
+(* 24.12.2026: mat_row, mat_entry, nth_map_general and mat_vec_mul_nth stand in
+   linalg/BasisAndMatrices.v (exported above). *)
 
 (* ========================================================================= *)
 (*  SECTION 2: Symmetric Matrices                                           *)
 (* ========================================================================= *)
 
-(** A matrix is symmetric if M[i,j] == M[j,i] *)
-Definition is_symmetric {n} (M : QMat n n) : Prop :=
-  forall i j, (i < n)%nat -> (j < n)%nat -> mat_entry M i j == mat_entry M j i.
+(* 24.12.2026: is_symmetric stands in
+   linalg/BasisAndMatrices.v (exported above). *)
 
 (* ========================================================================= *)
 (*  SECTION 3: Observable Definition                                        *)
@@ -115,35 +77,8 @@ Qed.
 (*  SECTION 4: Identity Observable                                          *)
 (* ========================================================================= *)
 
-(** Identity matrix: diagonal with all 1s *)
-Definition id_mat (n : nat) : QMat n n.
-Proof.
-  refine (mkQMat (map (fun i => basis_vec n i) (seq 0 n)) _).
-  rewrite map_length, seq_length. reflexivity.
-Defined.
-
-(** Identity matrix entry *)
-Lemma id_mat_entry : forall n i j,
-  (i < n)%nat -> (j < n)%nat ->
-  mat_entry (id_mat n) i j == (if Nat.eq_dec i j then 1 else 0).
-Proof.
-  intros n i j Hi Hj. unfold mat_entry, mat_row, id_mat. simpl.
-  rewrite (nth_map_general (fun i => basis_vec n i) (seq 0 n) 0%nat (qv_zero n));
-    [| rewrite seq_length; exact Hi].
-  rewrite seq_nth; [| exact Hi]. simpl.
-  destruct (Nat.eq_dec i j) as [Heq | Hneq].
-  - subst i. apply basis_vec_same. exact Hj.
-  - apply basis_vec_diff; [exact Hj | auto].
-Qed.
-
-(** Identity matrix is symmetric *)
-Lemma id_mat_symmetric : forall n, is_symmetric (id_mat n).
-Proof.
-  intros n i j Hi Hj.
-  rewrite !id_mat_entry; try assumption.
-  destruct (Nat.eq_dec i j); destruct (Nat.eq_dec j i); try reflexivity;
-    try (exfalso; lia).
-Qed.
+(* 24.12.2026: id_mat, id_mat_entry and id_mat_symmetric stand in
+   linalg/BasisAndMatrices.v (exported above). *)
 
 (** Identity observable: constant process of identity matrix *)
 Definition id_observable (dim : nat) : QObservable dim.
@@ -157,67 +92,8 @@ Proof.
     rewrite Qabs_pos; lra.
 Defined.
 
-(** Helper: sum of a list with exactly one nonzero term at position j *)
-Lemma fold_left_Qplus_single_val : forall (l : list Q) (j : nat) (val : Q),
-  (j < length l)%nat ->
-  (forall idx, (idx < length l)%nat ->
-    nth idx l 0 == (if Nat.eq_dec idx j then val else 0)) ->
-  fold_left Qplus l 0 == val.
-Proof.
-  intros l. induction l as [| x xs IH]; intros j val Hj Hterms.
-  - exfalso. change (length (@nil Q)) with 0%nat in Hj.
-    exact (PeanoNat.Nat.nlt_0_r j Hj).
-  - simpl. rewrite fold_left_Qplus_init_shift.
-    assert (Hx : x == if Nat.eq_dec 0 j then val else 0).
-    { specialize (Hterms 0%nat ltac:(simpl; lia)). simpl in Hterms. exact Hterms. }
-    destruct (Nat.eq_dec 0 j) as [H0j | H0j].
-    + subst j. rewrite Hx.
-      assert (Hrest : fold_left Qplus xs 0 == 0).
-      { apply fold_left_Qplus_zero_terms. intros idx Hidx.
-        assert (Hs := Hterms (S idx) ltac:(simpl; lia)).
-        simpl in Hs. destruct (Nat.eq_dec (S idx) 0); [lia | exact Hs]. }
-      rewrite Hrest. ring.
-    + rewrite Hx. ring_simplify.
-      assert (Hpred_j : (j - 1 < length xs)%nat) by (simpl in Hj; lia).
-      apply (IH (j - 1)%nat val Hpred_j).
-      intros idx Hidx.
-      assert (Hs := Hterms (S idx) ltac:(simpl; lia)).
-      change (nth (S idx) (x :: xs) 0) with (nth idx xs 0) in Hs.
-      destruct (Nat.eq_dec (S idx) j) as [HSj | HnSj];
-        simpl in Hs;
-        destruct (Nat.eq_dec idx (j - 1)) as [Hjm | Hnjm].
-      * exact Hs.
-      * exfalso. apply Hnjm. lia.
-      * exfalso. apply HnSj. lia.
-      * exact Hs.
-Qed.
-
-(** Dot product of basis vector extracts the i-th component *)
-Lemma dot_basis_extracts : forall n (v : QVec n) i,
-  (i < n)%nat -> dot_product (basis_vec n i) v == qv_nth v i.
-Proof.
-  intros n v i Hi. unfold dot_product.
-  set (bv := qv_data (basis_vec n i)).
-  set (vd := qv_data v).
-  assert (Hblen : length bv = n) by (unfold bv; exact (qv_length (basis_vec n i))).
-  assert (Hvlen : length vd = n) by (unfold vd; exact (qv_length v)).
-  assert (Hlen : length bv = length vd) by (rewrite Hblen, Hvlen; reflexivity).
-  set (prods := map2 Qmult bv vd).
-  assert (Hplen : length prods = n)
-    by (unfold prods; rewrite map2_length; [exact Hblen | exact Hlen]).
-  apply (fold_left_Qplus_single_val prods i (qv_nth v i)).
-  - rewrite Hplen. exact Hi.
-  - intros idx Hidx. rewrite Hplen in Hidx.
-    unfold prods.
-    assert (Hidx_b : (idx < length bv)%nat) by (rewrite Hblen; exact Hidx).
-    rewrite nth_map2_Qeq; [| exact Hidx_b | exact Hlen].
-    unfold bv. change (nth idx (qv_data (basis_vec n i)) 0) with
-      (qv_nth (basis_vec n i) idx).
-    unfold vd. change (nth idx (qv_data v) 0) with (qv_nth v idx).
-    destruct (Nat.eq_dec idx i) as [Heq | Hneq].
-    + subst idx. rewrite basis_vec_same; [ring | exact Hi].
-    + rewrite basis_vec_diff; [ring | exact Hidx | exact Hneq].
-Qed.
+(* 24.12.2026: fold_left_Qplus_single_val and dot_basis_extracts stand in
+   linalg/BasisAndMatrices.v (exported above). *)
 
 (** Identity acts as identity — using dot_basis_extracts *)
 Lemma id_action_identity : forall dim (s : QState dim) k i,
@@ -238,45 +114,8 @@ Qed.
 (*  SECTION 5: Diagonal Observable                                          *)
 (* ========================================================================= *)
 
-(** Diagonal matrix from eigenvalue list *)
-Definition diag_mat {n} (eigenvals : QVec n) : QMat n n.
-Proof.
-  refine (mkQMat
-    (map (fun i => qv_scale (qv_nth eigenvals i) (basis_vec n i))
-         (seq 0 n)) _).
-  rewrite map_length, seq_length. reflexivity.
-Defined.
-
-(** Diagonal matrix entry *)
-Lemma diag_mat_entry : forall {n} (eigenvals : QVec n) i j,
-  (i < n)%nat -> (j < n)%nat ->
-  mat_entry (diag_mat eigenvals) i j ==
-    (if Nat.eq_dec i j then qv_nth eigenvals i else 0).
-Proof.
-  intros n eigenvals i j Hi Hj.
-  unfold mat_entry, mat_row, diag_mat. simpl.
-  rewrite (nth_map_general _ (seq 0 _) 0%nat _ i); [| rewrite seq_length; exact Hi].
-  rewrite seq_nth; [| exact Hi]. simpl.
-  (* Goal: qv_nth (qv_scale (qv_nth eigenvals i) (basis_vec n i)) j == ... *)
-  rewrite qv_scale_nth; [| exact Hj].
-  destruct (Nat.eq_dec i j) as [Heq | Hneq].
-  - subst i. rewrite basis_vec_same; [ring | exact Hj].
-  - rewrite basis_vec_diff; [ring | exact Hj | auto].
-Qed.
-
-(** Diagonal matrix is symmetric *)
-Lemma diag_mat_symmetric : forall {n} (eigenvals : QVec n),
-  is_symmetric (diag_mat eigenvals).
-Proof.
-  intros n eigenvals i j Hi Hj.
-  rewrite !diag_mat_entry; try assumption.
-  destruct (Nat.eq_dec i j) as [Heq | Hneq];
-    destruct (Nat.eq_dec j i) as [Heq' | Hneq'].
-  - subst. reflexivity.
-  - exfalso. apply Hneq'. lia.
-  - exfalso. apply Hneq. lia.
-  - reflexivity.
-Qed.
+(* 24.12.2026: diag_mat, diag_mat_entry and diag_mat_symmetric stand in
+   linalg/BasisAndMatrices.v (exported above). *)
 
 (** Diagonal observable: constant process of diagonal matrix *)
 Definition diag_observable {dim} (eigenvals : QVec dim) : QObservable dim.

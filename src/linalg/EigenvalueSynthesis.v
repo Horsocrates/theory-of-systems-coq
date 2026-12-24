@@ -22,10 +22,10 @@ From ToS Require Import LinearAlgebra.
 From ToS Require Import CauchyReal.
 From ToS Require Import SeriesConvergence.
 From ToS Require Import MonotoneConvergence.
-From ToS Require Import physics.InnerProductSpace.
-From ToS Require Import physics.QState.
-From ToS Require Import physics.QObservable.
-From ToS Require Import physics.SpinChain.
+From ToS Require Import linalg.InnerProductSpace.
+From ToS Require Import linalg.BasisAndMatrices.
+
+
 From ToS Require Import experimental.CoulombTower.
 From ToS Require Import experimental.CoulombFull3D.
 From ToS Require Import linalg.MatrixOps.
