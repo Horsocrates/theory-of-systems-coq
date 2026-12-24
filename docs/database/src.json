@@ -6668,13 +6668,13 @@
     "classical_counterpart": "Dedekind/Cauchy uniqueness of positive square root sqrt(2) in R and equivalence of Newton, Pell/continued-fraction, and bisection approximations.",
     "title": "Square Root of Two as a Process Class: Newton, Continued Fraction, and Bisection Equivalence",
     "topic": "Defines the signed rational-process predicate gives_pos_sqrt2 (non-negative stages whose squares converge to 2) and proves that the Cauchy property and uniqueness up to process_equiv follow automatically, whereas the unsigned predicate gives_sqrt2 splits into two non-equivalent classes (+sqrt(2) and -sqrt(2)). Proves explicit convergence bounds and pairwise process equivalence for three concrete algorithms: continued fractions (identified stage-by-stage with Pell), Newton's method (|x_n^2 - 2| <= 1/2^n with strict per-step improvement), and rational midpoint bisection (|m_n^2 - 2| <= 4/2^n).",
-    "role": "Unifies Sqrt2Approx.v, RefinementSqrt.v, ShrinkingIntervals_ERR.v, Archimedean_ERR.v, ProcessCore.v, and QPhysicsProcesses.v for Volume III Chapter III.4.",
-    "qed": 52,
+    "role": "Unifies Sqrt2Approx.v, RefinementSqrt.v, ShrinkingIntervals_ERR.v, Archimedean_ERR.v and ProcessCore.v for Volume III Chapter III.4.",
+    "qed": 51,
     "admitted": 0,
     "axioms": 0,
     "imports": [
       "Stdlib: QArith, Qabs, Lqa, ZArith, Lia",
-      "ToS: Sqrt2Approx, stdlib.RefinementSqrt, ShrinkingIntervals_ERR (Required), Archimedean_ERR (Required), process.ProcessCore (Required), stdlib.ProcessRefinement (Required), analysis.Sqrt2Irrational (Required), stdlib.qphysics.QPhysicsProcesses (Required)"
+      "ToS: Sqrt2Approx, stdlib.RefinementSqrt, ShrinkingIntervals_ERR (Required), Archimedean_ERR (Required), process.ProcessCore (Required), stdlib.ProcessRefinement (Required), analysis.Sqrt2Irrational (Required)"
     ],
     "err": {
       "elements": "Finite-stage rational approximations R n : Q produced by Newton, continued-fraction/Pell, and bisection recurrences.",
@@ -6967,11 +6967,6 @@
         "name": "newton_Cauchy_by_shrinking",
         "kind": "Theorem",
         "role": "альтернативный вывод фундаментальности процесса Ньютона через теорему о стягивающихся отрезках"
-      },
-      {
-        "name": "repo_sqrt2_process_is_newton",
-        "kind": "Lemma",
-        "role": "поточечное тождество функции QPhysicsProcesses.sqrt2_process с процессом Ньютона sqrt2_newton"
       }
     ],
     "key_lemmas": [
@@ -7031,7 +7026,7 @@
       "Cauchy-processes",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 52 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 58 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 52 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 58 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 24.12.2026 (ответ автора на вопрос 589): лемма `repo_sqrt2_process_is_newton` перенесена в `src/stdlib/qphysics/QPhysicsProcesses.v`; файл больше не импортирует `stdlib.qphysics.QPhysicsProcesses`. Счёт после переноса: 51 Qed, 57 объявлений."
   },
   {
     "num": 2131,

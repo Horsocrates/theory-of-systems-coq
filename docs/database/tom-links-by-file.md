@@ -13967,7 +13967,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | III.4 От позиции к процессу, стр. 363 | верно | упоминание файла; проверено существование |
-| `sqrt2_process` (47) | Fixpoint | Closed under the global context | III.4 От позиции к процессу, стр. 362 | верно | Fixpoint sqrt2_process (K : nat) : Q (QPhysicsProcesses.v:47) — функция nat -> Q, не предикат; repo_sqrt2_process_is_newton : forall K, QPhysicsProcesses.sqrt2_process K = sqrt2_newton K (src/Sqrt2Processes.v:609). Closed under the global context. |
+| `sqrt2_process` (47) | Fixpoint | Closed under the global context | III.4 От позиции к процессу, стр. 362 | верно | Fixpoint sqrt2_process (K : nat) : Q (QPhysicsProcesses.v:47) — функция nat -> Q, не предикат; repo_sqrt2_process_is_newton : forall K, sqrt2_process K = RefinementSqrt.sqrt2_newton K (src/stdlib/qphysics/QPhysicsProcesses.v:151; до 24.12.2026 лемма стояла в src/Sqrt2Processes.v). Closed under the global context. |
 
 ---
 

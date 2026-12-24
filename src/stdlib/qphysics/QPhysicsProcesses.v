@@ -3,7 +3,7 @@
     Roles:    Each irrational constant becomes a Q-valued process (nat -> Q)
     Rules:    Concrete values verified; monotonicity/convergence demonstrated
     Status:   complete
-    STATUS: 13 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -138,3 +138,24 @@ Proof.
   repeat split; vm_compute; reflexivity.
 Qed.
 
+(* ================================================================== *)
+(*  The name sqrt2_process: the Newton process of the library         *)
+(* ================================================================== *)
+
+(* Moved here from Sqrt2Processes.v on 24.12.2026: the mathematics file
+   imports no physics file; this file states its tie to the library. *)
+From ToS Require stdlib.RefinementSqrt.
+
+(** sqrt2_process is a function nat -> Q — the Newton process itself
+    (RefinementSqrt.sqrt2_newton), not a predicate on processes. *)
+Lemma repo_sqrt2_process_is_newton :
+  forall K : nat, sqrt2_process K = RefinementSqrt.sqrt2_newton K.
+Proof.
+  induction K as [| K IH].
+  - reflexivity.
+  - change (sqrt2_process (S K))
+      with ((sqrt2_process K + 2 / sqrt2_process K) / 2).
+    change (RefinementSqrt.sqrt2_newton (S K))
+      with ((RefinementSqrt.sqrt2_newton K + 2 / RefinementSqrt.sqrt2_newton K) / 2).
+    rewrite IH. reflexivity.
+Qed.

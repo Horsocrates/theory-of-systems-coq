@@ -22682,8 +22682,8 @@
     "title": "Five irrationals as Q-processes: e, sqrt2, ln2, pi, phi as nat->Q sequences",
     "topic": "Constructs five physics constants that are normally irrational (e, sqrt2, ln2, pi, phi) as Q-valued processes (nat -> Q): e via partial sums of 1/k!, sqrt2 via Newton/Babylonian iteration, ln2 via the alternating harmonic series, pi via the Leibniz series, phi via Fibonacci ratios; verifies concrete partial values.",
     "role": "The process-ontology branch of qphysics: realizes the ToS 'irrational = nat->Q process, never a completed object' stance for physics constants. Imports only QArith; consumed by QPhysicsTheoremSynthesis (pillar 5 = processes) and the classification files.",
-    "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith_base Lia Lqa"],
+    "qed": 14, "admitted": 0, "axioms": 0,
+    "imports": ["Stdlib: QArith QArith_base Lia Lqa", "ToS: stdlib.RefinementSqrt (Required)"],
     "err": {
       "elements": "пять процессов nat->Q: e_process (частичные суммы 1/k!), sqrt2_process (итерация Ньютона), ln2_process (знакочередующийся гармонический ряд), pi_process (ряд Лейбница), phi_process (отношение Фибоначчи); вспом. local_qfact, fib.",
       "roles": "каждая иррациональная константа = роль-предел процесса; конечный шаг K = роль-аппроксимант (всегда в Q); процесс = генератор, предел = role-limit (не объект).",
@@ -22711,7 +22711,8 @@
       {"name": "phi_process_0", "kind": "Lemma", "role": "phi_process 0 = 1"},
       {"name": "phi_process_1", "kind": "Lemma", "role": "phi_process 1 = 2"},
       {"name": "phi_process_2", "kind": "Lemma", "role": "phi_process 2 = 3/2 (отношение Фибоначчи к φ)"},
-      {"name": "all_processes_Q", "kind": "Lemma", "role": "★ все пять процессов выдают Q на каждом шаге (8/3, 17/12, 4, 1/2, 3/2)"}
+      {"name": "all_processes_Q", "kind": "Lemma", "role": "★ все пять процессов выдают Q на каждом шаге (8/3, 17/12, 4, 1/2, 3/2)"},
+      {"name": "repo_sqrt2_process_is_newton", "kind": "Lemma", "role": "поточечное тождество функции sqrt2_process с процессом Ньютона RefinementSqrt.sqrt2_newton"}
     ],
     "key_lemmas": [
       {"name": "all_processes_Q", "analysis": "Тезис файла в одной лемме: на любом конечном шаге каждая из пяти 'иррациональных' констант выдаёт рациональный аппроксимант, предъявленный явно. Это прямая физическая инстанциация процессной онтологии ToS (RealProcess := nat->Q из CauchyReal.v): иррациональное — не объект, а процесс. Содержательно леммы тривиальны (vm_compute на малых K), и НЕ доказана ни сходимость, ни монотонность, ни оценка ошибки — только конкретные значения (заголовок упоминает 'monotonicity/convergence demonstrated', но в коде их НЕТ, лишь точечные равенства). Ценность чисто концептуальная/онтологическая, переиспользует, а не создаёт, диагональ/процесс-вену.", "tags": ["process-ontology", "P4", "nat-to-Q", "concrete-values", "no-convergence-proof"]},
@@ -22724,7 +22725,8 @@
       "claim": "Пять стандартных иррациональных констант физики реализованы как Q-процессы (nat->Q) в духе процессной онтологии ToS: иррациональное = генератор рациональных аппроксимантов, предел = role-limit.",
       "caveat": "Все пять рядов/итераций классичны; вычислительного нового нет. Заголовок обещает 'monotonicity/convergence demonstrated', но в файле доказаны ЛИШЬ точечные значения на малых K — ни сходимость, ни оценка ошибки не формализованы. Ценность — обрамление (P4: иррациональное как процесс), переиспользующее существующую процессную/φ-вену репо, а не новый факт."
     },
-    "tags": ["process-ontology", "P4", "irrationals", "nat-to-Q", "sqrt2", "pi", "phi", "new-framing", "header-overclaim-watch"]
+    "tags": ["process-ontology", "P4", "irrationals", "nat-to-Q", "sqrt2", "pi", "phi", "new-framing", "header-overclaim-watch"],
+    "notes": "24.12.2026 (ответ автора на вопрос 589): в файл перенесена лемма `repo_sqrt2_process_is_newton` из `src/Sqrt2Processes.v` — функция `sqrt2_process` есть процесс Ньютона `RefinementSqrt.sqrt2_newton`; для неё добавлен импорт `stdlib.RefinementSqrt`. Счёт после переноса: 14 Qed."
   },
   {
     "num": 1565,

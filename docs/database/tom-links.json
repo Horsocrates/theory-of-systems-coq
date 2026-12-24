@@ -61884,7 +61884,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-04",
@@ -61906,7 +61906,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-04",
@@ -61928,7 +61928,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-04",
@@ -61950,7 +61950,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-04",
@@ -61972,7 +61972,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-04",
@@ -61994,7 +61994,7 @@
    251
   ],
   "auto": true,
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-04",
@@ -107883,7 +107883,7 @@
   "checked": "2026-11-23",
   "note": "src/Sqrt2Processes.v (файл главы III.4): три процесса — Ньютона, цепной дроби, деления отрезка — суть процессы Коши с квадратом, стремящимся к 2: newton_gives_sqrt2 (:522), cf_gives_sqrt2 (:525), bisect_gives_sqrt2 (:528); попарно эквивалентны (:538–544). Closed under the global context. О диапазоне «II–IV» — заметки, сомнительное место 1. [Print Assumptions: newton_gives_sqrt2, cf_gives_sqrt2, bisect_gives_sqrt2: Closed under the global context]",
   "lines": [],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-11",
@@ -119821,7 +119821,7 @@
    1079
   ],
   "auto": true,
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -119842,7 +119842,7 @@
   "lines": [
    329
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -119864,7 +119864,7 @@
    330,
    864
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -119950,7 +119950,7 @@
   "lines": [
    355
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -119973,7 +119973,7 @@
    606,
    941
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -119994,7 +119994,7 @@
   "lines": [
    358
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120015,7 +120015,7 @@
   "lines": [
    361
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120036,7 +120036,7 @@
   "lines": [
    361
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120059,7 +120059,7 @@
    607,
    876
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120080,7 +120080,7 @@
   "lines": [
    362
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120097,11 +120097,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "Fixpoint sqrt2_process (K : nat) : Q (QPhysicsProcesses.v:47) — функция nat -> Q, не предикат; repo_sqrt2_process_is_newton : forall K, QPhysicsProcesses.sqrt2_process K = sqrt2_newton K (src/Sqrt2Processes.v:609). Closed under the global context.",
+  "note": "Fixpoint sqrt2_process (K : nat) : Q (QPhysicsProcesses.v:47) — функция nat -> Q, не предикат; repo_sqrt2_process_is_newton : forall K, sqrt2_process K = RefinementSqrt.sqrt2_newton K (src/stdlib/qphysics/QPhysicsProcesses.v:151; до 24.12.2026 лемма стояла в src/Sqrt2Processes.v). Closed under the global context.",
   "lines": [
    362
   ],
-  "file_sha": "d3869ffb3895d12773f379af9a2c0616cae679b8"
+  "file_sha": "f7d5a29d3bd8c2707eb0dc59a835ada5c42bc2c6"
  },
  {
   "batch": "audit-part-03",
@@ -120123,7 +120123,7 @@
    363
   ],
   "auto": true,
-  "file_sha": "d3869ffb3895d12773f379af9a2c0616cae679b8"
+  "file_sha": "f7d5a29d3bd8c2707eb0dc59a835ada5c42bc2c6"
  },
  {
   "batch": "audit-part-03",
@@ -120314,7 +120314,7 @@
   "lines": [
    556
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120542,7 +120542,7 @@
    608,
    1075
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120582,7 +120582,7 @@
   "checked": "2026-11-13",
   "note": "Третья пара (страница называет две теоремы): cf_bisect_equiv : PC.process_equiv sqrt2_cf sqrt2_bisect (:544) — дописана 14.11 при сверке, чтобы «попарно» стояло теоремами полностью. Closed under the global context.",
   "lines": [],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120603,7 +120603,7 @@
   "lines": [
    617
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120625,7 +120625,7 @@
    617,
    1075
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120647,7 +120647,7 @@
    615,
    1079
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120844,7 +120844,7 @@
   "lines": [
    1079
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120889,7 +120889,7 @@
   "lines": [
    1079
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120910,7 +120910,7 @@
   "lines": [
    866
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120931,7 +120931,7 @@
   "lines": [
    865
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120952,7 +120952,7 @@
   "lines": [
    866
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -120974,7 +120974,7 @@
    330,
    864
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -121016,7 +121016,7 @@
    607,
    876
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -121037,7 +121037,7 @@
   "lines": [
    1079
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -121058,7 +121058,7 @@
   "lines": [
    866
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -121100,7 +121100,7 @@
   "lines": [
    361
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -121144,7 +121144,7 @@
    606,
    941
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -121439,7 +121439,7 @@
    617,
    1075
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -121461,7 +121461,7 @@
    608,
    1075
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -121713,7 +121713,7 @@
    615,
    1079
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -121734,7 +121734,7 @@
   "lines": [
    1079
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-03",
@@ -131084,7 +131084,7 @@
    271
   ],
   "auto": true,
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-04",
@@ -143777,7 +143777,7 @@
   "lines": [
    618
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-04",
@@ -143798,7 +143798,7 @@
   "lines": [
    618
   ],
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-04",
@@ -143820,7 +143820,7 @@
    619
   ],
   "auto": true,
-  "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
+  "file_sha": "12dafb094dfa3b9128c89f0c8d8d0f1ddd0d484d"
  },
  {
   "batch": "audit-part-04",
