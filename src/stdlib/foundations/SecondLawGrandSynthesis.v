@@ -8,7 +8,7 @@ From ToS Require Import stdlib.foundations.NailedSets.
 From ToS Require Import stdlib.foundations.DistinctionPrior.
 From ToS Require Import stdlib.DoublyStochastic.
 From ToS Require Import stdlib.MajorizationSchur.
-From ToS Require Import stdlib.foundations.SecondLaw.
+From ToS Require Import stdlib.SecondLaw.
 
 Open Scope Q_scope.
 

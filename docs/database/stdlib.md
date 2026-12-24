@@ -7350,7 +7350,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1242 - `src/stdlib/foundations/SecondLaw.v` - score 2 (methods)
+## #1242 - `src/stdlib/SecondLaw.v` - score 2 (methods)
 
 **Second law from doubly-stochastic mixing: entropy non-decrease, verified on concrete rational points**
 
@@ -7361,7 +7361,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные рациональные вероятности a (3/4, 9/10, 2/3, 7/10, 7/12); смешивающий оператор apply_T t a = (1-t)a + t(1-a); бинарная энтропия S2 на ln_pade. _Roles:_ apply_T = правило перемешивания к равновесию (L5-движение к 1/2); S2 = монотон-функционал (Роль-мера беспорядка); 1/2 = точка-аттрактор (максимум). _Rules:_ для a>1/2 один шаг apply_T увеличивает S2; итерация увеличивает дальше (транзитивно); S2(1/2) строго максимальна; всё проверяется vm_compute на конкретных дробях. _P4:_ 'второй закон' здесь — НЕ универсальная теорема, а конечный набор vm_compute-проверок на отдельных рациональных точках (Element-инстансы); общий ∀a>1/2-факт не доказан — типичная финитная актуализация вместо предельного утверждения.
 - **Classical counterpart.** The Second Law of Thermodynamics for a doubly-stochastic (bistochastic) map: such maps majorize toward the uniform distribution, hence Shannon/Gibbs entropy is non-decreasing (a standard majorization-Schur-concavity result). DIFFERS here: (1) entropy S2 uses ln_pade, a rational Pade approximation of ln, not the true logarithm; (2) only finitely many concrete rationals are checked by vm_compute, not the general theorem for all a; (3) the '<=' results are strict rational inequalities weakened to <=.
 - **Tags.** thermodynamics, second-law, entropy, doubly-stochastic, majorization, pade-approx, instance, honesty-flag
-- **Notes.** 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): всякое начало и любое число состояний — `MixingGeneral.entropy_along_the_run`.
+- **Notes.** 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): всякое начало и любое число состояний — `MixingGeneral.entropy_along_the_run`. 24.12.2026 (ответ автора на вопрос 603-А): файл перенесён из `src/stdlib/foundations/` в `src/stdlib/` — по содержанию это математика: числовые примеры теоремы о перемешивании дважды стохастической матрицей, спутник файлов `MixingGeneral.v`, `DoublyStochastic.v`, `MajorizationSchur.v`; имена и формулировки прежние.
 
 **Lemmas (12):**
 
@@ -7397,7 +7397,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Assembles the whole foundations/ thermodynamics thread into a 7-step chain (T doubly stochastic -> mixing toward uniform -> entropy up -> max at equilibrium -> PH needs 0 assumptions -> iteration -> grand theorem) and a final 'arrow_of_time_from_symmetry' theorem deriving entropy non-decrease from the symmetric kernel.
 - **Role.** Top capstone of the foundations/ second-law cluster. Imports NailedSets, DistinctionPrior, DoublyStochastic, MajorizationSchur, SecondLaw — re-exports their facts as one narrative. Terminal node; nothing imports it.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.foundations.NailedSets; ToS: stdlib.foundations.DistinctionPrior; ToS: stdlib.DoublyStochastic; ToS: stdlib.MajorizationSchur; ToS: stdlib.foundations.SecondLaw
+- **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.foundations.NailedSets; ToS: stdlib.foundations.DistinctionPrior; ToS: stdlib.DoublyStochastic; ToS: stdlib.MajorizationSchur; ToS: stdlib.SecondLaw
 - **E/R/R.** _Elements:_ симметричный ядр T_distinction p i j; смешивающий apply_T; энтропия S2 (на ln_pade); нейл-выбор natural_nail = PH_nail. _Roles:_ семь шагов = роли в нарративной цепи (стохастичность -> мажоризация -> рост энтропии -> равновесие -> Оккам -> итерация -> синтез); L1-симметрия ядра = корневая Роль-инвариант. _Rules:_ T дважды стохастичен и симметричен; смешивание движет к 1/2; S2 растёт; PH=0 посылок и есть natural_nail; финальные теоремы конъюнктят это. _P4:_ 'стрела времени из симметрии' собрана из конечного набора vm_compute-инстансов + переносов уже доказанных ∀p-фактов о ядре; глобальное направление времени НЕ выводится — это конечная актуализация (Element), оформленная как цепочка.
 - **Classical counterpart.** Same as SecondLaw.v — the bistochastic / majorization route to the Second Law and the Past-Hypothesis discussion. NEW is ONLY the explicit 7-step narrative chaining (L1 symmetry -> ... -> arrow of time) and the two grand conjunction theorems; mathematically it re-exports facts already proved in DoublyStochastic/MajorizationSchur/SecondLaw, with the entropy steps still ln_pade-based and instance-only.
 - **Tags.** thermodynamics, second-law, arrow-of-time, synthesis, capstone, majorization, over-branding, pade-approx

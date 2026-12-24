@@ -1442,7 +1442,7 @@ src/stdlib/foundations/CircleOpened.v
 src/stdlib/foundations/CircleOpenedSynthesis.v
 src/stdlib/DoublyStochastic.v
 src/stdlib/MajorizationSchur.v
-src/stdlib/foundations/SecondLaw.v
+src/stdlib/SecondLaw.v
 src/stdlib/foundations/SecondLawGrandSynthesis.v
 src/foundation/BlockCayleyUnistochastic.v
 src/foundation/GeneralHermitianCayley.v

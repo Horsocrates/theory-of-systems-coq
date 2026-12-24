@@ -640,7 +640,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1227 | `src/stdlib/FinitizationNoCutoff.v` | 1 | 1 | 0 |
 | 1228 | `src/stdlib/FinitizationPrinciple.v` | 4 | 2 | 0 |
 | 1229 | `src/stdlib/FinitizationVerdict.v` | 3 | 1 | 0 |
-| 1242 | `src/stdlib/foundations/SecondLaw.v` | 4 | 1 | 0 |
 | 1245 | `src/stdlib/Functor.v` | 11 | 2 | 0 |
 | 1252 | `src/stdlib/GaussianMUB.v` | 1 | 1 | 0 |
 | 1262 | `src/stdlib/GeneralSqrt.v` | 4 | 2 | 0 |
@@ -705,6 +704,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1604 | `src/stdlib/ReductionAtlasUnimodular.v` | 3 | 2 | 0 |
 | 1610 | `src/stdlib/RefinementSqrt.v` | 15 | 2 | 0 |
 | 1618 | `src/stdlib/RingField.v` | 9 | 3 | 0 |
+| 1242 | `src/stdlib/SecondLaw.v` | 4 | 1 | 0 |
 | 1912 | `src/stdlib/ShannonSynthesis.v` | 1 | 1 | 0 |
 | 1640 | `src/stdlib/SimplicialHomology.v` | 8 | 2 | 0 |
 | 1673 | `src/stdlib/SternBrocot.v` | 6 | 2 | 0 |
@@ -13346,17 +13346,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #1242 — `src/stdlib/foundations/SecondLaw.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | упоминание файла; проверено существование; имя неоднозначно (2 файлов) |
-| `no_past_hypothesis_1` (59) | Lemma | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (stdlib/foundations/SecondLaw.v:59) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma no_past_hypothesis_1 : S2 (3#4) <= S2 (apply_T (1#3) (3#4)). |
-| `no_past_hypothesis_2` (62) | Lemma | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (stdlib/foundations/SecondLaw.v:62) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma no_past_hypothesis_2 : S2 (9#10) <= S2 (apply_T (1#4) (9#10)). |
-| `no_past_hypothesis_3` (65) | Lemma | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (stdlib/foundations/SecondLaw.v:65) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma no_past_hypothesis_3 : S2 (7#10) <= S2 (apply_T (1#3) (7#10)). |
-
----
-
 ## #1245 — `src/stdlib/Functor.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -14161,6 +14150,17 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `Q_field` (314) | Definition | Closed under the global context | III.2 Рациональные числа, стр. 595 | верно | Глава теорему не называет. Q_field : Field (RingField.v:314) — экземпляр записи Field проекта для Q с равенством Qeq: обратный — Qinv, закон x * / x == 1 при ~ x == 0 (Q_field_inv_r, из библиотечной Qmult_inv_r). Closed under the global context. |
 | `Q_field` (314) | Definition | Closed under the global context | III.2 Рациональные числа, стр. 845 | верно | В проекте законы поля для Q собраны записью Q_field : Field (stdlib/RingField.v:314); Closed under the global context. |
 | `Q_field` (314) | Definition | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 236 | верно | Q_field (RingField.v:314) := mkField Q_ring Qinv Q_field_inv_compat Q_field_inv_r. Closed under the global context. |
+
+---
+
+## #1242 — `src/stdlib/SecondLaw.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | упоминание файла; проверено существование; имя неоднозначно (2 файлов) |
+| `no_past_hypothesis_1` (59) | Lemma | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (stdlib/SecondLaw.v:59) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma no_past_hypothesis_1 : S2 (3#4) <= S2 (apply_T (1#3) (3#4)). |
+| `no_past_hypothesis_2` (62) | Lemma | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (stdlib/SecondLaw.v:62) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma no_past_hypothesis_2 : S2 (9#10) <= S2 (apply_T (1#4) (9#10)). |
+| `no_past_hypothesis_3` (65) | Lemma | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 124 | верно | Формулировка сверена с файлом (stdlib/SecondLaw.v:65) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma no_past_hypothesis_3 : S2 (7#10) <= S2 (apply_T (1#3) (7#10)). |
 
 ---
 
