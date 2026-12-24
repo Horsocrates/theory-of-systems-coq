@@ -2,7 +2,7 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**383 files / 6207 Qed.** Score distribution: s5=0 / s4=19 / s3=166 / s2=143 / s1=41 / s0=14
+**383 files / 6207 Qed.** Score distribution: s5=0 / s4=18 / s3=162 / s2=145 / s1=44 / s0=14
 
 ---
 
@@ -10715,7 +10715,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #923 - `src/process/ProcessPMGUnified.v` - score 4 (synthesis+observation)
+## #923 - `src/process/ProcessPMGUnified.v` - score 3 (new-framing)
 
 **One PMG Record across many domains: grand-unified gap criterion, 3 successes / 3 failures**
 
@@ -10752,7 +10752,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`pmg_implies_positive_terms`** - Содержательное ядро «универсальности»: has_process_mass_gap зависит исключительно от рациональной последовательности R (распаковка даёт 0<delta≤R n), а не от физического домена. Это честная формулировка того, в каком смысле критерий универсален — он не знает о происхождении процесса. Контраст с every_const_process_cauchy, которое формально доказывает лишь Cauchy-ность константы. _(domain-independent, universality, process-criterion)_
 - **`vanishing_gap_no_pmg`** - Извлечённый общий движок ОТКАЗА: если зазор Архимедово уходит в 0 (∀delta ∃n R n<delta) при поточечной положительности, то PMG невозможен. Все три доменных отказа (цикл, свободная частица, непрерывный спектр) — его инстансы. Аналог «одной диагонали» для безмассовости: одна причина (недостижимость пола щели) под всеми режимами Failure. _(no-pmg, engine, vanishing-gap, archimedean)_
 
-**Uniqueness - score 4 (synthesis+observation).** Один Record has_process_mass_gap несёт массовую щель в пяти аренах (Марков/квант/Шрёдингер/essential/калибровка); капстоун собирает 3 успеха и 3 отказа, а vanishing_gap_no_pmg извлекает единый движок безмассовости.
+**Uniqueness - score 3 (new-framing).** Один Record has_process_mass_gap несёт массовую щель в шести примерах из четырёх областей (Марков/квант/Шрёдингер/essential); калибровочная область — только метка в перечислении; капстоун собирает 3 успеха и 3 отказа, а vanishing_gap_no_pmg извлекает единый движок безмассовости.
 > _Caveat:_ Каждая доменная инстанция классична (1−λ₂, E₁−E₀, конфайнмент, essential gap, YM transfer gap); файл — ЧИСТАЯ консолидация, 0 новой математики. Калибровочный домен лишь декларирован (Gauge в перечислении), не доказан здесь. every_const_process_cauchy содержательно слабее своей формулировки (доказывает Cauchy-ность константы). Ценность — унификация/наблюдение, не теорема.
 
 ---
@@ -11073,7 +11073,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #932 - `src/process/ProcessProtonStructure.v` - score 3 (new-framing)
+## #932 - `src/process/ProcessProtonStructure.v` - score 2 (methods)
 
 **Иерархия масс из размерной трансмутации: m_p как процесс Λ_QCD(K), структура выведена, значение — нет**
 
@@ -11115,7 +11115,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`model_ratio_between_0_and_1`** - Образцовая честность: теорема доказывает РОВНО 0<mass_ratio<1 (иерархия мала и положительна = подавлена exp, не fine-tuned), а в комментарии явно перечисляет НЕвыведенное (конкретное m_p, почему g имеет своё значение). Сильная сторона файла — не оверклеймить: 'структура иерархии выведена, значение — нет'. Сама экспоненциальная natural-иерархия — классика asymptotic freedom. _(honesty, structure-vs-value, naturalness)_
 - **`hierarchy_value`** - mass_ratio 3 6 (4/9) == 49/148 — единственное конкретное число; делегирует lambda_qcd_su3. Показывает рациональную выразимость отношения масс на решётке, но g²=4/9 и (N_c,N_f)=(3,6) выбраны; 49/148≈0.33 — иллюстрация порядка, не предсказание измеряемой величины. _(rational-value, delegated)_
 
-**Uniqueness - score 3 (new-framing).** Масса протона переоформлена как процесс nat→Q (m_p(K)=Λ_QCD(K) по RG-потоку): на каждом разрешении конечное рациональное Element, абсолютное значение = недостижимый role-limit; с образцовым честным разделением выведенной структуры иерархии от невыведенного значения.
+**Uniqueness - score 2 (methods).** Модельное отношение 1/(1+x) в двух точках и последовательность m_p(K)=Λ_QCD(K), заданная по определению; масса оформлена как процесс nat→Q с разделением структуры иерархии и значения. Масса протона и экспонента подавления — горизонт.
 > _Caveat:_ Размерная трансмутация и экспоненциальное (natural) подавление иерархии exp(−1/(2β₀g²)) — классика асимптотической свободы; вся арифметика делегирована lambda_qcd-леммам из ProcessDimTransmutation. Ново только P4-оформление массы как процесса; (N_c,N_f,g²) и значения (49/148, 49/225) выбраны/иллюстративны, не предсказывают измеряемое m_p (явно признано в model_ratio_between_0_and_1).
 
 ---
@@ -12356,7 +12356,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`sigma_M_is_Q`** - P4-ядро: процесс sigma_M_process(beta,order): M -> Q даёт на КАЖДОМ усечении M определённое рациональное число (деструктурируется как num#den). То есть наблюдаемая финитно вычислима в любой точке-усечении (Element-сторона), тогда как её предел при M->inf (полная функция Бесселя) — role-limit. Тривиальное по доказательству, концептуально несущее звено. _(P4, process, exact-Q, rational)_
 - **`m1_extends_validity`** - Положительная сторона M=1: усечение второго порядка чинит знак t0 при beta=3 (-1/8 -> 41/32), расширяя зону осмысленности наблюдаемой. Точная Q-арифметика; контраст с честным анти-результатом sigma_M1>sigma_M0 — больше членов = шире диапазон применимости, но НЕ ближе к значению. _(validity, M1, sign-fix)_
 
-**Uniqueness - score 2 (methods).** Формализация усечения M=1 трансфер-наблюдаемой как точных Q плюс ЧЕСТНАЯ демонстрация не-сходимости: больше членов Бесселя расширяют диапазон применимости (t0(beta=3)>0), но уводят sigma от точного значения (немонотонное отношение).
+**Uniqueness - score 2 (methods).** Формализация усечения M=1 трансфер-наблюдаемой как точных Q: значения t0, t1 при M=1, сравнение sigma(M=1) > sigma(M=0) при beta=1 и 2 в первом порядке, знак t0 при beta=3 (больше членов Бесселя расширяют диапазон применимости). Предел по M в файле не изучается.
 > _Caveat:_ Стандартная решёточная теория; никакого нового результата. Главная ценность — образцовая честность (анти-результат sigma_M1>sigma_M0, признание 'physical sigma requires full Bessel functions'). Header drift: 'STATUS ~30 Qed', фактически 26. Капстоун qeq_reflexive_phase_50_5 тривиален (forall q, q==q); смысл лишь в комментариях. Никакого over-branding.
 
 ---
@@ -13417,7 +13417,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #982 - `src/process/ProcessStrongCP.v` - score 3 (new-framing)
+## #982 - `src/process/ProcessStrongCP.v` - score 1 (exposition)
 
 **Strong-CP 'dissolved' by P4 finiteness: finite winding sectors and theta=0 as energy minimum**
 
@@ -13487,7 +13487,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`sectors_form_winding_facts`** - Заявленный капстоун: конечность секторов (2K+1>0) ∧ theta=0-минимум ∧ winding[0;0]=0. Здесь и проступает оверклейм: zero_winding_number ТОЖДЕСТВЕННО 0 (Definition := 0%Z), поэтому 'топологический заряд = 0' доказан тривиально-по-определению, а не как свойство динамики; и chi>0 берётся как гипотеза, тогда как реальная сила/слабость strong-CP — почему именно chi и theta таковы. P4-обрамление (Σ_∞ role-limit / Σ_K Element) концептуально интересно, но формальное содержание — конечная комбинаторика секторов + парабола. _(strong-CP, capstone, former-name-over-branding, trivial-winding)_
 - **`zero_winding_le_volume`** - \|winding(repeat 0 (S K))\| <= max_winding(S K): поскольку намотка тождественно 0, это 0<=K — разбавление 'доказано' опять тривиальностью реализованного вакуума. Иллюстрирует общий паттерн файла: структурные неравенства верны, но проверены на единственной (нулевой) конфигурации, так что физический контент остаётся нарративным. _(dilution, winding, trivial-instance)_
 
-**Uniqueness - score 3 (new-framing).** Переобрамление сильной CP-проблемы как артефакта континуума: конечный набор секторов намотки (P4 Element-сторона) + параболический минимум theta=0, по той же 'Σ_∞→Σ_K' схеме, что и финитное разрешение космологической постоянной.
+**Uniqueness - score 1 (exposition).** Арифметика числа секторов 2K+1 и знак формы chi·theta²/2 с минимумом в theta=0; число витков равно 0 по определению. Сильная CP-задача — горизонт.
 > _Caveat:_ ОВЕРБРЕНД: 'dissolved/resolves strong CP' сильно превышает содержание. zero_winding_number := 0 тождественно (заряд=0 по определению, не по динамике); E(theta)=E(0)+chi theta^2/2 и chi>0 ПОСТУЛИРОВАНЫ, минимум-в-нуле = школьная парабола; механизм наблюдаемого theta≈0 (Печчеи-Куинн/аксион) НЕ воспроизведён. Заголовок: '45 Qed', фактически 39 (drift).
 
 ---
@@ -13952,7 +13952,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #993 - `src/process/ProcessThermodynamicConnection.v` - score 2 (methods)
+## #993 - `src/process/ProcessThermodynamicConnection.v` - score 1 (exposition)
 
 **Confinement survives the thermodynamic limit: domain-wall cost positive, Peierls gap uniform**
 
@@ -13985,7 +13985,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`one_minus_quarter_is_3_4`** - Единственный конъюнкт с настоящим физическим смыслом (Пайерлс): при критической связи beta=8 щель = 1 - quarter_power 1 = 3/4 НЕЗАВИСИМО от объёма n (forall n>=2). Это и есть 'конфайнмент не есть конечноразмерный эффект'. Однако доказательство — exact peierls_gap_uniform: вся работа в gauge.ThermodynamicLimit, здесь лишь предъявление. Гипотеза n>=2 присутствует, но значение от n не зависит (объём входит формально). _(peierls, uniform-gap, thermodynamic-limit, delegated)_
 - **`wall_costs_positive`** - Несущий критерий: стоимость доменной стенки строго положительна при beta=2,4,8 (15/64,7/16,3/4) — аргумент Пайерлса о устойчивости упорядоченной фазы. Доказано lra поверх рациональных равенств wall_cost_at_k из gauge.DomainWalls. Element-сторона границы: положительность щели предъявлена КОНКРЕТНЫМИ вычисленными дробями, а не пределом. _(domain-wall, positivity, confinement, Q-arithmetic)_
 
-**Uniqueness - score 2 (methods).** Аргумент Пайерлса (стоимость стенки >0 => щель равномерна по объёму => конфайнмент не артефакт) предъявлен КОНКРЕТНЫМИ рациональными значениями (15/64, 7/16, 3/4) и переоформлен как процесс термодинамического предела над Q.
+**Uniqueness - score 1 (exposition).** Аргумент Пайерлса (стоимость стенки >0) предъявлен КОНКРЕТНЫМИ рациональными значениями (15/64, 7/16, 3/4) и переоформлен как процесс термодинамического предела над Q.
 > _Caveat:_ Все настоящие доказательства делегированы в gauge.* (exact/lra-обёртки). Пайерлс и устойчивость щели классичны; модель конечная Z2-подобная, НЕ континуальный Янг-Миллс — формулировки вида прежнего имени 'confinement_is_real' (ныне wall_costs_positive_zero_at_0) оверклеймны вне этой решётки. КРУПНЫЙ ДРЕЙФ: заголовок 'STATUS: 18 Qed', фактически 10.
 
 ---
@@ -14030,7 +14030,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #995 - `src/process/ProcessThetaExplicit.v` - score 3 (new-framing)
+## #995 - `src/process/ProcessThetaExplicit.v` - score 2 (methods)
 
 **Strong-CP on a Z2 lattice: theta=0 computed from a finite partition function (chi_top>0)**
 
@@ -14080,7 +14080,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`chi_top_z2_1_value_pos`** - Содержательное ядро: из chi_top(1)=1/12>0 следует, что E(theta)=E(0)+chi*theta^2/2+... имеет МИНИМУМ при theta=0, т.е. сильное-CP 'решено' конечным вычислением, а не постулатом аксиона. Это честная Element-демонстрация: топологическая восприимчивость положительна и вычислена точной дробью на 4-конфигурационной Z2-решётке порядка 2. ОГОВОРКА: положительность chi и theta=0 как минимум классически известны (chi_top>0 => кривизна вакуумной энергии по theta>0); 'no axion needed' — переоформление, а не опровержение strong-CP проблемы реального КХД (Z2 toy, порядок 2). _(strong-CP, topological-susceptibility, theta-vacuum, P4, toy-model)_
 - **`avg_Q2_at_1`** - Любопытное точное совпадение: <Q^2>=1/6 И при beta=1, И при beta=2 (avg_Q2_at_2) в порядок-2 приближении — числитель 2(1-beta+beta^2/2) и знаменатель 4+2beta^2 масштабируются согласованно. Доказано field над Q. Иллюстрирует, что 'наблюдаемое' = точная рациональная функция beta, а совпадение значений — артефакт усечённого (order-2) разложения, не физический закон. _(expectation-value, Q-arithmetic, truncation-artifact)_
 
-**Uniqueness - score 3 (new-framing).** Сильное-CP предъявлено как КОНЕЧНОЕ вычисление над Q: на 4-конфигурационной Z2-решётке (порядок 2) топологическая восприимчивость chi_top(1)=1/12>0 вычислена явно => theta=0 есть минимум E(theta), 'без аксиона' — P4-демонстрация Element-стороны.
+**Uniqueness - score 2 (methods).** Сильное-CP предъявлено как КОНЕЧНОЕ вычисление над Q: на 4-конфигурационной Z2-решётке (порядок 2) топологическая восприимчивость chi_top(1)=1/12>0 вычислена явно — P4-демонстрация Element-стороны.
 > _Caveat:_ Стандартная физика: chi_top>0 => theta=0 минимум, theta-вакуум, восприимчивость — всё классично; аксион (Печчеи-Куинн) — стандартное решение. Здесь TOY Z2, порядок 2 — 'no axion needed' переоформляет, НЕ решает strong-CP реального КХД (оверклейм). <Q^2>=1/6 при beta=1 и 2 — артефакт усечения. theta_count:=20 — код-константа, НЕ счёт Qed (фактически 21).
 
 ---
@@ -14513,7 +14513,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #1005 - `src/process/ProcessUncertaintyBound.v` - score 3 (new-framing)
+## #1005 - `src/process/ProcessUncertaintyBound.v` - score 2 (methods)
 
 **Heisenberg bound as adjunction defect over Q: |l-1/2| minimized at l=1/2, hbar=2*defect_min, per-scale**
 
@@ -14561,8 +14561,8 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`unit_edge_const_family_defect_pos`** - P4-изюминка файла: неопределённость >0 на КАЖДОМ разрешении K (через unit_edge_defect_positive), а не лишь в континуальном пределе. Неопределённость переосмыслена как RealProcess (uncertainty_process: nat->Q), и граница держится поуровнево — ровно процессная онтология. Содержательно опирается на постоянство \|1-1/2\|=1/2, но постановка «на каждом масштабе» = искомый сдвиг от предельного к актуально-конечному. _(P4, per-scale, process, heisenberg)_
 - **`unit_edge_defect_value_and_nonneg`** - Заявочная теорема: ToS выводит СУЩЕСТВОВАНИЕ границы из P2 (комплементарность -> сопряжение -> дефект>0), тогда как стандартная КМ ПОСТУЛИРУЕТ [x,p]=ihbar. Однако формальное содержание скромно — конъюнкция (0<h_bar_lattice) ∧ (единичный дефект == h_bar_lattice) ∧ (forall G, дефект>=0); сами комментарии (h_bar_full_is_1, unit_edge_defect_value_and_nonneg) суть проза, а доказанные тела — арифметические тождества. Честно: интерпретация шире доказанного. _(claim, P2, commutator, interpretation-over-proof)_
 
-**Uniqueness - score 3 (new-framing).** Граница Гейзенберга как дефект категорного сопряжения над Q: |l-1/2| с минимумом в l=1/2, hbar=2·defect_min, и — ключевое — неопределённость держится НА КАЖДОМ масштабе процесса, а не лишь в пределе; коммутатор как линеаризация дефекта.
-> _Caveat:_ Соотношение неопределённостей классично; доказанные тела — арифметика над Q (|l-1/2|, hbar=1). Заявка 'глубже стандарта' (P2->дефект vs постулат [x,p]) шире формального содержания: ряд 'теорем' (h_bar_full_is_1, half_pos_restated) доказывают тривиальные тождества, а физический тезис несут комментарии. Сам файл НЕ 0-axiom: наследует classic (заголовок отмечает); СОБСТВЕННЫХ Axiom/Parameter 0. Заголовок: 28 Qed, фактически 22.
+**Uniqueness - score 2 (methods).** Дефект одного ребра |l-1/2| над Q: значения при l = 2, 1/2, 3, рост при l ≥ 1/2, положительность при l ≠ 1/2, наименьшее значение 0 в l=1/2; h_bar_full равно 1 по определению. Чтение границы Гейзенберга как дефекта сопряжения — в комментариях.
+> _Caveat:_ Соотношение неопределённостей классично; доказанные тела — арифметика над Q (|l-1/2|, hbar=1). Заявка 'глубже стандарта' (P2->дефект vs постулат [x,p]) шире формального содержания: ряд 'теорем' (h_bar_full_is_1, half_pos_restated) доказывают тривиальные тождества, а физический тезис несут комментарии. По таблице допущений все утверждения файла закрыты без аксиом; собственных Axiom/Parameter 0. Заголовок: 28 Qed, фактически 22.
 
 ---
 
@@ -14602,7 +14602,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #1007 - `src/process/ProcessUnified.v` - score 3 (new-framing)
+## #1007 - `src/process/ProcessUnified.v` - score 2 (new-framing)
 
 **Пять классических теорем под одной крышей: каталог скоростей сходимости (1/2 vs 1/3)**
 
@@ -14645,7 +14645,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`diagonal_is_unique_rate`** - Наблюдение-капстоун: среди пяти процессных паттернов IVT/EVT/BW все сходятся с бисекционной скоростью 1/2, и только диагональ Кантора выпадает с трисекционной 1/3. Машинно перебирает конструкторы ProcessPattern. Содержательно тривиально (сравнение двух рациональных констант), но фиксирует структурное наблюдение: уникальность теоремы несчётности проявляется уже в скорости её процесса. _(convergence-rate, classification, observation)_
 - **`all_rates_valid`** - Сшивает четыре отдельные _rate_valid-леммы (ivt/evt/bw/diagonal) в один факт «все ставки в (0,1)» через разбор списочного In. Делегирующая лемма — её ценность в консолидации, а не доказательстве; показывает, что все процессные обёртки дают законную (сжимающую) скорость. _(consolidation, contraction-rate)_
 
-**Uniqueness - score 3 (new-framing).** Единый индекс ProcessPattern, собирающий пять классических теорем как процессные построения и классифицирующий их по скорости сходимости (бисекция 1/2 семейство IVT/EVT/BW vs трисекция 1/3 диагональ; HB — единственный конечный паттерн).
+**Uniqueness - score 2 (new-framing).** Единый индекс ProcessPattern, собирающий пять классических теорем как процессные построения и классифицирующий их по скорости сходимости (бисекция 1/2 — IVT и BW; трисекция 1/3 — диагональ; HB — единственный конечный паттерн).
 > _Caveat:_ Чистая консолидация, 0 нового содержания — все пять теорем и их скорости классичны/доказаны в импортируемых обёртках. Ценность = унификация и наблюдение про ставки, не теорема. Это листовой капстоун анализа, не несущий хаб.
 
 ---
@@ -15229,7 +15229,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #1022 - `src/process/ProcessWightmanConnection.v` - score 2 (methods)
+## #1022 - `src/process/ProcessWightmanConnection.v` - score 1 (exposition)
 
 **Уайтмановские аксиомы W1–W5 и связь со щелью масс из решётки (обёртки над gauge-слоем)**
 
@@ -15250,7 +15250,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `w2_from_lattice` | Theorem | W2: трансляционная инвариантность корреляторов, Qpow мультипликативен (wightman_W2) |
 | `w3_from_lattice` | Theorem | W3: спектральное условие E_j>=0 при условиях (wightman_W3) |
 | `Qmult_comm_restated` | Theorem | W4: локальность — Q-поля коммутируют a*b==b*a (wightman_W4) |
-| `gap_M0_pos_at_1_and_2` | Theorem | W5: единственность вакуума — gap_M0 1,2 > 0 (wightman_W5) |
+| `gap_M0_pos_at_1_and_2` | Theorem | W5 (имя): gap_M0 1,2 > 0 (wightman_W5) |
 | `wightman_axioms_satisfied_restated` | Theorem | все 5 аксиом ⇒ wightman_axioms_satisfied (wightman_from_os, через OS-реконструкцию) |
 | `wightman_gap_physical` | Theorem | щель масс = physical_energy 1 1 > 0 (first_excited_positive) |
 | `wightman_ground_zero` | Theorem | энергия основного состояния = 0 при позитивности (ground_energy_is_zero) |
@@ -15269,9 +15269,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **`wightman_axioms_satisfied_restated`** - Заявочная вершина файла: «наша решёточная конструкция даёт строгую КТП» = wightman_axioms_satisfied через wightman_from_os (путь Остервальдера–Шрадера: евклидовы корреляторы + рефлексивная позитивность ⇒ уайтмановская теория). Но это одношаговый exact — вся математика живёт в gauge.WightmanReconstruction; файл лишь переименовывает результат в «процессный» язык. ОВЕР-БРЕНДИНГ-РИСК: формулировка «rigorous QFT» применима к фиксированной малой Q-решётке (K сайтов), а не к континуальной КТП — континуум остаётся role-limit-пределом, здесь не взятым; caveat обязателен. _(wightman, os-reconstruction, wrapper, former-name-over-branding)_
 - **`spectral_physical`** - Содержательнейшая из перенесённых: коррелятор = отношение степеней собственных значений трансфер-матрицы full_correlation == Qpow(t_j)/Qpow(t_0) — точное спектральное (Källén–Lehmann-подобное) представление на решётке. Условно по 0<dm_entry(...)0. Классический факт решёточной КТП; ценность переноса — что он точен в Q-арифметике, без R. _(spectral, correlation, transfer-matrix, exact-Q)_
-- **`gap_M0_pos_at_1_and_2`** - Единственность вакуума = положительность щели gap_M0 при beta=1,2 — связывает аксиому W5 с конкретным численным разрывом спектра. Это мост к щели масс (mass_gap_unified), но число положительности берётся из ExactMassGap; здесь — переэкспорт. _(mass-gap, vacuum, spectral-gap)_
+- **`gap_M0_pos_at_1_and_2`** - Положительность щели gap_M0 при beta=1,2 под именем W5. Это мост к щели масс (mass_gap_unified), но число положительности берётся из ExactMassGap; здесь — переэкспорт. _(mass-gap, vacuum, spectral-gap)_
 
-**Uniqueness - score 2 (methods).** Сводит результаты gauge-слоя (W1–W5 + щель масс) в единый «процессный» фасад на точной Q-решётке: аксиомы Уайтмана как СВОЙСТВА конечно-актуального процесса решёток, а не постулаты.
+**Uniqueness - score 1 (exposition).** Сводит результаты gauge-слоя в единый «процессный» фасад на точной Q-решётке: факты решётки под именами W1–W5 и щель масс; сами аксиомы Уайтмана — горизонт.
 > _Caveat:_ 0 нового содержания: 18 из 18 теорем — одношаговые exact-обёртки над gauge.* (WightmanReconstruction/ExactMassGap/ReflectionPositivity). W1–W5, OS-реконструкция и спектральное представление классичны. ОВЕР-БРЕНДИНГ: «rigorous QFT» относится к фиксированной малой решётке, континуальный предел (настоящая трудность) НЕ взят. DRIFT: заголовок заявляет 20 Qed, фактически 18.
 
 ---
