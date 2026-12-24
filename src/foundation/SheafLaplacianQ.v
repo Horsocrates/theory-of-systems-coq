@@ -31,7 +31,7 @@
    rank-1 sheaf Laplacian, rational spectrum) is fully genuine.  The role-limit side is shown as a SPECTRAL
    FOIL: a sheaf-Laplacian-shaped PSD rational matrix [[1,1],[1,2]] with disc 5 (surd, golden) -- realizing
    it by a cellular sheaf with rational coboundary is further work (cited disc-criterion: surd iff disc
-   non-square).  The disc-criterion is reused from RealCouplingSpectrum (fresh .vo).  Level: synthesis +
+   non-square).  The disc-criterion is taken from HierarchyLaplacian (its own file).  Level: synthesis +
    construction -- a bridge to a live field, modestly scoped.
 
    Elements: stalks Q at u,v,e; the restriction maps a,b in Q; the 2x2 sheaf Laplacian.
@@ -62,7 +62,7 @@
 
 From Stdlib Require Import QArith Lia.
 From Stdlib Require Import Lqa.
-From ToS Require Import foundation.RealCouplingSpectrum.
+From ToS Require Import foundation.HierarchyLaplacian.
 Open Scope Q_scope.
 
 (* ===================================================================== *)

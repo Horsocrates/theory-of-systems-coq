@@ -7567,7 +7567,7 @@
     "topic": "Builds a 2-vertex/1-edge cellular sheaf over Q: coboundary delta, global sections ker delta, Laplacian [[a^2,-ab],[-ab,b^2]], Hodge, and disc(L)=(a^2+b^2)^2 (perfect square => Element spectrum); a role-limit foil [[1,1],[1,2]] disc 5.",
     "role": "Imports foundation.RealCouplingSpectrum (disc-criterion, is_square_Q, is_eigenvalue). A bridge file connecting ToS to the live field of network sheaves; reuses ScaleHierarchyTransfer's conservation idea conceptually.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, Lqa", "ToS: foundation.RealCouplingSpectrum"],
+    "imports": ["Stdlib: QArith, Lia, Lqa", "ToS: foundation.HierarchyLaplacian"],
     "err": {"elements":"stalks Q в u,v,e; restriction maps a,b in Q; 2x2 пучок-лапласиан; спектр {0, a^2+b^2}.","roles":"вершины/ребро = ячейки; restriction maps = межклеточные отображения; глоб. сечение = согласованное (flux-free) назначение; собств. значения = моды.","rules":"delta(xu,xv)=b*xv-a*xu; H^0=ker delta; L=delta*delta; ker L >= H^0 (Ходж); disc(L)=(a^2+b^2)^2 квадрат => Element спектр.","p4":"пучок-когомология над Q; глоб. сечения = каскад-сохранение (flux-free); спектр на границе Element (disc квадрат); role-limit foil [[1,1],[1,2]] disc 5 (golden). Малый пучок: Element genuine, role-limit foil."},
     "lemmas": [
       {"name":"delta/global_section_ba","kind":"Definition/Lemma","role":"кограница; (b,a) глобальное сечение"},
