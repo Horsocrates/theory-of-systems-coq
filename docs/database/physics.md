@@ -2,7 +2,7 @@
 
 _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**27 files / 492 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=6 / s1=20 / s0=0
+**27 files / 493 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=6 / s1=20 / s0=0
 
 ---
 
@@ -146,19 +146,20 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **Topic.** The p=2 Born rule, p=1 exceeding one (not normalized), p=4 below one, on Z3 too, and born_rule_unique_exponent.
 - **Role.** Quantum physics (Born exponent uniqueness). Self-contained.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: stdlib.MajorizationSchur; ToS: foundation.DoublyStochasticForkBridge
 - **E/R/R.** _Elements:_ Born-показатель p; нормировка. _Roles:_ единственность показателя 2 как роль. _Rules:_ p1_exceeds_one; p4_below_one; born_rule_unique_exponent. _P4:_ ★ показатель Born = 2 ЕДИНСТВЕН (p≠2 нарушает нормировку) над Q (Element) — аргумент типа Глисона.
 - **Classical counterpart.** That the Born EXPONENT is 2 (p1 fails: exceeds 1; p4 fails: below 1) — a Gleason/unitarity-flavoured uniqueness argument — is a known result; NEW: only the constructive Q demonstration that exponents != 2 violate normalization.
 - **Tags.** physics, born-rule, exponent, methods
 
-**Lemmas (9):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
 | `U00` | Definition |  |
 | `U01` | Definition |  |
 | `born_rule_p2 not_born_p1 p1_exceeds_one not_born_p4 p4_below_one born_rule_Z3 born_rule_unique_exponent` | Lemma/Theorem | ★ показатель 2 единствен (p1/p4 нарушают нормировку) |
+| `doubly_stochastic_fork_at_the_unitary_entries` | Theorem |  |
 | `p1_not_one` | Lemma |  |
 | `p4_not_one` | Lemma |  |
 | `not_born_p1_Z3` | Lemma |  |

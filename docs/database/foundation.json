@@ -5202,7 +5202,7 @@
     "topic": "T(t)=[[1-t,t],[t,1-t]] (apply_T t a=(1-t)a+t(1-a)) forced by L1: conserves total probability; at t=(4/5)^2=16/25 it is the unistochastic |U|^2 of the 3-4-5 unitary (transition probs 9/25,16/25 = |U00|^2,|U01|^2, sum 1 = Born); and it fixes uniform + strictly increases entropy (second law, no Past Hypothesis). One doubly-stochastic object = both Born and the second law.",
     "role": "Cross-cluster bridge (foundation L1 -> thermodynamics second law AND QM Born) — candidate 7th (doubly-stochastic) vein, unifying vein D's unistochastic->Born arm with the majorization->second-law arm. Imports stdlib.MajorizationSchur + physics.BornRuleFromUnitarity.",
     "qed": 18, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lqa, ZArith, Lia", "ToS: stdlib.MajorizationSchur", "ToS: physics.BornRuleFromUnitarity", "ToS: foundation.L1_DoublyStochastic", "ToS: stdlib.DoublyStochastic"],
+    "imports": ["Stdlib: QArith, Lqa, ZArith, Lia", "ToS: stdlib.MajorizationSchur", "ToS: foundation.L1_DoublyStochastic", "ToS: stdlib.DoublyStochastic"],
     "err": {
       "elements": "симметричная бистохастическая 2x2 T(t)=[[1-t,t],[t,1-t]] (apply_T t a=(1-t)a+t(1-a)); распределение (a,1-a); бинарная энтропия S2; 3-4-5 объект t=(4/5)^2=16/25.",
       "roles": "бистохастичность = сохранение полной вероятности (нормировка Борна); T=|U|^2 (унистохастика) = правило Борна (QM-ветвь); смешивание к 1/2 (мажоризация) = второе начало (термо-ветвь); единый объект = L1-вынужденная бистохастика.",
