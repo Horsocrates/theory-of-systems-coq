@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**36 files / 864 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=12 / s1=18 / s0=0
+**36 files / 832 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=12 / s1=18 / s0=0
 
 ---
 
@@ -778,19 +778,19 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Low mode control over Q**
 
-- **Topic.** The energy ball (invariant, bounded), the finite ODE (energy preserved, global, smooth, no blowup), low/high mode complete, no finite-time singularity, low modes analytic.
+- **Topic.** The energy ball: inside it the square of every mode is at most 2*E0 (energy_ball_bounded), sums over the ball (sum_Q_ns_term_le, energy_ball_sum_bound), scaling of the ball (energy_ball_scale); definitions of numbers used by other files (rhs_bound, low_mode_bound, total_enstrophy_bound). Solutions of the ODE do not enter the statements. Seventeen statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
 - **Role.** NS (low-mode control). Self-contained.
-- **Counts.** Qed 32 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.TransientClosure
-- **E/R/R.** _Elements:_ энергетический шар; низкие моды. _Roles:_ контроль низких мод как роль. _Rules:_ finite_ode_no_blowup; no_finite_time_singularity. _P4:_ низкие моды контролируются, конечная ODE без blowup над Q (Element).
+- **E/R/R.** _Elements:_ энергетический шар; низкие моды. _Roles:_ контроль низких мод как роль. _Rules:_ energy_ball_bounded; energy_ball_sum_bound. _P4:_ низкие моды контролируются, конечная ODE без blowup над Q (Element).
 - **Classical counterpart.** Controlling low modes (energy ball invariant, finite ODE global/smooth, no finite-time singularity) is standard; NEW: nothing — exact Q low-mode control.
 - **Tags.** navier-stokes, low-mode, regularity, exposition
 
-**Lemmas (29):**
+**Lemmas (35):**
 
 | name | kind | role |
 |---|---|---|
-| `in_energy_ball energy_ball_invariant finite_ode_global/smooth/no_blowup low_modes_energy_bounded no_finite_time_singularity low_modes_analytic low_mode_control_main` | Definition/Theorem | энергетический шар, конечная ODE без blowup |
+| `in_energy_ball low_modes_energy_bounded low_mode_control_main` | Definition/Theorem | энергетический шар, конечная ODE без blowup |
 | `energy_ball_contains_zero` | Theorem |  |
 | `energy_ball_nonneg` | Theorem |  |
 | `sum_Q_ns_nonneg` | Lemma |  |
@@ -798,31 +798,37 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 | `energy_ball_bounded` | Theorem |  |
 | `rhs_bound` | Definition |  |
 | `rhs_bound_positive` | Theorem |  |
-| `rhs_bounded_on_ball` | Theorem |  |
-| `finite_ode_energy_preserved` | Theorem |  |
-| `finite_ode_energy_bounded` | Theorem |  |
+| `rhs_bounded_on_ball` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `finite_ode_energy_preserved` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `finite_ode_energy_bounded` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `low_mode_bound` | Definition |  |
 | `low_mode_bound_positive` | Theorem |  |
-| `low_mode_amplitude` | Theorem |  |
+| `low_mode_amplitude` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `enstrophy_low_bound` | Definition |  |
 | `enstrophy_low_bound_nonneg` | Theorem |  |
-| `enstrophy_low_finite` | Theorem |  |
+| `enstrophy_low_finite` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `total_enstrophy_bound` | Definition |  |
 | `total_enstrophy_bound_positive` | Theorem |  |
-| `unconditional_enstrophy_bound` | Theorem |  |
+| `unconditional_enstrophy_bound` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `energy_controls_all` | Theorem |  |
-| `low_high_complete` | Theorem |  |
+| `low_high_complete` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `energy_ball_scale` | Theorem |  |
 | `energy_ball_region_compatible` | Theorem |  |
-| `low_mode_bound_tight` | Theorem |  |
-| `enstrophy_low_scales` | Theorem |  |
-| `total_bound_decomposition` | Theorem |  |
-| `rhs_decomposition` | Theorem |  |
+| `low_mode_bound_tight` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `enstrophy_low_scales` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `total_bound_decomposition` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `rhs_decomposition` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `energy_ball_sum_bound` | Theorem |  |
+| `energy_ball_invariant` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `finite_ode_global` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `finite_ode_smooth` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `finite_ode_no_blowup` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `no_finite_time_singularity` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `low_modes_analytic` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`no_finite_time_singularity`** - Низкие моды контролируются (энергетический шар инвариантен), конечная ODE глобальна без blowup над Q. Element-сторона: низко-модовая часть NS регулярна. _(low-mode, energy-ball, no-blowup)_
+- **`energy_ball_bounded`** - В энергетическом шаре квадрат каждой моды не больше 2·E₀. Решения уравнения в формулировки файла не входят. 24.12.2026: прежняя ключевая теорема no_finite_time_singularity утверждала положительность числа rhs_bound и 0 ≤ E₀ и снята вместе с шестнадцатью утверждениями того же рода (ответ автора 652-А). _(low-mode, energy-ball, no-blowup)_
 
 **Uniqueness - score 1 (exposition).** Контроль низких мод над Q (энергетический шар инвариантен, конечная ODE без blowup).
 > _Caveat:_ Стандартно; ценность — Q-точность.
@@ -1364,59 +1370,63 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Uniform bounds over Q (Galerkin compactness)**
 
-- **Topic.** Uniform energy/per-mode/enstrophy/palinstrophy/Sobolev bounds (independent of K), time-derivative bounds, equicontinuity, compactness, strong-convergence key.
+- **Topic.** Bounds in the energy ball (uniform_energy, uniform_per_mode_low, per_mode_sum_bounded) and monotonicity of defined numbers in the exponent (sobolev_bound_monotone, compactness_const_monotone, enstrophy_bound_monotone_k0); positivity of the defined numbers. That these numbers bound norms is not proved in the file. Fifteen statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
 - **Role.** NS (uniform bounds for compactness). Self-contained.
-- **Counts.** Qed 37 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.LowModeControl
-- **E/R/R.** _Elements:_ равномерные оценки (energy/enstrophy/Sobolev). _Roles:_ равномерность по K как роль (компактность). _Rules:_ all_bounds_uniform; equicontinuity; compactness. _P4:_ оценки равномерны по K над Q (Element) ⟹ компактность.
+- **E/R/R.** _Elements:_ равномерные оценки (energy/enstrophy/Sobolev). _Roles:_ равномерность по K как роль (компактность). _Rules:_ uniform_energy; uniform_per_mode_low; sobolev_bound_monotone. _P4:_ оценки равномерны по K над Q (Element) ⟹ компактность.
 - **Classical counterpart.** Uniform-in-K bounds (energy, per-mode, enstrophy, palinstrophy, Sobolev, time-derivative, equicontinuity, compactness) for Galerkin compactness are standard; NEW: nothing — exact Q uniform bounds.
 - **Tags.** navier-stokes, uniform-bounds, compactness, exposition
 
-**Lemmas (37):**
+**Lemmas (41):**
 
 | name | kind | role |
 |---|---|---|
-| `uniform_energy uniform_per_mode uniform_enstrophy uniform_palinstrophy uniform_sobolev equicontinuity compactness all_bounds_uniform uniform_bounds_main` | Definition/Lemma | равномерные оценки, равностепенная непрерывность, компактность |
+| `uniform_energy uniform_per_mode uniform_palinstrophy uniform_sobolev uniform_bounds_main` | Definition/Lemma | равномерные оценки, равностепенная непрерывность, компактность |
 | `uniform_energy_nonneg` | Theorem |  |
 | `uniform_per_mode_low` | Theorem |  |
-| `uniform_per_mode_high` | Theorem |  |
+| `uniform_per_mode_high` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `combined_mode_bound` | Definition |  |
 | `combined_mode_bound_positive` | Theorem |  |
-| `uniform_enstrophy_independent` | Theorem |  |
+| `uniform_enstrophy_independent` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `palinstrophy_bound` | Definition |  |
 | `sobolev_bound` | Definition |  |
-| `sobolev_uniform_in_K` | Theorem |  |
+| `sobolev_uniform_in_K` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `time_deriv_bound` | Definition |  |
 | `time_deriv_bound_nonneg` | Theorem |  |
-| `uniform_time_derivative` | Theorem |  |
+| `uniform_time_derivative` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `second_time_deriv_bound` | Definition |  |
 | `second_time_deriv_positive` | Theorem |  |
 | `time_lipschitz_const` | Definition |  |
 | `time_lipschitz_positive` | Theorem |  |
-| `equicontinuity_uniform` | Theorem |  |
+| `equicontinuity_uniform` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `compactness_const` | Definition |  |
 | `compactness_const_positive` | Theorem |  |
-| `strong_convergence_key` | Theorem |  |
+| `strong_convergence_key` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `sobolev_bound_monotone` | Theorem |  |
 | `compactness_const_monotone` | Theorem |  |
 | `energy_ball_all_modes` | Theorem |  |
-| `sobolev_at_zero` | Theorem |  |
-| `sobolev_at_one` | Theorem |  |
-| `lipschitz_dominates` | Theorem |  |
-| `second_deriv_dominates` | Theorem |  |
+| `sobolev_at_zero` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `sobolev_at_one` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `lipschitz_dominates` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `second_deriv_dominates` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `palinstrophy_dominates_enstrophy` | Theorem |  |
 | `combined_dominates` | Theorem |  |
-| `uniform_bootstrap` | Theorem |  |
+| `uniform_bootstrap` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `uniform_ainv` | Theorem |  |
 | `sobolev_hierarchy` | Theorem |  |
 | `lipschitz_always_positive` | Theorem |  |
 | `energy_ball_nesting` | Theorem |  |
 | `per_mode_sum_bounded` | Theorem |  |
 | `enstrophy_bound_monotone_k0` | Theorem |  |
+| `uniform_enstrophy` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `equicontinuity` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `compactness` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `all_bounds_uniform` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`all_bounds_uniform`** - Все оценки (energy/enstrophy/Sobolev/time-derivative) РАВНОМЕРНЫ по K над Q ⟹ равностепенная непрерывность ⟹ компактность (для галёркинской сходимости). Element-сторона. _(uniform-bounds, compactness, equicontinuity)_
+- **`uniform_per_mode_low`** - Оценки в энергетическом шаре: энергия не больше E₀ (uniform_energy), квадрат каждой моды и сумма квадратов не больше 2·E₀ (uniform_per_mode_low, per_mode_sum_bounded); монотонность определённых чисел по показателю. Того, что эти числа оценивают нормы, в файле нет; равностепенная непрерывность и компактность не формулируются. 24.12.2026: прежняя ключевая теорема all_bounds_uniform собирала положительность определённых чисел и снята вместе с четырнадцатью утверждениями того же рода (ответ автора 652-А). _(uniform-bounds, compactness, equicontinuity)_
 
 **Uniqueness - score 1 (exposition).** Равномерные по K оценки над Q (energy/enstrophy/Sobolev) ⟹ компактность.
 > _Caveat:_ Стандартные оценки компактности; ценность — Q-точность.
