@@ -32244,7 +32244,7 @@
   "lines": [
    743
   ],
-  "file_sha": "0ed1a48c33665ef6665b71633964154702f5b1ae"
+  "file_sha": "f9c4e086b475e182e3f1fc26881c9dff86c89d50"
  },
  {
   "batch": "audit-part-01",
@@ -32288,7 +32288,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 10, слово автора): было «собирает Barandes-style correspondence». grand_synthesis — конъюнкция трёх числовых проверок; Closed under the global context.",
   "lines": [],
-  "file_sha": "42c20fd0f850834d48742994db4bf2fbe530be27"
+  "file_sha": "3d38dcc0e4b46c1b1df08fb19b1685ff85a1f850"
  },
  {
   "batch": "audit-part-01",
@@ -32309,7 +32309,7 @@
   "lines": [
    743
   ],
-  "file_sha": "0ed1a48c33665ef6665b71633964154702f5b1ae"
+  "file_sha": "f9c4e086b475e182e3f1fc26881c9dff86c89d50"
  },
  {
   "batch": "audit-part-01",
@@ -32385,7 +32385,7 @@
    743
   ],
   "auto": true,
-  "file_sha": "42c20fd0f850834d48742994db4bf2fbe530be27"
+  "file_sha": "3d38dcc0e4b46c1b1df08fb19b1685ff85a1f850"
  },
  {
   "batch": "audit-part-01",
@@ -32407,7 +32407,7 @@
    743
   ],
   "auto": true,
-  "file_sha": "0ed1a48c33665ef6665b71633964154702f5b1ae"
+  "file_sha": "f9c4e086b475e182e3f1fc26881c9dff86c89d50"
  },
  {
   "batch": "audit-part-01",
@@ -32428,7 +32428,7 @@
   "lines": [
    743
   ],
-  "file_sha": "0ed1a48c33665ef6665b71633964154702f5b1ae"
+  "file_sha": "f9c4e086b475e182e3f1fc26881c9dff86c89d50"
  },
  {
   "batch": "audit-part-01",
