@@ -303,9 +303,9 @@ src/physics/BornRule.v
 src/physics/Decoherence.v
 src/physics/Entanglement.v
 src/physics/HarmonicOscillator.v
-src/physics/InnerProductSpace.v
+src/linalg/InnerProductSpace.v
 src/physics/MeasurementProcess.v
-src/physics/Orthogonality.v
+src/linalg/Orthogonality.v
 src/physics/QObservable.v
 src/physics/QState.v
 src/physics/QuantumDynamics.v
@@ -2329,3 +2329,4 @@ src/foundation/ERRDynamicsTransfer.v
 src/foundation/MandelbrotOrbitBounds.v
 src/foundation/StageProcessTiming.v
 src/process/ProcessQuotedNumbers.v
+src/linalg/BasisAndMatrices.v

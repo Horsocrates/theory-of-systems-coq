@@ -12,7 +12,7 @@
 (*  Rules:    0 ≤ P ≤ ⟨s1|s1⟩·⟨s2|s2⟩ (≤ 1 at norm 1), orthogonal → P = 0    *)
 (*  Status:   probability | expectation | amplitude                        *)
 (*                                                                          *)
-(*  STATUS: 13 Qed, 0 Admitted                                             *)
+(*  STATUS: 12 Qed, 0 Admitted                                             *)
 (*  AXIOMS: none (purely constructive over Q)                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -24,8 +24,9 @@ Open Scope Q_scope.
 
 From ToS Require Import LinearAlgebra.
 From ToS Require Import CauchyReal.
-From ToS Require Import physics.InnerProductSpace.
-From ToS Require Import physics.Orthogonality.
+From ToS Require Import linalg.InnerProductSpace.
+From ToS Require Import linalg.Orthogonality.
+From ToS Require Export linalg.BasisAndMatrices.
 From ToS Require Import physics.QState.
 From ToS Require Import physics.QObservable.
 
@@ -117,18 +118,8 @@ Definition born_prob {dim} (s1 s2 : QState dim) : CauchySeq :=
 Definition born_expectation_at {dim} (A : QObservable dim) (s : QState dim) (k : nat) : Q :=
   dot_product (state_at s k) (obs_action_at A s k).
 
-(** Helper: identity action gives the same vector *)
-Lemma id_mat_vec_mul : forall dim (v : QVec dim),
-  qv_eq (mat_vec_mul (id_mat dim) v) v.
-Proof.
-  intros dim v i Hi.
-  rewrite mat_vec_mul_nth; [| exact Hi].
-  unfold mat_row, id_mat. simpl.
-  rewrite (nth_map_general (fun i => basis_vec dim i) (seq 0 dim) 0%nat (qv_zero dim));
-    [| rewrite seq_length; exact Hi].
-  rewrite seq_nth; [| exact Hi]. simpl.
-  apply dot_basis_extracts. exact Hi.
-Qed.
+(* 24.12.2026: id_mat_vec_mul stands in
+   linalg/BasisAndMatrices.v (exported above). *)
 
 (** Dot product respects pointwise Qeq in second argument *)
 Lemma dot_product_qv_eq_r : forall {n} (u v w : QVec n),

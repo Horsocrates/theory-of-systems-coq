@@ -1307,7 +1307,7 @@
     "topic": "Defines cf_matrix a = [[a,1],[1,0]] and cf_product (folding mat_mul over a digit list), checks det = -1 for digits 1,2,3, and computes convergents: [1;1;1;1;1] gives Fibonacci 8/5 (= phi_process 3) and [1;2;2;2] gives sqrt2-convergent 17/12 — all by vm_compute on concrete digit lists.",
     "role": "Member of the continued-fraction / role-limit-process strand of stdlib (companion to ContinuedFractions.v, GoldenFibonacci.v; reuses golden_sft and phi_process). Heavy import surface (LinearAlgebra, CauchyReal, physics.* and linalg.* matrix/eigenvalue modules, stdlib entropy modules) but actually uses only qmat2x2/det_2x2/mat_mul/mat_entry/id_mat and phi_process/phi_3/golden_sft. Leaf node (nothing imports it).",
     "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra, CauchyReal, physics.InnerProductSpace, physics.QState, physics.QObservable, physics.Orthogonality, physics.SpinChain, linalg.MatrixOps, linalg.EigenvalueTheory, stdlib.SFTEntropyGeneral, stdlib.EntropyProcess"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.EntropyProcess"],
     "err": {
       "elements": "матрицы цифр cf_matrix a = qmat2x2 a 1 1 0 над Q; конкретные списки цифр [1;1;1;1;1], [1;2;2;2]; конвергенты p_K/q_K как элементы матрицы-произведения.",
       "roles": "цифра CF a -> матрица A(a)=[[a,1],[1,0]]; произведение Pi A(a_k) -> матрица [[p_{K+1},p_K],[q_{K+1},q_K]]; convergent_p/q -> числитель/знаменатель конвергенты.",
@@ -1345,7 +1345,7 @@
       "caveat": "Полностью классично: матричная форма CF и тождество det=(-1)^K (Эйлер/Лагранж). Все факты проверены на КОНКРЕТНЫХ списках цифр через vm_compute — НЕТ ни общей леммы det(cf_matrix a)=-1, ни общей p_K/q_K=fib(K+1)/fib(K), ни доказательства сходимости к phi/sqrt2 (предел лишь поименован). Связь с phi_process установлена на одной глубине K=5. Огромная import-поверхность (physics.*, linalg.*, entropy) почти не используется. Header '15 Qed' расходится с фактом: фактически 14 Qed."
     },
     "tags": ["continued-fractions", "matrix-product", "unimodular", "golden-ratio", "fibonacci", "sqrt2", "phi-process", "role-limit", "methods"],
-    "notes": "STATUS header says '15 Qed', actual Qed count = 14 (drift, overcount by 1 in header). 0 Admitted, 0 own axioms. Large import surface (LinearAlgebra, CauchyReal, physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral/EntropyProcess) of which only qmat2x2/det_2x2/mat_mul/mat_entry/id_mat/inject_Z and golden_sft/phi_process/phi_3 are actually used."
+    "notes": "STATUS header says '15 Qed', actual Qed count = 14 (drift, overcount by 1 in header). 0 Admitted, 0 own axioms. Large import surface (LinearAlgebra, CauchyReal, linalg.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral/EntropyProcess) of which only qmat2x2/det_2x2/mat_mul/mat_entry/id_mat/inject_Z and golden_sft/phi_process/phi_3 are actually used."
   },
 {
     "num": 1101,
@@ -1356,7 +1356,7 @@
     "topic": "For the golden (A(1)), sqrt2 (A(2)) and sqrt3 (A(1)A(2)) period matrices, verifies by vm_compute that trace and 2x2 determinant match the corresponding golden_sft, and that tr_pow M K equals the SFT word counts (sqrt2: 2,6,14; sqrt3: 4,14; golden distinct at K=1), bundling them into two synthesis conjunctions.",
     "role": "Capstone-ish leaf of the CF<->SFT strand of stdlib. Imports the period matrices (golden_period, sqrt2_period, sqrt3_period, cf_period_matrix, cf_product, cf_matrix) from stdlib.CFMatrixProduct (#1100) and golden_sft / tr_pow / det_2x2 from stdlib.SFTEntropyGeneral; also pulls (mostly unused here) physics + linalg + LagrangeTheorem. Nothing in-repo imports it (terminal node).",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.CFMatrixProduct", "ToS: stdlib.LagrangeTheorem"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.CFMatrixProduct", "ToS: stdlib.LagrangeTheorem"],
     "err": {
       "elements": "конкретные 2x2 целочисленные матрицы периода golden_period=A(1), sqrt2_period=A(2), sqrt3_period=A(1)A(2) над Q; их следы степеней tr_pow M K (L1+P4).",
       "roles": "одна матрица играет ДВЕ роли: матрица периода непрерывной дроби И передаточная матрица SFT; tr(M^K) = роль «число K-периодических слов»; след/детерминант = роль «спектральные данные».",
@@ -1549,7 +1549,7 @@
     "topic": "Defines char_poly_deriv_2x2, newton_step, newton_iterate / eigenvalue_newton_process on QMat 2 2, then computes exact iterates for the golden matrix (from x0=2: 5/3, 34/21, 1597/987) and the full-shift matrix (from x0=3: 9/4, 81/40), and shows the oscillation/gap shrinks for two consecutive steps in each case.",
     "role": "Leaf in the linear-algebra / eigenvalue-process strand of stdlib. Imports linalg.MatrixOps + linalg.EigenvalueTheory (for QMat, char_poly_2x2, mat_trace, det_2x2, qmat2x2, mat_entry, mat_row, qvec2, sum_Q) plus LinearAlgebra/CauchyReal and several physics modules (mostly unused). No in-repo module imports it (terminal node).",
     "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory"],
     "err": {
       "elements": "точные рациональные итерации Ньютона newton_iterate M x0 K над QMat 2 2; конкретные значения golden {2,5/3,34/21,1597/987}, full {3,9/4,81/40}; характеристический полином p(lambda)=lambda^2-tr*lambda+det (L1+P4).",
       "roles": "char_poly_2x2 = роль «детектор собственного значения» (нуль = eigenvalue); newton_step = роль «уточнение приближения»; eigenvalue_newton_process = роль «процесс собственного значения»; убывание |x_{n+1}-x_n| = роль «сходимость».",
@@ -1782,7 +1782,7 @@
     "qed": 9,
     "admitted": 0,
     "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra CauchyReal", "ToS: physics.InnerProductSpace QState QObservable Orthogonality SpinChain", "ToS: linalg.MatrixOps EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral SFTClassification DynamicalZeta ZetaPeriodicOrbits ZetaSynthesis CFMatrixProduct LagrangeTheorem CFSFTBridge SFTClassificationSynthesis ProcessClassification StrictlyFiner"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.SFTClassification", "ToS: stdlib.DynamicalZeta", "ToS: stdlib.ZetaPeriodicOrbits", "ToS: stdlib.ZetaSynthesis", "ToS: stdlib.CFMatrixProduct", "ToS: stdlib.LagrangeTheorem", "ToS: stdlib.CFSFTBridge", "ToS: stdlib.SFTClassificationSynthesis", "ToS: stdlib.ProcessClassification", "ToS: stdlib.StrictlyFiner"],
     "err": {
       "elements": "конкретные матрицы переноса golden_sft / full_sft / no_repeat_sft / diag_21 / diag_2m1 и периодные матрицы golden/sqrt2/sqrt3_period (Element-инстансы 2×2 и 3×3).",
       "roles": "иерархия инвариантов как лестница ролей: энтропия h_top (грубейшая) < спектр < орбитный процесс; дзета = полный динамический инвариант; дискриминант = классификатор квадратичной иррациональности.",
@@ -5459,7 +5459,7 @@
     "topic": "Для 2x2-матрицы M вводит ζ-знаменатель det(I-zM)=1-tr(M)z+det(M)z² и орбито-считающий ряд Σ tr(M^n)z^n; считает его для золотого SFT (1-z-z², коэффициенты = числа Лукаса) и полного сдвига (1-2z), доказывая, что дзеты различны.",
     "role": "Прикладной файл символической динамики над Q: импортирует stdlib.SFTEntropyGeneral (golden_sft/full_sft/tr_pow), LinearAlgebra/linalg (QMat, det_2x2, mat_trace) и тяжёлый куст physics.* (InnerProductSpace/QState/SpinChain и т.д.). Листовой; экспонирует zeta_det_2x2/zeta_eval/zeta_partial.",
     "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral"],
     "err": {
       "elements": "матрицы переходов SFT (golden_sft=[[1,1],[1,0]], full_sft=[[1,1],[1,1]]); следы tr(M^n); рациональные точки z (1/2, 1/10).",
       "roles": "ζ(z)=1/det(I-zM) — роль-производящая функция счёта периодических орбит; коэффициенты Тейлора = tr(M^n) = число периодических точек.",
@@ -14170,7 +14170,7 @@
     "topic": "Для периодической цепной дроби берёт матрицу периода (произведение матриц A(a_i)) как трансфер-матрицу и через её характеристический полином/дискриминант показывает квадратичную иррациональность: phi (disc 5), sqrt2 (disc 8=4*2), sqrt3 (disc 12=4*3), все |det|=1 (унимодулярны).",
     "role": "Страница CF-ветки H1/H2 (ContinuedFractions, CFMatrixProduct): инстанцирует теорему Лагранжа на phi/sqrt2/sqrt3. Импортирует широкий стек (LinearAlgebra, linalg.EigenvalueTheory, stdlib.CFMatrixProduct, physics.*); матрицу периода берёт из cf_product/cf_matrix.",
     "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra CauchyReal physics.InnerProductSpace physics.QState physics.QObservable physics.Orthogonality physics.SpinChain linalg.MatrixOps linalg.EigenvalueTheory stdlib.SFTEntropyGeneral stdlib.CFMatrixProduct"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.CFMatrixProduct"],
     "err": {
       "elements": "конкретные матрицы периода golden_period=A(1), sqrt2_period=A(2), sqrt3_period=A(1)A(2); их следы, определители, дискриминанты.",
       "roles": "матрица периода = трансфер-матрица ассоциированного SFT/CF; характеристический полином = носитель квадратичного иррационала; дискриминант = роль 'какой surd' (4n => sqrt n).",
@@ -17251,7 +17251,7 @@
     "topic": "Концретная теория Перрона-Фробениуса для 2x2-матриц над Q: вводит nonneg/positive-предикаты, золотую матрицу [[1,1],[1,0]] и full-shift [[1,1],[1,1]], и трактует наибольшее собственное значение как процесс рациональных Rayleigh-факторов R_K = <v_K, M v_K>/<v_K,v_K> по степенной итерации, сходящийся к phi.",
     "role": "Лист stdlib над linalg (MatrixOps/EigenvalueTheory/PowerMethod) + physics (InnerProductSpace/SpinChain/BornRule). Экспортирует golden_mat, golden_pf_process, golden_pf_step_0..3, golden_discriminant, full_discriminant — переиспользуется PerronFrobeniusSynthesis.v.",
     "qed": 20, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: physics.BornRule", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: linalg.PowerMethod"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: linalg.PowerMethod"],
     "err": {
       "elements": "конкретные 2x2-матрицы (golden_mat, full_mat); стартовый вектор [1,0]; рациональные Rayleigh-факторы R_K на каждом шаге.",
       "roles": "PF-собственное значение = спектральный радиус как процесс {R_K}; positive/nonneg = роль-условие на матрицу; степенная итерация = генератор последовательности.",
@@ -17308,7 +17308,7 @@
     "topic": "Синтез поверх PerronFrobenius.v: показывает, что ДВА разных вычислительных процесса (степенной метод/Rayleigh и метод Ньютона на char poly) сходятся к одному phi с РАЗНЫМИ скоростями (Ньютон квадратично), что зазор между маршрутами убывает, и связывает PF с энтропийным процессом отношений Фибоначчи.",
     "role": "Лист-капстоун stdlib. Импортирует stdlib.PerronFrobenius (golden_pf_*), stdlib.CharacteristicPolynomial (eigenvalue_newton_process, golden_newton_*), stdlib.EntropyProcess (phi_process). Терминальный: ниже по графу не переиспользуется.",
     "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: physics.BornRule", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: linalg.PowerMethod", "ToS: stdlib.PerronFrobenius", "ToS: stdlib.CharacteristicPolynomial", "ToS: stdlib.EntropyProcess"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: linalg.PowerMethod", "ToS: stdlib.PerronFrobenius", "ToS: stdlib.CharacteristicPolynomial", "ToS: stdlib.EntropyProcess"],
     "err": {
       "elements": "рациональные приближения phi из трёх источников: Rayleigh R_K, Ньютон x_K, Фибоначчи phi_K; spectral_gap_from_disc.",
       "roles": "степенной метод и Ньютон = РАЗНЫЕ процессы с ОДНИМ пределом; скорость сходимости (линейная vs квадратичная) = новый различающий инвариант; дискриминант = носитель спектральной щели.",
@@ -18523,7 +18523,7 @@
     "qed": 12,
     "admitted": 0,
     "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "LinearAlgebra", "CauchyReal", "physics.InnerProductSpace", "physics.QState", "physics.QObservable", "physics.Orthogonality", "physics.SpinChain", "linalg.MatrixOps", "linalg.EigenvalueTheory", "stdlib.SFTEntropyGeneral", "stdlib.DynamicalZeta", "stdlib.ZetaPeriodicOrbits"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.DynamicalZeta", "ToS: stdlib.ZetaPeriodicOrbits"],
     "err": {
       "elements": "матрицы перехода QMat 2 2 (golden_sft, full_sft, trace2_det_neg1/_1); орбитальные числа tr(M^K).",
       "roles": "уровень классификации (след/спектр/орбита) = роль-ярус тонкости инварианта; орбитальный процесс tr_pow M : nat->Q = роль 'полного' инварианта.",
@@ -25297,7 +25297,7 @@
     "topic": "Для целочисленных переходных матриц подсдвигов конечного типа (SFT) показывает: при 2x2 пара следов tr(M), tr(M^2) однозначно задаёт det через тождество Ньютона det=(p1^2-p2)/2, а значит характеристический многочлен. Различает золотой/полный/чётный SFT по следам на конечном шаге (K=1 или K=2). Включает 3x3 even-shift (J-I) пример.",
     "role": "Средний слой SFT-триптиха: импортирует stdlib.SFTEntropyGeneral (mat_pow, tr_pow, golden_sft, full_sft и их следы), добавляет det_from_traces + Ньютона + 3x3 no_repeat_sft; реиспользуется stdlib.SFTClassificationSynthesis (no_repeat_sft, det_from_traces, even_different_from_golden). Через MatrixOps/EigenvalueTheory тянет тяжёлый linalg-стек.",
     "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral"],
     "err": {
       "elements": "целочисленные 2x2/3x3 матрицы (golden_sft, full_sft, no_repeat_sft); их следы степеней tr_pow M K (рациональные/целые); det_2x2.",
       "roles": "{tr(M^K)}_K — роль полного спектрального инварианта; det_from_traces — роль реконструктора det из следов; равенство/различие следов — роль критерия классификации SFT.",
@@ -25344,7 +25344,7 @@
     "topic": "Синтез SFT-триптиха: diag(2,1) и diag(2,-1) имеют ОДИН λ_max=2 (то есть равную топологическую энтропию h_top=ln2), но РАЗНЫЕ последовательности следов — различимы уже на K=1 (tr=3 vs 1). Вывод: энтропийный процесс {h_K} строго тоньше единственного числа h_top. Плюс трёхчленная классификация golden/full/even.",
     "role": "Вершина SFT-триптиха: импортирует stdlib.SFTEntropyGeneral + stdlib.SFTClassification (golden_sft/full_sft/no_repeat_sft, tr_pow, det_from_traces, newton_*) и stdlib.LyapunovProcess/EntropyProcess; добавляет diag_21/diag_2m1 как разделяющий пример. Терминальный — никто из каталогизированного на него не опирается.",
     "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.LyapunovProcess", "ToS: stdlib.EntropyProcess", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.SFTClassification"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.LyapunovProcess", "ToS: stdlib.EntropyProcess", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.SFTClassification"],
     "err": {
       "elements": "целочисленные диагональные матрицы diag(2,1), diag(2,-1) с равным λ_max=2; их следы tr_pow K (3/1 при K=1, 5/5 при K=2, 9/7 при K=3).",
       "roles": "h_top (λ_max) — роль ГРУБОГО инварианта (одно число); {tr(M^K)}_K / энтропийный процесс — роль ТОНКОГО инварианта; различие следов — роль разделителя того, что h_top склеивает.",
@@ -25386,7 +25386,7 @@
     "topic": "Базовый слой SFT-триптиха: определяет mat_pow и tr_pow для Q-матриц, считает точные целые следы золотого сдвига (1,3,4,7,11 = числа Люка) и полного сдвига (2,4,8 = 2^K), и энтропийный процесс h_K=ln(tr(M^K))/K через рациональную Паде-аппроксимацию ln. Показывает golden<full на K=2.",
     "role": "Корень SFT-триптиха (фундамент для #1622 SFTClassification и #1623 SFTClassificationSynthesis): экспортирует mat_pow, tr_pow, golden_sft, full_sft, h_sft_process и все их следы. Сам импортирует тяжёлый linalg+physics стек (MatrixOps/EigenvalueTheory, QState/SpinChain) и stdlib.LyapunovProcess/EntropyProcess.",
     "qed": 16, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.LyapunovProcess", "ToS: stdlib.EntropyProcess"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.LyapunovProcess", "ToS: stdlib.EntropyProcess"],
     "err": {
       "elements": "целочисленные 2x2-матрицы golden_sft=[[1,1],[1,0]], full_sft=[[1,1],[1,1]]; степени mat_pow M k; точные следы tr_pow (числа Люка 2,1,3,4,7,11 и степени двойки 2,4,8); Паде-приближение ln.",
       "roles": "tr_pow — роль точного спектрального счётчика (∑λ_i^K); h_sft_process — роль энтропийного процесса (рац. оценка ln(tr)/K); golden vs full — роль сравниваемых динамик.",
@@ -27687,7 +27687,7 @@
     "topic": "Exhibits two diagonal 2x2 integer matrices diag(2,1) and diag(2,-1) with the same maximal eigenvalue 2 (hence equal topological entropy) but different orbit-count processes tr_pow A K: they differ at K=1 (3 vs 1) though they coincide at K=2 (5 vs 5); concludes the orbit process distinguishes SFTs that entropy cannot, and notes (trace,det) is the complete 2x2 invariant.",
     "role": "Capstone-style witness in the SFT-classification sub-thread; consumes SFTClassification (diag_21/diag_2m1, tr_pow), SFTEntropyGeneral, SFTClassificationSynthesis, plus linalg/MatrixOps, EigenvalueTheory and several physics modules. A demonstration result, not a reused utility.",
     "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra CauchyReal", "ToS.physics: InnerProductSpace QState QObservable Orthogonality SpinChain", "ToS.linalg: MatrixOps EigenvalueTheory", "ToS.stdlib: SFTEntropyGeneral SFTClassification SFTClassificationSynthesis"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.SFTClassification", "ToS: stdlib.SFTClassificationSynthesis"],
     "err": {
       "elements": "две конкретные диагональные 2x2-матрицы diag(2,1), diag(2,-1) над Q; их следы, определители, степенные следы tr_pow A K при K=1,2.",
       "roles": "lambda_max=2 -> топологическая энтропия (скалярный инвариант, грубый); орбитальный процесс K |-> tr(A^K) -> тонкий инвариант-процесс; (trace,det) -> полный инвариант для 2x2.",
@@ -31127,7 +31127,7 @@
     "topic": "Для подсдвигов конечного типа (SFT) определяет orbit_count M n := tr(Mⁿ) = |Fix(σⁿ)| и проверяет на двух матрицах: золотой сдвиг даёт числа Люка (2,1,3,4,7), полный 2-сдвиг даёт 2ⁿ (2,2,4,8); примарные орбиты считаются конкретной Мёбиус-инверсией ((tr(M²)−tr(M))/2 и т.п.).",
     "role": "Часть динамической дзета-нити stdlib (DynamicalZeta, SFTEntropyGeneral, ZetaSynthesis). Импортирует тяжёлый стек (LinearAlgebra, physics/*, linalg/*, DynamicalZeta) ради golden_sft/full_sft и tr_pow/golden_tr_*. Реиспользуется ZetaSynthesis.v как поставщик orbit_count-фактов.",
     "qed": 18, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.DynamicalZeta"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.DynamicalZeta"],
     "err": {
       "elements": "конкретные 2×2-матрицы переноса golden_sft, full_sft; счётчики орбит orbit_count M n ∈ ℚ; значения Люка/2ⁿ (L1+P4).",
       "roles": "tr(Mⁿ) = роль-наблюдаемая «число n-периодических точек»; примарная орбита = роль (неразложимая на повторы короче); Мёбиус μ = роль-фильтр перехода полные→примарные.",
@@ -31178,7 +31178,7 @@
     "topic": "Сводит трёхуровневую классификацию SFT (энтропия → спектр → дзета) к проверяемым ℚ-различиям золотого и полного сдвигов: они различаются на счётчике орбит при K=1, на частичной дзета-сумме при z=1/10, и на спектре (след 1 vs 2, детерминант −1 vs 0); orbit_determines_partial связывает частичную ζ с орбитами.",
     "role": "Капстоун динамической дзета-нити stdlib. Импортирует ZetaPeriodicOrbits (#1778) + тот же тяжёлый стек (DynamicalZeta даёт zeta_partial/zeta_det_2x2/golden_full_different_zeta). Сам никем не реиспользуется — терминальный файл нити.",
     "qed": 6, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.DynamicalZeta", "ToS: stdlib.ZetaPeriodicOrbits"],
+    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.DynamicalZeta", "ToS: stdlib.ZetaPeriodicOrbits"],
     "err": {
       "elements": "конкретные SFT golden_sft, full_sft; счётчики орбит, частичные дзета-суммы zeta_partial при z=1/10, следы mat_trace, детерминанты det_2x2, значения zeta_det_2x2 (L1+P4).",
       "roles": "дзета-функция = роль «полный динамический инвариант»; три уровня (энтропия/спектр/дзета) = иерархия ролей тонкости; «одинаковая ζ» = отношение эквивалентности-роль.",

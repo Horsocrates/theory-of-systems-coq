@@ -13,7 +13,7 @@
 (*  - ising_bell_expectation: ⟨Φ+|H|Φ+⟩ = 2J                            *)
 (*  - diag_mat_action: general diagonal matrix action on vectors           *)
 (*                                                                          *)
-(*  STATUS: 32 Qed, 0 Admitted                                             *)
+(*  STATUS: 31 Qed, 0 Admitted                                             *)
 (*  AXIOMS: none (purely constructive over Q)                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -25,8 +25,9 @@ Open Scope Q_scope.
 
 From ToS Require Import LinearAlgebra.
 From ToS Require Import CauchyReal.
-From ToS Require Import physics.InnerProductSpace.
-From ToS Require Import physics.Orthogonality.
+From ToS Require Import linalg.InnerProductSpace.
+From ToS Require Import linalg.Orthogonality.
+From ToS Require Export linalg.BasisAndMatrices.
 From ToS Require Import physics.QState.
 From ToS Require Import physics.QObservable.
 From ToS Require Import physics.BornRule.
@@ -52,21 +53,8 @@ Proof.
   simpl. ring.
 Qed.
 
-(** General diagonal matrix action: (diag(e)·v)_i = e_i * v_i *)
-Lemma diag_mat_action : forall {dim} (eigenvals : QVec dim) (v : QVec dim) i,
-  (i < dim)%nat ->
-  qv_nth (mat_vec_mul (diag_mat eigenvals) v) i ==
-  qv_nth eigenvals i * qv_nth v i.
-Proof.
-  intros dim eigenvals v i Hi.
-  rewrite mat_vec_mul_nth; [| exact Hi].
-  unfold mat_row, diag_mat. simpl.
-  rewrite (nth_map_general _ (seq 0 dim) 0%nat _ i); [| rewrite seq_length; exact Hi].
-  rewrite seq_nth; [| exact Hi]. simpl.
-  rewrite dot_product_scale_l.
-  rewrite dot_basis_extracts; [| exact Hi].
-  reflexivity.
-Qed.
+(* 24.12.2026: diag_mat_action stands in
+   linalg/BasisAndMatrices.v (exported above). *)
 
 (* ========================================================================= *)
 (*  PART II: TWO-QUBIT BASIS STATES                                          *)

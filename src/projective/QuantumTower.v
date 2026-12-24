@@ -36,9 +36,9 @@ From ToS Require Import ProcessGeneral.
 From ToS Require Import SeriesConvergence.
 From ToS Require Import MonotoneConvergence.
 From ToS Require Import stdlib.MetricSpace.
-From ToS Require Import physics.InnerProductSpace.
-From ToS Require Import physics.QState.
-From ToS Require Import physics.QObservable.
+From ToS Require Import linalg.InnerProductSpace.
+From ToS Require Import linalg.BasisAndMatrices.
+
 From ToS Require Import projective.ProjectiveSystem.
 From ToS Require Import projective.ProjectiveLimit.
 

@@ -23,7 +23,7 @@ Open Scope Q_scope.
 
 From ToS Require Import LinearAlgebra.
 From ToS Require Import CauchyReal.
-From ToS Require Import physics.InnerProductSpace.
+From ToS Require Import linalg.InnerProductSpace.
 
 (* ========================================================================= *)
 (*  SECTION 1: Orthogonality Definitions                                     *)

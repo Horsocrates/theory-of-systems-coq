@@ -33,8 +33,8 @@ From ToS Require Import Completeness.
 From ToS Require Import MetricSpace.
 From ToS Require Import MonotoneConvergence.
 From ToS Require Import Measure.
-From ToS Require Import physics.InnerProductSpace.
-From ToS Require Import physics.QState.
+From ToS Require Import linalg.InnerProductSpace.
+From ToS Require Import linalg.BasisAndMatrices.
 From ToS Require Import projective.ProjectiveSystem.
 From ToS Require Import projective.ProjectiveLimit.
 From ToS Require Import projective.QuantumTower.

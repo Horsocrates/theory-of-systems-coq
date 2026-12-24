@@ -33,7 +33,7 @@
 From Stdlib Require Import QArith Qabs List Lia Lqa Arith ZArith.
 From ToS Require Import CauchyReal.
 From ToS Require Import LinearAlgebra.
-From ToS Require Import physics.InnerProductSpace.
+From ToS Require Import linalg.InnerProductSpace.
 From ToS Require Import physics.QState.
 From ToS Require Import physics.QObservable.
 From ToS Require Import ProcessTypes.

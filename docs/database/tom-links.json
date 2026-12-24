@@ -17502,7 +17502,7 @@
   "line": 1167,
   "claim": "Запись свойств квантовых состояний и операторов в Rocq — пропозиции в `Prop`.",
   "theorem": null,
-  "file": "src/physics/Orthogonality.v",
+  "file": "src/linalg/Orthogonality.v",
   "file_line": null,
   "file_num": 674,
   "kind": null,
@@ -17511,8 +17511,8 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "Пример: `orthogonal : QVec n -> QVec n -> Prop` (physics/Orthogonality.v:33). В тех же разделах есть и булевы предикаты (например, `angular_selection_rule … : bool`, stdlib/qphysics/AngularMomentum.v:55).",
-  "file_sha": "3c3c999ebcc177be174811965961f67aea0b3413"
+  "note": "Пример: `orthogonal : QVec n -> QVec n -> Prop` (linalg/Orthogonality.v:33). В тех же разделах есть и булевы предикаты (например, `angular_selection_rule … : bool`, stdlib/qphysics/AngularMomentum.v:55).",
+  "file_sha": "8f3fdeb904ccfdea3b7a4a08b93e342cf786f5ae"
  },
  {
   "batch": "audit-part-01",
@@ -52675,7 +52675,7 @@
    213
   ],
   "auto": true,
-  "file_sha": "007453079fc50408af24e4d85c94ff0533d63953"
+  "file_sha": "e6d8938877a95a04ff5afc9a08819c0b07b0163e"
  },
  {
   "batch": "audit-part-08",
@@ -109091,7 +109091,7 @@
    171
   ],
   "auto": true,
-  "file_sha": "1f0cab052ef17d004922a874c633c97c830148f3"
+  "file_sha": "b6394c6ef244293562e27777c46f321d47050125"
  },
  {
   "batch": "audit-part-11",
@@ -156168,7 +156168,7 @@
   "verdict": "ok",
   "checked": "2026-12-04",
   "note": "Место 3.3. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 60). Сноска 4 называет то, что есть в файле (11 Qed, по компилятору все 14 объявлений без допущений): zeta_det_2x2 M z := 1 − tr(M)·z + det(M)·z², zeta_eval := 1 / zeta_det_2x2, zeta_partial M z K := Σ_{n≤K} tr(Mⁿ)·zⁿ и значения для двух матриц; формулы с экспонентой, связи суммы следов с определителем и произведения по простым орбитам в файле нет — страница говорит это. Ссылка на Часть VIII снята (на её страницах дзета не упоминается).",
-  "file_sha": "c0ce070f8ed4fbbccf32838cf3177b80b0e1d53b"
+  "file_sha": "bbbe6138c5b51b477ff9f580c0c03d176e3661d2"
  },
  {
   "batch": "audit-part-13",
@@ -156190,7 +156190,7 @@
    192
   ],
   "auto": true,
-  "file_sha": "c0ce070f8ed4fbbccf32838cf3177b80b0e1d53b"
+  "file_sha": "bbbe6138c5b51b477ff9f580c0c03d176e3661d2"
  },
  {
   "batch": "audit-part-13",
@@ -156212,7 +156212,7 @@
    192
   ],
   "auto": true,
-  "file_sha": "c0ce070f8ed4fbbccf32838cf3177b80b0e1d53b"
+  "file_sha": "bbbe6138c5b51b477ff9f580c0c03d176e3661d2"
  },
  {
   "batch": "audit-part-13",
@@ -156234,7 +156234,7 @@
    192
   ],
   "auto": true,
-  "file_sha": "c0ce070f8ed4fbbccf32838cf3177b80b0e1d53b"
+  "file_sha": "bbbe6138c5b51b477ff9f580c0c03d176e3661d2"
  },
  {
   "batch": "audit-part-13",
@@ -217617,7 +217617,7 @@
   "lines": [
    250
   ],
-  "file_sha": "4e2ca79bb02aaed21632310d79949c8417ee2220"
+  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
  },
  {
   "batch": "audit-part-20",
@@ -217679,7 +217679,7 @@
    254
   ],
   "auto": true,
-  "file_sha": "2c23cd3080b573ddb64a153e1b83d32b1c5c84c1"
+  "file_sha": "1d622072ce39deceda868d9fdde48864836e648e"
  },
  {
   "batch": "audit-part-20",
@@ -217705,7 +217705,7 @@
    262
   ],
   "auto": true,
-  "file_sha": "4e2ca79bb02aaed21632310d79949c8417ee2220"
+  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
  },
  {
   "batch": "audit-part-20",
@@ -217728,7 +217728,7 @@
    250,
    254
   ],
-  "file_sha": "2c23cd3080b573ddb64a153e1b83d32b1c5c84c1"
+  "file_sha": "1d622072ce39deceda868d9fdde48864836e648e"
  },
  {
   "batch": "audit-part-20",
@@ -217749,7 +217749,7 @@
   "lines": [
    250
   ],
-  "file_sha": "4e2ca79bb02aaed21632310d79949c8417ee2220"
+  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
  },
  {
   "batch": "audit-part-20",
@@ -219296,7 +219296,7 @@
   "lines": [
    260
   ],
-  "file_sha": "4e2ca79bb02aaed21632310d79949c8417ee2220"
+  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
  },
  {
   "batch": "audit-part-20",
@@ -219317,7 +219317,7 @@
   "lines": [
    261
   ],
-  "file_sha": "4e2ca79bb02aaed21632310d79949c8417ee2220"
+  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
  },
  {
   "batch": "audit-part-20",
@@ -222190,7 +222190,7 @@
   "lines": [
    261
   ],
-  "file_sha": "4e2ca79bb02aaed21632310d79949c8417ee2220"
+  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
  },
  {
   "batch": "audit-part-20",
@@ -222211,7 +222211,7 @@
   "lines": [
    262
   ],
-  "file_sha": "4e2ca79bb02aaed21632310d79949c8417ee2220"
+  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
  },
  {
   "batch": "audit-part-20",
@@ -222232,7 +222232,7 @@
   "lines": [
    262
   ],
-  "file_sha": "4e2ca79bb02aaed21632310d79949c8417ee2220"
+  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
  },
  {
   "batch": "audit-part-20",
@@ -222253,7 +222253,7 @@
   "lines": [
    262
   ],
-  "file_sha": "4e2ca79bb02aaed21632310d79949c8417ee2220"
+  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
  },
  {
   "batch": "audit-part-20",
@@ -222274,7 +222274,7 @@
   "lines": [
    262
   ],
-  "file_sha": "4e2ca79bb02aaed21632310d79949c8417ee2220"
+  "file_sha": "ee80751bb6b68e97f7cfd30ac99939831a5f9ae1"
  },
  {
   "batch": "audit-part-20",
@@ -222742,7 +222742,7 @@
    255
   ],
   "auto": true,
-  "file_sha": "1f0cab052ef17d004922a874c633c97c830148f3"
+  "file_sha": "b6394c6ef244293562e27777c46f321d47050125"
  },
  {
   "batch": "audit-part-20",
