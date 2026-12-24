@@ -64,7 +64,7 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 (*  CONVERGENCE RATE COMPARISON                                        *)
 (*  Ising rate ≈ 289/384 ≈ 0.753, Oscillator rate = 24/65 ≈ 0.369   *)
-(*  Oscillator converges faster!                                       *)
+(*  Proved: 24/65 < 289/384 and the same for the squares              *)
 (* ================================================================== *)
 
 Definition ising_rate : Q := 289#384.

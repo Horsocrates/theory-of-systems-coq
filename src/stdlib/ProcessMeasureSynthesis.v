@@ -1,4 +1,4 @@
-(* ProcessMeasureSynthesis.v — Path integral as process *)
+(* ProcessMeasureSynthesis.v — A finite sum with weights 1 - S + S^2/2, checked at K = 0 *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import List.
@@ -8,18 +8,18 @@ From ToS Require Import stdlib.ProcessIntegration.
 From ToS Require Import stdlib.ProcessLebesgue.
 Open Scope Q_scope.
 
-(** PATH INTEGRAL AS PROCESS:
+(** PATH INTEGRAL AS PROCESS (intended reading):
 
-    Z(K) = Sum_{configs at K} exp(-S[config])
+    Z(K) = Sum_{i = 0..K} (1 - S_i + S_i^2/2)
 
     At resolution K:
-      configs = finite set
-      S[config] = finite Q
-      exp(-S) ~ 1 - S + S^2/2 (Taylor over Q)
+      configs are numbered 0..K (a finite set)
+      S_i = the i-th value of the given action, a fraction
+      1 - S + S^2/2 stands in place of exp(-S)
       Z(K) = finite sum of Q = Q
 
-    The process {Z(K)}_K IS the path integral.
-    No measure theory needed! Just finite sums. *)
+    Intended: the path integral as the role-limit of {Z(K)}_K.  For the zero action
+    Z(K) = K + 1 grows without bound; no role-limit is proved, only K = 0 is computed. *)
 
 Definition partition_function (action : nat -> Q) (K : nat) : Q :=
   fold_left (fun acc i => acc + (1 - action i + action i * action i / 2))

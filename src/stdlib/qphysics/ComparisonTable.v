@@ -1,7 +1,7 @@
-(** * ComparisonTable.v -- Grand comparison table: computed Q vs standard
+(** * ComparisonTable.v -- Values of H, He and H-like ions side by side
     Elements: comparison records for H, He, H-like, fine structure
-    Roles:    Unified verification that Q-physics matches known values
-    Rules:    Each entry: Q value, standard approximation, error bound
+    Roles:    restates values of the imported files in one place
+    Rules:    exact fractions; two He values against typed-in reference numbers
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -83,17 +83,17 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Fine structure (0.03% from alpha approximation)           *)
+(*  Part IV: Fine structure at the typed-in alpha = 1/137             *)
 (* ================================================================== *)
 
-(** Fine structure splitting at n=2: -1/300304
-    Standard: ΔE ≈ α²/(32) ≈ 2.66×10⁻⁶ au.
-    Our value: 1/300304 ≈ 3.33×10⁻⁶ (error from α=1/137 approx). *)
+(** Fine structure splitting at n=2: -1/300304, that is alpha^2/16.
+    The usual alpha^2/32 would be 1/600608 at alpha = 1/137.
+    The factor 2 comes from n^3 in delta_E_fine (usual form: n^4). *)
 Theorem fine_struct_comparison :
   fine_splitting_n2 == -(1#300304).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Fine structure is tiny compared to gross structure *)
+(** Two separate bounds: the splitting is below 1/10000, and -E_1 > 0 *)
 Theorem fine_vs_gross :
   -(fine_splitting_n2) < 1#10000 /\
   0 < -(H_E1).
@@ -109,7 +109,7 @@ Qed.
 (*  Part V: Grand summary theorem                                     *)
 (* ================================================================== *)
 
-(** The Q-physics number table: all entries verified *)
+(** Eight of the values above in one conjunction *)
 Theorem grand_comparison_table :
   (* Hydrogen (exact) *)
   H_E1 == -(1#2) /\

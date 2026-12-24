@@ -2,7 +2,7 @@
     Elements: su3_dim, su3_casimir, fundamental/adjoint/decuplet
     Roles:    Irreducible representations of SU(3) labeled by (p,q) ∈ ℕ²
     Rules:    dim(p,q) = (p+1)(q+1)(p+q+2)/2, C₂ = (p²+q²+pq+3p+3q)/3
-    Status:   Gauge
+    Status:   the triad is the intent; in the file: two typed-in formulas and values
     STATUS: 18 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -95,14 +95,14 @@ Qed.
 (*  DIMENSION HIERARCHY                                                *)
 (* ================================================================== *)
 
-(** Higher representations have larger dimensions *)
+(** Two comparisons: 3 < 8 and 8 < 27 *)
 Lemma dim_fund_lt_adjoint : (su3_dim 1 0 < su3_dim 1 1)%nat.
 Proof. vm_compute. lia. Qed.
 
 Lemma dim_adjoint_lt_27 : (su3_dim 1 1 < su3_dim 2 2)%nat.
 Proof. vm_compute. lia. Qed.
 
-(** Casimir increases with representation size *)
+(** One comparison: 4/3 < 3. No general rule: dimension 6 has 10/3, dimension 8 has 3 *)
 Lemma casimir_fund_lt_adj : su3_casimir 1 0 < su3_casimir 1 1.
 Proof. rewrite casimir_fund, casimir_adjoint. lra. Qed.
 

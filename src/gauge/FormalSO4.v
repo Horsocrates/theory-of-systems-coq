@@ -1,22 +1,22 @@
-(** * FormalSO4.v — Rigorous OS3 with SO(4) Invariance Definition
+(** * FormalSO4.v — Around OS3: Equal Arguments Give Equal Values
     Elements: is_SO4_invariant, depends_only_on_distance, os3_formal
-    Roles:    defines isometry invariance, proves correlations satisfy it
-    Rules:    functions of distance are automatically rotation-invariant
-    Status:   complete
-    STATUS: ~15 Qed, 0 Admitted, 0 axioms
+    Roles (intended): defines isometry invariance, proves correlations satisfy it
+    Rules (intended): functions of distance are automatically rotation-invariant
+    Status:   the triad is the intent; in the file: d1 = d2 → f d1 == f d2 (true for every f), G(t) = r^t, no rotation
+    STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        FORMAL SO(4) — Rigorous OS3 with Group Action Definition            *)
+(*  FORMAL SO(4) — What the Definition Says                                  *)
 (*                                                                            *)
-(*  SO(4) invariance: G(Rx) = G(x) for all R ∈ SO(4).                      *)
-(*  For functions of |x| only: this is AUTOMATIC.                            *)
+(*  SO(4) invariance means G(Rx) = G(x) for all R ∈ SO(4).                   *)
+(*  No points x and no rotations R are defined in this file.                 *)
 (*                                                                            *)
-(*  We define: isometry invariance, prove it for f(|x|), and                 *)
-(*  connect to our correlations.                                              *)
-(*                                                                            *)
-(*  STATUS: target ~15 Qed, 0 Admitted                                       *)
+(*  The argument t of our correlations is a time separation along one        *)
+(*  axis, not a distance in four dimensions; invariance under rotations      *)
+(*  that mix the axes is a horizon of this file.                             *)
+(*  STATUS: 9 Qed, 0 Admitted                                                *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -37,10 +37,10 @@ From ToS Require Import gauge.CovarianceProof.
 (*  Part I: Isometry and Distance  (~5 lemmas)                        *)
 (* ================================================================== *)
 
-(** A function of distance is isometry-invariant if it depends only
-    on the magnitude of its argument (i.e., f(d₁) = f(d₂) when d₁ = d₂).
-    Since our correlations are parameterized by separation distance t,
-    and t IS the distance, this is structural. *)
+(** The property below: equal arguments give equal values.
+    Every function on nat has it.
+    The argument t is a number of time steps;
+    the property does not mention isometries. *)
 
 Definition is_SO4_invariant (f : nat -> Q) : Prop :=
   forall d1 d2 : nat, d1 = d2 -> f d1 == f d2.
@@ -52,7 +52,7 @@ Proof.
   intros f d1 d2 Heq. rewrite Heq. reflexivity.
 Qed.
 
-(** A function depends only on distance if it factors through |·| *)
+(** f has a pointwise equal copy g; every f has one (g = f), no distance occurs *)
 Definition depends_only_on_distance (f : nat -> Q) : Prop :=
   exists g : nat -> Q, forall t, f t == g t.
 
@@ -75,14 +75,14 @@ Qed.
 (*  Part II: Correlations are SO(4) Invariant  (~5 lemmas)            *)
 (* ================================================================== *)
 
-(** Correlation at fixed parameters is SO(4)-invariant as function of t *)
+(** Equal separations give equal values of the correlation *)
 Theorem correlation_SO4 : forall J j beta M,
   is_SO4_invariant (fun t => full_correlation J t j beta M).
 Proof.
   intros. apply SO4_invariant_trivial.
 Qed.
 
-(** ★ OS3 FORMAL: correlations are SO(4)-invariant ★ *)
+(** ★ Restated under the name os3_formal; it holds for any function of t ★ *)
 Theorem os3_formal : forall J j beta M,
   is_SO4_invariant (fun t => full_correlation J t j beta M).
 Proof. exact correlation_SO4. Qed.
@@ -104,11 +104,11 @@ Qed.
 (*  Part III: Why This Is Sufficient  (~5 lemmas)                     *)
 (* ================================================================== *)
 
-(** The full OS3 argument:
+(** What is proved and what is not:
     1. Transfer matrix diagonal → G_j(t) = r_j^t  (CovarianceProof)
-    2. G depends only on t = |separation|            (CovarianceProof)
-    3. Functions of |x| are SO(4)-invariant           (this file)
-    4. Therefore G is SO(4)-invariant                 (composition) *)
+    2. G has one argument t = time separation     (by definition)
+    3. A function of |x| in four dimensions: not defined here
+    4. SO(4) invariance of G: a horizon *)
 
 Theorem os3_full_argument : forall J j beta M,
   (* Step 1+2: from covariance proof *)
@@ -119,7 +119,7 @@ Proof.
   intros. apply SO4_invariant_trivial.
 Qed.
 
-(** Wilson action isotropy: all plaquettes treated equally → isotropic *)
+(** Reflexivity of the equality; the Wilson action is not defined in this file *)
 Theorem wilson_action_isotropic :
   (* The Wilson action S = β · Σ_p (1 - cos θ_p) sums over ALL plaquettes *)
   (* No preferred direction → eigenvalues direction-independent *)

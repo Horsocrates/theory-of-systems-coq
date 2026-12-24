@@ -5,7 +5,7 @@
     Elements: observations (nat -> Q), windows (list Q)
     Roles:    observation -> DataPoint, window -> SlidingView, trend -> Pattern
     Rules:    moving average computation (constitution), stationarity
-    Status:   stationary | trending | seasonal | anomalous
+    Status:   stationary mean is defined; trending, seasonal, anomalous are not
 
     Connection: ProcessGeneral.v -- time series as GenProcess
     Connection: Statistics.v -- mean, sum_Q for window statistics
@@ -77,7 +77,7 @@ Fixpoint Qpow_local (q : Q) (n : nat) : Q :=
 Definition exp_decay_ts (c r : Q) : TimeSeries :=
   fun t => c * Qpow_local r t.
 
-(** Stationarity of mean: moving average is the same at all times *)
+(** Constant window mean: the moving average over k is the same at all times *)
 Definition is_stationary_mean (ts : TimeSeries) (k : nat) : Prop :=
   forall t1 t2, moving_avg ts k t1 == moving_avg ts k t2.
 

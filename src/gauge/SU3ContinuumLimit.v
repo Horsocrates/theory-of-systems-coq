@@ -1,7 +1,7 @@
-(** * SU3ContinuumLimit.v -- Approach to continuum for SU(3)
-    Elements: sigma scaling, continuum comparison
-    Roles:    Scaling test: does σa² decrease with β?
-    Rules:    σ(6) > σ(12) > σ(18) = 0, comparison with MC data
+(** * SU3ContinuumLimit.v -- The line 1 - β/18 at β = 5.7, 6, 12, 18
+    E/R/R (intended): Elements = sigma scaling, continuum comparison; Roles = scaling
+    test, does σa² decrease with β; Rules = σ(6) > σ(12) > σ(18) = 0, comparison with
+    MC data; in the file: four values of the line; the continuum limit is a horizon
     Status:   Gauge
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -17,7 +17,7 @@ Open Scope Q_scope.
 (*  SCALING TEST                                                       *)
 (* ================================================================== *)
 
-(** Does σa² decrease with β? YES — this is asymptotic freedom *)
+(** The line 1 - β/18 decreases on 6, 12, 18; asymptotic freedom is not stated here *)
 
 Lemma sigma_scaling_6_12 :
   sigma_su3_strong 12 < sigma_su3_strong 6.
@@ -38,14 +38,14 @@ Qed.
 (*  COMPARISON WITH MC DATA                                            *)
 (* ================================================================== *)
 
-(** MC data:
+(** MC data (numerical values, not theorems; source not named here):
     β=5.7: σa² ≈ 0.14
     β=6.0: σa² ≈ 0.044
     β=6.2: σa² ≈ 0.026
     Ratio: σ(5.7)/σ(6.0) ≈ 3.2
 
     Our strong coupling linear approximation:
-    σ(5.7)/σ(6.0) = (1 - 57/180)/(1 - 6/18) = (123/180)/(1/3) *)
+    σ(5.7)/σ(6.0) = (1 - 57/180)/(1 - 6/18) = (123/180)/(2/3) = 41/40 *)
 
 Definition our_sigma_57 : Q := sigma_su3_strong (57#10).
 Definition our_sigma_60 : Q := sigma_su3_strong 6.
@@ -70,10 +70,10 @@ Proof. unfold our_sigma_57, sigma_su3_strong. lra. Qed.
 (*  CONTINUUM LIMIT DISCUSSION                                         *)
 (* ================================================================== *)
 
-(** Lattice spacing: a(β) ~ exp(-β/(2β₀)) → 0 as β → ∞
-    Physical: m_phys = m_lattice / a(β)
-    Our linear approximation σ = 1 - β/18 breaks at β > 18.
-    Real QCD: σ stays positive (confinement) but shrinks in lattice units. *)
+(** Not stated in this file (horizon): the lattice spacing a(β), which tends to 0
+    as β grows, and the conversion of a lattice mass into a physical one.
+    The line σ = 1 - β/18 is 0 at β = 18 and negative for β > 18.
+    That σ stays positive in the full theory (confinement) is not proved here. *)
 
 Theorem continuum_synthesis :
   sigma_su3_strong 6 == 2#3 /\

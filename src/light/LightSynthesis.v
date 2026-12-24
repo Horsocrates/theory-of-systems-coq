@@ -1,6 +1,6 @@
 (* ================================================================== *)
 (*  LightSynthesis.v                                                   *)
-(*  Grand synthesis: light from first principles                       *)
+(*  Summary of examples from four files on light                      *)
 (*  STATUS: COMPLETE  (8 Qed, 0 Admitted)                             *)
 (*  Author: Horsocrates                                                *)
 (*  Date:   April 2026                                                 *)
@@ -20,7 +20,7 @@ From ToS Require Import light.MaxwellFromGraph.
 (*  Re-export key facts                                                *)
 (* ------------------------------------------------------------------ *)
 
-(** Edge field is the substrate of light *)
+(** Two values of the edge field files: 4 edges for 5 sites, the zero state *)
 Theorem light_is_edge_field :
   EdgeField.n_edges_chain 5 = 4%nat /\
   EdgeField.edge_oscillator 2 0 0 == 0.
@@ -46,7 +46,7 @@ Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** Maxwell equations from graph structure *)
+(** One example each: a zero sum of fluxes and a zero curl of a constant field *)
 Theorem light_obeys_maxwell :
   MaxwellFromGraph.gauss_electric_sum ((1 : Q) :: (-(1) : Q) :: nil) == 0 /\
   MaxwellFromGraph.magnetic_from_electric 1 1 1 1 == 0.
@@ -62,7 +62,7 @@ Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** Energy is conserved through polarizers *)
+(** The horizontal polarizer passes half of the energy of the signal (1, 1) *)
 Theorem light_energy_conserved :
   let p := Polarization.h_polarize 1 1 in
   fst p * fst p == Polarization.polarized_energy 1 1 / 2.
@@ -84,9 +84,9 @@ Theorem light_grand_synthesis :
   Polarization.polarized_energy 1 0 == 1 /\
   (* 3. Speed = causal limit *)
   SpeedOfLight.edge_wave_speed_low_k == SpeedOfLight.causal_limit /\
-  (* 4. Maxwell from graph boundary *)
+  (* 4. One zero curl *)
   MaxwellFromGraph.magnetic_from_electric 1 1 1 1 == 0 /\
-  (* 5. Conceptual: everything derived, nothing postulated *)
+  (* 5. The member True carries no content *)
   True.
 Proof.
   split. { reflexivity. }

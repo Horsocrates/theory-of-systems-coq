@@ -1,6 +1,6 @@
 (* ================================================================== *)
 (*  LightGravityConnection.v                                           *)
-(*  Light and gravity as edge vs vertex excitations — June 2026        *)
+(*  Speeds and spins of light and gravity, typed-in — June 2026       *)
 (*  honesty rollback: 3 True-stubs removed (transverse_is_light,       *)
 (*  longitudinal_is_metric — need a mode-decomposition layer;           *)
 (*  kaluza_klein_hint — needs a 5th dimension; all RETIRED).  Real      *)
@@ -35,7 +35,7 @@ Definition edge_wave_speed_low_k : Q := 1.
 (** Causal limit *)
 Definition causal_limit : Q := 1.
 
-(** Graviton speed = causal limit (both are massless edge excitations) *)
+(** Graviton speed: set equal to the causal limit *)
 Definition graviton_speed : Q := 1.
 
 (* ------------------------------------------------------------------ *)
@@ -54,7 +54,7 @@ Proof. reflexivity. Qed.
 Theorem gravity_spin_two : gravity_spin = 2%nat.
 Proof. reflexivity. Qed.
 
-(** Both light and gravity travel at causal limit *)
+(** The edge wave speed equals the causal limit: both are set to 1 *)
 Theorem both_massless : edge_wave_speed_low_k == causal_limit.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -73,8 +73,8 @@ Proof. reflexivity. Qed.
    the light/gravity DICHOTOMY on this file's own data — same causal speed,
    DIFFERENT spin. *)
 
-(** ★ Same speed, different spin: the two massless excitations coincide in speed
-    (both at the causal limit) and differ in spin — the file's honest dichotomy. *)
+(** ★ Same speed, different spin: the two typed-in speeds are equal
+    (both 1, the causal limit), the typed-in spins 1 and 2 differ. *)
 Theorem same_speed_different_spin :
   graviton_speed == edge_wave_speed_low_k /\ light_spin <> gravity_spin.
 Proof.

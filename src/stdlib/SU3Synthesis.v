@@ -1,7 +1,7 @@
-(** * SU3Synthesis.v — SU(3) from Distinction Planes: Synthesis
+(** * SU3Synthesis.v — Counts for SU(n): pairs of objects and n²-1
     Elements: Plane count, generator count, Cartan dimension
-    Roles:    Unify distinction-plane derivation of SU(n)
-    Rules:    n objects → n²-1 generators, confirmed for n=2,3,4
+    Roles:    n(n-1)/2 pairs give the off-diagonal count, n-1 the diagonal count
+    Rules (intended): n objects → n²-1 generators; in the file: counts at n=2,3,4,5
     Status:   Stdlib
     STATUS: 5 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -13,7 +13,7 @@ From ToS Require Import stdlib.SU3Attempt.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  SU(3) FROM 3 DISTINCTION PLANES                                   *)
+(*  COUNTS FOR n = 3: PAIRS OF OBJECTS AND GENERATORS                 *)
 (*  3 objects → 3 planes → 6 off-diag + 2 diag = 8 generators        *)
 (* ================================================================== *)
 
@@ -25,7 +25,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PATTERN: SU(n) for n = 2, 3, 4                                    *)
+(*  VALUES OF n²-1 for n = 2, 3, 4, 5                                 *)
 (* ================================================================== *)
 
 Theorem su_dimension_table :
@@ -51,7 +51,7 @@ Proof.
   exact decomposition_su4.
 Qed.
 
-(* Tracelessness: defining property of su(n) *)
+(* The diagonals of two Gell-Mann matrices add up to 0 *)
 Theorem tracelessness_verified :
   gellmann_3_trace == 0 /\ gellmann_8_trace == 0.
 Proof.

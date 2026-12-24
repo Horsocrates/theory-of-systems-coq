@@ -1,7 +1,7 @@
 (** * RGUncertaintyFlow.v — RG flow of effective Planck constant
     Elements: hbar_flow, rg_step_ratio, hbar_drop
-    Roles:    Block size B parametrizes RG scale; hbar_flow tracks quantum-to-classical
-    Rules:    hbar_flow monotonically decreases B=1 -> B=K; ratio < 1 = contraction
+    Roles:    Block size B read as a scale; hbar_flow is half of the table block_comm_max
+    Rules:    values 0.47, 0.25, 0.25, 0 at B = 1, 2, 4, 8 (typed in; a plateau at 2, 4)
     Status:   complete
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -16,9 +16,9 @@ Open Scope Q_scope.
 (*  Part I: Effective hbar as RG Flow                                  *)
 (* ================================================================== *)
 
-(** The effective Planck constant at RG scale B:
-    {hbar_flow(K,B)}_B is a Q-valued process from quantum (B=1) to classical (B=K).
-    This mirrors the Ising model: blocking sites reduces fluctuations. *)
+(** Half of the table value at block size B, named an effective Planck constant.
+    Intended: a Q-valued process from quantum (B=1) to classical (B=K),
+    by analogy with blocking in the Ising model; the values are typed in. *)
 Definition hbar_flow (K B : nat) : Q :=
   block_comm_max K B / 2.
 
@@ -42,7 +42,7 @@ Proof. unfold hbar_flow, block_comm_max. vm_compute. reflexivity. Qed.
 (*  Part III: Monotonicity of the Flow                                 *)
 (* ================================================================== *)
 
-(** The flow is monotone decreasing: quantum -> intermediate -> classical *)
+(** Three values in order: B = 8, then B = 2, then B = 1 *)
 Lemma rg_monotone :
   hbar_flow 8 8 < hbar_flow 8 2 /\ hbar_flow 8 2 < hbar_flow 8 1.
 Proof.
@@ -85,7 +85,7 @@ Proof. unfold hbar_flow, block_comm_max. vm_compute. reflexivity. Qed.
 Lemma hbar_classical_below_quantum : hbar_flow 8 8 < hbar_flow 8 1.
 Proof. unfold hbar_flow, block_comm_max. vm_compute. reflexivity. Qed.
 
-(** Contraction factor from B=1 to B=8: total contraction = 0 *)
+(** The value at B=8 again: 0 (the default of the table) *)
 Lemma hbar_total_contraction : hbar_flow 8 8 == 0.
 Proof. unfold hbar_flow, block_comm_max. vm_compute. reflexivity. Qed.
 
@@ -93,7 +93,7 @@ Proof. unfold hbar_flow, block_comm_max. vm_compute. reflexivity. Qed.
 Lemma hbar_plateau_2_4 : hbar_flow 8 2 == hbar_flow 8 4.
 Proof. unfold hbar_flow, block_comm_max. vm_compute. reflexivity. Qed.
 
-(** First step is the largest drop *)
+(** The first drop exceeds the second (the third one, B=4 to B=8, is 25/100 > 22/100) *)
 Lemma first_step_largest :
   hbar_flow 8 1 - hbar_flow 8 2 > hbar_flow 8 2 - hbar_flow 8 4.
 Proof. unfold hbar_flow, block_comm_max. vm_compute. reflexivity. Qed.

@@ -1,7 +1,7 @@
 (** * HydrogenSymmetrySynthesis.v -- Layer 2 synthesis: symmetry structure
     Elements: SO(4) dimension, degeneracy, angular decomposition, commutators
-    Roles:    Connects SO(4) → n² degeneracy → [J3,K3]=0
-    Rules:    Layer 2 complete: symmetry algebra fully characterized
+    Roles:    counts (6 = 3 + 3, 9 = 1 + 3 + 5) and two typed-in diagonal tables J3, K3
+    Rules:    values only; the so(4) relations and the symmetry of H are not proved here
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -49,7 +49,7 @@ Theorem layer2_trace_T2 :
   trace_T2 2 == 1#2.
 Proof. exact trace_T2_lmax2. Qed.
 
-(** Theorem 7: [J3, K3] = 0 on diagonal *)
+(** Theorem 7: [J3, K3] = 0 entry (0,0) (both tables are diagonal) *)
 Theorem layer2_commutator_vanishes_0 :
   commutator_entry 0 0 == 0.
 Proof. exact commutator_00. Qed.
@@ -59,12 +59,12 @@ Theorem layer2_commutator_vanishes_1 :
   commutator_entry 1 1 == 0.
 Proof. exact commutator_11. Qed.
 
-(** Theorem 9: J3 has correct eigenvalue *)
+(** Theorem 9: The typed-in entry (3,3) of J3 is 1 *)
 Theorem layer2_J3_eigenvalue :
   J3_entry 3 3 == 1.
 Proof. exact J3_33. Qed.
 
-(** Theorem 10: K3 has correct eigenvalue *)
+(** Theorem 10: The typed-in entry (0,0) of K3 is 1/2 (known n=2 values: 0, 0, 1, -1) *)
 Theorem layer2_K3_eigenvalue :
   K3_entry 0 0 == 1#2.
 Proof. exact K3_00. Qed.

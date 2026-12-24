@@ -1,7 +1,7 @@
-(** * GradientFlowSynthesis.v — Heat = Gradient flow of entropy in W₂
+(** * GradientFlowSynthesis.v — One equal-spreading step on three points: three numbers
     Elements: gradient_flow_synthesis
-    Roles:    Unifies heat equation, OT, and entropy maximization
-    Rules:    PDE view + OT view + ToS view = same discrete process
+    Roles:    Puts entropy, transport cost and mass of one step side by side
+    Rules:    One step from (1,0,0); PDE view and gradient flow are a horizon
     Status:   Stdlib
     STATUS: 5 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -17,32 +17,32 @@ From ToS Require Import stdlib.DiscreteGradientFlow.
 
 Open Scope Q_scope.
 
-(** ★★★ GRADIENT FLOW SYNTHESIS ★★★
+(** ★★★ ONE STEP ON THREE POINTS ★★★
 
-  The discrete heat equation on a finite lattice is:
-  1. A PROCESS: state at each step is a Q-distribution
-  2. An OPTIMAL TRANSPORT: each step moves mass at minimum cost
-  3. An ENTROPY MAXIMIZER: entropy increases at each step
-  4. A DISTINCTION PROCESS: each step = one act of equilibration
+  What is computed for the step (1,0,0) -> (1/3,1/3,1/3):
+  1. A PROCESS: state at each step is a list of rationals
+  2. A TRANSPORT PLAN: its cost with |i-j| is 1 (minimality is not proved)
+  3. AN ENTROPY VALUE: 0 before the step, 1 after it
+  4. MASS: the shares add up to 1 after the step
 
-  This unifies three perspectives:
-    PDE view: ∂ρ/∂t = Δρ (heat equation)
-    OT view:  ρ(t+1) = argmin { W₂²(ρ,ρ(t)) + τ·H(ρ) }
-    ToS view: each step = one indivisible act of distinction-spreading
+  Three views meant by the title, not proved to agree here:
+    PDE view: ∂ρ/∂t = Δρ (heat equation) — a horizon
+    OT view:  a minimizing step for W₂ and entropy — a horizon
+    ToS view: each step read as one act of distinction-spreading
 
-  All computed EXACTLY over Q. No floating point.
+  All values are exact rationals. No floating point.
 
-  Connection to ArrowFromDistinction:
-    Heat equation is IRREVERSIBLE (entropy increases)
-    = arrow of time from structural asymmetry of distinction
-    = second law as THEOREM, not postulate *)
+  Connection to ArrowFromDistinction, as a reading only:
+    entropy increases in this one step
+    from this one starting point;
+    the second law in general is not proved here *)
 
 Theorem gradient_flow_synthesis :
-  (* Entropy increases: delta < uniform *)
+  (* Entropy values: delta < uniform *)
   discrete_entropy (delta 2 0) < discrete_entropy (uniform 2) /\
-  (* Heat step has OT cost = 1 *)
+  (* This plan has cost 1 with |i-j| *)
   transport_cost heat_plan lattice_cost 2 == 1 /\
-  (* Equilibrium = maximum entropy *)
+  (* Entropy of the uniform distribution on three points is 1 *)
   discrete_entropy (uniform 2) == 1.
 Proof.
   split; [|split].
@@ -51,19 +51,19 @@ Proof.
   - exact entropy_uniform_2.
 Qed.
 
-(** Heat equation preserves total mass *)
+(** The step from (1,0,0) preserves total mass *)
 Lemma heat_preserves_mass :
   list_sum (heat_step_3 [1; 0; 0]) == 1.
 Proof. exact heat_step_preserves_sum. Qed.
 
-(** Entropy at equilibrium is maximum *)
+(** Entropy after the step equals the entropy of the uniform distribution *)
 Lemma equilibrium_is_max_entropy :
   discrete_entropy (heat_step_3 [1; 0; 0]) == discrete_entropy (uniform 2).
 Proof.
   rewrite heat_step_delta_entropy. rewrite entropy_uniform_2. reflexivity.
 Qed.
 
-(** Second law: entropy can only increase along heat process *)
+(** One comparison: entropy at step 0 and at step 1 from (1,0,0) *)
 Theorem second_law_on_lattice :
   (* Entropy at step 0 ≤ entropy at step 1 *)
   discrete_entropy (heat_process [1; 0; 0] 0) <=
@@ -73,7 +73,7 @@ Proof.
 Qed.
 
 Lemma gradient_flow_arrow :
-  (* Irreversibility: entropy strictly increases from non-equilibrium *)
+  (* Strict increase in this one step; irreversibility is not defined *)
   discrete_entropy (heat_process [1; 0; 0] 0) <
   discrete_entropy (heat_process [1; 0; 0] 1).
 Proof.

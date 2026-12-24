@@ -1,7 +1,7 @@
-(** * ThermodynamicSynthesis.v — Full thermodynamics synthesis
+(** * ThermodynamicSynthesis.v — Typed-in rational values of Z, E, gap; S by definition
     Elements: thermodynamics_complete
-    Roles:    Z, F, E, S all exact over Q from transfer matrix
-    Rules:    Exact rational > floating-point (known bounded error)
+    Roles:    Z, E, gap as rational numbers; S = beta*E + a Pade fraction for ln(Z)
+    Rules (intended): thermodynamics from the transfer matrix; in the file: signs and values
     Status:   Stdlib
     STATUS: 3 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -15,30 +15,30 @@ From ToS Require Import stdlib.ThermodynamicComparison.
 
 Open Scope Q_scope.
 
-(** EXACT LATTICE THERMODYNAMICS
+(** LATTICE THERMODYNAMICS IN FRACTIONS
 
-  Z(beta), F(beta), E(beta), S(beta) -- all exact over Q.
-  From transfer matrix eigenvalues.
+  Z, E and the gap are typed-in rational numbers; S is given by a formula.
 
-  Standard approach: numerical MC with floating point and error bars.
-  Our approach: exact Q with zero error, machine-checked.
+  Rational arithmetic adds no rounding.
+  The numbers themselves are truncations of series.
 
-  Limitation: Pade approximant for ln(Z), not exact logarithm.
-  The INPUTS (Z, E) are exact; the DERIVED quantities (F, S)
-  use Pade approximation for the logarithm.
+  The full sums and the logarithm are role-limits.
+  Z_b1 = 159/128 = 1.242 is a two-term sum at M = 0;
+  by hand, not a theorem: the full two-term sum is about 1.529.
 
-  Even so: exact rational approximation beats any floating-point
-  computation, because our error is KNOWN and BOUNDED,
-  not accumulated from thousands of floating-point operations. *)
+  So the truncation error of Z_b1 is about 19 percent.
+  It is not estimated in the file.
+  The Pade fraction for ln(Z) adds an error of its own,
+  also not estimated here. *)
 
 Theorem thermodynamics_complete :
-  (* Z well-defined *)
+  (* The two typed-in values of Z are positive *)
   0 < Z_b1 /\
   0 < Z_b2 /\
-  (* Observables exact *)
+  (* Two typed-in values repeated *)
   plaquette_b1_M3 == 10417 # 23336 /\
   gap_b1 == 289 # 384 /\
-  (* Thermodynamic consistency *)
+  (* The definition of S unfolded *)
   S_b1 == 1 * energy_b1 + ln_pade11 Z_b1.
 Proof.
   split; [|split; [|split; [|split]]].

@@ -1,7 +1,7 @@
-(** * RydbergProcess.v — Rydberg formula as process convergence
+(** * RydbergProcess.v — A table of Rydberg levels and of a correction
     Elements: rydberg process, rydberg_correction, concrete correction values
-    Roles:    Rydberg formula E_n = -1/n^2 as process converging to ionization
-    Rules:    Correction 1 - 1/(4M^2) improves with M; bounded; converges
+    Roles:    E_n = -1/n^2 typed in for n = 1..6; 0 is the role-limit
+    Rules:    Correction 1 - 1/(4M^2) typed in; it grows for M = 1..4 and is below 1
     Status:   complete
     STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -15,7 +15,7 @@ Open Scope Q_scope.
 (*  Part I: Rydberg energy levels                                      *)
 (* ================================================================== *)
 
-(** rydberg n = -1/n^2 for energy level n (n >= 1) *)
+(** rydberg n = -1/n^2 for n = 1..6 (a table; 0 for n >= 7) *)
 Definition rydberg (n : nat) : Q :=
   match n with
   | O => 0
@@ -54,7 +54,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part III: Rydberg correction — finite basis approximation          *)
 (* ================================================================== *)
 
-(** rydberg_correction M = 1 - 1/(4*M^2): how well M-basis captures ground state *)
+(** rydberg_correction M = 1 - 1/(4*M^2) for M = 1..5 (a table; 99/100 for all M >= 5) *)
 Definition rydberg_correction (M : nat) : Q :=
   match M with
   | O => 0
@@ -103,7 +103,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part V: Correction bounded by 1                                    *)
+(*  Part V: Correction below 1 at M = 1 and M = 4                     *)
 (* ================================================================== *)
 
 Lemma correction_bounded_1 : rydberg_correction 1 < 1.
@@ -119,7 +119,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part VI: Convergence — correction approaches 1                     *)
+(*  Part VI: Correction within 1/10 of 1 at M = 3 and M = 4           *)
 (* ================================================================== *)
 
 Lemma convergence_close_4 : Qabs (rydberg_correction 4 - 1) < 1#10.

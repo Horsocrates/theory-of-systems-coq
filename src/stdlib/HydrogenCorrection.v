@@ -1,7 +1,7 @@
-(** * HydrogenCorrection.v -- Spectral classification of lattice models
+(** * HydrogenCorrection.v -- Labels for convergence rates, assigned to lattice models
     Elements: SpectralClass, classify functions, comparison lemmas
-    Roles:    Polynomial (hydrogen) vs Exponential (Ising) convergence
-    Rules:    Classification by convergence rate to continuum limit
+    Roles:    Polynomial label (hydrogen), exponential label (Ising), typed in
+    Rules:    The labels differ; convergence of the models is not proved here
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -21,13 +21,13 @@ Inductive SpectralClass : Set :=
   | Exponential : Q -> SpectralClass  (* rate = base *)
   | Logarithmic : SpectralClass.
 
-(** Hydrogen: polynomial convergence with rate 2 (error ~ 1/M²) *)
+(** Hydrogen: label Polynomial 2 (error ~ 1/M² is assigned, not proved) *)
 Definition hydrogen_class : SpectralClass := Polynomial 2.
 
-(** Ising: exponential convergence with rate 28/37 *)
+(** Ising: label Exponential 28/37 (assigned, not proved) *)
 Definition ising_class : SpectralClass := Exponential (28#37).
 
-(** Harmonic oscillator: polynomial with rate 2 *)
+(** Harmonic oscillator: label Polynomial 2 (assigned, not proved) *)
 Definition harmonic_class : SpectralClass := Polynomial 2.
 
 (* ================================================================== *)
@@ -76,8 +76,8 @@ Proof. reflexivity. Qed.
 (*  CONVERGENCE COMPARISON                                             *)
 (* ================================================================== *)
 
-(** For polynomial convergence: error at step M ~ 1/M^rate.
-    Higher rate = faster convergence *)
+(** The bound 1/M² for the polynomial label with rate 2.
+    The argument rate is not used in the formula *)
 Definition poly_error_bound (rate : Q) (M : nat) : Q :=
   let Mq := inject_Z (Z.of_nat M) in
   1 / (Mq * Mq).  (* for rate=2 *)
@@ -91,7 +91,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma poly_error_improves : poly_error_bound 2 4 < poly_error_bound 2 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Exponential convergence is faster than polynomial for large M *)
+(** The bound base^M; its comparison with 1/M² is not proved here *)
 Definition exp_error_bound (base : Q) (M : nat) : Q :=
   let fix pow (n : nat) : Q :=
     match n with O => 1 | S k => base * pow k end
@@ -100,6 +100,6 @@ Definition exp_error_bound (base : Q) (M : nat) : Q :=
 Lemma exp_error_M2 : exp_error_bound (28#37) 2 == 784#1369.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Exponential base < 1 means it converges *)
+(** One value: at M = 1 the bound is the base 28/37, less than 1 *)
 Lemma exp_base_less_one : exp_error_bound (28#37) 1 < 1.
 Proof. vm_compute. reflexivity. Qed.

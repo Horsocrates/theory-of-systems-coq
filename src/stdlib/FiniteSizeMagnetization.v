@@ -1,7 +1,7 @@
 (** * FiniteSizeMagnetization.v — Ising magnetization scaling with system size
     Elements: qpow, ising_magnetization, concrete values at r=28/37
-    Roles:    model magnetization as (1-r^N)/(1+r^N) for transfer matrix ratio r
-    Rules:    monotone approach to 1 as N grows; concrete N=1,2,3 values
+    Roles:    the fraction (1-r^N)/(1+r^N), named ising_magnetization, at ratio r = 28/37
+    Rules:    values at N=1,2,3 increase and are below 1 (the limit 1 is not proved)
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)

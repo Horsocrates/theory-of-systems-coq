@@ -1,9 +1,9 @@
 (** * SpatialHamiltonian.v — Tridiagonal Matrix in Character Basis
-    Elements: spatial Hamiltonian H, tridiagonality, diagonal dominance
+    Elements: spatial Hamiltonian entries H, tridiagonality, symmetry
     Roles:    encodes plaquette coupling in the character representation
     Rules:    H_{jj} = d_sp·casimir, H_{j,j+1} = d_sp·offdiag, tridiagonal
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 26 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -16,11 +16,11 @@
 (*  H_{jj} = d_sp · spatial_diagonal(j)    (diagonal: Casimir energy)       *)
 (*  H_{j,j+1} = d_sp · spatial_offdiag(j)  (off-diagonal: coupling)        *)
 (*                                                                            *)
-(*  Ground state j=0: H_{00}=0 (no Casimir).                                *)
-(*  Excited j≥1: H_{jj}>0 (Casimir > 0).                                   *)
-(*  → spatial energy cost increases with j.                                  *)
+(*  Entry j=0: H_{00}=0 (no Casimir). Since H_{01} ≠ 0 for d_sp ≥ 1, this    *)
+(*  does not make 0 an eigenvalue. H_{jj} ≥ 0 for all j, H_{00} < H_{11}     *)
+(*  for d_sp ≥ 1. The spectrum of H is not studied in this file.             *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 26 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -34,7 +34,7 @@ From ToS Require Import gauge.SU2Characters.
 From ToS Require Import gauge.ClebschGordan.
 
 (* ================================================================== *)
-(*  Part I: Tridiagonal Matrix Entries  (~12 lemmas)                  *)
+(*  Part I: Tridiagonal Matrix Entries  (6 lemmas)                    *)
 (* ================================================================== *)
 
 (** Spatial Hamiltonian entry *)
@@ -138,10 +138,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Ground State Properties  (~10 lemmas)                    *)
+(*  Part II: Ground State Properties  (6 lemmas)                      *)
 (* ================================================================== *)
 
-(** Ground state H_{00} = 0 *)
+(** Entry H_{00} = 0 *)
 Theorem H_ground_state_zero : forall d_sp,
   H_spatial_entry d_sp 0 0 == 0.
 Proof.
@@ -169,7 +169,7 @@ Proof.
   simpl. nia.
 Qed.
 
-(** H_{00} < H_{11} (ground has less spatial energy than excited) *)
+(** H_{00} < H_{11} (comparison of diagonal entries) *)
 Lemma H_diag_0_lt_1 : forall d_sp,
   (1 <= d_sp)%nat ->
   H_spatial_entry d_sp 0 0 < H_spatial_entry d_sp 1 1.
@@ -207,7 +207,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Explicit 3+1D Values  (~10 lemmas)                      *)
+(*  Part III: Explicit 3+1D Values  (7 lemmas)                        *)
 (* ================================================================== *)
 
 (** In 3+1D: d_sp = 3 *)
@@ -264,10 +264,10 @@ Qed.
 (*  Part IV: Strong Coupling Regime  (~8 lemmas)                      *)
 (* ================================================================== *)
 
-(** At strong spatial coupling (large β_s):
-    exp(−β_s·H_{jj}) is small for j≥1
-    Ground j=0: exp(0) = 1 (no suppression)
-    Excited j=1: exp(−β_s·d·2/9) → 0 *)
+(** Motivation, not proved here: exp(−β_s·H_{jj}) with H_{00} = 0 leaves j=0 unchanged
+    and has the role-limit 0 at j=1 as β_s grows.
+    The file takes the linear factor 1 − β_s·H_{jj} instead; at j=1 it is
+    positive only for β_s·d < 9/2. *)
 
 (** Spatial energy cost for j=1: β_s·d·2/9 *)
 Definition spatial_cost_j1 (beta_s : Q) (d_sp : nat) : Q :=
@@ -326,7 +326,7 @@ Proof.
   simpl. nia.
 Qed.
 
-(** Suppression < 1 for positive coupling and j ≥ 1 *)
+(** Suppression < 1 for positive coupling at j = 1 *)
 Lemma suppression_factor_lt_1 : forall beta_s d_sp,
   0 < beta_s -> (1 <= d_sp)%nat ->
   spatial_suppression_factor beta_s d_sp 1 < 1.

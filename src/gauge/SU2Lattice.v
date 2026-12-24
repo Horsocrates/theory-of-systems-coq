@@ -6,9 +6,9 @@
 (*  Wilson action: S = β · Σ_P (1 - q0(U_P)).                             *)
 (*                                                                          *)
 (*  Key difference from U(1): plaquette is a PRODUCT, not a SUM.           *)
-(*  Gauge invariance via trace cyclicity of quaternions.                    *)
+(*  Proved: q0(A B A⁻¹) = q0(B) for unit A; not applied to plaquettes.       *)
 (*                                                                          *)
-(*  STATUS: ~22 Qed, 0 Admitted                                            *)
+(*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -54,7 +54,7 @@ Definition su2_gauge_transform (N : nat) (g : SU2Config N)
   fun l => qmul (qmul (omega (link_source l)) (g l))
                (qconj (omega (link_target N l))).
 
-(** Gauge equivalence *)
+(** Relation by any quaternions Ω on sites (|Ω| = 1 is not required here) *)
 Definition su2_gauge_equivalent (N : nat) (g1 g2 : SU2Config N) : Prop :=
   exists omega, forall l,
     qeq (su2_gauge_transform N g1 omega l) (g2 l).
@@ -124,10 +124,10 @@ Qed.
 (*  PART III: Gauge invariance                                               *)
 (* ========================================================================= *)
 
-(** q0 is gauge-invariant for plaquettes *)
-(** Key insight: around a closed loop, Ω factors telescope:
+(** Intended use of the lemmas below for plaquettes (not carried out here) *)
+(** Around a closed loop, Ω factors telescope when |Ω| = 1:
     Ω(s₁)·U₁·Ω(t₁)⁻¹ · Ω(s₂)·U₂·... = Ω(s₁)·(U₁·U₂·...)·Ω(s₁)⁻¹
-    Then q0(Ω·X·Ω⁻¹) = q0(X) by trace cyclicity *)
+    and q0(Ω·X·Ω⁻¹) = q0(X) by q0_conjugation_unit *)
 
 (** First: q0(qmul A B) = q0(qmul B A) — trace cyclicity at q0 level *)
 Lemma q0_cyclic : forall p q,
@@ -184,7 +184,7 @@ Qed.
 (*  PART IV: Structure comparisons                                           *)
 (* ========================================================================= *)
 
-(** SU(2) has 3 generators vs U(1)'s 1 *)
+(** There are three pairwise different quaternions (qi, qj, qk) *)
 Lemma su2_three_generators :
   exists g1 g2 g3 : Quaternion,
     ~ qeq g1 g2 /\ ~ qeq g2 g3 /\ ~ qeq g1 g3.
@@ -196,15 +196,15 @@ Proof.
   - destruct H as [_ [H _]]. lra.
 Qed.
 
-(** dim SU(2) = 3 (3 independent generators) *)
+(** 3 = 3; the dimension of SU(2) is not defined here *)
 Lemma su2_dim : (3 = 3)%nat.
 Proof. reflexivity. Qed.
 
-(** dim U(1) = 1 *)
+(** 1 = 1; the dimension of U(1) is not defined here *)
 Lemma u1_dim : (1 = 1)%nat.
 Proof. reflexivity. Qed.
 
-(** SU(2) vs U(1): SU(2) is strictly richer *)
+(** 1 < 3 as natural numbers *)
 Lemma su2_vs_u1 : (1 < 3)%nat.
 Proof. lia. Qed.
 
@@ -238,7 +238,7 @@ Proof.
   intros q Hu. assert (H := q0_unit_bound q Hu). lra.
 Qed.
 
-(** Extensional equality on SU2Config *)
+(** Linkwise equality implies itself *)
 Lemma su2_config_ext : forall N (g1 g2 : SU2Config N),
   (forall l, qeq (g1 l) (g2 l)) ->
   forall l, qeq (g1 l) (g2 l).
@@ -255,7 +255,7 @@ Theorem su2_lattice_summary :
   (forall N beta, su2_wilson_action N beta (su2_zero_config N) == 0) /\
   (* Gauge equivalence reflexive *)
   (forall N (g : SU2Config N), su2_gauge_equivalent N g g) /\
-  (* SU(2) has 3 generators *)
+  (* Three pairwise different quaternions *)
   (exists g1 g2 g3 : Quaternion, ~ qeq g1 g2 /\ ~ qeq g2 g3 /\ ~ qeq g1 g3) /\
   (* q0 cyclic *)
   (forall p q, q0 (qmul p q) == q0 (qmul q p)).
@@ -266,7 +266,7 @@ Proof.
   exact q0_cyclic.
 Qed.
 
-(** THE gauge invariance theorem (q0 level) *)
+(** q0_conjugation_unit restated; invariance of the action is not stated *)
 Theorem su2_gauge_invariance_main : forall A B,
   is_unit A -> q0 (qmul (qmul A B) (qconj A)) == q0 B.
 Proof.
@@ -278,7 +278,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~22 Qed, 0 Admitted                                                     *)
+(*  19 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part II: su2_zero_plaquette, su2_action_at_vacuum,                      *)
 (*           su2_gauge_transform_id, su2_plaquette_at_id,                   *)

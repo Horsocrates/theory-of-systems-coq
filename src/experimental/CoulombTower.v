@@ -1,23 +1,23 @@
 (**
-  CoulombTower.v — Hydrogen Spectrum from Grid Discretization
+  CoulombTower.v — Diagonal of a grid Hamiltonian with a Coulomb term
   ============================================================
 
   File 6 of the Experimental Verification module (Phase 2, Track B).
 
   Diagonal approximation of hydrogen-like Hamiltonian on a grid.
 
-  With grid size N (K = N+1 points), box size L = K²:
+  With grid size N (K = N+1 points), box size L = K² (spacing L/K = K grows with N):
   - Kinetic: T = K²/(8L²) = 1/(8K²)
   - Coulomb: V_n = -K/(4(n+1)L) = -1/(4(n+1)K)
   - Diagonal energy: 1/(8K²) - 1/(4(n+1)K)
   - Scaled energy: K × diag = 1/(8K) - 1/(4(n+1)) → -1/(4(n+1)) as K→∞
-  - Limit ratio: E_n/E_1 = 1/(n+1) → 1/n scaling
+  - Limit ratio: value n over value 0 = 1/(n+1); n is the index of a grid point
 
   HONEST LIMITATION: diagonal gives 1/n, textbook hydrogen gives 1/n².
   Full 1/n² needs off-diagonal coupling.
 
   Self-contained: only CauchyReal + SeriesConvergence + MonotoneConvergence.
-  STATUS: target ~45 Qed, 0 Admitted
+  STATUS: 42 Qed, 0 Admitted
   AXIOMS: none
 *)
 
@@ -102,7 +102,7 @@ Definition coulomb_coeff (N : nat) (L : Q) (n : nat) : Q :=
 Definition diag_energy (N : nat) (L : Q) (n : nat) : Q :=
   kinetic_coeff N L + coulomb_coeff N L n.
 
-(** Optimal box size: L = K² = (N+1)² *)
+(** Chosen box size: L = K² = (N+1)²; optimality is not proved *)
 Definition optimal_L (N : nat) : Q :=
   Qpow (inject_Z (Z.of_nat (S N))) 2.
 
@@ -114,7 +114,7 @@ Definition energy_at_opt (N n : nat) : Q :=
 Definition scaled_energy (N n : nat) : Q :=
   inject_Z (Z.of_nat (S N)) * energy_at_opt N n.
 
-(** Hydrogen limit: -1/(4(n+1)) *)
+(** Limit value -1/(4(n+1)): the Coulomb term at grid point n, times K *)
 Definition hydrogen_limit (n : nat) : Q :=
   -(1) / (4 * inject_Z (Z.of_nat (S n))).
 
@@ -361,7 +361,7 @@ Proof.
   unfold Qdiv, Qlt in *. simpl in *. nia.
 Qed.
 
-(** Ionization: hydrogen_limit n → 0 as n → ∞ *)
+(** The limit values tend to 0 as n → ∞ (read: ionization) *)
 Theorem ionization : forall (eps : Q),
   0 < eps ->
   exists n0 : nat, forall n, (n0 <= n)%nat ->
@@ -435,7 +435,7 @@ Proof.
   vm_compute. intro H. unfold Qeq in H. simpl in H. discriminate.
 Qed.
 
-(** Both get ground state right (up to scale) *)
+(** Both values at n = 0 are negative: -1/4 and -1/2 *)
 Lemma both_ground_negative :
   hydrogen_limit 0 < 0 /\ textbook_hydrogen 0 < 0.
 Proof.
@@ -444,7 +444,7 @@ Proof.
   - vm_compute. reflexivity.
 Qed.
 
-(** P4 finiteness: every stage has a well-defined finite energy *)
+(** A rational value is a quotient of two integers; this holds for any Q *)
 Lemma p4_finiteness : forall N n, exists (num : Z) (den : BinNums.positive), scaled_energy N n = num # den.
 Proof.
   intros N n. destruct (scaled_energy N n) as [num den]. exists num, den. reflexivity.
@@ -547,7 +547,7 @@ Proof.
   exact p4_finiteness.
 Qed.
 
-(** Process well-defined: at every stage N, energy is finite *)
+(** The same statement as p4_finiteness *)
 Theorem process_well_defined :
   forall N n, exists (num : Z) (den : BinNums.positive), scaled_energy N n = num # den.
 Proof. exact p4_finiteness. Qed.
@@ -556,8 +556,8 @@ Proof. exact p4_finiteness. Qed.
 
   STATUS: 42 Qed, 0 Admitted
 
-  Helpers — inject_Z_S_pos, inject_Z_S_neq_0, eight_K_sq_neq_0,
-            four_nK_neq_0, four_n_neq_0
+  Helpers — inject_Z_S_pos, inject_Z_S_neq_0, pos_Q_mul_nonzero,
+            four_n_neq_0, Q_div_swap
 
   Part I   — Definitions (no Qed)
 
@@ -565,7 +565,7 @@ Proof. exact p4_finiteness. Qed.
     grid_dx_example, diag_energy_2_9_0, optimal_L_2, energy_at_opt_2_0,
     scaled_energy_1_0, scaled_energy_3_0, scaled_energy_9_0, scaled_energy_3_1
 
-  Part III — Scaled energy formula (5):
+  Part III — Scaled energy formula (6):
     scaled_energy_formula, ground_scaled, ground_negative,
     excited_scaled, energy_increases_with_n, energy_closer_with_N
 
@@ -577,7 +577,7 @@ Proof. exact p4_finiteness. Qed.
     hydrogen_limit_ground/excited/n2, limit_negative,
     limit_increases, ionization, limit_ratio
 
-  Part VI  — Textbook comparison (5):
+  Part VI  — Textbook comparison (6):
     textbook_ground, textbook_excited, textbook_ratio,
     diagonal_honest, both_ground_negative, p4_finiteness
 

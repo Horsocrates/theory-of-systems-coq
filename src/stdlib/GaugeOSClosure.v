@@ -1,11 +1,11 @@
 (* GaugeOSClosure.v — Close gauge/ True using OS libs *)
 (* June 2026 HONEST SCOPE + UPGRADE: the os*_proved bundles below close the
    repo's True-placeholder backlog with TOY specializations (polynomial
-   analyticity, zero-distribution temperedness, concrete bounds).  The REAL
-   lattice-model OS content — analyticity/temperedness/SO(4)-invariance of
-   the FULL CORRELATION — lives in gauge/Formal{Analytic,Tempered,SO4}.v and
-   is re-exported below (gauge_os1/2/3_real, gauge_os_real_bundle), so that
-   "gauge OS closure" names the genuine content.  OS4/OS5 + the Wightman
+   analyticity, zero-distribution temperedness, concrete bounds).  The lemmas
+   gauge_os1/2/3_real below are about the FULL CORRELATION with the predicates of
+   gauge/Formal{Analytic,Tempered,SO4}.v.  Of these, is_tempered (boundedness)
+   has content; is_lattice_analytic and is_SO4_invariant hold for every
+   function, so OS1 and OS3 are not established here.  OS4/OS5 + the Wightman
    bundle: gauge/YangMillsSealed.v (ym_lattice_os_bundle). *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
@@ -55,34 +55,34 @@ Proof. exact mass_gap_positive_beta_1. Qed.
 Theorem gauge_gap_value : matrix_mass_gap 1 1 0 == 289 # 384.
 Proof. exact mass_gap_value_beta_1. Qed.
 
-(** All nine gaps *)
+(** One gap: positive, with the value 289/384 *)
 Theorem gauge_nine_gaps :
   0 < matrix_mass_gap 1 1 0 /\ matrix_mass_gap 1 1 0 == 289 # 384.
 Proof. split; [exact mass_gap_positive_beta_1 | exact mass_gap_value_beta_1]. Qed.
 
 (* ================================================================== *)
-(*  June 2026 — THE REAL LATTICE OS CONTENT (bridge upgrade)           *)
-(*  About the FULL CORRELATION of the lattice transfer chain, not      *)
-(*  the toy specializations above.                                     *)
+(*  June 2026 — STATEMENTS ABOUT THE FULL CORRELATION                 *)
+(*  of the lattice transfer chain, not the toy facts above.           *)
+(*  Only the second one, boundedness, has content.                    *)
 (* ================================================================== *)
 
-(** OS1 for the real correlation: lattice analyticity in beta *)
+(** Named OS1: the value is a fraction at each beta > 0 (holds for every function) *)
 Theorem gauge_os1_real : forall J j t_sep,
   is_lattice_analytic (fun beta => full_correlation J t_sep j beta 0).
 Proof. exact os1_formal. Qed.
 
-(** OS2 for the real correlation: temperedness at beta = 1 *)
+(** Named OS2: the correlation is bounded in t at beta = 1, for j = 0 and j = 1 *)
 Theorem gauge_os2_real : forall J j,
   j = 0%nat \/ j = 1%nat ->
   is_tempered (fun t => full_correlation J t j 1 0).
 Proof. exact os2_formal_at_1. Qed.
 
-(** OS3 for the real correlation: SO(4)-invariance *)
+(** Named OS3: equal separations give equal values (holds for every function) *)
 Theorem gauge_os3_real : forall J j beta M,
   is_SO4_invariant (fun t => full_correlation J t j beta M).
 Proof. exact os3_formal. Qed.
 
-(** The real-OS bundle for the full correlation (OS1 ∧ OS2 ∧ OS3) *)
+(** The three statements above together *)
 Theorem gauge_os_real_bundle :
   (forall J j t_sep,
     is_lattice_analytic (fun beta => full_correlation J t_sep j beta 0)) /\

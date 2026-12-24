@@ -1,7 +1,7 @@
-(** * HeHartreeFock.v -- 1-STO Hartree-Fock energy for helium
+(** * HeHartreeFock.v -- Energy of helium with one Slater function (above the HF limit)
     Elements: he_T_norm, he_V_norm, he_J_norm, he_E_HF, he_E_HF_value
-    Roles:    Exact Q computation of E_HF for He with alpha=27/16
-    Rules:    E_HF = 2T + 2V + J where T=a^2/2, V=-Za, J=5a/8
+    Roles:    Exact Q value for He with alpha=27/16; E_HF in the names means this energy
+    Rules:    E = 2T + 2V + J where T=a^2/2, V=-Za, J=5a/8
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -25,7 +25,7 @@ Definition he_V_norm (Z alpha : Q) : Q := -(Z) * alpha.
 (** Coulomb repulsion integral for same-exponent 1s: J = 5*alpha/8 *)
 Definition he_J_norm (alpha : Q) : Q := 5 * alpha / 8.
 
-(** Hartree-Fock total energy: E_HF = 2T + 2V + J *)
+(** Energy of two electrons in one Slater function: E = 2T + 2V + J *)
 Definition he_E_HF (Z alpha : Q) : Q :=
   2 * he_T_norm alpha + 2 * he_V_norm Z alpha + he_J_norm alpha.
 
@@ -43,14 +43,14 @@ Lemma he_J_value : he_J_norm he_alpha_1 == 135#128.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part III: Total HF energy                                          *)
+(*  Part III: Total energy of the one-function trial                  *)
 (* ================================================================== *)
 
 (** E_HF(He, alpha=27/16) = -729/256 exactly *)
 Lemma he_E_HF_value : he_E_HF he_Z he_alpha_1 == -(729#256).
 Proof. vm_compute. reflexivity. Qed.
 
-(** E_HF in decimal: -2.84766 *)
+(** In decimals -2.84766: the two lemmas put -729/256 between -2.85 and -2.84 *)
 Lemma he_E_HF_bound_lower : -(729#256) < -(284#100).
 Proof. lra. Qed.
 
@@ -83,15 +83,15 @@ Qed.
 
 Definition he_E_exact_approx : Q := -(29037#10000).
 
-(** HF energy is above exact (variational principle) *)
+(** The one-function energy is above the typed-in exact value *)
 Lemma he_E_HF_above_exact : he_E_exact_approx < he_E_HF he_Z he_alpha_1.
 Proof.
   assert (H1: he_E_HF he_Z he_alpha_1 == -(729#256)) by (vm_compute; reflexivity).
   unfold he_E_exact_approx. rewrite H1. lra.
 Qed.
 
-(** Error is less than 2% *)
-(** Relative error = 2989/154864 ~ 1.93% *)
+(** The typed-in relative error is less than 2% *)
+(** Relative error = 2989/154864 ~ 1.93% (typed in; no lemma derives it from the two energies) *)
 Definition he_hf_rel_error : Q := 2989#154864.
 
 Lemma he_hf_error_small : he_hf_rel_error < 2#100.
@@ -101,12 +101,12 @@ Lemma he_hf_error_positive : 0 < he_hf_rel_error.
 Proof. unfold he_hf_rel_error. lra. Qed.
 
 (* ================================================================== *)
-(*  Part VI: Virial theorem check                                      *)
+(*  Part VI: Ratios of the energy components                          *)
 (* ================================================================== *)
 
-(** For the optimal alpha: 2T/|V| should approach 1 (virial theorem).
-    2T = 729/256, 2|V| = 27/4 = 1728/256. Ratio = 729/1728 = 27/64.
-    Not exactly 1 because J shifts the virial from pure hydrogen. *)
+(** 2T = 729/256, 2|V| = 27/4 = 1728/256. Ratio = 729/1728 = 27/64.
+    This is not the virial relation. That relation is 2*(2T) = |2V + J|,
+    here 729/128 = 864/128 - 135/128: true at this alpha, not a lemma in the file. *)
 
 Definition he_virial_ratio : Q :=
   2 * he_T_norm he_alpha_1 / (-(2 * he_V_norm he_Z he_alpha_1)).
@@ -114,7 +114,7 @@ Definition he_virial_ratio : Q :=
 Lemma he_virial_value : he_virial_ratio == 27#64.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Including J: (2T + J) / |2V| for effective virial *)
+(** The ratio (2T + J) / |2V| (a number of the file, not a virial relation) *)
 Definition he_effective_virial : Q :=
   (2 * he_T_norm he_alpha_1 + he_J_norm he_alpha_1) /
   (-(2 * he_V_norm he_Z he_alpha_1)).

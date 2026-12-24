@@ -1,18 +1,18 @@
-(** * VibrationCore.v — Vibration = irresolvable tension between L1 and L5
-    Elements: restoring_force, next_state, velocity, phase_state, energy
-    Roles:    L1 (return to identity) + L5 (change takes time) → forced oscillation
-    Rules:    L1 alone → no oscillation. L5 alone → no oscillation. Both → MUST oscillate.
+(** * VibrationCore.v — the recursion next_state on rational numbers
+    E/R/R (intended): Elements = restoring_force, next_state, velocity, phase_state, energy,
+    Roles = L1 (return to identity) + L5 (change takes time), Rules = both give oscillation;
+    in the file: next_state at k = 0 and k = 2 from the pair (0, 1), energies at two points
     STATUS:   12 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    THE CORE INSIGHT:
+    THE READING (not a theorem of the file):
     L1: system = itself. Deviation delta != 0 → restoring force.
     L5: change takes time. Velocity persists through equilibrium.
-    At delta=0: velocity != 0 → overshoot → oscillation.
-    L1 cannot win (L5 prevents stopping). L5 cannot win (L1 prevents escape).
-    = ETERNAL COMPROMISE = VIBRATION.
+    In the file: k = 2, start (0, 1), the next values are 0, -1, 0, 1,
+    and the velocity at the first zero is -1.
 
-    VIBRATION IS A LOGICAL NECESSITY given L1 + L5 + perturbation.
+    That L1 and L5 together make the oscillation necessary is not proved
+    here: horizon.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith PeanoNat.
@@ -50,7 +50,7 @@ Definition total_energy_vib (k d_prev d_curr : Q) : Q :=
 (*  1. L1 WITHOUT L5 → NO VIBRATION                                 *)
 (* ================================================================ *)
 
-(** If change is instantaneous: delta jumps to 0 and STOPS. *)
+(** The statement is 0 == 0; the premise d > 0 is not used. *)
 Lemma L1_without_L5_no_vibration :
   forall d : Q, d > 0 ->
     let instant_return := 0 in
@@ -67,7 +67,7 @@ Lemma L5_without_L1_no_vibration :
   next_state 0 2 3 == 4.
 Proof. unfold next_state. repeat split; ring. Qed.
 
-(** k=0: monotone drift, never returns *)
+(** k=0, one step: the next value 2 is greater than 1 *)
 Lemma drift_never_returns :
   next_state 0 0 1 > 1.
 Proof. unfold next_state. lra. Qed.
@@ -88,7 +88,7 @@ Proof. unfold next_state. repeat split; ring. Qed.
 (*  4. VELOCITY NONZERO AT EQUILIBRIUM (THE TENSION)                 *)
 (* ================================================================ *)
 
-(** When delta crosses zero, velocity != 0 → MUST overshoot *)
+(** When delta reaches zero at k = 2, the velocity equals -1 *)
 Lemma velocity_nonzero_at_equilibrium :
   let d0 := 1 in
   let d1 := next_state 2 0 d0 in
@@ -103,10 +103,10 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  5. ENERGY PARTITION: L1 ↔ L5 EXCHANGE                           *)
+(*  5. ENERGY: POTENTIAL AND KINETIC PARTS AT TWO POINTS            *)
 (* ================================================================ *)
 
-(** At max displacement (delta=1, from rest): all potential *)
+(** At delta=1 after 0: potential 1 plus kinetic 1/2, together 3/2 *)
 Lemma energy_at_max : total_energy_vib 2 0 1 == 3 # 2.
 Proof. unfold total_energy_vib, kinetic_energy, potential_energy, velocity. vm_compute. reflexivity. Qed.
 

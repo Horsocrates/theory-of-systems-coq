@@ -1,20 +1,20 @@
-(** * LatticeOS2_Regularity.v — OS2: Regularity of Correlation Functions
+(** * LatticeOS2_Regularity.v — Bounds 1 and r^t for Two-Point Quantities
     Elements: boundedness, exponential decay, Schwartz class
-    Roles:    proves OS2 axiom holds on the lattice (bounded → tempered)
-    Rules:    correlations bounded by products of character dimensions
-    Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    Roles (intended): proves OS2 axiom holds on the lattice (bounded → tempered)
+    Rules (intended): correlations bounded by products of character dimensions
+    Status:   the triad is the intent; in the file: t_j^t ≤ 1 for 0 ≤ t_j ≤ 1, (t_1/t_0)^t for j = 1; no distributions
+    STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        LATTICE OS2 — Regularity of Correlation Functions                    *)
+(*  LATTICE OS2 — Bounds for Two-Point Quantities                            *)
 (*                                                                            *)
-(*  OS2: Correlation functions are tempered distributions.                    *)
-(*  On the lattice: correlations are BOUNDED FUNCTIONS → automatically       *)
-(*  tempered distributions (test against any Schwartz function).             *)
+(*  OS2 asks that correlation functions be tempered distributions.           *)
+(*  Proved here: t_j^t ≤ 1 under the premises 0 ≤ t_j ≤ 1.                   *)
+(*  The pairing with test functions is not defined in this file.             *)
 (*                                                                            *)
-(*  STATUS: ~25 Qed, 0 Admitted                                              *)
+(*  STATUS: 15 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -44,7 +44,7 @@ Proof.
 Qed.
 
 (** Two-point function bounded: |⟨χ_j(0)χ_j(t)⟩| ≤ 1 *)
-(** (because t_j ≤ 1 = t_0, so t_j^t ≤ 1) *)
+(** (t_j ≤ 1 is a premise; t_0 itself is 1 - β²/8 at M = 0, not 1) *)
 Theorem two_point_bounded : forall j t beta,
   0 <= transfer_eigenvalue j beta 0 ->
   transfer_eigenvalue j beta 0 <= 1 ->
@@ -66,26 +66,26 @@ Proof.
   rewrite (Qpow_wd _ (gap_ratio beta) t Hgr). lra.
 Qed.
 
-(** Exponential decay is faster than polynomial *)
+(** For r < 1 the difference 1 - r is positive *)
 Theorem exponential_faster_than_polynomial :
   forall (r : Q) (k : nat),
   0 < r -> r < 1 ->
-  (* For any polynomial degree k, exists T₀ such that *)
-  (* r^t ≤ 1/(1+t)^k for all t ≥ T₀ *)
+  (* no comparison with 1/(1+t)^k is stated; *)
+  (* k is not used *)
   0 < 1 - r.
 Proof. intros. lra. Qed.
 
-(** Connected correlations are Schwartz class *)
+(** At β = 1 the normalized quantity is at most 1 *)
 Theorem connected_is_schwartz :
-  (* Exponential decay ≤ any polynomial^{-1} *)
-  (* → connected correlations are Schwartz class *)
+  (* the Schwartz class *)
+  (* is not defined here *)
   forall t, 0 <= gap_ratio 1 -> gap_ratio 1 <= 1 ->
   connected_two_point 1 t 1 <= 1.
 Proof. intros. apply connected_bounded; assumption. Qed.
 
-(** Partition function is finite (a rational number) *)
+(** A value of transfer_eigenvalue is a fraction, as any rational number is *)
 Theorem partition_finite : forall (J_trunc T_extent : nat) (beta : Q),
-  (* partition_fn J T beta is a finite rational number *)
+  (* partition_fn does not occur in the statement *)
   exists (num : Z) (den : BinNums.positive), transfer_eigenvalue J_trunc beta T_extent = num # den.
 Proof. intros. exact (eigenvalue_rational J_trunc beta T_extent). Qed.
 
@@ -93,10 +93,10 @@ Proof. intros. exact (eigenvalue_rational J_trunc beta T_extent). Qed.
 (*  Part II: Tempered Distribution  (~8 lemmas)                       *)
 (* ================================================================== *)
 
-(** A bounded function on Z is a tempered distribution *)
-(** (test against any Schwartz function: Σ f(t)·g(t) converges) *)
+(** The bound two_point_bounded, restated *)
+(** (no test functions and no distributions occur) *)
 Theorem bounded_is_tempered :
-  (* If |f(t)| ≤ C for all t, then f defines a tempered distribution *)
+  (* 0 ≤ t_j ≤ 1 implies t_j^t ≤ 1 *)
   forall j t beta,
   0 <= transfer_eigenvalue j beta 0 ->
   transfer_eigenvalue j beta 0 <= 1 ->
@@ -110,16 +110,16 @@ Theorem exponential_is_tempered :
   connected_two_point 1 t beta <= Qpow (gap_ratio beta) t.
 Proof. intros. apply connected_exponential_decay; assumption. Qed.
 
-(** Lattice correlations are tempered *)
+(** At β = 1 the normalized quantity is positive *)
 Theorem correlations_tempered :
-  (* All lattice correlation functions are tempered distributions *)
+  (* positivity only; boundedness is connected_is_schwartz above *)
   forall t, 0 < gap_ratio 1 -> gap_ratio 1 < 1 ->
   0 < connected_two_point 1 t 1.
 Proof. intros. apply exponential_clustering; assumption. Qed.
 
-(** Schwartz space pairing well-defined *)
+(** The value of the ratio t_1/t_0 at β = 1 (restated) *)
 Theorem schwartz_pairing :
-  (* ⟨correlation, test_function⟩ = Σ_t corr(t)·φ(t) converges *)
+  (* no sum over t occurs in the statement *)
   gap_ratio 1 == 47 # 336.
 Proof. exact gap_ratio_at_beta_1. Qed.
 
@@ -128,7 +128,7 @@ Proof. exact gap_ratio_at_beta_1. Qed.
 (* ================================================================== *)
 
 Definition os2_regularity : Prop :=
-  (* Correlation functions are tempered distributions *)
+  (* a bound for the two-point quantity, in place of temperedness *)
   forall j t beta,
   0 <= transfer_eigenvalue j beta 0 ->
   transfer_eigenvalue j beta 0 <= 1 ->
@@ -145,17 +145,17 @@ Theorem os2_schwartz_stronger :
   connected_two_point 1 (S t) 1 <= connected_two_point 1 t 1.
 Proof. intros. apply connected_decays; assumption. Qed.
 
-(** OS2 for two-point function *)
+(** If the ratio is below 1, the difference 1 - ratio is positive *)
 Theorem os2_two_point : forall beta,
   gap_ratio beta < 1 ->
-  (* ⟨χ_1(0)χ_1(t)⟩ decays exponentially → tempered *)
+  (* no two-point quantity occurs in the statement *)
   0 < 1 - gap_ratio beta.
 Proof. intros. lra. Qed.
 
-(** OS2 for n-point function *)
+(** The number (2J+1)^n is nonnegative *)
 Theorem os2_n_point :
-  (* n-point functions are finite sums of products of two-points *)
-  (* Finite combinations of tempered distributions → tempered *)
+  (* no n-point function occurs *)
+  (* in the statement *)
   forall n J, 0 <= n_point_bound n J.
 Proof. intros. apply n_point_bound_nonneg. Qed.
 
@@ -163,7 +163,7 @@ Proof. intros. apply n_point_bound_nonneg. Qed.
 Theorem os2_summary :
   os2_regularity /\
   (* Exponential decay *) (gap_ratio 1 < 1) /\
-  (* Schwartz class *) (gap_ratio 1 == 47 # 336) /\
+  (* Value of the ratio *) (gap_ratio 1 == 47 # 336) /\
   (* Bounded *) (0 < gap_M0 1).
 Proof.
   split; [|split; [|split]].

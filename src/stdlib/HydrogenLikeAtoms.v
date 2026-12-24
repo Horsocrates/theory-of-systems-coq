@@ -1,7 +1,7 @@
 (** * HydrogenLikeAtoms.v — Hydrogen-like atom matrix elements as ToS System
     Elements: H_atom matrix, E1_scaled energy levels, diagonal/off-diagonal entries
-    Roles:    Tridiagonal Hamiltonian encodes atomic structure; Z-scaling reveals universality
-    Rules:    Zero-gate on diagonal (Z-dependent), off-diagonal universal, scaling < 1%
+    Roles:    A tridiagonal table; the factor Z^2 is put on the diagonal by definition
+    Rules:    Diagonal ratios 4 and 9; off-diagonal free of Z; three typed-in energies
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -15,8 +15,8 @@ Open Scope Q_scope.
 (*  Part I: Hydrogen-like atom Hamiltonian matrix element              *)
 (* ================================================================== *)
 
-(** H_atom(M,Z,K,i,j): tridiagonal Hamiltonian for Z-electron atom
-    in M-dimensional basis. Diagonal = -(Z^2)*(2K+1)/((K+1)^2*K^2) approx,
+(** H_atom(M,Z,K,i,j): tridiagonal table for nuclear charge Z
+    and size M. Diagonal = -(Z^2)*(1 - 1/(4*(K+1)^2)), the same for all i,
     Off-diagonal (|i-j|=1) = 1/(2*M^2). *)
 
 Definition H_atom (M Z K i j : nat) : Q :=
@@ -52,7 +52,7 @@ Lemma H_Z3_diag0 : H_atom 4 3 0 0 0 == -(27#4).
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part III: Off-diagonal elements — universal for all Z              *)
+(*  Part III: Off-diagonal place (0,1) — the same for all Z           *)
 (* ================================================================== *)
 
 Lemma offdiag_01_M4 : H_atom 4 1 0 0 1 == 1#32.
@@ -63,7 +63,7 @@ Lemma offdiag_same_Z : forall Z1 Z2 : nat,
 Proof. intros. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part IV: E1_scaled — first energy level scaled by Z^2              *)
+(*  Part IV: E1_scaled — typed-in numbers meant as E1 / Z^2           *)
 (* ================================================================== *)
 
 Definition E1_scaled (Z : nat) : Q :=
@@ -82,7 +82,7 @@ Lemma E1_scaled_Z2 : E1_scaled 2 == -(9994#10000).
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part V: Scaling accuracy — |E1_scaled(Z) - (-1)| < 1/100          *)
+(*  Part V: The typed-in numbers are within 1/100 of -1               *)
 (* ================================================================== *)
 
 Lemma scaling_Z1 : Qabs (E1_scaled 1 - (-(1))) < 1#100.

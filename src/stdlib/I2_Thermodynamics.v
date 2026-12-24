@@ -1,7 +1,7 @@
-(** * I2_Thermodynamics.v -- Thermodynamics from Process Path Integral
-    Elements: energy_from_Z, heat_capacity, phase_crossover
-    Roles:    U = <S>/beta, C = dU/dT, phase transitions = crossover on lattice
-    Rules:    All observables computed from Z; connects to ProcessSpecificHeat
+(** * I2_Thermodynamics.v -- Formulas named after thermodynamic quantities
+    Elements: internal_energy_from_obs, heat_capacity, temperature, second_diff
+    Roles:    U := beta * obs, C := beta^2 * second difference, T := 1/beta
+    Rules:    signs and symmetries for given numbers; Z is not built, no phase statement
     Status:   complete
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -22,8 +22,8 @@ Open Scope Q_scope.
 (*  Part I: Internal Energy                                            *)
 (* ================================================================== *)
 
-(** Internal energy: U = -d(ln Z)/d(beta) ~ <S>
-    Discrete: U(beta) = beta * observable *)
+(** Named internal energy (U = -d(ln Z)/d(beta) is the usual meaning).
+    Here: U(beta) = beta * observable, for a given number *)
 Definition internal_energy_from_obs (beta obs : Q) : Q := beta * obs.
 
 (** U is positive for positive beta and positive observable *)
@@ -48,8 +48,8 @@ Qed.
 (*  Part II: Heat Capacity                                             *)
 (* ================================================================== *)
 
-(** Heat capacity: C = dU/dT = -beta^2 * dU/dbeta
-    Discrete: C(beta) = beta^2 * (U(beta+h) - 2*U(beta) + U(beta-h)) / h^2 *)
+(** Named heat capacity: beta^2 * (f(beta+h) - 2*f(beta) + f(beta-h)) / h^2.
+    This is the usual C when f = ln Z; for f = U the usual formula has a first difference *)
 Definition heat_capacity (U_plus U_mid U_minus beta h : Q) : Q :=
   beta * beta * (U_plus - 2 * U_mid + U_minus) / (h * h).
 
@@ -63,7 +63,7 @@ Proof.
   rewrite Heq. reflexivity.
 Qed.
 
-(** Concrete: C(beta=2) with U values from plaquette data *)
+(** The definition unfolded at beta=2, h=1 for three numbers beta * plaquette *)
 (** U(1)=1*9/20=9/20, U(2)=2*19/27=38/27, U(3)=3*489/578=1467/578 *)
 (** C(2)=4*(1467/578-2*38/27+9/20)/1 *)
 Lemma heat_capacity_b2_step :
@@ -106,13 +106,13 @@ Qed.
 (*  Part III: Phase Crossover on Finite Lattice                        *)
 (* ================================================================== *)
 
-(** On a finite lattice, no true phase transition: only crossover *)
-(** Crossover = peak in C(beta) *)
+(** A peak among three values; intended for a crossover on a finite lattice *)
+(** (a definition only: no lemma of this file uses it) *)
 Definition is_crossover_peak (C_left C_peak C_right : Q) : Prop :=
   C_left < C_peak /\ C_right < C_peak.
 
-(** In 1+1D: C is smooth everywhere (no phase transition) *)
-(** We verify C changes sign of second derivative near crossover *)
+(** Second difference of three values *)
+(** (no statement about smoothness or a change of sign is proved here) *)
 Definition second_diff (f_minus f_mid f_plus : Q) : Q :=
   f_plus - 2 * f_mid + f_minus.
 
@@ -129,9 +129,9 @@ Proof.
   lra.
 Qed.
 
-(** Connection to ProcessSpecificHeat: our C matches *)
-(** discrete_specific_heat u_p u_m u_0 beta delta =
-    beta^2 * (u_p - 2*u_0 + u_m) / delta^2 *)
+(** The same formula as in process/ProcessSpecificHeat.v (not imported here): *)
+(** discrete_specific_heat u_plus u_mid u_minus beta delta =
+    beta^2 * (u_plus - 2*u_mid + u_minus) / delta^2 *)
 Lemma heat_capacity_matches : forall U_p U_m U_0 beta h,
   heat_capacity U_p U_0 U_m beta h ==
   beta * beta * second_diff U_m U_0 U_p / (h * h).
@@ -150,7 +150,7 @@ Proof.
 Qed.
 
 (** Free energy F = U - T*S_entropy *)
-(** For now, verify the thermodynamic identity *)
+(** Placeholder: both sides are the same expression *)
 Lemma thermo_identity : forall U T S_ent,
   U - T * S_ent == U - T * S_ent.
 Proof. intros. ring. Qed.

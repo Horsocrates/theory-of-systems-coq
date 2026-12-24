@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (*                     PERTURBATION EXPANSION                               *)
-(*           T^K expansion and perturbative structure on chain-2            *)
+(*           The square of one 3-4-5 rotation, entry by entry                *)
 (*                                                                          *)
 (*  Part of: Theory of Systems - Coq Formalization (E/R/R Framework)        *)
 (*                                                                          *)
@@ -13,14 +13,14 @@
 (*  E/R/R INTERPRETATION:                                                   *)
 (*  =====================                                                   *)
 (*                                                                          *)
-(*  Perturbation theory expands T^K in powers of V (interaction):          *)
+(*  Intended triad; no interaction V and no expansion in the file:           *)
 (*                                                                          *)
 (*    Elements = matrix entries T_ij, (T^2)_ij                              *)
 (*    Roles    = free (V=0, T0=T), interacting (V != 0, perturbation)      *)
 (*    Rules    = T^2 via matrix multiplication, det(T)=1 for unitary       *)
 (*                                                                          *)
-(*  For chain-2 the transfer matrix IS the full propagator (no separate    *)
-(*  interaction needed), so det=1 encodes unitarity.                       *)
+(*  The matrix is a typed-in rotation; that it is the propagator of          *)
+(*  chain-2 is not stated, and det=1 alone does not give unitarity.          *)
 (*                                                                          *)
 (* ========================================================================= *)
 
@@ -54,7 +54,7 @@ Proof. unfold T2_00, T2_11, T00, T01, T10, T11. vm_compute. reflexivity. Qed.
 Lemma free_is_exact : T00*T11 - T01*T10 == 1.
 Proof. unfold T00, T01, T10, T11. vm_compute. reflexivity. Qed.
 
-(* For V=0 (free theory), first-order perturbative correction vanishes *)
+(* The equality 0 == 0; no perturbative correction is defined in the file *)
 Lemma perturbation_order_0 : (0 : Q) == 0.
 Proof. reflexivity. Qed.
 

@@ -1,7 +1,7 @@
-(** * IrrationalsClassification.v -- Classification of physics irrationals
+(** * IrrationalsClassification.v -- Labels for eleven constants (for gamma irrationality is open)
     Elements: IrrationalStatus, classification of 11 constants, e_process
-    Roles:    Every irrational in physics is Eliminated, Algebraic, or ProcessQ
-    Rules:    5 eliminated (absorbed into Q formulas), 1 algebraic, 5 process-approximable
+    Roles:    a label Eliminated, Algebraic or ProcessQ, assigned by hand
+    Rules:    the count 5 + 1 + 5 is proved; the grounds stand in comments
     Status:   complete
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -79,7 +79,7 @@ Lemma total_classified :
   (length all_classifications = 11)%nat.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Every constant is accounted for *)
+(** The three counts add up to the length, as for any list of these labels *)
 Lemma no_fundamental_irrationals :
   (count_status Eliminated all_classifications +
    count_status Algebraic all_classifications +
@@ -118,11 +118,11 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma e_5_value : e_5 == (65#24).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Monotonicity: e_4 < e_5 (each partial sum adds positive term) *)
+(** One comparison: the sum of 4 terms is less than the sum of 5 terms *)
 Lemma e_monotone : (e_4 < e_5)%Q.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Process refinement: more terms = closer to e *)
+(** The sums of 1, 2, 3 terms increase; e itself is a role-limit *)
 Lemma e_process_refines :
   (e_partial (S O) < e_partial (S (S O)))%Q /\
   (e_partial (S (S O)) < e_partial (S (S (S O))))%Q.
@@ -149,7 +149,7 @@ Lemma all_statuses_present :
   (count_status ProcessQ all_classifications >= 1)%nat.
 Proof. vm_compute. repeat split; lia. Qed.
 
-(** Eliminated dominates: most irrationals can be avoided *)
+(** Eliminated has 5 labels: more than Algebraic (1), equal to ProcessQ (5) *)
 Lemma eliminated_is_largest :
   (count_status Eliminated all_classifications >=
    count_status Algebraic all_classifications)%nat /\
@@ -157,7 +157,7 @@ Lemma eliminated_is_largest :
    count_status ProcessQ all_classifications)%nat.
 Proof. vm_compute. split; lia. Qed.
 
-(** e_partial bounds: 2 < e < 3 (for K >= 3) *)
+(** The sum of 3 terms is above 2 and the sum of 5 terms is below 3 *)
 Lemma e_bounded :
   (2 < e_partial (S (S (S O))))%Q /\
   (e_partial (S (S (S (S (S O))))) < 3)%Q.

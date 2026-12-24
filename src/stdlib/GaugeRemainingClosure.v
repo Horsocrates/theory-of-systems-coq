@@ -10,7 +10,7 @@ From ToS Require Import gauge.GapRatio.
 From ToS Require Import gauge.TransferMatrixProof.
 From ToS Require Import gauge.ProofClosure.
 
-(** RGContraction: β increases under RG *)
+(** The ratio t1/t0 at beta = 1 and beta = 2 lies between 0 and 1 *)
 Theorem gauge_beta_increases :
   0 < gap_ratio 1 /\ gap_ratio 1 < 1 /\
   0 < gap_ratio 2 /\ gap_ratio 2 < 1.
@@ -22,7 +22,7 @@ Proof.
   - exact gap_ratio_lt1_beta_2.
 Qed.
 
-(** 3×3 eigenvalue gap at K=8 *)
+(** A subtraction of two typed-in fractions: 16/9 - 3/2 = 5/18 *)
 Theorem gauge_3x3_gap : (16#9) - (3#2) == 5 # 18.
 Proof. ring. Qed.
 
@@ -30,7 +30,7 @@ Proof. ring. Qed.
 Theorem gauge_gap_beta2 : matrix_mass_gap 1 2 0 == 1 # 24.
 Proof. exact mass_gap_value_beta_2. Qed.
 
-(** UniversalityClass: both actions give gap > 0 *)
+(** The gap of the same model is positive at beta = 1 and at beta = 2 *)
 Theorem gauge_both_gaps :
   0 < matrix_mass_gap 1 1 0 /\ 0 < matrix_mass_gap 1 2 0.
 Proof.

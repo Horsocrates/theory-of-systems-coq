@@ -1,7 +1,7 @@
-(** * A2_ProcessKTheory.v — K₀ group from projective modules as ToS System
+(** * A2_ProcessKTheory.v — Pairs of ranks and their difference as ToS System
     Elements: K0Class, k0_rank, k0_add, projective_rank, k0_neg
-    Roles:    K₀ = formal differences [P]-[Q], rank homomorphism K₀ → Z
-    Rules:    rank(P⊕Q) = rank(P) + rank(Q), rank respects equivalence
+    Roles:    a pair (n, m) stands for [P]-[Q] of free modules; rank = n - m in Z
+    Rules:    rank is additive; equality of classes is not defined, only of ranks
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -22,7 +22,7 @@ Open Scope Q_scope.
 (** Projective rank: dimension of a free ProcessVec module *)
 Definition projective_rank (n : nat) : nat := n.
 
-(** Two modules are stably equivalent when P⊕Rᵃ ≅ Q⊕Rᵇ *)
+(** P⊕Rᵃ ≅ Q⊕Rᵇ for some a, b; for ranks this holds for every n and m *)
 Definition stably_equiv (n m : nat) : Prop :=
   exists a b : nat, (n + a = m + b)%nat.
 
@@ -82,7 +82,7 @@ Qed.
 Lemma k0_rank_zero : k0_rank k0_zero = 0%Z.
 Proof. unfold k0_rank, k0_zero. simpl. lia. Qed.
 
-(** Addition is commutative *)
+(** The rank of a sum does not depend on the order *)
 Lemma k0_add_comm : forall c1 c2,
   k0_rank (k0_add c1 c2) = k0_rank (k0_add c2 c1).
 Proof.
@@ -126,7 +126,7 @@ Definition k0_virtual : K0Class := mkK0 3 1.
 Lemma k0_virtual_rank : k0_rank k0_virtual = 2%Z.
 Proof. vm_compute. reflexivity. Qed.
 
-(** K₀ group structure verified *)
+(** Three facts on ranks: zero, sum, sum with the negative *)
 Theorem k0_group_structure :
   k0_rank k0_zero = 0%Z /\
   (forall c1 c2, k0_rank (k0_add c1 c2) = (k0_rank c1 + k0_rank c2)%Z) /\

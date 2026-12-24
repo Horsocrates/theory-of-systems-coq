@@ -1,7 +1,7 @@
-(** * QEigenvalueTheorem.v -- Eigenvalues of Q-matrices are algebraic
+(** * QEigenvalueTheorem.v -- 2x2 trace, determinant, discriminant; H energy
     Elements: char_poly coefficients, hydrogen 1s energy, discriminant
-    Roles:    Q-matrix eigenvalues are roots of Q-polynomial -> algebraic
-    Rules:    1-basis: E = (T+V)/S in Q; 2-basis: roots of Q-quadratic
+    Roles:    coefficients of the Q-polynomial; its roots are not treated here
+    Rules:    1-basis: E = (T+V)/S = -1/2; 2-basis: one discriminant 37/64
     Status:   complete
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -41,7 +41,7 @@ Definition hydrogen_1s_energy : Q :=
 Lemma hydrogen_1s_E : hydrogen_1s_energy == -(1#2).
 Proof. vm_compute. reflexivity. Qed.
 
-(** The exact hydrogen ground state is -1/2 Hartree! This is exact. *)
+(** The value -1/2 computed above is negative *)
 Lemma hydrogen_energy_negative : (hydrogen_1s_energy < 0)%Q.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -53,7 +53,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: 2x2 eigenvalue theorem                                   *)
+(*  Part III: 2x2 example: trace, determinant, discriminant           *)
 (* ================================================================== *)
 
 (** Concrete 2x2 Fock matrix example:
@@ -74,15 +74,15 @@ Lemma discriminant_example :
   discriminant_2x2 F11_example F12_example F12_example F22_example == (37#64).
 Proof. vm_compute. reflexivity. Qed.
 
-(** The discriminant is in Q, so eigenvalues are (trace +/- sqrt(disc))/2.
-    Since disc in Q, sqrt(disc) is algebraic over Q.
-    Therefore eigenvalues are algebraic. *)
+(** With this discriminant the eigenvalues are (trace +/- sqrt(disc))/2;
+    sqrt(disc) is a role-limit when disc is not a square.
+    That the eigenvalues are algebraic is not proved here. *)
 
 (** For the eigenvalue to be rational, we need disc to be a perfect square in Q *)
 Definition disc_is_perfect_square (disc : Q) : Prop :=
   exists r : Q, r * r == disc.
 
-(** When disc IS a perfect square, eigenvalues are in Q *)
+(** Two rationals with the sum tr exist; the square premise is not used *)
 Lemma eigenvalues_rational_when_perfect_square :
   forall tr disc : Q,
   disc_is_perfect_square disc ->
@@ -94,7 +94,7 @@ Proof.
   field.
 Qed.
 
-(** Eigenvalue algebraicity: char poly has Q coefficients *)
+(** The three coefficients exist and are named; no eigenvalue is mentioned *)
 Lemma eigenvalue_algebraic_general :
   forall F11 F12 F21 F22 : Q,
   exists (a2 a1 a0 : Q),
@@ -143,7 +143,7 @@ Qed.
 Lemma he_repulsion_Q : ee_F0_1s 1 == (5#8).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Total energy for He (simplified): T + V_ne + V_ee *)
+(** T + V_ne + V_ee with 5/8 divided by the overlap 1/4; not the He energy *)
 Definition helium_approx_energy : Q :=
   2 * (kinetic_s 1 1 / overlap_s 1 1) +
   2 * (nuclear_s 2 1 1 / overlap_s 1 1) +

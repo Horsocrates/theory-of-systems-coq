@@ -1,7 +1,7 @@
 (** * OscillatorComparison.v — Box vs Oscillator Spectral Comparison
     Elements: Box (path graph) and oscillator trace values
-    Roles:    Compare spectral invariants: box tr2=2(K-1), osc tr2=K(K-1)
-    Rules:    Oscillator always exceeds box; discriminant comparison (5 vs 92)
+    Roles:    Compare tr2 of the chain (computed) and of the oscillator (typed-in table)
+    Rules:    Oscillator exceeds box at K=3 and K=5; discriminants at K=4: 22 and 92
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -42,7 +42,7 @@ Lemma trace_comparison_K5 :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  RATIO: osc_tr2 / box_tr2 = K/2                                     *)
+(*  RATIO: osc_tr2 / box_tr2 = K/2, checked at K=3 and K=5            *)
 (* ================================================================== *)
 
 Lemma ratio_K3 : inject_Z (osc_tr2 3) / traceN 3 (matN_pow 3 (tridiag_box 3) 2) == (3#2).
@@ -64,7 +64,7 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 (*  DISCRIMINANT COMPARISON                                             *)
 (*  Box disc_K4: tr2^2 - tr4 = 36-14 = 22                              *)
-(*  Osc disc_K4: tr2^2 - tr4 = 144-52 = 92                             *)
+(*  Osc disc_K4: 144-52 = 92 (52 is typed in; recomputation gives 60) *)
 (* ================================================================== *)
 
 Definition box_disc_K4 : Q :=

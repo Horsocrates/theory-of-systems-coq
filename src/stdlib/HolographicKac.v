@@ -1,6 +1,6 @@
 (** * HolographicKac.v — Boundary vs Interior on Lattice (Kac-style Counting)
     Elements: boundary_sites, interior_sites, total_sites, boundary_fraction
-    Roles:    On an NxN lattice, boundary dominates at small N; fraction -> 0 as N -> inf
+    Roles:    Edge and interior of an NxN lattice; edge > interior at N = 3; fraction at N = 10
     Rules:    boundary = 4(N-1), interior = (N-2)^2, total = N^2; concrete checks
     Status:   complete
     STATUS: 9 Qed, 0 Admitted, 0 axioms
@@ -36,7 +36,7 @@ Lemma total_N10 : total_sites 10%nat = 100%nat.
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part II: Boundary Dominance for Small Lattices                     *)
+(*  Part II: Boundary Against Interior at N = 3 and N = 2             *)
 (* ================================================================== *)
 
 (** For N=3, boundary sites (8) exceed interior sites (1). *)

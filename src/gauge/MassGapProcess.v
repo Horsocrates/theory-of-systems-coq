@@ -1,11 +1,11 @@
 (* ========================================================================= *)
 (*        MASS GAP PROCESS — Projective + Spectral Structure                 *)
 (*                                                                            *)
-(*  Transfer matrix as QObservable: discrete spectrum via finite_dim_discrete.*)
-(*  Gauge theory as ProjSys: tower of lattice refinements.                   *)
-(*  Mass gap monotonicity and scaling analysis.                              *)
-(*                                                                            *)
-(*  STATUS: ~20 Qed, 0 Admitted                                              *)
+(*  Transfer matrix as QObservable: the constant sequence of one matrix.     *)
+(*  A ProjSys with the same Q at each level; lattice refinements: horizon.   *)
+(*  Mass gap 2 - β/4: decreasing, positive below 8, small near 8.            *)
+(*                                                                           *)
+(*  STATUS: 11 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
@@ -70,7 +70,7 @@ Qed.
 (*  PART II: Mass gap as spectral gap                                         *)
 (* ========================================================================= *)
 
-(** Spectral gap = ratio λ₁/λ₀ *)
+(** Placeholder for λ₁/λ₀: the value is λ₁ itself; not used below *)
 Definition spectral_ratio (beta : Q) : Q :=
   transfer_eigenvalue_1 beta * (1 # 1) (* placeholder: avoid Qdiv *).
 
@@ -92,9 +92,9 @@ Proof.
   unfold mass_gap_2x2 in Hgap. lra.
 Qed.
 
-(** Correlation length: inverse mass gap *)
+(** Placeholder for the correlation length: the constant 1 *)
 Definition correlation_length (beta : Q) : Q :=
-  1 * (1 # 1). (* Formal placeholder: 1/m needs real log *)
+  1 * (1 # 1). (* The quantity 1/m needs a logarithm: a role-limit *)
 
 Lemma correlation_length_positive : forall beta,
   0 < correlation_length beta.
@@ -106,8 +106,8 @@ Qed.
 (*  PART III: Gauge ProjSys — tower of lattice refinements                    *)
 (* ========================================================================= *)
 
-(** At each level n, the gauge configuration lives in Q^(links) = Q.
-    Projective system: const_sys over Q with Qeq. *)
+(** The same set Q at each level n, with the identity as projection
+    (const_sys over Q with Qeq); the number of links does not enter. *)
 Definition gauge_projsys : ProjSys :=
   const_sys Q Qeq Qeq_refl Qeq_sym Qeq_trans.
 
@@ -133,16 +133,16 @@ Qed.
 (** Mass gap in lattice units: m_lat = mass_gap *)
 Definition mass_gap_lattice (beta : Q) : Q := mass_gap_2x2 beta.
 
-(** Continuum limit: as β → 8 (critical), gap → 0 *)
+(** Near β = 8 the gap is small: for each eps some β < 8 has gap < eps *)
 Lemma continuum_limit_gap : forall eps,
   0 < eps ->
   exists beta, 0 < beta /\ beta < 8 /\ mass_gap_2x2 beta < eps.
 Proof.
   intros eps Heps.
-  (* Choose beta close to 8: β = 8 - 2ε for small ε *)
-  (* mass_gap(β) = 2 - β/4 = 2 - (8-2ε)/4 = 2 - 2 + ε/2 = ε/2 < ε *)
-  (* But we need 0 < β < 8. Use β = 8 - min(1, 2ε) approach *)
-  (* Simpler: just pick β = 8 - 1 = 7 if eps > 1/4, else argue directly *)
+  (* mass_gap(β) = 2 - β/4, so near β = 8 it is a quarter of 8 - β. *)
+  (* Two cases keep β inside (0, 8): *)
+  (* eps > 1: take β = 7; *)
+  (* eps ≤ 1: take β = 8 - 3*eps. *)
   destruct (Qlt_le_dec 1 eps) as [Hbig | Hsmall].
   - (* eps > 1: gap at β=7 is 2-7/4 = 1/4 < 1 < eps *)
     exists 7. split; [lra |]. split; [lra |].
@@ -153,7 +153,7 @@ Proof.
     unfold mass_gap_2x2, transfer_eigenvalue_0, transfer_eigenvalue_1. lra.
 Qed.
 
-(** Confinement at strong coupling *)
+(** For β ≤ 1 the gap is at least 3/2 *)
 Lemma strong_coupling_large_gap : forall beta,
   0 < beta -> beta <= 1 ->
   (3 # 2) <= mass_gap_2x2 beta.
@@ -183,7 +183,7 @@ Theorem mass_gap_process_summary :
   (* Distinct eigenvalues *)
   (forall beta, 0 < beta -> beta < 8 ->
     ~ (transfer_eigenvalue_0 beta == transfer_eigenvalue_1 beta)) /\
-  (* Projective system exists *)
+  (* The projection of the constant system is the identity *)
   (forall n (x : ps_obj gauge_projsys (S n)),
     ps_eq gauge_projsys n (ps_proj gauge_projsys n x) x) /\
   (* Continuum limit *)
@@ -202,7 +202,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~20 Qed, 0 Admitted                                                       *)
+(*  11 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: transfer_const_cauchy, transfer_obs_at_k (2)                     *)
 (*  Part II: spectral_gap_shrinks, mass_gap_implies_distinct,                *)

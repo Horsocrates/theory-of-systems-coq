@@ -1,12 +1,12 @@
 (* ========================================================================= *)
 (*        DOMAIN WALLS — Binary String Combinatorics for Strip Model          *)
 (*                                                                            *)
-(*  For s in {0,1}^N: domain walls d(s) = #{i : s_i != s_{i+1}}.            *)
-(*  d(s) ranges from 0 (uniform) to N-1 (alternating).                      *)
-(*  At beta=8: eigenvalue = (1/4)^{d(s)}.                                   *)
-(*  Since d in N, min nonzero d = 1 -> gap = 1 - 1/4 = 3/4.                *)
-(*                                                                            *)
-(*  STATUS: ~42 Qed, 0 Admitted                                              *)
+(*  For s in {0,1}^N: domain walls d(s) = #{i : s_i != s_{i+1}}.             *)
+(*  Uniform strings have 0 walls, alternating ones N-1 (bound: not proved).  *)
+(*  (1/4)^{d(s)} is used in StripSpectrum.v, (1/2)^{d(s)} in StripTransfer.v.*)
+(*  Since d in N, d is 0 or at least 1: next to 1 stands 1/4, a step of 3/4. *)
+(*                                                                           *)
+(*  STATUS: 37 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -344,7 +344,7 @@ Proof.
   split; apply one_boundary_walls; lia.
 Qed.
 
-(** Alternating gives maximum walls *)
+(** An alternating string of length n has n-1 walls (restated) *)
 Theorem alternating_max : forall n start,
   (2 <= n)%nat ->
   domain_walls (alternating start n) = (n - 1)%nat.
@@ -354,7 +354,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~42 Qed, 0 Admitted                                                       *)
+(*  37 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: all_same_length, bdiff_sym, bdiff_same, bdiff_negb (4)           *)
 (*  Part II: domain_walls_all_false, domain_walls_all_true (2)               *)

@@ -2,10 +2,10 @@
 (*        THE WALL THEOREM — Complete obstruction + P4 resolution            *)
 (*                                                                           *)
 (*  Combines gap decay, correction impossibility, topological obstruction    *)
-(*  into a single Wall Theorem. Shows P4 (process) interpretation resolves  *)
-(*  the problem: gap process is everywhere positive.                         *)
+(*  into a single Wall Theorem. In the process reading (P4) the gap is       *)
+(*  positive at every stage, while its values go to 0 in this model.         *)
 (*                                                                           *)
-(*  STATUS: ~18 Qed, 0 Admitted                                              *)
+(*  STATUS: 11 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -31,7 +31,7 @@ From ToS Require Import gauge.TopologicalObstruction.
 (** ★ THE WALL THEOREM ★
     Everything we can prove, and the exact point where we stop. *)
 Theorem the_wall :
-  (* 1. Exact RG: β_k = 8 - (8-β)/2^k → 8 *)
+  (* 1. Exact RG: β_k = 8 - (8-β)/2^k does not decrease in k *)
   (forall beta (k : nat), 0 < beta -> beta < 8 ->
     beta_k beta k <= beta_k beta (S k)) /\
   (* 2. Gap at critical coupling is zero *)
@@ -44,7 +44,7 @@ Theorem the_wall :
     ~ exists delta, rg_compatible beta delta /\ preserves_gap delta m) /\
   (* 5. String tension paradox: σ > 0 but gap = 0 at β=8 *)
   (0 < string_tension 8 /\ su2_mass_gap 8 == 0) /\
-  (* 6. Model is topologically trivial *)
+  (* 6. The string tension is positive at every β > 0 *)
   (forall beta, 0 < beta -> 0 < string_tension beta).
 Proof.
   split; [exact beta_k_increasing |].
@@ -59,15 +59,15 @@ Qed.
 (*  PART II: Beyond the wall                                                  *)
 (* ========================================================================= *)
 
-(** Four paths beyond the wall *)
+(** Four facts; the paths beyond the wall themselves are the horizon *)
 Theorem beyond_the_wall :
-  (* Path 1: Non-local action (instantons, Wilson loops > area) *)
+  (* 1: σ > 0 (a non-local action is not treated here) *)
   (forall beta, 0 < beta -> 0 < string_tension beta) /\
-  (* Path 2: Larger K — K > 2 transfer matrices *)
+  (* 2: the K = 2 gap is 0 at β = 8 (K > 2 is not treated here) *)
   (su2_mass_gap 8 == 0) /\
-  (* Path 3: Modified RG — asymptotic freedom changes the flow *)
+  (* 3: the gap is positive at each stage (same RG) *)
   (forall beta (k : nat), 0 < beta -> beta < 8 -> 0 < su2_gap_at_k beta k) /\
-  (* Path 4: P4 interpretation — process view *)
+  (* 4: the orbit of β is Cauchy *)
   (forall K beta, 0 < beta -> beta < 8 -> is_cauchy (exact_rg_orbit K beta)).
 Proof.
   split; [exact string_tension_positive |].
@@ -88,12 +88,12 @@ Proof.
   exact su2_gap_positive_all_k.
 Qed.
 
-(** P4 interpretation: under process view, mass gap exists *)
+(** P4 reading: the gap as a process, positive at every stage *)
 Theorem p4_interpretation :
-  (* Under P4: "mass gap exists" = "gap process is positive at every stage" *)
-  (* This IS satisfied by our model *)
+  (* The reading: a mass gap means a positive gap at every stage; *)
+  (* this property holds for the model *)
   (forall beta (k : nat), 0 < beta -> beta < 8 -> 0 < su2_gap_at_k beta k) /\
-  (* The gap process is Cauchy *)
+  (* The orbit of β is Cauchy *)
   (forall K beta, 0 < beta -> beta < 8 ->
     is_cauchy (exact_rg_orbit K beta)).
 Proof.
@@ -103,18 +103,18 @@ Qed.
 
 (** P4 vs standard interpretation *)
 Theorem p4_vs_standard :
-  (* Standard: gap = lim_{k→∞} su2_gap(k) > 0 ? — OPEN (gap → 0 in our model) *)
+  (* Standard question for the model: is the limit > 0? NO, the gap → 0 *)
   (* P4: gap(k) > 0 for all k ? — YES, proved *)
-  (* The difference: P4 replaces "completed infinite limit" with "process" *)
+  (* The difference: a limit value against a property of every stage *)
   forall beta (k : nat), 0 < beta -> beta < 8 -> 0 < su2_gap_at_k beta k.
 Proof. exact su2_gap_positive_all_k. Qed.
 
 (** Wall location: local action + topological triviality *)
 Theorem wall_location :
-  (* The wall = exactly where local action + topological triviality stop *)
+  (* The two facts at β = 8 *)
   (* Our model: gap > 0 at every finite k, but gap → 0 in the limit *)
-  (* Real YM: gap > 0 ALSO in the limit (confinement) *)
-  (* Difference: instantons + asymptotic freedom stabilize the gap *)
+  (* The gap of real YM in the limit is not treated here: horizon *)
+  (* So is the role of instantons and asymptotic freedom *)
   su2_mass_gap 8 == 0 /\ 0 < string_tension 8.
 Proof. split; [exact su2_gap_at_8 | exact (proj1 tension_gap_paradox)]. Qed.
 
@@ -151,7 +151,7 @@ Qed.
 (*  PART IV: The Wall Theorem — complete summary                              *)
 (* ========================================================================= *)
 
-(** RG process is well-defined *)
+(** The value is a fraction num # den (true of every number of type Q) *)
 Theorem rg_well_defined : forall K (k : nat) beta,
   exists (num : Z) (den : BinNums.positive), exact_rg K k beta = num # den.
 Proof.
@@ -196,7 +196,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~18 Qed, 0 Admitted                                                       *)
+(*  11 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: the_wall (1)                                                     *)
 (*  Part II: beyond_the_wall (1)                                              *)

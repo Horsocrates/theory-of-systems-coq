@@ -1,7 +1,7 @@
-(** * ShorFactor15.v -- Shor's Algorithm for Factoring 15 as ToS System
-    Elements: pow7_mod15 (modular exponentiation), period, factors
+(** * ShorFactor15.v -- Factors of 15 from a table of 7^x mod 15
+    Elements: pow7_mod15 (a typed-in table by x mod 4), period, factors
     Roles:    7^x mod 15 has period 4; gcd(7^2+1,15)=5, gcd(7^2-1,15)=3
-    Rules:    Period-finding yields non-trivial factors; QFT4 exact over Q
+    Rules:    the two gcds give the factors; no period finding, no QFT in this file
     Status:   Stdlib -- Six Directions Phase 2, Section C6
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -40,7 +40,7 @@ Lemma pow7_at_4 : pow7_mod15 4 = 1.
 Proof. simpl. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PERIOD VERIFICATION                                                 *)
+(*  VALUES AT 0 AND AT 4 (the period 4 is built into the table)       *)
 (* ================================================================== *)
 
 Definition shor_period : nat := 4%nat.

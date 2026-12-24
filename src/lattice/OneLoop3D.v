@@ -18,7 +18,7 @@
 (*    Elements = self-energy Sigma_3D, one-loop delta to sin^2 theta       *)
 (*    Roles    = tree-level sin^2(theta_W) = 3/13, corrected value         *)
 (*    Rules    = Sigma positive and small (perturbative),                   *)
-(*               b_diff < 0 (metric runs faster than gauge),               *)
+(*               b_diff < 0 (3/8 - 10/8 for typed-in coefficients),          *)
 (*               delta_raw < 0 (raw correction negative at this order)     *)
 (*                                                                          *)
 (* ========================================================================= *)
@@ -39,7 +39,7 @@ Definition self_prop_3D (eigs : list (Q * nat)) (m_sq : Q) : Q :=
   ) eigs 0 / total.
 
 (* ---- One-loop self-energy on Z^3 ---- *)
-(* Sigma = (1/8) * G(0,0) where 1/8 = lambda_4 / (4*pi) approximation *)
+(* Sigma = (1/8) * G(0,0) where 1/8 = lambda_4 of InteractionFromGraph.v *)
 Definition sigma_3D (eigs : list (Q * nat)) (m_sq : Q) : Q :=
   (1#8) * self_prop_3D eigs m_sq.
 
@@ -72,7 +72,7 @@ Proof. unfold sigma_3D, self_prop_3D. simpl. vm_compute. reflexivity. Qed.
 Lemma b_diff_value : b_diff == -(7#8).
 Proof. unfold b_diff, b_gauge, b_metric. vm_compute. reflexivity. Qed.
 
-(* ---- Lemma 5: b_diff < 0 (metric runs faster than gauge) ---- *)
+(* ---- Lemma 5: b_diff < 0 ---- *)
 Lemma b_diff_negative : b_diff < 0.
 Proof. unfold b_diff, b_gauge, b_metric. vm_compute. reflexivity. Qed.
 

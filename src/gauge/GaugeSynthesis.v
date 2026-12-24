@@ -1,10 +1,10 @@
 (* ========================================================================= *)
 (*        GAUGE SYNTHESIS — Integration of Lattice Gauge Theory              *)
 (*                                                                            *)
-(*  Combines all gauge theory results into a single summary.                 *)
-(*  Key theorem: lattice_gauge_main — the complete mass gap result.          *)
-(*                                                                            *)
-(*  STATUS: ~12 Qed, 0 Admitted                                              *)
+(*  Collects the results on the 1+1D U(1) model into a single summary.       *)
+(*  Key theorem: lattice_gauge_main — six facts, K=2, quadratic action.      *)
+(*                                                                           *)
+(*  STATUS: 10 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
@@ -81,7 +81,7 @@ Qed.
 (*  PART II: Physics interpretation                                           *)
 (* ========================================================================= *)
 
-(** Confinement regime: large gap at strong coupling *)
+(** For 0 < β <= 1 the difference is at least 3/2 *)
 Lemma confinement_regime : forall beta,
   0 < beta -> beta <= 1 ->
   (3 # 2) <= mass_gap_2x2 beta /\ 0 < mass_gap_2x2 beta.
@@ -91,14 +91,14 @@ Proof.
   - apply mass_gap_2x2_positive; lra.
 Qed.
 
-(** Deconfinement transition: gap vanishes *)
+(** At β = 8 the two eigenvalues of the 2×2 matrix are equal *)
 Lemma deconfinement_transition :
   mass_gap_2x2 8 == 0.
 Proof.
   exact gap_vanishes_at_8.
 Qed.
 
-(** Gap approaches zero continuously *)
+(** Below β = 8 the difference takes values smaller than any ε *)
 Lemma continuous_transition : forall eps,
   0 < eps ->
   exists beta, 0 < beta /\ beta < 8 /\ mass_gap_2x2 beta < eps.
@@ -110,14 +110,14 @@ Qed.
 (*  PART III: Main theorems                                                    *)
 (* ========================================================================= *)
 
-(** ★★★ THE LATTICE GAUGE THEORY MAIN THEOREM ★★★
+(** MAIN SUMMARY OF THE 1+1D MODEL
 
     For 1+1D U(1) lattice gauge theory with K=2 discretization:
-    1. The Wilson action is gauge-invariant
+    1. The quadratic action is gauge-invariant
     2. The transfer matrix is symmetric with eigenvalues 2-β/8 and β/8
-    3. The mass gap Δ = 2 - β/4 is positive for 0 < β < 8
-    4. The gap vanishes at the critical coupling β = 8
-    5. The theory admits a projective system interpretation *)
+    3. Their difference Δ = 2 - β/4 is positive for 0 < β < 8
+    4. It is zero at β = 8, where the two eigenvalues are equal
+    (a projective system for a growing lattice: horizon) *)
 Theorem lattice_gauge_main :
   (* Gauge invariance *)
   (forall N beta g phi,
@@ -130,7 +130,7 @@ Theorem lattice_gauge_main :
   (forall beta, is_eigenvalue (transfer_2x2 beta) (beta * (1#8))) /\
   (* Mass gap positive *)
   (forall beta, 0 < beta -> beta < 8 -> 0 < mass_gap_2x2 beta) /\
-  (* Critical coupling *)
+  (* Equal eigenvalues at β = 8 *)
   (mass_gap_2x2 8 == 0).
 Proof.
   split; [exact action_gauge_invariant |].
@@ -162,7 +162,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~12 Qed, 0 Admitted                                                       *)
+(*  10 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: pipeline_lattice, pipeline_gauge_invariance, pipeline_hessian,   *)
 (*          pipeline_transfer, pipeline_mass_gap (5)                         *)

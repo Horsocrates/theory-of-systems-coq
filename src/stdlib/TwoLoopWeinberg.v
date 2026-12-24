@@ -1,4 +1,4 @@
-(* TwoLoopWeinberg.v — 2-loop sin²θ from derived functors *)
+(* TwoLoopWeinberg.v — typed-in corrections to sin²θ = 3/13 *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import QArith.Qabs.
 From Stdlib Require Import Lqa.
@@ -12,14 +12,14 @@ Open Scope Q_scope.
 
 Definition sin2_tree : Q := 3 # 13.
 
-(** 1-loop: RG running adds δsin² ~ α·ln(μ/Λ) ≈ 1/3000 *)
+(** 1-loop: the correction 1/3000 is typed in, not computed from RG running *)
 Definition delta_sin2_1loop : Q := 1 # 3000.
 Definition sin2_1loop : Q := sin2_tree + delta_sin2_1loop.
 
 Lemma sin2_1loop_value : sin2_1loop == 9013 # 39000.
 Proof. unfold sin2_1loop, sin2_tree, delta_sin2_1loop. field. Qed.
 
-(** 2-loop: δ²sin² ~ (δsin²)² ≈ (1/3000)² = 1/9000000 *)
+(** 2-loop: a typed-in value, the square (1/3000)² = 1/9000000 *)
 Definition delta_sin2_2loop : Q := 1 # 9000000.
 Definition sin2_2loop : Q := sin2_1loop + delta_sin2_2loop.
 
@@ -29,7 +29,7 @@ Proof. unfold delta_sin2_2loop. lra. Qed.
 Lemma delta_2loop_tiny : delta_sin2_2loop < 1 # 1000000.
 Proof. unfold delta_sin2_2loop. lra. Qed.
 
-(** 2-loop is closer to experiment than tree *)
+(** With the 1-loop correction the value is closer to 0.23122 than 3/13 is *)
 Definition sin2_exp : Q := 23122 # 100000.
 
 Lemma tree_error : Qabs (sin2_tree - sin2_exp) == 586 # 1300000.
@@ -44,11 +44,11 @@ Proof.
   rewrite sin2_1loop_error, tree_error. unfold Qlt; simpl; lia.
 Qed.
 
-(** Loop expansion geometric: each order ≈ α/4π × previous *)
+(** Each typed-in correction is 1/3000 of the previous one *)
 Lemma loop_geometric : delta_sin2_2loop < delta_sin2_1loop.
 Proof. unfold delta_sin2_1loop, delta_sin2_2loop. lra. Qed.
 
-(** 3-loop: ≈ (1/3000)³ = 10⁻¹⁰ → negligible *)
+(** 3-loop: (1/3000)³ = 3.7·10⁻¹¹, below 10⁻⁹ *)
 Definition delta_sin2_3loop : Q := 1 # 27000000000.
 
 Lemma delta_3loop_negligible : delta_sin2_3loop < 1 # 1000000000.

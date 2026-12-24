@@ -1,7 +1,7 @@
-(** * PiFromDistinction.v — π as inevitable from the structure of Distinction
+(** * PiFromDistinction.v — The two sides of a Distinction and the number 2
     Elements: distinction_sides, natural_exponent, binary_implies_quadratic
-    Roles:    Distinction (A|¬A) → binary → L₂ norm → SO(2) → π
-    Rules:    the number 2 in Distinction forces quadratic geometry
+    Roles:    (intended) Distinction → 2 → L₂ norm → SO(2) → π; in the file: the 2
+    Rules:    both numbers are 2 by definition; no geometry is derived (horizon)
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -14,47 +14,47 @@ From ToS Require Import foundation.Distinction.
 (*  DISTINCTION IS BINARY                                              *)
 (* ================================================================== *)
 
-(** Every Distinction has exactly 2 sides: positive and negative *)
+(** The number of sides, typed in as 2 (the record has positive and negative) *)
 Definition distinction_sides : nat := 2.
 
-(** The natural exponent from binary structure *)
+(** The exponent, set equal to the number of sides by definition *)
 Definition natural_exponent : nat := distinction_sides.
 
 Lemma distinction_is_binary : distinction_sides = 2%nat.
 Proof. reflexivity. Qed.
 
-(** Binary → quadratic: when you measure distance between
-    two exclusive alternatives, the natural metric is x² + y² = r²
-    (Pythagorean, L₂ norm) *)
+(** Binary → quadratic is an intended step: no distance is defined here,
+    neither x² + y² = r² nor the L₂ norm is derived (horizon);
+    the lemma says that the exponent is 2 *)
 Lemma binary_implies_quadratic : natural_exponent = 2%nat.
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  THE CHAIN: BINARY → QUADRATIC → L₂ → SO(2) → π                  *)
+(*  THE INTENDED CHAIN: BINARY → QUADRATIC → L₂ → SO(2) → π           *)
 (* ================================================================== *)
 
-(** Step 1: Distinction gives exactly 2 options *)
+(** Step 1: one of the two sides holds (field exhaustive) *)
 Lemma step1_distinction_binary :
   forall D : Distinction, positive D \/ negative D.
 Proof. intros D. exact (exhaustive D). Qed.
 
-(** Step 2: Binary structure → the number 2 is fundamental *)
+(** Step 2: the two definitions give the same number *)
 Lemma step2_two_is_fundamental :
   distinction_sides = natural_exponent.
 Proof. reflexivity. Qed.
 
-(** Step 3: L₂ norm is the unique norm preserved by rotations.
-    The rotation group in 2D is SO(2).
-    SO(2) is parametrized by angle θ ∈ [0, 2π).
-    Therefore π appears as half the period of SO(2). *)
+(** Step 3 (known, not proved here): up to a factor, L₂ is the only norm on the
+    plane preserved by all rotations. The rotation group in 2D is SO(2),
+    parametrized by angle θ ∈ [0, 2π), and π is half of its period.
+    The step from Distinction to rotations is open (horizon). *)
 
-(** The chain is: Distinction → 2 → x² + y² → SO(2) → π *)
+(** The intended chain: Distinction → 2 → x² + y² → SO(2) → π *)
 Definition pi_from_distinction_chain : Prop :=
   distinction_sides = 2%nat /\
   natural_exponent = 2%nat /\
-  (* L₂ is the natural metric for binary distinction *)
-  (* SO(2) preserves L₂ *)
-  (* SO(2) period = 2π, hence π *)
+  (* intended, not stated: L₂ as the metric for two sides *)
+  (* intended, not stated: SO(2) preserves L₂ *)
+  (* intended, not stated: the period 2π *)
   (forall D : Distinction, ~ (positive D /\ negative D)).
 
 Lemma chain_holds : pi_from_distinction_chain.
@@ -63,12 +63,12 @@ Proof.
   intro D. exact (exclusive D).
 Qed.
 
-(** Exclusivity is what makes the sides orthogonal *)
+(** The two sides do not hold together (field exclusive); no orthogonality here *)
 Lemma exclusivity_gives_orthogonality :
   forall D : Distinction, ~ (positive D /\ negative D).
 Proof. intros D. exact (exclusive D). Qed.
 
-(** Orthogonality + L₂ → circle → π *)
+(** The same conjunction once more; the two premises are not used *)
 Lemma orthogonal_l2_gives_circle :
   distinction_sides = 2%nat ->
   natural_exponent = 2%nat ->

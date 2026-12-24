@@ -1,38 +1,38 @@
-(** * FibonacciWord.v — the Fibonacci word (the 1D quasicrystal) from the substitution
-      a→ab, b→a.  Its finite stages S_n are Element-side (lengths |S_n|=F_{n+1} and a-counts
-      #a(S_n)=F_n are Fibonacci integers), while the aperiodic infinite word / the φ letter-
-      frequency is a role-limit — the 1D analogue of the crystallographically FORBIDDEN
-      5-fold symmetry (④), achieved APERIODICALLY.  Ties ④ + φ/√5 + quasicrystals.
+(** * FibonacciWord.v — the Fibonacci words S_{n+1}=S_n S_{n−1} over two letters (known as the
+      1D quasicrystal).  The finite stages S_n are Element-side (lengths |S_n|=F_{n+1} and a-counts
+      #a(S_n)=F_n are Fibonacci integers), while the golden ratio φ, tied to the letter
+      frequency, is a role-limit: no rational equals it.  The limit of the frequency, the
+      aperiodicity and the link with 5-fold symmetry (④) are readings, not theorems here.
 
     Elements: the finite Fibonacci words S_n; the lengths 1,1,2,3,5,8 and a-counts 0,1,1,2,3
               (Fibonacci integers) (L1 + P4)
     Roles:    Element side = the finite stages S_n (finite, computable; Fibonacci lengths and
-              counts); role-limit = the aperiodic infinite word / the φ frequency (the 1D
-              analogue of forbidden 5-fold symmetry, achieved aperiodically)
-    Rules:    the substitution S_{n+1}=S_n S_{n−1} (concatenation); |S_n|=F_{n+1};
-              #a(S_n)=F_n; the golden ratio φ as frequency limit #a/|S|=F_n/F_{n+1}→1/φ
+              counts); role-limit = the golden ratio φ (irrational); intended: the frequency
+              of the infinite word, which is not formalized in this file
+    Rules:    the recursion S_{n+1}=S_n S_{n−1} (concatenation); |S_n|=F_{n+1};
+              #a(S_n)=F_n; intended: #a/|S|=F_n/F_{n+1}→1/φ (not proved)
 
-    THE DEEP POINT — the Fibonacci word is the 1D quasicrystal: it achieves "forbidden"
-    5-fold / φ order via APERIODICITY, not periodicity.  The word S_n (over {a,b}) is built
-    by the substitution S_{n+1}=S_n S_{n−1}, so |S_n| obeys the Fibonacci recurrence
+    THE POINT — each finite Fibonacci word is computable, and the golden ratio is not a rational.
+    The word S_n (over {a,b}) is built
+    by concatenation S_{n+1}=S_n S_{n−1}, so |S_n| obeys the Fibonacci recurrence
     (`fibword_length_rec`) — the lengths are 1,1,2,3,5,8 (`fibword_lengths`) and the a-counts
     are 0,1,1,2,3 (`fibword_counts`), Fibonacci integers (Element side: each finite stage is
-    computable).  But the asymptotic a-frequency #a/|S| = F_n/F_{n+1} → 1/φ, and φ is
-    irrational (`golden_frequency_role_limit`) — the quasicrystal's defining frequency is the
-    role-limit.  This ties the crystallographic restriction (④: a periodic crystal CANNOT
-    have 5-fold symmetry) to quasicrystals (5-fold / φ order IS achievable aperiodically):
-    Element = the finite Fibonacci words (periodic-crystal-like, computable); role-limit =
-    the aperiodic φ-quasicrystal.  The same φ/√5 as ④, the icosahedron, and GoldenFibonacci.
+    computable).  No rational satisfies q²=q+1 (`golden_frequency_role_limit`): φ is a
+    role-limit.
+    KNOWN FACTS, NOT PROVED HERE: the a-frequency #a/|S| = F_n/F_{n+1} tends to 1/φ; the
+    infinite word is aperiodic; it models a 1D quasicrystal.  The crystallographic restriction
+    (④: a periodic crystal has no 5-fold symmetry) is in CrystallographicRestriction.v; the
+    link between the two is a reading.  The same φ as in GoldenFibonacci.
 
     ============ E/R/R разбор ============
-      Rules (L5): подстановка S_{n+1}=S_n S_{n−1}; длины |S_n|=F_{n+1}; #a(S_n)=F_n; φ как предел
-                  частоты #a/|S|=F_n/F_{n+1}→1/φ.
+      Rules (L5): приписывание S_{n+1}=S_n S_{n−1}; длины |S_n|=F_{n+1}; #a(S_n)=F_n; замысел: φ из
+                  частоты #a/|S|=F_n/F_{n+1}→1/φ (предел не доказан).
       Roles (L4): Element = конечные слова S_n (конечны, вычислимы; Фибоначчи-длины/счёты); role-limit =
-                  апериодическое бесконечное слово / φ-частота (1D-аналог запрещённой 5-кратной симметрии).
+                  золотое сечение φ (не дробь); бесконечное слово в файле не определено.
       Elements  : конечные слова; длины 1,1,2,3,5,8; счёты 0,1,1,2,3 (целые Фибоначчи; L1+P4).
-    ДИАГНОСТИКА (P4): слово Фибоначчи = 1D-квазикристалл; «запрещённый» 5-кратный/φ-порядок достигнут
-    АПЕРИОДИЧЕСКИ (role-limit), не периодически. Конечные стадии = Element; φ-частота = role-limit. Связывает
-    ④ (5-кратная запрещена для периодических) с квазикристаллами (φ апериодически). Тот же φ/√5, что ④.
+    ДИАГНОСТИКА (P4): конечные слова = Element; φ = role-limit (дроби с q²=q+1 нет). Известное чтение:
+    слово Фибоначчи — модель 1D-квазикристалла; непериодичность, предел частоты и связь с ④
+    (запрет 5-кратной симметрии для периодических) здесь не доказаны. То же φ, что в GoldenFibonacci.
 
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -99,12 +99,12 @@ Lemma fibword_counts :
 Proof. repeat split; reflexivity. Qed.
 
 (* ===================================================================== *)
-(*  Role-limit: the asymptotic a-frequency is φ-related (irrational)      *)
+(*  Role-limit: the golden ratio φ is irrational                         *)
 (* ===================================================================== *)
 
-(** ★ The asymptotic a-frequency #a/|S| = F_n/F_{n+1} → 1/φ, and φ is irrational
-    (`no_rational_golden`).  The quasicrystal's defining frequency is the role-limit —
-    the 1D forbidden-symmetry order, achieved aperiodically.  (The same φ/√5 as ④.) *)
+(** ★ φ is irrational: no rational satisfies q²=q+1
+    (`no_rational_golden`).  The known limit #a/|S| = F_n/F_{n+1} → 1/φ is not proved here;
+    it is the reason why φ is recalled in this file. *)
 Theorem golden_frequency_role_limit : ~ (exists q : Q, (q * q == q + 1)%Q).
 Proof. exact no_rational_golden. Qed.
 
@@ -116,7 +116,7 @@ Proof. exact no_rational_golden. Qed.
       (a) the lengths obey the Fibonacci recurrence (Element: finite Fibonacci stages);
       (b) the lengths are 1,1,2,3,5,8;
       (c) the a-counts obey the Fibonacci recurrence (and are 0,1,1,2,3);
-      (d) ROLE-LIMIT — the asymptotic frequency φ is irrational (the aperiodic order). *)
+      (d) ROLE-LIMIT — the golden ratio φ is irrational. *)
 Theorem fibonacci_word_synthesis :
   (forall m, length (fibword (S (S m))) = length (fibword (S m)) + length (fibword m))
   /\ (length (fibword 4) = 5 /\ length (fibword 5) = 8)

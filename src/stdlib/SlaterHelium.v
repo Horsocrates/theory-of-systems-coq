@@ -1,6 +1,6 @@
-(** * SlaterHelium.v — Helium Atom Ground State on Discrete Lattice
+(** * SlaterHelium.v — Signs of finite sums modelled on the helium atom
     Elements: Z=2 nuclear attraction, electron repulsion J_11, total energy
-    Roles:    Compute He ground state energy via STO lattice with e-e repulsion
+    Roles:    three-point sums in place of integrals; no comparison with data
     Rules:    E_He = 2·E_1e(Z=2) + J_11; J_11 > 0 (repulsion); E_He < 0
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
@@ -70,8 +70,8 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  COULOMB REPULSION: J_11 = Σ_{i,j} φ(i)²·φ(j)² / (M·max(i+1,j+1)) *)
-(*  Electron-electron repulsion on lattice                             *)
+(*  COULOMB REPULSION: J_11 = Σ_{i,j} φ(i)²·φ(j)² / (M·max(i+1,j+1))  *)
+(*  A raw sum: it is not divided by the squared norm (S_11/3)^2       *)
 (* ================================================================== *)
 
 Definition J_11_raw : Q :=
@@ -115,7 +115,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  REPULSION IS SMALL: J_11 < |2·E_1e| (atom is bound)               *)
+(*  J_11 (raw sum) IS LESS THAN |2·E_1e|                              *)
 (* ================================================================== *)
 
 Lemma repulsion_small : J_11_raw < -(2 * E_1e_He).
@@ -129,7 +129,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  He ENERGY BOUND: E > -4 (not over-bound)                           *)
+(*  LOWER BOUND FOR THE MODEL NUMBER: E > -4                          *)
 (* ================================================================== *)
 
 Lemma E_He_bound : -(4) < E_He_total.
@@ -154,8 +154,8 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  IONIZATION ENERGY: IE = E(He+) - E(He) = -E_1e - J_11             *)
-(*  IE > 0 (energy required to remove electron)                       *)
+(*  THE DIFFERENCE IE = -E_1e - J_11 (raw sum)                        *)
+(*  IE > 0 here; with J_11 divided by (S_11/3)^2 it is negative       *)
 (* ================================================================== *)
 
 Definition IE_He : Q := -(E_1e_He) - J_11_raw.
@@ -176,7 +176,7 @@ Qed.
 (* ================================================================== *)
 
 (* ================================================================== *)
-(*  He TOTAL ENERGY DECOMPOSITION CHECK                                *)
+(*  SIGN OF THE ONE-ELECTRON NUMBER AT Z = 1                          *)
 (* ================================================================== *)
 
 Lemma E_He_H_comparison : E_1e_H < 0.

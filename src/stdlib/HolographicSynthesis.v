@@ -1,7 +1,7 @@
-(** * HolographicSynthesis.v — Grand Synthesis of Holographic Principle
-    Elements: all definitions from Boundary, Entropy, Bound, Kac modules
-    Roles:    Unifies distinction->boundary->entropy->bound->lattice chain
-    Rules:    Distinction creates boundary; entropy lives on boundary; BH saturates
+(** * HolographicSynthesis.v — Values around the holographic principle, side by side
+    Elements: definitions from the Boundary, Entropy, Bound, Kac modules
+    Roles:    intended: distinction, boundary, entropy, bound, lattice as steps of one chain
+    Rules:    in the file: values of definitions; one inequality for M = 1 (not saturation)
     Status:   complete
     STATUS: 7 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -19,12 +19,12 @@ Open Scope Q_scope.
 (*  Part I: The Holographic Chain                                      *)
 (* ================================================================== *)
 
-(** Step 1: Distinction reduces dimension by 1. *)
+(** Step 1: boundary_dim n is defined as n - 1. *)
 Theorem chain_step1_boundary :
   boundary_dim 4%nat = 3%nat /\ boundary_dim 3%nat = 2%nat.
 Proof. split; reflexivity. Qed.
 
-(** Step 2: The factor 4 in Bekenstein entropy comes from binary distinctions. *)
+(** Step 2: The typed-in factor 4 equals 2 * 2 (an equality of numbers). *)
 Theorem chain_step2_four_from_binary :
   sphere_area_coefficient == inject_Z (Z.of_nat (2 * 2)%nat).
 Proof. exact area_law_factor_eq_2x2. Qed.
@@ -43,7 +43,7 @@ Theorem chain_step4_saturation :
   satisfies_holographic_bound (bh_entropy 1) (bh_horizon_area 1).
 Proof. exact bh_bound_M1. Qed.
 
-(** Step 5: On a lattice, boundary sites dominate at small N. *)
+(** Step 5: On the 3 x 3 lattice 8 sites are on the boundary, 1 is inside. *)
 Theorem chain_step5_lattice :
   (interior_sites 3%nat < boundary_sites 3%nat)%nat /\
   (boundary_sites 3%nat + interior_sites 3%nat = total_sites 3%nat)%nat.
@@ -57,13 +57,13 @@ Qed.
 (*  Part II: Grand Synthesis                                            *)
 (* ================================================================== *)
 
-(** The complete holographic picture:
-    1. Distinctions create boundaries (codimension 1)
-    2. Information lives on boundaries (1 bit per distinction)
-    3. Entropy is proportional to boundary area (S = A/l_P^2)
-    4. The proportionality constant 4 arises from binary distinctions
-    5. Black holes maximize entropy for given area
-    6. On a discrete lattice, boundary dominates at small scales *)
+(** What is collected below (values of definitions):
+    1. boundary_dim 4 = 3 (defined as n - 1)
+    2. info_per_distinction = 1 (defined)
+    3. 4G = 1/25 for the typed-in G = 1/100
+    4. bh_entropy at masses 1 and 2, in order
+    5. interior against boundary sites of the 3 x 3 lattice
+    The holographic principle itself is not derived. *)
 Theorem holographic_grand_synthesis :
   (* Boundary is codimension 1 *)
   boundary_dim 4%nat = 3%nat /\
@@ -83,9 +83,9 @@ Proof.
   exact boundary_dominates_small.
 Qed.
 
-(** Everything is connected: from the act of distinction to the entropy
-    of black holes, the holographic principle emerges as a consequence
-    of information living on boundaries. *)
+(** Two definitions unfolded for every n: entropy_from_area is the identity,
+    and bekenstein_entropy (n * 4G) = n.  Intended reading:
+    information is counted on boundaries. *)
 Theorem information_on_boundaries :
   forall (n : nat),
   entropy_from_area (boundary_area n) == boundary_area n /\

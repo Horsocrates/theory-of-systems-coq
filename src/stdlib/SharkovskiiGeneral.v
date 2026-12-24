@@ -1,7 +1,7 @@
-(** * SharkovskiiGeneral.v — Full Sharkovskii theorem statement + process interpretation
-    Elements: periodic orbits of all periods, Sharkovskii ordering
-    Roles:    period forcing, orbit verification
-    Rules:    period 3 implies all periods (Sharkovskii's theorem)
+(** * SharkovskiiGeneral.v — Orbits of length 1 to 6 of one map f_pl
+    Elements: periodic orbits of periods 1 to 6, Sharkovskii ordering
+    Roles:    orbit verification for f_pl; period forcing is not proved
+    Rules:    period 3 implies all periods (Sharkovskii's theorem, quoted only)
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -20,11 +20,11 @@ Open Scope Q_scope.
     Period m forces period n whenever m ◁ n.
     Period 3 is first, so it forces ALL other periods. *)
 
-(** Classify a period into its Sharkovskii tier:
+(** A coarse label of a period:
     0 = odd > 1 (strongest forcing)
-    1 = 2 * odd (next)
-    higher = 2^k * odd (weaker)
-    top = powers of 2 (weakest) *)
+    1 = every even n > 2 (the classes 2^k * odd are not separated,
+        and the powers of two 4, 8, 16, ... also get 1)
+    98, 99 = periods 2 and 1 (weakest); 100 = undefined, n = 0 *)
 Close Scope Q_scope.
 
 Definition sharkovskii_tier (n : nat) : nat :=
@@ -33,7 +33,7 @@ Definition sharkovskii_tier (n : nat) : nat :=
   | S O => 99 (* period 1 is weakest *)
   | S (S O) => 98 (* period 2 next weakest *)
   | _ => if Nat.odd n then 0  (* odd > 2 are strongest *)
-         else 1  (* even non-power-of-2 *)
+         else 1  (* every even n > 2, the powers of 2 included *)
   end.
 
 Lemma tier_3 : sharkovskii_tier 3 = 0.
@@ -75,14 +75,14 @@ Lemma orbit6_step6 : f_pl (9#10) == 1#5.
 Proof. unfold f_pl. vm_compute. reflexivity. Qed.
 
 (** ================================================================ *)
-(** Part 3: Abstract theorem statement *)
+(** Part 3: Return after m steps; verification for f_pl *)
 (** ================================================================ *)
 
-(** The full Sharkovskii theorem for continuous maps f : [a,b] -> [a,b]:
-    If f has a periodic orbit of period 3, then f has periodic orbits
+(** Sharkovskii theorem for continuous maps f : [a,b] -> [a,b] (quoted):
+    if f has a periodic orbit of period 3, then f has periodic orbits
     of ALL periods m >= 1.
 
-    We state this abstractly and verify concretely for the PL map. *)
+    It is not proved here; the PL map is checked for m = 1..6. *)
 
 Definition has_period (f : Q -> Q) (m : nat) (x : Q) : Prop :=
   iterate_Q f m x == x.
@@ -119,9 +119,9 @@ Qed.
     A periodic orbit of period m means the process is eventually periodic:
     process(n+m) = process(n) for all n >= N.
 
-    Sharkovskii's theorem says that if the process exhibits period-3 behavior,
-    then the underlying map must generate processes of ALL periods.
-    This is a deep constraint: period 3 implies chaos (Li-Yorke). *)
+    Sharkovskii's theorem (quoted, not proved here) says that a period-3
+    process of a continuous interval map comes with processes of ALL periods.
+    Period 3 as a sign of chaos is the subject of Li-Yorke, also quoted. *)
 
 Definition orbit_process (f : Q -> Q) (x0 : Q) : nat -> Q :=
   fun n => iterate_Q f n x0.

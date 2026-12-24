@@ -1,7 +1,7 @@
-(** * SpiralSynthesis.v -- Grand synthesis of Fibonacci spiral properties
+(** * SpiralSynthesis.v -- Fibonacci spiral: values at the first steps, gathered
     Elements: spiral_is_fibonacci, spiral_grows, spiral_golden, grand_spiral
-    Roles:    Unifies geometry (positions), algebra (identities), analysis (convergence)
-    Rules:    Spiral process encodes Fibonacci at every level of structure
+    Roles:    positions, squared distances and ratios of Fibonacci numbers side by side
+    Rules:    the spiral is defined by Fibonacci steps and a quarter turn; values up to K = 12
     Status:   Stdlib
     STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -31,7 +31,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(* Synthesis 2: Spiral distance grows monotonically                 *)
+(* Synthesis 2: Squared distances at K = 4, 5, 8, 10                *)
 (* ================================================================ *)
 
 Theorem spiral_grows :
@@ -44,11 +44,11 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(* Synthesis 3: Golden ratio emerges from Fibonacci ratios          *)
+(* Synthesis 3: Ratios of squares at K = 4, 6, 9 (near phi^2)       *)
 (* ================================================================ *)
 
 Theorem spiral_golden :
-  (* Ratio F(K+1)²/F(K)² oscillates around φ² *)
+  (* Ratio F(K+1)²/F(K)² at K = 4, 6 is above φ², at K = 9 below *)
   fib_ratio_num 4 = 25 /\ fib_ratio_den 4 = 9 /\    (* 2.778 *)
   fib_ratio_num 6 = 169 /\ fib_ratio_den 6 = 64 /\   (* 2.641 *)
   fib_ratio_num 9 = 3025 /\ fib_ratio_den 9 = 1156.   (* 2.617 *)
@@ -57,7 +57,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(* Synthesis 4: Fibonacci algebraic identities                      *)
+(* Synthesis 4: Fibonacci identities, two examples of each          *)
 (* ================================================================ *)
 
 Theorem spiral_identities :
@@ -72,7 +72,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(* Synthesis 5: Full turns grow super-linearly                      *)
+(* Synthesis 5: Squared distance after 1, 2 and 3 full turns        *)
 (* ================================================================ *)
 
 Theorem spiral_full_turn_growth :
@@ -85,17 +85,17 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(* Grand Synthesis: Fibonacci spiral is a complete process system   *)
+(* Grand Synthesis: steps, directions and distances together        *)
 (* ================================================================ *)
 
 Theorem grand_spiral_theorem :
-  (* The Fibonacci spiral is determined by three properties: *)
+  (* Values for three properties of the Fibonacci spiral: *)
   (* (1) Fibonacci step sizes *)
   fib_Z 5 = 5 /\
   (* (2) Period-4 directional cycling *)
   spiral_dx 1%nat = 1 /\ spiral_dx 2%nat = 0 /\
   spiral_dx 3%nat = (-1) /\ spiral_dx 4%nat = 0 /\
-  (* (3) Monotone growth of r² *)
+  (* (3) Squared distances at K = 1, 4, 8, 10 *)
   spiral_r_sq 1 = 1 /\ spiral_r_sq 4 = 5 /\
   spiral_r_sq 8 = 306 /\ spiral_r_sq 10 = 2225.
 Proof.
@@ -109,10 +109,10 @@ Qed.
 Theorem spiral_as_process :
   (* The spiral position (x_K, y_K) is a Z²-valued process.
      The squared distance r²_K = x_K² + y_K² is a Z-valued process.
-     Key process properties verified:
-     - Deterministic (same K always gives same position)
-     - Growing (r² increases after initial transient)
-     - Structured (Fibonacci + Cassini identities hold at every K) *)
+     In the statement below:
+     - r² at K = 4, 8, 10 increases
+     - one Cassini value, at the index 4
+     (monotone growth and the identities for every K are not proved here) *)
   spiral_r_sq 4 < spiral_r_sq 8 /\
   spiral_r_sq 8 < spiral_r_sq 10 /\
   fib_Z 3 * fib_Z 5 - fib_Z 4 * fib_Z 4 = 1.

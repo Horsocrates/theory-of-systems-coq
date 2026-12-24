@@ -1,11 +1,11 @@
 (* ========================================================================= *)
-(*        GAP 3D — Mass Gap = 15/16 in 3+1D                                  *)
+(*  GAP 3D — The Step 1 - 1/16 at β=8 in 3+1D                                *)
 (*                                                                            *)
-(*  At β=8: eigenvalues {1, 1, 1/16×6}, gap = 1-1/16 = 15/16.             *)
-(*  Dimension ladder: d_sp=0→0, d_sp=1→3/4, d_sp=2→15/16.                 *)
-(*  Pattern: gap = 1 - (1/4)^d_sp at γ=1/2.                                *)
+(*  At β=8: eigenvalues {1, 1, 1/16×6}; step to the next distinct: 15/16.    *)
+(*  Numbers side by side: 0 (1+1D, with multiplicity), 3/4, 15/16 (steps).   *)
+(*  Formula 1 - (1/4)^d_sp is set by definition, compared at d_sp=0,1,2.     *)
 (*                                                                            *)
-(*  STATUS: ~15 Qed, 0 Admitted                                              *)
+(*  STATUS: 13 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -31,7 +31,7 @@ Proof. unfold mass_gap_3d_at_8, Qeq. simpl. lia. Qed.
 Theorem gap_3d_positive : 0 < mass_gap_3d_at_8.
 Proof. unfold mass_gap_3d_at_8. lra. Qed.
 
-(** Gap from eigenvalues: ground=1, excited=1/16 *)
+(** Diagonal entries of the even block at β=8 and the value of the constant 15/16 *)
 Theorem gap_from_eigenvalues :
   (* Eigenvalue 1 from even block *)
   even_block_00 8 == 1 * 2 /\
@@ -49,13 +49,13 @@ Qed.
 (*  PART II: Dimension Ladder                                                  *)
 (* ========================================================================= *)
 
-(** ★ THE DIMENSION LADDER AT β=8 ★ *)
+(** ★ THREE FACTS AT β=8: one gap is zero, two steps are positive ★ *)
 Theorem dimension_ladder_at_8 :
-  (* 1+1D: gap = 0 *)
+  (* 1+1D: difference of the eigenvalues 1 and 1 *)
   mass_gap_2x2 8 == 0 /\
-  (* 2+1D: gap = 3/4 *)
+  (* 2+1D: step from 1 to the next distinct eigenvalue *)
   0 < mass_gap_2d_at_8 /\
-  (* 3+1D: gap = 15/16 *)
+  (* 3+1D: step from 1 to the next distinct eigenvalue *)
   0 < mass_gap_3d_at_8.
 Proof.
   split; [exact gap_vanishes_at_8 |].
@@ -89,7 +89,7 @@ Fixpoint gamma_sq_power (d_sp : nat) : Q :=
   | S m => (1#4) * gamma_sq_power m
   end.
 
-(** Gap = 1 - (1/4)^d_sp *)
+(** Set by definition: 1 - (1/4)^d_sp *)
 Definition gap_formula (d_sp : nat) : Q :=
   1 - gamma_sq_power d_sp.
 
@@ -105,7 +105,7 @@ Proof. unfold gap_formula, gamma_sq_power, Qeq. simpl. lia. Qed.
 Theorem gap_formula_3 : gap_formula 3 == 63#64.
 Proof. unfold gap_formula, gamma_sq_power, Qeq. simpl. lia. Qed.
 
-(** Gap matches computed values *)
+(** The formula agrees with the constants 0, 3/4, 15/16 at d_sp = 0, 1, 2 *)
 Theorem gap_formula_matches :
   gap_formula 0 == 0 /\
   gap_formula 1 == mass_gap_2d_at_8 /\
@@ -117,7 +117,7 @@ Proof.
   - assert (H := gap_formula_2). unfold mass_gap_3d_at_8. lra.
 Qed.
 
-(** Confinement mechanism: ground has no penalty, excited does *)
+(** Weights at β=8: 1 for class 0, 1/4 for class 1 *)
 Theorem confinement_weights :
   w3d 8 0 == 1 /\
   w3d 8 1 == 1#4.
@@ -151,7 +151,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~15 Qed, 0 Admitted                                                       *)
+(*  13 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: gap_3d_value, gap_3d_positive, gap_from_eigenvalues (3)          *)
 (*  Part II: dimension_ladder_at_8, gap_increases_with_dimension,             *)

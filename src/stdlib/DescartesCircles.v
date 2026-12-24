@@ -1,40 +1,40 @@
-(** * DescartesCircles.v — Descartes' four-tangent-circles theorem / Apollonian gaskets:
-      the fourth curvature stays an Element (integer/rational) iff the discriminant
-      k₁k₂+k₂k₃+k₃k₁ is a perfect square; otherwise it names a surd (role-limit).
+(** * DescartesCircles.v — Descartes' identity for four curvatures / Apollonian gaskets:
+      the fourth curvature is an integer if the discriminant
+      k₁k₂+k₂k₃+k₃k₁ is a perfect square; for three unit circles it names √3 (role-limit).
       Fresh domain (circle packings / curvatures), same finitization boundary, and it ties
       back to the cluster's √3 thread (RationalSphere, LatticeEquilateral): three equal
       ("equilateral") unit circles force the inner Soddy curvature 3+2√3 — the same √3.
 
     Elements: the integer curvatures of a gasket; the bounded quadruple (−1,2,2,3); the
               Vieta pair of fourth curvatures (L1 + P4)
-    Roles:    Element side = a square discriminant ⟹ the fourth curvature is integer/rational
-              and the whole Apollonian packing stays integer FOREVER (e.g. (−1,2,2,3));
-              role-limit = a non-square discriminant ⟹ the curvature is irrational, the
-              canonical case being three unit circles → inner Soddy curvature 3+2√3 (√3)
+    Roles:    Element side = a square discriminant ⟹ the fourth curvature is an integer
+              (e.g. (−1,2,2,3)); two distinct integer solutions sum to 2(k₁+k₂+k₃);
+              role-limit = the root of a non-square discriminant is irrational, the
+              case shown being three unit circles, discriminant 3 (√3)
     Rules:    the tangency rule = Descartes' identity (k₁+k₂+k₃+k₄)²=2(k₁²+k₂²+k₃²+k₄²);
               as a quadratic in k₄: k₄²−2s·k₄+(2Q−s²)=0; Vieta k₄+k₄'=2s (integer-preserving)
 
-    THE DEEP POINT — the fourth curvature is an Element ⟺ the discriminant is a square.
+    THE POINT — a square discriminant gives an integer fourth curvature.
     Descartes' rule k₄=k₁+k₂+k₃±2√(k₁k₂+k₂k₃+k₃k₁) hides ONE dial: the discriminant under the
-    root.  Square ⟹ the new curvature is integer/rational and the Apollonian gasket stays
-    all-integer forever (`descartes_form` with integer r; `gasket_integer_example` (−1,2,2,3);
-    `gasket_vieta` — the two solutions sum to 2(k₁+k₂+k₃), so integer breeds integer).
-    Non-square ⟹ role-limit: three mutually tangent UNIT circles (k₁=k₂=k₃=1) give discriminant
-    1·1+1·1+1·1=3, so the inner Soddy curvature is 3+2√3 — but no rational squares to 3
-    (`soddy_three_unit_role_limit`), exactly the √3 that forbids the 60° lattice point
-    (RationalSphere, LatticeEquilateral, CliffordCapstone).  Element = the curvature closes into
-    ℚ (square discriminant); role-limit = it names a surd (non-square discriminant).
+    root.  Square ⟹ the new curvature is an integer (`descartes_form` with integer r;
+    `gasket_integer_example` (−1,2,2,3)); `gasket_vieta` — two distinct integer solutions
+    sum to 2(k₁+k₂+k₃) (both are integers by type there; no
+    induction over the gasket).  Role-limit: three mutually tangent UNIT circles
+    (k₁=k₂=k₃=1) give discriminant 1·1+1·1+1·1=3, and no rational squares to 3
+    (`soddy_three_unit_role_limit`), the same √3 as in the 60° lattice point
+    (RationalSphere, LatticeEquilateral, CliffordCapstone).  The value 3+2√3 of the inner
+    curvature and the converse (integer k₄ ⟹ square discriminant) are not proved here.
 
     ============ E/R/R разбор ============
       Rules (L5): касание = тождество Декарта; квадрат по k₄: k₄²−2s·k₄+(2Q−s²)=0;
-                  Виета k₄+k₄'=2s — целое рождает целое (правило размножения упаковки).
-      Roles (L4): Element = квадратный дискриминант → k₄ целое/рационально, упаковка целая навсегда
-                  (−1,2,2,3); role-limit = не-квадрат → k₄ иррационально, три единичных → 3+2√3.
+                  Виета k₄+k₄'=2s — сумма двух различных целых решений (оба целые по типу).
+      Roles (L4): Element = квадратный дискриминант → k₄ целое
+                  (−1,2,2,3); role-limit = корень из 3 у трёх единичных окружностей.
       Elements  : целые кривизны гаскета; квадруплет (−1,2,2,3); пара корней Виеты (L1+P4).
     ДИАГНОСТИКА (P4): дискриминант k₁k₂+k₂k₃+k₃k₁ — единственный циферблат (как в QuadraticDiscriminant):
-    квадрат ⟹ Element (целая аполлониева упаковка, счётно много целых кривизн); не-квадрат ⟹ role-limit
-    (кривизна Содди = имя нетерминирующего процесса √3). «Точная кривизна вписанной в три единичных?» =
-    не-вопрос: ответ 3+2√3 есть имя процесса. Виета k₄+k₄'=2s = алгебраическая форма «целое остаётся целым».
+    квадрат ⟹ Element (целая k₄; о всей упаковке здесь не доказано); не-квадрат ⟹ корень есть
+    имя нетерминирующего процесса (√3 у трёх единичных).  Кривизна 3+2√3 — чтение, не теорема.
+    Виета k₄+k₄'=2s связывает два целых решения; целость второго решения здесь не выводится.
     Та же √3, что в RationalSphere / LatticeEquilateral / CliffordCapstone.
 
     STATUS: 6 Qed, 0 Admitted, 0 axioms
@@ -50,10 +50,10 @@ Open Scope Z_scope.
 (*  Element: Descartes' identity holds when the discriminant is a square   *)
 (* ===================================================================== *)
 
-(** ★ Descartes' four-circle theorem in its constructive ("witness") form: whenever the
-    discriminant k₁k₂+k₂k₃+k₃k₁ HAS a square root r (r·r = the discriminant), the fourth
-    curvature k₄ = k₁+k₂+k₃+2r satisfies the Descartes identity exactly.  When r is an
-    integer (square discriminant), k₄ is an integer — the Element side. *)
+(** ★ The algebraic side of Descartes' four-circle theorem: whenever the
+    discriminant k₁k₂+k₂k₃+k₃k₁ HAS an integer square root r (r·r = the discriminant), the
+    number k₄ = k₁+k₂+k₃+2r satisfies the Descartes identity exactly, and it is an
+    integer — the Element side.  Circles and tangency are not formalized. *)
 Lemma descartes_form :
   forall k1 k2 k3 r k4 : Z,
     r * r = k1*k2 + k2*k3 + k3*k1 ->
@@ -75,13 +75,13 @@ Lemma gasket_integer_example :
 Proof. reflexivity. Qed.
 
 (* ===================================================================== *)
-(*  Element: Vieta — integer breeds integer (the packing stays integral)   *)
+(*  Element: Vieta — the sum of the two fourth curvatures (one step)     *)
 (* ===================================================================== *)
 
 (** ★ The two fourth-circles for given k₁,k₂,k₃ are the two roots of x²−2s·x+(2Q−s²)=0,
     s=k₁+k₂+k₃.  By Vieta they sum to 2s.  Hence if one solution and 2(k₁+k₂+k₃) are
-    integers, so is the other: integer curvatures breed integer curvatures, and the whole
-    Apollonian gasket stays all-integer forever (the Element side). *)
+    integers, so is the other — a remark: in the lemma both solutions are integers by type.
+    A statement about the whole gasket would need an induction; it is not in the file. *)
 Lemma gasket_vieta :
   forall s C k4 k4' : Z,
     k4  * k4  - 2*s*k4  + C = 0 ->
@@ -110,8 +110,8 @@ Proof. reflexivity. Qed.
 
 Open Scope Q_scope.
 
-(** ★ Three mutually tangent UNIT circles (k₁=k₂=k₃=1) have discriminant 3 (above), so the
-    inner Soddy circle has curvature k₄ = 3 ± 2√3 — and no rational squares to 3.  The
+(** ★ Three mutually tangent UNIT circles (k₁=k₂=k₃=1) have discriminant 3 (above); the known
+    inner curvature k₄ = 3 ± 2√3 is not proved here.  Proved: no rational squares to 3.  The
     "equilateral" configuration of three equal circles names √3, the role-limit: the same √3
     that forbids the 60° lattice point and the lattice equilateral triangle (RationalSphere,
     LatticeEquilateral, CliffordCapstone). *)
@@ -123,11 +123,11 @@ Proof. exact sqrt3_not_in_Q. Qed.
 (* ===================================================================== *)
 
 (** Apollonian circle packing, split by the finitization boundary:
-      (a) ELEMENT — square discriminant: the Descartes identity closes into ℚ
-          (`descartes_form`), and Vieta makes integer breed integer forever
+      (a) ELEMENT — square discriminant: the Descartes identity holds with an integer k₄
+          (`descartes_form`), and Vieta gives the second solution from the first
           (`gasket_vieta` — the two fourth curvatures sum to 2(k₁+k₂+k₃));
       (b) ROLE-LIMIT — non-square discriminant: three unit circles give discriminant 3
-          (`three_unit_discriminant`), so the inner Soddy curvature 3+2√3 names √3, and no
+          (`three_unit_discriminant`), and no
           rational squares to 3 (`soddy_three_unit_role_limit`). *)
 Theorem descartes_synthesis :
   (forall k1 k2 k3 r k4 : Z,

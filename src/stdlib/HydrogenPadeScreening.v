@@ -20,8 +20,8 @@ Definition he_rs : Q := 59 # 200.
 (* ================================================================== *)
 (*  EFFECTIVE CHARGE via Padé screening                                *)
 (*  Z_eff(Z, r_s, M, i) = 1 + (Z-1) * pade22(i / (r_s * M))         *)
-(*  At large r (large i), screening → Z_eff → 1                       *)
-(*  At small r (i=0), pade22(0) = 1, Z_eff = Z                        *)
+(*  Z_eff falls only up to i/(r_s*M) = sqrt 12, then rises back to Z  *)
+(*  At i=0: pade22(0) = 1, Z_eff = Z                                  *)
 (* ================================================================== *)
 
 Definition Z_eff_pade (Z : Q) (r_s : Q) (M : Q) (i : Q) : Q :=
@@ -39,7 +39,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Z_eff is always >= 1 for Z >= 1 and non-negative pade22           *)
+(*  Z_eff at site 0 is positive (it equals 2)                         *)
 (* ================================================================== *)
 
 Lemma Z_eff_he_at_0_positive : 0 < Z_eff_pade 2 he_rs 10 0.
@@ -145,7 +145,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  DIAGONAL MONOTONICITY: H(0,0) > H(1,1) because Z_eff decreases   *)
+(*  DIAGONAL: H(1,1) < H(0,0), one comparison                         *)
 (* ================================================================== *)
 
 Lemma H_pade_diag_decreasing : H_pade_entry 2 he_rs 10 1 1 < H_pade_entry 2 he_rs 10 0 0.

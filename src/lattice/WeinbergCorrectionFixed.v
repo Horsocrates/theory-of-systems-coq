@@ -1,36 +1,36 @@
-(** * WeinbergCorrectionFixed.v — One-loop δ(sin²θ) with CORRECT sign
+(** * WeinbergCorrectionFixed.v — One-loop δ(sin²θ) with the coefficients added
     Elements: b_gauge, b_metric, δ_raw, δ_normalized
-    Roles:    SU(2) is AF (β<0), U(1)/metric is not AF (β>0)
-    Rules:    Both effects INCREASE sin²θ → contributions ADD, not subtract
+    Roles:    SU(2) is AF (β<0), U(1)/metric is not AF (β>0) (intended)
+    Rules:    in the file: b_effective = b_metric + b_gauge by definition
     STATUS:   15 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
-    ★★★★★ SIGN FIX via E/R/R analysis
+    CHANGE OF SIGN: the sum of coefficients for the difference
 
-    ERROR in WeinbergCorrection.v:
-      Used (b_gauge - b_metric) = 3/8 - 10/8 = -7/8. WRONG SIGN.
+    IN WeinbergCorrection.v:
+      Uses (b_gauge - b_metric) = 3/8 - 10/8 = -7/8.
 
-    CORRECTION (from E/R/R):
+    HERE (background argument, not stated in the file):
       SU(2) is non-abelian → AF → β₂ < 0 → coupling DECREASES.
       U(1)/metric is abelian → not AF → β₁ > 0 → coupling INCREASES.
 
-      Both effects push sin²θ UP:
+      As the scale grows, both effects push sin²θ UP:
         g' grows → numerator ↑ → sin²θ ↑
         g shrinks → denominator ↓ → sin²θ ↑
 
       δ = sin²θ·cos²θ · (b_metric + b_gauge) · G(0,0) · norm
 
-      (b_metric + b_gauge) = 10/8 + 3/8 = 13/8. POSITIVE. ✓
+      (b_metric + b_gauge) = 10/8 + 3/8 = 13/8, taken after the mismatch was seen.
 
-    RESULT:
-      δ_raw = +637/8788 ≈ +0.072 (positive, correct sign)
-      δ_phys ≈ δ_raw · α/(4π) ≈ +0.00013
+    VALUES:
+      δ_raw = +637/8788 ≈ +0.072
+      δ_phys = δ_raw · 3/1690 ≈ +0.00013 (3/1690 stands for α/(4π))
       Needed: +0.00043.
-      Same order of magnitude. Ratio: ~3×.
+      Same sign; the needed value is about 3.3 times larger.
 
-    REMAINING GAP (factor ~3):
-      (a) N=2 too crude (8 modes → need N=4 with 64 modes)
-      (b) α/(4π) approximation (used 1/545, exact needs care)
+    REMAINING GAP (factor ~3), nothing of this is computed here:
+      (a) N=4 gives a smaller 4D sum than N=2 (LoopRefinementN4.v), not a larger one
+      (b) 3/1690 ≈ 1/563 is used for α/(4π) ≈ 1/545
       (c) Missing ln(M²/μ²) factor from RG running
       (d) Fermion loop contributions not yet included
 *)
@@ -42,13 +42,13 @@ Import ListNotations.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  THE BUG: wrong sign in original formula                            *)
+(*  THE DIFFERENCE OF COEFFICIENTS (as in WeinbergCorrection.v)       *)
 (* ================================================================== *)
 
 Definition sin2_tree : Q := 3 # 13.
 Definition cos2_tree : Q := 10 # 13.
 
-(** WRONG: used subtraction (treats both sectors same sign) *)
+(** The difference b_gauge - b_metric *)
 Definition b_gauge_wrong : Q := 3 # 8.
 Definition b_metric_wrong : Q := 10 # 8.
 Definition b_diff_wrong : Q := b_gauge_wrong - b_metric_wrong.
@@ -60,12 +60,12 @@ Lemma wrong_is_negative : b_diff_wrong < 0.
 Proof. unfold b_diff_wrong, b_gauge_wrong, b_metric_wrong. lra. Qed.
 
 (* ================================================================== *)
-(*  THE FIX: SU(2) AF + U(1) not AF → both increase sin²θ             *)
+(*  THE SUM OF COEFFICIENTS (SU(2) AF, U(1) not AF: background)       *)
 (* ================================================================== *)
 
-(** E/R/R: non-abelian → AF → β < 0 → coupling decreases → sin²θ ↑ *)
-(** E/R/R: abelian → not AF → β > 0 → coupling increases → sin²θ ↑ *)
-(** Both ADD. Not subtract. *)
+(** Background: non-abelian → AF → β < 0 → coupling decreases → sin²θ ↑ *)
+(** Background: abelian → not AF → β > 0 → coupling increases → sin²θ ↑ *)
+(** Hence the sum is taken by definition; the file does not derive it. *)
 
 Definition b_effective : Q := b_metric_wrong + b_gauge_wrong.
 
@@ -111,9 +111,9 @@ Proof. split; [exact delta_raw_positive | exact wrong_was_negative]. Qed.
 (** α_tree = sin²θ · κ = (3/13)(1/10) = 3/130 *)
 Definition alpha_tree : Q := 3 # 130.
 
-(** 4π ≈ 1257/100 (Padé). We use 545 = 130·4π/3 ≈ 130·12.57/3 *)
-(** Actually simpler: α/(4π) = (3/130)/(4π). *)
-(** For Q approximation: 1/(4π) ≈ 1/13 (Padé [1/1] for π≈22/7) *)
+(** 4π ≈ 12.57, so α/(4π) ≈ 1/545 (numerical value, not a theorem). *)
+(** Here α/(4π) = (3/130)/(4π). *)
+(** The code puts 1/13 for 1/(4π), about 3% less *)
 (** → α/(4π) ≈ 3/(130·13) = 3/1690 *)
 
 Definition normalization : Q := 3 # 1690.
@@ -148,10 +148,10 @@ Proof.
     sin2_tree, cos2_tree, b_effective, b_metric_wrong, b_gauge_wrong, G00_N2. lra.
 Qed.
 
-(** Ratio ≈ 3.35. Both positive, same order of magnitude.
-    Exact ratio hard to reduce in Q (large denominators).
-    Concrete check: 7·14852120 = 103964840, 16250·1911 = 31053750.
-    103964840/31053750 ≈ 3.35. Within factor 4. *)
+(** The same statement as both_positive; the ratio is not stated.
+    delta_physical = 1911/14851720, since 637·3 = 1911 and 8788·1690 = 14851720.
+    Numerically: 7·14851720 = 103962040, 16250·1911 = 31053750,
+    103962040/31053750 ≈ 3.35 (numerical value, not a theorem). *)
 Lemma both_same_sign : 0 < delta_physical /\ 0 < delta_needed.
 Proof. split; [exact delta_phys_positive | exact delta_needed_positive]. Qed.
 
@@ -160,16 +160,16 @@ Proof. split; [exact delta_phys_positive | exact delta_needed_positive]. Qed.
 (* ================================================================== *)
 
 Theorem weinberg_correction_fixed :
-  (* Sign fixed: positive *)
+  (* With the sum: positive *)
   0 < delta_raw_fixed /\
-  (* Old was negative *)
+  (* With the difference: negative *)
   delta_raw_wrong < 0 /\
   (* b_effective = 13/8 (add, not subtract) *)
   b_effective == 13 # 8 /\
   (* Physical δ positive and small *)
   0 < delta_physical /\
   delta_physical < 1 # 1000 /\
-  (* Same order as needed *)
+  (* Below the needed value *)
   delta_physical < delta_needed.
 Proof.
   split; [exact delta_raw_positive |

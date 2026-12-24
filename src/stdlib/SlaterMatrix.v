@@ -1,7 +1,7 @@
 (** * SlaterMatrix.v — Fock Matrix for Hydrogen on Discrete Lattice
     Elements: Fock matrix F = T + V, matrix elements F_11, F_12, F_22
     Roles:    Assemble one-electron Hamiltonian from kinetic and nuclear integrals
-    Rules:    F_ab = T_ab + V_ab; F_11 < 0 (bound state); F·c = E·S·c
+    Rules:    F_ab = T_ab + V_ab; F_11 < 0; F·c = E·S·c is not solved here
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -72,7 +72,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  |F_11| > |F_22|: 1s orbital is more deeply bound                  *)
+(*  F_11 < F_22 (entries not divided by the norms)                    *)
 (* ================================================================== *)
 
 Lemma F_11_deeper : F_11_val < F_22_val.
@@ -106,7 +106,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  VIRIAL-LIKE: |V_11| > T_11 (potential dominates for bound state)   *)
+(*  |V_11| > T_11 at ζ = 1, M = 3; the virial relation is not proved  *)
 (* ================================================================== *)
 
 Lemma potential_dominates : T_11_val < -(V_11_val).
@@ -118,7 +118,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  GENERALIZED EIGENVALUE: F·c = E·S·c                                *)
+(*  F·c = E·S·c is quoted only; one basis function is used            *)
 (*  For single basis: E = F_11/S_11                                    *)
 (* ================================================================== *)
 

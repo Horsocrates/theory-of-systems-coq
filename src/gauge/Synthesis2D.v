@@ -1,16 +1,16 @@
 (* ========================================================================= *)
-(*        SYNTHESIS 2D — From A = Exists to 2+1D Mass Gap                     *)
-(*                                                                            *)
-(*  THE COMPLETE 2+1D RESULT:                                                 *)
-(*    1+1D at K=2: gap = 0 at β=8 (wall)                                    *)
-(*    1+1D continuum: gap ≥ 1/8 (rank-3 operator)                           *)
-(*    2+1D at K=2: gap = 3/4 at β=8 (spatial plaquette saves the gap)       *)
-(*    Along RG: gap → 3/4 > 0 (survives continuum limit)                    *)
-(*                                                                            *)
-(*  The spatial dimension creates confinement: excitations cost energy.       *)
-(*  This is why mass gap should exist in 2+1D and higher.                    *)
-(*                                                                            *)
-(*  STATUS: ~15 Qed, 0 Admitted                                              *)
+(*        SYNTHESIS 2D — The 4×4 matrix of the 2+1D model at β = 8           *)
+(*                                                                           *)
+(*  THE NUMBERS:                                                             *)
+(*    1+1D at K=2: eigenvalues {1, 1} at β=8, difference 0                   *)
+(*    1+1D polynomial kernel: bound 1/8, in words (ContinuumSynthesis.v)     *)
+(*    2+1D at K=2: eigenvalues {1, 1, 1/4, 1/4} at β=8                       *)
+(*    3/4 is the distance from the double value 1 to the next value 1/4      *)
+(*    (within one swap block; between the two top values it is 0)            *)
+(*  Intended reading: the spatial dimension creates confinement.             *)
+(*  At β = 8 the model does not settle this: the top value is double.        *)
+(*                                                                           *)
+(*  STATUS: 9 Qed, 0 Admitted                                                *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -30,7 +30,7 @@ From ToS Require Import gauge.StrongCoupling.
 (*  PART I: The Dimension Comparison                                          *)
 (* ========================================================================= *)
 
-(** ★ DIMENSION COMPARISON ★ *)
+(** Numbers side by side (0 counts the double value, 3/4 passes over it) *)
 Theorem dimension_comparison :
   (* 1+1D at K=2, β=8: gap = 0 *)
   mass_gap_2x2 8 == 0 /\
@@ -40,7 +40,7 @@ Theorem dimension_comparison :
   (* 2+1D at K=2, β=8: gap = 3/4 *)
   mass_gap_2d_at_8 == 3#4 /\
   0 < mass_gap_2d_at_8 /\
-  (* 2+1D > 1+1D *)
+  (* 1/8 < 3/4 *)
   (1#8) < mass_gap_2d_at_8.
 Proof.
   split; [exact gap_vanishes_at_8 |].
@@ -51,7 +51,7 @@ Proof.
   exact spatial_coupling_enhances_gap.
 Qed.
 
-(** Gap ratio: 2+1D gap is 6× the 1+1D bound *)
+(** Equality of fractions: 3/4 is 6 times 1/8 *)
 Theorem gap_ratio : (3#4) == 6 * (1#8).
 Proof. unfold Qeq. simpl. lia. Qed.
 
@@ -59,9 +59,9 @@ Proof. unfold Qeq. simpl. lia. Qed.
 (*  PART II: Anatomy of the Gap                                                *)
 (* ========================================================================= *)
 
-(** The gap comes from γ: the spatial weight.
-    γ < 1 means misaligned spatial configurations are SUPPRESSED.
-    Gap = 1 - γ² = suppression factor. *)
+(** The number 3/4 comes from γ, the spatial weight.
+    γ < 1 means misaligned spatial configurations have a smaller weight.
+    1 - γ² = distance between the values 1 and γ² of one block. *)
 
 Theorem gap_anatomy_2d :
   (* Gap = 1 - γ² where γ = 1 - β/16 *)
@@ -87,10 +87,10 @@ Qed.
 (*  PART III: RG and Continuum Limit                                           *)
 (* ========================================================================= *)
 
-(** In the continuum limit (β → 8):
-    - 1+1D K=2: gap → 0 (the wall)
-    - 2+1D K=2: gap → 3/4 (spatial coupling saves it)
-    - 1+1D K→∞: gap ≥ 1/8 (rank-3 operator, different mechanism) *)
+(** At β → 8 (values at β = 8 are stated, the limit is not):
+    - 1+1D K=2: the difference is 0 at β = 8
+    - 2+1D K=2: 3/4 within the antisymmetric block; between the blocks 0
+    - 1+1D polynomial kernel: bound 1/8, in words (rank-3 operator) *)
 
 Theorem continuum_gap_2d :
   mass_gap_2d_at_8 == 3#4 /\
@@ -102,7 +102,7 @@ Proof.
   exact gap_anti_at_8.
 Qed.
 
-(** The spatial mechanism works for all β *)
+(** Within the antisymmetric block the distance is positive for 0 < β < 8 *)
 Theorem spatial_mechanism_universal :
   forall beta, 0 < beta -> beta < 8 ->
   0 < gap_antisymmetric beta.
@@ -112,7 +112,7 @@ Proof. exact gap_2d_positive_all_beta. Qed.
 (*  PART IV: The Complete Story                                                *)
 (* ========================================================================= *)
 
-(** ★★★ THE 2+1D STORY ★★★ *)
+(** Summary of the 1+1D and 2+1D numbers *)
 Theorem the_2d_story :
   (* === 1+1D results === *)
   (* Transfer matrix gap vanishes at β=8 *)
@@ -126,9 +126,9 @@ Theorem the_2d_story :
     t4_apply beta v_minus i == eigenvalue_minus beta * v_minus i) /\
   (* Gap = 3/4 at β=8 *)
   mass_gap_2d_at_8 == 3#4 /\
-  (* Gap positive for all β ∈ (0,8) *)
+  (* Positive within the antisymmetric block for all β ∈ (0,8) *)
   (forall beta, 0 < beta -> beta < 8 -> 0 < gap_antisymmetric beta) /\
-  (* 2+1D gap exceeds 1+1D gap *)
+  (* 1/8 < 3/4 *)
   (1#8) < mass_gap_2d_at_8.
 Proof.
   split; [exact gap_vanishes_at_8 |].
@@ -139,30 +139,30 @@ Proof.
   exact spatial_coupling_enhances_gap.
 Qed.
 
-(** ★★★ THE NUMBERS ★★★
-    1+1D: gap ≥ 1/8      (because 135 > 112)
-    2+1D: gap = 3/4      (because γ=1/2 and 1-1/4=3/4)
+(** THE NUMBERS
+    1+1D: bound 1/8        (112 <= 135; the step to λ₁ is in words)
+    2+1D: distance 3/4     (because γ=1/2 and 1-1/4=3/4)
 
-    From "A = exists" to "mass gap in 2+1D":
-      A → distinction → L1-L5 → P4 → process math
-        → lattice gauge as process
-          → transfer matrix → RG → β→8
-            → spatial plaquette coupling
-              → 4×4 matrix → block diag → eigenvalues {1,1,1/4,1/4}
-                → gap = 3/4 > 0
+    The path to 3/4:
+      lattice gauge as process
+        → transfer matrix → β = 8
+          → spatial plaquette coupling
+            → 4×4 matrix → two swap blocks
+              → eigenvalues {1,1,1/4,1/4}
+                → 1 - 1/4 = 3/4
 
-    The gap is 3/4.  Because space creates confinement.  *)
+    The value 1 is double; confinement as its reading: horizon.  *)
 
-(** ★ Distance to Millennium ★
-    ✅ 1+1D: gap ≥ 1/8 (rank-3 operator)
-    ✅ 2+1D: gap = 3/4 (spatial coupling, K=2)
-    📋 2+1D K→∞: rank analysis of coupled operator
-    📋 3+1D: 3D spatial lattice (K⁶ states per link)
-    📋 3+1D SU(2): full non-abelian with Haar measure
-    📋 3+1D continuum: the Millennium Problem
+(** Horizon
+    Computed: the 1+1D rank-3 operator (2/3 - 13/24 = 1/8),
+    the 2+1D 4×4 matrix at K=2.
+    Not treated:
+    - 2+1D for general K (rank of the coupled operator)
+    - 3+1D: 3D spatial lattice (K⁶ states per link)
+    - 3+1D SU(2): the non-abelian group with Haar measure
+    - continuum limits
 
-    Pattern: each spatial dimension adds plaquette coupling.
-    More spatial plaquettes = more confinement = larger gap.  *)
+    How the distance depends on the number of dimensions: horizon.  *)
 
 Theorem what_remains :
   (* 1+1D gap = 0 at K=2 but 2+1D gap = 3/4 > 0 *)
@@ -171,7 +171,7 @@ Proof.
   split; [exact gap_vanishes_at_8 | lra].
 Qed.
 
-(** ★★★ SYNTHESIS 2D MAIN ★★★ *)
+(** Main summary *)
 Theorem synthesis_2d_main :
   (* 1. Eigenvalue verification *)
   eigenvalue_minus 8 == 1 /\
@@ -181,7 +181,7 @@ Theorem synthesis_2d_main :
   block_det 8 == 1#4 /\
   (* 3. Trace check *)
   1 + (1#4) + (1#4) + 1 == 5#2 /\
-  (* 4. THE gap *)
+  (* 4. The number 3/4 is positive *)
   0 < mass_gap_2d_at_8 /\
   (* 5. Integer fact *)
   (3#4) == 6 * (1#8).
@@ -200,7 +200,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~15 Qed, 0 Admitted                                                       *)
+(*  9 Qed, 0 Admitted                                                        *)
 (*                                                                            *)
 (*  Part I: dimension_comparison, gap_ratio (2)                               *)
 (*  Part II: gap_anatomy_2d, tension_still_positive (2)                       *)

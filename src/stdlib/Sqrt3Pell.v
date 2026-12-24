@@ -2,7 +2,7 @@
       x²−3y²=1.  Completes the triple — √2 ↔ Pell (⑤), √5 ↔ Fibonacci (Расш⁷),
       √3 ↔ Pell (here).
 
-    Elements: the integers xₖ, yₖ (each finite, positive, growing); the rational
+    Elements: the integers xₖ, yₖ (each finite; xₖ > 0, yₖ > 0 from k≥1); the rational
               invariant 1; the rational 3 (L1 + P4)
     Roles:    √3 = the ROLE-LIMIT (it forbids the rational 60°-point — there is no
               rational (½, √3/2) on the circle; the √3 that excluded cos=±½ in the
@@ -16,8 +16,8 @@
     generating PROCESS, and for √3 it is the Pell sequence x²−3y²=1.  Multiplying by
     the fundamental unit 2+√3 (norm (2+√3)(2−√3)=1) sends (x,y) to (2x+3y, x+2y) and
     PRESERVES the form x²−3y² exactly, so starting from (1,0) every term satisfies
-    xₖ²−3yₖ²=1 (`pell3_invariant`).  Since x²−3y²=−1 is unsolvable mod 4, the residual
-    is ALWAYS +1 — even cleaner than the ±1 of √2 (Pell) and √5 (Cassini): it is
+    xₖ²−3yₖ²=1 (`pell3_invariant`).  (That x²−3y²=−1 is unsolvable mod 4 is a side remark,
+    not a lemma here.)  The residual is +1 throughout, unlike the ±1 of √2 and √5: it is
     NEVER 0 (`pell3_never_zero`), a formal proof that the convergents xₖ/yₖ never
     reach √3, i.e. √3 is a role-limit, not an Element.
 
@@ -36,7 +36,7 @@
       Roles (L4): √3 = role-limit (запрещает рациональную точку 60°, ①); xₖ/yₖ =
                   конечно-актуальные Element-приближенцы; инвариант =1 (≠0) =
                   свидетель незавершаемости.
-      Elements  : целые xₖ,yₖ (конечны, положительны, растут); рац. 1; рац. 3 (L1+P4).
+      Elements  : целые xₖ,yₖ (конечны; xₖ>0, yₖ>0 при k≥1); рац. 1; рац. 3 (L1+P4).
     ДИАГНОСТИКА (P4): √3 — role-limit (незавершающийся Pell-процесс), xₖ/yₖ — приближенцы;
     x²−3y²=1≠0 = формальная нетерминация. Замыкает тройку √2↔Pell/√5↔Fibonacci/√3↔Pell —
     каждый из трёх role-limit (T-гейт/икосаэдр/60°) имеет канонический процесс.
@@ -92,7 +92,7 @@ Theorem pell3_never_zero : forall k, x3 k * x3 k - 3 * (y3 k * y3 k) <> 0.
 Proof. intro k. rewrite pell3_invariant. discriminate. Qed.
 
 (* ===================================================================== *)
-(*  The Element approximants are positive and growing                     *)
+(*  The Element approximants: signs of numerators and denominators       *)
 (* ===================================================================== *)
 
 Lemma x3_pos_y3_nonneg : forall k, 0 < x3 k /\ 0 <= y3 k.
@@ -102,8 +102,8 @@ Proof.
   - destruct IHk as [Hx Hy]. rewrite x3_S, y3_S. split; lia.
 Qed.
 
-(** The denominators yₖ are positive from k≥1: the convergents xₖ/yₖ are genuine,
-    growing rational Elements. *)
+(** The denominators yₖ are positive from k≥1: the convergents xₖ/yₖ are genuine
+    rational Elements. *)
 Lemma y3_pos : forall k, 0 < y3 (S k).
 Proof.
   intro k. rewrite y3_S. destruct (x3_pos_y3_nonneg k) as [Hx Hy]. lia.
@@ -116,7 +116,7 @@ Qed.
 (** √3 as the canonical role-limit process, in one statement:
       (a) the Pell invariant xₖ²−3yₖ² = 1 (the norm-1 unit preserves it);
       (b) the residual is NEVER 0 — the process never terminates;
-      (c) the denominators are positive — genuine growing convergents;
+      (c) the denominators are positive from k≥1 — genuine convergents;
       (d) √3 itself is irrational — the role-limit forbidding the rational 60°-point. *)
 Theorem sqrt3_pell_synthesis :
   (forall k, x3 k * x3 k - 3 * (y3 k * y3 k) = 1)

@@ -1,7 +1,7 @@
-(** * SU3GrandSynthesis.v -- SU(3) 3+1D complete
-    Elements: su3_grand_synthesis
-    Roles:    First SU(3) lattice gauge theory in Rocq
-    Rules:    Chain: A = exists → Distinction → [3,2,1] → SU(3) → gap > 0
+(** * SU3GrandSynthesis.v -- Values of the SU(3) branch at separate points
+    E/R/R (intended): Elements = su3_grand_synthesis; Roles = SU(3) lattice gauge theory
+    in Rocq; Rules = chain A = exists → Distinction → [3,2,1] → SU(3) → gap > 0;
+    in the file: dimensions, a Casimir number, and formula values; no chain is stated
     Status:   Gauge
     STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -20,31 +20,31 @@ From ToS Require Import gauge.SU3AsymptoticFreedom.
 
 Open Scope Q_scope.
 
-(** ★★★ FIRST SU(3) LATTICE GAUGE THEORY IN ROCQ ★★★
+(** THE SU(3) BRANCH: WHAT IS COLLECTED HERE
 
-  Chain:
-    A = exists → Distinction → [3,2,1] → SU(3)
-    → SU(3) representations (dim, Casimir) exact over Q
-    → Transfer matrix eigenvalues (character expansion)
-    → 3+1D lattice (spatial penalty from Casimir)
-    → Observables: gap, σ, glueball mass
-    → AF: β₀ > 0 for N_f ≤ 16
-    → RG: coupling flow, continuum limit
+  Values of eight imported files:
+    su3_dim 1 0 = 3, su3_dim 1 1 = 8, su3_casimir 1 0 = 4/3
+    gap_su3 β = 1 - β/6 at β = 1: 5/6
+    gap_su3_3d 1 at spatial coupling 1/100 and 0: the first is larger
+    sigma_su3_strong 6 = 2/3
+    glueball_mass_su3 is gap_su3 by definition; mass_ratio_su3 1 = 71/60
+    su3_beta0: positive at N_f = 6, negative at N_f = 17
+    num_sites_3d 4 = 64
 
-  ALL exact over Q. ALL machine-checked.
+  All values are exact over Q and machine-checked.
   0 Admitted.
 
-  HONEST LIMITATIONS:
+  LIMITATIONS:
   - Strong coupling only (β ~ 1). Physical QCD: β ~ 6.
   - Leading-order character expansion. Corrections need higher (p,q).
   - 3+1D via penalty, not full 4D transfer matrix.
   - No fermions yet (pure gauge).
 
-  WHAT'S GENUINELY NEW:
-  - First SU(3) lattice gauge in a proof assistant.
-  - Exact rational arithmetic (vs floating-point MC).
-  - Gap > 0 is a THEOREM, not a numerical observation.
-  - Dimensional hierarchy: gap(3D) > gap(1D). *)
+  NOT STATED HERE (horizon):
+  - The derivation of SU(3) from the act of distinction.
+  - The continuum limit and a gap in it.
+  - gap > 0 for every β: gap_su3 is 0 at β = 6 and negative beyond.
+  - gap(3D) > gap(1D) for every spatial coupling. *)
 
 Lemma grand_reps :
   su3_dim 1 0 = 3%nat /\ su3_dim 1 1 = 8%nat /\ su3_casimir 1 0 == 4#3.

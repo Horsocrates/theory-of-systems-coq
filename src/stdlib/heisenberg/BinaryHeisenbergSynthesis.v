@@ -1,7 +1,7 @@
 (** * BinaryHeisenbergSynthesis.v — Synthesis of binary Heisenberg decomposition
     Elements: binary_heisenberg_synthesis, eight_domains, heisenberg_is_information
-    Roles:    Combines bit extraction, commutator bounds, and distinction cost
-    Rules:    [X,P] = Σ 2^k [b_k,P]; information has physical cost
+    Roles:    bits of small numbers next to a typed-in cost table
+    Rules:    intended: [X,P] = Σ 2^k [b_k,P]; in the file: the table 983/1000, 1/2, 1/2, 1/2
     Status:   complete
     STATUS: 6 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -18,9 +18,9 @@ Open Scope Q_scope.
 (*  Part I: Core Synthesis Theorem                                     *)
 (* ================================================================== *)
 
-(** The binary Heisenberg theorem: position decomposes into bits,
-    each bit has a commutator bound, and the LSB dominates
-    but is diluted by the total bound. *)
+(** The number 3 is rebuilt from its bits; each bit level has a typed-in number
+    (bit_comm_max), the one of bit 0 exceeds that of bit 3
+    and is one term of the weighted total. *)
 Theorem binary_heisenberg_synthesis :
   bit_of 3 0 == 1 /\ bit_of 3 1 == 1 /\
   1 * bit_of 3 0 + 2 * bit_of 3 1 == 3 /\
@@ -40,8 +40,8 @@ Qed.
 (*  Part II: Eight Domains Connection                                  *)
 (* ================================================================== *)
 
-(** Bit decomposition = 8th facet of G_{ij}.
-    [X,P] = Σ 2^k [b_k,P] decomposes the commutator per bit. *)
+(** The number 5 from its bits 1, 0, 1.
+    Intended: [X,P] = Σ 2^k [b_k,P]; the commutator is not computed here. *)
 Theorem eight_domains :
   bit_of 5 2 == 1 /\
   1 * bit_of 5 0 + 2 * bit_of 5 1 + 4 * bit_of 5 2 == 5 /\
@@ -57,8 +57,8 @@ Qed.
 (*  Part III: Heisenberg = Information Cost                            *)
 (* ================================================================== *)
 
-(** Information has physical cost: the commutator bound per bit
-    quantifies the uncertainty cost of each binary digit of position. *)
+(** Values of the typed-in table: 983/1000 for bit 0, the weighted total,
+    and one comparison of two costs. *)
 Theorem heisenberg_is_information :
   bit_comm_max 4 0 == 983#1000 /\
   total_bound_16 == 7983#1000 /\
@@ -83,8 +83,8 @@ Proof. unfold bit_op. simpl. lra. Qed.
 (*  Part V: End-to-End Pipeline                                        *)
 (* ================================================================== *)
 
-(** Full pipeline: extract bits → compute commutator → bound cost →
-    verify distinction cost ratio. *)
+(** The number 7 from its bits, the weighted total of the typed-in table
+    and one comparison of two costs. *)
 Theorem binary_heisenberg_pipeline :
   (* Step 1: Bit extraction works *)
   bit_of 7 0 == 1 /\ bit_of 7 1 == 1 /\ bit_of 7 2 == 1 /\

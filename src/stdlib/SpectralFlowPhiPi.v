@@ -1,7 +1,7 @@
-(** * SpectralFlowPhiPi.v — Golden Ratio and π² from Spectral Flow
+(** * SpectralFlowPhiPi.v — Two Newton steps for √5 and the fraction 233/144
     Elements: Newton √5 iteration, φ approximation, Fibonacci connection
-    Roles:    K=4 path graph char poly produces φ, K→∞ produces π²
-    Rules:    233/144 = F(13)/F(12), unification of φ and π² through spectral flow
+    Roles:    √5 and φ are role-limits; π² and the path graph are not in the statements
+    Rules:    233/144 = F(13)/F(12); φ² - (φ+1) for it is 1/20736
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -38,7 +38,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma nsqrt5_2_sq : nsqrt5_2 * nsqrt5_2 == 25921#5184.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Very close to 5: 25921/5184 vs 25920/5184 = 5 *)
+(** The square exceeds 5: 25921/5184 vs 25920/5184 = 5 *)
 Lemma nsqrt5_2_close : 5 < nsqrt5_2 * nsqrt5_2.
 Proof. unfold nsqrt5_2. lra. Qed.
 
@@ -52,7 +52,7 @@ Definition phi_approx : Q := 233#144.
 Lemma phi_from_newton : (1 + nsqrt5_2) / 2 == phi_approx.
 Proof. vm_compute. reflexivity. Qed.
 
-(** 233 = F(13), 144 = F(12): Newton generates Fibonacci ratios! *)
+(** 233 = F(13), 144 = F(12): this Newton step gives a Fibonacci ratio *)
 (** Verify: F(1)=1, F(2)=1, ..., F(12)=144, F(13)=233 *)
 
 Fixpoint fib (n : nat) : nat :=
@@ -80,12 +80,12 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma phi_property_error : phi_approx * phi_approx - (phi_approx + 1) == 1#20736.
 Proof. vm_compute. reflexivity. Qed.
 
-(** φ > 1: golden ratio is greater than unity *)
+(** The approximation 233/144 is greater than 1 *)
 Lemma phi_gt_1 : 1 < phi_approx.
 Proof. unfold phi_approx. lra. Qed.
 
 (* ================================================================== *)
-(*  SYNTHESIS: K=4 gives φ, K→∞ gives π²                              *)
+(*  SUMMARY: Newton step, 233/144, F(13), the residual 1/20736        *)
 (* ================================================================== *)
 
 Theorem spectral_flow_phi_pi_synthesis :

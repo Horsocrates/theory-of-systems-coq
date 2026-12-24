@@ -1,16 +1,16 @@
 (* ========================================================================= *)
 (*        INSTANTON ENHANCED — Sufficient Correction for Mass Gap           *)
 (*                                                                           *)
-(*  Attack 3: What MINIMUM correction prevents gap from vanishing?          *)
-(*  Any correction δ_k ≥ m > 0 suffices. Physical mechanisms:              *)
-(*    1. Constant correction (string tension)                               *)
-(*    2. Instanton density (grows as 2^k)                                   *)
-(*    3. String tension at β_k (converges to 3/32 > 0)                    *)
+(*  A correction δ_k is ADDED to the gap by definition (corrected_gap).      *)
+(*  If δ_k ≥ m > 0 for all k, the corrected gap is ≥ m.  Three choices:      *)
+(*    1. a constant σ > 0                                                    *)
+(*    2. w · 2^k (called instanton density; put in by definition)            *)
+(*    3. string_tension at β_k, which stays above 3/32                       *)
 (*                                                                           *)
-(*  KEY RESULT: tension_correction β k = σ(β_k) > 3/32 always,            *)
-(*  providing sufficient correction to keep gap > 0.                        *)
+(*  That the theory itself produces such a correction: horizon.              *)
+(*  WallTheorem.v: no correction compatible with the step stays ≥ m > 0.     *)
 (*                                                                           *)
-(*  STATUS: ~20 Qed, 0 Admitted                                             *)
+(*  STATUS: 15 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 
@@ -62,10 +62,10 @@ Proof.
   destruct Hsuff as [Hm0 _]. lra.
 Qed.
 
-(** Base gap vanishes but correction keeps total positive *)
+(** The corrected gap is positive at each step (repeats the theorem above) *)
 Theorem corrected_gap_limit :
-  (* As k → ∞, su2_gap_at_k → 0 but delta(k) ≥ m > 0,
-     so corrected_gap → delta(k) ≥ m > 0 *)
+  (* su2_gap_at_k becomes less than any eps (GapDecayRate.v), while
+     delta(k) ≥ m > 0; a limit of the sum is not stated here *)
   forall beta (delta : nat -> Q) (m : Q),
   0 < beta -> beta < 8 ->
   sufficient_correction delta m ->
@@ -86,9 +86,9 @@ Qed.
 (*  PART II: Physical corrections                                            *)
 (* ========================================================================= *)
 
-(** Mechanism 1: Instanton density correction *)
-(** At lattice size 2^k in 1+1D: N_inst ∝ 2^k *)
-(** Each contributes w → total δ_k = w · 2^k, GROWING *)
+(** Choice 2: the function w · 2^k *)
+(** Intended reading: the number of instantons at size 2^k is ∝ 2^k *)
+(** and each contributes w; put in by definition, not derived *)
 Definition instanton_correction (w : Q) (k : nat) : Q :=
   w * Qpow 2 k.
 
@@ -182,16 +182,16 @@ Qed.
 (*  PART III: All attacks converge                                           *)
 (* ========================================================================= *)
 
-(** ★ ALL THREE ATTACKS CONVERGE ★ *)
+(** Four facts side by side *)
 Theorem attacks_converge :
-  (* 1. String tension σ > 0 at critical coupling *)
+  (* 1. string_tension 8 = 3/32 > 0 *)
   0 < string_tension 8 /\
   (* 2. 2×2 gap = 0 at β=8 *)
   mass_gap_2x2 8 == 0 /\
   (* 3. With tension correction: gap > 0 always *)
   (forall beta k, 0 < beta -> beta < 8 ->
     0 < corrected_gap beta (tension_correction beta) k) /\
-  (* 4. K=3 gap > 0 at β=8 *)
+  (* 4. The number 5/18 (from KDependence.v, K=3) is positive *)
   0 < 5#18.
 Proof.
   split; [apply string_tension_positive; lra |].
@@ -200,9 +200,9 @@ Proof.
   lra.
 Qed.
 
-(** Conditional mass gap theorem *)
+(** The tension correction is ≥ 3/32 and the corrected gap is positive *)
 Theorem conditional_mass_gap :
-  (* Tension correction sufficient AND provides gap *)
+  (* The condition is hidden in corrected_gap: the correction is added *)
   (forall beta, 0 < beta -> beta < 8 ->
     sufficient_correction (tension_correction beta) (3#32)) /\
   (forall beta k, 0 < beta -> beta < 8 ->
@@ -211,9 +211,9 @@ Proof.
   split; [exact tension_correction_sufficient | exact tension_provides_gap].
 Qed.
 
-(** Wall is artifact *)
+(** Two facts: the 2×2 gap at β=8 and the corrected gap *)
 Theorem wall_is_artifact :
-  (* K=2 gap = 0 but tension correction provides gap > 0 *)
+  (* That the wall comes from the truncation K=2: intended reading *)
   mass_gap_2x2 8 == 0 /\
   (forall beta k, 0 < beta -> beta < 8 ->
     0 < corrected_gap beta (tension_correction beta) k).
@@ -223,9 +223,9 @@ Qed.
 
 (** ★ INSTANTON ENHANCED MAIN ★ *)
 Theorem instanton_main :
-  (* Attack 3 identifies the minimum correction for mass gap:
-     δ_k ≥ m > 0 for some m. String tension provides this:
-     σ(β_k) = 3/(4·β_k) > 3/32 for all k. *)
+  (* A sufficient condition: δ_k ≥ m > 0 for some m.
+     The function σ(β_k) = 3/(4·β_k) satisfies it with
+     m = 3/32 for all k. The minimum is not determined. *)
   (forall beta, 0 < beta -> beta < 8 ->
     sufficient_correction (tension_correction beta) (3#32)) /\
   (forall beta k, 0 < beta -> beta < 8 ->
@@ -235,7 +235,7 @@ Proof.
   exact tension_provides_gap.
 Qed.
 
-(** What's needed: correction ≥ 3/32 OR K ≥ 3 *)
+(** Once more: the tension correction is ≥ 3/32 *)
 Theorem what_we_need :
   (* Tension correction is sufficient: ≥ 3/32 *)
   forall beta, 0 < beta -> beta < 8 ->
@@ -249,7 +249,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~20 Qed, 0 Admitted                                                       *)
+(*  15 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: corrected_gap_bounded, corrected_gap_positive,                   *)
 (*          corrected_gap_limit, constant_correction_sufficient (4)          *)

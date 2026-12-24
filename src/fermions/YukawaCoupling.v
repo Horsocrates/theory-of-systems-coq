@@ -65,7 +65,7 @@ Theorem bottom_negligible :
 Proof. unfold y_bottom. vm_compute. reflexivity. Qed.
 
 (* ================================================================= *)
-(* Theorem 3: Top dominates (1 - y_b^2 > 99/100)                     *)
+(* Theorem 3: 1 - y_b^2 > 99/100 (the 1 stands for y_top^2)          *)
 (* ================================================================= *)
 
 Theorem top_dominates :
@@ -122,7 +122,7 @@ Qed.
 
 (** ★ The VALUES are rule-underdetermined: ANY coupling 0 < y < 1/10 satisfies the
     same dominance facts proved above for 1/40.  So y_bottom = 1/40 is DATA-selected,
-    not derived — "could it be otherwise under the same rules": yes, a continuum. *)
+    not derived — could it be otherwise under the same rules: yes, for every such y. *)
 Theorem yukawa_values_are_data : forall y : Q,
   0 < y -> y < 1#10 ->
   y * y < 1#100 /\ 1 - y * y > 99#100.

@@ -1,36 +1,36 @@
-(** * PythagoreanDensity.v — Gisin's "Pythagorean no-go" DISSOLVED on its own
-      example: an infinite sequence of exact rational right triangles → isoceles
+(** * PythagoreanDensity.v — An infinite sequence of exact rational right
+      triangles towards the isosceles one, beside the Pythagorean no-go
 
     Elements: the Pell-convergent parameters t_n ∈ ℚ; the exact rational triangles
               param(t_n) = (3,4,5),(20,21,29),(119,120,169),(696,697,985),…
-    Roles:    the isoceles (45°) direction = the √2 R-PROCESS this file IS (a
+    Roles:    the isosceles (45°) direction = the √2 R-PROCESS this file IS (a
               NON-TERMINATING process: Elements = the t_n / triangles, Rule = the
               Pell recurrence); each t_n is an ε-approximant
     Rules:    t_{n+1} = 1/(2+t_n) (continued fraction of √2−1); the deviation
               e_n = t_n²+2t_n−1 satisfies the CONTRACTING recurrence
-              e_{n+1} = −e_n/(2+t_n)²  (so |e_n| → 0 geometrically),
-              and px(t_n)−py(t_n) = −e_n/(1+t_n²) → 0
+              e_{n+1} = −e_n/(2+t_n)²  (e_n² falls ≥ 16 times per step: pell_e_sq_step),
+              and px(t_n)−py(t_n) = −e_n/(1+t_n²); its role-limit is 0
 
-    GISIN / DEL SANTO's "Pythagorean no-go" — "three particles cannot sit on the
-    vertices of a right triangle over ℚ, the hypotenuse being irrational" — is
-    here DISSOLVED on its hardest case, the ISOCELES right triangle: we exhibit an
+    GISIN / DEL SANTO's Pythagorean no-go: three particles cannot sit on the
+    vertices of a right triangle over ℚ, the hypotenuse being irrational. On the
+    ISOSCELES right triangle it stays true; beside it this file puts an
     explicit INFINITE sequence of EXACT rational right triangles whose shape
-    converges to isoceles. KEY (P4): the 45° point (= √2) is NOT a completed object
-    that "is irrational" — it IS this R-PROCESS (Elements = the t_n / triangles,
+    approaches isosceles. KEY (P4): the 45° point (t = √2−1) is NOT a completed object
+    that is irrational — it IS this R-PROCESS (Elements = the t_n / triangles,
     Rule = the Pell recurrence). The process is NON-TERMINATING: it never closes
     into an Element — and THAT is the content of √2-irrationality (no_rational_sqrt2,
-    Sqrt2Irrational.v): the process's correct P4-status, not a defect. The no-go is a
-    re-discovery of the P4-boundary, not an obstruction. (Builds on PythagoreanTriples.v.)
+    Sqrt2Irrational.v): the process's correct P4-status, not a defect. In this reading
+    the no-go states the P4-boundary. (Builds on PythagoreanTriples.v.)
 
     ============ E/R/R разбор ============
-      Rules (L5): t_{n+1}=1/(2+t_n); контракция e_{n+1}=−e_n/(2+t_n)² ⟹ e_n→0.
-      Roles (L4): точка 45° (= √2) = НЕЗАВЕРШАЮЩИЙСЯ R-процесс (этот файл И ЕСТЬ он),
+      Rules (L5): t_{n+1}=1/(2+t_n); контракция e_{n+1}=−e_n/(2+t_n)²; роль-предел e_n — 0.
+      Roles (L4): точка 45° (t = √2−1) = НЕЗАВЕРШАЮЩИЙСЯ R-процесс (этот файл И ЕСТЬ он),
                   не «иррациональное число», а процесс; t_n = ε-приближение.
       Elements  : t_n∈ℚ, точные тройки param(t_n) — рациональные приближения,
                   которые ГЕНЕРИРУЕТ процесс (L1+P4).
     ДИАГНОСТИКА (P4): «иррационально ли 45°» — НЕ-ВОПРОС; 45° ЕСТЬ незавершающийся
     процесс Пелля. Незавершаемость (no_rational_sqrt2) = корректный статус, не
-    дефект. no-go Гизина = переоткрытие P4-границы (предел процесса, не препятствие).
+    дефект. no-go Гизина читается как P4-граница: у процесса есть правило, но нет конца.
 
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -70,7 +70,7 @@ Proof. intro n. pose proof (pell_t_pos n). lra. Qed.
 Definition pell_e (n : nat) : Q := pell_t n * pell_t n + 2 * pell_t n - 1.
 
 (** THE CONTRACTION: e_{n+1} = −e_n / (2+t_n)². Since (2+t_n)² ≥ 4, the
-    deviation shrinks by a factor ≥ 4 each step ⟹ e_n → 0. *)
+    deviation shrinks by a factor ≥ 4 each step; its role-limit is 0. *)
 Lemma pell_e_rec : forall n,
   pell_e (S n) == - pell_e n / ((2 + pell_t n) * (2 + pell_t n)).
 Proof.
@@ -87,8 +87,8 @@ Proof.
 Qed.
 
 (** QUANTITATIVE CONTRACTION: e²_{n+1} shrinks by a factor ≥ 16 each step,
-    since (2+t_n)² ≥ 4. This turns "the deviation contracts" into a proof that
-    e_n → 0 (hence the triangles genuinely converge to the 45° role-limit). *)
+    since (2+t_n)² ≥ 4. Iterating it gives e_n² ≤ e_0²/16^n (not written out here);
+    so the triangles approach the 45° role-limit. *)
 Lemma pell_e_sq_step : forall n,
   16 * (pell_e (S n) * pell_e (S n)) <= pell_e n * pell_e n.
 Proof.
@@ -116,7 +116,7 @@ Proof.
 Qed.
 
 (* ===== Concrete march of EXACT rational triangles toward 45° ============ *)
-(* (a−b)² strictly decreases: 1/25 > 1/841 > 1/28561 > 1/970225 → 0.        *)
+(* (a−b)² for n = 0..3: 1/25 > 1/841 > 1/28561 > 1/970225; role-limit 0.   *)
 
 Example approx_0 :  (* (3,4,5) *)
   (px (pell_t 0%nat) - py (pell_t 0%nat)) * (px (pell_t 0%nat) - py (pell_t 0%nat)) == 1 # 25.
@@ -134,12 +134,12 @@ Example approx_3 :  (* (696,697,985) *)
   (px (pell_t 3%nat) - py (pell_t 3%nat)) * (px (pell_t 3%nat) - py (pell_t 3%nat)) == 1 # 970225.
 Proof. vm_compute. reflexivity. Qed.
 
-(* ===== The no-go dissolution =========================================== *)
+(* ===== One step of the march, for every n ============================== *)
 
 (** For every n: param(t_n) is an EXACT rational unit-circle point (a rational
     right triangle), its deviation from the 45° diagonal equals −e_n/(1+t_n²),
-    and e_n obeys the contracting recurrence ⟹ the triangles converge to the
-    isoceles one that the no-go calls "impossible". The exact 45° point is the
+    and e_n obeys the contracting recurrence: the triangles approach the
+    isosceles one, which the no-go excludes over ℚ. The exact 45° point is the
     role-limit (P4); each approximant is an Element. *)
 Theorem nogo_dissolved : forall n,
   on_circle (px (pell_t n)) (py (pell_t n)) /\

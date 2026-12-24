@@ -1,7 +1,7 @@
-(** * HydrogenClassification.v -- Hydrogen spectral gap classification
+(** * HydrogenClassification.v -- Hydrogen level gaps 1/n² - 1/(n+1)² at n = 1..4
     Elements: hydrogen_gap, gap values, gap shrinking
-    Roles:    Gap function 1/n² - 1/(n+1)² classifies spectrum
-    Rules:    Concrete gaps verified, monotone decreasing
+    Roles:    The gap function; its values at four levels
+    Rules:    Concrete gaps verified; three comparisons of neighbouring gaps
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -64,10 +64,10 @@ Lemma gap_3_positive : 0 < hydrogen_gap 3.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  NUMERATOR PATTERN: gap(n) = (2n+1) / (n²(n+1)²)                  *)
+(*  THE NUMBERS 2n+1; gap(n) = (2n+1) / (n²(n+1)²) is not a lemma     *)
 (* ================================================================== *)
 
-(** The numerator of gap(n) is 2n+1 *)
+(** The function 2n+1, meant as the numerator of gap(n) *)
 Definition gap_numerator (n : nat) : nat := (2 * n + 1)%nat.
 
 Lemma gap_num_1 : gap_numerator 1 = 3%nat.

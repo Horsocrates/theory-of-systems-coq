@@ -1,4 +1,4 @@
-(* ProcessLatticeDispersion.v — Dispersion from transfer matrix *)
+(* ProcessLatticeDispersion.v — Momentum with 22/7 for pi; energy 1 - t_j/t_0, one value *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.

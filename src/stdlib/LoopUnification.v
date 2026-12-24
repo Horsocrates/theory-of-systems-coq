@@ -1,4 +1,4 @@
-(* LoopUnification.v — 1-loop as derived functor instance *)
+(* LoopUnification.v — two values of loop_correction and one comparison of W/Z ratios side by side *)
 From Stdlib Require Import QArith QArith_base Lia. From Stdlib Require Import Lqa.
 From ToS Require Import stdlib.D1_LoopExpansion.
 From ToS Require Import process.ProcessWMassRatio.

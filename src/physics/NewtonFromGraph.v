@@ -5,15 +5,15 @@
     STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
-    ★★★★ NEWTONIAN GRAVITY FROM DISCRETE POTENTIAL
-    FROM: Graph distance r → potential V(r) = -m/r
-    DERIVE: Force F(r) = V(r) - V(r+1) = m/(r(r+1))
-    → F decreases with r (inverse-square-like)
-    → Potential well: V(1) < V(2) < V(3) < ...
-    → For large r: 1/(r(r+1)) ≈ 1/r²
+    DISCRETE POTENTIAL AND ITS DIFFERENCES
+    GIVEN: the potential V(r) = -m/r at integer r (typed-in; no graph in the file)
+    COMPUTED: F(r) = V(r+1) - V(r) = m/(r(r+1)), the magnitude of the force
+    → F decreases with r (values at 1, 2, 5)
+    → Potential well: V(1) < V(2) < V(3)
+    → For large r: 1/(r(r+1)) ≈ 1/r² (role-limit, not stated as a theorem)
 
-    NOT DERIVED: continuous Newton's law, tensor formulation.
-    DERIVED: discrete inverse-square force from finite differences.
+    NOT IN THE FILE: the potential from graph propagation, continuous Newton's law,
+    tensor formulation, the general formula for every r.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -32,8 +32,8 @@ Definition grav_potential (mass : Q) (r : nat) : Q :=
   | S n => -(mass) / inject_Z (Z.of_nat (S n))
   end.
 
-(** Gravitational force: F(r) = -(V(r+1) - V(r)) = V(r) - V(r+1) *)
-(** Force = -(dV/dr) = V(r+1) - V(r) for our negative potential *)
+(** Magnitude of the force: V(r+1) - V(r), positive for V = -mass/r. *)
+(** The force -(dV/dr) has the opposite sign: it points towards the source. *)
 Definition grav_force (mass : Q) (r : nat) : Q :=
   match r with
   | O => 0
@@ -44,19 +44,19 @@ Definition grav_force (mass : Q) (r : nat) : Q :=
 (*  CONCRETE FORCE VALUES                                              *)
 (* ================================================================== *)
 
-(** Force at r=1: V(1)-V(2) = -1+1/2 = 1/2 *)
+(** Force at r=1: V(2)-V(1) = -1/2+1 = 1/2 *)
 Lemma force_at_1 : grav_force 1 1 == 1 # 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Force at r=2: V(2)-V(3) = -1/2+1/3 = 1/6 *)
+(** Force at r=2: V(3)-V(2) = -1/3+1/2 = 1/6 *)
 Lemma force_at_2 : grav_force 1 2 == 1 # 6.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Force at r=5: V(5)-V(6) = -1/5+1/6 = 1/30 *)
+(** Force at r=5: V(6)-V(5) = -1/6+1/5 = 1/30 *)
 Lemma force_at_5 : grav_force 1 5 == 1 # 30.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Force at r=10: V(10)-V(11) = -1/10+1/11 = 1/110 *)
+(** Force at r=10: V(11)-V(10) = -1/11+1/10 = 1/110 *)
 Lemma force_at_10 : grav_force 1 10 == 1 # 110.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -108,7 +108,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma force_at_100 : grav_force 1 100 == 1 # 10100.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Newton synthesis: force is attractive, decreasing, and approximates 1/r² *)
+(** Newton synthesis: the magnitude is positive and decreases at r = 1, 2, 5 *)
 Lemma newton_synthesis :
   grav_force 1 1 > 0 /\
   grav_force 1 2 < grav_force 1 1 /\

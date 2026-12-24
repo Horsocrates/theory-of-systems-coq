@@ -10,9 +10,9 @@
 (*  that can amplify vorticity. In 2D it vanishes identically.              *)
 (*                                                                          *)
 (*  Elements: vorticity omega, palinstrophy P, stretching S               *)
-(*  Roles:    omega as observable, S as production, P as dissipation       *)
-(*  Rules:    d||omega||^2/dt = -4*nu*P + 2*S, hierarchy E <= Omega <= P  *)
-(*  STATUS: ~40 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  Roles:    omega as observable, C*Omega^2 in place of S, P as dissipation *)
+(*  Rules:    model rate -2*nu*P + C*Omega^2, hierarchy E <= Omega <= P      *)
+(*  STATUS: 26 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -185,14 +185,14 @@ Qed.
 (*  PART II: Vortex Stretching                                               *)
 (* ========================================================================= *)
 
-(** In 2D: vortex stretching = 0 *)
+(** In 2D: vortex stretching = 0 (classical); here the number 0 is introduced by definition *)
 Definition stretching_2d : Q := 0.
 
 Theorem stretching_vanishes_2d : stretching_2d == 0.
 Proof. unfold stretching_2d. lra. Qed.
 
-(** In 3D: stretching bounded by C * Omega^2 (crude Q-arithmetic bound) *)
-(** |S| <= C_s * Omega * Omega *)
+(** Assumed model of 3D stretching: C * Omega^2 (an assumption, not proved here) *)
+(** The classical 3D estimate gives C * Omega^3 after absorption *)
 Definition stretching_enstrophy_bound (C_s : Q) (omega : Q) : Q :=
   C_s * omega * omega.
 
@@ -242,8 +242,8 @@ Proof.
   apply Qmult_le_0_compat; [auto | lra].
 Qed.
 
-(** Young's inequality for stretching: Omega * P^{1/2} <= eps*P + C(eps)*Omega^2 *)
-(** After absorption: |S| <= 2*nu*P + (C_lady^2 / (2*nu)) * Omega^2 *)
+(** Young's inequality: Omega * P^{1/2} <= eps*P + C(eps)*Omega^2 (classical, not proved here) *)
+(** The quadratic term (C_lady^2 / (2*nu)) * Omega^2 of the assumed bound |S| <= C*Omega*P^{1/2} *)
 Definition stretching_young (nu C_lady : Q) (Omega : Q) : Q :=
   C_lady * C_lady * Omega * Omega / (2 * nu).
 
@@ -298,7 +298,7 @@ Proof.
   apply enstrophy_rate_2d. exact H.
 Qed.
 
-(** Enstrophy rate bounded: dOmega/dt <= C*Omega^2 after Young absorption *)
+(** The model rate is at most C*Omega^2: the viscous term -2*nu*P <= 0 is dropped *)
 Theorem enstrophy_rate_quadratic : forall nu C_s K (a : modal_state),
   0 < nu -> 0 <= C_s ->
   enstrophy_production_rate nu C_s K a <=
@@ -316,8 +316,8 @@ Qed.
 (*  PART IV: Maximum Vorticity Bounds                                        *)
 (* ========================================================================= *)
 
-(** ||omega||_inf <= sum |k| |a_k| <= K * max|a_k| *)
-(** Crude bound: ||omega_K||_inf <= K * (2*Omega) *)
+(** The number K * (2*Omega). By hand (Cauchy-Schwarz) it bounds the SQUARE of *)
+(** sum (k+1) |a_k|, a sum not below the sup-norm of omega_K for modes of size 1; not proved here *)
 Definition max_vorticity_bound (K : nat) (a : modal_state) : Q :=
   inject_Z (Z.of_nat K) * (2 * modal_enstrophy K a).
 
@@ -337,7 +337,7 @@ Proof.
   rewrite modal_enstrophy_zero. ring.
 Qed.
 
-(** At each Galerkin level: max vorticity is finite (bounded by K * 2*Omega) *)
+(** The number is nonnegative and equals K * ||omega||^2 by definition *)
 Theorem max_vorticity_finite : forall K (a : modal_state),
   0 <= max_vorticity_bound K a /\
   max_vorticity_bound K a <= inject_Z (Z.of_nat K) * vorticity_norm_sq K a.
@@ -347,7 +347,7 @@ Proof.
   - unfold max_vorticity_bound, vorticity_norm_sq. lra.
 Qed.
 
-(** Time integral of max vorticity: approximation to BKM integral *)
+(** Sum over T steps of the numbers max_vorticity_bound, read as a BKM-type sum *)
 Definition bkm_sum (K : nat) (a_series : nat -> modal_state) (T : nat) : Q :=
   sum_Q_ns (fun n => max_vorticity_bound K (a_series n)) T.
 
@@ -432,7 +432,7 @@ Theorem vorticity_main :
   (stretching_2d == 0) /\
   (* 4. 2D enstrophy rate nonpositive *)
   (forall nu K a, 0 < nu -> enstrophy_production_rate nu 0 K a <= 0) /\
-  (* 5. Max vorticity bounded at each K *)
+  (* 5. The number max_vorticity_bound is nonnegative *)
   (forall K a, 0 <= max_vorticity_bound K a).
 Proof.
   split; [exact vorticity_equals_enstrophy |].
@@ -444,5 +444,5 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~40 Qed, 0 Admitted, 0 Axioms                                            *)
+(*  26 Qed, 0 Admitted, 0 Axioms                                             *)
 (* ========================================================================= *)

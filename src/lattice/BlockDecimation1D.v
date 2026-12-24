@@ -13,8 +13,8 @@
 (*  E/R/R INTERPRETATION:                                                   *)
 (*  =====================                                                   *)
 (*                                                                          *)
-(*  Block decimation integrates out internal sites to produce               *)
-(*  an effective coarse-grained theory:                                     *)
+(*  Intended triad; in the file: Schur complement formulas evaluated at      *)
+(*  m^2 = 1 and 2; preservation of the partition function is not stated:     *)
 (*                                                                          *)
 (*    Elements = lattice sites (chain-4: 4 sites, chain-2: 2 effective)    *)
 (*    Roles    = internal (integrated out) vs external (kept)               *)
@@ -99,7 +99,7 @@ Proof.
   rewrite H1, H2. lra.
 Qed.
 
-(* Effective matrix is symmetric: diagonal elements are identical *)
+(* The statement is x == x; the second diagonal entry Meff_11 is not defined here *)
 Lemma Meff_symmetric_diag : Meff_00 1 == Meff_00 1.
 Proof. reflexivity. Qed.
 

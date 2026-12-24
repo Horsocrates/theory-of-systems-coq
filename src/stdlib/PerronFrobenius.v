@@ -1,7 +1,7 @@
-(** * PerronFrobenius.v -- Perron-Frobenius theory over Q (2×2 concrete)
+(** * PerronFrobenius.v -- Power iteration over Q for the golden 2×2 matrix
     Elements: nonneg_mat, positive_mat, pf_eigenvalue_process, golden_pf_process
-    Roles:    PF eigenvalue = spectral radius as process {R_K}_K
-    Rules:    For 2×2 positive: Rayleigh quotient converges to λ_max
+    Roles:    PF eigenvalue as a process {R_K}_K; the golden ratio is its role-limit
+    Rules:    Four Rayleigh quotients, shrinking steps; convergence is not proved
     Status:   Stdlib
     STATUS: 20 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -72,7 +72,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Golden char poly: λ² - λ - 1 = 0 *)
+(** Golden char poly: λ² - λ - 1 *)
 Lemma golden_char_poly : forall lambda,
   char_poly_2x2 golden_mat lambda == lambda * lambda - lambda - 1.
 Proof.
@@ -94,9 +94,9 @@ Qed.
 (** Start vector: [1, 0] *)
 Definition start_vec : QVec 2 := qvec2 1 0.
 
-(** Power iteration gives Fibonacci-like vectors.
+(** Power iteration gives Fibonacci-like vectors (known, not proved):
     M^k · [1,0] = [fib(k+1), fib(k)]
-    We verify this at concrete steps. *)
+    Steps 0..3 are computed below. *)
 
 (** Rayleigh quotient at step k = eigenvalue process *)
 Definition pf_eigenvalue_process (M : QMat 2 2) (v0 : QVec 2) (K : nat) : Q :=
@@ -142,11 +142,11 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** THE KEY: Rayleigh quotients CONVERGE to φ.
-    φ ≈ 1.618..., our rational approximation = golden_pf_process K.
-    R_0 = 1, R_1 = 3/2 = 1.5, R_2 = 8/5 = 1.6, R_3 = 34/21 ≈ 1.619 *)
+(** The Rayleigh quotients approach φ (role-limit, not proved here).
+    φ = 1.618...; the approximant at step K is golden_pf_process K.
+    R_0 = 1, R_1 = 3/2 = 1.5, R_2 = 8/5 = 1.6, R_3 = 21/13 ≈ 1.6154 *)
 
-(** Oscillation: R converges — differences decrease *)
+(** Steps between neighbouring quotients: 1/2, 1/10, 1/65 *)
 Lemma golden_pf_oscillation_01 :
   Qabs (golden_pf_process 1 - golden_pf_process 0) == 1#2.
 Proof.
@@ -168,7 +168,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Convergence: oscillations decrease *)
+(** The second step is smaller than the first *)
 Theorem golden_pf_converging :
   Qabs (golden_pf_process 2 - golden_pf_process 1) <
   Qabs (golden_pf_process 1 - golden_pf_process 0).
@@ -222,7 +222,7 @@ Theorem perron_frobenius_synthesis :
   discriminant_2x2 golden_mat == 5 /\
   (* Full: char poly λ²-2λ, discriminant 4 *)
   discriminant_2x2 full_mat == 4 /\
-  (* Rayleigh converges for golden mat *)
+  (* Steps of the Rayleigh quotient shrink for golden mat *)
   Qabs (golden_pf_process 2 - golden_pf_process 1) <
   Qabs (golden_pf_process 1 - golden_pf_process 0) /\
   (* Concrete values *)

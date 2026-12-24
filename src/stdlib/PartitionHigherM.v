@@ -1,7 +1,7 @@
 (** * PartitionHigherM.v -- Higher-M partition function convergence
     Elements: Z_at_M, transfer eigenvalues, gap at higher M
-    Roles:    Show partition function Z(beta) converges as M increases
-    Rules:    M=0 truncation is 58% off; higher M progressively better
+    Roles:    Compare the two-term sum Z at M = 0, 1, 2 (beta = 1); convergence is not proved
+    Rules:    Z grows from M=0 to M=2, the increment shrinks; the M=0 value is about 19% below the role-limit
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -70,7 +70,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  CONVERGENCE: Z INCREASES WITH M                                     *)
+(*  Z AT M = 0, 1, 2                                                  *)
 (* ================================================================== *)
 
 (** Z(M=1) > Z(M=0): adding Bessel terms increases partition function *)
@@ -158,7 +158,7 @@ Proof.
   unfold Qlt. rewrite <- Z.ltb_lt. vm_compute. reflexivity.
 Qed.
 
-(** Gap persists across M values: robust observable *)
+(** The gap is positive at M = 0, 1 and 2 *)
 Lemma gap_persistent :
   0 < gap_M0 /\ 0 < gap_M1 /\ 0 < gap_M2.
 Proof.
@@ -172,14 +172,14 @@ Qed.
 (*  SYNTHESIS                                                           *)
 (* ================================================================== *)
 
-(** WARNING: Z(beta=1) at M=0 is 159/128 ≈ 1.24, while true Z ≈ 2.96 (58% off).
-    Higher M values converge toward the true value.
-    Convergence is clear but slow at β=1.
-    For β small or β >> 1, convergence is faster.
+(** Numerical values, not theorems: at beta=1 the two-term sum is 1.2422, 1.5126, 1.5289
+    at M = 0, 1, 2; its role-limit is about 1.5293, and the sum over all j, a role-limit
+    too, is cosh(1), about 1.5431. So 159/128 is about 19% below, M=1 about 1% below.
+    For larger beta more terms are needed.
 
-    OBSERVABLES (mass gap, plaquette) converge faster because they are
-    RATIOS of eigenvalues, and truncation errors partially cancel.
-    The mass gap remains positive at all tested M, confirming robustness. *)
+    The gap t0 - t1 is a DIFFERENCE of two eigenvalues: 0.7526, 0.9819, 0.9969 at
+    M = 0, 1, 2. Its relative error at M=0 (about 25%) is larger than that of Z.
+    It is positive at M = 0, 1, 2 (gap_persistent). *)
 
 Theorem partition_convergence_summary :
   (* Z increases with M *)

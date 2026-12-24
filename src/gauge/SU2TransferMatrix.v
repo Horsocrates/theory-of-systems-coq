@@ -1,16 +1,16 @@
 (* ========================================================================= *)
-(*        SU(2) TRANSFER MATRIX — Non-Abelian Mass Gap                      *)
+(*  SU(2) TRANSFER MATRIX — A Three-Copy Model of the Gap                    *)
 (*                                                                          *)
-(*  Near-identity approximation: SU(2) ≈ 3 independent copies of U(1).    *)
-(*  Transfer matrix decomposes as tensor product of three 2×2 matrices.    *)
-(*  SU(2) mass gap = (2-β/8)² × U(1) mass gap.                           *)
+(*  Model: SU(2) is replaced by three independent copies of U(1).            *)
+(*  Products of the 2×2 eigenvalues are set by definition; no matrix here.   *)
+(*  su2_mass_gap = (2-β/8)² × mass_gap_2x2 (su2_gap_factored).               *)
 (*                                                                          *)
 (*  Key results:                                                            *)
-(*    - SU(2) gap = (2-β/8)² · (2-β/4) > 0 for 0 < β < 8                *)
-(*    - SU(2) gap > U(1) gap (non-abelian confinement is stronger)         *)
-(*    - Gap vanishes at β = 8 (phase transition)                           *)
+(*  - gap = (2-β/8)² · (2-β/4) > 0 for 0 < β < 8                             *)
+(*  - gap > mass_gap_2x2 for 0 < β < 8 (two polynomials compared)            *)
+(*  - gap = 0 at β = 8, the end of the window                                *)
 (*                                                                          *)
-(*  STATUS: ~25 Qed, 0 Admitted                                            *)
+(*  STATUS: 18 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -36,7 +36,7 @@ From ToS Require Import gauge.TransferMatrix.
 (*  PART I: SU(2) eigenvalue structure via near-identity approximation       *)
 (* ========================================================================= *)
 
-(** In the near-identity regime, SU(2) ≈ 3 copies of U(1).
+(** Model: SU(2) is replaced by 3 copies of U(1); the replacement is not derived here.
     Each copy has eigenvalues: λ₀ = 2 - β/8 (ground), λ₁ = β/8 (excited).
     The tensor product gives eigenvalues:
       Ground: λ₀³ = (2-β/8)³  (all 3 copies in ground state)
@@ -80,7 +80,7 @@ Proof.
   intros beta H1 H2. unfold su2_mass_gap_factor. nra.
 Qed.
 
-(** ★ THE SU(2) MASS GAP THEOREM ★ *)
+(** ★ The model gap su2_mass_gap is positive for 0 < β < 8 ★ *)
 Theorem su2_mass_gap_positive : forall beta,
   0 < beta -> beta < 8 -> 0 < su2_mass_gap beta.
 Proof.
@@ -91,7 +91,7 @@ Proof.
   - apply mass_gap_2x2_positive; assumption.
 Qed.
 
-(** ★ SU(2) gap > U(1) gap: non-abelian confinement is stronger ★ *)
+(** ★ su2_mass_gap exceeds mass_gap_2x2 for 0 < β < 8: two polynomials compared ★ *)
 Theorem su2_gap_vs_u1 : forall beta,
   0 < beta -> beta < 8 ->
   mass_gap_2x2 beta < su2_mass_gap beta.
@@ -227,7 +227,7 @@ Qed.
 (*  PART IV: Continuum limit                                                 *)
 (* ========================================================================= *)
 
-(** Gap approaches zero in continuum limit *)
+(** Gap values below any eps: β is taken near 8, the end of the window *)
 Theorem su2_continuum_limit : forall eps,
   0 < eps ->
   exists beta, 0 < beta /\ beta < 8 /\ su2_mass_gap beta < eps.
@@ -273,7 +273,7 @@ Proof.
   exact su2_gap_monotone.
 Qed.
 
-(** THE SU(2) mass gap theorem *)
+(** Two of the facts above restated: positivity and the comparison with U(1) *)
 Theorem su2_transfer_main :
   (forall beta, 0 < beta -> beta < 8 -> 0 < su2_mass_gap beta) /\
   (forall beta, 0 < beta -> beta < 8 -> mass_gap_2x2 beta < su2_mass_gap beta).
@@ -287,7 +287,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~25 Qed, 0 Admitted                                                     *)
+(*  18 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part II: su2_gap_factored, su2_mass_gap_factor_positive,                *)
 (*           su2_mass_gap_positive, su2_gap_vs_u1 (4)                       *)

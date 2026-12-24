@@ -4,7 +4,7 @@
 
     Elements: landscape zones, basin fractions, combined landscape model
     Roles:    synthesis → Unifying zone classification with basin analysis
-    Rules:    zone + basin fraction together determine problem hardness
+    Rules:    comparisons of defined costs and of typed-in basin fractions
     Status:   synthesis_complete
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -20,12 +20,12 @@ From ToS Require Import stdlib.complexity.BasinFraction.
 
 Open Scope Q_scope.
 
-(** Gradient zone has high basin fraction (subcritical) *)
+(** The typed-in subcritical fraction at n=1 is 952/1000 *)
 Lemma gradient_high_basin :
   basin_subcritical 1 > 90 # 100.
 Proof. unfold basin_subcritical. lra. Qed.
 
-(** Trap zone has low basin fraction (critical) *)
+(** The typed-in critical fraction at n=3 is 203/1000 *)
 Lemma trap_low_basin :
   basin_critical 3 < 25 # 100.
 Proof. unfold basin_critical. lra. Qed.
@@ -60,7 +60,7 @@ Proof.
   - unfold basin_critical. lra.
 Qed.
 
-(** Basin decay correlates with zone transition *)
+(** The typed-in critical fractions decrease: 588, 345, 203 thousandths *)
 Lemma basin_decay_chain :
   basin_critical 1 > basin_critical 2 /\
   basin_critical 2 > basin_critical 3.
@@ -80,7 +80,7 @@ Lemma plateau_linear :
   (zone_search_cost Plateau 128 = 128)%nat.
 Proof. vm_compute. reflexivity. Qed.
 
-(** E/R/R Grand Synthesis: zone + basin = full landscape picture *)
+(** Summary: two comparisons of costs and two bounds of fractions *)
 Theorem grand_synthesis_landscape :
   (* Easy: gradient + subcritical *)
   ((zone_search_cost Gradient 256 < zone_search_cost Plateau 256)%nat /\

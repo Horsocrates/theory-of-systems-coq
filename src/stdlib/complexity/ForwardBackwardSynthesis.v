@@ -4,7 +4,7 @@
 
     Elements: forward cost, backward cost, branching factor, IVT bridge
     Roles:    synthesis → Unifying the forward/backward/branching picture
-    Rules:    forward = exponential, backward = linear, IVT = bridge
+    Rules:    forward = m * 2^n, backward = 3 * m, ivt_cost n = n (all by definition)
     Status:   synthesis_complete
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
@@ -38,7 +38,7 @@ Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** IVT bridge transforms multiplicative into additive *)
+(** ivt_cost 10 = 10 is below 2^10 and equals the additive cost 1 * 10 *)
 Lemma ivt_transforms_cost :
   (ivt_cost 10 < multiplicative_cost 2 10)%nat /\
   (ivt_cost 10 = additive_cost 1 10)%nat.
@@ -46,7 +46,7 @@ Proof.
   split; vm_compute; [lia | reflexivity].
 Qed.
 
-(** Forward dominates backward by exponential factor *)
+(** Forward 640 exceeds 20 backward costs of 30; 2^10 exceeds 150 *)
 Lemma forward_exp_dominates :
   (forward_cost 6 10 > 20 * backward_cost 10)%nat /\
   (multiplicative_cost 2 10 > additive_cost 15 10)%nat.
@@ -65,12 +65,12 @@ Lemma gap_at_8 :
   (forward_cost 8 10 - backward_cost 10 > 2500)%nat.
 Proof. vm_compute. lia. Qed.
 
-(** IVT cost is sublinear in the exponential space *)
+(** ivt_cost 8 = 8 is below 2^8 *)
 Lemma ivt_sublinear :
   (ivt_cost 8 < multiplicative_cost 2 8)%nat.
 Proof. vm_compute. lia. Qed.
 
-(** Forward-backward ratio grows with n *)
+(** Forward-backward ratio at n=6 exceeds the ratio at n=4 (m=10) *)
 Lemma ratio_grows :
   (forward_cost 4 10 / backward_cost 10 < forward_cost 6 10 / backward_cost 10)%nat.
 Proof. vm_compute. lia. Qed.
@@ -80,7 +80,7 @@ Lemma branching_dwarfs_linear :
   (multiplicative_cost 2 10 > additive_cost 100 10)%nat.
 Proof. vm_compute. lia. Qed.
 
-(** E/R/R Grand Synthesis: P vs NP is multiplicative vs additive *)
+(** Summary: multiplicative vs additive cost; nothing about P vs NP *)
 Theorem grand_synthesis_forward_backward :
   (* Forward = multiplicative *)
   (forall n m, forward_cost n m = m * multiplicative_cost 2 n) /\

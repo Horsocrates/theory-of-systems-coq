@@ -1,7 +1,7 @@
-(** * DistinctionCost.v — Cost of distinguishing positions at each bit level
+(** * DistinctionCost.v — A typed-in table read as the cost of distinguishing bits
     Elements: distinction_cost, total_cost, per-bit average, fine vs coarse
-    Roles:    Wraps commutator bounds as "distinction cost" — measuring costs information
-    Rules:    Fine (LSB) costs ~2× coarse (MSB); average cost < 2
+    Roles:    A second name for bit_comm_max; the reading as a cost is not derived
+    Rules:    Fine (LSB) is ~2× coarse (MSB); a quarter of the weighted sum is < 2
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -16,8 +16,8 @@ Open Scope Q_scope.
 (*  Part I: Distinction Cost = Commutator Bound                        *)
 (* ================================================================== *)
 
-(** The cost of distinguishing position at bit level k equals
-    the commutator bound for that bit. *)
+(** The number read as the cost at bit level k: the typed-in table
+    bit_comm_max; no commutator is computed for it. *)
 Definition distinction_cost (n_bits k : nat) : Q :=
   bit_comm_max n_bits k.
 
@@ -42,7 +42,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Total and Average Cost                                   *)
+(*  Part III: Weighted Sum and a Quarter of It                        *)
 (* ================================================================== *)
 
 Definition total_cost : Q := total_bound_16.

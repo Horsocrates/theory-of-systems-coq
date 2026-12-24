@@ -1,7 +1,7 @@
 (** * GaussianZetaProduct.v — ζ_{Z[i]}(s) = ζ(s)·L(s,χ₄)
     Elements: gaussian_zeta_2, catalan_partial
-    Roles:    Gaussian integers unite ζ and L into one object
-    Rules:    Product of two Euler products = Gaussian zeta
+    Roles:    finite products over primes: zeta factors at s=2 times chi_4 factors at s=1
+    Rules:    values for [2] and [2;3]; the identity in the title is known, not proved here
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -15,7 +15,7 @@ From ToS Require Import stdlib.LFunctionQ.
 
 Open Scope Q_scope.
 
-(** Gaussian zeta at s=2: ζ(2)·L(2,χ₄) *)
+(** Finite product: zeta factors p^2/(p^2-1) at s=2 times chi_4 factors p/(p-chi) at s=1 *)
 Definition gaussian_zeta_2 (ps : list nat) : Q :=
   euler_product_2 ps * L_product_1 ps.
 

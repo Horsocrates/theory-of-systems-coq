@@ -1,5 +1,5 @@
 (* ========================================================================= *)
-(*        EXACT EIGENVALUES — Characteristic Polynomial of Continuum Operator *)
+(*  EXACT EIGENVALUES — A Cubic Polynomial for the 3×3 Matrix M              *)
 (*                                                                            *)
 (*  Matrix M = [[-1/3, -1/2, -7/15],                                        *)
 (*              [4, 8/3, 2],                                                  *)
@@ -9,9 +9,9 @@
 (*  Coefficients: trace = 1, cofactors = 2/15, det = -8/135                 *)
 (*  λ₀ = 2/3 is a root (verified: 40-60+12+8 = 0).                         *)
 (*  Quadratic factor: q(λ) = λ² - λ/3 - 4/45                               *)
-(*  Discriminant: Δ = 7/15 > 0 (two real roots)                             *)
+(*  Discriminant: Δ = 7/15 > 0; the roots contain √(7/15): role-limit.       *)
 (*                                                                            *)
-(*  STATUS: ~25 Qed, 0 Admitted                                              *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -91,8 +91,8 @@ Proof. lra. Qed.
 (*  PART IV: Characteristic Polynomial                                       *)
 (* ========================================================================= *)
 
-(** p(λ) = λ³ - tr·λ² + cofactors·λ - det
-    = λ³ - λ² + (2/15)λ + 8/135 *)
+(** p(λ) = λ³ - tr·λ² + cofactors·λ - det, set by definition with the numbers
+    λ³ - λ² + (2/15)λ + 8/135; equality with det(λI - M) is not stated *)
 Definition char_poly (lam : Q) : Q :=
   lam * lam * lam - lam * lam + (2#15) * lam + (8#135).
 
@@ -134,8 +134,8 @@ Proof. unfold char_poly_int, Qeq. simpl. lia. Qed.
 (*  PART VI: Quadratic Factor                                                *)
 (* ========================================================================= *)
 
-(** After dividing by (λ - 2/3):
-    p(λ) = (λ - 2/3) · q(λ)
+(** The quadratic factor after dividing by (λ - 2/3), set by definition:
+    p(λ) = (λ - 2/3) · q(λ) (checked by hand, no lemma here)
     where q(λ) = λ² - (1/3)λ - 4/45 *)
 Definition quadratic_factor (lam : Q) : Q :=
   lam * lam - (1#3) * lam - (4#45).
@@ -170,12 +170,12 @@ Proof. unfold quad_discriminant, Qeq. simpl. lia. Qed.
 Lemma discriminant_positive : 0 < quad_discriminant.
 Proof. unfold quad_discriminant. lra. Qed.
 
-(** Product of remaining roots = -4/45 < 0 (opposite signs) *)
+(** The constant term of q is negative: -4/45 < 0 (no statement on the roots) *)
 Theorem roots_opposite_sign :
   -(4#45) < 0.
 Proof. lra. Qed.
 
-(** Sum of remaining roots = 1/3 *)
+(** The number 1/3 is positive (minus the linear coefficient of q) *)
 Theorem roots_sum :
   0 < 1#3.
 Proof. lra. Qed.
@@ -206,7 +206,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~25 Qed, 0 Admitted                                                       *)
+(*  22 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: minor_00, minor_11, minor_22 (3)                                 *)
 (*  Part II: cofactor_sum_value, cofactor_sum_positive (2)                    *)

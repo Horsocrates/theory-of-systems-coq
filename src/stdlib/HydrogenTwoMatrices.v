@@ -1,7 +1,7 @@
-(** * HydrogenTwoMatrices.v -- Product eigenvalue structure for hydrogen
+(** * HydrogenTwoMatrices.v -- A tridiagonal table with 1/2 next to the diagonal
     Elements: T_angular, eigenvalue products, t_j² values
-    Roles:    Angular matrix T and its squared eigenvalues
-    Rules:    t_j² concrete values for small j, product structure
+    Roles:    T stands in for the angular matrix; every coupling is replaced by 1/2
+    Rules:    A product of paired entries 1/4, a sum of two such 1/2; tr(T²) = 1/2 and 1
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -14,14 +14,14 @@ From Stdlib Require Import Lqa.
 (*  ANGULAR MATRIX T (tridiagonal, Jacobi-like)                       *)
 (* ================================================================== *)
 
-(** Angular coupling matrix entry T(l, l', lmax).
-    Tridiagonal: T(l,l) = 0, T(l,l±1) = coupling coefficient *)
+(** Table entry T(l, l', lmax); lmax is not used in the formula.
+    Tridiagonal: T(l,l) = 0, T(l,l±1) = 1/2 *)
 Definition T_angular (lmax l l' : nat) : Q :=
   let lq := inject_Z (Z.of_nat l) in
   let lmaxq := inject_Z (Z.of_nat lmax) in
   if Nat.eqb l l' then 0
   else if Nat.eqb (S l) l' then
-    (* T(l, l+1) = (l+1) / sqrt((2l+1)(2l+3)) approximated rationally *)
+    (* (l+1)/sqrt((2l+1)(2l+3)) is replaced by (l+1)/(2l+2) = 1/2 *)
     (inject_Z (Z.of_nat (S l))) / (2 * lq + 2)
   else if Nat.eqb l (S l') then
     (inject_Z (Z.of_nat l)) / (2 * lq)
@@ -48,10 +48,10 @@ Lemma T_off_12 : T_angular 3 1 2 == 1#2.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  SQUARED EIGENVALUES: t_j²                                         *)
+(*  PRODUCTS OF PAIRED ENTRIES, meant as t_j²                         *)
 (* ================================================================== *)
 
-(** For the 2×2 angular matrix (lmax=2), the squared eigenvalue
+(** For the 2×2 table (lmax=2) the product, meant as a squared eigenvalue,
     t₁² = T(0,1) * T(1,0) = 1/4 *)
 Definition t_sq_1 : Q := T_angular 2 0 1 * T_angular 2 1 0.
 
@@ -95,7 +95,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma trace_T2_grows : trace_T2 2 < trace_T2 3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Product eigenvalue symmetry: T(i,j)*T(j,i) is the same pair *)
+(** Commutativity of a product of two numbers: T(0,1)*T(1,0) *)
 Lemma product_symmetric : T_angular 3 0 1 * T_angular 3 1 0 ==
                            T_angular 3 1 0 * T_angular 3 0 1.
 Proof. vm_compute. reflexivity. Qed.

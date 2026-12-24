@@ -1,5 +1,5 @@
 (* ========================================================================= *)
-(*        EIGEN ANALYSIS 2D — Block Decomposition and Gap Bounds             *)
+(*        EIGEN ANALYSIS 2D — Swap Blocks and Their Traces                   *)
 (*                                                                          *)
 (*  Under x₁↔x₂ swap, N decomposes into:                                  *)
 (*    Symmetric block (6×6): indices {(0,0),(0,2),(2,0),(1,1),(0,1)+(1,0),..}*)
@@ -11,9 +11,9 @@
 (*    - anti block diagonal entries                                         *)
 (*    - anti block trace = 22/105                                          *)
 (*    - sym block trace = 13/105                                           *)
-(*    - ground state 13/15 > 1/9 (enhancement from coupling)              *)
+(*    - eigenvalues of the blocks: not computed here (horizon)               *)
 (*                                                                          *)
-(*  STATUS: ~18 Qed, 0 Admitted                                            *)
+(*  STATUS: 15 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -103,7 +103,7 @@ Proof.
   unfold anti_trace. lra.
 Qed.
 
-(** Sym block trace = total trace - anti trace *)
+(** Total trace - anti trace = 35/105 - 22/105, the trace of the symmetric block *)
 Theorem sym_trace_value :
   n_trace - anti_trace == 13#105.
 Proof.
@@ -143,7 +143,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~18 Qed, 0 Admitted                                                       *)
+(*  15 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: anti_entry_sym_vanishes, anti_entry_antisym_cd (2)              *)
 (*  Part II: n_offdiag_10_01..12_21 (6)                                      *)

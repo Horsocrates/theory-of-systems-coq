@@ -1,7 +1,7 @@
-(** * UncertaintyBandSynthesis.v — Synthesis: uncertainty band structure
-    Elements: band_grand, scaling_summary, convergence_to_half
-    Roles:    Collects band structure verifications
-    Rules:    tr = (K-1)/2; rms -> 1/2; gap -> 0; bandwidth = 2
+(** * UncertaintyBandSynthesis.v — Synthesis: values of three formulas in K
+    Elements: band_grand, rms_convergence, gap_convergence
+    Roles:    values at K = 4, 8, 10, 20, 100, 1000
+    Rules:    (K-1)/2; (K-1)/(2K), whose role-limit is 1/2; 2/K; limits are not proved
     Status:   complete
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -61,9 +61,9 @@ Qed.
 (*  Part II: Limit Interpretation                                      *)
 (* ================================================================== *)
 
-(** In the limit K -> infinity, rms -> 1/2.
-    We verify: mean_square_formula K = (K-1)/(2K) = 1/2 - 1/(2K).
-    Concrete: 1/2 - rms(K) = 1/(2K) *)
+(** The value 1/2 is the role-limit of mean_square_formula (no limit theorem here).
+    By algebra (K-1)/(2K) = 1/2 - 1/(2K).
+    Checked below: 1/2 - value(K) = 1/(2K) at K = 10, 100, 1000 *)
 
 Lemma half_minus_rms_10 : (1#2) - mean_square_formula 10 == 1#20.
 Proof. vm_compute. reflexivity. Qed.

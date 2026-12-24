@@ -1,7 +1,7 @@
-(** * QPhysicsGrandSynthesis.v -- Grand synthesis of Q-Physics Parts I-III
+(** * QPhysicsGrandSynthesis.v -- Values for H, He, Li and the Bohr formulas, gathered
     Elements: combined theorems from matrix elements through number table
-    Roles:    Unified statement: all quantum mechanics computable in Q
-    Rules:    Matrix elements Q + eigenvalues algebraic + numbers verified
+    Roles:    unified statement of values; alpha, the charges of Li, the He reference are typed in
+    Rules:    the arithmetic is exact; the formulas for He and Li are approximations
     Status:   complete
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -17,11 +17,11 @@ From ToS Require Import stdlib.qphysics.ComparisonTable.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  Part I: Hydrogen — complete and exact                              *)
+(*  Part I: Hydrogen — three levels, two transitions, ionization      *)
 (* ================================================================== *)
 
-(** Hydrogen energy levels, transitions, and ionization are exact Q.
-    No approximation needed for any 1-electron quantity. *)
+(** Three energy levels, two transitions and the ionization energy of hydrogen,
+    from the nonrelativistic formula -1/(2n^2) with an infinitely heavy nucleus. *)
 Theorem hydrogen_all_exact :
   H_E1 == -(1#2) /\
   H_E2 == -(1#8) /\
@@ -34,10 +34,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Helium — HF exact, correlation bounded                    *)
+(*  Part II: Helium — the energy of one Slater function               *)
 (* ================================================================== *)
 
-(** Helium HF energy is exact Q. IE error bounded. *)
+(** Helium: energy of one Slater function, -729/256, and its parts (the HF limit is lower). *)
 Theorem helium_hf_exact :
   he_E_HF_local == -(729#256) /\
   he_IE_HF == 217#256 /\
@@ -51,7 +51,7 @@ Qed.
 (*  Part III: Fine structure — alpha approximation only                *)
 (* ================================================================== *)
 
-(** Fine structure corrections are exact Q given alpha = 1/137. *)
+(** alpha^2 and three values of the formula in FineStructure.v at n = 2 (twice the textbook ones). *)
 Theorem fine_structure_exact :
   alpha_fs_sq == 1#18769 /\
   fine_splitting_n2 == -(1#300304) /\
@@ -65,20 +65,20 @@ Qed.
 (*  Part IV: Grand Q-Physics Theorem                                   *)
 (* ================================================================== *)
 
-(** THE Q-PHYSICS THEOREM (Grand Synthesis):
+(** SUMMARY (eight values from the files of this folder):
 
-    All quantum-mechanical quantities for atoms with Slater-type orbitals
-    are computable as exact rational numbers:
+    Each quantity below is given by a formula with rational inputs,
+    so its value is an exact fraction:
 
-    1. Hydrogen energy levels E_n = -1/(2n²) ∈ Q  (exact)
-    2. Spectral transitions ΔE ∈ Q  (exact)
-    3. Helium HF energy E_HF = -729/256 ∈ Q  (exact within HF)
-    4. Ionization energies ∈ Q  (with bounded error vs experiment)
-    5. Fine structure corrections ∈ Q  (given α = 1/137)
-    6. All Bohr model quantities ∈ Q  (exact in atomic units)
+    1. Hydrogen level E_1 = -1/2 from E_n = -1/(2n²)
+    2. One spectral transition, 3/8
+    3. Helium with one Slater function: -729/256
+    4. Helium ionization energy in this approximation: 217/256
+    5. Fine structure: α² and one splitting (formula of the file, α = 1/137)
+    6. Bohr model: the energy at n = 1 and the radius at n = 2
 
-    The only approximation is the input: α ≈ 1/137.
-    All subsequent arithmetic is exact over Q. *)
+    Approximate are α, the one-function energy of helium and the formulas
+    themselves; exact is the arithmetic over Q. *)
 
 Theorem q_physics_grand_theorem :
   (* Hydrogen exact *)
@@ -97,7 +97,7 @@ Proof.
   repeat split; vm_compute; reflexivity.
 Qed.
 
-(** Consistency: all ionization energies are positive *)
+(** Consistency: three ionization energies are positive *)
 Theorem all_IE_positive :
   0 < ionization_energy_H /\
   0 < he_IE_HF /\
@@ -112,7 +112,7 @@ Proof.
     rewrite H. lra.
 Qed.
 
-(** Energy ordering: H IE < He IE < Li total binding *)
+(** Order of three numbers: H IE < He IE (one function) < typed-in reference He IE *)
 Theorem energy_ordering :
   ionization_energy_H < he_IE_HF /\
   he_IE_HF < nist_he_IE.
@@ -125,7 +125,7 @@ Proof.
     rewrite H. unfold nist_he_IE. lra.
 Qed.
 
-(** Li numbers consistent with overall framework *)
+(** Li: three values at the typed-in charges 2.7 and 1.3 *)
 Theorem lithium_numbers :
   li_E_1s == -(729#200) /\
   li_E_2s == -(169#800) /\
@@ -134,7 +134,7 @@ Proof.
   repeat split; vm_compute; reflexivity.
 Qed.
 
-(** Bohr model radius-energy duality *)
+(** Bohr model: energy times radius is -1/2 at n = 1 and n = 2 *)
 Theorem bohr_duality :
   E_n_Bohr 1 * orbital_radius 1 == -(1#2) /\
   E_n_Bohr 2 * orbital_radius 2 == -(1#2).

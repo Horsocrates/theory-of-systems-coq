@@ -3,9 +3,9 @@
 (*                                                                          *)
 (*  Part of: Theory of Systems — Process Physics                            *)
 (*                                                                          *)
-(*  At unification scale: all couplings ~ kappa = 1/10.                     *)
+(*  At K = 0 the three inverse couplings are set to 10 (kappa = 1/10).       *)
 (*  RG coefficients: b1=41/6 (U(1)), b2=-19/6 (SU(2)), b3=-7 (SU(3)).     *)
-(*  U(1) grows at low energy; SU(2), SU(3) exhibit asymptotic freedom.     *)
+(*  As K grows: 1/alpha1 grows, 1/alpha2 and 1/alpha3 decrease.              *)
 (*                                                                          *)
 (*  Elements: b1, b2, b3, alpha_inv_gut, alpha1/2/3_inv                    *)
 (*  Roles:    coupling unification and asymptotic freedom from process      *)
@@ -25,7 +25,7 @@ Open Scope Q_scope.
 (* ---- Core definitions ---- *)
 
 (* RG beta function coefficients for SM *)
-Definition b1 : Q := 41 # 6.      (* U(1): positive = grows at low energy *)
+Definition b1 : Q := 41 # 6.      (* U(1): positive = 1/alpha1 grows with K *)
 Definition b2 : Q := -(19 # 6).   (* SU(2): negative = asymptotic freedom *)
 Definition b3 : Q := -(7).        (* SU(3): negative = strong AF *)
 
@@ -39,7 +39,7 @@ Definition alpha3_inv (K : nat) : Q := alpha_inv_gut + b3 * inject_Z (Z.of_nat K
 
 (* ---- Theorems ---- *)
 
-(* 1. Unification: all couplings equal at K=0 *)
+(* 1. All three inverse couplings start from 10 at K=0, by definition *)
 Lemma unification : alpha1_inv 0 == 10 /\ alpha2_inv 0 == 10 /\ alpha3_inv 0 == 10.
 Proof. repeat split; vm_compute; reflexivity. Qed.
 
@@ -51,7 +51,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma SU2_shrinks : alpha2_inv 1 < alpha2_inv 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(* 4. SU(3) most strongly asymptotically free *)
+(* 4. The SU(3) inverse coupling decreases at the first step: 3 < 10 *)
 Lemma SU3_strong_AF : alpha3_inv 1 < alpha3_inv 0.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -69,7 +69,7 @@ Lemma splitting_at_K1 :
   alpha3_inv 1 == 3.
 Proof. repeat split; vm_compute; reflexivity. Qed.
 
-(* 7. Confinement scale: alpha3_inv goes negative past K=1 *)
+(* 7. At K=2 alpha3_inv is negative: the linear formula stops before that *)
 (* alpha3_inv(2) = 10 - 14 = -4 *)
 Lemma confinement_scale : alpha3_inv 2 == -(4).
 Proof. vm_compute. reflexivity. Qed.
@@ -110,7 +110,7 @@ Proof.
   rewrite Heq. unfold alpha_inv_gut, b3. lra.
 Qed.
 
-(* 14. SU(3) stronger than SU(2) at any K>0: b3 < b2 *)
+(* 14. The slope of SU(3) is below the slope of SU(2): b3 < b2 *)
 Lemma b3_most_negative : b3 < b2.
 Proof. vm_compute. reflexivity. Qed.
 

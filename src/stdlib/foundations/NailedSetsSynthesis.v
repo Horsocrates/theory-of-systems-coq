@@ -1,6 +1,6 @@
 (* NailedSetsSynthesis.v *)
 (* Elements: Boltzmann process + nailed set combination *)
-(* Roles: linking kernel symmetry to interpretation selection *)
+(* Roles: properties of the kernel T_bp and assigned assumption counts, side by side *)
 (* Rules: synthesis theorems connecting BoltzmannProcess and NailedSets *)
 
 From Coq Require Import QArith Lia Lqa.
@@ -11,7 +11,7 @@ Open Scope Q_scope.
 
 (* ===== Synthesis: Boltzmann Process + Nailed Sets ===== *)
 
-(* The symmetric kernel works for any nailed set *)
+(* nail_true_prop is True by definition; the kernel is not mentioned *)
 Lemma kernel_works_for_all : forall n : NailedSet,
   nail_true_prop n.
 Proof.
@@ -60,7 +60,7 @@ Proof.
   - vm_compute. reflexivity.
 Qed.
 
-(* Grand synthesis: PH + symmetric kernel is minimal theory *)
+(* Summary: the assigned count 0 for PH and two properties of T_bp *)
 Theorem nailed_sets_grand_synthesis :
   (extra_assumptions PH_nail = 0%nat) /\
   (forall p, T_bp p 0 1 == T_bp p 1 0) /\

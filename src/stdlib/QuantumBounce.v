@@ -1,7 +1,7 @@
-(** * QuantumBounce.v — Bounce Cosmology as ToS System
+(** * QuantumBounce.v — Lower bound for the parabola a_min*(1 + H^2 t^2/2)
     Elements: scale factor, bounce point, Hubble parameter
-    Roles:    bounce process, temperature, energy density
-    Rules:    a_min > 0 always (no singularity), bounce dynamics
+    Roles:    names of a bounce model; its equations of motion are a horizon
+    Rules:    a_min > 0 is a premise; the bound a(t) >= a_min follows from it
     Status:   Dir 2, File 2 of Quantum Cosmology
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -24,12 +24,12 @@ Open Scope Q_scope.
 Definition bounce_process (a_min H t : Q) : Q :=
   a_min * (1 + H * H * t * t / 2).
 
-(** Maximum temperature at the bounce: T_max ~ 1/a_min
+(** The quantity named maximum temperature at the bounce: 1/a_min
     (in natural units where T ~ 1/a) *)
 Definition max_temperature (a_min : Q) : Q := 1 / a_min.
 
-(** Maximum energy density at bounce: rho_max = 3H^2 / (8*pi*a_min^3)
-    Using pi ~ 22/7 *)
+(** The quantity named maximum density: 3H^2 / (8*pi*a_min^3), typed in,
+    with 22/7 for the role-limit pi (numerical value, not a theorem) *)
 Definition max_density (H a_min : Q) : Q :=
   3 * H * H / (8 * (22 # 7) * a_min * a_min * a_min).
 
@@ -37,7 +37,7 @@ Definition max_density (H a_min : Q) : Q :=
 (*              NO SINGULARITY                                               *)
 (* ========================================================================= *)
 
-(** The bounce has no singularity: a(t) >= a_min for all t *)
+(** Lower bound: a(t) >= a_min for all t, given the premise a_min > 0 *)
 Lemma bounce_no_singularity : forall a_min H t,
   0 < a_min -> 0 <= H ->
   a_min <= bounce_process a_min H t.
@@ -162,7 +162,7 @@ Proof.
   unfold max_temperature. vm_compute. reflexivity.
 Qed.
 
-(** Bounce cosmology summary: no singularity + finite temperature *)
+(** Summary: the bound at t = 0 and positivity of the two named quantities *)
 Theorem bounce_cosmology_safe : forall a_min H,
   0 < a_min -> 0 < H ->
   a_min <= bounce_process a_min H 0 /\

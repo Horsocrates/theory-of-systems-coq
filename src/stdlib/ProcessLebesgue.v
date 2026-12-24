@@ -1,4 +1,4 @@
-(* ProcessLebesgue.v — Convergence theorems for process integrals *)
+(* ProcessLebesgue.v — Two orders of summation for 2x2 and 3x3 tables *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import List.
@@ -29,13 +29,13 @@ Definition sum_3x3_ji (f : nat -> nat -> Q) : Q :=
 Lemma fubini_3x3 : forall f, sum_3x3_ij f == sum_3x3_ji f.
 Proof. intros f. unfold sum_3x3_ij, sum_3x3_ji. ring. Qed.
 
-(** Monotone: if f_K <= f_{K+1} pointwise and bounded, integral increases *)
+(** Two inequalities add up; no integral and no sequence f_K occurs here *)
 Lemma monotone_sum : forall (a b c d : Q),
   a <= b -> c <= d -> a + c <= b + d.
 Proof. intros. lra. Qed.
 
-(** Dominated convergence: bounded pointwise limit commutes with integral *)
-(** Over Q with finite sums: AUTOMATIC — just sum reordering *)
+(** Dominated convergence is not stated in this file: no limit is defined *)
+(** The statements below only reorder the terms of finite sums *)
 
 Theorem lebesgue_foundation :
   (forall f, sum_2x2_ij f == sum_2x2_ji f) /\

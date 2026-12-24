@@ -1,13 +1,13 @@
 (* ========================================================================= *)
 (*        RG CONVERGENCE — Process of RG Maps Converges                    *)
 (*                                                                          *)
-(*  Models the sequence of RG corrections as a convergent process:          *)
-(*    - RG_0 = linear, RG_1 = quartic, RG_2 = sextic, ...                 *)
-(*    - Corrections at each order decay factorially                        *)
-(*    - Correction process is eventually constant (Cauchy)                  *)
-(*    - P4 process: limit = process, no completed infinity                 *)
-(*                                                                          *)
-(*  STATUS: ~18 Qed, 0 Admitted                                            *)
+(*  A correction process with two typed-in orders, constant from k = 2:      *)
+(*    - k=0: linear map, k=1: quartic term, k≥2: quartic + sextic            *)
+(*    - bounds 1/32 and 1/768: the second is 24 times smaller                *)
+(*    - constant from k = 2 by definition, hence Cauchy                      *)
+(*    - higher orders of the expansion: horizon                              *)
+(*                                                                           *)
+(*  STATUS: 12 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -85,7 +85,7 @@ Proof.
   intros k. destruct k as [|[|k']]; simpl; unfold delta_quartic, delta_sextic; lra.
 Qed.
 
-(** Total correction bounded by 1/10 *)
+(** The bound is below 1/10 at every k (its largest value is 25/768) *)
 Lemma correction_total_bound : forall k,
   correction_bound_process k < 1#10.
 Proof.
@@ -176,7 +176,7 @@ Proof.
   exact (HN m n Hm Hn).
 Qed.
 
-(** Convergence rate: corrections shrink by factor ≥ 24 per order *)
+(** The sextic bound times 24 is at most the quartic bound: 24/768 = 1/32 *)
 Lemma convergence_rate : delta_sextic * 24 <= delta_quartic.
 Proof.
   unfold delta_quartic, delta_sextic. lra.
@@ -231,7 +231,7 @@ Theorem convergence_what_is_proved :
   (* Taylor corrections bounded *)
   (forall beta, 2 <= beta -> beta <= 4 ->
     Qabs (rg_correction_quartic beta) <= delta_quartic) /\
-  (* Corrections decay factorially *)
+  (* The second bound is 24 times smaller than the first *)
   delta_sextic * 24 <= delta_quartic /\
   (* Process Cauchy *)
   (forall beta, 2 <= beta -> beta <= 4 ->
@@ -242,9 +242,9 @@ Proof.
   exact rg_process_cauchy.
 Qed.
 
-(** What is open *)
+(** The two maps differ; the full series of corrections: horizon *)
 Theorem convergence_what_is_open :
-  (* The nonlinear RG is NOT the linear RG *)
+  (* The map with the quartic correction is NOT the linear map *)
   ~ (forall beta, rg_map_linear beta == rg_map_quartic beta).
 Proof.
   intro H.
@@ -258,7 +258,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~18 Qed, 0 Admitted                                                     *)
+(*  12 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part II: correction_process_bounded, correction_bound_monotone,         *)
 (*           correction_total_bound, correction_process_eventually_constant, *)

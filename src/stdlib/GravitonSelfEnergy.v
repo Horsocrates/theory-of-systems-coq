@@ -1,7 +1,7 @@
-(** * GravitonSelfEnergy.v -- Graviton self-energy: finite, concrete Q
+(** * GravitonSelfEnergy.v -- Partial sums named graviton self-energy, over Q
     Elements: graviton_propagator, self_energy_integrand, graviton_self_energy
-    Roles:    Show graviton self-energy is FINITE at every cutoff K
-    Rules:    Σ(K) = Σ_{k=1}^{K} k⁴/(k²+m²)² is always a concrete Q
+    Roles:    partial sums of k⁴/(k²+m²)² up to a cutoff K
+    Rules:    exact values for K = 1, 2, 3 at m = 1; the sums grow with K (not bounded)
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -19,12 +19,12 @@ Open Scope Q_scope.
 (*  GRAVITON PROPAGATOR AND SELF-ENERGY                                *)
 (* ================================================================== *)
 
-(** In standard QG: Σ_graviton = ∫ d⁴k G_N²k⁴/(k²+m²)² = DIVERGENT.
-    UV divergence → QG non-renormalizable → "quantum gravity is impossible."
+(** In standard quantum gravity the integral of k⁴/(k²+m²)² over d⁴k diverges at large k;
+    this is one sign of non-renormalizability.
 
-    In ToS: lattice cutoff K. Sum is FINITE by construction.
+    Here: a one-dimensional sum with a cutoff K, not the four-dimensional integral.
     Σ(K) = Σ_{k=1}^{K} k⁴/(k²+m²)² over Q.
-    This is a concrete Q number at each K. Never diverges. *)
+    Each Σ(K) is a rational number; the terms tend to 1, so Σ(K) grows without bound. *)
 
 Definition graviton_propagator (k m : Q) : Q :=
   1 / (k * k + m * m).
@@ -89,7 +89,7 @@ Lemma self_energy_monotone_23 :
   graviton_self_energy 2 1 < graviton_self_energy 3 1.
 Proof. rewrite self_energy_K2, self_energy_K3. lra. Qed.
 
-(** Self-energy is rational (always a concrete Q) *)
+(** The value has a numerator and a denominator (true of every rational number) *)
 Theorem self_energy_finite : forall K m,
   exists (num : Z) (den : BinNums.positive), graviton_self_energy K m = num # den.
 Proof.
@@ -100,9 +100,9 @@ Qed.
 (*  PHYSICAL SELF-ENERGY WITH G_N                                      *)
 (* ================================================================== *)
 
-(** With G_N = kappa² = (1/10)² = 1/100:
+(** With the typed-in factor G_N = kappa² = (1/10)² = 1/100:
     Σ_physical = G_N · Σ_lattice
-    (One factor of G_N per vertex in the self-energy diagram) *)
+    (one factor kappa = 1/10 for each of the two vertices) *)
 
 Definition G_N_from_kappa : Q := (1 # 10) * (1 # 10).
 
@@ -127,15 +127,15 @@ Proof. rewrite physical_se_K1. lra. Qed.
 (*  SYNTHESIS                                                          *)
 (* ================================================================== *)
 
-(** COMPARE WITH STANDARD QG:
-    Standard: Σ = ∫₀^∞ dk k⁴/(k²+m²)² = DIVERGES (quartically!)
-    ToS K=1: Σ_physical = 1/400 ≈ 2.5 × 10⁻³
-    ToS K=2: Σ_physical = 89/10000 ≈ 8.9 × 10⁻³
-    ToS K=3: Σ_physical = 17/1000 ≈ 1.7 × 10⁻²
+(** VALUES WITH THE FACTOR 1/100:
+    The one-dimensional integral ∫₀^∞ dk k⁴/(k²+m²)² diverges linearly.
+    K=1: Σ_physical = 1/400 = 2.5 × 10⁻³
+    K=2: Σ_physical = 89/10000 = 8.9 × 10⁻³
+    K=3: Σ_physical = 17/1000 = 1.7 × 10⁻²
 
-    Always finite. Always rational. Always computable.
-    The "non-renormalizability crisis" is an artifact of
-    taking K → ∞ (completed infinity). Under P4: K is always finite. *)
+    Each value is finite and rational.  Their growth with K is the same
+    divergence seen step by step; how physics should depend on K
+    is not answered in this file. *)
 
 Theorem graviton_se_synthesis :
   graviton_self_energy 1 1 == 1 # 4 /\

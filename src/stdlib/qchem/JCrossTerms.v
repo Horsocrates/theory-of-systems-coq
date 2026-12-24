@@ -1,8 +1,8 @@
-(** * JCrossTerms.v — Cross-exponent Coulomb J-integrals
+(** * JCrossTerms.v — A rational stand-in for the cross-exponent Coulomb J-integral
 
     Elements: orbital exponent pairs (alpha_a, alpha_b)
-    Roles:    J_cross -> cross Coulomb integral
-    Rules:    J_cross(a,b) = 5ab/(4(a+b)), reduces to J_same when a=b
+    Roles:    J_cross -> stand-in for the Coulomb integral of two 1s clouds
+    Rules:    J_cross(a,b) = 5ab/(4(a+b)); exact only at a=b, where it is 5a/8
     Status:   verified | symmetric
 
     STATUS: 15 Qed, 0 Admitted, 0 axioms
@@ -12,7 +12,7 @@
 From Stdlib Require Import QArith Qabs Lqa.
 Open Scope Q_scope.
 
-(** Cross-exponent Coulomb integral between 1s orbitals *)
+(** Stand-in for the Coulomb integral of 1s clouds; exact: ab(a²+3ab+b²)/(a+b)³ *)
 Definition J_cross (alpha_a alpha_b : Q) : Q :=
   5 * alpha_a * alpha_b / (4 * (alpha_a + alpha_b)).
 
@@ -49,12 +49,12 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem J_cross_positive_1_5_2 : J_cross 1 (5 # 2) > 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** J_cross < J_same(max) — cross term is smaller than same-exponent *)
+(** J_cross(1,2) is below the same-exponent value at 2 *)
 (** J_cross(1,2) = 5/6, J_same(2) = 5/4: 5/6 < 5/4 *)
 Theorem J_cross_less_max : J_cross 1 2 < 5 # 4.
 Proof. vm_compute. reflexivity. Qed.
 
-(** When a=b, J_cross reduces to J_same = 5a/8 *)
+(** At a=b=1 and a=b=2 J_cross equals 5a/8 *)
 (** J_cross(a,a) = 5a²/(4*2a) = 5a/8 *)
 Theorem J_cross_same_at_1 : J_cross 1 1 == 5 # 8.
 Proof. vm_compute. reflexivity. Qed.
@@ -66,7 +66,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem J_cross_ordering : J_cross 1 2 < J_cross 2 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** E/R/R verification *)
+(** Summary of three values *)
 Theorem j_cross_err :
   J_cross 1 2 == 5 # 6 /\
   J_cross 1 (5 # 2) == 25 # 28 /\

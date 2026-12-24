@@ -1,12 +1,12 @@
 (* ========================================================================= *)
-(*        NONLINEAR RG — Exact Quadratic RG is a Contraction                *)
+(*  NONLINEAR RG — The Map 4β/(1+β) is a Contraction                         *)
 (*                                                                          *)
-(*  Replace linearized RG f(β)=(9+β)/4 with exact f(β)=4β/(1+β).         *)
-(*  This rational function has exact contraction properties:                *)
+(*  Next to the linear rule (9+β)/4 the rule f(β)=4β/(1+β) is studied.       *)
+(*  Both are set by definition, not derived from a lattice. Proved for f:    *)
 (*    - Exact fixed point β*=3                                             *)
 (*    - Contraction on [3/2, B] for ANY B ≥ 4                             *)
 (*    - Factor c = 16/25 (max derivative at β=3/2)                        *)
-(*    - Maps [3/2, ∞) into [12/5, 4) — bounded image                     *)
+(*  Values on [3/2, ∞) lie in [3/2, 4); f(3/2) = 12/5 and f increases        *)
 (*                                                                          *)
 (*  STATUS: ~35 Qed, 0 Admitted                                            *)
 (*  AXIOMS: none (exact rational arithmetic)                                *)
@@ -259,7 +259,7 @@ Proof.
     p 3 Hc Hp1 Hp2 H3_lb H3_ub Hfp rg_quadratic_at_3).
 Qed.
 
-(** Banach: iterates converge from any start in [3/2, B] *)
+(** The iterates form a Cauchy sequence from any start in [3/2, B] *)
 Theorem rg_quad_banach : forall B x,
   4 <= B -> (3#2) <= x -> x <= B ->
   is_cauchy (fun n => iterate rg_map_quadratic x n).
@@ -400,8 +400,8 @@ Theorem what_step8_proves :
   (* Exact RG is contraction *)
   (forall B, 4 <= B ->
     is_contraction rg_map_quadratic (3#2) B (16#25)) /\
-  (* Factor 16/25 < linear factor 1/4? No: 16/25 > 1/4 *)
-  (* But quadratic is EXACT, linear is APPROXIMATE *)
+  (* The factor 16/25 is larger than the factor 1/4 of the linear rule *)
+  (* The linear rule is the tangent of f at β = 3 (see rg_difference) *)
   (16#25) < 1 /\
   (* Both agree at β*=3 *)
   rg_map_linear 3 == rg_map_quadratic 3 /\
@@ -416,7 +416,7 @@ Proof.
     symmetry. exact (proj2 both_agree_at_fp). }
 Qed.
 
-(** What is open *)
+(** The two rules are different maps (restated) *)
 Theorem what_step8_opens :
   ~ (forall beta, rg_map_linear beta == rg_map_quadratic beta).
 Proof. exact rg_linear_neq_quadratic. Qed.
@@ -426,7 +426,7 @@ Proof. exact rg_linear_neq_quadratic. Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~33 Qed, 0 Admitted                                                     *)
+(*  35 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part I: one_plus_pos, one_plus_nonzero, rg_quad_pos, rg_quad_lt_4,    *)
 (*          rg_quad_lt_8, rg_quad_at_3_2, rg_quad_at_1, rg_quad_at_4,     *)

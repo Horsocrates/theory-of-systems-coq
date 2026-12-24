@@ -6,12 +6,12 @@
 (*    α = 1: y grows exponentially (no blowup)                              *)
 (*    α = 2: y can blow up at t* = 1/(Cy₀)                                *)
 (*                                                                          *)
-(*  We formalize discrete versions of both.                                 *)
+(*  Proved: a discrete version of the linear one; numbers of the other.      *)
 (*                                                                          *)
 (*  Elements: Gronwall bounds, discrete ODE, growth factors                *)
 (*  Roles:    C_rate as growth, y0 as initial, N as discretization         *)
-(*  Rules:    linear → exp, quadratic → potential blowup, gap = Millennium *)
-(*  STATUS: ~30 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  Rules:    linear → exp, quadratic → potential blowup                     *)
+(*  STATUS: 20 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -144,7 +144,7 @@ Proof.
   lra.
 Qed.
 
-(** Discrete Gronwall theorem: if y(n+1) <= g*y(n), then y(n) <= y(0)*g^n *)
+(** Discrete Gronwall theorem: if y(0) <= 1 and y(n+1) <= g*y(n), then y(n) <= g^n *)
 Theorem discrete_gronwall : forall (y : nat -> Q) g n,
   0 < g ->
   y 0%nat <= 1 ->
@@ -166,10 +166,10 @@ Qed.
 (*  PART II: Quadratic ODE (Discrete)                                        *)
 (* ========================================================================= *)
 
-(** Discrete quadratic ODE: y(n+1) = y(n) + h*C*y(n)^2 *)
-(** Blowup when denominator 1 - k*h*C*y0 hits zero *)
+(** Quadratic comparison equation y' = C*y^2 with the solution y0 / (1 - C*y0*t) *)
+(** Its denominator is zero at t = 1/(C*y0); every term of an explicit recursion is finite *)
 
-(** Blowup step: k* = N/(C*y0) *)
+(** In steps of length 1/N this is the number k* = N/(C*y0) *)
 Definition discrete_blowup_step (y0 C_rate : Q) (N : nat) : Q :=
   inject_Z (Z.of_nat N) / (C_rate * y0).
 
@@ -210,7 +210,7 @@ Proof.
   lra.
 Qed.
 
-(** More viscosity: larger blowup step (safer) *)
+(** Smaller constant C: larger blowup step (viscosity itself does not enter) *)
 Lemma blowup_step_more_viscosity : forall y0 C1 C2 N,
   0 < y0 -> 0 < C1 -> C1 <= C2 -> (1 <= N)%nat ->
   discrete_blowup_step y0 C2 N <= discrete_blowup_step y0 C1 N.
@@ -241,15 +241,15 @@ Qed.
 (*  PART III: The Critical Exponent Analysis                                  *)
 (* ========================================================================= *)
 
-(** At fixed Galerkin K: effective exponent is 1 (linear growth) *)
-(** Uniformly in K: effective exponent is 2 (quadratic — potential blowup) *)
-(** ★ THE GAP: α=1 at fixed K, α=2 uniformly = Millennium Problem ★ *)
+(** At fixed Galerkin K: linear growth with a constant depending on K (by hand) *)
+(** Uniformly in K: exponent 2 is an assumption of EnstrophyProduction.v (classically 3 in 3D) *)
+(** ★ A growth constant common to all K is a horizon ★ *)
 
 (** The K-dependent coefficient *)
 Definition k_dependent_rate (C_lady E_0 nu : Q) (K : nat) : Q :=
   linear_rate_constant C_lady K E_0 nu.
 
-(** At fixed K: bounded exponential growth *)
+(** At fixed K the rate constant is nonnegative *)
 Theorem fixed_K_no_blowup : forall C_lady K E_0 nu,
   0 <= C_lady -> 0 <= E_0 -> 0 < nu ->
   0 <= k_dependent_rate C_lady E_0 nu K.
@@ -267,11 +267,11 @@ Proof.
   apply linear_rate_grows_with_K; auto.
 Qed.
 
-(** ★ The precise gap: what separates resolved from open ★ *)
+(** ★ The rate constants, collected: nonnegative and nondecreasing in K ★ *)
 Theorem the_exponent_gap :
-  (* At each K: α=1 → exp growth → Ω_K(t) finite for all t *)
-  (* Uniformly: α=2 → potential blowup → Ω could diverge in limit *)
-  (* Closing the gap requires: C(K) bounded uniformly in K *)
+  (* Motivation, not proved here: at each K linear growth keeps Ω_K(t) finite; *)
+  (* a quadratic rule common to all K leaves blowup possible in the role-limit; *)
+  (* a rate constant bounded in K would exclude it *)
   (* (1) Fixed K growth rate nonneg *)
   (forall C_lady K E_0 nu, 0 <= C_lady -> 0 <= E_0 -> 0 < nu ->
     0 <= k_dependent_rate C_lady E_0 nu K) /\
@@ -292,7 +292,7 @@ Qed.
 (*  PART IV: Logarithmic Correction                                          *)
 (* ========================================================================= *)
 
-(** Log correction: approximate log(Omega/Omega_0) ≈ (Omega-Omega_0)/Omega_0 *)
+(** Relative growth (Omega-Omega_0)/Omega_0; close to log(Omega/Omega_0) only near Omega_0 *)
 Definition log_correction (Omega Omega_0 : Q) : Q :=
   (Omega - Omega_0) / Omega_0.
 
@@ -313,7 +313,7 @@ Proof.
   - apply Qle_shift_inv_l; lra.
 Qed.
 
-(** Corrected rate: C*Omega^2 / (1 + log(Omega/Omega_0)) < C*Omega^2 *)
+(** Corrected rate: C*Omega^2 / (1 + (Omega-Omega_0)/Omega_0); by hand it equals C*Omega_0*Omega *)
 Definition corrected_rate (C_rate Omega Omega_0 : Q) : Q :=
   C_rate * Omega * Omega / (1 + log_correction Omega Omega_0).
 
@@ -390,7 +390,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~28 Qed, 0 Admitted, 0 Axioms                                            *)
+(*  20 Qed, 0 Admitted, 0 Axioms                                             *)
 (* ========================================================================= *)
 
 End WithNSCoupling.

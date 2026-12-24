@@ -2,19 +2,19 @@
 
     Theory of Systems -- Verified Standard Library (Batch 5)
 
-    Cross-module demonstrations connecting:
-    - VectorSpace + Tensor (algebraic structure)
+    Demonstrations with these modules:
+    - Tensor (trace; VectorSpace is imported and not used)
     - ODE + ControlTheory (dynamical systems)
-    - GameTheory + AuctionTheory (strategic interaction)
-    - MultiAgent + Graph (distributed systems)
+    - GameTheory, AuctionTheory (strategic interaction)
+    - MultiAgent (two agents; Graph is not imported)
     - ConvexAnalysis (optimization)
 
-    Five fixed-point application themes:
-    1. Pipeline (ProcessGeneral)
-    2. Bellman (ControlTheory)
-    3. Picard (ODE)
-    4. Nash (GameTheory)
-    5. Consensus (MultiAgent)
+    Themes named in the modules (no fixed-point theorem is applied here):
+    1. Processes (ProcessGeneral)
+    2. Scalar linear systems (ControlTheory)
+    3. Picard step for a constant rhs (ODE)
+    4. Nash equilibrium (GameTheory)
+    5. Consensus of two agents (MultiAgent)
 
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -161,7 +161,7 @@ Qed.
 (* ================================================================= *)
 
 (** Theorem 9: After a two_agent_avg step, agents 0 and 1 have
-    the same value. This directly witnesses is_consensus. *)
+    the same value (the case of is_consensus for the list [0; 1]). *)
 Theorem consensus_after_avg : forall (s : AgentState),
   two_agent_avg s 0%nat == two_agent_avg s 1%nat.
 Proof.
@@ -261,7 +261,7 @@ Qed.
   12. trace_1x1_is_element          -- Tensor: trace of 1x1 matrix
   13. lti_euler_agreement_step1     -- ControlTheory + ODE agreement
 
-  Cross-module connections demonstrated:
+  Modules used in the examples:
   - ODE.v <-> ControlTheory.v (dynamical systems)
   - ODE.v <-> ProcessGeneral.v (GenProcess wrapping)
   - ControlTheory.v <-> ProcessGeneral.v (GenProcess wrapping)
@@ -270,7 +270,7 @@ Qed.
   - MultiAgent.v (consensus + averaging)
   - ConvexAnalysis.v (sum of convex functions)
   - Tensor.v (trace computation)
-  - VectorSpace.v (imported, available for further examples)
+  - VectorSpace.v (imported, not used here)
 
   AXIOMS: 0 (all proofs constructive)
 *)

@@ -5,14 +5,14 @@
 (*  dΩ/dt = −2νP + S                                                      *)
 (*  where P = palinstrophy (dissipation) and S = stretching (production)   *)
 (*                                                                          *)
-(*  KEY BOUND: |S| ≤ C · Ω^α for some exponent α.                        *)
-(*  In 2D: α = 0 (S = 0). In 3D: α ≤ 2 (quadratic bound after Young).  *)
+(*  ASSUMED BOUND (not proved here): S ≤ 2νP + C·Ω², exponent α = 2.         *)
+(*  In 2D: S = 0. In 3D the classical estimate gives α = 3 after Young.      *)
 (*  The critical exponent determines regularity.                            *)
 (*                                                                          *)
 (*  Elements: stretching bounds, interpolation, enstrophy ODE              *)
 (*  Roles:    C_lady as coupling, nu as dissipation, E₀ as threshold      *)
-(*  Rules:    dΩ/dt ≤ CΩ², Cauchy-Schwarz Ω²≤EP, small energy regime     *)
-(*  STATUS: ~30 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  Rules:    assumed dΩ/dt ≤ CΩ²; Ω² ≤ EP (classical), small energy sign    *)
+(*  STATUS: 17 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -32,8 +32,8 @@ Context `{nsc : NSCoupling}.
 (*  PART I: Stretching Interpolation Bounds                                  *)
 (* ========================================================================= *)
 
-(** Ladyzhenskaya interpolation: |S| <= C * Omega * P^{1/2} *)
-(** After crude bound P^{1/2} <= P: |S| <= C * Omega * P *)
+(** Ladyzhenskaya-type bound |S| <= C * Omega * P^{1/2}, assumed here, not proved *)
+(** Where P >= 1, P^{1/2} <= P gives the form used in the definition: C * Omega * P *)
 Definition stretching_interpolation (C_lady : Q) (Omega P : Q) : Q :=
   C_lady * Omega * P.
 
@@ -61,8 +61,8 @@ Qed.
 
 (** Young's inequality: ab <= eps*b^2 + a^2/(4*eps) *)
 (** Applied: C*Omega*P <= nu*P^2 + C^2*Omega^2/(4*nu) *)
-(** Crude version: C*Omega*P <= nu*P + C^2*Omega^2/(4*nu) *)
-(** (using P^2 >= P when P >= 1, or just as additive bound) *)
+(** With P^{1/2} in place of P: C*Omega*P^{1/2} <= nu*P + C^2*Omega^2/(4*nu) *)
+(** (with P itself on the left it fails: nu = C = 1, Omega = 8, P = 4 gives 32 > 20) *)
 
 (** After Young: |S| <= 2*nu*P + (C^2/(4*nu)) * Omega^2 *)
 (** The 2*nu*P gets absorbed into the -2*nu*P dissipation *)
@@ -149,8 +149,8 @@ Proof.
   apply Qmult_lt_0_compat; auto.
 Qed.
 
-(** ★ THE WALL: dΩ/dt <= C*Omega^2 gives POTENTIAL blowup *)
-(** Omega(t) = Omega_0 / (1 - C*Omega_0*t) blows up at t* *)
+(** ★ THE WALL: the comparison equation dΩ/dt = C*Omega^2 has the solution *)
+(** Omega_0 / (1 - C*Omega_0*t), which blows up at t*; proved here: t* > 0 *)
 Theorem the_quadratic_wall : forall C_eff Omega_0,
   0 < C_eff -> 0 < Omega_0 ->
   0 < ode_blowup_time C_eff Omega_0 /\
@@ -165,10 +165,10 @@ Qed.
 (*  PART III: Better Bounds (Small Energy Regime)                            *)
 (* ========================================================================= *)
 
-(** Cauchy-Schwarz interpolation: Omega^2 <= E * P *)
-(** This is the key to improving the exponent *)
+(** Cauchy-Schwarz interpolation: Omega^2 <= E * P (classical, not proved here) *)
+(** It motivates the threshold below *)
 
-(** Critical energy: below this threshold, enstrophy decreases *)
+(** Threshold set by definition: 2*nu/C^2; the bounds above would give 4*nu^2/C^2 by hand *)
 Definition critical_energy_cs (nu C_lady : Q) : Q :=
   2 * nu / (C_lady * C_lady).
 
@@ -183,7 +183,7 @@ Proof.
     apply Qmult_lt_0_compat; auto.
 Qed.
 
-(** If E < E_crit: rate (C*E - 2*nu) < 0 so enstrophy dissipated *)
+(** If E < E_crit: the coefficient (C^2*E - 2*nu) is negative *)
 Definition enstrophy_rate_coefficient (C_lady nu E : Q) : Q :=
   C_lady * C_lady * E - 2 * nu.
 
@@ -211,7 +211,7 @@ Proof.
   lra.
 Qed.
 
-(** Small energy regularity: E < E_crit implies enstrophy decreasing *)
+(** The same statement as small_energy_negative_rate, repeated *)
 Theorem small_energy_regularity : forall C_lady nu E,
   0 < nu -> 0 < C_lady ->
   E < critical_energy_cs nu C_lady ->
@@ -224,10 +224,10 @@ Qed.
 (*  PART IV: The Exponent Table                                              *)
 (* ========================================================================= *)
 
-(** At fixed Galerkin K: P <= K^2 * Omega *)
-(** So dOmega/dt <= C*Omega*P <= C*K^2*Omega^2 *)
-(** But also: using energy bound, dOmega/dt <= C*E_0*P *)
-(** And P >= Omega, so this gives dOmega/dt <= C*E_0*K^2*Omega *)
+(** At fixed Galerkin K: P <= K^2 * Omega (by hand, not proved here) *)
+(** After Young the rate is at most C^2*Omega^2/(4*nu) *)
+(** With Omega^2 <= E*P <= E_0*P this is at most C^2*E_0*P/(4*nu) *)
+(** And P <= K^2*Omega gives C^2*E_0*K^2*Omega/(4*nu), below the constant defined next *)
 (** Which is LINEAR in Omega: no blowup at any finite K *)
 
 Definition linear_rate_constant (C_lady : Q) (K : nat) (E_0 nu : Q) : Q :=
@@ -247,7 +247,7 @@ Proof.
   - apply Qle_shift_inv_l; lra.
 Qed.
 
-(** ★ KEY: C(K) grows with K — this is the Millennium Problem gap *)
+(** ★ KEY: C(K) grows with K; a bound common to all K is a horizon *)
 Lemma linear_rate_grows_with_K : forall C_lady K1 K2 E_0 nu,
   0 <= C_lady -> 0 <= E_0 -> 0 < nu ->
   (K1 <= K2)%nat ->
@@ -270,7 +270,7 @@ Proof.
   lra.
 Qed.
 
-(** Enstrophy at fixed K: exponential growth only *)
+(** The same statement as linear_rate_constant_nonneg, repeated *)
 Theorem enstrophy_at_fixed_K : forall C_lady K E_0 nu,
   0 <= C_lady -> 0 <= E_0 -> 0 < nu ->
   0 <= linear_rate_constant C_lady K E_0 nu.
@@ -311,7 +311,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~25 Qed, 0 Admitted, 0 Axioms                                            *)
+(*  17 Qed, 0 Admitted, 0 Axioms                                             *)
 (* ========================================================================= *)
 
 End WithNSCoupling.

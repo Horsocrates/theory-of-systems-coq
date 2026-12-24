@@ -1,7 +1,7 @@
 (** * ComplexCorrectionSynthesis.v -- Grand Synthesis: Oscillator + Complex Numbers as ToS System
     Elements: All theorems from OscillatorCorrection, ComplexOverQ, ComplexOscillator, ComplexQuantumGate
     Roles:    Unifies exact oscillator spectrum with complex matrix representation and quantum gates
-    Rules:    E0=1/2 (corrected), i^2=-1 (verified), S^2=Z (verified), CNOT^2=I (verified)
+    Rules:    E0=1/2 (corrected), i^2=-1 (diagonal), one entry of S^2, two entries of CNOT^2
     Status:   Stdlib (synthesis)
     STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -99,7 +99,7 @@ Theorem second_excited_matches :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  GRAND THEOREM: EVERYTHING CONNECTS                                  *)
+(*  SUMMARY: FIVE EQUALITIES FROM THE FOUR PARTS                      *)
 (* ================================================================== *)
 
 Theorem grand_correction_complex_synthesis :
@@ -109,9 +109,9 @@ Theorem grand_correction_complex_synthesis :
   mat2_mul C_i C_i 0%nat 0%nat == -(1) /\
   (* Hamiltonian matches oscillator *)
   osc_hamiltonian 3 0%nat 0%nat == E_oscillator 0 /\
-  (* S^2 = Z diagonal *)
+  (* S^2 at (2,2) *)
   mat4_mul S_gate S_gate 2%nat 2%nat == -(1) /\
-  (* CNOT involutory *)
+  (* CNOT^2 at (2,2) *)
   mat4_mul CNOT CNOT 2%nat 2%nat == 1.
 Proof.
   split; [exact E0_always_half |].

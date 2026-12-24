@@ -1,7 +1,7 @@
 (** * GaussianZeta.v — r₂(n) and Gauss Circle via Lattice Points
     Elements: r2(n) function, partial sums, circle point count
-    Roles:    Connect Gaussian integer norm to lattice point counting
-    Rules:    sum r2(k) for k=0..R² = N(R), verified for R=3 → N=29
+    Roles:    a typed-in table for n <= 9, meant as the number of pairs with a^2+b^2 = n
+    Rules:    sums of the table: 5, 13, 29 (the disc counts at R = 1, 2, 3; not compared here)
     Status:   Stdlib
     STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -22,13 +22,13 @@ Definition r2 (n : nat) : Z :=
   match n with
   | O => 1       (* (0,0) *)
   | S O => 4     (* (±1,0), (0,±1) *)
-  | S (S O) => 4 (* (±1,±1) with same sign → 4 *)
+  | S (S O) => 4 (* (±1,±1), any signs *)
   | S (S (S O)) => 0
   | S (S (S (S O))) => 4 (* (±2,0), (0,±2) *)
   | S (S (S (S (S O)))) => 8 (* (±1,±2), (±2,±1) *)
   | S (S (S (S (S (S O))))) => 0
   | S (S (S (S (S (S (S O)))))) => 0
-  | S (S (S (S (S (S (S (S O))))))) => 4 (* (±2,±2)... wait: 2²+2²=8, but representations are signed *)
+  | S (S (S (S (S (S (S (S O))))))) => 4 (* (±2,±2), any signs *)
   | S (S (S (S (S (S (S (S (S O)))))))) => 4 (* (±3,0), (0,±3) *)
   | _ => 0
   end.
@@ -78,7 +78,7 @@ Proof. reflexivity. Qed.
 
 (* ================================================================== *)
 (*  GAUSS CIRCLE CONNECTION                                            *)
-(*  N(R) from DiscreteCircle should match sum_r2(R²)                  *)
+(*  The sums again; no comparison with DiscreteCircle is proved here  *)
 (* ================================================================== *)
 
 Lemma gauss_circle_R1 : sum_r2 1%nat = 5.
@@ -91,10 +91,10 @@ Lemma gauss_circle_R3 : sum_r2 9%nat = 29.
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  MULTIPLICATIVE STRUCTURE                                           *)
-(*  r2 is multiplicative: r2(p) depends on p mod 4                    *)
-(*  p ≡ 1 (mod 4) → r2(p) = 8                                        *)
-(*  p ≡ 3 (mod 4) → r2(p) = 0                                        *)
+(*  REMAINDERS MOD 4: TWO EXAMPLES                                    *)
+(*  Known, not proved here: r2(n)/4 is multiplicative, and for primes *)
+(*  p ≡ 1 (mod 4) → r2(p) = 8 (here only p = 5)                       *)
+(*  p ≡ 3 (mod 4) → r2(p) = 0 (here only p = 3)                       *)
 (* ================================================================== *)
 
 Lemma r2_five_mod4 : (5 mod 4 = 1)%nat /\ r2 5%nat = 8.

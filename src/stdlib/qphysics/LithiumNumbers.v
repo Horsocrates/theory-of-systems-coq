@@ -1,6 +1,6 @@
-(** * LithiumNumbers.v -- Verified lithium atom numbers in exact Q
+(** * LithiumNumbers.v -- Lithium energies from the Slater rules in exact Q
     Elements: E_Li_1s, E_Li_2s, IE_Li_Koopmans, Li_plus_energy
-    Roles:    Lithium ground state energetics as exact Q
+    Roles:    energies of the Slater model with charges 27/10 and 13/10 typed in
     Rules:    1s²2s configuration; Koopmans IE = -ε_2s; Li+ He-like
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
@@ -87,8 +87,8 @@ Definition li_IE_delta : Q := li_plus_energy - li_E_total.
 Lemma li_IE_delta_value : li_IE_delta == 169#800.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Delta-SCF agrees with Koopmans for this Slater-rules model
-    because screening for Li+ 1s is the same as for Li 1s. *)
+(** The Koopmans value exceeds the typed-in reference value
+    by less than 15/1000. *)
 Lemma li_koopmans_vs_nist_bound :
   li_IE_Koopmans - nist_li_IE < 15#1000.
 Proof.

@@ -6,7 +6,7 @@
 (* E/R/R Analysis:                                                           *)
 (*   Elements: list items + search criterion                                 *)
 (*   Roles: criterion -> Selector, items -> Candidates                       *)
-(*   Rules: DecidableConstitution (search = satisfy constitution?)           *)
+(*  Rules: a boolean predicate selects (DecidableConstitution is not used)   *)
 (*   Status: found | not_found                                               *)
 (*   Constitution: element satisfies search predicate                        *)
 (*                                                                           *)
@@ -85,7 +85,7 @@ Proof.
     + right. apply IH. exact Hfind.
 Qed.
 
-(** Lemma 4: ts_find returns None iff no element satisfies f *)
+(** Lemma 4: if ts_find returns None, no element satisfies f *)
 Lemma ts_find_none_all : forall f l,
   ts_find f l = None -> forall x, In x l -> f x = false.
 Proof.

@@ -1,7 +1,7 @@
-(** * RGOTSynthesis.v — RG + OT + Gradient Flow unified
+(** * RGOTSynthesis.v — Values for one heat step and two coarsening steps
     Elements: rg_ot_unified
-    Roles:    Heat = entropy gradient flow, RG = coarsening transport
-    Rules:    Both irreversible from indivisibility of distinction
+    Roles (intended): heat = entropy gradient flow, RG = coarsening transport
+    Rules (intended): both irreversible from indivisibility; in the file: comparisons of numbers
     Status:   Stdlib
     STATUS: 4 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -19,51 +19,51 @@ From ToS Require Import stdlib.RGTransportProcess.
 
 Open Scope Q_scope.
 
-(** ★★★ THE GRAND UNIFICATION ★★★
+(** HEAT, COARSENING, DISTINCTION: THE INTENDED CONNECTION
 
-  THREE PROCESSES, ONE STRUCTURE:
+  THREE PROCESSES SIDE BY SIDE:
 
-  1. HEAT EQUATION (gradient flow)
-     ρ(t+1) = average of neighbors
-     = gradient flow of entropy in W₂
-     = entropy increases (arrow of time)
+  1. HEAT STEP (three points)
+     each value is replaced by the average of the three
+     in the file: one step, (1, 0, 0) to (1/3, 1/3, 1/3)
+     entropy (with a Padé fraction for ln) goes from 0 to 1
 
-  2. RG FLOW (coarse-graining)
-     μ(K) → μ(K−1) by merging blocks
-     = optimal transport between resolutions
-     = information decreases (irreversibility)
+  2. COARSENING
+     merging four points into two costs 1/2
+     the coupling follows u ↦ 2u − u²/4: 1, 7/4, 175/64
+     the cost of a step is the change of the coupling: 3/4, 63/64
 
-  3. DISTINCTION PROCESS
-     Each step = one indivisible act
-     Cost ≥ 1 atom (from indivisibility)
-     Arrow = structural asymmetry
+  3. DISTINCTION PROCESS (in words only)
+     each step = one indivisible act
+     the arrow = structural asymmetry
+     no statement below mentions it
 
-  ALL THREE ARE ASPECTS OF THE SAME THING:
-  The irreversible spreading/coarsening of distinction.
+  INTENDED READING, NOT PROVED:
+  the irreversible spreading/coarsening of distinction.
 
   Heat equation spreads mass (equilibration).
-  RG spreads coupling (coarsening).
-  Both: irreversible because distinction is asymmetric.
-  Both: quantized because distinction is indivisible.
-  Both: computable because everything is Q on finite lattice.
+  RG changes the coupling (coarsening).
+  Irreversibility: here two inequalities between entropies, 0 < 1 and 2/3 < 1.
+  Quantized cost: not shown.
+  Computable: yes, the lattice is finite and the numbers are in Q.
 
-  CHAIN:
+  INTENDED CHAIN (the arrows are a horizon):
   A = exists → Distinction (co-constituted, indivisible)
     → nat (counting) → processes (nat→Q)
     → OT (transport cost between distributions)
     → Gradient flow (entropy increases)
     → RG flow (coarsening = transport between scales)
     → Irreversibility (arrow of time)
-    → Second law (from structure, not postulate) *)
+    → Second law (not derived in this file) *)
 
 Theorem rg_ot_unified :
   (* Heat increases entropy *)
   discrete_entropy (delta 2 0) < discrete_entropy (uniform 2) /\
   (* RG has positive cost *)
   0 < rg_cost_4to2 /\
-  (* Each RG step costs > 0 *)
+  (* The RG step at n = 0 costs > 0 *)
   0 < rg_transport_cost 0 /\
-  (* Equilibrium entropy = maximum *)
+  (* The entropy of the uniform distribution on three points is 1 *)
   discrete_entropy (uniform 2) == 1.
 Proof.
   split; [|split; [|split]].
@@ -73,14 +73,14 @@ Proof.
   - exact entropy_uniform_2.
 Qed.
 
-(** Heat and RG: both irreversible *)
+(** Heat and RG: four inequalities between numbers *)
 Theorem irreversibility_unified :
   (* Heat: entropy strictly increases *)
   discrete_entropy (heat_process [1; 0; 0] 0) <
   discrete_entropy (heat_process [1; 0; 0] 1) /\
-  (* RG: coarsening loses entropy capacity *)
+  (* The uniform distribution on 2 points has less entropy than on 3 *)
   entropy_uniform_2pt < entropy_uniform_3pt /\
-  (* RG: coupling changes at each step (cost > 0) *)
+  (* RG: the coupling changes at the steps n = 0 and n = 1 *)
   0 < rg_transport_cost 0 /\
   0 < rg_transport_cost 1.
 Proof.
@@ -115,7 +115,7 @@ Proof.
   - exact rg_cost_step_1.
 Qed.
 
-(** Coupling evolution: asymptotic freedom *)
+(** Coupling evolution: three values of u ↦ 2u - u^2/4 from u = 1; they grow *)
 Theorem coupling_evolution :
   coupling_local 1 0 == 1 /\
   coupling_local 1 1 == 7#4 /\

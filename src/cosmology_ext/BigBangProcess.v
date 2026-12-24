@@ -1,7 +1,7 @@
-(** * BigBangProcess.v -- Big bang as first graph distinction
-    Elements: initial graph (2 vertices), initial energy/density
-    Roles:    big bang = first distinction; no singularity
-    Rules:    finite initial density; arrow of time from growth
+(** * BigBangProcess.v -- The numbers 2, 1, 1/2 and the quotient E/N
+    E/R/R (intended): Elements = initial graph (2 vertices), initial energy/density;
+    Roles = big bang as first distinction, no singularity; Rules = finite initial density,
+    arrow of time from growth; in the file: three constants, E/N, the identity on nat
     STATUS:   8 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 *)
@@ -33,7 +33,7 @@ Definition density_at (E : Q) (N : nat) : Q :=
 Definition entropy_proxy (N : nat) : nat := N.
 
 (* ================================================================ *)
-(*  THEOREM 1: No singularity -- initial density is finite           *)
+(*  THEOREM 1: The initial density is 1/2                           *)
 (* ================================================================ *)
 
 Theorem no_singularity :
@@ -44,7 +44,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 2: Big bang is first distinction (N=2)                   *)
+(*  THEOREM 2: The initial size is the number 2 (by definition)     *)
 (* ================================================================ *)
 
 Theorem big_bang_is_first_distinction :
@@ -65,7 +65,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 4: Density decreases with expansion (fixed energy)       *)
+(*  THEOREM 4: At energy 1 the density at N = 2 exceeds that at 10  *)
 (* ================================================================ *)
 
 Theorem density_decreases :
@@ -75,7 +75,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 5: Entropy (modes) increases with expansion              *)
+(*  THEOREM 5: 10 > 2 for entropy_proxy N = N                       *)
 (* ================================================================ *)
 
 Theorem entropy_increases :
@@ -85,7 +85,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 6: Arrow of time from monotone growth                    *)
+(*  THEOREM 6: S N > N for entropy_proxy N = N                      *)
 (* ================================================================ *)
 
 Theorem arrow_from_growth :
@@ -109,9 +109,9 @@ Qed.
 (* ================================================================ *)
 
 Theorem big_bang_process_synthesis :
-  (* No singularity *)
+  (* The initial density is 1/2 *)
   initial_density == 1 # 2 /\
-  (* First distinction *)
+  (* The initial size is 2 *)
   initial_graph_size = 2%nat /\
   (* Density positive *)
   initial_density > 0 /\

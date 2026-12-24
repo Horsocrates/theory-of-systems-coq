@@ -1,7 +1,7 @@
 (** * PerronFrobeniusSynthesis.v -- Unifying Rayleigh + Newton eigenvalue processes
     Elements: two_routes_agree, spectral_gap_process
-    Roles:    Power method and Newton method are DIFFERENT PROCESSES → SAME LIMIT
-    Rules:    Process equivalence: same limit, different convergence rates
+    Roles:    Power method and Newton method: two processes compared at steps 1 and 2
+    Rules:    The distance between them is 1/6, then 2/105; a common role-limit is not proved here
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -32,12 +32,12 @@ Open Scope Q_scope.
 (*  TWO ROUTES TO φ: Power method vs Newton                           *)
 (* ================================================================== *)
 
-(** KEY INSIGHT: Two DIFFERENT computational processes converge to φ.
+(** Two DIFFERENT computational processes for φ (first steps only).
     - Power method (Rayleigh quotient): R_K from M^K·v₀
     - Newton's method on char poly: x_K from x₀ via p(x)/p'(x)
 
-    These are process-equivalent (same limit) but have DIFFERENT
-    convergence rates — the Newton process converges QUADRATICALLY. *)
+    Not proved here: that both approach φ, and at what rate
+    (quadratic for Newton is the textbook statement). *)
 
 (** At step 1: Rayleigh gives 3/2, Newton gives 5/3 *)
 Lemma route_comparison_step_1 :
@@ -59,7 +59,7 @@ Proof.
   - exact golden_newton_2.
 Qed.
 
-(** Different routes but CONVERGING to same target *)
+(** At step 2 the distance between the routes is exactly 2/105 *)
 Lemma routes_converge :
   Qabs (golden_pf_process 2 - eigenvalue_newton_process golden_mat_pf 2 2) == 2#105.
 Proof.
@@ -67,7 +67,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** The gap SHRINKS between routes at each step *)
+(** Distance between the routes at step 1; the next lemma compares it with step 2 *)
 Lemma routes_gap_1 :
   Qabs (golden_pf_process 1 - eigenvalue_newton_process golden_mat_pf 2 1) == 1#6.
 Proof.
@@ -85,17 +85,17 @@ Qed.
 (*  SPECTRAL GAP AS PROCESS                                            *)
 (* ================================================================== *)
 
-(** Spectral gap = λ_max - |λ_min| as process.
-    For golden: char poly λ²-λ-1, eigenvalues φ and -1/φ.
-    λ_max = φ ≈ 1.618, λ_min = -1/φ ≈ -0.618.
-    Gap = φ - 1/φ = φ - (φ-1) = 1 (exactly!).
+(** For the golden matrix: char poly λ²-λ-1, eigenvalues φ and -1/φ
+    (φ ≈ 1.618, -1/φ ≈ -0.618, both role-limits).
+    λ_max - |λ_min| = φ - 1/φ = 1, whereas the discriminant below is
+    (λ₁ - λ₂)² = (φ + 1/φ)² = 5: a different quantity.
 
-    Process: gap_K = R_K(v_max) - R_K(v_min) approaches 1. *)
+    No process gap_K is defined in this file. *)
 
-(** For full shift: eigenvalues 2 and 0.
-    Gap = 2 (both eigenvalue and spectral gap are simple). *)
+(** For the full matrix: eigenvalues 2 and 0, so (λ₁ - λ₂)² = 4,
+    which is the value below. *)
 
-(** Spectral gap from discriminant *)
+(** The discriminant trace² - 4·det, the square of the difference of the eigenvalues *)
 Definition spectral_gap_from_disc (M : QMat 2 2) : Q :=
   discriminant_2x2 M.
 
@@ -109,14 +109,14 @@ Proof.
   unfold spectral_gap_from_disc. exact full_discriminant.
 Qed.
 
-(** Entropy from PF: h_top = ln(λ_max) as process.
-    Connection to EntropyProcess: φ_K = fib(K+1)/fib(K) ≈ λ_max. *)
+(** Values of the Fibonacci ratios and of the power method at K = 0 and 2.
+    No logarithm and no entropy occur in the statement. *)
 
 Theorem pf_entropy_connection :
-  (* Fibonacci ratio = power method Rayleigh quotient *)
+  (* The Fibonacci ratios and the Rayleigh quotients are different rows: 2 and 1 at K = 0 *)
   phi_process 0 == 2 /\
   golden_pf_process 0 == 1 /\
-  (* They converge: at step 2, both ≈ 1.6 *)
+  (* At step 2 the values are 5/3 and 8/5 *)
   phi_process 2 == 5#3 /\
   golden_pf_process 2 == 8#5.
 Proof.
@@ -131,32 +131,32 @@ Qed.
 (*  GRAND SYNTHESIS                                                    *)
 (* ================================================================== *)
 
-(** ★★★ THREE PATHS TO λ_max ★★★
+(** THREE ROWS OF FRACTIONS FOR λ_max = φ
 
     1. Power method: R_K = <v_K, M·v_K> / <v_K, v_K>
-       Convergence: LINEAR (rate |λ₂/λ₁|)
-       golden: 1, 3/2, 8/5, 21/13, ... → φ
+       Textbook rate for a symmetric matrix: (λ₂/λ₁)², here about 0.146
+       golden: 1, 3/2, 8/5, 21/13, ...
 
     2. Newton's method: x_{K+1} = x_K - p(x_K)/p'(x_K)
-       Convergence: QUADRATIC
-       golden: 2, 5/3, 34/21, 1597/987, ... → φ
+       Textbook rate: quadratic
+       golden: 2, 5/3, 34/21, 1597/987, ...
 
     3. Fibonacci process: φ_K = fib(K+1)/fib(K)
-       golden: 2, 3/2, 5/3, 8/5, 13/8, 21/13, ... → φ
+       golden: 2, 3/2, 5/3, 8/5, 13/8, 21/13, ...
 
-    ALL are exact Q at each step.
-    ALL converge to the same algebraic number.
-    ALL have different convergence rates (new invariant!). *)
+    Each step is an exact fraction; φ is the role-limit.
+    The common role-limit and the rates are not proved in this file;
+    the theorem below compares steps 0, 1 and 2. *)
 
 Theorem perron_frobenius_grand_synthesis :
-  (* Power method converges *)
+  (* Power method: step 1->2 is shorter than step 0->1 *)
   Qabs (golden_pf_process 2 - golden_pf_process 1) <
   Qabs (golden_pf_process 1 - golden_pf_process 0) /\
-  (* Newton converges faster *)
+  (* Newton: step 1->2 is shorter than step 0->1 *)
   Qabs (eigenvalue_newton_process golden_mat_pf 2 2 -
         eigenvalue_newton_process golden_mat_pf 2 1) <
   Qabs (eigenvalue_newton_process golden_mat_pf 2 1 - 2) /\
-  (* Routes converge to each other *)
+  (* The distance between the routes is smaller at step 2 than at step 1 *)
   Qabs (golden_pf_process 2 - eigenvalue_newton_process golden_mat_pf 2 2) <
   Qabs (golden_pf_process 1 - eigenvalue_newton_process golden_mat_pf 2 1) /\
   (* Discriminants: full = 4, golden = 5 *)

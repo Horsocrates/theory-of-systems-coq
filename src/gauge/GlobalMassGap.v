@@ -1,12 +1,12 @@
 (* ========================================================================= *)
 (*        GLOBAL MASS GAP — Complete Steps 1-9 Synthesis                    *)
 (*                                                                          *)
-(*  Combines all results into the final theorem:                            *)
-(*    Step 8: f(β)=4β/(1+β) is contraction on [3/2,B], c=16/25, fp=3     *)
-(*    Step 9: All orbits converge for β>0, gap positive at every iterate  *)
-(*    Steps 1-7: Linear RG, Taylor corrections bounded, gap ≥ 9/4        *)
-(*                                                                          *)
-(*  STATUS: ~22 Qed, 0 Admitted                                            *)
+(*  Collects facts about the map f and the polynomial su2_mass_gap:          *)
+(*    Step 8: f(β)=4β/(1+β) is contraction on [3/2,B], c=16/25, fp=3         *)
+(*    Step 9: All orbits are Cauchy for β>0, values below 8 from step 1      *)
+(*    Steps 1-7: Linear map, two typed-in corrections, gap ≥ 9/4 on [2,4]    *)
+(*    The mass gap of the theory itself: horizon                             *)
+(*  STATUS: 17 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 
@@ -60,12 +60,12 @@ Qed.
 (*  PART II: Step 9 reexports                                                *)
 (* ========================================================================= *)
 
-(** Step 9: All orbits converge *)
+(** Step 9: All orbits are Cauchy *)
 Theorem step9_all_converge : forall beta,
   0 < beta -> is_cauchy (iterate rg_map_quadratic beta).
 Proof. exact orbit_cauchy_all. Qed.
 
-(** Step 9: No deconfinement *)
+(** Step 9: From step 1 on the orbit stays below 8 *)
 Theorem step9_deconfinement : forall beta n,
   0 < beta -> (1 <= n)%nat ->
   iterate rg_map_quadratic beta n < 8.
@@ -86,13 +86,13 @@ Proof. exact su2_gap_at_beta_3. Qed.
 (*  PART III: Quantitative gap                                               *)
 (* ========================================================================= *)
 
-(** Gap at fp: ≥ 9/4 *)
+(** Gap at fp: ≥ 9/4 (the value is 845/256) *)
 Theorem gap_at_fp_quantitative : 9#4 <= su2_mass_gap 3.
 Proof.
   apply mass_gap_explicit; lra.
 Qed.
 
-(** Taylor corrections still bounded (from Step 7) *)
+(** The quartic correction is ≤ 1/32 on [2,4]; two typed-in numbers add to 25/768 *)
 Theorem corrections_still_bounded :
   (forall beta, 2 <= beta -> beta <= 4 ->
     Qabs (rg_correction_quartic beta) <= 1#32) /\
@@ -105,19 +105,19 @@ Qed.
 (*  PART IV: The main theorem                                                *)
 (* ========================================================================= *)
 
-(** ★ THE MAIN THEOREM: Global mass gap ★ *)
+(** Main summary: six facts about f and the polynomial su2_mass_gap *)
 Theorem global_mass_gap :
   (* 1. Nonlinear RG contraction with c=16/25 *)
   is_contraction rg_map_quadratic (3#2) 4 (16#25) /\
   (* 2. Unique fixed point β*=3 *)
   (forall p, (3#2) <= p -> p <= 4 -> rg_map_quadratic p == p -> p == 3) /\
-  (* 3. All orbits converge for β > 0 *)
+  (* 3. All orbits are Cauchy for β > 0 *)
   (forall beta, 0 < beta ->
     is_cauchy (iterate rg_map_quadratic beta)) /\
   (* 4. Gap positive at every iterate from n≥1 *)
   (forall beta n, 0 < beta -> (1 <= n)%nat ->
     0 < su2_mass_gap (iterate rg_map_quadratic beta n)) /\
-  (* 5. No deconfinement *)
+  (* 5. Orbits stay below 8 *)
   (forall beta n, 0 < beta -> (1 <= n)%nat ->
     iterate rg_map_quadratic beta n < 8) /\
   (* 6. Taylor corrections bounded *)
@@ -133,7 +133,7 @@ Qed.
 
 (** ★ THE COMPLETE CHAIN: Steps 1-9 ★ *)
 Theorem the_complete_chain :
-  (* A. SU(2) is non-abelian *)
+  (* A. Quaternion multiplication is not commutative *)
   (exists p q, ~ qeq (qmul p q) (qmul q p)) /\
   (* B. Mass gap positive for 0 < β < 8 *)
   (forall beta, 0 < beta -> beta < 8 -> 0 < su2_mass_gap beta) /\
@@ -178,9 +178,9 @@ Qed.
 (*  PART V: Distance to Millennium                                           *)
 (* ========================================================================= *)
 
-(** What separates this from the Millennium Prize *)
+(** The two model maps differ *)
 Theorem what_is_open_steps_8_9 :
-  (* f_quadratic ≠ full nonperturbative RG *)
+  (* The full nonperturbative RG map is not in the file: horizon *)
   ~ (forall beta, rg_map_linear beta == rg_map_quadratic beta).
 Proof.
   exact rg_linear_neq_quadratic.
@@ -190,7 +190,7 @@ Qed.
 Theorem model_limitations :
   (* f(β) < 4 for all β > 0: no asymptotic freedom *)
   (forall beta, 0 < beta -> rg_map_quadratic beta < 4) /\
-  (* f(β) < 8: always confined *)
+  (* f(β) < 8: follows from the first item *)
   (forall beta, 0 < beta -> rg_map_quadratic beta < 8).
 Proof.
   split.
@@ -237,7 +237,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~22 Qed, 0 Admitted                                                     *)
+(*  17 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part I: step8_contraction, step8_unique_fp, step8_fp_eq_3,             *)
 (*          step8_linear_vs_quad (4)                                        *)

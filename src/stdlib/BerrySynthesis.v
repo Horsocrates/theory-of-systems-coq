@@ -1,7 +1,7 @@
 (** * BerrySynthesis.v -- Grand synthesis: Berry phase + quaternion connection
     Elements: Berry product, double cycle, quaternion i^2 = -I
     Roles:    -1 from Berry cycle ↔ i^2 = -1 from quaternion algebra
-    Rules:    Both arise from distinction: 2-sided → i; 3-sided → H; cycle → spinor
+    Rules:    intended: both from distinction (2-sided: i; 3-sided: H); in the file: two values are -1
     Status:   Stdlib
     STATUS: 7 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -36,16 +36,16 @@ Proof. vm_compute. reflexivity. Qed.
 (*  PART III: CROSS-CONNECTIONS                                         *)
 (* ================================================================== *)
 
-(* The -1 in Berry phase and i^2 = -1 are the SAME -1:               *)
-(* Berry: cyclic evolution through parameter space → sign flip         *)
-(* Quaternion: double application of 90° rotation → 180° = negation   *)
-(* Both reflect the fundamental half-turn property of spinors          *)
+(* The Berry product and entry (0,0) of quat_i * quat_i are equal:     *)
+(* both are the rational number -1. The reading of the two as one      *)
+(* half-turn (Berry cycle; 90 degrees applied twice) is a comparison:  *)
+(* no common reason for the sign is proved in this file.               *)
 
 Lemma berry_eq_i_squared :
   berry_product == mat4_mul quat_i quat_i O O.
 Proof. vm_compute. reflexivity. Qed.
 
-(* Orthogonality of antipodal states mirrors quaternion anticommutativity *)
+(* States two steps apart on the cycle: both inner products are 0 *)
 Lemma antipodal_orthogonal :
   inner gs_0 gs_2 == 0 /\ inner gs_1 gs_3 == 0.
 Proof. split; vm_compute; reflexivity. Qed.
@@ -65,7 +65,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem berry_quaternion_grand_synthesis :
   (* Berry phase = -1 *)
   berry_product == -(1) /\
-  (* Double cycle = +1 (spinor) *)
+  (* The square of the product = +1 *)
   double_cycle == 1 /\
   (* Quaternion i^2 = -1 at (0,0) *)
   mat4_mul quat_i quat_i O O == -(1) /\

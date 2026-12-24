@@ -1,4 +1,4 @@
-(** * NonLocalSpectrum.v -- Full (mean-field) matrix: non-local spectrum
+(** * NonLocalSpectrum.v -- Full (mean-field) 3x3 matrix: tr(F) and tr(F^2)
     Elements: mean_field, trace_mf, trace_sq_mf, locality_comparison
     Roles:    Mean-field matrix (all 1 except diagonal 0) as non-local extreme
     Rules:    All Q arithmetic, no Admitted. Nat functions before Q_scope.
@@ -67,9 +67,9 @@ Proof. unfold trace_sq_mf_3. vm_compute. reflexivity. Qed.
 (*  SPECTRAL PROPERTIES                                                 *)
 (* ================================================================== *)
 
-(** For K=3 mean-field: eigenvalues are 2 (multiplicity 1) and -1 (multiplicity 2).
-    Verification: tr(F) = 2 + (-1) + (-1) = 0 ✓
-                  tr(F²) = 4 + 1 + 1 = 6 ✓ *)
+(** For K=3 mean-field the numbers 2, -1, -1 (known eigenvalues, not proved here)
+    have sum 2 + (-1) + (-1) = 0 = tr(F)
+    and sum of squares 4 + 1 + 1 = 6 = tr(F²) *)
 Lemma eigenvalue_check_trace : (2) + (-(1)) + (-(1)) == 0.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -81,10 +81,10 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 (** Tridiag trace_sq for K=3: only nearest-neighbor terms contribute.
-    For the 3x3 Laplacian (normalized to unit entries):
-    diagonal: 3, off-diag pairs: 2 * 1 = 2 each, total = 3*1 + 2*2*1 = ...
-    Actually use simple model: T(i,j) = 1 if |i-j|=1, 0 otherwise.
-    tr(T^2) for K=3: T has 2 pairs of 1s. tr(T^2) = 0 + 1 + 0 + 1 + 0 + 1 + 0 + 1 + 0 = 4 *)
+    Simple model: T(i,j) = 1 if |i-j|=1, 0 otherwise.
+    The ordered pairs (0,1), (1,0), (1,2), (2,1) give 1 each,
+    all the other products are 0:
+    tr(T^2) = 0 + 1 + 0 + 1 + 0 + 1 + 0 + 1 + 0 = 4 *)
 
 Definition simple_tridiag (i j : nat) : Q :=
   if Nat.eqb (S i) j then 1
@@ -105,7 +105,7 @@ Definition trace_sq_tri_3 : Q :=
 Lemma trace_sq_tri_3_val : trace_sq_tri_3 == 4.
 Proof. unfold trace_sq_tri_3. vm_compute. reflexivity. Qed.
 
-(** Full > tridiag in trace_sq: non-locality increases correlations *)
+(** Full > tridiag in trace_sq: 6 ordered coupled pairs against 4 *)
 Lemma full_exceeds_tridiag : trace_sq_mf_3 > trace_sq_tri_3.
 Proof. rewrite trace_sq_mf_3_val, trace_sq_tri_3_val. lra. Qed.
 

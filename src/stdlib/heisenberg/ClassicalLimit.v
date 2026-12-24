@@ -1,7 +1,7 @@
 (** * ClassicalLimit.v — Classical limit of block measurement
     Elements: classical_limit, quantum_limit, ratio, synthesis
-    Roles:    B=K kills all commutators (classical); B=1 is fully quantum
-    Rules:    Monotone interpolation quantum -> classical; synthesis theorem
+    Roles:    two typed-in tables read at B = 8 (called classical) and B = 1 (called quantum)
+    Rules:    order of the values at B = 1, 2, 4, 8 only; 0 is the default of the tables
     Status:   complete
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -16,7 +16,7 @@ Open Scope Q_scope.
 (*  Part I: Classical and Quantum Limits                               *)
 (* ================================================================== *)
 
-(** At B=K all sites merge into one block: commutator vanishes *)
+(** At B=K all sites are in one block; the table gives its default value 0 *)
 Lemma classical_limit : block_comm_max 8 8 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -48,7 +48,7 @@ Proof. unfold block_comm_max. vm_compute. reflexivity. Qed.
 Lemma classical_means_no_uncertainty : block_dxdp 8 8 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Quantum limit: maximal uncertainty *)
+(** The table value at B = 1 is positive *)
 Lemma quantum_means_max_uncertainty : 0 < block_dxdp 8 1.
 Proof. unfold block_dxdp. vm_compute. reflexivity. Qed.
 
@@ -67,8 +67,8 @@ Proof.
   repeat split; vm_compute; reflexivity.
 Qed.
 
-(** The full picture: quantum-to-classical transition is monotone
-    with both commutator and uncertainty vanishing at B=K *)
+(** Both tables at B = 8 (zero) and at B = 1 (positive);
+    nothing is said here about the sizes between *)
 Lemma full_transition :
   block_comm_max 8 8 == 0 /\
   block_dxdp 8 8 == 0 /\

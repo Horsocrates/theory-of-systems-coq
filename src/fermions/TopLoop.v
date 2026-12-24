@@ -142,8 +142,8 @@ Proof.
   lra.
 Qed.
 
-(** ★ DECOUPLING: the loop sum strictly DECREASES in the fermion mass —
-    heavier fermions contribute less (general, not an instance). *)
+(** ★ The loop sum strictly DECREASES in the fermion mass: heavier fermions
+    contribute less (general; that it tends to 0 is not stated here). *)
 Theorem loop_sum_decreasing_in_mass : forall m1 m2 : Q,
   0 <= m1 -> m1 < m2 -> top_loop_sum_4 m2 < top_loop_sum_4 m1.
 Proof.
@@ -155,8 +155,8 @@ Proof.
   lra.
 Qed.
 
-(** ★ Tree + top ALONE drives m²_H negative (1 − 11/8 = −3/8 < 0) — the honest
-    quantitative content of "gauge loops are needed for the full picture". *)
+(** ★ Tree + top gives 1 − 11/8 = −3/8 < 0 at the typed-in values tree = 1,
+    y_t = 1, m_sq = 1 — the content of gauge loops being needed in this model. *)
 Theorem top_alone_negative_mass :
   mH_sq_tree + delta_mH_sq 1 (top_loop_sum_4 1) < 0.
 Proof.

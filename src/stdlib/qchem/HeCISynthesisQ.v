@@ -1,8 +1,8 @@
-(** * HeCISynthesisQ.v — Configuration Interaction synthesis for Helium
+(** * HeCISynthesisQ.v — One-Slater energy of Helium next to two typed-in energies
 
     Elements: energy levels, correlation energy, basis error
-    Roles:    CI -> beyond-HF correction, variational -> energy bounds
-    Rules:    E_exact < E_HF < E_1slater (variational principle)
+    Roles (intended): CI -> beyond-HF correction, variational -> energy bounds; no CI is computed here
+    Rules:    E_exact < E_HF < E_1slater (order of -729/256 and two typed-in numbers)
     Status:   synthesis | verified
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -35,7 +35,7 @@ Proof.
   rewrite Hb, Hc. lra.
 Qed.
 
-(** Full energy ladder *)
+(** The three energies in order, the largest below 0 *)
 Theorem ci_energy_ladder :
   he_E_exact < he_E_HF_limit /\
   he_E_HF_limit < he_E_1slater /\
@@ -59,12 +59,12 @@ Theorem repulsion_contribution :
   he_E_1slater - 2 * h_one_electron (27 # 16) 2 == 135 # 128.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Binding relative to He+ + e- threshold (-2 Hartree) *)
+(** The typed-in exact energy lies below -2, the threshold He+ + e- *)
 Theorem he_is_bound :
   he_E_exact < -(2 # 1).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Ionization energy (E_exact - E_He+ where E_He+ = -2) *)
+(** Minus the ionization energy: E_exact - E_He+ with E_He+ = -2 *)
 Theorem ionization_energy :
   he_E_exact - (-(2 # 1)) == -(9037 # 10000).
 Proof. vm_compute. reflexivity. Qed.

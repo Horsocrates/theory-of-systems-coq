@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (*                     BETA FROM DECIMATION                                  *)
-(*           RG beta function extracted from block decimation data            *)
+(*           Two typed-in data points of an RG step and their ratios         *)
 (*                                                                          *)
 (*  Part of: Theory of Systems - Coq Formalization (E/R/R Framework)        *)
 (*                                                                          *)
@@ -13,7 +13,7 @@
 (*  E/R/R INTERPRETATION:                                                   *)
 (*  =====================                                                   *)
 (*                                                                          *)
-(*  The beta function describes how couplings run under RG:                 *)
+(*  Intended triad; in the file: one step between two typed-in pairs:        *)
 (*                                                                          *)
 (*    Elements = RG data at each scale (hopping t, mass m, step n)          *)
 (*    Roles    = bare coupling (step 0) vs renormalized (step 1)            *)
@@ -87,7 +87,7 @@ Qed.
 Lemma beta_hopping : rg_t rg1 - rg_t rg0 == -(7#8).
 Proof. vm_compute. reflexivity. Qed.
 
-(* Linear extrapolation of alpha_inv: if beta=4 constant *)
+(* The arithmetic 1 + 4 * 14 = 57; that the step 4 repeats is not proved *)
 Lemma linear_extrapolation : 1 + 4 * 14 == 57.
 Proof. vm_compute. reflexivity. Qed.
 

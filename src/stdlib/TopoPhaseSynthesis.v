@@ -5,21 +5,21 @@ From ToS Require Import stdlib.BlochHamiltonian.
 From ToS Require Import stdlib.ChernInsulator.
 Open Scope Q_scope.
 
-(** ★ TOPOLOGICAL PHASES FROM ToS:
-    Bloch H(k) = d·σ with d ∈ Q³                 ✓
-    Gap = dx²+dy²+dz² (machine-checked)           ✓
-    SSH: trivial (t1>t2) vs topological (t2>t1)    ✓
-    Phase transition at t1=t2 (gap closes)         ✓
-    Hall σ_xy = c₁/(2π) = 7c₁/44 (quantized)     ✓
-    Edge states = c₁                               ✓ *)
+(** ★ E/R/R (intended): Elements = d in Q³, Roles = gap, conductance, Rules = band_energy_sq;
+    in the file: five values
+    dx²+dy²+dz² is the square of the energy; at k = π it is (t1-t2)²
+    SSH: which side is topological is not decided by this square
+    It is 0 at t1 = t2 = 1 and positive for (1, 1/2) and (1/2, 1)
+    Hall: c₁/(2π), with 22/7 in place of the role-limit π, is 7c₁/44
+    Edge states and the quantisation of c₁ are a horizon *)
 
 Theorem topo_phase_complete :
-  (* Phase transition *)
+  (* The squared energy at k = π is 0 for equal bonds *)
   ssh_gap_at_pi 1 1 == 0 /\
   (* Both phases gapped *)
   0 < ssh_gap_at_pi 1 (1#2) /\
   0 < ssh_gap_at_pi (1#2) 1 /\
-  (* Quantized conductance *)
+  (* c₁/(2π) with 22/7 for π, at c₁ = 0 and 1 *)
   hall_conductance 0 == 0 /\
   hall_conductance 1 == 7 # 44.
 Proof.

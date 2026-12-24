@@ -1,19 +1,19 @@
 (* ========================================================================= *)
 (*        HIGHER ORDER RG — Quartic and Sextic Corrections                  *)
 (*                                                                          *)
-(*  The quadratic RG map f(β) = (9+β)/4 has correction terms from          *)
-(*  higher-order Taylor expansion of 1-cos(θ).                              *)
-(*                                                                          *)
-(*  Quartic correction: -1/(8β²)  (from θ⁴/24 term)                       *)
-(*  Sextic correction: +1/(48β⁴) (from θ⁶/720 term)                      *)
-(*                                                                          *)
+(*  To the linear rule f(β) = (9+β)/4 two terms are added.                   *)
+(*  Both are set by definition; the intent is the expansion of 1-cos(θ).     *)
+(*                                                                           *)
+(*  Quartic term: -1/(8β²)  (meant from θ⁴/24, not derived here)             *)
+(*  Sextic term: +1/(48β⁴) (meant from θ⁶/720, not derived here)             *)
+(*                                                                           *)
 (*  Key results:                                                             *)
-(*    - |quartic correction| ≤ 1/32 on [2,4]                              *)
-(*    - |sextic correction| ≤ 1/768 on [2,4]                              *)
-(*    - Total perturbation from linear RG ≤ 1/10                           *)
-(*    - Quartic and sextic RG maps still map [2,4]→[2,4]                  *)
-(*                                                                          *)
-(*  STATUS: ~25 Qed, 0 Admitted                                            *)
+(*    - |quartic correction| ≤ 1/32 on [2,4]                                 *)
+(*    - |sextic correction| ≤ 1/768 on [2,4]                                 *)
+(*    - Total perturbation from linear RG ≤ 1/10                             *)
+(*    - Quartic and sextic RG maps still map [2,4]→[2,4]                     *)
+(*                                                                           *)
+(*  STATUS: 23 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -279,13 +279,13 @@ Proof.
   unfold delta_quartic, delta_sextic. lra.
 Qed.
 
-(** Correction ratio: sextic/quartic ~ 1/24 (factorial growth) *)
+(** The bound 1/768 is 1/24 of the bound 1/32 *)
 Lemma correction_ratio : delta_sextic <= delta_quartic * (1#24).
 Proof.
   unfold delta_quartic, delta_sextic. lra.
 Qed.
 
-(** Corrections decay geometrically *)
+(** The second bound is below the first, and their sum is below 1/10 *)
 Theorem correction_geometric_decay :
   delta_sextic < delta_quartic /\
   delta_quartic + delta_sextic < 1 # 10.
@@ -350,7 +350,7 @@ Proof.
   lra.
 Qed.
 
-(** Each order adds smaller correction *)
+(** On [2,4] the sextic term is smaller in absolute value than the quartic one *)
 Theorem higher_order_structure :
   delta_sextic < delta_quartic /\
   (forall beta, 2 <= beta -> beta <= 4 ->
@@ -393,7 +393,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~25 Qed, 0 Admitted                                                     *)
+(*  23 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part I: beta_sq_pos, beta_sq_lower, beta_fourth_pos, beta_fourth_lower, *)
 (*          beta_sq_inv_upper, beta_fourth_inv_upper (6)                     *)

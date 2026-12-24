@@ -11,9 +11,9 @@
 (*    - Swap symmetry: N[(b,a),(c,d)] = N[(a,b),(d,c)]                     *)
 (*    - Diagonal entries (9 values)                                         *)
 (*    - Trace(N) = 1/3                                                      *)
-(*    - Ground state N[0,0,0,0] = 13/15 (enhanced from uncoupled 1/9)     *)
+(*    - Entry N[0,0,0,0] = 13/15 (without the coupling: 1/9)                 *)
 (*                                                                          *)
-(*  STATUS: ~27 Qed, 0 Admitted                                            *)
+(*  STATUS: 21 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -29,7 +29,7 @@ From ToS Require Import gauge.ExtendedAction.
 (* ========================================================================= *)
 
 (** N[(a,b),(c,d)] = two-body continuum operator matrix element.
-    Coupling kernel k₂(x₁,x₂,y₁,y₂) = k(x₁,y₁)·k(x₂,y₂)
+    Coupling kernel k₂ = k(x₁,x₂)·k(x₁,y₁)·k(x₂,y₂)
     where k(x,y) = 1 - 4(x-y)² acts on monomials x₁^c · x₂^d *)
 Definition n_entry (a b c d : nat) : Q :=
   e_entry a c * e_entry b d
@@ -41,7 +41,7 @@ Definition n_entry (a b c d : nat) : Q :=
 (*  PART II: Diagonal Entries                                                *)
 (* ========================================================================= *)
 
-(** Ground state entry: N[(0,0),(0,0)] *)
+(** Entry N[(0,0),(0,0)] *)
 Lemma n_diag_00_00 : n_entry 0 0 0 0 == 13#15.
 Proof. unfold n_entry, e_entry, Qeq. simpl. lia. Qed.
 
@@ -101,10 +101,10 @@ Proof. exact (n_swap_symmetry 2 1 1 2). Qed.
 (* ========================================================================= *)
 
 (** Row trace contributions:
-    Row (a,b): Σ_{c≤2,d≤2} n_entry a b c d for (c,d) = (a,b) diagonal only *)
+    Row a: Σ_{b≤2} n_entry a b a b *)
 
-(** Trace = Σ n_entry a a a a for 3 diagonal blocks + 6 off-diagonal *)
-(** Actually trace = Σ_{(a,b)} n_entry a b a b *)
+(** Three rows of three diagonal entries, nine in all *)
+(** Trace = Σ_{(a,b)} n_entry a b a b *)
 
 (** Compute trace row by row *)
 Definition n_trace_row0 : Q :=
@@ -157,7 +157,7 @@ Qed.
 (*  PART VI: Enhancement                                                     *)
 (* ========================================================================= *)
 
-(** Ground state enhancement: N[0,0,0,0] = 13/15 >> 1/9 (uncoupled) *)
+(** The entry N[0,0,0,0] = 13/15 is greater than 1/9 (no coupling) *)
 Theorem ground_state_enhanced :
   (1#9) < n_entry 0 0 0 0.
 Proof.
@@ -196,7 +196,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~27 Qed, 0 Admitted                                                       *)
+(*  21 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part II: n_diag_00_00..22_22 (9)                                         *)
 (*  Part III: n_swap_symmetry, n_diag_symmetry_01_10/02_20/12_21 (4)        *)

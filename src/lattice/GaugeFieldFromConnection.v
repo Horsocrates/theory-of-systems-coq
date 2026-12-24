@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (*                  GAUGE FIELD FROM CONNECTION                             *)
-(*         SU(2) link variables as ToS connection (3/5, 4/5 rotation)      *)
+(*         One rotation by the 3-4-5 triangle: columns, det, trace           *)
 (*                                                                          *)
 (*  Part of: Theory of Systems - Coq Formalization (E/R/R Framework)        *)
 (*                                                                          *)
@@ -13,9 +13,9 @@
 (*  E/R/R INTERPRETATION:                                                   *)
 (*  =====================                                                   *)
 (*                                                                          *)
-(*  Gauge fields live on LINKS (edges), not vertices:                       *)
-(*                                                                          *)
-(*    Elements = U_ij (2x2 matrix entries over Q)                           *)
+(*  Intended triad; in the file: one matrix, no lattice links and no         *)
+(*  gauge transformation:                                                    *)
+(*    Elements = U_ij (2x2 matrix entries over Q)                            *)
 (*    Roles    = unitary properties, det=1, orthogonality                   *)
 (*    Rules    = link_unitary, link_det_one (L5: gauge invariance)          *)
 (*                                                                          *)
@@ -79,7 +79,7 @@ Lemma trace_T_sq :
   (U00 * U00 + U01 * U10) + (U10 * U01 + U11 * U11) == -(14#25).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Wilson loop for single link = trace of U *)
+(** The same equality as trace_T, read as the loop of a single link *)
 Lemma wilson_loop_trivial : U00 + U11 == 6#5.
 Proof. vm_compute. reflexivity. Qed.
 

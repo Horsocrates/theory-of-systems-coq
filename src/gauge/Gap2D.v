@@ -1,16 +1,16 @@
 (* ========================================================================= *)
-(*        GAP 2D — Mass Gap = 3/4 at Critical Coupling                       *)
+(*  GAP 2D — The Step 1 - 1/4 at β=8 and the Antisymmetric Sector            *)
 (*                                                                            *)
 (*  At β=8: eigenvalues = {1, 1, 1/4, 1/4}.                                *)
-(*  Mass gap = 1 - 1/4 = 3/4 > 0.                                          *)
+(*  Step to the next distinct eigenvalue: 1 - 1/4 = 3/4.                     *)
 (*                                                                            *)
 (*  Compare 1+1D at β=8: eigenvalues = {1, 1}, gap = 0.                    *)
-(*  The spatial plaquette creates a nonzero gap!                              *)
+(*  The value 1 is double in both: with multiplicity both gaps are 0.        *)
 (*                                                                            *)
-(*  For general β: gap_anti = (1-α²)(1-γ²) > 0 for 0 < β < 8.             *)
-(*  Along RG orbit β_k → 8: gap → 3/4 > 0.                                *)
+(*  Antisymmetric sector: (1-α²)(1-γ²) > 0 for 0 < β < 8.                    *)
+(*  At β=8 this product is 3/4; no RG orbit or limit is stated here.         *)
 (*                                                                            *)
-(*  STATUS: ~20 Qed, 0 Admitted                                              *)
+(*  STATUS: 17 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -35,11 +35,11 @@ Proof. unfold mass_gap_2d_at_8, Qeq. simpl. lia. Qed.
 Theorem gap_2d_positive : 0 < mass_gap_2d_at_8.
 Proof. unfold mass_gap_2d_at_8. lra. Qed.
 
-(** ★ THE KEY COMPARISON ★ *)
+(** ★ Two facts side by side; the two numbers follow different rules ★ *)
 Theorem dimension_upgrade :
-  (* 1+1D at β=8: gap = 0 *)
+  (* 1+1D at β=8: difference of the two eigenvalues 1 and 1 *)
   mass_gap_2x2 8 == 0 /\
-  (* 2+1D at β=8: gap = 3/4 > 0 *)
+  (* 2+1D at β=8: step from 1 to the next distinct eigenvalue 1/4 *)
   0 < mass_gap_2d_at_8.
 Proof.
   split; [exact gap_vanishes_at_8 | exact gap_2d_positive].
@@ -115,7 +115,7 @@ Qed.
 (*  PART III: Dimension Comparison and Enhancement                            *)
 (* ========================================================================= *)
 
-(** 2+1D gap EXCEEDS 1+1D continuum gap (3/4 > 1/8) *)
+(** 1/8 < 3/4; the number 1/8 is a typed-in value, no continuum gap is defined here *)
 Theorem spatial_coupling_enhances_gap :
   (1#8) < mass_gap_2d_at_8.
 Proof. unfold mass_gap_2d_at_8. lra. Qed.
@@ -131,7 +131,7 @@ Proof.
   assert (H := gap_2d_positive_all_beta 1). apply H; lra.
 Qed.
 
-(** Gap grows with β: gap(1) < gap(8) *)
+(** One comparison: the value at β = 1 is below 3/4 *)
 Lemma gap_less_at_1 : gap_antisymmetric 1 < mass_gap_2d_at_8.
 Proof.
   unfold gap_antisymmetric, eigenvalue_minus, alpha_2d, gamma_2d,
@@ -143,10 +143,10 @@ Qed.
 (*  PART IV: RG Orbit and Continuum Limit                                     *)
 (* ========================================================================= *)
 
-(** Along RG orbit β_k → 8:
-    α_k = 1 - β_k/8 → 0, γ_k = 1 - β_k/16 → 1/2
-    eigenvalue_minus(β_k) → 1, eigenvalue_q(β_k) → 1/4
-    gap → 3/4 > 0 — gap SURVIVES the continuum limit *)
+(** Value at β = 8, where α = 0 and γ = 1/2:
+    eigenvalue_minus = 1, eigenvalue_q = 1/4,
+    so the antisymmetric step is 3/4.
+    An RG orbit β_k → 8 and a limit of gaps are a horizon here *)
 Theorem gap_2d_survives_rg :
   (* At limit β=8: gap = 3/4 *)
   gap_antisymmetric 8 == 3#4 /\
@@ -155,9 +155,9 @@ Proof.
   split; [exact gap_anti_at_8 | lra].
 Qed.
 
-(** Gap convergence: for β close to 8, gap is close to 3/4 *)
+(** The antisymmetric step at β = 7 is positive *)
 Theorem gap_continuity_at_8 :
-  (* gap(7) is close to gap(8)=3/4 *)
+  (* no estimate of the distance to 3/4 is stated *)
   0 < gap_antisymmetric 7.
 Proof.
   apply gap_2d_positive_all_beta; lra.
@@ -175,7 +175,7 @@ Theorem gap_2d_main :
   gap_antisymmetric 8 == 3#4 /\
   (* 3. 2+1D gap > 0 for all 0 < β < 8 *)
   (forall beta, 0 < beta -> beta < 8 -> 0 < gap_antisymmetric beta) /\
-  (* 4. 2+1D gap > 1+1D continuum gap *)
+  (* 4. the step 3/4 exceeds the number 1/8 *)
   (1#8) < mass_gap_2d_at_8.
 Proof.
   split; [exact gap_vanishes_at_8 |].
@@ -189,7 +189,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~20 Qed, 0 Admitted                                                       *)
+(*  17 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: gap_2d_value, gap_2d_positive, dimension_upgrade (3)             *)
 (*  Part II: gap_anti_formula, gap_anti_at_8,                                *)
@@ -197,7 +197,7 @@ Qed.
 (*           one_minus_gamma_sq_factored, Qmult_pos,                         *)
 (*           gap_2d_positive_all_beta (7)                                     *)
 (*  Part III: spatial_coupling_enhances_gap, gap_anatomy,                     *)
-(*            gap_anti_at_1, gap_anti_positive_at_1 (4)                      *)
+(*  gap_less_at_1, gap_anti_positive_at_1 (4)                                *)
 (*  Part IV: gap_2d_survives_rg, gap_continuity_at_8 (2)                     *)
 (*  Part V: gap_2d_main                                      *)
 (* ========================================================================= *)

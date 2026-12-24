@@ -1,7 +1,7 @@
-(** * KineticCommutatorSynthesis.v — Synthesis: kinetic = commutator
+(** * KineticCommutatorSynthesis.v — Entries of the Laplacian and of the commutator
     Elements: kinetic_commutator_grand, operator_summary, laplacian_structure
-    Roles:    Collects all concrete verifications into grand theorems
-    Rules:    [X,P] off-diagonal = 1/2; L = 2I - A; tr(L) = 2K
+    Roles:    concrete entries of X, P, A and L for K = 5
+    Rules:    three off-diagonal values 1/2; L = 2I - A at four entries; tr(L) = 10 at K = 5
     Status:   complete
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -68,10 +68,10 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma X_diag_3 : X_op 5 3 3 == 3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** P is antisymmetric: P_{01} = -P_{10} *)
+(** One pair of entries of P: P_{01} = -P_{10} *)
 Lemma P_antisym_01 : P_op 5 0 1 == -(P_op 5 1 0).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Adjacency is symmetric: A_{01} = A_{10} *)
+(** One pair of entries of A: A_{01} = A_{10} *)
 Lemma adj_sym_01 : adj_chain 5 0 1 == adj_chain 5 1 0.
 Proof. vm_compute. reflexivity. Qed.

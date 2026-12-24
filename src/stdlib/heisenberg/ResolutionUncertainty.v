@@ -1,7 +1,7 @@
 (** * ResolutionUncertainty.v — Resolution-uncertainty tradeoff
     Elements: resolution, eff_hbar, tradeoff_product, capacity
-    Roles:    Resolution = K/B distinguishable positions; eff_hbar = half commutator
-    Rules:    Tradeoff: more resolution => more uncertainty; product bounded by K/2
+    Roles:    Resolution = K/B; eff_hbar = half of the typed-in table block_comm_max
+    Rules:    products 3.76, 1, 0.5 at B = 1, 2, 4; the bound K/2 = 4 is checked at B = 1 only
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Depends: BlockMeasurement.v
@@ -21,7 +21,7 @@ Open Scope Q_scope.
 Definition resolution (K B : nat) : Q :=
   inject_Z (Z.of_nat K) / inject_Z (Z.of_nat B).
 
-(** Effective Planck constant: half the max commutator *)
+(** Half of the table value block_comm_max (typed in, no commutator computed) *)
 Definition eff_hbar (K B : nat) : Q :=
   block_comm_max K B / 2.
 
@@ -71,7 +71,7 @@ Lemma tradeoff_bound : tradeoff_product 8 1 < 4.
 Proof. unfold tradeoff_product, resolution, eff_hbar, block_comm_max. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part V: Information Capacity                                       *)
+(*  Part V: The ratio resolution / eff_hbar                           *)
 (* ================================================================== *)
 
 (** Capacity: resolution per unit of effective hbar (when eff_hbar > 0) *)

@@ -1,8 +1,8 @@
-(** * G2ErrorAnalysis.v — Error analysis of our Q-chemistry vs NIST
+(** * G2ErrorAnalysis.v — Typed-in model energies against typed-in reference values
 
-    Elements: our computed energies, NIST references, errors
-    Roles:    variational principle -> our energies are upper bounds
-    Rules:    error > 0 (variational); error decreases with basis improvement
+    Elements: three model energies, three reference values, their differences
+    Roles:    difference -> error; upper bounds by the variational principle (known)
+    Rules:    errors of He and Li > 0; relative errors < 5%; the basis is not varied
     Status:   verified | error quantification
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
@@ -13,10 +13,10 @@ From Stdlib Require Import QArith Qabs Lqa.
 From ToS Require Import stdlib.qchem.G2Energies.
 Open Scope Q_scope.
 
-(** Our computed energies *)
+(** Model energies, typed in (not computed in this file) *)
 Definition our_E_H : Q := -(1 # 2).       (* exact for hydrogen *)
 Definition our_E_He : Q := -(729 # 256).   (* 1-Slater = -2.84765625 *)
-Definition our_E_Li : Q := -(73 # 10).     (* simplified Li = -7.3 *)
+Definition our_E_Li : Q := -(73 # 10).     (* chosen number for Li = -7.3 *)
 
 (** Errors: our - NIST (positive = our is above = variational) *)
 Definition error_H : Q := our_E_H - E_H.
@@ -27,11 +27,11 @@ Definition error_Li : Q := our_E_Li - E_Li.
 Theorem error_H_zero : error_H == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** He error is positive (variational principle) *)
+(** He error is positive (comparison of two numbers) *)
 Theorem error_He_positive : 0 < error_He.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Li error is positive (variational) *)
+(** Li error is positive (comparison of two numbers) *)
 Theorem error_Li_positive : 0 < error_Li.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -58,14 +58,14 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem rel_error_Li_small : rel_error_Li < 5 # 100.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Li has smaller relative error than He (more electrons = better cancellation) *)
+(** Relative errors of these numbers: Li 1.79%, He 1.93% *)
 Theorem Li_rel_better : rel_error_Li < rel_error_He.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Our He energy is above exact (variational bound) *)
+(** The He number is above the reference value (same fact as error_He_positive) *)
 Theorem our_He_above_exact : E_He < our_E_He.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Our Li energy is above exact (variational bound) *)
+(** The Li number is above the reference value (same fact as error_Li_positive) *)
 Theorem our_Li_above_exact : E_Li < our_E_Li.
 Proof. vm_compute. reflexivity. Qed.

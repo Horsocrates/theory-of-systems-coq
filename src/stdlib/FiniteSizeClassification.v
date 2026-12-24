@@ -1,7 +1,7 @@
 (** * FiniteSizeClassification.v — Classification of finite-size corrections
     Elements: CorrectionType, classify_correction, correction_table
-    Roles:    classify gap ratio into exponential/polynomial/logarithmic
-    Rules:    gapped systems → exponential, gapless → polynomial; table verification
+    Roles:    classify a ratio as exponential (below 1) or polynomial (otherwise)
+    Rules:    the threshold 1 is set by definition; Logarithmic is declared, never returned
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)

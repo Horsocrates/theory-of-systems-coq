@@ -1,16 +1,16 @@
-(* PiFromArea.v — Pi approximations from area counting and walk perimeter *)
-(* E/R/R: Elements = lattice ratios, Roles = area/walk estimator, Rules = convergence to pi *)
+(* PiFromArea.v — Ratios N(R)/R^2 and P(R)/(2R); only the former tends to pi (known) *)
+(* E/R/R (intended): Elements = lattice ratios, Roles = area/walk estimator, Rules = convergence to pi; in the file: values at R <= 20 *)
 
 From Stdlib Require Import QArith Lra.
 From ToS Require Import DiscreteCircle.
 
 Open Scope Q_scope.
 
-(** pi from area: N(R) / R^2 -> pi *)
+(** N(R) / R^2; pi is its role-limit (known, not proved here) *)
 Definition pi_area (R : nat) : Q :=
   inject_Z (N_circle R) / inject_Z (Z.of_nat (R * R)).
 
-(** pi from walk perimeter: P(R) / (2R) -> 2pi, so P(R)/(2R) is the walk constant *)
+(** P(R) / (2R): with P = 8R + 4 this is 4 + 2/R, its role-limit is 4, not pi *)
 Definition pi_walk (R : nat) : Q :=
   inject_Z (P_circle R) / inject_Z (Z.of_nat (2 * R)).
 
@@ -45,7 +45,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma pi_walk_20 : pi_walk 20 == 41#10.
 Proof. vm_compute. reflexivity. Qed.
 
-(* --- Walk constant decreasing (converging to 4 from above) --- *)
+(* --- Three comparisons of the walk ratio (known: 4 + 2/R, role-limit 4) --- *)
 
 Lemma pi_walk_20_lt_10 : pi_walk 20 < pi_walk 10.
 Proof. vm_compute. reflexivity. Qed.

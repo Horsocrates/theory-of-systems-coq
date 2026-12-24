@@ -1,15 +1,15 @@
 (* ========================================================================= *)
 (*        STRONG COUPLING EXPANSION — SU(2) Confinement                      *)
 (*                                                                          *)
-(*  At strong coupling (small β), SU(2) gauge theory confines:              *)
-(*    - String tension σ = 3/(4β) > 0                                      *)
-(*    - Wilson loop obeys area law: W(C) ≤ (1-σ)^A                        *)
-(*    - Mass gap ≥ σ > 0                                                   *)
+(*  Set by definition, named after the strong-coupling expansion:            *)
+(*  - String tension σ = 3/(4β), positive for β > 0                          *)
+(*  - Area-law bound r^A; the Wilson loop itself is not in the file          *)
+(*  - Model gap > σ is proved at β = 1; it fails at small β (β = 1/20)       *)
 (*                                                                          *)
-(*  Limitation: σ → 0 as β → ∞, so strong coupling alone cannot           *)
-(*  prove the gap in the continuum limit. Need RG flow (→ RGFlow.v).       *)
+(*  Limitation: σ takes values below any ε > 0, so the formula for σ         *)
+(*  alone gives no gap in the continuum limit (a horizon here).              *)
 (*                                                                          *)
-(*  STATUS: ~22 Qed, 0 Admitted                                            *)
+(*  STATUS: 20 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -126,8 +126,8 @@ Proof. apply su2_mass_gap_positive; lra. Qed.
 (*  PART III: Wilson loop area law                                           *)
 (* ========================================================================= *)
 
-(** Wilson loop upper bound: W(C) ≤ (1-σ)^Area *)
-(** Valid for β ≥ 1 where σ ≤ 3/4 < 1 *)
+(** The power r^Area, named after the area-law bound; no Wilson loop is defined here *)
+(** With r = 1-σ and β ≥ 1: σ ≤ 3/4, so 1/4 ≤ r < 1 *)
 Definition wilson_loop_bound (r : Q) (area : nat) : Q := Qpow r area.
 
 (** Wilson loop bound at β=1: r = 1 - 3/4 = 1/4 *)
@@ -151,7 +151,7 @@ Proof.
   apply Qpow_monotone_dec; assumption.
 Qed.
 
-(** Area law: exponential decay *)
+(** Powers of r stay at most 1 for 0 ≤ r ≤ 1 *)
 Lemma wilson_loop_area_law : forall r area,
   0 <= r -> r <= 1 ->
   wilson_loop_bound r area <= 1.
@@ -160,7 +160,7 @@ Proof.
   apply Qpow_bound_1; assumption.
 Qed.
 
-(** Wilson loop vanishes for small r *)
+(** For 0 < r < 1 some power of r is below any ε > 0 *)
 Lemma wilson_loop_vanish : forall r,
   0 < r -> r < 1 ->
   forall eps, 0 < eps -> exists N, wilson_loop_bound r N < eps.
@@ -173,7 +173,7 @@ Qed.
 (*  PART IV: Limitations of strong coupling                                  *)
 (* ========================================================================= *)
 
-(** String tension vanishes: for any ε > 0, σ(β) < ε for large β *)
+(** For any ε > 0 there is a β > 0 with σ(β) < ε *)
 Theorem string_tension_vanishes : forall eps,
   0 < eps ->
   exists beta, 0 < beta /\ string_tension beta < eps.
@@ -202,7 +202,7 @@ Proof.
       lra.
 Qed.
 
-(** Strong coupling limitation: can't prove continuum gap from σ alone *)
+(** Two facts side by side: σ takes values below any ε; the model gap is positive on (0,8) *)
 Theorem strong_coupling_limitation :
   (* σ vanishes *)
   (forall eps, 0 < eps -> exists beta, 0 < beta /\ string_tension beta < eps) /\
@@ -214,7 +214,7 @@ Proof.
   - exact su2_mass_gap_positive.
 Qed.
 
-(** The gap at the RG fixed point β=3 is positive *)
+(** The model gap at β=3 is positive *)
 Lemma gap_at_rg_fixed_point : 0 < su2_mass_gap 3.
 Proof. exact su2_gap_at_beta_3. Qed.
 
@@ -229,7 +229,7 @@ Theorem strong_coupling_summary :
   (forall beta, 0 < beta -> beta <= 1 -> 3 <= su2_mass_gap beta) /\
   (* Wilson loop area law *)
   (forall r area, 0 <= r -> r <= 1 -> wilson_loop_bound r area <= 1) /\
-  (* Continuum limit exists *)
+  (* Model gap below any eps for some beta in (0,8) *)
   (forall eps, 0 < eps -> exists beta, 0 < beta /\ beta < 8 /\ su2_mass_gap beta < eps).
 Proof.
   split; [exact string_tension_positive |].
@@ -252,7 +252,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~22 Qed, 0 Admitted                                                     *)
+(*  20 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part I: string_tension_positive, string_tension_at_1,                   *)
 (*          string_tension_at_2, string_tension_at_4,                       *)

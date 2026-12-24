@@ -21,22 +21,22 @@
 
       NON-TERMINATING (never closes → a role-limit; outside Clifford):
         · the 3-4-5 rotation is aperiodic (CliffordBoundary.v / NivenGeneral.v);
-        · the S-vs-T cut: the T-gate phase is the non-terminating √2-process
-          (CliffordPhaseGate.v);
-        · GENERALLY, `niven_general`: ANY 2cosθ = s/t with t ≥ 2 gives a
-          non-terminating process. This file instantiates it beyond 3-4-5 for the
+        · the S-vs-T cut: the 45° phase point of T has no rational coordinates,
+          a role-limit (CliffordPhaseGate.v);
+        · GENERALLY, `niven_general`: any 2cosθ = s/t in lowest terms with t ≥ 2
+          gives a non-terminating process. This file instantiates it for the
           5-12-13 (s=10,t=13) and 8-15-17 (s=16,t=17) rotations.
 
-    The conjecture (Gottesman–Knill bridge): terminating process ⟺ Clifford ⟺
-    classically simulable; non-terminating ⟺ non-Clifford ⟺ where quantum
-    advantage lives (and Palmer's RaQM qubit ceiling is a finitist bound on the
-    accessibility of the non-terminating side).
+    The conjecture (Gottesman–Knill bridge), for rotations with rational
+    coordinates: terminating process ⟺ Clifford ⟺ classically simulable. For
+    other gates the first link fails: T returns at the eighth step and is not
+    Clifford (a known fact, not proved here).
 
-    HONEST FRONTIER. The full capstone — "a rational circle point (a,b) is a
-    TERMINATING rotation IFF (a,b) ∈ Z₄" stated on the cmul-orbit directly — needs
-    a bridge from the cmul-orbit to the c s t sequence of Niven (Gaussian-integer /
-    algebraic-integer machinery). niven_general already gives the t ≥ 2 ⟹ non-
-    terminating half for the trace sequence; the cmul-orbit bridge is future work.
+    THE FULL CLASSIFICATION. The capstone — "a rational circle point (a,b) is a
+    TERMINATING rotation IFF (a,b) ∈ Z₄" stated on the cmul-orbit directly — is
+    proved in CliffordCapstone.v (`capstone_only_Z4_terminates`, `Z4_terminates`),
+    with the bridge from the cmul-orbit to the c s t sequence of Niven.
+    niven_general gives the t ≥ 2 ⟹ non-terminating half for the trace sequence.
 
     ============ E/R/R разбор ============
       Rules (L5): t≥2 ⟹ процесс cₖ незавершающийся (niven_general); инстансы 13, 17.
@@ -71,8 +71,8 @@ Proof. apply niven_general; [ vm_compute; reflexivity | lia ]. Qed.
 (* ===== The non-terminating side of ①, consolidated ===================== *)
 
 (** Beyond 3-4-5: more single-qubit rational rotations are non-terminating
-    processes (role-limits, outside the Clifford core). The general engine is
-    `niven_general` — ANY 2cosθ = s/t with t ≥ 2 is non-terminating. *)
+    processes (role-limits). The general engine is `niven_general`:
+    any 2cosθ = s/t in lowest terms with t ≥ 2 is non-terminating. *)
 Theorem nonterminating_rotations :
   (forall k, ~ Z.divide 13 (c 10 13 (S k))) /\
   (forall k, ~ Z.divide 17 (c 16 17 (S k))).

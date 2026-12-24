@@ -1,19 +1,19 @@
-(** * Oscillation.v — Oscillation from L2 + L3 + L5
+(** * Oscillation.v — A Discrete Oscillator: Values of a Recurrence
     Elements: oscillator, energy, period
     Roles:    L2 (deviation real) + L3 (state determinate) + L5 (inertia) → oscillation
     Rules:    delta(t+1) = (2-k)*delta(t) - delta(t-1), period for k=1,2,3
-    STATUS:   14 Qed, 0 Admitted, 0 new axioms
+    STATUS:   14 Qed, 0 Admitted, 0 new axioms; the triad is the intent, the formula is given
     Author:   Horsocrates | Date: April 2026
 
-    WHY SOUND EXISTS (not just how it behaves):
-    L2: delta != 0 is a REAL distinction → restoring force exists (k > 0)
-    L3: state always determinate → dynamics well-defined
-    L5: transition takes time → inertia → overshoot → OSCILLATION
+    INTENDED READING (a horizon; not derived in this file):
+    L2: delta != 0 is a distinction; the parameter k > 0 acts as a restoring force
+    L3: the state at each step is determinate (the recurrence is a function)
+    L5: steps come in order; inertia: the value at t+1 depends on those at t and t-1
 
     Discrete harmonic oscillator:
       delta(t+1) = (2-k) * delta(t) - delta(t-1)
-    For 0 < k < 4: oscillatory. k >= 4: overdamped.
-    k=2: period 4. k=1: period 6. k=3: period 3.
+    For 0 < k < 4: bounded, oscillatory. k >= 4, start 1, 0: alternating, growing (not proved here).
+    k=2: period 4. k=1: period 6. k=3: period 3 (first values checked below).
 *)
 
 From Stdlib Require Import QArith Lia ZArith.
@@ -68,7 +68,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  ENERGY CONSERVATION                                              *)
+(*  VALUES OF THE QUANTITY energy (IT CHANGES)                      *)
 (* ================================================================ *)
 
 (** Energy at t=0: E = (1-0)^2/2 + 2*1^2/2 = 1/2 + 1 = 3/2 *)
@@ -79,10 +79,10 @@ Proof. unfold energy. vm_compute. reflexivity. Qed.
 Lemma energy_t1 : energy 2 0 1 == 1 # 2.
 Proof. unfold energy. vm_compute. reflexivity. Qed.
 
-(** Total energy with correct Hamiltonian: H = v^2/2 + k*x^2/2
-    where v = x(t) - x(t-1). For k=2, the Hamiltonian-like quantity
-    H = (delta(t+1) - delta(t))^2/2 + ... is NOT trivially conserved
-    in discrete time. Energy redistribution happens. *)
+(** The quantity v^2/2 + k*x^2/2 with v = x(t) - x(t-1) changes from step
+    to step: 3/2, then 1/2. A quantity that is conserved by the recurrence is
+    (delta(t+1) - delta(t))^2 + k * delta(t) * delta(t+1)
+    (for k=2 and start 1, 0 it equals 1); it is not defined in this file. *)
 Lemma energy_redistributes :
   energy 2 1 0 > energy 2 0 1.
 Proof. unfold energy. vm_compute. reflexivity. Qed.
@@ -91,7 +91,7 @@ Proof. unfold energy. vm_compute. reflexivity. Qed.
 (*  ZERO CROSSING = OVERSHOOT                                        *)
 (* ================================================================ *)
 
-(** If delta(0) > 0 and k > 0, system crosses zero *)
+(** For k = 2 and start 1, 0 the value at step 2 is negative *)
 Lemma zero_crossing : oscillator 2 1 0 2 < 0.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -117,7 +117,7 @@ Lemma osc_k3_values :
 Proof. repeat split; vm_compute; reflexivity. Qed.
 
 (* ================================================================ *)
-(*  OVERDAMPED: k=4 → NO OSCILLATION                                 *)
+(*  k=4: ALTERNATING, GROWING (1, 0, -1, 2, -3, ...)                *)
 (* ================================================================ *)
 
 (** k=4: (2-4)*x - prev = -2x - prev. Check actual values: *)

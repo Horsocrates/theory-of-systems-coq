@@ -1,7 +1,7 @@
 (** * InverseProblem.v -- Recovering the matrix from Green's functions
     Elements: trace_to_det, char_poly_from_traces, inverse_from_full_green
     Roles:    G_{ij}(1) = M_{ij} (trivial inverse), traces → char poly
-    Rules:    Two traces suffice for 2×2, process inverse problem is solvable
+    Rules:    A polynomial is built from two traces; that it is char poly(M) is not proved
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -54,11 +54,11 @@ Qed.
 (*  INVERSE FROM TRACE ONLY                                            *)
 (* ================================================================== *)
 
-(** det(M) = (tr(M)² - tr(M²)) / 2 (Newton's identity for 2×2) *)
+(** (tr(M)² - tr(M²)) / 2, meant as det(M) by Newton's identity for 2×2 *)
 Definition trace_to_det (tr1 tr2 : Q) : Q :=
   (tr1 * tr1 - tr2) / 2.
 
-(** Characteristic polynomial from traces *)
+(** The polynomial x² - tr·x + trace_to_det, meant as the char poly *)
 Definition char_poly_from_traces (tr1 tr2 : Q) (x : Q) : Q :=
   x * x - tr1 * x + trace_to_det tr1 tr2.
 
@@ -95,10 +95,10 @@ Lemma full_char_poly : forall x,
 Proof. intro. unfold char_poly_from_traces, trace_to_det. field. Qed.
 
 (* ================================================================== *)
-(*  TWO TRACES SUFFICE FOR 2×2                                         *)
+(*  THE POLYNOMIAL FOR THE TRACES OF A GIVEN 2×2 MATRIX               *)
 (* ================================================================== *)
 
-(** From trace_process(1) and trace_process(2), reconstruct char poly *)
+(** Unfolding char_poly_from_traces at trace_process(1), trace_process(2) *)
 Theorem two_traces_suffice_2x2 : forall (M : Mat2) x,
   char_poly_from_traces (trace_process M 1) (trace_process M 2) x ==
   x * x - trace_process M 1 * x + trace_to_det (trace_process M 1) (trace_process M 2).
@@ -106,7 +106,7 @@ Proof.
   intros. unfold char_poly_from_traces. reflexivity.
 Qed.
 
-(** Different char polys → different matrices (up to similarity) *)
+(** The polynomials for the traces (1,3) and (2,4) differ *)
 Lemma golden_full_different_polys :
   ~ (forall x, char_poly_from_traces 1 3 x == char_poly_from_traces 2 4 x).
 Proof.

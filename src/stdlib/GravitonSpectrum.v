@@ -1,4 +1,4 @@
-(* GravitonSpectrum.v — Graviton = quantum of geometry *)
+(* GravitonSpectrum.v — Potential of valence 5 minus valence 6, read as a graviton *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
@@ -6,7 +6,7 @@ From ToS Require Import stdlib.ProcessWheelerDeWitt.
 From ToS Require Import process.ProcessRegge.
 Open Scope Q_scope.
 
-(** Graviton = excitation of geometry above flat vacuum *)
+(** Potential difference of valence 5 and flat valence 6 (graviton energy as a reading) *)
 Definition graviton_energy : Q :=
   gravity_potential 5 1 - gravity_potential 6 1.
 
@@ -19,7 +19,7 @@ Qed.
 Lemma graviton_energy_positive : 0 < graviton_energy.
 Proof. rewrite graviton_energy_value. lra. Qed.
 
-(** Graviton mass on lattice: m² ∝ E/K² → 0 as K→∞ *)
+(** The quantity E/(K+1)²; its limit as K→∞ is not proved here *)
 Definition graviton_mass_sq (K : nat) : Q :=
   graviton_energy / inject_Z (Z.of_nat (S K * S K)).
 
@@ -39,9 +39,9 @@ Proof.
   unfold Qlt; simpl; lia.
 Qed.
 
-(** Graviton spectrum: {E_n} with gap E_1 > 0 *)
-(** n=0: flat vacuum *)
-(** n=1: single graviton (one deficit vertex) *)
+(** One positive difference is computed; a spectrum {E_n} is a horizon *)
+(** valence 6: flat vertex, potential 0 *)
+(** valence 5: one missing triangle, potential (22/21)·(433/1000) *)
 
 Theorem graviton_foundation :
   0 < graviton_energy /\

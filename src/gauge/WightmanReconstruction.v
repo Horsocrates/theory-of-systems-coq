@@ -1,30 +1,30 @@
-(** * WightmanReconstruction.v — From OS Axioms to Quantum Field Theory
+(** * WightmanReconstruction.v — Energy Numbers 1 - t_j/t_0 and Powers r^t
     Elements: Hilbert space, Hamiltonian, vacuum, field operators, Wightman axioms
-    Roles:    proves reconstruction from OS1-OS5 to Wightman QFT (explicit)
-    Rules:    H = span{|j⟩}, H|j⟩ = E_j|j⟩, Ω = |0⟩, mass gap = E_1
-    Status:   complete — all W1-W5 are REAL propositions (no True placeholders)
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    Roles (intended): proves reconstruction from OS1-OS5 to Wightman QFT (explicit)
+    Rules (intended): H = span{|j⟩}, H|j⟩ = E_j|j⟩, Ω = |0⟩, mass gap = E_1
+    Status:   the triad is the intent; in the file: numbers E_j = 1 - t_j/t_0 and r^t, no Hilbert space, operator or field
+    STATUS: 23 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        WIGHTMAN RECONSTRUCTION — From OS to Quantum Field Theory            *)
+(*  ENERGY NUMBERS — Facts Labelled W1-W5                                    *)
 (*                                                                            *)
-(*  The Osterwalder-Schrader reconstruction theorem:                          *)
+(*  The Osterwalder-Schrader theorem (not formalized here):                  *)
 (*  Given: Euclidean correlations satisfying OS1-OS5                          *)
 (*  Construct: Wightman QFT (Hilbert space + fields + vacuum)                *)
 (*                                                                            *)
-(*  In our case: the reconstruction is EXPLICIT because T is diagonal.       *)
-(*  H = span{|j⟩}, H|j⟩ = E_j|j⟩, Ω = |0⟩, fields = character operators. *)
+(*  Here: only numbers. The intended picture is                              *)
+(*  H = span{|j⟩}, H|j⟩ = E_j|j⟩, Ω = |0⟩; it is not built in the file.      *)
 (*                                                                            *)
-(*  W1-W5 are now REAL THEOREMS:                                             *)
-(*    W1: Every energy level indexed by nat (separable)                      *)
-(*    W2: Translation invariance (Qpow multiplicative)                       *)
-(*    W3: Spectral condition E_j >= 0                                        *)
-(*    W4: Q-commutativity (locality)                                         *)
-(*    W5: Vacuum uniqueness (gap > 0)                                        *)
-(*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                              *)
+(*  What the statements with labels W1-W5 say:                               *)
+(*  W1: E_j at β = 1 is a fraction                                           *)
+(*  W2: r^t · r^s = r^(t+s); in the summary: a·b = b·a in Q                  *)
+(*  W3: E_j >= 0 when 0 <= t_j <= t_0 and t_0 > 0                            *)
+(*  W4: a·b = b·a for a, b in Q                                              *)
+(*  W5: t_0 > t_1 at β = 1 and β = 2                                         *)
+(*  The Wightman axioms themselves are a horizon of this file.               *)
+(*  STATUS: 23 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -86,7 +86,7 @@ Proof.
   unfold energy_gap. rewrite (ground_energy_zero beta Ht0). lra.
 Qed.
 
-(** Vacuum state: j=0, unique ground state *)
+(** t_0 > t_1 at β = 1 and β = 2 (levels j ≥ 2 are not compared) *)
 Theorem vacuum_unique :
   (* Ground state j=0 is non-degenerate *)
   (* (t_0 > t_1: unique largest eigenvalue) *)
@@ -97,7 +97,7 @@ Proof.
   - exact gap_at_beta_2_positive.
 Qed.
 
-(** Hilbert space is separable: every energy level indexed by nat *)
+(** E_j at β = 1 is a fraction, as any rational number is; no Hilbert space occurs *)
 Theorem hilbert_separable :
   (* H = span{|j⟩ : j = 0, 1, 2, ...} is countable basis *)
   (* Separable = basis indexed by nat; each energy is a finite ratio BY TYPE
@@ -109,7 +109,7 @@ Proof.
   exists num, den. reflexivity.
 Qed.
 
-(** Hamiltonian is diagonal: each E_j depends only on j *)
+(** The definition of E_j unfolded; no operator occurs *)
 Theorem hamiltonian_diagonal :
   (* H|j⟩ = E_j|j⟩ — diagonal in character basis *)
   (* E_j = 1 - t_j/t_0 is a function of j alone (no mixing) *)
@@ -120,7 +120,7 @@ Proof.
   unfold physical_energy. reflexivity.
 Qed.
 
-(** Hamiltonian is bounded below: E_0 = 0, E_1 > 0 *)
+(** Two values: E_0 = 0, and E_1 > 0 at β = 1 *)
 Theorem hamiltonian_bounded_below :
   (* inf spectrum(H) = E_0 = 0 *)
   (forall beta, 0 < transfer_eigenvalue 0 beta 0 ->
@@ -136,12 +136,12 @@ Qed.
 (*  Part II: Field Operators  (~8 lemmas)                             *)
 (* ================================================================== *)
 
-(** Field operator Φ = χ_1 (fundamental representation) *)
-(** Selection rule: ⟨j'|Φ|j⟩ ≠ 0 only for |j'−j| ≤ 1 *)
+(** Intended field: χ_1, the representation j = 1 of dimension 3 (adjoint) *)
+(** coupling_allowed j j' is defined by |j'−j| ≤ 1; three cases are checked *)
 
 Theorem field_selection_rule :
-  (* ⟨j'|χ_1|j⟩ ≠ 0 only for j' ∈ {j−1, j, j+1} *)
-  (* (Clebsch-Gordan: 1 ⊗ j = (j-1) ⊕ j ⊕ (j+1)) *)
+  (* j' = j, j+1 and j−1 are allowed by definition; matrix elements do not occur *)
+  (* (Clebsch-Gordan for j ≥ 1: 1 ⊗ j = (j-1) ⊕ j ⊕ (j+1); 1 ⊗ 0 = 1) *)
   (forall j, coupling_allowed j j) /\
   (forall j, coupling_allowed j (j + 1)) /\
   (forall j, (1 <= j)%nat -> coupling_allowed j (j - 1)).
@@ -152,10 +152,10 @@ Proof.
   - exact coupling_allowed_prev.
 Qed.
 
-(** Time evolution: ⟨1|Φ(t)|0⟩ = Qpow(gap_ratio, t) *)
+(** The correlation of the model equals r^t, r = t_1/t_0 *)
 Theorem time_evolution :
-  (* Φ(t) = e^{Ht} Φ(0) e^{−Ht} *)
-  (* ⟨1|Φ(t)|0⟩ = full_correlation = Qpow(gap_ratio, t) *)
+  (* No field and no operator e^{-Ht} occur in the statement; *)
+  (* full_correlation = Qpow(gap_ratio, t) *)
   forall J beta t_sep,
     0 < transfer_eigenvalue 0 beta 0 ->
     full_correlation J t_sep 1 beta 0 == Qpow (gap_ratio beta) t_sep.
@@ -163,10 +163,10 @@ Proof.
   exact correlation_eq_ratio.
 Qed.
 
-(** Wightman two-point function: W(t) = (gap_ratio)^t *)
+(** The correlation of the model with J = 1 equals r^t *)
 Theorem wightman_two_point :
-  (* W(t) = ⟨Ω|Φ(t)Φ(0)|Ω⟩ = r^t where r = gap_ratio *)
-  (* Pure exponential decay with rate = mass gap *)
+  (* Intended: W(t) = ⟨Ω|Φ(t)Φ(0)|Ω⟩ = r^t where r = gap_ratio *)
+  (* The decay rate is -log r, a role-limit; the number 1 - r is its first approximation *)
   forall beta t_sep,
     0 < transfer_eigenvalue 0 beta 0 ->
     full_correlation 1 t_sep 1 beta 0 == Qpow (gap_ratio beta) t_sep.
@@ -184,11 +184,11 @@ Proof.
   unfold correlation_bound. apply Qpow_nonneg. exact Hr.
 Qed.
 
-(** Spectral representation: W(t) = r^t (single-term) *)
+(** The equality with r^t, restated *)
 Theorem spectral_representation :
-  (* W(t) = Σ c_j · exp(−E_j·t) *)
-  (* Single-term: j=1 dominates for Φ = χ₁ from j=0 (selection rule) *)
-  (* W(t) = Qpow(gap_ratio, t) *)
+  (* Intended: a sum over j of c_j · (t_j/t_0)^t *)
+  (* Only the term j=1 is present here *)
+  (* No sum over j occurs in the statement *)
   forall beta t_sep,
     0 < transfer_eigenvalue 0 beta 0 ->
     full_correlation 1 t_sep 1 beta 0 == Qpow (gap_ratio beta) t_sep.
@@ -200,16 +200,16 @@ Qed.
 (*  Part III: Wightman Axioms  (~7 lemmas)                            *)
 (* ================================================================== *)
 
-(** W1: Hilbert space — every energy level indexed by nat *)
+(** Label W1: E_j at β = 1 is a fraction (restated) *)
 Theorem wightman_W1 :
   forall j : nat, exists (num : Z) (den : BinNums.positive), physical_energy j 1 = num # den.
 Proof. exact hilbert_separable. Qed.
 
-(** W2: Poincaré covariance — lattice translation invariance *)
+(** Label W2: exponents add up *)
 (** Qpow(r, t1) · Qpow(r, t2) = Qpow(r, t1+t2) *)
 Theorem wightman_W2 :
-  (* Lattice translation invariance: C depends only on separation *)
-  (* full_correlation(t) = Qpow(gap_ratio, t) — depends on t only *)
+  (* No translation and no covariance occur in the statement; *)
+  (* it uses full_correlation(t) = Qpow(gap_ratio, t) *)
   forall J beta t1 t2,
     0 < transfer_eigenvalue 0 beta 0 ->
     full_correlation J t1 1 beta 0 * full_correlation J t2 1 beta 0 ==
@@ -231,28 +231,28 @@ Theorem wightman_W3 :
     0 <= physical_energy j beta.
 Proof. exact energy_nonneg. Qed.
 
-(** W4: Locality — Q-valued fields commute *)
+(** Label W4: multiplication in Q is commutative *)
 Theorem wightman_W4 :
-  (* Q-valued fields commute: a·b = b·a *)
+  (* a·b = b·a; no fields at separated points occur *)
   forall a b : Q, a * b == b * a.
 Proof. intros. ring. Qed.
 
-(** W5: Vacuum uniqueness — gap > 0 *)
+(** Label W5: t_0 > t_1 at β = 1 and β = 2 (restated) *)
 Theorem wightman_W5 :
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof. exact vacuum_unique. Qed.
 
-(** Wightman axioms: all five as real propositions *)
+(** Five facts about numbers with labels W1-W5; the axioms are not expressed *)
 Definition wightman_axioms_satisfied : Prop :=
-  (* W1: Hilbert space — nat-indexed energy levels *)
+  (* W1: E_j at β = 1 is a fraction *)
   (forall j : nat, exists (num : Z) (den : BinNums.positive), physical_energy j 1 = num # den) /\
-  (* W2: Translation invariance — simplified: Q commutative *)
+  (* W2: Q is commutative (the same as W4) *)
   (forall a b : Q, a * b == b * a) /\
-  (* W3: Spectral condition — E₁ > 0 *)
+  (* W3: E₁ > 0 at β = 1 *)
   (0 < physical_energy 1 1) /\
-  (* W4: Locality — Q commutative *)
+  (* W4: Q is commutative *)
   (forall a b : Q, a * b == b * a) /\
-  (* W5: Vacuum uniqueness — gap > 0 *)
+  (* W5: t_0 > t_1 at β = 1 and β = 2 *)
   (0 < gap_M0 1 /\ 0 < gap_M0 2).
 
 Theorem wightman_from_os : wightman_axioms_satisfied.
@@ -270,7 +270,7 @@ Qed.
 (*  Part IV: Mass Gap in Wightman Language  (~5 lemmas)               *)
 (* ================================================================== *)
 
-(** Mass gap = inf{E : E ∈ spectrum(H), E > 0} = E_1 *)
+(** E_1 > 0 at β = 1, then at β = 2 (no infimum over levels is stated) *)
 Theorem wightman_mass_gap_1 : 0 < physical_energy 1 1.
 Proof. exact first_excited_positive_1. Qed.
 
@@ -287,7 +287,7 @@ Qed.
 
 (** Summary *)
 Theorem wightman_summary :
-  (* Hilbert space exists *) wightman_axioms_satisfied /\
+  (* Five facts labelled W1-W5 *) wightman_axioms_satisfied /\
   (* Mass gap > 0 at β=1 *) (0 < physical_energy 1 1) /\
   (* Mass gap > 0 at β=2 *) (0 < physical_energy 1 2) /\
   (* Vacuum unique *) (0 < gap_M0 1 /\ 0 < gap_M0 2).

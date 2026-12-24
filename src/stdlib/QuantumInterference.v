@@ -1,7 +1,7 @@
-(** * QuantumInterference.v -- Quantum Walk Interference Analysis
+(** * QuantumInterference.v -- Step 3 of the walk: 5/8 and 1/8 against 3/8
     Elements: L-component amplitudes, classical probabilities, interference terms
-    Roles:    Interference causes asymmetry; L-component cancellation at pos -1
-    Rules:    Classical P(+1)=P(-1)=3/8; quantum breaks this symmetry via interference
+    Roles:    difference of quantum and classical probability at +1 and at -1
+    Rules:    Classical 3/8 at both points; differences 1/4 and -1/4; at -1, R = 0
     Status:   complete
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -84,7 +84,7 @@ Lemma interference_minus1_value :
   interference_minus1 == -(1 # 4).
 Proof. vm_compute. reflexivity. Qed.
 
-(* Interference conserves total probability *)
+(* The two differences, at +1 and at -1, add up to 0 *)
 Lemma interference_cancels :
   interference_plus1 + interference_minus1 == 0.
 Proof. vm_compute. reflexivity. Qed.

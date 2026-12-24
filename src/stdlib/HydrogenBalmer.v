@@ -1,7 +1,7 @@
-(** * HydrogenBalmer.v -- Balmer series: transition wavelengths
+(** * HydrogenBalmer.v -- Balmer series: the rational factor of the wave number
     Elements: balmer function, concrete values, series ordering
-    Roles:    balmer(n) = (n²-4)/(4n²) gives Balmer spectral lines
-    Rules:    Concrete values verified, series converges to 1/4
+    Roles:    balmer(n) = (n²-4)/(4n²) = 1/4 - 1/n²; the line is R times this factor
+    Rules:    Values at n = 3..6; the role-limit 1/4 is not proved here
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -50,7 +50,7 @@ Lemma balmer_increases_56 : balmer 5 < balmer 6.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  LIMIT: balmer(n) < 1/4 for all finite n                          *)
+(*  BELOW 1/4: checked at n = 3 and n = 10                            *)
 (* ================================================================== *)
 
 Lemma balmer_below_limit_3 : balmer 3 < 1#4.
@@ -59,7 +59,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma balmer_below_limit_10 : balmer 10 < 1#4.
 Proof. vm_compute. reflexivity. Qed.
 
-(** The series limit is 1/4 = 1/2² (Balmer limit) *)
+(** The number 1/4 = 1/2², meant as the role-limit of the series *)
 Definition balmer_limit : Q := 1#4.
 
 Lemma balmer_limit_value : balmer_limit == 1#4.

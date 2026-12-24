@@ -1,7 +1,7 @@
-(** * SU3Attempt.v — SU(3) Structure from Distinction Planes
+(** * SU3Attempt.v — The count n²-1 and the number of pairs of n objects
     Elements: SU(n) dimensions, Lie algebra decomposition, Gell-Mann traces
-    Roles:    Connect n-distinction planes to SU(n) generator count
-    Rules:    dim SU(n) = n²-1, decomposition 2·C(n,2) + (n-1)
+    Roles:    natural numbers only; the group and its matrices are not defined
+    Rules:    n²-1 = 2·C(n,2) + (n-1), checked at n = 2, 3, 4
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -53,9 +53,9 @@ Lemma decomposition_su4 :
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  GELL-MANN MATRICES: 8 generators of su(3)                         *)
-(*  Traceless: tr(lambda_i) = 0 for all i                             *)
-(*  We verify tracelessness for the diagonal ones: lambda_3, lambda_8 *)
+(*  TWO DIAGONAL SUMS OF su(3): lambda_3 and lambda_8                 *)
+(*  The matrices are not defined; that tr(lambda_i) = 0 for all       *)
+(*  eight is not stated, only the two sums below are checked          *)
 (* ================================================================== *)
 
 (* lambda_3 = diag(1, -1, 0) *)

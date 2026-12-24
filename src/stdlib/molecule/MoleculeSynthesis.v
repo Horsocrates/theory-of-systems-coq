@@ -31,7 +31,7 @@ Proof.
   rewrite binding_depth_value, De_value. lra.
 Qed.
 
-(** Both molecules have minima (local stability) *)
+(** In both tables the middle value is below its two listed neighbours *)
 Lemma both_have_minima :
   (E_H2plus 25 < E_H2plus 20 /\ E_H2plus 25 < E_H2plus 30) /\
   (E_H2 14 < E_H2 12 /\ E_H2 14 < E_H2 16).
@@ -59,9 +59,9 @@ Theorem molecule_synthesis :
   E_H2 14 < E_H2plus 25 /\
   (* 6. Binding depth is positive *)
   0 < binding_depth /\
-  (* 7. Equilibrium distance is close to experiment *)
+  (* 7. The typed-in 7/5 is within 1/100 of the typed-in 1401/1000 *)
   Qabs (R_equilibrium - (1401#1000)) < 1#100 /\
-  (* 8. Restoring force exists at equilibrium *)
+  (* 8. Item 4 repeated: smaller than both neighbours in the table *)
   (E_H2 14 < E_H2 12 /\ E_H2 14 < E_H2 16).
 Proof.
   refine (conj _ (conj (conj _ _) (conj _ (conj (conj _ _) (conj _ (conj _ (conj _ (conj _ _)))))))).
@@ -82,7 +82,7 @@ Qed.
 (*  ADDITIONAL SYNTHESIS LEMMAS                                        *)
 (* ================================================================== *)
 
-(** Two-electron bond is roughly twice as strong as one-electron bond *)
+(** Tabulated depths: 94/1000 for H₂, 65/1000 for H₂⁺ (ratio about 1.4); dissociation_energy is negative *)
 Lemma bond_strength_ratio :
   binding_depth > dissociation_energy /\
   -(dissociation_energy) > 0.
@@ -90,7 +90,7 @@ Proof.
   rewrite binding_depth_value, De_value. split; lra.
 Qed.
 
-(** Complete binding curve: descent + minimum + ascent *)
+(** Order of six listed values of the H₂ table: R = 3.0, 2.0, 1.4, 1.2, 1.0, 0.8 *)
 Lemma complete_binding_curve :
   (* descent from large R *)
   E_H2 30 > E_H2 20 /\
@@ -107,19 +107,19 @@ Lemma dissociation_in_range :
   1#20 < binding_depth /\ binding_depth < 1#5.
 Proof. rewrite binding_depth_value. split; lra. Qed.
 
-(** Both H₂⁺ and H₂ curves go to zero at large R (no entry = 0) *)
+(** Both tables return 0 at R = 5.0 because it is not listed; the energies themselves tend to -1/2 and -1 *)
 Lemma asymptotic_zero :
   E_H2plus 50 == 0 /\ E_H2 50 == 0.
 Proof.
   unfold E_H2plus, E_H2. simpl. split; vm_compute; reflexivity.
 Qed.
 
-(** H₂ energy is higher than 2×E(H₂⁺) — electron repulsion raises it *)
+(** The H₂ value exceeds twice the H₂⁺ value; no repulsion term occurs in the statement *)
 Lemma electron_repulsion_effect :
   E_H2plus 25 + E_H2plus 25 < E_H2 14.
 Proof. unfold E_H2, E_H2plus. simpl. lra. Qed.
 
-(** The molecule formation is exothermic: H + H → H₂ releases energy *)
+(** The H₂ value at R = 1.4 is below -1, the energy of two H atoms *)
 Lemma formation_exothermic :
   E_H2 14 < -(1).
 Proof. exact bond_exists. Qed.

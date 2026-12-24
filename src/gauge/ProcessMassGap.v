@@ -1,9 +1,9 @@
 (** * ProcessMassGap.v — Process Mass Gap: Formal Criterion
     Elements: Q_process, has_process_mass_gap, su2_gap_process
-    Roles:    formal criterion for mass gap as process property (P4)
-    Rules:    PMG1 (uniform lower bound), PMG2 (Cauchy rate), PMG3 (monotone)
-    Status:   complete
-    STATUS: ~45 Qed, 0 Admitted
+    Roles (intended): formal criterion for mass gap as process property (P4)
+    Rules (intended): PMG1 (uniform lower bound), PMG2 (Cauchy rate), PMG3 (monotone)
+    Status:   the triad is the intent; in the file: a criterion for rational sequences, met by partial sums at β = 1
+    STATUS: 44 Qed, 0 Admitted
     AXIOMS: none
     Author: Horsocrates | Date: March 2026
 *)
@@ -16,10 +16,10 @@
 (*    PMG2: |gap_{M+1} − gap_M| ≤ C · r^M (Cauchy, explicit rate)          *)
 (*    PMG3: gap_{M+1} ≥ gap_M (monotonicity)                                *)
 (*                                                                            *)
-(*  This is the P4 formalization: the process IS the physics.                *)
-(*  No completed limit needed. The mass gap is well-defined at every stage.  *)
-(*                                                                            *)
-(*  STATUS: ~45 Qed, 0 Admitted                                              *)
+(*  In the example the stage M is the last index of the Bessel partial sums. *)
+(*  No completed limit is used: the value of the full series is a role-limit;*)
+(*  lattice size and lattice spacing do not occur (a horizon).               *)
+(*  STATUS: 44 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -596,7 +596,7 @@ Qed.
 (*  Part X: Main Theorem                                                *)
 (* ================================================================== *)
 
-(** ★ PROCESS MASS GAP FOR SU(2) AT β=1 ★ *)
+(** ★ The criterion holds for the partial sums at β=1: eps = 289/384, C = 2, r = 1/4 ★ *)
 Theorem su2_has_process_mass_gap :
   has_process_mass_gap (su2_gap_process 1).
 Proof.
@@ -667,7 +667,7 @@ Qed.
 (*  Part XII: All rational β > 0                                        *)
 (* ================================================================== *)
 
-(** Spectral gap positive for all rational β — from SpectralGapCorrect.v *)
+(** At M = 0 the value is positive for all rational β > 0 — from SpectralGapCorrect.v *)
 Theorem pmg_spectral_all_beta : forall beta,
   0 < beta -> 0 < su2_gap_process beta 0%nat.
 Proof.

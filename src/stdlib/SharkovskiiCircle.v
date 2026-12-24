@@ -1,7 +1,7 @@
-(** * SharkovskiiCircle.v — Circle maps and degree theory as ToS System
+(** * SharkovskiiCircle.v — Orbits of shift, doubling, tripling modulo q
     Elements: cyclic rotations, doubling map, degree
-    Roles:    orbit structure on circle vs interval
-    Rules:    period-3 on circle does NOT force all periods (topology matters)
+    Roles:    orbit structure on residues; the circle itself is not defined
+    Rules:    the shift by 1 on Z_3 has period 3 and no fixed point
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -38,7 +38,7 @@ Lemma rotate_2_5_period :
   cyclic_rotate 2 5 3 = 0%nat.
 Proof. vm_compute. repeat split. Qed.
 
-(** Rotation has NO fixed points unless p = 0 mod q *)
+(** The shift by 1 on Z_3 has no fixed points *)
 Lemma degree_1_no_fixed_points :
   cyclic_rotate 1 3 0 <> 0%nat /\
   cyclic_rotate 1 3 1 <> 1%nat /\
@@ -87,12 +87,12 @@ Lemma doubling_period4_on_Z15 :
   doubling_map 15 8 = 1%nat.
 Proof. vm_compute. repeat split. Qed.
 
-(** KEY THEOREM: Circle vs Interval topology *)
-(** On the interval: period-3 implies ALL periods (Sharkovskii). *)
-(** On the circle: degree-2 map has period-3 but period structure is different. *)
-(** The doubling map on Z_7 has period-3 orbits. *)
-(** The doubling map on Z_3 has period-2 but NOT period-3. *)
-(** This shows: the SPACE topology matters for forcing. *)
+(** Values of the doubling map on Z_7 and on Z_3 *)
+(** On the interval: period-3 implies ALL periods (Sharkovskii; not proved here). *)
+(** On the circle the counterexample is the rotation by 1/3: *)
+(** period 3 (rotate_1_3_period) without fixed points (degree_1_no_fixed_points). *)
+(** The doubling map on Z_7 has period-3 orbits, on Z_3 a period-2 orbit *)
+(** and a fixed point. The circle itself does not occur in the statement. *)
 Theorem circle_no_sharkovskii :
   (* Degree-2 on Z_7: has period-3 *)
   doubling_map 7 1 = 2%nat /\ doubling_map 7 2 = 4%nat /\ doubling_map 7 4 = 1%nat /\
@@ -101,7 +101,7 @@ Theorem circle_no_sharkovskii :
   doubling_map 3 0 = 0%nat.
 Proof. vm_compute. repeat split. Qed.
 
-(** Rotation period divides q: rotation by p in Z_q has period q/gcd(p,q) *)
+(** One case of the formula: rotation by p in Z_q has period q/gcd(p,q) *)
 (** Concrete: gcd(2,6) = 2, period = 6/2 = 3 *)
 Lemma rotation_period_divides :
   cyclic_rotate 2 6 0 = 2%nat /\
@@ -126,6 +126,6 @@ Theorem circle_map_synthesis :
   doubling_map 7 0 = 0%nat /\ doubling_map 7 1 = 2%nat /\
   (* Tripling: another degree *)
   tripling_map 13 1 = 3%nat /\
-  (* No Sharkovskii forcing on circle *)
+  (* Doubling on Z_3: 1 goes to 2 *)
   doubling_map 3 1 = 2%nat.
 Proof. vm_compute. repeat split. Qed.

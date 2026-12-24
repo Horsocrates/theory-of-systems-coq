@@ -1,7 +1,7 @@
 (** * HydrogenRadialSynthesis.v -- Layer 1 synthesis: radial Hamiltonian
     Elements: Grand summary of Hamiltonian, traces, process convergence, classification
-    Roles:    Connects matrix entries → traces → eigenvalue process → classification
-    Rules:    Layer 1 complete: H on lattice fully characterized
+    Roles:    matrix entries, traces, one ratio comparison, one class set by definition
+    Rules:    values for M = 2; the eigenvalues of H are not computed in this file
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -44,12 +44,12 @@ Theorem layer1_newton_e2 :
   newton_e2 2 3 == 176#3.
 Proof. exact newton_e2_M2_K3. Qed.
 
-(** Theorem 5: Process convergence — ratio improves *)
+(** Theorem 5: The error of the typed-in ratio at M=2 is below that at M=1 *)
 Theorem layer1_convergence :
   ratio_error 2 < ratio_error 1.
 Proof. exact ratio_improves. Qed.
 
-(** Theorem 6: Hydrogen is polynomial class *)
+(** Theorem 6: hydrogen_class is Polynomial 2 by definition *)
 Theorem layer1_classification :
   is_polynomial hydrogen_class = true.
 Proof. exact hydrogen_is_poly. Qed.

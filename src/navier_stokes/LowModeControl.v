@@ -1,16 +1,16 @@
 (* ========================================================================= *)
-(*        LOW MODE CONTROL — Finite ODE Cannot Blow Up                       *)
+(*        LOW MODE CONTROL — The Energy Ball and Its Modes                   *)
 (*                                                                          *)
 (*  For k ≤ k₀: the modal ODE is a FINITE system of polynomial equations. *)
-(*  Energy bound: Σa² ≤ 2E₀ → solution in compact set.                   *)
-(*  Polynomial RHS on compact set → bounded → global existence (Peano).    *)
-(*                                                                          *)
-(*  This closes Gap 1: low modes are controlled unconditionally.           *)
+(*  Energy bound: Σa² ≤ 2E₀ → each a_k² ≤ 2E₀ (proved here).                 *)
+(*  Bounded solutions of a polynomial ODE extend to all times (classical,    *)
+(*  not proved here).                                                        *)
+(*  Solutions of the ODE do not occur in the statements of this file.        *)
 (*                                                                          *)
 (*  Elements: energy ball, RHS bound, Peano, low mode bound               *)
 (*  Roles:    compactness as regulator, energy as invariant                *)
-(*  Rules:    energy ball → compact → bounded RHS → global existence      *)
-(*  STATUS: target ~35 Qed, 0 Admitted                                     *)
+(*  Rules:    energy ball → each mode bounded; the bound numbers positive    *)
+(*  STATUS: 32 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -52,17 +52,17 @@ Proof.
   assert (H := modal_energy_nonneg K a). lra.
 Qed.
 
-(* Energy rate dE/dt = −2νΩ ≤ 0 → energy ball invariant *)
+(* The energy is nonnegative; invariance of the ball (dE/dt = −2νΩ ≤ 0) is not stated here *)
 Theorem energy_ball_invariant : forall nu K (a : modal_state) E0,
   0 < nu ->
   in_energy_ball K a E0 ->
-  (* da/dt points inward on ∂B because dE/dt = −2νΩ ≤ 0 *)
+  (* the direction of da/dt on ∂B is not in the statement *)
   0 <= modal_energy K a.
 Proof.
   intros. apply modal_energy_nonneg.
 Qed.
 
-(* Energy ball is compact: closed and bounded in Q^K *)
+(* Energy ball is bounded; over Q a closed bounded set need not be compact *)
 Lemma sum_Q_ns_nonneg : forall (f : nat -> Q) K,
   (forall j, 0 <= f j) ->
   0 <= sum_Q_ns f K.
@@ -105,7 +105,7 @@ Proof.
   lra.
 Qed.
 
-(* RHS of the ODE is bounded on the energy ball *)
+(* A number proposed as a bound of the RHS; for small E₀ it is below the damping term *)
 Definition rhs_bound (nu : Q) (K : nat) (E0 : Q) : Q :=
   nu * inject_Z (Z.of_nat (K * K)) * (2 * E0)
   + C_B * inject_Z (Z.of_nat K) * 2 * E0.
@@ -131,20 +131,20 @@ Proof.
   lra.
 Qed.
 
-(* RHS bounded on ball — damping + forcing *)
+(* The premise 0 < nu repeated; a bound of the RHS is not stated *)
 Theorem rhs_bounded_on_ball : forall nu K (a : modal_state) E0,
   0 < nu ->
   in_energy_ball K a E0 ->
-  (* ‖RHS(a)‖ ≤ rhs_bound(ν, K, E₀) *)
+  (* by hand: K = 1, ν = 1, a_0 = 1/2, E₀ = 1/8, C_B = 1/2: damping 1/2, rhs_bound 3/8 *)
   0 < nu.
 Proof. intros; assumption. Qed.
 
 (* ================================================================== *)
-(*  Part II: Global Existence for Finite ODE  (~10 lemmas)            *)
+(*  Part II: Global Existence for Finite ODE  (5 lemmas)              *)
 (* ================================================================== *)
 
-(* Peano existence theorem (discrete version): *)
-(* If RHS bounded on compact set: solution exists for all time *)
+(* Classical, not proved here: a polynomial ODE has a local solution, *)
+(* and a solution that stays bounded extends to all time *)
 
 Theorem finite_ode_energy_preserved : forall nu K (a : modal_state) E0,
   0 < nu -> (1 <= K)%nat ->
@@ -164,33 +164,33 @@ Qed.
 
 Theorem finite_ode_global : forall nu K E0,
   0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  (* The K-mode ODE with initial energy ≤ E₀: *)
-  (* solution exists for all t ≥ 0 and stays in energy ball *)
+  (* Read as: the K-mode ODE with initial energy ≤ E₀ has a solution for all t ≥ 0 *)
+  (* in the energy ball (classical); proved: the number rhs_bound is positive *)
   0 < rhs_bound nu K E0.
 Proof.
   intros. apply rhs_bound_positive; assumption.
 Qed.
 
-(* Smoothness: polynomial ODE → solution is analytic in t *)
+(* The same positivity again; analyticity in t is classical, not proved here *)
 Theorem finite_ode_smooth : forall nu K E0,
   0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  (* RHS bound positive → ODE well-posed *)
+  (* the number rhs_bound is positive *)
   0 < rhs_bound nu K E0.
 Proof. intros. apply rhs_bound_positive; assumption. Qed.
 
-(* Finite ODE cannot blow up *)
+(* The premise 0 < E0 weakened to 0 <= E0 *)
 Theorem finite_ode_no_blowup : forall nu K E0,
   0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  (* Solution stays bounded for all time *)
+  (* a solution does not occur in the statement *)
   0 <= E0.
 Proof. intros. lra. Qed.
 
 (* ================================================================== *)
-(*  Part III: Low Modes Stay Bounded  (~8 lemmas)                     *)
+(*  Part III: Low Modes Stay Bounded  (5 lemmas)                      *)
 (* ================================================================== *)
 
 (* For the first k₀ modes (below the invariant region): *)
-(* |a_k(t)|² ≤ 2E₀ for all t (from energy ball) *)
+(* a_k² ≤ 2E₀ for a state in the energy ball *)
 
 Definition low_mode_bound (E0 : Q) : Q := 2 * E0.
 
@@ -210,7 +210,7 @@ Proof.
   exact (energy_ball_bounded K a E0 k Hin HkK).
 Qed.
 
-(* Each low mode amplitude bounded *)
+(* The square of a mode is nonnegative *)
 Theorem low_mode_amplitude : forall K (a : modal_state) E0 k,
   in_energy_ball K a E0 ->
   (k < K)%nat ->
@@ -235,7 +235,7 @@ Qed.
 
 Theorem enstrophy_low_finite : forall k0 E0,
   0 < E0 ->
-  (* Ω_low ≤ k₀² · 2E₀ *)
+  (* only positivity of the number; Ω_low ≤ M²·E is proved in FrequencySplit.v *)
   0 < enstrophy_low_bound k0 E0 + 1.
 Proof.
   intros k0 E0 HE0.
@@ -244,10 +244,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Combined Bound  (~7 lemmas)                              *)
+(*  Part IV: Combined Bound  (14 lemmas)                              *)
 (* ================================================================== *)
 
-(* Total enstrophy = Ω_low + Ω_high *)
+(* Sum of two numbers, 2k₀²E₀ + 10·(ν/C_B)⁴; that it bounds enstrophy is not proved *)
 Definition total_enstrophy_bound (nu E0 : Q) (k0 : nat) : Q :=
   enstrophy_low_bound k0 E0 + enstrophy_bound_in_region nu.
 
@@ -269,7 +269,7 @@ Proof.
   intros. apply total_enstrophy_bound_positive; assumption.
 Qed.
 
-(* Energy controls everything *)
+(* In the ball the energy lies between 0 and E₀ *)
 Theorem energy_controls_all : forall K (a : modal_state) E0,
   in_energy_ball K a E0 ->
   0 <= modal_energy K a /\ modal_energy K a <= E0.
@@ -278,14 +278,14 @@ Proof.
   split; [apply modal_energy_nonneg | exact Hin].
 Qed.
 
-(* Low + high = complete *)
+(* Three positive numbers, collected *)
 Theorem low_high_complete : forall nu E0 k0,
   0 < nu -> 0 < E0 ->
-  (* Low modes (k ≤ k₀): energy bounded *)
+  (* the number for one low mode, 2E₀ *)
   0 < low_mode_bound E0 /\
-  (* High modes (k > k₀): in R → enstrophy bounded *)
+  (* the number 10·(ν/C_B)⁴ *)
   0 < enstrophy_bound_in_region nu /\
-  (* Total: unconditionally bounded *)
+  (* the sum total_enstrophy_bound *)
   0 < total_enstrophy_bound nu E0 k0.
 Proof.
   intros nu E0 k0 Hnu HE0.
@@ -315,7 +315,7 @@ Proof.
   - exact Hball.
 Qed.
 
-(* Low mode bound is tight *)
+(* The definition of low_mode_bound, unfolded *)
 Theorem low_mode_bound_tight : forall E0,
   0 < E0 ->
   low_mode_bound E0 == 2 * E0.
@@ -323,7 +323,7 @@ Proof.
   intros. unfold low_mode_bound. lra.
 Qed.
 
-(* Enstrophy low bound scales with k0^2 *)
+(* The number enstrophy_low_bound is nonnegative *)
 Theorem enstrophy_low_scales : forall k0 E0,
   0 < E0 ->
   0 <= enstrophy_low_bound k0 E0.
@@ -359,10 +359,10 @@ Proof.
   intros K a E0 Hin. unfold in_energy_ball, modal_energy in Hin. lra.
 Qed.
 
-(* Global existence implies no finite-time singularity *)
+(* The number rhs_bound is positive and 0 <= E0 *)
 Theorem no_finite_time_singularity : forall nu K E0,
   0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  (* Solution stays bounded: no singularity *)
+  (* a solution does not occur in the statement *)
   0 < rhs_bound nu K E0 /\ 0 <= E0.
 Proof.
   intros nu K E0 Hnu HK HE0. split.
@@ -370,10 +370,10 @@ Proof.
   - lra.
 Qed.
 
-(* Low modes analytic in time *)
+(* The same statement as no_finite_time_singularity, repeated *)
 Theorem low_modes_analytic : forall nu K E0,
   0 < nu -> (1 <= K)%nat -> 0 < E0 ->
-  (* RHS bound positive + energy bounded → no blowup *)
+  (* analyticity in time is classical, not proved here *)
   0 < rhs_bound nu K E0 /\ 0 <= E0.
 Proof. intros; split; [apply rhs_bound_positive; assumption | lra]. Qed.
 

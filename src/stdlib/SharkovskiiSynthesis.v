@@ -1,5 +1,5 @@
-(** SharkovskiiSynthesis.v — Sharkovskii theorem synthesis *)
-(** E/R/R: Elements = all components; Roles = theorem integration; Rules = final statement *)
+(** SharkovskiiSynthesis.v — One map with a point of period 3: periods 1 to 4, gathered *)
+(** E/R/R (intended): Elements = all components; Roles = theorem integration; Rules = final statement; in the file: values *)
 From Stdlib Require Import QArith Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import stdlib.SharkovskiiMarkov.
@@ -11,7 +11,7 @@ Open Scope Q_scope.
 
 (** Main synthesis: Sharkovskii theorem components *)
 Theorem sharkovskii_synthesis :
-  (* Golden = Sharkovskii *)
+  (* One entry of the transition matrix *)
   period3_adj (S O) (S O) = S O /\
   (* Lucas positive *)
   (forall n, (lucas n > 0)%Z) /\
@@ -32,7 +32,7 @@ Proof.
   exact fp4_verify.
 Qed.
 
-(** Markov graph captures forcing *)
+(** Which half covers which: four checks *)
 Theorem markov_forcing_summary :
   (* I2 self-covers *)
   covers 1 0 (1#2) 1 = true /\
@@ -49,7 +49,7 @@ Proof.
   exact period3_I1_not_self.
 Qed.
 
-(** Full hierarchy witness *)
+(** Points of periods 1 to 4 and positivity of the Lucas numbers *)
 Theorem sharkovskii_hierarchy :
   (* Period 1 witness *)
   f_pl (2#3) == 2#3 /\
@@ -59,7 +59,7 @@ Theorem sharkovskii_hierarchy :
   f3_pl 0 == 0 /\
   (* Period 4 witness *)
   f4_pl (2#9) == 2#9 /\
-  (* Lucas counts all *)
+  (* Lucas numbers are positive *)
   (forall n, (lucas n > 0)%Z).
 Proof.
   split; [exact fp_verify|].
@@ -69,7 +69,7 @@ Proof.
   exact lucas_positive.
 Qed.
 
-(** Determinant confirms golden *)
+(** The determinant of the transition matrix is -1 *)
 Theorem golden_determinant :
   ((Z.of_nat (period3_adj O O) * Z.of_nat (period3_adj (S O) (S O)) -
     Z.of_nat (period3_adj O (S O)) * Z.of_nat (period3_adj (S O) O)) = -1)%Z.
@@ -102,13 +102,13 @@ Proof.
   split; [exact orbits_3|exact orbits_5].
 Qed.
 
-(** Grand theorem: period-3 implies all periods *)
+(** Matrix entries, positivity of the Lucas numbers and points of periods 1 to 4 *)
 Theorem sharkovskii_grand :
   (* Markov graph structure *)
   period3_adj O (S O) = S O /\
   period3_adj (S O) O = S O /\
   period3_adj (S O) (S O) = S O /\
-  (* Lucas positive = orbits exist for all n *)
+  (* Lucas numbers are positive (closed walks of every length exist) *)
   (forall n, (lucas n > 0)%Z) /\
   (* Concrete witnesses for periods 1-4 *)
   f_pl (2#3) == 2#3 /\

@@ -1,7 +1,7 @@
 (** * AlphaBareLattice.v -- Bare coupling from Z^3 lattice eigenvalues
     Elements: cayley_re, cayley_im, beta_Z3, alpha_Z3, eigs_N2, eigs_N3
-    Roles:    Compute alpha_bare at N=2 and N=3, show convergence
-    Rules:    Unitarity (beta + 6*alpha = 1), alpha decreasing with N
+    Roles:    Compute alpha_bare at N=2 and N=3; convergence is a horizon
+    Rules:    beta + 6*alpha = 1 (definition of alpha); alpha(3) < alpha(2)
     Status:   Physics
     STATUS: 26 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -148,12 +148,12 @@ Lemma alpha_N3 : alpha_Z3 eigs_N3 == 134#845.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  CONVERGENCE: ALPHA DECREASING                                      *)
+(*  COMPARISON OF TWO SIZES                                           *)
 (* ================================================================== *)
 
 (** alpha_N2 = 4/25 = 0.16.  alpha_N3 = 134/845 ≈ 0.1586.
     4/25 > 134/845: cross-multiply 4*845 = 3380 > 134*25 = 3350. Yes.
-    Alpha decreases with increasing lattice size. *)
+    From N=2 to N=3 alpha decreases; at N=4 it is 517/3200 ≈ 0.1616, larger again. *)
 
 Lemma alpha_decreasing : alpha_Z3 eigs_N2 > alpha_Z3 eigs_N3.
 Proof.
@@ -161,7 +161,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  UNITARITY CONSTRAINTS                                              *)
+(*  beta + 6*alpha = 1, BY THE DEFINITION OF alpha                    *)
 (* ================================================================== *)
 
 Lemma unitarity_N2 : beta_Z3 eigs_N2 + 6 * alpha_Z3 eigs_N2 == 1.
@@ -171,7 +171,7 @@ Lemma unitarity_N3 : beta_Z3 eigs_N3 + 6 * alpha_Z3 eigs_N3 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  ADDITIONAL CONVERGENCE EVIDENCE                                    *)
+(*  BOUNDS FOR THE TWO VALUES                                         *)
 (* ================================================================== *)
 
 (** Both alphas are positive *)
@@ -188,9 +188,9 @@ Proof. rewrite alpha_N2. lra. Qed.
 Lemma alpha_N3_bound : alpha_Z3 eigs_N3 < 1#6.
 Proof. rewrite alpha_N3. lra. Qed.
 
-(** Synthesis: the lattice calculation is structurally determined *)
+(** Synthesis: the definition of alpha and the bounds at two sizes *)
 Theorem alpha_bare_lattice_synthesis :
-  (* Unitarity holds at both sizes *)
+  (* beta + 6*alpha = 1 at both sizes, by definition *)
   beta_Z3 eigs_N2 + 6 * alpha_Z3 eigs_N2 == 1 /\
   beta_Z3 eigs_N3 + 6 * alpha_Z3 eigs_N3 == 1 /\
   (* Both alphas are in (0, 1/6) *)

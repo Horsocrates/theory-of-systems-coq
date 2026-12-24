@@ -1,7 +1,7 @@
-(** * VariationalFit.v — Variational Energy Fitting for Atomic Systems
-    Elements: NIST target energies, grid search, energy convergence
-    Roles:    Define variational energy targets and verify convergence properties
-    Rules:    Energy converges as grid resolution increases; NIST deltas rational
+(** * VariationalFit.v — A model correction delta * 20/K for He and Li
+    Elements: two typed-in energy differences, the grid size K
+    Roles:    Values of the formula at K = 10, 20, 40; no energy is computed
+    Rules:    The factor 20/K decreases with K; its role-limit is 0
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -13,7 +13,7 @@ Open Scope Q_scope.
 
 (* ================================================================== *)
 (*  NIST REFERENCE ENERGIES (as rational deltas from Hartree)          *)
-(*  He: -2.903724 Ha → delta = 0.0466 from -2.857 (naive)             *)
+(*  He: -2.903724 Ha is 0.0467 below -2.857 (naive); typed: 0.0466    *)
 (*  Li: -7.478060 Ha → delta = 0.343 from -7.135                      *)
 (* ================================================================== *)
 
@@ -32,7 +32,7 @@ Lemma nist_li_delta_positive : 0 < nist_li_delta.
 Proof. unfold nist_li_delta. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Li delta > He delta (lithium needs more correlation)               *)
+(*  Li delta > He delta (a comparison of two typed-in numbers)        *)
 (* ================================================================== *)
 
 Lemma li_delta_larger : nist_he_delta < nist_li_delta.
@@ -42,9 +42,9 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  VARIATIONAL ENERGY as function of grid resolution K                *)
-(*  Coarser grids overestimate energy, finer grids converge            *)
-(*  E(K) = delta * (20 / K) for a simple model                        *)
+(*  A MODEL FORMULA in the grid size K                                *)
+(*  The factor 20/K is typed in; it decreases with K by itself        *)
+(*  E(K) = delta * (20 / K); this is not an energy of the atom        *)
 (* ================================================================== *)
 
 Definition variational_energy (delta : Q) (K : positive) : Q :=
@@ -73,7 +73,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  CONVERGENCE: E(K=20) < E(K=10) for He                             *)
+(*  DECREASE: E(K=20) < E(K=10) for He                                *)
 (* ================================================================== *)
 
 Lemma var_energy_converges_he :
@@ -84,7 +84,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  CONVERGENCE: E(K=40) < E(K=20) for He                             *)
+(*  DECREASE: E(K=40) < E(K=20) for He                                *)
 (* ================================================================== *)
 
 Lemma var_energy_converges_he_2 :

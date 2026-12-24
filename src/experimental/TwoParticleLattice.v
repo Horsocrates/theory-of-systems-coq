@@ -1,7 +1,7 @@
-(** * TwoParticleLattice.v — Two-Particle Hamiltonian on 1D Lattice as ToS System
+(** * TwoParticleLattice.v — Diagonal of a Two-Particle Hamiltonian on a 1D Lattice as ToS System
     Elements: two-particle configurations, flatten index, potentials
     Roles:    nuclear attraction, electron repulsion, kinetic energy
-    Rules:    Hamiltonian diagonal dominance, dimension formulas
+    Rules:    symmetry of distance and repulsion, dimension formulas, pair numbering
     Status:   Dir 1, File 1 of Atomic Physics
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -48,7 +48,7 @@ Definition nuclear_potential (Z_charge : Q) (K center i : nat) : Q :=
 Definition electron_repulsion (K i j : nat) : Q :=
   1 / (inject_Z (Z.of_nat (S (nat_dist i j)))).
 
-(** Kinetic energy coefficient per particle *)
+(** Kinetic coefficient per particle; (K+1)^2 cancels, so the value is 1/8 for every K *)
 Definition kinetic_per_particle (K : nat) : Q :=
   inject_Z (Z.of_nat (S K)) * inject_Z (Z.of_nat (S K)) /
   (8 * inject_Z (Z.of_nat (S K)) * inject_Z (Z.of_nat (S K))).
@@ -106,7 +106,7 @@ Proof. intros. reflexivity. Qed.
 (*              POTENTIAL PROPERTIES                                         *)
 (* ========================================================================= *)
 
-(** Nuclear potential is negative for positive Z *)
+(** Nuclear potential at the center for Z = 2 is -2 *)
 Lemma nuclear_He_at_center : nuclear_potential 2 3 2 2 == -(2).
 Proof. vm_compute. reflexivity. Qed.
 
@@ -136,11 +136,11 @@ Proof. unfold kinetic_per_particle, inject_Z. unfold Qeq; simpl; lia. Qed.
 (*              CONCRETE DIAGONAL ELEMENTS                                   *)
 (* ========================================================================= *)
 
-(** Two-particle diagonal at K=3, center=1, i=0, j=2 *)
-(** Concrete diagonal element computed by vm_compute *)
-(** two_particle_diag Z K center i j computes to a specific Q fraction *)
+(** Concrete diagonal elements at K=3, center=1 are computed in HeliumLattice.v: *)
+(** he_diag_K3_00, he_diag_K3_11 and he_diag_K3_02 *)
+(** Here only facts on dimension and symmetry follow *)
 
-(** Dimension grows quadratically *)
+(** Dimension is (K+1)^2, by definition *)
 Lemma dim_quadratic : forall K,
   two_particle_dim K = ((S K) * (S K))%nat.
 Proof. intros. reflexivity. Qed.

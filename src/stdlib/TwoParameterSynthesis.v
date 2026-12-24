@@ -1,7 +1,7 @@
-(** * TwoParameterSynthesis.v — Synthesis of Two-Parameter Screening + Variational
+(** * TwoParameterSynthesis.v — Checks for a screening formula and a grid formula
     Elements: Two-parameter Z_eff, variational convergence, unified verification
-    Roles:    Combine screening model with energy convergence for full pipeline check
-    Rules:    Constraints satisfied, energies converge, Z_eff recovers bare charge
+    Roles (intended): screening model joined with energy convergence; coefficients are typed in
+    Rules (intended): energies converge; in the file: sums of coefficients, Z_eff at site 0
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -42,14 +42,14 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  SYNTHESIS GATE 3: NIST deltas ordered                              *)
+(*  SYNTHESIS GATE 3: two typed-in deltas are ordered                 *)
 (* ================================================================== *)
 
 Theorem nist_ordering : nist_he_delta < nist_li_delta.
 Proof. exact li_delta_larger. Qed.
 
 (* ================================================================== *)
-(*  SYNTHESIS GATE 4: Variational convergence for both atoms           *)
+(*  SYNTHESIS GATE 4: delta*20/K is less at K = 20 than at K = 10     *)
 (* ================================================================== *)
 
 Theorem variational_convergence :
@@ -84,7 +84,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  GRAND SYNTHESIS: Full two-parameter model verified                 *)
+(*  FOUR OF THE CHECKS ABOVE TOGETHER                                 *)
 (* ================================================================== *)
 
 Theorem two_parameter_grand_synthesis :
@@ -100,7 +100,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PADE FOUNDATION: approximant is well-behaved                       *)
+(*  PADE FRACTION: the value at 0 and the sign at 1/2                 *)
 (* ================================================================== *)
 
 Theorem pade_foundation :

@@ -1,17 +1,17 @@
 (* ========================================================================= *)
-(*        TRANSIENT CLOSURE — From Invariance to Regularity                  *)
-(*                                                                          *)
-(*  Combining:                                                              *)
-(*    1. R is invariant (InvariantRegion.v)                                *)
-(*    2. Smooth data ∈ R (SmoothInitialData.v)                            *)
-(*    3. In R: enstrophy converges (Phase 4)                               *)
-(*    4. Bounded enstrophy → all derivatives bounded (bootstrap)           *)
-(*    5. Therefore: smooth data → smooth solution for all time             *)
+(*        TRANSIENT CLOSURE — Links of the Chain from Region to Regularity   *)
+(*                                                                           *)
+(*  Proved here:                                                             *)
+(*    1. smooth_initial data with C₀ ≤ ν/C_B lie in R (SmoothInitialData.v)  *)
+(*    2. On the boundary of R forcing ≤ damping (InvariantRegion.v)          *)
+(*    3. The numbers of the bootstrap are positive                           *)
+(*  Not proved here: that a(t) stays in R, that enstrophy is bounded,        *)
+(*  that the solution is smooth for all time (a horizon in 3D).              *)
 (*                                                                          *)
 (*  Elements: regularity chain, enstrophy bound, Sobolev hierarchy         *)
 (*  Roles:    invariance as regulator, bootstrap as amplifier              *)
-(*  Rules:    data∈R → R invariant → enstrophy → Sobolev → C^∞           *)
-(*  STATUS: target ~40 Qed, 0 Admitted                                     *)
+(*  Rules:    data ∈ R, forcing ≤ damping on the boundary, positive numbers  *)
+(*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound    *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -32,7 +32,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: The Main Chain  (~12 lemmas)                              *)
+(*  Part I: The Main Chain  (8 lemmas)                                *)
 (* ================================================================== *)
 
 (* Step 1: Smooth initial data with C₀ ≤ A = ν/C_B → a(0) ∈ R *)
@@ -45,7 +45,7 @@ Proof.
   intros. eapply smooth_in_region; eassumption.
 Qed.
 
-(* Step 2: R invariant → a(t) ∈ R for all t *)
+(* Step 2: on the boundary of R forcing ≤ damping; a(t) ∈ R for all t is not proved here *)
 Theorem step2_region_invariant : forall nu K k,
   0 < nu -> (1 <= k)%nat -> (k <= K)%nat ->
   forcing_in_region nu k <= boundary_damping nu k.
@@ -53,7 +53,7 @@ Proof.
   intros. apply boundary_flow_all_modes; assumption.
 Qed.
 
-(* Step 3: In R → |a_k| ≤ A/k for all k and all t *)
+(* Step 3: a ∈ R means |a_k| ≤ A/k for 1 ≤ k ≤ K (the definition of R) *)
 Theorem step3_per_mode_bound : forall nu K (a : modal_state) k,
   in_region nu K a ->
   (1 <= k)%nat -> (k <= K)%nat ->
@@ -63,7 +63,7 @@ Proof.
   apply Hin; assumption.
 Qed.
 
-(* Step 4: Bootstrap improves to |a_k| ≤ C·H_k/k² *)
+(* Step 4: the amplitude ν/(4·C_B) is positive; the bound C·H_k/k² is not proved here *)
 Theorem step4_bootstrap : forall nu,
   0 < nu ->
   0 < self_consistent_amplitude nu.
@@ -75,7 +75,7 @@ Proof.
   assert (HCB := C_B_positive). lra.
 Qed.
 
-(* Step 5: Enstrophy converges *)
+(* Step 5: partial sums are nonnegative; by hand each term is 4C_B²E₀²/ν², they grow like K *)
 Theorem step5_enstrophy_converges : forall nu E0 K,
   0 <= partial_enstrophy nu E0 K.
 Proof.
@@ -91,14 +91,14 @@ Proof.
     lra.
 Qed.
 
-(* Step 6: All higher derivatives bounded *)
+(* Step 6: the same positivity as in Step 4; derivatives do not occur *)
 Theorem step6_higher_regularity : forall nu,
   0 < nu ->
-  (* Bootstrap produces self-consistent amplitude *)
+  (* The amplitude ν/(4·C_B) is positive *)
   0 < self_consistent_amplitude nu.
 Proof. intros. apply step4_bootstrap. assumption. Qed.
 
-(* Step 7: Solution is C^∞ for all t ≥ 0 *)
+(* Step 7: the same as Step 1, a(0) ∈ R; smoothness for all t ≥ 0 is not stated *)
 Theorem step7_smooth_for_all_time : forall nu K (a0 : modal_state) C0,
   0 < nu -> (1 <= K)%nat ->
   smooth_initial K a0 C0 ->
@@ -108,7 +108,7 @@ Proof.
   intros. eapply smooth_in_region; eassumption.
 Qed.
 
-(* The full regularity chain *)
+(* The proved links of the chain, collected *)
 Theorem regularity_chain : forall nu K (a0 : modal_state) C0,
   0 < nu -> (1 <= K)%nat ->
   smooth_initial K a0 C0 ->
@@ -129,11 +129,11 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Enstrophy Bound from Invariance  (~10 lemmas)            *)
+(*  Part II: Enstrophy Bound from Invariance  (4 lemmas)              *)
 (* ================================================================== *)
 
-(* In R: |a_k| ≤ A/k = ν/(C_B·k) *)
-(* Enstrophy: Ω = (1/2)Σk²a_k² ≤ (1/2)Σ(ν/C_B)² = Kν²/(2C_B²) *)
+(* In R: |a_k| ≤ A/k = ν/(C_B·k), so (1/2)Σk²a_k² ≤ Kν²/(2C_B²) for modes 1..K (by hand) *)
+(* 10·(ν/C_B)⁴ below is not this bound: ν/C_B = a_1 = 1/10 gives enstrophy 1/50 > 1/1000 *)
 
 Definition enstrophy_bound_in_region (nu : Q) : Q :=
   nu * nu * nu * nu / (C_B * C_B * C_B * C_B) * 10.
@@ -162,11 +162,11 @@ Qed.
 Theorem enstrophy_bounded_in_R : forall nu K (a : modal_state),
   0 < nu -> (1 <= K)%nat ->
   in_region nu K a ->
-  (* In R: energy is bounded *)
+  (* energy is nonnegative (membership in R is not used) *)
   0 <= modal_energy K a.
 Proof. intros nu K a Hnu HK Hin. exact (region_energy_bound nu K a Hnu HK Hin). Qed.
 
-(* The bound is INDEPENDENT of K *)
+(* The number 10·(ν/C_B)⁴ is positive and does not contain K; the bound by hand grows with K *)
 Theorem enstrophy_uniform_in_K : forall nu,
   0 < nu ->
   0 < enstrophy_bound_in_region nu.
@@ -174,7 +174,7 @@ Proof.
   intros. apply enstrophy_bound_positive. assumption.
 Qed.
 
-(* Crude enstrophy bound: in R, each k²|a_k|² ≤ A² *)
+(* The term k²|a_k|² is nonnegative; that it is ≤ A² in R is by hand, not proved here *)
 Lemma enstrophy_term_in_region : forall nu K (a : modal_state) k,
   0 < nu -> in_region nu K a ->
   (1 <= k)%nat -> (k <= K)%nat ->
@@ -187,29 +187,29 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Higher Regularity  (~10 lemmas)                         *)
+(*  Part III: Higher Regularity  (3 lemmas)                           *)
 (* ================================================================== *)
 
-(* Palinstrophy: P = (1/2)Σk⁴|a_k|² *)
-(* After three iterations of bootstrap: palinstrophy bounded *)
+(* Palinstrophy P = (1/2)Σk⁴|a_k|² does not occur in the statement below *)
+(* Its boundedness after iterations of the bootstrap is not proved here *)
 
 Theorem palinstrophy_bounded_in_R : forall nu,
   0 < nu ->
-  (* After three iterations of bootstrap: palinstrophy bounded *)
+  (* The amplitude ν/(4·C_B) is positive, as in Step 4 *)
   0 < self_consistent_amplitude nu.
 Proof.
   intros. apply step4_bootstrap. assumption.
 Qed.
 
-(* General: n-th Sobolev norm bounded after n+1 iterations *)
-(* H^s norm = Σk^{2s}|a_k|² *)
+(* The H^s norm Σk^{2s}|a_k|² does not occur in the statement below, *)
+(* and no Sobolev norm is bounded here *)
 Theorem all_sobolev_bounded : forall nu s,
   0 < nu -> (0 <= s)%nat ->
-  (* Self-consistent amplitude bounds all Sobolev norms *)
+  (* The amplitude ν/(4·C_B) is positive, as in Step 4 *)
   0 < self_consistent_amplitude nu.
 Proof. intros. apply step4_bootstrap. assumption. Qed.
 
-(* Iterated amplitude improves decay *)
+(* The iterated amplitude is nonnegative *)
 Theorem iterated_improvement : forall nu A k,
   0 < nu -> 0 < A -> (1 <= k)%nat ->
   0 <= iterated_amplitude nu A k.
@@ -233,10 +233,10 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Uniformity in K (Galerkin Convergence)  (~8 lemmas)     *)
+(*  Part IV: Uniformity in K (Galerkin Convergence)  (4 lemmas)       *)
 (* ================================================================== *)
 
-(* The bounds are uniform in K *)
+(* Two positive numbers, neither contains K; convergence is not stated *)
 Theorem galerkin_convergence : forall nu,
   0 < nu ->
   (* Enstrophy bound and bootstrap both positive *)
@@ -247,7 +247,7 @@ Proof.
   - apply step4_bootstrap. exact Hnu.
 Qed.
 
-(* Convergence of partial enstrophy sums *)
+(* Partial enstrophy sums do not decrease with K *)
 Theorem partial_enstrophy_monotone : forall nu E0 K,
   partial_enstrophy nu E0 K <= partial_enstrophy nu E0 (S K).
 Proof.
@@ -260,7 +260,7 @@ Proof.
   lra.
 Qed.
 
-(* Energy controls growth *)
+(* Energy is nonnegative (membership in R is not used) *)
 Theorem energy_controls_enstrophy : forall nu K (a : modal_state),
   0 < nu -> (1 <= K)%nat -> in_region nu K a ->
   0 <= modal_energy K a.
@@ -270,7 +270,7 @@ Qed.
 
 (* ★ TRANSIENT CLOSURE MAIN THEOREM ★ *)
 Theorem transient_closure_main :
-  (* 1. Regularity chain works *)
+  (* 1. smooth_initial data with C₀ ≤ A lie in R *)
   (forall nu K a0 C0, 0 < nu -> (1 <= K)%nat ->
     smooth_initial K a0 C0 -> C0 <= A_inv nu ->
     in_region nu K a0) /\

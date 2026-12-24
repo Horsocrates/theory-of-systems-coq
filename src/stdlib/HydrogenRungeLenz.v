@@ -1,7 +1,7 @@
-(** * HydrogenRungeLenz.v -- J3 and K3 matrices for hydrogen symmetry
+(** * HydrogenRungeLenz.v -- Two typed-in diagonal 4×4 tables, named J3 and K3
     Elements: J3_entry, K3_entry, commutator
-    Roles:    J3 (angular momentum z) and K3 (Runge-Lenz z) as 4×4 diagonal
-    Rules:    [J3, K3] = 0 because both diagonal; concrete entries verified
+    Roles:    J3 (angular momentum z) and K3 (meant as Runge-Lenz z), both diagonal
+    Rules:    [J3, K3] = 0 checked at five places; entries typed in
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -27,18 +27,18 @@ Definition J3_entry (i j : nat) : Q :=
   else 0.
 
 (* ================================================================== *)
-(*  K3: RUNGE-LENZ Z-COMPONENT (4×4 diagonal in n=2 sector)          *)
-(*  In the n=2 degenerate subspace, K3 is diagonal with entries       *)
-(*  proportional to m_l values                                         *)
+(*  K3: TYPED-IN DIAGONAL 1/2, -1/2, 1/2, -1/2                        *)
+(*  For n=2 the Runge-Lenz z-component has 0 at m = -1, 1 and         *)
+(*  +1, -1 at m = 0; the entries below differ from these values.      *)
 (* ================================================================== *)
 
 Definition K3_entry (i j : nat) : Q :=
   if Nat.eqb i j then
     match i with
-    | O => 1#2               (* Runge-Lenz eigenvalue for s-state *)
-    | S O => inject_Z (-1) / 2  (* p, m=-1 *)
-    | S (S O) => 1#2         (* p, m=0 *)
-    | S (S (S O)) => inject_Z (-1) / 2  (* p, m=1 *)
+    | O => 1#2               (* typed-in value *)
+    | S O => inject_Z (-1) / 2  (* typed-in value, m=-1 *)
+    | S (S O) => 1#2         (* typed-in value, m=0 *)
+    | S (S (S O)) => inject_Z (-1) / 2  (* typed-in value, m=1 *)
     | _ => 0
     end
   else 0.

@@ -1,7 +1,7 @@
-(** * QuantumWalkSynthesis.v -- Grand Synthesis of Quantum Walk Results
+(** * QuantumWalkSynthesis.v -- Values of the quantum walk for K = 1, 3, 4, 5, gathered
     Elements: asymmetry, spreading, norm verification, return probability
-    Roles:    Combines all quantum walk files into unified summary theorems
-    Rules:    Every claim backed by exact Q arithmetic; zero axioms
+    Roles:    probabilities, moments and amplitudes are typed in; the file compares them
+    Rules:    exact Q arithmetic on typed-in numbers; the walk operator is not applied here
     Status:   complete
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -34,10 +34,10 @@ Proof.
 Qed.
 
 Theorem quantum_walk_spreading_summary :
-  (* Quantum = classical for K<=3 *)
+  (* The second moment equals K at K = 1 and K = 3 *)
   sigma2_quantum_1 == sigma2_classical 1%nat /\
   sigma2_quantum_3 == sigma2_classical 3%nat /\
-  (* Quantum exceeds classical at K=4 *)
+  (* Second moment 5 > 4 at K=4; the mean is 1, so the variance 4 is still the classical one *)
   sigma2_quantum_4 > sigma2_classical 4%nat.
 Proof.
   split; [| split].
@@ -90,9 +90,9 @@ Proof.
   - exact K5_peak_at_plus3.
 Qed.
 
-(* The three quantum-classical differences, unified *)
+(* Three quantum-classical differences at K = 3 and K = 4 *)
 Theorem quantum_walk_three_differences :
-  (* 1. Faster spreading *)
+  (* 1. Larger second moment at K = 4 *)
   sigma2_quantum_4 > sigma2_classical 4%nat /\
   (* 2. Broken symmetry *)
   ~ (P_K3_plus1 == P_K3_minus1) /\
@@ -100,7 +100,7 @@ Theorem quantum_walk_three_differences :
   P_return_quantum_K4 < P_return_classical_K4.
 Proof. exact three_differences. Qed.
 
-(* Interference is the mechanism *)
+(* interference := quantum minus classical probability; its values at K = 3 *)
 Theorem interference_explains_asymmetry :
   (* Constructive at +1 *)
   interference_plus1 == 1 # 4 /\
@@ -118,7 +118,7 @@ Qed.
 Theorem quantum_walk_complete :
   (* K=3 asymmetry *)
   P_K3_plus1 == 5 * P_K3_minus1 /\
-  (* Quantum faster at K=4 *)
+  (* Larger second moment at K=4 *)
   sigma2_quantum_4 > sigma2_classical 4%nat /\
   (* K=4 norm = 16 *)
   (K4_m4_L * K4_m4_L + K4_m4_R * K4_m4_R) +

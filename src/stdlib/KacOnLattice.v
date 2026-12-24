@@ -1,7 +1,7 @@
 (** * KacOnLattice.v -- "Can you hear the shape of the lattice?"
     Elements: M_upper, M_lower, isospectral pair
-    Roles:    Same trace process (spectrum), different Green's functions (shape)
-    Rules:    Trace determines eigenvalues, full G determines matrix
+    Roles:    Same traces of powers 1, 2, 3; different off-diagonal entries
+    Rules:    Equal traces do not determine the matrix; eigenvalues are not computed
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -68,14 +68,14 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  KAC'S ANSWER                                                       *)
+(*  SUMMARY: EQUAL TRACES, DIFFERENT ENTRIES                          *)
 (* ================================================================== *)
 
-(** You can hear the FREQUENCIES from the trace (partition function).
-    You need FULL Green's function to hear the SHAPE. *)
+(** Reading after Kac: traces stand for the frequencies,
+    off-diagonal entries for the shape (an analogy, not a theorem). *)
 
 Theorem kac_on_lattice :
-  (* Same traces (same spectrum) *)
+  (* Same traces of powers 1 and 2 *)
   trace_process M_upper 1 == trace_process M_lower 1 /\
   trace_process M_upper 2 == trace_process M_lower 2 /\
   (* Different structures (different off-diagonal Green's function) *)

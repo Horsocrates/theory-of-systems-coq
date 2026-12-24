@@ -1,5 +1,5 @@
 (** * HiggsDiagnostic.v — fermion-branch synthesis: aggregates Dirac/Yukawa/loops
-    Elements: the concrete corrections (top −11/8, gauge +147/110, total +537/1760)
+    Elements: the corrections: top −11/8, gauge +147/110, self +11/32, total +537/1760
     Roles:    aggregator — restates the branch's key facts in one place
     Rules:    all content imported/recomputed from DiracOnGraph, YukawaCoupling,
               TopLoop, GaugeLoops; nothing new is posited here
@@ -44,7 +44,7 @@ Proof.
 Qed.
 
 (* ================================================================= *)
-(* Theorem 3: Total correction positive (gauge wins)                *)
+(* Theorem 3: Total correction positive (gauge and self terms)       *)
 (* ================================================================= *)
 
 Theorem total_correction_positive :
@@ -108,7 +108,7 @@ Theorem higgs_diagnostic_synthesis :
   delta_mH_sq 1 (top_loop_sum_4 1) < 0 /\
   (* Gauge: positive *)
   delta_mH_gauge (Qmake 42 100) (gauge_loop_sum_4 (Qmake 1 10)) > 0 /\
-  (* Total: positive (gauge wins) *)
+  (* Total: positive (gauge and self terms together) *)
   our_delta_total > 0 /\
   (* Propagator: finite *)
   fermion_propagator_sq 1 4 (1#2) == 16#5.

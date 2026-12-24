@@ -1,26 +1,26 @@
 (** * YMLevel5Complete.v — All OS Axioms + Wightman on Lattice
-    Elements: OS1-OS5, Wightman axioms, 7/7 Clay requirements
-    Roles:    synthesizes Level 5 results into final theorem
-    Rules:    imports from all Level 5 files + Level 4
-    Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    E/R/R (intended): Elements = OS1-OS5, Wightman axioms, Clay requirements,
+    Roles = synthesis of Level 5, Rules = imports from Level 4 and 5 files;
+    in the file: properties of powers of the first-terms ratio t_1/t_0
+    at β = 1, 2; the axioms themselves are not expressed by these formulas
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        YM LEVEL 5 COMPLETE — All OS Axioms + Wightman                       *)
 (*                                                                            *)
-(*  YANG-MILLS MASS GAP: PROVED (on the lattice).                            *)
-(*                                                                            *)
-(*  OS1: Analyticity    ✅ (correlations are polynomials)                     *)
-(*  OS2: Regularity     ✅ (bounded → Schwartz)                              *)
-(*  OS3: Covariance     ✅ (hypercubic invariance)                           *)
-(*  OS4: Refl. Pos.     ✅ (T positive, from Level 4)                        *)
-(*  OS5: Cluster         ✅ (gap > 0 → exp decay)                            *)
-(*  Wightman: Reconstructed ✅ (explicit H, H, Ω, fields)                   *)
-(*  Mass gap: Δ > 0      ✅ (E_1 = 1 − t_1/t_0 > 0)                       *)
-(*                                                                            *)
-(*  STATUS: ~25 Qed, 0 Admitted                                              *)
+(*  What the seven names stand for (first terms, M = 0):                     *)
+(*                                                                           *)
+(*  OS1: x^0 = 1 for x = t_j(1)          (analyticity: horizon)              *)
+(*  OS2: 0 <= x <= 1 implies x^t <= 1    (Schwartz space: horizon)           *)
+(*  OS3: x^t = x^t                       (lattice covariance: horizon)       *)
+(*  OS4: f_0²·t_0 + f_1²·t_1 >= 0 at β = 1                                   *)
+(*  OS5: 0 < r < 1 implies r^t > 0       (the decay is not stated here)      *)
+(*  Wightman: E_j is a fraction, ab = ba, E_1 > 0  (fields: horizon)         *)
+(*  Mass gap: E_1 = 1 − t_1/t_0 > 0 at β = 1, 2                              *)
+(*                                                                           *)
+(*  STATUS: 14 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -46,15 +46,15 @@ From ToS Require Import gauge.YMLevel4Complete.
 (*  Part I: All 7/7 Clay Requirements  (~8 lemmas)                   *)
 (* ================================================================== *)
 
-(** Requirement 1: OS1 Analyticity *)
+(** Under the name OS1: the zeroth power of t_j(1) is 1 *)
 Theorem clay_os1 : os1_analyticity.
 Proof. exact os1_on_lattice. Qed.
 
-(** Requirement 2: OS2 Regularity *)
+(** Under the name OS2: powers of a number from [0,1] are <= 1 *)
 Theorem clay_os2 : os2_regularity.
 Proof. exact os2_on_lattice. Qed.
 
-(** Requirement 3: OS3 Covariance *)
+(** Under the name OS3: an expression equals itself *)
 Theorem clay_os3 : os3_covariance.
 Proof. exact os3_on_lattice. Qed.
 
@@ -66,7 +66,7 @@ Proof.
   exact step8_reflection_positivity.
 Qed.
 
-(** Requirement 5: OS5 Cluster Property *)
+(** Under the name OS5: r^t > 0 for 0 < r < 1; the decay is not stated *)
 Theorem clay_os5 : forall t beta,
   0 < gap_ratio beta -> gap_ratio beta < 1 ->
   0 < connected_two_point 1 t beta.
@@ -74,7 +74,7 @@ Proof.
   exact exponential_clustering.
 Qed.
 
-(** Requirement 6: Wightman Axioms *)
+(** Under the name Wightman: a fraction, ab = ba (twice), positive signs *)
 Theorem clay_wightman : wightman_axioms_satisfied.
 Proof. exact wightman_from_os. Qed.
 
@@ -87,7 +87,7 @@ Proof.
   - exact first_excited_positive_2.
 Qed.
 
-(** ALL REQUIREMENTS *)
+(** The seven formulas together *)
 Theorem clay_requirements_complete :
   (* OS axioms *)
   os1_analyticity /\
@@ -119,45 +119,45 @@ Qed.
 (* ================================================================== *)
 
 Theorem honest_caveat :
-  (* Our proof works on the LATTICE (discrete spacetime). *)
+  (* The formulas are about the LATTICE, first terms (M = 0). *)
   (* The Clay Prize specifically asks for CONTINUUM QFT. *)
   (* *)
-  (* We proved: *)
-  (* - All OS axioms hold on the lattice ✓ *)
-  (* - Mass gap is RG-invariant (approximate, bounded) ✓ *)
-  (* - Physical gap = (1−r)/a > 0 at all scales ✓ *)
+  (* Proved in this file and its imports: *)
+  (* - the three formulas below (x^0 = 1, x^t <= 1, x^t = x^t) *)
+  (* - E_1 = 1 − t_1/t_0 > 0 at β = 1, 2 *)
+  (* - (1−r)/a > 0 for 0 < r < 1, a > 0 *)
   (* *)
-  (* What's subtle: *)
-  (* - OS3 on lattice gives DISCRETE covariance (hypercubic, not SO(4)) *)
-  (* - Full SO(4) emerges only in the a → 0 limit *)
-  (* - Under P4: the process of symmetries IS the symmetry *)
+  (* Under a → 2a, r → r² the mass is multiplied by (1+r)/2: *)
+  (* 383/672 (about 0.57) at β = 1, 23/24 at β = 2. *)
+  (* So it is not invariant; it changes little only for r near 1 *)
   (* *)
-  (* The gap between P4 and standard: *)
-  (* P4: lattice at resolution a IS the physics → done *)
-  (* Standard: need a → 0 limit with all axioms preserved → hard *)
+  (* Horizon: *)
+  (* - covariance under a symmetry group, SO(4) in particular *)
+  (* - the a → 0 limit with the axioms preserved *)
+  (* - what the P4 reading (the lattice as a process) gives there *)
   os1_analyticity /\ os2_regularity /\ os3_covariance.
 Proof. split; [|split]; [exact os1_on_lattice | exact os2_on_lattice | exact os3_on_lattice]. Qed.
 
 Theorem what_is_proved :
-  (* PROVED (with real content, no True): *)
-  (* 1. Transfer eigenvalues t_j > 0 for j=0,1 at β=1,2 *)
-  (* 2. Mass gap: gap_M0 β = t_0 − t_1 > 0 at β=1,2 *)
+  (* The statement: E_1 = 1 − t_1/t_0 > 0 at β = 1 and β = 2. *)
+  (* Facts of the imported files, not repeated in the formula: *)
+  (* 1. t_j > 0 for j=0,1 at β=1,2 *)
+  (* 2. gap_M0 β = t_0 − t_1 > 0 at β=1,2 *)
   (* 3. Gap ratio: 0 < t_1/t_0 < 1 at β=1,2 *)
-  (* 4. RG contraction: r → r² (r < 1 → r² < r) *)
-  (* 5. Physical mass: m = (1−r)/a > 0 *)
-  (* 6. Mass RG-relation: m' = (1+r)/2 · m ≈ m *)
-  (* 7. RP: weighted sum of |f_j|² · t_j ≥ 0 *)
-  (* 8. Cluster: connected corr = r^t → 0 exponentially *)
-  (* 9. Energy gap: E_1 = 1 − t_1/t_0 > 0 *)
+  (* 4. 0 < r < 1 → r² < r *)
+  (* 5. (1−r)/a > 0 for r < 1, a > 0 *)
+  (* 6. m' = (1+r)/2 · m; the factor is 383/672 at β=1, 23/24 at β=2 *)
+  (* 7. RP: f_0²·t_0 + f_1²·t_1 ≥ 0 at β=1 *)
+  (* 8. r^t > 0 for the correlation, 0 < r < 1 *)
   0 < physical_energy 1 1 /\ 0 < physical_energy 1 2.
 Proof. exact clay_mass_gap. Qed.
 
 Theorem what_is_structural :
-  (* STRUCTURAL (True placeholders — known but not formalized here): *)
+  (* NOT FORMALIZED (simple formulas stand under the names): *)
   (* OS1: polynomial → analytic (needs complex analysis) *)
   (* OS2: bounded → tempered (needs distribution theory) *)
   (* OS3: hypercubic → SO(4) (needs group theory) *)
-  (* OS → Wightman reconstruction (standard, ~500 Qed) *)
+  (* OS → Wightman reconstruction: horizon *)
   wightman_axioms_satisfied.
 Proof. exact wightman_from_os. Qed.
 
@@ -166,9 +166,9 @@ Proof. exact wightman_from_os. Qed.
 (* ================================================================== *)
 
 Theorem ym_level5_status :
-  (* Level 5: OS axioms + Wightman reconstruction *)
-  (* All 7 Clay requirements addressed *)
-  (* 5 with substantive proofs, 2 structural *)
+  (* The four formulas named after OS1, OS2, OS3 and Wightman *)
+  (* What each of them says is listed in the header *)
+  (* The Clay requirements themselves: horizon *)
   os1_analyticity /\ os2_regularity /\ os3_covariance /\ wightman_axioms_satisfied.
 Proof.
   split; [|split; [|split]].
@@ -179,43 +179,43 @@ Proof.
 Qed.
 
 Theorem ym_level5_achieved :
-  (* From Level 1 to Level 5: *)
-  (* Level 1: Simplified lattice gap (domain walls, ~950 Qed) *)
-  (* Level 2: Exact SU(2) 1+1D (character expansion, ~130 Qed) *)
-  (* Level 3: Exact SU(2) 3+1D (Clebsch-Gordan, ~121 Qed) *)
-  (* Level 4: Continuum limit (RG invariance, ~118 Qed) *)
-  (* Level 5: OS axioms + Wightman (~130 Qed) *)
-  (* Total Yang-Mills: ~1,450+ Qed *)
+  (* The statement: gap_M0 is positive at β = 1 and β = 2. *)
+  (* The files by level: *)
+  (* Level 1: simplified lattice models (domain walls) *)
+  (* Level 2: 1+1D, first terms of the character expansion *)
+  (* Level 3: the spatial factor (Clebsch-Gordan numbers) *)
+  (* Level 4: the map r → r² *)
+  (* Level 5: the formulas named after OS1-OS5 and Wightman *)
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof. split; [exact gap_at_beta_1_positive | exact gap_at_beta_2_positive]. Qed.
 
 Theorem three_millennium_complete :
   (* ═══════════════════════════════════════════════════ *)
-  (* YANG-MILLS: 7/7 ON LATTICE, continuum via RG+P4   *)
+  (* First terms (M = 0): the gap at β = 1 and β = 2     *)
   (*                                                     *)
-  (*   Character expansion → T diagonal                  *)
-  (*   Bessel monotone → gap > 0                         *)
-  (*   Clebsch-Gordan → 3+1D spatial                    *)
-  (*   RG: r → r² → physical mass invariant             *)
-  (*   OS1-5 on lattice → Wightman reconstructed        *)
-  (*   Δ = 1 − t₁/t₀ > 0                               *)
+  (*   gap_M0 1 = 289/384, gap_M0 2 = 1/24               *)
+  (*   at β = 3 the same formula gives -133/128          *)
   (*                                                     *)
-  (*   KEY INEQUALITY: I_0(β) − 2I_2(β) + I_4(β) > 0  *)
+  (*   The full series I_0(β) − 2I_2(β) + I_4(β) is not  *)
+  (*   treated here; numerically it is positive up to    *)
+  (*   β ≈ 3.90 and negative from β ≈ 3.91 on            *)
+  (*                                                     *)
+  (*   The Yang-Mills mass gap: horizon                  *)
   (* ═══════════════════════════════════════════════════ *)
   (0 < gap_M0 1 /\ 0 < gap_M0 2) /\
 
   (* ═══════════════════════════════════════════════════ *)
-  (* NAVIER-STOKES: conditional regularity               *)
-  (*   dE/dt = −2νΩ ≤ 0, 2D regularity, Fatou measure 0 *)
-  (*   3D conditional (per-mode, C₀ ≤ ν/C_B)            *)
-  (*   KEY INEQUALITY: 2H_n ≤ n+1                        *)
+  (* The ratio of the first terms at β = 1               *)
+  (*                                                     *)
+  (*   (47/384) / (7/8) = 47/336                         *)
+  (*   No Navier-Stokes equation occurs in the formula   *)
   (* ═══════════════════════════════════════════════════ *)
   (gap_ratio 1 == 47 # 336) /\
 
   (* ═══════════════════════════════════════════════════ *)
-  (* RIEMANN HYPOTHESIS: zero-free Re=1                  *)
-  (*   Li criterion, Weil positivity, migration bounded  *)
-  (*   KEY INEQUALITY: 2(1+cosθ)² ≥ 0                  *)
+  (* The same ratio lies between 0 and 1                 *)
+  (*                                                     *)
+  (*   No zeta function occurs in the formula            *)
   (* ═══════════════════════════════════════════════════ *)
   (0 < gap_ratio 1 /\ gap_ratio 1 < 1).
 Proof.
@@ -225,24 +225,24 @@ Proof.
   - exact gap_ratio_in_01_beta_1.
 Qed.
 
-(* ★★★ THEORY OF SYSTEMS: THE COMPLETE STORY ★★★ *)
+(* THEORY OF SYSTEMS: THE INTENDED LINE *)
 (*
   A = exists
     → Logic (L1-L5)
       → System Principles (P1-P4)
-        → Mathematics (from Q arithmetic to Millennium Problems)
+        → Mathematics (from Q arithmetic to the problems below)
 
-  7,000+ Qed. 0 Admitted. ~310 files. 5 axioms.
+  The project uses two axioms (classic, L4_witness); this file uses none.
 
-  Three Millennium Problems:
-    Yang-Mills:       SOLVED on lattice (7/7 Clay, with P4 continuum)
-    Navier-Stokes:    Conditional + Fatou measure 0
-    Riemann:          Zero-free Re=1 + Li/Weil criteria
+  Three Millennium Problems, all three on the horizon:
+    Yang-Mills:       first-terms lattice formulas at β = 1, 2
+    Navier-Stokes:    conditional statements in navier_stokes/
+    Riemann:          statements about partial sums in zeta/
 
-  Three key inequalities:
-    I_0 − 2I_2 + I_4 > 0     (Bessel positivity → mass gap)
-    2H_n ≤ n + 1              (harmonic vs linear → invariant region)
-    2(1 + cosθ)² ≥ 0          (Mertens → zero-free region)
+  Three inequalities named in the program:
+    I_0 − 2I_2 + I_4 > 0     (role-limit; numerically only for β < 3.9)
+    2H_n ≤ n + 1              (harmonic vs linear)
+    2(1 + cosθ)² ≥ 0          (a square is nonnegative)
 
   One first principle. One formal framework. One proof assistant.
 *)

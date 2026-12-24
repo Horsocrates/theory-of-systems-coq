@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (*                     PARTITION FUNCTION                                    *)
-(*           Lattice path integral: determinant from eigenvalues             *)
+(*           Product of shifted eigenvalues for three typed-in lists         *)
 (*                                                                          *)
 (*  Part of: Theory of Systems - Coq Formalization (E/R/R Framework)        *)
 (*                                                                          *)
@@ -13,16 +13,16 @@
 (*  E/R/R INTERPRETATION:                                                   *)
 (*  =====================                                                   *)
 (*                                                                          *)
-(*  The partition function Z = det(M) counts field configurations:          *)
+(*  Intended triad; in the file: det(M) as a product over a list:            *)
 (*                                                                          *)
 (*    Elements = Laplacian eigenvalues (spectral decomposition)             *)
 (*    Roles    = mass parameter m², shifted eigenvalues λ+m²               *)
-(*    Rules    = Z = Π(λ_k + m²), zero mode ∈ spectrum (L5: order)         *)
+(*    Rules    = det(M) = Π(λ_k + m²), zero mode ∈ spectrum                  *)
 (*                                                                          *)
 (*  PHYSICAL NOTE (P4):                                                     *)
-(*    The partition function is a FINITE product over eigenvalues.          *)
-(*    Each eigenvalue represents a normal mode of the lattice.             *)
-(*    The zero mode (λ=0) corresponds to constant field translation.       *)
+(*    For a Gaussian field Z is proportional to det(M)^(-1/2), not           *)
+(*    to det(M); Z itself is not defined in the file. Each eigenvalue        *)
+(*    is a normal mode; λ=0 is the constant field (background remark).       *)
 (*                                                                          *)
 (* ========================================================================= *)
 
@@ -33,13 +33,13 @@ Open Scope Q_scope.
 
 (* === Laplacian eigenvalues for small chain graphs === *)
 
-(* Chain of 2 vertices (path graph P2): eigenvalues of Laplacian *)
+(* Ring of 2 vertices (double link): eigenvalues; the path graph P2 has 0, 2 *)
 Definition laplacian_eigs_2 : list Q := [0; 4].
 
-(* Chain of 3 vertices (path graph P3): eigenvalues *)
+(* Ring of 3 vertices: eigenvalues; the path graph P3 has 0, 1, 3 *)
 Definition laplacian_eigs_3 : list Q := [0; 3; 3].
 
-(* Chain of 4 vertices: eigenvalues (symmetry-adapted) *)
+(* Ring of 4 vertices: eigenvalues *)
 Definition laplacian_eigs_4 : list Q := [0; 2; 4; 2].
 
 (* Shift eigenvalues by mass squared *)

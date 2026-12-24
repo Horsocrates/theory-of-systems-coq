@@ -1,7 +1,7 @@
-(** * SharkovskiiEntropy.v — Topological entropy from periodic orbit counts
+(** * SharkovskiiEntropy.v — Rational approximations of two entropies, orbit counts
     Elements: entropy estimates, orbit growth rates
-    Roles:    golden mean subshift vs full shift entropy hierarchy
-    Rules:    period-3 implies h_top >= ln(2); golden < full < doubling
+    Roles:    golden mean subshift vs full shift, by typed-in fractions 6/13 and 2/3
+    Rules:    6/13 < 2/3; full = doubling; (h_top >= ln(phi) for period 3: not proved)
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -35,7 +35,7 @@ Definition h_doubling_pade : Q := 2#3.
 (** Identity map entropy: h = 0 *)
 Definition h_identity : Q := 0.
 
-(** Entropy hierarchy: 0 < h_golden < h_full *)
+(** Order of the approximations: 0 < 6/13 < 2/3 *)
 Lemma entropy_positive : h_identity < h_golden_pade.
 Proof. unfold h_identity, h_golden_pade. lra. Qed.
 
@@ -78,8 +78,8 @@ Proof.
   rewrite H. lia.
 Qed.
 
-(** The ratio 2^n / L(n) grows: full shift has exponentially more orbits *)
-(** At n=6: 64/18 ≈ 3.56. At n=4: 16/7 ≈ 2.29. Growing. *)
+(** The ratio 2^n / L(n) at n=6 is larger than at n=4; growth for all n is not proved *)
+(** At n=6: 64/18 ≈ 3.56. At n=4: 16/7 ≈ 2.29. *)
 Lemma ratio_grows :
   (16 * lucas (S(S(S(S(S(S O)))))) < 64 * lucas (S(S(S(S O)))))%Z.
 (* 16 * 18 = 288 < 64 * 7 = 448 *)
@@ -110,7 +110,7 @@ Theorem entropy_synthesis :
   h_golden_pade < h_full_pade /\
   (* Golden has fewer orbits than full *)
   (lucas (S(S(S(S(S O))))) < 32)%Z /\
-  (* Orbit ratio diverges *)
+  (* The orbit ratio at n=6 exceeds the one at n=4 *)
   (16 * lucas (S(S(S(S(S(S O)))))) < 64 * lucas (S(S(S(S O)))))%Z.
 Proof.
   split; [exact entropy_positive|].

@@ -1,16 +1,16 @@
-(** * BornRuleFromUnitarity.v — Born rule: p=2 is UNIQUE normalization
+(** * BornRuleFromUnitarity.v — Born rule: the exponents p=1,2,4 on the pair 3/5, 4/5
     Elements: |U_{ij}|^p row sums for p=1,2,4
-    Roles:    p=2 is the ONLY exponent giving normalized probabilities
-    Rules:    U†U=I → Σ|U_{ij}|²=1. p≠2 → Σ|U_{ij}|^p≠1.
+    Roles:    p=2 gives a normalized sum on this pair; p=1 and p=4 do not
+    Rules:    (3/5)²+(4/5)²=1; 3/5+4/5≠1; (3/5)⁴+(4/5)⁴≠1. Other p: not proved here.
     STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
-    ★★★★★ BORN RULE FROM LOGIC
+    A CHAIN OF READING (intended; its steps are not proved in this file)
 
     L2+L3 → θ=1 → Cayley → U unitary → U†U=I
-    → Σ|U_{ij}|² = 1 (UNIQUE for p=2)
+    → Σ|U_{ij}|² = 1 (here: checked on one row, 3/5 and 4/5)
     → P(i→j) = |U_{ij}|²
-    → BORN RULE
+    → the Born rule as a horizon of this chain
 
     Counterexamples (exact Q, no irrationals):
       Cayley on chain-2 at θ=1: U = [[3/5,-4/5],[4/5,3/5]]
@@ -72,7 +72,7 @@ Proof. unfold U00, U01, Qeq. simpl. lia. Qed.
 (*  Z³ LATTICE: BORN RULE VERIFIED                                     *)
 (* ================================================================== *)
 
-(** β + 6α = 1 IS the Born rule for the lattice *)
+(** β + 6α = 1 for β = 1/25, α = 4/25; read as normalization on the lattice Z³ *)
 Lemma born_rule_Z3 : (1#25) + 6 * (4#25) == 1.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -84,10 +84,10 @@ Lemma p1_Z3_not_one : ~ ((1#5) + 6 * (2#5) == 1).
 Proof. unfold Qeq. simpl. lia. Qed.
 
 (* ================================================================== *)
-(*  MONOTONICITY: p<2 over-counts, p>2 under-counts                    *)
+(*  COMPARISON OF POWERS of 3/5: p=1 above p=2, p=4 below p=2         *)
 (* ================================================================== *)
 
-(** For 0 < a < 1: a^p > a² when p < 2, a^p < a² when p > 2 *)
+(** For 0 < a < 1: a^p > a² when p < 2, a^p < a² when p > 2 (classical, not proved here) *)
 (** Concrete: 3/5 > (3/5)² = 9/25 (p=1 > p=2) *)
 Lemma p1_gt_p2_component : U00 > U00 * U00.
 Proof. unfold U00. lra. Qed.
@@ -98,17 +98,17 @@ Lemma p4_lt_p2_component :
 Proof. unfold U00. lra. Qed.
 
 (* ================================================================== *)
-(*  UNIQUENESS ARGUMENT                                                *)
+(*  THREE EXPONENTS ON ONE PAIR                                       *)
 (* ================================================================== *)
 
 (** For 3-4-5 right triangle: a²+b²=c² → (a/c)²+(b/c)²=1.
     p=2 is the PYTHAGOREAN exponent.
-    Any other p: (3/5)^p + (4/5)^p ≠ 1.
+    For p=1 and p=4: (3/5)^p + (4/5)^p ≠ 1 (p1_not_one, p4_not_one).
 
     This is not a general proof for all unitaries,
-    but a CONCRETE COUNTEREXAMPLE showing p≠2 fails.
-    Since we only need ONE unitary where p≠2 fails,
-    the Cayley matrix suffices. *)
+    but a CONCRETE COUNTEREXAMPLE for p=1 and p=4.
+    For the remaining p the sum is not 1 either, since it strictly decreases
+    in p; that is classical, not proved here. *)
 
 Theorem born_rule_unique_exponent :
   (* p=2: normalized *)

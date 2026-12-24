@@ -1,21 +1,21 @@
 (* ========================================================================= *)
-(*        FREQUENCY SPLIT — High Modes Controlled by Viscosity                *)
+(*        FREQUENCY SPLIT — Exact Splitting and a Model Rate of High Modes   *)
 (*                                                                            *)
 (*  Split: Ω = Ω_low + Ω_high where Ω_low = Σ_{k<M} k²a²                 *)
 (*                                    Ω_high = Σ_{k≥M} k²a²               *)
 (*                                                                            *)
-(*  For high modes: viscous damping ∝ νk⁴ dominates stretching              *)
-(*  when k > C/(2ν). So Ω_high is controlled.                               *)
+(*  For high modes the model rate −2νM² + CΩ is negative if M² > CΩ/(2ν);    *)
+(*  that Ω_high follows this rate is an assumption, not proved here.         *)
 (*                                                                            *)
 (*  For low modes: finitely many → Ω_low ≤ M² · E₀ (bounded by energy).   *)
 (*                                                                            *)
-(*  Combined: Ω = Ω_low + Ω_high ≤ M²E₀ + (viscosity-controlled).         *)
-(*  But: control requires E₀ < 4ν/C (same as Phase 2 small-energy).         *)
+(*  Combined (heuristic): Ω ≤ M²E₀ + (viscosity-controlled part).            *)
+(*  It requires E₀ < 4ν/C (Phase 2 has another threshold, 2ν/C²).            *)
 (*                                                                            *)
 (*  Elements: low/high enstrophy, mode cutoff M, viscous damping            *)
 (*  Roles:    M as control parameter, ν as dissipation, E₀ as constraint   *)
 (*  Rules:    Ω_low ≤ M²E₀, Ω_high controlled when M² > CΩ/(2ν)          *)
-(*  STATUS: ~35 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  STATUS: 20 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -217,7 +217,7 @@ Qed.
 (*  Part III: High-Mode Dissipation                                    *)
 (* ================================================================== *)
 
-(** High-mode enstrophy rate:
+(** Model rate of high-mode enstrophy (an assumption, not proved here):
     dΩ_high/dt ≤ Ω_high · (−2νM² + C·Ω) *)
 Definition high_mode_rate (nu : Q) (M : nat) (C_s Omega : Q) : Q :=
   -(2) * nu * inject_Z (Z.of_nat (M * M)) + C_s * Omega.
@@ -242,7 +242,7 @@ Proof.
   - apply Qle_shift_inv_l; lra.
 Qed.
 
-(** ★ If M² > CΩ/(2ν): high mode rate is NEGATIVE → Ω_high decreasing ★ *)
+(** ★ If M² > CΩ/(2ν): the number high_mode_rate is NEGATIVE ★ *)
 Theorem high_modes_controlled : forall nu M C_s Omega,
   0 < nu -> 0 <= C_s -> 0 <= Omega ->
   critical_frequency nu C_s Omega < inject_Z (Z.of_nat (M * M)) ->
@@ -313,7 +313,7 @@ Qed.
     M² > CΩ/(2ν) for high modes AND M²E₀ ≤ bound for total.
     Both conditions: CΩ₀/(2ν) < M² and M²E₀ ≤ 2Ω₀
     → requires CΩ₀E₀/(2ν) < 2Ω₀ → CE₀ < 4ν
-    ★ EXACTLY the small-energy condition from Phase 2 ★ *)
+    ★ A small-energy condition; the Phase 2 threshold is another number, 2ν/C² ★ *)
 
 (** Energy threshold for frequency split viability *)
 Definition freq_split_threshold (nu C_s : Q) : Q :=
@@ -332,7 +332,7 @@ Qed.
 Definition freq_split_energy_condition (C_s nu E0 : Q) : Prop :=
   C_s * E0 < 4 * nu.
 
-(** Under small energy: high mode rate at initial enstrophy is controlled *)
+(** The condition rewritten without division: E0 < 4ν/C gives C_s * E0 < 4ν *)
 Theorem freq_split_small_energy : forall nu C_s E0,
   0 < nu -> 0 < C_s -> 0 < E0 ->
   E0 < freq_split_threshold nu C_s ->
@@ -352,7 +352,7 @@ Proof.
   lra.
 Qed.
 
-(** Connection to Phase 2: compare with critical_energy_cs *)
+(** Both thresholds are positive: this one and critical_energy_cs of Phase 2 *)
 Theorem freq_split_vs_phase2 : forall nu C_s,
   0 < nu -> 0 < C_s ->
   (* Frequency split threshold: 4ν/C *)
@@ -365,7 +365,7 @@ Proof.
   - apply critical_energy_positive; auto.
 Qed.
 
-(** For large C_s (> 2): Phase 2 gives stronger bound than freq split *)
+(** For C_s > 2 the Phase 2 threshold is smaller, so its condition is stricter *)
 Theorem phase2_stronger_for_large_C : forall nu C_s,
   0 < nu -> 2 < C_s ->
   critical_energy_cs nu C_s < freq_split_threshold nu C_s.
@@ -394,8 +394,8 @@ Proof.
 Qed.
 
 (** ★ ATTACK A RESULT ★
-    Frequency splitting gives an ALTERNATIVE PROOF of small-data regularity
-    but does NOT handle large data. The circularity is fundamental:
+    Frequency splitting gives a small-energy condition of its own; regularity is
+    not proved here, and large data are not handled. The circularity is fundamental:
     controlling high modes requires bounding Ω, which is what we're proving. *)
 
 (* ================================================================== *)
@@ -427,7 +427,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~30 Qed, 0 Admitted, 0 Axioms                                            *)
+(*  20 Qed, 0 Admitted, 0 Axioms                                             *)
 (* ========================================================================= *)
 
 End WithNSCoupling.

@@ -1,7 +1,7 @@
-(** * PeriodicTableSynthesis.v — Grand synthesis of periodic table structure
+(** * PeriodicTableSynthesis.v — Values of two one-electron formulas at Z = 1 and Z = 2
     Elements: H_full Hamiltonian, kinetic/potential split, atomic_gap, Z-scaling
-    Roles:    Unifies tridiagonal structure (File 10) with spectral classification (File 11)
-    Rules:    Universal kinetic + Z-dependent potential + decreasing gap = full periodic table
+    Roles:    H_full entries (File 10) placed next to gap values (File 11); no link is derived
+    Rules:    entry (0,0) at Z=1,2; gaps at Z=2 are 4 times those at Z=1 (n=1,2); 3 gaps decrease
     Status:   complete
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -14,7 +14,7 @@ From ToS Require Import stdlib.AtomicClassification.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  Part I: Hamiltonian + Gap consistency                              *)
+(*  Part I: three values: H_full (0,0) at Z = 1, 2 and the first gap  *)
 (* ================================================================== *)
 
 Lemma synthesis_H_diagonal : H_full 1 3 0 0 == -(3#4).
@@ -27,7 +27,7 @@ Lemma synthesis_H_gap : atomic_gap 1 1 == 3#4.
 Proof. exact H_gap_12. Qed.
 
 (* ================================================================== *)
-(*  Part II: Z-scaling universality                                    *)
+(*  Part II: gaps at Z = 2 are 4 times those at Z = 1 (n = 1, 2)      *)
 (* ================================================================== *)
 
 Lemma synthesis_Z_scaling_gap : atomic_gap 2 1 == 4 * atomic_gap 1 1.
@@ -37,7 +37,7 @@ Lemma synthesis_Z_scaling_gap_23 : atomic_gap 2 2 == 4 * atomic_gap 1 2.
 Proof. exact He_H_gap_ratio_23. Qed.
 
 (* ================================================================== *)
-(*  Part III: Gap decreases — spectral classification                  *)
+(*  Part III: the first three gaps at Z = 1 decrease                  *)
 (* ================================================================== *)
 
 Lemma synthesis_gap_chain :
@@ -50,7 +50,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Grand synthesis — potential distinguishes atoms            *)
+(*  Part IV: potentials at Z = 1, 2 differ at site 0; gap 10 < 1/100  *)
 (* ================================================================== *)
 
 Lemma synthesis_atoms_differ :

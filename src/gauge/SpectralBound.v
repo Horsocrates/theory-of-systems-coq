@@ -1,15 +1,15 @@
 (* ========================================================================= *)
 (*        SPECTRAL BOUND — String Tension vs Spectral Gap                   *)
 (*                                                                           *)
-(*  Attack 1: String tension σ > 0 should imply mass gap > 0.              *)
-(*  We formalize the spectral gap (eigenvalue ratio) and compare with       *)
-(*  string tension at various β values.                                     *)
+(*  Two functions of β compared: string_tension = 3/(4β) and                 *)
+(*  spectral_gap_lower = 1 - λ₁/λ₀ of the 2×2 transfer matrix.               *)
+(*  At β = 1, 2, 4, 6, 7 the first is not larger than the second.            *)
 (*                                                                           *)
-(*  KEY FINDING: At β=8, σ = 3/32 > 0 but spectral gap = 0.              *)
-(*  This means the 2×2 transfer matrix is INSUFFICIENT —                    *)
-(*  a larger transfer matrix (K≥3) is needed.                               *)
+(*  KEY FINDING: At β=8, σ = 3/32 > 0 but spectral gap = 0.                  *)
+(*  Intended reading: the 2×2 truncation is too small there; what            *)
+(*  a larger matrix gives is not treated in this file.                       *)
 (*                                                                           *)
-(*  STATUS: ~25 Qed, 0 Admitted                                             *)
+(*  STATUS: 21 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 
@@ -149,7 +149,7 @@ Proof.
   - apply string_tension_positive. lra.
 Qed.
 
-(** Spectral representation: if ratio ≤ r < 1, then gap ≥ 1-r *)
+(** If ratio ≤ r, then 1 - ratio ≥ 1 - r *)
 Theorem spectral_representation : forall (lambda_0 lambda_1 r : Q),
   0 < lambda_0 ->
   0 <= lambda_1 ->
@@ -159,7 +159,7 @@ Proof.
   intros lambda_0 lambda_1 r Hl0 Hl1 Hr. lra.
 Qed.
 
-(** Area law implies gap: if ratio ≤ 1-σ, then spectral gap ≥ σ *)
+(** If ratio ≤ 1-σ, then 1 - ratio ≥ σ (the area law itself: horizon) *)
 Theorem area_law_implies_gap : forall (lambda_0 lambda_1 sigma : Q),
   0 < lambda_0 ->
   0 <= lambda_1 ->
@@ -198,7 +198,7 @@ Proof.
   unfold Qle. simpl. lia.
 Qed.
 
-(** Diagnosis: σ > 0 but 2×2 gap = 0 at β=8 means 2×2 matrix is insufficient *)
+(** At β=8: σ > 0, the 2×2 gap is 0, the 2nd-order σ is > 0 *)
 Theorem strong_coupling_diagnosis :
   (* String tension σ > 0 at critical coupling *)
   0 < string_tension 8 /\
@@ -224,7 +224,7 @@ Theorem spectral_bound_result :
   spectral_gap_lower 8 == 0 /\
   (* 3. String tension > 0 at β=8 *)
   0 < string_tension 8 /\
-  (* 4. Tension ≤ gap for β ∈ {1,2,4,6,7} *)
+  (* 4. Tension ≤ gap at β = 1 and β = 7 *)
   string_tension 1 <= spectral_gap_lower 1 /\
   string_tension 7 <= spectral_gap_lower 7 /\
   (* 5. Tension exceeds gap at β=8: σ(8) > 0 = gap(8) *)
@@ -239,9 +239,9 @@ Proof.
   apply string_tension_positive. lra.
 Qed.
 
-(** σ > 0 implies need for K ≥ 3 *)
+(** The two facts at β=8 once more *)
 Theorem tension_implies_larger_matrix :
-  (* σ(8) > 0 but spectral gap(8) = 0: 2x2 matrix insufficient *)
+  (* σ(8) = 3/32 > 0 and spectral gap(8) = 0; K ≥ 3 is not in the formula *)
   0 < string_tension 8 /\ spectral_gap_lower 8 == 0.
 Proof.
   split; [apply string_tension_positive; lra | exact spectral_gap_at_8].
@@ -249,10 +249,10 @@ Qed.
 
 (** ★ SPECTRAL BOUND MAIN ★ *)
 Theorem spectral_main :
-  (* Attack 1 shows: σ > 0 implies gap > 0 (spectral bound)
-     But our 2×2 transfer matrix has gap = 0 at β=8.
-     This is a LIMITATION of K=2, not of the physics.
-     Resolution: K ≥ 3 transfer matrix → Attack 2 *)
+  (* For the 2×2 matrix the gap is positive on (0,8)
+     and zero at β=8, while σ is positive at β=8 too.
+     That the zero comes from the truncation K=2: intended reading.
+     K = 3 is treated in KDependence.v *)
   (forall beta, 0 < beta -> beta < 8 -> 0 < spectral_gap_lower beta) /\
   spectral_gap_lower 8 == 0 /\
   0 < string_tension 8.
@@ -267,7 +267,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~25 Qed, 0 Admitted                                                       *)
+(*  21 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: eigenvalue_ratio_range, eigenvalue_ratio_at_8,                   *)
 (*          spectral_gap_positive, spectral_gap_at_8,                        *)

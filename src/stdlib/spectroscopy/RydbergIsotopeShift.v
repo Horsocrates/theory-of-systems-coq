@@ -20,7 +20,7 @@
       1.000272 < λ_H/λ_D < 1.000273; (b) the fractional shift (λ_H−λ_D)/λ_D ≈ 2.72·10⁻⁴; (c) the
       H/T ratio ≈ 1.000363; (d) the absolute Balmer-α shift ≈ 178–179 pm (using the measured λ_D).
       The MEASURED Balmer-α isotope shift is Δλ ≈ 1.79 Å (=179 pm), fractional ≈ 2.72·10⁻⁴ — the
-      prediction agrees to ~4 significant figures.  Honest: this is the standard reduced-mass
+      prediction agrees to about 3 significant figures.  Honest: this is the standard reduced-mass
       correction; what is new here is only the machine-checked arithmetic-vs-data and the E/R/R
       reading.  Inputs are published CODATA mass ratios (m_p/m_e = 1836.15267, m_d/m_e =
       3670.48297, m_t/m_e = 5496.92154); the % agreement is "given these inputs".
@@ -78,7 +78,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma redfac_md_lt1 : redfac md < 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** ★ Heavier nucleus ⟹ closer to the R_∞ baseline: redfac is monotone in the mass.
+(** ★ Heavier nucleus ⟹ closer to the R_∞ baseline, for the three isotopes:
     redfac(m_p) < redfac(m_d) < redfac(m_t) < 1 — the ordering that drives every isotope shift. *)
 Lemma redfac_ordering :
   redfac mp < redfac md /\ redfac md < redfac mt /\ redfac mt < 1.
@@ -94,7 +94,7 @@ Definition lam_ratio_HD : Q := redfac md / redfac mp.
 
 (** ★ The predicted H/D Balmer wavelength ratio brackets 1.000272 < λ_H/λ_D < 1.000273.
     MEASURED: the Balmer-α isotope shift gives a ratio ≈ 1.000272 (fractional 2.72·10⁻⁴) — agreement
-    to ~4 significant figures.  This is the 1932 deuterium-discovery number. *)
+    to about 3 significant figures of the shift.  This is the 1932 deuterium-discovery number. *)
 Lemma lam_ratio_HD_bracket :
   1000272 # 1000000 < lam_ratio_HD /\ lam_ratio_HD < 1000273 # 1000000.
 Proof. split; vm_compute; reflexivity. Qed.
@@ -140,9 +140,9 @@ Proof. split; vm_compute; reflexivity. Qed.
 (* ===================================================================== *)
 
 (** The Rydberg isotope shift, machine-checked vs data:
-      (engine) redfac is monotone in the nuclear mass, below the R_∞ baseline (`redfac_ordering`);
+      (engine) redfac grows over the three nuclear masses, below the R_∞ baseline (`redfac_ordering`);
       (H/D prediction) λ_H/λ_D brackets 1.000272–1.000273 (`lam_ratio_HD_bracket`), fractional
-        shift ≈ 2.72·10⁻⁴ — the measured Balmer-α isotope shift, to ~4 significant figures;
+        shift ≈ 2.72·10⁻⁴ — the measured Balmer-α isotope shift, to about 3 significant figures;
       (H/T prediction) λ_H/λ_T brackets 1.000362–1.000363 (`lam_ratio_HT_bracket`);
       (absolute) the Balmer-α shift is 178–179 pm (`delta_HD_pm_bracket`), measured ≈ 179 pm.
     The R_∞-free RATIO is the Element-side prediction; the absolute wavelength is the role-limit. *)

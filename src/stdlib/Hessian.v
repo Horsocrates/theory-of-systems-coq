@@ -5,13 +5,13 @@
     Elements: function f, derivative f', second derivative f'', step size α
     Roles:    derivative → Direction, second derivative → Curvature,
               step → Update, Hessian matrix → MultiCurvature
-    Rules:    positive second derivative (constitution for minimum),
-              positive definiteness (constitution for multi-dim minimum)
-    Status:   minimum | saddle_point | maximum
+    Rules:    the sign of f'' names the type of a critical point; a > 0 and ad - bc > 0
+              define pd_2x2 (that such a point is a minimum is not proved here)
+    Status:   LocalMin | LocalMax | Inconclusive
 
     Connection: Differentiation.v (has_derivative — same definition redefined locally)
     Connection: TaylorSeries.v (convexity, second derivative test)
-    Connection: FixedPoint.v (contraction mapping for Newton convergence)
+    Connection: FixedPoint.v (would give Newton convergence; not used and not proved here)
     Connection: LinearAlgebra.v (QVec, QMat, dot_product)
 
     STATUS: 22 Qed, 0 Admitted, 0 axioms
@@ -65,8 +65,8 @@ Definition is_strongly_convex_deriv (f' : Q -> Q) (a b mu : Q) : Prop :=
 Definition newton_step (f' f'' : Q -> Q) (x : Q) : Q :=
   x - f' x / f'' x.
 
-(** Positive definite 2x2 matrix [[a,b],[c,d]]:
-    Sylvester criterion: a > 0 and det > 0. *)
+(** 2x2 matrix [[a,b],[c,d]] with a > 0 and det > 0: this is Sylvester's
+    criterion of positive definiteness when b = c (symmetry is not required here). *)
 Definition pd_2x2 (a b c d : Q) : Prop :=
   0 < a /\ 0 < a * d - b * c.
 
@@ -74,7 +74,7 @@ Definition pd_2x2 (a b c d : Q) : Prop :=
 Definition is_critical_point (f' : Q -> Q) (x : Q) : Prop :=
   f' x == 0.
 
-(** Second derivative test classification. *)
+(** Names given by the sign of the second derivative (a rule, not a proved test). *)
 Inductive critical_type : Set :=
   | LocalMin
   | LocalMax

@@ -1,5 +1,5 @@
 (* ========================================================================= *)
-(*        NS PROCESS FINAL — Two Millennium Problems from A = Exists          *)
+(*        NS PROCESS FINAL — Bounds along the Galerkin Process               *)
 (*                                                                            *)
 (*  This file synthesizes ALL Navier-Stokes results (Phases 1-3):             *)
 (*    Phase 1: Galerkin, energy, process formulation                          *)
@@ -7,17 +7,17 @@
 (*    Phase 3: Three attacks (frequency, energy, depletion)                   *)
 (*                                                                            *)
 (*  Key results:                                                              *)
-(*    1. Energy bounded unconditionally (B_antisym)                           *)
-(*    2. 2D: complete regularity (depletion = 0)                              *)
-(*    3. 3D: process regularity (smooth at every stage K)                     *)
-(*    4. Millennium gap: α=2 vs α=1 (between fixed-K and uniform)             *)
-(*    5. Three attacks fail: α=2 is robust                                    *)
-(*    6. Comparison with Yang-Mills                                           *)
+(*    1. Energy at most initial, if it does not grow on steps (a premise)    *)
+(*    2. Stretching coefficient 0 (2D): the enstrophy rate is <= 0           *)
+(*    3. Enstrophy stays subcritical under conditional regularity (a premise)*)
+(*    4. The growth constant C(K) is nonnegative and does not decrease with K*)
+(*    5. Three attacks: a positive threshold, two equal constants, a factor  *)
+(*    6. Comparison with Yang-Mills (in the comments only)                   *)
 (*                                                                            *)
 (*  Elements: NS results, YM comparison, P4 perspective                       *)
 (*  Roles:    process as resolution, P4 as philosophical framework            *)
-(*  Rules:    process smooth at each stage, limit question open               *)
-(*  STATUS: ~30 Qed, 0 Admitted, 0 Axioms                                    *)
+(*  Rules:    bounds at each stage under premises, limit question open       *)
+(*  STATUS: 22 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
 
@@ -44,7 +44,7 @@ Context `{nsc : NSCoupling}.
 (*  Part I: The Complete NS Result                                     *)
 (* ================================================================== *)
 
-(** ★ Foundation: B_antisym gives energy decay ★ *)
+(** ★ If energy does not grow on steps, it is at most its initial value ★ *)
 Theorem ns_energy_bounded : forall K u,
   energy_decreasing K u ->
   forall n, energy_at K u n <= energy_at K u 0.
@@ -62,23 +62,23 @@ Theorem ns_process_energy : forall p K n,
   process_energy p K n <= process_initial_energy p K.
 Proof. exact process_energy_le_initial. Qed.
 
-(** ★ 2D unconditional regularity ★ *)
+(** ★ The 2D stretching term is 0 by definition ★ *)
 Theorem ns_2d_regular : stretching_2d == 0.
 Proof. exact stretching_vanishes_2d. Qed.
 
-(** ★ 2D enstrophy bounded ★ *)
+(** ★ With stretching coefficient 0 the enstrophy rate is nonpositive ★ *)
 Theorem ns_2d_enstrophy : forall nu K (a : modal_state),
   0 < nu ->
   enstrophy_production_rate nu 0 K a <= 0.
 Proof. exact enstrophy_dissipation_2d. Qed.
 
-(** ★ 2D full regularity via process ★ *)
+(** ★ If enstrophy does not grow on steps, it is at most its initial value ★ *)
 Theorem ns_2d_process : forall p K n,
   process_enstrophy_decreasing_at p K ->
   process_enstrophy p K n <= process_enstrophy p K 0.
 Proof. exact regularity_2d_enstrophy. Qed.
 
-(** ★ 3D conditional regularity via depletion ★ *)
+(** ★ Below the critical depletion the number d*C_s - 2*nu is negative ★ *)
 Theorem ns_3d_conditional : forall d nu C_s,
   0 < nu -> 0 < C_s ->
   d < critical_depletion nu C_s ->
@@ -103,7 +103,7 @@ Proof. exact upper_bound_quadratic. Qed.
 (*  Part II: The Exponent Gap                                          *)
 (* ================================================================== *)
 
-(** ★ Fixed K: linear rate (α=1) ★ *)
+(** ★ Fixed K: the constant of the linear rate (α=1) is nonnegative ★ *)
 Theorem ns_fixed_K_linear : forall C_lady K E_0 nu,
   0 <= C_lady -> 0 <= E_0 -> 0 < nu ->
   0 <= k_dependent_rate C_lady E_0 nu K.
@@ -115,16 +115,16 @@ Theorem ns_rate_grows : forall C_lady E_0 nu K1 K2,
   k_dependent_rate C_lady E_0 nu K1 <= k_dependent_rate C_lady E_0 nu K2.
 Proof. exact rate_grows_with_K. Qed.
 
-(** ★ The three attacks fail against α=2 ★ *)
+(** ★ One fact for each of the three attacks; their failure is not a theorem ★ *)
 Theorem ns_attacks_fail :
-  (* Attack A: frequency splitting → same energy condition *)
+  (* Attack A: the energy threshold is positive *)
   (forall nu C_s, 0 < nu -> 0 < C_s ->
     0 < freq_split_threshold nu C_s) /\
-  (* Attack B: Young preserves α=2 *)
+  (* Attack B: two constants with the same formula C^2/(4 nu) *)
   (forall C_lady nu,
     refined_effective_constant C_lady nu ==
     effective_quadratic_constant C_lady nu) /\
-  (* Attack C: depletion is conditional *)
+  (* Attack C: a factor d <= 1 does not increase the stretching *)
   (forall d C_s Omega, 0 <= d -> d <= 1 -> 0 <= C_s -> 0 <= Omega ->
     depleted_stretching d C_s Omega <= C_s * Omega).
 Proof.
@@ -156,23 +156,23 @@ Proof. exact helicity_energy_bound. Qed.
     Process: transfer matrices           Process: Galerkin truncation
     Observable: spectral gap             Observable: enstrophy growth
     Key fact: d ∈ ℕ (domain walls)      Key fact: B antisym (advection)
-    Result: gap = 3/4 for all N          Result: dE/dt ≤ 0, smooth/stage
+    Result: gap = 3/4 at β=8, all N      Result: dE/dt ≤ 0 at each stage
     Wall: SU(2), Wightman               Wall: α=2 exponent
-    P4 role: process IS gapped           P4 role: process IS smooth
+    P4 role: a statement per stage       P4 role: a statement per stage
 
     SHARED STRUCTURE:
     Both use Galerkin-type truncation at finite K
     Both have clean finite-K results
     Both face "does it survive K→∞?" questions
-    Both are resolved in process mathematics (P4)
-    Both are open in standard (completed-infinity) mathematics *)
+    In both the statements are made stage by stage (P4)
+    In both the statement about the limit is open: a horizon *)
 
-(** Process formulation for YM comparison *)
+(** Two facts about Navier-Stokes for the comparison; Yang-Mills does not occur *)
 Theorem ym_comparison_process :
   (* NS: process energy bounded *)
   (forall p, process_energy_bounded p ->
     forall K n, process_energy p K n <= process_initial_energy p K) /\
-  (* NS: 2D regularity *)
+  (* NS: the 2D stretching term is 0 by definition *)
   (stretching_2d == 0).
 Proof.
   split.
@@ -180,7 +180,7 @@ Proof.
   - exact stretching_vanishes_2d.
 Qed.
 
-(** Both problems: finite-K well-behaved *)
+(** Two facts at fixed K, both about Navier-Stokes *)
 Theorem finite_K_wellbehaved :
   (* NS at fixed K: nonneg rate *)
   (forall C_lady K E_0 nu,
@@ -193,7 +193,7 @@ Proof.
   split; [exact fixed_K_no_blowup | exact energy_bounded_by_initial].
 Qed.
 
-(** Both problems: K→∞ is the hard part *)
+(** The growth constant does not decrease with K; the step number is positive *)
 Theorem k_limit_difficulty :
   (* Rate grows with K: uniform limit harder *)
   (forall C_lady E_0 nu K1 K2,
@@ -214,33 +214,33 @@ Qed.
 
 (** ★ P4: infinity is process, not object ★
 
-    Standard mathematics: prove ∃ smooth solution for all time
-    Process mathematics: the Galerkin process IS the physics
+    Standard mathematics asks for a smooth solution for all time
+    Process mathematics: statements about the Galerkin process, stage by stage
 
-    At each K: solution exists and is smooth (ODE theory)
-    The process {u_K}_{K∈ℕ} is well-behaved at every stage
+    At each K: a smooth solution exists (ODE theory, classical, not proved here)
+    Proved here for the process {u_K}: bounds at each stage, under premises
 
     P4 says: there is no "K=∞" as a completed object.
-    The process is the physics. The process is smooth.
+    The rule of refinement is given at every stage; the limit is a role-limit.
 
-    The Millennium Problem asks: does the limit exist?
-    P4 dissolves: there is no limit to take.
+    The Millennium Problem asks about a smooth solution of the limit equations.
+    P4 does not answer it: a bound common to all K is needed.
 
-    ~450 Qed for NS. ~950 Qed for YM. ~5,600 Qed total.
-    One first principle. Two Millennium Problems.
-    Both resolved in process mathematics.
-    Both open in standard mathematics. *)
+    Counts of theorems: docs/database.
+    The same reading applies to the Yang-Mills line.
+    What is proved there is also proved stage by stage.
+    Both classical statements remain open: a horizon. *)
 
-(** P4 dissolution: process is the physics *)
+(** Three bounds along the process, each under its premise *)
 Theorem p4_process_is_physics :
-  (* Process: energy bounded at each stage *)
+  (* Process: energy at most initial, if it does not grow *)
   (forall p, process_energy_bounded p ->
     forall K n, process_energy p K n <= process_initial_energy p K) /\
-  (* Process: enstrophy bounded in 2D *)
+  (* Process: enstrophy at most initial, if it does not grow (as in 2D) *)
   (forall p K n,
     process_enstrophy_decreasing_at p K ->
     process_enstrophy p K n <= process_enstrophy p K 0) /\
-  (* Process: conditionally regular in 3D *)
+  (* Process: enstrophy stays subcritical under conditional regularity *)
   (forall p K nu C_stretch n,
     process_conditionally_regular_at p K nu C_stretch ->
     process_enstrophy p K 0%nat < critical_enstrophy nu C_stretch ->
@@ -268,12 +268,12 @@ Proof. exact wellformed_energy_bounded. Qed.
 (*  Part V: The Grand Synthesis                                        *)
 (* ================================================================== *)
 
-(** ★★★ NAVIER-STOKES COMPLETE RESULT ★★★ *)
+(** ★★★ SEVEN FACTS COLLECTED ★★★ *)
 Theorem navier_stokes_complete :
-  (* 1. Energy bounded unconditionally *)
+  (* 1. Energy at most initial, if it does not grow on steps *)
   (forall K u, energy_decreasing K u ->
     forall n, energy_at K u n <= energy_at K u 0) /\
-  (* 2. 2D: complete regularity *)
+  (* 2. The 2D stretching term is 0 by definition *)
   (stretching_2d == 0) /\
   (* 3. EP interpolation *)
   (forall K a, modal_enstrophy K a * modal_enstrophy K a <=
@@ -281,7 +281,7 @@ Theorem navier_stokes_complete :
   (* 4. Helicity bounded *)
   (forall K a, modal_helicity K a * modal_helicity K a <=
     4 * modal_energy K a * modal_enstrophy K a) /\
-  (* 5. Fixed K bounded *)
+  (* 5. Fixed K: the growth constant is nonnegative *)
   (forall C_lady K E_0 nu,
     0 <= C_lady -> 0 <= E_0 -> 0 < nu ->
     0 <= k_dependent_rate C_lady E_0 nu K) /\
@@ -290,7 +290,7 @@ Theorem navier_stokes_complete :
     0 <= C_lady -> 0 <= E_0 -> 0 < nu -> (K1 <= K2)%nat ->
     k_dependent_rate C_lady E_0 nu K1 <=
     k_dependent_rate C_lady E_0 nu K2) /\
-  (* 7. α=2 robust *)
+  (* 7. Two constants with the same formula C^2/(4 nu) *)
   (forall C_lady nu,
     refined_effective_constant C_lady nu ==
     effective_quadratic_constant C_lady nu).
@@ -304,30 +304,30 @@ Proof.
   exact refined_constant_eq.
 Qed.
 
-(** ★★★ TWO MILLENNIUM PROBLEMS, ONE PRINCIPLE ★★★ *)
+(** ★★★ FOUR FACTS ABOUT THE GALERKIN PROCESS ★★★ *)
 Theorem two_millennium_problems_one_principle :
-  (* Process formulation resolves both:
-     YM: process is gapped at every K (domain wall integers)
-     NS: process is smooth at every K (Galerkin truncation)
+  (* Reading of the two lines through the process:
+     YM: a gap of the lattice strip at beta = 8 (domain walls are integers)
+     NS: bounds for the Galerkin truncation at every K, under premises
 
-     Standard math asks: what about K→∞?
-     Process math says: K→∞ is not a completed object.
-     The process {result_K}_{K∈ℕ} IS the answer.
+     The classical question: what holds for the limit K→∞?
+     In P4 the limit is a role-limit: the rule is given at every stage.
+     The process {result_K}_{K∈ℕ} carries the statements proved here.
 
-     This is a MATHEMATICAL FACT about our formalization:
-     we have proved ALL results without taking K→∞. *)
+     No statement below passes to K→∞;
+     therefore the classical question is left open. *)
 
   (* Energy bounded for all K *)
   (forall K u, energy_decreasing K u ->
     forall n, energy_at K u n <= energy_at K u 0) /\
-  (* 2D complete *)
+  (* The 2D stretching term is 0 by definition *)
   (stretching_2d == 0) /\
-  (* 3D: process conditionally regular *)
+  (* 3D: enstrophy stays subcritical under conditional regularity *)
   (forall p K nu C_stretch n,
     process_conditionally_regular_at p K nu C_stretch ->
     process_enstrophy p K 0%nat < critical_enstrophy nu C_stretch ->
     process_enstrophy p K n < critical_enstrophy nu C_stretch) /\
-  (* The gap: α=2 is robust *)
+  (* Two constants with the same formula C^2/(4 nu) *)
   (forall C_lady nu,
     refined_effective_constant C_lady nu ==
     effective_quadratic_constant C_lady nu).
@@ -340,17 +340,17 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~30 Qed, 0 Admitted, 0 Axioms                                            *)
+(*  22 Qed, 0 Admitted, 0 Axioms                                             *)
 (*                                                                            *)
-(*  NS Phase 3 COMPLETE: Three attacks on the exponent wall                   *)
-(*    Attack A (Frequency): reduces to energy condition — SAME as small data  *)
-(*    Attack B (Energy): Young preserves α=2 — CANNOT reduce exponent        *)
-(*    Attack C (Depletion): conditional regularity — NOT proved uniformly     *)
+(*  NS Phase 3: three attacks on the exponent (failure argued, not proved)   *)
+(*    Attack A (Frequency): needs a small-energy condition                   *)
+(*    Attack B (Energy): after Young the exponent 2 remains                  *)
+(*    Attack C (Depletion): needs a small factor d, not proved uniformly     *)
 (*                                                                            *)
-(*  The Millennium Problem IS the gap between α=1 (fixed K) and α=2 (uniform)*)
-(*  Process mathematics dissolves it: there is no K→∞ to take.               *)
-(*                                                                            *)
-(*  TOTAL NS formalization: 15 files, ~415 Qed; B_antisym is a Lemma since 06.2026          *)
+(*  In this reading the open question is the gap between α=1 and α=2         *)
+(*  (fixed K and uniform in K); it is not closed here: a horizon.            *)
+(*                                                                           *)
+(*  Counts of files and theorems: docs/database. B_antisym is a Lemma.       *)
 (* ========================================================================= *)
 
 End WithNSCoupling.

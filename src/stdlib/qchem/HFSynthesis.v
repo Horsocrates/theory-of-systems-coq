@@ -1,8 +1,8 @@
-(** * HFSynthesis.v — Grand synthesis: He CI + HF molecule results
+(** * HFSynthesis.v — Comparisons for He energies and for the typed-in HF table
 
     Elements: He energy ladder, HF potential curve, J-integrals
-    Roles:    variational -> energy bounds, equilibrium -> bound state
-    Rules:    He CI converges; HF has minimum; both are bound states
+    Roles (intended): variational -> energy bounds, equilibrium -> bound state; in the file: typed-in numbers
+    Rules:    order of the He numbers; HF value at 17 below those at 14 and 20; no CI is computed
     Status:   synthesis | verified
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -15,7 +15,7 @@ From ToS Require Import stdlib.qchem.HeEnergyLadder.
 From ToS Require Import stdlib.qchem.HFMolecule.
 Open Scope Q_scope.
 
-(** He CI and HF molecule are both bound states *)
+(** Each number lies below its threshold: He below -2, the HF table value below -1/2 *)
 Theorem both_bound :
   he_E_exact < -(2 # 1) /\ E_HF_mol 17 < -(1 # 2).
 Proof.
@@ -34,14 +34,14 @@ Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** HF has a potential minimum *)
+(** The HF table value at R = 1.7 is below those at 1.4 and 2.0 *)
 Theorem hf_has_minimum :
   E_HF_mol 17 < E_HF_mol 14 /\ E_HF_mol 17 < E_HF_mol 20.
 Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** He is more deeply bound than HF *)
+(** The He number is less than the HF table value; the two energies have different zeros *)
 Theorem he_deeper_than_hf :
   he_E_exact < E_HF_mol 17.
 Proof. vm_compute. reflexivity. Qed.

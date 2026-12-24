@@ -1,22 +1,22 @@
-(** * CharacterTransfer.v — Diagonal Transfer Matrix in Character Basis
-    Elements: Bessel partial sums, transfer eigenvalues t_j, diagonality
-    Roles:    exact SU(2) transfer matrix via character expansion
-    Rules:    t_j = I_{2j} - I_{2j+2}, monotone decreasing in j
+(** * CharacterTransfer.v — Bessel partial sums and the differences t_j
+    Elements: Bessel partial sums, differences t_j named transfer eigenvalues
+    Roles:    t_j stands for an eigenvalue of the SU(2) transfer matrix (reading; no matrix here)
+    Rules:    t_j = I_{2j} - I_{2j+2}; partial sums ≥ 0 for β ≥ 0; decrease in j not proved here
     Status:   complete
-    STATUS: ~35 Qed, 0 Admitted, 0 axioms
+    STATUS: 21 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        CHARACTER TRANSFER — Diagonal Transfer Matrix in Character Basis    *)
+(*        CHARACTER TRANSFER — Bessel Sums behind the Character Basis        *)
+(*                                                                           *)
+(*  Kernel on SU(2): exp(β·cosθ), cosθ = half the trace of U₁U₂⁻¹            *)
+(*  In the character basis it is diagonal (Peter-Weyl; not proved here)      *)
+(*                                                                           *)
+(*  t_j(β) = I_{2j}(β) − I_{2j+2}(β), I_n modified Bessel, a role-limit      *)
+(*  Over Q: I_n^{(M)}(β) = Σ_{m=0}^M (β/2)^{n+2m} / (m!·(n+m)!)              *)
 (*                                                                            *)
-(*  Transfer matrix: T(θ₁,θ₂) = exp(β·cos(θ₁-θ₂))                        *)
-(*  In character basis: T_{jk} = δ_{jk}·t_j(β) (DIAGONAL by Peter-Weyl)   *)
-(*                                                                            *)
-(*  t_j(β) = I_{2j}(β) − I_{2j+2}(β) where I_n is modified Bessel         *)
-(*  Over Q: I_n^{(M)}(β) = Σ_{m=0}^M (β/2)^{n+2m} / (m!·(n+m)!)         *)
-(*                                                                            *)
-(*  STATUS: ~35 Qed, 0 Admitted                                              *)
+(*  STATUS: 21 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -72,7 +72,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Bessel Function Partial Sums  (~10 lemmas)                *)
+(*  Part II: Bessel Function Partial Sums  (6 lemmas)                 *)
 (* ================================================================== *)
 
 (** Modified Bessel function of the first kind:
@@ -143,7 +143,7 @@ Proof.
   nia.
 Qed.
 
-(** Bessel is rational *)
+(** The partial sum is a fraction num # den (true of every element of Q) *)
 Lemma bessel_rational : forall n beta M,
   exists (num : Z) (den : BinNums.positive), bessel_partial n beta M = num # den.
 Proof.
@@ -151,12 +151,12 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Transfer Eigenvalues  (~10 lemmas)                       *)
+(*  Part III: Transfer Eigenvalues  (6 lemmas)                        *)
 (* ================================================================== *)
 
-(** Transfer eigenvalue: t_j = I_{2j} − I_{2j+2}
-    This is the EXACT SU(2) Wilson action result.
-    The Peter-Weyl theorem guarantees diagonality. *)
+(** The difference t_j = I_{2j} − I_{2j+2} of two partial sums, j an integer spin.
+    Classical, not proved here: the coefficient of χ_j in exp(β·cosθ) on SU(2);
+    the convolution operator has the eigenvalue t_j/(2j+1). *)
 
 Definition transfer_eigenvalue (j : nat) (beta : Q) (M : nat) : Q :=
   bessel_partial (2 * j) beta M - bessel_partial (2 * j + 2) beta M.
@@ -168,7 +168,7 @@ Proof.
   intros j beta M. destruct (transfer_eigenvalue j beta M) as [num den]. exists num, den. reflexivity.
 Qed.
 
-(** t_0 > 0 for small β: I_0 > I_2 implies t_0 > 0 *)
+(** t_0 ≥ 0 at M=0 for β in [0,2]: from I_2 ≤ I_0 *)
 Lemma t0_positive_small : forall beta,
   0 <= beta -> beta <= 2 ->
   0 <= transfer_eigenvalue 0 beta 0.
@@ -179,12 +179,12 @@ Proof.
   apply Qle_minus_iff in H. exact H.
 Qed.
 
-(** Transfer matrix is diagonal by Peter-Weyl *)
-(** This is STRUCTURAL: the kernel exp(β·cos(θ₁-θ₂)) is a convolution *)
-(** Convolution operators are diagonal in Fourier/character basis *)
+(** Different j give different dimensions 2j+1 *)
+(** Diagonality of the transfer matrix is classical and is not proved here: *)
+(** convolution operators are diagonal in the Fourier/character basis *)
 Definition transfer_is_diagonal : Prop :=
-  (* T_{jk} = 0 for j ≠ k *)
-  (* Follows from orthogonality of characters *)
+  (* no matrix is defined in this file; the statement is about the *)
+  (* odd numbers 2j+1 and 2k+1 *)
   forall j k, j <> k -> (2 * j + 1 <> 2 * k + 1)%nat.
 
 Theorem transfer_diagonal_structural : transfer_is_diagonal.
@@ -192,14 +192,14 @@ Proof.
   intros j k Hjk. lia.
 Qed.
 
-(** Diagonal element = eigenvalue *)
+(** The same statement as eigenvalue_rational, repeated *)
 Theorem transfer_diagonal_formula : forall j beta M,
   exists (num : Z) (den : BinNums.positive), transfer_eigenvalue j beta M = num # den.
 Proof.
   exact eigenvalue_rational.
 Qed.
 
-(** The mass gap: t_0 - t_1 *)
+(** The difference t_0 - t_1 of the integer spins 0 and 1 (spin 1/2 lies between them) *)
 Definition character_mass_gap (beta : Q) (M : nat) : Q :=
   transfer_eigenvalue 0 beta M - transfer_eigenvalue 1 beta M.
 
@@ -220,18 +220,18 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Monotonicity Setup  (~7 lemmas)                           *)
+(*  Part IV: Monotonicity Setup  (2 lemmas)                           *)
 (* ================================================================== *)
 
-(** For the monotonicity t_0 > t_1 > t_2 > ..., we need:
-    I_n > I_{n+2} for β > 0 (higher Bessel functions are smaller)
+(** The order t_0 > t_1 needs more than I_n > I_{n+2}:
+    by gap_formula it is I_0 + I_4 > 2·I_2
 
     At order M=0:
     I_0 = 1, I_2 = β²/8, I_4 = β⁴/384
-    Clearly I_0 > I_2 > I_4 for small β *)
+    For small β this holds, since I_2 and I_4 are small; see ExactMassGap.v *)
 
-(** Bessel decreasing index: general structure *)
-(** Each I_n+2 term has extra factor (β/2)²/((m+1)(n+m+1)) *)
+(** The property below is defined, not proved for all n *)
+(** At equal m the term of I_{n+2} has the extra factor (β/2)²/((n+m+1)(n+m+2)) *)
 (** For small β, this factor < 1, making higher orders smaller *)
 Definition bessel_decreasing_property (beta : Q) (M : nat) : Prop :=
   forall n, bessel_partial (n + 2) beta M <= bessel_partial n beta M.

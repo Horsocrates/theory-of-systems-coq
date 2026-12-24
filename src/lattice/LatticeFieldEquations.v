@@ -18,13 +18,13 @@
 (*    Elements = phi : nat -> Q (field configurations)                      *)
 (*    Roles    = laplacian_1d, klein_gordon_1d (discrete operators)          *)
 (*    Rules    = laplacian_constant_zero, kg_is_laplacian_plus_mass         *)
-(*               (L5: equations of motion from action extremum)             *)
+(*               (operators only; no equation of motion is stated)           *)
 (*                                                                          *)
 (*  PHILOSOPHICAL NOTE (P4):                                                *)
 (*    The discrete Laplacian Delta_phi(v) = 2*phi(v) - phi(v-1) - phi(v+1) *)
-(*    is the GRAPH Laplacian on the path graph. It IS the second            *)
-(*    derivative — not an approximation, but the exact finite analog.       *)
-(*    The continuum Laplacian is the PROCESS LIMIT of this sequence.        *)
+(*    is the graph Laplacian on the path graph: minus the second             *)
+(*    difference of phi, at step 1. The second derivative is a role-limit    *)
+(*    of such differences over the squared step; not stated here.            *)
 (*                                                                          *)
 (* ========================================================================= *)
 
@@ -47,11 +47,11 @@ Definition klein_gordon_1d (phi : nat -> Q) (m_sq : Q) (v : nat) : Q :=
 
 (* === Laplacian Properties === *)
 
-(** Constant field is in the kernel of the Laplacian *)
+(** The field equal to 1: the Laplacian at v = 1 is 0 *)
 Lemma laplacian_constant_zero : laplacian_1d (fun _ => 1) 1 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Linear field f(v)=v is harmonic (Laplacian = 0) on the interior.
+(** The linear field f(v)=v: the Laplacian at v = 1 is 0.
     This is the discrete analog of d^2(x)/dx^2 = 0. *)
 Lemma laplacian_linear :
   laplacian_1d (fun v => inject_Z (Z.of_nat v)) 1 == 0.
@@ -65,8 +65,8 @@ Lemma laplacian_quadratic :
   laplacian_1d (fun v => inject_Z (Z.of_nat v) * inject_Z (Z.of_nat v)) 1 == -(2).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Massless Klein-Gordon on constant field = 0
-    (constant is in kernel of both Laplacian and m=0 mass term) *)
+(** Massless Klein-Gordon on the field equal to 1,
+    at v = 1: the value is 0 *)
 Lemma kg_massless : klein_gordon_1d (fun _ => 1) 0 1 == 0.
 Proof. vm_compute. reflexivity. Qed.
 

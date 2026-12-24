@@ -1,4 +1,4 @@
-(* ReggeDictionary.v — Regge <-> Riemannian dictionary *)
+(* ReggeDictionary.v — three Regge quantities and their sample values *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import List.

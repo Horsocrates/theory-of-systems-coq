@@ -1,7 +1,7 @@
 (** * HartreeProcess.v — Hartree Self-Consistent Field Mixing
     Elements: Mixing parameter, potential mixing function, convergence properties
-    Roles:    Define iterative potential mixing for Hartree SCF convergence
-    Rules:    V_new = alpha*V_computed + (1-alpha)*V_old; mix preserves length
+    Roles:    linear mixing as used in Hartree SCF (no Hartree equation in this file)
+    Rules:    V_new = alpha*V1 + (1-alpha)*V2; two steps toward a fixed target 10
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -93,7 +93,7 @@ Lemma alpha_lt_one : mixing_alpha < 1.
 Proof. unfold mixing_alpha. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  HARTREE ITERATION: mixing steps converge toward V_computed         *)
+(*  TWO MIXING STEPS toward a fixed value V_comp                      *)
 (*  V0 = 0, V_comp = 10, alpha = 1/2                                  *)
 (*  Iter1: 0.5*0 + 0.5*10 = 5                                         *)
 (*  Iter2: 0.5*5 + 0.5*10 = 7.5                                       *)
@@ -106,7 +106,7 @@ Lemma hartree_iter2_val : mix_scalar 5 10 (1#2) == 15 # 2.
 Proof. unfold mix_scalar. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  CONVERGENCE: each iteration gets closer to target                  *)
+(*  The second step is closer to the target than the first            *)
 (*  |V_target - iter2| < |V_target - iter1|                           *)
 (*  |10 - 7.5| = 2.5 < |10 - 5| = 5                                  *)
 (* ================================================================== *)
@@ -125,7 +125,7 @@ Lemma mix_empty : mix_potentials [] [] (1#2) = [].
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PADÉ INTEGRATION: Z_eff values as input potential                  *)
+(*  One value of the Padé fraction is positive (mixing not used)      *)
 (* ================================================================== *)
 
 Lemma pade_in_mix :

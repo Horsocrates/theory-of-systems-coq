@@ -1,24 +1,24 @@
 (** * ContinuumCharacter.v — RG Flow and Continuum Limit in Character Basis
     Elements: Bessel ratio bounds, RG scaling, continuum gap
-    Roles:    connects lattice gap to physical mass gap via RG
+    Roles:    multiplies the truncated gap by beta (physical_gap, a definition)
     Rules:    eigenvalue bounds, gap scaling, dimension extension
     Status:   complete
-    STATUS: ~35 Qed, 0 Admitted, 0 axioms
+    STATUS: 24 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        CONTINUUM CHARACTER — RG Flow in Character Basis                    *)
 (*                                                                            *)
-(*  Lattice gap: Δ_lat = t_0 − t_1 > 0 for all β > 0                      *)
-(*  Physical gap: Δ_phys = gap · β (lattice units → physical)              *)
-(*                                                                            *)
-(*  In d+1 dimensions: spatial plaquettes enhance the gap.                   *)
-(*  Total gap ≥ 1+1D gap > 0.                                               *)
+(*  Lattice gap: Δ_lat = t_0 − t_1 > 0 at β = 1, 2 (first terms, M = 0)      *)
+(*  Physical gap: Δ_phys = gap · β (a definition)                            *)
+(*  The first-terms gap is not positive for all β: at β = 3 it is -133/128.  *)
+(*  In d+1 dimensions: the factor 1 + d is put in by definition.             *)
+(*  Total gap in d+1 dimensions: horizon.                                    *)
 (*                                                                            *)
 (*  Over Q: all quantities are rational, all bounds are verified.            *)
 (*                                                                            *)
-(*  STATUS: ~35 Qed, 0 Admitted                                              *)
+(*  STATUS: 24 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -95,9 +95,9 @@ Qed.
 (*  Part II: RG Scaling  (~10 lemmas)                                  *)
 (* ================================================================== *)
 
-(** RG flow: as β increases, the lattice spacing a decreases.
-    In 1+1D SU(2): β = 1/(g²a²) where g is coupling.
-    Over Q: we model a(β) = 1/β. *)
+(** Model of the lattice spacing: a decreases as β increases.
+    From β = 1/(g²a²) at fixed g one has a² ~ 1/β;
+    here the simpler a(β) = 1/β is taken as a definition. *)
 
 (** Lattice spacing model *)
 Definition lattice_spacing (beta : Q) : Q :=
@@ -116,7 +116,7 @@ Proof.
   unfold lattice_spacing. unfold Qlt, Qdiv. simpl. lia.
 Qed.
 
-(** Physical mass gap = lattice gap * β *)
+(** Definition: lattice gap * β (289/384 at β=1, 1/12 at β=2) *)
 Definition physical_gap (beta : Q) : Q :=
   gap_M0 beta * beta.
 
@@ -164,10 +164,10 @@ Qed.
 (*  Part III: Extension to Higher Dimensions  (~8 lemmas)              *)
 (* ================================================================== *)
 
-(** In d+1 dimensions:
-    - Temporal transfer matrix: same character expansion
-    - Spatial plaquettes: enhance the gap (coupling between representations)
-    - Total gap ≥ 1+1D gap > 0 *)
+(** In d+1 dimensions the file takes a model:
+    - the same first-terms gap gap_M0
+    - multiplied by 1 + d, by definition
+    - the transfer matrix with spatial plaquettes is not built here *)
 
 (** Dimension factor: spatial plaquettes contribute d copies *)
 Definition dimension_factor (d : nat) : Q :=
@@ -234,8 +234,8 @@ Qed.
     1. Physical gap stays positive
     2. Lattice artifacts vanish
 
-    Over Q: we verify at each β that the gap is positive.
-    Process perspective: check at each level K = (β, M). *)
+    Over Q: the gap is checked at the levels K = 0 and K = 1 (β = 1, 2).
+    At K = 2 (β = 3) the first-terms formula gap_M0 gives -133/128 < 0. *)
 
 (** Process at level K *)
 Definition gap_at_level (K : nat) : Q :=
@@ -260,11 +260,11 @@ Proof.
   intros K. destruct (gap_at_level K) as [num den]. exists num, den. reflexivity.
 Qed.
 
-(** The wall breach is structural *)
-(** Character expansion applies to TRUE SU(2), TRUE Wilson action *)
-(** The gap t_0 − t_1 > 0 is EXACT (no simplified model) *)
+(** One fact on odd numbers and three on the first-terms values t0_M0, t1_M0 *)
+(** They are the terms m = 0 of the Bessel series, a truncation *)
+(** The gap of the full series is not treated here *)
 Definition wall_breach_structural : Prop :=
-  (* The transfer matrix is diagonal in character basis *)
+  (* Different j give different odd numbers 2j+1 *)
   transfer_is_diagonal /\
   (* Eigenvalues are monotone: t_0 ≥ t_1 for all β ∈ [0,2] *)
   (forall beta, 0 <= beta -> beta <= 2 -> t1_M0 beta <= t0_M0 beta) /\

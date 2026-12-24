@@ -1,13 +1,13 @@
 (** * ObserverStructure.v — Observer-dependent event ordering from L5
     Elements: Observer, first_appearance, event time
     Roles:    Two observers with different D(K) → different event orderings
-    Rules:    L5 (persistence), L4 (grounding), P4 (finiteness)
+    Rules:    L5 (persistence): is_L5_observer; P4: finite lists; L4 is not in the file
     STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
     KEY: "Event e happens at time K for observer O" = e ∈ D_O(K) \ D_O(K-1).
     Two observers see events in DIFFERENT orders if their D(K) differ.
-    Causal events have ABSOLUTE order. Spacelike events have RELATIVE order.
+    Intended: causal order ABSOLUTE, spacelike order RELATIVE; no causes in the file, one example.
 *)
 
 From Stdlib Require Import List Lia Bool PeanoNat.
@@ -94,7 +94,7 @@ Proof. simpl. reflexivity. Qed.
 (** O1 and O2 DISAGREE on the order of events 1 and 2:
     O1: time(1)=1 < time(2)=2 → event 1 before event 2
     O2: time(2)=1 < time(1)=2 → event 2 before event 1
-    = RELATIVITY OF SIMULTANEITY *)
+    Reading: an image of the relativity of simultaneity *)
 Theorem O1_O2_disagree_on_order :
   first_appearance O1 1 3 = Some 1 /\
   first_appearance O1 2 3 = Some 2 /\
@@ -108,7 +108,7 @@ Theorem O1_O2_agree_on_3 :
   first_appearance O2 3 3 = Some 3.
 Proof. split; simpl; reflexivity. Qed.
 
-(** First appearance is stable under L5: once found, stays found *)
+(** First appearance is stable for any observer (L5 is not needed): once found, stays found *)
 Lemma first_appearance_stable : forall O d K k,
   first_appearance O d K = Some k ->
   first_appearance O d (S K) = Some k.

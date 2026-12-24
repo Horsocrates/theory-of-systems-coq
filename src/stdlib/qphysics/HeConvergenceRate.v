@@ -1,7 +1,7 @@
-(** * HeConvergenceRate.v -- Convergence with basis size for He CI
+(** * HeConvergenceRate.v -- Three He energies compared (third one assumed)
     Elements: E_1STO, E_2STO, improvement rates, process view
-    Roles:    Variational convergence: N-STO energy decreases with N
-    Rules:    Each additional STO lowers energy; improvement ~ H12^2/gap
+    Roles:    energies for 1, 2 and 3 basis functions; the rate is a horizon
+    Rules:    -729/256 > -365/128 > -2921/1024; the last step 1/1024 is posited
     Status:   complete
     STATUS: 7 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -38,12 +38,12 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Convergence rate estimation                               *)
+(*  Part II: A posited third step                                     *)
 (* ================================================================== *)
 
-(** For STO basis, each additional function improves by roughly
-    |delta_N| ~ C / N^3 for principal quantum number expansion.
-    In our model: delta_12 = -1/256. *)
+(** One difference is known in our model: delta_12 = -1/256.
+    A law in N for the improvements is not stated here;
+    the third step below is an assumption. *)
 
 (** Projected 3-STO improvement (model: each step ~1/4 of previous) *)
 Definition he_delta_23_est : Q := -(1#1024).
@@ -75,7 +75,7 @@ Definition he_energy_process (n : nat) : Q :=
   | _ => he_E_3STO_est  (* saturated for this model *)
   end.
 
-(** Process is monotonically decreasing *)
+(** The values at steps 0, 1, 2 decrease; from step 2 on they are constant *)
 Lemma he_energy_decreasing :
   he_energy_process (S O) < he_energy_process O /\
   he_energy_process (S (S O)) < he_energy_process (S O).
@@ -98,7 +98,7 @@ Proof.
   repeat split; simpl; unfold he_E_1STO, he_E_2STO, he_E_3STO_est; lra.
 Qed.
 
-(** Improvements diminish: |delta_23| < |delta_12| *)
+(** The posited step 1/1024 is smaller than the computed step 1/256 *)
 Lemma he_improvements_diminish :
   -(he_delta_23_est) < -(he_delta_12).
 Proof.

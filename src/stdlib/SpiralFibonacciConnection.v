@@ -1,7 +1,7 @@
 (** * SpiralFibonacciConnection.v -- Fibonacci identities in the spiral
     Elements: fib_sum_sq_identity, cassini_identity, full_turn positions
-    Roles:    Fibonacci structure governs spiral geometry at every scale
-    Rules:    F(n)²+F(n+1)²=F(2n+1), F(n-1)F(n+1)-F(n)²=(-1)^n
+    Roles:    values at single indices; the link of identities and spiral is not stated
+    Rules:    F(n)²+F(n+1)²=F(2n+1) at n=1..5, F(n-1)F(n+1)-F(n)²=(-1)^n at n=1..4
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -12,7 +12,7 @@ From ToS Require Import stdlib.SpiralProcess.
 Open Scope Z_scope.
 
 (* ================================================================ *)
-(* Full-turn positions: after 4K steps the spiral completes a loop  *)
+(* Full-turn positions: the direction returns after 4K steps, K<=3  *)
 (* ================================================================ *)
 
 Lemma full_turn_4 : spiral_x 4 = (-1) /\ spiral_y 4 = (-2).

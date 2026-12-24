@@ -6,11 +6,11 @@
 (*  Transfer matrix: 8x8.                                                     *)
 (*                                                                            *)
 (*  KEY: at beta=8 (alpha=0), the S3-invariant block is DIAGONAL.            *)
-(*  Eigenvalues depend on Hamming weight h:                                   *)
-(*    h=0,3: eigenvalue 1   (0 unlike pairs)                                 *)
-(*    h=1,2: eigenvalue 1/16 (2 unlike pairs, gamma^4)                      *)
-(*                                                                            *)
-(*  STATUS: ~22 Qed, 0 Admitted                                              *)
+(*  Diagonal of block_u by Hamming weight h:                                 *)
+(*    h=0,3: 1      (0 unlike pairs; the value 1 occurs twice)               *)
+(*    h=1,2: 3/16   (2 unlike pairs, 3 states; 3/16 : 3 = 1/16 = gamma^4)    *)
+(*                                                                           *)
+(*  STATUS: 18 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -75,7 +75,7 @@ Proof. unfold w3d. lra. Qed.
 (* ========================================================================= *)
 
 (** D(h1,h2) = Sum_{s:h=h1, s':h=h2} alpha^{d(s,s')}
-    Computed by enumerating Hamming distance distributions. *)
+    The table is typed in; the enumeration itself is not done here. *)
 Definition hamming_sum_3d (beta : Q) (h1 h2 : nat) : Q :=
   match h1, h2 with
   | O, O => 1
@@ -192,7 +192,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~22 Qed, 0 Admitted                                                       *)
+(*  18 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: w3d_0..3, w3d_complement, w3d_at_8_0..3 (9)                    *)
 (*  Part II: hamming_sum_symmetric, hamming_sum_offdiag_at_8 (2)            *)

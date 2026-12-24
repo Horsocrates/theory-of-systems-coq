@@ -1,7 +1,7 @@
 (** * ResolventSynthesis.v -- Resolvent analysis: poles, eigenvalues, comparison
     Elements: resolvent properties, pole detection, eigenvalue connection
-    Roles:    Poles of resolvent = eigenvalues; det=0 ↔ eigenvalue
-    Rules:    R(z) = (I-zM)^{-1} has poles where det(I-zM)=0
+    Roles:    is_pole M z means det(I-zM) = 0; z is then 1/(eigenvalue) (not proved)
+    Rules:    the determinant is computed at z = 0, 1/2, 1, -1; R(z) is not built
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -16,14 +16,14 @@ From ToS Require Import stdlib.GreenResolvent.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  POLE DETECTION: resolvent_det = 0 means eigenvalue                 *)
+(*  POLE DETECTION: resolvent_det = 0 at z, that is z = 1/(eigenvalue)*)
 (* ================================================================== *)
 
 (** Definition: z is a pole of the resolvent iff det(I-zM) = 0 *)
 Definition is_pole (M : Mat2) (z : Q) : Prop :=
   resolvent_det M z == 0.
 
-(** Full shift has eigenvalue at z=1/2 *)
+(** Full shift: pole at z=1/2, the reciprocal of its eigenvalue 2 *)
 Lemma full_has_pole_half : is_pole full_mat2 (1#2).
 Proof. unfold is_pole. vm_compute. reflexivity. Qed.
 
@@ -79,7 +79,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma full_discriminant : discriminant full_mat2 == 4.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Positive discriminant means real eigenvalues *)
+(** The discriminant of golden is positive *)
 Lemma golden_discriminant_positive : 0 < discriminant golden.
 Proof. rewrite golden_discriminant. lra. Qed.
 

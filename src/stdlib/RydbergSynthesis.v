@@ -1,7 +1,7 @@
-(** * RydbergSynthesis.v — Grand synthesis of Rydberg process convergence
+(** * RydbergSynthesis.v — Values of two typed-in tables: levels and corrections
     Elements: rydberg energies, rydberg_correction, convergence bounds
-    Roles:    Unifies energy level structure with finite basis convergence
-    Rules:    Correction monotone + bounded + converging = complete picture
+    Roles (intended): energy level structure next to finite basis convergence; here two tables
+    Rules:    the corrections grow, stay below 1, and are within 1/10 of 1 at M = 3, 4
     Status:   complete
     STATUS: 7 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -36,7 +36,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Boundedness                                              *)
+(*  Part III: Two corrections are below 1                             *)
 (* ================================================================== *)
 
 Lemma synthesis_bounded :
@@ -48,7 +48,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Convergence                                               *)
+(*  Part IV: Distance from 1 at M = 3 and M = 4                       *)
 (* ================================================================== *)
 
 Lemma synthesis_convergence :

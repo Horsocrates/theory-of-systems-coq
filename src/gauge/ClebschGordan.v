@@ -1,9 +1,9 @@
 (** * ClebschGordan.v — Selection Rules and Coupling Coefficients
     Elements: CG selection rules, coupling coefficients, spatial energy
     Roles:    encodes SU(2) tensor product decomposition for gauge plaquettes
-    Rules:    χ_j·χ_1 = χ_{j-1}+χ_j+χ_{j+1}, tridiagonal selection
+    Rules:    χ_j·χ_1 = χ_{j-1}+χ_j+χ_{j+1} (proved for j = 1, 2), tridiagonal selection
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 37 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -11,15 +11,15 @@
 (*        CLEBSCH-GORDAN — Selection Rules and Coupling Coefficients          *)
 (*                                                                           *)
 (*  SU(2) tensor product: j ⊗ 1 = (j-1) ⊕ j ⊕ (j+1) for j ≥ 1          *)
-(*  In characters: χ_j·χ_1 = χ_{j-1} + χ_j + χ_{j+1}                     *)
+(*  In characters: χ_j·χ_1 = χ_{j-1} + χ_j + χ_{j+1} (proved for j = 1, 2)   *)
 (*  Selection rule: coupling j ↔ j' only if |j-j'| ≤ 1                    *)
 (*  → spatial Hamiltonian is TRIDIAGONAL                                    *)
 (*                                                                           *)
-(*  Coupling coefficients from Casimir:                                     *)
+(*  Coefficients set by definition, not derived from the products above:     *)
 (*    Diagonal: j(j+1)/(2j+1)²                                             *)
 (*    Off-diagonal: (j+1)/((2j+1)(2j+3))                                   *)
 (*                                                                           *)
-(*  STATUS: ~40 Qed, 0 Admitted                                             *)
+(*  STATUS: 37 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                             *)
 (* ========================================================================= *)
 
@@ -76,7 +76,7 @@ Lemma product_dimension_2 :
   su2_character 2 1 * su2_character 1 1 == 5 * 3.
 Proof. unfold su2_character. simpl. lra. Qed.
 
-(** Selection rule: j ⊗ 1 couples only to j-1, j, j+1 *)
+(** Selection rule: j ⊗ 1 couples only to j-1, j, j+1 (the definition also admits (0,0)) *)
 Definition coupling_allowed (j j' : nat) : Prop :=
   (j' = j \/ j' = j + 1 \/ j = j' + 1)%nat.
 
@@ -93,7 +93,7 @@ Proof. intros j Hj. right. right. lia. Qed.
 (*  Part II: Coupling Coefficients  (~12 lemmas)                      *)
 (* ================================================================== *)
 
-(** Diagonal coupling: Casimir j(j+1)/(2j+1)² *)
+(** Diagonal coefficient, set by definition: Casimir j(j+1) over the squared dimension (2j+1)² *)
 Definition spatial_diagonal (j : nat) : Q :=
   inject_Z (Z.of_nat (j * (j + 1)))
   / inject_Z (Z.of_nat ((2 * j + 1) * (2 * j + 1))).
@@ -131,7 +131,7 @@ Proof.
   - unfold Qle. simpl. lia.
 Qed.
 
-(** Off-diagonal coupling: (j+1)/((2j+1)(2j+3)) *)
+(** Off-diagonal coefficient, set by definition: (j+1)/((2j+1)(2j+3)) *)
 Definition spatial_offdiag (j : nat) : Q :=
   inject_Z (Z.of_nat (j + 1))
   / inject_Z (Z.of_nat ((2 * j + 1) * (2 * j + 3))).
@@ -163,7 +163,7 @@ Proof.
   - unfold Qle. simpl. lia.
 Qed.
 
-(** Diagonal increasing: d(j) < d(j+1) for j ≥ 0 *)
+(** Diagonal increasing: d(j) < d(j+1), proved for j = 0, 1, 2 *)
 Lemma diag_increasing_0_1 : spatial_diagonal 0 < spatial_diagonal 1.
 Proof.
   rewrite spatial_diag_0. rewrite spatial_diag_1. lra.
@@ -179,7 +179,7 @@ Proof.
   unfold spatial_diagonal. unfold Qlt, Qdiv, Qmult, Qinv, inject_Z. simpl. lia.
 Qed.
 
-(** Off-diagonal decreasing: o(j+1) < o(j) *)
+(** Off-diagonal decreasing: o(j+1) < o(j), proved for j = 0, 1 *)
 Lemma offdiag_decreasing_0_1 : spatial_offdiag 1 < spatial_offdiag 0.
 Proof.
   unfold spatial_offdiag. unfold Qlt, Qdiv, Qmult, Qinv, inject_Z. simpl. lia.
@@ -274,8 +274,8 @@ Qed.
 (*  Part IV: Plaquette Count  (~6 lemmas)                             *)
 (* ================================================================== *)
 
-(** Number of spatial plaquettes in (d+1)D with minimal lattice *)
-(** d_sp = number of spatial dimensions *)
+(** Number of coordinate planes in d_sp spatial dimensions (one plaquette per plane) *)
+(** The energy above uses d_sp itself; the two numbers agree at d_sp = 3 *)
 (** 2+1D (d_sp=2): 1 plaquette, 3+1D (d_sp=3): 3 plaquettes *)
 Definition spatial_plaquette_count (d_sp : nat) : nat :=
   (d_sp * (d_sp - 1) / 2)%nat.

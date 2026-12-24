@@ -1,8 +1,8 @@
-(** * OscillatorCorrection.v -- Correct Harmonic Oscillator Energy Levels as ToS System
+(** * OscillatorCorrection.v -- Harmonic Oscillator Energy Levels n + 1/2 as ToS System
     Elements: E_oscillator (exact energy levels E_n = n + 1/2)
-    Roles:    Ground state E0 = 1/2 for ALL K (lattice size irrelevant for exact spectrum)
-    Rules:    Uniform spacing, positivity of zero-point energy
-    Status:   Stdlib (corrects OscillatorFiniteSize interpretation)
+    Roles:    The formula is taken as given; no lattice and no size K occur here
+    Rules:    Values at n = 0..3, two spacings equal to 1, positive lowest level
+    Status:   Stdlib (meant to replace the reading in OscillatorFiniteSize.v)
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -18,7 +18,7 @@ Open Scope Q_scope.
 
 Definition E_oscillator (n : nat) : Q := inject_Z (Z.of_nat n) + (1#2).
 
-(** Ground state: E0 = 1/2 always *)
+(** Ground state: E0 = 1/2 *)
 Lemma E0_always_half : E_oscillator 0 == 1#2.
 Proof. vm_compute. reflexivity. Qed.
 

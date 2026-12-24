@@ -1,7 +1,7 @@
-(** * DarkEnergy.v -- Dark energy as vacuum mode energy
-    Elements: cosmological constant Lambda, vacuum density, inflation
-    Roles:    Lambda from vacuum zero-point energy; inflation from small graph
-    Rules:    Lambda positive; no fine-tuning (rho_vac = 1/2 naturally)
+(** * DarkEnergy.v -- The typed-in density 1/2, eight times it, and M/N
+    E/R/R (intended): Elements = cosmological constant Lambda, vacuum density, inflation;
+    Roles = Lambda from vacuum zero-point energy, inflation from small graph; Rules = Lambda
+    positive, rho_vac = 1/2; in the file: a typed-in 1/2, 8 * rho, M/N, lam/3 and their values
     STATUS:   10 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 *)
@@ -15,7 +15,7 @@ Open Scope Q_scope.
 (*  DEFINITIONS                                                      *)
 (* ================================================================ *)
 
-(** Vacuum density: 1/2 per mode slot (natural from L1-L5 zero-point) *)
+(** Vacuum density: the typed-in value 1/2; its derivation is a horizon *)
 Definition vacuum_density : Q := 1 # 2.
 
 (** Simplified cosmological constant: Lambda = 8 * rho_vac
@@ -30,7 +30,7 @@ Definition matter_density (M N : nat) : Q :=
 Definition total_energy (M N : nat) : Q :=
   matter_density M N + vacuum_density.
 
-(** de Sitter expansion rate ~ sqrt(Lambda/3) *)
+(** lam / 3; the de Sitter rate is the square root of it, not taken here *)
 Definition expansion_rate (lam : Q) : Q := lam / 3.
 
 (* ================================================================ *)
@@ -54,7 +54,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 3: Inflation from small graph (N=2, vacuum dominates)    *)
+(*  THEOREM 3: With M = 0 on N = 2 the matter density is below 1/2  *)
 (* ================================================================ *)
 
 Theorem inflation_from_small_graph :
@@ -64,7 +64,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 4: No fine-tuning -- rho_vac = 1/2 naturally             *)
+(*  THEOREM 4: vacuum_density is 1/2 (by definition)                *)
 (* ================================================================ *)
 
 Theorem no_fine_tuning :
@@ -74,7 +74,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 5: Lambda from tension (more modes = more vacuum energy) *)
+(*  THEOREM 5: Lambda at density 1/2 is below Lambda at 3/4         *)
 (* ================================================================ *)
 
 Theorem lambda_monotone :
@@ -104,7 +104,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 8: Total energy always exceeds vacuum (matter >= 0)      *)
+(*  THEOREM 8: For M = 5, N = 10 the total is at least the vacuum   *)
 (* ================================================================ *)
 
 Theorem total_geq_vacuum :
@@ -115,7 +115,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 9: Lambda scales linearly with rho                       *)
+(*  THEOREM 9: Doubling the vacuum density doubles Lambda           *)
 (* ================================================================ *)
 
 Theorem lambda_linear :
@@ -133,9 +133,9 @@ Theorem dark_energy_synthesis :
   lambda_from_vacuum vacuum_density > 0 /\
   (* Lambda = 4 *)
   lambda_from_vacuum vacuum_density == 4 /\
-  (* Small graph = inflation *)
+  (* Zero matter density is below the vacuum density *)
   matter_density 0%nat 2%nat < vacuum_density /\
-  (* No fine tuning *)
+  (* The vacuum density is 1/2 *)
   vacuum_density == 1 # 2 /\
   (* Expansion rate positive *)
   expansion_rate (lambda_from_vacuum vacuum_density) > 0.

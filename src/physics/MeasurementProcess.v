@@ -4,9 +4,9 @@
 (*  Part of: Theory of Systems — Process Physics (Phase 3A)                 *)
 (*                                                                          *)
 (*  Measurement in quantum mechanics as a process operation:                 *)
-(*  - Post-measurement state (projection)                                   *)
+(*  - Post-measurement state (stored in the outcome, not computed)           *)
 (*  - Measurement dichotomy (discrete/continuous outcomes from PCH)          *)
-(*  - Sequential measurements narrow the state                              *)
+(*  - Transition probabilities 1 and 0 for basis states                      *)
 (*  - Expectation values via Born rule                                       *)
 (*                                                                          *)
 (*  Elements: measurement, post_measurement, outcome_collection             *)
@@ -76,8 +76,8 @@ Qed.
 (*  SECTION 2: Post-Measurement State                                        *)
 (* ========================================================================= *)
 
-(** Post-measurement: if we measure eigenvalue λ, the state becomes
-    the corresponding eigenstate. This is the projection postulate. *)
+(** Post-measurement: returns the state stored in the outcome m; A and s are not
+    used. The projection postulate is a reading, no projection is computed. *)
 Definition post_measurement {dim} (A : QObservable dim)
   (s : QState dim) (m : MeasurementOutcome dim) : QState dim :=
   outcome_state m.
@@ -92,7 +92,7 @@ Proof.
   unfold post_measurement. exact Hvalid.
 Qed.
 
-(** Measuring the same observable again gives the same eigenvalue *)
+(** The same statement as post_measurement_is_eigenstate, read as repeatability *)
 Lemma measurement_repeatability : forall {dim} (A : QObservable dim)
   (s : QState dim) (m : MeasurementOutcome dim),
   valid_outcome A m ->
@@ -131,8 +131,8 @@ Definition outcome_collection (A : QObservable dim) (lambda : Q) : BinCollection
   eigenspace dim encode A lambda.
 
 (** Measurement outcome dichotomy:
-    For any observable and eigenvalue, the set of possible outcomes is either
-    countable (discrete) or uncountable (continuous). *)
+    if the collection of outcomes is closed (premise is_closed), it is either
+    enumerable (discrete) or contains a perfect subset (continuous). *)
 Theorem measurement_dichotomy : forall (A : QObservable dim) (lambda : Q),
   is_closed (outcome_collection A lambda) ->
   is_enumerable (outcome_collection A lambda) \/
@@ -142,7 +142,7 @@ Proof.
   exact (process_continuum_hypothesis _ Hclosed).
 Qed.
 
-(** No intermediate measurement type *)
+(** The same dichotomy in the words discrete / continuous, for closed collections *)
 Theorem no_intermediate_measurement : forall (A : QObservable dim) (lambda : Q),
   is_closed (outcome_collection A lambda) ->
   has_discrete_eigenspace dim encode A lambda \/
@@ -152,7 +152,7 @@ Proof.
   exact (spectral_dichotomy dim encode A lambda Hclosed).
 Qed.
 
-(** Finite-dimensional observables: measurement outcomes always discrete *)
+(** If finitely many states exhaust the eigenstates up to equivalence, outcomes are enumerable *)
 Theorem finite_outcomes_discrete :
   forall (A : QObservable dim) (lambda : Q)
   (states : list (QState dim)),
@@ -170,9 +170,9 @@ End MeasurementDichotomy.
 (*  SECTION 4: Sequential Measurements                                       *)
 (* ========================================================================= *)
 
-(** Sequential measurement narrows: measuring observable A on an
-    eigenstate of A with eigenvalue λ gives transition probability 1
-    (since the state is already an eigenstate) *)
+(** The probability of passing from s to s is the square of its inner product
+    with itself; the premise is_eigenstate is not used. It is 1 only when
+    that inner product is 1 (see same_basis_certain). *)
 Lemma eigenstate_certain : forall {dim} (A : QObservable dim)
   (s : QState dim) (lambda : Q),
   is_eigenstate A s lambda ->
@@ -248,21 +248,21 @@ Qed.
 (*  SECTION 6: Integration Theorems                                          *)
 (* ========================================================================= *)
 
-(** ★ PROCESS PHYSICS: COMPLETE MEASUREMENT THEORY ★
+(** MEASUREMENT: WHAT IS PROVED HERE AND IN THE IMPORTED FILES
 
-    The three pillars of quantum measurement, all formally verified:
+    Three groups of facts (names of 1 and 2: BornRule.v, SpectralDichotomy.v):
 
     1. BORN RULE: The probability of transition s₁ → s₂ is |⟨s₁|s₂⟩|²
        (born_prob, born_nonneg, born_cauchy_schwarz)
 
-    2. SPECTRAL DICHOTOMY: Every observable's eigenspace is either
-       enumerable (discrete) or has a perfect subset (continuous).
-       No intermediate type exists.
+    2. SPECTRAL DICHOTOMY: a closed eigenspace is either
+       enumerable (discrete) or has a perfect subset (continuous);
+       the encoding of states is a premise.
        (spectral_dichotomy, no_intermediate_spectrum)
 
-    3. MEASUREMENT PROCESS: Post-measurement states are eigenstates,
-       repeated measurement gives the same result, and transition
-       probabilities respect orthogonality.
+    3. MEASUREMENT PROCESS: the state stored in a valid outcome is
+       an eigenstate, and basis states have transition
+       probabilities 1 and 0.
        (post_measurement_is_eigenstate, measurement_repeatability,
         orthogonal_outcome_zero, same_basis_certain) *)
 
@@ -278,7 +278,7 @@ Proof.
   - apply born_symmetric.
 Qed.
 
-(** Integration: basis measurement is complete and orthonormal *)
+(** Integration: basis states are orthonormal: probabilities 1 and 0 *)
 Theorem basis_measurement_complete : forall dim (i j : nat) k,
   (i < dim)%nat -> (j < dim)%nat ->
   (i = j -> born_prob_at (basis_state dim i) (basis_state dim j) k == 1) /\

@@ -1,14 +1,14 @@
 (* ========================================================================= *)
-(*        STRIP SPECTRUM — Eigenvalues at beta=8 for All N                     *)
+(*  STRIP SPECTRUM — The Numbers (1/4)^d for Strings of Length N             *)
 (*                                                                            *)
-(*  At beta=8: spectrum = {(1/4)^d : d = 0, 1, ..., N-1}                    *)
-(*  Ground: eigenvalue 1 (multiplicity 2: all-0 and all-1)                   *)
-(*  First excited: eigenvalue 1/4 (multiplicity 2(N-1))                      *)
-(*  Gap = 1 - 1/4 = 3/4 FOR ALL N.                                          *)
+(*  (1/4)^{walls of s} is set by definition; no link to StripTransfer.v here.*)
+(*  Largest number: 1, at all-0 and all-1 (so it occurs twice)               *)
+(*  Next number: 1/4, at strings with one wall                               *)
+(*  Step from 1 to the next distinct number: 3/4, for every N ≥ 2.           *)
 (*                                                                            *)
-(*  THE KEY RESULT: gap is N-independent at beta=8.                          *)
+(*  Counted with multiplicity, the two largest numbers are equal (step 0).   *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 25 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -120,7 +120,7 @@ Proof.
   intros s _. exact (eigenvalue_dichotomy s).
 Qed.
 
-(** THE THERMODYNAMIC LIMIT AT beta=8 *)
+(** The number 3/4 again; n does not occur in it, no limit is taken *)
 Theorem thermodynamic_gap_at_8 :
   forall n, (2 <= n)%nat ->
   strip_gap_at_8 == 3#4.
@@ -162,7 +162,7 @@ Qed.
 (*  PART V: Multiplicity Formula                                              *)
 (* ========================================================================= *)
 
-(** Multiplicity of d=0 states: always exactly 2 (all-false and all-true) *)
+(** The two uniform strings have no walls (that there are no others: not proved) *)
 Lemma mult_d0 : forall n, (1 <= n)%nat ->
   (* Exactly 2 states with 0 domain walls: all-false and all-true *)
   domain_walls (all_same false n) = 0%nat /\
@@ -172,13 +172,13 @@ Proof.
   split; [exact (domain_walls_all_false n) | exact (domain_walls_all_true n)].
 Qed.
 
-(** Multiplicity of d=1 for N=2: exactly 2 states *)
+(** N=2: two strings with one wall *)
 Lemma mult_d1_N2 :
   domain_walls [false;true] = 1%nat /\
   domain_walls [true;false] = 1%nat.
 Proof. split; reflexivity. Qed.
 
-(** Multiplicity of d=1 for N=3: exactly 4 states *)
+(** N=3: four strings with one wall *)
 Lemma mult_d1_N3 :
   domain_walls [false;false;true] = 1%nat /\
   domain_walls [false;true;true] = 1%nat /\
@@ -186,14 +186,14 @@ Lemma mult_d1_N3 :
   domain_walls [true;false;false] = 1%nat.
 Proof. repeat split; reflexivity. Qed.
 
-(** Total state count: N=2 has 4, N=3 has 8 *)
+(** The products 2*2 = 4 and 2*2*2 = 8 *)
 Lemma state_count_N2 : (2 * 2 = 4)%nat.
 Proof. reflexivity. Qed.
 
 Lemma state_count_N3 : (2 * 2 * 2 = 8)%nat.
 Proof. reflexivity. Qed.
 
-(** Multiplicity formula check: 2 + 2(N-1) states for d=0,1 *)
+(** The sum 2 + 6 + 6 + 2; the formula 2*C(N-1,d) is not proved here *)
 Lemma mult_check_N4 :
   (* d=0: 2 states, d=1: 6 states, d=2: 6 states, d=3: 2 states = 16 = 2^4 *)
   (2 + 6 + 6 + 2 = 16)%nat.
@@ -230,7 +230,7 @@ Proof.
   split; [lra | exact eigenvalue_dichotomy].
 Qed.
 
-(** Spectrum N4 gap: same 3/4 *)
+(** The number 3/4 once more; no strings of length 4 occur *)
 Theorem spectrum_N4_gap : strip_gap_at_8 == 3#4.
 Proof. unfold strip_gap_at_8. reflexivity. Qed.
 
@@ -254,7 +254,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~40 Qed, 0 Admitted                                                       *)
+(*  25 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: ground_eigenvalue_false/true, first_excited_eigenvalue,           *)
 (*          second_excited, third_excited (5)                                 *)
@@ -262,7 +262,7 @@ Qed.
 (*  Part III: eigenvalue_dichotomy, gap_independent_of_N,                     *)
 (*            thermodynamic_gap_at_8 (3)                                      *)
 (*  Part IV: spectrum_N2, spectrum_N3 (2)                                     *)
-(*  Part V: wall_mult_d0, wall_mult_d1, mult_N2, mult_N3, mult_N4 (5)       *)
+(*  Part V: mult_d0, mult_d1_N2/N3, state_count_N2/N3, mult_check_N4 (6)     *)
 (*  Part VI: eigenvalue_positive, eigenvalue_le_one, ground_is_largest,      *)
 (*           gap_exact, spectrum_N4_gap (5)                                   *)
 (*  Part VII: complement_eigenvalue, complement_N2 (2)                        *)

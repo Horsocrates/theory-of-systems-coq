@@ -1,7 +1,7 @@
 (** * TopologicalDistinction.v — Topology as Distinction
     Elements: Topological vs trivial phases, boundary detection
-    Roles:    Connect Chern classification to distinction structure
-    Rules:    Phase change = new distinction; boundary at parity flip
+    Roles:    Compare the parity flag of ChernNumber.v at two mass values
+    Rules:    Different flags = different phases; checked for three pairs of m
     Status:   Stdlib
     STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -15,7 +15,7 @@ Open Scope Q_scope.
 
 (* ================================================================== *)
 (*  TOPOLOGICAL DISTINCTION                                            *)
-(*  Two phases are distinct iff their Chern parity differs             *)
+(*  Two values of m are distinct iff their is_topological flags differ*)
 (* ================================================================== *)
 
 Definition phases_distinct (m1 m2 : Q) : bool :=
@@ -35,7 +35,7 @@ Proof. reflexivity. Qed.
 
 (* ================================================================== *)
 (*  BOUNDARY DETECTION                                                 *)
-(*  Phase boundary exists between m values where parity changes        *)
+(*  has_boundary m1 m2: the two flags differ; the place is not located*)
 (* ================================================================== *)
 
 Definition has_boundary (m1 m2 : Q) : Prop :=
@@ -52,9 +52,9 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  TOPOLOGICAL IS DISTINCTION                                         *)
-(*  The phase classification IS a distinction structure:               *)
-(*  Every mass value is classified, and the classification is binary   *)
+(*  THE FLAG IS TWO-VALUED                                            *)
+(*  is_topological m is a bool, so it is true or false for every m    *)
+(*  (true of any function to bool; the type Distinction is not used)  *)
 (* ================================================================== *)
 
 Lemma classification_complete :
@@ -68,7 +68,7 @@ Theorem topological_is_distinction :
   phases_distinct 1 5 = true /\
   (* Same-phase pairs are not *)
   phases_distinct 1 3 = false /\
-  (* Classification is complete *)
+  (* The flag is true or false for every m *)
   (forall m, is_topological m = true \/ is_topological m = false).
 Proof.
   split; [exact distinct_1_5|].

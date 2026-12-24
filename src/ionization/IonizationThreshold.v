@@ -58,7 +58,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 4: Free states have zero ionization cost conceptually    *)
+(*  THEOREM 4: A free energy is at least the threshold (definition) *)
 (* ================================================================ *)
 
 Theorem free_already_ionized :
@@ -89,7 +89,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  THEOREM 7: Deeper bound = more ionization energy                 *)
+(*  THEOREM 7: The cost at -1 is larger than the cost at -1/2       *)
 (* ================================================================ *)
 
 Theorem deeper_more_energy :
@@ -109,7 +109,7 @@ Theorem ionization_threshold_synthesis :
   ionization_cost (-(1#2)) == 1 # 2 /\
   (* Classification is total *)
   (forall e : Q, is_bound e \/ is_free e) /\
-  (* Deeper bound = more energy *)
+  (* The cost at -1 is larger than the cost at -1/2 *)
   ionization_cost (-(1#1)) > ionization_cost (-(1#2)).
 Proof.
   split. { exact (proj1 threshold_separates). }

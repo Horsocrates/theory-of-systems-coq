@@ -1,5 +1,5 @@
 (**
-  VacuumEnergy.v — Vacuum Energy as Process: Cosmological Constant Dissolution
+  VacuumEnergy.v — Sums of Zero-Point Energies: Finite at Each Stage, Unbounded
   =============================================================================
 
   File 5 of the Experimental Verification module (Phase 2, Track A).
@@ -8,12 +8,12 @@
   Regularized with Planck cutoff: ρ ~ 10^76 GeV⁴.
   Observed: ρ ~ 10^{-47} GeV⁴. Ratio: 10^{123}. Worst prediction in physics.
 
-  ToS: vacuum energy at stage N is ρ(N) = Σ_{k=1}^{N} E_0(k) = FINITE.
-  No divergence. No cutoff. Just: how many modes at this stage? (P4)
+  ToS: vacuum energy at stage N is ρ(N) = Σ_{k=0}^{N} E_0(k), finite for each N;
+  the sums grow without bound. How many modes a stage has is not derived here.
 
   Depends on: BernoulliNumbers, ZetaNegative, CasimirProcess,
               SeriesConvergence, MonotoneConvergence, CauchyReal
-  STATUS: target ~40 Qed, 0 Admitted
+  STATUS: 44 Qed, 0 Admitted
   AXIOMS: none
 *)
 
@@ -90,7 +90,7 @@ Definition zpe_3d (k : nat) : Q := Qpow (inject_Z (Z.of_nat (S k))) 3 / 2.
 (** 3D vacuum energy *)
 Definition vacuum_energy_3d (N : nat) : Q := partial_sum zpe_3d N.
 
-(** Stage finder: smallest N where vacuum energy exceeds threshold *)
+(** Stage finder: from n upward, stop when the energy is >= threshold or fuel is out *)
 Fixpoint find_stage_1d (fuel : nat) (threshold : Q) (n : nat) : nat :=
   match fuel with
   | O => n
@@ -287,7 +287,7 @@ Proof.
 Qed.
 
 (* ========================================================================= *)
-(*              PART III: CASIMIR CONNECTION                                  *)
+(*              PART III: THE VALUES -1/12 AND 1/120 BESIDE THE SUMS         *)
 (* ========================================================================= *)
 
 Lemma vacuum_casimir_1d : casimir_1d == zeta_neg 1.
@@ -353,7 +353,7 @@ Proof.
 Qed.
 
 (* ========================================================================= *)
-(*              PART IV: COSMOLOGICAL CONSTANT DISSOLUTION                   *)
+(*              PART IV: SIGN, GROWTH AND THE ZETA VALUES TOGETHER           *)
 (* ========================================================================= *)
 
 Lemma vacuum_1d_positive : forall N, 0 < vacuum_energy_1d (S N).
@@ -494,7 +494,7 @@ Qed.
 
   Helpers — Qpow_exp_1, partial_sum_scale_local, partial_sum_ext, Qle_Qabs
 
-  Part I   — Zero-point energy (12):
+  Part I   — Zero-point energy (11):
     vacuum_1d_at_0..9, vacuum_3d_at_0..3,
     zpe_1d_pos, zpe_3d_nonneg, zpe_3d_pos,
     vacuum_1d/3d_is_half_power_sum
@@ -504,12 +504,12 @@ Qed.
     vacuum_1d/3d_diverges, vacuum_1d_faulhaber,
     find_stage_example, vacuum_1d/3d_not_cauchy
 
-  Part III — Casimir Connection (8):
+  Part III — Casimir values beside the sums (9):
     vacuum_casimir_1d/3d, vacuum_finite_1d/3d,
     vacuum_step_zpe_1d/3d, vacuum_three_level_1d/3d,
     vacuum_casimir_bridge
 
-  Part IV  — Dissolution (8):
+  Part IV  — Sign, growth and zeta values (7):
     vacuum_1d/3d_positive, vacuum_problem_dissolved_proof,
     dissolution_1d/3d, no_infinity_1d/3d
 

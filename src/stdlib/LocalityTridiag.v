@@ -19,8 +19,8 @@ Definition laplacian_1d (M : nat) (i j : nat) : Q :=
   else if Nat.eqb i (S j) then -(M2)
   else 0.
 
-(** 1D Biharmonic: pentadiagonal (Laplacian squared).
-    For simplicity, define entry directly. *)
+(** 1D Biharmonic: pentadiagonal; equals the Laplacian squared away from
+    the ends (at the corner the square has 5·M⁴). Entries typed in. *)
 Definition biharmonic_1d (M : nat) (i j : nat) : Q :=
   let M4 := inject_Z (Z.of_nat (M * M * M * M)) in
   if Nat.eqb i j then 6 * M4
@@ -45,7 +45,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma lap_offdiag_sym : laplacian_1d 10 (S O) O == -(100).
 Proof. vm_compute. reflexivity. Qed.
 
-(** KEY: locality = zero beyond nearest neighbor *)
+(** The entry (0,2) is zero: no coupling at distance 2 from point 0 *)
 Lemma lap_zero_far : laplacian_1d 10 O (S (S O)) == 0.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -53,7 +53,7 @@ Lemma lap_zero_far2 : laplacian_1d 10 O (S (S (S O))) == 0.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  BIHARMONIC: NON-LOCAL                                               *)
+(*  BIHARMONIC: BANDWIDTH 2                                           *)
 (* ================================================================== *)
 
 Lemma bih_diag : biharmonic_1d 10 O O == 60000.
@@ -74,12 +74,12 @@ Proof. vm_compute. reflexivity. Qed.
 (*  LOCALITY: LAPLACIAN VS BIHARMONIC                                   *)
 (* ================================================================== *)
 
-(** Laplacian bandwidth = 1 (tridiagonal) *)
+(** Laplacian entry (0,2) is 0 (repeats lap_zero_far) *)
 Lemma tridiag_locality :
   laplacian_1d 10 O (S (S O)) == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Biharmonic bandwidth = 2 (pentadiagonal) *)
+(** Biharmonic entry (0,2) is 10000 (repeats bih_nonzero_far) *)
 Lemma pentadiag_nonlocality :
   biharmonic_1d 10 O (S (S O)) == 10000.
 Proof. vm_compute. reflexivity. Qed.
@@ -118,9 +118,9 @@ Proof. unfold trace_sq_lap_3. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 Theorem locality_summary :
-  (* Laplacian is local: zero at distance 2 *)
+  (* Laplacian entry at distance 2 is zero *)
   laplacian_1d 10 O (S (S O)) == 0 /\
-  (* Biharmonic is non-local: nonzero at distance 2 *)
+  (* Biharmonic entry at distance 2 is nonzero *)
   biharmonic_1d 10 O (S (S O)) == 10000 /\
   (* Trace of 3x3 Laplacian *)
   trace_lap_3 == 600.

@@ -1,14 +1,14 @@
 (* ========================================================================= *)
-(*  FINESTRUCTUREPROCESS — Fine Structure Constant as Q-Process              *)
+(*  FINESTRUCTUREPROCESS — The progression 130/3 + 41*K/6 near 137           *)
 (*                                                                          *)
 (*  Part of: Theory of Systems — Process Physics                            *)
 (*                                                                          *)
-(*  alpha = e^2/(4*pi*eps0*hbar*c) in SI. Over Q: alpha_inv as process.     *)
-(*  From sin^2(theta_W) = 3/13 and RG running with b1 = 41/6.              *)
+(*  A sequence over Q, read as 1/alpha. Typed-in: the start 130/3            *)
+(*  (3/13 times kappa = 1/10, inverted) and the step b1 = 41/6.              *)
 (*                                                                          *)
 (*  Elements: alpha_inv_tree, rg_coefficient, alpha_inv_process             *)
-(*  Roles:    coupling constant determination from distinction structure    *)
-(*  Rules:    RG flow preserves monotonicity; tree value from 3/13          *)
+(*  Roles:    coupling constant from distinction structure (intended)        *)
+(*  Rules:    in the file: +41/6 at every step K; it grows without bound     *)
 (*  Status:   tree_value | running | bracket                               *)
 (*                                                                          *)
 (*  STATUS: 15 Qed, 0 Admitted                                              *)
@@ -28,7 +28,7 @@ Open Scope Q_scope.
    alpha_inv_tree = 130/3 ~ 43.3 *)
 Definition alpha_inv_tree : Q := 130 # 3.
 
-(* SM U(1) RG coefficient: b1 = 41/6 *)
+(* SM coefficient of the U(1) hypercharge coupling: b1 = 41/6; no factor 1/(2*pi) *)
 Definition rg_coefficient : Q := 41 # 6.
 
 (* alpha_inv process: start at GUT tree value, add RG running *)
@@ -53,11 +53,11 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma alpha_K13 : alpha_inv_process 13 == 793 # 6.
 Proof. vm_compute. reflexivity. Qed.
 
-(* 5. Monotonicity: alpha_inv grows with K *)
+(* 5. One step: the value at K = 13 is below the value at K = 14 *)
 Lemma alpha_monotone : alpha_inv_process 13 < alpha_inv_process 14.
 Proof. vm_compute. reflexivity. Qed.
 
-(* 6. Bracket around 137: alpha_inv at K=14 is 139, close to observed 137.036 *)
+(* 6. The value 139 at K=14 lies between 137 and 140; observed 137.036 *)
 Lemma alpha_bracket : 137 < alpha_inv_process 14 /\ alpha_inv_process 14 < 140.
 Proof. split; vm_compute; reflexivity. Qed.
 

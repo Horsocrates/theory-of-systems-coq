@@ -4,7 +4,7 @@
 
     Elements: graphs, traversal orderings
     Roles:    bfs -> BreadthFirst, dfs -> DepthFirst, topo -> LinearOrder
-    Rules:    fuel-bounded traversal (constitution: visit each node at most once)
+    Rules:    fuel-bounded traversal (constitution: skip visited nodes; checked on examples)
     Status:   visited | unvisited | ordered
 
     Connection: Graph.v (graph data structure)

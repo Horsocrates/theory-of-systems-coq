@@ -1,19 +1,19 @@
 (* ========================================================================= *)
 (*        PROCESS VORTICITY — P4 Resolution and Synthesis                    *)
 (*                                                                          *)
-(*  THE COMPLETE RESULT:                                                    *)
-(*                                                                          *)
-(*  1. BKM: blowup ⟺ ∫‖ω‖_∞ = ∞                                       *)
-(*  2. At each Galerkin K: BKM integral finite → no blowup                *)
-(*  3. The enstrophy rate dΩ/dt ≤ CΩ² (quadratic)                        *)
-(*  4. At fixed K: dΩ/dt ≤ C(K)·Ω (linear — no blowup)                  *)
-(*  5. The gap: C(K) may grow with K → α=1 fixed K, α=2 uniformly       *)
-(*  6. P4: the process {Ω_K} is finite at every stage                     *)
+(*  WHAT IS PROVED AND WHAT IS ASSUMED:                                      *)
+(*                                                                           *)
+(*  1. BKM criterion: blowup ⟺ ∫‖ω‖_∞ = ∞ (classical, not proved here)       *)
+(*  2. At each K: the BKM sum is at most T·K·2M, if enstrophy is at most M   *)
+(*  3. dΩ/dt ≤ CΩ² is an assumption of EnstrophyProduction.v                 *)
+(*  4. The linear rate constant C(K) is nonnegative                          *)
+(*  5. C(K) grows with K; a constant common to all K is a horizon            *)
+(*  6. P4: every statement is about a stage K of the process                 *)
 (*                                                                          *)
 (*  Elements: process vorticity, gap theorem, synthesis                    *)
 (*  Roles:    process as solution, exponent as diagnostic                  *)
-(*  Rules:    P4 resolves each level, gap = Millennium Problem             *)
-(*  STATUS: ~25 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  Rules:    bounds at each level under premises; uniform in K: a horizon   *)
+(*  STATUS: 13 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -78,7 +78,7 @@ Qed.
 (*  PART II: The Precise Gap                                                  *)
 (* ========================================================================= *)
 
-(** At each Galerkin level K: vorticity bounded *)
+(** The vorticity norm is nonnegative (the energy premise is not used) *)
 Theorem process_vorticity_bounded : forall p K n,
   process_energy_bounded_at p K ->
   0 <= process_vorticity_norm p K n.
@@ -86,7 +86,7 @@ Proof.
   intros. apply process_vorticity_nonneg.
 Qed.
 
-(** Process max vorticity bounded at each level *)
+(** The number K*(2*Omega) along the process *)
 Definition process_max_vorticity (p : galerkin_process) (K n : nat) : Q :=
   max_vorticity_bound K (p K n).
 
@@ -115,7 +115,7 @@ Proof.
   intros. unfold process_bkm_sum. apply bkm_sum_bounded. auto.
 Qed.
 
-(** 2D process: BKM sum bounded by initial enstrophy *)
+(** If enstrophy does not grow (as in 2D): BKM sum bounded by initial enstrophy *)
 Theorem process_bkm_2d : forall p K T,
   process_energy_bounded_at p K ->
   process_enstrophy_decreasing_at p K ->
@@ -133,13 +133,13 @@ Qed.
 (*  PART III: Exponent Gap Summary                                            *)
 (* ========================================================================= *)
 
-(** ★ THE GAP: α=1 at fixed K, α=2 uniformly *)
+(** ★ TWO GROWTH RULES (motivation; the rules themselves are not proved here) *)
 (**   At each K: C(K) = C_lady^2 * E_0 * K^2 / nu *)
-(**   → exponential growth Ω(t) <= Ω(0) * exp(C(K)*t) *)
-(**   → no blowup at any finite K *)
-(**   Uniformly: dΩ/dt <= C*Ω^2 *)
+(**   → exponential growth Ω(t) <= Ω(0) * exp(C(K)*t), if dΩ/dt <= C(K)*Ω *)
+(**   → then no blowup at that K *)
+(**   Uniformly in K: dΩ/dt <= C*Ω^2 is an assumption (classically Ω^3 in 3D) *)
 (**   → potential blowup at t* = 1/(C*Ω(0)) *)
-(**   Closing the gap = Millennium Problem *)
+(**   A growth constant common to all K is a horizon *)
 
 Theorem exponent_gap_summary :
   (* 1. At each K: linear rate constant is nonneg *)
@@ -154,7 +154,7 @@ Theorem exponent_gap_summary :
   (forall C_eff Omega_0,
     0 < C_eff -> 0 < Omega_0 ->
     0 < ode_blowup_time C_eff Omega_0) /\
-  (* 4. Small energy: no blowup *)
+  (* 4. Small energy: the number C_lady^2 * E - 2*nu is negative *)
   (forall C_lady nu E, 0 < nu -> 0 < C_lady ->
     E < critical_energy_cs nu C_lady ->
     enstrophy_rate_coefficient C_lady nu E < 0).
@@ -172,8 +172,8 @@ Qed.
 (** ★ P4 RESOLUTION ★
     Standard question: "Does ||omega||_inf blow up?"
     Process answer: "The process {||omega_K||_inf} is finite at every stage."
-    Under P4: the process IS the vorticity field.
-    At each K: bounded. Under P4: process is bounded (at every stage). *)
+    Under P4 the process is read as the vorticity field.
+    Proved below: the energy bound (premise: energy does not grow) and signs. *)
 
 Theorem p4_vorticity_resolution : forall p K n,
   process_energy_bounded_at p K ->
@@ -183,7 +183,7 @@ Theorem p4_vorticity_resolution : forall p K n,
   (* Vorticity norms nonneg *)
   0 <= process_vorticity_norm p K n /\
   0 <= process_palinstrophy p K n /\
-  (* Max vorticity bounded at this level *)
+  (* The number K*(2*Omega) is nonnegative *)
   0 <= process_max_vorticity p K n.
 Proof.
   intros. repeat split.
@@ -194,7 +194,7 @@ Proof.
   - apply process_max_vorticity_nonneg.
 Qed.
 
-(** ★ Two Millennium Problems: enhanced with vorticity ★ *)
+(** ★ Five facts about the Galerkin process (Yang-Mills does not occur) ★ *)
 Theorem two_millennium_enhanced :
   (* 1. Energy rate: nonlinear term vanishes (from Phase 1) *)
   (forall nu K a, total_energy_rate nu K a == -(2) * nu * modal_enstrophy K a) /\
@@ -218,7 +218,7 @@ Proof.
   - exact process_bkm_nonneg.
 Qed.
 
-(** ★ THE COMPLETE NS PHASE 2 RESULT ★ *)
+(** ★ NS PHASE 2: THE PROVED FACTS, COLLECTED ★ *)
 Theorem ns_phase2_complete :
   (* Phase 1: *)
   (* 1. Energy bounded uniformly *)
@@ -231,7 +231,7 @@ Theorem ns_phase2_complete :
                modal_enstrophy K a <= palinstrophy K a) /\
   (* 3. 2D enstrophy dissipation *)
   (forall nu K a, 0 < nu -> enstrophy_production_rate nu 0 K a <= 0) /\
-  (* 4. BKM at each level: finite *)
+  (* 4. BKM sum at each level: nonnegative *)
   (forall p K T, 0 <= process_bkm_sum p K T) /\
   (* 5. Blowup and no_blowup contradict *)
   (forall es T M, blowup_at es T -> no_blowup es T M -> False) /\
@@ -253,24 +253,24 @@ Qed.
    Yang-Mills:
      Process: {T_K transfer matrix}_{K=1,2,...}
      Each stage: gap > 0 (explicit computation)
-     P4: process IS gapped → mass gap exists
+     P4 reading: gapped at each stage; the limit statement is a horizon
      Key: domain walls are integers → topological protection
 
    Navier-Stokes:
      Process: {u_K Galerkin}_{K=1,2,...}
      Each stage: smooth (finite ODE, energy-bounded)
-     P4: process IS smooth → regularity holds
+     P4 reading: smooth at each stage; the limit statement is a horizon
      Key: B antisymmetric → dE/dt ≤ 0 → energy bounded
      Phase 2: dΩ/dt = -2νP + S, where S = 0 in 2D
-     The gap: S ≤ CΩ^α with α=1 (fixed K) vs α=2 (uniform)
+     The gap: α=1 with a constant depending on K; uniformly α=2 is assumed (classically 3)
 
-   Same principle: the process IS the physics.
-   Both resolved by P4 at each finite level.
+   Same principle: statements are made about the process, stage by stage.
+   Limits common to all stages are not proved here.
 *)
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~22 Qed, 0 Admitted, 0 Axioms                                            *)
+(*  13 Qed, 0 Admitted, 0 Axioms                                             *)
 (* ========================================================================= *)
 
 End WithNSCoupling.

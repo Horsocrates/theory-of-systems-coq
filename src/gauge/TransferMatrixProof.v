@@ -1,9 +1,9 @@
 (** * TransferMatrixProof.v — Transfer Matrix as Concrete Diagonal Matrix
-    Elements: transfer_mat, matrix_mass_gap, rp_inner_product
-    Roles:    proves T diagonal with Bessel eigenvalues, gap > 0
+    Elements: transfer_mat, matrix_mass_gap, dm_is_eigenvalue
+    Roles:    T is diagonal by definition; at M=0 t₀ − t₁ ≥ 0 on [0,2], > 0 at β = 1, 2
     Rules:    self-contained matrix type, full proof terms (no True)
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 32 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -11,12 +11,12 @@
 (*        TRANSFER MATRIX PROOF — Full Proof Terms for Diagonalization        *)
 (*                                                                            *)
 (*  Constructs the transfer matrix T as a diagonal matrix abstraction.       *)
-(*  Proves: eigenvalues of T = transfer_eigenvalue j beta M (Bessel).       *)
-(*  Proves: gap = eigenvalue difference > 0 with full proof term.            *)
+(*  Proves: each t_j is a diagonal entry, so an eigenvalue by definition.    *)
+(*  Proves (M=0): t₀ − t₁ ≥ 0 for β in [0,2], > 0 at β = 1 and β = 2.        *)
 (*                                                                            *)
 (*  NO True. Every statement has a complete proof.                           *)
 (*                                                                            *)
-(*  STATUS: target ~40 Qed, 0 Admitted                                       *)
+(*  STATUS: 32 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -32,7 +32,7 @@ From ToS Require Import gauge.ExactMassGap.
 From ToS Require Import gauge.GapRatio.
 
 (* ================================================================== *)
-(*  Part I: Diagonal Matrix Abstraction  (~8 lemmas)                  *)
+(*  Part I: Diagonal Matrix Abstraction  (4 lemmas)                   *)
 (* ================================================================== *)
 
 (** A diagonal matrix is fully determined by its diagonal entries.
@@ -92,7 +92,7 @@ Qed.
 (*  Part II: Transfer Matrix Construction  (~10 lemmas)               *)
 (* ================================================================== *)
 
-(** THE transfer matrix for SU(2) lattice gauge theory *)
+(** The diagonal matrix of the numbers t_j (integer spins), read as the SU(2) transfer matrix *)
 Definition transfer_mat (J : nat) (beta : Q) (M : nat) : DiagMat :=
   mkDiagMat (S J) (fun j => transfer_eigenvalue j beta M).
 
@@ -235,7 +235,7 @@ Qed.
 (*  Part IV: Mass Gap as Matrix Property  (~14 lemmas)                *)
 (* ================================================================== *)
 
-(** Mass gap = largest − second-largest eigenvalue *)
+(** The difference of entries 0 and 1; entries j ≥ 2 are not compared here *)
 Definition matrix_mass_gap (J : nat) (beta : Q) (M : nat) : Q :=
   dm_entry (transfer_mat J beta M) 0 - dm_entry (transfer_mat J beta M) 1.
 
@@ -295,7 +295,7 @@ Proof.
   assert (Hv := gap_at_beta_2). lra.
 Qed.
 
-(** ★ KEY THEOREM: transfer matrix has spectral gap > 0 ★ *)
+(** ★ For β in [0,2] at order M=0 the difference of entries 0 and 1 is nonnegative ★ *)
 Theorem transfer_matrix_has_gap :
   forall J beta,
     0 <= beta -> beta <= 2 ->
@@ -341,7 +341,7 @@ Proof.
   - exact (matrix_gap_positive_2 J).
 Qed.
 
-(** End-to-end: Bessel → eigenvalues → gap > 0 *)
+(** End-to-end at β = 1 and β = 2 (M=0): Bessel → eigenvalues → gap > 0 *)
 Theorem spectral_gap_from_bessel :
   (forall J, 0 < matrix_mass_gap J 1 0) /\
   (forall J, 0 < matrix_mass_gap J 2 0) /\

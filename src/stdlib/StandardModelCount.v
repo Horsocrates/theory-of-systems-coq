@@ -1,7 +1,7 @@
-(** * StandardModelCount.v -- Standard Model Gauge Group Generator Count as ToS System
-    Elements: U(1) x SU(2) x SU(3) generator counts, SU(5) embedding
-    Roles:    SM has 1+3+8=12 generators; SU(5) GUT has 24, extra 12 for leptoquarks
-    Rules:    Generator counting from GaugeFromPlanes decomposition
+(** * StandardModelCount.v -- Sums of n^2 - 1: 1 + 3 + 8 = 12 and 24 - 12 = 12
+    Elements: U(1) x SU(2) x SU(3) generator counts, the count 24 for SU(5)
+    Roles:    the numbers only; groups, an embedding and leptoquarks are not defined
+    Rules:    su_generators n = n^2 - 1 is taken from GaugeFromPlanes
     Status:   Stdlib -- Six Directions Phase 2, Section D5
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -29,7 +29,7 @@ Lemma sm_breakdown : (1 + 3 + 8 = 12)%nat.
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  SU(5) GUT EMBEDDING                                                 *)
+(*  THE COUNT 24 FOR SU(5) (an embedding is not proved here)          *)
 (* ================================================================== *)
 
 Lemma su5_total : su_generators 5 = 24.

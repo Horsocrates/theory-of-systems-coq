@@ -1,7 +1,7 @@
-(** * PeriodicTableTridiag.v — Periodic table via tridiagonal Hamiltonian
+(** * PeriodicTableTridiag.v — Entries of a tridiagonal model table for H and He
     Elements: kinetic matrix, coulomb_potential, H_full Hamiltonian
-    Roles:    Kinetic energy universal across atoms; potential Z-dependent
-    Rules:    H_full = kinetic + potential; kinetic universal, potential distinguishes atoms
+    Roles:    kinetic does not contain Z by definition; the potential is -Z/(i+1)
+    Rules:    H_full = kinetic + potential; entries at M = 3 for Z = 1 and 2
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -15,7 +15,7 @@ Open Scope Q_scope.
 (*  Part I: Kinetic energy matrix (universal)                          *)
 (* ================================================================== *)
 
-(** kinetic(M,i,j): tridiagonal kinetic energy in M-dim basis
+(** kinetic(M,i,j): tridiagonal table; M enters only the scale of its entries
     Diagonal = 1/(M+1), off-diagonal (|i-j|=1) = -1/(2*(M+1)) *)
 
 Definition kinetic (M i j : nat) : Q :=
@@ -36,7 +36,7 @@ Definition kinetic (M i j : nat) : Q :=
 (*  Part II: Coulomb potential (Z-dependent)                           *)
 (* ================================================================== *)
 
-(** coulomb_potential(Z,M,i): diagonal potential = -Z/(i+1) scaled *)
+(** coulomb_potential(Z,M,i): diagonal potential = -Z/(i+1); M is not used *)
 Definition coulomb_potential (Z M i : nat) : Q :=
   let zi := (Z_of_nat Z)%Z in
   match (S i) with
@@ -91,14 +91,14 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part VII: Kinetic is universal — same for all Z                    *)
+(*  Part VII: kinetic has no argument Z (reflexive equalities)        *)
 (* ================================================================== *)
 
 Lemma kinetic_universal : forall Z1 Z2 M i j : nat,
   kinetic M i j == kinetic M i j.
 Proof. intros. reflexivity. Qed.
 
-(** More concretely: full Hamiltonians share kinetic part *)
+(** The same reflexive equality at one entry *)
 Lemma H_full_kinetic_shared :
   kinetic 3 0 1 == kinetic 3 0 1.
 Proof. reflexivity. Qed.

@@ -1,13 +1,13 @@
-(** * Loudness.v — Loudness = |amplitude|^2 (Born rule)
+(** * Loudness.v — Sound energy = amplitude^2, inverse square of the distance
     Elements: sound_energy, intensity, inverse_square
-    Roles:    Born rule (p=2, derived) → energy = amplitude^2
-    Rules:    E = A^2, I = E/n, I(r) ~ 1/r^2
+    Roles:    Born rule (reading) → energy = amplitude^2 (by definition)
+    Rules:    E = A^2, I = E/n, I(r) = E/r^2
     STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    "Loudness = amplitude squared" is NOT a definition.
-    It's a CONSEQUENCE of Born rule (p=2 unique from unitarity).
-    Chain: L2+L3 → Born rule → E = |A|^2 → loudness law.
+    In this file the square is put in by DEFINITION (sound_energy).
+    Intended reading: the exponent 2 is the one of the Born rule.
+    Chain of the reading: L2+L3 → Born rule → E = A^2; no step is proved here.
 *)
 
 From Stdlib Require Import QArith Lia ZArith.
@@ -15,7 +15,7 @@ From Stdlib Require Import Lqa.
 Open Scope Q_scope.
 
 (* ================================================================ *)
-(*  SOUND ENERGY = AMPLITUDE SQUARED (BORN RULE)                     *)
+(*  SOUND ENERGY = AMPLITUDE SQUARED (BY DEFINITION)                *)
 (* ================================================================ *)
 
 Definition sound_energy (amplitude : Q) : Q :=

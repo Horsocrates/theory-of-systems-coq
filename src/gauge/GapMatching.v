@@ -1,18 +1,18 @@
 (* ========================================================================= *)
-(*        GAP MATCHING — RG via Eigenvalue Gap Matching                       *)
+(*  GAP MATCHING — Inverting the 2×2 Gap                                     *)
 (*                                                                            *)
-(*  The non-perturbative RG map at stage k:                                   *)
+(*  Map at stage k, set by definition:                                       *)
 (*    RG_k(β) = β' such that g₂(β') = g_{2^k}(β)                          *)
-(*                                                                            *)
+(*  where g_{2^k}(β) := g₂(β)/2^k (gap_lower_N, LargerLattice.v)             *)
 (*  Since g₂(β) = mass_gap_2x2(β) = 2 - β/4 is invertible:                *)
 (*    g₂(β') = v  ↔  β' = 4(2 - v) = 8 - 4v                              *)
 (*    RG_k(β) = 8 - 4 · g_{2^k}(β)                                        *)
 (*                                                                            *)
-(*  This is EXACT: no approximation, no perturbative expansion.              *)
+(*  The inversion of the linear function g₂ is exact.                        *)
 (*  Defined for each finite k via a finite computation.                       *)
-(*  The PROCESS {RG_k} is our exact non-perturbative RG.                     *)
+(*  That g_{2^k} is the gap of a lattice with 2^k sites is not proved here.  *)
 (*                                                                            *)
-(*  STATUS: ~26 Qed, 0 Admitted                                              *)
+(*  STATUS: 20 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
@@ -92,7 +92,7 @@ Proof. unfold gap_inverse. unfold Qeq. simpl. lia. Qed.
 (*  PART II: Exact RG definition                                              *)
 (* ========================================================================= *)
 
-(** ★ Exact non-perturbative RG map at stage k ★
+(** ★ Map at stage k, set by definition from the number gap_lower_N ★
     RG_k(β) = gap_inverse(gap_lower_N(K, 2^k, β))
             = 8 - 4·gap_lower_N(K, 2^k, β)
             = 8 - (8-β)/2^k  (simplified) *)
@@ -201,7 +201,7 @@ Proof.
   intros K k beta. destruct (exact_rg K k beta) as [num den]. exists num, den. reflexivity.
 Qed.
 
-(** exact_rg differs from Gaussian rg_map_quadratic in general *)
+(** exact_rg is not the map 4β/(1+β): at k = 1, β = 3 the values are 11/2 and 3 *)
 Lemma gap_matching_vs_gaussian :
   ~ (forall K k beta, exact_rg K k beta == rg_map_quadratic beta).
 Proof.
@@ -260,7 +260,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~26 Qed, 0 Admitted                                                       *)
+(*  20 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: gap_inverse_correct, gap_inverse_correct_rev,                    *)
 (*          gap_inverse_range, gap_inverse_decreasing,                        *)

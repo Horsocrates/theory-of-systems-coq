@@ -1,8 +1,8 @@
-(** * GrapheneDOS.v — Density of states for graphene
+(** * GrapheneDOS.v — The rule D(E) = |E| for graphene, a few values
 
-    Elements: DOS proportional to |E| near Dirac point, carrier density
+    Elements: D(E) = |E| near the Dirac point (taken as given), carrier density
     Roles:    vanishing DOS at E=0 -> semimetal character
-    Rules:    D(0) = 0 (Dirac); D symmetric; carrier density ~ E_F^2
+    Rules:    D(0) = 0; D(1) = D(-1); carrier density E_F^2/2 by definition
     Status:   verified | electronic structure
 
     STATUS: 12 Qed, 0 Admitted, 0 axioms
@@ -58,7 +58,7 @@ Proof.
   unfold dos_graphene, dos_metal. rewrite Qabs_0. vm_compute. reflexivity.
 Qed.
 
-(** Carrier density: n(E_F) = E_F^2 / 2 (integrated DOS) *)
+(** Carrier density: n(E_F) = E_F^2 / 2 (meant as the integral of |E|, not proved) *)
 Definition carrier_density (E_F : Q) : Q := E_F * E_F / 2.
 
 (** No carriers at charge neutrality *)
@@ -69,10 +69,10 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem carrier_at_1 : carrier_density 1 == 1 # 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Carrier density increases with E_F *)
+(** Carrier density at 1 is larger than at 1/2 *)
 Theorem carrier_increases : carrier_density (1 # 2) < carrier_density 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Carrier density positive for E_F > 0 *)
+(** Carrier density is positive at E_F = 1 *)
 Theorem carrier_positive : 0 < carrier_density 1.
 Proof. vm_compute. reflexivity. Qed.

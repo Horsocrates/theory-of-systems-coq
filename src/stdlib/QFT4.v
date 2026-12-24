@@ -1,7 +1,7 @@
-(** * QFT4.v — Quantum Fourier Transform for N=4
-    Elements: qft4 power table, roots of unity mod 4, QFT matrix
-    Roles:    Connect modular arithmetic to quantum phase structure
-    Rules:    omega^{jk mod 4} encodes QFT; power table verified
+(** * QFT4.v — Exponents and real row sums of the 4-point Fourier transform
+    Elements: qft4_power (j*k mod 4), phase_val (real part of i^p), row sums
+    Roles:    j*k mod 4 is the exponent of omega = i in the entry (j,k)
+    Rules:    8 entries of the exponent table, its symmetry, sums of rows 0 and 1
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -65,7 +65,7 @@ Qed.
 (*  Row sums encode interference                                       *)
 (* ================================================================== *)
 
-(* Phase value: omega^p where omega = i *)
+(* Real part of omega^p where omega = i; the imaginary part is not recorded *)
 Definition phase_val (p : nat) : Q :=
   match Nat.modulo p 4%nat with
   | O => 1           (* omega^0 = 1 *)

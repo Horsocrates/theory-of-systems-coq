@@ -1,7 +1,7 @@
 (** * GaussianSpiral.v — Fibonacci spiral as Gaussian integer trajectory
-    Elements: fib_Q, norm_multiplicative, spiral growth on Z[i]
-    Roles:    Spiral points are Gaussian integers; norms multiply (Brahmagupta)
-    Rules:    |z·w|² = |z|²·|w|²; r²(K) = F(2K+1) pattern
+    Elements: fib_Q, two product instances, squared distances of the spiral
+    Roles:    Instances of the Brahmagupta identity; points of the spiral on Z²
+    Rules:    Exact values; the identity |z·w|² = |z|²·|w|² is checked at two pairs
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -43,7 +43,7 @@ Lemma fib_Q_5 : fib_Q 5 == 5.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART II: NORM MULTIPLICATIVITY (Brahmagupta-Fibonacci)             *)
+(*  PART II: TWO INSTANCES OF THE BRAHMAGUPTA-FIBONACCI IDENTITY      *)
 (* ================================================================== *)
 
 (* (a²+b²)(c²+d²) = (ac-bd)² + (ad+bc)²  — concrete instance *)
@@ -58,7 +58,7 @@ Lemma norm_multiplicative_2 :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART III: SPIRAL SQUARED DISTANCE = FIBONACCI                      *)
+(*  PART III: SPIRAL SQUARED DISTANCE AT STEP 4 IS 5                  *)
 (* ================================================================== *)
 
 Lemma r_sq_4_is_5 : spiral_r_sq 4 = 5%Z.
@@ -67,7 +67,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma five_factors : 2*2 + 1*1 == 5.
 Proof. vm_compute. reflexivity. Qed.
 
-(* Growth: r² increases monotonically *)
+(* Growth: two comparisons; r²(2) = r²(3) = 2, so not every step grows *)
 Lemma spiral_growth_1_2 : (spiral_r_sq 1 < spiral_r_sq 2)%Z.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -75,7 +75,7 @@ Lemma spiral_growth_2_4 : (spiral_r_sq 2 < spiral_r_sq 4)%Z.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART IV: FIBONACCI SUM-OF-SQUARES IDENTITY                        *)
+(*  PART IV: SUMS OF SQUARES F(n)² + F(n+1)² AT n = 2 AND n = 3       *)
 (* ================================================================== *)
 
 (* F(n)² + F(n+1)² = F(2n+1) for n=2: F(2)²+F(3)² = 1+4 = 5 = F(5) *)

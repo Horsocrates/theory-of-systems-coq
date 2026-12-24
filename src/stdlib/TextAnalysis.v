@@ -5,7 +5,7 @@
     Elements: tokens (nat), documents (list nat), term frequencies (Q)
     Roles:    token -> Term, document -> Collection, frequency -> Weight
     Rules:    bag-of-words model (constitution), frequency counting
-    Status:   relevant | irrelevant | ambiguous
+    Status:   relevant | irrelevant | ambiguous (names only, not defined here)
 
     STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -167,7 +167,7 @@ Proof.
     destruct (Nat.eqb h tok); lia.
 Qed.
 
-(** 15. dot_Q_comm *)
+(** 15. dot_Q_comm, for vectors of length two *)
 Lemma dot_Q_comm : forall a b c d,
   dot_Q [a; b] [c; d] == dot_Q [c; d] [a; b].
 Proof.

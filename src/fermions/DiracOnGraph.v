@@ -26,8 +26,8 @@ Import ListNotations.
 Open Scope Q_scope.
 
 (* ================================================================= *)
-(* Dirac eigenvalue squared: (k/N)^2 + m^2                          *)
-(* On a cyclic graph of N vertices, momentum k gives eigenvalue k/N  *)
+(* Dirac eigenvalue squared: (k/N)^2 + m^2, a posited formula        *)
+(* (on a cycle k and N-k would give equal values; here they do not)  *)
 (* ================================================================= *)
 
 Definition dirac_eigenvalue_sq (k N : nat) (m : Q) : Q :=
@@ -54,8 +54,8 @@ Theorem massive_gap :
 Proof. unfold dirac_eigenvalue_sq. vm_compute. reflexivity. Qed.
 
 (* ================================================================= *)
-(* Theorem 3: Doubler at k=2, N=4 is heavy (E^2 = 1/4)             *)
-(* Nielsen-Ninomiya: lattice doublers get large eigenvalues          *)
+(* Theorem 3: Value at k=2, N=4, m=0: E^2 = 1/4                      *)
+(* (this formula has no doubler; Nielsen-Ninomiya: they are forced)  *)
 (* ================================================================= *)
 
 Theorem doubler_heavy :
@@ -135,7 +135,7 @@ Proof.
 Qed.
 
 (* ================================================================= *)
-(* Theorem 10: N=4 has exactly the expected spectrum                *)
+(* Theorem 10: the four values of the formula at N=4, m=0            *)
 (* ================================================================= *)
 
 Theorem n4_spectrum_check :

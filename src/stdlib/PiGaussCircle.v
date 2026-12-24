@@ -1,6 +1,6 @@
-(** * PiGaussCircle.v — π from Gauss circle problem (lattice point counting)
+(** * PiGaussCircle.v — Lattice points in a circle (Gauss circle problem), R = 0..4
     Elements: count_row, count_all, lattice_count, pi_lattice
-    Roles:    lattice_count(R) / R² → π as R → ∞
+    Roles:    lattice_count(R) / R²; π is its role-limit (known, not proved here)
     Rules:    count integer lattice points inside circle of radius R
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
@@ -88,15 +88,15 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma pi_lattice_3 : pi_lattice 3 == 29#9.
 Proof. vm_compute. reflexivity. Qed.
 
-(** R=4: 49/16 ≈ 3.0625 *)
+(** R=4: 49/16 = 3.0625 *)
 Lemma pi_lattice_4 : pi_lattice 4 == 49#16.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Convergence: pi_lattice gets closer to π ≈ 3.14159 *)
+(** One comparison: 5 > 13/4 (the ratio is not monotone: 3.0625 at R=4, 3.24 at R=5) *)
 Lemma pi_lattice_decreasing_1_2 : pi_lattice 1 > pi_lattice 2.
 Proof. unfold Qlt. vm_compute. reflexivity. Qed.
 
-(** Bounded below by 3 for R ≥ 2 *)
+(** At R = 2 the ratio is above 3 (one value) *)
 Lemma pi_lattice_2_above_3 : 3 < pi_lattice 2.
 Proof. unfold Qlt. vm_compute. reflexivity. Qed.
 

@@ -1,11 +1,11 @@
 (* ========================================================================= *)
-(*        CONFINEMENT CORRECTION — No RG-compatible correction saves gap    *)
+(*  CONFINEMENT CORRECTION — A halving gap has no positive floor             *)
 (*                                                                           *)
-(*  Defines confinement correction, RG-compatibility condition,              *)
-(*  proves no compatible correction preserves a positive mass gap.           *)
-(*  Also: string tension paradox (σ > 0 at β=8 but gap = 0).               *)
+(*  Defines a correction δ(k), the condition that the corrected gap halves,  *)
+(*  and proves: such a δ does not stay above any m > 0 (for 0 < β < 8).      *)
+(*  Also two numbers at β=8: string tension 3/32 and SU(2) gap 0.            *)
 (*                                                                           *)
-(*  STATUS: ~24 Qed, 0 Admitted                                             *)
+(*  STATUS: 18 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -67,10 +67,10 @@ Qed.
 (*  PART II: RG compatibility                                                *)
 (* ========================================================================= *)
 
-(** An RG-compatible correction satisfies the halving recurrence:
+(** The condition named rg_compatible, set by definition:
     The modified gap at stage k+1 is half the modified gap at stage k.
     This means: su2_gap(k+1) + delta(k+1) = (su2_gap(k) + delta(k))/2
-    i.e., delta(k+1) = (su2_gap(k) + delta(k))/2 - su2_gap(k+1) *)
+    The correction δ = 0 does not satisfy it: the SU(2) gap itself does not halve *)
 Definition rg_compatible (beta : Q) (delta : nat -> Q) : Prop :=
   forall k, delta (S k) == (su2_gap_at_k beta k + delta k) * (1#2) -
             su2_gap_at_k beta (S k).
@@ -173,7 +173,7 @@ Qed.
 (*  PART III: The impossibility theorem                                       *)
 (* ========================================================================= *)
 
-(** ★ No RG-compatible correction can preserve a positive mass gap ★ *)
+(** ★ If the corrected gap halves at every step, δ does not stay above any m > 0 ★ *)
 Theorem no_compatible_gap : forall beta m,
   0 < beta -> beta < 8 -> 0 < m ->
   ~ exists delta, rg_compatible beta delta /\ preserves_gap delta m.
@@ -202,7 +202,7 @@ Proof.
   specialize (Hbound (k0 + N)%nat). lra.
 Qed.
 
-(** Corollary: any correction that preserves gap must break RG *)
+(** Corollary: with a correction bounded below by m > 0 the corrected gap does not halve *)
 Theorem correction_must_break_rg : forall beta delta m,
   0 < beta -> beta < 8 -> 0 < m ->
   preserves_gap delta m ->
@@ -213,7 +213,7 @@ Proof.
   exists delta. split; assumption.
 Qed.
 
-(** Structural: either modify correction or modify RG *)
+(** The same statement once more *)
 Theorem correction_or_new_rg :
   (* No RG-compatible correction works *)
   forall beta m, 0 < beta -> beta < 8 -> 0 < m ->
@@ -239,16 +239,16 @@ Proof.
   assert (H := tension_at_8). lra.
 Qed.
 
-(** The paradox: string tension > 0 but mass gap = 0 at β=8 *)
+(** Two numbers at β=8 from two definitions: the string tension 3/32 and the gap 0 *)
 Theorem tension_gap_paradox :
   0 < string_tension 8 /\ su2_mass_gap 8 == 0.
 Proof.
   split; [exact tension_positive_at_8 | exact su2_gap_at_8].
 Qed.
 
-(** Model inconsistency at the critical point *)
+(** The same two numbers once more; no contradiction is derived from them *)
 Theorem model_inconsistency :
-  (* String tension positive but mass gap zero at critical coupling *)
+  (* String tension formula positive, SU(2) gap zero at β=8 *)
   0 < string_tension 8 /\ su2_mass_gap 8 == 0.
 Proof.
   exact tension_gap_paradox.
@@ -273,7 +273,7 @@ Proof.
   exact su2_gap_at_8.
 Qed.
 
-(** Three mechanisms missing from our model *)
+(** Two facts on the gap of the model along the orbit *)
 Theorem three_mechanisms_missing :
   (* Our model: gap vanishes at β=8 but gap positive at every finite step *)
   (forall beta eps, 0 < beta -> beta < 8 -> 0 < eps ->
@@ -304,7 +304,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~24 Qed, 0 Admitted                                                       *)
+(*  18 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: modified_gap_lower, preserves_gap_positive,                      *)
 (*          modified_gap_at_0 (3)                                            *)

@@ -1,8 +1,8 @@
-(** * ErrorCorrectionQ.v — Quantum error correction: stabilizers and codes
+(** * ErrorCorrectionQ.v — Two sign tables and two typed-in code distances
 
-    Elements: stabilizer matrices for 3-qubit repetition code, code distances
-    Roles:    stabilizers detect errors without measuring data
-    Rules:    surface code distance = K; repetition code distance = 1
+    Elements: sign tables rep_stab1, rep_stab2 of 8 entries, code distances
+    Roles:    signs meant for a 3-bit repetition code; correction is a horizon
+    Rules:    distances are set by definition: K (surface) and 1 (repetition)
     Status:   verified | quantum error correction
 
     STATUS: 12 Qed, 0 Admitted, 0 axioms
@@ -12,8 +12,8 @@
 From Stdlib Require Import QArith Qabs Lqa Bool ZArith Lia.
 Open Scope Q_scope.
 
-(** 3-qubit repetition code stabilizer S1 = Z_1 Z_2 (8x8)
-    S1 = diag(1,1,-1,-1,1,1,-1,-1) in computational basis *)
+(** Signs (1,1,-1,-1,1,1,-1,-1): this is Z_2, the sign of the middle bit.
+    The stabilizer Z_1 Z_2 would be diag(1,1,-1,-1,-1,-1,1,1) *)
 Definition rep_stab1 (i : nat) : Q :=
   match i with
   | O => 1
@@ -27,8 +27,8 @@ Definition rep_stab1 (i : nat) : Q :=
   | _ => 0
   end.
 
-(** 3-qubit repetition code stabilizer S2 = Z_2 Z_3 (8x8)
-    S2 = diag(1,-1,1,-1,1,-1,1,-1) in computational basis *)
+(** Signs (1,-1,1,-1,1,-1,1,-1): this is Z_3, the sign of the last bit.
+    The stabilizer Z_2 Z_3 would be diag(1,-1,-1,1,1,-1,-1,1) *)
 Definition rep_stab2 (i : nat) : Q :=
   match i with
   | O => 1
@@ -44,10 +44,10 @@ Definition rep_stab2 (i : nat) : Q :=
 
 (** ---- Code distances ---- *)
 
-(** Repetition code: distance 1 (detects but doesn't correct in this simple model) *)
+(** The constant 1, set by definition; no distance is computed *)
 Definition code_distance_chain (K : nat) : nat := 1%nat.
 
-(** Surface code: distance = lattice size K *)
+(** The number K, set by definition; no surface code is built *)
 Definition code_distance_surface (K : nat) : nat := K.
 
 Theorem surface_better : forall K : nat,
@@ -71,11 +71,11 @@ Proof. reflexivity. Qed.
 
 (** ---- Stabilizer properties ---- *)
 
-(** S1 and S2 agree (commute) at position 0: both are +1 *)
+(** The two signs at position 0 are equal *)
 Theorem stab_commute_0 : rep_stab1 0%nat == rep_stab2 0%nat.
 Proof. vm_compute. reflexivity. Qed.
 
-(** S1 and S2 agree at position 7: both are -1 *)
+(** The two signs at position 7 are equal (both -1 in these tables) *)
 Theorem stab_commute_7 :
   rep_stab1 7%nat == rep_stab2 7%nat.
 Proof. vm_compute. reflexivity. Qed.
@@ -92,7 +92,7 @@ Theorem stab_differ_1 :
   rep_stab1 1%nat == 1 /\ rep_stab2 1%nat == -(1).
 Proof. split; vm_compute; reflexivity. Qed.
 
-(** Surface code grows linearly *)
+(** The typed-in distance K grows with K *)
 Theorem surface_grows : forall K1 K2 : nat,
   (K1 < K2)%nat ->
   (code_distance_surface K1 < code_distance_surface K2)%nat.
@@ -102,7 +102,7 @@ Proof. intros. unfold code_distance_surface. lia. Qed.
 Theorem stab2_sq_1 : rep_stab2 1%nat * rep_stab2 1%nat == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Syndrome identifies error: different S1*S2 products at different positions *)
+(** Products of the two signs: 1 at position 0 and -1 at position 1 *)
 Theorem syndrome_identifies :
   rep_stab1 0%nat * rep_stab2 0%nat == 1 /\
   rep_stab1 1%nat * rep_stab2 1%nat == -(1).

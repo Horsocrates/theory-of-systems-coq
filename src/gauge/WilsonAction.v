@@ -5,7 +5,7 @@
 (*  Boltzmann weight: w[g] = 1 - S[g]  (1st order).                         *)
 (*  Hessian for 1-plaquette case: 2×2 matrix with eigenvalues 0 and 2β.     *)
 (*                                                                            *)
-(*  STATUS: ~18 Qed, 0 Admitted                                              *)
+(*  STATUS: 12 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
@@ -34,7 +34,7 @@ From ToS Require Import gauge.GaugeField.
 Definition boltzmann_weight (N : nat) (beta : Q) (g : GaugeConfig N) : Q :=
   1 - wilson_action_quad N beta g.
 
-(** At zero config: weight = 1 (maximum) *)
+(** At zero config: weight = 1 *)
 Lemma boltzmann_at_vacuum : forall N beta,
   boltzmann_weight N beta (zero_config N) == 1.
 Proof.
@@ -138,7 +138,7 @@ Definition cos_approx_2 (theta : Q) : Q := 1 - theta * theta / 2.
 Lemma cos_approx_at_zero : cos_approx_2 0 == 1.
 Proof. unfold cos_approx_2, Qdiv. unfold Qeq; simpl; lia. Qed.
 
-(** Vacuum is minimum: zero config has action 0, all others ≥ 0 *)
+(** The zero config has action 0 (that the others have >= 0: not stated) *)
 Lemma vacuum_is_minimum : forall N beta,
   0 < beta ->
   wilson_action_quad N beta (zero_config N) == 0.
@@ -182,7 +182,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~14 Qed, 0 Admitted                                                       *)
+(*  12 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: boltzmann_at_vacuum, boltzmann_gauge_invariant (2)                *)
 (*  Part II: coupling_dichotomy (1)                                           *)

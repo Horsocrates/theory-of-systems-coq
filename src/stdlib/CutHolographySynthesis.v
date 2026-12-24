@@ -1,7 +1,7 @@
 (* CutHolographySynthesis.v *)
-(* Elements: graph cuts, entropy bounds, entanglement, Bekenstein area law *)
-(* Roles: synthesis combines cut theory with holographic entropy bounds *)
-(* Rules: area law emerges from gapped transfer matrices on lattices *)
+(* Elements: graph cuts, typed-in eigenvalue ratios, boundary and volume counts *)
+(* Roles: synthesis puts numbers about cuts and boundaries side by side *)
+(* Rules: exact computation; the area law itself is not proved here *)
 
 From Stdlib Require Import QArith.
 From Stdlib Require Import List.
@@ -17,7 +17,7 @@ Open Scope Q_scope.
 (** * Graph structure: cuts encode information *)
 
 Theorem cuts_encode_information :
-  (* P4 path graph: all singleton cuts have size 1 (min-cut = connectivity) *)
+  (* P4 path graph: the cut separating the end vertex 0 has size 1 *)
   cut_size S_0 P4_edges == 1 /\
   (* C3 cycle: higher connectivity means larger cuts *)
   cut_size S_0 C3_edges == 2 /\
@@ -41,14 +41,14 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** * Area law: boundary, not volume, controls entropy *)
+(** * Boundary and volume of the 10 by 10 grid; two typed-in ratios *)
 
 Theorem area_law_from_gap :
-  (* Gapped system has finite correlation length *)
+  (* The typed-in ratio 289/384 lies between 0 and 1 *)
   0 < ising_ratio_beta1 /\ ising_ratio_beta1 < 1 /\
   (* Boundary is sublinear in volume *)
   (grid_boundary 10 < grid_volume 10)%nat /\
-  (* Eigenvalue ratio gives entanglement *)
+  (* The typed-in ratio 28/37 lies between 0 and 1 *)
   0 < eigen_ratio /\ eigen_ratio < 1.
 Proof.
   split. { exact ising_ratio_beta1_pos. }
@@ -58,7 +58,7 @@ Proof.
   exact eigen_ratio_lt_1.
 Qed.
 
-(** * Entanglement from Green's function *)
+(** * The value (1 + q)/2 at the typed-in ratio q = 28/37 *)
 
 Theorem entanglement_from_transfer :
   (* p(L=1) is concrete *)
@@ -70,18 +70,18 @@ Proof.
   exact S_L1.
 Qed.
 
-(** * Grand synthesis: cuts + area law + entanglement *)
+(** * Summary: cuts, typed-in ratios, boundary count *)
 
 Theorem cut_holography_grand_synthesis :
   (* 1. Graph cuts encode structural information *)
   (forall i j, P4_adj i j == P4_adj j i) /\
   (* 2. Entropy bounded by edges *)
   (graph_entropy 4 <= num_edges K4_edges)%nat /\
-  (* 3. Gapped systems obey area law *)
+  (* 3. The typed-in ratio 289/384 is positive *)
   0 < ising_ratio_beta1 /\
-  (* 4. Entanglement from eigenvalue ratios *)
+  (* 4. The typed-in ratio 28/37 is positive *)
   0 < eigen_ratio /\
-  (* 5. Boundary < volume (holographic principle) *)
+  (* 5. Boundary 40 < volume 100 for the 10 by 10 grid *)
   (grid_boundary 10 < grid_volume 10)%nat.
 Proof.
   split. { exact P4_adj_sym. }
@@ -91,7 +91,7 @@ Proof.
   exact volume_exceeds_boundary_10.
 Qed.
 
-(** * Bekenstein entropy bound is concrete *)
+(** * Boundary 2 of a path times the typed-in inverse length 71/250 *)
 
 Theorem bekenstein_concrete :
   boundary_times_xi (path_boundary 10) xi_inv_beta1 == 71#125.
@@ -103,21 +103,21 @@ Theorem c3_vs_p4_connectivity :
   cut_size S_0 P4_edges < cut_size S_0 C3_edges.
 Proof. unfold Qlt. vm_compute. reflexivity. Qed.
 
-(** * Connection to P4 (Finite Actuality) *)
+(** * Finite counts (P4, Finite Actuality) *)
 (* In ToS, P4 says all observables are finite processes. *)
-(* The holographic principle is a consequence: *)
-(* - Finite lattice = finite process *)
-(* - Transfer matrix = process operator *)
-(* - Area law = boundary information suffices *)
+(* A holographic principle as its consequence is an intention, not proved here. *)
+(* The theorem below proves: *)
+(* - three edge counts *)
+(* - positivity of one typed-in number and one comparison of powers *)
 
 Theorem p4_holographic_connection :
   (* Finite graphs have finite cuts *)
   num_edges P4_edges = 3%nat /\
   num_edges C3_edges = 3%nat /\
   num_edges K4_edges = 6%nat /\
-  (* Finite correlation length from gap *)
+  (* The typed-in inverse length 71/250 is positive *)
   0 < xi_inv_beta1 /\
-  (* Finite entanglement from finite ratio *)
+  (* The second power of 28/37 is below the first *)
   qpow_ent ising_ratio_b1 (S (S O)) < qpow_ent ising_ratio_b1 (S O).
 Proof.
   split. { exact P4_num_edges. }

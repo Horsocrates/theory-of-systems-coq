@@ -1,7 +1,7 @@
-(** * PiOriginsSynthesis.v — Grand synthesis: π appears everywhere because Distinction is binary
-    Elements: all Pi origin files united
-    Roles:    Distinction → binary → L₂ → SO(2) → π in geometry, probability, analysis
-    Rules:    6 independent routes to π, all rooted in the number 2
+(** * PiOriginsSynthesis.v — One value from each of five computations that lead to π
+    Elements: values taken from the Pi origin files
+    Roles (intended): Distinction → binary → L₂ → SO(2) → π; no step of this chain is proved here
+    Rules:    exact computation of five values; the number of sides of a distinction is typed in as 2
     Status:   Stdlib
     STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -19,7 +19,7 @@ From ToS Require Import stdlib.PiRandomWalk.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  ALL ROUTES TO π                                                    *)
+(*  ONE VALUE FROM EACH ROUTE                                         *)
 (* ================================================================== *)
 
 (** Route 1: Basel (ζ(2) = π²/6) — from PiBasel.v *)
@@ -38,7 +38,7 @@ Proof. exact pi_lattice_3. Qed.
 Theorem route_lp : lp_lattice_count 2 3 = 29%Z.
 Proof. exact l2_count_3. Qed.
 
-(** Route 5: Random walk (1/KP² → π) — from PiRandomWalk.v *)
+(** Route 5: Random walk, P = return_prob K; 1/(K·P²) has the role-limit π (textbook) *)
 Theorem route_random_walk : return_prob 3 == 5#16.
 Proof. exact return_prob_3. Qed.
 
@@ -46,12 +46,12 @@ Proof. exact return_prob_3. Qed.
 (*  THE GRAND THEOREM                                                  *)
 (* ================================================================== *)
 
-(** All six routes to π are computable, concrete, and Qed-verified.
-    The common thread: the number 2 from Distinction (A|¬A).
+(** Five values, computed and Qed-verified; the Gaussian route is not in the theorem.
+    What the number 2 has to do with each of them is an observation, not a theorem:
     - Basel: 1/n² series (quadratic denominators)
     - Archimedes: doubling polygon sides
     - Gauss circle: m² + n² ≤ R² (L₂ norm)
-    - Lp: |x|^2 + |y|^2 ≤ R^2 (p=2 is special)
+    - Lp: |x|^2 + |y|^2 ≤ R^2 (for p=2 the same count as Gauss circle)
     - Gaussian: e^{-n²} (quadratic exponent)
     - Random walk: binary choice at each step → C(2K,K)/4^K *)
 

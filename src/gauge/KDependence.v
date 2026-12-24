@@ -1,14 +1,14 @@
 (* ========================================================================= *)
 (*        K-DEPENDENCE — Mass Gap vs Discretization Fineness                *)
 (*                                                                           *)
-(*  Attack 2: At K=2, gap(8) = 0. At K=3, gap(8) > 0.                     *)
-(*  The gap=0 at β=8 is a K=2 ARTIFACT.                                    *)
+(*  Attack 2: at β=8 the K=2 gap is 0; for K=3 the number 16/9 - 3/2 > 0.    *)
+(*  Two values of K at one β are compared; larger K: horizon.                *)
 (*                                                                           *)
 (*  Strategy: Build 3×3 transfer matrix functionally.                       *)
 (*  Show (1,0,-1) is eigenvector with eigenvalue 16/9.                     *)
 (*  Restricted 2×2 char poly: p(λ)=λ²-(11/9)λ-32/81.                    *)
-(*  p(3/2) = 7/324 > 0 → both restricted roots < 3/2.                    *)
-(*  Gap ≥ 16/9 - 3/2 = 5/18 > 0.                                         *)
+(*  p(0) < 0 and p(3/2) = 7/324 > 0; hence (argued in comments, not a        *)
+(*  theorem here) both roots of p are < 3/2, and 16/9 - 3/2 = 5/18.          *)
 (*                                                                           *)
 (*  STATUS: ~30 Qed, 0 Admitted                                             *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
@@ -188,15 +188,15 @@ Proof.
   assert (H := char_poly_at_16_9). rewrite H. lra.
 Qed.
 
-(** ★ Both roots of restricted poly are < 3/2 ★
-    Proof: p(0) < 0, p(3/2) > 0 → one root in (0, 3/2).
-    Product of roots = -32/81 < 0 → roots have opposite signs.
-    So negative root < 0 < 3/2, and positive root < 3/2 (from p(3/2) > 0).
+(** ★ The sign of the restricted polynomial at 3/2 ★
+    Why it matters (the argument is not formalized here):
+    p(0) < 0 and p(3/2) > 0 → one root in (0, 3/2).
+    Product of roots = -32/81 < 0 → the other root is negative.
     Both roots < 3/2. *)
 Theorem restricted_roots_lt_3_2 :
-  (* Both roots of p(λ) = λ² - (11/9)λ - 32/81 are < 3/2 *)
-  (* Since p(3/2) > 0 and leading coefficient > 0, both roots < 3/2 *)
-  (* (A monic quadratic is positive outside its roots) *)
+  (* The statement: p(λ) = λ² - (11/9)λ - 32/81 is positive at 3/2. *)
+  (* The sign at 3/2 alone does not place the roots: *)
+  (* p(0) < 0 is needed too, see char_poly_at_0_negative *)
   0 < char_poly_restricted (3#2).
 Proof. exact char_poly_at_3_2_positive. Qed.
 
@@ -206,10 +206,10 @@ Theorem eigenvalue_16_9_not_restricted_root :
   0 < char_poly_restricted (16#9).
 Proof. exact char_poly_at_16_9_positive. Qed.
 
-(** ★ K=3 GAP AT β=8 ≥ 5/18 > 0 ★
+(** ★ THE NUMBER 16/9 - 3/2 IS POSITIVE ★
     Eigenvalue 16/9 from (1,0,-1).
-    Both restricted eigenvalues < 3/2.
-    Gap = 16/9 - max(restricted eigenvalues) ≥ 16/9 - 3/2 = 5/18 *)
+    3/2 bounds the restricted eigenvalues (argued above, not a theorem).
+    The gap of the 3×3 matrix itself is not defined in the file. *)
 Theorem t3_gap_at_8 : 0 < (16#9) - (3#2).
 Proof. lra. Qed.
 
@@ -223,7 +223,7 @@ Proof. lra. Qed.
 Theorem k2_vs_k3_at_8 :
   (* K=2: gap = 0 (eigenvalues coincide) *)
   mass_gap_2x2 8 == 0 /\
-  (* K=3: gap ≥ 5/18 > 0 (distinct eigenvalues) *)
+  (* K=3: the number 5/18 = 16/9 - 3/2 is positive *)
   0 < 5#18.
 Proof.
   split.
@@ -231,10 +231,10 @@ Proof.
   - lra.
 Qed.
 
-(** Wall is a K=2 artifact *)
+(** K=2 and K=3 at β=8 *)
 Theorem wall_is_k2_artifact :
-  (* The gap=0 at β=8 is specific to K=2 discretization.
-     K=3 has gap ≥ 5/18 > 0 at β=8. *)
+  (* At K=2 the gap is 0 at β=8; at K=3 the number 16/9 - 3/2 is
+     positive. That this holds for all larger K: horizon. *)
   mass_gap_2x2 8 == 0 /\
   0 < (16#9) - (3#2).
 Proof.
@@ -245,9 +245,9 @@ Qed.
 (*  PART IV: Consequences                                                     *)
 (* ========================================================================= *)
 
-(** Gap survives along RG orbit for K=3 *)
+(** The same two facts at β=8; no RG orbit occurs in the statement *)
 Theorem k3_gap_survives_orbit :
-  (* K=3 gap ≥ 5/18 > 0 while K=2 gap = 0 *)
+  (* The number 5/18 is positive, the K=2 gap is 0 *)
   0 < 5#18 /\ mass_gap_2x2 8 == 0.
 Proof.
   split; [lra | exact gap_vanishes_at_8].
@@ -261,7 +261,7 @@ Theorem k_dependence_main :
   (forall i, (i < 3)%nat -> t3_apply 8 v101 i == (16#9) * v101 i) /\
   (* 3. Restricted polynomial is positive at 3/2 *)
   0 < char_poly_restricted (3#2) /\
-  (* 4. K=3 gap ≥ 5/18 > 0 at β=8 *)
+  (* 4. The number 5/18 is positive *)
   0 < 5#18.
 Proof.
   split; [exact gap_vanishes_at_8 |].
@@ -279,16 +279,16 @@ Proof.
   split; [exact eigenvec_101_eigenvalue | exact char_poly_at_3_2_positive].
 Qed.
 
-(** Large K structural result *)
+(** The same difference for K=3; large K does not occur *)
 Theorem large_K_gap_structural :
-  (* K=3 gap result: eigenvalue 16/9 minus restricted root bound *)
+  (* Eigenvalue 16/9 minus the bound 3/2 *)
   0 < (16#9) - (3#2).
 Proof. lra. Qed.
 
 (** ★ K-DEPENDENCE RESULT ★ *)
 Theorem k_dependence_result :
-  (* Attack 2 shows: the wall (gap=0 at β=8) is a K=2 artifact.
-     K=3 has gap ≥ 5/18 > 0 at β=8.
+  (* At β=8 the K=2 gap is 0, and for K=3 the number
+     16/9 - 3/2 = 5/18 is positive.
      The mass gap question reduces to:
      does gap(K, 8) stay bounded below as K → ∞? *)
   mass_gap_2x2 8 == 0 /\

@@ -1,5 +1,5 @@
 (** * LucasFibonacci.v — the Lucas numbers and the √5 Pell form L_n²−5F_n²=4(−1)ⁿ.  The
-      Lucas–Fibonacci pair is the integer solution sequence of the "Pell equation for √5"
+      Lucas–Fibonacci pair gives integer solutions of the "Pell equation for √5"
       (the ℤ[φ] norm form), and L_n/F_n → √5 with error ±4 that is NEVER 0 — so √5 is a
       role-limit.  This completes the surd–Pell triple: √2↔(x²−2y²=±1) (FinitistQM),
       √3↔(x²−3y²=1) (Sqrt3Pell), √5↔(L²−5F²=±4) (here); a companion to GoldenFibonacci's
@@ -89,8 +89,8 @@ Qed.
 (*  Role-limit: √5 itself is irrational                                  *)
 (* ===================================================================== *)
 
-(** √5 — the limit of L_n/F_n — is irrational (the role-limit; the same √5 as φ and the
-    icosahedron ④). *)
+(** √5 — the role-limit of L_n/F_n — has no rational value: no r in Q with r² = 5 (the same √5
+    as φ and the icosahedron ④; that L_n/F_n converges is not stated as a theorem here). *)
 Theorem sqrt5_role_limit : ~ (exists r : Q, (r * r == 5)%Q).
 Proof. exact sqrt5_not_in_Q. Qed.
 

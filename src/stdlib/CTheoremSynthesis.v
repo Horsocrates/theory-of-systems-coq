@@ -1,6 +1,6 @@
 (** * CTheoremSynthesis.v — Lattice c-theorem synthesis
     Elements: c_theorem_synthesis
-    Roles:    C(K) monotone = Zamolodchikov on lattice
+    Roles:    five values of C(K) do not decrease (Zamolodchikov's theorem is not proved)
     Rules:    C(K) monotone, Pade log approximation artifact at C(2)=1
     Status:   Stdlib
     STATUS: 3 Qed, 0 Admitted, 0 new axioms
@@ -15,19 +15,19 @@ From ToS Require Import stdlib.RGOptimalTransport.
 
 Open Scope Q_scope.
 
-(** LATTICE C-THEOREM
+(** ENTROPY CAPACITY OF A SMALL LATTICE
 
     RESULT: C(K) = entropy capacity at resolution K
-    is monotonically non-decreasing in K.
-    RG flow decreases K, so C decreases.
-    This is the lattice version of Zamolodchikov c-theorem.
+    does not decrease for K = 0, 1, 2, 3, 4.
+    One step from K = 4 to K = 1 lowers C from 4/3 to 2/3.
+    The Zamolodchikov c-theorem is the intended direction, not proved here.
 
     VERIFICATION against 2D CFT:
     For free boson: c = 1.
     For Ising model: c = 1/2.
-    C(2) = 1 under Pade approximation for log. The true entropy
-    of uniform(3) is log2(3) which is approx 1.585. The match
-    C(2) = 1 = c(free boson) is a coincidence of the Pade error,
+    C(2) = 1 under the fraction 2(x-1)/(x+1) in place of ln. The true entropy
+    of uniform(3) is ln(3), approx 1.0986 (numerical value, not a theorem). The match
+    C(2) = 1 = c(free boson) is a coincidence of the approximation,
     not a meaningful identification.
     See BetterLogarithm.v for improved logarithm approximation.
 

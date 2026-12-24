@@ -1,8 +1,8 @@
-(** * BCSGap.v — BCS gap equation via Pade approximant
+(** * BCSGap.v — BCS gap formula with a Pade fraction in place of exp(-x)
 
     Elements: Pade approximant to exp(-x), BCS gap formula
-    Roles:    gap equation -> superconducting order parameter
-    Rules:    Pade decreasing; gap positive for positive coupling
+    Roles:    coupling N_F·V -> gap by the formula (no gap equation is solved)
+    Rules:    Pade fraction decreases at x = 1, 2, 3 (it grows again above x = 3.46)
     Status:   verified | rational approximation
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
@@ -16,7 +16,7 @@ Open Scope Q_scope.
 Definition pade_exp_neg (x : Q) : Q :=
   (12 - 6 * x + x * x) / (12 + 6 * x + x * x).
 
-(** BCS gap: Delta = omega_D * pade(-1/(N_F*V)) *)
+(** Gap: Delta = omega_D * pade_exp_neg(1/(N_F*V)); the known factor 2 is dropped *)
 Definition bcs_gap (N_F V omega_D : Q) : Q :=
   omega_D * pade_exp_neg (1 / (N_F * V)).
 
@@ -36,14 +36,14 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem pade_at_3 : pade_exp_neg 3 == 3 # 39.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Pade decreases: pade(1) > pade(2) > pade(3) *)
+(** Three values decrease: pade(1) > pade(2) > pade(3) *)
 Theorem pade_decreasing_1_2 : pade_exp_neg 2 < pade_exp_neg 1.
 Proof. vm_compute. reflexivity. Qed.
 
 Theorem pade_decreasing_2_3 : pade_exp_neg 3 < pade_exp_neg 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Pade positive for x = 0,1,2,3 *)
+(** Pade positive for x = 1, 2, 3 *)
 Theorem pade_positive_at_1 : 0 < pade_exp_neg 1.
 Proof. vm_compute. reflexivity. Qed.
 

@@ -1,7 +1,7 @@
 (** * HolographicBound.v — Bekenstein Bound and Black Hole Entropy
     Elements: satisfies_holographic_bound, bh_entropy, bh_horizon_area
-    Roles:    Interior entropy bounded by boundary entropy; BH saturates bound
-    Rules:    S_BH = 4pi G M^2; monotone in mass; concrete verification
+    Roles:    An entropy value compared with a bound proportional to the area
+    Rules:    S_BH = 4pi G M^2, typed in; bound checked at M = 1, 2 (not saturated here)
     Status:   complete
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -77,7 +77,7 @@ Proof.
   apply Qmult_le_0_compat; assumption.
 Qed.
 
-(** Monotonicity for concrete values: S_BH(1) < S_BH(2). *)
+(** Two concrete comparisons: S_BH(1) < S_BH(2) and S_BH(2) < S_BH(3). *)
 Lemma bh_entropy_M1_lt_M2 : bh_entropy 1 < bh_entropy 2.
 Proof. unfold bh_entropy, Qlt. simpl. lia. Qed.
 

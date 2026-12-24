@@ -1,23 +1,23 @@
 (** * HilbertConstruction.v — Wightman QFT from Transfer Matrix
-    Elements: WightmanQFT, wqft_at_1, wqft_at_2, wightman_mass_gap
-    Roles:    constructs Hilbert space, Hamiltonian, vacuum from transfer matrix
-    Rules:    full proof terms connecting OS axioms to Wightman framework
-    Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    Elements: WightmanQFT, wqft_at_1, wqft_at_2, wightman_mass_gap_1
+    Roles (intended): constructs Hilbert space, Hamiltonian, vacuum from transfer matrix
+    Rules (intended): full proof terms connecting OS axioms to Wightman framework
+    Status:   the triad is the intent; in the file: a record of parameters and a gap number, no Hilbert space, no fields
+    STATUS: 18 Qed (and one Defined), 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        HILBERT CONSTRUCTION — Wightman QFT from Transfer Matrix            *)
+(*  PARAMETER RECORDS under the names of the Wightman axioms                 *)
 (*                                                                            *)
-(*  The Wightman QFT is EXPLICIT in our case:                                *)
+(*  The picture behind the names (not defined in this file):                 *)
 (*    H = finite basis {|0⟩, |1⟩, ..., |J⟩}                               *)
 (*    ⟨j|k⟩ = δ_{jk} (orthonormal — from diagonal transfer matrix)         *)
 (*    H|j⟩ = E_j|j⟩ where E_j = 1 − t_j/t₀                               *)
 (*    |Ω⟩ = |0⟩ (vacuum = ground state)                                    *)
-(*    Mass gap Δ = E₁ − E₀ > 0                                             *)
-(*                                                                            *)
-(*  STATUS: target ~30 Qed, 0 Admitted                                       *)
+(*  Proved: the number E₁ − E₀ is positive at β = 1 and β = 2.               *)
+(*  A Wightman QFT is not constructed here: a horizon.                       *)
+(*  STATUS: 18 Qed (and one Defined), 0 Admitted                             *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -39,7 +39,7 @@ From ToS Require Import gauge.ReflectionPositivity.
 (*  Part I: Hilbert Space Record  (~10 lemmas)                        *)
 (* ================================================================== *)
 
-(** The physical Hilbert space — a CONCRETE record *)
+(** A record of parameters, the index 0 and the number wqft_gap *)
 Record WightmanQFT := mkWightmanQFT {
   wqft_J : nat;
   wqft_beta : Q;
@@ -83,7 +83,7 @@ Defined.
 (*  Part II: Wightman Axioms (Concrete)  (~12 lemmas)                 *)
 (* ================================================================== *)
 
-(** W1: Hilbert space exists (finite-dimensional) *)
+(** Under the name W1: J ≥ 1, a field of the record *)
 Theorem w1_hilbert_exists : forall (qft : WightmanQFT),
   (1 <= wqft_J qft)%nat.
 Proof. intros. exact (wqft_J_pos qft). Qed.
@@ -102,7 +102,7 @@ Theorem w3_excited_positive_2 : forall J,
   0 < matrix_energy J 2 0 1.
 Proof. exact matrix_excited_positive_2. Qed.
 
-(** W4: Locality — diagonal operators commute trivially *)
+(** Under the name W4: a product of two fractions does not depend on the order *)
 Theorem w4_locality : forall J beta M j k,
   dm_mat_entry (transfer_mat J beta M) j k *
   dm_mat_entry (transfer_mat J beta M) k j ==
@@ -110,12 +110,12 @@ Theorem w4_locality : forall J beta M j k,
   dm_mat_entry (transfer_mat J beta M) j k.
 Proof. intros. ring. Qed.
 
-(** W5: Vacuum uniqueness — ground state non-degenerate *)
+(** Under the name W5: the vacuum index is 0, a field of the record *)
 Theorem w5_vacuum_unique : forall (qft : WightmanQFT),
   wqft_vacuum qft = 0%nat.
 Proof. intros. exact (wqft_vacuum_is_ground qft). Qed.
 
-(** ★ MASS GAP IN WIGHTMAN LANGUAGE ★ *)
+(** ★ The number 1 − t₁/t₀ is positive at β = 1 ★ *)
 Theorem wightman_mass_gap_1 :
   0 < wqft_gap wqft_at_1.
 Proof.
@@ -140,13 +140,13 @@ Qed.
 (*  Part III: OS → Wightman Link  (~8 lemmas)                        *)
 (* ================================================================== *)
 
-(** OS4 → W1: Reflection positivity → Hilbert space *)
+(** The form t₀f₀² + t₁f₁² is nonnegative (restated) *)
 Theorem os4_to_w1 : forall beta f,
   0 <= beta -> beta <= 2 ->
   0 <= rp_inner_matrix 1 beta 0 f.
 Proof. exact reflection_positivity_from_matrix. Qed.
 
-(** OS5 → W5: Cluster → unique vacuum *)
+(** os5_cluster at β = 1 and β = 2, that is t₀ − t₁ > 0 *)
 Theorem os5_to_w5 :
   os5_cluster 1 /\ os5_cluster 2.
 Proof.
@@ -161,7 +161,7 @@ Proof.
   split; [exact matrix_energy_gap_positive_1 | exact matrix_energy_gap_positive_2].
 Qed.
 
-(** OS → Wightman: exists QFT with gap > 0 *)
+(** A parameter record with a positive number wqft_gap exists *)
 Theorem os_to_wightman_at_1 :
   exists qft : WightmanQFT, 0 < wqft_gap qft.
 Proof.
@@ -211,7 +211,7 @@ Proof.
   - exact matrix_energy_gap_positive_2.
 Qed.
 
-(** Wightman axioms all verified *)
+(** Four statements about the record at β = 1 *)
 Theorem wightman_axioms_summary :
   (* W1: Hilbert space *)
   (1 <= wqft_J wqft_at_1)%nat /\
@@ -232,9 +232,9 @@ Proof.
   - exact wightman_mass_gap_1.
 Qed.
 
-(** Final: OS1-5 + Wightman → complete *)
+(** Five statements put together; OS1-OS3 are not among them *)
 Theorem os_wightman_complete :
-  (* All 5 OS axioms + Wightman construction + gap > 0 *)
+  (* The form of two levels, os5_cluster, a record, the numbers 1 - t₁/t₀ *)
   (* OS4 *) (forall beta f, 0 <= beta -> beta <= 2 ->
               0 <= rp_inner_matrix 1 beta 0 f) /\
   (* OS5 *) (os5_cluster 1 /\ os5_cluster 2) /\

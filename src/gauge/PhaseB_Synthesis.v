@@ -1,9 +1,9 @@
 (** * PhaseB_Synthesis.v — Transfer Matrix with Complete Proof Terms
     Elements: LatticeQFT, yang_mills_lattice_gap_PROVED
-    Roles:    connects all Phase B results, replaces True with proofs
-    Rules:    full proof terms for gap, RP, cluster
-    Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    Roles (intended): connects all Phase B results, replaces True with proofs
+    Rules (intended): full proof terms for gap, RP, cluster
+    Status:   the triad is the intent; in the file: imported lemmas on the diagonal table and one parameter record
+    STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -11,12 +11,12 @@
 (*        PHASE B SYNTHESIS — Transfer Matrix with Complete Proof Terms        *)
 (*                                                                            *)
 (*  This file connects all Phase B results into a unified statement.          *)
-(*  Every theorem has a FULL PROOF TERM connecting:                           *)
-(*    Bessel partial sums → matrix eigenvalues → gap > 0                    *)
-(*    eigenvalue positivity → RP → Hilbert space                             *)
-(*    eigenvalue ratio < 1 → exponential decay → cluster property            *)
+(*  Every theorem has a full proof term (M = 0, first terms of the sums):    *)
+(*  t0 - t1 = 289/384 at β=1 and 1/24 at β=2                                 *)
+(*  t0 f0² + t1 f1² is nonnegative for 0 ≤ β ≤ 2                             *)
+(*  (t1/t0)^t falls below any eps at β=1 and β=2                             *)
 (*                                                                            *)
-(*  STATUS: target ~25 Qed, 0 Admitted                                       *)
+(*  STATUS: 17 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -103,7 +103,7 @@ Qed.
 (*  Part II: Lattice QFT Structure  (~8 lemmas)                       *)
 (* ================================================================== *)
 
-(** The lattice QFT is COMPLETELY SPECIFIED by its parameters *)
+(** A record of two parameters with bounds: 0 ≤ β ≤ 2 and J ≥ 1 *)
 Record LatticeQFT := mkLatticeQFT {
   lqft_beta : Q;
   lqft_J : nat;
@@ -128,7 +128,7 @@ Proof.
   exact (matrix_gap_nonneg J beta Hlo Hhi).
 Qed.
 
-(** Every lattice QFT has RP *)
+(** The two-level form is nonnegative at the β of the record (J = 1 is used, not lqft_J) *)
 Theorem lqft_has_rp : forall (qft : LatticeQFT) f,
   0 <= rp_inner_matrix 1 (lqft_beta qft) 0 f.
 Proof.
@@ -154,13 +154,13 @@ Proof. exact (matrix_gap_value_2 1). Qed.
 (*  Part III: The Capstone Theorem  (~6 lemmas)                       *)
 (* ================================================================== *)
 
-(** ★★★ THE YANG-MILLS MASS GAP WITH FULL PROOF TERMS ★★★ *)
-(** For SU(2) lattice gauge theory at beta=1:
-    - Transfer matrix T is diagonal with Bessel eigenvalues
-    - Spectral gap Δ = 289/384 > 0
-    - Reflection positivity holds
-    - Connected correlations decay exponentially
-    All with COMPLETE proof terms. No True. No Admitted. *)
+(** ★ THE FACTS ABOUT THE DIAGONAL TABLE PUT TOGETHER ★ *)
+(** For the table transfer_mat with M = 0 (first terms of the Bessel sums):
+    - it is diagonal, its entries are the numbers transfer_eigenvalue
+    - t₀ - t₁ = 289/384 > 0 at beta=1, and it is positive at beta=2
+    - the form t₀f₀² + t₁f₁² is nonnegative
+    - (t₁/t₀)^t falls below any eps at some step
+    The link of the table to SU(2) lattice theory is not proved in this file. *)
 
 Theorem yang_mills_lattice_gap_PROVED :
   (* The transfer matrix is diagonal with Bessel eigenvalues *)
@@ -218,7 +218,7 @@ Qed.
 (*  Part IV: What Phase B Closes  (~4 lemmas)                         *)
 (* ================================================================== *)
 
-(** Phase B closes 5 of 9 proof gaps: *)
+(** Five statements about the table, listed under the names of the plan: *)
 (** ✅ 1: T diagonal (from DiagMat construction) *)
 (** ✅ 2: eigenvalues = Bessel (dm_entry = transfer_eigenvalue) *)
 (** ✅ 6: OS4 RP (from eigenvalue positivity) *)
@@ -258,7 +258,7 @@ Qed.
 
 (** Phase B file summary *)
 Theorem phase_b_summary :
-  (* Phase B: 4 files covering mass gap, reflection positivity, cluster *)
+  (* An equality of numbers; it states nothing about the files *)
   (5 + 5 + 4 + 5 + 5 + 5 + 4 = 33)%nat.
 Proof. reflexivity. Qed.
 

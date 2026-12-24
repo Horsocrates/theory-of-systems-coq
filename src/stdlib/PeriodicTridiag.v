@@ -1,7 +1,7 @@
 (** * PeriodicTridiag.v — Periodic vs Open Tridiagonal Matrices
     Elements: Periodic tridiag definition, trace comparison, ring vs chain
     Roles:    Compare spectral properties of ring and chain geometries
-    Rules:    Ring trace ≠ chain trace; periodic boundary adds terms
+    Rules:    Both traces are 0; tr(H²) = 4 (chain) and 6 (ring) at K = 3
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -49,8 +49,8 @@ Lemma ring_trace_3_zero : ring_trace_3 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  TRACE OF H²: counts number of nonzero off-diagonal entries        *)
-(*  Chain: 2*(K-1), Ring: 2*K                                         *)
+(*  TRACE OF H²: counts nonzero off-diagonal entries                  *)
+(*  Chain: 2*(K-1), Ring: 2*K for K >= 3; checked here at K = 3       *)
 (* ================================================================== *)
 
 (* H² for 3-chain: (H²)_ii = sum_j H_ij * H_ji *)

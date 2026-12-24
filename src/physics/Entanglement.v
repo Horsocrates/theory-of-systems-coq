@@ -7,8 +7,8 @@
 (*  of dimension dA * dB. A joint state is SEPARABLE if it factors as       *)
 (*  a tensor product; ENTANGLED if it does not.                              *)
 (*                                                                           *)
-(*  PCH classifies entangled states: either enumerable (finitely many        *)
-(*  entanglement types) or perfect (continuum of entanglement types).        *)
+(*  PCH, applied to the encoded collection of entangled states: if it is     *)
+(*  closed, it is enumerable or it has a perfect subset.                     *)
 (*                                                                           *)
 (*  Key result: bell_entangled — constructive proof that the Bell state     *)
 (*  |00⟩ + |11⟩ is entangled (cannot be written as a tensor product).      *)
@@ -16,8 +16,8 @@
 (*  E/R/R: Elements = joint states, Roles = separable/entangled,            *)
 (*         Rules = tensor product structure (constitution)                   *)
 (*                                                                           *)
-(*  STATUS: target ~25 Qed, 0 Admitted                                      *)
-(*  AXIOMS: classic + L4_witness (via PCH, Part III only)                   *)
+(*  STATUS: 21 Qed, 0 Admitted                                               *)
+(*  AXIOMS: classic + L4_witness (via PCH, Parts V and VI only)              *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -187,7 +187,7 @@ Qed.
 (*  PART III: SEPARABILITY AND ENTANGLEMENT                                  *)
 (* ========================================================================= *)
 
-(** A joint state is separable if it equals some tensor product *)
+(** A joint state is separable if it is equivalent to some tensor product *)
 Definition is_separable {dA dB : nat} (psi : QState (dA * dB)) : Prop :=
   exists (a : QState dA) (b : QState dB),
     state_equiv psi (state_tensor a b).
@@ -540,7 +540,7 @@ Section EntanglementEncoding.
   Qed.
 
   (** ★★★ ENTANGLEMENT DICHOTOMY ★★★
-      For any closed collection of entangled states,
+      If the whole encoded collection of entangled states is closed (a premise),
       either it is enumerable or it has a perfect subset. *)
   Theorem entanglement_dichotomy :
     is_closed entangled_collection ->
@@ -590,7 +590,7 @@ Definition Ent_Continuum (dA dB : nat)
   (exists psi : QState (dA * dB), is_entangled psi) /\
   has_perfect_subset (entangled_collection dA dB encode).
 
-(** Three-way classification theorem *)
+(** Three cases under the closedness premise (the last two are not proved exclusive) *)
 Theorem entanglement_classification :
   forall (dA dB : nat) (encode : QState (dA * dB) -> BinProcess),
     is_closed (entangled_collection dA dB encode) ->

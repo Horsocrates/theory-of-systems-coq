@@ -1,15 +1,15 @@
-(** * ArrowFromModes.v — Arrow of time from mode tracking
+(** * ArrowFromModes.v — Share of untracked modes (reading: arrow of time)
     Elements: tracked_entropy, info_loss, mode lists
     Roles:    tracking all modes = reversible; partial tracking = irreversible
-    Rules:    arrow of time = information loss = compression error
+    Rules:    arrow of time = information loss = compression error (reading)
     STATUS:   8 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    THE ARROW OF TIME:
-    If you track ALL modes of a system, evolution is reversible.
-    If you track only SOME modes (coarse-graining), information is lost.
-    Information loss = irreversibility = arrow of time.
-    Arrow is not fundamental — it arises from incomplete observation (L1).
+    INTENDED READING, the arrow of time:
+    tracking ALL modes keeps the evolution reversible; tracking only SOME
+    (coarse-graining) loses information, and this loss is read as the arrow.
+    In the file: the number 1 - tracked/total for a total of 4 modes.
+    No evolution and no reversibility occur in the statements.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List PeanoNat.
@@ -42,7 +42,7 @@ Definition tracked_entropy (amps : list Q) (thr : Q) : nat :=
   count_above amps thr.
 
 (* ================================================================ *)
-(*  ALL TRACKED → REVERSIBLE                                        *)
+(*  ALL FOUR MODES TRACKED                                          *)
 (* ================================================================ *)
 
 Definition full_state : list Q := ((1:Q) :: (2:Q) :: (3:Q) :: (4:Q) :: nil).
@@ -60,7 +60,7 @@ Lemma all_tracked_reversible :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================ *)
-(*  PARTIAL TRACKED → IRREVERSIBLE                                  *)
+(*  SOME MODES UNTRACKED                                            *)
 (* ================================================================ *)
 
 (** Only track 2 out of 4 modes → information loss *)
@@ -74,20 +74,20 @@ Lemma minimal_tracking_loss :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================ *)
-(*  ARROW = COMPRESSION ERROR                                       *)
+(*  THE TWO SHARES TOGETHER                                         *)
 (* ================================================================ *)
 
-(** Information loss IS compression error:
-    reducing N modes to M < N modes loses information *)
+(** Reading: the share of untracked modes as an error of compression
+    (keeping M of N modes); the error itself is not defined here *)
 Lemma arrow_is_compression :
-  (* Tracking 2 of 4 modes = 50% compression error *)
+  (* 2 of 4 modes tracked: the share is 1/2 *)
   info_loss 2 4 == 1#2 /\
-  (* Tracking 1 of 4 modes = 75% compression error *)
+  (* 1 of 4 modes tracked: the share is 3/4 *)
   info_loss 1 4 == 3#4.
 Proof. vm_compute. split; reflexivity. Qed.
 
 (* ================================================================ *)
-(*  ENTROPY MONOTONE                                                *)
+(*  THE SHARE DECREASES WITH THE NUMBER OF TRACKED MODES            *)
 (* ================================================================ *)
 
 (** More untracked modes → more information loss *)
@@ -102,13 +102,13 @@ Proof. vm_compute. split; [| split]; reflexivity. Qed.
 (* ================================================================ *)
 
 Theorem arrow_from_modes_synthesis :
-  (* All tracked → reversible (no arrow) *)
+  (* All 4 tracked: the share is 0 *)
   info_loss 4 4 == 0 /\
-  (* Partial tracking → irreversible (arrow appears) *)
+  (* 2 of 4 tracked: the share is 1/2 *)
   info_loss 2 4 == 1#2 /\
-  (* More untracked → stronger arrow *)
+  (* Fewer tracked modes, larger share *)
   info_loss 1 4 > info_loss 2 4 /\
-  (* Arrow = compression error *)
+  (* 1 of 4 tracked: the share is 3/4 *)
   info_loss 1 4 == 3#4.
 Proof.
   split; [exact all_tracked_reversible |

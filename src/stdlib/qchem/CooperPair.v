@@ -1,8 +1,8 @@
-(** * CooperPair.v — Cooper pair binding from attractive interaction
+(** * CooperPair.v — Sign of the product V·N as a model of the pair energy
 
     Elements: V_phonon (attraction), N_F (density of states), pair energy, Debye cutoff
-    Roles:    phonon-mediated attraction -> bound pair for V < 0
-    Rules:    attractive V -> bound pair; repulsive V -> no pair
+    Roles:    V < 0 -> negative V·N; that a pair is bound is not derived here
+    Rules:    V·N < 0 for V < 0 at N = 1; V·N > 0 at V = 1/10; cutoff K/(K+1)
     Status:   verified | BCS foundation
 
     STATUS: 13 Qed, 0 Admitted, 0 axioms
@@ -19,20 +19,20 @@ Definition N_F : Q := 1.
 (** Pair energy: V * N in simplified model *)
 Definition pair_energy (V N_f : Q) : Q := V * N_f.
 
-(** Attractive interaction gives bound pair *)
+(** V = -1/10: the product is negative *)
 Theorem pair_bound : pair_energy (-(1 # 10)) 1 < 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Repulsive interaction gives no pair *)
+(** V = 1/10: the product is positive *)
 Theorem pair_unbound : 0 < pair_energy (1 # 10) 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Stronger attraction = more binding *)
+(** V = -1/5 gives a lower value than V = -1/10 *)
 Theorem stronger_attraction :
   pair_energy (-(1 # 5)) 1 < pair_energy (-(1 # 10)) 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Higher DOS = more binding *)
+(** N = 2 gives a lower value than N = 1 *)
 Theorem higher_dos :
   pair_energy (-(1 # 10)) 2 < pair_energy (-(1 # 10)) 1.
 Proof. vm_compute. reflexivity. Qed.
@@ -51,22 +51,22 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem omega_at_10 : omega_D_process 10 == 10 # 11.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Debye cutoff increases with K *)
+(** The cutoff values at K = 1, 5, 10 increase *)
 Theorem omega_increases_5_10 : omega_D_process 5 < omega_D_process 10.
 Proof. vm_compute. reflexivity. Qed.
 
 Theorem omega_increases_1_5 : omega_D_process 1 < omega_D_process 5.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Debye cutoff bounded by 1 *)
+(** The value at K = 10 is below 1; 1 is the role-limit (not proved) *)
 Theorem omega_below_1_at_10 : omega_D_process 10 < 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Debye cutoff positive for K >= 1 *)
+(** The value at K = 1 is positive *)
 Theorem omega_positive_at_1 : 0 < omega_D_process 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Zero temperature pair: V < 0 sufficient *)
+(** V < 0 gives V * 1 < 0; Cooper's theorem itself is not proved here *)
 Theorem cooper_theorem :
   forall V : Q, V < 0 -> pair_energy V 1 < 0.
 Proof.
@@ -74,7 +74,7 @@ Proof.
   rewrite Qmult_1_r. exact HV.
 Qed.
 
-(** Pair energy scales linearly *)
+(** Doubling V from -1/10 doubles the value *)
 Theorem pair_linear :
   pair_energy (-(2 # 10)) 1 == 2 * pair_energy (-(1 # 10)) 1.
 Proof. vm_compute. reflexivity. Qed.

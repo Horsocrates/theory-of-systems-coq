@@ -1,6 +1,6 @@
 (** * GreenSpectralSynthesis.v -- Spectral analysis: recurrence at multiple K
-    Elements: recurrence verification, full shift doubling, mode ratio
-    Roles:    Cayley-Hamilton drives all propagation; spectrum determines dynamics
+    Elements: recurrence instances, doubling of the matrix of ones, two traces
+    Roles:    the Cayley-Hamilton rule read off at separate powers of two matrices
     Rules:    Recurrence G(K+2) = tr*G(K+1) - det*G(K) verified concretely
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 axioms
@@ -46,10 +46,10 @@ Lemma full_green_00_5 : green full_mat2 0%nat 0%nat 5 == 16.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  MODE RATIO: golden trace decays vs full trace doubles               *)
+(*  TRACES: golden by the Fibonacci rule, full trace doubles          *)
 (* ================================================================== *)
 
-(** Golden trace grows sub-exponentially (Fibonacci-like) *)
+(** Golden trace 1, 3, 4, 7, 11 at K = 1..5: growth by the Fibonacci rule *)
 Lemma golden_trace_5 : trace_process golden 5 == 11.
 Proof. vm_compute. reflexivity. Qed.
 

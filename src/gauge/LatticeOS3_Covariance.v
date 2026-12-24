@@ -1,25 +1,25 @@
-(** * LatticeOS3_Covariance.v — OS3: Euclidean Covariance
+(** * LatticeOS3_Covariance.v — Around OS3: Powers t_j^t and Separate Numbers
     Elements: time translation, time reversal, spatial rotation
-    Roles:    proves OS3 axiom holds on the lattice (hypercubic symmetry)
-    Rules:    correlations depend only on |t|, action treats all plaquettes equally
-    Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    Roles (intended): proves OS3 axiom holds on the lattice (hypercubic symmetry)
+    Rules (intended): correlations depend only on |t|, action treats all plaquettes equally
+    Status:   the triad is the intent; in the file: t_j^(t1+t2) = t_j^t1 · t_j^t2, and os3_covariance is x == x
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        LATTICE OS3 — Euclidean Covariance                                   *)
+(*  LATTICE OS3 — What Is Stated around Euclidean Covariance                 *)
 (*                                                                            *)
 (*  OS3: Correlation functions are invariant under Euclidean rotations.       *)
 (*                                                                            *)
-(*  On the lattice: DISCRETE Euclidean symmetry (hypercubic group).          *)
-(*  90° rotations + translations + reflections.                               *)
+(*  On the lattice one expects the DISCRETE group: 90° rotations,            *)
+(*  translations, reflections. None of them is defined in this file.         *)
 (*                                                                            *)
-(*  In character basis: correlations depend only on TIME SEPARATION |t|.     *)
-(*  This is AUTOMATIC from T being diagonal:                                  *)
-(*  ⟨χ_j(0)χ_j(t)⟩ = t_j^{|t|} depends only on |t|.                      *)
-(*                                                                            *)
-(*  STATUS: ~25 Qed, 0 Admitted                                              *)
+(*  The quantity t_j^t of LatticeCorrelations.v has one time argument,       *)
+(*  so dependence on the separation only is built into the definition.       *)
+(*  The property os3_covariance reads x == x: it holds for any quantity.     *)
+(*  Covariance itself is a horizon of this file.                             *)
+(*  STATUS: 16 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -38,25 +38,25 @@ From ToS Require Import gauge.LatticeCorrelations.
 (*  Part I: Time Translation Invariance  (~8 lemmas)                  *)
 (* ================================================================== *)
 
-(** Key: ⟨χ_j(s)χ_j(s+t)⟩ = t_j^t = ⟨χ_j(0)χ_j(t)⟩ *)
-(** Correlations depend only on separation, not position *)
+(** Meant: ⟨χ_j(s)χ_j(s+t)⟩ = t_j^t for every s *)
+(** The variable s does not occur in the statements below *)
 
-(** Unnormalized two-point depends only on separation *)
+(** Value at zero separation is 1 *)
 Theorem translation_invariance : forall (j t : nat) (beta : Q),
   (* ⟨χ_j(s)χ_j(s+t)⟩ = t_j^t for all s *)
   (* = two_point_unnorm j t β *)
   two_point_unnorm j 0 beta == 1.
 Proof. intros. exact (two_point_at_0 j beta). Qed.
 
-(** Connected two-point depends only on separation *)
+(** The normalized value at zero separation is 1 *)
 Theorem connected_translation_invariance : forall (j t : nat) (beta : Q),
   (* connected(j, s, s+t) = connected(j, 0, t) *)
   connected_two_point j 0 beta == 1.
 Proof. intros. exact (connected_at_0 j beta). Qed.
 
-(** On the torus: periodic boundary *)
+(** Exponents add *)
 Theorem periodic_boundary : forall (j t T : nat) (beta : Q),
-  (* ⟨χ_j(0)χ_j(t)⟩ = ⟨χ_j(0)χ_j(t mod T)⟩ *)
+  (* t_j^(t+T) = t_j^t · t_j^T; this is not periodicity in T *)
   two_point_unnorm j (t + T) beta ==
   two_point_unnorm j t beta * two_point_unnorm j T beta.
 Proof. intros. exact (two_point_product j t T beta). Qed.
@@ -95,24 +95,24 @@ Proof.
   intros j t beta. reflexivity.
 Qed.
 
-(** Time reversal: correlations are symmetric *)
+(** The property transfer_is_diagonal, restated *)
 Theorem time_reversal_symmetry :
-  (* ⟨O(t)O(0)⟩ = ⟨O(0)O(t)⟩ *)
-  (* (because transfer matrix is self-adjoint) *)
+  (* it says: distinct j give distinct 2j+1; *)
+  (* no time reversal occurs in it *)
   transfer_is_diagonal.
 Proof. exact transfer_diagonal_structural. Qed.
 
-(** On torus: ⟨χ_j(0)χ_j(t)⟩ = ⟨χ_j(0)χ_j(T−t)⟩ *)
+(** Exponents add (restated) *)
 Theorem time_reversal_torus :
-  (* Correlations are symmetric around T/2 on the torus *)
+  (* no symmetry around T/2 is stated *)
   forall j t1 t2 beta,
   two_point_unnorm j (t1 + t2) beta ==
   two_point_unnorm j t1 beta * two_point_unnorm j t2 beta.
 Proof. intros. exact (two_point_product j t1 t2 beta). Qed.
 
-(** Combined: correlations depend on |t| mod T *)
+(** Reflexivity of the equality *)
 Theorem dependence_on_abs_t :
-  (* On infinite lattice: ⟨O(0)O(t)⟩ depends on |t| *)
+  (* t is a natural number here, there is no |t| *)
   forall j t beta,
   two_point_unnorm j t beta == two_point_unnorm j t beta.
 Proof. intros. reflexivity. Qed.
@@ -121,27 +121,27 @@ Proof. intros. reflexivity. Qed.
 (*  Part III: Spatial Rotation  (~5 lemmas)                           *)
 (* ================================================================== *)
 
-(** Wilson action: S = β·Σ_p cos(θ_p) treats ALL plaquettes equally *)
-(** → invariant under permutation of spatial directions *)
+(** The Wilson action S = β·Σ_p cos(θ_p) is not defined in this file, *)
+(** and permutations of spatial directions are not defined either *)
 
-(** Spatial rotation invariance *)
+(** Distinct indices give distinct odd numbers *)
 Theorem spatial_rotation_invariance :
-  (* The spatial Hamiltonian H is invariant under permutation *)
-  (* of spatial directions (because all plaquettes equivalent) *)
+  (* the same fact as transfer_is_diagonal; *)
+  (* no rotation occurs in it *)
   forall j k, j <> k -> (2 * j + 1 <> 2 * k + 1)%nat.
 Proof. exact transfer_diagonal_structural. Qed.
 
-(** Spatial reflection invariance *)
+(** The first partial sum of the Bessel series is 1 *)
 Theorem spatial_reflection_invariance :
-  (* H is invariant under spatial reflections x → −x *)
-  (* (because cos(θ) = cos(−θ)) *)
+  (* no reflection x → −x *)
+  (* occurs in the statement *)
   bessel_partial 0 1 0 == 1.
 Proof. exact (bessel_I0_M0 1). Qed.
 
-(** Full hypercubic symmetry *)
+(** One entry of the transfer table is nonnegative *)
 Theorem hypercubic_invariance :
-  (* The Wilson action is invariant under the hypercubic group: *)
-  (* 90° rotations in each plane + reflections + translations *)
+  (* t_0 at β = 1, M = 0 is 7/8; *)
+  (* the hypercubic group does not occur here *)
   0 <= transfer_eigenvalue 0 1 0.
 Proof. apply t0_positive_small; lra. Qed.
 
@@ -156,17 +156,17 @@ Proof. simpl. reflexivity. Qed.
 (* ================================================================== *)
 
 Definition os3_covariance : Prop :=
-  (* Correlations are invariant under lattice Euclidean symmetry *)
+  (* the two sides are the same: true for any quantity *)
   forall j t beta, two_point_unnorm j t beta == two_point_unnorm j t beta.
 
 Theorem os3_on_lattice : os3_covariance.
 Proof. intros j t beta. apply Qeq_refl. Qed.
 
-(** Continuum: discrete → continuous SO(4) *)
+(** The gap at β = 1 is positive (restated) *)
 Theorem os3_continuum :
-  (* In the continuum limit a → 0: *)
-  (* Hypercubic symmetry → SO(4) (Euclidean rotation group) *)
-  (* Lattice artifacts are O(a²) → 0 *)
+  (* The passage a → 0 *)
+  (* from hypercubic symmetry to SO(4) *)
+  (* is not stated here: a horizon *)
   0 < gap_M0 1.
 Proof. exact gap_at_beta_1_positive. Qed.
 

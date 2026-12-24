@@ -1,17 +1,17 @@
 (* ========================================================================= *)
 (*        CONTINUUM GAP 2D — 2+1D Continuum Limit Synthesis                  *)
 (*                                                                          *)
-(*  Complete 2+1D continuum result:                                          *)
-(*    1+1D at K=2: gap = 0 at β=8 (wall)                                  *)
-(*    1+1D continuum: gap ≥ 1/8 (rank-3 operator)                         *)
-(*    2+1D at K=2: gap = 3/4 (spatial plaquette saves the gap)             *)
-(*    2+1D continuum: ground state enhanced 13/15 >> 1/9                   *)
-(*    Trace N = 1/3, anti trace = 22/105                                    *)
-(*                                                                          *)
-(*  Dimension ladder:                                                       *)
-(*    1+1D K=2 → 1+1D K→∞ → 2+1D K=2 → 2+1D continuum                  *)
-(*                                                                          *)
-(*  STATUS: ~15 Qed, 0 Admitted                                            *)
+(*  Four collections of numbers side by side:                                *)
+(*    1+1D at K=2: difference of the two eigenvalues = 0 at β=8              *)
+(*    1+1D, rank-3 operator: root 2/3, q(13/24) > 0 (read as gap ≥ 1/8)      *)
+(*    2+1D at K=2: 3/4 = 1 - 1/4, counted past a second eigenvalue 1         *)
+(*    2+1D, 9×9 matrix N: the entry [0,0,0,0] = 13/15, without coupling 1/9  *)
+(*    Trace N = 1/3, anti trace = 22/105                                     *)
+(*                                                                           *)
+(*  Dimension ladder (intended reading; no passage between the rungs         *)
+(*  is stated): 1+1D K=2, 1+1D rank 3, 2+1D K=2, 2+1D 9×9                    *)
+(*                                                                           *)
+(*  STATUS: 12 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -38,7 +38,7 @@ Theorem dim_ladder_step1 :
   mass_gap_2x2 8 == 0.
 Proof. exact gap_vanishes_at_8. Qed.
 
-(** Step 2: 1+1D K→∞ → gap ≥ 1/8 (rank-3 operator) *)
+(** Step 2: 1+1D, rank-3 operator: 2/3 is a root, q(13/24) > 0 (read as gap ≥ 1/8) *)
 Theorem dim_ladder_step2 :
   char_poly (2#3) == 0 /\
   0 < quadratic_factor (13#24).
@@ -46,7 +46,7 @@ Proof.
   split; [exact lambda_0_is_root | exact q_at_gap_witness].
 Qed.
 
-(** Step 3: 2+1D K=2 → gap = 3/4 at β=8 *)
+(** Step 3: 2+1D K=2 → the constant 3/4 = 1 - 1/4 at β=8 *)
 Theorem dim_ladder_step3 :
   mass_gap_2d_at_8 == 3#4 /\
   0 < mass_gap_2d_at_8.
@@ -54,9 +54,9 @@ Proof.
   split; [unfold mass_gap_2d_at_8; lra | exact gap_2d_positive].
 Qed.
 
-(** Step 4: 2+1D continuum → ground state enhanced *)
+(** Step 4: 2+1D, matrix N: one entry and the trace *)
 Theorem dim_ladder_step4 :
-  (* Ground state N[0,0,0,0] = 13/15, enhanced from 1/9 *)
+  (* The entry N[0,0,0,0] = 13/15 (1/9 without the coupling) *)
   n_entry 0 0 0 0 == 13#15 /\
   (1#9) < n_entry 0 0 0 0 /\
   (* Trace = 1/3, positive *)
@@ -73,21 +73,21 @@ Qed.
 (*  PART II: Enhancement Quantification                                      *)
 (* ========================================================================= *)
 
-(** Ground state enhancement: 13/15 = 7.8 × (1/9) *)
+(** The entry N[0,0,0,0]: 13/15 = 7.8 × (1/9) *)
 Theorem enhancement_factor :
   n_entry 0 0 0 0 == (39#5) * (1#9).
 Proof. exact enhancement_ratio. Qed.
 
-(** 2+1D lattice gap exceeds 1+1D continuum gap *)
+(** Comparison of two numbers from different models: 1/8 < 3/4 *)
 Theorem lattice_exceeds_continuum_1d :
   (1#8) < mass_gap_2d_at_8.
 Proof. exact spatial_coupling_enhances_gap. Qed.
 
-(** Both 2+1D results are positive *)
+(** The constant 3/4 is positive; the entry 13/15 exceeds 1/9 *)
 Theorem both_2d_gaps_positive :
   (* Lattice K=2 *)
   0 < mass_gap_2d_at_8 /\
-  (* Continuum ground state *)
+  (* One entry of N (its spectral gap is not computed) *)
   (1#9) < n_entry 0 0 0 0.
 Proof.
   split; [exact gap_2d_positive | exact ground_state_enhanced].
@@ -108,7 +108,7 @@ Proof.
   exact anti_trace_positive.
 Qed.
 
-(** Anti to sym ratio: 22 vs 13 — antisymmetric sector dominant *)
+(** The trace of the antisymmetric part is larger: 13/105 < 22/105 *)
 Theorem anti_dominates_sym :
   n_trace - anti_trace < anti_trace.
 Proof.
@@ -144,15 +144,15 @@ Proof.
   exact ground_state_enhanced.
 Qed.
 
-(** ★ Distance to Millennium ★
-    ✅ 1+1D K=2: gap = 0 at β=8 (wall)
-    ✅ 1+1D K→∞: gap ≥ 1/8 (rank-3 operator)
-    ✅ 2+1D K=2: gap = 3/4 (spatial coupling)
-    ✅ 2+1D continuum: ground state 13/15, trace 1/3
-    📋 2+1D K→∞: spectral gap of full integral operator
-    📋 3+1D: three spatial dimensions
-    📋 3+1D SU(2): full non-abelian gauge
-    📋 3+1D continuum: the Millennium Problem *)
+(** Computed so far and still ahead:
+    computed: 1+1D K=2, difference of eigenvalues 0 at β=8
+    computed: 1+1D rank-3 operator, root 2/3 and q(13/24) > 0
+    computed: 2+1D K=2 at β=8, the distinct values 1 and 1/4
+    computed: 2+1D matrix N, one entry 13/15 and the trace 1/3
+    ahead: 2+1D, the spectral gap of N and of the full integral operator
+    ahead: 3+1D, three spatial dimensions
+    ahead: 3+1D SU(2), full non-abelian gauge
+    ahead: 3+1D continuum, the Millennium Problem (horizon) *)
 
 Theorem what_remains :
   (* 1+1D gap = 0 at K=2 but 2+1D gap > 0 *)
@@ -190,7 +190,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~15 Qed, 0 Admitted                                                       *)
+(*  12 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: dim_ladder_step1..4 (4)                                          *)
 (*  Part II: enhancement_factor, lattice_exceeds_continuum_1d,              *)

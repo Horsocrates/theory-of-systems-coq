@@ -19,9 +19,9 @@
       unreachable ideal of "derivation from nothing".  Honest grounding requires ≥1 acknowledged
       posit; a single posit suffices and is necessary.
 
-      THE WEINBERG CHAIN, concretely.  sin²θ_W = 3/13 is `Derived (Derived framework su5) scale` — it
-      rests on exactly 3 posits (the framework, the SU(5) embedding, the scale ratio); grounded, with
-      n_posits = 3 ≥ 1.  The deepening could push each posit one level deeper, but never to zero.
+      THE WEINBERG CHAIN, an example.  sin²θ_W = 3/13 is written `Derived (Derived framework su5)
+      scale`: 3 posits by construction (framework, SU(5) embedding, scale ratio), grounded.
+      The value 3/13 is not used here; the count is that of the written tree.
 
     Elements: the finite justification trees; the posit count n_posits; the Weinberg chain (L1 + P4)
     Roles:    Posit = the irreducible ground (Element); FromNothing = the self-grounding ideal
@@ -111,8 +111,8 @@ Proof. intros j H Hg. pose proof (grounded_needs_posit j Hg). lia. Qed.
 (*  The Weinberg chain, concretely — three posits, never zero              *)
 (* ===================================================================== *)
 
-(** sin²θ_W = 3/13 as a justification chain: the framework, the SU(5) embedding, and the scale
-    ratio are the three irreducible posits; 3/8 = Derived framework su5; 3/13 = Derived that scale. *)
+(** sin²θ_W = 3/13 written as a tree: the framework, the SU(5) embedding, and the scale ratio
+    are entered as posits; 3/8 = Derived framework su5; 3/13 = Derived that scale. *)
 Definition framework : Just := Posit.
 Definition su5 : Just := Posit.
 Definition scale : Just := Posit.
@@ -123,7 +123,7 @@ Definition deriv_3_13 : Just := Derived deriv_3_8 scale.
 Lemma weinberg_chain_grounded : grounded deriv_3_13.
 Proof. exact (conj (conj I I) I). Qed.
 
-(** ★ It rests on exactly THREE posits — framework, SU(5), scale — never zero. *)
+(** ★ The written tree has THREE posits — framework, SU(5), scale (by construction). *)
 Lemma weinberg_chain_three_posits : n_posits deriv_3_13 = 3.
 Proof. reflexivity. Qed.
 

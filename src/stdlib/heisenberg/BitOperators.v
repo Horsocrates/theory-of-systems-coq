@@ -1,7 +1,7 @@
 (** * BitOperators.v — Bit extraction and reconstruction for binary Heisenberg
     Elements: bit_of, bit_op, bit decomposition lemmas, reconstruction lemmas
     Roles:    Extract k-th bit of integer j; diagonal bit operator
-    Rules:    Bit extraction via odd(j/2^k); reconstruction via Σ 2^k · b_k = j
+    Rules:    Bit extraction via odd(j/2^k); Σ 2^k · b_k = j checked at j = 0..3 and 5
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -70,7 +70,7 @@ Lemma reconstruct_5 : 1 * bit_of 5 0 + 2 * bit_of 5 1 + 4 * bit_of 5 2 == 5.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part V: Zero is Always Zero                                        *)
+(*  Part V: Zero Has Three Zero Digits (k = 0, 1, 2)                  *)
 (* ================================================================== *)
 
 Lemma bit_of_0_always : bit_of 0 0 == 0 /\ bit_of 0 1 == 0 /\ bit_of 0 2 == 0.

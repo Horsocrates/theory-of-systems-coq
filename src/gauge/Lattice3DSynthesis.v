@@ -1,7 +1,7 @@
-(** * Lattice3DSynthesis.v -- 3D lattice synthesis
-    Elements: su3_3d_complete
-    Roles:    Unify lattice geometry with SU(3) gap
-    Rules:    64-site lattice, gap > 0, Z > 0
+(** * Lattice3DSynthesis.v -- Site counts and gap values side by side
+    E/R/R (intended): Elements = su3_3d_complete; Roles = unify lattice geometry with
+    SU(3) gap; Rules = 64-site lattice, gap > 0, Z > 0; in the file: N^3 at N = 4 and 2,
+    3 N^3 at N = 4, and values at beta = 1 of formulas that do not contain N
     Status:   Gauge
     STATUS: 5 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026

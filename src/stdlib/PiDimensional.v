@@ -1,12 +1,12 @@
-(* PiDimensional.v — Dimensional analysis: pi count in V_d = C * pi^(d/2) / Gamma *)
+(* PiDimensional.v — floor(d/2) for small d; in the known ball volume it counts pi *)
 (* E/R/R: Elements = dimensions, Roles = pi-count/planes/lines, Rules = floor decomposition *)
 
 From Stdlib Require Import PeanoNat Bool.
 
-(** Number of pi factors in d-dimensional unit ball volume: floor(d/2) *)
+(** floor(d/2); known, not proved here: the power of pi in the volume of the d-ball *)
 Definition pi_count (d : nat) : nat := d / 2.
 
-(** Number of independent rotation planes *)
+(** floor(d/2) again, read as the number of mutually orthogonal rotation planes *)
 Definition n_planes (d : nat) : nat := d / 2.
 
 (** Whether there is an extra unpaired line (odd dimension) *)
@@ -49,7 +49,7 @@ Proof. simpl. reflexivity. Qed.
 Lemma decomp_4D : n_planes 4 = 2 /\ has_extra_line 4 = false.
 Proof. split; simpl; reflexivity. Qed.
 
-(* --- V_{2n} symmetry factor: n! --- *)
+(* --- n! as a table up to 5 (0 beyond); known, not proved: V_{2n} = pi^n / n! --- *)
 
 Definition factorial (n : nat) : nat :=
   match n with

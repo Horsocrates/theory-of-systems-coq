@@ -1,7 +1,7 @@
-(** * RefinementEntropy.v -- Process refinement for topological entropy
-    CLASSICAL: h_top(M) = ln(λ_max). One number.
-    PROCESS:   {tr(M^K)}_K. Full sequence. Strictly finer.
-    WITNESS:   diag(2,1) vs diag(2,-1): same λ_max, different trace at K=1.
+(** * RefinementEntropy.v -- Two trace processes: equal at K=0, 2, not at K=1
+    CLASSICAL: h_top(M) = ln(λ_max). One number (not defined in this file).
+    PROCESS:   {tr(M^K)}_K. Full sequence.
+    WITNESS:   diag(2,1) vs diag(2,-1): traces 3 and 1 at K=1.
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -59,7 +59,7 @@ Proof. rewrite trace_A_2, trace_B_2. reflexivity. Qed.
 Lemma diff_K1 : ~ (trace_A 1%nat == trace_B 1%nat).
 Proof. rewrite trace_A_1, trace_B_1. unfold Qeq. simpl. lia. Qed.
 
-(** ★ ENTROPY STRICT REFINEMENT *)
+(** ★ The trace processes agree at K = 0, 2 and differ at K = 1 *)
 Theorem entropy_strict_refinement :
   trace_A 0%nat == trace_B 0%nat /\
   trace_A 2%nat == trace_B 2%nat /\
@@ -71,6 +71,6 @@ Proof.
   - exact diff_K1.
 Qed.
 
-(** Both have λ_max = 2, so same h_top = ln(2).
-    But trace processes differ: trace_A 1 = 3 ≠ 1 = trace_B 1.
-    Process is STRICTLY FINER than h_top. *)
+(** That both have λ_max = 2, hence the same h_top = ln(2), is not proved here.
+    The trace processes differ: trace_A 1 = 3 ≠ 1 = trace_B 1; so the
+    sequence of traces holds more than the single number λ_max. *)

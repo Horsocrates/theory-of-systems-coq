@@ -1,20 +1,20 @@
 (* ========================================================================= *)
 (*        REGULARITY SYNTHESIS — What the Per-Mode Analysis Achieves        *)
 (*                                                                          *)
-(*  THE ARGUMENT:                                                           *)
-(*  1. Forcing on mode k ≤ 2C_B·k·E₀ (from energy + Cauchy-Schwarz)      *)
-(*  2. Damping of mode k = νk² (from viscosity)                            *)
-(*  3. Balance: |a_k| ≤ 2C_B·E₀/(νk) (uniform in K)                      *)
-(*  4. Bootstrap: |a_k| ≤ C·ln(k)/k² (second iteration)                   *)
-(*  5. Enstrophy: Σk²|a_k|² ≤ C·Σln²(k)/k² < ∞ (converges)             *)
-(*  6. Regularity follows from bounded enstrophy                            *)
+(*  THE PLAN (steps 1, 3-6 are not proved here):                             *)
+(*  1. Forcing on mode k ≤ 2C_B·k·E₀ (taken as a formula)                    *)
+(*  2. Damping of mode k = νk² (from viscosity)                              *)
+(*  3. Balance: |a_k| ≤ 2C_B·E₀/(νk); then every k²|a_k|² may be equal       *)
+(*  4. Bootstrap: |a_k| ≤ C·ln(k)/k² (second iteration)                      *)
+(*  5. Only with step 4: Σk²|a_k|² ≤ C·Σln²(k)/k² < ∞                        *)
+(*  6. Regularity would then follow from bounded enstrophy                   *)
+(*                                                                           *)
+(*  PROVED: signs and monotonicity of the numbers named in these steps       *)
 (*                                                                          *)
-(*  CONDITIONAL ON: per-mode balance holding (no transient blowup)         *)
-(*                                                                          *)
-(*  Elements: per-mode chain, balance attractor, cascade damping           *)
+(*  Elements: per-mode numbers, balance point, damping rates                 *)
 (*  Roles:    sufficient reason as method, process as physics              *)
-(*  Rules:    L4 → per-mode → convergence → regularity                    *)
-(*  STATUS: ~30 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  Rules:    positivity and monotonicity in k and K; regularity: a horizon  *)
+(*  STATUS: 19 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -42,7 +42,7 @@ Context `{nsc : NSCoupling}.
 (*  Part I: The Complete Per-Mode Chain  (~10 lemmas)                 *)
 (* ================================================================== *)
 
-(** Step 1: Energy bounded → amplitude bounded *)
+(** Step 1: Energy lies between 0 and its initial value (premise: well-formed process) *)
 Theorem chain_step1_energy : forall p nu,
   process_wellformed p nu ->
   forall K n, 0 <= process_energy p K n /\
@@ -63,14 +63,14 @@ Proof.
   - intros. apply per_mode_decreasing; assumption.
 Qed.
 
-(** Step 3: Forcing bounded uniformly *)
+(** Step 3: The number 2*C_B*k*E0 is nonnegative; that it bounds the forcing is not proved *)
 Theorem chain_step3_forcing : forall k E0,
   0 <= E0 -> 0 <= uniform_forcing_bound k E0.
 Proof.
   intros. apply uniform_forcing_nonneg. exact H.
 Qed.
 
-(** Step 4: Self-consistent amplitude exists *)
+(** Step 4: The self-consistent amplitude is positive *)
 Theorem chain_step4_self_consistent : forall nu,
   0 < nu -> 0 < self_consistent_amplitude nu.
 Proof.
@@ -92,14 +92,14 @@ Proof.
   intros. apply enstrophy_contribution_nonneg.
 Qed.
 
-(** Step 7: Partial enstrophy monotone (process converges) *)
+(** Step 7: Partial sums do not decrease; equal terms for k >= 1 make them grow with K *)
 Theorem chain_step7_monotone : forall nu E0 K,
   partial_enstrophy nu E0 K <= partial_enstrophy nu E0 (S K).
 Proof.
   intros. apply partial_enstrophy_monotone.
 Qed.
 
-(** ★ The complete per-mode chain ★ *)
+(** ★ The proved facts of the per-mode plan ★ *)
 Theorem per_mode_chain : forall nu E0,
   0 < nu -> 0 < E0 ->
   (* Step 2: Amplitudes positive *)
@@ -121,12 +121,12 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: The Remaining Gap  (~10 lemmas)                          *)
+(*  Part II: The Remaining Gap  (4 lemmas)                            *)
 (* ================================================================== *)
 
-(** Balance is attractor: if |a_k| > balance, mode decays *)
+(** Motivation, not proved here: with a constant forcing F_k the balance attracts *)
 (** da_k/dt = −νk²a_k + F_k *)
-(** If |a_k| > F_k/(νk²): damping > forcing → mode decays back *)
+(** |a_k| > F_k/(νk²): damping > forcing; here F_k depends on the other modes *)
 
 Definition balance_point (nu : Q) (k : nat) (F_max : Q) : Q :=
   F_max / (nu * inject_Z (Z.of_nat (k * k))).
@@ -143,7 +143,7 @@ Proof.
   unfold Qlt, inject_Z. simpl. nia.
 Qed.
 
-(** Damping rate grows quadratically *)
+(** Damping rate nu*k^2 is positive *)
 Lemma damping_quadratic : forall nu k,
   0 < nu -> (1 <= k)%nat ->
   0 < damping_rate nu k.
@@ -153,7 +153,7 @@ Proof.
   unfold Qlt, inject_Z. simpl. nia.
 Qed.
 
-(** Damping exceeds forcing above critical mode *)
+(** The same positivity again; the forcing does not occur in the statement *)
 Lemma high_mode_damped : forall nu k E0,
   0 < nu -> 0 < E0 -> (1 <= k)%nat ->
   0 < damping_rate nu k.
@@ -175,17 +175,17 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: The Per-Mode Resolution  (~8 lemmas)                    *)
+(*  Part III: The Per-Mode Resolution  (4 lemmas)                     *)
 (* ================================================================== *)
 
-(** ★ WHAT WE PROVED (from ToS per-mode analysis): ★ *)
-(**   1. Forcing per mode k: ≤ 2C_B·k·E₀ (UNIFORM in K)            *)
-(**   2. Damping per mode k: νk² (grows with k)                      *)
-(**   3. Balance: |a_k| ≤ 2C_B·E₀/(νk) (UNIFORM in K)              *)
-(**   4. Bootstrap: |a_k| ≤ C·ln(k)/k² (second iteration)            *)
-(**   5. Balance is stable attractor of mode dynamics                  *)
-(**   6. Cascade is damped: successive modes get smaller spikes        *)
-(**   CONCLUSION: Under per-mode framework, regularity follows.       *)
+(** ★ THE PLAN AND WHAT IS PROVED OF IT: ★ *)
+(**   1. Forcing per mode k: ≤ 2C_B·k·E₀ (plan; the number is ≥ 0) *)
+(**   2. Damping per mode k: νk² (proved: positive, nondecreasing in k) *)
+(**   3. Balance: |a_k| ≤ 2C_B·E₀/(νk) (plan; the number is positive) *)
+(**   4. Bootstrap: |a_k| ≤ C·ln(k)/k² (plan; the number is ≥ 0) *)
+(**   5. Balance as an attractor of mode dynamics (plan) *)
+(**   6. Cascade: the damping rate does not decrease with k (proved) *)
+(**   CONCLUSION: regularity does not follow from the proved part. *)
 
 (** Norm hierarchy still holds *)
 Theorem norm_hierarchy_preserved : forall K a,
@@ -202,7 +202,7 @@ Proof.
   intros. apply enstrophy_dissipation_2d. exact H.
 Qed.
 
-(** BKM at each level: finite *)
+(** BKM sum at each level: nonnegative *)
 Theorem bkm_at_level : forall p K T,
   0 <= process_bkm_sum p K T.
 Proof.
@@ -218,22 +218,22 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Comparison and Final Assessment  (~7 lemmas)             *)
+(*  Part IV: Comparison and Final Assessment  (3 lemmas)              *)
 (* ================================================================== *)
 
-(** ★ Per-mode vs standard approach ★ *)
+(** ★ Per-mode vs standard approach (motivation) ★ *)
 (**   STANDARD (Phase 2-3):       PER-MODE (Phase 4):                *)
-(**   dΩ/dt ≤ CΩ²                da_k/dt = −νk²a_k + F_k           *)
-(**   α=2 → potential blowup      |a_k| ≤ C/(νk) → convergent       *)
-(**   Young inequality barrier     Cauchy-Schwarz on triads           *)
-(**   Global bound → fails         Per-mode bound → succeeds          *)
+(**   dΩ/dt ≤ CΩ² (assumed)      da_k/dt = −νk²a_k + F_k           *)
+(**   α=2 → potential blowup      |a_k| ≤ C/(νk): the bound of Σk²|a_k|² grows with K *)
+(**   Young inequality barrier     needs a bound of the triads        *)
+(**   Uniform bound: not proved    Uniform bound: not proved          *)
 
 Theorem per_mode_advantage :
-  (* The per-mode approach is strictly more informative: *)
-  (* 1. Damping grows quadratically with k *)
+  (* Three facts about the per-mode numbers: *)
+  (* 1. Damping does not decrease with k *)
   (forall nu k1 k2, 0 < nu -> (1 <= k1)%nat -> (k1 <= k2)%nat ->
     damping_rate nu k1 <= damping_rate nu k2) /\
-  (* 2. Per-mode amplitude decays *)
+  (* 2. Per-mode amplitude does not grow with k *)
   (forall nu E0 k1 k2, 0 < nu -> 0 < E0 -> (1 <= k1)%nat -> (k1 <= k2)%nat ->
     per_mode_amplitude nu E0 k2 <= per_mode_amplitude nu E0 k1) /\
   (* 3. Enstrophy contributions are nonneg *)
@@ -245,10 +245,10 @@ Proof.
   - exact enstrophy_contribution_nonneg.
 Qed.
 
-(** ★ THE NAVIER-STOKES FINAL ASSESSMENT ★ *)
+(** ★ FIVE FACTS COLLECTED ★ *)
 Theorem ns_final_assessment :
-  (* Unconditional results (Phases 1-3): *)
-  (* - Energy bounded *)
+  (* Facts of Phases 1-3: *)
+  (* - Energy at most enstrophy *)
   (forall K a, modal_energy K a <= modal_enstrophy K a) /\
   (* - Norm hierarchy *)
   (forall K a, modal_enstrophy K a <= palinstrophy K a) /\
@@ -258,7 +258,7 @@ Theorem ns_final_assessment :
   (* - Per-mode amplitude positive *)
   (forall nu E0 k, 0 < nu -> 0 < E0 -> (1 <= k)%nat ->
     0 < per_mode_amplitude nu E0 k) /\
-  (* - Self-consistent amplitude exists *)
+  (* - Self-consistent amplitude positive *)
   (forall nu, 0 < nu -> 0 < self_consistent_amplitude nu).
 Proof.
   split.
@@ -272,39 +272,39 @@ Proof.
         -- exact self_consistent_positive.
 Qed.
 
-(** ★★★ THE COMPLETE NS STORY ★★★ *)
+(** ★★★ THE OUTLINE OF THE NS LINE (a plan, not a proof) ★★★ *)
 (**
   A = exists
     → L1-L5, P1-P4
       → P4: infinity as process
         → Galerkin as process
-          → B_antisym → dE/dt = −2νΩ ≤ 0 (energy)
-            → BKM: blowup ⟺ ∫‖ω‖_∞ = ∞
-              → Standard: dΩ/dt ≤ CΩ² (α=2 wall)
-                → Three attacks: all fail
+          → viscosity → dE/dt = −2νΩ ≤ 0 (energy)
+            → BKM: blowup ⟺ ∫‖ω‖_∞ = ∞ (classical, not proved here)
+              → Standard: dΩ/dt ≤ CΩ² (an assumption, α=2)
+                → Three attacks: no bound uniform in K
                   → L4 (Sufficient Reason) →
-                    Per-mode analysis:
-                    forcing/mode ≤ 2C_B·k·E₀
+                    Per-mode plan:
+                    forcing/mode ≤ 2C_B·k·E₀ (a formula)
                     damping/mode = νk²
-                    balance: |a_k| ≤ 2C_B·E₀/(νk)
-                    → enstrophy converges
-                    → REGULARITY (conditional on no transient escape)
+                    balance: |a_k| ≤ 2C_B·E₀/(νk) (not proved)
+                    → enstrophy converges only with a faster decay
+                    → regularity: a horizon
 
-  The per-mode approach reduces the Millennium Problem to:
+  The per-mode plan leaves this question open:
   "Does the damping/forcing balance survive the transient?"
 
-  This is a MUCH more specific question than the original.
-  And the answer is likely YES because the balance is a stable attractor.
+  It is a question about single modes, and it is not answered here.
+  The balance attracts for a constant forcing; here the forcing depends on a.
 
-  ~160 Qed for NS Phase 4. ~415 Qed total for NS.
-  Two Millennium Problems from one principle.
+  Counts of theorems: docs/database.
+  Regularity in 3D is not proved.
 *)
 
 Theorem ns_phase4_complete :
-  (* Phase 1: Energy bounded *)
+  (* Phase 1: Energy nonnegative *)
   (forall p nu, process_wellformed p nu ->
     forall K n, 0 <= process_energy p K n) /\
-  (* Phase 2: BKM criterion *)
+  (* Phase 2: BKM sum nonnegative *)
   (forall p K T, 0 <= process_bkm_sum p K T) /\
   (* Phase 2: Gronwall *)
   (forall y g n, 0 < g -> y 0%nat <= 1 ->
@@ -331,7 +331,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~30 Qed, 0 Admitted, 0 Axioms                                            *)
+(*  19 Qed, 0 Admitted, 0 Axioms                                             *)
 (* ========================================================================= *)
 
 End WithNSCoupling.

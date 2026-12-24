@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (*                     ACTION FROM TRANSFER MATRIX                         *)
-(*          Transfer matrix traces and partition function structure         *)
+(*          A typed-in trace table for a 3-4-5 rotation, and det = 1         *)
 (*                                                                          *)
 (*  Part of: Theory of Systems - Coq Formalization (E/R/R Framework)        *)
 (*                                                                          *)
@@ -13,13 +13,13 @@
 (*  E/R/R INTERPRETATION:                                                   *)
 (*  =====================                                                   *)
 (*                                                                          *)
-(*  Transfer matrix connects partition function to action:                  *)
+(*  Intended triad; in the file: a typed-in table of traces and det = 1:     *)
 (*                                                                          *)
 (*    Elements = trace_TK (trace of T^K for K steps)                        *)
 (*    Roles    = partition function Z = Tr(T^N), Boltzmann weights          *)
 (*    Rules    = trace oscillation (Euclidean → Minkowski), det=1           *)
 (*                                                                          *)
-(*  PHILOSOPHICAL NOTE (P4):                                                *)
+(*  PHILOSOPHICAL NOTE (P4), a reading and not a statement of the file:      *)
 (*    The transfer matrix IS the Process: it maps state at step K to       *)
 (*    state at step K+1. Tr(T^N) is the partition function — the process   *)
 (*    of summing over all configurations weighted by exp(-S).              *)
@@ -45,7 +45,7 @@ Definition trace_TK (K : nat) : Q :=
   | _ => 0
   end.
 
-(** Boltzmann weight: link variable matrix entries *)
+(** The four entries of the 3-4-5 rotation U *)
 Definition U00 : Q := 3#5.
 Definition U01 : Q := -(4#5).
 Definition U10 : Q := 4#5.
@@ -65,13 +65,13 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma trace_T2 : trace_TK 2 == -(14#25).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Partition function Z_1 > 0 (positive for 1 step) *)
+(** The trace of the first power is positive *)
 Lemma partition_Z1 : trace_TK 1 > 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Trace oscillation: Tr(T^2) < 0
-    This sign change reflects Euclidean-to-Minkowski rotation:
-    the unitary matrix rotates past 90 degrees, flipping the trace sign. *)
+(** The trace of the second power is negative:
+    the rotation angle is above 45 degrees, so the doubled angle is above 90
+    and its cosine is negative (a remark, not a statement of the file). *)
 Lemma partition_Z2_neg : trace_TK 2 < 0.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -83,7 +83,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma weight_positive : 0 < U10.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Boltzmann interpretation: det=1 means unitary evolution
-    (no probability loss, equivalent to Minkowski unitarity) *)
+(** The determinant is 1. This alone does not give unitarity:
+    the matrix [[2,0],[0,1/2]] has determinant 1 as well. *)
 Lemma T_is_boltzmann : U00 * U11 - U01 * U10 == 1.
 Proof. vm_compute. reflexivity. Qed.

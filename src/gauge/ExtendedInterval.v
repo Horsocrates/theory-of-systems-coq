@@ -5,9 +5,9 @@
 (*    - β < 3: orbit is increasing, bounded by 4 → Cauchy (MCT)           *)
 (*    - β = 3: orbit is constant at fixed point                            *)
 (*    - β > 3: orbit is decreasing, bounded below by 3 → Cauchy (MCT)    *)
-(*  Mass gap positive at every iterate: all in (0,8).                      *)
-(*                                                                          *)
-(*  STATUS: ~30 Qed, 0 Admitted                                            *)
+(*  su2_mass_gap > 0 at every iterate n >= 1; at n = 0 when β < 8.           *)
+(*                                                                           *)
+(*  STATUS: 27 Qed, 0 Admitted                                               *)
 (*  AXIOMS: classic (via MonotoneConvergence)                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -363,7 +363,7 @@ Proof.
   intros beta Hpos Hlt8. simpl. apply su2_mass_gap_positive; assumption.
 Qed.
 
-(** RG prevents deconfinement: f(β) < 8 *)
+(** One step lands below 8; orbit_step_lt_4 gives the bound 4 *)
 Lemma rg_prevents_deconfinement : forall beta,
   0 < beta -> rg_map_quadratic beta < 8.
 Proof.
@@ -371,7 +371,7 @@ Proof.
   assert (H := rg_quad_lt_4 beta Hpos). lra.
 Qed.
 
-(** Confinement for all iterates from n≥1 *)
+(** Every iterate from n≥1 is below 8 *)
 Theorem confinement_via_rg : forall beta n,
   0 < beta -> (1 <= n)%nat ->
   iterate rg_map_quadratic beta n < 8.
@@ -418,7 +418,7 @@ Theorem extended_main :
   (* Gap positive at every iterate from n≥1 *)
   (forall beta n, 0 < beta -> (1 <= n)%nat ->
     0 < su2_mass_gap (iterate rg_map_quadratic beta n)) /\
-  (* No deconfinement from n≥1 *)
+  (* Iterates from n≥1 are below 8 *)
   (forall beta n, 0 < beta -> (1 <= n)%nat ->
     iterate rg_map_quadratic beta n < 8).
 Proof.
@@ -460,7 +460,7 @@ Qed.
 (*  Part I: rg_pushes_up, rg_pushes_up_le, rg_pushes_down,                *)
 (*          rg_pushes_down_le, rg_below_3_stays, rg_above_3_stays (6)     *)
 (*  Part II: orbit_below_3, orbit_above_3, orbit_inc_below,               *)
-(*           orbit_dec_above, orbit_pos, orbit_lt_4 (6)                    *)
+(*           orbit_dec_above, orbit_pos, orbit_lt_4_from_1 and 2 more (8)    *)
 (*  Part III: orbit_cauchy_below, orbit_cauchy_above,                       *)
 (*            orbit_cauchy_at_3, orbit_cauchy_all, orbit_in_gap_range (5)  *)
 (*  Part IV: orbit_gap_positive, rg_prevents_deconfinement,                *)

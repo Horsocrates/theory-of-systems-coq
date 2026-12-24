@@ -1,7 +1,7 @@
-(** * OscillatorFiniteSize.v -- Finite-Size Zero-Point Energy as ToS System
+(** * OscillatorFiniteSize.v -- Typed-in zero-point energies of short chains
     Elements: E0_K2, E0_K4_approx (ground state energy approximations)
-    Roles:    Zero-point energy on finite lattice vs continuum 1/2
-    Rules:    K=2 gives 1/2 exactly, even K < 1/2, odd K = 0 (by symmetry)
+    Roles:    Numbers meant as (least |eigenvalue|)/2 of a K-site chain
+    Rules:    1/2 at K=2, 11/40 at K=4, 9/40 at K=6, 0 for odd K; comparisons only
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -14,20 +14,20 @@ From ToS Require Import stdlib.OscillatorCharPoly.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  GROUND STATE ENERGY: E0 = smallest eigenvalue of adjacency         *)
-(*  K=2: eigenvalues {-1, +1}, E0 = 1/2 (= min |eigenvalue| / 2)      *)
-(*  K=3: eigenvalues {-sqrt2, 0, +sqrt2}, E0 = 0 (odd K symmetry)     *)
-(*  K=4: eigenvalues include -(1+sqrt2), E0 approx 0.275              *)
+(*  MEANT AS: E0 = (least |eigenvalue|)/2 of the adjacency matrix     *)
+(*  K=2: eigenvalues {-1, +1}, E0 = 1/2                               *)
+(*  K=3: eigenvalues {-sqrt2, 0, +sqrt2}, E0 = 0                      *)
+(*  K=4: eigenvalues +-0.618, +-1.618, E0 = 0.309 (typed in: 0.275)   *)
 (* ================================================================== *)
 
 (** K=2: E0 = 1/2 (exact, equals continuum value) *)
 Definition E0_K2 : Q := 1#2.
 
-(** K=4: Newton step 2 approximation of sqrt(3) *)
-(** sqrt(3) ~ 7/4 = 1.75, E0 ~ (sqrt(6) - sqrt(2))/4 ~ 11/40 *)
+(** K=4: typed-in number 11/40 = 0.275 *)
+(** For comparison: (sqrt(6) - sqrt(2))/4 = 0.2588, sin(18 deg) = 0.3090 *)
 Definition E0_K4_approx : Q := 11#40.
 
-(** K=6: further refinement *)
+(** K=6: typed-in number 9/40 = 0.225 (recomputation: 0.2225) *)
 Definition E0_K6_approx : Q := 9#40.
 
 (* ================================================================== *)
@@ -61,9 +61,9 @@ Lemma zero_point_K6_positive : 0 < E0_K6_approx.
 Proof. unfold E0_K6_approx, Qlt. simpl. lia. Qed.
 
 (* ================================================================== *)
-(*  ODD K: E0 = 0 BY SPECTRAL SYMMETRY                                *)
-(*  Adjacency matrix of path graph P_K has symmetric spectrum           *)
-(*  for odd K: eigenvalues come in +/- pairs plus 0                    *)
+(*  ODD K: E0 = 0, entered by definition                              *)
+(*  Known, not proved here: the spectrum of a path is symmetric, so   *)
+(*  for odd K the eigenvalues come in +/- pairs plus 0                *)
 (* ================================================================== *)
 
 Definition E0_odd : Q := 0.
@@ -75,15 +75,15 @@ Lemma E0_odd_le_even : E0_odd < E0_K4_approx.
 Proof. unfold E0_odd, E0_K4_approx, Qlt. simpl. lia. Qed.
 
 (* ================================================================== *)
-(*  FINITE SIZE CORRECTIONS VANISH: E0 -> 1/2 from below               *)
+(*  THE TYPED-IN NUMBERS DECREASE: 1/2, 11/40, 9/40                   *)
 (* ================================================================== *)
 
-(** Even K sequence: E0(K=2) > E0(K=4) > E0(K=6) > ... -> 1/2? *)
-(** Actually E0(K=2) = 1/2 is MAXIMUM, E0(K=4) < E0(K=2) *)
+(** Even K, exact formula (not proved): E0 = sin(pi/(2(K+1))), role-limit 0. *)
+(** One comparison: the number at K=4 is less than the number at K=2 *)
 Lemma finite_size_K2_max : E0_K4_approx < E0_K2.
 Proof. unfold E0_K4_approx, E0_K2, Qlt. simpl. lia. Qed.
 
-(** The 1/2 value at K=2 is the LARGEST possible zero-point energy *)
+(** The typed-in numbers at K=4 and K=6 are less than 1/2 *)
 Lemma half_is_maximum : E0_K4_approx < 1#2 /\ E0_K6_approx < 1#2.
 Proof.
   split.
@@ -96,15 +96,15 @@ Qed.
 (* ================================================================== *)
 
 Theorem oscillator_finite_size_synthesis :
-  (* K=2 standard *)
+  (* K=2: the typed-in number is 1/2 *)
   E0_K2 == 1#2 /\
   0 < E0_K2 /\
-  (* K=4 below continuum *)
+  (* K=4: less than 1/2, positive *)
   E0_K4_approx < 1#2 /\
   0 < E0_K4_approx /\
-  (* Odd K: zero *)
+  (* Odd K: zero by definition *)
   E0_odd == 0 /\
-  (* Finite size hierarchy *)
+  (* The typed-in numbers decrease *)
   E0_K6_approx < E0_K4_approx /\
   E0_K4_approx < E0_K2.
 Proof.

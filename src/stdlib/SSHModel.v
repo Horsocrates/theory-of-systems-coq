@@ -1,7 +1,7 @@
-(** * SSHModel.v — Su-Schrieffer-Heeger Model
+(** * SSHModel.v — Su-Schrieffer-Heeger Model: a rule for the phase and the gap formula
     Elements: Hopping parameters v (intra) and w (inter), winding number
-    Roles:    SSH topological classification: v < w → topological
-    Rules:    ssh_topological v w = (v < w); edge states when topological
+    Roles:    SSH classification as a definition: the label topological is given when v < w
+    Rules:    ssh_topological v w = (v < w); winding by the same rule; no edge states in the file
     Status:   Stdlib — Six Directions Phase 2, Section F6
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -63,8 +63,8 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PART III: WINDING NUMBER                                            *)
-(*  winding = 1 if topological, 0 otherwise                          *)
+(*  PART III: WINDING NUMBER, assigned by the rule v < w              *)
+(*  (1 if the label is topological, 0 otherwise; not computed)        *)
 (* ================================================================== *)
 
 Definition winding_number (v w : Q) : nat :=
@@ -77,9 +77,9 @@ Lemma winding_trivial : winding_number 1 (1#2) = 0%nat.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART IV: SSH AS CLASSICAL-QUANTUM TRANSITION                       *)
-(*  SSH = M(epsilon) — the measurement process                        *)
-(*  v > w: classical (trivial), v < w: quantum (topological)         *)
+(*  PART IV: THE GAP DOES NOT CHANGE WHEN v AND w ARE SWAPPED         *)
+(*  (one pair of values: 1/2 and 1)                                   *)
+(*  so the gap alone does not tell the two phases apart               *)
 (* ================================================================== *)
 
 Lemma ssh_gap_symmetric :

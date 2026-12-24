@@ -7,8 +7,8 @@
     Rules:    modular operations (constitution: equality up to multiples)
     Status:   congruent | incongruent
 
-    Connection: Primes.v (prime modulus -> field)
-    Connection: GCD.v (coprime residues -> invertible)
+    Connection: Primes.v (prime modulus -> field, not proved here)
+    Connection: GCD.v (coprime residues -> invertible, not proved here)
 
     STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

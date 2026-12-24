@@ -1,9 +1,9 @@
-(** * GrapheneTopology.v — Topological properties of graphene
+(** * GrapheneTopology.v — Typed-in Berry phases of graphene and the gap 2·delta
 
     Elements: Berry phase, winding number, BN gap from symmetry breaking
-    Roles:    sublattice symmetry -> topological protection of Dirac point
-    Rules:    Berry phase = pi at K; breaking symmetry -> gap opens
-    Status:   verified | topological semimetal
+    Roles:    phases as typed-in labels of K and Gamma; delta as sublattice asymmetry
+    Rules:    phase 1 (in units of pi) at K, 0 at Gamma, gap 2·delta: all definitions
+    Status:   typed-in data | no topological invariant is computed here
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -12,20 +12,20 @@
 From Stdlib Require Import QArith Qabs Lqa.
 Open Scope Q_scope.
 
-(** Berry phase at K point (in units of pi) *)
+(** Berry phase at K point (in units of pi), typed in *)
 Definition berry_phase_K : Q := 1.
 
-(** Berry phase at Gamma point *)
+(** Berry phase at Gamma point, typed in *)
 Definition berry_phase_Gamma : Q := 0.
 
-(** Winding number at K *)
+(** Winding number at K, typed in *)
 Definition winding_K : Q := 1.
 
-(** K point is topologically nontrivial *)
+(** The number typed in for K is positive *)
 Theorem K_nontrivial : 0 < berry_phase_K.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Gamma point is trivial *)
+(** The number typed in for Gamma is 0 *)
 Theorem Gamma_trivial : berry_phase_Gamma == 0.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -33,7 +33,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem berry_difference : berry_phase_K - berry_phase_Gamma == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Winding number is an integer (= 1) *)
+(** The typed-in winding number is 1 *)
 Theorem winding_integer : winding_K == 1.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -50,14 +50,14 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem graphene_gapless : gap_BN 0 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** BN: delta > 0 -> gap > 0 *)
+(** delta = 1/4 -> gap > 0 *)
 Theorem BN_gapped : 0 < gap_BN (1 # 4).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Gap increases with sublattice asymmetry *)
+(** The gap at 1/2 is larger than at 1/4 *)
 Theorem gap_increases : gap_BN (1 # 4) < gap_BN (1 # 2).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Gap linear in delta *)
+(** The gap at 1 is twice the gap at 1/2 *)
 Theorem gap_linear : gap_BN 1 == 2 * gap_BN (1 # 2).
 Proof. vm_compute. reflexivity. Qed.

@@ -1,7 +1,7 @@
 (** * HalfDistinction.v -- Half-Distinction: i^k as 2x2 rotation on Q
     Elements: i_power, half_turn, quarter_turn
-    Roles:    i^k cycles through {I, i, -I, -i} with period 4
-    Rules:    Quarter-turn = half a distinction; two quarter-turns = negation
+    Roles:    entries of i^k for k = 0, 1, 2, 4 (i^4 is compared with I at 00, 01 and 11)
+    Rules:    intended reading: a quarter-turn = half a distinction; twice = change of sign
     Status:   Stdlib
     STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -78,7 +78,7 @@ Lemma i_pow_4_01 : i_power 4 0%nat 1%nat == 0.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Period-4 cycle: i^0 = i^4                                          *)
+(*  i^0 and i^4 agree on the diagonal                                 *)
 (* ================================================================== *)
 
 Lemma period_4_00 : i_power 0 0%nat 0%nat == i_power 4 0%nat 0%nat.
@@ -96,7 +96,7 @@ Lemma two_quarters_negate :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Synthesis: half-distinction is the square root of negation          *)
+(*  Synthesis: entries of i, i^2 and i^4                              *)
 (* ================================================================== *)
 
 Theorem half_distinction_synthesis :

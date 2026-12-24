@@ -1,8 +1,8 @@
-(** * RefinementHierarchy.v -- Hierarchy of process invariants
+(** * RefinementHierarchy.v -- Parameter counts 1, n, n² of three descriptions
     Level 0: λ_max           — 1 number
     Level 1: {tr(M^K)}_K     — n numbers (char poly)
     Level 2: {G_{ij}(K)}_K   — n² numbers (full matrix)
-    Each level STRICTLY refines the previous.
+    That each level refines the previous one is not proved here.
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -66,7 +66,7 @@ Proof. unfold info_lost_limit, info_lost_trace. auto. Qed.
 (*  INFORMATION LOSS RATIO                                             *)
 (* ================================================================== *)
 
-(** Limit retains 1/n² of all information *)
+(** The count at level 0 is 1/n² of the count at level 2 *)
 Lemma info_loss_2x2 : (info_level0 * 4 = info_level2 2)%nat.
 Proof. reflexivity. Qed.
 
@@ -76,7 +76,7 @@ Proof. reflexivity. Qed.
 Lemma info_loss_10x10 : (info_level0 * 100 = info_level2 10)%nat.
 Proof. reflexivity. Qed.
 
-(** As n grows: limit retains 1/n² of information *)
+(** The share of the parameter count, 1/n², at several n: *)
 (** For n=2: 25% retained *)
 (** For n=3: 11% retained *)
 (** For n=10: 1% retained *)
@@ -86,19 +86,19 @@ Proof. reflexivity. Qed.
 (*  STRICT REFINEMENT AT EACH LEVEL                                    *)
 (* ================================================================== *)
 
-(** Level 1 → Level 0: trace process → limit *)
-(** Witness: diag(2,1) vs diag(2,-1) from RefinementEntropy *)
-(** Same λ_max=2, different traces *)
+(** Level 1 → Level 0: trace process → its role-limit *)
+(** Witness: diag(2,1) vs diag(2,-1); trace values are in RefinementEntropy *)
+(** The common value λ_max = 2 is not proved there *)
 
-(** Level 2 → Level 1: full G_{ij} → trace *)
+(** Level 2 → Level 1: full G_{ij} → trace; not proved here *)
 (** Witness: M=[[1,1],[0,1]] vs M'=[[1,0],[1,1]] *)
-(** Same tr(M^K)=2 for all K (both upper/lower triangular with eigenvalue 1,1) *)
-(** But G_{01}(1) = 1 for M, G_{01}(1) = 0 for M'. Different! *)
+(** Same tr(M^K)=2 for all K (both triangular with eigenvalues 1,1) *)
+(** and G_{01}(1) = 1 for M, G_{01}(1) = 0 for M' *)
 
 (** Kac's question: "Can you hear the shape of a drum?" *)
 (** Level 1 = spectrum = what you hear *)
 (** Level 2 = full operator = shape of drum *)
-(** Answer: NO — same spectrum, different shape (isospectral manifolds) *)
+(** The known answer is NO (isospectral domains); not proved in this file *)
 
 (* ================================================================== *)
 (*  SCALING LAW                                                        *)

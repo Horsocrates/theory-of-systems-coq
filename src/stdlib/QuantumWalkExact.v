@@ -1,7 +1,7 @@
 (** * QuantumWalkExact.v -- Exact Amplitudes at K=4 and K=5
     Elements: K=4 amplitudes at 5 positions, K=5 amplitudes at 6 positions
-    Roles:    Exact integer amplitudes; norm = 2^K verified by sum of squares
-    Rules:    K=4 norm = 16, K=5 norm = 32; peak location theorems
+    Roles:    typed-in integer amplitudes; norm = 2^K checked by sum of squares
+    Rules:    K=4 norm = 16, K=5 norm = 32; the peak compared with one point
     Status:   complete
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -51,7 +51,7 @@ Lemma K4_norm_check :
   (K4_p4_L * K4_p4_L + K4_p4_R * K4_p4_R) == 16.
 Proof. vm_compute. reflexivity. Qed.
 
-(* Peak at +2 for K=4: |amp|^2 = 10 > all others *)
+(* |amp|^2 = 10 at +2 for K=4, compared here with the point -2 only *)
 Lemma K4_peak_at_plus2 :
   K4_p2_L * K4_p2_L + K4_p2_R * K4_p2_R >
   K4_m2_L * K4_m2_L + K4_m2_R * K4_m2_R.
@@ -84,7 +84,7 @@ Lemma K5_norm_check :
   (K5_p5_L * K5_p5_L + K5_p5_R * K5_p5_R) == 32.
 Proof. vm_compute. reflexivity. Qed.
 
-(* Peak at +3 for K=5: |amp|^2 = 17 *)
+(* |amp|^2 = 17 at +3 for K=5; below it is compared with the point -3 *)
 Lemma K5_peak_value :
   K5_p3_L * K5_p3_L + K5_p3_R * K5_p3_R == 17.
 Proof. vm_compute. reflexivity. Qed.

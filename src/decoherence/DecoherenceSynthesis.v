@@ -1,13 +1,13 @@
-(** * DecoherenceSynthesis.v — Grand synthesis: decoherence from vibration
-    Elements: synthesis of DecoherenceFromModes results
-    Roles:    no coupling → no decoherence, full → instant, partial → monotone
-    Rules:    connects decoherence to damping on mode graph
+(** * DecoherenceSynthesis.v — Values of initial * (1 - gamma)^n for a few gamma
+    E/R/R (intended): Elements = DecoherenceFromModes results; Roles = no coupling → no
+    decoherence, full → instant, partial → monotone; Rules = decoherence as damping on a
+    mode graph; in the file: values of initial * (1 - gamma)^n at five gamma, n up to 3
     STATUS:   7 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    SYNTHESIS: Decoherence is NOT a mysterious quantum phenomenon.
-    It is damping of off-diagonal elements via coupling to environment modes.
-    Same mechanism as thermal equilibration, applied to quantum coherence.
+    READING: the number is meant as an off-diagonal entry of a state coupled to
+    environment modes. The state, the environment and the comparison with thermal
+    equilibration are not in the statements; the physical mechanism is a horizon.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -21,7 +21,7 @@ From ToS Require Import decoherence.DecoherenceFromModes.
 (*  DECOHERENCE = DAMPING                                            *)
 (* ================================================================ *)
 
-(** Decoherence rate is determined by coupling strength *)
+(** Two values after one step: gamma = 1/10 and gamma = 1/2 *)
 Lemma decoherence_rate_from_coupling :
   (* Weak coupling: slow decoherence *)
   coherence_after (1#10) 1 1 == 9#10 /\
@@ -29,24 +29,24 @@ Lemma decoherence_rate_from_coupling :
   coherence_after (1#2) 1 1 == 1#2.
 Proof. vm_compute. split; reflexivity. Qed.
 
-(** Stronger coupling → faster decay *)
+(** After one step the value at gamma = 1/2 is below the value at gamma = 1/10 *)
 Lemma stronger_coupling_faster_decay :
   coherence_after (1#2) 1 1 < coherence_after (1#10) 1 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Decoherence preserves normalization (diagonal sum) *)
+(** diagonal_element ignores gamma, so the sum of two of them is p1 + p2 *)
 Lemma decoherence_preserves_trace :
   forall p1 p2 gamma : Q,
     diagonal_element p1 gamma + diagonal_element p2 gamma == p1 + p2.
 Proof. intros. unfold diagonal_element. lra. Qed.
 
-(** Decoherence is irreversible for gamma > 0 *)
+(** At gamma = 1/4 the value decreases on steps 0, 1, 2 *)
 Lemma decoherence_irreversible :
   coherence_after (1#4) 1 2 < coherence_after (1#4) 1 1 /\
   coherence_after (1#4) 1 1 < 1.
 Proof. vm_compute. split; reflexivity. Qed.
 
-(** Connection to thermal: decoherence time ~ 1/gamma *)
+(** Two values: 1/2 at gamma = 1/2 after one step, 9/16 at gamma = 1/4 after two *)
 Lemma decoherence_connects_to_damping :
   (* gamma=1/2: half-life = 1 step *)
   coherence_after (1#2) 1 1 == 1#2 /\
@@ -63,13 +63,13 @@ Theorem decoherence_grand_synthesis :
   decohere_step 0 1 == 1 /\
   (* 2. Full coupling → instant decoherence *)
   decohere_step 1 1 == 0 /\
-  (* 3. Partial coupling → monotone decay *)
+  (* 3. gamma = 1/4: step 2 is below step 1 *)
   coherence_after (1#4) 1 2 < coherence_after (1#4) 1 1 /\
   (* 4. Diagonal (probabilities) preserved *)
   diagonal_element (1#2) (1#4) == 1#2 /\
-  (* 5. Connects to thermal damping *)
+  (* 5. gamma = 1/2: 1/8 after three steps *)
   coherence_after (1#2) 1 3 == 1#8 /\
-  (* 6. Stronger coupling → faster *)
+  (* 6. After one step gamma = 1/2 gives less than gamma = 1/10 *)
   coherence_after (1#2) 1 1 < coherence_after (1#10) 1 1.
 Proof.
   split; [exact (no_coupling_no_decoherence 1) |
@@ -81,8 +81,8 @@ Proof.
 Qed.
 
 Theorem decoherence_is_damping :
-  (* Decoherence on quantum state = damping on mode graph.
-     Same mathematics, different domain. *)
+  (* gamma = 1/2: the values after one, two and three steps
+     are 1/2, 1/4 and 1/8. *)
   coherence_after (1#2) 1 1 == 1#2 /\
   coherence_after (1#2) 1 2 == 1#4 /\
   coherence_after (1#2) 1 3 == 1#8.

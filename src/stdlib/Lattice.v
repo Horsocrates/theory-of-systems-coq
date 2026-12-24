@@ -7,7 +7,7 @@
     Rules:    partial order + meet/join laws (constitution = lattice axioms)
     Status:   top | bottom | comparable | incomparable
 
-    Connection: L5Resolution.v (total orders are lattices)
+    Connection: L5Resolution.v (that total orders are lattices is not proved here)
     Connection: FixedPoint.v (Banach contraction vs Knaster-Tarski)
 
     STATUS: 30 Qed, 0 Admitted, 0 axioms

@@ -1,7 +1,7 @@
-(** * GRProcessComplete.v — GR as process: full synthesis
-    Elements: gr_process_complete, gr_comparison
-    Roles:    Synthesis of all GR results into one theorem
-    Rules:    Einstein eq + κ + Schwarzschild + precession + W9
+(** * GRProcessComplete.v — Values of GR formulas on a lattice, side by side
+    Elements: gr_process_complete, gr_comparison_summary
+    Roles:    concrete values for M = 5, ell = 1 (a summary, not a derivation of GR)
+    Rules:    deficit angle, typed-in kappa, Schwarzschild factor, precession, 1/(K+1)^2
     Status:   Stdlib (Gap C.3)
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -43,7 +43,7 @@ Definition hawking_temperature_cc (M : Q) : Q := 7 # (176 * Qden M).
 (*  CONCRETE GR RESULTS                                                *)
 (* ================================================================== *)
 
-(** κ = 1/10 (derived from D(D+1)/2 = 10) *)
+(** κ = 1/10 (typed in here; see process/ProcessKappaDerivation.v) *)
 Lemma kappa_value : kappa_derived_cc == 1 # 10.
 Proof. unfold kappa_derived_cc. reflexivity. Qed.
 
@@ -67,14 +67,14 @@ Proof. unfold precession_per_orbit_cc, shell_radius. vm_compute. reflexivity. Qe
 Lemma deflection_positive : 0 < light_deflection_cc 5 1 999.
 Proof. unfold light_deflection_cc, shell_radius. vm_compute. reflexivity. Qed.
 
-(** GW speed = c *)
+(** The ratio of the speeds is defined as 1 *)
 Lemma gw_speed_is_c : gw_em_ratio_cc == 1.
 Proof. unfold gw_em_ratio_cc. reflexivity. Qed.
 
-(** No singularity: at the INNERMOST shell (K=0, deep inside the horizon, where
-    continuum GR diverges as r → 0) the lattice factor is the definite FINITE
-    rational −9 (June 2026: was `exists q, factor == q` — vacuous; the honest and
-    STRONGER statement is the concrete finite value). *)
+(** The innermost shell (K=0, inside the horizon) at lattice step ell = 1: the factor
+    is −9, a finite rational.  The lattice has no point r = 0.  For a smaller step the
+    value 1 - 10/ell at this shell is lower without bound, so nothing is proved here
+    about the continuum singularity. *)
 Lemma no_singularity : schwarzschild_factor 5 1 0 == -9.
 Proof. unfold schwarzschild_factor, shell_radius. vm_compute. reflexivity. Qed.
 
@@ -89,11 +89,11 @@ Proof. intro K. apply convergence_decreasing. lra. Qed.
 (*  GRAND SYNTHESIS                                                    *)
 (* ================================================================== *)
 
-(** ★★★ GENERAL RELATIVITY COMPLETE AS PROCESS THEORY ★★★ *)
+(** The nine facts together *)
 Theorem gr_process_complete :
-  (* Einstein equation in vacuum *)
+  (* Six equilateral triangles at a vertex: zero deficit angle *)
   deficit_angle 6 == 0 /\
-  (* κ derived *)
+  (* κ, typed in *)
   kappa_derived_cc == 1 # 10 /\
   (* Schwarzschild exact *)
   schwarzschild_factor 5 1 14 == 1 # 3 /\
@@ -102,11 +102,11 @@ Theorem gr_process_complete :
   0 < precession_per_orbit_cc 5 1 999 /\
   (* Deflection: 4M/r *)
   0 < light_deflection_cc 5 1 999 /\
-  (* c_gw = c *)
+  (* ratio of speeds, defined as 1 *)
   gw_em_ratio_cc == 1 /\
-  (* No singularity: the innermost-shell factor is the FINITE value −9 *)
+  (* The innermost-shell factor at ell = 1 is −9 *)
   schwarzschild_factor 5 1 0 == -9 /\
-  (* W9: convergence *)
+  (* 1/(K+1)^2 decreases *)
   (forall K, convergence_at_K 1 (S K) < convergence_at_K 1 K).
 Proof.
   split; [|split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]]].
@@ -121,21 +121,21 @@ Proof.
   - exact w9_convergence.
 Qed.
 
-(** ★ COMPARISON:
-    FEATURE              STANDARD GR        ToS GR
+(** WHAT THE FILE CONTAINS AND WHAT IT DOES NOT:
+    TOPIC                IN THIS FILE
     ═══════════════════════════════════════════════════
-    Spacetime            smooth manifold    process (lattice)
-    Einstein eq          G = 8πGT          G(K) = 8πκT(K) over Q
-    Singularity          INEVITABLE         IMPOSSIBLE (P4)
-    Quantization         UNSOLVED           AUTOMATIC (finite)
-    UV divergence        FATAL              ABSENT
-    Free params          G, Λ (2)           0 (κ derived)
-    Continuum limit      assumed            W9 closed (O(1/K²))
-    Verification         paper proofs       12,000+ Qed
+    Spacetime            a lattice of shells with step ell = 1
+    Einstein equation    zero deficit angle for six triangles
+    Singularity          one finite value at the innermost shell
+    Quantization         not treated
+    UV divergence        not treated
+    Parameters           M, ell and κ are typed in
+    Continuum limit      1/(K+1)² decreases; the limit is a role-limit, not proved
+    Derivation of GR     not here
 *)
 
 Theorem gr_comparison_summary :
-  (* All 9 results hold *)
+  (* Four of the nine facts *)
   deficit_angle 6 == 0 /\
   kappa_derived_cc == 1 # 10 /\
   schwarzschild_factor 5 1 14 == 1 # 3 /\

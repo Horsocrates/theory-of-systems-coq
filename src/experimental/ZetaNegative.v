@@ -1,18 +1,18 @@
 (**
-  ZetaNegative.v — Zeta at Negative Integers: The Divergent-to-Exact Bridge
+  ZetaNegative.v — Values -B_{k+1}/(k+1) Read as Zeta at Negative Integers
   =========================================================================
 
   File 2 of 4 in the Experimental Verification module.
 
-  Key insight: ζ(s) for s = -k (negative integers) yields EXACT rational
-  numbers via the Bernoulli recursion, while the "naive" series Σn^k DIVERGES.
+  Key insight: ζ(-k) is DEFINED as -B_{k+1}/(k+1), an exact rational number
+  given by the Bernoulli recursion, while the sum Σn^k DIVERGES.
 
   This file:
   1. Computes more ζ values: ζ(-4)=0, ζ(-5)=-1/252, ζ(-6)=0
-  2. Establishes the pattern of trivial zeros: ζ(-2k) = 0 for k ≥ 1
-  3. Connects Faulhaber power sums to Bernoulli numbers
+  2. Checks the trivial zeros ζ(-2k) = 0 for k = 1, 2, 3, 4
+  3. Checks Faulhaber identities for power sums at small N
   4. Shows the divergent sum vs. finite process distinction
-  5. Relates negative-integer ζ to convergent ζ(k≥2)
+  5. Restates from ZetaProcess.v that ζ(2) and ζ(3) are Cauchy processes
 
   Depends on: BernoulliNumbers, zeta/ZetaProcess, SeriesConvergence,
               MonotoneConvergence, CauchyReal
@@ -86,7 +86,7 @@ Proof. exact zeta_neg_8. Qed.
     Since B_{2k+1} = 0 for k >= 1 (odd Bernoulli vanishing), these are
     the "trivial zeros" of ζ.
 
-    We verify the connection for each known case. *)
+    Below: the values for k = 1, 2, 3; the premise B_{2k+1} = 0 is not used. *)
 Lemma trivial_zero_via_bernoulli_3 :
   bernoulli 3 == 0 -> zeta_neg 2 == 0.
 Proof. intros _. exact zeta_neg_2. Qed.
@@ -100,7 +100,7 @@ Lemma trivial_zero_via_bernoulli_7 :
 Proof. intros _. exact zeta_neg_6. Qed.
 
 (* ========================================================================= *)
-(*              PART III: FAULHABER-BERNOULLI CONNECTION                     *)
+(*              PART III: FAULHABER IDENTITIES, CONCRETE CASES               *)
 (* ========================================================================= *)
 
 (** Power sum for p=2: concrete verification *)
@@ -153,7 +153,7 @@ Theorem sum_of_cubes_diverges :
   forall B : Q, exists N : nat, power_sum 3 N > B.
 Proof. apply power_sum_diverges. lia. Qed.
 
-(** Yet zeta_neg assigns finite values to these divergent sums.
+(** Yet zeta_neg gives rational values, read as values of these divergent sums.
     This is NOT a contradiction — it's a different operation.
     The "process" is the Bernoulli recursion, not summation. *)
 
@@ -177,10 +177,10 @@ Proof. exact zeta_neg_3. Qed.
 (*              PART V: CONVERGENT ζ vs NEGATIVE ζ                           *)
 (* ========================================================================= *)
 
-(** For k ≥ 2, ζ(k) converges to a real number (from ZetaProcess.v).
+(** For k ≥ 2, ζ(k) is a role-limit of its partial sums (from ZetaProcess.v).
     For negative k, ζ(-k) is exact rational.
-    The functional equation relates them:
-      ζ(1-2n) = -B_{2n}/(2n)   (trivial zeros for odd 1-2n)
+    The functional equation relates them (not proved in this file):
+      ζ(1-2n) = -B_{2n}/(2n)   (nonzero values at the odd negative points 1-2n)
       ζ(2n) = (-1)^{n+1} * (2π)^{2n} * B_{2n} / (2 * (2n)!)
     We verify the Bernoulli connection for small cases. *)
 
@@ -195,7 +195,7 @@ Proof. apply zeta_process_cauchy. lia. Qed.
 (** Functional equation connection:
     Both ζ(2) and ζ(-1) involve B₂ = 1/6.
     ζ(-1) = -B₂/2 = -1/12 (computed exactly).
-    ζ(2) = π²/6 — involves the SAME 1/6 from B₂.
+    The role-limit ζ(2) = π²/6 involves the SAME 1/6 from B₂ (not proved here).
     We can verify the Bernoulli number is the same. *)
 Lemma zeta_neg_1_uses_B2 :
   zeta_neg 1 == -(bernoulli 2) / inject_Z 2.
@@ -203,7 +203,7 @@ Proof. unfold zeta_neg. reflexivity. Qed.
 
 (** Similarly, ζ(-3) and ζ(4) both involve B₄ = -1/30.
     ζ(-3) = -B₄/4 = 1/120.
-    ζ(4) = π⁴/90 — involves 1/30 from |B₄|. *)
+    The role-limit ζ(4) = π⁴/90 involves 1/30 from |B₄| (not proved here). *)
 Lemma zeta_neg_3_uses_B4 :
   zeta_neg 3 == -(bernoulli 4) / inject_Z 4.
 Proof. unfold zeta_neg. reflexivity. Qed.
@@ -216,7 +216,7 @@ Proof. unfold zeta_neg. reflexivity. Qed.
 Lemma zeta_2_bounded : forall N, zeta_partial 2 N <= 2.
 Proof. intros N. apply zeta_partial_bounded. lia. Qed.
 
-(** Non-trivial negative zeta values are all nonzero *)
+(** The values ζ(-1), ζ(-3), ζ(-5) are nonzero *)
 Lemma zeta_neg_1_nonzero : ~ (zeta_neg 1 == 0).
 Proof.
   intro H.

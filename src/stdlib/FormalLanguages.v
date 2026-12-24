@@ -7,7 +7,7 @@
     Rules:    matching (constitution: structural pattern matching)
     Status:   matched | unmatched
 
-    Connection: Automata.v (DFA/NFA recognize same languages)
+    Connection: Automata.v (that DFA/NFA recognize the same languages is not proved here)
 
     STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -170,7 +170,7 @@ Proof.
     rewrite IHmatches1, IHmatches2; auto.
 Qed.
 
-(** 13. Union example: (0|1) matches [1] *)
+(** 13. Union example: (0|1) matches [1], by the right branch *)
 Lemma union_comm_example : matches (RE_Union (RE_Char 0) (RE_Char 1)) [1].
 Proof.
   apply M_Union_R. apply M_Char.

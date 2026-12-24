@@ -1,18 +1,18 @@
 (* ========================================================================= *)
 (*        PROCESS NS — Navier-Stokes Process Solutions                      *)
 (*                                                                          *)
-(*  THE COMPLETE RESULT:                                                    *)
-(*                                                                          *)
-(*  1. At each Galerkin level K: solution a_K(t) exists globally            *)
-(*  2. Energy: E_K(t) <= E(0) uniformly in K                               *)
-(*  3. 2D: enstrophy Omega_K(t) <= Omega(0) -> full regularity             *)
-(*  4. 3D: conditional regularity for small stretching coefficient          *)
-(*  5. The process {a_K} is the Navier-Stokes solution under P4            *)
+(*  WHAT IS PROVED (a process here is any family of states, the ODE is       *)
+(*  not part of its definition; existence is classical, not proved here):    *)
+(*  1. Energy: if E_K does not grow, then E_K(t) <= E_K(0) at each level K   *)
+(*  2. If enstrophy does not grow (as in 2D): Omega_K(t) <= Omega_K(0)       *)
+(*  3. 3D: enstrophy stays subcritical under the conditional premise         *)
+(*  4. Under P4 the process {a_K} is read as the Navier-Stokes solution;     *)
+(*     bounds uniform in K remain a horizon in 3D                            *)
 (*                                                                          *)
 (*  Elements: Galerkin process {a_K}, energy E_K, enstrophy Omega_K        *)
 (*  Roles:    a_K as modes, E as observable, nu as control parameter       *)
 (*  Rules:    dE/dt = -2*nu*Omega <= 0, process monotone, P4 resolution    *)
-(*  STATUS: ~35 Qed, 0 Admitted, 0 Axioms                                  *)
+(*  STATUS: 21 Qed, 0 Admitted, 0 Axioms                                     *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
@@ -47,11 +47,11 @@ Definition process_energy_bounded_at (p : galerkin_process) (K : nat) : Prop :=
 Definition process_energy_bounded (p : galerkin_process) : Prop :=
   forall K, process_energy_bounded_at p K.
 
-(** Process is smooth at each stage: finite ODE → smooth *)
-(** (In the Galerkin setting, K modes = K-dimensional ODE = smooth) *)
+(** Energy does not grow at any stage, the condition read as smoothness per stage *)
+(** (classically a K-dimensional ODE with bounded energy has a smooth global solution) *)
 Definition process_smooth_per_stage (p : galerkin_process) : Prop :=
   forall K, process_energy_bounded_at p K.
-  (* For finite ODEs, energy-bounded ↔ global existence ↔ smooth *)
+  (* For finite ODEs: energy-bounded → global existence and smoothness (classical) *)
 
 (** Energy at level K, time n *)
 Definition process_energy (p : galerkin_process) (K n : nat) : Q :=
@@ -131,7 +131,7 @@ Proof.
   apply process_energy_range. apply Hbd.
 Qed.
 
-(** All levels have the energy rate formula *)
+(** The energy rate formula at every level, in the initial state p K 0 *)
 Theorem uniform_rate_formula : forall p nu K,
   0 < nu ->
   total_energy_rate nu K (p K 0%nat) == -(2) * nu * modal_enstrophy K (p K 0%nat).
@@ -139,7 +139,7 @@ Proof.
   intros. apply energy_rate_formula.
 Qed.
 
-(** All levels have nonpositive energy rate *)
+(** All levels have nonpositive energy rate in the initial state *)
 Theorem uniform_rate_nonpositive : forall p nu K,
   0 < nu ->
   total_energy_rate nu K (p K 0%nat) <= 0.
@@ -172,7 +172,7 @@ Proof.
   apply enstrophy_bounded_2d. exact H.
 Qed.
 
-(** 2D full regularity: both energy and enstrophy bounded *)
+(** Energy and enstrophy both bounded by initial values, if neither grows (premises) *)
 Theorem regularity_2d_full : forall p K n,
   process_energy_bounded_at p K ->
   process_enstrophy_decreasing_at p K ->
@@ -184,7 +184,7 @@ Proof.
   - apply regularity_2d_enstrophy. exact H0.
 Qed.
 
-(** 2D process regularity at all levels *)
+(** The same at all levels, under the same premises *)
 Theorem regularity_2d_uniform : forall p,
   process_energy_bounded p ->
   (forall K, process_enstrophy_decreasing_at p K) ->
@@ -214,7 +214,7 @@ Qed.
 (*  PART IV: 3D Conditional Regularity                                       *)
 (* ========================================================================= *)
 
-(** 3D process with bounded stretching at level K *)
+(** Conditional premise at level K: below the threshold enstrophy does not grow *)
 Definition process_conditionally_regular_at (p : galerkin_process)
   (K : nat) (nu C_stretch : Q) : Prop :=
   conditionally_regular K (p K) nu C_stretch.
@@ -256,7 +256,7 @@ Qed.
     "The process IS the solution."
 
     The gap between P4 and standard:
-    - P4: process exists, each stage smooth ✓
+    - P4: process exists, each stage smooth (classical for a finite ODE, not proved here)
     - Standard: need uniform-in-K bounds on derivatives ✗ (open in 3D)
 
     What would close the gap:
@@ -289,7 +289,7 @@ Proof.
   apply dissipation_rate_nonneg. exact Hnu.
 Qed.
 
-(** Well-formed process: exponential decay rate *)
+(** Well-formed process: rate <= -2*nu*E in the initial state *)
 Theorem wellformed_exponential_decay : forall p nu K,
   process_wellformed p nu ->
   total_energy_rate nu K (p K 0%nat) <= -(2) * nu * modal_energy K (p K 0%nat).
@@ -337,17 +337,17 @@ Qed.
    Yang-Mills:
      Process: {T_K transfer matrix}_{K=1,2,...}
      Each stage: gap > 0 (explicit computation)
-     P4: process IS gapped → mass gap exists
+     P4 reading: the process is gapped at each stage; the limit statement is a horizon
 
    Navier-Stokes:
      Process: {u_K Galerkin}_{K=1,2,...}
      Each stage: smooth (finite ODE, energy-bounded)
-     P4: process IS smooth → regularity holds
+     P4 reading: the process is smooth at each stage; the limit statement is a horizon
 
-   Same principle: the process IS the physics.
+   Same principle: statements are made about the process, stage by stage.
 *)
 
-(** The two Millennium Problem connections *)
+(** Three facts about the Galerkin process, collected (Yang-Mills does not occur) *)
 Theorem two_millennium_results :
   (* 1. Energy rate formula: nonlinear term vanishes *)
   (forall nu K a, total_energy_rate nu K a == -(2) * nu * modal_enstrophy K a) /\
@@ -370,7 +370,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~35 Qed, 0 Admitted, 0 Axioms                                            *)
+(*  21 Qed, 0 Admitted, 0 Axioms                                             *)
 (* ========================================================================= *)
 
 End WithNSCoupling.

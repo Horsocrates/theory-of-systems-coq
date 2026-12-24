@@ -1,7 +1,7 @@
-(** * LatticeChernFull.v — Full Chern Number from Lattice d-vector
+(** * LatticeChernFull.v — Count of negative d_z values on a 4x4 grid
     Elements: d_z component at BZ points, sign counting on 4x4 grid
-    Roles:    Classify topological phases by negative-count on discretized BZ
-    Rules:    Count sign flips → Chern number; phase diagram from mass parameter
+    Roles:    Label a mass by the parity of the negative-count on the grid
+    Rules:    Counts at m = 1 and m = 3; the Chern number is not computed here
     Status:   Stdlib — Six Directions Phase 2, Section E5
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -88,8 +88,8 @@ Lemma chern_m3 : sign_count_negative_4x4 3 = 0%nat.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  CHERN PARITY                                                       *)
-(*  Odd count → topological, Even count → trivial                     *)
+(*  PARITY OF THE COUNT                                               *)
+(*  Odd count: labelled topological, even count: trivial (definition) *)
 (* ================================================================== *)
 
 Definition is_topological (m : Q) : bool :=

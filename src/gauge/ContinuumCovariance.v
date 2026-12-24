@@ -1,24 +1,24 @@
-(** * ContinuumCovariance.v — OS3 Upgraded to Full SO(4)
-    Elements: SO(4) restoration, all OS axioms in continuum, quantitative bounds
-    Roles:    proves OS3 upgraded from hypercubic to full Euclidean covariance
-    Rules:    artifacts → 0 under RG → isotropic correlators → SO(4)
+(** * ContinuumCovariance.v — The function 1/β along the steps of β
+    Elements: so4_violation (= 1/β), beta_after_n_steps, steps_to_so4
+    Roles:    1/β as a measure of the violation of SO(4) (put in by definition)
+    Rules:    β grows at each step → 1/β decreases; SO(4) itself: horizon
     Status:   complete
-    STATUS: ~35 Qed, 0 Admitted, 0 axioms
+    STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        CONTINUUM COVARIANCE — OS3 Upgraded to Full SO(4)                    *)
 (*                                                                            *)
-(*  The final piece: upgrading OS3 from hypercubic to SO(4).                 *)
-(*                                                                            *)
-(*  Argument:                                                                 *)
-(*    1. Lattice artifacts break SO(4) → hypercubic, size O(1/β)           *)
-(*    2. Under RG: β increases → artifacts shrink                            *)
-(*    3. At the fixed point: artifacts = 0 → full SO(4)                      *)
-(*    4. The continuum theory (fixed point) has OS3 with SO(4)               *)
-(*                                                                            *)
-(*  STATUS: ~35 Qed, 0 Admitted                                              *)
+(*  The intended argument and what is proved of it:                          *)
+(*                                                                           *)
+(*    1. Lattice artifacts have size O(1/β): put in as the function 1/β      *)
+(*    2. β grows at each step, so 1/β decreases: proved                      *)
+(*    3. 1/β < 1/40 once β >= 42: proved                                     *)
+(*    4. Correlations, SO(4) and the continuum theory: horizon               *)
+(*       (β grows without a fixed point here, and 1/β stays positive)        *)
+(*                                                                           *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -42,7 +42,7 @@ From ToS Require Import gauge.LatticeOS3_Covariance.
 (*  Part I: SO(4) Restoration  (~12 lemmas)                           *)
 (* ================================================================== *)
 
-(** SO(4) violation = anisotropy = 1/β *)
+(** The quantity 1/β, taken as a measure of the violation of SO(4) *)
 Definition so4_violation (beta : Q) : Q := anisotropy beta.
 
 Lemma so4_violation_positive : forall (beta : Q),
@@ -78,9 +78,9 @@ Proof.
   - apply beta_monotone. exact Hb.
 Qed.
 
-(** SO(4) restored at the fixed point *)
+(** 1/β < 1/40 for every β >= 42 *)
 Theorem so4_restored_at_fixed_point :
-  (* For large enough β: SO(4) violation is arbitrarily small *)
+  (* One threshold; no fixed point occurs in the statement *)
   forall (beta : Q),
     42 <= beta ->
     so4_violation beta < 1 # 40.
@@ -89,22 +89,22 @@ Proof.
   exact (anisotropy_negligible beta Hb).
 Qed.
 
-(** Isotropic part is SO(4) invariant *)
+(** Under this name: an expression equals itself (os3_covariance) *)
 Theorem isotropic_is_so4 :
-  (* If G depends only on |x|: G is SO(4) invariant *)
-  (* Because SO(4) preserves |x| *)
+  (* The intended reading: a function of |x| alone does not change *)
+  (* under SO(4), since SO(4) preserves |x|; not stated here *)
   os3_covariance.
 Proof. exact os3_on_lattice. Qed.
 
-(** Combined: continuum correlator is SO(4) invariant *)
+(** The same threshold once more: 1/β < 1/40 for β >= 42 *)
 Theorem continuum_os3_so4 :
-  (* In the continuum limit: *)
-  (* Correlations are SO(4) invariant (not just hypercubic) *)
-  (* This is OS3 with FULL Euclidean covariance *)
+  (* Correlations of a continuum theory do not occur in the formula; *)
+  (* their invariance under SO(4) *)
+  (* is the horizon *)
   forall beta, 42 <= beta -> so4_violation beta < 1 # 40.
 Proof. exact so4_restored_at_fixed_point. Qed.
 
-(** Lattice OS3 still holds *)
+(** os3_covariance as defined in LatticeOS3_Covariance.v: x == x *)
 Theorem lattice_os3_holds : os3_covariance.
 Proof. exact os3_on_lattice. Qed.
 
@@ -112,43 +112,43 @@ Proof. exact os3_on_lattice. Qed.
 (*  Part II: All OS Axioms in Continuum  (~10 lemmas)                 *)
 (* ================================================================== *)
 
-(** OS1 (Analyticity): polynomials → analytic, preserved in limit *)
+(** Under the name OS1: the first term of a series is 1 *)
 Theorem continuum_os1 :
-  (* Limit of analytic functions (with uniform bounds) = analytic *)
+  (* Analyticity of a limit: horizon *)
   bessel_partial 0 1 0 == 1.
 Proof. exact (bessel_I0_M0 1). Qed.
 
-(** OS2 (Regularity): Schwartz class preserved in limit *)
+(** Under the name OS2: the ratio 47/336 is less than 1 *)
 Theorem continuum_os2 :
-  (* Limit of Schwartz functions (with uniform decay) = Schwartz *)
+  (* The Schwartz class: horizon *)
   gap_ratio 1 < 1.
 Proof. exact gap_ratio_lt1_beta_1. Qed.
 
-(** OS3 (Covariance): UPGRADED from hypercubic to SO(4) *)
+(** Under the name OS3: 1/β decreases at each step of β *)
 Theorem continuum_os3 :
-  (* Artifacts → 0 → correlations isotropic → SO(4) *)
+  (* Isotropy of correlations: horizon *)
   forall beta0 n, 0 < beta0 ->
   so4_violation (beta_after_n_steps beta0 (S n)) <
   so4_violation (beta_after_n_steps beta0 n).
 Proof. exact so4_violation_decreases. Qed.
 
-(** OS4 (Reflection Positivity): positive operators form closed cone *)
+(** Under the name OS4: the number t0_M0 1 = 7/8 is positive *)
 Theorem continuum_os4 :
-  (* Limit of positive operators is positive *)
-  (* T_K positive for all K → T_continuum positive *)
+  (* Operators and their limit do not occur in the formula: *)
+  (* horizon *)
   0 < t0_M0 1.
 Proof. exact t0_positive_beta_1. Qed.
 
-(** OS5 (Cluster): gap > 0 is RG-invariant *)
+(** Under the name OS5: gap_M0 is positive at β = 1 and β = 2 *)
 Theorem continuum_os5 :
-  (* Mass gap = m₀ > 0 at every RG step *)
-  (* → mass gap > 0 in continuum *)
+  (* 289/384 and 1/24; steps of β and the continuum *)
+  (* do not occur in the formula *)
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof. split; [exact gap_at_beta_1_positive | exact gap_at_beta_2_positive]. Qed.
 
-(** ★ ALL FIVE OS AXIOMS HOLD IN THE CONTINUUM ★ *)
+(** The five formulas together *)
 Theorem all_os_in_continuum :
-  (* The continuum SU(2) Yang-Mills theory satisfies OS1-OS5 *)
+  (* The axioms OS1-OS5 for a continuum theory: horizon *)
   (bessel_partial 0 1 0 == 1) /\
   (gap_ratio 1 < 1) /\
   os3_covariance /\
@@ -181,29 +181,29 @@ Proof.
   apply Qmult_lt_0_compat; [exact Hb0 | exact Hb].
 Qed.
 
-(** At β₀=1, ε=1/100: many RG steps needed *)
+(** For β₀=1, ε=1/100 the formula steps_to_so4 gives 99·237/11 = 2133 *)
 Theorem finite_steps_to_so4 :
-  (* For any desired precision ε > 0: *)
-  (* A FINITE number of RG steps restores SO(4) to within ε *)
-  (* Number of steps ∝ 1/ε (polynomial, not exponential) *)
+  (* The statement: the denominator of steps_to_so4 is positive. *)
+  (* That so many steps bring 1/β below ε is not stated; *)
+  (* the formula is of the first degree in 1/ε *)
   forall beta0 eps, 0 < beta0 -> 0 < eps -> eps < 1 ->
   0 < b0_approx * beta0 * beta0.
 Proof. exact steps_to_so4_well_defined. Qed.
 
-(** Computable SO(4) restoration *)
+(** The threshold 1/40 once more *)
 Theorem computable_so4_restoration :
-  (* For any ε > 0: there exists a finite n such that *)
-  (* the SO(4) violation at step n is less than ε *)
-  (* This is computable: just run the RG n times *)
+  (* For any ε > 0 there is a step n with 1/β_n < ε: *)
+  (* true, since β_n grows linearly in n, *)
+  (* but the formula states only the threshold 1/40 *)
   forall beta, 42 <= beta -> so4_violation beta < 1 # 40.
 Proof. exact so4_restored_at_fixed_point. Qed.
 
-(** Rate of SO(4) restoration *)
+(** The decrease at one step *)
 Theorem so4_restoration_rate :
-  (* SO(4) violation at step n: *)
-  (* δ_n = 1/β_n = 1/(β₀ + n·b₀·β₀²) *)
-  (* = O(1/n) for large n *)
-  (* Polynomial convergence to SO(4) *)
+  (* By the definition of beta_after_n_steps, *)
+  (* δ_n = 1/β_n = 1/(β₀ + n·b₀·β₀²) = O(1/n); *)
+  (* the statement below says only *)
+  (* that δ_(n+1) < δ_n *)
   forall beta0 n, 0 < beta0 ->
   so4_violation (beta_after_n_steps beta0 (S n)) <
   so4_violation (beta_after_n_steps beta0 n).
@@ -213,28 +213,28 @@ Proof. exact so4_violation_decreases. Qed.
 (*  Part IV: Process Perspective  (~5 lemmas)                         *)
 (* ================================================================== *)
 
-(** The process of OS axioms at each RG step *)
+(** Two of the formulas above side by side *)
 Theorem os_process :
-  (* OS1-2: satisfied at every step (polynomial correlations) *)
-  (* OS3: anisotropy_n → 0 (progressively more SO(4)) *)
-  (* OS4-5: satisfied at every step (T positive, gap > 0) *)
+  (* os3_covariance (x == x) and gap_M0 1 > 0; *)
+  (* axioms at each step of β *)
+  (* do not occur in the formula *)
   os3_covariance /\ 0 < gap_M0 1.
 Proof. split; [exact os3_on_lattice | exact gap_at_beta_1_positive]. Qed.
 
-(** Under P4: the process IS the continuum theory *)
+(** The threshold 1/40 once more *)
 Theorem p4_all_os :
-  (* Under P4: the process of lattice theories IS the continuum theory *)
-  (* OS1-5 hold as a process: exact for OS1,2,4,5; approximate for OS3 *)
-  (* The approximation error → 0 under RG *)
+  (* The intended P4 reading: the continuum theory is taken as *)
+  (* the process of lattice theories, with 1/β decreasing. *)
+  (* The formula states the threshold only *)
   forall beta, 42 <= beta -> so4_violation beta < 1 # 40.
 Proof. exact so4_restored_at_fixed_point. Qed.
 
-(** Mass gap in the continuum *)
+(** gap_M0 is positive at β = 1 and β = 2 *)
 Theorem continuum_mass_gap_positive :
-  (* Mass gap > 0 in the continuum: *)
-  (* 1. gap_M0 β > 0 for β = 1, 2 (proved exactly) *)
-  (* 2. Physical mass is RG-invariant *)
-  (* 3. Therefore m_continuum = m_lattice > 0 *)
+  (* 1. 289/384 and 1/24, first terms (M = 0) *)
+  (* 2. (1−r)/a is multiplied by (1+r)/2 when r → r², a → 2a, *)
+  (*    so it is not invariant under this step *)
+  (* 3. A mass of a continuum theory: horizon *)
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof.
   split.
@@ -244,10 +244,10 @@ Qed.
 
 (** Summary *)
 Theorem continuum_covariance_summary :
-  (* SO(4) violation decreasing *) (forall beta, 42 <= beta -> so4_violation beta < 1 # 40) /\
-  (* All OS in continuum *) (0 < t0_M0 1) /\
-  (* Mass gap positive *) (0 < gap_M0 1 /\ 0 < gap_M0 2) /\
-  (* Lattice OS3 holds *) os3_covariance.
+  (* 1/β < 1/40 for β >= 42 *) (forall beta, 42 <= beta -> so4_violation beta < 1 # 40) /\
+  (* t0_M0 1 = 7/8 > 0 *) (0 < t0_M0 1) /\
+  (* gap_M0 at β = 1, 2 *) (0 < gap_M0 1 /\ 0 < gap_M0 2) /\
+  (* x == x *) os3_covariance.
 Proof.
   split; [|split; [|split]].
   - exact so4_restored_at_fixed_point.

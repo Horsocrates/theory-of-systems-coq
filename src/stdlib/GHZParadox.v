@@ -1,20 +1,20 @@
 (** * GHZParadox.v — the Greenberger–Horne–Zeilinger (GHZ/Mermin) paradox over ℤ:
-      quantum nonlocality at its most ELEMENT — perfect (probability-1) correlations,
+      the arithmetic of four perfect (probability-1) correlations, taken as premises;
       all outcomes ±1 (integers), an algebraic contradiction with NO inequality, NO
-      statistics, and NO √2.  Zero continuum content.
+      statistics, and NO √2 in the correlations.
 
     Elements: the ±1 measurement outcomes (integers!); the integer correlations;
               the contradiction 1 = −1 (L1 + P4)
     Roles:    the GHZ perfect correlations (Elements, ±1 exactly) vs a local-realistic
               (hidden-variable) assignment, which the three Y-correlations FORCE to
-              predict XXX=−1 — opposite to the quantum XXX=+1; GHZ nonlocality =
-              all-or-nothing, no statistics, no inequality, no √2 — the SHARPEST
-              Element-side nonlocality (vs Bell, where √2 sat at the Tsirelson optimum)
+              predict XXX=−1 — opposite to the quantum XXX=+1; the GHZ argument =
+              all-or-nothing, no statistics, no inequality, no √2 in the four
+              correlations (vs Bell, where √2 sat at the Tsirelson optimum)
     Rules:    the ±1 outcome constraint v²=1; the four GHZ stabiliser correlations
               (XXX=+1, XYY=YXY=YYX=−1); the product identity — the three Y-correlations
               multiply to XXX (the Y² factors cancel), forcing XXX=−1 classically
 
-    THE DEEP POINT — GHZ is quantum nonlocality stripped to pure Element content.
+    THE POINT — in the GHZ argument the contradiction is an identity about ±1 integers.
     Bell (`BellTsirelson.v`, H6) already showed the violation is rational (an Element),
     with only the Tsirelson optimum 2√2 a role-limit.  GHZ goes further: there is NO
     inequality and NO optimum at all.  Three parties, each measuring X or Y with
@@ -26,18 +26,18 @@
     But the quantum prediction is XXX = +1.  No local assignment reproduces all four
     (`ghz_no_lhv`).  Everything is ±1 and integer: the contradiction 1 = −1 is purely
     algebraic — not a violated inequality, not a statistical excess, and there is no √2
-    anywhere (not even the Tsirelson one).  Quantum nonlocality is fully finite-actual;
-    its continuum content is ZERO.
+    in it (not even the Tsirelson one).  This concerns the four correlations; the state
+    itself, usually written with a factor 1/√2, is not formalized here.
 
     ============ E/R/R разбор ============
       Rules (L5): v²=1 (исход ±1); GHZ-корреляции XXX=+1, XYY=YXY=YYX=−1; произведение
                   трёх Y-корреляций = XXX (квадраты Y сокращаются) ⟹ LHV форсирует XXX=−1.
       Roles (L4): совершенные GHZ-корреляции (Elements, ±1) vs LHV (форсирует XXX=−1,
-                  против QM +1); GHZ = всё-или-ничего, без неравенства/статистики/√2 —
-                  самая Element-нелокальность (резче Белла H6).
+                  против QM +1); рассуждение = всё-или-ничего, без неравенства, статистики
+                  и √2 в самих корреляциях (у Белла H6 √2 стоит в оптимуме).
       Elements  : значения ±1 (целые); целочисленные корреляции; противоречие 1=−1 (L1+P4).
-    ДИАГНОСТИКА (P4): GHZ — нелокальность в чистейшем Element-виде; всё ±1 (ℤ), противоречие
-    алгебраическое; НОЛЬ континуум-содержания (даже √2 Цирельсона нет). Самодостаточно над ℤ.
+    ДИАГНОСТИКА (P4): противоречие GHZ алгебраическое, всё ±1 (ℤ); квантовые корреляции взяты
+    посылками, состояние (с множителем 1/√2) здесь не формализовано. Самодостаточно над ℤ.
 
     STATUS: 4 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -97,13 +97,13 @@ Qed.
 (*  Synthesis                                                             *)
 (* ===================================================================== *)
 
-(** GHZ over ℤ in one statement — the sharpest Element-side nonlocality:
+(** GHZ over ℤ in one statement:
       (a) any ±1 hidden-variable assignment satisfying the three Y=−1 correlations
           FORCES XXX = −1 (the classical prediction);
       (b) such an assignment exists (the classical prediction is consistent);
       (c) yet the quantum XXX = +1 is incompatible — no local model reproduces it.
     All correlations are ±1 integers; the contradiction is algebraic (1 = −1), with
-    no inequality, no statistics, and no √2 — zero continuum content. *)
+    no inequality, no statistics, and no √2 among them. *)
 Theorem ghz_synthesis :
   (forall x1 x2 x3 y1 y2 y3 : Z,
      y1*y1=1 -> y2*y2=1 -> y3*y3=1 ->

@@ -1,4 +1,4 @@
-(** * CorrelationProof.v — OS1 (Analyticity) + OS2 (Regularity)
+(** * CorrelationProof.v — Fraction form and bounds of (t_j/t_0)^t (named OS1, OS2)
     Elements: full_correlation, correlation_ratio, os1_analytic_proved, os2_regular_at_1, os2_regular_at_2
     Roles:    proves correlations are ratios of positive terms (OS1)
               and bounded by 1 (OS2)
@@ -11,13 +11,13 @@
 (* ========================================================================= *)
 (*        CORRELATION PROOF — OS1 (Analyticity) + OS2 (Regularity)            *)
 (*                                                                            *)
-(*  Correlations are FINITE expressions in eigenvalue ratios.                 *)
-(*  → ratio of positive Q values → well-defined (OS1).                       *)
-(*  → r^t ≤ 1 for 0 ≤ r ≤ 1 → BOUNDED → regular (OS2).                    *)
+(*  The correlation is set by definition as a power (t_j/t_0)^t.             *)
+(*  Named OS1: it is num/denom with denom > 0; analyticity is not stated.    *)
+(*  Named OS2: r^t ≤ 1 for 0 ≤ r ≤ 1 (bounded); regularity is not stated.    *)
 (*                                                                            *)
 (*  Full proof terms. No True.                                                *)
 (*                                                                            *)
-(*  STATUS: target ~35 Qed, 0 Admitted                                       *)
+(*  STATUS: 24 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -37,7 +37,7 @@ From ToS Require Import gauge.ClusterProof.
 (*  Part I: Concrete Correlation Functions  (~10 lemmas)              *)
 (* ================================================================== *)
 
-(** Full two-point function: ratio of j-th to 0-th eigenvalue, powered *)
+(** Set by definition: ratio of j-th to 0-th eigenvalue, powered; not derived from a state sum *)
 Definition full_correlation (J : nat) (t_sep : nat) (j : nat) (beta : Q) (M : nat) : Q :=
   Qpow (dm_entry (transfer_mat J beta M) j / dm_entry (transfer_mat J beta M) 0) t_sep.
 
@@ -128,7 +128,7 @@ Proof.
   apply Qpow_div. exact Ht0.
 Qed.
 
-(** ★ OS1 WITH FULL PROOF: correlations are ratios with positive denominator ★ *)
+(** ★ Named OS1: the correlation is num/denom with denom > 0; analyticity is not stated ★ *)
 Theorem os1_analytic_proved : forall J j beta t_sep,
   0 < transfer_eigenvalue 0 beta 0 ->
   exists num denom : Q,
@@ -143,7 +143,7 @@ Proof.
   - apply Qpow_pos. simpl. exact Ht0.
 Qed.
 
-(** OS1 at beta=1 *)
+(** The same fraction form at beta=1 *)
 Theorem os1_at_beta_1 : forall J j t_sep,
   exists num denom : Q,
     full_correlation J t_sep j 1 0 == num / denom /\
@@ -153,7 +153,7 @@ Proof.
   assert (H := t0_positive_beta_1). unfold t0_M0 in H. exact H.
 Qed.
 
-(** OS1 at beta=2 *)
+(** The same fraction form at beta=2 *)
 Theorem os1_at_beta_2 : forall J j t_sep,
   exists num denom : Q,
     full_correlation J t_sep j 2 0 == num / denom /\
@@ -232,7 +232,7 @@ Proof.
   - apply correlation_nonneg; assumption.
 Qed.
 
-(** OS2 at beta in [0,2] for j ≤ 1: eigenvalues are ordered *)
+(** Bound 1 for any j when 0 ≤ t_j ≤ t₀ and t₀ > 0 are given as premises *)
 Theorem os2_at_beta_range : forall J beta j t_sep,
   0 <= beta -> beta <= 2 ->
   0 < transfer_eigenvalue 0 beta 0 ->

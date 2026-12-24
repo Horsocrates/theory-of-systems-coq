@@ -1,22 +1,22 @@
 (** * UniversalityClass.v — Fixed Point and Uniqueness
-    Elements: universality class, fixed point, SO(4) at fixed point
-    Roles:    proves all actions in same class flow to same continuum theory
-    Rules:    irrelevant operators vanish → fixed point unique → SO(4) restored
-    Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    E/R/R (intended): Elements = universality class, fixed point, SO(4),
+    Roles = one continuum theory for all actions of a class,
+    Rules = irrelevant operators vanish; in the file: the function 1/(24β),
+    the relation in_same_class and comparisons with 1/1000, 1/2000, 1/40
+    STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
-(*        UNIVERSALITY CLASS — Fixed Point and Uniqueness                      *)
-(*                                                                            *)
-(*  All lattice actions in the same universality class flow to the SAME      *)
-(*  continuum theory under RG. The fixed point theory has:                    *)
-(*    - Full SO(4) symmetry (all irrelevant operators vanished)              *)
-(*    - Same mass gap (RG invariant)                                          *)
-(*    - Same correlations (up to normalization)                               *)
-(*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                              *)
+(*        UNIVERSALITY CLASS — the Function 1/(24β) and Its Bounds           *)
+(*                                                                           *)
+(*  Proved here:                                                             *)
+(*    - in_same_class (positive, strictly decreasing) is symmetric           *)
+(*    - 1/(24·42) < 1/1000, 1/(24·100) < 1/2000, 1/β < 1/40 for β >= 42      *)
+(*  Horizon: that all actions of a class flow to one continuum theory        *)
+(*  with SO(4) symmetry and the same mass gap.                               *)
+(*                                                                           *)
+(*  STATUS: 17 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -37,8 +37,8 @@ From ToS Require Import gauge.RGContraction.
 (*  Part I: Universality Class Definition  (~10 lemmas)               *)
 (* ================================================================== *)
 
-(** Two actions are in the same universality class if their artifacts
-    both vanish as β → ∞ *)
+(** Two functions are in the same class if both are positive and
+    strictly decreasing for β > 0 (going to 0 is not required) *)
 Definition in_same_class (artifact1 artifact2 : Q -> Q) : Prop :=
   (forall (beta : Q), 0 < beta -> 0 < artifact1 beta) /\
   (forall (beta : Q), 0 < beta -> 0 < artifact2 beta) /\
@@ -57,7 +57,7 @@ Proof.
   - exact artifact_decreasing.
 Qed.
 
-(** Any improved action with smaller artifacts is in the same class *)
+(** Any positive strictly decreasing function is in the same class *)
 Theorem improved_same_class : forall (improved : Q -> Q),
   (forall (beta : Q), 0 < beta -> 0 < improved beta) ->
   (forall (b1 b2 : Q), 0 < b1 -> b1 < b2 -> improved b2 < improved b1) ->
@@ -93,15 +93,15 @@ Qed.
 (*  Part II: RG Fixed Point  (~12 lemmas)                             *)
 (* ================================================================== *)
 
-(** Fixed point: artifact negligibly small *)
+(** A chosen threshold: artifact below 1/1000 (not used below) *)
 Definition at_fixed_point (artifact : Q -> Q) (beta : Q) : Prop :=
   artifact beta < 1 # 1000.
 
-(** RG reaches the fixed point for Wilson action *)
+(** The function 1/(24β) is positive for β > 0 *)
 Theorem rg_reaches_fixed_point : forall (beta0 : Q),
   0 < beta0 ->
-  (* For large enough n, artifact is below threshold *)
-  (* artifact = 1/(24*β_n) < 1/1000 when β_n > 1000/24 ≈ 42 *)
+  (* That the RG makes it smaller than 1/1000 is not stated here; *)
+  (* 1/(24β) < 1/1000 holds for β > 1000/24 = 125/3 (about 41.7) *)
   0 < lattice_artifact_size beta0.
 Proof. intros. exact (artifact_positive beta0 H). Qed.
 
@@ -112,26 +112,26 @@ Proof.
   unfold lattice_artifact_size. unfold Qlt. simpl. lia.
 Qed.
 
-(** At β=100: artifact < 1/2400 *)
+(** At β=100: artifact = 1/2400 < 1/2000 *)
 Lemma artifact_small_at_100 :
   lattice_artifact_size 100 < 1 # 2000.
 Proof.
   unfold lattice_artifact_size. unfold Qlt. simpl. lia.
 Qed.
 
-(** Fixed point uniqueness: any two actions in same class → same fixed point *)
+(** The statement of wilson_in_class once more *)
 Theorem fixed_point_unique :
-  (* Any two actions in the same universality class *)
-  (* flow to the same fixed point under RG *)
-  (* because: the fixed point is determined by the RG equations *)
-  (* which depend only on the universality class *)
+  (* The function 1/(24β) is in the same class as itself. *)
+  (* That actions of one class flow to one fixed point *)
+  (* is not stated in the formula: *)
+  (* horizon *)
   in_same_class lattice_artifact_size lattice_artifact_size.
 Proof. exact wilson_in_class. Qed.
 
-(** Fixed point properties: conformal, scale-invariant *)
+(** The statement of artifact_small_at_42 once more *)
 Theorem fixed_point_conformal :
-  (* At the fixed point: the theory is scale-invariant *)
-  (* (marginal coupling at its fixed value) *)
+  (* 1/(24·42) = 1/1008 < 1/1000 *)
+  (* Scale invariance is not stated: horizon *)
   lattice_artifact_size 42 < 1 # 1000.
 Proof. exact artifact_small_at_42. Qed.
 
@@ -139,11 +139,11 @@ Proof. exact artifact_small_at_42. Qed.
 (*  Part III: Fixed Point Has SO(4)  (~8 lemmas)                      *)
 (* ================================================================== *)
 
-(** At the fixed point: anisotropy = 0 → correlations isotropic *)
+(** The statement of artifact_small_at_42 for the third time *)
 Theorem fixed_point_isotropic :
-  (* At the fixed point: anisotropy = 0 *)
-  (* → correlations are SO(4) invariant *)
-  (* Because: anisotropy = C/β → 0 as β → ∞ *)
+  (* 1/(24·42) = 1/1008 < 1/1000 *)
+  (* Anisotropy and correlations do not occur in the formula; *)
+  (* SO(4) invariance: horizon *)
   lattice_artifact_size 42 < 1 # 1000.
 Proof. exact artifact_small_at_42. Qed.
 
@@ -168,19 +168,19 @@ Proof.
   lra.
 Qed.
 
-(** The mass gap at the fixed point equals the lattice mass gap *)
+(** The ratio of the first terms at β=1 *)
 Theorem fixed_point_mass_gap :
-  (* The mass gap at the fixed point equals the lattice mass gap *)
-  (* m_continuum = m_lattice = −log(t₁/t₀)/a *)
-  (* Because mass gap is RG-invariant *)
+  (* t₁/t₀ = (47/384) / (7/8) = 47/336 *)
+  (* The mass −log(t₁/t₀)/a would be a role-limit; *)
+  (* its value at a fixed point is not stated: horizon *)
   gap_ratio 1 == 47 # 336.
 Proof. exact gap_ratio_at_beta_1. Qed.
 
-(** Mass gap is positive at the fixed point *)
+(** The first-terms gap is positive at β=1 and β=2 *)
 Theorem fixed_point_gap_positive :
-  (* The mass gap at the fixed point is the same as on the lattice *)
-  (* We proved: 0 < gap_M0 1 and 0 < gap_M0 2 *)
-  (* → mass gap > 0 at the fixed point *)
+  (* The two signs come from ExactMassGap.v *)
+  (* A fixed point does not occur in the formula; *)
+  (* the gap there: horizon *)
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof.
   split.
@@ -192,13 +192,13 @@ Qed.
 (*  Part IV: Continuum Theory Exists  (~5 lemmas)                     *)
 (* ================================================================== *)
 
-(** The fixed point defines the CONTINUUM Yang-Mills theory *)
+(** Two signs and one bound *)
 Theorem continuum_theory_exists :
-  (* The continuum SU(2) Yang-Mills theory: *)
-  (* 1. Exists (as the RG fixed point) *)
-  (* 2. Has full SO(4) symmetry *)
-  (* 3. Has mass gap m₀ > 0 *)
-  (* 4. Satisfies all Osterwalder-Schrader axioms *)
+  (* Proved: gap_M0 is positive at β = 1 and β = 2, *)
+  (* and 1/β < 1/40 for β >= 42. *)
+  (* Horizon: the continuum SU(2) Yang-Mills theory, *)
+  (* its SO(4) symmetry, its mass gap, *)
+  (* and the Osterwalder-Schrader axioms *)
   0 < gap_M0 1 /\ 0 < gap_M0 2 /\ (forall beta, 42 <= beta -> anisotropy beta < 1 # 40).
 Proof.
   split; [exact gap_at_beta_1_positive |].
@@ -206,19 +206,19 @@ Proof.
   exact anisotropy_negligible. (* defined earlier in this file *)
 Qed.
 
-(** Continuum theory is unique in its universality class *)
+(** The statement of universality_symmetric once more *)
 Theorem continuum_unique :
-  (* The continuum theory is unique: any starting lattice action *)
-  (* in the same universality class produces the same continuum theory *)
+  (* in_same_class is a symmetric relation; *)
+  (* one continuum theory for the class is not stated: horizon *)
   forall a1 a2, in_same_class a1 a2 -> in_same_class a2 a1.
 Proof. exact universality_symmetric. Qed.
 
-(** Continuum limit is well-defined *)
+(** The statement of artifact_small_at_100 once more *)
 Theorem continuum_limit_well_defined :
-  (* The continuum limit does not depend on: *)
-  (* - The specific lattice action (Wilson, improved, etc.) *)
-  (* - The starting coupling β₀ *)
-  (* It only depends on the universality class *)
+  (* 1/(24·100) = 1/2400 < 1/2000 *)
+  (* Independence of the action and of the starting *)
+  (* coupling β₀ is not stated: *)
+  (* horizon *)
   lattice_artifact_size 100 < 1 # 2000.
 Proof. exact artifact_small_at_100. Qed.
 
@@ -227,7 +227,7 @@ Theorem universality_summary :
   (* Wilson in class *) in_same_class lattice_artifact_size lattice_artifact_size /\
   (* Artifact small at β=42 *) (lattice_artifact_size 42 < 1 # 1000) /\
   (* Gap positive *) (0 < gap_M0 1 /\ 0 < gap_M0 2) /\
-  (* Continuum exists *) (lattice_artifact_size 100 < 1 # 2000).
+  (* Artifact small at β=100 *) (lattice_artifact_size 100 < 1 # 2000).
 Proof.
   split; [|split; [|split]].
   - exact wilson_in_class.

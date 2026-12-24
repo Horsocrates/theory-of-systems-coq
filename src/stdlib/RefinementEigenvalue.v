@@ -1,7 +1,7 @@
 (** * RefinementEigenvalue.v -- Process refinement for eigenvalues
     CLASSICAL: λ_max(M) = one number.
-    PROCESS:   Rayleigh_K = tr(M^{K+1})/tr(M^K) → λ_max.
-    WITNESS:   diag(3,1) vs diag(3,2): same λ_max=3, different Rayleigh process.
+    PROCESS:   Rayleigh_K = tr(M^{K+1})/tr(M^K); its role-limit λ_max is not proved.
+    WITNESS:   diag(3,1) vs diag(3,2): the ratios differ at K = 0 (2 and 5/2).
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
@@ -61,7 +61,7 @@ Proof. unfold rayleigh. rewrite trace_32_1, trace_32_0. vm_compute. reflexivity.
 Lemma ray_diff_0 : ~ (rayleigh trace_31 0%nat == rayleigh trace_32 0%nat).
 Proof. rewrite ray_31_0, ray_32_0. unfold Qeq. simpl. lia. Qed.
 
-(** ★ EIGENVALUE STRICT REFINEMENT *)
+(** ★ The two ratio processes differ at K = 0 *)
 Theorem eigenvalue_strict_refinement :
   rayleigh trace_31 0%nat == 2 /\
   rayleigh trace_32 0%nat == 5#2 /\
@@ -73,6 +73,6 @@ Proof.
   - exact ray_diff_0.
 Qed.
 
-(** Both → 3 as K→∞. Different Rayleigh process.
-    Rate: diag(3,1) has |λ₂/λ₁| = 1/3 (fast).
-          diag(3,2) has |λ₂/λ₁| = 2/3 (slow). *)
+(** That both ratios tend to 3 as K→∞ is not proved here; the rates
+    diag(3,1): |λ₂/λ₁| = 1/3 and diag(3,2): |λ₂/λ₁| = 2/3
+    are not stated as lemmas either. *)

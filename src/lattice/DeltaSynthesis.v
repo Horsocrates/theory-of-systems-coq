@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (*                     DELTA SYNTHESIS                                       *)
-(*           sin^2(theta_W) = 3/13 + delta: honest comparison               *)
+(*           The difference 0.2312 - 3/13 and the sign of a typed-in number  *)
 (*                                                                          *)
 (*  Part of: Theory of Systems - Coq Formalization (E/R/R Framework)        *)
 (*                                                                          *)
@@ -21,9 +21,9 @@
 (*    Roles    = tree value (from E/R/R structure),                         *)
 (*               one-loop lattice correction (computed),                    *)
 (*               experimental target (observed)                             *)
-(*    Rules    = delta_needed > 0 (observation > tree),                    *)
-(*               delta_needed < 1/1000 (tree already accurate to 0.1%),   *)
-(*               computed delta has correct sign (positive)                 *)
+(*    Rules    = delta_needed > 0 (observation > tree),                      *)
+(*               delta_needed < 1/1000 (relative difference about 0.19%),    *)
+(*               delta_4D_N2 > 0; it is about 14.8 times delta_needed        *)
 (*                                                                          *)
 (* ========================================================================= *)
 
@@ -60,15 +60,15 @@ Proof.
   rewrite delta_needed_exact. unfold Qlt. simpl. lia.
 Qed.
 
-(* ---- Lemma 3: Tree-level accuracy (delta < 1/1000) ---- *)
+(* ---- Lemma 3: delta_needed < 1/1000 (absolute difference) ---- *)
 (* 7/16250 = 0.000431... < 0.001 = 1/1000 *)
-(* Tree prediction is good to 0.04% *)
+(* Relative to 0.2312 this is about 0.19% (numerical value, not a theorem) *)
 Lemma tree_accuracy : delta_needed < 1 # 1000.
 Proof.
   rewrite delta_needed_exact. unfold Qlt. simpl. lia.
 Qed.
 
-(* ---- Lemma 4: Computed correction has correct sign ---- *)
+(* ---- Lemma 4: The typed-in correction is positive ---- *)
 Lemma sign_correct : 0 < delta_4D_N2.
 Proof.
   unfold delta_4D_N2. unfold Qlt. simpl. lia.
@@ -92,8 +92,8 @@ Proof.
 Qed.
 
 (* ---- Lemma 7: Honest synthesis ---- *)
-(* Combines: tree prediction, needed correction, lattice correction sign, *)
-(* and the key inequality that the tree is already accurate to < 0.1% *)
+(* Combines: the number 3/13, the difference 7/16250 and its two bounds, *)
+(* and the bounds 0 and 1/10 for the typed-in correction *)
 Lemma honest_synthesis :
   sin2_tree == 3 # 13 /\
   delta_needed == 7 # 16250 /\

@@ -1,7 +1,7 @@
 (** * TransitionPhases.v -- Three phases of the classical-quantum transition
     Elements: is_dissipative_eps, is_critical_eps, is_expanding_eps, eigenvalue_ratio_eps
-    Roles:    ε < 1/2 dissipative (|det|<1), ε = 1/2 critical (|det|=1), ε > 1/2 expanding (|det|>1)
-    Rules:    Phase determines qualitative behavior of Green's function growth
+    Roles:    for ε >= 0: ε < 1/2 dissipative (|det|<1), 1/2 critical, ε > 1/2 expanding
+    Rules:    |det| = 2ε; at K = 2 the entry G_{00} is 2 in all three; growth not proved
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -45,7 +45,7 @@ Proof. unfold is_expanding_eps. lra. Qed.
 (*  EIGENVALUE RATIO                                                    *)
 (* ================================================================== *)
 
-(** Ratio of smaller to larger eigenvalue (approximate, for intuition) *)
+(** A typed-in fraction, not the eigenvalue ratio: that is 0.158 at 1/4, 0.382 at 1/2 (numerical) *)
 Definition eigenvalue_ratio_eps (eps : Q) : Q := eps / (1 - eps).
 
 Lemma ratio_at_0 : eigenvalue_ratio_eps 0 == 0.
@@ -58,10 +58,10 @@ Lemma ratio_at_half : eigenvalue_ratio_eps (1#2) == 1.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  GREEN FUNCTION GROWTH ACROSS PHASES                                 *)
+(*  THE ENTRY G_{00} AT K = 2 (equal in all three phases)             *)
 (* ================================================================== *)
 
-(** At ε=0 (classical): G_{00}(2) = 2 (doubling — full shift) *)
+(** At ε=0 (classical, full shift): G_{00}(2) = 2 *)
 Lemma green_classical_2 : green (M_eps 0) 0%nat 0%nat 2 == 2.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -82,11 +82,11 @@ Theorem transition_phases_synthesis :
   is_dissipative_eps (1#4) /\
   is_critical_eps (1#2) /\
   is_expanding_eps (3#4) /\
-  (* Eigenvalue ratio *)
+  (* The typed-in fraction eps / (1 - eps) *)
   eigenvalue_ratio_eps 0 == 0 /\
   eigenvalue_ratio_eps (1#4) == 1#3 /\
   eigenvalue_ratio_eps (1#2) == 1 /\
-  (* Growth at K=2 across phases *)
+  (* The same value 2 at K = 2 in all three phases *)
   green (M_eps 0) 0%nat 0%nat 2 == 2 /\
   green (M_eps (1#2)) 0%nat 0%nat 2 == 2 /\
   green (M_eps 1) 0%nat 0%nat 2 == 2.

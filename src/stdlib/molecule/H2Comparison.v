@@ -1,6 +1,6 @@
 (** * H2Comparison.v -- Compare our H₂ energy with exact and Hartree-Fock
     Elements: H2_our, H2_exact, H2_HF
-    Roles:    Variational ordering: exact ≤ HF ≤ our (simple LCAO)
+    Roles:    Variational ordering (intended); in the file: three typed-in numbers, exact < HF < our
     Rules:    Qabs-based error bounds, energy ordering
     Status:   Stdlib/molecule
     STATUS: 7 Qed, 0 Admitted, 0 new axioms
@@ -58,7 +58,7 @@ Proof. rewrite qabs_our_HF. lra. Qed.
 (*  VARIATIONAL ENERGY ORDERING                                        *)
 (* ================================================================== *)
 
-(** Variational principle: more approximate = higher energy
-    exact ≤ HF ≤ our (simple LCAO) *)
+(** The three typed-in numbers in order: exact < HF < our.
+    The variational principle, which leads one to expect it, is not proved here. *)
 Lemma energy_ordering : H2_exact < H2_HF /\ H2_HF < H2_our.
 Proof. unfold H2_exact, H2_HF, H2_our. split; lra. Qed.

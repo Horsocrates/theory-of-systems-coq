@@ -45,11 +45,11 @@ Proof.
   rewrite Habs. lra.
 Qed.
 
-(** C1 is exactly 1/2 *)
+(** C1 is typed in as 1/2 (Schwinger's coefficient; not derived here) *)
 Lemma C1_exact : C1_schwinger == 1 # 2.
 Proof. unfold C1_schwinger. vm_compute. reflexivity. Qed.
 
-(** alpha is exactly 1/137 *)
+(** alpha is typed in as 1/137 (the measured value is about 1/137.036) *)
 Lemma alpha_rational : alpha_em == 1 # 137.
 Proof. unfold alpha_em. vm_compute. reflexivity. Qed.
 

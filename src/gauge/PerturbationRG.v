@@ -1,14 +1,14 @@
 (* ========================================================================= *)
-(*        PERTURBATION RG — Orbit Bounds and Gap Survival                  *)
+(*  PERTURBATION RG — Orbits in [2,4] and the Sign of the Gap                *)
 (*                                                                          *)
 (*  Key results:                                                            *)
 (*    1. Iterates of [a,b]→[a,b] maps stay in [a,b]                       *)
-(*    2. Orbit perturbation bound for contraction vs perturbed map          *)
-(*    3. Fixed-point shift bound: δ/(1-c)                                  *)
-(*    4. Gap survival: any β* ∈ [2,4] has positive su2_mass_gap           *)
-(*    5. Gap robustness across all Taylor correction orders                 *)
+(*  2. The number δ/(1-c) is defined; values 1/24 and 2/15                   *)
+(*  3. That it bounds a fixed-point shift is not proved here                 *)
+(*  4. su2_mass_gap is positive for every β in [2,4]                         *)
+(*  5. Hence it is positive along the quartic and sextic orbits              *)
 (*                                                                          *)
-(*  STATUS: ~20 Qed, 0 Admitted                                            *)
+(*  STATUS: 17 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -45,7 +45,7 @@ Qed.
 (*  PART II: Fixed-point shift bounds                                        *)
 (* ========================================================================= *)
 
-(** Fixed-point shift bound: δ/(1-c) *)
+(** The number δ/(1-c), set by definition; its use as a shift bound is not proved here *)
 Definition fp_shift_bound (delta c : Q) : Q := delta * / (1 - c).
 
 (** Quartic fp shift: (1/32) / (3/4) = 1/24 *)
@@ -91,7 +91,7 @@ Proof.
   apply su2_mass_gap_positive; lra.
 Qed.
 
-(** Any fixed point of quartic RG in [2,4] has positive gap *)
+(** Positive gap on [2,4]; the fixed-point premise is not used (that point is a role-limit) *)
 Theorem quartic_gap_positive : forall beta_star,
   2 <= beta_star -> beta_star <= 4 ->
   rg_map_quartic beta_star == beta_star ->
@@ -101,7 +101,7 @@ Proof.
   apply gap_at_any_orbit_point; assumption.
 Qed.
 
-(** Any fixed point of sextic RG in [2,4] has positive gap *)
+(** The same for the sextic rule; again the fixed-point premise is not used *)
 Theorem sextic_gap_positive : forall beta_star,
   2 <= beta_star -> beta_star <= 4 ->
   rg_map_sextic beta_star == beta_star ->
@@ -163,7 +163,7 @@ Proof.
   apply gap_at_any_orbit_point; apply Hin.
 Qed.
 
-(** Gap vs perturbation: gap at β*=3 dominates any shift *)
+(** The number 1/24 is below the value of the gap at β = 3 *)
 Lemma gap_vs_perturbation :
   quartic_fp_shift < su2_mass_gap 3.
 Proof.
@@ -172,7 +172,7 @@ Proof.
   unfold Qlt, Qeq. simpl. lia.
 Qed.
 
-(** Gap robust: survives any perturbation keeping β* ∈ [2,4] *)
+(** The gap is positive on [2,4] (restated) *)
 Theorem gap_robust : forall beta_star,
   2 <= beta_star -> beta_star <= 4 ->
   0 < su2_mass_gap beta_star.
@@ -221,7 +221,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                  *)
-(*  ~20 Qed, 0 Admitted                                                     *)
+(*  17 Qed, 0 Admitted                                                       *)
 (*                                                                           *)
 (*  Part I: iterate_self_map_in_interval (1)                                *)
 (*  Part II: fp_shift_bound_value, fp_shift_positive,                       *)

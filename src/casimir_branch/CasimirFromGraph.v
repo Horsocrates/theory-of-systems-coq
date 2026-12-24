@@ -1,13 +1,13 @@
-(** * CasimirFromGraph.v — Vacuum energy from graph eigenvalues (P4: finite, no renormalization)
-    Elements: E_vac, casimir_energy, casimir_force
-    Roles:    P4 finite graph → finite modes → finite zero-point sum
-    Rules:    E_vac(N) = Sum omega_k/2. Boundary restricts modes → force.
+(** * CasimirFromGraph.v — Sums of omega^2/4 over typed-in cycle spectra (finite lists)
+    Elements: vacuum_energy_sq, casimir_energy, casimir_force_approx
+    Roles:    P4 finite graph → finite modes → finite sum
+    Rules:    the sum of omega_k^2/4; the force of a boundary: horizon
     STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    ToS: E_vac = Sum_{k=0}^{N-1} omega_k/2. FINITE. No infinities.
-    Casimir: boundary modifies which modes exist → energy difference → force.
-    P4 guarantee: every sum terminates. No renormalization needed.
+    The physical sum is Sum omega_k/2; for C_4 it is 1 + sqrt 2 (role-limit).
+    The file uses Sum omega_k^2/4 instead: 1, 2, 4 for C_2, C_4, C_8.
+    With this replacement the Casimir difference is 0 (see the note below).
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -19,7 +19,7 @@ Open Scope Q_scope.
 (*  VACUUM ENERGY FROM EIGENVALUES                                   *)
 (* ================================================================ *)
 
-(** Zero-point energy: E_vac = Sum omega_k^2 / 4 (using omega^2 proxy) *)
+(** Sum of omega_k^2 / 4 over a list (a replacement for Sum omega_k / 2) *)
 Fixpoint vacuum_energy_sq (omegas_sq : list Q) : Q :=
   match omegas_sq with
   | nil => 0
@@ -84,16 +84,16 @@ Lemma casimir_C8_C4 :
                  (vacuum_energy_sq omega_sq_C8_approx) == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** NOTE: E_inside + E_outside = E_free for symmetric splits.
-    Nonzero Casimir requires ASYMMETRIC boundary conditions
-    (different BC changes which modes survive).
-    This is consistent: Casimir force = 0 for symmetric case. *)
+(** NOTE: the sum of omega^2 over the cycle C_N (N >= 2) is 2N, so this is N/2
+    and E_inside + E_outside = E_free for every split of N into parts >= 2.
+    With Sum omega/2 the split of C_4 into C_2 + C_2 would give 1 - sqrt 2
+    (a role-limit, numerical value about -0.414, not a theorem). *)
 
 (* ================================================================ *)
-(*  P4: NO RENORMALIZATION                                           *)
+(*  P4: FINITE SUMS                                                 *)
 (* ================================================================ *)
 
-(** Every vacuum energy is FINITE — P4 guarantee *)
+(** The value is a fraction num # den (true of every number of type Q) *)
 Lemma vacuum_always_finite :
   exists (num : Z) (den : BinNums.positive), vacuum_energy_sq omega_sq_C4 = num # den.
 Proof.

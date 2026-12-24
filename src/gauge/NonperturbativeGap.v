@@ -1,11 +1,11 @@
 (* ========================================================================= *)
-(*        NON-PERTURBATIVE GAP — Conditional mass gap, P4 perspective        *)
+(*  THE FORMULA (2-β/4)/2^k — Positive at Every Stage k                      *)
 (*                                                                           *)
-(*  Unconditional: gap > 0 at every finite stage, RG in (0,8), Cauchy       *)
-(*  Conditional: if gap bounded below by δ > 0, then limit gap > 0         *)
-(*  Open: the pessimistic bound gap → 0; true bound requires N>2 analysis  *)
+(*  For 0 < β < 8: each value > 0, exact_rg in (0,8), Cauchy (classic)       *)
+(*  Premise: one δ > 0 below all values; it fails for this formula           *)
+(*  Horizon: the gap of the matrix for N > 2 sites itself                    *)
 (*                                                                           *)
-(*  STATUS: ~18 Qed, 0 Admitted                                             *)
+(*  STATUS: 11 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -74,14 +74,14 @@ Proof.
   exact unconditional_cauchy.
 Qed.
 
-(** ★ The pessimistic bound gives gap → 0: stated structurally ★
-    The rigorous proof of vanishing requires the Archimedean property
-    for inject_Z (exists k, mass_gap/2^k < eps). We state the
-    structural consequence instead: each gap is positive but decreasing. *)
+(** ★ The values (2-β/4)/2^k are positive and do not increase ★
+    That they go to 0 is true (each step halves the value), but it is
+    not stated here; a proof needs the Archimedean property of Q.
+    Stated: positivity for each k and an inequality between neighbours. *)
 Theorem pessimistic_gap_to_zero :
-  (* Under the pessimistic bound, no uniform lower bound exists *)
-  (* This is the DESIGN: gap_lower_N = mass_gap/N is pessimistic *)
-  (* The Millennium Problem = prove the TRUE gap has δ > 0 *)
+  (* This formula has no uniform positive lower bound (not stated) *)
+  (* because it divides one number by 2^k *)
+  (* Gauge theory in the continuum is a horizon of this file *)
   forall K beta,
   0 < beta -> beta < 8 ->
   (* Each individual gap is positive *)
@@ -99,12 +99,12 @@ Qed.
 (*  PART II: Conditional mass gap                                             *)
 (* ========================================================================= *)
 
-(** Millennium criterion: uniform lower bound on gap process *)
+(** One δ > 0 below all values (2-β/4)/2^k; for 0 < β < 8 there is none *)
 Definition millennium_criterion (K : nat) (beta : Q) : Prop :=
   exists delta, 0 < delta /\
   forall k, delta <= gap_lower_N K (Nat.pow 2 k) beta.
 
-(** If Millennium criterion holds, gap is bounded below at limit *)
+(** The premise restated, together with positivity of su2_mass_gap; no limit occurs *)
 Theorem millennium_implies_gap : forall K beta,
   0 < beta -> beta < 8 ->
   millennium_criterion K beta ->
@@ -119,7 +119,7 @@ Proof.
   - apply su2_gap_at_rg_output; assumption.
 Qed.
 
-(** Conditional gap from explicit contraction *)
+(** Positivity of su2_mass_gap restated; the premise gap_contracts is not used *)
 Theorem conditional_gap_from_contraction : forall K beta c,
   0 < beta -> beta < 8 ->
   gap_contracts K beta c ->
@@ -158,12 +158,12 @@ Proof.
   exact gap_matching_preserves_gap.
 Qed.
 
-(** ★ Millennium Problem reformulation ★ *)
+(** ★ Positivity of the values, and the uniform bound restated ★ *)
 Theorem reformulation :
-  (* The Millennium Problem (for this model) reduces to: *)
-  (* Does there exist δ > 0 such that for all k, gap ≥ δ? *)
-  (* Under pessimistic bound: NO (gap → 0) *)
-  (* Under true N>2 transfer matrix: OPEN *)
+  (* Question about this formula: *)
+  (* is there δ > 0 such that for all k, value ≥ δ? *)
+  (* The answer is no: the value is (2-β/4)/2^k *)
+  (* For the matrix with N > 2 sites itself the question is open here *)
   forall K beta,
   0 < beta -> beta < 8 ->
   (* What we have: each gap is positive *)
@@ -188,7 +188,7 @@ Theorem nonperturbative_main :
   (* Process Cauchy *)
   (forall K beta, 0 < beta -> beta < 8 ->
     is_cauchy (exact_rg_orbit K beta)) /\
-  (* Conditional: millennium criterion → gap bound *)
+  (* The uniform bound implies itself (its premise fails for 0 < β < 8) *)
   (forall K beta, 0 < beta -> beta < 8 ->
     millennium_criterion K beta ->
     exists delta, 0 < delta /\
@@ -205,7 +205,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~15 Qed, 0 Admitted                                                       *)
+(*  11 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: gap_positive_all_stages, rg_in_range_all_stages,                 *)
 (*          su2_gap_at_rg_output, finite_dim_gap,                            *)

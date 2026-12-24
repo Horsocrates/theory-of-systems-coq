@@ -1,13 +1,13 @@
 (* ========================================================================= *)
-(*        LARGER LATTICE — Gap Bounds for Arbitrary Lattice Size             *)
+(*  LARGER LATTICE — The 2×2 Gap Divided by the Lattice Size                 *)
 (*                                                                            *)
-(*  Conservative lower bound on eigenvalue gap for N-site lattice:           *)
+(*  Set by definition, named after a lower bound for an N-site lattice:      *)
 (*    gap_lower_N(K, N_sp, β) = mass_gap_2x2(β) / N_sp                     *)
-(*  This is a PESSIMISTIC bound: gap → 0 as N_sp → ∞.                      *)
+(*  It falls towards 0 as N_sp grows; no N-site matrix is built here.        *)
 (*  The bound is sufficient to define the exact RG process (GapMatching.v)  *)
 (*  and prove it's Cauchy (ExactRGProcess.v).                                *)
 (*                                                                            *)
-(*  The Millennium Problem = prove the TRUE gap stays bounded below.         *)
+(*  That it bounds the true gap from below is not stated: a horizon.         *)
 (*                                                                            *)
 (*  STATUS: ~28 Qed, 0 Admitted                                              *)
 (*  AXIOMS: classic (via MonotoneConvergence for gap process Cauchy)          *)
@@ -85,10 +85,10 @@ Qed.
 (*  PART II: Gap lower bound definition                                       *)
 (* ========================================================================= *)
 
-(** ★ Conservative lower bound on eigenvalue gap at N-site lattice ★
+(** ★ The 2×2 gap divided by the number of sites, set by definition ★
     gap_lower_N(K, N_sp, β) = mass_gap_2x2(β) / N_sp
-    This is pessimistic: the true gap may be larger.
-    But it's fully provable from our 2-site results. *)
+    Intended as a pessimistic lower bound for the gap of an N-site lattice.
+    Proved below: sign, size and monotonicity of this number; K is not used. *)
 Definition gap_lower_N (K N_sp : nat) (beta : Q) : Q :=
   mass_gap_2x2 beta * / inject_Z (Z.of_nat N_sp).
 
@@ -201,7 +201,7 @@ Proof.
   apply Qmult_le_compat_l; [exact Hinv | lra].
 Qed.
 
-(** Gap halves: doubling lattice size halves the gap bound *)
+(** Doubling the lattice size does not increase the number gap_lower_N *)
 Lemma gap_lower_halves : forall K N beta,
   (1 <= N)%nat -> 0 < beta -> beta < 8 ->
   gap_lower_N K (2 * N) beta <= gap_lower_N K N beta.
@@ -227,7 +227,7 @@ Qed.
 (*  PART IV: Gap process and Cauchy                                           *)
 (* ========================================================================= *)
 
-(** Gap process: k ↦ gap at lattice size 2^k *)
+(** Gap process: k ↦ mass_gap_2x2 β / 2^k *)
 Definition gap_process (K : nat) (beta : Q) : nat -> Q :=
   fun k => gap_lower_N K (Nat.pow 2 k) beta.
 

@@ -1,16 +1,16 @@
 (* ========================================================================= *)
-(*  FINESTRUCTURESYNTHESIS — Grand Synthesis: alpha from Distinction          *)
+(*  FINESTRUCTURESYNTHESIS — Summary: 3/13, a progression to 139, couplings  *)
 (*                                                                          *)
 (*  Part of: Theory of Systems — Process Physics                            *)
 (*                                                                          *)
 (*  Combines all three aspects:                                              *)
-(*  1. sin^2(theta_W) = 3/13 matches observed 0.2312 to < 0.1%            *)
-(*  2. alpha_inv process runs from 43.3 to ~139 via RG (close to 137)      *)
-(*  3. Three couplings unify at kappa = 1/10, with SU(3) most AF           *)
+(*  1. sin^2(theta_W) = 3/13 is within 1/1000 of 0.2312 (relative 0.19%)     *)
+(*  2. the progression 130/3 + 41*K/6 passes 137 between K = 13 and 14       *)
+(*  3. Three inverse couplings start from the same typed-in value 10         *)
 (*                                                                          *)
 (*  Elements: all definitions replicated standalone                         *)
-(*  Roles:    synthesis of fine structure constant from first principles    *)
-(*  Rules:    unification + RG running + precision match                    *)
+(*  Roles:    fine structure constant from first principles (intended)       *)
+(*  Rules:    in the file: a common start, linear steps, comparison          *)
 (*  Status:   synthesis                                                    *)
 (*                                                                          *)
 (*  STATUS: 10 Qed, 0 Admitted                                              *)
@@ -49,15 +49,15 @@ Definition alpha3_inv (K : nat) : Q := alpha_inv_gut + b3 * inject_Z (Z.of_nat K
 
 (* 1. Grand synthesis: the key results in one theorem *)
 Theorem fine_structure_synthesis :
-  (* sin^2(theta_W) = 3/13 derived from distinction structure *)
+  (* sin^2(theta_W): the typed-in value 3/13 *)
   sin2_tree == 3 # 13 /\
   (* Matches observed 0.2312 to < 1/1000 *)
   Qabs (sin2_tree - sin2_observed) < 1 # 1000 /\
   (* alpha_inv process at K=14 is 139, close to observed 137.036 *)
   alpha_inv_process 14 == 139 /\
-  (* Three couplings unify at kappa = 1/10 *)
+  (* The three inverse couplings start from 10 by definition *)
   alpha1_inv 0 == 10 /\ alpha2_inv 0 == 10 /\ alpha3_inv 0 == 10 /\
-  (* SU(3) is asymptotically free *)
+  (* The SU(3) coefficient is negative *)
   b3 < 0.
 Proof.
   split; [| split; [| split; [| split; [| split; [| split]]]]].
@@ -73,7 +73,7 @@ Proof.
   - vm_compute. reflexivity.
 Qed.
 
-(* 2. Our prediction beats standard SU(5) by two orders of magnitude *)
+(* 2. Two distances to 0.2312: from 3/13 and from 3/8 (SU(5) value before running) *)
 Theorem our_prediction_superior :
   Qabs (sin2_tree - sin2_observed) < 1 # 1000 /\
   Qabs (sin2_gut_standard - sin2_observed) > 1 # 10.
@@ -94,19 +94,19 @@ Theorem alpha_inv_bracket :
   alpha_inv_process 13 < 137 /\ 137 < alpha_inv_process 14.
 Proof. split; vm_compute; reflexivity. Qed.
 
-(* 4. Couplings split at low energy: U(1) weakest, SU(3) strongest *)
+(* 4. Order at K = 1: alpha3_inv = 3 < alpha2_inv = 41/6 < alpha1_inv = 101/6 *)
 Theorem coupling_hierarchy_K1 :
   alpha3_inv 1 < alpha2_inv 1 /\ alpha2_inv 1 < alpha1_inv 1.
 Proof. split; vm_compute; reflexivity. Qed.
 
-(* 5. SU(3) confines: alpha3_inv crosses zero *)
+(* 5. alpha3_inv changes sign between K = 1 and K = 2: the linear formula stops there *)
 Theorem su3_confinement :
   0 < alpha3_inv 1 /\ alpha3_inv 2 < 0.
 Proof. split; vm_compute; reflexivity. Qed.
 
-(* 6. The complete chain: distinction -> Weinberg -> alpha *)
+(* 6. The numbers of the intended chain, listed; the links are not proved here *)
 Theorem distinction_to_alpha :
-  (* Step 1: E/R/R gives 13 representations, sin^2 = 3/13 *)
+  (* The typed-in sin^2 = 3/13 *)
   sin2_tree == 3 # 13 /\
   (* Step 2: alpha_inv_tree = 1/(sin^2 * kappa) = 13/(3 * 1/10) = 130/3 *)
   alpha_inv_tree == 130 # 3 /\
@@ -122,7 +122,7 @@ Theorem weinberg_accuracy :
   30000 # 30056 < 1 /\ 998 # 1000 < 30000 # 30056.
 Proof. split; vm_compute; reflexivity. Qed.
 
-(* 8. All three beta coefficients sum negative: overall AF *)
+(* 8. The sum of the three coefficients is negative: -10/3 *)
 Theorem beta_sum_negative : b1 + b2 + b3 < 0.
 Proof. vm_compute. reflexivity. Qed.
 

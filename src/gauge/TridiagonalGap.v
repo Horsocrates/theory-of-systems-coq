@@ -1,28 +1,28 @@
-(** * TridiagonalGap.v — Beyond Diagonal Approximation
-    Elements: Gershgorin bounds, perturbation analysis, gap survival
-    Roles:    proves off-diagonal coupling cannot destroy the mass gap
+(** * TridiagonalGap.v — Radii of the off-diagonal part and the diagonal gap
+    Elements: Gershgorin radii, perturbation_bound, gap_survives_condition
+    Roles:    off-diagonal coupling as a perturbation of the gap (checked at β_s = 0)
     Rules:    Gershgorin discs, perturbation bounds, limiting regimes
     Status:   complete
-    STATUS: ~35 Qed, 0 Admitted, 0 axioms
+    STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 (* ========================================================================= *)
 (*        TRIDIAGONAL GAP — Beyond Diagonal Approximation                     *)
 (*                                                                            *)
-(*  The diagonal spatial approximation ignores off-diagonal coupling.         *)
-(*  The FULL spatial Hamiltonian has off-diagonal: H_{j,j+1} ≠ 0.          *)
-(*                                                                            *)
-(*  Does the off-diagonal coupling destroy the gap? NO.                      *)
-(*                                                                            *)
-(*  Three regimes:                                                            *)
-(*    Small β_s: gap ≈ temporal_gap > 0 (off-diagonal negligible)           *)
-(*    Large β_s: gap → t_0 > 0 (spatial Boltzmann suppresses excited)       *)
-(*    Intermediate: gap bounded below by minimum                             *)
-(*                                                                            *)
-(*  Gershgorin + perturbation theory confirm gap survival.                   *)
-(*                                                                            *)
-(*  STATUS: ~35 Qed, 0 Admitted                                              *)
+(*  The diagonal spatial approximation ignores off-diagonal coupling.        *)
+(*  The FULL spatial Hamiltonian has off-diagonal: H_{j,j+1} ≠ 0.            *)
+(*                                                                           *)
+(*  Proved for the DIAGONAL gap (combined_gap):                              *)
+(*    >= gap_M0 for 0 <= β <= 2; > 0 at β = 1 and 2 for every β_s >= 0       *)
+(*  Computed for the off-diagonal part (d_sp = 3):                           *)
+(*    radii 1 and 7/5, perturbation_bound = 7/5 · β_s                        *)
+(*  The condition combined_gap > 2·perturbation is proved at β_s = 0;        *)
+(*    at β = 1, d_sp = 3 it holds only for β_s below about 0.277             *)
+(*                                                                           *)
+(*  The gap of the full tridiagonal matrix: horizon.                         *)
+(*                                                                           *)
+(*  STATUS: 18 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -98,8 +98,8 @@ Qed.
 (*  Part II: Perturbation Bound  (~10 lemmas)                         *)
 (* ================================================================== *)
 
-(** Off-diagonal perturbation bound:
-    ‖V_offdiag‖ ≤ max row sum ≈ d_sp·(offdiag_0 + offdiag_1) *)
+(** β_s times the radius of row 1, the largest row sum of the off-diagonal
+    part; as a bound of its norm: not proved here *)
 Definition perturbation_bound (beta_s : Q) (d_sp : nat) : Q :=
   beta_s * gershgorin_radius d_sp 1.
 
@@ -123,8 +123,8 @@ Qed.
 Definition perturbed_gap (beta beta_s : Q) (d_sp : nat) : Q :=
   combined_gap beta beta_s d_sp - 2 * perturbation_bound beta_s d_sp.
 
-(** Gap with perturbation: gap ≥ combined_gap − 2·perturbation *)
-(** For small β_s: perturbation is small, gap survives *)
+(** The number combined_gap − 2·perturbation, put in by definition *)
+(** (that the gap of the full matrix is at least this: not proved here) *)
 
 (** Condition for gap survival *)
 Definition gap_survives_condition (beta beta_s : Q) (d_sp : nat) : Prop :=
@@ -165,8 +165,8 @@ Qed.
 
 (** Three regimes for the mass gap: *)
 
-(** Regime 1: Small β_s *)
-(** gap ≈ temporal_gap > 0, perturbation ≈ 0 *)
+(** Regime 1: β_s <= 1/10 *)
+(** combined_gap is nonnegative on [0,2] and positive at β = 1 *)
 Definition small_coupling_regime (beta_s : Q) : Prop :=
   0 <= beta_s /\ beta_s <= 1 # 10.
 
@@ -186,9 +186,9 @@ Proof.
   apply combined_gap_positive_1. assumption.
 Qed.
 
-(** Regime 2: Large β_s *)
-(** Spatial Boltzmann suppresses excited states *)
-(** s_j → 0 for j ≥ 1, so gap → t_0 > 0 *)
+(** Regime 2: β_s >= 10 (defined, not used below) *)
+(** The factor 1 - β_s·d·2/9 is linear, so for large β_s it is negative *)
+(** and combined_gap grows without bound; the exponential: a role-limit *)
 Definition large_coupling_regime (beta_s : Q) : Prop :=
   10 <= beta_s.
 

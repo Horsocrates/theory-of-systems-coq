@@ -29,7 +29,7 @@ Open Scope Q_scope.
 (* ---- 3D Laplacian eigenvalues for N=2 periodic lattice ---- *)
 (* Eigenvalues: lambda = 2*(3 - cos(2*pi*n1/N) - cos(2*pi*n2/N) - cos(2*pi*n3/N)) *)
 (* For N=2, cos values are +1 or -1, giving lambda in {0,4,8,12} *)
-(* Multiplicities: (0,0,0)->0; one nonzero->4 x3=12 split as (4,3),(8,3); all nonzero->12 x1 *)
+(* Nonzero components: none -> 0 (x1), one -> 4 (x3), two -> 8 (x3), three -> 12 (x1) *)
 
 Definition lap3D_N2 : list (Q * nat) :=
   [(0, 1%nat); (4, 3%nat); (8, 3%nat); (12, 1%nat)].

@@ -50,9 +50,9 @@ Open Scope Q_scope.
 (*  Definitions                                                        *)
 (* ------------------------------------------------------------------ *)
 
-(** Discrete curl: magnetic field from electric field on edges of a face.
-    B = (E_up - E_down) - (E_right - E_left)
-    = curl(E) on one face of the dual graph *)
+(** Discrete curl of an edge field around one face:
+    (E_up - E_down) - (E_right - E_left).
+    In Faraday's law it stands for -dB/dt; there is no time here *)
 Definition magnetic_from_electric (ex_up ex_down ey_right ey_left : Q) : Q :=
   ex_up - ex_down - ey_right + ey_left.
 
@@ -131,7 +131,7 @@ Theorem gauss_positive_charge :
   gauss_electric_sum ((1 : Q) :: (1 : Q) :: nil) == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Uniform field has zero curl (no magnetic field) *)
+(** Uniform field has zero curl (a case of curl_uniform_zero) *)
 Theorem magnetic_zero_uniform :
   magnetic_from_electric 1 1 1 1 == 0.
 Proof. vm_compute. reflexivity. Qed.

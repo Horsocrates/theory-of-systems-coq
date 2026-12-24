@@ -85,7 +85,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma splitting_at_0 : lamb_splitting 0 == -(7#8).
 Proof. vm_compute. reflexivity. Qed.
 
-(** P4: splitting is computable at every stage *)
+(** A rational value is a quotient of two integers; this holds for any Q *)
 Lemma splitting_computable : forall N, exists (num : Z) (den : BinNums.positive), lamb_splitting N = num # den.
 Proof. intros N. destruct (lamb_splitting N) as [num den]. exists num, den. reflexivity. Qed.
 
@@ -317,7 +317,7 @@ Theorem splitting_artifact_not_lamb_shift :
   splitting_limit == (1#8) /\
   (* It's nonzero *)
   ~ (splitting_limit == 0) /\
-  (* Physical Lamb shift is O(alpha^5 ≈ 10^-6), ours is O(1) *)
+  (* Physical Lamb shift is of order alpha^5 m c^2, about 10^-7 hartree; ours is O(1) *)
   (1#16) < Qabs splitting_limit.
 Proof.
   refine (conj _ (conj _ _)).
@@ -326,16 +326,16 @@ Proof.
   - exact our_splitting_is_order_one.
 Qed.
 
-(** Off-diagonal coupling is zero in our model *)
+(** Off-diagonal coupling is defined as zero in our model *)
 Lemma off_diagonal_is_zero : forall N n1 l1 n2 l2,
   off_diagonal_coupling N n1 l1 n2 l2 == 0.
 Proof. intros. unfold off_diagonal_coupling. reflexivity. Qed.
 
-(** Full Hamiltonian needed for true degeneracy *)
+(** Zero coupling (by definition) beside a nonzero splitting; the need is a reading *)
 Theorem full_hamiltonian_needed :
   (* Off-diagonal = 0 (our limitation) *)
   (forall N n1 l1 n2 l2, off_diagonal_coupling N n1 l1 n2 l2 == 0) /\
-  (* Splitting is nonzero (consequence) *)
+  (* Splitting is nonzero *)
   ~ (splitting_limit == 0) /\
   (* It's an artifact *)
   (1#16) < Qabs splitting_limit.
@@ -346,7 +346,7 @@ Proof.
   - exact our_splitting_is_order_one.
 Qed.
 
-(** P4 alias: splitting is computable *)
+(** The same statement as splitting_computable *)
 Lemma p4_splitting_computable : forall N, exists (num : Z) (den : BinNums.positive), lamb_splitting N = num # den.
 Proof. exact splitting_computable. Qed.
 
@@ -475,7 +475,7 @@ Qed.
 Theorem phase3_open_questions :
   (* Accidental degeneracy: same principal n, different n_r → currently different *)
   ~ (hydrogen_limit_3d 1 0 == hydrogen_limit_3d 0 1) /\
-  (* Off-diagonal = 0 is the cause *)
+  (* Off-diagonal coupling is defined as 0 *)
   (forall N n1 l1 n2 l2, off_diagonal_coupling N n1 l1 n2 l2 == 0) /\
   (* Splitting artifact *)
   ~ (splitting_limit == 0).
@@ -546,7 +546,7 @@ Theorem verification_table_entry_partial_degeneracy :
   forall n_r l1 l2, hydrogen_limit_3d n_r l1 == hydrogen_limit_3d n_r l2.
 Proof. exact partial_degeneracy. Qed.
 
-(** Verification entry: centrifugal splitting vanishes as O(1/K) *)
+(** Verification entry: centrifugal splitting vanishes (rate: see splitting_rate) *)
 Theorem verification_table_entry_centrifugal_splitting :
   forall n_r l eps, 0 < eps ->
   exists M, forall N, (M <= N)%nat ->

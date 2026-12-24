@@ -1,17 +1,17 @@
 (* ========================================================================= *)
-(*        TENSOR GAP BOUND — 3+1D Continuum Mass Gap ≥ 1/18                 *)
-(*                                                                            *)
-(*  THE KEY ARGUMENT:                                                         *)
-(*    1D continuum operator M has eigenvalues λ₀=2/3, λ₁, λ₂                *)
-(*    with λ₁ < 13/24 (from q(13/24) > 0, q(0) < 0).                       *)
-(*    3D tensor operator T = M⊗M⊗M on V₂₇ has eigenvalues λᵢ·λⱼ·λₖ.      *)
-(*    Ground: λ₀³ = (2/3)³ = 8/27                                           *)
-(*    Second: ≤ λ₀²·λ₁ < (4/9)(13/24) = 13/54                             *)
-(*    Gap ≥ 8/27 - 13/54 = 3/54 = 1/18 > 0                                 *)
-(*                                                                            *)
-(*  This proves mass gap > 0 in the 3+1D continuum limit.                    *)
-(*                                                                            *)
-(*  STATUS: ~15 Qed, 0 Admitted                                              *)
+(*        TENSOR GAP BOUND — 8/27 - 13/54 = 1/18                             *)
+(*                                                                           *)
+(*  THE ARGUMENT (the statements below give its arithmetic):                 *)
+(*    1D continuum operator M has eigenvalues λ₀=2/3, λ₁, λ₂                 *)
+(*    with λ₁ < 13/24 (from q(13/24) > 0, q(0) < 0).                         *)
+(*    For M⊗M⊗M, three copies without coupling, they are λᵢ·λⱼ·λₖ.           *)
+(*    Ground: λ₀³ = (2/3)³ = 8/27                                            *)
+(*    Second: ≤ λ₀²·λ₁ < (4/9)(13/24) = 13/54                                *)
+(*    Gap ≥ 8/27 - 13/54 = 3/54 = 1/18 > 0                                   *)
+(*                                                                           *)
+(*  The operator M⊗M⊗M is not built here; 3+1D gauge theory: horizon.        *)
+(*                                                                           *)
+(*  STATUS: 13 Qed, 0 Admitted                                               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -27,8 +27,8 @@ From ToS Require Import gauge.Gap3D.
 (*  PART I: Tensor Product Eigenvalues                                       *)
 (* ========================================================================= *)
 
-(** For T = T₁⊗T₁⊗T₁ acting on V₂₇ = span{x₁ᵃx₂ᵇx₃ᶜ : a,b,c ≤ 2}:
-    eigenvalues are λᵢ·λⱼ·λₖ where λ₀, λ₁, λ₂ are 1D eigenvalues.
+(** Three typed-in fractions.  Their meaning: for M⊗M⊗M without coupling
+    the eigenvalues are λᵢ·λⱼ·λₖ, where λ₀, λ₁, λ₂ are 1D eigenvalues.
     Ground: λ₀³, second-largest: ≤ λ₀²·λ₁ < λ₀²·(13/24). *)
 Definition tensor_ground : Q := 8#27.
 Definition tensor_second_bound : Q := 13#54.
@@ -47,7 +47,7 @@ Proof. unfold tensor_ground. lra. Qed.
 (*  PART II: Second Eigenvalue Bound                                         *)
 (* ========================================================================= *)
 
-(** λ₁ < 13/24: from q(13/24) > 0 and q(0) < 0 *)
+(** q(13/24) > 0 and q(0) < 0: a root of q lies between 0 and 13/24 *)
 Theorem lambda_1_bound :
   0 < quadratic_factor (13#24) /\
   quadratic_factor 0 < 0.
@@ -84,7 +84,7 @@ Theorem tensor_gap_3d_positive :
   0 < tensor_gap_3d.
 Proof. unfold tensor_gap_3d. lra. Qed.
 
-(** Ground exceeds second eigenvalue *)
+(** 13/54 < 8/27 *)
 Theorem ground_exceeds_second :
   tensor_second_bound < tensor_ground.
 Proof. unfold tensor_ground, tensor_second_bound. lra. Qed.
@@ -93,17 +93,17 @@ Proof. unfold tensor_ground, tensor_second_bound. lra. Qed.
 (*  PART IV: Comparisons                                                     *)
 (* ========================================================================= *)
 
-(** 3+1D continuum gap (1/18) vs 1+1D continuum gap (1/8) *)
+(** Comparison of two numbers: 1/18 < 1/8 (top eigenvalues 8/27 and 2/3) *)
 Theorem gap_3d_vs_1d_continuum :
   tensor_gap_3d < 1#8.
 Proof. unfold tensor_gap_3d. lra. Qed.
 
-(** 3+1D continuum gap (1/18) vs 3+1D lattice gap (15/16) *)
+(** Comparison of two numbers: 1/18 < 15/16 *)
 Theorem gap_3d_continuum_vs_lattice :
   tensor_gap_3d < mass_gap_3d_at_8.
 Proof. unfold tensor_gap_3d, mass_gap_3d_at_8. lra. Qed.
 
-(** Both lattice and continuum 3+1D gaps are positive *)
+(** The two constants 15/16 and 1/18 are positive *)
 Theorem both_3d_gaps_positive :
   0 < mass_gap_3d_at_8 /\
   0 < tensor_gap_3d.
@@ -143,7 +143,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~15 Qed, 0 Admitted                                                       *)
+(*  13 Qed, 0 Admitted                                                       *)
 (*                                                                            *)
 (*  Part I: tensor_ground_from_1d, tensor_ground_positive (2)               *)
 (*  Part II: lambda_1_bound, lambda_0_squared,                              *)

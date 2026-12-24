@@ -1,7 +1,7 @@
-(** * BandwidthUncertainty.v — Uncertainty grows with interaction bandwidth
+(** * BandwidthUncertainty.v — A typed-in table of five numbers growing with bandwidth
     Elements: max_uncertainty, hbar_eff, bandwidth_monotone
-    Roles:    Wider bandwidth = more non-local coupling = larger uncertainty
-    Rules:    Bandwidth 1 (nearest-neighbor) is minimal; wider bands increase hbar_eff
+    Roles:    Each number is meant as the largest eigenvalue for its bandwidth
+    Rules:    Comparisons of the typed-in values for bandwidth 1..5; 0 for 0 and above 5
     Status:   complete
     STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -15,11 +15,11 @@ Open Scope Q_scope.
 (*  Part I: Maximum Uncertainty by Bandwidth                           *)
 (* ================================================================== *)
 
-(** Maximum eigenvalue of [X,P] for different bandwidths.
+(** Typed-in values, meant as the largest eigenvalue for each bandwidth b:
     bandwidth=1: nearest-neighbor only (chain).
-    bandwidth=2: next-nearest-neighbor included.
-    bandwidth=3: third-nearest-neighbor.
-    Values are approximate maximal eigenvalues. *)
+    bandwidth=2: next-nearest-neighbor included; and so on up to 5. For the 20x20
+    matrix with 1/2 at distances 1..b recomputation gives 0.989, 1.947, 2.861,
+    3.719 (the table has 3.702), 4.515: numerical values, not theorems. *)
 
 Definition max_uncertainty (bandwidth : nat) : Q :=
   match bandwidth with
@@ -100,7 +100,7 @@ Proof.
   unfold max_uncertainty. vm_compute. reflexivity.
 Qed.
 
-(** The ratio is approximately 4.56 *)
+(** The ratio 4515/989 is approximately 4.57 *)
 Lemma bandwidth_ratio_concrete :
   max_uncertainty 5 / max_uncertainty 1 == 4515#989.
 Proof. vm_compute. reflexivity. Qed.

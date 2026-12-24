@@ -1,16 +1,16 @@
 (* ========================================================================= *)
-(*        CONTINUUM 3D SYNTHESIS — Complete 1D→2D→3D Mass Gap               *)
+(*        CONTINUUM 3D SYNTHESIS — Numbers of the K=2 models and bounds      *)
 (*                                                                            *)
 (*  THE COMPLETE CONTINUUM STORY:                                             *)
 (*    1+1D K=2: gap = 0 at β=8 (wall)                                       *)
 (*    1+1D K→∞: gap ≥ 1/8 (rank-3 operator, 135>112)                        *)
-(*    2+1D K=2: gap = 3/4 (spatial plaquette)                                *)
-(*    3+1D K=2: gap = 15/16 (3 spatial plaquettes)                           *)
-(*    3+1D K→∞: tensor gap ≥ 1/18 (products of 1D eigenvalues)             *)
+(*    2+1D K=2: 1 - 1/4 = 3/4, typed-in value (eigenvalue 1 occurs twice)    *)
+(*    3+1D K=2: 1 - 1/16 = 15/16, typed-in (eigenvalue 1 occurs twice)       *)
+(*    Products of 1D eigenvalues: 8/27 - 13/54 = 1/18                        *)
 (*                                                                            *)
-(*  Mass gap > 0 in ALL dimensions at BOTH lattice and continuum.            *)
-(*                                                                            *)
-(*  STATUS: ~10 Qed, 0 Admitted                                              *)
+(*  The numbers 1/8, 3/4, 15/16, 1/18 are positive; the continuum: horizon.  *)
+(*  The 1+1D lattice gap at K=2, β=8 is 0.                                   *)
+(*  STATUS: 8 Qed, 0 Admitted                                                *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -66,7 +66,7 @@ Qed.
 (*  PART II: All Gaps Positive                                               *)
 (* ========================================================================= *)
 
-(** ★ Every dimension has positive mass gap ★ *)
+(** The four numbers 1/8, 3/4, 15/16 and 1/18 are positive *)
 Theorem all_gaps_positive :
   (* 1+1D continuum: gap ≥ 1/8 *)
   0 < 1#8 /\
@@ -95,7 +95,7 @@ Qed.
 (*  PART III: The Complete 3+1D Story                                       *)
 (* ========================================================================= *)
 
-(** ★★★ THE COMPLETE 3+1D CONTINUUM STORY ★★★ *)
+(** Summary of the numbers; the 3+1D continuum itself is the horizon *)
 Theorem the_3d_continuum_story :
   (* 1+1D baseline: wall at K=2, breached at K→∞ *)
   mass_gap_2x2 8 == 0 /\
@@ -123,9 +123,9 @@ Proof.
   exact gap_formula_2.
 Qed.
 
-(** ★ WHAT WE PROVED ★ *)
+(** The numbers once more *)
 Theorem what_we_proved :
-  (* Mass gap in 3+1D at both lattice and continuum *)
+  (* The two numbers with the 3+1D label are positive *)
   0 < mass_gap_3d_at_8 /\
   0 < tensor_gap_3d /\
   (* Key numbers *)
@@ -169,7 +169,7 @@ Qed.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  ~10 Qed, 0 Admitted                                                       *)
+(*  8 Qed, 0 Admitted                                                        *)
 (*                                                                            *)
 (*  Part I: continuum_1d_gap, continuum_2d_gap, continuum_3d_gap (3)        *)
 (*  Part II: all_gaps_positive, lattice_gap_hierarchy (2)                    *)

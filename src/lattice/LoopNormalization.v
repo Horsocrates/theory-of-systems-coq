@@ -54,9 +54,9 @@ Definition self_prop_4D_precomp : Q :=
 (* 4D one-loop self-energy *)
 Definition sigma_4D (m_sq : Q) : Q := (1#8) * self_prop_4D m_sq.
 
-(* 4D one-loop correction to sin^2(theta_W) *)
-(* delta = sin2_tree * cos2_tree * (13/8) * sigma *)
-(* = (3/13)(10/13)(13/8) * sigma = (15/52) * sigma *)
+(* Meant as the 4D one-loop correction to sin^2(theta_W) *)
+(* delta = sin2_tree * cos2_tree * (13/8) * sigma; 13/8 is a typed-in factor *)
+(* = (3/13)(10/13)(13/8) * sigma = (15/52) * sigma; OneLoop3D.v has -7/8 instead *)
 Definition delta_4D (m_sq : Q) : Q :=
   (3#13) * (10#13) * (13#8) * sigma_4D m_sq.
 
@@ -80,7 +80,7 @@ Proof. unfold G_eff_4D. vm_compute. reflexivity. Qed.
 Lemma G_eff_twelve : G_eff_4D 12 1 == 15#221.
 Proof. unfold G_eff_4D. vm_compute. reflexivity. Qed.
 
-(* ---- Lemma 5: Time direction reduces propagator ---- *)
+(* ---- Lemma 5: In the zero mode G_eff_4D is below 1 ---- *)
 (* G_eff(0,1) = 3/5 < 1 = G_3D(0,1) *)
 Lemma G_eff_less_than_3D : G_eff_4D 0 1 < 1.
 Proof.

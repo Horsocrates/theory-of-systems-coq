@@ -1,8 +1,8 @@
-(** * SharkovskiiContinuous.v — Covering lemma and fixed-point-from-covering
-    for general continuous maps on intervals.
+(** * SharkovskiiContinuous.v — Coverings of segments and fixed points
+    for one piecewise linear map f_pl; the general covering lemma is not proved.
     Elements: intervals, covering relations, fixed points
     Roles:    image containment, self-covering detection
-    Rules:    covering implies fixed point (IVT consequence)
+    Rules:    covering implies fixed point (an IVT consequence, not proved here)
     Uses IVT_ERR concepts — replicated locally for standalone compilation.
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -54,12 +54,12 @@ Lemma covers_right_self :
 Proof. vm_compute. reflexivity. Qed.
 
 (** ================================================================ *)
-(** Part 3: Self-covering implies fixed point — concrete witnesses *)
+(** Part 3: Self-covering of [0,1] and a fixed point — concrete witnesses *)
 (** ================================================================ *)
 
 (** The covering principle: if f([a,b]) ⊇ [a,b], then f has a
-    fixed point in [a,b]. This is a consequence of IVT applied to g(x) = f(x) - x.
-    We verify concretely for our PL map. *)
+    fixed point in [a,b] (IVT applied to g(x) = f(x) - x). It is not proved here;
+    a fixed point of the PL map is given directly. *)
 
 (** [0,1] is self-covering under f_pl *)
 Lemma unit_self_covering :
@@ -104,11 +104,11 @@ Lemma cg_00 : covering_graph O O = false.
 Proof. reflexivity. Qed.
 
 (** ================================================================ *)
-(** Part 5: Covering path implies periodic orbit *)
+(** Part 5: Covering paths in the graph *)
 (** ================================================================ *)
 
-(** A covering path of length m through the graph corresponds to
-    an interval J such that f^m(J) ⊇ J, hence f^m has a fixed point in J. *)
+(** That a covering path of length m gives an interval J with f^m(J) ⊇ J,
+    hence a fixed point of f^m in J, is not proved here. *)
 
 (** Path existence for period 3: I2 -> I2 -> I1 -> I2 *)
 Lemma path3_exists :
@@ -133,7 +133,7 @@ Qed.
 (** Part 6: Abstract covering principle statement *)
 (** ================================================================ *)
 
-(** The covering lemma as a proposition *)
+(** Record: a map, a segment, and a fixed point given as a field *)
 Record CoveringLemma := mkCoveringLemma {
   cl_f : Q -> Q;
   cl_left : Q;
@@ -156,8 +156,8 @@ Qed.
 (** Part 7: Iterated covering principle *)
 (** ================================================================ *)
 
-(** If f^m([a,b]) ⊇ [a,b], then f^m has a fixed point in [a,b].
-    Concrete: f^3([0,1]) ⊇ [0,1] witnessed by f^3(0) = 0 *)
+(** That f^m([a,b]) ⊇ [a,b] gives a fixed point of f^m in [a,b] is not
+    proved here. Concrete: f^3(0) = 0 and f^3(1/2) = 1/2 *)
 Theorem iterated_covering_fp :
   f3_pl 0 == 0 /\ f3_pl (1#2) == 1#2.
 Proof.

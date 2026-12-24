@@ -1,7 +1,7 @@
 (** * HeisenbergSynthesis.v — Grand Synthesis: Heisenberg Matrices on Finite Lattice
     Elements: All results from HeisenbergReturn, FiniteSize, Oscillator, Uncertainty
-    Roles:    Unified view: [X,P] as Laplacian, finite-size errors, oscillator traces
-    Rules:    Commutator = -Laplacian, uncertainty state-dependent, osc > box
+    Roles:    entries of [X,P], finite-size error, oscillator traces (typed-in table)
+    Rules:    [X,P] = -(adjacency) at the checked entries; the bound depends on the state
     Status:   Stdlib
     STATUS: 7 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -21,7 +21,7 @@ From ToS Require Import stdlib.HeisenbergUncertainty.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  PILLAR 1: COMMUTATOR = NEGATIVE LAPLACIAN                          *)
+(*  PART 1: COMMUTATOR = NEGATIVE ADJACENCY AT FIVE ENTRIES           *)
 (* ================================================================== *)
 
 Theorem pillar_commutator_is_laplacian :
@@ -35,7 +35,7 @@ Theorem pillar_commutator_is_laplacian :
 Proof. repeat split; vm_compute; reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PILLAR 2: FINITE-SIZE ERROR GROWS BUT IS STRUCTURED                 *)
+(*  PART 2: FINITE-SIZE ERROR AT K = 3, 4, 5                          *)
 (* ================================================================== *)
 
 Theorem pillar_finite_size_error :
@@ -69,11 +69,11 @@ Qed.
 (* ================================================================== *)
 
 Theorem pillar_discriminant_gap :
-  (* Box disc at K=4: 22 *)
+  (* tr2^2 - tr4 of the box at K=4: 36 - 14 = 22 *)
   box_disc_K4 == 22 /\
-  (* Osc disc at K=4: 92 *)
+  (* the same from the typed-in oscillator table: 144 - 52 (direct count: 144 - 60 = 84) *)
   osc_disc_K4 == 92 /\
-  (* Gap: 70 *)
+  (* difference of the two (62 with the direct count) *)
   osc_disc_K4 - box_disc_K4 == 70.
 Proof. repeat split; vm_compute; reflexivity. Qed.
 
@@ -97,7 +97,7 @@ Proof. repeat split; vm_compute; reflexivity. Qed.
 (* ================================================================== *)
 
 Theorem heisenberg_matrices_grand_synthesis :
-  (* 1. [X,P] = -Laplacian *)
+  (* 1. [X,P] = -(adjacency) at two entries *)
   XP_comm 4 0 1 == -(1) /\
   XP_comm 4 2 2 == 0 /\
   (* 2. Error grows: 7 < 10 *)
@@ -105,7 +105,7 @@ Theorem heisenberg_matrices_grand_synthesis :
   (* 3. Oscillator traces: K(K-1) *)
   osc_tr2 5 = 20%Z /\
   osc_tr4 5 = 140%Z /\
-  (* 4. Disc separation: 92 - 22 = 70 *)
+  (* 4. Difference from the typed-in table (62 with the direct count of tr4) *)
   osc_disc_K4 - box_disc_K4 == 70 /\
   (* 5. Uncertainty exceeds standard *)
   (1#2) < uncertainty_bound_K3 /\

@@ -1,7 +1,7 @@
-(** * Ising2DSynthesis.v -- 2D Ising: Onsager from transfer matrix over Q
+(** * Ising2DSynthesis.v -- 2D Ising: values for a width-2 strip and Onsager's condition
     Elements: onsager_synthesis
-    Roles:    Unite transfer matrix, eigenvalues, Onsager condition
-    Rules:    Phase transition at β_c ∈ (3/7, 4/9) over Q
+    Roles:    strip matrix values at β = 1/2; Onsager's condition sinh(2β) = 1 as given
+    Rules:    a cubic polynomial for sinh(2β) - 1 changes sign on (3/7, 4/9); error not bounded
     Status:   Stdlib
     STATUS: 5 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -57,9 +57,9 @@ Proof.
   - exact eigenvalue_ordering_half.
 Qed.
 
-(** THE GRAND THEOREM *)
+(** Five of the inequalities together *)
 Theorem onsager_synthesis :
-  (* Onsager bracket: β_c ∈ (3/7, 4/9) *)
+  (* Sign change of the polynomial: 3/7 below, 4/9 above *)
   onsager_residual (3#7) 3 < 0 /\
   0 < onsager_residual (4#9) 3 /\
   (* Eigenvalue ordering *)

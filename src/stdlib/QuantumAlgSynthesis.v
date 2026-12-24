@@ -1,7 +1,7 @@
-(** * QuantumAlgSynthesis.v — Quantum Algorithm Grand Synthesis
+(** * QuantumAlgSynthesis.v — Values for Deutsch, QFT on 4 points and Grover with 4 places
     Elements: Deutsch, QFT, Grover results unified
     Roles:    Three quantum algorithms as process demonstrations
-    Rules:    Each algorithm: classical query count > quantum query count
+    Rules:    query counts are typed in: 1 < 2 for Deutsch, 1 < 4 for Grover, none for QFT
     Status:   Stdlib
     STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -16,7 +16,7 @@ From ToS Require Import stdlib.GroverPhase.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  DEUTSCH: 1 quantum query vs 2 classical queries                   *)
+(*  DEUTSCH: amplitudes of |01> for two oracles                       *)
 (* ================================================================== *)
 
 Lemma deutsch_quantum_advantage :
@@ -55,7 +55,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  CLASSICAL QUERY COUNTS                                             *)
+(*  QUERY COUNTS, typed in (classical search: N, enough is N - 1)     *)
 (* ================================================================== *)
 
 Definition deutsch_classical_queries : nat := 2%nat.
@@ -76,10 +76,10 @@ Proof. unfold grover_quantum_queries, grover_classical_queries. lia. Qed.
 (* ================================================================== *)
 
 Theorem quantum_algorithm_grand_synthesis :
-  (* Deutsch distinguishes in 1 query *)
+  (* Deutsch: the amplitudes of |01> are 4 and 0 *)
   deutsch_const (S O) == 4 /\
   deutsch_balanced (S O) == 0 /\
-  (* QFT produces interference *)
+  (* QFT: the real parts of row 0 add up to 4 *)
   qft4_row_sum_real O == 4 /\
   (* Grover finds target *)
   grover_result (S (S O)) O == 1.

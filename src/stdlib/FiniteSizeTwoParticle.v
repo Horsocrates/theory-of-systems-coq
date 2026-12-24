@@ -44,13 +44,13 @@ Proof. unfold E0_two, E1_K4. ring. Qed.
 (* ================================================================== *)
 (*  INTERACTION TERM                                                   *)
 (*  For K=2, 4x4 interaction matrix g: coupling between sites          *)
-(*  g_ij = delta(|i-j|, 1) * g_strength                               *)
+(*  nonzero entries: (0,1), (1,0), (2,3), (3,2), all g_strength       *)
 (* ================================================================== *)
 
 Definition g_strength : Q := 1#10.
 
 (* 4x4 interaction matrix for K=2 two-particle sector *)
-(* Basis: |00>, |01>, |10>, |11> — interaction only on adjacent *)
+(* Basis: |00>, |01>, |10>, |11>; couples |00>-|01> and |10>-|11> *)
 Definition interaction_K2 (r c : nat) : Q :=
   match r, c with
   | O, S O => g_strength
@@ -70,7 +70,7 @@ Proof. split; vm_compute; reflexivity. Qed.
 
 (* ================================================================== *)
 (*  ENERGY ORDERING                                                    *)
-(*  E1(K) decreasing in K (finer grid → lower ground state)           *)
+(*  Typed-in E1 decreases: 1 > 7/12 > 55/144 (longer chain)           *)
 (* ================================================================== *)
 
 Lemma energy_ordering_K2_K3 : E1_K3 < E1_K2.

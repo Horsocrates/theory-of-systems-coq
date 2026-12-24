@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (*                     DISTINCTION LATTICE                                  *)
-(*           Lattice geometry from ToS Distinction principle                *)
+(*           Neighbours, site counts and the spacing 1/(K+1) of a grid       *)
 (*                                                                          *)
 (*  Part of: Theory of Systems - Coq Formalization (E/R/R Framework)        *)
 (*                                                                          *)

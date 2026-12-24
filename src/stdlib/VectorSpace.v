@@ -1,7 +1,7 @@
 (** * VectorSpace.v -- Abstract Vector Spaces over Q
     Theory of Systems -- Verified Standard Library (Batch 5)
     Elements: vectors (abstract carrier)
-    Roles:    basis -> Generator, zero -> Identity, general -> Member
+    Roles:    zero -> Identity, general -> Member (basis -> Generator: not defined here)
     Rules:    VS axioms (constitution = 8 axioms)
     Status:   in_subspace | in_kernel | in_image | zero
     Connection: LinearAlgebra.v (QVec is concrete VS instance)

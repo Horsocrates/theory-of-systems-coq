@@ -1,7 +1,7 @@
-(** * QuantumCosmology.v — Wheeler-DeWitt for Minisuperspace as ToS System
+(** * QuantumCosmology.v — A lattice difference operator with potential Λa²
     Elements: scale factor lattice, cosmological constant, wave function
-    Roles:    WDW Hamiltonian, tunneling, inflation
-    Rules:    discrete WDW equation, Hubble parameter from Lambda
+    Roles:    WDW Hamiltonian as a definition; tunneling, inflation are names
+    Rules:    one solution checked (zero); H^2 = 176/21 at Lambda = 1 (22/7 for pi)
     Status:   Dir 2, File 1 of Quantum Cosmology
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -55,7 +55,7 @@ Definition wdw_hamiltonian (Lambda : Q) (psi : RealProcess) (da : Q) (n : nat) :
 Definition tunneling_ratio (psi : RealProcess) (k1 k2 : nat) : Q :=
   psi k2 / psi k1.
 
-(** Exponential suppression: if psi decreases, ratio < 1 *)
+(** That the ratio is below 1 for every decreasing psi is not proved here *)
 (** Tunneling ratio at concrete values *)
 Lemma tunneling_concrete :
   tunneling_ratio (fun n => match n with O => 2%Q | _ => 1%Q end) 0 1 == 1 # 2.
@@ -69,8 +69,8 @@ Proof. rewrite tunneling_concrete. lra. Qed.
 (*              INFLATION                                                    *)
 (* ========================================================================= *)
 
-(** Hubble parameter squared from Lambda: H^2 = 8*pi*Lambda/3
-    Using pi ~ 22/7 *)
+(** Hubble parameter squared from Lambda: H^2 = 8*pi*Lambda/3, typed in,
+    with 22/7 for the role-limit pi (numerical value, not a theorem) *)
 Definition inflation_hubble_sq (Lambda : Q) : Q :=
   8 * (22 # 7) * Lambda / 3.
 
@@ -124,7 +124,7 @@ Proof.
   intros Lambda. unfold cosmo_potential_vacuum. ring.
 Qed.
 
-(** WDW is self-adjoint structure: kinetic is symmetric *)
+(** An expression equals itself; self-adjointness is not stated here *)
 Lemma kinetic_is_real : forall psi da n,
   0 < da ->
   cosmo_kinetic psi da n == cosmo_kinetic psi da n.

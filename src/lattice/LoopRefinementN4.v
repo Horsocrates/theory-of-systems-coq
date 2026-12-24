@@ -17,9 +17,9 @@
 (*                                                                          *)
 (*    Elements = 4D effective propagator, self-energy, one-loop delta       *)
 (*               on 4x4x4 spatial lattice with 2-site temporal              *)
-(*    Roles    = finer lattice resolves more momenta,                       *)
-(*               smaller correction (closer to continuum)                   *)
-(*    Rules    = delta_N4 < delta_N2 (monotone convergence),               *)
+(*    Roles    = larger lattice (same spacing, m^2 = 1 kept),                *)
+(*               smaller value of the correction than for N=2                *)
+(*    Rules    = delta_N4 < delta_N2 (one comparison),                       *)
 (*               both positive and perturbatively small                     *)
 (*                                                                          *)
 (* ========================================================================= *)
@@ -85,16 +85,16 @@ Proof.
   rewrite delta_4D_N4_exact. unfold Qlt. simpl. lia.
 Qed.
 
-(* ---- Lemma 7: Finer lattice gives smaller correction ---- *)
+(* ---- Lemma 7: The value for N=4 is below the value for N=2 ---- *)
 (* delta_N4 = 34501/7079072 < 587/91936 = delta_N2 *)
-(* This demonstrates monotone convergence toward continuum *)
+(* One comparison; convergence as N grows is a horizon *)
 Lemma delta_N4_less_than_N2 : delta_4D_N4 1 < 587 # 91936.
 Proof.
   rewrite delta_4D_N4_exact. unfold Qlt. simpl. lia.
 Qed.
 
-(* ---- Lemma 8: Convergence synthesis ---- *)
-(* Both N=2 and N=4 corrections are positive, small, and monotone decreasing *)
+(* ---- Lemma 8: Summary ---- *)
+(* The N=4 value is positive, below the N=2 value and below 1/10 *)
 Lemma convergence_synthesis :
   0 < delta_4D_N4 1 /\
   delta_4D_N4 1 < 587 # 91936 /\

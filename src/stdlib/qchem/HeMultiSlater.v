@@ -38,7 +38,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem S22_value : he2_S_22 == 2 # 125.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Hamiltonian matrix elements: h_ij = a_i*a_j/(a_i+a_j)^3 - Z*2/(a_i+a_j)^2 *)
+(** Hamiltonian matrix elements: h_ij = a_i*a_j/(a_i+a_j)^3 - Z/(a_i+a_j)^2 *)
 (** For He: Z = 2 *)
 Definition he2_h_11 : Q :=
   he_alpha_1 * he_alpha_1 / qpow (he_alpha_1 + he_alpha_1) 3
@@ -61,13 +61,13 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem h22_value : he2_h_22 == -(3 # 100).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Overlap ordering: S_11 > S_12 > S_22 (tighter exponents -> more overlap) *)
+(** Overlap ordering: S_11 > S_12 > S_22 (unnormalised: larger exponents -> smaller integral) *)
 Theorem overlap_ordering : he2_S_11 > he2_S_12 /\ he2_S_12 > he2_S_22.
 Proof.
   split; vm_compute; reflexivity.
 Qed.
 
-(** Hamiltonian ordering: h_11 < h_12 < h_22 (more negative = lower energy) *)
+(** Hamiltonian ordering: h_11 < h_12 < h_22 (unnormalised; h_11/S_11 = -3/2, h_22/S_22 = -15/8) *)
 Theorem hamiltonian_ordering : he2_h_11 < he2_h_12 /\ he2_h_12 < he2_h_22.
 Proof.
   split; vm_compute; reflexivity.
@@ -79,13 +79,13 @@ Proof.
   repeat split; vm_compute; reflexivity.
 Qed.
 
-(** All Hamiltonian elements negative (bound state) *)
+(** All three Hamiltonian entries are negative *)
 Theorem hamiltonian_negative : he2_h_11 < 0 /\ he2_h_12 < 0 /\ he2_h_22 < 0.
 Proof.
   repeat split; vm_compute; reflexivity.
 Qed.
 
-(** Diagonal dominance: |h_11| > |h_12| *)
+(** In the first row the diagonal entry is larger in size: |h_11| > |h_12| *)
 (** h_11 = -3/8 = -0.375, h_12 = -36/343 ≈ -0.105 *)
 Theorem diagonal_dominance_h :
   -(he2_h_11) > -(he2_h_12).

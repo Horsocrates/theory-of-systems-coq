@@ -1,7 +1,7 @@
-(** * TransitionSynthesis.v -- Grand synthesis of the classical-quantum transition
+(** * TransitionSynthesis.v -- The family M(ε) of 2×2 matrices: determinant, trace, values
     Elements: All results from TransitionFamily, TransitionPhases, GoldenCritical, TransitionConcrete
-    Roles:    Unified statement of the one-parameter transition M(ε)
-    Rules:    ε parametrizes classical→quantum; golden mean = unique critical point
+    Roles:    labels by |det M(ε)| at ε ≥ 0: dissipative (< 1), critical (= 1), expanding (> 1)
+    Rules (intended): ε parametrizes classical→quantum; in the file: algebra of M(ε), any ε
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -99,9 +99,9 @@ Qed.
 (* ================================================================== *)
 
 Theorem growth_comparison :
-  (* Classical dominates at K=4 *)
+  (* At K=4 the entry for eps = 1/2 is less than for eps = 0 *)
   green (M_eps (1#2)) 0%nat 0%nat 4 < green (M_eps 0) 0%nat 0%nat 4 /\
-  (* Three-phase ordering at K=3 *)
+  (* The entries at K=3 decrease over eps = 0, 1/2, 1 *)
   green (M_eps 1) 0%nat 0%nat 3 < green (M_eps (1#2)) 0%nat 0%nat 3 /\
   green (M_eps (1#2)) 0%nat 0%nat 3 < green (M_eps 0) 0%nat 0%nat 3.
 Proof.
@@ -142,17 +142,17 @@ Theorem classical_quantum_transition :
   (* I. Universal algebraic structure *)
   (forall eps, det_eps eps == -(2) * eps) /\
   (forall eps, trace_eps eps == 2 - 2 * eps) /\
-  (* II. Critical point = golden mean *)
+  (* II. At eps = 1/2 (the golden matrix): |det| = 1, discriminant 5 *)
   Qabs (det_eps (1#2)) == 1 /\
   discriminant_eps (1#2) == 5 /\
-  (* III. Fibonacci emerges at criticality *)
+  (* III. Two Fibonacci values at eps = 1/2 *)
   green (M_eps (1#2)) 0%nat 0%nat 4 == 5 /\
   green (M_eps (1#2)) 0%nat 0%nat 5 == 8 /\
   (* IV. Phase ordering *)
   is_dissipative_eps (1#4) /\
   is_critical_eps (1#2) /\
   is_expanding_eps (3#4) /\
-  (* V. Growth hierarchy *)
+  (* V. One comparison at K = 4 *)
   green (M_eps (1#2)) 0%nat 0%nat 4 < green (M_eps 0) 0%nat 0%nat 4.
 Proof.
   split; [exact det_formula|].

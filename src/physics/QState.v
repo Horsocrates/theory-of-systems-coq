@@ -10,10 +10,10 @@
 (*                                                                          *)
 (*  Elements: QState records, basis states, state inner product             *)
 (*  Roles:    state → carrier of quantum information                       *)
-(*  Rules:    component-wise Cauchy (convergence), norm ≈ 1 (L5)           *)
+(*  Rules:    component-wise Cauchy (convergence); norm 1 is not required    *)
 (*  Status:   convergent state | basis state | superposition               *)
 (*                                                                          *)
-(*  STATUS: ~25 Qed, 0 Admitted                                            *)
+(*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none (purely constructive over Q)                               *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -49,8 +49,8 @@ Definition state_at {dim} (s : QState dim) (k : nat) : QVec dim :=
 (*  SECTION 2: State Equivalence                                            *)
 (* ========================================================================= *)
 
-(** Two states are equivalent if their components converge to the same
-    limits (co-Cauchy condition, component-wise) *)
+(** Two states are equivalent if their components get arbitrarily close
+    (co-Cauchy condition, component-wise; a shared limit is a role-limit) *)
 Definition state_equiv {dim} (s1 s2 : QState dim) : Prop :=
   forall i, (i < dim)%nat ->
     forall eps, 0 < eps ->
@@ -200,7 +200,7 @@ Proof.
   apply dot_product_comm.
 Qed.
 
-(** State inner product is linear in second argument *)
+(** A rational factor comes out of the second argument (a fixed vector v) *)
 Lemma state_ip_linear_scale : forall {dim} (s : QState dim) (c : Q) (v : QVec dim) k,
   dot_product (state_at s k) (qv_scale c v) == c * dot_product (state_at s k) v.
 Proof.
@@ -494,13 +494,13 @@ Proof.
 Qed.
 
 (** Summary:
-    ~25 Qed, 0 Admitted, 0 axioms
+    19 Qed, 0 Admitted, 0 axioms
     - State definition: QState record, state_at accessor
     - Equivalence: refl, sym, trans
     - Basis: basis_vec (with same/diff lemmas), const_state, basis_state
     - Inner product: state_ip_at, state_ip_cauchy, state_ip (CauchySeq),
       comm, linear_scale, nonneg
-    - Operations: state_scale, state_add + compat
+    - Operations: state_scale (+ compat), state_add
     - Basis properties: orthogonal, self_ip = 1, distinct, normalized
     - Cauchy-Schwarz for states
 *)
