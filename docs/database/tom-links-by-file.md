@@ -21,6 +21,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 22 | `src/algebra/GaloisDegreeQ23.v` | 11 | 5 | 0 |
 | 23 | `src/algebra/GaloisGroup.v` | 9 | 2 | 0 |
 | 24 | `src/algebra/GaloisQ23.v` | 38 | 4 | 0 |
+| 1841 | `src/algebra/GapPythagoreanBoundary.v` | 6 | 2 | 0 |
 | 25 | `src/algebra/IndependenceQ23.v` | 6 | 1 | 0 |
 | 1951 | `src/algebra/IrreducibilityQ.v` | 31 | 4 | 0 |
 | 1925 | `src/algebra/KroneckerTowerQuintic.v` | 32 | 5 | 0 |
@@ -36,6 +37,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 27 | `src/algebra/SolvableGroup.v` | 22 | 3 | 0 |
 | 28 | `src/algebra/SplittingFieldQ23.v` | 1 | 1 | 0 |
 | 1930 | `src/algebra/SturmClosureAlgebraic.v` | 40 | 4 | 0 |
+| 503 | `src/algebra/SU2Group.v` | 10 | 2 | 0 |
 | 2256 | `src/analysis/BishopFunctionAndWeierstrass.v` | 11 | 1 | 0 |
 | 29 | `src/analysis/BolzanoWeierstrass.v` | 17 | 1 | 0 |
 | 30 | `src/analysis/CauchySchwarz.v` | 1 | 1 | 0 |
@@ -223,7 +225,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1849 | `src/foundation/FixedPointTaxonomy.v` | 5 | 1 | 0 |
 | 1881 | `src/foundation/FormerWallsLedger.v` | 11 | 3 | 0 |
 | 2015 | `src/foundation/FourPathsOneSeries.v` | 8 | 1 | 0 |
-| 1841 | `src/foundation/GapPythagoreanBoundary.v` | 6 | 2 | 0 |
 | 2016 | `src/foundation/GraphTransitionN2.v` | 4 | 1 | 0 |
 | 2017 | `src/foundation/GroundedOrderedStructure.v` | 1 | 1 | 0 |
 | 277 | `src/foundation/H1AlgebraicDecider.v` | 3 | 3 | 0 |
@@ -297,7 +298,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1893 | `src/foundation/WqoProcessDecidable.v` | 4 | 1 | 0 |
 | 1857 | `src/foundation/ZFCAxiomLedger.v` | 13 | 4 | 0 |
 | 1836 | `src/FPSEval.v` | 10 | 2 | 0 |
-| 503 | `src/gauge/SU2Group.v` | 10 | 2 | 0 |
 | 540 | `src/geometry/CayleySO3.v` | 17 | 3 | 0 |
 | — | `src/geometry/CirclePolygonProcess.v` | 32 | 3 | 0 |
 | — | `src/geometry/CurvatureLinkAndRedshift.v` | 11 | 2 | 0 |
@@ -1106,6 +1106,19 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1841 — `src/algebra/GapPythagoreanBoundary.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | III.4 От позиции к процессу, стр. 1081 | верно | упоминание файла; проверено существование |
+| _файл целиком_ |  | все 11 утверждений файла: Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 182 | верно | Число верно: 11 строк Qed (grep). Строк Axiom, Parameter, Admitted нет; все утверждения файла — Closed under the global context. Об окружности см. следующую запись. |
+| `gap_element_iff_pythagorean` (98) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 182 | верно | исправлено 01.12 (Часть XI, шаг 5, слово автора): матрица названа, пифагорейство раскрыто. Утверждение (:98): has_rat_eig (gap_tr eps del) (gap_det eps del) <-> exists g, g * g == gap_normsq eps del. Что has_rat_eig следа и определителя есть наличие собственного значения (ненулевого вектора) у матрицы gap_matrix eps del: Mat2_eigen A lam := exists x y, ~ (x == 0 /\ y == 0) /\ e11 A * x + e12 A * y == lam * x /\ e21 A * x + e22 A * y == lam * y (NormTowerUnits.v:308). eigenvalue_iff_charpoly_root (:333): forall A lam, Mat2_eigen A lam <-> charval (Mat2_tr A) (Mat2_det A) lam == 0. gap_matrix eps del := mkMat2 eps del del (- eps) (:381); gap_matrix_eigenvalue_iff (:389): (exists lam, Mat2_eigen (gap_matrix eps del) lam) <-> has_rat_eig (gap_tr eps del) (gap_det eps del). Closed under the global context. |
+| `gap_element_iff_disc_square` (109) | Corollary | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 182 | верно | Corollary gap_element_iff_disc_square (:109): has_rat_eig … <-> disc_is_square_Q … — частный случай rational_eigenvalue_iff_disc_square (foundation/DiscriminantCompleteEigenvalue.v:73), верного для всякой пары «след, определитель»; квадрат — рационального числа. Closed under the global context. |
+| `gap_element_decidable_Z` (123) | Corollary | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 182 | верно | исправлено 01.12 (Часть XI, шаг 5, слово автора): названа как звено. Corollary gap_element_decidable_Z (:123): forall eps del : Z, { ElementZ (gap_disc_Z eps del) } + { ~ ElementZ (gap_disc_Z eps del) } — разрешимость свойства числа 4(ε² + δ²); связь с собственным значением — gap_eig_iff_elementZ (algebra/NormTowerUnits.v:410). Closed under the global context. |
+| `bcs_345_element` (155) | Example | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 182 | верно | Example bcs_345_element : has_rat_eig (gap_tr 4 3) (gap_det 4 3) (:155) — при ε = 4, δ = 3 собственное значение 5. Closed under the global context. |
+
+---
+
 ## #25 — `src/algebra/IndependenceQ23.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -1546,6 +1559,23 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `Qbar_splits_every_Q_poly` (11364) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Qbar_splits_every_Q_poly, Closed under the global context; всякий многочлен над самой ступенью башни раскладывается на одной из следующих — Qbar_algebraically_closed_tower. [16.12.2026, слово автора, вопрос 385.] |
 | `Qbar_algebraically_closed_tower` (11470) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `Qbar_process_closure_summary` (11638) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
+
+---
+
+## #503 — `src/algebra/SU2Group.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | упоминание файла; проверено существование |
+| _файл целиком_ |  | 163 объявления 10 файлов и 67 объявлений 2 файлов проективного предела: Closed under the global context | XII.6 Синтез и карта границ, стр. 135 | верно | исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): слова «статус — по их шапкам отдельно» заменены проверенной ценой. Полная проверка 04.12 (все объявления, включая определения): десять названных файлов — 163 объявления (RationalRotationGroup 8, RationalQuaternions 6, SU2Group 44, CrystallographicRestriction 15, PickTheorem 8, ProcessManifold 13, SimplicialHomology 13, ProcessRegge 29, ProcessGeodesic 15, GeodesicDeviation 12), все Closed under the global context; файлы проективного предела — ProjectiveLimit.v — 48 объявлений и ProjectiveLimitConstructive.v — 19, все Closed under the global context (две леммы ProjectiveLimit.v, стоявшие на classic, передоказаны на шаге 3 по слову автора). Шапки прежних файлов со счётом расходятся (ProcessRegge.v — «25 Qed» при 18; SU2Group.v — «~30» при 29) — в перечне «вне глав». |
+| `SU2Group` | модуль |  | XII.6 Синтез и карта границ, стр. 135 | верно | имя модуля; файл существует |
+| `Quaternion` (24) | Record | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | исправлено 01.12 (Часть XII, шаг 4, слово автора): «Группа как запись — `SU2Group.v`: `Record Quaternion`» → «Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля)». Record Quaternion (algebra/SU2Group.v:24) — четыре рациональных поля q0…q3. Closed under the global context. |
+| `is_unit` (70) | Definition | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Definition is_unit (q : Quaternion) : Prop := qnorm_sq q == 1 (:70) — предикат на записи, не её поле. |
+| `qmul_assoc` (113) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Theorem qmul_assoc (:113): forall p q r, qeq (qmul (qmul p q) r) (qmul p (qmul q r)) — для всех кватернионов, равенство покомпонентное (qeq). Closed under the global context. |
+| `qconj_involutive` (134) | Lemma | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Lemma qconj_involutive (:134): forall q, qeq (qconj (qconj q)) q. Closed under the global context. |
+| `qnorm_mul` (155) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Theorem qnorm_mul (:155): forall p q, qnorm_sq (qmul p q) == qnorm_sq p * qnorm_sq q. Closed under the global context. |
+| `unit_closed` (162) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | unit_closed (:162): forall p q, is_unit p -> is_unit q -> is_unit (qmul p q). Closed under the global context. |
+| `unit_closed` (162) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Theorem unit_closed (:162): forall p q, is_unit p -> is_unit q -> is_unit (qmul p q). Closed under the global context. |
 
 ---
 
@@ -4957,19 +4987,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #1841 — `src/foundation/GapPythagoreanBoundary.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | III.4 От позиции к процессу, стр. 1081 | верно | упоминание файла; проверено существование |
-| _файл целиком_ |  | все 11 утверждений файла: Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 182 | верно | Число верно: 11 строк Qed (grep). Строк Axiom, Parameter, Admitted нет; все утверждения файла — Closed under the global context. Об окружности см. следующую запись. |
-| `gap_element_iff_pythagorean` (98) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 182 | верно | исправлено 01.12 (Часть XI, шаг 5, слово автора): матрица названа, пифагорейство раскрыто. Утверждение (:98): has_rat_eig (gap_tr eps del) (gap_det eps del) <-> exists g, g * g == gap_normsq eps del. Что has_rat_eig следа и определителя есть наличие собственного значения (ненулевого вектора) у матрицы gap_matrix eps del: Mat2_eigen A lam := exists x y, ~ (x == 0 /\ y == 0) /\ e11 A * x + e12 A * y == lam * x /\ e21 A * x + e22 A * y == lam * y (NormTowerUnits.v:308). eigenvalue_iff_charpoly_root (:333): forall A lam, Mat2_eigen A lam <-> charval (Mat2_tr A) (Mat2_det A) lam == 0. gap_matrix eps del := mkMat2 eps del del (- eps) (:381); gap_matrix_eigenvalue_iff (:389): (exists lam, Mat2_eigen (gap_matrix eps del) lam) <-> has_rat_eig (gap_tr eps del) (gap_det eps del). Closed under the global context. |
-| `gap_element_iff_disc_square` (109) | Corollary | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 182 | верно | Corollary gap_element_iff_disc_square (:109): has_rat_eig … <-> disc_is_square_Q … — частный случай rational_eigenvalue_iff_disc_square (foundation/DiscriminantCompleteEigenvalue.v:73), верного для всякой пары «след, определитель»; квадрат — рационального числа. Closed under the global context. |
-| `gap_element_decidable_Z` (123) | Corollary | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 182 | верно | исправлено 01.12 (Часть XI, шаг 5, слово автора): названа как звено. Corollary gap_element_decidable_Z (:123): forall eps del : Z, { ElementZ (gap_disc_Z eps del) } + { ~ ElementZ (gap_disc_Z eps del) } — разрешимость свойства числа 4(ε² + δ²); связь с собственным значением — gap_eig_iff_elementZ (algebra/NormTowerUnits.v:410). Closed under the global context. |
-| `bcs_345_element` (155) | Example | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 182 | верно | Example bcs_345_element : has_rat_eig (gap_tr 4 3) (gap_det 4 3) (:155) — при ε = 4, δ = 3 собственное значение 5. Closed under the global context. |
-
----
-
 ## #2016 — `src/foundation/GraphTransitionN2.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -6391,23 +6408,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #503 — `src/gauge/SU2Group.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | упоминание файла; проверено существование |
-| _файл целиком_ |  | 163 объявления 10 файлов и 67 объявлений 2 файлов проективного предела: Closed under the global context | XII.6 Синтез и карта границ, стр. 135 | верно | исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): слова «статус — по их шапкам отдельно» заменены проверенной ценой. Полная проверка 04.12 (все объявления, включая определения): десять названных файлов — 163 объявления (RationalRotationGroup 8, RationalQuaternions 6, SU2Group 44, CrystallographicRestriction 15, PickTheorem 8, ProcessManifold 13, SimplicialHomology 13, ProcessRegge 29, ProcessGeodesic 15, GeodesicDeviation 12), все Closed under the global context; файлы проективного предела — ProjectiveLimit.v — 48 объявлений и ProjectiveLimitConstructive.v — 19, все Closed under the global context (две леммы ProjectiveLimit.v, стоявшие на classic, передоказаны на шаге 3 по слову автора). Шапки прежних файлов со счётом расходятся (ProcessRegge.v — «25 Qed» при 18; SU2Group.v — «~30» при 29) — в перечне «вне глав». |
-| `SU2Group` | модуль |  | XII.6 Синтез и карта границ, стр. 135 | верно | имя модуля; файл существует |
-| `Quaternion` (24) | Record | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | исправлено 01.12 (Часть XII, шаг 4, слово автора): «Группа как запись — `SU2Group.v`: `Record Quaternion`» → «Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля)». Record Quaternion (gauge/SU2Group.v:24) — четыре рациональных поля q0…q3. Closed under the global context. |
-| `is_unit` (70) | Definition | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Definition is_unit (q : Quaternion) : Prop := qnorm_sq q == 1 (:70) — предикат на записи, не её поле. |
-| `qmul_assoc` (113) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Theorem qmul_assoc (:113): forall p q r, qeq (qmul (qmul p q) r) (qmul p (qmul q r)) — для всех кватернионов, равенство покомпонентное (qeq). Closed under the global context. |
-| `qconj_involutive` (134) | Lemma | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Lemma qconj_involutive (:134): forall q, qeq (qconj (qconj q)) q. Closed under the global context. |
-| `qnorm_mul` (155) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Theorem qnorm_mul (:155): forall p q, qnorm_sq (qmul p q) == qnorm_sq p * qnorm_sq q. Closed under the global context. |
-| `unit_closed` (162) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | unit_closed (:162): forall p q, is_unit p -> is_unit q -> is_unit (qmul p q). Closed under the global context. |
-| `unit_closed` (162) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Theorem unit_closed (:162): forall p q, is_unit p -> is_unit q -> is_unit (qmul p q). Closed under the global context. |
-
----
-
 ## #540 — `src/geometry/CayleySO3.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -6827,7 +6827,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XII.1 Геометрия как рациональная и решёточная структура, стр. 223, 224 | верно | упоминание файла; проверено существование |
 | _файл целиком_ |  | все 165 объявлений девяти файлов главы: Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 135 | верно | Цена верна: Print Assumptions всех 165 объявлений девяти названных главой файлов — Closed under the global context (PA.v); строк Axiom, Parameter, Admitted в них нет (в NivenGeneral.v — переменные раздела Variable s t : Z). О словах «запись», «двойное накрытие», «порядки» — записи к стр. 13, 81, 95. |
 | _файл целиком_ |  |  | XII.6 Синтез и карта границ, стр. 101 | верно | Соответствует типам: Pt := Q * Q (ManifoldAsLimit.v), целые координаты Z (PickTheorem.v, LatticeEquilateral.v), vertex_defect_pi : Q (DiscreteGaussBonnet.v), Record H — четыре рациональных числа (QuaternionRotation.v:37), Record M3 — девять (CayleySO3.v:32 и RationalSO3.v:31, две одинаковые записи), Record V3 (LieAlgebraSO3.v:28), cay_num, list Point (DiscreteGeodesic.v). В process/ProcessRegge.v дефект записан не в единицах π, а при π ≈ 22/7. |
-| `Hnorm2_mult` (82) | Theorem | Closed under the global context | XII.6 Синтез и карта границ, стр. 99 | верно | Hnorm2_mult (:82): forall a b, Hnorm2 (Hmul a b) == Hnorm2 a · Hnorm2 b; euler_four_square (stdlib/RationalQuaternions.v:66); два квадрата — внутри rotation_compose_closed (stdlib/RationalRotationGroup.v:64). Групповые аксиомы: SO2Q_group (algebra/NormTowerUnits.v:279), unit_quaternions_form_group (:500); ассоциативность — Hmul_assoc (:96), qmul_assoc (gauge/SU2Group.v:113). Closed under the global context. |
+| `Hnorm2_mult` (82) | Theorem | Closed under the global context | XII.6 Синтез и карта границ, стр. 99 | верно | Hnorm2_mult (:82): forall a b, Hnorm2 (Hmul a b) == Hnorm2 a · Hnorm2 b; euler_four_square (stdlib/RationalQuaternions.v:66); два квадрата — внутри rotation_compose_closed (stdlib/RationalRotationGroup.v:64). Групповые аксиомы: SO2Q_group (algebra/NormTowerUnits.v:279), unit_quaternions_form_group (:500); ассоциативность — Hmul_assoc (:96), qmul_assoc (algebra/SU2Group.v:113). Closed under the global context. |
 | `qi_squared` (106) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 175 | верно | Theorem qi_squared (:106): Heq (Hmul qi qi) (Hneg Hone); так же qj_squared (:109), qk_squared (:112). Вычислением. Closed under the global context. |
 | `qij` (115) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 175 | верно | Theorem qij (:115): Heq (Hmul qi qj) qk; так же qjk (:118), qki (:121); некоммутативность — quaternion_not_commutative (:125). Closed under the global context. |
 | `conjugate_action_pure` (134) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 175 | верно | Theorem conjugate_action_pure (:134): forall q x y z, hw (conjugate_action q (pureH x y z)) == 0 — для всякого q, не только единичного. Closed under the global context. |
@@ -14003,7 +14003,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | упоминание файла; проверено существование |
 | `RationalQuaternions` | модуль |  | XII.6 Синтез и карта границ, стр. 135 | верно | имя модуля; файл существует |
 | `euler_four_square` (66) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 179 | верно | Theorem euler_four_square (:66): qnorm4 от четырёх координат произведения Гамильтона == qnorm4 a1 b1 c1 d1 * qnorm4 a2 b2 c2 d2. Closed under the global context. |
-| `euler_four_square` (66) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | euler_four_square (:66) — для восьми рациональных чисел, через qnorm4 (:61); то же для записей: qnorm_mul (gauge/SU2Group.v:155), Hnorm2_mult (geometry/QuaternionRotation.v:82). Closed under the global context. |
+| `euler_four_square` (66) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | euler_four_square (:66) — для восьми рациональных чисел, через qnorm4 (:61); то же для записей: qnorm_mul (algebra/SU2Group.v:155), Hnorm2_mult (geometry/QuaternionRotation.v:82). Closed under the global context. |
 | `euler_four_square` (66) | Theorem | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 174 | верно | Theorem euler_four_square (:66): норма qnorm4 произведения (четыре выписанные билинейные формы) равна произведению норм — для всех рациональных. Closed under the global context. |
 | `unit_quaternion_closed` (76) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 181, 182 | верно | Theorem unit_quaternion_closed (:76): qnorm4 a1 b1 c1 d1 == 1 -> qnorm4 a2 b2 c2 d2 == 1 -> qnorm4 (координаты произведения) == 1; выведено из euler_four_square. Посылка выполнима: (1/2,1/2,1/2,1/2). Closed under the global context. |
 | `unit_quaternion_closed` (76) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 181, 182 | верно | Точно (:76). Одноимённое объявление есть ещё в src/foundation/NormFormTowerBridge.v:74 — то же утверждение с суммой квадратов без qnorm4 и с другим порядком слагаемых в координатах. Closed under the global context. |
@@ -14022,7 +14022,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XII.4 Алгебра Ли и инфинитезимальная структура, стр. 179 | верно | упоминание файла; проверено существование |
 | `RationalRotationGroup` | модуль |  | XII.6 Синтез и карта границ, стр. 135 | верно | имя модуля; файл существует |
 | _файл целиком_ | файл |  | XX.1 Граница финитизации, стр. 252 | верно | упоминание файла; проверено существование |
-| `rotation_compose_closed` (64) | Lemma | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 172 | верно | Замкнутость единичных пар — rotation_compose_closed (:64); единичных кватернионов — unit_closed (gauge/SU2Group.v:162). Мультипликативность нормы — qnorm_mul (gauge/SU2Group.v:155), Hnorm2_mult (geometry/QuaternionRotation.v:82), euler_four_square (stdlib/RationalQuaternions.v:66). Closed under the global context. Допущения названных имён (rotation_compose_closed, unit_closed, qnorm_mul, Hnorm2_mult, euler_four_square) — Closed under the global context. |
+| `rotation_compose_closed` (64) | Lemma | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 172 | верно | Замкнутость единичных пар — rotation_compose_closed (:64); единичных кватернионов — unit_closed (algebra/SU2Group.v:162). Мультипликативность нормы — qnorm_mul (algebra/SU2Group.v:155), Hnorm2_mult (geometry/QuaternionRotation.v:82), euler_four_square (stdlib/RationalQuaternions.v:66). Closed under the global context. Допущения названных имён (rotation_compose_closed, unit_closed, qnorm_mul, Hnorm2_mult, euler_four_square) — Closed under the global context. |
 | `rotation_compose_closed` (64) | Lemma | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 172 | верно | rotation_compose_closed (:64): из x1²+y1²=1 и x2²+y2²=1 следует единичность пары (x1x2−y1y2, x1y2+y1x2). Тождество двух квадратов стоит внутри доказательства (assert … by ring); отдельной леммой — two_square (stdlib/HurwitzTower.v:62). Правило на парах — rcompose (:54); в утверждениях файла оно не участвует, формулы выписаны покомпонентно. Closed under the global context. |
 | `rotation_compose_closed` (64) | Lemma | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 172 | верно | Lemma rotation_compose_closed (:64); в доказательстве — тождество двух квадратов (assert … by ring). Closed under the global context. |
 | `rotation_compose_closed` (64) | Lemma | Closed under the global context | XII.6 Синтез и карта границ, стр. 31 | верно | В названном страницами Части файле — замкнутость (rotation_compose_closed, :64), единица и обратный как отдельные тождества на координатах. Группа как целое — SO2Q_group (algebra/NormTowerUnits.v:279, файл Части XI): матрицы SO(2,ℚ) замкнуты, с единицей, ассоциативностью, обратной и коммутативностью; rot_mul (:206) связывает умножение матриц с rcompose этого файла. Closed under the global context. |

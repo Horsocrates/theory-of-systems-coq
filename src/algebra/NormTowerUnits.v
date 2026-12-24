@@ -78,7 +78,7 @@ From ToS Require Import geometry.QuaternionRotation.
 From ToS Require Import stdlib.RationalRotationGroup.
 From ToS Require Import foundation.H1ConstructivityDecidable.
 From ToS Require Import foundation.DiscriminantCompleteEigenvalue.
-From ToS Require Import foundation.GapPythagoreanBoundary.
+From ToS Require Import algebra.GapPythagoreanBoundary.
 
 Local Open Scope Q_scope.
 

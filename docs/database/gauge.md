@@ -2,7 +2,7 @@
 
 _Generated from `gauge.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**114 files / 2123 Qed.** Score distribution: s5=0 / s4=3 / s3=26 / s2=59 / s1=23 / s0=3
+**113 files / 2094 Qed.** Score distribution: s5=0 / s4=3 / s3=26 / s2=58 / s1=23 / s0=3
 
 ---
 
@@ -2966,7 +2966,7 @@ _Generated from `gauge.json` by `generate.ps1` - do not edit by hand; edit the J
 - **Topic.** Top-level conjunction that stacks Levels 1-4 (SU(2) lattice gap, bounded Taylor corrections, nonlinear-RG contraction with fixed point 3, exact-RG Cauchy process with per-stage positive gap) and then explicitly states Level 5 as OPEN: there is no proven uniform lower bound; under the pessimistic gap_lower_N the gap decreases, and a uniform delta>0 holds only conditionally on millennium_criterion.
 - **Role.** Terminal synthesis node of the entire gauge mass-gap branch. Pure aggregation (0 new content): imports gauge.{RGFlow,TransferMatrix,SU2TransferMatrix,SU2Group,SU2Synthesis,HigherOrderRG,PerturbationRG,MassGapBound,NonlinearRG,ExtendedInterval,GlobalMassGap,LargerLattice,GapMatching,ExactRGProcess,NonperturbativeGap}. Re-exports the named honest-gap theorems.
 - **Counts.** Qed 12 / Admitted 0 / axioms 1
-- **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: CauchyReal; ToS: FixedPoint; ToS: gauge.RGFlow; ToS: gauge.TransferMatrix; ToS: gauge.SU2TransferMatrix; ToS: gauge.SU2Group; ToS: gauge.SU2Synthesis; ToS: gauge.HigherOrderRG; ToS: gauge.PerturbationRG; ToS: gauge.MassGapBound; ToS: gauge.NonlinearRG; ToS: gauge.ExtendedInterval; ToS: gauge.GlobalMassGap; ToS: gauge.LargerLattice; ToS: gauge.GapMatching; ToS: gauge.ExactRGProcess; ToS: gauge.NonperturbativeGap
+- **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: CauchyReal; ToS: FixedPoint; ToS: gauge.RGFlow; ToS: gauge.TransferMatrix; ToS: gauge.SU2TransferMatrix; ToS: algebra.SU2Group; ToS: gauge.SU2Synthesis; ToS: gauge.HigherOrderRG; ToS: gauge.PerturbationRG; ToS: gauge.MassGapBound; ToS: gauge.NonlinearRG; ToS: gauge.ExtendedInterval; ToS: gauge.GlobalMassGap; ToS: gauge.LargerLattice; ToS: gauge.GapMatching; ToS: gauge.ExactRGProcess; ToS: gauge.NonperturbativeGap
 - **E/R/R.** _Elements:_ конкретные конечные стадии k (решётка 2^k); рациональные exact_rg K k beta = num#den; щель-стадии gap_lower_N K (2^k) beta. _Roles:_ уровни 1-5 = роли-ярусы достоверности; millennium_criterion = роль-условие (равномерная нижняя грань); 'distance_to_millennium' = роль-зазор. _Rules:_ уровни 1-4 = конъюнкции доказанных фактов (неабелевость, коррекции, сжатие 16/25 с fp=3, Cauchy + положительная щель на каждой стадии); уровень 5: gap_lower(2^{k+1}) <= gap_lower(2^k) (убывание) + равномерная грань ТОЛЬКО при millennium_criterion. _P4:_ ключевой P4-разрез всего файла: каждая КОНЕЧНАЯ стадия даёт вычислимую положительную щель (Element), но РАВНОМЕРНАЯ грань по всем стадиям (предел/континуум) — нетерминируемый переход (role-limit), не достигнутый. level5_open и distance_to_millennium кодируют этот зазор как теоремы, а не прячут его.
 - **Classical counterpart.** Aspires to the Clay Yang-Mills existence-and-mass-gap problem; actually mirrors the lattice strong-coupling gap + Banach/RG-flow + finite-stage transfer-matrix picture. What differs CRUCIALLY: nothing here is a continuum / infinite-volume / SU(3) proof — it is a conjunction of finite-stage and approximate-RG facts, and the file's OWN theorems (level5_open, distance_to_millennium) state the gap to Clay remains open (pessimistic bound drives gap -> 0; uniform bound only CONDITIONAL on millennium_criterion).
 - **Tags.** mass-gap, millennium, synthesis, aspirational-name, over-branding, honesty, conditional, finite-stage, RG, SU2
@@ -3958,7 +3958,7 @@ _Generated from `gauge.json` by `generate.ps1` - do not edit by hand; edit the J
 **Strong-coupling SU(2): string tension σ=3/(4β)>0, Wilson area law, and the honest σ→0 limitation**
 
 - **Topic.** At small β (strong coupling) SU(2) confines: defines string tension σ=3/(4β), proves it positive, bounds the Wilson loop by (1-σ)^Area with exponential decay, and PROVES that σ vanishes as β→∞ — so strong coupling alone cannot yield a continuum gap.
-- **Role.** Strong-coupling layer of the SU(2) mass-gap stack. Imports gauge.SU2Group/SU2Lattice/SU2TransferMatrix/TransferMatrix and reuses su2_mass_gap, su2_strong_coupling_gap, su2_mass_gap_positive, su2_continuum_limit from SU2TransferMatrix. Reused by gauge.SU2Synthesis (string_tension_verified, strong_coupling_main).
+- **Role.** Strong-coupling layer of the SU(2) mass-gap stack. Imports algebra.SU2Group/SU2Lattice/SU2TransferMatrix/TransferMatrix and reuses su2_mass_gap, su2_strong_coupling_gap, su2_mass_gap_positive, su2_continuum_limit from SU2TransferMatrix. Reused by gauge.SU2Synthesis (string_tension_verified, strong_coupling_main).
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs List Lia ZArith Lqa; ToS: LinearAlgebra CauchyReal SeriesConvergence MonotoneConvergence; gauge: LatticeStructure GaugeField SU2Group SU2Lattice SU2TransferMatrix TransferMatrix
 - **E/R/R.** _Elements:_ конкретное число β (обратная связь), рациональное σ=3/(4β), степени Qpow r^area (площадь петли Вильсона как nat). _Roles:_ σ = роль «натяжение струны» (мера конфайнмента); su2_mass_gap β = роль-щель; (1-σ)^A = роль-оценка петли. _Rules:_ σ положительно при β>0; петля убывает с площадью при 0≤r≤1; правило масштаба σ(cβ)=σ(β)/c; стена-ограничение: σ→0 при β→∞. _P4:_ Element-сторона честна: при каждом КОНКРЕТНОМ β<8 щель вычислима и положительна (vm_compute-факты gap_positive_at_1/2/4), но континуум β→∞ — НЕ достижимая точка (σ→0), поэтому сильная связь сама по себе не доказывает континуальную щель — это явный role-limit, заявленный теоремой strong_coupling_limitation.
@@ -4076,86 +4076,12 @@ _Generated from `gauge.json` by `generate.ps1` - do not edit by hand; edit the J
 
 ---
 
-## #503 - `src/gauge/SU2Group.v` - score 2 (methods)
-
-**SU(2) as unit quaternions over Q: associativity, Euler four-square norm, non-commutativity, cyclic trace**
-
-- **Topic.** Builds SU(2)≅unit quaternions as a Q⁴ Record with quaternion product, and proves the group structure: associativity, identity, conjugate-inverse, the Euler four-square identity |pq|²=|p|²|q|², closure of units, genuine non-commutativity (ij=k≠-k=ji), and the cyclic trace tr(pq)=tr(qp).
-- **Role.** Group-theory foundation of the entire SU(2) gauge stack. Pure rational arithmetic, no ToS imports. Reused by gauge.SU2Lattice (Quaternion, qmul, qconj, qnorm_sq, is_unit, unit_closed, qmul_noncommutative, trace_cyclic), SU2TransferMatrix, StrongCoupling, SU2Synthesis.
-- **Counts.** Qed 29 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Lia ZArith Lqa
-- **E/R/R.** _Elements:_ кватернион = запись mkQ4 из четырёх рациональных компонент (q0,q1,q2,q3)∈Q⁴; единица qid; образующие i,j,k. _Roles:_ qmul = роль группового умножения (некоммутативного!); qconj = роль обращения для единичных; qnorm_sq = роль нормы; qtrace=2q0 = роль следа (калибровочно-инвариантный). _Rules:_ формула произведения кватернионов; \|q\|²=Σqᵢ²; ассоциативность (ring); \|pq\|²=\|p\|²\|q\|² (Эйлер 4 квадрата); единичные замкнуты; tr(pq)=tr(qp). _P4:_ Чисто Element-объект: каждый кватернион — конкретная четвёрка рациональных чисел, все групповые тождества — финитные ring-проверки; единичность is_unit q == 1 берётся как равенство-условие (а не точка на сфере), поэтому реальная компактная группа SU(2) (континуум) НЕ строится — формализована лишь её рациональная алгебраическая оболочка.
-- **Classical counterpart.** Classical SU(2)≅Sp(1)=unit quaternions (Hamilton 1843): quaternion algebra, multiplicative norm = Euler's four-square identity (Euler 1748), non-commutativity ij=-ji=k, and cyclicity of the matrix trace. What differs here: everything is over Q (components in Q⁴, no completeness), 'is_unit' is the algebraic equation \|q\|²==1 rather than a point of the real 3-sphere, so this formalizes the rational quaternion *-algebra and its unit-group laws, not the compact Lie group SU(2) as a topological/continuum object.
-- **Tags.** gauge, su2, quaternion, non-abelian, euler-four-square, trace-cyclic, group-theory, exact-Q, foundation
-- **Notes.** Header STATUS says '~30 Qed'; actual Qed count = 30 (matches). 0 Admitted, 0 own axioms. Foundational file for the SU(2) gauge cluster — defines Quaternion and all its operations reused downstream.
-
-**Lemmas (45):**
-
-| name | kind | role |
-|---|---|---|
-| `Quaternion` | Record | тип кватерниона: {q0;q1;q2;q3}∈Q⁴ |
-| `qeq` | Definition | покомпонентное равенство кватернионов |
-| `qmul` | Definition | умножение кватернионов (формула Гамильтона) |
-| `qid` | Definition | единица mkQ4 1 0 0 0 |
-| `qconj` | Definition | сопряжение q̄=(q0,-q1,-q2,-q3) |
-| `qnorm_sq` | Definition | квадрат нормы \|q\|²=q0²+q1²+q2²+q3² |
-| `qadd` | Definition | сложение кватернионов |
-| `qscale` | Definition | скалярное умножение |
-| `qneg` | Definition | отрицание |
-| `qtrace` | Definition | след как 2×2-матрицы: tr(q)=2q0 |
-| `is_unit` | Definition | единичный кватернион: \|q\|²==1 |
-| `near_id` | Definition | околоединичная параметризация mkQ4 1 (eps·a1) (eps·a2) (eps·a3) |
-| `qeq_refl` | Lemma | рефлексивность qeq |
-| `qeq_sym` | Lemma | симметричность qeq |
-| `qeq_trans` | Lemma | транзитивность qeq |
-| `qmul_id_l` | Lemma | левая единица qid·q=q |
-| `qmul_id_r` | Lemma | правая единица q·qid=q |
-| `qmul_assoc` | Theorem | ★ ассоциативность (главная групповая аксиома, ring) |
-| `qmul_conj_r` | Lemma | q·q̄=\|q\|²·1 (обращение справа) |
-| `qmul_conj_l` | Lemma | q̄·q=\|q\|²·1 (обращение слева) |
-| `qconj_involutive` | Lemma | сопряжение инволютивно |
-| `qnorm_sq_nonneg` | Lemma | \|q\|²≥0 (сумма квадратов) |
-| `qnorm_mul` | Theorem | ★ тождество Эйлера 4 квадратов \|pq\|²=\|p\|²·\|q\|² (ring) |
-| `unit_closed` | Theorem | ★ произведение единичных единично (замкнутость группы) |
-| `qid_is_unit` | Lemma | единица единична |
-| `qconj_is_unit` | Lemma | сопряжённый единичного единичен |
-| `qnorm_sq_conj` | Lemma | \|q̄\|²=\|q\|² |
-| `qi` | Definition | образующая i=(0,1,0,0) |
-| `qj` | Definition | образующая j=(0,0,1,0) |
-| `qk` | Definition | образующая k=(0,0,0,1) |
-| `qmul_ij` | Lemma | i·j=k |
-| `qmul_ji` | Lemma | j·i=-k |
-| `qmul_noncommutative` | Theorem | ★ SU(2) некоммутативна: ∃p,q. pq≠qp (свидетели i,j) |
-| `trace_cyclic` | Theorem | ★ цикличность следа tr(pq)=tr(qp) (ключ к калибр. инвариантности) |
-| `qtrace_id` | Lemma | tr(qid)=2 |
-| `qtrace_conj` | Lemma | tr(q̄)=tr(q) |
-| `q0_id` | Lemma | q0(qid)=1 |
-| `qadd_comm` | Lemma | сложение коммутативно |
-| `qscale_zero` | Lemma | 0·q=ноль-кватернион |
-| `qscale_one` | Lemma | 1·q=q |
-| `near_id_at_zero` | Lemma | near_id 0 = qid |
-| `near_id_norm_sq` | Lemma | \|near_id eps a\|²=1+eps²(a1²+a2²+a3²) |
-| `q0_unit_sq_bound` | Lemma | единичный ⟹ q0²≤1 |
-| `su2_group_summary` | Theorem | сводка групповых свойств (ассоц., единица, обращение, норма, некоммут., след, замкнутость) |
-| `total_count` | (deleted) | June 2026: tail-stamp sham DELETED from src (self-equality/numerology/duplicate-alias); qed updated |
-
-**Key lemmas (deep):**
-
-- **`qnorm_mul`** - Тождество Эйлера четырёх квадратов \|pq\|²=\|p\|²·\|q\|², доказанное одним ring над Q. Это математическое сердце SU(2): оно делает норму мультипликативной, откуда мгновенно следует замкнутость единичных кватернионов (unit_closed) — групповое свойство SU(2). Тождество классическое (Эйлер 1748, основа теоремы Лагранжа о 4 квадратах; ровно та же норм-форма, что в репозитории встречается в HurwitzTower/RationalQuaternions). Здесь оно играет роль E/R/R-правила: норма = роль, согласованная с умножением. _(euler-four-square, norm-multiplicative, group-closure)_
-- **`qmul_noncommutative`** - Подлинная (не прокси) некоммутативность: ij=k, ji=-k, и q3-компоненты +1 vs -1 дают противоречие через lra. Это структурный водораздел gauge-программы — именно неабелевость отличает SU(2) от U(1) (повторяется в SU2Lattice как su2_three_generators). Классика теории кватернионов Гамильтона; ценность — что она зафиксирована как конкретный машинный факт, опирающий весь неабелев Wilson-каркас. _(non-abelian, quaternion, su2-vs-u1)_
-- **`trace_cyclic`** - Цикличность следа tr(pq)=tr(qp) (через qtrace=2q0, ring). Это правило, обеспечивающее калибровочную инвариантность действия Вильсона: q0 плакетки инвариантен относительно сопряжения Ω·X·Ω⁻¹ (используется в SU2Lattice.q0_conjugation_unit). Классический факт линейной алгебры; здесь — несущий мост между алгеброй кватернионов и калибровочной инвариантностью решёточного действия. _(trace, cyclic, gauge-invariance, bridge)_
-
-**Uniqueness - score 2 (methods).** Чистая рациональная (Q⁴) реализация SU(2) как единичных кватернионов с полным набором групповых тождеств машинной проверки: ассоциативность, мультипликативность нормы (Эйлер 4 квадрата), некоммутативность (i·j=k≠j·i), цикличность следа — несущее основание всего SU(2)-стека.
-> _Caveat:_ Содержание классическое (алгебра кватернионов Гамильтона, тождество Эйлера 4 квадратов). Не строит компактную группу SU(2) как континуальный объект: is_unit — алгебраическое уравнение |q|²==1, а не точка 3-сферы; формализована рациональная *-алгебра и её групповые законы, не топология/мера. Та же норм-форма, что и в HurwitzTower/RationalQuaternions цикла finitization. Заголовок и фактический счёт совпадают (30 Qed).
-
----
-
 ## #504 - `src/gauge/SU2Lattice.v` - score 2 (methods)
 
 **Non-abelian SU(2) gauge field on the lattice: quaternion plaquette, Wilson action, q0-level gauge invariance**
 
 - **Topic.** Puts a quaternion on each link, defines the ordered plaquette product U_P=U1·U2·conj(U3)·conj(U4) and the Wilson action S=β·Σ(1-q0(U_P)). Proves vacuum action 0, reflexive gauge equivalence, plaquette contribution ≥0, and the key gauge invariance at q0 level: q0(A·B·conj(A))=q0(B) for unit A.
-- **Role.** Lattice layer of the SU(2) gauge stack. Imports gauge.LatticeStructure/GaugeField and gauge.SU2Group (Quaternion, qmul, qconj, is_unit, trace). Reused by gauge.SU2TransferMatrix and SU2Synthesis (q0_conjugation_unit appears in gauge_theory_structure).
+- **Role.** Lattice layer of the SU(2) gauge stack. Imports gauge.LatticeStructure/GaugeField and algebra.SU2Group (Quaternion, qmul, qconj, is_unit, trace). Reused by gauge.SU2TransferMatrix and SU2Synthesis (q0_conjugation_unit appears in gauge_theory_structure).
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs List Lia ZArith Lqa; ToS: LinearAlgebra CauchyReal; linalg: MatrixOps; gauge: LatticeStructure GaugeField SU2Group
 - **E/R/R.** _Elements:_ конфигурация = функция link→Quaternion; плакетка = упорядоченное произведение 4 кватернионов; действие = рациональное число β·Σ(1-q0). _Roles:_ su2_plaquette = роль «локальная кривизна петли»; su2_wilson_action = роль действия; su2_gauge_transform = роль калибровочного преобразования Ω·g·Ω̄; q0 = роль (1/2)следа. _Rules:_ плакетка = U1·U2·U3̄·U4̄ (ПРОИЗВЕДЕНИЕ, не сумма — отличие от U(1)); действие масштабируется по β; калибр. инвариантность q0 через цикличность следа. _P4:_ Element-сторона: на конкретной конфигурации (нулевой/единичной) действие и плакетки вычислимы (vm_compute-подобные ring-факты); полная калибровочная инвариантность по ЗАМКНУТОЙ петле (телескопирование Ω) заявлена в комментарии, но доказан лишь ЛОКАЛЬНЫЙ шаг q0(A·B·Ā)=q0(B) — полное телескопирование по решётке не формализовано (P4: глобальная сумма по плакеткам не свёрнута).
@@ -4209,7 +4135,7 @@ _Generated from `gauge.json` by `generate.ps1` - do not edit by hand; edit the J
 **SU(2) mass-gap synthesis: bundles non-abelian + finite-β gap + RG contraction; honestly marks the Millennium gap**
 
 - **Topic.** Consolidation file gathering the SU(2) gauge results into combined theorems (yang_mills_progress, su2_synthesis_main): non-abelian, mass gap >0 for 0<β<8, RG linear map a contraction with fixed point β*=3, gap positive at the fixed point. Crucially also proves millennium_gap: the linearized RG ≠ the quadratic RG, explicitly stating what separates this from the Clay Prize.
-- **Role.** Top capstone of the SU(2) gauge stack; pure re-export (0 new content). Imports the whole stack: gauge.SU2Group, SU2Lattice, SU2TransferMatrix, StrongCoupling, RGFlow, TransferMatrix + ToS.FixedPoint. Terminal — nothing in the catalogued gauge set imports it.
+- **Role.** Top capstone of the SU(2) gauge stack; pure re-export (0 new content). Imports the whole stack: algebra.SU2Group, SU2Lattice, SU2TransferMatrix, StrongCoupling, RGFlow, TransferMatrix + ToS.FixedPoint. Terminal — nothing in the catalogued gauge set imports it.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs List Lia ZArith Lqa; ToS: LinearAlgebra CauchyReal FixedPoint; gauge: LatticeStructure GaugeField TransferMatrix SU2Group SU2Lattice SU2TransferMatrix StrongCoupling RGFlow
 - **E/R/R.** _Elements:_ конкретные β∈(0,8) на фиксированной малой решётке; рациональная RG-карта rg_map_linear; неподвижная точка β*=3. _Roles:_ su2_mass_gap = роль-щель; is_contraction rg_map_linear = роль-сжатие (Банах); rg_fixed_point=3 = роль-аттрактор; «yang_mills_progress» = роль-сводка верифицированного. _Rules:_ все конъюнкты — переэкспорт ранее доказанного (qmul_noncommutative, su2_mass_gap_positive, su2_gap_vs_u1, rg_is_contraction, …); millennium_gap = правило-различение линейной и квадратичной RG. _P4:_ Образцовая P4-честность В САМОМ файле: millennium_gap доказывает, что линеаризованная RG ≠ настоящая (квадратичная) RG, т.е. явно отделяет верифицированное Element-содержание (щель при каждом β<8 на конечной решётке) от недостижимой континуальной задачи Clay; what_is_proved/millennium_gap фиксируют границу «что доказано / что открыто».
@@ -4252,7 +4178,7 @@ _Generated from `gauge.json` by `generate.ps1` - do not edit by hand; edit the J
 - **Topic.** В режиме около единицы SU(2) приближается тремя независимыми копиями U(1); матрица переноса = тензорное произведение трёх 2×2-блоков. Щель масс факторизуется как (2-β/8)²·(щель U(1)) и положительна на 0<β<8.
 - **Role.** Импортирует gauge.TransferMatrix (mass_gap_2x2, transfer_eigenvalue_0/1), SU2Group, SU2Lattice, LinearAlgebra, linalg.*, physics.*. Надстройка над U(1)-переносом; экспортирует su2_mass_gap для прочих SU(2)-файлов (щель, сравнение с U(1)).
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: gauge.LatticeStructure; ToS: gauge.GaugeField; ToS: gauge.SU2Group; ToS: gauge.SU2Lattice; ToS: gauge.TransferMatrix
+- **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: gauge.LatticeStructure; ToS: gauge.GaugeField; ToS: algebra.SU2Group; ToS: gauge.SU2Lattice; ToS: gauge.TransferMatrix
 - **E/R/R.** _Elements:_ конкретные рациональные собственные значения: λ₀=2-β/8 (основное), λ₁=β/8 (возбуждённое); их тензорные степени λ₀³ и λ₀²·λ₁. _Roles:_ su2_mass_gap = роль-зазор спектра (основное минус первое возбуждённое); su2_mass_gap_factor=(2-β/8)² = роль-усилитель над U(1); β = роль-связь (обратная температура решётки). _Rules:_ приближение «около единицы»: тензор трёх копий U(1) ⟹ gap=factor·gap_U1=(2-β/8)²·(2-β/4); положительность ограждена окном 0<β<8. _P4:_ конечно-актуальное: всё считается точной Q-арифметикой на ОДНОМ 2×2⊗2×2⊗2×2 блоке при near-identity; континуум-предел = процесс β→8⁻, где зазор стремится к 0, но НЕ доказательство Clay (нет полной SU(2)-решётки, лишь линеаризованное приближение).
 - **Classical counterpart.** Зеркалит решёточную сильно-связную картину неабелевой массовой щели Янга-Миллса (Wilson, Osterwalder-Seiler; transfer-matrix спектр) и эвристику «SU(2) около единицы ≈ U(1)³». ОТЛИЧИЕ: всё над точной Q-арифметикой в линеаризованном near-identity, число копий и формула λ₀,λ₁ постулированы; некоммутативность SU(2) и реальный континуумный предел НЕ присутствуют. Не доказывает Clay-проблему массовой щели.
 - **Tags.** gauge, mass-gap, SU2, transfer-matrix, near-identity, Q-arithmetic, finite-lattice, over-branded-header

@@ -2,7 +2,7 @@
 
 _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**28 files / 1394 Qed.** Score distribution: s5=2 / s4=7 / s3=7 / s2=12 / s1=0 / s0=0
+**30 files / 1434 Qed.** Score distribution: s5=2 / s4=8 / s3=7 / s2=13 / s1=0 / s0=0
 
 ---
 
@@ -472,6 +472,117 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 3 (synthesis+observation).** Конкретное поле разложения (x²−2)(x²−3): все корни ±√2,±√3,√6 названы, теорема порождения, размерность базиса 4 — конкретный спутник GaloisQ23.
 > _Caveat:_ Поля разложения стандартны; вклад — явная конкретная конструкция для данного бикватичного расширения, опора под флагман.
+
+---
+
+## #503 - `src/algebra/SU2Group.v` - score 2 (methods)
+
+**SU(2) as unit quaternions over Q: associativity, Euler four-square norm, non-commutativity, cyclic trace**
+
+- **Topic.** Builds SU(2)≅unit quaternions as a Q⁴ Record with quaternion product, and proves the group structure: associativity, identity, conjugate-inverse, the Euler four-square identity |pq|²=|p|²|q|², closure of units, genuine non-commutativity (ij=k≠-k=ji), and the cyclic trace tr(pq)=tr(qp).
+- **Role.** Group-theory foundation of the entire SU(2) gauge stack. Pure rational arithmetic, no ToS imports. Reused by gauge.SU2Lattice (Quaternion, qmul, qconj, qnorm_sq, is_unit, unit_closed, qmul_noncommutative, trace_cyclic), SU2TransferMatrix, StrongCoupling, SU2Synthesis.
+- **Counts.** Qed 29 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs List Lia ZArith Lqa
+- **E/R/R.** _Elements:_ кватернион = запись mkQ4 из четырёх рациональных компонент (q0,q1,q2,q3)∈Q⁴; единица qid; образующие i,j,k. _Roles:_ qmul = роль группового умножения (некоммутативного!); qconj = роль обращения для единичных; qnorm_sq = роль нормы; qtrace=2q0 = роль следа (калибровочно-инвариантный). _Rules:_ формула произведения кватернионов; \|q\|²=Σqᵢ²; ассоциативность (ring); \|pq\|²=\|p\|²\|q\|² (Эйлер 4 квадрата); единичные замкнуты; tr(pq)=tr(qp). _P4:_ Чисто Element-объект: каждый кватернион — конкретная четвёрка рациональных чисел, все групповые тождества — финитные ring-проверки; единичность is_unit q == 1 берётся как равенство-условие (а не точка на сфере), поэтому реальная компактная группа SU(2) (континуум) НЕ строится — формализована лишь её рациональная алгебраическая оболочка.
+- **Classical counterpart.** Classical SU(2)≅Sp(1)=unit quaternions (Hamilton 1843): quaternion algebra, multiplicative norm = Euler's four-square identity (Euler 1748), non-commutativity ij=-ji=k, and cyclicity of the matrix trace. What differs here: everything is over Q (components in Q⁴, no completeness), 'is_unit' is the algebraic equation \|q\|²==1 rather than a point of the real 3-sphere, so this formalizes the rational quaternion *-algebra and its unit-group laws, not the compact Lie group SU(2) as a topological/continuum object.
+- **Tags.** gauge, su2, quaternion, non-abelian, euler-four-square, trace-cyclic, group-theory, exact-Q, foundation
+- **Notes.** Header STATUS says '~30 Qed'; actual Qed count = 30 (matches). 0 Admitted, 0 own axioms. Foundational file for the SU(2) gauge cluster — defines Quaternion and all its operations reused downstream. 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/gauge/` в `src/algebra/` — по содержанию это алгебра (матрицы 2×2, кватернионы над Q); имена и формулировки прежние.
+
+**Lemmas (45):**
+
+| name | kind | role |
+|---|---|---|
+| `Quaternion` | Record | тип кватерниона: {q0;q1;q2;q3}∈Q⁴ |
+| `qeq` | Definition | покомпонентное равенство кватернионов |
+| `qmul` | Definition | умножение кватернионов (формула Гамильтона) |
+| `qid` | Definition | единица mkQ4 1 0 0 0 |
+| `qconj` | Definition | сопряжение q̄=(q0,-q1,-q2,-q3) |
+| `qnorm_sq` | Definition | квадрат нормы \|q\|²=q0²+q1²+q2²+q3² |
+| `qadd` | Definition | сложение кватернионов |
+| `qscale` | Definition | скалярное умножение |
+| `qneg` | Definition | отрицание |
+| `qtrace` | Definition | след как 2×2-матрицы: tr(q)=2q0 |
+| `is_unit` | Definition | единичный кватернион: \|q\|²==1 |
+| `near_id` | Definition | околоединичная параметризация mkQ4 1 (eps·a1) (eps·a2) (eps·a3) |
+| `qeq_refl` | Lemma | рефлексивность qeq |
+| `qeq_sym` | Lemma | симметричность qeq |
+| `qeq_trans` | Lemma | транзитивность qeq |
+| `qmul_id_l` | Lemma | левая единица qid·q=q |
+| `qmul_id_r` | Lemma | правая единица q·qid=q |
+| `qmul_assoc` | Theorem | ★ ассоциативность (главная групповая аксиома, ring) |
+| `qmul_conj_r` | Lemma | q·q̄=\|q\|²·1 (обращение справа) |
+| `qmul_conj_l` | Lemma | q̄·q=\|q\|²·1 (обращение слева) |
+| `qconj_involutive` | Lemma | сопряжение инволютивно |
+| `qnorm_sq_nonneg` | Lemma | \|q\|²≥0 (сумма квадратов) |
+| `qnorm_mul` | Theorem | ★ тождество Эйлера 4 квадратов \|pq\|²=\|p\|²·\|q\|² (ring) |
+| `unit_closed` | Theorem | ★ произведение единичных единично (замкнутость группы) |
+| `qid_is_unit` | Lemma | единица единична |
+| `qconj_is_unit` | Lemma | сопряжённый единичного единичен |
+| `qnorm_sq_conj` | Lemma | \|q̄\|²=\|q\|² |
+| `qi` | Definition | образующая i=(0,1,0,0) |
+| `qj` | Definition | образующая j=(0,0,1,0) |
+| `qk` | Definition | образующая k=(0,0,0,1) |
+| `qmul_ij` | Lemma | i·j=k |
+| `qmul_ji` | Lemma | j·i=-k |
+| `qmul_noncommutative` | Theorem | ★ SU(2) некоммутативна: ∃p,q. pq≠qp (свидетели i,j) |
+| `trace_cyclic` | Theorem | ★ цикличность следа tr(pq)=tr(qp) (ключ к калибр. инвариантности) |
+| `qtrace_id` | Lemma | tr(qid)=2 |
+| `qtrace_conj` | Lemma | tr(q̄)=tr(q) |
+| `q0_id` | Lemma | q0(qid)=1 |
+| `qadd_comm` | Lemma | сложение коммутативно |
+| `qscale_zero` | Lemma | 0·q=ноль-кватернион |
+| `qscale_one` | Lemma | 1·q=q |
+| `near_id_at_zero` | Lemma | near_id 0 = qid |
+| `near_id_norm_sq` | Lemma | \|near_id eps a\|²=1+eps²(a1²+a2²+a3²) |
+| `q0_unit_sq_bound` | Lemma | единичный ⟹ q0²≤1 |
+| `su2_group_summary` | Theorem | сводка групповых свойств (ассоц., единица, обращение, норма, некоммут., след, замкнутость) |
+| `total_count` | (deleted) | June 2026: tail-stamp sham DELETED from src (self-equality/numerology/duplicate-alias); qed updated |
+
+**Key lemmas (deep):**
+
+- **`qnorm_mul`** - Тождество Эйлера четырёх квадратов \|pq\|²=\|p\|²·\|q\|², доказанное одним ring над Q. Это математическое сердце SU(2): оно делает норму мультипликативной, откуда мгновенно следует замкнутость единичных кватернионов (unit_closed) — групповое свойство SU(2). Тождество классическое (Эйлер 1748, основа теоремы Лагранжа о 4 квадратах; ровно та же норм-форма, что в репозитории встречается в HurwitzTower/RationalQuaternions). Здесь оно играет роль E/R/R-правила: норма = роль, согласованная с умножением. _(euler-four-square, norm-multiplicative, group-closure)_
+- **`qmul_noncommutative`** - Подлинная (не прокси) некоммутативность: ij=k, ji=-k, и q3-компоненты +1 vs -1 дают противоречие через lra. Это структурный водораздел gauge-программы — именно неабелевость отличает SU(2) от U(1) (повторяется в SU2Lattice как su2_three_generators). Классика теории кватернионов Гамильтона; ценность — что она зафиксирована как конкретный машинный факт, опирающий весь неабелев Wilson-каркас. _(non-abelian, quaternion, su2-vs-u1)_
+- **`trace_cyclic`** - Цикличность следа tr(pq)=tr(qp) (через qtrace=2q0, ring). Это правило, обеспечивающее калибровочную инвариантность действия Вильсона: q0 плакетки инвариантен относительно сопряжения Ω·X·Ω⁻¹ (используется в SU2Lattice.q0_conjugation_unit). Классический факт линейной алгебры; здесь — несущий мост между алгеброй кватернионов и калибровочной инвариантностью решёточного действия. _(trace, cyclic, gauge-invariance, bridge)_
+
+**Uniqueness - score 2 (methods).** Чистая рациональная (Q⁴) реализация SU(2) как единичных кватернионов с полным набором групповых тождеств машинной проверки: ассоциативность, мультипликативность нормы (Эйлер 4 квадрата), некоммутативность (i·j=k≠j·i), цикличность следа — несущее основание всего SU(2)-стека.
+> _Caveat:_ Содержание классическое (алгебра кватернионов Гамильтона, тождество Эйлера 4 квадратов). Не строит компактную группу SU(2) как континуальный объект: is_unit — алгебраическое уравнение |q|²==1, а не точка 3-сферы; формализована рациональная *-алгебра и её групповые законы, не топология/мера. Та же норм-форма, что и в HurwitzTower/RationalQuaternions цикла finitization. Заголовок и фактический счёт совпадают (30 Qed).
+
+---
+
+## #1841 - `src/algebra/GapPythagoreanBoundary.v` - score 4 (synthesis+observation)
+
+**Gap-Pythagorean boundary over Q: the traceless-2x2 spectral gap is Element iff (eps,del,gap/2) is Pythagorean (vein A at tr=0)**
+
+- **Topic.** The universal gap Hamiltonian [[eps,del],[del,-eps]] (graphene/BCS/SSH/Ising) is traceless with disc=4(eps^2+del^2); its gap is a rational Element iff eps^2+del^2 is a perfect square iff (eps,del,gap/2) is a Pythagorean triple - vein A's rational_eigenvalue_iff_disc_square specialised to tr=0; decidable for integer (eps,del).
+- **Role.** Cross-cluster bridge: vein A (DiscriminantCompleteEigenvalue) -> the physics gap cluster (graphene/BCS/SSH/Ising). Imports foundation.DiscriminantCompleteEigenvalue + H1ConstructivityDecidable.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: foundation.H1ConstructivityDecidable; ToS: foundation.DiscriminantCompleteEigenvalue
+- **E/R/R.** _Elements:_ бесследовая симметричная 2x2 H(eps,del)=[[eps,del],[del,-eps]]; инварианты tr=0, det=-(eps^2+del^2), disc=4(eps^2+del^2); щель G=2sqrt(eps^2+del^2). _Roles:_ off-diagonal del = связь/coupling (хоппинг/спаривание); G = спектральная наблюдаемая/масса; рацио-щель = Element, иррацио = role-limit; полный-квадрат = вентиль вены A. _Rules:_ gap_element_iff_pythagorean (G in Q <=> eps^2+del^2 квадрат); gap_element_iff_disc_square (литеральный мост к вене A); gap_element_decidable_Z (целые => разрешимо). _P4:_ Element-щели = рациональные точки окружности eps^2+del^2=кв (мера 0, плотны, разрешимы); почти все физ-щели = континуум-role-limit; физика наследует вену A.
+- **Classical counterpart.** Completing-the-square criterion for rational eigenvalues of a 2x2 is elementary; the rational-circle / Pythagorean-triple parametrization is classical number theory. NEW only as the observation that the universal traceless-2x2 gap Hamiltonian inherits vein A's perfect-square boundary, unifying the physics gap cluster with q-kinematics.
+- **Tags.** foundation, vein-A, gap, pythagorean, discriminant, q-kinematics, synthesis+observation, H62
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/foundation/` в `src/algebra/` — по содержанию это алгебра (матрицы 2×2, кватернионы над Q); имена и формулировки прежние.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `gap_tr` | Definition |  |
+| `gap_det` | Definition |  |
+| `gap_normsq` | Definition |  |
+| `gap_tr_zero/gap_det_value/gap_disc_value` | Lemma | инварианты бесследовой 2x2: tr=0, det=-(eps^2+del^2), disc=4(eps^2+del^2) |
+| `gap_chareq` | Lemma | характеристическое уравнение x^2=eps^2+del^2 |
+| `gap_element_iff_pythagorean` | Theorem | ★ щель Element <=> (eps,del,G/2) пифагорова |
+| `gap_element_iff_disc_square` | Corollary | ★ литеральный мост к вене A (rational_eigenvalue_iff_disc_square) |
+| `gap_disc_Z/gap_element_decidable_Z` | Definition/Corollary | разрешимость для целых (eps,del) |
+| `graphene_element/bcs_1_half_role_limit/bcs_345_element` | Example | инстансы: графен Element, BCS(1,1/2) role-limit sqrt5, BCS(4,3) тройка 3-4-5 -> рацио щель 5 |
+| `gap_pythagorean_boundary` | Theorem | капстоун |
+
+**Key lemmas (deep):**
+
+- **`gap_element_iff_pythagorean`** - Универсальный гамильтониан щели бесследов, поэтому его статус Element/role-limit = пифагорово число-теоретическое условие. Сужение rational_eigenvalue_iff_disc_square (вена A) на tr=0; унифицирует gap-кластер (графен/BCS/SSH/Ising) с веной A и пифагоровой нитью q-kinematics. Алгебра классическая; новое - наблюдение/унификация. _(vein-A, gap, pythagorean, discriminant, bcs, graphene, synthesis)_
+
+**Uniqueness - score 4 (synthesis+observation).** Бесследовая 2x2 = универсальный гамильтониан щели; щель Element <=> (eps,del,gap/2) пифагорова <=> disc полный квадрат - вентиль вены A при tr=0, унифицирующий весь gap-кластер физики с q-kinematics.
+> _Caveat:_ Алгебра (completing the square) и пифагорова параметризация классичны; мета-паттерн рацио=Element уже H5/H6/H7. Ново - наблюдение бесследовости + кросс-кластерная унификация, не новая теорема. YM характерный трансфер - отдельная проверка.
 
 ---
 
@@ -2152,7 +2263,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 - **Topic.** Unifies the unit spheres N(x)=1 across all four Hurwitz dimensions over Q: {+-1} in dim 1; abelian group SO(2,Q) ~= unit rung-2 pairs in dim 2, coupled with the 2x2 traceless symmetric matrix [[eps,del],[del,-eps]] whose rational eigenvalue existence is proved equivalent to ElementZ(4(eps^2+del^2)) (decidable on Z) and to rational circle normalization; non-abelian unit quaternion group in dim 4 with explicit order-3 rotation qhalf = (1/2,1/2,1/2,1/2) and impossibility of any order-5 rational quaternion rotation via the golden-ratio polynomial; and non-associative unit octonion Moufang loop in dim 8.
 - **Role.** Cross-chapter synthesis bridging Chapters VI/VIII/XI: connects TwoSquares.v, HurwitzTheorem.v, Quaternion.v, MenuMatrix.v, and Irrationality.ElementZ into a single ladder of norm-1 symmetries and rational-vs-role-limit gates.
 - **Counts.** Qed 62 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lia, Lqa, ZArith; ToS: stdlib.HurwitzTower; ToS: stdlib.RationalQuaternions; ToS: geometry.QuaternionRotation; ToS: stdlib.RationalRotationGroup; ToS: foundation.H1ConstructivityDecidable; ToS: foundation.DiscriminantCompleteEigenvalue; ToS: foundation.GapPythagoreanBoundary
+- **Imports.** Stdlib: QArith, Lia, Lqa, ZArith; ToS: stdlib.HurwitzTower; ToS: stdlib.RationalQuaternions; ToS: geometry.QuaternionRotation; ToS: stdlib.RationalRotationGroup; ToS: foundation.H1ConstructivityDecidable; ToS: foundation.DiscriminantCompleteEigenvalue; ToS: algebra.GapPythagoreanBoundary
 - **E/R/R.** _Elements:_ Rationals a in Q, 2x2 rational matrices Mat2 and circle pairs (x,y), rational quaternions H (including qhalf = (1/2,1/2,1/2,1/2)), and 8-coordinate rational octonions O8. _Roles:_ SO2Q / Hunit / Ounit as norm-preserving symmetry carriers at rungs 2, 4, 8; gap_matrix [[eps,del],[del,-eps]] as spectral probe whose rationality is gated by ElementZ; P5(a,\|v\|^2) as the 5-fold rotation obstruction. _Rules:_ Ladder of algebraic loss across 1-2-4-8: finite {+-1} -> infinite abelian group SO(2,Q) -> non-abelian group Hunit (admitting order-3 conjugation action but forbidding order 5 over Q because x^2=x+1 has no Q-root) -> non-associative Moufang loop Ounit. _P4:_ Whether a 2x2 integer interaction matrix [[eps,del],[del,-eps]] possesses an actual rational eigenvalue (Element) or only a role-limit quadratic surd is algorithmically decidable via gap_matrix_eigenvalue_decidable_Z; similarly, 5-fold spatial rotation is blocked over Q by the absence of the golden Element.
 - **Classical counterpart.** Hurwitz normed composition algebras in dimensions 1, 2, 4, 8 over Q (units {+-1}, rational circle group SO(2,Q), unit rational quaternions with crystallographic rotation orders vs forbidden order 5, and unit rational octonions forming a non-associative Moufang loop), together with the 2x2 traceless symmetric eigenvalue criterion det/discriminant squareness.
 - **Tags.** algebra, hurwitz-tower, SO2Q, quaternions, octonions, moufang-loop, ElementZ, golden-ratio, 0-axioms

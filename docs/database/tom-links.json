@@ -3613,7 +3613,7 @@
    132,
    174
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -3630,7 +3630,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "Замкнутость единичных пар — rotation_compose_closed (:64); единичных кватернионов — unit_closed (gauge/SU2Group.v:162). Мультипликативность нормы — qnorm_mul (gauge/SU2Group.v:155), Hnorm2_mult (geometry/QuaternionRotation.v:82), euler_four_square (stdlib/RationalQuaternions.v:66). Closed under the global context. Допущения названных имён (rotation_compose_closed, unit_closed, qnorm_mul, Hnorm2_mult, euler_four_square) — Closed under the global context.",
+  "note": "Замкнутость единичных пар — rotation_compose_closed (:64); единичных кватернионов — unit_closed (algebra/SU2Group.v:162). Мультипликативность нормы — qnorm_mul (algebra/SU2Group.v:155), Hnorm2_mult (geometry/QuaternionRotation.v:82), euler_four_square (stdlib/RationalQuaternions.v:66). Closed under the global context. Допущения названных имён (rotation_compose_closed, unit_closed, qnorm_mul, Hnorm2_mult, euler_four_square) — Closed under the global context.",
   "lines": [
    172
   ],
@@ -3655,7 +3655,7 @@
   "lines": [
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -3697,7 +3697,7 @@
   "lines": [
    179
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -3762,7 +3762,7 @@
    127,
    172
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -3802,7 +3802,7 @@
   "checked": "2026-12-01",
   "note": "В названном главой файле — замкнутость, единица, обратный. Полный свод законов (с ассоциативностью и коммутативностью) — SO2Q_group (algebra/NormTowerUnits.v:279) для матриц SO2Q (:147); связь матриц с парами и с rcompose — SO2Q_iff_unit_of_rung2 (:181), rot_mul (:206). Глава этого файла не называет. Closed under the global context.",
   "lines": [],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-12",
@@ -3819,7 +3819,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "euler_four_square (:66) — для восьми рациональных чисел, через qnorm4 (:61); то же для записей: qnorm_mul (gauge/SU2Group.v:155), Hnorm2_mult (geometry/QuaternionRotation.v:82). Closed under the global context.",
+  "note": "euler_four_square (:66) — для восьми рациональных чисел, через qnorm4 (:61); то же для записей: qnorm_mul (algebra/SU2Group.v:155), Hnorm2_mult (geometry/QuaternionRotation.v:82). Closed under the global context.",
   "lines": [
    174
   ],
@@ -3846,7 +3846,7 @@
    132,
    174
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -3854,7 +3854,7 @@
   "line": 71,
   "claim": "Поэтому единичные кватернионы ($\\norm{q}^2=1$) замкнуты относительно умножения",
   "theorem": "unit_closed",
-  "file": "src/gauge/SU2Group.v",
+  "file": "src/algebra/SU2Group.v",
   "file_line": 162,
   "file_num": 503,
   "kind": "Theorem",
@@ -3910,7 +3910,7 @@
    175,
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -3973,7 +3973,7 @@
   "lines": [
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -3994,7 +3994,7 @@
   "lines": [
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4015,7 +4015,7 @@
   "lines": [
    177
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4036,7 +4036,7 @@
   "lines": [
    177
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4141,7 +4141,7 @@
   "lines": [
    179
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4208,7 +4208,7 @@
    127,
    172
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4231,7 +4231,7 @@
    132,
    174
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4254,7 +4254,7 @@
    132,
    174
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4275,7 +4275,7 @@
   "lines": [
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4333,7 +4333,7 @@
   "lines": [
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4354,7 +4354,7 @@
   "lines": [
    172
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4396,7 +4396,7 @@
   "lines": [
    172
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4505,7 +4505,7 @@
    127,
    172
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4526,7 +4526,7 @@
   "lines": [
    172
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4568,7 +4568,7 @@
   "lines": [
    173
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4589,7 +4589,7 @@
   "lines": [
    173
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4675,7 +4675,7 @@
    173,
    178
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4696,7 +4696,7 @@
   "lines": [
    173
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4768,7 +4768,7 @@
   "line": 174,
   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
   "theorem": "is_unit",
-  "file": "src/gauge/SU2Group.v",
+  "file": "src/algebra/SU2Group.v",
   "file_line": 70,
   "file_num": 503,
   "kind": "Definition",
@@ -4799,7 +4799,7 @@
   "verdict": "ok",
   "checked": "2026-12-01",
   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): фраза дописана. Комплексных чисел как поля матричных элементов и матриц 2 × 2 над ними в формализации Части XII нет; группа записана единичными кватернионами (SU2_Group, :558).",
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4829,7 +4829,7 @@
   "line": 174,
   "claim": "[^3]: Скалярное тождество — `euler_four_square` (`RationalQuaternions.v`). Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные ",
   "theorem": null,
-  "file": "src/gauge/SU2Group.v",
+  "file": "src/algebra/SU2Group.v",
   "file_line": null,
   "file_num": 503,
   "kind": "файл",
@@ -4851,7 +4851,7 @@
   "line": 174,
   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
   "theorem": "qconj_involutive",
-  "file": "src/gauge/SU2Group.v",
+  "file": "src/algebra/SU2Group.v",
   "file_line": 134,
   "file_num": 503,
   "kind": "Lemma",
@@ -4872,7 +4872,7 @@
   "line": 174,
   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
   "theorem": "qmul_assoc",
-  "file": "src/gauge/SU2Group.v",
+  "file": "src/algebra/SU2Group.v",
   "file_line": 113,
   "file_num": 503,
   "kind": "Theorem",
@@ -4893,7 +4893,7 @@
   "line": 174,
   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
   "theorem": "qnorm_mul",
-  "file": "src/gauge/SU2Group.v",
+  "file": "src/algebra/SU2Group.v",
   "file_line": 155,
   "file_num": 503,
   "kind": "Theorem",
@@ -4914,7 +4914,7 @@
   "line": 174,
   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
   "theorem": "Quaternion",
-  "file": "src/gauge/SU2Group.v",
+  "file": "src/algebra/SU2Group.v",
   "file_line": 24,
   "file_num": 503,
   "kind": "Record",
@@ -4923,7 +4923,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): «Группа как запись — `SU2Group.v`: `Record Quaternion`» → «Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля)». Record Quaternion (gauge/SU2Group.v:24) — четыре рациональных поля q0…q3. Closed under the global context.",
+  "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): «Группа как запись — `SU2Group.v`: `Record Quaternion`» → «Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля)». Record Quaternion (algebra/SU2Group.v:24) — четыре рациональных поля q0…q3. Closed under the global context.",
   "lines": [],
   "file_sha": "66b7d2f62e5ec7e5f261f3e18f18182135466c1f"
  },
@@ -4946,7 +4946,7 @@
   "lines": [
    174
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4969,7 +4969,7 @@
    132,
    174
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4990,7 +4990,7 @@
   "lines": [
    174
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -4998,7 +4998,7 @@
   "line": 174,
   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
   "theorem": "unit_closed",
-  "file": "src/gauge/SU2Group.v",
+  "file": "src/algebra/SU2Group.v",
   "file_line": 162,
   "file_num": 503,
   "kind": "Theorem",
@@ -5053,7 +5053,7 @@
   "lines": [
    175
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5160,7 +5160,7 @@
    176
   ],
   "auto": true,
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5182,7 +5182,7 @@
    175,
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5222,7 +5222,7 @@
   "checked": "2026-12-01",
   "note": "Слова о физике — чтение; формализованным страница их не называет. Формальный след на свидетеле главы: три трети оборота дают q³ = −1 (qhalf_cube, geometry/QuaternionRotation.v:166), шесть — q⁶ = 1 (qhalf_pow6, algebra/NormTowerUnits.v:529). Closed under the global context. [16.12.2026, слово автора, вопрос 388.]",
   "lines": [],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-12",
@@ -5243,7 +5243,7 @@
   "lines": [
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5264,7 +5264,7 @@
   "lines": [
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5285,7 +5285,7 @@
   "lines": [
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5306,7 +5306,7 @@
   "lines": [
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5328,7 +5328,7 @@
    175,
    176
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5478,7 +5478,7 @@
   "lines": [
    177
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5564,7 +5564,7 @@
   "lines": [
    177
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5585,7 +5585,7 @@
   "lines": [
    177
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5670,7 +5670,7 @@
   "lines": [
    178
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -5692,7 +5692,7 @@
    173,
    178
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -6032,7 +6032,7 @@
   "lines": [
    179
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -6053,7 +6053,7 @@
   "lines": [
    179
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -6074,7 +6074,7 @@
   "lines": [
    179
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -6490,7 +6490,7 @@
   "checked": "2026-12-01",
   "note": "Связь с группами главы 12.3: cayley_numerator_is_Rq (RotationGroupsOverQ.v:967) — числитель Кэли есть матрица сопряжения кватернионом (1, x, y, z); cay_111_is_cyc (LieAlgebraCayleyBridge.v:579), cay_z_is_rot_z (:585). Closed under the global context.",
   "lines": [],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -7256,7 +7256,7 @@
   "lines": [
    179
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -7340,7 +7340,7 @@
   "lines": [
    179
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -7401,7 +7401,7 @@
    179
   ],
   "auto": true,
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -7677,7 +7677,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3).",
   "lines": [],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -8347,7 +8347,7 @@
   "checked": "2026-12-01",
   "note": "Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3).",
   "lines": [],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -8469,7 +8469,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3). Кристаллографическое ограничение: SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
   "lines": [],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -8574,7 +8574,7 @@
    224
   ],
   "auto": true,
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -8704,7 +8704,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): в сноску 1 дописано «гомоморфизм, ядро и слой — geometry/RotationGroupsOverQ.v». Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Цена названа верно: Print Assumptions всех 142 объявлений файла — Closed under the global context (_p12step4/VerifyStep4.v).",
   "lines": [],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -8851,7 +8851,7 @@
   "lines": [
    224
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -8872,7 +8872,7 @@
   "lines": [
    224
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -8893,7 +8893,7 @@
   "lines": [
    224
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -8914,7 +8914,7 @@
   "lines": [
    224
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -10261,7 +10261,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3).",
   "lines": [],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -10280,7 +10280,7 @@
   "checked": "2026-12-01",
   "note": "SO2Q_group (:279): матрицы 2×2 с AᵀA = I и det A = 1 (SO2Q, :147) замкнуты по умножению, содержат единицу, умножение ассоциативно, обратная — транспонированная, группа коммутативна. Файл Части XI (декабрь 2026). В файле, названном страницами Части XII (stdlib/RationalRotationGroup.v), — отдельные тождества: rotation_compose_closed (:64, тождество двух квадратов), rotation_identity (:77), rotation_inverse (:81).",
   "lines": [],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-12",
@@ -10799,7 +10799,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3). Цена верна.",
   "lines": [],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -10875,7 +10875,7 @@
   "checked": "2026-12-01",
   "note": "«Кватернионы»: unit_quaternions_form_group (:500) — единичные рациональные кватернионы (запись H из geometry/QuaternionRotation.v) замкнуты по умножению, умножение ассоциативно, есть единица и обратный-сопряжённый. Мультипликативность нормы — Hnorm2_mult (QuaternionRotation.v:82). «SU(2)» здесь — запись из четырёх рациональных чисел, не комплексные матрицы 2×2. О накрытии — следующая запись.",
   "lines": [],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-12",
@@ -11283,7 +11283,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "Hnorm2_mult (:82): forall a b, Hnorm2 (Hmul a b) == Hnorm2 a · Hnorm2 b; euler_four_square (stdlib/RationalQuaternions.v:66); два квадрата — внутри rotation_compose_closed (stdlib/RationalRotationGroup.v:64). Групповые аксиомы: SO2Q_group (algebra/NormTowerUnits.v:279), unit_quaternions_form_group (:500); ассоциативность — Hmul_assoc (:96), qmul_assoc (gauge/SU2Group.v:113). Closed under the global context.",
+  "note": "Hnorm2_mult (:82): forall a b, Hnorm2 (Hmul a b) == Hnorm2 a · Hnorm2 b; euler_four_square (stdlib/RationalQuaternions.v:66); два квадрата — внутри rotation_compose_closed (stdlib/RationalRotationGroup.v:64). Групповые аксиомы: SO2Q_group (algebra/NormTowerUnits.v:279), unit_quaternions_form_group (:500); ассоциативность — Hmul_assoc (:96), qmul_assoc (algebra/SU2Group.v:113). Closed under the global context.",
   "lines": [],
   "file_sha": "47469dea36fa15719a6a39d8c272e01016b42816"
  },
@@ -11689,7 +11689,7 @@
   "line": 135,
   "claim": "Объявления этих десяти модулей — также без аксиом; без аксиом и файлы проективного предела (`projective/ProjectiveLimit.v`, `projective/ProjectiveLimitConstructive.v`).",
   "theorem": null,
-  "file": "src/gauge/SU2Group.v",
+  "file": "src/algebra/SU2Group.v",
   "file_line": null,
   "file_num": 503,
   "kind": null,
@@ -12075,7 +12075,7 @@
    135
   ],
   "auto": true,
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -12398,7 +12398,7 @@
   "lines": [
    135
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -12524,7 +12524,7 @@
   "lines": [
    135
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -12545,7 +12545,7 @@
   "lines": [
    135
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -12587,7 +12587,7 @@
   "lines": [
    135
   ],
-  "file_sha": "440e79b404ed9d6fa79a0135351c8108b9a2538f"
+  "file_sha": "345d12496674280b804335c8def507b91c1d2387"
  },
  {
   "batch": "audit-part-12",
@@ -12595,7 +12595,7 @@
   "line": 135,
   "claim": "[^1]: Геометрический слой ToS — `src/geometry/`, двадцать один файл. Семь исходных: `LieAlgebraSO3.v` (`jacobi`), `QuaternionRotation.v` (`double_cover`), `CayleySO3.v` (`cay_orthogonal_scaled`), `RationalSO3.v`, `DiscreteGaussBonnet.v` (`total_defect_pi`), `M",
   "theorem": "SU2Group",
-  "file": "src/gauge/SU2Group.v",
+  "file": "src/algebra/SU2Group.v",
   "file_line": null,
   "file_num": 503,
   "kind": "модуль",
@@ -95617,7 +95617,7 @@
   "lines": [
    183
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -95701,7 +95701,7 @@
   "lines": [
    175
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -95722,7 +95722,7 @@
   "lines": [
    176
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -95743,7 +95743,7 @@
   "lines": [
    176
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -95969,7 +95969,7 @@
   "lines": [
    181
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -95990,7 +95990,7 @@
   "lines": [
    181
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -96028,7 +96028,7 @@
   "lines": [
    183
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -96049,7 +96049,7 @@
   "lines": [
    183
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -96460,7 +96460,7 @@
   "lines": [
    183
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -96562,7 +96562,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -96583,7 +96583,7 @@
   "lines": [
    181
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -96602,7 +96602,7 @@
   "checked": "2026-11-23",
   "note": "«{1, −1} в размерности 1»: unit_one_closed (NormTowerUnits.v:115): forall a b : Q, a*a == 1 -> b*b == 1 -> (a*b)*(a*b) == 1; unit_one_is_pm1 (:118): a*a == 1 <-> (a == 1 \\/ a == - (1)). Closed under the global context.",
   "lines": [],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -96623,7 +96623,7 @@
   "lines": [
    181
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -96930,7 +96930,7 @@
   "lines": [
    175
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -96951,7 +96951,7 @@
   "lines": [
    175
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -96972,7 +96972,7 @@
   "lines": [
    176
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97010,7 +97010,7 @@
   "lines": [
    176
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97052,7 +97052,7 @@
   "lines": [
    176
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97070,7 +97070,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "исправлено 01.12 (Часть XI, шаг 5, слово автора): граница названа. Верно: Omul (:719) — дословно формы c1…c8 теоремы eight_square (stdlib/HurwitzTower.v:77), связь — Onorm_mult (:748); сверки с какой-либо таблицей умножения октонионов в src нет.",
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97112,7 +97112,7 @@
   "lines": [
    181
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97155,7 +97155,7 @@
   "lines": [
    181
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97163,7 +97163,7 @@
   "line": 182,
   "claim": "та же тройка $3{:}4{:}5$ (`bcs_345_element`).",
   "theorem": "bcs_345_element",
-  "file": "src/foundation/GapPythagoreanBoundary.v",
+  "file": "src/algebra/GapPythagoreanBoundary.v",
   "file_line": 155,
   "file_num": 1841,
   "kind": "Example",
@@ -97197,7 +97197,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97205,7 +97205,7 @@
   "line": 182,
   "claim": "для целых $\\varepsilon,\\delta$ вопрос о собственном значении разрешим (`gap_matrix_eigenvalue_decidable_Z`, через `gap_element_decidable_Z` и `gap_eig_iff_elementZ`).",
   "theorem": "gap_element_decidable_Z",
-  "file": "src/foundation/GapPythagoreanBoundary.v",
+  "file": "src/algebra/GapPythagoreanBoundary.v",
   "file_line": 123,
   "file_num": 1841,
   "kind": "Corollary",
@@ -97226,7 +97226,7 @@
   "line": 182,
   "claim": "для бесследовой симметричной матрицы со строками $(\\varepsilon,\\delta)$ и $(\\delta,-\\varepsilon)$ рациональность собственного значения $\\Leftrightarrow$ пифагорейство ($\\varepsilon^2+\\delta^2$ есть квадрат рационального числа) $\\Leftrightarrow$ дискриминант есть полный квадрат (`gap_element_iff_pythagorean`, `gap_element_iff_disc_square`);",
   "theorem": "gap_element_iff_disc_square",
-  "file": "src/foundation/GapPythagoreanBoundary.v",
+  "file": "src/algebra/GapPythagoreanBoundary.v",
   "file_line": 109,
   "file_num": 1841,
   "kind": "Corollary",
@@ -97247,7 +97247,7 @@
   "line": 182,
   "claim": "для бесследовой симметричной матрицы со строками $(\\varepsilon,\\delta)$ и $(\\delta,-\\varepsilon)$ рациональность собственного значения $\\Leftrightarrow$ пифагорейство ($\\varepsilon^2+\\delta^2$ есть квадрат рационального числа) $\\Leftrightarrow$ дискриминант есть полный квадрат (`gap_element_iff_pythagorean`, `gap_element_iff_disc_square`);",
   "theorem": "gap_element_iff_pythagorean",
-  "file": "src/foundation/GapPythagoreanBoundary.v",
+  "file": "src/algebra/GapPythagoreanBoundary.v",
   "file_line": 98,
   "file_num": 1841,
   "kind": "Theorem",
@@ -97281,7 +97281,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97302,7 +97302,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97347,9 +97347,9 @@
   "batch": "audit-part-11",
   "chapter": "11 Алгебра, поля, Галуа/04 Группы симметрии над Q; норменные формы; конечные поля.md",
   "line": 182,
-  "claim": "Алгебраический *вентиль* попадания на эту окружность — `foundation/GapPythagoreanBoundary.v` (11 Qed, 0 аксиом)",
+  "claim": "Алгебраический *вентиль* попадания на эту окружность — `algebra/GapPythagoreanBoundary.v` (11 Qed, 0 аксиом)",
   "theorem": null,
-  "file": "src/foundation/GapPythagoreanBoundary.v",
+  "file": "src/algebra/GapPythagoreanBoundary.v",
   "file_line": null,
   "file_num": 1841,
   "kind": null,
@@ -97397,7 +97397,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97418,7 +97418,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97439,7 +97439,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97503,7 +97503,7 @@
   "lines": [
    183
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -97541,7 +97541,7 @@
   "lines": [
    183
   ],
-  "file_sha": "a453d15d87f1def857b80aadb80d8f2ca57c3e29"
+  "file_sha": "37be3a529873bb4e9f38e5192df5221617bb2000"
  },
  {
   "batch": "audit-part-11",
@@ -121973,7 +121973,7 @@
   "batch": "audit-part-03",
   "chapter": "03 От натуральных к рациональным/04 От позиции к процессу.md",
   "line": 1081,
-  "claim": "конструктивный диофантов барьер Лиувилля `process_liouville_barrier`, который квадратичные иррациональности в точности насыщают при $d=2$, и полная трансцендентность процесса Лиувилля `liouville_process_is_transcendental`), `foundation/GapPythagoreanBoundary.v` (рациональность спектральной щели бесследового $2\\times 2$-гамильтониана равносильна пифагоровости тройки",
+  "claim": "конструктивный диофантов барьер Лиувилля `process_liouville_barrier`, который квадратичные иррациональности в точности насыщают при $d=2$, и полная трансцендентность процесса Лиувилля `liouville_process_is_transcendental`), `algebra/GapPythagoreanBoundary.v` (рациональность спектральной щели бесследового $2\\times 2$-гамильтониана равносильна пифагоровости тройки",
   "theorem": "liouville_process_is_transcendental",
   "file": "src/foundation/LiouvilleTranscendence.v",
   "file_line": 1162,
@@ -122127,7 +122127,7 @@
   "line": 1081,
   "claim": "[^19]: За пределами частного образца $\\sqrt{2}$ общая разрешимая граница между рациональной позицией (элемент) и процессом (роль-предел) развёрнута в репозитории за 0 аксиом в серии смежных модулей: `stdlib/GeneralSqrt.v` ($\\sqrt{n} \\in ℚ \\iff n = m^2$), `foun",
   "theorem": null,
-  "file": "src/foundation/GapPythagoreanBoundary.v",
+  "file": "src/algebra/GapPythagoreanBoundary.v",
   "file_line": null,
   "file_num": 1841,
   "kind": "файл",

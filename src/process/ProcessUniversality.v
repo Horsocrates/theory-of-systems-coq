@@ -5,7 +5,7 @@ From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
 From ToS Require Import gauge.SU2Characters.
-From ToS Require Import gauge.SU2Group.
+From ToS Require Import algebra.SU2Group.
 From ToS Require Import gauge.StrongCoupling.
 
 Open Scope Q_scope.
