@@ -333,7 +333,6 @@ Auto-generated: 2026-03-28
 |------|-----|-------------|
 | AttackSynthesis.v | 33 | three attack results, robustness analysis, gap formulation   |
 | BKMCriterion.v | 18 | blowup definition, BKM integral, bootstrap chain             |
-| ClassicalRegularity.v | 30 | Sobolev embedding, Serrin condition, uniqueness, Clay        |
 | ConcentrationBound.v | 20 | concentration, worst-case forcing, uniform bound             |
 | Depletion.v | 15 | alignment, depletion factor, helicity, conditional bound     |
 | EnergyConstraint.v | 20 | E-Ω-P triangle, Cauchy-Schwarz Ω²≤EP, hyperpalinstrophy    * |
@@ -344,7 +343,6 @@ Auto-generated: 2026-03-28
 | FiniteDifference.v | 41 |  |
 | FrequencySplit.v | 20 | low/high enstrophy, mode cutoff M, viscous damping           |
 | FullRegularity.v | 25 | regularity theorem, comparison, general data, Millennium     |
-| GalerkinConvergence.v | 35 | weak formulation, linear/nonlinear convergence, limit        |
 | GalerkinSystem.v | 29 |  |
 | GridFunction.v | 43 |  |
 | GronwallAnalysis.v | 20 | Gronwall bounds, discrete ODE, growth factors                |

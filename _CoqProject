@@ -267,7 +267,6 @@ src/linalg/MatrixOps.v
 src/linalg/PowerMethod.v
 src/navier_stokes/AttackSynthesis.v
 src/navier_stokes/BKMCriterion.v
-src/navier_stokes/ClassicalRegularity.v
 src/navier_stokes/ConcentrationBound.v
 src/navier_stokes/Depletion.v
 src/navier_stokes/EnergyConstraint.v
@@ -278,7 +277,6 @@ src/navier_stokes/FatouRegularity.v
 src/analysis/FiniteDifference.v
 src/navier_stokes/FrequencySplit.v
 src/navier_stokes/FullRegularity.v
-src/navier_stokes/GalerkinConvergence.v
 src/navier_stokes/GalerkinSystem.v
 src/analysis/GridFunction.v
 src/navier_stokes/GronwallAnalysis.v

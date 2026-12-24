@@ -613,7 +613,6 @@ num	path
 612	src/navier_stokes/AdvectionEnergyConservation.v
 613	src/navier_stokes/AttackSynthesis.v
 614	src/navier_stokes/BKMCriterion.v
-615	src/navier_stokes/ClassicalRegularity.v
 616	src/navier_stokes/ConcentrationBound.v
 617	src/navier_stokes/Depletion.v
 618	src/navier_stokes/EnergyConstraint.v
@@ -624,7 +623,6 @@ num	path
 623	src/analysis/FiniteDifference.v
 624	src/navier_stokes/FrequencySplit.v
 625	src/navier_stokes/FullRegularity.v
-626	src/navier_stokes/GalerkinConvergence.v
 627	src/navier_stokes/GalerkinSystem.v
 628	src/analysis/GridFunction.v
 629	src/navier_stokes/GronwallAnalysis.v

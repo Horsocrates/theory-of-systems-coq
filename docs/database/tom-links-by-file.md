@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 740; записей с файлом: 9199.**
+**Файлов формализации, названных в проверенных главах: 739; записей с файлом: 9198.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -358,7 +358,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 619 | `src/navier_stokes/EnergyEstimate.v` | 14 | 2 | 0 |
 | 622 | `src/navier_stokes/FatouRegularity.v` | 3 | 1 | 0 |
 | 2139 | `src/navier_stokes/GalerkinAdvection.v` | 22 | 1 | 0 |
-| 626 | `src/navier_stokes/GalerkinConvergence.v` | 1 | 1 | 0 |
 | 2140 | `src/navier_stokes/GalerkinEnergyEstimate.v` | 8 | 1 | 0 |
 | 2141 | `src/navier_stokes/GalerkinEnstrophyRegion.v` | 24 | 2 | 0 |
 | 1914 | `src/navier_stokes/GalerkinFiniteRegularity.v` | 1 | 1 | 0 |
@@ -7653,14 +7652,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `galerkin_energy_rate` (294) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 75, 172 | верно | исправлено 23.11 (Часть IX, шаг 4, слово автора): первая половина сноски. galerkin_energy_rate : forall nu T K (a : nat -> Q), sum_Q_ns (fun k => a k * grhs nu (adv T) K a k) K == - (2) * nu * modal_enstrophy K a (GalerkinAdvection.v:294) — скорость энергии вдоль правой части выведена, а не положена определением; при nu >= 0 она неположительна (galerkin_energy_rate_nonpos, :308), при nu = 0 нулевая (galerkin_inviscid_energy_rate, :319). Closed under the global context. |
 | `galerkin_step_energy` (352) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 78, 172 | верно | galerkin_step_energy : forall nu T K dt (a : nat -> Q), modal_energy K (gstep nu (adv T) K dt a) == modal_energy K a - 2 * nu * dt * modal_enstrophy K a + (1#2) * dt * dt * sum_Q_ns (fun k => grhs nu (adv T) K a k * grhs nu (adv T) K a k) K (GalerkinAdvection.v:352); общее тождество шага — energy_step_identity (:327); вычисленный шаг — galerkin_transfer_example (:367). Closed under the global context. |
 | `galerkin_step_energy` (352) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 78, 172 | верно | galerkin_step_energy : forall nu T K dt (a : nat -> Q), modal_energy K (gstep nu (adv T) K dt a) == modal_energy K a - 2 * nu * dt * modal_enstrophy K a + (1#2) * dt * dt * sum_Q_ns (fun k => grhs nu (adv T) K a k * grhs nu (adv T) K a k) K (GalerkinAdvection.v:352); общее тождество шага — energy_step_identity (:327); вычисленный шаг — galerkin_transfer_example (:367). Closed under the global context. |
-
----
-
-## #626 — `src/navier_stokes/GalerkinConvergence.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ |  |  | IX.5 Навье–Стокс и синтез, стр. 133 | верно | Статус назван верно: в .v ни один из четырёх предметов не доказан. Файлы с названиями о слабых решениях и нормах Соболева (GalerkinConvergence.v, ClassicalRegularity.v, UniformBounds.v) содержат теоремы о положительности постоянных (например, pressure_from_velocity, GalerkinConvergence.v:326: 0 < sobolev_bound nu E0 2); страница на них не опирается. |
 
 ---
 
