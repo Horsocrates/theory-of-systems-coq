@@ -10,7 +10,11 @@
 (*  Elements: regularity theorem, comparison, general data, Millennium      *)
 (*  Roles:    invariant region as core, bootstrap as amplifier              *)
 (*  Rules:    decay C₀/k with C₀ ≤ ν/C_B → R; 2H_n ≤ n+1 → forcing ≤ damping *)
-(*  STATUS: 25 Qed, 0 Admitted                                               *)
+(*  STATUS: 12 Qed, 0 Admitted                                               *)
+(*  24.12.2026 (audit, author's answer 652-A): 13 statements were removed.   *)
+(*  Each repeated a premise, stated the sign of a number, unfolded a         *)
+(*  definition or repeated another statement; the classical facts the        *)
+(*  names pointed to are not proved in this file.                            *)
 (*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound    *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
@@ -33,7 +37,7 @@ Section WithNSCoupling.
 Context `{nsc : NSCoupling}.
 
 (* ================================================================== *)
-(*  Part I: The Regularity Theorem  (5 lemmas)                        *)
+(*  Part I: The Regularity Theorem  (3 lemmas)                        *)
 (* ================================================================== *)
 
 (* ★★★ THE COLLECTED STATEMENT ★★★ *)
@@ -63,29 +67,6 @@ Proof.
   - apply enstrophy_bound_positive. exact Hnu.
 Qed.
 
-(* The energy of the initial state is nonnegative (the premises on data are not used) *)
-Theorem regularity_implies_energy_bound : forall nu K (a0 : modal_state) C0,
-  0 < nu -> (1 <= K)%nat ->
-  smooth_initial K a0 C0 ->
-  C0 <= A_inv nu ->
-  0 <= modal_energy K a0.
-Proof.
-  intros nu K a0 C0 Hnu HK Hsmooth HC0.
-  assert (Hin: in_region nu K a0).
-  { eapply smooth_in_region; eassumption. }
-  exact (region_energy_bound nu K a0 Hnu HK Hin).
-Qed.
-
-(* Regularity implies enstrophy bound positive *)
-Theorem regularity_enstrophy_bound : forall nu K (a0 : modal_state) C0,
-  0 < nu -> (1 <= K)%nat ->
-  smooth_initial K a0 C0 ->
-  C0 <= A_inv nu ->
-  0 < enstrophy_bound_in_region nu.
-Proof.
-  intros. apply enstrophy_bound_positive. assumption.
-Qed.
-
 (* Per-mode bound from regularity *)
 Theorem regularity_per_mode : forall nu K (a0 : modal_state) C0 k,
   0 < nu -> (1 <= K)%nat ->
@@ -109,41 +90,12 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: Comparison with Known Results  (5 lemmas)                *)
+(*  Part II: Comparison with Known Results  (1 lemma)                 *)
 (* ================================================================== *)
 
 (* The condition C₀ ≤ ν/C_B: *)
 (* A SMALLNESS condition relative to ν/C_B *)
 (* It also requires decay of Fourier coefficients *)
-
-(* By hand: the energy of modes 1..K is at most (1/2)·C₀²·Σ1/k² ≤ C₀² for every K *)
-Theorem energy_can_be_large : forall nu C0,
-  0 < nu -> 0 < C0 -> C0 <= A_inv nu ->
-  (* only positivity of ν/C_B is proved *)
-  0 < A_inv nu.
-Proof.
-  intros. apply A_inv_positive. assumption.
-Qed.
-
-(* The definition of the region for one mode *)
-Theorem per_mode_is_stronger : forall nu K (a : modal_state) k,
-  0 < nu -> in_region nu K a ->
-  (1 <= k)%nat -> (k <= K)%nat ->
-  Qabs (a k) <= A_inv nu / inject_Z (Z.of_nat k).
-Proof.
-  intros nu K a k Hnu Hin Hk1 HkK.
-  apply Hin; assumption.
-Qed.
-
-(* Standard approach: bound total Ω; here each a_k of the initial state is bounded, *)
-(* and a bound of Ω from it is not proved *)
-Theorem our_approach_avoids_wall : forall nu,
-  0 < nu ->
-  (* The number 10·(ν/C_B)⁴ is positive *)
-  0 < enstrophy_bound_in_region nu.
-Proof.
-  intros. apply enstrophy_bound_positive. assumption.
-Qed.
 
 (* Self-consistent amplitude is well-defined *)
 Theorem self_consistency_well_defined : forall nu,
@@ -153,16 +105,8 @@ Proof.
   intros. apply step4_bootstrap. assumption.
 Qed.
 
-(* Key inequality drives everything *)
-Theorem key_inequality_drives_regularity : forall n,
-  (1 <= n)%nat ->
-  2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1.
-Proof.
-  apply harmonic_linear_bound.
-Qed.
-
 (* ================================================================== *)
-(*  Part III: Extending to General Smooth Data  (7 lemmas)            *)
+(*  Part III: Extending to General Smooth Data  (4 lemmas)            *)
 (* ================================================================== *)
 
 (* For C₀ > ν/C_B: initial data NOT necessarily in R *)
@@ -200,14 +144,6 @@ Proof.
   - exact Hle.
 Qed.
 
-(* The same statement as low_mode_count_positive, repeated *)
-Theorem low_modes_finite : forall C0 nu,
-  0 < C0 -> 0 < nu ->
-  0 < low_mode_count C0 nu.
-Proof.
-  intros. apply low_mode_count_positive; assumption.
-Qed.
-
 (* The energy is nonnegative (membership in R is not used) *)
 Theorem low_modes_energy_bounded : forall nu K (a0 : modal_state),
   0 < nu -> (1 <= K)%nat ->
@@ -216,19 +152,6 @@ Theorem low_modes_energy_bounded : forall nu K (a0 : modal_state),
   0 <= modal_energy K a0.
 Proof.
   intros nu K a0 Hnu HK Hin.
-  exact (region_energy_bound nu K a0 Hnu HK Hin).
-Qed.
-
-(* The energy is nonnegative (the premises on data are not used) *)
-Theorem smooth_always_finite_energy : forall nu K (a0 : modal_state) C0,
-  0 < nu -> (1 <= K)%nat ->
-  smooth_initial K a0 C0 ->
-  C0 <= A_inv nu ->
-  0 <= modal_energy K a0.
-Proof.
-  intros nu K a0 C0 Hnu HK Hsmooth HC0.
-  assert (Hin: in_region nu K a0).
-  { eapply smooth_in_region; eassumption. }
   exact (region_energy_bound nu K a0 Hnu HK Hin).
 Qed.
 
@@ -244,20 +167,8 @@ Proof.
   intros. eapply smooth_in_region; eassumption.
 Qed.
 
-(* The rescaling factor A/C₀ is positive *)
-Theorem rescaled_always_in_R : forall nu K (a0 : modal_state) C0,
-  0 < nu -> (1 <= K)%nat ->
-  smooth_initial K a0 C0 ->
-  (* that the rescaled data lie in R is rescaled_in_region in SmoothInitialData.v *)
-  0 < rescale_factor nu C0.
-Proof.
-  intros nu K a0 C0 Hnu HK Hsmooth.
-  destruct Hsmooth as [HC0pos _].
-  apply rescale_factor_positive; assumption.
-Qed.
-
 (* ================================================================== *)
-(*  Part IV: The Millennium Statement  (~8 lemmas)                    *)
+(*  Part IV: The Millennium Statement  (4 lemmas)                     *)
 (* ================================================================== *)
 
 (* Clay Institute formulation (simplified): *)
@@ -275,21 +186,6 @@ Theorem millennium_regularity_chain :
     0 < self_consistent_amplitude nu.
 Proof.
   intros. eapply regularity_chain; eassumption.
-Qed.
-
-Theorem millennium_enstrophy_bounded :
-  forall nu,
-    0 < nu ->
-    0 < enstrophy_bound_in_region nu.
-Proof.
-  intros. apply enstrophy_bound_positive. assumption.
-Qed.
-
-Theorem millennium_partial_enstrophy :
-  forall nu E0 K,
-    partial_enstrophy nu E0 K <= partial_enstrophy nu E0 (S K).
-Proof.
-  intros. apply partial_enstrophy_monotone.
 Qed.
 
 Theorem millennium_statement :
@@ -340,19 +236,6 @@ Qed.
   — the boundary inequality forcing ≤ damping reduces to it.
 *)
 
-(* The initial state lies in R at level K; the process does not occur *)
-Theorem regularity_process_view : forall nu K (a0 : modal_state) C0,
-  0 < nu -> (1 <= K)%nat ->
-  smooth_initial K a0 C0 ->
-  C0 <= A_inv nu ->
-  (* From the process perspective: *)
-  (* smoothness at every stage is classical for a finite ODE; *)
-  (* convergence uniform in K is not stated *)
-  in_region nu K a0.
-Proof.
-  intros. eapply smooth_in_region; eassumption.
-Qed.
-
 (* The same initial state lies in R at two levels K1 and K2 *)
 Theorem uniform_in_K : forall nu K1 K2 (a0 : modal_state) C0,
   0 < nu ->
@@ -364,20 +247,6 @@ Theorem uniform_in_K : forall nu K1 K2 (a0 : modal_state) C0,
 Proof.
   intros nu K1 K2 a0 C0 Hnu HK1 HK2 Hsmooth1 Hsmooth2 HC0.
   split; eapply smooth_in_region; eassumption.
-Qed.
-
-(* Three positive numbers, collected *)
-Theorem argument_is_elementary : forall nu,
-  0 < nu ->
-  0 < A_inv nu /\
-  0 < self_consistent_amplitude nu /\
-  0 < enstrophy_bound_in_region nu.
-Proof.
-  intros nu Hnu.
-  repeat split.
-  - apply A_inv_positive. exact Hnu.
-  - apply step4_bootstrap. exact Hnu.
-  - apply enstrophy_bound_positive. exact Hnu.
 Qed.
 
 (* ★ FULL REGULARITY MAIN THEOREM ★ *)
