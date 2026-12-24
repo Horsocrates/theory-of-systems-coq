@@ -307,6 +307,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/geometry/DiscreteGeodesicsGravity.v` | 47 | 3 | 0 |
 | 2113 | `src/geometry/FiniteRotationSubgroups.v` | 9 | 3 | 0 |
 | — | `src/geometry/FormanCurvatureFamilies.v` | 8 | 2 | 0 |
+| 667 | `src/geometry/GraphCurvature.v` | 10 | 3 | 0 |
 | — | `src/geometry/LatticePick.v` | 16 | 2 | 0 |
 | — | `src/geometry/LatticeRegularPolygons.v` | 13 | 2 | 0 |
 | — | `src/geometry/LieAlgebraCayleyBridge.v` | 33 | 3 | 0 |
@@ -416,7 +417,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2172 | `src/numbertheory/PsiExpLcm.v` | 6 | 2 | 0 |
 | 655 | `src/numbertheory/VonMangoldt.v` | 6 | 2 | 0 |
 | 2244 | `src/physics/DirectionsAtAnEigenvalue.v` | 10 | 1 | 0 |
-| 667 | `src/physics/GraphCurvature.v` | 10 | 3 | 0 |
 | 668 | `src/physics/HarmonicOscillator.v` | 1 | 1 | 0 |
 | 681 | `src/physics/SpectralDichotomy.v` | 2 | 1 | 0 |
 | 1838 | `src/PolyTimesGeom.v` | 3 | 1 | 0 |
@@ -652,10 +652,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2217 | `src/stdlib/graph/GraphLaplacianGeneral.v` | 8 | 1 | 0 |
 | 1274 | `src/stdlib/graph/GraphPhysicsSynthesis.v` | 1 | 1 | 0 |
 | 1275 | `src/stdlib/graph/GraphPropagator.v` | 1 | 1 | 0 |
-| 2216 | `src/stdlib/graph/GraphReachability.v` | 5 | 1 | 0 |
 | 1276 | `src/stdlib/graph/GraphZoo.v` | 1 | 1 | 0 |
 | 1278 | `src/stdlib/graph/SpectralEntropy.v` | 1 | 1 | 0 |
 | 1281 | `src/stdlib/GraphLaplacian.v` | 7 | 1 | 0 |
+| 2216 | `src/stdlib/GraphReachability.v` | 5 | 1 | 0 |
 | 1293 | `src/stdlib/GroupTheory.v` | 3 | 3 | 0 |
 | 1309 | `src/stdlib/HeatKernelLattice.v` | 1 | 1 | 0 |
 | 1321 | `src/stdlib/heisenberg/InformationUncertainty.v` | 8 | 1 | 0 |
@@ -6670,6 +6670,23 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #667 — `src/geometry/GraphCurvature.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | упоминание файла; проверено существование |
+| `forman_curvature` (35) | Definition | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | Definition forman_curvature (adj : nat -> list nat) (u v : nat) : Z := 4 - deg u - deg v + 3 * (число общих соседей) (:35); degree (:30), common_neighbors (:32). Граф — функция смежности nat -> list nat без условий. |
+| `forman_curvature` (35) | Definition | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | Формула совпадает с определением (:35). Файл лежит в src/physics/. Closed under the global context. |
+| `forman_curvature` (35) | Definition | Closed under the global context | XII.6 Синтез и карта границ, стр. 31 | верно | «Форман»: forman_curvature (:35) — определение 4 − deg u − deg v + 3·(число общих соседей) для графа, заданного списками смежности, и вычисления на четырёх графах: chain_flat (:88), k4_curvature (:116), tri_curvature (:128), star_curvature (:148). Общих утверждений о кривизне Формана нет; это комбинаторная кривизна ребра, не угловой дефект. 15 объявлений — Closed under the global context. |
+| `forman_curvature` (35) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | упоминание имени (Definition); проверено существование |
+| `chain_flat` (88) | Lemma | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | исправлено 01.12 (Часть XII, шаг 2, слово автора): «(цепь плоская)» → «внутреннее ребро цепи из четырёх узлов». chain_flat (GraphCurvature.v:88): forman_curvature chain_adj (S O) (S (S O)) = 0. Closed under the global context. |
+| `chain_boundary_curvature` (100) | Lemma | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | исправлено 01.12 (Часть XII, шаг 2, слово автора): сноска дополнена. chain_boundary_curvature (GraphCurvature.v:100): forman_curvature chain_adj O (S O) = 1. Closed under the global context. |
+| `k4_curvature` (116) | Lemma | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | k4_curvature (GraphCurvature.v:116): forman_curvature k4_adj O (S O) = 4. Closed under the global context. |
+| `tri_curvature` (128) | Lemma | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | исправлено 01.12 (Часть XII, шаг 2, слово автора): «положительная кривизна на треугольнике и полном графе» → «вычислены также одно ребро треугольника и одно ребро K₄». tri_curvature (GraphCurvature.v:128): forman_curvature tri_adj O (S O) = 3. Closed under the global context. |
+
+---
+
 ## #— — `src/geometry/LatticePick.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -8573,23 +8590,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `more_directions_than_a_list` (435) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 262 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:435): Theorem more_directions_than_a_list : forall {dim} (e : QVec dim) (i j : nat), (i < dim)%nat -> (j < dim)%nat -> i <> j -> qv_nth e i == qv_nth e j -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigens По компилятору: замкнуто (Closed under the global context). |
 | `the_dichotomy_of_directions` (454) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 262 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:454): Theorem the_dichotomy_of_directions : forall {dim} (e : QVec dim) (j : nat), (j < dim)%nat -> (forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i) \/ (exists i, (i < dim)%nat /\ i <> j /\ forall (f : nat -> QState dim) (mu : nat -> nat ->  По компилятору: замкнуто (Closed under the global context). |
 | `a_code_of_states_costs_WLPO` (475) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 250 | верно | Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:475): Theorem a_code_of_states_costs_WLPO : forall dim, (0 < dim)%nat -> forall code : QState dim -> nat -> bool, (forall s t, state_equiv s t -> forall n, code s n = code t n) -> (forall s t, (forall n, code s n = code t n) -> state_equiv s t) -> (~ ~ WLPO) /\ (MP -> WLPO). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом. |
-
----
-
-## #667 — `src/physics/GraphCurvature.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | упоминание файла; проверено существование |
-| _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | упоминание файла; проверено существование |
-| `forman_curvature` (35) | Definition | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | Definition forman_curvature (adj : nat -> list nat) (u v : nat) : Z := 4 - deg u - deg v + 3 * (число общих соседей) (:35); degree (:30), common_neighbors (:32). Граф — функция смежности nat -> list nat без условий. |
-| `forman_curvature` (35) | Definition | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | Формула совпадает с определением (:35). Файл лежит в src/physics/. Closed under the global context. |
-| `forman_curvature` (35) | Definition | Closed under the global context | XII.6 Синтез и карта границ, стр. 31 | верно | «Форман»: forman_curvature (:35) — определение 4 − deg u − deg v + 3·(число общих соседей) для графа, заданного списками смежности, и вычисления на четырёх графах: chain_flat (:88), k4_curvature (:116), tri_curvature (:128), star_curvature (:148). Общих утверждений о кривизне Формана нет; это комбинаторная кривизна ребра, не угловой дефект. 15 объявлений — Closed under the global context. |
-| `forman_curvature` (35) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | упоминание имени (Definition); проверено существование |
-| `chain_flat` (88) | Lemma | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | исправлено 01.12 (Часть XII, шаг 2, слово автора): «(цепь плоская)» → «внутреннее ребро цепи из четырёх узлов». chain_flat (GraphCurvature.v:88): forman_curvature chain_adj (S O) (S (S O)) = 0. Closed under the global context. |
-| `chain_boundary_curvature` (100) | Lemma | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | исправлено 01.12 (Часть XII, шаг 2, слово автора): сноска дополнена. chain_boundary_curvature (GraphCurvature.v:100): forman_curvature chain_adj O (S O) = 1. Closed under the global context. |
-| `k4_curvature` (116) | Lemma | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | k4_curvature (GraphCurvature.v:116): forman_curvature k4_adj O (S O) = 4. Closed under the global context. |
-| `tri_curvature` (128) | Lemma | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | исправлено 01.12 (Часть XII, шаг 2, слово автора): «положительная кривизна на треугольнике и полном графе» → «вычислены также одно ребро треугольника и одно ребро K₄». tri_curvature (GraphCurvature.v:128): forman_curvature tri_adj O (S O) = 3. Closed under the global context. |
 
 ---
 
@@ -13480,18 +13480,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #2216 — `src/stdlib/graph/GraphReachability.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126, 131 | верно | упоминание файла; проверено существование |
-| `path_without_repetition` (84) | Lemma | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphReachability.v:84): Lemma path_without_repetition : forall g n p u v, length p <= n -> walk g u p v -> exists q, walk g u q v /\ NoDup (u :: q) /\ incl q p. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `is_reachable_correct` (129) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphReachability.v:129): Theorem is_reachable_correct : forall g u v, well_formed g -> (is_reachable g u v = true <-> path g u v). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `is_acyclic_correct` (147) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphReachability.v:147): Theorem is_acyclic_correct : forall g, well_formed g -> (is_acyclic_bool g = true <-> forall v, ~ cycle_through g v). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `reachability_on_infinite_paths_is_LPO` (199) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 131 | верно | Формулировка сверена с файлом (GraphReachability.v:199): Theorem reachability_on_infinite_paths_is_LPO : (forall g : nat -> bool, arrives g 0 \/ ~ arrives g 0) <-> LPO. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-
----
-
 ## #1276 — `src/stdlib/graph/GraphZoo.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -13519,6 +13507,18 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `L_row_sum_2` (73) | Lemma | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 127 | верно | Формулировка сверена с файлом (stdlib/GraphLaplacian.v:73) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_2 : graph_laplacian 3 2 0 + graph_laplacian 3 2 1 + graph_laplacian 3 2 2 + graph_laplacian 3 2 3 == 0. |
 | `L_row_sum_3` (80) | Lemma | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 127 | верно | Формулировка сверена с файлом (stdlib/GraphLaplacian.v:80) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_3 : graph_laplacian 3 3 0 + graph_laplacian 3 3 1 + graph_laplacian 3 3 2 + graph_laplacian 3 3 3 == 0. |
 | `laplacian_mass_gap_connection` (111) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 129 | верно | Формулировка сверена с файлом (GraphLaplacian.v:111): Theorem laplacian_mass_gap_connection : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0 /\ graph_laplacian 3 1 1 == 2 /\ graph_laplacian 3 0 1 == -(1). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. В файле GraphLaplacian.v считается путь 0-1-2-3 — четыре вершины, три ребра (комментарий файла: «P₃ (path on 4 vertices: 0-1-2-3)»); на странице в той же сноске сказано «на пути из трёх вершин». Замечено 19.12.2026 при втором проходе; вопрос 431 автору. Исправлено 19.12.2026 по слову автора (431-А): на странице теперь «на пути из четырёх вершин»; вердикт возвращён. |
+
+---
+
+## #2216 — `src/stdlib/GraphReachability.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126, 131 | верно | упоминание файла; проверено существование |
+| `path_without_repetition` (84) | Lemma | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphReachability.v:84): Lemma path_without_repetition : forall g n p u v, length p <= n -> walk g u p v -> exists q, walk g u q v /\ NoDup (u :: q) /\ incl q p. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `is_reachable_correct` (129) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphReachability.v:129): Theorem is_reachable_correct : forall g u v, well_formed g -> (is_reachable g u v = true <-> path g u v). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `is_acyclic_correct` (147) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphReachability.v:147): Theorem is_acyclic_correct : forall g, well_formed g -> (is_acyclic_bool g = true <-> forall v, ~ cycle_through g v). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `reachability_on_infinite_paths_is_LPO` (199) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 131 | верно | Формулировка сверена с файлом (GraphReachability.v:199): Theorem reachability_on_infinite_paths_is_LPO : (forall g : nat -> bool, arrives g 0 \/ ~ arrives g 0) <-> LPO. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
 
 ---
 

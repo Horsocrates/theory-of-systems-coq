@@ -36472,142 +36472,6 @@
     "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
   },
   {
-    "num": 2216,
-    "path": "src/stdlib/graph/GraphReachability.v",
-    "cluster": "stdlib",
-    "classical_counterpart": "Correctness of depth-first search on finite graphs — classical.",
-    "title": "The bounded search of Graph.v answers correctly; on infinite paths the question is LPO",
-    "topic": "is_reachable and is_acyclic_bool answer yes exactly when there is a path and no cycle: a path without repetitions is not longer than the list of vertices. For infinite paths 'does it arrive' for every path is equivalent to LPO.",
-    "role": "Completes Graph.v for Chapter 17.2.",
-    "qed": 13,
-    "admitted": 0,
-    "axioms": 0,
-    "imports": [
-      "Stdlib: List, Arith, Lia, Bool",
-      "ToS: foundation.RoleLimitLadder",
-      "ToS: stdlib.Graph"
-    ],
-    "err": {
-      "elements": "списки вершин и рёбер",
-      "roles": "путь; достижимость; цикл",
-      "rules": "из пути убираются повторения",
-      "p4": "топливо конечно и ничего не теряет; на бесконечном пути ответ стоит LPO"
-    },
-    "lemmas": [
-      {
-        "name": "walk/path",
-        "kind": "Inductive/Definition",
-        "role": "путь данной длины и путь"
-      },
-      {
-        "name": "cycle_through",
-        "kind": "Definition",
-        "role": ""
-      },
-      {
-        "name": "neighbors_spec",
-        "kind": "Lemma",
-        "role": ""
-      },
-      {
-        "name": "met_spec",
-        "kind": "Lemma",
-        "role": ""
-      },
-      {
-        "name": "search_sound",
-        "kind": "Lemma",
-        "role": ""
-      },
-      {
-        "name": "walk_from_last",
-        "kind": "Lemma",
-        "role": ""
-      },
-      {
-        "name": "path_without_repetition",
-        "kind": "Lemma",
-        "role": "★ путь укорачивается до пути без повторений"
-      },
-      {
-        "name": "search_complete",
-        "kind": "Lemma",
-        "role": ""
-      },
-      {
-        "name": "walk_in_nodes",
-        "kind": "Lemma",
-        "role": ""
-      },
-      {
-        "name": "is_reachable_correct",
-        "kind": "Theorem",
-        "role": "★ ответ поиска верен в обе стороны"
-      },
-      {
-        "name": "reachability_is_decided",
-        "kind": "Corollary",
-        "role": ""
-      },
-      {
-        "name": "is_acyclic_correct",
-        "kind": "Theorem",
-        "role": "★ то же для циклов"
-      },
-      {
-        "name": "cycles_are_decided",
-        "kind": "Corollary",
-        "role": ""
-      },
-      {
-        "name": "arrives",
-        "kind": "Inductive",
-        "role": ""
-      },
-      {
-        "name": "arrives_spec",
-        "kind": "Lemma",
-        "role": ""
-      },
-      {
-        "name": "reachability_on_infinite_paths_is_LPO",
-        "kind": "Theorem",
-        "role": "★ бесконечный путь: вопрос равносилен LPO"
-      }
-    ],
-    "key_lemmas": [
-      {
-        "name": "is_reachable_correct",
-        "analysis": "Для правильно записанного графа; топливо равно числу вершин.",
-        "tags": [
-          "DFS",
-          "correctness"
-        ]
-      },
-      {
-        "name": "reachability_on_infinite_paths_is_LPO",
-        "analysis": "Простейший бесконечный граф — один путь; утверждается равносильность, сам LPO не принимается.",
-        "tags": [
-          "LPO",
-          "price"
-        ]
-      }
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Верность поиска и цена того же вопроса на бесконечном пути — в одном файле, без аксиом.",
-      "caveat": "Классические факты."
-    },
-    "tags": [
-      "graph",
-      "reachability",
-      "LPO",
-      "Element"
-    ],
-    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
-  },
-  {
     "num": 2217,
     "path": "src/stdlib/graph/GraphLaplacianGeneral.v",
     "cluster": "stdlib",
@@ -36622,7 +36486,7 @@
       "Stdlib: PeanoNat, QArith, Lqa, Lia, List, Bool, Setoid, Morphisms",
       "ToS: stdlib.Graph",
       "ToS: stdlib.FiniteSums",
-      "ToS: stdlib.graph.GraphReachability"
+      "ToS: stdlib.GraphReachability"
     ],
     "err": {
       "elements": "списки вершин и рёбер; рациональные функции на вершинах",
@@ -38487,5 +38351,6 @@
       "methods"
     ],
     "notes": "Создан Carbon (передача «часть-20-второй-проход», заморожена 19.12.2026); принят аудитом 20.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 72 объявлений Closed under the global context, coqchk пройден. Комментарии приведены к доказанному, код не менялся: в заголовке «the 20-part Grand Synthesis of Volume \"Matematika\"» заменено на «a closing conjunction of the results of Part XX» и сказано, что свод не охватывает других Частей; у границы возврата снято слово «Exact» и названо, что она завышена; в комментарии свода знаки «<» между ступенями лестницы заменены перечислением и словами «strictness of the steps is not proved here». Подписи объявлений — Carbon; поля карточки и подписи главных теорем — приёмка (Claude Fable 5.2)."
-  }
+  },
+  {"num":2216,"path":"src/stdlib/GraphReachability.v","cluster":"stdlib","classical_counterpart":"Correctness of depth-first search on finite graphs — classical.","title":"The bounded search of Graph.v answers correctly; on infinite paths the question is LPO","topic":"is_reachable and is_acyclic_bool answer yes exactly when there is a path and no cycle: a path without repetitions is not longer than the list of vertices. For infinite paths 'does it arrive' for every path is equivalent to LPO.","role":"Completes Graph.v for Chapter 17.2.","qed":13,"admitted":0,"axioms":0,"imports":["Stdlib: List, Arith, Lia, Bool","ToS: foundation.RoleLimitLadder","ToS: stdlib.Graph"],"err":{"elements":"списки вершин и рёбер","roles":"путь; достижимость; цикл","rules":"из пути убираются повторения","p4":"топливо конечно и ничего не теряет; на бесконечном пути ответ стоит LPO"},"lemmas":[{"name":"walk/path","kind":"Inductive/Definition","role":"путь данной длины и путь"},{"name":"cycle_through","kind":"Definition","role":""},{"name":"neighbors_spec","kind":"Lemma","role":""},{"name":"met_spec","kind":"Lemma","role":""},{"name":"search_sound","kind":"Lemma","role":""},{"name":"walk_from_last","kind":"Lemma","role":""},{"name":"path_without_repetition","kind":"Lemma","role":"★ путь укорачивается до пути без повторений"},{"name":"search_complete","kind":"Lemma","role":""},{"name":"walk_in_nodes","kind":"Lemma","role":""},{"name":"is_reachable_correct","kind":"Theorem","role":"★ ответ поиска верен в обе стороны"},{"name":"reachability_is_decided","kind":"Corollary","role":""},{"name":"is_acyclic_correct","kind":"Theorem","role":"★ то же для циклов"},{"name":"cycles_are_decided","kind":"Corollary","role":""},{"name":"arrives","kind":"Inductive","role":""},{"name":"arrives_spec","kind":"Lemma","role":""},{"name":"reachability_on_infinite_paths_is_LPO","kind":"Theorem","role":"★ бесконечный путь: вопрос равносилен LPO"}],"key_lemmas":[{"name":"is_reachable_correct","analysis":"Для правильно записанного графа; топливо равно числу вершин.","tags":["DFS","correctness"]},{"name":"reachability_on_infinite_paths_is_LPO","analysis":"Простейший бесконечный граф — один путь; утверждается равносильность, сам LPO не принимается.","tags":["LPO","price"]}],"uniqueness":{"score":2,"level":"methods","claim":"Верность поиска и цена того же вопроса на бесконечном пути — в одном файле, без аксиом.","caveat":"Классические факты."},"tags":["graph","reachability","LPO","Element"],"notes":"Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/stdlib/graph/` в `src/stdlib/` — по содержанию это теория графов; имена и формулировки прежние."}
 ]

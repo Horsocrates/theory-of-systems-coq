@@ -54,7 +54,7 @@ From ToS Require Import combinatorics.HallsMarriage.
 From ToS Require Import cs.RamseyBoundary.
 From ToS Require Import combinatorics.FiniteRamsey.
 From ToS Require Import stdlib.Graph.
-From ToS Require Import stdlib.graph.GraphReachability.
+From ToS Require Import stdlib.GraphReachability.
 Import ListNotations.
 
 Local Open Scope nat_scope.

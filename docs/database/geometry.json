@@ -2227,13 +2227,13 @@
     "classical_counterpart": "Forman-Ricci combinatorial curvature on graph families (path graphs P_n and complete graphs K_n with 2-clique triangle weights 4 - deg u - deg v + 3*common_neighbors).",
     "title": "Forman-Ricci Curvature on Parametric Path and Complete Graph Families",
     "topic": "Defines adjacency lists for arbitrary path graphs P_n and complete graphs K_n, identifying the hardcoded 4-chain, triangle, and K_4 of GraphCurvature as instances. Proves that every interior edge of P_n has Forman curvature 0 while boundary edges (n >= 3) have curvature 1, and that every edge of K_n has Forman curvature n > 0.",
-    "role": "Generalizes isolated small-graph computations from physics.GraphCurvature to universally quantified infinite graph families.",
+    "role": "Generalizes isolated small-graph computations from geometry.GraphCurvature to universally quantified infinite graph families.",
     "qed": 10,
     "admitted": 0,
     "axioms": 0,
     "imports": [
       "Stdlib: ZArith, Lia, List, Bool, PeanoNat",
-      "ToS: physics.GraphCurvature"
+      "ToS: geometry.GraphCurvature"
     ],
     "err": {
       "elements": "Natural-number vertices 0..n-1 and neighbour-list adjacency functions for P_n and K_n.",
@@ -5097,5 +5097,6 @@
       "0-axioms"
     ],
     "notes": "Фактический счёт: 61 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 74 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
-  }
+  },
+  {"num":667,"path":"src/geometry/GraphCurvature.v","cluster":"geometry","classical_counterpart":"Forman/Ollivier-style combinatorial curvature on a graph (positive for cliques, negative for stars, flat for chains) is standard discrete geometry; NEW: nothing — exact Q Forman curvature for K4/triangle/star/chain.","title":"Graph curvature over Q: Forman curvature","topic":"Degree, common neighbors, Forman curvature; chain flat, K4 positive, triangle positive, star negative.","role":"Physics/geometry (graph curvature). Self-contained.","qed":15,"admitted":0,"axioms":0,"imports":["Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, PeanoNat, Lqa"],"err":{"elements":"граф; кривизна Формана.","roles":"кривизна как роль (положит./отриц.).","rules":"k4_positive; star_negative; chain_flat.","p4":"кривизна Формана точна над Q (Element)."},"lemmas":[{"name":"degree common_neighbors forman_curvature chain_flat k4_curvature/positive tri_positive star_curvature/negative","kind":"Definition/Lemma","role":"кривизна Формана: клика+, звезда−, цепь плоская"},{"name":"chain_adj","kind":"Definition","role":""},{"name":"k4_adj","kind":"Definition","role":""},{"name":"tri_adj","kind":"Definition","role":""},{"name":"star_adj","kind":"Definition","role":""},{"name":"chain_degree_interior","kind":"Lemma","role":""},{"name":"chain_degree_boundary","kind":"Lemma","role":""},{"name":"chain_boundary_curvature","kind":"Lemma","role":""},{"name":"k4_degree","kind":"Lemma","role":""},{"name":"k4_common","kind":"Lemma","role":""},{"name":"tri_curvature","kind":"Lemma","role":""},{"name":"star_center_degree","kind":"Lemma","role":""},{"name":"star_leaf_degree","kind":"Lemma","role":""},{"name":"flat_means_no_triangles","kind":"Lemma","role":""}],"key_lemmas":[{"name":"star_negative","analysis":"Кривизна Формана: клика K4 положительна, звезда отрицательна, цепь плоская над Q — дискретная кривизна из distinction-графа. Element-сторона (как DiscreteGaussBonnet).","tags":["curvature","forman","graph"]}],"uniqueness":{"score":1,"level":"exposition","claim":"Кривизна Формана над Q (клика+, звезда−, цепь плоская).","caveat":"Комбинаторная кривизна стандартна; ценность — связь с distinction-графом."},"tags":["physics","curvature","graph","exposition"],"notes":"24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/physics/` в `src/geometry/` — по содержанию это теория графов; имена и формулировки прежние."}
 ]

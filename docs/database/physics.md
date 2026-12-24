@@ -2,7 +2,7 @@
 
 _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**28 files / 507 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=6 / s1=21 / s0=0
+**27 files / 492 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=6 / s1=20 / s0=0
 
 ---
 
@@ -429,46 +429,6 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 1 (exposition).** Синтез тонкой структуры над Q (GUT-связи b1/b2/b3, иерархия, Weinberg-точность).
 > _Caveat:_ RG-унификация стандартна; ценность — Q-сравнение.
-
----
-
-## #667 - `src/physics/GraphCurvature.v` - score 1 (exposition)
-
-**Graph curvature over Q: Forman curvature**
-
-- **Topic.** Degree, common neighbors, Forman curvature; chain flat, K4 positive, triangle positive, star negative.
-- **Role.** Physics/geometry (graph curvature). Self-contained.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, PeanoNat, Lqa
-- **E/R/R.** _Elements:_ граф; кривизна Формана. _Roles:_ кривизна как роль (положит./отриц.). _Rules:_ k4_positive; star_negative; chain_flat. _P4:_ кривизна Формана точна над Q (Element).
-- **Classical counterpart.** Forman/Ollivier-style combinatorial curvature on a graph (positive for cliques, negative for stars, flat for chains) is standard discrete geometry; NEW: nothing — exact Q Forman curvature for K4/triangle/star/chain.
-- **Tags.** physics, curvature, graph, exposition
-
-**Lemmas (14):**
-
-| name | kind | role |
-|---|---|---|
-| `degree common_neighbors forman_curvature chain_flat k4_curvature/positive tri_positive star_curvature/negative` | Definition/Lemma | кривизна Формана: клика+, звезда−, цепь плоская |
-| `chain_adj` | Definition |  |
-| `k4_adj` | Definition |  |
-| `tri_adj` | Definition |  |
-| `star_adj` | Definition |  |
-| `chain_degree_interior` | Lemma |  |
-| `chain_degree_boundary` | Lemma |  |
-| `chain_boundary_curvature` | Lemma |  |
-| `k4_degree` | Lemma |  |
-| `k4_common` | Lemma |  |
-| `tri_curvature` | Lemma |  |
-| `star_center_degree` | Lemma |  |
-| `star_leaf_degree` | Lemma |  |
-| `flat_means_no_triangles` | Lemma |  |
-
-**Key lemmas (deep):**
-
-- **`star_negative`** - Кривизна Формана: клика K4 положительна, звезда отрицательна, цепь плоская над Q — дискретная кривизна из distinction-графа. Element-сторона (как DiscreteGaussBonnet). _(curvature, forman, graph)_
-
-**Uniqueness - score 1 (exposition).** Кривизна Формана над Q (клика+, звезда−, цепь плоская).
-> _Caveat:_ Комбинаторная кривизна стандартна; ценность — связь с distinction-графом.
 
 ---
 

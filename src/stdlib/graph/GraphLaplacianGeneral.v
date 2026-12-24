@@ -27,7 +27,7 @@
 From Stdlib Require Import PeanoNat QArith Lqa Lia List Bool Setoid Morphisms.
 From ToS Require Import stdlib.Graph.
 From ToS Require Import stdlib.FiniteSums.
-From ToS Require Import stdlib.graph.GraphReachability.
+From ToS Require Import stdlib.GraphReachability.
 Import ListNotations.
 Open Scope Q_scope.
 

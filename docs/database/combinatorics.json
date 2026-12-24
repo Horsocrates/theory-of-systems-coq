@@ -1723,7 +1723,7 @@
       "ToS: cs.RamseyBoundary",
       "ToS: combinatorics.FiniteRamsey",
       "ToS: stdlib.Graph",
-      "ToS: stdlib.graph.GraphReachability"
+      "ToS: stdlib.GraphReachability"
     ],
     "err": {
       "elements": "конечные семейства конечных списков множеств S_0..S_{n-1}; 2-раскраски полных графов K_8 (граф Вагнера) и K_9; конечные списочные графы stdlib.Graph.",
