@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**36 files / 832 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=12 / s1=18 / s0=0
+**36 files / 799 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=12 / s1=18 / s0=0
 
 ---
 
@@ -522,39 +522,42 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Full NS regularity over Q (per-mode, CONDITIONAL)**
 
-- **Topic.** navier_stokes_regularity, per-mode bound stronger than energy, the key inequality driving regularity, the millennium regularity chain, 'argument is elementary'.
+- **Topic.** navier_stokes_regularity, regularity_per_mode, regularity_boundary_controlled: initial data with decay C0/k, C0 <= nu/C_B, lie in the region, and at its boundary the forcing bound is at most the damping; the millennium regularity chain collects these facts. No statement is about a trajectory in time. Thirteen statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
 - **Role.** NS (full regularity, conditional). Self-contained but rests on TriadicInteraction's coupling bound.
-- **Counts.** Qed 25 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.ProcessNS
-- **E/R/R.** _Elements:_ per-mode оценки; цепь регулярности. _Roles:_ полная регулярность как роль (УСЛОВНАЯ). _Rules:_ key_inequality_drives_regularity; millennium_regularity_chain. _P4:_ полная регулярность собрана как per-mode процесс над Q — но УСЛОВНА (опирается на B_coeff_bounded).
+- **E/R/R.** _Elements:_ per-mode оценки; цепь регулярности. _Roles:_ полная регулярность как роль (УСЛОВНАЯ). _Rules:_ navier_stokes_regularity; millennium_regularity_chain. _P4:_ полная регулярность собрана как per-mode процесс над Q — но УСЛОВНА (опирается на B_coeff_bounded).
 - **Classical counterpart.** The full (conditional) NS regularity chain (per-mode bound, self-consistency, the millennium statement) is the target theorem; NEW: only the per-mode/process framing — but the result is CONDITIONAL (rests on the coupling bound).
 - **Tags.** navier-stokes, full-regularity, conditional, methods
 - **Notes.** Conditional on TriadicInteraction's load-bearing axiom B_coeff_bounded; NOT an unconditional Millennium solution. Imports note (hand-written, moved from the imports field 2026-12-23): TriadicInteraction (coupling bound).
 
-**Lemmas (20):**
+**Lemmas (23):**
 
 | name | kind | role |
 |---|---|---|
-| `navier_stokes_regularity key_inequality_drives_regularity per_mode_is_stronger millennium_regularity_chain millennium_statement argument_is_elementary full_regularity_main` | Theorem | per-mode регулярность, millennium-цепь |
-| `regularity_implies_energy_bound` | Theorem |  |
-| `regularity_enstrophy_bound` | Theorem |  |
+| `navier_stokes_regularity millennium_regularity_chain millennium_statement full_regularity_main` | Theorem | per-mode регулярность, millennium-цепь |
+| `regularity_implies_energy_bound` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `regularity_enstrophy_bound` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `regularity_per_mode` | Theorem |  |
 | `regularity_boundary_controlled` | Theorem |  |
-| `energy_can_be_large` | Theorem |  |
-| `our_approach_avoids_wall` | Theorem |  |
+| `energy_can_be_large` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `our_approach_avoids_wall` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `self_consistency_well_defined` | Theorem |  |
 | `low_mode_count` | Definition |  |
 | `low_mode_count_positive` | Lemma |  |
 | `high_modes_in_region` | Theorem |  |
-| `low_modes_finite` | Theorem |  |
+| `low_modes_finite` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `low_modes_energy_bounded` | Theorem |  |
-| `smooth_always_finite_energy` | Theorem |  |
+| `smooth_always_finite_energy` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `general_smooth_regularity` | Theorem |  |
-| `rescaled_always_in_R` | Theorem |  |
-| `millennium_enstrophy_bounded` | Theorem |  |
-| `millennium_partial_enstrophy` | Theorem |  |
-| `regularity_process_view` | Theorem |  |
+| `rescaled_always_in_R` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `millennium_enstrophy_bounded` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `millennium_partial_enstrophy` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `regularity_process_view` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `uniform_in_K` | Theorem |  |
+| `per_mode_is_stronger` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `key_inequality_drives_regularity` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `argument_is_elementary` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
@@ -681,40 +684,47 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Honest assessment over Q: the NS wall is structural (the alpha gap)**
 
-- **Topic.** Three faces of the wall (alpha sharp, per-mode threshold, RDT failure), Young/CS/interpolation preserve the degree, Gronwall alpha 1 vs 2, the_alpha_gap, condition is sharp, solved vs not-solved, wall_is_structural.
+- **Topic.** Inequalities of the wall: the per-mode threshold (wall_face_2_permode: for A > nu/C_B the forcing C_B*A^2 exceeds the damping nu*A; at_threshold), the shifted amplitude (wall_face_3_rdt, rdt_excess_grows), their conjunction (wall_is_structural, honest_assessment_main). Equivalence of the formulations is not proved. Twenty statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
 - **Role.** NS (honest meta-assessment). Self-contained.
-- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.GronwallAnalysis; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.TransientClosure
-- **E/R/R.** _Elements:_ три грани стены; alpha-gap. _Roles:_ оценка как честная роль (стена структурна). _Rules:_ the_alpha_gap; condition_is_sharp; wall_is_structural. _P4:_ ★ NS-стена СТРУКТУРНА (the_alpha_gap, alpha=2 sharp); честно: что решено (2D/условно) vs не решено (3D безусловно).
+- **E/R/R.** _Elements:_ три грани стены; alpha-gap. _Roles:_ оценка как честная роль (стена структурна). _Rules:_ wall_face_2_permode; wall_face_3_rdt; wall_is_structural. _P4:_ ★ NS-стена СТРУКТУРНА (the_alpha_gap, alpha=2 sharp); честно: что решено (2D/условно) vs не решено (3D безусловно).
 - **Classical counterpart.** An honest assessment of the NS regularity 'wall' (the alpha-gap, three faces, what is/isn't solved) is meta-commentary; NEW is only the explicit honest ledger: the wall is STRUCTURAL, alpha=2 sharp, the alpha gap named, conditional vs unconditional.
 - **Tags.** navier-stokes, wall, alpha-gap, honest, synthesis
 
-**Lemmas (18):**
+**Lemmas (25):**
 
 | name | kind | role |
 |---|---|---|
-| `wall_face_1_alpha alpha_two_sharp the_alpha_gap condition_is_sharp solved_results not_solved p4_contribution wall_is_structural honest_assessment_main` | Theorem | ★ три грани стены, alpha-gap, структурность |
+| `wall_is_structural honest_assessment_main` | Theorem | ★ три грани стены, alpha-gap, структурность |
 | `wall_face_2_permode` | Theorem |  |
-| `threshold_exact` | Theorem |  |
+| `threshold_exact` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `at_threshold` | Theorem |  |
 | `wall_face_3_rdt` | Theorem |  |
-| `rdt_failure_quantitative` | Theorem |  |
+| `rdt_failure_quantitative` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 | `rdt_excess_grows` | Theorem |  |
-| `three_faces_one_wall` | Theorem |  |
-| `young_preserves_degree` | Theorem |  |
-| `cauchy_schwarz_preserves` | Theorem |  |
-| `interpolation_preserves` | Theorem |  |
-| `gronwall_alpha_2` | Theorem |  |
-| `gronwall_alpha_1` | Theorem |  |
-| `need_cancellation` | Theorem |  |
-| `condition_type` | Theorem |  |
-| `vs_small_energy` | Theorem |  |
-| `vs_prodi_serrin` | Theorem |  |
-| `conditional_result_gives` | Theorem |  |
+| `three_faces_one_wall` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `young_preserves_degree` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `cauchy_schwarz_preserves` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `interpolation_preserves` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `gronwall_alpha_2` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `gronwall_alpha_1` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `need_cancellation` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `condition_type` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `vs_small_energy` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `vs_prodi_serrin` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `conditional_result_gives` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `wall_face_1_alpha` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `alpha_two_sharp` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `the_alpha_gap` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `condition_is_sharp` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `solved_results` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `not_solved` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
+| `p4_contribution` | (deleted) | December 2026: a statement that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement, DELETED from src (author's answer 652-A); qed updated |
 
 **Key lemmas (deep):**
 
-- **`wall_is_structural`** - ★ NS-стена СТРУКТУРНА: alpha=2 (квадратичная стена) sharp, the_alpha_gap назван точно, three faces одной стены. Честный реестр: что доказано (безусловное 2D/энергия, условное 3D) vs что НЕ решено (безусловное 3D). Образец честности проекта. _(navier-stokes, wall, alpha-gap, honest)_
+- **`wall_is_structural`** - Конъюнкция двух неравенств: при A > ν/C_B вынуждение C_B·A² больше затухания ν·A; (C₀ + ν/C_B)² > (ν/C_B)² при C₀ > 0. Равносильность трёх формулировок «стены» в файле не доказана. 24.12.2026: двадцать утверждений о знаке чисел и развёртки определений (the_alpha_gap, condition_is_sharp, alpha_two_sharp и другие) сняты (ответ автора 652-А). _(navier-stokes, wall, alpha-gap, honest)_
 
 **Uniqueness - score 3 (synthesis+observation).** Честная оценка NS-стены над Q: стена СТРУКТУРНА (alpha=2 sharp, the_alpha_gap), три грани, явно solved (2D/условно) vs not-solved (3D безусловно).
 > _Caveat:_ НЕ решение Millennium NS; ценность — машинно-точная честная самооценка структурной стены + P4-вклад.

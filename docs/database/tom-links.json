@@ -90842,7 +90842,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "HonestAssessment.v: 26 теорем о положительности и сравнении чисел (например, not_solved, :339: (C_0 + A)^2 > A^2); что задача открыта, сказано в комментариях файла.",
-  "file_sha": "d3872467b3a715e20ce749cab21ccd6953a4b50f"
+  "file_sha": "1f1e0ce391bb5f45c1299acffb83583909504376"
  },
  {
   "batch": "audit-part-09",
