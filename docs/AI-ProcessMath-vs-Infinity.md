@@ -295,7 +295,7 @@ H1 как ИИ-зазора, а не в новой математике.
 | C | `src/RiemannIntegration.v` | `riemann_sum`, `riemann_sum_const/add/scale` | конструктивно над ℚ (общий ∫ = надстройка) |
 | D | `src/CauchyReal.v` | `is_cauchy`, `CauchySeq`, `cauchy_equiv`; `RealProcess := nat→Q` | конструктивно над ℚ |
 | E | `src/foundation/ERRHilbertProcess.v` | `dimension_unbounded`, `no_finite_completion`, `completion_demands_actualization` | 5 Qed, 0 Adm, **0 аксиом** |
-| E | `src/process_qm/HilbertAsProcess.v` | Hilbert = процесс {ℚ^N}; `src/physics/QObservable.v` (observable = `nat→QMat`) | 10 Qed, 0 ax |
+| E | `src/process_qm/HilbertAsProcess.v` | Hilbert = процесс {ℚ^N}; `src/linalg/QObservable.v` (observable = `nat→QMat`) | 10 Qed, 0 ax |
 | F | **`src/stdlib/WidthProcessKernel.v`** | `Theta`/`ksum`/`rpow`, `ksum_geom` (закр. форма), `Theta_grows`, `infinite_width_never_reached`, `width_unbounded`, `width_kernel_boundary` | 9 Qed, 0 Adm, **0 аксиом** (verified; структурно, не архит. NTK) |
 
 Опорные внешние первоисточники ИИ-стороны — по каталогу `AI_infinity_research_1.md` (Vaswani 2017; Jacot 2018;

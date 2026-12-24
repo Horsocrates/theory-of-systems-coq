@@ -151,7 +151,7 @@
 
 ```
 ★★★ Second law from L5 (no Past Hypothesis needed)
-     FILES: src/stdlib/foundations/SecondLaw.v (12 Qed),
+     FILES: src/stdlib/SecondLaw.v (12 Qed),
             DoublyStochastic.v (14 Qed), MajorizationSchur.v (18 Qed)
      CHAIN: L1→doubly stochastic→majorization→Schur→S↑
 ★★★ S = k·ln(2)·|D(K)| exact (from binarity L2+L3)

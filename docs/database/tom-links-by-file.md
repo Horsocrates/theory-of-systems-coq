@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 753; записей с файлом: 9223.**
+**Файлов формализации, названных в проверенных главах: 743; записей с файлом: 9209.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -119,7 +119,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2125 | `src/CoordinateIntegersLaws.v` | 12 | 1 | 0 |
 | 94 | `src/Countability_Q.v` | 94 | 7 | 0 |
 | — | `src/CountabilityQValues.v` | 12 | 3 | 0 |
-| 96 | `src/crown/CompressionIsPhysics.v` | 2 | 1 | 0 |
 | 97 | `src/cs/BoundaryDecidability.v` | 12 | 3 | 0 |
 | 1858 | `src/cs/BoundaryDichotomy.v` | 4 | 1 | 0 |
 | 2136 | `src/cs/BoundedHalting.v` | 5 | 1 | 0 |
@@ -183,8 +182,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1960 | `src/foundation/BitStringCount.v` | 17 | 1 | 0 |
 | 1922 | `src/foundation/CantorNormalForm.v` | 16 | 3 | 0 |
 | 1919 | `src/foundation/CausalHistoryP4.v` | 4 | 2 | 0 |
-| 1842 | `src/foundation/CayleyFourierMassBridge.v` | 3 | 1 | 0 |
-| 1845 | `src/foundation/CayleyGeometrySpectralBridge.v` | 3 | 1 | 0 |
 | 198 | `src/foundation/ConnectionClosesGap.v` | 2 | 1 | 0 |
 | 199 | `src/foundation/ContinuumLimitIsReal.v` | 1 | 1 | 0 |
 | 1962 | `src/foundation/CountingPresence.v` | 24 | 2 | 0 |
@@ -196,7 +193,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 227 | `src/foundation/DiscriminantCompleteEigenvalue.v` | 1 | 1 | 0 |
 | 228 | `src/foundation/Distinction.v` | 163 | 14 | 0 |
 | 1965 | `src/foundation/DistinctionCoDefinition.v` | 48 | 9 | 0 |
-| 229 | `src/foundation/DistinctionProcess.v` | 1 | 1 | 0 |
 | 1966 | `src/foundation/DistinctionSideRole.v` | 11 | 2 | 0 |
 | 1846 | `src/foundation/DoublyStochasticForkBridge.v` | 2 | 1 | 0 |
 | 234 | `src/foundation/DynamicBoundaryLPO.v` | 6 | 6 | 0 |
@@ -243,14 +239,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 315 | `src/foundation/LevelStructure.v` | 1 | 1 | 0 |
 | 316 | `src/foundation/LiouvilleBeyondAlgebraic.v` | 4 | 1 | 0 |
 | 1915 | `src/foundation/LiouvilleTranscendence.v` | 14 | 3 | 0 |
-| 321 | `src/foundation/MeasurementSynthesis.v` | 1 | 1 | 0 |
 | 2060 | `src/foundation/MetaPairStrength.v` | 11 | 4 | 0 |
 | 328 | `src/foundation/MonicRationalRoot.v` | 5 | 3 | 0 |
 | 330 | `src/foundation/NestedDimensionsOpenTower.v` | 1 | 1 | 0 |
 | 331 | `src/foundation/NestedDistinction.v` | 1 | 1 | 0 |
 | 1847 | `src/foundation/NormFormTowerBridge.v` | 4 | 1 | 0 |
 | 335 | `src/foundation/NumberIsVolume.v` | 1 | 1 | 0 |
-| 337 | `src/foundation/ObserverCompressor.v` | 2 | 1 | 0 |
 | 2232 | `src/foundation/OneDoseOfOmniscience.v` | 5 | 1 | 0 |
 | 2230 | `src/foundation/OpenGameStrategies.v` | 9 | 2 | 0 |
 | 341 | `src/foundation/Ordinal.v` | 16 | 5 | 0 |
@@ -287,7 +281,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 396 | `src/foundation/StatusFromERR.v` | 4 | 1 | 0 |
 | 2065 | `src/foundation/StatusMechanism.v` | 10 | 1 | 0 |
 | 2066 | `src/foundation/StructuralPath.v` | 25 | 3 | 0 |
-| 1843 | `src/foundation/ThreeFifthsUnification.v` | 2 | 1 | 0 |
 | 2067 | `src/foundation/TotalityNow.v` | 4 | 2 | 0 |
 | 2228 | `src/foundation/TowerOfFloors.v` | 21 | 3 | 0 |
 | 407 | `src/foundation/TransfiniteInduction.v` | 3 | 1 | 0 |
@@ -308,7 +301,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2113 | `src/geometry/FiniteRotationSubgroups.v` | 9 | 3 | 0 |
 | — | `src/geometry/FormanCurvatureFamilies.v` | 8 | 2 | 0 |
 | — | `src/geometry/GeodesicDeviation.v` | 9 | 2 | 0 |
-| 667 | `src/geometry/GraphCurvature.v` | 10 | 3 | 0 |
+| 667 | `src/geometry/GraphCurvature.v` | 11 | 3 | 0 |
 | — | `src/geometry/LatticePick.v` | 16 | 2 | 0 |
 | — | `src/geometry/LatticeRegularPolygons.v` | 13 | 2 | 0 |
 | — | `src/geometry/LieAlgebraCayleyBridge.v` | 33 | 3 | 0 |
@@ -419,7 +412,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2169 | `src/numbertheory/PrimesAsAlgorithm.v` | 15 | 1 | 0 |
 | 2172 | `src/numbertheory/PsiExpLcm.v` | 6 | 2 | 0 |
 | 655 | `src/numbertheory/VonMangoldt.v` | 6 | 2 | 0 |
-| 668 | `src/physics/HarmonicOscillator.v` | 1 | 1 | 0 |
 | 1838 | `src/PolyTimesGeom.v` | 3 | 1 | 0 |
 | 689 | `src/PowerSeries.v` | 6 | 3 | 0 |
 | 690 | `src/Probability.v` | 8 | 1 | 0 |
@@ -444,7 +436,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 728 | `src/process/ProcessCompactSpectral.v` | 6 | 2 | 0 |
 | — | `src/process/ProcessConvergenceTheorems.v` | 42 | 2 | 0 |
 | 734 | `src/process/ProcessCore.v` | 69 | 26 | 0 |
-| 1929 | `src/process/ProcessCyclotomicFFTCompression.v` | 51 | 3 | 0 |
+| 1929 | `src/process/ProcessCyclotomicFFTCompression.v` | 53 | 4 | 0 |
 | 745 | `src/process/ProcessDCT.v` | 15 | 2 | 0 |
 | 748 | `src/process/ProcessDerivative.v` | 27 | 3 | 0 |
 | 749 | `src/process/ProcessDerivedVsConsistent.v` | 8 | 1 | 0 |
@@ -614,7 +606,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1119 | `src/stdlib/Combinatorics.v` | 3 | 1 | 0 |
 | 1910 | `src/stdlib/CombinatoricsExt.v` | 12 | 1 | 0 |
 | 1128 | `src/stdlib/complexity/Informativeness.v` | 1 | 1 | 0 |
-| 1137 | `src/stdlib/ComplexOscillator.v` | 1 | 1 | 0 |
 | 1140 | `src/stdlib/compression/CompressionPipeline.v` | 3 | 1 | 0 |
 | 1145 | `src/stdlib/compression/SpectralCompression.v` | 1 | 1 | 0 |
 | 1146 | `src/stdlib/compression/VerifiedHuffman.v` | 3 | 1 | 0 |
@@ -671,7 +662,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1421 | `src/stdlib/NivenGeneral.v` | 4 | 2 | 0 |
 | 1422 | `src/stdlib/NivenRationalCosine.v` | 5 | 2 | 0 |
 | 1424 | `src/stdlib/ODE.v` | 2 | 1 | 0 |
-| 1434 | `src/stdlib/OscillatorRational.v` | 1 | 1 | 0 |
 | 1442 | `src/stdlib/PellDichotomy.v` | 3 | 1 | 0 |
 | 1453 | `src/stdlib/PickTheorem.v` | 8 | 2 | 0 |
 | 1466 | `src/stdlib/PiRandomWalk.v` | 1 | 1 | 0 |
@@ -3148,15 +3138,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #96 — `src/crown/CompressionIsPhysics.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 138 | верно | упоминание файла; проверено существование |
-| `compression_is_physics_synthesis` (134) | Theorem | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 138 | верно | Формулировка сверена с файлом (CompressionIsPhysics.v:164): Theorem compression_is_physics_synthesis : (* Dictionary complete *) cpd_signal_is_field the_dictionary /\ (* Compression = PhysicalProcess *) pp_N compression_process = 4%nat /\ (* Same energy function *) (forall f N, physics_energy f N = compression_energy f N) /\ (* Same graph sizes *) pp_N sound По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-
----
-
 ## #97 — `src/cs/BoundaryDecidability.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -4224,26 +4205,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #1842 — `src/foundation/CayleyFourierMassBridge.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ |  | все 10 объявлений файла (PA.v): Closed under the global context | XII.4 Алгебра Ли и инфинитезимальная структура, стр. 180 | верно | В файле 9 строк Qed; файл лежит в src/foundation/. |
-| `cayley_fourier_is_mass` (67) | Theorem | Closed under the global context | XII.4 Алгебра Ли и инфинитезимальная структура, стр. 180 | верно | Theorem cayley_fourier_is_mass : forall lambda, cayley_eigenvalue lambda == Re_cayley lambda (:67) — равенство двух определений с одной и той же правой частью (4 − λ·λ)/(4 + λ·λ) (analysis/FourierCayleyConnection.v:37, lattice/MassFromSpectrum.v:34); доказано reflexivity, равны и сами функции по определению (пробный файл). «Фурье» и «масса» — имена этих определений. Страница называет это наблюдением, не новой теоремой. Closed under the global context. |
-| `lattice_masses_pythagorean` (133) | Theorem | Closed under the global context | XII.4 Алгебра Ли и инфинитезимальная структура, стр. 180 | верно | Theorem lattice_masses_pythagorean (:133) — конъюнкция шести вычислений: Re_cayley 4, 8, 12 равны −3/5, −15/17, −35/37 и три целочисленных равенства 3²+4²=5², 15²+8²=17², 35²+12²=37². Closed under the global context. |
-
----
-
-## #1845 — `src/foundation/CayleyGeometrySpectralBridge.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ |  | все 7 объявлений файла (PA.v): Closed under the global context | XII.4 Алгебра Ли и инфинитезимальная структура, стр. 180 | верно | В файле 6 строк Qed. «Лежит на SO(2,ℚ)» — лемма spectral_point_on_circle (:56): Re_cayley λ · Re_cayley λ + cayley_im λ · cayley_im λ == 1 при посылке ~ (4 + λ·λ == 0); посылка выполнена при всяком рациональном λ (пробный файл, four_plus_sq_nz). |
-| `spectral_composes_in_SO2Q` (70) | Theorem | Closed under the global context | XII.4 Алгебра Ли и инфинитезимальная структура, стр. 180 | верно | Theorem spectral_composes_in_SO2Q (:70): при ~ (4 + λ·λ == 0) и x·x + y·y == 1 произведение точки (Re_cayley λ, cayley_im λ) на (x, y) лежит на окружности; доказана применением rotation_compose_closed. Предиката SO2Q (algebra/NormTowerUnits.v:147) в утверждении нет: «SO(2,ℚ)» здесь значит «точка единичной окружности». Closed under the global context. |
-| `mass_4_is_rotation` (92) | Theorem | Closed under the global context | XII.4 Алгебра Ли и инфинитезимальная структура, стр. 180 | верно | Theorem mass_4_is_rotation (:92) — конъюнкция пяти вычисленных равенств при λ = 4: Re_cayley 4 == −3/5, cayley_im 4 == 4/5, совпадение с (1−2·2)/(1+2·2) и (2·2)/(1+2·2), сумма квадратов равна 1. Страница называет это наблюдением. Closed under the global context. |
-
----
-
 ## #198 — `src/foundation/ConnectionClosesGap.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -4578,14 +4539,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `absent_iff_not_codefined` (454) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 722 | верно | Внесено 13.11 по слову автора («это не ограничение ТоС, а самой логики — различие либо есть, либо нет; и так же возможен потенциал для различия; других вариантов по построению нет»). absent_iff_not_codefined : ~ actual_on p n <-> ~ (n <-> ~ p). Closed under the global context. |
 | `no_partial_distinction` (467) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 726 | верно | Внесено 13.11 по слову автора («это не ограничение ТоС, а самой логики — различие либо есть, либо нет; и так же возможен потенциал для различия; других вариантов по построению нет»). no_partial_distinction : ~ (potential_on p n /\ ~ actual_on p n). Closed under the global context. |
 | `no_partial_distinction` (467) | Theorem | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1863 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/DistinctionCoDefinition.v:467: Theorem no_partial_distinction : forall p n : Prop, ~ (potential_on p n /\ ~ actual_on p n). |
-
----
-
-## #229 — `src/foundation/DistinctionProcess.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ |  |  | I.7 Онтологическое ядро сквозные мотивы, стр. 743 | верно | `distinction_sharpness K := K/(K+1)` (:41), `coherence K := 1/(K+1)` (:81) — две функции номера шага; запись `Distinction` в утверждения файла не входит. Доказано: значения при K = 0, 1, 2, положительность, сумма равна 1 (`coherence_plus_sharpness`, :104), порог 1/5 на шаге 9; общая теорема о завершении для любого eps оставлена под `Abort` (:139–151). 17 Qed, все утверждения — Closed under the global context. |
 
 ---
 
@@ -5296,14 +5249,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #321 — `src/foundation/MeasurementSynthesis.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ |  |  | I.7 Онтологическое ядро сквозные мотивы, стр. 743 | верно | `is_quantum K := 1/2 < coherence K` (:80), `is_classical K := coherence K <= 1/2` (:83); доказано `is_quantum 0`, `is_classical 2`, `coherence 1 == 1/2`. Слово «формулирует» точно: мост задан порогом 1/2 на функции 1/(K+1). 8 Qed, все утверждения — Closed under the global context. |
-
----
-
 ## #2060 — `src/foundation/MetaPairStrength.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -5366,15 +5311,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | II.1 Первичность единицы, стр. 1936 | верно | упоминание файла; проверено существование Цитата приведена к странице 24.12.2026: упоминание второго файла убрано (ответ автора на вопрос 607-А; исключение 15 из заморозки). |
-
----
-
-## #337 — `src/foundation/ObserverCompressor.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 138 | верно | упоминание файла; проверено существование |
-| `observer_compressor_synthesis` (188) | Theorem | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 138 | верно | Формулировка сверена с файлом (ObserverCompressor.v:188): Theorem observer_compressor_synthesis : (* 1. Born = energy conservation *) born_prob (1#4) 1 + born_prob (1#4) 1 + born_prob (1#4) 1 + born_prob (1#4) 1 == 1 /\ (* 2. Measurement = truncation to one mode *) truncate_to_one impulse_pp 0 0%nat == 1 /\ truncate_to_one impulse_pp 0 1%nat == 0 /\ (* 3.  По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
 
 ---
 
@@ -6209,15 +6145,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #1843 — `src/foundation/ThreeFifthsUnification.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ |  | все 5 объявлений файла (PA.v): Closed under the global context | XII.4 Алгебра Ли и инфинитезимальная структура, стр. 180 | верно | В файле 5 строк Qed; файл лежит в src/foundation/. |
-| `three_fifths_unification` (85) | Theorem | Closed under the global context | XII.4 Алгебра Ли и инфинитезимальная структура, стр. 180 | верно | Theorem three_fifths_unification (:85) — конъюнкция шести утверждений о числе 3/5: U00 == cayley_eigenvalue 1, (3#5) == cayley_eigenvalue 1, (3/5)² + (4/5)² == 1 в двух записях, 3²+4²=5², U00 + U01 ≠ 1. «Прочтение Борна» — постоянная U00 := 3#5 (physics/BornRuleFromUnitarity.v:32), «прочтение Шрёдингера» — литерал 3#5 (файл process/ProcessSchrodingerEvolution.v не подключён). Страница называет это наблюдением. Closed under the global context. |
-
----
-
 ## #2067 — `src/foundation/TotalityNow.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -6687,6 +6614,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XII.6 Синтез и карта границ, стр. 135 | верно | Запись добавлена 24.12.2026 (ответ автора на вопрос 610-А; исключение 23 из заморозки): файл перенесён в `src/geometry/` на шаге 4 развязки; все 22 объявления файла — Closed under the global context. |
 | _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | упоминание файла; проверено существование |
 | `forman_curvature` (35) | Definition | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | Definition forman_curvature (adj : nat -> list nat) (u v : nat) : Z := 4 - deg u - deg v + 3 * (число общих соседей) (:35); degree (:30), common_neighbors (:32). Граф — функция смежности nat -> list nat без условий. |
 | `forman_curvature` (35) | Definition | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | Формула совпадает с определением (:35). Файл лежит в src/physics/. Closed under the global context. |
@@ -8615,14 +8543,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #668 — `src/physics/HarmonicOscillator.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | VIII.5 Экспонента, линейные уравнения, применения, стр. 213 | верно | упоминание файла; проверено существование |
-
----
-
 ## #1838 — `src/PolyTimesGeom.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -9187,9 +9107,11 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `totient_divisor_sum` (249) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `xn_m1_squarefree` (716) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclotomic_master_spec` (927) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
+| `cyclotomic_master_spec` (927) | Theorem | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 165 | верно | Запись добавлена 24.12.2026 (ответ автора на вопрос 619-А; исключение 33 из заморозки): формулировка и строка взяты из записи главы VII.3 и сверены с файлом; объявление — Closed under the global context. |
 | `cyclotomic_pow2_succ` (1080) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclotomic_pow2_succ` (1080) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 228 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `cyclotomic_concrete_catalog` (1139) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
+| `cyclotomic_concrete_catalog` (1139) | Lemma | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 165 | верно | Запись добавлена 24.12.2026 (ответ автора на вопрос 619-А; исключение 33 из заморозки): формулировка и строка взяты из записи главы VII.3 и сверены с файлом; объявление — Closed under the global context. |
 | `cyclotomic_palindromic` (1346) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclo_scalar_inj` (1571) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclo_geom_sum_zero` (1705) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
@@ -13015,14 +12937,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #1137 — `src/stdlib/ComplexOscillator.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | VIII.5 Экспонента, линейные уравнения, применения, стр. 213 | верно | упоминание файла; проверено существование |
-
----
-
 ## #1140 — `src/stdlib/compression/CompressionPipeline.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -13756,14 +13670,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VIII.1 Задача Коши и решение как процесс, стр. 313, 316 | верно | упоминание файла; проверено существование |
 | `ODE` (33) | Record | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 313 | верно | Record ODE := mkODE { ode_f; ode_x0; ode_h } (:33); в файле 22 Qed, строк Admitted, Axiom, Parameter нет. Одноимённое объявление: Definition ODE := Q -> Q -> Q (analysis/PicardLindelof.v:31). |
-
----
-
-## #1434 — `src/stdlib/OscillatorRational.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | VIII.5 Экспонента, линейные уравнения, применения, стр. 213 | верно | упоминание файла; проверено существование |
 
 ---
 
