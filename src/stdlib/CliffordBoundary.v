@@ -1,7 +1,7 @@
 (** * CliffordBoundary.v — direction ①, first brick: the real Pauli gates close,
       one rational rotation does not. X, Z and XZ have finite order (the
       ℚ-finite-actual core); the 3-4-5 rotation has no period (a role-limit).
-      Conjecture, not proved: closes-finitely ⟺ Clifford ⟺ classically simulable.
+      Not proved (a conjecture): closes-finitely ⟺ Clifford ⟺ classically simulable.
 
     Elements: the real single-qubit Pauli/Clifford matrices I, X, Z, XZ over ℚ
     Roles:    "Clifford" = the finite gate group that CLOSES (Element, classically
