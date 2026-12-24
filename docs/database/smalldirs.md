@@ -2,7 +2,7 @@
 
 _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**49 files / 693 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=29 / s1=16 / s0=0
+**49 files / 693 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=28 / s1=17 / s0=0
 
 ---
 
@@ -380,7 +380,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 
 ---
 
-## #132 - `src/error_correction/CodeFromGraph.v` - score 2 (methods)
+## #132 - `src/error_correction/CodeFromGraph.v` - score 1 (exposition)
 
 **Codes from a graph over Q: repetition/Hamming, rate, distance, Singleton**
 
@@ -404,7 +404,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **`compression_ec_duality`** - Дуальность сжатия и коррекции ошибок (rate vs distance) над Q + граница Синглтона — корректная картина теории кодирования. Связь с crown/CompressionIsPhysics. Стандартное содержание. _(coding, singleton, compression-duality)_
 
-**Uniqueness - score 2 (methods).** Коды из графа над Q: повторение/Хэмминг, скорость/расстояние, дуальность сжатие↔коррекция, граница Синглтона.
+**Uniqueness - score 1 (exposition).** Сравнения вписанных чисел двух кодов (повторение и Хэмминг): скорости 1/3 и 4/7, расстояние 3, граница Синглтона на этих числах. Сами коды и графы в файле не заданы.
 > _Caveat:_ Коды Хэмминга и граница Синглтона — учебная теория кодирования; вклад — Q-инстанс, не новый результат.
 
 ---
