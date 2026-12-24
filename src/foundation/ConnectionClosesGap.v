@@ -7,7 +7,7 @@
               indivisible dynamics (from L5)
     RULES:    Zero-Gate checks structural completeness;
               Gtotal = gERR AND gLevels AND gOrder
-    STATUS:   35 Qed, 0 Admitted, 0 axioms *)
+    STATUS:   32 Qed, 0 Admitted, 0 axioms *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List Bool.
 From Stdlib Require Import Lqa.
@@ -76,7 +76,7 @@ Qed.
     At theta = 1:
       U = [[3/5, -4/5], [4/5, 3/5]]
     (The Cayley transform itself is computed in GraphUnitary.v and GraphTransitionN2.v;
-     in this file the numbers are written in.  The tie: Part 7.)
+     in this file the numbers are written in.  The tie: GraphTransitionN2.v.)
 
     |U|^2 componentwise:
       Gamma = [[9/25, 16/25], [16/25, 9/25]]
@@ -115,7 +115,7 @@ Qed.
 (** PART 3: SUMS OF 4/9, 4/9, 1/9 (THE READING: N=3 CAYLEY)      *)
 (** ============================================================ *)
 
-(** For N=3 with the chain graph 0 - 1 - 2 (the matrix M_3 of GraphUnitary.v; the tie: Part 7):
+(** For N=3 with the chain graph 0 - 1 - 2 (the matrix M_3 of GraphUnitary.v; the tie: GraphTransitionN2.v):
     the Cayley transform is the orthogonal matrix U_3 (in this file the numbers are written in):
       U = [[2/3, -2/3, 1/3],
            [2/3,  1/3, -2/3],
@@ -286,17 +286,15 @@ Proof.
   - exact paths_indivisible.
 Qed.
 
-(** Theorem count of Parts 1-6: 27 Qed, 0 Admitted (the line said 18).  Part 7 adds 8. *)
+(** Theorem count of Parts 1-6: 27 Qed, 0 Admitted (the line said 18).  Part 7 adds 5; three more stand in GraphTransitionN2.v. *)
 
 (** ============================================================ *)
 (** PART 7: WHAT THE FORMULAS OF THIS FILE HOLD                  *)
 (** ============================================================ *)
 
-(** (December 2026.)  The graph files are named without Import: the last three theorems of the
-    first group tie their matrices to the numbers written into this file. *)
-From ToS Require foundation.UnistochasticFromGraph.
-From ToS Require foundation.GraphUnitary.
-From ToS Require foundation.GraphTransitionN2.
+(** (December 2026.)  The three theorems that tie the numbers written into this file to the
+    matrices of the graph files stand in GraphTransitionN2.v since 24.12.2026, unchanged: they
+    name no object of this file.  This file imports Stdlib only. *)
 
 (** A doubly stochastic 2 x 2 table is one number: the entry b, between 0 and 1.  The two tables
     of Parts 1 and 2 are its values at 1/2 and at 16/25. *)
@@ -322,45 +320,12 @@ Proof.
   intros a b c d Ha Hb Hc Hd R0 R1 U. unfold is_DS_2x2. repeat split; lra.
 Qed.
 
-(** The tie of the numbers 9/25, 16/25 to the graph: they are the transition table of
-    GraphTransitionN2.v at theta = 1, the entrywise square of the Cayley matrix of the graph. *)
-Theorem the_written_in_2x2_table_is_the_graph_transition_at_one :
-  GraphTransitionN2.Gamma_graph 1 0%nat 0%nat == 9 # 25
-  /\ GraphTransitionN2.Gamma_graph 1 0%nat 1%nat == 16 # 25
-  /\ GraphTransitionN2.Gamma_graph 1 1%nat 0%nat == 16 # 25
-  /\ GraphTransitionN2.Gamma_graph 1 1%nat 1%nat == 9 # 25.
-Proof. repeat split; vm_compute; reflexivity. Qed.
-
-(** The numbers 4/9, 4/9, 1/9 of Part 3 are the table Gamma3 of UnistochasticFromGraph.v, the
-    entrywise square of its matrix U3. *)
-Theorem the_written_in_3x3_numbers_are_the_table_of_the_graph_file :
-  (forall i j : nat, UnistochasticFromGraph.Gamma3 i j
-     == UnistochasticFromGraph.gamma_of UnistochasticFromGraph.U3 i j)
-  /\ UnistochasticFromGraph.Gamma3 0%nat 0%nat == 4 # 9
-  /\ UnistochasticFromGraph.Gamma3 0%nat 1%nat == 4 # 9
-  /\ UnistochasticFromGraph.Gamma3 0%nat 2%nat == 1 # 9
-  /\ UnistochasticFromGraph.Gamma3 1%nat 1%nat == 1 # 9
-  /\ UnistochasticFromGraph.Gamma3 1%nat 2%nat == 4 # 9
-  /\ UnistochasticFromGraph.Gamma3 2%nat 2%nat == 4 # 9.
-Proof.
-  split; [ exact UnistochasticFromGraph.Gamma3_is_gamma_of_U3 | ].
-  repeat split; vm_compute; reflexivity.
-Qed.
-
-(** The matrix U3 is the Cayley transform of the chain graph 0 - 1 - 2 (GraphUnitary.M_3 at
-    theta = 1), in the convention of the case N = 2:  U3 (I - M/2) = I + M/2. *)
-Definition Id3 (i j : nat) : Q := if Nat.eqb i j then 1 else 0.
-
-Theorem the_3x3_matrix_is_the_cayley_transform_of_the_chain_graph : forall i j : nat,
-  (i < 3)%nat -> (j < 3)%nat ->
-  UnistochasticFromGraph.mat_prod UnistochasticFromGraph.U3
-    (fun a b => Id3 a b - GraphUnitary.M_3 1 a b / 2) 3 i j
-  == Id3 i j + GraphUnitary.M_3 1 i j / 2.
-Proof.
-  intros i j Hi Hj.
-  destruct i as [|[|[|i']]]; destruct j as [|[|[|j']]]; try lia;
-    vm_compute; reflexivity.
-Qed.
+(** The ties of the written-in numbers to the graph stand in GraphTransitionN2.v since 24.12.2026:
+    the numbers 9/25, 16/25 are the transition table of the graph at theta = 1
+    (the_written_in_2x2_table_is_the_graph_transition_at_one); the numbers 4/9, 4/9, 1/9 are the
+    table Gamma3 of UnistochasticFromGraph.v
+    (the_written_in_3x3_numbers_are_the_table_of_the_graph_file); its matrix U3 is the Cayley
+    transform of the chain graph (the_3x3_matrix_is_the_cayley_transform_of_the_chain_graph). *)
 
 (** What the predicate indivisible reads: two lists.  A list with two different intermediate
     entries is indivisible with itself. *)
@@ -410,13 +375,13 @@ Qed.
        N: L1_DoublyStochastic.v).  That the uniform distribution is kept is the premise; L1 is
        its reading.
     4. The numbers 9/25, 16/25 are the transition table of the graph at theta = 1
-       (the_written_in_2x2_table_is_the_graph_transition_at_one).  The Cayley transform and its
+       (the_written_in_2x2_table_is_the_graph_transition_at_one, in GraphTransitionN2.v).  The Cayley transform and its
        orthogonality for every theta (N = 2) and unistochastic => doubly stochastic (any N) are
        proved in GraphUnitary.v, UnistochasticFromGraph.v, GraphTransitionN2.v.
     5. The numbers of Part 3 are the table Gamma3 of UnistochasticFromGraph.v
        (the_written_in_3x3_numbers_are_the_table_of_the_graph_file); its matrix U3 is the Cayley
-       transform of the chain graph (the_3x3_matrix_is_the_cayley_transform_of_the_chain_graph).
-       The comment of Part 3 said: cycle graph.
+       transform of the chain graph (the_3x3_matrix_is_the_cayley_transform_of_the_chain_graph);
+       both theorems stand in GraphTransitionN2.v.  The comment of Part 3 said: cycle graph.
     6. indivisible reads two lists: a list is indivisible with itself
        (a_history_with_two_intermediates_is_indivisible_with_itself); two lists through one
        intermediate entry are not (histories_through_one_intermediate_are_not_indivisible).
@@ -426,4 +391,4 @@ Qed.
        theory is a consequence of the Theory of Systems.  L1, L2, L3, L5, the connection i and
        the axioms of Barandes are in no formula of this file; the chain graph -> Cayley ->
        table -> indivisibility is carried by theorems for N = 2 in GraphTransitionN2.v.
-    PRICE: all 35 statements are closed under the global context. *)
+    PRICE: all 32 statements are closed under the global context. *)

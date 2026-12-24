@@ -151,6 +151,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ Born-показатель p; нормировка. _Roles:_ единственность показателя 2 как роль. _Rules:_ p1_exceeds_one; p4_below_one; born_rule_unique_exponent. _P4:_ ★ показатель Born = 2 ЕДИНСТВЕН (p≠2 нарушает нормировку) над Q (Element) — аргумент типа Глисона.
 - **Classical counterpart.** That the Born EXPONENT is 2 (p1 fails: exceeds 1; p4 fails: below 1) — a Gleason/unitarity-flavoured uniqueness argument — is a known result; NEW: only the constructive Q demonstration that exponents != 2 violate normalization.
 - **Tags.** physics, born-rule, exponent, methods
+- **Notes.** 24.12.2026 (ответ автора на вопрос 597-А): добавлена связка `doubly_stochastic_fork_at_the_unitary_entries` — свод `doubly_stochastic_fork` из `src/foundation/DoublyStochasticForkBridge.v` с `U00`, `U01` на месте чисел 3/5 и 4/5; доказательств 14.
 
 **Lemmas (10):**
 
@@ -159,7 +160,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 | `U00` | Definition |  |
 | `U01` | Definition |  |
 | `born_rule_p2 not_born_p1 p1_exceeds_one not_born_p4 p4_below_one born_rule_Z3 born_rule_unique_exponent` | Lemma/Theorem | ★ показатель 2 единствен (p1/p4 нарушают нормировку) |
-| `doubly_stochastic_fork_at_the_unitary_entries` | Theorem |  |
+| `doubly_stochastic_fork_at_the_unitary_entries` | Theorem | связка с foundation/DoublyStochasticForkBridge.v: пять фактов свода того файла с элементами U00, U01 на месте чисел 3/5 и 4/5 |
 | `p1_not_one` | Lemma |  |
 | `p4_not_one` | Lemma |  |
 | `not_born_p1_Z3` | Lemma |  |
