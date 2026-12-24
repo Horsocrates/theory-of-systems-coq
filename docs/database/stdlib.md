@@ -7178,7 +7178,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1238 - `src/stdlib/foundations/DoublyStochastic.v` - score 2 (methods)
+## #1238 - `src/stdlib/DoublyStochastic.v` - score 2 (methods)
 
 **The 2x2 symmetric mixing kernel T(p)=[[1-p,p],[p,1-p]] is doubly stochastic (ring on {0,1})**
 
@@ -7189,6 +7189,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ матрица T_distinction p i j (2x2 через каскад Nat.eqb на индексах 0/1, иначе 0); параметр перемешивания p:Q. _Roles:_ T = роль 'кернел перехода различения'; симметрия + строчная/столбцовая стохастичность = роль 'дважды стохастичный'. _Rules:_ T(0,0)=T(1,1)=1-p, T(0,1)=T(1,0)=p; симметрия T i j == T j i на i,j<2; суммы строк и столбцов == 1 (ring); конкретные значения для p=1/3,1/4,1/2 (vm_compute). _P4:_ матрица конечна и полностью вычислима: каждое свойство закрывается ring или vm_compute на ДВУХ индексах — Element-сторона par excellence. Никакого предела/континуума; 'процесс различения' здесь = одно 2x2 марковское ядро.
 - **Classical counterpart.** Doubly-stochastic matrices and the Birkhoff-von Neumann theorem (nonneg rows/cols summing to 1). Here it is ONLY the single 2x2 symmetric family T(p)=[[1-p,p],[p,1-p]]: symmetry and the four unit-sum conditions are checked over indices {0,1} by ring, plus concrete value checks for p in {1/3,1/4,1/2}. No nonnegativity is required and no general n is treated.
 - **Tags.** doubly-stochastic, markov-kernel, 2x2, rational-Q, detailed-balance, toy-model
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/stdlib/foundations/` в `src/stdlib/` — по содержанию это математика (стохастические матрицы, перемешивание, мажоризация); имена и формулировки прежние.
 
 **Lemmas (15):**
 
@@ -7220,17 +7221,18 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1239 - `src/stdlib/foundations/MajorizationSchur.v` - score 2 (methods)
+## #1239 - `src/stdlib/MajorizationSchur.v` - score 2 (methods)
 
 **Mixing moves toward 1/2 and (Pade-)entropy rises: concrete majorization/Schur instances over Q**
 
 - **Topic.** Defines the mixing step apply_T t a=(1-t)a+t(1-a) and a Pade-based pseudo-entropy S2, then checks at sampled rationals that mixing pulls a toward 1/2 (majorization) and raises S2 (Schur-concavity), with the maximum at a=1/2.
 - **Role.** Top of the mixing half: imports DoublyStochastic (apply_T mirrors T's off-diagonal action; T_distinction_matches links them). Leaf — not reused elsewhere in the tree.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.foundations.DoublyStochastic
+- **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.DoublyStochastic
 - **E/R/R.** _Elements:_ оператор перемешивания apply_T t a; паде-логарифм ln_pade x=2(x-1)/(x+1); псевдо-энтропия S2 a = -(a*ln_pade a + (1-a)*ln_pade(1-a)). _Roles:_ мажоризация = роль 'движение к равномерному 1/2'; вогнутость Шура = роль 'энтропия растёт при перемешивании'; a=1/2 = роль 'максимум/неподвижная точка'. _Rules:_ apply_T t (1/2)==1/2 (неподвижная точка, ring); на выборочных точках apply_T тянет к 1/2 и S2 возрастает; S2(a)<S2(1/2) для a=3/4,9/10,7/12 (vm_compute). _P4:_ общая вогнутость требовала бы континуума/анализа (бесконечный квантор по a) — здесь СЪУЖЕНО до конечного набора рациональных точек, проверяемых vm_compute: Element-сторона. ln заменён конечной паде-дробью, чтобы остаться в Q — финитизация трансцендентной функции до рациональной аппроксимации.
 - **Classical counterpart.** Majorization theory: a doubly-stochastic map majorizes (mixes toward uniform), entropy is Schur-concave hence non-decreasing under mixing (Hardy-Littlewood-Polya; Schur-Ostrowski), giving the second law. Here only SAMPLED rational instances are checked, and entropy is replaced by a crude Pade surrogate ln_pade(x)=2(x-1)/(x+1) for ln x, so S2 is NOT Shannon entropy and the inequalities are point-checks, not the Schur-concavity theorem.
 - **Tags.** majorization, schur-concavity, second-law, entropy, pade, rational-Q, point-check, finitization
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/stdlib/foundations/` в `src/stdlib/` — по содержанию это математика (стохастические матрицы, перемешивание, мажоризация); имена и формулировки прежние.
 
 **Lemmas (21):**
 
@@ -7355,7 +7357,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Verifies the second law S2(a) <= S2(apply_T t a) on a handful of concrete rationals (a=3/4, 9/10, 2/3, 7/10), shows two-step iteration strictly increases the (Pade-approximated) binary entropy S2, and that S2(1/2) is the maximum, with 'no Past Hypothesis needed' for any a > 1/2.
 - **Role.** Concrete instance layer over MajorizationSchur (apply_T, S2 = -(a*ln_pade a + (1-a)*ln_pade(1-a))) and DoublyStochastic (T_distinction). Imported by SecondLawGrandSynthesis.v as Step-3/4 building blocks.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.foundations.DoublyStochastic; ToS: stdlib.foundations.MajorizationSchur
+- **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.DoublyStochastic; ToS: stdlib.MajorizationSchur
 - **E/R/R.** _Elements:_ конкретные рациональные вероятности a (3/4, 9/10, 2/3, 7/10, 7/12); смешивающий оператор apply_T t a = (1-t)a + t(1-a); бинарная энтропия S2 на ln_pade. _Roles:_ apply_T = правило перемешивания к равновесию (L5-движение к 1/2); S2 = монотон-функционал (Роль-мера беспорядка); 1/2 = точка-аттрактор (максимум). _Rules:_ для a>1/2 один шаг apply_T увеличивает S2; итерация увеличивает дальше (транзитивно); S2(1/2) строго максимальна; всё проверяется vm_compute на конкретных дробях. _P4:_ 'второй закон' здесь — НЕ универсальная теорема, а конечный набор vm_compute-проверок на отдельных рациональных точках (Element-инстансы); общий ∀a>1/2-факт не доказан — типичная финитная актуализация вместо предельного утверждения.
 - **Classical counterpart.** The Second Law of Thermodynamics for a doubly-stochastic (bistochastic) map: such maps majorize toward the uniform distribution, hence Shannon/Gibbs entropy is non-decreasing (a standard majorization-Schur-concavity result). DIFFERS here: (1) entropy S2 uses ln_pade, a rational Pade approximation of ln, not the true logarithm; (2) only finitely many concrete rationals are checked by vm_compute, not the general theorem for all a; (3) the '<=' results are strict rational inequalities weakened to <=.
 - **Tags.** thermodynamics, second-law, entropy, doubly-stochastic, majorization, pade-approx, instance, honesty-flag
@@ -7395,7 +7397,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Assembles the whole foundations/ thermodynamics thread into a 7-step chain (T doubly stochastic -> mixing toward uniform -> entropy up -> max at equilibrium -> PH needs 0 assumptions -> iteration -> grand theorem) and a final 'arrow_of_time_from_symmetry' theorem deriving entropy non-decrease from the symmetric kernel.
 - **Role.** Top capstone of the foundations/ second-law cluster. Imports NailedSets, DistinctionPrior, DoublyStochastic, MajorizationSchur, SecondLaw — re-exports their facts as one narrative. Terminal node; nothing imports it.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.foundations.NailedSets; ToS: stdlib.foundations.DistinctionPrior; ToS: stdlib.foundations.DoublyStochastic; ToS: stdlib.foundations.MajorizationSchur; ToS: stdlib.foundations.SecondLaw
+- **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.foundations.NailedSets; ToS: stdlib.foundations.DistinctionPrior; ToS: stdlib.DoublyStochastic; ToS: stdlib.MajorizationSchur; ToS: stdlib.foundations.SecondLaw
 - **E/R/R.** _Elements:_ симметричный ядр T_distinction p i j; смешивающий apply_T; энтропия S2 (на ln_pade); нейл-выбор natural_nail = PH_nail. _Roles:_ семь шагов = роли в нарративной цепи (стохастичность -> мажоризация -> рост энтропии -> равновесие -> Оккам -> итерация -> синтез); L1-симметрия ядра = корневая Роль-инвариант. _Rules:_ T дважды стохастичен и симметричен; смешивание движет к 1/2; S2 растёт; PH=0 посылок и есть natural_nail; финальные теоремы конъюнктят это. _P4:_ 'стрела времени из симметрии' собрана из конечного набора vm_compute-инстансов + переносов уже доказанных ∀p-фактов о ядре; глобальное направление времени НЕ выводится — это конечная актуализация (Element), оформленная как цепочка.
 - **Classical counterpart.** Same as SecondLaw.v — the bistochastic / majorization route to the Second Law and the Past-Hypothesis discussion. NEW is ONLY the explicit 7-step narrative chaining (L1 symmetry -> ... -> arrow of time) and the two grand conjunction theorems; mathematically it re-exports facts already proved in DoublyStochastic/MajorizationSchur/SecondLaw, with the entropy steps still ln_pade-based and instance-only.
 - **Tags.** thermodynamics, second-law, arrow-of-time, synthesis, capstone, majorization, over-branding, pade-approx
@@ -30694,18 +30696,18 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #2220 - `src/stdlib/foundations/MixingGeneral.v` - score 3 (new-framing)
+## #2220 - `src/stdlib/MixingGeneral.v` - score 3 (new-framing)
 
 **Mixing on any number of states: majorization and the growth of entropy from every start**
 
 - **Topic.** For a doubly stochastic step on N states the sum of every convex function does not grow, the start majorizes the result, every distribution majorizes the uniform one, and the Pade entropy does not fall from any start and at any stage. For a stochastic matrix, purity not growing from the uniform start already forces double stochasticity. The equilibrium of a two-state chain is rational and is approached geometrically.
 - **Role.** General form of SecondLaw.v, MajorizationSchur.v and ChapmanKolmogorov.v for Chapter 17.4.
 - **Counts.** Qed 31 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Qminmax, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: SeriesConvergence; ToS: stdlib.FiniteSums; ToS: foundation.L1_DoublyStochastic; ToS: stdlib.foundations.MajorizationSchur
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Qminmax, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: SeriesConvergence; ToS: stdlib.FiniteSums; ToS: foundation.L1_DoublyStochastic; ToS: stdlib.MajorizationSchur
 - **E/R/R.** _Elements:_ рациональные распределения на N состояниях; матрицы шага _Roles:_ перемешивающий шаг; порядок мажоризации; мера перемешанности _Rules:_ строки и столбцы суммируются в единицу; выпуклость _P4:_ каждая ступень конечна; весь ход к равновесию — предел-роль
 - **Classical counterpart.** Hardy-Littlewood-Polya majorization, Schur-concavity, Chapman-Kolmogorov — classical.
 - **Tags.** majorization, entropy, Markov chain, second law
-- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/stdlib/foundations/` в `src/stdlib/` — по содержанию это математика (стохастические матрицы, перемешивание, мажоризация); имена и формулировки прежние.
 
 **Lemmas (44):**
 
@@ -30831,7 +30833,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** Exact third and fourth central moments sum_third_central_moment and sum_fourth_central_moment on IndependentTrials.trials, O(1/n^2) bound fourth_moment_deviation_bound, cylinder prefix invariance prob_n_firstn, telescoping tail bound reciprocal_squares_tail_bound, computable threshold strong_stage and uniform-horizon theorem trajectory_strong_law_uniform_horizon, constructive boundary equivalences completed_infinite_tail_event_iff_LPO and completed_almost_sure_stabilization_iff_LPO_omega, N-state Doeblin-Dobrushin L^1 contraction dobrushin_l1_contraction / dobrushin_n_step_contraction, Cauchy convergence general_markov_ergodic_cauchy, start-independence ergodic_limit_independent_of_start, and doubly_stochastic_exponential_to_uniform.
 - **Role.** For Chapters 17.3 and 17.4: beside the weak law of IndependentTrials.v (one stage n) gives one bound for the whole window [N0, M], uniform in M — the finite-horizon form of the strong law; records that deciding a tail event of an arbitrary decidable stage predicate on a completed infinite run is LPO; and carries the two-state convergence of MixingGeneral.v to N-state chains under Doeblin minorization.
 - **Counts.** Qed 43 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Qround, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: CauchyReal; ToS: SeriesConvergence; ToS: stdlib.FiniteSums; ToS: stdlib.FiniteProbabilityModel; ToS: stdlib.ChebyshevLLN; ToS: stdlib.IndependentTrials; ToS: stdlib.foundations.MixingGeneral; ToS: foundation.RoleLimitLadder
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Qround, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: CauchyReal; ToS: SeriesConvergence; ToS: stdlib.FiniteSums; ToS: stdlib.FiniteProbabilityModel; ToS: stdlib.ChebyshevLLN; ToS: stdlib.IndependentTrials; ToS: stdlib.MixingGeneral; ToS: foundation.RoleLimitLadder
 - **E/R/R.** _Elements:_ конечные списки траекторий длины M (trials M) с произведением рациональных весов; стохастические матрицы размера N x N и распределения на N состояниях над Q. _Roles:_ четвёртый центральный момент mu4 и константа C4_moment; одновременное сбойное событие на окне траектории trajectory_deviates_in_window; L^1-метрика полной вариации l1_dist и предельный процесс состояния ergodic_state_process. _Rules:_ биномиальная рекурсия 3-го и 4-го центральных моментов + телескопическая мажорация 1/k^2 <= 1/(k-1) - 1/k; калибровка хвостового решения на бесконечной траектории через LPO и LPO_omega; сжатие Добрушина — Дёблина в L^1 со сдвинутым ядром T_{ij} - eps0. _P4:_ устойчивость средних на сколь угодно длинных конечных окнах [N0, M] доказана с вычислимой ступенью strong_stage без меры на бесконечных последовательностях; решение хвостового события на завершённой траектории для произвольного разрешимого признака стадии равносильно LPO; предел вероятности состояния на N состояниях построен как процесс Коши; 0 аксиом (55 из 55 объявлений закрыты).
 - **Classical counterpart.** Cantelli fourth-moment strong law of large numbers via E[(S_n - n*mu)^4] = n*mu_4 + 3n(n-1)sigma^4 and telescoping sum 1/k^2 (Cantelli 1917; Billingsley, Probability and Measure, Sec. 6), constructive finite-horizon uniform window SLLN vs omniscience calibration of completed infinite trajectories, and Doeblin-Dobrushin L^1 ergodic contraction \|\|pT - qT\|\|_1 <= (1 - N*eps_0)\|\|p - q\|\|_1 for N-state Markov chains (Doeblin 1937; Dobrushin 1956) are classical probability and Markov chain theory. NEW in the corpus: 0-axiom formalization extending IndependentTrials.v and MixingGeneral.v — a bound for the whole window [N0, M], uniform in the horizon M, with a computable stage strong_stage; the tail decision for an arbitrary decidable stage predicate on a completed run stated as LPO / LPO_omega; and geometric convergence of Markov chains on N states under Doeblin minorization (all entries at least eps0 > 0), where the corpus had two states.
 - **Tags.** law of large numbers, fourth moment, finite horizon, LPO, Markov chain, Doeblin condition, Part XVII, methods

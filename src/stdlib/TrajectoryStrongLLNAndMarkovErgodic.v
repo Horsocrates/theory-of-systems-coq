@@ -73,7 +73,7 @@ From ToS Require Import stdlib.FiniteSums.
 From ToS Require Import stdlib.FiniteProbabilityModel.
 From ToS Require Import stdlib.ChebyshevLLN.
 From ToS Require Import stdlib.IndependentTrials.
-From ToS Require Import stdlib.foundations.MixingGeneral.
+From ToS Require Import stdlib.MixingGeneral.
 From ToS Require Import foundation.RoleLimitLadder.
 Import ListNotations.
 Open Scope Q_scope.

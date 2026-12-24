@@ -6,8 +6,8 @@
 From Coq Require Import QArith Lia Lqa.
 From ToS Require Import stdlib.foundations.NailedSets.
 From ToS Require Import stdlib.foundations.DistinctionPrior.
-From ToS Require Import stdlib.foundations.DoublyStochastic.
-From ToS Require Import stdlib.foundations.MajorizationSchur.
+From ToS Require Import stdlib.DoublyStochastic.
+From ToS Require Import stdlib.MajorizationSchur.
 From ToS Require Import stdlib.foundations.SecondLaw.
 
 Open Scope Q_scope.
