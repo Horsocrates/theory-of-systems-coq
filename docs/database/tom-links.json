@@ -200529,7 +200529,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 130,
-  "claim": "cs/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`",
+  "claim": "ry/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`",
   "theorem": "tetra_defect",
   "file": "src/geometry/DiscreteGaussBonnet.v",
   "file_line": 52,
