@@ -30482,7 +30482,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #2216 - `src/stdlib/graph/GraphReachability.v` - score 2 (methods)
+## #2216 - `src/stdlib/GraphReachability.v` - score 2 (methods)
 
 **The bounded search of Graph.v answers correctly; on infinite paths the question is LPO**
 
@@ -30493,7 +30493,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ списки вершин и рёбер _Roles:_ путь; достижимость; цикл _Rules:_ из пути убираются повторения _P4:_ топливо конечно и ничего не теряет; на бесконечном пути ответ стоит LPO
 - **Classical counterpart.** Correctness of depth-first search on finite graphs — classical.
 - **Tags.** graph, reachability, LPO, Element
-- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/stdlib/graph/` в `src/stdlib/` — по содержанию это теория графов; имена и формулировки прежние.
 
 **Lemmas (16):**
 
@@ -30533,7 +30533,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Topic.** For every well-formed finite graph the Laplacian is the degree minus the adjacency, symmetric, with zero row sums; its quadratic form is the sum of the squares of the differences along the edges, so rational eigenvalues are not negative, and the graph is connected exactly when only constants give zero.
 - **Role.** General form of GraphLaplacian.v (one path of three vertices) for Chapter 17.2.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat, QArith, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: stdlib.Graph; ToS: stdlib.FiniteSums; ToS: stdlib.graph.GraphReachability
+- **Imports.** Stdlib: PeanoNat, QArith, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: stdlib.Graph; ToS: stdlib.FiniteSums; ToS: stdlib.GraphReachability
 - **E/R/R.** _Elements:_ списки вершин и рёбер; рациональные функции на вершинах _Roles:_ лапласиан — граф как оператор; энергия функции _Rules:_ энергия есть сумма квадратов разностей по рёбрам _P4:_ матрица конечна, счёт точен; связность решается поиском
 - **Classical counterpart.** Spectral graph theory: positive semidefiniteness and the kernel of the Laplacian — classical.
 - **Tags.** graph, Laplacian, connectedness

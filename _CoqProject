@@ -1522,7 +1522,7 @@ src/physics/CausalStructure.v
 src/physics/MinkowskiFromDistinction.v
 # Gravity from Graphs
 src/physics/TimeDilation.v
-src/physics/GraphCurvature.v
+src/geometry/GraphCurvature.v
 src/physics/EnergyDeterminesGraph.v
 src/physics/NewtonFromGraph.v
 # Fine Structure Constant
@@ -2258,7 +2258,7 @@ src/stdlib/FiniteSums.v
 src/combinatorics/FiniteRamsey.v
 src/combinatorics/InfinitePigeonholePrice.v
 src/combinatorics/CatalanSeries.v
-src/stdlib/graph/GraphReachability.v
+src/stdlib/GraphReachability.v
 src/stdlib/graph/GraphLaplacianGeneral.v
 src/stdlib/FiniteProbabilityModel.v
 src/stdlib/IndependentTrials.v

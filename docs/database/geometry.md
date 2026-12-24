@@ -2,7 +2,7 @@
 
 _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**21 files / 638 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=8 / s1=1 / s0=0
+**22 files / 653 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=8 / s1=2 / s0=0
 
 ---
 
@@ -259,6 +259,47 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 3 (new-framing).** Рациональные повороты SO(3) из точек окружности (пифагоровых троек): rot_z ортогонален/det=1, циклический поворот порядка 3 — Element-сторона группы вращений над Q.
 > _Caveat:_ Рациональные матрицы вращений и конечные порядки классичны; вклад — явный Q-инстанс, связан с q-kinematics (RationalRotationGroup/④).
+
+---
+
+## #667 - `src/geometry/GraphCurvature.v` - score 1 (exposition)
+
+**Graph curvature over Q: Forman curvature**
+
+- **Topic.** Degree, common neighbors, Forman curvature; chain flat, K4 positive, triangle positive, star negative.
+- **Role.** Physics/geometry (graph curvature). Self-contained.
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, PeanoNat, Lqa
+- **E/R/R.** _Elements:_ граф; кривизна Формана. _Roles:_ кривизна как роль (положит./отриц.). _Rules:_ k4_positive; star_negative; chain_flat. _P4:_ кривизна Формана точна над Q (Element).
+- **Classical counterpart.** Forman/Ollivier-style combinatorial curvature on a graph (positive for cliques, negative for stars, flat for chains) is standard discrete geometry; NEW: nothing — exact Q Forman curvature for K4/triangle/star/chain.
+- **Tags.** physics, curvature, graph, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/physics/` в `src/geometry/` — по содержанию это теория графов; имена и формулировки прежние.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `degree common_neighbors forman_curvature chain_flat k4_curvature/positive tri_positive star_curvature/negative` | Definition/Lemma | кривизна Формана: клика+, звезда−, цепь плоская |
+| `chain_adj` | Definition |  |
+| `k4_adj` | Definition |  |
+| `tri_adj` | Definition |  |
+| `star_adj` | Definition |  |
+| `chain_degree_interior` | Lemma |  |
+| `chain_degree_boundary` | Lemma |  |
+| `chain_boundary_curvature` | Lemma |  |
+| `k4_degree` | Lemma |  |
+| `k4_common` | Lemma |  |
+| `tri_curvature` | Lemma |  |
+| `star_center_degree` | Lemma |  |
+| `star_leaf_degree` | Lemma |  |
+| `flat_means_no_triangles` | Lemma |  |
+
+**Key lemmas (deep):**
+
+- **`star_negative`** - Кривизна Формана: клика K4 положительна, звезда отрицательна, цепь плоская над Q — дискретная кривизна из distinction-графа. Element-сторона (как DiscreteGaussBonnet). _(curvature, forman, graph)_
+
+**Uniqueness - score 1 (exposition).** Кривизна Формана над Q (клика+, звезда−, цепь плоская).
+> _Caveat:_ Комбинаторная кривизна стандартна; ценность — связь с distinction-графом.
 
 ---
 
@@ -722,9 +763,9 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 **Forman-Ricci Curvature on Parametric Path and Complete Graph Families**
 
 - **Topic.** Defines adjacency lists for arbitrary path graphs P_n and complete graphs K_n, identifying the hardcoded 4-chain, triangle, and K_4 of GraphCurvature as instances. Proves that every interior edge of P_n has Forman curvature 0 while boundary edges (n >= 3) have curvature 1, and that every edge of K_n has Forman curvature n > 0.
-- **Role.** Generalizes isolated small-graph computations from physics.GraphCurvature to universally quantified infinite graph families.
+- **Role.** Generalizes isolated small-graph computations from geometry.GraphCurvature to universally quantified infinite graph families.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith, Lia, List, Bool, PeanoNat; ToS: physics.GraphCurvature
+- **Imports.** Stdlib: ZArith, Lia, List, Bool, PeanoNat; ToS: geometry.GraphCurvature
 - **E/R/R.** _Elements:_ Natural-number vertices 0..n-1 and neighbour-list adjacency functions for P_n and K_n. _Roles:_ Vertex degrees and common-neighbour counts as local edge invariants, Forman curvature as edge curvature. _Rules:_ Path and complete adjacency rules combined with 4 - deg u - deg v + 3*\|common_neighbors\|. _P4:_ Universal statements over all finite sizes n reveal the exact boundary effect (+1 vs 0) on path graphs.
 - **Classical counterpart.** Forman-Ricci combinatorial curvature on graph families (path graphs P_n and complete graphs K_n with 2-clique triangle weights 4 - deg u - deg v + 3*common_neighbors).
 - **Tags.** geometry, combinatorics, graph-curvature, forman-ricci, path-graph, complete-graph, 0-axioms

@@ -1016,7 +1016,7 @@
   "line": 56,
   "claim": "У кривизны-дефекта есть и чисто *комбинаторное* лицо — дискретный Риччи на графе. Кривизна Формана ребра $e=(u,v)$ собирается из степеней концов и общих соседей;",
   "theorem": "forman_curvature",
-  "file": "src/physics/GraphCurvature.v",
+  "file": "src/geometry/GraphCurvature.v",
   "file_line": 35,
   "file_num": 667,
   "kind": "Definition",
@@ -1050,7 +1050,7 @@
   "lines": [
    180
   ],
-  "file_sha": "d2299149eb8a1fa7b9b3b7466be7fbcb632bf8a0"
+  "file_sha": "80e3c06b698a52f055afff21ab968133e743d173"
  },
  {
   "batch": "audit-part-12",
@@ -1071,7 +1071,7 @@
   "lines": [
    180
   ],
-  "file_sha": "d2299149eb8a1fa7b9b3b7466be7fbcb632bf8a0"
+  "file_sha": "80e3c06b698a52f055afff21ab968133e743d173"
  },
  {
   "batch": "audit-part-12",
@@ -1859,7 +1859,7 @@
   "line": 180,
   "claim": "`chain_boundary_curvature` — на крайнем ребре той же цепи кривизна равна $1$;",
   "theorem": "chain_boundary_curvature",
-  "file": "src/physics/GraphCurvature.v",
+  "file": "src/geometry/GraphCurvature.v",
   "file_line": 100,
   "file_num": 667,
   "kind": "Lemma",
@@ -1880,7 +1880,7 @@
   "line": 180,
   "claim": "`chain_flat` — внутреннее ребро цепи из четырёх узлов,",
   "theorem": "chain_flat",
-  "file": "src/physics/GraphCurvature.v",
+  "file": "src/geometry/GraphCurvature.v",
   "file_line": 88,
   "file_num": 667,
   "kind": "Lemma",
@@ -1914,7 +1914,7 @@
   "lines": [
    180
   ],
-  "file_sha": "d2299149eb8a1fa7b9b3b7466be7fbcb632bf8a0"
+  "file_sha": "80e3c06b698a52f055afff21ab968133e743d173"
  },
  {
   "batch": "audit-part-12",
@@ -1922,7 +1922,7 @@
   "line": 180,
   "claim": "`GraphCurvature.v`: `forman_curvature` $=4-\\deg u-\\deg v+3 |\\text{общие соседи}|$;",
   "theorem": "forman_curvature",
-  "file": "src/physics/GraphCurvature.v",
+  "file": "src/geometry/GraphCurvature.v",
   "file_line": 35,
   "file_num": 667,
   "kind": "Definition",
@@ -1943,7 +1943,7 @@
   "line": 180,
   "claim": "вычислены также одно ребро треугольника и одно ребро $K_4$.",
   "theorem": "k4_curvature",
-  "file": "src/physics/GraphCurvature.v",
+  "file": "src/geometry/GraphCurvature.v",
   "file_line": 116,
   "file_num": 667,
   "kind": "Lemma",
@@ -1962,7 +1962,7 @@
   "line": 180,
   "claim": "[^2]: `GraphCurvature.v`: `forman_curvature` $=4-\\deg u-\\deg v+3 |\\text{общие соседи}|$; `chain_flat` — внутреннее ребро цепи из четырёх узлов, `chain_boundary_curvature` — на крайнем ребре той же цепи кривизна равна $1$; вычислены также одно ребро треугольник",
   "theorem": null,
-  "file": "src/physics/GraphCurvature.v",
+  "file": "src/geometry/GraphCurvature.v",
   "file_line": null,
   "file_num": 667,
   "kind": "файл",
@@ -1998,7 +1998,7 @@
    180
   ],
   "auto": true,
-  "file_sha": "d2299149eb8a1fa7b9b3b7466be7fbcb632bf8a0"
+  "file_sha": "80e3c06b698a52f055afff21ab968133e743d173"
  },
  {
   "batch": "audit-part-12",
@@ -2019,7 +2019,7 @@
   "lines": [
    180
   ],
-  "file_sha": "d2299149eb8a1fa7b9b3b7466be7fbcb632bf8a0"
+  "file_sha": "80e3c06b698a52f055afff21ab968133e743d173"
  },
  {
   "batch": "audit-part-12",
@@ -2040,7 +2040,7 @@
   "lines": [
    180
   ],
-  "file_sha": "d2299149eb8a1fa7b9b3b7466be7fbcb632bf8a0"
+  "file_sha": "80e3c06b698a52f055afff21ab968133e743d173"
  },
  {
   "batch": "audit-part-12",
@@ -2048,7 +2048,7 @@
   "line": 180,
   "claim": "вычислены также одно ребро треугольника и одно ребро $K_4$.",
   "theorem": "tri_curvature",
-  "file": "src/physics/GraphCurvature.v",
+  "file": "src/geometry/GraphCurvature.v",
   "file_line": 128,
   "file_num": 667,
   "kind": "Lemma",
@@ -10510,7 +10510,7 @@
   "checked": "2026-12-01",
   "note": "«Форман»: path_interior_flat (FormanCurvatureFamilies.v:58): forall n u, (1 <= u)%nat -> (u + 2 < n)%nat -> forman_curvature (path_graph_adj n) u (S u) = 0%Z; path_graph_adj (:49) — цепь на n узлах; цепь прежнего файла — её член при n = 4 (chain_adj_is_path_4, :54). Closed under the global context. complete_graph_curvature (FormanCurvatureFamilies.v:149): forall n u v, (u < n)%nat -> (v < n)%nat -> u <> v -> forman_curvature (complete_graph_adj n) u v = Z.of_nat n; треугольник и K4 прежнего файла — члены семейства (tri_is_complete_3, :91; k4_is_complete_4, :89); положительность — complete_graph_positive (:157). Closed under the global context.",
   "lines": [],
-  "file_sha": "d2299149eb8a1fa7b9b3b7466be7fbcb632bf8a0"
+  "file_sha": "80e3c06b698a52f055afff21ab968133e743d173"
  },
  {
   "batch": "audit-part-12",
@@ -10594,7 +10594,7 @@
   "line": 31,
   "claim": "кривизна${}={}$угловой дефект (Декарт/Гаусс–Бонне, Форман, Редже)",
   "theorem": "forman_curvature",
-  "file": "src/physics/GraphCurvature.v",
+  "file": "src/geometry/GraphCurvature.v",
   "file_line": 35,
   "file_num": 667,
   "kind": "Definition",
@@ -11987,7 +11987,7 @@
    135
   ],
   "auto": true,
-  "file_sha": "d2299149eb8a1fa7b9b3b7466be7fbcb632bf8a0"
+  "file_sha": "80e3c06b698a52f055afff21ab968133e743d173"
  },
  {
   "batch": "audit-part-12",
@@ -197757,7 +197757,7 @@
   "lines": [
    126
   ],
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -197785,9 +197785,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 126,
-  "claim": "Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `is_acyclic_correct` (в `src/stdlib/graph/GraphReachability.v`, 13 `Qed`); укорочение пути — `path_without_repetition`. Для неорие",
+  "claim": "Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `is_acyclic_correct` (в `src/stdlib/GraphReachability.v`, 13 `Qed`); укорочение пути — `path_without_repetition`. Для неорие",
   "theorem": "is_acyclic_correct",
-  "file": "src/stdlib/graph/GraphReachability.v",
+  "file": "src/stdlib/GraphReachability.v",
   "file_line": 147,
   "file_num": 2216,
   "kind": "Theorem",
@@ -197828,9 +197828,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 126,
-  "claim": "пливо $=$ число вершин). Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `is_acyclic_correct` (в `src/stdlib/graph/GraphReachability.v`, 13 `Qed`); укорочение пути — `path_without_",
+  "claim": "пливо $=$ число вершин). Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `is_acyclic_correct` (в `src/stdlib/GraphReachability.v`, 13 `Qed`); укорочение пути — `path_without_",
   "theorem": "is_reachable_correct",
-  "file": "src/stdlib/graph/GraphReachability.v",
+  "file": "src/stdlib/GraphReachability.v",
   "file_line": 129,
   "file_num": 2216,
   "kind": "Theorem",
@@ -197851,7 +197851,7 @@
   "line": 126,
   "claim": "[^2]: `is_reachable` и `is_acyclic_bool` (в `src/stdlib/Graph.v`, 30 `Qed`) — булевы функции, вычисляемые поиском с ограничением по топливу (топливо $=$ число вершин). Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `i",
   "theorem": null,
-  "file": "src/stdlib/graph/GraphReachability.v",
+  "file": "src/stdlib/GraphReachability.v",
   "file_line": null,
   "file_num": 2216,
   "kind": "файл",
@@ -197888,7 +197888,7 @@
    126
   ],
   "auto": true,
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -197910,7 +197910,7 @@
    126
   ],
   "auto": true,
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -197931,15 +197931,15 @@
   "lines": [
    126
   ],
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 126,
-  "claim": "_acyclic_correct` (в `src/stdlib/graph/GraphReachability.v`, 13 `Qed`); укорочение пути — `path_without_repetition`. Для неориентированных графов: число связных компонент `num_components` и его шаг при добавлении ребра (`num_",
+  "claim": "_acyclic_correct` (в `src/stdlib/GraphReachability.v`, 13 `Qed`); укорочение пути — `path_without_repetition`. Для неориентированных графов: число связных компонент `num_components` и его шаг при добавлении ребра (`num_",
   "theorem": "path_without_repetition",
-  "file": "src/stdlib/graph/GraphReachability.v",
+  "file": "src/stdlib/GraphReachability.v",
   "file_line": 84,
   "file_num": 2216,
   "kind": "Lemma",
@@ -197973,7 +197973,7 @@
   "lines": [
    126
   ],
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -197994,7 +197994,7 @@
   "lines": [
    126
   ],
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -198121,7 +198121,7 @@
   "lines": [
    127
   ],
-  "file_sha": "9a8dd57c76f2b73bb19b3131ae9dc56512b8b6b0"
+  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
  },
  {
   "batch": "audit-part-17",
@@ -198142,7 +198142,7 @@
   "lines": [
    127
   ],
-  "file_sha": "9a8dd57c76f2b73bb19b3131ae9dc56512b8b6b0"
+  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
  },
  {
   "batch": "audit-part-17",
@@ -198163,7 +198163,7 @@
   "lines": [
    127
   ],
-  "file_sha": "9a8dd57c76f2b73bb19b3131ae9dc56512b8b6b0"
+  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
  },
  {
   "batch": "audit-part-17",
@@ -198186,7 +198186,7 @@
    128
   ],
   "auto": true,
-  "file_sha": "9a8dd57c76f2b73bb19b3131ae9dc56512b8b6b0"
+  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
  },
  {
   "batch": "audit-part-17",
@@ -198230,7 +198230,7 @@
   "lines": [
    128
   ],
-  "file_sha": "9a8dd57c76f2b73bb19b3131ae9dc56512b8b6b0"
+  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
  },
  {
   "batch": "audit-part-17",
@@ -198251,7 +198251,7 @@
   "lines": [
    128
   ],
-  "file_sha": "9a8dd57c76f2b73bb19b3131ae9dc56512b8b6b0"
+  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
  },
  {
   "batch": "audit-part-17",
@@ -199297,7 +199297,7 @@
    188
   ],
   "auto": true,
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -199318,7 +199318,7 @@
   "lines": [
    188
   ],
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -199381,7 +199381,7 @@
   "lines": [
    188
   ],
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -199492,7 +199492,7 @@
    196
   ],
   "auto": true,
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -200166,7 +200166,7 @@
   "lines": [
    128
   ],
-  "file_sha": "9a8dd57c76f2b73bb19b3131ae9dc56512b8b6b0"
+  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
  },
  {
   "batch": "audit-part-17",
@@ -200187,7 +200187,7 @@
   "lines": [
    128
   ],
-  "file_sha": "9a8dd57c76f2b73bb19b3131ae9dc56512b8b6b0"
+  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
  },
  {
   "batch": "audit-part-17",
@@ -200317,9 +200317,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 130,
-  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/physics/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
+  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/geometry/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
   "theorem": "forman_curvature",
-  "file": "src/physics/GraphCurvature.v",
+  "file": "src/geometry/GraphCurvature.v",
   "file_line": 35,
   "file_num": 667,
   "kind": "Definition",
@@ -200360,7 +200360,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 130,
-  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/physics/GraphCurvature.v`, 15 `Qed`); сумма дефект",
+  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/geometry/GraphCurvature.v`, 15 `Qed`); сумма дефект",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -200377,9 +200377,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 130,
-  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/physics/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
+  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/geometry/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
   "theorem": null,
-  "file": "src/physics/GraphCurvature.v",
+  "file": "src/geometry/GraphCurvature.v",
   "file_line": null,
   "file_num": 667,
   "kind": "файл",
@@ -200399,7 +200399,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 130,
-  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/physics/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
+  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/geometry/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
   "theorem": null,
   "file": "src/geometry/DiscreteGaussBonnet.v",
   "file_line": null,
@@ -200421,7 +200421,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 130,
-  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/physics/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
+  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/geometry/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
   "theorem": null,
   "file": "src/stdlib/graph/GraphZoo.v",
   "file_line": null,
@@ -200443,7 +200443,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 130,
-  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/physics/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
+  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/geometry/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
   "theorem": null,
   "file": "src/stdlib/graph/GraphPhysicsSynthesis.v",
   "file_line": null,
@@ -200465,7 +200465,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 130,
-  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/physics/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
+  "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/geometry/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defec",
   "theorem": null,
   "file": "src/stdlib/graph/AndersonModel.v",
   "file_line": null,
@@ -200550,7 +200550,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 131,
-  "claim": "[^7]: `reachability_on_infinite_paths_is_LPO` (в `src/stdlib/graph/GraphReachability.v`, 13 `Qed`). Машинно проверено, 0 аксиом: утверждается равносильность с `LPO`, сам `LPO` не принимается.",
+  "claim": "[^7]: `reachability_on_infinite_paths_is_LPO` (в `src/stdlib/GraphReachability.v`, 13 `Qed`). Машинно проверено, 0 аксиом: утверждается равносильность с `LPO`, сам `LPO` не принимается.",
   "theorem": "LPO",
   "file": "src/foundation/DynamicBoundaryLPO.v",
   "file_line": 83,
@@ -200573,9 +200573,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 131,
-  "claim": "[^7]: `reachability_on_infinite_paths_is_LPO` (в `src/stdlib/graph/GraphReachability.v`, 13 `Qed`). Машинно проверено, 0 аксиом: утверждается равносильност",
+  "claim": "[^7]: `reachability_on_infinite_paths_is_LPO` (в `src/stdlib/GraphReachability.v`, 13 `Qed`). Машинно проверено, 0 аксиом: утверждается равносильност",
   "theorem": "reachability_on_infinite_paths_is_LPO",
-  "file": "src/stdlib/graph/GraphReachability.v",
+  "file": "src/stdlib/GraphReachability.v",
   "file_line": 199,
   "file_num": 2216,
   "kind": "Theorem",
@@ -201499,7 +201499,7 @@
    196
   ],
   "auto": true,
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -201541,7 +201541,7 @@
   "lines": [
    196
   ],
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -201584,7 +201584,7 @@
   "lines": [
    196
   ],
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -201605,7 +201605,7 @@
   "lines": [
    196
   ],
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",
@@ -201626,7 +201626,7 @@
   "lines": [
    196
   ],
-  "file_sha": "d39443bb70a6ef9043a5b4f3707d10ee62168c15"
+  "file_sha": "108fec238ef95b16b81b3f057ae06fa81e2d0233"
  },
  {
   "batch": "audit-part-17",

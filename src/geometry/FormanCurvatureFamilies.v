@@ -43,7 +43,7 @@
 
 From Stdlib Require Import ZArith Lia List Bool PeanoNat.
 Import ListNotations.
-From ToS Require Import physics.GraphCurvature.
+From ToS Require Import geometry.GraphCurvature.
 
 (* the path graph 0 - 1 - ... - (n-1) *)
 Definition path_graph_adj (n v : nat) : list nat :=
