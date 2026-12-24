@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**38 files / 929 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=13 / s1=19 / s0=0
+**36 files / 864 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=12 / s1=18 / s0=0
 
 ---
 
@@ -131,57 +131,6 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Uniqueness - score 1 (exposition).** BKM-критерий над Q (ограниченный интеграл завихренности ⟹ регулярность, финитный галёркин).
 > _Caveat:_ BKM классичен; ценность — Q-формализация.
-
----
-
-## #615 - `src/navier_stokes/ClassicalRegularity.v` - score 2 (methods)
-
-**Classical NS regularity over Q (Clay formulation)**
-
-- **Topic.** Sobolev regularity/embedding, Serrin condition, uniqueness, the Clay initial data / nine steps, analyticity in time, higher regularity.
-- **Role.** NS (classical regularity, Clay). Self-contained.
-- **Counts.** Qed 30 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds; ToS: navier_stokes.GalerkinConvergence
-- **E/R/R.** _Elements:_ Соболев-регулярность; условие Серрина. _Roles:_ классическая регулярность как роль (Clay). _Rules:_ serrin_condition; solution_unique; clay_nine_steps. _P4:_ классическая регулярность собрана над Q; Clay-формулировка (Element).
-- **Classical counterpart.** Classical NS regularity (Sobolev embedding, Serrin condition, uniqueness, the Clay nine-step formulation) is the standard partial-regularity theory; NEW: nothing — a constructive Q assembly toward the Clay statement.
-- **Tags.** navier-stokes, regularity, clay, methods
-
-**Lemmas (25):**
-
-| name | kind | role |
-|---|---|---|
-| `sobolev_regularity/embedding_3d serrin_condition solution_unique clay_nine_steps clay_formulation analyticity_in_time higher_regularity classical_regularity_main` | Definition/Theorem | Соболев, Серрин, единственность, Clay |
-| `sobolev_regularity_monotone` | Theorem |  |
-| `all_sobolev_implies_smooth` | Theorem |  |
-| `smooth_with_bound` | Theorem |  |
-| `limit_is_smooth` | Theorem |  |
-| `classical_derivatives_exist` | Theorem |  |
-| `serrin_at_infinity` | Theorem |  |
-| `linf_from_h2` | Theorem |  |
-| `serrin_condition_satisfied` | Theorem |  |
-| `full_sequence_converges` | Theorem |  |
-| `global_existence` | Theorem |  |
-| `limit_energy_inequality` | Theorem |  |
-| `limit_enstrophy_inequality` | Theorem |  |
-| `clay_initial_data` | Definition |  |
-| `clay_initial_valid` | Theorem |  |
-| `pressure_smooth` | Theorem |  |
-| `uniqueness_in_energy_class` | Theorem |  |
-| `high_mode_decay` | Theorem |  |
-| `full_galerkin_converges` | Theorem |  |
-| `energy_equality` | Theorem |  |
-| `continuous_dependence` | Theorem |  |
-| `backward_uniqueness` | Theorem |  |
-| `vorticity_maximum` | Theorem |  |
-| `regularity_at_zero` | Theorem |  |
-| `high_freq_decay` | Theorem |  |
-
-**Key lemmas (deep):**
-
-- **`clay_formulation`** - Классическая NS-регулярность (Соболев, Серрин, единственность) собрана к Clay-формулировке (nine steps) над Q. Element-сторона; результат УСЛОВНЫЙ (опирается на оценки, см. TriadicInteraction axioms). _(regularity, clay, serrin)_
-
-**Uniqueness - score 2 (methods).** Классическая NS-регулярность над Q (Соболев/Серрин/единственность, Clay nine steps).
-> _Caveat:_ Классическая теория регулярности стандартна; результат УСЛОВНЫЙ (зависит от B_coeff_bounded в TriadicInteraction). Не безусловное решение Clay.
 
 ---
 
@@ -616,64 +565,6 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 ---
 
-## #626 - `src/navier_stokes/GalerkinConvergence.v` - score 1 (exposition)
-
-**Galerkin convergence over Q**
-
-- **Topic.** Weak residual, the bilinear/nonlinear estimate, the limit solving NS, strong H1 convergence, the limit energy/enstrophy/Sobolev bounded, convergence rate.
-- **Role.** NS (Galerkin convergence). Self-contained.
-- **Counts.** Qed 35 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds
-- **E/R/R.** _Elements:_ галёркинская аппроксимация; слабое решение. _Roles:_ сходимость к слабому решению как роль. _Rules:_ limit_solves_ns; strong_h1_convergence. _P4:_ галёркинский предел решает NS над Q (Element).
-- **Classical counterpart.** Galerkin approximation converging to a weak NS solution (bilinear estimate, limit solves NS, energy/enstrophy bounded) is standard; NEW: nothing — exact Q Galerkin convergence.
-- **Tags.** navier-stokes, galerkin, convergence, exposition
-
-**Lemmas (32):**
-
-| name | kind | role |
-|---|---|---|
-| `weak_residual_mode` | Definition |  |
-| `weak_residual_structure` | Theorem |  |
-| `damping_term_nonneg` | Theorem |  |
-| `inner_product_modal` | Definition |  |
-| `inner_product_zero` | Theorem |  |
-| `galerkin_zero_residual` | Theorem |  |
-| `weak_solution_well_defined` | Theorem |  |
-| `linear_term_converges` | Theorem |  |
-| `nonlinear_bound` | Theorem |  |
-| `weak_residual bilinear_estimate limit_solves_ns strong_h1_convergence limit_energy/enstrophy_bounded convergence_rate galerkin_convergence_main` | Definition/Lemma | галёркинская сходимость, предел решает NS |
-| `nonlinear_error_structure` | Theorem |  |
-| `time_derivative_converges` | Theorem |  |
-| `limit_energy_bounded` | Theorem |  |
-| `limit_per_mode` | Theorem |  |
-| `limit_sobolev_bounded` | Theorem |  |
-| `limit_all_sobolev_finite` | Theorem |  |
-| `process_classical_energy` | Theorem |  |
-| `process_classical_enstrophy` | Theorem |  |
-| `process_classical_regularity` | Theorem |  |
-| `classical_and_process_agree` | Theorem |  |
-| `limit_dissipation` | Theorem |  |
-| `limit_low_modes` | Theorem |  |
-| `limit_high_modes` | Theorem |  |
-| `weak_energy_inequality` | Theorem |  |
-| `nonlinear_well_defined` | Theorem |  |
-| `pressure_from_velocity` | Theorem |  |
-| `limit_initial_data` | Theorem |  |
-| `galerkin_error` | Theorem |  |
-| `galerkin_unique` | Theorem |  |
-| `projection_commutes` | Theorem |  |
-| `tail_energy_vanishes` | Theorem |  |
-| `limit_enstrophy_finite` | Theorem |  |
-
-**Key lemmas (deep):**
-
-- **`limit_solves_ns`** - Галёркинский предел решает NS (билинейная оценка, сильная H1-сходимость) над Q; энергия/энстрофия предела ограничены. Element-сторона конструкции слабого решения. _(galerkin, convergence, weak-solution)_
-
-**Uniqueness - score 1 (exposition).** Галёркинская сходимость над Q (предел решает NS, H1-сходимость, ограниченные нормы).
-> _Caveat:_ Галёркин классичен; ценность — Q-формализация.
-
----
-
 ## #627 - `src/navier_stokes/GalerkinSystem.v` - score 2 (methods)
 
 **Galerkin system over Q: modal ODE (1 Parameter; B_antisym axiom eliminated 06.2026)**
@@ -945,7 +836,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 - **Topic.** The phase/layer chain, ns_galerkin_bound_chain, the key inequality / integer minimum, A=exists, regularity unconditional? (with an explicit axiom_list and file_count), the thirty-file chain.
 - **Role.** NS (Millennium assembly, conditional). Lists its own axioms. Self-contained.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.FullRegularity; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds; ToS: navier_stokes.GalerkinConvergence; ToS: navier_stokes.ClassicalRegularity; ToS: gauge.StripSpectrum; ToS: gauge.StripSynthesis; ToS: gauge.DimensionLadder; ToS: gauge.Continuum3DSynthesis
+- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.FullRegularity; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds; ToS: gauge.StripSpectrum; ToS: gauge.StripSynthesis; ToS: gauge.DimensionLadder; ToS: gauge.Continuum3DSynthesis
 - **E/R/R.** _Elements:_ фазовая/слойная цепь NS+YM. _Roles:_ Millennium-сборка как роль (УСЛОВНАЯ). _Rules:_ ns_galerkin_bound_chain; axiom_list; key_inequality. _P4:_ ★ Millennium-цепь собрана над Q с ЯВНЫМ axiom_list — NS-регулярность УСЛОВНА (зависит от B_coeff_bounded).
 - **Classical counterpart.** A complete NS+YM Millennium proof chain (phases, layers, key inequality, A=exists) is the target; NEW: only the assembled chain + the explicit axiom_list/file_count — but NS regularity is CONDITIONAL (the axiom list includes the load-bearing bound).
 - **Tags.** navier-stokes, millennium, conditional, honest, synthesis

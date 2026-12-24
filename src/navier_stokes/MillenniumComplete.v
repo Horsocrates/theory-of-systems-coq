@@ -37,8 +37,6 @@ From ToS Require Import navier_stokes.TransientClosure.
 From ToS Require Import navier_stokes.FullRegularity.
 From ToS Require Import navier_stokes.LowModeControl.
 From ToS Require Import navier_stokes.UniformBounds.
-From ToS Require Import navier_stokes.GalerkinConvergence.
-From ToS Require Import navier_stokes.ClassicalRegularity.
 From ToS Require Import gauge.StripSpectrum.
 From ToS Require Import gauge.StripSynthesis.
 From ToS Require Import gauge.DimensionLadder.

@@ -46730,7 +46730,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "Поиск по src: слабой производной нет нигде; слово Sobolev есть в navier_stokes (ClassicalRegularity.v: sobolev_regularity s := s - 2 — счёт показателей, не пространство); stdlib/ProcessDistribution.v — функционалы на последовательностях, без производной. Проверено поиском."
+  "note": "Поиск по src: слабой производной нет нигде; слово Sobolev в navier_stokes называет числа (UniformBounds.v: sobolev_bound — число, не норма пространства); stdlib/ProcessDistribution.v — функционалы на последовательностях, без производной. Проверено поиском. 24.12.2026: файл ClassicalRegularity.v (sobolev_regularity s := s - 2 — счёт показателей) снят как пустой по формулировкам (ответ автора 651-А)."
  },
  {
   "batch": "audit-part-05",
@@ -88417,17 +88417,16 @@
   "line": 133,
   "claim": "| Граница всей Части | непрерывный предел, слабые решения в $L^2$/Соболеве, ударные волны, безусловная 3D-регулярность | роль-пределы / открыто |",
   "theorem": null,
-  "file": "src/navier_stokes/GalerkinConvergence.v",
+  "file": null,
   "file_line": null,
-  "file_num": 626,
+  "file_num": null,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
   "page_price": "роль-пределы / открыто",
   "verdict": "ok",
   "checked": "2026-11-23",
-  "note": "Статус назван верно: в .v ни один из четырёх предметов не доказан. Файлы с названиями о слабых решениях и нормах Соболева (GalerkinConvergence.v, ClassicalRegularity.v, UniformBounds.v) содержат теоремы о положительности постоянных (например, pressure_from_velocity, GalerkinConvergence.v:326: 0 < sobolev_bound nu E0 2); страница на них не опирается.",
-  "file_sha": "d78980604e638b259567aabc2a59f0ad8af00ccd"
+  "note": "Статус назван верно: в .v ни один из четырёх предметов не доказан. Файлы с названиями о слабых решениях и нормах Соболева (GalerkinConvergence.v, ClassicalRegularity.v) содержали теоремы о положительности постоянных и сняты 24.12.2026 как пустые по формулировкам (ответы автора 644-А и 651-А); в UniformBounds.v sobolev_bound — число, не норма. Страница на эти файлы не опирается."
  },
  {
   "batch": "audit-part-09",
