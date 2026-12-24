@@ -2,13 +2,14 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 757; записей с файлом: 9225.**
+**Файлов формализации, названных в проверенных главах: 753; записей с файлом: 9223.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
 | 10 | `src/acoustics/HierarchyTheorem.v` | 1 | 1 | 0 |
 | 16 | `src/acoustics/WavePropagation.v` | 1 | 1 | 0 |
 | 18 | `src/algebra/AlgebraicClosureProcess.v` | 11 | 2 | 0 |
+| 1545 | `src/algebra/CyclotomicQ.v` | 3 | 1 | 0 |
 | 1948 | `src/algebra/FieldCbrt2.v` | 7 | 3 | 0 |
 | 19 | `src/algebra/FieldExtension.v` | 12 | 3 | 0 |
 | 1949 | `src/algebra/FieldQ23.v` | 28 | 3 | 0 |
@@ -187,7 +188,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 198 | `src/foundation/ConnectionClosesGap.v` | 2 | 1 | 0 |
 | 199 | `src/foundation/ContinuumLimitIsReal.v` | 1 | 1 | 0 |
 | 1962 | `src/foundation/CountingPresence.v` | 24 | 2 | 0 |
-| 202 | `src/foundation/CountingSideSynthesis.v` | 1 | 1 | 0 |
 | 1963 | `src/foundation/CountingStages.v` | 8 | 1 | 0 |
 | 209 | `src/foundation/DecidableBoundaryQ.v` | 3 | 1 | 0 |
 | 1874 | `src/foundation/DeterminacyAscent.v` | 4 | 1 | 0 |
@@ -307,6 +307,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/geometry/DiscreteGeodesicsGravity.v` | 45 | 3 | 0 |
 | 2113 | `src/geometry/FiniteRotationSubgroups.v` | 9 | 3 | 0 |
 | — | `src/geometry/FormanCurvatureFamilies.v` | 8 | 2 | 0 |
+| — | `src/geometry/GeodesicDeviation.v` | 9 | 2 | 0 |
 | 667 | `src/geometry/GraphCurvature.v` | 10 | 3 | 0 |
 | — | `src/geometry/LatticePick.v` | 16 | 2 | 0 |
 | — | `src/geometry/LatticeRegularPolygons.v` | 13 | 2 | 0 |
@@ -321,7 +322,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/geometry/SimplicialBoundary.v` | 4 | 2 | 0 |
 | — | `src/geometry/TriangulationRefinement.v` | 23 | 2 | 0 |
 | 547 | `src/GradientDescent.v` | 5 | 1 | 0 |
-| — | `src/gravity/GeodesicDeviation.v` | 9 | 2 | 0 |
 | 550 | `src/HeineBorel_ERR.v` | 21 | 2 | 0 |
 | 2226 | `src/information/BitsUncertainty.v` | 4 | 1 | 0 |
 | 1894 | `src/information/ChannelCapacity.v` | 5 | 2 | 0 |
@@ -646,11 +646,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1265 | `src/stdlib/GoldenFibonacci.v` | 4 | 1 | 0 |
 | 1268 | `src/stdlib/GranularFloor.v` | 2 | 1 | 0 |
 | 1269 | `src/stdlib/Graph.v` | 9 | 1 | 0 |
-| 1270 | `src/stdlib/graph/AndersonModel.v` | 1 | 1 | 0 |
 | 2217 | `src/stdlib/graph/GraphLaplacianGeneral.v` | 8 | 1 | 0 |
-| 1274 | `src/stdlib/graph/GraphPhysicsSynthesis.v` | 1 | 1 | 0 |
 | 1275 | `src/stdlib/graph/GraphPropagator.v` | 1 | 1 | 0 |
-| 1276 | `src/stdlib/graph/GraphZoo.v` | 1 | 1 | 0 |
 | 1278 | `src/stdlib/graph/SpectralEntropy.v` | 1 | 1 | 0 |
 | 1281 | `src/stdlib/GraphLaplacian.v` | 7 | 1 | 0 |
 | 2216 | `src/stdlib/GraphReachability.v` | 5 | 1 | 0 |
@@ -688,7 +685,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1499 | `src/stdlib/ProcessSpace.v` | 12 | 2 | 0 |
 | 1505 | `src/stdlib/PythagoreanTree.v` | 5 | 2 | 0 |
 | 1506 | `src/stdlib/PythagoreanTriples.v` | 3 | 2 | 0 |
-| 1545 | `src/stdlib/qphysics/CyclotomicQ.v` | 1 | 1 | 0 |
 | 1564 | `src/stdlib/QPhysicsProcesses.v` | 2 | 1 | 0 |
 | 1566 | `src/stdlib/QuadraticDiscriminant.v` | 1 | 1 | 0 |
 | 1592 | `src/stdlib/RandomWalkCycle.v` | 1 | 1 | 0 |
@@ -797,6 +793,16 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `germ_finitely_sited` (91) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | исправлено 01.12 (Часть XI, шаг 7, слово автора): «каждый элемент копредела локализован на конечной ступени» → «всякий элемент объединения ступеней есть пара „номер ступени, элемент“». germ_finitely_sited (AlgebraicClosureProcess.v:91): forall (T : AlgTower) (g : Germ T), exists n (x : carrier T n), g = germ_of T n x; Germ T := { n : nat & carrier T n } (:85) — несвязное объединение ступеней, утверждение есть разбор пары. Closed under the global context. |
 | `closure_is_a_process` (106) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | исправлено 01.12 (Часть XI, шаг 7, слово автора) (текст слов не менялся; изменено окружение): теорема названа капстоуном прежнего файла-схемы. closure_is_a_process (AlgebraicClosureProcess.v:106) — конъюнкция no_maximal_rung, tower_unbounded, germ_finitely_sited для произвольной записи AlgTower; на башне полей — radical_tower_is_process (RadicalTower.v:332). Closed under the global context. |
 | `multiquadratic` (149) | Definition | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | исправлено 01.12 (Часть XI, шаг 7, слово автора): «мультиквадратичная башня размерностей 2ⁿ» → «списки рациональных с пометками 2ⁿ, без умножения». Definition multiquadratic (AlgebraicClosureProcess.v:149): carrier := fun _ => list Q, cdim := fun n => 2 ^ n, cemb — дополнение списка нулями; умножения и корней √2, √3, √5 нет. Closed under the global context. |
+
+---
+
+## #1545 — `src/algebra/CyclotomicQ.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 165 | верно | упоминание файла; проверено существование 24.12.2026: файл перенесён из `src/stdlib/qphysics/` в `src/algebra/`; предложение сноски о нём заменено (ответ автора на вопрос 605-А; исключение 13 из заморозки). |
+| `omega4_times_omega4_00` (51) | Lemma | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 165 | верно | Запись добавлена 24.12.2026 (ответ автора на вопрос 605-А; исключение 13 из заморозки): предложение сноски заменено и называет эту лемму. Формулировка сверена по файлу; строка таблицы допущений — «Closed under the global context». |
+| `omega4_det_is_one` (77) | Lemma | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 165 | верно | Запись добавлена 24.12.2026 (ответ автора на вопрос 605-А; исключение 13 из заморозки): предложение сноски заменено и называет эту лемму. Формулировка сверена по файлу; строка таблицы допущений — «Closed under the global context». |
 
 ---
 
@@ -1409,7 +1415,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `greek_cubics_no_root_in_tower` (334) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 8 | верно | исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context. Достижимость ярусом 2 — pentagon_root_on_first_floor (:401). Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог». |
 | `greek_cubics_no_root_in_tower` (334) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 94 | верно | исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): построено: greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context. Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог». [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.] |
 | `greek_cubics_no_root_in_tower` (334) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 152 | верно | исправлено 25.11 (Часть XI, шаг 3, слово автора) (формализацией; текст фразы не менялся): greek_cubics_no_root_in_tower (QuadraticTower.v:334) — конъюнкция для всякого этажа F всякой башни QuadTower: нет x с x·x·x = 2; нет x с x·x·x = 3·x + 1; нет x с x·x·x + x·x = 2·x + 1. QuadTower (QuadraticTower.v:212) — этаж башни вместе с вложением ℚ: нулевой этаж — Q_field с тождественным вложением (qt_base); следующий — QuadExt F d Hd над предыдущим этажом F по любому его элементу d с посылкой fld_nonsquare F d (qt_step). Каждый этаж — запись Field (общая теорема QuadExt, QuadraticExtension.v:445). Вложение аддитивно, переводит 0 в 0, 1 в 1, и в нуль — только нуль (tower_iota_hom, :219). Closed under the global context. Достижимость ярусом 2 — pentagon_root_on_first_floor (:401), pentagon_in_Qsqrt5 (stdlib/ConstructiblePolygons.v). Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог». |
-| `pentagon_root_on_first_floor` (401) | Theorem | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 165 | верно | «Пятиугольное уравнение имеет корень на первом этаже ℚ[√5]»: pentagon_root_on_first_floor (QuadraticTower.v:401): exists F iota, QuadTower F iota /\ exists x : fld_car F, fld_eq F (fld_add F (fld_mul F x x) x) (iota 1) — этаж Qsqrt5_field (:396), x = −1/2 + (1/2)√5; pentagon_no_rational_root (:410): forall q : Q, ~ q * q + q == 1. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
+| `pentagon_root_on_first_floor` (401) | Theorem | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 165 | верно | «Пятиугольное уравнение имеет корень на первом этаже ℚ[√5]»: pentagon_root_on_first_floor (QuadraticTower.v:401): exists F iota, QuadTower F iota /\ exists x : fld_car F, fld_eq F (fld_add F (fld_mul F x x) x) (iota 1) — этаж Qsqrt5_field (:396), x = −1/2 + (1/2)√5; pentagon_no_rational_root (:410): forall q : Q, ~ q * q + q == 1. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] Цитата укорочена 24.12.2026: следующее предложение сноски заменено (ответ автора на вопрос 605-А; исключение 13 из заморозки). |
 | `pentagon_root_on_first_floor` (401) | Theorem | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 165 | верно | исправлено 25.11 (Часть XI, шаг 3, слово автора): сноска дополнена. pentagon_root_on_first_floor (QuadraticTower.v:401): exists F iota, QuadTower F iota /\ exists x : fld_car F, fld_eq F (fld_add F (fld_mul F x x) x) (iota 1) — этаж Qsqrt5_field (:396), x = −1/2 + (1/2)√5; pentagon_no_rational_root (:410): forall q : Q, ~ q * q + q == 1. Closed under the global context. |
 
 ---
@@ -4286,14 +4292,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #202 — `src/foundation/CountingSideSynthesis.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | II.1 Первичность единицы, стр. 1936 | верно | упоминание файла; проверено существование |
-
----
-
 ## #1963 — `src/foundation/CountingStages.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -5367,7 +5365,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
-| _файл целиком_ | файл |  | II.1 Первичность единицы, стр. 1936 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | II.1 Первичность единицы, стр. 1936 | верно | упоминание файла; проверено существование Цитата приведена к странице 24.12.2026: упоминание второго файла убрано (ответ автора на вопрос 607-А; исключение 15 из заморозки). |
 
 ---
 
@@ -6551,7 +6549,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `icosa_defect` (68) | Theorem | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 179 | верно | Theorem icosa_defect : total_defect_pi 12 5 tri_angle == 4 (:68). Closed under the global context. |
 | `icosa_defect` (68) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:68) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem icosa_defect  : total_defect_pi 12 5 tri_angle == 4. |
 | `platonic_euler` (72) | Theorem | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 181 | верно | Theorem platonic_euler (:72) — конъюнкция пяти равенств euler V E F = 2 для троек (4,6,4), (8,12,6), (6,12,8), (20,30,12), (12,30,20); euler V E F := V - E + F (:48), числа набраны. Closed under the global context. |
-| `platonic_euler` (72) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:72) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem platonic_euler : (euler 4 6 4 = 2)%Z  /\ (euler 8 12 6 = 2)%Z /\ (euler 6 12 8 = 2)%Z /\ (euler 20 30 12 = 2)%Z /\ (euler 12 30 20 = 2)%Z. |
+| `platonic_euler` (72) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:72) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem platonic_euler : (euler 4 6 4 = 2)%Z  /\ (euler 8 12 6 = 2)%Z /\ (euler 6 12 8 = 2)%Z /\ (euler 20 30 12 = 2)%Z /\ (euler 12 30 20 = 2)%Z. Цитата укорочена 24.12.2026: следующее предложение сноски убрано (ответ автора на вопрос 606-А; исключение 14 из заморозки). |
 | `gauss_bonnet_from_defect_and_euler` (79) | Theorem | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 181 | верно | Страница пересказывает утверждение точно (:79). Заключение получается подстановкой посылок (4 = 2 * 2); переменные (Vn, m, a) и (V, E, F) между собой не связаны — пробный файл, gauss_bonnet_from_defect_and_euler_unrelated: «дефект тетраэдра равен 2χ» при V = E = 1000, F = 2. Closed under the global context. |
 | `gauss_bonnet_tetra` (87) | Theorem | Closed under the global context | XII.1 Геометрия как рациональная и решёточная структура, стр. 226 | верно | В виде Σδ/π = 2χ записан тетраэдр (gauss_bonnet_tetra, :87); для пяти тел — Σδ/π == 4 (пять теорем, :52–69) и χ = 2 (platonic_euler, :72), откуда равенство следует. В gauss_bonnet_from_defect_and_euler (:79) число вершин в дефекте (Vn) и в эйлеровой характеристике (V) — разные переменные. Данные тел — постоянные. |
 | `gauss_bonnet_tetra` (87) | Theorem | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 181 | верно | Theorem gauss_bonnet_tetra : total_defect_pi 4 3 tri_angle == 2 * inject_Z (euler 4 6 4) (:87). Одноимённое объявление с другим утверждением (π как 22/7) — process/ProcessLatticeTopology.v:105; глава называет DiscreteGaussBonnet.v. Closed under the global context. |
@@ -6665,6 +6663,22 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `complete_graph_curvature` (149) | Theorem | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | «На треугольнике и полном графе — положительная»: complete_graph_curvature (FormanCurvatureFamilies.v:149): forall n u v, (u < n)%nat -> (v < n)%nat -> u <> v -> forman_curvature (complete_graph_adj n) u v = Z.of_nat n; треугольник и K4 прежнего файла — члены семейства (tri_is_complete_3, :91; k4_is_complete_4, :89); положительность — complete_graph_positive (:157). Closed under the global context. |
 | `complete_graph_curvature` (149) | Theorem | Closed under the global context | XII.2 Кривизна как угловой дефект; многообразие как процесс, стр. 180 | верно | complete_graph_curvature (FormanCurvatureFamilies.v:149): forall n u v, (u < n)%nat -> (v < n)%nat -> u <> v -> forman_curvature (complete_graph_adj n) u v = Z.of_nat n; треугольник и K4 прежнего файла — члены семейства (tri_is_complete_3, :91; k4_is_complete_4, :89); положительность — complete_graph_positive (:157). Closed under the global context. |
 | `complete_graph_curvature` (149) | Theorem | Closed under the global context | XII.6 Синтез и карта границ, стр. 31 | верно | «Форман»: path_interior_flat (FormanCurvatureFamilies.v:58): forall n u, (1 <= u)%nat -> (u + 2 < n)%nat -> forman_curvature (path_graph_adj n) u (S u) = 0%Z; path_graph_adj (:49) — цепь на n узлах; цепь прежнего файла — её член при n = 4 (chain_adj_is_path_4, :54). Closed under the global context. complete_graph_curvature (FormanCurvatureFamilies.v:149): forall n u v, (u < n)%nat -> (v < n)%nat -> u <> v -> forman_curvature (complete_graph_adj n) u v = Z.of_nat n; треугольник и K4 прежнего файла — члены семейства (tri_is_complete_3, :91; k4_is_complete_4, :89); положительность — complete_graph_positive (:157). Closed under the global context. |
+
+---
+
+## #549 — `src/geometry/GeodesicDeviation.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | упоминание файла; проверено существование |
+| `GeodesicDeviation` | модуль |  | XII.6 Синтез и карта границ, стр. 135 | верно | имя модуля; файл существует |
+| `metric_deviation` (26) | Definition | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана — пять имён прежнего файла названы значениями модельных формул на выписанных числах. Definition metric_deviation (flat_dist curved_dist : nat) : Z := Z.of_nat curved_dist - Z.of_nat flat_dist (GeodesicDeviation.v:26). |
+| `zero_deviation_flat` (57) | Theorem | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана. Theorem zero_deviation_flat : metric_deviation 3%nat 3%nat = 0%Z (GeodesicDeviation.v:57): 3 − 3 = 0; верно для всякого числа (zero_deviation_any_number, DiscreteGeodesicsGravity.v:431). Closed under the global context. |
+| `curvature_shortens` (67) | Theorem | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана — пять имён прежнего файла названы значениями модельных формул на выписанных числах. Theorem curvature_shortens : (metric_deviation 4%nat 3%nat < 0)%Z (GeodesicDeviation.v:67): 3 − 4 < 0; при обратном порядке чисел знак обратный (deviation_opposite_sign, DiscreteGeodesicsGravity.v:435). Closed under the global context. |
+| `equivalence_principle_local` (77) | Theorem | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана. Theorem equivalence_principle_local : geodesic_length_path 0 0 = 0 /\ geodesic_length_cycle 0 0 4 = 0 (GeodesicDeviation.v:77); верно для всякой вершины (self_distance_zero_any, DiscreteGeodesicsGravity.v:440). Closed under the global context. |
+| `gravitational_redshift` (90) | Theorem | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана. Theorem gravitational_redshift : freq_ratio 1 (-(1#4)) > 1 (GeodesicDeviation.v:90); freq_ratio cs cr := 1 + (cs - cr) / 10 (:30) — значение формулы из определения (freq_ratio_is_linear, DiscreteGeodesicsGravity.v:453). Closed under the global context. |
+| `zero_deviation_any_number` (140) | Lemma | Closed under the global context | XII.6 Синтез и карта границ, стр. 135 | верно | исправлено 24.12.2026 (ответ автора на вопрос 602-А; исключение 7 из заморозки): лемма перенесена без изменений из DiscreteGeodesicsGravity.v в сам файл гравитации. zero_deviation_any_number (GeodesicDeviation.v:140): forall a : nat, metric_deviation a a = 0%Z — «нулевая девиация» этого файла есть разность двух равных чисел, для всякого числа. Closed under the global context. |
+| `freq_ratio_is_linear` (162) | Lemma | Closed under the global context | XII.6 Синтез и карта границ, стр. 135 | верно | исправлено 24.12.2026 (ответ автора на вопрос 602-А; исключение 7 из заморозки): лемма перенесена без изменений из DiscreteGeodesicsGravity.v в сам файл гравитации. freq_ratio_is_linear (GeodesicDeviation.v:162): forall a b, freq_ratio a b == 1 + (a - b) * (1 # 10) — отношение частот этого файла есть линейная функция разности с постоянной 1/10, вписанной в определение. Closed under the global context. |
 
 ---
 
@@ -7027,22 +7041,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `contraction` (40) | Definition | Closed under the global context | V.4 Производная, стр. 694 | верно | упоминание имени (Definition); проверено существование |
 | `gd_error` (43) | Fixpoint | Closed under the global context | V.4 Производная, стр. 694 | верно | упоминание имени (Fixpoint); проверено существование |
 | `gd_weight` (50) | Definition | Closed under the global context | V.4 Производная, стр. 694, 696 | верно | gd_weight w0 wstar eta n := wstar + gd_error (w0 - wstar) eta n (GradientDescent.v:50); gd_error умножает ошибку на contraction eta = 1 - 2 * eta (:40, :43). Определение задано через сжатие ошибки, не через производную; лемма сверяет первый шаг с формулой w0 − eta·2(w0 − wstar). |
-
----
-
-## #549 — `src/gravity/GeodesicDeviation.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | упоминание файла; проверено существование |
-| `GeodesicDeviation` | модуль |  | XII.6 Синтез и карта границ, стр. 135 | верно | имя модуля; файл существует |
-| `metric_deviation` (26) | Definition | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана — пять имён прежнего файла названы значениями модельных формул на выписанных числах. Definition metric_deviation (flat_dist curved_dist : nat) : Z := Z.of_nat curved_dist - Z.of_nat flat_dist (GeodesicDeviation.v:26). |
-| `zero_deviation_flat` (57) | Theorem | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана. Theorem zero_deviation_flat : metric_deviation 3%nat 3%nat = 0%Z (GeodesicDeviation.v:57): 3 − 3 = 0; верно для всякого числа (zero_deviation_any_number, DiscreteGeodesicsGravity.v:431). Closed under the global context. |
-| `curvature_shortens` (67) | Theorem | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана — пять имён прежнего файла названы значениями модельных формул на выписанных числах. Theorem curvature_shortens : (metric_deviation 4%nat 3%nat < 0)%Z (GeodesicDeviation.v:67): 3 − 4 < 0; при обратном порядке чисел знак обратный (deviation_opposite_sign, DiscreteGeodesicsGravity.v:435). Closed under the global context. |
-| `equivalence_principle_local` (77) | Theorem | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана. Theorem equivalence_principle_local : geodesic_length_path 0 0 = 0 /\ geodesic_length_cycle 0 0 4 = 0 (GeodesicDeviation.v:77); верно для всякой вершины (self_distance_zero_any, DiscreteGeodesicsGravity.v:440). Closed under the global context. |
-| `gravitational_redshift` (90) | Theorem | Closed under the global context | XII.5 Геодезические и гравитация дискретно, стр. 157 | верно | исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана. Theorem gravitational_redshift : freq_ratio 1 (-(1#4)) > 1 (GeodesicDeviation.v:90); freq_ratio cs cr := 1 + (cs - cr) / 10 (:30) — значение формулы из определения (freq_ratio_is_linear, DiscreteGeodesicsGravity.v:453). Closed under the global context. |
-| `zero_deviation_any_number` (140) | Lemma | Closed under the global context | XII.6 Синтез и карта границ, стр. 135 | верно | исправлено 24.12.2026 (ответ автора на вопрос 602-А; исключение 7 из заморозки): лемма перенесена без изменений из DiscreteGeodesicsGravity.v в сам файл гравитации. zero_deviation_any_number (GeodesicDeviation.v:140): forall a : nat, metric_deviation a a = 0%Z — «нулевая девиация» этого файла есть разность двух равных чисел, для всякого числа. Closed under the global context. |
-| `freq_ratio_is_linear` (162) | Lemma | Closed under the global context | XII.6 Синтез и карта границ, стр. 135 | верно | исправлено 24.12.2026 (ответ автора на вопрос 602-А; исключение 7 из заморозки): лемма перенесена без изменений из DiscreteGeodesicsGravity.v в сам файл гравитации. freq_ratio_is_linear (GeodesicDeviation.v:162): forall a b, freq_ratio a b == 1 + (a - b) * (1 # 10) — отношение частот этого файла есть линейная функция разности с постоянной 1/10, вписанной в определение. Closed under the global context. |
 
 ---
 
@@ -13419,14 +13417,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #1270 — `src/stdlib/graph/AndersonModel.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | упоминание файла; проверено существование |
-
----
-
 ## #2217 — `src/stdlib/graph/GraphLaplacianGeneral.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -13442,27 +13432,11 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #1274 — `src/stdlib/graph/GraphPhysicsSynthesis.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | упоминание файла; проверено существование |
-
----
-
 ## #1275 — `src/stdlib/graph/GraphPropagator.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 129 | верно | упоминание файла; проверено существование |
-
----
-
-## #1276 — `src/stdlib/graph/GraphZoo.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 130 | верно | упоминание файла; проверено существование |
 
 ---
 
@@ -13940,14 +13914,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | VII.1 Ортонормированные системы и коэффициенты Фурье, стр. 412 | верно | упоминание файла; проверено существование |
 | `param_on_circle` (89) | Theorem | Closed under the global context | XII.4 Алгебра Ли и инфинитезимальная структура, стр. 93 | верно | Для всякого рационального t это теорема param_on_circle : forall t : Q, on_circle (px t) (py t) (:89), где px t = (1 - t*t)/(1 + t*t), py t = (2*t)/(1 + t*t). Страница её не называет, а называет лемму о целом t — см. запись стр. 179. Closed under the global context. |
 | `three_four_five_is_param_half` (104) | Example | Closed under the global context | VII.1 Ортонормированные системы и коэффициенты Фурье, стр. 412 | верно | three_four_five_is_param_half (:104): px (1#2) == 3#5 /\ py (1#2) == 4#5, где px t = (1 − t²)/(1 + t²), py t = 2t/(1 + t²) (:82–83); param_on_circle (:89): всякое рациональное t даёт точку окружности. Closed under the global context. |
-
----
-
-## #1545 — `src/stdlib/qphysics/CyclotomicQ.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 165 | верно | упоминание файла; проверено существование |
 
 ---
 

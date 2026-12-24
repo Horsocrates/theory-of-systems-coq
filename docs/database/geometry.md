@@ -2,7 +2,7 @@
 
 _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**22 files / 647 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=8 / s1=2 / s0=0
+**23 files / 661 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=8 / s1=3 / s0=0
 
 ---
 
@@ -259,6 +259,42 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 3 (new-framing).** Рациональные повороты SO(3) из точек окружности (пифагоровых троек): rot_z ортогонален/det=1, циклический поворот порядка 3 — Element-сторона группы вращений над Q.
 > _Caveat:_ Рациональные матрицы вращений и конечные порядки классичны; вклад — явный Q-инстанс, связан с q-kinematics (RationalRotationGroup/④).
+
+---
+
+## #549 - `src/geometry/GeodesicDeviation.v` - score 1 (exposition)
+
+**Geodesic deviation over Q: curvature shortens, gravitational redshift (analogy)**
+
+- **Topic.** Geodesic length along a path vs a cycle, metric deviation, a frequency ratio, flat geodesic, the cycle shorter, zero deviation when flat, curvature shortens, the local equivalence principle, gravitational redshift, and no shift at equal curvature.
+- **Role.** Leaf of the gravity branch (geodesics/redshift analogy). Self-contained.
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
+- **E/R/R.** _Elements:_ длины геодезических; метрическое отклонение; частотное отношение. _Roles:_ кривизна = роль-укорачиватель; красное смещение как роль. _Rules:_ curvature_shortens; gravitational_redshift; equivalence_principle_local. _P4:_ конечные длины путей над Q (Element); геодезическая аналогия, не вывод ОТО.
+- **Classical counterpart.** Geodesic deviation, gravitational redshift and the local equivalence principle are GR; here only a small graph analogy (curvature shortens, redshift, no shift at equal curvature).
+- **Tags.** gravity, geodesic, redshift, exposition
+- **Notes.** 24.12.2026 (ответ автора на вопрос 602-А): сюда перенесены из `src/geometry/DiscreteGeodesicsGravity.v` шесть лемм о определениях этого файла (`zero_deviation_any_number`, `deviation_opposite_sign`, `self_distance_zero_any`, `path_length_truncated`, `freq_ratio_is_linear`, `freq_ratio_reverse`), без изменений; доказательств 14. 24.12.2026 (ответы автора на вопросы 605-А и 608-А): файл перенесён из `src/gravity/` в `src/geometry/` — по формулировкам это математика; имена и формулировки прежние.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `geodesic_length_path/_cycle/metric_deviation/freq_ratio` | Definition | длины, отклонение, частота |
+| `flat_geodesic/cycle_shorter/zero_deviation_flat/curvature_shortens` | Theorem | ★ кривизна укорачивает геодезическую |
+| `equivalence_principle_local/gravitational_redshift/no_shift_equal_curvature/geodesic_deviation_synthesis` | Theorem | красное смещение, эквивалентность |
+| `zero_deviation_any_number` | Lemma | Аудит: metric_deviation a a равно нулю для любого числа по определению разности |
+| `deviation_opposite_sign` | Lemma | Аудит: metric_deviation 3 4 строго положительно (противоположный знак утверждению о сокращении длины) |
+| `self_distance_zero_any` | Lemma | Аудит: нулевое расстояние от вершины до самой себя в путевом и циклическом графах GeodesicDeviation |
+| `path_length_truncated` | Lemma | Аудит: geodesic_length_path на nat является усечённым вычитанием и даёт 0 от 4 до 0 |
+| `freq_ratio_is_linear` | Lemma | Аудит: отношение частот freq_ratio в GeodesicDeviation есть линейная функция 1 + (a - b)/10 |
+| `freq_ratio_reverse` | Lemma | Аудит: перестановка аргументов в freq_ratio меняет красное смещение на синее (< 1) |
+
+**Key lemmas (deep):**
+
+- **`curvature_shortens`** - Кривизна укорачивает геодезическую, даёт красное смещение; нет смещения при равной кривизне — графовая аналогия ОТО над Q, не вывод. Иллюстративно. _(geodesic, redshift, curvature, analogy)_
+
+**Uniqueness - score 1 (exposition).** Геодезическое отклонение над Q: кривизна укорачивает геодезическую, красное смещение, локальный принцип эквивалентности.
+> _Caveat:_ Геодезическое отклонение и красное смещение — ОТО; графовая Q-аналогия иллюстративна, не вывод.
 
 ---
 
@@ -590,7 +626,7 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 - **E/R/R.** _Elements:_ Finite rational point paths, orbit parameters (M, L, u = 1/r), plane rays, discrete trajectories nat -> Q, and Regge lattices. _Roles:_ Path length as motion cost, Vs2 as orbital stability coefficient, SO(2,Q) rotation as vertex deficit, and second difference as acceleration. _Rules:_ Triangle inequality, cubic Schwarzschild potential Vs(u) = (1 - 2Mu)(1 + L^2 u^2), conical ray rotation, and Regge action variation. _P4:_ Derivatives, orbital stability, tides, and redshift are expressed as exact polynomial identities and finite-difference rules over Q without limits.
 - **Classical counterpart.** Metric shortest paths, Schwarzschild circular-orbit stability (ISCO r = 6M) and Kepler's third law, geodesic deviation, equivalence principle/tidal acceleration, gravitational redshift, and 2D Regge variation, formulated via exact polynomial expansions and finite differences over Q without limits.
 - **Tags.** geometry, gravity, schwarzschild, isco, kepler-law, geodesic-deviation, equivalence-principle, regge-calculus, audit, 0-axioms
-- **Notes.** Фактический счёт: 48 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 71 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 24.12.2026 (ответ автора на вопрос 602-А): шесть лемм раздела 3.1 о определениях файла `src/gravity/GeodesicDeviation.v` перенесены в тот файл без изменений; этот файл его больше не подключает; доказательств 42.
+- **Notes.** Фактический счёт: 48 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 71 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 24.12.2026 (ответ автора на вопрос 602-А): шесть лемм раздела 3.1 о определениях файла `src/geometry/GeodesicDeviation.v` перенесены в тот файл без изменений; этот файл его больше не подключает; доказательств 42.
 
 **Lemmas (65):**
 

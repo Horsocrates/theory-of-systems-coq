@@ -761,45 +761,6 @@
     "tags": ["gravity", "curvature", "forman", "methods"]
   },
   {
-    "num": 549,
-    "path": "src/gravity/GeodesicDeviation.v",
-    "cluster": "gravity",
-    "classical_counterpart": "Geodesic deviation, gravitational redshift and the local equivalence principle are GR; here only a small graph analogy (curvature shortens, redshift, no shift at equal curvature).",
-    "title": "Geodesic deviation over Q: curvature shortens, gravitational redshift (analogy)",
-    "topic": "Geodesic length along a path vs a cycle, metric deviation, a frequency ratio, flat geodesic, the cycle shorter, zero deviation when flat, curvature shortens, the local equivalence principle, gravitational redshift, and no shift at equal curvature.",
-    "role": "Leaf of the gravity branch (geodesics/redshift analogy). Self-contained.",
-    "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
-    "err": {
-      "elements": "длины геодезических; метрическое отклонение; частотное отношение.",
-      "roles": "кривизна = роль-укорачиватель; красное смещение как роль.",
-      "rules": "curvature_shortens; gravitational_redshift; equivalence_principle_local.",
-      "p4": "конечные длины путей над Q (Element); геодезическая аналогия, не вывод ОТО."
-    },
-    "lemmas": [
-      {"name": "geodesic_length_path/_cycle/metric_deviation/freq_ratio", "kind": "Definition", "role": "длины, отклонение, частота"},
-      {"name": "flat_geodesic/cycle_shorter/zero_deviation_flat/curvature_shortens", "kind": "Theorem", "role": "★ кривизна укорачивает геодезическую"},
-      {"name": "equivalence_principle_local/gravitational_redshift/no_shift_equal_curvature/geodesic_deviation_synthesis", "kind": "Theorem", "role": "красное смещение, эквивалентность"},
-      {"name": "zero_deviation_any_number", "kind": "Lemma", "role": "Аудит: metric_deviation a a равно нулю для любого числа по определению разности"},
-      {"name": "deviation_opposite_sign", "kind": "Lemma", "role": "Аудит: metric_deviation 3 4 строго положительно (противоположный знак утверждению о сокращении длины)"},
-      {"name": "self_distance_zero_any", "kind": "Lemma", "role": "Аудит: нулевое расстояние от вершины до самой себя в путевом и циклическом графах GeodesicDeviation"},
-      {"name": "path_length_truncated", "kind": "Lemma", "role": "Аудит: geodesic_length_path на nat является усечённым вычитанием и даёт 0 от 4 до 0"},
-      {"name": "freq_ratio_is_linear", "kind": "Lemma", "role": "Аудит: отношение частот freq_ratio в GeodesicDeviation есть линейная функция 1 + (a - b)/10"},
-      {"name": "freq_ratio_reverse", "kind": "Lemma", "role": "Аудит: перестановка аргументов в freq_ratio меняет красное смещение на синее (< 1)"}
-    ],
-    "key_lemmas": [
-      {"name": "curvature_shortens", "analysis": "Кривизна укорачивает геодезическую, даёт красное смещение; нет смещения при равной кривизне — графовая аналогия ОТО над Q, не вывод. Иллюстративно.", "tags": ["geodesic", "redshift", "curvature", "analogy"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Геодезическое отклонение над Q: кривизна укорачивает геодезическую, красное смещение, локальный принцип эквивалентности.",
-      "caveat": "Геодезическое отклонение и красное смещение — ОТО; графовая Q-аналогия иллюстративна, не вывод."
-    },
-    "tags": ["gravity", "geodesic", "redshift", "exposition"],
-    "notes": "24.12.2026 (ответ автора на вопрос 602-А): сюда перенесены из `src/geometry/DiscreteGeodesicsGravity.v` шесть лемм о определениях этого файла (`zero_deviation_any_number`, `deviation_opposite_sign`, `self_distance_zero_any`, `path_length_truncated`, `freq_ratio_is_linear`, `freq_ratio_reverse`), без изменений; доказательств 14."
-  },
-  {
     "num": 553,
     "path": "src/information/InformationFromModes.v",
     "cluster": "information",
