@@ -14,7 +14,7 @@ From ToS Require Import stdlib.qphysics.QMatrixElements.
 From ToS Require Import stdlib.qphysics.IrrationalsClassification.
 From ToS Require Import stdlib.qphysics.QEigenvalueTheorem.
 From ToS Require Import stdlib.qphysics.ClebschGordanQ.
-From ToS Require Import stdlib.qphysics.QPhysicsProcesses.
+From ToS Require Import stdlib.QPhysicsProcesses.
 Open Scope Q_scope.
 
 (* ================================================================== *)

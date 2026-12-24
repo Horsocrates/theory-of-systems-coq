@@ -50,7 +50,7 @@ From ToS Require Archimedean_ERR.
 From ToS Require process.ProcessCore.
 From ToS Require stdlib.ProcessRefinement.
 From ToS Require analysis.Sqrt2Irrational.
-(* 24.12.2026: no import of stdlib.qphysics.QPhysicsProcesses here; see section 9. *)
+(* 24.12.2026: no import of stdlib.QPhysicsProcesses here; see section 9. *)
 From ToS Require Import Sqrt2Approx.
 From ToS Require Import stdlib.RefinementSqrt.
 
@@ -608,5 +608,5 @@ Qed.
 (* ========================================================================= *)
 
 (* The lemma repo_sqrt2_process_is_newton — the function sqrt2_process of
-   stdlib/qphysics/QPhysicsProcesses.v is the Newton process sqrt2_newton —
+   stdlib/QPhysicsProcesses.v is the Newton process sqrt2_newton —
    stands in that file since 24.12.2026: this file imports no physics file. *)

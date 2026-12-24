@@ -2,7 +2,7 @@
 
 _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**49 files / 699 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=28 / s1=17 / s0=0
+**50 files / 708 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=28 / s1=18 / s0=0
 
 ---
 
@@ -702,6 +702,46 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 2 (methods).** Порог ионизации над Q с РАЗРЕШИМЫМ тестом связанности: граница bound/free вычислима, состояния комплементарны/взаимоисключающи.
 > _Caveat:_ Порог связанное/свободное стандартен; вклад — разрешимый Q-тест (вена-A-смежно), не новый результат.
+
+---
+
+## #1321 - `src/information/InformationUncertainty.v` - score 1 (exposition)
+
+**Per-bit information cost of position measurement on a K=16 chain (4 hand-set scales)**
+
+- **Topic.** Defines three lookup tables over block size B for a K=16 chain — position_bits_16 (4/3/2/1 bits at B=1/2/4/8), block_uncertainty_16 (98/100 at B=1, else 50/100), and cost_per_bit_16 = uncertainty/bits — then computes the four cost values and proves a handful of cross-multiplied orderings (coarser blocks cost more per bit, full resolution has highest total).
+- **Role.** Leaf file of the heisenberg/ block-measurement thread. Imports stdlib.heisenberg.BlockMeasurement and stdlib.heisenberg.CommutatorBits but uses neither (self-contained K=16 tables); no downstream consumer in this cluster batch. Sibling of ResolutionUncertainty/RGUncertaintyFlow which do the analogous thing for K=8.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, QArith_base, Lia, Lqa
+- **E/R/R.** _Elements:_ конкретные рациональные константы по размеру блока B: число бит позиции (4,3,2,1), неопределённость блока (98/100, 50/100), стоимость-на-бит — все вшиты вручную для K=16. _Roles:_ B (размер блока) = роль-шкала огрубления; cost_per_bit = роль «цена различения одного бита»; первый бит = самый дорогой по роли. _Rules:_ cost_per_bit B = block_uncertainty_16 B / position_bits_16 B; порядки переформулированы без деления как перекрёстные произведения (uncertainty(8)·bits(2) > uncertainty(2)·bits(8)), чтобы угодить lra. _P4:_ огрубление = конечная лестница из ЧЕТЫРЁХ Element-ступеней (B∈{1,2,4,8}); вне этих четырёх таблицы дают 0 (match _ => 0). Не процесс к пределу, а конечный перечень предвычисленных значений — чистая P4-Element-сторона.
+- **Classical counterpart.** Mirrors the qualitative information-theoretic intuition of the Heisenberg/entropic position-momentum tradeoff (finer position resolution costs more) and the diminishing-returns 'first bit is dearest' picture. NEW here is NOTHING mathematical — there is no general theorem; the file fixes four hand-chosen rational constants for a K=16 chain and verifies their ratios by field/lra. The classical uncertainty principle, entropic uncertainty relations, and rate-distortion theory are neither stated nor derived.
+- **Tags.** heisenberg, information, coarse-graining, block-measurement, rational-arithmetic, exposition, K16, Element
+- **Notes.** 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): неопределённости блоков — таблица чисел; на полном разрешении цена бита 49/200; общая теорема — `BitsUncertainty.v`. 24.12.2026 (ответ автора на вопрос 603-А): файл перенесён из `src/stdlib/heisenberg/` в `src/information/` — по содержанию это математика; имена и формулировки прежние. При переносе сняты два подключения (`stdlib.heisenberg.BlockMeasurement`, `stdlib.heisenberg.CommutatorBits`): файл ими не пользовался, таблицы значений записаны в нём самом; номера строк прежние.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `position_bits_16` | Definition | таблица бит позиции для K=16: B=1↦4, B=2↦3, B=4↦2, B=8↦1, иначе 0 |
+| `block_uncertainty_16` | Definition | таблица неопределённости блока: B=1↦98/100, B∈{2,4,8}↦50/100, иначе 0 |
+| `cost_per_bit_16` | Definition | стоимость на бит = block_uncertainty_16 B / position_bits_16 B |
+| `cost_at_full` | Lemma | cost_per_bit_16 1 == 49/200 (field) |
+| `cost_at_B2` | Lemma | cost_per_bit_16 2 == 1/6 (field) |
+| `cost_at_B4` | Lemma | cost_per_bit_16 4 == 1/4 (field) |
+| `cost_at_B8` | Lemma | cost_per_bit_16 8 == 1/2 (field) |
+| `first_bit_most_expensive` | Lemma | ★ перекрёстно: uncertainty(8)·bits(2) > uncertainty(2)·bits(8) (B=8 дороже на бит, чем B=2) |
+| `cost_monotone_B8_B4` | Lemma | перекрёстно: cost(B=8) > cost(B=4) |
+| `cost_monotone_B4_B2` | Lemma | перекрёстно: cost(B=4) > cost(B=2) |
+| `full_resolution_highest_total` | Lemma | uncertainty(1)·bits(2) > uncertainty(2)·bits(1): полное разрешение даёт наибольшую суммарную неопределённость |
+| `all_costs_positive` | Lemma | 0 < block_uncertainty_16 при B∈{1,2,4,8} (lra) |
+
+**Key lemmas (deep):**
+
+- **`first_bit_most_expensive`** - Несущая «качественная» лемма файла: цена-на-бит растёт к крупным блокам, выражена как перекрёстное произведение uncertainty(8)·bits(2) > uncertainty(2)·bits(8) = 150/100 > 50/100, чтобы избежать Qle/деления (явный обход ограничения lra на Q-дроби — см. CLAUDE.md). Поскольку block_uncertainty_16 одинакова (50/100) на B∈{2,4,8}, всё неравенство держится ТОЛЬКО на убывании числа бит (3>2>1); содержательно это арифметика над вручную выбранными константами, а не вывод из квантовой механики. _(ordering, cross-multiply, information-cost, Element)_
+- **`cost_per_bit_16`** - Определяющая «модель»: стоимость различения = неопределённость / число бит. Все четыре значения (49/200, 1/6, 1/4, 1/2) доказываются одним field. Это не вывод соотношения неопределённостей, а назначение значений по таблице с последующей рациональной арифметикой; 98/100 для B=1 — выбранная (не выведенная) близко-к-максимуму неопределённость. _(definition, lookup-table, rational-arithmetic)_
+
+**Uniqueness - score 1 (exposition).** Конечная иллюстрация «цена различения растёт к крупным блокам» на четырёх вручную заданных рациональных шкалах K=16-цепи, с порядками, выраженными без деления.
+> _Caveat:_ Над-брендинг: имя «InformationUncertainty» обещает информационное соотношение неопределённостей, но НИЧЕГО общего не доказано — это таблица из 4 предвычисленных рациональных констант (98/100 и 50/100 ВЫБРАНЫ, не выведены) плюс их перекрёстные сравнения. Классические энтропийные/Heisenberg-неравенства и теория rate-distortion не сформулированы. Чисто экспозиционно; ценность — наглядность, не результат.
 
 ---
 

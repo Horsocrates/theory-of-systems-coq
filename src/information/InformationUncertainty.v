@@ -11,8 +11,8 @@
 
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
-From ToS Require Import stdlib.heisenberg.BlockMeasurement.
-From ToS Require Import stdlib.heisenberg.CommutatorBits.
+(* 24.12.2026: the file stands in information/ and imports no file of the library; *)
+(* its two former imports were not used: the tables are written in this file. *)
 Open Scope Q_scope.
 
 (* ================================================================== *)

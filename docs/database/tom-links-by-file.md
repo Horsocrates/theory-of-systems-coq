@@ -331,6 +331,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2222 | `src/information/EntropyUniqueness.v` | 6 | 1 | 0 |
 | 2259 | `src/information/HuffmanOptimalityAndShannonKolmogorov.v` | 14 | 1 | 0 |
 | 553 | `src/information/InformationFromModes.v` | 2 | 1 | 0 |
+| 1321 | `src/information/InformationUncertainty.v` | 8 | 1 | 0 |
 | 554 | `src/information/LandauerConnection.v` | 6 | 2 | 0 |
 | 2221 | `src/information/LogarithmProcess.v` | 9 | 1 | 0 |
 | 2258 | `src/information/ShannonSecondLawAndProcessDistributions.v` | 13 | 2 | 0 |
@@ -656,7 +657,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2216 | `src/stdlib/GraphReachability.v` | 5 | 1 | 0 |
 | 1293 | `src/stdlib/GroupTheory.v` | 3 | 3 | 0 |
 | 1309 | `src/stdlib/HeatKernelLattice.v` | 1 | 1 | 0 |
-| 1321 | `src/stdlib/heisenberg/InformationUncertainty.v` | 8 | 1 | 0 |
 | 1338 | `src/stdlib/HurwitzTower.v` | 10 | 2 | 0 |
 | 2219 | `src/stdlib/IndependentTrials.v` | 7 | 1 | 0 |
 | 1365 | `src/stdlib/InformationTheory.v` | 11 | 1 | 0 |
@@ -690,7 +690,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1505 | `src/stdlib/PythagoreanTree.v` | 5 | 2 | 0 |
 | 1506 | `src/stdlib/PythagoreanTriples.v` | 3 | 2 | 0 |
 | 1545 | `src/stdlib/qphysics/CyclotomicQ.v` | 1 | 1 | 0 |
-| 1564 | `src/stdlib/qphysics/QPhysicsProcesses.v` | 2 | 1 | 0 |
+| 1564 | `src/stdlib/QPhysicsProcesses.v` | 2 | 1 | 0 |
 | 1566 | `src/stdlib/QuadraticDiscriminant.v` | 1 | 1 | 0 |
 | 1592 | `src/stdlib/RandomWalkCycle.v` | 1 | 1 | 0 |
 | 1593 | `src/stdlib/RandomWalkLine.v` | 1 | 1 | 0 |
@@ -7181,6 +7181,21 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1321 — `src/information/InformationUncertainty.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | упоминание файла; проверено существование |
+| `cost_at_full` (52) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (InformationUncertainty.v:52): Lemma cost_at_full : cost_per_bit_16 1 == 49#200. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `cost_at_B2` (58) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (InformationUncertainty.v:58): Lemma cost_at_B2 : cost_per_bit_16 2 == 1#6. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `cost_at_B4` (64) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (InformationUncertainty.v:64): Lemma cost_at_B4 : cost_per_bit_16 4 == 1#4. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `cost_at_B8` (70) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (InformationUncertainty.v:70): Lemma cost_at_B8 : cost_per_bit_16 8 == 1#2. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `first_bit_most_expensive` (84) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (InformationUncertainty.v:84): Lemma first_bit_most_expensive : block_uncertainty_16 8 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 8. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `cost_monotone_B8_B4` (93) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (information/InformationUncertainty.v:93) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma cost_monotone_B8_B4 : block_uncertainty_16 8 * position_bits_16 4 > block_uncertainty_16 4 * position_bits_16 8. |
+| `cost_monotone_B4_B2` (102) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (information/InformationUncertainty.v:102) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma cost_monotone_B4_B2 : block_uncertainty_16 4 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 4. |
+
+---
+
 ## #554 — `src/information/LandauerConnection.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -13514,21 +13529,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #1321 — `src/stdlib/heisenberg/InformationUncertainty.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | упоминание файла; проверено существование |
-| `cost_at_full` (52) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (InformationUncertainty.v:52): Lemma cost_at_full : cost_per_bit_16 1 == 49#200. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `cost_at_B2` (58) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (InformationUncertainty.v:58): Lemma cost_at_B2 : cost_per_bit_16 2 == 1#6. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `cost_at_B4` (64) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (InformationUncertainty.v:64): Lemma cost_at_B4 : cost_per_bit_16 4 == 1#4. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `cost_at_B8` (70) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (InformationUncertainty.v:70): Lemma cost_at_B8 : cost_per_bit_16 8 == 1#2. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `first_bit_most_expensive` (84) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (InformationUncertainty.v:84): Lemma first_bit_most_expensive : block_uncertainty_16 8 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 8. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `cost_monotone_B8_B4` (93) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (stdlib/heisenberg/InformationUncertainty.v:93) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma cost_monotone_B8_B4 : block_uncertainty_16 8 * position_bits_16 4 > block_uncertainty_16 4 * position_bits_16 8. |
-| `cost_monotone_B4_B2` (102) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 135 | верно | Формулировка сверена с файлом (stdlib/heisenberg/InformationUncertainty.v:102) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma cost_monotone_B4_B2 : block_uncertainty_16 4 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 4. |
-
----
-
 ## #1338 — `src/stdlib/HurwitzTower.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -13962,12 +13962,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #1564 — `src/stdlib/qphysics/QPhysicsProcesses.v`
+## #1564 — `src/stdlib/QPhysicsProcesses.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | III.4 От позиции к процессу, стр. 363 | верно | упоминание файла; проверено существование |
-| `sqrt2_process` (47) | Fixpoint | Closed under the global context | III.4 От позиции к процессу, стр. 362 | верно | Fixpoint sqrt2_process (K : nat) : Q (QPhysicsProcesses.v:47) — функция nat -> Q, не предикат; repo_sqrt2_process_is_newton : forall K, sqrt2_process K = RefinementSqrt.sqrt2_newton K (src/stdlib/qphysics/QPhysicsProcesses.v:151; до 24.12.2026 лемма стояла в src/Sqrt2Processes.v). Closed under the global context. |
+| `sqrt2_process` (47) | Fixpoint | Closed under the global context | III.4 От позиции к процессу, стр. 362 | верно | Fixpoint sqrt2_process (K : nat) : Q (QPhysicsProcesses.v:47) — функция nat -> Q, не предикат; repo_sqrt2_process_is_newton : forall K, sqrt2_process K = RefinementSqrt.sqrt2_newton K (src/stdlib/QPhysicsProcesses.v:151; до 24.12.2026 лемма стояла в src/Sqrt2Processes.v). Closed under the global context. |
 
 ---
 

@@ -1350,7 +1350,7 @@ src/stdlib/qphysics/CyclotomicQ.v
 src/stdlib/qphysics/QEigenvalueTheorem.v
 src/stdlib/qphysics/AngularMomentum.v
 src/stdlib/qphysics/ClebschGordanQ.v
-src/stdlib/qphysics/QPhysicsProcesses.v
+src/stdlib/QPhysicsProcesses.v
 src/stdlib/qphysics/QPhysicsTheoremSynthesis.v
 # He CI
 # Number Table
@@ -1378,7 +1378,7 @@ src/stdlib/heisenberg/ClassicalLimit.v
 src/stdlib/heisenberg/BitOperators.v
 src/stdlib/heisenberg/CommutatorBits.v
 src/stdlib/heisenberg/DistinctionCost.v
-src/stdlib/heisenberg/InformationUncertainty.v
+src/information/InformationUncertainty.v
 src/stdlib/heisenberg/BinaryHeisenbergSynthesis.v
 src/stdlib/molecule/TwoCenterIntegrals.v
 src/stdlib/molecule/TwoCenterVerify.v
