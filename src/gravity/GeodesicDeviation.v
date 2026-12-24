@@ -2,7 +2,7 @@
     Elements: geodesic length, path distance, curvature deviation
     Roles:    flat graph = straight geodesic; curved graph = bent path
     Rules:    equivalence principle, gravitational redshift from curvature
-    STATUS:   8 Qed, 0 Admitted, 0 axioms
+    STATUS:   14 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 *)
 
@@ -126,3 +126,41 @@ Proof.
   split. { exact gravitational_redshift. }
   exact (no_shift_equal_curvature (1#2)).
 Qed.
+
+
+(* ================================================================ *)
+(*  WHAT THE DEFINITIONS OF THIS FILE ARE (24.12.2026)               *)
+(* ================================================================ *)
+
+(** The six lemmas below say what the definitions of this file are: differences
+    of two numbers and a linear function with the constant 1/10 written in.
+    They stood in geometry/DiscreteGeodesicsGravity.v (section 3.1) until
+    24.12.2026 and are unchanged; that file does not import this one. *)
+
+Lemma zero_deviation_any_number : forall a : nat, metric_deviation a a = 0%Z.
+Proof. intro a. unfold metric_deviation. lia. Qed.
+
+(* То же определение даёт и противоположный знак: «кривизна удлиняет». *)
+Lemma deviation_opposite_sign : (0 < metric_deviation 3%nat 4%nat)%Z.
+Proof. unfold metric_deviation. simpl. lia. Qed.
+
+(* equivalence_principle_local: расстояние от вершины до неё самой равно нулю —
+   на любом из двух графов, для любой вершины и любого N. *)
+Lemma self_distance_zero_any : forall s N : nat,
+  geodesic_length_path s s = 0%nat /\ geodesic_length_cycle s s N = 0%nat.
+Proof.
+  intros s N. unfold geodesic_length_path, geodesic_length_cycle.
+  rewrite Nat.sub_diag. split; [ reflexivity | apply Nat.min_0_l ].
+Qed.
+
+(* geodesic_length_path — усечённая разность, а не |e - s|: от 4 до 0 «длина» 0. *)
+Lemma path_length_truncated : geodesic_length_path 4%nat 0%nat = 0%nat.
+Proof. reflexivity. Qed.
+
+(* freq_ratio — линейная функция разности с постоянной 1/10, вписанной в определение;
+   при обратном порядке аргументов получается «синее» смещение. *)
+Lemma freq_ratio_is_linear : forall a b, freq_ratio a b == 1 + (a - b) * (1 # 10).
+Proof. intros. unfold freq_ratio. field. Qed.
+
+Lemma freq_ratio_reverse : freq_ratio (- (1 # 4)) 1 < 1.
+Proof. unfold freq_ratio. vm_compute. reflexivity. Qed.

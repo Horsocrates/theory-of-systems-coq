@@ -9036,7 +9036,7 @@
   "lines": [
    227
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -9058,7 +9058,7 @@
    227
   ],
   "auto": true,
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -10379,7 +10379,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): «орбита» в прежнем файле — значения определений на числах; теперь — stable_iff_outside_6M (DiscreteGeodesicsGravity.v:337): forall M L u, ~ L == 0 -> (0 < Vs2 M L u <-> 6 * M * u < 1); Vs M L u := (1 - 2*M*u) * (1 + L*L*u*u) (:326); Vs1, Vs2, Vs3 — коэффициенты разложения Vs(u + h) − Vs(u) по степеням h (Vs_expand, :331), условие круговой орбиты — Vs1 M L u == 0. Closed under the global context. isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context.",
   "lines": [],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -10643,7 +10643,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): «ISCO»: isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context. Цена верна.",
   "lines": [],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -10662,7 +10662,7 @@
   "checked": "2026-12-01",
   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): «Кеплер»: kepler_third_law_circular (DiscreteGeodesicsGravity.v:396): forall M L u, Vs1 M L u == 0 -> (L*u*u) * (L*u*u) * ((1 - 2*M*u) * (1 - 2*M*u)) == (M*u*u*u) * Vs M L u — закон Ω²r³ = M для круговой орбиты, записанный без деления (Ω = L·u²·(1 − 2Mu)/E, E² = Vs). Отношение T²/r³ = 4π²/M содержит π²; рационально само тождество Ω²r³ = M. Closed under the global context. Цена верна.",
   "lines": [],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -11463,7 +11463,7 @@
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/06 Синтез и карта границ.md",
   "line": 135,
-  "claim": "`ProcessGeodesic` — `file_potential_is_Vnewt`, `kepler_constant_uses_22_7`;",
+  "claim": "`ProcessGeodesic` — `file_potential_is_Vnewt`, `kepler_constant_uses_22_7`.",
   "theorem": "file_potential_is_Vnewt",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
   "file_line": 297,
@@ -11478,7 +11478,7 @@
   "lines": [
    135
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -11505,22 +11505,22 @@
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/06 Синтез и карта границ.md",
   "line": 135,
-  "claim": "`GeodesicDeviation` — `zero_deviation_any_number`, `freq_ratio_is_linear`.",
+  "claim": "Что определения `GeodesicDeviation` — арифметика двух чисел, сказано леммами самого этого файла (`zero_deviation_any_number`, `freq_ratio_is_linear`).",
   "theorem": "freq_ratio_is_linear",
-  "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 453,
+  "file": "src/gravity/GeodesicDeviation.v",
+  "file_line": 162,
   "file_num": null,
   "kind": "Lemma",
-  "statement": "Lemma freq_ratio_is_linear : forall a b, GD.freq_ratio a b == 1 + (a - b) * (1 # 10).",
+  "statement": "Lemma freq_ratio_is_linear : forall a b, freq_ratio a b == 1 + (a - b) * (1 # 10).",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем GeodesicDeviation (файл DiscreteGeodesicsGravity.v его подключает). freq_ratio_is_linear (DiscreteGeodesicsGravity.v:453): forall a b, GD.freq_ratio a b == 1 + (a - b) * (1 # 10) — отношение частот прежнего файла есть линейная функция разности с постоянной 1/10, вписанной в определение. Closed under the global context.",
+  "note": "исправлено 24.12.2026 (ответ автора на вопрос 602-А; исключение 7 из заморозки): лемма перенесена без изменений из DiscreteGeodesicsGravity.v в сам файл гравитации. freq_ratio_is_linear (GeodesicDeviation.v:162): forall a b, freq_ratio a b == 1 + (a - b) * (1 # 10) — отношение частот этого файла есть линейная функция разности с постоянной 1/10, вписанной в определение. Closed under the global context.",
   "lines": [
    135
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "b28e613f9446d30c42323c3fa61b4efd5b263d89"
  },
  {
   "batch": "audit-part-12",
@@ -11589,7 +11589,7 @@
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/06 Синтез и карта границ.md",
   "line": 135,
-  "claim": "`ProcessGeodesic` — `file_potential_is_Vnewt`, `kepler_constant_uses_22_7`;",
+  "claim": "`ProcessGeodesic` — `file_potential_is_Vnewt`, `kepler_constant_uses_22_7`.",
   "theorem": "kepler_constant_uses_22_7",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
   "file_line": 422,
@@ -11604,7 +11604,7 @@
   "lines": [
    135
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12163,7 +12163,7 @@
    135
   ],
   "auto": true,
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12635,22 +12635,22 @@
   "batch": "audit-part-12",
   "chapter": "12 Геометрия, многообразия, группы Ли/06 Синтез и карта границ.md",
   "line": 135,
-  "claim": "`GeodesicDeviation` — `zero_deviation_any_number`, `freq_ratio_is_linear`.",
+  "claim": "Что определения `GeodesicDeviation` — арифметика двух чисел, сказано леммами самого этого файла (`zero_deviation_any_number`, `freq_ratio_is_linear`).",
   "theorem": "zero_deviation_any_number",
-  "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 431,
+  "file": "src/gravity/GeodesicDeviation.v",
+  "file_line": 140,
   "file_num": null,
   "kind": "Lemma",
-  "statement": "Lemma zero_deviation_any_number : forall a : nat, GD.metric_deviation a a = 0%Z.",
+  "statement": "Lemma zero_deviation_any_number : forall a : nat, metric_deviation a a = 0%Z.",
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем GeodesicDeviation (файл DiscreteGeodesicsGravity.v его подключает). zero_deviation_any_number (DiscreteGeodesicsGravity.v:431): forall a : nat, GD.metric_deviation a a = 0%Z — «нулевая девиация» прежнего файла есть разность двух равных чисел, для всякого числа. Closed under the global context.",
+  "note": "исправлено 24.12.2026 (ответ автора на вопрос 602-А; исключение 7 из заморозки): лемма перенесена без изменений из DiscreteGeodesicsGravity.v в сам файл гравитации. zero_deviation_any_number (GeodesicDeviation.v:140): forall a : nat, metric_deviation a a = 0%Z — «нулевая девиация» этого файла есть разность двух равных чисел, для всякого числа. Closed under the global context.",
   "lines": [
    135
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "b28e613f9446d30c42323c3fa61b4efd5b263d89"
  },
  {
   "batch": "audit-part-12",
@@ -12732,7 +12732,7 @@
   "lines": [
    155
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12753,7 +12753,7 @@
   "lines": [
    155
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12795,7 +12795,7 @@
   "lines": [
    156
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12816,7 +12816,7 @@
   "lines": [
    156
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12837,7 +12837,7 @@
   "lines": [
    156
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12858,7 +12858,7 @@
   "lines": [
    155
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12867,7 +12867,7 @@
   "claim": "ToS держит и это дискретно и рационально. На плоском участке параллельные пути сохраняют расстояние (нулевая девиация);",
   "theorem": "flat_no_deviation",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 473,
+  "file_line": 450,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem flat_no_deviation : forall (p q v : plane_vec) (t : Q), veq (vsub (line q v t) (line p v t)) (vsub q p).",
@@ -12875,11 +12875,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): «соседние пути не отклоняются» → «параллельные пути сохраняют расстояние». Было 3 − 3 = 0 (zero_deviation_flat, GeodesicDeviation.v:57); теперь — flat_no_deviation (DiscreteGeodesicsGravity.v:473): forall (p q v : plane_vec) (t : Q), veq (vsub (line q v t) (line p v t)) (vsub q p). Closed under the global context.",
+  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): «соседние пути не отклоняются» → «параллельные пути сохраняют расстояние». Было 3 − 3 = 0 (zero_deviation_flat, GeodesicDeviation.v:57); теперь — flat_no_deviation (DiscreteGeodesicsGravity.v:450): forall (p q v : plane_vec) (t : Q), veq (vsub (line q v t) (line p v t)) (vsub q p). Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12888,7 +12888,7 @@
   "claim": "при обходе вершины с угловым дефектом с двух сторон пути расходятся линейно, и скорость расхождения нулевая ровно тогда, когда дефекта нет;",
   "theorem": "cone_deviation_linear",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 479,
+  "file_line": 456,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem cone_deviation_linear : forall (c s : Q) (p q v : plane_vec) (t : Q), veq (vsub (line q (rotv c s v) t) (line p v t)) (line (vsub q p) (vsub (rotv c s v) v) t).",
@@ -12896,11 +12896,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "«Пути расходятся линейно»: cone_deviation_linear (DiscreteGeodesicsGravity.v:479): forall (c s : Q) (p q v : plane_vec) (t : Q), veq (vsub (line q (rotv c s v) t) (line p v t)) (line (vsub q p) (vsub (rotv c s v) v) t). cone_deviation_rate (:485): c*c + s*s == 1 -> nrm2 (vsub (rotv c s v) v) == 2 * (1 - c) * nrm2 v. Closed under the global context.",
+  "note": "«Пути расходятся линейно»: cone_deviation_linear (DiscreteGeodesicsGravity.v:456): forall (c s : Q) (p q v : plane_vec) (t : Q), veq (vsub (line q (rotv c s v) t) (line p v t)) (line (vsub q p) (vsub (rotv c s v) v) t). cone_deviation_rate (:485): c*c + s*s == 1 -> nrm2 (vsub (rotv c s v) v) == 2 * (1 - c) * nrm2 v. Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12909,7 +12909,7 @@
   "claim": "при обходе вершины с угловым дефектом с двух сторон пути расходятся линейно, и скорость расхождения нулевая ровно тогда, когда дефекта нет;",
   "theorem": "deviation_zero_iff_no_deficit",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 501,
+  "file_line": 478,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem deviation_zero_iff_no_deficit : forall (c s : Q) (v : plane_vec), c * c + s * s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)).",
@@ -12917,11 +12917,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): слова об укорочении заменены на расхождение у вершины с дефектом. Было 3 − 4 < 0 (curvature_shortens, GeodesicDeviation.v:67); теперь — deviation_zero_iff_no_deficit (DiscreteGeodesicsGravity.v:501): forall (c s : Q) (v : plane_vec), c*c + s*s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)). Closed under the global context. «Кривизна укорачивает» в общем виде — горизонт.",
+  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): слова об укорочении заменены на расхождение у вершины с дефектом. Было 3 − 4 < 0 (curvature_shortens, GeodesicDeviation.v:67); теперь — deviation_zero_iff_no_deficit (DiscreteGeodesicsGravity.v:478): forall (c s : Q) (v : plane_vec), c*c + s*s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)). Closed under the global context. «Кривизна укорачивает» в общем виде — горизонт.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12951,7 +12951,7 @@
   "claim": "однородное поле из относительного движения двух падающих тел выпадает (принцип эквивалентности), а градиент поля даёт относительное ускорение — прилив;",
   "theorem": "field_gradient_gives_tide",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 560,
+  "file_line": 537,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem field_gradient_gives_tide : forall (x y : nat -> Q) (g k : Q), (forall n, second_difference x n == g - k * x (S n)) -> (forall n, second_difference y n == g - k * y (S n)) -> forall n, second_difference (fun j => y j - x j) n == - (k * (y (S n) - x (S n))).",
@@ -12959,11 +12959,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "«Градиент поля даёт относительное ускорение — прилив»: field_gradient_gives_tide (DiscreteGeodesicsGravity.v:560): forall (x y : nat -> Q) (g k : Q), (forall n, second_difference x n == g - k * x (S n)) -> (forall n, second_difference y n == g - k * y (S n)) -> forall n, second_difference (fun j => y j - x j) n == - (k * (y (S n) - x (S n))). Closed under the global context.",
+  "note": "«Градиент поля даёт относительное ускорение — прилив»: field_gradient_gives_tide (DiscreteGeodesicsGravity.v:537): forall (x y : nat -> Q) (g k : Q), (forall n, second_difference x n == g - k * x (S n)) -> (forall n, second_difference y n == g - k * y (S n)) -> forall n, second_difference (fun j => y j - x j) n == - (k * (y (S n) - x (S n))). Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -12972,7 +12972,7 @@
   "claim": "однородное поле из относительного движения двух падающих тел выпадает (принцип эквивалентности), а градиент поля даёт относительное ускорение — прилив;",
   "theorem": "uniform_field_cancels",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 524,
+  "file_line": 501,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem uniform_field_cancels : forall (x y : nat -> Q) (g : Q), (forall n, second_difference x n == g) -> (forall n, second_difference y n == g) -> forall n, second_difference (fun j => y j - x j) n == 0.",
@@ -12980,11 +12980,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): было «расстояние от вершины до неё самой равно нулю» (equivalence_principle_local, GeodesicDeviation.v:77); теперь — uniform_field_cancels (DiscreteGeodesicsGravity.v:524): forall (x y : nat -> Q) (g : Q), (forall n, second_difference x n == g) -> (forall n, second_difference y n == g) -> forall n, second_difference (fun j => y j - x j) n == 0; zero_second_diff_is_inertial (:533): нулевая вторая разность — равномерное движение. Closed under the global context.",
+  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): было «расстояние от вершины до неё самой равно нулю» (equivalence_principle_local, GeodesicDeviation.v:77); теперь — uniform_field_cancels (DiscreteGeodesicsGravity.v:501): forall (x y : nat -> Q) (g : Q), (forall n, second_difference x n == g) -> (forall n, second_difference y n == g) -> forall n, second_difference (fun j => y j - x j) n == 0; zero_second_diff_is_inertial (:533): нулевая вторая разность — равномерное движение. Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13014,7 +13014,7 @@
   "claim": "ход часов на решётке Шварцшильда растёт с удалением от центра, и из двух оболочек часы идут медленнее там, где кривизна оболочки больше, — это *гравитационное красное смещение*; всё — конечными рациональными величинами.[^3]",
   "theorem": "time_edge_redshift",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 600,
+  "file_line": 577,
   "file_num": null,
   "kind": "Corollary",
   "statement": "Corollary time_edge_redshift : forall M ell tau0 k1 k2, 0 < M -> 0 < ell -> 0 < tau0 -> (k1 < k2)%nat -> schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2.",
@@ -13022,11 +13022,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): «разность кривизны у источника и приёмника» → «ход часов на решётке Шварцшильда растёт с удалением от центра». Было значение формулы 1 + (cs − cr)/10 на одной паре чисел (gravitational_redshift, GeodesicDeviation.v:90); теперь — time_edge_redshift (DiscreteGeodesicsGravity.v:600): forall M ell tau0 k1 k2, 0 < M -> 0 < ell -> 0 < tau0 -> (k1 < k2)%nat -> schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2 (schwarz_time_edge — process/ProcessSchwarzschildRegge.v:40); из schwarzschild_factor_increasing (:581). Closed under the global context.",
+  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): «разность кривизны у источника и приёмника» → «ход часов на решётке Шварцшильда растёт с удалением от центра». Было значение формулы 1 + (cs − cr)/10 на одной паре чисел (gravitational_redshift, GeodesicDeviation.v:90); теперь — time_edge_redshift (DiscreteGeodesicsGravity.v:577): forall M ell tau0 k1 k2, 0 < M -> 0 < ell -> 0 < tau0 -> (k1 < k2)%nat -> schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2 (schwarz_time_edge — process/ProcessSchwarzschildRegge.v:40); из schwarzschild_factor_increasing (:581). Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13119,7 +13119,7 @@
   "claim": "Так гравитация над $ℚ$ предъявляется *как геометрия*: рациональный дефект на петлях; варьирование действия по общей длине ребра даёт условие стационарности — нулевой суммарный дефект, а уравнение поля на каждой петле остаётся горизонтом.",
   "theorem": "stationarity_iff_total_deficit_zero",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 621,
+  "file_line": 598,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem stationarity_iff_total_deficit_zero : forall K val ell, 0 < ell -> (regge_true_derivative K val ell == 0 <-> total_deficit_sum K val == 0).",
@@ -13127,11 +13127,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 2 — вариант 1: названо условие стационарности): «чьё варьирование даёт дискретное уравнение поля» → «варьирование действия по общей длине ребра даёт условие стационарности — нулевой суммарный дефект, а уравнение поля на каждой петле остаётся горизонтом». stationarity_iff_total_deficit_zero (DiscreteGeodesicsGravity.v:621): forall K val ell, 0 < ell -> (regge_true_derivative K val ell == 0 <-> total_deficit_sum K val == 0). Closed under the global context. regge_equation_uniform (ProcessReggeVariation.v:166): 0 < ell -> regge_true_derivative K valences ell == 0 -> total_deficit_sum K valences == 0 — вариация по одной общей длине ребра. Closed under the global context.",
+  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 2 — вариант 1: названо условие стационарности): «чьё варьирование даёт дискретное уравнение поля» → «варьирование действия по общей длине ребра даёт условие стационарности — нулевой суммарный дефект, а уравнение поля на каждой петле остаётся горизонтом». stationarity_iff_total_deficit_zero (DiscreteGeodesicsGravity.v:598): forall K val ell, 0 < ell -> (regge_true_derivative K val ell == 0 <-> total_deficit_sum K val == 0). Closed under the global context. regge_equation_uniform (ProcessReggeVariation.v:166): 0 < ell -> regge_true_derivative K valences ell == 0 -> total_deficit_sum K valences == 0 — вариация по одной общей длине ребра. Closed under the global context.",
   "lines": [
    158
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13194,7 +13194,7 @@
   "lines": [
    155
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13236,7 +13236,7 @@
   "lines": [
    156
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13263,7 +13263,7 @@
   "claim": "девиация — кривизна как приливы (расхождение у вершины с дефектом, прилив, красное смещение, эквивалентность);",
   "theorem": "deviation_zero_iff_no_deficit",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 501,
+  "file_line": 478,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem deviation_zero_iff_no_deficit : forall (c s : Q) (v : plane_vec), c * c + s * s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)).",
@@ -13271,11 +13271,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): «(укорочение, красное смещение, эквивалентность)» → «(расхождение у вершины с дефектом, прилив, красное смещение, эквивалентность)». deviation_zero_iff_no_deficit (DiscreteGeodesicsGravity.v:501): forall (c s : Q) (v : plane_vec), c*c + s*s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)). Closed under the global context. Прилив: field_gradient_gives_tide (:560); красное смещение: time_edge_redshift (:600); эквивалентность: uniform_field_cancels (:524).",
+  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): «(укорочение, красное смещение, эквивалентность)» → «(расхождение у вершины с дефектом, прилив, красное смещение, эквивалентность)». deviation_zero_iff_no_deficit (DiscreteGeodesicsGravity.v:478): forall (c s : Q) (v : plane_vec), c*c + s*s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)). Closed under the global context. Прилив: field_gradient_gives_tide (:560); красное смещение: time_edge_redshift (:600); эквивалентность: uniform_field_cancels (:524).",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13296,7 +13296,7 @@
   "lines": [
    155
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13378,7 +13378,7 @@
   "lines": [
    155
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13417,7 +13417,7 @@
   "lines": [
    155
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13459,7 +13459,7 @@
   "lines": [
    155
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13480,7 +13480,7 @@
   "lines": [
    155
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13543,7 +13543,7 @@
   "lines": [
    156
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13585,7 +13585,7 @@
   "lines": [
    156
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13606,7 +13606,7 @@
   "lines": [
    156
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13690,7 +13690,7 @@
   "lines": [
    156
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13733,7 +13733,7 @@
   "lines": [
    156
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13742,7 +13742,7 @@
   "claim": "при обходе вершины с дефектом с двух сторон разность путей растёт линейно (`cone_deviation_linear`), квадрат скорости расхождения равен $2(1-c)\\lVert v\\rVert^2$, где $(c,s)$ — поворот на угол дефекта, и равен нулю ровно при отсутствии дефекта (`cone_deviation_rate`, `deviation_zero_iff_no_deficit`);",
   "theorem": "cone_deviation_linear",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 479,
+  "file_line": 456,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem cone_deviation_linear : forall (c s : Q) (p q v : plane_vec) (t : Q), veq (vsub (line q (rotv c s v) t) (line p v t)) (line (vsub q p) (vsub (rotv c s v) v) t).",
@@ -13750,11 +13750,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "cone_deviation_linear (DiscreteGeodesicsGravity.v:479): forall (c s : Q) (p q v : plane_vec) (t : Q), veq (vsub (line q (rotv c s v) t) (line p v t)) (line (vsub q p) (vsub (rotv c s v) v) t). cone_deviation_rate (:485): c*c + s*s == 1 -> nrm2 (vsub (rotv c s v) v) == 2 * (1 - c) * nrm2 v. Closed under the global context.",
+  "note": "cone_deviation_linear (DiscreteGeodesicsGravity.v:456): forall (c s : Q) (p q v : plane_vec) (t : Q), veq (vsub (line q (rotv c s v) t) (line p v t)) (line (vsub q p) (vsub (rotv c s v) v) t). cone_deviation_rate (:485): c*c + s*s == 1 -> nrm2 (vsub (rotv c s v) v) == 2 * (1 - c) * nrm2 v. Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13763,7 +13763,7 @@
   "claim": "при обходе вершины с дефектом с двух сторон разность путей растёт линейно (`cone_deviation_linear`), квадрат скорости расхождения равен $2(1-c)\\lVert v\\rVert^2$, где $(c,s)$ — поворот на угол дефекта, и равен нулю ровно при отсутствии дефекта (`cone_deviation_rate`, `deviation_zero_iff_no_deficit`);",
   "theorem": "cone_deviation_rate",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 485,
+  "file_line": 462,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem cone_deviation_rate : forall (c s : Q) (v : plane_vec), c * c + s * s == 1 -> nrm2 (vsub (rotv c s v) v) == 2 * (1 - c) * nrm2 v.",
@@ -13775,7 +13775,7 @@
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13796,7 +13796,7 @@
   "lines": [
    157
   ],
-  "file_sha": "e27de650ab7c17f6af0cd6d1cdf7cf05aaeea1d2"
+  "file_sha": "b28e613f9446d30c42323c3fa61b4efd5b263d89"
  },
  {
   "batch": "audit-part-12",
@@ -13826,7 +13826,7 @@
   "claim": "при обходе вершины с дефектом с двух сторон разность путей растёт линейно (`cone_deviation_linear`), квадрат скорости расхождения равен $2(1-c)\\lVert v\\rVert^2$, где $(c,s)$ — поворот на угол дефекта, и равен нулю ровно при отсутствии дефекта (`cone_deviation_rate`, `deviation_zero_iff_no_deficit`);",
   "theorem": "deviation_zero_iff_no_deficit",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 501,
+  "file_line": 478,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem deviation_zero_iff_no_deficit : forall (c s : Q) (v : plane_vec), c * c + s * s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)).",
@@ -13834,11 +13834,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "deviation_zero_iff_no_deficit (DiscreteGeodesicsGravity.v:501): forall (c s : Q) (v : plane_vec), c*c + s*s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)). Closed under the global context.",
+  "note": "deviation_zero_iff_no_deficit (DiscreteGeodesicsGravity.v:478): forall (c s : Q) (v : plane_vec), c*c + s*s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)). Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13859,7 +13859,7 @@
   "lines": [
    157
   ],
-  "file_sha": "e27de650ab7c17f6af0cd6d1cdf7cf05aaeea1d2"
+  "file_sha": "b28e613f9446d30c42323c3fa61b4efd5b263d89"
  },
  {
   "batch": "audit-part-12",
@@ -13868,7 +13868,7 @@
   "claim": "однородное поле выпадает из относительного движения двух тел (`uniform_field_cancels`), а градиент поля даёт относительное ускорение, пропорциональное расстоянию между ними (`field_gradient_gives_tide`);",
   "theorem": "field_gradient_gives_tide",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 560,
+  "file_line": 537,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem field_gradient_gives_tide : forall (x y : nat -> Q) (g k : Q), (forall n, second_difference x n == g - k * x (S n)) -> (forall n, second_difference y n == g - k * y (S n)) -> forall n, second_difference (fun j => y j - x j) n == - (k * (y (S n) - x (S n))).",
@@ -13876,11 +13876,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "field_gradient_gives_tide (DiscreteGeodesicsGravity.v:560): forall (x y : nat -> Q) (g k : Q), (forall n, second_difference x n == g - k * x (S n)) -> (forall n, second_difference y n == g - k * y (S n)) -> forall n, second_difference (fun j => y j - x j) n == - (k * (y (S n) - x (S n))). Closed under the global context.",
+  "note": "field_gradient_gives_tide (DiscreteGeodesicsGravity.v:537): forall (x y : nat -> Q) (g k : Q), (forall n, second_difference x n == g - k * x (S n)) -> (forall n, second_difference y n == g - k * y (S n)) -> forall n, second_difference (fun j => y j - x j) n == - (k * (y (S n) - x (S n))). Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13889,7 +13889,7 @@
   "claim": "Сами утверждения — `geometry/DiscreteGeodesicsGravity.v`: параллельные прямые пути на плоскости сохраняют разность (`flat_no_deviation`);",
   "theorem": "flat_no_deviation",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 473,
+  "file_line": 450,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem flat_no_deviation : forall (p q v : plane_vec) (t : Q), veq (vsub (line q v t) (line p v t)) (vsub q p).",
@@ -13897,11 +13897,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска дополнена. flat_no_deviation (DiscreteGeodesicsGravity.v:473): forall (p q v : plane_vec) (t : Q), veq (vsub (line q v t) (line p v t)) (vsub q p). Closed under the global context.",
+  "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска дополнена. flat_no_deviation (DiscreteGeodesicsGravity.v:450): forall (p q v : plane_vec) (t : Q), veq (vsub (line q v t) (line p v t)) (vsub q p). Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -13922,7 +13922,7 @@
   "lines": [
    157
   ],
-  "file_sha": "e27de650ab7c17f6af0cd6d1cdf7cf05aaeea1d2"
+  "file_sha": "b28e613f9446d30c42323c3fa61b4efd5b263d89"
  },
  {
   "batch": "audit-part-12",
@@ -13964,7 +13964,7 @@
   "lines": [
    157
   ],
-  "file_sha": "e27de650ab7c17f6af0cd6d1cdf7cf05aaeea1d2"
+  "file_sha": "b28e613f9446d30c42323c3fa61b4efd5b263d89"
  },
  {
   "batch": "audit-part-12",
@@ -14028,7 +14028,7 @@
    157
   ],
   "auto": true,
-  "file_sha": "e27de650ab7c17f6af0cd6d1cdf7cf05aaeea1d2"
+  "file_sha": "b28e613f9446d30c42323c3fa61b4efd5b263d89"
  },
  {
   "batch": "audit-part-12",
@@ -14080,7 +14080,7 @@
   "claim": "временное ребро решётки Шварцшильда растёт с номером оболочки (`time_edge_redshift`).",
   "theorem": "time_edge_redshift",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 600,
+  "file_line": 577,
   "file_num": null,
   "kind": "Corollary",
   "statement": "Corollary time_edge_redshift : forall M ell tau0 k1 k2, 0 < M -> 0 < ell -> 0 < tau0 -> (k1 < k2)%nat -> schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2.",
@@ -14088,11 +14088,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "time_edge_redshift (DiscreteGeodesicsGravity.v:600): forall M ell tau0 k1 k2, 0 < M -> 0 < ell -> 0 < tau0 -> (k1 < k2)%nat -> schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2 (schwarz_time_edge — process/ProcessSchwarzschildRegge.v:40); из schwarzschild_factor_increasing (:581). Closed under the global context.",
+  "note": "time_edge_redshift (DiscreteGeodesicsGravity.v:577): forall M ell tau0 k1 k2, 0 < M -> 0 < ell -> 0 < tau0 -> (k1 < k2)%nat -> schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2 (schwarz_time_edge — process/ProcessSchwarzschildRegge.v:40); из schwarzschild_factor_increasing (:581). Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -14101,7 +14101,7 @@
   "claim": "однородное поле выпадает из относительного движения двух тел (`uniform_field_cancels`), а градиент поля даёт относительное ускорение, пропорциональное расстоянию между ними (`field_gradient_gives_tide`);",
   "theorem": "uniform_field_cancels",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 524,
+  "file_line": 501,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem uniform_field_cancels : forall (x y : nat -> Q) (g : Q), (forall n, second_difference x n == g) -> (forall n, second_difference y n == g) -> forall n, second_difference (fun j => y j - x j) n == 0.",
@@ -14109,11 +14109,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "uniform_field_cancels (DiscreteGeodesicsGravity.v:524): forall (x y : nat -> Q) (g : Q), (forall n, second_difference x n == g) -> (forall n, second_difference y n == g) -> forall n, second_difference (fun j => y j - x j) n == 0; zero_second_diff_is_inertial (:533): нулевая вторая разность — равномерное движение. Closed under the global context.",
+  "note": "uniform_field_cancels (DiscreteGeodesicsGravity.v:501): forall (x y : nat -> Q) (g : Q), (forall n, second_difference x n == g) -> (forall n, second_difference y n == g) -> forall n, second_difference (fun j => y j - x j) n == 0; zero_second_diff_is_inertial (:533): нулевая вторая разность — равномерное движение. Closed under the global context.",
   "lines": [
    157
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -14134,7 +14134,7 @@
   "lines": [
    157
   ],
-  "file_sha": "e27de650ab7c17f6af0cd6d1cdf7cf05aaeea1d2"
+  "file_sha": "b28e613f9446d30c42323c3fa61b4efd5b263d89"
  },
  {
   "batch": "audit-part-12",
@@ -14143,7 +14143,7 @@
   "claim": "для замкнутой триангуляции это условие $V-E+F=0$ (`closed_surface_stationary_iff_euler_zero`), и оно не означает плоской решётки (`stationary_not_flat`);",
   "theorem": "closed_surface_stationary_iff_euler_zero",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 639,
+  "file_line": 616,
   "file_num": null,
   "kind": "Corollary",
   "statement": "Corollary closed_surface_stationary_iff_euler_zero : forall (K E F : nat) (val : nat -> nat) (ell : Q), 0 < ell -> (2 * E = 3 * F)%nat -> valence_sum K val = (3 * F)%nat -> (regge_true_derivative K val ell == 0 <-> inject_Z (Z.of_nat K) - inject_Z (Z.of_nat E) + inject_Z (Z.of_nat F) == 0).",
@@ -14151,11 +14151,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "closed_surface_stationary_iff_euler_zero (DiscreteGeodesicsGravity.v:639): forall (K E F : nat) (val : nat -> nat) (ell : Q), 0 < ell -> (2 * E = 3 * F)%nat -> valence_sum K val = (3 * F)%nat -> (regge_true_derivative K val ell == 0 <-> inject_Z (Z.of_nat K) - inject_Z (Z.of_nat E) + inject_Z (Z.of_nat F) == 0). Closed under the global context.",
+  "note": "closed_surface_stationary_iff_euler_zero (DiscreteGeodesicsGravity.v:616): forall (K E F : nat) (val : nat -> nat) (ell : Q), 0 < ell -> (2 * E = 3 * F)%nat -> valence_sum K val = (3 * F)%nat -> (regge_true_derivative K val ell == 0 <-> inject_Z (Z.of_nat K) - inject_Z (Z.of_nat E) + inject_Z (Z.of_nat F) == 0). Closed under the global context.",
   "lines": [
    158
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -14255,7 +14255,7 @@
   "verdict": "ok",
   "checked": "2026-12-01",
   "note": "Граница названа верно: вариация в формализации одна — по общей длине ребра (regge_equation_uniform, ProcessReggeVariation.v:166); для уравнения на каждой петле нужны углы как функции длин рёбер (корни и арккосинусы) — горизонт.",
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -14478,7 +14478,7 @@
   "claim": "Вариация по общей длине ребра — `regge_equation_uniform` (`process/ProcessReggeVariation.v`; свод — `process/ProcessDiscreteEinstein.v`): действие стационарно ровно тогда, когда суммарный дефект равен нулю (`stationarity_iff_total_deficit_zero`, `geometry/DiscreteGeodesicsGravity.v`);",
   "theorem": "stationarity_iff_total_deficit_zero",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 621,
+  "file_line": 598,
   "file_num": null,
   "kind": "Theorem",
   "statement": "Theorem stationarity_iff_total_deficit_zero : forall K val ell, 0 < ell -> (regge_true_derivative K val ell == 0 <-> total_deficit_sum K val == 0).",
@@ -14486,11 +14486,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "stationarity_iff_total_deficit_zero (DiscreteGeodesicsGravity.v:621): forall K val ell, 0 < ell -> (regge_true_derivative K val ell == 0 <-> total_deficit_sum K val == 0). Closed under the global context.",
+  "note": "stationarity_iff_total_deficit_zero (DiscreteGeodesicsGravity.v:598): forall K val ell, 0 < ell -> (regge_true_derivative K val ell == 0 <-> total_deficit_sum K val == 0). Closed under the global context.",
   "lines": [
    158
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
@@ -14499,7 +14499,7 @@
   "claim": "для замкнутой триангуляции это условие $V-E+F=0$ (`closed_surface_stationary_iff_euler_zero`), и оно не означает плоской решётки (`stationary_not_flat`);",
   "theorem": "stationary_not_flat",
   "file": "src/geometry/DiscreteGeodesicsGravity.v",
-  "file_line": 630,
+  "file_line": 607,
   "file_num": null,
   "kind": "Lemma",
   "statement": "Lemma stationary_not_flat : forall ell, 0 < ell -> regge_true_derivative 2 val57 ell == 0.",
@@ -14507,11 +14507,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "stationary_not_flat (DiscreteGeodesicsGravity.v:630): forall ell, 0 < ell -> regge_true_derivative 2 val57 ell == 0; решётка val57 не плоская — валентности 5 и 7 (zero_total_deficit_not_flat, ReggeDeficit.v:163). Closed under the global context.",
+  "note": "stationary_not_flat (DiscreteGeodesicsGravity.v:607): forall ell, 0 < ell -> regge_true_derivative 2 val57 ell == 0; решётка val57 не плоская — валентности 5 и 7 (zero_total_deficit_not_flat, ReggeDeficit.v:163). Closed under the global context.",
   "lines": [
    158
   ],
-  "file_sha": "43fa645ec6befed8022e496afb78498080b5ff3a"
+  "file_sha": "05a1be9f8b4a8bf9cff309b9cd05ae7e04c415af"
  },
  {
   "batch": "audit-part-12",
