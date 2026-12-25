@@ -920,7 +920,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 **NS complete over Q: unconditional vs conditional ledger**
 
 - **Topic.** Unconditional results (energy, 2D, integrated, Fatou, Galerkin, resolution), conditional results (invariant, bootstrap, Sobolev, Galerkin, smooth), the_wall, closing the gap, ns_axiom_count.
-- **Role.** NS (results ledger). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** NS (results ledger). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.FullRegularity; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds; ToS: navier_stokes.HonestAssessment; ToS: navier_stokes.FatouRegularity; ToS: navier_stokes.ResolutionRegularity; ToS: navier_stokes.AttackSynthesis; ToS: navier_stokes.ProcessNS; ToS: gauge.StripSpectrum
 - **E/R/R.** _Elements:_ безусловные/условные NS-результаты. _Roles:_ реестр результатов как честная роль. _Rules:_ ns_unconditional; ns_conditional; the_wall; ns_axiom_count. _P4:_ ★ безусловные (u1-u6) отделены от условных (c1-c5) и the_wall; ns_axiom_count явно — честный реестр.
@@ -931,7 +931,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 | name | kind | role |
 |---|---|---|
-| `ns_u1..u6 ns_unconditional ns_c1..c5 ns_conditional the_wall closing_the_gap ns_axiom_count ns_synthesis_main` | Definition/Lemma | ★ безусловное vs условное vs стена, счёт аксиом June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `ns_u1..u6 ns_unconditional ns_c1..c5 ns_conditional the_wall closing_the_gap ns_axiom_count ns_synthesis_main` | Definition/Lemma | ★ безусловное vs условное vs стена, счёт аксиом June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `proved_conditional` | Theorem |  |
 | `not_proved_wall` | Theorem |  |
 | `gap_identified` | Theorem |  |
@@ -953,7 +953,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 **NS process final over Q: the P4 view**
 
 - **Topic.** NS energy bounded/monotone as a process, 2D regular, 3D conditional, the quadratic bound, finite-K linear, attacks fail, finite-K well-behaved, K-limit difficulty, p4_process_is_physics.
-- **Role.** NS (P4 process view). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** NS (P4 process view). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.Vorticity; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.GronwallAnalysis; ToS: navier_stokes.ProcessNS; ToS: navier_stokes.ProcessVorticity; ToS: navier_stokes.FrequencySplit; ToS: navier_stokes.EnergyConstraint; ToS: navier_stokes.Depletion; ToS: navier_stokes.AttackSynthesis
 - **E/R/R.** _Elements:_ NS-результаты как процесс. _Roles:_ P4-взгляд на NS как роль. _Rules:_ ns_process_energy; finite_K_wellbehaved; k_limit_difficulty. _P4:_ ★ NS как процесс: конечный-K хорошо ведёт себя (Element), K→∞ предел = трудность (role-limit); p4_process_is_physics.
@@ -1173,7 +1173,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 **Explicit Euler scheme with the viscous term over Q**
 
 - **Topic.** The explicit Euler scheme with the viscous term alone: definitions of the step and of the evolution; the step leaves the high modes untouched (step_preserves_high), refinement energy is nonnegative, energy is at most the initial one under the premise of bounded energy. The file carries no result of its own. Fifteen statements that repeated a premise, stated the positivity of one number or held by type were removed on 2026-12-24.
-- **Role.** NS (resolution/DNS). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** NS (resolution/DNS). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.ProcessNS; ToS: navier_stokes.FatouRegularity
 - **E/R/R.** _Elements:_ Эйлер-эволюция; разрешение DNS. _Roles:_ разрешение как процесс (точное рациональное решение). _Rules:_ step_preserves_high; p4_energy_bounded; resolution_regularity_main. _P4:_ значение схемы на каждом шаге — рациональное число по типу; сходимость при уточнении в файле не доказана.
@@ -1184,7 +1184,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 | name | kind | role |
 |---|---|---|
-| `euler_step/evolve refinement_energy resolution_regularity_main` | Definition/Fixpoint/Theorem | Эйлер-эволюция, точное рациональное решение, DNS June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `euler_step/evolve refinement_energy resolution_regularity_main` | Definition/Fixpoint/Theorem | Эйлер-эволюция, точное рациональное решение, DNS June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `evolve_zero` | Theorem |  |
 | `evolve_succ` | Theorem |  |
 | `evolve_zero_initial` | Theorem |  |

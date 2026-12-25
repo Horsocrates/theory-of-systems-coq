@@ -2,7 +2,7 @@
 
 _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**97 files / 2242 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=2
+**96 files / 2242 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=1
 
 ---
 
@@ -369,32 +369,6 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 **Uniqueness - score 3 (new-framing).** Q счётно через ЯВНУЮ биекцию nat ↔ Q (дерево Калкина-Вилфа: каждое q+ ровно раз несократимо), аксиомо-свободно, с явной обратной — Element-сторона, парная к несчётности ℝ.
 > _Caveat:_ Счётность Q классична; вклад — явная аксиомо-свободная Калкин-Вилф биекция (а не абстрактная), парная к несчётности по той же оси Element/role-limit.
-
----
-
-## #122 - `src/Demo.v` - score 0 (infrastructure)
-
-**Demo file (examples, 0 Qed)**
-
-- **Topic.** A demonstration file showcasing the framework; no proved theorems.
-- **Role.** Demonstration/exposition. 0 Qed. Imports note (hand-written, moved from the imports field 2026-12-23): ToS (various).
-- **Counts.** Qed 0 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Init.Nat, Lists.List; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: Expressions; ToS: Reduction; ToS: Typing_Expr; ToS: TypeChecker; ToS: Evaluator
-- **E/R/R.** _Elements:_ демонстрационные примеры. _Roles:_ демо как роль экспозиции. _Rules:_ иллюстрация фреймворка. _P4:_ только демонстрация; 0 теорем.
-- **Classical counterpart.** A demonstration/example file is exposition; NEW: nothing -- a demo file (0 Qed).
-- **Tags.** demo, exposition, infrastructure
-
-**Lemmas (1):**
-
-| name | kind | role |
-|---|---|---|
-| `(demonstration only)` | Demo | иллюстрация, без доказанных теорем |
-
-**Key lemmas (deep):**
-
-
-**Uniqueness - score 0 (infrastructure).** Демонстрационный файл (0 теорем).
-> _Caveat:_ Экспозиция/демо; не содержит результатов.
 
 ---
 

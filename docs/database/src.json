@@ -3171,19 +3171,6 @@
     "tags": ["extraction", "build", "infrastructure"]
   },
   {
-    "num": 122, "path": "src/Demo.v", "cluster": "src",
-    "classical_counterpart": "A demonstration/example file is exposition; NEW: nothing -- a demo file (0 Qed).",
-    "title": "Demo file (examples, 0 Qed)",
-    "topic": "A demonstration file showcasing the framework; no proved theorems.",
-    "role": "Demonstration/exposition. 0 Qed. Imports note (hand-written, moved from the imports field 2026-12-23): ToS (various).", "qed": 0, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Init.Nat, Lists.List", "ToS: TheoryOfSystems_Core_ERR", "ToS: UniversePolymorphism", "ToS: Expressions", "ToS: Reduction", "ToS: Typing_Expr", "ToS: TypeChecker", "ToS: Evaluator"],
-    "err": {"elements": "демонстрационные примеры.", "roles": "демо как роль экспозиции.", "rules": "иллюстрация фреймворка.", "p4": "только демонстрация; 0 теорем."},
-    "lemmas": [{"name": "(demonstration only)", "kind": "Demo", "role": "иллюстрация, без доказанных теорем"}],
-    "key_lemmas": [],
-    "uniqueness": {"score": 0, "level": "infrastructure", "claim": "Демонстрационный файл (0 теорем).", "caveat": "Экспозиция/демо; не содержит результатов."},
-    "tags": ["demo", "exposition", "infrastructure"]
-  },
-  {
     "num": 608, "path": "src/LinearAlgebra.v", "cluster": "src",
     "classical_counterpart": "Vectors/matrices over Q (componentwise ops, dot product, matrix-vector multiply) with the vector-space laws are standard; NEW: nothing -- a constructive Q vector/matrix library.",
     "title": "Linear algebra over Q: vectors, dot product, matrix-vector multiply",

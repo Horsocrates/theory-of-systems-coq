@@ -117,7 +117,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Complex zeta over Q: integer values, pole at 1**
 
 - **Topic.** TComplex, harmonic = zeta(1) (divergent), zeta at integers (real, bounded, in [1,2]), pole strength unbounded, the zeta dichotomy (bounded process vs divergent at 1).
-- **Role.** Zeta (complex values/pole). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta (complex values/pole). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 29 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, ZArith.ZArith, Arith.PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: stdlib.TComplex; ToS: zeta.ZetaProcess; ToS: zeta.ZetaExplicitModulus
 - **E/R/R.** _Elements:_ комплексная дзета TComplex; гармонический ряд. _Roles:_ дзета как процесс; полюс в 1 как role-limit. _Rules:_ harmonic_diverges; zeta_integer bounded; zeta_dichotomy. _P4:_ дзета — процесс частичных сумм; полюс в s=1 (harmonic_diverges) = role-limit; иначе ограничен (Element).
@@ -129,7 +129,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | name | kind | role |
 |---|---|---|
 | `harmonic_sum` | Fixpoint |  |
-| `TComplex harmonic_eq_zeta_1 harmonic_diverges zeta_complex_at_integer zeta_integer_real/bounded zeta_dichotomy zeta_process_bounded zeta_1_unbounded pole_strength complex_zeta_summary` | Definition/Lemma | комплексная дзета, полюс, дихотомия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `TComplex harmonic_eq_zeta_1 harmonic_diverges zeta_complex_at_integer zeta_integer_real/bounded zeta_dichotomy zeta_process_bounded zeta_1_unbounded pole_strength complex_zeta_summary` | Definition/Lemma | комплексная дзета, полюс, дихотомия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `harmonic_sum_0` | Lemma |  |
 | `harmonic_sum_1` | Lemma |  |
 | `harmonic_sum_pos` | Lemma |  |
@@ -408,7 +408,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Explicit formula over Q: RH = optimal PNT error**
 
 - **Topic.** Zero contributions, RH vs de la Vallee-Poussin error (RH strictly better), pole correction, RH implies PNT-optimal implies half-line, zeros toward 1/2, and an axiom check.
-- **Role.** Zeta/RH (explicit formula). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (explicit formula). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, ZArith.ZArith, Arith.PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.PartialSumZeros; ToS: zeta.ZeroFreeRegion
 - **E/R/R.** _Elements:_ вклады нулей; ошибка ТРПЧ. _Roles:_ RH как критическая-линия-оптимальность. _Rules:_ rh_better_than_dvp; strip_sigma_half_implies_pnt_optimal; critical_line_optimal. _P4:_ RH ⟺ оптимальная ошибка ТРПЧ (критическая линия); explicit_formula_axiom_check — честный статус.
@@ -419,7 +419,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `zero_contribution rh_contribution pnt_rh_error dvp_pnt_error rh_better_than_dvp strip_sigma_half_implies_pnt_optimal critical_line_optimal explicit_formula_axiom_check` | Definition/Lemma/Theorem | вклады нулей, RH=оптимальная ошибка June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `zero_contribution rh_contribution pnt_rh_error dvp_pnt_error rh_better_than_dvp strip_sigma_half_implies_pnt_optimal critical_line_optimal explicit_formula_axiom_check` | Definition/Lemma/Theorem | вклады нулей, RH=оптимальная ошибка June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `zero_contribution_nonneg` | Lemma |  |
 | `zero_contribution_at_0` | Lemma |  |
 | `zero_contribution_half` | Lemma |  |
@@ -541,7 +541,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Li coefficients over Q: RH-equivalent criterion (computable)**
 
 - **Topic.** Binomials, Li modulus bounds, Li nonneg on the critical line, lambda lower bounds growing, the Li criterion (holds, computable), Li as a P4 process.
-- **Role.** Zeta/RH (Li criterion). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (Li criterion). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.ExplicitFormula
 - **E/R/R.** _Elements:_ коэффициенты Ли; биномы. _Roles:_ критерий Ли как RH-эквивалент. _Rules:_ li_on_line_nonneg; li_linear_model_nonneg_holds/computable. _P4:_ критерий Ли РАЗРЕШИМ (li_linear_model_is_fraction) над Q; Li-коэффициенты неотрицательны на линии (Element).
@@ -552,7 +552,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `binom li_modulus_sq li_contribution_bound li_bound_on_line lambda_lower li_growth_rate li_linear_model_nonneg_all li_linear_model_nonneg_holds/li_linear_model_is_fraction li_on_line_nonneg zeta_partial_and_linear_model_facts` | Definition/Lemma | ★ коэффициенты Ли, RH-критерий, разрешимость June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `binom li_modulus_sq li_contribution_bound li_bound_on_line lambda_lower li_growth_rate li_linear_model_nonneg_all li_linear_model_nonneg_holds/li_linear_model_is_fraction li_on_line_nonneg zeta_partial_and_linear_model_facts` | Definition/Lemma | ★ коэффициенты Ли, RH-критерий, разрешимость June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `binom_0_r` | Lemma |  |
 | `binom_gt` | Lemma |  |
 | `binom_n_n` | Lemma |  |
@@ -603,7 +603,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Li process over Q: decidable RH/YM checks**
 
 - **Topic.** li_process (rational, nonneg on the line), YM/RH checks decidable, the process Cauchy, P4 Li computable/verified.
-- **Role.** Zeta/RH (Li as process). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (Li as process). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Lists.List; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.ExplicitFormula; ToS: zeta.LiCoefficients; ToS: zeta.ZeroCountingProcess; ToS: zeta.PartialSumZeros
 - **E/R/R.** _Elements:_ li_process; RH/YM проверки. _Roles:_ Li как процесс; разрешимые проверки. _Rules:_ li_process_value_rational; zeta2_partial_positive_direct; process_cauchy. _P4:_ Li как Cauchy-процесс с РАЗРЕШИМЫМИ RH/YM проверками (Element).
@@ -614,7 +614,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `li_process li_nonneg_if_on_line zeta2_partial_positive li_process_nonneg ym/li_process_value_rational process_cauchy zeta_partial_is_fraction/li_process_nonneg_on_line_holds li_process_summary` | Definition/Lemma | Li-процесс, разрешимые проверки, Cauchy June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `li_process li_nonneg_if_on_line zeta2_partial_positive li_process_nonneg ym/li_process_value_rational process_cauchy zeta_partial_is_fraction/li_process_nonneg_on_line_holds li_process_summary` | Definition/Lemma | Li-процесс, разрешимые проверки, Cauchy June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `li_process_nil` | Lemma |  |
 | `li_process_single` | Lemma |  |
 | `li_process_rational` | Lemma |  |
@@ -647,7 +647,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Log zeta over Q: prime-power sum, Mertens**
 
 - **Topic.** Harmonic/log approximation, the log series, sum over primes / prime-power sum, the Euler-log leading term, the Mertens combination, log-zeta process.
-- **Role.** Zeta (log zeta). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta (log zeta). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 30 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Lists.List; ToS: SeriesConvergence; ToS: stdlib.Primes; ToS: zeta.EulerProduct; ToS: zeta.ZetaProcess
 - **E/R/R.** _Elements:_ log zeta; сумма по простым. _Roles:_ log zeta как процесс; Мертенс. _Rules:_ euler_log_leading; mertens_via_primes; log_zeta_process. _P4:_ log zeta как процесс (Element); сумма по простым, тождество Мертенса.
@@ -880,7 +880,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **RH final assessment over Q: honest ledger of proved vs gap**
 
 - **Topic.** Proved items (Li computable/nonneg on line, Weil-Li equiv, variance bounded, zeta converges, Mertens nonneg), the conditional RH, strip_rational_is_half, and the three-problems-one-framework view.
-- **Role.** Zeta/RH (honest meta-assessment). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (honest meta-assessment). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Lists.List; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.ExplicitFormula; ToS: zeta.LiCoefficients; ToS: zeta.LiProcess; ToS: zeta.WeilPositivity; ToS: zeta.ZeroMigration; ToS: zeta.ZeroCountingProcess; ToS: zeta.PartialSumZeros; ToS: zeta.TrigInequality; ToS: zeta.RH_Phase1_Synthesis; ToS: zeta.RH_Phase2_Synthesis
 - **E/R/R.** _Elements:_ доказанные пункты к RH; честный пробел. _Roles:_ оценка как честная роль (что доказано/не доказано). _Rules:_ li_nonneg_on_line_proved; strip_rational_is_half. _P4:_ ★ честный реестр: доказано (Li-вычислимость, неотрицательность на линии), conditional RH, strip_rational_is_half явно назван.
@@ -891,7 +891,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `proved_li_computable/nonneg_on_line proved_weil_li_equiv proved_variance_bounded li_nonneg_on_line strip_rational_is_half three_problems_one_framework zeta_grand_summary` | Theorem/Definition | ★ честный реестр доказанного и пробела June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `proved_li_computable/nonneg_on_line proved_weil_li_equiv proved_variance_bounded li_nonneg_on_line strip_rational_is_half three_problems_one_framework zeta_grand_summary` | Theorem/Definition | ★ честный реестр доказанного и пробела June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `proved_unbiased` | Theorem |  |
 | `proved_zeta_converges` | Theorem |  |
 | `proved_mertens_nonneg` | Theorem |  |
@@ -924,7 +924,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **RH phase-1 synthesis over Q: the squeeze toward 1/2**
 
 - **Topic.** Left/right walls, the squeeze, rh_gap approaching 1/2, model_gap_to_zero, P4 computability, three-millennium link.
-- **Role.** Zeta/RH (phase-1 squeeze). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (phase-1 squeeze). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia; ToS: zeta.ZeroFreeRegion; ToS: zeta.PartialSumZeros; ToS: zeta.TrigInequality; ToS: zeta.ComplexZeta; ToS: zeta.ZetaProcess; ToS: CauchyReal
 - **E/R/R.** _Elements:_ левая/правая стены; зазор к 1/2. _Roles:_ зажатие к критической линии как роль. _Rules:_ squeeze; model_gap_to_zero. _P4:_ зажатие как процесс; model_gap_to_zero честно — нужен предел зазора 0.
@@ -935,7 +935,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `left_wall right_wall squeeze rh_gap rh_gap_approaches_half model_gap_to_zero p4_computability three_millennium zeta_phase1_complete` | Theorem/Definition/Lemma | зажатие, зазор, честное требование June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `left_wall right_wall squeeze rh_gap rh_gap_approaches_half model_gap_to_zero p4_computability three_millennium zeta_phase1_complete` | Theorem/Definition/Lemma | зажатие, зазор, честное требование June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `rh_gap_positive` | Lemma |  |
 | `p4_deterministic` | Theorem |  |
 | `p4_monotone` | Theorem |  |
@@ -957,7 +957,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **RH phase-2 synthesis over Q: unconditional results + the wall**
 
 - **Topic.** Three faces of RH (PNT error, critical value, reflection symmetry), unconditional results (zero-free Re=1, squeeze, Mertens, log-zeta nonneg), and the_wall / wall_holds.
-- **Role.** Zeta/RH (phase-2 unconditional + wall). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (phase-2 unconditional + wall). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.TrigInequality; ToS: zeta.ComplexZeta; ToS: zeta.ZeroFreeRegion; ToS: zeta.PartialSumZeros; ToS: zeta.RH_Phase1_Synthesis; ToS: zeta.LogZeta; ToS: zeta.PrimeSumBounds; ToS: zeta.ZeroCountingProcess; ToS: zeta.ExplicitFormula
 - **E/R/R.** _Elements:_ безусловные результаты; стена. _Roles:_ три грани RH; безусловное vs стена. _Rules:_ unconditional_*; the_wall; wall_holds. _P4:_ ★ безусловные результаты (zero-free Re=1, Мертенс) отделены от the_wall (RH-остаток) — честно.
@@ -973,7 +973,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `face2_critical_value` | Lemma |  |
 | `face3_reflection_symmetry` | Lemma |  |
 | `face2_consistent` | Lemma |  |
-| `three_faces_combined unconditional_zero_free_re1 unconditional_squeeze unconditional_mertens unconditional_log_zeta_nonneg the_wall wall_holds wall_breaker zeta_phase2_complete` | Theorem/Lemma/Definition | ★ три грани, безусловное, стена June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `three_faces_combined unconditional_zero_free_re1 unconditional_squeeze unconditional_mertens unconditional_log_zeta_nonneg the_wall wall_holds wall_breaker zeta_phase2_complete` | Theorem/Lemma/Definition | ★ три грани, безусловное, стена June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `unconditional_mertens_via_primes` | Lemma |  |
 | `unconditional_prime_sum_nonneg` | Lemma |  |
 | `unconditional_zeta_positive` | Lemma |  |
@@ -1000,7 +1000,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Line statement for the strip predicate in three equivalent forms (not a statement of RH; the forms for any predicate of zero are in RH_Forms.v and LineReflection.v)**
 
 - **Topic.** strip_processes_on_line / strip_processes_re_to_half / strip_processes_re_self_reflect, their equivalences (strip_forms_equivalent), conjugate on the line, Re-Cauchy, the deviation bound, critical strip width.
-- **Role.** Zeta/RH (the statement, P4 form). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (the statement, P4 form). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: stdlib.TComplex; ToS: zeta.ZetaZeros
 - **E/R/R.** _Elements:_ формулировки RH (нули/процесс/неподвижная точка). _Roles:_ RH как тройная эквивалентность. _Rules:_ strip_on_line_iff_re_to_half; strip_re_to_half_implies_self_reflect; strip_forms_equivalent. _P4:_ ★ RH переформулирована как нули⟺процесс⟺неподвижная точка (strip_forms_equivalent), аксиомо-свободно — вена C/E.
@@ -1084,7 +1084,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Weil positivity over Q: RH-equivalent PSD criterion**
 
 - **Topic.** Weil entries (symmetric, rational), 1x1/diagonal PSD, PSD on the line, Weil = Li, PSD computable, the three-criteria equivalence.
-- **Role.** Zeta/RH (Weil positivity = Li). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (Weil positivity = Li). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Lists.List; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.ExplicitFormula; ToS: zeta.LiCoefficients; ToS: zeta.LiProcess; ToS: zeta.ZeroCountingProcess
 - **E/R/R.** _Elements:_ Weil-форма; PSD-условие. _Roles:_ Weil-позитивность как RH-эквивалент (=Li). _Rules:_ weil_equals_li; psd_on_line; p4_weil_deterministic. _P4:_ Weil-критерий РАЗРЕШИМ (p4_weil_deterministic) над Q; PSD на линии; Weil=Li (три эквивалентных критерия).
@@ -1095,7 +1095,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `weil_entry weil_symmetric psd_diagonal psd_on_line weil_equals_li psd_computable three_criteria_equivalence p4_weil_on_line/deterministic weil_positivity_summary` | Definition/Lemma/Theorem | ★ Weil-форма PSD, =Li, разрешимо June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `weil_entry weil_symmetric psd_diagonal psd_on_line weil_equals_li psd_computable three_criteria_equivalence p4_weil_on_line/deterministic weil_positivity_summary` | Definition/Lemma/Theorem | ★ Weil-форма PSD, =Li, разрешимо June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `weil_diagonal` | Lemma |  |
 | `weil_entry_rational` | Lemma |  |
 | `weil_entry_0_j` | Lemma |  |
@@ -1129,7 +1129,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Zero counting process over Q: RH = zero variance**
 
 - **Topic.** Zero-count bounds (monotone, asymptotic, linear), density exponents, zero pairs averaging to 1/2, pair involution, RH = zero variance (no deviation), zero count computable.
-- **Role.** Zeta/RH (zero counting, P4). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (zero counting, P4). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Arith.PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.PartialSumZeros; ToS: zeta.LogZeta
 - **E/R/R.** _Elements:_ счёт нулей; пары нулей. _Roles:_ счёт нулей как процесс; RH = нулевая дисперсия. _Rules:_ pair_average_half; strip_beta_is_half; zero_count_computable. _P4:_ ★ счёт нулей как процесс; RH ⟺ нулевая дисперсия отклонения пар от 1/2 (strip_beta_is_half) над Q.
@@ -1140,7 +1140,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `zero_count_bound zero_count_asymptotic density_exponent zero_pair_re pair_average_half pair_involution strip_beta_is_half strip_beta_half_implies_no_deviation zero_count_process zero_count_computable` | Definition/Lemma | ★ счёт нулей-процесс, RH=нулевая дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `zero_count_bound zero_count_asymptotic density_exponent zero_pair_re pair_average_half pair_involution strip_beta_is_half strip_beta_half_implies_no_deviation zero_count_process zero_count_computable` | Definition/Lemma | ★ счёт нулей-процесс, RH=нулевая дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `zero_count_bound_nonneg` | Lemma |  |
 | `zero_count_bound_0` | Lemma |  |
 | `zero_count_bound_pos` | Lemma |  |
@@ -1185,7 +1185,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Zero-free region over Q: pole repulsion**
 
 - **Topic.** Pole lower bound (unbounded), Mertens from trig, zeta cube unbounded, DVP width decreasing toward 1, pole drives repulsion, zeta positive on integers.
-- **Role.** Zeta/RH (zero-free region). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (zero-free region). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia, Arith.PeanoNat; ToS: zeta.TrigInequality; ToS: zeta.ComplexZeta; ToS: zeta.ZetaProcess
 - **E/R/R.** _Elements:_ полюс; DVP-ширина; отталкивание. _Roles:_ zero-free регион как роль (отталкивание полюсом). _Rules:_ pole_drives_repulsion; dvp_boundary_approaches_1. _P4:_ полюс отталкивает нули (zero-free) над Q (Element); три элементарных неравенства.
@@ -1228,7 +1228,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Zero migration over Q: unbiased, centered at 1/2**
 
 - **Topic.** Perturbation bounds (decreasing), cumulative perturbation, pair deviation antisymmetric, paired deviation zero, variance bounded, unbiased migration centered at 1/2.
-- **Role.** Zeta/RH (zero migration process). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (zero migration process). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.PartialSumZeros; ToS: zeta.ZeroCountingProcess; ToS: zeta.LogZeta
 - **E/R/R.** _Elements:_ миграция нулей; отклонение пар. _Roles:_ миграция как процесс; несмещённость к 1/2. _Rules:_ paired_deviation_zero; paired_deviations_cancel; inv_square_partial_sum_bounded. _P4:_ миграция нулей как процесс с НЕСМЕЩЁННЫМ (к 1/2) отклонением и ограниченной дисперсией над Q.
@@ -1240,7 +1240,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | name | kind | role |
 |---|---|---|
 | `perturbation_size` | Definition |  |
-| `inv_succ_term cumulative_perturbation reflect_involution average_is_half deviation_antisymmetric paired_deviation_zero variance_term inv_square_partial_sum_bounded paired_deviations_cancel/paired_deviations_cancel_holds/unbiased_centered` | Definition/Lemma/Theorem | миграция, несмещённость, ограниченная дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `inv_succ_term cumulative_perturbation reflect_involution average_is_half deviation_antisymmetric paired_deviation_zero variance_term inv_square_partial_sum_bounded paired_deviations_cancel/paired_deviations_cancel_holds/unbiased_centered` | Definition/Lemma/Theorem | миграция, несмещённость, ограниченная дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
 | `perturbation_bound_pos` | Lemma |  |
 | `perturbation_bound_nonneg` | Lemma |  |
 | `perturbation_bound_eq` | Lemma |  |
@@ -1280,7 +1280,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 **Zero structure over Q: empty / discrete / continuum dichotomy**
 
 - **Topic.** A zero collection, its dichotomy (empty enumerable / singleton discrete / continuum has perfect subset), encoding, conjugate/bp-closed, zero classification.
-- **Role.** Zeta/RH (zero structure, vein C/E). Reuses ProcessTypes dichotomy. Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
+- **Role.** Zeta/RH (zero structure, vein C/E). Reuses ProcessTypes dichotomy. Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
 - **Counts.** Qed 12 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Bool, List; ToS: CauchyReal; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis; ToS: stdlib.TComplex; ToS: zeta.ZetaZeros; ToS: zeta.RH_Forms
 - **E/R/R.** _Elements:_ коллекция нулей; её тип (пусто/дискретно/континуум). _Roles:_ структура нулей как дихотомия (как PCH). _Rules:_ zero_dichotomy; continuum_has_perfect; discrete_is_enumerable. _P4:_ структура нулей подчиняется ТОЙ ЖЕ дихотомии (счётно/совершенно), что ProcessContinuumHypothesis — связь RH с процессной несчётностью.

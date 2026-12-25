@@ -24,9 +24,6 @@ Sample `.tos` files demonstrating the verified ToS-Lang programming language.
 ```bash
 # With the ToS-Lang CLI (from tos_lang/)
 tos_check examples/identity.tos
-
-# Or via Coq directly
-coqc -Q src ToS src/Demo.v
 ```
 
 ---

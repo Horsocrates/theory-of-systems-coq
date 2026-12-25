@@ -120,7 +120,6 @@ num	path
 119	src/cs/TarskiUndefinability.v
 120	src/decoherence/DecoherenceFromModes.v
 121	src/decoherence/DecoherenceSynthesis.v
-122	src/Demo.v
 123	src/DependentSystems.v
 124	src/DiagonalArgument_ERR.v
 125	src/Differentiation.v
