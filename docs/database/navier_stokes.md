@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**36 files / 728 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=11 / s1=19 / s0=0
+**36 files / 728 Qed.** Score distribution: s5=0 / s4=1 / s3=4 / s2=6 / s1=25 / s0=0
 
 ---
 
@@ -37,7 +37,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 ---
 
-## #613 - `src/navier_stokes/AttackSynthesis.v` - score 2 (new-framing)
+## #613 - `src/navier_stokes/AttackSynthesis.v` - score 1 (exposition)
 
 **NS attack synthesis over Q (three attacks, honest gap)**
 
@@ -89,8 +89,8 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`millennium_gap_precise`** - Три атаки на NS-регулярность дают безусловные 2D/энергия-результаты, но 3D остаётся УСЛОВНЫМ — gap назван точно (millennium_gap_precise). Честное разделение доказанного и стены. _(navier-stokes, attacks, honest-gap)_
 
-**Uniqueness - score 2 (new-framing).** Синтез NS-атак над Q (безусловные 2D/энергия vs условный 3D), с ТОЧНО названным millennium gap.
-> _Caveat:_ Регулярностные атаки стандартны; ново — честная сборка + явный gap (3D conditional).
+**Uniqueness - score 1 (exposition).** Свод: повторы и конъюнкции утверждений пяти других файлов; для первой атаки — числовое условие на постоянные.
+> _Caveat:_ Оценка снижена 25.12.2026 по чтению приёмки (ответ автора 656-А): своего результата сверх названного файл не несёт.
 
 ---
 
@@ -135,7 +135,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`galerkin_bkm_finite`** - Оценка конечной суммы: если энстрофия на каждом шаге не больше M, сумма по T шагам не больше T·K·2M (galerkin_bkm_finite, bkm_process_finite). Сам критерий Била — Като — Майды здесь не доказан (шапка файла говорит об этом). 24.12.2026: прежняя ключевая теорема bkm_bounded_implies_regularity повторяла посылку и снята (ответ автора 652-А). _(BKM, vorticity, regularity)_
 
-**Uniqueness - score 1 (exposition).** BKM-критерий над Q (ограниченный интеграл завихренности ⟹ регулярность, финитный галёркин).
+**Uniqueness - score 1 (exposition).** Оценки конечных сумм завихренности для галёркинских состояний. Критерий Била — Като — Майды в файле не доказан.
 > _Caveat:_ BKM классичен; ценность — Q-формализация.
 
 ---
@@ -182,7 +182,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`amgm_mode_product`** - Малые леммы о числах: произведение двух мод не больше суммы их квадратов (amgm_mode_product), разбиение энергии (energy_split), монотонность чисел вынуждения. Вопрос шапки — может ли сосредоточение энергии сломать оценку моды — формулировками не решается. 24.12.2026: прежняя ключевая теорема concentration_does_not_help утверждала знак чисел и снята вместе с шестью утверждениями того же рода (ответ автора 652-А). _(concentration, forcing, regularity)_
 
-**Uniqueness - score 1 (exposition).** Оценка концентрации над Q (концентрация не помогает blowup'у, равномерный форсинг).
+**Uniqueness - score 1 (exposition).** Малые леммы о числах: разбиение энергии, монотонности, неравенство о среднем для произведения мод. Вопрос о сосредоточении энергии формулировками не решается.
 > _Caveat:_ Стандартная оценка; условная регулярность.
 
 ---
@@ -389,7 +389,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 ---
 
-## #621 - `src/navier_stokes/EnstrophyProduction.v` - score 2 (new-framing)
+## #621 - `src/navier_stokes/EnstrophyProduction.v` - score 1 (exposition)
 
 **Enstrophy production over Q: the quadratic wall**
 
@@ -430,12 +430,12 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`small_energy_negative_rate`** - Ниже порога энергии коэффициент в принятой оценке скорости энстрофии отрицателен. Оценка вытяжения C·Ω² принята, не доказана (шапка файла говорит об этом). 24.12.2026: прежняя ключевая теорема the_quadratic_wall утверждала положительность числа и снята вместе с двумя утверждениями (ответ автора 652-А). _(enstrophy, quadratic-wall, ODE)_
 
-**Uniqueness - score 2 (new-framing).** Производство энстрофии над Q: квадратичная стена (Ω²) ODE, малоэнергетическая регулярность.
-> _Caveat:_ Энстрофия-ODE стандартна; ново — явное обрамление 'стены' (структурное препятствие).
+**Uniqueness - score 1 (exposition).** Определения чисел (правая часть C·Ω², порог энергии), их знак и монотонность; ниже порога энергии коэффициент отрицателен. Оценка вытяжения принята, не доказана.
+> _Caveat:_ Оценка снижена 25.12.2026 по чтению приёмки (ответ автора 656-А): своего результата сверх названного файл не несёт.
 
 ---
 
-## #622 - `src/navier_stokes/FatouRegularity.v` - score 2 (methods)
+## #622 - `src/navier_stokes/FatouRegularity.v` - score 1 (exposition)
 
 **Fatou regularity over Q: a.e. regular (blowup measure zero)**
 
@@ -484,8 +484,8 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`blowup_measure_zero`** - Множество blowup имеет меру 0 (через Марков + ограниченную интегрированную энстрофию) над Q ⟹ регулярность почти всюду, сильнее Лере. Element-сторона частичной регулярности (CKN-аромат). _(fatou, ae-regularity, measure-zero)_
 
-**Uniqueness - score 2 (methods).** П.в.-регулярность над Q (blowup имеет меру 0 через Марков, сильнее Лере).
-> _Caveat:_ Частичная регулярность (CKN) классична; вклад — конструктивная Q-форма через Марков, не полная регулярность.
+**Uniqueness - score 1 (exposition).** Дискретное неравенство Маркова для конечной последовательности отсчётов: число отсчётов с большой энстрофией ограничено. Леммы Фату, меры и предела по числу мод в файле нет.
+> _Caveat:_ Оценка снижена 25.12.2026 по чтению приёмки (ответ автора 656-А): своего результата сверх названного файл не несёт.
 
 ---
 
@@ -534,7 +534,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 ---
 
-## #625 - `src/navier_stokes/FullRegularity.v` - score 2 (methods)
+## #625 - `src/navier_stokes/FullRegularity.v` - score 1 (exposition)
 
 **Full NS regularity over Q (per-mode, CONDITIONAL)**
 
@@ -579,8 +579,8 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`millennium_regularity_chain`** - Полная NS-регулярность собрана как per-mode цепь над Q (key inequality ведёт регулярность). КРИТИЧНО: результат УСЛОВНЫЙ — опирается на B_coeff_bounded (TriadicInteraction, load-bearing axiom). НЕ безусловное решение Millennium. _(full-regularity, per-mode, conditional)_
 
-**Uniqueness - score 2 (methods).** Полная NS-регулярность над Q как per-mode цепь (key inequality) — УСЛОВНАЯ (на B_coeff_bounded).
-> _Caveat:_ ★ УСЛОВНЫЙ результат: опирается на load-bearing axiom B_coeff_bounded (TriadicInteraction). НЕ безусловное решение Millennium NS.
+**Uniqueness - score 1 (exposition).** Свод: начальные данные с убыванием C₀/k при C₀ ≤ ν/C_B лежат в области, на её границе вынуждение не больше затухания. О траектории во времени утверждений нет.
+> _Caveat:_ Оценка снижена 25.12.2026 по чтению приёмки (ответ автора 656-А): своего результата сверх названного файл не несёт.
 
 ---
 
@@ -645,8 +645,8 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`energy_rate_equals_dissipation`** - Галёркинская энергия убывает со скоростью диссипации: нелинейный член НЕ производит энергию (nonlinear_energy_zero через антисимметрию B). June 2026: антисимметрия более НЕ постулат — B_coeff определён как антисимметризация Parameter B_raw, B_antisym = Lemma (ring); грид-спуск содержания: AdvectionEnergyConservation. _(galerkin, energy-conservation, antisymmetry, axiom)_
 
-**Uniqueness - score 2 (methods).** Галёркинская ODE над Q (энергия=диссипация, нелинейный член сохраняет энергию через антисимметрию B).
-> _Caveat:_ ★ Несёт 1 допущение: Parameter B_raw (сырое сопряжение). Axiom B_antisym УСТРАНЁН 2026-06-10 (Lemma по построению — антисимметризация). axioms=1.
+**Uniqueness - score 2 (methods).** Галёркинская система над Q: состояния мод, энергия и энстрофия, запись посылок NSCoupling, тождество скорости энергии. При антисимметрии связи по двум последним местам нелинейный член каждой моды равен нулю.
+> _Caveat:_ Сырое сопряжение и его граница — поля записи посылок, не аксиомы.
 
 ---
 
@@ -698,7 +698,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 ---
 
-## #630 - `src/navier_stokes/HonestAssessment.v` - score 3 (synthesis+observation)
+## #630 - `src/navier_stokes/HonestAssessment.v` - score 1 (exposition)
 
 **Honest assessment over Q: the NS wall is structural (the alpha gap)**
 
@@ -744,8 +744,8 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`wall_is_structural`** - Конъюнкция двух неравенств: при A > ν/C_B вынуждение C_B·A² больше затухания ν·A; (C₀ + ν/C_B)² > (ν/C_B)² при C₀ > 0. Равносильность трёх формулировок «стены» в файле не доказана. 24.12.2026: двадцать утверждений о знаке чисел и развёртки определений (the_alpha_gap, condition_is_sharp, alpha_two_sharp и другие) сняты (ответ автора 652-А). _(navier-stokes, wall, alpha-gap, honest)_
 
-**Uniqueness - score 3 (synthesis+observation).** Честная оценка NS-стены над Q: стена СТРУКТУРНА (alpha=2 sharp, the_alpha_gap), три грани, явно solved (2D/условно) vs not-solved (3D безусловно).
-> _Caveat:_ НЕ решение Millennium NS; ценность — машинно-точная честная самооценка структурной стены + P4-вклад.
+**Uniqueness - score 1 (exposition).** Два алгебраических неравенства: выше порога ν/C_B квадратичное вынуждение больше линейного затухания; то же для сдвинутой амплитуды. Равносильность трёх формулировок стены не доказана.
+> _Caveat:_ Оценка снижена 25.12.2026 по чтению приёмки (ответ автора 656-А): своего результата сверх названного файл не несёт.
 
 ---
 
@@ -799,7 +799,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`boundary_flow_all_modes`** - На границе области вынуждение не больше затухания для каждой моды (через 2·H_{k−1} ≤ k). Траектории в формулировках нет; инвариантность вдоль траектории при посылке — в GalerkinEnstrophyRegion.v (region_invariant_iter). 24.12.2026: прежняя ключевая теорема region_invariant повторяла эту оценку с лишними посылками и снята вместе с двумя утверждениями (ответ автора 652-А). _(invariant-region, boundary-flow, regularity)_
 
-**Uniqueness - score 1 (exposition).** Инвариантная область над Q (граничный поток ≤0, инвариантна под Эйлером ⟹ ограниченность).
+**Uniqueness - score 1 (exposition).** На границе области оценка вынуждения моды не больше её затухания. Траектории в утверждениях нет; инвариантность вдоль траектории — в GalerkinEnstrophyRegion.v.
 > _Caveat:_ Инвариантные области стандартны; условная регулярность.
 
 ---
@@ -860,7 +860,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`energy_ball_bounded`** - В энергетическом шаре квадрат каждой моды не больше 2·E₀. Решения уравнения в формулировки файла не входят. 24.12.2026: прежняя ключевая теорема no_finite_time_singularity утверждала положительность числа rhs_bound и 0 ≤ E₀ и снята вместе с шестнадцатью утверждениями того же рода (ответ автора 652-А). _(low-mode, energy-ball, no-blowup)_
 
-**Uniqueness - score 1 (exposition).** Контроль низких мод над Q (энергетический шар инвариантен, конечная ODE без blowup).
+**Uniqueness - score 1 (exposition).** В энергетическом шаре квадрат каждой моды не больше 2E₀; оценки конечных сумм.
 > _Caveat:_ Стандартно; ценность — Q-точность.
 
 ---
@@ -1040,7 +1040,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`bootstrap_consistency`** - При A не больше самосогласованной амплитуды вынуждение не больше затухания; свёрточная сумма не больше 4 (convolution_bound). Оценка моды решения — эвристика, здесь не доказанная (шапка файла говорит об этом). 24.12.2026: прежняя ключевая теорема bootstrap_closes развёртывала определение и снята вместе с тремя утверждениями (ответ автора 652-А). _(per-mode, bootstrap, self-consistent)_
 
-**Uniqueness - score 1 (exposition).** Per-mode оценки над Q (гармонические суммы, свёртка, bootstrap замыкается).
+**Uniqueness - score 1 (exposition).** Гармонические суммы; свёрточная сумма не больше 4; при A ≤ ν/(4C_B) вынуждение не больше затухания.
 > _Caveat:_ Стандартные оценки; условная регулярность.
 
 ---
@@ -1170,7 +1170,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 ## #640 - `src/navier_stokes/ResolutionRegularity.v` - score 1 (exposition)
 
-**Resolution regularity over Q: exact rational DNS**
+**Explicit Euler scheme with the viscous term over Q**
 
 - **Topic.** The explicit Euler scheme with the viscous term alone: definitions of the step and of the evolution; the step leaves the high modes untouched (step_preserves_high), refinement energy is nonnegative, energy is at most the initial one under the premise of bounded energy. The file carries no result of its own. Fifteen statements that repeated a premise, stated the positivity of one number or held by type were removed on 2026-12-24.
 - **Role.** NS (resolution/DNS). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
@@ -1256,12 +1256,12 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`rescaling_puts_in_region`** - Гладкие начальные данные (после рескейлинга) входят в инвариантную область над Q; остаются гладкими. Element-сторона условной регулярности (вход в область). _(smooth-data, region, rescaling)_
 
-**Uniqueness - score 1 (exposition).** Гладкие начальные данные над Q (конечная энергия, вход в область после рескейлинга).
+**Uniqueness - score 1 (exposition).** Данные с убыванием C₀/k при C₀ ≤ ν/C_B лежат в области; масштабирование переводит данные в область.
 > _Caveat:_ Стандартно; условная регулярность.
 
 ---
 
-## #642 - `src/navier_stokes/TransientClosure.v` - score 2 (methods)
+## #642 - `src/navier_stokes/TransientClosure.v` - score 1 (exposition)
 
 **Transient closure over Q (the conditional chain)**
 
@@ -1298,8 +1298,8 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`regularity_chain`** - Свод фактов об области: гладкие начальные данные с C₀ ≤ ν/C_B лежат в области, на её границе вынуждение не больше затухания, амплитуда положительна. Пребывание траектории в области здесь не доказано (шапка файла говорит об этом). 24.12.2026: прежняя ключевая теорема step7_smooth_for_all_time повторяла step1_smooth_enters_region с лишними посылками и снята вместе с одиннадцатью утверждениями (ответ автора 652-А). _(transient-closure, regularity-chain, conditional)_
 
-**Uniqueness - score 2 (methods).** Замыкание переходного процесса над Q (7-шаговая цепь → гладкость на все времена) — УСЛОВНОЕ.
-> _Caveat:_ Сборка условной регулярности; зависит от load-bearing оценок. Не безусловное решение.
+**Uniqueness - score 1 (exposition).** Свод фактов об области и положительности чисел; пребывание траектории в области здесь не доказано.
+> _Caveat:_ Оценка снижена 25.12.2026 по чтению приёмки (ответ автора 656-А): своего результата сверх названного файл не несёт.
 
 ---
 
@@ -1469,7 +1469,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **`uniform_per_mode_low`** - Оценки в энергетическом шаре: энергия не больше E₀ (uniform_energy), квадрат каждой моды и сумма квадратов не больше 2·E₀ (uniform_per_mode_low, per_mode_sum_bounded); монотонность определённых чисел по показателю. Того, что эти числа оценивают нормы, в файле нет; равностепенная непрерывность и компактность не формулируются. 24.12.2026: прежняя ключевая теорема all_bounds_uniform собирала положительность определённых чисел и снята вместе с четырнадцатью утверждениями того же рода (ответ автора 652-А). _(uniform-bounds, compactness, equicontinuity)_
 
-**Uniqueness - score 1 (exposition).** Равномерные по K оценки над Q (energy/enstrophy/Sobolev) ⟹ компактность.
+**Uniqueness - score 1 (exposition).** Оценки в энергетическом шаре, равномерные по числу мод, и монотонность чисел-границ. Компактность в файле не доказана.
 > _Caveat:_ Стандартные оценки компактности; ценность — Q-точность.
 
 ---
