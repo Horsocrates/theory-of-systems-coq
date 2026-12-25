@@ -85,7 +85,7 @@ Qed.
 (** Numbers written by hand for Steps 5-7; they are not counted by Rocq *)
 Definition step5_count := 18%nat.   (* ProcessWeinbergAngle *)
 Definition step6_count := 13%nat.   (* ProcessExtremeAccuracy *)
-Definition step7_count := 10%nat.   (* ProcessDMPhenomenology etc *)
+Definition step7_count := 10%nat.   (* step 7; ProcessDMPhenomenology.v removed 2026-12-25 *)
 
 Lemma total_step5_7 : (step5_count + step6_count + step7_count >= 40)%nat.
 Proof. unfold step5_count, step6_count, step7_count. lia. Qed.

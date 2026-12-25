@@ -1,5 +1,5 @@
 (** * FoundationAudit.v — the derivation audit turned REFLEXIVELY on ToS's own physics core (the
-      foundation chain).  Having graded predictions (PredictionLedger) and the Weinberg sector
+      foundation chain).  Having graded predictions (PredictionLedger.v, removed 2026-12-25) and the Weinberg sector
       (WeinbergGapClosing), the audit now grades the foundation's OWN claims by hand-assigned source
       tags; the theorems check the tags: values of two formulas, and claims tagged Posited.
 

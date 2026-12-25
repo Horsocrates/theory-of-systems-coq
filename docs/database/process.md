@@ -2,7 +2,7 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**383 files / 6206 Qed.** Score distribution: s5=0 / s4=18 / s3=162 / s2=145 / s1=44 / s0=14
+**375 files / 6126 Qed.** Score distribution: s5=0 / s4=18 / s3=162 / s2=140 / s1=41 / s0=14
 
 ---
 
@@ -3055,48 +3055,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 1 (exposition).** Гравитационно-скрытая Роль ТМ получает замкнутое рациональное сечение, вычисляемое в одной точке, с игрушечной оценкой ненаблюдаемости.
 > _Caveat:_ Стандартное масштабирование sigma~kappa^2 m^2 (прямой поиск WIMP); множитель 7/22 — рац. подмена 1/pi, точка одна, порог 1/1000 искусственный. Реальный физ-аргумент (10^-76 vs LZ 10^-48) лишь в комментарии. Без заголовка STATUS; dm_count=6 — внутренняя константа.
-
----
-
-## #757 - `src/process/ProcessDMPhenomenology.v` - score 2 (methods)
-
-**Dark-matter mass/relic/cross-section as Qpow expressions on the m_top/3^L ladder; monotonicity only**
-
-- **Topic.** Sets m_DM(L) = m_top / 3^L (m_top=173), relic_abundance(L) = 1/(kappa^2 m_DM(L)) and a toy cross-section, then proves concrete values (173, 173/3, 173/9, ...) and that mass decreases / relic increases with L.
-- **Role.** File 1 of Step-7 'BSM + Number Theory'. Imports process.ProcessCore + SeriesConvergence; standalone phenomenology leaf, not reused downstream.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia ZArith Lqa; process.ProcessCore; SeriesConvergence
-- **E/R/R.** _Elements:_ числовые массы m_top=173 и m_top/3^L; рациональные значения реликта и сечения по уровням L. _Roles:_ ТМ-масса m_DM(L) = роль-наблюдаемая, привязанная к уровню L решётки 3^L; реликтовая плотность и сечение = производные роли той же Роли. _Rules:_ Qpow-вычисление m_top/Qpow 3 L; реликт = 1/(kappa^2*m); сечение = kappa^2*m^2; доказательства vm_compute + знак Qlt. _P4:_ каждая величина при конкретном L конечно вычислима (vm_compute) — Element-сторона; лестница 3^L = потенциальный (нетерминирующий) процесс уровней, но проверяются лишь L=0,1,2; никакой предел не берётся.
-- **Classical counterpart.** WIMP thermal relic abundance (Omega ~ 1/<sigma v>, the Lee-Weinberg / freeze-out relation) and direct-detection cross-section scaling are standard dark-matter cosmology; here they are reduced to monotonicity of three closed-form Q expressions in the level L of the m_top/3^L mass ladder — NO Boltzmann equation, NO freeze-out.
-- **Tags.** dark-matter, phenomenology, relic-abundance, Qpow, ladder, BSM, P4, leaf
-- **Notes.** Header drift: STATUS says '10 Qed', actual Qed = 9 (internal Definition v1_theorem_count := 10 repeats the off-by-one overcount; it is a hand-tally of declarations, not Qed-terminated proofs). Own axioms/Parameters: 0. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v1_theorem_count := 10` убрано — число не равнялось числу доказанных утверждений файла (9); на его месте комментарий.
-
-**Lemmas (14):**
-
-| name | kind | role |
-|---|---|---|
-| `m_top` | Definition | масса топ-кварка m_top = 173 (GeV, как Q) |
-| `dm_mass` | Definition | m_DM(L) = m_top / Qpow 3 L — лестница масс 3^L |
-| `dm_mass_L0` | Lemma | m_DM(0) = 173 (vm_compute) |
-| `dm_mass_L1` | Lemma | m_DM(1) = 173/3 |
-| `dm_mass_L2` | Lemma | m_DM(2) = 173/9 |
-| `dm_mass_decreases` | Lemma | m_DM(2) < m_DM(1) — масса падает с уровнем |
-| `kappa_dm` | Definition | гравитационная константа связи kappa = 1/100 |
-| `relic_abundance` | Definition | реликт = 1/(kappa^2 * m_DM(L)) |
-| `relic_L1` | Lemma | реликт(1) = 30000/173 |
-| `relic_L2` | Lemma | реликт(2) = 90000/173 |
-| `relic_increases` | Lemma | реликт(1) < реликт(2) — реликт растёт с уровнем |
-| `dm_cross_section` | Definition | сечение = kappa^2 * m_DM(L)^2 |
-| `cross_section_L1` | Lemma | сечение(1) = 29929/90000 |
-| `dm_phenomenology_summary` | Theorem | ★ сводка: масса убывает ∧ реликт растёт ∧ m_DM(1)>0 |
-
-**Key lemmas (deep):**
-
-- **`dm_phenomenology_summary`** - Капстоун файла связывает три монотонности: m_DM(2)<m_DM(1), relic(1)<relic(2), m_DM(1)>0. Это чисто арифметические факты о замкнутых рациональных выражениях по уровню L лестницы 3^L — НЕ вывод реликтовой плотности (нет уравнения Больцмана/фриз-аута). Содержательно: лестница масс m_top/3^L переиспользует общий для проекта 3^L-узор уровней. _(summary, monotonicity, ladder, relic)_
-- **`relic_abundance`** - Реликт задан как 1/(kappa^2 m_DM(L)) — лишь масштабная пропорция Omega ~ 1/<sigma v>, не сама космология вымораживания. Вместе с обратной монотонностью (реликт растёт там, где масса падает) даёт игрушечную, но проверяемую vm_compute картину; классический фриз-аут не воспроизводится. _(relic-abundance, scaling, Qpow)_
-
-**Uniqueness - score 2 (methods).** Лестница ТМ-масс m_top/3^L с реликтом и сечением выражена замкнутыми Q/Qpow-формулами; монотонности машинно проверены vm_compute.
-> _Caveat:_ Стандартная WIMP-феноменология (реликт ~1/<sigma v>, прямой поиск); здесь только масштабные пропорции и три монотонности, без уравнения Больцмана/фриз-аута. m_top=173 — вход-фит. ДРИФТ: заголовок '10 Qed', фактически 9 (v1_theorem_count=10 несёт ту же ошибку счёта).
 
 ---
 
@@ -7934,40 +7892,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #864 - `src/process/ProcessLambdaQCD.v` - score 1 (exposition)
-
-**Λ_QCD from dimensional transmutation: the exponent −88/147 as exact rational**
-
-- **Topic.** Computes the dimensional-transmutation exponent Λ_QCD = μ·exp(−1/(2β₀g²)) for SU(3) with β₀=49/88 and g²(Z)=3/2, proving the exponent equals exactly −88/147 and lies in (−1, 0). The exp itself is only commented (literature comparison), not formalized.
-- **Role.** Process-form physics tile (QCD scale). Tiny standalone file; imports only ProcessCore. Defines lambda_count := 4 as a tally marker. No downstream reuse evident (leaf computation).
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; process.ProcessCore
-- **E/R/R.** _Elements:_ рациональные константы β₀(SU3)=49/88, g²(Z)=3/2; показатель −1/(2β₀g²) — конечные ℚ-вычисления. _Roles:_ lambda_qcd_exponent = роль-координата масштаба (показатель экспоненты); знак и граница (−1,0) = роли-ограничители значения. _Rules:_ L5: показатель == −88/147 (field); показатель<0; −1<показатель — три равенства/неравенства над ℚ. _P4:_ вычислен лишь РАЦИОНАЛЬНЫЙ показатель (Element, точное ℚ); сама exp(−88/147) — нетерминирующий процесс (роль-предел), здесь НЕ формализована, только сопоставлена с литературой в комментарии (0.55 против 0.50, «10% off»). Это P4-граница: Element-показатель построен, континуумное значение exp — нет.
-- **Classical counterpart.** Дименсионная трансмутация в КХД / однопетлевая RG: Λ_QCD = μ·exp(−1/(2β₀g²(μ))), β₀ для SU(3) — стандартный однопетлевой коэффициент, Λ_QCD/√σ ≈ 0.5 из решёточных данных. ОТЛИЧИЕ здесь: формализована ТОЛЬКО рациональная подстановка показателя (−88/147) над ℚ; β₀=49/88 и g²=3/2 ВЗЯТЫ как входные числа (не выведены), а сама экспонента не формализована — лишь сопоставлена с литературой в комментарии.
-- **Tags.** qcd, dimensional-transmutation, exact-rational, physics, leaf, over-branding-flag, exposition
-
-**Lemmas (8):**
-
-| name | kind | role |
-|---|---|---|
-| `beta_0_su3` | Definition | однопетлевой коэффициент β₀(SU3) = 49/88 (входная константа) |
-| `g_squared_at_Z` | Definition | g²(Z) = 3/2 (входная константа связи) |
-| `lambda_qcd_exponent` | Definition | показатель размерной трансмутации = −1/(2β₀g²) |
-| `exponent_value` | Lemma | ★ показатель == −88/147 (точное ℚ, field) |
-| `exponent_negative` | Lemma | показатель < 0 |
-| `exponent_gt_minus_1` | Lemma | −1 < показатель (то есть в (−1,0)) |
-| `lambda_qcd` | Theorem | сводка: показатель == −88/147 ∧ показатель < 0 |
-| `lambda_count` | Definition | счётчик-маркер := 4 (не теорема) |
-
-**Key lemmas (deep):**
-
-- **`exponent_value`** - Единственная содержательная лемма: при β₀=49/88 и g²=3/2 показатель −1/(2β₀g²) сводится точным ℚ-вычислением (field) к −88/147. Это РАЦИОНАЛЬНАЯ (Element) часть формулы размерной трансмутации; континуумное значение Λ_QCD/√σ = exp(этого) лишь прокомментировано (≈0.55 против решёточных ~0.50). Новизны нет: значения β₀ и g² — входные, формула стандартна; ценность файла — лишь точная рациональная подстановка. _(dimensional-transmutation, exact-rational, element-side, qcd)_
-
-**Uniqueness - score 1 (exposition).** Точное рациональное значение показателя размерной трансмутации КХД (−88/147 ∈ (−1,0)) над ℚ, как Element-сторона формулы Λ_QCD; экспонента-предел вынесена в роль-предел (комментарий).
-> _Caveat:_ Стандартная однопетлевая КХД-формула; β₀=49/88 и g²=3/2 — НЕВЫВЕДЕННЫЕ входные числа, exp(·) НЕ формализована (только комментарий-сравнение с литературой). ОВЕР-БРЕНДИНГ-ФЛАГ: комментарий «0.55 vs 0.50: 10% off — reasonable!» подаёт грубое числовое совпадение как успех при том, что само значение не вычислено в Coq и входы постулированы. Содержательно — одно ℚ-равенство (field).
-
----
-
 ## #865 - `src/process/ProcessLambShiftConnection.v` - score 1 (exposition)
 
 **Lamb shift as process: rational splittings/levels at K=1,3,9 and the sign flip**
@@ -8091,77 +8015,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 3 (new-framing).** Creutz-отношение отождествлено с рациональным neg_ln_taylor и упаковано как Коши-процесс-наблюдаемая (P4); M=0 sigma(beta=1) точно забракетировано в [1, 289/47] над Q, с явным честным аудитом ~2.5x переоценки против -ln(I1/I0).
 > _Caveat:_ Creutz-отношение, площадной закон и sigma=-ln(I1/I0) классичны. Ново только процессное обрамление наблюдаемой и точный рациональный бракет. M=0 значение — грубая верхняя оценка, НЕ предсказание (файл это прямо заявляет); 'W8 resolved' = лишь sigma>0.
-
----
-
-## #868 - `src/process/ProcessLatticeTopology.v` - score 2 (methods)
-
-**Exact topology over Q/Z: Euler, Gauss-Bonnet, Chern, Betti as finite computation (pi := 22/7)**
-
-- **Topic.** Computes topological invariants exactly over Z/Q on concrete complexes: Euler characteristic of 8 polyhedra/manifolds by reflexivity, Gauss-Bonnet (total angle deficit == 2*pi*chi with pi=22/7) for ico/tetra/cube, fractional Chern numbers from flux, and Betti/genus identities.
-- **Role.** Step-B file 5 (exact topology). Imports only ProcessCore. A self-contained exposition/example file with no downstream consumers visible; demonstrates the 'no completed reals' P4 stance on a topology vignette.
-- **Counts.** Qed 24 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; process.ProcessCore
-- **E/R/R.** _Elements:_ SimplicialComplex (V,E,F), конкретные тела (tetra, cube, octa, ico, torus, ...), pi_approx = 22/7. _Roles:_ euler_char / deficit / chern_number / betti = топологические инварианты-роли; роль chi = классификатор поверхности (S^2 vs T^2 vs ...). _Rules:_ chi = V - E + F; sum deficit == 2*pi*chi; chern = flux/(2*pi); chi = beta_0 - beta_1 + beta_2 = 2 - 2g. _P4:_ ВСЕ инварианты — конечные точные вычисления над Z/Q (reflexivity/ring/field): никаких пределов, завершённых вещественных, бесконечности. pi реифицирован конечно как 22/7 — Element-сторона; настоящее pi (нетерминирующий процесс) обойдено, потому что инварианты алгебраически от него не зависят.
-- **Classical counterpart.** Euler's polyhedron formula V-E+F=chi, the Gauss-Bonnet theorem (sum of angle deficits = 2*pi*chi), Chern number = flux/2*pi, Betti numbers with chi = sum (-1)^k beta_k, and chi = 2-2g for genus-g surfaces. ALL standard combinatorial/differential topology; NEW is only that every invariant is an EXACT Z/Q computation (pi := 22/7) with no reals and no limits, framed as 'topology is finite'.
-- **Tags.** topology, euler-characteristic, gauss-bonnet, chern, betti, exact-Q, P4, methods, exposition
-
-**Lemmas (43):**
-
-| name | kind | role |
-|---|---|---|
-| `SimplicialComplex` | Record | {sc_vertices; sc_edges; sc_faces} : nat |
-| `euler_char` | Definition | chi = V - E + F над Z |
-| `tetrahedron` | Definition | V=4,E=6,F=4 |
-| `euler_tetrahedron` | Lemma | chi(tetra)=2 (reflexivity) |
-| `cube_surface` | Definition | V=8,E=12,F=6 |
-| `euler_cube` | Lemma | chi(cube)=2 |
-| `octahedron` | Definition | V=6,E=12,F=8 |
-| `euler_octahedron` | Lemma | chi(octa)=2 |
-| `icosahedron` | Definition | V=12,E=30,F=20 |
-| `euler_icosahedron` | Lemma | chi(ico)=2 |
-| `torus` | Definition | V=9,E=27,F=18 (минимальная триангуляция) |
-| `euler_torus` | Lemma | chi(torus)=0 |
-| `triangle` | Definition | V=3,E=3,F=0 |
-| `euler_triangle` | Lemma | chi(triangle)=0 |
-| `segment` | Definition | V=2,E=1,F=0 |
-| `euler_segment` | Lemma | chi(segment)=1 |
-| `pi_approx` | Definition | pi := 22/7 (конечная реификация) |
-| `deficit_ico` | Definition | дефект вершины икосаэдра = pi/3 |
-| `deficit_ico_value` | Lemma | deficit_ico == 22/21 |
-| `total_deficit_ico` | Definition | 12 * deficit_ico |
-| `two_pi_chi_2` | Definition | 2*pi*2 (правая часть Gauss-Bonnet для S^2) |
-| `gauss_bonnet_ico` | Lemma | ★ total_deficit_ico == 2*pi*chi (ring) |
-| `gb_explicit` | Lemma | total_deficit_ico == 88/7 |
-| `gb_rhs` | Lemma | two_pi_chi_2 == 88/7 |
-| `deficit_tetra` | Definition | дефект вершины тетраэдра = pi |
-| `total_deficit_tetra` | Definition | 4 * deficit_tetra |
-| `gauss_bonnet_tetra` | Lemma | total_deficit_tetra == 2*pi*chi |
-| `deficit_cube` | Definition | дефект вершины куба = pi/2 |
-| `total_deficit_cube` | Definition | 8 * deficit_cube |
-| `gauss_bonnet_cube` | Lemma | total_deficit_cube == 2*pi*chi |
-| `chern_number` | Definition | chern = total_flux/(2*pi) |
-| `chern_trivial` | Lemma | chern 0 == 0 (field) |
-| `chern_number_at_pi` | Lemma | chern(pi) == 1/2 |
-| `chern_two_instantons` | Lemma | chern(2*pi) == 1 |
-| `euler_sum_sphere` | Lemma | 1-0+1=2 (S^2) |
-| `euler_sum_torus` | Lemma | 1-2+1=0 (T^2) |
-| `euler_sum_klein` | Lemma | 1-1+0=0 (бутылка Клейна) |
-| `euler_sum_rp2` | Lemma | 1-0+0=1 (RP^2) |
-| `genus_0` | Lemma | 2-2*0=2 |
-| `genus_1` | Lemma | 2-2*1=0 |
-| `genus_2` | Lemma | 2-2*2=-2 |
-| `topology_complete` | Theorem | ★ сводка: 5 инвариантов (Euler×3, Gauss-Bonnet, Chern) одновременно |
-| `topology_count` | Definition | метка topology_count := 30 (НЕ счётчик Qed; фактических Qed=24) |
-
-**Key lemmas (deep):**
-
-- **`gauss_bonnet_ico`** - Самое содержательное: тождество sum(angle deficits) == 2*pi*chi доказано RING'ом над Q при pi=22/7. Трюк честный — обе стороны линейны по pi, так что равенство НЕ зависит от значения pi, и конечная реификация 22/7 ничего не теряет (gb_explicit/gb_rhs дают общий 88/7). Это иллюстрирует P4-тезис 'инвариант финитен': настоящее иррациональное pi (нетерминирующий процесс) обходится, потому что в инвариант входит алгебраически. _(gauss-bonnet, exact-Q, pi-finite, ring)_
-- **`topology_complete`** - Капстоун-сводка: Euler (tetra/torus/ico) + Gauss-Bonnet + Chern в одной конъюнкции — демонстрация, что ВЕСЬ топологический пакет проходит конечным вычислением (reflexivity/ring/field) без вещественных. Чистая экспозиция: каждый факт стандартен (Эйлер, Гаусс-Бонне, Чжэнь, Бетти, chi=2-2g), новизна нулевая — ценность лишь в P4-обрамлении 'topology is finite computation'. _(capstone, exposition, finite-computation)_
-- **`chern_number_at_pi`** - Тонкое место честности: chern_number(pi)=1/2 — ДРОБНЫЙ Чжэнь. Комментарий признаёт, что для Z_2-инстантона flux=pi даёт 1/2, и что целочисленность Чжэня требует 'consistent gauge'. Т.е. файл не выдаёт топологическую квантованность за доказанную — она лишь утверждена в комментарии, а вычисляются нецелые промежуточные значения. _(chern, fractional, honest-gap)_
-
-**Uniqueness - score 2 (methods).** Стандартные топологические инварианты (Эйлер, Гаусс-Бонне, Чжэнь, Бетти, chi=2-2g) предъявлены как ТОЧНЫЕ конечные вычисления над Z/Q с pi:=22/7 и доказательствами reflexivity/ring/field — иллюстрация P4-тезиса 'топология финитна, без завершённых вещественных'.
-> _Caveat:_ Всё содержание классическое и хрестоматийное; ни одной новой теоремы. chi считается на ОТДЕЛЬНЫХ комплексах (триангуляционная инвариантность лишь декларирована комментарием, не доказана); Чжэнь выходит дробным (целочисленность только в комментарии); 'topology_count:=30' не совпадает с фактическими 24 Qed (метка, не счётчик).
 
 ---
 
@@ -10994,37 +10847,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #930 - `src/process/ProcessProjectiveConnection.v` - score 1 (exposition)
-
-**P4 = projective limit (stub): RealProcess <-> ProjElem correspondence, only reflexivity proven**
-
-- **Topic.** Asserts, mostly in comments, the structural correspondence RealProcess (nat->Q) <-> ProjElem of a Q-constant projective system, with observe_at n = peek at level n and proj_elem_eq = Cauchy equivalence. Formally proves only that proj_elem_eq is reflexive (twice, via proj_elem_eq_refl).
-- **Role.** Tiny bridge stub linking the process layer (ProcessCore) to the projective-limit layer (projective.ProjectiveSystem, projective.ConnectionTheorems). Imports those three; nothing reuses it. The actual projective machinery lives upstream -- this file only re-exports a reflexivity witness under two names.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; process.ProcessCore; projective.ProjectiveSystem; projective.ConnectionTheorems
-- **E/R/R.** _Elements:_ уровни n проективной башни; значения f(n) в Q как peek на уровне n; ProjElem P. _Roles:_ ProjElem — роль-совместимое семейство над башней уровней; proj_elem_eq = роль-эквивалентность (= cauchy_equiv для процессов); observe_at = роль-наблюдение уровня. _Rules:_ соответствие RealProcess = nat->Q = ProjElem Q-константной системы; proj_elem_eq рефлексивна. _P4:_ P4 (потенциальная nat->Q-развёртка, не завершённая бесконечность) ОТОЖДЕСТВЛЯЕТСЯ с проективным пределом: процесс = совместимое семейство приближений по уровням, предел не как завершённый объект, а как сама башня уровней.
-- **Classical counterpart.** The construction of the reals (or any complete metric space) as an inverse/projective limit of an inverse system, and the identification of a Cauchy sequence with a compatible (coherent) family over a tower of levels. Standard categorical/topological fact. NEW here is only the slogan 'P4 = projective limit', asserting RealProcess (nat->Q) corresponds to a ProjElem; the file PROVES only reflexivity of proj_elem_eq.
-- **Tags.** process, projective-limit, P4, inverse-limit, cauchy, stub, bridge
-- **Notes.** Actual 2 Qed (no STATUS header), marker `projective_count := 2` consistent. 0 Admitted, 0 local axioms. The two theorems are identical statements (both proj_elem_eq x x via proj_elem_eq_refl); the RealProcess<->ProjElem correspondence is only commentary, not formalized.
-
-**Lemmas (3):**
-
-| name | kind | role |
-|---|---|---|
-| `p4_projective_refl` | Theorem | proj_elem_eq x x (рефлексивность, exact proj_elem_eq_refl) |
-| `proj_elem_eq_reflexivity_copy` | Theorem | то же утверждение под вторым именем (proj_elem_eq x x) |
-| `projective_count` | Definition |  |
-
-**Key lemmas (deep):**
-
-- **`p4_projective_refl`** - Единственное содержание файла: proj_elem_eq рефлексивна, доказано exact proj_elem_eq_refl (т.е. целиком делегировано upstream ConnectionTheorems). Настоящая идея — лозунг 'P4 = проективный предел', RealProcess<->ProjElem — живёт только в комментариях, не формализована. Это заглушка-мост: связывает два слоя импортами и переэкспортирует один свидетель рефлексивности. _(projective-limit, stub, reflexivity, delegated)_
-- **`proj_elem_eq_reflexivity_copy`** - Дубликат p4_projective_refl под именем 'foundation' — то же proj_elem_eq x x, тот же exact proj_elem_eq_refl. Подчёркивает, что файл не несёт собственного содержания: декларативное 'основание' = повтор рефлексивности. Соответствие RealProcess=ProjElem заявлено, но НЕ доказано (нет конструкции изоморфизма). _(duplicate, declarative, no-construction)_
-
-**Uniqueness - score 1 (exposition).** Лозунг 'P4 = проективный предел': процесс nat->Q сопоставлен совместимому семейству ProjElem над башней уровней (предел = башня, не завершённый объект); формально — только рефлексивность proj_elem_eq.
-> _Caveat:_ Соответствие заявлено в комментариях, НЕ доказано (нет изоморфизма RealProcess<->ProjElem). Конструкция реалов как обратного/проективного предела — классика. Обе теоремы = одна рефлексивность, целиком делегированная в projective.ConnectionTheorems. Заглушка-мост, 0 нового содержания.
-
----
-
 ## #931 - `src/process/ProcessProtonDecay.v` - score 1 (exposition)
 
 **Распад протона из GUT: α_GUT=7/88, τ_p≈10³⁴ лет как набор рациональных констант + неравенств**
@@ -11151,37 +10973,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 1 (exposition).** Машинная кросс-проверка, что спектр ГО (точно E_n=(2n+1)/2, эквидистантный) и основное состояние/щель 2-спинового Изинга, импортированные из physics-модулей, совпадают с известными рациональными значениями — без Reals.
 > _Caveat:_ Полностью стандартная КМ (спектр осциллятора, диагонализация 2-спина Изинга); файл ничего не выводит, только cross-check'ает чужие определения на n=0..3. Все Qed — lia/ring на конкретных дробях. Содержание классическое, новизны нет; рациональность спектра — общий приём кластера, не этого файла.
-
----
-
-## #934 - `src/process/ProcessQMSynthesis.v` - score 1 (exposition)
-
-**Синтез-маркер 9 оснований КМ: единственная теорема — нормировка Борна 9/25+16/25=1**
-
-- **Topic.** Декларативная сводка девяти оснований КМ из ToS (4 кросс-валидированы с physics-модулями, 5 'уникальны для ToS'); формально доказывает только согласованность правила Борна на примере амплитуд 3/5,4/5: (3/5)²=9/25 и 9/25+16/25=1.
-- **Role.** Терминальный синтез-лист (комментарий-обзор + один арифметический факт). Импортирует только ProcessCore; вниз не переиспользуется. Содержательный синтез — в комментарии, не в Coq.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; process.ProcessCore
-- **E/R/R.** _Elements:_ рациональные амплитуды 3/5, 4/5 и их квадраты-вероятности 9/25, 16/25. _Roles:_ правило Борна — роль нормировки вероятностей; девять пунктов — роль обзорной таксономии оснований КМ (в комментарии, без формализации здесь). _Rules:_ (3/5)²=9/25; 9/25+16/25=1 (нормировка \|ψ\|²=1 на пифагоровой тройке 3-4-5). _P4:_ конечная рациональная нормировка (Element) на тройке 3-4-5; остальные восемь оснований лишь перечислены — не процесс, а маркер; P4 фоновый.
-- **Classical counterpart.** Правило Борна (нормировка \|ψ\|²: сумма вероятностей =1) — стандартная КМ; '9 оснований КМ' (Гейзенберг, Борн, запутанность, no-cloning, измерение, декогеренция, Зенон, суперпозиция, спин-статистика) — общеизвестная таксономия. НОВОГО содержания нет: файл — двухстрочный маркер-синтез, доказывающий лишь (3/5)²=9/25 и 9/25+16/25=1.
-- **Tags.** physics, quantum-mechanics, born-rule, synthesis-marker, rational-QM, exposition, over-naming
-- **Notes.** Без STATUS-заголовка. Фактически 2 Qed, 0 Admitted, 0 собственных axiom/parameter. ФЛАГ over-naming: теорема с прежним именем 'nine_foundations' (ныне born_example_square_and_sum) и файл со словом 'synthesis' в имени формализуют только нормировку Борна; девять оснований лишь перечислены в комментарии.
-
-**Lemmas (3):**
-
-| name | kind | role |
-|---|---|---|
-| `born_sum_check` | Theorem | 9/25 + 16/25 == 1 (нормировка Борна) |
-| `born_example_square_and_sum` | Theorem | (3/5)·(3/5) == 9/25 ∧ 9/25+16/25 == 1 (маркер-сводка) |
-| `qm_synth_count` | Definition | счётчик-метка = 2 |
-
-**Key lemmas (deep):**
-
-- **`born_example_square_and_sum`** - Единственная 'синтезирующая' теорема — но доказывает лишь арифметику пифагоровой нормировки (3/5)²=9/25 и 9/25+16/25=1 (ring + born_sum_check). Заявленный синтез девяти оснований КМ живёт в шапке-комментарии (4 кросс-валидированы, 5 уникальны), не в формальном содержании. Это маркер/оглавление, а не результат: прежнее имя nine_foundations обещало больше, чем доказывает тело; нынешнее имя называет доказанное. _(marker, born-rule, former-name-over-branding)_
-- **`born_sum_check`** - 9/25+16/25=1 — нормировка Борна на тройке 3-4-5, рациональная (без Reals). Содержательно тривиальна (lia); связана с темой 'КМ над ℚ' и пифагоровыми амплитудами кластера, но сама по себе — школьное сложение дробей. _(born-rule, rational, pythagorean)_
-
-**Uniqueness - score 1 (exposition).** Обзорный маркер девяти оснований КМ из ToS (с пометкой, какие 4 кросс-валидированы и какие 5 уникальны) плюс единственный формальный факт — рациональная нормировка Борна 9/25+16/25=1 на тройке 3-4-5.
-> _Caveat:_ Содержательный 'синтез' — только в комментарии-оглавлении; формально доказана лишь тривиальная арифметика правила Борна. Правило Борна и таксономия оснований КМ классические. Прежнее имя nine_foundations переобещало (флаг over-naming): тело не формализует ни одно из девяти оснований, только ссылается на них; нынешнее имя — born_example_square_and_sum.
 
 ---
 
@@ -14458,55 +14249,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #1004 - `src/process/ProcessTwoLoopWeinberg.v` - score 2 (methods)
-
-**One-loop radiative shift of sin^2(theta_W) over Q: tree 3/13 + delta = alpha/(4pi)*beta12*ln(mu)**
-
-- **Topic.** Computes a one-loop correction to the Weinberg angle entirely in rational arithmetic: tree-level sin^2 theta_W = 3/13 plus delta = (alpha/4pi)*beta12*log_scale with alpha=1/137, 4pi~88/7, beta12=19/6, ln~1/6, giving delta=133/434016, proving it positive, tiny (<1/1000), and that it shifts tree-level toward the experimental 289/1250.
-- **Role.** Radiative-correction layer on top of ProcessWeinbergAngle (provides sin2_weinberg, r_physical, weinberg_physical: sin2=3/13). Leaf file; one of the numerical-prediction process files. Despite the name there is NO two-loop content — only a single one-loop delta.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; process.ProcessCore; process.ProcessWeinbergAngle
-- **E/R/R.** _Elements:_ рациональные константы alpha_em=1/137, four_pi_approx=88/7, beta_12=19/6, log_scale=1/6; их произведение delta. _Roles:_ delta_one_loop = роль-поправка; sin2_corrected = роль-исправленное-значение; 4pi/beta12/ln = роли-коэффициенты бегущей константы. _Rules:_ delta = alpha/(4pi)·beta12·ln(mu); древесный уровень 3/13 + delta; сравнение с экспериментом 289/1250; все операции над Q. _P4:_ поправка вычислена как ОДНО конкретное рациональное число (vm_compute даёт 133/434016) — актуально-конечный объект; полная пертурбативная сумма (все петли) была бы нетерминирующим процессом / роль-пределом.
-- **Classical counterpart.** Однопетлевые радиативные поправки к слабому углу смешивания через бегущие константы SU(2)xU(1) (бета-коэффициент 19/6, формула delta~alpha/4pi·beta·ln(mu)) — стандартная теория электрослабого ренормгруппового бега. Отличие здесь — НЕ новая физика: точная рациональная арифметика и привязка к ToS-ветке sin2=3/13; все коэффициенты (alpha,4pi,beta12,ln) — подобранные рациональные входы, не производные.
-- **Tags.** weinberg-angle, radiative-correction, one-loop, sin2-theta-W, over-Q, fitted-inputs, methods, over-branding-name
-- **Notes.** Header STATUS '15 Qed' but actual Qed. count = 14; the trailing 'Definition v1_theorem_count := 15%nat' is a literal label, not a proof — record drift. Despite filename 'TwoLoop', file contains only a single one-loop correction (no two-loop term) — flagged. 0 own axioms. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v1_theorem_count := 15` убрано — число не равнялось числу доказанных утверждений файла (14); на его месте комментарий.
-
-**Lemmas (21):**
-
-| name | kind | role |
-|---|---|---|
-| `alpha_em` | Definition | постоянная тонкой структуры alpha~1/137 |
-| `four_pi_approx` | Definition | 4pi~88/7 (рациональное приближение) |
-| `beta_12` | Definition | коэффициент beta_12=19/6 для бега SU(2)xU(1) |
-| `log_scale` | Definition | ln(M_Z/M_W)~1/6 как рациональное |
-| `alpha_em_pos` | Lemma | alpha>0 |
-| `four_pi_pos` | Lemma | 4pi>0 |
-| `beta_12_pos` | Lemma | beta_12>0 |
-| `alpha_em_small` | Lemma | alpha<1/10 |
-| `delta_one_loop` | Definition | ★ поправка delta=alpha/(4pi)·beta12·ln |
-| `sin2_corrected` | Definition | исправленное sin2 = 3/13 + delta |
-| `delta_one_loop_value` | Lemma | ★ delta == 133/434016 (vm_compute) |
-| `delta_one_loop_pos` | Lemma | delta>0 |
-| `delta_one_loop_small` | Lemma | delta<1/1000 (поправка мала) |
-| `sin2_tree_level` | Lemma | древесный уровень sin2==3/13 (= weinberg_physical) |
-| `sin2_corrected_value` | Lemma | sin2_corrected == 3/13 + 133/434016 |
-| `sin2_experimental` | Definition | эксперимент sin2~0.2312~289/1250 |
-| `tree_level_approx` | Lemma | 3/13 > 23/100 |
-| `tree_level_upper` | Lemma | 3/13 < 24/100 |
-| `correction_positive_shift` | Lemma | ★ исправленное > древесного (delta>0 сдвигает вверх к эксперименту) |
-| `tree_vs_corrected_diff` | Lemma | разность исправленное-древесное == delta |
-| `sin2_shift_summary` | Theorem | ★ свод: 3/13 ∧ delta>0 ∧ delta<1/1000 ∧ сдвиг вверх |
-
-**Key lemmas (deep):**
-
-- **`delta_one_loop_value`** - Сердце файла: одно-петлевая поправка как ТОЧНОЕ рациональное число 133/434016 (vm_compute по (1/137)/(88/7)·(19/6)·(1/6)). Демонстрирует P4-тезис: пертурбативная поправка — актуально-конечный рациональный объект, а не предельная сумма. Честно: все входы (alpha=1/137, 4pi=88/7, beta12=19/6, ln=1/6) суть подобранные рациональные приближения физических величин, а не выведенные из ToS. _(one-loop, rational, vm_compute, fitted-inputs)_
-- **`correction_positive_shift`** - Качественный физический пункт: delta>0, поэтому исправленное sin2 сдвигается ОТ древесного 3/13 (~0.2308) ВВЕРХ к экспериментальному 289/1250 (=0.2312). Только знак/направление; малость (<1/1000) делает сдвиг согласующимся. Радиативные поправки и бета-функции SU(2)xU(1) классичны; ново лишь точное Q-вычисление и привязка к ветке 3/13. _(radiative-correction, direction, weinberg-angle, comparison)_
-
-**Uniqueness - score 2 (methods).** Точное над-Q вычисление однопетлевой поправки к sin^2 theta_W (delta=133/434016>0, <1/1000, сдвиг к эксперименту) поверх ветки 3/13.
-> _Caveat:_ Стандартный электрослабый РГ-бег; ВСЕ входы (alpha=1/137, 4pi=88/7, beta12=19/6, ln=1/6) — подобранные рациональные приближения, не выведенные (= fit, в духе WeinbergAudit). Несмотря на имя, ДВУХ-петлевого содержания НЕТ, только одна delta. Заголовок: 15 Qed, фактически 14 (15-й — литерал v1_theorem_count, не Qed). Само 3/13 в проекте отмечено как over-branded.
-
----
-
 ## #1005 - `src/process/ProcessUncertaintyBound.v` - score 2 (methods)
 
 **Heisenberg bound as adjunction defect over Q: |l-1/2| minimized at l=1/2, hbar=2*defect_min, per-scale**
@@ -15491,55 +15233,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #1028 - `src/process/ProcessZetaComputation.v` - score 2 (methods)
-
-**Riemann zeta(2) partial sums as exact Q: hardcoded, monotone, bracketed in (1,2)**
-
-- **Topic.** Hardcodes the partial sums zeta_K(2) = sum_{n=1}^K 1/n^2 for K=1,2,3,5,10 as exact rationals (e.g. zeta_5_2 = 5269/3600, zeta_10_2 = 1968329/1270080) and proves they are positive, strictly increasing, and lie below 2 (and above 1 from K=5).
-- **Role.** Leaf computational file ('Step 5: Deep Physics, File 2'). Imports only process.ProcessCore. Pure vm_compute/lia arithmetic over fixed Q constants; one of the process-form zeta partial-sum trio (with ProcessZetaValues, ProcessZetaConnection). Not reused.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia ZArith Lqa; process.ProcessCore
-- **E/R/R.** _Elements:_ захардкоженные Q-частичные суммы zeta_1_2=1, zeta_2_2=5/4, zeta_3_2=49/36, zeta_5_2=5269/3600, zeta_10_2=1968329/1270080. _Roles:_ каждая частичная сумма = ступень процесса {zeta_K(2)}; монотонность = роль-порядок (L5) приближений; границы (1,2) = роль-локализация предела. _Rules:_ zeta_K(2)=sum_{n=1}^K 1/n^2; следующая = предыдущая + 1/n^2 (zeta_3_2_eq); строгий рост; ниже 2, выше 1. _P4:_ ЯРКИЙ P4-пример: zeta(2)=pi^2/6 иррационален и НЕ достигается; актуальны лишь конечные рациональные суммы (Element), предел — потенциальный процесс, не завершённый объект. 'zeta ЕСТЬ процесс, не предел'.
-- **Classical counterpart.** Partial sums of the Riemann zeta function zeta(2) = sum 1/n^2 = pi^2/6 (Basel problem / Euler). Classically one cares about the LIMIT (pi^2/6, irrational). Here only the rational PARTIAL sums zeta_K(2) for K in {1,2,3,5,10} are formed as exact Q and shown monotone increasing and bracketed in (1,2) — the irrational limit is never reached, by design (P4: zeta IS the process, not the completed value).
-- **Tags.** zeta, basel, partial-sums, rational, P4-process, methods, vm_compute
-- **Notes.** STATUS-заголовок: '15 Qed' — совпадает с фактическим 15 (дрейфа нет). 0 собственных аксиом. v1_theorem_count=15 согласуется.
-
-**Lemmas (21):**
-
-| name | kind | role |
-|---|---|---|
-| `zeta_1_2` | Definition | частичная сумма K=1: == 1 |
-| `zeta_2_2` | Definition | K=2: 5/4 |
-| `zeta_3_2` | Definition | K=3: 49/36 |
-| `zeta_5_2` | Definition | K=5: 5269/3600 |
-| `zeta_10_2` | Definition | K=10: 1968329/1270080 |
-| `zeta_2_2_eq` | Lemma | 5/4 == 1 + 1/4 (рекуррентный шаг) |
-| `zeta_3_2_eq` | Lemma | 49/36 == zeta_2_2 + 1/9 |
-| `zeta_1_pos` | Lemma | 0 < zeta_1_2 |
-| `zeta_5_pos` | Lemma | 0 < zeta_5_2 |
-| `zeta_10_pos` | Lemma | 0 < zeta_10_2 |
-| `zeta_increases_1_2` | Lemma | zeta_1_2 < zeta_2_2 |
-| `zeta_increases_2_3` | Lemma | zeta_2_2 < zeta_3_2 |
-| `zeta_increases_3_5` | Lemma | zeta_3_2 < zeta_5_2 |
-| `zeta_increases_5_10` | Lemma | zeta_5_2 < zeta_10_2 |
-| `zeta_monotone_chain` | Lemma | ★ полная цепь строгого роста zeta_1<zeta_2<zeta_3<zeta_5<zeta_10 |
-| `zeta_5_below_2` | Lemma | zeta_5_2 < 2 |
-| `zeta_10_below_2` | Lemma | zeta_10_2 < 2 |
-| `zeta_5_above_1` | Lemma | 1 < zeta_5_2 |
-| `zeta_10_above_1` | Lemma | 1 < zeta_10_2 |
-| `zeta_computation_summary` | Theorem | ★ сводка: 0<zeta_5<2, 0<zeta_10<2, zeta_5<zeta_10 |
-| `v1_theorem_count` | Definition | счётчик = 15 |
-
-**Key lemmas (deep):**
-
-- **`zeta_monotone_chain`** - Главное содержательное утверждение: частичные суммы zeta_K(2) образуют строго возрастающую цепь (K=1,2,3,5,10). Это монотонность процесса-приближения базельской суммы — Element-ступени к pi^2/6. Доказательство — vm_compute/lia над фиксированными Q; математически тривиально, ценность только как иллюстрация P4-онтологии: завершённого значения нет, есть упорядоченный процесс. Классически это просто частичные суммы сходящегося ряда. _(monotone, partial-sums, basel, P4-process)_
-- **`zeta_computation_summary`** - Капстоун-локализация: 1 < zeta_5(2), zeta_10(2) < 2 плюс рост. Дрейф к pi^2/6~1.6449 не предъявлен — лишь грубый коридор (1,2). Запись честно ставит pi^2/6 как ВНЕШНИЙ предел (комментарий), а доказывает только рациональные грани. Тот же паттерн, что и весь zeta-трио кластера: конкретные Q-суммы, реальная иррациональная константа цитируется, но не достигается. _(bounds, bracket, limit-cited-not-reached)_
-
-**Uniqueness - score 2 (methods).** Показательная P4-иллюстрация: частичные суммы zeta(2) как ТОЧНЫЕ Q (5269/3600, 1968329/1270080), строго растущие и зажатые в (1,2) — 'zeta есть процесс, а не завершённый предел pi^2/6'.
-> _Caveat:_ Классические частичные суммы базельского ряда (Эйлер, zeta(2)=pi^2/6). Доказательства = vm_compute/lia над захардкоженными Q, математически тривиальны; иррациональный предел НЕ достигается и не оценён точнее коридора (1,2). Ценность — только онтологическая (Element-ступени), не теоремная.
-
----
-
 ## #1029 - `src/process/ProcessZetaConnection.v` - score 1 (exposition)
 
 **Zeta negative values = Casimir energies: re-export of -1/12, 1/120, plus ratio -1/10**
@@ -15569,47 +15262,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 1 (exposition).** Тонкий мост zeta<->Casimir: re-export zeta(-1)=-1/12, zeta(-3)=1/120 как Казимировых энергий плюс одно новое отношение -1/10; декларирует P4-тезис 'zeta есть процесс'.
 > _Caveat:_ Лишь 3 Qed, две теоремы — чистый re-export из experimental.CasimirProcess; единственное новое (ratio -1/10) — тривиальная Q-арифметика. Zeta-регуляризация zeta(-1)=-1/12 классична. Li-критерий и явная формула — только комментарии, НЕ формализованы; никакого продвижения к RH.
-
----
-
-## #1030 - `src/process/ProcessZetaValues.v` - score 2 (methods)
-
-**Zeta(s) 5-term partial sums for s=3,4 as exact Q: bracketed in (1,2), ordered by s**
-
-- **Topic.** Hardcodes zeta_5(3)=256103/216000 and zeta_5(4)=14001361/12960000 as exact rationals, proves each lies in (1,2), that higher s gives a smaller partial sum (zeta_5(4)<zeta_5(3)<zeta_5(2)), and a crude s=3 error bound (13/10 - zeta_5(3) < 1/5).
-- **Role.** Leaf computational file ('Step 7: BSM + Number Theory, File 2'), companion to ProcessZetaComputation (the s=2 file). Imports only process.ProcessCore. Pure vm_compute/lia over fixed Q. Not reused.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia ZArith Lqa; process.ProcessCore
-- **E/R/R.** _Elements:_ захардкоженные Q-частичные суммы zeta_5_3=256103/216000, zeta_5_4=14001361/12960000; внешняя константа-заместитель 13/10 для zeta(3). _Roles:_ частичные суммы = ступени процесса {zeta_K(s)}; показатель s = роль скорости сходимости (больше s -> меньше сумма); коридор (1,2) и оценка ошибки 1/5 = роль-локализация. _Rules:_ zeta_K(s)=sum_{n=1}^K 1/n^s; больше s => меньше частичная сумма (zeta_5_4<zeta_5_3<zeta_5_2); ошибка s=3: 13/10 - zeta_5(3) < 1/5. _P4:_ тот же P4-мотив: zeta(3) (Апери, иррационален) и zeta(4)=pi^4/90 не достигаются; актуальны конечные рациональные 5-членные суммы (Element). Оценка ошибки опирается на ВНЕШНЕЕ 13/10, а не на собственный предел процесса.
-- **Classical counterpart.** Partial sums of zeta(s) for s=3 (Apery's constant zeta(3)~1.202) and s=4 (zeta(4)=pi^4/90), and the elementary fact that larger s gives faster convergence / smaller tails. Classically the interesting objects are the limits (Apery's irrationality, pi^4/90). Here only the rational 5-term partial sums zeta_5(3), zeta_5(4) are formed and bracketed; the s=3 error bound uses the EXTERNAL constant 13/10 as a stand-in for zeta(3).
-- **Tags.** zeta, apery, partial-sums, rational, P4-process, convergence, methods, vm_compute
-- **Notes.** STATUS-заголовок: '10 Qed' — совпадает с фактическим 10 (дрейфа нет). 0 собственных аксиом. v1_theorem_count=10 согласуется. Параллель к ProcessZetaComputation (#1028, s=2).
-
-**Lemmas (13):**
-
-| name | kind | role |
-|---|---|---|
-| `zeta_5_3` | Definition | 5-членная сумма zeta(3) = 256103/216000 |
-| `zeta_5_3_pos` | Lemma | 0 < zeta_5_3 |
-| `zeta_5_3_above_1` | Lemma | 1 < zeta_5_3 |
-| `zeta_5_3_below_2` | Lemma | zeta_5_3 < 2 |
-| `zeta_5_4` | Definition | 5-членная сумма zeta(4) = 14001361/12960000 |
-| `zeta_5_4_pos` | Lemma | 0 < zeta_5_4 |
-| `zeta_5_4_above_1` | Lemma | 1 < zeta_5_4 |
-| `zeta_5_4_below_2` | Lemma | zeta_5_4 < 2 |
-| `zeta_s3_lt_s2` | Lemma | zeta_5(3) < zeta_5(2)=5269/3600 (рост s -> спад суммы) |
-| `zeta_s4_lt_s3` | Lemma | zeta_5(4) < zeta_5(3) |
-| `thirteen_tenths_minus_zeta_5_3_lt_fifth` | Lemma | 13/10 - zeta_5(3) < 1/5 (грубая оценка ошибки s=3) |
-| `zeta_values_summary` | Theorem | ★ сводка: 1<zeta_5_3<2, 1<zeta_5_4<2, zeta_5_4<zeta_5_3 |
-| `v1_theorem_count` | Definition |  |
-
-**Key lemmas (deep):**
-
-- **`zeta_s4_lt_s3`** - Содержательное ядро: при большем показателе s 5-членная частичная сумма МЕНЬШЕ (zeta_5(4)<zeta_5(3), и через zeta_s3_lt_s2 — <zeta_5(2)). Это монотонность по s = более быстрая сходимость хвоста; Element-наблюдение над фиксированными Q. Классически очевидно (1/n^s убывает по s); ценность только как часть процессной картины zeta для s=2,3,4. _(monotone-in-s, convergence-rate, partial-sums)_
-- **`thirteen_tenths_minus_zeta_5_3_lt_fifth`** - Единственная 'предсказательная' лемма: 13/10 - zeta_5(3) < 1/5, трактуемая как оценка ошибки zeta(3)-zeta_5(3). Слабое место честности: 13/10 — ВНЕШНЯЯ грубая подстановка под zeta(3)~1.202 (Апери), а не выведенный из процесса предел; зазор оценивается коридором 1/5, а не строгим хвостом ряда. Чисто Element-арифметика (vm_compute). _(error-bound, external-constant, apery, crude)_
-
-**Uniqueness - score 2 (methods).** Спутник s=2-файла: точные Q 5-членные суммы zeta(3), zeta(4), зажатые в (1,2) и упорядоченные по s (больше s -> меньше сумма) — процессная картина zeta для s=3,4.
-> _Caveat:_ Классические частичные суммы (zeta(3) Апери, zeta(4)=pi^4/90); монотонность по s элементарна. Доказательства = vm_compute/lia. Иррациональные пределы не достигаются; оценка ошибки s=3 опирается на ВНЕШНЮЮ константу 13/10 (заместитель zeta(3)), а не на собственный хвост процесса. Только онтологическая ценность.
 
 ---
 

@@ -1335,37 +1335,6 @@
     "tags": ["foundation", "sqrt2", "role-limit", "vein-C", "new-framing"]
   },
   {
-    "num": 202,
-    "path": "src/foundation/CountingSideSynthesis.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No direct counterpart — an internal synthesis classifying the 'counting side' derivation mechanisms (all exact) vs the H1 wall side (disjoint).",
-    "title": "Counting-side synthesis over Q: exact derivation mechanisms vs H1 wall",
-    "topic": "A count-kind and derivation type, mechanisms cover, distinct count mechanisms, all derivations exact, charge derivations, an H1-side wall type, and the counting side disjoint from the H1 side.",
-    "role": "Synthesis/meta leaf (counting-side vs H1-wall classification). Self-contained.",
-    "qed": 6, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List"],
-    "err": {
-      "elements": "механизмы счёта; стороны (counting vs H1-wall).",
-      "roles": "узел-синтез: счётная сторона (точная) vs H1-стена.",
-      "rules": "all_derivations_exact; h1_disjoint; counting_side_synthesis.",
-      "p4": "конечная классификация (Element); счётная сторона точна, дизъюнктна со стеной H1."
-    },
-    "lemmas": [
-      {"name": "CountKind/Derivation/mechanism/mechanisms_cover/count_mechanisms_distinct/is_exact/all_derivations_exact/all_derivations/is_charge/two_charge_derivations", "kind": "Inductive/Definition/Lemma", "role": "★ механизмы счёта точны"},
-      {"name": "H1Side/count_side/WallType/wall_side/h1_disjoint/counting_side_synthesis", "kind": "Inductive/Definition/Lemma/Theorem", "role": "★ счётная сторона дизъюнктна H1"}
-    ],
-    "key_lemmas": [
-      {"name": "h1_disjoint", "analysis": "Счётная сторона (точные механизмы вывода) дизъюнктна со стороной H1-стены над Q — узел-синтез, разделяющий, что выводится точно vs упирается в стену. Меньший отголосок вены A (граница).", "tags": ["counting-side", "h1-wall", "disjoint", "synthesis"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Синтез счётной стороны над Q: механизмы вывода точны, дизъюнктны со стороной H1-стены.",
-      "caveat": "Внутренний классифицирующий узел; собственного результата нет."
-    },
-    "tags": ["foundation", "counting-side", "synthesis", "exposition"]
-  },
-  {
     "num": 203,
     "path": "src/foundation/CouplingElementForcing.v",
     "cluster": "foundation",
@@ -1460,37 +1429,6 @@
       "caveat": "Jarlskog для 3 поколений стандартен; конкретные Q-значения без нового содержания."
     },
     "tags": ["foundation", "jarlskog", "cp", "exposition"]
-  },
-  {
-    "num": 206,
-    "path": "src/foundation/CreationSynthesis.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No direct counterpart — an internal synthesis on two creation mechanisms (super-linear potential, surplus growth) and 'void constructive'.",
-    "title": "Creation synthesis over Q: two mechanisms, void constructive",
-    "topic": "A creation synthesis, two distinct mechanisms, a super-linear potential, surplus at steps 5-6/9-10/19-20, step grows, matter exceeds consciousness, and void constructive.",
-    "role": "Synthesis/meta leaf (creation mechanisms). Self-contained (QArith).",
-    "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, ZArith, List, Bool, Lqa"],
-    "err": {
-      "elements": "механизмы творения; излишек.",
-      "roles": "узел-синтез: два механизма творения; пустота конструктивна.",
-      "rules": "two_mechanisms_distinct; potential_superlinear; void_constructive.",
-      "p4": "конечные шаги над Q (Element); пустота конструктивна (рождает излишек)."
-    },
-    "lemmas": [
-      {"name": "creation_synthesis/two_mechanisms_distinct/potential_superlinear/surplus_step_5_6/_9_10/_19_20/step_grows", "kind": "Theorem/Lemma", "role": "★ два механизма, сверхлинейный излишек"},
-      {"name": "matter_exceeds_consciousness/void_constructive", "kind": "Lemma", "role": "пустота конструктивна"}
-    ],
-    "key_lemmas": [
-      {"name": "void_constructive", "analysis": "«Пустота конструктивна»: два механизма творения дают сверхлинейный излишек над Q. Философско-метафизический узел-синтез, иллюстративный. Уникальности нет.", "tags": ["creation", "void", "synthesis"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Синтез творения над Q: два механизма, сверхлинейный излишек, пустота конструктивна.",
-      "caveat": "Метафизический узел-синтез; собственного формального результата нет."
-    },
-    "tags": ["foundation", "creation", "synthesis", "exposition"]
   },
   {
     "num": 207,
@@ -2713,38 +2651,6 @@
     "tags": ["foundation", "ERR", "category", "methods"]
   },
   {
-    "num": 245,
-    "path": "src/foundation/ERRComputationBridge.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No classical counterpart — a ToS bridge equating the ERR observable to the Wilson action, yielding a positive sub-1 gap and a sub-half sin^2.",
-    "title": "ERR computation bridge over Q: ERR = Wilson, positive gap",
-    "topic": "ERR is Wilson (matches at 1/2), an observable count, a chain length starting at ERR, a gap from ERR (positive, sub-1), and sin^2 from ERR (positive, sub-half).",
-    "role": "ERR-machinery leaf (ERR<->Wilson computation, with ERRWilsonBridge). Self-contained.",
-    "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, Lqa", "ToS: foundation.ERRWilsonBridge"],
-    "err": {
-      "elements": "ERR-наблюдаемая; Wilson-действие; зазор.",
-      "roles": "ERR = роль-вычисление (= Wilson); зазор из ERR.",
-      "rules": "err_is_wilson; gap_from_err; gap_positive.",
-      "p4": "конечная ERR-цепь над Q (Element); ERR=Wilson, зазор положителен (<1)."
-    },
-    "lemmas": [
-      {"name": "err_is_wilson/err_matches_wilson_1/_2/observable_count/chain_length/chain_starts_at_err", "kind": "Theorem/Definition", "role": "ERR=Wilson, цепь"},
-      {"name": "gap_from_err/gap_positive/gap_less_than_1/sin2_from_err/sin2_positive/sin2_less_than_half/err_computation_summary/_count", "kind": "Theorem", "role": "★ зазор из ERR положителен (<1)"},
-      {"name": "err_computation_bridge_count", "kind": "Definition", "role": ""}
-    ],
-    "key_lemmas": [
-      {"name": "gap_from_err", "analysis": "ERR-наблюдаемая отождествлена с Wilson-действием, давая положительный зазор (<1) над Q — мост ERR↔решёточная калибровка (ср. ERRWilsonBridge, gauge/). Связь онтологии ERR с вычислимым масс-зазором.", "tags": ["ERR", "wilson", "gap"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Вычислительный мост ERR над Q: ERR=Wilson, положительный зазор (<1), sin² из ERR (<½).",
-      "caveat": "Внутренний ERR↔Wilson мост; вклад — привязка ERR к решёточному зазору, не новый результат."
-    },
-    "tags": ["foundation", "ERR", "wilson", "methods"]
-  },
-  {
     "num": 246,
     "path": "src/foundation/ERRFromDistinction.v",
     "cluster": "foundation",
@@ -3313,41 +3219,6 @@
     },
     "tags": ["foundation", "gauge", "distinction", "over-branded", "methods"],
     "notes": "08.12.2026 (аудит foundation, шаг 37, слово автора «все А - делай»: 202-а): слова приведены к формулам на 23 строках. Что держат формулы: sm_gauge_from_distinction, decomposition_is_sm, su2_from_primary, su3_from_nested, u1_from_reflexive, zero_free_parameters_in_gauge, gauge_from_distinction_summary считывают числа, вписанные в sm_distinction, и считают n*n − 1; имя zero_free_parameters_in_gauge — метка (комментарий над теоремой говорит, что формула «ноль параметров» не доказывает). valid_nd — три ограничения NestedDistinction.v и глубина не меньше трёх; sm_minimal_depth2 распаковывает ограничение (граница 3 стоит в посылке). valid_nd набор [2,3,1] не вынуждает: проходит и [2,4,1] (valid_nd_does_not_force_231), и четырёхуровневый [2,3,1,5] (depth_three_premise_is_needed) — обрыв на третьем уровне есть постулат, а не вывод. [2,3,1] доказан при четырёх посылках (four_premises_give_231, мост к gauge_unique из GaugePositReduction.v для записи корневого файла): первое число 2, второе — наименьшее из тех, что не меньше двух и не равны двум, третье 1, уровней три; первое и третье числа заключения — сами посылки, доказано среднее. Посылки о наименьшем и о глубине обе нужны. Шаг «не повторять число ролей первого уровня» назван постулатом о числах (не L1). Отображение в группы — счёт n*n − 1 с отдельной константой для U(1); N ролей → SU(N) — постулат. Имена прежних утверждений не менялись; итоговая заметка в конце файла. 14 Qed (было 12), все замкнуты по Print Assumptions."
-  },
-  {
-    "num": 262,
-    "path": "src/foundation/GaugeGroupMinimality.v",
-    "cluster": "foundation",
-    "classical_counterpart": "That the imaginary-unit block i (order 4, det 1, unitary) is the minimal nonabelian gauge generator is standard SU(2) algebra; here a Q instance.",
-    "title": "Gauge group minimality over Q: the i-block as minimal generator",
-    "topic": "An i-block (order not 2, i^4, i != -i, det 1, unitary columns/cross), a swap block, and gauge group minimality.",
-    "role": "Distinction->SM leaf (minimal gauge generator). Self-contained (QArith).",
-    "qed": 15, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, ZArith, Lqa"],
-    "err": {
-      "elements": "i-блок; swap-блок.",
-      "roles": "минимальный калибровочный генератор = роль (i-блок, порядок 4).",
-      "rules": "i_order_not_2; i_det_one; i_unitary.",
-      "p4": "конечные блоки над Q (Element); i-блок = минимальный неабелев генератор (порядок 4, унитарен)."
-    },
-    "lemmas": [
-      {"name": "i_00/i_10/i_sq_00/_11/_01/_10/i_order_not_2/i4_00/_11/sw_00/_10/swap_sq_00/_11", "kind": "Definition/Lemma", "role": "i-блок, порядок"},
-      {"name": "i_01", "kind": "Definition", "role": ""},
-      {"name": "i_11", "kind": "Definition", "role": ""},
-      {"name": "sw_01", "kind": "Definition", "role": ""},
-      {"name": "sw_11", "kind": "Definition", "role": ""},
-      {"name": "i_neq_minus_i/i_det_one/i_unitary_col0/_col1/_cross/gauge_group_minimality", "kind": "Lemma/Theorem", "role": "★ i-блок: det=1, унитарен (минимален)"}
-    ],
-    "key_lemmas": [
-      {"name": "gauge_group_minimality", "analysis": "i-блок (мнимая единица как матрица, порядок 4, det=1, унитарен) — минимальный неабелев калибровочный генератор над Q. Стандартная SU(2)-алгебра. Связь с BlockCayleyUnistochastic.", "tags": ["gauge", "minimal", "su2"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Минимальность калибровочной группы над Q: i-блок (порядок 4, det=1, унитарен) = минимальный неабелев генератор.",
-      "caveat": "SU(2)-алгебра i-блока стандартна; Q-инстанс без нового содержания."
-    },
-    "tags": ["foundation", "gauge", "su2", "methods"]
   },
   {
     "num": 263,
@@ -5348,39 +5219,6 @@
     "tags": ["foundation", "fixed-point", "banach", "isometry", "lawvere", "lipschitz", "taxonomy", "vein-C", "vein-E", "zeta", "cross-vein", "synthesis+observation", "H71"]
   },
 {
-    "num": 311,
-    "path": "src/foundation/LambdaSmallnessDescent.v",
-    "cluster": "foundation",
-    "classical_counterpart": "The cosmological-constant smallness/hierarchy problem and renormalized vacuum energy are standard open physics; NEW only as an internal taxonomic observation that the 'arrow' and 'Born-rule' descent shape does NOT generalize to Lambda.",
-    "title": "Lambda-smallness descent: finiteness derived, value not — a second wall-type (BareHierarchy)",
-    "topic": "A third 'descent' testing whether the derived-invariant/posited-symmetry shape of two earlier descents generalizes; it does not — finitization fixes finiteness (vac_bound <= 1) but no symmetry forces the magnitude, so Lambda is a BareHierarchy wall, distinct from the SymmetryChoice walls.",
-    "role": "Self-contained (QArith/Lqa). Third of a small family of 'descent' meta-files; produces a 2-element WallType taxonomy. No downstream dependents.",
-    "qed": 6, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith", "Stdlib: Lqa"],
-    "err": {
-      "elements": "vac_bound=1/2; значения 1/1000 и 1/10^6 — оба ниже границы; типы стен Wall/WallType.",
-      "roles": "конечность = выведенная структура; малость = свободное масштабное отношение (нет инварианта).",
-      "rules": "финитизация фиксирует КОНЕЧНОСТЬ, не ЗНАЧЕНИЕ; нет симметрии для магнитуды (голая иерархия).",
-      "p4": "третий спуск РАСЩЕПИЛ паттерн-из-двух: role-limit-сторона гетерогенна (>=2 типа стен); анти-уплощение."
-    },
-    "lemmas": [
-      {"name": "vac_bound/divergence_solved", "kind": "Definition/Lemma", "role": "O(1) граница вакуума; расходимость решена (<=1)"},
-      {"name": "smallness_not_from_finiteness/finiteness_picks_no_value", "kind": "Lemma", "role": "конечность != малость; не выбирает значение (1/1000 и 1/10^6 оба ниже)"},
-      {"name": "Wall/WallType/wall_type/has_derived_invariant", "kind": "Inductive/Definition", "role": "таксономия стен: SymmetryChoice vs BareHierarchy"},
-      {"name": "lambda_is_bare_hierarchy/two_wall_types/lambda_smallness_descent", "kind": "Lemma/Theorem", "role": "Lambda = BareHierarchy; паттерн-из-двух сломан; капстоун"}
-    ],
-    "key_lemmas": [
-      {"name": "two_wall_types", "analysis": "Машинно фиксирует, что 'стрела' и 'Борн' имеют выведенный инвариант (SymmetryChoice), а Lambda — нет (BareHierarchy). Это честное АНТИ-обобщение: вместо синтеза-одной-формы автор доказывает гетерогенность role-limit-стороны. Содержательно это наблюдение/мнение о структуре ToS, а не теорема о физике; сами 'инварианты' — рефлексивные (reflexivity).", "tags": ["lambda", "taxonomy", "anti-generalization", "honesty"]}
-    ],
-    "uniqueness": {
-      "score": 3,
-      "level": "new-framing",
-      "claim": "Внутренняя таксономия 'стен' финитизации: третий спуск ломает паттерн-из-двух и вводит тип BareHierarchy (конечность выведена, инвариант — нет).",
-      "caveat": "Сама проблема малости Lambda (иерархия масштабов, вакуумная энергия) — классическая нерешённая физика; здесь НЕ выводится ни значение, ни структура Lambda. Доказательства — рациональные неравенства + reflexivity над крошечным конечным перечислением; 'инвариант'/'симметрия' трактуются неформально. Вклад = честное обрамление, не результат."
-    },
-    "tags": ["foundation", "cosmological-constant", "taxonomy", "honesty", "new-framing"]
-  },
-  {
     "num": 312,
     "path": "src/foundation/LatticeDecimationRG.v",
     "cluster": "foundation",
@@ -6741,74 +6579,6 @@
     "tags": ["foundation", "pythagorean", "pi", "scale-invariance", "role-limit", "niven", "synthesis"]
   },
   {
-    "num": 358,
-    "path": "src/foundation/PiRational.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Zu Chongzhi's 355/113 and Archimedes' bounds (223/71 < pi < 22/7) are classical (5th c. / antiquity); NEW only as machine-checked Q bounds and the QCD beta_0 sensitivity check.",
-    "title": "Better pi over Q: 355/113 within Archimedes' bounds; beta_0(SU3) robustness",
-    "topic": "355/113 (Zu Chongzhi) lies inside the Archimedes interval and below 22/7; the one-loop QCD beta_0 with n_f=3 changes by < 1/100 between the two pi approximations, so the qualitative (asymptotic-freedom) result is unchanged.",
-    "role": "Self-contained (QArith/Lqa). Supplies a sharper rational pi and a beta_0 sensitivity bound; pedagogical companion to the lattice/RG layer.",
-    "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Lia ZArith Qabs Lqa"],
-    "err": {
-      "elements": "pi_7=22/7; pi_113=355/113; границы Архимеда; beta_0.",
-      "roles": "355/113 = улучшенное приближение (Element); beta_0 = производная роль от pi.",
-      "rules": "pi_lower<pi_113<pi_upper; beta_0_pi113 - beta_0_pi7 < 1/100.",
-      "p4": "конечные рациональные границы pi над Q (Element); никакого завершённого пи."
-    },
-    "lemmas": [
-      {"name": "pi_7/pi_113/pi_lower/pi_upper/beta_0_pi7/beta_0_pi113", "kind": "Definition", "role": "приближения pi и beta_0 на двух значениях"},
-      {"name": "pi_bounds/pi_113_in_lower_bound/_in_upper_bound/_in_bounds/pi_113_lt_pi_7", "kind": "Lemma", "role": "355/113 внутри границ Архимеда, ниже 22/7"},
-      {"name": "beta_0_pi7_positive/beta_0_pi113_positive/beta_0_both_positive/beta_0_close", "kind": "Lemma", "role": "beta_0 > 0 и расхождение < 1/100"},
-      {"name": "pi_summary", "kind": "Theorem", "role": "синтез: границы + положительность + малость расхождения"}
-    ],
-    "key_lemmas": [
-      {"name": "beta_0_close", "analysis": "Sensitivity-проверка: качественный результат (асимптотическая свобода, beta_0>0) устойчив к выбору рационального pi — расхождение beta_0 < 1/100, доказано lia на целочисленных числителях. Содержательно тривиально, но честная демонстрация робастности.", "tags": ["pi", "beta_0", "qcd", "robustness"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "355/113 внутри границ Архимеда + устойчивость одно-петлевого beta_0(SU3,n_f=3) к выбору рационального pi.",
-      "caveat": "355/113 (Цзу Чунчжи) и границы Архимеда — древняя классика; beta_0=11N-2n_f/(12pi) — стандартная КХД. Вклад чисто экспозиционный: машинная проверка Q-границ, не новый результат."
-    },
-    "tags": ["foundation", "pi", "rational", "qcd", "beta-function", "exposition"]
-  },
-  {
-    "num": 359,
-    "path": "src/foundation/PlanckBridge.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Planck relation E=h*nu and the Balmer/Lyman hydrogen series are textbook spectroscopy; the SI-2019 exact h is metrology. NEW only as the framing E=h*nu = n=1 case of the photon ladder, and exact rational wavelength ratios (R-independent).",
-    "title": "Planck bridge: E=h*nu as n=1 of photon ladder; exact Balmer/Lyman ratios over Q",
-    "topic": "Dimensional bridge from natural-unit photon ladder to SI E=h*nu; h in [6.626,6.627]e-34; Balmer H-beta/H-alpha = 20/27 and Lyman/Balmer = 27/5 as pure rationals independent of the Rydberg constant.",
-    "role": "Builds on foundation.PhotonThreeFormulas (photon_level, photon_spacing, photon_level_1). Numerical-prediction layer; the wavelength ratios are cited in HIGHLIGHTS-style summaries.",
-    "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs ZArith List PeanoNat Lia Lqa", "ToS: foundation.PhotonThreeFormulas"],
-    "err": {
-      "elements": "h_planck_e34; balmer_factor (5/36,3/16,21/100); lyman_alpha_factor 3/4.",
-      "roles": "E=h*nu = n=1 случай фотонной лестницы (Role-спектр); отношения длин волн = чистые рациональные роли.",
-      "rules": "photon_level omega 1 == omega; balmer 20/27; lyman/balmer 27/5 — независимы от Ридберга.",
-      "p4": "точные рациональные отношения над Q (Element); h как фиксированная рациональная константа, без завершённой бесконечности."
-    },
-    "lemmas": [
-      {"name": "h_planck_e34/balmer_factor/lyman_alpha_factor", "kind": "Definition", "role": "константа Планка и факторы переходов"},
-      {"name": "h_lower/h_upper", "kind": "Theorem", "role": "h в [6.626,6.627]e-34 (vm_compute)"},
-      {"name": "planck_relation_is_n1/n_photon_energy", "kind": "Theorem", "role": "E=h*nu = n=1 фотонного спектра; шаг лестницы"},
-      {"name": "balmer_alpha_factor/balmer_beta_factor/balmer_wavelength_ratio/balmer_gamma_alpha_ratio", "kind": "Theorem", "role": "★ Бальмер 20/27, 125/189 — точные рациональные отношения"},
-      {"name": "lyman_balmer_wavelength_ratio", "kind": "Theorem", "role": "★ Лайман/Бальмер 27/5 (5/27 длин волн)"},
-      {"name": "planck_bridge_predictions", "kind": "Theorem", "role": "grand: n=1 + h-границы + Бальмер + Лайман"}
-    ],
-    "key_lemmas": [
-      {"name": "balmer_wavelength_ratio", "analysis": "Отношение длин волн H-beta/H-alpha = (5/36)/(3/16) = 20/27 = 0.7407 СОВПАДАЕТ с наблюдением (486.1/656.3) до 4 знаков, и оно НЕ ЗАВИСИТ от Ридберга — чистое целочисленное следствие 1/n^2. Машинно (vm_compute). Стандартная спектроскопия, но рациональная инвариантность отношений — приятное наблюдение.", "tags": ["balmer", "hydrogen", "rational-ratio", "prediction"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "E=h*nu как n=1 фотонной лестницы (а не постулат) + точные R-независимые рациональные отношения Бальмера/Лаймана над Q.",
-      "caveat": "Соотношение Планка, серии водорода и SI-значение h — учебник/метрология. ДРЕЙФ: заголовок объявляет 12 Qed, фактически 10. Вклад методический: переобрамление + рациональные отношения, не новая физика."
-    },
-    "tags": ["foundation", "planck", "balmer", "hydrogen", "prediction", "methods", "qed-drift"]
-  },
-  {
     "num": 360,
     "path": "src/foundation/PositFloor.v",
     "cluster": "foundation",
@@ -7739,30 +7509,6 @@
     "tags": ["foundation","decidability","perfect-square","computability","new-framing"]
   },
   {
-    "num": 388, "path": "src/foundation/SpectralSectors.v", "cluster": "foundation",
-    "classical_counterpart": "The electroweak mixing sin^2 theta_W and SU(3)xSU(2)xU(1) DOF counts. NEW only as the ToS 'spectral sector' counting sin^2 = Tr(P_gauge)/Tr(P_EW) = 3/13 with SU(3) level-excluded; a BRANDED claim, not standard.",
-    "title": "Electroweak spectral sectors over Q: sin^2 theta_W = 3/13 = 3 gauge DOF / 13 EW DOF",
-    "topic": "Counts EW = 3 gauge (SU(2)) + 10 metric (D(D+1)/2, D=4) = 13 DOF, with SU(3) (8) level-excluded and U(1) absorbed into metric; computes sin^2 = 3/13, contrasts the wrong inclusion 3/21=1/7.",
-    "role": "Self-contained (QArith/List). Part of the sin^2=3/13 cluster; concrete Q DOF arithmetic. Mirrors SingleSourcePrinciple/StableDimension numerically.",
-    "qed": 15, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, ZArith, List, Lqa"],
-    "err": {"elements":"DOF: gauge 3, metric 10, strong 8, phase 1; EW 13; total gauge 12.","roles":"L1 (равный вес на DOF) => смешивание = долевая часть числа DOF.","rules":"sin^2 = 3/13; SU(3) исключён из EW (уровень-разделение); U(1) поглощён в метрику.","p4":"конечный целочисленный счёт DOF над Q; sin^2 = 3/13 = Tr(P_gauge)/Tr(P_EW). P4-нагрузка = арифметика подсчёта; размерности 3,10 ПРЕДПОЛОЖЕНЫ (брендирование)."},
-    "lemmas": [
-      {"name":"dim_gauge_sector/dim_metric_sector/dim_strong_sector/dim_phase_sector/dim_EW/dim_total_gauge","kind":"Definition","role":"размерности секторов"},
-      {"name":"sin2_spectral/EW_is_13/sin2_is_3_13/total_gauge_12","kind":"Definition/Lemma","role":"EW=13, sin^2=3/13, gauge=12"},
-      {"name":"strong_excluded/phase_absorbed/sectors_add","kind":"Lemma","role":"SU(3) исключён, U(1) поглощён, сектора складываются"},
-      {"name":"spectral_trace_formula/one_matrix_one_space","kind":"Lemma","role":"трейс-формула; один трансфер-оператор на оба сектора"},
-      {"name":"sin2_wrong/wrong_if_include_SU3","kind":"Definition/Lemma","role":"если включить SU(3): 1/7 /= 3/13"},
-      {"name":"sin2_ordering/metric_from_spacetime/gauge_from_SU2","kind":"Lemma","role":"упорядочивание; метрика=D(D+1)/2; gauge=2^2-1"},
-      {"name":"spectral_synthesis/total_DOF/level_separation_concrete","kind":"Lemma","role":"синтез; всего 22 DOF; уровень-разделение"}
-    ],
-    "key_lemmas": [
-      {"name":"sin2_is_3_13 / wrong_if_include_SU3","analysis":"sin^2=3/13 получается как доля 3 gauge DOF из 13 EW DOF (3 gauge + 10 metric), при ПРЕДПОЛОЖЕННОМ исключении SU(3) (level-separation, лишь прокомментировано, не доказано как вынужденное) и поглощении U(1). Контраст 'если включить SU(3) => 1/7' показывает чувствительность к выбору набора секторов. Это та же брендированная претензия 3/13, чей честный статус ('выведено по модулю одной идентификации, не вынуждено') разобран в SinThetaWDerivationStatus.v. Сами DOF-счёты тривиальны.","tags":["sin2","3/13","DOF-counting","over-branded"]}
-    ],
-    "uniqueness": {"score":2,"level":"methods","claim":"sin^2 theta_W = 3/13 как долевой счёт спектральных секторов (3 gauge / 13 EW DOF) с уровень-исключённым SU(3) и поглощённым U(1).","caveat":"OVER-BRANDED: 3/13 чувствительно к выбору секторов (включение SU(3) даёт 1/7); исключение SU(3) лишь прокомментировано, размерности 3/10 = идентификации (SinThetaWDerivationStatus). Стандартное смешивание EW, тривиальная арифметика."},
-    "tags": ["foundation","sin2","3/13","weinberg","DOF-counting","over-branded","methods"]
-  },
-  {
     "num": 389, "path": "src/foundation/SpectralSolvability.v", "cluster": "foundation",
     "classical_counterpart": "Galois solvability / Abel-Ruffini: roots expressible by radicals iff the Galois group is solvable; the quintic x^5-x-1 has S_5 Galois group (radical-inexpressible). The rational-root test for monic integer polynomials. NEW only as the OBSERVATION that the inter-level coupling spectral role-limit is stratified by solvability.",
     "title": "Coupling spectral role-limit stratified by Galois solvability: surd < radical < radical-inexpressible",
@@ -7954,29 +7700,6 @@
     "uniqueness": {"score":2,"level":"methods","claim":"Status-машина: L5-resolution назначает уникальный PrimaryMax (argmax по весу, leftmost tie-break) с тремя машинно-проверенными инвариантами; зеркало regulus status_machine.py, E/R/R как процесс.","caveat":"Leftmost-argmax-с-tie-break = стандартный детерминированный выбор без AC; инварианты тривиальны; ценность — мост к Regulus и E/R/R-обрамление, не новая математика."},
     "tags": ["foundation","status-machine","L5","argmax","regulus","methods"],
     "notes": "09.12.2026 (аудит foundation, шаг 45, слово автора «Все А - делай»: 241-а): слова приведены к формулам на 15 строках. Что держат формулы: compare_entities — больший вес, при равных весах меньший номер создания; find_primary сворачивает им список допущенных сущностей (что он возвращает, доказано в StructuralPath.v: find_primary_spec, find_primary_none, find_primary_exists); assign_status читает ворота сущности, затем номер и вес выбранной. Теорема uniqueness своих посылок о списке и о find_primary не использует: она говорит «сущность с другим номером не PrimaryMax». stability и zero_gate_implies_invalid имеют одну посылку — непройденные ворота; в венце конъюнкт с пометкой Uniqueness был теоремой stability. Вес при непройденных воротах — zero_gate_law в ERRProcess.v. Добавлены шесть утверждений без аксиом: assign_status_gives_four_statuses_of_five (статус HistoricalMax не даёт ни одна ветвь), an_admitted_entity_of_equal_weight_and_another_id_is_secondary, distinct_ids_make_the_id_decide_the_entity, with_distinct_ids_the_primary_status_singles_out_one_entity (в списке с различными номерами допущенная сущность есть PrimaryMax тогда и только тогда, когда она и есть выбранная), with_equal_ids_two_entities_are_primary (при равных номерах PrimaryMax получают две сущности), the_status_of_an_entity_depends_on_the_other_entities. Чтение: вес и номер создания суть L5-разрешение; L5 в формулы файла не входит; соответствие с файлом Python в формулы не входит. Утверждений 17 (было 11), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были."
-  },
-  {
-    "num": 397, "path": "src/foundation/SU3Minimality.v", "cluster": "foundation",
-    "classical_counterpart": "SU(n) (n>=2) / U(1) as minimal connected Lie group acting faithfully unitarily on C^n; dim SU(n)=n^2-1; SM gauge dims 3+8+1=12. Standard Lie theory. NEW only as the ToS depth->gauge-group map (d=0->SU(2), d=1->SU(3), d=2->U(1)).",
-    "title": "Depth -> gauge group for all three depths: SU(2), SU(3), U(1), total 12 generators",
-    "topic": "Maps nesting depth to gauge dim via structure_dim (2,3,1) and gauge_dim (n^2-1 or 1): depth 0->3 (SU(2)), 1->8 (SU(3)), 2->1 (U(1)), summing to 12; argues finite groups too small.",
-    "role": "Self-contained (Lia/PeanoNat). Recovers the SM gauge dimensions from nesting depth; companion to NestedDistinction/SMConsistency.",
-    "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Lia, PeanoNat"],
-    "err": {"elements":"structure_dim; gauge_dim; sym_group_order.","roles":"минимальная связная группа Ли, точно действующая на C^n.","rules":"d=0->SU(2), d=1->SU(3), d=2->U(1); всего 3+8+1=12; конечные группы слишком малы.","p4":"конечный целочисленный счёт размерностей. P4-нагрузка: 'минимальная связная группа Ли' и 'почему не SO/U/конечные' лишь ПРОКОММЕНТИРОВАНЫ; gauge_dim — заданная функция, минимальность не доказана как теорема."},
-    "lemmas": [
-      {"name":"structure_dim/gauge_dim/sym_group_order","kind":"Definition","role":"глубина->структурная dim->gauge dim; порядок симметрической группы"},
-      {"name":"depth0_gives_SU2/depth1_gives_SU3/depth2_gives_U1","kind":"Lemma","role":"d=0->3, d=1->8, d=2->1"},
-      {"name":"total_gauge_dim/SM_gauge_group_recovered","kind":"Lemma","role":"сумма = 12 (SM)"},
-      {"name":"finite_groups_too_small","kind":"Lemma","role":"конечные группы меньше gauge dim"},
-      {"name":"structure_dims","kind":"Lemma","role":"структурные размерности 2,3,1"},
-      {"name":"SU3_minimality_synthesis","kind":"Theorem","role":"капстоун: depth->группа для всех глубин"}
-    ],
-    "key_lemmas": [
-      {"name":"SU3_minimality_synthesis / finite_groups_too_small","analysis":"Сопоставляет глубину вложения с размерностью gauge-группы: d=0->SU(2)(3), d=1->SU(3)(8), d=2->U(1)(1), сумма 12 = SM. 'Минимальность' аргументирована лишь комментарием (конечные группы дискретны/не связны, SO real, U(n) double-counts фазу) + проверкой sym_group_order < gauge_dim для пары случаев; сама gauge_dim — ЗАДАННАЯ кусочная функция, минимальность как теорема НЕ доказана. Это та же брендированная 'SM gauge group из distinction'-линия. dim SU(n)=n^2-1 = стандартная теория Ли.","tags":["gauge-group","SU3","minimality","over-branded"]}
-    ],
-    "uniqueness": {"score":2,"level":"methods","claim":"Карта глубина->gauge-группа: d=0->SU(2), d=1->SU(3), d=2->U(1), сумма 12 = SM gauge group, восстановленная из вложенного различения.","caveat":"OVER-BRANDED: gauge_dim = заданная кусочная функция; 'минимальная связная группа Ли' и исключение SO/U(n)/конечных лишь прокомментированы, не доказаны; dim SU(n)=n^2-1 = стандартная теория Ли."},
-    "tags": ["foundation","gauge-group","SU3","standard-model","over-branded","methods"]
   },
   {
     "num": 398, "path": "src/foundation/TeleportationCarrierSwap.v", "cluster": "foundation",
@@ -8783,41 +8506,6 @@
       "caveat": "Number=volume, оценщик Мирхейма-Мейера и DOF Маламента — известная causal-set теория; формализуется лишь идеализированное масштабирование; сходимость к единственному многообразию честно помечена Conjectural."
     },
     "tags": ["foundation","causal-set","dimension","volume","methods"]
-  },
-  {
-    "num": 422,
-    "path": "src/foundation/WallTaxonomyReflexive.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No classical theorem; a meta/reflexive bookkeeping file. Applies its own 4-type wall taxonomy to itself: the type<->missing-input bijection is a (trivial finite) theorem, exhaustiveness is empirical, and the taxonomy's own gap is one of its own types (HardStructure). Munchhausen-honest.",
-    "title": "Reflexive turn: the wall taxonomy classifies its own incompleteness (HardStructure)",
-    "topic": "Re-encodes the 4 WallType<->4 MissingInput bijection (injective+surjective); coverage is empirical (6 magnitudes checked, length=6); self-classification: bijection=DerivedCore, exhaustiveness=OpenRim; the gem: taxonomy's own wall-type is HardStructure (lacks a proof of completeness).",
-    "role": "Reflexive companion to WallTaxonomySynthesis.v. Standalone (Stdlib List/Arith). Pure decidable enum bookkeeping; honesty/Munchhausen demonstration.",
-    "qed": 6, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List Arith"],
-    "err": {
-      "elements": "WallType/MissingInput (4+4); биекция; 6 проверенных магнитуд; самоклассификация.",
-      "roles": "Биекция = выведенное ядро (теорема); Исчерпываемость = открытый край (эмпирика) = HardStructure.",
-      "rules": "bijection_injective/surjective; coverage_empirical; self_application (lacks HardStructure = AProof).",
-      "p4": "таксономия, спущенная СВОИМ методом, расщепляется: ядро (биекция, доказано) + край (исчерпываемость, открыто); собственный край = HardStructure; метод НЕ освобождает себя (Мюнхгаузен)."
-    },
-    "lemmas": [
-      {"name": "WallType/MissingInput/lacks", "kind": "Inductive/Definition", "role": "4 типа стен <-> 4 недостающих входа"},
-      {"name": "bijection_injective/bijection_surjective", "kind": "Lemma", "role": "★ биекция типы<->входы (выведенное ядро)"},
-      {"name": "Magnitude/checked/coverage_empirical", "kind": "Inductive/Definition/Lemma", "role": "★ покрытие эмпирично (6 проверено, не все)"},
-      {"name": "TaxonomyAspect/MetaStatus/aspect_status/self_classification", "kind": "Inductive/Definition/Lemma", "role": "биекция=ядро, исчерпываемость=край"},
-      {"name": "taxonomy_own_wall_type/self_application", "kind": "Definition/Lemma", "role": "★ собственный край = HardStructure (lacks AProof)"},
-      {"name": "taxonomy_reflexive", "kind": "Theorem", "role": "капстоун: рефлексивный вердикт"}
-    ],
-    "key_lemmas": [
-      {"name": "self_application", "analysis": "lacks taxonomy_own_wall_type = AProof — гем: собственный пробел таксономии (исчерпываемость не доказана) классифицируется ОДНИМ из её же 4 типов (HardStructure, 'недостаёт доказательства'). Метод не освобождает себя — само-консистентность (Мюнхгаузен-честность). Содержательно = reflexivity по конечному типу; ценность исключительно в рефлексивном наблюдении, не в математике.", "tags": ["reflexive","taxonomy","munchhausen","honesty"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Таксономия стен, спущенная СВОИМ методом, расщепляется на выведенное ядро (биекция типы<->входы) + открытый край (исчерпываемость = HardStructure); метод не освобождает себя (Мюнхгаузен-честно).",
-      "caveat": "Мета-рефлексивная бухгалтерия по конечному перечислению (доказательства = reflexivity/discriminate); биекция тривиальна (4<->4); ценность в наблюдении само-консистентности, не в теореме."
-    },
-    "tags": ["foundation","reflexive","taxonomy","honesty","methods"]
   },
   {
     "num": 423,

@@ -4,7 +4,7 @@
        constant (p = -rho) IS antigravity.  This refines GravityRuleUniversality's gravity_no_screening
        (which was the pressureless rho>=0 case).
 
-    WHAT THE REPO HAS (surveyed): cosmological-constant smallness (LambdaSmallnessDescent.v), vacuum energy
+    WHAT THE REPO HAS (surveyed): cosmological-constant smallness (LambdaSmallnessExponent.v), vacuum energy
     (ProcessCosmologicalConst / cc_process).  GAP: NO effective source rho+3p, no energy condition, no
     attraction/repulsion (antigravity) condition.
 

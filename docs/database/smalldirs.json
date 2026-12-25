@@ -348,38 +348,6 @@
     "tags": ["synthesis", "summary", "exposition"]
   },
   {
-    "num": 132,
-    "path": "src/error_correction/CodeFromGraph.v",
-    "cluster": "error_correction",
-    "classical_counterpart": "Repetition/Hamming codes, code rate/distance, the Singleton bound and a compression-duality are standard coding theory; here a small Q instance ('codes from a graph').",
-    "title": "Codes from a graph over Q: repetition/Hamming, rate, distance, Singleton",
-    "topic": "Repetition and Hamming code sizes/data/rate, Hamming distance, a general code distance, repetition detects 1 error, Hamming has a better rate, bounded rates, positive distance, a compression-error-correction duality, redundancy, and the Singleton bound.",
-    "role": "Leaf of the error-correction branch. Self-contained.",
-    "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
-    "err": {
-      "elements": "коды (повторения/Хэмминга); скорость/расстояние.",
-      "roles": "код = роль-защита; расстояние/скорость как роли-параметры.",
-      "rules": "hamming_better_rate; singleton_bound_hamming; compression_ec_duality.",
-      "p4": "конечные коды над Q (Element); скорость/расстояние вычислимы."
-    },
-    "lemmas": [
-      {"name": "repetition_code_size/_data/_rate/hamming_code_size/_data/_rate/hamming_distance/code_distance_gen", "kind": "Definition", "role": "коды, скорость, расстояние"},
-      {"name": "repetition_detects_1/hamming_better_rate/rate_bounded/distance_positive", "kind": "Theorem", "role": "★ Хэмминг лучше по скорости"},
-      {"name": "compression_ec_duality/rates_positive/hamming_redundancy/singleton_bound_hamming/rate_ordering/code_from_graph_synthesis", "kind": "Theorem", "role": "★ дуальность сжатие/ECC, граница Синглтона"}
-    ],
-    "key_lemmas": [
-      {"name": "compression_ec_duality", "analysis": "Дуальность сжатия и коррекции ошибок (rate vs distance) над Q + граница Синглтона — корректная картина теории кодирования. Связь с crown/CompressionIsPhysics. Стандартное содержание.", "tags": ["coding", "singleton", "compression-duality"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Сравнения вписанных чисел двух кодов (повторение и Хэмминг): скорости 1/3 и 4/7, расстояние 3, граница Синглтона на этих числах. Сами коды и графы в файле не заданы.",
-      "caveat": "Коды Хэмминга и граница Синглтона — учебная теория кодирования; вклад — Q-инстанс, не новый результат."
-    },
-    "tags": ["error-correction", "coding", "singleton", "methods"]
-  },
-  {
     "num": 133,
     "path": "src/error_correction/ModeProtection.v",
     "cluster": "error_correction",

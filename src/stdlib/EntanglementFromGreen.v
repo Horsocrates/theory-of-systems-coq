@@ -17,7 +17,7 @@ Fixpoint qpow_ent (q : Q) (n : nat) : Q :=
   | S m => q * qpow_ent q m
   end.
 
-(** * Eigenvalue ratio for 1D Ising at beta=1: 28/37 = (7/3)/(37/12), see ratio_value in IsingAsZeta.v *)
+(** * Eigenvalue ratio for 1D Ising at beta=1: 28/37 = (7/3)/(37/12) *)
 
 Definition eigen_ratio : Q := 28#37.
 
