@@ -536,7 +536,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **The DFT as a finite P4 process (staged, no infinite sums)**
 
 - **Topic.** Staged signals, staged inner products and DFT coefficients shown finite, energy monotonicity, the DFT as a finite computation, P4 compatibility, and classical-vs-P4 contrast.
-- **Role.** Fourier sub-thread with explicit P4 framing. Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md.
+- **Role.** Fourier sub-thread with explicit P4 framing. Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den).
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: process.ProcessCore
 - **E/R/R.** _Elements:_ поэтапные сигналы StagedSignal N; конечные суммы. _Roles:_ ДПФ как конечный поэтапный процесс (P4). _Rules:_ dft_process финитен; энергия монотонна; time_energy_finite_facts. _P4:_ ★ ДПФ — КОНЕЧНОЕ поэтапное вычисление, не бесконечная сумма (Element); явный P4-контраст с классикой.
@@ -547,11 +547,11 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 | name | kind | role |
 |---|---|---|
-| `StagedSignal/inner_stage/dft_coeff/dft_process` | Definition/Fixpoint | поэтапный ДПФ June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. |
-| `dft_process_finite/inner_stage_self_nonneg/comm/zero` | Lemma | финитность и свойства скалярного произведения June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. |
-| `time_energy_N/nonneg/zero/monotone` | Definition/Lemma | энергия монотонна по стадии June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. |
-| `dft_is_finite_computation/dft_p4_compatible/time_energy_finite_facts` | Lemma/Theorem | ★ ДПФ конечен, P4-совместим June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. |
-| `fourier_process_synthesis` | Theorem | синтез June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. |
+| `StagedSignal/inner_stage/dft_coeff/dft_process` | Definition/Fixpoint | поэтапный ДПФ June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). |
+| `dft_process_finite/inner_stage_self_nonneg/comm/zero` | Lemma | финитность и свойства скалярного произведения June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). |
+| `time_energy_N/nonneg/zero/monotone` | Definition/Lemma | энергия монотонна по стадии June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). |
+| `dft_is_finite_computation/dft_p4_compatible/time_energy_finite_facts` | Lemma/Theorem | ★ ДПФ конечен, P4-совместим June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). |
+| `fourier_process_synthesis` | Theorem | синтез June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). |
 
 **Key lemmas (deep):**
 
@@ -666,7 +666,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Vacuum energy on Z/4 as a finite P4 process over Q**
 
 - **Topic.** The summed mode omega^2 (=2), nonzero mode count, average omega^2, the vacuum energy as a RealProcess of partial sums (monotone, finite at each stage), energy density, contrast with 1D Casimir, and P4 framing.
-- **Role.** Fourier sub-thread with P4 vacuum-energy framing. Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. Imports note (hand-written, moved from the imports field 2026-12-23): RealProcess (ProcessCore-style).
+- **Role.** Fourier sub-thread with P4 vacuum-energy framing. Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). Imports note (hand-written, moved from the imports field 2026-12-23): RealProcess (ProcessCore-style).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, Lqa; ToS: process.ProcessCore; ToS: analysis.FourierDispersion
 - **E/R/R.** _Elements:_ моды omega²; частичные суммы вакуумной энергии. _Roles:_ вакуумная энергия как RealProcess частичных сумм (P4). _Rules:_ partial_omega_sq_sum монотонна; vacuum_process финитен на стадии. _P4:_ ★ вакуумная энергия — КОНЕЧНЫЙ поэтапный процесс (Element), не завершённая расходящаяся сумма; контраст с 1D Casimir.
@@ -677,10 +677,10 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 | name | kind | role |
 |---|---|---|
-| `omega_sq_quarter_sum_4/vacuum_energy_sq_4_value/nonzero_modes_count/avg_omega_sq_4/avg_omega_sq_value` | Definition/Lemma | суммарное omega², число мод, среднее June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. |
-| `partial_omega_sq_sum/vacuum_process/finite/partial_sum_monotone` | Fixpoint/Definition/Lemma | ★ вакуумная энергия как монотонный конечный процесс June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. |
-| `omega_sq_quarter_density_4/energy_density_value/density_not_casimir_1d` | Definition/Lemma | плотность энергии; контраст с Casimir June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. |
-| `vacuum_energy_p4/fourier_vacuum_synthesis` | Theorem | ★ P4-формулировка вакуумной энергии June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md. |
+| `omega_sq_quarter_sum_4/vacuum_energy_sq_4_value/nonzero_modes_count/avg_omega_sq_4/avg_omega_sq_value` | Definition/Lemma | суммарное omega², число мод, среднее June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). |
+| `partial_omega_sq_sum/vacuum_process/finite/partial_sum_monotone` | Fixpoint/Definition/Lemma | ★ вакуумная энергия как монотонный конечный процесс June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). |
+| `omega_sq_quarter_density_4/energy_density_value/density_not_casimir_1d` | Definition/Lemma | плотность энергии; контраст с Casimir June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). |
+| `vacuum_energy_p4/fourier_vacuum_synthesis` | Theorem | ★ P4-формулировка вакуумной энергии June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). |
 
 **Key lemmas (deep):**
 

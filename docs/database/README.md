@@ -1,14 +1,11 @@
 # File Database — `docs/database/`
 
 A per-file analytic catalogue of the whole Theory-of-Systems repo, built **bottom-up** to
-surface where the project is genuinely distinctive. Two deliverables:
+surface where the project is genuinely distinctive.
 
-1. **The database** (this folder): one structured record per `.v` file — number, topic,
-   role, full lemma inventory, E/R/R разбор, deep analysis of the key lemmas, and an honest
-   **uniqueness** verdict. Source of truth = JSON; Markdown views are generated from it.
-2. **`UNIQUENESS.md`** (derived, built last): the curated «what is unique about this system»
-   document for external readers — assembled *from the database's `uniqueness` fields*, not
-   written from the top down.
+**The database** (this folder): one structured record per `.v` file — number, topic,
+role, full lemma inventory, E/R/R разбор, deep analysis of the key lemmas, and an honest
+**uniqueness** verdict. Source of truth = JSON; Markdown views are generated from it.
 
 ## Layout
 
@@ -20,7 +17,6 @@ docs/database/
   <cluster>.md       — generated human-readable view of each shard
   INDEX.md           — generated master table (all files, sorted by number)
   generate.ps1       — JSON shards → <cluster>.md + INDEX.md
-  UNIQUENESS.md      — (deliverable 2) curated, built last from the uniqueness fields
 ```
 
 Regenerate the Markdown after editing any shard:
@@ -76,8 +72,8 @@ index stays complete.
 ## Status
 
 Built incrementally, cluster by cluster. **1,852 files / 23,897 Qed catalogued — every cluster DONE**
-across 26 shards (see `INDEX.md` and `_uniqueness_ranked.md`). **`UNIQUENESS.md` (deliverable 2) is BUILT**
-(veins A–J — `docs/database/UNIQUENESS.md`); **to be rebuilt now the giants are in** (pending).
+across 26 shards (see `INDEX.md` and `_uniqueness_ranked.md`). The curated document built from the
+uniqueness fields in June 2026 was removed on 2026-12-25.
 
 Done: `cs`, `algebra`, `settheory`, `geometry`, `numbertheory`, `category`, `analysis`, `src`
 (root), `lattice`, `zeta`, `physics`, `navier_stokes`, `experimental`, `projective`, `light`,
@@ -91,6 +87,6 @@ Giants DONE (2026-06-11, via multi-agent Workflow): **`gauge`** (114 files, 2,09
 The catalogue surfaced systematic STATUS-header Qed drift (gauge headers inflated, e.g. ExactMassGap
 ~40→28; process headers under-counted) and pervasive over-branding in applied gauge/physics files
 (Clay-problem names, sin^2 theta_W=3/13, etc. — each flagged in its `caveat`). Remaining reconcile:
-rebuild `UNIQUENESS.md`; catalogue 4 stdlib files absent from `_files.tsv` (ChebyshevLLN,
+catalogue 4 stdlib files absent from `_files.tsv` (ChebyshevLLN,
 CombinatoricsExt, InclusionExclusionFib, ShannonSynthesis); final `_files.tsv` renumber. See
 `memory/file-database.md` for the running progress log.

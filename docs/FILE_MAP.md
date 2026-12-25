@@ -28,7 +28,6 @@ Auto-generated: 2026-03-28
 | ConstitutionChecking.v | 16 |  |
 | Conversion.v | 16 |  |
 | Countability_Q.v | 17 |  |
-| Demo.v | 0 |  |
 | DependentSystems.v | 25 |  |
 | DiagonalArgument_ERR.v | 42 |  |
 | Differentiation.v | 18 |  |

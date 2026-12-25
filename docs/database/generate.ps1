@@ -87,11 +87,11 @@ foreach ($r in ($all | Sort-Object num)) {
 [System.IO.File]::WriteAllLines((Join-Path $dir 'INDEX.md'), $idx, $utf8)
 Write-Output "wrote INDEX.md ($($all.Count) files, $grandQ Qed)"
 
-# ---- _uniqueness_ranked.md (raw material for UNIQUENESS.md) -------------
+# ---- _uniqueness_ranked.md -------------
 $rank = New-Object System.Collections.Generic.List[string]
-W $rank '# Uniqueness - ranked (raw material for UNIQUENESS.md)'
+W $rank '# Uniqueness - ranked'
 W $rank ''
-W $rank '_Generated. Sorted by score desc, then file number. Use to assemble the curated UNIQUENESS.md._'
+W $rank '_Generated. Sorted by score desc, then file number._'
 W $rank ''
 W $rank '| score | level | # | file | claim | caveat |'
 W $rank '|---|---|---|---|---|---|'

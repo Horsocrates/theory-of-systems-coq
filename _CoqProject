@@ -1609,7 +1609,6 @@ src/cs/TarskiUndefinability.v
 src/Andre_reflection.v
 src/Catalan.v
 src/Catalan_recurrence.v
-src/Demo.v
 src/foundation/AcousticChainThreeFormulas.v
 src/foundation/AnharmonicSHO.v
 src/foundation/AperyConstantERR.v

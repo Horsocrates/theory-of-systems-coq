@@ -5,7 +5,7 @@
 [![Axioms](https://img.shields.io/badge/Axioms-2-green.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> The formal layer of the Theory of Systems: 1,959 files, 33,019 proofs.
+> The formal layer of the Theory of Systems: 1,958 files, 33,019 proofs.
 > Every proof is checked by Rocq 9.0.1. No `Admitted`. Two axioms.
 
 ## What this is
