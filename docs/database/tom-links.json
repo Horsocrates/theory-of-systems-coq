@@ -1188,7 +1188,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): «∑δ = 4πχ» → «∑δ = 2πχ»; коэффициент исправлен и в формализации. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. Связь с суммой дефектов: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Числа Бетти сферы, тора и поверхности рода 2 заданы списками (сноска 5 это называет); вычисление их из комплекса — горизонт.",
+  "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): «∑δ = 4πχ» → «∑δ = 2πχ»; коэффициент исправлен и в формализации. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. Связь с суммой дефектов: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Числа Бетти сферы, тора и поверхности рода 2 заданы списками (сноска 5 это называет); вычисление их из комплекса — горизонт. 25.12.2026: файл HomologySynthesis.v снят (ответ автора 665-А).",
   "lines": [
    183
   ],
@@ -2161,7 +2161,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "Theorem gauss_bonnet_tetra : total_defect_pi 4 3 tri_angle == 2 * inject_Z (euler 4 6 4) (:87). Одноимённое объявление с другим утверждением (π как 22/7) — process/ProcessLatticeTopology.v:105; глава называет DiscreteGaussBonnet.v. Closed under the global context.",
+  "note": "Theorem gauss_bonnet_tetra : total_defect_pi 4 3 tri_angle == 2 * inject_Z (euler 4 6 4) (:87). Одноимённое объявление с другим утверждением (π как 22/7) — process/ProcessLatticeTopology.v:105; глава называет DiscreteGaussBonnet.v. Closed under the global context. 25.12.2026: файл ProcessLatticeTopology.v снят (ответ автора 665-А).",
   "lines": [
    181
   ],
@@ -2641,7 +2641,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): формула и коэффициент исправлены. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context.",
+  "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): формула и коэффициент исправлены. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. 25.12.2026: файл HomologySynthesis.v снят (ответ автора 665-А).",
   "lines": [
    183
   ],
@@ -11361,7 +11361,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем SimplicialHomology (файл DescartesGaussBonnet.v его подключает). исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): «∑δ = 4πχ» → «∑δ = 2πχ»; коэффициент исправлен и в формализации. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. Связь с суммой дефектов: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Числа Бетти сферы, тора и поверхности рода 2 заданы списками (сноска 5 это называет); вычисление их из комплекса — горизонт.",
+  "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем SimplicialHomology (файл DescartesGaussBonnet.v его подключает). исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): «∑δ = 4πχ» → «∑δ = 2πχ»; коэффициент исправлен и в формализации. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. Связь с суммой дефектов: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Числа Бетти сферы, тора и поверхности рода 2 заданы списками (сноска 5 это называет); вычисление их из комплекса — горизонт. 25.12.2026: файл HomologySynthesis.v снят (ответ автора 665-А).",
   "lines": [
    135
   ],
@@ -154852,7 +154852,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/02 Дзета-функция как процесс.md",
   "line": 248,
-  "claim": "[^8]: Значения формулы через числа Бернулли при $k=1$ и $k=3$ — $-1/12$ и $1/120$, классические $\\zeta(-1)$ и $\\zeta(-3)$ — доказаны в `src/experimental/ZetaNegative.v` (`zeta_neg_1_is_finite`, `zeta_neg_3_is_finite`); эффект Казимира — физика, она лежит за пределами тома.",
+  "claim": "[^8]: Значения формулы через числа Бернулли при $k=1$ и $k=3$ ($-1/12$ и $1/120$, классические $\\zeta(-1)$ и $\\zeta(-3)$) доказаны в `src/experimental/ZetaNegative.v` (`zeta_neg_1_is_finite`, `zeta_neg_3_is_finite`); эффект Казимира — физика, она лежит за пределами тома.",
   "theorem": "zeta_neg_1_is_finite",
   "file": "src/experimental/ZetaNegative.v",
   "file_line": 169,
@@ -154873,7 +154873,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/02 Дзета-функция как процесс.md",
   "line": 248,
-  "claim": "[^8]: Значения формулы через числа Бернулли при $k=1$ и $k=3$ — $-1/12$ и $1/120$, классические $\\zeta(-1)$ и $\\zeta(-3)$ — доказаны в `src/experimental/ZetaNegative.v` (`zeta_neg_1_is_finite`, `zeta_neg_3_is_finite`); эффект Казимира — физика, она лежит за пределами тома.",
+  "claim": "[^8]: Значения формулы через числа Бернулли при $k=1$ и $k=3$ ($-1/12$ и $1/120$, классические $\\zeta(-1)$ и $\\zeta(-3)$) доказаны в `src/experimental/ZetaNegative.v` (`zeta_neg_1_is_finite`, `zeta_neg_3_is_finite`); эффект Казимира — физика, она лежит за пределами тома.",
   "theorem": "zeta_neg_3_is_finite",
   "file": "src/experimental/ZetaNegative.v",
   "file_line": 173,
@@ -154894,7 +154894,7 @@
   "batch": "audit-part-13",
   "chapter": "13 Дзета-функция и теория чисел/02 Дзета-функция как процесс.md",
   "line": 248,
-  "claim": "[^8]: Значения формулы через числа Бернулли при $k=1$ и $k=3$ — $-1/12$ и $1/120$, классические $\\zeta(-1)$ и $\\zeta(-3)$ — доказаны в `src/experimental/ZetaNegative.v` (`zeta_neg_1_is_finite`, `zeta_neg_3_is_finite`); эффект Казимира — физика, она лежит за пределами тома.",
+  "claim": "[^8]: Значения формулы через числа Бернулли при $k=1$ и $k=3$ ($-1/12$ и $1/120$, классические $\\zeta(-1)$ и $\\zeta(-3)$) доказаны в `src/experimental/ZetaNegative.v` (`zeta_neg_1_is_finite`, `zeta_neg_3_is_finite`); эффект Казимира — физика, она лежит за пределами тома.",
   "theorem": null,
   "file": "src/experimental/ZetaNegative.v",
   "file_line": null,

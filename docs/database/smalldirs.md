@@ -2,7 +2,7 @@
 
 _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**49 files / 694 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=28 / s1=17 / s0=0
+**48 files / 684 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=28 / s1=16 / s0=0
 
 ---
 
@@ -377,35 +377,6 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 1 (exposition).** Сводка запутанности над Q: определитель как свидетель, наблюдение коллапсирует.
 > _Caveat:_ Узел-агрегатор; определитель-свидетель уже доказан в EntanglementFromModes.
-
----
-
-## #132 - `src/error_correction/CodeFromGraph.v` - score 1 (exposition)
-
-**Codes from a graph over Q: repetition/Hamming, rate, distance, Singleton**
-
-- **Topic.** Repetition and Hamming code sizes/data/rate, Hamming distance, a general code distance, repetition detects 1 error, Hamming has a better rate, bounded rates, positive distance, a compression-error-correction duality, redundancy, and the Singleton bound.
-- **Role.** Leaf of the error-correction branch. Self-contained.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
-- **E/R/R.** _Elements:_ коды (повторения/Хэмминга); скорость/расстояние. _Roles:_ код = роль-защита; расстояние/скорость как роли-параметры. _Rules:_ hamming_better_rate; singleton_bound_hamming; compression_ec_duality. _P4:_ конечные коды над Q (Element); скорость/расстояние вычислимы.
-- **Classical counterpart.** Repetition/Hamming codes, code rate/distance, the Singleton bound and a compression-duality are standard coding theory; here a small Q instance ('codes from a graph').
-- **Tags.** error-correction, coding, singleton, methods
-
-**Lemmas (3):**
-
-| name | kind | role |
-|---|---|---|
-| `repetition_code_size/_data/_rate/hamming_code_size/_data/_rate/hamming_distance/code_distance_gen` | Definition | коды, скорость, расстояние |
-| `repetition_detects_1/hamming_better_rate/rate_bounded/distance_positive` | Theorem | ★ Хэмминг лучше по скорости |
-| `compression_ec_duality/rates_positive/hamming_redundancy/singleton_bound_hamming/rate_ordering/code_from_graph_synthesis` | Theorem | ★ дуальность сжатие/ECC, граница Синглтона |
-
-**Key lemmas (deep):**
-
-- **`compression_ec_duality`** - Дуальность сжатия и коррекции ошибок (rate vs distance) над Q + граница Синглтона — корректная картина теории кодирования. Связь с crown/CompressionIsPhysics. Стандартное содержание. _(coding, singleton, compression-duality)_
-
-**Uniqueness - score 1 (exposition).** Сравнения вписанных чисел двух кодов (повторение и Хэмминг): скорости 1/3 и 4/7, расстояние 3, граница Синглтона на этих числах. Сами коды и графы в файле не заданы.
-> _Caveat:_ Коды Хэмминга и граница Синглтона — учебная теория кодирования; вклад — Q-инстанс, не новый результат.
 
 ---
 

@@ -190,8 +190,7 @@
             HeMultiSlater.v (12 Qed), HeEnergyLadder.v (10 Qed)
 ★★  H₂: R₀ = 7/5 Bohr (first verified molecule)
 ★★  HF: first heteronuclear molecule verified over Q
-     FILES: src/stdlib/qchem/HFMolecule.v (13 Qed),
-            PolarBond.v (9 Qed)
+     FILES: src/stdlib/qchem/HFMolecule.v (13 Qed)
 ★★  Slater Q-basis: exp(-x) = Padé[2,2] ∈ Q
      FILES: src/stdlib/Slater*.v (103 Qed, 10 files)
 ★★  Hartree process: V→H→ψ→ρ→V' converges (1/2)^K

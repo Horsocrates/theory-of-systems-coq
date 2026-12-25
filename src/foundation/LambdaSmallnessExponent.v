@@ -1,7 +1,7 @@
 (** * LambdaSmallnessExponent.v — storming the value-wall: the cosmological-constant SMALLNESS is
        NOT a free magnitude but a FORCED inverse-square exponent in the actualized stage-count.
        10^-122 = (10^-61)^2 : the Friedmann relation rho_Lambda/M_P^4 = (3/8pi)(H0/M_P)^2 doubles the
-       Hubble/stage-count exponent (p = 2).  This RECLASSIFIES the wall (LambdaSmallnessDescent.v):
+       Hubble/stage-count exponent (p = 2).  This RECLASSIFIES the wall (LambdaSmallnessDescent.v, removed 2026-12-25):
        BareHierarchy -> DerivedExponent — the residual free input is an integer COUNT, not a real value.
 
     THE CRACK (why the repo's "p ~ 6" was wrong).
@@ -42,7 +42,7 @@
                      это правило, не выбор. Правило фиксирует ФУНКЦИЮ (1/K^2), не ЗНАЧЕНИЕ (K свободен).
       ДИАГНОСТИКА (P4): расходимость уже снята (vac_bound=1/2). Новое — на рунг глубже: свободна не
       магнитуда, а ОДИН целый счёт + форсированная экспонента. Стена BareHierarchy -> DerivedExponent,
-      закрывая открытый caveat LambdaSmallnessDescent.v. Несущий новый посит (ровно один): мост K=M_P/H0.
+      закрывая открытый caveat LambdaSmallnessDescent.v (файл снят 25.12.2026). Несущий новый посит (ровно один): мост K=M_P/H0.
       ЧЕСТНО: значение 61 НЕ выведено (почему вселенная стара); это СЧЁТ, не подгонка. Уровень новизны:
       «новое обрамление известного + сдвиг таксономии» (Фридман/Lambda~H^2 стандартны; ново — стадийная
       интерпретация => затухающий вакуум, разрешение «p~6» как ошибки масштаба, реклассификация стены).
@@ -150,7 +150,7 @@ Section Taxonomy.
 Inductive Wall := ArrowSign | BornNorm | LambdaSmallness.
 Inductive WallType := SymmetryChoice | BareHierarchy | DerivedExponent.
 
-(** The classification BEFORE this file (LambdaSmallnessDescent.v): Lambda = BareHierarchy. *)
+(** The classification BEFORE this file (LambdaSmallnessDescent.v, removed 2026-12-25): Lambda = BareHierarchy. *)
 Definition old_wall_type (w : Wall) : WallType :=
   match w with ArrowSign | BornNorm => SymmetryChoice | LambdaSmallness => BareHierarchy end.
 
@@ -180,7 +180,7 @@ Open Scope nat_scope.
       (exponent)   order(Lambda) = 2 order(Hubble)  : 122 = 2*61, the Friedmann doubling (p=2);
       (crack)      no integer power of the gravity stage-count 19 gives 122 (the "p~6" was a scale-mismatch);
       (square)     (10^61)^2 = 10^122 exactly — the smallness IS the stage-count squared;
-      (reclassify) the wall moves BareHierarchy -> DerivedExponent (closing LambdaSmallnessDescent's caveat);
+      (reclassify) the wall moves BareHierarchy -> DerivedExponent (closing the caveat of the removed LambdaSmallnessDescent.v);
       (honest)     the forced structure is the EXPONENT; the integer stage-count stays free.
     Lambda-smallness is a forced inverse-square exponent over a free count, NOT a tuned free magnitude. *)
 Theorem lambda_smallness_exponent :
