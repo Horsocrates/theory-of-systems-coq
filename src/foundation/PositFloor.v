@@ -11,7 +11,7 @@
     analogue, for JUSTIFICATIONS, of ReductionAtlasSynthesis (68 role-limits → 5 engines): the sprawl
     of "partially interpretive" constraints → 5 named posits.
 
-    THE HONESTY UPGRADE.  FoundationAudit.v tagged the gauge group / generation count `rides_on_model`
+    THE HONESTY UPGRADE.  FoundationAudit.v (removed 2026-12-25) tagged the gauge group / generation count `rides_on_model`
     — i.e. `0 < n_posited` (there IS some posit), VAGUE and unbounded.  Here we EXHIBIT the floor:
     the new tier `rides_on_named_floor` gives the EXPLICIT FINITE NAMED list, which strictly refines
     the old tier (`named_floor_implies_model`: a named floor implies the old "rides on a model").  The

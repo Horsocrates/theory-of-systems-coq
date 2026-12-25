@@ -221,37 +221,6 @@
     "tags": ["foundation", "apery", "zeta3", "numerical", "methods"]
   },
   {
-    "num": 168,
-    "path": "src/foundation/ApplicationsAudit.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No classical counterpart — an internal HONESTY audit classifying which applications are genuine derivations vs not, plus the 2,8,18,32 shell capacities (2n^2, which is OVER-BRANDED).",
-    "title": "Applications audit over Q: which derivations are genuine (honesty meta + 2n^2 shells)",
-    "topic": "Shell capacities 2,8,18,32 and the 2n^2 capacity law, actual atomic periods carrying Aufbau doubling, an application-kind classifier, and the honest finding that not all applications are genuine.",
-    "role": "Honesty/meta leaf auditing the application claims. Periodic-table 2n^2 is OVER-BRANDED. Self-contained (QArith).",
-    "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith, Lia, List"],
-    "err": {
-      "elements": "ёмкости оболочек (2,8,18,32); виды приложений.",
-      "roles": "аудит = роль-классификатор подлинности приложений.",
-      "rules": "capacities_are_2n2; is_genuine; not_all_genuine.",
-      "p4": "конечный аудит над Q (Element); ЧЕСТНО: не все приложения подлинны; 2n² OVER-BRANDED."
-    },
-    "lemmas": [
-      {"name": "shell_capacity/capacities_2_8_18_32/capacity_law/capacities_are_2n2/actual_periods/periods_carry_aufbau_doubling", "kind": "Definition/Lemma", "role": "ёмкости 2,8,18,32 = 2n²"},
-      {"name": "AppKind/App/app_kind/all_apps/is_genuine/n_genuine/kinds_classified/not_all_genuine/applications_audit", "kind": "Inductive/Definition/Lemma/Theorem", "role": "★ ЧЕСТНО: не все приложения подлинны"}
-    ],
-    "key_lemmas": [
-      {"name": "not_all_genuine", "analysis": "Внутренний ЧЕСТНЫЙ аудит: классифицирует приложения и доказывает, что НЕ ВСЕ подлинны (n_genuine < all). Образец встроенной калибровки против over-claim. Ёмкости 2n² корректны, но как «предсказание» OVER-BRANDED.", "tags": ["honesty", "audit", "2n2", "over-branded"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Аудит приложений над Q: ёмкости оболочек = 2n², но ЧЕСТНО доказано, что не все приложения — подлинные выводы (встроенная калибровка).",
-      "caveat": "2n²-ёмкости — учебная химия (OVER-BRANDED как предсказание); ценность файла — честная самооценка подлинности, не новый результат."
-    },
-    "tags": ["foundation", "honesty", "audit", "over-branded", "methods"]
-  },
-  {
     "num": 169,
     "path": "src/foundation/ArrowFromDistinction.v",
     "cluster": "foundation",
@@ -520,37 +489,6 @@
     "tags": ["foundation", "baryogenesis", "sakharov", "methods"]
   },
   {
-    "num": 177,
-    "path": "src/foundation/BaryonFromFoundation.v",
-    "cluster": "foundation",
-    "classical_counterpart": "The Jarlskog invariant, its vanishing for <3 generations, and the Sakharov chain to a baryon asymmetry are standard; NEW only as a rational chain from 'distinction asymmetry' to a positive eta (the 'from distinction' framing is OVER-BRANDED).",
-    "title": "Baryon asymmetry from foundation over Q: Sakharov chain to positive eta",
-    "topic": "A Jarlskog estimate (3-gen positive, 2-gen vanishing, dilution), a coupling kappa, an eta estimate (positive, small), and a five-step chain: distinction asymmetric -> balance impossible -> CP needs 3 gen -> Jarlskog nonzero -> eta positive (Sakharov from distinction).",
-    "role": "Baryogenesis leaf (the foundation->baryon chain). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
-    "qed": 14, "admitted": 0, "axioms": 1,
-    "imports": ["Stdlib: QArith, Qabs, Lia, Lqa", "ToS: foundation.Distinction", "ToS: foundation.AsymmetricDistinction", "ToS: foundation.MatterAsymmetry", "ToS: foundation.GenerationsFromL4"],
-    "err": {
-      "elements": "Jarlskog; eta; шаги цепочки.",
-      "roles": "цепочка = роль (различение → асимметрия барионов); 3 поколения нужны для CP.",
-      "rules": "step3_cp_requires_3gen; step4_jarlskog_nonzero; sakharov_from_distinction.",
-      "p4": "конечные оценки над Q (Element); цепочка различение→барион OVER-BRANDED (Jarlskog≠0 для 3 поколений — реальный факт, вывод из онтологии — нет)."
-    },
-    "lemmas": [
-      {"name": "jarlskog_estimate/_3gen/_positive/_2gen/_dilution/kappa_coupling/eta_estimate/_value/_positive/_small", "kind": "Definition/Lemma/Theorem", "role": "Jarlskog (3gen>0, 2gen=0), eta"},
-      {"name": "step1_distinction_asymmetric/step2_balance_impossible/step3_cp_requires_3gen/step4_jarlskog_nonzero/step5_eta_positive/sakharov_from_distinction/baryon_asymmetry_summary/baryon_theorem_count", "kind": "Theorem/Definition", "role": "★ пятишаговая цепочка различение→барион"}
-    ],
-    "key_lemmas": [
-      {"name": "step3_cp_requires_3gen", "analysis": "CP-нарушение требует ≥3 поколений (Jarlskog зануляется при 2) — реальный факт физики частиц над Q. Цепочка «различение→асимметрия барионов» (sakharov_from_distinction) OVER-BRANDED: алгебра Jarlskog корректна, но связь с онтологией различения — интерпретация, не вывод.", "tags": ["baryogenesis", "jarlskog", "3-generations", "over-branded"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Барионная асимметрия над Q: цепочка различение→3 поколения→Jarlskog≠0→eta>0 (Сахаров).",
-      "caveat": "Jarlskog≠0 для 3 поколений и условия Сахарова стандартны; вклад — Q-цепочка; «из различения» OVER-BRANDED."
-    },
-    "tags": ["foundation", "baryogenesis", "jarlskog", "over-branded", "methods"]
-  },
-  {
     "num": 178,
     "path": "src/foundation/BianchiFromBoundary.v",
     "cluster": "foundation",
@@ -806,41 +744,6 @@
       "caveat": "Правило Борна стандартно; вклад — вывод над конечным Q-процессом (E/R/R), не новый результат."
     },
     "tags": ["foundation", "born-rule", "process", "methods"]
-  },
-  {
-    "num": 186,
-    "path": "src/foundation/CarbonStructure.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Carbon's electron configuration, shell capacities (2n^2), Hund's rule (triplet ground), Slater screening, tetravalence and the steep 6th ionization are textbook chemistry; NEW only as an exact rational instance (2n^2 shells are OVER-BRANDED).",
-    "title": "Carbon structure over Q: shells, Hund triplet, Slater screening, tetravalence",
-    "topic": "Carbon Z=6, 1s/2s/2p counts (total 6), subshell capacities, full/partial subshells, p orientations and the 2n^2 capacity formula, Hund's rule (triplet over singlet ground), the 6th ionization (beats Li/He), Slater screening, Z_eff for 2p, valence count, and tetravalence.",
-    "role": "E/R/R atomic-structure leaf (carbon). 2n^2 shells OVER-BRANDED. Self-contained (QArith).",
-    "qed": 31, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa", "ToS: foundation.HydrogenThreeFormulas", "ToS: foundation.HydrogenStructure", "ToS: foundation.HeliumStructure", "ToS: foundation.LithiumStructure"],
-    "err": {
-      "elements": "оболочки 1s/2s/2p; ёмкости; экранирование Слейтера.",
-      "roles": "правило Хунда = роль (триплет); валентность как роль.",
-      "rules": "hund_triplet_over_singlet; c_tetravalent; capacity_formula=2n².",
-      "p4": "конечные оценки над Q (Element); углерод в E/R/R-форме; 2n²-ёмкости OVER-BRANDED как «предсказание»."
-    },
-    "lemmas": [
-      {"name": "Z_C/c_1s_count/c_2s_count/c_2p_count/c_total/c_total_is_6/s_subshell_capacity/p_subshell_capacity/d_subshell_capacity/c_*_within_capacity/c_*_is_full/c_2p_is_partial", "kind": "Definition/Theorem", "role": "конфигурация, ёмкости"},
-      {"name": "c_n2_total", "kind": "Theorem", "role": ""},
-      {"name": "c_n2_half_full", "kind": "Theorem", "role": ""},
-      {"name": "p_m_orientations/p_capacity_formula/c_2p_free/c_has_4_free_p_slots/spin_state/singlet/triplet/hund_prefers/hund_triplet_over_singlet/hund_triplet_at_max/c_ground_spin/c_ground_is_triplet/c_hund_ground", "kind": "Definition/Theorem", "role": "★ правило Хунда (триплет)"},
-      {"name": "c_5plus_E/_ground/_n2/_n3/_scales_36x/c_sixth_ionization/_value/_beats_li_third/_beats_he_second", "kind": "Definition/Theorem", "role": "6-я ионизация (масштаб 36×)"},
-      {"name": "slater_same_shell/c_slater_sigma/_value/c_Z_eff_2p/_value/c_2p_binding_slater/_value/c_first_ionization_slater/_value/slater_overestimates/c_valence_count/c_has_4_valence/c_bond_capacity/c_tetravalent/h_valence/li_valence/c_valence/c_has_most_valence_so_far/carbon_structure_complete", "kind": "Definition/Theorem", "role": "★ Слейтер, тетравалентность"}
-    ],
-    "key_lemmas": [
-      {"name": "c_tetravalent", "analysis": "Углерод тетравалентен (4 валентных слота из правила Хунда + ёмкостей) над Q — корректная E/R/R-формализация структуры углерода. Хунд-триплет основное состояние, Слейтер-экранирование. Учебная химия; 2n²-ёмкости как «предсказание» OVER-BRANDED.", "tags": ["carbon", "hund", "tetravalent", "over-branded"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Структура углерода над Q: конфигурация 1s²2s²2p², правило Хунда (триплет), Слейтер-экранирование, тетравалентность, 6-я ионизация.",
-      "caveat": "Конфигурация/Хунд/Слейтер/тетравалентность — учебная химия; 2n²-ёмкости OVER-BRANDED; вклад — точный Q-инстанс, не новый результат."
-    },
-    "tags": ["foundation", "carbon", "atomic", "over-branded", "methods"]
   },
   {
     "num": 187,
@@ -2465,36 +2368,6 @@
     "tags": ["foundation", "synthesis", "energy", "exposition"]
   },
   {
-    "num": 239,
-    "path": "src/foundation/EntropyExact.v",
-    "cluster": "foundation",
-    "classical_counterpart": "That an Ising/binary system's microstate count doubles per spin (entropy = bit count, 2^n) is elementary statistical mechanics; here a tiny Q instance.",
-    "title": "Entropy exact over Q: Ising microstates double (2^n)",
-    "topic": "Powers of two over Q, Ising counts 1-5, Ising doubles, step counts, and positivity.",
-    "role": "Thermodynamic leaf (exact entropy = bit count). Self-contained (QArith).",
-    "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, ZArith, Lqa"],
-    "err": {
-      "elements": "Изинг-микросостояния; степени двойки.",
-      "roles": "энтропия = роль-счёт (удваивается на спин).",
-      "rules": "ising_doubles; pow_Q_positive.",
-      "p4": "конечные степени двойки над Q (Element); энтропия = точный счёт (2^n)."
-    },
-    "lemmas": [
-      {"name": "two_pow_Q/ising_1/_2/_3/_4/_5/ising_doubles/step_1/_2/_3/_4/_5/pow_Q_positive_1/_5/_3", "kind": "Fixpoint/Lemma", "role": "★ Изинг удваивается (2^n)"}
-    ],
-    "key_lemmas": [
-      {"name": "ising_doubles", "analysis": "Число микросостояний Изинга удваивается на спин (2^n) над Q — энтропия как точный счёт (ср. Binarity). Элементарно, 0 Qed (через определения/примеры). Уникальности нет.", "tags": ["entropy", "ising", "2^n"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Точная энтропия над Q: Изинг-микросостояния удваиваются на спин (2^n).",
-      "caveat": "Энтропия=счёт битов (2^n) элементарна; иллюстративный файл (0 Qed)."
-    },
-    "tags": ["foundation", "entropy", "ising", "exposition"]
-  },
-  {
     "num": 240,
     "path": "src/foundation/EquipartitionBedrock.v",
     "cluster": "foundation",
@@ -2587,37 +2460,6 @@
       "caveat": "Автоморфизмы как группа и калибровка-автоморфизм стандартны; SM-from-distinction OVER-BRANDED."
     },
     "tags": ["foundation", "ERR", "automorphism", "over-branded", "methods"]
-  },
-  {
-    "num": 243,
-    "path": "src/foundation/ERRBijections.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No classical counterpart — a ToS file showing several systems (physics, sound, compression, DFT, decoherence/damping, observer/compressor) are all well-formed ERR, via four bijections.",
-    "title": "ERR bijections over Q: physics/compression/observer all well-formed ERR",
-    "topic": "Physics-to-ERR (well-formed, has all three), sound/QM well-formed ERR, compression as physics (well-formed), DFT is DFT, a gamma process (zero preserves, one kills, half partial), decoherence = damping, observer/compressor keep, observer = compressor (discarded modes), and four bijections.",
-    "role": "ERR-machinery leaf (cross-domain ERR bijections). Self-contained.",
-    "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Bool, Lqa", "ToS: foundation.ERRProcess", "ToS: foundation.ERRWellFormedness", "ToS: foundation.PhysicalProcess"],
-    "err": {
-      "elements": "системы (физика/звук/сжатие/DFT); ERR-структура.",
-      "roles": "узел-биекция: разные системы = одна well-formed ERR.",
-      "rules": "physics_to_err_well_formed; decoherence_eq_damping; observer_eq_compressor.",
-      "p4": "конечные системы (Element); физика/сжатие/наблюдатель — все well-formed ERR (четыре биекции)."
-    },
-    "lemmas": [
-      {"name": "physics_to_err/_well_formed/physics_has_all_three/sound_is_well_formed_err/qm_is_well_formed_err/compression_as_physics/compression_is_physical_process/_is_well_formed/dft_is_dft", "kind": "Definition/Lemma", "role": "системы как well-formed ERR"},
-      {"name": "gamma_process/gamma_zero_preserves/_one_kills/_half_partial/decoherence_eq_damping/observer_keeps/compressor_keeps/observer_eq_compressor/discarded_modes/observer_discards_eq_compressor_discards/four_bijections", "kind": "Definition/Lemma/Theorem", "role": "★ декогеренция=затухание, наблюдатель=компрессор"}
-    ],
-    "key_lemmas": [
-      {"name": "four_bijections", "analysis": "Четыре биекции, показывающие, что физика/сжатие/наблюдатель/декогеренция суть одна well-formed ERR-структура над Q (decoherence=damping, observer=compressor). Объединяет разнодоменные явления под ERR. Связь с crown/CompressionIsPhysics, decoherence/.", "tags": ["ERR", "bijections", "cross-domain"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "new-framing",
-      "claim": "Биекции ERR над Q: физика/звук/сжатие/DFT/наблюдатель — все well-formed ERR; декогеренция=затухание, наблюдатель=компрессор (четыре биекции).",
-      "caveat": "Кросс-доменные аналогии (наблюдатель=компрессор и т.п.) — переобрамления; вклад — их объединение под ERR, не новый результат."
-    },
-    "tags": ["foundation", "ERR", "bijections", "new-framing"]
   },
   {
     "num": 244,
@@ -3056,37 +2898,6 @@
       "caveat": "Удвоение периода, r=3 и delta~4.669 — классическая теория хаоса; вклад — вена-A дискриминант period-2 + машинная скобка delta, не новый результат."
     },
     "tags": ["foundation", "feigenbaum", "discriminant", "vein-A", "methods"]
-  },
-  {
-    "num": 257,
-    "path": "src/foundation/FoundationNamedFloor.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No classical counterpart — an internal posit audit naming the framework 'floor': the gauge group and generation count are posited (ride on a model) until upgraded.",
-    "title": "Foundation named floor over Q: which choices are posited (honest audit)",
-    "topic": "A source/audit, is-posited, n-posited, rides-on-model, gauge-group/generation-count audits, gauge-group/generation ride, audit upgraded (implies old), upgraded gauge/generation, and a posited-flag resolves.",
-    "role": "Honesty/posit-audit leaf (the named framework floor). Self-contained.",
-    "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List, Arith, Lia", "ToS: foundation.GaugePositReduction", "ToS: foundation.GenerationsPositReduction", "ToS: foundation.PositFloor"],
-    "err": {
-      "elements": "источники; постулаты (калибровка, число поколений).",
-      "roles": "аудит = роль-классификатор постулатов (что постулировано до upgrade).",
-      "rules": "gauge_group_rides; generation_rides; posited_flag_resolves.",
-      "p4": "конечный аудит (Element); ЧЕСТНО: калибровка и число поколений постулированы (ride on model), пока не upgraded."
-    },
-    "lemmas": [
-      {"name": "Source/Audit/is_posited/n_posited/rides_on_model/gauge_group_audit/generation_count_audit/gauge_group_rides/generation_rides", "kind": "Inductive/Record/Definition/Lemma", "role": "★ калибровка/поколения постулированы"},
-      {"name": "audit_upgraded/upgraded_implies_old/gauge_group_upgraded/generation_upgraded/posited_flag_resolves/foundation_audit_named_floor", "kind": "Definition/Lemma/Theorem", "role": "upgrade разрешает флаг постулата"}
-    ],
-    "key_lemmas": [
-      {"name": "gauge_group_rides", "analysis": "ЧЕСТНЫЙ аудит «пола» фреймворка: калибровочная группа и число поколений ПОСТУЛИРОВАНЫ (rides_on_model), пока не upgraded над Q. Образец калибровки против SM-from-distinction over-claim — явно помечает, что НЕ выведено, а постулировано.", "tags": ["honesty", "posit-audit", "gauge-group", "calibration"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Названный пол foundation над Q: калибровка и число поколений ЧЕСТНО помечены постулированными (ride on model), пока не upgraded.",
-      "caveat": "Внутренний posit-аудит; ценность — честная фиксация постулатов против SM-over-claim, не новый результат."
-    },
-    "tags": ["foundation", "honesty", "posit-audit", "methods"]
   },
   {
     "num": 258,
@@ -4183,37 +3994,6 @@
     "tags": ["foundation", "inter-level", "boundary", "vein-A", "new-framing"]
   },
   {
-    "num": 292,
-    "path": "src/foundation/JFactorDescent.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No classical counterpart — a ToS wall-taxonomy audit placing the Jarlskog J-factor as a 'bare hierarchy' wall (same as lambda), closing the taxonomy under J.",
-    "title": "J-factor descent over Q: the Jarlskog factor as a bare-hierarchy wall",
-    "topic": "n-angles/n-phases, CP count derived, CKM params for 3 gen, a wall type, J is a bare hierarchy, J same as lambda, and the taxonomy closed under J.",
-    "role": "Wall-taxonomy leaf (J-factor). Self-contained.",
-    "qed": 6, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith, Lia"],
-    "err": {
-      "elements": "J-фактор (Jarlskog); CKM-параметры.",
-      "roles": "J = роль-стена (bare hierarchy, как lambda).",
-      "rules": "j_is_bare_hierarchy; j_same_as_lambda; taxonomy_closed_under_j.",
-      "p4": "конечные параметры (Element); J-фактор = bare-hierarchy стена, таксономия замкнута под J."
-    },
-    "lemmas": [
-      {"name": "n_angles/n_phases/cp_count_derived/ckm_params_3gen/Wall/WallType/wall_type", "kind": "Definition/Lemma/Inductive", "role": "CKM-параметры, тип стены"},
-      {"name": "j_is_bare_hierarchy/j_same_as_lambda/taxonomy_closed_under_j/j_factor_descent", "kind": "Lemma/Theorem", "role": "★ J = bare-hierarchy стена"}
-    ],
-    "key_lemmas": [
-      {"name": "taxonomy_closed_under_j", "analysis": "Помещает J-фактор Jarlskog в таксономию стен как «голую иерархию» (то же, что lambda), замыкая таксономию под J над Q. Внутренняя классификация стен (ср. BaryogenesisBoundary, WallTaxonomy). Уникальности нет.", "tags": ["wall-taxonomy", "jarlskog", "bare-hierarchy"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Спуск J-фактора над Q: J = bare-hierarchy стена (как lambda), таксономия замкнута под J.",
-      "caveat": "Внутренняя таксономия стен; собственного результата нет."
-    },
-    "tags": ["foundation", "wall-taxonomy", "jarlskog", "exposition"]
-  },
-  {
     "num": 293,
     "path": "src/foundation/KappaFrameworkChain.v",
     "cluster": "foundation",
@@ -4953,40 +4733,6 @@
     "tags": ["foundation", "vein-6-cayley", "vein-A", "fourier", "mass-gap", "pythagorean", "q-kinematics", "cross-cluster", "synthesis+observation", "H63"]
   },
   {
-    "num": 1843,
-    "path": "src/foundation/ThreeFifthsUnification.v",
-    "cluster": "foundation",
-    "classical_counterpart": "The (3,4,5) Pythagorean triple and (3/5)^2+(4/5)^2=1 are elementary. Purely the observation that one number/identity carries the Born rule, the Cayley transfer eigenvalue, and the Schrodinger isometry across three clusters.",
-    "title": "Three-fifths unification over Q: 3/5 is Cayley(1), the Born entry U00, and the 3-4-5 Schrodinger cosine - one identity, three roles",
-    "topic": "The number 3/5 was proved three times in three clusters: cayley_at_1 (analysis), U00/born_rule_p2 (physics), and the 3-4-5 Schrodinger rotation cosine (process, cited). This file states once that they are the same number and (3/5)^2+(4/5)^2=1 is simultaneously Cayley-on-circle, Born p=2 normalization, and Schrodinger isometry.",
-    "role": "Cross-cluster observation tying analysis/physics/process via 3/5; strengthens H63 (6th Cayley vein). Imports analysis.FourierCayleyConnection + physics.BornRuleFromUnitarity.",
-    "qed": 5, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lqa, ZArith, Lia", "ToS: analysis.FourierCayleyConnection", "ToS: physics.BornRuleFromUnitarity"],
-    "err": {
-      "elements": "число 3/5 (= U00 Борна = cayley_eigenvalue 1 = косинус 3-4-5 поворота); пифагоров партнёр 4/5; тождество (3/5)^2+(4/5)^2=1.",
-      "roles": "3/5 в роли Born-амплитуды U00; Cayley-образа C(1); косинуса Шрёдингер-поворота (изометрия); 4/5=пифагоров партнёр.",
-      "rules": "born_entry_is_cayley_at_1 (U00=C(1)); one_identity_three_readings (тождество=Cayley-окружность=Born p=2=Шрёдингер-изометрия).",
-      "p4": "одно рацио-число и одно пифагорово тождество несут три физ-роли (Борн/Кэли/Шрёдингер) в трёх кластерах; ранее трижды независимо, теперь сшито."
-    },
-    "lemmas": [
-      {"name": "born_entry_is_cayley_at_1", "kind": "Theorem", "role": "★ U00 (Борн) = cayley_eigenvalue 1 (Кэли)"},
-      {"name": "schrodinger_cosine_is_cayley_at_1", "kind": "Theorem", "role": "3/5 (Шрёдингер cos) = C(1)"},
-      {"name": "one_identity_three_readings", "kind": "Theorem", "role": "★ (3/5)^2+(4/5)^2=1 = Cayley-окружность = Born p=2 = Шрёдингер-изометрия"},
-      {"name": "born_p2_is_pythagorean", "kind": "Theorem", "role": "Born p=2 = целая тройка 3^2+4^2=5^2"},
-      {"name": "three_fifths_unification", "kind": "Theorem", "role": "капстоун (+ p=1 fails)"}
-    ],
-    "key_lemmas": [
-      {"name": "one_identity_three_readings", "analysis": "Одно пифагорово тождество (3/5)^2+(4/5)^2=1, прочитанное тремя способами: Cayley-на-окружности (analysis), Born p=2 нормировка (physics), Шрёдингер-изометрия (process). Тривиальная алгебра 3-4-5; ценность - наблюдение тождественности ролей в трёх кластерах (нить 6-й вены/H63).", "tags": ["vein-6-cayley", "born", "schrodinger", "pythagorean", "observation"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Одно число 3/5 = Cayley(1) = Born U00 = косинус 3-4-5 Шрёдингер-поворота; одно тождество (3/5)^2+(4/5)^2=1 = Cayley-окружность = Born p=2 = Шрёдингер-изометрия - три роли в трёх кластерах.",
-      "caveat": "Тривиальная алгебра (наименьшая пифагорова тройка); ценность - наблюдение тождественности ролей, не новый результат. Уровень наблюдения, записан для нити 6-й вены H63."
-    },
-    "tags": ["foundation", "vein-6-cayley", "born", "schrodinger", "cayley", "pythagorean", "observation", "H63"]
-  },
-  {
     "num": 1844,
     "path": "src/foundation/PhysicsEigenvalueVeinA.v",
     "cluster": "foundation",
@@ -5544,39 +5290,6 @@
     "tags": ["foundation", "baryogenesis", "distinction", "placeholder", "methods"]
   },
   {
-    "num": 321,
-    "path": "src/foundation/MeasurementSynthesis.v",
-    "cluster": "foundation",
-    "classical_counterpart": "The quantum measurement problem and decoherence are real foundational physics; NEW only as a philosophical 'dissolution' reframing measurement as a distinction-sharpening process (coherence->0), with concrete values borrowed from DistinctionProcess.v — no collapse postulate, but no new physics either.",
-    "title": "Measurement problem 'dissolved': measurement = distinction sharpening process",
-    "topic": "Defines measurement_at_K = distinction_sharpness K, proves it starts at 0 and increases, defines quantum (coherent) vs classical (decoherent) by coherence>1/2 vs <=1/2 with a smooth transition (K=0 quantum, K=1 boundary, K=2 classical), and asserts there is no sharp quantum/classical boundary.",
-    "role": "Imports foundation.Distinction/DistinctionProcess (all values come from DistinctionProcess sharpness/coherence). Foundation 'physics dissolution' file; no downstream dependents.",
-    "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, Lqa", "ToS: foundation.Distinction", "ToS: foundation.DistinctionProcess"],
-    "err": {
-      "elements": "measurement_at_K = distinction_sharpness K; coherence K.",
-      "roles": "измерение = процесс различения; суперпозиция = нерешённое различение; квант=низкий K, классика=высокий K.",
-      "rules": "нет постулата коллапса/ветвления; коллапс = различение завершено (L3 A v ~A решено); Борн = вес различения.",
-      "p4": "граница квант/классика = просто разрешение K (не резкая); измерение = ТО ЖЕ различение, что основывает логику (процесс, не состояние)."
-    },
-    "lemmas": [
-      {"name": "measurement_at_K/measurement_starts_undecided/measurement_progresses/measurement_approaches_1", "kind": "Definition/Theorem", "role": "измерение стартует с 0 и растёт"},
-      {"name": "is_quantum/is_classical/K0_is_quantum/K1_is_boundary/K2_is_classical", "kind": "Definition/Theorem", "role": "квант/классика по coherence vs 1/2"},
-      {"name": "no_sharp_boundary/measurement_unified", "kind": "Theorem", "role": "★ нет резкой границы; сводка"},
-      {"name": "measurement_synthesis_theorem_count", "kind": "Definition", "role": ""}
-    ],
-    "key_lemmas": [
-      {"name": "no_sharp_boundary", "analysis": "Утверждает is_quantum 0 /\\ is_classical 2 — т.е. переход квант->классика плавный по K. Все числа (sharpness 0,1/2,2/3; coherence 1,1/2,1/3) импортированы из DistinctionProcess.v; этот файл лишь переименовывает их в 'измерение' и навешивает философский нарратив (нет коллапса, нет ветвления). Содержательной новой физики или математики нет — это пересборка чужих лемм под тезис 'проблема измерения растворена'.", "tags": ["measurement", "decoherence", "dissolution", "reframing"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Переобрамляет проблему измерения как процесс заострения различения (coherence->0), с плавной (не резкой) границей квант/классика.",
-      "caveat": "Проблема измерения и декогеренция — реальная физика; здесь нет нового механизма, только философское 'растворение' и переименование импортированных из DistinctionProcess значений. Это обрамление, не результат. Header и measurement_synthesis_theorem_count=15 расходятся с фактическими 8 Qed (дрейф)."
-    },
-    "tags": ["foundation", "measurement", "decoherence", "dissolution", "methods"]
-  },
-  {
     "num": 322,
     "path": "src/foundation/MetricDOFJustification.v",
     "cluster": "foundation",
@@ -6076,34 +5789,12 @@
     "tags": ["foundation","prediction","born","weinberg","over-branding","methods"]
   },
   {
-    "num": 337, "path": "src/foundation/ObserverCompressor.v", "cluster": "foundation",
-    "classical_counterpart": "The Born rule <-> Parseval, measurement <-> mode truncation, collapse <-> lossy compression, uncertainty <-> DFT time-frequency limit, complementarity <-> basis choice are standard QM/signal-processing analogies; presented here as an E/R/R 'identity' but proven only on tiny concrete instances.",
-    "title": "Observer = Compressor: QM as DFT information processing (Born=Parseval, collapse=compression)",
-    "topic": "Maps QM concepts to DFT/information theory: Born=energy fraction, measurement=truncation to one mode, collapse=max compression (M=1), uncertainty=1/(2N), complementarity=position/momentum basis swap.",
-    "role": "Builds on PhysicalProcess.v (pp_energy, impulse_pp). Information-theoretic reframing of QM.",
-    "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Bool, Lqa", "ToS: foundation.PhysicalProcess"],
-    "err": {"elements":"time_energy/freq_energy; born_prob; min_uncertainty N; BasisChoice.","roles":"Born=Парсеваль; измерение=усечение мод; коллапс=сжатие с потерями.","rules":"неопределённость = DFT-предел время-частота; комплементарность = выбор базиса.","p4":"всё на конечных N-точечных DFT (Element); неопределённость 1/(2N) уменьшается с измельчением графа."},
-    "lemmas": [
-      {"name":"time_energy/freq_energy/impulse_time_energy","kind":"Definition/Lemma","role":"энергия во времени/частоте (Парсеваль)"},
-      {"name":"born_prob/born_normalized_example/born_sum_is_parseval","kind":"Definition/Lemma","role":"Born = доля спектральной энергии, сумма=1"},
-      {"name":"measure/truncate_to_one/post_measurement_one_mode/measurement_eq_coefficient","kind":"Definition/Lemma","role":"измерение = усечение до одной моды"},
-      {"name":"collapse_to_mode/compress_to_M/collapse_is_max_compression/info_lost_*/collapse_loses_most/no_collapse_lossless","kind":"Definition/Lemma","role":"коллапс = максимальное сжатие M=1"},
-      {"name":"min_uncertainty/uncertainty_N4/uncertainty_N8/finer_less_uncertain","kind":"Definition/Lemma","role":"неопределённость 1/(2N) убывает с N"},
-      {"name":"BasisChoice/basis_localized_in/basis_delocalized_in/complementarity","kind":"Inductive/Definition/Lemma","role":"комплементарность = своп базиса"},
-      {"name":"observer_compressor_synthesis","kind":"Theorem","role":"капстоун: все 5 соответствий"}
-    ],
-    "key_lemmas": [{"name":"born_sum_is_parseval / observer_compressor_synthesis","analysis":"Заголовок называет это 'crown jewel' и 'IDENTITY through E/R/R', но фактические леммы -- vm_compute на конкретных N=4/8 примерах и тривиальные dec-вычисления (truncate, info_lost). Аналогия QM<->DFT (Born=Парсеваль, коллапс=сжатие, неопределённость=время-частота) стандартна в обработке сигналов; здесь она НЕ доказана как общее тождество, лишь проиллюстрирована числами. Уровень -- переформулировка/иллюстрация, не теорема.","tags":["born-parseval","dft","compression","over-claim","illustration"]}],
-    "uniqueness": {"score":3,"level":"new-framing","claim":"E/R/R-переформулировка QM как обработки информации на DFT: Born=Парсеваль, измерение=усечение, коллапс=сжатие.","caveat":"Соответствия QM<->обработка-сигналов (Born=Парсеваль, время-частотная неопределённость, комплементарность=базис) -- ХОРОШО ИЗВЕСТНЫ. Файл доказывает лишь конкретные N=4/8 инстансы, не общее 'тождество'; 'crown jewel'/'IDENTITY' -- перебренд. Header заявляет 15 Qed -- фактически 13 (drift)."},
-    "tags": ["foundation","born-parseval","dft","information-theory","new-framing","over-claim"]
-  },
-  {
     "num": 338, "path": "src/foundation/ObserverFoundation.v", "cluster": "foundation",
     "classical_counterpart": "An append-only list of observed indices with membership-preservation is elementary list algebra; the 'observer = self-witnessing, L5 = state only grows' framing is philosophical labeling, not a new result.",
     "title": "An observer as a list of acts: an act puts a number in front, the state is the history newest first, observers and histories correspond one to one; the reading: witness, L1, L5",
     "topic": "Observer = list of distinction indices; observe prepends a new index; lemmas: state grows, self-witnessing is permanent, prior distinctions preserved, length monotone, observers can differ.",
     "role": "Foundation file for the observer/time/L5 cluster; reused conceptually by ObserverSynthesis.v. Self-contained (QArith/List/Bool).",
-    "qed": 20, "admitted": 0, "axioms": 0,
+    "qed": 23, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, Lqa, List, Bool"],
     "err": {"elements":"ObsState = list nat; Observer; observe; has.","roles":"быть различённым = быть свидетелем своего существования.","rules":"L1 = само-свидетельствование; L5 = состояние только растёт.","p4":"наблюдение = добавление элемента в конечный список (Element); потенциальное, не завершённое."},
     "lemmas": [
@@ -6118,7 +5809,11 @@
       {"name":"the_state_holds_exactly_what_was_observed","kind":"Theorem","role":""},
       {"name":"an_observer_is_determined_by_its_state","kind":"Lemma","role":""},
       {"name":"every_observer_is_reached_by_its_own_history","kind":"Theorem","role":""},
-      {"name":"different_histories_give_different_observers","kind":"Theorem","role":""}
+      {"name":"different_histories_give_different_observers","kind":"Theorem","role":""},
+      {"name":"simultaneous","kind":"Definition","role":""},
+      {"name":"K1_not_simultaneous","kind":"Lemma","role":""},
+      {"name":"K2_simultaneous","kind":"Lemma","role":""},
+      {"name":"cross_simultaneous","kind":"Lemma","role":""}
     ],
     "key_lemmas": [{"name":"self_witness_permanent / state_monotone","analysis":"Все леммы -- элементарная алгебра списков: existsb после cons (Nat.eqb_refl, orb_true_r), монотонность длины (lia). Содержательного математического ядра нет; ценность -- ФИЛОСОФСКАЯ привязка 'наблюдатель = само-свидетельствующий процесс, L5 = состояние растёт' к E/R/R. L1/L5 здесь -- ярлыки уровня reflexivity, не выводимые законы.","tags":["observer","list-algebra","L5","philosophical","infrastructure"]}],
     "uniqueness": {"score":2,"level":"methods","claim":"Формализация наблюдателя как append-only процесса: наблюдение растит состояние, различия неуничтожимы.","caveat":"Чистая алгебра списков (existsb/length/orb); 'L1=само-свидетельствование, L5=рост состояния' -- философские ярлыки reflexivity-уровня, не математические теоремы. Header заявляет 20 Qed -- фактически 14 (drift)."},
@@ -7056,45 +6751,6 @@
     "tags": ["foundation", "yang-mills", "transfer-matrix", "discriminant", "mass-gap", "cascade", "synthesis"]
   },
   {
-    "num": 373,
-    "path": "src/foundation/RelativityFoundation.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Minkowski spacetime: simultaneity, the (+,-) interval ds^2 = dt^2 - dx^2, light cone / causal structure. NEW only as a toy 'observer = distinction-sequence' discrete model where simultaneity = shared distinction and the signature emerges from reachability.",
-    "title": "Relativity foundation (toy): simultaneity = shared distinction, Minkowski interval over Z",
-    "topic": "Observers as distinction-history lists; simultaneity = sharing a distinction; causal connection dx<=dt; the Minkowski interval interval(dt,dx)=dt^2-dx^2 over Z gives timelike/spacelike/lightlike examples. A small discrete sketch, not a derivation of Lorentz invariance.",
-    "role": "Self-contained (QArith/ZArith/List). Early sketch (old header style, no STATUS block); illustrative E/R/R reading of relativity. Not depended upon by the rigorous layers.",
-    "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Lia ZArith List Bool Lqa"],
-    "err": {
-      "elements": "ObsSeq (список различений); rhas; interval.",
-      "roles": "разные наблюдатели = разные истории; одновременность = общее различение (shared distinction).",
-      "rules": "causally_connected dx<=dt; interval = dt^2-dx^2; сигнатура (+,-) из достижимости.",
-      "p4": "наблюдатель = конечная последовательность различений (Element); одновременность как общий конечный элемент; интервал на конкретных целых."
-    },
-    "lemmas": [
-      {"name": "ObsSeq/rhas/O1_K1../O2_K3/simultaneous/graph_distance/causally_connected/interval", "kind": "Definition", "role": "истории наблюдателей, одновременность, причинность, интервал"},
-      {"name": "O1_K1", "kind": "Definition", "role": ""},
-      {"name": "O1_K2", "kind": "Definition", "role": ""},
-      {"name": "O1_K3", "kind": "Definition", "role": ""},
-      {"name": "O2_K1", "kind": "Definition", "role": ""},
-      {"name": "O2_K2", "kind": "Definition", "role": ""},
-      {"name": "different_K1/different_K2/different_K3", "kind": "Lemma", "role": "истории наблюдателей различны"},
-      {"name": "K1_not_simultaneous/K2_simultaneous/cross_simultaneous", "kind": "Lemma", "role": "★ одновременность = общее различение"},
-      {"name": "causal_32/not_causal_13/lightlike_22", "kind": "Lemma", "role": "причинная связь dx<=dt"},
-      {"name": "timelike_ex/spacelike_ex/lightlike_ex/timelike_51/spacelike_14", "kind": "Lemma", "role": "интервал: time/space/lightlike примеры (dt^2-dx^2)"}
-    ],
-    "key_lemmas": [
-      {"name": "K2_simultaneous", "analysis": "Одновременность определена как СУЩЕСТВОВАНИЕ общего различения (exists d, rhas s1 d /\\ rhas s2 d) — операциональное E/R/R-прочтение относительности одновременности. Все Qed — discriminate/simpl/lia на конкретных списках и целых. Это эскиз-иллюстрация, не вывод инвариантности Лоренца; сигнатура (+,-) ПОСТУЛИРОВАНА определением interval, не выведена.", "tags": ["relativity", "simultaneity", "minkowski", "toy", "exposition"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Игрушечная дискретная модель: наблюдатель = последовательность различений, одновременность = общее различение, интервал Минковского dt^2-dx^2 над Z.",
-      "caveat": "Пространство Минковского, относительность одновременности и сигнатура (+,-) — учебник СТО. НЕТ STATUS-заголовка (старый стиль). Сигнатура (+,-) задана определением interval, не выведена из достижимости; инвариантность Лоренца не затрагивается. Чистая иллюстрация на конкретных целых."
-    },
-    "tags": ["foundation", "relativity", "simultaneity", "minkowski", "toy", "exposition", "no-status-header"]
-  },
-  {
     "num": 374,
     "path": "src/foundation/RGCascadeReal.v",
     "cluster": "foundation",
@@ -7459,32 +7115,6 @@
     "tags": ["foundation","sin2","3/13","honesty-audit","demarcation","synthesis+observation"]
   },
   {
-    "num": 386, "path": "src/foundation/SMConsistency.v", "cluster": "foundation",
-    "classical_counterpart": "The Standard Model gauge group SU(3)xSU(2)xU(1), anomaly cancellation, asymptotic freedom, 3 generations + CP, are textbook. NEW only as the ToS claim that they are CONSISTENT WITH (not derived/unique from) nested distinction [3,2,1]; explicitly de-branded from 'uniqueness' to 'consistency'.",
-    "title": "SM is CONSISTENT with nested distinction [3,2,1] (crown theorem, honestly scoped)",
-    "topic": "Chains nested distinction -> gauge [3,2,1] (12 generators) -> AF -> anomaly-free + chiral fermion content -> 3 generations from CP -> kappa=1/10, assembling the SM as the minimal chiral anomaly-free theory; includes an honest_assessment of what is proved vs argued.",
-    "role": "Crown/synthesis file importing process.ProcessAnomaly(Cancel), foundation.NestedDistinction, ChiralityFromL2, AsymptoticFreedomBound, ChiralAnomalyUniqueness, GenerationsFromL4. Was named SMUniqueness; renamed for honesty.",
-    "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, Lqa", "ToS: process.ProcessAnomaly, process.ProcessAnomalyCancel, foundation.NestedDistinction, foundation.ChiralityFromL2, foundation.AsymptoticFreedomBound, foundation.ChiralAnomalyUniqueness, foundation.GenerationsFromL4"],
-    "err": {"elements":"distinction; gauge [3,2,1]; зарядовое содержание поколения; kappa.","roles":"distinction -> gauge -> хиральность -> аномалия -> 3 поколения -> kappa.","rules":"SM = минимальная хиральная анти-аномальная теория, согласованная с [3,2,1]; anomaly-free + chiral + AF + 3 gen + kappa=1/10.","p4":"crown-теорема: цепь distinction -> SM, но СОГЛАСОВАНОСТЬ, не единственность (другие anti-anomaly возможны, исчерпывающий перебор по Q не сделан). honest_assessment явно разделяет PROVED vs ARGUED."},
-    "lemmas": [
-      {"name":"n_metric_components/kappa_derived/kappa_equals_1_10","kind":"Definition/Lemma","role":"kappa=1/10 (реплика во избежание stale .vo)"},
-      {"name":"sm_gauge_group_derived","kind":"Theorem","role":"[3,2,1] -> 12 генераторов"},
-      {"name":"sm_is_af","kind":"Theorem","role":"асимптотическая свобода SU(3)"},
-      {"name":"sm_fermion_content_derived","kind":"Theorem","role":"anomaly-free + хиральность (тривиальное не хирально)"},
-      {"name":"sm_3_generations_derived","kind":"Theorem","role":"3 поколения из CP (n_phases=1)"},
-      {"name":"sm_kappa_derived","kind":"Theorem","role":"kappa=1/10"},
-      {"name":"standard_model_derived","kind":"Theorem","role":"crown: вся цепь вместе"},
-      {"name":"parameter_reduction/honest_assessment/foundation_complete","kind":"Theorem","role":"счёт параметров + честная оценка + завершение цепи foundation"},
-      {"name":"sm_free_parameters_std/sm_uniqueness_theorem_count","kind":"Definition","role":"19 свободных параметров SM; счётчик"}
-    ],
-    "key_lemmas": [
-      {"name":"honest_assessment / standard_model_derived","analysis":"Файл сам себя честно деклассирует: переименован SMUniqueness->SMConsistency, потому что доказана СОГЛАСОВАНОСТЬ SM с distinction (anomaly-free, chiral, AF), но НЕ единственность (исчерпывающий перебор всех Q-решений не сделан; тривиальное лишь исключено). honest_assessment явно метит '90% formalized' для 'минимальная хиральная' и 'TOO STRONG' для 'единственно возможная физика'. Каждый шаг цепи (gauge group, 3 поколения, kappa) — реюз готовых лемм; целые 3/10 и sin^2=3/13 — брендированные (см. SinThetaWDerivationStatus). Ценность = честная сборка + явная демаркация.","tags":["standard-model","consistency","honesty-audit","over-branded"]}
-    ],
-    "uniqueness": {"score":3,"level":"new-framing","claim":"SM СОГЛАСОВАН с вложенным различением [3,2,1] (anomaly-free + chiral + AF + 3 поколения + kappa=1/10), собранный в crown-теорему с честной деклассификацией 'consistency, не uniqueness'.","caveat":"OVER-BRANDED по происхождению: единственность НЕ доказана (нет исчерпывающего перебора по Q), целые 3/10/sin^2=3/13 — идентификации (SinThetaWDerivationStatus), '2n^2'/'SM из distinction' переоценены; шаги = реюз. Ценность в честном аудите, а не новой физике."},
-    "tags": ["foundation","standard-model","consistency","honesty-audit","over-branded","new-framing"]
-  },
-  {
     "num": 387, "path": "src/foundation/SortDecidable.v", "cluster": "foundation",
     "classical_counterpart": "Decidability of 'n is a perfect square' via integer sqrt (Nat.sqrt), and 'sqrt n is rational iff n is a perfect square'. Standard computability; NEW only as the framing that the Element/role-limit SORT becomes a TOTAL decision procedure exactly on a decidable class, contrasting the undecidable general sort.",
     "title": "The Element/role-limit sort is a total decision procedure on { sqrt n }",
@@ -7622,26 +7252,6 @@
     ],
     "uniqueness": {"score":2,"level":"methods","claim":"Бесконечная яма как инстанс реифицированного метода-как-теоремы: континуум n^2 = Element, а дискретизации (N=2 Element, N=3 role-limit sqrt2) осциллируют поперёк финитизационной границы по импортированному disc-критерию.","caveat":"Физика ящика (E_n=n^2, ненулевое основание, тридиагональный лапласиан) = стандартная КМ; и метод, и disc-критерий импортированы из ThreeFormulaMethod/Boundary, файл лишь применяет."},
     "tags": ["foundation","square-well","three-formula","finitization-boundary","methods"]
-  },
-  {
-    "num": 394, "path": "src/foundation/StabilityDimensionSynthesis.v", "cluster": "foundation",
-    "classical_counterpart": "Combines the Ehrenfest/Tangherlini D=4 stability argument, CP/Jarlskog => eta>0, and SM anomaly cancellation. All standard physics; NEW only as a thin synthesis tying three derived foundation results together.",
-    "title": "Synthesis: D=4 + eta>0 + SM anomaly conditions (Tier-3 chain)",
-    "topic": "Assembles StableDimension (D=4, kappa=1/10, sin^2=3/13), EtaFromLattice (CP phase => eta>0), and AnomalyExhaustive (SM anomaly-free) into one derivation chain, with an honest 'what is derived vs modeled' note.",
-    "role": "Thin synthesis file importing foundation.StableDimension, EtaFromLattice, AnomalyExhaustive. Pure re-export/conjunction of already-proved results (only 3 Qed).",
-    "qed": 3, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, ZArith, Lqa", "ToS: foundation.StableDimension, foundation.EtaFromLattice, foundation.AnomalyExhaustive"],
-    "err": {"elements":"tier3_synthesis; derivation_chain.","roles":"объединяет StableDimension + EtaFromLattice + AnomalyExhaustive.","rules":"D=4 выведено, eta>0 выведено, SM единственно среди протестированных альтернатив.","p4":"тонкий синтез: конъюнкция уже доказанных результатов. P4-нагрузка минимальна; 'what_is_derived' честно метит МОДЕЛИРУЕМОЕ (J(K)=1/(1+K)^3 = заглушка, точное eta, форма r)."},
-    "lemmas": [
-      {"name":"derivation_chain","kind":"Theorem","role":"D=4, kappa=1/10, eta>0 при K=0, SM-аномалия"},
-      {"name":"tier3_synthesis","kind":"Theorem","role":"полный синтез: размерность + асимметрия + единственность SM"},
-      {"name":"what_is_derived","kind":"Theorem","role":"явно: что ВЫВЕДЕНО (D=4, kappa, sin^2, eta>0, SM)"}
-    ],
-    "key_lemmas": [
-      {"name":"what_is_derived","analysis":"Файл — тонкая конъюнкция (3 Qed) трёх готовых результатов с ЧЕСТНЫМ комментарием, отделяющим DERIVED (D=4, kappa=1/10, sin^2=3/13, eta>0, SM-аномалия) от MODELED (Jarlskog J(K)=1/(1+K)^3 — заглушка; точное eta нуждается в CKM; форма r). Ценность инфраструктурная: связывает кластер, но не добавляет математики. Все компоненты (включая брендированные D=4/sin^2=3/13/eta>0) импортированы.","tags":["synthesis","D=4","eta","honesty-note"]}
-    ],
-    "uniqueness": {"score":2,"level":"methods","claim":"Синтез цепи Tier-3: D=4, kappa=1/10, sin^2=3/13, eta>0 и SM-аномалия объединены в одну деривационную цепь с честной пометкой derived vs modeled.","caveat":"Тонкая конъюнкция (3 Qed) уже доказанных результатов; математики не добавляет. Компоненты брендированы (D=4 из стабильности, sin^2=3/13 = идентификация); J(K) явно помечено как заглушка."},
-    "tags": ["foundation","synthesis","D=4","eta","over-branded","methods"]
   },
   {
     "num": 395, "path": "src/foundation/StableDimension.v", "cluster": "foundation",
@@ -7905,41 +7515,6 @@
     "tags": ["foundation","bridge","three-formula","consistency","exposition"]
   },
   {
-    "num": 405,
-    "path": "src/foundation/TierThreeUniversality.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No classical theorem; a meta-bookkeeping file. Honestly maps which tier-3 model posits 'converge into the E/R/R framework' vs bottom at a foreign hypothesis (SU(5) unification) vs stay open (eta value). Notable for explicit anti-overclaim.",
-    "title": "Tier-3 posits: the E/R/R bedrock is NOT universal — an honest convergence map",
-    "topic": "Runs the framework-descent on kappa/SU(5)/eta-existence/eta-value: kappa and eta-existence Converge, SU(5) bottoms at a foreign Unification hypothesis (optional, DOF route covers sin2), eta-value is an OpenSlot. Proves convergence is not universal but every confirmed number has a convergent route.",
-    "role": "Meta/honesty capstone over the tier-3 cluster. Imports GenerationsPositReduction (generations_unique). Decidable enum bookkeeping.",
-    "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith Lia", "ToS: foundation.GenerationsPositReduction"],
-    "err": {
-      "elements": "четыре тир-3 пункта (kappa, SU5Route, EtaExistence, EtaValue); карта вердиктов; цена чужеродного постулата.",
-      "roles": "Converges = дно в законах E/R/R + мосты; ForeignAtom = нерамочная гипотеза (унификация); OpenSlot = не выведено.",
-      "rules": "descent; not_universal; convergence_partial; dof_route_saves_sin2w; eta_existence_rides_on_generations.",
-      "p4": "скала не универсальна — честная карта 3 статусов; SU(5)=чужеродная унификация (но DOF-маршрут сходится => опционально); eta-существование сходится (3 поколения=L4-мин), eta-значение открыто; спуск РАЗДЕЛЯЕТ, не маскирует."
-    },
-    "lemmas": [
-      {"name": "ForeignHyp/DescentVerdict/TierThree/descent", "kind": "Inductive/Definition", "role": "типы вердиктов и карта descent"},
-      {"name": "kappa_converges/eta_existence_converges/su5_foreign/eta_value_open", "kind": "Lemma", "role": "четыре вердикта"},
-      {"name": "not_universal/convergence_partial", "kind": "Lemma", "role": "★ сходимость НЕ универсальна (есть чужеродный атом)"},
-      {"name": "dof_route_saves_sin2w/eta_existence_rides_on_generations", "kind": "Lemma", "role": "★ каждое подтверждённое число имеет сходящийся маршрут"},
-      {"name": "extra_foreign_posits/su5_costs_one_foreign/convergent_routes_cost_zero", "kind": "Definition/Lemma", "role": "цена чужеродных постулатов (0 у сходящихся)"},
-      {"name": "tier_three_universality", "kind": "Theorem", "role": "капстоун: трёхсторонняя карта"}
-    ],
-    "key_lemmas": [
-      {"name": "not_universal", "analysis": "exists t h, descent t = ForeignAtom h — машинно фиксирует, что СКАЛА НЕ универсальна: SU(5) садится на унификацию (Джорджи-Глэшоу), не на закон рамки. Это редкий для проекта анти-оверклейм, но содержательно = перечисление по конечному типу (reflexivity/discriminate), а не теорема.", "tags": ["honesty","tier3","non-universal","anti-overclaim"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Честная карта: рамочная сходимость тир-3 НЕ универсальна (SU(5)=чужеродная унификация), но каждое подтверждённое число имеет сходящийся маршрут; eta-существование держится на 3 поколениях (L4-минимальность).",
-      "caveat": "Мета-бухгалтерия по конечному перечислению (доказательства = reflexivity/discriminate); единственная импортированная теорема — generations_unique; сами числа не выводятся здесь."
-    },
-    "tags": ["foundation","honesty","tier3","weinberg","methods"]
-  },
-  {
     "num": 406,
     "path": "src/foundation/TimeFromObservation.v",
     "cluster": "foundation",
@@ -8054,40 +7629,6 @@
     },
     "tags": ["foundation","level","burali-forti","set-theory","new-framing"],
     "notes": "08.12.2026 (аудит foundation, шаг 29, слово автора «Все А - делай»: 168): слова о парадоксе Бурали-Форти приведены к формулам — «dissolves structurally» и «(Burali-Forti, dissolved)» заменены на «impossible by construction (an analogue of Burali-Forti)»: у каждого уровня есть следующий, уровня всех уровней нет; совокупность всех ординалов в файле не строится. Теорема criterion_label_is_free, предложенная в варианте А, НЕ добавлена: при внесении найдено, что её содержание уже стоит в PrinciplesFromLawsDerived.v (level_label_is_free, более общая); вместо неё в итоговой заметке ссылка на существующую теорему. Итоговая заметка в конце файла: индукция по уровням — сильная индукция натуральных чисел (уровни — натуральный ряд под другим именем: LevelNatIso.v, LevelAscent.v); criterion_label_never_own_level читает поле crit_level_valid и иррефлексивность, а метка — свободное поле; russell_blocked_every_level — диагональ, верная на любом типе, а сама иерархия исключает уровень ниже самого себя (P1_no_self_membership); level_foundation_form наименьшего элемента не выдаёт. Счёт: в базе стояло 6, в файле 9 утверждений (как было до шага); все без аксиом. Прежние строки, имена и формулы на месте. 08.12.2026 (аудит foundation, шаг 30, слово автора «Все А - делай»: 173-а и 176-а): теорема criterion_label_is_free в файл не добавляется (173-а); в итоговой заметке указатель переведён на новую теорему level_label_is_free_of_content в PrinciplesFromLawsDerived.v — она говорит обо всём содержании критерия, области и предикате (прежний указатель level_label_is_free говорит только об области). Утверждений 9, все без аксиом."
-  },
-  {
-    "num": 409,
-    "path": "src/foundation/TwoMechanisms.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Counts K (analysis) + C(K,2) pairs (synthesis) and total = triangular+K — elementary combinatorics; the 'two mechanisms of creation' framing is the only novelty, no classical theorem.",
-    "title": "Two mechanisms of creation: analysis (K) + synthesis (K choose 2) pairs over nat",
-    "topic": "Analysis potential = K; synthesis pairs = K(K-1)/2; total potential = K + C(K,2); concrete pair/total counts (K=1..20), potential > K for K>=3, and an 'interacts' predicate (distinct => new quality).",
-    "role": "Foundation/philosophy combinatorics. Standalone (Stdlib only). Sibling of VoidInexhaustible.v (same K(K-1)/2 surplus idea).",
-    "qed": 18, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Lia ZArith List Bool Lqa"],
-    "err": {
-      "elements": "энергии различий (nat); пары; полный потенциал.",
-      "roles": "анализ = роль (вход в существующее различие); синтез = роль (комбинация двух различий).",
-      "rules": "synthesis_pairs = K(K-1)/2; total_potential = analysis + synthesis; exceeds_K; interacts.",
-      "p4": "K актуализированных различий, но потенциал (пары) > K — потенциал превосходит актуальное (P4: конечная актуальность с растущим потенциальным запасом)."
-    },
-    "lemmas": [
-      {"name": "analysis_potential/synthesis_pairs/total_potential/interacts", "kind": "Definition", "role": "два механизма + предикат взаимодействия"},
-      {"name": "pairs_1/_2/_3/_4/_5/_10", "kind": "Lemma", "role": "конкретные числа пар (0,1,3,6,10,45)"},
-      {"name": "potential_3/_4/_5/_10/_20", "kind": "Lemma", "role": "конкретные полные потенциалы"},
-      {"name": "exceeds_3/_5/_10/_20", "kind": "Lemma", "role": "потенциал > K"},
-      {"name": "same_no_new/diff_new/diff_new_2", "kind": "Lemma", "role": "новое качество только от различных"}
-    ],
-    "key_lemmas": [
-      {"name": "exceeds_10", "analysis": "10 < total_potential 10 (=55): потенциал комбинаций превосходит число актуализированных элементов. Это просто треугольное число + K, проверенное на конкретных K; 'два механизма' — обрамление, а не математика.", "tags": ["combinatorics","triangular","potential","p4"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Два механизма создания (анализ K + синтез C(K,2)) и их полный потенциал, превосходящий K, на конкретных nat.",
-      "caveat": "Элементарная комбинаторика (треугольные числа); 'два механизма' — философское обрамление, не теорема."
-    },
-    "tags": ["foundation","combinatorics","potential","exposition"]
   },
   {
     "num": 410,
@@ -8233,39 +7774,6 @@
     "tags": ["foundation","inter-level","dichotomy","synthesis","methods"]
   },
   {
-    "num": 414,
-    "path": "src/foundation/VacuumFromTransfer.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Vacuum energy as 1 - lambda0 of a (character/Bessel) transfer matrix replacing the ad hoc 1/(1+K); the transfer-matrix/eigenvalue method is standard lattice gauge theory, used here for concrete rational E_vac values.",
-    "title": "Vacuum energy from transfer-matrix eigenvalue over Q: E_vac = 1 - lambda0 (replaces ad hoc 1/(1+K))",
-    "topic": "Replicates the Bessel/character transfer eigenvalue; defines E_vac(beta,M) = 1 - transfer_eig 0 beta M; computes E_vac(1,0)=1/8, E_vac(2,0)=1/2 (positive, monotone increasing with beta) and Lambda = E_vac*(1/100) giving 1/800, 1/200.",
-    "role": "Foundation/lattice cosmological-constant file; upgrades VacuumNecessity.v's placeholder to a derived transfer-matrix value. Standalone (replicates transfer eig to avoid stale .vo). Concrete vm_compute proofs.",
-    "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Lia ZArith Lqa"],
-    "err": {
-      "elements": "E_vac_transfer; собственное значение переноса lambda0; Lambda.",
-      "roles": "вакуумная энергия = роль основного состояния матрицы переноса; Lambda = роль масштабированной вакуумной энергии.",
-      "rules": "E_vac_transfer = 1 - transfer_eig 0; E_vac_b1_M0=1/8; E_vac_monotone; lambda_from_transfer.",
-      "p4": "конечная матрица переноса, частичная сумма Бесселя над Q (Element); E_vac = ВЫВЕДЕННОЕ конкретное Q-значение, не плейсхолдер; вычисляется vm_compute."
-    },
-    "lemmas": [
-      {"name": "Qpow/fact_Q/fact_prod/bessel_term/bessel_partial/transfer_eig", "kind": "Fixpoint/Definition", "role": "реплика собственного значения переноса (Бессель)"},
-      {"name": "E_vac_transfer/E_vac_b1_M0/E_vac_positive_b1/E_vac_b2_M0/E_vac_monotone", "kind": "Definition/Lemma/Theorem", "role": "★ E_vac=1-lambda0; 1/8, 1/2; положительна, растёт"},
-      {"name": "lambda_from_transfer/lambda_b1_M0/lambda_positive/lambda_b2_M0", "kind": "Definition/Lemma/Theorem", "role": "Lambda = E_vac*(1/100) (1/800, 1/200)"},
-      {"name": "vacuum_from_transfer_synthesis", "kind": "Theorem", "role": "синтез"}
-    ],
-    "key_lemmas": [
-      {"name": "E_vac_b1_M0", "analysis": "E_vac(beta=1,M=0)=1/8 (lambda0=7/8), доказано vm_compute по реплике характерного/Бесселева собственного значения переноса — заменяет ad hoc 1/(1+K) ВЫВЕДЕННЫМ значением. Метод матрицы переноса классичен для решёточной теории; вклад = конкретное рациональное E_vac из неё, не новая физика. Магнитуда зависит от модельного усечения (M).", "tags": ["transfer-matrix","vacuum","bessel","lattice"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Вакуумная энергия E_vac = 1 - lambda0 из собственного значения матрицы переноса над Q (1/8, 1/2), заменяющая ad hoc 1/(1+K); Lambda = E_vac*kappa^2.",
-      "caveat": "Метод матрицы переноса / собственного значения — стандарт решёточной калибровочной теории; вклад только в конкретных Q-значениях; усечение Бесселя (M) — модельный вход, не предсказание физической Lambda."
-    },
-    "tags": ["foundation","transfer-matrix","vacuum","lattice","methods"]
-  },
-  {
     "num": 415,
     "path": "src/foundation/VacuumIsAntigravity.v",
     "cluster": "foundation",
@@ -8372,39 +7880,6 @@
     },
     "tags": ["foundation","regge","einstein","variational","new-framing"],
     "notes": "09.12.2026 (аудит foundation, шаг 52, слово автора «Все А - делай»: 272-а): слова приведены к формулам на 9 строках; русский разбор шапки не менялся. Что держат формулы: action — модельное квадратичное действие над Q (шапка: не вывод полного действия из геометрии); field_equation — невязка равна нулю тогда и только тогда, когда delta = kappa*m; vacuum_flat проверяет одну точку; einstein_is_minimum (через action_above_min) — delta = kappa*m есть глобальный минимум. Кривизна, материя и закон L4 в формулы не входят — чтение; ProcessReggeVariation назван, не импортирован. Добавлено шесть утверждений без аксиом: the_minimum_is_attained_only_at_the_solution (минимум достигается только при delta = kappa*m); a_configuration_minimizes_the_action_iff_it_is_stationary (минимизировать действие и быть стационарной — одно и то же); in_vacuum_stationary_iff_flat (при m = 0 стационарность равносильна delta = 0); the_minimal_value_of_the_action (значение минимума: -(kappa*m)^2); the_action_reads_kappa_and_m_only_through_their_product (действие читает kappa и m только через произведение: «уравнение» вписано слагаемым связи); вспомогательная q_sq_zero. Вывод действия из геометрии — горизонт. Утверждений 8 -> 14. Имена прежних утверждений не менялись. Название карточки заменено по 273-а. Поля topic, role, classical_counterpart и uniqueness оставлены как есть до слова автора."
-  },
-  {
-    "num": 418,
-    "path": "src/foundation/VoidInexhaustible.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Surplus = C(K,2) and the ratio surplus/K = (K-1)/2 -> infinity — elementary combinatorics; the 'void is inexhaustible' framing is the only novelty, no classical theorem.",
-    "title": "The void is inexhaustible: surplus C(K,2) grows without bound, surplus/K = (K-1)/2 -> infinity",
-    "topic": "Surplus(K)=K(K-1)/2 (potential pairs minus actualized); concrete surplus values (K=3..100), strict growth across steps, and the Socrates ratio surplus(K)/K = (K-1)/2 (2, 9/2, 19/2) growing without bound.",
-    "role": "Foundation/philosophy combinatorics. Standalone (Stdlib only). Sibling of TwoMechanisms.v (same K(K-1)/2 surplus).",
-    "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Lia ZArith Lqa"],
-    "err": {
-      "elements": "K актуализированных; surplus = K(K-1)/2 избыточных пар.",
-      "roles": "избыток = роль непрерывно растущего потенциала; отношение surplus/K = роль 'неисчерпаемости'.",
-      "rules": "surplus = K(K-1)/2; surplus_grows; socrates ratio (K-1)/2 -> inf.",
-      "p4": "K конечно актуализировано, но избыток (пары) растёт неограниченно — потенциал неисчерпаем (P4: конечная актуальность, незавершённый потенциальный запас)."
-    },
-    "lemmas": [
-      {"name": "pot_v/surplus", "kind": "Definition", "role": "потенциал и избыток"},
-      {"name": "surplus_3/_5/_10/_20/_100", "kind": "Lemma", "role": "конкретные значения избытка"},
-      {"name": "surplus_grows_3_5/_5_10/_10_20/surplus_increases", "kind": "Lemma", "role": "избыток строго растёт"},
-      {"name": "socrates_5/_10/_20/socrates_grows", "kind": "Lemma", "role": "★ отношение surplus/K = (K-1)/2 -> inf"}
-    ],
-    "key_lemmas": [
-      {"name": "socrates_grows", "analysis": "surplus(K)/K = (K-1)/2 принимает значения 2, 9/2, 19/2 и растёт без границы — формальная сторона тезиса 'пустота неисчерпаема' (потенциал/актуальное -> inf). Содержательно = тривиальная арифметика треугольных чисел; ценность файла в обрамлении, а не в доказательствах. NB: surplus_20=190 (а не 210 как total в TwoMechanisms) — это только пары, без K.", "tags": ["combinatorics","surplus","inexhaustible","ratio"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Пустота неисчерпаема: избыток C(K,2) растёт неограниченно, отношение surplus/K=(K-1)/2 -> бесконечность.",
-      "caveat": "Элементарная комбинаторика (треугольные числа, линейное отношение); 'неисчерпаемость пустоты' — философское обрамление, не теорема."
-    },
-    "tags": ["foundation","combinatorics","void","exposition"]
   },
   {
     "num": 419,

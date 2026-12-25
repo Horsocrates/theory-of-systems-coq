@@ -36,37 +36,6 @@
     "tags": ["regularization", "abel", "casimir", "methods"]
   },
   {
-    "num": 138,
-    "path": "src/experimental/AtomicSynthesis.v",
-    "cluster": "experimental",
-    "classical_counterpart": "That atoms are bound systems with a positive ionization energy is textbook QM; here only a 5-lemma Q-summary node, no new content.",
-    "title": "Atomic synthesis: atoms are bound, have ionization energy (summary node)",
-    "topic": "A tiny synthesis tying the atomic-physics leaves together: hydrogen is bound, atoms have ionization energy, repulsion at the nucleus.",
-    "role": "Summary leaf of the atomic sub-branch. Self-contained.",
-    "qed": 5, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.CoulombTower", "ToS: experimental.TwoParticleLattice", "ToS: experimental.HeliumLattice", "ToS: experimental.LithiumLattice"],
-    "err": {
-      "elements": "связанные состояния атомов; энергия ионизации.",
-      "roles": "узел-синтез, собирающий результаты атомной ветви.",
-      "rules": "hydrogen_bound; atoms_have_ionization; repulsion_at_nucleus.",
-      "p4": "конечные оценки энергий (Element); чисто резюмирующий файл."
-    },
-    "lemmas": [
-      {"name": "hydrogen_bound/atoms_are_bound/atoms_have_ionization", "kind": "Lemma/Theorem", "role": "атомы связаны, есть ионизация"},
-      {"name": "repulsion_at_nucleus/atomic_physics_summary", "kind": "Theorem", "role": "отталкивание у ядра; итог"}
-    ],
-    "key_lemmas": [
-      {"name": "atomic_physics_summary", "analysis": "Резюмирующий узел: атомы связаны и имеют положительную энергию ионизации. Содержательной уникальности нет — агрегатор результатов соседних файлов.", "tags": ["summary", "atomic"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Сводка атомной ветви: связанность атомов и энергия ионизации над Q.",
-      "caveat": "Полностью учебное содержание; узел-агрегатор без собственного результата."
-    },
-    "tags": ["atomic", "summary", "exposition"]
-  },
-  {
     "num": 139,
     "path": "src/experimental/BernoulliNumbers.v",
     "cluster": "experimental",
@@ -218,40 +187,6 @@
       "caveat": "1D-водородный спектр и вариационная диагонализация стандартны; вклад — конечная Q-башня-процесс + честность, не новая модель."
     },
     "tags": ["coulomb", "hydrogen", "process", "honest-limitation", "methods"]
-  },
-  {
-    "num": 143,
-    "path": "src/experimental/HeliumLattice.v",
-    "cluster": "experimental",
-    "classical_counterpart": "Helium ground-state estimation and the role of electron repulsion are textbook; here only a tiny Q-lattice estimate with positive ionization.",
-    "title": "Helium on a lattice: ground-state estimate and ionization over Q",
-    "topic": "A Z=2 diagonal Coulomb estimate for helium: ground-state energy at small grids, ionization energy, and that adding repulsion raises the energy.",
-    "role": "Atomic leaf (helium). Self-contained (QArith).",
-    "qed": 11, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.TwoParticleLattice"],
-    "err": {
-      "elements": "Z=2 диагональные энергии гелия; отталкивание электронов.",
-      "roles": "оценка основного состояния как роль; ионизация.",
-      "rules": "he_diagonal; he_ground_estimate; repulsion_raises_energy.",
-      "p4": "конечные оценки на малых сетках (Element); без вне-диагональных членов."
-    },
-    "lemmas": [
-      {"name": "Z_He/he_diagonal", "kind": "Definition", "role": "заряд, диагональ гамильтониана"},
-      {"name": "he_diag_K3_00/_11/_02", "kind": "Lemma", "role": "элементы диагонали"},
-      {"name": "he_ground_estimate/he_ground_K3/_K4", "kind": "Definition/Lemma", "role": "оценка основного состояния"},
-      {"name": "he_ionization/_K3/_positive_K3/he_ground_below_ion", "kind": "Definition/Lemma", "role": "ионизация положительна"},
-      {"name": "he_no_repulsion/_K3/repulsion_raises_energy/he_first_verified", "kind": "Definition/Lemma/Theorem", "role": "★ отталкивание повышает энергию"}
-    ],
-    "key_lemmas": [
-      {"name": "repulsion_raises_energy", "analysis": "Электрон-электронное отталкивание повышает энергию гелия (he_no_repulsion vs с отталкиванием) — простое, но корректное следствие на конечной сетке. Содержательной уникальности нет.", "tags": ["helium", "repulsion"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Оценка основного состояния гелия и положительная ионизация на Q-сетке; отталкивание повышает энергию.",
-      "caveat": "Учебная оценка гелия; конечная диагональная аппроксимация без нового содержания."
-    },
-    "tags": ["helium", "atomic", "exposition"]
   },
   {
     "num": 144,

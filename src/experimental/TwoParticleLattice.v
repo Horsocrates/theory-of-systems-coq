@@ -136,7 +136,7 @@ Proof. unfold kinetic_per_particle, inject_Z. unfold Qeq; simpl; lia. Qed.
 (*              CONCRETE DIAGONAL ELEMENTS                                   *)
 (* ========================================================================= *)
 
-(** Concrete diagonal elements at K=3, center=1 are computed in HeliumLattice.v: *)
+(** Concrete diagonal elements at K=3, center=1 were computed in HeliumLattice.v (removed 2026-12-25): *)
 (** he_diag_K3_00, he_diag_K3_11 and he_diag_K3_02 *)
 (** Here only facts on dimension and symmetry follow *)
 

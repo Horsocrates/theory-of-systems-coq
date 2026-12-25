@@ -2,7 +2,7 @@
 
 _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**4 files / 38 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=3 / s1=1 / s0=0
+**3 files / 34 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=3 / s1=0 / s0=0
 
 ---
 
@@ -61,33 +61,6 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Измерение как процесс над Q: коллапс на собственное состояние, определённость по Борну, неопределённость убывает с разрешением.
 > _Caveat:_ Проективное измерение и минимальная неопределённость стандартны; вклад — P4-формулировка как процесс, не новая КМ.
-
----
-
-## #1033 - `src/process_qm/ProcessQMSynthesis.v` - score 1 (exposition)
-
-**Process-QM synthesis: three branches, one root (summary node)**
-
-- **Topic.** A 4-lemma synthesis: thermal, Casimir and quantum branches all stem from one process root.
-- **Role.** Summary node of the process-QM branch. Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lia, ZArith, List, Lqa; ToS: thermal.ThermalFromModes; ToS: thermal.SecondLaw; ToS: casimir_branch.CasimirFromGraph; ToS: process_qm.QuantumFromVibration; ToS: process_qm.MeasurementProcess; ToS: process_qm.HilbertAsProcess
-- **E/R/R.** _Elements:_ ветви thermal/casimir/quantum. _Roles:_ узел-синтез: один процессный корень трёх ветвей. _Rules:_ thermal_casimir_qm_values_summary. _P4:_ агрегатор (Element); собственного содержания нет.
-- **Classical counterpart.** A summary node tying the thermal/Casimir/quantum branches to one process root; no new content.
-- **Tags.** process-qm, summary, exposition
-
-**Lemmas (1):**
-
-| name | kind | role |
-|---|---|---|
-| `branch_thermal/branch_casimir/branch_quantum/thermal_casimir_qm_values_summary` | Theorem | ★ три ветви — один процессный корень |
-
-**Key lemmas (deep):**
-
-- **`thermal_casimir_qm_values_summary`** - Узел-агрегатор: thermal, Casimir и quantum ветви сходятся к одному процессному корню. Собственной уникальности нет. _(summary, process)_
-
-**Uniqueness - score 1 (exposition).** Сводка: thermal/Casimir/quantum ветви из одного процессного корня.
-> _Caveat:_ Чистый узел-агрегатор; собственного результата нет.
 
 ---
 

@@ -65,7 +65,7 @@ Proof. intros w. unfold q_param. split; intro H; lra. Qed.
 (*  Part B : the Friedmann acceleration a''/a (concrete, repo G and pi)     *)
 (* ===================================================================== *)
 
-Definition G_newton : Q := 7 # 1760.     (* repo's Newton constant (QGCompleteSynthesis) *)
+Definition G_newton : Q := 7 # 1760.     (* repo's Newton constant (QGCompleteSynthesis, removed 2026-12-25) *)
 
 (** a''/a = -(4 pi G / 3)(rho + 3p).  With G=7/1760, pi=22/7: the coefficient 4 pi G/3 = 1/60. *)
 Definition accel (rho p : Q) : Q := -(4 * (22#7) * G_newton / 3) * (rho + 3 * p).

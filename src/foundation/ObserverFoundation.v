@@ -1,9 +1,9 @@
 (* ObserverFoundation.v — an observer as a list of acts (the reading: witness arising from distinction)
-    Elements: Observer, ObsState, observe, has, self_witness
+    Elements: Observer, ObsState, observe, has, self_witness, simultaneous
     Roles:    the reading: being distinguished = being witness of own existence
     Rules:    an act puts a number in front (the reading: L1 = self-witnessing, L5 = state only grows)
     Status:   Foundation
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms (what the formulas hold: the closing note)
+    STATUS: 23 Qed, 0 Admitted, 0 new axioms (what the formulas hold: the closing note)
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -181,6 +181,27 @@ Proof.
   apply (f_equal (@rev nat)) in H. rewrite !rev_involutive in H. exact H.
 Qed.
 
+(** * December 2026: simultaneity as a shared distinction *)
+
+(** (Moved here on 2026-12-25 from RelativityFoundation.v, removed that day.)
+    Two histories are called simultaneous when one distinction stands in both. *)
+Definition simultaneous (s1 s2 : ObsState) : Prop :=
+  exists d, has s1 d = true /\ has s2 d = true.
+
+(** Three examples on typed lists. *)
+Lemma K1_not_simultaneous : ~ simultaneous [1%nat] [2%nat].
+Proof.
+  intros [d [H1 H2]].
+  unfold has in *. simpl in *.
+  destruct d as [|[|[|n]]]; simpl in *; discriminate.
+Qed.
+
+Lemma K2_simultaneous : simultaneous [3%nat; 1%nat] [3%nat; 2%nat].
+Proof. exists 3%nat. unfold has. simpl. split; reflexivity. Qed.
+
+Lemma cross_simultaneous : simultaneous [3%nat; 1%nat] [7%nat; 3%nat; 2%nat].
+Proof. exists 3%nat. unfold has. simpl. split; reflexivity. Qed.
+
 (** * Closing note: WHAT THE FORMULAS OF THIS FILE HOLD *)
 
 (** (Audit of foundation, second reading, step 50, December 2026.)
@@ -205,4 +226,8 @@ Qed.
        this file; the moment as the number of acts is TimeFromObservation.moment_of.
     7. The reading: an observer as a witness arising from distinction.  No file of the layer is
        imported; the arising is in no formula.
-    PRICE: all 20 statements are closed under the global context. *)
+    8. simultaneous (moved on 2026-12-25 from RelativityFoundation.v, removed that day): two
+       lists are called simultaneous when one number stands in both.  Three examples on typed
+       lists (K1_not_simultaneous, K2_simultaneous, cross_simultaneous).  Time, speed and an
+       interval are in no formula of this file.
+    PRICE: all 23 statements are closed under the global context. *)

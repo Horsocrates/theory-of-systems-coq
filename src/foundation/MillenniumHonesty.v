@@ -18,7 +18,7 @@
         HONEST.
 
     This file does NOT rewrite the heavy capstones (just as the posit-closing did not rewrite the
-    foundation — it added FoundationAudit).  It adds an honest LEDGER that machine-tags each problem's
+    foundation — it added FoundationAudit, removed 2026-12-25).  It adds an honest LEDGER that machine-tags each problem's
     true status, locates the overclaimers, credits the honest one, and flags the NS axiom contradiction.
 
     ── The deep point ──
@@ -36,7 +36,7 @@
       Rules (L5): правило честности — заявление=доказанное; оверклейм = риторика пересекает H1, мат-ка нет.
       Roles (L4): Reading 2 (процесс/Element) доказано; Reading 1 (континуум/Millennium) открыто; зазор=H1.
       Elements  : три задачи; для каждой {R2 доказано, R1 открыто, честность шапки}.
-    ДИАГНОСТИКА (P4): не переписываем капстоуны — честный реестр (как FoundationAudit для №1). Ни одна
+    ДИАГНОСТИКА (P4): не переписываем капстоуны — честный реестр (как FoundationAudit для №1; файл снят 25.12.2026). Ни одна
     классич. Millennium не доказана (R1 открыто); процесс-чтение (R2) доказано; ProofClosure/Millennium-
     Complete оверклеймят, RH_FinalAssessment — эталон; NS «unconditional» ложно (есть аксиомы). Зазор R2→R1 = H1.
 

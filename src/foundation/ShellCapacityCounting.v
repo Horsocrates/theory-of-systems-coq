@@ -13,11 +13,11 @@
         potential gives a different tower).  ToS touches the count at exactly ONE point:
         the ×2 spin factor is L2-binarity (spin_binary).  Everything else is arithmetic.
 
-      WHAT THIS DOES NOT CLAIM (honesty, per ApplicationsAudit.v):
+      WHAT THIS DOES NOT CLAIM (honesty, per ApplicationsAudit.v, removed 2026-12-25):
         2n² is the shell CAPACITY, not the period length: actual periods run
         2,8,8,18,18,32,32 (aufbau doubling) — flagged in
         ApplicationsAudit.periods_carry_aufbau_doubling; "row length = 2n²" stays an
-        over-claim there.  shell_capacity in ApplicationsAudit.v is DEFINED as 2n²;
+        over-claim there.  shell_capacity in ApplicationsAudit.v was DEFINED as 2n²;
         here that number is COUNTED (shell_capacity_counted) and proved equal to 2n².
         Sibling: experimental/CoulombFull3D.degeneracy_sum_general (Σ(2l+1) over l ≤ n);
         here the foundation-level, spin-included, list-literal version.
@@ -39,7 +39,7 @@
       Elements  : литеральные списки состояний (shell_states), числа 2, 8, 18, 32;
                   1s-оболочка = ровно [(0,0,↑); (0,0,↓)] (shell1_is_1s).
     ДИАГНОСТИКА (P4): доказана ЁМКОСТЬ, не длина периода — ауфбау даёт 2,8,8,18,18,32,32
-      (честный флаг в ApplicationsAudit).  Невынужденная точка ИМЕНОВАНА: башня l<n —
+      (честный флаг стоял в ApplicationsAudit; файл снят 25.12.2026).  Невынужденная точка ИМЕНОВАНА: башня l<n —
       вход из физики (другой потенциал — другая башня); могло быть иначе при тех же
       ToS-правилах.  Уровень: methods/честное закрытие аудит-флага — «заявлено» → «доказано
       при названном входе».  НЕ «2n² из различения».
@@ -189,7 +189,7 @@ Lemma shell4_count : length (shell_states 4) = 32%nat.
 Proof. reflexivity. Qed.
 
 (** Honesty pointer (no import): the CAPACITY sequence 2,8,18,32 is NOT the period
-    sequence 2,8,8,18,18,32,32 — see ApplicationsAudit.periods_carry_aufbau_doubling.
+    sequence 2,8,8,18,18,32,32 (ApplicationsAudit.periods_carry_aufbau_doubling; file removed 2026-12-25).
     This file upgrades ApplicationsAudit's shell_capacity from DEFINED to COUNTED. *)
 
 Print Assumptions shell_capacity_2n2.

@@ -2,7 +2,7 @@
        Riemann^r_smn  ->  Ricci_mn  ->  scalar R,  and the Einstein tensor  G_mn = R_mn - (1/2) g_mn R
        as a DERIVED indexed object — with trace-reversal  tr(G) = -R  (D=4)  and  vacuum  G=0 <-> Ricci-flat.
 
-    WHAT THE REPO HAS (surveyed): EinsteinTensorProcess.v (scalar G(K) ~ 2M/r^3), DiscreteGaussBonnet.v
+    WHAT THE REPO HAS (surveyed): EinsteinTensorProcess.v (scalar G(K) ~ 2M/r^3; removed 2026-12-25), DiscreteGaussBonnet.v
     (scalar curvature), Regge deficit (scalar).  GAP: NO indexed Ricci/Einstein tensor, no Riemann->Ricci
     contraction, no trace-reversal.  This lifts gravity = Rule from the Sym^2 SCHEME (H3) to an indexed
     tensor built by contraction.

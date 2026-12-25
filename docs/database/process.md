@@ -2,7 +2,7 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**375 files / 6126 Qed.** Score distribution: s5=0 / s4=18 / s3=162 / s2=140 / s1=41 / s0=14
+**366 files / 6088 Qed.** Score distribution: s5=0 / s4=18 / s3=161 / s2=138 / s1=35 / s0=14
 
 ---
 
@@ -1814,40 +1814,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #730 - `src/process/ProcessContinuumArgument.v` - score 3 (new-framing)
-
-**Статус континуального предела Редже: решёточные значения доказаны, Σ→∫ не доказан; P4 растворяет вопрос**
-
-- **Topic.** Фиксирует, что именно доказано точно на решётке (deficit_angle 6=0 плоско; Шварцшильд f(r)=1#3; прецессия=33#350; отклонение света=1#50) и что НЕ доказано (общий континуальный предел Σ deficit·area → ∫R√g); под P4 решётка трактуется как сама физика, что растворяет вопрос о пределе.
-- **Role.** Честный статус-файл регговской ветки процессной гравитации. Импортирует process.ProcessSchwarzschildRegge, ProcessRegge, ProcessGravRedshift, ProcessPrecession, ProcessLightDeflection. Терминальный: собирает уже доказанные значения и явно очерчивает границу доказанного.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; process.ProcessCore; process.ProcessSchwarzschildRegge; process.ProcessRegge; process.ProcessGravRedshift; process.ProcessPrecession; process.ProcessLightDeflection
-- **E/R/R.** _Elements:_ конкретные рациональные решёточные значения: deficit_angle 6=0, time_dilation_factor 5 1 14=1#3, precession_per_orbit 5 1 999=33#350, light_deflection 5 1 999=1#50; deficit_density (L1+P4). _Roles:_ deficit_angle = роль кривизны на вершине; deficit_density = роль плотности кривизны (дефицит/площадь); валентность 6=плоско, 5=положительная кривизна. _Rules:_ L5: deficit_density = deficit_angle/area; плоско (валентность 6) ⟹ плотность 0; валентность 5 ⟹ плотность >0; решёточные формулы ОТО воспроизводятся как рациональные равенства. _P4:_ ЯВНЫЙ P4-ход файла: «решётка ЕСТЬ физика» — континуальный предел Σ deficit·area→∫R√g НЕ нужно доказывать, ибо завершённый континуум — не объект теории; конечная решётка как процесс-арена растворяет вопрос о пределе (финитная актуальность вместо завершённой бесконечности).
-- **Classical counterpart.** Континуальный предел регговской (симплициальной) гравитации: Σ deficit·area → ∫R√g d⁴x (формула Редже для скаляра кривизны как предел дефицитов углов). Конкретные формулы — Шварцшильд f(r), прецессия 6πM/r, отклонение света 4M/r — классическая ОТО. Файл НЕ доказывает континуальный предел; он доказывает РЕШЁТОЧНЫЕ значения на конкретных точках и объявляет, что под P4 решётка ЕСТЬ физика, растворяя вопрос о пределе.
-- **Tags.** process, regge-calculus, continuum-limit, GR, schwarzschild, deficit-angle, P4-dissolution, honest-ledger, new-framing
-- **Notes.** Нет STATUS-заголовка с числом Qed; actual 4 Qed (Grep 'Qed.'). 6 top-level decls, из них 2 Definitions (deficit_density, continuum_count) без Qed → 4 совпадает. 0 собственных axioms. Файл сам ЯВНО маркирует границу ('WHAT IS NOT PROVED: general Σ deficit·area → ∫R√g') — образец честности, НЕ over-branding, несмотря на слово 'continuum' в имени.
-
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `proved_formulas` | Theorem | ★ что доказано ТОЧНО на решётке: плоско ∧ Шварцшильд 1#3 ∧ прецессия 33#350 ∧ отклонение света 1#50 |
-| `deficit_density` | Definition | плотность кривизны = deficit_angle valence / area |
-| `density_flat` | Lemma | deficit_density 6 1 == 0 (плоское пространство, валентность 6) |
-| `density_positive_v5` | Lemma | 0 < deficit_density 5 1 (положительная кривизна, валентность 5) |
-| `continuum_status` | Theorem | ★ статус: плотность=0 при v=6 ∧ >0 при v=5 (дефицит угла = кривизна) |
-| `continuum_count` | Definition | счётчик =5 (число воспроизведённых решёточных формул) |
-
-**Key lemmas (deep):**
-
-- **`proved_formulas`** - Честный реестр доказанного: конъюнкция четырёх ТОЧНЫХ рациональных равенств на конкретных решёточных точках — плоскостность (deficit_flat), шварцшильдовский фактор f(r)=1#3 (dilation_at_15), прецессия 33#350 (precession_at_1000), отклонение света 1#50 (deflection_at_1000). Все — exact на уже доказанные в импортируемых файлах леммы. Ценность не в новом выводе, а в ЯВНОМ разграничении: эти точечные значения доказаны, а общий континуальный предел Σ→∫ (комментарий ниже) — нет. _(regge-calculus, exact-lattice-values, honest-ledger, GR)_
-- **`continuum_status`** - Капстоун-наблюдение: дефицит угла на вершине = кривизна, операционализированный как deficit_density = deficit_angle/area — нулевая при валентности 6 (плоско) и положительная при валентности 5. Это и есть P4-разрешение: вместо доказательства предела Σ deficit·area→∫R√g d⁴x файл утверждает «решётка ЕСТЬ физика», и плотность дефицита НА РЕШЁТКЕ играет роль кривизны. Честно: это растворение вопроса, а не его решение; общий предел остаётся недоказанным. _(deficit-curvature, P4-dissolution, continuum-limit, honest-residue)_
-
-**Uniqueness - score 3 (new-framing).** Честный статус-файл регговской гравитации: точные решёточные значения (Шварцшильд/прецессия/отклонение света как рациональные равенства) доказаны, а общий континуальный предел Σ deficit·area→∫R√g ЯВНО объявлен недоказанным и растворён P4-ходом «решётка есть физика» (deficit_density на вершине = кривизна).
-> _Caveat:_ Точечные формулы — классическая ОТО (Шварцшильд, 6πM/r, 4M/r), доказаны exact на импортируемые леммы; континуальный предел Редже Σ→∫ НЕ доказан (явный комментарий 'WHAT IS NOT PROVED'). 'Растворение' под P4 — философский ход, не вывод предела. Ценность — честное разграничение доказанного/недоказанного. Заголовок Qed не указан; фактически 4 Qed.
-
----
-
 ## #731 - `src/process/ProcessContinuumGapConnection.v` - score 0 (infrastructure)
 
 **Phase-G2 bridge: re-export 8 continuum-gauge modules into the process namespace (aliases only)**
@@ -2194,39 +2160,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 3 (new-framing).** Плотность энергии вакуума оформлена как убывающий конечный RealProcess в размере решётки K; проблема 10^120 переформулирована как снятие расходимости финитизацией P4 (E_vac конечна, плотность мала, НЕ ноль и НЕ конкретное значение).
 > _Caveat:_ Известная физика (UV-обрезание решёткой делает E_vac конечной). НЕ выводит наблюдаемую Lambda — это честно НЕ claimed. Убывание плотности проверено на 2 точках (K=2 vs 5), не доказано как монотонность; cc_finite_at_every_step тривиально (всякое Q есть num#den). Заголовок '~16 Qed' приблизителен, фактически 14.
-
----
-
-## #738 - `src/process/ProcessCoulombConnection.v` - score 1 (exposition)
-
-**Hydrogen spectrum at K=3 from the lattice; P3 base 1/3 contrasted with Coulomb 1/n^2**
-
-- **Topic.** A short bridge: re-exports three K=3 scaled hydrogen energies and two centrifugal values from the experimental Coulomb modules, and contrasts the P3 base-1/3 powers against Coulomb 1/n^2 (matches n=2 as 1/9, fails n=4 as 1/16).
-- **Role.** Thin connector between process/ and the experimental/ Coulomb line. Imports experimental.CoulombFull3D and experimental.LambShiftTower (consumes scaled_energy_3d, centrifugal_scaled and their value lemmas); not reused downstream — pure aggregation.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; process.ProcessCore; experimental.CoulombFull3D; experimental.LambShiftTower
-- **E/R/R.** _Elements:_ конкретные рациональные энергии scaled_energy_3d(3,n,l): -7/32, 1/32, -3/32; центробежные 1/4, 3/4; степени базы 1/3. _Roles:_ scaled_energy играет роль уровня водородного спектра при K=3; база P3=1/3 — роль масштаба, сравниваемая с кулоновским 1/n^2. _Rules:_ энергии = заимствованные значения из CoulombFull3D; контраст (1/3)^2 = 1/9 (совпадает с n=2), (1/3)^3 != 1/16 (не совпадает с n=4). _P4:_ при K=3 спектр — конечный набор рациональных Element; файл не разворачивает процесс, а фиксирует одну решёточную точку (K=3) — Element-срез, без явного роль-предела.
-- **Classical counterpart.** Спектр атома водорода: уровни E_n = -Ry/n^2 (Бор/Шрёдингер), центробежный барьер l(l+1)/2r^2. ОТЛИЧИЕ: значения берутся из решёточной модели CoulombFull3D при фиксированном K=3 (масштабированные рациональные дроби типа -7/32), а сравнение базы P3=1/3 со степенями 1/n^2 — эвристическое; файл сам доказывает, что совпадение лишь частичное (n=2 да, n=4 нет). Нового результата нет — агрегация + один честный no-go.
-- **Tags.** process, coulomb, hydrogen, bridge, re-export, honest-mismatch, experimental-link
-- **Notes.** Импортирует НЕ из process/, а из experimental/ (CoulombFull3D, LambShiftTower) — кросс-кластерный мост. Самый короткий из пяти (5 деклараций, 4 Qed). coulomb_count := 5 — счётчик-метаданные, не теорема.
-
-**Lemmas (5):**
-
-| name | kind | role |
-|---|---|---|
-| `hydrogen_spectrum_K3` | Theorem | ★ три уровня при K=3: E(3,0,0)=-7/32, E(3,0,1)=1/32, E(3,1,0)=-3/32 (реэкспорт) |
-| `one_third_squared` | Lemma | (1/3)*(1/3) = 1/9 — P3-квадрат совпадает с кулоновским n=2 |
-| `one_third_cubed_ne_1_16` | Lemma | ★ ~((1/3)^3 = 1/16): P3-куб НЕ совпадает с кулоновским n=4 (честное несовпадение) |
-| `centrifugal_values` | Theorem | центробежные значения centrifugal_scaled(3,0,1)=1/4, (3,0,2)=3/4 (реэкспорт) |
-| `coulomb_count` | Definition | счётчик := 5 (метаданные) |
-
-**Key lemmas (deep):**
-
-- **`one_third_cubed_ne_1_16`** - Самая честная строка файла: явно доказывает НЕРАВЕНСТВО (1/3)^3 != 1/16, то есть степени базы P3=1/3 НЕ воспроизводят кулоновский спектр 1/n^2 вне n=2. Это редкий случай, где файл формально фиксирует ГРАНИЦУ совпадения модели с данными (а не только успехи) — анти-оверклейм встроен как лемма. _(honest-mismatch, coulomb, P3-base)_
-- **`hydrogen_spectrum_K3`** - Реэкспорт-агрегатор: собирает три уровня scaled_energy_3d при K=3 в одну конъюнкцию через exact <lemma> из CoulombFull3D. Содержания не добавляет (значения выведены в experimental/), служит точкой связи process<->experimental. Честно: вся числовая работа сделана в импортируемых файлах. _(re-export, bridge, spectrum)_
-
-**Uniqueness - score 1 (exposition).** Реэкспорт трёх K=3 водородных уровней и центробежных значений + честная фиксация, что степени базы P3=1/3 воспроизводят кулоновский спектр только при n=2, но не n=4.
-> _Caveat:_ Чистая агрегация: вся числовая работа в experimental.CoulombFull3D / LambShiftTower. Связь P3=1/3 <-> 1/n^2 эвристична и подтверждена лишь в одной точке (n=2); n=4 явно НЕ совпадает. coulomb_count — метаданные. Содержательно тонкий мост, не самостоятельный результат.
 
 ---
 
@@ -3017,44 +2950,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 3 (new-framing).** Дискретная/DFT-ортогональность доказана как конечная 0-аксиомная ℚ-теорема из ТРЁХ явно поименованных root-of-unity гипотез — резко локализуя, где лежит трансцендентная тригонометрическая граница P4 (построение sin/cos/e^{2πik/N} не пересекается).
 > _Caveat:_ Сама ортогональность Σχ_kχ_{k'}=N·[k≡k'] — классический факт Фурье-анализа на Z/N. Файл НЕ строит характеры и НЕ доказывает, что e^{2πik/N}/cos/sin удовлетворяют гипотезам — это вынесено в посылки (требует ℂ/трансцендентного анализа). Ценность — изоляция границы, не новая теорема; абстрактный χ:nat→nat→Q ничем не реализован.
-
----
-
-## #756 - `src/process/ProcessDMCrossSection.v` - score 1 (exposition)
-
-**Gravitational-DM direct-detection cross-section as a Q monomial; one-point undetectability proxy**
-
-- **Topic.** Defines sigma_DM(kappa,m_DM,m_N) = kappa^2 m_DM^2 m_N^2 * (7/22) as a hidden gravitational-only Role, evaluates it at the lattice point (1/10,1/3,1) = 7/19800, and states a toy 'undetectable' bound sigma < 1/1000.
-- **Role.** Leaf phenomenology file in the BSM physics wave. Imports process.ProcessCore + process.ProcessRegge (for the m_top/3^L mass ladder context); not reused by other files — a terminal prediction note.
-- **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; process.ProcessCore; process.ProcessRegge
-- **E/R/R.** _Elements:_ конкретные числа kappa, m_DM, m_N над Q; одна решёточная точка (1/10,1/3,1); масс-кандидаты m_top/3^L. _Roles:_ тёмная материя = скрытая Роль, взаимодействующая только гравитационно; sigma_DM = роль-наблюдаемая (сечение) этой Роли. _Rules:_ sigma = kappa^2*m_DM^2*m_N^2*(7/22) — фиксированный рациональный моном (7/22 заменяет 1/pi); вычисление ring/lra в одной точке. _P4:_ сечение — конечно вычислимая Element-величина в каждой точке; «ненаблюдаемость» = одно числовое неравенство 7/19800 < 1/1000, НЕ предельный/role-limit факт; физический масштаб (10^-76 vs 10^-48) лишь в комментарии, не формализован.
-- **Classical counterpart.** Direct-detection cross-section scaling sigma ~ kappa^2 m_DM^2 m_N^2 (spin-independent WIMP-nucleon scattering, e.g. LZ/XENON exclusion plots) is standard particle phenomenology; here it is just a closed-form Q monomial with a fixed numeric factor 7/22 (a rational stand-in for 1/pi) evaluated at one lattice point — NO scattering theory, NO cross-section derivation.
-- **Tags.** dark-matter, phenomenology, cross-section, P4, Q-arithmetic, BSM, leaf
-- **Notes.** No STATUS header in file. Actual Qed = 5; the internal Definition dm_count := 6 is a hand-count of declarations, not a Qed claim, so no header-vs-actual Qed drift is recorded. Own axioms/Parameters: 0.
-
-**Lemmas (10):**
-
-| name | kind | role |
-|---|---|---|
-| `dm_cross_section` | Definition | sigma = kappa*kappa*m_DM*m_DM*m_N*m_N*(7/22) — рациональный моном сечения |
-| `dm_sigma_at_lattice` | Lemma | значение в точке (1/10,1/3,1) = 7/19800 (ring) |
-| `dm_sigma_positive` | Lemma | sigma в этой точке > 0 |
-| `dm_sigma_lt_1_1000` | Lemma | ★ sigma в точке < 1/1000 — игрушечная «ненаблюдаемость» |
-| `dm_mass_L1` | Definition | масс-кандидат m_top/3 = 1/3 (~58 GeV) |
-| `dm_mass_L2` | Definition | масс-кандидат m_top/9 = 1/9 (~19 GeV) |
-| `dm_mass_L3` | Definition | масс-кандидат m_top/27 = 1/27 (~6.4 GeV) |
-| `dm_hierarchy` | Lemma | L3 < L2 < L1 — порядок масс-лестницы 3^L |
-| `dm_analysis` | Theorem | сводка: значение 7/19800 и оценка < 1/1000 |
-| `dm_count` | Definition | внутренний счётчик = 6 (не Qed) |
-
-**Key lemmas (deep):**
-
-- **`dm_sigma_lt_1_1000`** - Единственная «предсказательная» строка файла: при лаб-выборе (kappa,m_DM,m_N)=(1/10,1/3,1) рациональное сечение 7/19800 меньше 1/1000. Это lra-неравенство над одной точкой, выдаваемое за прогноз «гравитационная ТМ не детектируется прямым поиском». Честно: настоящий аргумент (kappa~10^-38 -> sigma~10^-76 << LZ 10^-48) живёт ТОЛЬКО в комментарии; формализован игрушечный порог 1/1000, не физический. _(prediction, one-point, Q-arithmetic, former-name-over-branding)_
-- **`dm_cross_section`** - Сечение задано как замкнутый рациональный моном с множителем 7/22 (= рациональная аппроксимация 1/pi). Никакой теории рассеяния: это масштабная формула sigma ~ kappa^2 m_DM^2 m_N^2, переписанная как Q-выражение для ring/lra. Element-сторона границы: всё конечно вычислимо. _(cross-section, monomial, rational-pi)_
-
-**Uniqueness - score 1 (exposition).** Гравитационно-скрытая Роль ТМ получает замкнутое рациональное сечение, вычисляемое в одной точке, с игрушечной оценкой ненаблюдаемости.
-> _Caveat:_ Стандартное масштабирование sigma~kappa^2 m^2 (прямой поиск WIMP); множитель 7/22 — рац. подмена 1/pi, точка одна, порог 1/1000 искусственный. Реальный физ-аргумент (10^-76 vs LZ 10^-48) лишь в комментарии. Без заголовка STATUS; dm_count=6 — внутренняя константа.
 
 ---
 
@@ -6125,45 +6020,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #823 - `src/process/ProcessGravRedshift.v` - score 2 (methods)
-
-**Gravitational redshift / time dilation on the Regge-Schwarzschild shell lattice**
-
-- **Topic.** Sets the time-dilation factor equal to the Schwarzschild factor f = 1 - 2M/r on a discrete shell radius r = ℓ(k+1), then evaluates it at four shells (horizon f=0, then 1/3, 1/2, 9/10) and proves the profile is monotone increasing with distance and bounded in (0,1) outside the horizon.
-- **Role.** Small leaf application of the Schwarzschild-Regge sub-tower. Imports process.ProcessCore and process.ProcessSchwarzschildRegge (schwarzschild_factor, shell_radius). Not reused; ends with decorative grav_redshift_count := 10.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; process.ProcessCore; process.ProcessSchwarzschildRegge
-- **E/R/R.** _Elements:_ конкретные Q-значения фактора на оболочках: 0, 1/3, 1/2, 9/10; параметры M=5, ℓ=1, индекс оболочки k. _Roles:_ time_dilation_factor = роль «темп часов» относительно бесконечности; оболочка k = роль дискретной радиальной координаты. _Rules:_ f = 1 − 2M/r, r = ℓ(k+1) (shell_radius); на горизонте 2M=r ⟹ f=0 (часы стоят); f→1 при r→∞. _P4:_ ОснованиеP4: радиус дискретен (оболочки k=0,1,2,…), поэтому каждое значение f — Element (точное рациональное на сетке), а непрерывный профиль f(r) = процесс/предел; горизонт f=0 — конкретная вычислимая точка, не сингулярный role-limit.
-- **Classical counterpart.** Schwarzschild gravitational time dilation / redshift f = 1 - 2GM/(c²r) (Pound-Rebka 1959, GPS clock correction) — the file itself notes the formula is IDENTICAL in Planck units. Difference: only the radius is discretized into shells r = ℓ(k+1); the factor and all four sample values are the textbook expression evaluated at chosen k. No deviation from GR is derived; the horizon f=0 is the standard r=2M, here landing on lattice node k=9.
-- **Tags.** redshift, time-dilation, schwarzschild, regge, GPS, exposition, process
-- **Notes.** No STATUS Qed header; decorative tail grav_redshift_count := 10 disagrees with actual Qed = 9 (counted). 0 own axioms.
-
-**Lemmas (11):**
-
-| name | kind | role |
-|---|---|---|
-| `time_dilation_factor` | Definition | f(M,ℓ,k) := schwarzschild_factor M ℓ k = 1−2M/r |
-| `dilation_at_horizon` | Lemma | f(5,1,9)=0 — горизонт (r=10ℓ, 2M=10): время останавливается |
-| `dilation_at_15` | Lemma | f(5,1,14)=1/3 (r=15ℓ) |
-| `dilation_at_20` | Lemma | f(5,1,19)=1/2 (r=20ℓ) |
-| `dilation_at_100` | Lemma | f(5,1,99)=9/10 (r=100ℓ) |
-| `dilation_increases` | Lemma | f(15ℓ) < f(20ℓ): меньше гравитации ⟹ ближе к 1 |
-| `dilation_increases_2` | Lemma | f(20ℓ) < f(100ℓ) (продолжение монотонности) |
-| `dilation_lt_1` | Lemma | f(15ℓ) < 1: гравитация замедляет время вне горизонта |
-| `dilation_pos` | Lemma | 0 < f(15ℓ): вне горизонта время идёт |
-| `dilation_profile` | Theorem | ★ полный профиль: f = 0, 1/3, 1/2, 9/10 на четырёх оболочках |
-| `grav_redshift_count` | Definition | декоративный счётчик := 10 (НЕ совпадает с фактическими 9 Qed) |
-
-**Key lemmas (deep):**
-
-- **`dilation_at_horizon`** - Концептуально самое содержательное: на оболочке k=9 (r=10ℓ, 2M=10) фактор f=0 — часы останавливаются точно на горизонте, вычислено как ТОЧНОЕ рациональное 0 простым field. Это горизонт как Element-точка дискретной сетки, а не как предел/сингулярность. Доказательство тривиально (field после раскрытия shell_radius), но наблюдение — что горизонт попадает на узел решётки — и есть P4-поворот. _(horizon, time-dilation, exact-rational, P4)_
-- **`dilation_profile`** - Капстоун = таблица из четырёх точных рациональных значений f∈{0,1/3,1/2,9/10} плюс монотонность. Физически это в точности GPS/Pound-Rebka формула 1−2GM/c²r в планковских единицах (файл это явно отмечает). Никакой новой физики: проверяемая стандартная формула, оценённая на конкретной сетке; ценность нулевая сверх «формула даёт рациональные значения на дискретных оболочках». _(redshift, schwarzschild, GPS, exposition)_
-
-**Uniqueness - score 2 (methods).** Гравитационное замедление времени f=1−2M/r на дискретной Regge-Schwarzschild оболочечной сетке: четыре точных рациональных значения + монотонность + горизонт f=0 как узел решётки (Element-точка, не сингулярность).
-> _Caveat:_ Полностью классическая формула (GPS/Pound-Rebka), сам файл признаёт «SAME formula / IDENTICAL in Planck units». Ново лишь то, что радиус взят на дискретной сетке и значения оказываются рациональными — экспозиция стандартной GR, не новый результат. ДРЕЙФ: grav_redshift_count:=10 при фактических 9 Qed.
-
----
-
 ## #824 - `src/process/ProcessGravWave.v` - score 3 (new-framing)
 
 **Gravitational waves on flat 3+1D Regge: 10-4-4=2 polarizations, h+ and h× orthogonal**
@@ -6303,36 +6159,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #827 - `src/process/ProcessGRObservables.v` - score 1 (exposition)
-
-**GR observables ledger: one theorem bundling 7 verified Q-values (time dilation, GW speed, polarizations, Hawking T, deficit)**
-
-- **Topic.** Aggregates GR predictions proved across the process/ GR files into two summary theorems: gr_observables (time-dilation f=1−2M/r at three radii = 1/3,1/2,9/10 plus horizon f=0, GW/EM speed ratio 1, 2 polarizations via 10−4−4, flat deficit 0, Hawking T>0) and gr_cosmology (spectral index n_s=287/288, tensor-to-scalar r=1/36 < 36/1000).
-- **Role.** Pure aggregation node of the process/ GR sub-cluster. Imports ProcessCore plus seven GR providers (ProcessGravRedshift, ProcessGWSpeed, ProcessGravWave, ProcessBlackHole, ProcessRegge, ProcessSchwarzschildRegge, ProcessSpectralIndex) and discharges every conjunct by `exact <imported lemma>`. No new lemma; nothing reuses it (terminal summary).
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; ToS: process.ProcessCore; process.ProcessGravRedshift; process.ProcessGWSpeed; process.ProcessGravWave; process.ProcessBlackHole; process.ProcessRegge; process.ProcessSchwarzschildRegge; process.ProcessSpectralIndex
-- **E/R/R.** _Elements:_ конкретные рациональные значения наблюдаемых: time_dilation_factor 5 1 r, gw_em_ratio, deficit_angle 6, hawking_temperature 5, spectral_index, tensor_to_scalar. _Roles:_ файл играет роль реестра/витрины (ledger): собирает уже доказанные значения из семи провайдеров в одну таблицу-теорему; каждое значение — наблюдаемая-свидетель. _Rules:_ конъюнкция фактов, разряжаемая `exact <импортированная лемма>`; ни одного нового вывода — только пересборка. _P4:_ все наблюдаемые — точные конечные рациональные числа на конкретных параметрах (M=5 и т.п.): P4-витрина 'наблюдаемое = конечно-вычислимое значение', континуум не нужен; n_s=287/288 честно помечен как 3% от данных.
-- **Classical counterpart.** All entries mirror textbook Schwarzschild/FRW GR: gravitational time dilation f=1−2GM/(c²r), GW speed c_gw=c (GW170817, \|c_gw/c−1\|<10⁻¹⁵), 2 TT polarizations, Hawking temperature T_H=1/(8πM), zero deficit for a flat (valence-6) Regge vertex, and inflationary n_s≈0.965, r<0.036. NEW here is nothing mathematical — the file only collects values proved in sibling files into one Q-valued ledger; differences are the chosen unphysical κ and the rational approximations (n_s 287/288 is ~3% from data, flagged honestly).
-- **Tags.** process, gr, ledger, aggregation, cosmology, exact-Q, branding-watch
-
-**Lemmas (3):**
-
-| name | kind | role |
-|---|---|---|
-| `gr_observables` | Theorem | ★ реестр: 7 конъюнктов — дилатация 1/3,1/2,горизонт=0; gw_em_ratio=1; 2 поляризации (n_metric−4−4=2); deficit=0; Hawking T>0 |
-| `gr_cosmology` | Theorem | космология: spectral_index=287/288 ∧ tensor_to_scalar=1/36 ∧ r<36/1000 (в пределах наблюдательной границы) |
-| `gr_observables_count` | Definition | счётчик-метка := 2 (число теорем-реестров в файле) |
-
-**Key lemmas (deep):**
-
-- **`gr_observables`** - Капстоун-витрина: конъюнкция из семи уже доказанных значений GR, каждое разряжено одним `exact` (dilation_at_15/20/horizon, gw_equals_em, gw_dof, deficit_flat, hawking_positive). Содержательно ноль нового — это сводная таблица. Честность: значения (f=1−2M/r=9/10 при M=5,r=100; 2 поляризации; deficit=0) совпадают с точными классическими GR-формулами в шапке файла, а n_s=287/288 ('3% off') и r=1/36 ('within bound') помечены как приближения — без оверклейма. _(ledger, aggregation, gr, exact-Q)_
-- **`gr_cosmology`** - Второй реестр (инфляционные наблюдаемые): n_s=287/288≈0.9965 против измеренного 0.965 (расхождение ~3%, открыто отмечено в комментарии) и r=1/36 как 'в пределах границы <0.036'. Это сравнение-с-данными, а не вывод: оба значения берутся exact из ProcessSpectralIndex. Полезно как честная инвентаризация, но обрамление '★★★ GR VERIFIED OBSERVABLES ★★★' слегка завышает (n_s заметно мимо). _(cosmology, spectral-index, branding-watch, data-comparison)_
-
-**Uniqueness - score 1 (exposition).** Единая машинно-проверенная витрина-реестр GR-наблюдаемых: семь точных рациональных значений (дилатация, скорость ГВ, поляризации, Hawking, deficit) + две космологические величины в одной паре теорем.
-> _Caveat:_ Чистая агрегация: 0 новых лемм, каждый конъюнкт = `exact` импортированной леммы; все значения классические (Шварцшильд/FRW). Заголовок '★★★ GR VERIFIED OBSERVABLES ★★★' с литературным сравнением слегка завышает — n_s=287/288 на ~3% мимо данных (честно отмечено в комментарии).
-
----
-
 ## #828 - `src/process/ProcessGronwall.v` - score 3 (new-framing)
 
 **Discrete Grönwall inequality as an envelope process; the substantive analysis file of the trio**
@@ -6441,34 +6267,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 3 (new-framing).** Z, Q и свободная группа как восходящие процессы конечных приближений (потенциальная бесконечность P4): монотонные уровни, замыкание-с-ценой (сумма → уровень 2n / квадратично), элемент-как-Cauchy-процесс.
 > _Caveat:_ Классика: эти группы суть индуктивные пределы (колимиты) конечных приближений; вложение Z/Q в R постоянными последовательностями стандартно. Ново только P4-прочтение и учёт 'замыкание стоит уровень'. Свободная группа покрыта лишь монотонностью ГРУБОЙ верхней границы числа слов (без редукции, без точного счёта, без групповой операции на словах). Все объявления без аксиом.
-
----
-
-## #830 - `src/process/ProcessGRSynthesis.v` - score 1 (exposition)
-
-**Complete GR summary: one theorem bundling 6 observables (dilation, GW speed, precession, deflection, deficit, Friedmann)**
-
-- **Topic.** A single capstone theorem gr_six_equalities chaining six GR results — time dilation f=1−2M/r (=1/3), GW speed ratio 1, Mercury precession 6πM/r (=33/350), light deflection 4M/r (=1/50), flat Regge deficit 0, and the Friedmann relation 8π·ρ0(H)/3 = H² with π≈22/7 — each discharged by `exact` from a provider file, plus an explicit honest-limitations comment.
-- **Role.** Top-of-cluster narrative summary ('GR FROM THEORY OF SYSTEMS', the chain A=∃→P3→metric→Regge→Einstein). Imports ProcessCore plus six providers (ProcessGravRedshift, ProcessGWSpeed, ProcessPrecession, ProcessLightDeflection, ProcessFriedmann, ProcessRegge). One Qed, no new lemma; terminal exposition node.
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; ToS: process.ProcessCore; process.ProcessGravRedshift; process.ProcessGWSpeed; process.ProcessPrecession; process.ProcessLightDeflection; process.ProcessFriedmann; process.ProcessRegge
-- **E/R/R.** _Elements:_ конкретные рациональные значения: time_dilation_factor 5 1 14=1/3, precession_per_orbit 5 1 999=33/350, light_deflection=1/50, gw_em_ratio=1, deficit_angle 6=0, friedmann_rho0. _Roles:_ файл играет роль итогового нарратива/синтеза цепочки A=∃→P3→метрика→Регге→Эйнштейн; каждая величина — наблюдаемая-свидетель вывода GR. _Rules:_ конъюнкция шести фактов, разряжаемая `exact <импортированная лемма>`; нового вывода нет — пересборка с честной шапкой ограничений. _P4:_ все шесть наблюдаемых — точные конечные рациональные значения на конкретных параметрах (M=5, r≈999): P4-витрина 'GR-предсказание = конечно-вычислимая величина'; континуальный предел и физическое κ честно вынесены в LIMITATIONS.
-- **Classical counterpart.** Textbook Schwarzschild/FRW GR: gravitational time dilation 1−2M/r, perihelion precession Δφ=6πGM/(c²r) per orbit (Mercury), Einstein/Eddington light deflection 4GM/(c²r), c_gw=c, flat-vertex zero deficit, and the Friedmann equation H²=8πGρ/3. NEW is nothing mathematical — the file only assembles values proved in sibling process/ files into one summary; it differs from the classical statements by the chosen unphysical κ=1/10, strong-field radii, the rational π≈22/7 (0.04% error), and the absence of a formalized continuum limit (all stated explicitly in the file's LIMITATIONS note).
-- **Tags.** process, gr, synthesis, ledger, cosmology, exact-Q, honest-limitations
-
-**Lemmas (2):**
-
-| name | kind | role |
-|---|---|---|
-| `gr_six_equalities` | Theorem | ★ синтез: 6 конъюнктов — дилатация 1/3; gw_em_ratio=1; прецессия 33/350; отклонение света 1/50; deficit=0; Фридман 8π·ρ0/3=H² |
-| `gr_synthesis_count` | Definition | счётчик-метка := 1 (число теорем-синтезов) |
-
-**Key lemmas (deep):**
-
-- **`gr_six_equalities`** - Единственная теорема и капстоун всей process/ GR-цепочки: шесть наблюдаемых GR в одной конъюнкции, каждая разряжена одним `exact` (dilation_at_15, gw_equals_em, precession_at_1000, deflection_at_1000, deficit_flat, friedmann_consistent). Содержательно ноль нового — сводка. Отличается от ProcessGRObservables набором величин: добавляет прецессию Меркурия 6πM/r и отклонение света 4M/r (формулы Эйнштейна/Эддингтона) и Фридмана. Ценен честной шапкой LIMITATIONS: κ=1/10 нефизично (физ. ≈10⁻³⁸), сильное поле r/M≈3-20, континуальный предел не формализован, π≈22/7 (0.04% ошибки) — это образец non-overclaim. _(synthesis, capstone, ledger, honest-limitations)_
-
-**Uniqueness - score 1 (exposition).** Единая машинно-проверенная сводка вывода GR из ToS: шесть наблюдаемых (дилатация, скорость ГВ, прецессия, отклонение света, deficit, Фридман) в одной теореме с явной цепочкой A=∃→P3→метрика→Регге→Эйнштейн.
-> _Caveat:_ Чистая агрегация: 1 теорема, каждый конъюнкт = `exact` импортированной леммы; все формулы классические (Шварцшильд/FRW/Эддингтон). НЕ оверклейм — файл сам перечисляет ограничения (κ=1/10 нефизично, сильное поле, континуальный предел не формализован, π≈22/7). Ценность чисто экспозиционная/нарративная.
 
 ---
 
@@ -8108,42 +7906,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 3 (new-framing).** Причинная структура (timelike/null/spacelike, конус света, no-FTL) ВЫВЕДЕНА из знаковой E/R/R-метрики конечной решётки над Q, а не постулирована как в СТО; трихотомия исчерпывающа и разрешима, конус света предъявлен как растущий процесс (P4).
 > _Caveat:_ Минковская причинная классификация, Лоренц-инвариантность ds^2 и предел c классичны; сама spacetime_interval-машинерия в импортируемых файлах. Несколько теорем (time_edge_is_timelike, empty_path_is_null, edge_types_decidable, edge_types_exhaustive) доказывают лишь простые сопутствующие факты, а не полные утверждения из своих заголовков-комментариев.
-
----
-
-## #871 - `src/process/ProcessLightDeflection.v` - score 1 (exposition)
-
-**Light deflection delta-theta = 4M/r as concrete Q-evaluations on the Schwarzschild-Regge shell**
-
-- **Topic.** Defines light_deflection M ell k = 4*M / shell_radius ell k (the GR coefficient 4, twice Newtonian) and evaluates it at three concrete shell radii (15, 100, 1000 in units of ell), showing positivity and monotone decay with distance.
-- **Role.** Leaf application of the process spacetime stack. Imports process.ProcessCore + process.ProcessSchwarzschildRegge (for shell_radius). Not reused by other files (terminal demo); no exported general lemma.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; process.ProcessCore; process.ProcessSchwarzschildRegge
-- **E/R/R.** _Elements:_ конкретные радиусы оболочек shell_radius ell k (= ell*(k+1)); фиксированные рациональные значения M=5, ell=1. _Roles:_ light_deflection — роль-функция отклонения; коэффициент 4 = роль (GR-предсказание, вдвое больше ньютоновского 2). _Rules:_ delta-theta = 4M / r, где r = shell_radius; убывание с расстоянием как правило (deflection_decreasing). _P4:_ никакого предела не достигается: каждое отклонение — конечная рациональная величина при конечном k (Element). Формула 4M/r вычисляется точно над Q; никакой завершённой бесконечности — чисто P4-финитные вычисления.
-- **Classical counterpart.** Einstein/Schwarzschild light bending delta-theta = 4GM/(c^2 b) (Eddington 1919). Здесь воспроизводится ТОЛЬКО функциональная форма 4M/r на дискретной Schwarzschild-Regge оболочке как точные Q-значения в трёх точках; коэффициент 4 и закон 1/r ПОСТУЛИРОВАНЫ (взяты из ОТО), не выведены, и сравнение с данными остаётся в комментарии.
-- **Tags.** process, spacetime, gravity, GR, concrete-eval, over-branding, leaf
-- **Notes.** Нет STATUS-заголовка с числом Qed; присутствует саморекламная константа deflection_count := 7%nat, тогда как фактических Qed — 6. Солнечная 'верификация' (1.75 arcsec) только в комментарии, не формализована.
-
-**Lemmas (8):**
-
-| name | kind | role |
-|---|---|---|
-| `light_deflection` | Definition | delta-theta = 4*M / shell_radius ell k_min (GR-коэффициент 4) |
-| `deflection_at_15` | Lemma | при r=15ell: delta-theta == 4/3 (сильная гравитация), доказано field |
-| `deflection_at_100` | Lemma | при r=100ell: delta-theta == 1/5 |
-| `deflection_at_1000` | Lemma | при r=1000ell: delta-theta == 1/50 |
-| `deflection_pos` | Lemma | 0 < delta-theta при r=100ell (положительность) |
-| `deflection_decreasing` | Lemma | delta-theta(100) > delta-theta(1000) — убывание с расстоянием |
-| `deflection_verified` | Theorem | ★ конъюнкция трёх конкретных значений (4/3, 1/5, 1/50) |
-| `deflection_count` | Definition | счётчик = 7%nat (саморекламная константа; фактически 6 Qed) |
-
-**Key lemmas (deep):**
-
-- **`deflection_verified`** - Это НЕ теорема, а конъюнкция трёх рациональных вычислений 4M/r при M=5, ell=1, r in {15,100,1000}, доказанная exact из трёх field-лемм. Содержательное ядро — выбор коэффициента 4 (GR, не 2 Newton) и зависимость 1/r; обе цитируются из ОТО, не выводятся здесь. Совпадение с Эддингтоном-1919 (1.75 arcsec для Солнца) указано в комментарии, но НЕ формализовано (солнечные числа 7e5, 8.6e-6 — только в прозе). Честно: машинно проверена лишь арифметика 4M/r на трёх точках. _(concrete-eval, GR-deflection, over-branded)_
-- **`deflection_decreasing`** - Монотонность delta-theta(100)>delta-theta(1000) сведена rewrite к 1/5>1/50 и закрыта lra. Единственное «структурное» утверждение файла (а не точечное значение), но тривиально следует из 1/r при фиксированном числителе. _(monotone, trivial)_
-
-**Uniqueness - score 1 (exposition).** Чистая демонстрация: формула отклонения света 4M/r точно вычислена над Q на трёх радиусах дискретной оболочки, с положительностью и убыванием.
-> _Caveat:_ Стандартная ОТО-формула, коэффициент 4 и 1/r взяты как данность. 'deflection_verified' — конъюнкция трёх арифметических равенств, не верификация против данных (солнечные числа лишь в комментарии). Имена ('verified') завышают: это field/lra-вычисления. Заголовок без STATUS-Qed; deflection_count=7 не совпадает с фактическими 6 Qed.
 
 ---
 
@@ -10681,41 +10443,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 3 (new-framing).** Явная рациональная решёточная реализация q̂ (диагональ, собственные пары e_j↔x_j, самосопряжённость) и p̂ (разность) с ВЫЧИСЛЕННЫМ на N=3 дефектом коммутатора [q̂,p̂]=−shift (след 0, нулевая диагональ ⟹ ≠ iħI) — конкретный свидетель импортированной обструкции no_finite_ccr над ℚ.
 > _Caveat:_ Невозможность конечномерного CCR (tr[q̂,p̂]=0≠iħN, Wintner/Wielandt) и диагональный оператор позиции классичны; общий no-go no_finite_ccr ИМПОРТИРОВАН из ProcessCanonicalCommutator, здесь лишь рациональный N=3 инстанс + спектр позиции. Ново — явная процессная реализация Element-vs-role-limit (точный CCR=континуум-предел) над ℚ; операторные области и эволюция Шрёдингера ещё не формализованы (заявлено как фронтир).
-
----
-
-## #926 - `src/process/ProcessPostNewtonian.v` - score 2 (methods)
-
-**1PN effective potential on a Regge shell: V_eff = V_newton + (-ML^2/r^3), the correction term is negative**
-
-- **Topic.** Defines the 1PN effective radial potential V_eff and its split into the Newtonian part V_newton and the relativistic 1PN correction -ML^2/r^3, evaluated at a discrete Regge-lattice shell radius. Verifies the decomposition and the negativity of the correction by exact Q arithmetic at one concrete point (M=5, L=10, ell=1, k=19).
-- **Role.** Thin physics leaf in the process Schwarzschild/Regge sub-thread. Imports ProcessCore (RealProcess, Q scope) and ProcessSchwarzschildRegge (shell_radius). Feeds the precession story (the -ML^2/r^3 term is the precession source named in ProcessPrecession.v); not itself a hub.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; process.ProcessCore; process.ProcessSchwarzschildRegge
-- **E/R/R.** _Elements:_ конкретные значения масс/момента M, L и уровень оболочки k; радиус r = shell_radius ell k как Q-значение процесса-решётки. _Roles:_ V_eff / V_newton / V_1pn_correction — роли-потенциалы над одним радиусом; -ML^2/r^3 = роль источника прецессии. _Rules:_ V_eff = -M/r + L^2/(2r^2) - M L^2/r^3; разложение V_eff == V_newton + V_1pn_correction (field); знак V_1pn_correction < 0. _P4:_ потенциал вычисляется НЕ на континууме, а на дискретной оболочке shell_radius ell k (конечный уровень процесса-решётки Регге); 1PN-поправка — наблюдаемое смещение на конкретном Element-уровне k=19, а не предел.
-- **Classical counterpart.** 1PN (post-Newtonian) effective radial potential V_eff(r) = -M/r + L^2/(2r^2) - M L^2/r^3 from the Schwarzschild geodesic equation; standard GR. NEW only that the radial coordinate r is a SHELL of the Regge lattice (shell_radius ell k), so the potential is sampled at discrete process-levels k over Q rather than on a continuum, and the split is verified by exact rational arithmetic.
-- **Tags.** process, physics, general-relativity, post-newtonian, regge, precession, concrete
-- **Notes.** No STATUS header. Actual 4 Qed. Trailing marker `pn_count := 7` overstates (claims 7, file has 4 Qed / 7 named decls incl. 3 Definitions) -- counted ACTUAL 4. 0 Admitted, 0 local axioms. 24.12.2026 (вопрос 587): определение-счётчик `pn_count := 7` убрано — число не равнялось числу доказанных утверждений файла (4); на его месте комментарий.
-
-**Lemmas (7):**
-
-| name | kind | role |
-|---|---|---|
-| `V_eff` | Definition | 1PN эффективный радиальный потенциал -M/r + L^2/(2r^2) - M L^2/r^3 на оболочке решётки |
-| `V_newton` | Definition | ньютоновская часть -M/r + L^2/(2r^2) (без 1PN-члена) |
-| `V_1pn_correction` | Definition | релятивистская 1PN-поправка -M L^2/r^3 (источник прецессии) |
-| `V_decomposition_20` | Lemma | V_eff == V_newton + V_1pn_correction при M=5,L=10,ell=1,k=19 (field) |
-| `V_1pn_at_20` | Lemma | конкретное значение V_1pn_correction = -(1#16) |
-| `V_1pn_negative` | Lemma | 1PN-поправка < 0 (глубже потенциал -> теснее орбиты) |
-| `post_newtonian` | Theorem | ★ свод: разложение V_eff верно И 1PN-член отрицателен |
-
-**Key lemmas (deep):**
-
-- **`post_newtonian`** - Капстоун файла, но сугубо конкретный: при одном наборе (M=5,L=10,ell=1,k=19) разложение V_eff == V_newton + (-ML^2/r^3) тождественно (доказано field над Q) и поправка отрицательна. Содержательно это классический 1PN-потенциал; ToS-вклад — лишь что r берётся как shell_radius решётки Регге, т.е. потенциал сэмплируется на дискретном уровне процесса, а не на R-континууме. Честно: это проверка тождества на одной точке, не общая теорема о прецессии. _(post-newtonian, regge-shell, concrete, field-Q)_
-- **`V_1pn_negative`** - Несёт физический смысл файла: знак 1PN-члена -ML^2/r^3 отрицателен, что делает потенциал глубже Ньютона -> прецессия. Но доказано через rewrite на конкретное -(1#16) и lra, т.е. опять одна точка. Знак очевиден алгебраически (M,L^2,r^3 > 0); ценность ноль-нового, иллюстративная. _(sign, precession-source, concrete)_
-
-**Uniqueness - score 2 (methods).** Классический 1PN эффективный потенциал и его ньютоново/релятивистское разложение, пересчитанные на дискретной оболочке решётки Регге точной Q-арифметикой (field), со знаком 1PN-поправки.
-> _Caveat:_ Потенциал V_eff = -M/r + L^2/(2r^2) - ML^2/r^3 — стандартная GR (пост-ньютоновское приближение Шварцшильда). Здесь лишь одна конкретная точка (M=5,L=10,ell=1,k=19), а не общая теорема; единственное отличие — r = shell_radius решётки вместо континуума. Маркер pn_count=7 не отражает реальные 4 Qed.
 
 ---
 
@@ -15230,38 +14957,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 2 (methods).** Переписывает СМ-юкавский сектор как степень base-3 от дискретного P3-расстояния до уровня Хиггса: m_f=y_f*v с y_f=(1/3)^dist, иерархия = геометрия уровней Различения, отношение соседних масс == 3 независимо от VEV.
 > _Caveat:_ Игрушка, не предсказание. База=3 и higgs_level=3 — свободные посадочные параметры (P4-неединственны); постоянное отношение 3 расходится с данными (реально m_t/m_b ~ 40). Юкава-сектор m=y*v классичен; ново лишь Element-переформулирование связи как степени level_distance. Импорты ProcessBounds/SeriesConvergence почти не используются.
-
----
-
-## #1029 - `src/process/ProcessZetaConnection.v` - score 1 (exposition)
-
-**Zeta negative values = Casimir energies: re-export of -1/12, 1/120, plus ratio -1/10**
-
-- **Topic.** A 3-Qed connection file asserting casimir_1d == -1/12 and casimir_3d == 1/120 (the zeta(-1), zeta(-3) Casimir identification) by re-exporting verified facts, and computing the single new ratio casimir_3d/casimir_1d == -1/10. Most of the file is prose comments on Li-criterion / explicit-formula directions.
-- **Role.** Thin bridge between the process zeta narrative and experimental.CasimirProcess. Imports process.ProcessCore and experimental.CasimirProcess. Leaf; carries almost no proof weight (3 Qed, two are pure re-exports).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; process.ProcessCore; experimental.CasimirProcess
-- **E/R/R.** _Elements:_ Q-значения casimir_1d = -1/12 (=zeta(-1)) и casimir_3d = 1/120 (=zeta(-3)); их отношение -1/10. _Roles:_ отрицательные значения зеты играют роль Казимировых энергий; отношение -1/10 = роль-инвариант пары; (в комментариях) li_process, explicit formula — намеченные роли. _Rules:_ zeta(-1)=-1/12, zeta(-3)=1/120 (re-export verified); ratio = field над двумя константами. _P4:_ комментарий формулирует P4-тезис прямо: 'zeta ЕСТЬ процесс, не предел; zeta_K(s)=sum 1/n^s сходится при Re(s)>1'. Но доказанная часть — лишь конечные рациональные Казимир-значения (Element); RH/Li/явная формула остаются прозой.
-- **Classical counterpart.** Zeta regularization: the analytic-continuation values zeta(-1) = -1/12, zeta(-3) = 1/120 identified with 1D / 3D Casimir energies (standard QFT). Here these are NOT re-derived — they are re-exported from experimental.CasimirProcess (casimir_1d_verified, casimir_3d_verified); the only new computation is the ratio zeta(-3)/zeta(-1) = -1/10.
-- **Tags.** zeta, casimir, re-export, bridge, zeta-regularization, P4, exposition
-- **Notes.** Нет STATUS-заголовка с числом Qed; zeta_count=3 совпадает с фактическим 3 Qed (дрейфа нет). 0 собственных аксиом. Большая часть файла — комментарии-направления (Li, явная формула), без кода.
-
-**Lemmas (4):**
-
-| name | kind | role |
-|---|---|---|
-| `zeta_casimir` | Theorem | ★ casimir_1d== -1/12 /\ casimir_3d== 1/120 (re-export обоих verified) |
-| `casimir_1d_value_restated` | Theorem | casimir_1d == -1/12 (re-export, частный случай) |
-| `casimir_ratio` | Lemma | ★ casimir_3d/casimir_1d == -1/10 (единственное новое вычисление, field) |
-| `zeta_count` | Definition | счётчик = 3 |
-
-**Key lemmas (deep):**
-
-- **`zeta_casimir`** - Связующее утверждение: отрицательные значения дзеты zeta(-1)=-1/12 и zeta(-3)=1/120 отождествлены с 1D/3D Казимировыми энергиями. Содержательно ничего не доказывает — `exact casimir_1d_verified`/`casimir_3d_verified` из experimental.CasimirProcess. Запись фиксирует мост zeta<->Casimir; реальная регуляризация (аналитическое продолжение) живёт в импортируемом файле, а не здесь. _(re-export, casimir, zeta-regularization, bridge)_
-- **`casimir_ratio`** - Единственная собственная вычислительная лемма файла: zeta(-3)/zeta(-1) = (1/120)/(-1/12) == -1/10, доказано field после rewrite двух verified равенств. Тривиальная Q-арифметика; ценность только как аккуратный инвариант пары Казимир-значений. Всё прочее (Li-критерий lambda_n>0 <-> RH, явная формула psi(x)) присутствует ЛИШЬ как комментарии-направления, без формализации. _(ratio, rational, new-but-trivial)_
-
-**Uniqueness - score 1 (exposition).** Тонкий мост zeta<->Casimir: re-export zeta(-1)=-1/12, zeta(-3)=1/120 как Казимировых энергий плюс одно новое отношение -1/10; декларирует P4-тезис 'zeta есть процесс'.
-> _Caveat:_ Лишь 3 Qed, две теоремы — чистый re-export из experimental.CasimirProcess; единственное новое (ratio -1/10) — тривиальная Q-арифметика. Zeta-регуляризация zeta(-1)=-1/12 классична. Li-критерий и явная формула — только комментарии, НЕ формализованы; никакого продвижения к RH.
 
 ---
 

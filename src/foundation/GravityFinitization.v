@@ -8,9 +8,9 @@
     WRONG.  Gravity is one of the MOST developed sectors (~40 files, mostly 0-axiom, discrete/Regge GR
     over ℚ): discrete curvature (CurvatureFromGraph), geodesics (DiscreteGeodesic, ProcessGeodesic),
     Gauss–Bonnet (DiscreteGaussBonnet), Schwarzschild horizon (ProcessSchwarzschildRegge), the Einstein
-    tensor as a rational process (EinsteinTensorProcess), Newton's 1/r² (NewtonFromGraph), Friedmann
+    tensor as a rational process (EinsteinTensorProcess, removed 2026-12-25), Newton's 1/r² (NewtonFromGraph), Friedmann
     cosmology (ProcessFriedmann), a FINITE graviton self-energy (ProcessGravitonSelfEnergy), a DERIVED
-    Newton's G = 7/1760 (QGCompleteSynthesis), and a positive vacuum energy / Λ (VacuumNecessity).  What
+    Newton's G = 7/1760 (QGCompleteSynthesis, removed 2026-12-25), and a positive vacuum energy / Λ (VacuumNecessity).  What
     is genuinely role-limit (continuum) and open: the smooth tensors g_μν, R_μν, Christoffel Γ.
 
     ── The finitization map ──
@@ -31,7 +31,7 @@
       finitization (P4) is the cure: gravity is well-defined precisely on the finite side.
 
     HONEST: this is a finitization MAP + the gem (a synthesis of the existing 0-axiom gravity results,
-    cited), not new gravity physics.  The "Complete" capstones (GRProcessComplete, QGCompleteSynthesis)
+    cited), not new gravity physics.  The "Complete" capstones (GRProcessComplete, QGCompleteSynthesis; both removed 2026-12-25)
     prove the Reading-2 (discrete) statements; the Reading-1 (continuum GR) statements are open — same
     pattern as MillenniumHonesty.v.
 
