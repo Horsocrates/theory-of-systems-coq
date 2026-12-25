@@ -2,7 +2,7 @@
 
 _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**40 files / 1035 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=19 / s1=17 / s0=1
+**39 files / 1024 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=19 / s1=16 / s0=1
 
 ---
 
@@ -109,37 +109,6 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **Uniqueness - score 2 (methods).** Коммутатор делимость×соседство ВЫЧИСЛЕН из операторов на Q-обрезах + общий закон Tr([M,A]^2)<=0 из антисимметрии; значения -128/-268/-476 выведены, не заявлены.
 > _Caveat:_ Линейная алгебра стандартна; Гейзенберг-имя остаётся ФРЕЙМИНГОМ (нет неравенства неопределённости и связи с нулями) — честно помечено в шапке.
-
----
-
-## #1802 - `src/zeta/ArithmeticHeisenbergSynthesis.v` - score 1 (exposition)
-
-**Arithmetic Heisenberg synthesis**
-
-- **Topic.** A synthesis tying noncommutative arithmetic, commutator growth, Mobius spin types, the critical hierarchy, Ising structure, and Mertens oscillation.
-- **Role.** Zeta synthesis (Heisenberg analogies). Self-contained. June 2026 honest layering: commutator core DERIVED (real operators + general nonpositivity law, +commutator_trace_nonpositive), Mobius/Mertens real computations; Lee-Yang loci and critical exponents remain ANALOGY-DATA (enum labels + literature constants).
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, ZArith, Lia, Arith, Qabs; ToS: zeta.DivisibilityGraph; ToS: zeta.ArithmeticCommutator; ToS: zeta.MobiusSpin; ToS: zeta.LeeYangAnalogy; ToS: zeta.PrimeCountingCritical
-- **E/R/R.** _Elements:_ арифметические аналогии Гейзенберга. _Roles:_ синтез как роль сборки аналогий. _Rules:_ commutator_growth; mobius_spin; mertens_oscillation. _P4:_ сборка аналогий (Element); эвристика.
-- **Classical counterpart.** Bundling the arithmetic-Heisenberg analogies (Mobius spin, commutator growth, Mertens) is exposition; NEW: nothing — a synthesis of the zeta toy-analogies.
-- **Tags.** zeta, synthesis, heisenberg, exposition
-
-**Lemmas (5):**
-
-| name | kind | role |
-|---|---|---|
-| `arithmetic_heisenberg_synthesis noncommutative_arithmetic commutator_growth mobius_spin_types critical_hierarchy ising_structure mertens_oscillation` | Theorem | синтез Гейзенберг-аналогий |
-| `commutator_trace_nonpositive` | Theorem |  |
-| `zero_locus_labels_distinct` | Theorem |  |
-| `pnt_accuracy` | Theorem |  |
-| `hub_structure` | Theorem |  |
-
-**Key lemmas (deep):**
-
-- **`arithmetic_heisenberg_synthesis`** - Сборка дзета-аналогий (некоммутативность, спин Мёбиуса, иерархия, Изинг, осцилляция Мертенса) в одну картину над Q. Эвристический синтез, не теорема. _(synthesis, heisenberg, zeta)_
-
-**Uniqueness - score 1 (exposition).** Синтез арифметических Гейзенберг-аналогий дзеты.
-> _Caveat:_ Эвристическая сборка; ценность — связная картина.
 
 ---
 

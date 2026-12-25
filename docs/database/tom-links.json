@@ -1188,7 +1188,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): «∑δ = 4πχ» → «∑δ = 2πχ»; коэффициент исправлен и в формализации. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. Связь с суммой дефектов: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Числа Бетти сферы, тора и поверхности рода 2 заданы списками (сноска 5 это называет); вычисление их из комплекса — горизонт. 25.12.2026: файл HomologySynthesis.v снят (ответ автора 665-А).",
+  "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): «∑δ = 4πχ» → «∑δ = 2πχ»; коэффициент исправлен и в формализации. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. Связь с суммой дефектов: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Числа Бетти сферы, тора и поверхности рода 2 заданы списками (сноска 5 это называет); вычисление их из комплекса — горизонт. 25.12.2026: файл HomologySynthesis.v снят (ответ автора 665-А). 25.12.2026: файл TopologyUnification.v снят (ответ автора 671-А).",
   "lines": [
    183
   ],
@@ -2641,7 +2641,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): формула и коэффициент исправлены. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. 25.12.2026: файл HomologySynthesis.v снят (ответ автора 665-А).",
+  "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): формула и коэффициент исправлены. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. 25.12.2026: файл HomologySynthesis.v снят (ответ автора 665-А). 25.12.2026: файл TopologyUnification.v снят (ответ автора 671-А).",
   "lines": [
    183
   ],
@@ -6666,7 +6666,7 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "Definition e1 : V3 := mkV3 1 0 0 (:45). Одноимённые определения есть в stdlib/EisensteinMUB.v и stdlib/FiniteSizeHydrogen.v; страница называет файл.",
+  "note": "Definition e1 : V3 := mkV3 1 0 0 (:45). Одноимённые определения есть в stdlib/EisensteinMUB.v и stdlib/FiniteSizeHydrogen.v; страница называет файл. 25.12.2026: файл FiniteSizeHydrogen.v снят (ответ автора 671-А).",
   "lines": [
    175
   ],
@@ -6687,7 +6687,7 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "Definition e2 : V3 := mkV3 0 1 0 (:46). Одноимённые определения есть в stdlib/EisensteinMUB.v и stdlib/FiniteSizeHydrogen.v; страница называет файл.",
+  "note": "Definition e2 : V3 := mkV3 0 1 0 (:46). Одноимённые определения есть в stdlib/EisensteinMUB.v и stdlib/FiniteSizeHydrogen.v; страница называет файл. 25.12.2026: файл FiniteSizeHydrogen.v снят (ответ автора 671-А).",
   "lines": [
    175
   ],
@@ -11361,7 +11361,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем SimplicialHomology (файл DescartesGaussBonnet.v его подключает). исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): «∑δ = 4πχ» → «∑δ = 2πχ»; коэффициент исправлен и в формализации. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. Связь с суммой дефектов: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Числа Бетти сферы, тора и поверхности рода 2 заданы списками (сноска 5 это называет); вычисление их из комплекса — горизонт. 25.12.2026: файл HomologySynthesis.v снят (ответ автора 665-А).",
+  "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (место 6.10): связка слоя с модулем SimplicialHomology (файл DescartesGaussBonnet.v его подключает). исправлено 01.12 (Часть XII, шаг 2, слово автора) (вопрос 1 — вариант 1): «∑δ = 4πχ» → «∑δ = 2πχ»; коэффициент исправлен и в формализации. gauss_bonnet_predict (SimplicialHomology.v:49): Definition gauss_bonnet_predict (chi : Z) : Q := 2 * (22 # 7) * inject_Z chi — коэффициент исправлен 01.12 (было 4); gb_S2 (:52): gauss_bonnet_predict 2 == 88 # 7; gb_genus2 (:58): == -(88 # 7). Те же числа исправлены в HomologySynthesis.v (gauss_bonnet_S2, homology_complete), TopologyUnification.v (gauss_bonnet_unified) и ProcessManifold.v (постоянная дефекта сферы 88 # 7; sphere_deficit_is_4pi, manifold_foundation). Closed under the global context. Связь с суммой дефектов: gb_predict_is_total_defect (DescartesGaussBonnet.v:388): при посылках descartes_gauss_bonnet SH.gauss_bonnet_predict (euler (Z.of_nat V) (Z.of_nat E) (Z.of_nat (length fs))) == (22 # 7) * total_defect (concat fs) V. Closed under the global context. Числа Бетти сферы, тора и поверхности рода 2 заданы списками (сноска 5 это называет); вычисление их из комплекса — горизонт. 25.12.2026: файл HomologySynthesis.v снят (ответ автора 665-А). 25.12.2026: файл TopologyUnification.v снят (ответ автора 671-А).",
   "lines": [
    135
   ],
@@ -14017,7 +14017,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-12-01",
-  "note": "Definition deficit_angle (k : nat) : Q := two_pi_approx - inject_Z (Z.of_nat k) * equilateral_angle (:73), то есть 44/7 - k * 22/21. Одноимённое объявление есть в src/stdlib/EinsteinTensorProcess.v:31; глава называет ProcessRegge.v. Closed under the global context.",
+  "note": "Definition deficit_angle (k : nat) : Q := two_pi_approx - inject_Z (Z.of_nat k) * equilateral_angle (:73), то есть 44/7 - k * 22/21. Одноимённое объявление есть в src/stdlib/EinsteinTensorProcess.v:31; глава называет ProcessRegge.v. Closed under the global context. 25.12.2026: файл EinsteinTensorProcess.v снят (ответ автора 671-А).",
   "lines": [
    158
   ],
@@ -32106,7 +32106,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "Оговорка честная. Точнее: ни одно утверждение четырёх названных файлов не содержит записи `Distinction` — `DistinctionProcess.v` и `MeasurementSynthesis.v` подключают модуль, но его объявлениями не пользуются; два других его не подключают.",
+  "note": "Оговорка честная. Точнее: ни одно утверждение четырёх названных файлов не содержит записи `Distinction` — `DistinctionProcess.v` и `MeasurementSynthesis.v` подключают модуль, но его объявлениями не пользуются; два других его не подключают. 25.12.2026: файл MeasurementSynthesis.v снят (ответ автора 671-А).",
   "lines": [
    510,
    686,
@@ -76824,7 +76824,7 @@
    265
   ],
   "auto": true,
-  "file_sha": "40a0eb364ec15a855dd1b355b6a4f1ea163d61a3"
+  "file_sha": "0d49e321ae205c19507c07bcfddb8b3c50e0a7b8"
  },
  {
   "batch": "audit-part-07",
@@ -106904,7 +106904,7 @@
   "page_price": "0 аксиом",
   "verdict": "ok",
   "checked": "2026-11-14",
-  "note": "energy_spacing (:81): forall n, energy (S n) - energy n == 1 — арифметика определения energy (:55). Одноимённое объявление есть в src/stdlib/OscillatorCorrection.v:42; глава называет ProcessHarmonicLadder.v. Closed under the global context.",
+  "note": "energy_spacing (:81): forall n, energy (S n) - energy n == 1 — арифметика определения energy (:55). Одноимённое объявление есть в src/stdlib/OscillatorCorrection.v:42; глава называет ProcessHarmonicLadder.v. Closed under the global context. 25.12.2026: файл OscillatorCorrection.v снят (ответ автора 671-А).",
   "lines": [
    302
   ],

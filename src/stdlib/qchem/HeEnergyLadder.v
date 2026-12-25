@@ -1,7 +1,7 @@
 (** * HeEnergyLadder.v — Helium energy hierarchy: 1-Slater, HF limit, exact
 
     Elements: E_1slater, E_HF_limit, E_exact energy values
-    Roles:    three constants compared with each other; -729/256 is E_he_1slater (JIntegralExact.v)
+    Roles:    three constants compared with each other; -729/256 was E_he_1slater of JIntegralExact.v (removed 2026-12-25)
     Rules:    E_exact < E_HF < E_1slater as numbers; no variational principle here
     Status:   verified | bounded
 

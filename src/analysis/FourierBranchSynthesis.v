@@ -161,7 +161,7 @@ Qed.
   — Casimir effect: ζ(-3) = 1/120 from Bernoulli (CasimirProcess.v)
   — Mass spectrum: eigenvalue gaps (MassFromSpectrum.v)
   — One-loop corrections: δ from lattice propagator (WeinbergCorrectionFixed.v)
-  — Band structure: Bloch theorem on periodic lattice (BlochTheorem.v)
+  — Band structure: Bloch theorem on periodic lattice (BlochTheorem.v, removed 2026-12-25)
 
   FUTURE DIRECTIONS:
   — Larger N (N=8, N=16): dispersion curve refinement

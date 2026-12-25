@@ -53,7 +53,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma mass_gap_289_384 : (289#384) > 0.
 Proof. lra. Qed.
 
-(** 5/36 < 3/4; the numbers are H_gap_23 and H_gap_12 of AtomicClassification.v *)
+(** 5/36 < 3/4; the numbers were H_gap_23 and H_gap_12 of AtomicClassification.v (removed 2026-12-25) *)
 Lemma ratio_5_36_lt_3_4 : (5#36) < (3#4).
 Proof. lra. Qed.
 

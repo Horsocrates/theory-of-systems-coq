@@ -30,7 +30,7 @@
                                            real wall -- the genuine-wall count is 3, not 4).
 
     -- HONEST scope --
-      A CLASSIFICATION grounded in six inside-descents plus a completeness test (JFactorDescent), NOT a proof
+      A CLASSIFICATION grounded in six inside-descents plus a completeness test (JFactorDescent, removed 2026-12-25), NOT a proof
       that four is exhaustive a priori.  The bijection type<->missing-input is the organizing OBSERVATION, not
       a deep theorem.  No magnitude's value is derived here.  The synthesis EXPLAINS the heterogeneity (the
       anti-flattening the correction demanded); it does not collapse it back to "one wall".

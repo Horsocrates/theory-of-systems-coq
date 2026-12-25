@@ -64,36 +64,6 @@
     "tags": ["process-qm", "measurement", "uncertainty", "methods"]
   },
   {
-    "num": 1033,
-    "path": "src/process_qm/ProcessQMSynthesis.v",
-    "cluster": "process_qm",
-    "classical_counterpart": "A summary node tying the thermal/Casimir/quantum branches to one process root; no new content.",
-    "title": "Process-QM synthesis: three branches, one root (summary node)",
-    "topic": "A 4-lemma synthesis: thermal, Casimir and quantum branches all stem from one process root.",
-    "role": "Summary node of the process-QM branch. Self-contained.",
-    "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, ZArith, List, Lqa", "ToS: thermal.ThermalFromModes", "ToS: thermal.SecondLaw", "ToS: casimir_branch.CasimirFromGraph", "ToS: process_qm.QuantumFromVibration", "ToS: process_qm.MeasurementProcess", "ToS: process_qm.HilbertAsProcess"],
-    "err": {
-      "elements": "ветви thermal/casimir/quantum.",
-      "roles": "узел-синтез: один процессный корень трёх ветвей.",
-      "rules": "thermal_casimir_qm_values_summary.",
-      "p4": "агрегатор (Element); собственного содержания нет."
-    },
-    "lemmas": [
-      {"name": "branch_thermal/branch_casimir/branch_quantum/thermal_casimir_qm_values_summary", "kind": "Theorem", "role": "★ три ветви — один процессный корень"}
-    ],
-    "key_lemmas": [
-      {"name": "thermal_casimir_qm_values_summary", "analysis": "Узел-агрегатор: thermal, Casimir и quantum ветви сходятся к одному процессному корню. Собственной уникальности нет.", "tags": ["summary", "process"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Сводка: thermal/Casimir/quantum ветви из одного процессного корня.",
-      "caveat": "Чистый узел-агрегатор; собственного результата нет."
-    },
-    "tags": ["process-qm", "summary", "exposition"]
-  },
-  {
     "num": 1034,
     "path": "src/process_qm/QuantumFromVibration.v",
     "cluster": "process_qm",
