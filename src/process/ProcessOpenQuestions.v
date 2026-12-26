@@ -154,7 +154,7 @@ Theorem future_no_cloning_from_l2 :
   (0:Q) <> 1.
 Proof. discriminate. Qed.
 
-(** EFT from P3 — PARTIALLY: L5_RGConnection.v connects RG to L5 levels *)
+(** EFT from P3 — OPEN (L5_RGConnection.v, a typed table of five values, was removed on 2026-12-26) *)
 Theorem future_eft_from_p3 :
   (* P3 (Hierarchy) -> each level = different EFT *)
   (* FORMALIZED: ℏ_eff(B) = 1/B (coarser = less quantum) *)

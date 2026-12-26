@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**426 files / 5515 Qed.** Score distribution: s5=1 / s4=21 / s3=77 / s2=189 / s1=130 / s0=8
+**424 files / 5495 Qed.** Score distribution: s5=1 / s4=21 / s3=77 / s2=187 / s1=130 / s0=8
 
 ---
 
@@ -6373,51 +6373,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Дискретный первый класс Чженя через угловой дефицит, точно над Q, с машинной проверкой sum c_1 = chi на S^2 и торе и мостом к независимому подсчёту через числа Бетти.
 > _Caveat:_ Содержание классическое (Гаусс-Бонне / дискретный Декарт, кривизна=дефицит). pi=22/7 — рациональная замена (значения c_1 целы/просты, т.к. pi сокращается). Общее sum c_1=chi НЕ доказано, лишь два инстанса. STATUS обещает 15 Qed, реально 11.
-
----
-
-## #1300 - `src/stdlib/H2_TopologicalCharge.v` - score 2 (methods)
-
-**Z2 topological charge over Q: plaquette (1-P)/2, integer Q_top by summation, theta-term theta*Q_top**
-
-- **Topic.** Defines the Z_2 plaquette charge Q_plaq=(1-link_product)/2 (0 for trivial P=1, 1 for instanton P=-1), sums local charges into Q_top, shows integer quantization on small configs, and the theta-action S=theta*Q_top (theta=0 => no CP violation).
-- **Role.** Опирается на H2_ChernClass (pi_approx, total_chern, icosa_cherns) для отождествления Q_top=total_chern на S^2; предоставляет plaquette_charge, total_top_charge, theta_action для H2_StructureSynthesis (qtop_chern_match, заряды плакета). Связан с ProcessThetaExplicit (по заголовку).
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa List; ToS: stdlib.H2_ChernClass
-- **E/R/R.** _Elements:_ произведение линков плакета (Q, обычно +-1); списки локальных зарядов; theta-параметр. _Roles:_ Q_plaq -> локальный топологический заряд; Q_top -> топологический инвариант (сумма); instanton -> туннелирование; theta -> CP-фаза. _Rules:_ Q_plaq = (1 - P)/2 (Z_2); Q_top = sum локальных зарядов; Q_top целое на замкнутых поверхностях; S_theta = theta*Q_top. _P4:_ конечная сумма по плакетам = Element-арена; целочисленность Q_top = каждый плакет даёт 0 или 1, проверяется vm_compute. theta=pi*Q_top для CP — единственное появление pi (рациональное 22/7 из H2_ChernClass), не настоящий иррациональный предел.
-- **Classical counterpart.** Z_2/решёточный топологический заряд из произведения линков по плакету, целочисленное квантование Q_top = instanton number (сумма локальных топологических плотностей), theta-член S_theta = theta*Q_top и связь с сильной CP-проблемой. ОТЛИЧИЕ: только Z_2 над Q на 1-4 плакетах; целочисленность тривиальна (каждый плакет 0/1); Q_top=c_1 проверено лишь как одно совпадение на S^2; сильная CP затронута лишь формулой действия, без axion-динамики.
-- **Tags.** topology, topological-charge, instanton, theta-term, strong-CP, Z2-gauge, methods, header-drift
-- **Notes.** Header says 15 Qed, actual 13. Только Z_2 над Q, малые конфигурации. theta_zero_no_cp универсально; остальное инстансы. 0 собственных Axiom/Parameter. topological_charge_count:=15 считает объявления. 24.12.2026 (вопрос 587): определение-счётчик `topological_charge_count := 15` убрано — число не равнялось числу доказанных утверждений файла (13); на его месте комментарий.
-
-**Lemmas (17):**
-
-| name | kind | role |
-|---|---|---|
-| `plaquette_charge` | Definition | Q_plaq = (1 - link_product)*(1/2) (Z_2-заряд плакета) |
-| `charge_trivial` | Lemma | P=1 => заряд 0 (ring) |
-| `charge_instanton` | Lemma | P=-1 => заряд 1 (ring) |
-| `total_top_charge` | Definition | Q_top = сумма списка зарядов (fold_left Qplus) |
-| `Qtop_trivial_config` | Lemma | [0] => Q_top=0 |
-| `Qtop_instanton_config` | Lemma | [1] => Q_top=1 |
-| `Qtop_flat_2x2` | Lemma | [0;0;0;0] => Q_top=0 (плоская 2x2) |
-| `Qtop_one_instanton` | Lemma | [1;0;0;0] => Q_top=1 |
-| `Qtop_two_instantons` | Lemma | [1;0;1;0] => Q_top=2 |
-| `is_integer` | Definition | q целое: exists n:Z, q == inject_Z n |
-| `charge_0_integer` | Lemma | Q_plaq(1)=0 целое |
-| `charge_1_integer` | Lemma | Q_plaq(-1)=1 целое |
-| `Qtop_equals_euler_S2` | Lemma | total_top_charge [1;1] = total_chern icosa (= chi=2) |
-| `theta_action` | Definition | S_theta = theta * Q_top (theta-член) |
-| `theta_zero_no_cp` | Lemma | theta=0 => S=0 для любых зарядов (ring) |
-| `theta_pi_instanton` | Lemma | S(theta=pi,[1]) = pi (максимальное CP-нарушение) |
-| `topological_charge_framework` | Theorem | каркас-конъюнкция: заряды + Q_top=2 + theta=0 нулевое действие |
-
-**Key lemmas (deep):**
-
-- **`Qtop_equals_euler_S2`** - Содержательный мост: суммарный топологический заряд двух инстантонов total_top_charge [1;1]=2 совпадает с суммарным классом Чженя икосаэдра total_chern icosa = chi(S^2)=2. Связывает калибровочную (заряд плакета) и геометрическую (Чжень) стороны на S^2 — машинная иллюстрация известного соответствия instanton number = c_1. Честно: одно численное совпадение на одном инстансе, не общее равенство Q_top=c_1 как функций конфигурации. _(topological-charge, chern, instanton, instance-check, S2)_
-- **`theta_zero_no_cp`** - theta=0 => S_theta=0 для ЛЮБОГО списка зарядов (универсально по charges, не инстанс): доказано ring. Это корректное общее утверждение про theta-член — отсутствие CP-нарушения при theta=0. Контраст с theta_pi_instanton (S=pi на одном инстансе). Связь с сильной CP-проблемой здесь декларативная: показано лишь S=theta*Q_top, не динамика axion'а. _(theta-term, strong-CP, universal, no-cp-violation)_
-
-**Uniqueness - score 2 (methods).** Z_2 топологический заряд плакета и theta-член точно над Q, с машинной целочисленностью Q_top на малых конфигурациях, универсальным theta=0 => no-CP и мостом Q_top=Чжень=chi на S^2.
-> _Caveat:_ Классично (решёточный топ. заряд, instanton number, theta-член). Q_top=c_1 — одно численное совпадение, не общее тождество; целочисленность тривиальна (плакет 0/1); сильная CP только формульно. STATUS обещает 15 Qed, реально 13 (topological_charge_count:=15 считает объявления).
 
 ---
 
@@ -13693,44 +13648,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 3 (new-framing).** √2 переосмыслено как приближающий процесс (Element-сторона), строго тоньше единственного числа √2 (role-limit); машинно показано, что Ньютон и CF — разные процессы с одним пределом, а Ньютон точнее по качеству |x²−2| на стадии K=2.
 > _Caveat:_ Классично всё: сходимость к √2 НЕ доказана (только упомянута), порядки сходимости (квадратичный Ньютон / линейная CF) объявлены, а не выведены; доказано одно сравнение качества при K=2. Метод Ньютона и цепная дробь √2 стандартны; связь CF↔Пелль здесь не формализована. Ново лишь обрамление предел=role-limit / приближение=Element.
-
----
-
-## #1611 - `src/stdlib/ReggeDictionary.v` - score 2 (methods)
-
-**Regge<->Riemannian dictionary over Q: curvature density, holonomy, geodesic deviation**
-
-- **Topic.** Defines simple Q-valued analogues of Riemannian objects on a simplicial (Regge) lattice: curvature density = deficit/area, loop holonomy = sum of deficits, geodesic deviation = R*d^2; pins three concrete values and a flat-vertex baseline.
-- **Role.** Small dictionary layer over process.ProcessRegge (source of deficit_angle/deficit_flat). Leaf file: nothing in the catalogued set imports it; aggregates ProcessRegge facts into a named correspondence.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa List; ToS: process.ProcessRegge
-- **E/R/R.** _Elements:_ конкретные рациональные величины: дефицит угла, площадь грани (433/1000), список дефицитов петли. _Roles:_ плотность кривизны = дефицит/площадь; голономия = сумма дефицитов вдоль петли; девиация геодезических = R·d²; плоская вершина = нулевая опорная точка. _Rules:_ curvature_density = deficit/area (field); loop_holonomy = fold_left Qplus 0; deviation = R·d·d (ring); все значения вычисляются точно над Q. _P4:_ словарь живёт целиком на Element-стороне: дискретная (симплициальная) кривизна — конечная рациональная величина, вычислимая за конечный акт; континуальная риманова геометрия (предел измельчения) была бы role-limit, но здесь НЕ берётся — фиксируются лишь отдельные числа.
-- **Classical counterpart.** Regge calculus (T. Regge 1961): дискретная гравитация, где кривизна сосредоточена на дефицитах углов симплициальной решётки, а голономия вокруг кости = сумма дефицитов. Здесь — лишь Q-значный словарь этих объектов на отдельных вершинах; НЕТ предела измельчения к гладкой римановой кривизне, НЕТ уравнений Редже-Эйнштейна, площадь 433/1000 — рациональное приближение √3/4.
-- **Tags.** regge-calculus, discrete-geometry, Q-exact, dictionary, curvature, P4
-- **Notes.** Нет STATUS-заголовка. Ручной счётчик regge_dict_count := 8, но фактический счёт Qed = 7 (drift: counter 8, actual 7). deficit_angle/deficit_flat импортируются из process.ProcessRegge. 24.12.2026 (вопрос 587): определение-счётчик `regge_dict_count := 8` убрано — число не равнялось числу доказанных утверждений файла (7); на его месте комментарий.
-
-**Lemmas (10):**
-
-| name | kind | role |
-|---|---|---|
-| `curvature_density` | Definition | плотность кривизны = deficit / area |
-| `curvature_density_flat` | Lemma | нулевой дефицит ⟹ нулевая плотность (плоская вершина) |
-| `curvature_density_val5` | Lemma | дефицит 22/21 на площади 433/1000 = 22000/9093 (конкретное значение) |
-| `curvature_density_val7` | Lemma | отрицательный дефицит ⟹ отрицательная плотность = -22000/9093 |
-| `loop_holonomy` | Definition | голономия петли = fold_left Qplus списка дефицитов от 0 |
-| `holonomy_nil` | Lemma | пустая петля ⟹ нулевая голономия (reflexivity) |
-| `geodesic_deviation` | Definition | девиация геодезических = R_curv · dist · dist |
-| `deviation_flat` | Lemma | нулевая кривизна ⟹ нулевая девиация при любом d |
-| `deviation_concrete` | Lemma | R=22/21, d=1 ⟹ девиация 22/21 |
-| `regge_dictionary` | Theorem | ★ свод: плоская плотность=0 ∧ значение5=22000/9093 ∧ deficit_angle 6 = 0 |
-
-**Key lemmas (deep):**
-
-- **`regge_dictionary`** - Капстоун-свод файла: связывает три объекта дискретной геометрии (плотность кривизны на плоской и искривлённой вершине + нулевой дефицит при валентности 6) в одно утверждение. Содержательно это переименование уже доказанных фактов ProcessRegge в риманову терминологию (кривизна/голономия/девиация) — корреспонденция Regge calculus (Regge 1961), но без какой-либо теоремы сходимости к континууму; все три конъюнкта — точные рациональные равенства, проверяемые field/vm_compute. _(regge-calculus, dictionary, Q-exact, exposition)_
-- **`curvature_density_val5`** - Единственная нетривиальная арифметика файла: deficit/area = (22/21)/(433/1000) = 22000/9093, закрыто тактикой field. Это конкретная точка соответствия «дефицит угла ↔ скалярная кривизна», но число 433/1000 — рациональное приближение площади равностороннего треугольника, не точная √3/4; значение иллюстративно, не выведено из инварианта. _(curvature, rational-approx, field)_
-
-**Uniqueness - score 2 (methods).** Точная рациональная (Q) переформулировка словаря Regge calculus — плотность кривизны / голономия / девиация — как конечно-вычислимых величин на Element-стороне, опирающаяся на deficit_angle из ProcessRegge.
-> _Caveat:_ Содержание классическое (Regge 1961); это словарь-обёртка над уже доказанными фактами ProcessRegge, а не новый результат. Площадь 433/1000 — рациональное приближение, значения иллюстративны. Никакого континуального предела/уравнений движения не доказано. Внутренний счётчик regge_dict_count:=8 завышает фактические 7 Qed.
 
 ---
 
