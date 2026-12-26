@@ -157,7 +157,7 @@ Proof. discriminate. Qed.
 (** EFT from P3 — OPEN (L5_RGConnection.v, a typed table of five values, was removed on 2026-12-26) *)
 Theorem future_eft_from_p3 :
   (* P3 (Hierarchy) -> each level = different EFT *)
-  (* FORMALIZED: ℏ_eff(B) = 1/B (coarser = less quantum) *)
+  (* ℏ_eff(B) = 1/B was a typed table in the removed L5_RGConnection.v; not formalized *)
   (* OPEN: full Wilson RG as P3 transition functor *)
   (1 < 2 /\ 2 < 4 /\ 4 < 8)%nat.
   (* Four RG levels: B=1 (quantum), B=2, B=4, B=8 (classical) *)
