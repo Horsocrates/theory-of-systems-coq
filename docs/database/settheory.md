@@ -57,7 +57,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 **Cantor-Bendixson derivative as an iterable rule; perfect vs scattered over Q**
 
 - **Topic.** Isolated/accumulation points, the CB derivative CB_deriv, its finite and omega iterations, perfect and scattered predicates, the empty set perfect, a concrete finite scattered set (its derivative empties), and an ordinal CB step.
-- **Role.** Descriptive set theory over Q-point-sets. Self-contained (QArith/Qabs).
+- **Role.** Descriptive set theory over Q-point-sets. Standard library: QArith/Qabs. By the code on 2026-12-26: imports foundation.Ordinal.
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, Lqa; ToS: foundation.Ordinal
 - **E/R/R.** _Elements:_ точечные множества PointSet=Q→Prop; изолированные/предельные точки. _Roles:_ производная Кантора-Бендиксона как правило-сгущение; perfect/scattered как роли множества. _Rules:_ CB_deriv = предельные точки; CB_iter итерирует; CB_omega = пересечение всех итераций. _P4:_ ранг КБ = процесс итерирования производной (role-limit для трансфинитного), каждая конечная итерация актуальна (Element); конкретное scattered множество опустошается за конечный шаг.
@@ -151,7 +151,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 **Cardinality without choice: Schroeder-Bernstein yes, surjection->injection (=AC) refused**
 
 - **Topic.** injects/surjects/bijects as a preorder; cardinal_antisym (mutual injection => bijection, i.e. Schroeder-Bernstein) WITHOUT AC; no_maximal_cardinality. The converse surjection->injection (exactly AC) is deliberately omitted.
-- **Role.** Vein B flagship (no-AC cardinality). Pairs with ChoicePriceMap (which audits its axiom price = PL3_L4). Self-contained.
+- **Role.** Vein B flagship (no-AC cardinality). Pairs with ChoicePriceMap (which audits its axiom price = PL3_L4). By the code on 2026-12-26: imports SchroederBernstein_ERR, ToS_Axioms and CantorTheoremGeneral.
 - **Counts.** Qed 21 / Admitted 0 / axioms 2
 - **Imports.** ToS: SchroederBernstein_ERR; ToS: settheory.CantorTheoremGeneral; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ типы A,B; инъекции/сюръекции/биекции между ними. _Roles:_ кардинальное сравнение как предпорядок; антисимметрия = Шрёдер-Бернштейн. _Rules:_ injects both ways ⟹ bijects (без AC); surjection→injection (=AC) НЕ доказывается. _P4:_ Шрёдер-Бернштейн аксиомо-свободен (Element-сторона, цена PL3_L4 в ChoicePriceMap); surjection→injection = AC = role-limit, сознательно не пересечён.
@@ -341,7 +341,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 **Kruskal tree theorem: structured wqo cases + L5 link**
 
 - **Topic.** Well-quasi-order of finite trees on structured subfamilies: depth-0, chains, monotone-growing, forks, depth-1 (grows with children count); the full Kruskal statement as a Prop, and L5_from_kruskal tying it to the L5 constitutive order.
-- **Role.** Kruskal at the structured/Element side. Builds on FiniteTreeEmbedding. Ties wqo to L5. Self-contained.
+- **Role.** Kruskal at the structured/Element side. Builds on FiniteTreeEmbedding. Ties wqo to L5. By the code on 2026-12-26: imports FiniteTreeEmbedding and KruskalTree.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, Lia, Bool, PeanoNat; ToS: settheory.FiniteTreeEmbedding; ToS: settheory.KruskalTree
 - **E/R/R.** _Elements:_ последовательности конечных деревьев f: nat→FTree; структурные подсемейства. _Roles:_ wqo как роль «нет бесконечной антицепи»; Kruskal как подъём на деревья. _Rules:_ depth0/chain/growing/fork/depth1 — структурные wqo; L5_from_kruskal связывает с L5. _P4:_ структурированные случаи разрешимы (Element); полный Kruskal — сильная теорема (role-limit), заявлена как Prop.
@@ -380,7 +380,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 **Kruskal building blocks: monotone subsequences, no infinite descent on nat**
 
 - **Topic.** wqo and monotone-subsequence definitions; chain and fork embedding families with monotone witnesses; composition of strictly-increasing maps; seq_min and the no-infinite-descent lemma for nat; wqo of Nat.le; Kruskal for chains and forks.
-- **Role.** Kruskal infrastructure (subsequence/descent machinery). Self-contained.
+- **Role.** Kruskal infrastructure (subsequence/descent machinery). By the code on 2026-12-26: imports FiniteTreeEmbedding.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, Lia, Bool, PeanoNat, Arith, Wf_nat; ToS: settheory.FiniteTreeEmbedding
 - **E/R/R.** _Elements:_ последовательности; цепи/развилки; строго возрастающие отображения. _Roles:_ монотонная подпоследовательность как роль-свидетель wqo; seq_min как селектор минимума. _Rules:_ композиция строго возрастающих; нет бесконечного спуска на nat; wqo Nat.le. _P4:_ отсутствие бесконечного спуска на nat = Element (фундированность); монотонные подпоследовательности строятся детерминированно (seq_min).
@@ -417,7 +417,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 **Structural well-orders without choice: nat and the Level hierarchy**
 
 - **Topic.** level_depth is injective and order-reflecting, the Level order is total; well_orders/well_orderable defined; nat and Level are well-orderable from their intrinsic structure (no choice). The general well-ordering theorem (= AC) is not claimed.
-- **Role.** Vein B (no-AC well-ordering where structure permits). Ties to the ToS Level hierarchy. Self-contained.
+- **Role.** Vein B (no-AC well-ordering where structure permits). Ties to the ToS Level hierarchy. By the code on 2026-12-26: imports TheoryOfSystems_Core_ERR and foundation.TransfiniteInductionLevel.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Wf_nat, PeanoNat, Lia; ToS: TheoryOfSystems_Core_ERR; ToS: foundation.TransfiniteInductionLevel
 - **E/R/R.** _Elements:_ носители nat, Level; их структурная глубина level_depth. _Roles:_ вполне-упорядоченность как роль, ДАННАЯ структурой (не выбором). _Rules:_ level_depth инъективна и отражает порядок ⟹ Level вполне-упорядочиваем; nat — тоже. _P4:_ структурированные носители вполне-упорядочиваемы аксиомо-свободно (Element); общая теорема о вполне-упорядочении = AC = role-limit, не заявлена.

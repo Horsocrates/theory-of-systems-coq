@@ -11,7 +11,7 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 **Hilbert space as a process over Q: finite states, growing spectrum**
 
 - **Topic.** A state with N components is finite, inner-product commutativity and Pythagoras, non-negative self inner product, an eigenvalue count, trace = eigensum, the N=2/N=4 spectrum and that the spectrum grows.
-- **Role.** Leaf of the process-QM branch (parallels projective/QuantumTower, linalg/QState). Self-contained (QArith).
+- **Role.** Leaf of the process-QM branch (parallels projective/QuantumTower, linalg/QState). Standard library: QArith. By the code on 2026-12-26: imports MeasurementProcess and QuantumFromVibration.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, List, PeanoNat, Lqa; ToS: process_qm.QuantumFromVibration; ToS: process_qm.MeasurementProcess
 - **E/R/R.** _Elements:_ состояния с N компонентами (конечны); спектр. _Roles:_ гильбертово пространство = роль-процесс; спектр растёт со стадией. _Rules:_ state_is_finite; zero_two_four_two_sum_8; list_length_2_lt_4. _P4:_ состояние конечно на каждой стадии (Element); гильбертово пространство — процесс (role-limit).
@@ -40,7 +40,7 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 **Measurement as a process over Q: collapse, uncertainty shrinks with resolution**
 
 - **Topic.** Post-measurement state (collapse, normalized, certain, zero on others), exact inner products (ground/orthogonal), a minimum uncertainty, uncertainty at N=4/N=8, and that finer resolution gives less uncertainty.
-- **Role.** Leaf of the process-QM branch (parallels physics/MeasurementProcess). Self-contained (QArith).
+- **Role.** File of the process-QM branch (parallels physics/MeasurementProcess). Standard library: QArith. By the code on 2026-12-26: imports QuantumFromVibration; imported by HilbertAsProcess.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: process_qm.QuantumFromVibration
 - **E/R/R.** _Elements:_ пост-измерительное состояние; неопределённость. _Roles:_ измерение = роль-коллапс; разрешение как роль-параметр. _Rules:_ post_meas_certain; min_uncertainty; finer_less_uncertainty. _P4:_ коллапс на конечной стадии (Element); уменьшение неопределённости с разрешением — процесс (role-limit).
@@ -69,7 +69,7 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 **Quantum from vibration over Q: Born rule from modes**
 
 - **Topic.** A QState with norm and normalization, measurement probability, expected value, ground/mode-1/superposition states (all normalized), Born probabilities for ground/superposition summing to one, Laplacian eigenvalues, and expected values.
-- **Role.** Root leaf of the process-QM branch ('quantum from vibration'). Self-contained (QArith).
+- **Role.** Root file of the process-QM branch ('quantum from vibration'). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by HilbertAsProcess and MeasurementProcess.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ QState (моды вибрации); вероятности Борна. _Roles:_ квантовая амплитуда = роль из вибрационной моды; Лапласиан как роль-гамильтониан. _Rules:_ born_probabilities_sum; superposition_norm; laplacian_eigenvalues. _P4:_ конечные моды над Q (Element); квантовые амплитуды из вибраций — модельное переобрамление.

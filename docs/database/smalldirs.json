@@ -70,7 +70,7 @@
     "classical_counterpart": "An expanding universe with matter diluting and vacuum/dark energy dominating late is standard FRW cosmology; here only a small Q instance with a Hubble proxy.",
     "title": "Expanding graph over Q: Hubble proxy, matter dilutes, vacuum dominates late",
     "topic": "A Hubble proxy, cosmological matter/vacuum/total densities, positive expansion, matter dilutes, vacuum constant, dark energy dominates late while matter dominates early, and vacuum fraction grows.",
-    "role": "Leaf of the cosmology extension. Self-contained.",
+    "role": "File of the cosmology extension. Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.DeeperPhysicsSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
@@ -102,7 +102,7 @@
     "classical_counterpart": "The second law (entropy increases under coupling toward equilibrium, zero flow at equilibrium) is classical thermodynamics; here only a small coupled-mode Q instance.",
     "title": "Second law over Q: entropy increases under coupling, equilibrium has zero flow",
     "topic": "A coupled step vs no flow when uncoupled, energy flow under coupling, the gap decreasing, entropy before/after coupling, entropy increasing, and equilibrium with zero variance and no flow.",
-    "role": "Leaf of the thermal branch (parallels physics/ThermodynamicArrow). Self-contained.",
+    "role": "File of the thermal branch (parallels physics/ThermodynamicArrow). By the code on 2026-12-26: imports ThermalFromModes; imported by ThermalSynthesis.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: thermal.ThermalFromModes"],
     "err": {
@@ -134,7 +134,7 @@
     "classical_counterpart": "Temperature as average mode energy, entropy from mode occupation and energy variance is standard statistical mechanics; here only a small Q instance (pure tone vs thermal).",
     "title": "Thermal from modes over Q: temperature, entropy, variance",
     "topic": "Total mode energy, temperature, a pure tone vs a thermal spread, active-mode counting, more active modes = more entropy, energy variance, low (thermal) vs high (pure tone) variance, temperature from energy, and same energy / different distribution.",
-    "role": "Leaf of the thermal branch. Self-contained.",
+    "role": "File of the thermal branch. Self-contained. By the code on 2026-12-26: no ToS imports; imported by SecondLaw and ThermalSynthesis.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
@@ -166,7 +166,7 @@
     "classical_counterpart": "A 3-lemma summary node: heat is equilibrium sound, zero-point energy positive; no new content.",
     "title": "Thermal synthesis: heat is equilibrium sound (summary node)",
     "topic": "A tiny grand synthesis: heat is equilibrium sound, zero-point energy is positive.",
-    "role": "Summary node of the thermal branch. Self-contained.",
+    "role": "Summary node of the thermal branch. By the code on 2026-12-26: imports SecondLaw and ThermalFromModes.",
     "qed": 3, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: thermal.ThermalFromModes", "ToS: thermal.SecondLaw"],
     "err": {
@@ -196,7 +196,7 @@
     "classical_counterpart": "A computable certificate with a strictly-decreasing error bound guaranteeing a positive limit is a standard interval-arithmetic / certified-numerics device; here applied over Q to the Yang-Mills mass gap.",
     "title": "Gap certificate over Q: certified-positive mass gap with decreasing error",
     "topic": "A certificate guaranteeing the gap is positive and improves, a strictly decreasing error bound (3-step example), universality over beta, the gap always above epsilon, multi-beta positivity, convergence, and an interval bracket.",
-    "role": "Certified-numerics leaf bridging the gauge mass-gap to OCaml extraction (with GapCompute/GapExtraction). Self-contained.",
+    "role": "Certified-numerics file bridging the gauge mass-gap to OCaml extraction (with GapCompute/GapExtraction). By the code on 2026-12-26: imports SeriesConvergence, GapCompute, gauge.CharacterTransfer, gauge.ProcessMassGap, gauge.SpectralGapCorrect and gauge.TransferMatrixProof; imported by GapExtraction.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.TransferMatrixProof", "ToS: gauge.SpectralGapCorrect", "ToS: gauge.ProcessMassGap", "ToS: extraction.GapCompute"],
     "err": {
@@ -228,7 +228,7 @@
     "classical_counterpart": "Computing a Cauchy-convergent quantity with a telescoping/geometric (quarter-power) error bound is standard certified numerics; here applied over Q to the mass gap.",
     "title": "Gap compute over Q: the mass gap as a certified Cauchy computation",
     "topic": "A compute_gap function (nonneg, equals the process, positive at beta=1), a quarter-power error bound (nonneg, telescoping, strong/valid/abs), Cauchy step, lower bound, monotonicity, and a gap certificate from the process.",
-    "role": "Computational core of the extraction branch (mass gap). Self-contained.",
+    "role": "Computational core of the extraction branch (mass gap). By the code on 2026-12-26: imports SeriesConvergence, gauge.CharacterTransfer, gauge.ProcessMassGap, gauge.SpectralGapCorrect and gauge.TransferMatrixProof.",
     "qed": 25, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.TransferMatrixProof", "ToS: gauge.SpectralGapCorrect", "ToS: gauge.ProcessMassGap"],
     "err": {
@@ -260,7 +260,7 @@
     "classical_counterpart": "Wrapping a certified computation as an extractable calculator with exact rational arithmetic is standard program extraction; here for the mass gap.",
     "title": "Gap extraction over Q: an OCaml-ready certified gap calculator",
     "topic": "A gap calculator and certified gap, calculator values/error/nonneg/positive/consistency at beta=1, and extraction-ready compute/error/calc with exact arithmetic.",
-    "role": "Extraction wrapper of the mass-gap branch (OCaml-ready). Self-contained. Dec 2026: the aborted attempt gap_calculator_consistent is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.",
+    "role": "Extraction wrapper of the mass-gap branch (OCaml-ready). Dec 2026: the aborted attempt gap_calculator_consistent is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that. By the code on 2026-12-26: imports Extraction, SeriesConvergence, GapCertificate, GapCompute, gauge.CharacterTransfer, gauge.ProcessMassGap, gauge.SpectralGapCorrect and gauge.TransferMatrixProof.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, Extraction", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.TransferMatrixProof", "ToS: gauge.SpectralGapCorrect", "ToS: gauge.ProcessMassGap", "ToS: extraction.GapCompute", "ToS: extraction.GapCertificate"],
     "err": {
@@ -292,7 +292,7 @@
     "classical_counterpart": "A summary node connecting four physics directions (error correction, ionization, GR, cosmology) to one tree; no new content.",
     "title": "Deeper physics synthesis: four directions, one tree (summary node)",
     "topic": "An 8-lemma synthesis tying error-correction, ionization, general-relativity and cosmology branches into one full-physics tree.",
-    "role": "Summary node connecting physics sub-branches. Self-contained.",
+    "role": "Summary node connecting physics sub-branches. By the code on 2026-12-26: imports cosmology_ext.ExpandingGraph, error_correction.ModeProtection, gravity.CurvatureFromGraph and ionization.CoulombOnGraph.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa", "ToS: error_correction.ModeProtection", "ToS: ionization.CoulombOnGraph", "ToS: gravity.CurvatureFromGraph", "ToS: cosmology_ext.ExpandingGraph"],
     "err": {
@@ -323,7 +323,7 @@
     "classical_counterpart": "A summary node tying five extensions (decoherence, cosmological, arrow, entanglement, information) to one root; no new content.",
     "title": "Physics-information synthesis: five extensions, one root (summary node)",
     "topic": "A 7-lemma synthesis tying decoherence, cosmological, arrow-of-time, entanglement and information branches to one physics-information root.",
-    "role": "Summary node connecting physics/information sub-branches. Self-contained.",
+    "role": "Summary node connecting physics/information sub-branches. By the code on 2026-12-26: imports arrow.ArrowFromModes, cosmological.LambdaFromGraph, decoherence.DecoherenceFromModes, entanglement.EntanglementFromModes and information.InformationFromModes.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: decoherence.DecoherenceFromModes", "ToS: cosmological.LambdaFromGraph", "ToS: arrow.ArrowFromModes", "ToS: entanglement.EntanglementFromModes", "ToS: information.InformationFromModes"],
     "err": {
@@ -354,7 +354,7 @@
     "classical_counterpart": "The code rate-distance tradeoff (more redundancy = more protection) is standard coding theory; here a small Q instance about protecting low modes.",
     "title": "Mode protection over Q: rate-distance tradeoff",
     "topic": "Boundary overlap, code distance/rate, distance as a rational, low modes protected, more redundancy = more protection, the rate-distance tradeoff, protection monotone, bounded overlap, and positive distance.",
-    "role": "Leaf of the error-correction branch. Self-contained.",
+    "role": "File of the error-correction branch. Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.DeeperPhysicsSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
@@ -418,7 +418,7 @@
     "classical_counterpart": "The analogy between data compression and physical mode truncation (same energy/spectrum) is a framing; here compression is taken as a PhysicalProcess over Q; the dictionary is a table of readings in the header.",
     "title": "Compression as a physical process over Q: the dictionary as a reading (framing)",
     "topic": "Compression as a process, compression = physical process, physics energy = compression energy, physics spectrum = compression spectrum, sound and light same type, all four same N, and resolution levels.",
-    "role": "Leaf of the crown branch (the compression<->physics framing). Self-contained.",
+    "role": "Leaf of the crown branch (the compression<->physics framing). By the code on 2026-12-26: imports foundation.PhysicalProcess.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Bool, Lqa", "ToS: foundation.PhysicalProcess"],
     "err": {
@@ -450,7 +450,7 @@
     "classical_counterpart": "Decoherence as exponential decay of off-diagonal density-matrix elements (diagonal preserved, rate from coupling) is standard open-quantum-systems theory; here a small Q instance.",
     "title": "Decoherence from modes over Q: off-diagonal decay, diagonal preserved",
     "topic": "A power helper, a decohere step, coherence after steps, no decoherence without coupling, full coupling instant, partial decoherence monotone, the diagonal element preserved, and n-step decay.",
-    "role": "Leaf of the decoherence branch (parallels physics/Decoherence). Self-contained.",
+    "role": "File of the decoherence branch (parallels physics/Decoherence). Self-contained. By the code on 2026-12-26: no ToS imports; imported by DecoherenceSynthesis and synthesis.PhysicsInformationSynthesis.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
@@ -482,7 +482,7 @@
     "classical_counterpart": "That decoherence is irreversible, trace-preserving and identifiable with damping (rate from coupling) is standard; here a 7-lemma summary.",
     "title": "Decoherence synthesis over Q: decoherence is damping (summary)",
     "topic": "Decoherence rate from coupling, stronger coupling = faster decay, trace preserved, irreversible, decoherence connects to damping, and decoherence is damping.",
-    "role": "Summary node of the decoherence branch. Self-contained.",
+    "role": "Summary node of the decoherence branch. By the code on 2026-12-26: imports DecoherenceFromModes.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: decoherence.DecoherenceFromModes"],
     "err": {
@@ -513,7 +513,7 @@
     "classical_counterpart": "Entanglement as non-factorizability (a Bell state is rank-2 / not a product, Schmidt rank), with the 2x2 determinant as a separability witness, is standard QM; here an exact Q instance.",
     "title": "Entanglement from modes over Q: Bell is rank-2, determinant witness",
     "topic": "Product states, a matrix element, the 2x2 determinant, rank-1 vs entangled, a Bell state, product states have zero determinant (separable), the Bell determinant nonzero (entangled), Schmidt rank 2x2, and product = rank 1, Bell = rank 2.",
-    "role": "Leaf of the entanglement branch (parallels physics/Entanglement). Self-contained.",
+    "role": "File of the entanglement branch (parallels physics/Entanglement). Self-contained. By the code on 2026-12-26: no ToS imports; imported by EntanglementSynthesis and synthesis.PhysicsInformationSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
@@ -545,7 +545,7 @@
     "classical_counterpart": "That the determinant witnesses entanglement (partial entanglement, nearly-separable states, observation collapses) is standard; here a 7-lemma summary.",
     "title": "Entanglement synthesis over Q: determinant is a witness (summary)",
     "topic": "Partial entanglement (determinant, entangled), nearly-separable states (small determinant, separable), observation collapses, and the determinant as a witness.",
-    "role": "Summary node of the entanglement branch. Self-contained.",
+    "role": "Summary node of the entanglement branch. By the code on 2026-12-26: imports EntanglementFromModes.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: entanglement.EntanglementFromModes"],
     "err": {
@@ -576,7 +576,7 @@
     "classical_counterpart": "Bound (negative) vs free (positive) energy levels for a Coulomb potential and counting bound states is standard; here a small graph instance.",
     "title": "Coulomb on a graph over Q: bound vs free levels, ionization",
     "topic": "Four effective energies, the nth energy, counting negatives, a bound count, ionization energy, the ground state negative, excited positive, a Coulomb potential whose magnitude decreases, ordered energies, and positive ionization.",
-    "role": "Leaf of the ionization branch (parallels linalg/IonizationThreshold). Self-contained.",
+    "role": "File of the ionization branch (parallels linalg/IonizationThreshold). Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.DeeperPhysicsSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
@@ -640,7 +640,7 @@
     "classical_counterpart": "The Casimir energy density converging as the mode count grows is standard; here a small Q instance (densities at C2/C4/C8 converging).",
     "title": "Casimir convergence over Q: energy density converges with mode count",
     "topic": "Energy density, densities at C2/C4/C8, the density converging, the process at N=2/4/8, linear growth, and the Casimir coefficient.",
-    "role": "Leaf of the casimir_branch (parallels experimental/CasimirProcess). Self-contained.",
+    "role": "Leaf of the casimir_branch (parallels experimental/CasimirProcess). By the code on 2026-12-26: imports CasimirFromGraph.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: casimir_branch.CasimirFromGraph"],
     "err": {
@@ -671,7 +671,7 @@
     "classical_counterpart": "Casimir energy from vacuum modes (finite after regularization, force from energy difference) is standard; NEW only as the P4 framing 'vacuum always finite' over a graph.",
     "title": "Casimir from a graph over Q: vacuum always finite, force from energy",
     "topic": "Vacuum energy squared, squared frequencies at C2/C4/C8, vacuum energies, positivity, vacuum grows, the Casimir energy and force approximation, the C4-C2 and C8-C4 differences, and vacuum always finite.",
-    "role": "Leaf of the casimir_branch (vacuum-finiteness framing). Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den).",
+    "role": "File of the casimir_branch (vacuum-finiteness framing). Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). By the code on 2026-12-26: no ToS imports; imported by CasimirConvergence.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
@@ -703,7 +703,7 @@
     "classical_counterpart": "Discrete (Forman/combinatorial) curvature from degrees, the handshaking lemma and curvature detecting inhomogeneity are standard discrete differential geometry; here a small Q instance ('mass creates curvature').",
     "title": "Curvature from a graph over Q: Forman curvature, handshaking, mass creates curvature",
     "topic": "Average degree, curvature at a vertex, scalar curvature, cycle-4 vs dense degrees, regular = flat, mass creates curvature, total curvature zero on a 4-cycle, denser = more curved, deficit = negative curvature, curvature detects inhomogeneity, and the handshaking lemma.",
-    "role": "Leaf of the gravity branch (discrete curvature). Self-contained.",
+    "role": "File of the gravity branch (discrete curvature). Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.DeeperPhysicsSynthesis.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
@@ -735,7 +735,7 @@
     "classical_counterpart": "Purity, linear entropy and the entropy ordering (pure < partial < uniform/maximal) are standard quantum information; here an exact Q instance.",
     "title": "Information from modes over Q: purity, linear entropy, entropy ordering",
     "topic": "Sum of squared probabilities, sum of probabilities, purity, linear entropy, a pure state (purity 1, zero entropy), a uniform state (max entropy), a partial state, mixed = higher entropy, uniform = max entropy, the entropy ordering, and purity one for pure.",
-    "role": "Leaf of the information branch. Self-contained.",
+    "role": "File of the information branch. Self-contained. By the code on 2026-12-26: no ToS imports; imported by LandauerConnection and synthesis.PhysicsInformationSynthesis.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
@@ -767,7 +767,7 @@
     "classical_counterpart": "Landauer's principle (erasure has a thermodynamic cost proportional to temperature, zero at zero temperature) is standard; here a small Q instance tying erasure to the thermal branch.",
     "title": "Landauer connection over Q: erasure cost proportional to temperature",
     "topic": "A Landauer cost, erasure energy (positive), erasure scales, cost proportional to temperature, zero cost at zero temperature, erasure uniform->pure and partial->pure.",
-    "role": "Leaf of the information branch bridging to thermodynamics. Self-contained.",
+    "role": "Leaf of the information branch bridging to thermodynamics. By the code on 2026-12-26: imports InformationFromModes.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: information.InformationFromModes"],
     "err": {
@@ -798,7 +798,7 @@
     "classical_counterpart": "The cosmological-constant (vacuum-catastrophe) problem is the huge mismatch between predicted and observed vacuum energy; NEW only as the P4 framing 'no vacuum catastrophe' over a graph — the vacuum density is bounded and converges (a process), so P4 dissolves the divergence.",
     "title": "Lambda from a graph over Q: no vacuum catastrophe (P4 resolves)",
     "topic": "A vacuum density, densities at N=2/4/8 (all bounded), the density converging, no vacuum catastrophe, and 'P4 resolves'.",
-    "role": "Leaf of the cosmological branch (vacuum-catastrophe dissolution, vein-C-adjacent). Self-contained.",
+    "role": "File of the cosmological branch (vacuum-catastrophe dissolution, vein-C-adjacent). Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.PhysicsInformationSynthesis.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
@@ -830,7 +830,7 @@
     "classical_counterpart": "The thermodynamic arrow of time as monotone entropy from information loss / coarse-graining (tracking fewer modes) is standard; NEW only as the framing 'arrow = compression' over Q.",
     "title": "Arrow from modes over Q: arrow of time = compression",
     "topic": "Counting modes above a cutoff, total modes, information loss, tracked entropy, a full state, all modes tracked = reversible, partial tracking = irreversible, minimal tracking loss, the arrow as compression, and entropy monotone.",
-    "role": "Leaf of the arrow-of-time branch (parallels physics/ThermodynamicArrow). Self-contained.",
+    "role": "File of the arrow-of-time branch (parallels physics/ThermodynamicArrow). Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.PhysicsInformationSynthesis.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {

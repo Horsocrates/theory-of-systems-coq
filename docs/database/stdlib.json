@@ -563,7 +563,7 @@
     "classical_counterpart": "The two-band Bloch Hamiltonian H(k)=d(k)·sigma, the SSH (Su-Schrieffer-Heeger) gap-closing at t1=t2, and the quantized Hall conductance sigma_xy=(e^2/h)·c1 — all standard topological-band physics. Here it is a finite Q/Q[i] instance: traceless/det checks, SSH gap positivity at a couple of (t1,t2), the transition equation, and a 22/7-rationalized Hall value; NO Chern number is actually computed.",
     "title": "Two-band Bloch H = d·sigma over Q[i]: traceless, SSH gap closes at t1=t2, rationalized Hall value",
     "topic": "Builds the 2x2 Bloch Hamiltonian entries over Gaussian rationals Qi (mkQi), proves it is traceless and det = -E^2 (concrete), shows the SSH gap at k=pi closes exactly at t1=t2 while staying positive on either side, and gives a 22/7-pi Hall conductance with c1=1 equal to 7/44.",
-    "role": "Topological-phases demo in stdlib (sibling of the topology/ subdir: SSH/Chern/Hall). Imports process.ProcessGaussianQ (Qi/mkQi/qi_re). Standalone leaf; ends with a decorative Definition bloch_count := 13.",
+    "role": "Topological-phases demo in stdlib (sibling of the topology/ subdir: SSH/Chern/Hall). Imports process.ProcessGaussianQ (Qi/mkQi/qi_re). Leaf; ends with a decorative Definition bloch_count := 13. By the code on 2026-12-26: imports process.ProcessGaussianQ.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "ToS: process.ProcessGaussianQ"],
     "err": {
@@ -719,7 +719,7 @@
     "classical_counterpart": "The matrix representation of continued fractions: a CF digit a maps to A(a)=[[a,1],[1,0]], the product of A(a_0)..A(a_{K-1}) has entries the convergent numerators/denominators p_K,q_K, with det = (-1)^K (the classical determinant identity p_K q_{K-1} - p_{K-1} q_K = (-1)^K, equivalent to unimodularity). For [1;1,1,..] the convergents are Fibonacci ratios -> golden ratio; for [1;2,2,2,..] they approximate sqrt2. All classical (Euler/Lagrange). NEW here: only the Element/role-limit framing tying the convergents to the project's phi_process (the canonical role-limit process for the golden mean) — and even that link is checked at ONE concrete depth, not proven in general.",
     "title": "CF digits as 2x2 matrices A(a)=[[a,1],[1,0]]: det=-1, golden/sqrt2 convergents to phi_process (concrete instances)",
     "topic": "Defines cf_matrix a = [[a,1],[1,0]] and cf_product (folding mat_mul over a digit list), checks det = -1 for digits 1,2,3, and computes convergents: [1;1;1;1;1] gives Fibonacci 8/5 (= phi_process 3) and [1;2;2;2] gives sqrt2-convergent 17/12 — all by vm_compute on concrete digit lists.",
-    "role": "Member of the continued-fraction / role-limit-process strand of stdlib (companion to ContinuedFractions.v, GoldenFibonacci.v; reuses golden_sft and phi_process). Heavy import surface (LinearAlgebra, CauchyReal, physics.* and linalg.* matrix/eigenvalue modules, stdlib entropy modules) but actually uses only qmat2x2/det_2x2/mat_mul/mat_entry/id_mat and phi_process/phi_3/golden_sft. Leaf node (nothing imports it).",
+    "role": "Member of the continued-fraction / role-limit-process strand of stdlib (companion to ContinuedFractions.v, GoldenFibonacci.v; reuses golden_sft and phi_process). Heavy import surface (LinearAlgebra, CauchyReal, physics.* and linalg.* matrix/eigenvalue modules, stdlib entropy modules) but actually uses only qmat2x2/det_2x2/mat_mul/mat_entry/id_mat and phi_process/phi_3/golden_sft. By the code on 2026-12-26: imported by LagrangeTheorem.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.EntropyProcess"],
     "err": {
@@ -756,7 +756,7 @@
       "score": 2,
       "level": "methods",
       "claim": "Матричное представление цепных дробей (A(a)=[[a,1],[1,0]], det=-1, произведение -> конвергенты) над Q, привязанное к проектному phi_process: конвергенты золотого среднего = числа Фибоначчи 1/1,2/1,3/2,5/3,8/5, для [1;2,2,..] приближают sqrt2; конвергента = Element, иррациональный предел = role-limit, унимодулярность = инвариант нетерминирования.",
-      "caveat": "Полностью классично: матричная форма CF и тождество det=(-1)^K (Эйлер/Лагранж). Все факты проверены на КОНКРЕТНЫХ списках цифр через vm_compute — НЕТ ни общей леммы det(cf_matrix a)=-1, ни общей p_K/q_K=fib(K+1)/fib(K), ни доказательства сходимости к phi/sqrt2 (предел лишь поименован). Связь с phi_process установлена на одной глубине K=5. Огромная import-поверхность (physics.*, linalg.*, entropy) почти не используется. Header '15 Qed' расходится с фактом: фактически 14 Qed."
+      "caveat": "Полностью классично: матричная форма CF и тождество det=(-1)^K (Эйлер/Лагранж). Все факты проверены на КОНКРЕТНЫХ списках цифр через vm_compute — НЕТ ни общей леммы det(cf_matrix a)=-1, ни общей p_K/q_K=fib(K+1)/fib(K), ни доказательства сходимости к phi/sqrt2 (предел лишь поименован). Связь с phi_process установлена на одной глубине K=5. Огромная import-поверхность (linalg.*, entropy) почти не используется. Header '15 Qed' расходится с фактом: фактически 14 Qed."
     },
     "tags": ["continued-fractions", "matrix-product", "unimodular", "golden-ratio", "fibonacci", "sqrt2", "phi-process", "role-limit", "methods"],
     "notes": "STATUS header says '15 Qed', actual Qed count = 14 (drift, overcount by 1 in header). 0 Admitted, 0 own axioms. Large import surface (LinearAlgebra, CauchyReal, linalg.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral/EntropyProcess) of which only qmat2x2/det_2x2/mat_mul/mat_entry/id_mat/inject_Z and golden_sft/phi_process/phi_3 are actually used."
@@ -768,7 +768,7 @@
     "classical_counterpart": "Simplicial/singular chain complexes in algebraic topology: a sequence ... -> C2 -d2-> C1 -d1-> C0 with the fundamental relation d1 . d2 = 0 (boundary of a boundary is zero), from which homology H = ker/im is defined; and the Euler characteristic chi = V - E + F (Euler's polyhedron formula), with chi = 2 - 2g for an orientable genus-g surface. Here only the simplest fragments are touched: d1.d2 = 0 is vm_compute-checked on ONE concrete object (the 2-simplex/triangle, three entries), and the Euler/genus 'theorems' (tetrahedron 4-6+4=2, icosahedron 12-30+20=2, torus 7-21+14=0, genus-2 -2) are BARE integer arithmetic identities (lia) NOT derived from any chain complex or counted from a triangulation. Homology groups, the general d^2=0 theorem, and Betti numbers are absent.",
     "title": "Q-matrix chain complex: d1.d2=0 checked for one triangle + Euler/genus numbers as bare lia identities (no homology)",
     "topic": "Builds a small Q-matrix library (list-of-list-Q with entry/rows/cols, zero matrix, row dot product, column extraction, matrix multiply), a ChainComplex2 record (cc_d2, cc_d1), proves d1.d2 = 0 entrywise for the explicit triangle boundary matrices (3 entries), and states Euler characteristics V-E+F and genus relations for tetrahedron/icosahedron/torus/sphere/genus-2 as integer equalities.",
-    "role": "Foundational-demo leaf in the algebraic-topology strand of stdlib; provides a self-contained Q-matrix multiply and a 'boundary squared zero' witness. Imports only Stdlib (QArith, ZArith, Lia, List); imports nothing from ToS and is imported by nothing in-repo (standalone terminal node).",
+    "role": "Foundational-demo file in the algebraic-topology strand of stdlib; provides a self-contained Q-matrix multiply and a 'boundary squared zero' witness. Imports only Stdlib (QArith, ZArith, Lia, List); imports nothing from ToS. By the code on 2026-12-26: no ToS imports; imported by geometry.SimplicialBoundary, D1_DerivedFunctor, H1_IndexTheorem, H1_LatticeDirac, H2_ChernClass and SimplicialHomology.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List"],
     "err": {
@@ -1376,7 +1376,7 @@
     "cluster": "stdlib",
     "title": "Комбинаторика над nat: факториал, биномиальные коэффициенты (тождество Паскаля), голубятня",
     "topic": "Базовая верифицированная комбинаторика над nat: факториал fact с положительностью, биномиальные коэффициенты binomial через рекуррентность Паскаля (C(n,0)=1, C(0,k>0)=0, C(n,n)=1, C(n,1)=n, обнуление при k>n, симметрия-примеры), и принцип голубятни pigeonhole_simple (|l|>n, элементы<n, NoDup ⟹ False).",
-    "role": "Листовой stdlib-модуль базовой комбинаторики (Batch 3). Импортирует только Stdlib (List, PeanoNat, Bool, Lia). Самодостаточен; служит элементарным справочником fact/binomial/pigeonhole для прочих модулей кластера.",
+    "role": "Stdlib-модуль базовой комбинаторики (Batch 3). Импортирует только Stdlib (List, PeanoNat, Bool, Lia). Самодостаточен; служит элементарным справочником fact/binomial/pigeonhole для прочих модулей кластера. По коду на 26.12.2026: подключается 17 файлами, среди них experimental.BernoulliNumbers, gauge.CharacterTransfer, gauge.CombinedTransfer3D, gauge.ContinuumCharacter, gauge.ContinuumGap, gauge.ExactMassGap.",
     "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List PeanoNat Bool Lia"],
     "err": {
@@ -1728,7 +1728,7 @@
     "classical_counterpart": "The standard transform-coding pipeline (DFT/DCT -> truncate -> uniform quantize -> store -> dequantize -> inverse transform), as in JPEG/MP3; the lossless-round-trip-iff-no-truncation-and-step-divides-coeffs fact is textbook DSP. NEW here: only the exact-Q, N=4 end-to-end machine verification (no float round-off) on one fixed signal.",
     "title": "End-to-end transform-compression pipeline over Q on N=4: lossless round-trip + bounded lossy error, all exact",
     "topic": "Composes a 6-stage DFT-based compression pipeline (truncate/quantize/dequantize/IDFT) over Q and proves, for the fixed signal sig4=(1,2,3,4), an exact lossless round-trip (keep-all, step 1/2) and a concrete lossy error of 2 (keep modes 0,2).",
-    "role": "Capstone of the small src/stdlib/compression/ trio: composes dft_4/idft_4 (analysis.FourierBasis), the truncation of SpectralCompression and the quantizer of VerifiedQuantization into one verified pipeline. Leaf — nothing imports it.",
+    "role": "Capstone of the small src/stdlib/compression/ trio: composes dft_4/idft_4 (analysis.FourierBasis), the truncation of SpectralCompression and the quantizer of VerifiedQuantization into one verified pipeline. By the code on 2026-12-26: imported by CompressionSynthesis and ErrorComposition.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: analysis.FourierBasis (dft_4/idft_4)", "ToS: stdlib.compression.SpectralCompression", "ToS: stdlib.compression.VerifiedQuantization"],
     "err": {
@@ -1990,7 +1990,7 @@
     "cluster": "stdlib",
     "title": "Prefix-free codes & Kraft equality over Q: concrete code-trees, Σ2^{-l}=1",
     "topic": "Binary code-trees with per-leaf depth (= code length), the Kraft sum Σ2^{-depth} computed exactly over Q, verified =1 on a 2-symbol and a 4-symbol optimal tree, plus the average length 7/4 for {1/2,1/4,1/8,1/8}.",
-    "role": "Leaf module in src/stdlib/compression/ (companion to VerifiedQuantization.v). Self-contained: imports only Stdlib QArith/List; nothing in the catalogued repo reuses it. Information-theory exposition.",
+    "role": "Module in src/stdlib/compression/ (companion to VerifiedQuantization.v). Self-contained: imports only Stdlib QArith/List; nothing in the catalogued repo reuses it. Information-theory exposition. By the code on 2026-12-26: no ToS imports; imported by information.CodeTreeLimit, information.HuffmanOptimalityAndShannonKolmogorov and CompressionSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa"],
     "err": {
@@ -2039,7 +2039,7 @@
     "cluster": "stdlib",
     "title": "Quantization with verified Q error bound: round-to-grid, |x−round|≤Δ/2 on instances",
     "topic": "Round-to-nearest-grid quantize/dequantize over Q via an explicit Qmake floor, the quantization error |x−quantize(x)|, and concrete checks (3/2↦2 with error 1/2, integers preserved) plus a JPEG-like pipeline identity.",
-    "role": "Leaf module in src/stdlib/compression/ (companion to VerifiedHuffman.v). Self-contained over Stdlib QArith/ZArith; not reused elsewhere in the catalogue. Signal-processing exposition.",
+    "role": "Module in src/stdlib/compression/ (companion to VerifiedHuffman.v). Self-contained over Stdlib QArith/ZArith. Signal-processing exposition. By the code on 2026-12-26: no ToS imports; imported by process.ProcessCyclotomicFFTCompression, BoundedErrorCodec, CompressionPipeline, CompressionSynthesis, ErrorComposition and WeightQuantizationBound.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa"],
     "err": {
@@ -2388,7 +2388,7 @@
     "cluster": "stdlib",
     "title": "Linear control systems over Q: scalar & matrix LTI evolution, |a|<1 ⟹ Lyapunov decrease (stability = contraction)",
     "topic": "Defines scalar LTI systems (ScalarLTI a b) with their evolution recurrence and a matrix LTI record (LTI n m p with A,B,C), proves linearity/additivity of the zero-input response, and the central stability theorem: |a|<1 implies the Lyapunov decrease (a·x)² < x² for x≠0; exposes both evolutions as GenProcess (P4).",
-    "role": "Standard-library Batch-5 control module. Imports ToS LinearAlgebra (QMat, QVec, mat_vec_mul, qv_add) and ProcessGeneral (GenProcess). Connections noted to FixedPoint (stability=contraction) and ProcessGeneral. Applied/exposition leaf; not reused by the surd or gauge threads.",
+    "role": "Standard-library Batch-5 control module. Imports ToS LinearAlgebra (QMat, QVec, mat_vec_mul, qv_add) and ProcessGeneral (GenProcess). Connections noted to FixedPoint (stability=contraction) and ProcessGeneral. Applied/exposition file; not reused by the surd or gauge threads. By the code on 2026-12-26: imported by AdvancedExamples.",
     "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa Lia PeanoNat List", "ToS: LinearAlgebra", "ToS: ProcessGeneral"],
     "err": {
@@ -2585,7 +2585,7 @@
     "classical_counterpart": "Linear scorecard credit models: weighted-sum score, threshold classification (approve/deny/review), feature clamping to [0,1] (standard credit-risk / linear-classifier practice). NEW here: nothing — these are routine total-function correctness lemmas over Q (classifier well-defined on each branch, weighted sum on small lists, clamp in range/idempotent). Genuine mathematics is nil; it is careful formalization of a decision procedure.",
     "title": "Linear credit-scorecard over Q: weighted-sum score, three-way threshold classify, [0,1] clamp — correctness lemmas",
     "topic": "Defines a credit model (weights + approve/deny thresholds), the weighted-sum credit score, a three-way classifier (Approved/Denied/Review), and a [0,1] clamp; proves branch-correctness of the classifier, weighted-sum values on small lists, clamp range/identity/idempotence, and concrete approve/deny/review examples.",
-    "role": "Applied stdlib decision-procedure module. Imports ToS stdlib.Statistics (weighted_sum). Header cites ConvexAnalysis.v (scoring as convex combination) and Statistics.v. Leaf — not reused by other catalogued files. Includes a Defined decidable-equality for the decision type.",
+    "role": "Applied stdlib decision-procedure module. Imports ToS stdlib.Statistics (weighted_sum). Header cites ConvexAnalysis.v (scoring as convex combination) and Statistics.v. Includes a Defined decidable-equality for the decision type. By the code on 2026-12-26: imported by DomainExamples.",
     "qed": 22,
     "admitted": 0,
     "axioms": 0,
@@ -2692,7 +2692,7 @@
     "cluster": "stdlib",
     "title": "Integer-trace (lattice) crystallographic restriction: |tr|≥3 grows & never returns to 2 ⟹ order ∈ {1,2,3,4,6}",
     "topic": "Pure-ℤ, matrix-free proof: the trace-of-powers aₖ=tr(Mᵏ) of a det-1 integer matrix obeys aₖ₊₂=t·aₖ₊₁−aₖ (Cayley–Hamilton); Mⁿ=I forces aₙ=2, but for |t|≥3 the sequence grows monotonically and never equals 2 (no finite order), while {−2,−1,0,1,2} return at orders {1,2,3,4,6}.",
-    "role": "Lattice/integer form of the crystallographic restriction; the general n behind LatticePolygons.v, complementing the SO(3,ℚ)/Niven version CrystallographicRestriction.v (#1166). Self-contained (only ZArith/Lia); imported by nothing heavier in this slice.",
+    "role": "Lattice/integer form of the crystallographic restriction; the general n behind LatticePolygons.v, complementing the SO(3,ℚ)/Niven version CrystallographicRestriction.v (#1166). Self-contained (only ZArith/Lia). By the code on 2026-12-26: imported by CrystallographicOrders.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith Lia"],
     "err": {
@@ -2919,7 +2919,7 @@
     "cluster": "stdlib",
     "title": "Матрица плотности и частичный след над ℚ: чистое |00⟩ vs запутанное состояние Белла",
     "topic": "Определяет матрицу плотности чистого состояния ρ=|ψ⟩⟨ψ| и частичный след по подсистеме B над ℚ (конечная сумма), затем вычисляет приведённую ρ_A для двух конкретных 2-кубитных состояний: для произведения |00⟩ получается diag(1,0) (чистое, энтропия 0), для (ненормированного) Белла |00⟩+|11⟩ получается diag(1,1)=I/2 (максимально смешанное).",
-    "role": "Прикладной демонстрационный файл квантовой информации над ℚ в корне stdlib. Зависит только от Stdlib (QArith/List). Самостоятелен; не импортируется другими. Соседствует с qphysics/quantum-модулями (Born/entanglement) как иллюстрация запутанность=смешанность приведённого состояния.",
+    "role": "Прикладной демонстрационный файл квантовой информации над ℚ в корне stdlib. Зависит только от Stdlib (QArith/List). Самостоятелен. Соседствует с qphysics/quantum-модулями (Born/entanglement) как иллюстрация запутанность=смешанность приведённого состояния. По коду на 26.12.2026: подключается файлом EntanglementEntropy.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa List"],
     "err": {
@@ -3028,7 +3028,7 @@
     "cluster": "stdlib",
     "title": "Теорема Декарта о четырёх касающихся окружностях: четвёртая кривизна — Element ⟺ дискриминант полный квадрат",
     "topic": "Доказывает тождество Декарта (k₁+k₂+k₃+k₄)²=2(Σkᵢ²) в свидетельской форме, когда дискриминант k₁k₂+k₂k₃+k₃k₁ имеет корень r; правило Виеты k₄+k₄'=2(k₁+k₂+k₃) делает целое размножающим целое (аполлониева упаковка остаётся целочисленной навсегда, пример (−1,2,2,3)); три единичные окружности дают дискриминант 3, поэтому внутренняя кривизна Содди 3+2√3 — role-limit (√3∉ℚ).",
-    "role": "Свежий домен (упаковки окружностей/кривизны) в нити «граница финитизации»; единственный файл, импортирующий ToS — analysis.Sqrt3Irrational (для sqrt3_not_in_Q). Завязан на √3-нить кластера (RationalSphere, LatticeEquilateral, CliffordCapstone). Самостоятельный лист, не реиспользуется далее.",
+    "role": "Свежий домен (упаковки окружностей/кривизны) в нити «граница финитизации»; единственный файл, импортирующий ToS — analysis.Sqrt3Irrational (для sqrt3_not_in_Q). Завязан на √3-нить кластера (RationalSphere, LatticeEquilateral, CliffordCapstone). Лист, не реиспользуется далее. По коду на 26.12.2026: подключает analysis.Sqrt3Irrational.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith Lia QArith", "ToS: analysis.Sqrt3Irrational"],
     "err": {
@@ -3116,7 +3116,7 @@
     "classical_counterpart": "The Gauss circle problem N(R)=#{(x,y)in Z^2 : x^2+y^2<=R^2} and the L1 (taxicab/diamond) lattice-ball boundary count |{|x|+|y|=R}|=4R (perimeter 8R+4 for the filled-ball boundary ring) are classical lattice point-counting. NOTHING is re-derived here: N_circle and P_circle are HARD-CODED lookup tables (one match-arm per R) verified by reflexivity; the file never sums over lattice points nor proves the closed forms in general.",
     "title": "Gauss circle counts + L1 perimeter as hard-coded Z lookup tables (instance-only, no general proof)",
     "topic": "Tabulates N_circle(R) (Euclidean-ball lattice-point count) for R=0..10 and P_circle(R) (L1-ball boundary count) for R=0..20 as match-on-R Z constants, then point-verifies specific values and the relation P_circle(R)=8R+4 on a finite set of R by reflexivity.",
-    "role": "Leaf illustration file in stdlib root. Depends only on Stdlib ZArith; no other file imports it. Pure finite point-check of two lattice-counting sequences.",
+    "role": "Illustration file in stdlib root. Depends only on Stdlib ZArith. Pure finite point-check of two lattice-counting sequences. By the code on 2026-12-26: no ToS imports; imported by GaussianZetaPi.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith"],
     "err": {
@@ -3211,7 +3211,7 @@
     "classical_counterpart": "The holographic principle / Bekenstein-Hawking area law S = A/4 (entropy proportional to boundary area, not bulk volume) and the codimension-1 nature of a separating boundary. Here ONLY the codimension-1 arithmetic (boundary_dim n = n-1) and a units-fixed identity 'entropy = area' are formalized; the genuine area law (1/4 in Planck units, the holographic bound) is NOT derived — entropy is DEFINED equal to area in 'natural units'.",
     "title": "Distinction as codimension-1 boundary; entropy=area identity in natural units (holography framing, arithmetic only)",
     "topic": "Casts a distinction in n-dim space as creating an (n-1)-dim boundary (boundary_dim n = n-1), assigns 1 bit per distinction and area = number of boundary cells, sets entropy := area in natural units, and synthesizes the chain space_dim -> boundary_dim -> boundary_area -> entropy with area-monotonicity.",
-    "role": "Stated as 'Holographic Principle Foundation' but self-contained: imports only Stdlib (PeanoNat, QArith). No file imports it here; a conceptual E/R/R re-cast of 'distinction lives on a boundary'.",
+    "role": "Stated as 'Holographic Principle Foundation' but self-contained: imports only Stdlib (PeanoNat, QArith). A conceptual E/R/R re-cast of 'distinction lives on a boundary'. By the code on 2026-12-26: imported by HolographicEntropy.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: PeanoNat QArith QArith_base Lia"],
     "err": {
@@ -3258,7 +3258,7 @@
     "cluster": "stdlib",
     "title": "i как связь двух сторон различения: бинарное различение -> ровно одна плоскость вращения",
     "topic": "Над 2x2-матрицей C_i (= матричная единица i = [[0,-1],[1,0]] над Q) проигрывает, что бинарное различение (две стороны A/¬A) даёт ровно одну плоскость C(2,2)=1, а i поворачивает ось A в ось ¬A, i²=-I, и сохраняет норму; цикл i^k период 4.",
-    "role": "Прикладной мостовой файл: импортирует stdlib.ComplexOverQ (C_i, mat2_mul, complex_mod_sq, i_sq_00), stdlib.GreenFunction, foundation.IndivisibleDistinction. Связывает E/R/R-различение с матричным i; листовой (не переиспользуется ядром).",
+    "role": "Прикладной мостовой файл: импортирует stdlib.ComplexOverQ (C_i, mat2_mul, complex_mod_sq, i_sq_00), stdlib.GreenFunction, foundation.IndivisibleDistinction. Связывает E/R/R-различение с матричным i; не переиспользуется ядром. По коду на 26.12.2026: подключается файлами ConnectionCircle и QuaternionFromDistinction.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: stdlib.GreenFunction", "ToS: stdlib.ComplexOverQ", "ToS: foundation.IndivisibleDistinction"],
     "err": {
@@ -3410,7 +3410,7 @@
     "cluster": "stdlib",
     "title": "Информация в битах рациональна только для диадических событий: трит = log2 3 = role-limit (иррационален)",
     "topic": "Доказывает, что для нечётного n>1 уравнение 2^a=n^b неразрешимо (чётность: 2^a чётно, n^b нечётно) => log2 n иррационален; диадическое событие точно (k бит <-> 2^k исходов), а равновероятный трит несёт log2 3 бит — role-limit-число бит.",
-    "role": "Файл вены H (граница финитизации, теоретико-информационная грань; HIGHLIGHTS H10). Самодостаточен: только Stdlib Arith/Lia. Параллель к surd-теореме (рационально<->перфект-квадрат) в координатах энтропии; листовой, но узловой для вены.",
+    "role": "Файл вены H (граница финитизации, теоретико-информационная грань; HIGHLIGHTS H10). Самодостаточен: только Stdlib Arith/Lia. Параллель к surd-теореме (рационально<->перфект-квадрат) в координатах энтропии; узловой для вены. По коду на 26.12.2026: подключается файлами Log2Process, foundation.KnowledgeFinitization, foundation.KnowledgeShannon, information.LogarithmProcess, CrossEntropyDyadic и ShannonSynthesis.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith Lia"],
     "err": {
@@ -3480,7 +3480,7 @@
       "score": 2,
       "level": "methods",
       "claim": "Динамическая дзета-функция ζ_M=1/det(I-zM) для 2x2-SFT, реализованная над Q точными рациональными вычислениями: знаменатель золотого = 1-z-z² (коэффициенты = числа Лукаса), полного = 1-2z, и дзеты доказуемо различны.",
-      "caveat": "Полностью классическая теория (Артина-Мазур/символическая динамика); det(I-zA), tr(A^n)=#периодических точек, ζ_golden=1/(1-z-z²) — стандарт. Ново лишь рациональная реализация на 2x2 через vm_compute. Только КОНЕЧНЫЕ частичные суммы на конкретных z (1/2,1/10); нет аналитического продолжения, нет общей теоремы о коэффициентах=Лукас (проверены лишь n<=2); тяжёлый импорт physics.* фактически не используется."
+      "caveat": "Полностью классическая теория (Артина-Мазур/символическая динамика); det(I-zA), tr(A^n)=#периодических точек, ζ_golden=1/(1-z-z²) — стандарт. Ново лишь рациональная реализация на 2x2 через vm_compute. Только КОНЕЧНЫЕ частичные суммы на конкретных z (1/2,1/10); нет аналитического продолжения, нет общей теоремы о коэффициентах=Лукас (проверены лишь n<=2); тяжёлый импорт linalg.* фактически не используется."
     },
     "tags": ["dynamical-zeta", "symbolic-dynamics", "golden-mean", "lucas-numbers", "SFT", "over-Q", "methods"]
   },
@@ -3527,7 +3527,7 @@
     "classical_counterpart": "Mutually unbiased bases в размерности d=3 (d+1=4 MUB через базисы Гейзенберга–Вейля v_{m,k}(j)=ω^{m·j²+k·j}), комплементарность |⟨a|b⟩|²=1/d, норма Эйзенштейна N(a,b)=a²−ab+b² в ℤ[ω]. НОВО (в духе репо): сделать всё это над ℚ[ω] (рациональные Эйзенштейновы амплитуды) и поставить как Element/role-limit разбор — ω∈Z₃ кристаллографичен (Element), √3-нормировка иррациональна (role-limit), Борн 1/3 рационален (Element); это ПАРАЛЛЕЛЬ кубитному MUB над ℚ[i], показывающая что рациональная КМ не есть кубитная случайность.",
     "title": "Кутритные MUB (d=3) над ℚ[ω]: рациональная КМ не кубитная случайность — четыре базиса, Борн 1/3, ω=Z₃-Element / √3=role-limit",
     "topic": "Строит кутрит над Эйзенштейновыми рациональными амплитудами ℚ[ω]=a+bω (ω³=1): полуторалинейное скалярное произведение, норма Эйзенштейна |z|²=a²−ab+b², правило Борна. Доказывает ω³=1 (Z₃-Element), что все d+1=4 базиса (Z + три Гейзенберг–Вейля) взаимно несмещены с плоской рациональной вероятностью Борна 1/3, ортогональны внутри базиса, и что √3-нормировка иррациональна.",
-    "role": "Лист веток ② (рациональная квант-информация) и ④ (кристаллографические порядки). Расширяет кубитный MUB-слой (ℚ[i]) на кутрит (ℚ[ω]). Импортирует analysis.Sqrt3Irrational (для √3∉ℚ). Кросс-линк с EisensteinTriples.v (#1195).",
+    "role": "Файл веток ② (рациональная квант-информация) и ④ (кристаллографические порядки). Расширяет кубитный MUB-слой (ℚ[i]) на кутрит (ℚ[ω]). Импортирует analysis.Sqrt3Irrational (для √3∉ℚ). Кросс-линк с EisensteinTriples.v (#1195). По коду на 26.12.2026: подключается файлом process.ProcessDiscreteCharacters.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "ToS: analysis.Sqrt3Irrational"],
     "err": {
@@ -3589,7 +3589,7 @@
     "classical_counterpart": "Eisenstein triples (целые треугольники с углом 60°: a²−ab+b²=c²) — ℤ[ω]-аналог пифагоровых троек (90°, a²+b²=c², ℤ[i]); мультипликативность нормы Эйзенштейна N(αβ)=N(α)N(β) = тождество двух квадратов в ℤ[ω]; теорема косинусов; иррациональность площади 60°-треугольника. НОВО (в духе репо): свести всё к Element/role-limit разбору — целые стороны = Element, но площадь (√3/4)ab = role-limit, и УГОЛ решает: 90°→рациональная площадь ab/2, 60°→√3; та же √3 и та же ℤ[ω], что в EisensteinMUB.",
     "title": "Целые 60°-треугольники a²−ab+b²=c² (ℤ[ω]): стороны=Element, площадь (√3/4)ab=role-limit — угол решает",
     "topic": "Целые треугольники с углом 60°: норма Эйзенштейна N(a,b)=a²−ab+b² мультипликативна (60°-треугольники компонуются как ℤ[ω] два-квадрата), конкретные тройки (3,8,7),(5,8,7),(5,21,19), равносторонний есть 60°-треугольник; но площадь (√3/4)ab иррациональна — (4·Area)²=3(ab)² назвало бы √3∈ℚ. Контраст с пифагоровым 90° (рациональная площадь ab/2).",
-    "role": "Лист геометрической ветки (H2 addendum^60°). Над ℤ (целые тройки). Импортирует analysis.Sqrt3Irrational (sqrt3_irrational_Z). Кросс-линк с EisensteinMUB.v (#1194, та же ℤ[ω]) и FinitizationBoundary ① (та же √3 60°-точки).",
+    "role": "Файл геометрической ветки (H2 addendum^60°). Над ℤ (целые тройки). Импортирует analysis.Sqrt3Irrational (sqrt3_irrational_Z). Кросс-линк с EisensteinMUB.v (#1194, та же ℤ[ω]) и FinitizationBoundary ① (та же √3 60°-точки). По коду на 26.12.2026: подключается файлом geometry.LatticeRegularPolygons.",
     "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith Lia", "ToS: analysis.Sqrt3Irrational"],
     "err": {
@@ -3625,7 +3625,7 @@
     "cluster": "stdlib",
     "title": "Von Neumann entropy S=-Tr(ρ ln ρ) over Q: Bell-state entropy as a finite Taylor process",
     "topic": "Computes -x·ln(x) as a finite rational Taylor partial sum -x·ln(x)=x·Σ_{k=1}^N (1-x)^k/k, then assembles the two-qubit Bell-state entanglement entropy S=2·(-(1/2)·ln(1/2)) at orders N=0..3 as exact rationals converging towards ln(2).",
-    "role": "Leaf application of the SeriesConvergence/DensityMatrix layer. Imports SeriesConvergence and stdlib.DensityMatrix; nothing in the read set reuses it. Self-contained illustration of 'entropy as a finite process'.",
+    "role": "Leaf application of the SeriesConvergence/DensityMatrix layer. Imports SeriesConvergence and stdlib.DensityMatrix; nothing in the read set reuses it. Illustration of 'entropy as a finite process'. By the code on 2026-12-26: imports SeriesConvergence and DensityMatrix.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lqa Lia ZArith List", "ToS: SeriesConvergence", "ToS: stdlib.DensityMatrix"],
     "err": {
@@ -3860,7 +3860,7 @@
     "classical_counterpart": "Classical: in 1D statistical mechanics / lattice gauge theory, the correlation length / mass gap is gap = -ln(lambda_1/lambda_0) (transfer-matrix spectral gap), formally identical to a topological entropy / Lyapunov rate (the transfer-operator <-> dynamical-entropy dictionary, Ruelle, Mayer). NEW here is ONLY the explicit naming 'gap_as_entropy' plus three concrete M=0-truncated rational values; gap_as_entropy uses gap = 1 - lambda_1/lambda_0 (a linearization), NOT the true -ln(ratio), so even the rate formula is approximated.",
     "title": "Mass gap presented as a topological entropy: gap_as_entropy(1)=289/336, decreasing in beta",
     "topic": "Asserts the transfer-matrix spectral gap is 'the same mathematics' as dynamical entropy by computing gap_as_entropy(beta) = 1 - t1/t0 at beta=1,2 over Q and bundling it with the tent Lyapunov/full-shift entropy.",
-    "role": "Bridge/synthesis file linking the gauge cluster to the dynamical-systems cluster. Imports stdlib.LyapunovProcess, stdlib.TopologicalEntropy, stdlib.EntropyProcess, gauge.CharacterTransfer (t0_M0,t1_M0,transfer_eigenvalue), gauge.ExactMassGap. Leaf aggregator; no known reuse.",
+    "role": "Bridge/synthesis file linking the gauge cluster to the dynamical-systems cluster. Imports stdlib.LyapunovProcess, stdlib.TopologicalEntropy, stdlib.EntropyProcess, gauge.CharacterTransfer (t0_M0,t1_M0,transfer_eigenvalue), gauge.ExactMassGap. Aggregator. By the code on 2026-12-26: imported by EntropyProcessSynthesis.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: stdlib.LyapunovProcess", "ToS: stdlib.TopologicalEntropy", "ToS: stdlib.EntropyProcess", "ToS: gauge.CharacterTransfer", "ToS: gauge.ExactMassGap"],
     "err": {
@@ -3957,7 +3957,7 @@
     "classical_counterpart": "Euler's product formula zeta(s) = prod_p (1 - p^{-s})^{-1}, here at s=2 giving zeta(2) = prod_p p^2/(p^2-1) = pi^2/6 (Euler 1735, Basel problem). NEW: nothing — this computes the first 4 partial products over Q and checks they increase and stay below the rational approximation 1645/1000; convergence to pi^2/6 is NOT proved (the target is a hardcoded decimal, the tail/limit is not bounded).",
     "title": "Euler product for zeta(2) over Q: partial products 4/3, 3/2, 25/16, 1225/768 rise toward 1.645",
     "topic": "Computes the Euler-factor p^2/(p^2-1) and the running product over the first primes exactly in Q, proving each factor > 1, the products increase monotonically, and the first three stay below the decimal approximation 1645/1000 of pi^2/6.",
-    "role": "Self-contained zeta-flavored stdlib module (only Stdlib imports). Companion to the zeta cluster's Euler-product material at the rational-instance level. Leaf; no known downstream reuse.",
+    "role": "Self-contained zeta-flavored stdlib module (only Stdlib imports). Companion to the zeta cluster's Euler-product material at the rational-instance level. By the code on 2026-12-26: no ToS imports; imported by GaussianZetaProduct.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Bool Lia Lra Lqa"],
     "err": {
@@ -4457,7 +4457,7 @@
     "cluster": "stdlib",
     "title": "Ford circles: tangency ⟺ unimodular determinant |ps−qr|=1; irrationals have no circle",
     "topic": "The infinite ℚ-indexed Ford-circle family as the GEOMETRIC realization of the Stern–Brocot/Farey unimodular determinant: two Ford circles are externally tangent ⟺ their fractions are Farey neighbors (det²=1), the mediant inherits the determinant from both parents, each circle has integer curvature 2q² (degenerate Apollonian), and √2 has NO Ford circle (the cusp the nested tangencies approach but never reach — role-limit).",
-    "role": "Geometric companion in the rationals-enumeration / unimodular-determinant thread (task #61), bridging SternBrocot.v (unimodular_preserved → geometry) and DescartesCircles.v (integer curvature 2q²). Imports analysis.Sqrt2Irrational for the role-limit. Self-contained; not a hub.",
+    "role": "Geometric companion in the rationals-enumeration / unimodular-determinant thread (task #61), bridging SternBrocot.v (unimodular_preserved → geometry) and DescartesCircles.v (integer curvature 2q²). Imports analysis.Sqrt2Irrational for the role-limit. Not a hub. By the code on 2026-12-26: imports analysis.Sqrt2Irrational.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith Lia QArith", "analysis.Sqrt2Irrational"],
     "err": {
@@ -4500,7 +4500,7 @@
     "cluster": "stdlib",
     "title": "Regular expressions over list nat: matches-relation + nullable, soundness/completeness",
     "topic": "Classic regular-expression AST (Empty/Epsilon/Char/Union/Concat/Star) with an inductive matching relation and a boolean nullable check; proves nullable correct (re_nullable r = true <-> matches r []) plus small worked matching examples.",
-    "role": "Batch-3 stdlib library file. Imports stdlib.Automata (declared sibling: DFA/NFA recognise the same languages) but does not actually build the regexp<->DFA bridge. Standalone; not known to be reused by other catalogued files.",
+    "role": "Batch-3 stdlib library file. Imports stdlib.Automata (declared sibling: DFA/NFA recognise the same languages) but does not actually build the regexp<->DFA bridge. Not known to be reused by other catalogued files. By the code on 2026-12-26: imports Automata.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List PeanoNat Bool Lia", "ToS: stdlib.Automata"],
     "err": {
@@ -4552,7 +4552,7 @@
     "cluster": "stdlib",
     "title": "Propositional logic AST + boolean valuation semantics: validity/SAT/equivalence/entailment",
     "topic": "An inductive propositional Formula (Var/Not/And/Or/Impl/True/False) with a boolean evaluator over valuations (nat -> bool); defines satisfiable/valid/unsatisfiable/equiv/entails and proves the standard structural facts (double-negation, impl-as-or, commutativity, entailment refl/trans, And/Or/False/True laws).",
-    "role": "Batch-6 stdlib library file. Self-contained (only Stdlib imports). Header notes a conceptual link to Automata.v (model checking) but builds no model-checker. Standalone; not known to be reused.",
+    "role": "Batch-6 stdlib library file. Self-contained (only Stdlib imports). Header notes a conceptual link to Automata.v (model checking) but builds no model-checker. Standalone. By the code on 2026-12-26: imported by DomainExamples.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Bool List PeanoNat Lia"],
     "err": {
@@ -4829,7 +4829,7 @@
     "cluster": "stdlib",
     "title": "Functors and natural transformations over the setoid Category: laws, List/Option functors, iso-preservation",
     "topic": "Standard category theory over stdlib.Category's setoid-morphism Category record: defines Functor (with id/comp-preservation laws), identity/composition/const functors and their laws, natural transformations with identity and vertical composition, the List and Option endofunctors on TypeCat, and proves functors preserve isomorphisms.",
-    "role": "Layer-4 stdlib category-theory file built on stdlib.Category (Category, cat_obj/cat_mor/cat_mor_eq setoid, TypeCat, is_iso). Header notes it generalizes SystemMorphism.v. Standalone formalization; no further ToS file found importing it.",
+    "role": "Layer-4 stdlib category-theory file built on stdlib.Category (Category, cat_obj/cat_mor/cat_mor_eq setoid, TypeCat, is_iso). Header notes it generalizes SystemMorphism.v. Formalization. By the code on 2026-12-26: imports Category; imported by 20 files, among them ERR_Categorical, LevelAdjunction, LevelForgetFunctor, LevelFunctors, category.AdjunctionCompleteness, category.EquivalenceAndGalois.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List Bool", "ToS: stdlib.Category"],
     "err": {
@@ -4887,7 +4887,7 @@
     "classical_counterpart": "Classical non-cooperative game theory: Nash equilibrium (best-response fixed point), strict/weak dominance, Pareto optimality, zero-sum/symmetric games and the canonical 2x2 Prisoner's Dilemma (defect is the unique Nash, cooperate is Pareto-optimal but not Nash). All standard; NEW here is only the E/R/R labelling (strategy profile = Element, player = role, payoff = Rule/constitution) and the fact that everything is over exact Q rather than R, with finite player/strategy counts.",
     "title": "Games as ToS systems: Nash / dominance / Pareto over Q, Prisoner's Dilemma worked out",
     "topic": "Defines finite normal-form games (Record Game with player count, per-player strategy count, payoff: profile -> player -> Q) and the predicates is_nash, strictly/weakly_dominated, pareto_optimal, is_zero_sum, is_symmetric_2p; proves the structural lemmas relating them and fully solves the 2-player Prisoner's Dilemma.",
-    "role": "Leaf module of stdlib Batch 5. Self-contained: depends only on Stdlib QArith/Lqa/Lia/List/FunctionalExtensionality. Header advertises a conceptual (not import) link to FixedPoint.v (Nash = best-response fixed point) and ConditionalProbability.v (mixed strategies = distributions), but neither is imported here. No known reuse inside the repo.",
+    "role": "Module of stdlib Batch 5. Self-contained: depends only on Stdlib QArith/Lqa/Lia/PeanoNat/Bool/List. Header advertises a conceptual (not import) link to FixedPoint.v (Nash = best-response fixed point) and ConditionalProbability.v (mixed strategies = distributions), but neither is imported here. By the code on 2026-12-26: no ToS imports; imported by AdvancedExamples.",
     "qed": 25, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Lia, PeanoNat, Bool, List"],
     "err": {
@@ -4958,7 +4958,7 @@
     "classical_counterpart": "The only mathematical content is the positivity of a product of positives (0<a -> 0<b -> 0<a*b, via Qmult_lt_0_compat) plus one concrete rational Boltzmann value qg_boltzmann 6 0 0 1 == 1 imported from QGPathIntegral.v. The framing as a unified gauge x gravity partition function Z = Z_gauge * Z_grav (factorised path integral) is suggestive physics, but NOTHING about gauge theory, gravity, backreaction or quantum gravity is actually derived here.",
     "title": "Unified Z = Z_gauge * Z_grav: positivity of a product + one Planck Boltzmann value",
     "topic": "Defines unified_Z Zg Zgr := Zg*Zgr and proves it is positive when both factors are, that it equals the literal product, and reuses one concrete flat-space Boltzmann factor (=1 at K=0) from QGPathIntegral.v; bundles these into a single 'gauge_gravity_unified' conjunction.",
-    "role": "Capstone-styled wrapper of the QG path-integral sub-thread. Imports process.ProcessCore and stdlib.QGPathIntegral (the actual content lives there: qg_boltzmann, flat_boltzmann_0_concrete). This file adds only the trivial product layer; no downstream reuse observed.",
+    "role": "Capstone-styled wrapper of the QG path-integral sub-thread. Imports process.ProcessCore and stdlib.QGPathIntegral (the actual content lives there: qg_boltzmann, flat_boltzmann_0_concrete). This file adds only the trivial product layer. By the code on 2026-12-26: imported by QGSynthesis.",
     "qed": 4, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "ToS: process.ProcessCore", "ToS: stdlib.QGPathIntegral"],
     "err": {
@@ -5174,7 +5174,7 @@
     "cluster": "stdlib",
     "title": "chi_4 character, Leibniz L-series partial sums, r_2 sum-of-two-squares counts",
     "topic": "Defines the non-principal Dirichlet character chi_4 mod 4 over Q, computes five partial sums of the Leibniz series L(1,chi4)=1-1/3+1/5-... (which converges to pi/4), and records the r_2(1)=4, r_2(5)=8 sum-of-two-squares counts as hardcoded constants.",
-    "role": "Leaf stdlib file in the arithmetic/zeta corner. Imports stdlib.DiscreteCircle. No known downstream reuse; a standalone exhibit pairing chi_4 with the Gaussian-integer splitting story (companion to GaussianZetaProduct.v, num 1257).",
+    "role": "Leaf stdlib file in the arithmetic/zeta corner. Imports stdlib.DiscreteCircle. No known downstream reuse; an exhibit pairing chi_4 with the Gaussian-integer splitting story (companion to GaussianZetaProduct.v, num 1257). By the code on 2026-12-26: imports DiscreteCircle.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Nat Lqa", "ToS: stdlib.DiscreteCircle"],
     "err": {
@@ -5477,7 +5477,7 @@
     "cluster": "stdlib",
     "title": "Golden-mean matrix as critical point ε=1/2 of a transition family: |det|=1, Fibonacci Green function",
     "topic": "Within the GreenFunction/TransitionFamily setup, ε=1/2 is exhibited (by vm_compute) as the critical point of a one-parameter 2×2 transition matrix family: det=−1, |det|=1, trace=1, discriminant=5, and the (0,0)-Green-function entries G_{00}(K) reproduce the Fibonacci numbers 2,3,5,8.",
-    "role": "Application/demonstration leaf in the Green-function transition sub-thread. Depends on stdlib.GreenFunction, stdlib.GreenSpectral, stdlib.TransitionFamily (uses their det_eps/trace_eps/discriminant_eps/M_eps/green/char_p/char_q). Pairs the golden-ratio discriminant 5 with the Fibonacci Green function; no downstream reuse evident.",
+    "role": "Application/demonstration file in the Green-function transition sub-thread. Depends on stdlib.GreenFunction, stdlib.GreenSpectral, stdlib.TransitionFamily (uses their det_eps/trace_eps/discriminant_eps/M_eps/green/char_p/char_q). Pairs the golden-ratio discriminant 5 with the Fibonacci Green function. By the code on 2026-12-26: imported by TransitionSynthesis.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith", "Stdlib: Lqa", "stdlib.GreenFunction", "stdlib.GreenSpectral", "stdlib.TransitionFamily"],
     "err": {
@@ -6047,7 +6047,7 @@
     "classical_counterpart": "Гравитон как квант геометрии (возбуждение метрики над плоским вакуумом) и масштабирование массы моды на решётке m²∝1/K²→0 — качественная картина решёточной/Редже-гравитации. Здесь НЕ спектральный расчёт: graviton_energy — разность двух значений Редже-потенциала (gravity_potential 5 vs 6), а «спектр {E_n} с щелью» лишь продекларирован комментарием; вычислены три конкретных Q-факта.",
     "title": "Гравитон = квант геометрии: энергия как разность потенциалов Редже, масса моды m²∝1/K²→0 над Q",
     "topic": "Определяет энергию гравитона как разность gravity_potential(5)-gravity_potential(6) из ветки Редже/Уилера-ДеВитта, доказывает её положительность и значение (22/21)·(433/1000), вводит решёточную массу m²=E/(K+1)² и показывает m²(K9)<m²(K0). «Спектр с щелью» обозначен только комментарием.",
-    "role": "Листовой stdlib-файл ветки квантовой гравитации; ЕДИНСТВЕННЫЙ из пяти, кто импортирует ToS (process.ProcessCore, stdlib.ProcessWheelerDeWitt, process.ProcessRegge), переиспользуя gravity_potential / deficit_angle / triangle_area. Сам ничем не переиспользуется (определяет graviton_count=7 как маркер).",
+    "role": "Stdlib-файл ветки квантовой гравитации; ЕДИНСТВЕННЫЙ из пяти, кто импортирует ToS (process.ProcessCore, stdlib.ProcessWheelerDeWitt, process.ProcessRegge), переиспользуя gravity_potential / deficit_angle / triangle_area. Определяет graviton_count=7 как маркер. По коду на 26.12.2026: подключается файлом QGSynthesis.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "ToS: process.ProcessCore", "ToS: stdlib.ProcessWheelerDeWitt", "ToS: process.ProcessRegge"],
     "err": {
@@ -6196,7 +6196,7 @@
     "cluster": "stdlib",
     "title": "Gauge correlator as ratio of Green's functions: C(K)=(lambda1/lambda0)^K, Z=trace, gap=1-C(1)",
     "topic": "In a diagonal (eigenbasis) transfer matrix, recasts the gauge two-point correlator as a ratio of diagonal Green's functions C(K)=(lambda1/lambda0)^K, the partition function as a weighted trace Z=lambda0^K+3*lambda1^K, and a linearized mass gap = 1-C(1); proves multiplicativity C(K+1)=C(1)*C(K) and K=0 base values.",
-    "role": "Bridges the stdlib Green's-function cluster to gauge theory. Imports stdlib.GreenFunction (Mat2) and gauge.CharacterTransfer (transfer_eigenvalue). Leaf file (not reused inside the cluster).",
+    "role": "Bridges the stdlib Green's-function cluster to gauge theory. Imports stdlib.GreenFunction (Mat2) and gauge.CharacterTransfer (transfer_eigenvalue). By the code on 2026-12-26: imported by GreenSynthesis.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "stdlib.GreenFunction", "gauge.CharacterTransfer"],
     "err": {
@@ -6296,7 +6296,7 @@
     "cluster": "stdlib",
     "title": "Resolvent det(I-zM)=1-z*tr+z^2*det as generating function; poles at eigenvalues (golden 1-z-z^2)",
     "topic": "Defines the resolvent determinant resolvent_det M z = 1 - z*char_p + z^2*char_q (the reciprocal characteristic polynomial), proves it equals 1-z-z^2 for golden and 1-2z for full-shift, and evaluates it at many rational z (poles where it vanishes = inverse eigenvalues).",
-    "role": "Generating-function / resolvent view of the cluster. Imports stdlib.GreenFunction (Mat2, golden, full_mat2) and stdlib.GreenSpectral (char_p, char_q). Leaf file (depends on #1290 despite lower number).",
+    "role": "Generating-function / resolvent view of the cluster. Imports stdlib.GreenFunction (Mat2, golden, full_mat2) and stdlib.GreenSpectral (char_p, char_q). Depends on #1290 despite lower number. By the code on 2026-12-26: imported by ResolventSynthesis.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "stdlib.GreenFunction", "stdlib.GreenSpectral"],
     "err": {
@@ -6674,7 +6674,7 @@
     "cluster": "stdlib",
     "title": "Hamiltonian H=-ln(T) as a diagonal ProcessOp: harmonic and Coulomb spectra over Q",
     "topic": "Builds the Hamiltonian as a diagonal process-operator (eigenvalues energy_from_eigenvalue, or explicit harmonic (2n+1)/2 and Coulomb -1/(2(n+1)^2)), proves it linear with discrete spectrum, and verifies the harmonic ladder E0=1/2,E1=3/2,E2=5/2 with unit gap and the first two Coulomb levels.",
-    "role": "Bridges the transfer-matrix-as-operator layer to physics spectra. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessOperatorF (diagonal_op, is_linear, is_eigenprocess, diagonal_*), stdlib.TransferAsOperator (energy_from_eigenvalue, energy_gap_positive). Leaf physics instance; no downstream reuse found.",
+    "role": "Bridges the transfer-matrix-as-operator layer to physics spectra. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessOperatorF (diagonal_op, is_linear, is_eigenprocess, diagonal_*), stdlib.TransferAsOperator (energy_from_eigenvalue, energy_gap_positive). Physics instance. By the code on 2026-12-26: imported by EigenvalueUnification, QMUnification and SpectralSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, PeanoNat", "ToS: process.ProcessCore", "ToS: stdlib.ProcessRing", "ToS: stdlib.ProcessOperatorF", "ToS: stdlib.TransferAsOperator"],
     "err": {
@@ -6759,7 +6759,7 @@
     "cluster": "stdlib",
     "title": "Cantor-set 'Hausdorff dimension' as a constant process = 2/3 (rationally rigged surrogate)",
     "topic": "Models the Cantor middle-third set's self-similar data (2^n intervals of width 3^{-n}) and defines a 'Hausdorff dimension' cantor_log_ratio_approx := ln2_q/ln3_q with HAND-PICKED rational logs ln2_q=2/3, ln3_q=1, yielding d=2/3; proves d is in (0,1) (fractal) and is a constant process over the refinement index K (the K cancels).",
-    "role": "Applied fractal-geometry leaf supplying the Cantor-dimension constant. Imported by a Cantor-IFS synthesis file (#stdlib_34 CantorIFS-family) that ties dim_is_fractal to the ShrinkingIntervals trisection / uncountability thread. Imports only Stdlib.",
+    "role": "Applied fractal-geometry file supplying the Cantor-dimension constant. Imported by a Cantor-IFS synthesis file (#stdlib_34 CantorIFS-family) that ties dim_is_fractal to the ShrinkingIntervals trisection / uncountability thread. Imports only Stdlib. By the code on 2026-12-26: no ToS imports; imported by FractalSynthesis and SymbolicSynthesis.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa"],
     "err": {
@@ -6805,7 +6805,7 @@
     "cluster": "stdlib",
     "title": "Heat-kernel trace on a 2x2 lattice as a process Z(K)=tr(M^K); golden-matrix ratios -> phi",
     "topic": "Casts the lattice heat-kernel partition function Z(K) = tr(M^K) (= sum of diagonal Green's-function entries) as a process in K, evaluates it for the golden (Fibonacci) matrix [[1,1],[1,0]] (giving Lucas numbers 2,1,3,4,7) and the full-shift matrix, and shows the Weyl-like heat ratio Z(K+1)/Z(K) oscillates with shrinking amplitude toward phi (golden) and equals exactly 2 (full shift = exact eigenvalue).",
-    "role": "Applied spectral/lattice leaf in the GreenFunction trace family. Imports stdlib.GreenFunction (Mat2, trace_process, golden, full_mat2, mat2_pow). Imported by GreenSynthesis.v; part of the heat-kernel / spectral-dimension thread.",
+    "role": "Applied spectral/lattice file in the GreenFunction trace family. Imports stdlib.GreenFunction (Mat2, trace_process, golden, full_mat2, mat2_pow). Imported by GreenSynthesis.v; part of the heat-kernel / spectral-dimension thread. By the code on 2026-12-26: imported by GreenSynthesis.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: stdlib.GreenFunction"],
     "err": {
@@ -7714,7 +7714,7 @@
     "path": "src/stdlib/InformationTheory.v",
     "cluster": "stdlib",
     "title": "Information theory over Q, log-parameterized (entropy, KL, cross-entropy, mutual info, chain rules)",
-    "topic": "A self-contained, axiom-free information-theory module: inside a Section it abstracts the logarithm as a Variable log_Q with four Hypotheses (log 1 = 0, non-negativity, monotonicity, properness), then defines self-information, entropy_sum, joint/conditional entropy, mutual information, KL divergence, cross-entropy, redundancy, efficiency and proves their structural and chain-rule identities; all become universally quantified over any such log after End Section.",
+    "topic": "An axiom-free information-theory module: inside a Section it abstracts the logarithm as a Variable log_Q with four Hypotheses (log 1 = 0, non-negativity, monotonicity, properness), then defines self-information, entropy_sum, joint/conditional entropy, mutual information, KL divergence, cross-entropy, redundancy, efficiency and proves their structural and chain-rule identities; all become universally quantified over any such log after End Section.",
     "role": "Standalone stdlib module (Batch 4). Imports only Stdlib (QArith, List, PeanoNat, Lia) and TheoryOfSystems_Core_ERR. No physics deps; the abstract-log Section pattern is the file's device to avoid an axiomatized real logarithm.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa List PeanoNat Lia", "TheoryOfSystems_Core_ERR"],
@@ -7775,7 +7775,7 @@
     "cluster": "stdlib",
     "title": "Stationary measure of a 2-state Markov chain as a Q-process: Parry measure (2/3,1/3)",
     "topic": "Treats the invariant (stationary) measure of the golden-mean and full-shift 2-state Markov chains as the limit of a process ρ_K = ρ₀·M^K over exact Q, checks μ·M = μ for μ = (2/3,1/3), and shows the normalized row-0 process 1/2, 3/4, 5/8, 11/16 moves toward 2/3.",
-    "role": "Applied leaf of the stdlib MatN/Green-function thread. Imports stdlib.MatN (greenN = (M^K)_{ij}); not reused elsewhere (terminal demo file alongside the Ising / Green-function family).",
+    "role": "Applied file of the stdlib MatN/Green-function thread. Imports stdlib.MatN (greenN = (M^K)_{ij}); a demo file alongside the Ising / Green-function family. By the code on 2026-12-26: imported by MeasureEntropy.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: stdlib.MatN"],
     "err": {
@@ -7821,7 +7821,7 @@
     "cluster": "stdlib",
     "title": "Recovering a 2×2 matrix from its Green's functions / traces: two traces fix the char-poly",
     "topic": "The matrix inverse problem over Q for 2×2: G_{ij}(1) = M_{ij} (the K=1 Green's function returns the matrix entry), and Newton's identity det = (tr₁²−tr₂)/2 lets the first two trace-powers reconstruct the characteristic polynomial; instantiated on the golden-mean (x²−x−1) and full-shift (x²−2x) matrices.",
-    "role": "Applied leaf of the stdlib Green-function thread. Imports stdlib.GreenFunction (Mat2, mat2_mul, mat2_id, green, mat2_pow, trace_process). Terminal demo, not reused.",
+    "role": "Applied file of the stdlib Green-function thread. Imports stdlib.GreenFunction (Mat2, mat2_mul, mat2_id, green, mat2_pow, trace_process). Demo file. By the code on 2026-12-26: imported by GreenSynthesis.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: stdlib.GreenFunction"],
     "err": {
@@ -8307,7 +8307,7 @@
     "cluster": "stdlib",
     "title": "Dirichlet L(1,χ₄)=π/4 Euler product over ℚ: concrete partial products",
     "topic": "Defines the non-principal Dirichlet character χ₄ mod 4, the Euler L-factor 1/(1−χ(p)/p) at s=1, and their finite product over small primes. Computes concrete rational partial products (3/4, 15/16, 105/128) approaching the Leibniz value π/4.",
-    "role": "Standalone arithmetic/number-theory exposition file in stdlib; no ToS-foundation imports and (by grep) no downstream stdlib reuser. Pure Q computation via vm_compute.",
+    "role": "Standalone arithmetic/number-theory exposition file in stdlib; no ToS-foundation imports. Pure Q computation via vm_compute. By the code on 2026-12-26: imported by GaussianZetaProduct.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Bool Lia Lra Lqa"],
     "err": {
@@ -8527,7 +8527,7 @@
     "cluster": "stdlib",
     "title": "Lyapunov exponents as rational processes; tent map chaotic via lambda = ln2 ~ 2/3",
     "topic": "Models interval maps (tent, doubling, logistic at r=4) and a finite-resolution Lyapunov-sum process over Q, using ln2 ~ 2/3 (Pade) and the fact that |tent'|=2 everywhere, to declare lambda(tent)>0 (chaotic), lambda(identity)=0 (neutral), lambda(contraction)<0 (stable).",
-    "role": "Standalone applied-dynamics module (no ToS imports; replicates iterate from FixedPoint.v locally to dodge stale .vo). Not reused by other catalogued files; an exposition piece for the Lyapunov/chaos sign-trichotomy over Q.",
+    "role": "Standalone applied-dynamics module (no ToS imports; replicates iterate from FixedPoint.v locally to dodge stale .vo). An exposition piece for the Lyapunov/chaos sign-trichotomy over Q. By the code on 2026-12-26: imported by 11 files, among them EntropyConvergenceRate, EntropyProcess, EntropyProcessSynthesis, EntropySynthesis, EntropyTransferConnection, LiYorkeSensitivity.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "(replicated iterate from FixedPoint.v)"],
     "err": {
@@ -8844,7 +8844,7 @@
     "cluster": "stdlib",
     "title": "Quantum measurement = coordinate projection on processes: idempotent, orthogonal, eigen-process facts over Q",
     "topic": "Defines projection_onto n (zero out all coordinates of a process except the n-th) as a process operator and proves the projector algebra: idempotence (P^2=P), mutual orthogonality (P0 P1 = 0), additivity, and that the basis processes are eigen-processes with eigenvalues 1/0.",
-    "role": "Leaf of the ProcessOperatorF / ProcessBornRuleUnified line in the process-QM-over-Q cluster: reuses ProcessOp, is_linear_add, is_eigenprocess. Models the 'measurement = projection' postulate concretely; nothing imports it.",
+    "role": "File of the ProcessOperatorF / ProcessBornRuleUnified line in the process-QM-over-Q cluster: reuses ProcessOp, is_linear_add, is_eigenprocess. Models the 'measurement = projection' postulate concretely. By the code on 2026-12-26: imported by QMUnification and SpectralSynthesis.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa PeanoNat", "ToS: process.ProcessCore", "ToS: stdlib.ProcessRing", "ToS: stdlib.ProcessOperatorF", "ToS: stdlib.ProcessBornRuleUnified"],
     "err": {
@@ -9018,7 +9018,7 @@
     "cluster": "stdlib",
     "title": "Modular arithmetic Z/mZ over nat: congruence equivalence + ring laws",
     "topic": "Defines congruence mod m (Prop and bool), modular add/mul/zero/one over nat, and proves the standard ring-of-residues facts: congruence is an equivalence, is compatible with +/*, and Z/mZ addition/multiplication are commutative/associative with identities.",
-    "role": "Standalone stdlib number-theory module. Imports Primes and GCD (per header, towards prime-modulus=field / coprime=invertible), but uses no lemma from them here. Reusable building block for any modular-arithmetic development.",
+    "role": "Stdlib number-theory module. Imports Primes and GCD (per header, towards prime-modulus=field / coprime=invertible), but uses no lemma from them here. Reusable building block for any modular-arithmetic development. By the code on 2026-12-26: imports GCD and Primes.",
     "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List PeanoNat Bool Lia", "ToS: stdlib.Primes", "ToS: stdlib.GCD"],
     "err": {
@@ -9059,13 +9059,13 @@
     ],
     "key_lemmas": [
       {"name": "add_mod_idemp_l", "analysis": "Несущий хелпер всего файла: из него (и зеркального _r) выводятся обе ассоциативности и обе совместимости. Доказан вручную через Nat.div_mod + Nat.mod_add (а не готовой stdlib-леммой Nat.Div0.add_mod_idemp_l), переписывая a+b = (a mod m + b) + (a/m)*m. Это единственное место с нетривиальной арифметикой; всё остальное — однострочные обёртки.", "tags": ["mod", "idempotence", "load-bearing"]},
-      {"name": "congruent_mul", "analysis": "Совместимость ≡ с умножением — содержательный итог: даёт корректную определённость умножения на классах вычетов (Z/mZ — кольцо). Доказана симметричным «спуск-подъём» танцем через mul_mod_idemp_l/r. Классический факт; ценность файла — что он самодостаточно собран над nat без импорта арифметики из stdlib.", "tags": ["congruence", "ring", "well-defined"]}
+      {"name": "congruent_mul", "analysis": "Совместимость ≡ с умножением — содержательный итог: даёт корректную определённость умножения на классах вычетов (Z/mZ — кольцо). Доказана симметричным «спуск-подъём» танцем через mul_mod_idemp_l/r. Классический факт; ценность файла — что он собран над nat; по коду на 26.12.2026 файл подключает stdlib.Primes и stdlib.GCD.", "tags": ["congruence", "ring", "well-defined"]}
     ],
     "classical_counterpart": "Standard modular arithmetic / the ring Z/mZ: congruence as an equivalence relation and a ring congruence (compatible with +,*), with associativity/commutativity/identities. All textbook (e.g. Coq Stdlib's Nat.Div0.add_mod / mul_mod give these directly). Nothing here departs from the classical theory; only the hand-built nat-only proofs of the mod-idempotence helpers are mildly non-routine.",
     "uniqueness": {
       "score": 1,
       "level": "exposition",
-      "claim": "Самодостаточная сборка кольца вычетов Z/mZ над nat: конгруэнтность = эквивалентность + кольцевая совместимость, с ручными доказательствами mod-идемпотентности.",
+      "claim": "Сборка кольца вычетов Z/mZ над nat: конгруэнтность = эквивалентность + кольцевая совместимость, с ручными доказательствами mod-идемпотентности.",
       "caveat": "Полностью классическое содержание (Z/mZ — учебник); Coq Stdlib уже даёт Nat.Div0.add_mod/mul_mod. E/R/R-обёртка (residue/modulus/granularity) — лишь риторика над стандартным фактом; никакого нового результата. DRIFT: STATUS-заголовок «18 Qed», фактически 22 (4 хелпера *_mod_idemp_* не сосчитаны)."
     },
     "tags": ["number-theory", "modular-arithmetic", "ring", "congruence", "exposition", "header-drift"],
@@ -9129,7 +9129,7 @@
     "cluster": "stdlib",
     "title": "Monads as computation patterns: bundled Monad record + Option/List/Result instances, laws proven",
     "topic": "A clean Coq formalization of monads: a Monad record bundling type constructor, return, bind, an extensional equality with its equivalence proofs, and the three monad laws; derived Kleisli composition and fmap; three concrete instances (Option, List, Result-over-nat) with all laws discharged; Kleisli associativity/identities, functor (map) laws, and concrete bind computations.",
-    "role": "Standard-library data-structure leaf in stdlib root (Batch 4). Imports TheoryOfSystems_Core_ERR (header E/R/R framing only) and stdlib.TOption (TResult/TOk/TErr). Self-contained; provides a reusable Monad abstraction. No further reuse within the catalogued set.",
+    "role": "Standard-library data-structure file in stdlib root (Batch 4). Imports TheoryOfSystems_Core_ERR (header E/R/R framing only) and stdlib.TOption (TResult/TOk/TErr). Provides a reusable Monad abstraction. No further reuse within the catalogued set. By the code on 2026-12-26: imports TheoryOfSystems_Core_ERR and TOption; imported by category.AdjunctionCompleteness.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Lists.List Bool.Bool", "ToS: TheoryOfSystems_Core_ERR", "stdlib.TOption"],
     "err": {
@@ -9177,7 +9177,7 @@
     "uniqueness": {
       "score": 1,
       "level": "exposition",
-      "claim": "Чистая, самодостаточная Coq-формализация монад: m_eq-параметризованная запись с тремя законами, три инстанса (Option/List/Result), композиция Клейсли и законы функтора — всё доказано без Admitted.",
+      "claim": "Чистая Coq-формализация монад: m_eq-параметризованная запись с тремя законами, три инстанса (Option/List/Result), композиция Клейсли и законы функтора — всё доказано без Admitted.",
       "caveat": "Полностью стандартное содержание (монады Moggi/Wadler, законы Maybe/List/Either); 0 новых математических результатов. ToS/E-R-R присутствует только как обрамляющий комментарий в заголовке (return=конструктор, bind=секвенсор), не в леммах. Грамотная экспозиция, не framing и не methods."
     },
     "tags": ["stdlib", "monad", "category-theory", "functional-programming", "kleisli", "functor", "exposition"]
@@ -9188,7 +9188,7 @@
     "cluster": "stdlib",
     "title": "Multi-agent consensus over Q: two-agent averaging reaches and fixes consensus",
     "topic": "Models agent states as nat->Q over a communication graph and proves the algebra of a single two-agent averaging step: it produces consensus between agents 0 and 1, preserves their sum, is idempotent on already-equal states, and collapses the state range to zero.",
-    "role": "Applied stdlib leaf. Imports ToS Graph (for the MultiAgentSystem record's topology field, otherwise unused in proofs). Header advertises ties to GameTheory/FixedPoint but does not import them; no downstream reuse observed.",
+    "role": "Applied stdlib file. Imports ToS Graph (for the MultiAgentSystem record's topology field, otherwise unused in proofs). Header advertises ties to GameTheory/FixedPoint but does not import them. By the code on 2026-12-26: imported by AdvancedExamples.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qminmax Lqa Lia PeanoNat Bool List", "ToS.Graph"],
     "err": {
@@ -9246,7 +9246,7 @@
     "cluster": "stdlib",
     "title": "Pythagorean comma + equal-temperament irrationality: tuning at the finitization boundary",
     "topic": "Casts musical tuning as the surd/finitization boundary: 12 just fifths do not close at 7 octaves (3^12 != 2^19, the Pythagorean comma; the fifths overshoot), and equal temperament's semitone 2^(1/12) is irrational (no rational q has q^12=2, since q^6 would be a rational sqrt2).",
-    "role": "Applied stdlib leaf in the surd/role-limit vein (HIGHLIGHTS H10 family). Imports analysis.Sqrt2Irrational and reuses sqrt2_not_in_Q as its irrationality engine. Standalone (no downstream importers observed); sibling of DyadicBits.v (same '3-powers != 2-powers' obstruction).",
+    "role": "Applied stdlib leaf in the surd/role-limit vein (HIGHLIGHTS H10 family). Imports analysis.Sqrt2Irrational and reuses sqrt2_not_in_Q as its irrationality engine. No downstream importers observed; sibling of DyadicBits.v (same '3-powers != 2-powers' obstruction). By the code on 2026-12-26: imports analysis.Sqrt2Irrational.",
     "qed": 4, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lia ZArith", "ToS.analysis.Sqrt2Irrational"],
     "err": {
@@ -9282,7 +9282,7 @@
     "cluster": "stdlib",
     "title": "ReLU neural networks over Q: activation/neuron/layer algebra and a piecewise-linear sigmoid",
     "topic": "Defines ReLU=max(0,x), affine and ReLU neurons, layer/two-layer forward passes, and a piecewise-linear sigmoid approximation over Q, then proves their basic algebra: ReLU nonneg/idempotent, neuron unfoldings, layer output lengths, sigmoid saturation, and concrete computations.",
-    "role": "Applied stdlib leaf. Imports stdlib.Statistics for weighted_sum (the neuron's dot product). Header mentions PInterval_CROWN (ReLU verification) but does not import it; no downstream reuse observed.",
+    "role": "Applied stdlib file. Imports stdlib.Statistics for weighted_sum (the neuron's dot product). Header mentions PInterval_CROWN (ReLU verification) but does not import it. By the code on 2026-12-26: imported by 9 files, among them DomainExamples, stdlib.compression.AnswerPreservation, stdlib.compression.IrisTrialData, stdlib.compression.IrisTrialResults, stdlib.compression.QuantizationTrial, stdlib.compression.QuantizationTrialData.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat List", "ToS.stdlib.Statistics"],
     "err": {
@@ -9584,7 +9584,7 @@
     "cluster": "stdlib",
     "title": "Operators on process spaces (nat->Q): shift/mult/Koopman/transfer; geometric = shift eigenprocess",
     "topic": "Defines operators on the process space (nat->Q) -- shift, multiplication, Koopman (pullback by phi), composition, and a matrix-to-transfer operator -- and shows the geometric process lambda^n is the shift's eigenprocess with eigenvalue lambda.",
-    "role": "Standalone stdlib applied-operator demo over Q. Imports stdlib.MatN (MatN := nat->nat->Q, golden_N). No catalogued downstream reuse; a self-contained synthesis file.",
+    "role": "Stdlib applied-operator demo over Q. Imports stdlib.MatN (MatN := nat->nat->Q, golden_N). No catalogued downstream reuse; a synthesis file. By the code on 2026-12-26: imports MatN.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: stdlib.MatN"],
     "err": {
@@ -9771,7 +9771,7 @@
     "cluster": "stdlib",
     "title": "Characteristic-polynomial coefficients from traces (Newton's identities), K=2..5 over Q",
     "topic": "Computes elementary symmetric polynomials e2, e4 from power-sum traces tr(X^2)=osc_tr_2, tr(X^4)=osc_tr_4 via Newton's identities for the oscillator/path adjacency, gives characteristic-polynomial discriminants for K=2..5, and shows e2 and the discriminant grow with K.",
-    "role": "Standalone stdlib trace/char-poly demo over Q. Imports stdlib.OscillatorTraces (osc_tr_2 := K*(K-1), osc_tr_4). No catalogued downstream reuse; a self-contained synthesis file.",
+    "role": "Stdlib trace/char-poly demo over Q. Imports stdlib.OscillatorTraces (osc_tr_2 := K*(K-1), osc_tr_4). No catalogued downstream reuse; a synthesis file. By the code on 2026-12-26: imports OscillatorTraces.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: stdlib.OscillatorTraces"],
     "err": {
@@ -9821,7 +9821,7 @@
     "classical_counterpart": "Traces of powers of the adjacency matrix of a path graph P_K count closed walks (tr(X^2)=2|E|, tr(X^4)=closed 4-walks) — standard spectral graph theory / moment combinatorics. NEW here: nothing mathematical; only the closed walks are tabulated over Q as a hard-coded lookup table and the K(K-1) closed form is checked at finitely many points.",
     "title": "Adjacency-matrix traces tr(X^2), tr(X^4) of a path graph: closed form + lookup table over Q",
     "topic": "Defines osc_tr_2(K)=K(K-1) (a closed-form Q value) and osc_tr_4(K) as a hard-coded lookup table for K=2..10, verifies both at concrete K and checks the spectral-width ratio tr(X^4)/tr(X^2)^2 = 1/2 for K=2,3.",
-    "role": "Leaf utility for an oscillator-on-lattice Hamiltonian (moments of the adjacency matrix). Self-contained: imports only Stdlib QArith/Lia. No ToS file is seen reusing it; pure concrete-verification leaf.",
+    "role": "Utility for an oscillator-on-lattice Hamiltonian (moments of the adjacency matrix). Self-contained: imports only Stdlib QArith/Lia. Pure concrete-verification file. By the code on 2026-12-26: no ToS imports; imported by OscillatorCharPoly.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa"],
     "err": {
@@ -10286,7 +10286,7 @@
     "cluster": "stdlib",
     "title": "π из ζ(2)=π²/6 (Базель): двойной процесс — частичные суммы ζ₂ × Ньютонов √",
     "topic": "Считает частичные суммы базельского ряда ζ(2)=Σ1/n² над Q, отдельно строит квадратный корень итерацией Ньютона, и собирает π как двойной процесс √(6·ζ₂(K)). Всё — конкретные рациональные равенства, проверенные vm_compute.",
-    "role": "Лист стандартной библиотеки. Зависит только от Stdlib QArith/Lqa. Реэкспортируется: sqrt_newton и pi_sq_process переиспользуются в PiConnections.v (Ньютонов √2) и PiConvergenceRate.v.",
+    "role": "Файл стандартной библиотеки. Зависит только от Stdlib QArith/Lqa. Реэкспортируется: sqrt_newton и pi_sq_process переиспользуются в PiConnections.v (Ньютонов √2) и PiConvergenceRate.v. По коду на 26.12.2026: файлов ToS не подключает; подключается файлами PiArchimedes, PiConnections, PiConvergenceRate и PiSynthesis.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa"],
     "err": {
@@ -10335,7 +10335,7 @@
     "cluster": "stdlib",
     "title": "π через формулу Бэйли–Боруэйна–Плаффа (1997): геометрическая сходимость O(1/16^K) над Q",
     "topic": "Определяет член BBP-ряда (1/16)^k·(4/(8k+1)−2/(8k+4)−1/(8k+5)−1/(8k+6)) и частичную сумму pi_bbp K над Q; проверяет конкретные значения, положительность 1-го члена, скобку 3<π<4 на K=0 и геометрическое отношение множителей 1/16.",
-    "role": "Лист стандартной библиотеки. Зависит только от Stdlib QArith/Lqa. Переиспользуется: bbp_term/pi_bbp/bbp_step импортируются в PiConvergenceRate.v для сравнения скоростей трёх формул π.",
+    "role": "Файл стандартной библиотеки. Зависит только от Stdlib QArith/Lqa. Переиспользуется: bbp_term/pi_bbp/bbp_step импортируются в PiConvergenceRate.v для сравнения скоростей трёх формул π. По коду на 26.12.2026: файлов ToS не подключает; подключается файлами PiConvergenceRate и PiSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa"],
     "err": {
@@ -10380,7 +10380,7 @@
     "cluster": "stdlib",
     "title": "Теорема Пика / площадь решёточного многоугольника: Element-спутник LatticeEquilateral",
     "topic": "Удвоенная площадь решёточного многоугольника по формуле шнурков = целый определитель ⟹ всякий решёточный многоугольник имеет рациональную (полуцелую) площадь; наименьший — примитивный (унимодулярный) треугольник площади 1/2. Обратно: фигура с иррациональной площадью (равносторонний, √3/4) НЕ может быть решёточной.",
-    "role": "Лист геометрической вены H1/H2 внутри stdlib. Зависит от analysis.Sqrt3Irrational (no_rational_sqrt3). Площадной двойник LatticeEquilateral.v; делит унимодулярный инвариант ±1 с Ford/SternBrocot/CalkinWilf.",
+    "role": "Файл геометрической вены H1/H2 внутри stdlib. Зависит от analysis.Sqrt3Irrational (no_rational_sqrt3). Площадной двойник LatticeEquilateral.v; делит унимодулярный инвариант ±1 с Ford/SternBrocot/CalkinWilf. По коду на 26.12.2026: подключается файлом geometry.LatticePick.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith Lia QArith", "ToS: analysis.Sqrt3Irrational"],
     "err": {
@@ -10420,7 +10420,7 @@
     "cluster": "stdlib",
     "title": "π в системе: β₀ калибровки и √2 Изинга считаются над Q (но через старое π≈22/7)",
     "topic": "Параметризует одношлейфный коэффициент β₀=(11N_c−2N_f)/(12π) рациональным π и проверяет SU(3),6f при старом π=22/7; показывает 22/7<machin(0); вычисляет Ньютоновы приближения √2 для критической температуры Изинга β_c=½ln(1+√2).",
-    "role": "Лист stdlib, мост «π ↔ остальная библиотека». Зависит от stdlib.PiMachin (pi_machin) и stdlib.PiBasel (sqrt_newton). Иллюстративный — конкретные значения β₀ и √2, никем дальше не переиспользуется как API.",
+    "role": "Файл stdlib, мост «π ↔ остальная библиотека». Зависит от stdlib.PiMachin (pi_machin) и stdlib.PiBasel (sqrt_newton). Иллюстративный — конкретные значения β₀ и √2. По коду на 26.12.2026: подключается файлом PiSynthesis.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: stdlib.PiMachin", "ToS: stdlib.PiBasel"],
     "err": {
@@ -10459,7 +10459,7 @@
     "cluster": "stdlib",
     "title": "Три формулы, три скорости, один π: разные сходимости = разные процессы-объекты в ToS",
     "topic": "Сравнивает Лейбница, Машена и BBP как ПРОЦЕССЫ к π: показывает, что на K=0 все три дают разные значения (различимы как объекты), сравнивает размеры шагов (BBP<1/100 против Лейбница 4/5) и колебание Лейбница вокруг π (π₁<3<π₂).",
-    "role": "Лист stdlib, капстоун π-кластера. Зависит от stdlib.PiLeibniz, PiMachin, PiBBP, PiBasel. Несёт ToS-тезис «один предел, разные скорости ⟹ разные объекты» — самый отчётливо онтологический файл пятёрки.",
+    "role": "Файл stdlib, капстоун π-кластера. Зависит от stdlib.PiLeibniz, PiMachin, PiBBP, PiBasel. Несёт ToS-тезис «один предел, разные скорости ⟹ разные объекты» — самый отчётливо онтологический файл пятёрки. По коду на 26.12.2026: подключается файлом PiSynthesis.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: stdlib.PiLeibniz", "ToS: stdlib.PiMachin", "ToS: stdlib.PiBBP", "ToS: stdlib.PiBasel"],
     "err": {
@@ -11380,7 +11380,7 @@
     "classical_counterpart": "Left/midpoint Riemann sum on [0,1] approximating the definite integral; the integral of a constant c over [0,1] is c. NEW: nothing mathematical — only that the partition has S K subintervals of width 1/(S K) with exact rational evaluation, and integration is presented as a process indexed by the refinement level K (no limit taken).",
     "title": "Integration as a process: rational Riemann sum on [0,1], constants integrate exactly",
     "topic": "Defines riemann_sum_01 (a recursive rational Riemann sum over a uniform partition of [0,1] into S K cells) and process_integral_01 f K := riemann_sum_01 f K K, then verifies on constants: integral of 1 is 1 at refinement levels K=0,1,2 and integral of 2 is 2, integral of 0 is 0.",
-    "role": "Standalone applied leaf in the process numerics family; imports process.ProcessCore (for the RealProcess/Q ambient). No in-cluster file is shown reusing it; it is an exemplar of 'definite integral = refinement-indexed process'.",
+    "role": "Applied file in the process numerics family; imports process.ProcessCore (for the RealProcess/Q ambient). No in-cluster file is shown reusing it; it is an exemplar of 'definite integral = refinement-indexed process'. By the code on 2026-12-26: imports process.ProcessCore; imported by ProcessMeasureSynthesis.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "ToS: process.ProcessCore"],
     "err": {
@@ -11419,7 +11419,7 @@
     "classical_counterpart": "The Coulomb / Newtonian 1/r potential V=-alpha/r, here relabeled as a Schwarzschild-type lattice potential. NEW: nothing physical — the file's own header says 'Coulomb = Schwarzschild relabeled'; it merely evaluates -alpha/r on a discrete shell lattice and observes the innermost-shell value is the FINITE -alpha (the lattice has no r=0 site), i.e. it dodges, not resolves, the continuum 1/r singularity.",
     "title": "Lattice Coulomb potential over Q: -alpha/r on shells, finite innermost value (no r=0 singularity)",
     "topic": "Defines coulomb_potential_lattice alpha ell k := -alpha/shell_radius(ell,k) on a discrete shell lattice (reusing shell_radius from the Schwarzschild-Regge process module) and shows it is finite at the innermost shell (= -alpha), takes -1/10 and -1/100 at shells 9 and 99, weakens with radius, and deepens toward the core.",
-    "role": "Applied bridge leaf: imports process.ProcessCore, process.ProcessSchwarzschildRegge (shell_radius), stdlib.ProcessOperatorF and stdlib.ProcessDiscreteOperator to assemble a discrete Schrodinger operator coulomb_schrodinger_lattice and a hydrogen_process_lattice. Demonstrates Coulomb as a relabeling of the Schwarzschild lattice; no in-cluster reuse shown.",
+    "role": "Applied bridge file: imports process.ProcessCore, process.ProcessSchwarzschildRegge (shell_radius), stdlib.ProcessOperatorF and stdlib.ProcessDiscreteOperator to assemble a discrete Schrodinger operator coulomb_schrodinger_lattice and a hydrogen_process_lattice. Demonstrates Coulomb as a relabeling of the Schwarzschild lattice; no in-cluster reuse shown. By the code on 2026-12-26: imported by ProcessEmergentQuantization.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "ToS: process.ProcessCore", "ToS: process.ProcessSchwarzschildRegge", "ToS: stdlib.ProcessOperatorF", "ToS: stdlib.ProcessDiscreteOperator"],
     "err": {
@@ -11460,7 +11460,7 @@
     "cluster": "stdlib",
     "title": "Решёточная дисперсия из transfer-matrix: импульс, энергия, эфф. масса как рац. процессы",
     "topic": "Определяет решёточный импульс k(j,K)=2π·j/(K+1) (с π≈22/7), энергию уровня из собственного значения transfer-оператора, эффективную массу и дисперсионное отношение D=E/k², обёрнутые в RealProcess по разрешению K.",
-    "role": "Прикладной лист над gauge/transfer-инфраструктурой. Импортирует process.ProcessCore (RealProcess), stdlib.TransferAsOperator (energy_from_eigenvalue, ground_energy_zero, energy_gap_positive), gauge.CharacterTransfer, SeriesConvergence. Дисперсионный процесс никем дальше в каталоге не переиспользуется (терминальный).",
+    "role": "Прикладной файл над gauge/transfer-инфраструктурой. Импортирует process.ProcessCore (RealProcess), stdlib.TransferAsOperator (energy_from_eigenvalue, ground_energy_zero, energy_gap_positive), gauge.CharacterTransfer, SeriesConvergence. По коду на 26.12.2026: подключается файлом ProcessEmergentQuantization.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa", "ToS: process.ProcessCore", "ToS: SeriesConvergence", "ToS: stdlib.TransferAsOperator", "ToS: gauge.CharacterTransfer"],
     "err": {
@@ -11504,7 +11504,7 @@
     "cluster": "stdlib",
     "title": "«Лебег/Фубини» над Q = перестановка конечных сумм 2×2 и 3×3 (ring)",
     "topic": "Несмотря на имя, файл доказывает лишь конечную перестановочность суммирования: жёстко выписанные суммы 2×2 и 3×3 равны при смене порядка (ij↔ji) через ring, плюс одна монотонность сумм. Доминируемая сходимость только прокомментирована («автоматична над Q»).",
-    "role": "Прикладной лист-заглушка про интегрирование процессов. Импортирует только process.ProcessCore и List. Переиспользуется ProcessMeasureSynthesis.v (#1490) — берёт оттуда fubini_2x2/sum_2x2_ij для своего синтеза.",
+    "role": "Прикладной файл-заглушка про интегрирование процессов. Импортирует только process.ProcessCore и List. Переиспользуется ProcessMeasureSynthesis.v (#1490) — берёт оттуда fubini_2x2/sum_2x2_ij для своего синтеза. По коду на 26.12.2026: подключается файлом ProcessMeasureSynthesis.",
     "qed": 4, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List", "ToS: process.ProcessCore"],
     "err": {
@@ -11544,7 +11544,7 @@
     "cluster": "stdlib",
     "title": "Многообразие как последовательность триангуляций (Regge): плоский и сферический инстансы",
     "topic": "Вводит Record ProcessManifold (размерность, число вершин/рёбер по разрешению K, длина ребра, суммарный угловой дефицит) и три предиката (измельчение, утончение, устойчивость кривизны), затем инстанцирует плоский тор (дефицит 0) и сферу (дефицит 176/7 ≈ 4π).",
-    "role": "Прикладной лист-каркас (геометрия из триангуляций в стиле Regge-исчисления). Импортирует только process.ProcessCore. Терминальный — никем дальше в каталоге не переиспользуется.",
+    "role": "Прикладной файл-каркас (геометрия из триангуляций в стиле Regge-исчисления). Импортирует только process.ProcessCore. По коду на 26.12.2026: подключается файлами geometry.DescartesGaussBonnet и geometry.TriangulationRefinement.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa", "ToS: process.ProcessCore"],
     "err": {
@@ -11723,7 +11723,7 @@
     "cluster": "stdlib",
     "title": "Linear operators on process space: diagonal operator has discrete spectrum; self-adjoint eigenvalues 'real' (trivial over Q)",
     "topic": "Defines linear operators ProcessOp = RealProcess->RealProcess, the eigen-problem and discrete-spectrum predicate, then shows the diagonal operator is linear, has an explicit eigenbasis/spectrum, and that any self-adjoint operator's eigenvalues are rational — which over Q is automatic.",
-    "role": "Operator-theory layer over process arithmetic. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessSpace. Standalone capstone-style file (process_operator_foundation gathers four facts); not a heavily-reused bottleneck.",
+    "role": "Operator-theory layer over process arithmetic. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessSpace. Capstone-style file (process_operator_foundation gathers four facts). By the code on 2026-12-26: imports process.ProcessCore, ProcessRing and ProcessSpace; imported by 11 files, among them EigenvalueUnification, HamiltonianProcess, MeasurementProcessF, ProcessBornRuleUnified, ProcessDiscreteOperator, ProcessEmergentQuantization.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Qabs Lqa List", "ToS: process.ProcessCore", "ToS: stdlib.ProcessRing", "ToS: stdlib.ProcessSpace"],
     "err": {
@@ -12133,7 +12133,7 @@
     "cluster": "stdlib",
     "title": "Discrete -Delta^2 psi + V*psi = 0 on a Regge edge with V=0 for flat (valence 6) — NOT canonical WDW",
     "topic": "Builds a toy 'gravity Hamiltonian' = discrete second difference plus a deficit-angle potential on a Regge lattice, and shows the constant process (and the zero process) satisfy H*psi=0 for flat valence-6, with one curved deficit value gravity_potential(5,1)=(22/21)(433/1000).",
-    "role": "Leaf in stdlib's process-quantum-gravity sketch. Imports process.ProcessCore (RealProcess/const_process), stdlib.ProcessOperatorF, stdlib.ProcessDiscreteOperator (second_diff/second_diff_formula), process.ProcessRegge (deficit_angle/deficit_flat/deficit_5/triangle_area). Standalone; not reused as a hub.",
+    "role": "File in stdlib's process-quantum-gravity sketch. Imports process.ProcessCore (RealProcess/const_process), stdlib.ProcessOperatorF, stdlib.ProcessDiscreteOperator (second_diff/second_diff_formula), process.ProcessRegge (deficit_angle/deficit_flat/deficit_5/triangle_area). Not reused as a hub. By the code on 2026-12-26: imports process.ProcessCore, process.ProcessRegge, ProcessDiscreteOperator and ProcessOperatorF; imported by GravitonSpectrum, QGPathIntegral and QGSynthesis.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "ToS: process.ProcessCore", "ToS: stdlib.ProcessOperatorF", "ToS: stdlib.ProcessDiscreteOperator", "ToS: process.ProcessRegge"],
     "err": {
@@ -12218,7 +12218,7 @@
     "cluster": "stdlib",
     "title": "Pythagorean means split by the finitization boundary: AM, HM rational (Element), GM=sqrt(ab) role-limit; AM*HM=GM^2",
     "topic": "For the three classical means of two rationals: AM=(a+b)/2 and HM=2ab/(a+b) are rational (Element), GM=sqrt(ab) is a role-limit (GM(1,2)=sqrt2); proves the identity AM*HM=GM^2, the squared-level AM-GM inequality 4ab<=(a+b)^2, and concrete AM(1,2)=3/2, HM(1,2)=4/3.",
-    "role": "Leaf in the surd / finitization-boundary vein (H2 addendum 'means', task #58). Imports analysis.Sqrt2Irrational (sqrt2_not_in_Q) for the GM role-limit. Self-contained; companion to GeneralSqrt/QuadraticDiscriminant/MetallicRatios.",
+    "role": "Leaf in the surd / finitization-boundary vein (H2 addendum 'means', task #58). Imports analysis.Sqrt2Irrational (sqrt2_not_in_Q) for the GM role-limit. Companion to GeneralSqrt/QuadraticDiscriminant/MetallicRatios. By the code on 2026-12-26: imports analysis.Sqrt2Irrational.",
     "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith Lia QArith", "ToS: analysis.Sqrt2Irrational"],
     "err": {
@@ -12586,7 +12586,7 @@
     "classical_counterpart": "Standard tight-binding graphene: honeycomb lattice has coordination 3, bandwidth 6t, two sublattices→two bands, gapless Dirac point at K (E=0), band extremum ±3t at Γ. Here these are encoded as Q/nat constants and their relations checked exactly; the Dirac-cone band structure itself is not derived (no diagonalization, no k-space).",
     "title": "Tight-binding graphene constants: coordination 3, bandwidth 6t, gapless Dirac point — Q facts",
     "topic": "Encodes the standard honeycomb tight-binding parameters as named constants (hopping t=1, coordination 3, bandwidth=6, Dirac velocity 3/2, two sublattices, K-point energy 0, Γ extremum 3) and verifies their numeric values and orderings (gap=0 ⟹ semimetal) by vm_compute.",
-    "role": "Leaf application file in qchem (condensed-matter corner). Imports only Stdlib QArith. Self-contained; no other catalogued file imports it. Parallels the topology/ SSH-Chern-Hall direction at the parameter level.",
+    "role": "Application file in qchem (condensed-matter corner). Imports only Stdlib QArith. Self-contained. Parallels the topology/ SSH-Chern-Hall direction at the parameter level. By the code on 2026-12-26: no ToS imports; imported by GrapheneTransfer.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa"],
     "err": {
@@ -12756,7 +12756,7 @@
     "cluster": "stdlib",
     "title": "Степенные ряды над Q[i]: степени i, «многочлен аналитичен», конечная производная",
     "topic": "Строит степени qi_pow над гауссовыми рациональными Q[i] (цикл i^0..i^4=1,i,−1,−i,1), частичную сумму степенного ряда, определение многочлена/аналитичности и доказывает, что многочлен вычисляется точно и аналитичен; добавляет конечно-разностную производную (константа, линейность, тождество, масштаб).",
-    "role": "Лист-узел над ProcessGaussianQ (тип Qi и операции). Назначение в комментарии: «закрывает True аналитичности OS1» (полиномы аналитичны). Импортирует только process.ProcessGaussianQ + Stdlib; никем не импортируется.",
+    "role": "Узел над ProcessGaussianQ (тип Qi и операции). Назначение в комментарии: «закрывает True аналитичности OS1» (полиномы аналитичны). Импортирует только process.ProcessGaussianQ + Stdlib. По коду на 26.12.2026: подключается файлом OS1Closure.",
     "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa List", "ToS: process.ProcessGaussianQ"],
     "err": {
@@ -13431,7 +13431,7 @@
     "cluster": "stdlib",
     "title": "Отскоковая космология над ℚ: масштабный фактор без сингулярности, a(t)≥a_min",
     "topic": "Ведущее-порядковое разложение около отскока a(t)=a_min(1+H²t²/2), максимальная температура T_max=1/a_min и плотность ρ_max=3H²/(8·(22/7)·a_min³) над Q; доказано отсутствие сингулярности (a(t)≥a_min), симметрия отскока, монотонное убывание T(a) и положительность T,ρ, плюс конкретные значения.",
-    "role": "Лист applied-cosmology, «Dir 2, File 2 of Quantum Cosmology». Самодостаточен (только Stdlib). Не библиотека; иллюстративная Q-модель отскока с настоящими аналитическими леммами (не vm_compute).",
+    "role": "Файл applied-cosmology, «Dir 2, File 2 of Quantum Cosmology». Самодостаточен (только Stdlib). Не библиотека; иллюстративная Q-модель отскока с настоящими аналитическими леммами (не vm_compute). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом CosmologySynthesis.",
     "qed": 10,
     "admitted": 0,
     "axioms": 0,
@@ -13477,7 +13477,7 @@
     "classical_counterpart": "Уравнение Уилера-ДеВитта в минисуперпространстве (Wheeler-DeWitt 1967; модель вакуумной космологии с V(a)=Λa²) и его дискретизация конечными разностями. НОВОГО нет: файл определяет дискретный лапласиан на решётке масштабного фактора и доказывает тривиальные свойства потенциала; настоящее решение WDW, амплитуда туннелирования и инфляционная динамика НЕ выводятся — H²=8πΛ/3 (Фридман) лишь вычислено при Λ=1 с π≈22/7.",
     "title": "Уилер-ДеВитт в минисуперпространстве над Q: дискретный лапласиан + тривиальные свойства потенциала",
     "topic": "Определяет вакуумный космологический потенциал V(a)=Λa², его дискретизацию на решётке масштабного фактора, дискретный кинетический (вторая разность) оператор и WDW-гамильтониан H=T+V; доказывает неотрицательность/монотонность/минимум-в-нуле потенциала, что нулевая волновая функция тривиально решает WDW, и одно фридмановское число H²(Λ=1)=176/21.",
-    "role": "Лист направления «Quantum Cosmology» (Dir 2, File 1). Самодостаточный: ничего из ToS не импортирует (реплицирует RealProcess:=nat→Q локально), только Stdlib. Определяет cosmo_*/wdw_hamiltonian — потенциальная база для последующих файлов направления.",
+    "role": "Файл направления «Quantum Cosmology» (Dir 2, File 1). Самодостаточный: ничего из ToS не импортирует (реплицирует RealProcess:=nat→Q локально), только Stdlib. Определяет cosmo_*/wdw_hamiltonian — потенциальная база для последующих файлов направления. По коду на 26.12.2026: файлов ToS не подключает; подключается файлом CosmologySynthesis.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa Lia PeanoNat"],
     "err": {
@@ -14325,7 +14325,7 @@
     "cluster": "stdlib",
     "title": "π как процесс: Лейбниц vs Машин — один предел π, разные конечные стадии и скорости",
     "topic": "Классически π — одно число (3.14159…). Файл строит два процесса частичных сумм с пределом π: leibniz_partial (ряд π/4=1−1/3+1/5−…, значения 4, 8/3, 52/15, …) и machin_partial (формула Машина 4·arctan(1/5)−arctan(1/239) через arctan_partial). Они различны при K=0 и K=1; вдобавок осцилляция Лейбница (convergence_rate) убывает (4/3 → 4/5), демонстрируя сходимость через сам процесс.",
-    "role": "Инстанс нити refinement для π (предел = role-limit, частичная сумма = Element-сторона). Импортирует stdlib.ProcessRefinement (использует convergence_rate). Самодостаточен (свои свидетели Leibniz/Machin).",
+    "role": "Инстанс нити refinement для π (предел = role-limit, частичная сумма = Element-сторона). Импортирует stdlib.ProcessRefinement (использует convergence_rate). Свои свидетели Leibniz/Machin. По коду на 26.12.2026: подключает ProcessRefinement.",
     "qed": 10,
     "admitted": 0,
     "axioms": 0,
@@ -14626,7 +14626,7 @@
     "classical_counterpart": "Standard abstract algebra: the ring axioms and elementary consequences (0·x=0, (−x)·y=−(x·y), (−x)(−y)=xy, right distributivity) and the field axioms with multiplicative cancellation; Z is a commutative ring, Q is a field. Entirely textbook (Dummit-Foote ch.7); the only ToS flavour is the E/R/R header naming +→CombiningOp, *→ScalingOp and the status enum zero|nonzero|unit|zero_divisor (the enum is described in the header but NOT formalized in the file).",
     "title": "Rings and fields as ToS systems over a Group carrier; Z ring + Q field instances",
     "topic": "Builds a setoid Ring record (additive Group + commutative multiplicative monoid + left distributivity) and a Field record (ring + inverse on nonzeros), derives the standard ring/field consequences, and instantiates Z as a ring and Q as a field with multiplicative cancellation.",
-    "role": "Tier-2b algebra leaf in stdlib. Imports GroupTheory (reuses the Group record and its Z_add_group / Q_add_group instances + cancellation lemmas g_cancel_l, g_unique_inv, g_inv_inv). Self-contained provider of Ring/Field abstractions; no catalogued file in this batch reuses it.",
+    "role": "Tier-2b algebra file in stdlib. Imports GroupTheory (reuses the Group record and its Z_add_group / Q_add_group instances + cancellation lemmas g_cancel_l, g_unique_inv, g_inv_inv). Provider of Ring/Field abstractions; no catalogued file in this batch reuses it. By the code on 2026-12-26: imports GroupTheory; imported by 12 files, among them algebra.FieldCbrt2, algebra.FieldQ23, algebra.GaloisCorrespondenceQ23, algebra.KroneckerTowerQuintic, algebra.PrimeField, algebra.QuadraticExtension.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa ZArith Lia", "ToS: GroupTheory"],
     "err": {
@@ -14829,7 +14829,7 @@
     "classical_counterpart": "Sharkovskii's theorem (period-3 forces all periods) and the n-fold iteration of a continuous interval map are classical (Sharkovskii 1964, Li–Yorke 1975). Here NOTHING of the forcing theorem is proved: the file only re-verifies, by vm_compute, that one explicit PL map f_pl has concrete periodic points of periods 1..6, and folds them into one conjunction.",
     "title": "Iterated PL map f^n over Q: concrete periodic points for periods 1..6 (vm_compute)",
     "topic": "Defines compose_Q and the iterator iterate_Q (n-fold composition) over Q, proves the trivial iterate_0/1/S/shift identities, then checks by computation that the tent-like PL map f_pl has a point of each period 1 through 6 and bundles all six into composition_periods_1_to_6.",
-    "role": "Upper layer of the small Sharkovskii cluster. Imports stdlib.SharkovskiiCovering (for f_pl). Sibling of SharkovskiiCovering/SharkovskiiEntropy; not reused by core ToS — an applied demonstration leaf.",
+    "role": "Upper layer of the small Sharkovskii cluster. Imports stdlib.SharkovskiiCovering (for f_pl). Sibling of SharkovskiiCovering/SharkovskiiEntropy; not reused by core ToS — an applied demonstration file. By the code on 2026-12-26: imported by SharkovskiiGeneral.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "stdlib.SharkovskiiCovering (f_pl)"],
     "err": {
@@ -15119,7 +15119,7 @@
     "classical_counterpart": "Симплициальные гомологии / числа Бетти, эйлерова характеристика chi = sum (-1)^i b_i, формула chi = 2-2g для замкнутых ориентируемых поверхностей, теорема Гаусса-Бонне (integral K = 2*pi*chi) и тождество границы partial^2 = 0 — стандартная алгебраическая топология и дифференциальная геометрия. Здесь — конкретные проверки для S^2/T^2/род-2 над Q с приближением pi ~= 22/7; нового содержания нет.",
     "title": "Симплициальные гомологии над Q: эйлерова характеристика из Бетти, Гаусс-Бонне (pi~22/7), partial^2=0",
     "topic": "Считает эйлерову характеристику из чисел Бетти для сферы (chi=2), тора (chi=0) и поверхности рода 2 (chi=-2), даёт предсказание Гаусса-Бонне 4*pi*chi с pi~=22/7, и кросс-проверяет partial^2=0 для треугольника, заимствуя факты из ChainComplex.v.",
-    "role": "Прикладной лист stdlib поверх ChainComplex.v (откуда берутся triangle_d1/d2 и леммы partial^2=0). Соединяет числа Бетти, эйлерову характеристику и Гаусса-Бонне на трёх поверхностях; в репозитории не переиспользуется.",
+    "role": "Прикладной файл stdlib поверх ChainComplex.v (откуда берутся triangle_d1/d2 и леммы partial^2=0). Соединяет числа Бетти, эйлерову характеристику и Гаусса-Бонне на трёх поверхностях. По коду на 26.12.2026: подключается файлами geometry.DescartesGaussBonnet и H2_ChernClass.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith List Lqa", "ToS: stdlib.ChainComplex"],
     "err": {
@@ -15255,7 +15255,7 @@
     "cluster": "stdlib",
     "title": "Кинетические матричные элементы STO: ⟨φ_a|-½∇²|φ_b⟩ конечными разностями над Q",
     "topic": "Считает кинетическую энергию в STO-базисе через дискретный градиент Δφ(i)=φ(i+1)-φ(i) и форму интегрирования по частям T_ab=(M/2)Σ(Δφ_a)(Δφ_b). Доказывает T_11>0, T_22>0, T_11>T_22, симметрию T_ab=T_ba, неравенство Коши-Шварца T_12²<T_11·T_22, обнуление при M=1.",
-    "role": "Базовый вычислительный лист над SlaterBasis: экспортирует grad, sum_Q, kinetic_element, T_11_val/T_22_val/T_12_val. Импортируется SlaterEigenvalue и SlaterMatrix. Поставляет кинетическую часть Фока.",
+    "role": "Базовый вычислительный файл над SlaterBasis: экспортирует grad, sum_Q, kinetic_element, T_11_val/T_22_val/T_12_val. Импортируется SlaterEigenvalue и SlaterMatrix. Поставляет кинетическую часть Фока. По коду на 26.12.2026: подключается файлами SlaterEigenvalue и SlaterMatrix.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa List", "stdlib.SlaterBasis"],
     "err": {
@@ -15539,7 +15539,7 @@
     "cluster": "stdlib",
     "title": "Trace powers of path-graph adjacency matrices: tr(H^2)=2(K-1), tr(H^4)=6K-10, bipartite odd vanishing",
     "topic": "Builds the tridiagonal adjacency matrix tridiag_box of the path graph P_K and machine-checks closed-form values of tr(H^k) for K=2..5 over Q: linear (=0), square (=2(K-1)), fourth (=6K-10), and the vanishing of all odd-power traces (bipartiteness).",
-    "role": "Leaf computation. Imports stdlib.MatN (MatN, traceN, matN_pow). Concrete-instance companion to the spectral-graph thread (SpectralGapBound); imported only by SpectralFlowNewton.",
+    "role": "Imports stdlib.MatN (MatN, traceN, matN_pow). Concrete-instance companion to the spectral-graph thread (SpectralGapBound); imported only by SpectralFlowNewton. By the code on 2026-12-26: imported by SpectralFlowNewton.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List", "ToS: stdlib.MatN"],
     "err": {
@@ -15911,7 +15911,7 @@
     "classical_counterpart": "Descriptive statistics (arithmetic mean, population variance, z-score, weighted sum / dot product, min/max/range) — completely standard. NEW here: nothing in content; only a thin re-casting of 'sample = data system, non-empty constitution' in the E/R/R header, and the choice to compute exactly over Q instead of floats.",
     "title": "Descriptive statistics over Q: mean, variance, z-score, dot product, min/max/range",
     "topic": "Defines arithmetic mean, population variance, z-score, weighted sum (= dot product), and min/max/range on lists of rationals, with sum_Q / length_Q helpers, and proves their basic algebraic identities and concrete examples exactly over Q.",
-    "role": "Leaf stdlib utility (Batch 4). Depends only on Stdlib QArith/List; no ToS imports. A computation toolbox; not a bottleneck (nothing in the catalogued thread re-imports it).",
+    "role": "Stdlib utility (Batch 4). Depends only on Stdlib QArith/List; no ToS imports. A computation toolbox; not a bottleneck. By the code on 2026-12-26: no ToS imports; imported by CreditScoring, DomainExamples, NeuralNet and TimeSeries.",
     "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa List PeanoNat Lia ZArith"],
     "err": {
@@ -16023,7 +16023,7 @@
     "cluster": "stdlib",
     "title": "Which circles x²+y²=n have rational points: x²+y²=3 has NONE (mod-3 + infinite descent)",
     "topic": "Proves by squares-mod-3 plus Fermat infinite descent that the homogeneous form a²+b²=3c² has only the trivial integer solution (0,0,0) — i.e. the circle x²+y²=3 has no rational point — while x²+y²=2 and x²+y²=5 do carry explicit rational points (1,1) and (1,2). Frames the rational-point question as an Element (good n) vs role-limit (bad n ≡ 3 mod 4) split.",
-    "role": "Number-theory leaf in the Element/role-limit (vein A/E) geometric thread; companion to ConicDuality.v / PythagoreanTriples.v (the densely-rational unit circle) and the surd files. Imports analysis.Sqrt3Irrational (reuses three_div_sq). Self-contained genuine proof; no downstream importers.",
+    "role": "Number-theory leaf in the Element/role-limit (vein A/E) geometric thread; companion to ConicDuality.v / PythagoreanTriples.v (the densely-rational unit circle) and the surd files. Imports analysis.Sqrt3Irrational (reuses three_div_sq). Genuine proof; no downstream importers. By the code on 2026-12-26: imports analysis.Sqrt3Irrational.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Znumtheory Lqa", "ToS: analysis.Sqrt3Irrational"],
     "err": {
@@ -16109,7 +16109,7 @@
     "cluster": "stdlib",
     "title": "Tent-map symbolic coding + golden-mean subshift entropy over Q (rational/Padé approximations)",
     "topic": "Codes tent-map orbits by itineraries (sₙ = 0 if fⁿ(x) ≤ 1/2 else 1) and computes concrete itineraries for x=1/4 and the period-3 point x=2/7; defines the golden-mean subshift (no '11') and asserts 0 < h(golden mean) < ln 2 using the RATIONAL surrogate h_golden_mean := 6/13 (a Padé value, ~4% from ln φ).",
-    "role": "Symbolic-dynamics leaf in the stdlib chaos cluster (TopologicalEntropy / LyapunovProcess / LiYorkeSensitivity / HausdorffDimension); reused by SymbolicSynthesis.v (#1680), which imports its h_golden_mean and itin_2_7_step0. Imports stdlib.LyapunovProcess (for tent_map, iterate, ln2_approx).",
+    "role": "Symbolic-dynamics file in the stdlib chaos cluster (TopologicalEntropy / LyapunovProcess / LiYorkeSensitivity / HausdorffDimension); reused by SymbolicSynthesis.v (#1680), which imports its h_golden_mean and itin_2_7_step0. Imports stdlib.LyapunovProcess (for tent_map, iterate, ln2_approx). By the code on 2026-12-26: imported by SymbolicSynthesis.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lia ZArith List Lqa", "ToS: stdlib.LyapunovProcess"],
     "err": {
@@ -16293,7 +16293,7 @@
     "cluster": "stdlib",
     "title": "Gaussian rationals Q[i] as a ToS system: complex arithmetic over Q, i^2=-1 verified",
     "topic": "Defines a complex number as a record of two rationals (re, im) and the field-like operations (add/sub/mul/conj/neg/norm_sq) over Q, then proves the standard algebraic laws plus norm-nonnegativity and i*i = -1 by component projection.",
-    "role": "Self-contained stdlib leaf. Imports only QArith + Core_ERR (for the E/R/R framing, no real dependency on Core types). A Q[i] arithmetic primitive other files could reuse for rational complex computations (MUB/Eisenstein threads use their own copies, so reuse here is latent rather than actual).",
+    "role": "Stdlib file. Imports only QArith + Core_ERR (for the E/R/R framing, no real dependency on Core types). A Q[i] arithmetic primitive other files could reuse for rational complex computations (MUB/Eisenstein threads use their own copies, so reuse here is latent rather than actual). By the code on 2026-12-26: imports TheoryOfSystems_Core_ERR; imported by 12 files, among them zeta.ApproximateZeros, zeta.ComplexZeta, zeta.ContractionZeros, zeta.DirichletEtaCriticalStrip, zeta.FunctionalEquation, zeta.LineReflection.",
     "qed": 19, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa List", "ToS.TheoryOfSystems_Core_ERR"],
     "err": {
@@ -16355,7 +16355,7 @@
     "cluster": "stdlib",
     "title": "Matrix trace, Frobenius norm, outer product over Q on list-of-lists; trace linearity proven",
     "topic": "Builds matrices as raw list-of-lists of Q and defines diagonal extraction, trace, Frobenius norm-squared, scaling, pointwise addition and outer product, then proves trace additivity (over length-matched rows), trace homogeneity, and Frobenius non-negativity.",
-    "role": "Stdlib linear-algebra leaf. Imports LinearAlgebra (for fold_left_Qplus init-compat / zeros helpers and map2). Companion to VectorSpace.v / LinearAlgebra.v; provides trace + Frobenius primitives over Q for downstream matrix code.",
+    "role": "Stdlib linear-algebra file. Imports LinearAlgebra (for fold_left_Qplus init-compat / zeros helpers and map2). Companion to VectorSpace.v / LinearAlgebra.v; provides trace + Frobenius primitives over Q for downstream matrix code. By the code on 2026-12-26: imported by physics.Entanglement and AdvancedExamples.",
     "qed": 39, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lqa Lia PeanoNat List", "ToS.LinearAlgebra"],
     "err": {
@@ -16435,7 +16435,7 @@
     "cluster": "stdlib",
     "title": "Bag-of-words text model over Q: token counts, BoW vectors, dot product, overlap",
     "topic": "Models documents as lists of nat tokens and defines token counting, document length, bag-of-words vectors (counts injected into Q), a list dot product, sum-of-squares, and token overlap, then proves basic identities (count over append, dot-product commutativity on pairs, sum_sq non-negativity).",
-    "role": "Stdlib applied leaf, no ToS imports at all (pure Stdlib QArith/List/PeanoNat). Standalone; not reused elsewhere as a dependency. Illustrative 'text analysis as a ToS system' exercise.",
+    "role": "Stdlib applied leaf, no ToS imports at all (pure Stdlib QArith/List/PeanoNat). Standalone. Illustrative 'text analysis as a ToS system' exercise. By the code on 2026-12-26: imported by DomainExamples.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lqa Lia PeanoNat Bool List"],
     "err": {
@@ -16592,7 +16592,7 @@
     "cluster": "stdlib",
     "title": "Time series as GenProcess (nat->Q): window/moving-average/diff/cumsum, base-case lemmas",
     "topic": "Defines a time series as a ToS GenProcess over Q and basic operators (sliding window, moving average via Statistics.mean, first difference, cumulative sum, constant/linear/exp-decay series, stationarity), then proves small base-case identities (window length, diff of constant=0, diff of linear=a, exp_decay at 0/1/2, constant series stationary).",
-    "role": "Applied stdlib module bridging ProcessGeneral (time series = GenProcess) and Statistics (mean for window stats). Self-contained; imports ProcessGeneral, stdlib.Statistics. A small worked-instance layer, not a dependency hub.",
+    "role": "Applied stdlib module bridging ProcessGeneral (time series = GenProcess) and Statistics (mean for window stats). Imports ProcessGeneral, stdlib.Statistics. A small worked-instance layer, not a dependency hub. By the code on 2026-12-26: imports ProcessGeneral and Statistics.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa Lia PeanoNat ZArith List", "ProcessGeneral", "stdlib.Statistics"],
     "err": {
@@ -16783,7 +16783,7 @@
     "cluster": "stdlib",
     "title": "h_top отображений интервала через lap-число; тент: lap=2^n, энтропия как процесс",
     "topic": "Определяет lap-число тент-отображения (tent_lap n = 2^n) и топологическую энтропию h_top как рациональный процесс h_top_process; объявляет h_top тента = ln2_approx, идентичности = 0. ВНИМАНИЕ: ln2_approx = 2#3 — грубая рациональная замена ln 2, импортированная из LyapunovProcess.",
-    "role": "Лист динамической нити stdlib (тент/энтропия). Импортирует stdlib.LyapunovProcess (ln2_approx, та же константа 2#3). Параллель LyapunovProcess: lap-число = аналог показателя Ляпунова. Конкретные рациональные значения.",
+    "role": "Файл динамической нити stdlib (тент/энтропия). Импортирует stdlib.LyapunovProcess (ln2_approx, та же константа 2#3). Параллель LyapunovProcess: lap-число = аналог показателя Ляпунова. Конкретные рациональные значения. По коду на 26.12.2026: подключается файлами EntropyProcess, EntropySynthesis, EntropyTransferConnection и SymbolicSynthesis.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: stdlib.LyapunovProcess"],
     "err": {
@@ -16888,7 +16888,7 @@
     "cluster": "stdlib",
     "title": "Фаза Зака/Берри как топологический инвариант 1D: Zak=π (топ.) / 0 (трив.)",
     "topic": "Поверх классификатора SSH (classify_ssh из SSHModelT) определяет zak_phase (в единицах π: 1 если топологическая фаза, 0 иначе) и berry_winding (z1−z2); доказывает конкретные значения, инвариантность, устойчивость к малому возмущению и двунаправленную связь Zak=1 ⟺ Topological (рёберные состояния).",
-    "role": "Лист подкаталога stdlib/topology (SSH/Берри-Зак-нить). Импортирует stdlib.topology.SSHModelT (classify_ssh, SSHPhase). Связывает геометрическую фазу с дискретной классификацией SSH; конкретные рациональные параметры димеризации t1,t2.",
+    "role": "Файл подкаталога stdlib/topology (SSH/Берри-Зак-нить). Импортирует stdlib.topology.SSHModelT (classify_ssh, SSHPhase). Связывает геометрическую фазу с дискретной классификацией SSH; конкретные рациональные параметры димеризации t1,t2. По коду на 26.12.2026: подключается файлом TopologySynthesisT.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa Bool ZArith", "ToS: stdlib.topology.SSHModelT"],
     "err": {
@@ -16933,7 +16933,7 @@
     "classical_counterpart": "Число Чженя 2D топологического изолятора (TKNN/Thouless-Kohmoto-Nightingale-den Nijs, 1982) и bulk-boundary correspondence (Hatsugai 1993; число киральных краевых мод = C). Здесь C НЕ вычисляется как интеграл кривизны Берри по зоне Бриллюэна — он постулирован табличной знаковой функцией массы M конкретной 2-зонной модели; проверяются лишь конечные рациональные инстансы и счёт краёв |C|.",
     "title": "Chern number from mass parameter + chiral edge count = |C| (2D QHE phase classification)",
     "topic": "Определяет chern_number(M):Z как трёхзначное знаковое правило на массовом параметре M (0<M<2->1; -2<M<0->-1; |M|>=2->0) и n_chiral_edge(C)=|C|, затем проверяет оба на конкретных рациональных M и счёт края bulk-boundary.",
-    "role": "Лист подкаталога topology; 2D-сторона кластера топологических фаз. Импортирует только Stdlib (QArith/Qabs/Lqa/Bool/ZArith). Переиспользуется в TopologySynthesisT (synth_chern_classifies); концептуально параллелен SSHModelT (1D). Локально определяет Qlt_bool (та же копия в SSHModelT).",
+    "role": "Файл подкаталога topology; 2D-сторона кластера топологических фаз. Импортирует только Stdlib (QArith/Qabs/Lqa/Bool/ZArith). Переиспользуется в TopologySynthesisT (synth_chern_classifies); концептуально параллелен SSHModelT (1D). Локально определяет Qlt_bool (та же копия в SSHModelT). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом TopologySynthesisT.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa Bool ZArith"],
     "err": {
@@ -17024,7 +17024,7 @@
     "classical_counterpart": "Целочисленный квантовый эффект Холла: sigma_xy = C·e^2/h с C = число Чженя (фон Клитцинг 1980; TKNN 1982). Здесь квантование НЕ выводится из топологии или измерения — оно постулировано определением sigma_xy := inject_Z C, так что целочисленность тавтологична (тип Z); проверяются арифметика и аддитивность гомоморфизма Z->Q.",
     "title": "Quantized Hall conductance sigma_xy = inject_Z C (integer-quantized, additive)",
     "topic": "Определяет hall_conductance(C:Z):Q := inject_Z C (холловская проводимость в единицах e^2/h равна числу Чженя), затем проверяет целые значения, particle-hole сумму C+(-C)=0, положительность и аддитивность hall_conductance(C1+C2)=сумма.",
-    "role": "Лист подкаталога topology, зависит только от Stdlib. Слой вложения Z->Q, связывающий число Чженя с квантованной наблюдаемой. Переиспользуется в TopologySynthesisT (synth_hall_quantized). Единственная нетривиальная лемма — hall_additive (общая, через inject_Z_plus).",
+    "role": "Файл подкаталога topology, зависит только от Stdlib. Слой вложения Z->Q, связывающий число Чженя с квантованной наблюдаемой. Переиспользуется в TopologySynthesisT (synth_hall_quantized). Единственная нетривиальная лемма — hall_additive (общая, через inject_Z_plus). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом TopologySynthesisT.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa Bool ZArith Lia"],
     "err": {
@@ -17160,7 +17160,7 @@
     "classical_counterpart": "Стандартный Option/Maybe-монада и Result/Either-тип из функциональных языков (Haskell Maybe/Either, Rust Option/Result), с законами map/bind. Здесь — типовая формализация над Coq option + собственным TResult; все 14 теорем — вычислительные тождества (reflexivity). ToS-рамка («конституция: нет доступа без проверки») номинальна.",
     "title": "Option и Result как ToS-системы: map/bind/default + TResult-тип, 14 reflexivity-тождеств",
     "topic": "Стандартная библиотека опционального/ошибочного типа: операции toption_map/bind/default/is_some над Coq option и собственный Inductive TResult (TOk/TErr) с map/bind/map_err/unwrap_or, плюс 14 редукционных теорем.",
-    "role": "Базовая утилита ToS-Lang stdlib (типы данных). Импортирует TheoryOfSystems_Core_ERR, DependentSystems (для ERR-рамки в шапке; в самих определениях не используются). Потенциально переиспользуется кодом ToS-Lang; в каталоге — листовой.",
+    "role": "Базовая утилита ToS-Lang stdlib (типы данных). Импортирует TheoryOfSystems_Core_ERR, DependentSystems (для ERR-рамки в шапке; в самих определениях не используются). Потенциально переиспользуется кодом ToS-Lang. По коду на 26.12.2026: подключается файлом Monad.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Lists.List Arith.PeanoNat Bool.Bool", "TheoryOfSystems_Core_ERR", "DependentSystems"],
     "err": {
@@ -17214,7 +17214,7 @@
     "classical_counterpart": "Okasaki's two-list (banker's) functional FIFO queue: amortized O(1) enqueue/dequeue via a front list and a reversed back list. Standard data structure; here it is only re-packaged as a ToS Record and wired to the FinitelyGenerated witness (depth = size).",
     "title": "FIFO queue (two-list/banker's) as a ToS finitely-generated System",
     "topic": "Defines TQueue A = {front; back} with enqueue/dequeue/peek/to_list/size and proves the basic algebraic laws (empty/size/to_list-append, FIFO order), then exhibits it as a FinitelyGenerated system with fg_depth = tq_size.",
-    "role": "Self-contained data-structure module. Imports ToS Core_ERR (System types) and InductiveSystems (FinitelyGenerated). No stdlib file is known to reuse it; sibling of the other TMap/Graph/Automata structures.",
+    "role": "Data-structure module. Imports ToS Core_ERR (System types) and InductiveSystems (FinitelyGenerated). No stdlib file is known to reuse it; sibling of the other TMap/Graph/Automata structures. By the code on 2026-12-26: imports InductiveSystems and TheoryOfSystems_Core_ERR.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List PeanoNat Lia", "ToS.TheoryOfSystems_Core_ERR", "ToS.InductiveSystems"],
     "err": {
@@ -17359,7 +17359,7 @@
     "cluster": "stdlib",
     "title": "Green's function G_00(K) across a phase transition: doubling (eps=0) vs Fibonacci (eps=1/2) vs oscillation (eps=1)",
     "topic": "Computes concrete diagonal Green's-function values G_00(K) of a 2-by-2 transfer-matrix family M_eps at eps=0,1/2,1 for small K, exhibiting three growth regimes: 2^K doubling (eps=0), Fibonacci growth =5 at K=4 (eps=1/2), bounded oscillation (eps=1); proves the three-phase ordering classical>golden>maximal at K=3.",
-    "role": "Concrete-instance leaf in stdlib root demonstrating the phase structure of stdlib.TransitionFamily via stdlib.GreenFunction. Imports stdlib.GreenFunction (green, propagator) and stdlib.TransitionFamily (M_eps). Pure vm_compute showcase; no downstream importer; complements the golden/Fibonacci role-limit thread.",
+    "role": "Concrete-instance file in stdlib root demonstrating the phase structure of stdlib.TransitionFamily via stdlib.GreenFunction. Imports stdlib.GreenFunction (green, propagator) and stdlib.TransitionFamily (M_eps). Pure vm_compute showcase; complements the golden/Fibonacci role-limit thread. By the code on 2026-12-26: imported by TransitionSynthesis.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith", "Stdlib: Lqa", "ToS: stdlib.GreenFunction", "ToS: stdlib.TransitionFamily"],
     "err": {
@@ -17592,7 +17592,7 @@
     "cluster": "stdlib",
     "title": "Отсортированное конечное множество как ToS-система: add/remove/union/inter/diff + сохранение Sorted",
     "topic": "Полиморфное конечное множество над DecTotalOrder, реализованное отсортированным списком: операции member/add/remove/size/subset/union/inter/diff и доказательства членства, сохранения порядка (Sorted) и границ размера; nat-инстанс с примерами.",
-    "role": "Утилитарный модуль ToS-Lang stdlib (структуры данных). Импортирует ядро ToS (Core_ERR, L5Resolution, InductiveSystems, ConstitutionChecking) и stdlib.TMap (Sorted, DecTotalOrder, Sorted_inv_*/Sorted_head_le_all). Самостоятельный потребитель TMap; в наборе потребителей нет.",
+    "role": "Утилитарный модуль ToS-Lang stdlib (структуры данных). Импортирует ядро ToS (Core_ERR, L5Resolution, InductiveSystems, ConstitutionChecking) и stdlib.TMap (Sorted, DecTotalOrder, Sorted_inv_*/Sorted_head_le_all). Потребитель TMap; в наборе потребителей нет. По коду на 26.12.2026: подключает ConstitutionChecking, InductiveSystems, L5Resolution, TheoryOfSystems_Core_ERR и TMap.",
     "qed": 30, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List PeanoNat Bool Lia", "ToS: TheoryOfSystems_Core_ERR", "ToS: L5Resolution", "ToS: InductiveSystems", "ToS: ConstitutionChecking", "ToS: stdlib.TMap (Sorted, DecTotalOrder, nat_dto)"],
     "err": {
@@ -17651,7 +17651,7 @@
     "uniqueness": {
       "score": 1,
       "level": "exposition",
-      "claim": "Самодостаточная верифицированная реализация конечного множества на отсортированном списке (все теоретико-множественные операции + сохранение Sorted + мост member↔In), в E/R/R-обрамлении.",
+      "claim": "Верифицированная реализация конечного множества на отсортированном списке (все теоретико-множественные операции + сохранение Sorted + мост member↔In), в E/R/R-обрамлении.",
       "caveat": "Стандартный верифицированный контейнер (аналог MSetList/FSetList); ничего нового по существу — множество конечно и разрешимо. Импорт InductiveSystems/L5Resolution/ConstitutionChecking из ядра ToS декоративен (реально используется лишь TMap.Sorted/DecTotalOrder). Заметка: union/inter/diff определены, но их характеризационные леммы (x∈s1∪s2 ⟺ …) не доказаны — только пустые/правые-единичные случаи."
     },
     "tags": ["data-structures", "finite-set", "sorted-list", "decidable-membership", "representation-invariant", "verified-utility"]
@@ -17663,7 +17663,7 @@
     "classical_counterpart": "Классическая верифицированная сортировка (Software Foundations, Sort.v): insertion sort с предикатом Sorted и доказательствами sortedness + Permutation, плюс fuel-merge. ОТЛИЧИЕ здесь — только рамочное: порядок берётся из ToS-класса DecTotalOrder (L5Resolution) и обрамлён как «переход статуса» L5; математика идентична стандартной.",
     "title": "Верифицированная сортировка как L5-разрешение: insertion sort (sorted+permutation) + fuel-merge над DecTotalOrder",
     "topic": "Предикат Sorted, вставочная сортировка и слияние с топливом над произвольным DecTotalOrder; доказано, что выход insertion_sort отсортирован и является перестановкой входа.",
-    "role": "Standalone модуль stdlib-структур данных. Импортирует Core_ERR + L5Resolution (для DecTotalOrder/dto_le/dto_le_dec/dto_le_total). Параллелен TTree (BST над тем же классом). Никто из каталогизированных не зависит от него напрямую.",
+    "role": "Модуль stdlib-структур данных. Импортирует Core_ERR + L5Resolution (для DecTotalOrder/dto_le/dto_le_dec/dto_le_total). Параллелен TTree (BST над тем же классом). Никто из каталогизированных не зависит от него напрямую. По коду на 26.12.2026: подключает L5Resolution и TheoryOfSystems_Core_ERR.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List PeanoNat Bool Lia Permutation", "ToS.TheoryOfSystems_Core_ERR", "ToS.L5Resolution"],
     "err": {
@@ -17718,7 +17718,7 @@
     "classical_counterpart": "Классические бесконечные потоки (Coq Stdlib Streams / coinductive Stream) с head/tail/map/iterate/zipWith/constant и их законами. ОТЛИЧИЕ: поток реализован НЕ коиндуктивно, а как функция nat->A (GenProcess из ProcessGeneral) — это ToS-онтология «процесс = потенциальная бесконечность»; законы становятся поточечными равенствами по reflexivity.",
     "title": "Бесконечные потоки как наблюдаемый процесс (nat->A): head/tail/map/iterate/zip, законы поточечно",
     "topic": "Поток = GenProcess A = nat->A; определены head/tail/nth/take/cons/map/iterate/zip_with/constant и 14 поточечных законов (head-cons, map-compose, iterate-succ, cons-tail-head и др.).",
-    "role": "Standalone модуль stdlib. Импортирует Core_ERR + ProcessGeneral (GenProcess/prefix/process_map/const_process) + CoinductiveSystems (Observable, как онтологический контекст). Применение поточечной process-модели к структуре данных «поток».",
+    "role": "Модуль stdlib. Импортирует Core_ERR + ProcessGeneral (GenProcess/prefix/process_map/const_process) + CoinductiveSystems (Observable, как онтологический контекст). Применение поточечной process-модели к структуре данных «поток». По коду на 26.12.2026: подключает CoinductiveSystems, ProcessGeneral и TheoryOfSystems_Core_ERR.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List PeanoNat Lia", "ToS.TheoryOfSystems_Core_ERR", "ToS.ProcessGeneral", "ToS.CoinductiveSystems"],
     "err": {
@@ -17772,7 +17772,7 @@
     "classical_counterpart": "Классическое верифицированное двоичное дерево поиска (BST): инвариант is_bst, member/insert и доказательства сохранения инварианта (Software Foundations, SearchTree.v). ОТЛИЧИЕ: порядок из ToS-класса DecTotalOrder (L5), а дерево регистрируется как FinitelyGenerated (InductiveSystems) с мерой глубины — ToS-обрамление, не новый алгоритм.",
     "title": "Двоичное дерево поиска как конечно-порождённая ToS-система: is_bst-инвариант сохраняется при insert",
     "topic": "BST над DecTotalOrder: is_bst, member, insert, height/size/inorder/elements; доказано сохранение is_bst при вставке и что вставленный элемент находится; дерево регистрируется как FinitelyGenerated с мерой ttree_depth.",
-    "role": "Standalone модуль stdlib-структур данных. Импортирует Core_ERR + L5Resolution (DecTotalOrder) + InductiveSystems (FinitelyGenerated/fg_depth). Параллелен TSort (та же L5-основа). ttree_fg связывает структуру данных с ToS-понятием конечной порождённости.",
+    "role": "Модуль stdlib-структур данных. Импортирует Core_ERR + L5Resolution (DecTotalOrder) + InductiveSystems (FinitelyGenerated/fg_depth). Параллелен TSort (та же L5-основа). ttree_fg связывает структуру данных с ToS-понятием конечной порождённости. По коду на 26.12.2026: подключает InductiveSystems, L5Resolution и TheoryOfSystems_Core_ERR.",
     "qed": 23, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List PeanoNat Bool Lia", "ToS.TheoryOfSystems_Core_ERR", "ToS.L5Resolution", "ToS.InductiveSystems"],
     "err": {
@@ -18183,7 +18183,7 @@
     "cluster": "stdlib",
     "title": "Successive-refinement transport costs: a linearly growing total over Q (3 concrete sums)",
     "topic": "Defines per-step refinement cost (resolution K -> 2K) as a small Q function and the total cost of n refinements via fold_left; verifies the first costs (1, 2) are positive and the running totals for n=0,1,2 equal 0, 1, 3. The narration contrasts the ERROR (deviation from continuum, ~1/K -> 0) against the COST (total transport distance, growing linearly).",
-    "role": "Leaf of the optimal_transport cluster, on top of stdlib.WassersteinConvergence and stdlib.ProcessOptimalTransport (neither is actually used by the proofs here, which are self-contained Q arithmetic). Smallest file of the cluster; pure exposition of a cost-accumulation process.",
+    "role": "File of the optimal_transport cluster, on top of stdlib.WassersteinConvergence and stdlib.ProcessOptimalTransport (neither is actually used by the proofs here, which are self-contained Q arithmetic). Smallest file of the cluster; pure exposition of a cost-accumulation process. By the code on 2026-12-26: imports ProcessOptimalTransport and WassersteinConvergence; imported by ConvergenceSynthesis.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lia ZArith List Lqa", "ToS: stdlib.WassersteinConvergence", "ToS: stdlib.ProcessOptimalTransport"],
     "err": {
@@ -18459,7 +18459,7 @@
     "classical_counterpart":  "Markov's inequality and Chebyshev's inequality (Chebyshev = Markov on the squared deviation) and the weak law of large numbers (Bernoulli/Khinchin) are textbook probability theory; NEW here is only the 0-axiom finite-Q formalization (events as Qle_bool tails over list (Q*Q)) plus the explicit finite-concentration = Element / infinite-product a.s.-convergence = role-limit boundary framing — the inequalities themselves are not new mathematics.",
     "title":  "Markov & Chebyshev on a finite Q probability space (Element, 0 ax); weak LLN bound as a process, a.s. convergence = role-limit",
     "topic":  "On a finite weighted space dist = list (Q*Q), defines E[X], the tail P(X>=a) and the squared-deviation space, proves Markov (a*P(X>=a)<=E[X]) and Chebyshev (eps^2*P((X-mu)^2>=eps^2)<=E[(X-mu)^2]) as decided rational inequalities, and packages the weak-LLN bound sigma^2/(n*eps^2) as a vanishing process whose a.s.-convergence limit is the role-limit.",
-    "role":  "Adds the concentration inequalities the repo lacked (only `variance` existed in stdlib/Statistics.v). Self-contained over Stdlib QArith/List; cites settheory/ChoicePriceMap.v and analysis/BolzanoWeierstrass.v for the infinitary price but does not import them. A leaf exposition/methods file, not a hub.",
+    "role":  "Adds the concentration inequalities the repo lacked (only `variance` existed in stdlib/Statistics.v). Self-contained over Stdlib QArith/List; cites settheory/ChoicePriceMap.v and analysis/BolzanoWeierstrass.v for the infinitary price but does not import them. An exposition/methods file, not a hub. By the code on 2026-12-26: no ToS imports; imported by FiniteProbabilityModel, IndependentTrials and TrajectoryStrongLLNAndMarkovErgodic.",
     "qed":  7,
     "admitted":  0,
     "axioms":  0,
@@ -22106,7 +22106,7 @@
     "classical_counterpart": "Shannon entropy, cross-entropy, and KL divergence on [0, +infinity]; here finite rational sums over dyadic exponent lists p_i = 2^(-k_i).",
     "title": "Exact Rational Entropy, Cross-Entropy, and KL Sums on Dyadic Exponent Lists",
     "topic": "Defines dyadic probability pdyad k := (1/2)^k, bit surprisal nll k := k, and finite Q-sums H_dyad, CE_dyad, and KL_dyad over nat lists. Checks concrete values by vm_compute and combines them with unboundedness of nat and DyadicBits.log2_3_irrational in cross_entropy_boundary.",
-    "role": "Self-contained stdlib exposition file extending DyadicBits.v to toy dyadic KL/cross-entropy examples.",
+    "role": "Stdlib exposition file extending DyadicBits.v to toy dyadic KL/cross-entropy examples. By the code on 2026-12-26: imports DyadicBits.",
     "qed": 12,
     "admitted": 0,
     "axioms": 0,
@@ -25322,7 +25322,7 @@
   },
   {"num":2216,"path":"src/stdlib/GraphReachability.v","cluster":"stdlib","classical_counterpart":"Correctness of depth-first search on finite graphs — classical.","title":"The bounded search of Graph.v answers correctly; on infinite paths the question is LPO","topic":"is_reachable and is_acyclic_bool answer yes exactly when there is a path and no cycle: a path without repetitions is not longer than the list of vertices. For infinite paths 'does it arrive' for every path is equivalent to LPO.","role":"Completes Graph.v for Chapter 17.2.","qed":13,"admitted":0,"axioms":0,"imports":["Stdlib: List, Arith, Lia, Bool","ToS: foundation.RoleLimitLadder","ToS: stdlib.Graph"],"err":{"elements":"списки вершин и рёбер","roles":"путь; достижимость; цикл","rules":"из пути убираются повторения","p4":"топливо конечно и ничего не теряет; на бесконечном пути ответ стоит LPO"},"lemmas":[{"name":"walk/path","kind":"Inductive/Definition","role":"путь данной длины и путь"},{"name":"cycle_through","kind":"Definition","role":""},{"name":"neighbors_spec","kind":"Lemma","role":""},{"name":"met_spec","kind":"Lemma","role":""},{"name":"search_sound","kind":"Lemma","role":""},{"name":"walk_from_last","kind":"Lemma","role":""},{"name":"path_without_repetition","kind":"Lemma","role":"★ путь укорачивается до пути без повторений"},{"name":"search_complete","kind":"Lemma","role":""},{"name":"walk_in_nodes","kind":"Lemma","role":""},{"name":"is_reachable_correct","kind":"Theorem","role":"★ ответ поиска верен в обе стороны"},{"name":"reachability_is_decided","kind":"Corollary","role":""},{"name":"is_acyclic_correct","kind":"Theorem","role":"★ то же для циклов"},{"name":"cycles_are_decided","kind":"Corollary","role":""},{"name":"arrives","kind":"Inductive","role":""},{"name":"arrives_spec","kind":"Lemma","role":""},{"name":"reachability_on_infinite_paths_is_LPO","kind":"Theorem","role":"★ бесконечный путь: вопрос равносилен LPO"}],"key_lemmas":[{"name":"is_reachable_correct","analysis":"Для правильно записанного графа; топливо равно числу вершин.","tags":["DFS","correctness"]},{"name":"reachability_on_infinite_paths_is_LPO","analysis":"Простейший бесконечный граф — один путь; утверждается равносильность, сам LPO не принимается.","tags":["LPO","price"]}],"uniqueness":{"score":2,"level":"methods","claim":"Верность поиска и цена того же вопроса на бесконечном пути — в одном файле, без аксиом.","caveat":"Классические факты."},"tags":["graph","reachability","LPO","Element"],"notes":"Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/stdlib/graph/` в `src/stdlib/` — по содержанию это теория графов; имена и формулировки прежние."},
   {"num":1238,"path":"src/stdlib/DoublyStochastic.v","cluster":"stdlib","classical_counterpart":"Doubly-stochastic matrices and the Birkhoff-von Neumann theorem (nonneg rows/cols summing to 1). Here it is ONLY the single 2x2 symmetric family T(p)=[[1-p,p],[p,1-p]]: symmetry and the four unit-sum conditions are checked over indices {0,1} by ring, plus concrete value checks for p in {1/3,1/4,1/2}. No nonnegativity is required and no general n is treated.","title":"The 2x2 symmetric mixing kernel T(p)=[[1-p,p],[p,1-p]] is doubly stochastic (ring on {0,1})","topic":"Defines the 2x2 'distinction' transition matrix T_distinction p and proves it symmetric and row/column-stochastic on indices {0,1}, with concrete entry values for p=1/3, 1/4, 1/2.","role":"Base of the mixing-dynamics half of the sub-cluster. Self-contained (only QArith). Reused by MajorizationSchur.v (T_distinction_matches links T's off-diagonal to the mixing parameter).","qed":14,"admitted":0,"axioms":0,"imports":["Stdlib: QArith Lia Lqa"],"err":{"elements":"матрица T_distinction p i j (2x2 через каскад Nat.eqb на индексах 0/1, иначе 0); параметр перемешивания p:Q.","roles":"T = роль 'кернел перехода различения'; симметрия + строчная/столбцовая стохастичность = роль 'дважды стохастичный'.","rules":"T(0,0)=T(1,1)=1-p, T(0,1)=T(1,0)=p; симметрия T i j == T j i на i,j<2; суммы строк и столбцов == 1 (ring); конкретные значения для p=1/3,1/4,1/2 (vm_compute).","p4":"матрица конечна и полностью вычислима: каждое свойство закрывается ring или vm_compute на ДВУХ индексах — Element-сторона par excellence. Никакого предела/континуума; 'процесс различения' здесь = одно 2x2 марковское ядро."},"lemmas":[{"name":"T_distinction","kind":"Definition","role":"2x2 ядро: 1-p на диагонали, p вне, 0 за пределами {0,1}^2"},{"name":"T_symmetric","kind":"Lemma","role":"★ T i j == T j i для i,j<2 (destruct индексов + ring/lia)"},{"name":"T_row0_sum","kind":"Lemma","role":"T 0 0 + T 0 1 == 1 (строка 0 стохастична, ring)"},{"name":"T_row1_sum","kind":"Lemma","role":"T 1 0 + T 1 1 == 1 (строка 1 стохастична)"},{"name":"T_col0_sum","kind":"Lemma","role":"T 0 0 + T 1 0 == 1 (столбец 0 стохастичен)"},{"name":"T_col1_sum","kind":"Lemma","role":"T 0 1 + T 1 1 == 1 (столбец 1 стохастичен)"},{"name":"T_concrete_00","kind":"Lemma","role":"T(1/3) 0 0 == 2/3 (vm_compute)"},{"name":"T_concrete_01","kind":"Lemma","role":"T(1/3) 0 1 == 1/3"},{"name":"T_concrete_10","kind":"Lemma","role":"T(1/3) 1 0 == 1/3"},{"name":"T_concrete_11","kind":"Lemma","role":"T(1/3) 1 1 == 2/3"},{"name":"T_quarter_00","kind":"Lemma","role":"T(1/4) 0 0 == 3/4"},{"name":"T_quarter_01","kind":"Lemma","role":"T(1/4) 0 1 == 1/4"},{"name":"T_half_00","kind":"Lemma","role":"T(1/2) 0 0 == 1/2 (полное перемешивание)"},{"name":"T_half_01","kind":"Lemma","role":"T(1/2) 0 1 == 1/2"},{"name":"T_doubly_stochastic","kind":"Theorem","role":"★ все четыре суммы строк/столбцов == 1 в одной теореме"}],"key_lemmas":[{"name":"T_doubly_stochastic","analysis":"Капстоун файла: четыре конъюнкта (две строчные + две столбцовые суммы =1) для произвольного p, закрытые unfold; simpl; ring. Это и есть 'дважды стохастичность' — но ТОЛЬКО для конкретного 2x2 семейства T(p), а не общая теорема. Birkhoff-von Neumann (что дважды стохастичные = выпуклые комбинации перестановок) НЕ затрагивается; неотрицательность не требуется (p может быть любым Q).","tags":["doubly-stochastic","2x2","ring","instance-only"]},{"name":"T_symmetric","analysis":"Симметрия на индексах <2 через двойной destruct i,j до трёх уровней (0/1/n) с try ring; try lia — стандартный приём для конечной матрицы над Q. Несёт идею 'детального баланса' игрушечного процесса различения; ценность экспозиционная.","tags":["symmetry","detailed-balance","finite-matrix"]}],"uniqueness":{"score":2,"level":"methods","claim":"Конкретное 2x2 симметричное дважды стохастичное ядро T(p)=[[1-p,p],[p,1-p]] для 'процесса различения', полностью проверенное над Q (симметрия, суммы строк/столбцов, значения для p=1/3,1/4,1/2).","caveat":"Дважды стохастичные матрицы и Birkhoff-von Neumann — классика; здесь ТОЛЬКО единичный 2x2 инстанс, без общего n, без неотрицательности (p произвольно), без теоремы Биркгофа. Слегка нестандартна лишь рациональная Q-формализация конкретной матрицы — отсюда s2, не s1."},"tags":["doubly-stochastic","markov-kernel","2x2","rational-Q","detailed-balance","toy-model"],"notes":"24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/stdlib/foundations/` в `src/stdlib/` — по содержанию это математика (стохастические матрицы, перемешивание, мажоризация); имена и формулировки прежние."},
-  {"num":1239,"path":"src/stdlib/MajorizationSchur.v","cluster":"stdlib","classical_counterpart":"Majorization theory: a doubly-stochastic map majorizes (mixes toward uniform), entropy is Schur-concave hence non-decreasing under mixing (Hardy-Littlewood-Polya; Schur-Ostrowski), giving the second law. Here only SAMPLED rational instances are checked, and entropy is replaced by a crude Pade surrogate ln_pade(x)=2(x-1)/(x+1) for ln x, so S2 is NOT Shannon entropy and the inequalities are point-checks, not the Schur-concavity theorem.","title":"Mixing moves toward 1/2 and (Pade-)entropy rises: concrete majorization/Schur instances over Q","topic":"Defines the mixing step apply_T t a=(1-t)a+t(1-a) and a Pade-based pseudo-entropy S2, then checks at sampled rationals that mixing pulls a toward 1/2 (majorization) and raises S2 (Schur-concavity), with the maximum at a=1/2.","role":"Top of the mixing half: imports DoublyStochastic (apply_T mirrors T's off-diagonal action; T_distinction_matches links them). Leaf — not reused elsewhere in the tree.","qed":18,"admitted":0,"axioms":0,"imports":["Stdlib: QArith Lia Lqa","ToS: stdlib.DoublyStochastic"],"err":{"elements":"оператор перемешивания apply_T t a; паде-логарифм ln_pade x=2(x-1)/(x+1); псевдо-энтропия S2 a = -(a*ln_pade a + (1-a)*ln_pade(1-a)).","roles":"мажоризация = роль 'движение к равномерному 1/2'; вогнутость Шура = роль 'энтропия растёт при перемешивании'; a=1/2 = роль 'максимум/неподвижная точка'.","rules":"apply_T t (1/2)==1/2 (неподвижная точка, ring); на выборочных точках apply_T тянет к 1/2 и S2 возрастает; S2(a)<S2(1/2) для a=3/4,9/10,7/12 (vm_compute).","p4":"общая вогнутость требовала бы континуума/анализа (бесконечный квантор по a) — здесь СЪУЖЕНО до конечного набора рациональных точек, проверяемых vm_compute: Element-сторона. ln заменён конечной паде-дробью, чтобы остаться в Q — финитизация трансцендентной функции до рациональной аппроксимации."},"lemmas":[{"name":"apply_T","kind":"Definition","role":"шаг перемешивания apply_T t a := (1-t)*a + t*(1-a)"},{"name":"apply_T_concrete_1","kind":"Lemma","role":"apply_T(1/3)(3/4) == 7/12 (vm_compute)"},{"name":"apply_T_concrete_2","kind":"Lemma","role":"apply_T(1/4)(9/10) == 7/10"},{"name":"majorization_closer_1","kind":"Lemma","role":"7/12 < 3/4: перемешивание приблизило к 1/2"},{"name":"majorization_above_half_1","kind":"Lemma","role":"1/2 < 7/12: не перескочило за 1/2"},{"name":"majorization_closer_2","kind":"Lemma","role":"7/10 < 9/10: приближение к 1/2"},{"name":"majorization_above_half_2","kind":"Lemma","role":"1/2 < 7/10: осталось выше 1/2"},{"name":"apply_T_fixed_half","kind":"Lemma","role":"★ forall t, apply_T t (1/2)==1/2 (1/2 — неподвижная точка, ring)"},{"name":"ln_pade","kind":"Definition","role":"паде[1/1]-сурогат логарифма: 2(x-1)/(x+1)"},{"name":"S2","kind":"Definition","role":"псевдо-энтропия -(a*ln_pade a + (1-a)*ln_pade(1-a))"},{"name":"S2_at_34","kind":"Lemma","role":"S2(3/4) == 18/35 (vm_compute)"},{"name":"S2_at_712","kind":"Lemma","role":"S2(7/12) == 210/323"},{"name":"S2_at_half","kind":"Lemma","role":"S2(1/2) == 2/3 (значение в максимуме)"},{"name":"S2_at_910","kind":"Lemma","role":"S2(9/10) == 54/209"},{"name":"S2_at_710","kind":"Lemma","role":"S2(7/10) == 126/221"},{"name":"entropy_increase_1","kind":"Lemma","role":"★ S2(3/4) < S2(apply_T(1/3)(3/4)): энтропия выросла при перемешивании"},{"name":"entropy_increase_2","kind":"Lemma","role":"S2(9/10) < S2(apply_T(1/4)(9/10)): второй инстанс роста"},{"name":"S2_34_lt_max","kind":"Lemma","role":"S2(3/4) < S2(1/2): максимум в 1/2"},{"name":"S2_910_lt_max","kind":"Lemma","role":"S2(9/10) < S2(1/2)"},{"name":"S2_712_lt_max","kind":"Lemma","role":"S2(7/12) < S2(1/2)"},{"name":"T_distinction_matches","kind":"Lemma","role":"T_distinction p 0 1 == p: внедиагональ ядра = параметр перемешивания (мост к DoublyStochastic)"}],"key_lemmas":[{"name":"entropy_increase_1","analysis":"Заявленный 'второй закон': S2(3/4) < S2(перемешанного 7/12), закрыто vm_compute на КОНКРЕТНЫХ числах. Но S2 построена на ln_pade — паде[1/1]-дроби 2(x-1)/(x+1), а не на настоящем ln, поэтому S2 не есть энтропия Шеннона; и это ТОЧЕЧНАЯ проверка, не теорема Шура-вогнутости (которая дала бы рост для всех a). Несёт направление 'перемешивание => рост энтропии', но как иллюстрация, не как доказанный закон.","tags":["second-law","schur-concavity","pade-surrogate","point-check"]},{"name":"apply_T_fixed_half","analysis":"Единственное универсально-квантифицированное утверждение файла: для ВСЕХ t значение 1/2 неподвижно под apply_T, закрыто ring. Это содержательное ядро мажоризации (равномерное распределение — аттрактор/неподвижная точка перемешивания); остальные леммы — выборочные числовые свидетельства схождения к нему.","tags":["fixed-point","uniform-attractor","majorization","forall"]},{"name":"ln_pade","analysis":"Финитизационный ход: трансцендентный ln заменён рациональной паде[1/1]-аппроксимацией 2(x-1)/(x+1), чтобы вся энтропийная арифметика осталась в Q и закрывалась vm_compute. Прагматично и в духе проекта (процесс-над-Q), но означает, что ВСЕ энтропийные неравенства файла — про сурогат, а не про ln; настоящая вогнутость Шеннона не установлена.","tags":["finitization","rational-approximation","ln","caveat"]}],"uniqueness":{"score":2,"level":"methods","claim":"Над Q проверены конкретные инстансы мажоризации (apply_T тянет к 1/2, 1/2 — неподвижная точка для всех t) и 'роста энтропии' с паде-сурогатом ln; максимум псевдо-энтропии в 1/2.","caveat":"Мажоризация -> Шур-вогнутость энтропии -> второй закон (Hardy-Littlewood-Polya, Schur-Ostrowski) — классика; здесь только ВЫБОРОЧНЫЕ рациональные точки, не общая теорема. S2 использует ln_pade=2(x-1)/(x+1), поэтому это НЕ энтропия Шеннона; единственный forall-факт — apply_T_fixed_half. Над-обрамление риском: имя 'второй закон' сильнее доказанного."},"tags":["majorization","schur-concavity","second-law","entropy","pade","rational-Q","point-check","finitization"],"notes":"24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/stdlib/foundations/` в `src/stdlib/` — по содержанию это математика (стохастические матрицы, перемешивание, мажоризация); имена и формулировки прежние."},
+  {"num":1239,"path":"src/stdlib/MajorizationSchur.v","cluster":"stdlib","classical_counterpart":"Majorization theory: a doubly-stochastic map majorizes (mixes toward uniform), entropy is Schur-concave hence non-decreasing under mixing (Hardy-Littlewood-Polya; Schur-Ostrowski), giving the second law. Here only SAMPLED rational instances are checked, and entropy is replaced by a crude Pade surrogate ln_pade(x)=2(x-1)/(x+1) for ln x, so S2 is NOT Shannon entropy and the inequalities are point-checks, not the Schur-concavity theorem.","title":"Mixing moves toward 1/2 and (Pade-)entropy rises: concrete majorization/Schur instances over Q","topic":"Defines the mixing step apply_T t a=(1-t)a+t(1-a) and a Pade-based pseudo-entropy S2, then checks at sampled rationals that mixing pulls a toward 1/2 (majorization) and raises S2 (Schur-concavity), with the maximum at a=1/2.","role":"Top of the mixing half: imports DoublyStochastic (apply_T mirrors T's off-diagonal action; T_distinction_matches links them). By the code on 2026-12-26: imported by foundation.DoublyStochasticForkBridge, physics.BornRuleFromUnitarity, MixingGeneral, SecondLaw and stdlib.foundations.SecondLawGrandSynthesis.","qed":18,"admitted":0,"axioms":0,"imports":["Stdlib: QArith Lia Lqa","ToS: stdlib.DoublyStochastic"],"err":{"elements":"оператор перемешивания apply_T t a; паде-логарифм ln_pade x=2(x-1)/(x+1); псевдо-энтропия S2 a = -(a*ln_pade a + (1-a)*ln_pade(1-a)).","roles":"мажоризация = роль 'движение к равномерному 1/2'; вогнутость Шура = роль 'энтропия растёт при перемешивании'; a=1/2 = роль 'максимум/неподвижная точка'.","rules":"apply_T t (1/2)==1/2 (неподвижная точка, ring); на выборочных точках apply_T тянет к 1/2 и S2 возрастает; S2(a)<S2(1/2) для a=3/4,9/10,7/12 (vm_compute).","p4":"общая вогнутость требовала бы континуума/анализа (бесконечный квантор по a) — здесь СЪУЖЕНО до конечного набора рациональных точек, проверяемых vm_compute: Element-сторона. ln заменён конечной паде-дробью, чтобы остаться в Q — финитизация трансцендентной функции до рациональной аппроксимации."},"lemmas":[{"name":"apply_T","kind":"Definition","role":"шаг перемешивания apply_T t a := (1-t)*a + t*(1-a)"},{"name":"apply_T_concrete_1","kind":"Lemma","role":"apply_T(1/3)(3/4) == 7/12 (vm_compute)"},{"name":"apply_T_concrete_2","kind":"Lemma","role":"apply_T(1/4)(9/10) == 7/10"},{"name":"majorization_closer_1","kind":"Lemma","role":"7/12 < 3/4: перемешивание приблизило к 1/2"},{"name":"majorization_above_half_1","kind":"Lemma","role":"1/2 < 7/12: не перескочило за 1/2"},{"name":"majorization_closer_2","kind":"Lemma","role":"7/10 < 9/10: приближение к 1/2"},{"name":"majorization_above_half_2","kind":"Lemma","role":"1/2 < 7/10: осталось выше 1/2"},{"name":"apply_T_fixed_half","kind":"Lemma","role":"★ forall t, apply_T t (1/2)==1/2 (1/2 — неподвижная точка, ring)"},{"name":"ln_pade","kind":"Definition","role":"паде[1/1]-сурогат логарифма: 2(x-1)/(x+1)"},{"name":"S2","kind":"Definition","role":"псевдо-энтропия -(a*ln_pade a + (1-a)*ln_pade(1-a))"},{"name":"S2_at_34","kind":"Lemma","role":"S2(3/4) == 18/35 (vm_compute)"},{"name":"S2_at_712","kind":"Lemma","role":"S2(7/12) == 210/323"},{"name":"S2_at_half","kind":"Lemma","role":"S2(1/2) == 2/3 (значение в максимуме)"},{"name":"S2_at_910","kind":"Lemma","role":"S2(9/10) == 54/209"},{"name":"S2_at_710","kind":"Lemma","role":"S2(7/10) == 126/221"},{"name":"entropy_increase_1","kind":"Lemma","role":"★ S2(3/4) < S2(apply_T(1/3)(3/4)): энтропия выросла при перемешивании"},{"name":"entropy_increase_2","kind":"Lemma","role":"S2(9/10) < S2(apply_T(1/4)(9/10)): второй инстанс роста"},{"name":"S2_34_lt_max","kind":"Lemma","role":"S2(3/4) < S2(1/2): максимум в 1/2"},{"name":"S2_910_lt_max","kind":"Lemma","role":"S2(9/10) < S2(1/2)"},{"name":"S2_712_lt_max","kind":"Lemma","role":"S2(7/12) < S2(1/2)"},{"name":"T_distinction_matches","kind":"Lemma","role":"T_distinction p 0 1 == p: внедиагональ ядра = параметр перемешивания (мост к DoublyStochastic)"}],"key_lemmas":[{"name":"entropy_increase_1","analysis":"Заявленный 'второй закон': S2(3/4) < S2(перемешанного 7/12), закрыто vm_compute на КОНКРЕТНЫХ числах. Но S2 построена на ln_pade — паде[1/1]-дроби 2(x-1)/(x+1), а не на настоящем ln, поэтому S2 не есть энтропия Шеннона; и это ТОЧЕЧНАЯ проверка, не теорема Шура-вогнутости (которая дала бы рост для всех a). Несёт направление 'перемешивание => рост энтропии', но как иллюстрация, не как доказанный закон.","tags":["second-law","schur-concavity","pade-surrogate","point-check"]},{"name":"apply_T_fixed_half","analysis":"Единственное универсально-квантифицированное утверждение файла: для ВСЕХ t значение 1/2 неподвижно под apply_T, закрыто ring. Это содержательное ядро мажоризации (равномерное распределение — аттрактор/неподвижная точка перемешивания); остальные леммы — выборочные числовые свидетельства схождения к нему.","tags":["fixed-point","uniform-attractor","majorization","forall"]},{"name":"ln_pade","analysis":"Финитизационный ход: трансцендентный ln заменён рациональной паде[1/1]-аппроксимацией 2(x-1)/(x+1), чтобы вся энтропийная арифметика осталась в Q и закрывалась vm_compute. Прагматично и в духе проекта (процесс-над-Q), но означает, что ВСЕ энтропийные неравенства файла — про сурогат, а не про ln; настоящая вогнутость Шеннона не установлена.","tags":["finitization","rational-approximation","ln","caveat"]}],"uniqueness":{"score":2,"level":"methods","claim":"Над Q проверены конкретные инстансы мажоризации (apply_T тянет к 1/2, 1/2 — неподвижная точка для всех t) и 'роста энтропии' с паде-сурогатом ln; максимум псевдо-энтропии в 1/2.","caveat":"Мажоризация -> Шур-вогнутость энтропии -> второй закон (Hardy-Littlewood-Polya, Schur-Ostrowski) — классика; здесь только ВЫБОРОЧНЫЕ рациональные точки, не общая теорема. S2 использует ln_pade=2(x-1)/(x+1), поэтому это НЕ энтропия Шеннона; единственный forall-факт — apply_T_fixed_half. Над-обрамление риском: имя 'второй закон' сильнее доказанного."},"tags":["majorization","schur-concavity","second-law","entropy","pade","rational-Q","point-check","finitization"],"notes":"24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/stdlib/foundations/` в `src/stdlib/` — по содержанию это математика (стохастические матрицы, перемешивание, мажоризация); имена и формулировки прежние."},
   {"num":2220,"path":"src/stdlib/MixingGeneral.v","cluster":"stdlib","classical_counterpart":"Hardy-Littlewood-Polya majorization, Schur-concavity, Chapman-Kolmogorov — classical.","title":"Mixing on any number of states: majorization and the growth of entropy from every start","topic":"For a doubly stochastic step on N states the sum of every convex function does not grow, the start majorizes the result, every distribution majorizes the uniform one, and the Pade entropy does not fall from any start and at any stage. For a stochastic matrix, purity not growing from the uniform start already forces double stochasticity. The equilibrium of a two-state chain is rational and is approached geometrically.","role":"General form of SecondLaw.v, MajorizationSchur.v and ChapmanKolmogorov.v for Chapter 17.4.","qed":31,"admitted":0,"axioms":0,"imports":["Stdlib: PeanoNat, ZArith, QArith, Qabs, Qminmax, Lqa, Lia, List, Bool, Setoid, Morphisms","ToS: SeriesConvergence","ToS: stdlib.FiniteSums","ToS: foundation.L1_DoublyStochastic","ToS: stdlib.MajorizationSchur"],"err":{"elements":"рациональные распределения на N состояниях; матрицы шага","roles":"перемешивающий шаг; порядок мажоризации; мера перемешанности","rules":"строки и столбцы суммируются в единицу; выпуклость","p4":"каждая ступень конечна; весь ход к равновесию — предел-роль"},"lemmas":[{"name":"Mat","kind":"Definition","role":""},{"name":"ssum","kind":"Definition","role":""},{"name":"ssum_ext","kind":"Lemma","role":""},{"name":"ssum_swap","kind":"Lemma","role":""},{"name":"ssum_pick","kind":"Lemma","role":""},{"name":"mmul","kind":"Definition","role":""},{"name":"unit_mat","kind":"Definition","role":""},{"name":"steps","kind":"Fixpoint","role":""},{"name":"mmul_assoc","kind":"Lemma","role":""},{"name":"mmul_unit_l","kind":"Lemma","role":""},{"name":"mmul_ext_r","kind":"Lemma","role":""},{"name":"chapman_kolmogorov","kind":"Theorem","role":"★ T^(m+n) = T^m·T^n для любого размера"},{"name":"move","kind":"Definition","role":""},{"name":"run","kind":"Fixpoint","role":""},{"name":"rows_one","kind":"Definition","role":""},{"name":"columns_one","kind":"Definition","role":""},{"name":"nonneg_mat","kind":"Definition","role":""},{"name":"fold_is_ssum","kind":"Lemma","role":""},{"name":"rows_one_is_row_stochastic","kind":"Lemma","role":""},{"name":"columns_one_is_col_stochastic","kind":"Lemma","role":""},{"name":"step_keeps_the_whole","kind":"Theorem","role":""},{"name":"step_nonneg","kind":"Lemma","role":""},{"name":"convex","kind":"Record","role":""},{"name":"jensen","kind":"Lemma","role":""},{"name":"mixing_lowers_convex_sums","kind":"Theorem","role":"★ сумма выпуклой функции не растёт"},{"name":"convex_square","kind":"Lemma","role":""},{"name":"excess","kind":"Definition","role":""},{"name":"convex_excess","kind":"Lemma","role":""},{"name":"majorizes","kind":"Definition","role":""},{"name":"start_majorizes_the_step/uniform_is_majorized_by_all","kind":"Theorem","role":"★ порядок мажоризации"},{"name":"purity_does_not_grow","kind":"Theorem","role":""},{"name":"pade_term","kind":"Definition","role":""},{"name":"pade_entropy","kind":"Definition","role":""},{"name":"pade_entropy_two_states","kind":"Lemma","role":""},{"name":"pade_term_proper","kind":"Lemma","role":""},{"name":"pade_term_closed","kind":"Lemma","role":""},{"name":"convex_pade","kind":"Lemma","role":""},{"name":"pade_entropy_does_not_fall/entropy_along_the_run","kind":"Theorem","role":"★ рост меры от любого начала и на каждой ступени"},{"name":"run_nonneg","kind":"Lemma","role":""},{"name":"growth_from_the_uniform_iff","kind":"Theorem","role":"★ условие на шаг нельзя снять"},{"name":"two_step","kind":"Definition","role":""},{"name":"two_run","kind":"Fixpoint","role":""},{"name":"two_state_equilibrium/two_state_distance/two_state_approach","kind":"Theorem","role":"равновесие рационально; приближение — процесс"},{"name":"Qabs_Qpow","kind":"Lemma","role":""}],"key_lemmas":[{"name":"mixing_lowers_convex_sums","analysis":"Одно рассуждение для всех выпуклых функций; сумма квадратов, превышение над порогом и мера S₂ — три применения.","tags":["convexity","Schur"]},{"name":"growth_from_the_uniform_iff","analysis":"Если сумма квадратов не растёт от равномерного начала, шаг дважды-стохастический.","tags":["necessity"]}],"uniqueness":{"score":3,"level":"new-framing","claim":"Рост меры перемешанности получен из структуры шага для любого начала и любого числа состояний; постулат об особом начале в модели не нужен.","caveat":"Теоремы классические; S₂ — мера с дробью Падэ вместо логарифма; рост энтропии Шеннона при перемешивании не выписан."},"tags":["majorization","entropy","Markov chain","second law"],"notes":"Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. 24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/stdlib/foundations/` в `src/stdlib/` — по содержанию это математика (стохастические матрицы, перемешивание, мажоризация); имена и формулировки прежние."},
   {"num":1564,"path":"src/stdlib/QPhysicsProcesses.v","cluster":"stdlib","title":"Five irrationals as Q-processes: e, sqrt2, ln2, pi, phi as nat->Q sequences","topic":"Constructs five physics constants that are normally irrational (e, sqrt2, ln2, pi, phi) as Q-valued processes (nat -> Q): e via partial sums of 1/k!, sqrt2 via Newton/Babylonian iteration, ln2 via the alternating harmonic series, pi via the Leibniz series, phi via Fibonacci ratios; verifies concrete partial values.","role":"The process-ontology branch of qphysics: realizes the ToS 'irrational = nat->Q process, never a completed object' stance for physics constants. Imports stdlib.RefinementSqrt; not imported by other files.","qed":14,"admitted":0,"axioms":0,"imports":["Stdlib: QArith QArith_base Lia Lqa","ToS: stdlib.RefinementSqrt (Required)"],"err":{"elements":"пять процессов nat->Q: e_process (частичные суммы 1/k!), sqrt2_process (итерация Ньютона), ln2_process (знакочередующийся гармонический ряд), pi_process (ряд Лейбница), phi_process (отношение Фибоначчи); вспом. local_qfact, fib.","roles":"каждая иррациональная константа = роль-предел процесса; конечный шаг K = роль-аппроксимант (всегда в Q); процесс = генератор, предел = role-limit (не объект).","rules":"рекуррентные формулы (факториальная, Ньютонова xk↦(xk+2/xk)/2, знакочередующиеся ряды, fib(n)=fib(n-1)+fib(n-2)); конкретные значения через vm_compute.","p4":"ПРЯМАЯ инстанциация P4-онтологии: иррациональная константа НЕ существует как завершённый объект — она ЕСТЬ процесс, выдающий рациональный аппроксимант на каждом конечном шаге (Element), а 'само' иррациональное число — role-limit, который никогда не достигается. e/√2/ln2/π/φ = пять граней одной границы финитизации в арене физических констант."},"lemmas":[{"name":"local_qfact","kind":"Fixpoint","role":"локальный факториал n! как Q (для e-процесса)"},{"name":"e_process","kind":"Fixpoint","role":"e как частичные суммы sum 1/k! (nat->Q)"},{"name":"e_process_1","kind":"Lemma","role":"e_process 1 = 1 (vm_compute)"},{"name":"e_process_2","kind":"Lemma","role":"e_process 2 = 2"},{"name":"e_process_4","kind":"Lemma","role":"e_process 4 = 8/3 (аппроксимант e)"},{"name":"sqrt2_process","kind":"Fixpoint","role":"√2 итерацией Ньютона xk↦(xk+2/xk)/2, x0=1"},{"name":"sqrt2_process_0","kind":"Lemma","role":"sqrt2_process 0 = 1"},{"name":"sqrt2_process_1","kind":"Lemma","role":"sqrt2_process 1 = 3/2"},{"name":"sqrt2_process_2","kind":"Lemma","role":"sqrt2_process 2 = 17/12 (быстрая сходимость к √2)"},{"name":"ln2_process","kind":"Fixpoint","role":"ln2 знакочередующимся гармоническим рядом 1-1/2+1/3-..."},{"name":"ln2_process_1","kind":"Lemma","role":"ln2_process 1 = 1"},{"name":"ln2_process_2","kind":"Lemma","role":"ln2_process 2 = 1/2"},{"name":"pi_over_4_process","kind":"Fixpoint","role":"π/4 рядом Лейбница 1-1/3+1/5-..."},{"name":"pi_process","kind":"Definition","role":"π = 4*pi_over_4_process"},{"name":"pi_process_1","kind":"Lemma","role":"pi_process 1 = 4 (грубейший аппроксимант π)"},{"name":"fib","kind":"Fixpoint","role":"числа Фибоначчи 0,1,1,2,3,5,8,13,..."},{"name":"phi_process","kind":"Definition","role":"φ как отношение fib(K+2)/fib(K+1)"},{"name":"phi_process_0","kind":"Lemma","role":"phi_process 0 = 1"},{"name":"phi_process_1","kind":"Lemma","role":"phi_process 1 = 2"},{"name":"phi_process_2","kind":"Lemma","role":"phi_process 2 = 3/2 (отношение Фибоначчи к φ)"},{"name":"all_processes_Q","kind":"Lemma","role":"★ все пять процессов выдают Q на каждом шаге (8/3, 17/12, 4, 1/2, 3/2)"},{"name":"repo_sqrt2_process_is_newton","kind":"Lemma","role":"поточечное тождество функции sqrt2_process с процессом Ньютона RefinementSqrt.sqrt2_newton"}],"key_lemmas":[{"name":"all_processes_Q","analysis":"Тезис файла в одной лемме: на любом конечном шаге каждая из пяти 'иррациональных' констант выдаёт рациональный аппроксимант, предъявленный явно. Это прямая физическая инстанциация процессной онтологии ToS (RealProcess := nat->Q из CauchyReal.v): иррациональное — не объект, а процесс. Содержательно леммы тривиальны (vm_compute на малых K), и НЕ доказана ни сходимость, ни монотонность, ни оценка ошибки — только конкретные значения (заголовок упоминает 'monotonicity/convergence demonstrated', но в коде их НЕТ, лишь точечные равенства). Ценность чисто концептуальная/онтологическая, переиспользует, а не создаёт, диагональ/процесс-вену.","tags":["process-ontology","P4","nat-to-Q","concrete-values","no-convergence-proof"]},{"name":"sqrt2_process","analysis":"Ньютоновская/вавилонская итерация для √2: xk↦(xk+2/xk)/2 — каноническая role-limit-аппроксимация √2 (та же роль, что Pell-процесс в основном √2/√3/√5-направлении репо, но другим алгоритмом: квадратичная сходимость вместо линейной). 17/12 уже даёт (17/12)²=289/144≈2.007. Связь с веной 'surd = role-limit процесс'; здесь — отдельный (Ньютонов) представитель того же √2-предела.","tags":["newton-iteration","sqrt2","role-limit","process"]}],"classical_counterpart":"Классика: ряд e=Σ1/k!, метод Ньютона/вавилонский для √2, ряд Меркатора ln2=Σ(-1)^(k+1)/k, ряд Лейбница π/4=Σ(-1)^k/(2k+1), сходимость отношений Фибоначчи F_{n+1}/F_n→φ (Кеплер). Все пять — стандартные сходящиеся последовательности рациональных чисел. НОВО ничего вычислительно; вклад — онтологическая рамка ToS (иррациональное = процесс nat->Q, не завершённый объект), применённая к физическим константам. Это переиспользование процессной/диагональной вены репо (CauchyReal, FibonacciWord/GoldenFibonacci для φ), а не новый результат.","uniqueness":{"score":3,"level":"new-framing","claim":"Пять стандартных иррациональных констант физики реализованы как Q-процессы (nat->Q) в духе процессной онтологии ToS: иррациональное = генератор рациональных аппроксимантов, предел = role-limit.","caveat":"Все пять рядов/итераций классичны; вычислительного нового нет. Заголовок обещает 'monotonicity/convergence demonstrated', но в файле доказаны ЛИШЬ точечные значения на малых K — ни сходимость, ни оценка ошибки не формализованы. Ценность — обрамление (P4: иррациональное как процесс), переиспользующее существующую процессную/φ-вену репо, а не новый факт."},"tags":["process-ontology","P4","irrationals","nat-to-Q","sqrt2","pi","phi","new-framing","header-overclaim-watch"],"notes":"24.12.2026 (ответ автора на вопрос 589): в файл перенесена лемма `repo_sqrt2_process_is_newton` из `src/Sqrt2Processes.v` — функция `sqrt2_process` есть процесс Ньютона `RefinementSqrt.sqrt2_newton`; для неё добавлен импорт `stdlib.RefinementSqrt`. Счёт после переноса: 14 Qed. 24.12.2026 (ответ автора на вопрос 603-А): файл перенесён из `src/stdlib/qphysics/` в `src/stdlib/` — по содержанию это математика; имена и формулировки прежние."},
   {"num":1242,"path":"src/stdlib/SecondLaw.v","cluster":"stdlib","title":"Second law from doubly-stochastic mixing: entropy non-decrease, verified on concrete rational points","topic":"Verifies the second law S2(a) <= S2(apply_T t a) on a handful of concrete rationals (a=3/4, 9/10, 2/3, 7/10), shows two-step iteration strictly increases the (Pade-approximated) binary entropy S2, and that S2(1/2) is the maximum, with 'no Past Hypothesis needed' for any a > 1/2.","role":"Concrete instance layer over MajorizationSchur (apply_T, S2 = -(a*ln_pade a + (1-a)*ln_pade(1-a))) and DoublyStochastic (T_distinction). Imported by SecondLawGrandSynthesis.v as Step-3/4 building blocks.","qed":12,"admitted":0,"axioms":0,"imports":["Stdlib: QArith Lia Lqa","ToS: stdlib.DoublyStochastic","ToS: stdlib.MajorizationSchur"],"err":{"elements":"конкретные рациональные вероятности a (3/4, 9/10, 2/3, 7/10, 7/12); смешивающий оператор apply_T t a = (1-t)a + t(1-a); бинарная энтропия S2 на ln_pade.","roles":"apply_T = правило перемешивания к равновесию (L5-движение к 1/2); S2 = монотон-функционал (Роль-мера беспорядка); 1/2 = точка-аттрактор (максимум).","rules":"для a>1/2 один шаг apply_T увеличивает S2; итерация увеличивает дальше (транзитивно); S2(1/2) строго максимальна; всё проверяется vm_compute на конкретных дробях.","p4":"'второй закон' здесь — НЕ универсальная теорема, а конечный набор vm_compute-проверок на отдельных рациональных точках (Element-инстансы); общий ∀a>1/2-факт не доказан — типичная финитная актуализация вместо предельного утверждения."},"lemmas":[{"name":"second_law_concrete","kind":"Lemma","role":"S2(3/4) <= S2(apply_T(1/3)(3/4)) — энтропия не убывает (vm_compute)"},{"name":"second_law_concrete_2","kind":"Lemma","role":"S2(9/10) <= S2(apply_T(1/4)(9/10))"},{"name":"second_law_concrete_3","kind":"Lemma","role":"S2(2/3) <= S2(apply_T(1/3)(2/3))"},{"name":"iterated_entropy_step1","kind":"Lemma","role":"S2(3/4) < S2(T(3/4)) (строгий первый шаг)"},{"name":"iterated_entropy_step2","kind":"Lemma","role":"S2(T(3/4)) < S2(T(T(3/4))) (строгий второй шаг)"},{"name":"iterated_entropy_transitive","kind":"Lemma","role":"S2(3/4) < S2(T(T(3/4))) (транзитивность двух шагов)"},{"name":"equilibrium_is_max_1","kind":"Lemma","role":"S2(3/4) < S2(1/2) (1/2 — максимум)"},{"name":"equilibrium_is_max_2","kind":"Lemma","role":"S2(9/10) < S2(1/2)"},{"name":"equilibrium_is_max_3","kind":"Lemma","role":"S2(7/12) < S2(1/2)"},{"name":"no_past_hypothesis_1","kind":"Lemma","role":"S2(3/4) <= S2(T(1/3)(3/4)) — закон без PH для a>1/2"},{"name":"no_past_hypothesis_2","kind":"Lemma","role":"S2(9/10) <= S2(T(1/4)(9/10)) без PH"},{"name":"no_past_hypothesis_3","kind":"Lemma","role":"S2(7/10) <= S2(T(1/3)(7/10)) без PH"}],"key_lemmas":[{"name":"iterated_entropy_transitive","analysis":"Самая содержательная связка: два итерированных применения apply_T строго повышают S2, и транзитивность даёт S2(3/4) < S2(T(T(3/4))). Это микро-демонстрация 'стрелы' как монотонного движения к равновесию 1/2. Но всё — на ОДНОЙ траектории из 3/4 при t=1/3, доказано vm_compute; ни ∀a, ни ∀t. Содержательный класс: проверка инстанса.","tags":["entropy","iteration","concrete","monotone"]},{"name":"second_law_concrete","analysis":"Прототип всех 'second_law_*': S2(a) <= S2(apply_T t a) для конкретных a>1/2, t. Доказательство Qlt_le_weak + vm_compute — то есть строгое неравенство дробей, ослабленное до <=. КЛЮЧЕВОЙ честный момент: S2 построен на ln_pade (Паде-рациональное приближение логарифма), а НЕ на настоящем ln; поэтому это неравенство аппроксимированной энтропии на отдельных точках, не классический закон возрастания энтропии Гиббса/Шеннона.","tags":["entropy","second-law","pade-approx","honesty-flag","instance"]}],"classical_counterpart":"The Second Law of Thermodynamics for a doubly-stochastic (bistochastic) map: such maps majorize toward the uniform distribution, hence Shannon/Gibbs entropy is non-decreasing (a standard majorization-Schur-concavity result). DIFFERS here: (1) entropy S2 uses ln_pade, a rational Pade approximation of ln, not the true logarithm; (2) only finitely many concrete rationals are checked by vm_compute, not the general theorem for all a; (3) the '<=' results are strict rational inequalities weakened to <=.","uniqueness":{"score":2,"level":"methods","claim":"Конкретно-рациональная проверка второго закона: на нескольких точках a>1/2 смешивание doubly-stochastic ядром не убывает (Паде-)энтропию S2, итерация строго растит её, максимум в 1/2 — и для этого не нужна гипотеза прошлого.","caveat":"НЕ общая теорема: только ~6 точек через vm_compute, ∀a не доказан. S2 на ln_pade (приближение логарифма), значит это аппроксимированная, а не настоящая энтропия Шеннона. Классический факт (бистохастика ⇒ мажоризация ⇒ рост энтропии, Шур-вогнутость) известен; ново лишь оформление в Q. Заголовка с числом Qed нет."},"tags":["thermodynamics","second-law","entropy","doubly-stochastic","majorization","pade-approx","instance","honesty-flag"],"notes":"15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): всякое начало и любое число состояний — `MixingGeneral.entropy_along_the_run`. 24.12.2026 (ответ автора на вопрос 603-А): файл перенесён из `src/stdlib/foundations/` в `src/stdlib/` — по содержанию это математика: числовые примеры теоремы о перемешивании дважды стохастической матрицей, спутник файлов `MixingGeneral.v`, `DoublyStochastic.v`, `MajorizationSchur.v`; имена и формулировки прежние."}

@@ -11,7 +11,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Eigenvalue synthesis over Q: localization tied to ionization**
 
 - **Topic.** Localized diagonal eigenvalues, the power method finding eigenvalues, hydrogen eigenvalue bounds, the ground-state spectral gap, eigenvalue<->ionization connection, Rayleigh variational bound, Gershgorin for hydrogen, 2x2 verifications, and a verified/open list.
-- **Role.** Synthesis node of the linalg branch, bridging to atomic ionization. Self-contained (QArith).
+- **Role.** Synthesis node of the linalg branch, bridging to atomic ionization. Standard library: QArith. By the code on 2026-12-26: imports 13 files, among them CauchyReal, LinearAlgebra, MonotoneConvergence, SeriesConvergence, experimental.CoulombFull3D, experimental.CoulombTower.
 - **Counts.** Qed 14 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: linalg.InnerProductSpace; ToS: linalg.BasisAndMatrices; ToS: experimental.CoulombTower; ToS: experimental.CoulombFull3D; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: linalg.GershgorinDiscs; ToS: linalg.PowerMethod; ToS: linalg.IonizationThreshold
 - **E/R/R.** _Elements:_ собственные значения; диагональные матрицы; спектральный зазор. _Roles:_ локализация = роль (Гершгорин/Рэлей); ионизация как роль-накопление спектра. _Rules:_ rayleigh_basis_vec_diag_entry; rayleigh_at_eigenvector; ionization_from_accumulation. _P4:_ конечные собственные значения над Q (Element); ионизация = точка накопления спектра (role-limit).
@@ -40,7 +40,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Eigenvalue theory over Q: char poly, discriminant, Pauli eigenvalues**
 
 - **Topic.** Matrix-vector linearity, eigenvector/eigenvalue definitions, eigenvalues of diagonal/identity/zero/scaled/shifted matrices, the 2x2 determinant, characteristic polynomial and discriminant, symmetric 2x2 has real discriminant, and Pauli sigma_z/sigma_x eigenvalues.
-- **Role.** Core eigenvalue definitions of the linalg branch. Self-contained (QArith).
+- **Role.** Core eigenvalue definitions of the linalg branch. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, BasisAndMatrices, InnerProductSpace, MatrixOps and Orthogonality.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices; ToS: linalg.MatrixOps
 - **E/R/R.** _Elements:_ матрицы над Q; собственные векторы/значения. _Roles:_ собственное значение = роль-инвариант действия; характеристический многочлен. _Rules:_ char_poly_2x2; discriminant_2x2; symmetric_2x2_disc_nonneg. _P4:_ конечные 2x2-матрицы над Q, всё вычислимо (Element); симметрия → неотрицательный дискриминант.
@@ -70,7 +70,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Gershgorin discs over Q: 2x2 eigenvalue localization**
 
 - **Topic.** Existence of a nonzero eigenvector component, eigenvalue 2x2 equations, the Gershgorin disc containing the diagonal center, Gershgorin for identity/diagonal, a max helper, spectral-radius bound, strict diagonal dominance excludes zero eigenvalue, and eigenvalues in an interval.
-- **Role.** Eigenvalue-localization leaf of the linalg branch (feeds EigenvalueSynthesis). Self-contained (QArith).
+- **Role.** Eigenvalue-localization file of the linalg branch (feeds EigenvalueSynthesis). Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, BasisAndMatrices, EigenvalueTheory, InnerProductSpace, MatrixOps and Orthogonality; imported by EigenvalueSynthesis.
 - **Counts.** Qed 19 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa, Classical; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.BasisAndMatrices; ToS: linalg.Orthogonality; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory
 - **E/R/R.** _Elements:_ 2x2-матрицы; диски Гершгорина (центр+радиус). _Roles:_ диск Гершгорина = роль-локализатор собственных значений. _Rules:_ gershgorin_2x2; spectral_radius_bound_2x2; strictly_diag_dominant_no_zero_ev. _P4:_ конечные диски над Q (Element); локализация спектра без решения характеристического уравнения.
@@ -100,7 +100,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Ionization threshold over Q: bound/free dichotomy, ionization as supremum**
 
 - **Topic.** Ionization energy, bound vs free states, energy levels, all states bound below threshold, increasing energies, the ground-state minimum and gaps, decreasing spacing, ionization as a supremum, finitely many bound states, infinite accumulation, and an honest limitation.
-- **Role.** Spectral leaf bridging linalg to atomic ionization. Self-contained (QArith).
+- **Role.** Spectral file bridging linalg to atomic ionization. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, experimental.CoulombFull3D and experimental.CoulombTower; imported by EigenvalueSynthesis.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.CoulombTower; ToS: experimental.CoulombFull3D
 - **E/R/R.** _Elements:_ уровни энергии; связанные/свободные состояния. _Roles:_ порог ионизации = роль-граница (bound/free); ионизация как супремум. _Rules:_ is_bound_state/is_free_state; ionization_is_supremum; finite_bound_states_below. _P4:_ конечное число связанных состояний (Element); точка накопления спектра (континуум) — role-limit; honest_limitation фиксирует границу.
@@ -130,7 +130,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Matrix operations over Q: algebra, transpose, multiplication, trace**
 
 - **Topic.** Zero matrix, columns, add/scale/sub (entrywise), commutativity/associativity, transpose (involutive, symmetric), matrix multiplication (id/zero/scale/distribute laws), trace (additive, scaling, of identity/diagonal), and a shift matrix.
-- **Role.** Infrastructure of the linalg branch (matrix algebra). Self-contained (QArith).
+- **Role.** Infrastructure of the linalg branch (matrix algebra). Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, BasisAndMatrices, InnerProductSpace and Orthogonality.
 - **Counts.** Qed 32 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices
 - **E/R/R.** _Elements:_ матрицы над Q; строки/столбцы; след. _Roles:_ операции-матрицы как роли-преобразования; транспонирование/умножение. _Rules:_ mat_mul_id_l/r; mat_transpose_involutive; mat_trace_add/scale. _P4:_ конечные матрицы над Q, все законы алгебры (Element); чистая инфраструктура.
@@ -160,7 +160,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Power method over Q: Rayleigh quotient and convergence rate**
 
 - **Topic.** The Rayleigh quotient (scale-invariant, of identity/diagonal basis), power iteration (zero/step/identity/diagonal/scale/add), the Rayleigh quotient constant on a diagonal basis, self-adjoint Rayleigh, a diagonal convergence-rate bound, and decreasing power ratios.
-- **Role.** Iterative-eigenvalue leaf of the linalg branch. Self-contained (QArith).
+- **Role.** Iterative-eigenvalue file of the linalg branch. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, SeriesConvergence, BasisAndMatrices, EigenvalueTheory, InnerProductSpace, MatrixOps and Orthogonality; imported by gauge.TransferMatrix, EigenvalueSynthesis and stdlib.PerronFrobenius.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.BasisAndMatrices; ToS: linalg.Orthogonality; ToS: SeriesConvergence; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory
 - **E/R/R.** _Elements:_ степенные итерации; отношение Рэлея. _Roles:_ степенной метод = роль-процесс приближения доминирующего собственного значения. _Rules:_ rayleigh_scale_invariant; power_iterate_diag_basis; Qpow_le_1_below_1. _P4:_ каждая итерация конечна над Q (Element); сходимость к собственному значению — role-limit процесса.
@@ -190,7 +190,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Inner product space over Q (quantum scaffolding)**
 
 - **Topic.** Q-vector inner product (bilinear, scale/add laws), norm_sq, Cauchy-Schwarz, triangle, the process inner product Cauchy.
-- **Role.** Quantum physics foundation (inner product). Underlies QState/QObservable. Self-contained.
+- **Role.** Linear algebra over Q (inner product), moved from physics/ on 2026-12-24. Underlies QState/QObservable. Imports CauchyReal and LinearAlgebra.
 - **Counts.** Qed 36 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal
 - **E/R/R.** _Elements:_ Q-векторы; скалярное произведение. _Roles:_ гильбертова структура как роль. _Rules:_ dot bilinear; cauchy_schwarz; process_ip_cauchy. _P4:_ конечномерное скалярное произведение точно над Q; процессное — Cauchy (Element).
@@ -251,7 +251,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Orthogonality over Q: projection, Pythagoras, Bessel**
 
 - **Topic.** Orthogonal/pairwise-orthogonal, projection and residual (orthogonal), Pythagoras, the projection norm decomposition, Bessel's inequality, a Gram-Schmidt step.
-- **Role.** Quantum physics (orthogonality). Self-contained.
+- **Role.** Linear algebra over Q (orthogonality), moved from physics/ on 2026-12-24. Imports CauchyReal, LinearAlgebra and linalg.InnerProductSpace.
 - **Counts.** Qed 27 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace
 - **E/R/R.** _Elements:_ Q-векторы; проекции/остатки. _Roles:_ ортогональность/проекция как роли. _Rules:_ residual_orthogonal; pythagorean_theorem; bessel_inequality. _P4:_ ортогонализация точна над Q (Element).
@@ -306,7 +306,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Quantum observables over Q: symmetric matrices, eigenstates**
 
 - **Topic.** Matrix-vector action, symmetric observables, the identity/diagonal observables, basis extraction, diagonal eigenstates, observable equivalence.
-- **Role.** Quantum physics (observables). Self-contained.
+- **Role.** Linear algebra over Q (observables as matrices), moved from physics/ on 2026-12-24. Imports CauchyReal, LinearAlgebra and linalg InnerProductSpace/BasisAndMatrices/Orthogonality/QState.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices; ToS: linalg.QState
 - **E/R/R.** _Elements:_ наблюдаемые QObservable; симметричные матрицы. _Roles:_ наблюдаемая как роль (самосопряжённая). _Rules:_ obs_symmetric; diag_eigenstate. _P4:_ наблюдаемые точны над Q (Element).
@@ -342,7 +342,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Quantum states over Q: basis, inner product, normalization**
 
 - **Topic.** QState, basis vectors (orthogonal, normalized, distinct), state inner product (Cauchy, linear), Cauchy-Schwarz.
-- **Role.** Quantum physics (states). Underlies Qubit/SpinChain. Self-contained.
+- **Role.** Linear algebra over Q (state vectors), moved from physics/ on 2026-12-24. Underlies Qubit/SpinChain. Imports CauchyReal, LinearAlgebra, ProcessGeneral and linalg InnerProductSpace/BasisAndMatrices/Orthogonality.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: ProcessGeneral; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices
 - **E/R/R.** _Elements:_ квантовые состояния QState; базис. _Roles:_ состояние как роль; базис ортонормирован. _Rules:_ basis_orthogonal; basis_state_normalized. _P4:_ состояния точны над Q (Element).
@@ -388,7 +388,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Spectral dichotomy over Q: discrete XOR continuous (honest: framing not theorem)**
 
 - **Topic.** Eigenspaces, the spectral dichotomy (discrete enumerable / continuous perfect, no intermediate), discrete/continuous spectrum, finite-dim discrete, the full Cantor space perfect.
-- **Role.** Quantum physics (spectral dichotomy, vein C/E). Reuses PCH dichotomy. Honestly framing-level (audit rejected over-claim).
+- **Role.** Linear algebra over Q (spectral dichotomy, vein C/E), moved from physics/ on 2026-12-24. Reuses PCH dichotomy. Honestly framing-level (audit rejected over-claim).
 - **Counts.** Qed 30 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: ToS_Axioms; ToS: CauchyReal; ToS: ProcessTypes; ToS: ProcessDiagonal; ToS: ProcessContinuumHypothesis; ToS: LinearAlgebra; ToS: linalg.InnerProductSpace; ToS: linalg.QState; ToS: linalg.QObservable
 - **E/R/R.** _Elements:_ собственные пространства; спектр. _Roles:_ спектр как дихотомия (дискретно/непрерывно). _Rules:_ spectral_dichotomy; no_intermediate_spectrum. _P4:_ спектр подчиняется ТОЙ ЖЕ дихотомии (счётно/совершенно), что PCH — дискретно XOR непрерывно (вена C/E).

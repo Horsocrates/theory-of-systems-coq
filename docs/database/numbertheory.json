@@ -6,7 +6,7 @@
     "classical_counterpart": "The arithmetic functions tau (divisor count), sigma (divisor sum), phi (Euler totient) and their multiplicativity are classical; NEW: nothing — a clean computational nat formalization with vm_compute examples, 0 axioms.",
     "title": "Arithmetic functions tau, sigma, phi over nat (computational)",
     "topic": "divisors as a list, tau/sigma/phi defined from it, the divisors spec, concrete values (tau 12=6, sigma 12=28, phi 12=4) and multiplicativity examples on coprime arguments.",
-    "role": "Number-theory foundation (divisor functions). Self-contained (nat). Feeds MobiusDirichlet, book Part XIII.",
+    "role": "Number-theory foundation (divisor functions). Works over nat. Feeds MobiusDirichlet, book Part XIII. By the code on 2026-12-26: imports PrimeFactorization, stdlib.GCD and stdlib.Primes.",
     "qed": 23, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Bool, Lia", "ToS: stdlib.Primes", "ToS: stdlib.GCD", "ToS: numbertheory.PrimeFactorization"],
     "err": {
@@ -84,7 +84,7 @@
     "classical_counterpart": "Euclid's theorem (infinitely many primes) is classical (c. 300 BC); NEW: nothing — a clean nat formalization (a prime above N via N!+1, primes not contained in any finite list), 0 axioms.",
     "title": "Euclid's infinitude of primes",
     "topic": "A prime divides n! for primes up to n; hence there is a prime above any N (via factorial+1), and no finite list contains all primes; example: a prime above 100.",
-    "role": "Number theory (Euclid). Self-contained (nat, uses is_prime/divides/fact). Imports note (hand-written, moved from the imports field 2026-12-23): stdlib primes (is_prime, fact).",
+    "role": "Number theory (Euclid). Works over nat; uses is_prime/divides/fact. Imports note (hand-written, moved from the imports field 2026-12-23): stdlib primes (is_prime, fact). By the code on 2026-12-26: imports PrimeFactorization and stdlib.Primes.",
     "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Lia, Arith, ArithRing, Factorial", "ToS: stdlib.Primes", "ToS: numbertheory.PrimeFactorization"],
     "err": {
@@ -119,7 +119,7 @@
     "classical_counterpart": "Fermat's little theorem (a^(p-1) = 1 mod p) is classical; NEW: nothing — a full nat proof via the permuted-residues product argument, 0 axioms, plus computational examples.",
     "title": "Fermat's little theorem via the permuted-residues product",
     "topic": "The product of residues a*x over x=1..p-1 is a permutation of 1..p-1 (cancellation by coprimality), giving a^(p-1) = 1 mod p; corollary a^p = a; concrete examples (3^6 mod 7, etc.).",
-    "role": "Number theory (Fermat, full proof). Self-contained (nat, Permutation).",
+    "role": "Number theory (Fermat, full proof). Works over nat; uses Permutation. By the code on 2026-12-26: imports PrimeFactorization and stdlib.Primes.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation", "ToS: stdlib.Primes", "ToS: numbertheory.PrimeFactorization"],
     "err": {
@@ -157,7 +157,7 @@
     "classical_counterpart": "Euler's theorem (a^phi(n) = 1 mod n for coprime a,n) generalizing Fermat is classical; NEW: nothing — a nat proof via the group of units, 0 axioms, with examples.",
     "title": "Euler's theorem a^phi(n) = 1 mod n via the units",
     "topic": "The units mod n (coprime residues) as a list, phi = length of units, units closed under multiplication-cancellation, and Euler's theorem a^phi(n)=1 mod n for coprime a; examples (2^phi(9) mod 9, etc.).",
-    "role": "Number theory (Euler, generalizing Fermat). Self-contained (nat).",
+    "role": "Number theory (Euler, generalizing Fermat). Works over nat. By the code on 2026-12-26: imports ArithmeticFunctions, EulerFermat, PrimeFactorization, stdlib.GCD and stdlib.Primes.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation", "ToS: stdlib.Primes", "ToS: stdlib.GCD", "ToS: numbertheory.PrimeFactorization", "ToS: numbertheory.ArithmeticFunctions", "ToS: numbertheory.EulerFermat"],
     "err": {
@@ -193,7 +193,7 @@
     "classical_counterpart": "The Mobius function, Dirichlet convolution, Mobius inversion and the totient/divisor identities are classical; NEW: nothing — a computational nat/Z formalization (Dirichlet convolution commutative, divisor pairing, mu via squarefree factorization), 0 axioms.",
     "title": "Mobius function and Dirichlet convolution (computational)",
     "topic": "Dirichlet convolution dconv, its commutativity (via divisor-complement pairing), the Mobius function mu from squarefree factorization, the unit/epsilon/id/phi arithmetic functions, Mobius inversion and Gauss totient sum as examples.",
-    "role": "Number theory (Mobius/Dirichlet). Self-contained (nat/Z). Builds on factorization.",
+    "role": "Number theory (Mobius/Dirichlet). Standard library: nat/Z. Builds on factorization. By the code on 2026-12-26: imports ArithmeticFunctions and stdlib.Primes.",
     "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, ZArith, Permutation", "ToS: stdlib.Primes", "ToS: numbertheory.ArithmeticFunctions"],
     "err": {
@@ -233,7 +233,7 @@
     "classical_counterpart": "The prime-counting function pi(x) and concrete values (pi(1000)=168) are classical; NEW: nothing — a computational sieve-based pi with verified values and monotonicity, 0 axioms.",
     "title": "Prime-counting pi(x) via the sieve (computational)",
     "topic": "pi(x) = length of the sieve up to x, concrete computed values (pi 10=4, pi 100=25, pi 1000=168), the sieve membership spec, monotonicity, and pi(x)>=1 for x>=2.",
-    "role": "Number theory (prime counting, computational). Self-contained (nat, uses sieve).",
+    "role": "Number theory (prime counting, computational). Works over nat; uses sieve. By the code on 2026-12-26: imports stdlib.Primes.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Bool, Lia", "ToS: stdlib.Primes"],
     "err": {
@@ -269,7 +269,7 @@
     "classical_counterpart": "The Fundamental Theorem of Arithmetic (existence + uniqueness of prime factorization) and Euclid's lemma are classical; NEW: nothing — a full constructive nat proof (factor existence, Euclid's lemma, uniqueness up to permutation), 0 axioms.",
     "title": "Fundamental theorem of arithmetic: prime factorization exists and is unique",
     "topic": "prod_list, Euclid's lemma (p|ab => p|a or p|b), existence of a prime factor and of a full factorization, and uniqueness of the prime factorization up to permutation; the FTA and a concrete example.",
-    "role": "Number theory (FTA, full proof). Self-contained (nat). Foundational for the cluster.",
+    "role": "Number theory (FTA, full proof). Works over nat. Foundational for the cluster. By the code on 2026-12-26: imports stdlib.GCD and stdlib.Primes.",
     "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation, Wf_nat", "ToS: stdlib.Primes", "ToS: stdlib.GCD"],
     "err": {
@@ -309,7 +309,7 @@
     "classical_counterpart": "The von Mangoldt function Lambda, the Chebyshev psi function and the identity prod_{d|n} = n (log form sum_{d|n} Lambda = log n) are classical; NEW: nothing — an exponent-form nat formalization avoiding logs, with verified values, 0 axioms.",
     "title": "Von Mangoldt Lambda and Chebyshev psi in exponent form (log-free)",
     "topic": "Prime-power detection, Lambda in exponent form (the prime if n is a prime power), the multiplicative mangoldt_prod = n identity (log-free), psi in exponent form, and verified values.",
-    "role": "Number theory (von Mangoldt/Chebyshev, log-free). Self-contained (nat). Bridges toward the zeta/PNT material.",
+    "role": "Number theory (von Mangoldt/Chebyshev, log-free). Works over nat. Bridges toward the zeta/PNT material. By the code on 2026-12-26: imports ArithmeticFunctions and stdlib.Primes.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Bool, Lia", "ToS: stdlib.Primes", "ToS: numbertheory.ArithmeticFunctions"],
     "err": {

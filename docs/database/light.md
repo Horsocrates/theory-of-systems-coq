@@ -45,7 +45,7 @@ _Generated from `light.json` by `generate.ps1` - do not edit by hand; edit the J
 **Light as an edge field over Q: oscillation, causal propagation, darkness**
 
 - **Topic.** Edge oscillators on a chain, an impulse, a zero (dark) field, a wave step, edge counts, period-4 oscillation, causal propagation, and that more vertices give more edges.
-- **Role.** Leaf of the light-from-graph branch (the field carrier). Self-contained.
+- **Role.** File of the light-from-graph branch (the field carrier). Self-contained. By the code on 2026-12-26: no ToS imports; imported by foundation.ThreeFormulasBridge and LightSynthesis.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ рёберные осцилляторы; импульс; нулевое поле. _Roles:_ свет = рёберное поле (роль); тьма = нулевое поле. _Rules:_ edge_wave_step; edge_period4; edge_propagates; edge_causal. _P4:_ конечная цепочка рёбер (Element); распространение причинно (конечная скорость).
@@ -104,7 +104,7 @@ _Generated from `light.json` by `generate.ps1` - do not edit by hand; edit the J
 **Light synthesis: edge field, polarization, Maxwell, causal speed (summary node)**
 
 - **Topic.** An 8-lemma grand synthesis tying the light leaves: light is an edge field, has polarization, propagates at the causal speed, obeys Maxwell, conserves energy, darkness is zero.
-- **Role.** Summary node of the light branch. Self-contained.
+- **Role.** Summary node of the light branch. By the code on 2026-12-26: imports EdgeField, MaxwellFromGraph, Polarization and SpeedOfLight.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa; ToS: light.EdgeField; ToS: light.Polarization; ToS: light.SpeedOfLight; ToS: light.MaxwellFromGraph
 - **E/R/R.** _Elements:_ сводимые результаты ветви света. _Roles:_ узел-синтез ветви света. _Rules:_ light_is_edge_field; light_obeys_maxwell; light_speed_is_causal. _P4:_ агрегатор конечных результатов соседних файлов (Element).
@@ -132,7 +132,7 @@ _Generated from `light.json` by `generate.ps1` - do not edit by hand; edit the J
 **Maxwell-SHAPED discrete operators over Q: real identities (superposition, antisymmetry, d∘d=0); 4 True-stubs REMOVED (June 2026)**
 
 - **Topic.** Face-curl and vertex-sum operators; GENERAL identities: curl_uniform_zero, curl_antisymmetric, curl_superposition (linearity), curl_of_gradient_zero (d∘d=0 — gradient fields curl-free), gauss_additive, gauss_two_balanced_iff (charge = imbalance); concrete instances. June 2026: faraday / wave_from_maxwell / maxwell_not_postulated / charge_as_source True-stubs REMOVED (no time layer ⟹ no dynamics claims).
-- **Role.** Central leaf of the light-from-graph branch. June 2026 honesty rollback: the 'Maxwell not postulated / derived' claim RETIRED — four `True`-stubs removed (they violated the 0-True rule), replaced by real general identities incl. d∘d=0; honest scope = Maxwell-SHAPED statics, no dynamics. Self-contained.
+- **Role.** Central file of the light-from-graph branch. June 2026 honesty rollback: the 'Maxwell not postulated / derived' claim RETIRED — four `True`-stubs removed (they violated the 0-True rule), replaced by real general identities incl. d∘d=0; honest scope = Maxwell-SHAPED statics, no dynamics. Self-contained. By the code on 2026-12-26: no ToS imports; imported by LightSynthesis.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ поля E,B на графе; заряд как источник. _Roles:_ уравнения Максвелла = роли (Гаусс, Фарадей, волна) на графе. _Rules:_ gauss_electric_sum; curl_antisymmetric; faraday; wave_from_maxwell. _P4:_ дискретный векторный анализ на конечном графе (Element); «Максвелл не постулируется» = переобрамление, не физический вывод.
@@ -169,7 +169,7 @@ _Generated from `light.json` by `generate.ps1` - do not edit by hand; edit the J
 **Polarization and Malus's law over Q**
 
 - **Topic.** Polarized energy, horizontal/vertical polarization, Malus's law, polarizer halves unpolarized light, crossed polarizers block, Malus at aligned/crossed/45 degrees, orthogonal polarizations.
-- **Role.** Leaf of the light branch. Self-contained.
+- **Role.** File of the light branch. Self-contained. By the code on 2026-12-26: no ToS imports; imported by LightSynthesis.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ поляризованные состояния; энергия. _Roles:_ поляризатор = роль-проектор; закон Малюса как роль-затухание. _Rules:_ polarizer_halves; crossed_block; malus_aligned/crossed/45. _P4:_ конечные значения над Q (Element); Малюс как cos²-правило.
@@ -230,7 +230,7 @@ _Generated from `light.json` by `generate.ps1` - do not edit by hand; edit the J
 **Speed of light over Q: c as a graph property, dispersion**
 
 - **Topic.** The causal limit, edge/vertex wave speeds, massless (linear) vs massive (sub-c) dispersion, heavier is slower, c as a graph property, and 'why nothing is faster'.
-- **Role.** Leaf of the light branch (kinematics). Self-contained. June 2026 rollback: 2 True-stubs REMOVED + 1 FAKE theorem fixed (old massive_dispersion_bigger concluded 0<1, hypothesis discarded); real general layer: massive_dispersion_bigger (actual statement), speed_bounded_by_c (v<=c forall m, omega>0), massive_strictly_slower.
+- **Role.** File of the light branch (kinematics). Self-contained. June 2026 rollback: 2 True-stubs REMOVED + 1 FAKE theorem fixed (old massive_dispersion_bigger concluded 0<1, hypothesis discarded); real general layer: massive_dispersion_bigger (actual statement), speed_bounded_by_c (v<=c forall m, omega>0), massive_strictly_slower. By the code on 2026-12-26: no ToS imports; imported by LightSynthesis.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ дисперсионные соотношения; скорости волн. _Roles:_ c = причинный предел графа (роль); масса как роль-замедление. _Rules:_ dispersion_massless (линейная); massive_slower; c_is_graph_property. _P4:_ конечные скорости над Q (Element); c как структурный предел графа.

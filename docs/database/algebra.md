@@ -442,7 +442,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 **The concrete splitting field of (x^2-2)(x^2-3): roots, generation, basis dimension 4**
 
 - **Topic.** All roots +-sqrt2, +-sqrt3, sqrt6 as elements of E; sqrt2*sqrt3=sqrt6 closure; root sums/products; the generation theorem (every element = combo of basis {1,sqrt2,sqrt3,sqrt6}); basis dimension 4.
-- **Role.** Concrete splitting field, companion to GaloisQ23. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): Stdlib: QArith (E from GaloisQ23-style 4-tuples).
+- **Role.** Concrete splitting field, companion to GaloisQ23. Imports note (hand-written, moved from the imports field 2026-12-23): Stdlib: QArith (E from GaloisQ23-style 4-tuples). By the code on 2026-12-26: imports GaloisQ23.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lqa; ToS: algebra.GaloisQ23
 - **E/R/R.** _Elements:_ корни ±√2,±√3,√6 в E; комбинации combo a b c d. _Roles:_ E как поле разложения; базис {1,√2,√3,√6}. _Rules:_ корневые уравнения, √2·√3=√6, generation; basis_dimension=4. _P4:_ конкретное конечное поле разложения, полностью актуально (Element).

@@ -43,7 +43,7 @@
     "classical_counterpart": "A discrete wave/oscillator on edges with finite propagation speed is a standard lattice model; here only a small Q instance ('light is an edge field', period-4 oscillation, darkness = zero field).",
     "title": "Light as an edge field over Q: oscillation, causal propagation, darkness",
     "topic": "Edge oscillators on a chain, an impulse, a zero (dark) field, a wave step, edge counts, period-4 oscillation, causal propagation, and that more vertices give more edges.",
-    "role": "Leaf of the light-from-graph branch (the field carrier). Self-contained.",
+    "role": "File of the light-from-graph branch (the field carrier). Self-contained. By the code on 2026-12-26: no ToS imports; imported by foundation.ThreeFormulasBridge and LightSynthesis.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
@@ -108,7 +108,7 @@
     "classical_counterpart": "A summary node asserting light is an edge field obeying Maxwell, with polarization, causal speed and energy conservation — all proven in the sibling leaves.",
     "title": "Light synthesis: edge field, polarization, Maxwell, causal speed (summary node)",
     "topic": "An 8-lemma grand synthesis tying the light leaves: light is an edge field, has polarization, propagates at the causal speed, obeys Maxwell, conserves energy, darkness is zero.",
-    "role": "Summary node of the light branch. Self-contained.",
+    "role": "Summary node of the light branch. By the code on 2026-12-26: imports EdgeField, MaxwellFromGraph, Polarization and SpeedOfLight.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa", "ToS: light.EdgeField", "ToS: light.Polarization", "ToS: light.SpeedOfLight", "ToS: light.MaxwellFromGraph"],
     "err": {
@@ -139,7 +139,7 @@
     "classical_counterpart": "Maxwell's equations as discrete vector calculus (graph div/curl, Gauss, Faraday, wave equation) is the standard discrete-exterior-calculus picture; the framing 'Maxwell not postulated but derived from a graph' is a re-casting, not a new physical derivation.",
     "title": "Maxwell-SHAPED discrete operators over Q: real identities (superposition, antisymmetry, d∘d=0); 4 True-stubs REMOVED (June 2026)",
     "topic": "Face-curl and vertex-sum operators; GENERAL identities: curl_uniform_zero, curl_antisymmetric, curl_superposition (linearity), curl_of_gradient_zero (d∘d=0 — gradient fields curl-free), gauss_additive, gauss_two_balanced_iff (charge = imbalance); concrete instances. June 2026: faraday / wave_from_maxwell / maxwell_not_postulated / charge_as_source True-stubs REMOVED (no time layer ⟹ no dynamics claims).",
-    "role": "Central leaf of the light-from-graph branch. June 2026 honesty rollback: the 'Maxwell not postulated / derived' claim RETIRED — four `True`-stubs removed (they violated the 0-True rule), replaced by real general identities incl. d∘d=0; honest scope = Maxwell-SHAPED statics, no dynamics. Self-contained.",
+    "role": "Central file of the light-from-graph branch. June 2026 honesty rollback: the 'Maxwell not postulated / derived' claim RETIRED — four `True`-stubs removed (they violated the 0-True rule), replaced by real general identities incl. d∘d=0; honest scope = Maxwell-SHAPED statics, no dynamics. Self-contained. By the code on 2026-12-26: no ToS imports; imported by LightSynthesis.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
@@ -179,7 +179,7 @@
     "classical_counterpart": "Polarization states and Malus's law (I = I0 cos^2 theta) are elementary optics; here only a small Q instance (polarizer halves unpolarized, crossed blocks, Malus at 0/45/90).",
     "title": "Polarization and Malus's law over Q",
     "topic": "Polarized energy, horizontal/vertical polarization, Malus's law, polarizer halves unpolarized light, crossed polarizers block, Malus at aligned/crossed/45 degrees, orthogonal polarizations.",
-    "role": "Leaf of the light branch. Self-contained.",
+    "role": "File of the light branch. Self-contained. By the code on 2026-12-26: no ToS imports; imported by LightSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
@@ -246,7 +246,7 @@
     "classical_counterpart": "A dispersion relation with a maximal propagation speed (massless linear, massive slower) is a standard lattice picture; here the framing 'c is a graph property / why nothing is faster' is a re-casting.",
     "title": "Speed of light over Q: c as a graph property, dispersion",
     "topic": "The causal limit, edge/vertex wave speeds, massless (linear) vs massive (sub-c) dispersion, heavier is slower, c as a graph property, and 'why nothing is faster'.",
-    "role": "Leaf of the light branch (kinematics). Self-contained. June 2026 rollback: 2 True-stubs REMOVED + 1 FAKE theorem fixed (old massive_dispersion_bigger concluded 0<1, hypothesis discarded); real general layer: massive_dispersion_bigger (actual statement), speed_bounded_by_c (v<=c forall m, omega>0), massive_strictly_slower.",
+    "role": "File of the light branch (kinematics). Self-contained. June 2026 rollback: 2 True-stubs REMOVED + 1 FAKE theorem fixed (old massive_dispersion_bigger concluded 0<1, hypothesis discarded); real general layer: massive_dispersion_bigger (actual statement), speed_bounded_by_c (v<=c forall m, omega>0), massive_strictly_slower. By the code on 2026-12-26: no ToS imports; imported by LightSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {

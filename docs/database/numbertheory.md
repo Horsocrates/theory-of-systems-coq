@@ -11,7 +11,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 **Arithmetic functions tau, sigma, phi over nat (computational)**
 
 - **Topic.** divisors as a list, tau/sigma/phi defined from it, the divisors spec, concrete values (tau 12=6, sigma 12=28, phi 12=4) and multiplicativity examples on coprime arguments.
-- **Role.** Number-theory foundation (divisor functions). Self-contained (nat). Feeds MobiusDirichlet, book Part XIII.
+- **Role.** Number-theory foundation (divisor functions). Works over nat. Feeds MobiusDirichlet, book Part XIII. By the code on 2026-12-26: imports PrimeFactorization, stdlib.GCD and stdlib.Primes.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat, Bool, Lia; ToS: stdlib.Primes; ToS: stdlib.GCD; ToS: numbertheory.PrimeFactorization
 - **E/R/R.** _Elements:_ натуральные n; список делителей divisors n. _Roles:_ tau/sigma/phi как роли-меры числа (счёт/сумма делителей, тотиент). _Rules:_ divisors через перебор; tau=length, sigma=sum, phi=счёт взаимно простых. _P4:_ арифметические функции вычислимы конечным перебором (Element, vm_compute); мультипликативность проверена на конкретных coprime парах.
@@ -83,7 +83,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 **Euclid's infinitude of primes**
 
 - **Topic.** A prime divides n! for primes up to n; hence there is a prime above any N (via factorial+1), and no finite list contains all primes; example: a prime above 100.
-- **Role.** Number theory (Euclid). Self-contained (nat, uses is_prime/divides/fact). Imports note (hand-written, moved from the imports field 2026-12-23): stdlib primes (is_prime, fact).
+- **Role.** Number theory (Euclid). Works over nat; uses is_prime/divides/fact. Imports note (hand-written, moved from the imports field 2026-12-23): stdlib primes (is_prime, fact). By the code on 2026-12-26: imports PrimeFactorization and stdlib.Primes.
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat, Lia, Arith, ArithRing, Factorial; ToS: stdlib.Primes; ToS: numbertheory.PrimeFactorization
 - **E/R/R.** _Elements:_ простые числа; факториал fact n; конечные списки простых. _Roles:_ бесконечность простых как ПРАВИЛО (нет конечного списка-всех). _Rules:_ p\|fact n для p≤n; простое выше N через fact+1; нет конечного списка всех простых. _P4:_ бесконечность простых = role-limit-правило (всегда есть больший), каждый конкретный больший простой актуален (Element).
@@ -115,7 +115,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 **Fermat's little theorem via the permuted-residues product**
 
 - **Topic.** The product of residues a*x over x=1..p-1 is a permutation of 1..p-1 (cancellation by coprimality), giving a^(p-1) = 1 mod p; corollary a^p = a; concrete examples (3^6 mod 7, etc.).
-- **Role.** Number theory (Fermat, full proof). Self-contained (nat, Permutation).
+- **Role.** Number theory (Fermat, full proof). Works over nat; uses Permutation. By the code on 2026-12-26: imports PrimeFactorization and stdlib.Primes.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation; ToS: stdlib.Primes; ToS: numbertheory.PrimeFactorization
 - **E/R/R.** _Elements:_ вычеты 1..p-1; произведения a·x mod p. _Roles:_ умножение на a = перестановка вычетов (роль-биекция); Ферма как её следствие. _Rules:_ a·x mod p — перестановка ⟹ произведение инвариантно ⟹ a^(p−1)=1. _P4:_ Ферма доказана конечным перестановочным аргументом (Element, vm_compute примеры).
@@ -150,7 +150,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 **Euler's theorem a^phi(n) = 1 mod n via the units**
 
 - **Topic.** The units mod n (coprime residues) as a list, phi = length of units, units closed under multiplication-cancellation, and Euler's theorem a^phi(n)=1 mod n for coprime a; examples (2^phi(9) mod 9, etc.).
-- **Role.** Number theory (Euler, generalizing Fermat). Self-contained (nat).
+- **Role.** Number theory (Euler, generalizing Fermat). Works over nat. By the code on 2026-12-26: imports ArithmeticFunctions, EulerFermat, PrimeFactorization, stdlib.GCD and stdlib.Primes.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation; ToS: stdlib.Primes; ToS: stdlib.GCD; ToS: numbertheory.PrimeFactorization; ToS: numbertheory.ArithmeticFunctions; ToS: numbertheory.EulerFermat
 - **E/R/R.** _Elements:_ единицы mod n (взаимно простые вычеты); их список units n. _Roles:_ группа единиц как роль; умножение на a — перестановка единиц. _Rules:_ phi = \|units\|; умножение на coprime a переставляет единицы ⟹ a^phi=1. _P4:_ Эйлер доказан через конечную группу единиц (Element); обобщает Ферма с простого на любое n.
@@ -183,7 +183,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 **Mobius function and Dirichlet convolution (computational)**
 
 - **Topic.** Dirichlet convolution dconv, its commutativity (via divisor-complement pairing), the Mobius function mu from squarefree factorization, the unit/epsilon/id/phi arithmetic functions, Mobius inversion and Gauss totient sum as examples.
-- **Role.** Number theory (Mobius/Dirichlet). Self-contained (nat/Z). Builds on factorization.
+- **Role.** Number theory (Mobius/Dirichlet). Standard library: nat/Z. Builds on factorization. By the code on 2026-12-26: imports ArithmeticFunctions and stdlib.Primes.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, ZArith, Permutation; ToS: stdlib.Primes; ToS: numbertheory.ArithmeticFunctions
 - **E/R/R.** _Elements:_ арифметические функции nat→Z; делители и их дополнения. _Roles:_ свёртка Дирихле как роль-произведение функций; mu как знак по squarefree. _Rules:_ dconv f g n = sum по делителям; коммутативна через парность делителей; mu по факторизации. _P4:_ свёртка и mu вычислимы конечным перебором делителей (Element, vm_compute).
@@ -220,7 +220,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 **Prime-counting pi(x) via the sieve (computational)**
 
 - **Topic.** pi(x) = length of the sieve up to x, concrete computed values (pi 10=4, pi 100=25, pi 1000=168), the sieve membership spec, monotonicity, and pi(x)>=1 for x>=2.
-- **Role.** Number theory (prime counting, computational). Self-contained (nat, uses sieve).
+- **Role.** Number theory (prime counting, computational). Works over nat; uses sieve. By the code on 2026-12-26: imports stdlib.Primes.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat, Bool, Lia; ToS: stdlib.Primes
 - **E/R/R.** _Elements:_ решето sieve x; простые ≤ x. _Roles:_ pi(x) как роль-счётчик простых до x. _Rules:_ pi = длина решета; монотонность по x. _P4:_ pi(x) вычислима решетом для конкретных x (Element, vm_compute: pi 1000=168); асимптотика (ТРПЧ) — role-limit, не здесь.
@@ -253,7 +253,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 **Fundamental theorem of arithmetic: prime factorization exists and is unique**
 
 - **Topic.** prod_list, Euclid's lemma (p|ab => p|a or p|b), existence of a prime factor and of a full factorization, and uniqueness of the prime factorization up to permutation; the FTA and a concrete example.
-- **Role.** Number theory (FTA, full proof). Self-contained (nat). Foundational for the cluster.
+- **Role.** Number theory (FTA, full proof). Works over nat. Foundational for the cluster. By the code on 2026-12-26: imports stdlib.GCD and stdlib.Primes.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation, Wf_nat; ToS: stdlib.Primes; ToS: stdlib.GCD
 - **E/R/R.** _Elements:_ натуральные n; списки простых множителей. _Roles:_ разложение на простые как роль-представление; единственность = роль-каноничность. _Rules:_ лемма Евклида p\|ab⟹p\|a∨p\|b; существование разложения; единственность до перестановки. _P4:_ разложение существует и единственно (Element, конструктивно); каждое разложение — конечные данные.
@@ -290,7 +290,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 **Von Mangoldt Lambda and Chebyshev psi in exponent form (log-free)**
 
 - **Topic.** Prime-power detection, Lambda in exponent form (the prime if n is a prime power), the multiplicative mangoldt_prod = n identity (log-free), psi in exponent form, and verified values.
-- **Role.** Number theory (von Mangoldt/Chebyshev, log-free). Self-contained (nat). Bridges toward the zeta/PNT material.
+- **Role.** Number theory (von Mangoldt/Chebyshev, log-free). Works over nat. Bridges toward the zeta/PNT material. By the code on 2026-12-26: imports ArithmeticFunctions and stdlib.Primes.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat, Bool, Lia; ToS: stdlib.Primes; ToS: numbertheory.ArithmeticFunctions
 - **E/R/R.** _Elements:_ натуральные n; степени простых; экспонент-форма Lambda. _Roles:_ Lambda как роль «n=степень простого ⟹ это простое»; psi как сумматорная роль. _Rules:_ is_prime_power_bool; mangoldt_prod = произведение = n (лог-свободно); psi_exp. _P4:_ Lambda/psi в ЭКСПОНЕНТ-форме избегают вещественного log (Element, vm_compute); связь с дзета/ТРПЧ — role-limit.

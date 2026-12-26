@@ -106,7 +106,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Born rule over Q: probabilities and expectations**
 
 - **Topic.** born_prob (nonneg, Cauchy-Schwarz, symmetric, orthogonal), Born expectation, identity/diagonal expectations.
-- **Role.** Quantum physics (Born rule). Self-contained.
+- **Role.** Quantum physics (Born rule). By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, linalg.BasisAndMatrices, linalg.InnerProductSpace, linalg.Orthogonality, linalg.QObservable and linalg.QState.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices; ToS: linalg.QState; ToS: linalg.QObservable
 - **E/R/R.** _Elements:_ амплитуды; Born-вероятности. _Roles:_ Born-правило как роль (\|amp\|²). _Rules:_ born_nonneg; born_cauchy_schwarz; born_expectation. _P4:_ Born-вероятности точны над Q (Element).
@@ -145,7 +145,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Born exponent = 2 from unitarity over Q (uniqueness)**
 
 - **Topic.** The p=2 Born rule, p=1 exceeding one (not normalized), p=4 below one, on Z3 too, and born_rule_unique_exponent.
-- **Role.** Quantum physics (Born exponent uniqueness). Self-contained.
+- **Role.** Quantum physics (Born exponent uniqueness). By the code on 2026-12-26: imports foundation.DoublyStochasticForkBridge and stdlib.MajorizationSchur.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: stdlib.MajorizationSchur; ToS: foundation.DoublyStochasticForkBridge
 - **E/R/R.** _Elements:_ Born-показатель p; нормировка. _Roles:_ единственность показателя 2 как роль. _Rules:_ p1_exceeds_one; p4_below_one; born_rule_unique_exponent. _P4:_ ★ показатель Born = 2 ЕДИНСТВЕН (p≠2 нарушает нормировку) над Q (Element) — аргумент типа Глисона.
@@ -216,7 +216,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Decoherence as a monotone process over Q**
 
 - **Topic.** Binary-string state trees, decohere steps (monotone, no spontaneous coherence), the decoherence kernel surviving, fully/partially decohered dichotomy, surviving-nodes bounds.
-- **Role.** Quantum physics (decoherence process). Self-contained. Dec 2026: the aborted attempt decohere_step_tree is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
+- **Role.** Quantum physics (decoherence process). Dec 2026: the aborted attempt decohere_step_tree is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that. By the code on 2026-12-26: imports ProcessContinuumHypothesis, ProcessTypes and ToS_Axioms.
 - **Counts.** Qed 25 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: Bool, List, PeanoNat, Lia; ToS: ToS_Axioms; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis
 - **E/R/R.** _Elements:_ деревья состояний; шаги декогеренции. _Roles:_ декогеренция как монотонный процесс; дихотомия. _Rules:_ no_spontaneous_coherence; decohere_steps_monotone; decoherence_dichotomy. _P4:_ декогеренция как МОНОТОННЫЙ процесс (Element-стадии); нет спонтанной когерентности.
@@ -309,7 +309,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Entanglement over Q: separable/entangled dichotomy**
 
 - **Topic.** Tensor states, separable/entangled, the Bell state entangled, entangled/separable collections bp-closed, the entanglement dichotomy (empty/discrete/continuum), 2-qubit has entangled.
-- **Role.** Quantum info (entanglement). Self-contained.
+- **Role.** Quantum info (entanglement). By the code on 2026-12-26: imports 9 files, among them CauchyReal, LinearAlgebra, ProcessContinuumHypothesis, ProcessTypes, ToS_Axioms, linalg.InnerProductSpace.
 - **Counts.** Qed 21 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, List, PeanoNat; ToS: ToS_Axioms; ToS: CauchyReal; ToS: LinearAlgebra; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.QState; ToS: stdlib.Tensor
 - **E/R/R.** _Elements:_ тензорные состояния; Bell. _Roles:_ запутанность/сепарабельность как дихотомия. _Rules:_ bell_entangled; entanglement_dichotomy; bp_closed. _P4:_ запутанность дихотомична (сепарабельно/запутано) над Q; коллекции bp-замкнуты (Element).
@@ -439,7 +439,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Harmonic oscillator over Q: discrete spectrum, zero-point energy**
 
 - **Topic.** HO energies/eigenvalues (positive, increasing, equispaced), ground minimum, normalization/orthogonality, superposition expectations and probabilities, zero-point energy, quantized energy.
-- **Role.** Quantum physics (HO). Self-contained.
+- **Role.** Quantum physics (HO). By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, linalg.InnerProductSpace, linalg.Orthogonality, linalg.QObservable, linalg.QState, BornRule and Qubit.
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.QState; ToS: linalg.QObservable; ToS: physics.BornRule; ToS: physics.Qubit
 - **E/R/R.** _Elements:_ HO-энергии/состояния. _Roles:_ осциллятор как роль (дискретный спектр). _Rules:_ ho_level_spacing; ho_zero_point_energy; ho_energy_quantized. _P4:_ HO-спектр дискретен и точен над Q (Element).
@@ -493,7 +493,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Measurement process over Q**
 
 - **Topic.** Measurement outcomes (valid, prob nonneg/Cauchy), post-measurement eigenstate, repeatability, the measurement dichotomy (finite outcomes discrete), basis measurement complete.
-- **Role.** Quantum physics (measurement). Self-contained.
+- **Role.** Quantum physics (measurement). By the code on 2026-12-26: imports 11 files, among them CauchyReal, LinearAlgebra, ProcessContinuumHypothesis, ProcessTypes, ToS_Axioms, linalg.InnerProductSpace.
 - **Counts.** Qed 19 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: ToS_Axioms; ToS: CauchyReal; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis; ToS: LinearAlgebra; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.QState; ToS: linalg.QObservable; ToS: physics.BornRule; ToS: linalg.SpectralDichotomy
 - **E/R/R.** _Elements:_ исходы измерения; пост-измеренное состояние. _Roles:_ измерение как процесс; дихотомия исходов. _Rules:_ post_measurement_is_eigenstate; measurement_repeatability; measurement_dichotomy. _P4:_ измерение как процесс над Q; конечные исходы дискретны (Element).
@@ -647,7 +647,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Quantum dynamics over Q: norm-preserving evolution, conservation**
 
 - **Topic.** Time evolution, static evolution preserving norm/expectation, eigenstate stationary, conserved quantities, transition probabilities symmetric.
-- **Role.** Quantum physics (dynamics). Self-contained.
+- **Role.** Quantum physics (dynamics). By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, linalg.InnerProductSpace, linalg.QObservable, linalg.QState and BornRule.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.QState; ToS: linalg.QObservable; ToS: physics.BornRule
 - **E/R/R.** _Elements:_ эволюция во времени; состояния. _Roles:_ динамика как роль (сохранение нормы). _Rules:_ norm_preserving; eigenstate_stationary; conservation. _P4:_ эволюция сохраняет норму точно над Q (Element).
@@ -702,7 +702,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Qubit over Q: Pauli operators, complementarity**
 
 - **Topic.** Qubit states, Pauli Z/X (eigenvalues, eigenstates, symmetric), expectations, normalization, z-x complementarity, z-basis measurement complete.
-- **Role.** Quantum physics (qubit). Self-contained.
+- **Role.** Quantum physics (qubit). By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, linalg.InnerProductSpace, linalg.Orthogonality, linalg.QObservable, linalg.QState, linalg.SpectralDichotomy and BornRule.
 - **Counts.** Qed 42 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.QState; ToS: linalg.QObservable; ToS: physics.BornRule; ToS: linalg.SpectralDichotomy
 - **E/R/R.** _Elements:_ кубит; Паули X/Z. _Roles:_ кубит как роль (2-уровневая система). _Rules:_ pauli_z/x_eigenstate; complementarity_z_x. _P4:_ кубит-алгебра точна над Q (Element).
@@ -846,7 +846,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Spin chain over Q: Bell states, Ising spectrum**
 
 - **Topic.** Spin states, Bell phi+/psi+ (entangled, orthogonal), the Ising Hamiltonian eigenvalues/eigenstates, Bell anticorrelation, antiferro/ferro ground, energy gap.
-- **Role.** Quantum physics (spin chain). Self-contained.
+- **Role.** Quantum physics (spin chain). By the code on 2026-12-26: imports 10 files, among them CauchyReal, LinearAlgebra, linalg.BasisAndMatrices, linalg.InnerProductSpace, linalg.Orthogonality, linalg.QObservable.
 - **Counts.** Qed 31 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices; ToS: linalg.QState; ToS: linalg.QObservable; ToS: physics.BornRule; ToS: physics.Entanglement; ToS: physics.Qubit
 - **E/R/R.** _Elements:_ спиновая цепь; Bell-состояния; Изинг. _Roles:_ спин-цепь как роль; Bell-запутанность. _Rules:_ bell_entangled; ising_eigenvals; bell_anticorrelation. _P4:_ спин-спектр и Bell-состояния точны над Q (Element).
@@ -904,7 +904,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Thermodynamic arrow over Q: monotone disorder, second law**
 
 - **Topic.** Process disorder (monotone, bounded, max at death), the time arrow (monotone), thermal equilibrium, the second law, full decoherence kills, equilibrium stable.
-- **Role.** Physics (arrow of time). Self-contained.
+- **Role.** Physics (arrow of time). By the code on 2026-12-26: imports ProcessTypes and Decoherence.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Bool, List, PeanoNat, Lia; ToS: ProcessTypes; ToS: physics.Decoherence
 - **E/R/R.** _Elements:_ беспорядок процесса; стрелка времени. _Roles:_ стрелка как монотонный процесс; второй закон. _Rules:_ disorder_monotone; arrow_of_time; second_law. _P4:_ стрелка времени = МОНОТОННЫЙ рост беспорядка (Element-стадии); второй закон как монотонность.
