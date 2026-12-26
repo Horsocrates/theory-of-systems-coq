@@ -2,7 +2,7 @@
 
 _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**39 files / 1024 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=19 / s1=16 / s0=1
+**38 files / 1011 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=19 / s1=15 / s0=1
 
 ---
 
@@ -782,43 +782,6 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **Uniqueness - score 1 (exposition).** Нули частичных сумм над Q (нет нулей Re>2, отражение, зажатие).
 > _Caveat:_ Стандартные оценки; ценность — Q-точность.
-
----
-
-## #1816 - `src/zeta/PrimeCountingCritical.v` - score 1 (exposition)
-
-**Prime counting critical exponents over Q**
-
-- **Topic.** Box/hydrogen/walk/prime exponents (prime slowest, all positive), pi values, the PNT (li approximation) error small at 100/1000.
-- **Role.** Zeta (prime counting). Self-contained.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lia, Arith
-- **E/R/R.** _Elements:_ показатели роста; pi(x); ошибка ТРПЧ. _Roles:_ критические показатели как роли. _Rules:_ prime_sublinear; pnt_error_small. _P4:_ показатели и pi точны над Q (Element).
-- **Classical counterpart.** Comparing growth exponents (prime counting sublinear, PNT error small) is classical; NEW: nothing — exact Q exponent comparison (primes slowest) and pi/PNT values.
-- **Tags.** zeta, prime-counting, PNT, exposition
-
-**Lemmas (11):**
-
-| name | kind | role |
-|---|---|---|
-| `box_exponent` | Definition |  |
-| `hydrogen_exponent` | Definition |  |
-| `walk_exponent` | Definition |  |
-| `prime_exponent assumed_exponents_order prime_sublinear pi_10/100/1000 li_approx pnt_error error_small_100/1000` | Definition/Lemma | показатели, pi, ошибка ТРПЧ |
-| `all_critical_positive` | Lemma |  |
-| `walk_superlinear` | Lemma |  |
-| `pi_val` | Definition |  |
-| `pi_growth` | Lemma |  |
-| `pnt_error_10` | Lemma |  |
-| `pnt_error_100` | Lemma |  |
-| `pnt_error_1000` | Lemma |  |
-
-**Key lemmas (deep):**
-
-- **`assumed_exponents_order`** - Простые растут медленнее всех сравниваемых процессов (prime_sublinear), ошибка ТРПЧ мала над Q. Element-сторона распределения простых. _(prime-counting, exponent, PNT)_
-
-**Uniqueness - score 1 (exposition).** Критические показатели простых над Q (простые медленнее всех, ошибка ТРПЧ мала).
-> _Caveat:_ Стандартно; ценность — Q-сравнение.
 
 ---
 

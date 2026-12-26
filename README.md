@@ -5,7 +5,7 @@
 [![Axioms](https://img.shields.io/badge/Axioms-2-green.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> The formal layer of the Theory of Systems: 1,958 files, 33,019 proofs.
+> The formal layer of the Theory of Systems: 1,919 files, 32,555 proofs.
 > Every proof is checked by Rocq 9.0.1. No `Admitted`. Two axioms.
 
 ## What this is
@@ -129,7 +129,7 @@ Counts:
     grep -rn '^Admitted\.' src/ Architecture_of_Reasoning/ --include="*.v" | wc -l
 
 The first command also counts the word inside a few comments, so it prints a
-slightly larger number than 33,019. The second prints 0.
+slightly larger number than 32,555. The second prints 0.
 
 ## How to check a claim
 
