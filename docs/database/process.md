@@ -787,7 +787,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **`DerivationStrength`** - Сердце файла — не лемма, а 5-ступенчатая шкала провенанса (FullyDerived ▷ DerivedWithInput ▷ Constrained ▷ ConsistentWith ▷ ExternalInput), на которую насаживаются все физические результаты репо. Это честный антидот к оверклейму: явно отделяет «чистое следствие определений» (Паули, ρ, CP) от «формула выведена, число — вход» (Вайнберг) и от «ограничено, но не уникально» (SM). Ценность методологическая, не теоретико-числовая; сами приписывания доказываются reflexivity на метках. _(audit, provenance, honesty, meta)_
 - **`axiom_minimal`** - Реифицирует результат `Print Assumptions` в Coq-теорему: вся математика gauge/ и process/ опирается ТОЛЬКО на classic (=L3, исключённое третье), без Axiom of Choice/Infinity/Univalence/FunExt. Тело тривиально (exact classic_is_L3) — содержание в комментариях и в самом факте локализации. Честная оговорка: это декларация, а не машинно-вычисленный аудит (реальный `Print Assumptions` запускается отдельно, см. шапку файла). _(axioms, classic, L3, minimality)_
-- **`project_integrity`** - Капстоун-инвентарь: 3 FullyDerived + 2 DerivedWithInput + 2 Constrained + 1 ConsistentWith. Именно ConsistentWith=1 (лоренцев знак) — самое слабое звено, и файл честно его не прячет. Эта таблица — прообраз позднейших аудит-файлов foundation/ (DerivationAudit, PredictionLedger): количественная честность как явный артефакт. _(capstone, ledger, integrity)_
+- **`project_integrity`** - Капстоун-инвентарь: 3 FullyDerived + 2 DerivedWithInput + 2 Constrained + 1 ConsistentWith. Именно ConsistentWith=1 (лоренцев знак) — самое слабое звено, и файл честно его не прячет. Эта таблица — прообраз позднейшего аудит-файла DerivationAudit: количественная честность как явный артефакт. _(capstone, ledger, integrity)_
 
 **Uniqueness - score 2 (methods).** Необычная формализация: шкала силы вывода (5 ступеней) и аксиомная минимальность реифицированы как Coq-объекты — методологическая честность, встроенная в код, прообраз позднейших аудит-файлов.
 > _Caveat:_ Нет нового математического содержания; все леммы — reflexivity/auto на метках и числах. Содержательные приписывания силы выводятся в ДРУГИХ файлах; здесь лишь инвентарь. `axiom_minimal` — декларация, не машинный `Print Assumptions`. classic, S+A-разложение, аномальная отмена — классика.
@@ -2638,7 +2638,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia List; process.ProcessCore; process.ProcessAxiomAudit
 - **E/R/R.** _Elements:_ IFStrength {Forced,Natural,Chosen}; DerivationRecord {результат, сила IF-условия, сила вывода}; all_derivations = список 12 записей. _Roles:_ каждая запись играет роль честной метки одного результата ToS; IFStrength = роль-классификатор силы посылки; счётчики count_forced/natural/chosen = агрегирующие роли. _Rules:_ Forced = следует из P1-P4 без выбора; Natural = простейший/родовой случай, но не вынужден; Chosen = конкретный выбор параметра среди многих; итог 4+5+3=12. _P4:_ файл — рефлексивный P4-аудит самой ToS: явно отделяет 'X СОВМЕСТИМ с P1-P4' от 'P1-P4 ОДНОЗНАЧНО влекут X'; 9/12 имеют защищаемые IF-условия, 3/12 несут свободные параметры — честная граница 'выведено vs совместимо'.
-- **Classical counterpart.** No classical mathematical theorem — this is a META/epistemic ledger, not physics or analysis. Its nearest analogue is a derivation-provenance audit (cf. the foundation-layer DerivationAudit/PredictionLedger). The 12 underlying results (E/R/R, Pauli, gauge, mass gap 289/384, metric, Einstein, Lorentzian signature, Weinberg angle, SM-from-anomaly, D=3, CP, string tension) each live in their own files; here they are only TAGGED and counted, nothing is re-proved.
+- **Classical counterpart.** No classical mathematical theorem — this is a META/epistemic ledger, not physics or analysis. Its nearest analogue is a derivation-provenance audit (cf. the foundation-layer DerivationAudit). The 12 underlying results (E/R/R, Pauli, gauge, mass gap 289/384, metric, Einstein, Lorentzian signature, Weinberg angle, SM-from-anomaly, D=3, CP, string tension) each live in their own files; here they are only TAGGED and counted, nothing is re-proved.
 - **Tags.** process, honesty, audit, derived-vs-consistent, meta, P4, over-branding-control, bookkeeping
 
 **Lemmas (40):**
@@ -10451,7 +10451,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 **Perihelion precession on a Regge lattice: delta_phi = 6 (22/7) M / r, exact Q values, monotone decreasing in r**
 
 - **Topic.** Defines per-orbit perihelion precession as 6*(22/7)*M / shell_radius using the rational approximation pi ~ 22/7 on the Regge lattice. Computes exact Q values at three shells (r=30,100,1000 ell), proves precession positive and decreasing with distance, and notes the GR factor-3 (6pi vs 2pi) and the Mercury comparison in comments.
-- **Role.** Physics leaf of the process Schwarzschild/Regge sub-thread; companion to ProcessPostNewtonian (which supplies the -ML^2/r^3 precession source). Imports ProcessCore, ProcessSchwarzschildRegge (shell_radius), ProcessRegge. Terminal: nothing downstream reuses it.
+- **Role.** Physics leaf of the process Schwarzschild/Regge sub-thread. Imports ProcessCore, ProcessSchwarzschildRegge (shell_radius), ProcessRegge. Terminal: nothing downstream reuses it.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; process.ProcessCore; process.ProcessSchwarzschildRegge; process.ProcessRegge
 - **E/R/R.** _Elements:_ масса M, уровень оболочки k; радиус shell_radius ell k и рациональное pi=22/7 как конкретные Q-значения. _Roles:_ precession_per_orbit — роль-наблюдаемая (угол поворота перигелия за орбиту) над радиусом-оболочкой; коэффициент 6 = роль кривизны GR (3x ньютоновского 2pi). _Rules:_ delta_phi = 6*(22/7)*M / shell_radius ell k; значения на k=29/99/999; положительность и убывание по r. _P4:_ pi заменён конечным рациональным 22/7, радиус — дискретной оболочкой решётки: прецессия есть точное Q-значение на каждом Element-уровне k, а не предел иррационального 6pi/r; точное 6pi=role-limit, 22/7 — его конечное приближение (ошибка ~0.04%).
@@ -12796,7 +12796,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `plaquette_beta_comparison` | Lemma | собственное: plaquette 1 1 < plaquette 2 2 (rewrite на 9#20, 19#27 + lia) |
 | `step5_count` | Definition | счётчик: step5_count := 18 (ProcessWeinbergAngle) |
 | `step6_count` | Definition | счётчик: step6_count := 13 (ProcessExtremeAccuracy) |
-| `step7_count` | Definition | счётчик: step7_count := 10 (ProcessDMPhenomenology и др.) |
+| `step7_count` | Definition | счётчик: step7_count := 10 |
 | `total_step5_7` | Lemma | сумма счётчиков >= 40 (lia) |
 | `step5_7_final_synthesis` | Theorem | ★ КАПСТОУН: sin2θ_W=3#13 ∧ plaquette 2 2=19#27 ∧ deficit 6=0 ∧ error_M5<1#100000 |
 
