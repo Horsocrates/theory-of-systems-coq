@@ -46,7 +46,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 **Chinese Remainder Theorem + multiplicativity of phi**
 
 - **Topic.** Modular inverse existence for coprime moduli, CRT existence and uniqueness mod m*n, the CRT pairing bijection, and phi(m*n)=phi(m)*phi(n) for coprime m,n; concrete examples.
-- **Role.** Number theory (CRT). Self-contained (nat). Supplies phi multiplicativity to ArithmeticFunctions.
+- **Role.** Number theory (CRT). Imports numbertheory.ArithmeticFunctions, EulerFermat, EulerTheorem, PrimeFactorization and stdlib.GCD, Primes; proves phi multiplicativity (phi_mult). Imported by numbertheory.DirichletMobiusComplete.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation; ToS: stdlib.Primes; ToS: stdlib.GCD; ToS: numbertheory.PrimeFactorization; ToS: numbertheory.ArithmeticFunctions; ToS: numbertheory.EulerFermat; ToS: numbertheory.EulerTheorem
 - **E/R/R.** _Elements:_ вычеты по m, n, m·n; пары вычетов. _Roles:_ CRT-биекция между Z/mn и Z/m × Z/n; обратимость как роль. _Rules:_ coprime ⟹ существует обратный; CRT существование+единственность; phi мультипликативна. _P4:_ CRT конструктивен (Element, вычислимый обратный); мультипликативность phi — счёт биекции.

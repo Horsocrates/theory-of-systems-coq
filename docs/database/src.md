@@ -1048,7 +1048,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Gradient descent over Q: contraction convergence, optimal learning rate**
 
 - **Topic.** A valid learning rate making the update a contraction, the error/weight/loss iterates Cauchy and converging (geometrically), the convergence rate, optimal-lr one-step, and cumulative error.
-- **Role.** Optimization (convergence, vein C). Builds on FixedPoint/Differentiation. Self-contained.
+- **Role.** Optimization (convergence, vein C). Imports CauchyReal, RealField, MonotoneConvergence, PowerSeries and SeriesConvergence; FixedPoint is not imported, and Differentiation imports this file.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: MonotoneConvergence; ToS: SeriesConvergence; ToS: PowerSeries
 - **E/R/R.** _Elements:_ веса, ошибка, потеря; learning rate. _Roles:_ градиентный шаг как сжатие (rate 1−eta); сходимость как role-limit. _Rules:_ valid_lr ⟹ contraction; gd_error_cauchy; optimal_lr. _P4:_ градиентный спуск = процесс сжатия (Element-итерации); сходимость к минимуму = role-limit с явной геом. скоростью (опирается на FixedPoint).
@@ -1428,7 +1428,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **L5 resolution: the deterministic constitutive-order resolve (fold-min)**
 
 - **Topic.** A general L5 resolve over a decidable total order (fold-left min), proven sound, minimal, deterministic, with the singleton/specialization lemmas -- the constitutive selection rule behind EVT_idx and the no-AC selection thread.
-- **Role.** Core L5 engine (vein B determinism). Defines DecTotalOrder/l5_resolve_gen. Reused by EVT_idx, Roles, ConstitutionChecking.
+- **Role.** Core L5 engine (vein B determinism). Defines DecTotalOrder/l5_resolve_gen. Imported by ConstitutionChecking, Conversion, FormationRules, foundation.StructuralPath and stdlib TMap/TSearch/TSet/TSort/TTree; EVT_idx and Roles do not import it.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, Arith, Lia; ToS: TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ список кандидатов; разрешимый тотальный порядок DecTotalOrder. _Roles:_ L5-резолв = роль конститутивного выбора (наименьший по порядку). _Rules:_ l5_resolve_gen = fold-left min; sound/minimal/deterministic. _P4:_ выбор разрешён ПРАВИЛОМ (наименьший = первый по порядку), детерминирован — движок вены B (argmax-by-index, no-AC селекция).
@@ -2854,7 +2854,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Soundness: typing blocks paradox -- Russell and Liar are untypable**
 
 - **Topic.** Typing implies the level hierarchy, P2 and no-self-membership, hence safety; Russell's set and the Liar are untypable; circular dependencies blocked; preservation under P3/subsumption/weakening; type uniqueness; canonical forms.
-- **Role.** Type-theory capstone (paradox blocking via typing, vein E). Imports Typing_Expr/Core_ERR.
+- **Role.** Type-theory capstone (paradox blocking via typing, vein E). Imports Core_ERR, IntensionalIdentity, Roles, Judgments, FormationRules, Conversion, Subtyping and UniversePolymorphism; Typing_Expr is not imported.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism; ToS: IntensionalIdentity; ToS: Judgments; ToS: FormationRules; ToS: Conversion; ToS: Subtyping; ToS: Roles
 - **E/R/R.** _Elements:_ типизированные термы; парадоксальные конструкции (Рассел/Лжец). _Roles:_ типизация ⟹ безопасность; парадоксы как НЕтипизуемые. _Rules:_ typing ⟹ level hierarchy + no-self-membership; russell_untypable; liar_untypable. _P4:_ ★ Рассел и Лжец НЕТИПИЗУЕМЫ — система типов блокирует парадокс структурно (вена E); циркулярные зависимости заблокированы типизацией.
@@ -3518,7 +3518,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Andre's reflection form of the Catalan number: C_n = C(2n,n) - C(2n,n+1), with explicit reflection involution**
 
 - **Topic.** Derives the second classical closed form of the Catalan number, C_n = C(2n,n) - C(2n,n+1), algebraically equivalent to the cycle-lemma form C(2n,n)/(n+1) from Catalan.v, and exhibits the genuine reflection involution reflect_at (flip steps after an index) with its count-transfer lemmas.
-- **Role.** Companion to Catalan.v: imports num_dyck, binomial, catalan_explicit_formula, Path/Step and the count_* machinery from it; reused by Catalan_recurrence (Andre form is one of the two forms the recurrence is checked against). Standalone combinatorics, no downstream physics.
+- **Role.** Companion to Catalan.v: imports num_dyck, binomial, catalan_explicit_formula, Path/Step and the count_* machinery from it; Catalan_recurrence does not import it; not imported by other files. Standalone combinatorics, no downstream physics.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Init.Nat PeanoNat Factorial List Lia ZArith ArithRing Permutation; ToS.Catalan
 - **E/R/R.** _Elements:_ пути-списки шагов {U=true,D=false} (Path); 'плохие' сбалансированные пути (касаются y=-1); длины-2n пути с (n+1) D-шагами — все конечны (P4). _Roles:_ отражение reflect_at k = роль-операция L2 на L1-путях (хранит первые k шагов, инвертирует остаток); первый спуск ниже 0 = L5-каноническая позиция (наименьший индекс). _Rules:_ тождество (n+1)·C(2n,n+1) = n·C(2n,n) (замкнутый образ отражения); reflect_at — инволюция (flip_step∘flip_step=id); count_U/count_D переносятся через отражение. _P4:_ ОДНО значение C_n, ДВА L5-канонических разреза: cycle-lemma (орбита, argmin) против reflection (инволюция на плохих путях, первый спуск). Слабый инстанс L4 (достаточное основание): у замкнутой формы несколько комбинаторных ПРИЧИН.

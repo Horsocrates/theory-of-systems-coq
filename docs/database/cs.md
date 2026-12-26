@@ -236,7 +236,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 **Finite selection without AC: first_witness — a decidable existential yields a computable witness**
 
 - **Topic.** The finite base of vein B: a decidable existential over a list returns the FIRST witness (sound, complete, leftmost), giving decidable_list_choice; plus deterministic trajectories of a step function (unique, an R-chain).
-- **Role.** Vein B foundation (finite level). Reused by CountableSelectionFree, DecidableKonig, SelectionWithoutChoiceSynthesis. Generalises the EVT_idx argmax-by-index idea.
+- **Role.** Vein B foundation (finite level). Imported by DecidableKonig, KonigLemma, SelectionWithoutChoiceSynthesis, foundation.FinitelyBranchingAndClosedGames and settheory.NashWilliamsStepPriceAndKleeneBrouwer; CountableSelectionFree does not import it. Generalises the EVT_idx argmax-by-index idea.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat
 - **E/R/R.** _Elements:_ конечный список-носитель; разрешимый предикат P; шаг-функция. _Roles:_ первый свидетель = роль по правилу (первый прошедший); траектория = детерминированная роль-цепь. _Rules:_ разрешимый ∃ над списком ⟹ вычислимый свидетель; порядок списка делает выбор «первым». _P4:_ конечный выбор — Element-сторона: детерминированный first_witness, 0 акс; основа лестницы, на которую опираются счётный/зависимый/König уровни.
@@ -439,7 +439,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 **Lawvere's fixed-point theorem — the categorical ROOT of every diagonal in the repo**
 
 - **Topic.** Proves Lawvere's fixed-point theorem (a point-surjection forces every endo a fixed point) and shows the cs diagonals (Cantor, ℕ→ℕ non-enumerable) are its instances — identifying the single root under all role-limits.
-- **Role.** ROOT of vein E. Imports cs.HaltingRoleLimit. Feeds RecursionTheorem (Kleene=Lawvere), TarskiUndefinability, RussellViaLawvere. Imports note (hand-written, moved from the imports field 2026-12-23): cs.HaltingRoleLimit (negb_no_fixpoint).
+- **Role.** ROOT of vein E. Imports cs.HaltingRoleLimit. Feeds RecursionTheorem (Kleene=Lawvere) and RussellViaLawvere, and is imported by BoundaryDichotomy, ComputationModel, OneDiagonal and ReflectionLadder; TarskiUndefinability does not import it. Imports note (hand-written, moved from the imports field 2026-12-23): cs.HaltingRoleLimit (negb_no_fixpoint).
 - **Counts.** Qed 5 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Bool, Lia; ToS: cs.HaltingRoleLimit
 - **E/R/R.** _Elements:_ типы A, B; точка-сюръекция φ: A→(A→B); эндо-функции f: B→B. _Roles:_ point_surjective = роль-универсальность (всё представимо); неподвижная точка = вынужденная роль. _Rules:_ если φ точка-сюръективна, то любой f имеет неподвижную точку f b = b — диагональная конструкция. _P4:_ корень всех role-limit-граней: реификация role-limit (тотальный решатель/сюръекция) сталкивается с диагональю Ловера; negb — частный случай при B=bool, f=negb.

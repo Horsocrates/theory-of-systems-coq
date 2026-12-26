@@ -389,7 +389,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 **The Yoneda lemma over setoids**
 
 - **Topic.** The hom-setoid, the representable functor, the two Yoneda transposes (to/from F x), the roundtrip isomorphisms and uniqueness.
-- **Role.** Constructive category theory: the Yoneda lemma. Builds on FunctorCategory/SetoidCategory.
+- **Role.** Constructive category theory: the Yoneda lemma. Builds on SetoidCategory and stdlib Category/Functor; FunctorCategory is not imported.
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
 - **Imports.** ToS: stdlib.Category; ToS: stdlib.Functor; ToS: category.SetoidCategory
 - **E/R/R.** _Elements:_ hom-сетоид Hom(x,a); представимый функтор; элементы F x. _Roles:_ лемма Йонеды как естественный изоморфизм Nat(Hom(x,−),F) ≅ F x. _Rules:_ yoneda_to/from; roundtrip = id; единственность. _P4:_ лемма Йонеды конструктивна (setoid), естественный изоморфизм без классики.

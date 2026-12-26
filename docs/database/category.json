@@ -420,7 +420,7 @@
     "classical_counterpart": "The Yoneda lemma (Nat(Hom(x,-),F) ~ F x) is classical; NEW: nothing — the setoid formalization (representable functor, the two transposes, roundtrips and uniqueness).",
     "title": "The Yoneda lemma over setoids",
     "topic": "The hom-setoid, the representable functor, the two Yoneda transposes (to/from F x), the roundtrip isomorphisms and uniqueness.",
-    "role": "Constructive category theory: the Yoneda lemma. Builds on FunctorCategory/SetoidCategory.",
+    "role": "Constructive category theory: the Yoneda lemma. Builds on SetoidCategory and stdlib Category/Functor; FunctorCategory is not imported.",
     "qed": 3, "admitted": 0, "axioms": 0,
     "imports": ["ToS: stdlib.Category", "ToS: stdlib.Functor", "ToS: category.SetoidCategory"],
     "err": {

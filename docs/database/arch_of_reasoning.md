@@ -11,7 +11,7 @@ _Generated from `arch_of_reasoning.json` by `generate.ps1` - do not edit by hand
 **AI fallacy/hallucination detector over ERR: an extractable verifier**
 
 - **Topic.** A reasoning verifier checking domain coverage, self-reference and named fallacies (ad hominem, straw man, false dilemma, ...); an LLM-response analyzer; hallucination types mapped to architecture violations with a severity scale; CoT templates; a safety check; quality thresholds; and extractable wrappers for all of it.
-- **Role.** Applied/extractable layer of the reasoning architecture (consumes Architecture_of_Reasoning.v). Self-contained. Vein-E adjacent (fallacy = ERR violation). Imports note (hand-written, moved from the imports field 2026-12-23): ToS_Arch: Architecture_of_Reasoning (local).
+- **Role.** Applied/extractable layer of the reasoning architecture. Self-contained: imports only the standard library. Vein-E adjacent (fallacy = ERR violation). Imports note (hand-written, moved from the imports field 2026-12-23): ToS_Arch: Architecture_of_Reasoning (local). 2026-12-26: by the code the file does not import Architecture_of_Reasoning.v.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Init.Nat, Lists.List, Bool.Bool, Strings.String, Arith.PeanoNat, micromega.Lia, ExtrOcamlBasic, ExtrOcamlString, ExtrOcamlNatInt
 - **E/R/R.** _Elements:_ шаги рассуждения; сигналы ответа LLM; типы галлюцинаций. _Roles:_ детектор = роль-верификатор; домены/самоссылка как роли-проверки. _Rules:_ valid_requires_all_domains; safety_blocks_ad_hominem; hallucinations_are_violations. _P4:_ конечная проверяемая процедура (Element, извлекается в OCaml); ошибка = нарушение ERR/архитектуры, не отдельная сущность.
@@ -280,7 +280,7 @@ _Generated from `arch_of_reasoning.json` by `generate.ps1` - do not edit by hand
 **Paradox dissolution: 46 paradoxes, one mechanism (structural = self-referential level confusion)**
 
 - **Topic.** A 46-paradox catalogue split into structural(13)/defective(25)/non-paradox(8); the proven counts; all 46 dissolvable; structural paradoxes proven self-referential (Liar malformed, Russell invalid, Carroll's tortoise demand illegitimate); the level-confusion diagnosis; ERR mapping; and LLM paradox patterns shown to be structural.
-- **Role.** Vein-E flagship of the reasoning architecture: the unified paradox-dissolution engine. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): ToS_Arch: Architecture_of_Reasoning (local).
+- **Role.** Vein-E flagship of the reasoning architecture: the unified paradox-dissolution engine. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): ToS_Arch: Architecture_of_Reasoning (local). 2026-12-26: by the code the file imports only the standard library, not Architecture_of_Reasoning.v.
 - **Counts.** Qed 29 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Init.Nat, Lists.List, Bool.Bool, Arith.PeanoNat, micromega.Lia
 - **E/R/R.** _Elements:_ 46 парадоксов (структурные/дефектные/не-парадоксы); компоненты ERR. _Roles:_ парадокс = роль-самоссылочная путаница уровней; растворение как роль-ответ. _Rules:_ structural = self-referential; all_46_dissolvable; structural_implies_self_ref_46. _P4:_ конечный каталог 46 (Element); структурный парадокс = самоприменение уровня (запрещённый role-limit) → растворяется, не решается.

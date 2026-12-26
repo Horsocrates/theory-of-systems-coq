@@ -966,7 +966,7 @@
     "num": 60, "path": "src/analysis/SpectralTheoremCompact.v", "cluster": "analysis",
     "classical_counterpart": "The spectral theorem for compact self-adjoint operators (orthonormal eigenbasis, real eigenvalues) is classical and infinite-dimensional; NEW is only the finite-dimensional Q instance (symmetric matrices diagonalized with rational/real eigenvalues).",
     "title": "Spectral theorem for compact self-adjoint operators (finite-dim over Q)", "topic": "Self-adjoint finite-dim operators over Q, real eigenvalues, an orthogonal eigenbasis, and diagonalization -- the finite-dimensional core of the spectral theorem.",
-    "role": "Functional analysis over Q (spectral theorem, finite-dim). Builds on CompactOperator. Self-contained.", "qed": 18, "admitted": 0, "axioms": 0,
+    "role": "Functional analysis over Q (spectral theorem, finite-dim). Self-contained: imports only the standard library, CompactOperator is not imported.", "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {"elements": "конечномерные самосопряжённые операторы над Q; собственные пары.", "roles": "спектральная теорема как роль-диагонализация; ортонормальный собственный базис.", "rules": "самосопряжённый ⟹ вещественные с.з. + ортогональный собственный базис.", "p4": "конечномерная спектральная теорема точна над Q (Element); бесконечномерный компактный случай — role-limit."},
     "lemmas": [
