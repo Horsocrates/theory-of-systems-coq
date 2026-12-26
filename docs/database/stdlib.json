@@ -1299,7 +1299,7 @@
     "cluster": "stdlib",
     "title": "Clifford = граница финитизации: незавершающаяся сторона за пределами 3-4-5 (5-12-13, 8-15-17)",
     "topic": "Консолидация направления ① (Clifford-ядро как граница финитизации одно-кубитных рациональных поворотов): инстанцирует общий движок niven_general на поворотах 5-12-13 (2cosθ=10/13) и 8-15-17 (2cosθ=16/17), показывая, что оба — НЕЗАВЕРШАЮЩИЕСЯ процессы (нет периода, вне Clifford).",
-    "role": "Третий кирпич направления ①. Импортирует stdlib.NivenGeneral (движок niven_general — t≥2 ⟹ след cₖ не делится на t). Опирается на CliffordBoundary/CliffordPhaseGate как часть кластера Clifford; чисто потребляющий файл (никто из database-кластера на него не ссылается).",
+    "role": "Третий кирпич направления ①. Импортирует stdlib.NivenGeneral (движок niven_general — t≥2 ⟹ след cₖ не делится на t). CliffordBoundary и CliffordPhaseGate названы в заголовке как соседи по кластеру Clifford и не подключены; чисто потребляющий файл (никто из database-кластера на него не ссылается).",
     "qed": 3, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith Lia", "ToS: stdlib.NivenGeneral"],
     "err": {
@@ -3446,7 +3446,7 @@
     "cluster": "stdlib",
     "title": "Динамическая дзета-функция ζ_M(z)=1/det(I-zM) для 2x2: золотой сдвиг vs полный сдвиг, числа Лукаса",
     "topic": "Для 2x2-матрицы M вводит ζ-знаменатель det(I-zM)=1-tr(M)z+det(M)z² и орбито-считающий ряд Σ tr(M^n)z^n; считает его для золотого SFT (1-z-z², коэффициенты = числа Лукаса) и полного сдвига (1-2z), доказывая, что дзеты различны.",
-    "role": "Прикладной файл символической динамики над Q: импортирует stdlib.SFTEntropyGeneral (golden_sft/full_sft/tr_pow), LinearAlgebra/linalg (QMat, det_2x2, mat_trace) и тяжёлый куст physics.* (InnerProductSpace/QState/SpinChain и т.д.). Листовой; экспонирует zeta_det_2x2/zeta_eval/zeta_partial.",
+    "role": "Прикладной файл символической динамики над Q: импортирует stdlib.SFTEntropyGeneral (golden_sft/full_sft/tr_pow), LinearAlgebra/linalg (QMat, det_2x2, mat_trace; из linalg — InnerProductSpace, BasisAndMatrices, Orthogonality, MatrixOps, EigenvalueTheory) и CauchyReal. Подключается файлами ProcessClassification и ZetaPeriodicOrbits; экспонирует zeta_det_2x2/zeta_eval/zeta_partial.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral"],
     "err": {
@@ -4994,7 +4994,7 @@
     "classical_counterpart": "The Osterwalder-Schrader axioms (OS1 analyticity, OS2 regularity, OS3 Euclidean covariance) are the standard reconstruction conditions for a Euclidean QFT, and a positive spectral mass gap is the Yang-Mills Millennium target. Here NOTHING new is proved: the file is an aggregator that re-exports already-proved propositions os1_small_facts_hold/os2_toy_facts_hold/os3_toy_facts_hold (from OS{1,2,3}Closure.v) and a concrete lattice transfer-matrix gap value 289/384 (from gauge/ProofClosure.v).",
     "title": "Aggregator: re-exports OS1/OS2/OS3 'proved' props + the lattice mass-gap value 289/384",
     "topic": "Restates the three Osterwalder-Schrader closure propositions and a positive mass gap by exact-delegation to imported theorems; bundles them as gauge_os_strengthened (OS1/\\OS2/\\OS3) and gauge_nine_gaps (one gap, positive and == 289/384).",
-    "role": "Pure re-export / closure layer over the OS and gauge proof modules. Imports stdlib.OS1Closure/OS2Closure/OS3Closure/TheoremBundle and gauge.TransferMatrixProof/ProofClosure. Adds no own content; exists to surface a single 'gauge OS strengthened' fact. No downstream reuse observed.",
+    "role": "Pure re-export / closure layer over the OS and gauge proof modules. Imports stdlib.OS1Closure/OS2Closure/OS3Closure and gauge.TransferMatrixProof/ProofClosure/CorrelationProof/FormalAnalytic/FormalTempered/FormalSO4; TheoremBundle is not imported. Adds no own content; exists to surface a single 'gauge OS strengthened' fact. No downstream reuse observed.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith_base, Lia, Lqa", "ToS: stdlib.OS1Closure", "ToS: stdlib.OS2Closure", "ToS: stdlib.OS3Closure", "ToS: gauge.TransferMatrixProof", "ToS: gauge.ProofClosure", "ToS: gauge.CorrelationProof", "ToS: gauge.FormalAnalytic", "ToS: gauge.FormalTempered", "ToS: gauge.FormalSO4"],
     "err": {
@@ -6626,7 +6626,7 @@
     "cluster": "stdlib",
     "title": "First Chern class from angular deficit (pi=22/7): valence 5/6/7 -> c1=+1/6,0,-1/6; total c1=chi over S^2/torus",
     "topic": "Defines the discrete first Chern number c1 = angular_deficit/(2*pi) with pi approximated by 22/7, computes the vertex angular deficit by valence (5 positive, 6 flat, 7 negative curvature), and sums per-vertex Chern numbers to recover total c1 = chi (2 for icosahedral S^2, 0 for torus).",
-    "role": "Связывает H1_IndexTheorem (euler) и SimplicialHomology (betti_S2/T2, euler_from_betti); определяет chern_1, vertex_deficit, total_chern, icosa_cherns, pi_approx. Другими файлами не подключается.",
+    "role": "Подключает ChainComplex и SimplicialHomology (betti_S2/T2, euler_from_betti); определяет chern_1, vertex_deficit, total_chern, icosa_cherns, pi_approx. Другими файлами не подключается.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa List", "ToS: stdlib.ChainComplex", "ToS: stdlib.SimplicialHomology"],
     "err": {
@@ -7336,7 +7336,7 @@
     "cluster": "stdlib",
     "title": "Hurwitz tower of multiplicative norm forms n=1,2,4,8 (R,C,H,O); octonions are the terminus",
     "topic": "Proves the multiplicative sum-of-n-squares identities for n=1 (trivial), n=2 (Brahmagupta-Fibonacci), n=4 (Euler), n=8 (Degen) as Q ring identities, plus closure of unit rational octonions (a Moufang loop) under multiplication. Frames the dimension list {1,2,4,8} as a FINITE 'meta-level' tower terminating at the octonions (Hurwitz's theorem cited, not proven).",
-    "role": "Part of the finitization-boundary cluster (vein A/B, 'meta-finitization'): the Element-side norm-form symmetry groups. Builds on the cluster's ConicDuality (n=2) and RationalQuaternions (n=4); self-contained (only QArith/Lia/Lqa). Standalone synthesis lemma; not imported elsewhere here.",
+    "role": "Part of the finitization-boundary cluster (vein A/B, 'meta-finitization'): the Element-side norm-form symmetry groups. Continues the cluster's ConicDuality (n=2) and RationalQuaternions (n=4) without importing them; self-contained (only QArith/Lia/Lqa). Standalone synthesis lemma; imported by algebra.NormTowerUnits and foundation.NormFormTowerBridge.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lia Lqa"],
     "err": {
@@ -7407,7 +7407,7 @@
       {"name": "coulomb_diag0_M2", "kind": "Lemma", "role": "H_coulomb(0) = −4"}
     ],
     "key_lemmas": [
-      {"name": "trace_M2_K3", "analysis": "Несущий спектральный факт: след гамильтониана (= сумма собственных значений) при M=2, K=3 равен 50/3 = 4+6+20/3. Чистый vm_compute по определению trace_H. Это рабочий вход для Newton-тождеств в HydrogenTraces (e₂, tr(H²)), но сам по себе — арифметика следа конкретной 3×3-матрицы, не спектральный результат.", "tags": ["trace", "spectral-input", "finite-instance"]},
+      {"name": "trace_M2_K3", "analysis": "Несущий спектральный факт: след гамильтониана (= сумма собственных значений) при M=2, K=3 равен 50/3 = 4+6+20/3. Чистый vm_compute по определению trace_H. Тот же след нужен Newton-тождествам в HydrogenTraces (e₂, tr(H²)), но HydrogenTraces этот файл не подключает: матрицу повторяет у себя и след 50/3 считает сам (trace3_M2). Сам по себе — арифметика следа конкретной 3×3-матрицы, не спектральный результат.", "tags": ["trace", "spectral-input", "finite-instance"]},
       {"name": "H_decomp_diag0", "analysis": "Разложение H = кинетика + кулон на диагонали, проверенное на i=0,1. Отражает структуру −d²/dr²+V, но как тождество рациональных констант (8 + (−4) = 4). Стандартная декомпозиция оператора, формализованная поэлементно.", "tags": ["decomposition", "kinetic-coulomb"]},
       {"name": "H_hydrogen", "analysis": "Само определение — учебная трёхдиагональная конечно-разностная дискретизация радиального оператора: 2M²/−M² = центральная вторая разность с шагом 1/M, −2M/(i+1) = кулон на узле r=(i+1)/M. Корректно, но полностью стандартно; единственная «процессная» нота — M как индекс уточнения сетки.", "tags": ["finite-difference", "tridiagonal", "standard"]}
     ],
@@ -7577,7 +7577,7 @@
     "cluster": "stdlib",
     "title": "All lattice observables from the partition function Z (string tension, plaquette, mass gap)",
     "topic": "Wraps the I1 path-integral layer into a synthesis: defines sigma, plaquette and a gap-from-eigenvalues observable, bundles them in a Record PhysicsFromZ, and proves elementary algebraic relations (sigma + <P> = 1 to first order, gap <= 1, a concrete beta=1 instance).",
-    "role": "Top of the I1 mini-tower. Imports I1_FormalPathIntegral (exp_approx, partition_fn) and I1_CorrelationFromZ (plaquette_as_observable, one_minus_obs); also ProcessCore, ProcessRing, SeriesConvergence. Capstone of the 'observables from Z' chain; reused by I2_Thermodynamics for the U/C definitions.",
+    "role": "Top of the I1 mini-tower. Imports I1_FormalPathIntegral (exp_approx, partition_fn) and I1_CorrelationFromZ (plaquette_as_observable, one_minus_obs); also ProcessCore, ProcessRing, SeriesConvergence. Capstone of the 'observables from Z' chain; not imported by other files: I2_Thermodynamics imports I1_FormalPathIntegral and I1_CorrelationFromZ directly.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, QArith.Qabs, Lqa", "ToS: process.ProcessCore", "ToS: stdlib.ProcessRing", "ToS: SeriesConvergence", "ToS: stdlib.I1_FormalPathIntegral", "ToS: stdlib.I1_CorrelationFromZ"],
     "err": {
@@ -8235,7 +8235,7 @@
     "cluster": "stdlib",
     "title": "No equilateral triangle on ℤ²: the area obstruction is a √3 role-limit",
     "topic": "Proves that no equilateral triangle has all three vertices on the integer lattice ℤ². For integer edge vectors the doubled area pt−rq is an integer (rational area), but the equilateral conditions force (pt−rq)²=3·(pr+qt)² with pr+qt≠0 — a rational √3, which is impossible.",
-    "role": "Member of the cluster's surd / finitization-boundary thread (vein A, H2 addendum). Imports analysis.Sqrt3Irrational (sqrt3_irrational_Z, no_rational_sqrt3). Reused by stdlib.LatticePolygons (no_lattice_equilateral handles the n=3,6 cases there) and the geometric-thread capstone CrystallographicTrace.",
+    "role": "Member of the cluster's surd / finitization-boundary thread (vein A, H2 addendum). Imports analysis.Sqrt3Irrational (sqrt3_irrational_Z, no_rational_sqrt3). Reused by stdlib.LatticePolygons (no_lattice_equilateral handles the n=3,6 cases there) and geometry.LatticeRegularPolygons; the geometric-thread capstone CrystallographicTrace does not import it.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith Lia QArith", "ToS: analysis.Sqrt3Irrational"],
     "err": {
@@ -10135,7 +10135,7 @@
     "cluster": "stdlib",
     "title": "Perron-Frobenius на 2x2 над Q: золотая матрица, Rayleigh-итерация как phi-процесс",
     "topic": "Концретная теория Перрона-Фробениуса для 2x2-матриц над Q: вводит nonneg/positive-предикаты, золотую матрицу [[1,1],[1,0]] и full-shift [[1,1],[1,1]], и трактует наибольшее собственное значение как процесс рациональных Rayleigh-факторов R_K = <v_K, M v_K>/<v_K,v_K> по степенной итерации, сходящийся к phi.",
-    "role": "Лист stdlib над linalg (MatrixOps/EigenvalueTheory/PowerMethod) + physics (InnerProductSpace/SpinChain/BornRule). Определяет golden_mat, golden_pf_process, golden_pf_step_0..3, golden_discriminant, full_discriminant. Другими файлами не подключается.",
+    "role": "Лист stdlib над linalg (InnerProductSpace/MatrixOps/EigenvalueTheory/PowerMethod). Определяет golden_mat, golden_pf_process, golden_pf_step_0..3, golden_discriminant, full_discriminant. Другими файлами не подключается.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: linalg.PowerMethod"],
     "err": {
@@ -11014,7 +11014,7 @@
     "classical_counterpart": "Классификация субсдвигов конечного типа (SFT) топологической энтропией h_top=ln(lambda_max), дзета-функцией Артина-Мазура (через tr(M^k)) и спектром матрицы перехода; Newton/Girard для tr(M^k). Здесь над Q на 2x2: трёхуровневая решётка инвариантов (след / спектр / орбитальный процесс) с конкретным коллапсом уровней 1 и 2 для 2x2.",
     "title": "Классификация SFT процесс-инвариантами: след (грубо) < спектр < орбитальный процесс, для 2x2 уровни 1=2",
     "topic": "Строит трёхуровневую решётку инвариантов субсдвигов: уровень 0 = след (грубый, два разных SFT с одинаковым следом), уровень 1 = спектр (след,det) (разделяет три примера), уровень 2 = орбитальный процесс tr(M^K); и доказывает рекуррентность Ньютона tr(M^{K+2})=tr*tr-det*tr, из-за чего для 2x2 уровни 1 и 2 совпадают.",
-    "role": "Прикладной process-инвариантный модуль на стыке physics/SFT/dynamical-zeta. Импортирует LinearAlgebra/CauchyReal/physics.*/linalg.*/stdlib.SFTEntropyGeneral/DynamicalZeta/ZetaPeriodicOrbits. Демонстрационный синтез, не несущий хаб.",
+    "role": "Прикладной process-инвариантный модуль на стыке physics/SFT/dynamical-zeta. Импортирует LinearAlgebra/CauchyReal/linalg.*/stdlib.SFTEntropyGeneral/DynamicalZeta/ZetaPeriodicOrbits. Демонстрационный синтез, не несущий хаб.",
     "qed": 12,
     "admitted": 0,
     "axioms": 0,
@@ -11996,7 +11996,7 @@
     "cluster": "stdlib",
     "title": "Topology on process space: weighted metric, cylinders, balls, boundedness",
     "topic": "Puts a finite-stage topology on RealProcess: cylinder neighbourhoods (agree up to N within radius), a 2^-n-weighted partial metric process_dist, balls, and boundedness; proves d(f,f)=0, self in ball/cylinder, and constants bounded.",
-    "role": "Topology layer above ProcessRing (uses Qpow weights from ProcessRefinement, ops from ProcessRing) and SeriesConvergence. Imported by ProcessCompactness, ProcessContinuity and ProcessOperatorF.",
+    "role": "Topology layer above ProcessRing (uses Qpow weights from SeriesConvergence, ops from ProcessRing) and SeriesConvergence. Imported by ProcessCompactness, ProcessContinuity and ProcessOperatorF.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia Qabs Lqa", "ToS: SeriesConvergence", "process.ProcessCore (RealProcess, const_process)", "stdlib.ProcessRing (Qpow via ProcessRefinement)"],
     "err": {
@@ -14728,7 +14728,7 @@
     "cluster": "stdlib",
     "title": "General SFT entropy via tr(M^K): exact integer traces (golden=Lucas, full=2^K), Pade-ln h_K process",
     "topic": "Базовый слой SFT-триптиха: определяет mat_pow и tr_pow для Q-матриц, считает точные целые следы золотого сдвига (1,3,4,7,11 = числа Люка) и полного сдвига (2,4,8 = 2^K), и энтропийный процесс h_K=ln(tr(M^K))/K через рациональную Паде-аппроксимацию ln. Показывает golden<full на K=2.",
-    "role": "Корень SFT-ветки: экспортирует mat_pow, tr_pow, golden_sft, full_sft, h_sft_process и все их следы. Подключается шестью файлами: CFMatrixProduct, DynamicalZeta, LagrangeTheorem, ProcessClassification, SFTClassification, ZetaPeriodicOrbits. Сам импортирует тяжёлый linalg+physics стек (MatrixOps/EigenvalueTheory, QState/SpinChain) и stdlib.LyapunovProcess/EntropyProcess.",
+    "role": "Корень SFT-ветки: экспортирует mat_pow, tr_pow, golden_sft, full_sft, h_sft_process и все их следы. Подключается шестью файлами: CFMatrixProduct, DynamicalZeta, LagrangeTheorem, ProcessClassification, SFTClassification, ZetaPeriodicOrbits. Сам импортирует LinearAlgebra, CauchyReal, linalg-стек (InnerProductSpace/BasisAndMatrices/Orthogonality/MatrixOps/EigenvalueTheory) и stdlib.LyapunovProcess/EntropyProcess.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.LyapunovProcess", "ToS: stdlib.EntropyProcess"],
     "err": {
@@ -18407,7 +18407,7 @@
     "cluster": "stdlib",
     "title": "Подсчёт периодических орбит SFT через tr(Mⁿ): золотой сдвиг=Люка, полный=2ⁿ; примарные орбиты по Мёбиусу",
     "topic": "Для подсдвигов конечного типа (SFT) определяет orbit_count M n := tr(Mⁿ) = |Fix(σⁿ)| и проверяет на двух матрицах: золотой сдвиг даёт числа Люка (2,1,3,4,7), полный 2-сдвиг даёт 2ⁿ (2,2,4,8); примарные орбиты считаются конкретной Мёбиус-инверсией ((tr(M²)−tr(M))/2 и т.п.).",
-    "role": "Часть динамической дзета-нити stdlib (DynamicalZeta, SFTEntropyGeneral). Импортирует тяжёлый стек (LinearAlgebra, physics/*, linalg/*, DynamicalZeta) ради golden_sft/full_sft и tr_pow/golden_tr_*. Подключается ProcessClassification.v.",
+    "role": "Часть динамической дзета-нити stdlib (DynamicalZeta, SFTEntropyGeneral). Импортирует тяжёлый стек (LinearAlgebra, CauchyReal, linalg/*, SFTEntropyGeneral, DynamicalZeta) ради golden_sft/full_sft и tr_pow/golden_tr_*. Подключается ProcessClassification.v.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: linalg.Orthogonality", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.DynamicalZeta"],
     "err": {

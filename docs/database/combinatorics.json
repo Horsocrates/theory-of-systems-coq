@@ -510,7 +510,7 @@
     "classical_counterpart": "Every element x of a finite permutation sigma on {0, ..., n-1} lies on a cycle of positive length k <= n (pigeonhole collision on the n+1 iterates x, sigma(x), ..., sigma^n(x) followed by cancellation via injectivity), with a unique smallest positive period.",
     "title": "Constructive cycle existence and canonical L5/mu cycle length in finite permutations, 0 axioms",
     "topic": "Defines bounded minimal search mu_le P K, list-removal constructive pigeonhole nodup_bounded_length, and finite permutations is_perm sigma n (bounded + injective on [0..n-1]). Extracts colliding indices 0 <= i < j <= n among the n+1 iterates of x, cancels iter_sigma^i by injectivity to prove cycle_exists (1 <= j-i <= n), and defines cycle_length via mu_le, proving total witness extraction cycle_length_some and minimality cycle_length_minimal.",
-    "role": "Root module of the finite-permutation subcluster in src/combinatorics/, imported by CycleDecomposition.v, OrbitMin.v, PermutationFixedPoints.v, PermutationOrder.v, PermutationInvolution.v, and HallsMarriage.v.",
+    "role": "Root module of the finite-permutation subcluster in src/combinatorics/, imported by CycleDecomposition.v, OrbitMin.v, PermutationFixedPoints.v, PermutationOrder.v and PermutationInvolution.v.",
     "qed": 19,
     "admitted": 0,
     "axioms": 0,

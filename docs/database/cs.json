@@ -441,7 +441,7 @@
     "classical_counterpart": "Constructive choice over finite sets is standard; NEW is first_witness as the leftmost-canonical finite selector (generalizing EVT_idx argmax-by-index) - the axiom-free root of the no-AC ladder.",
     "title": "Finite selection without AC: first_witness — a decidable existential yields a computable witness",
     "topic": "The finite base of vein B: a decidable existential over a list returns the FIRST witness (sound, complete, leftmost), giving decidable_list_choice; plus deterministic trajectories of a step function (unique, an R-chain).",
-    "role": "Vein B foundation (finite level). Reused by CountableSelectionFree, DecidableKonig, SelectionWithoutChoiceSynthesis. Generalises the EVT_idx argmax-by-index idea.",
+    "role": "Vein B foundation (finite level). Imported by DecidableKonig, KonigLemma, SelectionWithoutChoiceSynthesis, foundation.FinitelyBranchingAndClosedGames and settheory.NashWilliamsStepPriceAndKleeneBrouwer; CountableSelectionFree does not import it. Generalises the EVT_idx argmax-by-index idea.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat"],
     "err": {
@@ -717,7 +717,7 @@
     "classical_counterpart": "Lawvere's fixed-point theorem (1969) is classical; NEW is nothing in the theorem itself but the systematic identification of THIS repo's diagonals (Cantor/halting/Rice/Tarski/Russell) as its instances.",
     "title": "Lawvere's fixed-point theorem — the categorical ROOT of every diagonal in the repo",
     "topic": "Proves Lawvere's fixed-point theorem (a point-surjection forces every endo a fixed point) and shows the cs diagonals (Cantor, ℕ→ℕ non-enumerable) are its instances — identifying the single root under all role-limits.",
-    "role": "ROOT of vein E. Imports cs.HaltingRoleLimit. Feeds RecursionTheorem (Kleene=Lawvere), TarskiUndefinability, RussellViaLawvere. Imports note (hand-written, moved from the imports field 2026-12-23): cs.HaltingRoleLimit (negb_no_fixpoint).",
+    "role": "ROOT of vein E. Imports cs.HaltingRoleLimit. Feeds RecursionTheorem (Kleene=Lawvere) and RussellViaLawvere, and is imported by BoundaryDichotomy, ComputationModel, OneDiagonal and ReflectionLadder; TarskiUndefinability does not import it. Imports note (hand-written, moved from the imports field 2026-12-23): cs.HaltingRoleLimit (negb_no_fixpoint).",
     "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Bool, Lia", "ToS: cs.HaltingRoleLimit"],
     "err": {

@@ -591,7 +591,7 @@
     "classical_counterpart": "Selecting the least element of a decidable total order (a minimum/fold) is elementary; NEW is only the L5 framing: a deterministic constitutive-order resolve (l5_resolve_gen = fold-min) that is sound/minimal/deterministic, the engine behind argmax-by-index and no-AC selection.",
     "title": "L5 resolution: the deterministic constitutive-order resolve (fold-min)",
     "topic": "A general L5 resolve over a decidable total order (fold-left min), proven sound, minimal, deterministic, with the singleton/specialization lemmas -- the constitutive selection rule behind EVT_idx and the no-AC selection thread.",
-    "role": "Core L5 engine (vein B determinism). Defines DecTotalOrder/l5_resolve_gen. Reused by EVT_idx, Roles, ConstitutionChecking.",
+    "role": "Core L5 engine (vein B determinism). Defines DecTotalOrder/l5_resolve_gen. Imported by ConstitutionChecking, Conversion, FormationRules, foundation.StructuralPath and stdlib TMap/TSearch/TSet/TSort/TTree; EVT_idx and Roles do not import it.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, Arith, Lia", "ToS: TheoryOfSystems_Core_ERR"],
     "err": {
@@ -2366,7 +2366,7 @@
     "classical_counterpart": "Gradient descent convergence for a strongly-convex/quadratic loss via a contraction with rate 1-eta and a geometric error bound is classical; NEW: nothing -- a constructive Q form (the weight iterates Cauchy, loss vanishes, convergence rate, optimal learning rate).",
     "title": "Gradient descent over Q: contraction convergence, optimal learning rate",
     "topic": "A valid learning rate making the update a contraction, the error/weight/loss iterates Cauchy and converging (geometrically), the convergence rate, optimal-lr one-step, and cumulative error.",
-    "role": "Optimization (convergence, vein C). Builds on FixedPoint/Differentiation. Self-contained.", "qed": 18, "admitted": 0, "axioms": 0,
+    "role": "Optimization (convergence, vein C). Imports CauchyReal, RealField, MonotoneConvergence, PowerSeries and SeriesConvergence; FixedPoint is not imported, and Differentiation imports this file.", "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith", "ToS: CauchyReal", "ToS: RealField", "ToS: MonotoneConvergence", "ToS: SeriesConvergence", "ToS: PowerSeries"],
     "err": {"elements": "веса, ошибка, потеря; learning rate.", "roles": "градиентный шаг как сжатие (rate 1−eta); сходимость как role-limit.", "rules": "valid_lr ⟹ contraction; gd_error_cauchy; optimal_lr.", "p4": "градиентный спуск = процесс сжатия (Element-итерации); сходимость к минимуму = role-limit с явной геом. скоростью (опирается на FixedPoint)."},
     "lemmas": [
@@ -2750,7 +2750,7 @@
     "classical_counterpart": "That a sound type system blocks paradoxical self-reference is the design goal; NEW is only the ToS theorems: typing implies level hierarchy/no-self-membership, Russell and the Liar are UNTYPABLE, circular dependencies blocked by typing.",
     "title": "Soundness: typing blocks paradox -- Russell and Liar are untypable",
     "topic": "Typing implies the level hierarchy, P2 and no-self-membership, hence safety; Russell's set and the Liar are untypable; circular dependencies blocked; preservation under P3/subsumption/weakening; type uniqueness; canonical forms.",
-    "role": "Type-theory capstone (paradox blocking via typing, vein E). Imports Typing_Expr/Core_ERR.", "qed": 22, "admitted": 0, "axioms": 0,
+    "role": "Type-theory capstone (paradox blocking via typing, vein E). Imports Core_ERR, IntensionalIdentity, Roles, Judgments, FormationRules, Conversion, Subtyping and UniversePolymorphism; Typing_Expr is not imported.", "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia", "ToS: TheoryOfSystems_Core_ERR", "ToS: UniversePolymorphism", "ToS: IntensionalIdentity", "ToS: Judgments", "ToS: FormationRules", "ToS: Conversion", "ToS: Subtyping", "ToS: Roles"],
     "err": {"elements": "типизированные термы; парадоксальные конструкции (Рассел/Лжец).", "roles": "типизация ⟹ безопасность; парадоксы как НЕтипизуемые.", "rules": "typing ⟹ level hierarchy + no-self-membership; russell_untypable; liar_untypable.", "p4": "★ Рассел и Лжец НЕТИПИЗУЕМЫ — система типов блокирует парадокс структурно (вена E); циркулярные зависимости заблокированы типизацией."},
     "lemmas": [
@@ -3300,7 +3300,7 @@
     "cluster":  "src",
     "title":  "Andre's reflection form of the Catalan number: C_n = C(2n,n) - C(2n,n+1), with explicit reflection involution",
     "topic":  "Derives the second classical closed form of the Catalan number, C_n = C(2n,n) - C(2n,n+1), algebraically equivalent to the cycle-lemma form C(2n,n)/(n+1) from Catalan.v, and exhibits the genuine reflection involution reflect_at (flip steps after an index) with its count-transfer lemmas.",
-    "role":  "Companion to Catalan.v: imports num_dyck, binomial, catalan_explicit_formula, Path/Step and the count_* machinery from it; reused by Catalan_recurrence (Andre form is one of the two forms the recurrence is checked against). Standalone combinatorics, no downstream physics.",
+    "role":  "Companion to Catalan.v: imports num_dyck, binomial, catalan_explicit_formula, Path/Step and the count_* machinery from it; Catalan_recurrence does not import it; not imported by other files. Standalone combinatorics, no downstream physics.",
     "qed":  20,
     "admitted":  0,
     "axioms":  0,

@@ -1349,7 +1349,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Spectral theorem for compact self-adjoint operators (finite-dim over Q)**
 
 - **Topic.** Self-adjoint finite-dim operators over Q, real eigenvalues, an orthogonal eigenbasis, and diagonalization -- the finite-dimensional core of the spectral theorem.
-- **Role.** Functional analysis over Q (spectral theorem, finite-dim). Builds on CompactOperator. Self-contained.
+- **Role.** Functional analysis over Q (spectral theorem, finite-dim). Self-contained: imports only the standard library, CompactOperator is not imported.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ конечномерные самосопряжённые операторы над Q; собственные пары. _Roles:_ спектральная теорема как роль-диагонализация; ортонормальный собственный базис. _Rules:_ самосопряжённый ⟹ вещественные с.з. + ортогональный собственный базис. _P4:_ конечномерная спектральная теорема точна над Q (Element); бесконечномерный компактный случай — role-limit.

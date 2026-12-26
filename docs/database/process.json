@@ -4584,7 +4584,7 @@
     "cluster": "process",
     "title": "Fermions from E/R/R antisymmetry: six-layer synthesis (decomposition -> Pauli -> Grassmann -> gap)",
     "topic": "Pure synthesis file that re-exports results from five upstream E/R/R-fermion files into one bundled theorem: E/R/R Rules split S+A, antisymmetric part gives R(e,e)=0 (Pauli), Grassmann nilpotency, spin-statistics sign, and a positive fermion gap.",
-    "role": "Phase-21 capstone (File 5). Imports ProcessERRSymmetry, ProcessERRFermion, ProcessPauliExclusion, ProcessGrassmann, ProcessLatticeFermion, ProcessERRGaugeSynthesis, ProcessFourPrinciples. Adds NO new content — every proof is `exact <upstream lemma>`. Consumed by ProcessFinalAssessment-style summaries.",
+    "role": "Phase-21 capstone (File 5). Imports ProcessERRSymmetry, ProcessERRFermion, ProcessPauliExclusion, ProcessGrassmann, ProcessLatticeFermion, ProcessERRGaugeSynthesis, ProcessFourPrinciples. Adds NO new content — every proof is `exact <upstream lemma>`. Imported by ProcessStep4Synthesis; ProcessFinalAssessment does not import it.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa List", "ToS: process.ProcessCore", "ToS: process.ProcessERRSymmetry", "ToS: process.ProcessERRFermion", "ToS: process.ProcessPauliExclusion", "ToS: process.ProcessGrassmann", "ToS: process.ProcessLatticeFermion", "ToS: process.ProcessERRGaugeSynthesis", "ToS: process.ProcessFourPrinciples"],
     "err": {
@@ -9849,7 +9849,7 @@
     "cluster": "process",
     "title": "OS1-OS5 axioms on the finite lattice: analyticity/regularity/covariance/reflection-positivity/cluster, all proved",
     "topic": "Connects ReflectionPositivity.v (and friends) to the process framework by stating and discharging the five Osterwalder-Schrader axioms on the finite Q-lattice: OS1 analyticity (trivial, finite polynomials), OS2 bounded correlations, OS3 translation covariance (decay), OS4 reflection positivity (⟨θf,f⟩≥0 at β=1,2), OS5 cluster property, plus the physical energy spectrum (gap/ground/excited positivity) and the capstone OS→Wightman bundle.",
-    "role": "Wave-3/Phase-E2 connector of the OS axiom program; imports ProcessCore + gauge.CharacterTransfer, gauge.ReflectionPositivity, gauge.SpectralGapCorrect, and discharges every OS theorem by exact-ing the underlying gauge lemmas (correlation_bounded, rp_holds_beta_*, os5_at_beta_*, energy_gap_positive_*). Companion to ProcessOS123Connection.v (#899); feeds ProcessWightmanConnection.",
+    "role": "Wave-3/Phase-E2 connector of the OS axiom program; imports ProcessCore + gauge.CharacterTransfer, gauge.ReflectionPositivity, gauge.SpectralGapCorrect, and discharges every OS theorem by exact-ing the underlying gauge lemmas (correlation_bounded, rp_holds_beta_*, os5_at_beta_*, energy_gap_positive_*). Companion to ProcessOS123Connection.v (#899); ProcessWightmanConnection does not import it; not imported by other files.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "process.ProcessCore", "gauge.CharacterTransfer", "gauge.ReflectionPositivity", "gauge.SpectralGapCorrect"],
     "err": {
@@ -15958,7 +15958,7 @@
     "classical_counterpart": "Donoho-Stark discrete uncertainty principle (1989) for DFT / unitary Hadamard matrices. Classical Fourier proofs use C, roots of unity e^(2pi i jk/N), and square roots for L2 norms; HERE proved purely over Q in squared/support form using +-1 Walsh signs.",
     "title": "Exact Donoho-Stark discrete uncertainty principle for Walsh-Hadamard over Q",
     "topic": "Support-size functional on rational signals of length 2^k, discrete Hausdorff-Young and restricted Cauchy-Schwarz bounds, exact Donoho-Stark product/sum uncertainty inequalities, and sharpness on Dirac delta and constant DC signals for all k.",
-    "role": "Completes the harmonic-analysis core of Part VII.2/VII.5 and provides the formal anchor cited in Part XVII.7. Builds on ProcessWalsh.v and ProcessL2.v.",
+    "role": "Completes the harmonic-analysis core of Part VII.2/VII.5 and provides the formal anchor cited in Part XVII.7. Builds on ProcessWalshHadamard.v, ProcessL2CauchySchwarz.v and ProcessL2BesselGeneral.v.",
     "qed": 30,
     "admitted": 0,
     "axioms": 0,

@@ -44,7 +44,7 @@
     "classical_counterpart": "The Chinese Remainder Theorem (existence + uniqueness) and multiplicativity of Euler's totient are classical; NEW: nothing — a constructive nat formalization (modular inverse, CRT bijection => phi multiplicative), 0 axioms.",
     "title": "Chinese Remainder Theorem + multiplicativity of phi",
     "topic": "Modular inverse existence for coprime moduli, CRT existence and uniqueness mod m*n, the CRT pairing bijection, and phi(m*n)=phi(m)*phi(n) for coprime m,n; concrete examples.",
-    "role": "Number theory (CRT). Self-contained (nat). Supplies phi multiplicativity to ArithmeticFunctions.",
+    "role": "Number theory (CRT). Imports numbertheory.ArithmeticFunctions, EulerFermat, EulerTheorem, PrimeFactorization and stdlib.GCD, Primes; proves phi multiplicativity (phi_mult). Imported by numbertheory.DirichletMobiusComplete.",
     "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Bool, Lia, Arith, ArithRing, Permutation", "ToS: stdlib.Primes", "ToS: stdlib.GCD", "ToS: numbertheory.PrimeFactorization", "ToS: numbertheory.ArithmeticFunctions", "ToS: numbertheory.EulerFermat", "ToS: numbertheory.EulerTheorem"],
     "err": {

@@ -6,7 +6,7 @@
     "classical_counterpart": "Fallacy catalogues, hallucination taxonomies and CoT-validation are known in informal logic / AI-safety; NEW is the EXTRACTABLE Coq detector that maps named fallacies AND hallucinations onto ERR/architecture violations and enforces 'valid requires all domains'.",
     "title": "AI fallacy/hallucination detector over ERR: an extractable verifier",
     "topic": "A reasoning verifier checking domain coverage, self-reference and named fallacies (ad hominem, straw man, false dilemma, ...); an LLM-response analyzer; hallucination types mapped to architecture violations with a severity scale; CoT templates; a safety check; quality thresholds; and extractable wrappers for all of it.",
-    "role": "Applied/extractable layer of the reasoning architecture (consumes Architecture_of_Reasoning.v). Self-contained. Vein-E adjacent (fallacy = ERR violation). Imports note (hand-written, moved from the imports field 2026-12-23): ToS_Arch: Architecture_of_Reasoning (local).",
+    "role": "Applied/extractable layer of the reasoning architecture. Self-contained: imports only the standard library. Vein-E adjacent (fallacy = ERR violation). Imports note (hand-written, moved from the imports field 2026-12-23): ToS_Arch: Architecture_of_Reasoning (local). 2026-12-26: by the code the file does not import Architecture_of_Reasoning.v.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Init.Nat, Lists.List, Bool.Bool, Strings.String, Arith.PeanoNat, micromega.Lia, ExtrOcamlBasic, ExtrOcamlString, ExtrOcamlNatInt"],
     "err": {
@@ -290,7 +290,7 @@
     "classical_counterpart": "Individual paradox resolutions (Tarski on the Liar, type theory on Russell, Carroll's regress) are known; NEW is the UNIFIED dissolution of 46 catalogued paradoxes via one mechanism — structural paradoxes are self-referential level confusions, all dissolvable; defective ones require rejection; non-paradoxes admit a solution.",
     "title": "Paradox dissolution: 46 paradoxes, one mechanism (structural = self-referential level confusion)",
     "topic": "A 46-paradox catalogue split into structural(13)/defective(25)/non-paradox(8); the proven counts; all 46 dissolvable; structural paradoxes proven self-referential (Liar malformed, Russell invalid, Carroll's tortoise demand illegitimate); the level-confusion diagnosis; ERR mapping; and LLM paradox patterns shown to be structural.",
-    "role": "Vein-E flagship of the reasoning architecture: the unified paradox-dissolution engine. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): ToS_Arch: Architecture_of_Reasoning (local).",
+    "role": "Vein-E flagship of the reasoning architecture: the unified paradox-dissolution engine. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): ToS_Arch: Architecture_of_Reasoning (local). 2026-12-26: by the code the file imports only the standard library, not Architecture_of_Reasoning.v.",
     "qed": 29, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Init.Nat, Lists.List, Bool.Bool, Arith.PeanoNat, micromega.Lia"],
     "err": {
