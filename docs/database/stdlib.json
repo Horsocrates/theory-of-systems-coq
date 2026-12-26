@@ -1990,7 +1990,7 @@
     "cluster": "stdlib",
     "title": "Prefix-free codes & Kraft equality over Q: concrete code-trees, Σ2^{-l}=1",
     "topic": "Binary code-trees with per-leaf depth (= code length), the Kraft sum Σ2^{-depth} computed exactly over Q, verified =1 on a 2-symbol and a 4-symbol optimal tree, plus the average length 7/4 for {1/2,1/4,1/8,1/8}.",
-    "role": "Module in src/stdlib/compression/ (companion to VerifiedQuantization.v). Self-contained: imports only Stdlib QArith/List; nothing in the catalogued repo reuses it. Information-theory exposition. By the code on 2026-12-26: no ToS imports; imported by information.CodeTreeLimit, information.HuffmanOptimalityAndShannonKolmogorov and CompressionSynthesis.",
+    "role": "Module in src/stdlib/compression/ (companion to VerifiedQuantization.v). Self-contained: imports only Stdlib QArith/List. Information-theory exposition. By the code on 2026-12-26: no ToS imports; imported by information.CodeTreeLimit, information.HuffmanOptimalityAndShannonKolmogorov and CompressionSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa"],
     "err": {
@@ -9129,7 +9129,7 @@
     "cluster": "stdlib",
     "title": "Monads as computation patterns: bundled Monad record + Option/List/Result instances, laws proven",
     "topic": "A clean Coq formalization of monads: a Monad record bundling type constructor, return, bind, an extensional equality with its equivalence proofs, and the three monad laws; derived Kleisli composition and fmap; three concrete instances (Option, List, Result-over-nat) with all laws discharged; Kleisli associativity/identities, functor (map) laws, and concrete bind computations.",
-    "role": "Standard-library data-structure file in stdlib root (Batch 4). Imports TheoryOfSystems_Core_ERR (header E/R/R framing only) and stdlib.TOption (TResult/TOk/TErr). Provides a reusable Monad abstraction. No further reuse within the catalogued set. By the code on 2026-12-26: imports TheoryOfSystems_Core_ERR and TOption; imported by category.AdjunctionCompleteness.",
+    "role": "Standard-library data-structure file in stdlib root (Batch 4). Imports TheoryOfSystems_Core_ERR (header E/R/R framing only) and stdlib.TOption (TResult/TOk/TErr). Provides a reusable Monad abstraction. By the code on 2026-12-26: imports TheoryOfSystems_Core_ERR and TOption; imported by category.AdjunctionCompleteness.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Lists.List Bool.Bool", "ToS: TheoryOfSystems_Core_ERR", "stdlib.TOption"],
     "err": {
@@ -11380,7 +11380,7 @@
     "classical_counterpart": "Left/midpoint Riemann sum on [0,1] approximating the definite integral; the integral of a constant c over [0,1] is c. NEW: nothing mathematical — only that the partition has S K subintervals of width 1/(S K) with exact rational evaluation, and integration is presented as a process indexed by the refinement level K (no limit taken).",
     "title": "Integration as a process: rational Riemann sum on [0,1], constants integrate exactly",
     "topic": "Defines riemann_sum_01 (a recursive rational Riemann sum over a uniform partition of [0,1] into S K cells) and process_integral_01 f K := riemann_sum_01 f K K, then verifies on constants: integral of 1 is 1 at refinement levels K=0,1,2 and integral of 2 is 2, integral of 0 is 0.",
-    "role": "Applied file in the process numerics family; imports process.ProcessCore (for the RealProcess/Q ambient). No in-cluster file is shown reusing it; it is an exemplar of 'definite integral = refinement-indexed process'. By the code on 2026-12-26: imports process.ProcessCore; imported by ProcessMeasureSynthesis.",
+    "role": "Applied file in the process numerics family; imports process.ProcessCore (for the RealProcess/Q ambient). It is an exemplar of 'definite integral = refinement-indexed process'. By the code on 2026-12-26: imports process.ProcessCore; imported by ProcessMeasureSynthesis.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "ToS: process.ProcessCore"],
     "err": {
@@ -11419,7 +11419,7 @@
     "classical_counterpart": "The Coulomb / Newtonian 1/r potential V=-alpha/r, here relabeled as a Schwarzschild-type lattice potential. NEW: nothing physical — the file's own header says 'Coulomb = Schwarzschild relabeled'; it merely evaluates -alpha/r on a discrete shell lattice and observes the innermost-shell value is the FINITE -alpha (the lattice has no r=0 site), i.e. it dodges, not resolves, the continuum 1/r singularity.",
     "title": "Lattice Coulomb potential over Q: -alpha/r on shells, finite innermost value (no r=0 singularity)",
     "topic": "Defines coulomb_potential_lattice alpha ell k := -alpha/shell_radius(ell,k) on a discrete shell lattice (reusing shell_radius from the Schwarzschild-Regge process module) and shows it is finite at the innermost shell (= -alpha), takes -1/10 and -1/100 at shells 9 and 99, weakens with radius, and deepens toward the core.",
-    "role": "Applied bridge file: imports process.ProcessCore, process.ProcessSchwarzschildRegge (shell_radius), stdlib.ProcessOperatorF and stdlib.ProcessDiscreteOperator to assemble a discrete Schrodinger operator coulomb_schrodinger_lattice and a hydrogen_process_lattice. Demonstrates Coulomb as a relabeling of the Schwarzschild lattice; no in-cluster reuse shown. By the code on 2026-12-26: imported by ProcessEmergentQuantization.",
+    "role": "Applied bridge file: imports process.ProcessCore, process.ProcessSchwarzschildRegge (shell_radius), stdlib.ProcessOperatorF and stdlib.ProcessDiscreteOperator to assemble a discrete Schrodinger operator coulomb_schrodinger_lattice and a hydrogen_process_lattice. Demonstrates Coulomb as a relabeling of the Schwarzschild lattice. By the code on 2026-12-26: imported by ProcessEmergentQuantization.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "ToS: process.ProcessCore", "ToS: process.ProcessSchwarzschildRegge", "ToS: stdlib.ProcessOperatorF", "ToS: stdlib.ProcessDiscreteOperator"],
     "err": {
@@ -14626,7 +14626,7 @@
     "classical_counterpart": "Standard abstract algebra: the ring axioms and elementary consequences (0·x=0, (−x)·y=−(x·y), (−x)(−y)=xy, right distributivity) and the field axioms with multiplicative cancellation; Z is a commutative ring, Q is a field. Entirely textbook (Dummit-Foote ch.7); the only ToS flavour is the E/R/R header naming +→CombiningOp, *→ScalingOp and the status enum zero|nonzero|unit|zero_divisor (the enum is described in the header but NOT formalized in the file).",
     "title": "Rings and fields as ToS systems over a Group carrier; Z ring + Q field instances",
     "topic": "Builds a setoid Ring record (additive Group + commutative multiplicative monoid + left distributivity) and a Field record (ring + inverse on nonzeros), derives the standard ring/field consequences, and instantiates Z as a ring and Q as a field with multiplicative cancellation.",
-    "role": "Tier-2b algebra file in stdlib. Imports GroupTheory (reuses the Group record and its Z_add_group / Q_add_group instances + cancellation lemmas g_cancel_l, g_unique_inv, g_inv_inv). Provider of Ring/Field abstractions; no catalogued file in this batch reuses it. By the code on 2026-12-26: imports GroupTheory; imported by 12 files, among them algebra.FieldCbrt2, algebra.FieldQ23, algebra.GaloisCorrespondenceQ23, algebra.KroneckerTowerQuintic, algebra.PrimeField, algebra.QuadraticExtension.",
+    "role": "Tier-2b algebra file in stdlib. Imports GroupTheory (reuses the Group record and its Z_add_group / Q_add_group instances + cancellation lemmas g_cancel_l, g_unique_inv, g_inv_inv). Provider of Ring/Field abstractions. By the code on 2026-12-26: imports GroupTheory; imported by 12 files, among them algebra.FieldCbrt2, algebra.FieldQ23, algebra.GaloisCorrespondenceQ23, algebra.KroneckerTowerQuintic, algebra.PrimeField, algebra.QuadraticExtension.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa ZArith Lia", "ToS: GroupTheory"],
     "err": {

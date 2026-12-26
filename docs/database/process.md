@@ -2963,7 +2963,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Imports.** Stdlib: QArith QArith.Qabs Lia ZArith Lqa; process.ProcessCore; process.ProcessSchwarzschildRegge
 - **E/R/R.** _Elements:_ четыре конкретных радиуса r=15,20,30,50 (как Q); точные рациональные значения V_eff в них. _Roles:_ V_eff(r) = роль-наблюдаемая (эффективный потенциал) пробной частицы на фоне Шварцшильда; знак и порядок значений = производные роли. _Rules:_ V_eff = -1/r + 25/(2r^2) - 25/r^3 (M=1,L=5); вычисление field; сравнения через Qlt/lia. _P4:_ потенциал в каждой выбранной точке — конечно вычислимая Element-величина (field даёт точное Q); экстремум/ISCO как предел НЕ берётся — лишь дискретная выборка четырёх радиусов, поэтому 'минимум' только намекается порядком, не доказан.
 - **Classical counterpart.** The Schwarzschild effective potential V_eff(r) = -M/r + L^2/(2r^2) - M L^2/r^3 governing geodesics around a black hole (GR test-particle orbits, the standard ISCO / photon-sphere analysis) is classical; here it is only sampled at four fixed radii r=15,20,30,50 with M=1, L=5, proving exact rational values and a few orderings — NO orbit dynamics, NO extremum derivation.
-- **Tags.** gravity, schwarzschild, effective-potential, geodesics, Q-arithmetic, sampling, P4, leaf
+- **Tags.** gravity, schwarzschild, effective-potential, geodesics, Q-arithmetic, sampling, P4
 - **Notes.** Header STATUS '10 Qed' matches actual Qed = 10 — no drift. Internal Definition v1_theorem_count := 10 agrees. Own axioms/Parameters: 0.
 
 **Lemmas (12):**
@@ -3969,7 +3969,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`mod_hi`** - Несущая арифметическая лемма шага: для индекса верхней половины i mod n = i-n (Nat.Div0.mod_add + mod_small). Нужна, чтобы выровнять индексацию матрицы Адамара had(S k) на половинах с рекурсивным аргументом (i - pow2 k'). Чистая plumbing над nat-модулем. _(nat-mod, indexing, plumbing)_
 
 **Uniqueness - score 3 (new-framing).** Классическое тождество 'быстрое Уолш-Адамар = матричное преобразование' строго доказано над Q (0 акс) внутри процессной L2-обвязки: 'fast = process' сделано точным равенством значений.
-> _Caveat:_ FWHT/Sylvester-бабочка и её эквивалентность матрице полностью классичны; над Q (без C/нормировки). Доказано лишь равенство ЗНАЧЕНИЙ — операционный выигрыш O(N log N) (смысл слова 'fast') НЕ формализован (заявлен frontier). Файл — финальный лист Walsh-линии, не хаб (header 2 Qed = факт).
+> _Caveat:_ FWHT/Sylvester-бабочка и её эквивалентность матрице полностью классичны; над Q (без C/нормировки). Доказано лишь равенство ЗНАЧЕНИЙ — операционный выигрыш O(N log N) (смысл слова 'fast') НЕ формализован (заявлен frontier). Файл — не хаб (header 2 Qed = факт).
 
 ---
 
@@ -9042,7 +9042,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 **Systems of ODEs & order reduction as a vector process over Q; explicit-Euler harmonic oscillator**
 
 - **Topic.** Defines vector (forward) Euler on a state pair (y,v) in Q×Q, reduces a 2nd-order equation y''=g(t,y,y') to the first-order system y'=v, v'=g, and computes concrete harmonic-oscillator stages (y''=-y) showing the explicit-Euler energy y²+v² drifting upward off the grid.
-- **Role.** Standalone batch-A file of the ODE-as-process line (Part VIII): imports only Stdlib QArith/ZArith/Lia, no ToS deps; self-contained, not (yet) reused by other catalogued process files. Companion to single-step Euler / Cauchy-real ODE files.
+- **Role.** Standalone batch-A file of the ODE-as-process line (Part VIII): imports only Stdlib QArith/ZArith/Lia, no ToS deps; self-contained. Companion to single-step Euler / Cauchy-real ODE files. By the code on 2026-12-26: no ToS imports; imported by ProcessEulerCayleyUnification and ProcessODELinearLaws.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith ZArith Lia
 - **E/R/R.** _Elements:_ пара рациональных (y_n,v_n)∈ℚ×ℚ на каждой стадии (L1+P4); конкретные стадии при y0=1,v0=0,h=1/10. _Roles:_ (y,v) = роль-состояние; v=y' = роль-расширение, понижающая порядок 2→1; E=y²+v² = роль-инвариант (дрейфует на сетке); h = роль-разрешение. _Rules:_ векторный шаг Эйлера (y,v)↦(y+h·f₁, v+h·f₂); редукция y''=g ⟺ (y'=v, v'=g); осциллятор y''=−y ⟺ (y'=v,v'=−y). _P4:_ система/высший порядок = совместный ВЕКТОРНЫЙ процесс на ℚⁿ; редукция порядка = введение скорости как РОЛИ (расширение пространства состояний), не трюк; завершённая траектория (cos,sin) и точное сохранение энергии — роль-пределы, НЕ Элементы (как e в batch C).
