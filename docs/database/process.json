@@ -3176,7 +3176,7 @@
       "claim": "Шварцшильдов эффективный потенциал вычислен точно над Q в четырёх радиусах с машинно-проверенным немонотонным порядком (углубление, затем рост).",
       "caveat": "Классический V_eff GR; здесь только 4 сэмпла при M=1,L=5, без динамики орбит и без вывода экстремума/ISCO — 'минимум' лишь намекается порядком. M,L — фиксированные входы. Заголовок '10 Qed' совпадает с фактом (без дрейфа)."
     },
-    "tags": ["gravity", "schwarzschild", "effective-potential", "geodesics", "Q-arithmetic", "sampling", "P4", "leaf"],
+    "tags": ["gravity", "schwarzschild", "effective-potential", "geodesics", "Q-arithmetic", "sampling", "P4"],
     "notes": "Header STATUS '10 Qed' matches actual Qed = 10 — no drift. Internal Definition v1_theorem_count := 10 agrees. Own axioms/Parameters: 0."
   },
   {
@@ -4218,7 +4218,7 @@
       "score": 3,
       "level": "new-framing",
       "claim": "Классическое тождество 'быстрое Уолш-Адамар = матричное преобразование' строго доказано над Q (0 акс) внутри процессной L2-обвязки: 'fast = process' сделано точным равенством значений.",
-      "caveat": "FWHT/Sylvester-бабочка и её эквивалентность матрице полностью классичны; над Q (без C/нормировки). Доказано лишь равенство ЗНАЧЕНИЙ — операционный выигрыш O(N log N) (смысл слова 'fast') НЕ формализован (заявлен frontier). Файл — финальный лист Walsh-линии, не хаб (header 2 Qed = факт)."
+      "caveat": "FWHT/Sylvester-бабочка и её эквивалентность матрице полностью классичны; над Q (без C/нормировки). Доказано лишь равенство ЗНАЧЕНИЙ — операционный выигрыш O(N log N) (смысл слова 'fast') НЕ формализован (заявлен frontier). Файл — не хаб (header 2 Qed = факт)."
     },
     "tags": ["process", "walsh-hadamard", "fast-transform", "butterfly", "new-framing", "rational"]
   },
@@ -9619,7 +9619,7 @@
     "cluster": "process",
     "title": "Systems of ODEs & order reduction as a vector process over Q; explicit-Euler harmonic oscillator",
     "topic": "Defines vector (forward) Euler on a state pair (y,v) in Q×Q, reduces a 2nd-order equation y''=g(t,y,y') to the first-order system y'=v, v'=g, and computes concrete harmonic-oscillator stages (y''=-y) showing the explicit-Euler energy y²+v² drifting upward off the grid.",
-    "role": "Standalone batch-A file of the ODE-as-process line (Part VIII): imports only Stdlib QArith/ZArith/Lia, no ToS deps; self-contained, not (yet) reused by other catalogued process files. Companion to single-step Euler / Cauchy-real ODE files.",
+    "role": "Standalone batch-A file of the ODE-as-process line (Part VIII): imports only Stdlib QArith/ZArith/Lia, no ToS deps; self-contained. Companion to single-step Euler / Cauchy-real ODE files. By the code on 2026-12-26: no ToS imports; imported by ProcessEulerCayleyUnification and ProcessODELinearLaws.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith ZArith Lia"],
     "err": {
