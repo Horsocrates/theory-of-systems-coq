@@ -2416,7 +2416,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **ERR-Wilson bridge over Q: ERR path-sum = scaled Wilson action**
 
 - **Topic.** A gauge config, a 2cos approximation, an ERR path-sum-2 and scaled ERR/Wilson actions, agreement at N=0/1/2 (vacuum both zero, ERR equals Wilson), 2cos even/zero/bounded, and 2-2cos.
-- **Role.** ERR-machinery leaf (ERR<->Wilson action, with ERRComputationBridge). Links to gauge/. Self-contained.
+- **Role.** ERR-machinery leaf (ERR<->Wilson action). Links to gauge/. Self-contained.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, Lqa, List
 - **E/R/R.** _Elements:_ калибровочная конфигурация; ERR path-sum; Wilson-действие. _Roles:_ ERR path-sum = роль (= масштаб. Wilson-действие). _Rules:_ err_equals_wilson_N1; err_equals_wilson_N2; two_minus_two_cos. _P4:_ конечные конфигурации над Q (Element); ERR path-sum = масштабированное Wilson-действие на N=0/1/2.
@@ -2432,7 +2432,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Key lemmas (deep):**
 
-- **`err_equals_wilson_N2`** - ERR path-sum РАВЕН масштабированному Wilson-действию (2−2cos плакета) на конкретных размерах N=0/1/2 над Q — мост ERR-онтологии к решёточной калибровке (gauge/). Делает ERR вычислимо эквивалентной стандартному действию. Ср. ERRComputationBridge. _(ERR, wilson, action, lattice)_
+- **`err_equals_wilson_N2`** - ERR path-sum РАВЕН масштабированному Wilson-действию (2−2cos плакета) на конкретных размерах N=0/1/2 над Q — мост ERR-онтологии к решёточной калибровке (gauge/). Делает ERR вычислимо эквивалентной стандартному действию. _(ERR, wilson, action, lattice)_
 
 **Uniqueness - score 2 (methods).** Мост ERR-Wilson над Q: ERR path-sum = масштабированное Wilson-действие (2−2cos) на N=0/1/2.
 > _Caveat:_ Wilson-действие стандартно; вклад — отождествление с ERR path-sum, не новый результат калибровки.
@@ -2460,7 +2460,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Key lemmas (deep):**
 
-- **`eta_as_transport_asymmetry`** - eta (барионная асимметрия) выводится из Jarlskog как асимметрия переноса: CP требует 3 поколений (two_gen_no_cp), Jarlskog положителен над Q. Стандартная физика бариогенезиса (ср. BaryonFromFoundation/BaryogenesisTransport). _(baryogenesis, jarlskog, eta, cp)_
+- **`eta_as_transport_asymmetry`** - eta (барионная асимметрия) выводится из Jarlskog как асимметрия переноса: CP требует 3 поколений (two_gen_no_cp), Jarlskog положителен над Q. Стандартная физика бариогенезиса (ср. BaryogenesisTransport). _(baryogenesis, jarlskog, eta, cp)_
 
 **Uniqueness - score 2 (methods).** Eta из решётки над Q: барионная eta из Jarlskog-асимметрии переноса, CP из 3 поколений.
 > _Caveat:_ CP из 3 поколений и eta из Jarlskog стандартны; Q-инстанс без нового содержания.
@@ -2603,7 +2603,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Key lemmas (deep):**
 
-- **`every_descent_terminates_in_framework`** - Всякий спуск (kappa, eta) терминирует в «полу» фреймворка (неприводимые аксиомы, P4 в обоих) над Q — узел-синтез, фиксирующий, что обоснования сходятся к конечному неприводимому ядру. Связь с FoundationNamedFloor/FrameworkConvergence. _(framework, convergence, floor, irreducible)_
+- **`every_descent_terminates_in_framework`** - Всякий спуск (kappa, eta) терминирует в «полу» фреймворка (неприводимые аксиомы, P4 в обоих) над Q — узел-синтез, фиксирующий, что обоснования сходятся к конечному неприводимому ядру. _(framework, convergence, floor, irreducible)_
 
 **Uniqueness - score 2 (methods).** Сходимость фреймворка над Q: всякий спуск (kappa/eta) терминирует в неприводимом полу (P4 в обоих).
 > _Caveat:_ Внутренний узел сходимости обоснований; систематизация, не новый результат.
@@ -2631,7 +2631,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Key lemmas (deep):**
 
-- **`three_are_one`** - Декогеренция, демпфирование и сжатие — один и тот же gamma-распад (three_are_one) над Q, дающий квантово-классический спектр. Узел-синтез аналогии (ср. ERRBijections, decoherence/, crown/). Переобрамление, не вывод. _(gamma, decoherence, damping, compression)_
+- **`three_are_one`** - Декогеренция, демпфирование и сжатие — один и тот же gamma-распад (three_are_one) над Q, дающий квантово-классический спектр. Узел-синтез аналогии (ср. decoherence/, crown/). Переобрамление, не вывод. _(gamma, decoherence, damping, compression)_
 
 **Uniqueness - score 2 (new-framing).** Унификация gamma над Q: декогеренция=затухание=сжатие (один gamma-распад), квантово-классический спектр.
 > _Caveat:_ Аналогия декогеренция/затухание/сжатие известна; вклад — её Q-объединение (three_are_one), не новый результат.
@@ -3568,7 +3568,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Key lemmas (deep):**
 
-- **`kappa_one_extra`** - ЧЕСТНАЯ цепь постулатов: kappa — ОДИН дополнительный постулат, D4 — ноль лишних, стабильность несёт P4 над Q. Калибровка против over-claim: явно фиксирует, что kappa постулирована (ср. KappaPositReduction, FoundationNamedFloor). _(honesty, kappa, posit-chain)_
+- **`kappa_one_extra`** - ЧЕСТНАЯ цепь постулатов: kappa — ОДИН дополнительный постулат, D4 — ноль лишних, стабильность несёт P4 над Q. Калибровка против over-claim: явно фиксирует, что kappa постулирована (ср. KappaPositReduction). _(honesty, kappa, posit-chain)_
 
 **Uniqueness - score 2 (methods).** Цепь фреймворка kappa над Q: kappa = +1 постулат, D4 = 0 лишних, стабильность несёт P4 — честная фиксация.
 > _Caveat:_ Внутренний posit-аудит; ценность — честная фиксация постулата kappa, не вывод.
@@ -3887,7 +3887,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ фазы L5 (дуальность/сохранение/энергия/разрешение). _Roles:_ узел-синтез: фазы L5 согласованы. _Rules:_ L5_phases_grand_synthesis; phases_consistent. _P4:_ конечные фазы (Element); агрегат фаз L5.
 - **Classical counterpart.** No classical counterpart — a synthesis node tying the L5 'phases' (duality, conservation, energy, resolution) into one consistent statement.
 - **Tags.** foundation, L5, synthesis, exposition
-- **Notes.** 09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 219-а): слова приведены к формулам на 11 строках. Что держат формулы: четыре отдельных факта, по одному под каждым именем фазы — фаза 3: у типа SynthAspect два конструктора, и они различны; фаза 4: synth_conserved f K0 говорит, что f истинна начиная с K0 (пример — постоянная истина); фаза 5: сложение рациональных чисел коммутативно, a + 0 сохраняет различие; фаза 6: synth_resolve возвращает голову списка. Файлы с этими именами (VoidLogicDuality.v, L5_Conservation.v, EnergyFromContent.v, L5_StructurePreservation.v, L5_ResolutionGeneral.v) не подключены: четыре определения местные. L5_phases_grand_synthesis — конъюнкция четырёх фактов, ни один не используется для другого. Первый конъюнкт synth_conserved покрыт вторым (synth_conserved_iff). synth_ph6_resolution_deterministic имеет вид x = x. phases_consistent: первая посылка не используется, заключение — вычисление, верное без посылок (phases_consistent_needs_no_premise). Что фазы согласованы и ни одна не противоречит другой — чтение комментариев. Qed 8 → 10, все 10 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора.
+- **Notes.** 09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 219-а): слова приведены к формулам на 11 строках. Что держат формулы: четыре отдельных факта, по одному под каждым именем фазы — фаза 3: у типа SynthAspect два конструктора, и они различны; фаза 4: synth_conserved f K0 говорит, что f истинна начиная с K0 (пример — постоянная истина); фаза 5: сложение рациональных чисел коммутативно, a + 0 сохраняет различие; фаза 6: synth_resolve возвращает голову списка. Файлы с этими именами (VoidLogicDuality.v, L5_Conservation.v, EnergyFromContent.v, L5_StructurePreservation.v, L5_ResolutionGeneral.v) не подключены: четыре определения местные. L5_phases_grand_synthesis — конъюнкция четырёх фактов, ни один не используется для другого. Первый конъюнкт synth_conserved покрыт вторым (synth_conserved_iff). synth_ph6_resolution_deterministic имеет вид x = x. phases_consistent: первая посылка не используется, заключение — вычисление, верное без посылок (phases_consistent_needs_no_premise). Что фазы согласованы и ни одна не противоречит другой — чтение комментариев. Qed 8 → 10, все 10 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора. 26.12.2026: файлы VoidLogicDuality.v и EnergyFromContent.v сняты (ответы автора 682-А и 683-А); три других названных файла на месте и по-прежнему не подключены.
 
 **Lemmas (3):**
 
@@ -5405,7 +5405,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Every physical process = three E/R/R formulas: one record, seven toy instantiations**
 
 - **Topic.** PhysicalProcess record (pp_evolve=Rules, pp_spectrum=Roles, pp_ground=Elements) instantiated for Sound/Light/QM/Thermal/Casimir/Gravity/SM on tiny graphs; lemmas verify ground states, Born=1/4, Casimir ZPE=4, SU(3)=8 generators.
-- **Role.** Generic schema reused by ObserverCompressor.v (pp_energy, impulse_pp). Self-contained (QArith). June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). (pp_well_formed Definition was always-true; now by-type form.)
+- **Role.** Generic schema (pp_energy, impulse_pp); imported by crown/CompressionIsPhysics.v. Self-contained (QArith). June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). (pp_well_formed Definition was always-true; now by-type form.)
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Bool, Lqa
 - **E/R/R.** _Elements:_ PhysicalProcess record; 7 инстансов (Sound..SM); pp_energy. _Roles:_ R(Rules)=ур-ние движения; R(Roles)=спектральное разложение; E=поле на графе. _Rules:_ порождающий порядок Rules→Roles→Elements; одна запись, разные параметры. _P4:_ каждый физпроцесс = три E/R/R формулы на конечном графе (Element); 7 доменов = одна структура.
@@ -5598,7 +5598,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Posit floor: the whole SM structure rides on exactly 5 named posits**
 
 - **Topic.** Assembles GaugePositReduction and GenerationsPositReduction into one named floor sm_floor = {Classic, P4, L1NoRep, L4Min, Reflexive}; generations reuse L4-minimality (no new posit); a new honesty tier rides_on_named_floor refines the vague rides_on_model.
-- **Role.** Builds on foundation.GaugePositReduction (gauge_unique, Just, n_posits) and foundation.GenerationsPositReduction (generations_unique). Capstone of the 'weakness #1' audit arc; pairs with FoundationAudit and ReductionAtlasSynthesis.
+- **Role.** Builds on foundation.GaugePositReduction (gauge_unique, Just, n_posits) and foundation.GenerationsPositReduction (generations_unique). Capstone of the 'weakness #1' audit arc; pairs with ReductionAtlasSynthesis.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List Arith Lia; ToS: foundation.GaugePositReduction, foundation.GenerationsPositReduction
 - **E/R/R.** _Elements:_ перечисление NamedPosit; sm_floor; собранные кирпичи (gauge_just, exactly3_just); счёт. _Roles:_ названный пол (framework 2 + структурные 3) = явный честный пол; переиспользование L4Min = экономия постулатов. _Rules:_ вся структура СМ едет на 5 названных постулатах; rides_on_named_floor уточняет rides_on_model. _P4:_ закрытие != обнуление; вся структура -> 5 названных постулатов (не сыпь, не «модель»); дно Мюнхгаузена явно и сосчитано (=5, не ноль).
@@ -6371,7 +6371,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Single coupling source => C cancels => sin^2 theta_W = 3/13 (vs free in SM)**
 
 - **Topic.** Shows that if g^2=C/3 and g'^2=C/10 come from ONE graph (one budget C), then sin^2=(C/10)/(C/3+C/10)=3/13 independent of C; if from independent C1,C2 the ratio is free.
-- **Role.** Self-contained (QArith). One of the sin^2=3/13 cluster (SpectralSectors, StableDimension, ThetaFromL2L3, WeinbergAngleDerivation, SinThetaWDerivationStatus).
+- **Role.** Self-contained (QArith). One of the sin^2=3/13 cluster (StableDimension, ThetaFromL2L3, WeinbergAngleDerivation, SinThetaWDerivationStatus).
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ бюджет связи C; sin^2 из C; размерности 3,10. _Roles:_ единый источник => C1=C2 => sin^2 не зависит от C; разные источники => sin^2 свободен. _Rules:_ sin2_from_C C 3 10 == 3/13 для любого C>0; sin2_independent зависит от отношения C1/C2. _P4:_ конечная рациональная проверка: C сокращается алгебраически. P4-нагрузка минимальна — это арифметика сокращения, а не вывод размерностей 3 и 10.
@@ -6629,7 +6629,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Why D_spatial = 3 (stability vs SU(2)) => D=4, kappa=1/10, sin^2 theta_W = 3/13**
 
 - **Topic.** Pinches D_spatial=3 between orbital stability / hydrogen bound states (D<=3) and SU(2) needing D>=3, so D_spacetime=4; then derives n_metric=D(D+1)/2=10, kappa=1/10, r=3/10, sin^2=3/13.
-- **Role.** Self-contained (QArith/Lia). Source of D=4 and the kappa/sin^2 chain reused by StabilityDimensionSynthesis and the broader sin^2=3/13 cluster.
+- **Role.** Self-contained (QArith/Lia). Source of D=4 and the kappa/sin^2 chain; imported by DimensionPositReduction.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ stable_orbits; min_dim_for_SU2; D_spacetime_derived; n_metric; kappa; sin^2. _Roles:_ орбитальная стабильность => D<=3; SU(2) => D>=3; => D_spatial=3 уникально. _Rules:_ D_spatial=3, D_spacetime=4, n_metric=10, kappa=1/10, r=3/10, sin^2=3/13. _P4:_ конечный целочисленный вывод D=3 из зажима двух условий. P4-нагрузка: stable_orbits и SU(2)-нужда заданы как ПРЕДИКАТЫ (D<=3 / >=3), а не доказаны из динамики; следствия kappa/sin^2 = арифметика над предположенными целыми.
@@ -7215,7 +7215,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Vacuum energy > 0 is structurally necessary; the CC is a process, not a constant**
 
 - **Topic.** vacuum_energy(K)=1/(1+K) proved >0, never 0, decreasing; distinction requires energy; cc_process is not constant (cc(0)!=cc(1)) and decreases; Lambda determined by scale not fine-tuning; energy is rational (Q not R); no UV divergence (max at K=0).
-- **Role.** Foundation file 7/9; defines vacuum_energy/cc_process reused by VacuumIsAntigravity.v and VacuumFromTransfer.v. Imports foundation.Distinction. The CC-problem dissolution narrative.
+- **Role.** Foundation file 7/9; defines vacuum_energy/cc_process; imported by ArrowFromDistinction.v and LambdaPrediction.v. Imports foundation.Distinction. The CC-problem dissolution narrative.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia Lqa List; ToS: foundation.Distinction
 - **E/R/R.** _Elements:_ процесс вакуумной энергии vacuum_energy(K); космологическая 'константа' cc_process. _Roles:_ различие требует энергии; плоское пространство (Lambda=0) невозможно; CC = процесс по K. _Rules:_ vacuum_always_positive; vacuum_never_zero; cc_not_constant; lambda_determined_by_scale. _P4:_ все физ. величины = Q (не завершённые R); E_vac>0 следует из минимум-1-различия; CC = процесс (потенциальная, не актуальная константа); нет UV-расходимости (макс при K=0).
@@ -7939,10 +7939,10 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **2n² ДОКАЗАНО как счёт (Σ_{l<n} 2(2l+1) = 2n²), вход (n,l,m,s)-структура ИМЕНОВАН**
 
 - **Topic.** Σ нечётных = n² (orientations_sum), ёмкость оболочки = 2n² (shell_capacity_2n2), литеральное пространство состояний (l,m,s) длины 2n² (shell_states_count), |m|≤l (m_values_bounded), инстансы 2/8/18/32, 1s-оболочка литерально.
-- **Role.** Закрывает аудит-флаг «2n² = ЗАЯВЛЕНО, не доказано» (ApplicationsAudit определял shell_capacity как 2n²; здесь СЧИТАЕТСЯ). Вход назван: башня l<n — водородная структура (физика), НЕ из различения; ×2 спина = L2-бинарность (единственная ToS-точка). Self-contained (Arith/List/ZArith).
+- **Role.** Закрывает аудит-флаг «2n² = ЗАЯВЛЕНО, не доказано»: здесь 2n² СЧИТАЕТСЯ, а не вводится определением. Вход назван: башня l<n — водородная структура (физика), НЕ из различения; ×2 спина = L2-бинарность (единственная ToS-точка). Self-contained (Arith/List/ZArith).
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Arith Lia List ZArith
-- **E/R/R.** _Elements:_ литеральные состояния (l,m,s); числа 2,8,18,32; 1s = [(0,0,↑);(0,0,↓)]. _Roles:_ оболочка n / подоболочка l / ориентация m / спин s; ёмкость = «сколько Elements вмещает роль-оболочка»; ×2 спина — L2-бинарность. _Rules:_ структура квантовых чисел (ВХОД, физика) + вынужденная арифметика Σ_{l<n}2(2l+1)=2n². _P4:_ доказана ЁМКОСТЬ, не длина периода (ауфбау 2,8,8,18,18,32,32 — флаг в ApplicationsAudit); невынужденная точка ИМЕНОВАНА: башня l<n — вход (другой потенциал — другая башня).
+- **E/R/R.** _Elements:_ литеральные состояния (l,m,s); числа 2,8,18,32; 1s = [(0,0,↑);(0,0,↓)]. _Roles:_ оболочка n / подоболочка l / ориентация m / спин s; ёмкость = «сколько Elements вмещает роль-оболочка»; ×2 спина — L2-бинарность. _Rules:_ структура квантовых чисел (ВХОД, физика) + вынужденная арифметика Σ_{l<n}2(2l+1)=2n². _P4:_ доказана ЁМКОСТЬ, не длина периода (ауфбау 2,8,8,18,18,32,32 здесь не выводится); невынужденная точка ИМЕНОВАНА: башня l<n — вход (другой потенциал — другая башня).
 - **Classical counterpart.** The 2n^2 shell-capacity count (sum over l<n of 2(2l+1)) is textbook quantum mechanics; NEW only as the machine-checked counting chain (orientations -> subshell -> shell, plus the LITERAL state lists) closing the audit flag '2n^2 asserted, not proven'.
 - **Tags.** foundation, 2n2, periodic-table, counting, audit-closure, honesty
 
@@ -7964,7 +7964,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Key lemmas (deep):**
 
-- **`shell_states_count`** - 2n² перестаёт быть определением: предъявлен литеральный список состояний (l,m,s) с l<n, \|m\|≤l, s∈2 и доказано, что его ДЛИНА равна 2n². Вместе с orientations_sum (Σ нечётных = n²) это полная счётная цепь, которой не хватало аудиту (ApplicationsAudit: «pure counting» утверждалось, но счёта не было; CoulombFull3D имел только Σ(2l+1) в experimental). _(2n2, counting, audit-closure)_
+- **`shell_states_count`** - 2n² перестаёт быть определением: предъявлен литеральный список состояний (l,m,s) с l<n, \|m\|≤l, s∈2 и доказано, что его ДЛИНА равна 2n². Вместе с orientations_sum (Σ нечётных = n²) это полная счётная цепь, которой раньше не было («pure counting» утверждалось, но счёта не было; CoulombFull3D имел только Σ(2l+1) в experimental). _(2n2, counting, audit-closure)_
 - **`shell_capacity_2n2`** - Индукция: ёмкость(n+1) = ёмкость(n) + 2(2n+1) = 2n²+4n+2 = 2(n+1)². Вход честно именован: башня l<n — водородная вырожденность (физика); ToS касается счёта в одной точке — спин = L2-бинарность. _(2n2, induction, named-input)_
 
 **Uniqueness - score 2 (methods).** Аудит-флаг «2n² заявлено, не доказано» ЗАКРЫТ: ёмкость 2n² доказана как счёт (формула + литеральное пространство состояний), вход (n,l,m,s)-структуры именован, ауфбау-оговорка сохранена.
@@ -8258,7 +8258,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Equipartition reduced to L4 (Sufficient Reason): indifference = contrapositive of 'a weight-difference needs a distinguishing reason', value 1/N from normalization**
 
 - **Topic.** Digs under the equipartition residual of EnergyAsActualizationRate.v: indifference (undistinguished configs carry equal weight) is derived constructively as the contrapositive of L4 via decidability of Qeq (no classic), and normalization gives the equipartition VALUE 1/N. So equipartition is not a soft separate bottom — its qualitative half IS L4.
-- **Role.** Reduction file in the spacetime/arrow descent: closes the qualitative->quantitative gap EquipartitionBedrock.v flagged. Self-contained (Stdlib QArith only; uses Qeq decidability, NOT classic). Sibling of EquipartitionRule.v / EquipartitionBedrock.v / TierThreeUniversality.v.
+- **Role.** Reduction file in the spacetime/arrow descent: closes the qualitative->quantitative gap EquipartitionBedrock.v flagged. Self-contained (Stdlib QArith only; uses Qeq decidability, NOT classic). Sibling of EquipartitionRule.v / EquipartitionBedrock.v.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lqa, Lia, List, ZArith
 - **E/R/R.** _Elements:_ конфиги Config; вес weight : Config -> Q (априорная плотность); отношение distinguishes : Config -> Config -> Prop. _Roles:_ L4 = различие веса требует различающей причины (distinguishes); индифферентность = его контрапозиция; нормировка = веса в сумме 1. _Rules:_ L4: ~(weight a == weight b) -> distinguishes a b; индифферентность (выведена): ~distinguishes a b -> weight a == weight b; нормировка: k равных весов в сумме 1 => каждый = 1/k. _P4:_ равнораспределение <= L4 (Достаточное основание) + нормировка — ЯДРОВОЙ закон, не мягкое дно. Качественная половина = L4 (взвесить a над b = провести различение A>B; без основания запрещено). ОСТАТКИ (честно): (1) различимые микросостояния равновероятны нужно равновесие = конец P4-стрелы; (2) энергия=темп — L5/Нётер, спекулятивнее, НЕ формализую; (3) глубоко в интерпретации, тугой ранней структуры тут нет.

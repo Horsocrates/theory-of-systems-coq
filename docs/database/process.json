@@ -825,7 +825,7 @@
     "key_lemmas": [
       {"name": "DerivationStrength", "analysis": "Сердце файла — не лемма, а 5-ступенчатая шкала провенанса (FullyDerived ▷ DerivedWithInput ▷ Constrained ▷ ConsistentWith ▷ ExternalInput), на которую насаживаются все физические результаты репо. Это честный антидот к оверклейму: явно отделяет «чистое следствие определений» (Паули, ρ, CP) от «формула выведена, число — вход» (Вайнберг) и от «ограничено, но не уникально» (SM). Ценность методологическая, не теоретико-числовая; сами приписывания доказываются reflexivity на метках.", "tags": ["audit", "provenance", "honesty", "meta"]},
       {"name": "axiom_minimal", "analysis": "Реифицирует результат `Print Assumptions` в Coq-теорему: вся математика gauge/ и process/ опирается ТОЛЬКО на classic (=L3, исключённое третье), без Axiom of Choice/Infinity/Univalence/FunExt. Тело тривиально (exact classic_is_L3) — содержание в комментариях и в самом факте локализации. Честная оговорка: это декларация, а не машинно-вычисленный аудит (реальный `Print Assumptions` запускается отдельно, см. шапку файла).", "tags": ["axioms", "classic", "L3", "minimality"]},
-      {"name": "project_integrity", "analysis": "Капстоун-инвентарь: 3 FullyDerived + 2 DerivedWithInput + 2 Constrained + 1 ConsistentWith. Именно ConsistentWith=1 (лоренцев знак) — самое слабое звено, и файл честно его не прячет. Эта таблица — прообраз позднейших аудит-файлов foundation/ (DerivationAudit, PredictionLedger): количественная честность как явный артефакт.", "tags": ["capstone", "ledger", "integrity"]}
+      {"name": "project_integrity", "analysis": "Капстоун-инвентарь: 3 FullyDerived + 2 DerivedWithInput + 2 Constrained + 1 ConsistentWith. Именно ConsistentWith=1 (лоренцев знак) — самое слабое звено, и файл честно его не прячет. Эта таблица — прообраз позднейшего аудит-файла DerivationAudit: количественная честность как явный артефакт.", "tags": ["capstone", "ledger", "integrity"]}
     ],
     "uniqueness": {
       "score": 2,
@@ -2852,7 +2852,7 @@
       {"name": "w7_resolved", "analysis": "Капстоун честности: машинно фиксирует распределение 12 результатов ToS по силе IF-условия — 4 Forced, 5 Natural, 3 Chosen. Ценность не математическая (всё доказывается reflexivity по списку-литералу), а МЕТА: файл явно признаёт, что многие 'выводы' физики — лишь СОВМЕСТИМОСТЬ с P1-P4, а не однозначное следствие. Антидот к оверклеймам; данные для честного реестра.", "tags": ["honesty", "derived-vs-consistent", "audit", "meta"]},
       {"name": "defensible_count", "analysis": "Ключевая агрегированная цифра: forced+natural=9/12 'защищаемых' IF-условий, оставляя 3/12 со свободными параметрами (щель, Вайнберг, sigma — все Chosen). Это и есть честная верхняя граница того, что ToS вправе называть выведенным; прямо называет три места утечки выбора.", "tags": ["honesty", "defensible", "free-parameters"]}
     ],
-    "classical_counterpart": "No classical mathematical theorem — this is a META/epistemic ledger, not physics or analysis. Its nearest analogue is a derivation-provenance audit (cf. the foundation-layer DerivationAudit/PredictionLedger). The 12 underlying results (E/R/R, Pauli, gauge, mass gap 289/384, metric, Einstein, Lorentzian signature, Weinberg angle, SM-from-anomaly, D=3, CP, string tension) each live in their own files; here they are only TAGGED and counted, nothing is re-proved.",
+    "classical_counterpart": "No classical mathematical theorem — this is a META/epistemic ledger, not physics or analysis. Its nearest analogue is a derivation-provenance audit (cf. the foundation-layer DerivationAudit). The 12 underlying results (E/R/R, Pauli, gauge, mass gap 289/384, metric, Einstein, Lorentzian signature, Weinberg angle, SM-from-anomaly, D=3, CP, string tension) each live in their own files; here they are only TAGGED and counted, nothing is re-proved.",
     "uniqueness": {
       "score": 4,
       "level": "synthesis+observation",
@@ -11119,7 +11119,7 @@
     "classical_counterpart": "GR perihelion precession delta_phi = 6 pi M / a(1-e^2) per orbit (circular limit 6 pi M / r); the famous Mercury 43''/century test and the GR factor-3 over the Newtonian 2pi. NEW only: pi is replaced by the rational 22/7 and r by a discrete Regge shell_radius, so delta_phi is an exact Q value at each process-level; the coefficient 6pi is 'reproduced' by Regge calculus in this rational sense.",
     "title": "Perihelion precession on a Regge lattice: delta_phi = 6 (22/7) M / r, exact Q values, monotone decreasing in r",
     "topic": "Defines per-orbit perihelion precession as 6*(22/7)*M / shell_radius using the rational approximation pi ~ 22/7 on the Regge lattice. Computes exact Q values at three shells (r=30,100,1000 ell), proves precession positive and decreasing with distance, and notes the GR factor-3 (6pi vs 2pi) and the Mercury comparison in comments.",
-    "role": "Physics leaf of the process Schwarzschild/Regge sub-thread; companion to ProcessPostNewtonian (which supplies the -ML^2/r^3 precession source). Imports ProcessCore, ProcessSchwarzschildRegge (shell_radius), ProcessRegge. Terminal: nothing downstream reuses it.",
+    "role": "Physics leaf of the process Schwarzschild/Regge sub-thread. Imports ProcessCore, ProcessSchwarzschildRegge (shell_radius), ProcessRegge. Terminal: nothing downstream reuses it.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "process.ProcessCore", "process.ProcessSchwarzschildRegge", "process.ProcessRegge"],
     "err": {
@@ -13632,7 +13632,7 @@
       {"name": "plaquette_beta_comparison", "kind": "Lemma", "role": "собственное: plaquette 1 1 < plaquette 2 2 (rewrite на 9#20, 19#27 + lia)"},
       {"name": "step5_count", "kind": "Definition", "role": "счётчик: step5_count := 18 (ProcessWeinbergAngle)"},
       {"name": "step6_count", "kind": "Definition", "role": "счётчик: step6_count := 13 (ProcessExtremeAccuracy)"},
-      {"name": "step7_count", "kind": "Definition", "role": "счётчик: step7_count := 10 (ProcessDMPhenomenology и др.)"},
+      {"name": "step7_count", "kind": "Definition", "role": "счётчик: step7_count := 10"},
       {"name": "total_step5_7", "kind": "Lemma", "role": "сумма счётчиков >= 40 (lia)"},
       {"name": "step5_7_final_synthesis", "kind": "Theorem", "role": "★ КАПСТОУН: sin2θ_W=3#13 ∧ plaquette 2 2=19#27 ∧ deficit 6=0 ∧ error_M5<1#100000"}
     ],
