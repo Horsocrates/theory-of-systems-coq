@@ -22,7 +22,7 @@
 
     RELATED (existing repo): the smooth-form Gauss–Bonnet Σδ = 4π·χ via Betti numbers
     is in stdlib/SimplicialHomology.v; Regge deficits for triangulations in
-    stdlib/ReggeDictionary.v and process/ProcessRegge.v. This file is the unified
+    process/ProcessRegge.v. This file is the unified
     Element-side statement for all five Platonic solids (rational defect = 2χ).
 *)
 

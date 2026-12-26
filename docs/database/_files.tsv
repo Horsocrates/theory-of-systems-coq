@@ -202,7 +202,6 @@ num	path
 210	src/foundation/DegreeTwoSpecial.v
 211	src/foundation/DemarcationClosure.v
 212	src/foundation/DepartureDescent.v
-213	src/foundation/DepartureWallDescent.v
 214	src/foundation/DepthFixpoint.v
 215	src/foundation/DepthThreeNecessity.v
 216	src/foundation/DerivedVsNumerological.v
@@ -226,8 +225,6 @@ num	path
 234	src/foundation/DynamicBoundaryLPO.v
 235	src/foundation/DynamizedGaugeHierarchy.v
 236	src/foundation/EinsteinRuleElementCoupling.v
-237	src/foundation/EnergyFromContent.v
-238	src/foundation/EnergySynthesis.v
 240	src/foundation/EquipartitionBedrock.v
 241	src/foundation/EquipartitionRule.v
 242	src/foundation/ERRAutomorphism.v
@@ -289,7 +286,6 @@ num	path
 303	src/foundation/L5_PhasesSynthesis.v
 304	src/foundation/L5_Preservation.v
 305	src/foundation/L5_ResolutionGeneral.v
-306	src/foundation/L5_RGConnection.v
 307	src/foundation/L5_StructurePreservation.v
 308	src/foundation/L5CausalOrder.v
 309	src/foundation/LambdaAntigravityComputation.v
@@ -388,10 +384,7 @@ num	path
 415	src/foundation/VacuumIsAntigravity.v
 416	src/foundation/VacuumNecessity.v
 417	src/foundation/VariationalEinsteinSourced.v
-419	src/foundation/VoidLogicDuality.v
-420	src/foundation/VoidLogicSynthesis.v
 421	src/foundation/VolumeDimension.v
-423	src/foundation/WallTaxonomySynthesis.v
 424	src/foundation/WashoutNonTransfer.v
 425	src/foundation/WeinbergAngleDerivation.v
 426	src/gauge/Block3D.v
@@ -1162,7 +1155,6 @@ num	path
 1296	src/stdlib/H1_IndexTheorem.v
 1297	src/stdlib/H1_LatticeDirac.v
 1298	src/stdlib/H2_ChernClass.v
-1300	src/stdlib/H2_TopologicalCharge.v
 1304	src/stdlib/HamiltonianProcess.v
 1305	src/stdlib/HartreeConvergence.v
 1308	src/stdlib/HausdorffDimension.v
@@ -1331,7 +1323,6 @@ num	path
 1605	src/stdlib/RefinementEigenvalue.v
 1609	src/stdlib/RefinementPi.v
 1610	src/stdlib/RefinementSqrt.v
-1611	src/stdlib/ReggeDictionary.v
 1612	src/stdlib/ReggeSynthesis.v
 1613	src/stdlib/ReggeTrajectory.v
 1614	src/stdlib/ResolventSynthesis.v

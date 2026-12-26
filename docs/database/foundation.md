@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 6033 Qed.** Score distribution: s5=0 / s4=25 / s3=123 / s2=226 / s1=47 / s0=0
+**414 files / 5943 Qed.** Score distribution: s5=0 / s4=25 / s3=123 / s2=223 / s1=43 / s0=0
 
 ---
 
@@ -1380,34 +1380,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #213 - `src/foundation/DepartureWallDescent.v` - score 2 (methods)
-
-**Departure wall descent over Q: departure is a fourth, non-fundamental wall**
-
-- **Topic.** A departure process (terminates, value determined), an exp process (never stabilizes), a wall type, is-fundamental-wall, departure not fundamental, departure is the fourth type, and genuine walls are fundamental.
-- **Role.** Wall-taxonomy leaf (departure = 4th non-fundamental wall). Self-contained (QArith).
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith, Lia
-- **E/R/R.** _Elements:_ departure/exp процессы; типы стен. _Roles:_ стена = роль-тип; departure — 4-й НЕ фундаментальный тип. _Rules:_ departure_terminates; exp_never_stabilizes; departure_not_fundamental. _P4:_ конечные процессы (Element); departure терминирует (не фундаментальная стена), exp не стабилизируется (фундаментальная).
-- **Classical counterpart.** No direct counterpart — a ToS wall-taxonomy audit classifying 'departure' as a fourth, non-fundamental wall type (genuine walls are fundamental).
-- **Tags.** foundation, wall-taxonomy, departure, methods
-
-**Lemmas (2):**
-
-| name | kind | role |
-|---|---|---|
-| `K_dep/dep_process/dep_terminates/dep_value_determined/exp_process/exp_never_stabilizes` | Definition/Lemma | departure терминирует, exp не стабилизируется |
-| `Wall/WallType/wall_type/is_fundamental_wall/departure_not_fundamental/departure_is_fourth_type/genuine_walls_are_fundamental/departure_descent` | Inductive/Definition/Lemma/Theorem | ★ departure = 4-й не фундаментальный тип стены |
-
-**Key lemmas (deep):**
-
-- **`departure_not_fundamental`** - Departure классифицирован как ЧЕТВЁРТЫЙ, НЕ фундаментальный тип стены (он терминирует, тогда как exp_never_stabilizes — фундаментальная) над Q. Уточняет таксономию финитизационных стен. Вена-A-смежно. _(wall-taxonomy, departure, non-fundamental)_
-
-**Uniqueness - score 2 (methods).** Departure как 4-й не фундаментальный тип стены над Q (терминирует), exp — фундаментальный (не стабилизируется).
-> _Caveat:_ Внутренняя таксономия стен; вклад — классификация departure, не новый результат.
-
----
-
 ## #214 - `src/foundation/DepthFixpoint.v` - score 2 (methods)
 
 **Depth fixpoint over Q: SM gauge group at depth 3, nothing new beyond 2**
@@ -2091,62 +2063,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Эйнштейн как связь правило-элемент над Q: симметрия сохраняется, сохранение из Бианки.
 > _Caveat:_ Симметрия и дивергенция-ноль тензора Эйнштейна — стандартная ОТО; вклад — ERR-переобрамление, не новый результат.
-
----
-
-## #237 - `src/foundation/EnergyFromContent.v` - score 1 (exposition)
-
-**Energy from content over Q: trace = eigenvalue sum, content determines energy**
-
-- **Topic.** A 2x2 matrix (trace, determinant), hydrogen/helium kinetic matrices and energies (diagonal, negative), distinct energies, helium lower, trace = eigenvalue sum, determinant = eigenvalue product, content determines trace, and various trace identities.
-- **Role.** E/R/R atomic-energy leaf (energy from matrix content). Self-contained (QArith).
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lia
-- **E/R/R.** _Elements:_ 2×2 матрицы (H/He); след/детерминант. _Roles:_ энергия = роль из содержания матрицы (след=сумма с.з.). _Rules:_ trace_is_eigenvalue_sum; content_determines_trace; helium_lower. _P4:_ конечные 2×2 матрицы над Q (Element); энергия из следа (содержания матрицы).
-- **Classical counterpart.** That a diagonal Hamiltonian's trace is the eigenvalue sum and the determinant the product (energy from the matrix content) is elementary linear algebra; here a Q instance for H/He.
-- **Tags.** foundation, energy, trace, err, exposition
-
-**Lemmas (2):**
-
-| name | kind | role |
-|---|---|---|
-| `Mat2/trace_M/det_M/T_hydrogen/_trace/_det/E_hydrogen/_is_diagonal/_negative/T_helium/E_helium/_trace/_det/_is_diagonal/_negative/energies_distinct/helium_lower` | Record/Definition/Lemma | H/He энергии из следа |
-| `trace_is_eigenvalue_sum/det_is_eigenvalue_product/content_determines_trace/T_zero/zero_trace/zero_det/T_identity/identity_trace/_det/T_traceless/traceless_trace/trace_additive_diag/distinct_diagonal_distinct_trace` | Lemma/Definition | ★ след=сумма с.з., содержание определяет след |
-
-**Key lemmas (deep):**
-
-- **`content_determines_trace`** - Энергия определяется СОДЕРЖАНИЕМ матрицы: след = сумма собственных значений, детерминант = произведение, He ниже H над Q — элементарная линалгебра в E/R/R-форме (энергия из содержания, а не из внешнего фона). _(energy, trace, content, err)_
-
-**Uniqueness - score 1 (exposition).** Энергия из содержания над Q: след=сумма с.з., детерминант=произведение, He ниже H.
-> _Caveat:_ След=сумма собственных значений — элементарная линалгебра; Q-инстанс H/He в E/R/R-форме без нового содержания.
-
----
-
-## #238 - `src/foundation/EnergySynthesis.v` - score 1 (exposition)
-
-**Energy synthesis over Q: energy from trace, He below H**
-
-- **Topic.** A 2x2 energy matrix, e-trace, energy from content, energy from trace, distinct energies, zero content = zero energy, trace additive, energy scales, H/He energies, He lower than H, a unique ground state, and trace invariant.
-- **Role.** Synthesis leaf (energy from trace). Self-contained (QArith).
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lia
-- **E/R/R.** _Elements:_ энергетическая матрица; след. _Roles:_ узел-синтез: энергия = след содержания. _Rules:_ synth_energy_from_trace; synth_He_lower_than_H; synth_trace_invariant_diag. _P4:_ конечные матрицы над Q (Element); энергия из следа, инвариантного к диагонали.
-- **Classical counterpart.** Energy as the trace of a content matrix (additive, scaling, He below H, trace invariant) is elementary; here a synthesis over Q.
-- **Tags.** foundation, synthesis, energy, exposition
-
-**Lemmas (2):**
-
-| name | kind | role |
-|---|---|---|
-| `EMat2/e_trace/E_from_content/synth_energy_from_trace/synth_distinct_energies/synth_zero_content_zero_energy/e_add/synth_trace_additive/e_scale/synth_energy_scales` | Record/Definition/Lemma | энергия из следа, аддитивность |
-| `synth_H/synth_He/synth_H_energy/synth_He_energy/synth_He_lower_than_H/synth_ground_state_unique/synth_grand_energy/synth_trace_invariant_diag` | Definition/Lemma | ★ He ниже H, след инвариантен |
-
-**Key lemmas (deep):**
-
-- **`synth_He_lower_than_H`** - Узел-синтез энергии-из-следа: He ниже H, след аддитивен/масштабируется/инвариантен над Q. Агрегатор EnergyFromContent. Уникальности нет. _(synthesis, energy, trace)_
-
-**Uniqueness - score 1 (exposition).** Синтез энергии над Q: энергия=след содержания (аддитивна, масштабируется), He ниже H.
-> _Caveat:_ Узел-синтез энергии-из-следа; элементарная линалгебра, собственного результата нет.
 
 ---
 
@@ -4058,34 +3974,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (new-framing).** L5 общее разрешение над Q (вена B): тотальный детерминированный конструктивный выбор БЕЗ аксиомы выбора, no_banach_tarski.
 > _Caveat:_ Конструктивный выбор над конечным множеством элементарен; вклад — привязка к L5 как детерминированной альтернативе AC (вена B), не новый результат (Q0, всё определения).
-
----
-
-## #306 - `src/foundation/L5_RGConnection.v` - score 2 (methods)
-
-**L5 RG connection over Q: effective hbar runs to a classical limit**
-
-- **Topic.** An effective hbar (at 0/1/2/3), RG monotone (01/12/23), hbar positive, a classical-limit bound (small), an RG fixed point, RG preserves positivity, RG ratios, and hbar bounded below.
-- **Role.** L5-law leaf (L5 <-> RG flow). Self-contained (QArith).
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Nat, Arith, Lia
-- **E/R/R.** _Elements:_ эффективный hbar; RG-поток. _Roles:_ RG-поток = роль (hbar к классическому пределу); фиксточка. _Rules:_ rg_monotone; classical_limit_small; rg_fixed_point. _P4:_ конечные значения hbar над Q (Element); hbar монотонно бежит к классическому пределу (RG-фиксточка, положителен).
-- **Classical counterpart.** An effective hbar running monotonically toward a classical limit (RG fixed point, positivity) is a standard semiclassical picture; here a small Q instance connecting L5 to RG flow.
-- **Tags.** foundation, L5, rg-flow, methods
-
-**Lemmas (2):**
-
-| name | kind | role |
-|---|---|---|
-| `hbar_eff/hbar_0/_1/_2/_3/rg_monotone_01/_12/_23/hbar_positive/classical_limit_bound/classical_limit_small` | Definition/Lemma | hbar монотонен к пределу |
-| `rg_fixed_point/rg_preserves_positive/rg_ratio_01/_12/hbar_bounded_below/L5_RGConnection` | Theorem | ★ RG-фиксточка, классический предел |
-
-**Key lemmas (deep):**
-
-- **`rg_fixed_point`** - Эффективный hbar монотонно бежит к классическому пределу (RG-фиксточка, положителен, ограничен снизу) над Q — связь L5 с RG-потоком/полуклассикой. Стандартная картина бега констант, малый Q-инстанс. _(L5, rg-flow, classical-limit, hbar)_
-
-**Uniqueness - score 2 (methods).** L5-RG связь над Q: эффективный hbar монотонно бежит к классическому пределу (RG-фиксточка, положителен).
-> _Caveat:_ Бег hbar к классическому пределу — стандартная полуклассика; Q-инстанс без нового результата.
 
 ---
 
@@ -7391,67 +7279,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #419 - `src/foundation/VoidLogicDuality.v` - score 1 (exposition)
-
-**Void-Logic (Content/Form) duality: trivial-True potential + list growth (mostly reflexivity)**
-
-- **Topic.** Aspect = Content|Form; void_potential d := True (so 'inexhaustible/unchanging' are exact I); form_at_stage K := Form (so 'form invariant' is reflexivity); D as growing list with concrete chain D_0..D_3; aspect decidability; both aspects needed.
-- **Role.** Foundation/philosophy file. Standalone (Stdlib only). Illustrative duality narrative; not a dependency.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List Nat Arith Lia
-- **E/R/R.** _Elements:_ Aspect (Content/Form); void_potential (=True); D как список. _Roles:_ пустота = полнота потенциала (роль); логика = форма = неизменное (роль). _Rules:_ void_inexhaustible; form_unchanging; D_grows; both_needed. _P4:_ пустота (потенциал) неисчерпаема и неизменна; D актуализируется и растёт; форма самообоснована — но формально это True/reflexivity.
-- **Classical counterpart.** No classical theorem. A philosophical Content/Form (void/logic) duality where void_potential := True; the Coq content is reflexivity / exact I on trivial propositions plus elementary list-length growth. Over-branded 'duality' lemmas flagged.
-- **Tags.** foundation, void, duality, trivial, exposition
-
-**Lemmas (5):**
-
-| name | kind | role |
-|---|---|---|
-| `Aspect/void_potential/form_at_stage/DSet/actualize` | Inductive/Definition | аспекты, пустота (=True), форма, D |
-| `content_is_not_form/void_inexhaustible/void_unchanging/form_unchanging/D_grows/void_still_full/form_still_same` | Lemma | дуальность (на тривиальных пропозициях) |
-| `D_0/D_1/D_2/D_3/D_grows_01/_12/_23` | Definition/Lemma | конкретная цепочка D растёт |
-| `content_in_form_stable/both_needed/void_needs_form/form_needs_void/actualize_preserves_void/_form/D_chain_increasing` | Lemma | дуальность взаимна, сохраняется |
-| `aspect_eq_dec/actualize_head/D_3_contains_1` | Lemma | разрешимость аспекта; голова; вхождение |
-
-**Key lemmas (deep):**
-
-- **`void_needs_form / form_needs_void`** - Заявлены как 'дуальность: ни одно не существует без другого', но формально void_needs_form := (void_potential d -> form_at_stage 0 = Form) доказывается reflexivity, а form_needs_void через exact I, поскольку void_potential := True. Это РЕФЛЕКСИВНОСТЬ-УРОВЕНЬ леммы (как Void/L5 в рубрике), а не содержательная дуальность. Реальное содержание = только рост длины списка D. _(void, duality, trivial, reflexivity)_
-
-**Uniqueness - score 1 (exposition).** Дуальность Содержание/Форма (пустота/логика): пустота неисчерпаема, форма инвариантна, D актуализируется и растёт.
-> _Caveat:_ ОВЕР-БРЕНДИНГ: void_potential:=True, form_at_stage:=Form, поэтому почти все 'дуальность'-леммы — reflexivity/exact I на тривиальных пропозициях; единственное реальное содержание — рост длины списка. Не теорема.
-
----
-
-## #420 - `src/foundation/VoidLogicSynthesis.v` - score 1 (exposition)
-
-**Void-Logic grand synthesis (asp_ re-encoding): same trivial duality, restated**
-
-- **Topic.** Asp = AContent|AForm; asp_void_potential := True, asp_form_at := AForm; eight 'synthesis' lemmas (aspects distinct, void inexhaustible, form invariant, D grows, both needed, duality closed) plus a grand-duality and self-preservation lemma — all reflexivity/exact I except list growth.
-- **Role.** Foundation/philosophy capstone of the void-logic pair. Standalone (Stdlib only). Restatement of VoidLogicDuality.v; not a dependency.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List Nat Arith Lia
-- **E/R/R.** _Elements:_ Asp (AContent/AForm); asp_void_potential (=True); asp_DSet. _Roles:_ большой синтез дуальности пустота-логика; замыкание дуальности. _Rules:_ synth_void_inexhaustible; synth_form_invariant; synth_D_grows; synth_grand_duality. _P4:_ дуальность самоподдерживается через актуализацию — но формально True/reflexivity; реальный рост только в длине D.
-- **Classical counterpart.** No classical theorem. The 'grand synthesis' of the Void-Logic duality; same trivial-True/reflexivity pattern as VoidLogicDuality.v with renamed (asp_-prefixed) symbols and a shorter list chain. Over-branded.
-- **Tags.** foundation, void, synthesis, trivial, exposition
-
-**Lemmas (4):**
-
-| name | kind | role |
-|---|---|---|
-| `Asp/asp_void_potential/asp_form_at/asp_DSet/asp_actualize` | Inductive/Definition | переименованные аспекты, пустота (=True), D |
-| `synth_aspects_distinct/synth_void_inexhaustible/synth_form_invariant/synth_D_grows/synth_both_needed/synth_duality_closed` | Lemma | восемь 'синтез'-лемм (тривиальны) |
-| `synth_D0/D1/D2/synth_chain_grows/synth_existence_requires_both` | Definition/Lemma | цепочка D растёт; существование требует обоих |
-| `synth_grand_duality/synth_self_preserving` | Lemma | ★ большая дуальность; самосохранение (reflexivity) |
-
-**Key lemmas (deep):**
-
-- **`synth_grand_duality`** - 'Большая теорема: дуальность полна и неприводима' = (AContent<>AForm) /\ (forall d, asp_void_potential d) /\ (forall K, asp_form_at K = AForm) — доказывается discriminate + (intro; exact I) + reflexivity, поскольку void:=True и form:=AForm. Чистый рефлексивность-уровень (рубрика прямо помечает такие 'Void' леммы как over-branded). Дублирует VoidLogicDuality с asp_-префиксами. _(void, synthesis, trivial, reflexivity)_
-
-**Uniqueness - score 1 (exposition).** Большой синтез дуальности пустота-логика: аспекты различны, пустота неисчерпаема, форма инвариантна, дуальность самоподдерживается.
-> _Caveat:_ ОВЕР-БРЕНДИНГ и дублирование: те же тривиальные (True/reflexivity/exact I) леммы, что в VoidLogicDuality.v, с переименованными символами; реальное содержание — лишь рост длины списка. Не теорема.
-
----
-
 ## #421 - `src/foundation/VolumeDimension.v` - score 2 (methods)
 
 **Volume = number in D dimensions: count s^D, dimension from scaling, Hauptvermutung open**
@@ -7480,38 +7307,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Число = объём в D измерениях (vol=s^D), размерность восстанавливается из масштабирования счёта (Мирхейм-Мейер), та же D задаёт метрические DOF (4->10); полная Hauptvermutung открыта.
 > _Caveat:_ Number=volume, оценщик Мирхейма-Мейера и DOF Маламента — известная causal-set теория; формализуется лишь идеализированное масштабирование; сходимость к единственному многообразию честно помечена Conjectural.
-
----
-
-## #423 - `src/foundation/WallTaxonomySynthesis.v` - score 2 (methods)
-
-**Wall taxonomy (corrected H1): 4 wall-types <-> 4 kinds of missing input (3 genuine + 1 deflationary)**
-
-- **Topic.** 4 WallType <-> 4 MissingInput bijection (lacks injective+surjective); the 6 descended magnitudes classified (arrow/Born=SymmetryChoice, Lambda/J=BareHierarchy, NS=HardStructure, departure=FiniteButUncomputed); type counts 2,2,1,1; 3 genuine wall-types, 1 deflationary.
-- **Role.** Synthesis of the descent series (corrected H1) over the wall/role-limit cluster; classified by WallTaxonomyReflexive.v in turn. Standalone (Stdlib List/Arith). Anti-flattening observation, no value derived.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List Arith
-- **E/R/R.** _Elements:_ WallType(4)/MissingInput(4); биекция lacks; 6 магнитуд; счётчики типов. _Roles:_ каждый тип = сигнатура рода недостающего входа; выведенная структура = общая сторона. _Rules:_ lacks_injective/surjective; mag_type; type_counts; three_genuine. _P4:_ исправленный H1: role-limit-сторона НЕ одна стена -- таксономия 4 типов по роду недостающего входа (биекция); 3 настоящих + 1 дефляционный; общий паттерн: вывод даёт структуру, стена = недостающий вход; ОБЪЯСНЯЕТ гетерогенность, не стирает.
-- **Classical counterpart.** No classical theorem; a meta/synthesis bookkeeping file. The 'corrected H1': the wall/role-limit side is heterogeneous, a 4-type taxonomy organized by the KIND of missing input (structure/value/proof/nothing), with the type<->input map a (trivial finite) bijection. Explicit anti-flattening/anti-overclaim.
-- **Tags.** foundation, taxonomy, wall, honesty, methods
-
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `WallType/MissingInput/lacks` | Inductive/Definition | 4 типа <-> 4 входа (структура/значение/доказательство/ничего) |
-| `lacks_injective/lacks_surjective` | Lemma | ★ биекция типы<->входы |
-| `Magnitude/mag_type/mag_classification` | Inductive/Definition/Lemma | 6 магнитуд классифицированы по типу |
-| `wt_eqb/all_mags/type_count/type_counts` | Definition/Lemma | счётчики типов 2,2,1,1 |
-| `is_genuine/all_types/three_genuine/one_deflationary` | Definition/Lemma | ★ 3 настоящих стены + 1 дефляционная |
-| `wall_taxonomy_synthesis` | Theorem | капстоун: исправленный H1 |
-
-**Key lemmas (deep):**
-
-- **`lacks_injective / lacks_surjective`** - Карта WallType -> MissingInput биективна: четыре типа стен суть ровно четыре рода недостающего входа (структура/значение/доказательство/ничего). Это организующее НАБЛЮДЕНИЕ исправляет грубое 'всё упирается в ОДНУ стену H1', объясняя гетерогенность role-limit-стороны. Содержательно = тривиальная биекция по конечным типам (intros [] []; discriminate); ценность в анти-уплощающем наблюдении + явной честности (3 настоящих, 1 дефляционный; полнота не доказана a priori). _(taxonomy, wall, missing-input, anti-overclaim)_
-
-**Uniqueness - score 2 (methods).** Исправленный H1: role-limit/стена-сторона НЕ одна стена, а таксономия 4 типов по роду недостающего входа (биекция типы<->входы); 3 настоящих + 1 дефляционный; гетерогенность объяснена, не стёрта.
-> _Caveat:_ Мета-классификация по конечному перечислению (биекция 4<->4 тривиальна, intros/discriminate); основана на 6 спусках, а не доказательстве априорной исчерпываемости; никакое значение не выводится. Ценное анти-уплощающее наблюдение, не теорема.
 
 ---
 

@@ -683,7 +683,6 @@ src/stdlib/GroupTheory.v
 src/stdlib/H1_IndexTheorem.v
 src/stdlib/H1_LatticeDirac.v
 src/stdlib/H2_ChernClass.v
-src/stdlib/H2_TopologicalCharge.v
 src/stdlib/HamiltonianProcess.v
 src/stdlib/Hessian.v
 src/stdlib/HurwitzTower.v
@@ -783,7 +782,6 @@ src/stdlib/QMUnification.v
 src/stdlib/QiPowerSeries.v
 src/stdlib/QuantumBounce.v
 src/stdlib/QuantumCosmology.v
-src/stdlib/ReggeDictionary.v
 src/stdlib/ReggeSynthesis.v
 src/stdlib/ReggeTrajectory.v
 src/stdlib/RingField.v
@@ -1158,13 +1156,8 @@ src/foundation/L5_CoreSynthesis.v
 src/foundation/ObserverFoundation.v
 src/foundation/TimeFromObservation.v
 src/foundation/ObserverSynthesis.v
-src/foundation/VoidLogicDuality.v
-src/foundation/VoidLogicSynthesis.v
 src/foundation/L5_Conservation.v
 src/foundation/L5_NatFromHierarchy.v
-src/foundation/L5_RGConnection.v
-src/foundation/EnergyFromContent.v
-src/foundation/EnergySynthesis.v
 src/foundation/L5_StructurePreservation.v
 src/foundation/L5_ResolutionGeneral.v
 src/foundation/L5_PhasesSynthesis.v
@@ -1280,8 +1273,6 @@ src/foundation/EntropyCountDefinitional.v
 src/foundation/EnergyAsActualizationRate.v
 src/foundation/EquipartitionFromL4.v
 src/foundation/NSBoundDescent.v
-src/foundation/DepartureWallDescent.v
-src/foundation/WallTaxonomySynthesis.v
 src/foundation/DegreeTwoSpecial.v
 src/foundation/AnomalyChargeQuantization.v
 src/foundation/BMinusLNeutrino.v

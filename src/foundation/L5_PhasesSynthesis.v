@@ -110,10 +110,10 @@ Proof. reflexivity. Qed.
        - phase 5: addition of rationals commutes; a + 0 keeps a
          difference;
        - phase 6: synth_resolve returns the head of a list.
-    2. The files with these names (VoidLogicDuality.v, L5_Conservation.v,
-       EnergyFromContent.v, L5_StructurePreservation.v,
-       L5_ResolutionGeneral.v) are not imported: the four definitions
-       here are local.
+    2. The files with these names (L5_Conservation.v,
+       L5_StructurePreservation.v, L5_ResolutionGeneral.v;
+       VoidLogicDuality.v and EnergyFromContent.v were removed on
+       2026-12-26) are not imported: the four definitions here are local.
     3. L5_phases_grand_synthesis is the conjunction of the four facts; no
        conjunct is used for another.
     4. The first conjunct of synth_conserved is covered by the second

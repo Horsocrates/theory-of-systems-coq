@@ -987,7 +987,7 @@
   "verdict": "ok",
   "checked": "2026-12-01",
   "note": "Три угла заданы постоянными: tri_angle := 1 # 3 (:34), sq_angle := 1 # 2 (:35), pent_angle := 3 # 5 (:36); дефект рационален по типу (Q). Формулы (n-2)/n для правильного n-угольника в файле нет (пробный файл: reg_angle_values); страница называет это наблюдением.",
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -1008,7 +1008,7 @@
   "lines": [
    179
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -1089,7 +1089,7 @@
   "verdict": "ok",
   "checked": "2026-12-01",
   "note": "Классическая теорема названа, доказанной в формализации здесь не объявлена; ниже (стр. 76) страница говорит, что проверены пять платоновых тел. Общей теоремы в src нет; она доказана в пробном файле для всякого списка граней (descartes_gauss_bonnet). См. заметки, расхождение 2.",
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -1107,7 +1107,7 @@
   "verdict": "ok",
   "checked": "2026-12-01",
   "note": "Пять вычислений суммы (tetra_defect … icosa_defect, :52–:68) и пять вычислений V-E+F (platonic_euler, :72); числа (V, m, угол) и (V, E, F) набраны постоянными. Равенство «сумма = 2χ» теоремой записано для тетраэдра (gauss_bonnet_tetra, :87); для всех пяти — пробный файл, all_platonic_defect_is_2chi.",
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -1728,7 +1728,7 @@
   "lines": [
    179
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -1749,7 +1749,7 @@
   "lines": [
    179
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -1770,7 +1770,7 @@
   "lines": [
    179
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -1788,7 +1788,7 @@
   "verdict": "ok",
   "checked": "2026-12-01",
   "note": "В файле 9 Qed; строк Axiom, Parameter, Admitted нет; Print Assumptions всех 15 объявлений — Closed under the global context (пробная папка, PA.v).",
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -1809,7 +1809,7 @@
   "lines": [
    179
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -1830,7 +1830,7 @@
   "lines": [
    179
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -1851,7 +1851,7 @@
   "lines": [
    179
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -2144,7 +2144,7 @@
   "lines": [
    181
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -2165,7 +2165,7 @@
   "lines": [
    181
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -2253,7 +2253,7 @@
   "lines": [
    181
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -7561,7 +7561,7 @@
   "verdict": "ok",
   "checked": "2026-12-01",
   "note": "Пять вычислений total_defect_pi V m a == 4 (tetra_defect … icosa_defect, :52–69) и platonic_euler (:72): V − E + F = 2 для пяти наборов чисел; равенство Σδ/π = 2χ одной теоремой записано для тетраэдра (gauss_bonnet_tetra, :87), для остальных четырёх следует из названных. Числа V, E, F, число граней при вершине и угол в единицах π заданы постоянными; многогранник как объект не определён. Страница говорит именно о пяти телах и о единицах π.",
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -8799,7 +8799,7 @@
   "checked": "2026-12-01",
   "note": "В виде Σδ/π = 2χ записан тетраэдр (gauss_bonnet_tetra, :87); для пяти тел — Σδ/π == 4 (пять теорем, :52–69) и χ = 2 (platonic_euler, :72), откуда равенство следует. В gauss_bonnet_from_defect_and_euler (:79) число вершин в дефекте (Vn) и в эйлеровой характеристике (V) — разные переменные. Данные тел — постоянные.",
   "lines": [],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -11166,7 +11166,7 @@
   "checked": "2026-12-01",
   "note": "Названо как правило теории. vertex_defect_pi m a := 2 − m·a (:40) — дефект в единицах π для вершины, где сходятся m одинаковых граней с углом a; total_defect_pi (:44) — его произведение на число вершин. Равенство с 2χ проверено для пяти тел — расхождение 1 (запись к строке 11). Множитель 2πχ на странице верен; в stdlib/SimplicialHomology.v стоит 4·(22/7)·χ (см. заметки, «вне главы»).",
   "lines": [],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -11657,7 +11657,7 @@
    135
   ],
   "auto": true,
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -12453,7 +12453,7 @@
   "lines": [
    135
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-12",
@@ -199692,7 +199692,7 @@
   "lines": [
    130
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-17",
@@ -199713,7 +199713,7 @@
   "lines": [
    130
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-17",
@@ -199756,7 +199756,7 @@
   "lines": [
    130
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-17",
@@ -199817,7 +199817,7 @@
    130
   ],
   "auto": true,
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-17",
@@ -199838,7 +199838,7 @@
   "lines": [
    130
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-17",
@@ -199859,7 +199859,7 @@
   "lines": [
    130
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-17",
@@ -199880,7 +199880,7 @@
   "lines": [
    130
   ],
-  "file_sha": "c1f91419f8f6bc82db607135a0db4b07cdba8150"
+  "file_sha": "db4d8c5bfb3bd7e7ea88d4688e9b802a24b7cc18"
  },
  {
   "batch": "audit-part-17",

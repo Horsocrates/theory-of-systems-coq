@@ -149,8 +149,6 @@ Auto-generated: 2026-03-28
 | DistinctionRepetition.v | 20 | repeats_at, no_repetition, is_minimal_nd, uniqueness_321 |
 | ERRFromDistinction.v | 17 | Elements, Roles, Rules as three aspects of distinction |
 | ERRWilsonBridge.v | 18 | cos_approx, err_action, wilson_action, bridge theorems |
-| EnergyFromContent.v | 20 |  |
-| EnergySynthesis.v | 11 |  |
 | EtaFromLattice.v | 13 | cp_phase_exists, jarlskog_estimate, eta_from_jarlskog |
 | GaugeFromDistinctionSynthesis.v | 10 | sm_gauge_from_distinction, uniqueness argument |
 | GenerationsFromL4.v | 12 | has_cp_violation, min_generations_for_cp |
@@ -162,7 +160,6 @@ Auto-generated: 2026-03-28
 | L5_NatFromHierarchy.v | 15 |  |
 | L5_PhasesSynthesis.v | 8 |  |
 | L5_Preservation.v | 23 |  |
-| L5_RGConnection.v | 15 |  |
 | L5_ResolutionGeneral.v | 12 |  |
 | L5_StructurePreservation.v | 15 |  |
 | LambdaPrediction.v | 11 | lambda_at_K, lambda scaling, CC prediction |
@@ -180,8 +177,6 @@ Auto-generated: 2026-03-28
 | StableDimension.v | 17 | stable_orbits, min_dim_for_SU2, D_spacetime_derived |
 | TimeFromObservation.v | 12 | moment, before_time, first_obs, arrow |
 | VacuumNecessity.v | 15 | vacuum energy process, cosmological "constant" |
-| VoidLogicDuality.v | 20 |  |
-| VoidLogicSynthesis.v | 10 |  |
 
 ## src/gauge (114 files, 2176 Qed)
 
@@ -751,7 +746,6 @@ Auto-generated: 2026-03-28
 | H1_IndexTheorem.v | 12 | analytic index, topological index, Euler char |
 | H1_LatticeDirac.v | 12 | lattice sites, Dirac matrix, kernel dimension |
 | H2_ChernClass.v | 11 | angular deficit, Chern number, valence |
-| H2_TopologicalCharge.v | 13 | plaquette charge, total Q_top, instanton number |
 | HamiltonianProcess.v | 10 |  |
 | HartreeConvergence.v | 8 | Geometric error bound qpow, iteration error estimates |
 | HausdorffDimension.v | 9 | cantor_count, cantor_width, cantor_log_ratio_approx, dim_proces |
@@ -866,7 +860,6 @@ Auto-generated: 2026-03-28
 | RefinementEigenvalue.v | 11 |  |
 | RefinementPi.v | 10 |  |
 | RefinementSqrt.v | 13 |  |
-| ReggeDictionary.v | 7 |  |
 | ReggeSynthesis.v | 2 |  |
 | ReggeTrajectory.v | 3 |  |
 | ResolventSynthesis.v | 10 | resolvent properties, pole detection, eigenvalue connection |
