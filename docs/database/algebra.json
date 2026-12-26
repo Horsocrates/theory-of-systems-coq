@@ -467,7 +467,7 @@
     "classical_counterpart": "Splitting fields are standard; NEW is the explicit construction for (x^2-2)(x^2-3) over Q with all roots +-sqrt2, +-sqrt3, sqrt6 named, the generation theorem, and basis dimension 4 — the concrete companion to GaloisQ23.",
     "title": "The concrete splitting field of (x^2-2)(x^2-3): roots, generation, basis dimension 4",
     "topic": "All roots +-sqrt2, +-sqrt3, sqrt6 as elements of E; sqrt2*sqrt3=sqrt6 closure; root sums/products; the generation theorem (every element = combo of basis {1,sqrt2,sqrt3,sqrt6}); basis dimension 4.",
-    "role": "Concrete splitting field, companion to GaloisQ23. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): Stdlib: QArith (E from GaloisQ23-style 4-tuples).",
+    "role": "Concrete splitting field, companion to GaloisQ23. Imports note (hand-written, moved from the imports field 2026-12-23): Stdlib: QArith (E from GaloisQ23-style 4-tuples). By the code on 2026-12-26: imports GaloisQ23.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa", "ToS: algebra.GaloisQ23"],
     "err": {

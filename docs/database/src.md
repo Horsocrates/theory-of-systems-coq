@@ -77,7 +77,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Bridge: RealProcess <-> CauchySeq, with multiplication**
 
 - **Topic.** The is_Cauchy/is_cauchy equivalence, conversion to/from CauchySeq, process equivalence matching Cauchy equivalence, and process multiplication preserving Cauchy (commutative, associative).
-- **Role.** Bridge between the process and Cauchy presentations of reals. Imports CauchyReal/ProcessCore-style. Self-contained.
+- **Role.** Bridge between the process and Cauchy presentations of reals. Imports CauchyReal/ProcessCore-style. By the code on 2026-12-26: imports CauchyReal, RealField and process.ProcessCore.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; ToS: process.ProcessCore; ToS: CauchyReal; ToS: RealField
 - **E/R/R.** _Elements:_ RealProcess и CauchySeq представления реала. _Roles:_ мост между двумя презентациями; умножение процессов. _Rules:_ is_Cauchy ⟺ is_cauchy; process_mul сохраняет Cauchy. _P4:_ две презентации реала-процесса эквивалентны; умножение замкнуто (Element).
@@ -180,7 +180,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Completeness over Q: sup via bisection, nested-interval limit, meta-Cauchy diagonal**
 
 - **Topic.** Monotone endpoints Cauchy, nested-interval limits, a sup-bisection state machine (sup_bisect_iter) building the supremum as a Cauchy process, and a meta-Cauchy diagonal converging when each row is Cauchy.
-- **Role.** Calculus chain (completeness). Self-contained.
+- **Role.** Calculus chain (completeness). By the code on 2026-12-26: imports Archimedean_ERR, CauchyReal and RealField.
 - **Counts.** Qed 24 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat, PArith.Pnat; ToS: Archimedean_ERR; ToS: CauchyReal; ToS: RealField
 - **E/R/R.** _Elements:_ вложенные интервалы; sup-бисекционная машина; мета-Cauchy диагональ. _Roles:_ полнота как роль (sup существует как процесс); бисекция строит sup. _Rules:_ sup_bisect_iter сужает к sup; диагональ Cauchy при построчной Cauchy. _P4:_ полнота КОНСТРУКТИВНО: sup ЕСТЬ Cauchy-процесс бисекции (не аксиома полноты ℝ); вена C.
@@ -224,7 +224,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Constitution checking: decidable combinators, L5 resolve on decidable**
 
 - **Topic.** Decidable conjunction/disjunction/negation/implication/iff, nat/Q decidable constitutions, decidable systems being well-formed, L5 resolve on decidable, and sound/complete decidable filtering.
-- **Role.** Type-theory/decidability (constitution checking). Imports L5Resolution. Self-contained.
+- **Role.** Type-theory/decidability (constitution checking). Imports L5Resolution. By the code on 2026-12-26: imports IntensionalIdentity, L5Resolution and TheoryOfSystems_Core_ERR.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia, Bool.Bool, Arith.Compare_dec, QArith.QArith; ToS: TheoryOfSystems_Core_ERR; ToS: IntensionalIdentity; ToS: L5Resolution
 - **E/R/R.** _Elements:_ разрешимые конституции (предикаты); комбинаторы. _Roles:_ конституция как разрешимая роль; L5-резолв на разрешимом. _Rules:_ dec_conjunction/disjunction/...; l5_resolve_on_decidable; dec_filter sound/complete. _P4:_ конституция системы РАЗРЕШИМА (Element): комбинаторы сохраняют разрешимость; L5-резолв и фильтр вычислимы.
@@ -260,7 +260,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Conversion: beta/eta for Pi/Sigma, convertibility, P3 not extensional**
 
 - **Topic.** P3 convertibility (an equivalence), beta/eta laws for Pi and Sigma (surjective pairing), convertible systems share elements, P3 is not extensional, and deterministic L5 resolution preserves convertibility.
-- **Role.** Type-theory core (conversion). Self-contained / Core_ERR.
+- **Role.** Type-theory core (conversion). By the code on 2026-12-26: imports DependentSystems, IntensionalIdentity, L5Resolution, SystemMorphism and TheoryOfSystems_Core_ERR.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia; ToS: TheoryOfSystems_Core_ERR; ToS: IntensionalIdentity; ToS: SystemMorphism; ToS: DependentSystems; ToS: L5Resolution
 - **E/R/R.** _Elements:_ системы и их преобразования (beta/eta). _Roles:_ конвертируемость как роль-эквивалентность; P3 как интенсиональный критерий. _Rules:_ beta/eta для Pi/Sigma; surjective pairing; L5-резолв детерминирован. _P4:_ конвертируемые системы делят элементы, но P3 НЕ экстенсионален — конвертируемость уважает интенсиональную идентичность.
@@ -427,7 +427,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Ternary digit-diagonal uncountability (superseded by ShrinkingIntervals)**
 
 - **Topic.** Ternary expansions over Q, digit extraction, the ternary-flip diagonal differing structurally from each enumerated real, and uncountability -- the original digit approach later replaced by trisection intervals.
-- **Role.** Uncountability (digit form, deprecated path). Self-contained. Decision-log 2026-01-18: superseded by ShrinkingIntervals.
+- **Role.** Uncountability (digit form, deprecated path). Decision-log 2026-01-18: superseded by ShrinkingIntervals. By the code on 2026-12-26: imports ToS_Axioms.
 - **Counts.** Qed 41 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Classical_Pred_Type, PeanoNat, Wf_nat, Lia, ZArith; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ троичные разложения над Q; цифры; диагональ ternary_flip. _Roles:_ несчётность через цифровую диагональ (исторический путь). _Rules:_ ternary_flip отличает диагональ от каждого E_n по цифре. _P4:_ несчётность через цифры; ЗАМЕНЁН трисекцией (ShrinkingIntervals) из-за нестабильности Qfloor над Q.
@@ -499,7 +499,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Differentiation over Q: rules, diff=>continuous, first-derivative test**
 
 - **Topic.** has_derivative and continuous_at, differentiation rules (const/id/scale/neg/sum/product/power), differentiability implies continuity, derivative uniqueness, the first-derivative test, and the gradient-step connection.
-- **Role.** Calculus chain (differentiation). Self-contained.
+- **Role.** Calculus chain (differentiation). By the code on 2026-12-26: imports CauchyReal, GradientDescent, RealField, SeriesConvergence and stdlib.Topology.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: SeriesConvergence; ToS: GradientDescent; ToS: stdlib.Topology
 - **E/R/R.** _Elements:_ функции Q→Q и производные has_derivative. _Roles:_ производная как роль локальной линеаризации; first-derivative test. _Rules:_ правила дифференцирования; diff ⟹ continuous; local_min ⟹ deriv=0. _P4:_ производная определена эпсилон-конструктивно над Q (Element); локальный минимум ⟹ нулевая производная (основа GradientDescent).
@@ -619,7 +619,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Domain validation: the cumulative D1->D6 pipeline checks**
 
 - **Topic.** Boolean validators for D1-D6, the cumulative implications (D2=>D1, ..., D5=>D4), gate passing, ASK/REFLECT validation, pipeline implies ASK/gates/REFLECT, and lemmas catching empty elements / no challenge / no chain.
-- **Role.** Reasoning-architecture pipeline validation. Imports DomainTypes. Self-contained.
+- **Role.** Reasoning-architecture pipeline validation. Imports DomainTypes. By the code on 2026-12-26: imports DomainTypes.
 - **Counts.** Qed 32 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Init.Nat, Lists.List, Bool.Bool; ToS: DomainTypes
 - **E/R/R.** _Elements:_ валидаторы D1-D6; gates; цепь. _Roles:_ валидация как роль (каждый этап требует предыдущего); ловля ошибок. _Rules:_ validate_d2_implies_d1...d5_implies_d4; pipeline_implies_ask/gates/reflect. _P4:_ валидация конвейера КУМУЛЯТИВНА и разрешима (Element): каждый этап требует предыдущего; ошибки (пустые элементы/нет цепи) ловятся.
@@ -783,7 +783,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **EVT by grid argmax-by-VALUE (superseded by EVT_idx)**
 
 - **Topic.** Grid maximization by max-of-values (max_list/argmax_on_grid), the sup process, and EVT_complete -- the value-based approach later replaced by index-based argmax to avoid Qeq.
-- **Role.** EVT (value-based, deprecated path). Decision-log 2026-01-18: superseded by EVT_idx. Self-contained.
+- **Role.** EVT (value-based, deprecated path). Decision-log 2026-01-18: superseded by EVT_idx. By the code on 2026-12-26: imports ToS_Axioms.
 - **Counts.** Qed 36 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lia, ZArith, PeanoNat, PArith.Pnat, List; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ сетка; максимум по ЗНАЧЕНИЮ (Q). _Roles:_ argmax по значению как роль (исторический путь). _Rules:_ max_list/argmax_on_grid; sup_process. _P4:_ EVT по значению; ЗАМЕНЁН argmax-by-index из-за Qeq-vs-Leibniz (== не рефлексивно для выбора).
@@ -907,7 +907,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **The ToS language: expression syntax, values, shift/subst**
 
 - **Topic.** The Expr syntax (var/lam/app/pair/fst/snd/const/system/elem/observe/resolve), is_value, an expr_size with subterm-smaller lemmas, shift and subst, decidable equality, and size-based induction.
-- **Role.** Type-theory core (the language's syntax). Defines Expr/step prerequisites. Self-contained. June 2026 wave-4 tail: expr_finite was the vacuous exists n, expr_size e = n -> successor form expr_size e = S n (via expr_size_positive).
+- **Role.** Type-theory core (the language's syntax). Defines Expr/step prerequisites. June 2026 wave-4 tail: expr_finite was the vacuous exists n, expr_size e = n -> successor form expr_size e = S n (via expr_size_positive). By the code on 2026-12-26: imports TheoryOfSystems_Core_ERR and UniversePolymorphism.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Init.Nat, Arith.PeanoNat, micromega.Lia, Lists.List; ToS: TheoryOfSystems_Core_ERR; ToS: UniversePolymorphism
 - **E/R/R.** _Elements:_ выражения Expr (var/lam/app/pair/system/elem/observe). _Roles:_ значения is_value; размер как фундированная мера. _Rules:_ shift/subst; expr_size; subterm strictly smaller. _P4:_ термы конечны (expr_finite); размер фундирован ⟹ индукция по подтермам; синтаксис ToS-языка.
@@ -977,7 +977,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Banach fixed point over Q: contraction iterates Cauchy, unique fixed point**
 
 - **Topic.** is_contraction (rate 0<r<1), iterates staying in interval, the iterate difference geometric bound, iterates Cauchy (Banach), approximate/unique fixed point, fixed-point independence of start, and composition of contractions.
-- **Role.** Convergence HUB (vein C). iterate_is_cauchy used by ReasoningConvergence/Regulus. Self-contained.
+- **Role.** Convergence HUB (vein C). iterate_is_cauchy used by ReasoningConvergence/Regulus. By the code on 2026-12-26: imports CauchyReal, Completeness, MonotoneConvergence and SeriesConvergence.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence; ToS: SeriesConvergence
 - **E/R/R.** _Elements:_ сжимающее отображение (rate 0<r<1); итераты. _Roles:_ неподвижная точка как role-limit процесса итераций; сжатие как роль. _Rules:_ \|f(x)−f(y)\|≤r\|x−y\|; итераты Cauchy с геом. скоростью; точка единственна. _P4:_ неподвижная точка = ПРЕДЕЛ процесса итераций (role-limit); каждая итерация актуальна (Element); скорость явная (геометрическая) — вена C, движок сходимости.
@@ -1085,7 +1085,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Heine-Borel over Q by depth + Lebesgue number (honest non-compactness)**
 
 - **Topic.** Open covers and uniform covers over Q, a halving HBState, ball-covers-small-interval, coverability concatenation, and Heine-Borel by depth / uniform given a Lebesgue number -- with the genuine Q-non-compactness acknowledged.
-- **Role.** Analysis (Heine-Borel, honest ERR form). Pairs with analysis/HeineBorelComplete. Self-contained.
+- **Role.** Analysis (Heine-Borel, honest ERR form). Pairs with analysis/HeineBorelComplete. By the code on 2026-12-26: imports ToS_Axioms.
 - **Counts.** Qed 28 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith, Qabs, Qfield, Lia, ZArith, Setoid, List, Lqa; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ открытые покрытия над Q; HBState; число Лебега. _Roles:_ компактность как role-limit ([0,1]∩Q НЕ компактно); число Лебега = честная гипотеза. _Rules:_ hb_step делит; ball_covers_small_interval; Heine_Borel_by_depth. _P4:_ [0,1]∩Q genuinely НЕ компактно (role-limit); конечное подпокрытие — Element только при числе Лебега; ранее 2 Admitted, закрыты гипотезой (не подделкой).
@@ -1194,7 +1194,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Information layers: one substrate, many layers, P3-separated**
 
 - **Topic.** InfoLayer with layer equivalence, decidable membership, multi-layer elements, layer composition (commutative/associative/idempotent), and P3 separating same-substrate different-layer objects.
-- **Role.** ToS information-layer modelling. Imports Core_ERR/IntensionalIdentity. Self-contained.
+- **Role.** ToS information-layer modelling. Imports Core_ERR/IntensionalIdentity. By the code on 2026-12-26: imports IntensionalIdentity and TheoryOfSystems_Core_ERR.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, Lia; ToS: TheoryOfSystems_Core_ERR; ToS: IntensionalIdentity
 - **E/R/R.** _Elements:_ информационные слои над субстратом; объекты в слоях. _Roles:_ слой как роль организации информации; P3 разделяет слои. _Rules:_ compose_layers коммут./ассоц./идемпотентна; in_layer разрешим. _P4:_ один субстрат несёт МНОГО слоёв; P3 разделяет одинаковый-субстрат-разный-слой — интенсиональность на уровне информации.
@@ -1235,7 +1235,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Integration by parts over Q with error bounds**
 
 - **Topic.** Product telescoping/decomposition, the increment-product bound, IBP (ftc_product / integration_by_parts) with bounds, and antiderivative uniqueness.
-- **Role.** Calculus chain (IBP applications). Self-contained.
+- **Role.** Calculus chain (IBP applications). By the code on 2026-12-26: imports CauchyReal, Differentiation, EVT_idx, MeanValueTheorem, RealField and RiemannIntegration.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration
 - **E/R/R.** _Elements:_ произведения функций; их приращения. _Roles:_ интегрирование по частям как роль (правило произведения для интегралов). _Rules:_ ftc_product; integration_by_parts с оценками; antiderivative_unique. _P4:_ IBP над Q в эпсилон-форме (Element); первообразная единственна с точностью до константы.
@@ -1307,7 +1307,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **IVT as a Cauchy real: bisection to an epsilon-root (exact root impossible over Q)**
 
 - **Topic.** Bisection producing a Cauchy sequence in the interval, the composed function converging to zero, and the IVT real (ivt_cauchy_real) -- a CauchyReal where f is arbitrarily small, not an exact zero.
-- **Role.** Calculus (IVT, Cauchy-real form). Imports CauchyReal. Self-contained.
+- **Role.** Calculus (IVT, Cauchy-real form). Imports CauchyReal. By the code on 2026-12-26: imports Archimedean_ERR, CauchyReal and IVT_ERR.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith; ToS: Archimedean_ERR; ToS: IVT_ERR; ToS: CauchyReal
 - **E/R/R.** _Elements:_ бисекция при смене знака; составная функция. _Roles:_ IVT-корень как Cauchy-РЕАЛ (epsilon-корень), не точный нуль. _Rules:_ bisection_f_converges_to_zero; ivt_cauchy_real. _P4:_ точный f(x)=0 НЕВОЗМОЖЕН над Q (нет полноты); IVT даёт Cauchy-реал, где \|f\|<eps для любого eps — честный role-limit.
@@ -1338,7 +1338,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **IVT as a bisection process (ERR form, sign via Qlt_le_dec)**
 
 - **Topic.** A bisection state machine choosing the sub-interval by sign (Qlt_le_dec), the process being Cauchy with halving width, sign preservation, and IVT_process producing the epsilon-root.
-- **Role.** Calculus (IVT, ERR/process form). Self-contained.
+- **Role.** Calculus (IVT, ERR/process form). By the code on 2026-12-26: imports Archimedean_ERR and ToS_Axioms.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qfield, Lia, ZArith, Setoid; ToS: ToS_Axioms; ToS: Archimedean_ERR
 - **E/R/R.** _Elements:_ бисекционная машина; знак через Qlt_le_dec. _Roles:_ IVT как процесс бисекции; выбор половины по знаку. _Rules:_ bisection_step делит по знаку; ширина делится пополам; знаки сохраняются. _P4:_ IVT-корень = ПРОЦЕСС бисекции (epsilon-форма); выбор половины РАЗРЕШИМ (Qlt_le_dec) — детерминированно, не оракул.
@@ -1601,7 +1601,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Mean value theorem over Q via a bounded walk (grid form)**
 
 - **Topic.** A walk over a grid with uniform-difference bounds, bounded-derivative-implies-bounded-increment, zero-derivative-near-constant, sign of derivative implies monotonicity, local Lipschitz, and a quadratic-midpoint MVT instance.
-- **Role.** Calculus chain (MVT, grid/constructive form). Self-contained.
+- **Role.** Calculus chain (MVT, grid/constructive form). By the code on 2026-12-26: imports CauchyReal, Differentiation, EVT_idx, RealField and analysis.Continuity.
 - **Counts.** Qed 29 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: Differentiation; ToS: analysis.Continuity
 - **E/R/R.** _Elements:_ функции и производные; прогулка walk по сетке. _Roles:_ MVT как роль связи среднего наклона и производной (приближённо над Q). _Rules:_ bounded_deriv ⟹ bounded_increment; pos_deriv ⟹ increases. _P4:_ MVT в эпсилон-форме над Q: точное равенство (∃c, f'(c)=среднее) невозможно над Q — приближённые оценки наклона (Element), не точная точка c.
@@ -1688,7 +1688,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Monotone convergence over Q: bounded monotone => Cauchy**
 
 - **Topic.** Increasing/decreasing bounded sequences are Cauchy (via the Archimedean unbounded-jumps argument), the MCT limit as least upper bound, the squeeze theorem, and constant sequences.
-- **Role.** Calculus chain (MCT). Self-contained.
+- **Role.** Calculus chain (MCT). By the code on 2026-12-26: imports CauchyReal, Completeness and ToS_Axioms.
 - **Counts.** Qed 15 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: ToS_Axioms; ToS: CauchyReal; ToS: Completeness
 - **E/R/R.** _Elements:_ монотонные ограниченные последовательности. _Roles:_ MCT как role-limit (ограниченная монотонная сходится); sup как наименьшая верхняя граница. _Rules:_ jumps_unbounded ⟹ ограниченная монотонная — Cauchy; squeeze. _P4:_ ограниченная монотонная — Cauchy-процесс (Element-стадии), предел = role-limit (sup); скорость через архимедовость.
@@ -1726,7 +1726,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Phase-A examples: concrete E/R/R instances**
 
 - **Topic.** A nat system at L2, nat-to-Q as a process, a list system as a sigma, a Cauchy reciprocal sequence as observable, decidable evenness, the nat system's erasure, and an integration check.
-- **Role.** Examples/exposition (instantiating the core). Imports many core files. Self-contained.
+- **Role.** Examples/exposition (instantiating the core). Imports many core files. By the code on 2026-12-26: imports 10 files, among them CoinductiveSystems, ConstitutionChecking, DependentSystems, ErasureTheory, InductiveSystems, ProcessGeneral.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Init.Nat, Lists.List, Arith.PeanoNat, micromega.Lia, Bool.Bool, QArith.QArith; ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism; ToS: DependentSystems; ToS: InductiveSystems; ToS: CoinductiveSystems; ToS: ProcessGeneral; ToS: ConstitutionChecking; ToS: ErasureTheory; ToS: Roles; ToS: UniversePolymorphism
 - **E/R/R.** _Elements:_ конкретные примеры систем (nat, list, Cauchy-поток). _Roles:_ примеры как роль экспозиции (инстансы ядра E/R/R). _Rules:_ nat_system_L2; cauchy_is_observable; nat_system_erasure. _P4:_ конкретные E/R/R-инстансы демонстрируют ядро (Element); связывают системы, процессы, наблюдаемость, стирание.
@@ -1838,7 +1838,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Pipeline semantics: bounded run, convergence detection, paradigm shift**
 
 - **Topic.** A PipelineProcess, the pe_distance, convergence and paradigm-shift detection, gate passing, a fuel-bounded run_pipeline, convergence monotonicity, expansion triggering a shift, and shift preserving validation.
-- **Role.** Reasoning-architecture pipeline operational semantics. Imports DomainTypes. Self-contained.
+- **Role.** Reasoning-architecture pipeline operational semantics. Imports DomainTypes. By the code on 2026-12-26: imports DomainTypes and DomainValidation.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Init.Nat, Lists.List, Bool.Bool, Arith.PeanoNat, micromega.Lia; ToS: DomainTypes; ToS: DomainValidation
 - **E/R/R.** _Elements:_ итеративный конвейер рассуждения; расстояние pe_distance. _Roles:_ семантика прогона как роль; сходимость/paradigm-shift. _Rules:_ run_pipeline_bounded; has_converged; expanding_triggers_shift. _P4:_ прогон конвейера ФИНИТЕН (топливо); сходимость детектируется; расширение запускает сдвиг — рассуждение как финитный процесс (Element).
@@ -1884,7 +1884,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Power series over Q: ratio test, the exponential series**
 
 - **Topic.** Partial-sum manipulation, geometric domination, the ratio test, power-series convergence (Cauchy), and the exponential series exp_series converging via its ratio bound.
-- **Role.** Calculus chain (power series / exp). Self-contained.
+- **Role.** Calculus chain (power series / exp). By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, RealField and SeriesConvergence.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: RealField; ToS: MonotoneConvergence; ToS: SeriesConvergence
 - **E/R/R.** _Elements:_ степенные ряды; частичные суммы; exp-ряд. _Roles:_ сходимость как role-limit; ratio test как роль критерия. _Rules:_ ratio_test_abs ⟹ Cauchy; геом. доминирование; exp_series сходится. _P4:_ степенной ряд = ПРОЦЕСС частичных сумм (Element-стадии); сходимость через геометрическую мажоранту, предел — role-limit.
@@ -2085,7 +2085,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Binary processes and pruned trees: the Cantor-space substrate**
 
 - **Topic.** BinProcess (nat->bool) with prefix agreement and decidable equality at depth, BinCollection enumerability/emptiness, PrunedTree with splitting/path/perfect/isolated, and the decidability of tree membership and splitting.
-- **Role.** Substrate for ProcessDiagonal/ProcessContinuumHypothesis. Defines BinProcess/BinCollection/PrunedTree. Self-contained.
+- **Role.** Substrate for ProcessDiagonal/ProcessContinuumHypothesis. Defines BinProcess/BinCollection/PrunedTree. By the code on 2026-12-26: imports ToS_Axioms.
 - **Counts.** Qed 29 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: Init.Nat, List, PeanoNat, Lia, Bool; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ бинарные процессы BinProcess=nat→bool; pruned-деревья; пути. _Roles:_ коллекции/деревья как роли пространства Кантора; совершенство/изолированность. _Rules:_ bp_prefix/agree; is_splitting/is_path/is_perfect; разрешимость членства в дереве. _P4:_ процессы и деревья конечно-наблюдаемы по префиксам (Element); пространство Кантора как процессный субстрат, не завершённое множество.
@@ -2160,7 +2160,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **The field structure of Cauchy reals: multiplication and inverse**
 
 - **Topic.** Multiplication of Cauchy processes (bounded, preserves Cauchy, commutative/associative/distributive), the inverse of a positive (apart-from-zero) real, and the field laws.
-- **Role.** Calculus chain (field structure over CauchyReal). Self-contained.
+- **Role.** Calculus chain (field structure over CauchyReal). By the code on 2026-12-26: imports CauchyReal.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal
 - **E/R/R.** _Elements:_ Cauchy-процессы; их произведения/обратные. _Roles:_ поле реалов-процессов; обратный для apart-from-zero. _Rules:_ умножение сохраняет Cauchy; обратный для положительного; дистрибутивность. _P4:_ реалы-процессы образуют ПОЛЕ; обратный требует apart-from-zero (конструктивная положительность), не просто ≠0 — честная конструктивная граница.
@@ -2195,7 +2195,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **The metric on real points: rp_dist (well-defined, triangle)**
 
 - **Topic.** Cauchy operations (abs/sub) preserving Cauchy, the rp_dist distance well-defined on equivalence classes, nonnegativity, symmetry, dist=0 iff equal, and the triangle inequality.
-- **Role.** Real-point (quotient) metric. Imports CauchyReal. Self-contained.
+- **Role.** Real-point (quotient) metric. Imports CauchyReal. By the code on 2026-12-26: imports CauchyReal and RealPointSetoid.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Setoid, Morphisms; ToS: CauchyReal; ToS: RealPointSetoid
 - **E/R/R.** _Elements:_ реал-точки (классы Cauchy-эквивалентности); расстояние rp_dist. _Roles:_ метрика на реал-точках как роль. _Rules:_ rp_dist корректна на классах; nonneg/sym/triangle/eq_zero_iff. _P4:_ метрика определена на классах Cauchy-процессов (Element); расстояние = Cauchy-процесс модуля разности.
@@ -2236,7 +2236,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Real points as a setoid: well-defined arithmetic on classes**
 
 - **Topic.** RealPoint (the Cauchy-real setoid) with addition and multiplication shown well-defined on equivalence classes.
-- **Role.** Real-point setoid (quotient structure). Imports CauchyReal. Self-contained.
+- **Role.** Real-point setoid (quotient structure). Imports CauchyReal. By the code on 2026-12-26: imports CauchyReal, RealField and process.ProcessCore.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Setoid, Morphisms; ToS: process.ProcessCore; ToS: CauchyReal; ToS: RealField
 - **E/R/R.** _Elements:_ реал-точки как сетоид (фактор по Cauchy-эквивалентности). _Roles:_ RealPoint как сетоид; операции корректны на классах. _Rules:_ add/mul well-defined на классах. _P4:_ реал = класс эквивалентности Cauchy-процессов; арифметика уважает классы (сетоид).
@@ -2268,7 +2268,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Topology of real points: open balls well-defined on classes**
 
 - **Topic.** The rp_in_ball predicate well-defined on equivalence classes and the centre lying in its own ball.
-- **Role.** Real-point topology (balls). Imports RealPointMetric. Self-contained.
+- **Role.** Real-point topology (balls). Imports RealPointMetric. By the code on 2026-12-26: imports CauchyReal, RealPointMetric and RealPointSetoid.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, Setoid, Morphisms; ToS: CauchyReal; ToS: RealPointSetoid; ToS: RealPointMetric
 - **E/R/R.** _Elements:_ реал-точки; открытые шары rp_in_ball. _Roles:_ топология реал-точек (шары) как роль. _Rules:_ rp_in_ball корректен на классах; центр в своём шаре. _P4:_ топология на фактор-классах (Element); шар = Cauchy-условие на расстояние.
@@ -2303,7 +2303,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Reasoning convergence: pipeline as a contraction to a unique answer**
 
 - **Topic.** A reasoning pipeline contraction, convergence to a unique fixed point, iteration bounds, start-independence, stall analysis (near fixed point), paradigm-shift resets, perturbation, and the confidence gap vanishing.
-- **Role.** Convergence application (Regulus bridge). Builds on FixedPoint. Self-contained.
+- **Role.** Convergence application (Regulus bridge). Builds on FixedPoint. By the code on 2026-12-26: imports CauchyReal, Completeness, FixedPoint, MonotoneConvergence and SeriesConvergence.
 - **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, QArith.Qminmax, micromega.Lqa, micromega.Lia, ZArith.ZArith, Arith.PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence; ToS: SeriesConvergence; ToS: FixedPoint
 - **E/R/R.** _Elements:_ конвейер рассуждения как итеративный процесс; уверенность. _Roles:_ сходимость к единственному ответу как role-limit; paradigm shift как сброс. _Rules:_ pipeline contraction ⟹ converges; stall ⟹ near fixpoint; confidence_gap_vanishes. _P4:_ рассуждение = процесс сжатия к единственному ответу (role-limit); итерации актуальны (Element); скорость и независимость от старта явны (FixedPoint).
@@ -2390,7 +2390,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Riemann integration over Q: sums, telescoping, grid FTC**
 
 - **Topic.** Riemann sums (constant/add/scale/nonneg/monotone/abs-bound), the telescope collapse, a grid FTC (ftc_grid), affine/constant integrals, and linearity/comparison.
-- **Role.** Calculus chain (Riemann integration). Self-contained.
+- **Role.** Calculus chain (Riemann integration). By the code on 2026-12-26: imports CauchyReal, Differentiation, EVT_idx, MeanValueTheorem and RealField.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: Differentiation; ToS: MeanValueTheorem
 - **E/R/R.** _Elements:_ Риман-суммы на сетке над Q. _Roles:_ интеграл как предел Риман-сумм; телескоп связывает с FTC. _Rules:_ линейность/монотонность сумм; telescope_collapse; ftc_grid. _P4:_ Риман-сумма конечна (Element-стадия); интеграл — предел процесса; FTC через телескоп с явной ошибкой.
@@ -2543,7 +2543,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Schroeder-Bernstein constructively: back-and-forth via rooted depth**
 
 - **Topic.** Partial inverses of two injections, the B-rooted depth classification of chains, the explicit bijection h built by the back-and-forth chain separation, and its injectivity/surjectivity.
-- **Role.** Cardinality (Schroeder-Bernstein, constructive). Pairs with settheory/CardinalityWithoutChoice. Self-contained.
+- **Role.** Cardinality (Schroeder-Bernstein, constructive). Pairs with settheory/CardinalityWithoutChoice. By the code on 2026-12-26: imports ToS_Axioms.
 - **Counts.** Qed 22 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: Classical_Pred_Type, Init.Nat, PeanoNat, Wf_nat; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ две инъекции f,g; цепи и их корневая глубина. _Roles:_ биекция h как роль, построенная back-and-forth; B-rooted глубина классифицирует цепи. _Rules:_ chain_separation по корню; h инъективна и сюръективна. _P4:_ Шрёдер-Бернштейн КОНСТРУКТИВНО (явная h через корневую глубину цепей), без выбора — Element-сторона кардинальности.
@@ -2592,7 +2592,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Series convergence over Q: geometric, comparison, absolute**
 
 - **Topic.** Qpow machinery (monotone, vanishing), Bernoulli's inequality, the geometric series Cauchy/limit, the comparison test, absolute convergence, and nonneg upper bounds.
-- **Role.** Calculus chain (series). Self-contained.
+- **Role.** Calculus chain (series). By the code on 2026-12-26: imports CauchyReal, Completeness and MonotoneConvergence.
 - **Counts.** Qed 22 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence
 - **E/R/R.** _Elements:_ ряды; Qpow степени; частичные суммы. _Roles:_ сходимость как role-limit; comparison/absolute как критерии. _Rules:_ Qpow_vanish; geometric_series_cauchy; comparison_test. _P4:_ ряд = процесс частичных сумм (Element); геометрический ряд сходится с явной скоростью (Qpow_vanish).
@@ -2923,7 +2923,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Subtyping: subsystems, subsumption, Pi-contravariance / Sigma-covariance**
 
 - **Topic.** The subsystem relation via embeddings (reflexive, transitive), subsumption, embedding preserves criterion/level, weak antisymmetry, Pi contravariant in domain, Sigma covariant, and a concrete nat-gt10 <: nat-gt5 example.
-- **Role.** Type-theory (subtyping). Imports SystemMorphism. Self-contained.
+- **Role.** Type-theory (subtyping). Imports SystemMorphism. By the code on 2026-12-26: imports DependentSystems, Judgments, SystemMorphism and TheoryOfSystems_Core_ERR.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Lists.List, Arith.PeanoNat, micromega.Lia; ToS: TheoryOfSystems_Core_ERR; ToS: SystemMorphism; ToS: Judgments; ToS: DependentSystems
 - **E/R/R.** _Elements:_ подсистемы (вложения); subsumption. _Roles:_ subtyping как роль порядка систем; вариантность Pi/Sigma. _Rules:_ is_subsystem рефлексивен/транзитивен; Pi контравариантен, Sigma ковариантен. _P4:_ subtyping = вложение подсистем (Element); вариантность уважает направление стрелок.
@@ -3052,7 +3052,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Taylor approximation over Q: remainder bound, convexity, second-derivative test**
 
 - **Topic.** First-order Taylor via FTC, the remainder bound, IBP-based remainder decomposition, Taylor convexity/concavity, the local-min (second-derivative) test, and the sandwich for constant-derivative.
-- **Role.** Calculus chain (Taylor). Self-contained.
+- **Role.** Calculus chain (Taylor). By the code on 2026-12-26: imports CauchyReal, Differentiation, EVT_idx, IntegralApplications, MeanValueTheorem, RealField and RiemannIntegration.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration; ToS: IntegralApplications
 - **E/R/R.** _Elements:_ функции и производные; Тейлор-остаток. _Roles:_ Тейлор-приближение как роль локальной аппроксимации; остаток как роль ошибки. _Rules:_ taylor1_ftc; remainder bound; convexity из 2-й производной. _P4:_ Тейлор в эпсилон-форме над Q (Element): приближение с явным остатком, не бесконечный ряд.
@@ -3086,7 +3086,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Ternary representation over Q: digits, partial sums, structural separation**
 
 - **Topic.** Ternary expansions, partial sums bounded in [0,1], digit extraction via Qfloor/Qfrac, the approximation error formula, structural digit separation, and the ternary-flip diagonal pieces.
-- **Role.** Ternary substrate for DiagonalArgument_ERR. Self-contained.
+- **Role.** Ternary substrate for DiagonalArgument_ERR. By the code on 2026-12-26: imports ToS_Axioms.
 - **Counts.** Qed 54 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qfield, PeanoNat, Lia, ZArith; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ троичные разложения; цифры; частичные суммы. _Roles:_ троичное представление как роль кодирования реала в [0,1]. _Rules:_ partial_sum в [0,1]; extract_digit через Qfloor; structural separation. _P4:_ троичное представление — конечно-стадийный процесс над Q (Element); цифры извлекаются разрешимо.
@@ -3440,7 +3440,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Uniform convergence over Q: continuity, limit-integral/derivative exchange, Dini**
 
 - **Topic.** Uniform vs pointwise convergence, uniform Cauchy, uniform limit of continuous is continuous, integral/derivative limit exchange, uniform limit preserves derivative bounds, and Dini's monotone theorem.
-- **Role.** Calculus chain (uniform convergence). Self-contained. Dec 2026: the aborted attempt derivative_limit_exchange is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
+- **Role.** Calculus chain (uniform convergence). Dec 2026: the aborted attempt derivative_limit_exchange is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that. By the code on 2026-12-26: imports CauchyReal, Completeness, Differentiation, IntegralApplications, MeanValueTheorem, MonotoneConvergence and RiemannIntegration.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration; ToS: IntegralApplications
 - **E/R/R.** _Elements:_ последовательности функций; равномерная/точечная сходимость. _Roles:_ равномерный предел как роль (сохраняет непрерывность); обмен предела с интегралом/производной. _Rules:_ uniform_limit_continuous; integral/derivative_limit_exchange; Dini. _P4:_ равномерная сходимость с явным модулем (Element); обмен пределов обоснован равномерностью, не постулирован.

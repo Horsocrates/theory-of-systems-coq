@@ -11,7 +11,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Arrow from modes over Q: arrow of time = compression**
 
 - **Topic.** Counting modes above a cutoff, total modes, information loss, tracked entropy, a full state, all modes tracked = reversible, partial tracking = irreversible, minimal tracking loss, the arrow as compression, and entropy monotone.
-- **Role.** Leaf of the arrow-of-time branch (parallels physics/ThermodynamicArrow). Self-contained.
+- **Role.** File of the arrow-of-time branch (parallels physics/ThermodynamicArrow). Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.PhysicsInformationSynthesis.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ моды выше отсечки; отслеживаемая энтропия; потеря информации. _Roles:_ стрела времени = роль из потери информации (сжатия); полное отслеживание обратимо. _Rules:_ all_tracked_reversible; partial_tracked_irreversible; arrow_is_compression; entropy_monotone. _P4:_ конечное число мод над Q (Element); стрела времени = необратимость огрубления (сжатия).
@@ -40,7 +40,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Casimir convergence over Q: energy density converges with mode count**
 
 - **Topic.** Energy density, densities at C2/C4/C8, the density converging, the process at N=2/4/8, linear growth, and the Casimir coefficient.
-- **Role.** Leaf of the casimir_branch (parallels experimental/CasimirProcess). Self-contained.
+- **Role.** Leaf of the casimir_branch (parallels experimental/CasimirProcess). By the code on 2026-12-26: imports CasimirFromGraph.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: casimir_branch.CasimirFromGraph
 - **E/R/R.** _Elements:_ плотность энергии; число мод. _Roles:_ плотность Казимира = роль-предел процесса по числу мод. _Rules:_ density_converges; linear_growth; casimir_coefficient. _P4:_ конечные плотности над Q (Element); плотность как сходящийся процесс.
@@ -68,7 +68,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Casimir from a graph over Q: vacuum always finite, force from energy**
 
 - **Topic.** Vacuum energy squared, squared frequencies at C2/C4/C8, vacuum energies, positivity, vacuum grows, the Casimir energy and force approximation, the C4-C2 and C8-C4 differences, and vacuum always finite.
-- **Role.** Leaf of the casimir_branch (vacuum-finiteness framing). Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den).
+- **Role.** File of the casimir_branch (vacuum-finiteness framing). Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). By the code on 2026-12-26: no ToS imports; imported by CasimirConvergence.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ вакуумная энергия (квадраты частот); моды графа. _Roles:_ Казимир = роль-разность энергий; вакуум всегда конечен. _Rules:_ vacuum_always_finite; casimir_force_approx; vacuum_grows. _P4:_ конечные вакуумные энергии над Q (Element); «вакуум всегда конечен» — нет расходимости на графе.
@@ -97,7 +97,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Lambda from a graph over Q: no vacuum catastrophe (P4 resolves)**
 
 - **Topic.** A vacuum density, densities at N=2/4/8 (all bounded), the density converging, no vacuum catastrophe, and 'P4 resolves'.
-- **Role.** Leaf of the cosmological branch (vacuum-catastrophe dissolution, vein-C-adjacent). Self-contained.
+- **Role.** File of the cosmological branch (vacuum-catastrophe dissolution, vein-C-adjacent). Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.PhysicsInformationSynthesis.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ плотность вакуума; число мод графа. _Roles:_ Lambda = роль-плотность вакуума; P4 как роль-разрешитель катастрофы. _Rules:_ density_bounded; density_converges; no_vacuum_catastrophe; P4_resolves. _P4:_ плотность вакуума ОГРАНИЧЕНА и сходится над Q (Element); катастрофа вакуума РАСТВОРЕНА — расходимости нет (вена C).
@@ -184,7 +184,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Expanding graph over Q: Hubble proxy, matter dilutes, vacuum dominates late**
 
 - **Topic.** A Hubble proxy, cosmological matter/vacuum/total densities, positive expansion, matter dilutes, vacuum constant, dark energy dominates late while matter dominates early, and vacuum fraction grows.
-- **Role.** Leaf of the cosmology extension. Self-contained.
+- **Role.** File of the cosmology extension. Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.DeeperPhysicsSynthesis.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ плотности материи/вакуума; параметр Хаббла. _Roles:_ расширение = роль; материя разбавляется, вакуум постоянен. _Rules:_ matter_dilutes; vacuum_constant; dark_energy_dominates_late. _P4:_ конечные плотности над Q (Element); расширение как процесс.
@@ -242,7 +242,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Compression as a physical process over Q: the dictionary as a reading (framing)**
 
 - **Topic.** Compression as a process, compression = physical process, physics energy = compression energy, physics spectrum = compression spectrum, sound and light same type, all four same N, and resolution levels.
-- **Role.** Leaf of the crown branch (the compression<->physics framing). Self-contained.
+- **Role.** Leaf of the crown branch (the compression<->physics framing). By the code on 2026-12-26: imports foundation.PhysicalProcess.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Bool, Lqa; ToS: foundation.PhysicalProcess
 - **E/R/R.** _Elements:_ процесс сжатия как PhysicalProcess; энергия/спектр. _Roles:_ сжатие = роль-процесс = физический процесс (отождествление). _Rules:_ compression_is_pp; energy_is_energy; physics_spectrum=compression_spectrum. _P4:_ конечные соответствия над Q (Element); отождествление-переобрамление.
@@ -271,7 +271,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Decoherence from modes over Q: off-diagonal decay, diagonal preserved**
 
 - **Topic.** A power helper, a decohere step, coherence after steps, no decoherence without coupling, full coupling instant, partial decoherence monotone, the diagonal element preserved, and n-step decay.
-- **Role.** Leaf of the decoherence branch (parallels physics/Decoherence). Self-contained.
+- **Role.** File of the decoherence branch (parallels physics/Decoherence). Self-contained. By the code on 2026-12-26: no ToS imports; imported by DecoherenceSynthesis and synthesis.PhysicsInformationSynthesis.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ когерентность; вне-диагональные элементы; связь. _Roles:_ декогеренция = роль-затухание вне-диагонали; диагональ сохраняется. _Rules:_ no_coupling_no_decoherence; full_coupling_instant; diagonal_preserved. _P4:_ конечные шаги затухания над Q (Element); декогеренция как процесс затухания вне-диагонали.
@@ -300,7 +300,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Decoherence synthesis over Q: decoherence is damping (summary)**
 
 - **Topic.** Decoherence rate from coupling, stronger coupling = faster decay, trace preserved, irreversible, decoherence connects to damping, and decoherence is damping.
-- **Role.** Summary node of the decoherence branch. Self-contained.
+- **Role.** Summary node of the decoherence branch. By the code on 2026-12-26: imports DecoherenceFromModes.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: decoherence.DecoherenceFromModes
 - **E/R/R.** _Elements:_ скорость декогеренции; связь; затухание. _Roles:_ узел-синтез: декогеренция = затухание. _Rules:_ decoherence_irreversible; decoherence_preserves_trace; decoherence_is_damping. _P4:_ агрегатор (Element); декогеренция отождествлена с затуханием.
@@ -328,7 +328,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Entanglement from modes over Q: Bell is rank-2, determinant witness**
 
 - **Topic.** Product states, a matrix element, the 2x2 determinant, rank-1 vs entangled, a Bell state, product states have zero determinant (separable), the Bell determinant nonzero (entangled), Schmidt rank 2x2, and product = rank 1, Bell = rank 2.
-- **Role.** Leaf of the entanglement branch (parallels physics/Entanglement). Self-contained.
+- **Role.** File of the entanglement branch (parallels physics/Entanglement). Self-contained. By the code on 2026-12-26: no ToS imports; imported by EntanglementSynthesis and synthesis.PhysicsInformationSynthesis.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ состояния (произведение/Белл); 2x2 определитель. _Roles:_ запутанность = роль-нефакторизуемость; det как роль-свидетель сепарабельности. _Rules:_ product_separable; bell_entangled; schmidt_rank_bell=2. _P4:_ конечные 2x2 состояния над Q (Element); запутанность = ненулевой определитель.
@@ -357,7 +357,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Entanglement synthesis over Q: determinant is a witness (summary)**
 
 - **Topic.** Partial entanglement (determinant, entangled), nearly-separable states (small determinant, separable), observation collapses, and the determinant as a witness.
-- **Role.** Summary node of the entanglement branch. Self-contained.
+- **Role.** Summary node of the entanglement branch. By the code on 2026-12-26: imports EntanglementFromModes.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: entanglement.EntanglementFromModes
 - **E/R/R.** _Elements:_ частично запутанные/почти сепарабельные состояния; определитель. _Roles:_ узел-синтез: det = свидетель запутанности. _Rules:_ partial_ent_entangled; nearly_sep_separable; det_is_witness. _P4:_ агрегатор (Element); определитель как непрерывный свидетель.
@@ -385,7 +385,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Mode protection over Q: rate-distance tradeoff**
 
 - **Topic.** Boundary overlap, code distance/rate, distance as a rational, low modes protected, more redundancy = more protection, the rate-distance tradeoff, protection monotone, bounded overlap, and positive distance.
-- **Role.** Leaf of the error-correction branch. Self-contained.
+- **Role.** File of the error-correction branch. Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.DeeperPhysicsSynthesis.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ перекрытие границы; расстояние/скорость кода. _Roles:_ защита мод = роль; компромисс скорость-расстояние. _Rules:_ more_redundancy_more_protection; rate_distance_tradeoff; protection_monotone. _P4:_ конечные параметры кода над Q (Element); защита растёт с избыточностью.
@@ -414,7 +414,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Gap certificate over Q: certified-positive mass gap with decreasing error**
 
 - **Topic.** A certificate guaranteeing the gap is positive and improves, a strictly decreasing error bound (3-step example), universality over beta, the gap always above epsilon, multi-beta positivity, convergence, and an interval bracket.
-- **Role.** Certified-numerics leaf bridging the gauge mass-gap to OCaml extraction (with GapCompute/GapExtraction). Self-contained.
+- **Role.** Certified-numerics file bridging the gauge mass-gap to OCaml extraction (with GapCompute/GapExtraction). By the code on 2026-12-26: imports SeriesConvergence, GapCompute, gauge.CharacterTransfer, gauge.ProcessMassGap, gauge.SpectralGapCorrect and gauge.TransferMatrixProof; imported by GapExtraction.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: SeriesConvergence; ToS: gauge.CharacterTransfer; ToS: gauge.TransferMatrixProof; ToS: gauge.SpectralGapCorrect; ToS: gauge.ProcessMassGap; ToS: extraction.GapCompute
 - **E/R/R.** _Elements:_ сертификат зазора; убывающая граница ошибки. _Roles:_ сертификат = роль-гарантия положительности зазора. _Rules:_ cert_guarantees_positive; error_bound_strict_decrease; gap_always_above_eps. _P4:_ конечный вычислимый сертификат над Q (Element); зазор как role-limit с гарантированной нижней границей.
@@ -443,7 +443,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Gap compute over Q: the mass gap as a certified Cauchy computation**
 
 - **Topic.** A compute_gap function (nonneg, equals the process, positive at beta=1), a quarter-power error bound (nonneg, telescoping, strong/valid/abs), Cauchy step, lower bound, monotonicity, and a gap certificate from the process.
-- **Role.** Computational core of the extraction branch (mass gap). Self-contained.
+- **Role.** Computational core of the extraction branch (mass gap). By the code on 2026-12-26: imports SeriesConvergence, gauge.CharacterTransfer, gauge.ProcessMassGap, gauge.SpectralGapCorrect and gauge.TransferMatrixProof.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: SeriesConvergence; ToS: gauge.CharacterTransfer; ToS: gauge.TransferMatrixProof; ToS: gauge.SpectralGapCorrect; ToS: gauge.ProcessMassGap
 - **E/R/R.** _Elements:_ compute_gap; граница ошибки (степени 1/4). _Roles:_ вычисление зазора = роль-процесс; граница ошибки как роль-контроль. _Rules:_ compute_gap_eq_process; error_bound_quarter; compute_gap_cauchy_step. _P4:_ каждый шаг вычисления конечен над Q (Element); зазор = Cauchy-процесс с телескопической границей.
@@ -472,7 +472,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Gap extraction over Q: an OCaml-ready certified gap calculator**
 
 - **Topic.** A gap calculator and certified gap, calculator values/error/nonneg/positive/consistency at beta=1, and extraction-ready compute/error/calc with exact arithmetic.
-- **Role.** Extraction wrapper of the mass-gap branch (OCaml-ready). Self-contained. Dec 2026: the aborted attempt gap_calculator_consistent is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
+- **Role.** Extraction wrapper of the mass-gap branch (OCaml-ready). Dec 2026: the aborted attempt gap_calculator_consistent is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that. By the code on 2026-12-26: imports Extraction, SeriesConvergence, GapCertificate, GapCompute, gauge.CharacterTransfer, gauge.ProcessMassGap, gauge.SpectralGapCorrect and gauge.TransferMatrixProof.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, Extraction; ToS: SeriesConvergence; ToS: gauge.CharacterTransfer; ToS: gauge.TransferMatrixProof; ToS: gauge.SpectralGapCorrect; ToS: gauge.ProcessMassGap; ToS: extraction.GapCompute; ToS: extraction.GapCertificate
 - **E/R/R.** _Elements:_ калькулятор зазора; сертифицированный зазор. _Roles:_ извлекаемая обёртка = роль (OCaml); точная Q-арифметика. _Rules:_ extraction_ready_compute; exact_arithmetic. _P4:_ конечный извлекаемый калькулятор над Q (Element); точная арифметика без вещественных чисел.
@@ -501,7 +501,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Curvature from a graph over Q: Forman curvature, handshaking, mass creates curvature**
 
 - **Topic.** Average degree, curvature at a vertex, scalar curvature, cycle-4 vs dense degrees, regular = flat, mass creates curvature, total curvature zero on a 4-cycle, denser = more curved, deficit = negative curvature, curvature detects inhomogeneity, and the handshaking lemma.
-- **Role.** Leaf of the gravity branch (discrete curvature). Self-contained.
+- **Role.** File of the gravity branch (discrete curvature). Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.DeeperPhysicsSynthesis.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ степени вершин; кривизна; скалярная кривизна. _Roles:_ кривизна = роль из степеней; масса как роль-источник кривизны. _Rules:_ regular_flat; mass_creates_curvature; handshaking_cycle4. _P4:_ конечный граф над Q (Element); кривизна = дискретная функция степеней.
@@ -530,7 +530,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Information from modes over Q: purity, linear entropy, entropy ordering**
 
 - **Topic.** Sum of squared probabilities, sum of probabilities, purity, linear entropy, a pure state (purity 1, zero entropy), a uniform state (max entropy), a partial state, mixed = higher entropy, uniform = max entropy, the entropy ordering, and purity one for pure.
-- **Role.** Leaf of the information branch. Self-contained.
+- **Role.** File of the information branch. Self-contained. By the code on 2026-12-26: no ToS imports; imported by LandauerConnection and synthesis.PhysicsInformationSynthesis.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa
 - **E/R/R.** _Elements:_ вероятности; чистота; линейная энтропия. _Roles:_ энтропия = роль-мера смешанности; чистота как роль. _Rules:_ pure_zero_entropy; uniform_max_entropy; entropy_ordering. _P4:_ конечные распределения над Q (Element); энтропия/чистота вычислимы точно.
@@ -559,7 +559,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Landauer connection over Q: erasure cost proportional to temperature**
 
 - **Topic.** A Landauer cost, erasure energy (positive), erasure scales, cost proportional to temperature, zero cost at zero temperature, erasure uniform->pure and partial->pure.
-- **Role.** Leaf of the information branch bridging to thermodynamics. Self-contained.
+- **Role.** Leaf of the information branch bridging to thermodynamics. By the code on 2026-12-26: imports InformationFromModes.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: information.InformationFromModes
 - **E/R/R.** _Elements:_ стоимость Ландауэра; энергия стирания; температура. _Roles:_ стирание = роль-затрата (∝ T); связь информации и термодинамики. _Rules:_ cost_proportional_to_T; zero_temp_zero_cost; erasure_uniform_to_pure. _P4:_ конечная стоимость над Q (Element); стирание = термодинамическая затрата.
@@ -587,7 +587,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Coulomb on a graph over Q: bound vs free levels, ionization**
 
 - **Topic.** Four effective energies, the nth energy, counting negatives, a bound count, ionization energy, the ground state negative, excited positive, a Coulomb potential whose magnitude decreases, ordered energies, and positive ionization.
-- **Role.** Leaf of the ionization branch (parallels linalg/IonizationThreshold). Self-contained.
+- **Role.** File of the ionization branch (parallels linalg/IonizationThreshold). Self-contained. By the code on 2026-12-26: no ToS imports; imported by synthesis.DeeperPhysicsSynthesis.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ эффективные энергии; кулоновский потенциал. _Roles:_ связанное (E<0) / свободное (E>0) = роли; ионизация как роль-порог. _Rules:_ ground_state_negative; excited_positive; ionization_positive. _P4:_ конечные уровни над Q (Element); связанность = отрицательная энергия.
@@ -685,7 +685,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Deeper physics synthesis: four directions, one tree (summary node)**
 
 - **Topic.** An 8-lemma synthesis tying error-correction, ionization, general-relativity and cosmology branches into one full-physics tree.
-- **Role.** Summary node connecting physics sub-branches. Self-contained.
+- **Role.** Summary node connecting physics sub-branches. By the code on 2026-12-26: imports cosmology_ext.ExpandingGraph, error_correction.ModeProtection, gravity.CurvatureFromGraph and ionization.CoulombOnGraph.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa; ToS: error_correction.ModeProtection; ToS: ionization.CoulombOnGraph; ToS: gravity.CurvatureFromGraph; ToS: cosmology_ext.ExpandingGraph
 - **E/R/R.** _Elements:_ ветви физики (4 направления). _Roles:_ узел-синтез: четыре направления — одно дерево. _Rules:_ four_directions_connected; full_physics_tree. _P4:_ агрегатор (Element); собственного содержания нет.
@@ -713,7 +713,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Physics-information synthesis: five extensions, one root (summary node)**
 
 - **Topic.** A 7-lemma synthesis tying decoherence, cosmological, arrow-of-time, entanglement and information branches to one physics-information root.
-- **Role.** Summary node connecting physics/information sub-branches. Self-contained.
+- **Role.** Summary node connecting physics/information sub-branches. By the code on 2026-12-26: imports arrow.ArrowFromModes, cosmological.LambdaFromGraph, decoherence.DecoherenceFromModes, entanglement.EntanglementFromModes and information.InformationFromModes.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: decoherence.DecoherenceFromModes; ToS: cosmological.LambdaFromGraph; ToS: arrow.ArrowFromModes; ToS: entanglement.EntanglementFromModes; ToS: information.InformationFromModes
 - **E/R/R.** _Elements:_ пять расширений (декогеренция, космология, стрела, запутанность, информация). _Roles:_ узел-синтез: пять расширений — один корень. _Rules:_ five_extensions_from_one_root. _P4:_ агрегатор (Element); собственного содержания нет.
@@ -741,7 +741,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Second law over Q: entropy increases under coupling, equilibrium has zero flow**
 
 - **Topic.** A coupled step vs no flow when uncoupled, energy flow under coupling, the gap decreasing, entropy before/after coupling, entropy increasing, and equilibrium with zero variance and no flow.
-- **Role.** Leaf of the thermal branch (parallels physics/ThermodynamicArrow). Self-contained.
+- **Role.** File of the thermal branch (parallels physics/ThermodynamicArrow). By the code on 2026-12-26: imports ThermalFromModes; imported by ThermalSynthesis.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: thermal.ThermalFromModes
 - **E/R/R.** _Elements:_ связанные моды; энергетический поток; энтропия. _Roles:_ второй закон = роль-монотонность энтропии; равновесие как роль-фикс. _Rules:_ coupled_flow; entropy_increases; equilibrium_no_flow. _P4:_ конечные шаги над Q (Element); энтропия монотонна; равновесие — нулевой поток.
@@ -770,7 +770,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Thermal from modes over Q: temperature, entropy, variance**
 
 - **Topic.** Total mode energy, temperature, a pure tone vs a thermal spread, active-mode counting, more active modes = more entropy, energy variance, low (thermal) vs high (pure tone) variance, temperature from energy, and same energy / different distribution.
-- **Role.** Leaf of the thermal branch. Self-contained.
+- **Role.** File of the thermal branch. Self-contained. By the code on 2026-12-26: no ToS imports; imported by SecondLaw and ThermalSynthesis.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
 - **E/R/R.** _Elements:_ энергии мод; температура; занятость мод. _Roles:_ температура = роль (средняя энергия); энтропия из числа активных мод. _Rules:_ more_active_more_entropy; thermal_low_variance; pure_tone_high_variance. _P4:_ конечные распределения мод над Q (Element); температура/энтропия как роли.
@@ -799,7 +799,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 **Thermal synthesis: heat is equilibrium sound (summary node)**
 
 - **Topic.** A tiny grand synthesis: heat is equilibrium sound, zero-point energy is positive.
-- **Role.** Summary node of the thermal branch. Self-contained.
+- **Role.** Summary node of the thermal branch. By the code on 2026-12-26: imports SecondLaw and ThermalFromModes.
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: thermal.ThermalFromModes; ToS: thermal.SecondLaw
 - **E/R/R.** _Elements:_ результаты термальной ветви. _Roles:_ узел-синтез: тепло = равновесный звук. _Rules:_ heat_is_equilibrium_sound; zero_point_positive. _P4:_ агрегатор (Element); собственного содержания нет.

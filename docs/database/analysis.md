@@ -323,7 +323,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Fourier branch grand synthesis**
 
 - **Topic.** A six-step synthesis (eigenvalues, Laplacian diagonalized, dispersion, vacuum, reconstruction, transfer) culminating in a grand synthesis theorem over the Fourier sub-branch.
-- **Role.** Fourier sub-thread synthesis (cites the other Fourier files). Self-contained.
+- **Role.** Fourier sub-thread synthesis (cites the other Fourier files). By the code on 2026-12-26: imports FourierBasis, FourierCayleyConnection, FourierDispersion, FourierLaplacian, FourierSpectralDecomp and FourierVacuumEnergy.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, Lqa; ToS: analysis.FourierBasis; ToS: analysis.FourierLaplacian; ToS: analysis.FourierDispersion; ToS: analysis.FourierVacuumEnergy; ToS: analysis.FourierSpectralDecomp; ToS: analysis.FourierCayleyConnection
 - **E/R/R.** _Elements:_ результаты Fourier-подветки. _Roles:_ синтез-цепочка как роль-сборка. _Rules:_ six steps собраны в grand synthesis. _P4:_ сборка уже доказанных конечных результатов (Element).
@@ -505,7 +505,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **The discrete Laplacian on Z/4 over Q: eigenvalues, trace=2N**
 
 - **Topic.** The Z/4 Laplacian action and eigenvalues (0,2,4,2), the DFT modes as eigenvectors, row sums zero, eigenvalue sum, and trace = 2N.
-- **Role.** Fourier sub-thread (the Laplacian; feeds dispersion). Self-contained.
+- **Role.** Fourier sub-thread (the Laplacian; feeds dispersion). By the code on 2026-12-26: imports FourierBasis.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, Lqa; ToS: analysis.FourierBasis
 - **E/R/R.** _Elements:_ лапласиан на Z/4; моды phi_k. _Roles:_ собственные значения лапласиана по модам; phi_k собственные. _Rules:_ laplacian_eigenvalue; row_sum_zero; trace=2N. _P4:_ лапласиан-спектр точен над Q (Element).
@@ -536,7 +536,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **The DFT as a finite P4 process (staged, no infinite sums)**
 
 - **Topic.** Staged signals, staged inner products and DFT coefficients shown finite, energy monotonicity, the DFT as a finite computation, P4 compatibility, and classical-vs-P4 contrast.
-- **Role.** Fourier sub-thread with explicit P4 framing. Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den).
+- **Role.** Fourier sub-thread with explicit P4 framing. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). By the code on 2026-12-26: imports process.ProcessCore.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: process.ProcessCore
 - **E/R/R.** _Elements:_ поэтапные сигналы StagedSignal N; конечные суммы. _Roles:_ ДПФ как конечный поэтапный процесс (P4). _Rules:_ dft_process финитен; энергия монотонна; time_energy_finite_facts. _P4:_ ★ ДПФ — КОНЕЧНОЕ поэтапное вычисление, не бесконечная сумма (Element); явный P4-контраст с классикой.
@@ -567,7 +567,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Spectral decomposition and Green function on Z/4 over Q**
 
 - **Topic.** Spectral components, reconstruction (identity), transfer spectral diagonal/offdiagonal, the Green spectral function, and a synthesis.
-- **Role.** Fourier sub-thread (spectral decomposition/resolvent). Self-contained.
+- **Role.** Fourier sub-thread (spectral decomposition/resolvent). By the code on 2026-12-26: imports FourierBasis and FourierCayleyConnection.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, Lqa; ToS: analysis.FourierBasis; ToS: analysis.FourierCayleyConnection
 - **E/R/R.** _Elements:_ спектральные компоненты; передаточная/Грин функции. _Roles:_ спектральное разложение/реконструкция; резольвента (Грин). _Rules:_ spectral_recon = тождество; transfer/green spectral. _P4:_ спектральное разложение точно над Q на конечном цикле (Element).
@@ -666,7 +666,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Vacuum energy on Z/4 as a finite P4 process over Q**
 
 - **Topic.** The summed mode omega^2 (=2), nonzero mode count, average omega^2, the vacuum energy as a RealProcess of partial sums (monotone, finite at each stage), energy density, contrast with 1D Casimir, and P4 framing.
-- **Role.** Fourier sub-thread with P4 vacuum-energy framing. Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). Imports note (hand-written, moved from the imports field 2026-12-23): RealProcess (ProcessCore-style).
+- **Role.** Fourier sub-thread with P4 vacuum-energy framing. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). Imports note (hand-written, moved from the imports field 2026-12-23): RealProcess (ProcessCore-style). By the code on 2026-12-26: imports FourierDispersion and process.ProcessCore.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, Lqa; ToS: process.ProcessCore; ToS: analysis.FourierDispersion
 - **E/R/R.** _Elements:_ моды omega²; частичные суммы вакуумной энергии. _Roles:_ вакуумная энергия как RealProcess частичных сумм (P4). _Rules:_ partial_omega_sq_sum монотонна; vacuum_process финитен на стадии. _P4:_ ★ вакуумная энергия — КОНЕЧНЫЙ поэтапный процесс (Element), не завершённая расходящаяся сумма; контраст с 1D Casimir.
@@ -696,7 +696,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Fundamental theorem of calculus over Q via Lipschitz bounds**
 
 - **Topic.** Lipschitz calculus (const/identity/scale/add/sub/compose), FTC increment bound, monotonicity from a nonnegative derivative, u-substitution (affine), and Riemann-sum manipulation -- all with explicit epsilon control over Q.
-- **Role.** Calculus chain core (FTC over Q). Self-contained.
+- **Role.** Calculus chain core (FTC over Q). By the code on 2026-12-26: imports CauchyReal, Differentiation, EVT_idx, IntegralApplications, MeanValueTheorem, RealField and RiemannIntegration.
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, Morphisms; ToS: CauchyReal; ToS: RealField; ToS: EVT_idx; ToS: Differentiation; ToS: MeanValueTheorem; ToS: RiemannIntegration; ToS: IntegralApplications
 - **E/R/R.** _Elements:_ функции Q→Q и их производные f'; константы Липшица; Риман-суммы. _Roles:_ ФТА как роль связи производной и приращения; Липшиц как роль регулярности. _Rules:_ ftc_increment_bound; монотонность из f'≥0; u-подстановка; epsilon-контроль. _P4:_ ФТА в эпсилон-форме над Q (Element): приближённое приращение с явной ошибкой, не точный интеграл.
@@ -842,7 +842,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Heine-Borel over Q via a Lebesgue number (honest non-compactness)**
 
 - **Topic.** Epsilon-nets, open covers and intervals over Q; extracting a finite subcover from a grid given a Lebesgue-number hypothesis, with the genuine non-compactness of [0,1] cap Q acknowledged as the reason the hypothesis is needed.
-- **Role.** Analysis (Heine-Borel, honest Q version). Self-contained.
+- **Role.** Analysis (Heine-Borel, honest Q version). By the code on 2026-12-26: imports ToS_Axioms.
 - **Counts.** Qed 28 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat, List; ToS: ToS_Axioms
 - **E/R/R.** _Elements:_ эпсилон-сети; открытые покрытия интервалами над Q; число Лебега. _Roles:_ компактность как role-limit ([0,1]∩Q НЕ компактно); число Лебега как честная гипотеза. _Rules:_ при заданном числе Лебега из сетки извлекается конечное подпокрытие. _P4:_ [0,1]∩Q ГЕНУИННО не компактно (role-limit); конечное подпокрытие — Element ТОЛЬКО при числе Лебега (честная гипотеза, не хак).
@@ -904,7 +904,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Implicit function theorem via damped contraction over Q**
 
 - **Topic.** A function f, damping lambda, the contraction iterates solving f=0 implicitly, and the convergence of the implicit solution as a process.
-- **Role.** Analysis (implicit function via fixed point). Self-contained.
+- **Role.** Analysis (implicit function via fixed point). By the code on 2026-12-26: imports CauchyReal, Completeness, FixedPoint, MonotoneConvergence and SeriesConvergence.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat; ToS: CauchyReal; ToS: Completeness; ToS: MonotoneConvergence; ToS: SeriesConvergence; ToS: FixedPoint
 - **E/R/R.** _Elements:_ функция f; демпфирование lambda; итераты. _Roles:_ неявное решение как роль-неподвижная точка; демпфирование как роль сходимости. _Rules:_ демпфированная итерация — сжатие ⟹ сходится к неявному решению. _P4:_ неявное решение = ПРОЦЕСС итераций (Element-стадии), предел — role-limit.
@@ -1627,7 +1627,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 **Finite differences over Q (NS machinery)**
 
 - **Topic.** The difference operator fd (linear), the second difference dd, gradient norm, Abel summation, periodicity, Poincare constant, mode eigenvalue bounds.
-- **Role.** NS infrastructure (finite differences). Self-contained.
+- **Role.** NS infrastructure (finite differences). By the code on 2026-12-26: imports GridFunction.
 - **Counts.** Qed 41 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List; ToS: analysis.GridFunction
 - **E/R/R.** _Elements:_ конечные разности fd/dd; периодическая сетка. _Roles:_ разностный оператор как роль (машина NS). _Rules:_ fd_linear; abel_summation; poincare_const. _P4:_ конечные разности точны над Q (Element); машина для Galerkin/NS.

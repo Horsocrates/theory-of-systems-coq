@@ -179,7 +179,7 @@
     "classical_counterpart": "The category of setoids (sets-with-equivalence and equality-respecting maps) is classical constructive mathematics; NEW: nothing — the base SetoidCat construction the whole cluster builds on.",
     "title": "The category of setoids (the cluster's base category)",
     "topic": "Setoid (carrier + equivalence), SetoidMor (equality-respecting maps), identity/composition, morphism equality, SetoidCat as a Category, and the discrete-setoid embedding of types.",
-    "role": "Foundational base of the whole category cluster (a constructive set-like topos). Self-contained.",
+    "role": "Foundational base of the whole category cluster (a constructive set-like topos). By the code on 2026-12-26: imports stdlib.Category.",
     "qed": 3, "admitted": 0, "axioms": 0,
     "imports": ["ToS: stdlib.Category"],
     "err": {

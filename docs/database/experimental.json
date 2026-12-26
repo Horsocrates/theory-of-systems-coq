@@ -6,7 +6,7 @@
     "classical_counterpart": "Abel summation and zeta/Bernoulli regularization of divergent series are classical; NEW only as an exact Q-arithmetic instance showing Abel and Bernoulli regularizers AGREE and match the Casimir coefficient.",
     "title": "Abel regularization over Q: Abel = Bernoulli, consistent with Casimir",
     "topic": "Abel-damped partial sums, geometric closed forms (half/third powers), and the consistency check that Abel regularization agrees with the Bernoulli/Casimir value in 1D and 3D.",
-    "role": "Regularization-consistency leaf of the experimental (Casimir) branch. Self-contained (QArith).",
+    "role": "Regularization-consistency leaf of the experimental (Casimir) branch. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers, CasimirProcess and ZetaNegative.",
     "qed": 23, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.BernoulliNumbers", "ToS: experimental.ZetaNegative", "ToS: experimental.CasimirProcess"],
     "err": {
@@ -42,7 +42,7 @@
     "classical_counterpart": "Bernoulli numbers, the recursion, Faulhaber power-sum formulas and zeta(-n) = -B_{n+1}/(n+1) are classical; NEW only as an exact rational Coq instance (B0..B8, odd-vanishing, Faulhaber, zeta_neg values).",
     "title": "Bernoulli numbers over Q: recursion, Faulhaber, zeta(-n)",
     "topic": "Rational Bernoulli numbers B0..B8 via the binomial recursion, odd Bernoulli vanish (B3=B5=B7=0), sign pattern, Faulhaber power sums, and negative-argument zeta values zeta(-0..-3).",
-    "role": "Arithmetic engine of the Casimir/zeta-regularization branch (feeds CasimirProcess, ZetaNegative, VacuumEnergy). Self-contained (QArith).",
+    "role": "Arithmetic engine of the Casimir/zeta-regularization branch (feeds CasimirProcess, ZetaNegative, VacuumEnergy). Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence and stdlib.Combinatorics.",
     "qed": 37, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, List, PeanoNat", "ToS: stdlib.Combinatorics", "ToS: SeriesConvergence", "ToS: CauchyReal", "ToS: MonotoneConvergence"],
     "err": {
@@ -80,7 +80,7 @@
     "classical_counterpart": "The Casimir energy via zeta-regularization (E ~ -zeta(-3), the 1/240 and 1/720 factors, attractive force) is classical; NEW is the P4 framing: the raw mode sum is an honestly-divergent role-limit and the finite Casimir value is the Bernoulli-regularized Element, exactly over Q.",
     "title": "Casimir energy as a Bernoulli/zeta process: raw sum diverges, regularized value is rational",
     "topic": "Casimir energies in 1D/3D as rational multiples of zeta(-3); the raw vacuum sum diverges (exceeds 1000), the regularized Casimir value is exactly rational; sign/force (1D negative, 3D positive, attractive), the 240/720 factors, and dimensional vanishing at d=5,9.",
-    "role": "Flagship of the experimental Casimir branch; consumes BernoulliNumbers, parallels VacuumEnergy. Self-contained (QArith).",
+    "role": "Flagship of the experimental Casimir branch; consumes BernoulliNumbers, parallels VacuumEnergy. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers and ZetaNegative.",
     "qed": 33, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.BernoulliNumbers", "ToS: experimental.ZetaNegative"],
     "err": {
@@ -119,7 +119,7 @@
     "classical_counterpart": "The hydrogen 3D Coulomb spectrum E_n ~ -1/n^2, the n^2 degeneracy and centrifugal l(l+1) term are textbook; NEW only as a finite Q-lattice approximation that recovers the spectrum as a convergent PROCESS and is HONEST that full (accidental) degeneracy is not reproduced on the lattice.",
     "title": "3D Coulomb on a lattice: hydrogen spectrum as a process, honest about degeneracy",
     "topic": "Scaled 3D Coulomb energies with a centrifugal term, the hydrogen limit, the n^2 degeneracy as a sum, energy ordering by angular momentum, convergence of the s-wave, ionization, and an explicit honest limitation that accidental degeneracy is only partial on the lattice.",
-    "role": "Atomic leaf (3D Coulomb) of the experimental branch; parallels CoulombTower. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.",
+    "role": "Atomic file (3D Coulomb) of the experimental branch; parallels CoulombTower. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence and CoulombTower; imported by LambShiftTower, linalg.EigenvalueSynthesis and linalg.IonizationThreshold.",
     "qed": 50, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.CoulombTower"],
     "err": {
@@ -158,7 +158,7 @@
     "classical_counterpart": "The 1D hydrogen-like spectrum and variational diagonalization are standard; NEW only as a finite Q 'tower' that recovers the textbook spectrum as a convergent process, honest about diagonal-approximation error.",
     "title": "Coulomb tower over Q: hydrogen spectrum as a convergent diagonalization process",
     "topic": "A grid Coulomb Hamiltonian with kinetic/Coulomb coefficients, optimal grid length, scaled energies, the hydrogen limit matching textbook -1/n^2 with positive but decreasing deviation, ionization, and explicit diagonal-limitation honesty.",
-    "role": "Atomic leaf (1D Coulomb tower); parallels CoulombFull3D. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.",
+    "role": "Atomic file (1D Coulomb tower); parallels CoulombFull3D. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence and SeriesConvergence; imported by CoulombFull3D, LambShiftTower, linalg.EigenvalueSynthesis and linalg.IonizationThreshold.",
     "qed": 42, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence"],
     "err": {
@@ -195,7 +195,7 @@
     "classical_counterpart": "The Lamb shift is a genuine QED effect splitting the (accidentally degenerate) 2S/2P levels; this file is HONEST that its diagonal lattice splitting is an ARTIFACT of breaking accidental degeneracy, NOT the physical Lamb shift (off-diagonal coupling is zero here).",
     "title": "Lamb-shift tower over Q: honest that the splitting is a lattice artifact, not QED",
     "topic": "2S/2P energies and their splitting as a convergent process; the splitting is order-one and nonzero, but the file explicitly argues it is an artifact of breaking accidental degeneracy on the diagonal lattice — the off-diagonal coupling that would give the real Lamb shift is zero.",
-    "role": "Atomic leaf (Lamb shift) with an explicit honest-assessment; phase-3 experimental. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.",
+    "role": "Atomic file (Lamb shift) with an explicit honest-assessment; phase-3 experimental. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, CoulombFull3D and CoulombTower; imported by process.ProcessLambShiftConnection.",
     "qed": 42, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.CoulombTower", "ToS: experimental.CoulombFull3D"],
     "err": {
@@ -265,7 +265,7 @@
     "classical_counterpart": "Two-particle Hilbert space as a tensor product with nuclear attraction + electron repulsion is standard; here only a small Q-lattice with an explicit flatten index.",
     "title": "Two-particle lattice over Q: tensor index, nuclear attraction, electron repulsion",
     "topic": "A two-particle Coulomb lattice: the product dimension (quadratic in grid), an injective flatten index, nuclear potential at center, electron repulsion (same-site/adjacent), and per-particle kinetic energy.",
-    "role": "Atomic-composition infrastructure (two-electron). Self-contained (QArith).",
+    "role": "Atomic-composition infrastructure (two-electron). Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence and SeriesConvergence.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence"],
     "err": {
@@ -298,7 +298,7 @@
     "classical_counterpart": "Zero-point/vacuum energy and its zeta-regularization to a finite Casimir value are classical; NEW is the P4 framing: the divergence is DISSOLVED — the raw ZPE sum is honestly not Cauchy (role-limit), the regularized value is a rational Element, so 'no infinity' is a theorem.",
     "title": "Vacuum energy dissolved over Q: raw ZPE diverges, regularized value is rational (no infinity)",
     "topic": "Zero-point energy in 1D/3D as half a power sum: the raw vacuum energy is increasing and NOT Cauchy (diverges), but it equals the Casimir/Bernoulli rational value after regularization; 'the vacuum-energy problem is dissolved' and 'no infinity' are proven.",
-    "role": "Companion to CasimirProcess; the 'problem dissolution' statement of the vacuum branch. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.",
+    "role": "Companion to CasimirProcess; the 'problem dissolution' statement of the vacuum branch. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers, CasimirProcess and ZetaNegative.",
     "qed": 44, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.BernoulliNumbers", "ToS: experimental.ZetaNegative", "ToS: experimental.CasimirProcess"],
     "err": {
@@ -339,7 +339,7 @@
     "classical_counterpart": "zeta(-n) = -B_{n+1}/(n+1), the trivial zeros at negative even integers, and Faulhaber sums are classical; NEW only as exact rational Coq values plus the honest contrast that naive sums diverge while regularized zeta(-n) is finite.",
     "title": "Negative-argument zeta over Q: zeta(-n) via Bernoulli, trivial zeros, finite vs divergent",
     "topic": "zeta(-4..-8) via Bernoulli, the trivial zeros at -2,-4,-6,-8 (from odd Bernoulli vanishing), Faulhaber power sums, the contrast that naive natural/cube sums diverge while zeta(-1),zeta(-3) are finite, and that zeta(-1),zeta(-3) are nonzero.",
-    "role": "Companion to BernoulliNumbers; the trivial-zeros leaf. Self-contained (QArith).",
+    "role": "Companion to BernoulliNumbers; the trivial-zeros file. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers and zeta.ZetaProcess; imported by AbelRegularization, CasimirProcess and VacuumEnergy.",
     "qed": 32, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: experimental.BernoulliNumbers", "ToS: zeta.ZetaProcess"],
     "err": {

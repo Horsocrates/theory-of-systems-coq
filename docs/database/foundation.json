@@ -6,7 +6,7 @@
     "classical_counterpart": "The 1D harmonic chain / phonon spectrum and causal wavefront propagation are standard; NEW only as an E/R/R three-formula re-derivation over Q (modes, ladder, causal wavefront from one chain).",
     "title": "Acoustic chain in E/R/R three-formula form over Q",
     "topic": "A coupled chain (step/impulse/zero), squared frequencies for a 4-chain, ground proxy, mode spectrum (fundamental, max, degenerate modes), the level ladder, causal wavefront propagation, and faster coupling.",
-    "role": "E/R/R single-system re-derivation (acoustic). Part of the three-formula physics layer. Self-contained (QArith).",
+    "role": "E/R/R single-system re-derivation (acoustic). Part of the three-formula physics layer. Standard library: QArith. By the code on 2026-12-26: imports SHOThreeFormulas.",
     "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa", "ToS: foundation.SHOThreeFormulas"],
     "err": {
@@ -38,7 +38,7 @@
     "classical_counterpart": "The Morse oscillator, anharmonic correction and H2/CO vibrational gaps are standard molecular spectroscopy; NEW only as exact rational predictions in E/R/R form.",
     "title": "Anharmonic SHO over Q: Morse correction, H2/CO vibrational predictions",
     "topic": "Morse levels as SHO plus a negative anharmonic correction, H2 omega/x_e and gaps (0-1, 1-2, overtone, ratio below 2), and CO omega/x_e gaps — concrete rational predictions.",
-    "role": "E/R/R single-system re-derivation (anharmonic oscillator) with numerical molecular predictions. Self-contained (QArith).",
+    "role": "E/R/R single-system re-derivation (anharmonic oscillator) with numerical molecular predictions. Standard library: QArith. By the code on 2026-12-26: imports SHOThreeFormulas.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa", "ToS: foundation.SHOThreeFormulas"],
     "err": {
@@ -227,7 +227,7 @@
     "classical_counterpart": "The thermodynamic/cosmological arrow of time from monotone entropy and irreversibility is standard; NEW is the framing that the arrow arises from the asymmetry of distinction itself (pred cannot undo succ), with thermo and cosmo arrows agreeing.",
     "title": "Arrow of time read off the order of steps: entropy t := t; has_arrow reads no direction; on trees the count of parts does not decrease",
     "topic": "A time step, the initial moment with nothing before it, time going forward, no cycles, entropy increasing (second law, monotone), a time process with an arrow, pred cannot undo succ, no negative time, and thermodynamic = cosmological arrow.",
-    "role": "Distinction-spine leaf (arrow of time). Self-contained.",
+    "role": "Distinction-spine leaf (arrow of time). By the code on 2026-12-26: imports AsymmetricDistinction, Distinction, DistinctionGrowth and VacuumNecessity.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, Lqa, List", "ToS: foundation.Distinction", "ToS: foundation.AsymmetricDistinction", "ToS: foundation.VacuumNecessity", "ToS: foundation.DistinctionGrowth"],
     "err": {
@@ -295,7 +295,7 @@
     "classical_counterpart": "Spencer-Brown's 'Laws of Form' (a distinction has a marked/unmarked asymmetry) and that negation presupposes affirmation are philosophical; NEW is the formal Q/Coq statement that the distinction is inherently asymmetric (swap is an involution that reverses direction).",
     "title": "Asymmetric distinction over Q: negation presupposes affirmation (the L2 root)",
     "topic": "The negative depends on the positive, the positive is given, negation presupposes affirmation, swap (involution) changes positive/reverses direction, the marked > unmarked order, one precedes zero, positive has content / negative vacuous, before/after exclusive and exhaustive, and asymmetry inherent.",
-    "role": "Distinction-spine root (the asymmetry of L2). Foundational framing. Self-contained.",
+    "role": "Distinction-spine root (the asymmetry of L2). Foundational framing. By the code on 2026-12-26: imports Distinction.",
     "qed": 18, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith, Qabs, Lia, List", "ToS: foundation.Distinction"],
     "err": {
@@ -365,7 +365,7 @@
     "classical_counterpart": "Background independence (geometry from relations/order, not a fixed background) is a GR/quantum-gravity principle; NEW only as a small Q instance where the metric depends on roles and geometry tracks order.",
     "title": "A count between two positions (the count of CausalOrderGeometry.v) and a dot product on Q^3; the reading: background independence",
     "topic": "Interval cardinality, geometry from order, geometry tracks order, a metric (symmetric, depending on roles), and relational not fixed-background.",
-    "role": "Foundational leaf (relational geometry, vein-C-flavoured). Self-contained.",
+    "role": "Foundational file (relational geometry, vein-C-flavoured). Self-contained. By the code on 2026-12-26: no ToS imports; imported by CausalOrderGeometry.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia, List"],
     "err": {
@@ -402,7 +402,7 @@
     "classical_counterpart": "Baryogenesis quantities (Jarlskog, sphaleron rate) are standard; NEW is the ToS framing that classifies which are element-derived vs role-limit ('two finitization walls'), an honest boundary audit.",
     "title": "Baryogenesis boundary over Q: element-derived vs role-limit (two walls)",
     "topic": "An open box and boundary-kind classifier, the Jarlskog value and sphaleron as role-limits, departure as a different arena, counting role-limits, two finitization walls, a box-status with all-element-derived vs Jarlskog/sphaleron element-derived.",
-    "role": "Baryogenesis-boundary leaf (honest element/role-limit audit, vein-A-flavoured). Self-contained.",
+    "role": "Baryogenesis-boundary leaf (honest element/role-limit audit, vein-A-flavoured). By the code on 2026-12-26: imports EtaFromLattice and SphaleronWinding.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, Arith, Lia, ZArith, QArith, Lqa", "ToS: foundation.EtaFromLattice", "ToS: foundation.SphaleronWinding"],
     "err": {
@@ -433,7 +433,7 @@
     "classical_counterpart": "No direct counterpart — a ToS audit showing baryogenesis 'bottoms' converge, with a perfect-square criterion and non-termination derived (vein-A-flavoured boundary).",
     "title": "Baryogenesis boundary convergence over Q: bottoms converge, square criterion",
     "topic": "A bottom type and convergence relation, bottoms/angle/exp/finite converge, all bottoms converge, a perfect-square criterion, non-termination derived, and bottom-3 is a framework law.",
-    "role": "Baryogenesis-boundary leaf (convergence + square criterion, vein-A). Self-contained.",
+    "role": "Baryogenesis-boundary leaf (convergence + square criterion, vein-A). By the code on 2026-12-26: imports PositFloor and SphaleronRateDescent.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia, List", "ToS: foundation.SphaleronRateDescent", "ToS: foundation.PositFloor"],
     "err": {
@@ -464,7 +464,7 @@
     "classical_counterpart": "Baryogenesis as a product of CP, B-violation and out-of-equilibrium factors (Sakharov), refining the Jarlskog estimate, is standard; here a rational instance.",
     "title": "Baryogenesis transport over Q: eta from CP x B-violation x non-equilibrium",
     "topic": "CP/B-violation/non-equilibrium factors (all positive), eta transport positive, refining the Jarlskog estimate, eta at 0/1, decreasing, and needing non-equilibrium.",
-    "role": "Baryogenesis leaf (transport/Sakharov product). Self-contained (QArith).",
+    "role": "Baryogenesis file (transport/Sakharov product). Standard library: QArith. By the code on 2026-12-26: imports EtaFromLattice, SakharovERR and SphaleronWinding; imported by WashoutNonTransfer.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, ZArith, Lia", "ToS: foundation.EtaFromLattice", "ToS: foundation.SakharovERR", "ToS: foundation.SphaleronWinding"],
     "err": {
@@ -526,7 +526,7 @@
     "classical_counterpart": "That a binary distinction yields 2^n microstates (information/entropy = bit count) is elementary; NEW only as the ToS statement that each new distinction doubles the state count (L2 exclusive, L3 exhaustive).",
     "title": "Binarity over Q: each distinction doubles the microstates (2^n)",
     "topic": "A two-sided distinction (L2 exclusive, L3 exhaustive), exactly two sides, powers of two (monotone, positive, strict), microstates, more distinctions = more states, and a new distinction doubles the count.",
-    "role": "Distinction-spine leaf (binarity -> 2^n). Self-contained.",
+    "role": "Distinction-spine file (binarity -> 2^n). Self-contained. By the code on 2026-12-26: no ToS imports; imported by BitString, BitStringCount, DistinctionSideRole, ERRFromDistinction and FourPathsOneSeries.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, List, Bool, Lqa"],
     "err": {
@@ -593,7 +593,7 @@
     "classical_counterpart": "Bit strings and their lengths are elementary; here only the ToS framing that a side is binary and bit strings build up by adding bits.",
     "title": "Bit strings as lists over the two-constructor type Side: binarity read from the declaration (two lemmas of Binarity.v), length by adding bits",
     "topic": "Side binarity (a side is binary), all sides complete with length, a Bit and BitString type, length, adding a bit increments length, a one-bit string, positive bit count, and nonempty bit-string induction.",
-    "role": "Distinction-spine infrastructure (bit strings). Self-contained.",
+    "role": "Distinction-spine infrastructure (bit strings). By the code on 2026-12-26: imports Binarity.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, Bool, Lia", "ToS: foundation.Binarity"],
     "err": {
@@ -752,7 +752,7 @@
     "classical_counterpart": "The turbulent energy cascade and enstrophy monotonicity are standard fluid dynamics; NEW is the ToS framing of a 'finitization boundary' splitting the truncation side from the closure side (vein-A-flavoured).",
     "title": "Cascade boundary over Q: truncation side vs closure side (finitization boundary)",
     "topic": "Dyadic/enstrophy nonnegativity, shell and total NS enstrophy, enstrophy monotone (with witness), a cascade-side type, the truncation side vs closure side, disjoint, and a cascade finitization boundary.",
-    "role": "NS/cascade leaf with a finitization boundary (vein-A). Links to navier_stokes. Self-contained (QArith).",
+    "role": "NS/cascade file with a finitization boundary (vein-A). Links to navier_stokes. Standard library: QArith. By the code on 2026-12-26: imports ScaleHierarchyTransfer and ShellCascadeNS; imported by ScaleHierarchySynthesis.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith.Qabs, ZArith, Lia, Lqa", "ToS: foundation.ScaleHierarchyTransfer", "ToS: foundation.ShellCascadeNS"],
     "err": {
@@ -845,7 +845,7 @@
     "classical_counterpart": "Causal-set theory (geometry from a partial order + counting) and the slogan 'order + number = geometry' are known (Sorkin et al.); NEW only as a small Q instance where relabeling preserves order and translation preserves count (frame-free geometry).",
     "title": "Causal-order geometry over Q: order + number = frame-free geometry",
     "topic": "A causal-before relation (irreflexive, transitive, antisymmetric), an interval with cardinality, order says connected, number adds scale, relabeling preserves order, translation preserves count, and order+number = frame-free geometry.",
-    "role": "Causal-structure leaf (causal-set geometry, vein-C-flavoured). Self-contained.",
+    "role": "Causal-structure file (causal-set geometry, vein-C-flavoured). By the code on 2026-12-26: imports BackgroundIndependence; imported by DiscreteGeometrySynthesis.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith, List, Lia", "ToS: foundation.BackgroundIndependence"],
     "err": {
@@ -878,7 +878,7 @@
     "classical_counterpart": "The Lorentzian (3+1) signature with one time dimension (time irreversible, space reversible) is standard; NEW is deriving the signature from a causal edge-sign (space symmetric/positive, time forward/negative) over Q.",
     "title": "Causal signature over Q: Lorentzian 3+1 from causal edge signs",
     "topic": "A causal edge type and sign, a squared interval, space same-stage/reversible/symmetric/positive, time forward/irreversible/negative, the Lorentzian signature in d dimensions, signature 3+1, counting negatives, and one time dimension.",
-    "role": "Causal-structure leaf (Lorentzian signature). Self-contained (QArith).",
+    "role": "Causal-structure file (Lorentzian signature). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by CausalStructureSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, List, Lqa"],
     "err": {
@@ -909,7 +909,7 @@
     "classical_counterpart": "The chain from a partial causal order to a Lorentzian (3+1, no backward causation, not Euclidean) structure is standard; here a synthesis tying L5 to the signature.",
     "title": "A partial order on lattice events and a written-in list of signs; causal precedence is the sign of the interval",
     "topic": "Step 1 L5 to partial order, step 2 not a total order, step 3 causal to signature, step 4 one time dimension / signature 3+1, L5 to causal to Lorentzian, no backward causation, not Euclidean.",
-    "role": "Synthesis leaf joining L5 to the Lorentzian signature. Self-contained.",
+    "role": "Synthesis leaf joining L5 to the Lorentzian signature. By the code on 2026-12-26: imports CausalSignature and L5CausalOrder.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, PeanoNat, List, Lqa", "ToS: foundation.L5CausalOrder", "ToS: foundation.CausalSignature"],
     "err": {
@@ -946,7 +946,7 @@
     "classical_counterpart": "The hypercharge lattice fixed by anomaly cancellation (with a discriminant-square condition for rational roots) is standard; NEW is the HONEST framing that the charges rest on two explicit posits (framework + normalization), not a pure derivation.",
     "title": "Charge lattice theory over Q: charges grounded on two honest posits",
     "topic": "Color/weak/grav/cubic anomalies, Y_L/ud-sum/Y_e forced, family anomalies, a ud-discriminant-square condition, family ud sum/product, unique ud roots, the SM anomaly-free, a framework posit and a normalization posit, charges just/grounded on two posits.",
-    "role": "SM-physics leaf (charge lattice) with explicit honest posits. SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
+    "role": "SM-physics leaf (charge lattice) with explicit honest posits. SM-from-distinction OVER-BRANDED. Standard library: QArith. By the code on 2026-12-26: imports GaugePositReduction.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa", "ToS: foundation.GaugePositReduction"],
     "err": {
@@ -978,7 +978,7 @@
     "classical_counterpart": "That a rational eigenvalue of a 3x3 integer matrix (monic integer characteristic polynomial) must be an integer is the rational-root theorem; NEW only as an explicit Q/Z 3x3 instance (vein-A-flavoured).",
     "title": "Characteristic-polynomial eigenvalue 3x3 over Q: rational eigenvalue is integer",
     "topic": "Trace, second invariant, determinant, characteristic coefficients, the characteristic homogeneous form equals the matrix's, a rational 3x3 eigenvalue is an integer, and a diag(2,3,5) example with integer eigenvalue 2.",
-    "role": "Vein-A-flavoured leaf (rational-root theorem for 3x3). Self-contained (QArith/ZArith).",
+    "role": "Vein-A-flavoured leaf (rational-root theorem for 3x3). Standard library: QArith/ZArith. By the code on 2026-12-26: imports algebra.RationalRootTest and MonicRationalRoot.",
     "qed": 5, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, Lia, Znumtheory, List", "ToS: algebra.RationalRootTest", "ToS: foundation.MonicRationalRoot"],
     "err": {
@@ -1009,7 +1009,7 @@
     "classical_counterpart": "That the SM hypercharge content is essentially the unique chiral anomaly-free 321 solution (up to scaling), with charge quantization determining it, is known; NEW only as a rational Coq check (the 'from distinction' framing is OVER-BRANDED).",
     "title": "Chiral anomaly uniqueness over Q: SM is the unique chiral 321 solution",
     "topic": "General 321 content, linear/cubic conditions, the SM satisfies both and is a general 321, charge quantization gives/has the SM, the trivial vectorlike solution, scaling preserves anomaly-freedom, SM unique chiral, charge quantization determines SM, SM cubic nontrivial.",
-    "role": "SM-physics leaf (chiral anomaly uniqueness). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
+    "role": "SM-physics leaf (chiral anomaly uniqueness). SM-from-distinction OVER-BRANDED. Standard library: QArith. By the code on 2026-12-26: imports ChiralityFromL2, process.ProcessAnomaly and process.ProcessAnomalyCancel.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, Lqa, List", "ToS: process.ProcessAnomaly", "ToS: process.ProcessAnomalyCancel", "ToS: foundation.ChiralityFromL2"],
     "err": {
@@ -1041,7 +1041,7 @@
     "classical_counterpart": "That the SM is chiral (fermions have unpaired gauge charges; vectorlike content is non-chiral) is standard; NEW is the ToS framing that chirality IS the L2 (exclusive-distinction) property — vectorlike content is rejected.",
     "title": "Chirality over Q: the SM charge table has an unpaired charge, a vector-like pair has none; L2 is in no proof",
     "topic": "Having an unpaired charge, the SM is strongly chiral, vectorlike is not chiral, L2 implies chirality, chirality is L2 and respects L2, vectorlike rejected, SM passes chirality, and several unpaired/paired charge checks.",
-    "role": "Distinction->SM bridge leaf (chirality as L2). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
+    "role": "Distinction->SM bridge file (chirality as L2). SM-from-distinction OVER-BRANDED. Standard library: QArith. By the code on 2026-12-26: imports Distinction, LawsFromDistinction, process.ProcessAnomaly and process.ProcessAnomalyCancel; imported by ChiralAnomalyUniqueness.",
     "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, Lqa, List", "ToS: foundation.Distinction", "ToS: foundation.LawsFromDistinction", "ToS: process.ProcessAnomaly", "ToS: process.ProcessAnomalyCancel"],
     "err": {
@@ -1150,7 +1150,7 @@
     "classical_counterpart": "Bracketing an irrational (Pell/sqrt) root by rational approximants with a sign-change criterion is classical; NEW is the vein-C framing that the continuum limit is REAL as a bracketing process.",
     "title": "Continuum limit is real over Q: bracketing a root (vein C)",
     "topic": "A Pell determinant equality and sign, sign from product, a consecutive gap, r above/below, brackets root, and a gap example; the continuum limit is real.",
-    "role": "Vein-C leaf (continuum as bracketing process). Self-contained (QArith).",
+    "role": "Vein-C leaf (continuum as bracketing process). Standard library: QArith. By the code on 2026-12-26: imports ContinuumLimitRoleLimit.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, ZArith, Lia", "ToS: foundation.ContinuumLimitRoleLimit"],
     "err": {
@@ -1212,7 +1212,7 @@
     "classical_counterpart": "That sqrt(2) is irrational and is only approached (never equalled) by rational Pell convergents is classical; NEW is the SHARP vein-C statement 'sqrt2_never_reached' — the continuum value is a role-limit, never an actual rational element.",
     "title": "Continuum limit as role-limit over Q: sqrt(2) is never reached (vein C)",
     "topic": "Pell sequences (px, py with successors), Pell values, sqrt2 never reached, a positivity, an injectivity, r^2 close to but not equal to 2, and the continuum limit as a role-limit.",
-    "role": "Vein-C flagship leaf (sqrt2 as role-limit, the sharp 'never reached'). Self-contained (QArith).",
+    "role": "Vein-C flagship file (sqrt2 as role-limit, the sharp 'never reached'). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by ContinuumLimitIsReal.",
     "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, ZArith, Lia"],
     "err": {
@@ -1244,7 +1244,7 @@
     "classical_counterpart": "That a symmetric matrix with equal diagonal has a perfect-square discriminant (a real/rational element) is elementary; NEW is the vein-A framing that 'equal-diagonal forces an element' while a broken diagonal is a role-limit.",
     "title": "Coupling element forcing over Q: equal-diagonal forces an element (vein A)",
     "topic": "An equal-diagonal discriminant, a symmetric-equal-diagonal square/element, Yang-Mills is symmetric-equal-diagonal, the discriminant excess is a gap square, a lever equal-diagonal element, and a broken-diagonal role-limit.",
-    "role": "Vein-A leaf (discriminant forces element). Self-contained (QArith).",
+    "role": "Vein-A leaf (discriminant forces element). Standard library: QArith. By the code on 2026-12-26: imports RealCouplingSpectrum.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, Lqa", "ToS: foundation.RealCouplingSpectrum"],
     "err": {
@@ -1309,7 +1309,7 @@
     "classical_counterpart": "The Jarlskog invariant as a product of mixing factors (nonzero for 3 generations) is standard; here a small rational 'descent' computing concrete Jarlskog values.",
     "title": "CP magnitude descent over Q: concrete Jarlskog values",
     "topic": "An n-mixing, three-generation mixing and CP, a Jarlskog product, concrete Jarlskog values (3-4-5 and 5-12-13, rational and positive), and a J-value descent.",
-    "role": "Baryogenesis/CP leaf (Jarlskog magnitudes). Self-contained (QArith).",
+    "role": "Baryogenesis/CP leaf (Jarlskog magnitudes). Standard library: QArith. By the code on 2026-12-26: imports EtaFromLattice.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia", "ToS: foundation.EtaFromLattice"],
     "err": {
@@ -1340,7 +1340,7 @@
     "classical_counterpart": "That a cubic gives a rational mode while degree-2 (golden-ratio) is irrational is elementary algebra; NEW is the vein-A framing of a degree-stratified 'spectral boundary' (cubic element vs deg-2 role-limit).",
     "title": "Cubic coupling spectrum over Q: degree-stratified spectral boundary (vein A)",
     "topic": "Being mode-3, elements at modes 1/2/3, a cube gives a rational mode, cubic-two reduces, a square gives element-2, a degree-2 golden role-limit, a boundary-degree type, degree stratified, and a cubic spectral boundary.",
-    "role": "Vein-A leaf (degree-stratified element/role-limit boundary). Self-contained (QArith).",
+    "role": "Vein-A leaf (degree-stratified element/role-limit boundary). Standard library: QArith. By the code on 2026-12-26: imports RealCouplingSpectrum.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, Lqa", "ToS: foundation.RealCouplingSpectrum"],
     "err": {
@@ -1402,7 +1402,7 @@
     "classical_counterpart": "Deciding whether a rational is a perfect square (reduced numerator and denominator both squares) is classical; NEW is the vein-A flagship over Q: is_square_Q decides element (quarter) vs role-limit (half).",
     "title": "Decidable boundary over Q: is_square_Q decides element vs role-limit (vein A flagship)",
     "topic": "A relatively-prime square, a square quotient, is_square_Q (boolean), Z<->Q square bridges, reflection, deciding the quarter element (a square), the half role-limit, and a decidable finitization boundary over Q.",
-    "role": "Vein-A flagship (the decidable finitization boundary over Q, lifting DecidableBoundary to rationals). Self-contained (QArith).",
+    "role": "Vein-A flagship (the decidable finitization boundary over Q, lifting DecidableBoundary to rationals). Standard library: QArith. By the code on 2026-12-26: imports DecidableBoundary.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, Lia, Bool, QArith, Znumtheory", "ToS: foundation.DecidableBoundary"],
     "err": {
@@ -1464,7 +1464,7 @@
     "classical_counterpart": "No direct counterpart — an internal demarcation audit (Popper-flavoured warrant rungs) honestly classifying ToS claims and concluding 'ToS reaches rung 2, is never fully forced'.",
     "title": "Demarcation closure over Q: ToS reaches rung 2, never fully forced (honest)",
     "topic": "A warrant strength and classifier, counts of rung-2/rung-3/numerology/falsified/non-empirical, genuine-confirmed, a warrant total, ToS never fully forced, ToS reaches rung 2, and the summit is rung 2.",
-    "role": "Honesty/demarcation meta leaf. Self-contained.",
+    "role": "Honesty/demarcation meta leaf. By the code on 2026-12-26: imports DerivedVsNumerological, PhysicsDemarcation and SinThetaWDerivationStatus.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, List, Bool", "ToS: foundation.PhysicsDemarcation", "ToS: foundation.DerivedVsNumerological", "ToS: foundation.SinThetaWDerivationStatus"],
     "err": {
@@ -1559,7 +1559,7 @@
     "classical_counterpart": "No classical counterpart — a ToS argument that nesting depth must be exactly 3 (for matter/CP/3 generations), with the gauge group from minimality (SM-from-distinction OVER-BRANDED).",
     "title": "Depth-three necessity over Q: depth exactly 3 for matter, CP, 3 generations",
     "topic": "Depth sufficient for matter (depths 1/2 insufficient, 3 sufficient), CP requires depth 3, depth bounded by terminal, SM depth is 3, depth exactly three (minimum sufficient), the gauge group unique from minimality, repetition kills uniqueness, three generations from depth 3, and depth 3 enables CP.",
-    "role": "Distinction->SM leaf (depth-3 necessity). SM-from-distinction OVER-BRANDED. Self-contained.",
+    "role": "Distinction->SM leaf (depth-3 necessity). SM-from-distinction OVER-BRANDED. By the code on 2026-12-26: imports Distinction, DistinctionRepetition, GenerationsFromL4 and NestedDistinction.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, PeanoNat, List", "ToS: foundation.Distinction", "ToS: foundation.NestedDistinction", "ToS: foundation.GenerationsFromL4", "ToS: foundation.DistinctionRepetition"],
     "err": {
@@ -1593,7 +1593,7 @@
     "classical_counterpart": "No direct counterpart — an internal HONESTY audit distinguishing genuinely derived constants from numerological matches (e.g. the neutrino value match is non-unique).",
     "title": "Derived vs numerological over Q: honest count of which constants are derived",
     "topic": "A match always available, the neutrino value with a non-unique match, sin^2 selected, an evidence/confirmed-prediction classifier, counts of evidence, n derived vs n numerological.",
-    "role": "Honesty/meta leaf (derived vs numerological audit). Self-contained.",
+    "role": "Honesty/meta file (derived vs numerological audit). Self-contained. By the code on 2026-12-26: no ToS imports; imported by DemarcationClosure.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Lia, List"],
     "err": {
@@ -1624,7 +1624,7 @@
     "classical_counterpart": "The rational-root theorem generalized to n x n integer matrices (a rational eigenvalue of an integer matrix is an integer, via the monic characteristic polynomial) is classical; NEW only as a general-n Coq instance (vein-A-flavoured).",
     "title": "Determinant mod B over Q: rational eigenvalue of an integer n x n matrix is integer",
     "topic": "Scalars, minors, cofactors, a fold determinant, a determinant congruence mod b, the characteristic matrix, a general-n rational-eigenvalue-is-integer theorem, a diag(2,3) eigenvalue-2 example, and 'determinant closes general n'.",
-    "role": "Vein-A leaf (rational-root theorem, general n). Generalizes CharPolyEigenvalue3. Self-contained.",
+    "role": "Vein-A file (rational-root theorem, general n). Generalizes CharPolyEigenvalue3. By the code on 2026-12-26: imports algebra.RationalRootTest and GeneralEigenvalueIntegral; imported by KroneckerCharPolyFactorization, RationalSpectrumDecidable and stdlib.MinkowskiMatrixGatesAndVolumeSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, Lia, Znumtheory, List, Arith", "ToS: algebra.RationalRootTest", "ToS: foundation.GeneralEigenvalueIntegral"],
     "err": {
@@ -1727,7 +1727,7 @@
     "classical_counterpart": "No direct counterpart — an HONEST posit-reduction showing D=4 rests on one new posit (a stability posit), the metric DOF being triangular.",
     "title": "Dimension posit reduction over Q: D=4 rests on one honest posit",
     "topic": "Triangular numbers, the metric DOF as triangular, D=4 derived/clamped, a stability posit, D=4 just/grounded, D=4 one new posit, an ERR-level for dimension/DOF-model, and the DOF model bundling both.",
-    "role": "Honesty/posit-reduction leaf for dimension. Self-contained.",
+    "role": "Honesty/posit-reduction leaf for dimension. By the code on 2026-12-26: imports GaugePositReduction, KappaPositReduction and StableDimension.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia", "ToS: foundation.GaugePositReduction", "ToS: foundation.StableDimension", "ToS: foundation.KappaPositReduction"],
     "err": {
@@ -1788,7 +1788,7 @@
     "classical_counterpart": "Classifying transformations as compact/noncompact/null (rotation/boost/shear) preserving definite/indefinite forms is standard Lie-group geometry; NEW only as a Q instance with a discriminant-square 'finite element' test.",
     "title": "Dimension three axes over Q: compact/noncompact/null with a finite-element test",
     "topic": "A Fin (finite) flag, a discriminant-is-square test, a boost-345 finite element vs a boost-P finite role-limit, a compact disc not square, type doesn't fix Fin, a dimension locus with rank-preserving up-iteration, and three axes.",
-    "role": "Dimension-classification leaf (with a vein-A discriminant test). Self-contained (QArith).",
+    "role": "Dimension-classification leaf (with a vein-A discriminant test). Standard library: QArith. By the code on 2026-12-26: imports analysis.Sqrt2Irrational, DimensionTwoAxes and GRQFTDiscriminantBridge.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, ZArith, Lia", "ToS: foundation.GRQFTDiscriminantBridge", "ToS: foundation.DimensionTwoAxes", "ToS: analysis.Sqrt2Irrational"],
     "err": {
@@ -1819,7 +1819,7 @@
     "classical_counterpart": "Classifying transformation types (compact/noncompact/null) preserving definite/indefinite/degenerate forms, with a nesting that preserves type but changes rank, is standard; here a Q instance.",
     "title": "Dimension two axes over Q: type vs rank classification",
     "topic": "A DimType (compact/noncompact/null), rotation compact / boost noncompact / shear null, compact preserves definite / noncompact indefinite, a locus with step up/down/flip-type, nesting changes rank but preserves type, type preserves rank, axes commute, and flip-type involutive.",
-    "role": "Dimension-classification leaf (type vs rank, two axes). Self-contained.",
+    "role": "Dimension-classification file (type vs rank, two axes). By the code on 2026-12-26: imports GRQFTDiscriminantBridge and NestedDimensionsOpenTower; imported by DimensionThreeAxes.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia", "ToS: foundation.NestedDimensionsOpenTower", "ToS: foundation.GRQFTDiscriminantBridge"],
     "err": {
@@ -1850,7 +1850,7 @@
     "classical_counterpart": "The minimal Clifford-algebra / Dirac spinor dimension in d dimensions (4 in d=3+1) and Pauli-matrix anticommutation are standard; here a Q instance.",
     "title": "Dirac from spin over Q: minimal Clifford dimension is 4, Pauli anticommute",
     "topic": "Minimal Clifford dimension at d=1/2/3, the Dirac dimension, dirac_d3 is 4, a 2x2 matrix algebra, sigma1/sigma3, anticommutator, sigma13 anticommutator components, and Pauli anticommute.",
-    "role": "Spin/Dirac leaf (Clifford dimension). Self-contained.",
+    "role": "Spin/Dirac file (Clifford dimension). By the code on 2026-12-26: imports SpinFromChirality; imported by L2DiracSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, Lqa", "ToS: foundation.SpinFromChirality"],
     "err": {
@@ -1881,7 +1881,7 @@
     "classical_counterpart": "The Wilson-Dirac operator on a lattice with a massless zero mode and a doubler at m=-2 (fermion doubling) is standard lattice gauge theory; here a 2x2 Q instance.",
     "title": "Dirac on lattice over Q: zero mode at m=0, doubler at m=-2",
     "topic": "A 2x2 matrix and determinant, a hopping term, the Wilson-Dirac 2-determinant (factored), a zero mode at m=0, a doubler at m=-2, only two zeros, and a nonzero kernel vector.",
-    "role": "Lattice-fermion leaf (Wilson-Dirac doubling). Self-contained.",
+    "role": "Lattice-fermion file (Wilson-Dirac doubling). Self-contained. By the code on 2026-12-26: no ToS imports; imported by L2DiracSynthesis.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, Lqa"],
     "err": {
@@ -1912,7 +1912,7 @@
     "classical_counterpart": "Reconstructing geometry from order + number (metric/conformal/volume DOF) is the causal-set program; NEW only as a synthesis that HONESTLY flags the Hauptvermutung as open (three pieces proven).",
     "title": "Discrete-geometry synthesis over Q: three pieces proven, Hauptvermutung open (honest)",
     "topic": "Metric/conformal/volume DOF (all 4), order+number DOF = 4, a discrete-geometry/chain-geometry, a claim-status type, the Hauptvermutung is open, and three pieces proven.",
-    "role": "Synthesis/meta leaf (discrete geometry) with an honest open-problem flag. Self-contained.",
+    "role": "Synthesis/meta leaf (discrete geometry) with an honest open-problem flag. By the code on 2026-12-26: imports CausalOrderGeometry and NumberIsVolume.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith, Lia, List", "ToS: foundation.CausalOrderGeometry", "ToS: foundation.NumberIsVolume"],
     "err": {
@@ -1943,7 +1943,7 @@
     "classical_counterpart": "That a 2x2 matrix has a rational eigenvalue iff its discriminant is a perfect square is elementary; NEW is the vein-A 'complete' framing with a decision procedure and a sharp contrast (boost-345 has an eigenvalue, Fibonacci/golden does not).",
     "title": "Discriminant complete eigenvalue over Q: rational eigenvalue iff discriminant is a square (vein A)",
     "topic": "A characteristic value, has-rational-eigenvalue, a Q-discriminant, the discriminant-is-square, the eig<->square bridge both ways, rational-eigenvalue-iff-disc-square, a decision procedure over Z, boost-345 has an eigenvalue, and Fibonacci has none.",
-    "role": "Vein-A leaf (discriminant decides rational eigenvalue, the 'iff'). Self-contained (QArith).",
+    "role": "Vein-A file (discriminant decides rational eigenvalue, the 'iff'). Standard library: QArith. By the code on 2026-12-26: imports H1ConstructivityDecidable; imported by algebra.GapPythagoreanBoundary, algebra.NormTowerUnits and PhysicsEigenvalueVeinA.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, ZArith, Lia", "ToS: foundation.H1ConstructivityDecidable"],
     "err": {
@@ -2009,7 +2009,7 @@
     "classical_counterpart": "Modelling measurement as a sharpening process and the Born weights as complementary is standard QM intuition; NEW is the vein-C framing that a distinction is a PROCESS (sharpness + coherence) whose measurement eventually completes, with the Born rule as the distinction weight.",
     "title": "Distinction as process over Q: sharpness, coherence, Born rule as distinction weight (vein C)",
     "topic": "Distinction sharpness (at 0/1/2, bounded), coherence (positive, plus sharpness), measurement completing (at 9, 99, eventually, concrete), valid/complementary weights, and the Born rule as the distinction weight.",
-    "role": "Core process file (in CLAUDE.md key defs: distinction_sharpness, coherence). Vein-C bridge distinction->QM. Self-contained (QArith). Dec 2026: the aborted attempt measurement_eventually_completes is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.",
+    "role": "Core process file (in CLAUDE.md key defs: distinction_sharpness, coherence). Vein-C bridge distinction->QM. Standard library: QArith. Dec 2026: the aborted attempt measurement_eventually_completes is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that. By the code on 2026-12-26: imports Distinction.",
     "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, Lqa", "ToS: foundation.Distinction"],
     "err": {
@@ -2043,7 +2043,7 @@
     "classical_counterpart": "No classical counterpart — a ToS argument that the minimal non-repeating nested distinction has depth-2 structure 3-2-1 giving the SM '321', uniquely (SM-from-distinction OVER-BRANDED).",
     "title": "Distinction repetition: the constraints admit [2,4,1]; [2,3,1] under one more premise (the total 6 = the least is taken)",
     "topic": "Repeats-at / no-repetition, SM no repetition, minimal ND, SM is minimal, nontrivial depth, depth-2/3 nontrivial/terminal, the minimal depth-2 is 3, uniqueness 321 (strong), SM total is 6, SM unique minimal, all different, and uniqueness gives generators.",
-    "role": "Distinction->SM leaf (321 from minimal distinction). SM-from-distinction OVER-BRANDED. Self-contained.",
+    "role": "Distinction->SM file (321 from minimal distinction). SM-from-distinction OVER-BRANDED. By the code on 2026-12-26: imports Distinction, ERRFromDistinction, GaugePositReduction, LawsFromDistinction and NestedDistinction; imported by DepthThreeNecessity.",
     "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, PeanoNat, List", "ToS: foundation.Distinction", "ToS: foundation.NestedDistinction", "ToS: foundation.LawsFromDistinction", "ToS: foundation.ERRFromDistinction", "ToS: foundation.GaugePositReduction"],
     "err": {
@@ -2281,7 +2281,7 @@
     "classical_counterpart": "The principle of indifference / equipartition (uniform over indistinguishable sectors) is classical; NEW is the HONEST framing that it rests on explicit posits (indistinguishability, equivariance) that 'shadow' L1/L2/P1.",
     "title": "Equipartition bedrock over Q: equipartition rests on honest posits shadowing the laws",
     "topic": "An equal-pair uniform, sectors partition, an indistinguishability posit, an equivariance posit, indifference opened/grounded (two parts), sectors/locality posits, reference opened/grounded, an ERR-law atom, equivariance shadows L2, locality shadows P1, and atoms are framework-affine.",
-    "role": "Honesty/bedrock leaf for equipartition (explicit posits). Self-contained.",
+    "role": "Honesty/bedrock leaf for equipartition (explicit posits). By the code on 2026-12-26: imports GaugePositReduction and KappaPositReduction.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia", "ToS: foundation.GaugePositReduction", "ToS: foundation.KappaPositReduction"],
     "err": {
@@ -2312,7 +2312,7 @@
     "classical_counterpart": "Equipartition fixing a uniform quantum weight (and kappa, sin^2 multiples) is the principle of indifference applied; NEW is the HONEST framing that the DOF rule rests on two posits (indifference, reference).",
     "title": "Equipartition rule over Q: kappa forced by indifference (two honest posits)",
     "topic": "Equipartition quantum, weight forced, equipartition normalizes, kappa is quantum, sin^2 is a multiple, metric-4 nonzero, kappa forced by indifference, an indifference posit and a reference posit, and the DOF rule just/grounded (two parts).",
-    "role": "Honesty leaf for the equipartition/DOF rule (two posits). sin^2 context OVER-BRANDED. Self-contained.",
+    "role": "Honesty leaf for the equipartition/DOF rule (two posits). sin^2 context OVER-BRANDED. By the code on 2026-12-26: imports GaugePositReduction and KappaPositReduction.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia", "ToS: foundation.GaugePositReduction", "ToS: foundation.KappaPositReduction"],
     "err": {
@@ -2343,7 +2343,7 @@
     "classical_counterpart": "That automorphisms of a structure form a group (identity, composition, associativity, inverse) and gauge symmetries are automorphisms is standard; NEW is the ToS framing that the ERR automorphisms generate the SM gauge generators (SM-from-distinction OVER-BRANDED).",
     "title": "ERR automorphism over Q: ERR automorphisms = gauge generators",
     "topic": "An ERR automorphism, identity (is id), composition (map, id-left/right, associative), inverse (inv-left), automorphism generator counts (1/2/3 gen, U1/SM total), and an automorphism synthesis.",
-    "role": "ERR-machinery leaf (automorphisms = gauge). SM-from-distinction OVER-BRANDED. Self-contained.",
+    "role": "ERR-machinery file (automorphisms = gauge). SM-from-distinction OVER-BRANDED. By the code on 2026-12-26: imports ERRCategory; imported by category.ERRCategoryRecord and ERRGaugeFunctorSynthesis.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Lia, Bool", "ToS: foundation.ERRCategory"],
     "err": {
@@ -2375,7 +2375,7 @@
     "classical_counterpart": "That objects with identity/composition/associativity form a category is standard; NEW only as the ToS instance where ERR objects (primary/ternary/reflexive) with their morphisms form a category.",
     "title": "ERR category over Q: ERR objects and morphisms form a category",
     "topic": "ERR objects (primary/ternary/reflexive), morphisms (identity, map, composition, self-compose), block morphisms (bid is id, bcompose, associative, id-left/right), and object sizes/role-counts.",
-    "role": "ERR-machinery leaf (the ERR category). Parallels category/ cluster. Self-contained. Dec 2026: the aborted attempts err_compose, err_self_compose are removed from the file (decision 550-B of 2026-12-23); notes with the reason stand in their place; earlier mentions of Abort in this record describe the state before that.",
+    "role": "ERR-machinery file (the ERR category). Parallels category/ cluster. Self-contained. Dec 2026: the aborted attempts err_compose, err_self_compose are removed from the file (decision 550-B of 2026-12-23); notes with the reason stand in their place; earlier mentions of Abort in this record describe the state before that. By the code on 2026-12-26: no ToS imports; imported by category.ERRCategoryRecord, category.ProcessAndERRSynthesis, ERRAutomorphism and ERRGaugeFunctorSynthesis.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Lia, Bool"],
     "err": {
@@ -2406,7 +2406,7 @@
     "classical_counterpart": "No classical counterpart — a ToS file deriving the ERR (Elements/Roles/Rules) triad from a distinction, with the SM roles/SU2/SU3 generators (SM-from-distinction OVER-BRANDED).",
     "title": "ERR from distinction over Q: the triad from a distinction (SM roles over-branded)",
     "topic": "ERR element/role/rule counts, a distinction has two elements/two roles, minimum two roles, L1 for elements / L2 for roles / L3 for completeness / L4 rules ground roles / L5 ERR hierarchy, extended/SM roles, SU2/SU3 generators from distinction, a complete foundation, and ERR well-formed/balanced.",
-    "role": "ERR-machinery core (ERR derived from distinction). SM-roles OVER-BRANDED. Self-contained.",
+    "role": "ERR-machinery core (ERR derived from distinction). SM-roles OVER-BRANDED. By the code on 2026-12-26: imports TheoryOfSystems_Core_ERR, Binarity, Distinction, DistinctionSideRole and LawsFromDistinction.",
     "qed": 21, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: List, Lia", "ToS: foundation.Binarity", "ToS: foundation.DistinctionSideRole", "ToS: foundation.Distinction", "ToS: foundation.LawsFromDistinction", "ToS: TheoryOfSystems_Core_ERR"],
     "err": {
@@ -2443,7 +2443,7 @@
     "classical_counterpart": "That gauge symmetry is the automorphism group of a structure is standard; NEW only as a synthesis mapping nested distinction -> ERR and automorphism -> gauge generators (SM-from-distinction OVER-BRANDED).",
     "title": "ERR gauge-functor synthesis over Q: distinction -> ERR, automorphism = gauge",
     "topic": "Nested-distinction-to-ERR (primary/ternary/reflexive), automorphism = gauge, SM generators via automorphism, distinction is a category, gauge is automorphism, and generators match the SM.",
-    "role": "ERR-machinery synthesis (distinction->ERR->gauge). SM-from-distinction OVER-BRANDED. Self-contained.",
+    "role": "ERR-machinery synthesis (distinction->ERR->gauge). SM-from-distinction OVER-BRANDED. By the code on 2026-12-26: imports category.ERRCategoryRecord, ERRAutomorphism, ERRCategory and NestedDistinction.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: PeanoNat, Lia", "ToS: category.ERRCategoryRecord", "ToS: foundation.ERRCategory", "ToS: foundation.ERRAutomorphism", "ToS: foundation.NestedDistinction"],
     "err": {
@@ -2475,7 +2475,7 @@
     "classical_counterpart": "No classical counterpart — a ToS knowledge-base file laying out the ERR status logic, the L2/L3 well-formedness, and a three-level (logic/math/physics) constitution chain.",
     "title": "Ten places of the E/R/R Knowledge Base set next to formulas: written-in tables and levels 0, 1, 2; the strict test with a tie-break; a number as the unit rule iterated; the reading: ten divergences closed",
     "topic": "No-rules-no-roles, invalid has no weight, generative order, role-type/unique-status, deterministic candidate/invalid, weight-update rules, status preservation, system levels (logic/generation/concrete), constitution from previous, L2/L3 well-formedness, ERR aspects (roundtrip), number contains predecessors, proper-system vs mere-collection, and the logic-math-physics chain.",
-    "role": "ERR-machinery hub (the largest ERR file, Q11). Self-contained. June 2026 wave-4 vacuity rollback: L2_exclusive was cat1 <> cat2 -> True (vacuous Definition) -> real uniqueness (no entity equals two different categories) + L2_exclusive_holds.",
+    "role": "ERR-machinery hub (the largest ERR file, Q11). June 2026 wave-4 vacuity rollback: L2_exclusive was cat1 <> cat2 -> True (vacuous Definition) -> real uniqueness (no entity equals two different categories) + L2_exclusive_holds. By the code on 2026-12-26: imports ERRProcess, ERRWellFormedness and StatusFromERR.",
     "qed": 46, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, List, PeanoNat, Bool, Lqa", "ToS: foundation.ERRProcess", "ToS: foundation.ERRWellFormedness", "ToS: foundation.StatusFromERR"],
     "err": {
@@ -2546,7 +2546,7 @@
     "classical_counterpart": "No classical counterpart — a ToS bijection between ERR components/aspects and the laws (L1 identity, L4 justification, L5 structure), with roles-without-rules indeterminate and rules-without-roles pointless.",
     "title": "E/R/R categories and laws: a hand-written one-to-one pairing of three names with three names; full determinacy defined as a Role, a Rule and well-formedness (the reading: Elements <- L1, Roles <- L4, Rules <- L5)",
     "topic": "An ERR-law type, category<->law roundtrips, an ERR-law bijection, L1 provides identity/reflexivity, L4 provides justification, L5 provides structure, fully-determinate, roles-no-rules indeterminate, rules-no-roles pointless, and L4/L5 complementarity.",
-    "role": "ERR-machinery leaf (ERR<->laws bijection). Self-contained.",
+    "role": "ERR-machinery leaf (ERR<->laws bijection). By the code on 2026-12-26: imports ERRWellFormedness.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, List, PeanoNat, Bool, Lqa", "ToS: foundation.ERRWellFormedness"],
     "err": {
@@ -2593,7 +2593,7 @@
     "classical_counterpart": "No classical counterpart — a ToS integrity-gate process that assigns a weight to an ERR entity (valid passes/positive weight, invalid/self-ref/order-violation fail with zero weight).",
     "title": "ERR process over Q: integrity gate assigns weight, blocks self-reference",
     "topic": "Gate signals, raw scores, a status, an integrity gate (compute, valid), a weight, an ERR entity, valid signals/scores/gate (passes, positive weight), invalid (fails, zero weight), a zero-gate law, self-ref fails (zero weight), order-violation fails, and valid entity is a candidate.",
-    "role": "ERR-machinery leaf (the integrity-gate process, vein-E-adjacent: self-ref blocked). Self-contained.",
+    "role": "ERR-machinery file (the integrity-gate process, vein-E-adjacent: self-ref blocked). Self-contained. By the code on 2026-12-26: no ToS imports; imported by ERRKnowledgeBase, StatusFromERR and StructuralPath.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, List, PeanoNat, Bool, Lqa"],
     "err": {
@@ -2624,7 +2624,7 @@
     "classical_counterpart": "Russell's paradox, the Liar and Grelling-Nelson are resolved by type/level stratification (no self-reference); NEW is the DECIDABLE ERR well-formedness check that classifies nat/chess as well-formed and Russell/Liar/Grelling as ill-formed.",
     "title": "ERR well-formedness over Q: Russell/Liar/Grelling ill-formed, decidably (vein E)",
     "topic": "An ERR category with equality, an ERR system, no-self-reference, rules-above-elements, is-well-formed, nat/Russell/Liar/Grelling systems, nat/chess well-formed, Russell/Liar/Grelling ill-formed, well-formed implies no self-ref, and decidable well-formedness.",
-    "role": "Vein-E leaf (paradoxes ill-formed, decidably; the ERR analogue of Soundness.russell_untypable). Self-contained.",
+    "role": "Vein-E file (paradoxes ill-formed, decidably; the ERR analogue of Soundness.russell_untypable). Self-contained. By the code on 2026-12-26: no ToS imports; imported by ERRKnowledgeBase, ERRLawsCorrespondence, ERRStratification, ParadoxDiagnosis, PrinciplesToERR and ReasoningConstitution.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, List, PeanoNat, Bool, Lqa"],
     "err": {
@@ -2687,7 +2687,7 @@
     "classical_counterpart": "That CP requires 3 generations (Jarlskog nonzero) and the baryon asymmetry eta follows from it as a transport asymmetry is standard; here a rational instance.",
     "title": "Eta from lattice over Q: baryon eta from the Jarlskog transport asymmetry",
     "topic": "Local CP phases, CP phase exists/derived, two-gen no CP, three-gen one CP, a Jarlskog estimate (positive, decreasing), eta from Jarlskog (positive derived), and eta as a transport asymmetry.",
-    "role": "Baryogenesis leaf (eta from Jarlskog). Self-contained (QArith).",
+    "role": "Baryogenesis file (eta from Jarlskog). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by BaryogenesisBoundary, BaryogenesisTransport, CPMagnitudeDescent and SakharovERR.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, Lqa"],
     "err": {
@@ -2749,7 +2749,7 @@
     "classical_counterpart": "That e (Euler's number) is irrational — its partial factorial-sum approximations never equal a rational like 3/2 — is classical; NEW is the vein-C statement 'e is a role-limit' (the process approaches but never reaches a rational).",
     "title": "Euler's e as a role-limit over Q: e excludes the rationals (vein C)",
     "topic": "A rational factorial, an e-partial, scaling, a scaled bridge, e excludes a rational, 3/2 excluded, the e-process is a role-limit, and e is a role-limit.",
-    "role": "Vein-C leaf (e as role-limit, sibling of ContinuumLimitRoleLimit/sqrt2). Self-contained (QArith).",
+    "role": "Vein-C file (e as role-limit, sibling of ContinuumLimitRoleLimit/sqrt2). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by RoleLimitTaxonomy.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Lia, ZArith, Arith, Factorial"],
     "err": {
@@ -2907,7 +2907,7 @@
     "classical_counterpart": "No classical counterpart — a ToS synthesis claiming the SM gauge group SU3xSU2xU1 from nested distinction (SU2 from primary, SU3 from nested, U1 from reflexive) with zero free parameters (SM-from-distinction OVER-BRANDED).",
     "title": "Gauge from distinction, synthesis: [2,3,1] is read off; not forced; unique under four premises",
     "topic": "SM gauge from distinction, valid ND, SM is valid / minimal depth-2, the decomposition is SM, roles match ERR, SU2 from primary / SU3 from nested / U1 from reflexive, and zero free parameters in gauge.",
-    "role": "Distinction->SM synthesis. SM-from-distinction OVER-BRANDED. Self-contained.",
+    "role": "Distinction->SM synthesis. SM-from-distinction OVER-BRANDED. By the code on 2026-12-26: imports ERRFromDistinction, GaugePositReduction and NestedDistinction.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Lia, List, PeanoNat", "ToS: foundation.NestedDistinction", "ToS: foundation.ERRFromDistinction", "ToS: foundation.GaugePositReduction"],
     "err": {
@@ -2980,7 +2980,7 @@
     "classical_counterpart": "No classical counterpart — an HONEST posit-reduction showing the gauge group rests on three posits (L1, L4, reflexive) after the minimal depth-2 derivation.",
     "title": "Gauge posit reduction: [2,3,1] is unique under three named premises, each needed; the posit tree is hand-written",
     "topic": "A depth-3 decomposition, genuine distinction, no-repeat-binary, primary binary, is-minimal, L4 minimal level-1, reflexive terminal, the minimal level-1 is 3, gauge unique, SM f/primary/reflexive/L4, generators, three posits (L1/L4/reflexive), and gauge just/grounded.",
-    "role": "Honesty/posit-reduction leaf for the gauge group. Self-contained.",
+    "role": "Honesty/posit-reduction file for the gauge group. Self-contained. By the code on 2026-12-26: no ToS imports; imported by 9 files, among them ChargeLatticeTheory, DimensionPositReduction, DistinctionRepetition, EquipartitionBedrock, EquipartitionRule, GaugeFromDistinctionSynthesis.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith, Lia, List"],
     "err": {
@@ -3014,7 +3014,7 @@
     "classical_counterpart": "The rational-root theorem for the monic characteristic polynomial (a rational eigenvalue of an integer matrix is an integer) at general n is classical; here a Q instance via mod-b.",
     "title": "General eigenvalue integral over Q: rational eigenvalue is integer (general n)",
     "topic": "A general eigenvalue-integral, the monic-mod-b characteristic homogeneous form, a monic root via the general argument, n=4/n=7 examples, and general eigenvalue integrality.",
-    "role": "Vein-A leaf (rational-root, general n; with DeterminantModB). Self-contained.",
+    "role": "Vein-A file (rational-root, general n; with DeterminantModB). By the code on 2026-12-26: imports algebra.RationalRootTest and MonicRationalRoot; imported by DeterminantModB.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, Lia, Znumtheory, List", "ToS: algebra.RationalRootTest", "ToS: foundation.MonicRationalRoot"],
     "err": {
@@ -3075,7 +3075,7 @@
     "classical_counterpart": "That CP violation requires >=3 fermion generations (the Jarlskog/CKM phase needs 3) is standard particle physics; NEW is the ToS framing that L4 caps the count at 3 (the SM-from-distinction part is OVER-BRANDED, but CP-needs-3 is real).",
     "title": "Generations from L4 over Q: 3 is the minimum for CP (CLAUDE.md key def)",
     "topic": "n_cp_phases, has_cp_violation, no CP for 1/2 generations, yes CP for 3/4, min generations for CP, three is minimum, L4 stops at 3, no CP below 3, CP from 3, phase counts grow, and three generations match experiment.",
-    "role": "Distinction->SM leaf (generations from L4; CLAUDE.md key defs n_cp_phases/min_generations_for_cp). CP-needs-3 real, count-cap OVER-BRANDED. Self-contained.",
+    "role": "Distinction->SM file (generations from L4; CLAUDE.md key defs n_cp_phases/min_generations_for_cp). CP-needs-3 real, count-cap OVER-BRANDED. By the code on 2026-12-26: imports LawsFromDistinction; imported by DepthThreeNecessity and GenerationsSynthesis.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, PeanoNat", "ToS: foundation.LawsFromDistinction"],
     "err": {
@@ -3109,7 +3109,7 @@
     "classical_counterpart": "No classical counterpart — an HONEST posit-reduction showing 'exactly 3 generations' rests on two posits (framework + L4-minimality) beyond the CP lower bound.",
     "title": "Generations posit reduction over Q: 'exactly 3' rests on two honest posits",
     "topic": "n_cp_phases, CP false at 2 / true at 3, no CP below 3, a generations lower bound, L4 minimal generations, generations unique, three is L4-minimal, a framework posit and an L4-min posit, count just, exactly-3 just (two posits), and exactly costs one more posit.",
-    "role": "Honesty/posit-reduction leaf for generations. Self-contained.",
+    "role": "Honesty/posit-reduction file for generations. By the code on 2026-12-26: imports GaugePositReduction; imported by PositFloor and SphaleronWinding.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith, Lia", "ToS: foundation.GaugePositReduction"],
     "err": {
@@ -3143,7 +3143,7 @@
     "classical_counterpart": "No classical counterpart — a synthesis claiming three generations derived (two insufficient, four unnecessary) matching experiment (SM-from-distinction OVER-BRANDED).",
     "title": "Generations synthesis over Q: three generations derived (over-branded)",
     "topic": "Three generations derived, the derivation chain, three-gen physics, two-gen insufficient, four-gen unnecessary, and experimental match.",
-    "role": "Distinction->SM synthesis (three generations). SM-from-distinction OVER-BRANDED. Self-contained.",
+    "role": "Distinction->SM synthesis (three generations). SM-from-distinction OVER-BRANDED. By the code on 2026-12-26: imports GenerationsFromL4.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Lia, PeanoNat", "ToS: foundation.GenerationsFromL4"],
     "err": {
@@ -3175,7 +3175,7 @@
     "classical_counterpart": "The Cayley transform of an antisymmetric graph adjacency to a unitary, with the resulting |U|^2 doubly-stochastic, is classical; NEW only as an explicit Q 2x2/3x3 instance (vein D).",
     "title": "Graph unitary over Q: Cayley of an antisymmetric graph gives a unitary (vein D)",
     "topic": "An antisymmetric M_2, Cayley_2 (orthogonal rows/cols), a Gamma_2, concrete entries, an antisymmetric M_3, U_3 Cayley (orthogonal rows), and Gamma_3 rows/cols.",
-    "role": "Vein-D leaf (graph -> unitary via Cayley; with BlockCayleyUnistochastic/GeneralHermitianCayley). Self-contained (QArith).",
+    "role": "Vein-D file (graph -> unitary via Cayley; with BlockCayleyUnistochastic/GeneralHermitianCayley). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by GraphTransitionN2.",
     "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {
@@ -3332,7 +3332,7 @@
     "classical_counterpart": "The classification of SL(2) elements as elliptic/hyperbolic/parabolic by the trace discriminant (tr^2-4det), with rotations elliptic (Euclidean isometries) and boosts hyperbolic (Minkowski isometries), is classical; NEW is the vein-A bridge that one discriminant unifies GR (boost/Minkowski) and QFT (rotation/Euclidean), e.g. boost-345 has a square discriminant.",
     "title": "GR-QFT discriminant bridge over Q: one discriminant classifies rotation/boost (vein A)",
     "topic": "Trace/det/discriminant (tr^2-4det), several SL(2) elements (rot-345/90, boost-345/P, parabolic), elliptic/hyperbolic/parabolic types, rotations preserve Euclid / boosts preserve Minkowski, on-circle/on-hyperbola, isometries, boost-345 discriminant a square, 32 not a square, timelike/null/spacelike-345, and GR-QFT one discriminant.",
-    "role": "Vein-A leaf (one discriminant unifies GR/QFT transformation types). Comment 'HYPOTHESIS' false-positive (axioms=0). Self-contained (QArith).",
+    "role": "Vein-A file (one discriminant unifies GR/QFT transformation types). Comment 'HYPOTHESIS' false-positive (axioms=0). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by DimensionThreeAxes, DimensionTwoAxes and GRQFTSynthesis.",
     "qed": 27, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, ZArith, Lia"],
     "err": {
@@ -3380,7 +3380,7 @@
     "classical_counterpart": "That the Lorentz group has 6 generators (3 boosts, 3 rotations), boosts involve time (hyperbolic/Minkowski), rotations are SU(2) (elliptic/Euclidean/compact gauge) is standard; here a synthesis over Q.",
     "title": "GR-QFT synthesis over Q: Lorentz 6 generators = 3 boosts (GR) + 3 rotations (QFT)",
     "topic": "A sector/plane, involves-time, plane sectors, is-boost/is-rot, n-boosts/n-rots, Lorentz 6 generators, three boosts + three rotations, boost iff time, boost sector hyperbolic/Minkowski, rotation sector elliptic/Euclid, rotations are SU(2) generators, SU(2) compact and gauge, and the lightcone boundary.",
-    "role": "Synthesis leaf (Lorentz = GR boosts + QFT rotations; with GRQFTDiscriminantBridge). Self-contained.",
+    "role": "Synthesis leaf (Lorentz = GR boosts + QFT rotations; with GRQFTDiscriminantBridge). By the code on 2026-12-26: imports GRQFTDiscriminantBridge and TwoSU2OneQuaternion.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, ZArith, Lia, List", "ToS: foundation.GRQFTDiscriminantBridge", "ToS: foundation.TwoSU2OneQuaternion"],
     "err": {
@@ -3411,7 +3411,7 @@
     "classical_counterpart": "The rational-root test (a decidable procedure for whether a polynomial has a rational/algebraic root via bounded candidate denominators) is classical; NEW is the H1 vein-A flagship framing: a sound+complete DECIDER for 'is this an algebraic element vs a role-limit' (quad yes, sqrt(1/2) no, cubic yes).",
     "title": "H1 algebraic decider over Q: sound+complete decider for algebraic element vs role-limit (vein A, HIGHLIGHTS H1)",
     "topic": "A z-sequence and membership, divide-abs-le, gcd-1/relatively-prime bridges, root candidates, a boolean decider (sound, complete), decide-algebraic-element, and concrete cases (quad true, sqrt(1/2) false, cubic true).",
-    "role": "Vein-A H1 flagship (the constructivity-boundary decider; HIGHLIGHTS H1 'finitization boundary = constructivity boundary'). Self-contained.",
+    "role": "Vein-A H1 flagship (the constructivity-boundary decider; HIGHLIGHTS H1 'finitization boundary = constructivity boundary'). By the code on 2026-12-26: imports H1AlgebraicElement.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, Znumtheory, Lia, List, Bool", "ToS: foundation.H1AlgebraicElement"],
     "err": {
@@ -3442,7 +3442,7 @@
     "classical_counterpart": "The rational-root criterion (numerator divides the constant, denominator divides the lead) bounding algebraic roots is classical; NEW is the H1 vein-A framing that an algebraic value is an 'element' iff it passes (quad is element, sqrt(1/2) is a role-limit).",
     "title": "H1 algebraic element over Q: rational-root criterion defines the element boundary (vein A)",
     "topic": "A polynomial-homomorphism, length-snoc, p divides trail, lead/q-div-lead, a rational root, the rational-root criterion, a bounded denominator, an AlgElement, relatively-prime 1/2, quad is element, and sqrt(1/2) is a role-limit.",
-    "role": "Vein-A H1 leaf (the algebraic element boundary; with H1AlgebraicDecider). Self-contained.",
+    "role": "Vein-A H1 file (the algebraic element boundary; with H1AlgebraicDecider). By the code on 2026-12-26: imports algebra.RationalRootTest; imported by H1AlgebraicDecider, LiouvilleTranscendence and RoleLimitTaxonomy.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, Znumtheory, Lia, List", "ToS: algebra.RationalRootTest"],
     "err": {
@@ -3473,7 +3473,7 @@
     "classical_counterpart": "Boolean-reflected decidability of perfect-square / integer-trace tests is standard; NEW is the H1 vein-A framing of a COMPUTABLE element-test with reflection that sorts boost-345/Fibonacci/Pell/order-6 matrices into element vs role-limit.",
     "title": "H1 constructivity computable over Q: a computable element-test sorts matrices (vein A)",
     "topic": "A boolean is-element-b (correct, reflected), a boolean is-role-limit-b (correct), the Z-discriminant, a sort-matrix, sorts of boost-345/Fibonacci/Pell/order-6, runs at 36/5, and H1 sort is computable.",
-    "role": "Vein-A H1 leaf (computable element-sort with reflection). Self-contained.",
+    "role": "Vein-A H1 leaf (computable element-sort with reflection). By the code on 2026-12-26: imports H1ConstructivityDecidable, SortDecidable and stdlib.GeneralSqrt.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, Lia, QArith, Bool", "ToS: foundation.SortDecidable", "ToS: stdlib.GeneralSqrt", "ToS: foundation.H1ConstructivityDecidable"],
     "err": {
@@ -3504,7 +3504,7 @@
     "classical_counterpart": "Deciding whether an integer is a perfect square is classical; NEW is the H1 vein-A flagship statement that the 'constructive half' (element OR role-limit, not both) is a THEOREM (36 element, 5/32/-3 role-limit).",
     "title": "H1 constructivity decidable over Z: element-or-role-limit is a theorem (vein A flagship)",
     "topic": "An ElementZ and role-limit, a decide-elementZ, element-or-role-limit, not-both, element-36, role-limit-5/32/-3, and the H1 constructive half is a theorem.",
-    "role": "Vein-A H1 flagship (the constructive dichotomy as a theorem). Self-contained.",
+    "role": "Vein-A H1 flagship (the constructive dichotomy as a theorem). By the code on 2026-12-26: imports SortDecidable and stdlib.GeneralSqrt.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, Lia, QArith", "ToS: foundation.SortDecidable", "ToS: stdlib.GeneralSqrt"],
     "err": {
@@ -3537,7 +3537,7 @@
     "classical_counterpart": "Deciding whether an integer is a perfect cube is classical; NEW is the H1 vein-A extension to cubes (cube-element vs role-limit, 8 element, 2/3/5/9 role-limit).",
     "title": "H1 cubic constructivity over Z: perfect-cube element boundary (vein A)",
     "topic": "A CubeElement vs cube-role-limit, cubeelement-iff-int-cube, a boolean is-cube-nat (correct), Z-to-nat cube, int-cube-iff-abs, decide-cubeelement, cube-element-or-role-limit, cube-not-both, cube-element-8, and cube-role-limits 2/3/5/9.",
-    "role": "Vein-A H1 leaf (cube version of the boundary). Self-contained.",
+    "role": "Vein-A H1 leaf (cube version of the boundary). By the code on 2026-12-26: imports stdlib.GeneralCbrt and stdlib.GeneralSqrt.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, Lia, QArith, List, Bool", "ToS: stdlib.GeneralCbrt", "ToS: stdlib.GeneralSqrt"],
     "err": {
@@ -3572,7 +3572,7 @@
     "classical_counterpart": "Deciding whether an integer is a perfect k-th power is classical; NEW is the H1 vein-A UNIFORM result: one decision procedure handles all degrees (square/cube/quartic), bounding roots.",
     "title": "H1 general-degree constructivity over Z: uniform perfect-power decider (vein A)",
     "topic": "A z-power-abs, z-power-ge-base, a root-abs bound, root candidates (membership), is-kth-power (correct), decide-perfect-power, perfect-power-or-not, and concrete cases (sq-36 yes / sq-5 no, cube-8 yes / cube-2 no / cube-(-8) yes, quart-16 yes / quart-5 no).",
-    "role": "Vein-A H1 leaf (uniform-degree perfect-power decider). Self-contained.",
+    "role": "Vein-A H1 file (uniform-degree perfect-power decider). By the code on 2026-12-26: imports stdlib.GeneralRoot; imported by H1RationalDegreeUniform.",
     "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, Lia, List, Bool", "ToS: stdlib.GeneralRoot"],
     "err": {
@@ -3611,7 +3611,7 @@
     "classical_counterpart": "That a rational is a perfect k-th power iff its reduced numerator and denominator both are is classical; NEW is the H1 vein-A LIFT to Q with a uniform decider (sqrt-36 yes, cbrt-8 yes, cbrt-2 no, sqrt-5 no, quart-5 no).",
     "title": "H1 rational-degree uniform over Q: perfect-power element boundary on the rationals (vein A)",
     "topic": "A q-power (numerator/denominator/morphism/inject), rational-kth-power-is-perfect, a QkthElement (iff int power), decide-QkthElement, Qkth-element-or-not, and cases (sqrt-36 yes, cbrt-8 yes, cbrt-2 no, sqrt-5 no, quart-5 no).",
-    "role": "Vein-A H1 leaf (the boundary lifted to Q, uniform degree; caps the H1 cluster). Self-contained (QArith).",
+    "role": "Vein-A H1 leaf (the boundary lifted to Q, uniform degree; caps the H1 cluster). Standard library: QArith. By the code on 2026-12-26: imports H1GeneralDegreeConstructivity and stdlib.GeneralRoot.",
     "qed": 19, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, ZArith, Lia, Qcanon", "ToS: stdlib.GeneralRoot", "ToS: foundation.H1GeneralDegreeConstructivity"],
     "err": {
@@ -3684,7 +3684,7 @@
     "classical_counterpart": "That a CI helium eigenvalue is rational iff its discriminant is a perfect square (else a role-limit) is an instance of the rational-eigenvalue criterion; NEW is the vein-A application to the He vs H spectral boundary.",
     "title": "Helium boundary over Q: He eigenvalue rational iff discriminant is a square (vein A)",
     "topic": "A diagonal-spectrum element, hydrogen-like (element), a He CI matrix and discriminant, the He CI eigenvalue is rational iff a square, the He square iff 117, helium role-limit, and the helium-vs-hydrogen boundary.",
-    "role": "Vein-A atomic leaf (He spectral boundary via discriminant). Self-contained (QArith).",
+    "role": "Vein-A atomic leaf (He spectral boundary via discriminant). Standard library: QArith. By the code on 2026-12-26: imports ThreeFormulaBoundary and ThreeFormulaMethod.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa", "ToS: foundation.ThreeFormulaMethod", "ToS: foundation.ThreeFormulaBoundary"],
     "err": {
@@ -3715,7 +3715,7 @@
     "classical_counterpart": "Helium structure — variational ground state, screening/Z_eff, correlation correction, the two ionization energies, Pauli (para/ortho), the ionization ratio > 2 — is textbook; NEW only as an exact rational instance.",
     "title": "Helium structure over Q: variational ground state, Pauli, ionization ratio",
     "topic": "Z=2, He+ energies (ground/excited/scaled), screening sigma and Z_eff, a variational energy (below -2, above -3, above the naive sum), a positive correlation correction, second/first ionization, first < second, ionization ratio > 2, Pauli-allowed states, He 1s^2 same-spin forbidden, ortho/para He, and Pauli symmetric.",
-    "role": "E/R/R atomic-structure leaf (helium). Self-contained (QArith).",
+    "role": "E/R/R atomic-structure file (helium). Standard library: QArith. By the code on 2026-12-26: imports HydrogenStructure and HydrogenThreeFormulas; imported by LithiumStructure.",
     "qed": 23, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa", "ToS: foundation.HydrogenThreeFormulas", "ToS: foundation.HydrogenStructure"],
     "err": {
@@ -3746,7 +3746,7 @@
     "classical_counterpart": "That a graph-Laplacian's spectrum is rational iff its discriminant is a perfect square (else a golden/irrational role-limit) is an instance of the rational-eigenvalue criterion; NEW is the vein-A framing of the Laplacian spectral boundary disjoint from the H1 wall.",
     "title": "Hierarchy Laplacian over Q: spectrum rational iff discriminant is a square (vein A)",
     "topic": "A Laplacian trace/determinant/discriminant, an eigenvalue, is-square-Q, the spectrum is rational iff the discriminant is a square, a Laplacian diagonal element, a Laplacian golden discriminant, a spectrum side, and the spectrum H1 disjoint.",
-    "role": "Vein-A leaf (Laplacian spectral boundary). Self-contained (QArith).",
+    "role": "Vein-A file (Laplacian spectral boundary). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by SheafLaplacianQ.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, Lqa"],
     "err": {
@@ -3777,7 +3777,7 @@
     "classical_counterpart": "Hydrogen structure — binding energy, n^2 degeneracy, selection rules (s->p allowed, s->s forbidden), the periodic row — is textbook; NEW only as an exact rational instance with 'atom is emergent'.",
     "title": "Hydrogen structure over Q: n^2 degeneracy, selection rules, atom is emergent",
     "topic": "Free/bound/binding energies, bound below free, positive binding, atom is emergent (emergent info = binding), angular states, degeneracy at n=1..4/10, degeneracy is n^2, total states with spin, the periodic row, and selection rules (s->p/p->s/p->d/d->p allowed, s->s/s->d/p->p/s->f forbidden).",
-    "role": "E/R/R atomic-structure leaf (hydrogen). Self-contained.",
+    "role": "E/R/R atomic-structure file (hydrogen). By the code on 2026-12-26: imports HydrogenThreeFormulas; imported by HeliumStructure and LithiumStructure.",
     "qed": 24, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa", "ToS: foundation.HydrogenThreeFormulas"],
     "err": {
@@ -3809,7 +3809,7 @@
     "classical_counterpart": "The hydrogen spectrum, Lyman/Balmer series and their wavelength ratios are textbook; NEW only as exact rational ratios (e.g. Lyman/Balmer) in E/R/R form (a verifiable prediction per CLAUDE.md).",
     "title": "Hydrogen three formulas over Q: Lyman/Balmer ratios (verifiable)",
     "topic": "Hydrogen energy levels, the ground minimum, ionization, transitions (Lyman alpha/beta/gamma, Balmer alpha/beta), the 2-1 level ratio, Lyman alpha is 75% of ionization, and the Balmer/Lyman wavelength ratio.",
-    "role": "E/R/R single-system leaf (hydrogen spectrum, verifiable ratios per CLAUDE.md). Self-contained.",
+    "role": "E/R/R single-system file (hydrogen spectrum, verifiable ratios per CLAUDE.md). By the code on 2026-12-26: imports SHOThreeFormulas; imported by HeliumStructure, HydrogenStructure and LithiumStructure.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa", "ToS: foundation.SHOThreeFormulas"],
     "err": {
@@ -3840,7 +3840,7 @@
     "classical_counterpart": "That a count is a natural number (no fractional distinctions) and quantization follows from indivisibility is a foundational intuition; NEW is the formal statement that all four distinction properties are necessary and the count being natural forces the process domain (quantization from distinction).",
     "title": "The two fields of a Distinction give exactly one side; the count of a list of distinctions is its length, natural once the unit is one distinction; three facts about nat and Q; the reading: a distinction cannot be halved, quantization from indivisibility (vein C)",
     "topic": "Pseudo-distinctions lacking exclusivity/exhaustivity, all four necessary, exclusive/exhaustive essential, positive determines negative, exactly one side, a pair without rules contradictory, distinction indivisible, the count is natural / always nonneg, no fractional distinctions, an increment, quantization from distinction, and the process domain forced.",
-    "role": "Distinction-spine leaf (indivisibility -> quantization, vein-C). Self-contained. June 2026 wave-4 vacuity rollback: count_is_natural -> count ADDITIVITY over ++; quantization conjunct -> finite-ratio by type; process_domain_forced -> domain discreteness (0 or successor).",
+    "role": "Distinction-spine file (indivisibility -> quantization, vein-C). June 2026 wave-4 vacuity rollback: count_is_natural -> count ADDITIVITY over ++; quantization conjunct -> finite-ratio by type; process_domain_forced -> domain discreteness (0 or successor). By the code on 2026-12-26: imports Distinction and LawsFromDistinction; imported by CountingPresence, LogicalAtom, QuantizationSynthesis and stdlib.DistinctionConnection.",
     "qed": 22, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith, Lia, ZArith, List, Lqa", "ToS: foundation.Distinction", "ToS: foundation.LawsFromDistinction"],
     "err": {
@@ -3907,7 +3907,7 @@
     "classical_counterpart": "No classical counterpart — a ToS posit-chain audit showing kappa is one extra posit while D4 is zero-extra, with stability carried by P4 and kappa's laws in the floor.",
     "title": "Kappa framework chain over Q: kappa is one extra posit (honest)",
     "topic": "A K-leaf, a kappa chain, a D4 chain, is-extra, named-in-floor, kappa one extra, D4 zero extra, stability carried by P4, kappa laws in the floor, and the chain never zero.",
-    "role": "Honesty/posit-chain leaf (kappa). Self-contained.",
+    "role": "Honesty/posit-chain leaf (kappa). By the code on 2026-12-26: imports PositFloor.",
     "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, Arith, Lia", "ToS: foundation.PositFloor"],
     "err": {
@@ -3937,7 +3937,7 @@
     "classical_counterpart": "No classical counterpart — an HONEST posit-reduction showing kappa=1/10 rests on two posits (D4 + DOF model) beyond the metric/gauge DOF.",
     "title": "Kappa posit reduction over Q: kappa rests on two honest posits",
     "topic": "Metric/gauge DOF (4/3), DOF sum, kappa, kappa-4, sin^2w, a D4 posit and a DOF-model posit, kappa just/grounded, and kappa two posits.",
-    "role": "Honesty/posit-reduction leaf (kappa). sin^2w context OVER-BRANDED. Self-contained.",
+    "role": "Honesty/posit-reduction file (kappa). sin^2w context OVER-BRANDED. By the code on 2026-12-26: imports GaugePositReduction; imported by DimensionPositReduction, EquipartitionBedrock and EquipartitionRule.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia", "ToS: foundation.GaugePositReduction"],
     "err": {
@@ -4014,7 +4014,7 @@
     "classical_counterpart": "The chain L2(chirality)->spin->Dirac->lattice-zero-mode is a re-telling of how chirality forces the Dirac structure; NEW only as a ToS synthesis (SM-from-distinction OVER-BRANDED).",
     "title": "Five computations read as the chain chirality -> spin -> Dirac -> lattice; spin 1/2 iff dimension 2; four components iff d = 2 or 3",
     "topic": "Chain steps L2-to-chirality, chirality-to-spin, spin-to-Dirac, lattice-zero-mode; no-chirality-no-Dirac, wrong dimension, integer vs half, the L2-to-Dirac chain, and each step necessary.",
-    "role": "Distinction->SM synthesis (L2->Dirac). SM-from-distinction OVER-BRANDED. Self-contained.",
+    "role": "Distinction->SM synthesis (L2->Dirac). SM-from-distinction OVER-BRANDED. By the code on 2026-12-26: imports DiracFromSpin, DiracOnLattice and SpinFromChirality.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, Lqa, PeanoNat", "ToS: foundation.SpinFromChirality", "ToS: foundation.DiracFromSpin", "ToS: foundation.DiracOnLattice"],
     "err": {
@@ -4049,7 +4049,7 @@
     "classical_counterpart": "The thermodynamic arrow as monotone, well-founded, irreversible accumulation is standard; NEW is deriving it from L5 (the constitutive order): distinctions cannot be unmade, so the arrow is strictly forward.",
     "title": "L5 arrow over Q: the arrow of time from the constitutive order L5",
     "topic": "A stage (undifferentiated, first distinction), a distinction set with membership/subset, L5 preservation, arrow forward, nothing before undifferentiated, cannot unmake a distinction, arrow strictly forward, no backward from start, minimal start entropy, arrow composes / never returns, no universal backward, arrow preserves info, stage well-founded, and arrow iteration strictly increasing.",
-    "role": "L5-law leaf (L5 -> arrow of time; with ArrowFromDistinction). Self-contained.",
+    "role": "L5-law file (L5 -> arrow of time; with ArrowFromDistinction). Self-contained. By the code on 2026-12-26: no ToS imports; imported by ERRDynamicsArrow, KnowledgeInteraction and KnowledgeProcess.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, Nat, Arith, Lia, QArith"],
     "err": {
@@ -4293,7 +4293,7 @@
     "classical_counterpart": "That a well-founded level hierarchy is isomorphic to the naturals (Peano: zero, injective successor, strict order) is standard; NEW is deriving nat FROM the L5 distinction hierarchy.",
     "title": "A type with a base and a successor (a copy of the levels declared in this file) is in bijection with nat; its order is irreflexive and transitive; the reading: the naturals from the level hierarchy (L5)",
     "topic": "A Level type, level-to-nat / nat-to-level (roundtrips), levels 0/1/2, Peano zero, successor injective, base not successor, level order/size, hierarchy irreflexive/transitive, decidable equality, and the order 0<1<2.",
-    "role": "L5-law leaf (nat from the level hierarchy; with L5/Core). Self-contained.",
+    "role": "L5-law file (nat from the level hierarchy; with L5/Core). Self-contained. By the code on 2026-12-26: no ToS imports; imported by LevelNatIso.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Nat, Arith, Lia"],
     "err": {
@@ -4472,7 +4472,7 @@
     "classical_counterpart": "That causal precedence is a partial order (reflexive, antisymmetric, transitive) with spacelike events incomparable and no backward causation is standard causal-set theory; NEW is deriving it from L5.",
     "title": "The cone precedence on events (site, stage) is a partial order and is not total; it is the reachability by unit steps; incomparable = spacelike; a cone of any speed is a partial order too; the reading: L5 order is the causal structure",
     "topic": "A causal event, causally-precedes, reflexive/antisymmetric/transitive, causal is a partial order, no backward, origin/far event, spacelike not causal / incomparable, a next event, timelike causal, and the L5 causal synthesis.",
-    "role": "L5-law leaf (L5 -> causal partial order; with CausalStructureSynthesis). Self-contained.",
+    "role": "L5-law file (L5 -> causal partial order; with CausalStructureSynthesis). Self-contained. By the code on 2026-12-26: no ToS imports; imported by CausalStructureSynthesis and ObserverSystemTime.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: PeanoNat, Lia, ZArith, Relation_Operators"],
     "err": {
@@ -4548,7 +4548,7 @@
     "classical_counterpart": "Predicting a small positive cosmological constant that runs with scale is standard cosmology; NEW only as a kappa^2-based Q instance (lambda always positive, never zero, decreasing, hierarchy).",
     "title": "Lambda prediction over Q: a small positive lambda running with scale",
     "topic": "kappa, lambda at scale K, kappa^2, lambda at K0/K1, lambda always positive / never zero / decreasing, a lambda hierarchy, lambda from scale, different lambda, and the lambda structure.",
-    "role": "Cosmology leaf (lambda prediction). Self-contained (QArith).",
+    "role": "Cosmology leaf (lambda prediction). Standard library: QArith. By the code on 2026-12-26: imports VacuumNecessity.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, Lqa, ZArith", "ToS: foundation.VacuumNecessity"],
     "err": {
@@ -4989,7 +4989,7 @@
     "classical_counterpart": "Liouville's construction L = Sum 1/2^(k!) and Liouville's approximation theorem (algebraic numbers are not approximable to all orders) are classical (1844); NEW only as a constructive, 0-axiom Coq formalization of the Liouville SIGNATURE (super-exponential gap + integer convergent) over the rational stages, citing (not re-proving) the transcendence conclusion.",
     "title": "Liouville process L=Sum 1/2^(k!): constructive transcendence signature beyond the algebraic decider",
     "topic": "Builds the rational partial sums S_n=Sum 1/2^(k!) with denominator q_n=2^(n!), proves the super-exponential law q_{n+1}=q_n^(n+1), the Liouville gap S_{n+1}-S_n < 1/q_n^n at every n, and that S_n=p_n/q_n with p_n integer — the finitary part of 'L is transcendental'.",
-    "role": "Self-contained (ZArith/QArith/Lqa/Lia/Factorial). Extends the project's finitization-boundary layer past H1AlgebraicDecider (algebraic=decidable) into the transcendental layer. No downstream dependents.",
+    "role": "Self-contained (ZArith/QArith/Lqa/Lia/Factorial). Extends the project's finitization-boundary layer past H1AlgebraicDecider (algebraic=decidable) into the transcendental layer. By the code on 2026-12-26: imported by LiouvilleTranscendence.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: ZArith, QArith, Lqa, Lia, Arith, Factorial"],
     "err": {
@@ -5062,7 +5062,7 @@
     "classical_counterpart": "The integrality of SU(N) generator counts (N^2-1) and that natural quantities are >= 1 are trivial; the 'logical atom = distinction' is a philosophical analogy (Democritus/Leibniz). NEW only as a framing tying integer gauge dimension and spin half-integrality to 'distinction = indivisible unit'.",
     "title": "Logical atom: distinction as indivisible unit (integer gauge dims, spin quantization)",
     "topic": "Posits 1 distinction = the atom of existence, proves trivial nat facts (atom is minimum, unsplittable, void unique), then frames integer gauge dimension SU(N)=N^2-1 and half-integer spin as consequences of distinctions being indivisible whole counts.",
-    "role": "Imports foundation.Distinction/IndivisibleDistinction/ERRFromDistinction. Philosophical/foundation framing file; no downstream dependents. June 2026 wave-4 vacuity rollback: vacuous exists replaced: gauge_dimension_integer = INJECTIVITY of N->N^2-1 on positives (no two ladders share a dimension); spin_quantization = exclusive Even/Odd dichotomy; boson/fermion = real parity facts.",
+    "role": "Imports foundation.Distinction/IndivisibleDistinction/ERRFromDistinction. Philosophical/foundation framing file. June 2026 wave-4 vacuity rollback: vacuous exists replaced: gauge_dimension_integer = INJECTIVITY of N->N^2-1 on positives (no two ladders share a dimension); spin_quantization = exclusive Even/Odd dichotomy; boson/fermion = real parity facts. By the code on 2026-12-26: imported by QuantizationSynthesis.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Lia, PeanoNat", "ToS: foundation.Distinction", "ToS: foundation.IndivisibleDistinction", "ToS: foundation.ERRFromDistinction"],
     "err": {
@@ -5095,7 +5095,7 @@
     "classical_counterpart": "The Mandelbrot iteration z->z^2+c, its periodic/escape orbits and the escape radius |c|>2 are classical complex dynamics; NEW only as an exact Q[i]=Q^2 treatment framing M as an R-process classifier (not a set Element) with per-step decidable orbit facts, the canonical P4 obstruction.",
     "title": "Mandelbrot set in Q^2: orbit classifier as R-process, membership as P4 obstruction",
     "topic": "Implements complex arithmetic in Q*Q and the Mandelbrot iteration from z_0=0; verifies exact orbits at c=0 (period-1), -1 (period-2), -2 (pre-period-1), i (pre-period-2), 1 (escapes step 4), and the escape-radius theorem |c|^2>4 => escape at step 1.",
-    "role": "Self-contained (QArith/Qabs/ZArith/List/PeanoNat/Lia/Lqa). E/R/R 'classifier' exemplar alongside Apery/Feigenbaum P4 cases. No downstream dependents.",
+    "role": "Self-contained (QArith/Qabs/ZArith/List/PeanoNat/Lia/Lqa). E/R/R 'classifier' exemplar alongside Apery/Feigenbaum P4 cases. By the code on 2026-12-26: imported by MandelbrotOrbitBounds.",
     "qed": 35, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa"],
     "err": {
@@ -5453,7 +5453,7 @@
     "classical_counterpart": "A well-founded successor tower (like the natural numbers / unbounded ordinals) with finite-depth elements but no maximum is standard; NEW only as a reframing reading the Level nesting tower as 'dimensions with transitions', an instance of the project flagship 'X = open process, not a completed object'.",
     "title": "On a copy of the levels: every level has a finite depth and there is no greatest level; descend after ascend is the identity, and on the order of the levels descend is the lower adjoint of ascend; the reading: the nesting tower as an open process of dimensions (Element / role-limit)",
     "topic": "Reads the Level tower as dimensions: dimension=nesting depth, ascend=embed (up one), descend=forget (down one) with descend.ascend=id; containment strictly monotone in depth; you can always ascend (open up), L1 is the floor, no maximal level exists, yet every level has finite depth reached from L1.",
-    "role": "Self-contained (Arith/Lia; Level replicated from Core_ERR to stay leaf-clean). Metaphysics-hint file; relates to DimensionRoleLimit/LevelStructure/LevelFunctors but formalizes the tower-as-process itself. No downstream dependents.",
+    "role": "Self-contained (Arith/Lia; Level replicated from Core_ERR to stay leaf-clean). Metaphysics-hint file; relates to DimensionRoleLimit/LevelStructure/LevelFunctors but formalizes the tower-as-process itself. By the code on 2026-12-26: imported by DimensionTwoAxes.",
     "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith", "Stdlib: Lia"],
     "err": {
@@ -8039,7 +8039,7 @@
     "classical_counterpart": "Proper time vs coordinate time, the causal (light-cone) partial order, acyclicity blocking closed timelike curves, and frame relabeling as an order-isomorphism are standard relativity/causal-set theory. NEW only as an E/R/R synthesis tying the arrow to P4 + irreflexivity (P1).",
     "title": "Two projections of a lattice event: the stage does not decrease along the causal order, a shift of the site leaves it; a partial order without cycles",
     "topic": "Spacetime-as-process carries two time-projections: proper time = actualized stage-count (monotone, no inverse) and system time = relabelable Role on the causal partial order. Every relabeling preserves the arrow; acyclicity blocks the grandfather paradox by the same irreflexivity (P1) that blocks Russell.",
-    "role": "CAPSTONE synthesis drawing on ArrowGroundingDescent.v, DiffeoIsRelabeling.v, CausalStructure(Synthesis).v. Self-contained (Arith/Lia).",
+    "role": "CAPSTONE synthesis drawing on ArrowGroundingDescent.v, DiffeoIsRelabeling.v, CausalStructure(Synthesis).v. Standard library: Arith/Lia. By the code on 2026-12-26: imports L5CausalOrder.",
     "qed": 17,
     "admitted": 0,
     "axioms": 0,
@@ -8132,7 +8132,7 @@
     "classical_counterpart": "Constructive reverse mathematics: LPO -> WLPO -> LLPO, LPO -> MP (Bishop, Ishihara) and 'classically all collapse' are standard. NEW only as: a cascade rung LPO_omega with LPO_omega->LPO, and a boundary-object -> rung MAP for the ToS finitization program.",
     "title": "Role-limit ladder: omniscience principles LLPO<WLPO<LPO<LPO_omega graded by quantifier depth",
     "topic": "The role-limit side of the finitization boundary is a graded ladder of omniscience principles (LLPO<-WLPO<-LPO<-LPO_omega, LPO->MP), proved 0-axiom as Prop-implications; the grading is CONSTRUCTIVE (LEM collapses every rung). Adds the cascade rung LPO_omega (Pi^0_2) and maps ToS boundary-objects to rungs.",
-    "role": "Places DynamicBoundaryLPO.v (N1++, MCT<->LPO) on a ladder; cites constructive RM (Bishop/Ishihara) and disclaims overlap with P4_Eliminates_*. Self-contained (Arith/Lia).",
+    "role": "Places DynamicBoundaryLPO.v (N1++, MCT<->LPO) on a ladder; cites constructive RM (Bishop/Ishihara) and disclaims overlap with P4_Eliminates_*. Standard library: Arith/Lia. By the code on 2026-12-26: imports DynamicBoundaryLPO.",
     "qed": 14,
     "admitted": 0,
     "axioms": 0,
@@ -9828,7 +9828,7 @@
     "classical_counterpart":  "Landauer's principle (>=k_B ln2 per irreversible bit erasure; floor = 1 bit = log2(2)) is a fundamental result of the physics of information (Landauer 1961; Bennett); NEW is only the E/R/R decomposition of the floor into ToS laws (value <= binarity L2, unit <= entropy=count proxy) and the self-corrected analysis of WHETHER its positivity reduces to P4-permanence — the file itself concludes (via a CORRECTION) that positivity rests on RECORDING, a separate principle, NOT on P4.",
     "title":  "Does the Landauer floor reduce to P4? — value <= binarity, unit <= count-proxy; positivity self-corrected from P4 to RECORDING (honest residual)",
     "topic":  "Models a binary distinction (2 branches, 1 committed) and the unchosen branch's fate (retained-inaccessible if permanent, else annihilated=0), with entropy_cost = the inaccessible count; proves the floor value = branches-committed = 1 bit (binarity L2), is positive iff permanent, and that annihilation (the only free option) is ~P4. The header then CORRECTS itself: positivity actually rests on RECORDING (present encodes the fact), not on P4-determinacy.",
-    "role":  "Part of the foundation GRAVITY-ARROW/thermodynamics descent (Landauer* node); an honest 'reduces to ToS laws vs imported principle' analysis that flags its own irreducible import. Self-contained (Stdlib only); cross-references RecordingVsDeterminacy.v for the correction that splits metaphysical determinacy (P4) from physical recording.",
+    "role":  "Part of the foundation GRAVITY-ARROW/thermodynamics descent (Landauer* node); an honest 'reduces to ToS laws vs imported principle' analysis that flags its own irreducible import. Standard library: Stdlib only; cross-references RecordingVsDeterminacy.v for the correction that splits metaphysical determinacy (P4) from physical recording. By the code on 2026-12-26: imports RecordingFromP4.",
     "qed":  9,
     "admitted":  0,
     "axioms":  0,
@@ -14774,7 +14774,7 @@
     "classical_counterpart": "Nested unary predicates (role_filter -> member -> True) with a 3-point nat separating model, and plain function application (rule : E -> St).",
     "title": "Three predicates in a ladder under a premise (in the core: the field wf_L4 of well-formedness) and status as function application; the reading: three levels of being, status is derived",
     "topic": "Replaces prose/True placeholders in Core_ERR and Roles.v with two small Stdlib-only models: a strictly nested three-step predicate chain (functioning -> belonging -> existence) witnessed on nat (0, 1, 2), and status defined as rule application status rule e := rule e.",
-    "role": "Standalone clarifying supplement closing interpretive placeholders from TheoryOfSystems_Core_ERR (§9.6-9.7) and Roles.v without ToS imports.",
+    "role": "Clarifying supplement closing interpretive placeholders from TheoryOfSystems_Core_ERR (§9.6-9.7) and Roles.v; both are loaded by Require without Import.",
     "qed": 14,
     "admitted": 0,
     "axioms": 0,
@@ -32189,7 +32189,7 @@
     "classical_counterpart": "Elementary combinatorics of finite plane trees: two growth operations (a node gets one more leaf child; a leaf becomes a node with two leaf children) and homeomorphic embedding (Kruskal). The trees in which every inner node has at least two children are known in combinatorics (plane trees with no unary node, counted by the little Schroeder numbers). No classical counterpart for the reading: the two operations as the two variants of a new distinction.",
     "title": "The two variants of a new distinction on trees: in width and in depth; what they grow from one leaf",
     "topic": "Two step relations on FTree: wide_step (a node gets one more part) and deep_step (a leaf gets an inside with two sides); three counts (tree_parts, tree_insides, tree_levels) and what each step does to them; the two steps are different; both embed the old tree into the new one, so a history made of such steps satisfies the growth premise of item (a) of L5_as_Theorem.v; the trees grown from one leaf are exactly the trees in which every node has at least two parts; widths of levels (width_at, level_widths) against the record of role counts of NestedDistinction.v: the widths 2, 3 are widths of a grown tree in two ways, the widths 2, 3, 1 are not widths of a grown tree; one number per level does not determine the tree.",
-    "role": "Direction 7 of the audit of foundation (the author's word of 08.12.2026 on the two variants of a new distinction, decisions 205-a and 211-a). Leaf file: nothing imports it. Gives a source for the growth premise of L5_as_Theorem.v and ties the record of role counts of NestedDistinction.v to trees.",
+    "role": "Direction 7 of the audit of foundation (the author's word of 08.12.2026 on the two variants of a new distinction, decisions 205-a and 211-a). Gives a source for the growth premise of L5_as_Theorem.v and ties the record of role counts of NestedDistinction.v to trees. By the code on 2026-12-26: imported by ArrowFromDistinction.",
     "qed": 37,
     "admitted": 0,
     "axioms": 0,

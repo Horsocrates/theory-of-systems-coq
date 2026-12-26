@@ -5,7 +5,7 @@
     "cluster": "gauge",
     "title": "S3 x Z2 block decomposition of the 8x8 3-link transfer matrix; both 2x2 blocks at beta=8",
     "topic": "Uses complement symmetry h <-> 3-h to split the Hamming-weight 4x4 block of the 3-link SU(2)-style transfer matrix into an even and an odd 2x2 block, then computes both blocks at beta=8 (each = [[2,0],[0,3/8]]) and reads off eigenvalues 1 and 1/16 against the Gram diag(2,6).",
-    "role": "Leaf computation in the lattice mass-gap chain. Imports gauge.Coupled2D and gauge.Coupled3D (block_u, w3d, hamming_sum_3d, block_u_8_* point values); consumes their beta=8 entry lemmas. Not known to be re-imported by other catalogued gauge files; a terminal verification node.",
+    "role": "Computation in the lattice mass-gap chain. Imports gauge.Coupled2D and gauge.Coupled3D (block_u, w3d, hamming_sum_3d, block_u_8_* point values); consumes their beta=8 entry lemmas. A verification node. By the code on 2026-12-26: imported by DimensionLadder and Gap3D.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith.Qabs Lia ZArith Lqa", "ToS: gauge.Coupled2D", "ToS: gauge.Coupled3D"],
     "err": {
@@ -184,7 +184,7 @@
     "cluster": "gauge",
     "title": "SU(2) Clebsch-Gordan selection rules and Casimir coupling coefficients (tridiagonal spatial Hamiltonian)",
     "topic": "Encodes the SU(2) tensor product j (x) 1 = (j-1) (+) j (+) (j+1) at the character level (chi_j chi_1 = chi_{j-1}+chi_j+chi_{j+1}), giving the |j-j'|<=1 selection rule that makes the spatial Hamiltonian tridiagonal; defines and tabulates the Casimir diagonal j(j+1)/(2j+1)^2 and off-diagonal (j+1)/((2j+1)(2j+3)) coupling coefficients, with monotonicity and a positive spatial mass-gap contribution beta_s*d_sp*2/9.",
-    "role": "Supplies the spatial (magnetic) coupling structure for the (d+1)D mass-gap assembly. Imports CauchyReal, SeriesConvergence, gauge.SU2Characters (su2_character). Self-contained tabulation; provides spatial_gap_contribution / spatial_gap_positive consumed by higher mass-gap files.",
+    "role": "Supplies the spatial (magnetic) coupling structure for the (d+1)D mass-gap assembly. Imports CauchyReal, SeriesConvergence, gauge.SU2Characters (su2_character). Tabulation; provides spatial_gap_contribution / spatial_gap_positive consumed by higher mass-gap files. By the code on 2026-12-26: imports CauchyReal, SeriesConvergence and SU2Characters.",
     "qed": 37, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith.Qabs Lia ZArith Lqa", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: gauge.SU2Characters"],
     "err": {
@@ -901,7 +901,7 @@
     "cluster": "gauge",
     "title": "Тейлоровские члены вильсоновского косинус-действия 1-cos θ: знакочередование + факториальные границы 1/(2n+2)!",
     "topic": "Определяет тейлоровские члены cos_term θ n = (-1)^n θ^{2(n+1)}/(2(n+1))! разложения 1-cos θ из вильсоновского действия S=β·Σ_P(1-cos θ_P) и доказывает конкретные факториалы (2!,4!,6!,8!), границу |cos_term θ n| ≤ 1/(2n+2)! при |θ|≤1, монотонное убывание границ и знакочередование.",
-    "role": "Зависит от ToS PowerSeries (partial_sum, Qpow, Qfact) и RealField; импортирует zeta.ZetaProcess. Самостоятельный аналитический модуль вильсоновского действия — не импортируется ядром mass-gap, поставляет факториальные оценки для тейлоровского анализа плакетного действия.",
+    "role": "Зависит от ToS PowerSeries (partial_sum, Qpow, Qfact) и RealField; импортирует zeta.ZetaProcess. Аналитический модуль вильсоновского действия: поставляет факториальные оценки для тейлоровского анализа плакетного действия. По коду на 26.12.2026: подключает CauchyReal, PowerSeries, RealField, SeriesConvergence и zeta.ZetaProcess; подключается файлами HigherOrderRG, MassGapBound, RGConvergence, process.ProcessGravWaveform и process.ProcessUniversalityExplicit.",
     "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: PowerSeries", "ToS: RealField", "ToS: zeta.ZetaProcess"],
     "err": {
@@ -1016,7 +1016,7 @@
     "cluster": "gauge",
     "title": "Связанная 3+1D трансфер-матрица: S3-инвариантный блок диагонален при β=8, спектр по весу Хэмминга",
     "topic": "Три пространственные связи θ_1,θ_2,θ_3∈{0,1/2} при K=2 с тремя пространственными плакетами на парах; трансфер-матрица 8×8 редуцируется к 4×4 S3-инвариантному блоку block_u по весу Хэмминга h. Доказывает, что при β=8 (α=0) блок диагонален: h=0,3 → собственное значение 1; h=1,2 → 3/16.",
-    "role": "Зависит от gauge.Coupled2D (переиспользует gamma_2d, alpha_2d). Верхняя ступень лестницы размерностей (1+1D → 2+1D → 3+1D) в программе оценки щели; самостоятельный анализ модели, ядром mass-gap не импортируется.",
+    "role": "Зависит от gauge.Coupled2D (переиспользует gamma_2d, alpha_2d). Верхняя ступень лестницы размерностей (1+1D → 2+1D → 3+1D) в программе оценки щели; анализ модели. По коду на 26.12.2026: подключает Coupled2D; подключается файлами Block3D, DimensionLadder и Gap3D.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: gauge.Coupled2D"],
     "err": {
@@ -1113,7 +1113,7 @@
     "cluster": "gauge",
     "title": "Dimension ladder 1D→2D→3D: lattice mass-gap values 0, 3/4, 15/16 and the formula 1−γ^(2·d_sp)",
     "topic": "Pure synthesis file gathering the K=2 (single-link truncation) transfer-matrix mass-gap values across spatial dimension: 1+1D gap=0 at β=8, 2+1D gap=3/4, 3+1D gap=15/16, plus the closed form gap=1−γ^(2·d_sp). No new computation — re-exports results from Coupled2D/3D, Gap2D/3D, GapBound, ContinuumGap2D.",
-    "role": "Top of the K=2 dimension-ladder stack; depends on gauge.Coupled2D, gauge.Coupled3D, gauge.Block3D, gauge.Gap3D, gauge.Gap2D, gauge.TransferMatrix, gauge.GapBound, gauge.ContinuumGap2D. Terminal narrative node — nothing in the catalogued set imports it.",
+    "role": "Top of the K=2 dimension-ladder stack; depends on gauge.Coupled2D, gauge.Coupled3D, gauge.Block3D, gauge.Gap3D, gauge.Gap2D, gauge.TransferMatrix, gauge.GapBound, gauge.ContinuumGap2D. Narrative node. By the code on 2026-12-26: imported by StripSynthesis, navier_stokes.MillenniumComplete and navier_stokes.TwoMillennium.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "gauge.Coupled2D", "gauge.Coupled3D", "gauge.Block3D", "gauge.Gap3D", "gauge.Gap2D", "gauge.TransferMatrix", "gauge.GapBound", "gauge.ContinuumGap2D"],
     "err": {
@@ -1232,7 +1232,7 @@
     "cluster": "gauge",
     "title": "2D continuum operator: symmetric/antisymmetric block split under x1↔x2, anti-trace 22/105, sym-trace 13/105",
     "topic": "Decomposes the 2D continuum operator N (from ContinuumMatrix2D) into symmetric (6×6) and antisymmetric (3×3) blocks under the x1↔x2 swap. Defines anti_entry(a,b,c,d)=n(a,b,c,d)−n(a,b,d,c), computes the three antisymmetric diagonal entries, and gets anti-block trace = 22/105, sym-block trace = total−anti = 13/105 (both positive).",
-    "role": "Block-analysis layer of the 2D continuum mass-gap branch; imports gauge.ContinuumOperator, gauge.ExtendedAction, gauge.ContinuumMatrix2D (relies on n_entry, e_entry, n_trace, n_trace_value, trace_reduction). Leaf — not imported by the other catalogued files.",
+    "role": "Block-analysis layer of the 2D continuum mass-gap branch; imports gauge.ContinuumOperator, gauge.ExtendedAction, gauge.ContinuumMatrix2D (relies on n_entry, e_entry, n_trace, n_trace_value, trace_reduction). By the code on 2026-12-26: imported by ContinuumGap2D.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "gauge.ContinuumOperator", "gauge.ExtendedAction", "gauge.ContinuumMatrix2D"],
     "err": {
@@ -1281,7 +1281,7 @@
     "cluster": "gauge",
     "title": "Characteristic polynomial of the 3×3 continuum operator: λ³−λ²+(2/15)λ+8/135, root λ0=2/3, discriminant 7/15>0",
     "topic": "Computes the exact characteristic data of the 3×3 continuum operator M (from ContinuumOperator): principal minors (4/9, −64/45, 10/9), cofactor sum 2/15, determinant −8/135, char poly p(λ)=λ³−λ²+(2/15)λ+8/135, verifies λ0=2/3 is a root, factors out the quadratic q(λ)=λ²−λ/3−4/45 with discriminant 7/15>0 (two real roots, opposite signs).",
-    "role": "Eigenvalue-analysis layer of the 3×3 continuum branch; imports gauge.ContinuumOperator (uses cont_entry, mat3_mul_entry, kernel_coeff_entry, hilbert_entry, cont_matrix_trace). Leaf — supplies spectral data, not imported by the other catalogued files.",
+    "role": "Eigenvalue-analysis layer of the 3×3 continuum branch; imports gauge.ContinuumOperator (uses cont_entry, mat3_mul_entry, kernel_coeff_entry, hilbert_entry, cont_matrix_trace). Supplies spectral data. By the code on 2026-12-26: imported by Continuum3DSynthesis, ContinuumGap2D, ContinuumSynthesis, GapBound, Synthesis2D, TensorGapBound and process.ProcessExactSpectrumConnection.",
     "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "gauge.ContinuumOperator"],
     "err": {
@@ -1339,7 +1339,7 @@
     "cluster": "gauge",
     "title": "Mass gap via M=0 character expansion: Δ(β)=I0−2·I2+I4 ≥ 0 on β∈[0,2], = 289/384 at β=1, 1/24 at β=2",
     "topic": "Proves a positive transfer-matrix mass gap Δ(β)=t0−t1=(I0−I2)−(I2−I4)=I0−2·I2+I4 ≥ 0 for β∈[0,2] at character-expansion truncation order M=0, via Bessel-term dominance I0≥I2≥I4. Computes exact values: Δ(1)=289/384, Δ(2)=1/24, and the eigenvalues t0,t1 at β=1,2.",
-    "role": "Gap-positivity layer over the SU(2) character expansion; imports CauchyReal, SeriesConvergence, stdlib.Combinatorics, gauge.SU2Characters, gauge.CharacterTransfer (uses bessel_partial, transfer_eigenvalue, character_mass_gap, I0_dominates_I2, t0_positive_small). Has the standard E/R/R header and a closing Print Assumptions. Leaf among the catalogued set.",
+    "role": "Gap-positivity layer over the SU(2) character expansion; imports CauchyReal, SeriesConvergence, stdlib.Combinatorics, gauge.SU2Characters, gauge.CharacterTransfer (uses bessel_partial, transfer_eigenvalue, character_mass_gap, I0_dominates_I2, t0_positive_small). Has the standard E/R/R header and a closing Print Assumptions. By the code on 2026-12-26: imported by 51 files, among them ClusterProof, CombinedTransfer3D, ContinuumCharacter, ContinuumCovariance, ContinuumGap, CorrelationProof.",
     "qed": 28, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa List", "CauchyReal", "SeriesConvergence", "stdlib.Combinatorics", "gauge.SU2Characters", "gauge.CharacterTransfer"],
     "err": {
@@ -1407,7 +1407,7 @@
     "classical_counterpart": "Monotone Convergence Theorem (bounded monotone sequence converges) and the contraction-mapping / telescoping convergence criteria are classical real analysis; NEW here is only the casting of an exact-rational RG orbit on the mass-gap inverse as a Q-Cauchy PROCESS (nat->Q), with convergence carried by the bounded-increasing argument rather than a continuum limit.",
     "title": "Exact RG orbit k |-> exact_rg(K,k,beta) is Q-Cauchy (bounded+increasing, MCT); three methods collapse to one",
     "topic": "Shows the exact-rational renormalization-group orbit of the 2x2 mass-gap inverse is increasing in k and bounded above by 8, hence Cauchy by the monotone convergence theorem; offers a geometric-contraction route (Method B) and a telescoping route (Method C) that both reduce to the unconditional MCT result.",
-    "role": "Convergence wrapper of the gauge RG layer: imports CauchyReal, FixedPoint, MonotoneConvergence and the gauge files TransferMatrix, LargerLattice, GapMatching (which supply exact_rg, exact_rg_orbit, gap_lower_N, gap_inverse, mass_gap_2x2 and the monotonicity/range lemmas). Consumes those to certify the orbit as a real process; a downstream synthesis sink rather than a source.",
+    "role": "Convergence wrapper of the gauge RG layer: imports CauchyReal, FixedPoint, MonotoneConvergence and the gauge files TransferMatrix, LargerLattice, GapMatching (which supply exact_rg, exact_rg_orbit, gap_lower_N, gap_inverse, mass_gap_2x2 and the monotonicity/range lemmas). Consumes those to certify the orbit as a real process. By the code on 2026-12-26: imported by 9 files, among them ConfinementCorrection, GapDecayRate, MillenniumSynthesis, NonperturbativeGap, TopologicalObstruction, WallTheorem.",
     "qed": 17, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal", "ToS: FixedPoint", "ToS: MonotoneConvergence", "ToS: gauge.TransferMatrix", "ToS: gauge.LargerLattice", "ToS: gauge.GapMatching"],
     "err": {
@@ -1622,7 +1622,7 @@
     "classical_counterpart": "Osterwalder-Schrader axiom OS1 (analyticity of Schwinger functions) and the fact that rational functions with non-vanishing denominator are analytic/meromorphic-without-poles are classical; NEW here is only the lattice surrogate definition 'lattice-analytic on (0,inf) := for every beta>0, f(beta)=num/denom with denom>0' and the trivial observation that everything in sight (eigenvalues, gap, correlations) satisfies it.",
     "title": "Lattice surrogate of OS1: 'analytic' := pointwise representable as num/denom with denom>0; correlations satisfy it (trivially)",
     "topic": "Defines a lattice analogue of OS1 analyticity (is_lattice_analytic f := forall beta>0, exists num denom, f beta == num/denom /\\ 0<denom), shows it is closed under sums/products and holds for constants, transfer eigenvalues, the mass gap and full correlations, then labels the correlation case 'OS1 formal'.",
-    "role": "OS1-branch capstone-by-labeling: imports CauchyReal, SeriesConvergence and gauge files CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, CorrelationProof (for transfer_eigenvalue, matrix_mass_gap, gap_ratio, full_correlation and t0 positivity). Ends with Print Assumptions analyticity_summary. A terminal verification/branding file.",
+    "role": "OS1-branch capstone-by-labeling: imports CauchyReal, SeriesConvergence and gauge files CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, CorrelationProof (for transfer_eigenvalue, matrix_mass_gap, gap_ratio, full_correlation and t0 positivity). Ends with Print Assumptions analyticity_summary. A verification/branding file. By the code on 2026-12-26: imported by YangMillsCorrected, YangMillsSealed, process.ProcessOS123Connection and stdlib.GaugeOSClosure.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.ExactMassGap", "ToS: gauge.GapRatio", "ToS: gauge.TransferMatrixProof", "ToS: gauge.CorrelationProof"],
     "err": {
@@ -1671,7 +1671,7 @@
     "cluster": "gauge",
     "title": "OS3 (SO(4)-инвариантность) как тривиальность: функция расстояния автоматически изометрична",
     "topic": "Определяет is_SO4_invariant f := forall d1 d2, d1=d2 -> f d1 == f d2 и доказывает, что ВСЯКАЯ функция nat->Q ей удовлетворяет; затем переносит это на корреляции full_correlation как формальную проверку аксиомы Остервальдера-Шрадера OS3.",
-    "role": "Лист программы доказательства mass-gap (Остервальдер-Шрадер). Зависит от gauge.CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, CorrelationProof, CovarianceProof. Парный с FormalTempered (OS2). Дальше почти не переиспользуется — терминальный «отчёт по OS3».",
+    "role": "Файл программы доказательства mass-gap (Остервальдер-Шрадер). Зависит от gauge.CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, CorrelationProof, CovarianceProof. Парный с FormalTempered (OS2). «Отчёт по OS3». По коду на 26.12.2026: подключается файлами YangMillsCorrected, YangMillsSealed, process.ProcessOS123Connection и stdlib.GaugeOSClosure.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.ExactMassGap", "ToS: gauge.GapRatio", "ToS: gauge.TransferMatrixProof", "ToS: gauge.CorrelationProof", "ToS: gauge.CovarianceProof"],
     "err": {
@@ -1713,7 +1713,7 @@
     "cluster": "gauge",
     "title": "OS2 (умеренность) на решётке: |G|<=1 ограничено, связные корреляции — Шварц (экспоненциальный спад)",
     "topic": "Определяет is_tempered (ограниченность |f|<=C) и is_schwartz_lattice (|f t|<=r^t, 0<r<1) и доказывает: основная корреляция ограничена 1, возбуждённая — Шварц с r=gap_ratio, откуда умеренна; формальная проверка аксиомы Остервальдера-Шрадера OS2.",
-    "role": "Лист программы Остервальдера-Шрадера (OS2), парный с FormalSO4 (OS3). Зависит от gauge.CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ClusterProof, CorrelationProof. Терминальный «отчёт по OS2».",
+    "role": "Файл программы Остервальдера-Шрадера (OS2), парный с FormalSO4 (OS3). Зависит от gauge.CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ClusterProof, CorrelationProof. «Отчёт по OS2». По коду на 26.12.2026: подключается файлами YangMillsCorrected, YangMillsSealed, process.ProcessOS123Connection и stdlib.GaugeOSClosure.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.ExactMassGap", "ToS: gauge.GapRatio", "ToS: gauge.TransferMatrixProof", "ToS: gauge.ClusterProof", "ToS: gauge.CorrelationProof"],
     "err": {
@@ -1808,7 +1808,7 @@
     "cluster": "gauge",
     "title": "Щель масс 3+1D = 15/16 при beta=8 и лестница размерности gap = 1-(1/4)^d_sp",
     "topic": "Доказывает на конкретной блок-матрице, что в 3+1D при beta=8 щель = 1-1/16 = 15/16, выстраивает лестницу размерности 0->0, 1->3/4, 2->15/16, 3->63/64 и фиксирует замкнутую формулу gap_formula(d_sp) = 1-(1/4)^d_sp при gamma=1/2.",
-    "role": "Вершина dimension-ladder программы mass-gap. Зависит от gauge.Coupled2D, Coupled3D, Block3D, Gap2D, TransferMatrix (even_block_00/11, w3d, mass_gap_2x2, mass_gap_2d_at_8). Терминальный — задаёт формулу щели по числу пространственных измерений.",
+    "role": "Вершина dimension-ladder программы mass-gap. Зависит от gauge.Coupled2D, Coupled3D, Block3D, Gap2D, TransferMatrix (even_block_00/11, w3d, mass_gap_2x2, mass_gap_2d_at_8). Задаёт формулу щели по числу пространственных измерений. По коду на 26.12.2026: подключается 10 файлами, среди них Continuum3DSynthesis, DimensionLadder, StripSynthesis, TensorGapBound, process.Process3DPhysics, process.ProcessDimensionLadder.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: gauge.Coupled2D", "ToS: gauge.Coupled3D", "ToS: gauge.Block3D", "ToS: gauge.Gap2D", "ToS: gauge.TransferMatrix"],
     "err": {
@@ -1904,7 +1904,7 @@
     "cluster": "gauge",
     "title": "Decay rate of the lattice mass gap along the exact RG orbit: U(1) and SU(2) gaps vanish like (1/2)^k",
     "topic": "Tracks how fast the finite-lattice mass gap shrinks along the exact RG orbit beta_k = exact_rg(0,k,beta). Shows U(1) gap = epsilon_k/4 and SU(2) gap is sandwiched u1_gap <= su2_gap < 4*u1_gap, both bounded by epsilon_k = (8-beta)*(1/2)^k, hence both tend to 0 exponentially while staying strictly positive at every finite k.",
-    "role": "Terminal analysis file of the exact-RG gap thread. Imports gauge.GapMatching (exact_rg, gap_inverse, gap_matching_preserves_gap), gauge.ExactRGProcess, gauge.TransferMatrix (mass_gap_2x2), gauge.SU2TransferMatrix (su2_mass_gap, su2_mass_gap_factor), gauge.LargerLattice (gap_lower_N, pow2_pos), plus SeriesConvergence (Qpow_limit_zero). Leaf: nothing in the catalogued set reuses it.",
+    "role": "Analysis file of the exact-RG gap thread. Imports gauge.GapMatching (exact_rg, gap_inverse, gap_matching_preserves_gap), gauge.ExactRGProcess, gauge.TransferMatrix (mass_gap_2x2), gauge.SU2TransferMatrix (su2_mass_gap, su2_mass_gap_factor), gauge.LargerLattice (gap_lower_N, pow2_pos), plus SeriesConvergence (Qpow_limit_zero). By the code on 2026-12-26: imported by 10 files, among them ConfinementCorrection, InstantonEnhanced, KDependence, SpectralBound, TopologicalObstruction, WallBreachSynthesis.",
     "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: gauge.TransferMatrix", "ToS: gauge.SU2TransferMatrix", "ToS: gauge.LargerLattice", "ToS: gauge.GapMatching", "ToS: gauge.ExactRGProcess"],
     "err": {
@@ -2018,7 +2018,7 @@
     "cluster": "gauge",
     "title": "Eigenvalue ratio r=t1/t0 in (0,1) and its RG contraction r -> r^2; gap from ratio",
     "topic": "Studies the temporal eigenvalue ratio r = t1_M0(beta)/t0_M0(beta) from the SU(2) character transfer matrix. Computes r(1)=47/336, r(2)=11/12, proves 0<r<1, the 3+1D combined ratio r*s1 < r, the RG doubling step r -> r^2 contracts (r^2<r), iterates converge to 0, and a lattice/physical mass gap 1-r increases under RG.",
-    "role": "Ratio-side analysis of the SU(2) transfer matrix. Imports gauge.ExactMassGap (t0_M0, t1_M0, transfer_eigenvalue), gauge.SU2Characters, gauge.CharacterTransfer, gauge.ClebschGordan, gauge.SpatialHamiltonian / gauge.CombinedTransfer3D (spatial_suppression, spatial_penalty, penalty_positive/_nonneg, suppression_1), stdlib.Combinatorics (bessel_term, fact_*), SeriesConvergence. Self-contained leaf; ends with Print Assumptions.",
+    "role": "Ratio-side analysis of the SU(2) transfer matrix. Imports gauge.ExactMassGap (t0_M0, t1_M0, transfer_eigenvalue), gauge.SU2Characters, gauge.CharacterTransfer, gauge.ClebschGordan, gauge.SpatialHamiltonian / gauge.CombinedTransfer3D (spatial_suppression, spatial_penalty, penalty_positive/_nonneg, suppression_1), stdlib.Combinatorics (bessel_term, fact_*), SeriesConvergence. Ends with Print Assumptions. By the code on 2026-12-26: imports 9 files, among them CauchyReal, SeriesConvergence, CharacterTransfer, ClebschGordan, CombinedTransfer3D, ExactMassGap; imported by 36 files, among them ClusterProof, ContinuumCovariance, ContinuumGap, CorrelationProof, CovarianceProof, FormalAnalytic.",
     "qed": 36, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: stdlib.Combinatorics", "ToS: gauge.SU2Characters", "ToS: gauge.CharacterTransfer", "ToS: gauge.ExactMassGap", "ToS: gauge.ClebschGordan", "ToS: gauge.SpatialHamiltonian", "ToS: gauge.CombinedTransfer3D"],
     "err": {
@@ -2194,7 +2194,7 @@
     "classical_counterpart": "Wilsonian RG fixed-point analysis + Banach fixed-point theorem for the contraction f(β)=4β/(1+β); the physical target is the Yang-Mills mass-gap of the Clay Millennium problem. NEW here is ONLY the exact-rational packaging on a TWO-EIGENVALUE (J=1) SU(2) transfer matrix: the contraction constant c=16/25, fixed point β*=3, and gap≥9/4 are facts about THIS toy RG map, not about continuum YM.",
     "title": "Финальный синтез Steps 1-9: контракция RG c=16/25, неподвижная точка β*=3, щель ≥9/4 (модельная)",
     "topic": "Капстоун-реэкспорт gauge-программы массовой щели: собирает в одну конъюнкцию контрактивность нелинейного RG-отображения rg_map_quadratic, единственность неподвижной точки β*=3, сходимость всех орбит (Коши) при β>0, положительность su2_mass_gap на каждой итерации и количественную оценку gap≥9/4.",
-    "role": "Чисто агрегирующий лист: 0 нового содержания, всё через exact из RGFlow/HigherOrderRG/PerturbationRG/MassGapBound/NonlinearRG/ExtendedInterval/SU2*. Никто не импортирует обратно — это вершина кластерного дерева, витрина.",
+    "role": "Чисто агрегирующий файл: 0 нового содержания, всё через exact из RGFlow/HigherOrderRG/PerturbationRG/MassGapBound/NonlinearRG/ExtendedInterval/SU2*. Вершина кластерного дерева, витрина. По коду на 26.12.2026: подключается файлами MillenniumSynthesis и process.ProcessGlobalGapConnection.",
     "qed": 17, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal FixedPoint", "gauge: RGFlow SU2TransferMatrix SU2Group SU2Synthesis HigherOrderRG PerturbationRG MassGapBound NonlinearRG ExtendedInterval"],
     "err": {
@@ -2302,7 +2302,7 @@
     "classical_counterpart": "Osterwalder-Schrader reconstruction (Euclidean correlators → Wightman QFT) and the Wightman axioms W1-W5. NEW here is that the whole construction is TRIVIAL/EXPLICIT because the transfer matrix is DIAGONAL: the Hilbert space is a finite orthonormal basis, the Hamiltonian is diagonal with E_j=1-t_j/t₀, and the OS axioms collapse to elementary facts (locality = commutativity of scalars, ring).",
     "title": "Wightman-QFT из диагональной трансфер-матрицы: конкретная запись WightmanQFT, W1-W5 и мост OS→Wightman",
     "topic": "Строит явную вайтмановскую КТП из диагональной трансфер-матрицы как конечномерный объект: гильбертово пространство = конечный ортонормированный базис, гамильтониан диагонален (E_j=1-t_j/t₀), вакуум = основное состояние, щель Δ=E₁-E₀>0. Аксиомы Остервальдера-Шрадера сводятся к элементарным фактам.",
-    "role": "Конструктивный лист: упаковывает результаты CharacterTransfer/ExactMassGap/GapRatio/TransferMatrixProof/ReflectionPositiveProof/ClusterProof в Record WightmanQFT и теоремы W*/OS→W. Конкретные значения β=1,2; на него никто не опирается обратно.",
+    "role": "Конструктивный файл: упаковывает результаты CharacterTransfer/ExactMassGap/GapRatio/TransferMatrixProof/ReflectionPositiveProof/ClusterProof в Record WightmanQFT и теоремы W*/OS→W. Конкретные значения β=1,2. По коду на 26.12.2026: подключается файлами ProofClosure, YangMillsComplete, YangMillsCorrected, YangMillsSealed и process.ProcessOS123Connection.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "gauge: CharacterTransfer ExactMassGap GapRatio TransferMatrixProof ReflectionPositiveProof ClusterProof ReflectionPositivity"],
     "err": {
@@ -2354,7 +2354,7 @@
     "classical_counterpart": "Strong-coupling expansion of confinement: string tension σ(β)=3/(4β), instanton density ~2^k in 1+1D, and the idea that a non-perturbative correction keeps the mass gap from closing at the deconfinement coupling. NEW here is only the explicit rational 'sufficient correction' framework: any δ_k≥m>0 lifts the gap, and string tension σ(β_k)>3/32 is shown to supply such a uniform floor.",
     "title": "Достаточная поправка спасает щель: любой δ_k≥m>0 поднимает gap; струнное натяжение σ(β_k)>3/32 всегда даёт пол",
     "topic": "Атака 3: какая МИНИМАЛЬНАЯ поправка не даёт щели обнулиться. Вводит каркас sufficient_correction (равномерная нижняя граница m>0) и показывает три физических механизма: константная (струнное натяжение), инстантонная плотность (растёт как 2^k) и натяжение σ(β_k)→3/32, которое строго >3/32 при β_k<8.",
-    "role": "Поставщик 'достаточной поправки' для программы щели; зависит от TransferMatrix/SU2TransferMatrix/StrongCoupling/GapDecayRate/ConfinementCorrection. Лист-аргумент 'стена при β=8 — артефакт'; обратных импортов нет.",
+    "role": "Поставщик 'достаточной поправки' для программы щели; зависит от TransferMatrix/SU2TransferMatrix/StrongCoupling/GapDecayRate/ConfinementCorrection. Аргумент 'стена при β=8 — артефакт'. По коду на 26.12.2026: подключается файлами WallBreachSynthesis и process.ProcessSU2DetailConnection.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "gauge: TransferMatrix SU2TransferMatrix StrongCoupling GapDecayRate ConfinementCorrection"],
     "err": {
@@ -2404,7 +2404,7 @@
     "classical_counterpart": "Symanzik's theory of lattice artifacts as irrelevant operators of dimension >4 scaling as a^(d-4), restoring continuum rotational SO(4) symmetry as a→0. NEW here is only the explicit rational packaging: artifact size 1/(24β), eigenvalue artifact ∝ j(j+1)/(24β), anisotropy 1/β — all proven positive, monotonically decreasing in β, with the irrelevance encoded as the nat fact 4<dimension=6.",
     "title": "Решёточные артефакты как иррелевантные операторы O(a²): размер 1/(24β), убывание по β, dim=6>4, восстановление SO(4)",
     "topic": "Квантифицирует операторы, нарушающие SO(4) на решётке, и их скейлинг: артефакт lattice_artifact_size=1/(24β) (из члена θ⁴/24 разложения Вильсона), собственнозначный артефакт ∝j(j+1)/(24β), анизотропия 1/β. Доказывает положительность, монотонное убывание по β и классифицирует их как иррелевантные (dim 6>4).",
-    "role": "Лист-обоснование континуумного предела: артефакты убывают, SO(4) восстанавливается. Зависит от CharacterTransfer/ExactMassGap/GapRatio/LatticeRG; самодостаточная классификация, обратных импортов нет.",
+    "role": "Обоснование континуумного предела: артефакты убывают, SO(4) восстанавливается. Зависит от CharacterTransfer/ExactMassGap/GapRatio/LatticeRG; классификация. По коду на 26.12.2026: подключается файлами ContinuumCovariance, RGContraction, UniversalityClass, YangMillsComplete и process.ProcessRGRigorConnection.",
     "qed": 24, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "gauge: CharacterTransfer ExactMassGap GapRatio LatticeRG"],
     "err": {
@@ -2750,7 +2750,7 @@
     "cluster": "gauge",
     "title": "OS1 (analyticity) on the lattice: correlations are polynomials, hence analytic — labelled facts",
     "topic": "Asserts the first Osterwalder-Schrader axiom (correlation functions extend analytically) for the character-basis lattice gauge theory, on the grounds that finite-truncation correlations are polynomials in the transfer eigenvalues t_j and Bessel partial sums; adds a non-negative Taylor remainder (beta/2)^{M+1}/(M+1)!.",
-    "role": "Exposition layer over gauge/CharacterTransfer, ExactMassGap, GapRatio, LatticeCorrelations. Imports CauchyReal, SeriesConvergence, stdlib.Combinatorics. One of the four OS-axiom files (OS1/OS2/OS3 here + reflection-positivity elsewhere); not itself reused as a dependency.",
+    "role": "Exposition layer over gauge/CharacterTransfer, ExactMassGap, GapRatio, LatticeCorrelations. Imports CauchyReal, SeriesConvergence, stdlib.Combinatorics. One of the four OS-axiom files (OS1/OS2/OS3 here + reflection-positivity elsewhere). By the code on 2026-12-26: imported by YMLevel5Complete, YangMillsComplete, process.ProcessOS123Connection and process.ProcessYMCapstone.",
     "qed": 19, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS CauchyReal", "ToS SeriesConvergence", "ToS stdlib.Combinatorics", "ToS gauge.CharacterTransfer", "ToS gauge.ExactMassGap", "ToS gauge.GapRatio", "ToS gauge.LatticeCorrelations"],
     "err": {
@@ -2802,7 +2802,7 @@
     "cluster": "gauge",
     "title": "OS2 (regularity/temperedness) on the lattice: bounded + exponentially-decaying correlations",
     "topic": "Asserts the second Osterwalder-Schrader axiom (correlations are tempered distributions) for the lattice, via two genuinely proved facts — the two-point function is bounded by 1 (t_j^t <= 1 when t_j <= 1) and the connected two-point decays as (gap_ratio beta)^t — plus the pin gap_ratio(1) = 47/336.",
-    "role": "Exposition layer over gauge/CharacterTransfer, ExactMassGap, GapRatio, LatticeCorrelations. Imports CauchyReal, SeriesConvergence. Sibling of LatticeOS1/OS3; not reused downstream.",
+    "role": "Exposition layer over gauge/CharacterTransfer, ExactMassGap, GapRatio, LatticeCorrelations. Imports CauchyReal, SeriesConvergence. Sibling of LatticeOS1/OS3. By the code on 2026-12-26: imported by YMLevel5Complete, YangMillsComplete, process.ProcessOS123Connection and process.ProcessYMCapstone.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS CauchyReal", "ToS SeriesConvergence", "ToS gauge.CharacterTransfer", "ToS gauge.ExactMassGap", "ToS gauge.GapRatio", "ToS gauge.LatticeCorrelations"],
     "err": {
@@ -2850,7 +2850,7 @@
     "cluster": "gauge",
     "title": "OS3 (Euclidean covariance) on the lattice: hypercubic symmetry, time-translation, |2^d d!|=384",
     "topic": "Asserts the third Osterwalder-Schrader axiom (Euclidean rotation invariance) for the lattice, reduced to discrete hypercubic symmetry: the real content is time-translation as the multiplicative law two_point(t1+t2)=two_point(t1)*two_point(t2), plus the count |hypercubic group in 4D| = 2^4*4! = 384.",
-    "role": "Exposition layer over gauge/CharacterTransfer, ExactMassGap, GapRatio, LatticeCorrelations. Imports CauchyReal, SeriesConvergence. Sibling of LatticeOS1/OS2; not reused downstream.",
+    "role": "Exposition layer over gauge/CharacterTransfer, ExactMassGap, GapRatio, LatticeCorrelations. Imports CauchyReal, SeriesConvergence. Sibling of LatticeOS1/OS2. By the code on 2026-12-26: imported by ContinuumCovariance, YMLevel5Complete, YangMillsComplete, process.ProcessOS123Connection and process.ProcessYMCapstone.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS CauchyReal", "ToS SeriesConvergence", "ToS gauge.CharacterTransfer", "ToS gauge.ExactMassGap", "ToS gauge.GapRatio", "ToS gauge.LatticeCorrelations"],
     "err": {
@@ -2899,7 +2899,7 @@
     "cluster": "gauge",
     "title": "Renormalization group in character basis: eigenvalue squaring, b0>0 toy beta-function, physical-gap invariance",
     "topic": "Models one RG blocking step in the character basis as eigenvalue squaring (t_j -> t_j^2), proves the blocked gap stays positive at beta=1,2 via the factorization t0^2-t1^2=(t0-t1)(t0+t1), posits a toy positive one-loop coefficient b0~11/237, and proves the physical ratio gap_n/a_n stays constant as both double under blocking.",
-    "role": "Methods/framing layer over gauge/SU2Characters, CharacterTransfer, ExactMassGap, ClebschGordan, CombinedTransfer3D, GapRatio. Imports CauchyReal, SeriesConvergence, stdlib.Combinatorics. The richest of the OS/RG quintet; runs Print Assumptions on its summary. Not reused as a dependency.",
+    "role": "Methods/framing layer over gauge/SU2Characters, CharacterTransfer, ExactMassGap, ClebschGordan, CombinedTransfer3D, GapRatio. Imports CauchyReal, SeriesConvergence, stdlib.Combinatorics. The richest of the OS/RG quintet; runs Print Assumptions on its summary. By the code on 2026-12-26: imported by 9 files, among them ContinuumCovariance, ContinuumGap, IrrelevantOperators, RGContraction, UniversalityClass, YMLevel4Complete.",
     "qed": 29, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS CauchyReal", "ToS SeriesConvergence", "ToS stdlib.Combinatorics", "ToS gauge.SU2Characters", "ToS gauge.CharacterTransfer", "ToS gauge.ExactMassGap", "ToS gauge.ClebschGordan", "ToS gauge.CombinedTransfer3D", "ToS gauge.GapRatio"],
     "err": {
@@ -3091,7 +3091,7 @@
     "classical_counterpart": "Mirrors the transfer-matrix => discrete spectrum picture and the lattice-refinement / continuum-limit programme (correlation length = inverse mass, gap -> 0 at criticality). What differs: the 2x2 transfer matrix is CONSTANT in the refinement index (a const_seq), spectral_ratio and correlation_length are explicit (1#1) PLACEHOLDERS (Qdiv/log avoided), and the 'continuum limit gap -> 0' is just the affine algebra mass_gap_2x2(beta)=2-beta/4 driven to 0 by hand-picking beta near 8.",
     "title": "Transfer matrix as a (constant) QObservable + gauge ProjSys scaffold; gap monotonicity over Q",
     "topic": "Packages the constant 2x2 transfer matrix as a QObservable, builds the gauge configuration tower as a trivial constant ProjSys, and proves elementary monotonicity/scaling facts about the affine mass gap mass_gap_2x2 (positive on (0,8), shrinks to 0 toward criticality, large at strong coupling).",
-    "role": "Projective/spectral re-framing layer of the gauge branch. Imports LinearAlgebra, CauchyReal, ProcessGeneral, physics.{InnerProductSpace,Orthogonality,QObservable,QState,SpectralDichotomy}, linalg.{MatrixOps,EigenvalueTheory}, projective.ProjectiveSystem, gauge.{LatticeStructure,GaugeField,WilsonAction,TransferMatrix}. Mostly self-contained scaffolding; 0 own axioms.",
+    "role": "Projective/spectral re-framing layer of the gauge branch. Imports LinearAlgebra, CauchyReal, ProcessGeneral, physics.{InnerProductSpace,Orthogonality,QObservable,QState,SpectralDichotomy}, linalg.{MatrixOps,EigenvalueTheory}, projective.ProjectiveSystem, gauge.{LatticeStructure,GaugeField,WilsonAction,TransferMatrix}. Scaffolding; 0 own axioms. By the code on 2026-12-26: imports 15 files, among them CauchyReal, LinearAlgebra, ProcessGeneral, GaugeField, LatticeStructure, TransferMatrix.",
     "err": {
       "elements": "constant-последовательность transfer_2x2(beta) (одна матрица на всех уровнях); rg-конфигурация = Q; число-щель mass_gap_2x2(beta)=2-beta/4.",
       "roles": "QObservable = роль-наблюдаемая (несёт спектр); ProjSys = роль-башня огрублений; mass_gap_2x2 = роль-щель; correlation_length = роль-длина (заглушка).",
@@ -3241,7 +3241,7 @@
     "classical_counterpart": "Aspires to the Clay Yang-Mills existence-and-mass-gap problem; actually mirrors the lattice strong-coupling gap + Banach/RG-flow + finite-stage transfer-matrix picture. What differs CRUCIALLY: nothing here is a continuum / infinite-volume / SU(3) proof — it is a conjunction of finite-stage and approximate-RG facts, and the file's OWN theorems (level5_open, distance_to_millennium) state the gap to Clay remains open (pessimistic bound drives gap -> 0; uniform bound only CONDITIONAL on millennium_criterion).",
     "title": "5-level mass-gap chain aggregator; honest 'distance to Millennium' (Clay NOT proved, gap open)",
     "topic": "Top-level conjunction that stacks Levels 1-4 (SU(2) lattice gap, bounded Taylor corrections, nonlinear-RG contraction with fixed point 3, exact-RG Cauchy process with per-stage positive gap) and then explicitly states Level 5 as OPEN: there is no proven uniform lower bound; under the pessimistic gap_lower_N the gap decreases, and a uniform delta>0 holds only conditionally on millennium_criterion.",
-    "role": "Terminal synthesis node of the entire gauge mass-gap branch. Pure aggregation (0 new content): imports gauge.{RGFlow,TransferMatrix,SU2TransferMatrix,SU2Group,SU2Synthesis,HigherOrderRG,PerturbationRG,MassGapBound,NonlinearRG,ExtendedInterval,GlobalMassGap,LargerLattice,GapMatching,ExactRGProcess,NonperturbativeGap}. Re-exports the named honest-gap theorems.",
+    "role": "Synthesis node of the entire gauge mass-gap branch. Pure aggregation (0 new content): imports gauge.{RGFlow,TransferMatrix,SU2TransferMatrix,SU2Group,SU2Synthesis,HigherOrderRG,PerturbationRG,MassGapBound,NonlinearRG,ExtendedInterval,GlobalMassGap,LargerLattice,GapMatching,ExactRGProcess,NonperturbativeGap}. Re-exports the named honest-gap theorems. By the code on 2026-12-26: imported by YangMillsFinal and process.ProcessMillenniumConnection.",
     "err": {
       "elements": "конкретные конечные стадии k (решётка 2^k); рациональные exact_rg K k beta = num#den; щель-стадии gap_lower_N K (2^k) beta.",
       "roles": "уровни 1-5 = роли-ярусы достоверности; millennium_criterion = роль-условие (равномерная нижняя грань); 'distance_to_millennium' = роль-зазор.",
@@ -3377,7 +3377,7 @@
     "classical_counterpart": "Mirrors the Banach contraction-mapping / fixed-point theorem applied to a discrete RG step, and the standard fact that a Mobius/rational map f(x)=4x/(1+x) has an attracting fixed point. What differs: this is EXACT rational arithmetic over Q (field; lra), the contraction factor 16/25 is computed as the max derivative on [3/2,B], and the 'RG' is a toy 1D rational recursion, not the Yang-Mills beta-function.",
     "title": "Exact rational RG f(beta)=4beta/(1+beta): contraction (factor 16/25), unique fixed point 3, Banach convergence",
     "topic": "Replaces the linearized RG by the exact rational map f(beta)=4beta/(1+beta) and proves it is a genuine contraction on [3/2,B] for any B>=4 (Lipschitz factor 16/25 via the key difference identity f(x)-f(y)=4(x-y)/((1+x)(1+y))), with unique fixed point beta*=3, Banach convergence and geometric rate.",
-    "role": "The most self-contained, genuinely-proved file of the gauge mass-gap branch. Imports CauchyReal, SeriesConvergence, RealField, FixedPoint (is_contraction, iterate_is_cauchy, iterate_contraction, contraction_unique_fixed), gauge.RGFlow, SU2TransferMatrix, zeta.ZetaProcess. Feeds the nonlinear-RG levels of MillenniumSynthesis. 0 own axioms.",
+    "role": "A genuinely-proved file of the gauge mass-gap branch. Imports CauchyReal, SeriesConvergence, RealField, FixedPoint (is_contraction, iterate_is_cauchy, iterate_contraction, contraction_unique_fixed), gauge.RGFlow, SU2TransferMatrix, zeta.ZetaProcess. Feeds the nonlinear-RG levels of MillenniumSynthesis. 0 own axioms. By the code on 2026-12-26: imports CauchyReal, FixedPoint, RealField, SeriesConvergence, RGFlow, SU2TransferMatrix and zeta.ZetaProcess.",
     "err": {
       "elements": "рациональное beta; конкретные значения f(3/2)=12/5, f(1)=2, f(4)=16/5, f(100)=400/101; итераты iterate f x n.",
       "roles": "rg_map_quadratic = роль-поток (огрубление); is_contraction(.,3/2,B,16/25) = роль-сжатие; неподвижная точка beta*=3 = роль-аттрактор; Lipschitz-фактор 16/25 = роль-скорость.",
@@ -3947,7 +3947,7 @@
     "classical_counterpart": "Зеркалит программу Остервальдера–Шрадера: пять OS-аксиом (OS1 аналитичность, OS2 регулярность, OS3 ковариантность, OS4 положительность отражения, OS5 кластер) + реконструкция Вайтмана из RP + спектральная щель. НОВО — НИЧЕГО математически (всё импортировано, каждый конъюнкт = exact); ценность чисто организационная: одна теорема yang_mills_mass_gap_FINAL, закрывающая все 'девять пробелов' полными термами, ПЛЮС редкая для проекта явная внутрифайловая honest-note (Reading 1 Clay-континуум НЕ доказан, Reading 2 решётка доказан, зазор = граница финитизации).",
     "title": "Замыкание доказательства: 'финальный' капстоун Янга–Миллса (9 пробелов) с честной оговоркой Reading-1/Reading-2",
     "topic": "Закрывает все 9 'пробелов доказательства' решёточной программы щели масс (диагональность, бессель, OS1–OS5, реконструкция Вайтмана, положительность щели) единым капстоуном yang_mills_mass_gap_FINAL с полными термами, и явно оговаривает, что континуальная Clay-формулировка (Reading 1) НЕ доказана.",
-    "role": "Вершина-агрегатор всей решёточной ветви: импортирует CharacterTransfer, ExactMassGap, GapRatio, ReflectionPositivity, TransferMatrixProof, ReflectionPositiveProof, ClusterProof, CorrelationProof, CovarianceProof, HilbertConstruction, PhaseB_Synthesis (#487). Каждая теорема — exact чужой леммы; ничего вниз по графу не переиспользует (терминальный капстоун).",
+    "role": "Вершина-агрегатор всей решёточной ветви: импортирует CharacterTransfer, ExactMassGap, GapRatio, ReflectionPositivity, TransferMatrixProof, ReflectionPositiveProof, ClusterProof, CorrelationProof, CovarianceProof, HilbertConstruction, PhaseB_Synthesis (#487). Каждая теорема — exact чужой леммы; капстоун. По коду на 26.12.2026: подключается 9 файлами, среди них YangMillsComplete, process.ProcessMillenniumConnection, process.ProcessSynthesisCleanup1, process.ProcessSynthesisCleanup2, process.ProcessSynthesisCleanup3, process.ProcessYMCapstone.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS.CauchyReal", "ToS.SeriesConvergence", "gauge.CharacterTransfer", "gauge.ExactMassGap", "gauge.GapRatio", "gauge.ReflectionPositivity", "gauge.TransferMatrixProof", "gauge.ReflectionPositiveProof", "gauge.ClusterProof", "gauge.CorrelationProof", "gauge.CovarianceProof", "gauge.HilbertConstruction", "gauge.PhaseB_Synthesis"],
     "err": {
@@ -4061,7 +4061,7 @@
     "classical_counterpart": "Osterwalder-Schrader reconstruction (RP/OS-axioms => physical Hilbert space) and the fact that a positive transfer matrix yields reflection positivity are classical constructive QFT. NEW here is ONLY: nothing — the OS axioms are restated and RP is reduced to a finite (j<=1) truncation of the SU(2)/U(1) character transfer matrix where all eigenvalues are checked positive by lra at beta=1,2; the 'continuum' RP is the trivial t^n>0 closure-under-powers, NOT an OS reconstruction theorem.",
     "title": "Reflection positivity on a j<=1 character truncation: t_j>0 => <f,Theta f> >= 0",
     "topic": "Defines a weighted sum-of-squares <f,Theta f> = sum_j f_j^2 t_j, proves it nonneg when the transfer eigenvalues t_j are nonneg, and packages OS4 (RP) + OS5 (cluster = gap>0) on the truncated (j<=1) lattice at concrete beta, plus a first-order 'physical energy' E_j = 1 - t_j/t_0 with positive energy gap.",
-    "role": "Bridge endpoint of the gauge mass-gap chain: imports SU2Characters, CharacterTransfer, ExactMassGap, ClebschGordan, CombinedTransfer3D, GapRatio. Consumes the transfer_eigenvalue/gap_ratio/t0_M0/t1_M0 facts and reframes them as OS-axiom satisfaction. Leaf file (CHECK/Print Assumptions at end); not imported by the RG files.",
+    "role": "Bridge file of the gauge mass-gap chain: imports SU2Characters, CharacterTransfer, ExactMassGap, ClebschGordan, CombinedTransfer3D, GapRatio. Consumes the transfer_eigenvalue/gap_ratio/t0_M0/t1_M0 facts and reframes them as OS-axiom satisfaction. CHECK/Print Assumptions at end; not imported by the RG files. By the code on 2026-12-26: imported by 15 files, among them ClusterProof, ContinuumCovariance, ContinuumGap, HilbertConstruction, PhaseB_Synthesis, ProofClosure.",
     "qed": 28, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "ToS: stdlib.Combinatorics", "gauge: SU2Characters CharacterTransfer ExactMassGap ClebschGordan CombinedTransfer3D GapRatio"],
     "err": {
@@ -4127,7 +4127,7 @@
     "classical_counterpart": "Asymptotic freedom (beta increases under blocking, lattice spacing -> 0) and the monotone-bounded convergence theorem are classical. NEW here is ONLY: nothing new mathematically — under the POSITED linear schedule beta_n = beta0 + n*b0*beta0^2 the lattice 'artifact' 1/(24 beta) is shown strictly decreasing and bounded below by 0; 'process converges' is the monotone+bounded PAIR, not an actual limit, and 'full SO(4)' is asserted in prose only.",
     "title": "Lattice artifacts shrink under a posited linear RG schedule beta_n = beta0 + n*b0*beta0^2",
     "topic": "On the assumed one-loop schedule beta_after_n_steps beta0 n = beta0 + n*b0_approx*beta0^2, proves beta is positive/increasing/unbounded-structurally and that artifact_at_step = lattice_artifact_size(beta_n) and anisotropy decrease monotonically while staying positive — packaged as 'double contraction' and 'process converges'.",
-    "role": "Mid-chain RG file. Imports CharacterTransfer, ExactMassGap, GapRatio, LatticeRG, IrrelevantOperators (sources of beta_after_n_steps, b0_approx, lattice_artifact_size, anisotropy, the *_decreasing/*_positive monotonicity lemmas). Pure consequence-assembly: nearly every proof is one `exact` of an imported lemma. Leaf-ish; not imported by the other four files.",
+    "role": "Mid-chain RG file. Imports CharacterTransfer, ExactMassGap, GapRatio, LatticeRG, IrrelevantOperators (sources of beta_after_n_steps, b0_approx, lattice_artifact_size, anisotropy, the *_decreasing/*_positive monotonicity lemmas). Pure consequence-assembly: nearly every proof is one `exact` of an imported lemma. By the code on 2026-12-26: imported by ContinuumCovariance, UniversalityClass, YangMillsComplete, process.ProcessFiniteRG and process.ProcessRGRigorConnection.",
     "qed": 24, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "gauge: CharacterTransfer ExactMassGap GapRatio LatticeRG IrrelevantOperators"],
     "err": {
@@ -4185,7 +4185,7 @@
     "classical_counterpart": "A Cauchy/eventually-constant truncated perturbation series and factorial decay of higher-order corrections are standard. NEW here is ONLY the P4 framing: the RG-correction sequence (linear, +quartic, +sextic, then constant) is shown eventually constant hence Cauchy, with corrections bounded < 1/10 and decaying by >= 24 per order — an honest 'process not completed-object' reading, no new analytic content.",
     "title": "Truncated RG-correction series is eventually constant (Cauchy), corrections < 1/10, decay >= 24/order",
     "topic": "Models the RG correction at order k as a 3-stage step function (0 / quartic / quartic+sextic), proves it is bounded by a monotone delta-process < 1/10, eventually constant for k>=2 (hence Cauchy), and that rg_process = linear + correction is Cauchy and stays within 1/10 of the fixed point beta=3.",
-    "role": "Sits atop RGFlow (imports rg_map_linear, rg_linear_fixed_point), CosineAction, HigherOrderRG, PerturbationRG (sources of rg_correction_quartic/sextic, delta_quartic/sextic, quartic/sextic_correction_bound), FixedPoint, SeriesConvergence (is_cauchy). Capstone of the perturbative-RG sub-thread; leaf file.",
+    "role": "Sits atop RGFlow (imports rg_map_linear, rg_linear_fixed_point), CosineAction, HigherOrderRG, PerturbationRG (sources of rg_correction_quartic/sextic, delta_quartic/sextic, quartic/sextic_correction_bound), FixedPoint, SeriesConvergence (is_cauchy). Capstone of the perturbative-RG sub-thread. By the code on 2026-12-26: imported by MassGapBound and process.ProcessRGRigorConnection.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence FixedPoint", "gauge: RGFlow CosineAction HigherOrderRG PerturbationRG"],
     "err": {
@@ -4295,7 +4295,7 @@
     "classical_counterpart": "A nearest-neighbour selection rule (j <-> j+-1) making a Hamiltonian tridiagonal/symmetric, with Casimir-type increasing diagonal, is standard representation theory / lattice Hamiltonian construction. NEW here is ONLY: nothing — an explicit Q-valued tridiagonal-matrix-entry function in the SU(2) character basis with symmetry, tridiagonality, ground-state H00=0, increasing diagonal, and concrete 3+1D (d_sp=3) rational entries verified by nia/lia.",
     "title": "Spatial Hamiltonian as an explicit Q tridiagonal symmetric matrix in the SU(2) character basis",
     "topic": "Defines H_spatial_entry d_sp j j' (diagonal = d_sp*Casimir, off-diagonal = d_sp*coupling, else 0 via j<->j+-1 selection), proves symmetry and tridiagonality, ground state H00=0, diagonal nonneg and increasing, explicit 3+1D values, and strong-coupling suppression factors s_0=1, s_1<1.",
-    "role": "Construction utility in the gauge spatial-direction sub-thread: imports SU2Characters and ClebschGordan (sources of spatial_diagonal, spatial_offdiag, spatial_diag_0/1, diag_increasing_0_1, spatial_*_nonneg, inject_Z_nat_pos). Provides the H_spatial_entry matrix consumed by spatial transfer/Hamiltonian analyses. Leaf file (CHECK/Print Assumptions at end).",
+    "role": "Construction utility in the gauge spatial-direction sub-thread: imports SU2Characters and ClebschGordan (sources of spatial_diagonal, spatial_offdiag, spatial_diag_0/1, diag_increasing_0_1, spatial_*_nonneg, inject_Z_nat_pos). Provides the H_spatial_entry matrix consumed by spatial transfer/Hamiltonian analyses. Ends with CHECK/Print Assumptions. By the code on 2026-12-26: imported by CombinedTransfer3D, GapRatio, TridiagonalGap, YM3DComplete and process.ProcessGlueballExtended.",
     "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "gauge: SU2Characters ClebschGordan"],
     "err": {
@@ -4357,7 +4357,7 @@
     "classical_counterpart": "Mirrors the lattice-gauge folklore 'string tension sigma>0 => mass gap>0' (area law => confinement) and the transfer-matrix spectral-gap = -log(lambda_1/lambda_0). NEW here only as a deliberate NEGATIVE result: on the concrete SU(2) 2x2 strong-coupling transfer matrix the eigenvalue ratio hits 1 at beta=8 so the 2x2 spectral gap COLLAPSES to 0 while sigma stays >0 — diagnosing that K=2 is too small, not that confinement fails.",
     "title": "Attack 1: string tension vs 2x2 spectral gap — the gap collapses at beta=8 (K=2 insufficient)",
     "topic": "Defines eigenvalue_ratio(beta)=(beta/8)/(2-beta/8) and spectral_gap_lower=1-ratio for the SU(2) 2x2 strong-coupling transfer matrix, then shows the gap is positive on (0,8) but EXACTLY 0 at beta=8 while string_tension(8)=3/32>0 — a self-flagged limitation of the 2x2 truncation.",
-    "role": "Diagnostic dead-end of the strong-coupling 2x2 branch; motivates the K>=3 / strip (N x 1) construction (StripTransfer/StripSpectrum). Imports gauge.TransferMatrix (mass_gap_2x2, transfer_eigenvalue_0/1), gauge.SU2TransferMatrix, gauge.StrongCoupling (string_tension), gauge.GapDecayRate, gauge.ConfinementCorrection. Not reused upward — it is the 'why we need more' note.",
+    "role": "Diagnostic dead-end of the strong-coupling 2x2 branch; motivates the K>=3 / strip (N x 1) construction (StripTransfer/StripSpectrum). Imports gauge.TransferMatrix (mass_gap_2x2, transfer_eigenvalue_0/1), gauge.SU2TransferMatrix, gauge.StrongCoupling (string_tension), gauge.GapDecayRate, gauge.ConfinementCorrection. It is the 'why we need more' note. By the code on 2026-12-26: imported by WallBreachSynthesis and process.ProcessGlobalGapConnection.",
     "qed": 21, "admitted": 0, "axioms": 0,
     "notes": "Actual Qed.=22 (25 top-level declarations, of which 3 are Definitions: eigenvalue_ratio, spectral_gap_lower, string_tension_2nd). STATUS header says '~25 Qed' — approximate, refers to declaration count not Qed count.",
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal", "gauge.TransferMatrix", "gauge.SU2TransferMatrix", "gauge.StrongCoupling", "gauge.GapDecayRate", "gauge.ConfinementCorrection"],
@@ -4532,7 +4532,7 @@
     "classical_counterpart": "Mirrors the textbook picture that the strong-coupling lattice mass gap grows with spatial dimension (more neighbors => larger plaquette/wall cost) and the Peierls domain-wall argument for confinement. NEW only as a bookkeeping unification: it gathers the project's own beta=8 gap values 0 (1+1D), 3/4 (2+1D), 15/16 (3+1D) under one gap_formula(d)=1-(1/4)^{...} pattern and proves the monotone ladder — a consolidation of imported facts, zero new mathematics.",
     "title": "Strip synthesis: domain-wall gap unified across dimensions (0 < 3/4 < 15/16) via one gap_formula",
     "topic": "Consolidation file: restates the domain-wall argument (integer d => gap N-independent), collects the beta=8 mass gaps across 1+1D/2+1D/3+1D, shows strip gap = gap_formula(1), 3D = gap_formula(2), and proves the monotone dimension ladder — all by exact-rational reflexivity over imported lemmas.",
-    "role": "Capstone/synthesis of the strip + dimension-ladder branch. Pure consolidation, 0 new content: imports gauge.StripSpectrum, gauge.StripTransfer, gauge.DomainWalls, gauge.ThermodynamicLimit, gauge.Coupled2D, gauge.Gap2D, gauge.Gap3D, gauge.DimensionLadder, gauge.TransferMatrix and re-bundles their results into summary theorems. Terminal — nothing reuses it.",
+    "role": "Capstone/synthesis of the strip + dimension-ladder branch. Pure consolidation, 0 new content: imports gauge.StripSpectrum, gauge.StripTransfer, gauge.DomainWalls, gauge.ThermodynamicLimit, gauge.Coupled2D, gauge.Gap2D, gauge.Gap3D, gauge.DimensionLadder, gauge.TransferMatrix and re-bundles their results into summary theorems. By the code on 2026-12-26: imported by navier_stokes.MillenniumComplete, navier_stokes.TwoMillennium and process.ProcessExactSpectrumConnection.",
     "qed": 21, "admitted": 0, "axioms": 0,
     "notes": "Actual Qed.=21 (= 21 top-level declarations, all are Theorem/Lemma; no Definitions). STATUS header says '~30 Qed' — overstated; real count is 21.",
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa List Bool", "gauge.DomainWalls", "gauge.StripTransfer", "gauge.StripSpectrum", "gauge.ThermodynamicLimit", "gauge.Coupled2D", "gauge.Gap2D", "gauge.Gap3D", "gauge.DimensionLadder", "gauge.TransferMatrix"],
@@ -4706,7 +4706,7 @@
     "cluster": "gauge",
     "title": "SU(2) characters via Chebyshev U_n over Q; integer-coeff irreps, structural Haar orthogonality",
     "topic": "Exact representation theory of SU(2) over Q: Chebyshev polynomials of the second kind U_n give the characters χ_j=U_{2j} (in c=cosθ), with χ_j(1)=2j+1 (dimension) and χ_j(0)=(-1)^j. Orthogonality is rendered STRUCTURALLY (different j give different frequency 2j+1) rather than as an actual integral.",
-    "role": "Representation-theory leaf of the gauge cluster. Self-contained (only imports CauchyReal, SeriesConvergence); no other catalogued gauge file imports it. Provides the character/orthogonality vocabulary used informally by the character-expansion / heat-kernel narrative.",
+    "role": "Representation-theory file of the gauge cluster. Self-contained (only imports CauchyReal, SeriesConvergence); no other catalogued gauge file imports it. Provides the character/orthogonality vocabulary used informally by the character-expansion / heat-kernel narrative. By the code on 2026-12-26: imported by 17 files, among them CharacterTransfer, ClebschGordan, CombinedTransfer3D, ContinuumCharacter, ContinuumGap, ExactMassGap.",
     "qed": 38, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence"],
     "err": {
@@ -4838,7 +4838,7 @@
     "cluster": "gauge",
     "title": "SU(2) mass-gap synthesis: bundles non-abelian + finite-β gap + RG contraction; honestly marks the Millennium gap",
     "topic": "Consolidation file gathering the SU(2) gauge results into combined theorems (yang_mills_progress, su2_synthesis_main): non-abelian, mass gap >0 for 0<β<8, RG linear map a contraction with fixed point β*=3, gap positive at the fixed point. Crucially also proves millennium_gap: the linearized RG ≠ the quadratic RG, explicitly stating what separates this from the Clay Prize.",
-    "role": "Top capstone of the SU(2) gauge stack; pure re-export (0 new content). Imports the whole stack: algebra.SU2Group, SU2Lattice, SU2TransferMatrix, StrongCoupling, RGFlow, TransferMatrix + ToS.FixedPoint. Terminal — nothing in the catalogued gauge set imports it.",
+    "role": "Top capstone of the SU(2) gauge stack; pure re-export (0 new content). Imports the whole stack: algebra.SU2Group, SU2Lattice, SU2TransferMatrix, StrongCoupling, RGFlow, TransferMatrix + ToS.FixedPoint. By the code on 2026-12-26: imported by GlobalMassGap, MassGapBound, MillenniumSynthesis, YangMillsFinal and process.ProcessSU2DetailConnection.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: LinearAlgebra CauchyReal FixedPoint", "gauge: LatticeStructure GaugeField TransferMatrix SU2Group SU2Lattice SU2TransferMatrix StrongCoupling RGFlow"],
     "err": {
@@ -5071,7 +5071,7 @@
     "cluster": "gauge",
     "title": "Масса глюбола SU(3) = щель m_G(1)=5/6; отношение масс 0⁺⁺/0⁻⁺ = 71/60 vs данные 1.39",
     "topic": "Масса глюбола в решёточных единицах = щель сильно-связного переноса gap_su3; конкретные значения m_G(0)=1, m_G(1)=5/6, m_G(3)=1/2. Отношение масс возбуждённых состояний (t₀₀-t₁₁)/(t₀₀-t₁₀)=71/60>1, сопоставлено с решёточным 1.39.",
-    "role": "Импортирует gauge.SU3Characters (t_*_su3) и gauge.SU3Transfer (gap_su3). Лист SU(3)-ветки: интерпретирует щель как массу глюбола и строит отношение масс. Никем дальше не переиспользуется (конечный потребитель).",
+    "role": "Импортирует gauge.SU3Characters (t_*_su3) и gauge.SU3Transfer (gap_su3). Файл SU(3)-ветки: интерпретирует щель как массу глюбола и строит отношение масс. По коду на 26.12.2026: подключается файлами SU3GrandSynthesis и SU3ObservablesSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: gauge.SU3Characters", "ToS: gauge.SU3Transfer"],
     "err": {
@@ -5287,7 +5287,7 @@
     "classical_counterpart": "Strong-coupling string tension of SU(3) lattice gauge theory from the Creutz ratio, σ=-ln(β/18) with the leading linear approximation σ≈1-β/18, decreasing with β (a strong-coupling signature, the precursor of asymptotic freedom). Classical (Wilson area law, Creutz). What differs: σ is taken in the crude LINEAR truncation of the logarithm and evaluated as exact rationals (σ(6)=2/3, σ(12)=1/3, σ(18)=0), with an honest note that 2/3 ≫ the MC value 0.044 because this is strong, not continuum, coupling.",
     "title": "SU(3) string tension σ=1−β/18 over Q: monotone decrease σ(6)=2/3>σ(12)=1/3>σ(18)=0, strong coupling",
     "topic": "Defines the strong-coupling SU(3) string tension sigma_su3_strong(β)=1−β·(1/18) (linear Creutz-ratio approximation) and proves its exact rational values at β=0,6,12,18, positivity at β=6, monotone decrease with β (asymptotic-freedom signature), and the ratio σ(6)=2·σ(12).",
-    "role": "Methods leaf of the SU(3) observable suite. Pure Stdlib dependency only (self-contained linear formula). Reused by SU3ObservablesSynthesis (observables_sigma) and SU3GrandSynthesis (su3_full_stats) for the σ(6)=2/3 fact.",
+    "role": "Methods file of the SU(3) observable suite. Pure Stdlib dependency only (self-contained linear formula). Reused by SU3ObservablesSynthesis (observables_sigma) and SU3GrandSynthesis (su3_full_stats) for the σ(6)=2/3 fact. By the code on 2026-12-26: no ToS imports; imported by SU3ContinuumLimit, SU3GrandSynthesis and SU3ObservablesSynthesis.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa"],
     "err": {
@@ -5411,7 +5411,7 @@
     "cluster": "gauge",
     "title": "2+1D mass-gap synthesis at K=2: spatial plaquette rescues the gap (gap = 3/4 at beta=8)",
     "topic": "Capstone of the 2D thread: contrasts 1+1D (gap_2x2 vanishes at beta=8) against 2+1D (mass_gap_2d_at_8 = 3/4 = 1 - gamma(8)^2 with gamma(8)=1/2), exhibits the 4x4->block eigenvalues {1,1,1/4,1/4}, and asserts gap_antisymmetric(beta)>0 for all beta in (0,8).",
-    "role": "Top-level consolidation of the 2+1D K=2 computation: imports Coupled2D, BlockDiagonal2D, Gap2D, TransferMatrix, ExactEigenvalues, GapBound, StrongCoupling and re-exports their named facts. Leaf synthesis (not reused).",
+    "role": "Top-level consolidation of the 2+1D K=2 computation: imports Coupled2D, BlockDiagonal2D, Gap2D, TransferMatrix, ExactEigenvalues, GapBound, StrongCoupling and re-exports their named facts. Synthesis file. By the code on 2026-12-26: imported by ContinuumGap2D.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "gauge.Coupled2D", "gauge.BlockDiagonal2D", "gauge.Gap2D", "gauge.TransferMatrix", "gauge.ExactEigenvalues", "gauge.GapBound", "gauge.StrongCoupling"],
     "err": {
@@ -5452,7 +5452,7 @@
     "cluster": "gauge",
     "title": "3+1D continuum gap bound >= 1/18 via tensor product M(x)M(x)M of a 1D continuum operator",
     "topic": "Argues a positive mass-gap proxy in the 3+1D continuum limit: from the 1D operator's eigenvalues (lambda0=2/3, lambda1<13/24) the tensor operator on V27 has ground (2/3)^3=8/27 and second eigenvalue <= (2/3)^2*(13/24)=13/54, giving gap >= 8/27 - 13/54 = 1/18 > 0.",
-    "role": "Top of the tensor/continuum gap argument. Imports ExactEigenvalues, GapBound, Gap3D and combines their facts; the headline bound feeds the overall mass-gap narrative. Leaf result (not imported elsewhere within this batch).",
+    "role": "Top of the tensor/continuum gap argument. Imports ExactEigenvalues, GapBound, Gap3D and combines their facts; the headline bound feeds the overall mass-gap narrative. By the code on 2026-12-26: imported by Continuum3DSynthesis and process.ProcessGlobalGapConnection.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "gauge.ExactEigenvalues", "gauge.GapBound", "gauge.Gap3D"],
     "err": {
@@ -5500,7 +5500,7 @@
     "cluster": "gauge",
     "title": "Gap survives N->infinity: Peierls local cost 3/4 at beta=8, Gershgorin positivity for general beta",
     "topic": "Two N-uniformity arguments for the 2D strip gap: (1) at beta=8 the domain-wall cost 1-gamma^2=3/4 is local and N-independent, so strip_gap_at_8=3/4 for all N; (2) for general beta a Gershgorin gap bound domain_wall_cost - N*alpha*(1+gamma) is checked positive at small concrete (N,beta), with wall_cost>0 for 0<beta<16.",
-    "role": "Top-level thermodynamic-limit argument of the strip thread. Imports DomainWalls, StripTransfer, StripSpectrum, Coupled2D and re-exports/combines gamma_at_8, alpha_at_8, strip_gap_at_8, plus its own domain_wall_cost / gershgorin_gap definitions. Leaf synthesis.",
+    "role": "Top-level thermodynamic-limit argument of the strip thread. Imports DomainWalls, StripTransfer, StripSpectrum, Coupled2D and re-exports/combines gamma_at_8, alpha_at_8, strip_gap_at_8, plus its own domain_wall_cost / gershgorin_gap definitions. Synthesis file. By the code on 2026-12-26: imported by StripSynthesis and process.ProcessThermodynamicConnection.",
     "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Bool Lqa", "gauge.DomainWalls", "gauge.StripTransfer", "gauge.StripSpectrum", "gauge.Coupled2D"],
     "err": {
@@ -5557,7 +5557,7 @@
     "classical_counterpart": "Mirrors the textbook contrast between lattice strong-coupling confinement (Wilson) and the genuinely continuum/topological content of 4D Yang-Mills: asymptotic freedom (Gross-Wilczek-Politzer), instantons / pi_3(SU(2))=Z (Belavin-Polyakov-Schwartz-Tyupkin), dimensional transmutation (Lambda_QCD). NEW here is only the honest self-audit packaging — it re-cites already-proved facts from sibling files and labels what the Q-arithmetic 2x2 model can and cannot reach; no new mathematics.",
     "title": "Honest obstruction ledger: what the Q 2x2 transfer model captures vs misses (no continuum, no topology)",
     "topic": "A self-audit file: re-exports four 'captures' theorems (U(1) gap=0 at beta=8, finite-lattice gap>0, RG Cauchy, string tension>0) and labels four 'misses' (asymptotic freedom — coupling grows the wrong way; topology pi_3(SU(2))=Z; dimensional transmutation; instanton invisibility), bundling them into summary theorems.",
-    "role": "Capstone/ledger of the 2x2 gauge sub-thread. Pure aggregation: every 'captures' theorem is `exact`-delegated to GapMatching/ExactRGProcess/StrongCoupling/SU2TransferMatrix; reuses mass_gap_2x2 (#523). Imports TransferMatrix, SU2TransferMatrix, StrongCoupling, GapMatching, ExactRGProcess, GapDecayRate, ConfinementCorrection. Not itself reused as a dependency; it is a terminal honesty document.",
+    "role": "Capstone/ledger of the 2x2 gauge sub-thread. Pure aggregation: every 'captures' theorem is `exact`-delegated to GapMatching/ExactRGProcess/StrongCoupling/SU2TransferMatrix; reuses mass_gap_2x2 (#523). Imports TransferMatrix, SU2TransferMatrix, StrongCoupling, GapMatching, ExactRGProcess, GapDecayRate, ConfinementCorrection. It is an honesty document. By the code on 2026-12-26: imported by WallTheorem, YangMillsFinal and process.ProcessSU2DetailConnection.",
     "qed": 11, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS.CauchyReal", "gauge.TransferMatrix", "gauge.SU2TransferMatrix", "gauge.StrongCoupling", "gauge.GapMatching", "gauge.ExactRGProcess", "gauge.GapDecayRate", "gauge.ConfinementCorrection"],
     "err": {
@@ -5722,7 +5722,7 @@
     "classical_counterpart": "Mirrors the spectral theory of a diagonal (already-diagonalized) operator: for D=diag(d_0,d_1,...), every diagonal entry is an eigenvalue and the spectral gap is d_0 - d_1. Here the diagonal entries are the SU(2) Bessel transfer eigenvalues (Migdal-Kogut-Susskind character expansion). NEW is only the self-contained DiagMat record abstraction over Q and the J-independence packaging (gap is independent of matrix size J); the spectral facts are trivial for a diagonal matrix and the gap values (289/384 at beta=1, 1/24 at beta=2) are inherited from ExactMassGap/CharacterTransfer.",
     "title": "Transfer matrix as a concrete diagonal DiagMat over Q: diagonal entries = Bessel eigenvalues, spectral gap 289/384 (beta=1), 1/24 (beta=2)",
     "topic": "Defines a self-contained diagonal-matrix record DiagMat (size + entry function), instantiates it as transfer_mat J beta M with diagonal = transfer_eigenvalue j beta M (Bessel), and proves the spectral facts: off-diagonal vanishes, every diagonal entry is an eigenvalue, ordering t_1<=t_0, and the matrix mass gap equals character_mass_gap / gap_M0 with explicit values 289/384 (beta=1) and 1/24 (beta=2).",
-    "role": "The 'full proof terms, no True' diagonal-matrix companion to the character-transfer line. Imports CharacterTransfer, ExactMassGap, GapRatio and delegates all numeric positivity/value facts (t0_positive_beta_1, gap_at_beta_1, eigenvalue_ordering_0_1, ...) to them; the DiagMat layer just re-expresses them as 'matrix' statements. Defines matrix_mass_gap reused as a clean spectral wrapper. Standalone-ish leaf (ends with Print Assumptions); not a heavily-imported dependency.",
+    "role": "The 'full proof terms, no True' diagonal-matrix companion to the character-transfer line. Imports CharacterTransfer, ExactMassGap, GapRatio and delegates all numeric positivity/value facts (t0_positive_beta_1, gap_at_beta_1, eigenvalue_ordering_0_1, ...) to them; the DiagMat layer just re-expresses them as 'matrix' statements. Defines matrix_mass_gap reused as a clean spectral wrapper. Ends with Print Assumptions. By the code on 2026-12-26: imports CauchyReal, SeriesConvergence, CharacterTransfer, ExactMassGap and GapRatio; imported by 27 files, among them extraction.GapCertificate, extraction.GapCompute, extraction.GapExtraction, ClusterProof, CorrelationProof, CovarianceProof.",
     "qed": 32, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS.CauchyReal", "ToS.SeriesConvergence", "gauge.CharacterTransfer", "gauge.ExactMassGap", "gauge.GapRatio"],
     "err": {
@@ -5790,7 +5790,7 @@
     "classical_counterpart": "Mirrors Gershgorin's circle theorem (eigenvalue localization via row sums) and first-order matrix perturbation theory (Bauer-Fike-style gap stability under an off-diagonal perturbation V). NEW here is only the application to the SU(2) spatial transfer Hamiltonian over Q with concrete rational Gershgorin radii (1, 7/5 at d_sp=3) and the claim that the temporal gap survives off-diagonal spatial coupling in three regimes; the localization/perturbation machinery is classical and the key stability theorem is delegated to a sibling (spatial_enhances_gap).",
     "title": "Off-diagonal coupling does not kill the gap: Gershgorin + perturbation over Q; combined gap >= temporal gap in all three regimes",
     "topic": "Goes beyond the diagonal approximation by bounding the off-diagonal spatial coupling of the SU(2) transfer Hamiltonian: defines rational Gershgorin radii and a perturbation bound, then argues the temporal mass gap survives in three regimes (small beta_s, large beta_s, all couplings), with explicit lower bounds 289/384 (beta=1) and 1/24 (beta=2) independent of the spatial coupling.",
-    "role": "The 'beyond-diagonal' robustness companion in the SU(2) gauge line. Imports SU2Characters, CharacterTransfer, ExactMassGap, ClebschGordan, SpatialHamiltonian, CombinedTransfer3D and DELEGATES its load-bearing inequality to combined gap lemmas there (spatial_enhances_gap, combined_gap_positive_1/2, combined_gap_nonneg). Defines gershgorin_radius / perturbation_bound / gap_survives_condition as the local contribution; terminal leaf (ends with Print Assumptions), not re-imported.",
+    "role": "The 'beyond-diagonal' robustness companion in the SU(2) gauge line. Imports SU2Characters, CharacterTransfer, ExactMassGap, ClebschGordan, SpatialHamiltonian, CombinedTransfer3D and DELEGATES its load-bearing inequality to combined gap lemmas there (spatial_enhances_gap, combined_gap_positive_1/2, combined_gap_nonneg). Defines gershgorin_radius / perturbation_bound / gap_survives_condition as the local contribution; ends with Print Assumptions. By the code on 2026-12-26: imported by YM3DComplete and process.ProcessGlobalGapConnection.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS.CauchyReal", "ToS.SeriesConvergence", "stdlib.Combinatorics", "gauge.SU2Characters", "gauge.CharacterTransfer", "gauge.ExactMassGap", "gauge.ClebschGordan", "gauge.SpatialHamiltonian", "gauge.CombinedTransfer3D"],
     "err": {
@@ -5896,7 +5896,7 @@
     "classical_counterpart": "The Clay Yang-Mills mass-gap problem (existence of SU(N) YM with a positive mass gap in the continuum) and the strong-coupling / confinement string-tension picture. NEW here: NOTHING of the Millennium problem is proved — the 'breach' that 'K=3 gap > 0' is the rational arithmetic fact 0 < 16/9 − 3/2 = 5/18 plus ONE imported 3×3 eigenvector check, and the result is explicitly CONDITIONAL ('reduces to a uniform K-bound').",
     "title": "K=2 gap→0 vs K=3 gap=5/18>0: three finite attacks; aspirationally a 'breach', honestly conditional",
     "topic": "Synthesizes three imported attacks on the 'wall' (K=2 SU(2) gap vanishing at β=8): spectral bound (σ>0 yet gap=0), a 3×3 truncation giving gap 5/18, and a string-tension correction ≥3/32, concluding the wall is a 'K=2 artifact' — but only conditionally on an unproved uniform-in-K gap bound.",
-    "role": "Synthesis/capstone of the wall-breach sub-programme. Imports TransferMatrix, SU2TransferMatrix, StrongCoupling, GapDecayRate, ConfinementCorrection, WallTheorem, SpectralBound, KDependence, InstantonEnhanced; pure consolidation of their lemmas, not reused downstream.",
+    "role": "Synthesis/capstone of the wall-breach sub-programme. Imports TransferMatrix, SU2TransferMatrix, StrongCoupling, GapDecayRate, ConfinementCorrection, WallTheorem, SpectralBound, KDependence, InstantonEnhanced; pure consolidation of their lemmas. By the code on 2026-12-26: imported by process.ProcessMillenniumConnection.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal", "gauge: TransferMatrix SU2TransferMatrix StrongCoupling GapDecayRate ConfinementCorrection WallTheorem SpectralBound KDependence InstantonEnhanced"],
     "err": {
@@ -6092,7 +6092,7 @@
     "classical_counterpart": "Clay Millennium 'Yang-Mills existence and mass gap' (Jaffe-Witten 2000) and the Osterwalder-Schrader / Wightman reconstruction theorems. WHAT DIFFERS: this is a SU(2) FINITE-LATTICE transfer-matrix computation with exact-rational (Q) eigenvalues; the OS1-5 'axioms' are verified only for the lattice correlators at fixed beta=1,2, NOT the continuum R^4 theory, NOT any compact simple G, and the continuum/thermodynamic/Lorentz limits are absent. The headline gap 289/384 is a lattice number, not the Clay constant.",
     "title": "SU(2) lattice mass-gap aggregator: bundles transfer-matrix/OS1-5/Wightman lemmas into one 'Millennium' conjunction",
     "topic": "Aggregator capstone that conjoins, via exact imports, the whole SU(2) lattice chain: transfer matrix diagonal with Bessel eigenvalues, lattice gap gap_M0>0 at beta=1,2, RG mass relation, OS1-5 verified at beta=1, and a constructed WightmanQFT with positive gap. Each conjunct is `exact <imported_lemma>`.",
-    "role": "Top-level synthesis of the Phase-B + Proof-Closure gauge stack. Imports ~30 gauge modules (CharacterTransfer, ExactMassGap, GapRatio, LatticeRG, ReflectionPositivity, TransferMatrixProof, CorrelationProof, HilbertConstruction, ProofClosure, ...). Pure re-export; no file imports it back (leaf).",
+    "role": "Top-level synthesis of the Phase-B + Proof-Closure gauge stack. Imports ~30 gauge modules (CharacterTransfer, ExactMassGap, GapRatio, LatticeRG, ReflectionPositivity, TransferMatrixProof, CorrelationProof, HilbertConstruction, ProofClosure, ...). Pure re-export. By the code on 2026-12-26: imported by process.ProcessMillenniumConnection.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.ExactMassGap", "ToS: gauge.GapRatio", "ToS: gauge.LatticeRG", "ToS: gauge.ReflectionPositivity", "ToS: gauge.ContinuumGap", "ToS: gauge.LatticeCorrelations", "ToS: gauge.LatticeOS1_Analyticity", "ToS: gauge.LatticeOS2_Regularity", "ToS: gauge.LatticeOS3_Covariance", "ToS: gauge.WightmanReconstruction", "ToS: gauge.YMLevel4Complete", "ToS: gauge.YMLevel5Complete", "ToS: gauge.IrrelevantOperators", "ToS: gauge.RGContraction", "ToS: gauge.UniversalityClass", "ToS: gauge.ContinuumCovariance", "ToS: gauge.TransferMatrixProof", "ToS: gauge.ReflectionPositiveProof", "ToS: gauge.ClusterProof", "ToS: gauge.PhaseB_Synthesis", "ToS: gauge.CorrelationProof", "ToS: gauge.CovarianceProof", "ToS: gauge.HilbertConstruction", "ToS: gauge.ProofClosure"],
     "err": {
@@ -6192,7 +6192,7 @@
     "classical_counterpart": "Clay Millennium Yang-Mills again, plus the standard lattice picture of confinement (string tension), asymptotic freedom and the continuum limit. WHAT DIFFERS: this file is unusually HONEST — it pairs positive lattice/process results with explicit NEGATIVE results (gap vanishes along RG orbit, no RG-compatible correction preserves it, tension-gap paradox at beta=8) and names continuum/infinite-volume/Lorentz as OPEN. Not a continuum proof of anything.",
     "title": "SU(2) Yang-Mills 8-level synthesis: positive AND negative (RG-wall) results, with continuum honestly OPEN",
     "topic": "Final synthesis of the SU(2) lattice chain across levels L1-L9 (non-abelian, RG contraction r->r^2, Cauchy orbits, exact RG process, gap positive at every finite stage, gap VANISHES in the continuum limit, no correction saves it, P4 reading, spectral gap |t0-t1|>0 for all rational beta). Explicitly separates what is proved from what remains open.",
-    "role": "Capstone over the L1-L8 gauge modules (TransferMatrix, SU2Group, StrongCoupling, RGFlow, NonlinearRG, ExactRGProcess, WallTheorem, ...) plus SpectralGapCorrect. Imported by YangMillsProcess.v (which reuses su2_gap_vanishes, su2_mass_gap_positive). Leaf otherwise.",
+    "role": "Capstone over the L1-L8 gauge modules (TransferMatrix, SU2Group, StrongCoupling, RGFlow, NonlinearRG, ExactRGProcess, WallTheorem, ...) plus SpectralGapCorrect. Imported by YangMillsProcess.v (which reuses su2_gap_vanishes, su2_mass_gap_positive). By the code on 2026-12-26: imported by YangMillsProcess and process.ProcessMillenniumConnection.",
     "qed": 8, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal FixedPoint", "gauge: TransferMatrix SU2TransferMatrix SU2Group StrongCoupling RGFlow SU2Synthesis HigherOrderRG PerturbationRG MassGapBound NonlinearRG ExtendedInterval LargerLattice GapMatching ExactRGProcess NonperturbativeGap MillenniumSynthesis GapDecayRate ConfinementCorrection TopologicalObstruction WallTheorem SpectralGapCorrect"],
     "err": {
@@ -6232,7 +6232,7 @@
     "classical_counterpart": "The standard (Clay/Wightman) statement 'Yang-Mills has a mass gap' = lim_{a->0} gap(a) > 0. WHAT DIFFERS: this file deliberately substitutes a DIFFERENT, weaker reading (Reading 2) — the gap PROCESS {gap_M} satisfies a finite process-mass-gap predicate (PMG1-3: uniform lower bound + Cauchy + monotone) with NO limit taken. The standard Reading 1 is explicitly left OPEN. This is a reframing of the problem statement, not a proof of the Clay version.",
     "title": "P4 reading of the SU(2) mass gap: the gap PROCESS has PMG (no continuum limit needed); Reading 1 left open",
     "topic": "Recasts 'Yang-Mills has a mass gap' as a process property: the SU(2) spectral-gap process su2_gap_process satisfies has_process_mass_gap (uniform lower bound 289/384, exponential Cauchy, monotone increase) at beta=1. Foregrounds two explicit readings and proves only the P4 one.",
-    "role": "P4/process layer atop YangMillsFinal (imported) and ProcessMassGap/SpectralGapCorrect/GapDecayRate. Defines p4_mass_gap_exists. Connects has_process_mass_gap (the generic PMG predicate) to the concrete SU(2) gap. Leaf capstone; ties the gauge wall to the project's process ontology (ProcessBounds.has_process_mass_gap).",
+    "role": "P4/process layer atop YangMillsFinal (imported) and ProcessMassGap/SpectralGapCorrect/GapDecayRate. Defines p4_mass_gap_exists. Connects has_process_mass_gap (the generic PMG predicate) to the concrete SU(2) gap. Capstone; ties the gauge wall to the project's process ontology (ProcessBounds.has_process_mass_gap). By the code on 2026-12-26: imported by process.ProcessMillenniumConnection.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "gauge: CharacterTransfer SpectralGapCorrect ProcessMassGap GapDecayRate SU2TransferMatrix YangMillsFinal"],
     "err": {
@@ -6277,7 +6277,7 @@
     "classical_counterpart": "Osterwalder-Schrader axioms OS1 (analyticity), OS2 (regularity/temperedness), OS3 (Euclidean SO(4) invariance) and the OS->Wightman reconstruction. WHAT DIFFERS: OS1-3 are replaced by FORMAL but WEAK lattice surrogates (is_lattice_analytic = ratio of polynomials with positive denominator; is_tempered = bounded; is_SO4_invariant = depends only on |x|) checked for SU(2) lattice correlators at beta=1. Not the continuum OS axioms; not the Clay theorem.",
     "title": "SU(2) mass gap 'sealed' with formal OS1-3 surrogates at beta=1; concrete value 289/384",
     "topic": "Restates the SU(2) lattice mass gap with FORMAL definitions of OS1-3 (is_lattice_analytic, is_tempered, is_SO4_invariant) plugged in, verified for the lattice correlators at beta=1, plus OS4 (reflection positivity), OS5 (cluster), the value matrix_mass_gap 1 1 0 == 289/384, and a constructed WightmanQFT.",
-    "role": "Near-duplicate capstone of YangMillsCorrected restricted to beta=1 with the formal OS1-3 surrogates foregrounded. Imports CharacterTransfer, ExactMassGap, GapRatio, the Proof modules, Formal{Analytic,Tempered,SO4}, HilbertConstruction. Leaf; no downstream importer.",
+    "role": "Near-duplicate capstone of YangMillsCorrected restricted to beta=1 with the formal OS1-3 surrogates foregrounded. Imports CharacterTransfer, ExactMassGap, GapRatio, the Proof modules, Formal{Analytic,Tempered,SO4}, HilbertConstruction. By the code on 2026-12-26: imported by process.ProcessMillenniumConnection.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "gauge: CharacterTransfer ExactMassGap GapRatio TransferMatrixProof ReflectionPositiveProof ClusterProof CorrelationProof HilbertConstruction PhaseB_Synthesis FormalAnalytic FormalTempered FormalSO4"],
     "err": {
@@ -6423,7 +6423,7 @@
     "cluster": "gauge",
     "title": "SU(2) lattice: all 5 OS axioms + Wightman reconstruction bundled; 7/7 Clay 'on the lattice'",
     "topic": "Top aggregator of the Yang-Mills programme: re-exports OS1-OS5 and Wightman reconstruction (each from its own LatticeOS*/WightmanReconstruction file) and asserts all 7 Clay requirements 'on the lattice'. Notably also contains the project's MOST EXPLICIT self-honesty lemmas (honest_caveat, what_is_proved, what_is_structural) stating exactly what is lattice-only / structural / not continuum.",
-    "role": "Apex re-export of the gauge cluster (imports LatticeOS1/2/3, LatticeCorrelations, WightmanReconstruction, YMLevel4Complete). End of the Level chain; nothing imports it. Pure consolidation + honest caveat block.",
+    "role": "Apex re-export of the gauge cluster (imports LatticeOS1/2/3, LatticeCorrelations, WightmanReconstruction, YMLevel4Complete). End of the Level chain. Pure consolidation + honest caveat block. By the code on 2026-12-26: imported by YangMillsComplete, process.ProcessMillenniumConnection and process.ProcessYMCapstone.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "gauge.CharacterTransfer ExactMassGap GapRatio ReflectionPositivity ContinuumGap LatticeCorrelations LatticeOS1_Analyticity LatticeOS2_Regularity LatticeOS3_Covariance WightmanReconstruction YMLevel4Complete"],
     "err": {

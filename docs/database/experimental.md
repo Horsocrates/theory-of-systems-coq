@@ -11,7 +11,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **Abel regularization over Q: Abel = Bernoulli, consistent with Casimir**
 
 - **Topic.** Abel-damped partial sums, geometric closed forms (half/third powers), and the consistency check that Abel regularization agrees with the Bernoulli/Casimir value in 1D and 3D.
-- **Role.** Regularization-consistency leaf of the experimental (Casimir) branch. Self-contained (QArith).
+- **Role.** Regularization-consistency leaf of the experimental (Casimir) branch. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers, CasimirProcess and ZetaNegative.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.BernoulliNumbers; ToS: experimental.ZetaNegative; ToS: experimental.CasimirProcess
 - **E/R/R.** _Elements:_ Abel-демпфированные частичные суммы; геометрические хвосты. _Roles:_ регуляризатор = роль, превращающая расходящуюся сумму в конечное Q-число. _Rules:_ abel_energy/geometric_partial; abel_and_bernoulli_agree (1D и 3D). _P4:_ расходящийся ряд не Element; РЕГУЛЯРИЗОВАННОЕ значение рационально и вычислимо (Element); согласие двух регуляризаторов = свидетельство корректности.
@@ -44,7 +44,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **Bernoulli numbers over Q: recursion, Faulhaber, zeta(-n)**
 
 - **Topic.** Rational Bernoulli numbers B0..B8 via the binomial recursion, odd Bernoulli vanish (B3=B5=B7=0), sign pattern, Faulhaber power sums, and negative-argument zeta values zeta(-0..-3).
-- **Role.** Arithmetic engine of the Casimir/zeta-regularization branch (feeds CasimirProcess, ZetaNegative, VacuumEnergy). Self-contained (QArith).
+- **Role.** Arithmetic engine of the Casimir/zeta-regularization branch (feeds CasimirProcess, ZetaNegative, VacuumEnergy). Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence and stdlib.Combinatorics.
 - **Counts.** Qed 37 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, List, PeanoNat; ToS: stdlib.Combinatorics; ToS: SeriesConvergence; ToS: CauchyReal; ToS: MonotoneConvergence
 - **E/R/R.** _Elements:_ рациональные числа Бернулли B_n; биномы/факториалы. _Roles:_ B_n как коэффициенты-роли в Фаульхабере и zeta(-n). _Rules:_ биномиальная рекурсия Бернулли; нечётные B=0; zeta_neg n = −B⁺_{n+1}/(n+1), где B⁺₁ = +1/2 (bernoulli_plus); при n ≥ 1 это −B_{n+1}/(n+1). _P4:_ каждое B_n — точное Q-число (Element); расходящиеся степенные суммы — role-limit, регуляризованные через B_n.
@@ -79,7 +79,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **Casimir energy as a Bernoulli/zeta process: raw sum diverges, regularized value is rational**
 
 - **Topic.** Casimir energies in 1D/3D as rational multiples of zeta(-3); the raw vacuum sum diverges (exceeds 1000), the regularized Casimir value is exactly rational; sign/force (1D negative, 3D positive, attractive), the 240/720 factors, and dimensional vanishing at d=5,9.
-- **Role.** Flagship of the experimental Casimir branch; consumes BernoulliNumbers, parallels VacuumEnergy. Self-contained (QArith).
+- **Role.** Flagship of the experimental Casimir branch; consumes BernoulliNumbers, parallels VacuumEnergy. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers and ZetaNegative.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.BernoulliNumbers; ToS: experimental.ZetaNegative
 - **E/R/R.** _Elements:_ моды вакуума; сырая энергия (расходящаяся); регуляризованная энергия Казимира. _Roles:_ регуляризация = роль; zeta(-3)/Бернулли как источник конечного значения. _Rules:_ casimir = рацио·zeta(-3); raw_energy diverges; casimir_is_bernoulli; force attractive. _P4:_ сырая сумма мод — role-limit (расходится, >1000); значение Казимира — РАЦИОНАЛЬНЫЙ Element через Бернулли; дивергенция дисциплинирована правилом.
@@ -115,7 +115,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **3D Coulomb on a lattice: hydrogen spectrum as a process, honest about degeneracy**
 
 - **Topic.** Scaled 3D Coulomb energies with a centrifugal term, the hydrogen limit, the n^2 degeneracy as a sum, energy ordering by angular momentum, convergence of the s-wave, ionization, and an explicit honest limitation that accidental degeneracy is only partial on the lattice.
-- **Role.** Atomic leaf (3D Coulomb) of the experimental branch; parallels CoulombTower. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
+- **Role.** Atomic file (3D Coulomb) of the experimental branch; parallels CoulombTower. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence and CoulombTower; imported by LambShiftTower, linalg.EigenvalueSynthesis and linalg.IonizationThreshold.
 - **Counts.** Qed 50 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.CoulombTower
 - **E/R/R.** _Elements:_ масштабированные энергии 3D-Кулона; центробежный член l(l+1). _Roles:_ предел сетки = роль (водородный спектр); вырождение n² как роль-кратность. _Rules:_ scaled_energy_3d; hydrogen_limit_3d; degeneracy_sum = n²; energy_ordering по l. _P4:_ конечная сетка точна (Element); водородный спектр — role-limit процесса (degeneracy_is_cauchy → 0); ПОЛНОЕ (случайное) вырождение НЕ воспроизводится — честное ограничение.
@@ -151,7 +151,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **Coulomb tower over Q: hydrogen spectrum as a convergent diagonalization process**
 
 - **Topic.** A grid Coulomb Hamiltonian with kinetic/Coulomb coefficients, optimal grid length, scaled energies, the hydrogen limit matching textbook -1/n^2 with positive but decreasing deviation, ionization, and explicit diagonal-limitation honesty.
-- **Role.** Atomic leaf (1D Coulomb tower); parallels CoulombFull3D. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
+- **Role.** Atomic file (1D Coulomb tower); parallels CoulombFull3D. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence and SeriesConvergence; imported by CoulombFull3D, LambShiftTower, linalg.EigenvalueSynthesis and linalg.IonizationThreshold.
 - **Counts.** Qed 42 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence
 - **E/R/R.** _Elements:_ сеточный гамильтониан Кулона; диагональные энергии. _Roles:_ башня сеток = роль (водородный предел); оптимальная длина сетки. _Rules:_ diag_energy; scaled_energy; hydrogen_limit; deviation_decreases. _P4:_ каждая сетка конечна и точна (Element); водородный спектр — role-limit (convergence_uniform); диагональная аппроксимация имеет честную ошибку.
@@ -185,7 +185,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **Lamb-shift tower over Q: honest that the splitting is a lattice artifact, not QED**
 
 - **Topic.** 2S/2P energies and their splitting as a convergent process; the splitting is order-one and nonzero, but the file explicitly argues it is an artifact of breaking accidental degeneracy on the diagonal lattice — the off-diagonal coupling that would give the real Lamb shift is zero.
-- **Role.** Atomic leaf (Lamb shift) with an explicit honest-assessment; phase-3 experimental. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
+- **Role.** Atomic file (Lamb shift) with an explicit honest-assessment; phase-3 experimental. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, CoulombFull3D and CoulombTower; imported by process.ProcessLambShiftConnection.
 - **Counts.** Qed 42 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.CoulombTower; ToS: experimental.CoulombFull3D
 - **E/R/R.** _Elements:_ энергии 2S/2P; расщепление как процесс. _Roles:_ расщепление = роль; но здесь — АРТЕФАКТ снятия случайного вырождения, не физический сдвиг Лэмба. _Rules:_ energy_2S/2P; lamb_splitting; off_diagonal_is_zero; splitting_artifact_not_lamb_shift. _P4:_ конечные энергии (Element); расщепление сходится, но честно помечено как артефакт — нужен вне-диагональный член (full_hamiltonian_needed).
@@ -249,7 +249,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **Two-particle lattice over Q: tensor index, nuclear attraction, electron repulsion**
 
 - **Topic.** A two-particle Coulomb lattice: the product dimension (quadratic in grid), an injective flatten index, nuclear potential at center, electron repulsion (same-site/adjacent), and per-particle kinetic energy.
-- **Role.** Atomic-composition infrastructure (two-electron). Self-contained (QArith).
+- **Role.** Atomic-composition infrastructure (two-electron). Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence and SeriesConvergence.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence
 - **E/R/R.** _Elements:_ двухчастичное пространство (тензор); индекс flatten. _Roles:_ flatten = роль-кодирование пары в один индекс; потенциалы как роли. _Rules:_ two_particle_dim = K²; flatten_injective; nuclear/repulsion потенциалы. _P4:_ конечная двухчастичная сетка (Element); размерность растёт квадратично.
@@ -279,7 +279,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **Vacuum energy dissolved over Q: raw ZPE diverges, regularized value is rational (no infinity)**
 
 - **Topic.** Zero-point energy in 1D/3D as half a power sum: the raw vacuum energy is increasing and NOT Cauchy (diverges), but it equals the Casimir/Bernoulli rational value after regularization; 'the vacuum-energy problem is dissolved' and 'no infinity' are proven.
-- **Role.** Companion to CasimirProcess; the 'problem dissolution' statement of the vacuum branch. Self-contained (QArith). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities.
+- **Role.** Companion to CasimirProcess; the 'problem dissolution' statement of the vacuum branch. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers, CasimirProcess and ZetaNegative.
 - **Counts.** Qed 44 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.BernoulliNumbers; ToS: experimental.ZetaNegative; ToS: experimental.CasimirProcess
 - **E/R/R.** _Elements:_ нулевая энергия (ZPE) 1D/3D; половина степенной суммы. _Roles:_ регуляризация = роль; Казимир/Бернулли как конечное значение. _Rules:_ zpe = ½·power_sum; vacuum_not_cauchy (расходится); vacuum_casimir; no_infinity. _P4:_ сырая ZPE — role-limit (НЕ Коши, расходится); регуляризованное значение — РАЦИОНАЛЬНЫЙ Element; «проблема вакуумной энергии РАСТВОРЕНА» — теорема (vein C).
@@ -317,7 +317,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **Negative-argument zeta over Q: zeta(-n) via Bernoulli, trivial zeros, finite vs divergent**
 
 - **Topic.** zeta(-4..-8) via Bernoulli, the trivial zeros at -2,-4,-6,-8 (from odd Bernoulli vanishing), Faulhaber power sums, the contrast that naive natural/cube sums diverge while zeta(-1),zeta(-3) are finite, and that zeta(-1),zeta(-3) are nonzero.
-- **Role.** Companion to BernoulliNumbers; the trivial-zeros leaf. Self-contained (QArith).
+- **Role.** Companion to BernoulliNumbers; the trivial-zeros file. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers and zeta.ZetaProcess; imported by AbelRegularization, CasimirProcess and VacuumEnergy.
 - **Counts.** Qed 32 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.BernoulliNumbers; ToS: zeta.ZetaProcess
 - **E/R/R.** _Elements:_ значения zeta(-n); числа Бернулли B_{n+1}. _Roles:_ тривиальный нуль = роль (zeta(-2k)=0 из B_odd=0); регуляризованное конечное значение. _Rules:_ zeta_neg n = −B_{n+1}/(n+1); trivial_zero_at_2/4/6/8; naive_sum_diverges vs zeta_neg_finite. _P4:_ наивные суммы — role-limit (расходятся); zeta(-n) — конечный Element через Бернулли; тривиальные нули — точные рациональные нули.

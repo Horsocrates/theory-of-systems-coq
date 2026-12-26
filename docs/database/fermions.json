@@ -6,7 +6,7 @@
     "classical_counterpart": "The lattice Dirac operator, fermion doubling, the massless zero mode and chirality are standard lattice gauge theory; here only a small Q instance — NOT a derivation of the physical Dirac equation.",
     "title": "Dirac operator on a graph over Q: zero mode, mass gap, doublers",
     "topic": "Squared Dirac eigenvalue and fermion propagator on a graph, the massless zero mode, a massive gap, heavy doublers, chirality from L2, Dirac antisymmetry, and an N=4 spectrum check.",
-    "role": "Leaf of the fermions (SM-from-graph) branch. Self-contained (QArith). SM-from-distinction is OVER-BRANDED. June 2026 rollback: 2 True-stubs (chirality_from_L2, dirac_antisymmetric) REMOVED — need spinor structure; replaced by GENERAL bounds eigenvalue_sq_nonneg / eigenvalue_gap_general (m^2 <= E^2 at ALL momenta) / propagator_positive.",
+    "role": "File of the fermions (SM-from-graph) branch. Self-contained (QArith). SM-from-distinction is OVER-BRANDED. June 2026 rollback: 2 True-stubs (chirality_from_L2, dirac_antisymmetric) REMOVED — need spinor structure; replaced by GENERAL bounds eigenvalue_sq_nonneg / eigenvalue_gap_general (m^2 <= E^2 at ALL momenta) / propagator_positive. By the code on 2026-12-26: no ToS imports; imported by HiggsDiagnostic.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
@@ -41,7 +41,7 @@
     "classical_counterpart": "Gauge and self-energy loop corrections to the Higgs mass (positive gauge, sign structure) are standard radiative-correction bookkeeping; here only small Q sign computations.",
     "title": "Gauge loops over Q: Higgs mass corrections (signs)",
     "topic": "A 4-mode gauge loop sum, gauge and self-energy contributions to the Higgs mass, the total correction and its sign, with gauge positive and top negative.",
-    "role": "Leaf of the fermions/Higgs-correction branch (with TopLoop, HiggsDiagnostic). Self-contained.",
+    "role": "File of the fermions/Higgs-correction branch (with TopLoop, HiggsDiagnostic). By the code on 2026-12-26: imports TopLoop; imported by HiggsDiagnostic.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa", "ToS: fermions.TopLoop"],
     "err": {
@@ -73,7 +73,7 @@
     "classical_counterpart": "That the top loop drives the Higgs mass-squared negative (hierarchy/naturalness bookkeeping) and gauge loops drive it positive is standard; here a small Q diagnostic.",
     "title": "Higgs diagnostic over Q: top drives negative, gauge positive",
     "topic": "The top loop drives the Higgs mass-squared negative, gauge drives positive, the total correction positive, a finite propagator, the mass hierarchy, Dirac spectrum from the graph, and Yukawa from L2.",
-    "role": "Diagnostic leaf of the fermions/Higgs branch. Self-contained. June 2026 rollback: 2 True-stubs (dirac_spectrum_from_graph, yukawa_from_L2) REMOVED; replaced by re-statements of the real general facts: dirac_gap_at_all_momenta, yukawa_ratio_law.",
+    "role": "Diagnostic leaf of the fermions/Higgs branch. June 2026 rollback: 2 True-stubs (dirac_spectrum_from_graph, yukawa_from_L2) REMOVED; replaced by re-statements of the real general facts: dirac_gap_at_all_momenta, yukawa_ratio_law. By the code on 2026-12-26: imports DiracOnGraph, GaugeLoops, TopLoop and YukawaCoupling.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa", "ToS: fermions.DiracOnGraph", "ToS: fermions.YukawaCoupling", "ToS: fermions.TopLoop", "ToS: fermions.GaugeLoops"],
     "err": {
@@ -104,7 +104,7 @@
     "classical_counterpart": "The top-quark loop correction to the Higgs mass (proportional to N_c colors, negative) is a standard one-loop result; here only a small Q instance.",
     "title": "Top loop over Q: color-factor correction to the Higgs mass",
     "topic": "The number of colors N_c, a 4-mode top loop sum, the Higgs mass-squared correction, tree mass, the loop positive then the correction negative, growth with N_c, and the need for gauge loops.",
-    "role": "Leaf of the fermions/Higgs-correction branch. Self-contained. June 2026 rollback: 2 True-stubs (grows_with_N — no N-parametric sum exists; need_gauge) REMOVED; replaced by loop_sum_decreasing_in_mass (DECOUPLING, general, via Qdiv_lt_pos) + top_alone_negative_mass (tree+top = -3/8 < 0 — the quantitative 'need gauge').",
+    "role": "File of the fermions/Higgs-correction branch. Self-contained. June 2026 rollback: 2 True-stubs (grows_with_N — no N-parametric sum exists; need_gauge) REMOVED; replaced by loop_sum_decreasing_in_mass (DECOUPLING, general, via Qdiv_lt_pos) + top_alone_negative_mass (tree+top = -3/8 < 0 — the quantitative 'need gauge'). By the code on 2026-12-26: no ToS imports; imported by GaugeLoops and HiggsDiagnostic.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {
@@ -139,7 +139,7 @@
     "classical_counterpart": "That the top Yukawa coupling is ~1 and dominates the fermion mass spectrum (bottom negligible) is standard SM phenomenology; here a small Q instance with 'Yukawa from L2'.",
     "title": "Yukawa coupling over Q: top dominance",
     "topic": "Top/bottom Yukawa values as DATA inputs, dominance arithmetic, mass = y·v. June 2026: yukawa_is_L2:True REMOVED; added GENERAL mass_ratio_is_yukawa_ratio (v cancels) and yukawa_values_are_data (any 0<y<1/10 satisfies the same dominance facts — values are data-selected).",
-    "role": "Leaf of the fermions branch (mass generation). June 2026 honesty rollback: 'mass hierarchy FROM distinction-graph' RETIRED — y_top=1, y_bottom=1/40 are hardcoded observation-shaped inputs; proven content = dominance/ratio arithmetic GIVEN the inputs + the general ratio law + value-underdetermination. Self-contained.",
+    "role": "File of the fermions branch (mass generation). June 2026 honesty rollback: 'mass hierarchy FROM distinction-graph' RETIRED — y_top=1, y_bottom=1/40 are hardcoded observation-shaped inputs; proven content = dominance/ratio arithmetic GIVEN the inputs + the general ratio law + value-underdetermination. Self-contained. By the code on 2026-12-26: no ToS imports; imported by HiggsDiagnostic.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa"],
     "err": {

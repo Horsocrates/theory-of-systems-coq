@@ -169,7 +169,7 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 **The category of setoids (the cluster's base category)**
 
 - **Topic.** Setoid (carrier + equivalence), SetoidMor (equality-respecting maps), identity/composition, morphism equality, SetoidCat as a Category, and the discrete-setoid embedding of types.
-- **Role.** Foundational base of the whole category cluster (a constructive set-like topos). Self-contained.
+- **Role.** Foundational base of the whole category cluster (a constructive set-like topos). By the code on 2026-12-26: imports stdlib.Category.
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
 - **Imports.** ToS: stdlib.Category
 - **E/R/R.** _Elements:_ сетоиды (носитель + эквивалентность); сетоид-морфизмы. _Roles:_ SetoidCat как базовая категория множеств-с-равенством; дискретный сетоид как роль-вложение типов. _Rules:_ setoid_id/comp; SetoidMorEq покомпонентно; SetoidCat — категория. _P4:_ сетоид-равенство = конструктивная интенсиональная идентичность (ToS); основа без классики.

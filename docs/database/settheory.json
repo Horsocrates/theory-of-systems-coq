@@ -55,7 +55,7 @@
     "classical_counterpart": "The Cantor-Bendixson derivative, perfect/scattered sets, and CB rank are classical descriptive set theory; NEW is only formalizing the derivative as an iterable RULE over Q-point-sets (CB_iter, CB_omega) with a concrete scattered finite set worked out, axiom-free.",
     "title": "Cantor-Bendixson derivative as an iterable rule; perfect vs scattered over Q",
     "topic": "Isolated/accumulation points, the CB derivative CB_deriv, its finite and omega iterations, perfect and scattered predicates, the empty set perfect, a concrete finite scattered set (its derivative empties), and an ordinal CB step.",
-    "role": "Descriptive set theory over Q-point-sets. Self-contained (QArith/Qabs).",
+    "role": "Descriptive set theory over Q-point-sets. Standard library: QArith/Qabs. By the code on 2026-12-26: imports foundation.Ordinal.",
     "qed": 35, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Bool, Lqa", "ToS: foundation.Ordinal"],
     "err": {
@@ -155,7 +155,7 @@
     "classical_counterpart": "Cardinal comparability and Schroeder-Bernstein are classical; NEW is proving cardinal antisymmetry (injects both ways => bijects) WITHOUT the Axiom of Choice, and deliberately NOT proving surjection->injection (which IS exactly AC) — vein B, the AC-localization made explicit.",
     "title": "Cardinality without choice: Schroeder-Bernstein yes, surjection->injection (=AC) refused",
     "topic": "injects/surjects/bijects as a preorder; cardinal_antisym (mutual injection => bijection, i.e. Schroeder-Bernstein) WITHOUT AC; no_maximal_cardinality. The converse surjection->injection (exactly AC) is deliberately omitted.",
-    "role": "Vein B flagship (no-AC cardinality). Pairs with ChoicePriceMap (which audits its axiom price = PL3_L4). Self-contained.",
+    "role": "Vein B flagship (no-AC cardinality). Pairs with ChoicePriceMap (which audits its axiom price = PL3_L4). By the code on 2026-12-26: imports SchroederBernstein_ERR, ToS_Axioms and CantorTheoremGeneral.",
     "qed": 21, "admitted": 0, "axioms": 2,
     "imports": ["ToS: SchroederBernstein_ERR", "ToS: settheory.CantorTheoremGeneral", "ToS: ToS_Axioms"],
     "err": {
@@ -357,7 +357,7 @@
     "classical_counterpart": "Kruskal's tree theorem (finite trees are well-quasi-ordered by embedding) is classical and proof-theoretically strong; NEW: only restricted/structured cases (depth-0, chains, growing, forks, depth-1) proven directly, with the full statement stated and tied to L5. ",
     "title": "Kruskal tree theorem: structured wqo cases + L5 link",
     "topic": "Well-quasi-order of finite trees on structured subfamilies: depth-0, chains, monotone-growing, forks, depth-1 (grows with children count); the full Kruskal statement as a Prop, and L5_from_kruskal tying it to the L5 constitutive order.",
-    "role": "Kruskal at the structured/Element side. Builds on FiniteTreeEmbedding. Ties wqo to L5. Self-contained.",
+    "role": "Kruskal at the structured/Element side. Builds on FiniteTreeEmbedding. Ties wqo to L5. By the code on 2026-12-26: imports FiniteTreeEmbedding and KruskalTree.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, Lia, Bool, PeanoNat", "ToS: settheory.FiniteTreeEmbedding", "ToS: settheory.KruskalTree"],
     "err": {
@@ -399,7 +399,7 @@
     "classical_counterpart": "Kruskal's tree theorem and the no-infinite-descent / monotone-subsequence machinery are classical; NEW: nothing beyond a direct constructive treatment of the building blocks (chains, forks, monotone subsequences, min-selection, no infinite descent on nat).",
     "title": "Kruskal building blocks: monotone subsequences, no infinite descent on nat",
     "topic": "wqo and monotone-subsequence definitions; chain and fork embedding families with monotone witnesses; composition of strictly-increasing maps; seq_min and the no-infinite-descent lemma for nat; wqo of Nat.le; Kruskal for chains and forks.",
-    "role": "Kruskal infrastructure (subsequence/descent machinery). Self-contained.",
+    "role": "Kruskal infrastructure (subsequence/descent machinery). By the code on 2026-12-26: imports FiniteTreeEmbedding.",
     "qed": 19, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, Lia, Bool, PeanoNat, Arith, Wf_nat", "ToS: settheory.FiniteTreeEmbedding"],
     "err": {
@@ -439,7 +439,7 @@
     "classical_counterpart": "The well-ordering theorem is equivalent to AC; NEW is showing that SPECIFIC structured carriers (nat, the ToS Level hierarchy) are well-orderable WITHOUT choice, via their intrinsic depth/structure — vein B, well-ordering for free where the structure provides it.",
     "title": "Structural well-orders without choice: nat and the Level hierarchy",
     "topic": "level_depth is injective and order-reflecting, the Level order is total; well_orders/well_orderable defined; nat and Level are well-orderable from their intrinsic structure (no choice). The general well-ordering theorem (= AC) is not claimed.",
-    "role": "Vein B (no-AC well-ordering where structure permits). Ties to the ToS Level hierarchy. Self-contained.",
+    "role": "Vein B (no-AC well-ordering where structure permits). Ties to the ToS Level hierarchy. By the code on 2026-12-26: imports TheoryOfSystems_Core_ERR and foundation.TransfiniteInductionLevel.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Wf_nat, PeanoNat, Lia", "ToS: TheoryOfSystems_Core_ERR", "ToS: foundation.TransfiniteInductionLevel"],
     "err": {

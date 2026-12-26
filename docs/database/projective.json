@@ -6,7 +6,7 @@
     "classical_counterpart": "Inverse/projective limits in topology and category theory are classical; NEW is the unifying observation that ToS's Cauchy reals, quantum states, level hierarchy, intervals AND Banach iterations are ALL instances of one projective (P4) system — and that this is why P4 avoids the actual-infinity paradoxes.",
     "title": "Everything is a projective system: Cauchy reals, Q-states, levels, intervals, Banach — one P4 framing",
     "topic": "Connection theorems showing the major ToS process-constructions are projective: Cauchy sequences are projective-compatible, the Q-tower is complete, quantum states/normalization are projective observables, the level hierarchy and nested intervals are projective systems, Banach iterations are projective-Cauchy, and cauchy_banach_measure_facts / pm_total_same_all_stages.",
-    "role": "Synthesis hub of the projective branch (vein C): unifies CauchyReal, QState, Level, Banach under one projective umbrella. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): ToS: projective modules (local).",
+    "role": "Synthesis hub of the projective branch (vein C): unifies CauchyReal, QState, Level, Banach under one projective umbrella. Imports note (hand-written, moved from the imports field 2026-12-23): ToS: projective modules (local). By the code on 2026-12-26: imports 15 files, among them CauchyReal, Completeness, FixedPoint, LinearAlgebra, Measure, MonotoneConvergence.",
     "qed": 22, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: SeriesConvergence", "ToS: FixedPoint", "ToS: Completeness", "ToS: stdlib.MetricSpace", "ToS: MonotoneConvergence", "ToS: Measure", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower", "ToS: projective.ProcessOperator", "ToS: projective.ProcessMeasure"],
     "err": {
@@ -42,7 +42,7 @@
     "classical_counterpart": "Finitely-additive measures, refinement of partitions, and integration as a limit of step functions are classical; NEW is the P4/projective framing of measure as a refinement PROCESS with consistent totals — explicitly excluding Banach-Tarski (no non-measurable choice paradoxes).",
     "title": "Measure as a process over Q: refinement system, consistent totals, no Banach-Tarski",
     "topic": "Finite measures with cells and totals, uniform/point measures, pair-summing under dyadic refinement preserving the total, a compatible ProcessMeasure with constant total, stage integrals (monotone, scale, Lipschitz, Cauchy), finite additivity, and an explicit no_banach_tarski.",
-    "role": "Measure/integration leaf of the projective branch (vein C). Self-contained (QArith).",
+    "role": "Measure/integration file of the projective branch (vein C). Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, Measure, SeriesConvergence and ProjectiveSystem; imported by ConnectionTheorems.",
     "qed": 32, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Qminmax, ZArith, Lqa, Lia, List", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: SeriesConvergence", "ToS: Measure", "ToS: projective.ProjectiveSystem"],
     "err": {
@@ -78,7 +78,7 @@
     "classical_counterpart": "Linear operators on Hilbert space, the CCR [x,p]=i, unbounded position/momentum, and the operator algebra are standard QM; NEW only as a projective/process formalization over Q where operators act stagewise and unboundedness is a role-limit.",
     "title": "Operators as processes over Q: CCR, unbounded position/momentum, operator algebra",
     "topic": "Process operators with apply/eq/zero/id/scale/add, observables as process operators, position (unbounded, symmetric) and momentum (unbounded) operators, the commutator (antisymmetric, linear, Jacobi), CCR structure, position-momentum non-commutation, bounded operators, and id_bounded_again.",
-    "role": "Operator-theory leaf of the projective branch; parallels linalg/QObservable. Self-contained (QArith). Dec 2026: three lemmas that stated 0 = 0 or True (commutator_antisym_obs, position_momentum_noncommuting, tobs_is_process_op) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that.",
+    "role": "Operator-theory file of the projective branch; parallels linalg/QObservable. Standard library: QArith. Dec 2026: three lemmas that stated 0 = 0 or True (commutator_antisym_obs, position_momentum_noncommuting, tobs_is_process_op) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that. By the code on 2026-12-26: imports 9 files, among them CauchyReal, LinearAlgebra, ProcessGeneral, SeriesConvergence, linalg.BasisAndMatrices, linalg.InnerProductSpace; imported by ConnectionTheorems and ProjectiveStrengthened.",
     "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Qminmax, ZArith, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral", "ToS: SeriesConvergence", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower"],
     "err": {
@@ -115,7 +115,7 @@
     "classical_counterpart": "The projective (inverse) limit of a metric/Frechet system and the Banach fixed-point principle on it are classical; NEW is the explicit Q construction where the Frechet partial distances are Cauchy, the limit element converges stagewise, and the Banach principle is proven on the projective system itself.",
     "title": "Projective limit over Q: Frechet metric system, stagewise convergence, Banach on the limit",
     "topic": "Metric projective systems with non-expanding projections, a per-stage and Frechet (weighted-sum) distance proven to be a metric, Cauchy/convergence in the projective sense, the limit element converging downward, projective contractions with a Banach principle and unique fixed point, and Q/QVec towers as instances.",
-    "role": "Core construction of the projective branch; consumed by ConnectionTheorems, QuantumTower. Self-contained (QArith). Dec 2026: four lemmas that stated 0 = 0 (Q_is_metric_proj_sys, QVec_tower_is_metric_proj_sys, P4_limit_as_process, cauchy_seq_in_const_tower) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that.",
+    "role": "Core construction of the projective branch; consumed by ConnectionTheorems, QuantumTower. Standard library: QArith. Dec 2026: four lemmas that stated 0 = 0 (Q_is_metric_proj_sys, QVec_tower_is_metric_proj_sys, P4_limit_as_process, cauchy_seq_in_const_tower) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that. By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, SeriesConvergence and ProjectiveSystem.",
     "qed": 35, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, List", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: SeriesConvergence", "ToS: projective.ProjectiveSystem"],
     "err": {
@@ -158,7 +158,7 @@
     "classical_counterpart": "Strengthened/auxiliary projective-system lemmas; standard once ProjectiveSystem/ProjectiveLimit are in place.",
     "title": "Projective system, strengthened: finite-stage elements, commutators, unbounded spectra",
     "topic": "Strengthening lemmas: the constant Q-system projection is identity, P4 projective elements are finite at each stage and compatible, constant processes are projective elements, the self-commutator is zero, position spectrum is unbounded with growing eigenvalues, and norm-boundedness at stages.",
-    "role": "Auxiliary strengthening leaf for the projective branch. Self-contained (QArith). June 2026 wave-4 tail: inject_nat_succ_increases was the vacuous exists lambda == inject_Z n (never stated growth) -> strict monotone growth inject_Z n < inject_Z (S n).",
+    "role": "Auxiliary strengthening leaf for the projective branch. Standard library: QArith. June 2026 wave-4 tail: inject_nat_succ_increases was the vacuous exists lambda == inject_Z n (never stated growth) -> strict monotone growth inject_Z n < inject_Z (S n). By the code on 2026-12-26: imports LinearAlgebra, ProcessOperator, ProjectiveLimit, ProjectiveSystem and QuantumTower.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower", "ToS: projective.ProcessOperator", "ToS: LinearAlgebra"],
     "err": {
@@ -192,7 +192,7 @@
     "classical_counterpart": "The category of projective (inverse) systems with objects, morphisms, identity/composition/associativity, products, and the inverse limit is classical category theory; NEW is the explicit Q/QVec instantiation casting CauchyReal, the level tower, intervals and fixed points as projective elements (the P4 projective principle).",
     "title": "The projective system as a category over Q: objects, morphisms, products, towers; P4 principle",
     "topic": "Projective systems and elements with a setoid equality, observe_at, projective morphisms with identity/composition/associativity, constant/trivial/product/shift systems, the Q-tower and Cauchy-as-projective-element, truncations, an InfVec type with stable nth, interval/level towers as projective, fixed points as projective elements, and the P4_projective_principle.",
-    "role": "Root/definitional file of the projective branch (vein C); every other projective file builds on it. Self-contained (QArith).",
+    "role": "Root/definitional file of the projective branch (vein C); every other projective file builds on it. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, LinearAlgebra and ProcessGeneral.",
     "qed": 41, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral"],
     "err": {
@@ -229,7 +229,7 @@
     "classical_counterpart": "Hilbert space as a completion/inverse limit of finite-dimensional spaces, with Cauchy-Schwarz and self-adjoint observables, is standard; NEW only as the explicit Q 'tower' with a capped truncation metric making the QM Hilbert space a projective process.",
     "title": "Quantum tower over Q: Hilbert space as a projective process with a capped metric",
     "topic": "A capped truncation distance on QVec (a metric: nonneg, sym, triangle, bounded), infinite vectors with stable nth, tower inner products and norms, normalizability, tower Cauchy-Schwarz, tower quantum states and observables (self-adjoint), eigenstates, and that the QVec tower is a projective system.",
-    "role": "Quantum-Hilbert leaf of the projective branch; uses ProjectiveSystem/Limit. Self-contained (QArith). Dec 2026: two lemmas that stated 0 = 0 (normalizable_sub_system, eigen_norm_sq_observation) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that.",
+    "role": "Quantum-Hilbert file of the projective branch; uses ProjectiveSystem/Limit. Standard library: QArith. Dec 2026: two lemmas that stated 0 = 0 (normalizable_sub_system, eigen_norm_sq_observation) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that. By the code on 2026-12-26: imports 10 files, among them CauchyReal, LinearAlgebra, MonotoneConvergence, ProcessGeneral, SeriesConvergence, linalg.BasisAndMatrices; imported by ConnectionTheorems, ProcessOperator and ProjectiveStrengthened.",
     "qed": 33, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List, PeanoNat", "ToS: CauchyReal", "ToS: LinearAlgebra", "ToS: ProcessGeneral", "ToS: SeriesConvergence", "ToS: MonotoneConvergence", "ToS: stdlib.MetricSpace", "ToS: linalg.InnerProductSpace", "ToS: linalg.BasisAndMatrices", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit"],
     "err": {
