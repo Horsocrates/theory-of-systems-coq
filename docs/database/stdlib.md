@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**424 files / 5495 Qed.** Score distribution: s5=1 / s4=21 / s3=77 / s2=187 / s1=130 / s0=8
+**421 files / 5457 Qed.** Score distribution: s5=1 / s4=21 / s3=77 / s2=185 / s1=129 / s0=8
 
 ---
 
@@ -917,50 +917,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Вычислимая (list Q + vm_compute) форма рекуррентности Чебышёва для характеристических многочленов тридиагональных матриц, с конкретной проверкой моничности/целочисленности/степени K=2..6.
 > _Caveat:_ Полностью классика (спектр path-графа = многочлены Чебышёва). Над ℚ, без R. КОНЕЧНАЯ выборка K=2..6 — общая формула не доказана. Тождество рекуррентность=det НЕ установлено (det не определён). Связка с π/cos — комментарий, не теорема (риск оверклейма в заголовке «WHY π appears in matrix spectra»).
-
----
-
-## #1108 - `src/stdlib/ChernNumber.v` - score 2 (methods)
-
-**Chern number as parity of negative plaquette overlaps (4-plaquette toy phase diagram)**
-
-- **Topic.** A fully computable toy: a sign detector is_neg on ℚ via Qnum, a 4-plaquette overlap model with fixed thresholds 0,2,2,4 parameterised by mass m, the count of negative overlaps, and a classifier 'topological ⟺ that count is odd', verified at m=−1,1/2,1,3,5.
-- **Role.** Self-contained over Stdlib QArith/PeanoNat/Bool; no ToS imports. A pedagogical companion to BlochHamiltonian giving a discrete 'Berry plaquette' picture; nothing downstream reuses its definitions.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa PeanoNat Bool
-- **E/R/R.** _Elements:_ конкретные массы m∈ℚ; знаки перекрытий на 4 плакетах; счётчик count_negatives∈ℕ. _Roles:_ is_topological = роль «классификатор фазы» (чётность); count_negatives = роль «дискретный инвариант» (число инверсий зон). _Rules:_ плакетное перекрытие plaquette_overlap m i = m − threshold_i; топологично ⟺ Nat.odd(count_negatives m). _P4:_ инвариант = чётность КОНЕЧНОГО счёта (4 плакета) — чисто Element-сторона, всё решается reflexivity; пороги 0,2,2,4 заданы руками как модель 2-зонного изолятора, а не получены из кривизны Берри; «число Чёрна» — имя для чётности, не интеграл.
-- **Classical counterpart.** Classical: the lattice Chern number (Fukui–Hatsugai–Suzuki) as a sum of Berry plaquette phases, with parity of band-inversion crossings distinguishing trivial/topological phases of a 2-band Chern insulator. DIFFERS here: there is no Berry connection or curvature — 'overlap' is a hand-set linear function m−threshold, the invariant is the PARITY of a 4-term negative-count, and all 'phases' are reflexivity checks at chosen masses. It captures the slogan, not the construction.
-- **Tags.** physics, topology, chern, parity, berry-phase, toy-model, computable, methods
-
-**Lemmas (17):**
-
-| name | kind | role |
-|---|---|---|
-| `is_neg` | Definition | детектор знака: 1 если Qnum x отрицателен, иначе 0 |
-| `is_neg_positive` | Lemma | is_neg (3/4) = 0 |
-| `is_neg_negative` | Lemma | is_neg (−1/2) = 1 |
-| `is_neg_zero` | Lemma | is_neg 0 = 0 (ноль не отрицателен) |
-| `plaquette_overlap` | Definition | перекрытие на плакете i = m − threshold_i (пороги 0,2,2,4) |
-| `count_negatives` | Definition | число отрицательных перекрытий среди 4 плакетов |
-| `count_neg_m1` | Lemma | count_negatives 1 = 3 |
-| `count_neg_m3` | Lemma | count_negatives 3 = 1 |
-| `count_neg_mn1` | Lemma | count_negatives (−1) = 4 |
-| `count_neg_m5` | Lemma | count_negatives 5 = 0 |
-| `is_topological` | Definition | классификатор: топологично ⟺ Nat.odd(count_negatives m) |
-| `topological_m1` | Lemma | m=1 топологично (3 нечётно) |
-| `topological_m3` | Lemma | m=3 топологично (1 нечётно) |
-| `trivial_mn1` | Lemma | m=−1 тривиально (4 чётно) |
-| `trivial_m5` | Lemma | m=5 тривиально (0 чётно) |
-| `phase_transition_at_m0` | Lemma | скачок счёта 4→3 при переходе m через 0 (−1/2 ↦ 1/2) |
-| `sign_parity_four_masses` | Theorem | ★ сводка фаз: m=1,3 топологичны; m=5→0, m=−1→4 негативов |
-
-**Key lemmas (deep):**
-
-- **`is_topological`** - Ядро файла: топологичность определена как ЧЁТНОСТЬ числа отрицательных плакетных перекрытий. Это корректная дискретная интуиция «число Чёрна меняется на 1 при каждой инверсии зоны, и его чётность различает фазы» — но реализованная на жёстко вшитой 4-плакетной модели с порогами 0,2,2,4, а не на настоящей решёточной кривизне Берри (произведение перекрытий по плакету, формула Фукуи–Хатсугаи). «Число Чёрна» здесь — псевдоним чётности счёта, без интеграла. _(chern, parity, band-inversion, toy-model)_
-- **`phase_transition_at_m0`** - Содержательнее прочих: показывает дискретный скачок инварианта (4→3 негатива) при переходе массы m через порог 0 — модельный аналог топологического фазового перехода при закрытии щели. Снова: всё через reflexivity на конкретных m; переход «виден» только потому, что пороги выбраны вручную. _(phase-transition, threshold-crossing, discrete-jump)_
-
-**Uniqueness - score 2 (methods).** Полностью вычислимая (Qnum-детектор знака + reflexivity) игрушечная модель «число Чёрна = чётность инверсий зон» с дискретным фазовым переходом при пересечении порога.
-> _Caveat:_ Стандартная физика числа Чёрна / bulk-band inversion. Модель из 4 плакетов с РУЧНЫМИ порогами 0,2,2,4 — не кривизна Берри, не формула Фукуи–Хатсугаи; «число Чёрна» = имя для чётности счёта. Над ℚ, всё через reflexivity. Заголовок STATUS «13 Qed» совпадает с фактическим.
 
 ---
 
@@ -6542,48 +6498,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1315 - `src/stdlib/heisenberg/CommutatorBits.v` - score 1 (exposition)
-
-**Per-bit commutator bounds: LSB near-maximal (983/1000), higher bits exactly 1/2; total bound 7983/1000**
-
-- **Topic.** Defines bit_comm_max n k as a 2-branch table (LSB=983/1000, every higher bit=1/2) and the weighted total_bound_16 = Σ 2^k·c_k = 7983/1000, then proves LSB>MSB orderings, the total value, cancellation/dilution, and positivity.
-- **Role.** Constants layer of the binary-heisenberg thread. No ToS imports beyond QArith. Not imported by other files.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa
-- **E/R/R.** _Elements:_ номер разряда k и фиксированные рациональные «границы коммутатора» c_k (983/1000 для LSB, 1/2 иначе). _Roles:_ bit_comm_max = роль-граница неопределённости k-го разряда; total_bound_16 = роль-суммарная (взвешенная 2^k) граница 4-битной позиции. _Rules:_ c_0=983/1000, c_{k>0}=1/2; total = 1·c0+2·c1+4·c2+8·c3 = 7983/1000; LSB>MSB; bit_comm_0_lt_total: c0 < total; отношение c0/c3 = 983/500. _P4:_ конечный набор разрядов, рациональные литералы — Element (lra/vm_compute завершаются); «коммутатор» нигде не вычисляется из оператора, это постулированные числа — финитная актуальность таблицы, не предел.
-- **Classical counterpart.** Перекликается с каноническим соотношением неопределённостей (нижняя граница ℏ/2 на произведение неопределённостей; здесь старшие биты ровно 1/2) и с весовой структурой двоичного разложения Σ 2^k. ОТЛИЧИЕ: ни одна «граница коммутатора» НЕ выведена — c_k заданы Definition-таблицей (особенно непрозрачна 983/1000); доказательства суть lra над литералами, а не спектральные/операторные оценки.
-- **Tags.** heisenberg, commutator, binary, stipulated-constants, uncertainty-bound, over-branding, exposition, Q-arith, P4
-
-**Lemmas (14):**
-
-| name | kind | role |
-|---|---|---|
-| `bit_comm_max` | Definition | граница коммутатора разряда: k=0→983/1000, иначе 1/2 |
-| `lsb_expensive` | Lemma | bit_comm_max 4 0 > 4 1 (LSB дороже соседнего) |
-| `lsb_vs_msb` | Lemma | bit_comm_max 4 0 > 4 3 (LSB > MSB) |
-| `msb_is_half` | Lemma | bit_comm_max 4 3 == 1/2 |
-| `lsb_value` | Lemma | bit_comm_max 4 0 == 983/1000 |
-| `total_bound_16` | Definition | Σ 2^k·c_k для 4 бит = 1·c0+2·c1+4·c2+8·c3 |
-| `total_bound_value` | Lemma | total_bound_16 == 7983/1000 |
-| `bit_comm_0_lt_total` | Lemma | bit_comm_max 4 0 < total_bound_16 (LSB разбавлен суммой) |
-| `five_bit_comm_0_lt_total` | Lemma | 5·bit_comm_max 4 0 < total_bound_16 |
-| `all_msb_equal` | Lemma | c1==c2 и c2==c3 (все старшие равны 1/2) |
-| `lsb_ratio` | Lemma | bit_comm_max 4 0 / 4 3 == 983/500 |
-| `lsb_positive` | Lemma | 0 < bit_comm_max 4 0 |
-| `msb_positive` | Lemma | 0 < bit_comm_max 4 3 |
-| `total_bound_positive` | Lemma | 0 < total_bound_16 |
-
-**Key lemmas (deep):**
-
-- **`bit_comm_max`** - Несущее определение нити и главный честностный узел: «максимальный коммутатор k-го разряда» задан 2-веточным match (LSB→983/1000, любой старший→1/2). Эти числа ПОСТУЛИРОВАНЫ (комментарий называет 983/1000 «near-maximal uncertainty», без вывода из оператора [X,P]). Все последующие леммы (порядок, total, отношения) — арифметика над этими литералами через lra. Значение специфической константы 983/1000 в коде не обосновано. _(stipulated-constants, definition, load-bearing, over-brand-risk)_
-- **`total_bound_value`** - total_bound_16 = 1·(983/1000)+2·(1/2)+4·(1/2)+8·(1/2) = 983/1000+7 = 7983/1000, доказано lra. Корректная взвешенная сумма — но это сложение постулированных чисел с весами 2^k. Подаётся как «суммарная граница неопределённости 4-битной позиции», что наследует over-branding исходных констант. _(weighted-sum, total-bound, arithmetic)_
-- **`bit_comm_0_lt_total`** - bit_comm_max 4 0 < total_bound_16 (и усиление 5·c0 < total): LSB, хоть и «почти максимален», мал на фоне суммы старших весов — риторика «разбавления/каскеляции». Фактически 983/1000 < 7983/1000 — тривиальное неравенство рациональных литералов; «bit_comm_0_lt_total» — название, а не доказанный физический эффект интерференции. _(dilution, inequality, naming-vs-content)_
-
-**Uniqueness - score 1 (exposition).** Фиксирует per-bit границы коммутатора (LSB=983/1000, старшие=1/2), их взвешенную сумму 7983/1000 и порядковые/положительные свойства над Q.
-> _Caveat:_ Over-branding: «commutator bounds» — это РУЧНЫЕ рациональные константы (983/1000 объявлена «near-maximal» без вывода из оператора), а все леммы — арифметика lra над ними; прежнее имя «cancellation» (ныне bit_comm_0_lt_total) — лишь название неравенства c0<Σ. Граница ℏ/2 и веса 2^k классичны; никакого операторного коммутатора или нового результата нет.
-
----
-
 ## #1318 - `src/stdlib/heisenberg/GraphUncertainty.v` - score 2 (methods)
 
 **Неопределённость по топологии графа: цепь<цикл<полный через tr(A^2)=2·рёбра (K=10)**
@@ -9271,58 +9185,12 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1430 - `src/stdlib/OscillatorCharPoly.v` - score 2 (methods)
-
-**Characteristic-polynomial coefficients from traces (Newton's identities), K=2..5 over Q**
-
-- **Topic.** Computes elementary symmetric polynomials e2, e4 from power-sum traces tr(X^2)=osc_tr_2, tr(X^4)=osc_tr_4 via Newton's identities for the oscillator/path adjacency, gives characteristic-polynomial discriminants for K=2..5, and shows e2 and the discriminant grow with K.
-- **Role.** Stdlib trace/char-poly demo over Q. Imports stdlib.OscillatorTraces (osc_tr_2 := K*(K-1), osc_tr_4). No catalogued downstream reuse; a synthesis file. By the code on 2026-12-26: imports OscillatorTraces.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: stdlib.OscillatorTraces
-- **E/R/R.** _Elements:_ следы tr(X^2)=osc_tr_2 K, tr(X^4)=osc_tr_4 K; элементарные симметрические e2(K), e4(K); дискриминанты disc_K2..four_e2_K3 при K=2..5. _Roles:_ тождества Ньютона = роль-мост от степенных сумм tr(X^n) к симметрическим e_k; e4 = роль-таблица (lookup) для K=4,5; дискриминант = роль-метка разделимости корней. _Rules:_ e2 = (tr(X^2)^2 - tr(X^4))/2 (Ньютон); disc = 4*e2; рост e2(K)<e2(K+1) и disc(2)<disc(3). _P4:_ матрица смежности KxK потенциально любого K, но ВСЯ работа финитна: e2 даётся одной формулой Ньютона, e4 — жёстко прописанной таблицей лишь для K=4,5 (иначе 0); все значения и рост проверены vm_compute/lia на конкретных K=2..5 — заявленная в заголовке общая формула disc=2K(K-1) НЕ доказана для всех K (грань P4).
-- **Classical counterpart.** Тождества Ньютона (степенные суммы <-> элементарные симметрические многочлены) и характеристический многочлен матрицы смежности пути/цепочки P_K с собств. значениями -2cos(pi k/(K+1)) -- полностью классичны. Отличие здесь: только реализация над Q для конкретных K=2..5, причём e2 выведена по Ньютону, а e4 ВПИСАНА таблицей; общая формула дискриминанта disc=2K(K-1) (заявлена в заголовке) не доказана. Никакого нового результата.
-- **Tags.** newton-identities, symmetric-polynomials, characteristic-polynomial, traces, discriminant, adjacency-spectrum, finite-K, Q-arithmetic, lookup-table
-- **Notes.** qed=13 actual, matches STATUS header (13 Qed). Own axioms=0. e4 is a hardcoded lookup table (not derived via Newton) -- only K=4,5 populated. Header claims a general discriminant formula disc=2K(K-1) but only concrete K=2..5 are verified; eigenvalues -2cos(pi k/(K+1)) are only mentioned in a comment, not formalized.
-
-**Lemmas (18):**
-
-| name | kind | role |
-|---|---|---|
-| `elem_sym_e2` | Definition | e2(K) = (tr(X^2)^2 - tr(X^4))/2 (тождество Ньютона) |
-| `elem_sym_e4` | Definition | e4(K) lookup-таблица: 3 при K=4, 15 при K=5, иначе 0 |
-| `e2_K2` | Lemma | e2(2) == 1 |
-| `disc_K2` | Definition | дискриминант K=2: 4*e2(2) |
-| `disc_K2_value` | Lemma | disc_K2 == 4 (собств. значения +/-1) |
-| `e2_K3` | Lemma | e2(3) == 9 |
-| `four_e2_K3` | Definition | дискриминант K=3: 4*e2(3) |
-| `four_e2_K3_value` | Lemma | four_e2_K3 == 36 (собств. значения 0, +/-3) |
-| `e2_K4` | Lemma | e2(4) == 42 |
-| `e4_K4` | Lemma | e4(4) == 3 |
-| `disc_reduced_K4` | Definition | приведённый дискриминант K=4: e2^2 - 4*e4 |
-| `disc_reduced_K4_value` | Lemma | disc_reduced_K4 == 1752 |
-| `e2_K5` | Lemma | e2(5) == 130 |
-| `e4_K5` | Lemma | e4(5) == 15 |
-| `disc_growth` | Lemma | disc_K2 < four_e2_K3 (рост дискриминанта) |
-| `e2_growth_2_3` | Lemma | e2(2) < e2(3) |
-| `e2_growth_3_4` | Lemma | e2(3) < e2(4) |
-| `e2_e4_values_summary` | Theorem | ★ синтез: значения e2(2..5), e4(4,5), дискриминанты disc_K2/four_e2_K3 |
-
-**Key lemmas (deep):**
-
-- **`elem_sym_e2`** - Содержательное ядро: тождество Ньютона e2 = (p1^2 - p2)/2 с p1=tr(X^2), p2=tr(X^4), реализованное над Q. Связывает степенные суммы (следы степеней матрицы смежности) с элементарными симметрическими функциями (коэффициентами характеристического многочлена) — классическая теория симметрических многочленов. Над Q проверяется vm_compute; собственные значения цепочки {-2cos(pi k/(K+1))} лишь упомянуты в комментарии, не формализованы. _(newton-identities, symmetric-polynomials, char-poly, traces)_
-- **`elem_sym_e4`** - Честное ограничение: e4 задана НЕ выводом из тождеств Ньютона, а жёсткой таблицей (3 при K=4, 15 при K=5, иначе 0). Т.е. для e4 формула Ньютона НЕ реализована — значения вписаны вручную для двух K. Это сужает 'характеристический многочлен из следов' до конкретных малых K; общий коэффициент-движок отсутствует. _(lookup-table, hardcoded, limitation, finite-K)_
-
-**Uniqueness - score 2 (methods).** Тождества Ньютона (следы -> симметрические коэффициенты характеристического многочлена) для адъяценции цепочки, посчитанные над Q для K=2..5 с дискриминантами и их ростом.
-> _Caveat:_ Полностью классическая теория симметрических многочленов/спектра пути P_K. e2 выведена по Ньютону, но e4 задана жёсткой lookup-таблицей лишь для K=4,5; общая формула disc=2K(K-1) из заголовка НЕ доказана (проверены конкретные K). Собственные значения -2cos(...) не формализованы. Ценность чисто методическая.
-
----
-
 ## #1436 - `src/stdlib/OscillatorTraces.v` - score 1 (exposition)
 
 **Adjacency-matrix traces tr(X^2), tr(X^4) of a path graph: closed form + lookup table over Q**
 
 - **Topic.** Defines osc_tr_2(K)=K(K-1) (a closed-form Q value) and osc_tr_4(K) as a hard-coded lookup table for K=2..10, verifies both at concrete K and checks the spectral-width ratio tr(X^4)/tr(X^2)^2 = 1/2 for K=2,3.
-- **Role.** Utility for an oscillator-on-lattice Hamiltonian (moments of the adjacency matrix). Self-contained: imports only Stdlib QArith/Lia. Pure concrete-verification file. By the code on 2026-12-26: no ToS imports; imported by OscillatorCharPoly.
+- **Role.** Utility for an oscillator-on-lattice Hamiltonian (moments of the adjacency matrix). Self-contained: imports only Stdlib QArith/Lia. Pure concrete-verification file. By the code on 2026-12-26: no ToS imports; imported by OscillatorCharPoly. By the code on 2027-01-01: OscillatorCharPoly.v was removed from the repository on 2027-01-01; no file imports this one.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa
 - **E/R/R.** _Elements:_ конкретные числа-следы osc_tr_2 K, osc_tr_4 K (моменты матрицы смежности цепочки из K узлов). _Roles:_ след tr(X^2)=2\|E\| и tr(X^4)=число замкнутых 4-путей играют роль спектральных моментов; отношение tr4/tr2^2 = роль ширины спектра. _Rules:_ tr(X^2)=K(K-1) как замкнутая формула; tr(X^4) — таблица поиска по K; равенства проверяются vm_compute для K=2..10. _P4:_ оба следа — конечные Element-числа: на КОНКРЕТНОМ K всё вычислимо за конечный шаг (vm_compute). Role-limit отсутствует — это таблица из 9 значений плюс одна формула; общая зависимость от K для tr(X^4) НЕ доказана как закон, лишь табулирована.

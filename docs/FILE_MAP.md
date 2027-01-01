@@ -680,7 +680,6 @@ Auto-generated: 2026-03-28
 | ChapmanKolmogorov.v | 15 | ck_sum, chapman_kolmogorov concrete instances |
 | CharacteristicPolynomial.v | 14 | newton_step, char_poly_eval, eigenvalue_newton_process |
 | ChebyshevConnection.v | 17 | Tridiagonal matrix T_K, polynomial coefficients as list Q |
-| ChernNumber.v | 13 | Sign flips at plaquettes, count_negatives, topological invar |
 | ClockModel.v | 8 | clock3_cos, clock3_transfer, clock3_eigenvalues |
 | Combinatorics.v | 22 | natural numbers, finite sets/sequences |
 | ComplexOverQ.v | 18 | complex_mat, C_one, C_i, C_zero, complex_mod_sq, complex_con |
@@ -796,7 +795,6 @@ Auto-generated: 2026-03-28
 | OTSynthesis.v | 9 | is_dual_feasible, dual_objective, KR_objective |
 | OnsagerCondition.v | 11 | sinh_Q, onsager_residual, beta_c bisection |
 | OperatorProcess.v | 13 | ProcessOp, shift_op, mult_op, koopman, transfer_op |
-| OscillatorCharPoly.v | 13 | elem_sym_e2, elem_sym_e4, disc_formula (Newton's identities) |
 | OscillatorTraces.v | 15 | osc_tr_2, osc_tr_4 (tr(X^2), tr(X^4) for adjacency matrix) |
 | PadeApprox.v | 12 | Padé numerator P(x), denominator Q(x), rational approximant |
 | PartitionHigherM.v | 14 | Z_at_M, transfer eigenvalues, gap at higher M |
@@ -958,7 +956,6 @@ Auto-generated: 2026-03-28
 
 | File | Qed | Description |
 |------|-----|-------------|
-| CommutatorBits.v | 12 | bit_comm_max, total_bound_16, per-bit commutator values |
 | GraphUncertainty.v | 17 | adj_chain_entry, adj_cycle_entry, adj_complete_entry, tr_A2, |
 | InformationUncertainty.v | 9 | position_bits_16, block_uncertainty_16, cost_per_bit_16 |
 | KineticCommutator.v | 13 | X_op, P_op, adj_chain, laplacian, commutator entries |

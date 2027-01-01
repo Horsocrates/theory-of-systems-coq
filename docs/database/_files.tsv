@@ -1032,7 +1032,6 @@ num	path
 1104	src/stdlib/ChapmanKolmogorov.v
 1105	src/stdlib/CharacteristicPolynomial.v
 1106	src/stdlib/ChebyshevConnection.v
-1108	src/stdlib/ChernNumber.v
 1109	src/stdlib/CircleRotation.v
 1111	src/stdlib/CliffordBoundary.v
 1112	src/stdlib/CliffordCapstone.v
@@ -1159,7 +1158,6 @@ num	path
 1305	src/stdlib/HartreeConvergence.v
 1308	src/stdlib/HausdorffDimension.v
 1309	src/stdlib/HeatKernelLattice.v
-1315	src/stdlib/heisenberg/CommutatorBits.v
 1318	src/stdlib/heisenberg/GraphUncertainty.v
 1321	src/information/InformationUncertainty.v
 1322	src/stdlib/heisenberg/KineticCommutator.v
@@ -1220,7 +1218,6 @@ num	path
 1427	src/stdlib/OS1Closure.v
 1428	src/stdlib/OS2Closure.v
 1429	src/stdlib/OS3Closure.v
-1430	src/stdlib/OscillatorCharPoly.v
 1436	src/stdlib/OscillatorTraces.v
 1437	src/stdlib/OTSynthesis.v
 1438	src/stdlib/PadeApprox.v
