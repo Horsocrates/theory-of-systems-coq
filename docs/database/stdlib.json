@@ -768,7 +768,7 @@
     "classical_counterpart": "Simplicial/singular chain complexes in algebraic topology: a sequence ... -> C2 -d2-> C1 -d1-> C0 with the fundamental relation d1 . d2 = 0 (boundary of a boundary is zero), from which homology H = ker/im is defined; and the Euler characteristic chi = V - E + F (Euler's polyhedron formula), with chi = 2 - 2g for an orientable genus-g surface. Here only the simplest fragments are touched: d1.d2 = 0 is vm_compute-checked on ONE concrete object (the 2-simplex/triangle, three entries), and the Euler/genus 'theorems' (tetrahedron 4-6+4=2, icosahedron 12-30+20=2, torus 7-21+14=0, genus-2 -2) are BARE integer arithmetic identities (lia) NOT derived from any chain complex or counted from a triangulation. Homology groups, the general d^2=0 theorem, and Betti numbers are absent.",
     "title": "Q-matrix chain complex: d1.d2=0 checked for one triangle + Euler/genus numbers as bare lia identities (no homology)",
     "topic": "Builds a small Q-matrix library (list-of-list-Q with entry/rows/cols, zero matrix, row dot product, column extraction, matrix multiply), a ChainComplex2 record (cc_d2, cc_d1), proves d1.d2 = 0 entrywise for the explicit triangle boundary matrices (3 entries), and states Euler characteristics V-E+F and genus relations for tetrahedron/icosahedron/torus/sphere/genus-2 as integer equalities.",
-    "role": "Foundational-demo file in the algebraic-topology strand of stdlib; provides a self-contained Q-matrix multiply and a 'boundary squared zero' witness. Imports only Stdlib (QArith, ZArith, Lia, List); imports nothing from ToS. By the code on 2026-12-26: no ToS imports; imported by geometry.SimplicialBoundary, D1_DerivedFunctor, H1_IndexTheorem, H1_LatticeDirac, H2_ChernClass and SimplicialHomology.",
+    "role": "Foundational-demo file in the algebraic-topology strand of stdlib; provides a self-contained Q-matrix multiply and a 'boundary squared zero' witness. Imports only Stdlib (QArith, ZArith, Lia, List); imports nothing from ToS. By the code on 2026-12-26: no ToS imports; imported by geometry.SimplicialBoundary, D1_DerivedFunctor, H1_IndexTheorem, H1_LatticeDirac, H2_ChernClass and SimplicialHomology. By the code on 2027-01-01: H1_IndexTheorem.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List"],
     "err": {
@@ -974,43 +974,6 @@
       "caveat": "Полностью классика (спектр path-графа = многочлены Чебышёва). Над ℚ, без R. КОНЕЧНАЯ выборка K=2..6 — общая формула не доказана. Тождество рекуррентность=det НЕ установлено (det не определён). Связка с π/cos — комментарий, не теорема (риск оверклейма в заголовке «WHY π appears in matrix spectra»)."
     },
     "tags": ["linear-algebra", "chebyshev", "tridiagonal", "char-poly", "spectrum", "finite-instances", "exposition"]
-  },
-  {
-    "num": 1109,
-    "path": "src/stdlib/CircleRotation.v",
-    "cluster": "stdlib",
-    "title": "Circle rotation: orbit closes ⟺ angle rational (Element) vs √2-rotation never closes (role-limit)",
-    "topic": "The dynamical 'returns ⟺ rational' face of the finitization boundary: a rational rotation α=p/q returns to the start after q steps (q·(p/q)=p∈ℤ), giving a finite periodic orbit; an irrational angle (√2) never closes — quasiperiodic, dense — with the golden ratio the 'most irrational' winding (KAM).",
-    "role": "Member of the finitization-boundary / 'returns ⟺ rational' family (ContinuedFractions, SternBrocot, BaseExpansion, FibonacciWord, MarkovTree). Imports only analysis.Sqrt2Irrational for the single non-trivial fact; the return lemmas are trivial Q identities. Catalogued in the project's HIGHLIGHTS as H1 addendum⁵.",
-    "qed": 5,
-    "admitted": 0,
-    "axioms": 0,
-    "imports": ["Stdlib: ZArith Lia QArith", "ToS: analysis.Sqrt2Irrational"],
-    "err": {
-      "elements": "периодические орбиты (1/4→{0,¼,½,¾}); период q = знаменатель (L1+P4).",
-      "roles": "Element = рациональный угол α=p/q → КОНЕЧНАЯ периодическая орбита (mode-locking); role-limit = иррациональный угол → бесконечная квазипериодика (не замыкается, плотная).",
-      "rules": "поворот x↦x+α; орбита n·α; возврат ⟺ n·α∈ℤ ⟺ α рационально; конкретно q·(p/q)=p.",
-      "p4": "орбита замыкается ⟺ угол рационален ⟺ Element (конечный объект — период q); √2-угол не даёт замыкания ⟺ role-limit; динамическая форма «возврат ⟺ рациональное»; золотое сечение = самое иррациональное наматывание (KAM), тот же √5/φ что в FibonacciWord/MarkovTree."
-    },
-    "lemmas": [
-      {"name": "rotation_third", "kind": "Lemma", "role": "поворот на 1/3 возвращается за 3 шага: 3·(1/3)=1"},
-      {"name": "rotation_quarter", "kind": "Lemma", "role": "поворот на 1/4 возвращается за 4 шага: 4·(1/4)=1"},
-      {"name": "rational_rotations_return", "kind": "Lemma", "role": "общий паттерн p/q→период q: 2/5,5/6,3/7 возвращаются за 5,6,7 шагов"},
-      {"name": "sqrt2_rotation_role_limit", "kind": "Theorem", "role": "★ угол √2 иррационален (~∃r,r²=2) → орбита не замыкается (role-limit)"},
-      {"name": "circle_rotation_synthesis", "kind": "Theorem", "role": "★ сводка: рациональные углы возвращаются (Element) ∧ √2 не замыкается (role-limit)"}
-    ],
-    "key_lemmas": [
-      {"name": "sqrt2_rotation_role_limit", "analysis": "Единственная нетривиальная лемма — но она просто переэкспортирует sqrt2_not_in_Q из analysis.Sqrt2Irrational под динамической вывеской: «угол √2 иррационален ⟹ орбита поворота никогда не замыкается». Содержательной динамики (плотность, равнораспределённость, эргодичность по Вейлю) НЕ доказывается; формализован лишь логический скелет «не замыкается, потому что √2∉ℚ». Ценность файла — не теорема, а помещение классической дихотомии «периодично/квазипериодично ⟺ рационально/иррационально» в ось Element/role-limit финитизационной границы.", "tags": ["sqrt2", "role-limit", "quasiperiodic", "boundary", "re-export"]},
-      {"name": "circle_rotation_synthesis", "analysis": "Капстоун, склеивающий обе стороны: (a) Element — рациональные повороты 1/3,1/4 и общий p/q возвращаются (тривиальные ℚ-равенства q·(p/q)=p); (b) role-limit — √2-поворот не замыкается. Заголовок честен: явно говорит, что «возврат» формализован как q·(p/q)=целое, а плотность/KAM/золотое сечение — концептуальный контекст, а не доказанные утверждения.", "tags": ["synthesis", "finitization-boundary", "returns-iff-rational"]}
-    ],
-    "classical_counterpart": "Classical: rigid rotation of the circle R_α(x)=x+α mod 1 — periodic orbit ⟺ α∈ℚ, otherwise the orbit is dense/equidistributed (Weyl), with φ the most-irrational rotation number (KAM/mode-locking, Arnold tongues). DIFFERS here: only the rational-side return (q·(p/q)=p) and √2-irrationality are formalised; density, equidistribution, ergodicity and the KAM optimality of φ are evoked in prose, not proved. The novelty is framing, not a theorem.",
-    "uniqueness": {
-      "score": 3,
-      "level": "new-framing",
-      "claim": "Классическая дихотомия «орбита поворота замыкается ⟺ угол рационален» переосмыслена как Element/role-limit граница финитизации — динамическая/резонансная грань темы «возврат ⟺ рациональное» (H1).",
-      "caveat": "Содержание классическое (теория вращений окружности, Вейль, KAM). Доказаны только тривиальные ℚ-равенства возврата + переэкспорт √2∉ℚ; плотность, равнораспределённость, эргодичность, оптимальность φ НЕ формализованы — лишь упомянуты. Заголовочный STATUS «5 Qed» совпадает с фактическим."
-    },
-    "tags": ["finitization-boundary", "role-limit", "dynamics", "circle-rotation", "irrational", "sqrt2", "golden-ratio", "H1", "new-framing"]
   },
   {
     "num": 1111,
@@ -2917,7 +2880,7 @@
     "cluster": "stdlib",
     "title": "Машинно-проверяемая дисциплина «выведено vs подогнано»: аудит провенанса числовых листьев предсказания",
     "topic": "Делает зазор между ВЫВЕДЕННЫМ и ПОДОГНАННЫМ предсказанием конечным разрешимым объектом: каждый числовой лист получает провенанс (Structural/Indep/Posited/Target), предсказание ВЫВЕДЕНО ⟺ ни один лист не есть Target (n_gaps=0), а предсказательный излишек = #данных − #разрывов. Три яруса: first_principles_strict ⊂ fully_first_principles ⊂ derived.",
-    "role": "Механизм честности кластера аудита (вместе со SpectralSeriesRatios/WeinbergAudit). Зависит только от Stdlib (List/ZArith). Подключается файлами WeinbergAudit, WeinbergGapClosing и spectroscopy/SpectralSeriesRatios как общий движок провенанса. Лежит в src/stdlib/, но принадлежит исследовательской нити «рефлексивная граница финитизации».",
+    "role": "Механизм честности кластера аудита (вместе со SpectralSeriesRatios/WeinbergAudit). Зависит только от Stdlib (List/ZArith). Подключается файлами WeinbergAudit, WeinbergGapClosing и spectroscopy/SpectralSeriesRatios как общий движок провенанса. Лежит в src/stdlib/, но принадлежит исследовательской нити «рефлексивная граница финитизации». По коду на 01.01.2027: файл WeinbergGapClosing.v, названный в этой записи, снят из хранилища 01.01.2027.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List ZArith Lia"],
     "err": {
@@ -3162,7 +3125,7 @@
     "classical_counterpart": "The holographic principle / Bekenstein-Hawking area law S = A/4 (entropy proportional to boundary area, not bulk volume) and the codimension-1 nature of a separating boundary. Here ONLY the codimension-1 arithmetic (boundary_dim n = n-1) and a units-fixed identity 'entropy = area' are formalized; the genuine area law (1/4 in Planck units, the holographic bound) is NOT derived — entropy is DEFINED equal to area in 'natural units'.",
     "title": "Distinction as codimension-1 boundary; entropy=area identity in natural units (holography framing, arithmetic only)",
     "topic": "Casts a distinction in n-dim space as creating an (n-1)-dim boundary (boundary_dim n = n-1), assigns 1 bit per distinction and area = number of boundary cells, sets entropy := area in natural units, and synthesizes the chain space_dim -> boundary_dim -> boundary_area -> entropy with area-monotonicity.",
-    "role": "Stated as 'Holographic Principle Foundation' but self-contained: imports only Stdlib (PeanoNat, QArith). A conceptual E/R/R re-cast of 'distinction lives on a boundary'. By the code on 2026-12-26: imported by HolographicEntropy.",
+    "role": "Stated as 'Holographic Principle Foundation' but self-contained: imports only Stdlib (PeanoNat, QArith). A conceptual E/R/R re-cast of 'distinction lives on a boundary'. By the code on 2026-12-26: imported by HolographicEntropy. By the code on 2027-01-01: HolographicEntropy.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: PeanoNat QArith QArith_base Lia"],
     "err": {
@@ -5679,52 +5642,6 @@
     "notes": "No STATUS header (only a 3-line E/R/R comment, no Qed claim), so no header/actual Qed drift to flag; actual = 17 Qed. Uses bare `Require Import` (Stdlib only), NOT `From ToS` — fully self-contained, no ToS dependency despite living under src/stdlib/graph/."
   },
 {
-    "num": 1275,
-    "path": "src/stdlib/graph/GraphPropagator.v",
-    "cluster": "stdlib",
-    "title": "Chain-graph propagator as a finite walk-count table; return counts 1,1,2,5 read off as Catalan",
-    "topic": "Defines chain_paths(n,j) as a hardcoded lookup table of the number of length-n lattice walks from 0 to site j (n up to 7), then verifies path growth, return-to-origin counts (the Catalan-looking sequence 1,1,2,5), parity (odd n => no return), symmetry, and boundary/interior values.",
-    "role": "Leaf data module of the graph foundation; not imported by other files. Imports only QArith/Lia/ZArith — no ToS deps. Self-contained finite table.",
-    "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith"],
-    "err": {
-      "elements": "числа путей chain_paths(n,j) = количество n-шаговых блужданий из 0 в узел j на цепочке Z (конечная таблица n<=7).",
-      "roles": "пропагатор G(n,j) — роль 'сколько путей'; возврат в 0 — роль амплитуды возврата; чётность/симметрия/граница — структурные роли таблицы.",
-      "rules": "значения заданы match-таблицей; вне таблицы 0; возвраты 1,1,2,5 (Каталан-выборка), нечётное n => нет возврата, G(n,j)=G(n,-j) симметрия.",
-      "p4": "конечная сторона в чистом виде: chain_paths — конечный lookup, всё через vm_compute/lia на литералах. 'Каталановость' НЕ доказана как рекуррентность — это наблюдённое совпадение первых членов таблицы; общий процесс (произвольное n) не определён."
-    },
-    "lemmas": [
-      {"name": "chain_paths", "kind": "Definition", "role": "конечная таблица: число n-шаговых путей 0->j на цепочке (n,j до 7), иначе 0"},
-      {"name": "paths_grow", "kind": "Lemma", "role": "рост на узле 1: G(3,1)=2, G(5,1)=5, G(7,1)=14"},
-      {"name": "return_prob", "kind": "Lemma", "role": "возвраты в 0: G(0,0)=1, G(2,0)=1, G(4,0)=2, G(6,0)=5"},
-      {"name": "paths_are_catalan", "kind": "Lemma", "role": "та же последовательность 1,1,2,5 названа 'Каталан' (идентична return_prob)"},
-      {"name": "paths_symmetric", "kind": "Lemma", "role": "G(2,0)==G(2,2) (зеркальная симметрия)"},
-      {"name": "spread_grows", "kind": "Lemma", "role": "G(7,5) > 0 (фронт распространения достигает узла 5)"},
-      {"name": "paths_origin", "kind": "Lemma", "role": "G(0,0)==1"},
-      {"name": "paths_one_step", "kind": "Lemma", "role": "G(1,1)==1"},
-      {"name": "odd_no_return_2", "kind": "Lemma", "role": "G(1,0)==0 (нечётное n: нет возврата)"},
-      {"name": "odd_no_return_3", "kind": "Lemma", "role": "G(3,0)==0"},
-      {"name": "catalan_growth", "kind": "Lemma", "role": "G(0,0)<G(4,0) и G(4,0)<G(6,0) (рост возвратов)"},
-      {"name": "paths_boundary", "kind": "Lemma", "role": "крайний узел: G(4,4)=G(6,6)=G(7,7)=1 (единственный прямой путь)"},
-      {"name": "six_step_interior", "kind": "Lemma", "role": "внутренние значения: G(6,2)=9, G(6,4)=5"},
-      {"name": "seven_step_peak", "kind": "Lemma", "role": "пик: G(7,1)=14 и G(7,3)=14"},
-      {"name": "paths_total_step4", "kind": "Lemma", "role": "сумма на 4 шага: G(4,0)+G(4,2)+G(4,4)==6"}
-    ],
-    "key_lemmas": [
-      {"name": "return_prob", "analysis": "Сердцевина файла: возвраты в начало 1,1,2,5 на чётных шагах. Это первые числа Каталана C0..C3=1,1,2,5 — но в файле они ПРОЧИТАНЫ из match-таблицы, а не доказаны через рекуррентность C(n+1)=sum C_i C_{n-i} или формулу биномиального коэффициента. То есть совпадение с Каталаном наблюдательное (через имя леммы), не теорема; ряд оборван на n=6.", "tags": ["catalan", "return-walk", "finite-table", "observed-not-proved"]},
-      {"name": "chain_paths", "analysis": "Несущее определение — конечный lookup из ~20 строк (n,j до 7), всё прочее = 0. Совпадает с числом путей на Z-решётке (центральные/Каталановы числа) только в пределах таблицы; общего пропагатора (рекуррентность G(n+1,j)=G(n,j-1)+G(n,j+1)) нет, поэтому ни один результат не масштабируется за n=7. Чистые данные, корректные на своём отрезке.", "tags": ["lookup-table", "propagator", "finite-only"]},
-      {"name": "paths_total_step4", "analysis": "G(4,0)+G(4,2)+G(4,4)=2+3+1=6: частичная сумма по достижимым чётным узлам на 4 шага. Полная сумма всех 4-шаговых путей = 2^4=16; здесь суммируются лишь три неотрицательных узла (без j=1,3 и без зеркальных отрицательных), так что 6 — это НЕ нормировка пропагатора, а арифметика трёх ячеек таблицы.", "tags": ["partial-sum", "normalization-care"]}
-    ],
-    "classical_counterpart": "Counts of nearest-neighbour lattice walks on Z and the discrete (tight-binding) Green's function / propagator; return-to-origin counts on a half-line relate to the Catalan numbers C_n = 1,1,2,5,14,..., and total walks of length n number 2^n. WHAT DIFFERS: here the propagator is a hardcoded finite lookup table (n<=7), 'Catalan' is asserted by lemma name from the first four matching values rather than proved via the Catalan recurrence/binomial formula, and no general n recurrence is defined, so nothing extends beyond the table.",
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Конечная таблица чисел путей на цепочке: рост, возвраты 1,1,2,5, чётность (нет возврата на нечётном n), зеркальная симметрия и граничные/внутренние значения — всё машинно-проверено на n<=7.",
-      "caveat": "Стандартный счёт блужданий/дискретный пропагатор; 'числа Каталана' лишь НАЗВАНЫ из совпадения первых членов, рекуррентность Каталана не доказана. chain_paths — жёсткая таблица (n<=7), общего n-процесса нет; paths_are_catalan дублирует return_prob. paths_total_step4=6 — сумма трёх ячеек, не нормировка 2^4. Нет нового результата."
-    },
-    "tags": ["graph", "propagator", "random-walk", "catalan", "finite-table", "exposition", "P4"]
-  },
-{
     "num": 1276,
     "path": "src/stdlib/graph/GraphZoo.v",
     "cluster": "stdlib",
@@ -5780,49 +5697,6 @@
       "caveat": "Стандартная спектральная теория графов. ВАЖНО (овербрендинг): из шести 'hbar'-щелей пять — ПОСТУЛИРОВАННЫЕ рациональные константы, НЕ вычисленные из собственных значений; только hbar_complete=(K-1)/2 имеет вывод. hbar_ordering сравнивает заданные числа, а не спектры. Реально доказана лишь симметрия/отсутствие петель смежности (тривиально). Никакой связи с E/R/R-онтологией нет — E/R/R-заголовок декоративен."
     },
     "tags": ["graph", "spectral-gap", "adjacency", "posited-constants", "over-branding", "exposition"]
-  },
-  {
-    "num": 1278,
-    "path": "src/stdlib/graph/SpectralEntropy.v",
-    "cluster": "stdlib",
-    "classical_counterpart": "Spectral graph theory: the eigenvalue spread / 'richness' of the spectrum of path, cycle, complete, star and tree graphs (e.g. the star has the sparse spectrum {-sqrt(n),0,...,0,sqrt(n)}; classical). Here NO eigenvalues are computed at all — spectral_ratio is a posited lookup table of rational constants and every lemma merely compares those constants.",
-    "title": "Spectral-richness ratios as a posited lookup table; star<tree<complete<cycle<chain ordering",
-    "topic": "Defines spectral_ratio: nat -> Q as a five-entry lookup table (chain 95#100, cycle 90#100, complete 75#100, star 40#100, tree 60#100) and proves the full ordering, extremes (chain richest / star poorest), gaps and bounds — all by comparing the posited constants.",
-    "role": "Leaf catalogue file in stdlib/graph/. Fully standalone (only QArith/Lia/ZArith); not imported elsewhere. Narrative companion to GraphZoo (a parallel 'graph ranking' table, here ranking spectral richness instead of spectral gap).",
-    "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith.Qabs Lia ZArith"],
-    "err": {
-      "elements": "типы графов, закодированные nat-кодами 0..4 (цепь/цикл/полный/звезда/дерево).",
-      "roles": "spectral_ratio — числовая роль-метка 'спектральной насыщенности' графа (разброс / макс. собственное значение).",
-      "rules": "порядок star < tree < complete < cycle < chain; цепь богатейшая, звезда беднейшая; все значения в (0,1).",
-      "p4": "конечная таблица из 5 значений — Element, всё решает lia/vm_compute. Но spectral_ratio задана РУЧНОЙ таблицей рациональных констант; никакого спектрального вычисления (собственных значений) нет — это постулированный рейтинг, а не выведенная метрика."
-    },
-    "lemmas": [
-      {"name": "spectral_ratio", "kind": "Definition", "role": "ТАБЛИЦА: chain 95#100, cycle 90#100, complete 75#100, star 40#100, tree 60#100 (постулировано)"},
-      {"name": "full_ordering", "kind": "Lemma", "role": "★ star < tree < complete < cycle < chain (сравнение констант)"},
-      {"name": "chain_richest", "kind": "Lemma", "role": "spectral_ratio 0 больше всех остальных"},
-      {"name": "star_poorest", "kind": "Lemma", "role": "spectral_ratio 3 меньше всех остальных"},
-      {"name": "chain_near_max", "kind": "Lemma", "role": "spectral_ratio 0 > 9#10"},
-      {"name": "star_well_below", "kind": "Lemma", "role": "spectral_ratio 3 < 1#2"},
-      {"name": "tree_moderate", "kind": "Lemma", "role": "1#2 < spectral_ratio 4 < 3#4"},
-      {"name": "complete_mid", "kind": "Lemma", "role": "spectral_ratio 2 > 1#2 и < spectral_ratio 0"},
-      {"name": "cycle_close_to_chain", "kind": "Lemma", "role": "разрыв цепь-цикл == 1#20"},
-      {"name": "star_tree_gap", "kind": "Lemma", "role": "разрыв дерево-звезда == 1#5"},
-      {"name": "all_positive", "kind": "Lemma", "role": "все spectral_ratio 0..4 > 0"},
-      {"name": "all_below_one", "kind": "Lemma", "role": "все spectral_ratio 0..4 < 1"},
-      {"name": "spectral_spread", "kind": "Lemma", "role": "разброс цепь-звезда == 55#100"}
-    ],
-    "key_lemmas": [
-      {"name": "full_ordering", "analysis": "Единственный 'содержательный' результат: полное упорядочение спектральной насыщенности star<tree<complete<cycle<chain. ЧЕСТНАЯ ОЦЕНКА: spectral_ratio — это РУЧНАЯ таблица из пяти рациональных чисел (95#100, 90#100, ...), и лемма доказывает лишь, что 40<60<75<90<95, через lia. Ни одного собственного значения не вычислено; матрицы смежности в файле вообще нет. Комментарии правдиво называют значения качественно (звезда {-sqrt n,0,sqrt n} беднейшая — это верный спектральный факт), но в Coq это лишь постулированный рейтинг. Уровень — экспозиция/иллюстрация, не результат.", "tags": ["spectral", "posited-table", "over-branding", "ordering"]},
-      {"name": "spectral_spread", "analysis": "Типичный 'численный' конъюнкт: разность 95#100 - 40#100 == 55#100 (цепь минус звезда). Демонстрирует, что весь файл — арифметика над захардкоженными константами. Полезен лишь как фиксированная иллюстрация 'разрыва' между богатейшим и беднейшим графом.", "tags": ["arithmetic", "constant-diff"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Рейтинг 'спектральной насыщенности' пяти типов графов (цепь богатейшая, звезда беднейшая) с полным порядком и численными разрывами.",
-      "caveat": "СИЛЬНЫЙ овербрендинг: имя обещает спектральную теорию графов, но НИ ОДНО собственное значение не вычисляется — spectral_ratio это постулированная таблица из 5 рациональных констант, и все 12 лемм лишь сравнивают/вычитают эти константы (lia/vm_compute). Качественные ранги (звезда беднейшая и т.п.) классически верны, но здесь заданы руками, не выведены. Нулевое математическое содержание сверх 40<60<75<90<95; E/R/R-заголовок декоративен."
-    },
-    "tags": ["graph", "spectral", "posited-table", "ranking", "over-branding", "exposition"]
   },
   {
     "num": 1279,
@@ -6477,59 +6351,12 @@
     "tags": ["grover", "quantum-algorithm", "amplitude-amplification", "rational-QM", "concrete", "N=4", "methods"]
   },
   {
-    "num": 1296,
-    "path": "src/stdlib/H1_IndexTheorem.v",
-    "cluster": "stdlib",
-    "title": "Euler characteristic as index: chi=V-E+F, genus formula, Betti alternating sum (concrete meshes)",
-    "topic": "Defines euler_char V E F = V-E+F over Z and checks it on concrete triangulated surfaces (triangle, tetrahedron, cube, torus mesh, icosahedral S^2), then the genus formula chi=2-2g and the Betti alternating sum chi=b0-b1+b2.",
-    "role": "Связывает H1_LatticeDirac (оператор Дирака) с ChainComplex; определяет euler_char/genus_from_euler/euler_betti. Другими файлами не подключается.",
-    "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa List", "ToS: stdlib.ChainComplex", "ToS: stdlib.H1_LatticeDirac"],
-    "err": {
-      "elements": "конкретные симплициальные комплексы заданы тройками (V,E,F) натуральных чисел; числа Бетти (b0,b1,b2).",
-      "roles": "euler_char -> аналитический/топологический инвариант (роль индекса); genus_from_euler -> род поверхности; euler_betti -> чередующаяся сумма.",
-      "rules": "chi = V - E + F (целочисленно); chi = 2 - 2g (род); chi = b0 - b1 + b2 (Бетти) — три эквивалентных правила-подсчёта одного инварианта.",
-      "p4": "чистый Element-объект: эйлерова характеристика — конечная знакочередующаяся сумма по конечному комплексу, всё считается vm_compute; никакого role-limit здесь нет — это арифметика над Z, не предел."
-    },
-    "lemmas": [
-      {"name": "euler_char", "kind": "Definition", "role": "chi = V - E + F как Z (знакочередующаяся сумма размерностей)"},
-      {"name": "euler_triangle", "kind": "Lemma", "role": "треугольник V=3,E=3,F=1 => chi=1 (vm_compute)"},
-      {"name": "euler_tetrahedron", "kind": "Lemma", "role": "тетраэдр V=4,E=6,F=4 => chi=2 (= S^2)"},
-      {"name": "euler_cube", "kind": "Lemma", "role": "куб V=8,E=12,F=6 => chi=2"},
-      {"name": "euler_torus_mesh", "kind": "Lemma", "role": "тор V=7,E=21,F=14 => chi=0"},
-      {"name": "index_from_chain", "kind": "Definition", "role": "аналитический индекс = euler_char (отождествление ind(D)=chi)"},
-      {"name": "index_triangle_chain", "kind": "Lemma", "role": "index_from_chain 3 3 1 = 1 (делегирует euler_triangle)"},
-      {"name": "index_S2", "kind": "Lemma", "role": "икосаэдр V=12,E=30,F=20 => chi=2"},
-      {"name": "genus_from_euler", "kind": "Definition", "role": "g = 1 - chi/2 как Q (формула рода)"},
-      {"name": "genus_sphere", "kind": "Lemma", "role": "g(chi=2)=0 (сфера)"},
-      {"name": "genus_torus", "kind": "Lemma", "role": "g(chi=0)=1 (тор)"},
-      {"name": "genus_double_torus", "kind": "Lemma", "role": "g(chi=-2)=2 (двойной тор)"},
-      {"name": "euler_betti", "kind": "Definition", "role": "chi = b0 - b1 + b2 (чередующаяся сумма чисел Бетти)"},
-      {"name": "betti_S2", "kind": "Lemma", "role": "S^2: b=(1,0,1) => chi=2"},
-      {"name": "betti_T2", "kind": "Lemma", "role": "тор: b=(1,2,1) => chi=0"},
-      {"name": "euler_genus_betti_values", "kind": "Theorem", "role": "конъюнкция-каркас: 5 фактов (Эйлер+род+Бетти) вместе"}
-    ],
-    "key_lemmas": [
-      {"name": "index_from_chain", "analysis": "Содержательное отождествление файла: аналитический индекс оператора Дирака ПОЛОЖЕН равным euler_char V E F — то есть теорема об индексе Атьи-Зингера сведена к арифметическому определению, а не доказана как равенство ker/coker. Это декларация-мост (index_from_chain := euler_char), её 'доказательства' (index_triangle_chain, index_S2) — просто пересчёт chi. Честно: связь ind(D)=chi здесь постулирована определением, проверена на инстансах, но не выведена из размерностей ядра/коядра.", "tags": ["index-theorem", "definitional", "euler", "instance-check"]},
-      {"name": "euler_genus_betti_values", "analysis": "Каркас-конъюнкция, собирающая Эйлера двух поверхностей, род сферы/тора и сумму Бетти S^2 в одно утверждение. Чисто организационная теорема (split + exact), сигнал что файл — экспозиция инвариантов на конкретных сетках, а не новый результат.", "tags": ["framework", "synthesis-local"]}
-    ],
-    "classical_counterpart": "Эйлерова характеристика как чередующаяся сумма (Эйлер V-E+F=2 для выпуклых многогранников), формула рода chi=2-2g для замкнутых ориентируемых поверхностей, равенство chi=sum(-1)^i b_i (числа Бетти) и теорема об индексе Атьи-Зингера ind(D)=chi(M) для оператора Дирака. ОТЛИЧИЕ здесь: всё взято на конкретных малых триангуляциях через vm_compute, а равенство индекс=Эйлер ПОЛОЖЕНО определением (index_from_chain := euler_char), не доказано из ядра/коядра.",
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Стандартные топологические инварианты (Эйлер, род, числа Бетти) и их тождества, аккуратно посчитанные над Z/Q на конкретных триангулированных поверхностях.",
-      "caveat": "Всё классично (Эйлер, формула рода, сумма Бетти). Теорема об индексе НЕ доказана — равенство ind(D)=chi постулировано определением и проверено лишь на инстансах. Заголовок STATUS обещает 15 Qed, реально 12 (index_theorem_count:=15 считает именованные объявления, не Qed-доказательства)."
-    },
-    "tags": ["topology", "euler-characteristic", "index-theorem", "genus", "betti", "exposition", "header-drift"],
-    "notes": "Header says 15 Qed, actual 12 (Grep). Расхождение из-за маркера index_theorem_count:=15%nat, считающего объявления, а не Qed. 0 собственных Axiom/Parameter. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `index_theorem_count := 15` убрано — число не равнялось числу доказанных утверждений файла (12); на его месте комментарий."
-  },
-  {
     "num": 1297,
     "path": "src/stdlib/H1_LatticeDirac.v",
     "cluster": "stdlib",
     "title": "1D lattice Dirac operator over Q: antisymmetry, D^2=-I on 2 sites, index posited 0/1",
     "topic": "Builds the nearest-neighbour antisymmetric Dirac matrices on 2- and 3-site periodic 1D lattices over Q, checks D^T=-D entrywise and D^2=-I for K=2, and posits the analytic index (0 for periodic 1D, 1 for an interval with boundary).",
-    "role": "Низ цепочки H*: предоставляет index_const_0 и матрицы Дирака для H1_IndexTheorem. Импортирует stdlib.ChainComplex (QMat, mat_entry, mat_mul_entry).",
+    "role": "Низ цепочки H*: предоставляет index_const_0 и матрицы Дирака для H1_IndexTheorem. Импортирует stdlib.ChainComplex (QMat, mat_entry, mat_mul_entry). По коду на 01.01.2027: файл H1_IndexTheorem.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa List", "ToS: stdlib.ChainComplex"],
     "err": {
@@ -7102,52 +6929,6 @@
       "caveat": "Содержание полностью классическое (второй-производный тест, strong-convexity↔monotone-gradient, метод Ньютона, критерий Сильвестра). Над Q: «производная» = ε-δ o(h)-предикат; сходимость Ньютона НЕ доказана, лишь одношаговая монотонность; pd только для 2×2. Дублирует has_deriv из Differentiation.v намеренно."
     },
     "tags": ["optimization", "hessian", "newton", "convexity", "positive-definite", "rational-calculus", "self-contained"]
-  },
-  {
-    "num": 1334,
-    "path": "src/stdlib/HolographicEntropy.v",
-    "cluster": "stdlib",
-    "classical_counterpart": "Bekenstein-Hawking entropy S = A/(4G) = A/l_P² (area law). HERE the 1/4 is rationalized as 4=2² 'from binary distinctions', G=κ²=1/100, l_P²=4G=1/25, and entropy is an exact Q-valued, additive, area-linear function with a 'one cell = one unit' counting lemma; the physical area law / its statistical-mechanical derivation is NOT established.",
-    "title": "Bekenstein-Hawking entropy S=A/l_P² over Q; the factor 4=2² read as binary distinctions",
-    "topic": "Sets rationalized constants (sphere coefficient 4, G_newton=1/100, four_G_newton=4G=1/25), defines bekenstein_entropy(area)=area/four_G_newton, and proves it is positive-on-positive, additive, area-linear, equals n for n Planck cells, and that the coefficient 4 = 2×2 (binary-distinction reading via DistinctionAsBoundary).",
-    "role": "Base of the holographic mini-thread — bottom layer the other Holographic* files build on. Imports stdlib.DistinctionAsBoundary (reuses info_per_distinction). Reused by HolographicBound (#1333). By the code on 2027-01-01: HolographicBound.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.",
-    "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith_base Lia Lqa", "ToS: stdlib.DistinctionAsBoundary"],
-    "err": {
-      "elements": "рационализованные константы (sphere_area_coefficient=4, G_newton=1/100, four_G_newton=1/25); площадь area; число ячеек n.",
-      "roles": "энтропия пропорциональна площади/планковской ячейке; коэффициент 4 ← бинарные различения (2 измерения на 2-сфере); каждая планк-ячейка = единица энтропии.",
-      "rules": "bekenstein_entropy area := area/four_G_newton; аддитивность через field; линейность по площади; entropy_counts_cells: n ячеек → ровно n.",
-      "p4": "энтропия = ПОДСЧЁТ конечных граничных ячеек (entropy_counts_cells: n·four_G_newton ↦ n) — Element-сторона: голографическая информация дискретна и считается точно над Q; коэффициент 4 не подгонка, а 2² от бинарного различения (мост к DistinctionAsBoundary)."
-    },
-    "lemmas": [
-      {"name": "sphere_area_coefficient", "kind": "Definition", "role": "коэффициент 4 = 2² (бинарные различения на 2-сфере)"},
-      {"name": "G_newton", "kind": "Definition", "role": "G=κ²=(1/10)²=1/100 (рационализованные единицы)"},
-      {"name": "G_newton_value", "kind": "Lemma", "role": "G_newton == 1/100"},
-      {"name": "G_newton_positive", "kind": "Lemma", "role": "0 < G_newton"},
-      {"name": "four_G_newton", "kind": "Definition", "role": "l_P²=4G=1/25 (планковская площадь)"},
-      {"name": "four_G_newton_value", "kind": "Lemma", "role": "four_G_newton == 1/25"},
-      {"name": "four_G_newton_positive", "kind": "Lemma", "role": "0 < four_G_newton"},
-      {"name": "bekenstein_entropy", "kind": "Definition", "role": "S = area / four_G_newton"},
-      {"name": "entropy_unit_sphere", "kind": "Lemma", "role": "S(1) == 25"},
-      {"name": "entropy_zero", "kind": "Lemma", "role": "S(0) == 0"},
-      {"name": "entropy_nonneg_area", "kind": "Lemma", "role": "a≥0 ⟹ S(a)≥0 (через Qle_shift_div_l)"},
-      {"name": "entropy_scaling", "kind": "Lemma", "role": "S(4) == 4·S(1) (линейность)"},
-      {"name": "area_law_factor_eq_2x2", "kind": "Lemma", "role": "★ sphere_area_coefficient == 2·2 (бинарное происхождение 4)"},
-      {"name": "entropy_additive", "kind": "Lemma", "role": "S(a+b) == S(a)+S(b) (через field)"},
-      {"name": "entropy_counts_cells", "kind": "Lemma", "role": "★ S(n·four_G_newton) == n — n ячеек дают ровно n единиц"},
-      {"name": "holographic_constants_summary", "kind": "Theorem", "role": "★ свод: info_per_distinction=1 ∧ coeff=4 ∧ four_G_newton>0"}
-    ],
-    "key_lemmas": [
-      {"name": "entropy_counts_cells", "analysis": "Сердце ToS-обрамления: bekenstein_entropy(n·four_G_newton)==n для любого натурального n. Энтропия = буквальный ПОДСЧЁТ граничных планк-ячеек, дискретная и точная над Q. Это даёт area-law не как предел, а как конечный счёт — Element-сторона голографии. Содержательно тривиально (деление обращается), но именно постановка «энтропия = счёт различений» связывает файл с веной различения.", "tags": ["counting", "discrete-entropy", "boundary-cells"]},
-      {"name": "area_law_factor_eq_2x2", "analysis": "ToS-специфическая интерпретация: канонический множитель 1/4 в S=A/(4G) переписан как 4=2² и доказан равным inject_Z(2*2), с прозой «2 измерения различения на 2-сфере». Это НЕ вывод (4 задано в sphere_area_coefficient), а переобрамление известной константы в язык бинарных различений — честный new-framing-жест, но без новой физики.", "tags": ["binary-distinction", "framing", "factor-four"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "new-framing",
-      "claim": "Энтропия Бекенштейна-Хокинга переосмыслена как точный рациональный ПОДСЧЁТ граничных планк-ячеек (entropy_counts_cells: n ячеек → n); множитель 4 от бинарных различений — чтение, в формулировке стоит равенство чисел 4 = 2·2 (мост к DistinctionAsBoundary).",
-      "caveat": "Закон площади S=A/(4G) классичен; здесь 4, G=1/100, l_P²=1/25 — заданные рационализованные подстановки, а ‘4 from binary distinctions’ — интерпретация, не вывод. Аддитивность/линейность тривиальны над Q. Статистико-механический вывод площади-закона НЕ установлен; ценность — обрамление ‘энтропия = счёт различений’."
-    },
-    "tags": ["holographic", "bekenstein-hawking", "entropy", "distinction", "binary", "new-framing", "rationalized-constants"]
   },
   {
     "num": 1335,
@@ -7845,7 +7626,7 @@
     "cluster": "stdlib",
     "title": "Munchhausen trilemma in P4: every grounded justification rests on >=1 posit; 'from nothing' is a role-limit",
     "topic": "Моделирует обоснование как конечное индуктивное дерево Just (Posit | FromNothing | Derived l r); доказывает, что всякое обоснованное дерево опирается на >=1 постулат, нулевой-постулатный объект FromNothing никогда не обоснован, а цепь Вайнберга sin^2(theta_W)=3/13 = ровно 3 постулата.",
-    "role": "Мета-капстоун треда честного аудита fit/derived (DerivationAudit.v, WeinbergGapClosing.v, WeinbergAudit.v): закрывает вопрос 'докуда углубляется регресс' — до >=1 постулата, и задача аудита их СЧИТАТЬ. Импортирует только Arith/Lia; листовой относительно остальной библиотеки.",
+    "role": "Мета-капстоун треда честного аудита fit/derived (DerivationAudit.v, WeinbergGapClosing.v, WeinbergAudit.v): закрывает вопрос 'докуда углубляется регресс' — до >=1 постулата, и задача аудита их СЧИТАТЬ. Импортирует только Arith/Lia; листовой относительно остальной библиотеки. По коду на 01.01.2027: файл WeinbergGapClosing.v, названный в этой записи, снят из хранилища 01.01.2027.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith Lia"],
     "err": {
@@ -12298,51 +12079,6 @@
     "tags": ["qchem", "bcs", "cooper-pair", "debye", "process", "over-branding", "Q-arithmetic"]
   },
   {
-    "num": 1520,
-    "path": "src/stdlib/qchem/GrapheneTransfer.v",
-    "cluster": "stdlib",
-    "title": "Graphene 2x2 Hamiltonian over Q: trace 0 (bipartite), det -t^2, eigenvalues +-t, BN sublattice mass",
-    "topic": "Defines a minimal 2x2 graphene Hamiltonian (off-diagonal t_hop, zero diagonal), proves trace=0 (bipartite), determinant=-t^2=-1, eigenvalue^2=t^2=1 (E=+-t, gapless at K), symmetric off-diagonals; then a BN variant H_BN(delta) with +-delta on the diagonal giving det=-(delta^2+t^2) and a 2*delta gap.",
-    "role": "Self-contained leaf over HoneycombLattice (uses t_hop=1). Defines graphene_H, graphene_det, eigenvalue_sq, H_BN, det_BN. Not imported by other files. Matrix-mechanics base of the graphene sub-cluster.",
-    "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lqa", "stdlib.qchem.HoneycombLattice"],
-    "err": {
-      "elements": "матричные элементы graphene_H(i,j) (t_hop вне диагонали, 0 на диагонали), trace, det=-t^2, eigenvalue_sq, BN-вариант H_BN(delta) c +-delta.",
-      "roles": "трансфер-матрица -> зонная структура; trace=0 -> бипартит; det -> произведение собственных значений -t^2 -> E=+-t.",
-      "rules": "tr=0 (бипартит, нет диагонали); det=-t^2; E^2=-det=t^2; H_BN: диагональ +-delta -> det=-(delta^2+t^2).",
-      "p4": "Element-сторона: гамильтониан 2x2 над Q при t=1, все инварианты (след, определитель, E^2) — конкретные рациональные числа через vm_compute; собственные значения даны как E^2=1 (квадрат рационален), сами +-t=+-1 тоже рациональны, role-limit не возникает (контраст: общая дисперсия E=t|f(k)| была бы иррациональна)."
-    },
-    "lemmas": [
-      {"name": "graphene_H", "kind": "Definition", "role": "минимальный 2x2 гамильтониан графена: вне диагонали t_hop, на диагонали 0"},
-      {"name": "graphene_trace", "kind": "Theorem", "role": "tr=graphene_H 00 + graphene_H 11==0 — бипартитная решётка"},
-      {"name": "graphene_det", "kind": "Definition", "role": "определитель = H00*H11 - H01*H10"},
-      {"name": "graphene_det_value", "kind": "Theorem", "role": "graphene_det==-1 (= -t^2)"},
-      {"name": "eigenvalue_sq", "kind": "Definition", "role": "E^2 := -graphene_det (= t^2)"},
-      {"name": "eigenvalue_sq_value", "kind": "Theorem", "role": "eigenvalue_sq==1 — E=+-t=+-1"},
-      {"name": "gap_at_K", "kind": "Theorem", "role": "graphene_H 00==0 — нулевая щель в точке K"},
-      {"name": "H_symmetric", "kind": "Theorem", "role": "graphene_H 01==graphene_H 10 — симметричный гамильтониан"},
-      {"name": "H_hopping", "kind": "Theorem", "role": "graphene_H 01==t_hop — внедиагональ = прыжковый интеграл"},
-      {"name": "H_no_onsite", "kind": "Theorem", "role": "graphene_H 00==0 /\\ graphene_H 11==0 — нет on-site энергий"},
-      {"name": "H_BN", "kind": "Definition", "role": "BN-вариант: диагональ +-delta_onsite (нарушение подрешёточной симметрии)"},
-      {"name": "BN_trace", "kind": "Theorem", "role": "tr H_BN(1/2)==0 — след всё равно 0 (delta + (-delta))"},
-      {"name": "det_BN", "kind": "Definition", "role": "определитель BN = H00*H11 - H01*H10"},
-      {"name": "BN_det_concrete", "kind": "Theorem", "role": "det_BN(1/2)==-(5/4) (= -(delta^2+t^2))"},
-      {"name": "BN_gap_nonzero", "kind": "Theorem", "role": "0<2*(1/2) — щель BN 2*delta положительна"}
-    ],
-    "key_lemmas": [
-      {"name": "eigenvalue_sq_value", "analysis": "Главный физический факт: E^2 = -det = t^2 = 1, т.е. собственные значения E=+-t — симметричные относительно нуля зоны графена (бесщелевой полуметалл в точке K). Над Q это особенно чисто: t=1 => E^2=1 рационален и сам +-t=+-1 рационален, тогда как ОБЩАЯ дисперсия E=t*|1+e^{ik1}+e^{ik2}| вне K даёт иррациональные значения (граница финитизации). Файл, однако, берёт лишь минимальную точку K (только внедиагональ), а не k-зависимый гамильтониан, поэтому иррациональная грань не возникает.", "tags": ["eigenvalue", "dirac-point", "bipartite", "rational-instance"]},
-      {"name": "graphene_trace", "analysis": "tr=0 = бипартитность: две подрешётки A/B эквивалентны, нет on-site энергии. Это структурная причина симметрии E->-E (электрон-дырочная) и нулевой щели. Доказательство тривиально (0+0=0 по определению graphene_H), но факт концептуально несёт всю бесщелевость; H_BN затем показывает, что +-delta сохраняет след нулём, но ломает |E| через det.", "tags": ["trace", "bipartite", "sublattice", "particle-hole"]}
-    ],
-    "classical_counterpart": "The nearest-neighbour tight-binding Bloch Hamiltonian of graphene (Wallace 1947): off-diagonal hopping, traceless (bipartite), E=+-t|f(k)| with Dirac points at K where f=0, and the staggered-sublattice (Semenoff/BN) mass term opening a 2|delta| gap; here only the f(k)=t point Hamiltonian at K is used, so eigenvalues are the rational +-t rather than the full k-dependent (generically irrational) band.",
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "2x2 гамильтониан графена над Q: бесследовость (бипартит), det=-t^2, E=+-t, и BN-масса +-delta с щелью 2*delta — все инварианты как точные рациональные вычисления при t=1.",
-      "caveat": "Стандартная сильная связь Уоллеса (1947) + масса Семеноффа/BN. Берётся лишь точка K (внедиагональ), не k-зависимый блоховский гамильтониан, поэтому собственные значения тривиально рациональны (+-1) и иррациональная грань дисперсии не появляется. s2, а не s1, лишь за неявный Element-контраст E^2 рационален в K; ToS-онтология НЕ выписана в файле."
-    },
-    "tags": ["qchem", "graphene", "tight-binding", "hamiltonian", "eigenvalues", "bipartite", "rational-instance", "methods"]
-  },
-{
     "num": 1525,
     "path": "src/stdlib/qchem/HeteronuclearIntegrals.v",
     "cluster": "stdlib",
@@ -12399,7 +12135,7 @@
     "classical_counterpart": "Standard tight-binding graphene: honeycomb lattice has coordination 3, bandwidth 6t, two sublattices→two bands, gapless Dirac point at K (E=0), band extremum ±3t at Γ. Here these are encoded as Q/nat constants and their relations checked exactly; the Dirac-cone band structure itself is not derived (no diagonalization, no k-space).",
     "title": "Tight-binding graphene constants: coordination 3, bandwidth 6t, gapless Dirac point — Q facts",
     "topic": "Encodes the standard honeycomb tight-binding parameters as named constants (hopping t=1, coordination 3, bandwidth=6, Dirac velocity 3/2, two sublattices, K-point energy 0, Γ extremum 3) and verifies their numeric values and orderings (gap=0 ⟹ semimetal) by vm_compute.",
-    "role": "Application file in qchem (condensed-matter corner). Imports only Stdlib QArith. Self-contained. Parallels the topology/ SSH-Chern-Hall direction at the parameter level. By the code on 2026-12-26: no ToS imports; imported by GrapheneTransfer.",
+    "role": "Application file in qchem (condensed-matter corner). Imports only Stdlib QArith. Self-contained. Parallels the topology/ SSH-Chern-Hall direction at the parameter level. By the code on 2026-12-26: no ToS imports; imported by GrapheneTransfer. By the code on 2027-01-01: GrapheneTransfer.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa"],
     "err": {
@@ -12714,7 +12450,7 @@
     "cluster": "stdlib",
     "title": "Slater radial integrals ∫r^n e^{-αr}dr = n!/α^{n+1} as exact Q",
     "topic": "Определяет рациональный факториал qfact и степень qpow над Q, затем «фундаментальный» слэтеровский интеграл slater_integral n α = n!/α^{n+1}; проверяет факториалы 0!..4! и набор конкретных интегралов как точные значения Q, плюс тривиальную замкнутость результата в Q.",
-    "role": "Базовый строительный блок qchem-подкластера: qfact/qpow/slater_integral — примитивы радиальных интегралов для водородоподобных атомов. Подключается шестью файлами qphysics/: HeCIEigenvalue, HeCIMatrix, HeCoulombIntegral, HeSlaterBasis, QEigenvalueTheorem, QMatrixElements.",
+    "role": "Базовый строительный блок qchem-подкластера: qfact/qpow/slater_integral — примитивы радиальных интегралов для водородоподобных атомов. Подключается шестью файлами qphysics/: HeCIEigenvalue, HeCIMatrix, HeCoulombIntegral, HeSlaterBasis, QEigenvalueTheorem, QMatrixElements. По коду на 01.01.2027: файл HeCIEigenvalue.v, названный в этой записи, снят из хранилища 01.01.2027.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia Lqa"],
     "err": {
@@ -12754,53 +12490,12 @@
     "tags": ["qphysics", "qchem", "slater-integral", "exact-Q", "factorial", "methods", "radial"]
   },
   {
-    "num": 1549,
-    "path": "src/stdlib/qphysics/HeCIEigenvalue.v",
-    "cluster": "stdlib",
-    "title": "He 2×2 CI eigenvalue analysis over Q without √: variational bound + PT2, irrational eigenvalues bounded",
-    "topic": "Анализирует собственные значения 2×2 матрицы конфигурационного взаимодействия (CI) для гелия БЕЗ извлечения корня: дискриминант 117 не полный квадрат ⟹ собственные значения иррациональны, поэтому их ограничивают через Q. Доказывает вариационное улучшение (нижнее с.з. < H11), даёт оценку PT2 корреляционной энергии и устанавливает знаки/порядок с.з. через след/детерминант.",
-    "role": "Верхний лист цепочки He-CI: импортирует FundamentalIntegral (#1547), HeSlaterBasis (вне задания) и HeCIMatrix (#1550); потребляет матричные элементы he_H_CI_* и инварианты he_CI_disc/trace/det оттуда. Никем не импортируется (вершина).",
-    "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith_base Lia Lqa", "ToS: stdlib.qphysics.FundamentalIntegral", "ToS: stdlib.qphysics.HeSlaterBasis", "ToS: stdlib.qphysics.HeCIMatrix"],
-    "err": {
-      "elements": "матричные элементы he_H_CI_11/22/12 (точные Q из HeCIMatrix), дискриминант he_CI_disc=117#65536, оценка PT2 he_E_corr_pt2, след/детерминант.",
-      "roles": "вариационное улучшение = роль «нижнее с.з. ниже диагонали»; PT2 = роль второпорядковой оценки корреляции; trace/det = роли-инварианты, определяющие знаки с.з.; gap = роль-расстояние между конфигурациями.",
-      "rules": "E_± = trace/2 ± √disc/2 (точные с.з. иррациональны, disc=117 не квадрат); неравенство (H22-H11)² < disc ⟺ 4·H12²>0 (вариационное улучшение, обходит √); PT2: E_corr=H12²/(H11-H22).",
-      "p4": "Двусторонняя инстанс границы: точные с.з. — role-limit (√117 иррационален, не достигается над Q), но ВСЕ физически нужные факты (знаки, порядок, вариационная нижняя граница, оценка PT2) — Element, доказуемы рациональными неравенствами без выхода в R. Файл буквально обходит role-limit, работая с дискриминантом-Element."
-    },
-    "lemmas": [
-      {"name": "he_CI_disc_exceeds_gap_sq", "kind": "Lemma", "role": "★ (H22-H11)² < disc (=81#65536 < 117#65536) — вариационное улучшение без √"},
-      {"name": "he_CI_disc_decompose", "kind": "Lemma", "role": "disc - (H22-H11)² == 4·H12² (избыток дискриминанта = удвоенное связывание)"},
-      {"name": "he_E_corr_pt2", "kind": "Definition", "role": "PT2-корреляция E_corr = H12²/(H11-H22)"},
-      {"name": "he_E_corr_pt2_value", "kind": "Lemma", "role": "E_corr == -(1#256)"},
-      {"name": "he_E_CI_pt2", "kind": "Definition", "role": "PT2-оценка энергии CI = H11 + E_corr"},
-      {"name": "he_E_CI_pt2_value", "kind": "Lemma", "role": "E_CI(PT2) == -(365#128)"},
-      {"name": "he_E_CI_pt2_below_HF", "kind": "Lemma", "role": "E_CI(PT2) < H11 (PT2 ниже HF, через lra)"},
-      {"name": "he_CI_trace_negative", "kind": "Lemma", "role": "trace < 0 (через значение -(1449#256))"},
-      {"name": "he_CI_det_positive", "kind": "Lemma", "role": "0 < det (524871#65536)"},
-      {"name": "he_CI_both_eigenvalues_negative", "kind": "Lemma", "role": "trace<0 ∧ det>0 ⟹ оба с.з. отрицательны (связанное состояние)"},
-      {"name": "he_CI_upper_bound", "kind": "Lemma", "role": "half_trace < H22 (верхнее с.з. ниже энергии высшей конфигурации)"}
-    ],
-    "key_lemmas": [
-      {"name": "he_CI_disc_exceeds_gap_sq", "analysis": "Сердцевина файла и его наиболее «ToS-овая» лемма: вариационный принцип (нижнее с.з. ниже диагонального H11) доказан БЕЗ извлечения √117 — сведением к рациональному неравенству (H22-H11)² < disc, что в паре с he_CI_disc_decompose эквивалентно 4·H12²>0. Это конкретное воплощение приёма «обойти role-limit (иррациональный корень) рациональными границами»: физический факт (CI понижает энергию) установлен над Q, тогда как точное с.з. недостижимо. Прямая родня вене A (дискриминант 117=9·13 не квадрат ⟹ role-limit) — но здесь дискриминант используется не для классификации, а для обхода.", "tags": ["variational", "no-sqrt", "discriminant", "role-limit-bypass", "He"]},
-      {"name": "he_CI_both_eigenvalues_negative", "analysis": "Качественный вывод из инвариантов: trace<0 и det>0 ⟹ оба собственных значения отрицательны (связанное состояние гелия) — классическая логика «знак следа/детерминанта определяет знаки корней» применена над Q без вычисления самих корней. Опять-таки Element-вывод о role-limit-объекте (иррациональных с.з.) через рациональные инварианты.", "tags": ["trace-det", "sign-analysis", "bound-state"]}
-    ],
-    "classical_counterpart": "Конфигурационное взаимодействие (CI) и вариационный принцип (E_low ≤ E_HF), второпорядковая теория возмущений PT2 (E_corr=|H12|²/(H11-H22)), и связь знаков след/детерминант ↔ знаки собственных значений 2×2 матрицы — стандартная квантовая химия / линейная алгебра. НОВОЕ: (1) всё проведено над Q без R, и (2) вариационная граница доказана БЕЗ √ через рациональное неравенство дискриминанта — приём «обхода role-limit». Числа (-729/256 и т.п.) — конкретный модельный инстанс He с подогнанным слабым связыванием H12=-3/256, не реальная корреляционная энергия гелия.",
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Вариационное улучшение и порядок собственных значений 2×2 CI-матрицы гелия установлены над Q БЕЗ извлечения корня (иррациональное с.з. = role-limit обойдено рациональным неравенством дискриминанта), плюс рациональная оценка PT2.",
-      "caveat": "CI, вариационный принцип, PT2, анализ знаков через след/детерминант — стандарт квантовой химии и линейной алгебры. Ново: реализация над Q и обход √ через дискриминант (грань вены A). Над-брендинг: это ОДИН модельный 2×2 инстанс с искусственно заданным H12=-3/256, а не вычисление реальной энергии гелия; «E_corr=-1/256» — числовая иллюстрация модели, не физическое предсказание. Точные с.з. не вычислены (и не могут быть над Q)."
-    },
-    "tags": ["qphysics", "qchem", "helium", "CI", "variational", "PT2", "no-sqrt", "discriminant", "new-framing", "role-limit-bypass"]
-  },
-  {
     "num": 1550,
     "path": "src/stdlib/qphysics/HeCIMatrix.v",
     "cluster": "stdlib",
     "title": "He 2×2 Configuration-Interaction Hamiltonian matrix and its invariants over Q",
     "topic": "Задаёт 2×2 матрицу конфигурационного взаимодействия для гелия (диагонали H11=-729/256, H22=-45/16 для двух конфигураций 1s², внедиагональ H12=-3/256) и вычисляет её инварианты как точные Q: след, детерминант, дискриминант (=117/65536, секулярная структура E²-trace·E+det=0), щель конфигураций, отношение связывания.",
-    "role": "Несущий слой He-CI: ПОСТАВЩИК матричных элементов he_H_CI_* и инвариантов he_CI_disc/trace/det/gap/half_trace для HeCIEigenvalue.v (#1549). Импортирует FundamentalIntegral (#1547) и HeSlaterBasis (вне задания), хотя сами элементы заданы как литералы Q (импорты — для контекста модели).",
+    "role": "Несущий слой He-CI: ПОСТАВЩИК матричных элементов he_H_CI_* и инвариантов he_CI_disc/trace/det/gap/half_trace для HeCIEigenvalue.v (#1549). Импортирует FundamentalIntegral (#1547) и HeSlaterBasis (вне задания), хотя сами элементы заданы как литералы Q (импорты — для контекста модели). По коду на 01.01.2027: файл HeCIEigenvalue.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia Lqa", "ToS: stdlib.qphysics.FundamentalIntegral", "ToS: stdlib.qphysics.HeSlaterBasis"],
     "err": {
@@ -14593,7 +14288,7 @@
     "cluster": "stdlib",
     "title": "Circle maps over Z_q: rotations/doubling orbits; period-3 does NOT force all periods (topology matters)",
     "topic": "Конечные модели окружностных отображений на циклических группах Z_q: повороты x->(x+p) mod q и отображения степени-d (удвоение 2x, утроение 3x) mod q. Демонстрирует, что на окружности период-3 НЕ форсирует все периоды (контраст с теоремой Шарковского для интервала): удвоение на Z_7 имеет период-3 орбиты, на Z_3 — только период-2.",
-    "role": "Автономный иллюстративный файл (никаких ToS-импортов, только Stdlib): все 14 лемм — vm_compute-проверки конкретных орбит. Самодостаточен, никто из каталогизированного на него не опирается. Тематически — динамические системы / теория степени.",
+    "role": "Автономный иллюстративный файл (никаких ToS-импортов, только Stdlib): все 14 лемм — vm_compute-проверки конкретных орбит. Самодостаточен, никто из каталогизированного на него не опирается. Тематически — динамические системы / теория степени. По коду на 01.01.2027: файл CircleRotation.v, названный в этой записи, снят из хранилища 01.01.2027.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Bool Lqa"],
     "err": {
@@ -16696,189 +16391,13 @@
     "tags": ["topology", "point-set", "continuity", "open-set", "rational-analysis", "no-reals", "methods", "stdlib"]
   },
   {
-    "num": 1700,
-    "path": "src/stdlib/topology/BerryPhaseT.v",
-    "cluster": "stdlib",
-    "title": "Фаза Зака/Берри как топологический инвариант 1D: Zak=π (топ.) / 0 (трив.)",
-    "topic": "Поверх классификатора SSH (classify_ssh из SSHModelT) определяет zak_phase (в единицах π: 1 если топологическая фаза, 0 иначе) и berry_winding (z1−z2); доказывает конкретные значения, инвариантность, устойчивость к малому возмущению и двунаправленную связь Zak=1 ⟺ Topological (рёберные состояния).",
-    "role": "Файл подкаталога stdlib/topology (SSH/Берри-Зак-нить). Импортирует stdlib.topology.SSHModelT (classify_ssh, SSHPhase). Связывает геометрическую фазу с дискретной классификацией SSH; конкретные рациональные параметры димеризации t1,t2. По коду на 26.12.2026: подключается файлом TopologySynthesisT. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.",
-    "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lqa Bool ZArith", "ToS: stdlib.topology.SSHModelT"],
-    "err": {
-      "elements": "параметры перескоков t1,t2 : Q; фаза Зака zak_phase : Z (0 или 1); число намотки berry_winding : Z.",
-      "roles": "zak_phase = роль-инвариант фазы (различает топ./трив. в 1D); berry_winding = разность фаз двух зон (аналог Чёрна).",
-      "rules": "zak_phase = match classify_ssh с Topological↦1, Trivial/Critical↦0; инвариантность (classify=Topological ⟹ Zak=1) и обратное (Zak=1 ⟹ Topological); устойчивость к сдвигу +(1#8).",
-      "p4": "Фаза Зака здесь — целочисленная (0/1) дискретная метка-роль, вычислимая reflexivity из classify_ssh; «непрерывная» геометрическая фаза квантуется в Z (Element-сторона). Устойчивость = малое рациональное возмущение не меняет метку — конечная разрешимая проверка."
-    },
-    "lemmas": [
-      {"name": "zak_phase", "kind": "Definition", "role": "фаза Зака в единицах π: 1 (Topological) / 0 (Trivial/Critical)"},
-      {"name": "zak_topo", "kind": "Theorem", "role": "zak_phase (1#2) 1 = 1 (топологическая)"},
-      {"name": "zak_triv", "kind": "Theorem", "role": "zak_phase (3#2) 1 = 0 (тривиальная)"},
-      {"name": "zak_crit", "kind": "Theorem", "role": "zak_phase 1 1 = 0 (критическая точка)"},
-      {"name": "zak_topological_invariant", "kind": "Theorem", "role": "★ classify=Topological ⟹ Zak=1"},
-      {"name": "zak_trivial_invariant", "kind": "Theorem", "role": "classify=Trivial ⟹ Zak=0"},
-      {"name": "zak_stable_concrete", "kind": "Theorem", "role": "устойчивость: zak_phase ((1#2)+(1#8)) 1 = 1"},
-      {"name": "berry_winding", "kind": "Definition", "role": "число намотки двух зон: z1 − z2"},
-      {"name": "berry_chern_topo", "kind": "Theorem", "role": "winding(топ.,трив.) = 1"},
-      {"name": "berry_chern_same", "kind": "Theorem", "role": "winding(трив.,трив.) = 0"},
-      {"name": "zak_strong", "kind": "Theorem", "role": "zak_phase (1#4) 2 = 1 (сильно топологическая)"},
-      {"name": "zak_deep_triv", "kind": "Theorem", "role": "zak_phase 3 1 = 0 (глубоко тривиальная)"},
-      {"name": "zak_edge_connection", "kind": "Theorem", "role": "★ Zak=1 ⟹ classify=Topological (рёберные состояния, обратное)"},
-      {"name": "zak_critical_zero", "kind": "Theorem", "role": "critical ⟹ Zak=0"}
-    ],
-    "key_lemmas": [
-      {"name": "zak_edge_connection", "analysis": "Обратное направление связи: Zak=1 ⟹ classify_ssh=Topological (через destruct классификации + discriminate на других ветвях). Вместе с zak_topological_invariant даёт ЭКВИВАЛЕНТНОСТЬ Zak=1 ⟺ топологическая фаза — формальная запись соответствия «фаза Зака ⟺ рёберные состояния» (bulk-boundary в 1D). Содержательно почти тавтологично заданному match, но фиксирует двусторонность.", "tags": ["zak-phase", "bulk-boundary", "iff", "edge-states"]},
-      {"name": "zak_stable_concrete", "analysis": "Устойчивость инварианта: сдвиг параметра на +1/8 не меняет фазу Зака (остаётся 1). Это конкретное (одно рациональное возмущение) проявление топологической робастности — метка дискретна, малые рациональные шевеления её не сбивают. Честно: проверена ОДНА точка, а не окрестность; реальная робастность (устойчивость на интервале параметров) не формализована.", "tags": ["stability", "robustness", "single-point", "over-branding-risk"]}
-    ],
-    "classical_counterpart": "Фаза Зака (Zak 1989) как 1D-топологический инвариант модели Su–Schrieffer–Heeger (SSH): Zak=π в топологической фазе, 0 в тривиальной, и соответствие фаза Зака ⟺ рёберные состояния (bulk-boundary). НОВОГО нет: квантованная фаза Зака сведена к целочисленному выходу уже готового classify_ssh; берётся как 0/1, без интеграла связности Берри. berry_winding=z1−z2 — игрушечная модель связи Берри↔Чёрн.",
-    "uniqueness": {
-      "score": 3,
-      "level": "new-framing",
-      "claim": "Фаза Зака как дискретный (0/π) топологический инвариант SSH, машинно связанная двунаправленно с классификацией фаз (Zak=1 ⟺ Topological) и проверенная на устойчивость к рациональному возмущению.",
-      "caveat": "Классика топологии SSH (фаза Зака, bulk-boundary). zak_phase = тонкая обёртка над импортированным classify_ssh (вся физика — там); фаза взята как 0/1, без интеграла Берри. ОВЕРБРЕНДИНГ-риск: 'устойчивость' проверена в ОДНОЙ точке (+1/8), не на окрестности; berry_winding — игрушка. Новизна только рамочная."
-    },
-    "tags": ["topological-phase", "zak-phase", "berry-phase", "ssh", "bulk-boundary", "framing", "over-branding-risk", "stdlib"]
-  },
-{
-    "num": 1701,
-    "path": "src/stdlib/topology/ChernNumberT.v",
-    "cluster": "stdlib",
-    "classical_counterpart": "Число Чженя 2D топологического изолятора (TKNN/Thouless-Kohmoto-Nightingale-den Nijs, 1982) и bulk-boundary correspondence (Hatsugai 1993; число киральных краевых мод = C). Здесь C НЕ вычисляется как интеграл кривизны Берри по зоне Бриллюэна — он постулирован табличной знаковой функцией массы M конкретной 2-зонной модели; проверяются лишь конечные рациональные инстансы и счёт краёв |C|.",
-    "title": "Chern number from mass parameter + chiral edge count = |C| (2D QHE phase classification)",
-    "topic": "Определяет chern_number(M):Z как трёхзначное знаковое правило на массовом параметре M (0<M<2->1; -2<M<0->-1; |M|>=2->0) и n_chiral_edge(C)=|C|, затем проверяет оба на конкретных рациональных M и счёт края bulk-boundary.",
-    "role": "Файл подкаталога topology; 2D-сторона кластера топологических фаз. Импортирует только Stdlib (QArith/Qabs/Lqa/Bool/ZArith). Переиспользуется в TopologySynthesisT (synth_chern_classifies); концептуально параллелен SSHModelT (1D). Локально определяет Qlt_bool (та же копия в SSHModelT). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом TopologySynthesisT. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.",
-    "qed": 15, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lqa Bool ZArith"],
-    "err": {
-      "elements": "массовый параметр M (рациональное число), число Чженя C:Z, счёт киральных краевых мод (nat).",
-      "roles": "chern_number — роль-классификатор 2D-фазы (топологическая/тривиальная) по знаку и величине M; n_chiral_edge — роль bulk-boundary (|C|).",
-      "rules": "пороговое правило на M: 0<M<2 => C=1; -2<M<0 => C=-1; иначе 0; край = |C| через Z.abs_nat.",
-      "p4": "M пробегает конкретные рациональные точки (1, -1, 3, 1/2, 3/2 ...) — каждый Element-инстанс разрешим vm_compute; классификация = конечный разрез фазовой оси, а не предельный объект. Граница |M|=2 (M=2 => C=0) — Element-сторона: достигается и проверяется."
-    },
-    "lemmas": [
-      {"name": "Qlt_bool", "kind": "Definition", "role": "строгое < на Q как bool: Qle_bool ∧ ¬Qeq_bool"},
-      {"name": "chern_number", "kind": "Definition", "role": "число Чженя из M: трёхзначное пороговое правило -> Z"},
-      {"name": "chern_topo_pos", "kind": "Theorem", "role": "chern_number 1 = 1 (топологическая фаза, C=+1)"},
-      {"name": "chern_topo_neg", "kind": "Theorem", "role": "chern_number (-1) = -1 (C=-1)"},
-      {"name": "chern_trivial_pos", "kind": "Theorem", "role": "chern_number 3 = 0 (тривиальная, |M|>2)"},
-      {"name": "chern_trivial_neg", "kind": "Theorem", "role": "chern_number (-3) = 0"},
-      {"name": "chern_critical_0", "kind": "Theorem", "role": "chern_number 0 = 0 (критическая точка M=0)"},
-      {"name": "chern_critical_2", "kind": "Theorem", "role": "chern_number 2 = 0 (граница M=2, не строго внутри)"},
-      {"name": "chern_half", "kind": "Theorem", "role": "chern_number (1/2) = 1 (полузаполнение всё ещё топологическое)"},
-      {"name": "chern_neg_half", "kind": "Theorem", "role": "chern_number (-1/2) = -1"},
-      {"name": "n_chiral_edge", "kind": "Definition", "role": "число киральных краевых мод = |C| (Z.abs_nat)"},
-      {"name": "chiral_1", "kind": "Theorem", "role": "n_chiral_edge 1 = 1"},
-      {"name": "chiral_neg1", "kind": "Theorem", "role": "n_chiral_edge (-1) = 1 (знак C не меняет счёт)"},
-      {"name": "chiral_0", "kind": "Theorem", "role": "n_chiral_edge 0 = 0"},
-      {"name": "topo_has_chiral", "kind": "Theorem", "role": "n_chiral_edge (chern_number 1) = 1 (bulk-boundary: топология => край)"},
-      {"name": "trivial_no_chiral", "kind": "Theorem", "role": "n_chiral_edge (chern_number 3) = 0 (тривиальная => нет края)"},
-      {"name": "chiral_symmetry", "kind": "Theorem", "role": "|C| одинаков для M=1 и M=-1 (симметрия счёта краёв)"},
-      {"name": "chern_three_halves", "kind": "Theorem", "role": "chern_number (3/2) = 1 (внутри окна 0<M<2)"}
-    ],
-    "key_lemmas": [
-      {"name": "topo_has_chiral", "analysis": "Bulk-boundary correspondence в её простейшей конечной форме: топологический объём (C=1) влечёт ровно одну киральную краевую моду (|C|=1), а тривиальный (C=0) — ноль. Доказано вычислением на конкретном M=1, НЕ как общая теорема о соответствии край↔объём; это инстанс-демонстрация, а не теорема индекса. Классически это знаменитое bulk-boundary correspondence (Hatsugai), здесь — арифметическая иллюстрация на одной точке.", "tags": ["bulk-boundary", "chern", "edge", "instance"]},
-      {"name": "chern_number", "analysis": "Несущая Definition файла: число Чженя сведено к кусочно-постоянной знаковой функции массы M через Qlt_bool. Это НЕ интеграл кривизны Берри по зоне Бриллюэна (классическое определение C = (1/2π)∫F), а уже готовый ответ для конкретной модели (Qi-Wu-Zhang / 2-зонная решётка), закодированный таблично. Ценность чисто экспозиционная: показывает фазовую диаграмму C(M) как разрешимый разрез.", "tags": ["chern", "table-rule", "exposition"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Чистая экспозиция фазовой диаграммы числа Чженя C(M) и счёта киральных краёв |C| как разрешимого разреза массовой оси над Q.",
-      "caveat": "Полностью классическое содержание (TKNN-число, bulk-boundary). C задан таблицей-правилом, а НЕ интегралом кривизны Берри; доказаны только конкретные рациональные точки M и формула |C|. Нет общей теоремы соответствия край↔объём — лишь инстансы. Over-branding-риск: имя 'Chern number' предполагает топологический инвариант из интеграла, файл даёт знаковую функцию модели."
-    },
-    "tags": ["topology", "chern-number", "quantum-hall", "edge-states", "bulk-boundary", "exposition", "finite-instance"]
-  },
-  {
-    "num": 1702,
-    "path": "src/stdlib/topology/EdgeStatesT.v",
-    "cluster": "stdlib",
-    "classical_counterpart": "Bulk-boundary correspondence для SSH-модели и топологическая защита краевых (zero-)мод (Su-Schrieffer-Heeger 1979; Jackiw-Rebbi доменные стены). Отличие: краевой счёт здесь ОПРЕДЕЛЁН через фазу classify_ssh, а не выведен из диагонализации/спектра гамильтониана; 'защита' — условная (гипотеза сохранения фазы) и проверена на одном рациональном сдвиге, не доказана для произвольных возмущений.",
-    "title": "Edge-state count from SSH phase (2/0/1) + perturbation robustness via classify_ssh",
-    "topic": "Определяет n_edge_states(t1,t2) диспетчеризацией по SSHModelT.classify_ssh (Topological->2, Trivial->0, Critical->1), затем доказывает направление bulk-boundary в обеих фазах, устойчивость к возмущению (сдвинутый перескок, остающийся топологическим, сохраняет 2 края) и что топология => положительный счёт краёв.",
-    "role": "Стоит над SSHModelT (1D-модель) в цепочке зависимостей; импортирует stdlib.topology.SSHModelT. Переиспользуется в TopologySynthesisT (n_edge_states фигурирует в synth_topo_has_edges, synth_concrete_*). Чистый слой следствий: каждая лемма сводит выход classify_ssh к счёту края. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.",
-    "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lqa Bool Lia", "ToS: stdlib.topology.SSHModelT"],
-    "err": {
-      "elements": "пара амплитуд перескока t1,t2 (рациональные), счёт краевых состояний (nat), сдвиг возмущения delta.",
-      "roles": "n_edge_states — роль-наблюдаемая bulk-boundary, диспетчеризованная по фазе classify_ssh; topological-фаза = роль-защита краёв от возмущения.",
-      "rules": "match classify_ssh t1 t2 { Topological=>2 | Trivial=>0 | SSHCritical=>1 }; защита: classify_ssh (t1+delta) t2 = Topological => счёт остаётся 2.",
-      "p4": "Защита краёв — НЕ топологическая инвариантность в общем виде, а конечное правило: пока конкретный сдвиг (1/2+1/4=3/4<1) держит фазу Topological (разрешимая проверка), счёт = 2; вне окна — переключение. Element-сторона: каждое t1,t2 — разрешимый разрез, никакого предельного перехода."
-    },
-    "lemmas": [
-      {"name": "n_edge_states", "kind": "Definition", "role": "счёт краевых состояний из фазы SSH: 2/0/1 по classify_ssh"},
-      {"name": "edge_topo", "kind": "Theorem", "role": "n_edge_states (1/2) 1 = 2 (топологический инстанс)"},
-      {"name": "edge_triv", "kind": "Theorem", "role": "n_edge_states (3/2) 1 = 0 (тривиальный инстанс)"},
-      {"name": "edge_crit", "kind": "Theorem", "role": "n_edge_states 1 1 = 1 (критический инстанс)"},
-      {"name": "bulk_edge_topo", "kind": "Theorem", "role": "∀t1 t2, фаза=Topological => счёт=2 (bulk-boundary, общая по гипотезе)"},
-      {"name": "bulk_edge_triv", "kind": "Theorem", "role": "∀t1 t2, фаза=Trivial => счёт=0"},
-      {"name": "edge_protected", "kind": "Theorem", "role": "возмущение t1+delta, если фаза держится Topological => счёт=2 (устойчивость)"},
-      {"name": "edge_perturbed_concrete", "kind": "Theorem", "role": "n_edge_states (1/2+1/4) 1 = 2 (конкретное возмущение 3/4<1)"},
-      {"name": "edge_determines_nontrivial", "kind": "Theorem", "role": "фаза=Topological => счёт>0 (топология определяет нетривиальность)"},
-      {"name": "trivial_no_edge", "kind": "Theorem", "role": "фаза=Trivial => счёт=0 (обёртка bulk_edge_triv)"},
-      {"name": "edge_strong_topo", "kind": "Theorem", "role": "n_edge_states (1/4) 2 = 2 (сильно топологический режим)"},
-      {"name": "edge_strong_triv", "kind": "Theorem", "role": "n_edge_states 3 1 = 0 (сильно тривиальный режим)"},
-      {"name": "edge_critical_one", "kind": "Theorem", "role": "фаза=SSHCritical => счёт=1"}
-    ],
-    "key_lemmas": [
-      {"name": "bulk_edge_topo", "analysis": "Самая общая лемма файла: для ЛЮБЫХ t1,t2 с classify_ssh=Topological краевой счёт равен 2. Доказательство — unfold + rewrite по гипотезе; вся работа уже в classify_ssh (SSHModelT). Это bulk-boundary correspondence для SSH в форме 'фаза диктует край', но содержательно тривиально, т.к. n_edge_states ОПРЕДЕЛЕНА через ту же фазу — соответствие встроено в определение, а не выведено из спектра гамильтониана.", "tags": ["bulk-boundary", "ssh", "definitional"]},
-      {"name": "edge_protected", "analysis": "Топологическая защита краёв в конечной форме: если возмущённый перескок t1+delta всё ещё даёт фазу Topological, счёт остаётся 2. Это НЕ доказательство адиабатической инвариантности под произвольным малым возмущением — гипотеза 'фаза сохранилась' делает всю работу; концерт-инстанс edge_perturbed_concrete (3/4<1) проверяет один разрешимый случай. Классически — protected edge states (топологическая робастность), здесь — условное правило на одном сдвиге.", "tags": ["protection", "perturbation", "conditional", "ssh"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Экспозиция bulk-boundary: краевой счёт SSH (2/0/1) как функция фазы, плюс конкретная иллюстрация устойчивости края к одному рациональному возмущению.",
-      "caveat": "Классическое содержание (SSH bulk-boundary, защищённые краевые моды). Соответствие фаза↔край встроено в определение n_edge_states, а не выведено из спектра; 'защита' условна (гипотеза сохранения фазы) и на одном инстансе, не общая адиабатическая инвариантность. Файл — тонкий слой следствий над SSHModelT."
-    },
-    "tags": ["topology", "ssh", "edge-states", "bulk-boundary", "protection", "exposition", "finite-instance"]
-  },
-  {
-    "num": 1703,
-    "path": "src/stdlib/topology/HallConductanceT.v",
-    "cluster": "stdlib",
-    "classical_counterpart": "Целочисленный квантовый эффект Холла: sigma_xy = C·e^2/h с C = число Чженя (фон Клитцинг 1980; TKNN 1982). Здесь квантование НЕ выводится из топологии или измерения — оно постулировано определением sigma_xy := inject_Z C, так что целочисленность тавтологична (тип Z); проверяются арифметика и аддитивность гомоморфизма Z->Q.",
-    "title": "Quantized Hall conductance sigma_xy = inject_Z C (integer-quantized, additive)",
-    "topic": "Определяет hall_conductance(C:Z):Q := inject_Z C (холловская проводимость в единицах e^2/h равна числу Чженя), затем проверяет целые значения, particle-hole сумму C+(-C)=0, положительность и аддитивность hall_conductance(C1+C2)=сумма.",
-    "role": "Файл подкаталога topology, зависит только от Stdlib. Слой вложения Z->Q, связывающий число Чженя с квантованной наблюдаемой. Переиспользуется в TopologySynthesisT (synth_hall_quantized). Единственная нетривиальная лемма — hall_additive (общая, через inject_Z_plus). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом TopologySynthesisT. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.",
-    "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lqa Bool ZArith Lia"],
-    "err": {
-      "elements": "число Чженя C:Z, холловская проводимость sigma_xy:Q (в единицах e^2/h).",
-      "roles": "hall_conductance — роль-наблюдаемая, квантующая проводимость целым C; additivity/particle-hole — структурные роли (гомоморфизм Z->Q).",
-      "rules": "sigma_xy = inject_Z C (тождественное вложение целого); additivity: hall_conductance (C1+C2) == hall_conductance C1 + hall_conductance C2.",
-      "p4": "Квантование = Element-факт: проводимость пробегает ровно целые значения (inject_Z), каждое разрешимо vm_compute. Никакого континуума промежуточных значений — целочисленность встроена тривиально через тип Z, а не выведена из топологии."
-    },
-    "lemmas": [
-      {"name": "hall_conductance", "kind": "Definition", "role": "холловская проводимость в единицах e^2/h: inject_Z C (= число Чженя как Q)"},
-      {"name": "hall_integer", "kind": "Theorem", "role": "hall_conductance 1 == 1 (целое квантование)"},
-      {"name": "hall_zero", "kind": "Theorem", "role": "hall_conductance 0 == 0"},
-      {"name": "hall_neg", "kind": "Theorem", "role": "hall_conductance (-1) == -1"},
-      {"name": "hall_sum", "kind": "Theorem", "role": "hall_conductance 1 + hall_conductance (-1) == 0 (particle-hole симметрия)"},
-      {"name": "von_klitzing_positive", "kind": "Theorem", "role": "0 < hall_conductance 1 (положительная проводимость для C=+1)"},
-      {"name": "quantization_exact", "kind": "Theorem", "role": "hall_conductance 2 == 2 (двойное заполнение)"},
-      {"name": "hall_additive", "kind": "Theorem", "role": "∀C1 C2, hall_conductance (C1+C2) == сумма (аддитивность через inject_Z_plus)"},
-      {"name": "hall_triple", "kind": "Theorem", "role": "hall_conductance 3 == 3 (тройное заполнение)"},
-      {"name": "hall_neg2", "kind": "Theorem", "role": "hall_conductance (-2) == -2"},
-      {"name": "hall_trivial_zero", "kind": "Theorem", "role": "hall_conductance 0 == 0 (C=0 => тривиальная фаза)"}
-    ],
-    "key_lemmas": [
-      {"name": "hall_additive", "analysis": "Единственная общая (не инстанс) лемма: hall_conductance аддитивна по C, т.е. inject_Z — гомоморфизм (Z,+)->(Q,+). Доказательство — rewrite inject_Z_plus; lra. Это структурно-честный факт, но он целиком о вложении целых в рациональные, НЕ о физике QHE: складываются числа Чженя, как всегда складываются целые. von-Klitzing-квантование здесь — переименование тождественного inject_Z.", "tags": ["additive", "homomorphism", "inject_Z"]},
-      {"name": "hall_conductance", "analysis": "Несущая Definition: проводимость = inject_Z C. Знаменитое целочисленное квантование sigma_xy = C·e^2/h (фон Клитцинг 1980, Нобель 1985) сведено к тому, что Z вкладывается в Q. Целочисленность НЕ выводится (она аксиоматична для типа Z) — файл лишь декларирует sigma_xy = C и проверяет арифметику. Чистая экспозиция/переименование.", "tags": ["quantization", "von-klitzing", "exposition"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Экспозиция целочисленного квантования Холла как вложения inject_Z: Z->Q, с аддитивностью (гомоморфизм) и particle-hole суммой.",
-      "caveat": "Полностью классическое и здесь тавтологичное: sigma_xy := inject_Z C делает целочисленность фактом типа Z, а НЕ выведенным результатом топологии/QHE. Единственная общая лемма (hall_additive) — это гомоморфность inject_Z, не физика. Over-branding-риск: имена 'quantized'/'von_klitzing' предполагают вывод квантования, файл его декларирует."
-    },
-    "tags": ["topology", "quantum-hall", "hall-conductance", "quantization", "inject_Z", "exposition", "finite-instance"]
-  },
-  {
     "num": 1704,
     "path": "src/stdlib/topology/SSHModelT.v",
     "cluster": "stdlib",
     "classical_counterpart": "Модель Su-Schrieffer-Heeger (полиацетилен, 1979): топологическая фаза при t_inter>t_intra, Zak-фаза/число намотки как инвариант, закрытие щели на фазовой границе. Отличие: фаза здесь = одно сравнение t1<>t2 (а НЕ интеграл Zak-фазы по зоне Бриллюэна), гамильтониан — конкретная 4x4 на 2 ячейки; 'as process' в заголовке декоративен — нет термодинамического/непрерывного предела.",
     "title": "SSH 1D model 'as process': phase by t1<>t2, gap |t1-t2|, 4x4 Hamiltonian (Hermitian, traceless)",
     "topic": "Определяет классификацию фазы Su-Schrieffer-Heeger classify_ssh (t1<t2->Topological, t1>t2->Trivial, t1=t2->Critical), энергетическую щель ssh_gap=|t1-t2| и конкретный 4x4 off-diagonal SSH-гамильтониан; доказывает классификацию/щель на рациональных инстансах, эрмитовость, нулевой след и наблюдение 'равная щель — разные фазы'.",
-    "role": "Корень 1D-стороны кластера topology (только Stdlib). Поставляет classify_ssh + SSHPhase, переиспользуемые EdgeStatesT (1702) и TopologySynthesisT (1705). Определяет Qlt_bool локально (та же копия в ChernNumberT). Леммы о 4x4-матрице (эрмитовость, бесследовость) и расщепление щели — содержательная часть. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027.",
+    "role": "Корень 1D-стороны кластера topology (только Stdlib). Поставляет classify_ssh + SSHPhase, переиспользуемые EdgeStatesT (1702) и TopologySynthesisT (1705). Определяет Qlt_bool локально (та же копия в ChernNumberT). Леммы о 4x4-матрице (эрмитовость, бесследовость) и расщепление щели — содержательная часть. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027. По коду на 01.01.2027: файлы ChernNumberT.v, EdgeStatesT.v, названные в этой записи, сняты из хранилища 01.01.2027; этот файл теперь никто не подключает.",
     "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lqa Bool"],
     "err": {
@@ -17993,7 +17512,7 @@
     "cluster": "stdlib",
     "title": "Auditing sin^2(theta_W)=3/13: locating the fit/derived gap as the back-fitted coupling ratio r=3/10",
     "topic": "Applies the fit/derived audit machinery (DerivationAudit.v) to the flagship over-branded prediction sin^2(theta_W)=3/13. Proves the formula sin^2 = r/(1+r) is structural but the input r=3/10 is back-fitted from the measured value (a Target leaf), so the prediction is a FIT (n_gaps=1, surplus=0); contrasts with the one fully structural value, the GUT point r=1 => 1/2.",
-    "role": "Honesty/audit thread (task #82): consumes stdlib.DerivationAudit (Audit, mkAudit, derived, fully_first_principles, n_gaps, surplus, leaf provenances Target/Structural). Pairs with its sequel WeinbergGapClosing.v (#1774, task #83). Replicates sin2_weinberg from process/ProcessWeinbergAngle.v. Self-correction of an over-branded result flagged in memory/project-uniqueness-map.md.",
+    "role": "Honesty/audit thread (task #82): consumes stdlib.DerivationAudit (Audit, mkAudit, derived, fully_first_principles, n_gaps, surplus, leaf provenances Target/Structural). Pairs with its sequel WeinbergGapClosing.v (#1774, task #83). Replicates sin2_weinberg from process/ProcessWeinbergAngle.v. Self-correction of an over-branded result flagged in memory/project-uniqueness-map.md. By the code on 2027-01-01: WeinbergGapClosing.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith ZArith", "ToS: stdlib.DerivationAudit"],
     "err": {
@@ -18029,61 +17548,12 @@
     "tags": ["audit", "fit-vs-derived", "honesty", "weinberg", "electroweak", "self-correction", "P4", "over-branding-corrected"]
   },
   {
-    "num": 1774,
-    "path": "src/stdlib/WeinbergGapClosing.v",
-    "cluster": "stdlib",
-    "title": "Closing (and re-deepening) the sin^2(theta_W) gap: 3/8 proved a SU(5) charge count, but it rides on a posit",
-    "topic": "Sequel to WeinbergAudit.v: replaces the back-fitted r=3/10 by a COUNTED seed, proving sin^2(theta_W)(GUT)=Tr(T3^2)/Tr(Q^2)=(1/2)/(4/3)=3/8 over the SU(5) fundamental 5-bar (sums of squared charges). The back-fit (Target) gap is closed (3/8 and the low-energy value are 'derived'); but an honest re-tag exposes a DEEPER gap: 3/8 rides on the SU(5) embedding (a Posited leaf), so it passes the old blind 'fully' tier yet FAILS first_principles_strict.",
-    "role": "Honesty/audit thread (tasks #83, #84): consumes stdlib.DerivationAudit (now with the Posited provenance + first_principles_strict / rides_on_model tiers). Directly continues WeinbergAudit.v (#1773). Replicates sin2_weinberg from process/ProcessWeinbergAngle.v; counts charges of the SU(5) 5-bar. Demonstrates the audit machinery's Posited extension in action.",
-    "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith ZArith Lia", "ToS: stdlib.DerivationAudit"],
-    "err": {
-      "elements": "суммы квадратов зарядов Tr(T3^2)=1/2, Tr(Q^2)=4/3; счётное 3/8; форсированное r(GUT)=3/5; аудиты gut_value_audit, lowenergy_audit.",
-      "roles": "3/8 = зарядовый СЧЁТ (роль структурного seed); SU(5)-вложение = Posited-лист (внешняя модель, не выведенная в ToS); масштаб M_GUT/m_Z = единственный Indep-вход; формула r/(1+r) — выведенная связь.",
-      "rules": "sin^2(GUT)=Tr(T3^2)/Tr(Q^2) над 5-bar SU(5); derived <-> n_gaps=0; first_principles_strict <-> n_gaps=n_indep=n_posited=0; rides_on_model <-> n_posited>0.",
-      "p4": "разрыв БЫЛ не в значении (3/8 полностью счётно), а в СПУСКЕ к низкой энергии, законно требующем одного независимого входа (масштаб) — как изотоп-сдвигу нужна масса; глубже: P4 на эпистемическом уровне — всякий реальный вывод терминирует в конечных ПОСТУЛАТАХ (SU(5)), 'из ничего' (strict, без posit) есть role-limit."
-    },
-    "lemmas": [
-      {"name": "sin2_weinberg", "kind": "Definition", "role": "формула sin^2 theta_W = r/(1+r) (реплика из process/ProcessWeinbergAngle.v)"},
-      {"name": "trT3sq", "kind": "Definition", "role": "Tr(T3^2) над 5-bar: (1/2)^2+(1/2)^2 (только лептонный дублет имеет T3=+-1/2)"},
-      {"name": "trQsq", "kind": "Definition", "role": "Tr(Q^2) над 5-bar: 3*(1/3)^2+1^2 (три down-антикварка заряда 1/3, заряж. лептон 1, нейтрино 0)"},
-      {"name": "trT3sq_value", "kind": "Lemma", "role": "trT3sq == 1/2 (vm_compute)"},
-      {"name": "trQsq_value", "kind": "Lemma", "role": "trQsq == 4/3"},
-      {"name": "weinberg_gut_count", "kind": "Lemma", "role": "★ gap-закрывающий счёт: Tr(T3^2)/Tr(Q^2) == 3/8 — 3 и 8 суть суммы квадратов зарядов, СЧЁТ"},
-      {"name": "gut_ratio_forced", "kind": "Lemma", "role": "r(GUT)=3/5 форсирован счётным 3/8: sin2_weinberg(3/5)==3/8"},
-      {"name": "gut_seed_is_count", "kind": "Lemma", "role": "GUT-seed = зарядовый счёт: sin2_weinberg(3/5)==trT3sq/trQsq"},
-      {"name": "gut_value_audit", "kind": "Definition", "role": "аудит 3/8: mkAudit (Structural::Posited::nil) 1 — счёт + SU(5)-постулат"},
-      {"name": "gut_value_passes_blind_tier", "kind": "Lemma", "role": "СЛЕПОЙ tier fully_first_principles ВСЁ ЕЩЁ проходит (не считает Posited) — сохранён лишь чтобы вскрыть слепое пятно"},
-      {"name": "gut_value_not_strict", "kind": "Lemma", "role": "★ честный вердикт: ~ first_principles_strict (n_posited=1 => не 'из ничего')"},
-      {"name": "gut_value_rides_on_model", "kind": "Lemma", "role": "rides_on_model gut_value_audit (0 < n_posited): едет на SU(5)-модели"},
-      {"name": "gut_value_derived", "kind": "Lemma", "role": "derived gut_value_audit (n_gaps=0): back-fit r=3/10 действительно устранён"},
-      {"name": "lowenergy_audit", "kind": "Definition", "role": "аудит низкоэнерг. 3/13 после закрытия: mkAudit (Structural::Posited::Indep::nil) 1 — нет Target"},
-      {"name": "lowenergy_derived", "kind": "Lemma", "role": "derived lowenergy_audit (нет back-fit)"},
-      {"name": "lowenergy_no_gap", "kind": "Lemma", "role": "n_gaps lowenergy_audit = 0"},
-      {"name": "lowenergy_not_strict", "kind": "Lemma", "role": "~ first_principles_strict lowenergy_audit (есть Indep+Posited)"},
-      {"name": "lowenergy_rides_on_model", "kind": "Lemma", "role": "rides_on_model lowenergy_audit (едет на SU(5))"},
-      {"name": "weinberg_gap_closing", "kind": "Theorem", "role": "★ синтез: 3/8 счётно и форсирует r=3/5; мелкий gap (back-fit) закрыт; глубокий (SU(5)-postit) теперь СОСЧИТАН (n_posited), не спрятан"}
-    ],
-    "key_lemmas": [
-      {"name": "weinberg_gut_count", "analysis": "Содержательное ядро: PROOF, что GUT-значение 3/8 есть зарядовый СЧЁТ Tr(T3^2)/Tr(Q^2)=(1/2)/(4/3) над фундаментальным 5-bar SU(5), а не выбранное число. 3 и 8 выходят суммами квадратов зарядов мультиплета (контраст: репо в process/ProcessRGWeinberg.v 3/8 ASSERTED). Это закрывает мелкий разрыв из WeinbergAudit (back-fit r=3/10 устранён, gut_value_derived). Сам факт sin^2(GUT)=3/8 — классическая теория великого объединения; ново — формальная привязка к счёту зарядов и встраивание в fit/derived-аудит.", "tags": ["weinberg", "SU5", "charge-count", "gap-closing"]},
-      {"name": "weinberg_gap_closing", "analysis": "Капстоун и самый честный момент файла: машинно демонстрирует РАЗЛИЧИЕ между слепым и строгим уровнями аудита. 3/8 одновременно проходит старый fully_first_principles (gut_value_passes_blind_tier) И проваливает first_principles_strict (gut_value_not_strict), потому что едет на SU(5)-ПОСТУЛАТЕ (Posited-лист). Контраст этих двух лемм = сам разрыв (внешняя модель SU(5)), теперь СОСЧИТАННЫЙ через n_posited, а не спрятанный за счётом зарядов. Honest re-tag (task #84) исправляет собственный слишком щедрый первый тег. Уровень — синтез+наблюдение: каждая физическая деталь классична, ново — дисциплина провенанса, делающая 'едет-на-постулате' машинно-видимым.", "tags": ["audit", "posited", "strict-vs-blind", "honesty", "synthesis"]}
-    ],
-    "classical_counterpart": "Classical: the SU(5) GUT prediction sin^2(theta_W) = Tr(T3^2)/Tr(Q^2) = 3/8 at the unification scale, running down to ~0.21 (SM) / ~0.231 (MSSM) at m_Z; the charge content of the 5-bar. WHAT DIFFERS: the GUT value is a textbook result; the file's contribution is the audit-theoretic bookkeeping around it — proving 3/8 is a charge COUNT (not asserted), then honestly re-tagging it as riding on a Posited SU(5) leaf so it passes the blind 'fully' tier but fails first_principles_strict. The continuum running ln(M_GUT/m_Z) is left as an acknowledged role-limit (transcendental over Q); only discrete/exact-Q facts are proved.",
-    "uniqueness": {
-      "score": 4,
-      "level": "synthesis+observation",
-      "claim": "Закрывает мелкий разрыв sin^2 theta_W (back-fit r=3/10 устранён: 3/8 ДОКАЗАНО как зарядовый счёт Tr(T3^2)/Tr(Q^2) над 5-bar SU(5)), и тем же аппаратом ВСКРЫВАЕТ глубокий разрыв — 3/8 едет на SU(5)-постулате (проходит слепой tier, проваливает strict).",
-      "caveat": "Физика классична (SU(5): sin^2(GUT)=3/8, RG-спуск к ~0.21/0.231). Ново — аудиторская бухгалтерия: 3/8 доказано счётом (не asserted, как в process/ProcessRGWeinberg.v), затем ЧЕСТНО переразмечено как rides_on_model. Точный континуум-спуск (ln M_GUT/m_Z) НЕ формализован — role-limit над Q; доказаны лишь дискретные Q-факты. Провенанс листьев (Structural/Posited/Indep) задан вручную. Зависит от SU(5) как model hypothesis."
-    },
-    "tags": ["audit", "fit-vs-derived", "posited", "SU5", "weinberg", "electroweak", "honesty", "P4", "synthesis", "over-branding-corrected"]
-  },
-  {
     "num": 1776,
     "path": "src/stdlib/Zeckendorf.v",
     "cluster": "stdlib",
     "title": "Теорема Цекендорфа: единственность представления в базисе φ; инверсия границы vs BaseExpansion",
     "topic": "Доказывает, что каждое целое УНИКАЛЬНО раскладывается в сумму несоседних чисел Фибоначчи (несоседний список индексов ≥2), движимое одним неравенством zbound (несоседняя сумма с наибольшим Fₖ < Fₖ₊₁); базис φ=(1+√5)/2 при этом иррационален (role-limit).",
-    "role": "Узел φ/√5-нити кластера (GoldenFibonacci, FibonacciWord, LucasFibonacci, MarkovTree, CircleRotation) и нити представлений (BaseExpansion, CalkinWilf). Импортирует analysis.Sqrt5Irrational для role-limit-стороны; самодостаточен в Element-части.",
+    "role": "Узел φ/√5-нити кластера (GoldenFibonacci, FibonacciWord, LucasFibonacci, MarkovTree, CircleRotation) и нити представлений (BaseExpansion, CalkinWilf). Импортирует analysis.Sqrt5Irrational для role-limit-стороны; самодостаточен в Element-части. По коду на 01.01.2027: файл CircleRotation.v, названный в этой записи, снят из хранилища 01.01.2027.",
     "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith Lia List QArith", "ToS: analysis.Sqrt5Irrational"],
     "err": {

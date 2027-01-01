@@ -12,7 +12,7 @@
         - the dimensionful SCALE l (POSITED): different l give different effects at the same probe, so l is
           a free dimensionful parameter — one empirical anchor is needed (no pure derivation of meters).
         - the leading COEFFICIENT (REALIZATION-DEPENDENT): a regular lattice gives ~1/24 (linear LV) which
-          Fermi-LAT REFUTES (NatureBoundaryLedger.v: predicted ratio 1 < observed floor 6/5); a Lorentz-
+          Fermi-LAT REFUTES (NatureBoundaryLedger.v, removed on 2027-01-01: predicted ratio 1 < observed floor 6/5); a Lorentz-
           invariant causal set has NO leading-order LV (suppressed).  So the coefficient is not a clean ToS
           output — it depends on the data-constrained realization.
 

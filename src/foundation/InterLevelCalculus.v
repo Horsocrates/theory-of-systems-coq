@@ -4,7 +4,7 @@
       Coupling) is a MONOTONE SCALE FLOW over Q, and all of them share ONE finitization boundary:
       Element at the finite truncation, role-limit at the closure.  The two directions of the hierarchy
       -- generation (up, building the hierarchy by iterating an interaction) and convergence (down, the
-      FrameworkConvergence descent to the framework floor) -- are the up/down of one structure.
+      FrameworkConvergence (removed on 2027-01-01) descent to the framework floor) -- are the up/down of one structure.
 
    THE GENUINE THEOREM (the only non-bookkeeping content, 0 axioms):
      ★ element_excludes_role_limit -- a monotone inter-level flow CANNOT be both Element (bounded, a
@@ -106,7 +106,7 @@ Proof. intro i. unfold finite_side, closure_side. discriminate. Qed.
 Inductive Direction := GenerationUp | ConvergenceDown.
 
 (** Generation (build the hierarchy upward by iterating an interaction) and convergence (the
-    FrameworkConvergence descent down to the framework floor) are distinct directions of one structure. *)
+    FrameworkConvergence (removed on 2027-01-01) descent down to the framework floor) are distinct directions of one structure. *)
 Lemma directions_distinct : GenerationUp <> ConvergenceDown.
 Proof. discriminate. Qed.
 
@@ -119,7 +119,7 @@ Proof. discriminate. Qed.
       (one boundary) every interaction is Element at the finite truncation, role-limit at the closure;
       (two directions) generation (up) and convergence (down) are distinct;
       (Element exists) a concrete monotone bounded flow exists.
-    The ToS level-spine -- static (level order, [2,3,1] depth, the reduction atlas, FrameworkConvergence)
+    The ToS level-spine -- static (level order, [2,3,1] depth, the reduction atlas, FrameworkConvergence, removed on 2027-01-01)
     -- assembled as ONE dynamical structure: monotone scale flows with ONE Element/role-limit boundary,
     traversed up by generation and down by convergence.  HONEST: an organizing synthesis + the one
     dichotomy theorem; the convergence of bounded flows (the Element payoff) is the role-limit side. *)

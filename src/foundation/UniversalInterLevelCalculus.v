@@ -7,7 +7,7 @@
    inter-level relations were STATIC.  The cascade direction made one DYNAMIC; the five deepening
    directions made more.  Read together, they are instances of ONE structure -- monotone scale flows over
    Q on a level hierarchy, with ONE Element/role-limit boundary -- traversed UP by generation (building
-   the hierarchy by iterating an interaction) and DOWN by convergence (FrameworkConvergence's descent to
+   the hierarchy by iterating an interaction) and DOWN by convergence (FrameworkConvergence's (removed on 2027-01-01) descent to
    the framework floor).
 
    THE ONE GENUINE GENERAL THEOREM (reused from InterLevelCalculus.v, replicated here, 0 axioms):
@@ -32,7 +32,7 @@
    only because it comes AFTER all the parts (Н1-Н4 built and verified).  The ONE genuine general theorem
    is the dichotomy (reused from InterLevelCalculus.v); the two-directional structure is DEMONSTRATED on
    the concrete step map (witnesses, not a general convergence theorem -- the actual Element convergence
-   needs `classic`, cf. MonotoneConvergence/FrameworkConvergence); the registry is an ENUMERATION (each
+   needs `classic`, cf. MonotoneConvergence/FrameworkConvergence, the latter removed on 2027-01-01); the registry is an ENUMERATION (each
    instance is proved in its own file).  NOT a new deep result, NOT a reduction of all interactions to one
    engine.  The край -- the level: synthesis + observation.  Located, NOT crossed.
 
@@ -47,7 +47,7 @@
                  = два знака монотонности (генерация = nondecreasing, сходимость = nonincreasing); одна граница.
      Roles (L4): 5 направлений = роли-инстансы; две направленности; вердикт каждого.
      Elements  : потоки nat->Q; step-карта u|->u^2; значения 2->256 (вверх), 1/2->1/256 (вниз), 1 (фикс).
-     ОБРАЗУЮЩИЕ: InterLevelCalculus (дихотомия-seed); FrameworkConvergence (сходимость вниз); Н1-Н4; decimate.
+     ОБРАЗУЮЩИЕ: InterLevelCalculus (дихотомия-seed); FrameworkConvergence (removed on 2027-01-01; сходимость вниз); Н1-Н4; decimate.
      ВЛОЖЕННЫЕ : Н1-Н4 = вложенные инстансы с вердиктами; генерация/сходимость = вложенные направленности;
                  u=1 = вложенная неподвижная стена.
    ДИАГНОСТИКА (P4): спина сделана динамической, одно исчисление, одна граница; две направленности = два знака

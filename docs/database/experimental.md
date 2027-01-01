@@ -2,7 +2,7 @@
 
 _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**10 files / 324 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=6 / s1=2 / s0=0
+**9 files / 317 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=6 / s1=1 / s0=0
 
 ---
 
@@ -211,36 +211,6 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 
 **Uniqueness - score 2 (methods).** Башня сдвига Лэмба над Q со СХОДЯЩИМСЯ расщеплением 2S/2P, но с явным доказательством, что оно — артефакт диагональной сетки, не физический сдвиг Лэмба (нужен вне-диагональный член).
 > _Caveat:_ Сдвиг Лэмба — настоящий КЭД-эффект; здесь его НЕТ — ценность файла в честной фиксации артефакта и открытых вопросов, а не в воспроизведении физики.
-
----
-
-## #145 - `src/experimental/LithiumLattice.v` - score 1 (exposition)
-
-**Lithium on a lattice: Slater screening and effective charge over Q**
-
-- **Topic.** Z=3 lithium with Slater 1s screening, an inner-electron count, effective charge Z_eff, outer/inner/total energies (all negative) and a positive ionization energy.
-- **Role.** Atomic leaf (lithium). Self-contained (QArith).
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat
-- **E/R/R.** _Elements:_ Z=3; экранирование Слейтера; эффективный заряд Z_eff. _Roles:_ экранирование = роль (уменьшает эффективный заряд внешнего электрона). _Rules:_ Z_effective_Li = Z − sigma; энергии отрицательны; ионизация положительна. _P4:_ конечные оценки (Element); экранирование как простое правило.
-- **Classical counterpart.** Lithium via Slater screening and an effective nuclear charge Z_eff is textbook atomic physics; here only a tiny Q instance.
-- **Tags.** lithium, screening, atomic, exposition
-
-**Lemmas (4):**
-
-| name | kind | role |
-|---|---|---|
-| `Z_Li/slater_1s_screen/n_inner_Li/sigma_Li/Z_effective_Li` | Definition | заряд, экранирование, Z_eff |
-| `Z_eff_Li_value/_positive` | Lemma | значение Z_eff |
-| `li_outer_energy/_value/li_inner_energy/_value/li_total_energy` | Definition/Lemma | энергии внешнего/внутреннего/всего |
-| `li_inner_negative/li_outer_negative/li_ionization/_positive` | Lemma/Definition | знаки энергий, ионизация |
-
-**Key lemmas (deep):**
-
-- **`Z_eff_Li_value`** - Эффективный заряд лития Z_eff = Z − sigma по Слейтеру — стандартная оценка экранирования над Q. Уникальности нет. _(lithium, screening, z-eff)_
-
-**Uniqueness - score 1 (exposition).** Литий на Q-сетке: экранирование Слейтера, эффективный заряд, отрицательные энергии, положительная ионизация.
-> _Caveat:_ Учебная модель экранирования; конечный Q-инстанс без нового содержания.
 
 ---
 

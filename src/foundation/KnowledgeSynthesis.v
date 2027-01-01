@@ -38,7 +38,7 @@
       theorem (KnowledgeProcess / KnowledgeFinitization / D1 / D2).  The value is the architecture
       made machine-checkable in one place, plus the non-vacuity witness.  Observation / synthesis
       level — exactly the kind of capstone the project uses elsewhere (learnability_is_finitization,
-      FrameworkConvergence, knowledge_gap_synthesis).  No new mathematics is claimed.
+      FrameworkConvergence (removed on 2027-01-01), knowledge_gap_synthesis).  No new mathematics is claimed.
 
     STATUS: 6 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -165,5 +165,5 @@ Print Assumptions knowledge_branch_synthesis.
 (*  boundary (H1), grounded in one primitive (Distinction), tied to CS /       *)
 (*  uncountability.  HONEST: synthesis / map, 0 new hard theorems — the value  *)
 (*  is the architecture in one machine-checked place (as the project's other   *)
-(*  capstones: learnability_is_finitization, FrameworkConvergence).           *)
+(*  capstones: learnability_is_finitization, FrameworkConvergence, removed on 2027-01-01). *)
 (* ========================================================================= *)

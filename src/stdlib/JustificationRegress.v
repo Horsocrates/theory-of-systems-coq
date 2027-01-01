@@ -1,7 +1,7 @@
 (** * JustificationRegress.v — the Münchhausen trilemma in P4: a justification terminates in a
       FINITE number of posits (the only actualizable horn), and "derivation from nothing" (zero
       posits, self-grounding) is a role-limit.  This is the meta-capstone of the fit/derived thread
-      (DerivationAudit.v, WeinbergGapClosing.v): the deepening regress 3/13 ← r ← 3/8 ← content ←
+      (DerivationAudit.v, WeinbergGapClosing.v, the latter removed on 2027-01-01): the deepening regress 3/13 ← r ← 3/8 ← content ←
       framework does not fail to reach bottom — reaching a ZERO-posit bottom is impossible; the
       honest bottom is ≥1 posit, and the audit's job is to COUNT them.
 

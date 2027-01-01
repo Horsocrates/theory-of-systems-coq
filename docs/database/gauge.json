@@ -3987,7 +3987,7 @@
       "caveat": "0 нового содержания: каждый конъюнкт — exact чужой леммы, файл = многократная переупаковка. НЕ доказательство Clay (honest-note это прямо признаёт): SU(2), β=1, J∈{0,1}, 'щель 289/384' = спектральная щель решётки. Имена FINAL/PROVED аспирационны, но честность спасает оговорка. Заголовок ~25 Qed — фактически 18."
     },
     "tags": ["gauge", "mass-gap", "OS-axioms", "wightman", "capstone", "SU2", "honest-note", "over-branding-mitigated"],
-    "notes": "Заголовок STATUS: ~25 Qed — фактически 18 Qed. 0 Admitted (совпадение 'No Admitted' в комментарии — не команда), 0 axioms. ВАЖНО: содержит явную HONEST NOTE (строки 25–30, кросс-ссылка foundation/MillenniumHonesty.v) — Reading 1 (Clay-континуум) НЕ доказан, Reading 2 (решётка) доказан. Print Assumptions yang_mills_mass_gap_FINAL и all_nine_gaps_closed в конце."
+    "notes": "Заголовок STATUS: ~25 Qed — фактически 18 Qed. 0 Admitted (совпадение 'No Admitted' в комментарии — не команда), 0 axioms. ВАЖНО: содержит явную HONEST NOTE (строки 25–30, кросс-ссылка foundation/MillenniumHonesty.v) — Reading 1 (Clay-континуум) НЕ доказан, Reading 2 (решётка) доказан. Print Assumptions yang_mills_mass_gap_FINAL и all_nine_gaps_closed в конце. 01.01.2027: файл MillenniumHonesty.v, названный в этой записи, снят из хранилища 01.01.2027."
   },
   {
     "num": 490,

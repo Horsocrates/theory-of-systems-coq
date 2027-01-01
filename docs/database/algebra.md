@@ -2,7 +2,7 @@
 
 _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**31 files / 1445 Qed.** Score distribution: s5=2 / s4=8 / s3=7 / s2=14 / s1=0 / s0=0
+**29 files / 1413 Qed.** Score distribution: s5=2 / s4=8 / s3=6 / s2=13 / s1=0 / s0=0
 
 ---
 
@@ -141,63 +141,6 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #21 - `src/algebra/GaloisCorrespondence.v` - score 3 (new-framing)
-
-**Galois correspondence as numeric coincidences; quintic unsolvable (count level)**
-
-- **Topic.** Subgroup-count = field-count matches for Z/2 (2) and V4 (5), order=degree, V4 abelian, and the Abel-Ruffini chain at the count level: S5 order 120, A5 order 60 simple, quintic group = S5 not solvable by radicals.
-- **Role.** The numeric-coincidence version that GaloisQ23.v upgrades to a genuine concrete correspondence. Self-contained (QArith).
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Bool Lqa PeanoNat
-- **E/R/R.** _Elements:_ подгруппы, промежуточные поля, степени расширений (как nat-счётчики). _Roles:_ соответствие Галуа (биекция), разрешимость (цепь); A5 как простая. _Rules:_ subgroup count = field count, normal ↔ Galois, A5 проста ⟹ квинтика неразрешима. _P4:_ настоящее соответствие здесь — role-limit (только счётчики совпадают); конкретные автоморфизмы строятся в GaloisQ23 (Element-сторона).
-- **Classical counterpart.** The Galois correspondence and Abel-Ruffini (quintic unsolvable; S5 with simple A5) are classical; HERE they appear only as NUMERIC coincidences (subgroup counts = field counts, \|Gal\|=degree, A5 simple => quintic unsolvable) — UPGRADED to the real automorphism action by GaloisQ23.v. NEW: only the count-level skeleton.
-- **Tags.** galois, correspondence, abel-ruffini, quintic, count, new-framing
-- **Notes.** Header STATUS says 20 Qed; actual Qed count = 21. Drift flagged.
-
-**Lemmas (29):**
-
-| name | kind | role |
-|---|---|---|
-| `z2_subgroup_count` | Definition |  |
-| `z2_subgroups` | Lemma | Z/2 имеет 2 подгруппы |
-| `quadratic_field_count` | Definition |  |
-| `quadratic_intermediate_fields` | Lemma | 2 промежуточных поля квадратичного |
-| `correspondence_quadratic` | Lemma | счёт подгрупп = счёт полей (Z/2) |
-| `v4_subgroup_count` | Definition |  |
-| `klein_four_subgroups` | Lemma | V4 имеет 5 подгрупп |
-| `v4_order` | Definition |  |
-| `v4_order_is_4` | Lemma | \|V4\|=4 |
-| `biquadratic_field_count` | Definition |  |
-| `biquadratic_fields` | Lemma | 5 промежуточных полей бикватичного |
-| `correspondence_biquadratic` | Lemma | ★ счёт подгрупп = счёт полей (V4=5) |
-| `order_equals_degree_quadratic/biquadratic` | Lemma | \|Gal\| = степень |
-| `is_abelian_group` | Definition |  |
-| `v4_is_abelian` | Lemma | 2·2=\|V4\| (абелевость через счёт) |
-| `normal_subgroup_galois_abelian` | Lemma | нормальность ↔ Галуа (абелев случай) |
-| `s5_order` | Definition |  |
-| `s5_order_is_120` | Lemma | \|S5\|=120 |
-| `a5_order` | Definition |  |
-| `a5_order_is_60` | Lemma | \|A5\|=60 |
-| `a5_normal_subgroup_count` | Definition |  |
-| `a5_is_simple` | Lemma | A5 проста (как счётчик нормальных подгрупп=2) |
-| `s5_is_solvable` | Definition |  |
-| `s5_not_solvable` | Lemma | S5 неразрешима (флаг) |
-| `quintic_galois_group_order` | Definition |  |
-| `quintic_group_is_s5` | Lemma | группа квинтики = S5 |
-| `quintic_not_solvable_by_radicals` | Lemma | ★ квинтика неразрешима в радикалах (вывод Абеля-Руффини на счётном уровне) |
-| `lagrange_v4_trivial/z2/full` | Lemma | Лагранж: делимость порядков подгрупп V4 |
-| `index_v4_z2` | Lemma | индекс [V4:Z2]=2 |
-
-**Key lemmas (deep):**
-
-- **`correspondence_biquadratic`** - Сердце count-level соответствия: V4 имеет 5 подгрупп и расширение Q[√2,√3] — 5 промежуточных полей, числа совпадают. Это «численное совпадение», которое GaloisQ23.v честно ПОВЫШАЕТ до настоящей биекции с реальным действием автоморфизмов — здесь же только счётчики. _(correspondence, count, V4)_
-- **`quintic_not_solvable_by_radicals`** - Вывод Абеля-Руффини на счётном уровне: группа квинтики = S5, её коммутант A5 прост (счётчик нормальных подгрупп = 2), значит неразрешима в радикалах. Настоящая (не-счётная) простота A5 и эквивалентность радикалы⟺разрешимая-группа остаются role-limit (SolvableGroup даёт абстрактный движок). _(abel-ruffini, quintic, count)_
-
-**Uniqueness - score 3 (new-framing).** Соответствие Галуа и Абель-Руффини как численные совпадения (счёт подгрупп = счёт полей, |Gal|=степень, A5 проста ⟹ квинтика неразрешима) — счётный скелет, повышаемый до настоящего действия в GaloisQ23.
-> _Caveat:_ Совпадают только ЧИСЛА; файл НЕ строит автоморфизмы (это флагман GaloisQ23) и принимает простоту A5 как счётчик. Честно как численный каркас. Заголовок STATUS пишет 20 Qed, фактически 21.
-
----
-
 ## #22 - `src/algebra/GaloisDegreeQ23.v` - score 4 (synthesis+observation)
 
 **[E:Q] = |Gal(E/Q)| = 4 for E = Q[sqrt2, sqrt3], with tower law 2*2=4**
@@ -282,7 +225,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 **The REAL concrete Galois correspondence Q[sqrt2,sqrt3] = V4, with genuine automorphism action**
 
 - **Topic.** Builds the field Q[sqrt2,sqrt3] as 4-tuples, the four automorphisms id/sigma/tau/sigma*tau as ring homomorphisms fixing Q, proves the group is the Klein four-group V4, and exhibits the subgroup<->intermediate-field bijection explicitly, inclusion-reversing.
-- **Role.** FLAGSHIP of vein D (unusually-complete concrete formalization). Foundation for GaloisDegreeQ23, IndependenceQ23, SplittingFieldQ23. Self-contained (QArith/Lqa).
+- **Role.** FLAGSHIP of vein D (unusually-complete concrete formalization). Foundation for GaloisDegreeQ23, IndependenceQ23, SplittingFieldQ23. Self-contained (QArith/Lqa). By the code on 2027-01-01: GaloisCorrespondence.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lqa
 - **E/R/R.** _Elements:_ a + b√2 + c√3 + d√6 (4-мерное Q-векторное пространство). _Roles:_ четыре автоморфизма id/σ/τ/στ как полевые отображения, фиксирующие Q; подгруппы V4 как роли симметрии. _Rules:_ σ:√2↦−√2, τ:√3↦−√3; каждое — кольцевой гомоморфизм, фиксирующий Q; фиксированные подполя ↔ подгруппы, обращая включение. _P4:_ конкретные конечные данные Галуа полностью актуальны (Element); абстрактный Aut(L/K) для произвольного L/K остаётся role-limit.
@@ -391,7 +334,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 **The Abel-Ruffini engine: perfect => not solvable (0 axioms, abstract)**
 
 - **Topic.** The group-theoretic half of Abel-Ruffini over an abstract GroupStr with Leibniz equality: derived series, Solvable = series reaches {e}, Perfect = own derived subgroup; the engine 'perfect non-trivial => not solvable', applied to the quintic given Perfect Quintic as a premise.
-- **Role.** Abstract Abel-Ruffini engine, 0 axioms. Companion to GaloisCorrespondence (which gives the count-level quintic). Self-contained (Bool).
+- **Role.** Abstract Abel-Ruffini engine, 0 axioms. Companion to GaloisCorrespondence (which gives the count-level quintic). Self-contained (Bool). By the code on 2027-01-01: GaloisCorrespondence.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Bool
 - **E/R/R.** _Elements:_ абстрактная группа, её подгруппы, коммутаторы. _Roles:_ разрешимость как role-limit «производный ряд достигает {e}»; perfect = сам себе коммутант. _Rules:_ производная подгруппа = минимальная, содержащая все коммутаторы; perfect нетривиальная никогда не достигает {e}. _P4:_ solvable = процесс, ТЕРМИНИРУЮЩИЙ в {e} (Element-сторона); perfect = процесс, который НИКОГДА не закрывается (role-limit); A5-простота локализована в посылке.
@@ -546,50 +489,6 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 2 (methods).** Чистая рациональная (Q⁴) реализация SU(2) как единичных кватернионов с полным набором групповых тождеств машинной проверки: ассоциативность, мультипликативность нормы (Эйлер 4 квадрата), некоммутативность (i·j=k≠j·i), цикличность следа — несущее основание всего SU(2)-стека.
 > _Caveat:_ Содержание классическое (алгебра кватернионов Гамильтона, тождество Эйлера 4 квадратов). Не строит компактную группу SU(2) как континуальный объект: is_unit — алгебраическое уравнение |q|²==1, а не точка 3-сферы; формализована рациональная *-алгебра и её групповые законы, не топология/мера. Та же норм-форма, что и в HurwitzTower/RationalQuaternions цикла finitization. Заголовок и фактический счёт совпадают (30 Qed).
-
----
-
-## #1545 - `src/algebra/CyclotomicQ.v` - score 2 (methods)
-
-**Корни из единицы как Q-матрицы 2x2: omega_4=[[0,-1],[1,0]], det=1, |omega_N|^2=1**
-
-- **Topic.** Представляет корни из единицы малых порядков точными рациональными 2x2-матрицами: omega_4=i как [[0,-1],[1,0]], проверяет omega_4^2=-I, det(omega_4)=1, omega_2=-1, omega_1=1 и что наблюдаемые |omega_N|^2=1 над Q без выхода в комплексные/иррациональные числа.
-- **Role.** Лист-файл qphysics; импортирует только Stdlib QArith. Самостоятелен. Связан по идее с веной C (Element-сторона: корни 1,2,4 порядка представимы рационально) — но без явных кросс-импортов; здесь это просто демонстрация.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa
-- **E/R/R.** _Elements:_ omega4_matrix (2x2 Q), omega4_sq (=-I), omega2=-1, omega1=1, omega_order. _Roles:_ матрица 2x2 = роль-представление комплексного фазового множителя; det = роль-модуль \|omega\|^2; omega_order = роль-порядок в группе. _Rules:_ omega_4 = [[0,-1],[1,0]]; omega_4^2 = -I (проверено умножением); det omega_4 = 1; omega_2^2 = 1; omega_N^N = 1. _P4:_ корни единицы порядков 1,2,4 представимы ТОЧНЫМИ рациональными матрицами (Element-сторона: i не нужен, [[0,-1],[1,0]] над Q даёт i^2=-1) — финитно и разрешимо; порядки {1,2,4} — это ровно те, что укладываются в SO(2,Q)/Q[i] без sqrt (порядки 3,6 потребовали бы sqrt3 = role-limit, но они здесь не рассматриваются).
-- **Classical counterpart.** Регулярное представление Q[i] (и циклических групп корней из единицы) как 2x2-матриц над Q: i <-> [[0,-1],[1,0]], комплексный модуль <-> детерминант. Циклотомические поля Q(zeta_n). Здесь рассмотрены ТОЛЬКО n=1,2,4 (те, что вкладываются в Q[i] без иррациональностей); n=3,5,6,... (требующие sqrt) НЕ затронуты. Полностью классическая линейная алгебра.
-- **Tags.** roots-of-unity, cyclotomic, matrix-representation, Q-i, rational-physics, methods
-- **Notes.** 24.12.2026 (ответы автора на вопросы 605-А и 608-А): файл перенесён из `src/stdlib/qphysics/` в `src/algebra/` — по формулировкам это математика; имена и формулировки прежние.
-
-**Lemmas (16):**
-
-| name | kind | role |
-|---|---|---|
-| `omega4_matrix` | Definition | omega_4 = i как 2x2 Q-матрица [[0,-1],[1,0]] |
-| `omega4_sq` | Definition | omega_4^2 = -I = [[-1,0],[0,-1]] |
-| `omega4_sq_00` | Lemma | элемент (0,0) омега^2 == -1 |
-| `omega4_sq_01` | Lemma | элемент (0,1) == 0 |
-| `omega4_sq_10` | Lemma | элемент (1,0) == 0 |
-| `omega4_sq_11` | Lemma | элемент (1,1) == -1 |
-| `omega4_times_omega4_00` | Lemma | матричное умножение: (omega4*omega4)[0,0] == -1 (i^2=-1 над Q) |
-| `omega2` | Definition | omega_2 = -1 (скаляр) |
-| `omega2_is_neg1` | Lemma | omega2 == -1 |
-| `omega1` | Definition | omega_1 = 1 |
-| `omega1_is_one` | Lemma | omega1 == 1 |
-| `omega4_det_is_one` | Lemma | det omega_4 = 0*0-(-1)*1 == 1 (\|omega\|^2=1) |
-| `omega2_sq_is_one` | Lemma | omega_2^2 == 1 |
-| `omega1_power_is_one` | Lemma | omega_1^1 == 1 |
-| `omega_order` | Definition | функция порядка omega_order N = N |
-| `order_values` | Lemma | order(1)=1, order(2)=2, order(4)=4 |
-
-**Key lemmas (deep):**
-
-- **`omega4_times_omega4_00`** - Сердце файла: умножение матрицы [[0,-1],[1,0]] на себя даёт элемент (0,0) = 0*0 + (-1)*1 = -1, то есть i^2=-1 РЕАЛИЗОВАНО над Q без введения комплексного числа. Это стандартное регулярное представление Q[i] как 2x2 Q-матриц. Element-сторона: мнимая единица четвёртого корня финитизируется рационально. Классика теории представлений; новизны нет, но это чистый образец 'sqrt(-1) над Q'. _(matrix-representation, imaginary-unit, Q-i, element)_
-- **`omega4_det_is_one`** - det(omega_4) = 1 = \|omega_4\|^2 — модуль корня из единицы равен 1, выраженный через детерминант 2x2-представления. Связывает \|z\|^2 (комплексный модуль) с det матрицы поворота. Тривиальный расчёт; роль — показать, что наблюдаемая \|omega\|^2 рациональна (=1) для представимых порядков 1,2,4. _(determinant, modulus, unitary)_
-
-**Uniqueness - score 2 (methods).** Корни из единицы порядков 1,2,4 как точные рациональные 2x2-матрицы (i=[[0,-1],[1,0]]), с проверкой omega^2=-I, det=1=|omega|^2 — мнимая единица финитизирована над Q.
-> _Caveat:_ Стандартное регулярное представление Q[i]/циклотомических групп; новизны нет. Рассмотрены лишь порядки {1,2,4}, укладывающиеся в Q без sqrt; n=3,5,6 (role-limit через sqrt3/sqrt5) не затронуты. omega_order N := N — тождественная заглушка, не вычисляет реальный порядок матрицы. Связь с веной C только идейная, без кросс-импорта.
 
 ---
 
@@ -2138,7 +2037,7 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 **Complete bidirectional Galois correspondence for Q[sqrt(2), sqrt(3)] / Q with group V4, 0 axioms**
 
 - **Topic.** Enumerates all 5 boolean subgroups of V4 = {id, sig, tau, st}, defines Fix and Stab, proves Stab(Fix(S)) = S, bidirectional inclusion reversal, strictness of all 6 lattice edges, subfield closure of Fix(S), and classifies every Q-subalgebra K with decided membership of r2, r3, r6 as one of the 5 fixed subfields, yielding Fix(Stab(K)) = K.
-- **Role.** Culminating concrete Galois correspondence module for Chapter XI, upgrading GaloisCorrespondence.v (numeric degree/order counts) and GaloisQ23.v (forward Fix table) to a full bidirectional lattice anti-isomorphism.
+- **Role.** Culminating concrete Galois correspondence module for Chapter XI, upgrading GaloisCorrespondence.v (numeric degree/order counts) and GaloisQ23.v (forward Fix table) to a full bidirectional lattice anti-isomorphism. By the code on 2027-01-01: GaloisCorrespondence.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 51 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lqa, Setoid, Morphisms, Bool; ToS: stdlib.GroupTheory; ToS: stdlib.RingField; ToS: algebra.QuadraticExtension; ToS: algebra.QuadraticFieldsQ; ToS: algebra.GaloisQ23; ToS: algebra.GaloisDegreeQ23; ToS: algebra.IndependenceQ23; ToS: algebra.FieldQ23; ToS: analysis.Sqrt2Irrational; ToS: analysis.Sqrt3Irrational
 - **E/R/R.** _Elements:_ Symmetry symbols V4 = {v_id, v_sig, v_tau, v_st}, boolean subsets S : V4 -> bool, coordinate predicates P_E, P_Q2, P_Q3, P_Q6, P_Q, and intermediate predicates K : E -> Prop. _Roles:_ Fix as invariant-locus functor from symmetry subgroups to subfields; Stab as symmetry-stabilizer functor from subalgebras to subgroups; r2, r3, r6 as separating witnesses on the 6 lattice edges. _Rules:_ v4_subgroups_exactly_five; Stab_Fix (Stab(Fix S) = S); galois_inclusion_reversing; intermediate_closed (Fix(Stab K) = K under decided membership of r2, r3, r6). _P4:_ Constructive honesty in subfield classification: instead of invoking excluded middle on arbitrary predicates K : E -> Prop, intermediate_classification states the exact 3-bit decision (K r2 \/ ~ K r2), (K r3 \/ ~ K r3), (K r6 \/ ~ K r6) needed to locate K in the lattice.

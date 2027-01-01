@@ -1,7 +1,7 @@
 (** * PhysicsDemarcation.v — the Popperian DEMARCATION axis for ToS's physics claims: separating a genuine
        PARAMETER-FREE FALSIFIABLE PREDICTION from a POSTDICTION (a tuned parameter) and a REFRAMING (a known
        result re-derived in ToS notation, which CANNOT be wrong).  Two audit axes already exist in the repo —
-       PredictionHonesty.v ({Success|Failure|Open}, the ACCURACY axis) and ProcessDerivedVsConsistent.v
+       PredictionHonesty.v (removed on 2027-01-01; {Success|Failure|Open}, the ACCURACY axis) and ProcessDerivedVsConsistent.v
        ({Forced|Natural|Chosen}, the LOGICAL-DEPENDENCE axis).  Neither draws Popper's line: a "success" can
        be a reframing (true by construction, no empirical content) and a "derivation" can be a postdiction
        (a parameter tuned to the answer).  This adds the missing EPISTEMIC-CONTENT axis, with teeth.
@@ -29,7 +29,7 @@
       confirmed parameter-free predictions is 2, not "many successes": the demarcation strips the reframings
       and postdictions out of the success column.
 
-    WHAT THE REPO HAS (surveyed): PredictionHonesty.v (accuracy: 3 succ / 3 fail / 1 open);
+    WHAT THE REPO HAS (surveyed): PredictionHonesty.v (removed on 2027-01-01; accuracy: 3 succ / 3 fail / 1 open);
     ProcessDerivedVsConsistent.v (dependence: 4 forced / 5 natural / 3 chosen); WeinbergAngleDerivation /
     ThetaFromL2L3 (the 3/13 DOF route); ProcessWeinbergAngle (the r-ratio route).  No Popperian demarcation.
     GAP: the falsifiability axis + the discriminating teeth (postdiction fits anything; reframing is v==v;

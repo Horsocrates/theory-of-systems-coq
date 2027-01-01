@@ -268,7 +268,7 @@ Proof. apply harmonic_linear_bound. Qed.
 (* June 2026: two "documentation theorems" (ns_file_count, ns_axiom_count)
    were DELETED here — literal-number trivia ((4 <= 10)%Z) with the actual
    claims in comments.  The honest ledgers: CLAUDE.md axiom table,
-   foundation/HeavyWallAudit.v, docs/database/navier_stokes.json. *)
+   foundation/HeavyWallAudit.v (removed on 2027-01-01), docs/database/navier_stokes.json. *)
 
 (* ★ THE COLLECTED STATEMENT ★ *)
 Theorem ns_synthesis_main : forall nu E0,

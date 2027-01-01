@@ -6,7 +6,7 @@
        CONTRADICTS the framework's OWN theorem that the vacuum has p=-rho (w=-1): VacuumIsAntigravity.v /
        AntigravityCondition.v.  Restoring w=-1 gives rho_Lambda = const, Omega_Lambda EVOLVES (matches
        data) — and the "dynamical derivation of smallness" collapses to a re-expression of the observed
-       value (snapshot), vindicating OpenFrontierLedger.v: the smallness is a free magnitude.
+       value (snapshot), vindicating OpenFrontierLedger.v (removed on 2027-01-01): the smallness is a free magnitude.
 
     THE E/R/R LEVELS (PhysicsERR.v generative order Rules -> Roles -> Elements).
       Elements (L1): rho_Lambda, rho_matter, rho_radiation — the actual energy densities (what exists).
@@ -27,12 +27,12 @@
       With w=-1: continuity ⇒ rho_Lambda ∝ a^0 = CONST.  Then rho_matter ∝ a^-3 grows into the past while
       rho_Lambda stays fixed ⇒ Omega_Lambda EVOLVES (tiny early, ~0.7 now) — matching observation.  The
       corrected reading is consistent; it makes NO new dynamical prediction (LCDM-like), and the smallness
-      of the constant returns to the free-magnitude value-wall (OpenFrontierLedger.v).
+      of the constant returns to the free-magnitude value-wall (OpenFrontierLedger.v, removed on 2027-01-01).
 
     HONEST consequence for the prior files.  SmallnessExponent.v's arithmetic (122=2·61) is TRUE, but its
     claim to "derive" the smallness was a re-expression of the observed Lambda~H0^2 (snapshot), not a
     forward derivation.  StageBridge.v's K=M_P/age (P4 clock) stands.  The "crack" in the value-wall was the
-    level-inversion; removing it restores OpenFrontierLedger's verdict (smallness = free magnitude).
+    level-inversion; removing it restores OpenFrontierLedger's (removed on 2027-01-01) verdict (smallness = free magnitude).
 
     Elements: scaling exponent of rho(a) per component ; the densities at two scale factors.
     Roles:    w = equation of state (vacuum w=-1 PROVEN by the framework) ; the era's dominant w_dom.
@@ -45,7 +45,7 @@
       ДИАГНОЗ (P4/L5): шаг ρ_Λ:=c·H² = ИНВЕРСИЯ УРОВНЕЙ (Element считан с агрегатного Правила H², Роль w
       стёрта) И противоречие с собственной теоремой VacuumIsAntigravity (w=-1). Восстановив w=-1: ρ_Λ=const,
       Ω_Λ эволюционирует (совпадает с данными), динамич. предсказания нет, малость = свободная магнитуда
-      (OpenFrontierLedger подтверждён). Уровень: ИСПРАВЛЕНИЕ ошибки деривации (не новый результат).
+      (OpenFrontierLedger, removed on 2027-01-01, подтверждён). Уровень: ИСПРАВЛЕНИЕ ошибки деривации (не новый результат).
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
@@ -149,7 +149,7 @@ Proof. split; reflexivity. Qed.
       (verdict)      the DynamicalHsquared reading violates the vacuum Role; VacuumConst respects it.
     The falsified prediction was an internal inconsistency (Element slaved to aggregate Rule, Role erased),
     not a verdict of nature against the framework.  Corrected, the framework is consistent; the smallness of
-    the (now constant) Lambda returns to the free-magnitude value-wall (OpenFrontierLedger.v). *)
+    the (now constant) Lambda returns to the free-magnitude value-wall (OpenFrontierLedger.v, removed on 2027-01-01). *)
 Theorem lambda_level_inversion_diagnosis :
   eos_exponent vacuum_w == 0
   /\ (forall w_dom, ~ (w_dom == -1) -> ~ (eos_exponent w_dom == eos_exponent vacuum_w))

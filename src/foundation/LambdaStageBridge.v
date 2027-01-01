@@ -1,4 +1,4 @@
-(** * LambdaStageBridge.v — closing the last posit of LambdaSmallnessExponent.v: the bridge
+(** * LambdaStageBridge.v — closing the last posit of LambdaSmallnessExponent.v (removed on 2027-01-01): the bridge
        K_cosmo = M_P / H0 is NOT an assumed three-scale relation but P4's CLOCK READING — the number of
        actualized minimal (Planck) stages = the cosmic age in Planck units.  It decomposes as
           K_cosmo  =  (P4: time = stage count)  ∘  (minimal duration = 1/M_P, repo)  ∘  (age ≈ 1/H0, FRW O(1)).
@@ -16,7 +16,7 @@
     CONSEQUENCE for Lambda.  Friedmann gives Lambda/M_P^4 = c (H0/M_P)^2; substituting H0/M_P = 1/K_cosmo:
           Lambda / M_P^4  =  c / K_cosmo^2,
     so the SMALLNESS is the inverse square of a PURE COUNT (the elapsed Planck-stages).  Combined with
-    LambdaSmallnessExponent.v (order(K_cosmo)=61 ⇒ order(Lambda)=2·61=122), the cosmological-constant
+    LambdaSmallnessExponent.v (removed on 2027-01-01; order(K_cosmo)=61 ⇒ order(Lambda)=2·61=122), the cosmological-constant
     "problem" is RELOCATED, honestly: from "why is the fundamental constant Lambda fine-tuned to 10^-122?"
     to "why has the universe actualized ~10^61 stages?" — a COUNT (an age), not a coupling tuning.
 
@@ -25,7 +25,7 @@
     a stage count plus two standard identifications (t_Planck = 1/M_P; age ≈ 1/H0).  The free datum is now an
     integer count, the most P4-natural object, with no free real magnitude anywhere in the bridge.
     (NB: K_cosmo ~ 10^61 here is the COSMIC stage-count, distinct from the gravity-resolution K_grav ~ 10^19
-    of kappa(K) — LambdaSmallnessExponent.v showed conflating them produced the spurious "p≈6".)
+    of kappa(K) — LambdaSmallnessExponent.v (removed on 2027-01-01) showed conflating them produced the spurious "p≈6".)
 
     Elements: stage_count K = T/tau ; minimal_duration = 1/M_P ; age_from_hubble = a/H0 ; the prefactor a.
     Roles:    K = the fundamental clock reading (# acts of succession) ; H0 = 1/age ; Lambda = role-limit ~ 1/K^2.
@@ -88,7 +88,7 @@ Proof.
   field. split; assumption.
 Qed.
 
-(** * THE BRIDGE (coasting, a=1): K_cosmo = M_P / H0 exactly — the posit of LambdaSmallnessExponent.v,
+(** * THE BRIDGE (coasting, a=1): K_cosmo = M_P / H0 exactly — the posit of LambdaSmallnessExponent.v (removed on 2027-01-01),
     now a THEOREM (P4 clock reading), not an assumption. *)
 Theorem bridge_coasting :
   forall H0 Mp : Q, ~ (H0 == 0) -> ~ (Mp == 0) ->
@@ -145,7 +145,7 @@ Proof. unfold stage_count, age_from_hubble, minimal_duration. vm_compute. reflex
 (*  CAPSTONE                                                              *)
 (* ===================================================================== *)
 
-(** Closing the last posit of LambdaSmallnessExponent.v:
+(** Closing the last posit of LambdaSmallnessExponent.v (removed on 2027-01-01):
       (P4 clock)   elapsed time is a stage count: T = K·tau (time_is_staged);
       (bridge)     K_cosmo = M_P/H0 is that clock reading (age/Planck-time), a THEOREM not a posit;
       (Lambda)     Lambda/M_P^4 = c(H0/M_P)^2 = c/K_cosmo^2 — the smallness is 1/(count)^2;

@@ -7,7 +7,7 @@
     STATUS:   26 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: June 2026
 
-    This UPGRADES the numeric coincidence of GaloisCorrespondence.v (subgroup
+    This UPGRADES the numeric coincidence of GaloisCorrespondence.v (removed on 2027-01-01; subgroup
     counts = field counts) to a GENUINE concrete Galois correspondence: the
     actual automorphism group Aut(Q[√2,√3]/Q) is built, shown to be the Klein
     four-group V4, and the bijection { subgroups of V4 } <-> { intermediate

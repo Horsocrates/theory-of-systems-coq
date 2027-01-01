@@ -16,7 +16,7 @@
       INDEPENDENT experiment (mass spectrometry, an Indep leaf) — so it is derived.  Here the input
       r is back-fitted from sin²θ_W itself (a Target leaf) — so it is a fit.  (ii) The value at
       equal couplings g' = g, r = 1, is sin²θ_W = 1/2; it is marked Structural here by hand.
-      It is not the SU(5) seed: there r = 3/5 and sin²θ_W = 3/8 (WeinbergGapClosing.v), and
+      It is not the SU(5) seed: there r = 3/5 and sin²θ_W = 3/8 (WeinbergGapClosing.v, removed on 2027-01-01), and
       neither value is the measured 0.231.  (RG running down to m_Z needs empirical scale inputs
       (GUT scale, m_Z) — at best Indep leaves, never fully-first-principles; and as stated, r=3/10
       is a round-number fit, a Target leaf.)
@@ -56,7 +56,7 @@ Open Scope Q_scope.
 Definition sin2_weinberg (r : Q) : Q := r / (1 + r).
 
 (** ★ The value of the formula at r = 1 (equal couplings g' = g): sin²θ_W = 1/2.
-    The SU(5) seed is another point, r = 3/5 with 3/8; see WeinbergGapClosing.v. *)
+    The SU(5) seed is another point, r = 3/5 with 3/8; see WeinbergGapClosing.v (removed on 2027-01-01). *)
 Lemma weinberg_gut_point : sin2_weinberg 1 == 1 # 2.
 Proof. unfold sin2_weinberg. vm_compute. reflexivity. Qed.
 
@@ -95,7 +95,7 @@ Proof. unfold weinberg_audit, n_gaps. reflexivity. Qed.
 (** The equal-coupling point (r = 1 ⟹ sin²θ_W = 1/2) as an audit record: its only leaf is marked
     Structural by hand, so it passes the tier with no Target and no Indep leaves.
     The value 1/2 is not the measured 0.231; the low-energy 3/13 needs the fitted r.
-    Another point, r = 3/5 with 3/8, is marked Structural and Posited in WeinbergGapClosing.v. *)
+    Another point, r = 3/5 with 3/8, is marked Structural and Posited in WeinbergGapClosing.v (removed on 2027-01-01). *)
 Definition gut_point_audit : Audit := mkAudit (Structural :: nil) 1%nat.
 
 Lemma gut_point_fully : fully_first_principles gut_point_audit.

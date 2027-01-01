@@ -6,7 +6,7 @@
     Every spectral-gap Hamiltonian in the repo is the TRACELESS symmetric 2×2
         H(ε,δ) = [[ε, δ], [δ, −ε]]      (tr = 0).
     Instances, verbatim from the physics files:
-      - graphene : [[0, t],[t, 0]]     (stdlib/qchem/GrapheneTransfer.v:16, tr=0, det=−t²)    — ε=0
+      - graphene : [[0, t],[t, 0]]     (stdlib/qchem/GrapheneTransfer.v:16, removed on 2027-01-01; tr=0, det=−t²)    — ε=0
       - BCS      : [[ε, δ],[δ, −ε]]     (stdlib/qchem/BCSTransferMatrix.v:15, tr=0, det=−(ε²+δ²))
       - SSH / Ising transfer: same traceless / off-diagonal shape.
     Its characteristic discriminant is
@@ -128,7 +128,7 @@ Proof. intros eps del. exact (decide_elementZ (gap_disc_Z eps del)). Qed.
 (*  Instances: the real physics matrices, sorted by the Pythagorean valve  *)
 (* ===================================================================== *)
 
-(** GRAPHENE [[0,t],[t,0]] (GrapheneTransfer.v): ε=0, δ=t, so ε²+δ²=t² is ALWAYS a square (t²) —
+(** GRAPHENE [[0,t],[t,0]] (GrapheneTransfer.v, removed on 2027-01-01): ε=0, δ=t, so ε²+δ²=t² is ALWAYS a square (t²) —
     the Dirac eigenvalues ±t are rational for any rational hopping t : ELEMENT (massless Dirac). *)
 Example graphene_element : forall t, has_rat_eig (gap_tr 0 t) (gap_det 0 t).
 Proof.
