@@ -136,7 +136,7 @@ Definition in_window (q : Q) : bool :=
 
 (** ★★ DATA-SELECTION: among the three RULE-ADMISSIBLE ranks, ONLY the symmetric (b=10) lands
     in the observed window.  This is the denominator analogue of the numerator selection
-    SinThetaWDerivationStatus.only_su2_selected — a discrete data-pick, not a rule-derivation. *)
+    SinThetaWDerivationStatus.only_su2_selected (removed on 2027-01-01) — a discrete data-pick, not a rule-derivation. *)
 Lemma only_symmetric_in_window :
   filter (fun b => in_window (sin2_rank b)) [6;10;20]%nat = [10%nat].
 Proof. vm_compute. reflexivity. Qed.
@@ -176,7 +176,7 @@ Proof. unfold alpha_EM, kappa. vm_compute. reflexivity. Qed.
 
 (** NOT a prediction — a DEFINITIONAL IDENTITY.  α_EM was DEFINED as (3/13)·κ, so dividing κ
     back out returns 3/13 by construction (the claim has the form v == v).  Honest status: this
-    is a reframing (cf. PhysicsDemarcation.reframing_analytic), with no empirical content — it
+    is a reframing (cf. PhysicsDemarcation.reframing_analytic, removed on 2027-01-01), with no empirical content — it
     cannot be wrong, hence it predicts nothing. *)
 Lemma alpha_over_kappa_is_identity : alpha_EM / kappa == 3 # 13.
 Proof. unfold alpha_EM, kappa. vm_compute. reflexivity. Qed.
@@ -276,7 +276,7 @@ Proof. vm_compute. reflexivity. Qed.
        the three ranks are given by a list.
     2. The form.  sin2_with_ambient a b is a/(a+b) by its definition (sin2_with_ambient_frac);
        sin2_rank b is its value at a = 3.  The law L1 is in no formula; the numerator 3 is a
-       literal (its selection by the datum: SinThetaWDerivationStatus.only_su2_selected).
+       literal (its selection by the datum: SinThetaWDerivationStatus.only_su2_selected, removed on 2027-01-01).
     3. Three ranks, three values: sin2_metric, sin2_riemann, sin2_lorentz; the same three
        equalities stand in three_ranks_distinct_values, rank_underdetermined and the capstone.
     4. The datum.  only_symmetric_in_window: of the list 6, 10, 20 only 10 lands in the window of

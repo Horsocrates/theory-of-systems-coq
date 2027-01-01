@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**388 files / 5726 Qed.** Score distribution: s5=0 / s4=23 / s3=112 / s2=212 / s1=41 / s0=0
+**385 files / 5699 Qed.** Score distribution: s5=0 / s4=22 / s3=111 / s2=211 / s1=41 / s0=0
 
 ---
 
@@ -1323,34 +1323,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Фиксточка глубины над Q: SM-калибровка SU3×SU2×U1 на глубине 3, нет новой структуры за глубиной 2.
 > _Caveat:_ Конструкция настроена давать SM-калибровку; SM-from-distinction OVER-BRANDED, не вывод.
-
----
-
-## #216 - `src/foundation/DerivedVsNumerological.v` - score 2 (methods)
-
-**Derived vs numerological over Q: honest count of which constants are derived**
-
-- **Topic.** A match always available, the neutrino value with a non-unique match, sin^2 selected, an evidence/confirmed-prediction classifier, counts of evidence, n derived vs n numerological.
-- **Role.** Honesty/meta file (derived vs numerological audit). Self-contained. By the code on 2026-12-26: no ToS imports; imported by DemarcationClosure. By the code on 2027-01-01: DemarcationClosure.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lqa, Lia, List
-- **E/R/R.** _Elements:_ константы; совпадения (derived vs numerological). _Roles:_ аудит = роль-классификатор подлинности вывода. _Rules:_ neutrino_match_nonunique; n_derived; n_numerological. _P4:_ конечная классификация (Element); ЧЕСТНО: часть «совпадений» нумерологичны (neutrino_match_nonunique), не выводы.
-- **Classical counterpart.** No direct counterpart — an internal HONESTY audit distinguishing genuinely derived constants from numerological matches (e.g. the neutrino value match is non-unique).
-- **Tags.** foundation, honesty, numerological, methods
-
-**Lemmas (2):**
-
-| name | kind | role |
-|---|---|---|
-| `match_always_available/neutrino_value/neutrino_match_nonunique/sin2_selected` | Lemma | совпадение всегда доступно, нейтрино неуникально |
-| `Evidence/ConfPred/evidence/all_confpred/evidence_eqb/count_evidence/n_derived/n_numerological/derived_vs_numerological` | Inductive/Definition/Lemma/Theorem | ★ счёт derived vs numerological |
-
-**Key lemmas (deep):**
-
-- **`neutrino_match_nonunique`** - ЧЕСТНО: «совпадение всегда доступно» (match_always_available), нейтринное значение имеет НЕУНИКАЛЬНОЕ совпадение → нумерология, не вывод. Классифицирует n_derived vs n_numerological. Сильная встроенная калибровка против over-claim численных предсказаний. _(honesty, numerological, derived, calibration)_
-
-**Uniqueness - score 2 (methods).** Derived vs numerological над Q: честный счёт выведенных констант против нумерологических совпадений (neutrino_match_nonunique).
-> _Caveat:_ Внутренний honesty-аудит; ценность — калибровка (что вывод, что нумерология), не новый результат.
 
 ---
 
@@ -4073,7 +4045,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ sym_tensor_dim/riemann_dim/lorentz_dim; sin2_with_ambient; kappa, alpha_EM. _Roles:_ U(1)_Y действует на КОМПОНЕНТЫ метрики (симм. тензор), не на производные/изометрии. _Rules:_ локальная симметрия поточечна => Level 0 => ambient=10; только 10 даёт 3/13. _P4:_ конечные Q-вычисления (Element); 'только метрика совпадает с опытом' — подгонка ambient под желаемое число.
 - **Classical counterpart.** Symmetric-tensor (10), Riemann (20), Lorentz (6) DOF counts and a Weinberg-angle ratio are standard; this file's sin^2(theta_W)=3/13 'matching experiment' is an OVER-BRANDED numerical coincidence — the ambient count 10 is hand-picked precisely because only it yields 3/13.
 - **Tags.** foundation, weinberg-angle, 3/13, overbranded, methods
-- **Notes.** 09.12.2026 (аудит foundation, шаг 51, слово автора «Все А - делай»: 266-а): слова приведены к формулам на 10 строках; рамка шапки сохранила ширину. Что держат формулы: sym_tensor_dim, riemann_dim, lorentz_dim — три формулы от D, при D = 4 дают 10, 20, 6; допустимость трёх рангов предикатом не записана — ранги заданы списком; sin2_with_ambient a b есть a/(a+b) по определению, sin2_rank b — его значение при a = 3; закон L1 в формулы не входит, числитель 3 — литерал (его отбор по данным: only_su2_selected в SinThetaWDerivationStatus.v); три ранга дают три значения 1/3, 3/13, 3/23; only_symmetric_in_window — из списка 6, 10, 20 в окно 1/100 вокруг 2312/10000 попадает только 10; SU2_inside_Lorentz — неравенство 3 <= 6; alpha_over_kappa_is_identity — тождество определений. Новое (всё без аксиом): sin2_with_ambient_frac; among_all_ranks_only_ten_is_in_the_window — при числителе 3 окно выбирает ранг 10 среди всех натуральных чисел; the_value_3_13_fixes_the_ratio_and_nothing_more — форма даёт 3/13 ровно тогда, когда 10 a = 3 b: значение фиксирует отношение двух счётов 3 : 10 и ничего больше; the_two_other_counts_together_give_3_13 — два других счёта файла, 6 и 20, взятые парой, дают то же значение: 6/26 = 3/13. Чтение: L1 даёт форму, ранг сводится локальностью, постулаты считаются (stdlib/JustificationRegress.v не подключён); шапка словами говорит и «ранг — отождествление, выбранное данными», и «ранг сводится локальностью» — утверждения о локальности среди формул нет. Утверждений 20 → 24, все «Closed under the global context».
+- **Notes.** 09.12.2026 (аудит foundation, шаг 51, слово автора «Все А - делай»: 266-а): слова приведены к формулам на 10 строках; рамка шапки сохранила ширину. Что держат формулы: sym_tensor_dim, riemann_dim, lorentz_dim — три формулы от D, при D = 4 дают 10, 20, 6; допустимость трёх рангов предикатом не записана — ранги заданы списком; sin2_with_ambient a b есть a/(a+b) по определению, sin2_rank b — его значение при a = 3; закон L1 в формулы не входит, числитель 3 — литерал (его отбор по данным: only_su2_selected в SinThetaWDerivationStatus.v); три ранга дают три значения 1/3, 3/13, 3/23; only_symmetric_in_window — из списка 6, 10, 20 в окно 1/100 вокруг 2312/10000 попадает только 10; SU2_inside_Lorentz — неравенство 3 <= 6; alpha_over_kappa_is_identity — тождество определений. Новое (всё без аксиом): sin2_with_ambient_frac; among_all_ranks_only_ten_is_in_the_window — при числителе 3 окно выбирает ранг 10 среди всех натуральных чисел; the_value_3_13_fixes_the_ratio_and_nothing_more — форма даёт 3/13 ровно тогда, когда 10 a = 3 b: значение фиксирует отношение двух счётов 3 : 10 и ничего больше; the_two_other_counts_together_give_3_13 — два других счёта файла, 6 и 20, взятые парой, дают то же значение: 6/26 = 3/13. Чтение: L1 даёт форму, ранг сводится локальностью, постулаты считаются (stdlib/JustificationRegress.v не подключён); шапка словами говорит и «ранг — отождествление, выбранное данными», и «ранг сводится локальностью» — утверждения о локальности среди формул нет. Утверждений 20 → 24, все «Closed under the global context». 01.01.2027: файл SinThetaWDerivationStatus.v, названный в этой записи, снят из хранилища 01.01.2027.
 
 **Lemmas (17):**
 
@@ -4438,7 +4410,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Concrete rational predictions from three-formula physics: SHO ratios, Born probs, Weinberg 3/13**
 
 - **Topic.** Extracts numerical predictions from SHO/Qubit three-formula files: E_n/E_0=2n+1, uniform spacing omega, Born probs on (3,4,5)/(5,12,13)/(8,15,17), sin^2(theta_W)=3/13, zero-point=half-gap.
-- **Role.** Numerical-prediction layer over SHOThreeFormulas.v + QubitThreeFormulas.v. Imports those two foundation files.
+- **Role.** Numerical-prediction layer over SHOThreeFormulas.v + QubitThreeFormulas.v. Imports those two foundation files. By the code on 2027-01-01: PhysicsDemarcation.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 25 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, ZArith, List, PeanoNat, Lia, Lqa; ToS: foundation.SHOThreeFormulas, foundation.QubitThreeFormulas
 - **E/R/R.** _Elements:_ sho_level omega n; born_qubit; weinberg_prediction = 3/13. _Roles:_ уровни SHO = роли-ступени; борновские квадраты амплитуд = вероятности. _Rules:_ E_n/E_0=2n+1; равный зазор omega; P=\|amp\|^2; zero-point=половина зазора. _P4:_ все предсказания -- точные рациональные значения над Q (Element), сравниваемые с экспериментом.
@@ -4963,39 +4935,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 3 (new-framing).** Единая E/R/R-запись (evolve/spectrum/ground), инстанцированная для 7 физдоменов: одна структура, разные параметры.
 > _Caveat:_ Организационная схема на игрушечных 4-вершинных графах (vm_compute); 'физика = три формулы' -- рамка, не теорема. SM-инстанс ПЕРЕБРЕНДЕН (8=3*3-1 подгонка под N^2-1, не вывод SU(3)); гравитация -- словесная аналогия. Header заявляет 18 Qed -- фактически 14 (drift).
-
----
-
-## #353 - `src/foundation/PhysicsDemarcation.v` - score 4 (synthesis+observation)
-
-**Popperian demarcation of ToS physics claims: 2 confirmed predictions, not many (with teeth)**
-
-- **Topic.** Classifies 10 headline claims into Prediction/Postdiction/Reframing; proves the ratio model fits any target (postdiction has no content), SHO 2n+1 is analytic (v==v), 3/13 is sharp/synthetic/matches but has a postdiction shadow (r=3/10 gives 3/13); honest count: 4/3/3, only 2 confirmed.
-- **Role.** Epistemic-content audit axis complementing PredictionHonesty.v and ProcessDerivedVsConsistent.v. Self-contained (QArith/Lqa/Lia/List). The brutal-honesty showcase of the batch. By the code on 2027-01-01: PredictionHonesty.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lqa, Lia, List
-- **E/R/R.** _Elements:_ EpiStatus {Prediction/Postdiction/Reframing}; Claim (10 заявлений); 3/13; параметр r; тождество v==v. _Roles:_ Prediction=безпараметрично+фальсифицируемо+синтетично; Postdiction=подогнанный r; Reframing=аналитично. _Rules:_ постдикция r/(1+r) ловит ЛЮБОЕ s≠1 (нефальсифицируема); переформулировка v==v (не может быть ложной); предсказание sharp+синтетично (3/13≠0.23121 символьно, но \|Δ\|<1/2000). _P4:_ синтетическое предсказание пересекает границу к данным (могло не совпасть = 'Element-подобно'); переформулировка аналитична (истинна по построению, границу не пересекает). Честный счёт: 2 подтверждённых.
-- **Classical counterpart.** Popper's falsifiability and the analytic/synthetic distinction applied to a theory's own claims; NEW as a self-audit with machine-checked DISCRIMINATORS (postdiction fits anything; reframing is v==v; prediction is sharp+synthetic+matches), brutally deflating the repo's own physics 'successes' to 2 confirmed.
-- **Tags.** foundation, popper, falsifiability, brutal-honesty, weinberg-deflation, synthesis+observation
-
-**Lemmas (7):**
-
-| name | kind | role |
-|---|---|---|
-| `EpiStatus/Claim/status/matched/all_claims` | Inductive/Definition | эпистемические статусы и реестр 10 заявлений |
-| `prediction_sharp/prediction_synthetic/prediction_matches` | Lemma | 3/13 sharp (≠1/4,1/5), синтетично (≠0.23121), совпадает (<1/2000) |
-| `postdiction_fits_anything/postdiction_shadow` | Lemma | r/(1+r) ловит любое s≠1; r=3/10 даёт то же 3/13 |
-| `sho_gap/reframing_analytic/reframing_concrete` | Definition/Lemma | SHO 2n+1 аналитично (v==v), не может быть ложным |
-| `status_eqb/count_status/n_prediction/n_postdiction/n_reframing` | Definition/Lemma | счёт: 4 предсказания / 3 постдикции / 3 переформулировки |
-| `confirmed_predictions/n_confirmed` | Definition/Lemma | ровно 2 подтверждённых безпараметрических предсказания |
-| `physics_demarcation` | Theorem | капстоун: демаркация с машинными зубами |
-
-**Key lemmas (deep):**
-
-- **`postdiction_fits_anything / postdiction_shadow / n_confirmed`** - ВИТРИНА БРУТАЛЬНОЙ ЧЕСТНОСТИ. postdiction_fits_anything: для любого s≠1 есть r с r(1-s)=s (r:=s/(1-s), Qmult_inv_r) -- значит модель отношения r/(1+r) предсказывает НИЧЕГО до независимой фиксации r. postdiction_shadow машинно: (3/10)/(1+3/10)=3/13 -- флагманское значение имеет постдикционную тень, т.е. 3/13 -- предсказание ТОЛЬКО через принудительный DOF-маршрут. reframing_analytic: 2n+1 -- тождество (не фальсифицируемо). n_confirmed=2: после снятия переформулировок (не могут быть ложны) и постдикций (ловят что угодно) остаётся 2 подтверждённых предсказания, а не 'дюжина успехов'. Это прямо ДЕЗАВУИРУЕТ перебренд из NumericalPredictions.v. Уровень -- синтез+наблюдение с зубами. _(popper, falsifiability, brutal-honesty, postdiction-shadow, weinberg-deflation)_
-
-**Uniqueness - score 4 (synthesis+observation).** Попперовская демаркация заявлений ToS с машинными дискриминаторами: постдикция ловит что угодно, переформулировка = v==v, предсказание sharp+синтетично; честный итог -- 2 подтверждённых безпараметрических предсказания.
-> _Caveat:_ Сам критерий Поппера и аналитич/синтетич -- классическая философия науки; новое -- применение к claim'ам репозитория с машинными зубами. Доказывает НЕ новую физику, а ДЕЗАВУИРУЕТ перебренд (3/13 имеет постдикционную тень r=3/10; 'успехов' не дюжина, а 2). Header 12 Qed совпадает.
 
 ---
 
@@ -5833,7 +5772,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Single coupling source => C cancels => sin^2 theta_W = 3/13 (vs free in SM)**
 
 - **Topic.** Shows that if g^2=C/3 and g'^2=C/10 come from ONE graph (one budget C), then sin^2=(C/10)/(C/3+C/10)=3/13 independent of C; if from independent C1,C2 the ratio is free.
-- **Role.** Self-contained (QArith). One of the sin^2=3/13 cluster (StableDimension, ThetaFromL2L3, WeinbergAngleDerivation, SinThetaWDerivationStatus).
+- **Role.** Self-contained (QArith). One of the sin^2=3/13 cluster (StableDimension, ThetaFromL2L3, WeinbergAngleDerivation, SinThetaWDerivationStatus). By the code on 2027-01-01: SinThetaWDerivationStatus.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ бюджет связи C; sin^2 из C; размерности 3,10. _Roles:_ единый источник => C1=C2 => sin^2 не зависит от C; разные источники => sin^2 свободен. _Rules:_ sin2_from_C C 3 10 == 3/13 для любого C>0; sin2_independent зависит от отношения C1/C2. _P4:_ конечная рациональная проверка: C сокращается алгебраически. P4-нагрузка минимальна — это арифметика сокращения, а не вывод размерностей 3 и 10.
@@ -5856,40 +5795,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Если g,g' из ОДНОГО графа (один бюджет C), C сокращается и sin^2=3/13 фиксирован, а не свободен как в SM.
 > _Caveat:_ OVER-BRANDED: 3/13 — это сокращение C при ПРЕДПОЛОЖЕННЫХ 3=dim SU(2) и 10=метрика; выбор размерностей = идентификация, не теорема (см. SinThetaWDerivationStatus). Отношение Вайнберга = стандарт.
-
----
-
-## #385 - `src/foundation/SinThetaWDerivationStatus.v` - score 3 (synthesis+observation)
-
-**Epistemic-status audit of sin^2 theta_W = 3/13: derived modulo ONE discrete identification**
-
-- **Topic.** Quantifies the support behind sin^2=3/13 with 4 pillars (forced theta=1 subtheorem, structurally meaningful integers 3/10, discrete data-selection among {1/11,3/13,8/18}, single bridge choice r=3/10) vs 0 for the (5/16)^3 neutrino numerology.
-- **Role.** Audit file. Builds on foundation.ThetaFromL2L3 (theta=1) and foundation.WeinbergAngleDerivation (dim_SU2, n_metric, r, wrong_X). Sibling of PhysicsDemarcation (H39 shadow) and DerivedVsNumerological.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lqa, Lia, ZArith, List, Bool; ToS: foundation.ThetaFromL2L3, foundation.WeinbergAngleDerivation
-- **E/R/R.** _Elements:_ theta (теорема theta=1); целые 3=dim SU(2), 10=метрика 4D; дискретный набор {1,3,8}/10; мост r=3/10. _Roles:_ опора-1 теорема, опора-2 независимые целые, опора-3 дискретный отбор данными, опора-4 единственный выбор-мост. _Rules:_ тень H39 = непрерывный r ловит всё; НО ToS даёт лишь ДИСКРЕТНЫЕ dim(G)/10, данные выбирают единственный 3/10; при мосте r=3/10 => 3/13 и совпадение 0.19% вынуждены. _P4:_ sin^2 theta_W = 'выведено по модулю ОДНОЙ дискретной, выбранной данными идентификации' — строго сильнее непрерывной постдикции, но НЕ 'полностью вынуждено' (мост = идентификация, не теорема; остаточный честный зазор изолирован).
-- **Classical counterpart.** An explicit HONESTY-AUDIT of the flagship sin^2 theta_W = 3/13 claim against the standard EW mixing relation. Self-classifies as 'derived modulo exactly one identification', strictly stronger than continuous postdiction but NOT fully forced.
-- **Tags.** foundation, sin2, 3/13, honesty-audit, demarcation, synthesis+observation
-
-**Lemmas (8):**
-
-| name | kind | role |
-|---|---|---|
-| `has_forced_subtheorem` | Theorem | опора-1: theta=1 — genuine теорема (L2+L3) |
-| `integers_are_structural` | Lemma | опора-2: 3=dim SU(2), 10=метрика, независимо осмыслены |
-| `sin2_cand/candidate_values` | Definition/Lemma | дискретный набор кандидатов {1/11,3/13,8/18} |
-| `obs_lo/obs_hi/in_window/only_su2_selected` | Definition/Lemma | опора-3: только SU(2) попадает в окно (единственность отбора) |
-| `derived_modulo_bridge` | Theorem | опора-4: при r=3/10 sin^2=3/13 вынуждено |
-| `bridge_from_structural_integers` | Lemma | мост 3/10 = dim SU(2)/метрика (r_weinberg) |
-| `Pillar/sin2_pillars/neutrino_pillars/pillar_gap` | Inductive/Definition/Lemma | счёт опор: 4 vs 0 |
-| `sin2thetaW_derived_modulo_one_choice` | Theorem | капстоун аудита |
-
-**Key lemmas (deep):**
-
-- **`only_su2_selected / sin2thetaW_derived_modulo_one_choice`** - Главный апгрейд тени H39: ToS даёт НЕ непрерывный параметр r (который ловит любую цель), а ДИСКРЕТНЫЙ набор размерностных отношений {1/11,3/13,8/18}, и данные выбирают единственный член 3/13 (only_su2_selected — машинно через filter). Это притупляет возражение 'постдикция ловит всё'. ЧЕСТНЫЙ итог: 4 опоры vs 0 у нейтрино, статус = 'выведено по модулю одной идентификации', но мост (какие размерности в отношение) остаётся идентификацией, не теоремой. Ценность файла = сам честный аудит и квантификация зазора. _(sin2, 3/13, honesty-audit, demarcation)_
-
-**Uniqueness - score 3 (synthesis+observation).** Точный эпистемический статус sin^2=3/13: 'выведено по модулю ОДНОЙ дискретной, выбранной данными идентификации' — строго сильнее непрерывной постдикции; апгрейд тени H39 (дискретно vs непрерывно) + единственность отбора + счёт опор 4 vs 0.
-> _Caveat:_ НЕ 'полностью вынуждено': мост r=3/10 (какие размерности брать) = идентификация, не теорема — остаточный честный зазор. Реюз theta=1 и wrong_X из готового вывода; новое лишь обрамление/аудит.
 
 ---
 
@@ -6091,7 +5996,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Why D_spatial = 3 (stability vs SU(2)) => D=4, kappa=1/10, sin^2 theta_W = 3/13**
 
 - **Topic.** Pinches D_spatial=3 between orbital stability / hydrogen bound states (D<=3) and SU(2) needing D>=3, so D_spacetime=4; then derives n_metric=D(D+1)/2=10, kappa=1/10, r=3/10, sin^2=3/13.
-- **Role.** Self-contained (QArith/Lia). Source of D=4 and the kappa/sin^2 chain; imported by DimensionPositReduction.
+- **Role.** Self-contained (QArith/Lia). Source of D=4 and the kappa/sin^2 chain; imported by DimensionPositReduction. By the code on 2027-01-01: SinThetaWDerivationStatus.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ stable_orbits; min_dim_for_SU2; D_spacetime_derived; n_metric; kappa; sin^2. _Roles:_ орбитальная стабильность => D<=3; SU(2) => D>=3; => D_spatial=3 уникально. _Rules:_ D_spatial=3, D_spacetime=4, n_metric=10, kappa=1/10, r=3/10, sin^2=3/13. _P4:_ конечный целочисленный вывод D=3 из зажима двух условий. P4-нагрузка: stable_orbits и SU(2)-нужда заданы как ПРЕДИКАТЫ (D<=3 / >=3), а не доказаны из динамики; следствия kappa/sin^2 = арифметика над предположенными целыми.
@@ -6270,7 +6175,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **theta=1 under two premises: the exact round trip (L2+L3 as read) and theta>0**
 
 - **Topic.** Models the connection as theta*i (i = 2x2 [[0,-1],[1,0]], i^2=-I); L2+L3 require an EXACT negation round trip (theta i)^2=-I, forcing theta^2=1 and (with theta>0) theta=1; theta<1 leaves a gap (L3), theta>1 overlap (L2). Then sin^2=3/13 is deductive given the chain.
-- **Role.** Self-contained (QArith/Qabs). Supplies the forced theta=1 subtheorem reused by SinThetaWDerivationStatus.v (pillar 1) and the broader sin^2=3/13 cluster. The 'missing link' de-postulating theta=1.
+- **Role.** Self-contained (QArith/Qabs). Supplies the forced theta=1 subtheorem reused by SinThetaWDerivationStatus.v (pillar 1) and the broader sin^2=3/13 cluster. The 'missing link' de-postulating theta=1. By the code on 2027-01-01: SinThetaWDerivationStatus.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, Lqa
 - **E/R/R.** _Elements:_ связность theta; круговой обход; i как 2x2 матрица; theta^2. _Roles:_ L2 (исключающее) + L3 (исчерпывающее) => полное бинарное разбиение => точный обход => theta^2=1 => theta=1. _Rules:_ если связь=theta*i, то (theta i)^2=-theta^2 I; L2+L3 требуют (theta i)^2=-I; => theta^2=1; theta>0 => theta=1. _P4:_ theta=1 теперь ТЕОРЕМА, не постулат. theta<1 = обход неполон (зазор, нарушает L3); theta>1 = перелёт (перекрытие, нарушает L2). Конечная рациональная алгебра. Сама i^2=-I и theta^2=1=>theta=1 = элементарны; новое = их подача как следствия L2+L3.
@@ -6808,7 +6713,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **sin^2(theta_W) = 3/13 as a degrees-of-freedom fraction over Q (DOF counting, zero free parameters)**
 
 - **Topic.** Three steps: U(1)_Y geometric (depth-2 reflexive = phase), SU(3) confined (excluded from EW mixing), mixing = DOF fraction by P1; r = dim(SU2)/n_metric = 3/10, sin^2 = r/(1+r) = 3/13 = 0.2308, vs observed 0.2312 (error < 1/1000); other DOF choices (8/10,1/10,3/4,3/8) shown to miss.
-- **Role.** Foundation 'closes the last gap in sin^2(theta_W)=3/13'. Imported by ThreeFormulasBridge.v and SinThetaWDerivationStatus.v; ProcessRGWeinberg does not import it. Standalone (Stdlib only). The project's flagship over-branded numerical claim.
+- **Role.** Foundation 'closes the last gap in sin^2(theta_W)=3/13'. Imported by ThreeFormulasBridge.v and SinThetaWDerivationStatus.v; ProcessRGWeinberg does not import it. Standalone (Stdlib only). The project's flagship over-branded numerical claim. By the code on 2027-01-01: SinThetaWDerivationStatus.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 23 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith List Bool Lqa
 - **E/R/R.** _Elements:_ калибровочные DOF (dim SU2=3); метрические DOF (n_metric=10); угол смешивания. _Roles:_ внутренние (SU(2)) vs внешние (метрика) Правила; U(1)_Y геометрический; SU(3) конфайнирован. _Rules:_ U1_is_geometric; SU3_confined; r_is_3_over_10; sin2_is_3_over_13. _P4:_ конечный DOF-счёт над Q (Element); sin^2 = доля DOF = 3/13; ноль свободных параметров В ЦЕПОЧКЕ, но три структурных отождествления — модельный вход E/R/R, не вывод из электрослабой теории.

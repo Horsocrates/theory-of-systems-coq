@@ -15,7 +15,7 @@
     |   (ii)  STEP 2 — SU(3) is "confined"/excluded from the numerator: a labeling            |
     |         (confinement Depth1 := Confined). Varying the numerator sector changes the      |
     |         answer (wrong_su3/wrong_u1/wrong_su5); only SU(2) fits — DATA-selected          |
-    |         (SinThetaWDerivationStatus.only_su2_selected).                                  |
+    |         (SinThetaWDerivationStatus.only_su2_selected, removed on 2027-01-01).           |
     |   (iii) STEP 3 — the denominator = symmetric metric RANK (10). A 4D metric has three     |
     |         geometric DOF counts {antisym 6, sym 10, Riemann 20} → {1/3, 3/13, 3/23}; the    |
     |         rules admit all three, DATA picks 10 (denominator_rank_is_a_choice below;        |
@@ -25,7 +25,7 @@
     | role-limit error (from_nothing_ungrounded); by L4 (Law_of_SufficientReason) a posit is      |
     | self-grounding, so these are POSITS, not free choices. Pushed deep the three reduce to      |
     | P1 + the depth→gauge map (family ②); the rank reduces via locality. This REFINES            |
-    | SinThetaWDerivationStatus's "derived modulo one (bundled) identification" by unbundling     |
+    | SinThetaWDerivationStatus's (removed on 2027-01-01) "derived modulo one (bundled) identification" by unbundling     |
     | the P1 bridge r = dim(SU(2))/n_metric into its numerator and denominator ends.              |
     +--------------------------------------------------------------------------------------------+
 
@@ -38,7 +38,7 @@
       обоснованное требует ≥1 постулат (grounded_needs_posit), «из ничего» — role-limit (from_nothing_ungrounded).
       Протолкнув вглубь, (i)(ii)(iii) сводятся к P1 + карта depth→gauge (②); ранг сводится локальностью. Узел:
       forced(форма) ⟂ posit(P1) ⟂ posit(карта depth→gauge). Уровень: `синтез+наблюдение`. Честная задача —
-      СЧИТАТЬ постулаты, не обнулять; дополняет SinThetaWDerivationStatus (числитель) и MetricDOFJustification (ранг).
+      СЧИТАТЬ постулаты, не обнулять; дополняет SinThetaWDerivationStatus (removed on 2027-01-01; числитель) и MetricDOFJustification (ранг).
 
     The STEP 1/2/3 development below (names unchanged for downstream imports) sets up the
     (numerator = SU(2), denominator = metric) assignment; the honest accounting is at the bottom.
@@ -220,7 +220,7 @@ Proof. unfold sin2_weinberg, r_weinberg, dim_SU2, n_metric, D_spacetime.
     3. Standard: r = g'²/g² (measured ≈ 0.3)
 
     The agreement is SYNTHETIC (3/13 ≠ the measured 0.2312, yet within 0.2% — cf.
-    PhysicsDemarcation.prediction_synthetic), so it is not a bare tautology.  But it is NOT
+    PhysicsDemarcation.prediction_synthetic, removed on 2027-01-01), so it is not a bare tautology.  But it is NOT
     parameter-free: r = 3/10 is forced only AFTER the three identifications below, each a
     data-consistent CHOICE, not a derivation (see sin2_forced_modulo_identifications):
     a. g² ∝ 1/dim(SU(2)):  P1 → coupling distributes over generators
@@ -276,7 +276,7 @@ Proof. unfold sin2_observed, Qlt. simpl. lia. Qed.
 (* 3/8 = 0.375. Off by 62%. *)
 
 (** Among these rule-admissible numerator sectors, only SU(2) lands near 0.231 — a DATA
-    selection (SinThetaWDerivationStatus.only_su2_selected), NOT a rule-exclusion. *)
+    selection (SinThetaWDerivationStatus.only_su2_selected, removed on 2027-01-01), NOT a rule-exclusion. *)
 
 (* ================================================================== *)
 (*  GRAND SYNTHESIS                                                    *)
@@ -335,7 +335,7 @@ Qed.
     NOT free choices; by JustificationRegress.v every grounded claim needs ≥1 posit
     (grounded_needs_posit) while "ZERO free parameters / from nothing" is the role-limit error
     (from_nothing_ungrounded).  Pushed deep, (i)(ii)(iii) reduce to P1 + the depth→gauge map (②) —
-    a small COUNTED posit set, not zero.  This REFINES SinThetaWDerivationStatus's "derived modulo
+    a small COUNTED posit set, not zero.  This REFINES SinThetaWDerivationStatus's (removed on 2027-01-01) "derived modulo
     one (bundled) identification" by unbundling the P1 bridge r = dim(SU(2))/n_metric. *)
 Theorem sin2_forced_modulo_identifications :
   (r_weinberg == 3#10 /\ sin2_weinberg == 3#13)

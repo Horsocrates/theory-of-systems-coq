@@ -694,7 +694,6 @@ Auto-generated: 2026-03-28
 | DeutschAlgorithm.v | 8 | 4x4 matrices (H tensor H, CNOT, oracle), balanced/constant |
 | DiscreteCircle.v | 18 |  |
 | DiscreteEntropy.v | 9 | ln_pade11, entropy_term, discrete_entropy |
-| DistinctionAsBoundary.v | 13 | boundary_dim, info_per_distinction, boundary_area, entropy_f |
 | DistinctionConnection.v | 15 | distinction_sides, planes_from_sides, i_pow cycle |
 | Distributions.v | 23 | outcomes with associated probabilities |
 | DomainExamples.v | 14 |  |
@@ -739,7 +738,6 @@ Auto-generated: 2026-03-28
 | GreenSynthesis.v | 5 | green_unification |
 | GroupTheory.v | 22 | group members |
 | GroverPhase.v | 10 | grover_oracle (marks target 2), grover_diffusion, uniform st |
-| H1_LatticeDirac.v | 12 | lattice sites, Dirac matrix, kernel dimension |
 | H2_ChernClass.v | 11 | angular deficit, Chern number, valence |
 | HamiltonianProcess.v | 10 |  |
 | HartreeConvergence.v | 8 | Geometric error bound qpow, iteration error estimates |
@@ -965,7 +963,6 @@ Auto-generated: 2026-03-28
 | BCSTransferMatrix.v | 10 | T_BCS = [[epsilon, delta],[delta, -epsilon]], eigenvalues |
 | CooperPair.v | 13 | V_phonon (attraction), N_F (density of states), pair energy, |
 | HeteronuclearIntegrals.v | 14 | orbital exponents alpha_H, alpha_F; bond distance R |
-| HoneycombLattice.v | 11 | hopping t, coordination, bandwidth, Dirac velocity, sublatti |
 
 ## src/stdlib/qed (1 files, 11 Qed)
 
@@ -978,7 +975,6 @@ Auto-generated: 2026-03-28
 |------|-----|-------------|
 | AngularMomentum.v | 11 | angular_factor, degeneracy, selection rules, Gaunt coefficie |
 | FundamentalIntegral.v | 12 | qfact, qpow, slater_integral, factorial values |
-| HeCIMatrix.v | 12 | he_H_CI_11, he_H_CI_22, he_H_CI_12, CI matrix properties |
 | HeCoulombIntegral.v | 14 | he_coulomb_J, he_coulomb_scaled, coulomb_repulsion propertie |
 | HeSlaterBasis.v | 12 | he_alpha_1, he_alpha_2, overlap/kinetic/nuclear for He basis |
 | IrrationalsClassification.v | 15 | IrrationalStatus, classification of 11 constants, e_process |
@@ -997,7 +993,6 @@ Auto-generated: 2026-03-28
 
 | File | Qed | Description |
 |------|-----|-------------|
-| SSHModelT.v | 18 | hopping amplitudes t1, t2; SSH Hamiltonian matrix entries |
 
 ## src/stdlib/trading (31 files, 551 Qed)
 

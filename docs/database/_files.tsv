@@ -198,7 +198,6 @@ num	path
 210	src/foundation/DegreeTwoSpecial.v
 212	src/foundation/DepartureDescent.v
 214	src/foundation/DepthFixpoint.v
-216	src/foundation/DerivedVsNumerological.v
 217	src/foundation/DeterminantModB.v
 218	src/foundation/DiffeoIsRelabeling.v
 219	src/foundation/DimensionFromSpin.v
@@ -311,7 +310,6 @@ num	path
 350	src/foundation/ParadoxDiagnosis.v
 351	src/foundation/PhotonThreeFormulas.v
 352	src/foundation/PhysicalProcess.v
-353	src/foundation/PhysicsDemarcation.v
 354	src/foundation/PhysicsERR.v
 355	src/foundation/PiAngleAllTriples.v
 356	src/foundation/PiAngleRoleLimit.v
@@ -338,7 +336,6 @@ num	path
 382	src/foundation/ShellCascadeNS.v
 383	src/foundation/SHOThreeFormulas.v
 384	src/foundation/SingleSourcePrinciple.v
-385	src/foundation/SinThetaWDerivationStatus.v
 387	src/foundation/SortDecidable.v
 389	src/foundation/SpectralSolvability.v
 390	src/foundation/SphaleronRateDescent.v
@@ -1056,7 +1053,6 @@ num	path
 1180	src/stdlib/DeutschAlgorithm.v
 1181	src/stdlib/DiscreteCircle.v
 1182	src/stdlib/DiscreteEntropy.v
-1185	src/stdlib/DistinctionAsBoundary.v
 1186	src/stdlib/DistinctionConnection.v
 1187	src/stdlib/Distributions.v
 1188	src/stdlib/DomainExamples.v
@@ -1127,7 +1123,6 @@ num	path
 1292	src/stdlib/GreenSynthesis.v
 1293	src/stdlib/GroupTheory.v
 1294	src/stdlib/GroverPhase.v
-1297	src/stdlib/H1_LatticeDirac.v
 1298	src/stdlib/H2_ChernClass.v
 1304	src/stdlib/HamiltonianProcess.v
 1305	src/stdlib/HartreeConvergence.v
@@ -1249,7 +1244,6 @@ num	path
 1510	src/stdlib/qchem/BCSTransferMatrix.v
 1511	src/stdlib/qchem/CooperPair.v
 1525	src/stdlib/qchem/HeteronuclearIntegrals.v
-1528	src/stdlib/qchem/HoneycombLattice.v
 1533	src/stdlib/QFT4.v
 1537	src/stdlib/QGPathIntegral.v
 1538	src/stdlib/QGSynthesis.v
@@ -1257,7 +1251,6 @@ num	path
 1540	src/stdlib/QMUnification.v
 1541	src/stdlib/qphysics/AngularMomentum.v
 1547	src/stdlib/qphysics/FundamentalIntegral.v
-1550	src/stdlib/qphysics/HeCIMatrix.v
 1554	src/stdlib/qphysics/HeCoulombIntegral.v
 1557	src/stdlib/qphysics/HeSlaterBasis.v
 1559	src/stdlib/qphysics/IrrationalsClassification.v
@@ -1338,7 +1331,6 @@ num	path
 1695	src/stdlib/TMap.v
 1697	src/stdlib/TopologicalEntropy.v
 1699	src/stdlib/Topology.v
-1704	src/stdlib/topology/SSHModelT.v
 1710	src/stdlib/TOption.v
 1711	src/stdlib/TQueue.v
 1743	src/stdlib/TransferAlgebra.v

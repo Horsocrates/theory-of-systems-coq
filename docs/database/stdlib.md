@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**407 files / 5299 Qed.** Score distribution: s5=1 / s4=20 / s3=75 / s2=181 / s1=122 / s0=8
+**402 files / 5233 Qed.** Score distribution: s5=1 / s4=20 / s3=75 / s2=179 / s1=119 / s0=8
 
 ---
 
@@ -725,7 +725,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Q-matrix chain complex: d1.d2=0 checked for one triangle + Euler/genus numbers as bare lia identities (no homology)**
 
 - **Topic.** Builds a small Q-matrix library (list-of-list-Q with entry/rows/cols, zero matrix, row dot product, column extraction, matrix multiply), a ChainComplex2 record (cc_d2, cc_d1), proves d1.d2 = 0 entrywise for the explicit triangle boundary matrices (3 entries), and states Euler characteristics V-E+F and genus relations for tetrahedron/icosahedron/torus/sphere/genus-2 as integer equalities.
-- **Role.** Foundational-demo file in the algebraic-topology strand of stdlib; provides a self-contained Q-matrix multiply and a 'boundary squared zero' witness. Imports only Stdlib (QArith, ZArith, Lia, List); imports nothing from ToS. By the code on 2026-12-26: no ToS imports; imported by geometry.SimplicialBoundary, D1_DerivedFunctor, H1_IndexTheorem, H1_LatticeDirac, H2_ChernClass and SimplicialHomology. By the code on 2027-01-01: H1_IndexTheorem.v, named in this record, was removed from the repository on 2027-01-01.
+- **Role.** Foundational-demo file in the algebraic-topology strand of stdlib; provides a self-contained Q-matrix multiply and a 'boundary squared zero' witness. Imports only Stdlib (QArith, ZArith, Lia, List); imports nothing from ToS. By the code on 2026-12-26: no ToS imports; imported by geometry.SimplicialBoundary, D1_DerivedFunctor, H1_IndexTheorem, H1_LatticeDirac, H2_ChernClass and SimplicialHomology. By the code on 2027-01-01: H1_IndexTheorem.v, named in this record, was removed from the repository on 2027-01-01. By the code on 2027-01-01: H1_LatticeDirac.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, List
 - **E/R/R.** _Elements:_ Q-матрицы как list (list Q); конкретные граничные матрицы triangle_d1 (3x3), triangle_d2 (3x1); целые числа Эйлера V-E+F (L1+P4). _Roles:_ cc_d1/cc_d2 = роли граничных операторов C2->C1->C0; d1.d2 = роль «граница границы»; V-E+F = роль «эйлерова характеристика»; 2-2g = роль «род поверхности». _Rules:_ фундаментальное правило d1.d2 = 0 (проверено поэнтрийно для треугольника); эйлеровы тождества 4-6+4=2, 12-30+20=2, 7-21+14=0; chi=2-2g. _P4:_ конечно-актуально, но содержание тонкое: d^2=0 актуализирован ЛИШЬ на ОДНОМ объекте (2-симплекс), общая теорема не доказана; эйлеровы 'теоремы' — голые арифметические факты lia (4-6+4=2), не выведенные из комплекса и не подсчитанные из триангуляции. Гомологии ker/im, числа Бетти — отсутствуют (не актуализированы).
@@ -2919,51 +2919,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Рациональная (Pade-суррогатная) реализация дискретной энтропии над Q, на которой машинно проверены качественные факты H(delta)=0 и H(uniform)>H(delta), и заготовка 'энтропия как процесс' entropy_at_K.
 > _Caveat:_ Энтропия Шеннона, её минимум на точечной массе и неравенство Гиббса классичны. log2 ПОДМЕНЁН Pade-суррогатом 2(x-1)/(x+1), точным лишь в x=1: 'H(uniform 2)=1' — артефакт приближения, истинное значение log2 3 ~ 1.585 (иррационально, role-limit, в коде не отмечено). Уцелевает только ЗНАК (uniform>delta); никакой неравенства типа H<=log n в общем виде нет.
-
----
-
-## #1185 - `src/stdlib/DistinctionAsBoundary.v` - score 1 (exposition)
-
-**Distinction as codimension-1 boundary; entropy=area identity in natural units (holography framing, arithmetic only)**
-
-- **Topic.** Casts a distinction in n-dim space as creating an (n-1)-dim boundary (boundary_dim n = n-1), assigns 1 bit per distinction and area = number of boundary cells, sets entropy := area in natural units, and synthesizes the chain space_dim -> boundary_dim -> boundary_area -> entropy with area-monotonicity.
-- **Role.** Stated as 'Holographic Principle Foundation' but self-contained: imports only Stdlib (PeanoNat, QArith). A conceptual E/R/R re-cast of 'distinction lives on a boundary'. By the code on 2026-12-26: imported by HolographicEntropy. By the code on 2027-01-01: HolographicEntropy.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: PeanoNat QArith QArith_base Lia
-- **E/R/R.** _Elements:_ размерность пространства n (nat); граница; число граничных ячеек; информация (1 бит); площадь и энтропия (Q). _Roles:_ boundary_dim = роль 'понижение размерности на 1'; различение = роль носителя 1 бита (внутри/снаружи); area = роль меры границы; entropy = роль площади. _Rules:_ boundary_dim n = n-1 (codim 1); info_per_distinction = 1; boundary_area n = n; entropy_from_area a = a (тождество в натуральных единицах); монотонность площади. _P4:_ Element-сторона: всё на nat/Q разрешимо (P4) — вычитание, inject_Z, lia. Содержательно тривиально: 'голография' сведена к арифметике codim-1 и определению entropy:=area. Настоящий закон площади (S=A/4, голографическая граница, информация ровно на границе как ТЕОРЕМА) НЕ выводится — постулирован определением; 1 бит на различение и 'площадь=энтропия' вписаны, не доказаны из физики.
-- **Classical counterpart.** The holographic principle / Bekenstein-Hawking area law S = A/4 (entropy proportional to boundary area, not bulk volume) and the codimension-1 nature of a separating boundary. Here ONLY the codimension-1 arithmetic (boundary_dim n = n-1) and a units-fixed identity 'entropy = area' are formalized; the genuine area law (1/4 in Planck units, the holographic bound) is NOT derived — entropy is DEFINED equal to area in 'natural units'.
-- **Tags.** holography, boundary, distinction, entropy-area, codimension-one, new-framing, over-branding, P4
-- **Notes.** STATUS header says '13 Qed'; ACTUAL Qed=13 (match). 4 Definitions + 11 Lemma + 1 Theorem named; 13 carry Qed (the 4 Definitions do not). 'entropy = area' is definitional (entropy_from_area := identity), not derived.
-
-**Lemmas (17):**
-
-| name | kind | role |
-|---|---|---|
-| `boundary_dim` | Definition | граница понижает размерность: boundary_dim n = n-1 (Nat.sub n 1) |
-| `boundary_of_1d` | Lemma | boundary_dim 1 = 0 (граница отрезка — точка) |
-| `boundary_of_2d` | Lemma | boundary_dim 2 = 1 (граница области — кривая) |
-| `boundary_of_3d` | Lemma | boundary_dim 3 = 2 (граница объёма — поверхность) |
-| `boundary_of_4d` | Lemma | boundary_dim 4 = 3 |
-| `boundary_codimension_one` | Lemma | ★ для n>=1: boundary_dim n + 1 = n (коразмерность ровно 1) |
-| `info_per_distinction` | Definition | 1 бит на различение (двоичное внутри/снаружи) = константа Q 1 |
-| `info_positive` | Lemma | 0 < info_per_distinction (информация положительна) |
-| `boundary_area` | Definition | площадь границы = число ячеек = inject_Z (Z.of_nat n) |
-| `boundary_area_0` | Lemma | boundary_area 0 = 0 |
-| `boundary_area_1` | Lemma | boundary_area 1 = 1 |
-| `boundary_area_4` | Lemma | boundary_area 4 = 4 |
-| `entropy_from_area` | Definition | энтропия = площадь в натуральных единицах (тождественная функция) |
-| `entropy_identity` | Lemma | entropy_from_area a == a (тождество) |
-| `entropy_nonneg` | Lemma | 0<=a => 0<=entropy_from_area a (неотрицательность) |
-| `boundary_three_definitional_equalities` | Theorem | ★ синтез: codim-1 /\ 1 бит/различение /\ entropy=area в одной цепочке |
-| `entropy_scales_with_area` | Lemma | n<=m => entropy(area n) <= entropy(area m) (монотонность площади) |
-
-**Key lemmas (deep):**
-
-- **`boundary_three_definitional_equalities`** - Капстоун-синтез голографической цепочки: для пространства размерности d (d>=1) граница имеет коразмерность 1, каждое различение несёт 1 бит, и энтропия равна площади границы. Это и есть E/R/R-перевод голографического принципа: различение -> граница (codim 1) -> площадь -> энтропия. Содержательно, однако, это конъюнкция трёх тривиальностей (вычитание, константа 1, тождество a==a): 'энтропия=площадь' заложена ОПРЕДЕЛЕНИЕМ entropy_from_area:=id, а не выведена. Ценность — концептуальное обрамление 'различение как граница', не теорема. _(holography, synthesis, framing, definitional)_
-- **`boundary_codimension_one`** - Единственный общий (forall n) факт файла: для n>=1 граница имеет коразмерность ровно 1 (boundary_dim n + 1 = n). Это арифметический костяк всего 'голографического' тезиса — различение в n-мерии порождает (n-1)-мерную границу. Доказывается одним lia. Классическая топологическая банальность (разделяющая гиперповерхность codim 1); здесь поднята до концептуального основания принципа 'информация живёт на границе'. _(codimension-one, boundary, arithmetic, general)_
-
-**Uniqueness - score 1 (exposition).** E/R/R-чтение голографического принципа: различение как носитель codim-1 границы, 1 бит на различение; в формулировках — равенства по определению (энтропия задана как площадь) и арифметика коразмерности 1. Голографический принцип — горизонт.
-> _Caveat:_ Голографический принцип и закон площади S=A/4 (Бекенштейн-Хокинг, 'т Хоофт/Сасскинд) классичны и здесь НЕ выводятся: 'энтропия=площадь' задана ОПРЕДЕЛЕНИЕМ entropy_from_area:=id, '1 бит/различение' и area=число ячеек вписаны. Математика тривиальна (вычитание codim-1 + тождество a==a + монотонность). Ново лишь обрамление 'различение = граница'; коэффициент 1/4, голографическая граница и информация-на-границе как теорема отсутствуют. Над-брендированное название.
 
 ---
 
@@ -6080,51 +6035,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Точная рациональная (над Q) проверка одного шага Гровера для N=4 с одним помеченным элементом: оракул инвертирует, диффузия концентрирует амплитуду в 1.
 > _Caveat:_ Алгоритм Гровера классичен; проверена ЛИШЬ конечная инстанция N=4/1 шаг. Над Q возможна только потому, что 1/sqrt(4)=1/2 рационально — общая нормировка 1/sqrt(N), оценка O(sqrt(N)) запросов и анализ числа итераций НЕ формализованы. Риск over-branding: имя 'Grover' шире доказанного частного случая.
-
----
-
-## #1297 - `src/stdlib/H1_LatticeDirac.v` - score 1 (exposition)
-
-**1D lattice Dirac operator over Q: antisymmetry, D^2=-I on 2 sites, index posited 0/1**
-
-- **Topic.** Builds the nearest-neighbour antisymmetric Dirac matrices on 2- and 3-site periodic 1D lattices over Q, checks D^T=-D entrywise and D^2=-I for K=2, and posits the analytic index (0 for periodic 1D, 1 for an interval with boundary).
-- **Role.** Низ цепочки H*: предоставляет index_const_0 и матрицы Дирака для H1_IndexTheorem. Импортирует stdlib.ChainComplex (QMat, mat_entry, mat_mul_entry). По коду на 01.01.2027: файл H1_IndexTheorem.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa List; ToS: stdlib.ChainComplex
-- **E/R/R.** _Elements:_ узлы решётки (K=2,3); матрицы Дирака dirac_1d_2, dirac_1d_3 как списки списков Q (QMat); записи матрицы mat_entry. _Roles:_ D -> дифференциал (роль производной на решётке); ker(D) -> нулевые моды; индекс -> разность размерностей ядер D+/D-. _Rules:_ D антисимметрична (D_ij = -D_ji); D^2 = -Laplacian = -I на 2 узлах; index = dim(ker D+) - dim(ker D-). _P4:_ конечная решётка = Element-арена: матрицы малы, антисимметрия и D^2=-I проверяются vm_compute. Индекс здесь НЕ вычислен из ядра — он ПОЛОЖЕН константой (0 для периодики, 1 для интервала), то есть конечный-процесс-не-проведён, а не role-limit.
-- **Classical counterpart.** Решёточный (Уилсоновский/наивный) оператор Дирака и тождество D^2 = -Laplacian, антисимметрия дискретной производной, индекс оператора Дирака = разность размерностей хиральных нулевых мод (теория индекса на решётке, fermion doubling). ОТЛИЧИЕ: только K=2,3, всё поэлементно над Q; индекс ПОЛОЖЕН константой 0/1, а не вычислен из ядра, поэтому ни fermion-doubling, ни нетривиальная топология не задействованы.
-- **Tags.** lattice, dirac-operator, index, antisymmetric, exposition, over-branding, header-drift
-- **Notes.** Header says 15 Qed, actual 12. index_const_0/index_const_1 — постулированные константы, не выведенные индексы. 0 собственных Axiom/Parameter.
-
-**Lemmas (17):**
-
-| name | kind | role |
-|---|---|---|
-| `dirac_1d_2` | Definition | 2x2 матрица Дирака [[0,1],[-1,0]] над Q |
-| `dirac_1d_3` | Definition | 3x3 антисимметричная ближайше-соседняя матрица (периодич. BC) |
-| `dirac_2_antisym_01` | Lemma | D(0,1) = -D(1,0) для K=2 (антисимметрия) |
-| `dirac_3_antisym_01` | Lemma | D(0,1)=-D(1,0) для K=3 |
-| `dirac_3_antisym_02` | Lemma | D(0,2)=-D(2,0) для K=3 |
-| `dirac_3_antisym_12` | Lemma | D(1,2)=-D(2,1) для K=3 |
-| `dirac2_2x2_00` | Lemma | (D^2)_00 = -1 |
-| `dirac2_2x2_01` | Lemma | (D^2)_01 = 0 |
-| `dirac2_2x2_11` | Lemma | (D^2)_11 = -1 |
-| `dirac2_is_neg_identity` | Lemma | конъюнкция: D^2 = -I на 2 узлах |
-| `index_const_0` | Definition | индекс 1D периодики := 0 (константа, не вычислен) |
-| `index_const_0_at_2` | Lemma | index_const_0 2 = 0 (reflexivity) |
-| `index_const_0_at_3` | Lemma | index_const_0 3 = 0 (reflexivity) |
-| `index_const_1` | Definition | индекс интервала с границей := 1 (константа) |
-| `index_const_1_nonzero` | Lemma | index_const_1 <> 0 (lia) |
-| `lattice_dirac_framework` | Theorem | каркас-конъюнкция: антисим + D^2 + index=0 + index_interval<>0 |
-| `lattice_dirac_count` | Definition | счётчик-маркер := 15 (расходится с 12 Qed) |
-
-**Key lemmas (deep):**
-
-- **`dirac2_is_neg_identity`** - Единственный содержательный факт: на 2-узловой решётке квадрат оператора Дирака равен -I, т.е. D^2=-Laplacian (Laplacian=I) — дискретная версия тождества Дирака D^2=Delta. Проверено поэлементно vm_compute на конкретной 2x2 матрице. Это корректная, но минимальная иллюстрация связи Dirac/Laplacian, не общая теорема для произвольного K. _(dirac, laplacian, instance-check, 2x2)_
-- **`index_const_0`** - Ядро over-branding-риска: 'аналитический индекс' определён КОНСТАНТОЙ (:= 0 для любого K, := 1 для интервала), а не как dim(ker D+)-dim(ker D-). Леммы index_const_0_at_2/index_const_0_at_3 доказываются reflexivity — они проверяют определение, а не топологию решётки. Честно: индекс здесь не выведен из спектра/ядра оператора, а вписан руками по известному ответу. _(index, posited-constant, former-name-over-branding)_
-
-**Uniqueness - score 1 (exposition).** Антисимметричный оператор Дирака на крошечной 1D-решётке над Q с поэлементной проверкой D^T=-D и D^2=-I.
-> _Caveat:_ Стандартная решёточная конструкция; индекс не доказан, а задан константой (index:=0/1, доказательства reflexivity/lia). Имя 'IndexTheorem/LatticeDirac' обещает больше, чем файл устанавливает — флаг over-branding. STATUS обещает 15 Qed, реально 12 (маркер lattice_dirac_count:=15 считает объявления).
 
 ---
 
@@ -11475,57 +11385,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1528 - `src/stdlib/qchem/HoneycombLattice.v` - score 1 (exposition)
-
-**Tight-binding graphene constants: coordination 3, bandwidth 6t, gapless Dirac point — Q facts**
-
-- **Topic.** Encodes the standard honeycomb tight-binding parameters as named constants (hopping t=1, coordination 3, bandwidth=6, Dirac velocity 3/2, two sublattices, K-point energy 0, Γ extremum 3) and verifies their numeric values and orderings (gap=0 ⟹ semimetal) by vm_compute.
-- **Role.** Application file in qchem (condensed-matter corner). Imports only Stdlib QArith. Self-contained. Parallels the topology/ SSH-Chern-Hall direction at the parameter level. By the code on 2026-12-26: no ToS imports; imported by GrapheneTransfer. By the code on 2027-01-01: GrapheneTransfer.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa
-- **E/R/R.** _Elements:_ решёточные константы: t_hop, coordination=3, bandwidth, dirac_velocity, метки подрешёток A/B, энергии в точках K и Γ, gap. _Roles:_ геометрия сот → дираковский конус в точке K; число подрешёток (2) → число зон; coordination → ширина зоны 6t. _Rules:_ bandwidth = 2·z·t = 6; dirac_velocity = 3t/2; gap_graphene = 0 = E_at_K; E_at_K < E_at_Gamma (бесщелевость). _P4:_ вся «зонная структура» сведена к конечному набору Element-констант и их сравнениям; дираковский конус НЕ строится (нет k, нет диагонализации) — постулированы лишь его числовые отпечатки (E(K)=0, ширина 6t).
-- **Classical counterpart.** Standard tight-binding graphene: honeycomb lattice has coordination 3, bandwidth 6t, two sublattices→two bands, gapless Dirac point at K (E=0), band extremum ±3t at Γ. Here these are encoded as Q/nat constants and their relations checked exactly; the Dirac-cone band structure itself is not derived (no diagonalization, no k-space).
-- **Tags.** qchem, graphene, tight-binding, honeycomb, dirac-point, semimetal, condensed-matter, exposition, over-branding-risk
-- **Notes.** STATUS header 11 Qed matches actual Qed. count = 11 (23 named declarations total: 11 theorems + 12 definitions). 0 Admitted, 0 own axioms.
-
-**Lemmas (23):**
-
-| name | kind | role |
-|---|---|---|
-| `t_hop` | Definition | нормированный параметр перескока t = 1 |
-| `coordination_honeycomb` | Definition | координационное число сот = 3 (nat) |
-| `bandwidth` | Definition | ширина зоны = 2·3·t |
-| `bandwidth_concrete` | Theorem | bandwidth == 6 (= 6t) |
-| `dirac_velocity` | Definition | скорость Дирака v_D = 3t/2 |
-| `dirac_concrete` | Theorem | dirac_velocity == 3/2 |
-| `sublattice_A` | Definition | метка подрешётки A = 0 (nat) |
-| `sublattice_B` | Definition | метка подрешётки B = 1 (nat) |
-| `n_sublattices` | Definition | число подрешёток = 2 |
-| `bandwidth_positive` | Theorem | 0 < bandwidth |
-| `dirac_velocity_positive` | Theorem | 0 < dirac_velocity |
-| `dirac_lt_bandwidth` | Theorem | dirac_velocity < bandwidth (3/2 < 6) |
-| `half_bandwidth` | Definition | половина ширины зоны = bandwidth/2 |
-| `half_bandwidth_value` | Theorem | half_bandwidth == 3 (= 3t) |
-| `E_at_K` | Definition | энергия в точке K = 0 (дираковская точка) |
-| `E_at_K_zero` | Theorem | E_at_K == 0 |
-| `E_at_Gamma` | Definition | энергия в точке Γ = 3t (экстремум зоны) |
-| `E_at_Gamma_value` | Theorem | E_at_Gamma == 3 |
-| `E_at_K_lt_E_at_Gamma` | Theorem | E_at_K < E_at_Gamma (K ниже Γ) |
-| `n_bands` | Definition | число зон = число подрешёток = 2 (валентная+проводимости) |
-| `gap_graphene` | Definition | щель графена = 0 |
-| `gap_zero` | Theorem | gap_graphene == 0 |
-| `gap_graphene_eq_E_at_K` | Theorem | ★ gap_graphene == E_at_K: графен — полуметалл (щель = 0 в точности) |
-
-**Key lemmas (deep):**
-
-- **`gap_graphene_eq_E_at_K`** - Кульминация файла: графен — полуметалл, щель ровно ноль, выражено как равенство двух заданных нулём констант gap_graphene == E_at_K. Доказательство тривиально (0==0). Содержательно это переписывание известного факта «дираковская точка бесщелевая» в Q-форму; бесщелевость НЕ выводится из геометрии сот, а постулируется заданием обеих величин нулём. _(semimetal, dirac-point, gapless, re-encoding)_
-- **`bandwidth_concrete`** - Связывает координацию z=3 со стандартной формулой ширины зоны W=2zt=6t. Это единственное место, где две «решёточные» величины соотнесены формулой, а не заданы независимо. Тем не менее это арифметика над постулированными константами, а не вывод зонной структуры из гамильтониана плотной связи. _(bandwidth, tight-binding, arithmetic)_
-
-**Uniqueness - score 1 (exposition).** Стандартные константы плотной связи для графена (координация 3, ширина 6t, скорость Дирака 3t/2, две зоны, бесщелевая точка K) закодированы как Q/nat и их числовые соотношения проверены точно.
-> _Caveat:_ Над-брендинг-риск: имя обещает «honeycomb lattice / Dirac cone», но зонная структура НЕ вычисляется (нет k-пространства, нет диагонализации) — задан конечный набор констант, бесщелевость = 0==0 по построению. Классика: tight-binding графена (Wallace 1947), дираковский конус в точке K. Полностью самостоятельный, ничего не импортирует из ToS.
-
----
-
 ## #1533 - `src/stdlib/QFT4.v` - score 1 (exposition)
 
 **Quantum Fourier Transform N=4: phase-power table (jk mod 4) and a real-part row-sum check**
@@ -11775,7 +11634,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Slater radial integrals ∫r^n e^{-αr}dr = n!/α^{n+1} as exact Q**
 
 - **Topic.** Определяет рациональный факториал qfact и степень qpow над Q, затем «фундаментальный» слэтеровский интеграл slater_integral n α = n!/α^{n+1}; проверяет факториалы 0!..4! и набор конкретных интегралов как точные значения Q, плюс тривиальную замкнутость результата в Q.
-- **Role.** Базовый строительный блок qchem-подкластера: qfact/qpow/slater_integral — примитивы радиальных интегралов для водородоподобных атомов. Подключается шестью файлами qphysics/: HeCIEigenvalue, HeCIMatrix, HeCoulombIntegral, HeSlaterBasis, QEigenvalueTheorem, QMatrixElements. По коду на 01.01.2027: файл HeCIEigenvalue.v, названный в этой записи, снят из хранилища 01.01.2027.
+- **Role.** Базовый строительный блок qchem-подкластера: qfact/qpow/slater_integral — примитивы радиальных интегралов для водородоподобных атомов. Подключается шестью файлами qphysics/: HeCIEigenvalue, HeCIMatrix, HeCoulombIntegral, HeSlaterBasis, QEigenvalueTheorem, QMatrixElements. По коду на 01.01.2027: файл HeCIEigenvalue.v, названный в этой записи, снят из хранилища 01.01.2027. По коду на 01.01.2027: файл HeCIMatrix.v, названный в этой записи, снят из хранилища 01.01.2027.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia Lqa
 - **E/R/R.** _Elements:_ рациональные примитивы qfact n (n! как Q), qpow base n (base^n как Q); конкретные интегралы slater_integral n α как точные дроби. _Roles:_ qfact = роль-числитель (n!), qpow = роль-знаменатель (α^{n+1}); slater_integral = радиальный интеграл-значение; n = степень радиальной переменной, α = экспонента затухания. _Rules:_ slater_integral n α := qfact n / qpow α (S n) — точная замкнутая форма ∫_0^∞ r^n e^{-αr} dr = n!/α^{n+1}; все значения через vm_compute; qpow_1_n индукцией. _P4:_ Element-сторона: при ФИКСИРОВАННЫХ (n,α∈Q) интеграл — завершённое рациональное число (n!/α^{n+1}), считается конечно. Сам интеграл бесконечнопредельный (∫_0^∞), но его ТОЧНОЕ значение рационально — поэтому представимо как Element без R. slater_integral_is_fraction формализует именно эту Q-замкнутость.
@@ -11809,56 +11668,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Классический слэтеровский/гамма-интеграл n!/α^{n+1} реализован над Q (рациональные факториал и степень) с проверкой Q-замкнутости результата — примитивный слой для рациональной квантовой химии He.
 > _Caveat:_ Формула ∫r^n e^{-αr}=n!/α^{n+1} классическая (табличный гамма-интеграл). Балл 2 (не 1) — за выбор формализации целиком в Q и явную Q-замкнутость как мостик к границе слэтер/гаусс; само утверждение slater_integral_is_fraction тривиально по типу и НЕ сравнивает с гауссовым (та сторона лишь в комментарии соседнего файла). Над-брендинг имени «vs_gaussian» отмечен.
-
----
-
-## #1550 - `src/stdlib/qphysics/HeCIMatrix.v` - score 2 (methods)
-
-**He 2×2 Configuration-Interaction Hamiltonian matrix and its invariants over Q**
-
-- **Topic.** Задаёт 2×2 матрицу конфигурационного взаимодействия для гелия (диагонали H11=-729/256, H22=-45/16 для двух конфигураций 1s², внедиагональ H12=-3/256) и вычисляет её инварианты как точные Q: след, детерминант, дискриминант (=117/65536, секулярная структура E²-trace·E+det=0), щель конфигураций, отношение связывания.
-- **Role.** Несущий слой He-CI: ПОСТАВЩИК матричных элементов he_H_CI_* и инвариантов he_CI_disc/trace/det/gap/half_trace для HeCIEigenvalue.v (#1549). Импортирует FundamentalIntegral (#1547) и HeSlaterBasis (вне задания), хотя сами элементы заданы как литералы Q (импорты — для контекста модели). По коду на 01.01.2027: файл HeCIEigenvalue.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.qphysics.FundamentalIntegral; ToS: stdlib.qphysics.HeSlaterBasis
-- **E/R/R.** _Elements:_ матричные элементы he_H_CI_11=-(729#256), he_H_CI_22=-(45#16), he_H_CI_12=-(3#256); производные инварианты trace/det/disc/gap/half_trace — точные Q. _Roles:_ диагональ = энергия одиночной конфигурации; внедиагональ H12 = связывание конфигураций; trace/det/disc = инварианты секулярного уравнения; gap = расстояние между конфигурациями; coupling_ratio = сила возмущения \|H12/gap\|. _Rules:_ trace=H11+H22; det=H11·H22-H12²; disc=(H11-H22)²+4·H12²; секулярное E²-trace·E+det=0 ⟺ (E-trace/2)²=disc/4; тождество trace²-4det==disc; всё vm_compute. _P4:_ Element-сторона целиком: матрица и все её инварианты — завершённые рациональные числа. Дискриминант 117/65536 (117=9·13 не полный квадрат) предвещает role-limit-сторону (иррациональные с.з.), но сам disc — Element; решение секулярного уравнения (с √disc) вынесено в HeCIEigenvalue, где обходится границами.
-- **Classical counterpart.** Матрица конфигурационного взаимодействия (CI) 2×2 для гелия в базисе двух 1s²-конфигураций, её секулярное уравнение E²-(trace)E+det=0, дискриминант trace²-4det и критерий пертурбативности \|H12\|/ΔE — стандартная квантовая химия и теория 2×2 матриц (тождество trace²-4det=disc элементарно). НОВОГО содержания нет; отличие — точная Q-арифметика без R и подготовка дискриминанта 117 (не квадрат) как «семени role-limit» для анализа в HeCIEigenvalue. Значения матричных элементов — конкретный модельный выбор (α₁=27/16, α₂=3/2, H12=-3/256), не ab-initio гелий.
-- **Tags.** qphysics, qchem, helium, CI, matrix, discriminant, exact-Q, methods, vein-A, secular-equation
-
-**Lemmas (22):**
-
-| name | kind | role |
-|---|---|---|
-| `he_H_CI_11` | Definition | диагональ конфигурации \|1s(α₁)²>, α=27/16: -(729#256) |
-| `he_H_CI_22` | Definition | диагональ конфигурации \|1s(α₂)²>, α=3/2: -(45#16) |
-| `he_H_CI_12` | Definition | внедиагональное связывание: -(3#256) (слабое, модельное) |
-| `he_CI_trace` | Definition | след H11+H22 |
-| `he_CI_trace_value` | Lemma | trace == -(1449#256) |
-| `he_CI_det` | Definition | детерминант H11·H22 - H12² |
-| `he_CI_det_value` | Lemma | det == 524871#65536 |
-| `he_CI_disc` | Definition | дискриминант (H11-H22)²+4·H12² |
-| `he_CI_disc_value` | Lemma | disc == 117#65536 (117=9·13, не полный квадрат) |
-| `he_CI_disc_positive` | Lemma | 0 < disc (два вещественных с.з.) |
-| `he_CI_gap` | Definition | щель H22 - H11 |
-| `he_CI_gap_value` | Lemma | gap == 9#256 |
-| `he_config1_lower` | Lemma | H11 < H22 (конфигурация 1 ниже по энергии) |
-| `he_CI_gap_positive` | Lemma | 0 < gap |
-| `he_CI_half_trace` | Definition | trace/2 (центр секулярного уравнения) |
-| `he_CI_half_trace_value` | Lemma | half_trace == -(1449#512) |
-| `he_CI_quarter_disc` | Definition | disc/4 (правая часть (E-trace/2)²=disc/4) |
-| `he_CI_quarter_disc_value` | Lemma | quarter_disc == 117#262144 |
-| `he_CI_char_poly_identity` | Lemma | ★ trace²-4·det == disc (тождество характеристического многочлена) |
-| `he_coupling_ratio` | Definition | \|H12\|/gap = сила возмущения |
-| `he_coupling_ratio_value` | Lemma | coupling_ratio == 1#3 |
-| `he_coupling_perturbative` | Lemma | coupling_ratio < 1 (пертурбативный режим) |
-
-**Key lemmas (deep):**
-
-- **`he_CI_char_poly_identity`** - Несущая алгебраическая лемма: trace²-4·det == disc — стандартное тождество, связывающее инварианты 2×2 матрицы с дискриминантом её характеристического многочлена, проверенное точно над Q. Это фундамент, на котором HeCIEigenvalue строит вариационную границу (disc как Element, обходящий √): корректность всей секулярной структуры E²-trace·E+det=0 ⟺ (E-trace/2)²=disc/4 опирается на это тождество. _(characteristic-poly, discriminant, 2x2, load-bearing)_
-- **`he_CI_disc_value`** - Ключевое число файла: disc=117#65536. Значимо тем, что 117=9·13 — НЕ полный квадрат, поэтому √disc иррационален и точные собственные значения недостижимы над Q (role-limit-сторона, реализуемая в #1549). Это та же сигнатура, что в вене A (дискриминант=полный квадрат ⟺ рациональный корень): здесь дискриминант — Element-координата, а его не-квадратность задаёт role-limit самой задачи на с.з. Конкретное число — артефакт модельного выбора H11/H22/H12. _(discriminant, non-square, vein-A, role-limit-seed)_
-- **`he_coupling_ratio_value`** - \|H12\|/gap == 1/3 < 1 — рациональная проверка пертурбативного режима (связывание слабее щели), оправдывающая оценку PT2 в #1549. Безразмерное, нормировочно-независимое отношение; типичный для кластера приём «физическая малость как точная дробь Q». _(coupling, perturbative, ratio, exact-Q)_
-
-**Uniqueness - score 2 (methods).** 2×2 CI-матрица гелия и все её инварианты (след, детерминант, дискриминант 117/65536, щель, отношение связывания 1/3) реализованы как точные значения Q с проверенным тождеством trace²-4det=disc — несущий слой для безкорневого анализа с.з.
-> _Caveat:_ CI 2×2, секулярное уравнение и тождество trace²-4det=disc — классическая линейная алгебра / квантовая химия. Балл 2 — за реализацию над Q и за то, что дискриминант 117=9·13 (не квадрат) функционирует как Element-семя role-limit (родство вене A). Над-брендинг: это ОДИН модельный инстанс с заданными вручную элементами (включая искусственное H12=-3/256), а не вычисление матрицы гелия из первых принципов; числа физически иллюстративны.
 
 ---
 
@@ -15466,57 +15275,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Аккуратная конструктивная формализация топологии прямой над Q (а не R): 19 лемм об открытых/замкнутых/ограниченных множествах и ε–δ-непрерывности, с явными рациональными свидетелями ε,δ.
 > _Caveat:_ Полностью стандартное содержание (точечная топология первого курса). Единственное отличие — носитель Q и конструктивные свидетели вместо классики над R; компактность/Гейне–Борель сознательно отсутствуют (над Q невыводимы). Никакого нового результата — методический слой stdlib.
-
----
-
-## #1704 - `src/stdlib/topology/SSHModelT.v` - score 2 (methods)
-
-**SSH 1D model 'as process': phase by t1<>t2, gap |t1-t2|, 4x4 Hamiltonian (Hermitian, traceless)**
-
-- **Topic.** Определяет классификацию фазы Su-Schrieffer-Heeger classify_ssh (t1<t2->Topological, t1>t2->Trivial, t1=t2->Critical), энергетическую щель ssh_gap=|t1-t2| и конкретный 4x4 off-diagonal SSH-гамильтониан; доказывает классификацию/щель на рациональных инстансах, эрмитовость, нулевой след и наблюдение 'равная щель — разные фазы'.
-- **Role.** Корень 1D-стороны кластера topology (только Stdlib). Поставляет classify_ssh + SSHPhase, переиспользуемые EdgeStatesT (1702) и TopologySynthesisT (1705). Определяет Qlt_bool локально (та же копия в ChernNumberT). Леммы о 4x4-матрице (эрмитовость, бесследовость) и расщепление щели — содержательная часть. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027. По коду на 01.01.2027: файлы ChernNumberT.v, EdgeStatesT.v, названные в этой записи, сняты из хранилища 01.01.2027; этот файл теперь никто не подключает.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa Bool
-- **E/R/R.** _Elements:_ амплитуды перескока t1,t2 (рациональные); записи 4x4 SSH-гамильтониана ssh_entry i j; энергетическая щель. _Roles:_ classify_ssh — роль-классификатор 1D-фазы по конкуренции t1 vs t2; SSHPhase (Topological/Trivial/SSHCritical) — три роли-фазы; ssh_entry — роль матричного элемента (off-diagonal hopping). _Rules:_ t1<t2 => Topological; t1>t2 => Trivial; t1=t2 => SSHCritical; щель = \|t1-t2\|; эрмитовость H_ij == H_ji; trace = 0. _P4:_ Заголовок зовёт модель 'процессом', но фактическое содержание — конечная 4x4-матрица на конкретных рациональных t1,t2 (Element-инстансы, vm_compute). 'Процесс' здесь декоративен: нет предельной последовательности зон/размеров — лишь фиксированная 2-ячеечная цепь. same_gap_diff_phase = наблюдение, что щель НЕ определяет фазу (две точки с равной щелью 1/2, разные фазы).
-- **Classical counterpart.** Модель Su-Schrieffer-Heeger (полиацетилен, 1979): топологическая фаза при t_inter>t_intra, Zak-фаза/число намотки как инвариант, закрытие щели на фазовой границе. Отличие: фаза здесь = одно сравнение t1<>t2 (а НЕ интеграл Zak-фазы по зоне Бриллюэна), гамильтониан — конкретная 4x4 на 2 ячейки; 'as process' в заголовке декоративен — нет термодинамического/непрерывного предела.
-- **Tags.** topology, ssh, phase-classification, hamiltonian, hermitian, energy-gap, methods, finite-instance
-
-**Lemmas (23):**
-
-| name | kind | role |
-|---|---|---|
-| `Qlt_bool` | Definition | строгое < на Q как bool (локальная копия; та же в ChernNumberT) |
-| `SSHPhase` | Inductive | три фазы SSH: Topological \| Trivial \| SSHCritical |
-| `classify_ssh` | Definition | классификация фазы по t1 vs t2 (несущее определение, реэкспортируется) |
-| `ssh_gap` | Definition | энергетическая щель = Qabs (t1 - t2) |
-| `ssh_topo` | Theorem | classify_ssh (1/2) 1 = Topological |
-| `ssh_triv` | Theorem | classify_ssh (3/2) 1 = Trivial |
-| `ssh_crit` | Theorem | classify_ssh 1 1 = SSHCritical |
-| `gap_topo_val` | Lemma | (1/2)-1 == -(1/2) (арифм. вспомогалка для щели) |
-| `gap_topo_abs` | Lemma | Qabs(-(1/2)) == 1/2 |
-| `gap_topo` | Theorem | ssh_gap (1/2) 1 == 1/2 |
-| `gap_triv_val` | Lemma | (3/2)-1 == 1/2 |
-| `gap_triv_abs` | Lemma | Qabs(1/2) == 1/2 |
-| `gap_triv` | Theorem | ssh_gap (3/2) 1 == 1/2 |
-| `gap_crit` | Theorem | ssh_gap 1 1 == 0 (критическая точка: щель закрывается) |
-| `same_gap_diff_phase` | Theorem | ★ ssh_gap (1/2) 1 == ssh_gap (3/2) 1 (равная щель, но разные фазы) |
-| `ssh_entry` | Definition | 4x4 SSH-гамильтониан для 2-ячеечной цепи: off-diagonal элементы t1/t2 |
-| `ssh_entry_01` | Theorem | ssh_entry (1/2) 1 0 1 == 1/2 (внутриячеечный перескок t1) |
-| `ssh_entry_12` | Theorem | ssh_entry (1/2) 1 1 2 == 1 (межъячеечный перескок t2) |
-| `ssh_entry_diag` | Theorem | ssh_entry ... 0 0 == 0 (диагональ нулевая) |
-| `ssh_hermitian` | Theorem | ★ ∀ i j, ssh_entry i j == ssh_entry j i (эрмитовость, общая по i,j) |
-| `ssh_entry_23` | Theorem | ssh_entry (1/2) 1 2 3 == 1/2 |
-| `ssh_trace_zero` | Theorem | сумма диагонали 0..3 == 0 (бесследовость) |
-| `ssh_boundary` | Theorem | classify_ssh 1 1 = SSHCritical (фазовая граница t1=t2) |
-
-**Key lemmas (deep):**
-
-- **`ssh_hermitian`** - Единственная общая лемма о матрице: ssh_entry t1 t2 i j == ssh_entry t1 t2 j i для ВСЕХ i,j (а не только малых индексов) — эрмитовость 4x4 SSH-гамильтониана. Доказательство — полный перебор destruct i/j по 5 веткам (включая 'overflow' i'). Содержательно честно (симметрия off-diagonal hopping), но это свойство ручной таблицы матричных элементов, не вывод из физической симметрии; матрица фиксирована на 2 ячейки. _(hermitian, matrix, ssh, case-split)_
-- **`same_gap_diff_phase`** - Самое содержательное наблюдение файла: две точки (1/2,1) и (3/2,1) дают РАВНУЮ щель \|t1-t2\|=1/2, но РАЗНЫЕ фазы (Topological vs Trivial). То есть энергетическая щель НЕ является топологическим инвариантом — фазу различает знак t1-t2, а не \|t1-t2\|. Это локальная иллюстрация того, что топологию несёт не метрический зазор, а дискретный порядок; параллель к 'gap не определяет фазу' в condensed-matter, но доказана на двух инстансах. _(gap, invariant, observation, ssh)_
-- **`classify_ssh`** - Несущее реэкспортируемое определение: фаза = знак конкуренции t1 vs t2 через Qlt_bool, три исхода. Это и есть SSH-классификация, на которой стоят EdgeStatesT и TopologySynthesisT. Классически фаза SSH определяется числом намотки / Zak-фазой намотки d(k) по зоне; здесь она сведена к одному сравнению t1<>t2 (верно для стандартной SSH, но это ответ модели, а не вычисление инварианта намотки). _(classification, ssh, reexport, winding)_
-
-**Uniqueness - score 2 (methods).** Аккуратная конечная Q-формализация SSH: классификация фазы, расщеплённое вычисление щели через Qabs, и общая эрмитовость 4x4-гамильтониана перебором; наблюдение 'равная щель — разные фазы'.
-> _Caveat:_ Содержание классическое (SSH, Zak-фаза, закрытие щели). Фаза — сравнение t1<>t2, а не вычисленный инвариант намотки; матрица фиксирована 4x4 на 2 ячейки; 'процесс' декоративен (нет предела). Methods, а не framing: единственное, что выше тривиального инстанса — общая ssh_hermitian (перебор) и наблюдение same_gap_diff_phase. Over-branding: заголовок 'as process'.
 
 ---
 

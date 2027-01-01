@@ -13,7 +13,7 @@
         5 is not a perfect square ⟹ the spectral radius φ is a ROLE-LIMIT (√5). Element foil: the matrix
         [[1,1],[1,1]] (trace 2, det 0, Δ=4=2²) has rational eigenvalues 0,2 — an ELEMENT.
 
-      - Helium configuration-interaction 2×2 (HeCIMatrix.v): trace −1449/256 (he_CI_trace_value :40),
+      - Helium configuration-interaction 2×2 (HeCIMatrix.v, removed on 2027-01-01): trace −1449/256 (he_CI_trace_value :40),
         det 524871/65536 (he_CI_det_value :46), Δ = (H11−H22)²+4H12² = tr²−4det = 117/65536
         (he_CI_disc_value :55). 117 = 9·13 is not a perfect square ⟹ the He CI ground-state energy is a
         ROLE-LIMIT (irrational). This REPLACES the hand-written "117=9·13 so irrational" remark at
@@ -92,11 +92,11 @@ Qed.
 (*  2. Helium CI 2×2 ground state: a ROLE-LIMIT (Δ=117/65536)             *)
 (* ===================================================================== *)
 
-(** He CI invariants (HeCIMatrix.v): trace −1449/256 (:40), det 524871/65536 (:46). *)
+(** He CI invariants (HeCIMatrix.v, removed on 2027-01-01): trace −1449/256 (:40), det 524871/65536 (:46). *)
 Definition heci_tr  : Q := -(1449 # 256).
 Definition heci_det : Q := 524871 # 65536.
 
-(** Δ = tr²−4det = 117/65536  (= he_CI_disc, HeCIMatrix.v:55; 65536 = 256² is a perfect square). *)
+(** Δ = tr²−4det = 117/65536  (= he_CI_disc, HeCIMatrix.v:55, removed on 2027-01-01; 65536 = 256² is a perfect square). *)
 Lemma heci_disc_is_117 : discQ heci_tr heci_det == 117 # 65536.
 Proof. unfold discQ, heci_tr, heci_det. vm_compute. reflexivity. Qed.
 
