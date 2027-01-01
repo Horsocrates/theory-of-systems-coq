@@ -58120,6 +58120,27 @@
  {
   "batch": "audit-part-02",
   "chapter": "02 Натуральные числа/04 Бинарный путь число как количество двоичного выбора.md",
+  "line": 385,
+  "claim": "а в `LandauerFromP4.v` единичный двоичный пол `2 - 1 = 1` вычислен по определению модели: ветвей две ($L2$), зафиксирована одна; цена положительна в точности тогда, когда выбор записан (`floor_positive_iff_choice_recorded`).",
+  "theorem": "floor_positive_iff_choice_recorded",
+  "file": "src/foundation/LandauerFromP4.v",
+  "file_line": 182,
+  "file_num": 1885,
+  "kind": "Theorem",
+  "statement": "Theorem floor_positive_iff_choice_recorded : forall (p : bool) (a : actual), 0 < entropy_cost p <-> step p a true <> step p a false.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2027-01-01",
+  "note": "Запись добавлена 01.01.2027 (ответ автора на вопрос 699-А; исключение 92 из заморозки): имя стоит в новой фразе. Формулировка сверена с файлом: цена положительна в точности тогда, когда два выбора дают два разных настоящих (`step p a true <> step p a false`). Значение пола в файле задано определениями `branches := 2`, `committed := 1`.",
+  "lines": [
+   385
+  ],
+  "file_sha": "377046cbed3fd06310af1b2271eb74b66d4bbd7a"
+ },
+ {
+  "batch": "audit-part-02",
+  "chapter": "02 Натуральные числа/04 Бинарный путь число как количество двоичного выбора.md",
   "line": 437,
   "claim": "Файл `Binarity.v` содержит тип `Side` (с леммами $L2$ / $L3$) и комбинаторные леммы о $2^K$. Слой же *двоичных записей* — определения `Bit`, `BitString`, `bit_length`, `add_bit` и теоремы о длине записи и положительном бинарном счёте — теперь построен поверх него, в отдельном файле `BitString.v`.",
   "theorem": null,
