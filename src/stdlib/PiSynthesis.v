@@ -14,7 +14,6 @@ From ToS Require Import stdlib.PiMachin.
 From ToS Require Import stdlib.PiBBP.
 From ToS Require Import stdlib.PiBasel.
 From ToS Require Import stdlib.PiConvergenceRate.
-From ToS Require Import stdlib.PiConnections.
 
 Open Scope Q_scope.
 

@@ -20,7 +20,7 @@
     general theorem needs a CRT bijection and is left to a later layer.
 
     RELATED: stdlib/GCD.v (coprime), stdlib/Primes.v (is_prime, divides),
-    zeta/MobiusSpin.v (mobius VALUES; multiplicativity not there).
+    zeta/MobiusSpin.v (removed on 2027-01-01) (mobius VALUES; multiplicativity not there).
 
     STATUS: 23 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026

@@ -1,5 +1,5 @@
 (** * ERRAutomorphism.v — Automorphisms of ERR objects: the DISCRETE symmetry is derived,
-       the continuous SU(N) is a POSIT (honest, matching ERRGaugeFunctorSynthesis's note)
+       the continuous SU(N) is a POSIT (honest, matching ERRGaugeFunctorSynthesis's (removed on 2027-01-01) note)
     Elements: ERRAutomorphism (invertible bounded morphism), aut_generator_count
     Roles:    automorphism group of an N-role object = the DISCRETE permutation/relabel group (S_N)
     Rules:    aut_compose_closed, aut_inverse; gauge = automorphism (discrete part only)

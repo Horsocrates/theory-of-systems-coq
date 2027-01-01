@@ -7,7 +7,7 @@
 
     Closes the one borderline of Part XII: the thesis calls a geodesic "the role-
     extremal — the LIMIT OF DISCRETE PATHS", but the existing geodesic file
-    (process/ProcessGeodesic.v) covers the ORBITAL side (Schwarzschild/ISCO/Kepler),
+    (process/ProcessGeodesic.v (removed on 2027-01-01)) covers the ORBITAL side (Schwarzschild/ISCO/Kepler),
     not "shortest path". This file is the Element-side of THAT phrase, over ℚ:
 
       • a path is a finite list of rational points; its length `plen` is the sum of

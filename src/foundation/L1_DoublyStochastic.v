@@ -342,6 +342,6 @@ Qed.
       That step is in no formula of this file: the stationarity is the premise.  Neighbours:
       equal weights with total one are 1/N, under a premise read there as L4,
       EquipartitionFromL4.equipartition_of_undistinguished; the 2x2 case,
-      ConnectionClosesGap.a_row_stochastic_2x2_table_that_keeps_the_uniform_is_doubly_stochastic;
+      ConnectionClosesGap.a_row_stochastic_2x2_table_that_keeps_the_uniform_is_doubly_stochastic (removed on 2027-01-01);
       the table of the fork passes through this theorem in DoublyStochasticForkBridge.v.
    PRICE: all 27 statements are closed under the global context. *)

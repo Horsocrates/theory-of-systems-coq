@@ -404,7 +404,7 @@ Lemma identity_roles_distinct : forall (n nr : nat) (rule : nat -> nat -> bool),
 Proof. intros n nr rule i j Hi Hj H. exact H. Qed.
 
 (** Every nested distinction gives an ERR object.  The definition stood in
-    foundation/ERRGaugeFunctorSynthesis.v until 24.12.2026 and is unchanged;
+    foundation/ERRGaugeFunctorSynthesis.v (removed on 2027-01-01) until 24.12.2026 and is unchanged;
     that file imports it from here. *)
 Definition nd_to_err (nd : NestedDistinction) (depth : nat) : ERRObject :=
   mkERRObj (nd_roles_at nd depth) (nd_roles_at nd depth)

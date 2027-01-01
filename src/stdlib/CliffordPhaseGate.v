@@ -11,7 +11,7 @@
               the T-process; `no_rational_sqrt2` ⟹ it never terminates in an Element
 
     ============ E/R/R разбор: фаза T — это ПРОЦЕСС, не «иррациональное число» =====
-    Ключ (как в FeigenbaumERR.v (removed on 2027-01-01) / AperyConstantERR.v): иррациональное в ToS — это
+    Ключ (как в FeigenbaumERR.v (removed on 2027-01-01) / AperyConstantERR.v (removed on 2027-01-01)): иррациональное в ToS — это
     R-ПРОЦЕСС (полный E/R/R-объект), а НЕ только «Правило, запрещающее Элемент».
     «Иррационально ли оно» — НЕ-ВОПРОС в P4 (FeigenbaumERR): никакой рациональный
     объект НЕ ЕСТЬ точка 45° изначально; есть лишь последовательность приближений.
