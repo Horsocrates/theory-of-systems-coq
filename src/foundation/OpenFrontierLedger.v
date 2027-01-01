@@ -94,7 +94,7 @@ Proof. intro w. split; reflexivity. Qed.
 (*  The Lambda gem: finitization solves divergence, NOT smallness          *)
 (* ===================================================================== *)
 
-(** The O(1) per-mode vacuum bound (1/2, from GravityFinitization.v). *)
+(** The O(1) per-mode vacuum bound (1/2, from GravityFinitization.v, removed on 2027-01-01). *)
 Definition vac_bound : Q := 1 # 2.
 
 (** ★ Finitization SOLVES the divergence: the vacuum density is bounded (finite, <= 1) — the role-limit

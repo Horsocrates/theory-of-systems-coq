@@ -5,7 +5,7 @@
       e^x is a ROLE-LIMIT, never reached by any finite truncation.  Exactly like the surd-Pell convergents
       → √D and nine_raw → 1 (the flagship H1).
 
-    BaryogenesisBoundary.v tagged SphaleronRate → RoleLimit.  Walking it:
+    BaryogenesisBoundary.v (removed on 2027-01-01) tagged SphaleronRate → RoleLimit.  Walking it:
       Rules (L5):  rate = exp(exponent); exp(x) = Σ x^k/k! — an INFINITE sum, a process that does NOT halt.
       Roles (L4):  the exponent E_sph/T is a RATIO (rational ⟹ Element); exp plays the role of the
                    non-terminating process; the partial sums exp_partial play the role of Element approximations.

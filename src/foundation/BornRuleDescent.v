@@ -2,7 +2,7 @@
       RE-DESCRIPTION (a necessary wall) or DERIVABLE from counting/symmetry (a frontier that crosses to Element)?
 
     The Part-F snapshot (ApplicationsAudit.v, removed 2026-12-25) tagged the Born rule "ReDescription".  This descent shows that
-    tag was too coarse: the Born rule SPLITS, exactly like the arrow of time (ArrowGroundingDescent.v).
+    tag was too coarse: the Born rule SPLITS, exactly like the arrow of time (ArrowGroundingDescent.v, removed on 2027-01-01).
 
     -- Rung 1: "p = a function of the amplitude, normalized" is trivial (normalization).  Not the hard part.
 

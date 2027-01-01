@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**421 files / 5457 Qed.** Score distribution: s5=1 / s4=21 / s3=77 / s2=185 / s1=129 / s0=8
+**419 files / 5436 Qed.** Score distribution: s5=1 / s4=21 / s3=77 / s2=184 / s1=128 / s0=8
 
 ---
 
@@ -6786,53 +6786,12 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1333 - `src/stdlib/HolographicBound.v` - score 2 (methods)
-
-**Bekenstein holographic bound + S_BH ∝ M² over Q: monotonicity and concrete saturation checks**
-
-- **Topic.** Defines satisfies_holographic_bound S area := S ≤ bekenstein_entropy(area) on top of HolographicEntropy, proves the Bekenstein entropy is monotone in area, defines a rationalized black-hole entropy S_BH=4πGM² and horizon area A=16πGM², and verifies the bound holds for concrete masses M=1,2.
-- **Role.** Upper layer of the holographic mini-thread. Imports stdlib.HolographicEntropy (reuses bekenstein_entropy and the rationalized constants). Not imported by other files; consumes nothing else.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.HolographicEntropy
-- **E/R/R.** _Elements:_ конкретные массы M (0,1,2,3); площади area; рационализованные константы G=1/100, π=355/113. _Roles:_ энтропия внутренности ≤ энтропия границы (голографический предел); чёрная дыра = насыщающий границу объект; масса → монотонный параметр. _Rules:_ satisfies_holographic_bound S area := S ≤ bekenstein_entropy area; S_BH=4πGM²; A=16πGM²; монотонность по площади через Qmult_le_compat_r; конкретика через lia/vm_compute. _P4:_ голографическая граница = форма границы финитизации: КОНЕЧНАЯ область несёт ограниченную (площадью границы) энтропию; здесь это разрешимо точным рациональным неравенством для каждой конкретной массы — но проверены лишь M=1,2 (Element-инстансы), общая физика континуума не охвачена.
-- **Classical counterpart.** Bekenstein bound (interior entropy bounded by boundary area) and Bekenstein-Hawking black-hole entropy S_BH ∝ M² (Schwarzschild, area ∝ M²). HERE all constants are rationalized (G=1/100, π=355/113) and only the monotone structure + a couple of concrete masses M=1,2,3 are verified — the physical claim itself (real BH thermodynamics) is NOT established, only its rational caricature.
-- **Tags.** holographic, bekenstein, black-hole, entropy, rationalized-constants, physics-instance, over-branding-watch
-
-**Lemmas (14):**
-
-| name | kind | role |
-|---|---|---|
-| `satisfies_holographic_bound` | Definition | S ≤ bekenstein_entropy(area) — голографическое неравенство |
-| `bound_zero_area` | Lemma | пустая система (0,0) удовлетворяет границе |
-| `bekenstein_monotone` | Lemma | ★ a1≤a2 ⟹ энтропия монотонна по площади |
-| `bound_monotone_area` | Lemma | граница сохраняется при росте площади (через Qle_trans) |
-| `bh_entropy` | Definition | энтропия ЧД S_BH=4πGM² (π=355/113, G=1/100) |
-| `bh_entropy_M1` | Lemma | S_BH(1) == 4·(355/113)·(1/100) |
-| `bh_entropy_zero` | Lemma | S_BH(0) == 0 |
-| `bh_entropy_nonneg` | Lemma | m≥0 ⟹ S_BH(m)≥0 |
-| `bh_entropy_M1_lt_M2` | Lemma | S_BH(1)<S_BH(2) (рост по массе) |
-| `bh_entropy_M2_lt_M3` | Lemma | S_BH(2)<S_BH(3) |
-| `bh_horizon_area` | Definition | площадь горизонта A=16πGM² |
-| `bh_bound_M1` | Lemma | ★ S_BH(1) ≤ bekenstein(A(1)) — граница для M=1 |
-| `bh_bound_M2` | Lemma | S_BH(2) ≤ bekenstein(A(2)) — граница для M=2 |
-| `holographic_bound_synthesis` | Theorem | ★ свод: пустая граница + рост S_BH + насыщение для M=1 |
-
-**Key lemmas (deep):**
-
-- **`bekenstein_monotone`** - Структурное ядро: энтропия Бекенштейна S=A/l_P² монотонна по площади (Qmult_le_compat_r на положительный множитель 1/four_G_newton). Несёт смысл голографического принципа «больше площади границы — больше допустимой энтропии», и через bound_monotone_area даёт сохранение голографической границы при росте оболочки. Это единственная общая (forall a1 a2) теорема файла; всё остальное про ЧД — конкретные массы. _(monotone, holographic, bekenstein)_
-- **`bh_bound_M1`** - Демонстрация насыщения: для M=1 рационализованная энтропия ЧД S_BH=4πGM² не превосходит энтропии Бекенштейна её горизонта A=16πGM² — раскрытием всех констант и lia. Честно: это проверка ОДНОГО (плюс M=2) числового инстанса с подставленными π=355/113, G=1/100, а не вывод термодинамики ЧД; коэффициенты 4 и 16 заданы руками, не выведены. _(black-hole, concrete-instance, saturation)_
-
-**Uniqueness - score 2 (methods).** Рационализованная формализация голографической границы и S_BH∝M²: монотонность энтропии Бекенштейна по площади (общая) + конкретная проверка насыщения границы чёрной дырой для M=1,2.
-> _Caveat:_ Bekenstein bound и S_BH∝M² (Schwarzschild) классичны. Здесь G=1/100, π=355/113 — рационализованные подстановки; коэффициенты 4πGM²/16πGM² заданы, не выведены; проверены лишь M=1,2,3. Физическая термодинамика ЧД НЕ установлена — лишь её рациональная карикатура. Риск over-branding: имя ‘holographic bound’ шире доказанного.
-
----
-
 ## #1334 - `src/stdlib/HolographicEntropy.v` - score 2 (new-framing)
 
 **Bekenstein-Hawking entropy S=A/l_P² over Q; the factor 4=2² read as binary distinctions**
 
 - **Topic.** Sets rationalized constants (sphere coefficient 4, G_newton=1/100, four_G_newton=4G=1/25), defines bekenstein_entropy(area)=area/four_G_newton, and proves it is positive-on-positive, additive, area-linear, equals n for n Planck cells, and that the coefficient 4 = 2×2 (binary-distinction reading via DistinctionAsBoundary).
-- **Role.** Base of the holographic mini-thread — bottom layer the other Holographic* files build on. Imports stdlib.DistinctionAsBoundary (reuses info_per_distinction). Reused by HolographicBound (#1333).
+- **Role.** Base of the holographic mini-thread — bottom layer the other Holographic* files build on. Imports stdlib.DistinctionAsBoundary (reuses info_per_distinction). Reused by HolographicBound (#1333). By the code on 2027-01-01: HolographicBound.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.DistinctionAsBoundary
 - **E/R/R.** _Elements:_ рационализованные константы (sphere_area_coefficient=4, G_newton=1/100, four_G_newton=1/25); площадь area; число ячеек n. _Roles:_ энтропия пропорциональна площади/планковской ячейке; коэффициент 4 ← бинарные различения (2 измерения на 2-сфере); каждая планк-ячейка = единица энтропии. _Rules:_ bekenstein_entropy area := area/four_G_newton; аддитивность через field; линейность по площади; entropy_counts_cells: n ячеек → ровно n. _P4:_ энтропия = ПОДСЧЁТ конечных граничных ячеек (entropy_counts_cells: n·four_G_newton ↦ n) — Element-сторона: голографическая информация дискретна и считается точно над Q; коэффициент 4 не подгонка, а 2² от бинарного различения (мост к DistinctionAsBoundary).
@@ -12605,7 +12564,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Отскоковая космология над ℚ: масштабный фактор без сингулярности, a(t)≥a_min**
 
 - **Topic.** Ведущее-порядковое разложение около отскока a(t)=a_min(1+H²t²/2), максимальная температура T_max=1/a_min и плотность ρ_max=3H²/(8·(22/7)·a_min³) над Q; доказано отсутствие сингулярности (a(t)≥a_min), симметрия отскока, монотонное убывание T(a) и положительность T,ρ, плюс конкретные значения.
-- **Role.** Файл applied-cosmology, «Dir 2, File 2 of Quantum Cosmology». Самодостаточен (только Stdlib). Не библиотека; иллюстративная Q-модель отскока с настоящими аналитическими леммами (не vm_compute). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом CosmologySynthesis.
+- **Role.** Файл applied-cosmology, «Dir 2, File 2 of Quantum Cosmology». Самодостаточен (только Stdlib). Не библиотека; иллюстративная Q-модель отскока с настоящими аналитическими леммами (не vm_compute). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом CosmologySynthesis. По коду на 01.01.2027: файл GravityFinitization.v, названный в этой записи, снят из хранилища 01.01.2027.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Lia PeanoNat
 - **E/R/R.** _Elements:_ масштабный фактор a(t), минимум a_min, параметр Хаббла H, время t — всё значения Q; π≈22/7. _Roles:_ bounce_process — роль-процесс эволюции; max_temperature/max_density — роли-наблюдаемые; a_min>0 — роль-пол (нет сингулярности). _Rules:_ a(t)=a_min(1+H²t²/2); a(t)≥a_min; a(-t)=a(t); a1<a2⇒T(a2)<T(a1); 0<a_min⇒0<T,ρ. _P4:_ ключ — Element-пол: a_min>0 ВСЕГДА, поэтому масштабный фактор не достигает 0 — сингулярность (континуумный role-limit, a→0) растворена конечной положительной нижней гранью. T_max=1/a_min конечна именно потому, что a_min не нуль. π заменён рациональным 22/7.
@@ -15797,7 +15756,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Фаза Зака/Берри как топологический инвариант 1D: Zak=π (топ.) / 0 (трив.)**
 
 - **Topic.** Поверх классификатора SSH (classify_ssh из SSHModelT) определяет zak_phase (в единицах π: 1 если топологическая фаза, 0 иначе) и berry_winding (z1−z2); доказывает конкретные значения, инвариантность, устойчивость к малому возмущению и двунаправленную связь Zak=1 ⟺ Topological (рёберные состояния).
-- **Role.** Файл подкаталога stdlib/topology (SSH/Берри-Зак-нить). Импортирует stdlib.topology.SSHModelT (classify_ssh, SSHPhase). Связывает геометрическую фазу с дискретной классификацией SSH; конкретные рациональные параметры димеризации t1,t2. По коду на 26.12.2026: подключается файлом TopologySynthesisT.
+- **Role.** Файл подкаталога stdlib/topology (SSH/Берри-Зак-нить). Импортирует stdlib.topology.SSHModelT (classify_ssh, SSHPhase). Связывает геометрическую фазу с дискретной классификацией SSH; конкретные рациональные параметры димеризации t1,t2. По коду на 26.12.2026: подключается файлом TopologySynthesisT. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Bool ZArith; ToS: stdlib.topology.SSHModelT
 - **E/R/R.** _Elements:_ параметры перескоков t1,t2 : Q; фаза Зака zak_phase : Z (0 или 1); число намотки berry_winding : Z. _Roles:_ zak_phase = роль-инвариант фазы (различает топ./трив. в 1D); berry_winding = разность фаз двух зон (аналог Чёрна). _Rules:_ zak_phase = match classify_ssh с Topological↦1, Trivial/Critical↦0; инвариантность (classify=Topological ⟹ Zak=1) и обратное (Zak=1 ⟹ Topological); устойчивость к сдвигу +(1#8). _P4:_ Фаза Зака здесь — целочисленная (0/1) дискретная метка-роль, вычислимая reflexivity из classify_ssh; «непрерывная» геометрическая фаза квантуется в Z (Element-сторона). Устойчивость = малое рациональное возмущение не меняет метку — конечная разрешимая проверка.
@@ -15838,7 +15797,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Chern number from mass parameter + chiral edge count = |C| (2D QHE phase classification)**
 
 - **Topic.** Определяет chern_number(M):Z как трёхзначное знаковое правило на массовом параметре M (0<M<2->1; -2<M<0->-1; |M|>=2->0) и n_chiral_edge(C)=|C|, затем проверяет оба на конкретных рациональных M и счёт края bulk-boundary.
-- **Role.** Файл подкаталога topology; 2D-сторона кластера топологических фаз. Импортирует только Stdlib (QArith/Qabs/Lqa/Bool/ZArith). Переиспользуется в TopologySynthesisT (synth_chern_classifies); концептуально параллелен SSHModelT (1D). Локально определяет Qlt_bool (та же копия в SSHModelT). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом TopologySynthesisT.
+- **Role.** Файл подкаталога topology; 2D-сторона кластера топологических фаз. Импортирует только Stdlib (QArith/Qabs/Lqa/Bool/ZArith). Переиспользуется в TopologySynthesisT (synth_chern_classifies); концептуально параллелен SSHModelT (1D). Локально определяет Qlt_bool (та же копия в SSHModelT). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом TopologySynthesisT. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Bool ZArith
 - **E/R/R.** _Elements:_ массовый параметр M (рациональное число), число Чженя C:Z, счёт киральных краевых мод (nat). _Roles:_ chern_number — роль-классификатор 2D-фазы (топологическая/тривиальная) по знаку и величине M; n_chiral_edge — роль bulk-boundary (\|C\|). _Rules:_ пороговое правило на M: 0<M<2 => C=1; -2<M<0 => C=-1; иначе 0; край = \|C\| через Z.abs_nat. _P4:_ M пробегает конкретные рациональные точки (1, -1, 3, 1/2, 3/2 ...) — каждый Element-инстанс разрешим vm_compute; классификация = конечный разрез фазовой оси, а не предельный объект. Граница \|M\|=2 (M=2 => C=0) — Element-сторона: достигается и проверяется.
@@ -15883,7 +15842,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Edge-state count from SSH phase (2/0/1) + perturbation robustness via classify_ssh**
 
 - **Topic.** Определяет n_edge_states(t1,t2) диспетчеризацией по SSHModelT.classify_ssh (Topological->2, Trivial->0, Critical->1), затем доказывает направление bulk-boundary в обеих фазах, устойчивость к возмущению (сдвинутый перескок, остающийся топологическим, сохраняет 2 края) и что топология => положительный счёт краёв.
-- **Role.** Стоит над SSHModelT (1D-модель) в цепочке зависимостей; импортирует stdlib.topology.SSHModelT. Переиспользуется в TopologySynthesisT (n_edge_states фигурирует в synth_topo_has_edges, synth_concrete_*). Чистый слой следствий: каждая лемма сводит выход classify_ssh к счёту края.
+- **Role.** Стоит над SSHModelT (1D-модель) в цепочке зависимостей; импортирует stdlib.topology.SSHModelT. Переиспользуется в TopologySynthesisT (n_edge_states фигурирует в synth_topo_has_edges, synth_concrete_*). Чистый слой следствий: каждая лемма сводит выход classify_ssh к счёту края. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Bool Lia; ToS: stdlib.topology.SSHModelT
 - **E/R/R.** _Elements:_ пара амплитуд перескока t1,t2 (рациональные), счёт краевых состояний (nat), сдвиг возмущения delta. _Roles:_ n_edge_states — роль-наблюдаемая bulk-boundary, диспетчеризованная по фазе classify_ssh; topological-фаза = роль-защита краёв от возмущения. _Rules:_ match classify_ssh t1 t2 { Topological=>2 \| Trivial=>0 \| SSHCritical=>1 }; защита: classify_ssh (t1+delta) t2 = Topological => счёт остаётся 2. _P4:_ Защита краёв — НЕ топологическая инвариантность в общем виде, а конечное правило: пока конкретный сдвиг (1/2+1/4=3/4<1) держит фазу Topological (разрешимая проверка), счёт = 2; вне окна — переключение. Element-сторона: каждое t1,t2 — разрешимый разрез, никакого предельного перехода.
@@ -15923,7 +15882,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Quantized Hall conductance sigma_xy = inject_Z C (integer-quantized, additive)**
 
 - **Topic.** Определяет hall_conductance(C:Z):Q := inject_Z C (холловская проводимость в единицах e^2/h равна числу Чженя), затем проверяет целые значения, particle-hole сумму C+(-C)=0, положительность и аддитивность hall_conductance(C1+C2)=сумма.
-- **Role.** Файл подкаталога topology, зависит только от Stdlib. Слой вложения Z->Q, связывающий число Чженя с квантованной наблюдаемой. Переиспользуется в TopologySynthesisT (synth_hall_quantized). Единственная нетривиальная лемма — hall_additive (общая, через inject_Z_plus). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом TopologySynthesisT.
+- **Role.** Файл подкаталога topology, зависит только от Stdlib. Слой вложения Z->Q, связывающий число Чженя с квантованной наблюдаемой. Переиспользуется в TopologySynthesisT (synth_hall_quantized). Единственная нетривиальная лемма — hall_additive (общая, через inject_Z_plus). По коду на 26.12.2026: файлов ToS не подключает; подключается файлом TopologySynthesisT. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027; этот файл теперь никто не подключает.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Bool ZArith Lia
 - **E/R/R.** _Elements:_ число Чженя C:Z, холловская проводимость sigma_xy:Q (в единицах e^2/h). _Roles:_ hall_conductance — роль-наблюдаемая, квантующая проводимость целым C; additivity/particle-hole — структурные роли (гомоморфизм Z->Q). _Rules:_ sigma_xy = inject_Z C (тождественное вложение целого); additivity: hall_conductance (C1+C2) == hall_conductance C1 + hall_conductance C2. _P4:_ Квантование = Element-факт: проводимость пробегает ровно целые значения (inject_Z), каждое разрешимо vm_compute. Никакого континуума промежуточных значений — целочисленность встроена тривиально через тип Z, а не выведена из топологии.
@@ -15961,7 +15920,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **SSH 1D model 'as process': phase by t1<>t2, gap |t1-t2|, 4x4 Hamiltonian (Hermitian, traceless)**
 
 - **Topic.** Определяет классификацию фазы Su-Schrieffer-Heeger classify_ssh (t1<t2->Topological, t1>t2->Trivial, t1=t2->Critical), энергетическую щель ssh_gap=|t1-t2| и конкретный 4x4 off-diagonal SSH-гамильтониан; доказывает классификацию/щель на рациональных инстансах, эрмитовость, нулевой след и наблюдение 'равная щель — разные фазы'.
-- **Role.** Корень 1D-стороны кластера topology (только Stdlib). Поставляет classify_ssh + SSHPhase, переиспользуемые EdgeStatesT (1702) и TopologySynthesisT (1705). Определяет Qlt_bool локально (та же копия в ChernNumberT). Леммы о 4x4-матрице (эрмитовость, бесследовость) и расщепление щели — содержательная часть.
+- **Role.** Корень 1D-стороны кластера topology (только Stdlib). Поставляет classify_ssh + SSHPhase, переиспользуемые EdgeStatesT (1702) и TopologySynthesisT (1705). Определяет Qlt_bool локально (та же копия в ChernNumberT). Леммы о 4x4-матрице (эрмитовость, бесследовость) и расщепление щели — содержательная часть. По коду на 01.01.2027: файл TopologySynthesisT.v, названный в этой записи, снят из хранилища 01.01.2027.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Bool
 - **E/R/R.** _Elements:_ амплитуды перескока t1,t2 (рациональные); записи 4x4 SSH-гамильтониана ssh_entry i j; энергетическая щель. _Roles:_ classify_ssh — роль-классификатор 1D-фазы по конкуренции t1 vs t2; SSHPhase (Topological/Trivial/SSHCritical) — три роли-фазы; ssh_entry — роль матричного элемента (off-diagonal hopping). _Rules:_ t1<t2 => Topological; t1>t2 => Trivial; t1=t2 => SSHCritical; щель = \|t1-t2\|; эрмитовость H_ij == H_ji; trace = 0. _P4:_ Заголовок зовёт модель 'процессом', но фактическое содержание — конечная 4x4-матрица на конкретных рациональных t1,t2 (Element-инстансы, vm_compute). 'Процесс' здесь декоративен: нет предельной последовательности зон/размеров — лишь фиксированная 2-ячеечная цепь. same_gap_diff_phase = наблюдение, что щель НЕ определяет фазу (две точки с равной щелью 1/2, разные фазы).
@@ -16004,44 +15963,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Аккуратная конечная Q-формализация SSH: классификация фазы, расщеплённое вычисление щели через Qabs, и общая эрмитовость 4x4-гамильтониана перебором; наблюдение 'равная щель — разные фазы'.
 > _Caveat:_ Содержание классическое (SSH, Zak-фаза, закрытие щели). Фаза — сравнение t1<>t2, а не вычисленный инвариант намотки; матрица фиксирована 4x4 на 2 ячейки; 'процесс' декоративен (нет предела). Methods, а не framing: единственное, что выше тривиального инстанса — общая ssh_hermitian (перебор) и наблюдение same_gap_diff_phase. Over-branding: заголовок 'as process'.
-
----
-
-## #1705 - `src/stdlib/topology/TopologySynthesisT.v` - score 1 (exposition)
-
-**Topological-phase synthesis: SSH phase <-> Zak <-> edges <-> Chern/Hall agree (on instances)**
-
-- **Topic.** Верхнеуровневый агрегатор: доказывает, что инварианты кластера согласованы — SSH Topological <-> Zak=1, => счёт края 2, Zak<->края, плюс квантование Chern/Hall — частью как би-импликации через импортированные леммы, частью на конкретных точках (1/2,1) и (3/2,1).
-- **Role.** Капстоун/лист подкаталога topology; импортирует всех соседей (SSHModelT, EdgeStatesT, ChernNumberT, HallConductanceT, BerryPhaseT). НЕ добавляет новых определений — каждая теорема компонует импортированные леммы (zak_topological_invariant, zak_edge_connection, edge_determines_nontrivial, bulk_edge_topo, same_gap_diff_phase и т.д.).
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa Bool ZArith Lia; ToS: stdlib.topology.SSHModelT; ToS: stdlib.topology.EdgeStatesT; ToS: stdlib.topology.ChernNumberT; ToS: stdlib.topology.HallConductanceT; ToS: stdlib.topology.BerryPhaseT
-- **E/R/R.** _Elements:_ конкретные пары (1/2,1) топологическая и (3/2,1) тривиальная; числа Чженя, значения проводимости. _Roles:_ разные инварианты (фаза SSH, Zak-фаза, краевой счёт, число Чженя, проводимость) — роли-свидетели ОДНОЙ фазы; синтез = роль-согласование (все согласны). _Rules:_ SSH Topological <-> Zak=1; Zak=1 => edges=2; Trivial => edges=0 ∧ Zak=0; равная щель не мешает разным фазам. _P4:_ Согласие инвариантов доказано частью как би-импликации (через импортированные zak_edge_connection / zak_topological_invariant), частью на двух конкретных Element-точках (synth_concrete_*). 'Grand synthesis' заголовка — композиция чужих лемм, без новой структуры; согласие = то, что все инварианты определены через одну и ту же classify_ssh/zak_phase, а не независимо выведены и затем совпали.
-- **Classical counterpart.** Эквивалентность топологических инвариантов и bulk-boundary correspondence: Zak-фаза <-> число намотки <-> защищённые краевые моды для SSH; число Чженя <-> проводимость Холла для 2D (TKNN/Hatsugai). Отличие: согласие здесь не выведено из независимых спектральных вычислений — инварианты определены через общую classify_ssh/zak_phase, так что когерентность встроена; Chern/Hall в синтез входят лишь как отдельные инстансные проверки, не в би-импликацию с SSH/Zak.
-- **Tags.** topology, synthesis, ssh, zak, chern, hall, bulk-boundary, exposition, capstone, finite-instance
-
-**Lemmas (10):**
-
-| name | kind | role |
-|---|---|---|
-| `synth_topo_has_edges` | Theorem | SSH Topological => краевой счёт > 0 (через edge_determines_nontrivial) |
-| `synth_topo_has_zak` | Theorem | SSH Topological => zak_phase = 1 (через zak_topological_invariant) |
-| `synth_zak_determines_ssh` | Theorem | zak_phase = 1 => SSH Topological (обратное, через zak_edge_connection) |
-| `synth_triv_nothing` | Theorem | Trivial => edges=0 ∧ zak_phase=0 (обе тривиальности вместе) |
-| `synth_concrete_topo` | Theorem | ★ (1/2,1): Topological ∧ edges=2 ∧ Zak=1 (полное согласие на инстансе) |
-| `synth_concrete_triv` | Theorem | ★ (3/2,1): Trivial ∧ edges=0 ∧ Zak=0 |
-| `synth_hall_quantized` | Theorem | hall_conductance 1==1 ∧ hall_conductance 0==0 (квантование на инстансе) |
-| `synth_chern_classifies` | Theorem | chern_number 1=1 ∧ chern_number(-1)=-1 ∧ chern_number 3=0 |
-| `synth_gap_not_enough` | Theorem | ★ равная щель (1/2) при Topological(1/2,1) vs Trivial(3/2,1) (щель не инвариант) |
-| `synth_zak_edge_agree` | Theorem | zak_phase=1 => edges=2 (Zak и край согласованы, через zak_edge_connection+bulk_edge_topo) |
-
-**Key lemmas (deep):**
-
-- **`synth_zak_edge_agree`** - Наиболее содержательная би-связка: из Zak-фазы=1 следует ровно 2 краевых состояния — композиция zak_edge_connection (Zak=>фаза) и bulk_edge_topo (фаза=>край). Это и есть bulk-boundary в форме 'объёмный инвариант Zak <-> краевой счёт', но обе стороны определены через одну classify_ssh, поэтому согласие структурно гарантировано определениями, а не выведено из независимых вычислений спектра. Классически — теорема о соответствии Zak↔края (защищённые моды); здесь — согласованность общих определений. _(bulk-boundary, zak, edge, agreement)_
-- **`synth_concrete_topo`** - Капстоун-инстанс: одна точка (t1=1/2,t2=1) одновременно Topological ∧ 2 края ∧ Zak=1 — все инварианты согласны. Доказательство — split; simpl; reflexivity (чистое вычисление). Демонстрирует когерентность кластера на конкретном Element-разрезе, но это пример, а НЕ общая теорема эквивалентности всех инвариантов; обобщение даёт synth_zak_determines_ssh лишь для SSH<->Zak<->edges, без Chern/Hall в би-импликации. _(instance, agreement, capstone-demo)_
-- **`synth_gap_not_enough`** - Перенос наблюдения same_gap_diff_phase (SSHModelT) на уровень синтеза: равная щель \|t1-t2\|=1/2, но Topological vs Trivial — значит метрический зазор НЕ достаточен для классификации, нужен дискретный (топологический) инвариант. Это самое 'физически осмысленное' утверждение файла, но всё ещё на двух точках; идейно созвучно теме репо (роль-граница дискретна), хотя здесь не связано явно с границей финитизации. _(gap, invariant, observation)_
-
-**Uniqueness - score 1 (exposition).** Сводный экспозиционный капстоун кластера: все топологические инварианты (фаза SSH, Zak, край, Чжень, Холл) согласованно классифицируют фазу, показано как би-импликации SSH<->Zak<->edges плюс инстансы (1/2,1)/(3/2,1).
-> _Caveat:_ Нового содержания НЕТ (0 определений) — чистая композиция импортированных лемм. Согласие инвариантов структурно встроено (все через classify_ssh/zak_phase), не выведено из независимых спектров; Chern/Hall входят лишь инстансами, не в би-импликацию. 'Grand synthesis' в заголовке — over-branding: это согласованность определений на двух точках, а не теорема эквивалентности инвариантов.
 
 ---
 

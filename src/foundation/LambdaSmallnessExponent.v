@@ -50,7 +50,7 @@
     CORRECTION (see LambdaLevelInversionError.v): the arithmetic below (122 = 2·61, etc.) is correct, but
     the CLAIM to "derive the smallness" overreached.  The exponent p=2 comes from the present-epoch relation
     Lambda~H0^2 (Friedmann) re-expressed via the bridge — a SNAPSHOT (re-expression of the observed value),
-    not a forward derivation.  Read DYNAMICALLY it is refuted (LambdaRunningVacuumBound.v) because it inverts
+    not a forward derivation.  Read DYNAMICALLY it is refuted (LambdaRunningVacuumBound.v, removed on 2027-01-01) because it inverts
     the content/Rule dependency: rho_Lambda has Role w=-1 (p=-rho, VacuumIsAntigravity.v), so rho_Lambda is
     CONST over history, not ∝ 1/K^2.  Honest status: the smallness remains a FREE MAGNITUDE (OpenFrontierLedger.v).
 

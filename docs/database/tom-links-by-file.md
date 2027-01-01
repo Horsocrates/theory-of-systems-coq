@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 737; записей с файлом: 9195.**
+**Файлов формализации, названных в проверенных главах: 736; записей с файлом: 9194.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -271,7 +271,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2204 | `src/foundation/RationalSpectrumDecidable.v` | 9 | 4 | 0 |
 | 1889 | `src/foundation/RecordingFromP4.v` | 2 | 1 | 0 |
 | 1890 | `src/foundation/RecordingIsBedrock.v` | 1 | 1 | 0 |
-| 1891 | `src/foundation/RecordingVsDeterminacy.v` | 1 | 1 | 0 |
 | 1856 | `src/foundation/RoleLimitLadder.v` | 42 | 12 | 0 |
 | 1913 | `src/foundation/RoleLimitSpecies.v` | 1 | 1 | 0 |
 | 1933 | `src/foundation/SequentialOrderP4.v` | 17 | 2 | 0 |
@@ -5965,14 +5964,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | `history` (63) | Definition | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 399 | верно | упоминание имени (Definition); проверено существование |
-
----
-
-## #1891 — `src/foundation/RecordingVsDeterminacy.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | II.4 Бинарный путь число как количество двоичного выбора, стр. 385 | верно | упоминание файла; проверено существование |
 
 ---
 

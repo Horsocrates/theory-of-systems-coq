@@ -258,37 +258,6 @@
     "notes": "09.12.2026 (аудит foundation, шаг 40, слово автора «Все А»: 216-а, 220-а): слова приведены к формулам на 48 строках. Что держат формулы: time_step := nat, initial_moment := 0; no_before_initial, time_goes_forward, no_time_cycles, no_negative_time — свойства натурального ряда, верные для индекса любого процесса, постоянного тоже. entropy t := t: entropy_increases — t < S t; second_law — t1 ≤ t2 → t1 ≤ t2 (second_law_is_the_order_of_steps); thermodynamic_arrow повторяет entropy_increases под вторым именем. has_arrow P — «значения на двух соседних шагах различны»; направление не читается: процесс и он же с обратным знаком проходят проверку вместе (has_arrow_does_not_read_the_direction). distinction_creates_arrow отбрасывает посылку (intros _); заключение — vacuum_has_arrow (cc_process 0 и cc_process 1 различны, вписанная формула VacuumNecessity.v); посылка «различение дано» верна и для постоянного процесса, а стрелы у него нет (a_distinction_does_not_give_an_arrow_of_a_constant_process; посылка записана как inhabited Distinction) — какой процесс дан, данные. arrows_agree — два вычисления (0 < 1 и cc_process 1 < cc_process 0), одно растёт, другое убывает, формулы их не связывают. AsymmetricDistinction.v подключён и ни в одно доказательство не входит. С содержанием счёт различений стоит на деревьях: вдоль истории, растущей различениями, число частей не убывает (parts_never_decrease_along_a_history_of_distinctions; в новом разделе подключён foundation/DistinctionGrowth.v), шаг добавляет ровно одну часть и назад не идёт. Что время есть последовательность различений и что стрела читается с асимметрии различения — чтение комментариев; в формулах файла направление — порядок nat. Слова «dissolves», «cannot be reversed without destroying both sides» заменены. Счётчик arrow_theorem_count 16 → 20. Qed 16 → 20, все 20 — «Closed under the global context». Поля topic, role, classical_counterpart, uniqueness этой карточки описывают прежнее чтение и ждут слова автора."
   },
   {
-    "num": 170,
-    "path": "src/foundation/ArrowGroundingDescent.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No direct counterpart — an internal 'descent' file separating what is grounded (entropy direction) from what is not (the sign convention), honest about the gap.",
-    "title": "Arrow grounding descent over Q: what is grounded vs posited in the arrow",
-    "topic": "A generation count with monotone arrow, a trajectory where direction is not the sign, generations up but entropy down, a peak start giving no increase, an arrow-aspect/grounding split, and the honest split of what is grounded.",
-    "role": "Honesty/descent leaf for the arrow of time (separates grounded from posited). Uses local section hypothesis (discharged), axioms=0. Self-contained.",
-    "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith, Lia, List"],
-    "err": {
-      "elements": "счётчик поколений; траектория; пик.",
-      "roles": "обоснование = роль; аспект стрелы vs обоснование = разделение.",
-      "rules": "direction_not_sign; peak_start_no_increase; aspect_grounding/the_split.",
-      "p4": "конечный счётчик (Element); ЧЕСТНО разделяет обоснованное (направление энтропии) и постулированное (знак)."
-    },
-    "lemmas": [
-      {"name": "gen_count/gen_arrow_monotone/W_traj/direction_not_sign/gen_up_but_entropy_down/peak/low_start_has_room/peak_start_no_increase", "kind": "Definition/Lemma", "role": "траектория, направление≠знак"},
-      {"name": "ArrowAspect/Grounding/aspect_grounding/the_split/arrow_grounding_descent", "kind": "Inductive/Definition/Lemma/Theorem", "role": "★ разделение обоснованного и постулированного"}
-    ],
-    "key_lemmas": [
-      {"name": "the_split", "analysis": "ЧЕСТНОЕ разделение: что в стреле времени обосновано (направление энтропии) vs постулировано (знаковая конвенция). gen_up_but_entropy_down показывает, что направление ≠ знак. Образец калибровки. Использует локальную секционную гипотезу (разряжается), не глобальную аксиому.", "tags": ["honesty", "grounding", "descent", "arrow"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Спуск-обоснование стрелы над Q: разделяет обоснованное направление энтропии и постулированный знак (честная калибровка).",
-      "caveat": "Внутренний honesty-файл; собственного результата нет, ценность — в разделении обоснованного/постулированного."
-    },
-    "tags": ["foundation", "honesty", "arrow", "descent", "exposition"]
-  },
-  {
     "num": 171,
     "path": "src/foundation/AsymmetricDistinction.v",
     "cluster": "foundation",
@@ -394,37 +363,6 @@
     },
     "tags": ["foundation", "background-independence", "relational", "new-framing"],
     "notes": "09.12.2026 (аудит foundation, шаг 43, слово автора «Все А - делай»: 232-а): слова приведены к формулам на 23 строках. Что держат формулы: interval_card lo hi := hi - lo - 1 — вычитание двух чисел, geometry_from_order и geometry_tracks_order — два его значения (3, и 3 <> 1); metric — скалярное произведение на Q^3 с заданными коэффициентами 1, 1, 1: симметрично, два значения различны, не постоянная функция. Добавлено четыре утверждения: interval_card_is_the_count_of_points_strictly_between (вычитание равно числу положений строго между двумя данными), the_two_interval_cards_coincide (мост: это счёт файла CausalOrderGeometry.v; файл подключён без Import, только для этого утверждения), a_shift_of_both_positions_leaves_the_count (сдвиг обоих положений счёта не меняет), every_nonzero_fixed_form_is_not_a_constant (всякая форма с заданными заранее коэффициентами, не всеми нулевыми, тоже не постоянная функция: relational_not_fixed_background не отличает скалярное произведение от формы, заданной заранее). Счёт и скалярное произведение формулой не связаны: стоят рядом. Тезис «метрика (Правило) строится из Ролей и не задана до них (L5, P4)» назван чтением; Роли, Правила, L5 и P4 в формулы файла не входят. Файл над nat и Q; слов «геометрия из порядка» формулой держит только счёт между двумя положениями. Имена прежних утверждений не менялись. 24.12.2026 (ответ автора на вопрос 597-А): связка `the_two_interval_cards_coincide` перенесена в `src/foundation/CausalOrderGeometry.v` без изменений; файл подключает только стандартную библиотеку; доказательств 9."
-  },
-  {
-    "num": 174,
-    "path": "src/foundation/BaryogenesisBoundary.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Baryogenesis quantities (Jarlskog, sphaleron rate) are standard; NEW is the ToS framing that classifies which are element-derived vs role-limit ('two finitization walls'), an honest boundary audit.",
-    "title": "Baryogenesis boundary over Q: element-derived vs role-limit (two walls)",
-    "topic": "An open box and boundary-kind classifier, the Jarlskog value and sphaleron as role-limits, departure as a different arena, counting role-limits, two finitization walls, a box-status with all-element-derived vs Jarlskog/sphaleron element-derived.",
-    "role": "Baryogenesis-boundary leaf (honest element/role-limit audit, vein-A-flavoured). By the code on 2026-12-26: imports EtaFromLattice and SphaleronWinding.",
-    "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List, Arith, Lia, ZArith, QArith, Lqa", "ToS: foundation.EtaFromLattice", "ToS: foundation.SphaleronWinding"],
-    "err": {
-      "elements": "величины бариогенезиса (Jarlskog, сфалерон); статусы.",
-      "roles": "граница = роль-классификатор (element-derived vs role-limit).",
-      "rules": "jvalue_role_limit; two_finitization_walls; all_element_derived.",
-      "p4": "конечная классификация (Element); ДВЕ стены финитизации — что выводимо как Element vs остаётся role-limit (честный аудит)."
-    },
-    "lemmas": [
-      {"name": "OpenBox/BoundaryKind/boundary_kind/jvalue_role_limit/sphaleron_role_limit/departure_different_arena/is_role_limit/n_role_limits/two_finitization_walls", "kind": "Inductive/Definition/Lemma", "role": "★ две стены финитизации"},
-      {"name": "BoxStatus/box_status/all_element_derived/jvalue_element_derived/sphaleron_element_derived/baryogenesis_boundary", "kind": "Record/Definition/Lemma/Theorem", "role": "статусы element-derived"}
-    ],
-    "key_lemmas": [
-      {"name": "two_finitization_walls", "analysis": "Честный аудит границы бариогенезиса: классифицирует величины на element-derived (вычислимы) vs role-limit (предельны) — «две стены финитизации». Та же вена-A логика (разрешимая граница Element/role-limit), применённая к физике, с честной фиксацией пределов.", "tags": ["baryogenesis", "finitization-boundary", "element-role-limit", "vein-A"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "new-framing",
-      "claim": "Граница бариогенезиса над Q: классификация величин element-derived vs role-limit (две стены финитизации) — честный аудит, что выводимо.",
-      "caveat": "Величины бариогенезиса (Jarlskog/сфалерон) стандартны; вклад — ToS-классификация границы Element/role-limit, не новая физика."
-    },
-    "tags": ["foundation", "baryogenesis", "finitization-boundary", "vein-A", "new-framing"]
   },
   {
     "num": 175,
@@ -1553,40 +1491,6 @@
     "tags": ["foundation", "depth-fixpoint", "gauge-group", "over-branded", "methods"]
   },
   {
-    "num": 215,
-    "path": "src/foundation/DepthThreeNecessity.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No classical counterpart — a ToS argument that nesting depth must be exactly 3 (for matter/CP/3 generations), with the gauge group from minimality (SM-from-distinction OVER-BRANDED).",
-    "title": "Depth-three necessity over Q: depth exactly 3 for matter, CP, 3 generations",
-    "topic": "Depth sufficient for matter (depths 1/2 insufficient, 3 sufficient), CP requires depth 3, depth bounded by terminal, SM depth is 3, depth exactly three (minimum sufficient), the gauge group unique from minimality, repetition kills uniqueness, three generations from depth 3, and depth 3 enables CP.",
-    "role": "Distinction->SM leaf (depth-3 necessity). SM-from-distinction OVER-BRANDED. By the code on 2026-12-26: imports Distinction, DistinctionRepetition, GenerationsFromL4 and NestedDistinction.",
-    "qed": 16, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, PeanoNat, List", "ToS: foundation.Distinction", "ToS: foundation.NestedDistinction", "ToS: foundation.GenerationsFromL4", "ToS: foundation.DistinctionRepetition"],
-    "err": {
-      "elements": "глубина вложенности; материя/CP/поколения.",
-      "roles": "глубина-3 = роль-необходимость (материя, CP, 3 поколения).",
-      "rules": "depth_exactly_three; cp_requires_depth3; three_gen_from_depth3.",
-      "p4": "конечная глубина (Element); глубина=3 как минимум для материи/CP; SM-from-distinction OVER-BRANDED."
-    },
-    "lemmas": [
-      {"name": "depth_sufficient_for_matter/depth_1_insufficient/depth_2_insufficient/depth_3_sufficient/cp_requires_depth3/depth_bounded_by_terminal/sm_depth_bounded/sm_depth_is_3/terminal_stops_nesting", "kind": "Definition/Lemma", "role": "глубина-3 достаточна, 1/2 нет"},
-      {"name": "depth_exactly_three/depth_3_is_minimum_sufficient/gauge_group_unique/_from_minimality/repetition_kills_uniqueness/three_gen_from_depth3/depth3_enables_cp/depth_three_necessity_summary/_count", "kind": "Theorem", "role": "★ глубина ровно 3, 3 поколения, CP"},
-      {"name": "gauge_structure_from_231", "kind": "Theorem", "role": ""},
-      {"name": "gauge_group_not_forced", "kind": "Theorem", "role": ""},
-      {"name": "gauge_group_from_minimality", "kind": "Theorem", "role": ""}
-    ],
-    "key_lemmas": [
-      {"name": "depth_exactly_three", "analysis": "Аргумент, что глубина вложенности должна быть РОВНО 3 (1/2 недостаточны для материи, 3 даёт CP и 3 поколения) над Q. SM-from-distinction OVER-BRANDED: «необходимость» опирается на встроенные пороги достаточности, а не выводит их независимо.", "tags": ["depth-three", "necessity", "3-generations", "over-branded"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Необходимость глубины-3 над Q: глубина ровно 3 для материи/CP/3 поколений, калибровка из минимальности.",
-      "caveat": "Пороги достаточности встроены; SM-from-distinction OVER-BRANDED, не независимый вывод."
-    },
-    "tags": ["foundation", "depth-three", "over-branded", "methods"]
-  },
-  {
     "num": 216,
     "path": "src/foundation/DerivedVsNumerological.v",
     "cluster": "foundation",
@@ -2043,7 +1947,7 @@
     "classical_counterpart": "No classical counterpart — a ToS argument that the minimal non-repeating nested distinction has depth-2 structure 3-2-1 giving the SM '321', uniquely (SM-from-distinction OVER-BRANDED).",
     "title": "Distinction repetition: the constraints admit [2,4,1]; [2,3,1] under one more premise (the total 6 = the least is taken)",
     "topic": "Repeats-at / no-repetition, SM no repetition, minimal ND, SM is minimal, nontrivial depth, depth-2/3 nontrivial/terminal, the minimal depth-2 is 3, uniqueness 321 (strong), SM total is 6, SM unique minimal, all different, and uniqueness gives generators.",
-    "role": "Distinction->SM file (321 from minimal distinction). SM-from-distinction OVER-BRANDED. By the code on 2026-12-26: imports Distinction, ERRFromDistinction, GaugePositReduction, LawsFromDistinction and NestedDistinction; imported by DepthThreeNecessity.",
+    "role": "Distinction->SM file (321 from minimal distinction). SM-from-distinction OVER-BRANDED. By the code on 2026-12-26: imports Distinction, ERRFromDistinction, GaugePositReduction, LawsFromDistinction and NestedDistinction; imported by DepthThreeNecessity. By the code on 2027-01-01: DepthThreeNecessity.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.",
     "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, PeanoNat, List", "ToS: foundation.Distinction", "ToS: foundation.NestedDistinction", "ToS: foundation.LawsFromDistinction", "ToS: foundation.ERRFromDistinction", "ToS: foundation.GaugePositReduction"],
     "err": {
@@ -2213,37 +2117,6 @@
     "tags": ["foundation", "LPO", "dynamic-boundary", "MCT", "vein-A", "new-framing"]
   },
   {
-    "num": 235,
-    "path": "src/foundation/DynamizedGaugeHierarchy.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No classical counterpart — a ToS argument that the gauge hierarchy is an element-finite (terminating, bounded) flow whose flux telescopes (SM-from-distinction OVER-BRANDED).",
-    "title": "Dynamized gauge hierarchy over Q: gauge is an element-finite flow",
-    "topic": "Gauge roles/generators, gauge terminates, is-element-finite, gauge bounded, gauge not monotone, total roles/generators, a gauge flux that telescopes, and the flux total.",
-    "role": "Distinction->SM leaf (gauge hierarchy as element-finite flow). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
-    "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, Lqa"],
-    "err": {
-      "elements": "калибровочная иерархия (роли/генераторы); поток flux.",
-      "roles": "калибровка = роль-поток (терминирующий, ограниченный = Element).",
-      "rules": "gauge_is_element_finite; gauge_flux_telescopes; gauge_terminates.",
-      "p4": "конечная калибровочная иерархия (Element); калибровка = element-finite поток (терминирует); SM-framing OVER-BRANDED."
-    },
-    "lemmas": [
-      {"name": "gauge_roles/gauge_gens/gauge_terminates/is_element_finite/gauge_is_element_finite/gauge_bounded/gauge_not_monotone", "kind": "Definition/Lemma", "role": "★ калибровка = element-finite поток"},
-      {"name": "gauge_total_roles/gauge_total_gens/gauge_flux/gauge_flux_telescopes/gauge_flux_total/dynamized_gauge_hierarchy", "kind": "Lemma/Definition/Theorem", "role": "поток flux телескопирует"}
-    ],
-    "key_lemmas": [
-      {"name": "gauge_is_element_finite", "analysis": "Калибровочная иерархия — element-finite поток (терминирует, ограничен), её flux телескопирует над Q. Применяет вену-A классификацию потоков (Element-finite) к калибровке. SM-from-distinction OVER-BRANDED.", "tags": ["gauge-hierarchy", "element-finite", "telescopes", "over-branded"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Динамизированная калибровочная иерархия над Q: калибровка = element-finite поток (терминирует, ограничен), flux телескопирует.",
-      "caveat": "Внутренняя ToS-конструкция; SM-from-distinction OVER-BRANDED, не вывод калибровки."
-    },
-    "tags": ["foundation", "gauge-hierarchy", "over-branded", "methods"]
-  },
-  {
     "num": 236,
     "path": "src/foundation/EinsteinRuleElementCoupling.v",
     "cluster": "foundation",
@@ -2275,44 +2148,13 @@
     "tags": ["foundation", "einstein", "gravity", "ERR", "methods"]
   },
   {
-    "num": 240,
-    "path": "src/foundation/EquipartitionBedrock.v",
-    "cluster": "foundation",
-    "classical_counterpart": "The principle of indifference / equipartition (uniform over indistinguishable sectors) is classical; NEW is the HONEST framing that it rests on explicit posits (indistinguishability, equivariance) that 'shadow' L1/L2/P1.",
-    "title": "Equipartition bedrock over Q: equipartition rests on honest posits shadowing the laws",
-    "topic": "An equal-pair uniform, sectors partition, an indistinguishability posit, an equivariance posit, indifference opened/grounded (two parts), sectors/locality posits, reference opened/grounded, an ERR-law atom, equivariance shadows L2, locality shadows P1, and atoms are framework-affine.",
-    "role": "Honesty/bedrock leaf for equipartition (explicit posits). By the code on 2026-12-26: imports GaugePositReduction and KappaPositReduction.",
-    "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lqa, Arith, Lia", "ToS: foundation.GaugePositReduction", "ToS: foundation.KappaPositReduction"],
-    "err": {
-      "elements": "секторы; постулаты (неразличимость, эквивариантность).",
-      "roles": "равнораспределение = роль на ЯВНЫХ постулатах, «тенящих» L1/L2/P1.",
-      "rules": "indistinguishability_posit; equivariance_shadows_L2; locality_shadows_P1.",
-      "p4": "конечные секторы (Element); ЧЕСТНО: равнораспределение опирается на явные постулаты (тени законов), не чистый вывод."
-    },
-    "lemmas": [
-      {"name": "equal_pair_uniform/sectors_partition/indistinguishability_posit/equivariance_posit/indifference_opened/_grounded/_two_parts/sectors_posit/locality_posit/reference_opened/_grounded/_two_parts", "kind": "Lemma/Definition", "role": "постулаты равнораспределения"},
-      {"name": "ERRLaw/Atom/atom_shadows/equivariance_shadows_L2/locality_shadows_P1/atoms_are_framework_affine/equipartition_bedrock", "kind": "Inductive/Definition/Lemma/Theorem", "role": "★ постулаты «тенят» L2/P1 (честно)"}
-    ],
-    "key_lemmas": [
-      {"name": "equivariance_shadows_L2", "analysis": "ЧЕСТНО: равнораспределение/принцип безразличия опирается на ЯВНЫЕ постулаты (неразличимость, эквивариантность), которые «тенят» (shadow) законы L2/P1 — не выводятся, а постулируются как framework-affine атомы над Q. Образец калибровки: вскрывает, на чём держится равнораспределение.", "tags": ["honesty", "equipartition", "posits", "shadows-laws"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Основание равнораспределения над Q: равнораспределение опирается на явные постулаты (неразличимость/эквивариантность), «тенящие» L2/P1 — честная фиксация оснований.",
-      "caveat": "Принцип безразличия классичен; ценность — честное вскрытие постулатов (тени законов), не новый результат."
-    },
-    "tags": ["foundation", "honesty", "equipartition", "methods"]
-  },
-  {
     "num": 241,
     "path": "src/foundation/EquipartitionRule.v",
     "cluster": "foundation",
     "classical_counterpart": "Equipartition fixing a uniform quantum weight (and kappa, sin^2 multiples) is the principle of indifference applied; NEW is the HONEST framing that the DOF rule rests on two posits (indifference, reference).",
     "title": "Equipartition rule over Q: kappa forced by indifference (two honest posits)",
     "topic": "Equipartition quantum, weight forced, equipartition normalizes, kappa is quantum, sin^2 is a multiple, metric-4 nonzero, kappa forced by indifference, an indifference posit and a reference posit, and the DOF rule just/grounded (two parts).",
-    "role": "Honesty leaf for the equipartition/DOF rule (two posits). sin^2 context OVER-BRANDED. By the code on 2026-12-26: imports GaugePositReduction and KappaPositReduction.",
+    "role": "Honesty leaf for the equipartition/DOF rule (two posits). sin^2 context OVER-BRANDED. By the code on 2026-12-26: imports GaugePositReduction and KappaPositReduction. By the code on 2027-01-01: EquipartitionBedrock.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia", "ToS: foundation.GaugePositReduction", "ToS: foundation.KappaPositReduction"],
     "err": {
@@ -2687,7 +2529,7 @@
     "classical_counterpart": "That CP requires 3 generations (Jarlskog nonzero) and the baryon asymmetry eta follows from it as a transport asymmetry is standard; here a rational instance.",
     "title": "Eta from lattice over Q: baryon eta from the Jarlskog transport asymmetry",
     "topic": "Local CP phases, CP phase exists/derived, two-gen no CP, three-gen one CP, a Jarlskog estimate (positive, decreasing), eta from Jarlskog (positive derived), and eta as a transport asymmetry.",
-    "role": "Baryogenesis file (eta from Jarlskog). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by BaryogenesisBoundary, BaryogenesisTransport, CPMagnitudeDescent and SakharovERR.",
+    "role": "Baryogenesis file (eta from Jarlskog). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by BaryogenesisBoundary, BaryogenesisTransport, CPMagnitudeDescent and SakharovERR. By the code on 2027-01-01: BaryogenesisBoundary.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, ZArith, Lqa"],
     "err": {
@@ -2980,7 +2822,7 @@
     "classical_counterpart": "No classical counterpart — an HONEST posit-reduction showing the gauge group rests on three posits (L1, L4, reflexive) after the minimal depth-2 derivation.",
     "title": "Gauge posit reduction: [2,3,1] is unique under three named premises, each needed; the posit tree is hand-written",
     "topic": "A depth-3 decomposition, genuine distinction, no-repeat-binary, primary binary, is-minimal, L4 minimal level-1, reflexive terminal, the minimal level-1 is 3, gauge unique, SM f/primary/reflexive/L4, generators, three posits (L1/L4/reflexive), and gauge just/grounded.",
-    "role": "Honesty/posit-reduction file for the gauge group. Self-contained. By the code on 2026-12-26: no ToS imports; imported by 9 files, among them ChargeLatticeTheory, DimensionPositReduction, DistinctionRepetition, EquipartitionBedrock, EquipartitionRule, GaugeFromDistinctionSynthesis.",
+    "role": "Honesty/posit-reduction file for the gauge group. Self-contained. By the code on 2026-12-26: no ToS imports; imported by 9 files, among them ChargeLatticeTheory, DimensionPositReduction, DistinctionRepetition, EquipartitionBedrock, EquipartitionRule, GaugeFromDistinctionSynthesis. By the code on 2027-01-01: EquipartitionBedrock.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: Arith, Lia, List"],
     "err": {
@@ -3075,7 +2917,7 @@
     "classical_counterpart": "That CP violation requires >=3 fermion generations (the Jarlskog/CKM phase needs 3) is standard particle physics; NEW is the ToS framing that L4 caps the count at 3 (the SM-from-distinction part is OVER-BRANDED, but CP-needs-3 is real).",
     "title": "Generations from L4 over Q: 3 is the minimum for CP (CLAUDE.md key def)",
     "topic": "n_cp_phases, has_cp_violation, no CP for 1/2 generations, yes CP for 3/4, min generations for CP, three is minimum, L4 stops at 3, no CP below 3, CP from 3, phase counts grow, and three generations match experiment.",
-    "role": "Distinction->SM file (generations from L4; CLAUDE.md key defs n_cp_phases/min_generations_for_cp). CP-needs-3 real, count-cap OVER-BRANDED. By the code on 2026-12-26: imports LawsFromDistinction; imported by DepthThreeNecessity and GenerationsSynthesis.",
+    "role": "Distinction->SM file (generations from L4; CLAUDE.md key defs n_cp_phases/min_generations_for_cp). CP-needs-3 real, count-cap OVER-BRANDED. By the code on 2026-12-26: imports LawsFromDistinction; imported by DepthThreeNecessity and GenerationsSynthesis. By the code on 2027-01-01: DepthThreeNecessity.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lia, PeanoNat", "ToS: foundation.LawsFromDistinction"],
     "err": {
@@ -3202,44 +3044,13 @@
     "tags": ["foundation", "graph", "cayley", "vein-D", "new-framing"]
   },
   {
-    "num": 271,
-    "path": "src/foundation/GravityFinitization.v",
-    "cluster": "foundation",
-    "classical_counterpart": "The UV divergence of perturbative quantum gravity, the singularity and the cosmological-constant problem are real open problems; NEW is the P4/vein-C framing that these pathologies are continuum role-limits that 'dissolve' in the finite (element) picture — honest reframing, not a solution.",
-    "title": "Gravity finitization over Q: pathologies are continuum role-limits that dissolve (vein C)",
-    "topic": "A gravity object/side, gravity richly formalized, the continuum is a role-limit, a pathology side, all pathologies are continuum, graviton self-energy/UV dissolves, singularity dissolves, vacuum density / lambda dissolves.",
-    "role": "Gravity leaf (pathologies as role-limits, vein-C). Honest reframing. Self-contained.",
-    "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lqa, ZArith, Lia, List"],
-    "err": {
-      "elements": "гравитационные объекты; патологии (UV/сингулярность/Lambda).",
-      "roles": "континуум = role-limit; патологии живут на стороне континуума.",
-      "rules": "continuum_is_role_limit; uv_dissolves; singularity_dissolves; lambda_dissolves.",
-      "p4": "конечная (element) сторона гравитации (Element); патологии (UV/сингулярность/Lambda) суть континуум-role-limit, РАСТВОРЯЮТСЯ в финитном (вена C) — переобрамление, не решение."
-    },
-    "lemmas": [
-      {"name": "GravObject/Side/grav_side/all_grav/is_element/n_element/gravity_richly_formalized/continuum_is_role_limit", "kind": "Inductive/Definition/Lemma", "role": "★ континуум = role-limit"},
-      {"name": "Pathology/pathology_side/pathologies_all_continuum/graviton_self_energy/uv_dissolves/shell_radius/inject_succ_pos/singularity_dissolves/vacuum_density/lambda_dissolves/gravity_finitization", "kind": "Inductive/Definition/Lemma/Theorem", "role": "★ UV/сингулярность/Lambda растворяются"}
-    ],
-    "key_lemmas": [
-      {"name": "pathologies_all_continuum", "analysis": "ВСЕ патологии квантовой гравитации (UV-расходимость, сингулярность, проблема Lambda) лежат на стороне КОНТИНУУМА (role-limit) и «растворяются» в финитной (element) картине над Q — вена C. ЧЕСТНОЕ переобрамление: показывает, что патологии — артефакты континуум-предела, а не решает физическую гравитацию.", "tags": ["gravity", "uv-dissolves", "continuum-role-limit", "vein-C"]}
-    ],
-    "uniqueness": {
-      "score": 3,
-      "level": "new-framing",
-      "claim": "Финитизация гравитации над Q: патологии (UV/сингулярность/Lambda) — континуум-role-limit, растворяются в финитной картине (вена C).",
-      "caveat": "UV-расходимость, сингулярность и проблема Lambda — реальные открытые проблемы; вклад — честное P4/вена-C переобрамление (патологии=континуум-артефакты), НЕ решение квантовой гравитации."
-    },
-    "tags": ["foundation", "gravity", "continuum-role-limit", "vein-C", "new-framing"]
-  },
-  {
     "num": 272,
     "path": "src/foundation/GravityH1Decision.v",
     "cluster": "foundation",
     "classical_counterpart": "No classical counterpart — a vein-A sort of gravity observables into bounded (element) vs unbounded (role-limit/pathology), classifying UV/lambda/singularity as unbounded.",
     "title": "Gravity H1 decision over Q: sort gravity pathologies by boundedness (vein A)",
     "topic": "An observable, a cutoff, bounded/unbounded, cutoff unbounded, dominates-cutoff unbounded, bounded/unbounded exclusive, Newton/vac-density/UV/lambda/singularity observables, UV/lambda/singularity unbounded, an H1 pathology UV, a sort (disjoint), and gravity sort.",
-    "role": "Vein-A leaf (gravity pathology sort by boundedness; with GravityFinitization). Self-contained.",
+    "role": "Vein-A leaf (gravity pathology sort by boundedness; with GravityFinitization). Self-contained. By the code on 2027-01-01: GravityFinitization.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, ZArith, Lia"],
     "err": {
@@ -3262,37 +3073,6 @@
       "caveat": "Классификация по ограниченности проста; вклад — вена-A применение к гравитационным патологиям, не новый результат."
     },
     "tags": ["foundation", "gravity", "bounded-unbounded", "vein-A", "new-framing"]
-  },
-  {
-    "num": 273,
-    "path": "src/foundation/GravityRuleUniversality.v",
-    "cluster": "foundation",
-    "classical_counterpart": "The equivalence principle (universal free fall, gravity couples to everything, no screening) vs selective/signed gauge coupling is standard GR; NEW is the ToS framing 'gravity is a rule, not a role'.",
-    "title": "Gravity rule universality over Q: gravity is a rule (universal), gauge is selective",
-    "topic": "A physical system with gravitational/inertial charge and gauge coupling, several systems, the equivalence principle, universal free fall, gravity universal / no screening, gauge selective / signed / ratio not universal, neutral still gravitates, and gravity is a rule not a role.",
-    "role": "Gravity leaf (equivalence principle as rule-universality). Self-contained.",
-    "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lqa"],
-    "err": {
-      "elements": "физические системы; гравитационный/калибровочный заряды.",
-      "roles": "гравитация = ПРАВИЛО (универсальна), калибровка = роль (селективна).",
-      "rules": "universal_free_fall; gravity_no_screening; gravity_is_rule_not_role.",
-      "p4": "конечные системы (Element); гравитация универсальна (правило), калибровка селективна/знаковая (роль)."
-    },
-    "lemmas": [
-      {"name": "PhysSystem/grav_charge/inertial/gauge_coupling/sysA/sysB/sysNeutral/sysNeg/equivalence_principle/universal_free_fall", "kind": "Record/Definition/Lemma", "role": "принцип эквивалентности"},
-      {"name": "gravity_universal/gravity_no_screening/gauge_selective/neutral_still_gravitates/gauge_ratio_not_universal/gauge_signed/gravity_is_rule_not_role", "kind": "Lemma/Theorem", "role": "★ гравитация = правило, калибровка = роль"}
-    ],
-    "key_lemmas": [
-      {"name": "gravity_is_rule_not_role", "analysis": "Гравитация — ПРАВИЛО (универсальна, нет экранирования, нейтральное тоже гравитирует), тогда как калибровка — РОЛЬ (селективна, знаковая, отношение не универсально) над Q. Принцип эквивалентности в ERR-онтологии: гравитация на уровне Rules, калибровка на уровне Roles.", "tags": ["gravity", "equivalence-principle", "rule-not-role", "ERR"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "new-framing",
-      "claim": "Универсальность правила гравитации над Q: гравитация = правило (универсальна, нет экранирования), калибровка = роль (селективна/знаковая) — принцип эквивалентности в ERR.",
-      "caveat": "Принцип эквивалентности классичен; вклад — ERR-переобрамление (гравитация=Rule vs калибровка=Role), не новый результат."
-    },
-    "tags": ["foundation", "gravity", "equivalence-principle", "ERR", "new-framing"]
   },
   {
     "num": 274,
@@ -3901,43 +3681,13 @@
     "tags": ["foundation", "inter-level", "boundary", "vein-A", "new-framing"]
   },
   {
-    "num": 293,
-    "path": "src/foundation/KappaFrameworkChain.v",
-    "cluster": "foundation",
-    "classical_counterpart": "No classical counterpart — a ToS posit-chain audit showing kappa is one extra posit while D4 is zero-extra, with stability carried by P4 and kappa's laws in the floor.",
-    "title": "Kappa framework chain over Q: kappa is one extra posit (honest)",
-    "topic": "A K-leaf, a kappa chain, a D4 chain, is-extra, named-in-floor, kappa one extra, D4 zero extra, stability carried by P4, kappa laws in the floor, and the chain never zero.",
-    "role": "Honesty/posit-chain leaf (kappa). By the code on 2026-12-26: imports PositFloor.",
-    "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List, Arith, Lia", "ToS: foundation.PositFloor"],
-    "err": {
-      "elements": "kappa-цепь; D4-цепь; постулаты.",
-      "roles": "цепь = роль (kappa = +1 постулат, D4 = 0 лишних).",
-      "rules": "kappa_one_extra; d4_zero_extra; stability_carried_by_P4.",
-      "p4": "конечная цепь (Element); ЧЕСТНО: kappa — один лишний постулат, стабильность несёт P4."
-    },
-    "lemmas": [
-      {"name": "KLeaf/kappa_chain/d4_chain/is_extra/named_in_floor/kappa_one_extra/d4_zero_extra/stability_carried_by_P4/kappa_laws_in_floor/chain_never_zero/kappa_framework_chain", "kind": "Inductive/Definition/Lemma/Theorem", "role": "★ kappa = +1 постулат (честно)"}
-    ],
-    "key_lemmas": [
-      {"name": "kappa_one_extra", "analysis": "ЧЕСТНАЯ цепь постулатов: kappa — ОДИН дополнительный постулат, D4 — ноль лишних, стабильность несёт P4 над Q. Калибровка против over-claim: явно фиксирует, что kappa постулирована (ср. KappaPositReduction).", "tags": ["honesty", "kappa", "posit-chain"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Цепь фреймворка kappa над Q: kappa = +1 постулат, D4 = 0 лишних, стабильность несёт P4 — честная фиксация.",
-      "caveat": "Внутренний posit-аудит; ценность — честная фиксация постулата kappa, не вывод."
-    },
-    "tags": ["foundation", "honesty", "kappa", "methods"]
-  },
-  {
     "num": 294,
     "path": "src/foundation/KappaPositReduction.v",
     "cluster": "foundation",
     "classical_counterpart": "No classical counterpart — an HONEST posit-reduction showing kappa=1/10 rests on two posits (D4 + DOF model) beyond the metric/gauge DOF.",
     "title": "Kappa posit reduction over Q: kappa rests on two honest posits",
     "topic": "Metric/gauge DOF (4/3), DOF sum, kappa, kappa-4, sin^2w, a D4 posit and a DOF-model posit, kappa just/grounded, and kappa two posits.",
-    "role": "Honesty/posit-reduction file (kappa). sin^2w context OVER-BRANDED. By the code on 2026-12-26: imports GaugePositReduction; imported by DimensionPositReduction, EquipartitionBedrock and EquipartitionRule.",
+    "role": "Honesty/posit-reduction file (kappa). sin^2w context OVER-BRANDED. By the code on 2026-12-26: imports GaugePositReduction; imported by DimensionPositReduction, EquipartitionBedrock and EquipartitionRule. By the code on 2027-01-01: EquipartitionBedrock.v, KappaFrameworkChain.v, named in this record, were removed from the repository on 2027-01-01.",
     "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia", "ToS: foundation.GaugePositReduction"],
     "err": {
@@ -5319,7 +5069,7 @@
     "classical_counterpart": "Dimensional analysis and the fact that units (e.g. '1 meter') are conventions, not derived, are elementary; NEW only as a conceptual reframing: the 'posited minimal length' is a count<->length UNIT, so its value is a gauge while all dimensionless content is derived and unit-invariant.",
     "title": "Minimal length is a unit: count<->length dictionary, value is gauge",
     "topic": "Models length_of_count(g,n)=g*n, proves length ratios are g-free (= count ratios), rescaling g leaves every dimensionless ratio invariant, minimal length/time are one posit g with derived conversion (min_length=c*min_time), and different g give different absolute lengths (a convention).",
-    "role": "Self-contained (QArith/Lqa). Refines the MinimalLength* cluster's 'Posited' tag from 'a gap' to 'a category necessity'; imported by MinimalLengthNoPosit.v.",
+    "role": "Self-contained (QArith/Lqa). Refines the MinimalLength* cluster's 'Posited' tag from 'a gap' to 'a category necessity'; imported by MinimalLengthNoPosit.v. By the code on 2027-01-01: MinimalLengthNoPosit.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "Stdlib: Lqa"],
     "err": {
@@ -5344,39 +5094,6 @@
       "caveat": "Это элементарный размерный анализ (единицы — конвенции, '1 метр' не выводится), переписанный в язык H1. Все леммы — тривиальные ring/lra-тождества; новой математики/физики нет. Концептуальное обрамление, не результат. 0 аксиом, header совпадает (6 Qed)."
     },
     "tags": ["foundation", "minimal-length", "units", "dimensional-analysis", "methods"]
-  },
-  {
-    "num": 327,
-    "path": "src/foundation/MinimalLengthNoPosit.v",
-    "cluster": "foundation",
-    "classical_counterpart": "That a linear measure is determined by its value at 1 (additivity => linearity) and that units are conventions are elementary; NEW only as a conceptual decomposition arguing the minimal length adds NO new physical posit (existence=P4, structure=theorem, value=gauge).",
-    "title": "Minimal length adds no new posit: existence=P4, structure=theorem, value=gauge",
-    "topic": "Decomposes the 'posited minimal length' into three components: existence is P4 (framework floor, not new), structure is a theorem (length_of_count determined by the unit L(1), forced by additivity), and value is a vacuous gauge — so none is a new physical postulate.",
-    "role": "Imports foundation.MinimalLengthIsUnit. The 'true floor' of the MinimalLength* honesty cluster; refines the earlier 'Posited' tags. No downstream dependents.",
-    "qed": 5, "admitted": 0, "axioms": 0,
-    "imports": ["ToS: foundation.MinimalLengthIsUnit", "Stdlib: QArith", "Stdlib: Lqa"],
-    "err": {
-      "elements": "length g n=(length g 1)*n; значение калибровочно; нет нового поста.",
-      "roles": "существование = P4 (пол); структура = теорема; значение = калибровка; ни одно = новый физ. постулат.",
-      "rules": "минимальная длина не добавляет поста: P4 (существование) + теорема (структура) + калибровка (значение).",
-      "p4": "'постулат' расщепляется: Существование=P4 (рамочный пол, не новое), Структура=теорема (линейность из аддитивности), Значение=пустая калибровка."
-    },
-    "lemmas": [
-      {"name": "unit_is_length_of_one/structure_determined_by_unit", "kind": "Lemma", "role": "★ карта длины определена единицей L(1) (форма вынуждена)"},
-      {"name": "value_is_gauge", "kind": "Lemma", "role": "значение калибровочно (из ratio_g_invariant)"},
-      {"name": "Component/Source/source/is_new_physical_posit/no_new_posit", "kind": "Inductive/Definition/Lemma", "role": "★ ни один компонент не новый физ. постулат"},
-      {"name": "minimal_length_no_new_posit", "kind": "Theorem", "role": "капстоун: нет нового поста сверх P4"}
-    ],
-    "key_lemmas": [
-      {"name": "structure_determined_by_unit", "analysis": "length_of_count g n = (length_of_count g 1)*n — карта длины определяется значением в счёте 1 (ring-тождество), что подаётся как 'структура = теорема, а не постулат'. Вместе с value_is_gauge и enum source это даёт тезис: минимальная длина не вводит ничего сверх P4. Содержательно — переформулировка элементарной линейности+конвенции единиц; доказательства тривиальны. Уровень — концептуальная гигиена постулатов, не математика.", "tags": ["minimal-length", "posit-reduction", "additivity", "gauge"]}
-    ],
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Декомпозиция: минимальная длина не добавляет нового физ. постулата — существование=P4, структура=теорема (линейность), значение=пустая калибровка.",
-      "caveat": "Линейность из аддитивности (мера определена значением в 1) и конвенциональность единиц — элементарны; все леммы тривиальные ring/lra. Это концептуальное обрамление редукции постулатов, не результат. 0 аксиом, header совпадает (5 Qed)."
-    },
-    "tags": ["foundation", "minimal-length", "posit-reduction", "honesty", "methods"]
   },
   {
     "num": 328,
@@ -5418,7 +5135,7 @@
     "classical_counterpart": "Atomic spectra discreteness, the Fermi-LAT GRB 090510 bound M_QG,1/M_Planck>1.2, near-flat curvature, the ~10^-122 cosmological constant, and the Bekenstein bound are real observational/theoretical facts; NEW only as a machine-checked ledger letting the data REFUTE the naive regular-lattice realization of P4.",
     "title": "Nature vs finitization ledger: data disciplines (refutes naive lattice), does not crown",
     "topic": "Five observational windows with verdicts: quantization SupportsFinite, Lorentz dispersion RefutesNaiveLattice (Fermi-LAT 6/5 > naive 1), spatial finiteness Undecided, Lambda NotDerived (~10^-122 vs O(1) bound), holographic info SupportsFinite — a mixed 2-support/1-refute ledger selecting a Lorentz-invariant (causal-set) substrate.",
-    "role": "Self-contained (QArith/Lqa/List). Confronts the finitization boundary (from MinimalLengthDispersion) with published numbers; references GravityFinitization's O(1) bound. No downstream dependents.",
+    "role": "Self-contained (QArith/Lqa/List). Confronts the finitization boundary (from MinimalLengthDispersion) with published numbers; references GravityFinitization's O(1) bound. No downstream dependents. By the code on 2027-01-01: GravityFinitization.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "Stdlib: Lqa", "Stdlib: List"],
     "err": {
@@ -6477,48 +6194,6 @@
     "tags": ["foundation", "quantization", "indivisibility", "gauge", "mass-gap", "methods", "qed-drift", "over-branded-flag"]
   },
   {
-    "num": 369,
-    "path": "src/foundation/QuantumGravityCategoryError.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Dyson power-counting (renormalizable iff coupling mass-dimension >= 0; gauge dim 0, Newton's G dim -2) is textbook QFT. NEW only as the framing: non-renormalizability = a Rule-as-Role level inversion blocked by the SAME P1 irreflexivity as Russell/Cantor.",
-    "title": "Three levels with a strict order and two written-in dimensions; their tie is conditional on a written-in rule; the reading: non-renormalizability = a category error",
-    "topic": "Element<Role<Rule with irreflexivity (P1); a gauge field (Role) is quantizable on the spacetime Rule-background, but 'gravity (Rule) as a gauge field' needs Rule<Rule (forbidden). The category error IS P1 irreflexivity; its dimensional shadow is coupling dim (gauge 0 vs gravity -2) from rank-1 vs rank-2 sources.",
-    "role": "Self-contained (Stdlib only). Part of the 'gravity = Rule-object' experimental thread; pairs with RicciContraction / RiemannFromConnection (the indexed gravity tensors).",
-    "qed": 17, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: Arith Lia ZArith"],
-    "err": {
-      "elements": "источники: скалярный заряд (ранг-0), ток j_m (ранг-1), тензор T_mn (ранг-2).",
-      "roles": "калибровочное поле = Роль-поле (уровень Role), квантуется на фоне (Rule) — Role<Rule OK.",
-      "rules": "пространство-время/гравитация = Rule; 'гравитация-как-калибровка' = Rule на уровне Role => Rule<Rule = инверсия, запрет P1.",
-      "p4": "категорная ошибка <=> ~(Rule<Rule) = та же иррефлексивность, что блокирует Рассела/Кантора. Правильно (P4): квантовать Правило = конечный процесс (решётка), без фона/расходимостей."
-    },
-    "lemmas": [
-      {"name": "ERRLevel/rank/below/quantizable_on/gauge_field/spacetime/gravity/renormalizable/dim_gauge/dim_gravity/source_rank", "kind": "Inductive/Definition", "role": "уровни E/R/R, отношение below, квантуемость, размерности"},
-      {"name": "h_ER/h_RR/h_ERR/below_irrefl", "kind": "Lemma", "role": "иерархия Element<Role<Rule; P1-иррефлексивность"},
-      {"name": "gauge_quantizable/gravity_as_role_illformed", "kind": "Lemma", "role": "★ калибровка well-formed; гравитация-как-калибровка нет"},
-      {"name": "category_error_is_irreflexivity", "kind": "Lemma", "role": "★★ кат. ошибка <=> ~(Rule<Rule) (блок Рассела/Кантора)"},
-      {"name": "gauge_renormalizable/gravity_nonrenormalizable/gravity_source_rank2/gauge_source_rank1", "kind": "Lemma", "role": "размерная тень: dim 0 vs -2; ранг-2 vs ранг-1 источник"},
-      {"name": "quantum_gravity_is_rule_quantization", "kind": "Theorem", "role": "capstone: иерархия + P1 + калибровка/гравитация + размерности"},
-      {"name": "the_category_error_statement_holds_for_every_level", "kind": "Theorem", "role": ""},
-      {"name": "quantizable_on_the_rule_level_iff_not_a_rule", "kind": "Theorem", "role": ""},
-      {"name": "source_rank_is_rank", "kind": "Theorem", "role": ""},
-      {"name": "dim_by_rank", "kind": "Definition", "role": ""},
-      {"name": "under_the_shift_rule_renormalizable_iff_quantizable", "kind": "Theorem", "role": ""},
-      {"name": "the_two_numbers_do_not_fix_the_rule", "kind": "Theorem", "role": ""}
-    ],
-    "key_lemmas": [
-      {"name": "category_error_is_irreflexivity", "analysis": "Заявляет: '(~ quantizable_on gravity spacetime) <-> (~ below LRule LRule)' (tauto) — т.е. неперенормируемость гравитации СТРУКТУРНО = та же P1-иррефлексивность, что блокирует Рассела/Кантора. Само доказательство тривиально (определения совпадают), но ОБРАМЛЕНИЕ содержательно: связывает неперенормируемость с путаницей уровней Rule/Role. Точные размерности (gauge 0, G -2) — стандартный power-counting (lia).", "tags": ["quantum-gravity", "renormalization", "irreflexivity", "category-error", "new-framing"]}
-    ],
-    "uniqueness": {
-      "score": 3,
-      "level": "new-framing",
-      "claim": "Структурная причина неперенормируемости гравитации = инверсия уровней Rule/Role (та же P1-иррефлексивность, что блокирует парадоксы); размерная тень -2 из ранг-2 источника.",
-      "caveat": "Power-counting Дайсона (dim связи >=0 <=> перенормируемо; gauge 0, G -2) — учебник КТП; ранг-2 T_mn vs ранг-1 j_m тоже. Qed — lia/tauto на определениях. Вклад чисто КОНЦЕПТУАЛЬНЫЙ (обрамление через E/R/R-уровни), не новая физика; помечено самим автором как 'новое обрамление известного'."
-    },
-    "tags": ["foundation", "quantum-gravity", "renormalization", "category-error", "irreflexivity", "new-framing"],
-    "notes": "09.12.2026 (аудит foundation, шаг 43, слово автора «Все А - делай»: 234-а): слова приведены к формулам на 29 строках. Что держат формулы: ERRLevel — три конструктора, rank нумерует их 0, 1, 2, below — rank a < rank b; quantizable_on — below под другим именем; gauge_field := LRole, spacetime := LRule, gravity := LRule вписаны (что гравитация стоит на уровне Правила — определение файла); gravity_as_role_illformed — below_irrefl при LRule; category_error_is_irreflexivity после развёртки имеет вид A <-> A; renormalizable delta — 0 <= delta, числа dim_gauge := 0 и dim_gravity := -2 вписаны, gravity_nonrenormalizable — «0 <= -2 неверно». Добавлено определение dim_by_rank (правило из комментария файла: каждый лишний ранг сдвигает размерность на -2; правило вписано) и пять утверждений: the_category_error_statement_holds_for_every_level (то же верно для любого уровня на месте Правила), quantizable_on_the_rule_level_iff_not_a_rule (на уровне Правила «квантуется» всякий уровень, кроме самого Правила, уровень Элемента тоже), source_rank_is_rank (вторая таблица повторяет первую), under_the_shift_rule_renormalizable_iff_quantizable (при правиле сдвига два вписанных числа — его значения, и перенормируемость совпадает с квантуемостью на уровне Правила), the_two_numbers_do_not_fix_the_rule (два числа правило не определяют: с другим правилом через те же числа совпадение пропадает на уровне Элемента). Связь двух половин файла, уровней и размерностей, условна и держится на вписанном правиле. Тезис «квантовать гравитацию как калибровочное поле — категорная ошибка, иррефлексивность P1, что у Рассела и Кантора; верное квантование (P4) — на уровне Правила» назван чтением; поля, квантование, контрчлены, P1 и P4 в формулы файла не входят. Имена прежних утверждений не менялись."
-  },
-  {
     "num": 370,
     "path": "src/foundation/QubitThreeFormulas.v",
     "cluster": "foundation",
@@ -6669,7 +6344,7 @@
     "classical_counterpart": "Standard differential geometry: Riemann->Ricci contraction, Ricci scalar, the Einstein tensor G=R-(1/2)gR, trace-reversal tr(G)=-R (D=4), vacuum G=0 <=> Ricci-flat. NEW only as a self-contained indexed-tensor Q model (diagonal metric, D=4); Riemann is taken as given.",
     "title": "Ricci contraction: Riemann->Ricci->scalar->Einstein tensor, trace-reversal, vacuum=Ricci-flat over Q",
     "topic": "Index-contraction chain over Q with a diagonal metric (D=4): Ricci from Riemann (contract indices 1&3), Ricci scalar, Einstein tensor G=R-(1/2)gR; derives g^mn g_mn = 4, trace-reversal tr(G)=-R, G symmetric (Sym^2), and vacuum G=0 implies Ricci-flat. The Einstein tensor as a DERIVED indexed object.",
-    "role": "Self-contained (QArith/Lqa); step 4 of the field-level gravity lift. Takes Riemann as given; RiemannFromConnection (step 5) derives it from the metric. Pairs with QuantumGravityCategoryError in the 'gravity = Rule' thread.",
+    "role": "Self-contained (QArith/Lqa); step 4 of the field-level gravity lift. Takes Riemann as given; RiemannFromConnection (step 5) derives it from the metric. Pairs with QuantumGravityCategoryError in the 'gravity = Rule' thread. By the code on 2027-01-01: QuantumGravityCategoryError.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lqa"],
     "err": {
@@ -7043,7 +6718,7 @@
     "classical_counterpart": "The sphaleron rate ~ exp(-E_sph/T); the exponential series Sum x^k/k! and its rational partial sums. NEW only as the framing that exp is the canonical non-terminating process (role-limit), via non-termination (NOT transcendence of e), instancing the finitization boundary H1.",
     "title": "Sphaleron rate's exponential as the canonical non-terminating process (role-limit), over Q",
     "topic": "Walks BaryogenesisBoundary's SphaleronRate->RoleLimit tag constructively: the exp partial sums Sum x^k/k! are rational (Element), strictly increase for x>0, and NEVER stabilize — the role-limit signature; concrete approximations of e (1,2,5/2).",
-    "role": "Self-contained (QArith/Arith/Lia). Branch 2/3 of the baryogenesis boundary (with SphaleronWinding the B-violation face). Parallels surd-Pell convergents and nine_raw (flagship H1).",
+    "role": "Self-contained (QArith/Arith/Lia). Branch 2/3 of the baryogenesis boundary (with SphaleronWinding the B-violation face). Parallels surd-Pell convergents and nine_raw (flagship H1). By the code on 2027-01-01: BaryogenesisBoundary.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Lqa, Arith, Lia"],
     "err": {"elements":"factorial, qpow, exp_term, exp_partial (рациональные частичные суммы); приближения e.","roles":"частичные суммы = Element-приближения; предел e^x = role-limit (никогда не достигается); показатель E/T = отношение (Element).","rules":"частичные суммы строго возрастают и не стабилизируются => процесс не обрывается.","p4":"ветка сходится в ЯДРО границы финитизации: role-limit = нетерминирующий процесс. Показана НЕТЕРМИНАЦИЯ (не трансцендентность e) — а это и есть критерий role-limit H1. Element-сторона выведена; магнитуда (предел) = стена."},
@@ -7907,48 +7582,6 @@
     "notes": "Qed drift: header says 9, actual count is 10 (lines 71,75,78,82,100,113,117,123,138,164)."
   },
   {
-    "num": 1851,
-    "path": "src/foundation/LambdaRunningVacuumBound.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Running-vacuum models (RVM, Lambda(H)=c0+nu*H^2) and the |nu|<~10^-3 CMB+BAO+SNe bound are standard cosmology; the Omega_Lambda-evolution (~10^-9 at recombination, ~0.7 today) is textbook. NEW only as an honest falsification ledger.",
-    "title": "Confronting the stage-count Lambda~H^2 reading with data: dynamical reading REFUTED",
-    "topic": "Two readings of Lambda/M_P^4 = c/K^2: the SNAPSHOT (present-value, non-distinguishing, survives) and the DYNAMICAL (Lambda ~ H^2 at all epochs). The dynamical one makes Omega_Lambda epoch-independent (H^2 cancels) but observed Omega_Lambda evolves => refuted; framework nu~O(1) also exceeds the RVM bound ~10^-3.",
-    "role": "Empirical-discipline ledger (a la NatureBoundaryLedger.v); refuted by data, error then located in LambdaLevelInversionError.v. Self-contained (QArith only).",
-    "qed": 8,
-    "admitted": 0,
-    "axioms": 0,
-    "imports": ["Stdlib: QArith, Lqa"],
-    "err": {
-      "elements": "доля вакуума Omega_Lambda, коэффициент nu, наблюдательные якоря (10^-9 рекомб., 0.7 сейчас, граница 10^-3).",
-      "roles": "nu = доля вакуума (константа при динамич. законе); Omega_obs = наблюдаемая эволюция; граница = опровергающий потолок; прочтения {Snapshot=согласовано, Dynamical=опровергнуто}.",
-      "rules": "Lambda~H^2 => Omega=const (H^2 сокращается); наблюдаемое Omega эволюционирует => клэш; nu_рамки=1 >> 10^-3.",
-      "p4": "та же дисциплина, что Fermi-LAT vs решётка: чистое предсказание фальсифицировано, выживает неотличимый snapshot. Уровень: честная конфронтация."
-    },
-    "lemmas": [
-      {"name": "nu_framework/nu_obs_max/framework_nu_exceeds_bound", "kind": "Definition/Theorem", "role": "nu=1 рамки vs граница 1/1000; превышено"},
-      {"name": "rho_crit/rho_lambda_dyn/Omega_dyn", "kind": "Definition", "role": "критич. плотность, динамич. rho_Lambda=nu*k*H^2, доля"},
-      {"name": "denom_nz", "kind": "Lemma", "role": "знаменатель k*H^2 /= 0 (вспом.)"},
-      {"name": "omega_dyn_eq_nu", "kind": "Theorem", "role": "H^2 сокращается => Omega=nu независимо от эпохи"},
-      {"name": "omega_dyn_constant", "kind": "Theorem", "role": "Omega_Lambda эпохо-независима"},
-      {"name": "Omega_obs_recomb/Omega_obs_now/observed_omega_evolves", "kind": "Definition/Theorem", "role": "наблюдаемая Omega эволюционирует (10^-9 /= 0.7)"},
-      {"name": "refuted_at_recombination", "kind": "Theorem", "role": "матч к 0.7 сейчас => 0.7 при рекомбинации, где было 10^-9"},
-      {"name": "Reading/Verdict/verdict/confrontation_verdict", "kind": "Inductive/Definition/Theorem", "role": "Snapshot=Consistent, Dynamical=Refuted"},
-      {"name": "lambda_running_vacuum_confrontation", "kind": "Theorem", "role": "капстоун конфронтации"}
-    ],
-    "key_lemmas": [
-      {"name": "omega_dyn_eq_nu", "analysis": "Ядро опровержения: при Lambda=nu*rho_crit и rho_crit~H^2 множитель H^2 сокращается в числителе и знаменателе => Omega_Lambda=nu, константа на всех эпохах. Доказано ring+Qmult_inv_r над Q. Это стандартный аргумент RVM; ценность — машинная честность опровержения собственного чистого предсказания.", "tags": ["RVM", "cancellation", "refutation"]},
-      {"name": "refuted_at_recombination", "analysis": "Сшивка к сегодняшним 0.7 заставляет динамич. закон давать 0.7 при рекомбинации, где наблюдалось ~10^-9 (vm_compute разрешает дискриминацию). Чистое опровержение; никакой новой физики, только дисциплина: snapshot выживает как неотличимый от LCDM.", "tags": ["recombination", "falsification", "rational-check"]}
-    ],
-    "uniqueness": {
-      "score": 3,
-      "level": "new-framing",
-      "claim": "Честный ledger опровержения: чистое (различающее) динамическое прочтение Lambda~H^2 ФАЛЬСИФИЦИРОВАНО эволюцией Omega_Lambda и RVM-границей; выживает лишь неотличимый snapshot. Дисциплина а-ля Fermi-LAT.",
-      "caveat": "RVM, граница |nu|<~10^-3, эволюция Omega_Lambda и сокращение H^2 — всё стандартная космология. Ново только как самокритичный аудит рамки; результат НЕГАТИВНЫЙ (предсказание refuted), не новая теорема."
-    },
-    "tags": ["foundation", "cosmology", "lambda", "running-vacuum", "falsification", "audit", "new-framing"],
-    "notes": "Qed drift: header says 9, actual count is 8 (lines 72,93,104,116,129,140,156,185)."
-  },
-  {
     "num": 1852,
     "path": "src/foundation/LambdaSmallnessExponent.v",
     "cluster": "foundation",
@@ -8039,7 +7672,7 @@
     "classical_counterpart": "Proper time vs coordinate time, the causal (light-cone) partial order, acyclicity blocking closed timelike curves, and frame relabeling as an order-isomorphism are standard relativity/causal-set theory. NEW only as an E/R/R synthesis tying the arrow to P4 + irreflexivity (P1).",
     "title": "Two projections of a lattice event: the stage does not decrease along the causal order, a shift of the site leaves it; a partial order without cycles",
     "topic": "Spacetime-as-process carries two time-projections: proper time = actualized stage-count (monotone, no inverse) and system time = relabelable Role on the causal partial order. Every relabeling preserves the arrow; acyclicity blocks the grandfather paradox by the same irreflexivity (P1) that blocks Russell.",
-    "role": "CAPSTONE synthesis drawing on ArrowGroundingDescent.v, DiffeoIsRelabeling.v, CausalStructure(Synthesis).v. Standard library: Arith/Lia. By the code on 2026-12-26: imports L5CausalOrder.",
+    "role": "CAPSTONE synthesis drawing on ArrowGroundingDescent.v, DiffeoIsRelabeling.v, CausalStructure(Synthesis).v. Standard library: Arith/Lia. By the code on 2026-12-26: imports L5CausalOrder. By the code on 2027-01-01: ArrowGroundingDescent.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 17,
     "admitted": 0,
     "axioms": 0,
@@ -8313,7 +7946,7 @@
     "classical_counterpart":  "Penrose's Past Hypothesis / Weyl-curvature low-entropy initial condition (the cosmological origin of the thermodynamic arrow) is the classical referent; NEW is only the E/R/R reframing of the 'sub-maximal reservoir on the past side' posit as REDUCING to (A=exists: one first distinction = minimal actualization) + (P4: monotone actualization), so the room is maximal at the origin and shrinks forward — a reduction of the posit to the ToS foundation, NOT a derivation of the entropy magnitude or of the cosmological identification.",
     "title":  "Past Hypothesis reduced to (A=exists origin + P4 monotone): reservoir room maximal at the origin, shrinks forward",
     "topic":  "Models the un-actualized 'reservoir room' as total - actualized(K) over a monotone actualization count, and proves the room is maximal at the origin K=0 (minimal actualization = the first distinction) and strictly shrinks forward, so the sub-maximal-reservoir-on-the-past-side posit follows from the ToS foundation rather than being an independent fine-tuning.",
-    "role":  "Stage of the spacetime/gravity-arrow descent (Arrow* family): digs the residual L2 posit of ArrowSignReservoir.v down to the origin (A=exists)+P4. Self-contained (Stdlib only); a Section over an abstract `total`. Companion to GravityArrowEntropy.v (saturation = heat death) and ArrowGroundingDescent.v (W fluctuation).",
+    "role":  "Stage of the spacetime/gravity-arrow descent (Arrow* family): digs the residual L2 posit of ArrowSignReservoir.v down to the origin (A=exists)+P4. Self-contained (Stdlib only); a Section over an abstract `total`. Companion to GravityArrowEntropy.v (saturation = heat death) and ArrowGroundingDescent.v (W fluctuation). By the code on 2027-01-01: ArrowGroundingDescent.v, GravityArrowEntropy.v, named in this record, were removed from the repository on 2027-01-01.",
     "qed":  7,
     "admitted":  0,
     "axioms":  0,
@@ -8419,7 +8052,7 @@
     "classical_counterpart":  "The thermodynamic arrow of time, the alignment of the record/memory/thermodynamic/gravitational arrows, Landauer's principle (logical irreversibility => thermodynamic cost), and the Past Hypothesis are all classical; NEW is only the three-layer E/R/R verdict — direction L0 forced by P4, alignment L1 derived via the Landauer identification, absolute sign L2 pinned to ONE precisely-located posit (sub-maximal reservoir on the past side) — sharper than a flat 'the sign is a posit', but NOT a derivation of the absolute sign.",
     "title":  "Entropy-sign analysis in three honest layers: direction forced (P4), alignment derived (Landauer), absolute sign = one located posit",
     "topic":  "Builds toy nat models of stage-count, a finite dumping reservoir (total_S saturates at room), and a time-reverse absorbing process, then proves: the direction is forced (stage strictly grows), the record and entropy arrows are aligned (move together), entropy rises only while the reservoir is sub-maximal and STALLS at saturation, and both dumping and absorbing advance the stage — so the absolute sign is the residual posit of which side the sub-maximal reservoir is.",
-    "role":  "Root of the spacetime/gravity entropy-sign descent; its residual L2 posit is then dug to the origin by ArrowSignFromOrigin.v (#1872), its info-entropy input by EntropyCountDefinitional.v (#1876), its heat/Boltzmann input by EnergyAsActualizationRate.v (#1875). Self-contained (Stdlib only).",
+    "role":  "Root of the spacetime/gravity entropy-sign descent; its residual L2 posit is then dug to the origin by ArrowSignFromOrigin.v (#1872), its info-entropy input by EntropyCountDefinitional.v (#1876), its heat/Boltzmann input by EnergyAsActualizationRate.v (#1875). Self-contained (Stdlib only). By the code on 2027-01-01: EnergyAsActualizationRate.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed":  6,
     "admitted":  0,
     "axioms":  0,
@@ -8721,116 +8354,13 @@
     "notes": "09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 249-а): слова приведены к формулам на 18 строках. Что держат формулы: finite_depth_decidable — значение mover_wins g есть true или false (разбор булева значения; обратная индукция стоит в определении mover_wins; стратегии — FiniteGameDeterminacy.finite_game_strategically_determined). eventual_decided_is_LPO: gp — любая последовательность конечных деревьев, связи между gp K и gp (S K) определение не требует, доказательство берёт листья. determinacy_ascent_height_is_omega — omega = OLim nat_to_ord, записанное через determinacy_rank_index (то же равенство — ProcessHierarchyCore.tower_height_is_limit_process); игр формула не читает. determinacy_ranks_unbounded — над всяким натуральным есть большее. Добавлены пять определений (seen_by_mover, truncated_game, open_truncation, open_condition, fired_by) и восемь утверждений без аксиом: every_finite_stretch_of_stages_is_decided_without_a_premise (связка с RoleLimitLadder.finite_search: вопрос о первых N этапах решён без посылки; LPO входит на шаге от первых N этапов ко всем); the_eventual_dichotomy_in_terms_of_winning (связка со стратегиями Win и Lose); seen_by_mover_negb, seen_by_mover_twice, truncation_of_a_length_condition, fired_by_spec (вспомогательные); a_length_condition_gives_any_boolean_process (всякий булев процесс есть процесс значений усечений одной игры на двоичном дереве ходов); the_eventual_dichotomy_over_truncations_of_open_games_is_LPO (дихотомия уже по усечениям игр с открытым условием равносильна LPO: сужение класса цену не снижает). В хвосте подключён List стандартной библиотеки. В формулах файла два рунга: конечный отрезок и «когда-нибудь» (LPO); семейства рунгов, занумерованного ординалами, нет. Чтение: детерминированность — ординал-индексированный подъём, а не стена. Выигрышная стратегия одного из игроков в открытой игре (Гейл — Стюарт) и борелевская детерминированность — горизонт. Утверждений 14 (было 6), все — Closed under the global context; LEM и LPO — посылки-высказывания. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были. 15.12.2026 (аудит тома, Часть XVIII, 352-а; только шапка): стратегии в открытых играх с двумя ходами на шаге и их цена — `OpenGameStrategies.v`; горизонт — бесконечный выбор на шаге и борелевские игры. 19.12.2026 (слово автора «Все А»: 438-А): правлен только итоговый комментарий — выигрышные стратегии в открытых играх названы по файлам OpenGameStrategies.v и FinitelyBranchingAndClosedGames.v (LPO при YesNoChoice); борелевская детерминированность остаётся горизонтом. Формулировки и доказательства прежние."
 },
 {
-    "num":  1875,
-    "path":  "src/foundation/EnergyAsActualizationRate.v",
-    "cluster":  "foundation",
-    "classical_counterpart":  "The Boltzmann thermodynamic relation dS = dQ/T, the equipartition theorem, and the Noether energy<->time-translation correspondence are classical physics; NEW is only the E/R/R reading energy = rate/tempo of distinction-actualization (the count->rate enrichment) under which T=E/S, Q=T*S and the Boltzmann S=Q/T become a one-line Q-algebra — a reduction of the heat bridge to a ToS rate layer + equipartition + units, NOT a derivation of thermodynamics.",
-    "title":  "Energy as the rate of distinction-actualization: T=E/S, Q=T*S, Boltzmann S=Q/T as one-line Q-algebra (count->rate enrichment)",
-    "topic":  "Reads ToS energy as the tempo of succession (rate layer beyond the bare entropy count), defines temperature = E/S, heat = T*S, entropy_from_heat = Q/T over Q, and proves the Boltzmann relation S=Q/T and E=T*S from heat=T*count (equipartition) — locating the residual import as the Noether reading + equipartition + units.",
-    "role":  "Stage of the spacetime/gravity-arrow descent (Energy*/Equipartition* sub-thread): digs the Boltzmann info<->heat bridge that was the last import of the entropy-sign analysis (ArrowSignReservoir.v). Self-contained (Stdlib QArith/Lqa only); companion to EntropyCountDefinitional.v (#1876, the info side) and EquipartitionBedrock/EquipartitionRule (the soft principle).",
-    "qed":  5,
-    "admitted":  0,
-    "axioms":  0,
-    "imports":  [
-                    "Stdlib: QArith Lqa"
-                ],
-    "err":  {
-                "elements":  "энергия E (полный темп, Q); энтропия S (счёт, Q); температура temperature E S = E/S; тепло heat T S = T*S; entropy_from_heat q T = q/T.",
-                "roles":  "энергия = темп преемства (генератор времени, Нётер); температура = энергия на различение; тепло = T*счёт (равнораспределение); вход = Нётер-чтение + равнораспределение + единицы.",
-                "rules":  "T = E/S; Q = T*S (равнораспределение) => S = Q/T (Больцман, boltzmann_dS_eq_dQ_over_T при T<>0); E = T*S (energy_is_T_times_count при S<>0).",
-                "p4":  "ДИАГНОСТИКА: тепло/энергия = переход счёт->СКОРОСТЬ (энергия = темп актуализации, частоты R-формулы; ToS-процесс nat->Q это уже содержит). Больцман dS=dQ/T сводится к (энтропия=счёт) + (температура=энергия/счёт) + (тепло=T*счёт, равнораспределение). Остаток ТРОЙНОЙ: Нётер-чтение энергии, равнораспределение (МЯГЧАЙШИЙ ToS-принцип, качество->количество), единицы (Дж/К/k_B). Мост не чужероден — слой скоростей ToS + мягкий принцип, не опаковая стена «инфо=тепло»."
-            },
-    "lemmas":  [
-                   {
-                       "name":  "temperature",
-                       "kind":  "Definition",
-                       "role":  "температура := E/S (энергия на различение = темп на счёт)"
-                   },
-                   {
-                       "name":  "heat",
-                       "kind":  "Definition",
-                       "role":  "тепло := T*S (энергия в тепловых различениях, равнораспределение)"
-                   },
-                   {
-                       "name":  "entropy_from_heat",
-                       "kind":  "Definition",
-                       "role":  "обратный Больцман: S := q/T (энтропия из тепла и температуры)"
-                   },
-                   {
-                       "name":  "temperature_is_energy_per_distinction",
-                       "kind":  "Theorem",
-                       "role":  "temperature E S = E/S (определительно)"
-                   },
-                   {
-                       "name":  "heat_is_T_times_count",
-                       "kind":  "Theorem",
-                       "role":  "heat T S = T*S (определительно, равнораспределение)"
-                   },
-                   {
-                       "name":  "boltzmann_dS_eq_dQ_over_T",
-                       "kind":  "Theorem",
-                       "role":  "★ Больцман: T<>0 -> entropy_from_heat (heat T S) T == S (S=Q/T выведено из тепло=T*счёт)"
-                   },
-                   {
-                       "name":  "energy_is_T_times_count",
-                       "kind":  "Theorem",
-                       "role":  "★ S<>0 -> E == temperature E S * S (энергия = темп-на-различение * счёт)"
-                   },
-                   {
-                       "name":  "boltzmann_bridge_reduced",
-                       "kind":  "Theorem",
-                       "role":  "★ КАПСТОУН: четыре соотношения T=E/S, Q=T*S, S=Q/T, E=T*S одной конъюнкцией"
-                   }
-               ],
-    "key_lemmas":  [
-                       {
-                           "name":  "boltzmann_dS_eq_dQ_over_T",
-                           "analysis":  "Содержательное ядро: соотношение Больцмана S = Q/T получается как ОДНА строка Q-алгебры (Qmult_comm/Qmult_inv_r при T<>0) из определения тепло = T*счёт. Смысл редукции: если энтропия = счёт различений, а тепло = температура*счёт (равнораспределение), то dS=dQ/T — не самостоятельный физический закон, а АЛГЕБРА этих двух чтений. Честно: это показывает лишь, что ПРИ принятых отождествлениях соотношение тривиально; сами отождествления (особенно равнораспределение) остаются содержательным входом.",
-                           "tags":  [
-                                        "boltzmann",
-                                        "equipartition",
-                                        "rate-layer",
-                                        "reduction"
-                                    ]
-                       },
-                       {
-                           "name":  "boltzmann_bridge_reduced",
-                           "analysis":  "Капстоун: четыре соотношения (T=E/S, Q=T*S, S=Q/T, E=T*S) собраны в одну теорему, демонстрируя, что тепло/энергия = слой СКОРОСТЕЙ ToS-процесса (обогащение счёт->темп, присутствующее как собственная частота R-формулы), а термодинамическое dS=dQ/T растворяется в энтропия=счёт + температура=энергия/счёт + равнораспределение. Уровень — новое ОБРАМЛЕНИЕ (count->rate), с ЧЕСТНО названным тройным остатком: Нётер-чтение энергии, равнораспределение (мягчайший ToS-принцип), единицы. Не новая физика и не новая теорема — растворение опаковой стены «инфо=тепло» в названные компоненты.",
-                           "tags":  [
-                                        "capstone",
-                                        "count-to-rate",
-                                        "synthesis",
-                                        "honest-residual"
-                                    ]
-                       }
-                   ],
-    "uniqueness":  {
-                       "score":  3,
-                       "level":  "new-framing",
-                       "claim":  "Энергия прочитана как ТЕМП актуализации различений (обогащение счёт->скорость ToS-процесса), под которым T=E/S, Q=T*S и соотношение Больцмана S=Q/T становятся одной строкой Q-алгебры; мост инфо<->тепло сведён к слою скоростей ToS + равнораспределение + единицы.",
-                       "caveat":  "Соотношение Больцмана dS=dQ/T, равнораспределение и Нётер-соответствие энергия<->время — классическая физика. Доказательства — тривиальная Q-алгебра при T,S<>0 (определения T,Q,S выбраны под результат). Файл сам помечает ТРОЙНОЙ неустранённый остаток: Нётер-чтение (мост, не P4-следствие), равнораспределение (МЯГЧАЙШИЙ ToS-принцип, разрыв качество->количество), единицы k_B. Над-брендинг как «вывод термодинамики/энергии» был бы оверклеймом — файл его избегает. ДРЕЙФ: STATUS-заголовок заявляет 6 Qed, фактически 5."
-                   },
-    "tags":  [
-                 "foundation",
-                 "thermodynamics",
-                 "energy",
-                 "boltzmann",
-                 "equipartition",
-                 "arrow-of-time",
-                 "count-to-rate",
-                 "new-framing",
-                 "honest-residual"
-             ],
-    "notes":  "STATUS-header drift: header says '6 Qed' but the file has exactly 5 Qed. (5 theorems, 5 Qed; 3 Definitions.) 0 Admitted, 0 own axioms. Over Q (QArith/Lqa), Open Scope Q_scope."
-},
-{
     "num":  1876,
     "path":  "src/foundation/EntropyCountDefinitional.v",
     "cluster":  "foundation",
     "classical_counterpart":  "Boltzmann's S = k log W, Shannon entropy = log W under equiprobable microstates (the indifference/equipartition assumption), and the extensivity (additivity of entropy <-> multiplicativity of microstate count) are classical; NEW is only the E/R/R verdict that 'entropy = distinction count' is DEFINITIONAL in ToS (a configuration IS its distinction-set => W=2^count, count=log2 W), so the genuine irreducible import is solely Boltzmann's info-entropy = HEAT-entropy hypothesis + the k_B unit — about heat, not the directional arrow.",
     "title":  "Entropy = distinction count is definitional (W=2^count, count=log2 W, additive<->multiplicative); the only genuine import is Boltzmann/heat",
     "topic":  "Defines config_count(n)=2^n and entropy_bits(n)=n, proves count=log2 W (2^count=W), W=2^count, entropy additive while W multiplicative (Nat.pow_add_r) — establishing that 'entropy = distinction count' is definitional in ToS, so the information arrow is fully ToS (P4+L2+indifference+origin) and only the heat reading imports Boltzmann + k_B units.",
-    "role":  "Last input of the spacetime/gravity entropy-sign analysis (ArrowSignReservoir.v), examined: shows the info-entropy side is ToS-definitional, isolating Boltzmann/heat as the one irreducible import (handled in EnergyAsActualizationRate.v #1875). Self-contained (Stdlib Arith/Lia only); leans on EquipartitionRule/RecordingFromP4 conceptually, not by import.",
+    "role":  "Last input of the spacetime/gravity entropy-sign analysis (ArrowSignReservoir.v), examined: shows the info-entropy side is ToS-definitional, isolating Boltzmann/heat as the one irreducible import (handled in EnergyAsActualizationRate.v #1875). Self-contained (Stdlib Arith/Lia only); leans on EquipartitionRule/RecordingFromP4 conceptually, not by import. By the code on 2027-01-01: EnergyAsActualizationRate.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed":  5,
     "admitted":  0,
     "axioms":  0,
@@ -9047,7 +8577,7 @@
     "classical_counterpart":  "The principle of indifference / a-priori equiprobability (Laplace, Jaynes) and statistical-mechanics equipartition are classical; NEW is recasting the QUALITATIVE half as the contrapositive of L4 (Sufficient Reason) — undistinguished alternatives carry equal weight because a weight-difference would require a distinguishing reason — with the 1/N value from normalization.",
     "title":  "Equipartition reduced to L4 (Sufficient Reason): indifference = contrapositive of 'a weight-difference needs a distinguishing reason', value 1/N from normalization",
     "topic":  "Digs under the equipartition residual of EnergyAsActualizationRate.v: indifference (undistinguished configs carry equal weight) is derived constructively as the contrapositive of L4 via decidability of Qeq (no classic), and normalization gives the equipartition VALUE 1/N. So equipartition is not a soft separate bottom — its qualitative half IS L4.",
-    "role":  "Reduction file in the spacetime/arrow descent: closes the qualitative->quantitative gap EquipartitionBedrock.v flagged. Self-contained (Stdlib QArith only; uses Qeq decidability, NOT classic). Sibling of EquipartitionRule.v / EquipartitionBedrock.v.",
+    "role":  "Reduction file in the spacetime/arrow descent: closes the qualitative->quantitative gap EquipartitionBedrock.v flagged. Self-contained (Stdlib QArith only; uses Qeq decidability, NOT classic). Sibling of EquipartitionRule.v / EquipartitionBedrock.v. By the code on 2027-01-01: EnergyAsActualizationRate.v, EquipartitionBedrock.v, named in this record, were removed from the repository on 2027-01-01.",
     "qed":  8,
     "admitted":  0,
     "axioms":  0,
@@ -9455,145 +8985,13 @@
     "notes": "Поправка 06.12.2026 (аудит foundation, шаг 5, слово автора 111-а): статус стены WMinimalBadSequence — PartiallyReached -> ReachedFreely; теорема high_walls_dissolve утверждает ReachedFreely для степени и полного Крускала, PartiallyReached для борелевской башни. Свидетель — settheory/KruskalTheorem.v, kruskal_full (цена classic); здесь он цитируется. Таблица status записана рукой; файл — свод-классификация. 4 Qed, все без допущений."
 },
 {
-    "num":  1882,
-    "path":  "src/foundation/GravityArrowEntropy.v",
-    "cluster":  "foundation",
-    "classical_counterpart":  "Penrose's gravitational-entropy picture (clustering raises entropy; Weyl-curvature low-entropy past), the thermodynamic arrow's dependence on a low-entropy initial condition (Boltzmann/past-hypothesis), and the holographic bound S=A/l_P^2 (Bekenstein-Hawking) — all classical; NEW here is only the E/R/R framing that unifies the gravitational and thermodynamic arrows as ONE distinction-density tendency sharing ONE sign-posit, with the temporal direction derived from P4.",
-    "title":  "Gravitational arrow = thermodynamic arrow = one distinction-density tendency; P4 forces the direction, the SIGN stays a posit",
-    "topic":  "Identifies entropy with distinction-density count (holographic proxy) and shows fall toward slower time = higher density = higher entropy; P4 forces the temporal DIRECTION (stage-count up) but NOT the sign (cluster vs disperse both advance the stage), so entropy increase needs the same low-density-past posit isolated by ArrowGroundingDescent.v; capped by a holographic ceiling that gravitational collapse reaches.",
-    "role":  "Part of the foundation SPACETIME/GRAVITY-ARROW descent; continues GravityIsTimeGradient.v and reuses the sign-posit of ArrowGroundingDescent.v, the time_rate=1/K link of PolarizableVacuumIndex.v, the S=A/l_P^2 count of HolographicEntropy.v (all cited, none imported — Stdlib-only, self-contained). Honest 'what reduces vs what is imported' node.",
-    "qed":  8,
-    "admitted":  0,
-    "axioms":  0,
-    "imports":  [
-                    "Stdlib: Arith Lia"
-                ],
-    "err":  {
-                "elements":  "счёт стадий K; плотность различений rho; энтропия S=rho (голографический счёт, 1 бит/различение); потолок holo_max=100.",
-                "roles":  "K = направление стрелы (P4); rho = плотность = цель гравитации (высокое K) = энтропия; две траектории rho_cluster/rho_disperse = неоднозначность знака.",
-                "rules":  "P4 => счёт стадий строго растёт (направление); гравитация => падение к большему rho; энтропия = rho; знак НЕ форсирован (обе траектории продвигают стадию) => нужен низкоплотный старт; rho <= holo_max.",
-                "p4":  "ОБЪЕДИНЯЕТ гравитационную и термодинамическую стрелы как ОДНУ тенденцию плотности с ОДНИМ постулатом. Честно: НАПРАВЛЕНИЕ выведено (P4: у S нет предшественника), ЗНАК постулирован (низкая плотность в прошлом — тот же пробел, что ArrowGroundingDescent); потолок голографический. НЕ решает проблему стрелы — изолирует выведенное vs постулированное. Уровень: синтез + честный пробел."
-            },
-    "lemmas":  [
-                   {
-                       "name":  "stage",
-                       "kind":  "Definition",
-                       "role":  "счёт стадий P4 = временное направление (stage K := K)"
-                   },
-                   {
-                       "name":  "entropy",
-                       "kind":  "Definition",
-                       "role":  "энтропия = счёт различений (entropy rho := rho), голографический прокси"
-                   },
-                   {
-                       "name":  "rho_cluster",
-                       "kind":  "Definition",
-                       "role":  "кластеризующая траектория (гравитация + низкий старт): rho0 + K"
-                   },
-                   {
-                       "name":  "rho_disperse",
-                       "kind":  "Definition",
-                       "role":  "рассеивающая (другая P4-совместимая) траектория: rho0 - K"
-                   },
-                   {
-                       "name":  "holo_max",
-                       "kind":  "Definition",
-                       "role":  "конечный голографический/чёрнодырный потолок плотности (= 100, иллюстративная битовая граница)"
-                   },
-                   {
-                       "name":  "capped_entropy",
-                       "kind":  "Definition",
-                       "role":  "энтропия, ограниченная потолком: Nat.min (entropy rho) holo_max"
-                   },
-                   {
-                       "name":  "arrow_direction_forced",
-                       "kind":  "Theorem",
-                       "role":  "★ P4: stage K < stage (S K) — временное направление форсировано"
-                   },
-                   {
-                       "name":  "entropy_is_distinction_density",
-                       "kind":  "Theorem",
-                       "role":  "энтропия ЕСТЬ счёт различений (Element-отождествление)"
-                   },
-                   {
-                       "name":  "falling_increases_entropy",
-                       "kind":  "Theorem",
-                       "role":  "падение к большей плотности (медленнее время) повышает энтропию"
-                   },
-                   {
-                       "name":  "clustering_raises_entropy",
-                       "kind":  "Theorem",
-                       "role":  "по кластер-траектории энтропия строго растёт со стадией"
-                   },
-                   {
-                       "name":  "sign_not_forced",
-                       "kind":  "Theorem",
-                       "role":  "★ честное ядро: направление форсировано, но знак нет — кластер растит, рассеяние снижает, обе продвигают стадию"
-                   },
-                   {
-                       "name":  "holographic_ceiling",
-                       "kind":  "Theorem",
-                       "role":  "capped_entropy rho <= holo_max (потолок)"
-                   },
-                   {
-                       "name":  "collapse_reaches_max",
-                       "kind":  "Theorem",
-                       "role":  "гравитационный коллапс из низкой плотности ДОСТИГАЕТ потолка (чёрная дыра = макс. энтропия)"
-                   },
-                   {
-                       "name":  "gravity_entropy_arrow",
-                       "kind":  "Theorem",
-                       "role":  "★ КАПСТОУН: направление(P4) + падение=рост S + кластер-рост + знак-свободен + потолок + достижение в одной теореме"
-                   }
-               ],
-    "key_lemmas":  [
-                       {
-                           "name":  "sign_not_forced",
-                           "analysis":  "Честное ядро всего файла и причина, по которой это не оверклейм: P4 даёт строго растущий счёт стадий (stage K < stage (S K)) — это НАПРАВЛЕНИЕ времени; но и кластеризующая (rho0+K, энтропия растёт), и рассеивающая (rho0-K, энтропия падает) траектории одинаково продвигают стадию, значит ЗНАК (растёт энтропия или падает) P4 НЕ фиксирует. Рост энтропии требует низкоплотного гладкого прошлого — ровно тот постулат низкоэнтропийного прошлого, что ArrowGroundingDescent.v изолировал для термострелы. Файл объединяет грав. и термо. стрелы и показывает общий постулат, но честно НЕ выводит термострелу.",
-                           "tags":  [
-                                        "arrow-of-time",
-                                        "honest-gap",
-                                        "sign-posit",
-                                        "P4"
-                                    ]
-                       },
-                       {
-                           "name":  "gravity_entropy_arrow",
-                           "analysis":  "Капстоун-конъюнкция: (1) направление форсировано P4; (2) падение к большей плотности = рост энтропии; (3) по кластер-траектории энтропия растёт со стадией; (4) знак не форсирован (sign_not_forced встроен); (5) голографический потолок; (6) коллапс достигает потолка. Гравитация, стрела и энтропия = ОДНА тенденция к большей плотности различений; направление выведено, знак — постулат низкоплотного прошлого. Унифицирует стрелы, не разрешает их. Чистый синтез нескольких цитируемых файлов на Stdlib-арифметике.",
-                           "tags":  [
-                                        "capstone",
-                                        "synthesis",
-                                        "gravity-entropy",
-                                        "holographic"
-                                    ]
-                       }
-                   ],
-    "uniqueness":  {
-                       "score":  4,
-                       "level":  "synthesis+observation",
-                       "claim":  "Объединяет гравитационную и термодинамическую стрелы как ОДНУ тенденцию плотности различений и показывает, что они делят ОДИН постулат (низкоплотное прошлое); направление выведено из P4, знак — нет; голографический потолок достигается коллапсом.",
-                       "caveat":  "Каждый кирпич классичен (картина Пенроуза грав.-энтропии, постулат низкоэнтропийного прошлого Больцмана, граница Бекенштейна-Хокинга S=A/l_P^2). Ново только E/R/R-унификация + изоляция общего знака-постулата. Честно само-флагирует: 'энтропия=плотность' — Element-прокси, не строгая голограф. граница; holo_max=100 иллюстративен; НЕ решает проблему стрелы. Над-брендинг был бы назвать это 'выводом стрелы времени' — файл этого избегает."
-                   },
-    "tags":  [
-                 "foundation",
-                 "arrow-of-time",
-                 "entropy",
-                 "gravity",
-                 "holographic",
-                 "P4",
-                 "honest-gap",
-                 "synthesis",
-                 "spacetime-descent"
-             ]
-},
-{
     "num":  1883,
     "path":  "src/foundation/GravityIsTimeGradient.v",
     "cluster":  "foundation",
     "classical_counterpart":  "The weak-field GR statement 'gravity = curvature of TIME' (Newtonian potential Phi=(g_00-1)/2, clocks slow near mass) and the equivalence principle m_grav=m_inert are standard GR; NEW (ToS framing) is the ontological derivation of WHY g_00 varies — g_00 = time-rate = 1/(local distinction density), mass = distinction density — and the equivalence principle as a structural one-field-two-roles fact.",
     "title":  "Gravity = the gradient of the rate of time; time-rate = 1/(distinction density), pull = drop of time-rate inward",
     "topic":  "Formalizes the weak-field Element-side gravity<->time link over Q: time_rate(phi)=1/K(phi) with K=1+2phi (replicated from PolarizableVacuumIndex.v); proves rate*density=1, clocks run slower deeper, the Newtonian-potential identity 1-time_rate=2*phi*time_rate, and that the gravitational pull (drop of time-rate going inward) is positive — gravity IS the discrete gradient of the time-rate.",
-    "role":  "An earlier node of the foundation SPACETIME/GRAVITY-ARROW descent (Step 6-7 of the chain), feeding GravityArrowEntropy.v. Self-contained over Q (Stdlib QArith only; K replicated from PolarizableVacuumIndex.v). Cites CausalSignature/EnergyDeterminesGraph/GravitySymSquareGauge for the upstream chain but imports none.",
+    "role":  "An earlier node of the foundation SPACETIME/GRAVITY-ARROW descent (Step 6-7 of the chain), feeding GravityArrowEntropy.v. Self-contained over Q (Stdlib QArith only; K replicated from PolarizableVacuumIndex.v). Cites CausalSignature/EnergyDeterminesGraph/GravitySymSquareGauge for the upstream chain but imports none. By the code on 2027-01-01: GravityArrowEntropy.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed":  8,
     "admitted":  0,
     "axioms":  0,
@@ -9828,7 +9226,7 @@
     "classical_counterpart":  "Landauer's principle (>=k_B ln2 per irreversible bit erasure; floor = 1 bit = log2(2)) is a fundamental result of the physics of information (Landauer 1961; Bennett); NEW is only the E/R/R decomposition of the floor into ToS laws (value <= binarity L2, unit <= entropy=count proxy) and the self-corrected analysis of WHETHER its positivity reduces to P4-permanence — the file itself concludes (via a CORRECTION) that positivity rests on RECORDING, a separate principle, NOT on P4.",
     "title":  "Does the Landauer floor reduce to P4? — value <= binarity, unit <= count-proxy; positivity self-corrected from P4 to RECORDING (honest residual)",
     "topic":  "Models a binary distinction (2 branches, 1 committed) and the unchosen branch's fate (retained-inaccessible if permanent, else annihilated=0), with entropy_cost = the inaccessible count; proves the floor value = branches-committed = 1 bit (binarity L2), is positive iff permanent, and that annihilation (the only free option) is ~P4. The header then CORRECTS itself: positivity actually rests on RECORDING (present encodes the fact), not on P4-determinacy.",
-    "role":  "Part of the foundation GRAVITY-ARROW/thermodynamics descent (Landauer* node); an honest 'reduces to ToS laws vs imported principle' analysis that flags its own irreducible import. Cross-references RecordingVsDeterminacy.v for the correction that splits metaphysical determinacy (P4) from physical recording. By the code on 2026-12-26: imports RecordingFromP4.",
+    "role":  "Part of the foundation GRAVITY-ARROW/thermodynamics descent (Landauer* node); an honest 'reduces to ToS laws vs imported principle' analysis that flags its own irreducible import. Cross-references RecordingVsDeterminacy.v for the correction that splits metaphysical determinacy (P4) from physical recording. By the code on 2026-12-26: imports RecordingFromP4. By the code on 2027-01-01: RecordingVsDeterminacy.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed":  9,
     "admitted":  0,
     "axioms":  0,
@@ -10476,114 +9874,6 @@
                  "spacetime-gravity"
              ],
     "notes":  "STATUS header says '5 Qed' but ACTUAL = 4 Qed (both_p4_valid, recording_distinguishes, forgetful_collapses, recording_is_bedrock). Header drift — recorded in manifest 'drift'. The file's central 'bedrock' verdict is explicitly OVERTURNED by the sibling RecordingFromP4.v (#1889) under the strong append-only reading of P4; an in-file CORRECTION block flags this. Catalogued as a thesis/correction pair."
-},
-{
-    "num":  1891,
-    "path":  "src/foundation/RecordingVsDeterminacy.v",
-    "cluster":  "foundation",
-    "classical_counterpart":  "Landauer's principle (erasing/recording a bit costs >= kT ln2) and the distinction between a metaphysically determinate past and a physically encoded record. Both classical (Landauer 1961; the record/no-record distinction is standard in the physics of information). NEW is only the ToS refutation that R2 (the prior 'Landauer reduces to P4-determinacy' reading) conflated determinacy with recording.",
-    "title":  "Landauer = recording, not P4: determinacy does not entail a record, so the cost floor's positivity is a separate import",
-    "topic":  "Separates METAPHYSICAL DETERMINACY (P4: the past choice is a definite fact) from PHYSICAL RECORDING (the present encodes it). Proves P4 gives determinacy but not recording (a determinate choice can be erased = None, cost 0), and positive entropy cost requires a record. Refutes the R2 'reduction' of LandauerFromP4.v: recording is the genuine separate input.",
-    "role":  "Part of the spacetime/gravity-arrow descent (Landauer/entropy honesty). Self-contained (Stdlib only). The forward-fix that CORRECTS LandauerFromP4.v's 'reduction modulo R2', pinning the arrow's irreducible imports to RECORDING + the entropy=count bridge.",
-    "qed":  6,
-    "admitted":  0,
-    "axioms":  0,
-    "imports":  [
-                    "Stdlib: Arith Lia"
-                ],
-    "err":  {
-                "elements":  "прошлый выбор (определённый bool = факт); запись в настоящем (option bool = Some закодировано / None стёрто).",
-                "roles":  "определённость determinate = выбор есть определённый факт (P4); запись recorded = настоящее кодирует его (Ландауэр); entropy_cost = стоимость, несомая записью.",
-                "rules":  "P4 => determinate (всякий выбор определён); определённость НЕ влечёт запись (определённый выбор может быть None); 0 < entropy_cost r -> recorded r (стоимость <= запись, не определённость).",
-                "p4":  "анализ R2 ОПРОВЕРГАЕТ редукцию: P4 даёт ФАКТ, не физическую ЗАПИСЬ; определённое-но-незаписанное прошлое стоит 0. Положительность ландауэровского пола поставляет ЗАПИСЬ (информация физически закодирована — отдельный принцип, классически из микрообратимости), НЕ P4. Ландауэр НЕ сводится к P4 — он ЕСТЬ принцип записи."
-            },
-    "lemmas":  [
-                   {
-                       "name":  "determinate",
-                       "kind":  "Definition",
-                       "role":  "метафизическая определённость (P4): c = true \\/ c = false"
-                   },
-                   {
-                       "name":  "recorded",
-                       "kind":  "Definition",
-                       "role":  "физическая запись: exists b, r = Some b (Some=закодировано, None=стёрто)"
-                   },
-                   {
-                       "name":  "entropy_cost",
-                       "kind":  "Definition",
-                       "role":  "ландауэровская стоимость записи: Some => 1, None => 0"
-                   },
-                   {
-                       "name":  "p4_gives_determinacy",
-                       "kind":  "Theorem",
-                       "role":  "P4: всякий прошлый выбор — определённый факт (forall c, determinate c)"
-                   },
-                   {
-                       "name":  "determinacy_not_recording",
-                       "kind":  "Theorem",
-                       "role":  "★ определённость НЕ влечёт запись: exists c r, determinate c /\\ ~ recorded r"
-                   },
-                   {
-                       "name":  "unrecorded_is_free",
-                       "kind":  "Theorem",
-                       "role":  "незаписанное прошлое бесплатно: entropy_cost None = 0"
-                   },
-                   {
-                       "name":  "cost_requires_recording",
-                       "kind":  "Theorem",
-                       "role":  "★ положительная стоимость требует записи: 0 < entropy_cost r -> recorded r"
-                   },
-                   {
-                       "name":  "determinacy_does_not_force_cost",
-                       "kind":  "Theorem",
-                       "role":  "определённое-но-незаписанное прошлое стоит 0 (P4 один не форсирует пол)"
-                   },
-                   {
-                       "name":  "landauer_is_recording_not_p4",
-                       "kind":  "Theorem",
-                       "role":  "★ капстоун: P4 даёт факт, не запись; стоимость несёт запись => Ландауэр = запись, не P4 (R2 = конфляция)"
-                   }
-               ],
-    "key_lemmas":  [
-                       {
-                           "name":  "landauer_is_recording_not_p4",
-                           "analysis":  "Капстоун-опровержение: разделив P4-определённость (есть факт, что выбран A) и физическую запись (настоящее кодирует A), теорема показывает (a) всякий выбор определён; (b) но определённый выбор может быть незаписан (None); (c) незаписанное стоит 0; (d) положительная стоимость требует записи; (e) => определённое-но-незаписанное прошлое стоит 0 — P4 один НЕ форсирует пол. Вывод: Ландауэр = принцип записи, НЕ редуцируется к P4; корректирует LandauerFromP4.v (R2 был настоящий импорт, не выводимое чтение). Несущий импорт стрелы заострён до RECORDING + мост энтропия=счёт.",
-                           "tags":  [
-                                        "landauer",
-                                        "recording",
-                                        "P4",
-                                        "refutation",
-                                        "arrow-of-time"
-                                    ]
-                       },
-                       {
-                           "name":  "cost_requires_recording",
-                           "analysis":  "Несущий разрез: положительная энтропийная стоимость требует физической записи (Some), а не метафизической определённости — для None стоимость 0 (lia опровергает 0<0). Именно это отделяет стоимость от факта и убивает редукцию R2: метафизическая определённость даётся P4 даром, но не несёт стоимости. Математика тривиальна (case-split + lia); вес несёт концептуальное разделение determinate vs recorded.",
-                           "tags":  [
-                                        "landauer",
-                                        "cost",
-                                        "case-split"
-                                    ]
-                       }
-                   ],
-    "uniqueness":  {
-                       "score":  3,
-                       "level":  "new-framing",
-                       "claim":  "Разделяет метафизическую определённость (P4) и физическую запись (Ландауэр) и доказывает, что стоимость несёт ЗАПИСЬ, не определённость => положительность ландауэровского пола — отдельный импорт (запись), не P4; коррекция прошлой редукции, 0 аксиом.",
-                       "caveat":  "Математика тривиальна (option-case-split, lia, discriminate). Принцип Ландауэра и различие факт/запись классичны (Ландауэр 1961; физика информации). Новое — концептуальное РАЗДЕЛЕНИЕ determinate vs recorded и КОРРЕКЦИЯ прошлого вывода (R2 = настоящий импорт), не теорема. Запись классически = унитарность/микрообратимость; мост энтропия=счёт остаётся отдельным честным импортом."
-                   },
-    "tags":  [
-                 "landauer",
-                 "recording",
-                 "determinacy",
-                 "P4",
-                 "refutation",
-                 "arrow-of-time",
-                 "entropy",
-                 "new-framing",
-                 "spacetime-gravity"
-             ],
-    "notes": "Аудит foundation, шаг 8 (07.12.2026, слово автора «Все А - делай», вопрос 124-а). В шапку добавлена отсылка к последнему слову цепочки (RecordingFromP4.v): вердикт «запись — отдельный принцип» относится к счётному чтению P4; в чтении «только дописывание» запись следует из P4; различение «определённость факта ещё не есть его запись» остаётся. Формулы файла не менялись; целиком файл ещё не читан (вне блока сайта). Счёт Qed прежний: 6."
 },
 {
     "num":  1892,
@@ -18087,101 +17377,6 @@
       "0-axioms"
     ],
     "notes": "Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 9 объявлений Closed under the global context. Образцовая экспозиционная карточка (уровень 1): полезна как интеграционный тест совместимости десяти модулей серии ERR*. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
-  },
-  {
-    "num": 1993,
-    "path": "src/foundation/ERRHilbertProcess.v",
-    "cluster": "foundation",
-    "classical_counterpart": "Inductive direct limit of finite-dimensional spaces Q^N vs completed infinite-dimensional Hilbert space l^2: reduced here to the elementary arithmetic fact that the identity sequence hdim N = N on nat has no finite upper bound.",
-    "title": "Arithmetic Skeleton of Unbounded Dimension Stages vs Finite Completion",
-    "topic": "Defines the stage-dimension function hdim (N : nat) := N and the boundedness predicate completed_as_object, proving by elementary arithmetic that every stage has a natural dimension while no single natural number bounds all stages.",
-    "role": "Standalone philosophical-demarcation note in foundation (importing only PeanoNat and Lia) intended as a conceptual comment on HilbertAsProcess and QObservable.",
-    "qed": 5,
-    "admitted": 0,
-    "axioms": 0,
-    "imports": [
-      "Stdlib.Arith.PeanoNat",
-      "Stdlib.micromega.Lia"
-    ],
-    "err": {
-      "elements": "Natural numbers N representing finite stage dimensions hdim N := N.",
-      "roles": "Strict growth B < hdim N across stages versus the refuted uniform upper bound hdim N <= D.",
-      "rules": "Peano arithmetic order laws on nat deciding stage boundedness.",
-      "p4": "Frames infinite dimensionality as an non-terminating sequence of finite stages rather than a completed object, though encoded solely via nat."
-    },
-    "lemmas": [
-      {
-        "name": "hdim",
-        "kind": "Definition",
-        "role": "Функция размерности этапа N процесса Гильберта, тождественно заданная на nat как hdim N := N"
-      },
-      {
-        "name": "stage_is_finite",
-        "kind": "Lemma",
-        "role": "Тривиальная проверка конечности этапа: для каждого N : nat существует d : nat такое, что hdim N = d"
-      },
-      {
-        "name": "dimension_unbounded",
-        "kind": "Lemma",
-        "role": "Неограниченность размерности: для любой границы B : nat существует этап N (а именно S B), где B < hdim N"
-      },
-      {
-        "name": "completed_as_object",
-        "kind": "Definition",
-        "role": "Предикат конечной завершённости процесса размерностей: существование единой верхней границы D для всех hdim N"
-      },
-      {
-        "name": "no_finite_completion",
-        "kind": "Lemma",
-        "role": "Опровержение completed_as_object: не существует натурального числа D, ограничивающего сверху все N"
-      },
-      {
-        "name": "completion_demands_actualization",
-        "kind": "Theorem",
-        "role": "Конъюнкция конечности каждого этапа stage_is_finite и отсутствия конечной верхней границы no_finite_completion"
-      },
-      {
-        "name": "err_hilbert_is_process",
-        "kind": "Theorem",
-        "role": "Сводная теорема файла: конъюнкция конечности этапов, неограниченного роста hdim и отсутствия верхней границы в nat"
-      }
-    ],
-    "key_lemmas": [
-      {
-        "name": "no_finite_completion",
-        "analysis": "Без дополнительных посылок доказывает ~ completed_as_object (то есть ~ exists D : nat, forall N : nat, N <= D), подставляя N := S D и решая линейное противоречие тактикой lia.",
-        "tags": [
-          "peano-arithmetic",
-          "p4-demarcation",
-          "0-axioms"
-        ]
-      },
-      {
-        "name": "err_hilbert_is_process",
-        "analysis": "Без дополнительных посылок объединяет три элементарных свойства тождественной функции hdim N := N на nat: существование значения на каждом N, превышение любого порога B и отсутствие глобальной верхней оценки D.",
-        "tags": [
-          "capstone",
-          "exposition",
-          "peano-arithmetic",
-          "0-axioms"
-        ]
-      }
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Краткая арифметическая фиксация тезиса P4 о различии между конечностью каждого шага N и отсутствием единой конечной границы последовательности размерностей.",
-      "caveat": "Сильное превышение обещаний имён над формулировками: файл не импортирует ни TheoryOfSystems_Core_ERR, ни HilbertAsProcess и вообще не определяет векторных пространств, скалярных произведений или пополнений Коши — весь код сводится к hdim N := N и доказательству бесконечности nat через S D и lia."
-    },
-    "tags": [
-      "foundation",
-      "exposition",
-      "p4-philosophy",
-      "nat-skeleton",
-      "overclaim",
-      "0-axioms"
-    ],
-    "notes": "Фактический счёт: 5 Qed (0 Admitted, 0 собственных аксиом). Упоминания Qed в тексте/шапке: 10 Qed, 0 axioms);; 5 Qed, 0 Admitted, 0 axioms; 5 Qed, 0 Admitted, 0 axioms.. По pa-all.tsv все 7 объявлений Closed under the global context. Явный overclaim в названиях файла и теорем (ERRHilbertProcess, completion_demands_actualization, err_hilbert_is_process): формальное содержание исчерпывается тождественной функцией hdim N := N на nat, тривиальностью exists d, N = d и тем, что у nat нет наибольшего элемента. В шапке также упоминается «10 Qed, 0 axioms» при цитировании внешнего файла HilbertAsProcess.v, тогда как собственный статус файла — 5 Qed. Карточка Carbon (этап 1, порция 03, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
   },
   {
     "num": 1994,

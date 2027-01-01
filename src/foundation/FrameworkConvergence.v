@@ -5,8 +5,8 @@
 
     This file synthesizes two already-proven (0-axiom) convergences:
       • the κ branch (posit-closing): κ → D=4 → P4-absorption → L5-rule → indifference/locality →
-        L2/P1 shadows.  Converges into the E/R/R laws (EquipartitionBedrock.atoms_are_framework_affine:
-        the atoms shadow L2/P1; KappaFrameworkChain: the floor is sm_floor; stability absorbs into P4).
+        L2/P1 shadows.  Converges into the E/R/R laws (EquipartitionBedrock.atoms_are_framework_affine, file removed on 2027-01-01:
+        the atoms shadow L2/P1; KappaFrameworkChain, removed on 2027-01-01: the floor is sm_floor; stability absorbs into P4).
       • the η branch (baryogenesis boundary): η_B → the Sakharov=E/R/R triad → 3 faces → washout-non-
         transfer → 3 boundaries → 3 bottoms.  Converges into {H1, P4}
         (BaryogenesisBoundaryConvergence.all_bottoms_converge).

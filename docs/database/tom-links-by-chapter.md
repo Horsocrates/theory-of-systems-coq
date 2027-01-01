@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Записей: 10330; страниц: 123; последняя проверка: 2026-12-24.** верно — 10330.
+**Записей: 10329; страниц: 123; последняя проверка: 2026-12-24.** верно — 10329.
 
 Одна запись — одна связь «место в томе ↔ теорема ↔ файл». Вердикты: верно · расходится цена · расходится формулировка · имени нет · неверное число · не проверено. Допущения — вывод `Print Assumptions` дословно.
 
@@ -1316,7 +1316,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ## II.4 Бинарный путь число как количество двоичного выбора
 
-`02 Натуральные числа/04 Бинарный путь число как количество двоичного выбора.md` — записей 78: верно — 78.
+`02 Натуральные числа/04 Бинарный путь число как количество двоичного выбора.md` — записей 77: верно — 77.
 
 | строка | что сказано в главе | теорема | файл | утверждение в Rocq | допущения | цена по главе | вердикт | пометка |
 |---|---|---|---|---|---|---|---|---|
@@ -1380,7 +1380,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1122 | Принцип `nonempty_bitstring_ind`, как и весь слой двоичных записей (`Bit`, `BitString`, `bit_length`, `add_bit`), теперь построен — в файле `BitString.v` поверх `Binarity.v` (последний даёт тип `Side` и леммы $L2$ / $L3$). Принцип доказан там в точности в при… | `nonempty_bitstring_ind` | `foundation/BitString.v:77` | `Lemma nonempty_bitstring_ind : forall (P : BitString -> Prop), (forall b : Bit, P [b]) -> (forall b bs, bs <> [] -> P bs -> P (b :: bs)) -> forall bs, bs <> [] -> P bs.` | Closed under the global context |  | верно | Сноска 2 (знак — стр. 889). Lemma nonempty_bitstring_ind (BitString.v:77–81) совпадает с блоком кода главы (стр. 876–880). Closed under the global context. |
 | 1123 | E/R/R-разметка в шапке файла `Binarity.v` (объекты `Side`, `two_pow`, `microstates`; леммы $L2$/$L3$; рост). |  | `foundation/Binarity.v` |  | not-checked |  | верно | Сноска 3 (знак — стр. 976). Шапка Binarity.v:2–3: «E: Side (Marked/Unmarked), two_pow, microstates», «R: L2 exclusion, L3 exhaustion, exponential growth». Шапка не имеет принятого в проекте вида (нет строк Roles и STATUS); действительный счёт файла — 17 Qed, 0 Axiom. |
 
-**Упоминания имён и файлов без отдельного утверждения (19):**
+**Упоминания имён и файлов без отдельного утверждения (18):**
 
 | строки | имя | вид | файл | допущения | вердикт | пометка |
 |---|---|---|---|---|---|---|
@@ -1397,7 +1397,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 385 | `Level` | Inductive | `TheoryOfSystems_Core_ERR.v:59` | Closed under the global context | верно | упоминание имени (Inductive); проверено существование; объявлений с таким именем 5 (по Locate в окружении файлов главы) |
 | 385 |  | файл | `foundation/RecordingFromP4.v` |  | верно | упоминание файла; проверено существование |
 | 385 |  | файл | `foundation/LandauerFromP4.v` |  | верно | упоминание файла; проверено существование |
-| 385 |  | файл | `foundation/RecordingVsDeterminacy.v` |  | верно | упоминание файла; проверено существование |
 | 439, 1003, 1122 | `Bit` | Definition | `foundation/BitString.v:49` | Closed under the global context | верно | упоминание имени (Definition); проверено существование |
 | 439, 470, 1003, 1122 | `BitString` | Definition | `foundation/BitString.v:50` | Closed under the global context | верно | упоминание имени (Definition); проверено существование |
 | 440, 1004, 1122 | `add_bit` | Definition | `foundation/BitString.v:54` | Closed under the global context | верно | упоминание имени (Definition); проверено существование |

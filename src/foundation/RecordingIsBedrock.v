@@ -1,5 +1,5 @@
 (** * RecordingIsBedrock.v — digging UNDER the recording principle (the residual import of
-       RecordingVsDeterminacy.v) and the E/R/R analysis says: it is BEDROCK relative to ToS.
+       RecordingVsDeterminacy.v, removed on 2027-01-01) and the E/R/R analysis says: it is BEDROCK relative to ToS.
 
     RECORDING = "the present state physically encodes the determinate past (choices)".  Is it supplied by
     any ToS principle, or is it an independent import?  The analysis: INDEPENDENT of P4, and not supplied by

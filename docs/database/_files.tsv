@@ -163,11 +163,9 @@ num	path
 166	src/foundation/AntigravityCondition.v
 167	src/foundation/AperyConstantERR.v
 169	src/foundation/ArrowFromDistinction.v
-170	src/foundation/ArrowGroundingDescent.v
 171	src/foundation/AsymmetricDistinction.v
 172	src/foundation/AsymptoticFreedomBound.v
 173	src/foundation/BackgroundIndependence.v
-174	src/foundation/BaryogenesisBoundary.v
 175	src/foundation/BaryogenesisBoundaryConvergence.v
 176	src/foundation/BaryogenesisTransport.v
 178	src/foundation/BianchiFromBoundary.v
@@ -203,7 +201,6 @@ num	path
 211	src/foundation/DemarcationClosure.v
 212	src/foundation/DepartureDescent.v
 214	src/foundation/DepthFixpoint.v
-215	src/foundation/DepthThreeNecessity.v
 216	src/foundation/DerivedVsNumerological.v
 217	src/foundation/DeterminantModB.v
 218	src/foundation/DiffeoIsRelabeling.v
@@ -223,9 +220,7 @@ num	path
 232	src/foundation/DynamicBoundaryDecidable.v
 233	src/foundation/DynamicBoundaryFrontier.v
 234	src/foundation/DynamicBoundaryLPO.v
-235	src/foundation/DynamizedGaugeHierarchy.v
 236	src/foundation/EinsteinRuleElementCoupling.v
-240	src/foundation/EquipartitionBedrock.v
 241	src/foundation/EquipartitionRule.v
 242	src/foundation/ERRAutomorphism.v
 244	src/foundation/ERRCategory.v
@@ -252,9 +247,7 @@ num	path
 268	src/foundation/GenerationsPositReduction.v
 269	src/foundation/GenerationsSynthesis.v
 270	src/foundation/GraphUnitary.v
-271	src/foundation/GravityFinitization.v
 272	src/foundation/GravityH1Decision.v
-273	src/foundation/GravityRuleUniversality.v
 274	src/foundation/GravitySymSquareGauge.v
 275	src/foundation/GRQFTDiscriminantBridge.v
 276	src/foundation/GRQFTSynthesis.v
@@ -273,7 +266,6 @@ num	path
 289	src/foundation/HydrogenThreeFormulas.v
 290	src/foundation/IndivisibleDistinction.v
 291	src/foundation/InterLevelCalculus.v
-293	src/foundation/KappaFrameworkChain.v
 294	src/foundation/KappaPositReduction.v
 295	src/foundation/L1_DoublyStochastic.v
 296	src/foundation/L2DiracSynthesis.v
@@ -304,7 +296,6 @@ num	path
 324	src/foundation/MinimalLengthDerivation.v
 325	src/foundation/MinimalLengthDispersion.v
 326	src/foundation/MinimalLengthIsUnit.v
-327	src/foundation/MinimalLengthNoPosit.v
 328	src/foundation/MonicRationalRoot.v
 329	src/foundation/NatureBoundaryLedger.v
 330	src/foundation/NestedDimensionsOpenTower.v
@@ -343,7 +334,6 @@ num	path
 366	src/foundation/ProcessMetricComplete.v
 367	src/foundation/ProcessP4Synthesis.v
 368	src/foundation/QuantizationSynthesis.v
-369	src/foundation/QuantumGravityCategoryError.v
 370	src/foundation/QubitThreeFormulas.v
 371	src/foundation/RationalRootEigenvalue.v
 372	src/foundation/RealCouplingSpectrum.v
@@ -1165,7 +1155,6 @@ num	path
 1329	src/stdlib/HeisenbergReturn.v
 1331	src/stdlib/HeisenbergUncertainty.v
 1332	src/stdlib/Hessian.v
-1333	src/stdlib/HolographicBound.v
 1334	src/stdlib/HolographicEntropy.v
 1335	src/stdlib/HolographicKac.v
 1338	src/stdlib/HurwitzTower.v
@@ -1374,7 +1363,6 @@ num	path
 1702	src/stdlib/topology/EdgeStatesT.v
 1703	src/stdlib/topology/HallConductanceT.v
 1704	src/stdlib/topology/SSHModelT.v
-1705	src/stdlib/topology/TopologySynthesisT.v
 1710	src/stdlib/TOption.v
 1711	src/stdlib/TQueue.v
 1743	src/stdlib/TransferAlgebra.v
@@ -1468,7 +1456,6 @@ num	path
 1848	src/foundation/EulerCharProtectedInteger.v
 1849	src/foundation/FixedPointTaxonomy.v
 1850	src/foundation/LambdaLevelInversionError.v
-1851	src/foundation/LambdaRunningVacuumBound.v
 1852	src/foundation/LambdaSmallnessExponent.v
 1853	src/foundation/LambdaStageBridge.v
 1854	src/foundation/ObserverSystemTime.v
@@ -1492,14 +1479,12 @@ num	path
 1872	src/foundation/ArrowSignFromOrigin.v
 1873	src/foundation/ArrowSignReservoir.v
 1874	src/foundation/DeterminacyAscent.v
-1875	src/foundation/EnergyAsActualizationRate.v
 1876	src/foundation/EntropyCountDefinitional.v
 1877	src/foundation/EntropyMagnitudeLandauer.v
 1878	src/foundation/EquipartitionFromL4.v
 1879	src/foundation/FiniteGameDeterminacy.v
 1880	src/foundation/FiniteWqoPigeonhole.v
 1881	src/foundation/FormerWallsLedger.v
-1882	src/foundation/GravityArrowEntropy.v
 1883	src/foundation/GravityIsTimeGradient.v
 1884	src/foundation/HierarchyDepthLadder.v
 1885	src/foundation/LandauerFromP4.v
@@ -1508,7 +1493,6 @@ num	path
 1888	src/foundation/ProcessHierarchySynthesis.v
 1889	src/foundation/RecordingFromP4.v
 1890	src/foundation/RecordingIsBedrock.v
-1891	src/foundation/RecordingVsDeterminacy.v
 1892	src/foundation/RoleToSUNGrounding.v
 1893	src/foundation/WqoProcessDecidable.v
 1894	src/information/ChannelCapacity.v
@@ -1610,7 +1594,6 @@ num	path
 1990	src/foundation/ERRFiniteQuotient.v
 1991	src/foundation/ERRFirstIso.v
 1992	src/foundation/ERRGrandTour.v
-1993	src/foundation/ERRHilbertProcess.v
 1994	src/foundation/ERRImageFactorization.v
 1995	src/foundation/ERRIrreducible.v
 1996	src/foundation/ERRIso.v

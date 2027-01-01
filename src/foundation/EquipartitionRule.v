@@ -3,7 +3,7 @@
       FORCED by the principle of indifference (a theorem), and whose irreducible bottom decomposes into
       {indifference (Distinction-affine) + reference-wiring (the model's sector-locality)}.
 
-    KappaFrameworkChain.v reduced the whole κ derivation to the E/R/R laws PLUS one genuine L5 modeling
+    KappaFrameworkChain.v (removed on 2027-01-01) reduced the whole κ derivation to the E/R/R laws PLUS one genuine L5 modeling
     rule (the assignment "coupling = DOF ratio").  This file opens THAT rule and reads its structure —
     just as DimensionPositReduction opened "D=4".
 

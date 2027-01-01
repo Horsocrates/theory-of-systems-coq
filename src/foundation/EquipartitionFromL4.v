@@ -1,5 +1,5 @@
 (** * EquipartitionFromL4.v — indifference as the contrapositive of a premise about weights (L4: the text).
-       Digging UNDER the equipartition residual of EnergyAsActualizationRate.v.  The reading of the text:
+       Digging UNDER the equipartition residual of EnergyAsActualizationRate.v (removed on 2027-01-01).  The reading of the text:
        the "softest principle" is L4 (Sufficient Reason) written for weights.  The formula: IF a weight-
        DIFFERENCE requires a distinguishing REASON (a premise, named L4), THEN undistinguished alternatives
        get EQUAL weight.  The VALUE 1/N follows from normalization.  What is proved: the closing note.
@@ -11,7 +11,7 @@
         (undistinguished alternatives carry equal weight.)  Constructive (Qeq is decidable -> 0 axioms).
       NORMALIZATION:  k equal weights summing to 1 are each 1/k -- the equipartition VALUE.
       Together (equipartition_of_undistinguished): the premise + normalization over a finite list => 1/N.
-      Of the qualitative->quantitative gap of EquipartitionBedrock.v the qualitative half is this premise.
+      Of the qualitative->quantitative gap of EquipartitionBedrock.v (removed on 2027-01-01) the qualitative half is this premise.
 
     HONEST RESIDUAL (watched closely -- the method has caught over-reductions 3x).
       (1) This yields indifference for UNDISTINGUISHED configs.  The full statistical-mechanics equipartition
