@@ -58115,29 +58115,7 @@
    385
   ],
   "auto": true,
-  "file_sha": "23195664b07b2dcc37b25e17929ef8a68bbbc751"
- },
- {
-  "batch": "audit-part-02",
-  "chapter": "02 Натуральные числа/04 Бинарный путь число как количество двоичного выбора.md",
-  "line": 385,
-  "claim": "перечисление имеет ту же длину (`bitstrings_count_is_forced`). Кроме того, в `RecordingFromP4.v` (0 аксиом) разведены голый счётчик глубины (`Level`) и накапливаемая битовая запись `actualize a c := a ++ [c]`, запрещающая стирание прошлых выборов (`forgetting_",
-  "theorem": null,
-  "file": "src/foundation/RecordingVsDeterminacy.v",
-  "file_line": null,
-  "file_num": 1891,
-  "kind": "файл",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-13",
-  "note": "упоминание файла; проверено существование",
-  "lines": [
-   385
-  ],
-  "auto": true,
-  "file_sha": "36f06f82a2e5e61fe0a58e25eab87e007d9363c5"
+  "file_sha": "377046cbed3fd06310af1b2271eb74b66d4bbd7a"
  },
  {
   "batch": "audit-part-02",
@@ -142803,7 +142781,7 @@
    399
   ],
   "auto": true,
-  "file_sha": "88c2134faa890c171db57cad23f658703dfb2258"
+  "file_sha": "bda1f941b51bf89ed663dff62d21aa1d61d3d225"
  },
  {
   "batch": "audit-part-04",
@@ -194441,7 +194419,7 @@
    140
   ],
   "auto": true,
-  "file_sha": "9675b03a467862b6d899a3c9d437392dffd3aac8"
+  "file_sha": "1486c0ee1fba891ce23718b4fbc07b4adc0902d5"
  },
  {
   "batch": "audit-part-17",
@@ -194463,7 +194441,7 @@
    140
   ],
   "auto": true,
-  "file_sha": "9675b03a467862b6d899a3c9d437392dffd3aac8"
+  "file_sha": "1486c0ee1fba891ce23718b4fbc07b4adc0902d5"
  },
  {
   "batch": "audit-part-17",
@@ -194484,7 +194462,7 @@
   "lines": [
    140
   ],
-  "file_sha": "9675b03a467862b6d899a3c9d437392dffd3aac8"
+  "file_sha": "1486c0ee1fba891ce23718b4fbc07b4adc0902d5"
  },
  {
   "batch": "audit-part-17",
@@ -194507,7 +194485,7 @@
    141
   ],
   "auto": true,
-  "file_sha": "9675b03a467862b6d899a3c9d437392dffd3aac8"
+  "file_sha": "1486c0ee1fba891ce23718b4fbc07b4adc0902d5"
  },
  {
   "batch": "audit-part-17",
@@ -194564,7 +194542,7 @@
   "lines": [
    141
   ],
-  "file_sha": "9675b03a467862b6d899a3c9d437392dffd3aac8"
+  "file_sha": "1486c0ee1fba891ce23718b4fbc07b4adc0902d5"
  },
  {
   "batch": "audit-part-17",
@@ -194585,7 +194563,7 @@
   "lines": [
    141
   ],
-  "file_sha": "9675b03a467862b6d899a3c9d437392dffd3aac8"
+  "file_sha": "1486c0ee1fba891ce23718b4fbc07b4adc0902d5"
  },
  {
   "batch": "audit-part-17",

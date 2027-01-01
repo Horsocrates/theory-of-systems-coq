@@ -38,7 +38,7 @@
       не аннигилирована» — интерпретация P4; её примитивность vs Ландауэр ОТКРЫТА. Редукция по модулю (R1),(R2),
       не устранение. Уровень: `редукция импорта к основанию + честный остаток`.
 
-    CORRECTION 1 (see RecordingVsDeterminacy.v): the "reduction modulo R2" below OVERSTATED it.  Digging R2
+    CORRECTION 1 (see RecordingVsDeterminacy.v, removed on 2027-01-01): the "reduction modulo R2" below OVERSTATED it.  Digging R2
     shows it CONFLATES metaphysical determinacy (P4: the past is a fixed fact) with physical recording (the
     present encodes the fact -- the Landauer-relevant bit).  These are distinct: a determinate past can be
     unrecorded (erased without trace).  The entropy cost attaches to RECORDING, and P4 supplies only the

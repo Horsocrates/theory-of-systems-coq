@@ -4,7 +4,7 @@
       — a NotYetComputed (Element-reachable) quantity, not a wall.  "DifferentArena" holds only in the
       continuum view.  So the three boxes have THREE DIFFERENT bottoms — the boundaries are not all alike.
 
-    BaryogenesisBoundary.v tagged DepartureMagnitude → DifferentArena.  Walking it:
+    BaryogenesisBoundary.v (removed on 2027-01-01) tagged DepartureMagnitude → DifferentArena.  Walking it:
       Rules (L5):  the departure's size is set by the dynamics (H vs Γ at T_EW); on a FINITE lattice (P4)
                    the thermal history is a FINITE process — a sum/difference over finitely many sites,
                    which HALTS (unlike the exponential of branch 2).

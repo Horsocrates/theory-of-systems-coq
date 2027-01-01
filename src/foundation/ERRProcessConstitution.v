@@ -6,7 +6,7 @@
     Core_ERR has `Constitution := forall (D:Type)(R:D->D->Prop), Prop` — a condition on a STATIC
     relation R, and FunctionalSystem.fs_relations : D->D->Prop is a static relation.  But ToS's
     ontology is process-first (ProcessGeneral: GenProcess A := nat -> A; CauchyReal: RealProcess :=
-    nat -> Q; ERRHilbertProcess: Hilbert is a process): the RELATING is observed/settled over finite
+    nat -> Q; ERRHilbertProcess, removed on 2027-01-01: Hilbert is a process): the RELATING is observed/settled over finite
     stages, never given as a finished static fact.  This file reformulates the Rule tier accordingly.
 
       ★ ProcRel D       — the relating as a PROCESS: nat -> D -> D -> Prop (= GenProcess (D->D->Prop)),
@@ -42,7 +42,7 @@
       Constitution forall (D)(R:D->D->Prop) is READ as the role-limit of the process-Constitution; the
       process version is taken as the primitive.
     Honesty wall:
-      a reformulation of the Rule tier onto the process ontology (consistent with ERRHilbertProcess and
+      a reformulation of the Rule tier onto the process ontology (consistent with ERRHilbertProcess, removed on 2027-01-01, and
       ProcessGeneral).  The static Constitution is RECOVERED as the completed special case
       (stagewise_const) — nothing lost.  New here = a process-level Rule (monotone_settling), separated
       from the TRIVIAL stagewise test only, and an example of settling (relating_genuinely_unfolds).
@@ -178,6 +178,6 @@ Print Assumptions err_process_constitution.
 (*  stagewise test (monotone_is_process_level); relating_genuinely_unfolds:    *)
 (*  an example of settling (unrelated at stage 0, related at stage 1).          *)
 (*  Capstone err_process_constitution.  HONEST: reformulation onto the         *)
-(*  process ontology (ProcessGeneral / ERRHilbertProcess); static R as the     *)
+(*  process ontology (ProcessGeneral / ERRHilbertProcess, removed on 2027-01-01); static R as the *)
 (*  role-limit is a reading: no limit is defined in this file.                *)
 (* ========================================================================= *)

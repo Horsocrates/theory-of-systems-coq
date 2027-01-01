@@ -6,7 +6,7 @@
       inherently a wall: the box converges into the rational/irrational finitization boundary (H1),
       localized to the CKM angles.
 
-    BaryogenesisBoundary.v tagged JValue → RoleLimit.  But that was a label, not an analysis.  Walking
+    BaryogenesisBoundary.v (removed on 2027-01-01) tagged JValue → RoleLimit.  But that was a label, not an analysis.  Walking
     it:
       Rules (L5):  J = Jarlskog = c12·c13²·c23 · s12·s13·s23 · sin δ — a PRODUCT of the angle trig values.
       Roles (L4):  4 parameters — 3 mixing angles + 1 CP phase; their COUNT is DERIVED (3 generations

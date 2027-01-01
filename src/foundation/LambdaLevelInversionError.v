@@ -1,5 +1,5 @@
 (** * LambdaLevelInversionError.v — locating the ERROR behind the refuted prediction of
-       LambdaRunningVacuumBound.v.  A falsified conclusion from sound-looking steps means a FALSE step
+       LambdaRunningVacuumBound.v (removed on 2027-01-01).  A falsified conclusion from sound-looking steps means a FALSE step
        (modus tollens).  The E/R/R analysis pins it: the dynamical reading rho_Lambda ∝ H^2 is a
        LEVEL-INVERSION — it reads an ELEMENT (the vacuum density rho_Lambda) directly off the aggregate
        RULE (Friedmann's H^2), ERASING the vacuum's ROLE (its equation of state w=-1).  Worse, it

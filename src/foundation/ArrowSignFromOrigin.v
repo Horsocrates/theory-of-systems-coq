@@ -12,13 +12,13 @@
       (side)            so the side with more room = the PAST; the dump-direction (entropy up) = forward.
       (sub-maximal)     at the origin almost everything is un-actualized -> the reservoir is sub-maximal
                         (there IS room to dump) -> the arrow CAN run, from the origin until SATURATION
-                        (room -> 0 = heat death / full gravitational collapse, GravityArrowEntropy.v).
+                        (room -> 0 = heat death / full gravitational collapse, GravityArrowEntropy.v, removed on 2027-01-01).
       ==> "sub-maximal reservoir + past side" = "began with one distinction (A=exists) + P4 monotone".
 
     HONEST RESIDUAL (this is a REDUCTION of the posit to the foundation, NOT a full derivation of the sign).
       (1) This forces the SIDE and the room-monotonicity (the skeleton).  The MAGNITUDE of the thermodynamic
           entropy increase (current macrostate multiplicity W) still rides on the recording bridge (L1,
-          Landauer) + the indifference measure; W can locally fluctuate (ArrowGroundingDescent.v: W 6->4->6),
+          Landauer) + the indifference measure; W can locally fluctuate (ArrowGroundingDescent.v, removed on 2027-01-01: W 6->4->6),
           which the room-monotonicity allows.
       (2) Identifying the ToS origin with the cosmological origin is a BRIDGE, not proven here.
       (3) The gravitational (Weyl-curvature) smoothness is a specific form of low initial entropy not
@@ -38,7 +38,7 @@
       различение = минимум актуализации) + (P4: монотонная актуализация => room максимален в начале и убывает
       вперёд). Гипотеза прошлого = ОСНОВАНИЕ ToS, не отдельная тонкая настройка. ЧЕСТНО: форсирует сторону +
       монотонность room (скелет); ВЕЛИЧИНУ роста энтропии несут мост записи (L1) + безразличие, W локально
-      флуктуирует (ArrowGroundingDescent); «происхождение ToS = космологическое» = мост; вейлева гладкость не
+      флуктуирует (ArrowGroundingDescent, removed on 2027-01-01); «происхождение ToS = космологическое» = мост; вейлева гладкость не
       закрыта. Это РЕДУКЦИЯ постулата к основанию, не полный вывод знака. Уровень: `редукция постулата к основанию`.
 
     STATUS: 7 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)

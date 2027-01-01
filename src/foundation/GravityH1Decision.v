@@ -2,11 +2,11 @@
       each observable's continuum-refinement behaviour, whether it is Element (finite continuum value)
       or RoleLimit (divergent) — the H1 finitization criterion turned into a decision over gravity's
       observables, then applied to sort the three pathologies as RoleLimit while the safe observables
-      land Element.  This is the engine GravityFinitization.v lacked: there the side was HAND-TAGGED by
+      land Element.  This is the engine GravityFinitization.v (removed on 2027-01-01) lacked: there the side was HAND-TAGGED by
       a match; here the side is PROVEN from the process.
 
-    -- What is genuinely new vs GravityFinitization.v --
-      GravityFinitization assigned `grav_side` by hand (a match on a constructor).  Here an observable is
+    -- What is genuinely new vs GravityFinitization.v (removed on 2027-01-01) --
+      GravityFinitization (removed on 2027-01-01) assigned `grav_side` by hand (a match on a constructor).  Here an observable is
       a PROCESS obs : nat -> Q (its lattice value as the cutoff is refined toward the continuum), and the
       side is DERIVED:  Bounded obs  => Element (the continuum value exists, finite);
                         Unbounded obs => RoleLimit (no finite continuum value = a pathology).
@@ -42,7 +42,7 @@
     это ЗДРАВЫЙ критерий со СВИДЕТЕЛЯМИ на архетипах.  Ключевой H1-факт: патология КОНЕЧНА на каждом конечном
     уровне (любой конечный префикс ограничен), НЕОГРАНИЧЕНА лишь в завершённом континууме => P4 (остановка на
     конечном уровне) сохраняет определённость.  Сортировка ВЫВОДИТ сторону из доказанного поведения процесса --
-    шаг над ручной разметкой GravityFinitization.v.
+    шаг над ручной разметкой GravityFinitization.v (removed on 2027-01-01).
 
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026

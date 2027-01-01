@@ -14,7 +14,7 @@
     HONEST SCOPE.  This formalizes the STRUCTURE of observer-vs-system time (a recasting of proper time
     vs coordinate time, grounded in P4 + the causal partial order).  It makes NO claim about the empirical
     reality of time travel or UFO technology — those are outside what the mathematics can speak to.  The
-    file names four files as its sources: ArrowGroundingDescent.v (P4 arrow), DiffeoIsRelabeling.v
+    file names four files as its sources: ArrowGroundingDescent.v (P4 arrow; removed on 2027-01-01), DiffeoIsRelabeling.v
     (coordinate time = relabelable Role), CausalStructureSynthesis.v (partial, not total, causal order) and
     CausalStructure.v.  None is imported: the definitions are local (the bridge: the last section).
 

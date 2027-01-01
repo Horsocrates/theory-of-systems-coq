@@ -1,7 +1,7 @@
 (** * AntigravityCondition.v — metaphysics-hint ①: the STRUCTURE the framework gives for "antigravity".
        Gravity = Rule reads the trace-reversed source rho + 3p (not just energy rho); attraction <-> rho+3p>0,
        ANTIGRAVITY (repulsion) <-> rho+3p<0, achievable with negative pressure (tension).  The cosmological
-       constant (p = -rho) IS antigravity.  This refines GravityRuleUniversality's gravity_no_screening
+       constant (p = -rho) IS antigravity.  This refines GravityRuleUniversality's (removed on 2027-01-01) gravity_no_screening
        (which was the pressureless rho>=0 case).
 
     WHAT THE REPO HAS (surveyed): cosmological-constant smallness (LambdaSmallnessExponent.v), vacuum energy

@@ -143,7 +143,6 @@ Auto-generated: 2026-03-28
 | ChiralAnomalyUniqueness.v | 16 | general_321_content, linear/cubic conditions, charge quantiz |
 | ChiralityFromL2.v | 17 | has_unpaired_charge, sm_is_chiral_strong, vectorlike_not_chi |
 | CombinatorialGrowth.v | 13 |  |
-| DepthThreeNecessity.v | 15 | depth_sufficient_for_matter, depth_bounded_by_terminal |
 | Distinction.v | 20 | Distinction record, positive/negative, boundary |
 | DistinctionProcess.v | 17 | distinction_sharpness, coherence_decay, measurement_complete |
 | DistinctionRepetition.v | 20 | repeats_at, no_repetition, is_minimal_nd, uniqueness_321 |
@@ -753,7 +752,6 @@ Auto-generated: 2026-03-28
 | HeisenbergReturn.v | 15 | X_op, P_op (position/momentum), XP_comm (commutator matrix) |
 | HeisenbergUncertainty.v | 10 | comm_exp_K2, comm_exp_K3, uncertainty bounds |
 | Hessian.v | 22 | function f, derivative f', second derivative f'', step size  |
-| HolographicBound.v | 11 | satisfies_holographic_bound, bh_entropy, bh_horizon_area |
 | HolographicEntropy.v | 12 | sphere_area_coefficient, G_newton, four_G_newton, bekenstein_e |
 | HolographicKac.v | 9 | boundary_sites, interior_sites, total_sites, boundary_fracti |
 | HydrogenRadial.v | 17 | H_hydrogen (kinetic + Coulomb), matrix entries, trace |
@@ -1014,7 +1012,6 @@ Auto-generated: 2026-03-28
 | EdgeStatesT.v | 12 | edge state count, perturbation stability |
 | HallConductanceT.v | 10 | Chern number C, Hall conductance sigma_xy = C * e^2/h |
 | SSHModelT.v | 18 | hopping amplitudes t1, t2; SSH Hamiltonian matrix entries |
-| TopologySynthesisT.v | 10 | SSH + Chern + Hall + Berry unified framework |
 
 ## src/stdlib/trading (31 files, 551 Qed)
 

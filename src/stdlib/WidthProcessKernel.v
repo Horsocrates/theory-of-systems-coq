@@ -8,7 +8,7 @@
     признаки φ_i = ·^i) на каждой ширине ТОЧНО рационально (Element); ∞-ширинное ядро —
     role-limit: при 0 < xy ядро Θ_n строго растёт с n, а при 0 < xy < 1 остаётся ниже 1/(1−xy)
     на каждой конечной ширине.  Завершённое ядро-объект (аксиома полноты = ¬P4, ср.
-    ERRHilbertProcess) — чтение; в файле доказано, что натуральные числа не ограничены.
+    ERRHilbertProcess, removed on 2027-01-01) — чтение; в файле доказано, что натуральные числа не ограничены.
 
     ============ E/R/R разбор ============
       Rules (L5): ширина n → размерность признаков; ядро = Gram-сумма Σ_{i<n} φ_i(x)φ_i(y);
@@ -103,7 +103,7 @@ Proof.
   rewrite Qmult_comm. rewrite Hg. lra.
 Qed.
 
-(** Для каждого B есть натуральное n > B: наибольшей ширины нет (ср. ERRHilbertProcess). *)
+(** Для каждого B есть натуральное n > B: наибольшей ширины нет (ср. ERRHilbertProcess, removed on 2027-01-01). *)
 Lemma width_unbounded : forall B : nat, exists n : nat, (B < n)%nat.
 Proof. intro B. exists (S B). lia. Qed.
 
@@ -139,6 +139,6 @@ Print Assumptions width_kernel_boundary.
 (*  при 0 < xy ширина-процесс строго растёт (Theta_grows); при 0 < xy < 1      *)
 (*  Θ_n·(1−xy) < 1: ∞-ширинное ядро не достигается (infinite_width_never_reached); *)
 (*  натуральные числа не ограничены (width_unbounded) = role-limit (¬P4, ср.   *)
-(*  ERRHilbertProcess).  Капстоун width_kernel_boundary.  Закрывает горизонт F  *)
+(*  ERRHilbertProcess, removed on 2027-01-01).  Капстоун width_kernel_boundary.  Закрывает горизонт F  *)
 (*  отчёта AI-ProcessMath СТРУКТУРНО (не архитектурный NTK).                    *)
 (* ========================================================================= *)

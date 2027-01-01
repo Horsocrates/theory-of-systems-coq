@@ -27,7 +27,7 @@
         irreducible physics import, the SAME one physics has (S = k log W is a postulate there too).
       So the true bedrock is NOT "entropy=count" (definitional) but the information<->heat link (Boltzmann).
 
-    HONEST CAVEAT.  Indifference is ToS-affine (EquipartitionRule/EquipartitionBedrock) but the softest ToS
+    HONEST CAVEAT.  Indifference is ToS-affine (EquipartitionRule/EquipartitionBedrock, the latter removed on 2027-01-01) but the softest ToS
     principle (a qualitative->quantitative gap, weaker than P4).  And "config = distinction-set => W=2^count"
     is near-definitional but assumes the distinctions are INDEPENDENT (no constraints) -- the free/max-entropy
     case.  The information arrow rests on these (ToS-internal); only HEAT needs Boltzmann.

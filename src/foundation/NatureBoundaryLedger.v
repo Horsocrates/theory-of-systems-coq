@@ -21,7 +21,7 @@
       (3) Spatial finiteness       -> Undecided.  Curvature is observed near-flat; compatible with a finite
           OR an infinite universe — observation does not decide.
       (4) Lambda value             -> NotDerived.  The observed cosmological constant is ~10^-122 in Planck
-          units; GravityFinitization.v only proves an O(1) per-mode bound — many orders of magnitude away.
+          units; GravityFinitization.v (removed on 2027-01-01) only proves an O(1) per-mode bound — many orders of magnitude away.
       (5) Holographic information   -> SupportsFinite (theoretical).  The Bekenstein bound S <= A/4 says a
           finite region holds a FINITE, definite amount of information — finite actuality.  (HONEST: this is
           theoretical consensus, not a direct measurement.)
@@ -135,7 +135,7 @@ Proof. unfold sho_gap. vm_compute. reflexivity. Qed.
 (*  Window 4 — Lambda NOT derived; Window 5 — holographic finiteness        *)
 (* ===================================================================== *)
 
-(** The O(1) per-mode vacuum bound (1/2, from GravityFinitization.v) is nowhere near the observed
+(** The O(1) per-mode vacuum bound (1/2, from GravityFinitization.v, removed on 2027-01-01) is nowhere near the observed
     ~10^-122 — not even as small as 10^-6.  So Lambda's value is NOT explained. *)
 Lemma lambda_not_explained : ~ ((1 # 2) <= (1 # 1000000)).
 Proof. apply Qlt_not_le. vm_compute. reflexivity. Qed.
