@@ -39,7 +39,7 @@
     CONSEQUENCE (as read): sin²θ_W = 3/13 given the bridge r = 3/10, which is an identification.
     It follows from:
       L2+L3 → θ=1 → κ=1/10 → r=3/10 → sin²θ_W = 3/13.
-    In this file: the algebra of θ and the arithmetic; the status: SinThetaWDerivationStatus.v.
+    In this file: the algebra of θ and the arithmetic; the status: SinThetaWDerivationStatus.v (removed on 2027-01-01).
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith.
@@ -306,6 +306,6 @@ Qed.
        three; κ, D, r and the angle are not defined in this file, and
        no conjunct is derived from another.  The status of the number
        3/13 (derived modulo one identification, the bridge r = 3/10):
-       SinThetaWDerivationStatus.v, WeinbergAngleDerivation.v.
+       SinThetaWDerivationStatus.v (removed on 2027-01-01), WeinbergAngleDerivation.v.
 
     PRICE: all 15 statements are closed (no axioms). *)

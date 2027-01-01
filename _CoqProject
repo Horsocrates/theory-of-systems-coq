@@ -678,7 +678,6 @@ src/stdlib/Graph.v
 src/stdlib/GraphAlgorithms.v
 src/stdlib/GravitonSpectrum.v
 src/stdlib/GroupTheory.v
-src/stdlib/H1_LatticeDirac.v
 src/stdlib/H2_ChernClass.v
 src/stdlib/HamiltonianProcess.v
 src/stdlib/Hessian.v
@@ -969,7 +968,6 @@ src/stdlib/PiConvergenceRate.v
 src/stdlib/PiConnections.v
 src/stdlib/PiSynthesis.v
 # Holographic principle
-src/stdlib/DistinctionAsBoundary.v
 src/stdlib/HolographicKac.v
 # Pi from three origins
 src/stdlib/PiArchimedes.v
@@ -1078,7 +1076,6 @@ src/stdlib/qphysics/FundamentalIntegral.v
 src/stdlib/qphysics/QMatrixElements.v
 src/stdlib/qphysics/HeSlaterBasis.v
 src/stdlib/qphysics/HeCoulombIntegral.v
-src/stdlib/qphysics/HeCIMatrix.v
 # Q-Physics Theorem
 src/stdlib/qphysics/IrrationalsClassification.v
 src/stdlib/qphysics/QEigenvalueTheorem.v
@@ -1094,8 +1091,6 @@ src/stdlib/qchem/HeteronuclearIntegrals.v
 src/stdlib/qchem/CooperPair.v
 src/stdlib/qchem/BCSGap.v
 src/stdlib/qchem/BCSTransferMatrix.v
-src/stdlib/qchem/HoneycombLattice.v
-src/stdlib/topology/SSHModelT.v
 src/stdlib/quantum/GroverSpectralQ.v
 src/stdlib/quantum/SimulationClassQ.v
 src/stdlib/graph/GraphZoo.v
@@ -1461,9 +1456,6 @@ src/foundation/MonicRationalRoot.v
 src/foundation/CharPolyEigenvalue3.v
 src/foundation/GeneralEigenvalueIntegral.v
 src/foundation/DeterminantModB.v
-src/foundation/PhysicsDemarcation.v
-src/foundation/DerivedVsNumerological.v
-src/foundation/SinThetaWDerivationStatus.v
 src/foundation/H1AlgebraicElement.v
 src/foundation/H1AlgebraicDecider.v
 src/foundation/EulerProcessRoleLimit.v

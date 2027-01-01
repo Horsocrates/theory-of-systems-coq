@@ -18,7 +18,7 @@
     role-limit verdict is completed by the cited surd fact "117 is not a perfect square"
     (= sqrt 13 not in Q; GeneralSqrt.v / Sqrt thread, atlas page I), taken here as a hypothesis.
 
-    He CI entries replicated from src/stdlib/qphysics/HeCIMatrix.v (H11=-729/256, H22=-45/16,
+    He CI entries replicated from src/stdlib/qphysics/HeCIMatrix.v (removed on 2027-01-01; H11=-729/256, H22=-45/16,
     H12=H21=-3/256) — replicated locally per the project's stale-.vo policy, with this citation.
 
     Elements: the hydrogen-like diagonal matrix; the helium CI matrix; the numbers (disc 117/65536)
@@ -67,7 +67,7 @@ Proof. apply diagonal_spectrum_element; reflexivity. Qed.
 (*  Helium side: real coupling (H12 != 0) -> disc 117/65536 -> role-limit  *)
 (* ===================================================================== *)
 
-(** The helium CI 2x2 matrix (entries from HeCIMatrix.v). *)
+(** The helium CI 2x2 matrix (entries from HeCIMatrix.v, removed on 2027-01-01). *)
 Definition heCI : Mat2 := mk2 (- (729 # 256)) (- (3 # 256)) (- (3 # 256)) (- (45 # 16)).
 
 (** ★ its discriminant is exactly 117/65536. *)
