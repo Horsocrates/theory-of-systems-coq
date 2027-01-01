@@ -5,7 +5,7 @@
 [![Axioms](https://img.shields.io/badge/Axioms-2-green.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> The formal layer of the Theory of Systems: 1,853 files, 31,874 proofs.
+> The formal layer of the Theory of Systems: 1,368 files, 25,171 proofs.
 > Every proof is checked by Rocq 9.0.1. No `Admitted`. Two axioms.
 
 ## What this is
@@ -96,8 +96,9 @@ horizon.
 
 ## What is the horizon
 
-- **Physics.** The files about physics are kept here as probes of the method:
-  exact computations on finite rational models. Deriving physical laws and
+- **Physics.** The physics branch was removed from this repository on
+  2027-01-01. Some of the remaining files still carry names and comments from
+  physics; their statements are mathematics. Deriving physical laws and
   measured values is the horizon.
 - **Exact statements over the continuum.** An exact zero in the intermediate
   value theorem and Heine–Borel without a premise are out of reach over
@@ -129,7 +130,7 @@ Counts:
     grep -rn '^Admitted\.' src/ Architecture_of_Reasoning/ --include="*.v" | wc -l
 
 The first command also counts the word inside a few comments, so it prints a
-slightly larger number than 31,874. The second prints 0.
+slightly larger number than 25,171. The second prints 0.
 
 ## How to check a claim
 

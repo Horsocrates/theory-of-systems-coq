@@ -109,10 +109,10 @@ Proof. rewrite entropy_2pt_value. rewrite entropy_3pt_value. lra. Qed.
     - Irreversibility of the RG flow is not stated in this file
 
     Files on neighbouring subjects:
-    1. ArrowFromDistinction (not imported)
+    1. ArrowFromDistinction (removed on 2027-01-01) (not imported)
     2. IndivisibleDistinction (not imported)
     3. ProcessOptimalTransport → the type TransportPlan used here; the cost is typed by hand
-    4. LatticeRG (not imported)
+    4. LatticeRG (removed on 2027-01-01) (not imported)
 
     Irreversibility of RG as a consequence of indivisibility of distinction is a horizon:
     no theorem here derives it.

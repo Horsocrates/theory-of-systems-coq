@@ -12,7 +12,7 @@ Open Scope Q_scope.
 (** Tree-level: m_W^2/m_Z^2 = cos^2(theta_W) = 10/13 *)
 (** Physical: (80.369/91.188)^2 = 0.77679 *)
 (** Tree: 10/13 = 0.76923 *)
-(** Gap: 0.00756 → need ~1% correction (ProcessQuotedNumbers.v: quoted_sq_decimal, tree_gap_decimal) *)
+(** Gap: 0.00756 → need ~1% correction (ProcessQuotedNumbers.v (removed on 2027-01-01): quoted_sq_decimal, tree_gap_decimal) *)
 
 (** ★ 1-loop Veltman rho parameter: *)
 (** delta_rho = 3 * G_F * m_t^2 / (8 * pi^2 * sqrt(2)) *)
@@ -74,7 +74,7 @@ Qed.
 (** Experimental: 0.77679 *)
 (** Tree: 0.76923 *)
 
-(** ERROR ANALYSIS (ProcessQuotedNumbers.v: tree_error_decimal, one_loop_error_decimal): *)
+(** ERROR ANALYSIS (ProcessQuotedNumbers.v (removed on 2027-01-01): tree_error_decimal, one_loop_error_decimal): *)
 (** Tree error: |0.76923 - 0.77679| / 0.77679 = 0.97% *)
 (** 1-loop error: |0.77600 - 0.77679| / 0.77679 = 0.10% *)
 (** Improvement: about 10x *)
@@ -104,7 +104,7 @@ Qed.
 (** ★ Summary: *)
 (** Tree:     m_W^2/m_Z^2 = 10/13     = 0.7692    (1.0% off) *)
 (** 1-loop:   x (1+delta_rho) = 0.7760              (0.10% off) *)
-(** Physical: 0.7768 (decimals: ProcessQuotedNumbers.v) *)
+(** Physical: 0.7768 (decimals: ProcessQuotedNumbers.v (removed on 2027-01-01)) *)
 (** Inputs: r = 3/10, alpha = 1/137, (m_t/m_W)^2 = 14/3, pi = 22/7 *)
 
 (** sin^2(theta) + cos^2(theta) = 1 still holds *)

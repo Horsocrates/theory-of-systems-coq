@@ -10,7 +10,7 @@
     Coupled oscillators on graph → wave that travels.
 
     The discrete wave equation = Klein-Gordon with m=0.
-    Same as LatticeFieldEquations.v but derived here as SOUND.
+    Same as LatticeFieldEquations.v (removed on 2027-01-01) but derived here as SOUND.
 *)
 
 From Stdlib Require Import QArith Lia ZArith PeanoNat.

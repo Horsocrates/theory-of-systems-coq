@@ -145,7 +145,7 @@ Theorem emergence_nonneg_below_eps : forall G gc eps,
   0 <= physical_emergence G gc.
 Proof. intros. apply emergence_nonneg. Qed.
 
-(** A chosen formula: the number 289/384 (from ProcessMassGap.v)
+(** A chosen formula: the number 289/384 (from ProcessMassGap.v (removed on 2027-01-01))
     minus quantization_strength G. The correction is set by definition,
     not derived; beta does not enter the formula.
     For a flat geometry the correction is 0 (corrected_gap_flat). *)

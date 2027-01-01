@@ -12,7 +12,7 @@
       element = an extremal root of the char. poly       (L1, E-formula: the ground)
 
     WHAT IS PROVED (the honest core — reconciles the EXISTING "the three formulas are
-    INDEPENDENT" result of SHOThreeFormulas.v with the generative order):
+    INDEPENDENT" result of SHOThreeFormulas.v (removed on 2027-01-01) with the generative order):
       * Rules -> Roles  (cayley_hamilton): the rule obeys its own roles, M^2 = tr*M - det*I
         — the char. polynomial is intrinsic to M; the roles are a FUNCTION of the rule.
       * Roles <-> Elements (vieta_from_roots): the eigenvalues' sum / product ARE (tr, det)
@@ -28,7 +28,7 @@
 
     So: STRUCTURE flows Rules->Roles->Elements (generated, strict); SCALE is free input.
     The R-formula (spectrum) sits on the FINITIZATION BOUNDARY: Element iff disc a perfect
-    square — cross-link to ReductionAtlasSynthesis / H1, developed in ThreeFormulaBoundary.v.
+    square — cross-link to ReductionAtlasSynthesis / H1, developed in ThreeFormulaBoundary.v (removed on 2027-01-01).
     (sho_companion_* foreshadows it: the SHO evolution rule is unimodular, det = 1.)
 
     Elements: concrete systems (identity, shear, SHO companion) instantiating (rule,roles,element)

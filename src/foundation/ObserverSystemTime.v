@@ -15,8 +15,8 @@
     vs coordinate time, grounded in P4 + the causal partial order).  It makes NO claim about the empirical
     reality of time travel or UFO technology — those are outside what the mathematics can speak to.  The
     file names four files as its sources: ArrowGroundingDescent.v (P4 arrow; removed on 2027-01-01), DiffeoIsRelabeling.v
-    (coordinate time = relabelable Role), CausalStructureSynthesis.v (partial, not total, causal order) and
-    CausalStructure.v.  None is imported: the definitions are local (the bridge: the last section).
+    (coordinate time = relabelable Role), CausalStructureSynthesis.v (removed on 2027-01-01) (partial, not total, causal order) and
+    CausalStructure.v (removed on 2027-01-01).  None is imported: the definitions are local (the bridge: the last section).
 
     Elements: events (stage, site) ; the proper-time stage-count fst ; spacelike witnesses.
     Roles:    proper time = observer Role (irreversible P4 arrow) ; system time = relabelable frame Role

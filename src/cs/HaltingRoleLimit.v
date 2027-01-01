@@ -19,7 +19,7 @@
       - foundation/P4_Eliminates_Pi11.v : Program := nat, a TOTAL universal `eval_program`
         (no halting).  Here we ADD the partiality/halting dimension it omits, with 0 axioms
         (the abstraction is discharged as section hypotheses, not a Parameter).
-      - foundation/GravityH1Decision.v  : boundedness of a process = "the halting problem in
+      - foundation/GravityH1Decision.v (removed on 2027-01-01)  : boundedness of a process = "the halting problem in
         disguise"; a SOUND-but-not-total classifier.  Here the halting problem is explicit.
       - Roles.v §XII                    : every paradox = circular status `s = f s`, f
         fixpoint-free.  no_halting_decider IS that pattern with f = negb.
@@ -229,7 +229,7 @@ End HaltingBoundary.
 (** THE ELEMENT / ROLE-LIMIT CUT, made precise:
       - bounded_halting_decidable : halts_in n  is DECIDABLE   (Element side, PART A)
       - no_halting_decider        : halts        is NOT         (role-limit, PART C)
-    Same shape as GravityH1Decision.v ("finite at every level, unbounded only in the
+    Same shape as GravityH1Decision.v (removed on 2027-01-01) ("finite at every level, unbounded only in the
     limit").  Computability = the finitization boundary OF the project, made algorithmic.
 
     ONE diagonal underlies both PART C and uncountability (ProcessDiagonal.v): the core

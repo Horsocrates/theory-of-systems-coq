@@ -32,7 +32,7 @@
                     both signs occur: rotations +1, swap −1.  Here det = 1 is a further selection.
       BornWeight  — for a natural p >= 1 the weight |a|^p + |b|^p is preserved by every rotation
                     exactly when p = 2 (rotation_invariant_exponent_is_two).  That the weight has to
-                    be rotation-invariant is an input (BornRuleDescent: NormChoice = PositedInput).
+                    be rotation-invariant is an input (BornRuleDescent (removed on 2027-01-01): NormChoice = PositedInput).
       Continuity  — ROLE-LIMIT in the text; this file has no formula about closure or continuity.
       Linearity   — ROLE-LIMIT (POTENTIALITY — the potential mode of distinction) — NOT a posit.
     Net: the file has two roles and rational amplitudes: the rational rotations of the plane, the
@@ -156,7 +156,7 @@ Qed.
 (** ★ The formula below is the inequality 1 < |3/5| + |4/5|.  The rotation rot (3/5) (4/5) takes the
     pole (1, 0) to (3/5, 4/5): the sum of the absolute values grows from 1 to 7/5.  That for a natural
     p >= 1 only the exponent 2 is preserved by every rotation: rotation_invariant_exponent_is_two
-    (end of the file).  Cf. BornRuleDescent.square_preserved / only_square_conserved. *)
+    (end of the file).  Cf. BornRuleDescent.square_preserved (removed on 2027-01-01) / only_square_conserved. *)
 Lemma one_norm_broken_by_rotation : 1 < Qabs (3#5) + Qabs (4#5).
 Proof. vm_compute. reflexivity. Qed.
 
@@ -219,7 +219,7 @@ Proof. intros r; destruct r; simpl; discriminate. Qed.
     p = 2 is rotation-invariant: rotation_invariant_exponent_is_two (end of the file).  The single
     remaining INPUT is "why interference / the 2-norm symmetry" = being on the role-limit (continuous)
     side of the Element/role-limit boundary (the theory's foundation, the ≥1 footing — NOT a new
-    posit; cf. BornRuleDescent: NormChoice = PositedInput). *)
+    posit; cf. BornRuleDescent (removed on 2027-01-01): NormChoice = PositedInput). *)
 Theorem born_exponent_is_derived :
   (forall c sn x y, c*c + sn*sn == 1 ->
      dist_form (apply2 (rot c sn) (x, y)) == dist_form (x, y))
@@ -482,7 +482,7 @@ Qed.
        p <> 2 is the rotation rot (3/5) (4/5) on the pole (1, 0): only_exponent_two_preserved).
        For p = 0 the weight is the constant 2.  Exponents that are not natural numbers are outside
        the statement.  Not derived: that the weight has to be invariant under the rotations (an
-       input; BornRuleDescent: NormChoice = PositedInput) and that the weight is a probability
+       input; BornRuleDescent (removed on 2027-01-01): NormChoice = PositedInput) and that the weight is a probability
        (the horizon).
 
     3. THE DETERMINANT.  A matrix that preserves dist_form on every state has det·det = 1

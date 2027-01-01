@@ -13,7 +13,7 @@ From Stdlib Require Import Lqa.
 
 Open Scope Q_scope.
 
-(** Replicated from ProcessDimTransmutation to avoid stale .vo dependency *)
+(** Replicated from ProcessDimTransmutation (removed on 2027-01-01) to avoid stale .vo dependency *)
 Definition pi_approx : Q := 22 # 7.
 
 Definition beta_0 (N_c N_f : nat) : Q :=

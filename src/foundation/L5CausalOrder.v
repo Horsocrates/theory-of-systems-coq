@@ -326,6 +326,6 @@ Qed.
        the cone of speed 1 on a line of sites is a partial order and is the reachability by unit
        steps.  The passage from the law L5 to this relation is in no formula of this file.
        Neighbours: the tie to the signs of the interval is
-       CausalStructureSynthesis.causal_precedence_is_the_sign_of_the_interval; the same order
+       CausalStructureSynthesis.causal_precedence_is_the_sign_of_the_interval (removed on 2027-01-01); the same order
        on another record is ObserverSystemTime.causal_le_is_causally_precedes.
     PRICE: all 20 statements are closed under the global context. *)

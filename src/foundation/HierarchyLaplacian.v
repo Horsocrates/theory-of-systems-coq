@@ -10,7 +10,7 @@
      ★ a coupling mode is RATIONAL (Element)  <=>  the discriminant is a perfect square in Q.
        Surd discriminant => surd coupling modes (role-limit).
 
-   This is exactly the criterion of foundation/ThreeFormulaBoundary.v (spectrum_element_iff_square_disc),
+   This is exactly the criterion of foundation/ThreeFormulaBoundary.v (removed on 2027-01-01) (spectrum_element_iff_square_disc),
    now read on the INTER-LEVEL COUPLING: the spectrum of how systems influence neighbours across the
    hierarchy sits on the SAME Element/role-limit boundary as everything else in ToS.  Two exemplars:
      -- diagonal coupling [[2,0],[0,3]]: disc = 1 (a square) => rational modes {2,3} -- Element;
@@ -117,7 +117,7 @@ Proof. discriminate. Qed.
       (role-limit) golden coupling [[0,1],[1,1]]: disc 5 (non-square per atlas) => surd modes {phi,1-phi};
       (H1)         the rational (Element) and surd (role-limit) spectrum sides are disjoint.
     The spectrum of how systems influence neighbours across the hierarchy sits on the SAME
-    Element/role-limit boundary as the rest of ToS (the ThreeFormulaBoundary disc-square criterion).
+    Element/role-limit boundary as the rest of ToS (the ThreeFormulaBoundary (removed on 2027-01-01) disc-square criterion).
     Rational coupling = Element; surd coupling = role-limit, located NOT crossed. *)
 Theorem hierarchy_laplacian_spectrum :
   (forall a b c d, cl_disc a b c d == cl_tr a b c d * cl_tr a b c d - 4 * cl_det a b c d)

@@ -129,7 +129,7 @@ Proof.
   lra.
 Qed.
 
-(** The same formula as in process/ProcessSpecificHeat.v (not imported here): *)
+(** The same formula as in process/ProcessSpecificHeat.v (removed on 2027-01-01) (not imported here): *)
 (** discrete_specific_heat u_plus u_mid u_minus beta delta =
     beta^2 * (u_plus - 2*u_mid + u_minus) / delta^2 *)
 Lemma heat_capacity_matches : forall U_p U_m U_0 beta h,

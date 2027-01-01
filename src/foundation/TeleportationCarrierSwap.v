@@ -245,7 +245,7 @@ Qed.
        o10, o00 recovers the state (a_wrong_correction_recovers_a_state_on_the_axis).
     5. The same input goes to two carriers (the_same_input_goes_to_two_carriers): that the
        input is consumed (move, not copy) is not in the formulas of this file.
-       TeleportationResourceNoClone.v continues from here.
+       TeleportationResourceNoClone.v (removed on 2027-01-01) continues from here.
     6. The reading: teleportation is a carrier swap, the system passes into a system; the state
        is the observable class (P3), the carrier is the Element, the Role is re-assigned.
        Elements, Roles, P3, entanglement and the classical channel are in no formula of this

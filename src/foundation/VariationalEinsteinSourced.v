@@ -15,7 +15,7 @@
                         the content; the case the repo deferred);
       - it is a genuine MINIMUM: S(delta) - S(kappa*m) = (delta - kappa*m)^2 >= 0 (completing the square).
     Read as L4: the actual geometry is the self-grounded extremum (no unspent variation).  This is the
-    variational ORIGIN of the Rule=content matching (EinsteinRuleElementCoupling), now with a source.
+    variational ORIGIN of the Rule=content matching (EinsteinRuleElementCoupling (removed on 2027-01-01)), now with a source.
 
     ============ E/R/R разбор ============
       Elements : дефицит delta (значение кривизны), масса m (содержание/источник в вершине).

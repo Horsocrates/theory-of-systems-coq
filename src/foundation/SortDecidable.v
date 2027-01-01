@@ -1,5 +1,5 @@
 (** * SortDecidable.v — Q4 of the open agenda: can the Element/role-limit SORT be made a TOTAL DECISION
-      PROCEDURE on a restricted, decidable class?  YES.  The general sort is UNDECIDABLE (GravityH1Decision.v:
+      PROCEDURE on a restricted, decidable class?  YES.  The general sort is UNDECIDABLE (GravityH1Decision.v (removed on 2027-01-01):
       boundedness of an arbitrary process is the halting problem).  But restricted to the class { sqrt n :
       n in nat }, the sort is TOTAL and correct: sqrt n is Element (rational) iff n is a perfect square —
       and "n is a perfect square" is decidable, computed via the integer square root Nat.sqrt.
@@ -124,7 +124,7 @@ Proof. reflexivity. Qed.
       (role-limit) sort_sqrt n = false <-> n is not a perfect square (sqrt n irrational = role-limit);
       (decidable)  the dichotomy is constructively decidable (decide_sqrt always terminates with a proof);
       (concrete)   sqrt 4 Element, sqrt 2 role-limit.
-    The general sort is UNDECIDABLE (GravityH1Decision.v: the halting problem); restricted to { sqrt n },
+    The general sort is UNDECIDABLE (GravityH1Decision.v (removed on 2027-01-01): the halting problem); restricted to { sqrt n },
     where the criterion is computable (Nat.sqrt), it is a TOTAL, correct decision procedure.  The boundary
     of decidability is exactly "is the Element/role-limit criterion computable on this class?". *)
 Theorem sort_total_on_decidable_class :

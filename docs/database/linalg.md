@@ -160,7 +160,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Power method over Q: Rayleigh quotient and convergence rate**
 
 - **Topic.** The Rayleigh quotient (scale-invariant, of identity/diagonal basis), power iteration (zero/step/identity/diagonal/scale/add), the Rayleigh quotient constant on a diagonal basis, self-adjoint Rayleigh, a diagonal convergence-rate bound, and decreasing power ratios.
-- **Role.** Iterative-eigenvalue file of the linalg branch. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, SeriesConvergence, BasisAndMatrices, EigenvalueTheory, InnerProductSpace, MatrixOps and Orthogonality; imported by gauge.TransferMatrix, EigenvalueSynthesis and stdlib.PerronFrobenius.
+- **Role.** Iterative-eigenvalue file of the linalg branch. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, LinearAlgebra, SeriesConvergence, BasisAndMatrices, EigenvalueTheory, InnerProductSpace, MatrixOps and Orthogonality; imported by gauge.TransferMatrix, EigenvalueSynthesis and stdlib.PerronFrobenius. By the code on 2027-01-01: TransferMatrix.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: linalg.InnerProductSpace; ToS: linalg.BasisAndMatrices; ToS: linalg.Orthogonality; ToS: SeriesConvergence; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory
 - **E/R/R.** _Elements:_ степенные итерации; отношение Рэлея. _Roles:_ степенной метод = роль-процесс приближения доминирующего собственного значения. _Rules:_ rayleigh_scale_invariant; power_iterate_diag_basis; Qpow_le_1_below_1. _P4:_ каждая итерация конечна над Q (Element); сходимость к собственному значению — role-limit процесса.
@@ -342,7 +342,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Quantum states over Q: basis, inner product, normalization**
 
 - **Topic.** QState, basis vectors (orthogonal, normalized, distinct), state inner product (Cauchy, linear), Cauchy-Schwarz.
-- **Role.** Linear algebra over Q (state vectors), moved from physics/ on 2026-12-24. Underlies Qubit/SpinChain. Imports CauchyReal, LinearAlgebra, ProcessGeneral and linalg InnerProductSpace/BasisAndMatrices/Orthogonality.
+- **Role.** Linear algebra over Q (state vectors), moved from physics/ on 2026-12-24. Underlies Qubit/SpinChain. Imports CauchyReal, LinearAlgebra, ProcessGeneral and linalg InnerProductSpace/BasisAndMatrices/Orthogonality. By the code on 2027-01-01: SpinChain.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: ProcessGeneral; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality; ToS: linalg.BasisAndMatrices
 - **E/R/R.** _Elements:_ квантовые состояния QState; базис. _Roles:_ состояние как роль; базис ортонормирован. _Rules:_ basis_orthogonal; basis_state_normalized. _P4:_ состояния точны над Q (Element).
@@ -508,7 +508,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 **Basis vectors, matrix entries, identity and diagonal matrices over Q**
 
 - **Topic.** basis_vec and its entries; mat_row, mat_entry; mat_vec_mul row formula; is_symmetric; id_mat and diag_mat with entry formulas and symmetry; dot product with a basis vector; action of the identity and of a diagonal matrix on a vector.
-- **Role.** Linear algebra base for src/linalg, src/projective and the matrix files of src/stdlib; imported (Require Export) by linalg/QState.v, QObservable.v, SpinChain.v, BornRule.v.
+- **Role.** Linear algebra base for src/linalg, src/projective and the matrix files of src/stdlib; imported (Require Export) by linalg/QState.v, QObservable.v, SpinChain.v, BornRule.v. By the code on 2027-01-01: SpinChain.v, BornRule.v, named in this record, were removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: linalg.InnerProductSpace; ToS: linalg.Orthogonality
 - **E/R/R.** _Elements:_ Векторы QVec и матрицы QMat над Q. _Roles:_ Базисный вектор e_j; строка и элемент матрицы; единичная и диагональная матрицы. _Rules:_ Формулы элементов; симметричность; (e_i, v) = v_i; действие единичной и диагональной матриц на вектор. _P4:_ Всё конечно и точно над Q (Element).

@@ -1,7 +1,7 @@
 (** * EulerProcessRoleLimit.v — beyond the ALGEBRAIC boundary: the Euler number e as a PROVEN role-limit.
        H1AlgebraicDecider decided Element-ness for every ALGEBRAIC number (root of an integer polynomial).
        e is transcendental — no such polynomial — so it lives only as a PROCESS (the series Σ 1/k!).  The repo
-       already has the process (IrrationalsClassification.e_partial / local_qfact) but only ASSERTS its status
+       already has the process (IrrationalsClassification.e_partial (removed on 2027-01-01) / local_qfact) but only ASSERTS its status
        (classify_e := ProcessQ); ProcessExpProcess.v even calls "is e irrational?" a non-question under P4
        (e is an unfinished process, not a completed object).  This proves the P4-CONSISTENT teeth: the
        e-PROCESS SEPARATES from EVERY rational — for any rational r there is a stage whose trapping interval
@@ -43,7 +43,7 @@ From Stdlib Require Import QArith Lqa Lia ZArith Arith Factorial.
 Local Open Scope Q_scope.
 
 (* ===================================================================== *)
-(*  The e-process (replicated from IrrationalsClassification.v, cited)      *)
+(*  The e-process (replicated from IrrationalsClassification.v (removed on 2027-01-01), cited)      *)
 (* ===================================================================== *)
 
 Fixpoint qfact (n : nat) : Q :=

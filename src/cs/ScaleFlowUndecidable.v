@@ -1,5 +1,5 @@
 (** * ScaleFlowUndecidable.v — the bridge: deciding a scale-flow's Element/role-limit side IS halting
-      Connects the "Иерархии и Каскады" direction (foundation/InterLevelCalculus.v) to the
+      Connects the "Иерархии и Каскады" direction (foundation/InterLevelCalculus.v (removed on 2027-01-01)) to the
       Computer-Science branch: InterLevelCalculus gives the SEMANTIC dichotomy (a monotone scale-flow
       is Element=bounded XOR role-limit=unbounded); here we prove that DECIDING which side a flow is
       on is undecidable — flow-unboundedness is a RoleLimitDrawn boundary — by REDUCING halting to it.
@@ -53,7 +53,7 @@ From ToS Require Import cs.BoundaryDecidability.
 Close Scope Q_scope.
 
 (* ===================================================================== *)
-(*  Replicated from foundation/InterLevelCalculus.v (cited, not imported) *)
+(*  Replicated from foundation/InterLevelCalculus.v (removed on 2027-01-01) (cited, not imported) *)
 (* ===================================================================== *)
 
 Definition ScaleFlow := nat -> Q.
@@ -63,7 +63,7 @@ Definition unbounded (f : ScaleFlow) : Prop := forall B, exists n, Qlt B (f n).
 Definition flow_element (f : ScaleFlow) : Prop := nondecreasing f /\ exists B, bounded_above f B.
 Definition flow_role_limit (f : ScaleFlow) : Prop := nondecreasing f /\ unbounded f.
 
-(** Naturals are cofinal in Q (from GravityH1Decision.v / InterLevel arena). *)
+(** Naturals are cofinal in Q (from GravityH1Decision.v (removed on 2027-01-01) / InterLevel arena). *)
 Lemma arch_nat : forall B : Q, exists n : nat, Qlt B (inject_Z (Z.of_nat n)).
 Proof.
   intro B. destruct (Qarchimedean B) as [p Hp]. exists (Pos.to_nat p).
@@ -223,7 +223,7 @@ Section FlowReduction.
 
   (** ★ THE BRIDGE: if divergence is undecidable (RoleLimitDrawn — as for a universal machine,
       cf. no_halting_decider), then so is a scale-flow's role-limit (unbounded) side.  Deciding
-      InterLevelCalculus's Element/role-limit dichotomy is halting. *)
+      InterLevelCalculus's (removed on 2027-01-01) Element/role-limit dichotomy is halting. *)
   Theorem scale_flow_role_limit_undecidable :
     RoleLimitDrawn (fun c => diverges Config step halted c) ->
     RoleLimitDrawn (fun c => flow_role_limit (g c)).
@@ -240,7 +240,7 @@ Section FlowReduction.
 
 End FlowReduction.
 
-(** Synthesis: InterLevelCalculus.v's monotone Element(bounded)/role-limit(unbounded) dichotomy and
+(** Synthesis: InterLevelCalculus.v's (removed on 2027-01-01) monotone Element(bounded)/role-limit(unbounded) dichotomy and
     the CS branch are ONE boundary along two hierarchies (scale vs computation).  The CS branch
     supplies the missing computability layer: the bounded/unbounded side is RoleLimitDrawn (deciding
     it is halting).  Element direction (halts -> bounded) is constructive (our Element floor);

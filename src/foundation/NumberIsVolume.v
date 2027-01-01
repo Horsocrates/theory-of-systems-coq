@@ -1,6 +1,6 @@
 (** * NumberIsVolume.v — "number = volume" made rigorous: the counting measure on a causal set is a
       genuine FINITELY-ADDITIVE, MONOTONE measure with empty = 0, and on the chain the half-open causal
-      segments TILE exactly, so the volume adds.  This deepens the NUMBER half of CausalOrderGeometry.v:
+      segments TILE exactly, so the volume adds.  This deepens the NUMBER half of CausalOrderGeometry.v (removed on 2027-01-01):
       "number = volume" is not a metaphor but a measure — and the volume is intrinsically FINITE (a nat),
       the Element-side replacement of the continuum volume integral integral sqrt(-g).
 

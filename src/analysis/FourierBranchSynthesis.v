@@ -159,8 +159,8 @@ Qed.
   APPLICATIONS (existing files):
   — Weinberg angle: sin²θ = 3/13 from DOF counting (DOFCounting.v)
   — Casimir effect: ζ(-3) = 1/120 from Bernoulli (CasimirProcess.v)
-  — Mass spectrum: eigenvalue gaps (MassFromSpectrum.v)
-  — One-loop corrections: δ from lattice propagator (WeinbergCorrectionFixed.v)
+  — Mass spectrum: eigenvalue gaps (MassFromSpectrum.v (removed on 2027-01-01))
+  — One-loop corrections: δ from lattice propagator (WeinbergCorrectionFixed.v (removed on 2027-01-01))
   — Band structure: Bloch theorem on periodic lattice (BlochTheorem.v, removed 2026-12-25)
 
   FUTURE DIRECTIONS:

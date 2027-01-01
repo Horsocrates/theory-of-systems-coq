@@ -6,7 +6,7 @@
     "classical_counterpart": "Borel determinacy (Martin) is classical and consumes large cardinals / strong axioms; HERE only FINITE-HORIZON determinacy (length-K games) is proven, axiom-free, plus a decidable-outcome layer. NEW: only the finite/role-limit split — full Borel determinacy stays a cited role-limit. (Re-declares classic locally.)",
     "title": "Finite-horizon game determinacy (axiom-free); full Borel determinacy a role-limit",
     "topic": "Length-K games with strategies for I/II: weak_determinacy for any payoff at finite horizon, zero-length games trivially determined, decidable play outcomes, plus a transfer-matrix path-count layer. The unbounded (genuine Borel) determinacy is the role-limit.",
-    "role": "Set-theory determinacy at the finite/Element side. Self-contained (lists, Q). Re-declares the classic axiom (one of 4 textual copies in the repo).",
+    "role": "Set-theory determinacy at the finite/Element side. Self-contained (lists, Q). Re-declares the classic axiom (one of 4 textual copies in the repo). By the code on 2027-01-01: TransferMatrix.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.",
     "qed": 19, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith, Lia, ZArith, List, Bool, Lqa, Classical_Prop"],
     "err": {

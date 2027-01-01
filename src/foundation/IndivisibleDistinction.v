@@ -240,7 +240,7 @@ Qed.
        distinctions are atomic; quantization from logic.  The formulas hold: the two fields
        give exactly one side, and the count of a list is a natural number once the unit is one
        distinction.  That discreteness does not fix the spacing:
-       QuantizationSynthesis.spacing_underdetermined_by_discreteness.
+       QuantizationSynthesis.spacing_underdetermined_by_discreteness (removed on 2027-01-01).
     PRICE: all_four_necessary, without_exhaustive_gap and indivisible_distinction_summary rest
        on classic (through distinction_of); the other 19 statements are closed under the global
        context.  One of them, positive_determines_negative, names distinction_of in its

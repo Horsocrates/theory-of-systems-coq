@@ -10,7 +10,7 @@
    the hierarchy by iterating an interaction) and DOWN by convergence (FrameworkConvergence's (removed on 2027-01-01) descent to
    the framework floor).
 
-   THE ONE GENUINE GENERAL THEOREM (reused from InterLevelCalculus.v, replicated here, 0 axioms):
+   THE ONE GENUINE GENERAL THEOREM (reused from InterLevelCalculus.v (removed on 2027-01-01), replicated here, 0 axioms):
      ★ element_excludes_role_limit -- a monotone inter-level flow cannot be both Element (bounded, a
        convergent closure) and role-limit (unbounded, an escaping closure).  The single universal dial.
 
@@ -78,7 +78,7 @@ Definition flow_element_up (f : ScaleFlow) : Prop :=
 Definition flow_role_limit_up (f : ScaleFlow) : Prop :=
   nondecreasing f /\ unbounded_above f.
 
-(** ★ THE universal dichotomy (reused from InterLevelCalculus.v): no monotone inter-level flow is both
+(** ★ THE universal dichotomy (reused from InterLevelCalculus.v (removed on 2027-01-01)): no monotone inter-level flow is both
     Element (bounded) and role-limit (unbounded).  The single dial across every instance. *)
 Theorem element_excludes_role_limit : forall f,
   flow_element_up f -> flow_role_limit_up f -> False.

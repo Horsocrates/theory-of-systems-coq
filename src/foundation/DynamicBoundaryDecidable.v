@@ -27,7 +27,7 @@
    is "b =? 0"); the GENUINE content is the TRICHOTOMY / frontier -- that the dynamic boundary is
    decidable for structured flows and undecidable for general ones -- not the depth of the linear class.
    The undecidable (general) side is CITED (cs/ScaleFlowUndecidable, the user's halting reduction), not
-   re-proved.  The flow predicates and arch_nat are replicated from InterLevelCalculus /
+   re-proved.  The flow predicates and arch_nat are replicated from InterLevelCalculus (removed on 2027-01-01) /
    ScaleFlowUndecidable (cited, self-contained).  Level: synthesis + observation + a decidable-class theorem.
 
    Elements: the flow nat->Q; the parameter b in Q; the boolean status verdict; arch_nat.
@@ -59,7 +59,7 @@ From Stdlib Require Import Lqa.
 Open Scope Q_scope.
 
 (* ===================================================================== *)
-(*  Flow predicates (replicated from InterLevelCalculus / ScaleFlowUndecidable) *)
+(*  Flow predicates (replicated from InterLevelCalculus (removed on 2027-01-01) / ScaleFlowUndecidable) *)
 (* ===================================================================== *)
 
 Definition ScaleFlow := nat -> Q.

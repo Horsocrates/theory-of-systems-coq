@@ -139,7 +139,7 @@ Qed.
 (** The Higgs mass as a PROCESS:
     At each resolution K: a Q-valued prediction
     For every K >= 2 the value is above the one without the correction
-    It passes 1.883 between K = 41 and K = 42 (ProcessQuotedNumbers.v: mH2_corrected_passes_observed)
+    It passes 1.883 between K = 41 and K = 42 (ProcessQuotedNumbers.v (removed on 2027-01-01): mH2_corrected_passes_observed)
     Under P4: m_H IS this process, not a fixed number *)
 
 Theorem lambda_physical_is_positive :

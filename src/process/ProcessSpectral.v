@@ -15,7 +15,7 @@
 (*    spectrum_n(A) = {λ₁^(n), ..., λ_n^(n)}                               *)
 (*                                                                            *)
 (*  Spectral gap: the eigenvalue difference process; its PMG condition is    *)
-(*  the one of process/ProcessBounds.v, not of gauge/ProcessMassGap.v.       *)
+(*  the one of process/ProcessBounds.v, not of gauge/ProcessMassGap.v (removed on 2027-01-01).       *)
 (*                                                                            *)
 (*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)

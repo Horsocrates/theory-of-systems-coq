@@ -43,7 +43,7 @@
     P4 diagnostic: the |ψ|² form is NOT derived (flagged AND proved underdetermined);
               determinism/probability do NOT conflict (different tiers); collapse = a tier
               transition, not a physical process within a tier.  The machine-checked physics —
-              BornRule.v, MeasurementProcess.v, BellTsirelson.v — is CITED as tier content, not
+              BornRule.v (removed on 2027-01-01), MeasurementProcess.v (removed on 2027-01-01), BellTsirelson.v — is CITED as tier content, not
               appropriated as structure.  Free will is a flagged node, not developed here.
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -203,6 +203,6 @@ Print Assumptions born_two_part.
 (*  (determinism_and_probability_coexist); collapse = a tier transition       *)
 (*  (collapse_extinguishes_probability).  Born's status is two-part           *)
 (*  (born_two_part): boundary-phenomenon = structural, |ψ|² = physical.       *)
-(*  The physics (BornRule/MeasurementProcess/BellTsirelson) is cited, not     *)
+(*  The physics (BornRule (removed on 2027-01-01)/MeasurementProcess (removed on 2027-01-01)/BellTsirelson) is cited, not     *)
 (*  appropriated.  Continues KnowledgeInteraction + KnowledgeTierLink.        *)
 (* ========================================================================= *)

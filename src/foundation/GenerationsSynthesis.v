@@ -20,7 +20,7 @@ From ToS Require Import foundation.GenerationsFromL4.
 
     ToS ANSWER:
     1. Matter-antimatter asymmetry requires CP violation
-       (balance_impossible: MatterAsymmetry.v; not imported here, used by no formula)
+       (balance_impossible: MatterAsymmetry.v (removed on 2027-01-01); not imported here, used by no formula)
     2. CP violation requires n_cp_phases >= 1
     3. n_cp_phases(n) = (n-1)(n-2)/2
     4. Minimum n with n_cp_phases >= 1: n = 3

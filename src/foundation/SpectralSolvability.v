@@ -2,7 +2,7 @@
       spectral role-limit STRATIFIED BY SOLVABILITY (Galois) -- a NEW kind of role-limit beyond surds:
       a coupling whose spectrum is radical-INEXPRESSIBLE (an unsolvable quintic, Abel-Ruffini).
 
-   Н1.3 (CubicCouplingSpectrum) stratified the boundary by DEGREE (2x2 square, 3x3 cube, degree-n surd).
+   Н1.3 (CubicCouplingSpectrum (removed on 2027-01-01)) stratified the boundary by DEGREE (2x2 square, 3x3 cube, degree-n surd).
    The Galois picture refines this: a polynomial's roots are expressible by radicals <=> its Galois group
    is solvable.  So the role-limit side of the inter-level coupling spectrum is itself STRATIFIED:
 

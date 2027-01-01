@@ -15,7 +15,7 @@
      -- no_maximal_level: над любым этажом есть строго больший => ПОРОЖДАЮЩАЯ структура, нет вершины
         (аналог no_maximal_rung у ℚ̄ и многообразия-процесса);
      -- tower_height_unbounded: высота башни — неограниченный монотонный поток => замыкание role-limit
-        (дихотомия InterLevelCalculus: монот.+неогранич = role-limit);
+        (дихотомия InterLevelCalculus (removed on 2027-01-01): монот.+неогранич = role-limit);
      -- tower_height_is_limit_process: индекс высоты = ω = OLim (foundation/Ordinal.v), предел
         процесса — то есть высота башни сама есть ОРДИНАЛ-ПРОЦЕСС, а не завершённое число.
 
@@ -95,7 +95,7 @@ Proof. reflexivity. Qed.
 
 Definition tower_height_flow (n : nat) : nat := n.
 
-(** Высота неограниченна (монотонный убегающий поток) => по дихотомии InterLevelCalculus
+(** Высота неограниченна (монотонный убегающий поток) => по дихотомии InterLevelCalculus (removed on 2027-01-01)
     (монот.+неогранич = role-limit) замыкание башни — role-limit, не Element-объект. *)
 Theorem tower_height_unbounded :
   forall B : nat, exists n : nat, (tower_height_flow n > B)%nat.

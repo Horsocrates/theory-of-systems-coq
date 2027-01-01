@@ -12,7 +12,7 @@
       count; it is forced to be 3+10 once r is fixed.  Hence sin²θ_W = 3/13 is "derived given a
       fitted input" — which the audit classifies as a FIT (n_gaps = 1, gap = r = 3/10).
 
-      THE CONTRAST.  (i) The isotope shift (RydbergIsotopeShift.v) takes its input (masses) from an
+      THE CONTRAST.  (i) The isotope shift (RydbergIsotopeShift.v (removed on 2027-01-01)) takes its input (masses) from an
       INDEPENDENT experiment (mass spectrometry, an Indep leaf) — so it is derived.  Here the input
       r is back-fitted from sin²θ_W itself (a Target leaf) — so it is a fit.  (ii) The value at
       equal couplings g' = g, r = 1, is sin²θ_W = 1/2; it is marked Structural here by hand.

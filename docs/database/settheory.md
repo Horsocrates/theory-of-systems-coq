@@ -11,7 +11,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 **Finite-horizon game determinacy (axiom-free); full Borel determinacy a role-limit**
 
 - **Topic.** Length-K games with strategies for I/II: weak_determinacy for any payoff at finite horizon, zero-length games trivially determined, decidable play outcomes, plus a transfer-matrix path-count layer. The unbounded (genuine Borel) determinacy is the role-limit.
-- **Role.** Set-theory determinacy at the finite/Element side. Self-contained (lists, Q). Re-declares the classic axiom (one of 4 textual copies in the repo).
+- **Role.** Set-theory determinacy at the finite/Element side. Self-contained (lists, Q). Re-declares the classic axiom (one of 4 textual copies in the repo). By the code on 2027-01-01: TransferMatrix.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 19 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith, Lia, ZArith, List, Bool, Lqa, Classical_Prop
 - **E/R/R.** _Elements:_ состояния игры GameState=list nat; стратегии I/II; конечные партии play K. _Roles:_ детерминированность как роль-исход; полная борелевская детерминированность = role-limit. _Rules:_ play играет K ходов; wins_I; determined = у кого-то выигрышная стратегия. _P4:_ конечный горизонт K разрешим (Element, weak_determinacy/decidable_play_outcome); безграничная борелевская детерминированность = role-limit (Мартин, сильные аксиомы) — не подделана.

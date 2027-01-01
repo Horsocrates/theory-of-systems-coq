@@ -18,7 +18,7 @@
    HONEST SCOPE.  This is the reusable inter-level FLUX primitive the level order lacked -- finite,
    rational, 0-axiom.  It RELOCATES the cascade wall (alpha=2 / anomalous dissipation) as the open top
    current toward the role-limit N -> infinity; it does NOT cross it (the closure / supercritical sum is
-   the open problem, cf. foundation/NSBoundDescent.v).  Relocate, not cross.
+   the open problem, cf. foundation/NSBoundDescent.v (removed on 2027-01-01)).  Relocate, not cross.
 
    Elements: shell amplitudes a_n in Q; the inter-shell current Pi; the flux divergence; finite sums.
    Roles:    shells n=0..N-1 = the scale ladder (k_n = 2^n); interfaces = coupling sites; Pi = the
