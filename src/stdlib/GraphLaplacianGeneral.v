@@ -1,7 +1,7 @@
 (** * GraphLaplacianGeneral.v — the Laplacian of any finite graph
 
     WHAT IS PROVED
-      stdlib/GraphLaplacian.v computes the entries of D - A for one path graph.  Here the Laplacian is
+      stdlib/GraphLaplacian.v (removed on 2027-01-01) computes the entries of D - A for one path graph.  Here the Laplacian is
       given for every graph of Graph.v (an edge (u, v) is read without direction: it joins u and v):
         - every row sums to zero                                         [laplacian_row_sum_zero]
         - the matrix is symmetric                                        [laplacian_symmetric]

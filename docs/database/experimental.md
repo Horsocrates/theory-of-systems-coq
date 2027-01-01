@@ -2,40 +2,7 @@
 
 _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**9 files / 317 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=6 / s1=1 / s0=0
-
----
-
-## #137 - `src/experimental/AbelRegularization.v` - score 2 (methods)
-
-**Abel regularization over Q: Abel = Bernoulli, consistent with Casimir**
-
-- **Topic.** Abel-damped partial sums, geometric closed forms (half/third powers), and the consistency check that Abel regularization agrees with the Bernoulli/Casimir value in 1D and 3D.
-- **Role.** Regularization-consistency leaf of the experimental (Casimir) branch. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers, CasimirProcess and ZetaNegative.
-- **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.BernoulliNumbers; ToS: experimental.ZetaNegative; ToS: experimental.CasimirProcess
-- **E/R/R.** _Elements:_ Abel-демпфированные частичные суммы; геометрические хвосты. _Roles:_ регуляризатор = роль, превращающая расходящуюся сумму в конечное Q-число. _Rules:_ abel_energy/geometric_partial; abel_and_bernoulli_agree (1D и 3D). _P4:_ расходящийся ряд не Element; РЕГУЛЯРИЗОВАННОЕ значение рационально и вычислимо (Element); согласие двух регуляризаторов = свидетельство корректности.
-- **Classical counterpart.** Abel summation and zeta/Bernoulli regularization of divergent series are classical; NEW only as an exact Q-arithmetic instance showing Abel and Bernoulli regularizers AGREE and match the Casimir coefficient.
-- **Tags.** regularization, abel, casimir, methods
-
-**Lemmas (7):**
-
-| name | kind | role |
-|---|---|---|
-| `abel_partial/abel_energy/geometric_partial` | Definition | Abel-сумма, энергия, геометрический ряд |
-| `geometric_half_3/third_2/qpow_abs_step/half_pow_4/half_pow_8/third_pow_4` | Lemma | значения степеней 1/2, 1/3 |
-| `abel_energy_1_half/_at_3/_0_is_geometric_tail` | Lemma | Abel-энергия при beta=1 |
-| `geometric_half_at_5/_10/_below_2_at_5/_below_2_at_10/third_at_5` | Lemma | оценки геометрических хвостов |
-| `abel_k1_half_10/_20/closed_form_half/closed_form_third` | Lemma | замкнутые формы Abel |
-| `abel_and_bernoulli_agree_1d/_3d` | Theorem | ★ Abel = Bernoulli (1D, 3D) |
-| `regularization_consistency/casimir_framework_complete/casimir_matches_experiment` | Theorem | согласованность регуляризаций, рамка Казимира |
-
-**Key lemmas (deep):**
-
-- **`abel_and_bernoulli_agree_3d`** - Два разных регуляризатора (Abel-демпфирование и Bernoulli/zeta) дают ОДНО рациональное значение в 3D — свидетельство, что конечный ответ не артефакт схемы. P4: расходимость снимается правилом, результат — Element. _(regularization, abel, bernoulli, consistency)_
-
-**Uniqueness - score 2 (methods).** Abel-регуляризация над Q совпадает с Bernoulli/Casimir-значением (1D и 3D) — точная Q-проверка согласованности регуляризаторов.
-> _Caveat:_ Abel-суммирование и регуляризация расходящихся рядов классичны; вклад — лишь точная Q-проверка согласия, не новый результат.
+**6 files / 217 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=5 / s1=1 / s0=0
 
 ---
 
@@ -44,7 +11,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **Bernoulli numbers over Q: recursion, Faulhaber, zeta(-n)**
 
 - **Topic.** Rational Bernoulli numbers B0..B8 via the binomial recursion, odd Bernoulli vanish (B3=B5=B7=0), sign pattern, Faulhaber power sums, and negative-argument zeta values zeta(-0..-3).
-- **Role.** Arithmetic engine of the Casimir/zeta-regularization branch (feeds CasimirProcess, ZetaNegative, VacuumEnergy). Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence and stdlib.Combinatorics.
+- **Role.** Arithmetic engine of the Casimir/zeta-regularization branch (feeds CasimirProcess, ZetaNegative, VacuumEnergy). Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence and stdlib.Combinatorics. By the code on 2027-01-01: CasimirProcess.v, VacuumEnergy.v, named in this record, were removed from the repository on 2027-01-01 (the second step after the physics branch).
 - **Counts.** Qed 37 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, List, PeanoNat; ToS: stdlib.Combinatorics; ToS: SeriesConvergence; ToS: CauchyReal; ToS: MonotoneConvergence
 - **E/R/R.** _Elements:_ рациональные числа Бернулли B_n; биномы/факториалы. _Roles:_ B_n как коэффициенты-роли в Фаульхабере и zeta(-n). _Rules:_ биномиальная рекурсия Бернулли; нечётные B=0; zeta_neg n = −B⁺_{n+1}/(n+1), где B⁺₁ = +1/2 (bernoulli_plus); при n ≥ 1 это −B_{n+1}/(n+1). _P4:_ каждое B_n — точное Q-число (Element); расходящиеся степенные суммы — role-limit, регуляризованные через B_n.
@@ -71,42 +38,6 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 
 **Uniqueness - score 2 (methods).** Числа Бернулли над Q (рекурсия, нечётные=0, Фаульхабер) и zeta(-n)=−B_{n+1}/(n+1) точно — арифметический движок ветви регуляризации.
 > _Caveat:_ Числа Бернулли, Фаульхабер и zeta(-n) — классика анализа; вклад — точная рациональная формализация, не новый результат. [05.12.2026, Часть XIII, шаг 3, решение автора 48-а: формула слоя взята с B₁ = +1/2 (bernoulli_plus): zeta_neg k = −B⁺_{k+1}/(k+1); zeta_neg_0 = −1/2 (прежде +1/2 при классическом ζ(0) = −1/2); при k ≥ 1 значения прежние (zeta_neg_ordinary).]
-
----
-
-## #140 - `src/experimental/CasimirProcess.v` - score 3 (new-framing)
-
-**Casimir energy as a Bernoulli/zeta process: raw sum diverges, regularized value is rational**
-
-- **Topic.** Casimir energies in 1D/3D as rational multiples of zeta(-3); the raw vacuum sum diverges (exceeds 1000), the regularized Casimir value is exactly rational; sign/force (1D negative, 3D positive, attractive), the 240/720 factors, and dimensional vanishing at d=5,9.
-- **Role.** Flagship of the experimental Casimir branch; consumes BernoulliNumbers, parallels VacuumEnergy. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers and ZetaNegative.
-- **Counts.** Qed 33 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.BernoulliNumbers; ToS: experimental.ZetaNegative
-- **E/R/R.** _Elements:_ моды вакуума; сырая энергия (расходящаяся); регуляризованная энергия Казимира. _Roles:_ регуляризация = роль; zeta(-3)/Бернулли как источник конечного значения. _Rules:_ casimir = рацио·zeta(-3); raw_energy diverges; casimir_is_bernoulli; force attractive. _P4:_ сырая сумма мод — role-limit (расходится, >1000); значение Казимира — РАЦИОНАЛЬНЫЙ Element через Бернулли; дивергенция дисциплинирована правилом.
-- **Classical counterpart.** The Casimir energy via zeta-regularization (E ~ -zeta(-3), the 1/240 and 1/720 factors, attractive force) is classical; NEW is the P4 framing: the raw mode sum is an honestly-divergent role-limit and the finite Casimir value is the Bernoulli-regularized Element, exactly over Q.
-- **Tags.** casimir, zeta-regularization, bernoulli, vein-C, new-framing
-
-**Lemmas (9):**
-
-| name | kind | role |
-|---|---|---|
-| `casimir_1d/casimir_3d/casimir_rational_factor` | Definition | энергии Казимира и рациональный множитель |
-| `casimir_1d_verified/_3d_verified/six_times_zeta_neg_3/casimir_720_factor/_rational_factor_verified` | Theorem/Lemma | значения через zeta(-3), факторы 240/720 |
-| `raw_energy_1d/_3d/_diverges/_3d_diverges/raw_1d_exceeds_1000/_at_3/_3d_at_3/_1d_at_9` | Definition/Theorem | ★ сырая энергия расходится |
-| `raw_energy_1d_diverges` | Theorem |  |
-| `casimir_process_1d/_3d/casimir_is_bernoulli_1d/_3d/casimir_1d_is_rational/_3d_is_rational` | Theorem/Lemma | ★ Казимир как процесс = Бернулли, рационален |
-| `linear_damping/damping_nonneg/_at_0/damped_energy_1d/damped_1d_example` | Definition/Lemma | демпфирование |
-| `casimir_ratio_3d_1d/_1d_negative/_3d_positive/casimir_force_attractive/casimir_240_from_zeta` | Lemma | знаки, притягивающая сила |
-| `energy_vanishes_d5/_d9/energy_nonzero_d3/_d7/zeta_neg_1_sign/_3_sign/_5_sign` | Theorem/Lemma | зануление по размерности; знаки zeta(-n) |
-| `casimir_main_theorem` | Theorem | ★ итог ветви Казимира |
-
-**Key lemmas (deep):**
-
-- **`casimir_is_bernoulli_3d`** - Энергия Казимира в 3D = рациональное кратное zeta(-3) = выражается через число Бернулли B4 — конечный Element там, где raw_energy_3d_diverges (role-limit). Классическая zeta-регуляризация переобрамлена как P4-процесс: сумма-правило вместо завершённой расходящейся суммы. _(casimir, zeta-regularization, bernoulli, vein-C-adjacent)_
-- **`casimir_force_attractive`** - Сила Казимира притягивающая (знак из zeta(-3)) — содержательное физическое следствие, полученное точной Q-арифметикой. casimir_matches_experiment в AbelRegularization подтверждает значение. _(attractive, force, physical)_
-
-**Uniqueness - score 3 (new-framing).** Энергия Казимира как Bernoulli/zeta-процесс над Q: сырая сумма мод честно расходится (role-limit), регуляризованное значение рационально (Element), сила притягивающая — P4-переобрамление zeta-регуляризации.
-> _Caveat:_ Casimir-эффект и zeta-регуляризация классичны (zeta(-3), 1/240); уникальность — в честном P4-разделении расходящегося правила и конечного значения, не в новой физике.
 
 ---
 
@@ -185,7 +116,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 **Lamb-shift tower over Q: honest that the splitting is a lattice artifact, not QED**
 
 - **Topic.** 2S/2P energies and their splitting as a convergent process; the splitting is order-one and nonzero, but the file explicitly argues it is an artifact of breaking accidental degeneracy on the diagonal lattice — the off-diagonal coupling that would give the real Lamb shift is zero.
-- **Role.** Atomic file (Lamb shift) with an explicit honest-assessment; phase-3 experimental. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, CoulombFull3D and CoulombTower; imported by process.ProcessLambShiftConnection.
+- **Role.** Atomic file (Lamb shift) with an explicit honest-assessment; phase-3 experimental. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, CoulombFull3D and CoulombTower; imported by process.ProcessLambShiftConnection. By the code on 2027-01-01: ProcessLambShiftConnection.v, named in this record, was removed from the repository on 2027-01-01 (the second step after the physics branch); no file imports this one now.
 - **Counts.** Qed 42 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.CoulombTower; ToS: experimental.CoulombFull3D
 - **E/R/R.** _Elements:_ энергии 2S/2P; расщепление как процесс. _Roles:_ расщепление = роль; но здесь — АРТЕФАКТ снятия случайного вырождения, не физический сдвиг Лэмба. _Rules:_ energy_2S/2P; lamb_splitting; off_diagonal_is_zero; splitting_artifact_not_lamb_shift. _P4:_ конечные энергии (Element); расщепление сходится, но честно помечено как артефакт — нужен вне-диагональный член (full_hamiltonian_needed).
@@ -244,50 +175,12 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 
 ---
 
-## #147 - `src/experimental/VacuumEnergy.v` - score 3 (new-framing)
-
-**Vacuum energy dissolved over Q: raw ZPE diverges, regularized value is rational (no infinity)**
-
-- **Topic.** Zero-point energy in 1D/3D as half a power sum: the raw vacuum energy is increasing and NOT Cauchy (diverges), but it equals the Casimir/Bernoulli rational value after regularization; 'the vacuum-energy problem is dissolved' and 'no infinity' are proven.
-- **Role.** Companion to CasimirProcess; the 'problem dissolution' statement of the vacuum branch. Standard library: QArith. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers, CasimirProcess and ZetaNegative.
-- **Counts.** Qed 44 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.BernoulliNumbers; ToS: experimental.ZetaNegative; ToS: experimental.CasimirProcess
-- **E/R/R.** _Elements:_ нулевая энергия (ZPE) 1D/3D; половина степенной суммы. _Roles:_ регуляризация = роль; Казимир/Бернулли как конечное значение. _Rules:_ zpe = ½·power_sum; vacuum_not_cauchy (расходится); vacuum_casimir; no_infinity. _P4:_ сырая ZPE — role-limit (НЕ Коши, расходится); регуляризованное значение — РАЦИОНАЛЬНЫЙ Element; «проблема вакуумной энергии РАСТВОРЕНА» — теорема (vein C).
-- **Classical counterpart.** Zero-point/vacuum energy and its zeta-regularization to a finite Casimir value are classical; NEW is the P4 framing: the divergence is DISSOLVED — the raw ZPE sum is honestly not Cauchy (role-limit), the regularized value is a rational Element, so 'no infinity' is a theorem.
-- **Tags.** vacuum-energy, zeta-regularization, no-infinity, vein-C, new-framing
-
-**Lemmas (11):**
-
-| name | kind | role |
-|---|---|---|
-| `Qpow_exp_1/partial_sum_scale_local/_ext/Qle_Qabs` | Lemma | Q-арифметические леммы June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
-| `zpe_1d/vacuum_energy_1d/zpe_3d/vacuum_energy_3d/find_stage_1d` | Definition/Fixpoint | ZPE и вакуумная энергия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
-| `vacuum_1d_at_0/_1/_2/_9/3d_at_0/_3/zpe_1d_pos/3d_nonneg/_pos` | Lemma | значения, положительность June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
-| `vacuum_1d_is_half_power_sum/3d_is_half_power_sum/_increasing/_nonneg/_diverges/3d_diverges/1d_faulhaber` | Theorem | ★ ½ степенной суммы; расходится June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
-| `vacuum_1d_increasing` | Lemma |  |
-| `vacuum_1d_nonneg` | Lemma |  |
-| `vacuum_1d_diverges` | Theorem |  |
-| `find_stage_example` | Lemma |  |
-| `vacuum_1d_not_cauchy/3d_not_cauchy` | Theorem | ★ сырая ZPE НЕ Коши June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
-| `vacuum_casimir_1d/3d/vacuum_finite_1d/3d/vacuum_step_zpe_1d/3d/vacuum_three_level_1d/3d/vacuum_casimir_bridge/1d_positive/3d_positive` | Lemma/Theorem | ★ регуляризованное = Казимир, конечно June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
-| `vacuum_problem_dissolved/_proof/dissolution_1d/3d/no_infinity_1d/3d/vacuum_energy_summary_1d/3d/vacuum_main_theorem` | Definition/Theorem | ★ ПРОБЛЕМА РАСТВОРЕНА, нет бесконечности June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
-
-**Key lemmas (deep):**
-
-- **`vacuum_problem_dissolved`** - Флагман: «проблема вакуумной энергии растворена» как ТЕОРЕМА. Связка vacuum_1d_not_cauchy (сырая ZPE расходится = role-limit) + vacuum_casimir (регуляризованное значение рационально = Element) делает «нет бесконечности» доказанным фактом, а не риторикой. Чистая вена C: правило-сумма заменяет завершённый расходящийся объект. _(vacuum-dissolved, no-infinity, vein-C)_
-- **`vacuum_1d_not_cauchy`** - Сырая нулевая энергия ЧЕСТНО не Коши (расходится) — файл не прячет расходимость, а доказывает её, затем дисциплинирует регуляризацией. Образец честного P4-разделения. _(divergence, not-cauchy, honest)_
-
-**Uniqueness - score 3 (new-framing).** Вакуумная энергия над Q: сырая ZPE доказуемо расходится (role-limit), регуляризованное значение рационально (Element=Казимир), «нет бесконечности / проблема растворена» — теоремы. Вена C.
-> _Caveat:_ Нулевая энергия и её zeta-регуляризация классичны; уникальность — в P4-формулировке «растворения» как теоремы (расходимость + конечное значение раздельно), не в новой физике вакуума.
-
----
-
 ## #148 - `src/experimental/ZetaNegative.v` - score 2 (methods)
 
 **Negative-argument zeta over Q: zeta(-n) via Bernoulli, trivial zeros, finite vs divergent**
 
 - **Topic.** zeta(-4..-8) via Bernoulli, the trivial zeros at -2,-4,-6,-8 (from odd Bernoulli vanishing), Faulhaber power sums, the contrast that naive natural/cube sums diverge while zeta(-1),zeta(-3) are finite, and that zeta(-1),zeta(-3) are nonzero.
-- **Role.** Companion to BernoulliNumbers; the trivial-zeros file. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers and zeta.ZetaProcess; imported by AbelRegularization, CasimirProcess and VacuumEnergy.
+- **Role.** Companion to BernoulliNumbers; the trivial-zeros file. Standard library: QArith. By the code on 2026-12-26: imports CauchyReal, MonotoneConvergence, SeriesConvergence, BernoulliNumbers and zeta.ZetaProcess; imported by AbelRegularization, CasimirProcess and VacuumEnergy. By the code on 2027-01-01: AbelRegularization.v, CasimirProcess.v, VacuumEnergy.v, named in this record, were removed from the repository on 2027-01-01 (the second step after the physics branch); no file imports this one now.
 - **Counts.** Qed 32 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: experimental.BernoulliNumbers; ToS: zeta.ZetaProcess
 - **E/R/R.** _Elements:_ значения zeta(-n); числа Бернулли B_{n+1}. _Roles:_ тривиальный нуль = роль (zeta(-2k)=0 из B_odd=0); регуляризованное конечное значение. _Rules:_ zeta_neg n = −B_{n+1}/(n+1); trivial_zero_at_2/4/6/8; naive_sum_diverges vs zeta_neg_finite. _P4:_ наивные суммы — role-limit (расходятся); zeta(-n) — конечный Element через Бернулли; тривиальные нули — точные рациональные нули.

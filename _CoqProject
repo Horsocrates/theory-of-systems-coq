@@ -121,15 +121,11 @@ src/analysis/StepIntegral.v
 src/analysis/StoneWeierstrass.v
 src/analysis/L2Space.v
 src/analysis/CompactOperator.v
-src/analysis/SpectralTheoremCompact.v
-src/experimental/AbelRegularization.v
 src/experimental/BernoulliNumbers.v
-src/experimental/CasimirProcess.v
 src/experimental/CoulombFull3D.v
 src/experimental/CoulombTower.v
 src/experimental/LambShiftTower.v
 src/experimental/TwoParticleLattice.v
-src/experimental/VacuumEnergy.v
 src/experimental/ZetaNegative.v
 src/foundation/Distinction.v
 src/foundation/ERRFromDistinction.v
@@ -141,9 +137,6 @@ src/foundation/PrimalityOfOne.v
 src/foundation/NestedDistinction.v
 src/foundation/GaugeFromDistinctionSynthesis.v
 src/foundation/GenerationsFromL4.v
-src/foundation/GenerationsSynthesis.v
-src/foundation/ChiralityFromL2.v
-src/foundation/AsymptoticFreedomBound.v
 src/algebra/SU2Group.v
 src/linalg/EigenvalueSynthesis.v
 src/linalg/EigenvalueTheory.v
@@ -189,9 +182,7 @@ src/process/ProcessAdjunction.v
 src/process/ProcessAlgebraUnified.v
 src/process/ProcessAnalysis.v
 src/process/ProcessAnomaly.v
-src/process/ProcessAnomalyCancel.v
 src/process/ProcessArithmetic.v
-src/process/ProcessBHMicrostates.v
 src/process/ProcessBW.v
 src/process/ProcessBackReaction.v
 src/process/ProcessBellInequality.v
@@ -201,7 +192,6 @@ src/process/ProcessBornRule.v
 src/process/ProcessBounds.v
 src/process/ProcessBridge.v
 src/process/ProcessCPViolation.v
-src/process/ProcessCasimirCrossValidation.v
 src/process/ProcessCategory.v
 src/process/ProcessComplexRules.v
 src/process/ProcessContinuumLimit.v
@@ -211,7 +201,6 @@ src/process/ProcessDecoherence.v
 src/process/ProcessDeconfining.v
 src/process/ProcessDerivative.v
 src/process/ProcessDiscreteEinstein.v
-src/process/ProcessERRDerived.v
 src/process/ProcessERRFermion.v
 src/process/ProcessERRGauge.v
 src/process/ProcessERRGaugeGroup.v
@@ -219,18 +208,14 @@ src/process/ProcessERRGaugeSynthesis.v
 src/process/ProcessERRSymmetry.v
 src/process/ProcessERRWilson.v
 src/process/ProcessEVT.v
-src/process/ProcessEffectivePotential.v
 src/process/ProcessElectroweak.v
-src/process/ProcessElectroweakMasses.v
 src/process/ProcessEmergencePhysics.v
 src/process/ProcessEntanglement.v
-src/process/ProcessExtendedCP.v
 src/process/ProcessFTC.v
 src/process/ProcessFatou.v
 src/process/ProcessFermion3D.v
 src/process/ProcessFermionDet.v
 src/process/ProcessFermionDoubling.v
-src/process/ProcessFermionLoop.v
 src/process/ProcessFermionSpectrum.v
 src/process/ProcessFermionSynthesis.v
 src/process/ProcessFiniteDim.v
@@ -244,50 +229,30 @@ src/process/ProcessGGAdjWeak.v
 src/process/ProcessGGGalois.v
 src/process/ProcessGaugeCategory.v
 src/process/ProcessGaussianQ.v
-src/process/ProcessGeodesic.v
 src/process/ProcessGeomCategory.v
 src/process/ProcessGeomGaugeBasic.v
 src/process/ProcessGeomGaugeFunctor.v
 src/process/ProcessGoldstone.v
 src/process/ProcessGrassmann.v
-src/process/ProcessGravWave.v
-src/process/ProcessGravitonScattering.v
-src/process/ProcessGravitonSelfEnergy.v
 src/process/ProcessGronwall.v
 src/process/ProcessGroup.v
 src/process/ProcessHB.v
 src/process/ProcessHeisenberg.v
-src/process/ProcessHierarchyResolution.v
-src/process/ProcessHiggsMassCorrected.v
 src/process/ProcessHiggsMechanism.v
-src/process/ProcessHiggsPotentialERR.v
-src/process/ProcessHiggsRatio.v
-src/process/ProcessHiggsVEV.v
-src/process/ProcessHolographic.v
 src/process/ProcessHomomorphism.v
 src/process/ProcessIVT.v
-src/process/ProcessInflation.v
 src/process/ProcessIntegral.v
 src/process/ProcessIntrinsicDefect.v
-src/process/ProcessKappaDerivation.v
 src/process/ProcessL2.v
 src/process/ProcessL4Variational.v
-src/process/ProcessLambShiftConnection.v
 src/process/ProcessLatticeFermion.v
 src/process/ProcessLebesgue.v
-src/process/ProcessLightCone.v
 src/process/ProcessLimitColimit.v
 src/process/ProcessLinalgConnection.v
-src/process/ProcessLorentzian.v
-src/process/ProcessLorentzianRegge.v
-src/process/ProcessLorentzianSynthesis.v
-src/process/ProcessMWOneLoop.v
-src/process/ProcessMassHierarchy.v
 src/process/ProcessMeasureTheory.v
 src/process/ProcessMeasureUnified.v
 src/process/ProcessMeasurement.v
 src/process/ProcessNeutrinoMass.v
-src/process/ProcessNielsenNinomiya.v
 src/process/ProcessNinePoint.v
 src/process/ProcessCantorMeasure.v
 src/process/ProcessRationalsNull.v
@@ -341,36 +306,23 @@ src/process/ProcessPMGUnified.v
 src/process/ProcessPathOrdering.v
 src/process/ProcessPauliExclusion.v
 src/process/ProcessPicard.v
-src/process/ProcessPlanckLength.v
-src/process/ProcessPrecession.v
 src/process/ProcessProbability.v
-src/process/ProcessProcessPhysics.v
 src/process/ProcessQuantization.v
 src/process/ProcessQuantumGravity.v
-src/process/ProcessQuantumZeno.v
 src/process/ProcessRegge.v
-src/process/ProcessRegge4D.v
 src/process/ProcessReggeTransfer.v
 src/process/ProcessReggeVariation.v
 src/process/ProcessRing.v
-src/process/ProcessRoleConstraints.v
-src/process/ProcessSU3Gauge.v
 src/process/ProcessSU3Matrix.v
 src/process/ProcessSchwarzschildRegge.v
 src/process/ProcessSeries.v
 src/process/ProcessSimple.v
-src/process/ProcessSimplex4D.v
-src/process/ProcessSpacetime.v
 src/process/ProcessSpectral.v
-src/process/ProcessSpectralIndex.v
 src/process/ProcessSpectralTheoryQ.v
 src/process/ProcessSpinStatistics.v
-src/process/ProcessStaggered.v
-src/process/ProcessStandardModel.v
 src/process/ProcessSuperposition.v
 src/process/ProcessSymBreaking.v
 src/process/ProcessTaylor.v
-src/process/ProcessThetaExplicit.v
 src/process/ProcessTime.v
 src/process/ProcessTopCompact.v
 src/process/ProcessTopConnected.v
@@ -381,11 +333,8 @@ src/process/ProcessUncertaintyBound.v
 src/process/ProcessUncountable.v
 src/process/ProcessUnified.v
 src/process/ProcessUniversalAdjunction.v
-src/process/ProcessWMassRatio.v
-src/process/ProcessWeinbergAngle.v
 src/process/ProcessWholeness.v
 src/process/ProcessWilsonDirac.v
-src/process/ProcessYukawa.v
 src/projective/ConnectionTheorems.v
 src/projective/ProcessMeasure.v
 src/projective/ProcessOperator.v
@@ -402,7 +351,6 @@ src/stdlib/AngleTrisection.v
 src/stdlib/AuctionTheory.v
 src/stdlib/Automata.v
 src/stdlib/BellTsirelson.v
-src/stdlib/BlochHamiltonian.v
 src/stdlib/Category.v
 src/stdlib/ChainComplex.v
 src/stdlib/Combinatorics.v
@@ -416,16 +364,12 @@ src/stdlib/CreditScoring.v
 src/stdlib/CrystallographicRestriction.v
 src/stdlib/CubicRoleLimit.v
 src/stdlib/D1_DerivedFunctor.v
-src/stdlib/D1_LoopExpansion.v
 src/stdlib/DefiniteIndefinite.v
-src/stdlib/DensityMatrix.v
 src/stdlib/Distributions.v
 src/stdlib/DomainExamples.v
 src/stdlib/DyadicBits.v
 src/stdlib/EisensteinMUB.v
-src/stdlib/EntanglementEntropy.v
 src/stdlib/Estimation.v
-src/stdlib/FiniteGroup.v
 src/stdlib/FinitistQM.v
 src/stdlib/FinitizationBoundary.v
 src/stdlib/FinitizationPrinciple.v
@@ -435,14 +379,11 @@ src/stdlib/Functor.v
 src/stdlib/GCD.v
 src/stdlib/GHZParadox.v
 src/stdlib/GameTheory.v
-src/stdlib/GaugeGravityQG.v
 src/stdlib/GaussianMUB.v
 src/stdlib/GoldenFibonacci.v
 src/stdlib/Graph.v
 src/stdlib/GraphAlgorithms.v
-src/stdlib/GravitonSpectrum.v
 src/stdlib/GroupTheory.v
-src/stdlib/H2_ChernClass.v
 src/stdlib/Hessian.v
 src/stdlib/HurwitzTower.v
 src/stdlib/I1_CorrelationFromZ.v
@@ -493,8 +434,6 @@ src/stdlib/ReductionAtlasPell.v
 src/stdlib/ReductionAtlasNiven.v
 src/stdlib/ReductionAtlasParity.v
 src/stdlib/ReductionAtlasSynthesis.v
-src/stdlib/DerivationAudit.v
-src/stdlib/WeinbergAudit.v
 src/stdlib/JustificationRegress.v
 src/stdlib/MetricSpace.v
 src/stdlib/ModularArith.v
@@ -513,10 +452,8 @@ src/stdlib/ProcessContinuity.v
 src/stdlib/ProcessDiscreteOperator.v
 src/stdlib/ProcessDistribution.v
 src/stdlib/ProcessIntegration.v
-src/stdlib/ProcessLatticeCoulomb.v
 src/stdlib/ProcessLebesgue.v
 src/stdlib/ProcessManifold.v
-src/stdlib/ProcessMeasureSynthesis.v
 src/stdlib/ProcessModule.v
 src/stdlib/ProcessOperatorF.v
 src/stdlib/ProcessRing.v
@@ -525,8 +462,6 @@ src/stdlib/ProcessSubring.v
 src/stdlib/ProcessWheelerDeWitt.v
 src/stdlib/PythagoreanDensity.v
 src/stdlib/PythagoreanTriples.v
-src/stdlib/QGPathIntegral.v
-src/stdlib/QGSynthesis.v
 src/stdlib/QiPowerSeries.v
 src/stdlib/QuantumBounce.v
 src/stdlib/QuantumCosmology.v
@@ -578,7 +513,6 @@ src/zeta/ZetaZeros.v
 # Arithmetic Heisenberg
 src/zeta/DivisibilityGraph.v
 src/zeta/ArithmeticCommutator.v
-src/zeta/MobiusSpin.v
 # Gap B: ERR â†’ Wilson bridge
 # Gap C: GR = Process complete
 src/stdlib/ContinuumConvergence.v
@@ -597,7 +531,6 @@ src/stdlib/WassersteinProcess.v
 src/stdlib/OTSynthesis.v
 # Gradient Flow + RG as Optimal Transport
 src/stdlib/DiscreteEntropy.v
-src/stdlib/RGOptimalTransport.v
 # C-theorem
 # Exact thermodynamics
 # W1 convergence
@@ -605,14 +538,11 @@ src/stdlib/WassersteinConvergence.v
 src/stdlib/WassersteinRefinement.v
 src/stdlib/ConvergenceSynthesis.v
 # Audit: better log + partition convergence
-src/stdlib/PartitionHigherM.v
 # Audit: anomaly exhaustive, dimension, eta, pi, synthesis
 # Final 6 weak spots
-src/foundation/NontrivialDepth.v
 # Dir 1: Lyapunov
 src/stdlib/LyapunovProcess.v
 # Dir 2: Spectral Graph
-src/stdlib/GraphLaplacian.v
 # Dir 3: Li-Yorke
 src/stdlib/LiYorkeSensitivity.v
 src/stdlib/LiYorkeSynthesis.v
@@ -647,7 +577,6 @@ src/stdlib/DynamicalZeta.v
 src/stdlib/ZetaPeriodicOrbits.v
 # SFT Phase 5: Classification Theorem
 src/stdlib/ProcessClassification.v
-src/stdlib/CliffordBoundary.v
 src/stdlib/CliffordCapstone.v
 src/stdlib/CliffordCeiling.v
 src/stdlib/CliffordField.v
@@ -656,22 +585,16 @@ src/stdlib/CliffordSynthesis.v
 # Green's Functions as Processes
 src/stdlib/GreenFunction.v
 src/stdlib/InverseProblem.v
-src/stdlib/HeatKernelLattice.v
 src/stdlib/KacOnLattice.v
 # Verifiable Calculations
-src/stdlib/Ising1D.v
 src/stdlib/RandomWalkCycle.v
 src/stdlib/RandomWalkLine.v
 src/stdlib/RationalLorentz.v
 src/stdlib/RationalQInfo.v
 src/stdlib/RationalQuaternions.v
 # 2D Ising / Onsager
-src/stdlib/Ising2DTransfer.v
-src/stdlib/OnsagerCondition.v
 # Horizons 1+2+3: Phase transitions + Variational
 src/stdlib/MatN.v
-src/stdlib/PottsTransfer.v
-src/stdlib/ClockModel.v
 src/stdlib/InvariantMeasureProcess.v
 # Horizons completion
 src/stdlib/SpectralGapBound.v
@@ -687,10 +610,8 @@ src/stdlib/PiMachin.v
 src/stdlib/PiBBP.v
 src/stdlib/PiBasel.v
 src/stdlib/PiConvergenceRate.v
-src/stdlib/PiConnections.v
 src/stdlib/PiSynthesis.v
 # Holographic principle
-src/stdlib/HolographicKac.v
 # Pi from three origins
 src/stdlib/PiArchimedes.v
 src/stdlib/PiGaussCircle.v
@@ -707,17 +628,9 @@ src/stdlib/RefinementSqrt.v
 src/stdlib/GreenSpectral.v
 src/stdlib/GreenResolvent.v
 src/stdlib/ResolventSynthesis.v
-src/stdlib/GreenPathIntegral.v
-src/stdlib/ChapmanKolmogorov.v
-src/stdlib/GreenDeterminant.v
 # Classical-Quantum Transition
 src/stdlib/TransitionFamily.v
-src/stdlib/TransitionPhases.v
-src/stdlib/GoldenCritical.v
-src/stdlib/TransitionConcrete.v
-src/stdlib/TransitionSynthesis.v
 # Quantum Walk
-src/stdlib/QuantumWalkDef.v
 # Fibonacci Spiral
 src/stdlib/SpiralProcess.v
 src/stdlib/SpiralGoldenRatio.v
@@ -725,42 +638,27 @@ src/stdlib/SpiralGoldenRatio.v
 src/stdlib/DiscreteCircle.v
 # Process Hilbert Space
 src/stdlib/ProcessHilbert.v
-src/stdlib/ProcessOperatorH.v
-src/stdlib/ProcessUncertainty.v
 src/stdlib/SpectralFlow.v
 src/stdlib/SpectralFlowTraces.v
 src/stdlib/SpectralFlowNewton.v
-src/stdlib/ProcessMeasurementH.v
-src/stdlib/ProcessEntanglementH.v
 # Laplacian All Constants
 src/stdlib/ChebyshevConnection.v
 src/stdlib/ChebyshevLLN.v
 src/stdlib/LaplacianDistinction.v
 src/stdlib/FiniteSizeWalk.v
 # Heisenberg Matrices
-src/stdlib/HeisenbergReturn.v
-src/stdlib/HeisenbergFiniteSize.v
-src/stdlib/HeisenbergUncertainty.v
 # Uncertainty + Oscillator Combined
-src/stdlib/UncertaintyBounds.v
-src/stdlib/OscillatorTraces.v
 src/stdlib/ComplexOverQ.v
 src/stdlib/DistinctionConnection.v
 src/stdlib/ConnectionCircle.v
 src/stdlib/QuaternionFromDistinction.v
-src/stdlib/PhaseCircuit.v
-src/stdlib/GroverPhase.v
 src/stdlib/GaussianPrimes.v
 src/stdlib/GaussianZetaPi.v
 src/stdlib/ZetaLeibnizUnification.v
-src/stdlib/DeutschAlgorithm.v
-src/stdlib/QFT4.v
 src/stdlib/PeriodicTridiag.v
 # Price dynamics as an ODE process (Part VIII, chapter 5)
 src/process/PriceDynamicsODE.v
-src/stdlib/BernsteinVazirani.v
 # Six Directions Phase 2 â€” A: Finite-size
-src/stdlib/FiniteSizeScalingV2.v
 # Six Directions Phase 2 â€” B: Euler products
 src/stdlib/EulerProductQ.v
 src/stdlib/LFunctionQ.v
@@ -782,27 +680,15 @@ src/stdlib/complexity/BranchingFactor.v
 src/stdlib/complexity/SolutionClustering.v
 src/stdlib/complexity/NearFarSearch.v
 src/stdlib/complexity/Informativeness.v
-src/stdlib/HydrogenRadial.v
-src/stdlib/HydrogenTraces.v
 src/stdlib/LocalityTridiag.v
 src/stdlib/NonLocalSpectrum.v
 src/stdlib/PadeApprox.v
-src/stdlib/HartreeConvergence.v
-src/stdlib/SlaterBasis.v
-src/stdlib/SlaterOverlap.v
-src/stdlib/SlaterKinetic.v
-src/stdlib/SlaterNuclear.v
-src/stdlib/SlaterMatrix.v
-src/stdlib/SlaterEigenvalue.v
 # Q-Physics Theorem
-src/stdlib/QPhysicsProcesses.v
 # He CI
 # Number Table
 # Heisenberg Deep
 src/stdlib/DoublyStochastic.v
 src/stdlib/MajorizationSchur.v
-src/stdlib/SecondLaw.v
-src/foundation/ConnectionClosesGap.v
 src/foundation/GraphUnitary.v
 src/foundation/L1_DoublyStochastic.v
 src/foundation/L5_Indivisible.v
@@ -822,7 +708,6 @@ src/settheory/FiniteTreeEmbedding.v
 src/settheory/KruskalTree.v
 src/foundation/L5_as_Theorem.v
 src/foundation/L5_Arrow.v
-src/foundation/L5_CoreSynthesis.v
 src/foundation/ObserverFoundation.v
 src/foundation/TimeFromObservation.v
 src/foundation/ObserverSynthesis.v
@@ -833,8 +718,6 @@ src/foundation/L5_ResolutionGeneral.v
 src/foundation/L5_PhasesSynthesis.v
 src/foundation/Binarity.v
 src/foundation/BitString.v
-src/foundation/BinarityRelativitySynthesis.v
-src/foundation/CombinatorialGrowth.v
 # Math Strengthening
 src/settheory/HigmanLemma.v
 src/analysis/PicardLindelof.v
@@ -851,9 +734,7 @@ src/algebra/FiniteFieldFp.v
 src/algebra/SolvableGroup.v
 src/algebra/QuinticUnsolvable.v
 src/algebra/AlgebraicClosureProcess.v
-src/analysis/FourierCoefficients.v
 src/analysis/FourierTransform.v
-src/analysis/FourierSynthesis.v
 src/settheory/KruskalFull.v
 # P4 Eliminates Axiom Hierarchy
 src/foundation/P4_Eliminates_ATR.v
@@ -867,7 +748,6 @@ src/geometry/GraphCurvature.v
 src/foundation/ThreeFormulaMethod.v
 src/foundation/GaugePositReduction.v
 src/foundation/GenerationsPositReduction.v
-src/foundation/PositFloor.v
 src/foundation/NumberIsVolume.v
 src/foundation/ContinuumLimitProcess.v
 src/foundation/ContinuumLimitRoleLimit.v
@@ -878,18 +758,10 @@ src/foundation/LandauerFromP4.v
 src/foundation/RecordingIsBedrock.v
 src/foundation/RecordingFromP4.v
 src/foundation/EquipartitionFromL4.v
-src/foundation/GaugeLevelSeparation.v
-src/foundation/MetricDOFJustification.v
-src/foundation/DOFCounting.v
-src/foundation/LevelStructure.v
 
 src/analysis/FourierBasis.v
-src/analysis/FourierConvergence.v
-src/analysis/FourierApplications.v
-src/stdlib/FiniteSizeMagnetization.v
 src/foundation/ERRCategory.v
 src/foundation/ERRAutomorphism.v
-src/foundation/ERRGaugeFunctorSynthesis.v
 src/foundation/L5CausalOrder.v
 src/foundation/P4CompletedInfinity.v
 src/foundation/P4ProhibitsAC.v
@@ -900,12 +772,7 @@ src/foundation/ProcessP4Synthesis.v
 src/projective/ProjectiveStrengthened.v
 src/analysis/FourierGeneralN.v
 src/analysis/FourierProcess.v
-src/analysis/FourierCayleyConnection.v
 src/analysis/FourierLaplacian.v
-src/analysis/FourierDispersion.v
-src/analysis/FourierVacuumEnergy.v
-src/analysis/FourierSpectralDecomp.v
-src/analysis/FourierBranchSynthesis.v
 src/stdlib/compression/SpectralCompression.v
 src/stdlib/compression/ProcessCompression.v
 src/stdlib/compression/SemanticCompression.v
@@ -914,10 +781,6 @@ src/stdlib/compression/VerifiedQuantization.v
 src/stdlib/compression/CompressionPipeline.v
 src/stdlib/compression/ErrorComposition.v
 src/stdlib/compression/CompressionSynthesis.v
-src/analysis/WavePropagation.v
-src/information/InformationFromModes.v
-src/error_correction/ModeProtection.v
-src/geometry/GeodesicDeviation.v
 src/foundation/ERRWellFormedness.v
 src/foundation/ParadoxDiagnosis.v
 src/foundation/ERRLawsCorrespondence.v
@@ -930,7 +793,6 @@ src/foundation/SheafLaplacianQ.v
 src/foundation/UniversalInterLevelCalculus.v
 src/foundation/DecidableBoundary.v
 src/foundation/DecidableBoundaryQ.v
-src/foundation/SpectralSolvability.v
 src/foundation/UniversalDiagonal.v
 # dynamic finitization boundary N1/N1+/N1++ + role-limit ladder N2 (commit 1fabcf0)
 src/foundation/DynamicBoundaryDecidable.v
@@ -938,7 +800,6 @@ src/foundation/DynamicBoundaryFrontier.v
 src/foundation/DynamicBoundaryLPO.v
 src/foundation/RoleLimitLadder.v
 src/navier_stokes/AdvectionEnergyConservation.v
-src/crown/BornIsParseval.v
 
 src/geometry/CayleySO3.v
 src/geometry/DiscreteGaussBonnet.v
@@ -1034,7 +895,6 @@ src/cs/TarskiUndefinability.v
 src/Andre_reflection.v
 src/Catalan.v
 src/Catalan_recurrence.v
-src/foundation/AperyConstantERR.v
 src/foundation/EulerCharacteristic.v
 src/foundation/HierarchyDepthLadder.v
 src/foundation/DeterminacyAscent.v

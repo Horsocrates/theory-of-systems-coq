@@ -23,7 +23,7 @@
     P4 diagnostic ("could it be otherwise?"): 2 x 2 matrices over Q; nothing
               infinite. Forced: (1)-(4) for N = 2. NOT claimed: the general N;
               the correspondence with Barandes' axioms as a whole — that
-              correspondence is stated in prose (ConnectionClosesGap.v keeps
+              correspondence is stated in prose (ConnectionClosesGap.v (removed on 2027-01-01) keeps
               it in comments); here one chain of it is carried from the graph
               to indivisibility by theorems.
 
@@ -162,10 +162,10 @@ Proof. split; vm_compute; reflexivity. Qed.
 
 
 (* ===================================================================== *)
-(*  The numbers written into ConnectionClosesGap.v (24.12.2026)            *)
+(*  The numbers written into ConnectionClosesGap.v (removed on 2027-01-01) (24.12.2026)            *)
 (* ===================================================================== *)
 
-(** ConnectionClosesGap.v states sums of written-in fractions: 9/25, 16/25 and 4/9, 4/9, 1/9.
+(** ConnectionClosesGap.v (removed on 2027-01-01) states sums of written-in fractions: 9/25, 16/25 and 4/9, 4/9, 1/9.
     The three theorems below tie those numbers to the matrices of the graph files.  They stood
     in Part 7 of ConnectionClosesGap.v until 24.12.2026 and are unchanged; they name no object
     of that file, and that file imports no graph file. *)

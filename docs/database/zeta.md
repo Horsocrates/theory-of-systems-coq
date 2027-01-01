@@ -2,7 +2,7 @@
 
 _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**37 files / 999 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=18 / s1=15 / s0=1
+**36 files / 979 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=18 / s1=14 / s0=1
 
 ---
 
@@ -654,42 +654,6 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **Uniqueness - score 1 (exposition).** Log zeta над Q (сумма по простым, тождество Мертенса, процесс).
 > _Caveat:_ Классика; ценность — Q-процесс.
-
----
-
-## #1814 - `src/zeta/MobiusSpin.v` - score 1 (exposition)
-
-**Mobius spin over Q: Mertens and sign changes**
-
-- **Topic.** Mobius values, Mertens at 10/20/30, bounded |mu|, up/down/zero counts (spin partition), Mertens sign change.
-- **Role.** Zeta (Mobius/Mertens). Self-contained.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, ZArith, Lia, Arith
-- **E/R/R.** _Elements:_ Мёбиус mu (спин ±1/0); Мертенс. _Roles:_ Мёбиус как спин; Мертенс как роль. _Rules:_ mobius_bounded; mertens_sign_change; spin_partition. _P4:_ Мёбиус/Мертенс точны над Q (Element); спин-аналогия.
-- **Classical counterpart.** The Mobius function as a +-1/0 'spin', Mertens function and its sign changes, are classical; NEW: nothing — exact Q Mobius/Mertens values with a spin-partition analogy.
-- **Tags.** zeta, mobius, mertens, exposition
-
-**Lemmas (10):**
-
-| name | kind | role |
-|---|---|---|
-| `mobius_val mertens mobius_1/2/4/6/30 mertens_10/20/30 mobius_bounded count_up/down/zero spin_partition_10 mertens_sign_change` | Definition/Fixpoint/Lemma | Мёбиус-спин, Мертенс, смена знака |
-| `mertens_abs_10` | Lemma |  |
-| `mertens_abs_20` | Lemma |  |
-| `mertens_abs_30` | Lemma |  |
-| `mobius_bounded_1` | Lemma |  |
-| `mobius_bounded_4` | Lemma |  |
-| `mobius_bounded_2` | Lemma |  |
-| `count_up_10` | Lemma |  |
-| `count_down_10` | Lemma |  |
-| `count_zero_10` | Lemma |  |
-
-**Key lemmas (deep):**
-
-- **`mertens_sign_change`** - Функция Мертенса меняет знак (осцилляция) над Q точно; Мёбиус как ±1/0 спин с разбиением. Element-сторона; связь с RH (рост Мертенса). _(mobius, mertens, sign-change, spin)_
-
-**Uniqueness - score 1 (exposition).** Мёбиус-спин и Мертенс над Q (смена знака, спин-разбиение).
-> _Caveat:_ Классика; ценность — Q-точность + спин-аналогия.
 
 ---
 

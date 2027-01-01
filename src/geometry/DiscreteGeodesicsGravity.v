@@ -52,9 +52,9 @@
       - ★ orbits: a circular orbit of the Schwarzschild potential is stable
         exactly outside r = 6M ([stable_iff_outside_6M]); the last stable
         orbit is r = 6M with L^2 = 12 M^2 ([isco_is_6M]), for M = 5 the
-        radius 30 of the earlier file ([isco_M5]); Kepler's third law for a
-        circular orbit ([kepler_third_law_circular]); the potential of the
-        earlier file has no last stable orbit
+        radius 30 ([isco_M5]); Kepler's third law for a circular orbit
+        ([kepler_third_law_circular]); the potential without the term
+        -M L^2 u^3 has no last stable orbit
         ([file_potential_every_circular_orbit_stable]);
       - ★ deviation: parallel straight paths in the plane keep their
         difference ([flat_no_deviation]); at a vertex with a deficit the
@@ -81,28 +81,24 @@
     variation of one common edge length); the analogy of the Regge action
     with the Einstein–Hilbert action.
 
-    STATUS: 42 Qed, 0 Admitted, 0 axioms
+    STATUS: 39 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: December 2026
 *)
 
 From Stdlib Require Import QArith Qabs Lqa Lia ZArith List PeanoNat.
 Import ListNotations.
 From ToS Require geometry.DiscreteGeodesic.
-(* 24.12.2026: geometry/GeodesicDeviation.v не подключается. *)
+(* 24.12.2026: geometry/GeodesicDeviation.v (removed on 2027-01-01) не подключается. *)
 From ToS Require Import process.ProcessCore.
 From ToS Require Import process.ProcessSchwarzschildRegge.
-From ToS Require process.ProcessGeodesic.
 From ToS Require Import process.ProcessRegge.
 From ToS Require Import process.ProcessReggeVariation.
 From ToS Require process.ProcessDiscreteEinstein.
 From ToS Require Import geometry.ReggeDeficit.
-From ToS Require process.ProcessEffectivePotential.
 Open Scope Q_scope.
 
 Module DG := DiscreteGeodesic.
-Module PG := ProcessGeodesic.
-(* 24.12.2026: модуля-связки GD нет — леммы о geometry/GeodesicDeviation.v стоят в том файле. *)
-Module PEP := ProcessEffectivePotential.
+(* 24.12.2026: модуля-связки GD нет — леммы о geometry/GeodesicDeviation.v (removed on 2027-01-01) стоят в том файле. *)
 
 (* ====================================================================== *)
 (* 0. Длина пути в ЛЮБОЙ рациональнозначной метрике                        *)
@@ -291,23 +287,14 @@ Proof.
     rewrite E. apply Qmult_lt_0_compat; lra.
 Qed.
 
-(* 2.1 Потенциал файла — квадратный трёхчлен от u = 1/r (без члена -M L^2 u^3). *)
+(* 2.1 Потенциал без члена -M L^2 u^3 — квадратный трёхчлен от u = 1/r. *)
 Definition Vnewt (M L u : Q) : Q := (1 # 2) * (L * L) * u * u - M * u + (1 # 2).
-
-Lemma file_potential_is_Vnewt : forall M ell L k, 0 < ell ->
-  PG.effective_potential M ell L k == Vnewt M L (/ shell_radius ell k).
-Proof.
-  intros M ell L k Hell.
-  unfold PG.effective_potential, schwarzschild_factor, Vnewt. cbv zeta.
-  pose proof (shell_radius_pos ell k Hell) as Hr.
-  set (r := shell_radius ell k) in *. field. lra.
-Qed.
 
 Lemma Vnewt_expand : forall M L u h,
   Vnewt M L (u + h) - Vnewt M L u == (L * L * u - M) * h + (1 # 2) * (L * L) * (h * h).
 Proof. intros. unfold Vnewt. ring. Qed.
 
-(* У потенциала файла всякая круговая орбита (точка, где линейный член нулевой)
+(* У потенциала Vnewt всякая круговая орбита (точка, где линейный член нулевой)
    есть строгий минимум: «последней устойчивой орбиты» у него нет. *)
 Theorem file_potential_every_circular_orbit_stable : forall M L u h,
   ~ L == 0 -> ~ h == 0 -> L * L * u - M == 0 ->
@@ -374,8 +361,7 @@ Proof.
     + unfold Vs2. rewrite Hu. field. lra.
 Qed.
 
-(* При M = 5 это радиус 30 = shell_radius 1 29: число леммы isco_radius
-   получает здесь связь с потенциалом и с массой. *)
+(* При M = 5 это радиус 30 = shell_radius 1 29. *)
 Corollary isco_M5 : forall L u, ~ L == 0 ->
   (Vs1 5 L u == 0 /\ Vs2 5 L u == 0) <->
   (u == 1 / shell_radius 1 29 /\ L * L == 300).
@@ -384,7 +370,8 @@ Proof.
   assert (H5 : 0 < 5) by lra.
   pose proof (isco_is_6M 5 L u H5 HL) as I.
   assert (E1 : 1 / shell_radius 1 29 == 1 / (6 * 5)).
-  { rewrite PG.isco_radius. reflexivity. }
+  { assert (E30 : shell_radius 1 29 == 30) by (unfold shell_radius; simpl; ring).
+    rewrite E30. reflexivity. }
   assert (E2 : 12 * 5 * 5 == 300) by reflexivity.
   rewrite E1. rewrite <- E2. exact I.
 Qed.
@@ -411,23 +398,11 @@ Proof.
   rewrite E0. exact E.
 Qed.
 
-(* Связь с process/ProcessEffectivePotential.v (глава его не называет): тамошний
-   V_eff (M = 1, L = 5) есть (Vs - 1)/2 — потенциал с релятивистским членом. *)
-Lemma V_eff_is_Vs : forall r : Q, ~ r == 0 ->
-  PEP.V_eff r == (Vs 1 5 (/ r) - 1) / 2.
-Proof. intros r Hr. unfold PEP.V_eff, Vs. field. exact Hr. Qed.
-
-(* 2.4 Постоянная файла kepler_T_sq_over_r3 есть 4 * (22/7)^2 / M: число pi
-       заменено приближением 22/7; радиус и период в определение не входят. *)
-Lemma kepler_constant_uses_22_7 : forall M,
-  PG.kepler_T_sq_over_r3 M == 4 * pi_approx * pi_approx / M.
-Proof. intro M. unfold PG.kepler_T_sq_over_r3, pi_approx. reflexivity. Qed.
-
 (* ====================================================================== *)
 (* 3. Сноска 3: девиация, принцип эквивалентности, красное смещение        *)
 (* ====================================================================== *)
 
-(* 3.1 Что утверждают теоремы файла geometry/GeodesicDeviation.v: арифметика двух чисел.
+(* 3.1 Что утверждают теоремы файла geometry/GeodesicDeviation.v (removed on 2027-01-01): арифметика двух чисел.
    Шесть лемм этого раздела говорят только об определениях того файла; с 24.12.2026 они
    стоят в нём самом, без изменений: zero_deviation_any_number, deviation_opposite_sign,
    self_distance_zero_any, path_length_truncated, freq_ratio_is_linear, freq_ratio_reverse.

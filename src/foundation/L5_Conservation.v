@@ -280,7 +280,7 @@ Qed.
        contained in the next one.  L5_conservation: under this premise a number present at stage K0
        is present at every later stage.  L5_pres_multi is the same content for all members at once.
        The same fact on their own copies of the definitions: L5_Preservation.distinction_permanent,
-       L5_Arrow.cannot_unmake_distinction, perm' of L5_CoreSynthesis.v, history_in_current of
+       L5_Arrow.cannot_unmake_distinction, perm' of L5_CoreSynthesis.v (removed on 2027-01-01), history_in_current of
        L5_Indivisible.v.
     2. The converse holds (conservation_of_all_that_is_present_is_the_premise): conservation of
        every present number is the premise L5_pres in another form.  A chain that drops a member

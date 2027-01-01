@@ -11,7 +11,7 @@
               2·tᵏ·A_k = c s t k (Niven's integer trace, 2a=s/t); Niven's
               obstruction t∤c s t (S k) for t≥2; and √3 ∉ ℚ for the 60°/120° gap
 
-    THE CAPSTONE OF DIRECTION ①.  Earlier bricks (CliffordBoundary,
+    THE CAPSTONE OF DIRECTION ①.  Earlier bricks (CliffordBoundary (removed on 2027-01-01),
     CliffordPhaseGate, CliffordSynthesis) showed *instances* of the
     terminating/non-terminating dichotomy.  Here it is the FULL classification:
 

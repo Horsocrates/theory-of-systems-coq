@@ -2,7 +2,7 @@
       distribution
 
     WHAT IS PROVED
-      ChapmanKolmogorov.v, DoublyStochastic.v, MajorizationSchur.v and SecondLaw.v compute samples on two
+      ChapmanKolmogorov.v (removed on 2027-01-01), DoublyStochastic.v, MajorizationSchur.v and SecondLaw.v (removed on 2027-01-01) compute samples on two
       states.  Here the same statements are proved for every number of states N:
         chapman_kolmogorov          T^(m+n) = T^m T^n for every matrix
         mixing_lowers_convex_sums   for a step whose rows and columns sum to one and every convex f

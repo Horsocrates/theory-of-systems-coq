@@ -2,7 +2,7 @@
 
 _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**23 files / 661 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=8 / s1=3 / s0=0
+**22 files / 644 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=8 / s1=2 / s0=0
 
 ---
 
@@ -259,42 +259,6 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 3 (new-framing).** Рациональные повороты SO(3) из точек окружности (пифагоровых троек): rot_z ортогонален/det=1, циклический поворот порядка 3 — Element-сторона группы вращений над Q.
 > _Caveat:_ Рациональные матрицы вращений и конечные порядки классичны; вклад — явный Q-инстанс, связан с q-kinematics (RationalRotationGroup/④).
-
----
-
-## #549 - `src/geometry/GeodesicDeviation.v` - score 1 (exposition)
-
-**Geodesic deviation over Q: curvature shortens, gravitational redshift (analogy)**
-
-- **Topic.** Geodesic length along a path vs a cycle, metric deviation, a frequency ratio, flat geodesic, the cycle shorter, zero deviation when flat, curvature shortens, the local equivalence principle, gravitational redshift, and no shift at equal curvature.
-- **Role.** Leaf of the gravity branch (geodesics/redshift analogy). Self-contained.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, PeanoNat, Lqa
-- **E/R/R.** _Elements:_ длины геодезических; метрическое отклонение; частотное отношение. _Roles:_ кривизна = роль-укорачиватель; красное смещение как роль. _Rules:_ curvature_shortens; gravitational_redshift; equivalence_principle_local. _P4:_ конечные длины путей над Q (Element); геодезическая аналогия, не вывод ОТО.
-- **Classical counterpart.** Geodesic deviation, gravitational redshift and the local equivalence principle are GR; here only a small graph analogy (curvature shortens, redshift, no shift at equal curvature).
-- **Tags.** gravity, geodesic, redshift, exposition
-- **Notes.** 24.12.2026 (ответ автора на вопрос 602-А): сюда перенесены из `src/geometry/DiscreteGeodesicsGravity.v` шесть лемм о определениях этого файла (`zero_deviation_any_number`, `deviation_opposite_sign`, `self_distance_zero_any`, `path_length_truncated`, `freq_ratio_is_linear`, `freq_ratio_reverse`), без изменений; доказательств 14. 24.12.2026 (ответы автора на вопросы 605-А и 608-А): файл перенесён из `src/gravity/` в `src/geometry/` — по формулировкам это математика; имена и формулировки прежние.
-
-**Lemmas (9):**
-
-| name | kind | role |
-|---|---|---|
-| `geodesic_length_path/_cycle/metric_deviation/freq_ratio` | Definition | длины, отклонение, частота |
-| `flat_geodesic/cycle_shorter/zero_deviation_flat/curvature_shortens` | Theorem | ★ кривизна укорачивает геодезическую |
-| `equivalence_principle_local/gravitational_redshift/no_shift_equal_curvature/geodesic_deviation_synthesis` | Theorem | красное смещение, эквивалентность |
-| `zero_deviation_any_number` | Lemma | Аудит: metric_deviation a a равно нулю для любого числа по определению разности |
-| `deviation_opposite_sign` | Lemma | Аудит: metric_deviation 3 4 строго положительно (противоположный знак утверждению о сокращении длины) |
-| `self_distance_zero_any` | Lemma | Аудит: нулевое расстояние от вершины до самой себя в путевом и циклическом графах GeodesicDeviation |
-| `path_length_truncated` | Lemma | Аудит: geodesic_length_path на nat является усечённым вычитанием и даёт 0 от 4 до 0 |
-| `freq_ratio_is_linear` | Lemma | Аудит: отношение частот freq_ratio в GeodesicDeviation есть линейная функция 1 + (a - b)/10 |
-| `freq_ratio_reverse` | Lemma | Аудит: перестановка аргументов в freq_ratio меняет красное смещение на синее (< 1) |
-
-**Key lemmas (deep):**
-
-- **`curvature_shortens`** - Кривизна укорачивает геодезическую, даёт красное смещение; нет смещения при равной кривизне — графовая аналогия ОТО над Q, не вывод. Иллюстративно. _(geodesic, redshift, curvature, analogy)_
-
-**Uniqueness - score 1 (exposition).** Геодезическое отклонение над Q: кривизна укорачивает геодезическую, красное смещение, локальный принцип эквивалентности.
-> _Caveat:_ Геодезическое отклонение и красное смещение — ОТО; графовая Q-аналогия иллюстративна, не вывод.
 
 ---
 
@@ -621,12 +585,12 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **Topic.** Proves metric path lower bounds and L1 segment-refinement/staircase optimality, exact cubic Taylor analysis of the Schwarzschild effective potential (ISCO at r = 6M and circular Kepler's law), linear ray deviation past a rational conical deficit, discrete-time equivalence principle and tidal difference equations, Schwarzschild lattice redshift monotonicity, and uniform-edge Regge stationarity iff total deficit vanishes. Simultaneously audits narrow definitions in earlier geodesic and Regge modules.
 - **Role.** Serves as a multi-chapter audit and algebraic upgrade replacing hardcoded numerical examples from DiscreteGeodesic, ProcessGeodesic, GeodesicDeviation, and ProcessReggeVariation with quantified theorems over Q.
-- **Counts.** Qed 42 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, List, PeanoNat; ToS: geometry.DiscreteGeodesic; ToS: process.ProcessCore; ToS: process.ProcessSchwarzschildRegge; ToS: process.ProcessGeodesic; ToS: process.ProcessRegge; ToS: process.ProcessReggeVariation; ToS: process.ProcessDiscreteEinstein; ToS: geometry.ReggeDeficit; ToS: process.ProcessEffectivePotential
+- **Counts.** Qed 39 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, List, PeanoNat; ToS: geometry.DiscreteGeodesic; ToS: process.ProcessCore; ToS: process.ProcessSchwarzschildRegge; ToS: process.ProcessRegge; ToS: process.ProcessReggeVariation; ToS: process.ProcessDiscreteEinstein; ToS: geometry.ReggeDeficit
 - **E/R/R.** _Elements:_ Finite rational point paths, orbit parameters (M, L, u = 1/r), plane rays, discrete trajectories nat -> Q, and Regge lattices. _Roles:_ Path length as motion cost, Vs2 as orbital stability coefficient, SO(2,Q) rotation as vertex deficit, and second difference as acceleration. _Rules:_ Triangle inequality, cubic Schwarzschild potential Vs(u) = (1 - 2Mu)(1 + L^2 u^2), conical ray rotation, and Regge action variation. _P4:_ Derivatives, orbital stability, tides, and redshift are expressed as exact polynomial identities and finite-difference rules over Q without limits.
 - **Classical counterpart.** Metric shortest paths, Schwarzschild circular-orbit stability (ISCO r = 6M) and Kepler's third law, geodesic deviation, equivalence principle/tidal acceleration, gravitational redshift, and 2D Regge variation, formulated via exact polynomial expansions and finite differences over Q without limits.
 - **Tags.** geometry, gravity, schwarzschild, isco, kepler-law, geodesic-deviation, equivalence-principle, regge-calculus, audit, 0-axioms
-- **Notes.** Фактический счёт: 48 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 71 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 24.12.2026 (ответ автора на вопрос 602-А): шесть лемм раздела 3.1 о определениях файла `src/geometry/GeodesicDeviation.v` перенесены в тот файл без изменений; этот файл его больше не подключает; доказательств 42.
+- **Notes.** Фактический счёт: 48 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 71 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 24.12.2026 (ответ автора на вопрос 602-А): шесть лемм раздела 3.1 о определениях файла `src/geometry/GeodesicDeviation.v` перенесены в тот файл без изменений; этот файл его больше не подключает; доказательств 42. 01.01.2027 (ответ автора на вопрос 716, вариант А): леммы `file_potential_is_Vnewt`, `V_eff_is_Vs` и `kepler_constant_uses_22_7` убраны вместе с подключением файлов `process/ProcessGeodesic.v` и `process/ProcessEffectivePotential.v` — оба сняты из хранилища вторым шагом после снятия ветки физики; равенство радиуса в `isco_M5` считается на месте. Файл `geometry/GeodesicDeviation.v` снят тем же шагом.
 
 **Lemmas (65):**
 
@@ -656,7 +620,7 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 | `two_different_geodesics` | Lemma | Существование двух различных кратчайших путей в метрике d1 между точками (0,0) и (1,1) |
 | `sq_pos_Q` | Lemma | Строгая положительность квадрата любого ненулевого рационального числа |
 | `Vnewt` | Definition | Ньютоновский квадратичный эффективный потенциал (1/2)*L^2*u^2 - M*u + 1/2 от u = 1/r |
-| `file_potential_is_Vnewt` | Lemma | Тождественность эффективного потенциала из ProcessGeodesic ньютоновскому трёхчлену Vnewt без кубического члена |
+| `file_potential_is_Vnewt` | (deleted) | 01.01.2027: лемма убрана из src вместе с подключением файла process/ProcessGeodesic.v, снятого из хранилища (ответ автора на вопрос 716, вариант А). Прежде: Тождественность эффективного потенциала из ProcessGeodesic ньютоновскому трёхчлену Vnewt без кубического члена |
 | `Vnewt_expand` | Lemma | Точное квадратичное разложение приращения ньютоновского потенциала Vnewt(u + h) - Vnewt(u) |
 | `file_potential_every_circular_orbit_stable` | Theorem | Строгая устойчивость любой круговой орбиты потенциала Vnewt (отсутствие границы ISCO в ньютоновской модели) |
 | `Vs` | Definition | Релятивистский эффективный потенциал Шварцшильда (1 - 2*M*u)*(1 + L^2*u^2) от u = 1/r |
@@ -668,8 +632,8 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 | `isco_is_6M` | Theorem | Характеризация последней устойчивой круговой орбиты (Vs1 = 0 и Vs2 = 0) условиями u = 1/(6M) и L^2 = 12*M^2 |
 | `isco_M5` | Corollary | Специализация теоремы об ISCO при M = 5 к радиусу оболочки shell_radius 1 29 = 30 и L^2 = 300 |
 | `kepler_third_law_circular` | Theorem | Бескорневая рациональная форма третьего закона Кеплера Omega^2*E^2 = M*u^3*Vs на круговой орбите Vs1 = 0 |
-| `V_eff_is_Vs` | Lemma | Связь потенциала V_eff из ProcessEffectivePotential (при M=1, L=5) с потенциалом Шварцшильда (Vs - 1)/2 |
-| `kepler_constant_uses_22_7` | Lemma | Явный вид константы kepler_T_sq_over_r3 из ProcessGeodesic через приближение pi_approx = 22/7 |
+| `V_eff_is_Vs` | (deleted) | 01.01.2027: лемма убрана из src вместе с подключением файла process/ProcessEffectivePotential.v, снятого из хранилища (ответ автора на вопрос 716, вариант А). Прежде: Связь потенциала V_eff из ProcessEffectivePotential (при M=1, L=5) с потенциалом Шварцшильда (Vs - 1)/2 |
+| `kepler_constant_uses_22_7` | (deleted) | 01.01.2027: лемма убрана из src вместе с подключением файла process/ProcessGeodesic.v, снятого из хранилища (ответ автора на вопрос 716, вариант А). Прежде: Явный вид константы kepler_T_sq_over_r3 из ProcessGeodesic через приближение pi_approx = 22/7 |
 | `plane_vec` | Definition | Тип двумерного рационального вектора плоскости Q * Q |
 | `line` | Definition | Параметрическая прямая p + t*v на рациональной плоскости |
 | `vsub` | Definition | Покоординатная разность двух плоских рациональных векторов |

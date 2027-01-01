@@ -12,7 +12,7 @@
               commutativity items of numbertheory/Bezout.v and lifts the finite-range
               Mobius/Gauss examples of numbertheory/MobiusDirichlet.v to all n >= 1.
 
-    STATUS: 51 Qed, 0 Admitted, 0 axioms
+    STATUS: 50 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: December 2026
 *)
 
@@ -36,7 +36,6 @@ From ToS Require Import numbertheory.ChineseRemainder.
 From ToS Require Import numbertheory.MobiusDirichlet.
 From ToS Require Import numbertheory.MangoldtIdentity.
 From ToS Require numbertheory.Bezout.
-From ToS Require zeta.MobiusSpin.
 
 Open Scope nat_scope.
 
@@ -834,15 +833,6 @@ Proof.
   destruct (no_dup_bool (PrimesAsAlgorithm.factorize m)),
            (no_dup_bool (PrimesAsAlgorithm.factorize n)); simpl; try lia.
   apply even_sign_add.
-Qed.
-
-(** Agreement of computable [MobiusDirichlet.mu] with the 1..30 table [MobiusSpin.mobius_val]. *)
-Example mu_agrees_with_spin_table :
-  forall n : nat, In n (seq 1 30) -> mu n = MobiusSpin.mobius_val n.
-Proof.
-  intros n H. simpl in H.
-  repeat (destruct H as [<- | H]; [vm_compute; reflexivity | ]).
-  contradiction.
 Qed.
 
 (* ========================================================================= *)

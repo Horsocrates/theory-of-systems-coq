@@ -18,7 +18,7 @@
     -- are machine-checked over a range (Element-side), in the style of N3/N5.
 
     RELATED: numbertheory/ArithmeticFunctions.v (divisors, phi, divisors_spec),
-    numbertheory/PrimeFactorization.v (factorization), zeta/MobiusSpin.v
+    numbertheory/PrimeFactorization.v (factorization), zeta/MobiusSpin.v (removed on 2027-01-01)
     (mobius VALUES; the convolution algebra and pairing are not there).
 
     STATUS: 21 Qed, 0 Admitted, 0 axioms

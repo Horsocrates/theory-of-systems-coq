@@ -2,7 +2,7 @@
 
 _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**18 files / 487 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=10 / s1=7 / s0=0
+**18 files / 486 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=10 / s1=7 / s0=0
 
 ---
 
@@ -634,12 +634,12 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 
 - **Topic.** Completes the deferred gcd uniqueness/commutativity items from Bezout.v, constructs computable Bézout coefficients ext_gcd over Z, proves identity and general associativity of Dirichlet convolution dconv, establishes the divisor-product bijection on coprime arguments and equality of multiplicative functions from prime powers, proves mu_multiplicative, general mobius_sum_general, two-sided mobius_inversion_iff, and general gauss_totient_sum_general for all n >= 1.
 - **Role.** Completes the elementary and algebraic number-theory foundation of Part XIII (Chapter 13.1 & 13.7), upgrading MobiusDirichlet.v from finite examples (n <= 12) to universal theorems for all n >= 1 with 0 axioms.
-- **Counts.** Qed 51 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ZArith, Permutation; ToS: stdlib.Primes; ToS: stdlib.GCD; ToS: numbertheory.PrimeFactorization; ToS: numbertheory.PrimesAsAlgorithm; ToS: numbertheory.ArithmeticFunctions; ToS: numbertheory.EulerFermat; ToS: numbertheory.EulerTheorem; ToS: numbertheory.ChineseRemainder; ToS: numbertheory.MobiusDirichlet; ToS: numbertheory.MangoldtIdentity; ToS: numbertheory.Bezout; ToS: zeta.MobiusSpin
+- **Counts.** Qed 50 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, PeanoNat, Bool, Lia, Arith, ZArith, Permutation; ToS: stdlib.Primes; ToS: stdlib.GCD; ToS: numbertheory.PrimeFactorization; ToS: numbertheory.PrimesAsAlgorithm; ToS: numbertheory.ArithmeticFunctions; ToS: numbertheory.EulerFermat; ToS: numbertheory.EulerTheorem; ToS: numbertheory.ChineseRemainder; ToS: numbertheory.MobiusDirichlet; ToS: numbertheory.MangoldtIdentity; ToS: numbertheory.Bezout
 - **E/R/R.** _Elements:_ Натуральные числа n >= 1, конечные списки делителей divisors n, пары делителей dconv_pairs_L/R и вычислимые пары коэффициентов Безу (u, v) in Z * Z. _Roles:_ Единица кольца Дирихле arith_eps как нейтральная роль свёртки, функция Мёбиуса mu как мультипликативный инвертор суммирования по делителям и функция Эйлера phi_Z как вес взаимно простых классов. _Rules:_ Соотношение Безу u*a + v*b = gcd(a,b), ассоциативность свёртки Дирихле dconv_assoc, определение мультипликативной функции её значениями на степенях простых и двустороннее обращение Мёбиуса g = f * 1 <-> f = g * mu. _P4:_ Все тождества кольца Дирихле и обращение Мёбиуса работают на конечных перечислимых носителях divisors n без бесконечных рядов Дирихле и без аксиом (56/56 Closed).
 - **Classical counterpart.** Extended Euclidean algorithm (Bézout coefficients), commutative Dirichlet convolution ring (identity, associativity, preservation of multiplicativity), general Möbius identity sum_{d\|n} mu(d) = eps(n), Möbius inversion g = f * 1 <-> f = g * mu, and Gauss totient sum sum_{d\|n} phi(d) = n; formalized constructively over nat/Z with 0 axioms.
 - **Tags.** dirichlet-convolution, mobius-inversion, bezout, gauss-totient, multiplicative-functions, constructive
-- **Notes.** Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 1 (сдана 3): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3.
+- **Notes.** Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 1 (сдана 3): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3. 01.01.2027 (ответ автора на вопрос 716, вариант А): пример `mu_agrees_with_spin_table` (согласование с таблицей значений файла `zeta/MobiusSpin.v`) убран вместе с подключением этого файла; `MobiusSpin.v` снят из хранилища вторым шагом после снятия ветки физики. Слова этой записи о согласовании со спин-таблицей относятся к прежнему коду.
 
 **Lemmas (56):**
 
@@ -687,7 +687,7 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 | `NoDup_app_iff` | Lemma | критерий отсутствия повторов в конкатенации двух непересекающихся списков |
 | `even_sign_add` | Lemma | мультипликативность знака чётности (-1)^(a+b) = (-1)^a * (-1)^b |
 | `mu_multiplicative` | Theorem | ★ мультипликативность функции Мёбиуса mu на взаимно простых аргументах |
-| `mu_agrees_with_spin_table` | Example | согласование общей функции mu с табличной MobiusSpin.mobius_val на n = 1..30 |
+| `mu_agrees_with_spin_table` | (deleted) | 01.01.2027: пример убран из src вместе с подключением файла zeta/MobiusSpin.v, снятого из хранилища (ответ автора на вопрос 716, вариант А). Прежде: согласование общей функции mu с табличной MobiusSpin.mobius_val на n = 1..30 |
 | `arith_eps_multiplicative` | Lemma | мультипликативность единицы кольца Дирихле arith_eps |
 | `arith_id_multiplicative` | Lemma | мультипликативность тождественной функции arith_id(n) = n |
 | `phi_Z_multiplicative` | Lemma | мультипликативность целочисленной функции Эйлера phi_Z |

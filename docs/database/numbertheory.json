@@ -1512,7 +1512,7 @@
     "title": "Extended Euclidean Algorithm, Complete Dirichlet Ring, General Möbius Inversion, and Gauss Totient Identity",
     "topic": "Completes the deferred gcd uniqueness/commutativity items from Bezout.v, constructs computable Bézout coefficients ext_gcd over Z, proves identity and general associativity of Dirichlet convolution dconv, establishes the divisor-product bijection on coprime arguments and equality of multiplicative functions from prime powers, proves mu_multiplicative, general mobius_sum_general, two-sided mobius_inversion_iff, and general gauss_totient_sum_general for all n >= 1.",
     "role": "Completes the elementary and algebraic number-theory foundation of Part XIII (Chapter 13.1 & 13.7), upgrading MobiusDirichlet.v from finite examples (n <= 12) to universal theorems for all n >= 1 with 0 axioms.",
-    "qed": 51,
+    "qed": 50,
     "admitted": 0,
     "axioms": 0,
     "imports": [
@@ -1527,8 +1527,7 @@
       "ToS: numbertheory.ChineseRemainder",
       "ToS: numbertheory.MobiusDirichlet",
       "ToS: numbertheory.MangoldtIdentity",
-      "ToS: numbertheory.Bezout",
-      "ToS: zeta.MobiusSpin"
+      "ToS: numbertheory.Bezout"
     ],
     "err": {
       "elements": "Натуральные числа n >= 1, конечные списки делителей divisors n, пары делителей dconv_pairs_L/R и вычислимые пары коэффициентов Безу (u, v) in Z * Z.",
@@ -1749,8 +1748,8 @@
       },
       {
         "name": "mu_agrees_with_spin_table",
-        "kind": "Example",
-        "role": "согласование общей функции mu с табличной MobiusSpin.mobius_val на n = 1..30"
+        "kind": "(deleted)",
+        "role": "01.01.2027: пример убран из src вместе с подключением файла zeta/MobiusSpin.v, снятого из хранилища (ответ автора на вопрос 716, вариант А). Прежде: согласование общей функции mu с табличной MobiusSpin.mobius_val на n = 1..30"
       },
       {
         "name": "arith_eps_multiplicative",
@@ -1879,7 +1878,7 @@
       "multiplicative-functions",
       "constructive"
     ],
-    "notes": "Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 1 (сдана 3): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3."
+    "notes": "Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 1 (сдана 3): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3. 01.01.2027 (ответ автора на вопрос 716, вариант А): пример `mu_agrees_with_spin_table` (согласование с таблицей значений файла `zeta/MobiusSpin.v`) убран вместе с подключением этого файла; `MobiusSpin.v` снят из хранилища вторым шагом после снятия ветки физики. Слова этой записи о согласовании со спин-таблицей относятся к прежнему коду."
   },
   {
     "num": 2187,

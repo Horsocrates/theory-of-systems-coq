@@ -73,7 +73,7 @@
     "num": 31, "path": "src/analysis/CompactOperator.v", "cluster": "analysis",
     "classical_counterpart": "Self-adjoint operators, real eigenvalues, orthogonal eigenvectors, and trace=sum/det=product of eigenvalues are classical; NEW: nothing -- explicit 2x2 Q-matrix eigenpairs (diagonal and symmetric) with computed orthogonality.",
     "title": "Self-adjoint 2x2 operators over Q: eigenpairs, orthogonality, trace/det", "topic": "Linear operators as list-of-lists over Q, trace/det, self-adjointness, eigenpairs of diagonal and symmetric 2x2 matrices, orthogonal eigenvectors, and trace=sum/det=product of eigenvalues.",
-    "role": "Finite-dim spectral theory over Q (toward SpectralTheoremCompact). Self-contained.", "qed": 20, "admitted": 0, "axioms": 0,
+    "role": "Finite-dim spectral theory over Q (toward SpectralTheoremCompact). Self-contained. By the code on 2027-01-01: SpectralTheoremCompact.v, named in this record, was removed from the repository on 2027-01-01 (the second step after the physics branch).", "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
     "err": {"elements": "операторы list(list Q); 2x2 матрицы; собственные пары.", "roles": "самосопряжённость как роль; собственное значение/вектор как роли спектра.", "rules": "trace=сумма, det=произведение собственных значений; ортогональность собственных векторов.", "p4": "конечномерный спектр над Q вычислим точно (Element); связь дискриминанта 2x2 с рациональностью собственных значений (вена A)."},
     "lemmas": [
@@ -154,30 +154,6 @@
     "tags": ["DCT", "integration", "step-functions", "L1", "methods"]
   },
   {
-    "num": 34, "path": "src/analysis/FourierApplications.v", "cluster": "analysis",
-    "classical_counterpart": "The discrete Fourier transform on Z/4, the heat-kernel eigenvalues, convolution-as-multiplication and the impulse identity are classical signal processing; NEW: nothing -- exact Q computations on the 4-cycle.",
-    "title": "DFT applications on the 4-cycle over Q: heat kernel, convolution", "topic": "DFT-4 basis, heat-kernel eigenvalues per mode, the convolution-impulse identity, adjacency-squared eigenvalues, normalized heat kernel and the zero-mode spectral gap -- all exact over Q.",
-    "role": "Fourier sub-thread (DFT on Z/4 applications). Self-contained.", "qed": 14, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
-    "err": {"elements": "сигналы nat→Q на 4-цикле; ДПФ-базис phi_k.", "roles": "собственные значения теплового ядра/смежности как роли мод.", "rules": "dft_4; heat_eigenvalue; свёртка = умножение в частотной области.", "p4": "ДПФ на Z/4 — конечное точное вычисление над Q (Element)."},
-    "lemmas": [
-      {"name": "cycle_eigenvalue_4/heat_eigenvalue_4/phi_0..3/inner4/dft_4/cycle_adj_4/adj_action_4", "kind": "Definition", "role": "ДПФ-4 базис, тепловое ядро, смежность"},
-      {"name": "qpower", "kind": "Fixpoint", "role": ""},
-      {"name": "heat_eigen0_step1/2/eigen1_vanishes/eigen3_vanishes/eigen2_step1/2", "kind": "Lemma", "role": "собственные значения теплового ядра по модам"},
-      {"name": "heat_impulse_4/heat_K0_is_impulse/K1_is_adj", "kind": "Definition/Lemma", "role": "тепловое ядро как импульс/смежность при малом K"},
-      {"name": "conv_4/conv_impulse_identity", "kind": "Definition/Lemma", "role": "★ свёртка с импульсом = тождество"},
-      {"name": "f_test1", "kind": "Definition", "role": ""},
-      {"name": "f_test2", "kind": "Definition", "role": ""},
-      {"name": "adj2_action_4/adj_squared_eigen0/2/heat_K2_via_adj2", "kind": "Definition/Lemma", "role": "квадрат смежности"},
-      {"name": "normalized_heat_4/normalized_heat_even_j0/spectral_gap_zero_modes", "kind": "Definition/Lemma", "role": "нормированное ядро, нулевая мода"}
-    ],
-    "key_lemmas": [
-      {"name": "conv_impulse_identity", "analysis": "Свёртка с импульсом = тождество — конкретная проверка теоремы о свёртке на Z/4 над Q (свёртка во времени = умножение в частоте). Element-сторона ДПФ: всё точно, конечно.", "tags": ["DFT", "convolution", "exact"]}
-    ],
-    "uniqueness": {"score": 1, "level": "exposition", "claim": "Приложения ДПФ на 4-цикле над Q (тепловое ядро, свёртка-импульс) — точные конечные вычисления.", "caveat": "ДПФ и свёртка классичны; ценность — точная Q-формализация подветки, не новый результат."},
-    "tags": ["fourier", "DFT", "heat-kernel", "convolution", "exposition"]
-  },
-  {
     "num": 35, "path": "src/analysis/FourierBasis.v", "cluster": "analysis",
     "classical_counterpart": "The DFT eigenbasis of a circulant (adjacency) operator, orthogonality, Parseval and trace=sum-of-eigenvalues are classical; NEW: nothing -- exact Q verification on Z/4.",
     "title": "The DFT eigenbasis on Z/4 over Q: orthogonality and the adjacency spectrum", "topic": "The four DFT modes phi_0..3, the adjacency eigenvalues per mode, pairwise orthogonality, norms, DFT of test signals, IDFT inverts DFT, adjacency symmetric, trace = sum of eigenvalues.",
@@ -199,102 +175,6 @@
     ],
     "uniqueness": {"score": 1, "level": "exposition", "claim": "ДПФ-собственный базис циркулянта на Z/4 над Q: ортогональность, спектр смежности, обратимость ДПФ.", "caveat": "Диагонализация циркулянтов ДПФ классична; ценность — точная Q-проверка."},
     "tags": ["fourier", "DFT", "eigenbasis", "orthogonality", "exposition"]
-  },
-  {
-    "num": 36, "path": "src/analysis/FourierBranchSynthesis.v", "cluster": "analysis",
-    "classical_counterpart": "Assembling DFT diagonalization + dispersion + vacuum energy + reconstruction into one chain is exposition; NEW: nothing -- a synthesis theorem over the Fourier sub-branch results.",
-    "title": "Fourier branch grand synthesis", "topic": "A six-step synthesis (eigenvalues, Laplacian diagonalized, dispersion, vacuum, reconstruction, transfer) culminating in a grand synthesis theorem over the Fourier sub-branch.",
-    "role": "Fourier sub-thread synthesis (cites the other Fourier files). By the code on 2026-12-26: imports FourierBasis, FourierCayleyConnection, FourierDispersion, FourierLaplacian, FourierSpectralDecomp and FourierVacuumEnergy.", "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lia, Lqa", "ToS: analysis.FourierBasis", "ToS: analysis.FourierLaplacian", "ToS: analysis.FourierDispersion", "ToS: analysis.FourierVacuumEnergy", "ToS: analysis.FourierSpectralDecomp", "ToS: analysis.FourierCayleyConnection"],
-    "err": {"elements": "результаты Fourier-подветки.", "roles": "синтез-цепочка как роль-сборка.", "rules": "six steps собраны в grand synthesis.", "p4": "сборка уже доказанных конечных результатов (Element)."},
-    "lemmas": [
-      {"name": "step1_eigenvalues/step2_laplacian_diagonalized/step3_dispersion/step4_vacuum/step5_reconstruction/step6_transfer", "kind": "Theorem", "role": "шесть шагов Fourier-подветки"},
-      {"name": "fourier_branch_grand_synthesis", "kind": "Theorem", "role": "★ гранд-синтез подветки"}
-    ],
-    "key_lemmas": [
-      {"name": "fourier_branch_grand_synthesis", "analysis": "Сборка всей Fourier-подветки в одну цепочку (собственные значения → диагонализация лапласиана → дисперсия → вакуум → реконструкция → передача). Чисто синтез уже доказанных конечных результатов.", "tags": ["synthesis", "fourier"]}
-    ],
-    "uniqueness": {"score": 1, "level": "exposition", "claim": "Гранд-синтез Fourier-подветки (6 шагов в одну цепочку).", "caveat": "Чистая сборка экспозиции; 0 нового содержания."},
-    "tags": ["fourier", "synthesis", "exposition"]
-  },
-  {
-    "num": 37, "path": "src/analysis/FourierCayleyConnection.v", "cluster": "analysis",
-    "classical_counterpart": "The Cayley transform of an eigenvalue (lambda -> (1-lambda/...)) relating Laplacian and transfer/Green spectra is standard; NEW: only exact Q values linking the Fourier branch to the Cayley/SO transform.",
-    "title": "Cayley transform linking Fourier eigenvalues to transfer/Green spectra over Q", "topic": "The Cayley eigenvalue map, its values (rational, e.g. 3/5, -5/13), the 4-cycle relation, the transfer eigenvalue, a 2-circulant trace/det, the Green spectral function, and a synthesis.",
-    "role": "Fourier sub-thread bridge to Cayley (rational spectra). Self-contained.", "qed": 16, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, Lqa"],
-    "err": {"elements": "собственные значения; Cayley-отображение лямбда.", "roles": "Cayley-преобразование как мост лапласиан↔передача/Грин.", "rules": "cayley_eigenvalue; transfer/green spectral.", "p4": "Cayley-образы РАЦИОНАЛЬНЫ (3/5, −5/13 — пифагоровы!) — Element; связь с RationalSO3/3-4-5."},
-    "lemmas": [
-      {"name": "cayley_eigenvalue/qpow_conn/transfer_eigenvalue/circ2_ev_plus/minus/green_spectral", "kind": "Definition/Fixpoint", "role": "Cayley, передача, Грин-спектр"},
-      {"name": "cayley_zero/two/at_0_is_1/at_1/at_1_le_1/at_3/cycle4_0/1/2", "kind": "Lemma", "role": "★ значения Cayley (3/5, −5/13 — рациональны)"},
-      {"name": "transfer_K0/K1/circ2_trace/det/green_K0/K1", "kind": "Lemma", "role": "передача и Грин при малом K"},
-      {"name": "fourier_cayley_synthesis", "kind": "Theorem", "role": "синтез связи"}
-    ],
-    "key_lemmas": [
-      {"name": "cayley_at_3", "analysis": "Cayley-образ собственного значения = −5/13 (и 3/5 при lambda=1) — РАЦИОНАЛЬНЫЕ значения, причём пифагоровы (3/5, 5/13). Связывает Fourier-спектр с рациональными SO-вращениями (RationalSO3/3-4-5): Element-сторона.", "tags": ["cayley", "rational-spectrum", "pythagorean"]}
-    ],
-    "uniqueness": {"score": 1, "level": "exposition", "claim": "Cayley-преобразование связывает Fourier-собственные значения с передаточным/Грин-спектром РАЦИОНАЛЬНЫМИ (пифагоровыми) значениями — мост к RationalSO3.", "caveat": "Cayley-преобразование спектра стандартно; интересна лишь рациональность/пифагоровость значений."},
-    "tags": ["fourier", "cayley", "rational-spectrum", "new-framing"]
-  },
-  {
-    "num": 38, "path": "src/analysis/FourierCoefficients.v", "cluster": "analysis",
-    "classical_counterpart": "DFT-2 coefficients, Parseval, and the powers of i (period 4) are classical; NEW: nothing -- exact Q/integer computations on Z/2 and the i-power cycle.",
-    "title": "DFT-2 coefficients, Parseval, and the i-power cycle over Q", "topic": "DFT-2 of delta/const/oscillating signals, DFT-2 squared, Parseval on Z/2, and the real/imag parts of i^n with period 4.",
-    "role": "Fourier sub-thread (smallest DFT + i-powers). Self-contained.", "qed": 16, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
-    "err": {"elements": "ДПФ-2 коэффициенты; степени i (re/im).", "roles": "коэффициенты ДПФ; периодичность i^n.", "rules": "dft2_apply; parseval_dft2; i_power period 4.", "p4": "ДПФ-2 и цикл i^n — конечные точные вычисления над Q (Element)."},
-    "lemmas": [
-      {"name": "dft2/dft2_apply", "kind": "Definition", "role": "ДПФ на Z/2"},
-      {"name": "dft2_delta_0/1/const_0/1/osc_0/1/sq_00/01/11", "kind": "Lemma", "role": "ДПФ-2 конкретных сигналов и квадратов"},
-      {"name": "parseval_dft2", "kind": "Lemma", "role": "★ Парсеваль на Z/2"},
-      {"name": "i_power_re/im/i_pow_0/1/2/3/period", "kind": "Definition/Lemma", "role": "степени i, период 4"},
-      {"name": "fourier_coefficients_synthesis", "kind": "Theorem", "role": "синтез"}
-    ],
-    "key_lemmas": [
-      {"name": "parseval_dft2", "analysis": "Тождество Парсеваля на Z/2 (энергия во времени = энергия в частоте) — точно над Q. Простейший случай сохранения энергии ДПФ, Element-сторона.", "tags": ["parseval", "DFT-2"]}
-    ],
-    "uniqueness": {"score": 1, "level": "exposition", "claim": "ДПФ-2 коэффициенты, Парсеваль на Z/2 и цикл i^n (период 4) — точные конечные вычисления.", "caveat": "Классика ДПФ; ценность — точная Q-формализация."},
-    "tags": ["fourier", "DFT-2", "parseval", "exposition"]
-  },
-  {
-    "num": 39, "path": "src/analysis/FourierConvergence.v", "cluster": "analysis",
-    "classical_counterpart": "Parseval, Bessel's inequality and Fourier reconstruction are classical; NEW: nothing -- exact Q verification on Z/4 for several test signals.",
-    "title": "Parseval, Bessel and reconstruction on Z/4 over Q", "topic": "DFT-4 of test signals, Parseval for each, Bessel's inequality for partial frequency energy, exact DFT coefficients, time-energy nonnegativity, reconstruction, and DFT linearity.",
-    "role": "Fourier sub-thread (convergence/energy). Self-contained.", "qed": 16, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
-    "err": {"elements": "сигналы на Z/4; энергии во времени/частоте.", "roles": "Парсеваль/Бессель как роли сохранения/оценки энергии.", "rules": "time_energy=freq_energy (Парсеваль); partial ≤ total (Бессель).", "p4": "энергетические тождества точны над Q на конечном цикле (Element)."},
-    "lemmas": [
-      {"name": "phi_0..3/inner4/dft_4/time_energy_4/freq_energy_4", "kind": "Definition", "role": "ДПФ-4 и энергии"},
-      {"name": "f_const/impulse/alt/ramp/mixed", "kind": "Definition", "role": "тестовые сигналы"},
-      {"name": "parseval_constant/impulse/alternating/ramp/mixed", "kind": "Lemma", "role": "★ Парсеваль для каждого сигнала"},
-      {"name": "partial_freq_1/2/bessel_impulse_1/ramp_2", "kind": "Definition/Lemma", "role": "★ неравенство Бесселя (частичная ≤ полная)"},
-      {"name": "dft_impulse_0/1/ramp_0/time_energy_nonneg_const/impulse", "kind": "Lemma", "role": "коэффициенты и неотрицательность энергии"},
-      {"name": "reconstruct_4/impulse/ramp/mixed/f_sum/dft_linearity_mode0", "kind": "Definition/Lemma", "role": "реконструкция и линейность"}
-    ],
-    "key_lemmas": [
-      {"name": "bessel_ramp_2", "analysis": "Неравенство Бесселя: частичная частотная энергия ≤ полной — проверено над Q для конкретных сигналов. Element-сторона сходимости Фурье: монотонный рост частичных сумм к полной энергии.", "tags": ["bessel", "energy", "DFT"]}
-    ],
-    "uniqueness": {"score": 1, "level": "exposition", "claim": "Парсеваль, Бессель и реконструкция на Z/4 над Q для нескольких сигналов — точные вычисления.", "caveat": "Классика Фурье; ценность — точная Q-проверка."},
-    "tags": ["fourier", "parseval", "bessel", "exposition"]
-  },
-  {
-    "num": 40, "path": "src/analysis/FourierDispersion.v", "cluster": "analysis",
-    "classical_counterpart": "The lattice dispersion relation omega^2(k) from the Laplacian spectrum, the massless zero mode and the Brillouin cutoff are classical lattice physics; NEW: nothing -- exact Q values on Z/4.",
-    "title": "Lattice dispersion omega^2(k) on Z/4 over Q: massless zero mode", "topic": "omega^2 per mode = Laplacian eigenvalue, the zero mode is massless, the Brillouin cutoff value, nonnegativity, a speed-squared proxy, and a zero mass gap.",
-    "role": "Fourier sub-thread (dispersion/physics). Builds on FourierLaplacian.", "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, Lqa", "ToS: analysis.FourierLaplacian", "ToS: analysis.FourierBasis"],
-    "err": {"elements": "моды k на Z/4; omega²(k).", "roles": "дисперсия как роль частота↔мода; нулевая мода = безмассовая.", "rules": "omega²=лапласиан-собственное значение; mass_gap=omega²(0)=0.", "p4": "дисперсия точна над Q (Element); нулевая мода безмассова."},
-    "lemmas": [
-      {"name": "omega_sq_4/mode0/1/2/3", "kind": "Definition/Lemma", "role": "дисперсия по модам"},
-      {"name": "zero_mode_massless/brillouin_cutoff/omega_sq_nonneg", "kind": "Theorem/Lemma", "role": "★ нулевая мода безмассова; Бриллюэн-обрезание"},
-      {"name": "speed_sq_proxy/speed_sq_value/mass_gap_4/massless_particle", "kind": "Definition/Lemma", "role": "скорость²; нулевой mass gap"},
-      {"name": "fourier_dispersion_synthesis", "kind": "Theorem", "role": "синтез"}
-    ],
-    "key_lemmas": [
-      {"name": "zero_mode_massless", "analysis": "omega²(0)=0 — нулевая мода безмассова (Goldstone-подобная) на решёточной дисперсии Z/4 над Q. Element-сторона решёточной физики: дисперсия = спектр лапласиана, точно.", "tags": ["dispersion", "massless", "lattice"]}
-    ],
-    "uniqueness": {"score": 1, "level": "exposition", "claim": "Решёточная дисперсия omega²(k) на Z/4 над Q: безмассовая нулевая мода, Бриллюэн-обрезание.", "caveat": "Решёточная дисперсия классична; ценность — точная Q-формализация."},
-    "tags": ["fourier", "dispersion", "lattice", "massless", "exposition"]
   },
   {
     "num": 41, "path": "src/analysis/FourierGeneralN.v", "cluster": "analysis",
@@ -357,44 +237,6 @@
     "tags": ["fourier", "DFT", "P4", "process", "new-framing"]
   },
   {
-    "num": 44, "path": "src/analysis/FourierSpectralDecomp.v", "cluster": "analysis",
-    "classical_counterpart": "Spectral decomposition / reconstruction and the resolvent (Green function) of a circulant are classical; NEW: nothing -- exact Q reconstruction and transfer/Green values on Z/4.",
-    "title": "Spectral decomposition and Green function on Z/4 over Q", "topic": "Spectral components, reconstruction (identity), transfer spectral diagonal/offdiagonal, the Green spectral function, and a synthesis.",
-    "role": "Fourier sub-thread (spectral decomposition/resolvent). By the code on 2026-12-26: imports FourierBasis and FourierCayleyConnection.", "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, Lqa", "ToS: analysis.FourierBasis", "ToS: analysis.FourierCayleyConnection"],
-    "err": {"elements": "спектральные компоненты; передаточная/Грин функции.", "roles": "спектральное разложение/реконструкция; резольвента (Грин).", "rules": "spectral_recon = тождество; transfer/green spectral.", "p4": "спектральное разложение точно над Q на конечном цикле (Element)."},
-    "lemmas": [
-      {"name": "spectral_comp/spectral_recon/test_sig", "kind": "Definition", "role": "спектральные компоненты и реконструкция"},
-      {"name": "recon_test_0/1/2/3/reconstruction_identity", "kind": "Lemma/Theorem", "role": "★ реконструкция = тождество"},
-      {"name": "transfer_spectral/K0_diag/offdiag/green_spectral_4/green_K1_j0", "kind": "Definition/Lemma", "role": "передаточная и Грин функции"},
-      {"name": "fourier_spectral_synthesis", "kind": "Theorem", "role": "синтез"}
-    ],
-    "key_lemmas": [
-      {"name": "reconstruction_identity", "analysis": "Спектральная реконструкция = тождество (сигнал восстанавливается из спектральных компонент) над Q. Element-сторона: разложение по собственному базису полно и точно на конечном цикле.", "tags": ["spectral-decomposition", "reconstruction"]}
-    ],
-    "uniqueness": {"score": 1, "level": "exposition", "claim": "Спектральное разложение и Грин-функция на Z/4 над Q: реконструкция-тождество, резольвента.", "caveat": "Спектральное разложение классично; ценность — точная Q-проверка."},
-    "tags": ["fourier", "spectral-decomposition", "green-function", "exposition"]
-  },
-  {
-    "num": 45, "path": "src/analysis/FourierSynthesis.v", "cluster": "analysis",
-    "classical_counterpart": "Circulant eigenvalues, the resolvent/Green function and the Ising transfer matrix are classical; NEW: nothing -- exact Q values tying a 2-circulant to an Ising-like transfer eigenvalue.",
-    "title": "Fourier grand synthesis: 2-circulant eigenvalues, Ising transfer over Q", "topic": "A 2-circulant, its eigenvalues, the Green function and its growth, an Ising-circulant with concrete plus/minus eigenvalues, and a grand synthesis.",
-    "role": "Fourier sub-thread synthesis (2-circulant + Ising). Self-contained.", "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
-    "err": {"elements": "2-циркулянт; Грин-функция; Изинг-передача.", "roles": "собственные значения циркулянта; передаточная матрица Изинга.", "rules": "circ2_eigenvalue; green_circ2 растёт; ising eigenvalue.", "p4": "циркулянт-спектр и Грин точны над Q (Element)."},
-    "lemmas": [
-      {"name": "circ2/circ2_eigenvalue_0/1/qpow/green_circ2", "kind": "Definition/Lemma/Fixpoint", "role": "2-циркулянт, собственные значения, Грин"},
-      {"name": "green_circ2_K0/K1/K2/grows", "kind": "Lemma", "role": "Грин растёт с K"},
-      {"name": "ising_circ_a/b/ising_eigenvalue_plus/minus", "kind": "Definition/Lemma", "role": "Изинг-циркулянт собственные значения"},
-      {"name": "fourier_grand_synthesis", "kind": "Theorem", "role": "★ гранд-синтез"}
-    ],
-    "key_lemmas": [
-      {"name": "ising_eigenvalue_plus", "analysis": "Собственные значения Изинг-подобного 2-циркулянта точно над Q — связь Фурье-диагонализации с передаточной матрицей статфизики. Element-сторона: конечный спектр.", "tags": ["circulant", "ising", "transfer-matrix"]}
-    ],
-    "uniqueness": {"score": 1, "level": "exposition", "claim": "2-циркулянт, Грин-функция и Изинг-передача над Q — точные конечные вычисления.", "caveat": "Циркулянты и передаточные матрицы классичны; ценность — Q-формализация."},
-    "tags": ["fourier", "circulant", "ising", "exposition"]
-  },
-  {
     "num": 46, "path": "src/analysis/FourierTransform.v", "cluster": "analysis",
     "classical_counterpart": "Cyclic convolution and its DFT diagonalization are classical; NEW: nothing -- a tiny 2-point convolution with concrete cases.",
     "title": "2-point cyclic convolution over Q", "topic": "The 2-point convolution conv2 with delta/const/oscillating cases.",
@@ -421,25 +263,6 @@
     ],
     "uniqueness": {"score": 1, "level": "exposition", "claim": "2-точечная циклическая свёртка над Q с конкретными случаями.", "caveat": "Тривиальный случай свёртки; ценность минимальна (часть подветки)."},
     "tags": ["fourier", "convolution", "exposition"]
-  },
-  {
-    "num": 47, "path": "src/analysis/FourierVacuumEnergy.v", "cluster": "analysis",
-    "classical_counterpart": "Zero-point (vacuum) energy as a sum of mode frequencies and energy density are classical; NEW is only the P4 framing: the vacuum energy is a finite staged process (partial sums), not a completed divergent sum, contrasted with 1D Casimir.",
-    "title": "Vacuum energy on Z/4 as a finite P4 process over Q", "topic": "The summed mode omega^2 (=2), nonzero mode count, average omega^2, the vacuum energy as a RealProcess of partial sums (monotone, finite at each stage), energy density, contrast with 1D Casimir, and P4 framing.",
-    "role": "Fourier sub-thread with P4 vacuum-energy framing. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den). Imports note (hand-written, moved from the imports field 2026-12-23): RealProcess (ProcessCore-style). By the code on 2026-12-26: imports FourierDispersion and process.ProcessCore.", "qed": 9, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, Lqa", "ToS: process.ProcessCore", "ToS: analysis.FourierDispersion"],
-    "err": {"elements": "моды omega²; частичные суммы вакуумной энергии.", "roles": "вакуумная энергия как RealProcess частичных сумм (P4).", "rules": "partial_omega_sq_sum монотонна; vacuum_process финитен на стадии.", "p4": "★ вакуумная энергия — КОНЕЧНЫЙ поэтапный процесс (Element), не завершённая расходящаяся сумма; контраст с 1D Casimir."},
-    "lemmas": [
-      {"name": "omega_sq_quarter_sum_4/vacuum_energy_sq_4_value/nonzero_modes_count/avg_omega_sq_4/avg_omega_sq_value", "kind": "Definition/Lemma", "role": "суммарное omega², число мод, среднее June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den)."},
-      {"name": "partial_omega_sq_sum/vacuum_process/finite/partial_sum_monotone", "kind": "Fixpoint/Definition/Lemma", "role": "★ вакуумная энергия как монотонный конечный процесс June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den)."},
-      {"name": "omega_sq_quarter_density_4/energy_density_value/density_not_casimir_1d", "kind": "Definition/Lemma", "role": "плотность энергии; контраст с Casimir June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den)."},
-      {"name": "vacuum_energy_p4/fourier_vacuum_synthesis", "kind": "Theorem", "role": "★ P4-формулировка вакуумной энергии June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den)."}
-    ],
-    "key_lemmas": [
-      {"name": "vacuum_energy_p4", "analysis": "Вакуумная энергия как КОНЕЧНЫЙ поэтапный процесс частичных сумм (RealProcess), монотонный и финитный на каждой стадии — P4-разрешение «расходящейся суммы нулевых колебаний». Вена C в физике анализа: энергия = процесс, не завершённый расходящийся объект.", "tags": ["vacuum-energy", "P4", "process", "finite"]}
-    ],
-    "uniqueness": {"score": 2, "level": "new-framing", "claim": "Вакуумная энергия как конечный поэтапный P4-процесс (монотонные частичные суммы), не завершённая расходящаяся сумма — вена C в физике.", "caveat": "Нулевая энергия мод классична; ново лишь P4/процесс-обрамление + контраст с Casimir."},
-    "tags": ["fourier", "vacuum-energy", "P4", "process", "new-framing"]
   },
   {
     "num": 48, "path": "src/analysis/FTC.v", "cluster": "analysis",
@@ -961,52 +784,6 @@
     ],
     "uniqueness": {"score": 3, "level": "new-framing", "claim": "Пикар-Линделёф для Lipschitz-ОДУ через явное сжатие над Q: единственное решение как процесс Пикаровых итераций; контраст с Пеано (существование без единственности).", "caveat": "Пикар-Линделёф и Банах классичны; вклад — конструктивная Q-версия как процесс + Lipschitz/no-Lipschitz дихотомия с Пеано."},
     "tags": ["picard-lindelof", "ODE", "contraction", "uniqueness", "new-framing"]
-  },
-  {
-    "num": 60, "path": "src/analysis/SpectralTheoremCompact.v", "cluster": "analysis",
-    "classical_counterpart": "The spectral theorem for compact self-adjoint operators (orthonormal eigenbasis, real eigenvalues) is classical and infinite-dimensional; NEW is only the finite-dimensional Q instance (symmetric matrices diagonalized with rational/real eigenvalues).",
-    "title": "Spectral theorem for compact self-adjoint operators (finite-dim over Q)", "topic": "Self-adjoint finite-dim operators over Q, real eigenvalues, an orthogonal eigenbasis, and diagonalization -- the finite-dimensional core of the spectral theorem.",
-    "role": "Functional analysis over Q (spectral theorem, finite-dim). Self-contained: imports only the standard library, CompactOperator is not imported.", "qed": 18, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa"],
-    "err": {"elements": "конечномерные самосопряжённые операторы над Q; собственные пары.", "roles": "спектральная теорема как роль-диагонализация; ортонормальный собственный базис.", "rules": "самосопряжённый ⟹ вещественные с.з. + ортогональный собственный базис.", "p4": "конечномерная спектральная теорема точна над Q (Element); бесконечномерный компактный случай — role-limit."},
-    "lemmas": [
-      {"name": "l2_inner", "kind": "Fixpoint", "role": ""},
-      {"name": "l2_norm_sq", "kind": "Definition", "role": ""},
-      {"name": "vec_scale", "kind": "Fixpoint", "role": ""},
-      {"name": "vec_add", "kind": "Fixpoint", "role": ""},
-      {"name": "LinOp", "kind": "Definition", "role": ""},
-      {"name": "apply_op", "kind": "Definition", "role": ""},
-      {"name": "mat_entry", "kind": "Definition", "role": ""},
-      {"name": "nth_nil_default", "kind": "Lemma", "role": ""},
-      {"name": "outer_product", "kind": "Definition", "role": ""},
-      {"name": "mat_add", "kind": "Definition", "role": ""},
-      {"name": "mat_scale", "kind": "Definition", "role": ""},
-      {"name": "spectral_sum_2", "kind": "Definition", "role": ""},
-      {"name": "outer_product_e1", "kind": "Lemma", "role": ""},
-      {"name": "outer_product_e2", "kind": "Lemma", "role": ""},
-      {"name": "projectors_sum_identity", "kind": "Lemma", "role": ""},
-      {"name": "projector_e1_idempotent", "kind": "Lemma", "role": ""},
-      {"name": "spectral_diagonal", "kind": "Lemma", "role": ""},
-      {"name": "eigenvalue_sum_trace_diagonal", "kind": "Lemma", "role": ""},
-      {"name": "eigenvalue_prod_det_diagonal", "kind": "Lemma", "role": ""},
-      {"name": "spectral_symmetric_2x2", "kind": "Lemma", "role": ""},
-      {"name": "transfer_K1_equals_M", "kind": "Lemma", "role": ""},
-      {"name": "transfer_K2_diagonal", "kind": "Lemma", "role": ""},
-      {"name": "eigvecs_orthogonal", "kind": "Lemma", "role": ""},
-      {"name": "eigvecs_equal_norm", "kind": "Lemma", "role": ""},
-      {"name": "norm_sq_11", "kind": "Lemma", "role": ""},
-      {"name": "normalized_projector_entry", "kind": "Lemma", "role": ""},
-      {"name": "spectral_gap_exists", "kind": "Lemma", "role": ""},
-      {"name": "dominant_eigenvalue_ratio", "kind": "Lemma", "role": ""},
-      {"name": "spectral_preserves_trace", "kind": "Lemma", "role": ""},
-      {"name": "self-adjoint / eigenpairs / orthogonal eigenbasis", "kind": "Definition/Lemma", "role": "самосопряжённость, собственные пары, ортогональный базис"},
-      {"name": "spectral_theorem (finite-dim)", "kind": "Theorem", "role": "★ диагонализация самосопряжённого оператора"}
-    ],
-    "key_lemmas": [
-      {"name": "spectral_theorem (finite-dim)", "analysis": "Спектральная теорема в конечной размерности над Q: самосопряжённый оператор диагонализуется ортогональным собственным базисом с вещественными собственными значениями. Element-сторона: для конечной размерности — точное вычисление; бесконечномерный компактный случай (предельный) — role-limit.", "tags": ["spectral-theorem", "self-adjoint", "finite-dim"]}
-    ],
-    "uniqueness": {"score": 3, "level": "new-framing", "claim": "Спектральная теорема для самосопряжённых операторов в конечной размерности над Q (диагонализация, ортогональный собственный базис) — Element-ядро; бесконечномерный случай — role-limit.", "caveat": "Спектральная теорема классична; вклад — конечномерный Q-инстанс + честная граница с бесконечномерным."},
-    "tags": ["spectral-theorem", "self-adjoint", "finite-dim", "new-framing"]
   },
   {
     "num": 61, "path": "src/analysis/Sqrt2Irrational.v", "cluster": "analysis",
@@ -4085,6 +3862,5 @@
     "notes": "Создан Carbon (передача «часть-20-второй-проход», заморожена 19.12.2026); принят аудитом 20.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 113 объявлений Closed under the global context, coqchk пройден. Комментарии приведены к доказанному, код не менялся: в заголовке «closing the countable/separable road» заменено на «first theorems on the … road» и добавлен раздел HONEST SCOPE: свидетель плотности — часть данных, правило выбора точки зазора — посылка, компактность — для индуктивных баров (теорема о веере не доказана); у теоремы о функционале на 0/1-последовательностях снято слово «multiplicative» (в посылках его нет) и сказано «a lower bound»; у теоремы о компактности названо, что покрытие дано индуктивным баром. Подписи объявлений — Carbon; поля карточки и подписи главных теорем — приёмка (Claude Fable 5.2). 21.12.2026 (аудит тома, вопрос 468): теорема `multiplicative_linf_extension_costs_WLPO` переименована в `zero_one_complement_functional_gives_WLPO`; формулировка и доказательство прежние."
   },
   {"num":628,"path":"src/analysis/GridFunction.v","cluster":"analysis","classical_counterpart":"Grid functions over Q with inner product, norm, Cauchy-Schwarz (the discrete L2 space) are standard; NEW: nothing — the Q grid-function L2 scaffolding for NS.","title":"Grid functions over Q (discrete L2 for NS)","topic":"sum_ns machinery, grid functions (add/scale/mul, vector-space laws), the inner product/norm, Cauchy-Schwarz, the telescope.","role":"NS infrastructure (grid-function L2). Self-contained.","qed":43,"admitted":0,"axioms":0,"imports":["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List"],"err":{"elements":"grid-функции; дискретное L2.","roles":"grid-L2 как роль (машина NS).","rules":"gf_inner; cauchy_schwarz_sq; sum_ns_telescope.","p4":"дискретное L2 точно над Q (Element); машина NS."},"lemmas":[{"name":"sum_Q_ns","kind":"Fixpoint","role":""},{"name":"sum_ns_0","kind":"Lemma","role":""},{"name":"sum_ns_S","kind":"Lemma","role":""},{"name":"sum_ns_1","kind":"Lemma","role":""},{"name":"sum_ns_zero_fn","kind":"Lemma","role":""},{"name":"sum_ns_add","kind":"Lemma","role":""},{"name":"sum_ns_scale","kind":"Lemma","role":""},{"name":"sum_ns_neg","kind":"Lemma","role":""},{"name":"sum_ns_nonneg","kind":"Lemma","role":""},{"name":"Qsq_nonneg","kind":"Lemma","role":""},{"name":"Qsq_eq_0","kind":"Lemma","role":""},{"name":"sum_ns_sq_nonneg","kind":"Lemma","role":""},{"name":"sum_ns_ext","kind":"Lemma","role":""},{"name":"sum_ns_le","kind":"Lemma","role":""},{"name":"grid_fn gf_add/scale/mul gf_inner gf_norm_sq cauchy_schwarz_sq sum_ns_telescope grid_function_main","kind":"Definition/Theorem/Lemma","role":"grid-L2, скалярное произведение, CS"},{"name":"gf_zero","kind":"Definition","role":""},{"name":"gf_const","kind":"Definition","role":""},{"name":"gf_sub","kind":"Definition","role":""},{"name":"gf_add_comm","kind":"Lemma","role":""},{"name":"gf_add_assoc","kind":"Lemma","role":""},{"name":"gf_add_zero_l","kind":"Lemma","role":""},{"name":"gf_add_zero_r","kind":"Lemma","role":""},{"name":"gf_scale_zero","kind":"Lemma","role":""},{"name":"gf_scale_one","kind":"Lemma","role":""},{"name":"gf_scale_assoc","kind":"Lemma","role":""},{"name":"gf_scale_add_distr","kind":"Lemma","role":""},{"name":"gf_sub_self","kind":"Lemma","role":""},{"name":"gf_scale_neg","kind":"Lemma","role":""},{"name":"gf_inner_sym","kind":"Lemma","role":""},{"name":"gf_norm_sq_nonneg","kind":"Lemma","role":""},{"name":"gf_norm_sq_zero","kind":"Lemma","role":""},{"name":"gf_inner_scale_l","kind":"Lemma","role":""},{"name":"gf_inner_scale_r","kind":"Lemma","role":""},{"name":"gf_inner_add_l","kind":"Lemma","role":""},{"name":"gf_inner_add_r","kind":"Lemma","role":""},{"name":"gf_inner_zero_l","kind":"Lemma","role":""},{"name":"gf_inner_zero_r","kind":"Lemma","role":""},{"name":"triangle_sq","kind":"Theorem","role":""},{"name":"norm_sq_expand","kind":"Lemma","role":""},{"name":"norm_sq_scale","kind":"Lemma","role":""},{"name":"norm_const","kind":"Lemma","role":""},{"name":"inner_N1","kind":"Lemma","role":""},{"name":"inner_N2","kind":"Lemma","role":""},{"name":"norm_N1","kind":"Lemma","role":""},{"name":"gf_scale_zero_fn","kind":"Lemma","role":""}],"key_lemmas":[{"name":"cauchy_schwarz_sq","analysis":"Дискретное L2 grid-функций с Коши-Шварцем над Q — фундамент всех NS-оценок (энергия/энстрофия). Element-сторона: discrete L2.","tags":["grid-function","L2","cauchy-schwarz"]}],"uniqueness":{"score":1,"level":"exposition","claim":"Grid-функции (дискретное L2) над Q (скалярное произведение, CS, телескоп) — фундамент NS.","caveat":"Дискретное L2 стандартно; ценность инфраструктурная."},"tags":["navier-stokes","grid-function","L2","infrastructure","exposition"],"notes":"24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/navier_stokes/` в `src/analysis/` — по содержанию это математика (функции на сетке и конечные разности); имена и формулировки прежние."},
-  {"num":623,"path":"src/analysis/FiniteDifference.v","cluster":"analysis","classical_counterpart":"Finite differences (linearity, product rule, Abel summation, Poincare, mode eigenvalues) on a periodic grid are standard numerical analysis; NEW: nothing — the Q finite-difference machinery underlying the Galerkin/NS files.","title":"Finite differences over Q (NS machinery)","topic":"The difference operator fd (linear), the second difference dd, gradient norm, Abel summation, periodicity, Poincare constant, mode eigenvalue bounds.","role":"NS infrastructure (finite differences). By the code on 2026-12-26: imports GridFunction.","qed":41,"admitted":0,"axioms":0,"imports":["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List","ToS: analysis.GridFunction"],"err":{"elements":"конечные разности fd/dd; периодическая сетка.","roles":"разностный оператор как роль (машина NS).","rules":"fd_linear; abel_summation; poincare_const.","p4":"конечные разности точны над Q (Element); машина для Galerkin/NS."},"lemmas":[{"name":"fd fd_linear dd discrete_product_rule abel_summation is_periodic poincare_const mode_eigenvalue_bound finite_difference_main","kind":"Definition/Lemma/Theorem","role":"разности, Абель, Пуанкаре, моды"},{"name":"fd_zero","kind":"Lemma","role":""},{"name":"fd_const","kind":"Lemma","role":""},{"name":"fd_add","kind":"Lemma","role":""},{"name":"fd_scale","kind":"Lemma","role":""},{"name":"fd_sub","kind":"Lemma","role":""},{"name":"fd_neg","kind":"Lemma","role":""},{"name":"sum_fd","kind":"Lemma","role":""},{"name":"sum_fd_periodic","kind":"Lemma","role":""},{"name":"dd_eq_fd_fd","kind":"Lemma","role":""},{"name":"dd_zero","kind":"Lemma","role":""},{"name":"dd_const","kind":"Lemma","role":""},{"name":"dd_add","kind":"Lemma","role":""},{"name":"dd_scale","kind":"Lemma","role":""},{"name":"dd_sub","kind":"Lemma","role":""},{"name":"dd_linear","kind":"Lemma","role":""},{"name":"gradient_norm_sq","kind":"Definition","role":""},{"name":"gradient_nonneg","kind":"Lemma","role":""},{"name":"gradient_zero_fn","kind":"Lemma","role":""},{"name":"gradient_const","kind":"Lemma","role":""},{"name":"gradient_scale","kind":"Lemma","role":""},{"name":"gradient_add_bound","kind":"Lemma","role":""},{"name":"abel_periodic","kind":"Theorem","role":""},{"name":"abel_self","kind":"Lemma","role":""},{"name":"abel_self_periodic","kind":"Lemma","role":""},{"name":"periodic_zero","kind":"Lemma","role":""},{"name":"periodic_const","kind":"Lemma","role":""},{"name":"periodic_add","kind":"Lemma","role":""},{"name":"periodic_scale","kind":"Lemma","role":""},{"name":"periodic_sub","kind":"Lemma","role":""},{"name":"value_from_diffs","kind":"Lemma","role":""},{"name":"value_from_diffs_zero","kind":"Lemma","role":""},{"name":"endpoint_bound","kind":"Lemma","role":""},{"name":"poincare_const_nonneg","kind":"Lemma","role":""},{"name":"mode_eigen_nonneg","kind":"Lemma","role":""},{"name":"mode_eigen_zero","kind":"Lemma","role":""},{"name":"mode_eigen_one","kind":"Lemma","role":""},{"name":"mode_eigen_monotone","kind":"Lemma","role":""},{"name":"mode_eigen_positive","kind":"Lemma","role":""}],"key_lemmas":[{"name":"abel_summation","analysis":"Суммирование по Абелю (дискретное интегрирование по частям) над Q точно — несущая лемма для оценок энергии/энстрофии NS. Element-сторона: разностная машина.","tags":["finite-difference","abel-summation","poincare"]}],"uniqueness":{"score":1,"level":"exposition","claim":"Машина конечных разностей над Q (Абель, Пуанкаре, моды) — фундамент Galerkin/NS.","caveat":"Конечные разности стандартны; ценность инфраструктурная."},"tags":["navier-stokes","finite-difference","infrastructure","exposition"],"notes":"24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/navier_stokes/` в `src/analysis/` — по содержанию это математика (функции на сетке и конечные разности); имена и формулировки прежние."},
-  {"num":16,"path":"src/analysis/WavePropagation.v","cluster":"analysis","classical_counterpart":"The discrete (leapfrog) wave equation on a 1D chain — equivalently the massless Klein-Gordon / lattice field equation — with finite propagation speed (causal wavefront) and an energy density; all standard numerical wave physics. NEW is only its presentation as 'oscillation + coupling = sound' in the E/R/R chain.","title":"Discrete chain wave equation as oscillation+coupling: causal impulse propagation over Q","topic":"Defines the 1D leapfrog wave step on a finite chain and shows by exact Q computation that an impulse spreads to its neighbour, the wavefront is causal (further vertices stay at rest one step), zero coupling kills propagation, and larger coupling transfers more.","role":"Second file of the acoustics chain (oscillation -> coupling -> propagation). Self-contained over Q (no ToS imports). Reused by VibrationSynthesis (wave_step appears in vibration_wave_connection and the grand synthesis). By the code on 2027-01-01: VibrationSynthesis.v, LatticeFieldEquations.v, named in this record, were removed from the repository on 2027-01-01 with the physics branch; no file imports this one now.","qed":13,"admitted":0,"axioms":0,"imports":["Stdlib: QArith Lia ZArith PeanoNat Lqa"],"err":{"elements":"wave_step, импульс-отклик, фронт волны — конкретные рациональные значения на цепочке из 4 вершин (P4: конечная решётка).","roles":"колебание (роль одной вершины) + связь с соседями (роль ребра графа) -> бегущая волна; коэффициент связи c^2 = роль скорости.","rules":"delta(v,t+1)=(2-2c^2)*delta(v,t)+c^2*(сосед_лев+сосед_прав)-delta(v,t-1) (= Клейн-Гордон m=0); c^2=0 -> нет переноса.","p4":"осциллятор один -> вибрация (не звук); связанные осцилляторы на конечном графе -> волна, которая бежит; фронт причинный (за один шаг возмущение доходит только до соседа). Всё на конечной решётке, точные Q-значения."},"lemmas":[{"name":"wave_step","kind":"Definition","role":"лип-фрог шаг волнового уравнения на цепочке (с краевыми условиями)"},{"name":"impulse","kind":"Definition","role":"начальный импульс: 1 в v=0, иначе 0"},{"name":"zero_field","kind":"Definition","role":"нулевое поле (предыдущий слой в покое)"},{"name":"wave_v0","kind":"Lemma","role":"источник v=0 после шага = 3/2"},{"name":"wave_v1","kind":"Lemma","role":"сосед v=1 после шага = 1/4 (возмущение дошло)"},{"name":"impulse_propagates","kind":"Lemma","role":"★ возмущение доходит до соседа (0 < wave_step ... 1)"},{"name":"wavefront_causal","kind":"Lemma","role":"★ v=2 ещё в покое за один шаг (причинность фронта)"},{"name":"wavefront_causal_3","kind":"Lemma","role":"v=3 тоже в покое (фронт не обгоняет)"},{"name":"no_coupling_no_propagation","kind":"Lemma","role":"★ c^2=0 -> сосед остаётся 0 (нет переноса)"},{"name":"no_coupling_source_stays","kind":"Lemma","role":"c^2=0 -> источник = 2 (стоит на месте, без затухания)"},{"name":"energy_density","kind":"Definition","role":"плотность энергии (кинетическая + связь-потенциальная)"},{"name":"energy_at_source","kind":"Lemma","role":"энергия у источника после импульса = 5/8"},{"name":"energy_zero_ahead","kind":"Lemma","role":"энергия впереди фронта = 0 (волна ещё не дошла)"},{"name":"wave_v1_fast","kind":"Lemma","role":"c^2=1/2: сосед = 1/2 (быстрее)"},{"name":"fast_propagation","kind":"Lemma","role":"c^2=1/2: 0 < перенос к соседу"},{"name":"faster_coupling_more_transfer","kind":"Lemma","role":"★ большая связь -> больше энергии соседу (1/4 < 1/2)"},{"name":"wave_propagation_synthesis","kind":"Theorem","role":"★ синтез: распространение + причинность + нет-связи-нет-волны + энергия + скорость"}],"key_lemmas":[{"name":"wavefront_causal","analysis":"Машинная причинность: за один шаг импульс из v=0 доходит до v=1, но v=2 строго остаётся 0 (vm_compute, точное Q). Это конечно-разностная конечная скорость распространения (домен зависимости лип-фрог-схемы) — корректность 'волна бежит, а не телепортируется'. Классически известно для дискретного волнового уравнения; ценность здесь — явная демонстрация на инстансе в составе цепочки 'колебание+связь=звук'.","tags":["causality","wavefront","finite-speed"]},{"name":"no_coupling_no_propagation","analysis":"Контрастная пара: при c^2=0 сосед остаётся 0 (нет переноса), при c^2>0 — переносится; faster_coupling_more_transfer ранжирует перенос по величине связи. Это формализует тезис 'волна = колебание + СВЯЗЬ': без связи каждая вершина колеблется отдельно (вибрация), со связью рождается распространение (звук). Стандартная физика решётки, на точных Q-инстансах.","tags":["coupling","propagation","contrast"]}],"uniqueness":{"score":2,"level":"methods","claim":"Дискретное волновое уравнение на цепочке как 'колебание + связь = распространение', с точной рациональной проверкой причинного фронта, отсутствия переноса без связи и монотонности переноса по связи.","caveat":"Дискретное волновое уравнение = безмассовый Клейн-Гордон / решёточное поле — полностью классично (та же схема, что LatticeFieldEquations.v, как отмечает заголовок); новизна только в обрамлении и в 0-аксиомной Q-формализации на единичных инстансах. DRIFT: заголовок STATUS заявляет 12 Qed, фактически 13."},"tags":["acoustics","wave-equation","klein-gordon","lattice","causality","methods","P4"],"notes":"STATUS header says 12 Qed; actual Qed. count = 13 (drift). 0 Admitted, 0 own axioms/Parameters. Файл перенесён 24.12.2026 из src/acoustics/ в src/analysis/ (ответ автора на вопрос 622-А): по формулировкам это шаг разностной схемы волнового уравнения на цепочке и числовые примеры; имена и формулировки прежние."}
+  {"num":623,"path":"src/analysis/FiniteDifference.v","cluster":"analysis","classical_counterpart":"Finite differences (linearity, product rule, Abel summation, Poincare, mode eigenvalues) on a periodic grid are standard numerical analysis; NEW: nothing — the Q finite-difference machinery underlying the Galerkin/NS files.","title":"Finite differences over Q (NS machinery)","topic":"The difference operator fd (linear), the second difference dd, gradient norm, Abel summation, periodicity, Poincare constant, mode eigenvalue bounds.","role":"NS infrastructure (finite differences). By the code on 2026-12-26: imports GridFunction.","qed":41,"admitted":0,"axioms":0,"imports":["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, List","ToS: analysis.GridFunction"],"err":{"elements":"конечные разности fd/dd; периодическая сетка.","roles":"разностный оператор как роль (машина NS).","rules":"fd_linear; abel_summation; poincare_const.","p4":"конечные разности точны над Q (Element); машина для Galerkin/NS."},"lemmas":[{"name":"fd fd_linear dd discrete_product_rule abel_summation is_periodic poincare_const mode_eigenvalue_bound finite_difference_main","kind":"Definition/Lemma/Theorem","role":"разности, Абель, Пуанкаре, моды"},{"name":"fd_zero","kind":"Lemma","role":""},{"name":"fd_const","kind":"Lemma","role":""},{"name":"fd_add","kind":"Lemma","role":""},{"name":"fd_scale","kind":"Lemma","role":""},{"name":"fd_sub","kind":"Lemma","role":""},{"name":"fd_neg","kind":"Lemma","role":""},{"name":"sum_fd","kind":"Lemma","role":""},{"name":"sum_fd_periodic","kind":"Lemma","role":""},{"name":"dd_eq_fd_fd","kind":"Lemma","role":""},{"name":"dd_zero","kind":"Lemma","role":""},{"name":"dd_const","kind":"Lemma","role":""},{"name":"dd_add","kind":"Lemma","role":""},{"name":"dd_scale","kind":"Lemma","role":""},{"name":"dd_sub","kind":"Lemma","role":""},{"name":"dd_linear","kind":"Lemma","role":""},{"name":"gradient_norm_sq","kind":"Definition","role":""},{"name":"gradient_nonneg","kind":"Lemma","role":""},{"name":"gradient_zero_fn","kind":"Lemma","role":""},{"name":"gradient_const","kind":"Lemma","role":""},{"name":"gradient_scale","kind":"Lemma","role":""},{"name":"gradient_add_bound","kind":"Lemma","role":""},{"name":"abel_periodic","kind":"Theorem","role":""},{"name":"abel_self","kind":"Lemma","role":""},{"name":"abel_self_periodic","kind":"Lemma","role":""},{"name":"periodic_zero","kind":"Lemma","role":""},{"name":"periodic_const","kind":"Lemma","role":""},{"name":"periodic_add","kind":"Lemma","role":""},{"name":"periodic_scale","kind":"Lemma","role":""},{"name":"periodic_sub","kind":"Lemma","role":""},{"name":"value_from_diffs","kind":"Lemma","role":""},{"name":"value_from_diffs_zero","kind":"Lemma","role":""},{"name":"endpoint_bound","kind":"Lemma","role":""},{"name":"poincare_const_nonneg","kind":"Lemma","role":""},{"name":"mode_eigen_nonneg","kind":"Lemma","role":""},{"name":"mode_eigen_zero","kind":"Lemma","role":""},{"name":"mode_eigen_one","kind":"Lemma","role":""},{"name":"mode_eigen_monotone","kind":"Lemma","role":""},{"name":"mode_eigen_positive","kind":"Lemma","role":""}],"key_lemmas":[{"name":"abel_summation","analysis":"Суммирование по Абелю (дискретное интегрирование по частям) над Q точно — несущая лемма для оценок энергии/энстрофии NS. Element-сторона: разностная машина.","tags":["finite-difference","abel-summation","poincare"]}],"uniqueness":{"score":1,"level":"exposition","claim":"Машина конечных разностей над Q (Абель, Пуанкаре, моды) — фундамент Galerkin/NS.","caveat":"Конечные разности стандартны; ценность инфраструктурная."},"tags":["navier-stokes","finite-difference","infrastructure","exposition"],"notes":"24.12.2026 (ответ автора на вопрос 592-А): файл перенесён из `src/navier_stokes/` в `src/analysis/` — по содержанию это математика (функции на сетке и конечные разности); имена и формулировки прежние."}
 ]

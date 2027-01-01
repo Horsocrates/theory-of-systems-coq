@@ -16,7 +16,7 @@
 
       TERMINATING (closes → an Element; the ℚ-finite Clifford core):
         · the real Pauli/Clifford group {±I,±X,±Z,±XZ} closes — a finite group of
-          order 8 (CliffordBoundary.v);
+          order 8 (CliffordBoundary.v (removed on 2027-01-01));
         · the S-gate phase i = (0,1) closes at order 4 (CliffordPhaseGate.v).
 
       NON-TERMINATING (never closes → a role-limit; outside Clifford):
