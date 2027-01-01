@@ -1033,7 +1033,6 @@ src/stdlib/HeisenbergUncertainty.v
 # Uncertainty + Oscillator Combined
 src/stdlib/UncertaintyBounds.v
 src/stdlib/OscillatorTraces.v
-src/stdlib/OscillatorCharPoly.v
 src/stdlib/ComplexOverQ.v
 src/stdlib/DistinctionConnection.v
 src/stdlib/ConnectionCircle.v
@@ -1045,7 +1044,6 @@ src/stdlib/GaussianZetaPi.v
 src/stdlib/ZetaLeibnizUnification.v
 src/stdlib/DeutschAlgorithm.v
 src/stdlib/QFT4.v
-src/stdlib/ChernNumber.v
 src/stdlib/PeriodicTridiag.v
 # Price dynamics as an ODE process (Part VIII, chapter 5)
 src/process/PriceDynamicsODE.v
@@ -1102,7 +1100,6 @@ src/stdlib/QPhysicsProcesses.v
 # Heisenberg Deep
 src/stdlib/heisenberg/KineticCommutator.v
 src/stdlib/heisenberg/GraphUncertainty.v
-src/stdlib/heisenberg/CommutatorBits.v
 src/information/InformationUncertainty.v
 src/stdlib/molecule/TwoCenterIntegrals.v
 src/stdlib/qchem/HeteronuclearIntegrals.v

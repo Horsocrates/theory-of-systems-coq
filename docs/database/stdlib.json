@@ -976,55 +976,6 @@
     "tags": ["linear-algebra", "chebyshev", "tridiagonal", "char-poly", "spectrum", "finite-instances", "exposition"]
   },
   {
-    "num": 1108,
-    "path": "src/stdlib/ChernNumber.v",
-    "cluster": "stdlib",
-    "title": "Chern number as parity of negative plaquette overlaps (4-plaquette toy phase diagram)",
-    "topic": "A fully computable toy: a sign detector is_neg on ℚ via Qnum, a 4-plaquette overlap model with fixed thresholds 0,2,2,4 parameterised by mass m, the count of negative overlaps, and a classifier 'topological ⟺ that count is odd', verified at m=−1,1/2,1,3,5.",
-    "role": "Self-contained over Stdlib QArith/PeanoNat/Bool; no ToS imports. A pedagogical companion to BlochHamiltonian giving a discrete 'Berry plaquette' picture; nothing downstream reuses its definitions.",
-    "qed": 13,
-    "admitted": 0,
-    "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lqa PeanoNat Bool"],
-    "err": {
-      "elements": "конкретные массы m∈ℚ; знаки перекрытий на 4 плакетах; счётчик count_negatives∈ℕ.",
-      "roles": "is_topological = роль «классификатор фазы» (чётность); count_negatives = роль «дискретный инвариант» (число инверсий зон).",
-      "rules": "плакетное перекрытие plaquette_overlap m i = m − threshold_i; топологично ⟺ Nat.odd(count_negatives m).",
-      "p4": "инвариант = чётность КОНЕЧНОГО счёта (4 плакета) — чисто Element-сторона, всё решается reflexivity; пороги 0,2,2,4 заданы руками как модель 2-зонного изолятора, а не получены из кривизны Берри; «число Чёрна» — имя для чётности, не интеграл."
-    },
-    "lemmas": [
-      {"name": "is_neg", "kind": "Definition", "role": "детектор знака: 1 если Qnum x отрицателен, иначе 0"},
-      {"name": "is_neg_positive", "kind": "Lemma", "role": "is_neg (3/4) = 0"},
-      {"name": "is_neg_negative", "kind": "Lemma", "role": "is_neg (−1/2) = 1"},
-      {"name": "is_neg_zero", "kind": "Lemma", "role": "is_neg 0 = 0 (ноль не отрицателен)"},
-      {"name": "plaquette_overlap", "kind": "Definition", "role": "перекрытие на плакете i = m − threshold_i (пороги 0,2,2,4)"},
-      {"name": "count_negatives", "kind": "Definition", "role": "число отрицательных перекрытий среди 4 плакетов"},
-      {"name": "count_neg_m1", "kind": "Lemma", "role": "count_negatives 1 = 3"},
-      {"name": "count_neg_m3", "kind": "Lemma", "role": "count_negatives 3 = 1"},
-      {"name": "count_neg_mn1", "kind": "Lemma", "role": "count_negatives (−1) = 4"},
-      {"name": "count_neg_m5", "kind": "Lemma", "role": "count_negatives 5 = 0"},
-      {"name": "is_topological", "kind": "Definition", "role": "классификатор: топологично ⟺ Nat.odd(count_negatives m)"},
-      {"name": "topological_m1", "kind": "Lemma", "role": "m=1 топологично (3 нечётно)"},
-      {"name": "topological_m3", "kind": "Lemma", "role": "m=3 топологично (1 нечётно)"},
-      {"name": "trivial_mn1", "kind": "Lemma", "role": "m=−1 тривиально (4 чётно)"},
-      {"name": "trivial_m5", "kind": "Lemma", "role": "m=5 тривиально (0 чётно)"},
-      {"name": "phase_transition_at_m0", "kind": "Lemma", "role": "скачок счёта 4→3 при переходе m через 0 (−1/2 ↦ 1/2)"},
-      {"name": "sign_parity_four_masses", "kind": "Theorem", "role": "★ сводка фаз: m=1,3 топологичны; m=5→0, m=−1→4 негативов"}
-    ],
-    "key_lemmas": [
-      {"name": "is_topological", "analysis": "Ядро файла: топологичность определена как ЧЁТНОСТЬ числа отрицательных плакетных перекрытий. Это корректная дискретная интуиция «число Чёрна меняется на 1 при каждой инверсии зоны, и его чётность различает фазы» — но реализованная на жёстко вшитой 4-плакетной модели с порогами 0,2,2,4, а не на настоящей решёточной кривизне Берри (произведение перекрытий по плакету, формула Фукуи–Хатсугаи). «Число Чёрна» здесь — псевдоним чётности счёта, без интеграла.", "tags": ["chern", "parity", "band-inversion", "toy-model"]},
-      {"name": "phase_transition_at_m0", "analysis": "Содержательнее прочих: показывает дискретный скачок инварианта (4→3 негатива) при переходе массы m через порог 0 — модельный аналог топологического фазового перехода при закрытии щели. Снова: всё через reflexivity на конкретных m; переход «виден» только потому, что пороги выбраны вручную.", "tags": ["phase-transition", "threshold-crossing", "discrete-jump"]}
-    ],
-    "classical_counterpart": "Classical: the lattice Chern number (Fukui–Hatsugai–Suzuki) as a sum of Berry plaquette phases, with parity of band-inversion crossings distinguishing trivial/topological phases of a 2-band Chern insulator. DIFFERS here: there is no Berry connection or curvature — 'overlap' is a hand-set linear function m−threshold, the invariant is the PARITY of a 4-term negative-count, and all 'phases' are reflexivity checks at chosen masses. It captures the slogan, not the construction.",
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Полностью вычислимая (Qnum-детектор знака + reflexivity) игрушечная модель «число Чёрна = чётность инверсий зон» с дискретным фазовым переходом при пересечении порога.",
-      "caveat": "Стандартная физика числа Чёрна / bulk-band inversion. Модель из 4 плакетов с РУЧНЫМИ порогами 0,2,2,4 — не кривизна Берри, не формула Фукуи–Хатсугаи; «число Чёрна» = имя для чётности счёта. Над ℚ, всё через reflexivity. Заголовок STATUS «13 Qed» совпадает с фактическим."
-    },
-    "tags": ["physics", "topology", "chern", "parity", "berry-phase", "toy-model", "computable", "methods"]
-  },
-  {
     "num": 1109,
     "path": "src/stdlib/CircleRotation.v",
     "cluster": "stdlib",
@@ -6847,51 +6798,6 @@
     "notes": "Header drift: STATUS line claims '15 Qed', actual Qed count is 13. Header also lists 'spectral_dimension_indicator' as an Element, but no declaration of that name exists in the file (only heat_kernel + heat_ratio). golden = [[1,1],[1,0]] gives Lucas-number traces (2,1,3,4,7); full_mat2 gives exact eigenvalue 2. Depends on stdlib.GreenFunction for trace_process/golden/full_mat2; re-exported by the Green aggregation crown (stdlib_39)."
   },
   {
-    "num": 1315,
-    "path": "src/stdlib/heisenberg/CommutatorBits.v",
-    "cluster": "stdlib",
-    "title": "Per-bit commutator bounds: LSB near-maximal (983/1000), higher bits exactly 1/2; total bound 7983/1000",
-    "topic": "Defines bit_comm_max n k as a 2-branch table (LSB=983/1000, every higher bit=1/2) and the weighted total_bound_16 = Σ 2^k·c_k = 7983/1000, then proves LSB>MSB orderings, the total value, cancellation/dilution, and positivity.",
-    "role": "Constants layer of the binary-heisenberg thread. No ToS imports beyond QArith. Not imported by other files.",
-    "qed": 12, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith_base Lia Lqa"],
-    "err": {
-      "elements": "номер разряда k и фиксированные рациональные «границы коммутатора» c_k (983/1000 для LSB, 1/2 иначе).",
-      "roles": "bit_comm_max = роль-граница неопределённости k-го разряда; total_bound_16 = роль-суммарная (взвешенная 2^k) граница 4-битной позиции.",
-      "rules": "c_0=983/1000, c_{k>0}=1/2; total = 1·c0+2·c1+4·c2+8·c3 = 7983/1000; LSB>MSB; bit_comm_0_lt_total: c0 < total; отношение c0/c3 = 983/500.",
-      "p4": "конечный набор разрядов, рациональные литералы — Element (lra/vm_compute завершаются); «коммутатор» нигде не вычисляется из оператора, это постулированные числа — финитная актуальность таблицы, не предел."
-    },
-    "lemmas": [
-      {"name": "bit_comm_max", "kind": "Definition", "role": "граница коммутатора разряда: k=0→983/1000, иначе 1/2"},
-      {"name": "lsb_expensive", "kind": "Lemma", "role": "bit_comm_max 4 0 > 4 1 (LSB дороже соседнего)"},
-      {"name": "lsb_vs_msb", "kind": "Lemma", "role": "bit_comm_max 4 0 > 4 3 (LSB > MSB)"},
-      {"name": "msb_is_half", "kind": "Lemma", "role": "bit_comm_max 4 3 == 1/2"},
-      {"name": "lsb_value", "kind": "Lemma", "role": "bit_comm_max 4 0 == 983/1000"},
-      {"name": "total_bound_16", "kind": "Definition", "role": "Σ 2^k·c_k для 4 бит = 1·c0+2·c1+4·c2+8·c3"},
-      {"name": "total_bound_value", "kind": "Lemma", "role": "total_bound_16 == 7983/1000"},
-      {"name": "bit_comm_0_lt_total", "kind": "Lemma", "role": "bit_comm_max 4 0 < total_bound_16 (LSB разбавлен суммой)"},
-      {"name": "five_bit_comm_0_lt_total", "kind": "Lemma", "role": "5·bit_comm_max 4 0 < total_bound_16"},
-      {"name": "all_msb_equal", "kind": "Lemma", "role": "c1==c2 и c2==c3 (все старшие равны 1/2)"},
-      {"name": "lsb_ratio", "kind": "Lemma", "role": "bit_comm_max 4 0 / 4 3 == 983/500"},
-      {"name": "lsb_positive", "kind": "Lemma", "role": "0 < bit_comm_max 4 0"},
-      {"name": "msb_positive", "kind": "Lemma", "role": "0 < bit_comm_max 4 3"},
-      {"name": "total_bound_positive", "kind": "Lemma", "role": "0 < total_bound_16"}
-    ],
-    "key_lemmas": [
-      {"name": "bit_comm_max", "analysis": "Несущее определение нити и главный честностный узел: «максимальный коммутатор k-го разряда» задан 2-веточным match (LSB→983/1000, любой старший→1/2). Эти числа ПОСТУЛИРОВАНЫ (комментарий называет 983/1000 «near-maximal uncertainty», без вывода из оператора [X,P]). Все последующие леммы (порядок, total, отношения) — арифметика над этими литералами через lra. Значение специфической константы 983/1000 в коде не обосновано.", "tags": ["stipulated-constants", "definition", "load-bearing", "over-brand-risk"]},
-      {"name": "total_bound_value", "analysis": "total_bound_16 = 1·(983/1000)+2·(1/2)+4·(1/2)+8·(1/2) = 983/1000+7 = 7983/1000, доказано lra. Корректная взвешенная сумма — но это сложение постулированных чисел с весами 2^k. Подаётся как «суммарная граница неопределённости 4-битной позиции», что наследует over-branding исходных констант.", "tags": ["weighted-sum", "total-bound", "arithmetic"]},
-      {"name": "bit_comm_0_lt_total", "analysis": "bit_comm_max 4 0 < total_bound_16 (и усиление 5·c0 < total): LSB, хоть и «почти максимален», мал на фоне суммы старших весов — риторика «разбавления/каскеляции». Фактически 983/1000 < 7983/1000 — тривиальное неравенство рациональных литералов; «bit_comm_0_lt_total» — название, а не доказанный физический эффект интерференции.", "tags": ["dilution", "inequality", "naming-vs-content"]}
-    ],
-    "classical_counterpart": "Перекликается с каноническим соотношением неопределённостей (нижняя граница ℏ/2 на произведение неопределённостей; здесь старшие биты ровно 1/2) и с весовой структурой двоичного разложения Σ 2^k. ОТЛИЧИЕ: ни одна «граница коммутатора» НЕ выведена — c_k заданы Definition-таблицей (особенно непрозрачна 983/1000); доказательства суть lra над литералами, а не спектральные/операторные оценки.",
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Фиксирует per-bit границы коммутатора (LSB=983/1000, старшие=1/2), их взвешенную сумму 7983/1000 и порядковые/положительные свойства над Q.",
-      "caveat": "Over-branding: «commutator bounds» — это РУЧНЫЕ рациональные константы (983/1000 объявлена «near-maximal» без вывода из оператора), а все леммы — арифметика lra над ними; прежнее имя «cancellation» (ныне bit_comm_0_lt_total) — лишь название неравенства c0<Σ. Граница ℏ/2 и веса 2^k классичны; никакого операторного коммутатора или нового результата нет."
-    },
-    "tags": ["heisenberg", "commutator", "binary", "stipulated-constants", "uncertainty-bound", "over-branding", "exposition", "Q-arith", "P4"]
-  },
-{
     "num": 1318,
     "path": "src/stdlib/heisenberg/GraphUncertainty.v",
     "cluster": "stdlib",
@@ -9766,62 +9672,13 @@
     "notes": "qed=11 actual; admitted=0; own axioms=0. INTERNAL count drift: os3_closure_count:=12 but only 11 Qed in the file (the 12th 'item' os3_sum_commutative is present but the declared count overstates by 1 vs actual Qed). Header comments document June-2026 deletion of vacuous 'exists val' placeholders. Name OS3/covariance over-brands vs finite content -- flagged. 24.12.2026 (вопрос 587): определение-счётчик `os3_closure_count := 12` убрано — число не равнялось числу доказанных утверждений файла (11); на его месте комментарий."
   },
   {
-    "num": 1430,
-    "path": "src/stdlib/OscillatorCharPoly.v",
-    "cluster": "stdlib",
-    "title": "Characteristic-polynomial coefficients from traces (Newton's identities), K=2..5 over Q",
-    "topic": "Computes elementary symmetric polynomials e2, e4 from power-sum traces tr(X^2)=osc_tr_2, tr(X^4)=osc_tr_4 via Newton's identities for the oscillator/path adjacency, gives characteristic-polynomial discriminants for K=2..5, and shows e2 and the discriminant grow with K.",
-    "role": "Stdlib trace/char-poly demo over Q. Imports stdlib.OscillatorTraces (osc_tr_2 := K*(K-1), osc_tr_4). No catalogued downstream reuse; a synthesis file. By the code on 2026-12-26: imports OscillatorTraces.",
-    "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: stdlib.OscillatorTraces"],
-    "err": {
-      "elements": "следы tr(X^2)=osc_tr_2 K, tr(X^4)=osc_tr_4 K; элементарные симметрические e2(K), e4(K); дискриминанты disc_K2..four_e2_K3 при K=2..5.",
-      "roles": "тождества Ньютона = роль-мост от степенных сумм tr(X^n) к симметрическим e_k; e4 = роль-таблица (lookup) для K=4,5; дискриминант = роль-метка разделимости корней.",
-      "rules": "e2 = (tr(X^2)^2 - tr(X^4))/2 (Ньютон); disc = 4*e2; рост e2(K)<e2(K+1) и disc(2)<disc(3).",
-      "p4": "матрица смежности KxK потенциально любого K, но ВСЯ работа финитна: e2 даётся одной формулой Ньютона, e4 — жёстко прописанной таблицей лишь для K=4,5 (иначе 0); все значения и рост проверены vm_compute/lia на конкретных K=2..5 — заявленная в заголовке общая формула disc=2K(K-1) НЕ доказана для всех K (грань P4)."
-    },
-    "lemmas": [
-      {"name": "elem_sym_e2", "kind": "Definition", "role": "e2(K) = (tr(X^2)^2 - tr(X^4))/2 (тождество Ньютона)"},
-      {"name": "elem_sym_e4", "kind": "Definition", "role": "e4(K) lookup-таблица: 3 при K=4, 15 при K=5, иначе 0"},
-      {"name": "e2_K2", "kind": "Lemma", "role": "e2(2) == 1"},
-      {"name": "disc_K2", "kind": "Definition", "role": "дискриминант K=2: 4*e2(2)"},
-      {"name": "disc_K2_value", "kind": "Lemma", "role": "disc_K2 == 4 (собств. значения +/-1)"},
-      {"name": "e2_K3", "kind": "Lemma", "role": "e2(3) == 9"},
-      {"name": "four_e2_K3", "kind": "Definition", "role": "дискриминант K=3: 4*e2(3)"},
-      {"name": "four_e2_K3_value", "kind": "Lemma", "role": "four_e2_K3 == 36 (собств. значения 0, +/-3)"},
-      {"name": "e2_K4", "kind": "Lemma", "role": "e2(4) == 42"},
-      {"name": "e4_K4", "kind": "Lemma", "role": "e4(4) == 3"},
-      {"name": "disc_reduced_K4", "kind": "Definition", "role": "приведённый дискриминант K=4: e2^2 - 4*e4"},
-      {"name": "disc_reduced_K4_value", "kind": "Lemma", "role": "disc_reduced_K4 == 1752"},
-      {"name": "e2_K5", "kind": "Lemma", "role": "e2(5) == 130"},
-      {"name": "e4_K5", "kind": "Lemma", "role": "e4(5) == 15"},
-      {"name": "disc_growth", "kind": "Lemma", "role": "disc_K2 < four_e2_K3 (рост дискриминанта)"},
-      {"name": "e2_growth_2_3", "kind": "Lemma", "role": "e2(2) < e2(3)"},
-      {"name": "e2_growth_3_4", "kind": "Lemma", "role": "e2(3) < e2(4)"},
-      {"name": "e2_e4_values_summary", "kind": "Theorem", "role": "★ синтез: значения e2(2..5), e4(4,5), дискриминанты disc_K2/four_e2_K3"}
-    ],
-    "key_lemmas": [
-      {"name": "elem_sym_e2", "analysis": "Содержательное ядро: тождество Ньютона e2 = (p1^2 - p2)/2 с p1=tr(X^2), p2=tr(X^4), реализованное над Q. Связывает степенные суммы (следы степеней матрицы смежности) с элементарными симметрическими функциями (коэффициентами характеристического многочлена) — классическая теория симметрических многочленов. Над Q проверяется vm_compute; собственные значения цепочки {-2cos(pi k/(K+1))} лишь упомянуты в комментарии, не формализованы.", "tags": ["newton-identities", "symmetric-polynomials", "char-poly", "traces"]},
-      {"name": "elem_sym_e4", "analysis": "Честное ограничение: e4 задана НЕ выводом из тождеств Ньютона, а жёсткой таблицей (3 при K=4, 15 при K=5, иначе 0). Т.е. для e4 формула Ньютона НЕ реализована — значения вписаны вручную для двух K. Это сужает 'характеристический многочлен из следов' до конкретных малых K; общий коэффициент-движок отсутствует.", "tags": ["lookup-table", "hardcoded", "limitation", "finite-K"]}
-    ],
-    "classical_counterpart": "Тождества Ньютона (степенные суммы <-> элементарные симметрические многочлены) и характеристический многочлен матрицы смежности пути/цепочки P_K с собств. значениями -2cos(pi k/(K+1)) -- полностью классичны. Отличие здесь: только реализация над Q для конкретных K=2..5, причём e2 выведена по Ньютону, а e4 ВПИСАНА таблицей; общая формула дискриминанта disc=2K(K-1) (заявлена в заголовке) не доказана. Никакого нового результата.",
-    "uniqueness": {
-      "score": 2,
-      "level": "methods",
-      "claim": "Тождества Ньютона (следы -> симметрические коэффициенты характеристического многочлена) для адъяценции цепочки, посчитанные над Q для K=2..5 с дискриминантами и их ростом.",
-      "caveat": "Полностью классическая теория симметрических многочленов/спектра пути P_K. e2 выведена по Ньютону, но e4 задана жёсткой lookup-таблицей лишь для K=4,5; общая формула disc=2K(K-1) из заголовка НЕ доказана (проверены конкретные K). Собственные значения -2cos(...) не формализованы. Ценность чисто методическая."
-    },
-    "tags": ["newton-identities", "symmetric-polynomials", "characteristic-polynomial", "traces", "discriminant", "adjacency-spectrum", "finite-K", "Q-arithmetic", "lookup-table"],
-    "notes": "qed=13 actual, matches STATUS header (13 Qed). Own axioms=0. e4 is a hardcoded lookup table (not derived via Newton) -- only K=4,5 populated. Header claims a general discriminant formula disc=2K(K-1) but only concrete K=2..5 are verified; eigenvalues -2cos(pi k/(K+1)) are only mentioned in a comment, not formalized."
-  },
-{
     "num": 1436,
     "path": "src/stdlib/OscillatorTraces.v",
     "cluster": "stdlib",
     "classical_counterpart": "Traces of powers of the adjacency matrix of a path graph P_K count closed walks (tr(X^2)=2|E|, tr(X^4)=closed 4-walks) — standard spectral graph theory / moment combinatorics. NEW here: nothing mathematical; only the closed walks are tabulated over Q as a hard-coded lookup table and the K(K-1) closed form is checked at finitely many points.",
     "title": "Adjacency-matrix traces tr(X^2), tr(X^4) of a path graph: closed form + lookup table over Q",
     "topic": "Defines osc_tr_2(K)=K(K-1) (a closed-form Q value) and osc_tr_4(K) as a hard-coded lookup table for K=2..10, verifies both at concrete K and checks the spectral-width ratio tr(X^4)/tr(X^2)^2 = 1/2 for K=2,3.",
-    "role": "Utility for an oscillator-on-lattice Hamiltonian (moments of the adjacency matrix). Self-contained: imports only Stdlib QArith/Lia. Pure concrete-verification file. By the code on 2026-12-26: no ToS imports; imported by OscillatorCharPoly.",
+    "role": "Utility for an oscillator-on-lattice Hamiltonian (moments of the adjacency matrix). Self-contained: imports only Stdlib QArith/Lia. Pure concrete-verification file. By the code on 2026-12-26: no ToS imports; imported by OscillatorCharPoly. By the code on 2027-01-01: OscillatorCharPoly.v was removed from the repository on 2027-01-01; no file imports this one.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa"],
     "err": {
