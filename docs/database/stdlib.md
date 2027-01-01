@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**402 files / 5233 Qed.** Score distribution: s5=1 / s4=20 / s3=75 / s2=179 / s1=119 / s0=8
+**357 files / 4778 Qed.** Score distribution: s5=1 / s4=19 / s3=70 / s2=160 / s1=103 / s0=4
 
 ---
 
@@ -685,7 +685,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ матрицы цифр cf_matrix a = qmat2x2 a 1 1 0 над Q; конкретные списки цифр [1;1;1;1;1], [1;2;2;2]; конвергенты p_K/q_K как элементы матрицы-произведения. _Roles:_ цифра CF a -> матрица A(a)=[[a,1],[1,0]]; произведение Pi A(a_k) -> матрица [[p_{K+1},p_K],[q_{K+1},q_K]]; convergent_p/q -> числитель/знаменатель конвергенты. _Rules:_ det(A(a)) = a*0-1*1 = -1 для любой цифры (унимодулярность, det произведения = (-1)^K); cf_product = свёртка mat_mul по списку (nil -> id_mat); p_K/q_K = fib(K+1)/fib(K) для золотого среднего. _P4:_ конвергенты — конечно-актуальные рациональные приближения (Element, каждый p_K/q_K вычислим vm_compute), а сам предел (phi для [1;1,..], sqrt2 для [1;2,..]) — role-limit нетерминирующего процесса: достигается матричное произведение любой КОНЕЧНОЙ длины, иррациональный предел — нет. Унимодулярность det=-1 = инвариант нетерминирования (та же ось, что determinant ±1 в SternBrocot/Ford).
 - **Classical counterpart.** The matrix representation of continued fractions: a CF digit a maps to A(a)=[[a,1],[1,0]], the product of A(a_0)..A(a_{K-1}) has entries the convergent numerators/denominators p_K,q_K, with det = (-1)^K (the classical determinant identity p_K q_{K-1} - p_{K-1} q_K = (-1)^K, equivalent to unimodularity). For [1;1,1,..] the convergents are Fibonacci ratios -> golden ratio; for [1;2,2,2,..] they approximate sqrt2. All classical (Euler/Lagrange). NEW here: only the Element/role-limit framing tying the convergents to the project's phi_process (the canonical role-limit process for the golden mean) — and even that link is checked at ONE concrete depth, not proven in general.
 - **Tags.** continued-fractions, matrix-product, unimodular, golden-ratio, fibonacci, sqrt2, phi-process, role-limit, methods
-- **Notes.** STATUS header says '15 Qed', actual Qed count = 14 (drift, overcount by 1 in header). 0 Admitted, 0 own axioms. Large import surface (LinearAlgebra, CauchyReal, linalg.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral/EntropyProcess) of which only qmat2x2/det_2x2/mat_mul/mat_entry/id_mat/inject_Z and golden_sft/phi_process/phi_3 are actually used.
+- **Notes.** STATUS header says '15 Qed', actual Qed count = 14 (drift, overcount by 1 in header). 0 Admitted, 0 own axioms. Large import surface (LinearAlgebra, CauchyReal, linalg.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain, linalg.MatrixOps/EigenvalueTheory, stdlib.SFTEntropyGeneral/EntropyProcess) of which only qmat2x2/det_2x2/mat_mul/mat_entry/id_mat/inject_Z and golden_sft/phi_process/phi_3 are actually used. By the code on 2027-01-01: SpinChain.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 
 **Lemmas (18):**
 
@@ -835,7 +835,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ точные рациональные итерации Ньютона newton_iterate M x0 K над QMat 2 2; конкретные значения golden {2,5/3,34/21,1597/987}, full {3,9/4,81/40}; характеристический полином p(lambda)=lambda^2-tr*lambda+det (L1+P4). _Roles:_ char_poly_2x2 = роль «детектор собственного значения» (нуль = eigenvalue); newton_step = роль «уточнение приближения»; eigenvalue_newton_process = роль «процесс собственного значения»; убывание \|x_{n+1}-x_n\| = роль «сходимость». _Rules:_ x_{n+1} = x_n - p(x_n)/p'(x_n) (точно в Q на каждом шаге); golden даёт отношения Фибоначчи F_{2^n}/... -> phi; full даёт -> 2. _P4:_ конечно-актуально и ТОЧНО (vm_compute, без округления) — это сильная Element-сторона: каждый рациональный итерат вычислен явно. Но phi и 2 НЕ достигаются (предел = role-limit, оставлен неявным), а 'сходимость' доказана ЛИШЬ как два последовательных убывающих зазора, не как предел и не как квадратичная оценка.
 - **Classical counterpart.** Newton-Raphson root finding x_{n+1} = x_n - p(x_n)/p'(x_n) applied to the characteristic polynomial of a 2x2 matrix p(lambda)=lambda^2 - tr(M) lambda + det(M), whose roots are the eigenvalues; for the golden matrix [[1,1],[1,0]] the iterates from x0=2 are the Fibonacci ratios 2, 5/3, 34/21, 1597/987 converging to phi. NEW here is nothing mathematical: the iterates are computed exactly over Q (no rounding) and 'convergence' is shown only as TWO consecutive shrinking gaps (\|x2-x1\| < \|x1-x0\|), not an actual limit or a quadratic-convergence bound; the 'eigenvalue process' label is the ToS gloss. phi and 2 are never reached (role-limit), which the file leaves implicit.
 - **Tags.** newton-method, characteristic-polynomial, eigenvalue, fibonacci, golden, exact-rational, methods, over-branding
-- **Notes.** Qed DRIFT: STATUS header says '15 Qed, 0 Admitted, 0 new axioms' but actual is 14 Qed (0 Admitted, 0 own axioms). The file has 20 named declarations (6 Definition/Fixpoint + 14 Lemma/Theorem); all 14 proofs end in Qed. 'Convergence' theorems prove only a single shrinking-gap step, not a limit; physics imports (InnerProductSpace/QState/QObservable/Orthogonality/SpinChain) appear unused.
+- **Notes.** Qed DRIFT: STATUS header says '15 Qed, 0 Admitted, 0 new axioms' but actual is 14 Qed (0 Admitted, 0 own axioms). The file has 20 named declarations (6 Definition/Fixpoint + 14 Lemma/Theorem); all 14 proofs end in Qed. 'Convergence' theorems prove only a single shrinking-gap step, not a limit; physics imports (InnerProductSpace/QState/QObservable/Orthogonality/SpinChain) appear unused. By the code on 2027-01-01: SpinChain.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 
 **Lemmas (20):**
 
@@ -1113,7 +1113,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **S vs T across the boundary (brick 2): S-phase i terminates (order 4, Element) vs T-phase = the non-terminating √2/Pell process (role-limit)**
 
 - **Topic.** Formalises the S-vs-T separation of direction ①: the Clifford phase S has phase i, a process that closes at order 4 (i⁴=1 → an Element); the non-Clifford T's phase is the 45° point, i.e. the non-terminating √2 (Pell) R-process — there is no rational a with 2a²=1 (no_rational_45, from no_rational_sqrt2). Frames irrationality positively as «process never terminates in an Element», not «role without Element».
-- **Role.** Second brick of direction ①. Imports stdlib.PythagoreanTriples (cmul), stdlib.FinitizationBoundary (i_pt, quarter_turn_closes), analysis.Sqrt2Irrational (no_rational_sqrt2). The full classification is later achieved in CliffordCapstone; this file is the conceptual S/T statement. Smallest of the Clifford family (2 Qed).
+- **Role.** Second brick of direction ①. Imports stdlib.PythagoreanTriples (cmul), stdlib.FinitizationBoundary (i_pt, quarter_turn_closes), analysis.Sqrt2Irrational (no_rational_sqrt2). The full classification is later achieved in CliffordCapstone; this file is the conceptual S/T statement. Smallest of the Clifford family (2 Qed). By the code on 2027-01-01: FeigenbaumERR.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 2 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; stdlib.PythagoreanTriples; stdlib.FinitizationBoundary; analysis.Sqrt2Irrational
 - **E/R/R.** _Elements:_ рациональные приближения точки 45° — тройки Пелля (3,4,5)→(20,21,29)→(119,120,169)→… (PythagoreanDensity); каждое — конкретный Q-Element; точка i_pt=(0,1) (L1+P4). _Roles:_ фаза S-гейта = i (процесс, ЗАМЫКАЮЩИЙСЯ на порядке 4 → Element); фаза T-гейта = точка 45° = √2-R-процесс (никогда не замыкается); диагональ единичного квадрата / гипотенуза / нормировка Адамара H/√2 — роли одного и того же R-процесса. _Rules:_ i⁴=1 (S терминирует); порождающее правило Пелля t_{n+1}=1/(2+t_n) (эквивалент Ньютона x→(x+2/x)/2 / алгебраического x²=2); no_rational_sqrt2 ⟹ T-процесс никогда не терминирует Элементом. _P4:_ иррациональное в ToS = R-ПРОЦЕСС (полный E/R/R-объект), а НЕ «Правило, запрещающее Элемент». «Иррационально ли оно» — НЕ-ВОПРОС в P4: нет рационального объекта, который БЫЛ БЫ точкой 45°, есть лишь последовательность приближений. no_rational_45 = доказательство НЕЗАВЕРШАЕМОСТИ (корректный P4-статус), не дефект. role-limit = незавершающийся процесс (положительно).
@@ -1213,7 +1213,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Комбинаторика над nat: факториал, биномиальные коэффициенты (тождество Паскаля), голубятня**
 
 - **Topic.** Базовая верифицированная комбинаторика над nat: факториал fact с положительностью, биномиальные коэффициенты binomial через рекуррентность Паскаля (C(n,0)=1, C(0,k>0)=0, C(n,n)=1, C(n,1)=n, обнуление при k>n, симметрия-примеры), и принцип голубятни pigeonhole_simple (|l|>n, элементы<n, NoDup ⟹ False).
-- **Role.** Stdlib-модуль базовой комбинаторики (Batch 3). Импортирует только Stdlib (List, PeanoNat, Bool, Lia). Самодостаточен; служит элементарным справочником fact/binomial/pigeonhole для прочих модулей кластера. По коду на 26.12.2026: подключается 17 файлами, среди них experimental.BernoulliNumbers, gauge.CharacterTransfer, gauge.CombinedTransfer3D, gauge.ContinuumCharacter, gauge.ContinuumGap, gauge.ExactMassGap.
+- **Role.** Stdlib-модуль базовой комбинаторики (Batch 3). Импортирует только Stdlib (List, PeanoNat, Bool, Lia). Самодостаточен; служит элементарным справочником fact/binomial/pigeonhole для прочих модулей кластера. По коду на 26.12.2026: подключается 17 файлами, среди них experimental.BernoulliNumbers, gauge.CharacterTransfer, gauge.CombinedTransfer3D, gauge.ContinuumCharacter, gauge.ContinuumGap, gauge.ExactMassGap. По коду на 01.01.2027: файлы CharacterTransfer.v, CombinedTransfer3D.v, ContinuumCharacter.v, ContinuumGap.v, ExactMassGap.v, названные в этой записи, сняты из хранилища 01.01.2027 вместе с веткой физики.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List PeanoNat Bool Lia
 - **E/R/R.** _Elements:_ натуральные числа, конечные списки/последовательности (seq), конкретные значения fact 5=120, C(4,2)=6 (L1+P4). _Roles:_ n → размер вселенной (UniverseSize), k → размер выборки (SelectionSize); список = конечная коллекция; NoDup = роль «без повторов». _Rules:_ правила счёта: fact (S n)=(S n)·fact n; Паскаль binomial(S n)(S k)=binomial n k + binomial n (S k); голубятня: больше объектов чем ячеек ⟹ повтор. _P4:_ вся комбинаторика финитна по построению (fact/binomial — рекурсии на nat, голубятня — на конечных списках); потенциальной бесконечности нет. Голубятня — это и есть P4-форма «конечная актуальность»: в конечную вселенную из n ячеек нельзя без повторов уложить >n различимых Element'ов.
@@ -2698,7 +2698,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Машинно-проверяемая дисциплина «выведено vs подогнано»: аудит провенанса числовых листьев предсказания**
 
 - **Topic.** Делает зазор между ВЫВЕДЕННЫМ и ПОДОГНАННЫМ предсказанием конечным разрешимым объектом: каждый числовой лист получает провенанс (Structural/Indep/Posited/Target), предсказание ВЫВЕДЕНО ⟺ ни один лист не есть Target (n_gaps=0), а предсказательный излишек = #данных − #разрывов. Три яруса: first_principles_strict ⊂ fully_first_principles ⊂ derived.
-- **Role.** Механизм честности кластера аудита (вместе со SpectralSeriesRatios/WeinbergAudit). Зависит только от Stdlib (List/ZArith). Подключается файлами WeinbergAudit, WeinbergGapClosing и spectroscopy/SpectralSeriesRatios как общий движок провенанса. Лежит в src/stdlib/, но принадлежит исследовательской нити «рефлексивная граница финитизации». По коду на 01.01.2027: файл WeinbergGapClosing.v, названный в этой записи, снят из хранилища 01.01.2027.
+- **Role.** Механизм честности кластера аудита (вместе со SpectralSeriesRatios/WeinbergAudit). Зависит только от Stdlib (List/ZArith). Подключается файлами WeinbergAudit, WeinbergGapClosing и spectroscopy/SpectralSeriesRatios как общий движок провенанса. Лежит в src/stdlib/, но принадлежит исследовательской нити «рефлексивная граница финитизации». По коду на 01.01.2027: файл WeinbergGapClosing.v, названный в этой записи, снят из хранилища 01.01.2027. По коду на 01.01.2027: файл SpectralSeriesRatios.v, названный в этой записи, снят из хранилища 01.01.2027 вместе с веткой физики.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List ZArith Lia
 - **E/R/R.** _Elements:_ конечные списки меток-провенансов leaves; nat-счёты n_gaps/n_indep/n_struct/n_posited; целый surplus; конкретные аудиты (pure_fit, isotope_audit, series_ratio_audit) (L1+P4). _Roles:_ лист играет Structural (вынужден счётом — Element) / Indep (измерен в ДРУГОМ эксперименте — законная шкала) / Posited (внешняя модель не выведена в ToS — глубокий разрыв) / Target (ручка, подгоняющая ответ к себе — мелкий разрыв); предсказание играет роль derived/fit по наличию Target-листа. _Rules:_ derived ⟺ n_gaps=0; fully_first_principles ⟺ n_gaps=0 ∧ n_indep=0 (СЛЕП к Posited); first_principles_strict ⟺ +n_posited=0; surplus = data_points − n_gaps; слоение strict⊂fully⊂derived. _P4:_ граница финитизации, обращённая РЕФЛЕКСИВНО на собственные предсказания: Qed удостоверяет лишь арифметику f(входы)=значение, но НЕ то, что f и входы ВЫНУЖДЕНЫ теорией, а не подогнаны под измеренное данное — этот зазор невидим Qed и живёт в ВЫБОРЕ листьев. Element-сторона (выведено) = счётные листья (рац. из комбинаторики, без шкалы); role-limit/подгонка = протаскивает целевое данное (измеренную непрерывную шкалу, настроенную на себя). Зазор теперь СОСЧИТАН: n_gaps. Глубже — Posited (внешняя модель типа SU(5)), видимая только строгим ярусом.
@@ -3139,39 +3139,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1192 - `src/stdlib/EigenvalueUnification.v` - score 0 (infrastructure)
-
-**Унификация трёх операторов как ProcessOperator-инстансов: 5 цитат, одно конкретное значение 7/8**
-
-- **Topic.** Тонкая обёртка: переформулирует уже доказанные леммы из ProcessOperatorF/TransferAsOperator/HamiltonianProcess о том, что transfer-оператор, гармонический и кулоновский диагональны (линейны) и имеют дискретный спектр, плюс конкретное transfer-собственное значение 7/8.
-- **Role.** Лист-консолидатор (0 нового содержания). Зависит от stdlib.ProcessOperatorF, SeriesConvergence, gauge.CharacterTransfer, stdlib.TransferAsOperator, stdlib.HamiltonianProcess. Все теоремы делегируют в импорты.
-- **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.ProcessOperatorF; ToS: SeriesConvergence; ToS: gauge.CharacterTransfer; ToS: stdlib.TransferAsOperator; ToS: stdlib.HamiltonianProcess
-- **E/R/R.** _Elements:_ конкретные операторы transfer_op 1 0, diagonal_op (2n+1)/2, coulomb_hamiltonian; собственное значение 7/8. _Roles:_ is_linear / has_discrete_spectrum — роли-предикаты над оператором; ProcessOperator = арена (объект), в которую все три погружаются как инстансы. _Rules:_ правила вынесены в импорты: transfer_linear, transfer_has_spectrum, diagonal_is_linear, transfer_eigenvalue_value — здесь только их применение (apply/exact). _P4:_ файл сам ничего не финитизирует: спектр уже построен в HamiltonianProcess/TransferAsOperator как процесс. Это консолидация — Element-сторона (5 фактов сведены к одному объекту ProcessOperator), но без собственной P4-работы; собственное значение 7/8 = Element, импортированный готовым.
-- **Classical counterpart.** Spectral theory of (self-adjoint) operators with discrete spectrum: transfer matrix, harmonic oscillator H, Coulomb Hamiltonian are all diagonalisable. Здесь НИЧЕГО спектрального не доказывается заново — файл лишь СОБИРАЕТ ранее доказанные факты (is_linear, has_discrete_spectrum, конкретное собственное значение 7/8) из четырёх импортированных модулей в одно «унифицирующее» утверждение.
-- **Tags.** operator, spectrum, consolidation, process-operator, plumbing, infrastructure
-
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `transfer_is_diagonal` | Theorem | transfer_op 1 0 линеен (apply transfer_linear) |
-| `transfer_has_spectrum_instance` | Theorem | transfer_op 1 0 имеет дискретный спектр (цитата) |
-| `harmonic_is_diagonal` | Theorem | гармонический diagonal_op (2n+1)/2 линеен |
-| `coulomb_is_diagonal` | Theorem | coulomb_hamiltonian линеен (= diagonal_op) |
-| `eigenvalue_unified` | Theorem | ★ конъюнкция: transfer+coulomb линейны и transfer-собств.знач = 7#8 |
-| `eigenvalue_unification_count` | Definition | счётчик = 5 (декоративный) |
-
-**Key lemmas (deep):**
-
-- **`eigenvalue_unified`** - Единственное «унифицирующее» утверждение: transfer и coulomb оба линейны И transfer_eigenvalue 0 1 0 == 7/8. Чистая конъюнкция трёх импортированных фактов через split + exact — ни одного нового шага доказательства. Ценность только организационная: показать, что физически разные операторы суть инстансы одного ProcessOperator-интерфейса. Значение 7/8 — это конкретный рациональный спектральный элемент, но выведен он в TransferAsOperator, не здесь. _(consolidation, spectrum, delegation, no-new-content)_
-- **`coulomb_is_diagonal`** - Кулоновский гамильтониан объявлен диагональным разворотом определения coulomb_hamiltonian в diagonal_op и применением diagonal_is_linear. Иллюстрирует, что вся работа сделана в HamiltonianProcess: тут лишь unfold + apply. Самый показательный пример плумбинга файла. _(plumbing, diagonal, delegation)_
-
-**Uniqueness - score 0 (infrastructure).** Организационная обёртка, сводящая transfer/гармонический/кулоновский операторы к общему ProcessOperator-интерфейсу и переэкспортирующая одно собственное значение 7/8.
-> _Caveat:_ 0 нового содержания: каждая из 5 теорем — apply/exact в импортированную лемму (transfer_linear, diagonal_is_linear, transfer_has_spectrum, transfer_eigenvalue_value). Спектральная теория и значение 7/8 классичны и доказаны в других файлах. eigenvalue_unification_count := 5 — декоративный литерал. Это плумбинг-консолидатор, информативный как узел зависимостей, а не как результат.
-
----
-
 ## #1194 - `src/stdlib/EisensteinMUB.v` - score 3 (new-framing)
 
 **Кутритные MUB (d=3) над ℚ[ω]: рациональная КМ не кубитная случайность — четыре базиса, Борн 1/3, ω=Z₃-Element / √3=role-limit**
@@ -3316,7 +3283,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Convergence rate of an entropy process as a finer invariant: oscillation + a 2^-k metric distinguishing full shift from golden mean**
 
 - **Topic.** Defines the successive-difference oscillation |h_{K+1}-h_K| and a weighted metric d(h1,h2)=Σ|h1(k)-h2(k)|/2^k on entropy processes, then shows the full shift has zero oscillation while the golden-mean shift has positive but decreasing oscillation, and the two processes are distinguishable by the metric at finite step 1 — argued as a refinement of topological entropy h_top.
-- **Role.** Builds directly on EntropyProcess (h_full_process, h_golden_process, h_golden_n values) and LyapunovProcess. Consumed by EntropyProcessSynthesis (#1200) which reuses golden_osc_decreasing, golden_osc_positive_0, full_golden_distinguishable, full_shift_no_oscillation.
+- **Role.** Builds directly on EntropyProcess (h_full_process, h_golden_process, h_golden_n values) and LyapunovProcess. Consumed by EntropyProcessSynthesis (#1200) which reuses golden_osc_decreasing, golden_osc_positive_0, full_golden_distinguishable, full_shift_no_oscillation. By the code on 2027-01-01: EntropyProcessSynthesis.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch; no file imports this one now.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith List; ToS: stdlib.LyapunovProcess; ToS: stdlib.EntropyProcess
 - **E/R/R.** _Elements:_ процессы энтропии h:nat->Q (полный сдвиг, золотое среднее, тождество); шаг K; вес 1/2^k. _Roles:_ entropy_oscillation — модуль последовательной разности \|h(K+1)-h(K)\| (скорость сходимости); entropy_distance — взвешенная метрика на процессах; роль 'различитель' процессов с одинаковым h_top. _Rules:_ osc(K)=\|h(S K)-h K\|; d(h1,h2,N)=fold_left (acc + \|h1 k - h2 k\|/2^k) [0..N]. _P4:_ топологическая энтропия h_top коллапсирует процесс в одно число (стирает данные сходимости); скорость сходимости = НОВЫЙ конечно-наблюдаемый инвариант: полный сдвиг сходится мгновенно (osc≡0, Element), золотое среднее осциллирует затухающе (osc>0, убывает) — различимость двух систем решается на КОНЕЧНОМ шаге K=1, без предела.
@@ -3359,7 +3326,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Entropy as a process {h_K}: golden-mean shift entropy = ln(fib(K+1)/fib(K)) via Padé, exact rationals at each step**
 
 - **Topic.** Defines the Fibonacci recurrence (fib 0=1, fib 1=2), the golden-ratio convergent process phi_K=fib(K+1)/fib(K), and the golden-mean-shift entropy h_golden_K=2(phi_K-1)/(phi_K+1) (Padé ln), giving exact rational entropy values {2/3,2/5,1/2,6/13,10/21,...}; the full shift is the constant ln2_approx and the identity is 0. Proves fib monotone/positive and concrete oscillation/positivity facts.
-- **Role.** Hub of the entropy-process sub-cluster. Imports LyapunovProcess and TopologicalEntropy (for ln2_approx). Reused by EntropyConvergenceRate (#1198) and EntropyProcessSynthesis (#1200): supplies h_golden_process, h_full_process, h_id_process, phi_process and their concrete values.
+- **Role.** Hub of the entropy-process sub-cluster. Imports LyapunovProcess and TopologicalEntropy (for ln2_approx). Reused by EntropyConvergenceRate (#1198) and EntropyProcessSynthesis (#1200): supplies h_golden_process, h_full_process, h_id_process, phi_process and their concrete values. By the code on 2027-01-01: EntropyProcessSynthesis.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 29 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith List; ToS: stdlib.LyapunovProcess; ToS: stdlib.TopologicalEntropy
 - **E/R/R.** _Elements:_ Фибоначчи fib(n); конвергенты phi_K=fib(K+1)/fib(K); шаг K; ln2_approx (импортирован). _Roles:_ phi_process — золотое сечение КАК процесс (последовательность подходящих дробей); h_golden_process — энтропия золотого сдвига как процесс через Паде ln; h_full_process/h_id_process — постоянный/нулевой процессы-эталоны. _Rules:_ fib: f0=1,f1=2,f(n+2)=f(n+1)+f(n); phi_K=fib(S K)/fib K; ln(x)≈2(x-1)/(x+1) (Паде [1/1]); h_golden_K=ln(phi_K). _P4:_ энтропия — не число h, а процесс {h_K}_K точных рациональных шагов (Element: каждый h_K вычислим, сравнения решаются на конечном K); φ и ln φ — role-limit-пределы, недостижимые в Q; осцилляция phi_K (2,1.5,1.667,1.6,...) — наблюдаемое приближение к стене φ изнутри Q.
@@ -3417,38 +3384,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1200 - `src/stdlib/EntropyProcessSynthesis.v` - score 2 (synthesis+observation)
-
-**Synthesis of the entropy-process sub-cluster: process refines h_top, convergence rate as invariant, gauge=dynamics bridge**
-
-- **Topic.** Pure consolidation of the entropy-process vein into four summary theorems: golden-mean entropy process values, finite-step comparison h_golden(1)<h_full(1), decreasing oscillation, Fibonacci convergents, and a 'gauge=dynamics' identity h_full(0)=tent_lyapunov plus mass-gap-as-entropy gap_as_entropy values pulled from EntropyTransferConnection.
-- **Role.** Capstone/synthesis (0 new content) of #1198+#1199. Imports LyapunovProcess, EntropyProcess, EntropyConvergenceRate, and EntropyTransferConnection (for tent_lyapunov, gap_as_entropy, gap_entropy_positive, gap_entropy_at_1_value). Nothing in the read set imports it back.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa Lia ZArith; ToS: stdlib.LyapunovProcess; ToS: stdlib.EntropyProcess; ToS: stdlib.EntropyConvergenceRate; ToS: stdlib.EntropyTransferConnection
-- **E/R/R.** _Elements:_ процессы h_golden/h_full; конвергенты phi_K; осцилляция; tent_lyapunov, gap_as_entropy (импортированы). _Roles:_ четыре теоремы-свода — роль консолидации вены; tent_lyapunov связывает энтропию полного сдвига с показателем Ляпунова (мост динамика↔калибровка); gap_as_entropy — массовая щель как энтропийная величина. _Rules:_ конъюнкции уже доказанных фактов; h_full(0)==tent_lyapunov; gap_as_entropy(1)==289/336. _P4:_ капстоун собирает Element-сторону вены: энтропия = процесс точных рациональных шагов; различимость/осцилляция решаются на конечном K; пределы (ln φ, ln 2, истинная щель) остаются role-limit. Новой математики нет — только унификация.
-- **Classical counterpart.** Классика: те же h_top сдвигов, показатель Ляпунова палатки (= ln 2 для full tent), связь энтропия↔Ляпунов (формула Песина/Рюэля), трансфер-матрица и спектральная щель. Здесь нет новой математики — лишь сведение ранее доказанных рациональных фактов под лозунгами 'процесс тоньше числа', 'скорость сходимости = инвариант', 'gauge = dynamics'. 'Эквивалентность' калибровки и динамики НЕ доказывается, только иллюстрируется численным совпадением.
-- **Tags.** entropy, process, synthesis, capstone, gauge-dynamics, mass-gap, lyapunov, golden-mean, transfer-matrix, over-branding
-- **Notes.** STATUS-заголовок заявляет '5 Qed', фактический Qed=4 — дрифт. Admitted=0, собственных Axiom/Parameter=0. Тянет gap_as_entropy/tent_lyapunov/gap_entropy_* из соседнего EntropyTransferConnection.v (вне набора 1196-1200).
-
-**Lemmas (4):**
-
-| name | kind | role |
-|---|---|---|
-| `entropy_process_synthesis` | Theorem | ★ свод 1: h_golden(3)=6/13, h_golden(1)<h_full(1), осцилляция убывает, h_full(0)=tent_lyapunov (gauge=dynamics) |
-| `new_invariant_summary` | Theorem | ★ свод 2: полный osc=0, золотой osc>0, массовая щель как энтропия >0 |
-| `fibonacci_as_process` | Theorem | свод 3: phi_0..phi_4 = 2,3/2,5/3,8/5,13/8 |
-| `entropy_grand_synthesis` | Theorem | ★ свод 4: h_golden(0)=2/3, h_golden(4)=10/21, gap_as_entropy(1)=289/336, различимость на шаге 1 |
-
-**Key lemmas (deep):**
-
-- **`entropy_process_synthesis`** - Главная свод-теорема вены: в одной конъюнкции — (1) точное значение энтропийного процесса h_golden(3)=6/13; (2) конечно-шаговое сравнение h_golden(1)<h_full(1); (3) затухание осцилляции; (4) тождество h_full(0)=tent_lyapunov, объявляемое мостом 'gauge = dynamics'. Чистая консолидация (exact-ссылки на леммы #1198/#1199), 0 нового. 'Gauge=dynamics' здесь — лишь численное совпадение постоянной энтропии полного сдвига с показателем Ляпунова палатки (tent map), а не доказанная эквивалентность теорий. _(synthesis, capstone, gauge-dynamics, process)_
-- **`entropy_grand_synthesis`** - Финальный 'гранд-синтез': добавляет массовую щель как энтропию gap_as_entropy(1)=289/336 (из EntropyTransferConnection) к различимости процессов на шаге 1. Значение 289/336 перекликается с 'gap=289/384', упоминаемым в #1196 — мотив 'щель↔энтропия↔трансфер-матрица'. Опять чистая агрегация импортированных фактов; новизна = риторическая унификация (динамика+калибровка+щель в одной теореме), не теорема. _(synthesis, mass-gap, entropy, transfer-matrix)_
-
-**Uniqueness - score 2 (synthesis+observation).** Капстоун-свод энтропийной под-вены: процесс уточняет h_top, скорость сходимости — добавочный инвариант, и численный мост 'энтропия полного сдвига = показатель Ляпунова палатки = массовая щель как энтропия' собран в четыре теоремы.
-> _Caveat:_ 0 нового содержания — чистая агрегация фактов из #1198/#1199/EntropyTransferConnection через exact-ссылки. 'Gauge = dynamics' и 'mass gap = entropy' — РИТОРИЧЕСКИЕ ярлыки на численных совпадениях (h_full(0)=tent_lyapunov, gap_as_entropy=289/336), а НЕ доказанные эквивалентности теорий (over-branding риск). Вся математика классическая (h_top, Ляпунов, трансфер-матрица). Score 2 как load-bearing свод вены, не как новая теорема.
-
----
-
 ## #1201 - `src/stdlib/EntropySynthesis.v` - score 2 (methods)
 
 **Chaos trinity for the tent map: h_top == lambda == ln2 > 0 and a period-3 orbit**
@@ -3481,44 +3416,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Точное рациональное обрамление хаоса палаточной карты: явная период-3-орбита над ℚ и сборка трёх характеристик (h_top, Ляпунов, Ли–Йорке) в одну машинно-проверенную конъюнкцию.
 > _Caveat:_ Содержание полностью классическое (tent map h_top=ln2, λ=ln2, период-3⟹хаос Ли–Йорке/Шарковского). Файл — агрегатор: ничего нового не доказывает. Равенство h_top==lambda — ОПРЕДЕЛИТЕЛЬНОЕ (один литерал в импортах), не вариационный принцип; импликации между тремя признаками НЕ доказаны. Заголовок: 8 Qed, фактически 7.
-
----
-
-## #1202 - `src/stdlib/EntropyTransferConnection.v` - score 1 (exposition)
-
-**Mass gap presented as a topological entropy: gap_as_entropy(1)=289/336, decreasing in beta**
-
-- **Topic.** Asserts the transfer-matrix spectral gap is 'the same mathematics' as dynamical entropy by computing gap_as_entropy(beta) = 1 - t1/t0 at beta=1,2 over Q and bundling it with the tent Lyapunov/full-shift entropy.
-- **Role.** Bridge/synthesis file linking the gauge cluster to the dynamical-systems cluster. Imports stdlib.LyapunovProcess, stdlib.TopologicalEntropy, stdlib.EntropyProcess, gauge.CharacterTransfer (t0_M0,t1_M0,transfer_eigenvalue), gauge.ExactMassGap. Aggregator. By the code on 2026-12-26: imported by EntropyProcessSynthesis.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; ToS: stdlib.LyapunovProcess; ToS: stdlib.TopologicalEntropy; ToS: stdlib.EntropyProcess; ToS: gauge.CharacterTransfer; ToS: gauge.ExactMassGap
-- **E/R/R.** _Elements:_ рациональные собственные значения трансфер-матрицы t0_M0(β), t1_M0(β); конкретные значения щели gap_as_entropy(1)=289/336, gap_as_entropy(2)=1/12. _Roles:_ щель масс играет роль «энтропии затухания корреляций»; β — параметр-роль связи; gap_entropy_process — процесс энтропии над сеткой β. _Rules:_ gap = 1 − t1/t0 (линеаризация вместо −ln); монотонность: больше связи (β↑) ⟹ меньше энтропия (gap(2)<gap(1)); все значения точны над ℚ (vm_compute). _P4:_ частичные значения щели = Element-сторона (точная рациональная арифметика на конечной M=0-усечённой матрице); «энтропия» как предел −ln(λ1/λ0) и сам континуумный предел сетки β = role-limit (не достигается, лишь аппроксимируется усечением).
-- **Classical counterpart.** Classical: in 1D statistical mechanics / lattice gauge theory, the correlation length / mass gap is gap = -ln(lambda_1/lambda_0) (transfer-matrix spectral gap), formally identical to a topological entropy / Lyapunov rate (the transfer-operator <-> dynamical-entropy dictionary, Ruelle, Mayer). NEW here is ONLY the explicit naming 'gap_as_entropy' plus three concrete M=0-truncated rational values; gap_as_entropy uses gap = 1 - lambda_1/lambda_0 (a linearization), NOT the true -ln(ratio), so even the rate formula is approximated.
-- **Tags.** gauge, mass-gap, entropy, transfer-matrix, dynamical-systems, bridge, synthesis, overbranding-risk, P4
-- **Notes.** Header STATUS says 10 Qed; actual Qed count is 8 (drift). 0 axioms. Cross-cluster import of gauge.CharacterTransfer/ExactMassGap.
-
-**Lemmas (10):**
-
-| name | kind | role |
-|---|---|---|
-| `gap_as_entropy` | Definition | щель как энтропия: 1 − t1_M0(β)/t0_M0(β) (линеаризованная, не −ln) |
-| `gap_entropy_at_1` | Lemma | gap_as_entropy(1) == 1 − (47/384)/(7/8) через значения t0,t1 при β=1 |
-| `gap_entropy_at_1_value` | Lemma | gap_as_entropy(1) == 289/336 (vm_compute) |
-| `gap_entropy_positive` | Lemma | 0 < gap_as_entropy(1) |
-| `gap_entropy_process` | Definition | процесс энтропии-щели по сетке β = 1 + K/10 |
-| `gap_entropy_process_0` | Lemma | gap_entropy_process(0) == gap_as_entropy(1) (база сетки) |
-| `ln2_constants_equal_and_gap_1_pos` | Theorem | ★ конъюнкция: Ляпунов=энтропия (по опр.), щель>0, энтропия полного сдвига = Ляпунов |
-| `gap_entropy_at_2` | Lemma | gap_as_entropy(2) == 1/12 (vm_compute) |
-| `gap_entropy_decreases` | Theorem | gap_as_entropy(2) < gap_as_entropy(1) — энтропия падает с ростом связи |
-| `transfer_entropy_synthesis` | Theorem | ★ сводка: gap(1)=289/336, >0, убывает к gap(2) |
-
-**Key lemmas (deep):**
-
-- **`ln2_constants_equal_and_gap_1_pos`** - Заявленный «глубокий мост»: Ляпунов интервальной карты, щель масс калибровки и энтропия полного сдвига — якобы одна математика. ЧЕСТНО: два из трёх конъюнктов (tent_lyapunov==h_top_tent и h_full_process(0)==tent_lyapunov) доказаны reflexivity — то есть это совпадения литералов в импортируемых файлах, а не структурный изоморфизм; третий — просто положительность усечённой щели. Никакого общего трансфер-операторного утверждения не формализовано; «унификация» риторическая, на уровне совпадения чисел. _(synthesis, bridge, gauge-dynamics, former-name-over-branding)_
-- **`gap_entropy_at_1_value`** - Точное рациональное значение щели 289/336 при β=1 на M=0-усечении. Это Element-сторона (вычислимо точно), но число load-bearing-сомнительно: gap_as_entropy = 1 − λ1/λ0 — ЛИНЕАРИЗАЦИЯ настоящей щели −ln(λ1/λ0), а M=0-усечение само по себе грубо. Значение честно как «точная Q-арифметика на игрушечной матрице», НЕ как предсказание физической щели. _(mass-gap, rational, truncation, element)_
-
-**Uniqueness - score 1 (exposition).** Число 1 − t1/t0 трансфер-матрицы под именем «энтропия»: точные рациональные значения (289/336, 1/12) при β = 1 и 2 и их сравнение. Связь калибровочного и динамического кластеров — в именах; равенство с энтропией не утверждается.
-> _Caveat:_ Соответствие щель↔энтропия (gap=−ln(λ1/λ0) ≅ скорость энтропии) — классический словарь трансфер-оператора (Рюэль/Майер). Здесь gap=1−λ1/λ0 — ЛИНЕАРИЗАЦИЯ, не −ln; M=0-усечение грубое. «Унификация» = совпадение литералов (reflexivity), не доказанный изоморфизм — РИСК ОВЕРБРЕНДИНГА. Заголовок: 10 Qed, фактически 8.
 
 ---
 
@@ -3668,7 +3565,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Finite groups over nat: Z/2, Z/nZ scaffolding + hyperoctahedral order 2^D*D!**
 
 - **Topic.** Provides a minimal FinGroup record with closure/associativity/identity/inverse predicates, instantiates Z/2 and Z/nZ as modular addition with concrete multiplication-table checks, and verifies the hyperoctahedral (lattice) group orders |B_D|=2^D*D! for D=1..4.
-- **Role.** Self-contained scaffolding (imports only Stdlib QArith/Lia/ZArith). Reused by stdlib.OS3Closure. Provides the finite-group vocabulary plus the lattice-symmetry order facts |B_D| used by the lattice gauge thread. Defines finite_group_count=12.
+- **Role.** Self-contained scaffolding (imports only Stdlib QArith/Lia/ZArith). Reused by stdlib.OS3Closure. Provides the finite-group vocabulary plus the lattice-symmetry order facts |B_D| used by the lattice gauge thread. Defines finite_group_count=12. By the code on 2027-01-01: OS3Closure.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch; no file imports this one now.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa
 - **E/R/R.** _Elements:_ конечные носители {0..n-1}; конкретные таблицы умножения Z2 (00,01,10,11); числа-порядки \|B_D\| = 2,8,48,384 (D=1..4). _Roles:_ FinGroup-запись несёт роли операции fg_mul, обратного fg_inv, нейтрали fg_id; предикаты fg_closed/assoc/identity/inverse — роли-аксиомы группы; \|B_D\| = роль максимальной дискретной симметрии решётки. _Rules:_ групповые аксиомы как Prop (замкнутость в пределах размера, ассоциативность, нейтраль, обратный); Z/nZ: (a+b) mod n, обратный (n-a) mod n; \|B_D\|=2^D·D!. _P4:_ Все группы здесь КОНЕЧНЫ по построению (fg_size : nat) — чистые Element-объекты, конечная актуальность встроена в тип. Континуумный предел B_D ⊂ SO(D) лишь упомянут в комментарии (role-limit), но НЕ формализован; файл живёт целиком на Element-стороне.
@@ -4188,91 +4085,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1234 - `src/stdlib/foundations/BoltzmannProcess.v` - score 1 (exposition)
-
-**2-state symmetric stochastic kernel over Q: symmetry, row-sum-1, T^2 computations, p=1/3 / p=0 instances**
-
-- **Topic.** Defines a 2x2 symmetric stochastic transition matrix T_bp p (off-diagonal p, diagonal 1-p) over Q, proves symmetry and row-sum = 1, computes the matrix square T_bp_sq and its time-symmetry, and pins concrete values at p = 1/3 (entries 2/3, 1/3; T^2 entries 5/9, 4/9) and the p = 0 identity.
-- **Role.** Tiny leaf file in src/stdlib/foundations/ (the thermodynamics/2nd-law cluster). Self-contained (only QArith). Provides a concrete reversible 2-state Markov kernel used as a 'Boltzmann process' building block; not imported by other files.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Coq: QArith Lia Lqa
-- **E/R/R.** _Elements:_ матрица T_bp p (2x2 над Q), параметр перехода p, конкретные значения p=1/3 и p=0. _Roles:_ T_bp = ядро переходных вероятностей 2-состоянийного процесса; строка = распределение; T_bp_sq = двухшаговое ядро. _Rules:_ конституция = симметрия (T p i j == T p j i) + стохастичность (сумма строки == 1); правило времени = T^2 симметрично (обратимое ядро). _P4:_ конечная (2x2) актуальная матрица над Q: все свойства решаемы vm_compute/ring (Element-сторона, терминирует). Это конечный СРЕЗ марковского процесса — никакой бесконечной эволюции / стационарного предела / эргодичности здесь нет (предельная сторона не затронута).
-- **Classical counterpart.** Standard finite Markov-chain / detailed-balance theory: a symmetric stochastic matrix is doubly stochastic, reversible w.r.t. the uniform stationary distribution, and the class is closed under products. Here this is only the 2x2 case over Q with concrete p=1/3, p=0 values. NO stationary-limit, ergodicity, entropy-production, or H-theorem content despite the 'Boltzmann process' name — it is a reversible kernel snapshot, not Boltzmann's irreversibility.
-- **Tags.** markov-chain, stochastic-matrix, detailed-balance, reversibility, thermodynamics, exposition, stdlib, naming-overclaim
-
-**Lemmas (16):**
-
-| name | kind | role |
-|---|---|---|
-| `T_bp` | Definition | 2x2 симметричное стохастич. ядро: диаг 1-p, внедиаг p, иначе 0 |
-| `T_bp_00` | Lemma | T_bp (1/3) 0 0 == 2/3 (vm_compute) |
-| `T_bp_01` | Lemma | T_bp (1/3) 0 1 == 1/3 |
-| `T_bp_10` | Lemma | T_bp (1/3) 1 0 == 1/3 |
-| `T_bp_11` | Lemma | T_bp (1/3) 1 1 == 2/3 |
-| `T_bp_symmetric_01` | Lemma | T_bp p 0 1 == T_bp p 1 0 (внедиаг. симметрия) |
-| `T_bp_symmetric` | Lemma | ★ симметрия для всех i,j<2 (разбор случаев + ring) |
-| `T_bp_row0_sum` | Lemma | сумма строки 0 == 1 (стохастичность) |
-| `T_bp_row1_sum` | Lemma | сумма строки 1 == 1 |
-| `T_bp_sq` | Definition | квадрат матрицы: сумма по промежуточному состоянию |
-| `T_bp_sq_00` | Lemma | T^2 (1/3) 0 0 == 5/9 |
-| `T_bp_sq_01` | Lemma | T^2 (1/3) 0 1 == 4/9 |
-| `T_bp_sq_symmetric` | Lemma | ★ T^2 p 0 1 == T^2 p 1 0 (симметрия двухшагового ядра) |
-| `time_symmetric_kernel` | Lemma | обёртка: T^2 симметрично (= T_bp_sq_symmetric) |
-| `T_bp_identity_00` | Lemma | T_bp 0 0 0 == 1 (при p=0 — тождество) |
-| `T_bp_identity_01` | Lemma | T_bp 0 0 1 == 0 |
-
-**Key lemmas (deep):**
-
-- **`T_bp_symmetric`** - Общая симметрия ядра T_bp p i j == T_bp p j i для всех i,j<2 — разбором четырёх случаев плюс ring/lia. Симметрия = детальный баланс на равномерном стационарном распределении (1/2,1/2), т.е. обратимость во времени для 2-состоянийной модели. Стандартный факт о симметричных стохастических матрицах, аккуратно над Q. _(symmetry, detailed-balance, stochastic)_
-- **`T_bp_sq_symmetric`** - Симметрия СОХРАНЯЕТСЯ при возведении в квадрат: T^2 тоже симметрично — машинно показывает, что обратимость замкнута относительно композиции (произведение симметричных стохастич. матриц с общим стационаром снова симметрично). 'time_symmetric_kernel' — лишь синоним. Это конкретный 2x2-случай общего линейно-алгебраического факта, не новый результат. _(time-symmetry, matrix-square, reversible)_
-
-**Uniqueness - score 1 (exposition).** Конкретное 2x2 симметричное стохастическое ядро над Q с проверенными симметрией, стохастичностью и двухшаговым квадратом; численные значения при p=1/3 и тождество при p=0.
-> _Caveat:_ Полностью классическая теория конечных цепей Маркова (симметрия => детальный баланс/обратимость). Имя 'BoltzmannProcess' ШИРЕ содержимого: нет стационарного предела, эргодичности, производства энтропии или H-теоремы — лишь конечный обратимый срез 2x2. Без STATUS-шапки; E/R/R только в кратком комментарии.
-
----
-
-## #1237 - `src/stdlib/foundations/DistinctionPrior.v` - score 1 (exposition)
-
-**Distinction process starts at S_0=0 => Past Hypothesis is the Occam-minimal nailed set**
-
-- **Topic.** Sets S_0:=0 ('no distinctions yet') and argues PH_nail is the natural choice because, starting from zero, it posits nothing beyond the process (0 extra assumptions) whereas BB needs 1 and TwoNail needs 2.
-- **Role.** Middle of the sub-tower: imports NailedSets (for the NailedSet type and extra_assumptions), exports S_0 and natural_nail. Imported by SecondLawGrandSynthesis.v.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.foundations.NailedSets
-- **E/R/R.** _Elements:_ начальное состояние S_0:Q=0; счётчики доп-допущений PH=0, BB=1, TwoNail=2; natural_nail:NailedSet. _Roles:_ PH_nail = естественный выбор (роль 'старт-совместимого набора'); Оккам = роль-критерий отбора по числу допущений. _Rules:_ S_0==0 (vm_compute); распределение допущений 0/1/2; Оккам предпочитает меньшее => PH < BB, PH < TwoNail (lia); PH_is_minimal: forall n, extra(PH)<=extra(n). _P4:_ 'Нет прошлого-различения' = S_0=0 — конкретное вычислимое начальное условие (Element). Минимальность PH доказана исчерпывающим destruct по трём конструкторам — конечная актуальность: перебор всех случаев, без обращения к бесконечной космологической истории.
-- **Classical counterpart.** The cosmological 'Past Hypothesis' (Albert's term; the stipulation of a low-entropy initial macrostate) vs the Boltzmann-Brain fluctuation alternative, adjudicated by Occam's razor. NEW is only the ToS gloss 'low-entropy past = the distinction process starts at S_0=0, so PH needs zero extra assumptions'; the inequalities are trivial nat facts and the Occam comparison is a hand-assigned 0/1/2 count, not a derived entropy.
-- **Tags.** arrow-of-time, past-hypothesis, boltzmann-brain, occam, toy-model, framing
-
-**Lemmas (15):**
-
-| name | kind | role |
-|---|---|---|
-| `S_0` | Definition | начальное состояние процесса: S_0:Q := 0 (нет различений) |
-| `S_0_eq_zero` | Lemma | S_0 == 0 (vm_compute) |
-| `natural_nail` | Definition | естественный набор := PH_nail |
-| `natural_nail_is_PH` | Lemma | natural_nail = PH_nail (reflexivity) |
-| `PH_extra_assumptions` | Definition | счётчик допущений PH := 0 |
-| `BB_extra_assumptions` | Definition | счётчик допущений BB := 1 |
-| `TwoNail_extra_assumptions` | Definition | счётчик допущений TwoNail := 2 |
-| `PH_extra_zero` | Lemma | PH_extra_assumptions = 0 (reflexivity) |
-| `BB_extra_one` | Lemma | BB_extra_assumptions = 1 (reflexivity) |
-| `occam_prefers_PH_over_BB` | Lemma | PH_extra < BB_extra (lia): Оккам выбирает PH над BB |
-| `occam_prefers_PH_over_TwoNail` | Lemma | PH_extra < TwoNail_extra (lia): Оккам выбирает PH над TwoNail |
-| `PH_is_minimal` | Lemma | ★ forall n:NailedSet, extra(PH)<=extra(n) (destruct по 3 случаям) |
-| `natural_nail_is_PH_unused_premise` | Lemma | S_0==0 -> natural_nail=PH (импликация-связка, посылка не используется) |
-| `assigned_ph_zero_and_S_0_zero` | Lemma | PH_extra=0 /\ S_0==0: PH ничего не требует сверх нулевого старта |
-| `assigned_bb_one_and_ph_lt_bb` | Lemma | BB_extra=1 /\ PH_extra<BB_extra: BB требует постулата флуктуации |
-
-**Key lemmas (deep):**
-
-- **`PH_is_minimal`** - Единственная универсально-квантифицированная лемма файла: для ЛЮБОГО nailed-set число доп-допущений PH не больше. Доказана исчерпывающим destruct n; simpl; lia по трём конструкторам — то есть это свойство ВРУЧНУЮ присвоенной функции extra_assumptions (0/1/2 в NailedSets.v), а не выведенная мера сложности. Несёт оккамовский вывод 'PH победитель', но опирается на постулированную нумерологию допущений. _(occam, minimality, exhaustive-destruct)_
-- **`natural_nail_is_PH_unused_premise`** - Заявленная сердцевина — 'нулевой старт влечёт PH' — но доказательство intros _; reflexivity: посылка S_0==0 ОТБРАСЫВАЕТСЯ, natural_nail=PH верно по определению независимо. Импликация риторическая, а не логически нагруженная; честный статус — связка-наблюдение, не теорема о следовании. _(framing, vacuous-hypothesis, honesty-flag)_
-
-**Uniqueness - score 1 (exposition).** ToS-обрамление космологического Past Hypothesis: низкоэнтропийное начало = старт процесса различения с S_0=0, поэтому PH оккамовски минимален (0 доп-допущений против 1 у BB, 2 у TwoNail).
-> _Caveat:_ Past Hypothesis vs Boltzmann Brain + бритва Оккама — классическая дискуссия (Albert, Carroll). Числа допущений 0/1/2 ПОСТУЛИРОВАНЫ вручную (NailedSets.extra_assumptions), не выведены; S_0=0 — определение, не результат. natural_nail_is_PH_unused_premise игнорирует свою посылку (intros _). Только обрамление.
-
----
-
 ## #1238 - `src/stdlib/DoublyStochastic.v` - score 2 (methods)
 
 **The 2x2 symmetric mixing kernel T(p)=[[1-p,p],[p,1-p]] is doubly stochastic (ring on {0,1})**
@@ -4321,7 +4133,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Mixing moves toward 1/2 and (Pade-)entropy rises: concrete majorization/Schur instances over Q**
 
 - **Topic.** Defines the mixing step apply_T t a=(1-t)a+t(1-a) and a Pade-based pseudo-entropy S2, then checks at sampled rationals that mixing pulls a toward 1/2 (majorization) and raises S2 (Schur-concavity), with the maximum at a=1/2.
-- **Role.** Top of the mixing half: imports DoublyStochastic (apply_T mirrors T's off-diagonal action; T_distinction_matches links them). By the code on 2026-12-26: imported by foundation.DoublyStochasticForkBridge, physics.BornRuleFromUnitarity, MixingGeneral, SecondLaw and stdlib.foundations.SecondLawGrandSynthesis.
+- **Role.** Top of the mixing half: imports DoublyStochastic (apply_T mirrors T's off-diagonal action; T_distinction_matches links them). By the code on 2026-12-26: imported by foundation.DoublyStochasticForkBridge, physics.BornRuleFromUnitarity, MixingGeneral, SecondLaw and stdlib.foundations.SecondLawGrandSynthesis. By the code on 2027-01-01: BornRuleFromUnitarity.v, SecondLawGrandSynthesis.v, named in this record, were removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.DoublyStochastic
 - **E/R/R.** _Elements:_ оператор перемешивания apply_T t a; паде-логарифм ln_pade x=2(x-1)/(x+1); псевдо-энтропия S2 a = -(a*ln_pade a + (1-a)*ln_pade(1-a)). _Roles:_ мажоризация = роль 'движение к равномерному 1/2'; вогнутость Шура = роль 'энтропия растёт при перемешивании'; a=1/2 = роль 'максимум/неподвижная точка'. _Rules:_ apply_T t (1/2)==1/2 (неподвижная точка, ring); на выборочных точках apply_T тянет к 1/2 и S2 возрастает; S2(a)<S2(1/2) для a=3/4,9/10,7/12 (vm_compute). _P4:_ общая вогнутость требовала бы континуума/анализа (бесконечный квантор по a) — здесь СЪУЖЕНО до конечного набора рациональных точек, проверяемых vm_compute: Element-сторона. ln заменён конечной паде-дробью, чтобы остаться в Q — финитизация трансцендентной функции до рациональной аппроксимации.
@@ -4366,57 +4178,12 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1240 - `src/stdlib/foundations/NailedSets.v` - score 1 (exposition)
-
-**Three 'nailed sets' (Boltzmann Brain / Past Hypothesis / Two-nail) as a 3-element enum + Occam count**
-
-- **Topic.** Defines the inductive NailedSet (BB_nail | PH_nail | TwoNail) — three interpretations of a symmetric process sharing one kernel — with decidable equality, distinctness, and an Occam 'extra assumptions' count (BB=1, PH=0, TwoNail=2).
-- **Role.** Root of the foundations sub-tower. Self-contained (only QArith). Supplies the NailedSet type, extra_assumptions, and distinctness lemmas. Imported by DistinctionPrior and SecondLawGrandSynthesis.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia Lqa
-- **E/R/R.** _Elements:_ индуктивный тип NailedSet с тремя конструкторами BB_nail/PH_nail/TwoNail; функция extra_assumptions:NailedSet->nat (1/0/2). _Roles:_ три набора = три интерпретации-роли одного симметричного процесса (флуктуация / низкоэнтропийный старт / двусторонние краевые условия); nail_true_prop = роль 'общее ядро'. _Rules:_ попарная различимость (discriminate); decidable equality (decide equality); исчерпание тремя случаями (nailed_set_cases); раздача допущений 1/0/2; Оккам предпочитает PH (lia). _P4:_ конечный перечислимый тип (ровно 3 конструктора): различимость, разрешимость равенства и исчерпание случаев — всё закрывается прямым перебором, чистая Element-сторона (конечная актуальность). nail_true_prop := True — заглушка-роль, реального ядра тут нет (оно в DoublyStochastic).
-- **Classical counterpart.** The cosmological menu of boundary-condition hypotheses for the arrow of time — Past Hypothesis (low-entropy initial state), Boltzmann Brain (fluctuation from equilibrium), and two-time boundary conditions (e.g. Gold/Aharonov-Bergmann-Lebowitz) — ranked by Occam's razor. NEW is only the encoding as a 3-constructor enum with a hand-assigned extra_assumptions count 1/0/2; no cosmology is derived.
-- **Tags.** arrow-of-time, boltzmann-brain, past-hypothesis, occam, enum-type, decidable-eq, toy-model, True-stub
-
-**Lemmas (18):**
-
-| name | kind | role |
-|---|---|---|
-| `NailedSet` | Inductive | ★ тип из трёх конструкторов: BB_nail \| PH_nail \| TwoNail |
-| `bb_example` | Definition | пример := BB_nail |
-| `ph_example` | Definition | пример := PH_nail |
-| `two_nail_example` | Definition | пример := TwoNail |
-| `bb_not_ph` | Lemma | BB_nail <> PH_nail (discriminate) |
-| `bb_not_two` | Lemma | BB_nail <> TwoNail |
-| `ph_not_two` | Lemma | PH_nail <> TwoNail |
-| `nailed_set_dec` | Lemma | разрешимое равенство {x=y}+{x<>y} (decide equality) |
-| `nailed_set_cases` | Lemma | исчерпание: x=BB \/ x=PH \/ x=TwoNail |
-| `nail_true_prop` | Definition | предикат-заглушка := True (все используют 'одно ядро') |
-| `nail_true_bb` | Lemma | nail_true_prop BB_nail (exact I) |
-| `nail_true_ph` | Lemma | nail_true_prop PH_nail |
-| `nail_true_two` | Lemma | nail_true_prop TwoNail |
-| `extra_assumptions` | Definition | ★ счётчик допущений Оккама: BB=1, PH=0, TwoNail=2 |
-| `assigned_count_ph_0` | Lemma | extra(PH)=0 (reflexivity) |
-| `occam_bb_needs_one` | Lemma | extra(BB)=1 |
-| `occam_two_needs_two` | Lemma | extra(TwoNail)=2 |
-| `occam_prefers_PH` | Lemma | extra(PH) < extra(BB) (simpl; lia) |
-
-**Key lemmas (deep):**
-
-- **`extra_assumptions`** - Несущее определение всего обоснования 'PH победитель': функция, вручную присваивающая BB->1, PH->0, TwoNail->2. Вся оккамовская иерархия (здесь и в DistinctionPrior) опирается на ЭТИ постулированные числа — они не выведены из информационной меры или из числа краевых условий, а вписаны. Честный статус: кодировка интуиции, а не доказанная сложность. _(occam, posited-count, load-bearing-definition)_
-- **`nail_true_prop`** - nail_true_prop n := True, и три леммы same_kernel_* доказаны exact I. Это пустая заглушка: утверждение 'все три интерпретации делят одно ядро' не имеет здесь содержания (само ядро T живёт в DoublyStochastic и сюда не импортируется). Маркер недоформализованной связи, не теорема. _(placeholder, True-stub, honesty-flag)_
-
-**Uniqueness - score 1 (exposition).** Три космологические интерпретации стрелы времени (Boltzmann Brain / Past Hypothesis / two-nail) закодированы как 3-конструкторный тип с разрешимым равенством и оккамовским счётчиком допущений (PH минимален).
-> _Caveat:_ Меню краевых гипотез (PH / BB / двусторонние) + Оккам — классическая космология (Carroll, Albrecht-Sorbo, Gold/ABL); числа допущений 1/0/2 ПОСТУЛИРОВАНЫ вручную, ничего не выведено. nail_true_prop:=True — пустая заглушка (одно True-выражение, не настоящая инвариантность ядра). Чистая экспозиция/кодировка.
-
----
-
 ## #1242 - `src/stdlib/SecondLaw.v` - score 2 (methods)
 
 **Second law from doubly-stochastic mixing: entropy non-decrease, verified on concrete rational points**
 
 - **Topic.** Verifies the second law S2(a) <= S2(apply_T t a) on a handful of concrete rationals (a=3/4, 9/10, 2/3, 7/10), shows two-step iteration strictly increases the (Pade-approximated) binary entropy S2, and that S2(1/2) is the maximum, with 'no Past Hypothesis needed' for any a > 1/2.
-- **Role.** Concrete instance layer over MajorizationSchur (apply_T, S2 = -(a*ln_pade a + (1-a)*ln_pade(1-a))) and DoublyStochastic (T_distinction). Imported by SecondLawGrandSynthesis.v as Step-3/4 building blocks.
+- **Role.** Concrete instance layer over MajorizationSchur (apply_T, S2 = -(a*ln_pade a + (1-a)*ln_pade(1-a))) and DoublyStochastic (T_distinction). Imported by SecondLawGrandSynthesis.v as Step-3/4 building blocks. By the code on 2027-01-01: SecondLawGrandSynthesis.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch; no file imports this one now.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.DoublyStochastic; ToS: stdlib.MajorizationSchur
 - **E/R/R.** _Elements:_ конкретные рациональные вероятности a (3/4, 9/10, 2/3, 7/10, 7/12); смешивающий оператор apply_T t a = (1-t)a + t(1-a); бинарная энтропия S2 на ln_pade. _Roles:_ apply_T = правило перемешивания к равновесию (L5-движение к 1/2); S2 = монотон-функционал (Роль-мера беспорядка); 1/2 = точка-аттрактор (максимум). _Rules:_ для a>1/2 один шаг apply_T увеличивает S2; итерация увеличивает дальше (транзитивно); S2(1/2) строго максимальна; всё проверяется vm_compute на конкретных дробях. _P4:_ 'второй закон' здесь — НЕ универсальная теорема, а конечный набор vm_compute-проверок на отдельных рациональных точках (Element-инстансы); общий ∀a>1/2-факт не доказан — типичная финитная актуализация вместо предельного утверждения.
@@ -4448,42 +4215,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Конкретно-рациональная проверка второго закона: на нескольких точках a>1/2 смешивание doubly-stochastic ядром не убывает (Паде-)энтропию S2, итерация строго растит её, максимум в 1/2 — и для этого не нужна гипотеза прошлого.
 > _Caveat:_ НЕ общая теорема: только ~6 точек через vm_compute, ∀a не доказан. S2 на ln_pade (приближение логарифма), значит это аппроксимированная, а не настоящая энтропия Шеннона. Классический факт (бистохастика ⇒ мажоризация ⇒ рост энтропии, Шур-вогнутость) известен; ново лишь оформление в Q. Заголовка с числом Qed нет.
-
----
-
-## #1243 - `src/stdlib/foundations/SecondLawGrandSynthesis.v` - score 2 (methods)
-
-**Grand synthesis: arrow of time as a 7-step chain from L1 symmetry to entropy increase (concrete)**
-
-- **Topic.** Assembles the whole foundations/ thermodynamics thread into a 7-step chain (T doubly stochastic -> mixing toward uniform -> entropy up -> max at equilibrium -> PH needs 0 assumptions -> iteration -> grand theorem) and a final 'arrow_of_time_from_symmetry' theorem deriving entropy non-decrease from the symmetric kernel.
-- **Role.** Top capstone of the foundations/ second-law cluster. Imports NailedSets, DistinctionPrior, DoublyStochastic, MajorizationSchur, SecondLaw — re-exports their facts as one narrative. Terminal node; nothing imports it.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lia Lqa; ToS: stdlib.foundations.NailedSets; ToS: stdlib.foundations.DistinctionPrior; ToS: stdlib.DoublyStochastic; ToS: stdlib.MajorizationSchur; ToS: stdlib.SecondLaw
-- **E/R/R.** _Elements:_ симметричный ядр T_distinction p i j; смешивающий apply_T; энтропия S2 (на ln_pade); нейл-выбор natural_nail = PH_nail. _Roles:_ семь шагов = роли в нарративной цепи (стохастичность -> мажоризация -> рост энтропии -> равновесие -> Оккам -> итерация -> синтез); L1-симметрия ядра = корневая Роль-инвариант. _Rules:_ T дважды стохастичен и симметричен; смешивание движет к 1/2; S2 растёт; PH=0 посылок и есть natural_nail; финальные теоремы конъюнктят это. _P4:_ 'стрела времени из симметрии' собрана из конечного набора vm_compute-инстансов + переносов уже доказанных ∀p-фактов о ядре; глобальное направление времени НЕ выводится — это конечная актуализация (Element), оформленная как цепочка.
-- **Classical counterpart.** Same as SecondLaw.v — the bistochastic / majorization route to the Second Law and the Past-Hypothesis discussion. NEW is ONLY the explicit 7-step narrative chaining (L1 symmetry -> ... -> arrow of time) and the two grand conjunction theorems; mathematically it re-exports facts already proved in DoublyStochastic/MajorizationSchur/SecondLaw, with the entropy steps still ln_pade-based and instance-only.
-- **Tags.** thermodynamics, second-law, arrow-of-time, synthesis, capstone, majorization, over-branding, pade-approx
-
-**Lemmas (9):**
-
-| name | kind | role |
-|---|---|---|
-| `synthesis_step1_doubly_stochastic` | Lemma | T_distinction дважды стохастичен: строка и столбец суммируются в 1 (перенос T_row0_sum/T_col0_sum) |
-| `synthesis_step2_majorization` | Lemma | apply_T(1/3)(3/4) лежит строго между 1/2 и 3/4 (движение к равновесию) |
-| `synthesis_step3_entropy_increase` | Lemma | S2(3/4) < S2(apply_T(1/3)(3/4)) (рост энтропии, vm_compute) |
-| `synthesis_step4_equilibrium` | Lemma | S2(3/4) < S2(1/2) и S2(7/12) < S2(1/2) (максимум в 1/2) |
-| `synthesis_step5_no_PH` | Lemma | natural_nail = PH_nail и PH_extra_assumptions = 0 (PH не требует посылок) |
-| `synthesis_step6_occam` | Lemma | extra_assumptions PH <= BB и <= TwoNail (Оккам) |
-| `synthesis_step7_iterated` | Lemma | две итерации S2 строго растут (S2(3/4)<S2(T)<S2(T(T))) |
-| `second_law_grand_synthesis` | Theorem | ★ гранд-теорема: симметрия ∀p ∧ дв.стохастичность ∀p ∧ рост энтропии (конкр.) ∧ максимум 1/2 ∧ natural_nail=PH |
-| `arrow_of_time_from_symmetry` | Theorem | ★ симметрия ядра ∀p,i,j<2 ∧ S2 не убывает на двух конкретных точках — 'стрела из L1-симметрии' |
-
-**Key lemmas (deep):**
-
-- **`arrow_of_time_from_symmetry`** - Идейный финал: конъюнкция (1) ∀p,i,j<2 T_distinction p i j == T_distinction p j i (настоящий ∀-факт, через T_symmetric) и (2) S2 не убывает на двух конкретных точках (3/4, 9/10). Тезис 'стрела времени вытекает из L1-симметрии' держится на части (1), которая универсальна, НО часть (2) — лишь два vm_compute-инстанса, так что 'не-убывание энтропии' не доказано в общности. Сильная риторика ('arrow of time'), слабая квантификация второй половины — over-branding-риск. _(arrow-of-time, symmetry, capstone, over-branding, mixed-quantification)_
-- **`second_law_grand_synthesis`** - Главная конъюнкция-капстоун из пяти пунктов; первые два (симметрия, дв.стохастичность) — настоящие ∀p (доказаны ring/exact из DoublyStochastic), а 'рост энтропии' и 'равновесие-максимум' — конкретные vm_compute на 3/4. Чистая ре-упаковка SecondLaw + DoublyStochastic в один объект; 0 нового содержания, ценность = единый нарратив. Тот же honesty-зазор: смесь ∀-фактов и точечных инстансов под одной 'grand'-вывеской. _(synthesis, second-law, capstone, repackaging)_
-
-**Uniqueness - score 2 (methods).** Капстоун-нарратив: 'стрела времени' собрана в 7 шагов и две гранд-теоремы, где симметрия и двойная стохастичность ядра доказаны ∀p, а монотонный рост энтропии демонстрируется на конкретных рациональных точках.
-> _Caveat:_ Чистая ре-упаковка (0 нового). Зазор честности: вывеска 'arrow of time / grand / second law', но рост энтропии — точечные vm_compute, ∀a НЕ доказан, S2 на ln_pade (приближение). Бистохастика⇒мажоризация⇒рост энтропии классична. STATUS-заголовка с числом Qed нет; over-branding во второй половине arrow_of_time_from_symmetry.
 
 ---
 
@@ -4676,78 +4407,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 1 (exposition).** Объявляет факторизованную статсумму Z=Z_gauge*Z_grav и доказывает её положительность (произведение положительных) плюс одно рациональное планковское больцмановское значение =1.
 > _Caveat:_ OVER-BRANDING: имя 'GaugeGravityQG / gauge_gravity_unified' обещает квантовую гравитацию, но доказано лишь 0<a->0<b->0<a*b и одно конкретное число (делегировано QGPathIntegral.v). Никакой физики гравитации, калибровки или backreaction здесь не установлено. DRIFT: gg_qg_count := 5, фактических Qed = 4.
-
----
-
-## #1249 - `src/stdlib/GaugeOSClosure.v` - score 0 (infrastructure)
-
-**Aggregator: re-exports OS1/OS2/OS3 'proved' props + the lattice mass-gap value 289/384**
-
-- **Topic.** Restates the three Osterwalder-Schrader closure propositions and a positive mass gap by exact-delegation to imported theorems; bundles them as gauge_os_strengthened (OS1/\OS2/\OS3) and gauge_nine_gaps (one gap, positive and == 289/384).
-- **Role.** Pure re-export / closure layer over the OS and gauge proof modules. Imports stdlib.OS1Closure/OS2Closure/OS3Closure and gauge.TransferMatrixProof/ProofClosure/CorrelationProof/FormalAnalytic/FormalTempered/FormalSO4; TheoremBundle is not imported. Adds no own content; exists to surface a single 'gauge OS strengthened' fact. No downstream reuse observed.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith_base, Lia, Lqa; ToS: stdlib.OS1Closure; ToS: stdlib.OS2Closure; ToS: stdlib.OS3Closure; ToS: gauge.TransferMatrixProof; ToS: gauge.ProofClosure; ToS: gauge.CorrelationProof; ToS: gauge.FormalAnalytic; ToS: gauge.FormalTempered; ToS: gauge.FormalSO4
-- **E/R/R.** _Elements:_ конкретные результаты OS (os*_proved Prop) и численное значение щели matrix_mass_gap 1 1 0 = 289/384 (Q). _Roles:_ OS1/OS2/OS3 = роли-аксиомы реконструкции (аналитичность / регулярность / ковариантность); щель массы = роль-инвариант спектра. _Rules:_ правило: каждый локальный результат = exact-делегат уже доказанной теоремы; свод = конъюнкция трёх OS. _P4:_ значение щели рационально и конкретно (289/384, P4) — вычислено на конечной решётке трансфер-матрицы; OS-результаты — суждения о конечно-усечённых объектах, не о полном континуальном пределе.
-- **Classical counterpart.** The Osterwalder-Schrader axioms (OS1 analyticity, OS2 regularity, OS3 Euclidean covariance) are the standard reconstruction conditions for a Euclidean QFT, and a positive spectral mass gap is the Yang-Mills Millennium target. Here NOTHING new is proved: the file is an aggregator that re-exports already-proved propositions os1_small_facts_hold/os2_toy_facts_hold/os3_toy_facts_hold (from OS{1,2,3}Closure.v) and a concrete lattice transfer-matrix gap value 289/384 (from gauge/ProofClosure.v).
-- **Tags.** gauge, osterwalder-schrader, mass-gap, re-export, aggregator, over-branding, infrastructure
-
-**Lemmas (12):**
-
-| name | kind | role |
-|---|---|---|
-| `gauge_covariance` | Theorem | OS3-ковариантность (делегат os3_toy_facts_hold) |
-| `gauge_analyticity` | Theorem | OS1-аналитичность (делегат os1_small_facts_hold) |
-| `gauge_regularity` | Theorem | OS2-регулярность (делегат os2_toy_facts_hold) |
-| `gauge_os_strengthened` | Theorem | ★ конъюнкция OS1 /\ OS2 /\ OS3 (свод аксиом реконструкции) |
-| `gauge_gap` | Theorem | 0 < matrix_mass_gap 1 1 0 (положительность щели; делегат) |
-| `gauge_gap_value` | Theorem | matrix_mass_gap 1 1 0 == 289/384 (конкретное значение; делегат) |
-| `gauge_nine_gaps` | Theorem | положительность + значение ОДНОЙ щели (имя 'nine' вводит в заблуждение) |
-| `gauge_os1_real` | Theorem |  |
-| `gauge_os2_real` | Theorem |  |
-| `gauge_os3_real` | Theorem |  |
-| `gauge_os_real_bundle` | Theorem |  |
-| `gauge_os_count` | Definition | счётчик := 8 (НЕ совпадает с фактическими 7 Qed; см. notes) |
-
-**Key lemmas (deep):**
-
-- **`gauge_os_strengthened`** - Главный 'продукт' файла: OS1 /\ OS2 /\ OS3 одной конъюнкцией. Все три конъюнкта — exact os1_small_facts_hold / os2_toy_facts_hold / os3_toy_facts_hold, импортированные из OS{1,2,3}Closure.v; здесь не доказано НИЧЕГО нового. Честность требует подчеркнуть: эти 'os*_proved' — конкретные ослабленные пропозиции (напр. os1 = аналитичность полиномов + рост степенной лестницы + один положительный Бессель), а НЕ полные континуальные OS-аксиомы Янга-Миллса. _(re-export, osterwalder-schrader, aggregator, conditional)_
-- **`gauge_nine_gaps`** - Имя обещает 'все девять щелей', но утверждение содержит ровно ОДНУ щель matrix_mass_gap 1 1 0: её положительность и значение 289/384. Это конкретный собственный зазор трансфер-матрицы на малой решётке (точная Q-арифметика), не доказательство континуальной массовой щели и не девять разных значений. Явный случай over-branding в имени. _(over-branding, mass-gap, lattice, concrete)_
-
-**Uniqueness - score 0 (infrastructure).** Слой-агрегатор: переэкспортирует уже доказанные OS1/OS2/OS3-пропозиции и одно рациональное значение решёточной щели 289/384, собирая их в конъюнкцию 'gauge OS strengthened'.
-> _Caveat:_ 0 нового содержания — все 7 теорем суть exact-делегаты импортов (OS{1,2,3}Closure, gauge/ProofClosure). OVER-BRANDING: 'gauge_nine_gaps' утверждает ОДНУ щель, не девять; OS*_proved — ослабленные конкретные пропозиции, НЕ полные континуальные аксиомы реконструкции/массовая щель ЯМ. DRIFT: gauge_os_count := 8, фактических Qed = 7.
-
----
-
-## #1250 - `src/stdlib/GaugeRemainingClosure.v` - score 0 (infrastructure)
-
-**Aggregator: gap_ratio in (0,1) at two beta + mass-gap values 1/24, 289/384 + one ring identity**
-
-- **Topic.** Re-exports gap_ratio positivity/<1 (beta=1,2), the concrete mass-gap value matrix_mass_gap 1 2 0 == 1/24 and both gaps positive, and the literal gap_ratio values 47/336, 11/12; the sole self-contained proof is gauge_3x3_gap: (16/9)-(3/2)==5/18 by ring.
-- **Role.** Companion closure layer to GaugeOSClosure.v, mopping up the 'remaining' gauge facts (RG contraction, beta=2 gap, ratio values). Imports stdlib.TheoremBundle and gauge.CharacterTransfer/ExactMassGap/GapRatio/TransferMatrixProof/ProofClosure. Adds essentially no own content; no downstream reuse observed.
-- **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.TheoremBundle; ToS: gauge.CharacterTransfer ExactMassGap GapRatio TransferMatrixProof ProofClosure
-- **E/R/R.** _Elements:_ рациональные значения щелей (1/24, 289/384) и отношений gap_ratio (47/336, 11/12) при beta=1,2; конкретный 3x3-зазор. _Roles:_ gap_ratio как роль-инвариант RG-сжатия (0<r<1); положительность щели = роль-инвариант спектра. _Rules:_ правило: каждый факт = exact-делегат импортированной теоремы; единственная собственная — ring-тождество (16/9)-(3/2)==5/18. _P4:_ все значения рациональны и конкретны (P4): отношения и щели вычислены на конечных решётках; 'RG увеличивает beta' выражено через 0<gap_ratio<1 для двух точек, не как общий поток.
-- **Classical counterpart.** Concerns the lattice-gauge / RG picture of the Yang-Mills mass gap: a gap ratio in (0,1) (RG 'contraction'), concrete transfer-matrix mass-gap values at two beta, and a tiny ring identity for a 3x3 eigenvalue gap. Standard lattice QFT bookkeeping; all the substantive facts are imported (gauge/GapRatio, ExactMassGap, TransferMatrixProof, ProofClosure). The only thing proved in-file is the rational identity (16/9)-(3/2)==5/18 by ring.
-- **Tags.** gauge, mass-gap, rg-flow, gap-ratio, re-export, aggregator, infrastructure
-
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `gauge_beta_increases` | Theorem | 0<gap_ratio<1 при beta=1 и beta=2 (RG-сжатие; делегаты) |
-| `gauge_3x3_gap` | Theorem | ★ единственная собственная: (16/9)-(3/2) == 5/18 (ring) |
-| `gauge_gap_beta2` | Theorem | matrix_mass_gap 1 2 0 == 1/24 (значение при beta=2; делегат) |
-| `gauge_both_gaps` | Theorem | обе щели (beta=1,2) положительны (делегаты) |
-| `gauge_ratio_values` | Theorem | gap_ratio 1 == 47/336 /\ gap_ratio 2 == 11/12 (делегаты) |
-| `gauge_remaining_count` | Definition | счётчик := 6 (НЕ совпадает с фактическими 5 Qed; см. notes) |
-
-**Key lemmas (deep):**
-
-- **`gauge_3x3_gap`** - Единственная теорема, доказанная В ЭТОМ файле своими силами: рациональное тождество (16/9)-(3/2)==5/18 тактикой ring. Представляет 'зазор собственных значений 3x3 при K=8' как разность двух конкретных рациональных чисел. Тривиальная арифметика; остальное содержание файла — exact-делегаты gauge/-модулей. _(ring-identity, eigenvalue-gap, rational, concrete)_
-- **`gauge_beta_increases`** - Заявка 'RG увеличивает beta' свёрнута в 0<gap_ratio<1 для beta=1 и beta=2 — четыре импортированных факта (gap_ratio_pos/lt1 для двух точек) одной конъюнкцией. Это два пункта данных RG-сжатия, а НЕ доказательство монотонного потока; всё делегировано gauge/GapRatio. Честно как bookkeeping, не как теорема о RG. _(re-export, rg-flow, conditional, two-points)_
-
-**Uniqueness - score 0 (infrastructure).** Слой-агрегатор 'оставшихся' калибровочных фактов: gap_ratio в (0,1) при двух beta, значения щелей 1/24 и 289/384 и отношений 47/336, 11/12, плюс одно собственное ring-тождество (16/9)-(3/2)==5/18.
-> _Caveat:_ Почти 0 нового: 4 из 5 теорем — exact-делегаты импортов (gauge/GapRatio, ExactMassGap, TransferMatrixProof, ProofClosure); собственно доказано лишь тривиальное рациональное тождество ring. 'RG-сжатие' = две точки данных, НЕ общий поток; щели — конкретные решёточные значения, НЕ континуальная массовая щель ЯМ. DRIFT: gauge_remaining_count := 6, фактических Qed = 5.
 
 ---
 
@@ -5320,111 +4979,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1270 - `src/stdlib/graph/AndersonModel.v` - score 1 (exposition)
-
-**Anderson localization (1D) over Q: phase classifier, length ~ 1/W^2, and a 5-mechanism gap table**
-
-- **Topic.** A small applied module: classifies the 1D Anderson model into Extended (W<=0) vs Localized (W>0) phases, gives a rational localization-length surrogate loc_length = 4/W^2, and tabulates 'typical gap' values for five physical mechanisms (QCD/BCS/graphene/hydrogen/Anderson) with ordering lemmas, all over exact Q.
-- **Role.** Leaf applied file in the graph/ subdir (Anderson tight-binding on a lattice graph). Imports only Stdlib QArith/Qabs/Lia/ZArith/Lra (NOT From ToS — bare Require Import, no ToS dependency). Self-contained; nothing reuses it.
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia ZArith Lra
-- **E/R/R.** _Elements:_ сила беспорядка W (Q); длина локализации loc_length_approx = 4/W^2; типовые щели пяти механизмов (Q-числа). _Roles:_ W -> классификатор фазы (Qle_bool W 0 -> Extended/Localized); 1/W^2 -> длина локализации; механизм -> ярлык щели; tridiag -> общая структура гамильтониана. _Rules:_ все 1D состояния локализуются при W>0 (classify=Localized); длина ~ 1/W^2 (loc_length 4/W^2); упорядочение щелей BCS < Anderson < Graphene < Hydrogen < QCD. _P4:_ это КОНКРЕТНЫЕ рациональные ИНСТАНСЫ, не физические теоремы: 'все 1D локализуются' закодировано как булев тест classify_anderson, а не доказано из гамильтониана; loc_length=4/W^2 — выбранная формула-суррогат; константа 4, значения щелей (938 МэВ и т.д.) — табличные входы (Element), без вывода.
-- **Classical counterpart.** Локализация Андерсона (1958): в 1D неупорядоченной решётке все собственные состояния локализованы при любом W>0, длина локализации xi ~ 1/W^2 в слабом беспорядке. NEW здесь — ничего по существу: локализация закодирована как булев ярлык, длина = выбранная формула 4/W^2 на конкретных W, щели пяти механизмов — табличные значения; ни локализация, ни масштаб 1/W^2 не выведены из спектральной/трансфер-матричной теории.
-- **Tags.** anderson-localization, condensed-matter, gap-table, tight-binding, instance, over-branding, Q-exact, exposition
-- **Notes.** No STATUS header (only a 3-line E/R/R comment, no Qed claim), so no header/actual Qed drift to flag; actual = 17 Qed. Uses bare `Require Import` (Stdlib only), NOT `From ToS` — fully self-contained, no ToS dependency despite living under src/stdlib/graph/.
-
-**Lemmas (23):**
-
-| name | kind | role |
-|---|---|---|
-| `AndersonPhase` | Inductive | фаза: Extended \| Localized |
-| `classify_anderson` | Definition | W<=0 -> Extended, иначе Localized (Qle_bool) |
-| `clean_extended` | Lemma | classify_anderson 0 = Extended |
-| `disordered_localized` | Lemma | classify_anderson 1 = Localized |
-| `any_disorder` | Lemma | classify_anderson (1/1000) = Localized (любой беспорядок локализует) |
-| `loc_length_approx` | Definition | W<=0 -> 0, иначе 4/W^2 (суррогат длины локализации) |
-| `loc_small` | Lemma | loc_length_approx (1/10) == 400 |
-| `loc_large` | Lemma | loc_length_approx 2 == 1 |
-| `loc_decreases` | Lemma | loc_length 2 < loc_length (1/10) (больше беспорядка -> короче) |
-| `loc_monotone` | Lemma | loc_length 1 < loc_length (1/2) |
-| `GapMechanism` | Inductive | механизм щели: QCD\|BCS\|Graphene\|Hydrogen\|Anderson |
-| `mechanism_uses_tridiag` | Definition | тривиально true для всех (общая трёхдиаг. структура) |
-| `all_tridiag` | Lemma | все механизмы используют трёхдиагональ (= true) |
-| `mechanism_gap` | Definition | табличная щель: QCD 938, BCS 1/1000, Graphene 26/100, Hydrogen 136/10, Anderson 1/10 |
-| `qcd_largest_gap` | Lemma | у QCD наибольшая щель |
-| `bcs_smallest_gap` | Lemma | у BCS наименьшая щель |
-| `loc_length_concrete_1` | Lemma | loc_length_approx 1 == 4 |
-| `loc_length_concrete_3` | Lemma | loc_length_approx 3 == 4/9 |
-| `extended_zero_length` | Lemma | loc_length_approx 0 == 0 (расширенная фаза) |
-| `loc_half` | Lemma | loc_length_approx (1/2) == 16 |
-| `five_mechanisms_count` | Lemma | механизмов ровно пять (полнота перечисления) |
-| `anderson_gap_between` | Lemma | BCS < Anderson < Graphene по щели |
-| `gap_ordering` | Lemma | ★ полный порядок щелей BCS < Anderson < Graphene < Hydrogen < QCD |
-
-**Key lemmas (deep):**
-
-- **`any_disorder`** - Несущий физический тезис файла (теорема Андерсона: в 1D любой ненулевой беспорядок локализует все состояния) закодирован ЧИСТО как булев классификатор: classify_anderson (1/1000) = Localized по vm_compute. Это НЕ доказательство локализации из гамильтониана/трансфер-матрицы — лишь определение, что положительное W помечается 'Localized'. Над-брендинг-риск: имя обещает физику, содержание = тавтология определения. _(anderson, localization, over-branding, instance)_
-- **`gap_ordering`** - Самая 'богатая' лемма: полная цепочка BCS(1 мэВ) < Anderson(0.1 эВ) < Graphene(0.26 эВ) < Hydrogen(13.6 эВ) < QCD(938 МэВ) по щели, закрытая repeat split + lia на табличных рациональных значениях. Числа — РУЧНЫЕ табличные входы (не выведены); лемма проверяет лишь их относительный порядок. Объединяющий слоган 'все из H = tridiag + diagonal' формализован тривиально (mechanism_uses_tridiag := true). _(gap-table, ordering, instance, tridiagonal)_
-
-**Uniqueness - score 1 (exposition).** Маленький прикладной модуль над точным Q: булев классификатор фаз Андерсона, рациональный суррогат длины локализации 4/W^2 и таблица типовых щелей пяти физических механизмов с леммами упорядочения.
-> _Caveat:_ Над-брендинг: 'все 1D локализуются' и 'длина ~ 1/W^2' НЕ доказаны из физики — это определение булева ярлыка и выбранная формула, проверенные на конкретных рациональных W. Значения щелей (938 МэВ, 13.6 эВ и т.д.) — ручные табличные входы, не выводы; 'все из tridiag' формализовано тривиально (:= true). Нет ToS-импортов и нет E/R/R STATUS-заголовка (только короткий комментарий).
-
----
-
-## #1276 - `src/stdlib/graph/GraphZoo.v` - score 1 (exposition)
-
-**Graph zoo: adjacency entries + posited spectral-gap ordering chain<cycle<...<complete**
-
-- **Topic.** Defines adjacency matrices for chain/complete/star graphs over Q and an ordered ladder of named 'spectral gaps' (hbar) for chain, cycle, ladder, Petersen, complete; proves edge counts, adjacency symmetry, no-self-loop, and the gap ordering. Most hbar values are hardcoded rationals, not eigenvalue computations.
-- **Role.** Leaf catalogue file in stdlib/graph/. Standalone (imports only QArith/Lia/ZArith); not imported by the other graph files. A descriptive 'zoo' table feeding the graph-foundation narrative (7-graphs / Anderson / propagator cluster).
-- **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia ZArith
-- **E/R/R.** _Elements:_ типы графов (цепь, полный, звезда, цикл, лестница, Петерсен) и их рёбра. _Roles:_ матрица смежности *_adj — структурная роль; число рёбер и спектральная щель hbar — числовые роли-метки графа. _Rules:_ симметрия adj и отсутствие петель (adj i i = 0); порядок hbar_chain < hbar_cycle < hbar_ladder < hbar_petersen < hbar_complete 8. _P4:_ конечные конкретные графы (K=8) — Element: всё разрешимо vm_compute. Спектральная щель как ПРЕДЕЛ собственных значений была бы role-limit, но здесь она ОБХОДИТСЯ — щели заданы рациональными константами (94#100 и т.п.), а не вычислены; только hbar_complete=(K-1)/2 имеет формулу.
-- **Classical counterpart.** Spectral graph theory: the algebraic connectivity / spectral gap of the chain, cycle, complete (K_n gap = n/2 in suitable normalization), star, ladder and Petersen graphs (classical, e.g. Brouwer-Haemers). Here ONLY the adjacency entries and the complete-graph gap (K-1)/2 are genuinely computed; the other 'hbar' gaps are POSITED rational constants, not derived from eigenvalues.
-- **Tags.** graph, spectral-gap, adjacency, posited-constants, over-branding, exposition
-
-**Lemmas (27):**
-
-| name | kind | role |
-|---|---|---|
-| `chain_adj` | Definition | смежность цепи: 1 если \|i-j\|=1, иначе 0 |
-| `complete_adj` | Definition | смежность полного графа: 1 если i<>j, иначе 0 |
-| `star_adj` | Definition | смежность звезды: 1 только при ребре через центр 0 |
-| `chain_edges` | Definition | число рёбер цепи = K-1 (inject_Z) |
-| `complete_edges` | Definition | число рёбер полного графа = K(K-1)/2 |
-| `chain_8_edges` | Lemma | chain_edges 8 == 7 (vm_compute) |
-| `complete_8_edges` | Lemma | complete_edges 8 == 28 (vm_compute) |
-| `hbar_chain` | Definition | ПОСТУЛИРОВАННАЯ щель цепи = 94#100 (константа, не вычислена) |
-| `hbar_cycle` | Definition | ПОСТУЛИРОВАННАЯ щель цикла = 1 |
-| `hbar_complete` | Definition | щель полного графа = (K-1)/2 — единственная с формулой |
-| `hbar_star` | Definition | ПОСТУЛИРОВАННАЯ щель звезды = 132#100 |
-| `hbar_ladder` | Definition | ПОСТУЛИРОВАННАЯ щель лестницы = 131#100 |
-| `hbar_petersen` | Definition | ПОСТУЛИРОВАННАЯ щель Петерсена = 3#2 |
-| `complete_max_hbar` | Lemma | hbar_complete 8 == 7#2 (vm_compute) |
-| `complete_gt_chain` | Lemma | hbar_complete 8 > hbar_chain |
-| `complete_gt_cycle` | Lemma | hbar_complete 8 > hbar_cycle |
-| `hbar_ordering` | Lemma | ★ полный порядок щелей chain<cycle<ladder<petersen<complete 8 (сравнение констант) |
-| `chain_01` | Lemma | chain_adj 8 0 1 == 1 (соседи) |
-| `chain_02` | Lemma | chain_adj 8 0 2 == 0 (не соседи) |
-| `complete_01` | Lemma | complete_adj 8 0 1 == 1 |
-| `star_01` | Lemma | star_adj 8 0 1 == 1 (через центр) |
-| `star_12` | Lemma | star_adj 8 1 2 == 0 (минуя центр) |
-| `chain_symmetric` | Lemma | chain_adj K i j == chain_adj K j i (симметрия) |
-| `complete_symmetric` | Lemma | complete_adj симметрична |
-| `complete_no_self_loop` | Lemma | complete_adj K i i == 0 |
-| `chain_no_self_loop` | Lemma | chain_adj K i i == 0 |
-| `star_center_connects_all` | Lemma | звезда: центр 0 соединён со всеми j>0 |
-
-**Key lemmas (deep):**
-
-- **`hbar_ordering`** - Заявленный результат файла: спектральные щели графов упорядочены chain < cycle < ladder < petersen < complete. ЧЕСТНАЯ ОЦЕНКА: это сравнение ПОСТУЛИРОВАННЫХ рациональных констант (94#100, 1, 131#100, 3#2), а не вычисленных собственных значений — никакой матрицы adj в спектральном вычислении не участвует. Реально вычислена только hbar_complete=(K-1)/2 (= алгебраическая связность K_n при подходящей нормировке, классика). Остальные щели — табличные числа, доказательство = lia над константами. Это иллюстрация-наблюдение «плотнее граф — больше щель», а не спектральная теорема. _(spectral-gap, posited-constants, over-branding, ordering)_
-- **`chain_symmetric`** - Образцовая структурная лемма: симметрия матрицы смежности цепи через полный перебор случаев Nat.eqb. Вместе с complete_symmetric и *_no_self_loop составляет честное (и тривиальное) ядро файла — корректность кодировок графов. Это и есть реально доказанное содержание, в отличие от спектральных щелей. _(adjacency, symmetry, honest-core)_
-
-**Uniqueness - score 1 (exposition).** Каталог адjacency-матриц малых графов над Q с упорядоченной таблицей именованных спектральных щелей; иллюстрирует тезис «плотность графа растит спектральную щель».
-> _Caveat:_ Стандартная спектральная теория графов. ВАЖНО (овербрендинг): из шести 'hbar'-щелей пять — ПОСТУЛИРОВАННЫЕ рациональные константы, НЕ вычисленные из собственных значений; только hbar_complete=(K-1)/2 имеет вывод. hbar_ordering сравнивает заданные числа, а не спектры. Реально доказана лишь симметрия/отсутствие петель смежности (тривиально). Никакой связи с E/R/R-онтологией нет — E/R/R-заголовок декоративен.
-
----
-
 ## #1279 - `src/stdlib/GraphAlgorithms.v` - score 2 (methods)
 
 **Fuel-bounded BFS / DFS / topological-order check over the Graph data structure**
@@ -5486,7 +5040,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Cut sizes of small graphs (P4, C3, K4) via fold over fixed edge lists; min-cut instances**
 
 - **Topic.** Defines adjacency matrices and a cut_size functional (fold_left counting crossing edges) over explicit edge lists for P4, C3 and K4, then verifies concrete cut values: P4 min-cut 1, C3 cut 2, K4 singleton cut = degree 3, plus adjacency symmetry, edge counts and no-self-loops.
-- **Role.** Leaf demo file in stdlib/ root. Fully standalone (only QArith/List; does NOT import stdlib.Graph — defines its own adjacency/edge-list encodings). Companion to GraphAlgorithms/GraphZoo in the graph-foundation narrative; not reused.
+- **Role.** Leaf demo file in stdlib/ root. Fully standalone (only QArith/List; does NOT import stdlib.Graph — defines its own adjacency/edge-list encodings). Companion to GraphAlgorithms/GraphZoo in the graph-foundation narrative; not reused. By the code on 2027-01-01: GraphZoo.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith List
 - **E/R/R.** _Elements:_ графы P4, C3, K4 (списки рёбер + матрицы смежности), разрезы = индикаторы подмножеств вершин (S_0, S_01, ...). _Roles:_ cut_size — роль-метрика: число рёбер, пересекающих разрез (fold_left по рёбрам); матрица *_adj кодирует структуру. _Rules:_ min-cut = связность графа; одиночный разрез имеет размер = степень вершины; симметрия adj, отсутствие петель. _P4:_ конечные графы и конечные списки рёбер — чистый Element: cut_size считается vm_compute, все разрезы перебираемы. Это иллюстрация финитной разрешимости min-cut на малых экземплярах, не общая теорема о связности.
@@ -5674,7 +5228,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Propagator G_ij(K) = (M^K)_ij over Q: 2x2 matrix-power as a process (golden vs full shift)**
 
 - **Topic.** Defines a function-based 2x2 matrix over Q with its power mat2_pow, the propagator green M i j K = (M^K)_ij and a trace_process, then computes them on the golden (Fibonacci companion) and full-shift matrices: G_00 = Fibonacci, trace_golden = Lucas, trace_full = 2^n.
-- **Role.** ROOT of the stdlib 'Green's-function' mini-cluster (#1286-1290). Defines Mat2/mat2_mul/mat2_pow/green/golden/full_mat2 reused by GreenGauge, GreenPathIntegral, GreenResolvent, GreenSpectral. No imports beyond Stdlib QArith.
+- **Role.** ROOT of the stdlib 'Green's-function' mini-cluster (#1286-1290). Defines Mat2/mat2_mul/mat2_pow/green/golden/full_mat2 reused by GreenGauge, GreenPathIntegral, GreenResolvent, GreenSpectral. No imports beyond Stdlib QArith. By the code on 2027-01-01: GreenGauge.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa
 - **E/R/R.** _Elements:_ конкретные 2x2 матрицы над Q (golden, full_mat2, mat2_id); записи M i j; шаг K (nat). _Roles:_ green M i j K = амплитуда перехода i->j за K шагов = роль распространителя; trace_process = диагональная сумма; матрица = правило перехода. _Rules:_ mat2_pow M (S k) = mat2_mul M (mat2_pow M k) — степень = повтор умножения; green = (M^K)_ij. _P4:_ пропагатор за конечное K — чистый Element (vm_compute терминирует, конкретное Q-значение); 'all of physics = Green's functions' и предельное K->infty = role-limit/риторика, в файле НЕ формализованы.
@@ -5721,49 +5275,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Пропагатор как процесс: (M^K)_ij над Q в функциональной 2x2-форме, конкретно дающий Фибоначчи (G_00), Люка (trace) и 2^n (full) с машинной проверкой и различением двух динамик.
 > _Caveat:_ Всё классично: степень матрицы = счёт путей, golden = компаньон Фибоначчи, trace = Люка, full = 2^n. Ничего нового не доказано — только переобозначение в 'функцию Грина'. ОВЕР-БРЕНДИНГ: заголовок 'All of physics = Green's functions over Q' риторичен; файл проверяет ~10 конкретных Q-значений на двух 2x2-матрицах, никакой физики и никакого предела K->infty не формализовано.
-
----
-
-## #1287 - `src/stdlib/GreenGauge.v` - score 2 (methods)
-
-**Gauge correlator as ratio of Green's functions: C(K)=(lambda1/lambda0)^K, Z=trace, gap=1-C(1)**
-
-- **Topic.** In a diagonal (eigenbasis) transfer matrix, recasts the gauge two-point correlator as a ratio of diagonal Green's functions C(K)=(lambda1/lambda0)^K, the partition function as a weighted trace Z=lambda0^K+3*lambda1^K, and a linearized mass gap = 1-C(1); proves multiplicativity C(K+1)=C(1)*C(K) and K=0 base values.
-- **Role.** Bridges the stdlib Green's-function cluster to gauge theory. Imports stdlib.GreenFunction (Mat2) and gauge.CharacterTransfer (transfer_eigenvalue). By the code on 2026-12-26: imported by GreenSynthesis.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; stdlib.GreenFunction; gauge.CharacterTransfer
-- **E/R/R.** _Elements:_ собственные значения transfer_eigenvalue j beta M_trunc; nat-степень qpow_nat; диагональная transfer_as_mat2. _Roles:_ correlator_as_green_ratio = отношение диагональных функций Грина = роль наблюдаемой двухточечной; partition_as_trace = взвешенный след = роль статсуммы; gap_from_green = роль щели масс. _Rules:_ C(K)=(lambda1/lambda0)^K; C(K+1)=C(1)*C(K) (мультипликативность); Z=lambda0^K+3*lambda1^K; gap=1-C(1). _P4:_ корреляторы/статсумма при конкретном K — Element (термин. ring/simpl); -ln (истинная щель масс) лишь линейно приближено через 1-C(1), точный логарифм и предел K->infty НЕ формализованы (role-limit за кадром).
-- **Classical counterpart.** Классика трансфер-матричной КТП: двухточечная функция <O(0)O(K)> ~ (lambda1/lambda0)^K (отношение субдоминантного к доминантному собств. значению), статсумма Z=Tr(T^K)=sum_j (2j+1) lambda_j^K, массовая щель m=-ln(lambda1/lambda0). НОВОГО нет: переименование корреляторов/статсуммы в 'функции Грина'; gap взят как ЛИНЕЙНОЕ 1-C(1), а не настоящий -ln; собств. значения импортируются готовыми.
-- **Tags.** green-function, gauge, correlator, partition-function, transfer-matrix, mass-gap, element, over-branding
-
-**Lemmas (16):**
-
-| name | kind | role |
-|---|---|---|
-| `qpow_nat` | Fixpoint | Q в nat-степени (O->1, S k->q*...) |
-| `qpow_nat_0` | Lemma | q^0=1 |
-| `qpow_nat_1` | Lemma | q^1=q |
-| `transfer_as_mat2` | Definition | диагональная трансфер-матрица diag(lambda0,lambda1) как Mat2 |
-| `correlator_as_green_ratio` | Definition | ★ C(K)=(lambda1/lambda0)^K = отношение функций Грина |
-| `correlator_at_0` | Lemma | C(0)=1 всегда |
-| `correlator_at_1` | Lemma | C(1)=lambda1/lambda0 |
-| `partition_as_trace` | Definition | Z(K)=lambda0^K+3*lambda1^K (взвешенный след, J=1) |
-| `partition_at_0` | Lemma | Z(0)=1+3=4 (число спин-1 состояний) |
-| `partition_at_1` | Lemma | Z(1)=lambda0+3*lambda1 |
-| `gap_from_green` | Definition | щель = 1-C(1) (линейное приближение -ln) |
-| `gap_from_correlator` | Lemma | gap = 1 - lambda1/lambda0 |
-| `gauge_correlator_concrete` | Lemma | C(0)=1 при beta=1,M=0 |
-| `gauge_partition_concrete` | Lemma | Z(0)=4 при beta=1,M=0 |
-| `correlator_multiplicative` | Lemma | ★ C(K+1)=(lambda1/lambda0)*C(K) (мультипликативность диагонального трансфера) |
-| `gauge_is_green` | Theorem | сводка: C(0)=1, Z(0)=4, мультипликативность |
-
-**Key lemmas (deep):**
-
-- **`correlator_as_green_ratio`** - Содержательное ядро: gauge-двухточечная функция переписана как (lambda1/lambda0)^K — отношение диагональных функций Грина в собственном базисе. Это стандартный факт решёточной/трансфер-матричной КТП (корреляции спадают как (lambda_excited/lambda_0)^K), пере-обёрнутый в язык функций Грина. Опирается на transfer_eigenvalue из gauge.CharacterTransfer — собственные значения тут ВХОД, а не вывод. _(correlator, transfer-matrix, eigenvalue-ratio, gauge)_
-- **`correlator_multiplicative`** - Единственное реляционное (не точечное) утверждение: C(K+1)=(lambda1/lambda0)*C(K). Это и есть свойство диагонального трансфера — экспоненциальный спад корреляций. Доказано simpl+ring. Честно: тривиальное следствие qpow_nat, но это формальный носитель 'экспоненциального спада = массовой щели'. _(multiplicative, exponential-decay, mass-gap)_
-
-**Uniqueness - score 2 (methods).** Gauge-коррелятор и статсумма переписаны как отношение/след функций Грина над Q с машинной мультипликативностью C(K+1)=C(1)*C(K) и базовыми значениями C(0)=1, Z(0)=4.
-> _Caveat:_ Полностью классично (трансфер-матричный спад корреляций, Z=Tr T^K). ОВЕР-БРЕНДИНГ: 'All gauge theory = Green's function processes' — файл проверяет лишь K=0/K=1 и мультипликативность на ОДНОМ примере beta=1,M=0, причём собственные значения берутся из CharacterTransfer как вход. 'Массовая щель' = линейное 1-C(1), НЕ -ln; настоящая щель и предел не выводятся.
 
 ---
 
@@ -5905,38 +5416,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Спектральные коэффициенты char_p=tr, char_q=det и рекуррента Кэли-Гамильтона G(K+2)=tr*G(K+1)-det*G(K) над Q, конкретно дающая Фибоначчи (golden) и удвоение (full).
 > _Caveat:_ Полностью классично (Кэли-Гамильтон 2x2 => рекуррента; golden=компаньон Фибоначчи). ВАЖНАЯ ОГОВОРКА: рекуррента/Кэли-Гамильтон НЕ доказаны для всех K — только численные инстансы K=0..4 через vm_compute, общая индуктивная теорема отсутствует; асимптотика G(K)~phi^K не затронута. char_p/char_q экспортируются в GreenResolvent.
-
----
-
-## #1292 - `src/stdlib/GreenSynthesis.v` - score 3 (new-framing)
-
-**One object, five faces: G_ij(K)=(M^K)_ij unifies gauge correlator, trace/spectrum, heat kernel and the Kac drum**
-
-- **Topic.** Capstone tying the lattice Green's function G_ij(K)=(M^K)_ij to several derived objects and stating an information hierarchy (full G > dynamics > trace/spectrum > top heat number), with a concrete Kac-style isospectral pair M_upper/M_lower (same trace, different Green's functions).
-- **Role.** Synthesis/capstone of the Green's-function family. Imports stdlib.GreenFunction, GreenGauge, InverseProblem, HeatKernelLattice, KacOnLattice and re-exports their concrete lemmas into two summary theorems. Pure consolidation (0 new content).
-- **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; stdlib.GreenFunction; stdlib.GreenGauge; stdlib.InverseProblem; stdlib.HeatKernelLattice; stdlib.KacOnLattice
-- **E/R/R.** _Elements:_ green M i j K = (M^K)_{ij}; trace_process; heat_ratio; correlator_as_green_ratio; изоспектральная пара M_upper=[[2,1],[0,1]], M_lower=[[1,0],[1,2]]. _Roles:_ G_{ij}(K) — единый объект; его грани играют роли gauge-коррелятора / следа-спектра / теплового ядра; уровни информации 3>2>1>0 = иерархия ролей (полная матрица > динамика > спектр > одно число). _Rules:_ G_{ij}(1)=M (полная информация, Level 3); {trace(K)}_K определяет спектр (Level 1); тот же спектр при разной матрице => Кац: 'нельзя услышать форму' — trace(M_upper)=trace(M_lower), но G_01 различны. _P4:_ вся конструкция конечно-рациональна: каждый уровень — это конечно вычислимый Element при фиксированном K; 'предел теплового отношения -> макс. собственное значение' лишь упомянут в комментарии (role-limit), числовое значение не берётся; Level 0 = одно число = наименьшая информация.
-- **Classical counterpart.** Kac's 'Can one hear the shape of a drum?' (isospectral-but-non-isometric question) and the matrix-power / heat-kernel / transfer-matrix correspondence; the heat-trace -> dominant eigenvalue limit (Perron-Frobenius). Here everything is a finite 2x2 Q computation: the spectral-radius/heat limit is only stated in comments, and 'one object five faces' is a unifying observation over already-proved concrete lemmas, not a new theorem.
-- **Tags.** green-function, kac, isospectral, unification, heat-kernel, lattice-gauge, synthesis, new-framing
-
-**Lemmas (5):**
-
-| name | kind | role |
-|---|---|---|
-| `level_3_complete` | Lemma | Level 3: G_{ij}(1)=M_{ij} для i,j<=1 — полная информация (через inverse_from_full_green) |
-| `level_1_incomplete` | Lemma | Level 1 < Level 3: одинаковый след при K=1, но различные G_01 (Кац: спектр не определяет матрицу) |
-| `heat_ratio_converges` | Lemma | heat_ratio golden 3 = 7/4 и heat_ratio full 1 = 2 (отношение -> макс. собств. знач.) |
-| `gauge_is_green_ratio` | Lemma | gauge-коррелятор как отношение Green = 1, статсумма как след = 4 (мост к решёточной калибровке) |
-| `green_unification` | Theorem | ★ ГРАНД-УНИФИКАЦИЯ: Фибоначчи (G_00(4)=5), Люка (trace=7), тепловое 7/4, пара Каца (равный след, G_01 различны 1 vs 0), gauge-коррелятор=1 — всё в одной конъюнкции |
-
-**Key lemmas (deep):**
-
-- **`green_unification`** - Капстоун-наблюдение: один объект G_{ij}(K)=(M^K)_{ij} над Q порождает Фибоначчи (диагональ golden), числа Люка (след), приближение к φ (тепловое отношение), gauge-коррелятор (как отношение Green) и пример Каца (изоспектральная пара). Каждый кусок классичен и уже доказан в импортируемых файлах — здесь лишь сведён в одно /\. Уровень — синтез+наблюдение: ценность в унифицирующем взгляде 'всё есть функция Грина', а не в новой теореме. _(unification, green-function, synthesis, capstone)_
-- **`level_1_incomplete`** - Решёточная (2x2) форма вопроса Каца 'Can one hear the shape of a drum?': M_upper и M_lower изоспектральны (равный след на всех K), но различимы по полной функции Грина (G_01 = 1 против 0). Конкретный счётный контрпример к 'спектр => матрица'; это известный факт линейной алгебры (изоспектральные неподобные пары не для 2x2 общего вида, но здесь верхне/нижнетреугольные с {1,2} честно дают равный след и разный G_01). Грунтует иерархию информации Level 1 < Level 3. _(kac, isospectral, information-hierarchy)_
-
-**Uniqueness - score 3 (new-framing).** Объединяющее наблюдение 'всё есть функция Грина G_{ij}(K)=(M^K)_{ij}' с явной иерархией информации (полная матрица>динамика>спектр>число) и решёточным примером Каца, собранное в одну теорему над Q.
-> _Caveat:_ Чистая консолидация уже доказанных лемм из 5 импортируемых файлов; 0 нового содержания. Все грани (Фибоначчи/Люка, тепловое ядро, gauge-коррелятор, изоспектральность Каца) классичны. Пределы (φ, спектральный радиус) лишь упомянуты в комментариях, не берутся. 'Пять граней' — наблюдение, не мета-теорема.
 
 ---
 
@@ -6083,48 +5562,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1304 - `src/stdlib/HamiltonianProcess.v` - score 2 (methods)
-
-**Hamiltonian H=-ln(T) as a diagonal ProcessOp: harmonic and Coulomb spectra over Q**
-
-- **Topic.** Builds the Hamiltonian as a diagonal process-operator (eigenvalues energy_from_eigenvalue, or explicit harmonic (2n+1)/2 and Coulomb -1/(2(n+1)^2)), proves it linear with discrete spectrum, and verifies the harmonic ladder E0=1/2,E1=3/2,E2=5/2 with unit gap and the first two Coulomb levels.
-- **Role.** Bridges the transfer-matrix-as-operator layer to physics spectra. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessOperatorF (diagonal_op, is_linear, is_eigenprocess, diagonal_*), stdlib.TransferAsOperator (energy_from_eigenvalue, energy_gap_positive). Physics instance. By the code on 2026-12-26: imported by EigenvalueUnification, QMUnification and SpectralSynthesis.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa, PeanoNat; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: stdlib.ProcessOperatorF; ToS: stdlib.TransferAsOperator
-- **E/R/R.** _Elements:_ диагональный оператор-процесс hamiltonian_op/harmonic_hamiltonian/coulomb_hamiltonian; собственно-процессы (индикаторы fun k => if k=n then 1 else 0); конкретные уровни энергии 1/2, 3/2, 5/2, −1/2, −1/8. _Roles:_ Гамильтониан = роль H=−ln(T) (порядок энергий из спектра трансфер-матрицы); диагональ = роль-спектр; собственный процесс = роль-состояние; gap = роль-разрыв уровней. _Rules:_ hamiltonian_op β M := diagonal_op (energy_from_eigenvalue · β M); линейность и дискретный спектр наследуются от diagonal_*; гармонические уровни (2n+1)/2 проверяются field; gap (3/2)−(1/2)=1 через ring. _P4:_ Element-сторона спектра: каждый уровень — отдельная диагональная запись, собственный процесс — индикатор одной координаты (актуально-конечная опора), значения вычислимы field/vm_compute. Бесконечная башня уровней — потенциальный процесс (nat-индекс), но любой КОНКРЕТНЫЙ уровень есть Element.
-- **Classical counterpart.** Спектр квантового гармонического осциллятора E_n=(n+1/2)ħω (равномерная лестница, gap=ħω) и водородный кулоновский спектр E_n=−1/(2n^2) Hartree (формула Бальмера/Ридберга). Отличие: уровни заданы диагональю над Q (точная арифметика, не R), оператор — ProcessOp (nat→Q), и H трактуется как −ln(T) из трансфер-матрицы. Спектры ПОСТУЛИРОВАНЫ как собственные значения диагонали, а не выведены из вариационного/дифференциального принципа.
-- **Tags.** physics, spectrum, harmonic-oscillator, coulomb, process-operator, methods, over-branding-risk
-
-**Lemmas (14):**
-
-| name | kind | role |
-|---|---|---|
-| `hamiltonian_op` | Definition | H=−ln(T): диагональный оператор с энергиями energy_from_eigenvalue j β M |
-| `hamiltonian_linear` | Lemma | hamiltonian_op линеен (через diagonal_is_linear) |
-| `hamiltonian_has_spectrum` | Lemma | hamiltonian_op имеет дискретный спектр (diagonal_has_spectrum) |
-| `harmonic_hamiltonian` | Definition | гарм. осциллятор: диагональ (2n+1)/2 |
-| `harmonic_E0` | Lemma | основной уровень E0 == 1/2 |
-| `harmonic_E1` | Lemma | первый уровень E1 == 3/2 |
-| `harmonic_E2` | Lemma | второй уровень E2 == 5/2 |
-| `three_halves_minus_half` | Lemma | разрыв (3/2)−(1/2) == 1 (равномерная лестница ħω) |
-| `harmonic_eigenprocess` | Lemma | индикатор n — собственный процесс с собств. значением (2n+1)/2 (для всех n) |
-| `coulomb_hamiltonian` | Definition | кулон/водород: диагональ −1/(2(n+1)^2) |
-| `coulomb_E1` | Lemma | первый кулоновский уровень == −1/2 (основное состояние H) |
-| `coulomb_E2` | Lemma | второй кулоновский уровень == −1/8 (= −1/2 · 1/4) |
-| `energy_1_1_0_value_with_refl` | Theorem | ★ свод (3 тривиальных рефлексивности + energy_gap_positive: energy_from_eigenvalue 1 1 0 == 18496#21504) |
-| `hamiltonian_count` | Definition | счётчик-самоотчёт := 12 (расходится с фактическим Qed=10) |
-
-**Key lemmas (deep):**
-
-- **`harmonic_eigenprocess`** - Единственная общая (∀n) лемма файла: индикатор k↦[k=n] есть собственный процесс гармонического гамильтониана с собственным значением (2n+1)/2. Это диагональная спектральная теорема в процессной форме — делегирует diagonal_eigenprocess. Содержательно стандартный спектр КГО E_n=(n+1/2)ħω; новизна — оформление состояния как процесса nat→Q и оператора как ProcessOp. _(spectrum, harmonic, eigenprocess, process)_
-- **`coulomb_E1`** - Конкретный водородный факт: первый уровень кулоновского диагонального гамильтониана = −1/2 (в Ридбергах E_1=−1/2 Hartree = −13.6 эВ). Доказано field на одной координате. Это ИНСТАНС, а не вывод спектра водорода: уровни −1/(2(n+1)^2) ПОСТУЛИРОВАНЫ диагональю, формула Бальмера не выводится из принципа — она задана. _(coulomb, hydrogen, instance, rydberg)_
-- **`energy_1_1_0_value_with_refl`** - Слабый свод: три из четырёх конъюнктов — тавтологии вида harmonic_E0 = harmonic_E0 (равенство доказательного терма самому себе, не физика!), и лишь четвёртый несёт реальное равенство energy_from_eigenvalue 1 1 0 == 18496/21504 через energy_gap_positive. Эту конструкцию стоит читать как заглушку-свод, а не как содержательную теорему оснований. _(caveat, trivial-conjunct, synthesis)_
-
-**Uniqueness - score 2 (methods).** Гамильтониан как диагональный оператор-процесс (nat→Q) с линейностью и дискретным спектром; гармоническая лестница (2n+1)/2 (gap=1) и кулоновские уровни −1/(2(n+1)^2) проверены точной Q-арифметикой, состояния — как собственные процессы.
-> _Caveat:_ Спектры классические (КГО E_n=(n+1/2)ħω, водород −1/(2n^2)) и здесь ПОСТУЛИРОВАНЫ диагональю, а не выведены — это конкретные инстансы, не общая физика. Свод energy_1_1_0_value_with_refl на 3/4 тривиален (X=X). Самоотчёт hamiltonian_count=12 РАСХОДИТСЯ с фактическим Qed=10 (дрейф −2). Риск over-branding: 'Hamiltonian' звучит шире, чем диагональная Q-проверка двух спектров.
-
----
-
 ## #1305 - `src/stdlib/HartreeConvergence.v` - score 1 (exposition)
 
 **Geometric convergence bound for Hartree SCF iteration: error(K)=alpha^K over Q**
@@ -6210,7 +5647,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Heat-kernel trace on a 2x2 lattice as a process Z(K)=tr(M^K); golden-matrix ratios -> phi**
 
 - **Topic.** Casts the lattice heat-kernel partition function Z(K) = tr(M^K) (= sum of diagonal Green's-function entries) as a process in K, evaluates it for the golden (Fibonacci) matrix [[1,1],[1,0]] (giving Lucas numbers 2,1,3,4,7) and the full-shift matrix, and shows the Weyl-like heat ratio Z(K+1)/Z(K) oscillates with shrinking amplitude toward phi (golden) and equals exactly 2 (full shift = exact eigenvalue).
-- **Role.** Applied spectral/lattice file in the GreenFunction trace family. Imports stdlib.GreenFunction (Mat2, trace_process, golden, full_mat2, mat2_pow). Imported by GreenSynthesis.v; part of the heat-kernel / spectral-dimension thread. By the code on 2026-12-26: imported by GreenSynthesis.
+- **Role.** Applied spectral/lattice file in the GreenFunction trace family. Imports stdlib.GreenFunction (Mat2, trace_process, golden, full_mat2, mat2_pow). Imported by GreenSynthesis.v; part of the heat-kernel / spectral-dimension thread. By the code on 2026-12-26: imported by GreenSynthesis. By the code on 2027-01-01: GreenSynthesis.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch; no file imports this one now.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; ToS: stdlib.GreenFunction
 - **E/R/R.** _Elements:_ две фиксированные 2x2 матрицы golden=[[1,1],[1,0]] и full_mat2; тепловое ядро heat_kernel(M,K)=tr(M^K); конкретные K=0..4. _Roles:_ Z(K)=tr(M^K) — статсумма теплового ядра как процесс по 'времени' K; heat_ratio = роль индикатора спектрального радиуса (Z(K+1)/Z(K) → λ_max). _Rules:_ уравнение теплопроводности на решётке ↔ степень матрицы M^K ↔ след функции Грина; Z(0)=число состояний=2; отношение → λ_max. _P4:_ каждый Z(K) — конечная рациональная свёртка следа (Element); λ_max = φ для golden — это role-limit отношений Z(K+1)/Z(K), достигаемый только в пределе (амплитуда осцилляции 5/3 → 5/12 → ... убывает, но φ иррационально и не берётся), тогда как для full_mat2 отношение РОВНО 2 (рациональное собственное значение — Element достигается за один шаг).
@@ -6246,106 +5683,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 3 (new-framing).** Тепловое ядро решётки переосмыслено как процесс следа Z(K)=tr(M^K) с отношением Вейля как индикатором λ_max; внутри одного файла — контраст достижимого рационального спектра (full-shift=2 ровно) и role-limit иррационального (golden→φ, амплитуда осцилляции убывает).
 > _Caveat:_ Стандартная спектральная теория: Z=tr(M^K), отношение→спектральный радиус, следы golden = числа Люка, L_{n+1}/L_n→φ — всё классика. Ново лишь процесс-обрамление и пара Element/role-limit. Узко: ровно две 2x2 матрицы, K≤4, континуум-предел и спектральная размерность НЕ извлекаются (несмотря на 'spectral_dimension_indicator' в заголовке — такого имени в файле нет). DRIFT: заголовок 'STATUS: 15 Qed', фактически 13.
-
----
-
-## #1318 - `src/stdlib/heisenberg/GraphUncertainty.v` - score 2 (methods)
-
-**Неопределённость по топологии графа: цепь<цикл<полный через tr(A^2)=2·рёбра (K=10)**
-
-- **Topic.** Задаёт матрицы смежности цепи/цикла/полного графа, их tr(A^2) (=2(K-1), 2K, K(K-1)), определяет rms_hbar = tr(A^2)/(4K) и доказывает строгий порядок rms_hbar и числа рёбер chain < cycle < complete для K=10.
-- **Role.** Файл кластера heisenberg по графам: adj_*_entry, tr_A2_*, rms_hbar_*, edge_count_*, порядковые леммы. Другими файлами не подключается. Самостоятельных ToS-зависимостей нет (только Stdlib).
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa
-- **E/R/R.** _Elements:_ элементы матриц смежности adj_*_entry K i j; конкретные значения tr_A2_*, rms_hbar_*, edge_count_* при K=10. _Roles:_ тип графа (цепь/цикл/полный) = роль-топология; связность (число рёбер) = роль, упорядочивающая неопределённость. _Rules:_ tr(A^2)=2*рёбра; rms_hbar=tr(A^2)/(4K); больше рёбер => больше rms_hbar (chain<cycle<complete). _P4:_ матрицы и следы — конечные рациональные Element'ы, посчитанные vm_compute для K=10; связь rms_hbar = tr/(4K) постулирована определением; 'неопределённость' = имя над конечным графовым инвариантом, не операторный объект.
-- **Classical counterpart.** tr(A^2) = 2*(число рёбер) для матрицы смежности простого графа — стандартный факт спектральной теории графов; сравнение цепь/цикл/полный по числу рёбер тривиально. NEW нет: 'rms_hbar = tr(A^2)/(4K)' — постулированное определение, физический принцип неопределённости не доказывается.
-- **Tags.** heisenberg, uncertainty, graph, adjacency, trace, topology, rational, P4
-
-**Lemmas (29):**
-
-| name | kind | role |
-|---|---|---|
-| `adj_chain_entry` | Definition | элемент смежности цепи: 1 если \|i-j\|=1, иначе 0 |
-| `adj_cycle_entry` | Definition | элемент смежности цикла: цепь + замыкающее ребро (0,K-1) |
-| `adj_complete_entry` | Definition | элемент смежности полного графа: 1 если i<>j |
-| `chain_01` | Lemma | adj_chain 5 0 1 = 1 (соседи смежны) |
-| `chain_02` | Lemma | adj_chain 5 0 2 = 0 (не соседи) |
-| `cycle_04` | Lemma | adj_cycle 5 0 4 = 1 (замыкающее ребро) |
-| `cycle_02` | Lemma | adj_cycle 5 0 2 = 0 |
-| `complete_03` | Lemma | adj_complete 5 0 3 = 1 |
-| `complete_22` | Lemma | adj_complete 5 2 2 = 0 (нет петель) |
-| `tr_A2_chain` | Definition | след A^2 цепи = 2(K-1) |
-| `tr_A2_cycle` | Definition | след A^2 цикла = 2K |
-| `tr_A2_complete` | Definition | след A^2 полного = K(K-1) |
-| `tr_A2_chain_10` | Lemma | tr_A2 цепи при K=10 = 18 |
-| `tr_A2_cycle_10` | Lemma | tr_A2 цикла при K=10 = 20 |
-| `tr_A2_complete_10` | Lemma | tr_A2 полного при K=10 = 90 |
-| `rms_hbar_chain` | Definition | rms_hbar цепи = tr_A2/(4K) |
-| `rms_hbar_cycle` | Definition | rms_hbar цикла = tr_A2/(4K) |
-| `rms_hbar_complete` | Definition | rms_hbar полного = tr_A2/(4K) |
-| `chain_rms_10` | Lemma | rms_hbar цепи K=10 = 9/20 |
-| `cycle_rms_10` | Lemma | rms_hbar цикла K=10 = 1/2 (континуальный предел) |
-| `complete_rms_10` | Lemma | rms_hbar полного K=10 = 9/4 |
-| `complete_larger` | Lemma | rms_hbar полного > rms_hbar цепи (K=10) |
-| `cycle_larger_than_chain` | Lemma | rms_hbar цикла > rms_hbar цепи |
-| `complete_larger_than_cycle` | Lemma | rms_hbar полного > rms_hbar цикла |
-| `edge_count_chain` | Definition | число рёбер цепи = K-1 |
-| `edge_count_cycle` | Definition | число рёбер цикла = K |
-| `edge_count_complete` | Definition | число рёбер полного = K(K-1)/2 |
-| `edge_ordering` | Lemma | рёбер цепи < рёбер цикла (K=10) |
-| `edge_ordering_2` | Lemma | рёбер цикла < рёбер полного (K=10) |
-
-**Key lemmas (deep):**
-
-- **`tr_A2_complete`** - Несущее определение, кодирующее классический факт tr(A^2)=2*\|E\|: для полного графа \|E\|=K(K-1)/2, значит tr(A^2)=K(K-1). Цепь/цикл аналогично дают 2(K-1)/2K. Это единственная содержательная математика файла — спектрально-графовый инвариант; всё остальное (rms_hbar=tr/(4K), порядки) — арифметика над ним при K=10. Сам tr(A^2) задан формулой, а не посчитан из матрицы, поэтому 'связь со смежностью' постулирована. _(trace, edge-count, spectral-graph, definition)_
-- **`complete_larger`** - Капстоун-порядок: rms_hbar_complete 10 > rms_hbar_chain 10 (вместе с cycle_larger_than_chain и complete_larger_than_cycle даёт цепь<цикл<полный). Содержательно: больше рёбер => больше 'неопределённости'. Честно: это прямое следствие монотонности числа рёбер, доказано vm_compute для ОДНОГО K=10, а 'неопределённость' = переименованный tr(A^2)/(4K). _(ordering, connectivity, vm_compute, instance)_
-
-**Uniqueness - score 2 (methods).** Конечно-рациональная формализация (Q, vm_compute) спектрально-графового факта tr(A^2)=2·|E| как 'неопределённости по топологии', со строгим порядком цепь<цикл<полный.
-> _Caveat:_ Классика: tr(A^2)=2·(число рёбер) и тривиальное упорядочивание графов по рёбрам. НЕ доказано: связь rms_hbar=tr/(4K) с операторным принципом неопределённости (постулат-определение); все порядки — инстанс K=10, не forall K. Имя 'Uncertainty/hbar' оформляет графовый инвариант.
-
----
-
-## #1322 - `src/stdlib/heisenberg/KineticCommutator.v` - score 2 (methods)
-
-**X, P, adjacency and graph Laplacian on a K-site chain; [X,P] off-diagonal = 1/2, L = 2I−A, tr(L)=2K (K=5 instances)**
-
-- **Topic.** Defines four matrix-entry functions on a chain graph — X_op (diagonal position j·δ_{ij}), P_op (nearest-neighbour ±1/2 momentum), adj_chain (chain adjacency), laplacian (2 on diagonal, −1 on neighbours) — and verifies, for the K=5 chain at specific indices, concrete entries, the off-diagonal commutator value 1/2 (m=3,4,5), the identity L=2I−A, and tr(L)=10=2K.
-- **Role.** Defines X_op/P_op/adj_chain/laplacian and 13 entry lemmas. Not imported by other files. Stands alone (only Stdlib QArith/Lqa imports); the graph-Laplacian = 2I−A view ties into the broader graph/heisenberg threads conceptually but not by import here.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa
-- **E/R/R.** _Elements:_ записи матриц как функции (K i j : nat) -> Q: X_op (диагональ j), P_op (±1/2 на соседях), adj_chain (1 на соседях), laplacian (2/−1); конкретные индексы цепи K=5. _Roles:_ X = диагональная позиция (роль координаты), P = недиагональный импульс (роль сдвига), A = матрица смежности (роль графа), L = лапласиан (роль кинетической энергии). _Rules:_ [X,P]_{m,m+1} = m·(−1/2) − (−1/2)·(m+1) = 1/2; L = 2I − A; tr(L) = 2K; все проверки — vm_compute по рациональным записям. _P4:_ оператор реализован как Element-функция записи (i,j)↦Q, а не как объект бесконечномерного гильбертова пространства; «коммутатор», «лапласиан», «след» проверены лишь на КОНЕЧНОМ наборе индексов K=5 — конечная актуализация, не общая теорема для всех m,K.
-- **Classical counterpart.** Mirrors three standard facts: (1) the canonical commutator [x,p]=iħ (here in a discretised lattice form, giving off-diagonal 1/2 with the i/ħ stripped), (2) the graph Laplacian identity L = D − A = 2I − A for a 2-regular chain, and (3) tr(L) = sum of degrees = 2K. NEW is nothing as a theorem: every claim is a vm_compute on fixed K=5 indices, not a general statement over i,j,K. The Heisenberg algebra and spectral graph theory are evoked, not derived.
-- **Tags.** heisenberg, commutator, graph-laplacian, chain, lattice, rational-matrix, methods, K5, Element
-
-**Lemmas (17):**
-
-| name | kind | role |
-|---|---|---|
-| `X_op` | Definition | позиция: X_{ij} = j·δ_{ij} (inject_Z j на диагонали, иначе 0) |
-| `P_op` | Definition | импульс: −1/2 при j=i+1, +1/2 при i=j+1, иначе 0 |
-| `adj_chain` | Definition | смежность цепи: 1 при \|i−j\|=1, иначе 0 |
-| `laplacian` | Definition | лапласиан графа: 2 на диагонали, −1 на соседях, иначе 0 |
-| `laplacian_00` | Lemma | laplacian 5 0 0 == 2 (vm_compute) |
-| `laplacian_01` | Lemma | laplacian 5 0 1 == −1 |
-| `laplacian_02` | Lemma | laplacian 5 0 2 == 0 |
-| `adj_01` | Lemma | adj_chain 5 0 1 == 1 |
-| `adj_02` | Lemma | adj_chain 5 0 2 == 0 |
-| `comm_offdiag_m3` | Lemma | ★ 3·(−1/2)−(−1/2)·4 == 1/2 (недиаг. коммутатор при m=3) |
-| `comm_offdiag_m4` | Lemma | 4·(−1/2)−(−1/2)·5 == 1/2 (m=4) |
-| `comm_offdiag_m5` | Lemma | 5·(−1/2)−(−1/2)·6 == 1/2 (m=5) |
-| `laplacian_is_2I_minus_adj_00` | Lemma | ★ L 5 0 0 == 2·[0=0] − A 5 0 0 (тождество L=2I−A на (0,0)) |
-| `laplacian_is_2I_minus_adj_01` | Lemma | L=2I−A на (0,1) |
-| `laplacian_is_2I_minus_adj_11` | Lemma | L=2I−A на (1,1) |
-| `laplacian_is_2I_minus_adj_12` | Lemma | L=2I−A на (1,2) |
-| `tr_laplacian_K5` | Lemma | ★ след L по 5 диагональным = 10 = 2K |
-
-**Key lemmas (deep):**
-
-- **`comm_offdiag_m3`** - «Каноническое соотношение коммутации» этого файла: для оператора X (диагональ) и P (сдвиг ±1/2) недиагональная запись [X,P] = m·(−1/2)−(−1/2)·(m+1) = 1/2 — телескопическое сокращение m−m. Доказано vm_compute для m=3,4,5 как ОТДЕЛЬНЫХ числовых тождеств inject_Z, а не как общая лемма по m; математически это арифметика дробей, аналог [x,d/dx]=−1 в дискретной решёточной форме на конкретных индексах. _(commutator, off-diagonal, lattice, instance-only)_
-- **`tr_laplacian_K5`** - tr(L)=2K в форме одного K=5-экземпляра: сумма пяти диагональных двоек = 10. Классический факт (след лапласиана цепи = 2·(число рёбер-инцидентностей)/...), здесь проверенный vm_compute для единственного K. Вместе с laplacian_is_2I_minus_adj_* даёт спектрально-графовую связку L=2I−A — но только на перечисленных записях, без доказательства для произвольных i,j,K. _(trace, laplacian, graph, K5)_
-
-**Uniqueness - score 2 (methods).** Дискретная решёточная реализация позиции/импульса/лапласиана как Q-значных матричных записей на цепи-графе, с проверкой [X,P]=1/2, L=2I−A и tr(L)=2K на конкретных K=5-индексах.
-> _Caveat:_ Всё классично: [x,p]=iħ (здесь ħ и i отброшены, остаётся 1/2), L=D−A=2I−A для 2-регулярной цепи, tr(L)=сумма степеней=2K. Над-брендинг: «KineticCommutator» — это НЕ общая теорема; коммутатор, тождество лапласиана и след проверены лишь на перечисленных записях (m=3,4,5; индексы 0,1,2 при K=5) через vm_compute, без квантификации по i,j,K. s2 за необычную формализацию (граф-решётка над Q), не за результат.
 
 ---
 
@@ -6754,7 +6091,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Formal Euclidean path integral over Q: rational factorial, truncated exp Taylor sum, partition function Z as a RealProcess**
 
 - **Topic.** Builds the partition function from scratch over Q: a positive rational factorial, the truncated exponential exp_approx(x,N)=sum_{k=0}^N x^k/k! (monotone for x>=0, =1 at x=0), and Z(N)=sum_k exp_approx(-S(k),M) packaged as a RealProcess over truncation order; proves monotonicity and concrete values (exp(1/2,3)=79/48, Z for trivial action).
-- **Role.** stdlib lattice-QFT foundation for the I1 plaquette thread. Imports process.ProcessCore (RealProcess), stdlib.ProcessRing, SeriesConvergence. Reused by its sibling I1_CorrelationFromZ.v (#1359), which builds observables on top of these I0/I1 partition functions.
+- **Role.** stdlib lattice-QFT foundation for the I1 plaquette thread. Imports process.ProcessCore (RealProcess), stdlib.ProcessRing, SeriesConvergence. Reused by its sibling I1_CorrelationFromZ.v (#1359), which builds observables on top of these I0/I1 partition functions. By the code on 2027-01-01: SphaleronRateDescent.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Qabs Lqa; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: SeriesConvergence
 - **E/R/R.** _Elements:_ натуральный факториал fact_nat: positive и factorial_Q: Q; усечённая экспонента exp_approx(x,N); функция действия S: RealProcess; партиционная функция partition_fn / Z_process. _Roles:_ factorial_Q = роль знаменателя ряда Тейлора; exp_approx = роль приближения exp на конечном порядке N; partition_fn = роль суммы по конфигурациям; Z_process: nat->Q = роль партиционной функции как процесса по порядку усечения. _Rules:_ exp_approx(x,N)=sum_{k=0}^N x^k/k!; рекурсия exp_approx(x,S k)=exp_approx(x,k)+x^(k+1)/(k+1)!; монотонность при x>=0; Z(N)=Z(N-1)+exp_approx(-S(N),M); конкретика через vm_compute. _P4:_ ЯВНЫЙ Element/role-limit-разрез: exp_approx(x,N) на каждом КОНЕЧНОМ N — вычислимое рациональное число (Element, vm_compute терминирует: exp(1/2,3)=79/48); истинная exp = предел при N->inf (role-limit, нетерминирующий процесс, рациональные частичные суммы не достигают трансцендентного значения). Z как RealProcess (nat->Q) и есть P4-форма: потенциальная, не актуальная бесконечность. НО: 'Z is Cauchy / converges' лишь декларировано в заголовке — здесь доказаны монотонность и конкретные значения, а сходимость НЕ доказана.
@@ -6892,7 +6229,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Thermodynamics over Q: internal energy, heat capacity (second difference), finite-lattice crossover**
 
 - **Topic.** Adds thermodynamics on top of I2_StatMech: internal energy U=beta*<obs>, a finite-difference heat capacity C=beta^2*(second diff)/h^2 with a convexity-based non-negativity proof, a 'crossover peak' definition (no true phase transition on a finite lattice), and temperature T=1/beta with concrete values.
-- **Role.** Top of the I2 layer. Imports I1_FormalPathIntegral, I1_CorrelationFromZ and I2_StatMech (plus ProcessCore/ProcessRing/SeriesConvergence). Connects its heat-capacity formula to ProcessSpecificHeat by a matching lemma; terminal consumer of the I1/I2 chain.
+- **Role.** Top of the I2 layer. Imports I1_FormalPathIntegral, I1_CorrelationFromZ and I2_StatMech (plus ProcessCore/ProcessRing/SeriesConvergence). Connects its heat-capacity formula to ProcessSpecificHeat by a matching lemma; terminal consumer of the I1/I2 chain. By the code on 2027-01-01: ProcessSpecificHeat.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, QArith.Qabs, Lqa; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: SeriesConvergence; ToS: stdlib.I1_FormalPathIntegral; ToS: stdlib.I1_CorrelationFromZ; ToS: stdlib.I2_StatMech
 - **E/R/R.** _Elements:_ beta, наблюдаемая obs, узловые значения энергии U_plus/U_mid/U_minus, шаг h, температура T=1/beta. _Roles:_ внутренняя энергия U=<S>/beta (здесь U=beta*obs); теплоёмкость C=dU/dT (вторая разность); кроссовер = пик C на конечной решётке. _Rules:_ U=beta*obs; C=beta^2*(U_+ -2U_0 +U_-)/h^2; неотрицательность C при выпуклости U_0<=(U_+ +U_-)/2; на конечной решётке нет истинного фазового перехода — только кроссовер-пик. _P4:_ конечная решётка/конечные разности: производная заменена второй разностью (Element-сторона), 'фазовый переход' (сингулярность в термодинамическом пределе) недостижим — лишь гладкий кроссовер; истинный предел = role-limit, явно отмеченный как недостижимый.
@@ -7037,7 +6374,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Recovering a 2×2 matrix from its Green's functions / traces: two traces fix the char-poly**
 
 - **Topic.** The matrix inverse problem over Q for 2×2: G_{ij}(1) = M_{ij} (the K=1 Green's function returns the matrix entry), and Newton's identity det = (tr₁²−tr₂)/2 lets the first two trace-powers reconstruct the characteristic polynomial; instantiated on the golden-mean (x²−x−1) and full-shift (x²−2x) matrices.
-- **Role.** Applied file of the stdlib Green-function thread. Imports stdlib.GreenFunction (Mat2, mat2_mul, mat2_id, green, mat2_pow, trace_process). Demo file. By the code on 2026-12-26: imported by GreenSynthesis.
+- **Role.** Applied file of the stdlib Green-function thread. Imports stdlib.GreenFunction (Mat2, mat2_mul, mat2_id, green, mat2_pow, trace_process). Demo file. By the code on 2026-12-26: imported by GreenSynthesis. By the code on 2027-01-01: GreenSynthesis.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch; no file imports this one now.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; ToS: stdlib.GreenFunction
 - **E/R/R.** _Elements:_ конкретные 2×2 матрицы (золотая (1,1;1,0)-типа, полный сдвиг); следы trace_process M 1, trace_process M 2; функции trace_to_det, char_poly_from_traces. _Roles:_ G_{ij}(1)=M_{ij} — роль «тривиальной инверсии» (Грин на шаге 1 = сама матрица); два следа → характеристический многочлен — роль реконструкции по инвариантам. _Rules:_ M·I = M поэлементно; тождество Ньютона det=(tr₁²−tr₂)/2 для 2×2; char_poly = x²−tr₁·x+det; field/ring/vm_compute. _P4:_ обратная задача 2×2 РАЗРЕШИМА конечным набором данных (двух следов достаточно) — Element-сторона (терминирующее восстановление); φ как корень x²−x−1 = role-limit (приближение 8/5 даёт остаток −1/25, точный корень не рационален).
@@ -7234,7 +6571,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **'Can you hear the shape of the lattice?' — isospectral 2x2 pair: equal trace, different Green's function**
 
 - **Topic.** Строит пару 2x2-матриц M_upper=[[2,1],[0,1]] и M_lower=[[1,0],[1,2]] с одинаковым спектром {1,2} (равные tr(T^K) при K=1,2,3) но различными внедиагональными функциями Грина, формализуя ответ Каца: след слышит частоты, полная функция Грина нужна, чтобы услышать форму.
-- **Role.** Иллюстрация на основе stdlib/GreenFunction (использует Mat2, trace_process, green). Перекликается по мотиву 'след степеней = спектр' с трансфер-матричным треком gauge/. Подключается GreenSynthesis.v.
+- **Role.** Иллюстрация на основе stdlib/GreenFunction (использует Mat2, trace_process, green). Перекликается по мотиву 'след степеней = спектр' с трансфер-матричным треком gauge/. Подключается GreenSynthesis.v. По коду на 01.01.2027: файл GreenSynthesis.v, названный в этой записи, снят из хранилища 01.01.2027 вместе с веткой физики; этот файл теперь никто не подключает.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; ToS: stdlib.GreenFunction
 - **E/R/R.** _Elements:_ две конкретные 2x2-матрицы M_upper, M_lower; следы их степеней trace_process(.,K); значения функции Грина green(.,i,j,1). _Roles:_ след степеней = процесс-спектр (роль 'слышимых частот'); полная функция Грина = структура/форма (роль 'различителя матриц'); внедиагональ G_{01}/G_{10} = свидетель формы. _Rules:_ равенство следов при K=1,2,3 (изоспектральность через tr(T^K)); G_{01}(upper)=1 но G_{lower}=0 (внедиагональ различает); ~(G_upper_01==G_lower_01). _P4:_ конечная актуальность: проверяются КОНЕЧНОЕ число степеней (K<=3) и одношаговые (K=1) функции Грина на 2x2 — Element-сторона. 'Слышимость формы' установлена лишь на этом конкретном минимальном примере; общая теорема Каца (изоспектральные негомеоморфные области) НЕ доказана — она остаётся role-limit, здесь дан её машинный двумерный шепот.
@@ -7696,7 +7033,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Lyapunov exponents as rational processes; tent map chaotic via lambda = ln2 ~ 2/3**
 
 - **Topic.** Models interval maps (tent, doubling, logistic at r=4) and a finite-resolution Lyapunov-sum process over Q, using ln2 ~ 2/3 (Pade) and the fact that |tent'|=2 everywhere, to declare lambda(tent)>0 (chaotic), lambda(identity)=0 (neutral), lambda(contraction)<0 (stable).
-- **Role.** Standalone applied-dynamics module (no ToS imports; replicates iterate from FixedPoint.v locally to dodge stale .vo). An exposition piece for the Lyapunov/chaos sign-trichotomy over Q. By the code on 2026-12-26: imported by 11 files, among them EntropyConvergenceRate, EntropyProcess, EntropyProcessSynthesis, EntropySynthesis, EntropyTransferConnection, LiYorkeSensitivity.
+- **Role.** Standalone applied-dynamics module (no ToS imports; replicates iterate from FixedPoint.v locally to dodge stale .vo). An exposition piece for the Lyapunov/chaos sign-trichotomy over Q. By the code on 2026-12-26: imported by 11 files, among them EntropyConvergenceRate, EntropyProcess, EntropyProcessSynthesis, EntropySynthesis, EntropyTransferConnection, LiYorkeSensitivity. By the code on 2027-01-01: EntropyProcessSynthesis.v, EntropyTransferConnection.v, named in this record, were removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; (replicated iterate from FixedPoint.v)
 - **E/R/R.** _Elements:_ интервальные отображения tent_map/doubling_map/logistic_map; орбиты iterate f x k; рациональное приближение ln2_approx=2/3; конкретные значения λ. _Roles:_ показатель Ляпунова λ играет роль наблюдаемой устойчивости/хаоса; знак λ = роль-классификатор (λ>0 хаос / λ=0 нейтрально / λ<0 стабильно); orbit = роль траектории. _Rules:_ λ(f,x,K)=(1/K)Σ ln\|f'(f^k x)\| как процесс над ℚ; правило знака λ↔режим; для tent \|T'\|=2 всюду ⟹ λ=ln2. _P4:_ конечно-актуально: λ задаётся на КОНЕЧНОМ разрешении K (частичная сумма, Element), а истинный показатель — предел K→∞ (role-limit, не берётся). ln2 заменён рациональным 2/3 (Padé, ошибка ~4%): сам ln2 — нетерминирующий процесс, здесь усечён до Element.
@@ -7827,7 +7164,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Обобщённые N×N матрицы над Q (умножение/степень/след/функция Грина) + exp_Q; сверка с золотым 2×2**
 
 - **Topic.** Определяет фреймворк N×N матриц над ℚ (MatN := nat→nat→Q): умножение, единица, степень, след, функция Грина greenN и ряд экспоненты exp_QN, затем верифицирует на конкретике — следы степеней золотой матрицы [[1,1],[1,0]] (1,3,4,7), G₀₀=5, 3×3 единица/все-единицы, Rayleigh-отношение 7/4.
-- **Role.** Унифицированный инструмент для transfer-матриц произвольного размера: заявлен как обобщение 2×2-методов GreenFunction.v на N×N. Импортирует только Stdlib (QArith/List/Lqa). Определения (matN_mul/pow/traceN/greenN/exp_QN) предназначены к повторному использованию в решёточных/gauge-вычислениях; все доказательства — vm_compute на малых конкретных N.
+- **Role.** Унифицированный инструмент для transfer-матриц произвольного размера: заявлен как обобщение 2×2-методов GreenFunction.v на N×N. Импортирует только Stdlib (QArith/List/Lqa). Определения (matN_mul/pow/traceN/greenN/exp_QN) предназначены к повторному использованию в решёточных/gauge-вычислениях; все доказательства — vm_compute на малых конкретных N. По коду на 01.01.2027: файл SphaleronRateDescent.v, названный в этой записи, снят из хранилища 01.01.2027 вместе с веткой физики.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa
 - **E/R/R.** _Elements:_ конкретные матрицы golden_N [[1,1],[1,0]], all_ones_3, единицы matN_id; рациональные следы 1,3,4,7,9 и значения Грина 5; число 7/4. _Roles:_ размер N = роль-параметр арены; след/функция Грина/Rayleigh-отношение = роли-наблюдаемые transfer-матрицы; exp_QN = роль частичной суммы ряда экспоненты. _Rules:_ matN_mul (свёртка по seq 0 N), matN_pow (рекурсия по степени), traceN (диагональная сумма), greenN := matN_pow .. i j; exp_QN — урезанный ряд Σ xᵏ/k!. _P4:_ exp_QN x M — каноничный КОНЕЧНЫЙ срез нетерминирующего процесса exp (M членов): Element-частичная сумма, предел (истинная exp) — role-limit, не достигается. Все следы/Грины посчитаны vm_compute на фиксированных малых N — Element-сторона; обобщённость по N декларативна (определения общие), но проверена лишь для N=2,3.
@@ -7987,7 +7324,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Quantum measurement = coordinate projection on processes: idempotent, orthogonal, eigen-process facts over Q**
 
 - **Topic.** Defines projection_onto n (zero out all coordinates of a process except the n-th) as a process operator and proves the projector algebra: idempotence (P^2=P), mutual orthogonality (P0 P1 = 0), additivity, and that the basis processes are eigen-processes with eigenvalues 1/0.
-- **Role.** File of the ProcessOperatorF / ProcessBornRuleUnified line in the process-QM-over-Q cluster: reuses ProcessOp, is_linear_add, is_eigenprocess. Models the 'measurement = projection' postulate concretely. By the code on 2026-12-26: imported by QMUnification and SpectralSynthesis.
+- **Role.** File of the ProcessOperatorF / ProcessBornRuleUnified line in the process-QM-over-Q cluster: reuses ProcessOp, is_linear_add, is_eigenprocess. Models the 'measurement = projection' postulate concretely. By the code on 2026-12-26: imported by QMUnification and SpectralSynthesis. By the code on 2027-01-01: QMUnification.v, SpectralSynthesis.v, named in this record, were removed from the repository on 2027-01-01 with the physics branch; no file imports this one now.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa PeanoNat; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: stdlib.ProcessOperatorF; ToS: stdlib.ProcessBornRuleUnified
 - **E/R/R.** _Elements:_ процессы f : nat -> Q (RealProcess); базисные процессы e_n = [k=n]; оператор projection_onto n, обнуляющий все координаты кроме n-й. _Roles:_ проектор = роль-наблюдаемая измерения (выделяет одну координату); собственное значение 1/0 = роль исхода (попал/не попал в базисное состояние); ортогональность = взаимоисключающие исходы. _Rules:_ L5: projection_onto n f k = (if k=n then f n else 0); идемпотентность P o P = P; ортогональность P0 o P1 = 0; линейность по сложению; уравнение собственного процесса P e = lambda e. _P4:_ измерение = конечная координатная проекция: каждый шаг — выбор одной координаты (Element); проектор идемпотентен и ортогонален другим — алгебра конечно-актуальна, без континуума; собственные значения {0,1} — дискретные Element-исходы.
@@ -8197,55 +7534,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 1 (exposition).** Сборка кольца вычетов Z/mZ над nat: конгруэнтность = эквивалентность + кольцевая совместимость, с ручными доказательствами mod-идемпотентности.
 > _Caveat:_ Полностью классическое содержание (Z/mZ — учебник); Coq Stdlib уже даёт Nat.Div0.add_mod/mul_mod. E/R/R-обёртка (residue/modulus/granularity) — лишь риторика над стандартным фактом; никакого нового результата. DRIFT: STATUS-заголовок «18 Qed», фактически 22 (4 хелпера *_mod_idemp_* не сосчитаны).
-
----
-
-## #1413 - `src/stdlib/molecule/TwoCenterIntegrals.v` - score 2 (methods)
-
-**Two-center LCAO integrals over Q via a Pade overlap surrogate; evaluated at alpha=1, R=3/2**
-
-- **Topic.** Defines the standard one- and two-center integrals (overlap S, kinetic T, nuclear attraction V, both AA and AB) for Slater-1s orbitals as closed Q-expressions, using a [2/2] Pade approximant s_pade for the exponential overlap exp(-2 alpha R), then proves each takes a specific rational value and correct sign at the single point alpha=1, R=3/2 (s=7/31).
-- **Role.** Foundational data/formula leaf of the molecule/ sub-cluster. No ToS imports — pure Stdlib Q. Defines s_pade, overlap_AB, kinetic_AB, nuclear_AB, kinetic_AA, nuclear_AA and their *_value lemmas. Not imported by other files.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa
-- **E/R/R.** _Elements:_ интегральные функции s_pade, overlap_AB, kinetic_AB, nuclear_AB, nuclear_AA_B, kinetic_AA, nuclear_AA, overlap_AA — замкнутые рациональные выражения от (alpha,R,s). _Roles:_ Pade-аппроксимант s_pade = роль «суррогат экспоненты exp(-2 alpha R)»; каждый интеграл = роль матричного элемента LCAO-гамильтониана; конкретная точка alpha=1, R=3/2 = роль «тестовая конфигурация». _Rules:_ s_pade = (12-6x+x^2)/(12+6x+x^2), x=alpha*R; интегралы — фиксированные полиномиальные/рациональные комбинации s и x; в точке all values рациональны (vm_compute) с правильным знаком (S,T>0, V<0, 0<s<1). _P4:_ ключевой P4-ход: бесконечный/трансцендентный объект (интеграл с exp(-2 alpha R)) ЗАМЕНЁН конечно-рациональным Pade [2/2] — экспонента (role-limit, нетерминирующий процесс) подменена Element-стороной (рациональная дробь). Это даёт точные Q-значения, но ценой систематической ошибки аппроксимации; финитизация здесь = усечение трансцендентного до рационального, не его достижение.
-- **Classical counterpart.** Классические аналитические двухцентровые интегралы Slater 1s-орбиталей (Roothaan / Mulliken; точные S_AB, T_AB, V_AB через exp(-alpha R)-функции) — стандарт квантовой химии. NEW здесь — НЕ новые интегралы, а их Pade-рационализация над Q: экспоненциальный множитель заменён дробью [2/2], что делает арифметику точно-рациональной ценой заметной (до ~4.5x на перекрытии) ошибки аппроксимации.
-- **Tags.** molecule, quantum-chemistry, two-center-integrals, pade, rational-arithmetic, finitization, methods, over-branding-risk
-
-**Lemmas (22):**
-
-| name | kind | role |
-|---|---|---|
-| `s_pade` | Definition | [2/2] Pade-аппроксимант для exp(-2 alpha R): (12-6x+x^2)/(12+6x+x^2) |
-| `overlap_AB` | Definition | интеграл перекрытия S_AB = s*(1+x+x^2/3) |
-| `kinetic_AB` | Definition | кинетический интеграл T_AB = alpha^2/2 * s * (1+x-x^2/3) |
-| `nuclear_AB` | Definition | ядерное притяжение V_AB = -alpha*s*(1+alpha*R) |
-| `nuclear_AA_B` | Definition | V_AA_B = -(1/R)*(1-(1+alpha*R)*s^2) (электрон на A, потенциал от B) |
-| `kinetic_AA` | Definition | одноцентровый кинетический T_AA = alpha^2/2 |
-| `nuclear_AA` | Definition | одноцентровое притяжение V_AA = -alpha |
-| `overlap_AA` | Definition | одноцентровое перекрытие S_AA = 1 (нормировка) |
-| `s_value` | Lemma | s_pade(1, 3/2) == 7/31 (точное значение в тестовой точке) |
-| `S_AB_value` | Lemma | overlap_AB(1,3/2,7/31) == 91/124 |
-| `T_AA_value` | Lemma | kinetic_AA(1) == 1/2 |
-| `V_AA_value` | Lemma | nuclear_AA(1) == -1 |
-| `T_AB_value` | Lemma | kinetic_AB(1,3/2,7/31) == 49/248 |
-| `V_AB_value` | Lemma | nuclear_AB(1,3/2,7/31) == -35/62 |
-| `overlap_AA_value` | Lemma | overlap_AA == 1 (reflexivity) |
-| `s_pade_positive` | Lemma | 0 < s_pade(1,3/2) |
-| `overlap_AB_positive` | Lemma | 0 < overlap_AB(...) — перекрытие положительно |
-| `T_AA_positive` | Lemma | 0 < kinetic_AA(1) — кинетическая энергия положительна |
-| `V_AA_negative` | Lemma | nuclear_AA(1) < 0 — притяжение отрицательно |
-| `T_AB_positive` | Lemma | 0 < kinetic_AB(...) — обменная кинетическая положительна |
-| `V_AB_negative` | Lemma | nuclear_AB(...) < 0 — обменное притяжение отрицательно |
-| `s_pade_bounded` | Lemma | s_pade(1,3/2) < 1 — перекрытие меньше единицы |
-
-**Key lemmas (deep):**
-
-- **`s_pade`** - Сердце файла и его главный методический ход: трансцендентная функция перекрытия exp(-2 alpha R) заменена рациональным Pade [2/2]. Это позволяет всю LCAO-арифметику вести точно над Q (vm_compute вместо численного интегрирования) — родственно проектному мотиву «финитизация = замена нетерминирующего процесса рациональным». Честно: Pade — приближение, exp(-2*1*1.5)=exp(-3)~=0.0498, а s_pade(1,3/2)=7/31~=0.2258 — расхождение в ~4.5 раза! Суррогат сохраняет качественные свойства (положительность, монотонный спад, <1), но НЕ численную точность перекрытия. Поэтому это методическое удобство, а не верный двухцентровый интеграл. _(pade, finitization, surrogate, methods)_
-- **`S_AB_value`** - Типичный «numerical» результат файла: точное рациональное значение интеграла перекрытия 91/124 в тестовой точке через vm_compute. Демонстрирует, что вся цепочка (s_pade -> overlap) замкнута над Q и вычислима. Но 91/124~=0.734 наследует ошибку Pade-суррогата (настоящий S_AB(R=3 a0 для 1s) ~ 0.3); значение проверяет согласованность формул, а не физический интеграл. _(instance-only, rational-arithmetic, overlap)_
-
-**Uniqueness - score 2 (methods).** Необычная формализация: весь набор двухцентровых LCAO-интегралов сведён к точной рациональной арифметике над Q заменой экспоненты перекрытия на Pade [2/2], так что каждое значение проверяется vm_compute/reflexivity.
-> _Caveat:_ ОВЕРБРЕНДИНГ-РИСК: имя «two-center integrals» обещает интегралы Slater-орбиталей, а в файле стоит Pade-суррогат экспоненты (s_pade(1,3/2)=7/31~0.2258 при exp(-3/2)~0.2231: аргумент равен alpha·R = 3/2). Знаки и границы проверены в ОДНОЙ точке alpha=1,R=3/2. Классические интегралы Рутана/Малликена; новизна — только рационализация-приём (score 2).
 
 ---
 
@@ -8731,127 +8019,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1427 - `src/stdlib/OS1Closure.v` - score 1 (exposition)
-
-**OS1 'analyticity' closure: honesty rollback -- polynomial-analytic + degree-ladder growth + concrete error bounds**
-
-- **Topic.** Re-closes the OS1 (analyticity) items of the lattice/character-transfer development after a June-2026 honesty rollback that DELETED vacuous 'exists deg, 0 <= deg' placeholders, replacing them with: polynomials are analytic, truncation degrees strictly grow with order (refinement ladder), and concrete positivity/error bounds for the Bessel partial sums at specific (beta, M).
-- **Role.** Closure/bookkeeping file gathering OS1 claims. Imports stdlib.QiPowerSeries (qi_analytic_at, qi_partial_sum, qi_polynomial, polynomial_is_analytic, constant_analytic), gauge.CharacterTransfer (bessel_partial, bessel_term), process.ProcessGaussianQ, SeriesConvergence. Exposes os1_small_facts_hold + os1_closure_count.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; ToS: stdlib.QiPowerSeries; ToS: process.ProcessGaussianQ; ToS: gauge.CharacterTransfer; ToS: SeriesConvergence
-- **E/R/R.** _Elements:_ конкретные коэффициенты a:nat->Qi, частичные суммы qi_partial_sum a z N; Bessel-частичные суммы bessel_partial 0 M 0 и члены bessel_term при фиксированных (beta,M). _Roles:_ qi_analytic_at = роль-предикат аналитичности; степень усечения deg = роль-метка яруса лестницы уточнения; решённость пункта = роль закрытия OS1. _Rules:_ полином аналитичен всюду (polynomial_is_analytic); рост степени n+2M < n+2(M+1); положительность bessel_partial > 0; убывание ошибки bessel_term(M+1) < bessel_term(M). _P4:_ честный P4-разворот ПРЯМО в файле: ранее стоявшие 'exists deg, 0 <= deg' были вакуумны (любой объект их удовлетворяет = не финитное содержание) и УДАЛЕНЫ; оставлены только конкретные финитные неравенства при фиксированных (beta,M) и строгий рост степени — реальная финитная актуальность вместо пустого экзистенциала.
-- **Classical counterpart.** Osterwalder-Schrader axiom OS1 (analyticity of Schwinger functions) -- ИМЯ файла; но содержательно файл доказывает лишь, что (а) полиномы целые/аналитичны (тривиально), (б) степени усечения растут, (в) конкретные Bessel I_0 частичные суммы при фиксированных beta положительны и их хвосты < 1/100, 1/1000. Это НЕ OS1-аналитичность функций Швингера общей теории, а конечно-рациональные проверки + честная замена удалённых вакуумных пунктов.
-- **Tags.** OS1, osterwalder-schrader, honesty-rollback, anti-sham, bessel, closure, over-branding-name, Q-arithmetic
-- **Notes.** qed=11 actual, matches os1_closure_count:=11 and the in-file note '11 real closure items ... (was declared 14 with three exists-deg paddings)'. Own axioms=0. File header comments explicitly document the June-2026 deletion of vacuous 'exists deg, 0<=deg' placeholders. Name OS1/analyticity over-brands vs actual finite content -- flagged.
-
-**Lemmas (13):**
-
-| name | kind | role |
-|---|---|---|
-| `os1_poly_analytic` | Theorem | полиномиальная частичная сумма аналитична в z0 (= polynomial_is_analytic) |
-| `os1_poly_next_sum_same` | Theorem | усечение полинома стабилизируется: qi_partial_sum a z (S N) = a z N (= polynomial_exact) |
-| `n_plus_2M_increasing` | Theorem | ★ строгий рост степени: n+2M < n+2(S M) (замена вакуумного exists deg=n+2M) |
-| `os1_I0_pos_b1` | Lemma | 0 < bessel_partial 0 1 0 (положительность при M=1) |
-| `os1_I0_pos_b2` | Lemma | 0 < bessel_partial 0 2 0 (M=2) |
-| `os1_error_b1_M2` | Lemma | bessel_term 0 3 1 < 1/100 (конкретная оценка ошибки) |
-| `os1_error_b1_M3` | Lemma | bessel_term 0 4 1 < 1/1000 |
-| `os1_error_decreasing` | Lemma | bessel_term 0 4 1 < bessel_term 0 3 1 (ошибка убывает) |
-| `two_M_increasing` | Theorem | строгий рост степени Тейлора: 2M < 2(S M) (замена вакуумного exists deg=2M) |
-| `os1_const_analytic` | Theorem | константа аналитична (= constant_analytic) |
-| `os1_small_facts` | Definition | ★ предикат-замена: полином-аналитичен AND рост степени AND положительность Bessel |
-| `os1_small_facts_hold` | Theorem | ★ доказательство os1_small_facts (конъюнкция трёх честных пунктов) |
-| `os1_closure_count` | Definition | = 11: число реальных закрытий после удаления 3 'exists deg, 0<=deg' шамов (было заявлено 14) |
-
-**Key lemmas (deep):**
-
-- **`os1_small_facts_hold`** - Капстоун-замена бывшего вакуумного os1_analyticity: конъюнкция (полином аналитичен всюду) AND (степень усечения строго растёт с порядком) AND (Bessel-частичная сумма положительна). Каждый конъюнкт честен и финитен. Историческая ценность файла — НЕ новая теорема, а документированный откат от пустых экзистенциалов к проверяемым неравенствам; сам файл в комментариях фиксирует удаление шамов. _(honesty-rollback, closure, degree-ladder)_
-- **`n_plus_2M_increasing`** - Содержательная замена вакуумного 'exists deg, deg = n+2M' на строгое n+2M < n+2(S M): степени усечения СТРОГО растут с порядком, т.е. полиномиальные приближения образуют настоящую лестницу уточнения (refinement ladder). Доказательство — одна lia. Тривиально как арифметика; ценно как честный носитель смысла вместо пустого экзистенциала. _(refinement-ladder, strict-growth, anti-sham)_
-
-**Uniqueness - score 1 (exposition).** Честный откат пунктов 'аналитичности' OS1: вакуумные 'exists deg, 0<=deg' удалены и заменены проверяемыми финитными фактами (полином аналитичен, степень растёт, конкретные Bessel-оценки).
-> _Caveat:_ Имя 'OS1/analyticity' оверклеймит: НЕ доказана OS-аналитичность функций Швингера. Реально — тривиальная аналитичность полиномов + рациональные оценки I_0 при конкретных (beta,M) + строгий рост степени. Ценность чисто методическая (документированное удаление шамов). os1_closure_count=11 согласован с числом Qed по содержанию.
-
----
-
-## #1428 - `src/stdlib/OS2Closure.v` - score 2 (methods)
-
-**OS2 'regularity' closure: honesty rollback -- exp-decay/tempered/correlator-in-[0,1] at concrete values**
-
-- **Topic.** Re-closes the OS2 (regularity / temperedness) items after a June-2026 honesty rollback that DELETED vacuous 'exists z, z == ...' and 'exists s, s == 0' placeholders, replacing them with: concrete geometric exp-decay bounds, by-type rationality of the transfer eigenvalue, zero distribution is tempered, the geometric correlator stays in [0,1] at every separation, and the gap ratio lies in (0,1).
-- **Role.** Closure/bookkeeping file for OS2 claims. Imports SeriesConvergence (Qpow), stdlib.ProcessDistribution (is_tempered, zero_dist_is_tempered, exp_decay + bounds), gauge.CharacterTransfer (transfer_eigenvalue), gauge.GapRatio (gap_ratio + bounds). Exposes os2_toy_facts_hold + os2_closure_count.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Qabs Lia ZArith Lqa; ToS: SeriesConvergence; ToS: stdlib.ProcessDistribution; ToS: gauge.CharacterTransfer; ToS: gauge.GapRatio
-- **E/R/R.** _Elements:_ конкретные степени Qpow (3/4)^10, (3/4)^20; transfer_eigenvalue 0 beta M как пара num#den; нулевое распределение fun _ => 0; gap_ratio 1. _Roles:_ is_tempered = роль-предикат умеренного роста; принадлежность [0,1] = роль ограниченности коррелятора; решённость = роль закрытия OS2. _Rules:_ экспоненциальный спад (3/4)^10 < 1/10; рациональность собств. значения по типу (num#den); 0<=(3/4)^K<=1 индукцией по K; 0<gap_ratio 1<1. _P4:_ честный P4-разворот в файле: ранее 'exists z, z == transfer_eigenvalue ...' и 'exists s, s == 0' (с неиспользуемым K) были вакуумны и УДАЛЕНЫ; оставлены конкретные финитные оценки и индуктивная ограниченность коррелятора на ВСЯКОМ K — реальная актуальность вместо пустых экзистенциалов.
-- **Classical counterpart.** Osterwalder-Schrader axiom OS2 (regularity / temperedness of Schwinger functions) -- ИМЯ файла; но содержательно доказаны лишь (а) конкретные (3/4)^k оценки спада, (б) by-type рациональность одного собств. значения, (в) умеренность НУЛЕВОГО распределения, (г) коррелятор-мажоранта в [0,1], (д) gap_ratio 1 в (0,1). Это НЕ OS2-регулярность общей теории поля, а конечно-рациональные проверки + честная замена удалённых вакуумных пунктов.
-- **Tags.** OS2, osterwalder-schrader, honesty-rollback, anti-sham, exp-decay, tempered, gap-ratio, over-branding-name, Q-arithmetic
-- **Notes.** qed=10 actual, matches os2_closure_count:=10. Own axioms=0. Header comments document June-2026 deletion of vacuous 'exists z'/'exists s, s==0' placeholders. os2_zero_tempered only covers the ZERO distribution; name OS2/regularity over-brands vs finite content -- flagged.
-
-**Lemmas (12):**
-
-| name | kind | role |
-|---|---|---|
-| `os2_exp_decay_b1` | Lemma | (3/4)^10 < 1/10 (конкретный экспоненциальный спад) |
-| `os2_exp_decay_b1_20` | Lemma | (3/4)^20 < 1/100 |
-| `os2_exp_beats_poly_concrete` | Lemma | (3/4)^10 * 11 < 1 (экспонента бьёт полином, конкретный инстанс) |
-| `transfer_eigenvalue_0_is_fraction` | Theorem | ★ статсумма-собств. значение рационально ПО ТИПУ: exists num den, transfer_eigenvalue = num#den (замена вакуумного exists z) |
-| `os2_zero_tempered` | Theorem | нулевое распределение умеренно (= zero_dist_is_tempered) |
-| `os2_exp_bounded_0` | Theorem | exp_decay (3/4) 0 <= 1 |
-| `os2_exp_bounded_1` | Theorem | exp_decay (3/4) 1 <= 1 |
-| `Qpow_3_4_in_unit_interval` | Theorem | ★ коррелятор в [0,1] на ВСЯКОМ K: 0<=(3/4)^K<=1 (замена вакуумного exists s, s==0) |
-| `os2_gap_ratio_bound` | Theorem | 0 < gap_ratio 1 < 1 |
-| `os2_toy_facts` | Definition | ★ предикат-замена: умеренность нуля AND gap_ratio в (0,1) AND экспоненциальный спад |
-| `os2_toy_facts_hold` | Theorem | ★ доказательство os2_toy_facts |
-| `os2_closure_count` | Definition | = 10: число реальных закрытий OS2 после удаления вакуумных пунктов |
-
-**Key lemmas (deep):**
-
-- **`Qpow_3_4_in_unit_interval`** - Содержательная замена бывшего вакуумного 'exists s:Q, s==0' (где K не использовался): теперь для ВСЯКОГО разделения K геометрический коррелятор-мажоранта (3/4)^K лежит в [0,1], доказано индукцией по K с lra на каждом шаге. Это честная равномерная ограниченность вместо пустого экзистенциала. Само содержание (0<=r^K<=1 при 0<r<1) элементарно. _(correlator-bound, induction, anti-sham, uniform)_
-- **`transfer_eigenvalue_0_is_fraction`** - By-type рациональность: transfer_eigenvalue 0 beta M есть Q, значит разбирается как num#den — формально 'exists num den, = num#den' доказывается destruct+reflexivity. Заменяет вакуумное 'exists z, z == transfer_eigenvalue' (которое выполнено тривиально для z:=само значение). Честнее, но всё ещё почти тавтологично — несёт лишь факт 'значение есть конкретная рациональная дробь'. _(rationality-by-type, anti-sham, near-tautology)_
-
-**Uniqueness - score 2 (methods).** Честный откат пунктов 'регулярности' OS2: вакуумные exists-плейсхолдеры удалены, заменены конкретными оценками экспоненциального спада, умеренностью нуля, ограниченностью коррелятора и (0,1)-вилкой gap_ratio.
-> _Caveat:_ Имя 'OS2/regularity' оверклеймит: НЕ доказана OS-регулярность функций Швингера. Реально — рациональные оценки (3/4)^k, by-type рациональность ОДНОГО собств. значения и умеренность лишь НУЛЕВОГО распределения. Ценность методическая (удаление шамов). os2_closure_count=10.
-
----
-
-## #1429 - `src/stdlib/OS3Closure.v` - score 2 (methods)
-
-**OS3 'covariance' closure: honesty rollback -- separation-only correlator + B_D group sizes + eigenvalue positivity**
-
-- **Topic.** Re-closes the OS3 (Euclidean covariance / symmetry) items after a June-2026 honesty rollback that DELETED vacuous 'exists val, _ == val' placeholders, replacing them with: by-type rationality/positivity of correlators and transfer eigenvalues, that the correlator depends only on separation t, the hyperoctahedral B_D group orders (2,8,48,384) from FiniteGroup, and commutativity of the plaquette sum.
-- **Role.** Closure/bookkeeping file for OS3 claims. Imports SeriesConvergence, stdlib.FiniteGroup (B1_size..B4_size), gauge.CharacterTransfer (full_correlation, transfer_eigenvalue, bessel_partial), gauge.CorrelationProof. Exposes os3_toy_facts_hold + os3_closure_count.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; ToS: SeriesConvergence; ToS: stdlib.FiniteGroup; ToS: gauge.CharacterTransfer; ToS: gauge.CorrelationProof
-- **E/R/R.** _Elements:_ full_correlation 1 t j beta M и transfer_eigenvalue j beta M как пары num#den; размеры групп B_D = 2^D * D! (2,8,48,384); сумма по плакетам a+b. _Roles:_ сдвиговая инвариантность = роль (коррелятор зависит лишь от разделения t); B_D = роль-группа решёточной симметрии; решённость = роль закрытия OS3. _Rules:_ by-type конечность коррелятора/собств. значения; full_correlation не зависит от позиции (рефлексивность по t); \|B_D\| = 2^D*D!; a+b==b+a (коммутативность плакет-суммы). _P4:_ честный P4-разворот в файле: бывшие 'exists val/q, _ == val' были вакуумны и УДАЛЕНЫ; оставлены by-type конечность (значение ЕСТЬ конкретная дробь), конкретные размеры конечной группы B_D и положительность собств. значения при beta=1 — финитная актуальность вместо пустых экзистенциалов; решётка B_D, а НЕ континуум SO(D), берётся как физическая (P4).
-- **Classical counterpart.** Osterwalder-Schrader axiom OS3 (Euclidean covariance of Schwinger functions) + hyperoctahedral group order \|B_D\| = 2^D * D! -- ИМЯ + B_D классичны; но содержательно файл даёт лишь by-type конечность коррелятора/собств. значения, его зависимость лишь от разделения t, четыре конкретных \|B_D\| и коммутативность суммы. Это НЕ OS3-ковариантность общей теории, а конечно-рациональные/групповые проверки + честная замена удалённых вакуумных пунктов.
-- **Tags.** OS3, osterwalder-schrader, honesty-rollback, anti-sham, hyperoctahedral, B_D, lattice-symmetry, over-branding-name, count-drift, Q-arithmetic
-- **Notes.** qed=11 actual; admitted=0; own axioms=0. INTERNAL count drift: os3_closure_count:=12 but only 11 Qed in the file (the 12th 'item' os3_sum_commutative is present but the declared count overstates by 1 vs actual Qed). Header comments document June-2026 deletion of vacuous 'exists val' placeholders. Name OS3/covariance over-brands vs finite content -- flagged. 24.12.2026 (вопрос 587): определение-счётчик `os3_closure_count := 12` убрано — число не равнялось числу доказанных утверждений файла (11); на его месте комментарий.
-
-**Lemmas (12):**
-
-| name | kind | role |
-|---|---|---|
-| `full_correlation_1_is_fraction` | Theorem | ★ коррелятор рационален по типу: exists num den, full_correlation = num#den (замена вакуумного exists val) |
-| `full_correlation_1_refl` | Theorem | коррелятор зависит лишь от разделения t (рефлексивность по позиции) |
-| `os3_eigenvalues_real` | Theorem | ★ собств. значение рационально=вещественно по типу: exists num den, transfer_eigenvalue = num#den |
-| `nat_sep_nonneg` | Theorem | 0 <= t (натуральное разделение неотрицательно) |
-| `os3_t0_pos_b1` | Lemma | 0 < transfer_eigenvalue 0 1 0 (положительность при beta=1) |
-| `os3_B1` | Theorem | \|B_1\| = 2^1*1! = 2 (= B1_size) |
-| `os3_B2` | Theorem | \|B_2\| = 2^2*2! = 8 (= B2_size) |
-| `os3_B3` | Theorem | \|B_3\| = 2^3*3! = 48 (= B3_size) |
-| `os3_B4` | Theorem | \|B_4\| = 2^4*4! = 384 (= B4_size) |
-| `os3_sum_commutative` | Theorem | a+b==b+a: сумма по плакетам коммутативна (ring) |
-| `os3_toy_facts` | Definition | ★ предикат-замена: by-type конечность собств. значений AND \|B_4\|=384 AND положительность собств. значения |
-| `os3_toy_facts_hold` | Theorem | ★ доказательство os3_toy_facts |
-
-**Key lemmas (deep):**
-
-- **`os3_B4`** - Самый содержательный пункт: порядок гипероктаэдрической группы B_4 = 2^4 * 4! = 384, делегировано B4_size из FiniteGroup. Это реальная (хотя классическая) комбинаторика конечной группы решёточных симметрий, берущейся в ToS как ФИЗИЧЕСКАЯ симметрия вместо континуума SO(4). Содержание стандартно (\|B_D\|=2^D D!), ценность — финитная замена вакуумной covariance-заглушки. _(hyperoctahedral, finite-group, lattice-symmetry, B_D)_
-- **`full_correlation_1_is_fraction`** - By-type рациональность коррелятора: full_correlation 1 t j beta M есть Q, разбирается destruct+reflexivity как num#den. Заменяет вакуумное 'exists val, _ == val'. Честнее пустого экзистенциала, но почти тавтологично — несёт лишь 'значение есть конкретная дробь' + (в full_correlation_1_refl) зависимость только от t. Реальной трансляционной инвариантности теории это не доказывает. _(translation-invariance, rationality-by-type, anti-sham, near-tautology)_
-
-**Uniqueness - score 2 (methods).** Честный откат пунктов 'ковариантности' OS3: вакуумные exists-заглушки удалены, заменены by-type конечностью коррелятора, его зависимостью лишь от разделения, конкретными порядками решёточной группы B_D и положительностью собств. значения.
-> _Caveat:_ Имя 'OS3/covariance' оверклеймит: НЕ доказана OS-ковариантность функций Швингера. Реально — by-type конечность, рефлексивность по позиции, |B_D|=2^D D! (классика) и одна положительность при beta=1. Ценность методическая. ВНИМАНИЕ: os3_closure_count:=12, а фактических Qed=11 (внутренний счётчик завышен на 1).
-
----
-
 ## #1436 - `src/stdlib/OscillatorTraces.v` - score 1 (exposition)
 
 **Adjacency-matrix traces tr(X^2), tr(X^4) of a path graph: closed form + lookup table over Q**
@@ -8987,7 +8154,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **SU(2) lattice partition function vs Bessel-truncation order M: monotone convergence + persistent gap over Q**
 
 - **Topic.** Replicates a Bessel-series transfer-eigenvalue stack over Q, defines Z(beta,M)=t_0+3*t_1 truncated at Bessel order M, and proves at beta=1 that Z increases with M (M=0,1,2), the increments diminish, and the mass gap t_0-t_1 stays positive at M=0,1,2.
-- **Role.** Convergence-diagnostic leaf for the lattice transfer-matrix / mass-gap thread (sibling of CharacterTransfer.v, from which Bessel infra is replicated to avoid stale .vo). Self-contained otherwise; terminal.
+- **Role.** Convergence-diagnostic leaf for the lattice transfer-matrix / mass-gap thread (sibling of CharacterTransfer.v, from which Bessel infra is replicated to avoid stale .vo). Self-contained otherwise; terminal. By the code on 2027-01-01: CharacterTransfer.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 14 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia ZArith Qabs Lqa
 - **E/R/R.** _Elements:_ частичные суммы Бесселя bessel_partial_local, собственные значения transfer_eig_local j 1 M, значения Z_at_M 1 M и щели gap_M0/M1/M2 — все конкретные Q-числа при beta=1. _Roles:_ порядок усечения M играет роль уровня приближения (L5-градиент точности); transfer_eig = роль собственного значения переноса; gap = роль наблюдаемого (масс-щель). _Rules:_ Z(beta,M)=t_0(M)+3 t_1(M); t_j=bessel_partial(2j)-bessel_partial(2j+2); монотонность Z по M и положительность щели проверены vm_compute. _P4:_ ОБРАЗЕЦ границы финитизации: точная Z(beta) — нетерминирующий процесс (ряд Бесселя, role-limit, в комментарии назван 58% off при M=0, истина ~2.96 не достигается), а каждая частичная сумма Z_at_M beta M — конечное Element-число (vm_compute терминирует). Доказано лишь поведение конечного числа рунгов (M=0,1,2) при beta=1; предел M->inf и сходимость как теорема НЕ установлены.
@@ -9031,37 +8198,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Точно-рациональная диагностика сходимости решёточной SU(2)-статсуммы по порядку усечения ряда Бесселя: монотонный рост Z, убывание приростов и устойчивая положительная масс-щель на конечном числе рунгов (M=0,1,2), с честной фиксацией 58%-ошибки усечения при beta=1.
 > _Caveat:_ Бессель-разложение transfer-матрицы SU(2) и Z=sum (2j+1)t_j — стандартная решёточная калибровочная теория. Проверены ТОЛЬКО M=0,1,2 при beta=1 и при усечении j-суммы до j<=1; ни сходимость Z(M)->Z как теорема, ни масс-щель в континуальном пределе НЕ доказаны (лишь монотонность/положительность нескольких Q-чисел). 'Mass gap' здесь = положительность разности двух усечённых собственных значений на 3 рунгах, не Янг-Миллсовая щель. Ценность над score 1 — честная P4-диагностика процесс-vs-Element с явной оценкой грубости.
-
----
-
-## #1441 - `src/stdlib/PathIntegralUnification.v` - score 1 (exposition)
-
-**Три определения наблюдаемой плакеты сходятся к 9/20 (мост к функции разбиения Z)**
-
-- **Topic.** Трёхстрочный мост: отношение I1/I0 формального 'path-integral' разбиения, plaquette-as-observable и прямая plaquette — все три дают одно рациональное значение 9/20 в точке (b=1, M=1).
-- **Role.** Тонкий синтез-мост. Импортирует stdlib.I1_FormalPathIntegral, stdlib.I1_CorrelationFromZ, process.ProcessPlaquette, process.ProcessPhysicalSigma, gauge.CharacterTransfer и просто связывает их готовые результаты (ratio_b1_M1, plaquette_obs_b1, plaquette_b1_M1). Не переиспользуется ниже (терминальный файл вены).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; stdlib.I1_FormalPathIntegral; stdlib.I1_CorrelationFromZ; process.ProcessPlaquette; process.ProcessPhysicalSigma; gauge.CharacterTransfer
-- **E/R/R.** _Elements:_ конкретные рациональные значения: I1_partial 1 1, I0_partial 1 1, аргументы (5#4),(9#16); сама плакета 9#20 (L1+P4). _Roles:_ наблюдаемая плакета = роль (среднее по статистическому весу); функция разбиения Z = роль-нормировка; три определения = три способа назначить одну роль. _Rules:_ правило Z: <O> = I1/I0; plaquette_as_observable(beta,…); plaquette(b,M); согласование трёх правил в одной точке. _P4:_ конечная актуальность: всё вычислено в ОДНОЙ точке решётки (b=1,M=1) — Element-инстанс, а не предельный континуальный path-integral; 'унификация' = совпадение трёх рациональных чисел, не доказательство тождества определений на всей области.
-- **Classical counterpart.** Стандартное определение средней наблюдаемой через функцию разбиения <O> = (1/Z)∂Z/∂J и решёточное среднее по плакете в lattice gauge theory (Wilson). Здесь НЕТ нового результата: проверено лишь численное совпадение трёх готовых рациональных значений в одной точке решётки; континуального интеграла по путям и общего тождества определений не доказывается.
-- **Tags.** stdlib, bridge, plaquette, partition-function, lattice, rational, over-branding, P4
-
-**Lemmas (4):**
-
-| name | kind | role |
-|---|---|---|
-| `sigma_from_Z` | Theorem | I1_partial 1 1 / I0_partial 1 1 == 9#20 (отношение разбиений = наблюдаемая), делегирует ratio_b1_M1 |
-| `plaquette_from_Z_instance` | Theorem | plaquette_as_observable (5#4)(9#16) == 9#20, делегирует plaquette_obs_b1 |
-| `path_integral_bridge` | Theorem | ★ конъюнкция: три определения (отношение Z, наблюдаемая, прямая plaquette) все == 9#20 |
-| `pi_unification_count` | Definition | счётчик := 3%nat (число объединённых определений; не лемма) |
-
-**Key lemmas (deep):**
-
-- **`path_integral_bridge`** - Несущая лемма-мост: утверждает, что три формально различных определения плакеты — отношение I1/I0 'формального интеграла по путям', plaquette_as_observable от (5#4,9#16) и прямая plaquette 1 1 — дают ОДНО значение 9#20. Доказательство = split + три exact на импортированные равенства; собственного математического содержания нет, ценность чисто связующая. Честно: это совпадение в ЕДИНСТВЕННОЙ рациональной точке (b=1,M=1), а не тождество определений; название 'PathIntegral'/'функция разбиения Z' существенно шире проверенного. _(bridge, plaquette, instance, over-branding)_
-- **`sigma_from_Z`** - Локализует мысль 'наблюдаемая = производная/отношение функции разбиения': <sigma> = I1/I0 = 9#20. Это рациональная решёточная иллюстрация стандартного определения средней наблюдаемой через Z, делегированная в ratio_b1_M1 из I1_CorrelationFromZ. _(partition-function, observable, rational)_
-
-**Uniqueness - score 1 (exposition).** Связывает три ранее доказанных рациональных значения плакеты (отношение Z, наблюдаемая, прямая plaquette) в одно равенство 9/20 в точке (b=1,M=1).
-> _Caveat:_ Плумбинг-мост, 0 нового содержания — три exact на импортированные равенства. Над-брендинг: имена 'PathIntegralUnification' и 'функция разбиения Z' обещают общий интеграл по путям, а доказано лишь численное совпадение в ОДНОЙ рациональной точке. Классика: среднее наблюдаемой через Z (Wilson lattice).
 
 ---
 
@@ -10081,7 +9217,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Finite-difference operators on processes: forward/backward/second diff, discrete Leibniz, discrete Schrodinger**
 
 - **Topic.** Defines forward_diff (f(K+1)-f(K)), backward_diff, second_diff (= f(K+2)-2f(K+1)+f(K)) as ProcessOps, proves linearity (additive + scaling), a discrete Leibniz rule, and packages a discrete Schrodinger operator -second_diff f + V*f with its free-particle form.
-- **Role.** Core discrete-calculus toolkit for the process/lattice-physics thread. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessOperatorF (ProcessOp, is_linear). The forward/second-difference and discrete Schrodinger operators are reusable building blocks for lattice dispersion / discrete QM files.
+- **Role.** Core discrete-calculus toolkit for the process/lattice-physics thread. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessOperatorF (ProcessOp, is_linear). The forward/second-difference and discrete Schrodinger operators are reusable building blocks for lattice dispersion / discrete QM files. By the code on 2027-01-01: ProcessLatticeDispersion.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: stdlib.ProcessOperatorF
 - **E/R/R.** _Elements:_ процессы f,g : nat->Q как дискретные функции на решётке; индекс стадии K; потенциал V : RealProcess. _Roles:_ forward/backward/second_diff — роли дискретных производных (разностные операторы); discrete_schrodinger — роль гамильтониана; is_linear — роль линейного оператора. _Rules:_ forward_diff f K = f(S K) - f K; second_diff = forward∘forward = f(K+2)-2f(K+1)+f(K); дискретный Лейбниц Δ(fg) = f·Δg + (shift g)·Δf; H f = -second_diff f + V·f. _P4:_ производная реализована как КОНЕЧНАЯ разность соседних стадий (Element-сторона) — никакого предела h->0; это и есть финитная актуальность: оператор вычислим точно на каждом узле, континуальный дифференциальный оператор (role-limit) лишь имитируется разностным.
@@ -10160,40 +9296,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Набросок умеренных распределений над ℚ: быстро убывающие пробные функции, ограниченные функционалы, конечно-суммовое спаривание seq_to_dist, и наблюдение P4 'на конечной решётке все распределения умеренны'.
 > _Caveat:_ Классическая теория Шварца (S, S', умеренные распределения) — стандарт; здесь лишь финитная имитация над nat->Q с конечными суммами. Доказаны только тривиальные крайние случаи (ноль умеренен, r^n<=1 при n<=2); ключевое наблюдение о коллапсе умеренности на конечной решётке оставлено комментарием, не теоремой. zero_dist_tempered и zero_dist_is_tempered — дубликаты.
-
----
-
-## #1480 - `src/stdlib/ProcessEmergentQuantization.v` - score 3 (new-framing)
-
-**Capstone: hydrogen-on-a-lattice as DERIVED (not calibrated) — re-exporting concrete rational eigenvalues**
-
-- **Topic.** A consolidation/capstone re-exporting earlier results to argue lattice quantization is emergent rather than fitted: lattice_energy 1 1 0 > 0, coulomb_potential_lattice has no 1/r singularity (= -alpha at k=0), the spectrum index is discrete (0 < S K), and concrete values transfer_eigenvalue 0 1 0 = 7/8 and lattice_energy 1 1 0 = 18496/21504.
-- **Role.** Narrative capstone of the process-lattice hydrogen thread; 0 new content — every theorem is `exact <imported lemma>`. Imports stdlib.ProcessLatticeDispersion, stdlib.ProcessLatticeCoulomb, stdlib.ProcessOperatorF, stdlib.TransferAsOperator, SeriesConvergence, gauge.CharacterTransfer. Reuses their concrete Q values to mount a comparison against White et al. (PRR 2026).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; ToS: process.ProcessCore; ToS: stdlib.ProcessLatticeDispersion; ToS: stdlib.ProcessLatticeCoulomb; ToS: stdlib.ProcessOperatorF; ToS: stdlib.TransferAsOperator; ToS: SeriesConvergence; ToS: gauge.CharacterTransfer
-- **E/R/R.** _Elements:_ конкретные рациональные величины решётки: lattice_energy 1 1 0, coulomb_potential_lattice alpha 1 0, transfer_eigenvalue 0 1 0 = 7#8, энергия 18496#21504. _Roles:_ dispersion/coulomb/transfer — роли ВЫВЕДЕННЫХ (не калиброванных) ингредиентов: дисперсия из transfer, 1/r из геометрии Редже, дискретность из P4; energy/eigenvalue — роль вычислимого спектра. _Rules:_ энергия положительна; кулон конечен (= -alpha при k=0, нет сингулярности); индекс спектра 0<S K; собственное значение = 7#8 точным вычислением. _P4:_ дискретность спектра постулируется как СЛЕДСТВИЕ P4 (конечная решётка), а не граничного условия; отсутствие сингулярности 1/r при k=0 — прямое проявление финитной актуальности (нет точки r=0). Это капстоун-манифест Element-стороны: всё вычислимо рационально, в отличие от калибруемого континуума.
-- **Classical counterpart.** Mirrors lattice/finite-difference discretizations of the hydrogen problem (tight-binding dispersion w ~ D k^2, a regularized 1/r Coulomb on a lattice, transfer-matrix eigenvalues) and the standard point that a UV lattice removes the r=0 singularity. The named foil is White et al. (PRR 2026), where dispersion, 1/r and D are chosen/calibrated. What differs in CLAIM: the file asserts these ingredients are DERIVED (from the transfer operator and Regge geometry) and discreteness follows from P4 rather than a boundary condition; what is actually PROVEN here is only positivity, finiteness, and two concrete rational numbers (7/8, 18496/21504) re-exported from the dependency files — not a hydrogen spectrum and not the derivation itself.
-- **Tags.** lattice-hydrogen, emergent-quantization, transfer-matrix, no-singularity, capstone, over-branding-risk, new-framing, P4
-- **Notes.** emergent_quant_count := 7%nat vs actual 6 Qed (off by one). All six theorems are `exact <imported lemma>` (0 new content) — pure re-export/consolidation. Header comment 'Hydrogen DERIVED, not calibrated' + '0 free parameters' table overstate what is proven; flagged as over-branding in uniqueness.caveat. No STATUS header. 24.12.2026 (вопрос 587): определение-счётчик `emergent_quant_count := 7` убрано — число не равнялось числу доказанных утверждений файла (6); на его месте комментарий.
-
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `dispersion_derived` | Theorem | 0 < lattice_energy 1 1 0 (дисперсия выведена, энергия положительна) — exact energy_1_positive |
-| `coulomb_derived` | Theorem | coulomb_potential_lattice alpha 1 0 == -alpha (1/r выведен, без сингулярности) — exact no_coulomb_singularity |
-| `spectrum_discrete` | Theorem | 0 < S K — индекс спектра дискретен (lia) |
-| `no_singularity_coulomb` | Theorem | coulomb_potential_lattice 1 1 0 == -(1) (конечность при alpha=1) |
-| `transfer_eigenvalues_computable` | Theorem | ★ transfer_eigenvalue 0 1 0 == 7#8 И lattice_energy 1 1 0 == 18496#21504 |
-| `emergent_quantization_genuine` | Theorem | ★ капстоун-свод: энергия>0 + кулон=-alpha + собств.знач=7#8 |
-
-**Key lemmas (deep):**
-
-- **`transfer_eigenvalues_computable`** - Единственная вычислительно-содержательная теорема: предъявляет ТОЧНЫЕ рациональные величины transfer_eigenvalue 0 1 0 = 7/8 и lattice_energy 1 1 0 = 18496/21504 — это и есть 'D из собственных значений, а не из калибровки'. Машинно-проверяемая Element-сторона тезиса. Честно: оба значения лишь re-export из ProcessLatticeDispersion/TransferAsOperator (exact ...), их derivation и связь с физическим водородом — в тех файлах, не здесь; 18496/21504 ≈ 0.86 не нормирована на спектр водорода. _(eigenvalue, exact-rational, transfer, re-export)_
-- **`emergent_quantization_genuine`** - Капстоун-конъюнкция (энергия>0 ∧ кулон=-alpha ∧ собств.знач=7/8), оформляющая нарратив 'квантование эмерджентно, а не подгоночно' против White et al. (PRR 2026). Чистая консолидация (0 нового содержания, всё exact <import>). Уровень — обрамление/new-framing: переформулировка дискретности спектра как СЛЕДСТВИЯ P4, а не граничного условия; но сам шаг от рациональных чисел к ВОДОРОДНОМУ спектру (Ридберг, серии) здесь не делается — это риск over-branding. _(capstone, emergent, framing, no-new-content)_
-
-**Uniqueness - score 3 (new-framing).** Капстоун-обрамление 'эмерджентного квантования': дискретность спектра как следствие P4 (конечная решётка), а не граничного условия; кулон без 1/r-сингулярности; точные рациональные собственные значения 7/8 и 18496/21504, машинно-проверенные.
-> _Caveat:_ OVER-BRANDING РИСК: заголовок 'Hydrogen DERIVED, not calibrated' и таблица '0 free parameters' сильно превышают доказанное. Файл — чистая консолидация (0 нового, всё exact <import>); реально проверены лишь energy>0, coulomb=-alpha и ДВА конкретных числа, НЕ водородный спектр и НЕ сама деривация дисперсии/1/r (они в ProcessLatticeDispersion/ProcessLatticeCoulomb/TransferAsOperator). Решёточная регуляризация 1/r-сингулярности — стандарт; '~1 free parameter (alpha_EM)' признаётся в комментарии. Значение 18496/21504 не нормировано на реальный спектр водорода.
 
 ---
 
@@ -10340,7 +9442,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Lattice Coulomb potential over Q: -alpha/r on shells, finite innermost value (no r=0 singularity)**
 
 - **Topic.** Defines coulomb_potential_lattice alpha ell k := -alpha/shell_radius(ell,k) on a discrete shell lattice (reusing shell_radius from the Schwarzschild-Regge process module) and shows it is finite at the innermost shell (= -alpha), takes -1/10 and -1/100 at shells 9 and 99, weakens with radius, and deepens toward the core.
-- **Role.** Applied bridge file: imports process.ProcessCore, process.ProcessSchwarzschildRegge (shell_radius), stdlib.ProcessOperatorF and stdlib.ProcessDiscreteOperator to assemble a discrete Schrodinger operator coulomb_schrodinger_lattice and a hydrogen_process_lattice. Demonstrates Coulomb as a relabeling of the Schwarzschild lattice. By the code on 2026-12-26: imported by ProcessEmergentQuantization.
+- **Role.** Applied bridge file: imports process.ProcessCore, process.ProcessSchwarzschildRegge (shell_radius), stdlib.ProcessOperatorF and stdlib.ProcessDiscreteOperator to assemble a discrete Schrodinger operator coulomb_schrodinger_lattice and a hydrogen_process_lattice. Demonstrates Coulomb as a relabeling of the Schwarzschild lattice. By the code on 2026-12-26: imported by ProcessEmergentQuantization. By the code on 2027-01-01: ProcessEmergentQuantization.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch; no file imports this one now.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; ToS: process.ProcessCore; ToS: process.ProcessSchwarzschildRegge; ToS: stdlib.ProcessOperatorF; ToS: stdlib.ProcessDiscreteOperator
 - **E/R/R.** _Elements:_ дискретная решётка оболочек с радиусами shell_radius(ell,k); потенциал -alpha/r в узлах; конкретные оболочки k=0,9,99. _Roles:_ coulomb_potential_lattice — роль потенциала; shell_radius — роль дискретного радиуса (общая со Шварцшильдом); discrete_schrodinger — роль гамильтониана-оператора; hydrogen_process_lattice — роль состояния-процесса. _Rules:_ правило V(k) = -alpha/shell_radius(ell,k); монотонность по k (ослабевает наружу, углубляется к ядру); вычисления field/lra на точных рациональных. _P4:_ ключевая P4-грань: решётка НЕ имеет узла r=0, поэтому континуумная сингулярность 1/r при r→0 устранена структурно — внутренний узел даёт КОНЕЧНОЕ значение -alpha. Это финитизация-как-избегание (нет точки сингулярности), а не разрешение особенности; -alpha — Element-значение на самом внутреннем конечном узле.
@@ -10371,47 +9473,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Кулоновский потенциал -alpha/r на дискретной решётке оболочек над Q: внутренний узел конечен (-alpha), особенность 1/r устранена структурно отсутствием узла r=0; единая решёточная форма с гравитацией Шварцшильда.
 > _Caveat:_ Физически нового нет — заголовок файла прямо говорит 'Coulomb = Schwarzschild relabeled'; это тот же решёточный 1/r-потенциал под другим именем. 'Нет сингулярности' = решётка просто не имеет точки r=0 (избегание, не разрешение особенности); не выведены ни спектр водорода, ни уровни энергии. Отличие от классики — лишь дискретизация и процессная подача (методический выбор).
-
----
-
-## #1486 - `src/stdlib/ProcessLatticeDispersion.v` - score 2 (methods)
-
-**Решёточная дисперсия из transfer-matrix: импульс, энергия, эфф. масса как рац. процессы**
-
-- **Topic.** Определяет решёточный импульс k(j,K)=2π·j/(K+1) (с π≈22/7), энергию уровня из собственного значения transfer-оператора, эффективную массу и дисперсионное отношение D=E/k², обёрнутые в RealProcess по разрешению K.
-- **Role.** Прикладной файл над gauge/transfer-инфраструктурой. Импортирует process.ProcessCore (RealProcess), stdlib.TransferAsOperator (energy_from_eigenvalue, ground_energy_zero, energy_gap_positive), gauge.CharacterTransfer, SeriesConvergence. По коду на 26.12.2026: подключается файлом ProcessEmergentQuantization.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa; ToS: process.ProcessCore; ToS: SeriesConvergence; ToS: stdlib.TransferAsOperator; ToS: gauge.CharacterTransfer
-- **E/R/R.** _Elements:_ конкретные рациональные числа: импульс k=2·(22/7)·j/(K+1), энергия E1=18496/21504, дискретные индексы уровня j и разрешение K. _Roles:_ transfer-собственное значение = роль-генератор энергии; разрешение K = роль-параметр процесса; дисперсия D=E/k² = роль-отношение энергия↔импульс. _Rules:_ k(0,K)=0 (нулевая мода), E(0)=0 при ненулевом λ (ground_energy_zero), E(1)=18496/21504>0 (щель), D>0 когда E>0 и k>0. _P4:_ вся дисперсия — конечный рациональный объект на каждом K (Element-сторона): импульс/энергия вычислимы как Q; континуумный предел k→0, K→∞ обёрнут в процесс dispersion_process, но НЕ берётся — предел остаётся role-limit'ом, файл живёт целиком на Element-стороне.
-- **Classical counterpart.** Решёточное дисперсионное соотношение E(k) и эффективная масса m*=ℏ²/(d²E/dk²) из физики твёрдого тела / решёточной КТП — классика. Здесь НЕ выводится непрерывная кривая E(k) и не берётся континуумный предел: даны лишь импульс-формула с π≈22/7 и единичные рациональные значения энергии (18496/21504) на одной решётке beta=1,M=0. Импорт переносит всю спектральную работу из transfer-оператора.
-- **Tags.** lattice, dispersion, transfer-matrix, effective-mass, rational-instance, over-branding-risk, P4
-- **Notes.** Нет STATUS-заголовка. dispersion_count := 10 НЕ равно фактическим 7 Qed (внутренний маркер-счётчик, не заявление заголовка). π приближено 22/7.
-
-**Lemmas (13):**
-
-| name | kind | role |
-|---|---|---|
-| `lattice_momentum` | Definition | решёточный импульс k(j,K)=2·(22/7)·j/(K+1), π приближено 22/7 |
-| `momentum_0` | Lemma | k(0,K)=0 — нулевая мода имеет нулевой импульс |
-| `momentum_positive` | Lemma | k(1,S K)>0 — первая ненулевая мода положительна |
-| `lattice_energy` | Definition | энергия уровня j = energy_from_eigenvalue (делегат к transfer-оператору) |
-| `energy_0` | Lemma | E(0)=0 при ненулевом собственном значении (основное состояние) |
-| `energy_1_value` | Lemma | E(1,1,0)=18496/21504 — конкретное значение щели |
-| `energy_1_positive` | Lemma | E(1,1,0)>0 — щель строго положительна (через lra) |
-| `effective_mass` | Definition | m_eff = k²/(2E) — нерелятивистская эффективная масса |
-| `dispersion_D` | Definition | дисперсионное отношение D = E/k² |
-| `dispersion_positive` | Lemma | D>0 при условии E>0 и k>0 (условная положительность) |
-| `dispersion_process` | Definition | K ↦ D(beta,M,K) как RealProcess (дисперсия = процесс по разрешению) |
-| `lattice_dispersion_foundation` | Theorem | ★ синтез: E1=18496/21504 ∧ E1>0 ∧ ∀K k(0,K)=0 |
-| `dispersion_count` | Definition | счётчик := 10 (НЕ совпадает с факт. 7 Qed — внутренний маркер) |
-
-**Key lemmas (deep):**
-
-- **`lattice_dispersion_foundation`** - Капстоун-синтез файла: собирает значение щели (18496/21504), её положительность и обнуление импульса нулевой моды в одну конъюнкцию. Это НЕ дисперсионное соотношение как закон, а три конкретных рациональных факта о фиксированной решётке (beta=1, M=0). Честно: вся физическая нагрузка («энергия из собственного значения transfer-матрицы») лежит в импортируемом TransferAsOperator; здесь — обёртка импульса и компоновка. _(lattice, transfer-matrix, rational-instance, synthesis)_
-- **`dispersion_positive`** - Единственная нетривиальная импликация: D=E/k²>0 ПРИ УСЛОВИИ E>0 и k>0. Условность честная — положительность не выводится, а постулируется в гипотезах и пробрасывается через Qmult_lt_0_compat/Qinv_lt_0_compat. По сути это лемма о знаке частного, не о физике дисперсии. _(positivity, conditional, sign-lemma)_
-
-**Uniqueness - score 2 (methods).** Необычная финитная (over-Q) упаковка решёточной дисперсии: импульс/энергия/эфф.масса как точные рациональные величины и дисперсия-как-процесс RealProcess по разрешению K.
-> _Caveat:_ Сильный риск over-branding: имя обещает «дисперсионное соотношение», но файл даёт лишь обёртку импульса + компоновку чужих (transfer-оператор) рациональных значений на ОДНОЙ решётке. π грубо приближено 22/7; континуумный предел заявлен процессом, но НЕ берётся; положительность дисперсии условна. dispersion_count=10 расходится с факт. 7 Qed.
 
 ---
 
@@ -10624,7 +9685,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Linear operators on process space: diagonal operator has discrete spectrum; self-adjoint eigenvalues 'real' (trivial over Q)**
 
 - **Topic.** Defines linear operators ProcessOp = RealProcess->RealProcess, the eigen-problem and discrete-spectrum predicate, then shows the diagonal operator is linear, has an explicit eigenbasis/spectrum, and that any self-adjoint operator's eigenvalues are rational — which over Q is automatic.
-- **Role.** Operator-theory layer over process arithmetic. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessSpace. Capstone-style file (process_operator_foundation gathers four facts). By the code on 2026-12-26: imports process.ProcessCore, ProcessRing and ProcessSpace; imported by 11 files, among them EigenvalueUnification, HamiltonianProcess, MeasurementProcessF, ProcessBornRuleUnified, ProcessDiscreteOperator, ProcessEmergentQuantization.
+- **Role.** Operator-theory layer over process arithmetic. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessSpace. Capstone-style file (process_operator_foundation gathers four facts). By the code on 2026-12-26: imports process.ProcessCore, ProcessRing and ProcessSpace; imported by 11 files, among them EigenvalueUnification, HamiltonianProcess, MeasurementProcessF, ProcessBornRuleUnified, ProcessDiscreteOperator, ProcessEmergentQuantization. By the code on 2027-01-01: EigenvalueUnification.v, HamiltonianProcess.v, ProcessEmergentQuantization.v, named in this record, were removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Qabs Lqa List; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: stdlib.ProcessSpace
 - **E/R/R.** _Elements:_ ProcessOp = функция процесс->процесс; диагональный оператор diagonal_op d, нулевой/тождественный операторы; собственные процессы (Kronecker-дельта-базис). _Roles:_ is_linear (add+scale) = роль линейности; is_eigenprocess/has_discrete_spectrum = спектральная роль; is_self_adjoint = роль симметрии на конечной свёртке длины N. _Rules:_ линейность и собственное уравнение проверяются поточечно на каждом K (ring); самосопряжённость — равенство конечных свёрток на N=0 и N=1. _P4:_ спектр предъявляется КОНСТРУКТИВНО: для diagonal_op даны явные λ(n)=d(n) и собственные векторы e_n — Element-сторона (счётный, но поэлементно вычислимый спектр); собственные значения уже лежат в Q (num # den), так что «вещественность» = тождество, а не доказанное свойство — реификации иррациональных спектров нет.
@@ -11159,7 +10220,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Rational points on S¹ DERIVED: one stereographic generator, SO(2,ℚ) group law, (−1,0) role-limit**
 
 - **Topic.** Replaces the ad hoc 3-4-5 / 5-12-13 constants scattered across the ℚ-kinematics cluster with a single derivation: every rational circle point is param(t) = ((1−t²)/(1+t²), 2t/(1+t²)), the triples are its instances, composition of rotations is tangent-addition (the SO(2,ℚ) group law), and the chart's single gap (−1,0) is an unreachable role-limit (P4-boundary).
-- **Role.** Elements-foundation of the ℚ-kinematics program: meant to be referenced by TimeDilation.v, NumericalPredictions.v, QubitThreeFormulas.v, SHOThreeFormulas.v, GaugeFieldFromConnection.v, process_qm/HilbertAsProcess.v (was hard-coded there). Self-contained: replicates cmul (no ComplexOverQ/Mat2 import) and coprime (no GCD.v import) to stay robust to stale .vo.
+- **Role.** Elements-foundation of the ℚ-kinematics program: meant to be referenced by TimeDilation.v, NumericalPredictions.v, QubitThreeFormulas.v, SHOThreeFormulas.v, GaugeFieldFromConnection.v, process_qm/HilbertAsProcess.v (was hard-coded there). Self-contained: replicates cmul (no ComplexOverQ/Mat2 import) and coprime (no GCD.v import) to stay robust to stale .vo. By the code on 2027-01-01: TimeDilation.v, NumericalPredictions.v, QubitThreeFormulas.v, SHOThreeFormulas.v, GaugeFieldFromConnection.v, HilbertAsProcess.v, named in this record, were removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa
 - **E/R/R.** _Elements:_ рациональный параметр t∈ℚ, целая пара (m,n), сами тройки (3-4-5, 5-12-13) — конечно-актуальны над ℚ (L1+P4). _Roles:_ точка (a,b)∈S¹ — роль параметра t; исключённая точка (−1,0)=t→∞ — единственный пробел параметризации = role-limit; примитивность тройки (gcd=1) — числовая грань. _Rules:_ a²+b²=1 (определяющее); Euclid (m²−n²)²+(2mn)²=(m²+n²)² (чистый ring, без деления); стереографическая карта t↦param(t) = ПОРОЖДАЮЩЕЕ правило; тангенс-сложение t⊕s=(t+s)/(1−ts) = групповой закон SO(2,ℚ). _P4:_ точка (−1,0) недостижима НИ ОДНИМ t∈ℚ — предел процесса t→∞, встроенный role-limit (px_ne_neg1). Континуальная окружность = role-limit плотного ℚ-процесса; магические тройки = экземпляры param, не атомы — ниточка прямо в теорему-границу финитизации (вена A/H1).
@@ -11207,181 +10268,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 4 (synthesis+observation).** Архитектурная консолидация: разбросанные ad-hoc пифагоровы тройки выведены как экземпляры ОДНОГО стереографического генератора, групповой закон SO(2,ℚ)≅(ℚ∪{∞},⊕) доказан как теорема, а единственный пробел карты (−1,0) реифицирован как role-limit/P4-граница — Elements-слой ℚ-кинематики выведен из ℚ и пришит к вене A/H1.
 > _Caveat:_ КАЖДЫЙ математический кирпич классичен (Диофант/Евклид, стереопроекция, группа норм ℤ[i]). Ново только: машинная проверка над ℚ + ER/R-обрамление пробела как финитизационной границы + роль хаба, дедуплицирующего 6 файлов. Не новая теорема — синтез+наблюдение.
-
----
-
-## #1508 - `src/stdlib/qchem/BCSGap.v` - score 2 (methods)
-
-**BCS gap via Padé[2/2] of exp(−x) — monotonicity/positivity of a rational surrogate**
-
-- **Topic.** Uses the Padé[2/2] approximant of exp(−x), pade_exp_neg(x)=(12−6x+x²)/(12+6x+x²), as a division-free rational stand-in for the BCS gap Δ=ω_D·exp(−1/(N_F V)); verifies the approximant at x=0,1,2,3, its decrease and positivity, and a concrete strong-coupling gap value 1/7.
-- **Role.** Defines pade_exp_neg, bcs_gap, gap_strong. Not imported by other files.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa
-- **E/R/R.** _Elements:_ конкретные рациональные значения аппроксиманта Паде и щели БКШ (pade(0)=1, pade(1)=7/19, gap_strong=1/7) — конечно-актуальны над ℚ. _Roles:_ уравнение щели → сверхпроводящий параметр порядка (роль); Паде-аппроксимант → рациональный заменитель экспоненты. _Rules:_ Паде[2/2] = (12−6x+x²)/(12+6x+x²) убывает и положителен; щель Δ=ω_D·pade(−1/(N_F·V)) положительна при положительной связи. _P4:_ Element-сторона с НАМЁКОМ на процесс: Паде = рациональное приближение нетерминирующего процесса exp (ср. SphaleronRateDescent: exp как role-limit). Здесь, однако, проверяются лишь конечные точки x∈{0,1,2,3} через vm_compute — сам предел/сходимость к exp НЕ устанавливается.
-- **Classical counterpart.** Уравнение щели БКШ Δ=ω_D·exp(−1/(N(0)V)) при слабой связи (Bardeen-Cooper-Schrieffer 1957) и аппроксимация Паде гладкой функции (стандартный численный анализ). Отличие здесь: экспонента заменена фиксированным Паде[2/2] над ℚ, проверяется монотонность/положительность/значения лишь в точках x∈{0,1,2,3}; ни сходимость Паде→exp, ни самосогласованность уравнения щели не доказываются.
-- **Tags.** bcs, superconductivity, qchem, pade-approximant, gap-equation, rational-instance, over-branding-risk, vm_compute
-- **Notes.** Header claims 11 Qed; actual Qed. count = 11 (match). 14 named declarations. 0 own Axiom/Parameter. NB pade_at_3 = 3#39 is unreduced 1/13 (proved by vm_compute as 3#39, which Qeq-equals 1#13).
-
-**Lemmas (14):**
-
-| name | kind | role |
-|---|---|---|
-| `pade_exp_neg` | Definition | Паде[2/2] аппроксимант exp(−x)=(12−6x+x²)/(12+6x+x²), без деления в числителе |
-| `bcs_gap` | Definition | щель БКШ Δ=ω_D·pade(−1/(N_F·V)) |
-| `pade_at_zero` | Theorem | pade(0)=1 (exp(0)=1 точно) |
-| `pade_at_1` | Theorem | pade(1)=7/19 (≈0.368 vs e⁻¹≈0.368) |
-| `pade_at_2` | Theorem | pade(2)=1/7 |
-| `pade_at_3` | Theorem | pade(3)=3/39 (=1/13) |
-| `pade_decreasing_1_2` | Theorem | pade(2)<pade(1) — убывание на точке |
-| `pade_decreasing_2_3` | Theorem | pade(3)<pade(2) — убывание на точке |
-| `pade_positive_at_1` | Theorem | 0<pade(1) (положительность) |
-| `pade_positive_at_2` | Theorem | 0<pade(2) |
-| `pade_positive_at_3` | Theorem | 0<pade(3) |
-| `gap_strong` | Definition | конкретная щель сильной связи: bcs_gap 1 (1/2) 1 |
-| `gap_strong_value` | Theorem | gap_strong=1/7 (конкретное значение) |
-| `gap_strong_positive` | Theorem | 0<gap_strong (положительность щели) |
-
-**Key lemmas (deep):**
-
-- **`pade_exp_neg`** - Ядро файла: Паде[2/2] как division-free рациональный суррогат exp(−x). Выбор [2/2] даёт pade(1)=7/19≈0.3684 против e⁻¹≈0.3679 — близко на малых x, но это ФИКСИРОВАННЫЙ порядок, не сходящийся процесс. Связь с проектной темой (exp = нетерминирующий процесс, его рациональные частичные приближения = Element-сторона) реальна, но здесь НЕ выражена теоремой о пределе — только точечные значения. _(pade, rational-approx, exp-surrogate)_
-- **`gap_strong_value`** - Кульминация: «щель сильной связи» = bcs_gap 1 (1/2) 1 = 1/7 через vm_compute. Это значение АППРОКСИМАНТА в одной точке (pade(−2)→здесь pade при x=1/(N_F·V)... фактически pade(2)=1/7), НЕ решение самосогласованного уравнения щели БКШ. Имя обещает физику, содержание = арифметика выбранной рациональной формулы. _(finite-instance, gap-value, vm_compute)_
-
-**Uniqueness - score 2 (methods).** Чуть необычная формализация: division-free Паде[2/2] над ℚ как рациональный заменитель exp(−x) для щели БКШ, с точечными проверками монотонности/положительности и конкретным значением щели 1/7.
-> _Caveat:_ OVER-BRANDING РИСК: «BCS gap equation» НЕ решается самосогласованно — Δ берётся подстановкой в фиксированный Паде. Убывание/положительность проверены лишь на x∈{0,1,2,3} (не forall); сходимость Паде→exp не установлена. Паде-приём и уравнение щели БКШ классичны; ценность — рациональная (Element-side) подача.
-
----
-
-## #1510 - `src/stdlib/qchem/BCSTransferMatrix.v` - score 2 (methods)
-
-**BCS Bogoliubov–de Gennes 2×2 matrix: trace=0, det=−(ε²+δ²), E_qp²=ε²+δ²**
-
-- **Topic.** Models the 2×2 BdG/BCS block [[ε,δ],[δ,−ε]] via an entry function, and proves its trace is 0 (particle-hole symmetry), its determinant is −(ε²+δ²), and the quasiparticle energy squared is ε²+δ²; the three general facts hold for all ε,δ by ring, the rest are concrete checks.
-- **Role.** Linear-algebra layer of the BCS sub-cluster. Defines T_BCS_entry, det_BCS, quasiparticle_E_sq. Not imported by other files.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa
-- **E/R/R.** _Elements:_ матрица T_BCS=[[ε,δ],[δ,−ε]] как функция входов; конкретные значения det, trace, E_qp² (ε=1,δ=1/2: E_qp²=5/4) — конечно-актуальны над ℚ. _Roles:_ переходная матрица → квазичастичный спектр (роль); диагональ ε/−ε = частица/дырка (particle-hole роли); off-diagonal δ = щелевая связь. _Rules:_ tr=0 (particle-hole симметрия, общее по ring); det=−(ε²+δ²) (общее по ring); E_qp²=ε²+δ² (определение спектра Боголюбова). _P4:_ Element-сторона: три общие тождества (trace_BCS, det_BCS_formula, particle_hole) доказаны ring для ВСЕХ ε,δ — это настоящие forall-факты (редкость в подкластере). Собственные значения ±√(ε²+δ²) — role-limit (√ нерационален при ε²+δ² не-квадрате), но здесь работают только с E_qp², корень не извлекается.
-- **Classical counterpart.** Боголюбов–де Жен (BdG) 2×2 гамильтониан БКШ [[ε,δ],[δ,−ε]] с собственными значениями ±√(ε²+δ²) и particle-hole симметрией — стандартная теория сверхпроводимости/мезоскопики. Отличие здесь: матрица задана функцией-по-индексам над ℚ; три тождества (tr=0, det=−(ε²+δ²), particle-hole) доказаны общо (ring), но собственные значения как таковые (с √) не извлекаются — работают только с E_qp².
-- **Tags.** bcs, superconductivity, qchem, bogoliubov-de-gennes, transfer-matrix, particle-hole, ring, forall-identity, vacuous-lemma
-- **Notes.** Header claims 10 Qed; actual Qed. count = 10 (match). 13 named declarations. 0 own Axiom/Parameter. FLAG: qp_energy_sq_nonneg is a vacuous P→P lemma (proved by auto), does not establish 0≤E_qp².
-
-**Lemmas (13):**
-
-| name | kind | role |
-|---|---|---|
-| `T_BCS_entry` | Definition | элемент матрицы БдГ [[ε,δ],[δ,−ε]] по индексам (i,j) (match по nat) |
-| `trace_BCS` | Theorem | ★ след=0 для всех ε,δ (particle-hole симметрия, ring) |
-| `det_BCS` | Definition | определитель ε·(−ε)−δ·δ |
-| `det_BCS_formula` | Theorem | ★ det=−(ε²+δ²) для всех ε,δ (ring) |
-| `quasiparticle_E_sq` | Definition | квадрат квазичастичной энергии ε²+δ² (спектр Боголюбова) |
-| `qp_energy_sq_concrete` | Theorem | E_qp²(1,1/2)=5/4 (конкретное значение) |
-| `trace_concrete` | Theorem | след=0 на ε=1,δ=1/2 (vm_compute, частный случай) |
-| `det_concrete` | Theorem | det(1,1/2)=−5/4 (конкретное значение) |
-| `gap_opens_spectrum` | Theorem | щель открывает спектр: E_qp²(0,1/2)=1/4 |
-| `fermi_level_gap` | Theorem | на уровне Ферми (ε=0) E_qp²=δ² ((1/2)·(1/2)) |
-| `qp_energy_sq_nonneg` | Theorem | ТРИВИАЛЬНАЯ (P→P, auto): 0≤E_qp² ⟹ 0≤E_qp² — НЕ доказывает неотрицательность |
-| `off_diagonal` | Theorem | off-diagonal связь: T(0,1)=T(1,0)=1/2 на ε=1,δ=1/2 |
-| `particle_hole` | Theorem | ★ T(0,0)=−T(1,1) для всех ε,δ (ring) |
-
-**Key lemmas (deep):**
-
-- **`det_BCS_formula`** - Лучшая лемма файла: det[[ε,δ],[δ,−ε]]=−(ε²+δ²) для ВСЕХ ε,δ через ring — настоящий forall-факт, не точечная проверка. Вместе с trace_BCS (след=0 всюду) даёт характеристический многочлен λ²−(ε²+δ²)=0, откуда собственные значения ±√(ε²+δ²): щель открывает спектр Боголюбова. Это стандартная линейная алгебра БдГ-блока, но честно общая. _(determinant, ring, forall, bogoliubov)_
-- **`qp_energy_sq_nonneg`** - ПУСТАЯ лемма-флаг: формулировка 0≤E_qp² → 0≤E_qp², доказана auto — это P→P, НЕ доказывает неотрицательность ε²+δ². Артефакт (вероятно заготовка под настоящую лемму). Содержательно бесполезна; стоит отметить как кандидата на замену реальной 0≤ε²+δ² (которая тривиально следует из Qsqr_nonneg). _(vacuous, P-implies-P, artifact)_
-- **`particle_hole`** - Particle-hole симметрия T(0,0)=−T(1,1) для всех ε,δ (ring). Структурное содержание: спектр БдГ симметричен относительно нуля (ε и −ε на диагонали), физическая основа сверхпроводящей щели. Общий forall-факт — самая 'настоящая' физика в подкластере, хотя и элементарная. _(particle-hole, symmetry, ring, forall)_
-
-**Uniqueness - score 2 (methods).** Линейно-алгебраический БдГ/БКШ 2×2 блок над ℚ: trace=0, det=−(ε²+δ²) и particle-hole симметрия доказаны ОБЩО (ring, forall ε,δ) — настоящие тождества, не только точечные проверки; квазичастичный спектр E_qp²=ε²+δ².
-> _Caveat:_ OVER-BRANDING умеренный: три общих тождества честны (forall), но это элементарная линейная алгебра 2×2, а не теория БКШ; собственные значения ±√(ε²+δ²) НЕ извлекаются (√ обойдён, остаётся E_qp²). qp_energy_sq_nonneg — ПУСТАЯ лемма (P→P, не доказывает неотрицательность). Классика БдГ; ценность — общая (ring) Q-формализация блока.
-
----
-
-## #1511 - `src/stdlib/qchem/CooperPair.v` - score 1 (exposition)
-
-**Cooper pair binding from attractive interaction; Debye cutoff as a process**
-
-- **Topic.** Toy BCS foundation: defines a simplified pair energy pair_energy V N := V*N and proves that attractive (V<0) interaction gives a bound pair while repulsive (V>0) does not, plus a Debye cutoff modelled as the process omega_D(K)=1-1/(K+1).
-- **Role.** Self-contained leaf in qchem (BCS corner). Imports only Stdlib QArith/Qabs/Lqa; no ToS imports; not reused by sibling G2 files. Pairs conceptually with the qchem BCS/graphene corner mentioned in CLAUDE.md.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa
-- **E/R/R.** _Elements:_ константы V_phonon=-1/10, N_F=1; парная энергия pair_energy V N; дискретная отсечка Дебая omega_D(K). _Roles:_ знак V играет роль связанности (V<0 -> связанная пара); omega_D(K) играет роль предела импульса фононов. _Rules:_ pair_energy V N = V*N; правило связи: V<0 -> пара связана, V>0 -> нет; omega_D монотонно растёт с K и ограничена 1. _P4:_ omega_D(K)=1-1/(K+1) — конечно-актуальный процесс: каждое K даёт рациональный Element (1/2,5/6,10/11,...), предел 1 — role-limit, не достигаемый ни на каком конечном шаге; сама пара — тривиальный знаковый факт, не процесс.
-- **Classical counterpart.** BCS / Cooper-pair instability (Cooper 1956) and the Debye phonon cutoff omega_D of solid-state physics. Differs sharply: the file proves only the SIGN fact (V<0 -> V*N<0) on a toy product model with no Fermi sea, no gap integral, no density-of-states singularity — none of the actual Cooper mechanism; the Debye cutoff is a nominal harmonic-tail process unrelated to a real phonon spectrum.
-- **Tags.** qchem, bcs, cooper-pair, debye, process, over-branding, Q-arithmetic
-
-**Lemmas (17):**
-
-| name | kind | role |
-|---|---|---|
-| `V_phonon` | Definition | фононная притягивающая константа -1/10 |
-| `N_F` | Definition | плотность состояний на уровне Ферми = 1 (нормировка) |
-| `pair_energy` | Definition | упрощённая парная энергия V*N_f |
-| `pair_bound` | Theorem | pair_energy(-1/10,1) < 0 (притяжение -> связанная пара) |
-| `pair_unbound` | Theorem | 0 < pair_energy(1/10,1) (отталкивание -> нет пары) |
-| `stronger_attraction` | Theorem | сильнее притяжение (-1/5) даёт более связанную пару, чем -1/10 |
-| `higher_dos` | Theorem | выше плотность состояний (N=2) -> более связанная пара |
-| `omega_D_process` | Definition | отсечка Дебая как процесс omega_D(K)=1-1/(K+1) |
-| `omega_at_1` | Theorem | omega_D(1)=1/2 (vm_compute) |
-| `omega_at_5` | Theorem | omega_D(5)=5/6 |
-| `omega_at_10` | Theorem | omega_D(10)=10/11 |
-| `omega_increases_5_10` | Theorem | omega_D(5) < omega_D(10) (монотонность) |
-| `omega_increases_1_5` | Theorem | omega_D(1) < omega_D(5) |
-| `omega_below_1_at_10` | Theorem | omega_D(10) < 1 (ограничена сверху) |
-| `omega_positive_at_1` | Theorem | 0 < omega_D(1) (положительна при K>=1) |
-| `cooper_theorem` | Theorem | forall V, V<0 -> pair_energy V 1 < 0 (общий знаковый факт) |
-| `pair_linear` | Theorem | pair_energy(-2/10,1) = 2*pair_energy(-1/10,1) (линейность) |
-
-**Key lemmas (deep):**
-
-- **`cooper_theorem`** - Единственная общая (для forall V) лемма файла: V<0 -> V*1<0 после Qmult_1_r. Под именем «теорема Купера» доказывается лишь то, что произведение отрицательного числа на 1 отрицательно. Настоящий результат Купера (любое сколь угодно слабое притяжение при наличии моря Ферми даёт связанное состояние — следствие логарифмической сингулярности плотности состояний в 2D и интегрального уравнения щели) здесь НЕ формализован; модель pair_energy=V*N не содержит ни моря Ферми, ни интегрирования. _(over-branding, sign-fact, bcs)_
-- **`omega_D_process`** - Единственная лёгкая нота ToS-онтологии: отсечка Дебая записана как конечно-актуальный процесс omega_D(K)=1-1/(K+1), рациональный на каждом шаге (Element), со значением-пределом 1 как role-limit. Это та же схема «процесс vs предел», что и в основном P4-каркасе репозитория, но содержание тривиально (гармонический хвост), а связь с реальной частотой Дебая чисто номинальная. _(process, P4, debye, harmonic-tail)_
-
-**Uniqueness - score 1 (exposition).** Знаковая иллюстрация «притяжение -> связанная пара» над Q плюс отсечка Дебая, оформленная как монотонный рациональный процесс с пределом-role-limit.
-> _Caveat:_ Классика (Купер 1956, отсечка Дебая). ОВЕРБРЕНДИНГ: «cooper_theorem» доказывает лишь V*1<0, а не реальную куперовскую неустойчивость (нет моря Ферми, интеграла щели, сингулярности DOS); модель pair_energy=V*N тривиальна. Единственный ToS-штрих — процессная запись omega_D, но и она номинальна.
-
----
-
-## #1525 - `src/stdlib/qchem/HeteronuclearIntegrals.v` - score 2 (methods)
-
-**Pade[2,2] of exp(-x) as a rational overlap-decay proxy + one HF(R=2) heuristic overlap = 349/4789**
-
-- **Topic.** Defines the diagonal Pade[2,2] approximant of exp(-x), evaluates it at x=0,1,2,3 with monotone-decrease checks, and uses it as a stand-in overlap-decay factor for an HF diatomic (alpha_H=1, alpha_F=27/10), giving overlap_HF_R2 = pade22(37/10) = 349/4789.
-- **Role.** Standalone heuristic file (imports only Stdlib); provides a rational exp-decay proxy for diatomic overlaps. Not imported elsewhere; sits at the qchem-molecule boundary.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa
-- **E/R/R.** _Elements:_ рациональный аппроксимант pade22(x); показатели alpha_H=1, alpha_F=27/10; аргумент s_param_R2=37/10; эвристический overlap_HF_R2. _Roles:_ pade22 = рациональная замена exp(-x) (роль фактора затухания перекрытия); overlap = роль интеграла перекрытия HF; alpha_mean/ratio = вспомогательные параметры. _Rules:_ pade22(x)=(12-6x+x^2)/(12+6x+x^2); pade22(0)=1=exp(0); монотонное убывание на 0<1<2<3; overlap_HF_R2 := pade22((a_H+a_F)/2 * R) при R=2. _P4:_ exp(-x) (нетерминирующий ряд, role-limit-предел) заменён КОНЕЧНОЙ рациональной дробью Pade — Element-аппроксимация, вычисляемая в точке vm_compute; точное значение exp недостижимо, файл работает с его рациональным сужением, что согласуется с границей финитизации, но не доказывает оценку погрешности.
-- **Classical counterpart.** Molecular overlap integrals for heteronuclear diatomics (e.g. HF) decay like exp(-x) in the orbital separation; here exp(-x) is replaced by its diagonal Pade[2,2] approximant (12-6x+x^2)/(12+6x+x^2). NEW: nothing physical — it evaluates the (classical) Pade approximant of exp at a few points and plugs one rational argument into an ad hoc 'overlap'. The Pade[2,2] of exp is a standard rational approximation; the 'HF overlap' here is a heuristic, not a real Slater/Gaussian overlap integral.
-- **Tags.** qchem, molecule, pade-approximant, overlap, heuristic, over-branding, methods
-
-**Lemmas (20):**
-
-| name | kind | role |
-|---|---|---|
-| `pade22` | Definition | диагональный Pade[2,2] для exp(-x): (12-6x+x^2)/(12+6x+x^2) |
-| `pade22_at_0` | Theorem | pade22(0)==1 (= exp(0), точно) |
-| `pade22_at_1` | Theorem | pade22(1)==7/19 |
-| `pade22_at_2` | Theorem | pade22(2)==1/7 |
-| `pade22_at_3` | Theorem | pade22(3)==1/13 |
-| `pade22_decreasing_01` | Theorem | pade22(0)>pade22(1) |
-| `pade22_decreasing_12` | Theorem | pade22(1)>pade22(2) |
-| `pade22_decreasing_23` | Theorem | pade22(2)>pade22(3) |
-| `alpha_H` | Definition | 1: показатель орбитали H |
-| `alpha_F` | Definition | 27/10: показатель орбитали F |
-| `s_param_R2` | Definition | (a_H+a_F)/2 * 2 = аргумент Pade при R=2 |
-| `s_param_R2_value` | Theorem | s_param_R2 == 37/10 |
-| `overlap_HF_R2` | Definition | pade22(37/10): эвристическое перекрытие HF при R=2 |
-| `overlap_HF_R2_value` | Theorem | overlap_HF_R2 == 349/4789 |
-| `overlap_HF_R2_positive` | Theorem | overlap_HF_R2 > 0 |
-| `overlap_HF_R2_small` | Theorem | overlap_HF_R2 < 1/10 (через lra) |
-| `exponent_ratio` | Theorem | alpha_F/alpha_H == 27/10 |
-| `alpha_mean` | Definition | (a_H+a_F)/2 средний показатель |
-| `alpha_mean_value` | Theorem | alpha_mean == 37/20 |
-| `heteronuclear_err` | Theorem | E/R/R-сводка: pade22(0)=1 + overlap=349/4789 + >0 + ratio=27/10 |
-
-**Key lemmas (deep):**
-
-- **`pade22_at_0`** - Единственная теорема с правильным контрольным якорем: pade22(0)=1=exp(0) — Pade воспроизводит exp в нуле точно. Вместе с убыванием pade22_decreasing_* это всё, что доказано о качестве аппроксимации; НЕТ оценки \|pade22(x)-exp(-x)\| ни в одной точке, поэтому связь с настоящим exp остаётся декларативной. Pade[2,2] exp — классика численного анализа. _(pade, exp-approx, anchor, honest-gap)_
-- **`overlap_HF_R2_value`** - Кульминация файла: overlap_HF_R2 = pade22(37/10) = 349/4789 approx 0.0729 — конкретное рациональное число, выдаваемое за интеграл перекрытия HF при R=2. Честно: это ЭВРИСТИКА (exp-затухание от среднего показателя), а не реальный двухцентровый интеграл перекрытия Слейтера/Гаусса (нет угловой части, нет нормировки орбиталей, R входит лишь как множитель в аргумент Pade). Название 'Integrals' существенно переобещает. _(overlap, heuristic, over-branding, rational-instance)_
-
-**Uniqueness - score 2 (methods).** Рациональный Pade[2,2]-аппроксимант exp(-x) над Q как заменитель фактора затухания перекрытия, с точным якорем в нуле, монотонным убыванием и одной эвристической HF-оценкой overlap=349/4789.
-> _Caveat:_ Pade[2,2] для exp — классический численный анализ; HF overlap здесь НЕ настоящий двухцентровый интеграл (нет нормировки/угловой части/корректной R-зависимости), а эвристика. НЕ установлено: оценка погрешности Pade vs exp отсутствует; 'HeteronuclearIntegrals' — название-оверклейм. s2 за рациональную аппроксимацию, физически — proxy, не интеграл.
 
 ---
 
@@ -11498,7 +10384,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Степенные ряды над Q[i]: степени i, «многочлен аналитичен», конечная производная**
 
 - **Topic.** Строит степени qi_pow над гауссовыми рациональными Q[i] (цикл i^0..i^4=1,i,−1,−i,1), частичную сумму степенного ряда, определение многочлена/аналитичности и доказывает, что многочлен вычисляется точно и аналитичен; добавляет конечно-разностную производную (константа, линейность, тождество, масштаб).
-- **Role.** Узел над ProcessGaussianQ (тип Qi и операции). Назначение в комментарии: «закрывает True аналитичности OS1» (полиномы аналитичны). Импортирует только process.ProcessGaussianQ + Stdlib. По коду на 26.12.2026: подключается файлом OS1Closure.
+- **Role.** Узел над ProcessGaussianQ (тип Qi и операции). Назначение в комментарии: «закрывает True аналитичности OS1» (полиномы аналитичны). Импортирует только process.ProcessGaussianQ + Stdlib. По коду на 26.12.2026: подключается файлом OS1Closure. По коду на 01.01.2027: файл OS1Closure.v, названный в этой записи, снят из хранилища 01.01.2027 вместе с веткой физики; этот файл теперь никто не подключает.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa List; ToS: process.ProcessGaussianQ
 - **E/R/R.** _Elements:_ гауссовы рациональные числа Qi=(re,im); степени qi_pow z n; частичные суммы; коэффициенты a:nat→Qi. _Roles:_ qi_polynomial — роль «обрыва коэффициентов выше N»; qi_analytic_at — роль представимости рядом; qi_deriv — роль производной из вещественного направления с шагом h=1/(K+1). _Rules:_ qi_pow рекурсивна (z·z^k); частичная сумма S_N=S_{N−1}+a_N·z^N; многочлен ⟹ хвост нулевой ⟹ сумма стабилизируется (polynomial_exact); аналитичность = ∃ конечный набор коэффициентов. _P4:_ P4-натив: «аналитичность» определена ФИНИТНО — многочлен (конечно много ненулевых коэффициентов) вычисляется ТОЧНО, без предельного перехода (polynomial_exact). Это Element-сторона анализа: настоящие (бесконечные) степенные ряды/сходимость — role-limit, здесь не строятся; аналитичность сведена к полиномиальности.
@@ -11545,376 +10431,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Финитная (P4) арифметика степенных рядов над Q[i]: цикл степеней i, точное вычисление многочлена без сходимости (polynomial_exact) и конечно-разностная производная при фиксированной резолюции — заполнение OS1-плейсхолдера аналитичности конкретным смыслом.
 > _Caveat:_ Стандартный материал, переложенный на Q[i]. «Аналитичность» определена как полиномиальность, поэтому главная теорема почти тавтологична; настоящих степенных рядов (сходимость, exp/sin), голоморфности и Коши–Римана нет. Производная — конечная разность, не предел. Заголовок-маркер qi_power_series_count:=28, фактически 21 Qed.
-
----
-
-## #1540 - `src/stdlib/QMUnification.v` - score 1 (exposition)
-
-**Результаты КМ как следствия ProcessOperator (HO-спектр, щель масс, Борн)**
-
-- **Topic.** Переформулирует уже доказанные факты КМ как однострочные следствия операторной картины: энергии гармонического осциллятора = собственные значения, щель масс = разность собственных значений трансфер-оператора 289/384, правило Борна = неотрицательность вероятности, измерение = идемпотентная проекция, плюс no-cloning как разница размерностей.
-- **Role.** Терминальный капстоун-унификация КМ. Импортирует ProcessOperatorF, TransferAsOperator, SeriesConvergence, gauge.CharacterTransfer, HamiltonianProcess, ProcessBornRuleUnified, MeasurementProcessF, physics.HarmonicOscillator; собирает их флагманы в одну картину. Никем не импортируется.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; ToS: stdlib.ProcessOperatorF; ToS: stdlib.TransferAsOperator; ToS: SeriesConvergence; ToS: gauge.CharacterTransfer; ToS: stdlib.HamiltonianProcess; ToS: stdlib.ProcessBornRuleUnified; ToS: stdlib.MeasurementProcessF; ToS: physics.HarmonicOscillator
-- **E/R/R.** _Elements:_ конкретные числа: ho_energy n, transfer_eigenvalue, measurement_probability, projection_onto — обитатели Q/процессов. _Roles:_ каждый результат КМ играет роль «грани одной операторной картины»: спектр (HO), щель (трансфер), вероятность (Борн), идемпотент (измерение). _Rules:_ ho_energy n = (2n+1)/2 (формула спектра, vm_compute); щель = transfer_gap_value; Борн = meas_prob_nonneg; измерение = projection_idempotent_0; no-cloning = (2<4) (число термов). _P4:_ P4-картина: все «корни» КМ — конкретные рациональные собственные значения/вероятности, посчитанные точно; ограниченность/спектр Element-сторона. no-cloning сведён к финитному факту 2<4 (терм-счёт суперпозиции), а не к непрерывному аргументу — характерный приём «континуум → конечная комбинаторика».
-- **Classical counterpart.** Спектр гармонического осциллятора E_n=(n+1/2)ħω, теорема о запрете клонирования (Wootters–Zurek 1982), правило Борна, проекционный постулат фон Неймана, щель масс трансфер-матрицы — всё классика КМ/решёточной теории. НОВОГО результата нет: файл переименовывает уже доказанные факты в «следствия ProcessOperator». no-cloning не доказан (заменён на 2<4). Отличие — единая операторная номенклатура и ontology точных рациональных собственных значений.
-- **Tags.** quantum-mechanics, unification, spectral, mass-gap, born-rule, no-cloning, exposition, over-branding-risk, header-drift
-- **Notes.** Count-def qm_unification_count:=9; ФАКТИЧЕСКИ 8 Qed (Grep). 0 Admitted, 0 собственных Axiom/Parameter. Все нетривиальные факты (transfer_gap_value, meas_prob_nonneg, projection_idempotent_0) импортированы; noclone_dimension:=（2<4) — заглушка-эскиз, полное доказательство no-cloning отсутствует. 24.12.2026 (вопрос 587): определение-счётчик `qm_unification_count := 9` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий.
-
-**Lemmas (8):**
-
-| name | kind | role |
-|---|---|---|
-| `ho_is_spectral_0` | Theorem | энергия HO n=0 = (2·0+1)/2 = собственное значение гамильтониана |
-| `ho_is_spectral_1` | Theorem | энергия HO n=1 = (2·1+1)/2 = 3/2 |
-| `ho_is_spectral_2` | Theorem | энергия HO n=2 = (2·2+1)/2 = 5/2 |
-| `gap_is_spectral` | Theorem | ★ щель масс = разность собственных значений трансфер-оператора == 289/384 (exact transfer_gap_value) |
-| `born_unified` | Theorem | правило Борна: вероятность измерения ≥ 0 (exact meas_prob_nonneg) |
-| `measurement_unified` | Theorem | измерение идемпотентно: P(P f)=P f (exact projection_idempotent_0) |
-| `noclone_dimension` | Lemma | no-cloning сведён к 2<4 (2 терма ≠ 4 терма суперпозиции) |
-| `qm_unified` | Theorem | ★ сводка: ho_energy 0=1/2 ∧ щель=289/384 ∧ вероятность≥0 |
-
-**Key lemmas (deep):**
-
-- **`gap_is_spectral`** - Самый содержательный конъюнкт: щель масс трансфер-оператора == 289/384 — точное рациональное собственное значение (через импортированный transfer_gap_value). Это связывает «щель масс» (язык YM/решётки) с «разностью собственных значений оператора» (язык КМ) в одной формуле. Но сам факт доказан НЕ здесь — это exact чужой леммы; ценность файла в УНИФИКАЦИИ номенклатуры, не в выводе значения. _(mass-gap, spectral, exact-Q, unification)_
-- **`noclone_dimension`** - Характерный ToS-ход: теорема о невозможности клонирования сведена к арифметическому 2<4 («2 терма ≠ 4 терма» в развёрнутой суперпозиции (\|0⟩+\|1⟩)(\|0⟩+\|1⟩)). Реального доказательства no-cloning (линейность оператора ⟹ противоречие) в файле НЕТ — есть лишь комментарий с эскизом и лемма-заглушка 2<4. Это Element-сторона (несовпадение размерностей), но как формализация no-cloning она символическая, не полная. _(no-cloning, dimension-count, stub, over-branding-risk)_
-- **`qm_unified`** - Капстоун-конъюнкция трёх фактов (HO-энергия, щель, Борн); HO-ветвь доказана прямым vm_compute, две другие — exact импортов. 0 нового содержания, чистая сборка. Демонстрирует тезис «все результаты КМ — следствия операторной картины», но формально это И трёх частных утверждений. _(capstone, conjunction, zero-new-content)_
-
-**Uniqueness - score 1 (exposition).** Унификация-сводка: известные факты КМ (HO-спектр, щель масс 289/384, Борн≥0, идемпотентность измерения) поданы как однострочные следствия операторной картины над Q.
-> _Caveat:_ 0 нового содержания: 7 из 8 утверждений — exact/vm_compute уже доказанных импортированных лемм. no-cloning НЕ доказан — сведён к символическому 2<4 с эскизом в комментарии (over-branding). Заголовок-маркер qm_unification_count:=9, фактически 8 Qed. Ценность — номенклатурная унификация, не теорема.
-
----
-
-## #1541 - `src/stdlib/qphysics/AngularMomentum.v` - score 1 (exposition)
-
-**Угловой момент: 2l+1, вырождение, правила отбора и рациональность |Гонта|^2 над Q**
-
-- **Topic.** Угловые префакторы (2l+1), вырождение уровня (2l+1 состояний), дипольное правило отбора через треугольное неравенство |l1-l2|<=l<=l1+l2 и заявление о рациональности квадрата интеграла Гонта — всё над Q на простейших значениях l=0,1,2.
-- **Role.** Лист-файл стандартной библиотеки qphysics; импортирует только Stdlib QArith. Самостоятелен (никто из прочитанных файлов на него не ссылается напрямую); типичный representative «атомная физика как точные Q».
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa
-- **E/R/R.** _Elements:_ angular_factor (2l+1 как Q), degeneracy (2l+1 как nat), правила отбора (булев флаг), gaunt_sq_000=1, total_states. _Roles:_ угловой множитель = вес-вклад в наблюдаемую; вырождение = счёт состояний (роль L2-кратности); правило отбора = булева роль-разрешитель перехода. _Rules:_ degeneracy l = 2l+1; angular_selection_rule l1 l2 l = (\|l1-l2\|<=l) && (l<=l1+l2); total_states складывает вырождения; \|Гонт\|^2 рационален (произведение факториалов). _P4:_ целочисленный счёт состояний (2l+1, total_states) = Element-сторона (конечно, разрешимо булевой проверкой); правило отбора решает разрешённость перехода конечной булевой функцией — арена полностью финитна, никакого role-limit'а здесь нет (sqrt угловых гармоник снят возведением в квадрат \|Y_lm\|^2).
-- **Classical counterpart.** Стандартная теория углового момента: вырождение 2l+1, дипольные правила отбора Лапорта/треугольное неравенство для коэффициентов Вигнера 3j, рациональность квадратов коэффициентов Клебша-Гордана/Гонта. Здесь НИЧЕГО нового сверх учебника — лишь возведение в квадрат, убирающее sqrt из сферических гармоник, и булевая запись правила отбора над Q.
-- **Tags.** angular-momentum, selection-rules, degeneracy, rational-physics, exposition, atomic
-
-**Lemmas (17):**
-
-| name | kind | role |
-|---|---|---|
-| `angular_factor` | Definition | угловой префактор (2l+1) как inject_Z значение Q |
-| `angular_factor_0` | Lemma | angular_factor 0 == 1 (vm_compute) |
-| `angular_factor_1` | Lemma | angular_factor 1 == 3 |
-| `angular_factor_2` | Lemma | angular_factor 2 == 5 |
-| `degeneracy` | Definition | вырождение уровня l: 2l+1 состояний (nat) |
-| `degeneracy_s` | Lemma | degeneracy 0 = 1 (s-оболочка) |
-| `degeneracy_p` | Lemma | degeneracy 1 = 3 (p-оболочка) |
-| `degeneracy_d` | Lemma | degeneracy 2 = 5 (d-оболочка) |
-| `nat_abs_diff` | Definition | \|a-b\| для nat через Nat.leb |
-| `angular_selection_rule` | Definition | правило отбора \|l1-l2\|<=l<=l1+l2 как булев флаг (треугольное неравенство) |
-| `selection_s_to_p` | Lemma | s->p (0->1, dl=1) разрешён = true |
-| `selection_s_to_d` | Lemma | s->d через диполь l=1 запрещён = false |
-| `selection_p_to_d` | Lemma | p->d разрешён = true |
-| `gaunt_sq_000` | Definition | \|<Y00\|Y00\|Y00>\|^2 = 1 (простейший Гонт) |
-| `gaunt_sq_000_rational` | Lemma | exists p q, gaunt_sq_000 == p#q — рациональность (на тривиальном значении) |
-| `total_states` | Fixpoint | сумма вырождений до l_max (рекурсивный счёт) |
-| `total_states_2` | Lemma | total_states 2 = 9 = 1+3+5 (полное число до d) |
-
-**Key lemmas (deep):**
-
-- **`angular_selection_rule`** - Дипольное правило отбора закодировано как конъюнкция двух Nat.leb — треугольное неравенство сложения угловых моментов. Содержательно: разрешённость перехода = чисто конечная булева проверка (Element-сторона), три инстанса (s->p да, s->d нет, p->d да) считаются vm_compute. Это стандартная формула отбора; ценность файла — её булевая разрешимость, а не новизна. _(selection-rule, triangle-inequality, decidable)_
-- **`gaunt_sq_000_rational`** - Заявляет рациональность \|Гонт\|^2, но ДОКАЗЫВАЕТ её только для тривиального случая <Y00\|Y00\|Y00>=1. Общий структурный факт (3j-символы суть частные факториалов, значит их квадраты рациональны) лишь сформулирован в комментарии, не формализован. Честный разрыв между названием Part IV («Gaunt^2 rational») и доказанным содержанием. _(gaunt, rationality, honest-gap, over-branding)_
-
-**Uniqueness - score 1 (exposition).** Чистая экспозиция стандартной теории углового момента над Q: 2l+1, треугольное правило отбора как булева функция, счёт состояний total_states.
-> _Caveat:_ Всё классично (вырождение 2l+1, правила отбора, 3j-рациональность). |Гонт|^2-рациональность ЛИШЬ заявлена названием Part IV, а доказана только на тривиальном <Y00|^3=1 — мягкий оверклейм; общий факт не формализован. Никакого ToS-переобрамления.
-
----
-
-## #1547 - `src/stdlib/qphysics/FundamentalIntegral.v` - score 2 (methods)
-
-**Slater radial integrals ∫r^n e^{-αr}dr = n!/α^{n+1} as exact Q**
-
-- **Topic.** Определяет рациональный факториал qfact и степень qpow над Q, затем «фундаментальный» слэтеровский интеграл slater_integral n α = n!/α^{n+1}; проверяет факториалы 0!..4! и набор конкретных интегралов как точные значения Q, плюс тривиальную замкнутость результата в Q.
-- **Role.** Базовый строительный блок qchem-подкластера: qfact/qpow/slater_integral — примитивы радиальных интегралов для водородоподобных атомов. Подключается шестью файлами qphysics/: HeCIEigenvalue, HeCIMatrix, HeCoulombIntegral, HeSlaterBasis, QEigenvalueTheorem, QMatrixElements. По коду на 01.01.2027: файл HeCIEigenvalue.v, названный в этой записи, снят из хранилища 01.01.2027. По коду на 01.01.2027: файл HeCIMatrix.v, названный в этой записи, снят из хранилища 01.01.2027.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa
-- **E/R/R.** _Elements:_ рациональные примитивы qfact n (n! как Q), qpow base n (base^n как Q); конкретные интегралы slater_integral n α как точные дроби. _Roles:_ qfact = роль-числитель (n!), qpow = роль-знаменатель (α^{n+1}); slater_integral = радиальный интеграл-значение; n = степень радиальной переменной, α = экспонента затухания. _Rules:_ slater_integral n α := qfact n / qpow α (S n) — точная замкнутая форма ∫_0^∞ r^n e^{-αr} dr = n!/α^{n+1}; все значения через vm_compute; qpow_1_n индукцией. _P4:_ Element-сторона: при ФИКСИРОВАННЫХ (n,α∈Q) интеграл — завершённое рациональное число (n!/α^{n+1}), считается конечно. Сам интеграл бесконечнопредельный (∫_0^∞), но его ТОЧНОЕ значение рационально — поэтому представимо как Element без R. slater_integral_is_fraction формализует именно эту Q-замкнутость.
-- **Classical counterpart.** Стандартный гамма-интеграл ∫_0^∞ r^n e^{-αr} dr = Γ(n+1)/α^{n+1} = n!/α^{n+1} (целое n) — табличный результат, фундамент радиальных матричных элементов слэтеровского базиса в квантовой химии. НОВОГО математического содержания нет: формула классическая. Отличие — реализация над Q (qfact/qpow как Q-фикспойнты) и наблюдение Q-замкнутости результата при рациональном α; это подготовка к слэтер-vs-гаусс тезису, а не новый интеграл.
-- **Tags.** qphysics, qchem, slater-integral, exact-Q, factorial, methods, radial
-
-**Lemmas (15):**
-
-| name | kind | role |
-|---|---|---|
-| `qfact` | Fixpoint | рациональный факториал n! : Q (рекурсия inject_Z(S k)·qfact k) |
-| `qpow` | Fixpoint | рациональная степень base^n : Q |
-| `slater_integral` | Definition | слэтеровский интеграл n!/α^{n+1} = qfact n / qpow α (S n) |
-| `factorial_values` | Lemma | 0!=1, 1!=1, 2!=2, 3!=6, 4!=24 (проверка qfact) |
-| `si_0_1` | Lemma | ∫r^0 e^{-r} = 0!/1 == 1 |
-| `si_1_1` | Lemma | ∫r e^{-r} = 1!/1 == 1 |
-| `si_2_1` | Lemma | ∫r² e^{-r} = 2!/1 == 2 |
-| `si_2_2` | Lemma | ∫r² e^{-2r} = 2!/2³ == 1#4 |
-| `si_3_half` | Lemma | ∫r³ e^{-r/2} = 3!/(1/2)⁴ == 96 |
-| `si_3_1` | Lemma | ∫r³ e^{-r} = 3! == 6 |
-| `si_4_1` | Lemma | ∫r⁴ e^{-r} = 4! == 24 |
-| `slater_integral_is_fraction` | Lemma | ★ всякий slater_integral n α представим как p#q (Q-замкнутость, тривиальна по типу) |
-| `qpow_1_n` | Lemma | qpow 1 n == 1 для всех n (индукция) |
-| `qpow_2_3` | Lemma | qpow 2 3 == 8 |
-| `si_0_1_positive` | Lemma | 0 < slater_integral 0 1 (положительность) |
-
-**Key lemmas (deep):**
-
-- **`slater_integral_is_fraction`** - Содержательное (по намерению) утверждение файла: ЛЮБОЙ слэтеровский интеграл при рациональном α представим как дробь p#q, т.е. лежит в Q. Доказательство тривиально (qfact/qpow возвращают Q, Q замкнут по делению — exists Qnum/Qden), но идея — сравнение базисов: слэтеровский базис сохраняет Q-вычислимость, тогда как гауссов требует √π. Это Element-сторона границы «рациональность базиса»; прежнее имя slater_vs_gaussian обещало сравнение, а здесь доказана лишь Q-сторона. _(exact-Q, closure, slater, boundary-hint)_
-- **`factorial_values`** - Опорная проверка корректности примитива qfact: 0!..4! = 1,1,2,6,24 одним repeat split; vm_compute. Несущая, потому что все конкретные si_* инстансы получают числитель именно отсюда. Чисто инфраструктурная (определение факториала над Q вместо nat ради единого типа с qpow и делением). _(factorial, primitive, plumbing)_
-
-**Uniqueness - score 2 (methods).** Классический слэтеровский/гамма-интеграл n!/α^{n+1} реализован над Q (рациональные факториал и степень) с проверкой Q-замкнутости результата — примитивный слой для рациональной квантовой химии He.
-> _Caveat:_ Формула ∫r^n e^{-αr}=n!/α^{n+1} классическая (табличный гамма-интеграл). Балл 2 (не 1) — за выбор формализации целиком в Q и явную Q-замкнутость как мостик к границе слэтер/гаусс; само утверждение slater_integral_is_fraction тривиально по типу и НЕ сравнивает с гауссовым (та сторона лишь в комментарии соседнего файла). Над-брендинг имени «vs_gaussian» отмечен.
-
----
-
-## #1554 - `src/stdlib/qphysics/HeCoulombIntegral.v` - score 2 (methods)
-
-**Двухэлектронный кулоновский интеграл He J(alpha)=5*alpha/8 над Q: значения, законы масштабирования, разложение энергии**
-
-- **Topic.** Кулоновское отталкивание J для нормированной 1s-STO: J(alpha)=5*alpha/8 (точная аналитическая формула для одинаковых экспонент). Конкретные значения (J(27/16)=135/128), линейное масштабирование, положительность, сравнение с |V|, и разложение полной энергии E=2T+2V+J с долей J ~37% от |E|.
-- **Role.** Определяет кулоновский интеграл he_coulomb_J и его свойства. Импортирует только FundamentalIntegral и HeSlaterBasis — низкий в семействе He. Другими файлами не подключается.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; stdlib.qphysics.FundamentalIntegral; stdlib.qphysics.HeSlaterBasis
-- **E/R/R.** _Elements:_ точные значения J(27/16)=135/128, J(3/2)=15/16, кросс-интеграл J_cross=3/256, доли J/\|V\|=5/16, J/\|E\|=10/27. _Roles:_ J = роль электрон-электронного отталкивания в разложении энергии; масштабный коэффициент alpha = роль-параметр сжатия орбитали. _Rules:_ J(alpha)=5*alpha/8 (аналитическая формула); линейность J(2a)=2J(a); E=2T+2V+J => J=E-2T-2V; всё точно на Q (vm_compute/field/lra). _P4:_ кулоновский интеграл — конечно-актуальная точная рациональная величина при рациональной экспоненте: 6-мерный интеграл сворачивается в замкнутую формулу 5*alpha/8, так что 'континуальное' электрон-электронное отталкивание здесь полностью Element-вычислимо за конечный шаг.
-- **Classical counterpart.** Кулоновский интеграл J = (5/8)Z для 1s^2 (формула 5Z/8, дающая variational-минимум при alpha=Z-5/16) — классический учебный результат для He (Хиллераас/Слейтер). ОТЛИЧИЕ: здесь только случай одинаковых экспонент (замкнутая формула), а кросс-конфигурационный J_cross=3/256 — НЕ вычисленный угловой интеграл, а posited константа для toy-CI; всё над Q вместо R.
-- **Tags.** qchem, helium, coulomb-integral, analytic, Q-arith, screening, applied
-
-**Lemmas (18):**
-
-| name | kind | role |
-|---|---|---|
-| `he_coulomb_J` | Definition | ★ кулоновский интеграл нормированной 1s-STO: J(alpha)=5*alpha/8 |
-| `he_J_alpha1` | Lemma | J(he_alpha_1=27/16) == 135/128 |
-| `he_J_alpha2` | Lemma | J(he_alpha_2=3/2) == 15/16 |
-| `he_J_linear_scaling` | Lemma | J линеен по alpha: J(2a)==2*J(a) (доказано field) |
-| `he_J_ratio` | Lemma | отношение J(a1)/J(a2) == a1/a2 |
-| `he_J_positive_alpha1` | Lemma | J(a1) > 0 |
-| `he_J_positive_alpha2` | Lemma | J(a2) > 0 |
-| `he_J_less_than_V` | Lemma | J(a1) < 2*a1 (отталкивание меньше притяжения) |
-| `he_JV_ratio` | Definition | отношение J/\|V\| для a1 |
-| `he_JV_ratio_value` | Lemma | J/\|V\| == 5/16 |
-| `he_JV_ratio_less_one` | Lemma | J/\|V\| < 1 (отталкивание всегда слабее притяжения) |
-| `he_J_cross` | Definition | кросс-конфигурационный кулоновский коэффициент = 3/256 — POSITED модельная константа |
-| `he_J_cross_small` | Lemma | J_cross << диагональный J(a1) |
-| `he_J_cross_positive` | Lemma | J_cross > 0 (отталкивающий) |
-| `he_J_from_energy` | Lemma | ★ J восстанавливается из энергии: J = E - 2T - 2V |
-| `he_J_fraction` | Definition | доля полной \|E\| от J |
-| `he_J_fraction_value` | Lemma | he_J_fraction == 10/27 |
-| `he_J_fraction_bound` | Lemma | вклад J ~37% от \|E\| (< 2/5) |
-
-**Key lemmas (deep):**
-
-- **`he_coulomb_J`** - Главная содержательная единица файла: J(alpha)=5*alpha/8 — ПОДЛИННАЯ классическая аналитическая формула для кулоновского интеграла двух нормированных 1s-слейтеровских орбиталей с одинаковой экспонентой (источник знаменитого скрининга 5/16 у He). Это настоящий результат, корректно оформленный над Q как замкнутая формула; линейность и значения следуют тривиально. Сильная сторона: 6-мерный интеграл редуцирован к рациональной арифметике. _(coulomb-integral, analytic, 5/8, screening)_
-- **`he_J_from_energy`** - Согласованность разложения: J = E - 2T - 2V проверяет, что -729/256 = 2T+2V+J замыкается на рациональных компонентах. Полезная связка (energy bookkeeping), не новый факт. Доля J/\|E\|=10/27(~37%) — корректное следствие. Контраст с he_J_cross=3/256, который, в отличие от J(alpha), есть POSITED модельная константа для toy-CI, а не вычисленный угловой интеграл. _(energy-decomposition, consistency, posited-cross)_
-
-**Uniqueness - score 2 (methods).** Классическая аналитическая формула кулоновского интеграла J(alpha)=5*alpha/8 для одинаковых 1s-STO и разложение энергии He=2T+2V+J оформлены точно над Q (6-мерный интеграл -> рациональная замкнутая форма).
-> _Caveat:_ J(alpha)=5*alpha/8 — подлинно классическая формула (не новинка), верна только для одинаковых экспонент. Кросс-интеграл he_J_cross=3/256 НЕ выведен — это POSITED модельная константа для toy-CI (настоящая угловая интеграция упомянута, но не сделана). Над-брендинг: 'two-configuration Coulomb integrals' заявлено, но реально посчитан лишь диагональный.
-
----
-
-## #1557 - `src/stdlib/qphysics/HeSlaterBasis.v` - score 1 (exposition)
-
-**Helium two-STO 1s basis: overlap/kinetic/nuclear matrix elements as exact Q**
-
-- **Topic.** For a two-exponent (alpha_1=27/16, alpha_2=3/2) unnormalized Slater 1s basis on helium, computes every overlap, kinetic-energy and nuclear-attraction matrix element exactly via the qpow integral formulas, and proves the expected signs (overlaps/kinetics positive, nuclear negative).
-- **Role.** Matrix-element data sheet feeding a 2x2 He variational problem; depends on FundamentalIntegral (for the qpow STO-integral kernel). Pure plumbing: supplies numbers, proves no spectral result.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.qphysics.FundamentalIntegral (qpow)
-- **E/R/R.** _Elements:_ две экспоненты alpha_1=27/16, alpha_2=3/2; заряд Z=2; конкретные элементы матриц S_ij, T_ij, V_ij как точные дроби (напр. S11=1024/19683, V22=-2/9). _Roles:_ каждый элемент играет роль входа в 2x2 вариационную задачу (перекрытие S / кинетика T / притяжение V); знак = структурная роль (S,T>0 норма/кинетика положительны, V<0 притяжение). _Rules:_ интегралы STO: overlap = 2/(ai+aj)^3, kinetic = ai*aj/(ai+aj)^3, nuclear = -Z/(ai+aj)^2; всё через qpow и vm_compute. _P4:_ конечная актуальность: бесконечномерные орбитальные интегралы свёрнуты в конечные рациональные формулы (степени суммы экспонент), вычислимые точно; базис конечен (2 STO) — Element-сторона; обобщённая задача собственных значений (предел полного базиса) в файле не берётся.
-- **Classical counterpart.** Analytic matrix elements of Slater-type orbitals (overlap, kinetic, nuclear-attraction integrals over 1s STOs) — closed-form expressions in (ai+aj)^n are textbook quantum chemistry (Roothaan/Slater). NEW here is only the exact rational evaluation via qpow for one specific He two-exponent basis; the file stops at the matrix entries and does NOT solve the generalized eigenvalue problem or produce an energy.
-- **Tags.** qchem, helium, slater-basis, sto-integral, exact-Q, matrix-elements, plumbing
-
-**Lemmas (18):**
-
-| name | kind | role |
-|---|---|---|
-| `he_alpha_1` | Definition | первая экспонента He 1s = 27/16 (Z_eff) |
-| `he_alpha_2` | Definition | вторая экспонента 2-STO базиса = 3/2 |
-| `he_Z` | Definition | ядерный заряд He = 2 |
-| `overlap_s_local` | Definition | интеграл перекрытия <s_i\|s_j> = 2/(ai+aj)^3 |
-| `kinetic_s_local` | Definition | кинетический элемент <s_i\|T\|s_j> = ai*aj/(ai+aj)^3 |
-| `nuclear_s_local` | Definition | ядерное притяжение <s_i\|-Z/r\|s_j> = -Z/(ai+aj)^2 |
-| `he_S11` | Lemma | S11 = 1024/19683 |
-| `he_S12` | Lemma | S12 = 8192/132651 |
-| `he_S22` | Lemma | S22 = 2/27 |
-| `he_T11` | Lemma | T11 = 2/27 |
-| `he_T12` | Lemma | T12 = 384/4913 |
-| `he_T22` | Lemma | T22 = 1/12 |
-| `he_V11` | Lemma | V11 = -128/729 |
-| `he_V12` | Lemma | V12 = -512/2601 |
-| `he_V22` | Lemma | V22 = -2/9 |
-| `he_overlaps_positive` | Lemma | все три элемента перекрытия > 0 |
-| `he_kinetics_positive` | Lemma | все три кинетических элемента > 0 |
-| `he_nuclear_negative` | Lemma | все три ядерных элемента < 0 |
-
-**Key lemmas (deep):**
-
-- **`he_S11`** - Представитель девяти точных матричных элементов: интеграл перекрытия двух неунормированных 1s-STO сводится к рациональной формуле 2/(ai+aj)^3 и при ai=aj=27/16 даёт 1024/19683. Это стандартный аналитический STO-интеграл (Slater-type orbitals имеют замкнутые формы); вклад файла — точное Q-вычисление через qpow вместо численного интегрирования. _(sto-integral, exact-Q, matrix-element)_
-- **`he_nuclear_negative`** - Единственное «структурное» (не чисто числовое) утверждение: все ядерные элементы отрицательны, все перекрытия и кинетики положительны — необходимые условия физической осмысленности 2x2 матриц H и S. Доказано repeat split; vm_compute. Само по себе тривиально (знаки очевидны из формул), но фиксирует корректность данных перед сборкой задачи собственных значений. _(sign-property, well-posedness, plumbing)_
-
-**Uniqueness - score 1 (exposition).** Точные рациональные значения всех 9 матричных элементов (S,T,V) двухэкспонентного 1s-STO базиса гелия плюс проверка ожидаемых знаков.
-> _Caveat:_ Чистое плумбинг-табло данных: формулы STO-интегралов классические, конкретный 2-STO базис произволен, спектральный результат (собственные значения, энергия) НЕ берётся. Знаковые леммы тривиальны. Зависит от FundamentalIntegral за ядром qpow. Никакой ToS-онтологии.
-
----
-
-## #1559 - `src/stdlib/qphysics/IrrationalsClassification.v` - score 3 (new-framing)
-
-**Census of 11 physics irrationals as Eliminated / Algebraic / ProcessQ; e as a Q-process**
-
-- **Topic.** Asserts a trichotomy IrrationalStatus = {Eliminated, Algebraic, ProcessQ}, hand-classifies 11 constants of physics (pi, e, sqrt2, sqrt3, ln2, phi, gamma, sqrt(pi), sqrt(2pi), 4pi, pi^2) into it, machine-checks the counts (5 eliminated / 1 algebraic / 5 process), and exhibits e concretely as the partial-sum process sum 1/k! bounded 2<e<3.
-- **Role.** The one file of the five carrying explicit ToS ontology: it operationalizes the project thesis 'no irrational is a fundamental wall — each is absorbed, algebraic, or a rational process' as a finite census over physics constants. Self-contained. A framing/manifesto leaf rather than a computation feeding other files.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa List
-- **E/R/R.** _Elements:_ конкретные 11 констант как помеченные значения classify_X : IrrationalStatus; список all_classifications; частичные суммы e_partial (5/2, 8/3, 65/24). _Roles:_ статус Eliminated/Algebraic/ProcessQ = роль-разряд иррационала (поглощён формулами / корень полинома / рациональный процесс); count_status = роль-перепись; e_partial = роль приближающего процесса. _Rules:_ перепись через count_status и length; полнота: сумма трёх разрядов = длина списка (11); e как процесс: e_partial (S k) = e_partial k + 1/k!, монотонно возрастает. _P4:_ ядро P4-тезиса: ни один иррационал не есть «завершённый объект-стена» — Element-сторона = поглощённые (5) и алгебраический (1, конечная степень), role-limit-сторона = ProcessQ (5, рациональные приближения без достижимого предела, как e_partial→e, никогда не равно). Граница финитизации в форме census.
-- **Classical counterpart.** Each individual fact is classical: sqrt2 algebraic (root of x^2-2), the series for e/pi/ln2/gamma giving rational partial sums, and the 'cancellation of pi/sqrt(2pi) in physical ratios' folklore. NEW is only the ToS FRAMING — bundling them into the Eliminated/Algebraic/ProcessQ trichotomy and asserting 'no fundamental irrational wall' as a finite census. The classification labels are POSITED by hand (the physics is in comments), so only the counting and the e-process are machine-checked.
-- **Tags.** qphysics, irrationals, process-ontology, P4, framing, census, no-wall, e-process
-
-**Lemmas (33):**
-
-| name | kind | role |
-|---|---|---|
-| `IrrationalStatus` | Inductive | трихотомия: Eliminated \| Algebraic \| ProcessQ |
-| `classify_sqrt_pi` | Definition | sqrt(pi) := Eliminated (поглощён слейтеровским базисом) |
-| `classify_pi` | Definition | pi := ProcessQ (ряд Лейбница/Мэчина) |
-| `classify_e` | Definition | e := ProcessQ (частичные суммы 1/k!) |
-| `classify_sqrt2` | Definition | sqrt2 := Algebraic (корень x^2-2) |
-| `classify_sqrt3` | Definition | sqrt3 := Eliminated (через \|Y\|^2) |
-| `classify_ln2` | Definition | ln2 := ProcessQ (знакочередующийся ряд) |
-| `classify_phi` | Definition | phi := ProcessQ (отношение Фибоначчи) |
-| `classify_euler_gamma` | Definition | gamma := ProcessQ (H_n - ln n) |
-| `classify_sqrt_2pi` | Definition | sqrt(2pi) := Eliminated (Стирлинг, сокращается в отношениях) |
-| `classify_4pi` | Definition | 4pi := Eliminated (в константу связи Кулона) |
-| `classify_pi_sq` | Definition | pi^2 := Eliminated (Казимир, решёточная форма) |
-| `all_classifications` | Definition | список всех 11 статусов |
-| `count_status` | Fixpoint | подсчёт вхождений данного статуса в список |
-| `eliminated_count` | Lemma | Eliminated встречается 5 раз |
-| `algebraic_count` | Lemma | Algebraic встречается 1 раз |
-| `process_count` | Lemma | ProcessQ встречается 5 раз |
-| `total_classified` | Lemma | длина списка = 11 |
-| `no_fundamental_irrationals` | Lemma | ★ 5+1+5 = 11: каждая константа учтена (нет «фундаментальной» стены) |
-| `local_qfact` | Fixpoint | локальный факториал nat->Q |
-| `e_partial` | Fixpoint | частичная сумма e = sum_{k<K} 1/k! |
-| `e_4` | Definition | e_partial 4 |
-| `e_5` | Definition | e_partial 5 |
-| `e_4_value` | Lemma | e_4 = 8/3 |
-| `e_5_value` | Lemma | e_5 = 65/24 |
-| `e_monotone` | Lemma | e_4 < e_5 (процесс возрастает) |
-| `e_process_refines` | Lemma | e_partial 1 < 2 < 3 (последовательные уточнения растут) |
-| `e_1_value` | Lemma | e_partial 1 = 1 |
-| `e_2_value` | Lemma | e_partial 2 = 2 |
-| `e_3_value` | Lemma | e_partial 3 = 5/2 |
-| `all_statuses_present` | Lemma | каждый из трёх статусов встречается >= 1 (исчерпывающесть) |
-| `eliminated_is_largest` | Lemma | Eliminated >= Algebraic и >= ProcessQ (доминирует) |
-| `e_bounded` | Lemma | 2 < e_partial 3 и e_partial 5 < 3 (границы 2<e<3) |
-
-**Key lemmas (deep):**
-
-- **`no_fundamental_irrationals`** - Манифест-лемма проекта в миниатюре: 5(поглощены)+1(алгебраический)+5(процесс) = 11(всего), то есть КАЖДЫЙ иррационал физики попадает в один из трёх Element/role-limit разрядов и ни один не остаётся «фундаментальной стеной». Но это перепись по РУЧНЫМ меткам: каждое classify_X — постулированное Definition, физическое обоснование (sqrt(pi) поглощается базисом и т.п.) живёт только в комментарии, машинно не доказано. Проверяется лишь арифметика подсчёта. Уровень — новое обрамление (тезис применён как census), не теорема. _(framing, census, irrationals, P4, no-wall)_
-- **`e_bounded`** - Единственная содержательно ВЫЧИСЛИТЕЛЬНАЯ ветка: e реализован как процесс частичных сумм 1/k! (e_partial), показаны точные значения 1,2,5/2,8/3,65/24, монотонность и границы 2<e<3. Это и есть «ProcessQ» на деле — рациональные приближения, чей предел e никогда не достигается (role-limit). Классика (ряд для e); ценность — конкретная демонстрация процессного статуса внутри переписи. _(process, e, rational-approx, role-limit)_
-
-**Uniqueness - score 3 (new-framing).** Перепись 11 физических иррационалов в ToS-трихотомию Eliminated/Algebraic/ProcessQ с проверенными счётчиками и e как конкретным рациональным процессом — операционализация тезиса «иррационал = не стена, а поглощение/алгебра/процесс».
-> _Caveat:_ Каждый кирпич классичен (sqrt2 алгебраичен, ряд для e, сокращение pi в отношениях). ВАЖНО: метки classify_X ПОСТУЛИРОВАНЫ вручную — физическое обоснование «поглощения» только в комментариях, машинно НЕ доказано; проверяется лишь арифметика переписи и e-процесс. Сам выбор 11 констант и их разрядов — кураторский, не вынужденный. Риск оверклейма: файл доказывает корректность СВОЕГО списка, а не общую теорему о физических иррационалах.
-
----
-
-## #1561 - `src/stdlib/qphysics/QEigenvalueTheorem.v` - score 2 (methods)
-
-**Q-matrix eigenvalues are algebraic: char-poly coeffs in Q, hydrogen 1s = -1/2 exactly**
-
-- **Topic.** Defines the 2x2 characteristic polynomial (trace, det, discriminant) over Q and shows its coefficients are rational; computes the single-basis hydrogen 1s energy E=(T+V)/S=-1/2 exactly and packages eigenvalue algebraicity (roots of a Q-quadratic) plus a perfect-square criterion for rational eigenvalues.
-- **Role.** Eigenvalue/char-poly layer of the qphysics Q-chemistry chain. Imports FundamentalIntegral + QMatrixElements; not imported by other files.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.qphysics.FundamentalIntegral; ToS: stdlib.qphysics.QMatrixElements
-- **E/R/R.** _Elements:_ коэффициенты характеристического многочлена (след tr, определитель det, дискриминант Δ) в Q; конкретная 2x2 Fock-матрица; интегралы STO. _Roles:_ char-poly = роль-носитель спектра; дискриминант-полный-квадрат = роль-разрез (рациональный корень против алгебраического); E=(T+V)/S = роль-агрегатор одноэлектронной энергии. _Rules:_ tr=F11+F22, det=F11*F22-F12*F21, Δ=tr^2-4det; собственные значения = (tr±√Δ)/2; рационально ⟺ Δ — полный квадрат в Q. _P4:_ коэффициенты ВСЕГДА конечно-актуальны (Q, vm_compute), значит каждый шаг — Element; собственное значение рационально (Element), лишь когда Δ — полный квадрат, иначе √Δ — role-limit (алгебраический процесс, не достигается в Q). Граница финитизации входит через дискриминант, ровно как в вене A.
-- **Classical counterpart.** Классика: (1) собственные значения матрицы = корни характеристического многочлена (алгебраичны над полем коэффициентов); (2) формула корней квадратного уравнения и критерий рациональности корня через полный квадрат дискриминанта; (3) точная энергия основного состояния водорода -1/2 Hartree (Шрёдингер, 1926) и теорема вириала 2T=-V. НОВО здесь ничего по сути: всё над Q и vm_compute-проверено для конкретных STO-интегралов; вклад только в постановке дискриминанта-разреза как Element/role-limit-координаты (вена A) и в наблюдении, что одноэлектронные величины конечно-актуальны.
-- **Tags.** quantum-chemistry, eigenvalue, char-poly, discriminant, vein-A, hydrogen, rational, P4, over-branding-watch
-
-**Lemmas (23):**
-
-| name | kind | role |
-|---|---|---|
-| `char_poly_trace` | Definition | след 2x2: F11+F22 (коэффициент при -λ) |
-| `char_poly_det` | Definition | определитель F11*F22-F12*F21 (свободный коэффициент) |
-| `discriminant_2x2` | Definition | Δ=tr^2-4*det характеристической квадратики |
-| `hydrogen_1s_energy` | Definition | одноэлектронная энергия E=(T+V)/S водорода (1s STO, α=Z=1) |
-| `hydrogen_1s_E` | Lemma | ★ E = -1/2 Hartree ТОЧНО (vm_compute), точное основное состояние H |
-| `hydrogen_energy_negative` | Lemma | E<0 (связанное состояние) |
-| `single_basis_in_Q` | Lemma | одно-базисное собственное значение тривиально в Q: E == -1#2 |
-| `F11_example` | Definition | пример элемента Fock-матрицы -1/2 |
-| `F12_example` | Definition | пример внедиагонального элемента -3/8 |
-| `F22_example` | Definition | пример элемента Fock-матрицы -3/8 |
-| `trace_example` | Lemma | след примера = -7/8 (vm_compute) |
-| `det_example` | Lemma | определитель примера = 3/64 |
-| `discriminant_example` | Lemma | Δ примера = 37/64 (в Q, но НЕ полный квадрат) |
-| `disc_is_perfect_square` | Definition | предикат: exists r:Q, r*r==Δ (Element-сторона корня) |
-| `eigenvalues_rational_when_perfect_square` | Lemma | ★ Δ полный квадрат ⟹ существуют e1,e2:Q с e1+e2==tr (рациональные корни) |
-| `eigenvalue_algebraic_general` | Lemma | ★ для любой Q-матрицы коэффициенты char-poly (1,-tr,det) рациональны ⟹ собственные значения алгебраичны |
-| `fock_entries_in_Q` | Lemma | все элементы Fock из QMatrixElements в Q (overlap 1/4, kinetic 1/8, nuclear -1/4, ee 5/8) |
-| `virial_hydrogen` | Lemma | теорема вириала 2T+V=0 для точного H (vm_compute) |
-| `energy_components` | Lemma | разложение: T/S=1/2, V/S=-1 (компоненты энергии) |
-| `char_poly_coeffs_Q` | Lemma | коэффициенты char-poly примера в виде p#q (-7/8 и 3/64) |
-| `he_repulsion_Q` | Lemma | двухэлектронное отталкивание гелия ee_F0_1s 1 = 5/8 в Q |
-| `helium_approx_energy` | Definition | упрощённая полная энергия He: 2T/S+2V_ne/S+ee/S |
-| `helium_approx_value` | Lemma | значение упрощённой энергии He = -1/2 (грубая модель) |
-
-**Key lemmas (deep):**
-
-- **`eigenvalues_rational_when_perfect_square`** - Это та же дискриминантная развилка вены A (QuadraticDiscriminant.v), но в спектральной упаковке: собственное значение 2x2-матрицы рационально ⟺ дискриминант — полный квадрат в Q. Сама лемма доказывает ТОЛЬКО ослабленный факт e1+e2==tr тактикой field (сумма Виета), НЕ показывая e1*e2==det и НЕ предъявляя, что e1,e2 действительно являются корнями — то есть это формальный остаток, а не полная характеризация рациональности корней. Классический критерий, честно частично реализованный. _(discriminant, perfect-square, vein-A, eigenvalue, weak-statement)_
-- **`eigenvalue_algebraic_general`** - Содержательное ядро файла: для ПРОИЗВОЛЬНОЙ 2x2-матрицы над Q коэффициенты характеристического многочлена (a2=1, a1=-tr, a0=det) рациональны, значит собственные значения — корни Q-многочлена, т.е. алгебраичны над Q. Доказательство тривиально (lra), факт классичен (собственные значения = корни char-poly). Ценность в рамке: алгебраичность = быть достижимым конечным процессом над Q-коэффициентами (Element-сторона границы), в отличие от трансцендентных констант файла QPhysicsProcesses. _(algebraic, char-poly, rationality, 2x2)_
-- **`hydrogen_1s_E`** - Точечный гем: одно-базисная вариационная энергия водорода с 1s STO (α=1) выходит РОВНО -1/2 Hartree = точное основное состояние, потому что 1s STO И ЕСТЬ точная собственная функция. Это не предсказание метода, а артефакт совпадения пробной функции с истинной; для любой другой системы (He, и далее) совпадения нет. Честно: -1/2 здесь — вход (точная орбиталь), а не вывод вариационного принципа. Over-branding риск: 'eigenvalue theorem' звучит шире, чем доказано. _(hydrogen, exact-instance, over-branding, rational)_
-
-**Uniqueness - score 2 (methods).** Стандартная алгебраичность собственных значений 2x2-матриц и точная энергия H 1s, формализованные над Q точной арифметикой; дискриминант-полный-квадрат поставлен как Element/role-limit-разрез (связь с веной A).
-> _Caveat:_ Всё классично. hydrogen_1s_E=-1/2 — артефакт точности 1s STO (вход, не вывод вариационного метода), а 'helium_approx_energy=-1/2' — грубая модель, НЕ предсказание энергии He (реально ~-2.90 Hartree). eigenvalues_rational_when_perfect_square доказывает лишь сумму Виета e1+e2=tr, не полную характеризацию рациональных корней. Имя 'eigenvalue theorem' шире доказанного — риск оверклейма.
-
----
-
-## #1562 - `src/stdlib/qphysics/QMatrixElements.v` - score 1 (exposition)
-
-**STO matrix elements are exact rationals: overlap/kinetic/nuclear/ee/p-overlap over Q**
-
-- **Topic.** Defines the standard Slater-type-orbital (STO) matrix-element formulas (s-wave overlap, kinetic, nuclear attraction, two-electron F0 repulsion, p-wave overlap) as closed-form Q expressions over the qpow integral, and verifies they evaluate to exact rationals at concrete exponents.
-- **Role.** Bottom data layer of the qphysics Q-chemistry chain. Imports only FundamentalIntegral (qpow); supplies the matrix elements consumed by QEigenvalueTheorem, its only importer.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.qphysics.FundamentalIntegral
-- **E/R/R.** _Elements:_ матричные элементы STO как замкнутые формулы в Q: overlap_s, kinetic_s, nuclear_s, ee_F0_1s, overlap_p; экспоненты ai,aj,Z,α. _Roles:_ каждый элемент = роль-интеграл (наложение / кинетическая / ядерная / межэлектронная) в базисе слэтеровских орбиталей; знак (>0/<0) = роль-классификатор связанности. _Rules:_ формулы вида c / qpow(ai+aj) k из стандартной квантовой химии (Roothaan); значения берутся vm_compute из FundamentalIntegral. _P4:_ все интегралы — конечно-актуальные рациональные значения при целых экспонентах (Element): нет ни одного бесконечного предела, каждый matrix element ВЫЧИСЛЯЕТСЯ за конечное число шагов. Иррациональность входит лишь дальше по цепочке (собственные значения с несовершенным дискриминантом), не здесь.
-- **Classical counterpart.** Классика: аналитические формулы матричных элементов для слэтеровских орбиталей (Slater 1930; Roothaan 1951) — overlap 2/(ζ)^3, kinetic, nuclear, и Slater-Condon F0=5ζ/8 для 1s² (классический результат теории атома гелия). НОВО ничего: все формулы стандартны, файл лишь записывает их над Q и vm_compute-проверяет на целых экспонентах. Вклад — наблюдение, что для целых ζ значения конечно-актуальны и рациональны (Element-слой), что служит базой для дискриминантной развилки в QEigenvalueTheorem.
-- **Tags.** quantum-chemistry, STO, matrix-elements, rational, data-layer, exposition, P4
-
-**Lemmas (19):**
-
-| name | kind | role |
-|---|---|---|
-| `overlap_s` | Definition | наложение <s_i\|s_j> = 2/(ai+aj)^3 для 1s STO |
-| `kinetic_s` | Definition | кинетический интеграл <s_i\|T\|s_j> = ai*aj/(ai+aj)^3 |
-| `nuclear_s` | Definition | ядерное притяжение <s_i\|-Z/r\|s_j> = -Z/(ai+aj)^2 |
-| `ee_F0_1s` | Definition | межэлектронный F0-интеграл для 1s = 5α/8 |
-| `overlap_p` | Definition | p-волновое наложение <p_i\|p_j> = 24/(ai+aj)^5 |
-| `overlap_s_concrete` | Lemma | overlap_s 1 1 = 1/4 (vm_compute) |
-| `kinetic_s_concrete` | Lemma | kinetic_s 1 1 = 1/8 |
-| `nuclear_s_concrete` | Lemma | nuclear_s 1 1 1 = -1/4 |
-| `ee_F0_concrete` | Lemma | ee_F0_1s 1 = 5/8 |
-| `overlap_p_concrete` | Lemma | overlap_p 1 1 = 3/4 |
-| `overlap_s_12` | Lemma | смешанные экспоненты: overlap_s 1 2 = 2/27 |
-| `kinetic_s_12` | Lemma | kinetic_s 1 2 = 2/27 |
-| `nuclear_s_12` | Lemma | nuclear_s 1 1 2 = -1/9 |
-| `all_s_wave_rational` | Lemma | ★ все s-волновые элементы рациональны (предъявлены p#q для overlap/kinetic/nuclear/ee) |
-| `kinetic_positive` | Lemma | кинетическая энергия > 0 при α=β=1 |
-| `potential_negative` | Lemma | ядерное притяжение < 0 при Z=1 |
-| `overlap_positive` | Lemma | наложение > 0 |
-| `tv_ratio` | Definition | вириалоподобное отношение T/V для 1s |
-| `tv_ratio_value` | Lemma | T/V = -1/2 (vm_compute) |
-
-**Key lemmas (deep):**
-
-- **`all_s_wave_rational`** - Структурное ядро файла: все s-волновые матричные элементы STO при целых экспонентах — точные рациональные числа, предъявленные в виде p#q. Это и есть содержательный смысл всего qphysics-направления: квантовохимические интегралы в слэтеровском базисе с целыми показателями выражаются замкнуто в Q (стандартный факт аналитической квантовой химии Roothaan/Slater), потому что нормировочные множители вида √π и Γ-функции СОКРАЩАЮТСЯ в безразмерных комбинациях overlap/kinetic/nuclear. Честно: рациональность — следствие выбора целых экспонент и того, что формулы — отношения, где иррациональные нормировки уходят; не «физика рациональна», а «эти конкретные отношения рациональны». _(rational, STO, matrix-elements, Q-chemistry, data-layer)_
-- **`tv_ratio_value`** - T/V = -1/2 для 1s — это половина теоремы вириала (для точного водорода 2T=-V, т.е. T/V=-1/2). Здесь воспроизводится как vm_compute-факт на конкретных интегралах с α=1, а не доказывается как общая теорема. Полезная согласованность-проверка слоя данных; классично. _(virial, consistency-check, hydrogen)_
-
-**Uniqueness - score 1 (exposition).** Стандартные формулы матричных элементов STO, аккуратно записанные над Q и проверенные точной арифметикой на конкретных экспонентах; рациональность s-волновых элементов предъявлена явно.
-> _Caveat:_ Полностью классическое содержание (Slater/Roothaan/Slater-Condon). Рациональность — следствие целых экспонент и сокращения иррациональных нормировок в отношениях, НЕ утверждение об иррациональности/рациональности физики вообще. Слой данных без собственного результата; ценность только как Element-фундамент для вышестоящих файлов.
 
 ---
 
@@ -11998,91 +10514,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 4 (synthesis+observation).** Объединяющее наблюдение нити: дискриминант — единственная ручка, разделяющая Element-сторону (рациональный корень) и role-limit-сторону (иррациональный корень) для ВСЕХ квадратичных role-limit'ов кластера; машинно-проверенная необходимость точного квадрата + два конкретных role-limit-инстанса (φ disc 5, серебряное disc 8).
 > _Caveat:_ Каждый кирпич классичен: квадратичная формула, дискриминантный критерий, иррациональность √2/√5. Ново только сведение всего куста к одной ручке (синтез+наблюдение, не новая теорема). Иррациональности импортируются (no_rational_sqrt2/5), здесь не доказываются.
-
----
-
-## #1568 - `src/stdlib/quantum/GroverSpectralQ.v` - score 1 (exposition)
-
-**Операторы Гровера (диффузия D_ij=2/K−δ_ij, оракул O) над ℚ: конкретные записи K=4 + симметрия/диагональность**
-
-- **Topic.** Определяет оператор диффузии Гровера D_ij=2/K−δ_ij (над ℚ через 2#K) и оракул O_m, помечающий состояние m знаком −1, как функции nat→Q. Проверяет конкретные записи при K=4 (off=1/2, diag=−1/2), след Tr(D)=−2, сумму строки =1, инволютивность оракула, плюс две общие теоремы (симметрия D, диагональность O).
-- **Role.** Прикладной модуль кластера quantum/. Самостоятелен (только Stdlib). Другими файлами не подключается.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa Bool ZArith Lia; Stdlib: PArith
-- **E/R/R.** _Elements:_ рациональные записи матриц D,O при конкретных K=4,m=0 (1/2,−1/2,±1,0); конкретные стоимости поиска K=4,16,100. _Roles:_ D = роль усиления амплитуды помеченного состояния; O = роль переворота знака помеченного; след/сумма строки = инвариант-роли спектра. _Rules:_ D_ij=2/K−δ_ij; O_m помечает m знаком −1; квадратичное ускорение: классика K запросов, квант √K. _P4:_ записи и спектральные суммы при фиксированном K — точная рациональная (2#K) Element-комбинаторика; 'ускорение' представлено лишь КЛАССИЧЕСКОЙ стоимостью K (speedup_squared = K), √K-сторона (role-limit) НЕ формализована — только обещана в комментарии.
-- **Classical counterpart.** Алгоритм Гровера, оператор диффузии (отражение относительно среднего) 2/K−δ_ij, оракул-фаза и квадратичное ускорение O(√K) — стандартный квантовый поиск. Здесь воспроизведены лишь МАТРИЧНЫЕ ЗАПИСИ операторов над ℚ при K=4 и две общие алгебраические черты (симметрия, диагональность). Спектр (собственные значения, угол поворота, число итераций ≈π√K/4) и само ускорение НЕ формализованы.
-- **Tags.** quantum, grover, diffusion, oracle, over-branding-risk, element-side
-
-**Lemmas (18):**
-
-| name | kind | role |
-|---|---|---|
-| `grover_D` | Definition | оператор диффузии D_ij=2/K−δ_ij над ℚ (2#K), K:positive |
-| `grover_O` | Definition | оракул: диагональ, −1 на помеченном m, +1 иначе, 0 вне диагонали |
-| `grover_D_off` | Theorem | D(4;0,1)=1/2 (внедиагональная запись, vm_compute) |
-| `grover_D_diag` | Theorem | D(4;0,0)=−1/2 (диагональная запись) |
-| `grover_D_off_23` | Theorem | D(4;2,3)=1/2 |
-| `grover_D_diag_11` | Theorem | D(4;1,1)=−1/2 |
-| `grover_O_marked` | Theorem | O(0;0,0)=−1 (помеченное состояние) |
-| `grover_O_other` | Theorem | O(0;1,1)=1 (непомеченное) |
-| `grover_O_offdiag` | Theorem | O(0;0,1)=0 (вне диагонали) |
-| `speedup_squared` | Definition | классическая стоимость поиска = K (инъекция nat→Q), названа 'speedup_squared' |
-| `speedup_4` | Theorem | speedup_squared 4 = 4 |
-| `speedup_16` | Theorem | speedup_squared 16 = 16 |
-| `speedup_100` | Theorem | speedup_squared 100 = 100 |
-| `grover_trace_D_4` | Theorem | Tr(D)=4·(−1/2)=−2 при K=4 (сумма диагонали) |
-| `grover_D_symmetric` | Theorem | ★ D симметрична: D(K;i,j)=D(K;j,i) для всех K,i,j (разбор Nat.eqb) |
-| `grover_O_diagonal` | Theorem | ★ O диагональна: i≠j ⟹ O(m;i,j)=0 |
-| `grover_D_rowsum_4` | Theorem | сумма строки D при K=4 = 1 (2/4·4−1) |
-| `grover_O_sq_marked` | Theorem | оракул инволютивен: O(0;0,0)²=1 |
-
-**Key lemmas (deep):**
-
-- **`grover_D_symmetric`** - Единственная общая (∀K,i,j) структурная теорема: оператор диффузии симметричен, доказано честным разбором четырёх веток Nat.eqb i j / Nat.eqb j i. Это реальное свойство определения D_ij=2/K−δ_ij (δ симметрична), не конкретика. Соседнее grover_O_diagonal — столь же общее (O вне диагонали нулевой). Остальные 13 теорем — точечные vm_compute-значения при K=4. _(symmetry, diffusion, general)_
-- **`speedup_squared`** - Точка оверклейма: определение названо speedup_squared, но равно ПРОСТО K — классической стоимости поиска (inject_Z K). speedup_4/16/100 проверяют лишь K=K. Квадратичное ускорение Гровера (√K запросов) НЕ формализовано: √K-сторона отсутствует, есть только классическая K в комментарии 'verify K as the classical cost'. Имя вводит в заблуждение относительно содержания. _(over-branding, speedup, classical-cost)_
-
-**Uniqueness - score 1 (exposition).** Рациональная (ℚ) запись операторов диффузии и оракула Гровера: конкретные элементы при K=4, след=−2, сумма строки=1, плюс общая симметрия D и диагональность/инволютивность O.
-> _Caveat:_ Несмотря на имя 'Spectral' и 'quadratic speedup', спектр НЕ вычислен и ускорение √K НЕ доказано (speedup_squared = просто K = классическая стоимость). Установлены только матричные записи и две элементарные алгебраические черты. Всё классично; риск оверклейма высокий.
-
----
-
-## #1572 - `src/stdlib/quantum/SimulationClassQ.v` - score 1 (exposition)
-
-**Классификация сложности симуляции по спектральной щели: gap>0 → классически, gap=0 → квантово**
-
-- **Topic.** Булева функция-разрез simulation_class: Q→{ClassicalEfficient,QuantumAdvantage}, помечающая систему по знаку спектральной щели (gap>0 ⇒ классически эффективна, gap≤0 ⇒ квантовое преимущество); конкретные метки (Изинг 9/37, критическая 0, графен 0) и две прямые-обратные теоремы корректности разреза.
-- **Role.** Лист applied-quantum. Самодостаточен (только Stdlib). Декларативная схема-разрез; не библиотека. Иллюстрирует Element/role-limit как порог щели.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lqa Bool
-- **E/R/R.** _Elements:_ конкретные значения щели gap:Q (9/37, 0, 1, 1/1000); метки-конструкторы ClassicalEfficient/QuantumAdvantage. _Roles:_ simulation_class — роль-разрез (классификатор по щели); Qlt_bool — роль-решатель порога 0<gap. _Rules:_ if 0<gap then ClassicalEfficient else QuantumAdvantage; обратимость: класс ⇔ булев знак щели. _P4:_ щель = Element-координата с булевым разрешимым порогом (Qlt_bool вычислим, gap_decides/zero_gap_bool); классификация терминирует для любого рационального gap. «Квантовое преимущество» здесь = просто метка ветки gap≤0, НЕ доказанное разделение сложностных классов.
-- **Classical counterpart.** Эвристика «щелевые системы классически симулируемы (area law, DMRG), бесщелевые/критические требуют квантового ресурса» — общее место физики конденсированного состояния/квантовой сложности (напр. Hastings area law). Здесь НЕ доказано ни одно такое утверждение: simulation_class — определение-разрез по знаку Q-щели, теоремы лишь верифицируют корректность самого разреза и метят конкретные значения. «QuantumAdvantage» — имя конструктора, не разделение классов сложности.
-- **Tags.** quantum-simulation, spectral-gap, complexity-label, decidable-threshold, over-branding, exposition
-
-**Lemmas (13):**
-
-| name | kind | role |
-|---|---|---|
-| `Qlt_bool` | Definition | строгое a<b как bool: Qle_bool a b && negb (Qeq_bool a b) |
-| `SimulationComplexity` | Inductive | две метки: ClassicalEfficient \| QuantumAdvantage |
-| `simulation_class` | Definition | разрез по щели: 0<gap → Classical, иначе Quantum |
-| `ising_classical` | Theorem | щель 9/37 → ClassicalEfficient (конкретно) |
-| `critical_quantum` | Theorem | щель 0 → QuantumAdvantage |
-| `gapless_quantum` | Theorem | бесщелевая (0) → Quantum (дубль critical_quantum) |
-| `large_gap_classical` | Theorem | щель 1 → Classical |
-| `small_gap_classical` | Theorem | малая щель 1/1000 → всё ещё Classical |
-| `gap_decides` | Theorem | Qlt_bool 0 (9/37) = true (порог разрешим) |
-| `zero_gap_bool` | Theorem | Qlt_bool 0 0 = false (нулевая щель) |
-| `gapped_implies_classical` | Theorem | ★ общая прямая: класс=Classical ⇒ 0<gap (булево) |
-| `quantum_implies_gapless` | Theorem | ★ общая обратная: класс=Quantum ⇒ gap≤0 (булево) |
-| `graphene_quantum` | Theorem | графен в точке Дирака (щель 0) → Quantum (дубль) |
-
-**Key lemmas (deep):**
-
-- **`gapped_implies_classical`** - Единственный нетривиальный (не-vm_compute) результат файла: для ЛЮБОГО gap метка ClassicalEfficient влечёт Qlt_bool 0 gap = true — то есть разрез корректен и тотален. Вместе с обратной quantum_implies_gapless это формализует, что классификатор ровно и есть знаковый порог щели. Чисто структурная корректность определения; физика «щель⇒классическая симулируемость» лишь ИМЕНОВАНА метками, не доказана. _(classifier, decidable, correctness)_
-- **`simulation_class`** - Сам разрез: рациональная щель → один из двух классов через разрешимый булев порог. Element-сторона (Изинг 9/37, малая щель 1/1000 — классически) контрастирует с пограничным случаем gap=0 (критическая система/графен → «квантово»). Но это лишь МЕТКА ветки: ни классическая эффективность, ни квантовое преимущество как утверждения о сложности не формализованы. _(spectral-gap, threshold, element-vs-rolelimit)_
-
-**Uniqueness - score 1 (exposition).** Спектральная щель как разрешимый булев порог, классифицирующий систему в две метки сложности симуляции; общая корректность разреза в обе стороны.
-> _Caveat:_ Сильный над-брендинг: имена ClassicalEfficient/QuantumAdvantage/«quantum advantage» обещают теорему о сложности, но файл лишь определяет знаковый разрез по Q-щели и проверяет его корректность + конкретные метки. НИ классическая эффективность, НИ квантовое преимущество, НИ связь щель→симулируемость не доказаны. Изинг/графен/критичность — произвольно выбранные значения щели, не выведенные. Три из тринадцати теорем — буквальные дубли (gap=0).
 
 ---
 
@@ -13005,72 +11436,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1612 - `src/stdlib/ReggeSynthesis.v` - score 2 (methods)
-
-**Regge<-lattice synthesis: cross section from partial waves at j=0 (ground = normalized to 1)**
-
-- **Topic.** Defines a single-channel cross section cross_section_j = (partial_wave)^2 from transfer-matrix partial waves, and bundles two j=0 facts (ground-state Regge energy = 0, ground cross section = 1) into one synthesis theorem; the Regge->Veneziano->string narrative is comments only.
-- **Role.** Top of the Regge mini-tower: imports stdlib.ReggeTrajectory (regge_energy, partial_wave, regge_ground, pw_j0), gauge.CharacterTransfer (transfer_eigenvalue) and process.ProcessPhysicalSigma. Leaf consolidator; nothing imports it.
-- **Counts.** Qed 2 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith_base, Lia, ZArith, Lqa; ToS: stdlib.ReggeTrajectory; ToS: gauge.CharacterTransfer; ToS: process.ProcessPhysicalSigma
-- **E/R/R.** _Elements:_ собственные значения трансфер-матрицы t_j(β,M) (точные рациональные, из CharacterTransfer); парциальная волна j=0. _Roles:_ сечение cross_section_j = \|парциальная волна\|²; основное состояние j=0 = нормировочная опора (энергия 0, сечение 1). _Rules:_ cross_section_j = partial_wave²; при t_0>0 имеем pw_0=1 (ring) ⟹ сечение=1; regge_energy 0 = 0. _P4:_ содержательное вычисление — Element-сторона: при условии t_0>0 рациональные парциальные волны и сечения считаются точно за конечный акт. Линейность траектории / Венециано / струнная картина (α'=1/2πσ) — лишь комментарии; реальный предел j→∞ и континуум были бы role-limit, но НЕ берутся.
-- **Classical counterpart.** Теория Редже (Regge poles): спин j как функция энергии E_j, парциально-волновое разложение амплитуды рассеяния, и гипотетическая линейная траектория ⟹ амплитуда Венециано / струнное натяжение α'=1/(2πσ). Здесь формализован ТОЛЬКО нормировочный пол (j=0: E=0, σ=1) над рациональными собственными значениями трансфер-матрицы SU(2)-Wilson; линейность траектории, амплитуда Венециано и струнная связь — лишь комментарии, не доказаны.
-- **Tags.** regge, lattice-gauge, cross-section, transfer-matrix, synthesis, over-branding-risk
-- **Notes.** Нет STATUS-заголовка. regge_synth_count := 2 совпадает с фактическим счётом (2 Qed). Весь Veneziano/string-нарратив — комментарии (строки 27-35), без лемм.
-
-**Lemmas (4):**
-
-| name | kind | role |
-|---|---|---|
-| `cross_section_j` | Definition | сечение из одной парциальной волны = partial_wave j β M · partial_wave j β M |
-| `cs_j0` | Lemma | при t_0>0: сечение j=0 = 1 (через pw_j0, ring) |
-| `regge_synthesis` | Theorem | ★ свод: (t_0>0 ⟹ regge_energy 0 = 0) ∧ (t_0>0 ⟹ cross_section_j 0 = 1) |
-| `regge_synth_count` | Definition | ручной счётчик := 2 (совпадает с фактическими 2 Qed) |
-
-**Key lemmas (deep):**
-
-- **`regge_synthesis`** - Капстоун-свод: соединяет два нормировочных факта основного состояния (Regge-энергия j=0 обнуляется по определению; сечение j=0 нормировано в 1). Оба конъюнкта условны на t_0>0 (положительность нулевого собственного значения трансфер-матрицы) и делегируют regge_ground / cs_j0. Содержательная нагрузка минимальна — это спинка нарратива «решётка → Regge-траектория → Венециано → струна», но сам нарратив (амплитуда Венециано, α'=1/2πσ) присутствует ТОЛЬКО как комментарии, не как леммы. _(synthesis, ground-state, normalization, conditional)_
-- **`cs_j0`** - Единственная собственная лемма-движок: сечение в основном канале = (нормированная парциальная волна)² = 1², закрыто rewrite pw_j0 + ring. Корректно, но тривиально по содержанию: нормировка к 1 не предсказывает физическое сечение, а фиксирует масштаб. _(cross-section, partial-wave, ring)_
-
-**Uniqueness - score 2 (methods).** Над-решёточная (CharacterTransfer) рациональная упаковка основного канала Редже: сечение = |парциальная волна|², с условной нормировкой j=0 к энергии 0 и сечению 1.
-> _Caveat:_ Над-брендинг: имя «Regge synthesis» и комментарии обещают Regge→Veneziano→string, но ДОКАЗАНЫ лишь два нормировочных факта основного состояния (оба условны на t_0>0). Линейность траектории, амплитуда Венециано, связь α'=1/2πσ — НЕ формализованы. Содержание сводится к нормировке. Заявка «σ computable at 0.01%» — комментарий, не лемма этого файла.
-
----
-
-## #1613 - `src/stdlib/ReggeTrajectory.v` - score 2 (methods)
-
-**Regge poles from lattice transfer eigenvalues: E_j=1-t_j/t0, partial waves, ground normalization**
-
-- **Topic.** Defines spin-j 'energy' E_j = 1 - t_j(beta,M)/t_0, the Regge slope 1/E_1, and partial waves (2j+1)*(t_j/t_0); proves the two j=0 normalizations (E_0=0, partial_wave_0=1) under t_0>0. Higher-j linearity/string picture are comments.
-- **Role.** Base of the Regge mini-tower (provides regge_energy, regge_ground, partial_wave, pw_j0). Imports SeriesConvergence, gauge.CharacterTransfer (transfer_eigenvalue), process.ProcessPhysicalSigma. Reused by stdlib.ReggeSynthesis (#1612).
-- **Counts.** Qed 3 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa; ToS: SeriesConvergence, gauge.CharacterTransfer, process.ProcessPhysicalSigma
-- **E/R/R.** _Elements:_ собственные значения трансфер-матрицы t_j(β,M)=I_{2j}-I_{2j+2} (точные рациональные, из CharacterTransfer); спин j ∈ nat. _Roles:_ E_j = 1 - t_j/t_0 — «энергия» спин-j состояния; наклон Редже α' = 1/E_1; парциальная волна (2j+1)·(t_j/t_0); основное состояние j=0 = опорный ноль/единица. _Rules:_ regge_energy 0 = 0 (field, lra) при t_0>0; partial_wave 0 = 1 (field) при t_0>0; деление на t_0 требует t_0≠0. _P4:_ построение «спектр спинов из конечной трансфер-матрицы» — Element-сторона: каждое t_j рационально и вычислимо за конечный акт. Линейность E(j) (струнная картина) и предел j→∞ (Veneziano) были бы role-limit, но проверяются лишь на словах (комментарии о j=0,1,2).
-- **Classical counterpart.** Теория Редже-полюсов и парциально-волновое разложение: E(j) (траектория Редже), наклон α'=Δj/ΔE, амплитуда = Σ_j (2j+1) a_j(E). Здесь — рациональная конструкция E_j и парциальных волн из точных собственных значений трансфер-матрицы SU(2)-Wilson (t_j = I_{2j}-I_{2j+2}), но ДОКАЗАНЫ только нормировки j=0; линейность траектории, наклон 1/E_1, струнная связь α'=1/(2πσ) — определены/прокомментированы, не выведены.
-- **Tags.** regge, lattice-gauge, transfer-matrix, partial-wave, normalization, over-branding-risk
-- **Notes.** Нет STATUS-заголовка. regge_count := 4, фактический счёт Qed = 3 (drift: counter 4, actual 3). regge_slope определён, но не имеет ни одной леммы. Линейность/Veneziano — только комментарии. 24.12.2026 (вопрос 587): определение-счётчик `regge_count := 4` убрано — число не равнялось числу доказанных утверждений файла (3); на его месте комментарий.
-
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `regge_energy` | Definition | энергия спин-j = 1 - t_j(β,M)/t_0(β,M) |
-| `regge_ground` | Lemma | ★ при t_0>0: regge_energy 0 = 0 (основное состояние, field+lra) |
-| `regge_slope` | Definition | наклон Редже α' = 1 / regge_energy 1 β M |
-| `partial_wave` | Definition | парциальная волна = (2j+1)·(t_j/t_0) |
-| `pw_j0` | Lemma | ★ при t_0>0: partial_wave 0 = 1 (нормировка, field) |
-| `regge_foundation` | Theorem | ★ свод: (t_0>0 ⟹ E_0=0) ∧ (t_0>0 ⟹ pw_0=1) |
-
-**Key lemmas (deep):**
-
-- **`regge_ground`** - Корневая лемма мини-башни: при положительности нулевого собственного значения t_0 «энергия» основного состояния E_0 = 1 - t_0/t_0 = 0, закрыто field; lra. Это определительный факт (нормировка вычитанием единицы), а не предсказание; но именно он экспортируется в ReggeSynthesis как опора. Содержательная связь со спектром Редже остаётся на уровне определения E_j через рациональные t_j из CharacterTransfer. _(ground-state, normalization, root, field)_
-- **`pw_j0`** - Вторая корневая лемма: парциальная волна основного канала (2·0+1)·(t_0/t_0)=1, через field. Вместе с regge_ground даёт две точки нормировки, на которых стоит весь Regge-нарратив файла. Честно: убывание t_j/t_0<1 при j>0 (откуда «доминирует низкий j → линейность») лишь продекларировано в комментариях, не доказано. _(partial-wave, normalization, root)_
-
-**Uniqueness - score 2 (methods).** Рациональная (Q) конструкция Regge-«энергий» E_j=1-t_j/t_0, наклона и парциальных волн прямо из собственных значений решёточной трансфер-матрицы; машинно-проверены две нормировки основного состояния.
-> _Caveat:_ Над-брендинг: «Regge trajectory from lattice» обещает спектр спинов и струнную картину, но ДОКАЗАНЫ лишь E_0=0 и pw_0=1 (обе условны на t_0>0, оба факта определительны/нормировочны). Линейность E(j), наклон 1/E_1, α'=1/2πσ — НЕ доказаны. SeriesConvergence импортируется, но фактически не используется в леммах. Счётчик regge_count:=4 завышает 3 Qed.
-
----
-
 ## #1614 - `src/stdlib/ResolventSynthesis.v` - score 2 (methods)
 
 **Resolvent poles = eigenvalues for 2x2 Q-matrices: pole detection, golden vs full-shift, discriminant**
@@ -13116,7 +11481,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **RG flow as optimal transport over Q: 4->2 block-spin plan, positive cost, entropy strictly drops**
 
 - **Topic.** Models one renormalization-group (block-spin) step on a 4->2 site lattice as a transport plan, proves the coarse-graining cost is positive (1/2) and the plan's marginals are uniform, and shows discrete entropy strictly decreases (2/3 < 1), reading RG irreversibility off indivisibility of distinction.
-- **Role.** Applies the optimal-transport + entropy stack to RG: imports stdlib.ProcessOptimalTransport (TransportPlan, uniform), stdlib.WassersteinProcess, stdlib.DiscreteEntropy (discrete_entropy). Leaf application file; nothing in the set imports it.
+- **Role.** Applies the optimal-transport + entropy stack to RG: imports stdlib.ProcessOptimalTransport (TransportPlan, uniform), stdlib.WassersteinProcess, stdlib.DiscreteEntropy (discrete_entropy). Leaf application file; nothing in the set imports it. By the code on 2027-01-01: ArrowFromDistinction.v, LatticeRG.v, named in this record, were removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia ZArith List Lqa Qabs; ToS: stdlib.ProcessOptimalTransport, stdlib.WassersteinProcess, stdlib.DiscreteEntropy
 - **E/R/R.** _Elements:_ конкретный транспортный план rg_plan_4to2 (4 узла → 2 блока, веса 1/4); рациональные стоимости и энтропии. _Roles:_ RG-шаг = огрубление = транспорт массы с мелкой решётки на грубую; стоимость = плата за уничтожение различений; энтропия = ёмкость различений. _Rules:_ rg_cost = Σ (расстояние·вес) > 0; маргиналы плана = равномерные (1/2,1/2); discrete_entropy убывает строго (2/3 < 1). _P4:_ ядро файла — P4: создать различение требует АКТА, поэтому слить два различения в одно (огрубление) можно, а расщепить одно в два (уточнение из ничего) — нельзя; отсюда строго положительная стоимость и строгое падение энтропии. Необратимость RG = следствие неделимости различения (IndivisibleDistinction), всё на Element-стороне (конечный рациональный счёт).
@@ -13218,7 +11583,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ целочисленные 2x2/3x3 матрицы (golden_sft, full_sft, no_repeat_sft); их следы степеней tr_pow M K (рациональные/целые); det_2x2. _Roles:_ {tr(M^K)}_K — роль полного спектрального инварианта; det_from_traces — роль реконструктора det из следов; равенство/различие следов — роль критерия классификации SFT. _Rules:_ тождество Ньютона det_from_traces p1 p2 = (p1*p1 - p2)/2 == det_2x2 (newton_golden/full); same_traces_same_det_from_traces: tr1,tr2 совпали ⟹ det совпал; различие tr на K=1/2 ⟹ разные спектры. _P4:_ следы конечной целочисленной матрицы вычисляются ТОЧНО (vm_compute, Element), и классификация SFT решается на КОНЕЧНОМ шаге K без предельного перехода — энтропийный процесс финитен; роль-предел (h_top как единственное число) обходится, давая полный спектр через конечные следы.
 - **Classical counterpart.** Тождества Ньютона-Жирара (степенные суммы ↔ элементарные симметрические многочлены), характеристический многочлен 2x2 (λ^2-tr·λ+det), теория подсдвигов конечного типа и топологической энтропии h_top=ln(спектральный радиус) (Lind-Marcus). НОВОЕ: только переформулировка 'спектр = конечный процесс точных целых следов' над Q; матем. содержание классическое и низкоразмерное (n=2,3).
 - **Tags.** SFT, newton-identities, spectral-invariant, entropy, matrix-trace, methods, exact-Q
-- **Notes.** Header STATUS says 15 Qed; actual Qed = 10 (drift; разница частично из-за qvec3/qmat3x3 на `Defined` и определений no_repeat_sft/mat_A/mat_B без Qed). 0 own axioms. Тянет физический стек (QState/SpinChain) транзитивно, но по сути использует только linalg-следы и SFTEntropyGeneral.
+- **Notes.** Header STATUS says 15 Qed; actual Qed = 10 (drift; разница частично из-за qvec3/qmat3x3 на `Defined` и определений no_repeat_sft/mat_A/mat_B без Qed). 0 own axioms. Тянет физический стек (QState/SpinChain) транзитивно, но по сути использует только linalg-следы и SFTEntropyGeneral. 01.01.2027: файл SpinChain.v, названный в этой записи, снят из хранилища 01.01.2027 вместе с веткой физики.
 
 **Lemmas (16):**
 
@@ -14093,123 +12458,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1659 - `src/stdlib/SpectralSynthesis.v` - score 3 (new-framing)
-
-**QM = spectral theory on ProcessSpace: one consolidation theorem (transfer operator linear, discrete spectrum, Born nonneg, mass gap 1/8)**
-
-- **Topic.** A pure-consolidation file: one theorem quantum_mechanics_unified bundles six facts about the process-valued QM stack — the transfer operator is linear and has discrete spectrum, Born probabilities are nonnegative, the eigen-projection is idempotent, the forward-difference is linear, and the mass gap energy_from_eigenvalue 1 1 0 = 18496/21504 (the reduced 1/8 gap). Header prose declares the dictionary Hilbert space = ProcessSpace, observable = ProcessOperator, etc.
-- **Role.** Synthesis/capstone of the process-QM-as-spectral-theory picture. Imports process.ProcessCore, stdlib.ProcessOperatorF, stdlib.TransferAsOperator, stdlib.HamiltonianProcess, stdlib.ProcessBornRuleUnified, stdlib.MeasurementProcessF, stdlib.ProcessDiscreteOperator. Re-exports existing results as one statement; not a definitional hub (0 new content beyond the bundle + a counter).
-- **Counts.** Qed 1 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: process.ProcessCore; ToS: stdlib.ProcessOperatorF; ToS: stdlib.TransferAsOperator; ToS: stdlib.HamiltonianProcess; ToS: stdlib.ProcessBornRuleUnified; ToS: stdlib.MeasurementProcessF; ToS: stdlib.ProcessDiscreteOperator
-- **E/R/R.** _Elements:_ конкретный transfer_op 1 0, рациональное значение щели 18496/21504=1/8 на разрешении K — наблюдаемые (L1+P4). _Roles:_ ProcessSpace = гильбертово пространство (роль-носитель состояний); ProcessOperator = наблюдаемая; собственное значение = энергетический уровень; проекция на собств.базис = измерение; щель E_1>0 = роль «массовая щель». _Rules:_ наблюдаемая линейна и самосопряжена; спектр дискретен; Born = тождество Парсеваля (вероятность >=0); проекция идемпотентна; Шрёдингер = задача на собственные значения; всё на процессах (nat->Q). _P4:_ вся КМ перенесена на ПРОЦЕССЫ (потенциальная, не актуальная бесконечность): собственное значение — рациональное на каждом конечном разрешении K (Element/P4), щель=1/8 вычислима. Это консолидация: 0 нового содержания, лишь сборка существующих результатов в один словарь-теорему.
-- **Classical counterpart.** The spectral theorem for self-adjoint operators and the Hilbert-space/Dirac formulation of QM (observable = self-adjoint operator, eigenvalues = measurement outcomes, Born rule = \|<n\|psi>\|^2 via Parseval, transfer matrix spectrum = energy gap in lattice gauge theory). DIFFERENCE here: the Hilbert space is replaced by ProcessSpace (process-valued nat->Q vectors, potential not actual infinity), eigenvalues are exact rationals at each resolution K, and the file ADDS no content — it bundles already-proved lemmas into one dictionary theorem; the '1/8 mass gap' is the value of a specific small transfer operator, not the general Yang-Mills gap.
-- **Tags.** process-qm, spectral-theory, born-rule, mass-gap, transfer-operator, synthesis, P4, re-encoding
-- **Notes.** No STATUS Qed header in this file; actual Qed. count = 1. Informal one-line top comment only.
-
-**Lemmas (2):**
-
-| name | kind | role |
-|---|---|---|
-| `quantum_mechanics_unified` | Theorem | ★ единая теорема: transfer_op линеен ∧ дискретный спектр ∧ Born>=0 ∧ проекция идемпотентна ∧ forward_diff линеен ∧ щель 18496/21504(=1/8) |
-| `spectral_synthesis_count` | Definition | счётчик := 1 (метка количества синтез-теорем) |
-
-**Key lemmas (deep):**
-
-- **`quantum_mechanics_unified`** - Капстоун-словарь: КМ = спектральная теория на ProcessSpace. Шесть конъюнктов делегируют ранее доказанным леммам (transfer_linear, transfer_has_spectrum, meas_prob_nonneg, projection_idempotent_0, forward_diff_is_linear, energy_gap_positive). Ноль нового содержания — ценность в УНИФИКАЦИИ: гильбертово пространство=процессы, наблюдаемая=ProcessOperator, Born=Парсеваль, измерение=проекция, щель масс=собственное значение трансфер-оператора (1/8). Уровень — синтез+наблюдение (рамка процесс-онтологии), но это re-encoding стандартной спектральной КМ, не новый физический результат. _(capstone, process-qm, spectral-theory, synthesis, mass-gap)_
-
-**Uniqueness - score 3 (new-framing).** Капстоун-словарь «КМ = спектральная теория на ProcessSpace»: гильбертово пространство=процессы, наблюдаемая=ProcessOperator, Born=Парсеваль, измерение=проекция, щель=собственное значение — собрано в одну теорему.
-> _Caveat:_ Чистая консолидация, 0 нового содержания: все шесть конъюнктов делегируют существующим леммам. Стандартная спектральная КМ, переписанная в процесс-онтологии (re-encoding). Щель 1/8 = значение конкретного малого трансфер-оператора, НЕ общая щель Янга-Миллса. Нет STATUS-заголовка.
-
----
-
-## #1660 - `src/stdlib/spectroscopy/RydbergIsotopeShift.v` - score 3 (new-framing)
-
-**Rydberg isotope shift as an R_inf-free Element prediction: H/D Balmer ratio 1.000272 vs Urey 1932 data**
-
-- **Topic.** Inaugural spectroscopy file. From CODATA mass ratios m_p/m_e, m_d/m_e, m_t/m_e (as rationals) it forms the reduced-mass factor redfac(r)=r/(r+1)=R_M/R_inf and machine-checks: the H/D Balmer wavelength ratio brackets 1.000272..1.000273 (R_inf cancels), the fractional shift ~2.72e-4, the H/T ratio ~1.000363, and the absolute Balmer-alpha shift 178..179 pm — agreeing with the measured 1932 deuterium-discovery shift to ~4 sig figs.
-- **Role.** Direction-opening leaf (spectroscopy: rational predictions vs published data with honest labels). Imports only Stdlib QArith. Companion in spirit to the cluster's absolute=role-limit / ratio=Element motif; self-contained, defines its own redfac engine.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith
-- **E/R/R.** _Elements:_ рациональные отношения масс m_p/m_e, m_d/m_e, m_t/m_e (CODATA); рациональные redfac; рациональные λ_H/λ_D, дробный сдвиг, абсолютный сдвиг в пм (L1+P4). _Roles:_ redfac(r)=R_M/R_inf — единственная величина «какой изотоп»; R_inf (бесконечная масса ядра, redfac->1) = недостижимый предел-базис, не взятый ни одним конечномассовым атомом (роль-предел). _Rules:_ закон Ридберга с поправкой на приведённую массу R_M=R_inf·M/(M+m_e); энергия ∝ приведённой массе; между изотопами меняется лишь масса ядра M; λ ∝ 1/R_M. _P4:_ сдвиг = Element, ВЫЖИВАЮЩИЙ при сокращении предела-роли: абсолют λ∝1/R_inf — role-limit (R_inf,α,ℏc измеренные/иррациональные), но ОТНОШЕНИЕ λ_H/λ_D=redfac(m_d)/redfac(m_p) — чистая рациональная функция, R_inf сокращается ⟹ сравнимое с данными предсказание живёт на стороне Element.
-- **Classical counterpart.** The reduced-mass (Bohr) correction to the Rydberg constant R_M=R_inf·M/(M+m_e) and the resulting isotope shift of hydrogenic spectral lines — exactly how Urey discovered deuterium in 1932 from the Balmer-alpha shift (standard QM, textbook). DIFFERENCE: nothing physical is new; the contribution is (a) machine-checked exact-Q arithmetic of the predicted ratios bracketed against published NIST/CODATA values, and (b) the E/R/R reading that the absolute wavelength is a role-limit (carries R_inf,α,ℏc) while the R_inf-free isotope RATIO is the Element-side, data-comparable prediction.
-- **Tags.** spectroscopy, isotope-shift, rydberg, reduced-mass, ratio-is-element, role-limit, data-comparison, P4, new-framing
-- **Notes.** DRIFT: STATUS header says 9 Qed; actual Qed. count = 8 (the file has 8 proved lemmas + several Definitions). 0 axioms confirmed.
-
-**Lemmas (16):**
-
-| name | kind | role |
-|---|---|---|
-| `mp` | Definition | m_p/m_e = 1836.15267 как рациональное (183615267#100000) |
-| `md` | Definition | m_d/m_e = 3670.48297 (367048297#100000) |
-| `mt` | Definition | m_t/m_e = 5496.92154 (549692154#100000) |
-| `redfac` | Definition | приведённо-массовый фактор R_M/R_inf = r/(r+1) — единственная меняющаяся между изотопами величина |
-| `redfac_mp_lt1` | Lemma | redfac(m_p) < 1: конечная масса всегда ниже базиса R_inf |
-| `redfac_md_lt1` | Lemma | redfac(m_d) < 1 |
-| `redfac_ordering` | Lemma | ★ redfac(m_p) < redfac(m_d) < redfac(m_t) < 1: монотонность по массе — двигатель всех сдвигов |
-| `lam_ratio_HD` | Definition | λ_H/λ_D = redfac(m_d)/redfac(m_p): R_inf-свободное отношение (Element) |
-| `lam_ratio_HD_bracket` | Lemma | ★ λ_H/λ_D ∈ (1.000272, 1.000273): число открытия дейтерия 1932 |
-| `frac_shift_HD_bracket` | Lemma | дробный сдвиг (λ_H/λ_D − 1) ∈ (2.72e-4, 2.73e-4): измеренный сдвиг Бальмера-α |
-| `lam_ratio_HT` | Definition | λ_H/λ_T = redfac(m_t)/redfac(m_p) |
-| `lam_ratio_HT_bracket` | Lemma | λ_H/λ_T ∈ (1.000362, 1.000363): сдвиг H/T (тритий тяжелее) |
-| `lamD_Halpha_pm` | Definition | измеренная λ_D(Бальмер-α)=656.106 нм=656106 пм (абсолют, несёт R_inf) |
-| `delta_HD_pm` | Definition | Δλ = λ_D·(λ_H/λ_D − 1): абсолютный сдвиг в пм |
-| `delta_HD_pm_bracket` | Lemma | Δλ ∈ (178, 179) пм: исторический сдвиг открытия дейтерия ~179 пм |
-| `isotope_shift_synthesis` | Theorem | ★ соединяет: монотонность redfac, λ_H/λ_D-бракет, дробный сдвиг, λ_H/λ_T-бракет, абсолютный Δλ 178-179 пм |
-
-**Key lemmas (deep):**
-
-- **`lam_ratio_HD_bracket`** - Флагман файла и мотива «отношение=Element»: λ_H/λ_D = redfac(m_d)/redfac(m_p) ∈ (1.000272,1.000273) — R_inf СОКРАЩАЕТСЯ, остаётся чистая рациональная функция измеренных отношений масс. Совпадает с историческим числом открытия дейтерия (Urey 1932, сдвиг Бальмера-α) до ~4 значащих цифр. Честно: это стандартная поправка на приведённую массу; ново здесь только машинно-проверенная арифметика-против-данных и E/R/R-прочтение (абсолют=role-limit, отношение=Element). Входы — опубликованные CODATA, согласие «при данных входах». _(isotope-shift, ratio-is-element, R_inf-cancels, data-comparison, vein-spectroscopy)_
-- **`redfac_ordering`** - Двигатель: монотонность redfac(r)=r/(r+1) по массе ядра, redfac(m_p)<redfac(m_d)<redfac(m_t)<1. Каждый реальный атом строго ниже базиса R_inf (никакой конечномассовый атом не достигает предела-роли redfac=1). Это рациональная, конечная (P4) сторона; R_inf=предел r->inf — role-limit, не берётся. Порядок задаёт знак и величину всякого изотопического сдвига. _(reduced-mass, monotone, role-limit-baseline)_
-- **`delta_HD_pm`** - Абсолютный сдвиг Δλ≈178-179 пм против измеренного ~1.79 Å. ВАЖНО для честности: λ_D здесь — АБСОЛЮТНЫЙ (role-limit) вход (656.106 нм, несёт R_inf), и lemma лишь конвертирует чистое отношение в нм-масштаб. Чистое предсказание — отношение выше; абсолют добавляет измеренный role-limit-вход. Файл это прямо оговаривает. _(absolute-shift, role-limit-input, honest-caveat, picometers)_
-
-**Uniqueness - score 3 (new-framing).** Изотопический сдвиг как R_inf-свободное Element-предсказание (λ_H/λ_D, λ_H/λ_T) — машинно-проверенная рациональная арифметика против данных открытия дейтерия 1932, в прочтении абсолют=role-limit / отношение=Element; инаугурация направления «спектроскопия».
-> _Caveat:_ Физика полностью стандартная (поправка на приведённую массу, R_M=R_inf·M/(M+m_e)). Ново лишь машинная арифметика-против-данных и E/R/R-обрамление. Согласие до ~4 знач. цифр — «при данных входах CODATA»; абсолютный сдвиг Δλ использует измеренную λ_D (role-limit-вход), чистое предсказание — только отношение.
-
----
-
-## #1661 - `src/stdlib/spectroscopy/SpectralSeriesRatios.v` - score 4 (synthesis+observation)
-
-**Hydrogen spectral-series ratios as forced R-free rationals; 27/5 derived, audited first-principles**
-
-- **Topic.** Defines the R-free Rydberg transition factor tfactor(n_f,n_i)=1/n_f^2-1/n_i^2 and proves the named-line ratios are exact rationals with the scale R cancelled: Lyman-a/Balmer-a=27/5, Balmer-a/Paschen-a=20/7, series-limit ratios = n^2. Then runs DerivationAudit on the 27/5 prediction and proves it fully_first_principles (n_gaps=0, n_indep=0).
-- **Role.** Gold-standard exemplar of the fit-vs-derived audit thread (paired with stdlib/DerivationAudit.v; the repo's '27/5 is forced not fitted' showcase). Imports DerivationAudit; not imported by other files.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; ToS: stdlib.DerivationAudit
-- **E/R/R.** _Elements:_ рациональные tfactor; точные вынужденные отношения 27/5, 20/7, n^2 для конечных линий — всё из целых n, без шкалы R. _Roles:_ целое n = «какой уровень» (счёт); предел серии 1/n_f^2 (n_i->inf) = role-limit, край серии, не достигаемый ни одной конечной линией; отношение = вынужденное предсказание; Audit = роль-оракул провенанса. _Rules:_ уровневый закон E_n ∝ 1/n^2; отношение двух переходов = чистая рациональная функция целых n, R сокращается ⟹ отношение вынуждено без свободного параметра; fully_first_principles ⟺ n_gaps=0 ∧ n_indep=0. _P4:_ чистейший ярус P4: листья = только счётные целые (Structural), нет измеренной шкалы; конечные линии = Elements (точные рациональные), предел серии (n->inf) = role-limit. 27/5 ВЫХОДИТ из закона (forcing), а не подобрано под данные — это и есть «выведено, не подогнано».
-- **Classical counterpart.** Rydberg formula nu = R(1/n_f^2 - 1/n_i^2) and its line ratios (Lyman/Balmer = 27/5, etc.) are standard textbook atomic spectroscopy (gross structure); the n^2 series-limit law is likewise classical. NOTHING about the physics is new. What is new is bundling: (1) the ToS Element/role-limit split (finite lines = exact rationals = Elements; n_i->inf series edge = role-limit), and (2) the DerivationAudit provenance tag fully_first_principles — a project-internal bookkeeping notion, not a physics theorem.
-- **Tags.** spectroscopy, derived-not-fitted, R-free, audit, first-principles, 27/5, role-limit, P4, Q-exact
-- **Notes.** STATUS header says 11 Qed; ACTUAL Qed. count = 12 (header omits one). 0 axioms/parameters of its own. spectroscopy/ subdir; only spectroscopy file in this batch.
-
-**Lemmas (15):**
-
-| name | kind | role |
-|---|---|---|
-| `tfactor` | Definition | R-свободный фактор перехода 1/n_f^2 - 1/n_i^2 (движок: R сокращается в любом отношении) |
-| `series_limit` | Definition | фактор предела серии 1/n_f^2 (n_i->inf) — role-limit, край серии |
-| `lyman_alpha` | Lemma | Лайман-α (2->1) = 3/4 (vm_compute) |
-| `balmer_alpha` | Lemma | Бальмер-α (3->2) = 5/36 |
-| `paschen_alpha` | Lemma | Пашен-α (4->3) = 7/144 |
-| `lyman_balmer_ratio` | Lemma | ★ Лайман-α/Бальмер-α = 27/5 — значение репо, ВЫНУЖДЕНО законом n^2, не утверждено |
-| `balmer_paschen_ratio` | Lemma | Бальмер-α/Пашен-α = 20/7, точно и R-свободно |
-| `lyman_series_limit` | Lemma | предел серии Лаймана (inf->1) = 1 |
-| `balmer_series_limit` | Lemma | предел серии Бальмера (inf->2) = 1/4 |
-| `limit_ratio_lyman_balmer` | Lemma | ★ отношение пределов Лайман:Бальмер = 4 = 2^2 (закон 1/n^2 обнажён) |
-| `limit_ratio_lyman_paschen` | Lemma | отношение пределов Лайман:Пашен = 9 = 3^2 |
-| `lyman_balmer_audit` | Definition | Audit для 27/5: два Structural-листа, 1 точка данных |
-| `lyman_balmer_fully` | Lemma | ★ fully_first_principles: n_gaps=0 ∧ n_indep=0 (зазор провально равен нулю) |
-| `lyman_balmer_derived` | Lemma | derived из fully (fully_implies_derived) |
-| `series_ratios_synthesis` | Theorem | ★ синтез: 27/5 ∧ 20/7 ∧ пределы 2^2,3^2 ∧ fully_first_principles в одной теореме |
-
-**Key lemmas (deep):**
-
-- **`lyman_balmer_ratio`** - Сердцевина файла: отношение Лайман-α/Бальмер-α = (3/4)/(5/36) = 27/5 ВЫХОДИТ из закона E_n∝1/n^2 как чистая рациональная функция целых 1,2,3 — постоянная Ридберга R сокращается, поэтому НИ ОДНА измеренная константа не входит. Это эталон «derived, not fitted»: контраст с голым «константа ≈ p/q», где целые не несут forcing-леммы. Честно: само отношение ридберговских линий — учебная физика (валовая структура, R_M общая для обоих переходов одного атома, так что даже приведённо-массовая поправка сокращается); ново здесь ТОЛЬКО постановка его как нуль-зазорного эталона аудита и явная отметка, что значение вынуждено, а не подобрано. _(derived-not-fitted, R-free, forced-rational, spectroscopy)_
-- **`lyman_balmer_fully`** - Применение механизма DerivationAudit: листья предсказания 27/5 — два счётных целых (тег Structural), измеренного входа нет, совпадает с 1 точкой данных ⟹ fully_first_principles = (n_gaps=0 ∧ n_indep=0), верхний тир провенанс-шкалы. Доказательство — unfold+simpl+split+reflexivity. Ценность не в трудности (тривиально), а в том, что это ЯКОРЬ всего fit/derived-треда: WeinbergAudit измеряет свои зазоры ОТНОСИТЕЛЬНО этого нуля. Audit — НЕ физический результат, а бухгалтерское устройство проекта (классификатор провенанса формул). _(audit, first-principles, provenance, anchor)_
-
-**Uniqueness - score 4 (synthesis+observation).** Эталон выведенного (не подогнанного) предсказания: R-свободные отношения серий вынуждены законом n^2 (27/5, 20/7, пределы = n^2), машинно-точны, и формально аудированы как fully_first_principles (нуль-зазор) — якорь всего fit/derived-треда репо.
-> _Caveat:_ Вся физика классична (формула Ридберга, отношения линий, закон 1/n^2 — учебник; сокращение R и приведённой массы — известная валовая структура; тонкая структура слегка расщепляет линии вокруг этих центроидов, здесь НЕ моделируется). Ново лишь: (а) Element/role-limit обрамление и (б) тег провенанса Audit, который сам по себе — бухгалтерия проекта, а не новый результат. Леммы — конкретные vm_compute-инстансы, не общая теорема об отношениях.
-
----
-
 ## #1665 - `src/stdlib/SpiralGoldenRatio.v` - score 2 (new-framing)
 
 **Successive Fibonacci-ratio squares approach phi^2 (never reach it): the golden ratio as role-limit**
@@ -14677,42 +12925,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1685 - `src/stdlib/T2_RGDynamics.v` - score 1 (exposition)
-
-**Toy RG flow vignette: two fixed points (0,4) of an imported rg_step + one monotone step**
-
-- **Topic.** A 14-line file that lifts the imported rg_iterate into an rg_orbit : RealProcess, checks the orbit's first two values (1 at K=0, 7/4 at K=1), confirms rg_step fixes 0 (UV) and 4 (IR), and that the orbit increases on the first step. Bundles fixed-points + monotonicity into an 'rg_dynamics' theorem.
-- **Role.** Toy renormalization-group vignette in the T2_ mini-series. All dynamics imported from process.ProcessRGFlow (rg_step, rg_iterate, rg_step_zero, rg_fixed_point_4, rg_from_1_step1); also imports process.ProcessCore for RealProcess. No file imports this one in this slice.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: process.ProcessCore; ToS: process.ProcessRGFlow
-- **E/R/R.** _Elements:_ конкретные шаги масштаба K in {0,1}; рациональные значения орбиты 1 и 7/4; неподвижные значения 0 и 4. _Roles:_ rg_orbit : RealProcess — роль 'поток масштаба как процесс'; 0 — UV-неподвижная точка-роль; 4 — IR-неподвижная точка-роль; rg_step — роль 'один шаг РГ'. _Rules:_ правила импортированы: rg_step_zero (rg_step 0 = 0), rg_fixed_point_4 (rg_step 4 = 4), rg_from_1_step1 (orbit 1 -> 7/4); rg_orbit u0 K := rg_iterate u0 K. _P4:_ РГ-поток как nat->Q процесс (rg_orbit) — Element-сторона: каждый шаг точно вычислим над Q, неподвижные точки достигаются конкретными равенствами. Но файл проверяет лишь ДВА шага и две неподвижные точки выбранного rg_step; предельное поведение/сходимость к IR не доказывается здесь.
-- **Classical counterpart.** Ренормгрупповой поток с UV/IR неподвижными точками (Wilson RG; beta-функция, fixed points). Отличие: здесь rg_step/rg_iterate — конкретное рациональное отображение из ProcessRGFlow, поток оформлен как nat->Q процесс; проверены лишь две неподвижные точки и один шаг роста, без анализа устойчивости/универсальности/сходимости. Никакой реальной beta-функции из теории поля не выводится.
-- **Tags.** toy, renormalization-group, fixed-point, process-ontology, RealProcess, exposition, re-export
-- **Notes.** No STATUS header; actual 6 Qed (matches t2_rg_count:=6). 0 Admitted, 0 own axioms. rg_step/rg_iterate and both fixed-point lemmas are imported from process.ProcessRGFlow; this file is a RealProcess wrapper + sampling.
-
-**Lemmas (8):**
-
-| name | kind | role |
-|---|---|---|
-| `rg_orbit` | Definition | поток РГ как процесс: rg_orbit u0 := fun K => rg_iterate u0 K |
-| `orbit_at_0` | Lemma | rg_orbit 1 0 = 1 (старт орбиты) |
-| `orbit_at_1` | Lemma | rg_orbit 1 1 = 7/4 (первый шаг) — через rg_from_1_step1 |
-| `uv_fixed` | Lemma | rg_step 0 = 0 (UV-неподвижная точка) — через rg_step_zero |
-| `ir_fixed` | Lemma | rg_step 4 = 4 (IR-неподвижная точка) — через rg_fixed_point_4 |
-| `orbit_increases` | Lemma | rg_orbit 1 0 < rg_orbit 1 1 (рост на первом шаге) |
-| `rg_dynamics` | Theorem | ★ конъюнкция: rg_step 0=0, rg_step 4=4, и orbit 0 < orbit 1 |
-| `t2_rg_count` | Definition | счётчик = 6 (число Qed файла) |
-
-**Key lemmas (deep):**
-
-- **`rg_dynamics`** - 'РГ-динамика' = конъюнкция трёх фактов: rg_step фиксирует 0 (UV) и 4 (IR) и орбита из u0=1 растёт на первом шаге (1 -> 7/4). Все три либо re-export из ProcessRGFlow (uv_fixed, ir_fixed), либо тривиальный rewrite+lra (orbit_increases). Это конечная иллюстрация 'у потока есть две неподвижные точки и он движется вверх', а не теорема о существовании/устойчивости неподвижных точек или сходимости РГ-потока — те живут (если вообще) в ProcessRGFlow. _(toy, rg-flow, fixed-points, re-export)_
-- **`rg_orbit`** - Единственная содержательная конструкция файла: РГ-поток оформлен как RealProcess (nat->Q), т.е. масштабная эволюция = процесс в смысле ToS (потенциальная, пошагово-вычислимая, Element-сторона). Концептуально это правильное вложение РГ в процессную онтологию, но сама итерация rg_iterate и шаг rg_step определены не здесь, а в ProcessRGFlow; файл лишь даёт обёртку и проверяет два её значения. _(process-ontology, RealProcess, wrapper, P4)_
-
-**Uniqueness - score 1 (exposition).** РГ-поток как точный рациональный процесс RealProcess: две неподвижные точки (UV 0, IR 4) и монотонный первый шаг (1 -> 7/4), всё над Q.
-> _Caveat:_ Вся динамика (rg_step, rg_iterate, обе неподвижные точки) импортирована из process.ProcessRGFlow; файл — обёртка + два сэмпла. Over-branding 'RG dynamics': нет анализа устойчивости/сходимости/универсальности, нет вывода beta-функции из физики. Проверены только K=0,1. Нет STATUS-заголовка.
-
----
-
 ## #1686 - `src/stdlib/TComplex.v` - score 1 (exposition)
 
 **Gaussian rationals Q[i] as a ToS system: complex arithmetic over Q, i^2=-1 verified**
@@ -14897,49 +13109,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 1 (exposition).** Минимальная чистая формализация модели мешка слов над Q (счётчики токенов, BoW-векторы, dot, overlap) с базовыми тождествами; count аддитивен по конкатенации.
 > _Caveat:_ Стандартная IR-модель, элементарная комбинаторика; новизны нет. Косинус/TF-IDF/нормировка не реализованы — только norm^2 и аддитивный счёт. E/R/R-обёртка номинальна. Header пишет 15 Qed — фактически 16.
-
----
-
-## #1689 - `src/stdlib/TheoremBundle.v` - score 0 (infrastructure)
-
-**Central re-export hub: 14 flagship results (mass gap, Weinberg angle, Pauli, gravity) behind one import**
-
-- **Topic.** A pure aggregation file: imports the gauge / process / electroweak / fermion / gravity / spacetime modules and re-states 14 of their headline theorems under uniform bundle_* names, each proved by 'exact <original>'.
-- **Role.** Convenience facade over the heavy library. Imports 15 modules (gauge.ExactMassGap, gauge.ReflectionPositivity, process.ProcessWeinbergAngle, process.ProcessPauliExclusion, process.ProcessP3Gravity, process.ProcessSpacetime, etc.). Adds zero new content; gives downstream code / readers a single import for the marquee results.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith_base, Lia, Lqa; ToS: gauge.CharacterTransfer; ToS: gauge.ExactMassGap; ToS: gauge.GapRatio; ToS: gauge.TransferMatrixProof; ToS: gauge.ProofClosure; ToS: gauge.ReflectionPositivity; ToS: process.ProcessPhysicalSigma; ToS: process.ProcessWeinbergAngle; ToS: process.ProcessERRSymmetry; ToS: process.ProcessERRDerived; ToS: process.ProcessERRFermion; ToS: process.ProcessPauliExclusion; ToS: process.ProcessRegge; ToS: process.ProcessSpacetime; ToS: process.ProcessP3Gravity
-- **E/R/R.** _Elements:_ сами импортированные теоремы как готовые объекты; конкретные Q-значения (289/384, 3/13, 9/20). _Roles:_ bundle_* — роль витрины/реэкспорта; каждый bundle лишь делегирует exact оригиналу. _Rules:_ правило агрегации: один импорт открывает доступ ко всем ключевым результатам; bundle_count = 14 фиксирует размер витрины. _P4:_ файл не порождает новых сущностей — он финитный список ссылок; вся актуальность унаследована от импортируемых модулей, здесь только переименование.
-- **Classical counterpart.** No classical counterpart of its own — it is an index/facade module. The bundled statements mirror their source modules (lattice mass gap, reflection positivity / Osterwalder-Schrader, Weinberg angle, Pauli exclusion antisymmetry, Regge gravity deficit angle). WHAT differs from those sources: nothing — every proof is 'exact <original>'. The file's only function is name aggregation.
-- **Tags.** re-export, facade, infrastructure, aggregation, mass-gap, weinberg, over-branding-marker, stdlib
-- **Notes.** 14 Qed (= bundle_count), matches. 0 Admitted, 0 axioms in THIS file (imported modules may carry the project's domain axioms, but none are declared here). Comment at line 105 notes successor_never_zero is 'True — OPEN' upstream and deliberately not bundled. Imports note (hand-written, moved from the imports field 2026-12-23): ToS gauge.* (CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ProofClosure, ReflectionPositivity) | ToS process.* (ProcessPhysicalSigma, ProcessWeinbergAngle, ProcessERRSymmetry, ProcessERRDerived, ProcessERRFermion, ProcessPauliExclusion, ProcessRegge, ProcessSpacetime, ProcessP3Gravity).
-
-**Lemmas (15):**
-
-| name | kind | role |
-|---|---|---|
-| `bundle_gap_value` | Theorem | масс-щель matrix_mass_gap 1 1 0 = 289/384 (=mass_gap_value_beta_1) |
-| `bundle_gap_positive` | Theorem | 0 < matrix_mass_gap 1 1 0 |
-| `bundle_gap_value_2` | Theorem | matrix_mass_gap 1 2 0 = 1/24 (beta=2) |
-| `bundle_gap_positive_2` | Theorem | 0 < matrix_mass_gap 1 2 0 |
-| `bundle_rp` | Theorem | отражательная позитивность: weighted_sum_sq >= 0 при неотриц. весах |
-| `bundle_I1_I0_ratio_b1` | Theorem | натяжение струны I1/I0 = 9/20 (beta=1, M=1) |
-| `bundle_weinberg` | Theorem | sin^2(theta_W) при r_physical = 3/13 |
-| `bundle_err_derived` | Theorem | E/R/R выводимость: nsites/nroles из принципов (=assembled_err_counts) |
-| `bundle_pauli` | Theorem | Паули: для фермионной системы err_rule sys i i = 0 |
-| `bundle_decomposition` | Theorem | разложение правила на симметричную + антисимметричную части |
-| `bundle_deficit_flat` | Theorem | гравитация: deficit_angle 6 = 0 (плоскость) |
-| `bundle_edge_count_nonneg` | Theorem | 0 <= edge_count_Q G |
-| `bundle_space_reversible_empty` | Theorem | пространство обратимо на пустой решётке |
-| `bundle_time_irreversible_empty` | Theorem | время необратимо на пустой решётке |
-| `bundle_count` | Definition | число собранных теорем = 14 |
-
-**Key lemmas (deep):**
-
-- **`bundle_gap_value`** - Репрезентативная запись витрины: matrix_mass_gap 1 1 0 == 289/384, доказанная 'exact mass_gap_value_beta_1'. Сам результат (точное Q-значение масс-щели на малой решётке при beta=1) живёт в gauge.ExactMassGap; здесь — только реэкспорт под именем bundle_. Ценность файла = удобство доступа, не математика. ВАЖНО для каталога: это конкретное finite-lattice Q-значение, НЕ доказательство континуумной массовой щели Янга-Миллса — оверклейм был бы трактовать bundle_gap_* как решение Millennium-задачи. _(re-export, mass-gap, finite-lattice, facade)_
-- **`bundle_weinberg`** - sin^2(theta_W) = 3/13 реэкспортирован из process.ProcessWeinbergAngle через exact weinberg_physical. Каталожно это маркер: 3/13 в проекте — известный над-брендированный результат (см. memory/project-uniqueness-map.md: значение зависит от выбора r_physical), и витрина его лишь переименовывает, не усиливая обоснование. _(re-export, weinberg, over-branding-marker)_
-
-**Uniqueness - score 0 (infrastructure).** Файл-витрина: один импорт открывает 14 флагманских результатов проекта (масс-щель, угол Вайнберга, Паули, отражательная позитивность, гравитационный дефицит) под единообразными именами bundle_*.
-> _Caveat:_ Ноль нового содержания — каждая теорема доказана 'exact' оригиналом; это плумбинг/реэкспорт. Каталожный флаг: bundle_gap_* = КОНЕЧНО-решёточные Q-значения, НЕ континуумная масс-щель; bundle_weinberg = над-брендированное 3/13. Витрина их только переименовывает.
 
 ---
 
@@ -15184,7 +13353,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **h_top отображений интервала через lap-число; тент: lap=2^n, энтропия как процесс**
 
 - **Topic.** Определяет lap-число тент-отображения (tent_lap n = 2^n) и топологическую энтропию h_top как рациональный процесс h_top_process; объявляет h_top тента = ln2_approx, идентичности = 0. ВНИМАНИЕ: ln2_approx = 2#3 — грубая рациональная замена ln 2, импортированная из LyapunovProcess.
-- **Role.** Файл динамической нити stdlib (тент/энтропия). Импортирует stdlib.LyapunovProcess (ln2_approx, та же константа 2#3). Параллель LyapunovProcess: lap-число = аналог показателя Ляпунова. Конкретные рациональные значения. По коду на 26.12.2026: подключается файлами EntropyProcess, EntropySynthesis, EntropyTransferConnection и SymbolicSynthesis.
+- **Role.** Файл динамической нити stdlib (тент/энтропия). Импортирует stdlib.LyapunovProcess (ln2_approx, та же константа 2#3). Параллель LyapunovProcess: lap-число = аналог показателя Ляпунова. Конкретные рациональные значения. По коду на 26.12.2026: подключается файлами EntropyProcess, EntropySynthesis, EntropyTransferConnection и SymbolicSynthesis. По коду на 01.01.2027: файл EntropyTransferConnection.v, названный в этой записи, снят из хранилища 01.01.2027 вместе с веткой физики.
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa; ToS: stdlib.LyapunovProcess
 - **E/R/R.** _Elements:_ натуральное lap-число lap(f^n) (число монотонных кусков); конкретно tent_lap n = 2^n; бюджет K. _Roles:_ h_top как роль-инвариант хаоса (h_top>0 ⟺ хаос); h_top_process — частичная (рациональная) оценка предела (1/n)·ln(lap). _Rules:_ lap удваивается за итерацию (tent_lap_double); h_top_process = ln2_approx·log2(lap_n K)/(K+1); классификация: тент>0, идентичность=0. _P4:_ lap-число конечно и вычислимо на каждом шаге (Element); сам предел h_top = lim(1/n)ln(lap) — нетерминирующий процесс (role-limit), но в файле он ЗАМЕНЁН готовой рациональной константой 2#3, а h_top_process НЕ сходится к ln2 (значения 1/3, 4/9 — артефакт формулы, не приближение).
@@ -15385,7 +13554,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Spectral-gap detection without eigenvalues: trace-of-square Cauchy-Schwarz test on N-by-N matrices over Q**
 
 - **Topic.** Defines positivity/symmetry/inequality predicates on MatN and a trace_sq_test test tr(M^2)*N > tr(M)^2 (Cauchy-Schwarz for eigenvalue sums) that detects a spectral gap WITHOUT computing eigenvalues; verifies it on all_ones_3 (gap), golden_N (gap) and the identity (no gap).
-- **Role.** Applied linear-algebra helper in stdlib root; imports stdlib.MatN (provides MatN, traceN, matN_mul, matN_id, golden_N, all_ones_3). Companion to the transfer-matrix / mass-gap thread (gauge/, TransferAsOperator). Reusable trace_sq_test predicate but no downstream importer seen.
+- **Role.** Applied linear-algebra helper in stdlib root; imports stdlib.MatN (provides MatN, traceN, matN_mul, matN_id, golden_N, all_ones_3). Companion to the transfer-matrix / mass-gap thread (gauge/, TransferAsOperator). Reusable trace_sq_test predicate but no downstream importer seen. By the code on 2027-01-01: TransferAsOperator.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith List; Stdlib: Lqa; ToS: stdlib.MatN
 - **E/R/R.** _Elements:_ конкретные матрицы (golden_N, all_ones_3, matN_id 2), их следы traceN и след квадрата traceN(M*M) над Q. _Roles:_ is_positive/is_symmetric/is_unequal — структурные роли-предикаты; trace_sq_test — детектор спектральной щели (роль-критерий без диагонализации); traceN — наблюдаемая. _Rules:_ положительность+симметрия дают tr>0; trace_sq_test := tr(M^2)*N > tr(M)^2 (неравенство Коши–Буняковского для сумм собственных значений: строгое <=> не все равны). _P4:_ щель детектируется БЕЗ вычисления собственных значений — через следы (конечные рациональные суммы, vm_compute). Element-сторона: критерий разрешим на конкретных матрицах; общий спектр (иррациональные собств. значения, напр. phi у golden_N) НЕ вычисляется — обходится трейс-инвариантом.
@@ -15425,44 +13594,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Спектральная щель N-матрицы детектируется рациональным трейс-инвариантом tr(M^2)*N>tr(M)^2 без вычисления (возможно иррациональных) собственных значений — Element-сторона трейса против role-limit-стороны спектра.
 > _Caveat:_ Сам критерий = классический Коши–Буняковский/Ньютон для спектра (равенство <=> все собств. значения равны); никакой новой теоремы. Проверено лишь на 3 матрицах 2x2/3x3; общая теорема trace_sq_test <-> неравные собств. значения НЕ доказана (только определение + инстансы). 'Mass gap'-обрамление: щель здесь чисто линейно-алгебраическая, не физическая.
-
----
-
-## #1744 - `src/stdlib/TransferAsOperator.v` - score 2 (methods)
-
-**Transfer matrix as a diagonal ProcessOperator: SU(2) lattice gap 289/384 recovered as eigenvalue difference (beta=1,M=0)**
-
-- **Topic.** Wraps the SU(2) lattice transfer eigenvalues (from gauge.CharacterTransfer) into a diagonal ProcessOp, shows it is linear and has discrete spectrum, recomputes the specific mass-gap value 289/384 as t_0 - t_1 at beta=1,M=0, and defines an energy-from-eigenvalue normalization with the ground state at 0.
-- **Role.** Bridge file linking the gauge mass-gap thread to the process-operator framework. Imports process.ProcessCore, stdlib.ProcessRing, stdlib.ProcessOperatorF, SeriesConvergence, gauge.CharacterTransfer (transfer_eigenvalue via Bessel character). Heaviest import surface of the five. Consumes, does not re-derive, transfer_eigenvalue.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith_base Lia ZArith PeanoNat; Stdlib: Lqa; ToS: process.ProcessCore; ToS: stdlib.ProcessRing; ToS: stdlib.ProcessOperatorF; ToS: SeriesConvergence; ToS: gauge.CharacterTransfer
-- **E/R/R.** _Elements:_ конкретные собственные значения transfer_eigenvalue j beta M (рациональные значения характера SU(2) при beta=1,M=0), их разности и нормировки. _Roles:_ transfer_op — диагональный ProcessOp (роль-оператор); diagonal_op — конструктор; energy_from_eigenvalue — нормировка к энергии (роль-перевод спектра в энергии); has_discrete_spectrum/is_linear — роли-свойства. _Rules:_ transfer_op beta M := diagonal_op (j \|-> transfer_eigenvalue j beta M); линейность и дискретность спектра наследуются от diagonal_*; энергия E_j := 1 - t_j/t_0 (основное состояние E_0=0). _P4:_ оператор задан КОНКРЕТНЫМИ рациональными собств. значениями при фиксированных beta=1,M=0 (vm_compute); is_linear/has_discrete_spectrum — forall beta M, но содержание делегировано diagonal_*-леммам. Element-сторона: конкретная конечная щель 289/384 вычисляется точно; континуальный/общий Yang-Mills предел НЕ здесь.
-- **Classical counterpart.** Transfer-matrix method in lattice gauge theory / statistical mechanics: the mass gap = -log(lambda_1/lambda_0), spectral gap of the transfer operator. Классический метод. Конкретное число 289/384 — это специфическое значение SU(2)-характера при beta=1,M=0 (Bessel-ratio), повсеместно используемое в этом репозитории; здесь оно лишь ПЕРЕВЫРАЖЕНО как разность собственных значений диагонального ProcessOp. Новой физики/математики нет.
-- **Tags.** gauge, mass-gap, su2, transfer-matrix, process-operator, bridge, over-branding, methods
-
-**Lemmas (11):**
-
-| name | kind | role |
-|---|---|---|
-| `transfer_op` | Definition | диагональный оператор из собственных значений transfer_eigenvalue |
-| `transfer_linear` | Lemma | transfer_op линеен (через diagonal_is_linear) |
-| `transfer_eigenvalue_value` | Lemma | t_0(beta=1,M=0)==7/8 |
-| `transfer_eigenvalue_1` | Lemma | t_1(beta=1,M=0)==376/3072 |
-| `transfer_gap_value` | Lemma | ★ t_0 - t_1 == 289/384 (щель как разность собств. значений) |
-| `transfer_has_spectrum` | Lemma | transfer_op имеет дискретный спектр (через diagonal_has_spectrum) |
-| `energy_from_eigenvalue` | Definition | E_j := 1 - t_j/t_0 (нормировка спектра к энергиям) |
-| `ground_energy_zero` | Lemma | E_0==0 при t_0!=0 (основное состояние) — forall beta M |
-| `energy_gap_positive` | Lemma | E_1(1,0)==18496/21504 (энергетическая щель, развёртка Бесселя) |
-| `transfer_as_operator` | Theorem | капстоун: линеен + дискретный спектр + E_1==18496/21504 |
-| `transfer_op_count` | Definition | счётчик := 8 (метка/артефакт, не теорема) |
-
-**Key lemmas (deep):**
-
-- **`transfer_gap_value`** - Сердце файла и его over-branding-точка: щель 289/384 получена как РАЗНОСТЬ двух точных рациональных собственных значений t_0=7/8 и t_1=376/3072 при beta=1, M=0. Комментарий гласит 'This IS the mass gap 289/384' — но это конкретное решёточное значение SU(2) при фиксированных beta=1/M=0 (тот же 289/384 фигурирует в gauge/ExactMassGap, ProcessMassGap, extraction/GapCompute), НЕ общий континуальный Yang-Mills mass gap. Ценность здесь — переописание уже известного решёточного числа как спектральной разности диагонального оператора-процесса (мост форм), а не новый результат. _(mass-gap, su2-lattice, eigenvalue-difference, over-branding, bridge)_
-- **`transfer_as_operator`** - Капстоун-мост: transfer_op линеен, имеет дискретный спектр и даёт конкретную энергетическую щель E_1=18496/21504 (несокращённая дробь из развёртки Бесселя bessel_partial/fact_Q). Линейность и дискретность — наследование от diagonal_*-инфраструктуры (ProcessOperatorF), не новое; вклад файла — упаковать решёточный transfer-оператор в ProcessOp-арену, связав gauge-вену с процессной алгеброй. _(process-operator, discrete-spectrum, bridge, synthesis)_
-
-**Uniqueness - score 2 (methods).** Мост форм: решёточный SU(2) transfer-оператор упакован в диагональный ProcessOp (линеен, дискретный спектр), а уже известная щель 289/384 переописана как разность собственных значений t_0-t_1 при beta=1,M=0.
-> _Caveat:_ OVER-BRANDING: 'This IS the mass gap' относится к КОНКРЕТНОМУ решёточному значению (beta=1,M=0), НЕ к общему/континуальному Yang-Mills mass gap; 289/384 заранее известно из gauge/extraction-файлов. Линейность и дискретность спектра делегированы diagonal_*-инфраструктуре. Вклад — переупаковка форм, не новый результат; реальная щель условна на решёточной модели характера SU(2).
 
 ---
 
@@ -17957,7 +16088,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #2217 - `src/stdlib/graph/GraphLaplacianGeneral.v` - score 2 (methods)
+## #2217 - `src/stdlib/GraphLaplacianGeneral.v` - score 2 (methods)
 
 **The Laplacian of every finite graph and connectedness**
 
@@ -17968,7 +16099,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ списки вершин и рёбер; рациональные функции на вершинах _Roles:_ лапласиан — граф как оператор; энергия функции _Rules:_ энергия есть сумма квадратов разностей по рёбрам _P4:_ матрица конечна, счёт точен; связность решается поиском
 - **Classical counterpart.** Spectral graph theory: positive semidefiniteness and the kernel of the Laplacian — classical.
 - **Tags.** graph, Laplacian, connectedness
-- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. 01.01.2027 (ответ автора «Все А» на вопрос 710): файл перенесён из `src/stdlib/graph/` в `src/stdlib/` — по содержанию это теория графов; имена и формулировки прежние.
 
 **Lemmas (27):**
 

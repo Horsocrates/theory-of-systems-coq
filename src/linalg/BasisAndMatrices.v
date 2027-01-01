@@ -6,7 +6,7 @@
               of both; (e_i, v) = v_i; the action of a diagonal matrix and of
               the identity on a vector
     Status:   linear algebra moved on 24.12.2026 from QState.v and QObservable.v
-              (then in physics/, now in linalg/), physics/SpinChain.v and physics/BornRule.v;
+              (then in physics/, now in linalg/), physics/SpinChain.v (removed on 2027-01-01) and physics/BornRule.v (removed on 2027-01-01);
               names, statements and proofs are unchanged; those files import
               this one
     STATUS: 16 Qed, 0 Admitted, 0 axioms

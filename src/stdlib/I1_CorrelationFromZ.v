@@ -100,12 +100,12 @@ Proof.
   field. exact HI0.
 Qed.
 
-(** 5/4 and 9/16 give 9/20; they equal I0_partial 1 1, I1_partial 1 1 by I0_b1_M1, I1_b1_M1 (process/ProcessPhysicalSigma.v) *)
+(** 5/4 and 9/16 give 9/20; they equal I0_partial 1 1, I1_partial 1 1 by I0_b1_M1, I1_b1_M1 (process/ProcessPhysicalSigma.v (removed on 2027-01-01)) *)
 Lemma plaquette_obs_b1 :
   plaquette_as_observable (5#4) (9#16) == 9#20.
 Proof. unfold plaquette_as_observable. field. Qed.
 
-(** 9/4 and 19/12 give 19/27; they equal I0_partial 2 2, I1_partial 2 2 by I0_b2_M2, I1_b2_M2 (process/ProcessPhysicalSigma.v) *)
+(** 9/4 and 19/12 give 19/27; they equal I0_partial 2 2, I1_partial 2 2 by I0_b2_M2, I1_b2_M2 (process/ProcessPhysicalSigma.v (removed on 2027-01-01)) *)
 Lemma plaquette_obs_b2 :
   plaquette_as_observable (9#4) (19#12) == 19#27.
 Proof. unfold plaquette_as_observable. field. Qed.

@@ -12,7 +12,7 @@
       (root)   doubly-stochastic ⟹ TOTAL PROBABILITY is conserved: apply_T t a + apply_T t (1−a) = 1.
 
       (QM arm — Born)  at t = (4/5)² = 16/25, T(t) is the UNISTOCHASTIC |U|² of the 3-4-5 unitary
-        U = [[3/5,−4/5],[4/5,3/5]] (BornRuleFromUnitarity.v): the transition probabilities from a basis
+        U = [[3/5,−4/5],[4/5,3/5]] (BornRuleFromUnitarity.v (removed on 2027-01-01)): the transition probabilities from a basis
         state are apply_T(16/25) 1 = 9/25 = |U₀₀|² and apply_T(16/25) 0 = 16/25 = |U₀₁|², summing to 1
         (born_rule_p2). So the doubly-stochastic map IS the Born rule. (vein D / F, H63, ThreeFifths.)
 
@@ -53,7 +53,7 @@
 
 From Stdlib Require Import QArith Lqa ZArith Lia.
 From ToS Require Import stdlib.MajorizationSchur.   (* apply_T, S2, apply_T_fixed_half, entropy_increase_1 *)
-(* 24.12.2026: no physics file is imported; the tie to U00, U01 is stated in physics/BornRuleFromUnitarity.v. *)
+(* 24.12.2026: no physics file is imported; the tie to U00, U01 is stated in physics/BornRuleFromUnitarity.v (removed on 2027-01-01). *)
 
 Open Scope Q_scope.
 
@@ -73,7 +73,7 @@ Proof. intros t a. unfold apply_T. ring. Qed.
 
 (** ★★ At t = (4/5)² = 16/25 the two values of the map on the basis states are the squares of 3/5
     and 4/5, and the squares sum to 1.  The numbers are written in here (since 24.12.2026); in
-    physics/BornRuleFromUnitarity.v they are the entries U00, U01 of the 3-4-5 unitary, and the tie
+    physics/BornRuleFromUnitarity.v (removed on 2027-01-01) they are the entries U00, U01 of the 3-4-5 unitary, and the tie
     is stated there.  The reading: the map at a square parameter IS the Born rule. *)
 Theorem apply_T_is_born :
   apply_T (16 # 25) 1 == (3 # 5) * (3 # 5)
@@ -280,7 +280,7 @@ Proof. repeat split; vm_compute; reflexivity. Qed.
        (the_table_keeps_the_uniform_and_is_doubly_stochastic_by_the_L1_theorem).  That the
        uniform distribution is kept is the premise of that theorem; L1 is its reading.
     3. The Born arm: 3/5 and 4/5 are two written-in numbers (U00, U01 of
-       BornRuleFromUnitarity.v; the tie: there).  apply_T t 1 = 1 - t and apply_T t 0 = t for every t
+       BornRuleFromUnitarity.v (removed on 2027-01-01); the tie: there).  apply_T t 1 = 1 - t and apply_T t 0 = t for every t
        (apply_T_at_the_basis_states), so apply_T_is_born is 1 - 16/25 = 9/25; the same holds
        at every rational point of the circle
        (the_born_arm_holds_at_every_point_of_the_circle): the parameter t = s*s is set by hand.

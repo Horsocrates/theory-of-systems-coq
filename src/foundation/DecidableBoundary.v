@@ -6,7 +6,7 @@
 
    The Element-side criterion across the whole project is "perfect square" (a coupling mode is rational
    <=> the discriminant is a perfect square; a surd is a non-square; cf. HierarchyLaplacian /
-   ThreeFormulaBoundary / the reduction atlas).  As a Prop it is `exists s, s*s = m`.  Here it becomes a
+   ThreeFormulaBoundary (removed on 2027-01-01) / the reduction atlas).  As a Prop it is `exists s, s*s = m`.  Here it becomes a
    COMPUTABLE decision:
 
      ★ is_square_Z_b m = (0 <=? m) && (Z.sqrt m * Z.sqrt m =? m)   -- a boolean, vm_compute-decidable;

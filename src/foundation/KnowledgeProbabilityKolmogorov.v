@@ -38,7 +38,7 @@
       not "no probability structure", but "the structure = the Kolmogorov skeleton is forced, the
       form is free".
     Honesty wall:
-      |psi|^2 stays behind the wall (physics — BornRule.v cited there, not appropriated); the
+      |psi|^2 stays behind the wall (physics — BornRule.v (removed on 2027-01-01) cited there, not appropriated); the
       deepening only makes the wall SHARPER — what is in front of it (the skeleton) vs behind it
       (the form).  Q weights are the structural proxy for the distributed ground.
 

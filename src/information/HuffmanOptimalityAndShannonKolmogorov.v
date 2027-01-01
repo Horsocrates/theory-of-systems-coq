@@ -3,7 +3,7 @@
 
     Closes the remaining information-theoretic and algorithmic-compression horizons
     of Part XVII (Report 44, lines 135-136; CodeTreeLimit.v line 10; VerifiedHuffman.v
-    line 17; ProcessWalshReconstruction.v line 38; and XVII-П2 CompressionIsPhysics.v):
+    line 17; ProcessWalshReconstruction.v line 38; and XVII-П2 CompressionIsPhysics.v (removed on 2027-01-01)):
       (1) Constructive Kraft tightening & tree realization: any non-empty count list
           admits an explicit prefix-free CodeTree whose record length lies strictly
           within 1 bit per symbol of true Shannon entropy (both in whole numbers
@@ -2973,7 +2973,7 @@ Proof.
   lra.
 Qed.
 
-(** True-free replacement for CompressionIsPhysics.CPDictionary (XVII-П2):
+(** True-free replacement for CompressionIsPhysics.CPDictionary (removed on 2027-01-01) (XVII-П2):
     every field is an explicit verified theorem rather than True! *)
 Record VerifiedCPBridge := mkVerifiedCPBridge {
   vcp_plancherel_conservation :

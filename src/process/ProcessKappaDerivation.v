@@ -79,7 +79,7 @@ Qed.
     motivated by dim(SU(2)) = 3 = D_spatial. The identification of
     gauge generator count with spatial dimension is an interpretive step.
     A formal derivation of D=4 from stability/anomaly arguments
-    is in StableDimension.v. *)
+    is in StableDimension.v (removed on 2027-01-01). *)
 
 (** Normalization check: κ · n = 1 *)
 Theorem kappa_normalization :

@@ -14,7 +14,7 @@
     WHAT THE REPO HAS (surveyed): SortDecidable.v (H29) decides perfect-square over NAT (the class {√n :
     n:nat}); GeneralSqrt.v proves the ℚ↔ℤ bridge `rational_square_is_perfect` (a rational square is an
     integer perfect square).  GAP: neither gives a DECISION PROCEDURE at the ℚ / discriminant level — the
-    actual atlas master valve `∃r:ℚ, r²=Δ` (`disc_is_square`, DimensionThreeAxes) was left UNDECIDED.  This
+    actual atlas master valve `∃r:ℚ, r²=Δ` (`disc_is_square`, DimensionThreeAxes (removed on 2027-01-01)) was left UNDECIDED.  This
     lifts H29's nat-decider to the ℚ-discriminant valve via GeneralSqrt's bridge, and reads it as H1's
     constructive half made a theorem.
 
@@ -125,7 +125,7 @@ Proof.
 Qed.
 
 (** role-limit: the order-6 elliptic matrix [[1,−1],[1,0]] has Δ = 1−4 = −3 < 0 — no real, a fortiori no
-    rational, eigenvalue (the compact / internal side, DimensionTwoAxes). *)
+    rational, eigenvalue (the compact / internal side, DimensionTwoAxes (removed on 2027-01-01)). *)
 Lemma rolelimit_neg3 : role_limit (-3).
 Proof.
   unfold role_limit, ElementZ. intros [q Hq].

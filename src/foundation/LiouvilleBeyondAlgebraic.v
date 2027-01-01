@@ -20,7 +20,7 @@
       algebraic approximation order.
 
     WHAT THE REPO HAS (surveyed): NO Liouville / transcendence file; H1AlgebraicDecider (algebraic = decidable);
-    EulerProcessRoleLimit (e separates from ℚ — irrational, not transcendental); IrrationalsClassification
+    EulerProcessRoleLimit (e separates from ℚ — irrational, not transcendental); IrrationalsClassification (removed on 2027-01-01)
     (e/π asserted ProcessQ).  GAP: a CONSTRUCTIVE number beyond the ALGEBRAIC layer, with the Liouville
     approximation signature proven.  This adds it.
 

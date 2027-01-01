@@ -80,7 +80,7 @@ Proof. unfold bell_entropy, neg_x_ln_x, neg_x_ln_x_aux. field. Qed.
 
 (** ★ AREA LAW: a horizon, not proved here *)
 (** No region, boundary or gap occurs in the statements of this file. *)
-(** The number 289/384 (gap_at_beta_1 in gauge/ExactMassGap.v) is not used. *)
+(** The number 289/384 (gap_at_beta_1 in gauge/ExactMassGap.v (removed on 2027-01-01)) is not used. *)
 (** The summary below collects the values at orders 0, 1, 2, 3. *)
 
 Theorem bell_entropy_orders_0_to_3 :

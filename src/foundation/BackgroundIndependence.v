@@ -19,7 +19,7 @@
       нет); геометрия считывается с порядка+числа (Sorkin/Маламент). Дно: Правила из Ролей (L5) + нет
       завершённой априорной арены (P4). Уровень: `новое обрамление известного`.
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms  (Stdlib only; the tie to the count of CausalOrderGeometry.v is stated in that file)
+    STATUS: 9 Qed, 0 Admitted, 0 axioms  (Stdlib only; the tie to the count of CausalOrderGeometry.v (removed on 2027-01-01) is stated in that file)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
@@ -32,7 +32,7 @@ From Stdlib Require Import QArith Lqa Arith Lia.
 Local Open Scope nat_scope.
 
 (** The geometric interval = the NUMBER of points the causal order puts strictly between two events
-    = proper time (the count of CausalOrderGeometry.v: the tie is stated there).  Here: a subtraction. *)
+    = proper time (the count of CausalOrderGeometry.v (removed on 2027-01-01): the tie is stated there).  Here: a subtraction. *)
 Definition interval_card (lo hi : nat) : nat := hi - lo - 1.
 
 (** ★ One value of the subtraction: 4 - 0 - 1 = 3. *)
@@ -106,7 +106,7 @@ Qed.
 (* ===================================================================== *)
 
 From Stdlib Require Import List.
-(* 24.12.2026: this file imports Stdlib only; the tie to CausalOrderGeometry.v is stated in that file. *)
+(* 24.12.2026: this file imports Stdlib only; the tie to CausalOrderGeometry.v (removed on 2027-01-01) is stated in that file. *)
 
 (** (December 2026.)  The subtraction is a count: interval_card lo hi is the number of positions
     strictly between lo and hi. *)
@@ -126,7 +126,7 @@ Proof.
   rewrite G. lia.
 Qed.
 
-(** The bridge: the count of CausalOrderGeometry.v under the same name is the same number.
+(** The bridge: the count of CausalOrderGeometry.v (removed on 2027-01-01) under the same name is the same number.
     The statement the_two_interval_cards_coincide,
       CausalOrderGeometry.interval_card lo hi = interval_card lo hi,
     stands in foundation/CausalOrderGeometry.v since 24.12.2026, unchanged; it is proved there
@@ -171,7 +171,7 @@ Qed.
        (3, and 3 <> 1).
     2. The subtraction is the count of the positions strictly between lo
        and hi (interval_card_is_the_count_of_points_strictly_between); it
-       is the count of CausalOrderGeometry.v (the_two_interval_cards_coincide,
+       is the count of CausalOrderGeometry.v (removed on 2027-01-01) (the_two_interval_cards_coincide,
        stated in that file); a shift of both positions leaves
        it (a_shift_of_both_positions_leaves_the_count).
     3. metric is the dot product on Q^3: it is symmetric, two of its values

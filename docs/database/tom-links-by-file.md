@@ -623,8 +623,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1265 | `src/stdlib/GoldenFibonacci.v` | 4 | 1 | 0 |
 | 1268 | `src/stdlib/GranularFloor.v` | 2 | 1 | 0 |
 | 1269 | `src/stdlib/Graph.v` | 9 | 1 | 0 |
-| 2217 | `src/stdlib/graph/GraphLaplacianGeneral.v` | 8 | 1 | 0 |
 | 1281 | `src/stdlib/GraphLaplacian.v` | 7 | 1 | 0 |
+| 2217 | `src/stdlib/GraphLaplacianGeneral.v` | 8 | 1 | 0 |
 | 2216 | `src/stdlib/GraphReachability.v` | 5 | 1 | 0 |
 | 1293 | `src/stdlib/GroupTheory.v` | 3 | 3 | 0 |
 | 1309 | `src/stdlib/HeatKernelLattice.v` | 1 | 1 | 0 |
@@ -13169,21 +13169,6 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #2217 — `src/stdlib/graph/GraphLaplacianGeneral.v`
-
-| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
-|---|---|---|---|---|---|
-| _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126, 127 | верно | упоминание файла; проверено существование |
-| `laplacian_is_degree_minus_adjacency` (52) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:52): Theorem laplacian_is_degree_minus_adjacency : forall g i j, laplacian g i j == (if Nat.eqb i j then degree g i else 0) - adjacency g i j. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `laplacian_symmetric` (66) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:66): Theorem laplacian_symmetric : forall g i j, laplacian g i j == laplacian g j i. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `laplacian_row_sum_zero` (116) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:116): Theorem laplacian_row_sum_zero : forall i, lsum (fun j => laplacian g i j) (g_nodes g) == 0. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `laplacian_energy` (135) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 127 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:135): Theorem laplacian_energy : forall x, energy x == lsum (fun e => (x (fst e) - x (snd e)) * (x (fst e) - x (snd e))) (g_edges g). По компилятору: замкнуто (Closed under the global context). |
-| `eigenvalues_are_nonnegative` (153) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 127 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:153): Theorem eigenvalues_are_nonnegative : forall lam x, (forall i, In i (g_nodes g) -> apply_laplacian g x i == lam * x i) -> (exists i, In i (g_nodes g) /\ ~ x i == 0) -> 0 <= lam. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `zero_energy_is_constant_on_parts` (179) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 127 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:179): Theorem zero_energy_is_constant_on_parts : forall x, energy x == 0 <-> forall u v, joined u v -> x u == x v. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-| `connected_iff_only_constants` (238) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 127 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:238): Theorem connected_iff_only_constants : connected <-> (forall x, energy x == 0 -> forall u v, In u (g_nodes g) -> In v (g_nodes g) -> x u == x v). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
-
----
-
 ## #1281 — `src/stdlib/GraphLaplacian.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -13195,6 +13180,21 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `L_row_sum_2` (73) | Lemma | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (stdlib/GraphLaplacian.v:73) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_2 : graph_laplacian 3 2 0 + graph_laplacian 3 2 1 + graph_laplacian 3 2 2 + graph_laplacian 3 2 3 == 0. |
 | `L_row_sum_3` (80) | Lemma | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (stdlib/GraphLaplacian.v:80) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_3 : graph_laplacian 3 3 0 + graph_laplacian 3 3 1 + graph_laplacian 3 3 2 + graph_laplacian 3 3 3 == 0. |
 | `laplacian_mass_gap_connection` (111) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 128 | верно | Формулировка сверена с файлом (GraphLaplacian.v:111): Theorem laplacian_mass_gap_connection : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0 /\ graph_laplacian 3 1 1 == 2 /\ graph_laplacian 3 0 1 == -(1). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. В файле GraphLaplacian.v считается путь 0-1-2-3 — четыре вершины, три ребра (комментарий файла: «P₃ (path on 4 vertices: 0-1-2-3)»); на странице в той же сноске сказано «на пути из трёх вершин». Замечено 19.12.2026 при втором проходе; вопрос 431 автору. Исправлено 19.12.2026 по слову автора (431-А): на странице теперь «на пути из четырёх вершин»; вердикт возвращён. [01.01.2027, ответ автора «Все А» на вопросы 700–703, исключение 99 из заморозки: текст места изменён вместе со снятием файла из хранилища; цитата перенесена на новый текст.] |
+
+---
+
+## #2217 — `src/stdlib/GraphLaplacianGeneral.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126, 127 | верно | упоминание файла; проверено существование |
+| `laplacian_is_degree_minus_adjacency` (52) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:52): Theorem laplacian_is_degree_minus_adjacency : forall g i j, laplacian g i j == (if Nat.eqb i j then degree g i else 0) - adjacency g i j. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `laplacian_symmetric` (66) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:66): Theorem laplacian_symmetric : forall g i j, laplacian g i j == laplacian g j i. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `laplacian_row_sum_zero` (116) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 126 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:116): Theorem laplacian_row_sum_zero : forall i, lsum (fun j => laplacian g i j) (g_nodes g) == 0. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `laplacian_energy` (135) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 127 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:135): Theorem laplacian_energy : forall x, energy x == lsum (fun e => (x (fst e) - x (snd e)) * (x (fst e) - x (snd e))) (g_edges g). По компилятору: замкнуто (Closed under the global context). |
+| `eigenvalues_are_nonnegative` (153) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 127 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:153): Theorem eigenvalues_are_nonnegative : forall lam x, (forall i, In i (g_nodes g) -> apply_laplacian g x i == lam * x i) -> (exists i, In i (g_nodes g) /\ ~ x i == 0) -> 0 <= lam. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `zero_energy_is_constant_on_parts` (179) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 127 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:179): Theorem zero_energy_is_constant_on_parts : forall x, energy x == 0 <-> forall u v, joined u v -> x u == x v. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
+| `connected_iff_only_constants` (238) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 127 | верно | Формулировка сверена с файлом (GraphLaplacianGeneral.v:238): Theorem connected_iff_only_constants : connected <-> (forall x, energy x == 0 -> forall u v, In u (g_nodes g) -> In v (g_nodes g) -> x u == x v). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. |
 
 ---
 

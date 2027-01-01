@@ -21,7 +21,7 @@
     Cites (Element-side anchor, atlas A):
       - foundation/DiscriminantCompleteEigenvalue.v : rational_eigenvalue_iff_disc_square
         (rational eigenvalue <-> Δ=tr²−4·det a perfect square; decidable for ℤ).
-      - stdlib/ReductionAtlasSynthesis.v, foundation/GRQFTDiscriminantBridge.v : Δ=8 (Hadamard),
+      - stdlib/ReductionAtlasSynthesis.v, foundation/GRQFTDiscriminantBridge.v (removed on 2027-01-01) : Δ=8 (Hadamard),
         Δ=32 (Pell) are role-limits; perfect-square Δ is Element.
       - foundation/SortDecidable.v : the perfect-square decider (is_square) replicated below.
 

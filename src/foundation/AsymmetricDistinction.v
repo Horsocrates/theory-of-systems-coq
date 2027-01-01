@@ -32,7 +32,7 @@ From ToS Require Import foundation.Distinction.
   the marked side is the one through which the other is defined.
 
   Readings developed in other files (no statement about them here): matter/antimatter (η > 0) --
-  MatterAsymmetry.v; time (arrow) -- ArrowFromDistinction.v; counting (1 before 0) -- CountingPresence.v. *)
+  MatterAsymmetry.v (removed on 2027-01-01); time (arrow) -- ArrowFromDistinction.v (removed on 2027-01-01); counting (1 before 0) -- CountingPresence.v. *)
 
 (* ================================================================== *)
 (*  ASYMMETRIC DISTINCTION                                            *)
@@ -171,7 +171,7 @@ Theorem direction_reversed_by_swap : forall P : Prop,
 Proof. reflexivity. Qed.
 
 (** ★ Reading: the asymmetry generates an ARROW.  No order relation is a formula of this file;
-    the arrow as formulas: ArrowFromDistinction.v, L5_Arrow.v. *)
+    the arrow as formulas: ArrowFromDistinction.v (removed on 2027-01-01), L5_Arrow.v. *)
 
 (** `before` and `after` are other names of the two sides; the two theorems below are the two fields *)
 Definition before (D : Distinction) : Prop := positive D.

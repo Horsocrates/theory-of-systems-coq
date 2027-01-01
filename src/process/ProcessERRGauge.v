@@ -180,7 +180,7 @@ Proof.
 Qed.
 
 (** The action of one triangle plaquette is gauge invariant *)
-(** A total action over plaquettes is not stated (cf. gauge/GaugeField.v) *)
+(** A total action over plaquettes is not stated (cf. gauge/GaugeField.v (removed on 2027-01-01)) *)
 (** The proof: gauge terms telescope on a closed loop of three edges *)
 Theorem total_action_gauge_invariant :
   (* The sum of all plaquette actions does not occur in the statement *)
@@ -226,9 +226,9 @@ Theorem err_lattice_implies_gauge_invariance :
   err_plaquette_action L beta (e0 :: e1 :: e2 :: e3 :: nil).
 Proof. intros. apply plaquette_gauge_invariant_sq; auto. Qed.
 
-(** Proved: the change of one edge value. Below: a parallel with GaugeField.v *)
+(** Proved: the change of one edge value. Below: a parallel with GaugeField.v (removed on 2027-01-01) *)
 Theorem edge_gauge_change_formula :
-  (* gauge/GaugeField.v proves plaquette_gauge_invariant *)
+  (* gauge/GaugeField.v (removed on 2027-01-01) proves plaquette_gauge_invariant *)
   (* for SU(2) lattice gauge theory *)
   (* This is the same telescoping: U_{ij} → g_i · U_{ij} · g_j^{-1} *)
   (* Product around plaquette: g-terms cancel (telescoping) *)

@@ -8,9 +8,9 @@
        flagship reframing (ℚ̄ = process, manifold = process) applied to dimension.  Upward you can always
        transition (open); downward you reach the floor L1 (well-founded).
 
-    WHAT THE REPO HAS (surveyed): dimension is heavily formalised — DimensionRoleLimit.v (dimension VALUE:
+    WHAT THE REPO HAS (surveyed): dimension is heavily formalised — DimensionRoleLimit.v (removed on 2027-01-01) (dimension VALUE:
     integer/manifold = Element vs fractal = role-limit), LevelStructure.v (geometric DOF counts),
-    DimensionFromSpin / StableDimension / VolumeDimension / CausalSignature (the value/origin of D).  And
+    DimensionFromSpin (removed on 2027-01-01) / StableDimension (removed on 2027-01-01) / VolumeDimension (removed on 2027-01-01) / CausalSignature (removed on 2027-01-01) (the value/origin of D).  And
     LevelAdjunction.v / LevelFunctors.v (embed ⊣ forget).  GAP: none formalises the NESTING TOWER ITSELF
     as dimensions-with-transitions, nor the finite-depth(Element)/no-maximum(role-limit) dichotomy of the
     tower — i.e. "the tower of dimensions is a process".  Filled here, on a copy of Level.

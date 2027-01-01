@@ -47,7 +47,7 @@
      Roles (L4): вершины/ребро = ячейки; restriction maps = межуровневые отображения; delta = несогласов.;
                  глоб. сечение = flux-free назначение (= каскад-сохранение); собств. значения = моды.
      Elements  : stalks Q, a,b in Q; конечный граф; спектр {0, a^2+b^2} рацион.
-     ОБРАЗУЮЩИЕ: Hansen-Ghrist (клеточные пучки); HierarchyLaplacian/RealCouplingSpectrum (disc-критерий);
+     ОБРАЗУЮЩИЕ: Hansen-Ghrist (клеточные пучки); HierarchyLaplacian/RealCouplingSpectrum (removed on 2027-01-01) (disc-критерий);
                  ScaleHierarchyTransfer (сохранение = глоб. сечение).
      ВЛОЖЕННЫЕ : вершина = stalk-подсистема; H^0 = вложенное ядро (consistent); мода a^2+b^2 = вложенная
                  «энергия несогласованности».

@@ -7,11 +7,11 @@
         H(ε,δ) = [[ε, δ], [δ, −ε]]      (tr = 0).
     Instances, verbatim from the physics files:
       - graphene : [[0, t],[t, 0]]     (stdlib/qchem/GrapheneTransfer.v:16, removed on 2027-01-01; tr=0, det=−t²)    — ε=0
-      - BCS      : [[ε, δ],[δ, −ε]]     (stdlib/qchem/BCSTransferMatrix.v:15, tr=0, det=−(ε²+δ²))
+      - BCS      : [[ε, δ],[δ, −ε]]     (stdlib/qchem/BCSTransferMatrix.v:15 (removed on 2027-01-01), tr=0, det=−(ε²+δ²))
       - SSH / Ising transfer: same traceless / off-diagonal shape.
     Its characteristic discriminant is
         Δ = tr² − 4·det = 0 − 4·(−(ε²+δ²)) = 4·(ε² + δ²)   ( ≥ 0, so the gap spectrum is ALWAYS real —
-    no elliptic/compact case, unlike the det=1 boost-vs-rotation split of GRQFTDiscriminantBridge), and
+    no elliptic/compact case, unlike the det=1 boost-vs-rotation split of GRQFTDiscriminantBridge (removed on 2027-01-01)), and
     the spectral gap is G = 2·√(ε²+δ²).
 
     THE BRIDGE TO VEIN A.
@@ -74,7 +74,7 @@ Lemma gap_det_value : forall eps del, gap_det eps del == - gap_normsq eps del.
 Proof. intros eps del. unfold gap_det, gap_normsq. ring. Qed.
 
 (** ★ The gap discriminant Δ = tr²−4det = 4(ε²+δ²) — a sum of squares, hence ≥ 0: the gap spectrum is
-    ALWAYS real (no elliptic/compact case, unlike the det=1 boost/rotation split of GRQFTDiscriminantBridge). *)
+    ALWAYS real (no elliptic/compact case, unlike the det=1 boost/rotation split of GRQFTDiscriminantBridge (removed on 2027-01-01)). *)
 Lemma gap_disc_value : forall eps del,
   discQ (gap_tr eps del) (gap_det eps del) == 4 * gap_normsq eps del.
 Proof. intros eps del. unfold discQ, gap_tr, gap_det, gap_normsq. ring. Qed.
@@ -136,7 +136,7 @@ Proof.
   exists t. unfold gap_normsq. ring.
 Qed.
 
-(** BCS [[ε,δ],[δ,−ε]] (BCSTransferMatrix.v) at ε=1, δ=1/2: ε²+δ² = 5/4, NOT a square (gap = √5/2,
+(** BCS [[ε,δ],[δ,−ε]] (BCSTransferMatrix.v (removed on 2027-01-01)) at ε=1, δ=1/2: ε²+δ² = 5/4, NOT a square (gap = √5/2,
     the golden surd) — ROLE-LIMIT. This is the concrete case computed in BCSTransferMatrix.v (E_qp²=5/4). *)
 Example bcs_1_half_role_limit :
   ~ has_rat_eig (gap_tr 1 (1#2)) (gap_det 1 (1#2)).

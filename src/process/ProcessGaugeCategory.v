@@ -11,7 +11,7 @@
     Morphisms: vertex maps preserving link structure
     Under P4: gauge config = process of link assignments {Gauge_n}
 
-    Connection to existing gauge/: CharacterTransfer.v provides the
+    Connection to existing gauge/: CharacterTransfer.v (removed on 2027-01-01) provides the
     eigenvalues; this file provides the categorical structure.
 
     STATUS: 20 Qed, 3 Defined, 0 Admitted, 0 axioms

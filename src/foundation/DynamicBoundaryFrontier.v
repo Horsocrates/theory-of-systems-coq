@@ -21,7 +21,7 @@
         nh_count is eventually-constant <-> the machine halts).
    So the decidable/undecidable frontier of the DYNAMIC boundary IS the constructive/non-constructive
    frontier of "monotone bounded => eventually constant" over nat.  The role-limit "край" of
-   InterLevelCalculus is, precisely, LPO.
+   InterLevelCalculus (removed on 2027-01-01) is, precisely, LPO.
 
    THE DECIDABLE SUB-CLASS.  A nat-flow's side is decidable exactly when its eventual-constancy is
    decidable: STRUCTURED flows given by a finite description (const_flow -> Element; id_flow / any flow

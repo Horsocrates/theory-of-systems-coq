@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**36 files / 728 Qed.** Score distribution: s5=0 / s4=1 / s3=4 / s2=6 / s1=25 / s0=0
+**33 files / 654 Qed.** Score distribution: s5=0 / s4=1 / s3=3 / s2=4 / s1=25 / s0=0
 
 ---
 
@@ -865,89 +865,6 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 ---
 
-## #633 - `src/navier_stokes/MillenniumComplete.v` - score 2 (synthesis+observation)
-
-**Millennium complete over Q (NS+YM chain, CONDITIONAL, with axiom list)**
-
-- **Topic.** The phase/layer chain, ns_galerkin_bound_chain, the key inequality / integer minimum, A=exists, regularity unconditional? (with an explicit axiom_list and file_count), the thirty-file chain.
-- **Role.** NS (Millennium assembly, conditional). Lists its own axioms. By the code on 2026-12-26: imports 16 files, among them analysis.GridFunction, gauge.Continuum3DSynthesis, gauge.DimensionLadder, gauge.StripSpectrum, gauge.StripSynthesis, EnergyEstimate.
-- **Counts.** Qed 33 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.FullRegularity; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds; ToS: gauge.StripSpectrum; ToS: gauge.StripSynthesis; ToS: gauge.DimensionLadder; ToS: gauge.Continuum3DSynthesis
-- **E/R/R.** _Elements:_ фазовая/слойная цепь NS+YM. _Roles:_ Millennium-сборка как роль (УСЛОВНАЯ). _Rules:_ ns_galerkin_bound_chain; axiom_list; key_inequality. _P4:_ ★ Millennium-цепь собрана над Q с ЯВНЫМ axiom_list — NS-регулярность УСЛОВНА (зависит от B_coeff_bounded).
-- **Classical counterpart.** A complete NS+YM Millennium proof chain (phases, layers, key inequality, A=exists) is the target; NEW: only the assembled chain + the explicit axiom_list/file_count — but NS regularity is CONDITIONAL (the axiom list includes the load-bearing bound).
-- **Tags.** navier-stokes, millennium, conditional, honest, synthesis
-
-**Lemmas (24):**
-
-| name | kind | role |
-|---|---|---|
-| `chain_phase1..6 ns_galerkin_bound_chain key_inequality key_integer_minimum a_equals_exists axiom_list file_count thirty_file_chain millennium_reading2_capstone` | Definition/Lemma | Millennium-цепь, явный axiom_list |
-| `chain_phase23` | Theorem |  |
-| `layer1_energy` | Theorem |  |
-| `layer2_per_mode` | Theorem |  |
-| `layer3_invariant` | Theorem |  |
-| `layer4_bootstrap` | Theorem |  |
-| `layer5_classical` | Theorem |  |
-| `proof_architecture` | Theorem |  |
-| `ym_strip_gap_value` | Theorem |  |
-| `ns_harmonic_bound_final` | Theorem |  |
-| `phase_chain_complete` | Theorem |  |
-| `energy_monotone` | Theorem |  |
-| `enstrophy_bounded_final` | Theorem |  |
-| `low_mode_final` | Theorem |  |
-| `sobolev_final` | Theorem |  |
-| `both_elementary_final` | Theorem |  |
-| `two_walls_key_facts` | Theorem |  |
-| `process_perspective` | Theorem |  |
-| `regularity_bounds_positive` | Theorem |  |
-| `uniqueness_sobolev_positive` | Theorem |  |
-| `ym_gap_hierarchy` | Theorem |  |
-| `ns_harmonic_base` | Theorem |  |
-| `ns_harmonic_step` | Theorem |  |
-| `both_walls_positive_bounds` | Theorem |  |
-
-**Key lemmas (deep):**
-
-- **`ns_galerkin_bound_chain`** - NS+YM Millennium-цепь собрана над Q (фазы/слои, key inequality, A=exists) с ЯВНЫМ axiom_list и file_count. КРИТИЧНО: NS-регулярность УСЛОВНА — axiom_list честно включает load-bearing допущения (B_coeff_bounded). НЕ безусловное решение. _(millennium, conditional, axiom-list, honest)_
-
-**Uniqueness - score 2 (synthesis+observation).** Millennium NS+YM цепь над Q с ЯВНЫМ axiom_list/file_count — собрана, но УСЛОВНА (NS зависит от B_coeff_bounded).
-> _Caveat:_ ★ НЕ безусловное решение Millennium; честно перечисляет свои аксиомы. NS-регулярность conditional на load-bearing bound.
-
----
-
-## #634 - `src/navier_stokes/NSComplete.v` - score 3 (synthesis+observation)
-
-**NS complete over Q: unconditional vs conditional ledger**
-
-- **Topic.** Unconditional results (energy, 2D, integrated, Fatou, Galerkin, resolution), conditional results (invariant, bootstrap, Sobolev, Galerkin, smooth), the_wall, closing the gap, ns_axiom_count.
-- **Role.** NS (results ledger). June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. By the code on 2026-12-26: imports 17 files, among them analysis.GridFunction, gauge.StripSpectrum, AttackSynthesis, EnergyEstimate, EnstrophyProduction, FatouRegularity.
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyProduction; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.FullRegularity; ToS: navier_stokes.LowModeControl; ToS: navier_stokes.UniformBounds; ToS: navier_stokes.HonestAssessment; ToS: navier_stokes.FatouRegularity; ToS: navier_stokes.ResolutionRegularity; ToS: navier_stokes.AttackSynthesis; ToS: navier_stokes.ProcessNS; ToS: gauge.StripSpectrum
-- **E/R/R.** _Elements:_ безусловные/условные NS-результаты. _Roles:_ реестр результатов как честная роль. _Rules:_ ns_unconditional; ns_conditional; the_wall; ns_axiom_count. _P4:_ ★ безусловные (u1-u6) отделены от условных (c1-c5) и the_wall; ns_axiom_count явно — честный реестр.
-- **Classical counterpart.** Stating the NS results (unconditional u1-u6, conditional c1-c5, the wall, publication framing) is meta; NEW is only the explicit unconditional/conditional ledger + ns_axiom_count.
-- **Tags.** navier-stokes, ledger, wall, honest, synthesis
-
-**Lemmas (7):**
-
-| name | kind | role |
-|---|---|---|
-| `ns_u1..u6 ns_unconditional ns_c1..c5 ns_conditional the_wall closing_the_gap ns_axiom_count ns_synthesis_main` | Definition/Lemma | ★ безусловное vs условное vs стена, счёт аксиом June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities. |
-| `proved_conditional` | Theorem |  |
-| `not_proved_wall` | Theorem |  |
-| `gap_identified` | Theorem |  |
-| `main_results` | Theorem |  |
-| `combined_with_ym` | Theorem |  |
-| `novelty` | Theorem |  |
-
-**Key lemmas (deep):**
-
-- **`ns_conditional`** - ★ Честный реестр NS: безусловные результаты (энергия, 2D, Fatou, Galerkin) ОТДЕЛЕНЫ от условных (c1-c5) и the_wall; ns_axiom_count явно перечислен. Образец честности: что доказано безусловно vs где стена/аксиомы. _(navier-stokes, unconditional-conditional, wall, honest)_
-
-**Uniqueness - score 3 (synthesis+observation).** NS-реестр над Q: безусловные (u1-u6) vs условные (c1-c5) vs the_wall, с явным ns_axiom_count — честное разделение.
-> _Caveat:_ НЕ решение Millennium; ценность — машинно-точный честный реестр доказанного/условного/аксиом.
-
----
-
 ## #635 - `src/navier_stokes/NSProcessFinal.v` - score 2 (new-framing)
 
 **NS process final over Q: the P4 view**
@@ -1221,7 +1138,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 **Smooth initial data over Q**
 
 - **Topic.** Smooth/very-smooth initial data, finite energy/enstrophy, smooth in the region (high modes), rescaling puts in region, smooth stays smooth.
-- **Role.** NS (smooth initial data). June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms). By the code on 2026-12-26: imports analysis.GridFunction, EnergyEstimate, GalerkinSystem, InvariantRegion and TriadicInteraction.
+- **Role.** NS (smooth initial data). June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms). By the code on 2026-12-26: imports analysis.GridFunction, EnergyEstimate, GalerkinSystem, InvariantRegion and TriadicInteraction. By the code on 2027-01-01: NSComplete.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.InvariantRegion
 - **E/R/R.** _Elements:_ гладкие начальные данные; область. _Roles:_ гладкие данные как роль (вход в область). _Rules:_ rescaling_puts_in_region; smooth_stays_smooth. _P4:_ гладкие данные конечно-энергичны, входят в область над Q (Element).
@@ -1266,7 +1183,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 **Transient closure over Q (the conditional chain)**
 
 - **Topic.** Smooth data enter the region (step1_smooth_enters_region), step3_per_mode_bound, step4_bootstrap, the collection regularity_chain, the number enstrophy_bound_in_region and its positivity. That a trajectory stays in the region is not proved here. Twelve statements that repeated a premise, stated the sign of a number, unfolded a definition or repeated another statement were removed on 2026-12-24.
-- **Role.** NS (transient closure, conditional). June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms). By the code on 2026-12-26: imports analysis.GridFunction, EnergyEstimate, EnstrophyConvergence, GalerkinSystem, InvariantRegion, PerModeBound, SmoothInitialData and TriadicInteraction.
+- **Role.** NS (transient closure, conditional). June 2026 wave-4 vacuity rollback: smooth_stays_smooth carried a vacuous True-conjunct standing for unproven all-time regularity -> dropped; conclusion = entry into invariant region; all-time chain honestly deferred to ResolutionRegularity/NSComplete (conditional on NS-wall axioms). By the code on 2026-12-26: imports analysis.GridFunction, EnergyEstimate, EnstrophyConvergence, GalerkinSystem, InvariantRegion, PerModeBound, SmoothInitialData and TriadicInteraction. By the code on 2027-01-01: NSComplete.v, named in this record, was removed from the repository on 2027-01-01 with the physics branch.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData
 - **E/R/R.** _Elements:_ 7-шаговая цепь регулярности. _Roles:_ замыкание переходного процесса как роль. _Rules:_ step1_smooth_enters_region; regularity_chain. _P4:_ 7-шаговая цепь даёт гладкость на все времена над Q (УСЛОВНО).
@@ -1365,45 +1282,6 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 **Uniqueness - score 2 (methods).** Триадная связь над Q (демпфирование > форсинг, steady state) — но на ПОСТУЛИРОВАННОЙ load-bearing оценке B_coeff_bounded.
 > _Caveat:_ ★ Несёт 3 допущения: B_coeff_bounded (LOAD-BEARING — вся NS-регулярность conditional на ней), C_B_positive (harmless), C_B (parameter). axioms=3. Это линчпин условности NS.
-
----
-
-## #644 - `src/navier_stokes/TwoMillennium.v` - score 2 (synthesis+observation)
-
-**Two Millennium over Q: YM + NS unified**
-
-- **Topic.** The YM key (gap positive, integer minimum), the NS key (amplitude positive, induction step), both elementary, the unified framework, both number theory.
-- **Role.** NS+YM (two-Millennium unification). By the code on 2026-12-26: imports 14 files, among them analysis.GridFunction, gauge.Continuum3DSynthesis, gauge.DimensionLadder, gauge.StripSpectrum, gauge.StripSynthesis, EnergyEstimate.
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa; ToS: analysis.GridFunction; ToS: navier_stokes.GalerkinSystem; ToS: navier_stokes.EnergyEstimate; ToS: navier_stokes.TriadicInteraction; ToS: navier_stokes.PerModeBound; ToS: navier_stokes.EnstrophyConvergence; ToS: navier_stokes.InvariantRegion; ToS: navier_stokes.SmoothInitialData; ToS: navier_stokes.TransientClosure; ToS: navier_stokes.FullRegularity; ToS: gauge.StripSpectrum; ToS: gauge.StripSynthesis; ToS: gauge.DimensionLadder; ToS: gauge.Continuum3DSynthesis
-- **E/R/R.** _Elements:_ два ключевых неравенства (YM gap, NS amplitude). _Roles:_ объединение двух Millennium как роль. _Rules:_ yang_mills_key; navier_stokes_key; both_number_theory. _P4:_ YM и NS сведены к двум элементарным неравенствам над Q (Element); оба УСЛОВНЫ.
-- **Classical counterpart.** Unifying YM (gap) and NS (regularity) under two key inequalities (both 'number theory', both elementary) is the project's framing; NEW: only the unified two-inequality view.
-- **Tags.** navier-stokes, two-millennium, unification, synthesis
-
-**Lemmas (13):**
-
-| name | kind | role |
-|---|---|---|
-| `yang_mills_key yang_mills_gap_positive navier_stokes_key both_elementary unified_framework both_number_theory two_millennium_main` | Theorem | два ключевых неравенства, объединение |
-| `navier_stokes_amplitude_positive` | Theorem |  |
-| `ym_integer_minimum` | Theorem |  |
-| `ns_induction_step` | Theorem |  |
-| `ym_dimension_ladder` | Theorem |  |
-| `ns_regularity_chain` | Theorem |  |
-| `process_view` | Theorem |  |
-| `the_final_numbers` | Theorem |  |
-| `ym_gap_hierarchy` | Theorem |  |
-| `ns_enstrophy_convergence` | Theorem |  |
-| `ns_bootstrap` | Theorem |  |
-| `ns_enstrophy_bound` | Theorem |  |
-| `gap_and_bound` | Theorem |  |
-
-**Key lemmas (deep):**
-
-- **`unified_framework`** - YM (gap) и NS (regularity) сведены к ДВУМ элементарным неравенствам (оба 'теория чисел') над Q. Объединяющая рамка проекта; оба результата УСЛОВНЫ (YM gap для конкретной решётки, NS на B_coeff_bounded). _(two-millennium, YM, NS, unification)_
-
-**Uniqueness - score 2 (synthesis+observation).** YM+NS объединены под двумя элементарными неравенствами над Q ('оба теория чисел').
-> _Caveat:_ Объединяющая рамка; оба результата условны/над-брендированы (YM gap, NS на B_coeff_bounded).
 
 ---
 

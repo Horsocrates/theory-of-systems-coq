@@ -20,8 +20,8 @@
                                   flat domain does not fix the rule (the physics).
 
     What stays behind the wall (sharper): the RULE — which potential resolves to which value, with
-    what statistics (Born |psi|^2, the dynamics) — is physics, cited (MeasurementProcess.v /
-    BornRule.v), not appropriated.  Only the FRAME (the flat-domain resolution) is structural.
+    what statistics (Born |psi|^2, the dynamics) — is physics, cited (MeasurementProcess.v (removed on 2027-01-01) /
+    BornRule.v (removed on 2027-01-01)), not appropriated.  Only the FRAME (the flat-domain resolution) is structural.
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):

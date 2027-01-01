@@ -24,8 +24,8 @@
     HONEST FRAME (the derivation is emphatic): we do NOT derive QM.  We read the classical/quantum
     CONNECTION as tieredness of rules — a structural skeleton (potential/trace tiers + an
     irreversible presentation boundary), with NO amplitudes, NO Born rule, NO Hilbert space.  The
-    machine-checked physics pieces — measurement-as-process (physics/MeasurementProcess.v), the
-    Born rule (BornRule.v), Bell–Tsirelson (stdlib/BellTsirelson.v), recording-from-P4
+    machine-checked physics pieces — measurement-as-process (physics/MeasurementProcess.v (removed on 2027-01-01)), the
+    Born rule (BornRule.v (removed on 2027-01-01)), Bell–Tsirelson (stdlib/BellTsirelson.v), recording-from-P4
     (foundation/RecordingFromP4.v) — are CITED repository anchors, not appropriated here.  "Each
     tier has its own laws" does NOT relativize logic: the five laws are universal as the determinacy
     conditions of ANY tier.

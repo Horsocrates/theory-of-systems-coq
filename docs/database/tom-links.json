@@ -6143,7 +6143,7 @@
   "checked": "2026-12-01",
   "note": "Для всякого рационального t это теорема param_on_circle : forall t : Q, on_circle (px t) (py t) (:89), где px t = (1 - t*t)/(1 + t*t), py t = (2*t)/(1 + t*t). Страница её не называет, а называет лемму о целом t — см. запись стр. 179. Closed under the global context.",
   "lines": [],
-  "file_sha": "59529ba47d0955ed5c3d80ea61b32bb5e2e896e2"
+  "file_sha": "afa6d2ae4c8aff5dc563fb12c641b342602e4359"
  },
  {
   "batch": "audit-part-12",
@@ -50033,7 +50033,7 @@
   "lines": [
    285
   ],
-  "file_sha": "97834b981caf44fd47290655a2d5d1787f2b06d9"
+  "file_sha": "f920d81c6519acf4d10d7e93fa0fa07974101516"
  },
  {
   "batch": "audit-part-08",
@@ -50054,7 +50054,7 @@
   "lines": [
    285
   ],
-  "file_sha": "97834b981caf44fd47290655a2d5d1787f2b06d9"
+  "file_sha": "f920d81c6519acf4d10d7e93fa0fa07974101516"
  },
  {
   "batch": "audit-part-08",
@@ -50366,7 +50366,7 @@
    285
   ],
   "auto": true,
-  "file_sha": "97834b981caf44fd47290655a2d5d1787f2b06d9"
+  "file_sha": "f920d81c6519acf4d10d7e93fa0fa07974101516"
  },
  {
   "batch": "audit-part-08",
@@ -73251,7 +73251,7 @@
    412
   ],
   "auto": true,
-  "file_sha": "59529ba47d0955ed5c3d80ea61b32bb5e2e896e2"
+  "file_sha": "afa6d2ae4c8aff5dc563fb12c641b342602e4359"
  },
  {
   "batch": "audit-part-07",
@@ -73333,7 +73333,7 @@
   "checked": "2026-11-15",
   "note": "three_four_five_is_param_half (:104): px (1#2) == 3#5 /\\ py (1#2) == 4#5, где px t = (1 − t²)/(1 + t²), py t = 2t/(1 + t²) (:82–83); param_on_circle (:89): всякое рациональное t даёт точку окружности. Closed under the global context.",
   "lines": [],
-  "file_sha": "59529ba47d0955ed5c3d80ea61b32bb5e2e896e2"
+  "file_sha": "afa6d2ae4c8aff5dc563fb12c641b342602e4359"
  },
  {
   "batch": "audit-part-07",
@@ -76639,7 +76639,7 @@
    265
   ],
   "auto": true,
-  "file_sha": "0d49e321ae205c19507c07bcfddb8b3c50e0a7b8"
+  "file_sha": "9f3e2c51e7101b72dea48b2a4623d1b1f703184f"
  },
  {
   "batch": "audit-part-07",
@@ -85408,7 +85408,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Файл есть (апрель 2026; 13 Qed, в шапке — 12). В нём своё определение wave_step (:25): за краем сетки стоит нуль, а не циклический сосед; внутри сетки (0 < v < N-1) оно совпадает с wave_step главы, на краю отличается (Check.v, wave_step_defs_agree_interior, wave_step_defs_differ_boundary). Все 13 лемм — вычисления на цепочке из четырёх узлов; Closed under the global context.",
-  "file_sha": "6e41ec45ef7992c7bd54593914de170a46d85694"
+  "file_sha": "1393ea1fa569e94675407d4a119e7ce1734a8d41"
  },
  {
   "batch": "audit-part-09",
@@ -88861,7 +88861,7 @@
    170
   ],
   "auto": true,
-  "file_sha": "0aa6ae887e3ddc44de2b1a316e3011b0f28ca857"
+  "file_sha": "e9000fcae74c66115a4992e6d1cdde65e09963b2"
  },
  {
   "batch": "audit-part-09",
@@ -96718,7 +96718,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a129c1bd17f16fed97a4872a3a1e4703fa173d58"
+  "file_sha": "1211ecc3c83209a257447ec219c3bd03b07f7853"
  },
  {
   "batch": "audit-part-11",
@@ -96760,7 +96760,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a129c1bd17f16fed97a4872a3a1e4703fa173d58"
+  "file_sha": "1211ecc3c83209a257447ec219c3bd03b07f7853"
  },
  {
   "batch": "audit-part-11",
@@ -96781,7 +96781,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a129c1bd17f16fed97a4872a3a1e4703fa173d58"
+  "file_sha": "1211ecc3c83209a257447ec219c3bd03b07f7853"
  },
  {
   "batch": "audit-part-11",
@@ -96802,7 +96802,7 @@
   "lines": [
    182
   ],
-  "file_sha": "a129c1bd17f16fed97a4872a3a1e4703fa173d58"
+  "file_sha": "1211ecc3c83209a257447ec219c3bd03b07f7853"
  },
  {
   "batch": "audit-part-11",
@@ -96901,7 +96901,7 @@
   "verdict": "ok",
   "checked": "2026-11-23",
   "note": "Число верно: 11 строк Qed (grep). Строк Axiom, Parameter, Admitted нет; все утверждения файла — Closed under the global context. Об окружности см. следующую запись.",
-  "file_sha": "a129c1bd17f16fed97a4872a3a1e4703fa173d58"
+  "file_sha": "1211ecc3c83209a257447ec219c3bd03b07f7853"
  },
  {
   "batch": "audit-part-11",
@@ -99625,7 +99625,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Файл есть (17 Qed; в шапке — 25). В нём: две леммы о сторонах канонического различения (рефлексивность), distinction_asymmetric (P <> ~P), константы mark/unmark, пара distinction_order. Сама запись Distinction относительно перестановки сторон симметрична (заметки, сомнительное место 2).",
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -99644,7 +99644,7 @@
   "checked": "2026-11-13",
   "note": "positive_is_given : forall P, positive (distinction_of P) = P (AsymmetricDistinction.v:51) — рефлексивность по определению distinction_of; Closed under the global context (само distinction_of стоит на Classical_Prop.classic). Блок совпадает. Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive).",
   "lines": [],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -99663,7 +99663,7 @@
   "checked": "2026-11-13",
   "note": "negative_depends_on_positive : forall P, negative (distinction_of P) = (~P) (AsymmetricDistinction.v:47), рефлексивность; Closed. Утверждение о каноническом построении distinction_of; для произвольной записи стороны определяют друг друга взаимно: sides_codetermined (DistinctionCoDefinition.v:85, Closed). Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive).",
   "lines": [],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -99688,7 +99688,7 @@
    308,
    1952
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -99713,7 +99713,7 @@
    308,
    1952
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -99776,7 +99776,7 @@
   "lines": [
    277
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -99929,7 +99929,7 @@
    308,
    1952
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -99950,7 +99950,7 @@
   "lines": [
    341
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -99971,7 +99971,7 @@
   "lines": [
    1953
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -99992,7 +99992,7 @@
   "lines": [
    1953
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -100011,7 +100011,7 @@
   "checked": "2026-11-13",
   "note": "swap_changes_positive : forall P, positive (swap_distinction (distinction_of P)) = (~P) (AsymmetricDistinction.v:77, Closed). Положительные стороны переставленного различения и distinction_of (~P) совпадают; отрицательные — P и ~~P — равносильны ценой classic, равенства пропозиций нет (Check.v, swap_vs_distinction_of_neg). Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive).",
   "lines": [],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -100032,7 +100032,7 @@
   "lines": [
    369
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -100053,7 +100053,7 @@
   "lines": [
    369
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -100072,7 +100072,7 @@
   "checked": "2026-11-13",
   "note": "AsymmetricDistinction.v:173; доказательство — exact (exhaustive D), проекция поля записи. Closed under the global context.",
   "lines": [],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -100091,7 +100091,7 @@
   "checked": "2026-11-13",
   "note": "before_after_exclusive : forall D, ~ (before D /\\ after D) (AsymmetricDistinction.v:169) — exact (exclusive D). Обе теоремы — проекции полей записи под новыми именами, Closed under the global context; страница говорит это («которыми они и являются»).",
   "lines": [],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -100109,7 +100109,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Комментарий в начале файла (стр. 34–35): «structural asymmetry propagates to matter/antimatter (η > 0), time (arrow), counting (1 before 0)». Это комментарий, не теорема; страница говорит «отмечает» и оставляет связи физике.",
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -100594,7 +100594,7 @@
   "lines": [
    585
   ],
-  "file_sha": "624e7e6f9561283d2dfe7694ba49fb0fad2b2b7c"
+  "file_sha": "cc600ad0f9d6b8edcfb62435eb06319f8fe05cf2"
  },
  {
   "batch": "audit-part-02",
@@ -100616,7 +100616,7 @@
    586
   ],
   "auto": true,
-  "file_sha": "624e7e6f9561283d2dfe7694ba49fb0fad2b2b7c"
+  "file_sha": "cc600ad0f9d6b8edcfb62435eb06319f8fe05cf2"
  },
  {
   "batch": "audit-part-02",
@@ -100901,7 +100901,7 @@
   "checked": "2026-11-13",
   "note": "Theorem one_precedes_zero_in_distinction : fst distinction_order = 1%nat /\\ snd distinction_order = 0%nat. Proof. split; reflexivity. Qed. (AsymmetricDistinction.v:128), Closed. Теорема читает компоненты пары-константы; страница называет объект парой. Блок отличается пометками %nat; дословный текст блока в окружении файла не собирается (CheckBlock.v).",
   "lines": [],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -101857,7 +101857,7 @@
    1853,
    1952
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -101972,7 +101972,7 @@
    1853,
    1952
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -102092,7 +102092,7 @@
    1936
   ],
   "auto": true,
-  "file_sha": "96bc349fb54b6dd910b86112512e03bfc6a6a33c"
+  "file_sha": "2ac9fce5e3ff3d57afb48a365bde586a1a3348ba"
  },
  {
   "batch": "audit-part-02",
@@ -102232,7 +102232,7 @@
    308,
    1952
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -102359,7 +102359,7 @@
   "lines": [
    1953
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -102466,7 +102466,7 @@
   "lines": [
    1953
   ],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-02",
@@ -102638,7 +102638,7 @@
   "checked": "2026-11-13",
   "note": "Сноска 15. AsymmetricDistinction.v:128: fst distinction_order = 1 /\\ snd distinction_order = 0, Closed under the global context — в названном файле; по содержанию это запись пары (1, 0), см. запись стр. 1812.",
   "lines": [],
-  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
+  "file_sha": "5a89b20e4e9b137acfae1ed5a00b2d9cb70664ee"
  },
  {
   "batch": "audit-part-06",
@@ -108142,7 +108142,7 @@
    173
   ],
   "auto": true,
-  "file_sha": "47208a0ae749b76a1c442fa9cec0a65e20e14e9d"
+  "file_sha": "2ccfef568f2950128589b73acda0dcefaa02501a"
  },
  {
   "batch": "audit-part-11",
@@ -108848,7 +108848,7 @@
   "lines": [
    173
   ],
-  "file_sha": "47208a0ae749b76a1c442fa9cec0a65e20e14e9d"
+  "file_sha": "2ccfef568f2950128589b73acda0dcefaa02501a"
  },
  {
   "batch": "audit-part-11",
@@ -108890,7 +108890,7 @@
   "lines": [
    173
   ],
-  "file_sha": "47208a0ae749b76a1c442fa9cec0a65e20e14e9d"
+  "file_sha": "2ccfef568f2950128589b73acda0dcefaa02501a"
  },
  {
   "batch": "audit-part-11",
@@ -108933,7 +108933,7 @@
    173
   ],
   "auto": true,
-  "file_sha": "47208a0ae749b76a1c442fa9cec0a65e20e14e9d"
+  "file_sha": "2ccfef568f2950128589b73acda0dcefaa02501a"
  },
  {
   "batch": "audit-part-11",
@@ -121411,7 +121411,7 @@
    1081
   ],
   "auto": true,
-  "file_sha": "a129c1bd17f16fed97a4872a3a1e4703fa173d58"
+  "file_sha": "1211ecc3c83209a257447ec219c3bd03b07f7853"
  },
  {
   "batch": "audit-part-03",
@@ -171978,7 +171978,7 @@
    226
   ],
   "auto": true,
-  "file_sha": "dbf42e3a1764646adb63abc863ee38714841e67e"
+  "file_sha": "cb5a1b308cc8a9859eccc2068e1e3107991326d9"
  },
  {
   "batch": "audit-part-14",
@@ -179692,7 +179692,7 @@
    163
   ],
   "auto": true,
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -180021,7 +180021,7 @@
   "lines": [
    128
   ],
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -180042,7 +180042,7 @@
   "lines": [
    132
   ],
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -180258,7 +180258,7 @@
   "lines": [
    163
   ],
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -180280,7 +180280,7 @@
    132
   ],
   "auto": true,
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -180302,7 +180302,7 @@
    61
   ],
   "auto": true,
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -180980,7 +180980,7 @@
    167,
    171
   ],
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -181043,7 +181043,7 @@
   "lines": [
    163
   ],
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -181173,7 +181173,7 @@
    165
   ],
   "auto": true,
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -181268,7 +181268,7 @@
   "lines": [
    163
   ],
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -181421,7 +181421,7 @@
   "lines": [
    165
   ],
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -181464,7 +181464,7 @@
    182,
    182
   ],
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -181552,7 +181552,7 @@
    167
   ],
   "auto": true,
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -181617,7 +181617,7 @@
    182,
    182
   ],
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -181748,7 +181748,7 @@
   "lines": [
    183
   ],
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -181877,7 +181877,7 @@
   "lines": [
    183
   ],
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -181920,7 +181920,7 @@
   "lines": [
    183
   ],
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -181942,7 +181942,7 @@
    183
   ],
   "auto": true,
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -182092,7 +182092,7 @@
    183
   ],
   "auto": true,
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -182220,7 +182220,7 @@
    167
   ],
   "auto": true,
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -182306,7 +182306,7 @@
    167
   ],
   "auto": true,
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -183329,7 +183329,7 @@
   "lines": [
    171
   ],
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -183371,7 +183371,7 @@
   "lines": [
    171
   ],
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -183972,7 +183972,7 @@
   "lines": [
    166
   ],
-  "file_sha": "36d36b79864c45907a40457f8b5f891edf638cd9"
+  "file_sha": "61a2e171e540434b363f7db152362fad2fb2fee0"
  },
  {
   "batch": "audit-part-15",
@@ -184059,7 +184059,7 @@
    166
   ],
   "auto": true,
-  "file_sha": "36d36b79864c45907a40457f8b5f891edf638cd9"
+  "file_sha": "61a2e171e540434b363f7db152362fad2fb2fee0"
  },
  {
   "batch": "audit-part-15",
@@ -184101,7 +184101,7 @@
   "lines": [
    166
   ],
-  "file_sha": "36d36b79864c45907a40457f8b5f891edf638cd9"
+  "file_sha": "61a2e171e540434b363f7db152362fad2fb2fee0"
  },
  {
   "batch": "audit-part-15",
@@ -184774,7 +184774,7 @@
   "lines": [
    185
   ],
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-15",
@@ -185488,7 +185488,7 @@
    188
   ],
   "auto": true,
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -185531,7 +185531,7 @@
   "lines": [
    188
   ],
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-15",
@@ -194419,7 +194419,7 @@
   "lines": [
    137
   ],
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194462,7 +194462,7 @@
    137
   ],
   "auto": true,
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194483,7 +194483,7 @@
   "lines": [
    137
   ],
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194571,7 +194571,7 @@
    138
   ],
   "auto": true,
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194614,7 +194614,7 @@
   "lines": [
    137
   ],
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194635,7 +194635,7 @@
   "lines": [
    137
   ],
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194657,7 +194657,7 @@
    137
   ],
   "auto": true,
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194678,7 +194678,7 @@
   "lines": [
    137
   ],
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194699,7 +194699,7 @@
   "lines": [
    137
   ],
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194720,7 +194720,7 @@
   "lines": [
    137
   ],
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194741,7 +194741,7 @@
   "lines": [
    137
   ],
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194826,7 +194826,7 @@
   "lines": [
    138
   ],
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194913,7 +194913,7 @@
    138
   ],
   "auto": true,
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -194976,7 +194976,7 @@
   "lines": [
    138
   ],
-  "file_sha": "8bf8d0aa8bfb92d8efba936a4c292775d81a6179"
+  "file_sha": "0de05dd5880b796e43d282b84f7f9498b7a8e24a"
  },
  {
   "batch": "audit-part-17",
@@ -196584,7 +196584,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 126,
-  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из четырёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0",
+  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из четырёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0",
   "theorem": "graph_laplacian",
   "file": "src/stdlib/GraphLaplacian.v",
   "file_line": 31,
@@ -196690,9 +196690,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 126,
-  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — д",
+  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/GraphLaplacianGeneral.v`, 18 `Qed`) — д",
   "theorem": "laplacian_is_degree_minus_adjacency",
-  "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+  "file": "src/stdlib/GraphLaplacianGeneral.v",
   "file_line": 52,
   "file_num": 2217,
   "kind": "Theorem",
@@ -196711,9 +196711,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 126,
-  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из четырёх верши",
+  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из четырёх верши",
   "theorem": "laplacian_row_sum_zero",
-  "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+  "file": "src/stdlib/GraphLaplacianGeneral.v",
   "file_line": 116,
   "file_num": 2217,
   "kind": "Theorem",
@@ -196732,9 +196732,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 126,
-  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного гр",
+  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного гр",
   "theorem": "laplacian_symmetric",
-  "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+  "file": "src/stdlib/GraphLaplacianGeneral.v",
   "file_line": 66,
   "file_num": 2217,
   "kind": "Theorem",
@@ -196753,9 +196753,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 126,
-  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из четырёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0",
+  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из четырёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0",
   "theorem": null,
-  "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+  "file": "src/stdlib/GraphLaplacianGeneral.v",
   "file_line": null,
   "file_num": 2217,
   "kind": "файл",
@@ -196776,7 +196776,7 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 126,
-  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из четырёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0",
+  "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из четырёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0",
   "theorem": null,
   "file": "src/stdlib/GraphLaplacian.v",
   "file_line": null,
@@ -196799,9 +196799,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 127,
-  "claim": " разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`). Машинно проверено, 0 аксиом.",
+  "claim": " разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `src/stdlib/GraphLaplacianGeneral.v`, 18 `Qed`). Машинно проверено, 0 аксиом.",
   "theorem": "connected_iff_only_constants",
-  "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+  "file": "src/stdlib/GraphLaplacianGeneral.v",
   "file_line": 238,
   "file_num": 2217,
   "kind": "Theorem",
@@ -196820,9 +196820,9 @@
   "batch": "audit-part-17",
   "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
   "line": 127,
-  "claim": "[^4]: `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `src/stdlib/graph/GraphLaplacianGenera",
+  "claim": "[^4]: `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `src/stdlib/GraphLaplacianGenera",
   "theorem": "eigenvalues_are_nonnegative",
-  "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+  "file": "src/stdlib/GraphLaplacianGeneral.v",
   "file_line": 153,
   "file_num": 2217,
   "kind": "Theorem",
@@ -196832,6 +196832,48 @@
   "verdict": "ok",
   "checked": "2026-12-15",
   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:153): Theorem eigenvalues_are_nonnegative : forall lam x, (forall i, In i (g_nodes g) -> apply_laplacian g x i == lam * x i) -> (exists i, In i (g_nodes g) /\\ ~ x i == 0) -> 0 <= lam. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом.",
+  "lines": [
+   127
+  ],
+  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
+ },
+ {
+  "batch": "audit-part-17",
+  "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
+  "line": 127,
+  "claim": "[^4]: `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_const",
+  "theorem": "laplacian_energy",
+  "file": "src/stdlib/GraphLaplacianGeneral.v",
+  "file_line": 135,
+  "file_num": 2217,
+  "kind": "Theorem",
+  "statement": "Theorem laplacian_energy : forall x, energy x == lsum (fun e => (x (fst e) - x (snd e)) * (x (fst e) - x (snd e))) (g_edges g).",
+  "assumptions": "Closed under the global context",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-12-15",
+  "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:135): Theorem laplacian_energy : forall x, energy x == lsum (fun e => (x (fst e) - x (snd e)) * (x (fst e) - x (snd e))) (g_edges g). По компилятору: замкнуто (Closed under the global context).",
+  "lines": [
+   127
+  ],
+  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
+ },
+ {
+  "batch": "audit-part-17",
+  "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
+  "line": 127,
+  "claim": " `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `src/stdlib/GraphLaplacianGeneral.v`, 18 `Qed`). Машинно проверено, ",
+  "theorem": "zero_energy_is_constant_on_parts",
+  "file": "src/stdlib/GraphLaplacianGeneral.v",
+  "file_line": 179,
+  "file_num": 2217,
+  "kind": "Theorem",
+  "statement": "Theorem zero_energy_is_constant_on_parts : forall x, energy x == 0 <-> forall u v, joined u v -> x u == x v.",
+  "assumptions": "Closed under the global context",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-12-15",
+  "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:179): Theorem zero_energy_is_constant_on_parts : forall x, energy x == 0 <-> forall u v, joined u v -> x u == x v. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом.",
   "lines": [
    127
   ],
@@ -197368,7 +197410,7 @@
    124
   ],
   "auto": true,
-  "file_sha": "a1a3f8f799a26bba54a428bc5c4fc988e6b0a8ab"
+  "file_sha": "b6a05918cd475dfde99d1a78113a47ebceb89a64"
  },
  {
   "batch": "audit-part-17",
@@ -197560,7 +197602,7 @@
   "lines": [
    124
   ],
-  "file_sha": "a1a3f8f799a26bba54a428bc5c4fc988e6b0a8ab"
+  "file_sha": "b6a05918cd475dfde99d1a78113a47ebceb89a64"
  },
  {
   "batch": "audit-part-17",
@@ -198730,48 +198772,6 @@
    193
   ],
   "file_sha": "249407f7763b71e2092f10395dc6939ccc4af39b"
- },
- {
-  "batch": "audit-part-17",
-  "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
-  "line": 127,
-  "claim": "[^4]: `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_const",
-  "theorem": "laplacian_energy",
-  "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
-  "file_line": 135,
-  "file_num": 2217,
-  "kind": "Theorem",
-  "statement": "Theorem laplacian_energy : forall x, energy x == lsum (fun e => (x (fst e) - x (snd e)) * (x (fst e) - x (snd e))) (g_edges g).",
-  "assumptions": "Closed under the global context",
-  "page_price": "0 аксиом",
-  "verdict": "ok",
-  "checked": "2026-12-15",
-  "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:135): Theorem laplacian_energy : forall x, energy x == lsum (fun e => (x (fst e) - x (snd e)) * (x (fst e) - x (snd e))) (g_edges g). По компилятору: замкнуто (Closed under the global context).",
-  "lines": [
-   127
-  ],
-  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
- },
- {
-  "batch": "audit-part-17",
-  "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
-  "line": 127,
-  "claim": " `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`). Машинно проверено, ",
-  "theorem": "zero_energy_is_constant_on_parts",
-  "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
-  "file_line": 179,
-  "file_num": 2217,
-  "kind": "Theorem",
-  "statement": "Theorem zero_energy_is_constant_on_parts : forall x, energy x == 0 <-> forall u v, joined u v -> x u == x v.",
-  "assumptions": "Closed under the global context",
-  "page_price": "0 аксиом",
-  "verdict": "ok",
-  "checked": "2026-12-15",
-  "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:179): Theorem zero_energy_is_constant_on_parts : forall x, energy x == 0 <-> forall u v, joined u v -> x u == x v. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом.",
-  "lines": [
-   127
-  ],
-  "file_sha": "a05b81ea8a765a1040a6f174009dd20c9d879188"
  },
  {
   "batch": "audit-part-17",
@@ -203690,7 +203690,7 @@
    147
   ],
   "auto": true,
-  "file_sha": "3bcd8737160ca98fcf050489e9063df196ee3df9"
+  "file_sha": "dd63c32baa7892faa55c68bc4fa93ab3d9ef8d9e"
  },
  {
   "batch": "audit-part-18",
@@ -203819,7 +203819,7 @@
   "lines": [
    147
   ],
-  "file_sha": "3bcd8737160ca98fcf050489e9063df196ee3df9"
+  "file_sha": "dd63c32baa7892faa55c68bc4fa93ab3d9ef8d9e"
  },
  {
   "batch": "audit-part-18",
@@ -205013,7 +205013,7 @@
    222
   ],
   "auto": true,
-  "file_sha": "3bcd8737160ca98fcf050489e9063df196ee3df9"
+  "file_sha": "dd63c32baa7892faa55c68bc4fa93ab3d9ef8d9e"
  },
  {
   "batch": "audit-part-18",
@@ -205105,7 +205105,7 @@
   "lines": [
    219
   ],
-  "file_sha": "3bcd8737160ca98fcf050489e9063df196ee3df9"
+  "file_sha": "dd63c32baa7892faa55c68bc4fa93ab3d9ef8d9e"
  },
  {
   "batch": "audit-part-18",
@@ -205215,7 +205215,7 @@
   "lines": [
    220
   ],
-  "file_sha": "6cb4cbb3fe656f16e923cf4813725044ef63cec1"
+  "file_sha": "79d4b58c4ee38b5771a1dd03a8fefa46de27f9fc"
  },
  {
   "batch": "audit-part-18",
@@ -205236,7 +205236,7 @@
   "lines": [
    220
   ],
-  "file_sha": "3bcd8737160ca98fcf050489e9063df196ee3df9"
+  "file_sha": "dd63c32baa7892faa55c68bc4fa93ab3d9ef8d9e"
  },
  {
   "batch": "audit-part-18",
@@ -205496,7 +205496,7 @@
   "lines": [
    221
   ],
-  "file_sha": "3bcd8737160ca98fcf050489e9063df196ee3df9"
+  "file_sha": "dd63c32baa7892faa55c68bc4fa93ab3d9ef8d9e"
  },
  {
   "batch": "audit-part-18",
@@ -205517,7 +205517,7 @@
   "lines": [
    222
   ],
-  "file_sha": "3bcd8737160ca98fcf050489e9063df196ee3df9"
+  "file_sha": "dd63c32baa7892faa55c68bc4fa93ab3d9ef8d9e"
  },
  {
   "batch": "audit-part-18",
@@ -218262,7 +218262,7 @@
   "lines": [
    207
   ],
-  "file_sha": "a469dda099e2ddfcb2f848183347b6027d5f741f"
+  "file_sha": "3a3c422f7c4209e59679df6eec48ae70538daad6"
  },
  {
   "batch": "audit-part-20",
@@ -218348,7 +218348,7 @@
    207
   ],
   "auto": true,
-  "file_sha": "a469dda099e2ddfcb2f848183347b6027d5f741f"
+  "file_sha": "3a3c422f7c4209e59679df6eec48ae70538daad6"
  },
  {
   "batch": "audit-part-20",
@@ -219848,7 +219848,7 @@
    139
   ],
   "auto": true,
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-20",
@@ -220273,7 +220273,7 @@
    137
   ],
   "auto": true,
-  "file_sha": "e63812843a8d91c86e130eab72dfb14fc8f02fa5"
+  "file_sha": "41dcc81e44239205d66072d598b412726d534f75"
  },
  {
   "batch": "audit-part-20",
@@ -220862,7 +220862,7 @@
   "lines": [
    254
   ],
-  "file_sha": "8cddec13d78041b37c79114e2ae946d3062af55b"
+  "file_sha": "70c1037fdb9b64df849fe6eeda67d741346d0e92"
  },
  {
   "batch": "audit-part-20",

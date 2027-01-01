@@ -153,7 +153,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Demonstration 2 — the ISOTOPE SHIFT: 3 independent masses, 0 tuned     *)
 (* ===================================================================== *)
 
-(** RydbergIsotopeShift.v audited: its leaves are 3 mass ratios (m_p,m_d,m_t / m_e), each MEASURED
+(** RydbergIsotopeShift.v (removed on 2027-01-01) audited: its leaves are 3 mass ratios (m_p,m_d,m_t / m_e), each MEASURED
     in mass spectrometry — an independent experiment; NOTHING is tuned to spectroscopy.  It matches
     2 independent spectroscopic data points (the H/D and H/T shifts) via the un-tuned reduced-mass
     law.  Derived (n_gaps = 0), surplus 2 — but NOT fully first-principles (it consumes 3

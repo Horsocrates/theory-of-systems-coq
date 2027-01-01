@@ -112,7 +112,7 @@ Lemma equilateral_edge : forall ell Hpos e,
 Proof. reflexivity. Qed.
 
 (** Volume of equilateral 4-simplex, as defined here: (1/68) * ell^4 *)
-(** (The regular 4-simplex has sqrt(5)/96 * ell^4, about (1/43) * ell^4; 1/68 is about sqrt(2)/96: ProcessQuotedNumbers.v, simplex_factor_squares) *)
+(** (The regular 4-simplex has sqrt(5)/96 * ell^4, about (1/43) * ell^4; 1/68 is about sqrt(2)/96: ProcessQuotedNumbers.v (removed on 2027-01-01), simplex_factor_squares) *)
 Definition simplex_volume (s : Simplex4D) : Q :=
   let ell := s4_edge_length s (0%nat,1%nat) in
   ell * ell * ell * ell / 68.

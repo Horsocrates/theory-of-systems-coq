@@ -14,7 +14,7 @@ From Stdlib Require Import Lqa.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  REPLICATE BESSEL INFRASTRUCTURE (from CharacterTransfer.v)          *)
+(*  REPLICATE BESSEL INFRASTRUCTURE (from CharacterTransfer.v (removed on 2027-01-01))          *)
 (* ================================================================== *)
 
 (** Replicated from SeriesConvergence.v *)
@@ -106,7 +106,7 @@ Qed.
 (*  TRANSFER EIGENVALUES AT HIGHER M                                    *)
 (* ================================================================== *)
 
-(** t0 at M=0 (beta=1): replicated from CharacterTransfer *)
+(** t0 at M=0 (beta=1): replicated from CharacterTransfer (removed on 2027-01-01) *)
 Lemma t0_M0 : transfer_eig_local 0 1 0 == 7 # 8.
 Proof. unfold transfer_eig_local, bessel_partial_local,
        bessel_term_local, fact_prod_local, fact_Q_local.

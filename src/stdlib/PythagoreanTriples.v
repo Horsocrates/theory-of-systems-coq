@@ -11,8 +11,8 @@
               circle points; tangent-addition t ⊕ s = (t+s)/(1−ts) is the group law
 
     PURPOSE. Until now the Pythagorean triples were AD HOC: 3-4-5 and 5-12-13 were
-    hard-coded in TimeDilation.v, NumericalPredictions.v, QubitThreeFormulas.v,
-    SHOThreeFormulas.v, GaugeFieldFromConnection.v, process_qm/HilbertAsProcess.v.
+    hard-coded in TimeDilation.v (removed on 2027-01-01), NumericalPredictions.v (removed on 2027-01-01), QubitThreeFormulas.v (removed on 2027-01-01),
+    SHOThreeFormulas.v (removed on 2027-01-01), GaugeFieldFromConnection.v (removed on 2027-01-01), process_qm/HilbertAsProcess.v (removed on 2027-01-01).
     Here they become DERIVED: each is an instance of the single parametrization
     `param`. The "magic" constant 3-4-5 is just t = 1/2; 5-12-13 is t = 1/5; and
     composing the t=1/2 and t=1/3 rotations lands exactly on the quarter-turn
