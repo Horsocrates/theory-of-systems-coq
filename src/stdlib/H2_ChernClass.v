@@ -3,7 +3,7 @@
     Elements: angular deficit, Chern number, valence
     Roles:    c_1 -> TopologicalCharge, deficit -> Curvature
     Rules:    chern_1 = deficit/(2*pi_approx); for the two typed-in lists the sum equals chi
-    Status:   connected to H1_IndexTheorem + SimplicialHomology
+    Status:   connected to H1_IndexTheorem (removed on 2027-01-01) + SimplicialHomology
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

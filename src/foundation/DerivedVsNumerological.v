@@ -4,7 +4,7 @@
        Surveying the repo: the 3 and the 13 of sin²θ_W come from an independent DOF counting
        (WeinbergAngleDerivation.v / ThetaFromL2L3.v), but 5/16 is NOWHERE derived as a neutrino quantity —
        it appears only unrelatedly (a Dirac eigenvalue in DiracOnGraph.v, a Slater constant in
-       LithiumLattice.v, an RG gap).  So (5/16)³ ≈ 0.031 is a number that MATCHES, not a value that is FORCED.
+       LithiumLattice.v (removed on 2027-01-01), an RG gap).  So (5/16)³ ≈ 0.031 is a number that MATCHES, not a value that is FORCED.
 
     -- Why an un-forced match carries no information (the deflation) --
       The rationals are DENSE: for ANY target and ANY tolerance there is a rational match — so "some simple
@@ -25,7 +25,7 @@
       DOF route is rejected, the floor is 0.  Honest range: AT MOST 1 cleanly derived prediction.
 
     WHAT THE REPO HAS (surveyed): PhysicsDemarcation.v (H39: prediction/postdiction/reframing, 2 confirmed);
-    PredictionHonesty.v (the (5/16)³ number, asserted not derived); ProcessAccuracySummary.v /
+    PredictionHonesty.v (removed on 2027-01-01; the (5/16)³ number, asserted not derived); ProcessAccuracySummary.v /
     ProcessCouplingAnalysis.v (`(5#16)³ == 125#4096`, no derivation of 5/16); WeinbergAngleDerivation.v /
     ThetaFromL2L3.v (the 3/13 DOF route).  GAP: the derived-vs-numerological sub-distinction, the density
     deflation, and the honest downgrade of the count from 2 to 1.  This adds it, self-contained.

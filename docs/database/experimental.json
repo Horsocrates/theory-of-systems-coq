@@ -226,39 +226,6 @@
     "tags": ["lamb-shift", "honest", "negative-result", "atomic", "methods"]
   },
   {
-    "num": 145,
-    "path": "src/experimental/LithiumLattice.v",
-    "cluster": "experimental",
-    "classical_counterpart": "Lithium via Slater screening and an effective nuclear charge Z_eff is textbook atomic physics; here only a tiny Q instance.",
-    "title": "Lithium on a lattice: Slater screening and effective charge over Q",
-    "topic": "Z=3 lithium with Slater 1s screening, an inner-electron count, effective charge Z_eff, outer/inner/total energies (all negative) and a positive ionization energy.",
-    "role": "Atomic leaf (lithium). Self-contained (QArith).",
-    "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat"],
-    "err": {
-      "elements": "Z=3; экранирование Слейтера; эффективный заряд Z_eff.",
-      "roles": "экранирование = роль (уменьшает эффективный заряд внешнего электрона).",
-      "rules": "Z_effective_Li = Z − sigma; энергии отрицательны; ионизация положительна.",
-      "p4": "конечные оценки (Element); экранирование как простое правило."
-    },
-    "lemmas": [
-      {"name": "Z_Li/slater_1s_screen/n_inner_Li/sigma_Li/Z_effective_Li", "kind": "Definition", "role": "заряд, экранирование, Z_eff"},
-      {"name": "Z_eff_Li_value/_positive", "kind": "Lemma", "role": "значение Z_eff"},
-      {"name": "li_outer_energy/_value/li_inner_energy/_value/li_total_energy", "kind": "Definition/Lemma", "role": "энергии внешнего/внутреннего/всего"},
-      {"name": "li_inner_negative/li_outer_negative/li_ionization/_positive", "kind": "Lemma/Definition", "role": "знаки энергий, ионизация"}
-    ],
-    "key_lemmas": [
-      {"name": "Z_eff_Li_value", "analysis": "Эффективный заряд лития Z_eff = Z − sigma по Слейтеру — стандартная оценка экранирования над Q. Уникальности нет.", "tags": ["lithium", "screening", "z-eff"]}
-    ],
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Литий на Q-сетке: экранирование Слейтера, эффективный заряд, отрицательные энергии, положительная ионизация.",
-      "caveat": "Учебная модель экранирования; конечный Q-инстанс без нового содержания."
-    },
-    "tags": ["lithium", "screening", "atomic", "exposition"]
-  },
-  {
     "num": 146,
     "path": "src/experimental/TwoParticleLattice.v",
     "cluster": "experimental",

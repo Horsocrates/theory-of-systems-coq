@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**399 files / 5815 Qed.** Score distribution: s5=0 / s4=24 / s3=118 / s2=216 / s1=41 / s0=0
+**388 files / 5726 Qed.** Score distribution: s5=0 / s4=23 / s3=112 / s2=212 / s1=41 / s0=0
 
 ---
 
@@ -1268,34 +1268,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #211 - `src/foundation/DemarcationClosure.v` - score 2 (methods)
-
-**Demarcation closure over Q: ToS reaches rung 2, never fully forced (honest)**
-
-- **Topic.** A warrant strength and classifier, counts of rung-2/rung-3/numerology/falsified/non-empirical, genuine-confirmed, a warrant total, ToS never fully forced, ToS reaches rung 2, and the summit is rung 2.
-- **Role.** Honesty/demarcation meta leaf. By the code on 2026-12-26: imports DerivedVsNumerological, PhysicsDemarcation and SinThetaWDerivationStatus.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lia, List, Bool; ToS: foundation.PhysicsDemarcation; ToS: foundation.DerivedVsNumerological; ToS: foundation.SinThetaWDerivationStatus
-- **E/R/R.** _Elements:_ уровни обоснования (warrant rungs); счётчики. _Roles:_ демаркация = роль-классификатор; ToS достигает rung-2, не форсирована полностью. _Rules:_ tos_never_fully_forced; tos_summit_is_rung_2; count_numerology. _P4:_ конечная классификация (Element); ЧЕСТНО: ToS на rung-2, не полностью вынуждена (калибровка против over-claim).
-- **Classical counterpart.** No direct counterpart — an internal demarcation audit (Popper-flavoured warrant rungs) honestly classifying ToS claims and concluding 'ToS reaches rung 2, is never fully forced'.
-- **Tags.** foundation, honesty, demarcation, methods
-
-**Lemmas (2):**
-
-| name | kind | role |
-|---|---|---|
-| `Warrant/strength/warrant_of/warrant_eqb/count_warrant/count_rung2/_rung3/_numerology/_falsified/_nonempirical/genuine_confirmed/_eq/warrant_total` | Inductive/Definition/Lemma | уровни обоснования, счётчики |
-| `tos_never_fully_forced/tos_reaches_rung2/tos_summit_is_rung_2/demarcation_closure` | Lemma/Theorem | ★ ToS на rung-2, не полностью вынуждена |
-
-**Key lemmas (deep):**
-
-- **`tos_summit_is_rung_2`** - ЧЕСТНАЯ демаркация: классифицирует обоснования и заключает, что ToS достигает «rung 2», но НИКОГДА не вынуждена полностью (tos_never_fully_forced) — встроенная калибровка против over-claim, отделяющая подтверждённое от нумерологии. _(honesty, demarcation, warrant, calibration)_
-
-**Uniqueness - score 2 (methods).** Демаркационное закрытие над Q: ToS достигает rung-2, никогда не вынуждена полностью; счётчики rung-2/rung-3/нумерологии (честная калибровка).
-> _Caveat:_ Внутренний honesty-аудит (демаркация Поппера); собственного физического результата нет, ценность — калибровка.
-
----
-
 ## #212 - `src/foundation/DepartureDescent.v` - score 2 (methods)
 
 **Departure descent over Q: departure terminates to a finite element**
@@ -1359,7 +1331,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Derived vs numerological over Q: honest count of which constants are derived**
 
 - **Topic.** A match always available, the neutrino value with a non-unique match, sin^2 selected, an evidence/confirmed-prediction classifier, counts of evidence, n derived vs n numerological.
-- **Role.** Honesty/meta file (derived vs numerological audit). Self-contained. By the code on 2026-12-26: no ToS imports; imported by DemarcationClosure.
+- **Role.** Honesty/meta file (derived vs numerological audit). Self-contained. By the code on 2026-12-26: no ToS imports; imported by DemarcationClosure. By the code on 2027-01-01: DemarcationClosure.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lqa, Lia, List
 - **E/R/R.** _Elements:_ константы; совпадения (derived vs numerological). _Roles:_ аудит = роль-классификатор подлинности вывода. _Rules:_ neutrino_match_nonunique; n_derived; n_numerological. _P4:_ конечная классификация (Element); ЧЕСТНО: часть «совпадений» нумерологичны (neutrino_match_nonunique), не выводы.
@@ -2410,63 +2382,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #258 - `src/foundation/FrameFreeFinitization.v` - score 3 (new-framing)
-
-**Frame-free finitization over Q: crystallographic restriction, order-5 forbidden, count is frame-free**
-
-- **Topic.** A lattice trace, lattice compatibility, lattice traces are integers, order-5 has no integer trace / is not a lattice, the crystallographic orders, lattice invariant under / count invariant under, frame-free, count is frame-free, lattice not frame-free, lattice symmetry partial vs count symmetry total, and 'the refutation shows the path'.
-- **Role.** Vein-A/D leaf (crystallographic restriction; HIGHLIGHTS H2 'sqrt5/order-5 forbidden symmetry'). Self-contained.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: ZArith, Lia
-- **E/R/R.** _Elements:_ решёточные следы; кристаллографические порядки. _Roles:_ счёт = роль-полная симметрия (frame-free); решётка — частичная. _Rules:_ lattice_traces_are_integers; order5_not_lattice; count_is_frame_free. _P4:_ конечные следы (Element); порядок-5 НЕ имеет целого следа (запрещён кристаллографией), счёт frame-free, решётка частична (вена A/D).
-- **Classical counterpart.** The crystallographic restriction (only orders 1,2,3,4,6 have integer lattice traces; order-5 is forbidden) is classical; NEW is the vein-A/D framing that counting is frame-free (total symmetry) while the lattice is only partial — 'the refutation shows the path'.
-- **Tags.** foundation, crystallographic, order-5-forbidden, sqrt5, vein-A, vein-D, new-framing
-
-**Lemmas (2):**
-
-| name | kind | role |
-|---|---|---|
-| `lattice_trace/lattice_compatible/lattice_traces_are_integers/order5_no_integer_trace/order5_not_lattice/crystallographic_orders` | Definition/Lemma | ★ кристалл. порядки, order-5 запрещён |
-| `lattice_invariant_under/count_invariant_under/frame_free/count_is_frame_free/lattice_not_frame_free/lattice_symmetry_is_partial/count_symmetry_is_total/refutation_shows_the_path` | Definition/Lemma/Theorem | ★ счёт frame-free (полная симметрия), решётка частична |
-
-**Key lemmas (deep):**
-
-- **`order5_not_lattice`** - Кристаллографическое ограничение: только порядки 1,2,3,4,6 имеют ЦЕЛЫЙ решёточный след; порядок-5 (пятикратная симметрия, √5/золотое) НЕ имеет → не решётка над Q. Та же нить, что forbidden-symmetry √5 (HIGHLIGHTS H2) и crystallographic-restriction в q-kinematics/geometry. Вена A (целочисленность=граница) ∩ вена D (симметрии). _(crystallographic, order-5-forbidden, sqrt5, vein-A, vein-D)_
-- **`count_is_frame_free`** - Счёт (число) frame-free (полная симметрия, инвариантен ко всему), тогда как РЕШЁТКА только частична (lattice_symmetry_is_partial) над Q. «refutation_shows_the_path»: невозможность order-5 на решётке указывает на frame-free счёт. Связь с фон-независимостью (вена C). _(frame-free, count, lattice-partial, vein-C-adjacent)_
-
-**Uniqueness - score 3 (new-framing).** Frame-free финитизация над Q: кристаллографическое ограничение (порядок-5/√5 запрещён, нет целого следа), счёт frame-free (полная симметрия), решётка частична. Нить forbidden-symmetry √5 (HIGHLIGHTS H2), вена A∩D.
-> _Caveat:_ Кристаллографическое ограничение (нет 5-кратной симметрии решётки) классично; вклад — вена-A/D переобрамление (целочисленность следа = граница; счёт frame-free vs решётка частична), не новый результат.
-
----
-
-## #259 - `src/foundation/FrameworkConvergence.v` - score 2 (methods)
-
-**Framework convergence over Q: every descent terminates in the floor**
-
-- **Topic.** A framework element, the framework floor (size, nonempty), a descent, descent bottoms, kappa/eta terminate, every descent terminates in the framework, P4 in both, irreducible axioms, and framework convergence.
-- **Role.** Synthesis/meta leaf (descents converge to the floor). Self-contained.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List, Arith, Lia
-- **E/R/R.** _Elements:_ элементы фреймворка; спуски (kappa, eta). _Roles:_ сходимость = роль (всякий спуск терминирует в полу фреймворка). _Rules:_ every_descent_terminates_in_framework; kappa_terminates; irreducible_axioms. _P4:_ конечный пол фреймворка (Element); всякий спуск терминирует в неприводимых аксиомах (P4 в обоих).
-- **Classical counterpart.** No classical counterpart — a ToS audit that every descent (kappa, eta) terminates in the framework floor, with P4 in both and irreducible axioms.
-- **Tags.** foundation, framework, convergence, methods
-
-**Lemmas (2):**
-
-| name | kind | role |
-|---|---|---|
-| `FrameworkElement/framework_floor/_size/_nonempty/Descent/descent_bottoms/kappa_terminates/eta_terminates` | Inductive/Definition/Lemma | пол фреймворка, спуски терминируют |
-| `every_descent_terminates_in_framework/P4_in_both/irreducible_axioms/framework_convergence` | Theorem/Lemma | ★ всякий спуск терминирует в полу |
-
-**Key lemmas (deep):**
-
-- **`every_descent_terminates_in_framework`** - Всякий спуск (kappa, eta) терминирует в «полу» фреймворка (неприводимые аксиомы, P4 в обоих) над Q — узел-синтез, фиксирующий, что обоснования сходятся к конечному неприводимому ядру. _(framework, convergence, floor, irreducible)_
-
-**Uniqueness - score 2 (methods).** Сходимость фреймворка над Q: всякий спуск (kappa/eta) терминирует в неприводимом полу (P4 в обоих).
-> _Caveat:_ Внутренний узел сходимости обоснований; систематизация, не новый результат.
-
----
-
 ## #260 - `src/foundation/GammaUnification.v` - score 2 (new-framing)
 
 **Gamma unification over Q: decoherence = damping = compression**
@@ -3111,39 +3026,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 3 (new-framing).** H1 рациональная равномерность над Q (вена A, завершает H1-кластер): перфект-k-степень над Q разрешима равномерно по степени (sqrt36/cbrt8=Element, cbrt2/sqrt5/quart5=role-limit).
 > _Caveat:_ Критерий рациональной k-степени классичен; вклад — равномерная H1-граница Element/role-limit над Q (= граница конструктивности), синтез-наблюдение.
-
----
-
-## #284 - `src/foundation/HeavyWallAudit.v` - score 3 (synthesis+observation)
-
-**Heavy-wall audit over Q: domain axioms classified eliminable vs load-bearing (honesty anchor)**
-
-- **Topic.** A domain-axiom and axiom-kind, a wall, axiom-wall/kind/eliminable, all axioms, heavy walls carry axioms, walls correct, axioms classified, is-eliminable / is-load-bearing, counts of eliminable / load-bearing.
-- **Role.** Honesty anchor (the axiom audit; mirrors CLAUDE.md's HeavyWallAudit). Self-contained. June 2026 update: the 2 eliminable axioms WERE eliminated (B_antisym -> antisymmetrization Lemma in GalerkinSystem; functional_equation_structure -> 2-line Lemma in FunctionalEquation); post-elimination section added with machine-checked closure: eliminated_iff_eliminable (the eliminated set = the predicted eliminable set), n_remaining = 2 (C_B_positive input + B_coeff_bounded load-bearing), load_bearing_not_eliminated.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: List, Arith
-- **E/R/R.** _Elements:_ доменные аксиомы (NS, zeta); тяжёлые стены. _Roles:_ аудит = роль-классификатор (eliminable vs load-bearing). _Rules:_ heavy_walls_carry_axioms; is_eliminable; is_load_bearing. _P4:_ конечная классификация (Element); ЧЕСТНО: тяжёлые стены (NS/zeta) несут аксиомы (eliminable vs load-bearing), foundation = 0-аксиом.
-- **Classical counterpart.** No classical counterpart — an internal HONEST audit (matching CLAUDE.md) classifying the heavy-wall domain axioms (Navier-Stokes, zeta) as eliminable vs load-bearing, and confirming the foundation is 0-axiom.
-- **Tags.** foundation, honesty, axiom-audit, synthesis+observation
-
-**Lemmas (7):**
-
-| name | kind | role |
-|---|---|---|
-| `of/DomainAxiom/AxKind/Wall/ax_wall/ax_kind/ax_eliminable/all_axioms` | Definition/Theorem | доменные аксиомы, классификация |
-| `heavy_walls_carry_axioms/walls_correct/axioms_classified/is_eliminable/is_load_bearing/n_eliminable/n_load_bearing/n_eliminable_eq/n_load_bearing_eq/heavy_wall_audit` | Lemma/Definition/Theorem | ★ eliminable vs load-bearing (честный счёт) |
-| `ax_eliminated` | Definition |  |
-| `eliminated_iff_eliminable` | Lemma |  |
-| `n_remaining` | Definition |  |
-| `n_remaining_eq` | Lemma |  |
-| `load_bearing_not_eliminated` | Lemma |  |
-
-**Key lemmas (deep):**
-
-- **`heavy_wall_audit`** - ЧЕСТНЫЙ аудит (зеркало CLAUDE.md): тяжёлые стены (Navier-Stokes, zeta) НЕСУТ доменные аксиомы, классифицированные на eliminable (provable structures) vs load-bearing (B_coeff_bounded) над Q. Подтверждает: foundation = 0-аксиом, аксиомы только на стенах. Ключевой якорь честности проекта против «0 axioms» over-claim. _(honesty, axiom-audit, load-bearing, calibration)_
-
-**Uniqueness - score 3 (synthesis+observation).** Аудит тяжёлых стен над Q (якорь честности): доменные аксиомы (NS/zeta) классифицированы eliminable vs load-bearing, foundation подтверждена 0-аксиомной.
-> _Caveat:_ Внутренний honesty-аудит; ценность — точная калибровка где аксиомы (стены) vs где их нет (foundation), не новый математический результат.
 
 ---
 
@@ -4224,36 +4106,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #323 - `src/foundation/MillenniumHonesty.v` - score 3 (new-framing)
-
-**Honest Millennium ledger: YM/NS capstones overclaim, RH is the gold standard**
-
-- **Topic.** A machine-checked ledger tagging each Millennium problem with {Reading-2 (process/Element) proved, Reading-1 (continuum Millennium) open, header honesty}; locates ProofClosure (YM) and MillenniumComplete (NS) as overclaimers, credits RH_FinalAssessment as honest, flags NS 'Unconditional' as false (it lists axioms).
-- **Role.** Self-contained (no imports). Meta-honesty audit over gauge/zeta/navier_stokes capstones; the gap Reading-2->Reading-1 is identified as the finitization boundary H1. No downstream dependents.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** 
-- **E/R/R.** _Elements:_ три задачи Millennium; для каждой {R2 доказано, R1 открыто, честность шапки}. _Roles:_ Reading 2 = Element-сторона (доказано); Reading 1 = role-limit (континуум, открыто); зазор = H1. _Rules:_ ни одно классич. Millennium-утверждение не доказано; процесс-утверждение — да; оверклеймеры локализованы. _P4:_ оверклейм = риторика пересекает границу финитизации (H1), где математика не пересекает; реестр, не переписывание.
-- **Classical counterpart.** No classical analogue — this is an internal meta-audit. It records that the repo's Yang-Mills (ProofClosure.v) and Navier-Stokes (MillenniumComplete.v) capstones OVERCLAIM (name promises more than the lattice/process proof delivers), while the Riemann capstone is honest.
-- **Tags.** foundation, honesty, millennium, self-audit, new-framing
-
-**Lemmas (4):**
-
-| name | kind | role |
-|---|---|---|
-| `MProblem/Honesty/MStatus/status` | Inductive/Record/Definition | три задачи; статус каждой (R2/R1/честность) |
-| `no_reading1_proved/all_reading2_proved` | Lemma | ★ R1 открыто для всех; R2 доказано для всех |
-| `overclaimers_located/riemann_is_honest/ns_not_unconditional` | Lemma | ★ YM/NS оверклеймят; RH честен; NS 'unconditional' ложно |
-| `Reading/Side/reading_side/millennium_gap_is_finitization/millennium_honesty` | Inductive/Definition/Lemma/Theorem | зазор R2->R1 = граница финитизации; капстоун |
-
-**Key lemmas (deep):**
-
-- **`ns_not_unconditional`** - Машинно фиксирует, что Navier-Stokes-капстоун MillenniumComplete.v называет себя 'Unconditional', хотя его собственный header перечисляет две посылки (C_B_positive и оценку связи) — значит 'безусловно' ложно. Это ценный внутренний аудит честности (само-критика репо), но формально файл лишь кодирует булевы теги в enum и доказывает reflexivity. Содержание = суждение автора о других файлах, а не математика. _(honesty, overclaim, millennium, self-audit)_
-
-**Uniqueness - score 3 (new-framing).** Машинно-проверяемый честный реестр: ни одно классическое Millennium-утверждение в репо не доказано (R1 открыто), доказана только процесс-сторона (R2); YM/NS-капстоуны оверклеймят, RH — эталон.
-> _Caveat:_ Это мета-аудит, а не математический результат: доказательства — reflexivity над крошечным enum булевых тегов. Сама ценность (само-критика над-брендированных капстоунов и привязка зазора R2->R1 к границе финитизации) реальна, но это обрамление/честность, не теорема. 0 аксиом, header совпадает (7 Qed).
-
----
-
 ## #324 - `src/foundation/MinimalLengthDerivation.v` - score 2 (methods)
 
 **Minimal-length derivation audit: value posited, energy scaling derived (parameter-free)**
@@ -4372,38 +4224,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 3 (new-framing).** Общий рациональный корневой тест (произвольный монический целый полином => рациональный корень целый) свежей делимостной формулировкой; = n*n критерий рациональности собственного значения.
 > _Caveat:_ Сама теорема о рациональном корне и лемма Гаусса — классика (опирается на algebra.RationalRootTest). Новизна — переформулировка через младшие коэффициенты (обход List.last/length-1) + обрамление как eigenvalue-критерий; полный матричный n*n тест ещё требует вычисления char-полинома (не строится). 0 аксиом, header совпадает (9 Qed).
-
----
-
-## #329 - `src/foundation/NatureBoundaryLedger.v` - score 3 (new-framing)
-
-**Nature vs finitization ledger: data disciplines (refutes naive lattice), does not crown**
-
-- **Topic.** Five observational windows with verdicts: quantization SupportsFinite, Lorentz dispersion RefutesNaiveLattice (Fermi-LAT 6/5 > naive 1), spatial finiteness Undecided, Lambda NotDerived (~10^-122 vs O(1) bound), holographic info SupportsFinite — a mixed 2-support/1-refute ledger selecting a Lorentz-invariant (causal-set) substrate.
-- **Role.** Self-contained (QArith/Lqa/List). Confronts the finitization boundary (from MinimalLengthDispersion) with published numbers; references GravityFinitization's O(1) bound. No downstream dependents. By the code on 2027-01-01: GravityFinitization.v, named in this record, was removed from the repository on 2027-01-01.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith; Stdlib: Lqa; Stdlib: List
-- **E/R/R.** _Elements:_ реальные числа: Fermi-LAT 6/5 vs наивное 1; водород 1/4; O(1) vs ~10^-122; Бекенштейн A/4. _Roles:_ каждое окно даёт вердикт; конечность НАБЛЮДАЕМЫХ (подтверждено) vs дискретность СУБСТРАТА (решётка опровергнута). _Rules:_ конфронтация предсказания с наблюдением; проверка ДИСЦИПЛИНИРУЕТ (вплоть до опровержения), не коронует. _P4:_ природа подтверждает конечную актуальность на уровне наблюдаемых/голографии, но опровергает наивную регулярную решётку (Fermi-LAT) на уровне субстрата.
-- **Classical counterpart.** Atomic spectra discreteness, the Fermi-LAT GRB 090510 bound M_QG,1/M_Planck>1.2, near-flat curvature, the ~10^-122 cosmological constant, and the Bekenstein bound are real observational/theoretical facts; NEW only as a machine-checked ledger letting the data REFUTE the naive regular-lattice realization of P4.
-- **Tags.** foundation, finitization, fermi-lat, honesty, new-framing
-
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `Window/Verdict/verdict/verdicts_assigned` | Inductive/Definition/Lemma | пять окон и их вердикты |
-| `naive_lattice_ratio/fermi_lower_bound/naive_lattice_excluded/naive_lattice_ruled_out` | Definition/Lemma | ★ Fermi-LAT 6/5 > наивное 1 => решётка исключена |
-| `hydrogen_ratio_2_1/hydrogen_ratio_rational/sho_gap/sho_gap_0/sho_gap_1` | Definition/Lemma | квантование: водород 1/4; SHO лестница 2n+1 (Element) |
-| `lambda_not_explained/bekenstein/bekenstein_finite` | Lemma/Definition | Lambda не объяснена; голографическая конечность |
-| `all_windows/is_supports/is_refutes/n_supports/n_refutes/_eq/nature_disciplines_boundary` | Definition/Lemma/Theorem | ★ баланс 2 support/1 refute; капстоун |
-| `n_supports_eq` | Lemma |  |
-
-**Key lemmas (deep):**
-
-- **`naive_lattice_ruled_out`** - Самый острый зуб файла: наивная регулярная пространственная решётка предсказывает линейное LV на планковском масштабе (ratio=1), а Fermi-LAT даёт M_QG/M_Planck > 6/5; 1 < 6/5 => регулярно-решёточная реализация P4 ИСКЛЮЧЕНА. Это редкий случай, где проверка режет ПРОТИВ собственной наивной теории — честная дисциплина. Важно различение (в комментариях): конечность НАБЛЮДАЕМЫХ подтверждена, но дискретность СУБСТРАТА (решётка) опровергнута; жизнеспособна Lorentz-инвариантная (causal-set) финитизация. Все числа — реальные опубликованные. _(fermi-lat, lattice-refuted, finitization, honesty)_
-
-**Uniqueness - score 3 (new-framing).** Машинно-проверяемый реестр конфронтации финитизации с природой, где данные (Fermi-LAT 6/5 > 1) ОПРОВЕРГАЮТ наивную регулярно-решёточную реализацию P4; смешанный баланс, проверка дисциплинирует.
-> _Caveat:_ Все числа (квантование, Fermi-LAT 6/5, ~10^-122, Бекенштейн) — известные опубликованные факты; доказательства — рациональные неравенства + reflexivity над enum вердиктов. 'Наивная решётка => ratio=1' — упрощение (не строгий вывод). Это честное обрамление/аудит, не новый результат; различение наблюдаемой конечности vs дискретности субстрата — ценное наблюдение. 0 аксиом, header совпадает (11 Qed).
 
 ---
 
@@ -4557,7 +4377,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **NS nonlinearity bound as a third wall-type (HardStructure): realizable but cascade-summation hard**
 
 - **Topic.** Toy nat-model showing the advection bound B~k <= max is realizable structure (not a free magnitude, not a symmetry choice), while the difficulty lives in the unbounded cascade sum; concludes a third 'HardStructure' wall-type.
-- **Role.** Part of the wall-taxonomy/finitization-boundary audit series (HeavyWallAudit, OpenFrontierLedger). Self-contained (Arith/Lia). Reuses the load-bearing axiom B_coeff_bounded conceptually but declares none.
+- **Role.** Part of the wall-taxonomy/finitization-boundary audit series (HeavyWallAudit, OpenFrontierLedger). Self-contained (Arith/Lia). Reuses the load-bearing axiom B_coeff_bounded conceptually but declares none. By the code on 2027-01-01: HeavyWallAudit.v, OpenFrontierLedger.v, named in this record, were removed from the repository on 2027-01-01.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Arith, Lia
 - **E/R/R.** _Elements:_ B_model k l m = k; cascade n = 1+..+n; типы Wall/WallType (3 рода). _Roles:_ оценка = реализуемая структура; каскадная сумма = где живёт открытая трудность. _Rules:_ поштриадная оценка структурна (B~k<=max); регулярность держится на СУММЕ каскада (суперкритично 3D). _P4:_ ТРЕТИЙ тип -- HardStructure: доказуемо-в-принципе поштриадно, но несущая каскадная сумма = открытая Millennium-проблема (blow-up не исключён).
@@ -4720,37 +4540,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 1 (exposition).** Гранд-синтез: 13 фактов о наблюдателе/времени/L5 в одной теореме.
 > _Caveat:_ Все 13 конъюнктов тривиальны (reflexivity/lia/discriminate); файл -- инлайн-дубликат ObserverFoundation.v ради standalone-сборки, без новой математики. Header заявляет 10 Qed -- фактически 8 (drift).
-
----
-
-## #340 - `src/foundation/OpenFrontierLedger.v` - score 3 (new-framing)
-
-**Open-frontier ledger: Lambda, eta, Hauptvermutung as one wall (structure-derivable, value-not)**
-
-- **Topic.** Classifies three open walls by kind (GenuineGap/InheritedFailure/ResearchMath), all on the role-limit side of H1: structure derivable, value not. The Lambda gem: finitization solves divergence (vac<=1) but not smallness (not <=1e-6).
-- **Role.** Audit-methodology series (HeavyWallAudit, NSBoundDescent). Self-contained (QArith/Lqa/List). A classification, not a solution.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lqa, List
-- **E/R/R.** _Elements:_ Wall/Kind/H1Side; structure_derivable=true, value_derivable=false; vac_bound=1/2. _Roles:_ Lambda=GenuineGap; eta=InheritedFailure; Hauptvermutung=ResearchMath; все=role-limit магнитуда. _Rules:_ классифицировать каждую открытую стену; все три = одна стена (свободная магнитуда). _P4:_ деривационный край ToS останавливается единообразно: структура выводима (Element), значение нет (role-limit); ни одно значение не выведено.
-- **Classical counterpart.** The cosmological-constant smallness problem, the baryon-asymmetry magnitude, and the causal-set Hauptvermutung are all genuine open problems; NEW only as a machine-checked CLASSIFICATION tagging all three as the same 'free-magnitude / role-limit' side of the finitization boundary.
-- **Tags.** foundation, finitization-boundary, cosmological-constant, hauptvermutung, new-framing, honest-limit
-
-**Lemmas (5):**
-
-| name | kind | role |
-|---|---|---|
-| `Wall/Kind/H1Side/wall_kind/wall_side/structure_derivable/value_derivable` | Inductive/Definition | три стены, их роды и H1-сторона |
-| `all_role_limit/kinds_distinct/structure_yes_value_no` | Lemma | все на role-limit; структура да, значение нет |
-| `vac_bound/lambda_divergence_solved/lambda_smallness_unsolved` | Definition/Lemma | Lambda-гем: расходимость решена, малость нет |
-| `all_walls/is_role_limit/n_role_limit/n_role_limit_eq` | Definition/Lemma | баланс реестра: 3 role-limit стены |
-| `open_frontier_ledger` | Theorem | капстоун: открытый фронтир, классифицированный |
-
-**Key lemmas (deep):**
-
-- **`lambda_smallness_unsolved / open_frontier_ledger`** - Содержательная 'жемчужина': финитизация СНИМАЕТ расходимость вакуумной энергии (vac_bound=1/2<=1), но НЕ малость (1/2 не <= 1e-6, lra) -- честное различение того, что решено и что нет. Остальное -- inductive-классификация (reflexivity). Главная ценность -- БРУТАЛЬНО ЧЕСТНАЯ локализация: три открытые проблемы = одна стена (свободная магнитуда), деривационный край ToS = 'структура да, значение нет'. Не решение ни одной из трёх. _(cosmological-constant, baryon-asymmetry, hauptvermutung, finitization-boundary, honest-limit)_
-
-**Uniqueness - score 3 (new-framing).** Машинный реестр, классифицирующий три открытые стены (Lambda, eta, Hauptvermutung) как одну: свободная магнитуда на role-limit-стороне H1.
-> _Caveat:_ Все три -- настоящие открытые проблемы; файл их КЛАССИФИЦИРУЕТ, не решает (ни одно значение не выведено, Hauptvermutung не доказана). Lambda-гем (расходимость!=малость) содержателен, но это известное различение. Честный по построению.
 
 ---
 
@@ -5182,7 +4971,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Popperian demarcation of ToS physics claims: 2 confirmed predictions, not many (with teeth)**
 
 - **Topic.** Classifies 10 headline claims into Prediction/Postdiction/Reframing; proves the ratio model fits any target (postdiction has no content), SHO 2n+1 is analytic (v==v), 3/13 is sharp/synthetic/matches but has a postdiction shadow (r=3/10 gives 3/13); honest count: 4/3/3, only 2 confirmed.
-- **Role.** Epistemic-content audit axis complementing PredictionHonesty.v and ProcessDerivedVsConsistent.v. Self-contained (QArith/Lqa/Lia/List). The brutal-honesty showcase of the batch.
+- **Role.** Epistemic-content audit axis complementing PredictionHonesty.v and ProcessDerivedVsConsistent.v. Self-contained (QArith/Lqa/Lia/List). The brutal-honesty showcase of the batch. By the code on 2027-01-01: PredictionHonesty.v, named in this record, was removed from the repository on 2027-01-01; no file imports this one now.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lqa, Lia, List
 - **E/R/R.** _Elements:_ EpiStatus {Prediction/Postdiction/Reframing}; Claim (10 заявлений); 3/13; параметр r; тождество v==v. _Roles:_ Prediction=безпараметрично+фальсифицируемо+синтетично; Postdiction=подогнанный r; Reframing=аналитично. _Rules:_ постдикция r/(1+r) ловит ЛЮБОЕ s≠1 (нефальсифицируема); переформулировка v==v (не может быть ложной); предсказание sharp+синтетично (3/13≠0.23121 символьно, но \|Δ\|<1/2000). _P4:_ синтетическое предсказание пересекает границу к данным (могло не совпасть = 'Element-подобно'); переформулировка аналитична (истинна по построению, границу не пересекает). Честный счёт: 2 подтверждённых.
@@ -5365,38 +5154,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 1 (exposition).** Явный сосчитанный пол постулатов СМ-структуры = 5 названных; rides_on_named_floor строго честнее расплывчатого rides_on_model.
 > _Caveat:_ Сами Qed — reflexivity на списках (length=5, In L4Min ...). Это аудиторская сборка, не теорема; «вся структура СМ из 5 постулатов» опирается на ПЕРЕ-БРЕНДИРОВАННЫЙ вывод gauge-группы [2,3,1] и «ровно 3 поколения» из L-принципов (флаг проекта). Честная самооценка авторов — но контент инфраструктурно-экспозиционный.
-
----
-
-## #361 - `src/foundation/PredictionHonesty.v` - score 2 (methods)
-
-**Prediction honesty ledger: failures quantified and counted (3:3:1) on a par with successes**
-
-- **Topic.** A verdict map {Success|Failure|Open} over ToS numerical predictions; the failures are quantified (e/mu off by exactly 23x, mu/tau by ~6x) and counted equal to the successes (3 failures, 3 successes, 1 open). Discriminator: ToS gives STRUCTURE, not Yukawa VALUES.
-- **Role.** Self-contained (QArith/Lqa). Audit capstone for 'weakness #3'; cross-references NumericalPredictions / ProcessFermionMassAnalysis / ProcessHiggsVEV.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Lqa Lia List
-- **E/R/R.** _Elements:_ рациональные расхождения (1/9 vs 1/207 = 23x; 17/3 ~ 6x; 125/4096); карта вердиктов. _Roles:_ Success = структурно и близко; Failure = юкава-значение и далеко; Open = финитизационный ящик. _Rules:_ провалы реальны, квантифицированы и сосчитаны вровень с успехами (не похоронены). _P4:_ не прячем провалы — машинный реестр квантифицирует (23x, ~6x) и считает вровень; ToS даёт СТРУКТУРУ, не юкавские ЗНАЧЕНИЯ (граница выведено/подогнано).
-- **Classical counterpart.** No classical counterpart — an internal honesty ledger of ToS's own numerical predictions. The underlying numbers (sin^2 theta_W, lepton mass ratios, Higgs tree mass) are project claims, not classical results; this file audits THEM.
-- **Tags.** foundation, honesty, predictions, audit, yukawa, failure-ledger, methods, over-branded-flag
-
-**Lemmas (6):**
-
-| name | kind | role |
-|---|---|---|
-| `Verdict/Pred/verdict/all_preds/is_failure/is_success/n_failures/n_success` | Inductive/Definition | тип вердиктов, карта предсказаний, счётчики |
-| `electron_muon_fails/electron_muon_factor_23` | Lemma | ★ e/mu: 1/9 != 1/207, ровно фактор 23 (vm_compute) |
-| `muon_tau_fails/muon_tau_factor` | Lemma | ★ mu/tau: 1/3 != 1/17, фактор 17/3 (~6x) |
-| `neutrino_success_value` | Lemma | ★ нейтрино (5/16)^3 = 125/4096 — успех |
-| `n_failures_eq/n_success_eq` | Lemma | ★ 3 провала, 3 успеха — баланс реестра |
-| `prediction_honesty` | Theorem | capstone: провалы + фактор + успех + счёт 3:3 |
-
-**Key lemmas (deep):**
-
-- **`electron_muon_factor_23`** - Машинно доказывает, что предсказание массы (1/3)^2=1/9 промахивается по m_e/m_mu РОВНО в 23 раза от 1/207 (vm_compute (1/9)/(1/207)=23). Редкая ЧЕСТНАЯ формализация: квантифицирует собственный ПРОВАЛ проекта вровень с успехами. Сами Qed тривиальны (Qeq/vm_compute); ценность — методологическая дисциплина не хоронить провалы. _(honesty, failure, lepton-mass, yukawa, audit)_
-
-**Uniqueness - score 2 (methods).** Машинный честный реестр: провалы предсказаний (e/mu 23x, mu/tau ~6x) квантифицированы и сосчитаны вровень с успехами (3:3:1).
-> _Caveat:_ ЯВНО флагует пере-брендированность: sin^2 theta_W=3/13 помечен Success лишь как структурный DOF-ratio, а заряж.-лептонные массы — ПРОВАЛЫ (юкава-значения). Сами леммы — арифметика Qeq. Классично: иерархии лептонов — свободные параметры СМ; новизны нет, есть дисциплина.
 
 ---
 
@@ -7120,7 +6877,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Physics eigenvalue rationality via vein A: Perron-Frobenius phi and He CI ground state are role-limits, decided 0-axiom by 'is Delta a perfect square?'**
 
 - **Topic.** Two real physics 2x2 eigenvalues connected to rational_eigenvalue_iff_disc_square: the PF/golden spectral radius phi (Delta=5, role-limit/sqrt5) with Element foil [[1,1],[1,1]] (Delta=4), and the Helium CI ground-state energy (Delta=117/65536, role-limit since 117 not a square) - replacing the manual 117=9*13 remark at HeCIEigenvalue.v:21.
-- **Role.** Cross-cluster bridge: vein A (DiscriminantCompleteEigenvalue) -> spectral physics (PerronFrobenius, qphysics HeCI). The vein-A physics-reach audit's deliverable. Imports foundation.DiscriminantCompleteEigenvalue + H1ConstructivityDecidable + stdlib.GeneralSqrt; PerronFrobenius and the HeCI files are cited by their numbers, not imported.
+- **Role.** Cross-cluster bridge: vein A (DiscriminantCompleteEigenvalue) -> spectral physics (PerronFrobenius, qphysics HeCI). The vein-A physics-reach audit's deliverable. Imports foundation.DiscriminantCompleteEigenvalue + H1ConstructivityDecidable + stdlib.GeneralSqrt; PerronFrobenius and the HeCI files are cited by their numbers, not imported. By the code on 2027-01-01: HeCIEigenvalue.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lqa, ZArith, Lia; ToS: foundation.H1ConstructivityDecidable; ToS: foundation.DiscriminantCompleteEigenvalue; ToS: stdlib.GeneralSqrt
 - **E/R/R.** _Elements:_ два реальных физических 2x2 - golden/PF [[1,1],[1,0]] (tr 1, det -1, disc=5) и He CI (tr -1449/256, det 524871/65536, disc=117/65536); Element-фойл full_mat [[1,1],[1,1]] (disc=4). _Roles:_ собств. значение = спектральная наблюдаемая (phi; основная энергия He CI); рацио=Element, иррацио=role-limit; disc-перфект-квадрат = вентиль вены A. _Rules:_ has_rat_eig tr det <=> disc перфект-квадрат; golden_eigenvalue_role_limit (disc=5, rolelimit_5); heci_eigenvalue_role_limit (disc=117/65536, rolelimit_117); full_matrix_element (disc=4=2^2). _P4:_ разрешитель вены A выносит вердикт рациональности реальных физ-собств-значений (phi, He CI), заменяя ручную пометку 117=9*13 (HeCIEigenvalue.v:21). Узость: вена A покрывает ровно 2x2/квадратичные спектры.
@@ -7264,38 +7021,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #1848 - `src/foundation/EulerCharProtectedInteger.v` - score 4 (synthesis+observation)
-
-**Euler characteristic = protected integer, computed FOUR ways (curvature/combinatorics/homology/Dirac index) that coincide; the Element-side of 'topological invariant = protected integer' (candidate 9th thread)**
-
-- **Topic.** chi computed by curvature (Gauss-Bonnet angular defect = 2chi, geometry), combinatorics V-E+F, homology Betti b0-b1+b2, and the Dirac index (index-theorem identification) -- for the 2-sphere all four give 2, for the torus combinatorial+Betti give 0. The continuum curvature (pi role-limit) integrates to an INTEGER (Element); integrality IS the topological protection (chi can't change continuously).
-- **Role.** Cross-cluster bridge (geometry curvature DiscreteGaussBonnet <-> homology/index H1_IndexTheorem) -- candidate 9th thread (protected integer / topological quantization). Imports geometry.DiscreteGaussBonnet; homology/index side replicated + cited.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
-- **Imports.** ToS: geometry.DiscreteGaussBonnet; Stdlib: QArith, ZArith, Lia
-- **E/R/R.** _Elements:_ число Эйлера chi (защищённое целое in Z); четыре вычисления - угловой дефект (Gauss-Bonnet, кривизна), V-E+F (комбинаторика), b0-b1+b2 (Betti, гомологии), индекс Дирака; инстансы - сфера (chi=2, 5 платоновых тел), тор (chi=0). _Roles:_ chi = топологический инвариант = Element (целое, дискретное); кривизна (континуум, pi-зависимая) = role-limit, но её интеграл = целое; защищённость = целочисленность (нельзя изменить непрерывно). _Rules:_ Gauss-Bonnet sum-defect/pi = 2chi (геометрия); V-E+F = chi (комбинаторика); b0-b1+b2 = chi (гомологии); index = chi (теорема индекса); все совпадают (сфера 2, тор 0). _P4:_ топологический инвариант = ЗАЩИЩЁННОЕ ЦЕЛОЕ = Element-сторона: континуум-кривизна (role-limit, pi) интегрируется в ЦЕЛОЕ (Element) - целочисленность ЕСТЬ топологическая защита/квантование; chi не меняется при непрерывной деформации (сфера 2 != тор 0).
-- **Classical counterpart.** Gauss-Bonnet, Euler-Poincare V-E+F = sum (-1)^i b_i, the genus formula, and the index theorem are classical, and each route is already in the repo. NEW only as the literal coincidence of the four routes on one protected integer, tying geometry curvature to homology/index.
-- **Tags.** foundation, protected-integer, topological-invariant, euler-char, gauss-bonnet, homology, index-theorem, quantization, cross-cluster, synthesis+observation, H70
-
-**Lemmas (5):**
-
-| name | kind | role |
-|---|---|---|
-| `euler_betti/index_from_chain/genus_from_euler` | Definition | гомология/индекс/род (реплицировано из H1_IndexTheorem) |
-| `sphere_chi_four_ways` | Theorem | ★★ chi(S^2)=2 четырьмя путями: кривизна=комбинаторика=Betti=индекс Дирака |
-| `torus_chi_zero` | Theorem | chi(T^2)=0 (комбинаторика+Betti) + род 1 vs 0 - другое защищённое целое |
-| `all_platonic_chi_2` | Theorem | все 5 платоновых тел -> sum-defect/pi=4=2chi -> chi=2 (одно целое, 5 дефектов) |
-| `euler_char_protected_integer` | Theorem | капстоун: chi = защищённое целое, геометрия<->топология<->спектр |
-
-**Key lemmas (deep):**
-
-- **`sphere_chi_four_ways`** - Число Эйлера сферы = защищённое целое 2, вычисленное ЧЕТЫРЬМЯ генуинно разными путями в разных кластерах: кривизна (Gauss-Bonnet угловой дефект=2chi, геометрия), комбинаторика V-E+F, гомология Betti b0-b1+b2, индекс Дирака (теорема индекса). Геометрия, топология и спектральный индекс СОВПАДАЮТ на одном целом - континуум-кривизна (pi role-limit) интегрируется в целое (Element). _(protected-integer, euler-char, gauss-bonnet, homology, index-theorem, synthesis)_
-- **`euler_char_protected_integer`** - Топологический инвариант = ЗАЩИЩЁННОЕ ЦЕЛОЕ = Element-сторона границы финитизации: целочисленность chi ЕСТЬ топологическая защита/квантование (нельзя изменить непрерывно; сфера 2 != тор 0). Геометрия<->топология<->спектр сходятся на одном целом. Кандидат 9-й нити (защищённое целое / топологическое квантование - Черн/winding/instanton referenced). _(protected-integer, topological-invariant, quantization, element, synthesis)_
-
-**Uniqueness - score 4 (synthesis+observation).** Число Эйлера = ОДНО защищённое целое, вычисленное четырьмя путями (кривизна Gauss-Bonnet / комбинаторика / гомология Betti / индекс Дирака), совпадающими (сфера 2, тор 0); Element-сторона тезиса 'топологический инвариант = защищённое целое'. Кандидат 9-й нити, сшивающий геометрию кривизны с гомологией/индексом.
-> _Caveat:_ Gauss-Bonnet, Эйлер-Пуанкаре, теорема индекса классичны, каждый путь уже в репо; ново - литеральное совпадение четырёх путей на одном целом. Честно: index определён=chi (не выведен из реальных нуль-мод Дирака); pi role-limit; Черн/winding referenced, не формализованы. Не новая теорема.
-
----
-
 ## #1849 - `src/foundation/FixedPointTaxonomy.v` - score 4 (synthesis+observation)
 
 **Fixed-point taxonomy: the Lipschitz ratio classifies convergence (r<1) vs symmetry (r=1, RH reflection) vs undecidability (negb diagonal) -- ties veins C/E + zeta (candidate 10th thread)**
@@ -7334,7 +7059,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Locating the error behind the refuted Lambda~H^2: a level-inversion (Role-erasure)**
 
 - **Topic.** Self-audit: the falsified rho_Lambda ~ H^2 reading slaves an Element to the aggregate Friedmann Rule, contradicting the framework's own proven vacuum Role w=-1. Restoring w=-1 gives rho_Lambda=const and an EVOLVING Omega_Lambda matching data.
-- **Role.** Closes the audit chain of LambdaSmallnessExponent/StageBridge/RunningVacuumBound; cites VacuumIsAntigravity.v (w=-1) and OpenFrontierLedger.v (free magnitude). Self-contained (QArith only).
+- **Role.** Closes the audit chain of LambdaSmallnessExponent/StageBridge/RunningVacuumBound; cites VacuumIsAntigravity.v (w=-1) and OpenFrontierLedger.v (free magnitude). Self-contained (QArith only). By the code on 2027-01-01: LambdaSmallnessExponent.v, OpenFrontierLedger.v, named in this record, were removed from the repository on 2027-01-01.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lqa
 - **E/R/R.** _Elements:_ плотности rho_Lambda, rho_matter; показатели масштабирования rho(a). _Roles:_ w каждой компоненты = её Род; w=-1 = Роль вакуума, доказанная рамкой (p=-rho). _Rules:_ rho ~ a^(-3(1+w)) действует ЧЕРЕЗ Роль w; rho_Lambda~H^2 форсирует не-вакуумную экспоненту => нарушает Роль вакуума. _P4:_ шаг rho_Lambda:=c*H^2 = инверсия уровней (Element считан с агрегатного Правила, Роль w стёрта). Исправление, не новый результат.
@@ -7366,50 +7091,12 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #1852 - `src/foundation/LambdaSmallnessExponent.v` - score 2 (methods)
-
-**Lambda-smallness as a forced p=2 exponent over a free stage-count (122=2*61)**
-
-- **Topic.** Reframes the cosmological-constant smallness: 10^-122 = (10^-61)^2 via Friedmann doubling, so the residual free input is an integer stage-count (61), not a tuned real magnitude. Reclassifies the wall BareHierarchy -> DerivedExponent.
-- **Role.** Posits the bridge K=M_P/H0 (closed in LambdaStageBridge.v); claim self-corrected as a snapshot in the header (see LambdaLevelInversionError.v). Self-contained (Arith/Z/QArith).
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith, Lia, ZArith, QArith, Lqa
-- **E/R/R.** _Elements:_ целочисленные порядки (nat) — hubble_order=61, lambda_order=122, gravity_order=19; счётчик стадий K. _Roles:_ K_cosmo = возраст/число стадий; H0=1/K; Lambda = role-limit, убывающий с уточнением (не константа). _Rules:_ Фридман H^2~rho/M_P^2 ФОРСИРУЕТ rho_L/M_P^4=c/K^2 — экспонента УДВАИВАЕТСЯ (p=2); правило фиксирует функцию (1/K^2), не значение. _P4:_ расходимость уже снята (vac_bound=1/2); ново на рунг глубже: свободна не магнитуда, а один целый счёт + форсированная экспонента. Несущий посит ровно один: мост K=M_P/H0.
-- **Classical counterpart.** Friedmann rho_Lambda/M_P^4 ~ (H0/M_P)^2 and the coincidence Lambda~H0^2 are standard; 122=2*61 and 10^61 squared = 10^122 are arithmetic. NEW only as a stage-count re-framing (smallness = forced inverse-square exponent over a free integer count).
-- **Tags.** foundation, cosmology, lambda, stage-count, reclassification, self-corrected, methods
-- **Notes.** Qed count 10 matches header. Header carries a self-CORRECTION block (lines 50-55) downgrading the 'derive the smallness' claim to a snapshot re-expression (per LambdaLevelInversionError.v).
-
-**Lemmas (10):**
-
-| name | kind | role |
-|---|---|---|
-| `hubble_order/lambda_order/gravity_order` | Definition | порядки 61, 122, 19 |
-| `lambda_is_hubble_squared` | Theorem | FLAGSHIP: 122 = 2*61 (Friedmann doubling) |
-| `gravity_count_no_integer_power` | Theorem | the crack: нет целого p с p*19=122 (ошибка масштаба 'p~6') |
-| `hubble_count_clean_power` | Theorem | над космич. счётом p=2 — чистое целое |
-| `lambda_order_of/exponent_forced_count_free` | Definition/Theorem | форсирована экспонента, счёт свободен (61->122, 62->124) |
-| `K_cosmo/lambda_denom/K_cosmo_squared` | Definition/Theorem | bignum: (10^61)^2 = 10^122 (vm_compute) |
-| `c_oom/lambda_ratio/lambda_ratio_10/lambda_ratio_100` | Definition/Lemma | закон Lambda(K)=c/K^2, рациональные значения |
-| `lambda_decays` | Theorem | Lambda убывает со счётом (running-vacuum) |
-| `Wall/WallType/old_wall_type/new_wall_type/reclassified` | Inductive/Definition/Theorem | реклассификация BareHierarchy -> DerivedExponent |
-| `lambda_smallness_exponent` | Theorem | капстоун |
-
-**Key lemmas (deep):**
-
-- **`lambda_is_hubble_squared`** - Флагман: lambda_order = 2*hubble_order, т.е. 122=2*61, доказано reflexivity. Это переразметка известного Lambda~(H0/M_P)^2: показатель удваивается из Фридмана. Реальное наблюдение — что 122 кратно 61 (космич. счёт), но НЕ 19 (гравит. счёт), что объясняет спурьёзное 'p~6' в LambdaPrediction.v как ошибку масштаба. Сама арифметика тривиальна. _(friedmann, exponent, stage-count)_
-- **`gravity_count_no_integer_power`** - the crack: forall p, p*19 /= 122 (lia). Диагностирует прежнюю ошибку репо — подстановку гравит. счёта 10^19 вместо космич. 10^61. Полезная внутренняя коррекция, но логически элементарна (19 не делит 122). _(the-crack, diagnosis, lia)_
-
-**Uniqueness - score 2 (methods).** Малость Lambda переразмечена как форсированная обратно-квадратичная экспонента (p=2, Фридман) над СВОБОДНЫМ целым счётом стадий, а не подгонка вещественной магнитуды; стена BareHierarchy -> DerivedExponent.
-> _Caveat:_ Сам автор в шапке отзывает заявку 'вывести малость': p=2 — это снимок present-epoch Lambda~H0^2 (Фридман), переписанный через мост, НЕ форвард-деривация; динамически опровергнуто (RunningVacuumBound) и нарушает Роль w=-1 (LevelInversionError). Малость честно остаётся свободной магнитудой; 122=2*61 и 10^61^2=10^122 — арифметика.
-
----
-
 ## #1853 - `src/foundation/LambdaStageBridge.v` - score 2 (methods)
 
 **K_cosmo = M_P/H0 as P4's clock reading (stage count), not a posited scale relation**
 
 - **Topic.** Closes the one posit of LambdaSmallnessExponent.v: K_cosmo = age/Planck-time decomposes as (P4: time=stage count) o (tau=1/M_P) o (age=a/H0). The bridge carries no free real magnitude; only the integer count (the age) stays free; then Lambda/M_P^4 = c/K^2.
-- **Role.** Proves bridge_coasting as a theorem; LambdaSmallnessExponent.v, for which it was meant, does not import it; cites ProcessPlanckLength.v. Self-contained (QArith only).
+- **Role.** Proves bridge_coasting as a theorem; LambdaSmallnessExponent.v, for which it was meant, does not import it; cites ProcessPlanckLength.v. Self-contained (QArith only). By the code on 2027-01-01: LambdaSmallnessExponent.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lqa
 - **E/R/R.** _Elements:_ счёт стадий K_cosmo, минимальная длительность tau=1/M_P, возраст T=a/H0, префактор a. _Roles:_ K_cosmo = показание фундаментальных часов (число актов преемства); H0=1/возраст; Lambda = role-limit ~ 1/K^2. _Rules:_ P4 делает время СЧЁТОМ: T=K*tau; с tau=1/M_P [репо] и age~1/H0 [FRW] => K=a*M_P/H0; правило фиксирует форму, не значение счёта. _P4:_ мост — не соотношение трёх масштабов, а P4-определение времени как счёта стадий + два стандартных отождествления; свобода одна — целый счёт (возраст). 10^61 НЕ выведено.
@@ -7729,7 +7416,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **Entropy-sign analysis in three honest layers: direction forced (P4), alignment derived (Landauer), absolute sign = one located posit**
 
 - **Topic.** Builds toy nat models of stage-count, a finite dumping reservoir (total_S saturates at room), and a time-reverse absorbing process, then proves: the direction is forced (stage strictly grows), the record and entropy arrows are aligned (move together), entropy rises only while the reservoir is sub-maximal and STALLS at saturation, and both dumping and absorbing advance the stage — so the absolute sign is the residual posit of which side the sub-maximal reservoir is.
-- **Role.** Root of the spacetime/gravity entropy-sign descent; its residual L2 posit is then dug to the origin by ArrowSignFromOrigin.v (#1872), its info-entropy input by EntropyCountDefinitional.v (#1876), its heat/Boltzmann input by EnergyAsActualizationRate.v (#1875). Self-contained (Stdlib only). By the code on 2027-01-01: EnergyAsActualizationRate.v, named in this record, was removed from the repository on 2027-01-01.
+- **Role.** Root of the spacetime/gravity entropy-sign descent; its residual L2 posit is then dug to the origin by ArrowSignFromOrigin.v (#1872), its info-entropy input by EntropyCountDefinitional.v (#1876), its heat/Boltzmann input by EnergyAsActualizationRate.v (#1875). Self-contained (Stdlib only). By the code on 2027-01-01: EnergyAsActualizationRate.v, named in this record, was removed from the repository on 2027-01-01. By the code on 2027-01-01: EntropyCountDefinitional.v, named in this record, was removed from the repository on 2027-01-01.
 - **Counts.** Qed 6 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Arith Lia
 - **E/R/R.** _Elements:_ счёт стадий stage K = K (записи); запас резервуара room; суммарная энтропия total_S = S0 + min K room; обратный процесс absorb_S. _Roles:_ stage = стрела записей/памяти (P4); резервуар = сток энтропии; суб-максимальный запас = постулат; dump_S = сброс (энтропия вверх) против absorb_S = поглощение (вниз). _Rules:_ P4 => счёт стадий растёт; актуализация=запись=сброс => энтропия несбавляющая, пока есть запас (K<room); насыщенный резервуар (room<=K) => стрела глохнет; сброс-vs-поглощение => знак = сторона резервуара. _P4:_ ДИАГНОСТИКА: L0 НАПРАВЛЕНИЕ форсировано (P4 запрещает деактуализацию); L1 ВЫРАВНИВАНИЕ стрел ВЫВОДИМО (актуализация=запись=сброс, мост Ландауэра — стрелы не могут разойтись); L2 АБСОЛЮТНЫЙ ЗНАК = суб-максимальный резервуар со стороны прошлого = ТОЧНО локализованный постулат (максимальный резервуар => стрелы нет). НЕ выводим абсолютный знак; ВЫВОДИМ выравнивание и сужаем постулат. ЧЕСТНО: мост Ландауэра = отождествление, не чистый P4; энтропия=счёт-записей = Element-прокси.
@@ -7810,40 +7497,6 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 3 (new-framing).** Детерминированность игр переосмыслена как ординал-ПРОЦЕСС-подъём (высота omega=OLim, нет максимального рунга): конечный рунг разрешим 0-ax обратной индукцией, шаг финит->инфинит = РОВНО LPO (один точно локализованный неконструктивный вход), LEM его схлопывает.
 > _Caveat:_ Гейл-Стюарт, борелевская детерминированность Мартина и LPO-эквивалентность value-дихотомии разрешимых игр (Bishop/Ishihara, constructive reverse math) — классика; файл это явно ПЕРЕИСПОЛЬЗУЕТ. Строится лишь НИЖНИЙ подъём (конечный рунг + Sigma^0_1=LPO); полная стратегическая/борелевская детерминированность НЕ доказывается (честно названа consistency-strength горизонтом). LPO/LEM — Prop-гипотезы, не аксиомы файла (0 axioms). Над-брендинг как «решение детерминированности» был бы оверклеймом.
-
----
-
-## #1876 - `src/foundation/EntropyCountDefinitional.v` - score 3 (new-framing)
-
-**Entropy = distinction count is definitional (W=2^count, count=log2 W, additive<->multiplicative); the only genuine import is Boltzmann/heat**
-
-- **Topic.** Defines config_count(n)=2^n and entropy_bits(n)=n, proves count=log2 W (2^count=W), W=2^count, entropy additive while W multiplicative (Nat.pow_add_r) — establishing that 'entropy = distinction count' is definitional in ToS, so the information arrow is fully ToS (P4+L2+indifference+origin) and only the heat reading imports Boltzmann + k_B units.
-- **Role.** Last input of the spacetime/gravity entropy-sign analysis (ArrowSignReservoir.v), examined: shows the info-entropy side is ToS-definitional, isolating Boltzmann/heat as the one irreducible import (handled in EnergyAsActualizationRate.v #1875). Self-contained (Stdlib Arith/Lia only); leans on EquipartitionRule/RecordingFromP4 conceptually, not by import. By the code on 2027-01-01: EnergyAsActualizationRate.v, named in this record, was removed from the repository on 2027-01-01.
-- **Counts.** Qed 5 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: Arith Lia
-- **E/R/R.** _Elements:_ счёт различений n; число конфигураций config_count n = 2^n; энтропия в битах entropy_bits n = n. _Roles:_ n = инфо-энтропия (бит) = счёт различений; W = различимые конфиги (= набор-различений); log = мост аддитивное<->мультипликативное (экстенсивность). _Rules:_ конфиг = набор различений => W = 2^count; индифферентность (EquipartitionRule) => Shannon S = log W = count; счёт АДДИТИВЕН, W МУЛЬТИПЛИКАТИВНА => log-мост форсирован. _P4:_ ДИАГНОСТИКА: «энтропия=счёт» ОПРЕДЕЛИТЕЛЬНА в ToS (W=2^count из конфиг=набор-различений; индифферентность => S=log W; счёт аддитивен / W мультипликативна => log-мост), НЕ субстантивный импорт. Настоящий импорт = Больцман (инфо-энтропия = ТЕПЛОВАЯ энтропия) + k_B-единицы — про ТЕПЛО, не про стрелу. ИНФО-стрела = целиком ToS (P4+L2+индифферентность+происхождение). ЧЕСТНО: индифферентность — мягчайший ToS-принцип; W=2^count предполагает НЕЗАВИСИМЫЕ различения (max-энтропийный/свободный случай).
-- **Classical counterpart.** Boltzmann's S = k log W, Shannon entropy = log W under equiprobable microstates (the indifference/equipartition assumption), and the extensivity (additivity of entropy <-> multiplicativity of microstate count) are classical; NEW is only the E/R/R verdict that 'entropy = distinction count' is DEFINITIONAL in ToS (a configuration IS its distinction-set => W=2^count, count=log2 W), so the genuine irreducible import is solely Boltzmann's info-entropy = HEAT-entropy hypothesis + the k_B unit — about heat, not the directional arrow.
-- **Tags.** foundation, entropy, information, boltzmann, shannon, equipartition, arrow-of-time, P4, new-framing, honest-residual
-
-**Lemmas (7):**
-
-| name | kind | role |
-|---|---|---|
-| `config_count` | Definition | число различимых конфигураций n независимых бинарных различений := 2^n (конфиг = набор различений) |
-| `entropy_bits` | Definition | инфо-энтропия в битах := n (= log2 W = счёт различений) |
-| `count_is_log2_of_W` | Theorem | ★ 2^(entropy_bits n) = config_count n — счёт ЕСТЬ log2(W) (определительно) |
-| `W_eq_two_pow_count` | Theorem | config_count n = 2^n — W = 2^count (конфиг = набор различений) |
-| `entropy_additive` | Theorem | entropy_bits (n+m) = entropy_bits n + entropy_bits m — инфо-энтропия аддитивна/экстенсивна |
-| `W_multiplicative` | Theorem | ★ config_count (n+m) = config_count n * config_count m (Nat.pow_add_r) — W мультипликативна => log-мост форсирован |
-| `entropy_count_is_definitional` | Theorem | ★ КАПСТОУН: четыре факта (count=log2 W, W=2^count, энтропия аддитивна, W мультипликативна) одной конъюнкцией |
-
-**Key lemmas (deep):**
-
-- **`W_multiplicative`** - Содержательный шарнир: число конфигураций мультипликативно W(n+m)=W(n)*W(m) (через Nat.pow_add_r), тогда как энтропия-счёт аддитивна (entropy_additive). Сопоставление этих двух фактов показывает, что «логарифм» в S=log W НЕ дополнительный физический постулат, а ВЫНУЖДЕННЫЙ аддитивно<->мультипликативный мост (экстенсивность), как только конфигурации суть наборы различений. Это и есть растворение мнимого импорта «энтропия=log W» в определение. _(extensivity, log-bridge, additive-multiplicative, definitional)_
-- **`entropy_count_is_definitional`** - Капстоун-вердикт: «энтропия = счёт различений» ОПРЕДЕЛИТЕЛЬНА в ToS — count=log2 W, W=2^count, аддитивность счёта + мультипликативность W = log-мост. Отсюда стратегический вывод файла: ИНФОРМАЦИОННАЯ стрела целиком ToS (P4 + L2 бинарность + индифферентность + происхождение), а ЕДИНСТВЕННЫЙ настоящий импорт — гипотеза Больцмана (инфо-энтропия = ТЕПЛОВАЯ энтропия) + единица k_B, которая про ТЕПЛО, не про направление стрелы. Уровень — новое ОБРАМЛЕНИЕ + точная локализация истинного импорта; не новая теорема (равенства определительны, доказательства = reflexivity/pow_add_r). Честно: индифферентность = мягчайший принцип, W=2^count предполагает независимые различения. _(capstone, definitional-reduction, import-localization, synthesis)_
-
-**Uniqueness - score 3 (new-framing).** «Энтропия = счёт различений» показана ОПРЕДЕЛИТЕЛЬНОЙ в ToS (конфиг=набор-различений => W=2^count => count=log2 W; счёт аддитивен / W мультипликативна => log-мост), так что единственный неустранимый импорт — гипотеза Больцмана инфо=тепло + единица k_B, и информационная стрела оказывается целиком ToS.
-> _Caveat:_ Больцманово S=k log W, Шеннон S=log W при равновероятных микросостояниях и экстенсивность (аддитивность<->мультипликативность) — классика. Доказательства тривиальны (reflexivity, Nat.pow_add_r); определения config_count/entropy_bits выбраны под результат. Файл сам помечает: индифферентность (EquipartitionRule) — МЯГЧАЙШИЙ ToS-принцип (качество->количество), а W=2^count предполагает НЕЗАВИСИМЫЕ различения (свободный/max-энтропийный случай). Над-брендинг как «вывод энтропии» был бы оверклеймом — файл локализует, а не выводит, истинный (Больцман/тепло) импорт.
 
 ---
 

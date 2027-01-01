@@ -3,7 +3,7 @@
       is classical, not proved here.)  A bridge between the role-limit φ (the golden ratio, √5,
       a non-terminating process) and the Element-level integers: the IRRATIONAL base φ and FINITE
       representations.  Ties the cluster's whole φ/√5 thread (GoldenFibonacci, FibonacciWord,
-      LucasFibonacci, MarkovTree, CircleRotation) to its representation thread (BaseExpansion,
+      LucasFibonacci, MarkovTree, CircleRotation — the last removed on 2027-01-01) to its representation thread (BaseExpansion,
       CalkinWilf).
 
     Elements: the Fibonacci numbers Fₖ; a representation = a finite non-consecutive index list;

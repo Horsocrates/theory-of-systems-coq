@@ -16,7 +16,7 @@
         weight", which bundles κ := 1/n_metric and sin²θ_W := the gauge fraction).
 
     HONEST: there are TWO routes to 3/13 — this DOF route (floor {D=4, DOF-model}) and the SU(5)
-    charge-count route (WeinbergGapClosing.v, floor {SU(5)}).  Neither is "the" derivation; each
+    charge-count route (WeinbergGapClosing.v, removed on 2027-01-01; floor {SU(5)}).  Neither is "the" derivation; each
     posits something.  But the COUNTS (3, 10, 13) are genuine in this route, and the value reduces
     from "a magic number" to "a ratio of counts over a 2-posit floor".  We do NOT eliminate the
     posits (per grounded_needs_posit) — we NAME and COUNT them.
@@ -107,7 +107,7 @@ Proof. reflexivity. Qed.
       (weak)    sin²θ_W = gauge/(gauge+metric) = 3/13 — a ratio of the counts;
       (floor)   the residual rests on exactly TWO named posits {D=4, DOF-model}.
     κ and 3/13 are ratios of genuine counts over a small named floor — not magic numbers.  (The SU(5)
-    route to 3/13, WeinbergGapClosing.v, has a different floor; both posit something honestly.) *)
+    route to 3/13, WeinbergGapClosing.v (removed on 2027-01-01), has a different floor; both posit something honestly.) *)
 Theorem kappa_posit_reduction :
   metric_dof 4 = 10%nat
   /\ gauge_dof = 3%nat

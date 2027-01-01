@@ -114,7 +114,6 @@ Auto-generated: 2026-03-28
 | CoulombFull3D.v | 50 |  |
 | CoulombTower.v | 42 |  |
 | LambShiftTower.v | 42 |  |
-| LithiumLattice.v | 7 | Li atom (Z=3, 3 electrons), Slater screening |
 | TwoParticleLattice.v | 14 | two-particle configurations, flatten index, potentials |
 | VacuumEnergy.v | 44 |  |
 | ZetaNegative.v | 32 |  |
@@ -464,7 +463,6 @@ Auto-generated: 2026-03-28
 | ProcessGGAdjWeak.v | 15 | weak unit, weak counit, topology preservation |
 | ProcessGGGalois.v | 15 | geom_coarser, gauge_more_trivial, monotone functors |
 | ProcessGUTScale.v | 15 | gut_coupling, su5_normalization, ratio_chain |
-| ProcessGWSpeed.v | 5 |  |
 | ProcessGaugeCategory.v | 20 | link variables (Q-valued characters on edges) |
 | ProcessGaugeFullSynthesis.v | 2 |  |
 | ProcessGaugeGravityUnification.v | 9 |  |
@@ -741,7 +739,6 @@ Auto-generated: 2026-03-28
 | GreenSynthesis.v | 5 | green_unification |
 | GroupTheory.v | 22 | group members |
 | GroverPhase.v | 10 | grover_oracle (marks target 2), grover_diffusion, uniform st |
-| H1_IndexTheorem.v | 12 | analytic index, topological index, Euler char |
 | H1_LatticeDirac.v | 12 | lattice sites, Dirac matrix, kernel dimension |
 | H2_ChernClass.v | 11 | angular deficit, Chern number, valence |
 | HamiltonianProcess.v | 10 |  |
@@ -752,7 +749,6 @@ Auto-generated: 2026-03-28
 | HeisenbergReturn.v | 15 | X_op, P_op (position/momentum), XP_comm (commutator matrix) |
 | HeisenbergUncertainty.v | 10 | comm_exp_K2, comm_exp_K3, uncertainty bounds |
 | Hessian.v | 22 | function f, derivative f', second derivative f'', step size  |
-| HolographicEntropy.v | 12 | sphere_area_coefficient, G_newton, four_G_newton, bekenstein_e |
 | HolographicKac.v | 9 | boundary_sites, interior_sites, total_sites, boundary_fracti |
 | HydrogenRadial.v | 17 | H_hydrogen (kinetic + Coulomb), matrix entries, trace |
 | HydrogenTraces.v | 11 | trace_H, trace_H2, Newton identity coefficients |
@@ -946,16 +942,13 @@ Auto-generated: 2026-03-28
 | File | Qed | Description |
 |------|-----|-------------|
 | AndersonModel.v | 17 |  |
-| GraphPropagator.v | 14 |  |
 | GraphZoo.v | 16 |  |
-| SpectralEntropy.v | 12 |  |
 
 ## src/stdlib/heisenberg (18 files, 220 Qed)
 
 | File | Qed | Description |
 |------|-----|-------------|
 | GraphUncertainty.v | 17 | adj_chain_entry, adj_cycle_entry, adj_complete_entry, tr_A2, |
-| InformationUncertainty.v | 9 | position_bits_16, block_uncertainty_16, cost_per_bit_16 |
 | KineticCommutator.v | 13 | X_op, P_op, adj_chain, laplacian, commutator entries |
 
 ## src/stdlib/molecule (8 files, 87 Qed)
@@ -971,7 +964,6 @@ Auto-generated: 2026-03-28
 | BCSGap.v | 11 | Pade approximant to exp(-x), BCS gap formula |
 | BCSTransferMatrix.v | 10 | T_BCS = [[epsilon, delta],[delta, -epsilon]], eigenvalues |
 | CooperPair.v | 13 | V_phonon (attraction), N_F (density of states), pair energy, |
-| GrapheneTransfer.v | 10 | 2x2 graphene Hamiltonian, trace, determinant, eigenvalues |
 | HeteronuclearIntegrals.v | 14 | orbital exponents alpha_H, alpha_F; bond distance R |
 | HoneycombLattice.v | 11 | hopping t, coordination, bandwidth, Dirac velocity, sublatti |
 
@@ -985,9 +977,7 @@ Auto-generated: 2026-03-28
 | File | Qed | Description |
 |------|-----|-------------|
 | AngularMomentum.v | 11 | angular_factor, degeneracy, selection rules, Gaunt coefficie |
-| CyclotomicQ.v | 11 | omega4_matrix, omega4_sq, omega2, cyclotomic observables |
 | FundamentalIntegral.v | 12 | qfact, qpow, slater_integral, factorial values |
-| HeCIEigenvalue.v | 9 | eigenvalue bounds, variational improvement, PT2 estimate |
 | HeCIMatrix.v | 12 | he_H_CI_11, he_H_CI_22, he_H_CI_12, CI matrix properties |
 | HeCoulombIntegral.v | 14 | he_coulomb_J, he_coulomb_scaled, coulomb_repulsion propertie |
 | HeSlaterBasis.v | 12 | he_alpha_1, he_alpha_2, overlap/kinetic/nuclear for He basis |
@@ -1007,10 +997,6 @@ Auto-generated: 2026-03-28
 
 | File | Qed | Description |
 |------|-----|-------------|
-| BerryPhaseT.v | 12 | Zak phase (1D), Berry phase relation to Chern number |
-| ChernNumberT.v | 15 | mass parameter M, Chern number C, chiral edge count |
-| EdgeStatesT.v | 12 | edge state count, perturbation stability |
-| HallConductanceT.v | 10 | Chern number C, Hall conductance sigma_xy = C * e^2/h |
 | SSHModelT.v | 18 | hopping amplitudes t1, t2; SSH Hamiltonian matrix entries |
 
 ## src/stdlib/trading (31 files, 551 Qed)
@@ -1062,7 +1048,6 @@ Auto-generated: 2026-03-28
 | EulerProduct.v | 26 |  |
 | ExplicitFormula.v | 28 | zero contribution x^β, PNT error, explicit formula |
 | FunctionalEquation.v | 13 |  |
-| LeeYangAnalogy.v | 12 |  |
 | LiCoefficients.v | 35 | binomial coefficients, Li modulus |1-1/ρ|², λ_n bounds |
 | LiProcess.v | 22 | λ_n^{(K)} at each level, process over zeros |
 | LogZeta.v | 30 | log series, prime sums, log ζ decomposition |

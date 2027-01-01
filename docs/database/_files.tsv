@@ -19,7 +19,6 @@ num	path
 18	src/algebra/AlgebraicClosureProcess.v
 19	src/algebra/FieldExtension.v
 20	src/algebra/FiniteFieldFp.v
-21	src/algebra/GaloisCorrespondence.v
 22	src/algebra/GaloisDegreeQ23.v
 23	src/algebra/GaloisGroup.v
 24	src/algebra/GaloisQ23.v
@@ -139,7 +138,6 @@ num	path
 141	src/experimental/CoulombFull3D.v
 142	src/experimental/CoulombTower.v
 144	src/experimental/LambShiftTower.v
-145	src/experimental/LithiumLattice.v
 146	src/experimental/TwoParticleLattice.v
 147	src/experimental/VacuumEnergy.v
 148	src/experimental/ZetaNegative.v
@@ -198,7 +196,6 @@ num	path
 208	src/foundation/DecidableBoundary.v
 209	src/foundation/DecidableBoundaryQ.v
 210	src/foundation/DegreeTwoSpecial.v
-211	src/foundation/DemarcationClosure.v
 212	src/foundation/DepartureDescent.v
 214	src/foundation/DepthFixpoint.v
 216	src/foundation/DerivedVsNumerological.v
@@ -235,8 +232,6 @@ num	path
 254	src/foundation/EulerCharacteristic.v
 255	src/foundation/EulerProcessRoleLimit.v
 256	src/foundation/FeigenbaumERR.v
-258	src/foundation/FrameFreeFinitization.v
-259	src/foundation/FrameworkConvergence.v
 260	src/foundation/GammaUnification.v
 261	src/foundation/GaugeFromDistinctionSynthesis.v
 263	src/foundation/GaugeLevelSeparation.v
@@ -258,7 +253,6 @@ num	path
 281	src/foundation/H1CubicConstructivity.v
 282	src/foundation/H1GeneralDegreeConstructivity.v
 283	src/foundation/H1RationalDegreeUniform.v
-284	src/foundation/HeavyWallAudit.v
 285	src/foundation/HeliumBoundary.v
 286	src/foundation/HeliumStructure.v
 287	src/foundation/HierarchyLaplacian.v
@@ -292,12 +286,10 @@ num	path
 319	src/foundation/MandelbrotERR.v
 320	src/foundation/MatterAsymmetry.v
 322	src/foundation/MetricDOFJustification.v
-323	src/foundation/MillenniumHonesty.v
 324	src/foundation/MinimalLengthDerivation.v
 325	src/foundation/MinimalLengthDispersion.v
 326	src/foundation/MinimalLengthIsUnit.v
 328	src/foundation/MonicRationalRoot.v
-329	src/foundation/NatureBoundaryLedger.v
 330	src/foundation/NestedDimensionsOpenTower.v
 331	src/foundation/NestedDistinction.v
 332	src/foundation/NestedHierarchyConservation.v
@@ -307,7 +299,6 @@ num	path
 336	src/foundation/NumericalPredictions.v
 338	src/foundation/ObserverFoundation.v
 339	src/foundation/ObserverSynthesis.v
-340	src/foundation/OpenFrontierLedger.v
 341	src/foundation/Ordinal.v
 342	src/foundation/P4_Eliminates_AC.v
 343	src/foundation/P4_Eliminates_ATR.v
@@ -326,7 +317,6 @@ num	path
 356	src/foundation/PiAngleRoleLimit.v
 357	src/foundation/PiAngleScaleInvariant.v
 360	src/foundation/PositFloor.v
-361	src/foundation/PredictionHonesty.v
 362	src/foundation/PrimalityOfOne.v
 363	src/foundation/PrimitiveTripleNT.v
 364	src/foundation/PrinciplesFromLaws.v
@@ -774,7 +764,6 @@ num	path
 828	src/process/ProcessGronwall.v
 829	src/process/ProcessGroup.v
 831	src/process/ProcessGUTScale.v
-832	src/process/ProcessGWSpeed.v
 833	src/process/ProcessHadamardGate.v
 834	src/process/ProcessHarmonicLadder.v
 835	src/process/ProcessHB.v
@@ -1022,7 +1011,6 @@ num	path
 1104	src/stdlib/ChapmanKolmogorov.v
 1105	src/stdlib/CharacteristicPolynomial.v
 1106	src/stdlib/ChebyshevConnection.v
-1109	src/stdlib/CircleRotation.v
 1111	src/stdlib/CliffordBoundary.v
 1112	src/stdlib/CliffordCapstone.v
 1113	src/stdlib/CliffordCeiling.v
@@ -1125,9 +1113,7 @@ num	path
 1268	src/stdlib/GranularFloor.v
 1269	src/stdlib/Graph.v
 1270	src/stdlib/graph/AndersonModel.v
-1275	src/stdlib/graph/GraphPropagator.v
 1276	src/stdlib/graph/GraphZoo.v
-1278	src/stdlib/graph/SpectralEntropy.v
 1279	src/stdlib/GraphAlgorithms.v
 1280	src/stdlib/GraphCuts.v
 1281	src/stdlib/GraphLaplacian.v
@@ -1141,7 +1127,6 @@ num	path
 1292	src/stdlib/GreenSynthesis.v
 1293	src/stdlib/GroupTheory.v
 1294	src/stdlib/GroverPhase.v
-1296	src/stdlib/H1_IndexTheorem.v
 1297	src/stdlib/H1_LatticeDirac.v
 1298	src/stdlib/H2_ChernClass.v
 1304	src/stdlib/HamiltonianProcess.v
@@ -1149,13 +1134,11 @@ num	path
 1308	src/stdlib/HausdorffDimension.v
 1309	src/stdlib/HeatKernelLattice.v
 1318	src/stdlib/heisenberg/GraphUncertainty.v
-1321	src/information/InformationUncertainty.v
 1322	src/stdlib/heisenberg/KineticCommutator.v
 1328	src/stdlib/HeisenbergFiniteSize.v
 1329	src/stdlib/HeisenbergReturn.v
 1331	src/stdlib/HeisenbergUncertainty.v
 1332	src/stdlib/Hessian.v
-1334	src/stdlib/HolographicEntropy.v
 1335	src/stdlib/HolographicKac.v
 1338	src/stdlib/HurwitzTower.v
 1348	src/stdlib/HydrogenRadial.v
@@ -1265,7 +1248,6 @@ num	path
 1508	src/stdlib/qchem/BCSGap.v
 1510	src/stdlib/qchem/BCSTransferMatrix.v
 1511	src/stdlib/qchem/CooperPair.v
-1520	src/stdlib/qchem/GrapheneTransfer.v
 1525	src/stdlib/qchem/HeteronuclearIntegrals.v
 1528	src/stdlib/qchem/HoneycombLattice.v
 1533	src/stdlib/QFT4.v
@@ -1274,9 +1256,7 @@ num	path
 1539	src/stdlib/QiPowerSeries.v
 1540	src/stdlib/QMUnification.v
 1541	src/stdlib/qphysics/AngularMomentum.v
-1545	src/algebra/CyclotomicQ.v
 1547	src/stdlib/qphysics/FundamentalIntegral.v
-1549	src/stdlib/qphysics/HeCIEigenvalue.v
 1550	src/stdlib/qphysics/HeCIMatrix.v
 1554	src/stdlib/qphysics/HeCoulombIntegral.v
 1557	src/stdlib/qphysics/HeSlaterBasis.v
@@ -1358,10 +1338,6 @@ num	path
 1695	src/stdlib/TMap.v
 1697	src/stdlib/TopologicalEntropy.v
 1699	src/stdlib/Topology.v
-1700	src/stdlib/topology/BerryPhaseT.v
-1701	src/stdlib/topology/ChernNumberT.v
-1702	src/stdlib/topology/EdgeStatesT.v
-1703	src/stdlib/topology/HallConductanceT.v
 1704	src/stdlib/topology/SSHModelT.v
 1710	src/stdlib/TOption.v
 1711	src/stdlib/TQueue.v
@@ -1385,7 +1361,6 @@ num	path
 1771	src/stdlib/WassersteinProcess.v
 1772	src/stdlib/WassersteinRefinement.v
 1773	src/stdlib/WeinbergAudit.v
-1774	src/stdlib/WeinbergGapClosing.v
 1776	src/stdlib/Zeckendorf.v
 1777	src/stdlib/ZetaLeibnizUnification.v
 1778	src/stdlib/ZetaPeriodicOrbits.v
@@ -1417,7 +1392,6 @@ num	path
 1807	src/zeta/EulerProduct.v
 1808	src/zeta/ExplicitFormula.v
 1809	src/zeta/FunctionalEquation.v
-1810	src/zeta/LeeYangAnalogy.v
 1811	src/zeta/LiCoefficients.v
 1812	src/zeta/LiProcess.v
 1813	src/zeta/LogZeta.v
@@ -1453,10 +1427,8 @@ num	path
 1845	src/foundation/CayleyGeometrySpectralBridge.v
 1846	src/foundation/DoublyStochasticForkBridge.v
 1847	src/foundation/NormFormTowerBridge.v
-1848	src/foundation/EulerCharProtectedInteger.v
 1849	src/foundation/FixedPointTaxonomy.v
 1850	src/foundation/LambdaLevelInversionError.v
-1852	src/foundation/LambdaSmallnessExponent.v
 1853	src/foundation/LambdaStageBridge.v
 1854	src/foundation/ObserverSystemTime.v
 1855	src/foundation/PolarizableVacuumIndex.v
@@ -1479,7 +1451,6 @@ num	path
 1872	src/foundation/ArrowSignFromOrigin.v
 1873	src/foundation/ArrowSignReservoir.v
 1874	src/foundation/DeterminacyAscent.v
-1876	src/foundation/EntropyCountDefinitional.v
 1877	src/foundation/EntropyMagnitudeLandauer.v
 1878	src/foundation/EquipartitionFromL4.v
 1879	src/foundation/FiniteGameDeterminacy.v

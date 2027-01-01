@@ -16,7 +16,7 @@
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
-(** HONEST NOTE (June 2026; cross-ref foundation/MillenniumHonesty.v):
+(** HONEST NOTE (June 2026; cross-ref foundation/MillenniumHonesty.v, removed on 2027-01-01):
     "MILLENNIUM COMPLETE" / "Unconditional" denote READING 2 — Galerkin / process regularity — and it is
     CONDITIONAL on the premises listed above (C_B_positive, the coupling bound; B_antisym was ELIMINATED June 2026 (now a Lemma via antisymmetrization);
     the theorems are NOT premise-free, so "Unconditional" is not literal).  READING 1 — the classical Clay
@@ -286,7 +286,7 @@ Proof. lra. Qed.
    file_count) were DELETED here — they proved literal-number inequalities
    like (5 <= 10)%Z with the actual claims living in comments, i.e. they
    stated nothing.  The honest ledgers: CLAUDE.md axiom table (axioms),
-   foundation/HeavyWallAudit.v (machine-checked axiom audit),
+   foundation/HeavyWallAudit.v (removed on 2027-01-01; machine-checked axiom audit),
    docs/database/ (per-file Qed counts).  Current axioms of this chain
    (Print Assumptions verified 2026-06-10): C_B_positive (+ Parameter C_B);
    [13.11.2026: Closed under the global context — C_B, C_B_positive and the
@@ -454,7 +454,7 @@ Qed.
   bounds of Sobolev norms common to all K.
 
   Both remain a horizon; the ledger of the two readings is
-  foundation/MillenniumHonesty.v.
+  foundation/MillenniumHonesty.v (removed on 2027-01-01).
 *)
 
 End WithNSCoupling.

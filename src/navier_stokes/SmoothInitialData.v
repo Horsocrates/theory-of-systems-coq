@@ -285,7 +285,7 @@ Theorem smooth_stays_smooth : forall nu K (a0 : modal_state) C0,
      that stood for "stays smooth for all time" without carrying it; the
      inequality forcing ≤ damping on the boundary of R is InvariantRegion's theorem;
      that a trajectory stays in R and is regular for all time is not proved in the
-     library; the premises are the record NSCoupling, see HeavyWallAudit). *)
+     library; the premises are the record NSCoupling, see HeavyWallAudit, removed on 2027-01-01). *)
   in_region nu K a0.
 Proof.
   intros nu K a0 C0 Hnu Hsmooth HC0A.

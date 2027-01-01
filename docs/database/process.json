@@ -4485,7 +4485,7 @@
     "classical_counterpart": "Standard-Model fermion mass ratios vs experiment: the charged-lepton hierarchy m_e/m_mu ~ 1/207, m_mu/m_tau ~ 1/17 (set by free Yukawa couplings, not predicted by the SM) and neutrino mass ratios. Here it is an honest 6-Qed ledger of tiny exact-Q identities: a neutrino ratio (5/16)^3=125/4096 (~0.7% from a quoted 0.031), the charged-lepton P3 guesses (1/3)^2=1/9 and 1/3 shown to MISS experiment (23x, 6x off), and the structural identity (1/3)·gap_formula(2)=5/16 explaining why the neutrino number works; this is a self-audit, NOT a derivation of mass values.",
     "title": "Fermion mass ledger: neutrino (5/16)^3=125/4096 hits ~0.7%, charged leptons P3 miss 23x/6x (honest)",
     "topic": "A short honest reckoning of which fermion mass ratios the P3 counting reproduces: proves the neutrino ratio (5/16)^3=125/4096 (success), shows the charged-lepton P3 guesses (1/3)^2 and 1/3 are NOT equal to the experimental 1/207 and 1/17 (failures), and exhibits 5/16 = (1/3)·gap_formula(2) to explain that the neutrino works because it rides only the dimensional gap while charged leptons need free Yukawas.",
-    "role": "Audit/honesty file in the fermion sub-thread (parallels the project's PredictionHonesty pattern). Imports process.ProcessCore + process.ProcessNeutrinoRatio (five_sixteenths_cubed) + gauge.Gap3D (gap_formula, gap_formula_2). Leaf ledger; consumed as documentation, not reused structurally. By the code on 2026-12-26: imports gauge.Gap3D, ProcessCore and ProcessNeutrinoRatio.",
+    "role": "Audit/honesty file in the fermion sub-thread (parallels the project's PredictionHonesty pattern). Imports process.ProcessCore + process.ProcessNeutrinoRatio (five_sixteenths_cubed) + gauge.Gap3D (gap_formula, gap_formula_2). Leaf ledger; consumed as documentation, not reused structurally. By the code on 2026-12-26: imports gauge.Gap3D, ProcessCore and ProcessNeutrinoRatio. By the code on 2027-01-01: PredictionHonesty.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 6, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia Lqa", "process.ProcessCore", "process.ProcessNeutrinoRatio", "gauge.Gap3D"],
     "err": {
@@ -6669,7 +6669,7 @@
     "cluster": "process",
     "title": "GUT-scale coupling unification: sin²θ_W = 3/8 at SU(5), RG-running 3/5 → ~3/10",
     "topic": "Restates the SU(5) Weinberg-angle picture in process form: at unification the coupling ratio r = g'²/g² = 3/5 gives sin²θ_W = 3/8, and the dual RG flow runs r monotonically down toward ~3/10 (sin²θ_W → ~3/13). All numeric facts are delegated by 'exact' to ProcessRGWeinberg / ProcessWeinbergAngle.",
-    "role": "Thin Phase-40 capstone over the RG/Weinberg process stack. Imports ProcessCore, ProcessRGFlow, ProcessWeinbergAngle, ProcessRGWeinberg; nearly every lemma is 'exact <imported>'. Aggregates the running chain into gut_start_and_two_steps / weinberg_upgrade for downstream physics narrative.",
+    "role": "Thin Phase-40 capstone over the RG/Weinberg process stack. Imports ProcessCore, ProcessRGFlow, ProcessWeinbergAngle, ProcessRGWeinberg; nearly every lemma is 'exact <imported>'. Aggregates the running chain into gut_start_and_two_steps / weinberg_upgrade for downstream physics narrative. By the code on 2027-01-01: WeinbergGapClosing.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "process.ProcessCore", "process.ProcessRGFlow", "process.ProcessWeinbergAngle", "process.ProcessRGWeinberg"],
     "err": {
@@ -6710,47 +6710,6 @@
     },
     "tags": ["weinberg-angle", "gut", "su5", "rg-running", "new-framing", "delegation", "over-branding", "P4"],
     "notes": "Header STATUS claims 22 Qed; ACTUAL Qed count is 15 (header drift). 0 Admitted, 0 own axioms. Almost every lemma is 'exact <imported>' from ProcessRGWeinberg/ProcessWeinbergAngle (pure re-export/aggregation). gut_ratio_refl and three_two_one_sum_six are reflexivity comment-stubs that justify the SU(5) posit verbally, not formally."
-  },
-  {
-    "num": 832,
-    "path": "src/process/ProcessGWSpeed.v",
-    "cluster": "process",
-    "title": "Gravitational-wave speed = c on the lattice (c_gw/c = 1 exactly) and 2 GW polarizations",
-    "topic": "On the discrete lattice both gravitational and EM perturbations propagate at one edge per time step, so the speed ratio is exactly 1 (matching GW170817's |c_gw/c−1|<10⁻¹⁵). Also restates the GW polarization count: 10 metric components − 4 gauge − 4 constraints = 2.",
-    "role": "Tiny corollary file over ProcessGravWave (which supplies n_metric_components). Imports ProcessCore, ProcessGravWave. One-liners; no downstream importers expected beyond physics-narrative aggregation. By the code on 2026-12-26: imports ProcessCore and ProcessGravWave.",
-    "qed": 5, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith QArith_base Lia ZArith Lqa", "process.ProcessCore", "process.ProcessGravWave"],
-    "err": {
-      "elements": "рациональные скорости gw_speed_lattice=1, em_speed_lattice=1 и их отношение; число компонент метрики (nat).",
-      "roles": "скорость = роль распространения (1 ребро/шаг); поляризация = роль физической степени свободы (2 из 10).",
-      "rules": "L5: gw_em_ratio = gw_speed/em_speed = 1 (field); подсчёт DOF 10−4−4=2 (lia).",
-      "p4": "скорость света = 1 ребро/шаг — КОНСТРУКТИВНОЕ свойство решётки (Element/конечно), не выведенное физическое равенство: обе скорости ставятся =1 по определению, поэтому равенство тавтологично."
-    },
-    "lemmas": [
-      {"name": "gw_speed_lattice", "kind": "Definition", "role": "скорость GW на решётке := 1"},
-      {"name": "em_speed_lattice", "kind": "Definition", "role": "скорость EM на решётке := 1"},
-      {"name": "gw_em_ratio", "kind": "Definition", "role": "отношение gw_speed/em_speed"},
-      {"name": "gw_equals_em", "kind": "Lemma", "role": "gw_em_ratio == 1 (field) — c_gw = c_em"},
-      {"name": "gw_positive", "kind": "Lemma", "role": "0 < gw_speed_lattice (lra)"},
-      {"name": "gw_polarizations", "kind": "Definition", "role": "число поляризаций GW := 2 (nat)"},
-      {"name": "gw_dof", "kind": "Lemma", "role": "n_metric_components − 4 − 4 = 2 (lia): 2 физ. DOF"},
-      {"name": "gw_dof_positive", "kind": "Lemma", "role": "0 < gw_polarizations (lia)"},
-      {"name": "gw_speed_verified", "kind": "Theorem", "role": "★ сводная: gw_em_ratio==1 ∧ DOF=2"},
-      {"name": "gw_speed_count", "kind": "Definition", "role": "счётчик := 6 (nat) — бухгалтерия"}
-    ],
-    "key_lemmas": [
-      {"name": "gw_equals_em", "analysis": "Ядро файла: c_gw/c_em = 1. Но обе скорости ОПРЕДЕЛЕНЫ как 1 (gw_speed_lattice := 1, em_speed_lattice := 1), поэтому лемма = 1/1==1 (field). Это не вывод, а тавтология: постулат 'оба распространяются 1 ребро/шаг' встроен в определение. Сравнение с GW170817 (|c_gw/c−1|<10⁻¹⁵) — риторическое; эмпирика не предсказана, а постулирована.", "tags": ["gw-speed", "tautology", "lattice", "over-branding"]},
-      {"name": "gw_dof", "analysis": "Подсчёт физических степеней свободы: из 10 компонент симметричной метрики 4×4 вычитаются 4 калибровочных + 4 связи = 2 поперечные spin-2 поляризации. Классический линейный подсчёт (lia); верный, но тривиальный.", "tags": ["dof-counting", "polarizations", "classical"]}
-    ],
-    "classical_counterpart": "GR result that gravitational waves propagate at the speed of light and a massless spin-2 field has exactly 2 transverse-traceless polarizations (10 − 4 − 4 = 2), confirmed empirically by GW170817. NEW here is only the lattice framing 'one edge per time step'. Crucially c_gw = c is NOT derived: both speeds are DEFINED equal to 1, so gw_equals_em is a tautology, not a physics prediction.",
-    "uniqueness": {
-      "score": 1,
-      "level": "exposition",
-      "claim": "Lattice/process restatement that GW and EM both move one edge per step (so the speed ratio is exactly 1) plus the standard 10−4−4=2 polarization count.",
-      "caveat": "ОБА факта классичны (GR: c_gw=c, 2 поляризации). ОВЕР-БРЕНДИНГ: 'c_gw/c = 1 EXACTLY' не предсказано — обе скорости ОПРЕДЕЛЕНЫ =1, поэтому gw_equals_em тавтологична; сравнение с GW170817 риторично. n_metric_components импортируется из ProcessGravWave. Нет STATUS-заголовка с Qed-счётом."
-    },
-    "tags": ["gravitational-waves", "speed-of-light", "dof-counting", "lattice", "methods", "tautology", "over-branding", "P4"],
-    "notes": "No STATUS header / Qed claim; ACTUAL 5 Qed, 0 Admitted, 0 own axioms. gw_equals_em is tautological (both speeds defined = 1). n_metric_components is imported from ProcessGravWave, not defined here. gw_speed_count := 6 is bookkeeping (claims '6 results' but file has 5 Qed + helper defs)."
   },
   {
     "num": 833,
@@ -15555,7 +15514,7 @@
     "classical_counterpart": "The electroweak (Weinberg) mixing angle: sin²θ_W = g'²/(g²+g'²), cos²θ_W = g²/(g²+g'²), the tree-level relations m_W²/m_Z² = cos²θ_W and ρ = m_W²/(m_Z²cos²θ_W) = 1 for a Higgs doublet — all standard Glashow-Weinberg-Salam electroweak theory. What differs is ONLY the parametrisation by the rational ratio r=g'²/g² and the choice r=3/10 (a FITTED input, not derived) that makes sin²θ_W = 3/13 ≈ 0.2308; the algebra is exact over ℚ, but the physically nontrivial number is the input r, audited elsewhere (foundation WeinbergAudit / WeinbergGapClosing).",
     "title": "Weinberg angle from a rational coupling ratio: sin²θ_W=r/(1+r), r=3/10⇒3/13 (fitted input)",
     "topic": "Defines sin²θ_W and cos²θ_W as functions of the rational ratio r=g'²/g², proves the Pythagorean sum sin²+cos²=1, nonnegativity/positivity, and the tree-level mass relations m_W²/m_Z²=cos²θ_W and ρ=1 (independent of r). Headline numbers: r=3/10 gives sin²θ_W=3/13 and m_W²/m_Z²=10/13, exact over ℚ.",
-    "role": "Phase 28 (Quantitative Higgs, File 1). Depends only on process.ProcessCore. The values rho_parameter/mw_mz/sin2 are re-exported by ProcessAccuracyTable and the Wave-5 synthesis (#1018); the 3/13 claim is the subject of the foundation honesty-audit chain (DerivationAudit/WeinbergAudit/WeinbergGapClosing).",
+    "role": "Phase 28 (Quantitative Higgs, File 1). Depends only on process.ProcessCore. The values rho_parameter/mw_mz/sin2 are re-exported by ProcessAccuracyTable and the Wave-5 synthesis (#1018); the 3/13 claim is the subject of the foundation honesty-audit chain (DerivationAudit/WeinbergAudit/WeinbergGapClosing). By the code on 2027-01-01: WeinbergGapClosing.v, named in this record, was removed from the repository on 2027-01-01.",
     "qed": 14,
     "admitted": 0,
     "axioms": 0,

@@ -12,7 +12,7 @@
 
       ★ RECURRENCE is the Element side.  A periodic orbit CLOSES: it returns at every multiple of its
         period (periodic_closes) — a finite cycle, the dynamical face of "returns <=> rational"
-        (cf. CircleRotation.v).
+        (cf. CircleRotation.v, removed on 2027-01-01).
 
       ★ THE ATTRACTOR is a ROLE-LIMIT (the finitization boundary H1, RoleLimitSpecies.v).  The orbit's
         size at each finite stage is an actual rational; its long run is classified: BOUNDED ABOVE (the

@@ -17,7 +17,7 @@
         det 524871/65536 (he_CI_det_value :46), Δ = (H11−H22)²+4H12² = tr²−4det = 117/65536
         (he_CI_disc_value :55). 117 = 9·13 is not a perfect square ⟹ the He CI ground-state energy is a
         ROLE-LIMIT (irrational). This REPLACES the hand-written "117=9·13 so irrational" remark at
-        HeCIEigenvalue.v:21 with the decider.
+        HeCIEigenvalue.v:21 (removed on 2027-01-01) with the decider.
 
     HONEST SCALE / NARROWNESS (the audit's verdict).
     Vein A is the correct, complete, decidable account of rationality for the 2×2 / quadratically-
@@ -42,7 +42,7 @@
                  full_mat Element (Δ=4=2²).
       ДИАГНОСТИКА (P4): канонический разрешитель вены A выносит вердикт рациональности РЕАЛЬНЫХ физических
       собств. значений (φ, основная энергия гелия CI), заменяя ручную пометку «117=9·13 ⇒ иррационально»
-      (HeCIEigenvalue.v:21). ЧЕСТНО (узость): вена A покрывает РОВНО 2×2/квадратично-сводимые спектры
+      (HeCIEigenvalue.v:21, removed on 2027-01-01). ЧЕСТНО (узость): вена A покрывает РОВНО 2×2/квадратично-сводимые спектры
       (~6-8 инстансов); бо́льшие-K косинус-спектры и неспектральные щели (SSH, BCS-Падэ, графен) — ВНЕ её.
       Уровень: `синтез+наблюдение` (мост).
 
@@ -109,7 +109,7 @@ Qed.
 
 (** ★ The Helium CI ground-state energy is a ROLE-LIMIT (irrational): by vein A, He CI has a rational
     eigenvalue ⟺ Δ=117/65536 is a perfect square ⟺ 117 is a perfect square (65536=256²) — and 117 is
-    not. This REPLACES the manual "117=9·13 so irrational" remark at HeCIEigenvalue.v:21 with the decider. *)
+    not. This REPLACES the manual "117=9·13 so irrational" remark at HeCIEigenvalue.v:21 (removed on 2027-01-01) with the decider. *)
 Theorem heci_eigenvalue_role_limit : ~ has_rat_eig heci_tr heci_det.
 Proof.
   rewrite rational_eigenvalue_iff_disc_square. intros [s Hs].

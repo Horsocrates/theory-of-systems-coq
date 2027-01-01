@@ -1,6 +1,6 @@
-(** * CausalOrderGeometry.v — the POSITIVE half of the path FrameFreeFinitization.v pointed to: build the
+(** * CausalOrderGeometry.v — the POSITIVE half of the path FrameFreeFinitization.v (removed on 2027-01-01) pointed to: build the
       causal ORDER as a frame-free, relabel-invariant structure and check Sorkin's slogan
-      "order + number = geometry".  FrameFreeFinitization showed the NEGATIVE (the regular lattice fails,
+      "order + number = geometry".  FrameFreeFinitization (removed on 2027-01-01) showed the NEGATIVE (the regular lattice fails,
       the count is frame-free); this file builds the surviving structure — the causal-set realization of
       finitization — and shows the two frame-free data (order + number) carry geometric content with NO
       preferred frame.

@@ -2,7 +2,7 @@
 
 _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**38 files / 1011 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=19 / s1=15 / s0=1
+**37 files / 999 Qed.** Score distribution: s5=0 / s4=0 / s3=3 / s2=18 / s1=15 / s0=1
 
 ---
 
@@ -490,49 +490,6 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 **Uniqueness - score 2 (new-framing).** Функциональное уравнение над Q: отражение-инволюция, RH⟺reflect-equiv, коллапс четвёрки нулей на критической линии.
 > _Caveat:_ ★ 0 аксиом с 2026-06-10: бывшая аксиома = 2-строчная лемма (over-branding имени вскрыт: in_strip_cauchy формально без зануления); аналитическое ФУ Римана неформализовано — в прозе. НЕ доказательство RH. [04.12.2026, Часть XIII, решение автора 38-а: имена переименованы по смыслу — is_nontrivial_zero → in_strip_cauchy; RH_iff_reflect_equiv → strip_on_line_iff_reflect_equiv; RH_quadruple_collapses → strip_on_line_quadruple_collapses. Посылка этих утверждений — утверждение о процессах полосы или модельное утверждение (оба опровергнуты, см. RH_Forms.v и RH_ModelStatementsRefuted.v), гипотезой Римана она не является. Слова карточки и оценка оставлены прежними до слова автора.]
-
----
-
-## #1810 - `src/zeta/LeeYangAnalogy.v` - score 2 (new-framing)
-
-**Lee-Yang analogy over Q: zeros-on-a-locus, RH vs Ising**
-
-- **Topic.** Lee-Yang locus vs RH locus, product types (finite Ising vs infinite zeta), both codimension-1, Lee-Yang proven but RH open, different geometry.
-- **Role.** Zeta/RH (Lee-Yang analogy). Self-contained.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lia, Arith
-- **E/R/R.** _Elements:_ Lee-Yang locus; RH locus; Изинг. _Roles:_ аналогия RH↔Lee-Yang как роль. _Rules:_ both_codim_1; ly_proven; rh_open; different_geometry. _P4:_ аналогия точна над Q; Lee-Yang доказан, RH open — честно разделено.
-- **Classical counterpart.** The Lee-Yang theorem (Ising partition zeros on the unit circle) as an analogy for RH (zeros on a line) is a known heuristic; NEW: nothing — exact Q Lee-Yang vs RH comparison (different geometry, finite vs infinite product).
-- **Tags.** zeta, lee-yang, RH, analogy, new-framing
-
-**Lemmas (17):**
-
-| name | kind | role |
-|---|---|---|
-| `ZeroLocus lee_yang_locus rh_locus ly_product rh_product both_codim_1 ly_proven rh_open different_geometry ising_Z lee_yang_theorem riemann_zero_statement analogy_structure` | Inductive/Definition/Lemma | Lee-Yang vs RH, геометрия, статус |
-| `random_locus` | Definition |  |
-| `ProductType` | Inductive |  |
-| `Positivity` | Inductive |  |
-| `ly_positivity` | Definition |  |
-| `rh_positivity` | Definition |  |
-| `both_restricted` | Lemma |  |
-| `ly_finite_product` | Lemma |  |
-| `rh_infinite_product` | Lemma |  |
-| `product_type_differs` | Lemma |  |
-| `ising_lambda_plus` | Definition |  |
-| `ising_lambda_minus` | Definition |  |
-| `ising_Z_2` | Definition |  |
-| `ising_Z_1_positive` | Lemma |  |
-| `ising_Z_2_positive` | Lemma |  |
-| `transfer_ratio_less_1` | Lemma |  |
-| `ZeroTheorem` | Record |  |
-
-**Key lemmas (deep):**
-
-- **`different_geometry`** - Lee-Yang (нули Изинга на окружности, конечное произведение, ДОКАЗАН) vs RH (нули на линии, бесконечное произведение, OPEN) — аналогия точна, но геометрия и статус РАЗНЫЕ над Q. Честное разделение: аналогия не доказательство. _(lee-yang, RH, analogy, honest)_
-
-**Uniqueness - score 2 (new-framing).** Аналогия Lee-Yang↔RH над Q (оба codim-1), с ЧЕСТНЫМ различием (Lee-Yang доказан/конечен, RH open/бесконечен).
-> _Caveat:_ Lee-Yang↔RH аналогия известна (эвристика); ново — формальное Q-сравнение с честным различием статуса. [05.12.2026, после закрытия Части XIII, решение автора 77-а: имена переименованы по смыслу — rh_theorem → riemann_zero_statement. Утверждения и доказательства прежние; прежние имена читались как утверждение о самой гипотезе, утверждения говорят о модели и о процессах.]
 
 ---
 

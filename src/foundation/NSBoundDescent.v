@@ -1,5 +1,5 @@
 (** * NSBoundDescent.v — the FOURTH descent (the Navier-Stokes nonlinearity bound B_coeff_bounded, the
-      LOAD-BEARING axiom from HeavyWallAudit.v), testing whether it is a THIRD wall-type, distinct from the
+      LOAD-BEARING axiom from HeavyWallAudit.v, removed on 2027-01-01), testing whether it is a THIRD wall-type, distinct from the
       SymmetryChoice walls (arrow, Born) and the BareHierarchy wall (Lambda).
 
     Result: YES -- a third type.  The NS bound is neither a free magnitude nor a symmetry choice; it is a
