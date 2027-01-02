@@ -1271,7 +1271,7 @@
     "title": "Zermelo Determinacy for Finite-Horizon Games over Nat via Classic and L4_witness",
     "topic": "Defines backward-induction forcing WinI W r h for K-round games with nat moves and arbitrary payoff W : GameState -> Prop from BorelDeterminacy.v. Using Classical_Prop.classic and ToS_Axioms.L4_witness to build strategy functions sI_win and sII_spoil, proves invariant preservation and full determinacy zermelo_determinacy : forall W K, determined W K.",
     "role": "Upgrades BorelDeterminacy.weak_determinacy from excluded middle on Player I winning to actual strategy construction for finite-horizon games with infinite move branching.",
-    "qed": 6,
+    "qed": 10,
     "admitted": 0,
     "axioms": 2,
     "imports": [
@@ -1334,6 +1334,41 @@
         "name": "zermelo_determinacy",
         "kind": "Theorem",
         "role": "детерминированность всякой игры конечной длины K с произвольным предикатом W"
+      },
+      {
+        "name": "UniqueWitness",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "least_or_zero",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "nat_least_element",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "least_or_zero_unique",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "pick_least",
+        "kind": "Definition",
+        "role": ""
+      },
+      {
+        "name": "pick_least_spec",
+        "kind": "Lemma",
+        "role": ""
+      },
+      {
+        "name": "zermelo_from_unique_witness",
+        "kind": "Theorem",
+        "role": ""
       }
     ],
     "key_lemmas": [

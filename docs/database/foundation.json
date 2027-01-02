@@ -915,8 +915,8 @@
     "title": "Euler's e as a role-limit over Q: e excludes the rationals (vein C)",
     "topic": "A rational factorial, an e-partial, scaling, a scaled bridge, e excludes a rational, 3/2 excluded, the e-process is a role-limit, and e is a role-limit.",
     "role": "Vein-C file (e as role-limit, sibling of ContinuumLimitRoleLimit/sqrt2). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by RoleLimitTaxonomy.",
-    "qed": 10, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith, Lqa, Lia, ZArith, Arith, Factorial"],
+    "qed": 20, "admitted": 0, "axioms": 0,
+    "imports": ["Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Arith, Factorial"],
     "err": {
       "elements": "частичные факториальные суммы e; приближения.",
       "roles": "e = role-limit (приближается, не достигает рационального).",
@@ -925,7 +925,18 @@
     },
     "lemmas": [
       {"name": "qfact/epart/inject_pos/scale_lt/qfact_pos/qfact_nat/inject_Z_lt_inv/escaled/escaled_bridge", "kind": "Fixpoint/Lemma", "role": "факториальные частичные суммы e"},
-      {"name": "e_excludes_rational/three_halves_excluded/e_process_is_role_limit/e_is_role_limit/euler_process_role_limit", "kind": "Theorem/Example/Definition/Lemma", "role": "★ e исключает рациональные (role-limit)"}
+      {"name": "e_excludes_rational/three_halves_excluded/e_process_is_role_limit/e_is_role_limit/euler_process_role_limit", "kind": "Theorem/Example/Definition/Lemma", "role": "★ e исключает рациональные (role-limit)"},
+      {"name": "e_upper", "kind": "Definition", "role": ""},
+      {"name": "e_term_pos", "kind": "Lemma", "role": ""},
+      {"name": "e_term_step", "kind": "Lemma", "role": ""},
+      {"name": "e_index_ge_2", "kind": "Lemma", "role": ""},
+      {"name": "e_index_ge_3", "kind": "Lemma", "role": ""},
+      {"name": "e_upper_step", "kind": "Lemma", "role": ""},
+      {"name": "e_upper_le", "kind": "Lemma", "role": ""},
+      {"name": "e_upper_lt", "kind": "Lemma", "role": ""},
+      {"name": "e_upper_mono", "kind": "Lemma", "role": ""},
+      {"name": "epart_mono", "kind": "Lemma", "role": ""},
+      {"name": "e_no_rational_limit", "kind": "Theorem", "role": ""}
     ],
     "key_lemmas": [
       {"name": "e_is_role_limit", "analysis": "Число e — role-limit: частичные факториальные суммы приближаются, но ИСКЛЮЧАЮТ рациональные значения (three_halves_excluded) над Q. Тот же механизм, что sqrt2_never_reached (ContinuumLimitRoleLimit) — иррациональная константа как процесс-предел, не актуальный Element. Вена C.", "tags": ["euler-e", "role-limit", "irrational", "vein-C"]}

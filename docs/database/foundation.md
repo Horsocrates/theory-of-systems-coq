@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**260 files / 4133 Qed.** Score distribution: s5=0 / s4=17 / s3=82 / s2=131 / s1=30 / s0=0
+**260 files / 4143 Qed.** Score distribution: s5=0 / s4=17 / s3=82 / s2=131 / s1=30 / s0=0
 
 ---
 
@@ -841,18 +841,29 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A rational factorial, an e-partial, scaling, a scaled bridge, e excludes a rational, 3/2 excluded, the e-process is a role-limit, and e is a role-limit.
 - **Role.** Vein-C file (e as role-limit, sibling of ContinuumLimitRoleLimit/sqrt2). Self-contained (QArith). By the code on 2026-12-26: no ToS imports; imported by RoleLimitTaxonomy.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith, Lqa, Lia, ZArith, Arith, Factorial
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Arith, Factorial
 - **E/R/R.** _Elements:_ частичные факториальные суммы e; приближения. _Roles:_ e = role-limit (приближается, не достигает рационального). _Rules:_ e_excludes_rational; three_halves_excluded; e_is_role_limit. _P4:_ каждая частичная сумма рациональна и конечна (Element); e — role-limit (исключает рациональные, three_halves_excluded) — вена C.
 - **Classical counterpart.** That e (Euler's number) is irrational — its partial factorial-sum approximations never equal a rational like 3/2 — is classical; NEW is the vein-C statement 'e is a role-limit' (the process approaches but never reaches a rational).
 - **Tags.** foundation, euler-e, role-limit, vein-C, new-framing
 
-**Lemmas (2):**
+**Lemmas (13):**
 
 | name | kind | role |
 |---|---|---|
 | `qfact/epart/inject_pos/scale_lt/qfact_pos/qfact_nat/inject_Z_lt_inv/escaled/escaled_bridge` | Fixpoint/Lemma | факториальные частичные суммы e |
 | `e_excludes_rational/three_halves_excluded/e_process_is_role_limit/e_is_role_limit/euler_process_role_limit` | Theorem/Example/Definition/Lemma | ★ e исключает рациональные (role-limit) |
+| `e_upper` | Definition |  |
+| `e_term_pos` | Lemma |  |
+| `e_term_step` | Lemma |  |
+| `e_index_ge_2` | Lemma |  |
+| `e_index_ge_3` | Lemma |  |
+| `e_upper_step` | Lemma |  |
+| `e_upper_le` | Lemma |  |
+| `e_upper_lt` | Lemma |  |
+| `e_upper_mono` | Lemma |  |
+| `epart_mono` | Lemma |  |
+| `e_no_rational_limit` | Theorem |  |
 
 **Key lemmas (deep):**
 

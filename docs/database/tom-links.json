@@ -49600,7 +49600,7 @@
   "claim": "[^9]: `exp1_is_euler` (тождество «$e$-процесс${}={}$траектория Эйлера для $y'=y$ при $t=1$»), `exp1_lower` ($e$-процесс${}\\ge 2$ *для всех* $N$, через Бернулли) и стадии $2, 9/4, 64/27$ (`exp1_0`, `_1`, `_2`) — в `ProcessExpProcess.v` (Глава 8.5). `exp1_upper`",
   "theorem": "e_excludes_rational",
   "file": "src/foundation/EulerProcessRoleLimit.v",
-  "file_line": 122,
+  "file_line": 125,
   "file_num": 255,
   "kind": "Theorem",
   "statement": "Theorem e_excludes_rational : forall (a : Z) (b : nat), ~ ( epart (S (S b)) < inject_Z a / inject_Z (Z.of_nat (S b)) /\\ inject_Z a / inject_Z (Z.of_nat (S b)) < epart (S (S b)) + 1 / qfact (S b) ).",
@@ -49608,11 +49608,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-18",
-  "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/EulerProcessRoleLimit.v:122: Theorem e_excludes_rational : forall (a : Z) (b : nat), ~ ( epart (S (S b)) < inject_Z a / inject_Z (Z.of_nat (S b)) /\\ inject_Z a / inject_Z (Z.of_nat (S b)) < epart (S (S b)) + 1 / qfact (S b) ).",
+  "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/EulerProcessRoleLimit.v:125: Theorem e_excludes_rational : forall (a : Z) (b : nat), ~ ( epart (S (S b)) < inject_Z a / inject_Z (Z.of_nat (S b)) /\\ inject_Z a / inject_Z (Z.of_nat (S b)) < epart (S (S b)) + 1 / qfact (S b) ).",
   "lines": [
    285
   ],
-  "file_sha": "f920d81c6519acf4d10d7e93fa0fa07974101516"
+  "file_sha": "95749033dadcdf051b05313fd92f058b08d07e84"
  },
  {
   "batch": "audit-part-08",
@@ -49621,7 +49621,7 @@
   "claim": "[^9]: `exp1_is_euler` (тождество «$e$-процесс${}={}$траектория Эйлера для $y'=y$ при $t=1$»), `exp1_lower` ($e$-процесс${}\\ge 2$ *для всех* $N$, через Бернулли) и стадии $2, 9/4, 64/27$ (`exp1_0`, `_1`, `_2`) — в `ProcessExpProcess.v` (Глава 8.5). `exp1_upper`",
   "theorem": "e_is_role_limit",
   "file": "src/foundation/EulerProcessRoleLimit.v",
-  "file_line": 172,
+  "file_line": 175,
   "file_num": 255,
   "kind": "Lemma",
   "statement": "Lemma e_is_role_limit : e_process_is_role_limit.",
@@ -49629,11 +49629,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-18",
-  "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/EulerProcessRoleLimit.v:172: Lemma e_is_role_limit : e_process_is_role_limit.",
+  "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/EulerProcessRoleLimit.v:175: Lemma e_is_role_limit : e_process_is_role_limit.",
   "lines": [
    285
   ],
-  "file_sha": "f920d81c6519acf4d10d7e93fa0fa07974101516"
+  "file_sha": "95749033dadcdf051b05313fd92f058b08d07e84"
  },
  {
   "batch": "audit-part-08",
@@ -49945,7 +49945,7 @@
    285
   ],
   "auto": true,
-  "file_sha": "f920d81c6519acf4d10d7e93fa0fa07974101516"
+  "file_sha": "95749033dadcdf051b05313fd92f058b08d07e84"
  },
  {
   "batch": "audit-part-08",
@@ -147747,7 +147747,7 @@
   "claim": "И *конечная детерминированность игр* (Цермело, 1913): в игре конечной длины выигрышная стратегия есть у одного из игроков.[^4]",
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
-  "file_line": 115,
+  "file_line": 120,
   "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
@@ -147760,7 +147760,7 @@
    58,
    175
   ],
-  "file_sha": "d1cb172c0d2ad7c70283968d6895b20dc541310e"
+  "file_sha": "810e8e3af551c775488143eca14916518a246996"
  },
  {
   "batch": "audit-part-10",
@@ -147812,7 +147812,7 @@
   "claim": "Одна оговорка: детерминированность игр с бесконечным числом ходов на каждом шаге требует извлечь стратегию и потому стоит на L3 и L4, взятом в полную силу; для конечных деревьев игры она доказана без допущений.",
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
-  "file_line": 115,
+  "file_line": 120,
   "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
@@ -147825,7 +147825,7 @@
    58,
    175
   ],
-  "file_sha": "d1cb172c0d2ad7c70283968d6895b20dc541310e"
+  "file_sha": "810e8e3af551c775488143eca14916518a246996"
  },
  {
   "batch": "audit-part-10",
@@ -148613,7 +148613,7 @@
   "claim": "детерминированность игр конечной длины (`zermelo_determinacy`)",
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
-  "file_line": 115,
+  "file_line": 120,
   "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
@@ -148626,7 +148626,7 @@
    58,
    175
   ],
-  "file_sha": "d1cb172c0d2ad7c70283968d6895b20dc541310e"
+  "file_sha": "810e8e3af551c775488143eca14916518a246996"
  },
  {
   "batch": "audit-part-10",
@@ -150446,7 +150446,7 @@
    175
   ],
   "auto": true,
-  "file_sha": "d1cb172c0d2ad7c70283968d6895b20dc541310e"
+  "file_sha": "810e8e3af551c775488143eca14916518a246996"
  },
  {
   "batch": "audit-part-10",
@@ -150523,7 +150523,7 @@
   "claim": "NB: вопреки имени файла `BorelDeterminacy.v`, борелевская (Мартина) детерминированность здесь не доказана.",
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
-  "file_line": 115,
+  "file_line": 120,
   "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
@@ -150536,7 +150536,7 @@
    58,
    175
   ],
-  "file_sha": "d1cb172c0d2ad7c70283968d6895b20dc541310e"
+  "file_sha": "810e8e3af551c775488143eca14916518a246996"
  },
  {
   "batch": "audit-part-10",
@@ -150545,7 +150545,7 @@
   "claim": "`ZermeloDeterminacy.v`: `zermelo_determinacy` — при любом условии выигрыша и любом числе раундов стратегия есть у одного из игроков; цена — `classic` и `L4_witness` (ходов бесконечно много, стратегию приходится извлекать).",
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
-  "file_line": 115,
+  "file_line": 120,
   "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
@@ -150558,7 +150558,7 @@
    58,
    175
   ],
-  "file_sha": "d1cb172c0d2ad7c70283968d6895b20dc541310e"
+  "file_sha": "810e8e3af551c775488143eca14916518a246996"
  },
  {
   "batch": "audit-part-10",
@@ -201694,7 +201694,7 @@
    153
   ],
   "auto": true,
-  "file_sha": "d1cb172c0d2ad7c70283968d6895b20dc541310e"
+  "file_sha": "810e8e3af551c775488143eca14916518a246996"
  },
  {
   "batch": "audit-part-18",
@@ -201746,7 +201746,7 @@
   "claim": " главы детерминированность партий заданной длины $K$ со стратегиями доказана классически: `zermelo_determinacy` (`src/settheory/ZermeloDeterminacy.v`, 6 `Qed`) — ценой `classic` и `L4_witness`; слабая форма `weak_determin",
   "theorem": "zermelo_determinacy",
   "file": "src/settheory/ZermeloDeterminacy.v",
-  "file_line": 115,
+  "file_line": 120,
   "file_num": 2146,
   "kind": "Theorem",
   "statement": "Theorem zermelo_determinacy : forall W K, determined W K.",
@@ -201754,11 +201754,11 @@
   "page_price": "classic и L4_witness",
   "verdict": "ok",
   "checked": "2026-12-15",
-  "note": "Формулировка сверена с файлом (settheory/ZermeloDeterminacy.v:115) при приёмке второго прохода Части XVIII, 19.12.2026 (432-А … 437-А): Theorem zermelo_determinacy : forall W K, determined W K.",
+  "note": "Формулировка сверена с файлом (settheory/ZermeloDeterminacy.v:120) при приёмке второго прохода Части XVIII, 19.12.2026 (432-А … 437-А): Theorem zermelo_determinacy : forall W K, determined W K.",
   "lines": [
    153
   ],
-  "file_sha": "d1cb172c0d2ad7c70283968d6895b20dc541310e"
+  "file_sha": "810e8e3af551c775488143eca14916518a246996"
  },
  {
   "batch": "audit-part-18",
