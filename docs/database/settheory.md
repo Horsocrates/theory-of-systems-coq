@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**23 files / 476 Qed.** Score distribution: s5=0 / s4=4 / s3=7 / s2=8 / s1=4 / s0=0
+**23 files / 480 Qed.** Score distribution: s5=0 / s4=4 / s3=7 / s2=8 / s1=4 / s0=0
 
 ---
 
@@ -655,14 +655,14 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Defines backward-induction forcing WinI W r h for K-round games with nat moves and arbitrary payoff W : GameState -> Prop from BorelDeterminacy.v. Using Classical_Prop.classic and ToS_Axioms.L4_witness to build strategy functions sI_win and sII_spoil, proves invariant preservation and full determinacy zermelo_determinacy : forall W K, determined W K.
 - **Role.** Upgrades BorelDeterminacy.weak_determinacy from excluded middle on Player I winning to actual strategy construction for finite-horizon games with infinite move branching.
-- **Counts.** Qed 6 / Admitted 0 / axioms 2
+- **Counts.** Qed 10 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: Lists.List, micromega.Lia, Bool, Arith.PeanoNat; ToS: ToS_Axioms, settheory.BorelDeterminacy
 - **E/R/R.** _Elements:_ Histories h : GameState (lists of nat), horizon K : nat, and payoff W : GameState -> Prop. _Roles:_ Forcing predicate WinI W r h and strategy functions sI_win / sII_spoil. _Rules:_ Excluded middle splits on WinI W K []; L4_witness picks at each history a move keeping WinI or ~ WinI. _P4:_ Exhibits the constructivity boundary: finite horizon K with infinite branching nat and undecidable W requires classic + L4_witness.
 - **Classical counterpart.** Zermelo's determinacy theorem for finite-horizon games of perfect information over countably infinite branching nat, proved via backward induction and choice.
 - **Tags.** set-theory, game-theory, zermelo-determinacy, classic, L4_witness
 - **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 10 объявлений 2 Closed under the global context; опираются на аксиомы (8): choose_ex, pick, pick_spec, sI_win, sII_spoil, winI_invariant, notwinI_invariant, zermelo_determinacy. Формулировка «no axioms of its own» в STATUS означает лишь отсутствие локальных объявлений Axiom; строки 17–18 шапки прямо указывают зависимость от Classical_Prop.classic и ToS_Axioms.L4_witness. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
 
-**Lemmas (10):**
+**Lemmas (17):**
 
 | name | kind | role |
 |---|---|---|
@@ -676,6 +676,13 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 | `winI_invariant` | Lemma | сохранение WinI вдоль первых k раундов при игре по стратегии sI_win |
 | `notwinI_invariant` | Lemma | сохранение ~ WinI вдоль первых k раундов при игре по стратегии sII_spoil |
 | `zermelo_determinacy` | Theorem | детерминированность всякой игры конечной длины K с произвольным предикатом W |
+| `UniqueWitness` | Definition |  |
+| `least_or_zero` | Definition |  |
+| `nat_least_element` | Lemma |  |
+| `least_or_zero_unique` | Lemma |  |
+| `pick_least` | Definition |  |
+| `pick_least_spec` | Lemma |  |
+| `zermelo_from_unique_witness` | Theorem |  |
 
 **Key lemmas (deep):**
 

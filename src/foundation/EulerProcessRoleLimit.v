@@ -34,11 +34,14 @@
       рационального» ⟹ роль-предел, не Element. Третий слой границы: Element ⊂ алгебр.role-limit(разрешим) ⊂ трансц.role-limit(только процесс).
       Уровень: `новая теорема` (сепарация e-процесса от ℚ — в репо была лишь постулирована) + `синтез` (P4-обрамление, слои границы).
 
-    STATUS: 10 Qed, 0 Admitted, 0 axioms  (self-contained: QArith / Lqa / Lia / ZArith / Factorial)
+    ADDED 2027-01-02: e_no_rational_limit — the process of the partial sums converges to no rational number
+    (the whole statement; e_excludes_rational, one interval at one stage, is its core).
+
+    STATUS: 20 Qed, 0 Admitted, 0 axioms  (self-contained: QArith / Qabs / Lqa / Lia / ZArith / Factorial)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
-From Stdlib Require Import QArith Lqa Lia ZArith Arith Factorial.
+From Stdlib Require Import QArith Qabs Lqa Lia ZArith Arith Factorial.
 
 Local Open Scope Q_scope.
 
@@ -194,4 +197,95 @@ Theorem euler_process_role_limit :
 Proof.
   split; [ exact escaled_bridge | ].
   split; [ exact e_excludes_rational | exact e_is_role_limit ].
+Qed.
+
+(* ===================================================================== *)
+(*  NO RATIONAL LIMIT  (added 2027-01-02)                                  *)
+(* ===================================================================== *)
+
+(** e_excludes_rational shuts a rational a/(b+1) out of ONE interval, at the stage of its own
+    denominator.  Here is the whole statement: the process of the partial sums converges to no
+    rational number.  The upper ends  e_upper m = epart (S m) + 1/m!  do not grow from m = 1 on and
+    strictly fall from m = 2 on; the lower ends  epart  do not fall.  A rational limit would lie in
+    every interval, hence strictly inside the interval at the stage of its own denominator, which
+    e_excludes_rational forbids.  No completed e is invoked: the statement is about the stages. *)
+
+Definition e_upper (m : nat) : Q := epart (S m) + 1 / qfact m.
+
+Lemma e_term_pos : forall m, 0 < 1 / qfact m.
+Proof. intro m. unfold Qdiv. rewrite Qmult_1_l. apply Qinv_lt_0_compat, qfact_pos. Qed.
+
+Lemma e_term_step : forall m, inject_Z (Z.of_nat (S m)) * (1 / qfact (S m)) == 1 / qfact m.
+Proof.
+  intro m. pose proof (qfact_pos m) as H.
+  assert (Hs : 0 < inject_Z (Z.of_nat (S m))) by (apply inject_pos; lia).
+  change (qfact (S m)) with (inject_Z (Z.of_nat (S m)) * qfact m).
+  generalize dependent (inject_Z (Z.of_nat (S m))). intros q Hq. field. split; lra.
+Qed.
+
+Lemma e_index_ge_2 : forall m, (1 <= m)%nat -> 2 <= inject_Z (Z.of_nat (S m)).
+Proof. intros m H. change 2 with (inject_Z 2). rewrite <- Zle_Qle. lia. Qed.
+
+Lemma e_index_ge_3 : forall m, (2 <= m)%nat -> 3 <= inject_Z (Z.of_nat (S m)).
+Proof. intros m H. change 3 with (inject_Z 3). rewrite <- Zle_Qle. lia. Qed.
+
+Lemma e_upper_step : forall m, e_upper (S m) == epart (S m) + 2 * (1 / qfact (S m)).
+Proof.
+  intro m. unfold e_upper.
+  change (epart (S (S m))) with (epart (S m) + 1 / qfact (S m)). ring.
+Qed.
+
+(* the upper ends do not grow from m = 1 on *)
+Lemma e_upper_le : forall m, (1 <= m)%nat -> e_upper (S m) <= e_upper m.
+Proof.
+  intros m Hm. rewrite e_upper_step. unfold e_upper.
+  pose proof (e_term_step m) as E. pose proof (e_term_pos (S m)) as P.
+  pose proof (e_index_ge_2 m Hm) as G.
+  pose proof (Qmult_le_compat_r _ _ _ G (Qlt_le_weak _ _ P)). lra.
+Qed.
+
+(* and strictly fall from m = 2 on *)
+Lemma e_upper_lt : forall m, (2 <= m)%nat -> e_upper (S m) < e_upper m.
+Proof.
+  intros m Hm. rewrite e_upper_step. unfold e_upper.
+  pose proof (e_term_step m) as E. pose proof (e_term_pos (S m)) as P.
+  pose proof (e_index_ge_3 m Hm) as G.
+  pose proof (Qmult_le_compat_r _ _ _ G (Qlt_le_weak _ _ P)). lra.
+Qed.
+
+Lemma e_upper_mono : forall m p, (1 <= m)%nat -> (m <= p)%nat -> e_upper p <= e_upper m.
+Proof.
+  intros m p Hm Hp. induction Hp as [|p Hp IH]; [apply Qle_refl|].
+  eapply Qle_trans; [apply e_upper_le; lia | exact IH].
+Qed.
+
+(* the lower ends do not fall *)
+Lemma epart_mono : forall m p, (m <= p)%nat -> epart m <= epart p.
+Proof.
+  intros m p Hp. induction Hp as [|p Hp IH]; [apply Qle_refl|].
+  change (epart (S p)) with (epart p + 1 / qfact p). pose proof (e_term_pos p). lra.
+Qed.
+
+(** The process of the partial sums of e converges to no rational number. *)
+Theorem e_no_rational_limit : forall (a : Z) (b : nat),
+  ~ (forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat ->
+       Qabs (epart n - inject_Z a / inject_Z (Z.of_nat (S b))) < eps).
+Proof.
+  intros a b H. apply (e_excludes_rational a b).
+  set (r := inject_Z a / inject_Z (Z.of_nat (S b))) in *.
+  set (n := S b) in *. split.
+  - assert (Hr : epart (S (S n)) <= r).
+    { apply Qnot_lt_le. intro C. destruct (H (epart (S (S n)) - r) ltac:(lra)) as [N HN].
+      specialize (HN (Nat.max N (S (S n))) ltac:(lia)). apply Qabs_Qlt_condition in HN.
+      pose proof (epart_mono (S (S n)) (Nat.max N (S (S n))) ltac:(lia)). lra. }
+    change (epart (S (S n))) with (epart (S n) + 1 / qfact (S n)) in Hr.
+    pose proof (e_term_pos (S n)). lra.
+  - assert (Hr : r <= e_upper (S (S n))).
+    { apply Qnot_lt_le. intro C. destruct (H (r - e_upper (S (S n))) ltac:(lra)) as [N HN].
+      specialize (HN (S (Nat.max N (S (S n)))) ltac:(lia)). apply Qabs_Qlt_condition in HN.
+      pose proof (e_upper_mono (S (S n)) (Nat.max N (S (S n))) ltac:(lia) ltac:(lia)) as HU.
+      unfold e_upper in HU at 1.
+      pose proof (e_term_pos (Nat.max N (S (S n)))). lra. }
+    pose proof (e_upper_lt (S n) ltac:(unfold n; lia)).
+    pose proof (e_upper_le n ltac:(unfold n; lia)). fold (e_upper n). lra.
 Qed.

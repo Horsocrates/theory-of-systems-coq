@@ -21,7 +21,12 @@
     finite game TREES the same is proved with no assumptions at all:
     foundation/FiniteGameDeterminacy.finite_game_strategically_determined.
 
-    STATUS: 6 Qed, 0 Admitted, no axioms of its own
+    zermelo_from_unique_witness (added 2027-01-02) : forall W K, determined W K
+        from a hypothesis that hands over the witness of a UNIQUE existence:
+        at every history the LEAST good move is taken (order, L5)
+        — Print Assumptions: Classical_Prop.classic.
+
+    STATUS: 10 Qed, 0 Admitted, no axioms of its own
     Author: Horsocrates | Date: November 2026
 *)
 
@@ -124,3 +129,93 @@ Proof.
 Qed.
 
 Print Assumptions zermelo_determinacy.
+
+(* ===================================================================== *)
+(*  The same from a UNIQUE witness  (added 2027-01-02)                     *)
+(* ===================================================================== *)
+
+(** zermelo_determinacy takes, at every history, SOME good move: the witness
+    is not unique, and L4_witness is used in full.  Moves are natural numbers,
+    and natural numbers are ordered (L5): at every history take the LEAST good
+    move (0 when there is none).  That move is unique, so it is enough to be
+    handed the witness of a UNIQUE existence.  UniqueWitness is a hypothesis
+    of the section, not an axiom; the choice is made by the order. *)
+
+Definition UniqueWitness : Type :=
+  forall P : nat -> Prop, (exists! m, P m) -> { m | P m }.
+
+Section FromUniqueWitness.
+Variable UW : UniqueWitness.
+
+(* m is the least element of Q, or 0 when Q is empty *)
+Definition least_or_zero (Q : nat -> Prop) (m : nat) : Prop :=
+  ((exists k, Q k) -> Q m /\ forall k, Q k -> m <= k) /\ (~ (exists k, Q k) -> m = 0).
+
+Lemma nat_least_element : forall Q : nat -> Prop,
+  (exists k, Q k) -> exists m, Q m /\ forall k, Q k -> m <= k.
+Proof.
+  intros Q [k Hk]. revert Hk.
+  induction k as [k IH] using (well_founded_induction Wf_nat.lt_wf). intro Hk.
+  destruct (classic (exists j, j < k /\ Q j)) as [[j [Hj Qj]] | Hn]; [ exact (IH j Hj Qj) | ].
+  exists k. split; [ exact Hk | ]. intros j Qj.
+  destruct (Nat.le_gt_cases k j); [ assumption | exfalso; apply Hn; exists j; auto ].
+Qed.
+
+Lemma least_or_zero_unique : forall Q, exists! m, least_or_zero Q m.
+Proof.
+  intro Q. destruct (classic (exists k, Q k)) as [E | N].
+  - destruct (nat_least_element Q E) as [m [Qm Lm]]. exists m. split.
+    + split; [ intros _; split; assumption | intro N; contradiction ].
+    + intros m' [H _]. destruct (H E) as [Qm' Lm'].
+      pose proof (Lm m' Qm'). pose proof (Lm' m Qm). lia.
+  - exists 0. split; [ split; [ intro E; contradiction | reflexivity ] | ].
+    intros m' [_ H]. symmetry. exact (H N).
+Qed.
+
+Definition pick_least (Q : nat -> Prop) : nat :=
+  proj1_sig (UW (least_or_zero Q) (least_or_zero_unique Q)).
+
+Lemma pick_least_spec : forall Q : nat -> Prop, (exists m, Q m) -> Q (pick_least Q).
+Proof.
+  intros Q E. unfold pick_least.
+  exact (proj1 (proj1 (proj2_sig (UW (least_or_zero Q) (least_or_zero_unique Q))) E)).
+Qed.
+
+(* Zermelo with the least good move: the witness handed over is unique *)
+Theorem zermelo_from_unique_witness : forall W K, determined W K.
+Proof.
+  intros W K. destruct (classic (WinI W K [])) as [Hw | Hn].
+  - left. exists (fun h => pick_least (fun m => WinI W (K - S (length h)) (h ++ [m]))).
+    intro sII. unfold wins_I.
+    set (sI := fun h => pick_least (fun m => WinI W (K - S (length h)) (h ++ [m]))).
+    assert (I : forall k, k <= K -> WinI W (K - k) (play sI sII k)).
+    { induction k as [| k IH]; intro Hk; [ rewrite Nat.sub_0_r; exact Hw | ].
+      specialize (IH ltac:(lia)). pose proof (play_length sI sII k) as L.
+      replace (K - k) with (S (K - S k)) in IH by lia. cbn [WinI] in IH. rewrite play_step.
+      set (h := play sI sII k) in *. revert IH. destruct (Nat.even (length h)); intro IH.
+      - unfold sI. rewrite L.
+        apply (pick_least_spec (fun m => WinI W (K - S k) (h ++ [m]))). exact IH.
+      - apply IH. }
+    pose proof (I K (le_n K)) as H. rewrite Nat.sub_diag in H. exact H.
+  - right. exists (fun h => pick_least (fun m => ~ WinI W (K - S (length h)) (h ++ [m]))).
+    intros sI Hwin. unfold wins_I in Hwin.
+    set (sII := fun h => pick_least (fun m => ~ WinI W (K - S (length h)) (h ++ [m]))) in *.
+    assert (I : forall k, k <= K -> ~ WinI W (K - k) (play sI sII k)).
+    { induction k as [| k IH]; intro Hk; [ rewrite Nat.sub_0_r; exact Hn | ].
+      specialize (IH ltac:(lia)). pose proof (play_length sI sII k) as L.
+      replace (K - k) with (S (K - S k)) in IH by lia. cbn [WinI] in IH. rewrite play_step.
+      set (h := play sI sII k) in *. revert IH. destruct (Nat.even (length h)); intro IH.
+      - intro Hw. apply IH. exists (sI h). exact Hw.
+      - unfold sII. rewrite L.
+        apply (pick_least_spec (fun m => ~ WinI W (K - S k) (h ++ [m]))).
+        destruct (classic (exists m, ~ WinI W (K - S k) (h ++ [m]))) as [Hex | Hno];
+          [ exact Hex | ].
+        exfalso. apply IH. intro m.
+        destruct (classic (WinI W (K - S k) (h ++ [m]))) as [Hy | Hz]; [ exact Hy | ].
+        exfalso. apply Hno. exists m. exact Hz. }
+    apply (I K (le_n K)). rewrite Nat.sub_diag. exact Hwin.
+Qed.
+
+End FromUniqueWitness.
+
+Print Assumptions zermelo_from_unique_witness.
